@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, test } from "vitest";
 import {
   type CommandOutput,
   type CommandRunner,
@@ -8,7 +8,7 @@ import {
 } from "#source/checks/commit-range.ts";
 
 describe("commit range", () => {
-  it("accepts an empty log and reports invalid subjects", () => {
+  test("accepts an empty log and reports invalid subjects", () => {
     expect(commitRangeProblems(runner({ status: 0, stdout: "\n" }))).toEqual([]);
     expect(commitRangeProblems(runner({ status: 0, stdout: "feat: add a change\n\n" }))).toEqual(
       [],
@@ -20,13 +20,13 @@ describe("commit range", () => {
     ).toEqual(["Commits that are not Conventional Commits:", "chore: tidy", "wip: tidy"]);
   });
 
-  it("reports a failed git read", () => {
+  test("reports a failed git read", () => {
     expect(commitRangeProblems(runner({ status: 1, stdout: "" }))).toEqual([
       "Could not read commits from origin/main to HEAD.",
     ]);
   });
 
-  it("reads command failures without treating them as success", () => {
+  test("reads command failures without treating them as success", () => {
     expect(commandOutputFromError("missing")).toEqual({ status: 1, stdout: "" });
     expect(commandOutputFromError(null)).toEqual({ status: 1, stdout: "" });
     expect(commandOutputFromError({})).toEqual({ status: 1, stdout: "" });
@@ -40,7 +40,7 @@ describe("commit range", () => {
     expect(commandOutputFromError(child)).toEqual({ status: 1, stdout: "" });
   });
 
-  it("runs git", () => {
+  test("runs git", () => {
     expect(gitCommandRunner([]).status).toBe(1);
     expect(gitCommandRunner(["git", "--version"]).status).toBe(0);
     expect(gitCommandRunner(["git", "log", "not-a-real-ref"]).status).not.toBe(0);

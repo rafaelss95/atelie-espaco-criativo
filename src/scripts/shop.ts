@@ -23,20 +23,20 @@ Element.prototype.insertAdjacentHTML = function insertAdjacentHtml(position, htm
 const writeAttribute = Element.prototype.setAttribute;
 Element.prototype.setAttribute = function setElementAttribute(name, value) {
   writeAttribute.call(this, name, value);
-  if (name === "data-tip" || name === "data-tip-pos") markTip(this);
+  if (name === "data-tip" || name === "data-tip-position") markTip(this);
 };
 
 const dropAttribute = Element.prototype.removeAttribute;
 Element.prototype.removeAttribute = function removeElementAttribute(name) {
   dropAttribute.call(this, name);
-  if (name === "data-tip" || name === "data-tip-pos") markTip(this);
+  if (name === "data-tip" || name === "data-tip-position") markTip(this);
 };
 
 function markTip(element: Element): void {
   element.classList.toggle("has-data-tip", element.hasAttribute("data-tip"));
   element.classList.toggle(
     "has-data-tip-bottom",
-    element.getAttribute("data-tip-pos") === "bottom",
+    element.getAttribute("data-tip-position") === "bottom",
   );
 }
 
@@ -57,7 +57,9 @@ function decorateTree(root: ParentNode): void {
   if (root instanceof Element) elements.push(root);
   elements.push(...root.querySelectorAll("*"));
   for (const element of elements) {
-    element.classList.add("el-any", `el-${element.tagName.toLowerCase()}`);
+    const tagName = element.tagName.toLowerCase();
+    const tagClass = tagName === "img" ? "image" : tagName === "nav" ? "navigation" : tagName;
+    element.classList.add("element-any", `element-${tagClass}`);
     if (element.id.length > 0) element.classList.add(`anchor-${element.id}`);
     markTip(element);
   }
@@ -66,7 +68,7 @@ function decorateTree(root: ParentNode): void {
 decorateTree(document.documentElement);
 
 if (document.body.dataset.shop === "true") {
-  const WA_NUMBER = "5579999211250";
+  const WHATSAPP_NUMBER = "5579999211250";
   function couponCode() {
     return atob("QkVNVklORE8=");
   }
@@ -140,19 +142,19 @@ if (document.body.dataset.shop === "true") {
   }
 
   const menuToggle = document.querySelector(".menu-toggle");
-  const siteNav = document.querySelector(".site-nav");
+  const siteNavigation = document.querySelector(".site-navigation");
 
   function setMenu(open) {
     menuToggle?.setAttribute("aria-expanded", String(open));
     menuToggle?.setAttribute("aria-label", open ? copy.text.t0510 : copy.text.t0013);
-    siteNav?.classList.toggle("is-open", open);
+    siteNavigation?.classList.toggle("is-open", open);
   }
 
   menuToggle?.addEventListener("click", () => {
     setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
   });
 
-  const spyLinks = [...(siteNav?.querySelectorAll("a[href^='#']") || [])];
+  const spyLinks = [...(siteNavigation?.querySelectorAll("a[href^='#']") || [])];
   const spySections = spyLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
@@ -183,7 +185,7 @@ if (document.body.dataset.shop === "true") {
   updateScrollSpy();
   document.querySelector("main")?.addEventListener("scroll", updateScrollSpy, { passive: true });
 
-  siteNav?.querySelectorAll("a").forEach((link) => {
+  siteNavigation?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       setMenu(false);
     });
@@ -216,7 +218,7 @@ if (document.body.dataset.shop === "true") {
     ".value-item",
     ".process-card",
     ".testimonial-card",
-    ".faq-item",
+    ".frequently-asked-questions-item",
     ".contact-copy",
     ".contact-form",
   ].join(",");
@@ -230,9 +232,9 @@ if (document.body.dataset.shop === "true") {
     ".testimonial-card": "pop",
   };
 
-  function directionFor(el) {
-    for (const [selector, dir] of Object.entries(REVEAL_DIRECTION)) {
-      if (el.matches(selector)) return dir;
+  function directionFor(element) {
+    for (const [selector, direction] of Object.entries(REVEAL_DIRECTION)) {
+      if (element.matches(selector)) return direction;
     }
     return "up";
   }
@@ -240,12 +242,12 @@ if (document.body.dataset.shop === "true") {
   function prepareStaggerItems() {
     revealElements.forEach((section) => {
       const items = Array.from(section.querySelectorAll(STAGGER_SELECTOR)).filter(
-        (el) => !el.closest(".reveal-item"),
+        (element) => !element.closest(".reveal-item"),
       );
-      items.forEach((el) => {
-        el.classList.add("reveal-item");
-        const dir = directionFor(el);
-        if (dir !== "up") el.dataset.reveal = dir;
+      items.forEach((element) => {
+        element.classList.add("reveal-item");
+        const direction = directionFor(element);
+        if (direction !== "up") element.dataset.reveal = direction;
       });
     });
   }
@@ -253,8 +255,8 @@ if (document.body.dataset.shop === "true") {
   function _settleRevealItem() {}
 
   if (reducedMotion || !("IntersectionObserver" in window)) {
-    revealElements.forEach((el) => el.classList.add("is-visible"));
-    document.querySelectorAll(".reveal-item").forEach((el) => el.classList.add("is-in"));
+    revealElements.forEach((element) => element.classList.add("is-visible"));
+    document.querySelectorAll(".reveal-item").forEach((element) => element.classList.add("is-in"));
   } else {
     prepareStaggerItems();
     let processOrder = 0;
@@ -269,26 +271,29 @@ if (document.body.dataset.shop === "true") {
               a.boundingClientRect.left - b.boundingClientRect.left,
           )
           .forEach((entry) => {
-            const el = entry.target;
-            const shown = el.classList.contains("reveal") ? "is-visible" : "is-in";
+            const element = entry.target;
+            const shown = element.classList.contains("reveal") ? "is-visible" : "is-in";
             if (!entry.isIntersecting) {
-              el.classList.remove(shown);
+              element.classList.remove(shown);
               return;
             }
-            if (!el.classList.contains("reveal") && !el.style.getPropertyValue("--reveal-delay")) {
-              const delay = el.classList.contains("process-card")
+            if (
+              !element.classList.contains("reveal") &&
+              !element.style.getPropertyValue("--reveal-delay")
+            ) {
+              const delay = element.classList.contains("process-card")
                 ? processOrder++ * 140
                 : Math.min(order++ * 90, 450);
-              el.style.setProperty("--reveal-delay", `${delay}ms`);
+              element.style.setProperty("--reveal-delay", `${delay}ms`);
             }
-            el.classList.add(shown);
+            element.classList.add(shown);
           });
       },
       { threshold: 0.12, rootMargin: copy.text.t0511 },
     );
 
-    revealElements.forEach((el) => revealObserver.observe(el));
-    document.querySelectorAll(".reveal-item").forEach((el) => revealObserver.observe(el));
+    revealElements.forEach((element) => revealObserver.observe(element));
+    document.querySelectorAll(".reveal-item").forEach((element) => revealObserver.observe(element));
   }
 
   const filterChips = document.querySelectorAll("[data-filter]");
@@ -368,7 +373,7 @@ if (document.body.dataset.shop === "true") {
       ? new URL(link.dataset.share, location.href).href
       : location.href;
     const text = copy.text.t0512 + target;
-    link.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   });
 
   document.querySelectorAll(".product-copy").forEach((button) => {
@@ -415,7 +420,7 @@ if (document.body.dataset.shop === "true") {
       [50, 50],
     ];
     let spawnIndex = 0;
-    const BG_LABELS = {
+    const BACKGROUND_LABELS = {
       rosa: copy.text.t0514,
       azul: copy.text.t0515,
       verde: copy.text.t0516,
@@ -448,7 +453,7 @@ if (document.body.dataset.shop === "true") {
     }
 
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-    const findItem = (id) => items.find((i) => i.id === id);
+    const findItem = (id) => items.find((entry) => entry.id === id);
     const nodeFor = (id) => composerStage.querySelector(`.composer-item[data-id="${id}"]`);
 
     function snapshot() {
@@ -460,18 +465,18 @@ if (document.body.dataset.shop === "true") {
       composerStage.classList.toggle("has-items", items.length > 0);
     }
 
-    function positionActions(item, el) {
-      const actions = el.querySelector(".item-actions");
+    function positionActions(item, element) {
+      const actions = element.querySelector(".item-actions");
       if (!actions) return;
       actions.classList.toggle("is-below", item.y < 26);
-      actions.style.setProperty("--act-shift", "0px");
-      if (!el.classList.contains("is-selected")) return;
+      actions.style.setProperty("--action-shift", "0px");
+      if (!element.classList.contains("is-selected")) return;
       const stageRect = composerStage.getBoundingClientRect();
       const rect = actions.getBoundingClientRect();
       let shift = 0;
       if (rect.left < stageRect.left + 6) shift = stageRect.left + 6 - rect.left;
       else if (rect.right > stageRect.right - 6) shift = stageRect.right - 6 - rect.right;
-      actions.style.setProperty("--act-shift", `${shift / (item.scale || 1)}px`);
+      actions.style.setProperty("--action-shift", `${shift / (item.scale || 1)}px`);
       if (tipButton && actions.contains(tipButton)) placeFixedTip();
     }
 
@@ -489,7 +494,7 @@ if (document.body.dataset.shop === "true") {
         return;
       }
       const below = tipButton.closest(".item-actions")?.classList.contains("is-below");
-      fixedTip.dataset.pos = below ? "bottom" : "top";
+      fixedTip.dataset.position = below ? "bottom" : "top";
       fixedTip.style.left = `${rect.left + rect.width / 2}px`;
       fixedTip.style.top = below ? `${rect.bottom + 10}px` : `${rect.top - 10}px`;
     }
@@ -499,13 +504,13 @@ if (document.body.dataset.shop === "true") {
       fixedTip.textContent = button.getAttribute("data-tip") || "";
       fixedTip.hidden = false;
       placeFixedTip();
-      showTipEl(fixedTip);
+      showTipElement(fixedTip);
     }
 
     function hideFixedTip(button) {
       if (button && tipButton !== button) return;
       tipButton = null;
-      hideTipEl(fixedTip);
+      hideTipElement(fixedTip);
     }
 
     composerStage.addEventListener("pointerover", (event) => {
@@ -538,13 +543,13 @@ if (document.body.dataset.shop === "true") {
 
     function paintSelection() {
       composerStage.classList.toggle("has-multi", selectedIds.size > 1);
-      composerStage.querySelectorAll(".composer-item").forEach((el) => {
-        el.classList.toggle("is-selected", selectedIds.has(Number(el.dataset.id)));
+      composerStage.querySelectorAll(".composer-item").forEach((element) => {
+        element.classList.toggle("is-selected", selectedIds.has(Number(element.dataset.id)));
       });
       if (!selectedIds.has(selectedId)) selectedId = chosenItems()[0]?.id ?? null;
       const item = findItem(selectedId);
-      const el = item && selectedIds.size === 1 ? nodeFor(selectedId) : null;
-      if (item && el) positionActions(item, el);
+      const element = item && selectedIds.size === 1 ? nodeFor(selectedId) : null;
+      if (item && element) positionActions(item, element);
       syncColorControls();
     }
 
@@ -573,7 +578,7 @@ if (document.body.dataset.shop === "true") {
       const chosen = chosenItems();
       const same = chosen.length > 0 && chosen.every((entry) => entry.color === chosen[0].color);
       const active = chosen.length === 0 ? elementColor : same ? chosen[0].color : null;
-      document.querySelectorAll(".el-swatch").forEach((swatch) => {
+      document.querySelectorAll(".element-swatch").forEach((swatch) => {
         const on = active != null && swatch.dataset.color === active;
         swatch.classList.toggle("is-active", on);
         swatch.setAttribute("aria-pressed", String(on));
@@ -586,19 +591,19 @@ if (document.body.dataset.shop === "true") {
 
     function applyItemColor(item, color) {
       item.color = color;
-      const el = nodeFor(item.id);
-      if (!el) return;
-      el.dataset.color = color;
+      const element = nodeFor(item.id);
+      if (!element) return;
+      element.dataset.color = color;
       if (item.type !== "text") {
         item.src = srcFor(item.type, color);
-        const img = el.querySelector("img");
-        if (img) img.src = item.src;
+        const image = element.querySelector("img");
+        if (image) image.src = item.src;
       }
     }
 
     function removeItem(item) {
       snapshot();
-      items = items.filter((i) => i.id !== item.id);
+      items = items.filter((entry) => entry.id !== item.id);
       nodeFor(item.id)?.remove();
       selectedIds.delete(item.id);
       selectedId = chosenItems()[0]?.id ?? null;
@@ -608,29 +613,29 @@ if (document.body.dataset.shop === "true") {
     }
 
     function scaleItem(item, delta) {
-      const el = nodeFor(item.id);
-      if (!el) return;
+      const element = nodeFor(item.id);
+      if (!element) return;
       snapshot();
       item.scale = clamp(item.scale + delta, 0.5, 2);
-      el.style.setProperty("--scale", item.scale);
-      positionActions(item, el);
+      element.style.setProperty("--scale", item.scale);
+      positionActions(item, element);
       updateSend();
     }
 
     function createNode(item) {
-      const el = document.createElement("div");
-      el.className = "composer-item" + (item.type === "text" ? " composer-item--text" : "");
-      el.dataset.id = item.id;
-      el.dataset.color = item.color;
-      el.tabIndex = 0;
-      el.setAttribute("role", "group");
-      el.setAttribute(
+      const element = document.createElement("div");
+      element.className = "composer-item" + (item.type === "text" ? " composer-item--text" : "");
+      element.dataset.id = item.id;
+      element.dataset.color = item.color;
+      element.tabIndex = 0;
+      element.setAttribute("role", "group");
+      element.setAttribute(
         "aria-label",
         `${item.type === "text" ? copy.text.t0623 + item.text : item.label}${copy.text.t0624}`,
       );
-      el.style.left = item.x + "%";
-      el.style.top = item.y + "%";
-      el.style.setProperty("--scale", item.scale);
+      element.style.left = item.x + "%";
+      element.style.top = item.y + "%";
+      element.style.setProperty("--scale", item.scale);
 
       if (item.type === "text") {
         const span = document.createElement("span");
@@ -645,41 +650,41 @@ if (document.body.dataset.shop === "true") {
         });
         span.addEventListener("input", () => {
           item.text = span.textContent.replace(/\s+/g, " ").replace(/^\s|\s$/g, "");
-          el.classList.toggle("is-writing", document.activeElement === span);
+          element.classList.toggle("is-writing", document.activeElement === span);
           updateSend();
         });
         let textBeforeEdit = item.text;
         span.addEventListener("focus", () => {
-          el.classList.add("is-writing");
+          element.classList.add("is-writing");
           textBeforeEdit = item.text;
           snapshot();
         });
         span.addEventListener("blur", () => {
-          el.classList.remove("is-writing");
+          element.classList.remove("is-writing");
           if (item.text === textBeforeEdit) history.pop();
           syncComposerActions();
         });
-        el.appendChild(span);
+        element.appendChild(span);
       } else {
-        const img = document.createElement("img");
-        img.src = item.src;
-        img.alt = item.label;
-        img.draggable = false;
-        el.appendChild(img);
+        const image = document.createElement("img");
+        image.src = item.src;
+        image.alt = item.label;
+        image.draggable = false;
+        element.appendChild(image);
       }
 
       const actions = document.createElement("span");
       actions.className = "item-actions";
       actions.innerHTML = copy.text.t0523 + copy.text.t0524 + copy.text.t0525;
-      el.appendChild(actions);
+      element.appendChild(actions);
 
-      el.addEventListener("animationend", () => el.classList.remove("is-new"));
+      element.addEventListener("animationend", () => element.classList.remove("is-new"));
 
-      el.addEventListener("pointerdown", (event) => {
+      element.addEventListener("pointerdown", (event) => {
         if (event.target.closest(".item-actions, .item-text")) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
         event.preventDefault();
-        el.focus({ preventScroll: true });
+        element.focus({ preventScroll: true });
         if (event.altKey) {
           toggleSelect(item.id);
           return;
@@ -694,13 +699,18 @@ if (document.body.dataset.shop === "true") {
         const originX = item.x;
         const originY = item.y;
         const group = keepGroup
-          ? chosenItems().map((entry) => ({ entry, x: entry.x, y: entry.y, el: nodeFor(entry.id) }))
+          ? chosenItems().map((entry) => ({
+              entry,
+              x: entry.x,
+              y: entry.y,
+              element: nodeFor(entry.id),
+            }))
           : null;
         const pointerId = event.pointerId;
         let moved = false;
 
         try {
-          el.setPointerCapture(pointerId);
+          element.setPointerCapture(pointerId);
         } catch {}
 
         const move = (ev) => {
@@ -710,42 +720,42 @@ if (document.body.dataset.shop === "true") {
           if (!moved && Math.hypot(dx, dy) < 3) return;
           if (!moved) {
             moved = true;
-            el.classList.add("is-dragging");
+            element.classList.add("is-dragging");
             document.body.classList.add("is-composer-dragging");
           }
           if (group) {
             group.forEach((part) => {
               part.entry.x = clamp(part.x + (dx / rect.width) * 100, 3, 97);
               part.entry.y = clamp(part.y + (dy / rect.height) * 100, 5, 95);
-              if (!part.el) return;
-              part.el.style.left = part.entry.x + "%";
-              part.el.style.top = part.entry.y + "%";
+              if (!part.element) return;
+              part.element.style.left = part.entry.x + "%";
+              part.element.style.top = part.entry.y + "%";
             });
             return;
           }
           item.x = clamp(originX + (dx / rect.width) * 100, 3, 97);
           item.y = clamp(originY + (dy / rect.height) * 100, 5, 95);
-          el.style.left = item.x + "%";
-          el.style.top = item.y + "%";
-          positionActions(item, el);
+          element.style.left = item.x + "%";
+          element.style.top = item.y + "%";
+          positionActions(item, element);
         };
         const up = (ev) => {
           if (ev.pointerId !== pointerId) return;
-          el.removeEventListener("pointermove", move);
-          el.removeEventListener("pointerup", up);
-          el.removeEventListener("pointercancel", up);
-          el.classList.remove("is-dragging");
+          element.removeEventListener("pointermove", move);
+          element.removeEventListener("pointerup", up);
+          element.removeEventListener("pointercancel", up);
+          element.classList.remove("is-dragging");
           document.body.classList.remove("is-composer-dragging");
           if (!moved) history.pop();
           updateSend();
         };
-        el.addEventListener("pointermove", move);
-        el.addEventListener("pointerup", up);
-        el.addEventListener("pointercancel", up);
+        element.addEventListener("pointermove", move);
+        element.addEventListener("pointerup", up);
+        element.addEventListener("pointercancel", up);
       });
 
-      el.addEventListener("keydown", (event) => {
-        if (event.target !== el) return;
+      element.addEventListener("keydown", (event) => {
+        if (event.target !== element) return;
         const step = event.shiftKey ? 5 : 1.5;
         const moves = {
           ArrowLeft: [-step, 0],
@@ -758,8 +768,8 @@ if (document.body.dataset.shop === "true") {
           snapshot();
           item.x = clamp(item.x + moves[event.key][0], 3, 97);
           item.y = clamp(item.y + moves[event.key][1], 5, 95);
-          el.style.left = item.x + "%";
-          el.style.top = item.y + "%";
+          element.style.left = item.x + "%";
+          element.style.top = item.y + "%";
           select(item.id);
           updateSend();
         } else if (event.key === "Delete" || event.key === "Backspace") {
@@ -773,14 +783,14 @@ if (document.body.dataset.shop === "true") {
       });
 
       actions.addEventListener("click", (event) => {
-        const act = event.target.closest("button")?.dataset.act;
-        if (!act) return;
+        const action = event.target.closest("button")?.dataset.action;
+        if (!action) return;
         event.stopPropagation();
-        if (act === "del") removeItem(item);
-        else scaleItem(item, act === "inc" ? 0.15 : -0.15);
+        if (action === "delete") removeItem(item);
+        else scaleItem(item, action === "inc" ? 0.15 : -0.15);
       });
 
-      return el;
+      return element;
     }
 
     function _flashPreview() {}
@@ -814,7 +824,7 @@ if (document.body.dataset.shop === "true") {
     }
 
     function renderAll() {
-      composerStage.querySelectorAll(".composer-item").forEach((el) => el.remove());
+      composerStage.querySelectorAll(".composer-item").forEach((element) => element.remove());
       items.forEach((item) => {
         item.color = item.color || elementColor;
         if (item.type !== "text") item.src = srcFor(item.type, item.color);
@@ -836,9 +846,9 @@ if (document.body.dataset.shop === "true") {
       } else {
         elementColor = color;
         composerStage.dataset.elcolor = color;
-        stickerGrid?.querySelectorAll(".sticker").forEach((btn) => {
-          const img = btn.querySelector("img");
-          if (img) img.src = srcFor(btn.dataset.type);
+        stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
+          const image = button.querySelector("img");
+          if (image) image.src = srcFor(button.dataset.type);
         });
         items.forEach((item) => applyItemColor(item, color));
       }
@@ -868,9 +878,9 @@ if (document.body.dataset.shop === "true") {
     }
 
     function itemRect(item) {
-      const el = nodeFor(item.id);
-      if (!el) return null;
-      const rect = el.getBoundingClientRect();
+      const element = nodeFor(item.id);
+      if (!element) return null;
+      const rect = element.getBoundingClientRect();
       if (rect.width < 1 || rect.height < 1) return null;
       return rect;
     }
@@ -922,10 +932,10 @@ if (document.body.dataset.shop === "true") {
 
     function updateSend() {
       if (!composerSend) return;
-      const bg = composerStage.dataset.bg || "rosa";
+      const background = composerStage.dataset.background || "rosa";
       const lines = [
         copy.text.t0531,
-        copy.text.t0532 + (BG_LABELS[bg] || bg),
+        copy.text.t0532 + (BACKGROUND_LABELS[background] || background),
         ...layoutLines(),
         copy.text.t0533,
         copy.text.t0534,
@@ -964,14 +974,14 @@ if (document.body.dataset.shop === "true") {
       { passive: false },
     );
 
-    function startTouchDrag(btn, startEvent) {
+    function startTouchDrag(button, startEvent) {
       const HOLD_MS = 180;
       const SLOP = 10;
       const FINGER_OFFSET = startEvent.pointerType === "touch" ? 54 : 0;
       const pointerId = startEvent.pointerId;
       const startX = startEvent.clientX;
       const startY = startEvent.clientY;
-      const data = { type: btn.dataset.type, label: btn.dataset.label };
+      const data = { type: button.dataset.type, label: button.dataset.label };
       let ghost = null;
       let active = false;
       let over = false;
@@ -990,15 +1000,15 @@ if (document.body.dataset.shop === "true") {
         touchDragActive = true;
         ghost = document.createElement("div");
         ghost.className = "composer-ghost";
-        const img = document.createElement("img");
-        img.src = srcFor(data.type);
-        img.alt = "";
-        ghost.appendChild(img);
+        const image = document.createElement("img");
+        image.src = srcFor(data.type);
+        image.alt = "";
+        ghost.appendChild(image);
         document.body.appendChild(ghost);
         document.body.classList.add("is-composer-dragging");
-        btn.classList.add("is-picked");
+        button.classList.add("is-picked");
         try {
-          btn.setPointerCapture(pointerId);
+          button.setPointerCapture(pointerId);
         } catch {}
         navigator.vibrate?.(12);
         placeGhost(startX, startY);
@@ -1011,7 +1021,7 @@ if (document.body.dataset.shop === "true") {
         window.removeEventListener("pointercancel", onCancel);
         touchDragActive = false;
         ghost?.remove();
-        btn.classList.remove("is-picked");
+        button.classList.remove("is-picked");
         composerStage.classList.remove("is-drop-target");
         document.body.classList.remove("is-composer-dragging");
       };
@@ -1048,22 +1058,22 @@ if (document.body.dataset.shop === "true") {
       timer = window.setTimeout(begin, HOLD_MS);
     }
 
-    stickerGrid?.querySelectorAll(".sticker").forEach((btn) => {
-      btn.addEventListener("pointerdown", (event) => {
+    stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
+      button.addEventListener("pointerdown", (event) => {
         lastPointerType = event.pointerType || "mouse";
         if (lastPointerType === "mouse") {
-          btn.draggable = true;
+          button.draggable = true;
           return;
         }
-        btn.draggable = false;
-        startTouchDrag(btn, event);
+        button.draggable = false;
+        startTouchDrag(button, event);
       });
 
-      btn.addEventListener("contextmenu", (event) => {
+      button.addEventListener("contextmenu", (event) => {
         if (lastPointerType !== "mouse") event.preventDefault();
       });
 
-      btn.addEventListener("dragstart", (event) => {
+      button.addEventListener("dragstart", (event) => {
         if (lastPointerType !== "mouse") {
           event.preventDefault();
           return;
@@ -1071,22 +1081,26 @@ if (document.body.dataset.shop === "true") {
         event.dataTransfer.setData(
           "application/json",
           JSON.stringify({
-            type: btn.dataset.type,
-            src: btn.dataset.src,
-            label: btn.dataset.label,
+            type: button.dataset.type,
+            src: button.dataset.src,
+            label: button.dataset.label,
           }),
         );
         event.dataTransfer.effectAllowed = "copy";
-        const img = btn.querySelector("img");
-        if (img)
-          event.dataTransfer.setDragImage(img, (img.width || 48) / 2, (img.height || 48) / 2);
+        const image = button.querySelector("img");
+        if (image)
+          event.dataTransfer.setDragImage(image, (image.width || 48) / 2, (image.height || 48) / 2);
       });
 
-      btn.addEventListener("dragend", () => composerStage.classList.remove("is-drop-target"));
+      button.addEventListener("dragend", () => composerStage.classList.remove("is-drop-target"));
 
-      btn.addEventListener("click", () => {
+      button.addEventListener("click", () => {
         if (performance.now() < suppressClickUntil) return;
-        addItem({ type: btn.dataset.type, src: btn.dataset.src, label: btn.dataset.label });
+        addItem({
+          type: button.dataset.type,
+          src: button.dataset.src,
+          label: button.dataset.label,
+        });
       });
     });
 
@@ -1178,19 +1192,20 @@ if (document.body.dataset.shop === "true") {
     });
 
     document
-      .getElementById("composer-bg-row")
+      .getElementById("composer-background-row")
       ?.querySelectorAll(".color-dot")
       .forEach((swatch) => {
         swatch.setAttribute("aria-pressed", String(swatch.classList.contains("is-active")));
         swatch.addEventListener("click", () => {
-          document.querySelectorAll("#composer-bg-row .color-dot").forEach((s) => {
+          document.querySelectorAll("#composer-background-row .color-dot").forEach((s) => {
             s.classList.remove("is-active");
             s.setAttribute("aria-pressed", "false");
           });
           swatch.classList.add("is-active");
           swatch.setAttribute("aria-pressed", "true");
-          composerStage.dataset.bg = swatch.dataset.bg || nearestStageBg(swatch.dataset.color);
-          const custom = document.querySelector("#composer-bg-row input[type=color]");
+          composerStage.dataset.background =
+            swatch.dataset.background || nearestStageBackground(swatch.dataset.color);
+          const custom = document.querySelector("#composer-background-row input[type=color]");
           if (custom && swatch.dataset.color) custom.value = swatch.dataset.color;
           updateSend();
         });
@@ -1198,7 +1213,7 @@ if (document.body.dataset.shop === "true") {
 
     document
       .getElementById("composer-color-row")
-      ?.querySelectorAll(".el-swatch")
+      ?.querySelectorAll(".element-swatch")
       .forEach((swatch) => {
         swatch.addEventListener("click", () =>
           applyElementColor(nearestStickerColor(swatch.dataset.color)),
@@ -1227,15 +1242,15 @@ if (document.body.dataset.shop === "true") {
         applyElementColor(named.name);
       });
     document
-      .querySelector("#composer-bg-row input[type=color]")
+      .querySelector("#composer-background-row input[type=color]")
       ?.addEventListener("input", (event) => {
         const value = event.target.value.toLowerCase();
-        document.querySelectorAll("#composer-bg-row .color-dot").forEach((dot) => {
+        document.querySelectorAll("#composer-background-row .color-dot").forEach((dot) => {
           const on = (dot.dataset.color || "").toLowerCase() === value;
           dot.classList.toggle("is-active", on);
           dot.setAttribute("aria-pressed", String(on));
         });
-        composerStage.dataset.bg = nearestStageBg(value);
+        composerStage.dataset.background = nearestStageBackground(value);
         composerStage.style.setProperty("--stage-custom", value);
         updateSend();
       });
@@ -1331,7 +1346,7 @@ if (document.body.dataset.shop === "true") {
       return best;
     }
 
-    function nearestStageBg(hex) {
+    function nearestStageBackground(hex) {
       const [hue, sat] = hslFromHex(hex);
       if (sat < 0.14) return "neutro";
       const names = { rosa: 338, azul: 202, verde: 152, lilas: 270 };
@@ -1349,8 +1364,8 @@ if (document.body.dataset.shop === "true") {
 
     window.__ateliePaintComposer = (picker, hex) => {
       if (picker.hasAttribute("data-composer-color")) applyElementColor(nearestStickerColor(hex));
-      if (picker.hasAttribute("data-composer-bg")) {
-        composerStage.dataset.bg = nearestStageBg(hex);
+      if (picker.hasAttribute("data-composer-background")) {
+        composerStage.dataset.background = nearestStageBackground(hex);
         updateSend();
       }
     };
@@ -1382,10 +1397,10 @@ if (document.body.dataset.shop === "true") {
         button.disabled = !enabled;
         if (enabled) {
           wrap.removeAttribute("data-tip");
-          wrap.removeAttribute("data-tip-pos");
+          wrap.removeAttribute("data-tip-position");
         } else {
           wrap.dataset.tip = reason;
-          wrap.dataset.tipPos = "bottom";
+          wrap.dataset.tipPosition = "bottom";
         }
       };
       setTool("composer-undo", items.length > 0 && history.length > 0, copy.text.t0535);
@@ -1431,7 +1446,7 @@ if (document.body.dataset.shop === "true") {
     function paintStageBackground(ctx, width, height) {
       const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
       const stops =
-        STAGE_BACKGROUNDS[theme][composerStage.dataset.bg || "rosa"] ||
+        STAGE_BACKGROUNDS[theme][composerStage.dataset.background || "rosa"] ||
         STAGE_BACKGROUNDS[theme].rosa;
       const cx = width * 0.28;
       const cy = height * 0.18;
@@ -1456,8 +1471,8 @@ if (document.body.dataset.shop === "true") {
     }
 
     function drawStageItem(ctx, item) {
-      const el = nodeFor(item.id);
-      if (!el) return;
+      const element = nodeFor(item.id);
+      if (!element) return;
       const stage = composerStage.getBoundingClientRect();
       const scale = item.scale || 1;
       ctx.save();
@@ -1467,7 +1482,7 @@ if (document.body.dataset.shop === "true") {
       ctx.shadowBlur = 16;
       ctx.shadowOffsetY = 10;
       if (item.type === "text") {
-        const span = el.querySelector(".item-text");
+        const span = element.querySelector(".item-text");
         const box = span.getBoundingClientRect();
         const style = getComputedStyle(span);
         const width = box.width / scale;
@@ -1485,9 +1500,9 @@ if (document.body.dataset.shop === "true") {
         ctx.textBaseline = "middle";
         ctx.fillText(item.text, 0, 0);
       } else {
-        const img = el.querySelector("img");
-        if (!img) return ctx.restore();
-        const box = img.getBoundingClientRect();
+        const image = element.querySelector("img");
+        if (!image) return ctx.restore();
+        const box = image.getBoundingClientRect();
         const width = box.width / scale;
         const height = box.height / scale;
         const drawable = rasterReady.get(item.src);
@@ -1631,8 +1646,8 @@ if (document.body.dataset.shop === "true") {
       }
     }
 
-    stickerGrid?.querySelectorAll(".sticker").forEach((btn) => {
-      if (btn.dataset.src) primeRaster(btn.dataset.src).catch(() => {});
+    stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
+      if (button.dataset.src) primeRaster(button.dataset.src).catch(() => {});
     });
 
     document.getElementById("composer-download")?.addEventListener("click", downloadStageImage);
@@ -1642,8 +1657,10 @@ if (document.body.dataset.shop === "true") {
     syncComposerActions();
   }
 
-  const faqItems = [...document.querySelectorAll(".faq-item")];
-  faqItems.forEach((details) => {
+  const frequentlyAskedQuestionsItems = [
+    ...document.querySelectorAll(".frequently-asked-questions-item"),
+  ];
+  frequentlyAskedQuestionsItems.forEach((details) => {
     const summary = details.querySelector("summary");
     const content = details.querySelector(copy.text.t0543);
     if (!summary || !content) return;
@@ -1676,7 +1693,7 @@ if (document.body.dataset.shop === "true") {
       event.preventDefault();
       const opening = !expanded;
       if (opening) {
-        faqItems.forEach((other) => {
+        frequentlyAskedQuestionsItems.forEach((other) => {
           if (other !== details && other.open) other.querySelector("summary")?.click();
         });
       }
@@ -1877,39 +1894,39 @@ if (document.body.dataset.shop === "true") {
   });
 
   const customSelect = document.querySelector(".custom-select");
-  const customSelectBtn = document.getElementById("categoria");
+  const customSelectButton = document.getElementById("categoria");
   const customSelectList = document.getElementById("categoria-list");
   const customSelectInput = customSelect?.querySelector('input[name="categoria"]');
 
   function closeCustomSelect() {
-    if (!customSelect || !customSelectBtn || !customSelectList) return;
+    if (!customSelect || !customSelectButton || !customSelectList) return;
     customSelect.classList.remove("is-open");
-    customSelectBtn.setAttribute("aria-expanded", "false");
+    customSelectButton.setAttribute("aria-expanded", "false");
     customSelectList.hidden = true;
   }
 
   function openCustomSelect() {
-    if (!customSelect || !customSelectBtn || !customSelectList) return;
+    if (!customSelect || !customSelectButton || !customSelectList) return;
     customSelect.classList.add("is-open");
-    customSelectBtn.setAttribute("aria-expanded", "true");
+    customSelectButton.setAttribute("aria-expanded", "true");
     customSelectList.hidden = false;
     const current = customSelectList.querySelector('[aria-selected="true"]');
     current?.focus();
   }
 
   function chooseCustomOption(option) {
-    if (!option || !customSelectBtn || !customSelectInput || !customSelectList) return;
+    if (!option || !customSelectButton || !customSelectInput || !customSelectList) return;
     customSelectList.querySelectorAll('[role="option"]').forEach((item) => {
       item.setAttribute("aria-selected", String(item === option));
     });
-    customSelectBtn.textContent = option.textContent;
+    customSelectButton.textContent = option.textContent;
     customSelectInput.value = option.dataset.value || option.textContent;
     closeCustomSelect();
-    customSelectBtn.focus();
+    customSelectButton.focus();
   }
 
-  customSelectBtn?.addEventListener("click", () => {
-    if (customSelectBtn.getAttribute("aria-expanded") === "true") closeCustomSelect();
+  customSelectButton?.addEventListener("click", () => {
+    if (customSelectButton.getAttribute("aria-expanded") === "true") closeCustomSelect();
     else openCustomSelect();
   });
 
@@ -1918,7 +1935,7 @@ if (document.body.dataset.shop === "true") {
     if (option) chooseCustomOption(option);
   });
 
-  customSelectBtn?.addEventListener("keydown", (event) => {
+  customSelectButton?.addEventListener("keydown", (event) => {
     if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       openCustomSelect();
@@ -1980,13 +1997,13 @@ if (document.body.dataset.shop === "true") {
       line(copy.text.t0622, value("estado")),
     ];
 
-    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
     window.open(url, "_blank", "noopener");
   });
 
-  const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
+  const yearElement = document.getElementById("year");
+  if (yearElement) {
+    yearElement.textContent = String(new Date().getFullYear());
   }
 
   const cartToggle = document.getElementById("cart-toggle");
@@ -2030,11 +2047,11 @@ if (document.body.dataset.shop === "true") {
     const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
     if (Array.isArray(saved)) {
       cart = saved
-        .filter((item) => item && item.name && item.qty > 0)
+        .filter((item) => item && item.name && item.quantity > 0)
         .map((item) => ({
           name: String(item.name),
           price: item.price && item.price !== copy.text.t0422 ? String(item.price) : "",
-          qty: Math.min(99, Math.max(1, Number(item.qty) || 1)),
+          quantity: Math.min(99, Math.max(1, Number(item.quantity) || 1)),
           image: typeof item.image === "string" ? item.image : "",
           imageAlt: typeof item.imageAlt === "string" ? item.imageAlt : "",
           personName: typeof item.personName === "string" ? item.personName : "",
@@ -2055,44 +2072,44 @@ if (document.body.dataset.shop === "true") {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  function showTipEl(el) {
-    if (!el) return;
-    window.clearTimeout(el._tipTimer);
-    const token = (el._tipToken || 0) + 1;
-    el._tipToken = token;
-    el.hidden = false;
+  function showTipElement(element) {
+    if (!element) return;
+    window.clearTimeout(element._tipTimer);
+    const token = (element._tipToken || 0) + 1;
+    element._tipToken = token;
+    element.hidden = false;
     if (prefersReduce()) {
-      el.classList.add("is-in");
+      element.classList.add("is-in");
       return;
     }
-    el.classList.remove("is-in");
+    element.classList.remove("is-in");
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        if (el._tipToken !== token) return;
-        el.classList.add("is-in");
+        if (element._tipToken !== token) return;
+        element.classList.add("is-in");
       });
     });
   }
 
-  function hideTipEl(el) {
-    if (!el || el.hidden) return;
-    window.clearTimeout(el._tipTimer);
-    el._tipToken = (el._tipToken || 0) + 1;
-    el.classList.remove("is-in");
+  function hideTipElement(element) {
+    if (!element || element.hidden) return;
+    window.clearTimeout(element._tipTimer);
+    element._tipToken = (element._tipToken || 0) + 1;
+    element.classList.remove("is-in");
     if (prefersReduce()) {
-      el.hidden = true;
+      element.hidden = true;
       return;
     }
-    el._tipTimer = window.setTimeout(() => {
-      if (!el.classList.contains("is-in")) el.hidden = true;
+    element._tipTimer = window.setTimeout(() => {
+      if (!element.classList.contains("is-in")) element.hidden = true;
     }, 160);
   }
 
-  function bump(el) {
-    if (!el || prefersReduce()) return;
-    el.classList.remove("is-bump");
-    void el.offsetWidth;
-    el.classList.add("is-bump");
+  function bump(element) {
+    if (!element || prefersReduce()) return;
+    element.classList.remove("is-bump");
+    void element.offsetWidth;
+    element.classList.add("is-bump");
   }
 
   let lastCartTotal = null;
@@ -2104,7 +2121,7 @@ if (document.body.dataset.shop === "true") {
   }
 
   function cartTotal() {
-    return cart.reduce((sum, item) => sum + item.qty, 0);
+    return cart.reduce((sum, item) => sum + item.quantity, 0);
   }
 
   let _freightNote = "";
@@ -2135,7 +2152,7 @@ if (document.body.dataset.shop === "true") {
 
   function lineReais(item) {
     if (!item.price || item.price === copy.text.t0422) return 0;
-    return parseReais(item.price) * (item.qty || 1);
+    return parseReais(item.price) * (item.quantity || 1);
   }
 
   function couponActive() {
@@ -2184,7 +2201,7 @@ if (document.body.dataset.shop === "true") {
       const money = lineReais(item);
       if (unit) lines.push(copy.text.t0558 + formatReais(unit));
       if (money) lines.push(copy.text.t0559 + formatReais(money));
-      lines.push(copy.text.t0560 + item.qty);
+      lines.push(copy.text.t0560 + item.quantity);
     });
     const kitsTotal = cart.reduce((sum, item) => sum + lineReais(item), 0);
     if (kitsTotal) {
@@ -2200,10 +2217,10 @@ if (document.body.dataset.shop === "true") {
     const card = [...document.querySelectorAll(".product-card")].find(
       (node) => node.querySelector("h3")?.textContent.trim() === name,
     );
-    const img = card?.querySelector(".product-art");
+    const image = card?.querySelector(".product-art");
     return {
-      src: img?.getAttribute("src") || "",
-      alt: img?.getAttribute("alt") || "",
+      src: image?.getAttribute("src") || "",
+      alt: image?.getAttribute("alt") || "",
     };
   }
 
@@ -2298,37 +2315,37 @@ if (document.body.dataset.shop === "true") {
         .map((part) => (part || "").trim())
         .filter(Boolean)
         .join(" · ");
-      const personEl = row.querySelector(".cart-person");
-      personEl.textContent = person;
-      personEl.hidden = !person;
+      const personElement = row.querySelector(".cart-person");
+      personElement.textContent = person;
+      personElement.hidden = !person;
       if ((item.notes || "").trim()) {
         const note = document.createElement("span");
         note.className = "cart-notes";
         note.textContent = copy.text.t0557;
-        personEl.after(note);
+        personElement.after(note);
       }
-      const qty = row.querySelector(".cart-qty span");
-      qty.textContent = String(packOf(item));
+      const quantity = row.querySelector(".cart-quantity span");
+      quantity.textContent = String(packOf(item));
       if (flags && flags.tickIndex === index && !prefersReduce())
-        qty.classList.add(flags.tickDir === "down" ? "is-down" : "is-up");
+        quantity.classList.add(flags.tickDirection === "down" ? "is-down" : "is-up");
       row.dataset.index = String(index);
       cartList.appendChild(row);
     });
     const kitsTotal = cart.reduce((sum, item) => sum + lineReais(item), 0);
     const foot = document.querySelector(".cart-foot");
     if (foot) {
-      let totalEl = foot.querySelector(".cart-total");
-      if (!totalEl) {
-        totalEl = document.createElement("p");
-        totalEl.className = "cart-total";
-        totalEl.innerHTML = copy.text.t0569;
+      let totalElement = foot.querySelector(".cart-total");
+      if (!totalElement) {
+        totalElement = document.createElement("p");
+        totalElement.className = "cart-total";
+        totalElement.innerHTML = copy.text.t0569;
       }
-      const totalLabel = totalEl.querySelector(copy.text.t0570);
+      const totalLabel = totalElement.querySelector(copy.text.t0570);
       if (totalLabel) totalLabel.textContent = copy.text.t0642;
       const freight = foot.querySelector(".freight");
-      if (freight) freight.after(totalEl);
-      else foot.append(totalEl);
-      const box = totalEl.querySelector(".cart-total-values");
+      if (freight) freight.after(totalElement);
+      else foot.append(totalElement);
+      const box = totalElement.querySelector(".cart-total-values");
       if (box) {
         if (couponActive() && kitsTotal) {
           box.innerHTML = copy.text.t0571;
@@ -2339,7 +2356,7 @@ if (document.body.dataset.shop === "true") {
           box.querySelector("strong").textContent = formatReais(kitsTotal);
         }
       }
-      totalEl.hidden = kitsTotal === 0;
+      totalElement.hidden = kitsTotal === 0;
     }
     syncSheetDeal();
     if (cartEmpty) cartEmpty.hidden = cart.length > 0;
@@ -2352,7 +2369,7 @@ if (document.body.dataset.shop === "true") {
       cartSend.setAttribute("aria-disabled", "true");
     } else {
       const extra = window.__atelieThemeText ? `\n\n${window.__atelieThemeText}` : "";
-      cartSend.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(cartMessage() + extra)}`;
+      cartSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cartMessage() + extra)}`;
       cartSend.setAttribute("aria-disabled", "false");
     }
     if (window.__atelieOrdersReady) refreshOrderLinks();
@@ -2369,8 +2386,8 @@ if (document.body.dataset.shop === "true") {
 
   function refreshOrderLinks() {
     const text = orderText();
-    document.querySelectorAll(".js-order-wa").forEach((link) => {
-      link.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text || EMPTY_ORDER)}`;
+    document.querySelectorAll(".javascript-order-whatsapp").forEach((link) => {
+      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || EMPTY_ORDER)}`;
       link.removeAttribute("aria-disabled");
     });
     const composerSend = document.getElementById("composer-send");
@@ -2379,7 +2396,7 @@ if (document.body.dataset.shop === "true") {
         composerSend.removeAttribute("href");
         composerSend.setAttribute("aria-disabled", "true");
       } else {
-        composerSend.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+        composerSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
         composerSend.setAttribute("aria-disabled", "false");
       }
     }
@@ -2409,7 +2426,7 @@ if (document.body.dataset.shop === "true") {
       wrap.classList.toggle("has-tip", empty);
       if (empty) {
         wrap.dataset.tip = copy.text.t0573;
-        wrap.dataset.tipPos = "bottom";
+        wrap.dataset.tipPosition = "bottom";
       } else wrap.removeAttribute("data-tip");
     }
     if (cartClear) cartClear.title = empty ? copy.text.t0573 : "";
@@ -2486,15 +2503,15 @@ if (document.body.dataset.shop === "true") {
     if (cartClear?.dataset.undo === "1") clearUndoState();
     const found = cart.find((item) => item.name === name && samePersonal(item, person));
     if (found) {
-      found.qty = Math.min(99, found.qty + 1);
+      found.quantity = Math.min(99, found.quantity + 1);
       if (image) found.image = image;
       if (imageAlt) found.imageAlt = imageAlt;
-      saveCart({ tickIndex: cart.indexOf(found), tickDir: "up" });
+      saveCart({ tickIndex: cart.indexOf(found), tickDirection: "up" });
     } else {
       cart.push({
         name,
         price: price && price !== copy.text.t0422 ? price : "",
-        qty: 1,
+        quantity: 1,
         image: image || "",
         imageAlt: imageAlt || "",
         personName: person.name || "",
@@ -2565,7 +2582,7 @@ if (document.body.dataset.shop === "true") {
   cartEdge.className = "cart-edge";
   cartEdge.setAttribute("aria-label", copy.text.t0021);
   cartEdge.dataset.tip = copy.text.t0021;
-  cartEdge.dataset.tipPos = "left";
+  cartEdge.dataset.tipPosition = "left";
   cartEdge.innerHTML =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"/><circle cx="10" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   cartEdge.addEventListener("click", (event) => {
@@ -2593,9 +2610,9 @@ if (document.body.dataset.shop === "true") {
       cartPanel.classList.remove("is-open");
       void cartPanel.offsetWidth;
       cartPanel.classList.add("is-open");
-      cartList?.querySelectorAll(".cart-item").forEach((row, i) => {
+      cartList?.querySelectorAll(".cart-item").forEach((row, index) => {
         row.classList.remove("is-in");
-        row.style.animationDelay = `${Math.min(i, 6) * 45}ms`;
+        row.style.animationDelay = `${Math.min(index, 6) * 45}ms`;
         void row.offsetWidth;
         row.classList.add("is-in");
       });
@@ -2603,7 +2620,7 @@ if (document.body.dataset.shop === "true") {
     if (cartClose && document.activeElement === cartClose) cartClose.blur();
     if (pageTipHost === cartClose) {
       pageTipHost = null;
-      hideTipEl(pageTip);
+      hideTipElement(pageTip);
     }
   }
 
@@ -2679,9 +2696,9 @@ if (document.body.dataset.shop === "true") {
   let genderReady = Promise.resolve();
 
   async function primeGender(form) {
-    const img = document.querySelector(".product-stage img.product-photo");
-    if (!form || !img) return;
-    const src = img.getAttribute("src");
+    const image = document.querySelector(".product-stage image.product-photo");
+    if (!form || !image) return;
+    const src = image.getAttribute("src");
     if (!src || form.querySelector("[name=person-gender]:checked")) return;
     let raw = productSvgCache.get(src);
     if (!raw) {
@@ -2813,7 +2830,7 @@ if (document.body.dataset.shop === "true") {
     if (!hex) return;
     const [hue, sat] = hslFromHex(hex);
     svg.querySelectorAll(copy.text.t0574).forEach((grad) => {
-      if (grad.id !== "bg" && !/(^|-)bg$/i.test(grad.id)) return;
+      if (grad.id !== "background" && !/(^|-)background$/i.test(grad.id)) return;
       grad.querySelectorAll("stop").forEach((stop) => {
         const current = stop.getAttribute("stop-color") || "#f6c0d4";
         const parts = hslFromHex(current);
@@ -2830,13 +2847,13 @@ if (document.body.dataset.shop === "true") {
 
   function productArtState() {
     const form = document.querySelector(".product-personal");
-    const img = document.querySelector(".product-stage img.product-photo");
-    if (!form || !img) return null;
+    const image = document.querySelector(".product-stage image.product-photo");
+    if (!form || !image) return null;
     return {
-      src: img.getAttribute("src"),
+      src: image.getAttribute("src"),
       color: (form.querySelector("[name=person-color]")?.value || "#e2588a").toLowerCase(),
-      bg: (() => {
-        const input = form.querySelector("[name=person-bg]");
+      background: (() => {
+        const input = form.querySelector("[name=person-background]");
         return input && input.dataset.touched === "1" ? input.value.toLowerCase() : "";
       })(),
       units: form.querySelector("[name=person-units]:checked")?.value || "10",
@@ -2848,7 +2865,7 @@ if (document.body.dataset.shop === "true") {
   }
 
   function artKey(state) {
-    return `${state.src}|${state.color}|${state.bg}|${state.units}|${state.theme}`;
+    return `${state.src}|${state.color}|${state.background}|${state.units}|${state.theme}`;
   }
 
   function writeArtCopy(svg, state) {
@@ -2990,14 +3007,14 @@ if (document.body.dataset.shop === "true") {
     parent.appendChild(mark);
   }
 
-  function addQtyBubble(svg, state) {
+  function addQuantityBubble(svg, state) {
     const color = state.color || "#e2588a";
     const width = svg.viewBox.baseVal.width || 560;
     const anchor = svgNode(svg, "g");
-    anchor.setAttribute("class", "art-qty-anchor");
+    anchor.setAttribute("class", "art-quantity-anchor");
     anchor.setAttribute("transform", `translate(${width - 58} 58)`);
     const bubble = svgNode(svg, "g");
-    bubble.setAttribute("class", "art-qty");
+    bubble.setAttribute("class", "art-quantity");
     const circle = svgNode(svg, "circle");
     circle.setAttribute("r", "26");
     circle.setAttribute("fill", "#fffdfb");
@@ -3080,7 +3097,7 @@ if (document.body.dataset.shop === "true") {
     note.setAttribute("display", state.notes ? "" : "none");
     group.appendChild(note);
     (local ? face.parentNode : svg).appendChild(group);
-    addQtyBubble(svg, state);
+    addQuantityBubble(svg, state);
     writeArtCopy(svg, state);
   }
 
@@ -3115,10 +3132,10 @@ if (document.body.dataset.shop === "true") {
     const doc = new DOMParser().parseFromString(recolorSvgText(raw, fresh.color), "image/svg+xml");
     const svg = doc.documentElement;
     if (!svg || svg.tagName.toLowerCase() !== "svg") return;
-    paintSvgBackground(svg, fresh.bg);
+    paintSvgBackground(svg, fresh.background);
     svg.querySelectorAll("script").forEach((node) => node.remove());
     svg.setAttribute("class", "product-photo product-art-live");
-    svg.setAttribute("role", "img");
+    svg.setAttribute("role", "image");
     const artAlt =
       stage.querySelector("img.product-photo")?.getAttribute("alt") ||
       fresh.name ||
@@ -3140,12 +3157,12 @@ if (document.body.dataset.shop === "true") {
     const name = form.querySelector("[name=person-name]")?.value.trim() || "";
     const age = form.querySelector("[name=person-age]")?.value.trim() || "";
     const theme = form.querySelector("[name=person-theme]")?.value.trim() || "";
-    const nameEl = stage.querySelector("[data-cap=name]");
-    const ageEl = stage.querySelector("[data-cap=age]");
-    const themeEl = stage.querySelector("[data-cap=theme]");
-    if (nameEl) nameEl.textContent = name;
-    if (ageEl) ageEl.textContent = age;
-    if (themeEl) themeEl.textContent = theme;
+    const nameElement = stage.querySelector("[data-caption=name]");
+    const ageElement = stage.querySelector("[data-caption=age]");
+    const themeElement = stage.querySelector("[data-caption=theme]");
+    if (nameElement) nameElement.textContent = name;
+    if (ageElement) ageElement.textContent = age;
+    if (themeElement) themeElement.textContent = theme;
     stage.querySelector(".product-caption")?.classList.toggle("is-empty", !(name || age || theme));
     scheduleProductArt();
   }
@@ -3190,14 +3207,14 @@ if (document.body.dataset.shop === "true") {
     scheduleProductArt();
   });
 
-  document.querySelectorAll("button.btn-buy-wa").forEach((button) => {
+  document.querySelectorAll("button.button-buy-whatsapp").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
       const root = button.closest(".product-card, .product-detail");
       const name = root?.querySelector(copy.text.t0585)?.textContent.trim();
       const price = root?.querySelector(".price-value")?.textContent.trim();
-      const img = root?.querySelector(".product-art, .product-photo");
+      const image = root?.querySelector(".product-art, .product-photo");
       const form = root?.querySelector(".product-personal");
       const person = {
         name: form?.querySelector("[name=person-name]")?.value.trim() || "",
@@ -3213,23 +3230,23 @@ if (document.body.dataset.shop === "true") {
       addKit(
         name,
         price,
-        assetPath(img?.currentSrc || img?.src || img?.getAttribute("src") || ""),
-        img?.alt || name,
+        assetPath(image?.currentSrc || image?.src || image?.getAttribute("src") || ""),
+        image?.alt || name,
         person,
       );
-      flyProductToCart(img || root);
+      flyProductToCart(image || root);
       if (sessionStorage.getItem("atelie-cart-opened") === "1") return;
       sessionStorage.setItem("atelie-cart-opened", "1");
       if (cartPanel?.hidden) openCart();
     });
   });
 
-  function flyProductToCart(fromEl) {
-    if (prefersReduce() || !fromEl || !cartToggle || !fromEl.animate) return;
-    const start = fromEl.getBoundingClientRect();
+  function flyProductToCart(fromElement) {
+    if (prefersReduce() || !fromElement || !cartToggle || !fromElement.animate) return;
+    const start = fromElement.getBoundingClientRect();
     const end = cartToggle.getBoundingClientRect();
     if (start.width < 2 || start.height < 2) return;
-    const ghost = fromEl.cloneNode(true);
+    const ghost = fromElement.cloneNode(true);
     ghost.classList.add("cart-fly");
     ghost.removeAttribute("id");
     const sx = start.left + start.width / 2;
@@ -3271,7 +3288,7 @@ if (document.body.dataset.shop === "true") {
   function syncCartTip() {
     if (!cartToggle) return;
     cartToggle.setAttribute("data-tip", copy.text.t0021);
-    cartToggle.setAttribute("data-tip-pos", "bottom");
+    cartToggle.setAttribute("data-tip-position", "bottom");
   }
   syncCartTip();
   window.addEventListener("resize", syncCartTip);
@@ -3395,9 +3412,9 @@ if (document.body.dataset.shop === "true") {
     input.addEventListener("input", () => {
       const next = normalizeCoupon(input.value);
       if (input.value === next) return;
-      const pos = input.selectionStart;
+      const position = input.selectionStart;
       input.value = next;
-      if (pos != null) input.setSelectionRange(pos, pos);
+      if (position != null) input.setSelectionRange(position, position);
     });
     input.addEventListener("keydown", (event) => {
       if (event.key !== "Enter") return;
@@ -3440,7 +3457,7 @@ if (document.body.dataset.shop === "true") {
   });
 
   cartList?.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-act]");
+    const button = event.target.closest("button[data-action]");
     const row = button?.closest(".cart-item");
     if (!button || !row) return;
     const index = Number(row.dataset.index);
@@ -3448,13 +3465,13 @@ if (document.body.dataset.shop === "true") {
     if (!item) return;
     const packs = [10, 25, 50, 100];
     const packAt = packs.indexOf(packOf(item));
-    if (button.dataset.act === "inc" && packAt < packs.length - 1) {
+    if (button.dataset.action === "inc" && packAt < packs.length - 1) {
       item.units = String(packs[packAt + 1]);
-      saveCart({ tickIndex: index, tickDir: "up" });
-    } else if (button.dataset.act === "dec" && packAt > 0) {
+      saveCart({ tickIndex: index, tickDirection: "up" });
+    } else if (button.dataset.action === "dec" && packAt > 0) {
       item.units = String(packs[packAt - 1]);
-      saveCart({ tickIndex: index, tickDir: "down" });
-    } else if (button.dataset.act === "remove" || button.dataset.act === "dec") {
+      saveCart({ tickIndex: index, tickDirection: "down" });
+    } else if (button.dataset.action === "remove" || button.dataset.action === "dec") {
       const snapshotName = item.name;
       if (prefersReduce()) {
         cart.splice(index, 1);
@@ -3582,7 +3599,7 @@ if (document.body.dataset.shop === "true") {
     document.querySelectorAll(".freight-result").forEach((result) => {
       result.textContent = copy.text.t0604;
     });
-    document.querySelectorAll(".freight .btn").forEach((button) => {
+    document.querySelectorAll(".freight .button").forEach((button) => {
       button.disabled = true;
     });
     const started = Date.now();
@@ -3634,10 +3651,10 @@ if (document.body.dataset.shop === "true") {
     button.disabled = !enabled;
     if (enabled) {
       wrap.removeAttribute("data-tip");
-      wrap.removeAttribute("data-tip-pos");
+      wrap.removeAttribute("data-tip-position");
     } else {
       wrap.dataset.tip = reason;
-      wrap.dataset.tipPos = "top";
+      wrap.dataset.tipPosition = "top";
     }
   }
 
@@ -3715,7 +3732,7 @@ if (document.body.dataset.shop === "true") {
     const footer = document.querySelector(".footer");
     const main = document.querySelector("main");
     const headerH = header ? header.offsetHeight : 0;
-    document.documentElement.style.setProperty("--header-h", `${headerH}px`);
+    document.documentElement.style.setProperty("--header-height", `${headerH}px`);
     if (!footer || !main) return;
     const footerH = footer.offsetHeight;
     document.documentElement.style.setProperty("--footer-offset", `${footerH}px`);
@@ -3748,9 +3765,9 @@ if (document.body.dataset.shop === "true") {
   });
   syncToTop();
 
-  document.querySelectorAll(".js-order-wa").forEach((link) => {
+  document.querySelectorAll(".javascript-order-whatsapp").forEach((link) => {
     if (!link.getAttribute("href") || link.getAttribute("href") === "#") {
-      link.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(EMPTY_ORDER)}`;
+      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(EMPTY_ORDER)}`;
     }
   });
 
@@ -3758,7 +3775,7 @@ if (document.body.dataset.shop === "true") {
     button.addEventListener("click", () => {
       const text = copy.text.t0608;
       window.open(
-        `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`,
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
         "_blank",
         "noopener",
       );
@@ -3821,22 +3838,22 @@ if (document.body.dataset.shop === "true") {
     track.dataset.looped = "1";
   });
 
-  const SHEET_BG = {
+  const SHEET_BACKGROUND = {
     rosa: "#e2588a",
     azul: "#24729e",
     dourado: "#d2992f",
     lilas: "#7a5ea7",
   };
 
-  document.querySelectorAll("[data-sheet-bg]").forEach((row) => {
+  document.querySelectorAll("[data-sheet-background]").forEach((row) => {
     const form = row.closest("form");
-    const input = form?.querySelector("[name=person-bg]");
-    row.querySelectorAll(".bg-swatch").forEach((swatch) => {
+    const input = form?.querySelector("[name=person-background]");
+    row.querySelectorAll(".background-swatch").forEach((swatch) => {
       swatch.addEventListener("click", () => {
         if (!input) return;
-        input.value = SHEET_BG[swatch.dataset.bg] || "";
+        input.value = SHEET_BACKGROUND[swatch.dataset.background] || "";
         input.dataset.touched = "1";
-        row.querySelectorAll(".bg-swatch").forEach((other) => {
+        row.querySelectorAll(".background-swatch").forEach((other) => {
           const on = other === swatch;
           other.classList.toggle("is-active", on);
           other.setAttribute("aria-pressed", String(on));
@@ -3869,7 +3886,7 @@ if (document.body.dataset.shop === "true") {
     const spaceAbove = rect.top;
     const spaceBelow = window.innerHeight - rect.bottom;
     const footerIcon = Boolean(pageTipHost.closest(".footer-social"));
-    let above = footerIcon || pageTipHost.getAttribute("data-tip-pos") !== "bottom";
+    let above = footerIcon || pageTipHost.getAttribute("data-tip-position") !== "bottom";
     if (
       pageTipHost.id === "cart-close" ||
       pageTipHost.id === "cart-toggle" ||
@@ -3879,9 +3896,9 @@ if (document.body.dataset.shop === "true") {
     if (above && spaceAbove < tipHeight + 16) above = false;
     else if (!above && spaceBelow < tipHeight + 16 && spaceAbove >= tipHeight + 16) above = true;
     const left =
-      pageTipHost.id === "cart-dock" || pageTipHost.getAttribute("data-tip-pos") === "left";
-    const right = pageTipHost.getAttribute("data-tip-pos") === "right";
-    pageTip.dataset.pos = right ? "right" : left ? "left" : above ? "" : "bottom";
+      pageTipHost.id === "cart-dock" || pageTipHost.getAttribute("data-tip-position") === "left";
+    const right = pageTipHost.getAttribute("data-tip-position") === "right";
+    pageTip.dataset.position = right ? "right" : left ? "left" : above ? "" : "bottom";
     pageTip.style.left = right
       ? `${rect.right + 10}px`
       : left
@@ -3902,7 +3919,7 @@ if (document.body.dataset.shop === "true") {
     pageTip.textContent = text;
     pageTip.hidden = false;
     placePageTip();
-    showTipEl(pageTip);
+    showTipElement(pageTip);
   }
 
   document.addEventListener("pointerover", (event) => {
@@ -3915,17 +3932,17 @@ if (document.body.dataset.shop === "true") {
     if (!host || host !== pageTipHost) return;
     if (event.relatedTarget && host.contains(event.relatedTarget)) return;
     pageTipHost = null;
-    hideTipEl(pageTip);
+    hideTipElement(pageTip);
   });
   document.addEventListener("focusout", (event) => {
     const host = event.target.closest?.("[data-tip]");
     if (!host || host !== pageTipHost) return;
     pageTipHost = null;
-    hideTipEl(pageTip);
+    hideTipElement(pageTip);
   });
   window.addEventListener("scroll", placePageTip, { passive: true, capture: true });
 
-  document.querySelectorAll("[data-sheet-bg]").forEach((row) => {
+  document.querySelectorAll("[data-sheet-background]").forEach((row) => {
     row.classList.add("color-picker");
     if (row.querySelector('input[type="color"]')) return;
     const label = document.createElement("label");
@@ -3936,8 +3953,8 @@ if (document.body.dataset.shop === "true") {
     const input = label.querySelector("input");
     const hexLabel = label.querySelector(".color-hex");
     const hidden =
-      row.parentElement?.querySelector("[name=person-bg]") ||
-      row.closest("form")?.querySelector("[name=person-bg]");
+      row.parentElement?.querySelector("[name=person-background]") ||
+      row.closest("form")?.querySelector("[name=person-background]");
     input?.addEventListener("input", () => {
       const color = input.value;
       row.style.setProperty("--picked", color);
@@ -3945,7 +3962,7 @@ if (document.body.dataset.shop === "true") {
       if (!hidden) return;
       hidden.value = color;
       hidden.dataset.touched = "1";
-      row.querySelectorAll(".bg-swatch").forEach((swatch) => {
+      row.querySelectorAll(".background-swatch").forEach((swatch) => {
         swatch.classList.remove("is-active");
         swatch.setAttribute("aria-pressed", "false");
       });

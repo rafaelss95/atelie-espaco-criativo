@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, test } from "vitest";
 import { markupProblems } from "#source/checks/markup-rules.ts";
 import { checkSourceRules } from "#source/checks/source-rules.ts";
 import { repositoryRoot } from "#tests/repository-root.ts";
@@ -39,16 +39,16 @@ const card = [
 ].join("\n");
 
 describe("source rules", () => {
-  it("accepts this repository", () => {
+  test("accepts this repository", () => {
     expect(checkSourceRules(repositoryRoot())).toEqual([]);
   });
 
-  it("accepts class selectors, variables, and rem", () => {
+  test("accepts class selectors, variables, and rem", () => {
     const root = writeTree({ "theme.css": card });
     expect(checkSourceRules(root)).toEqual([]);
   });
 
-  it("rejects comments, px, em, raw colors, extra fonts, and element selectors", () => {
+  test("rejects comments, px, em, raw colors, extra fonts, and element selectors", () => {
     const root = writeTree({
       "theme.css": [
         "/* note */",
@@ -78,7 +78,7 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("more than one keyframes"))).toBe(true);
   });
 
-  it("counts one animation in each of two files", () => {
+  test("counts one animation in each of two files", () => {
     const root = writeTree({
       "first.css": "@keyframes one { from { opacity: 1; } }\n.card { color: var(--ink); }\n",
       "second.css": "@keyframes two { from { opacity: 1; } }\n.card { color: var(--ink); }\n",
@@ -88,7 +88,7 @@ describe("source rules", () => {
     ).toBe(true);
   });
 
-  it("rejects interfaces, literal unions, comments, and visible text in TypeScript", () => {
+  test("rejects interfaces, literal unions, comments, and visible text in TypeScript", () => {
     const root = writeTree({
       "sample.ts": [
         "interface Sample {",
@@ -127,14 +127,14 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes(`${root}/source/copy.ts`))).toBe(false);
   });
 
-  it("rejects a line comment and a block comment", () => {
+  test("rejects a line comment and a block comment", () => {
     const line = writeTree({ "sample.ts": "const value = 1; // note\n" });
     const block = writeTree({ "sample.ts": "/* note */\nconst value = 1;\n" });
     expect(checkSourceRules(line).some((problem) => problem.includes("has a comment"))).toBe(true);
     expect(checkSourceRules(block).some((problem) => problem.includes("has a comment"))).toBe(true);
   });
 
-  it("rejects visible html and astro text, and reads astro style and frontmatter", () => {
+  test("rejects visible html and astro text, and reads astro style and frontmatter", () => {
     const root = writeTree({
       "page.html": [
         "<script>const value = 'Hello';</script>",
@@ -185,7 +185,7 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("plain.astro"))).toBe(false);
   });
 
-  it("reads border colors and selector functions", () => {
+  test("reads border colors and selector functions", () => {
     const root = writeTree({
       "theme.css": [
         "@import paper.css;",
@@ -214,11 +214,11 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("selector is not a class"))).toBe(true);
   });
 
-  it("leaves shopper copy out of the markup check", () => {
+  test("leaves shopper copy out of the markup check", () => {
     expect(markupProblems("/tmp/source/copy.ts", "<p>Hello</p>")).toEqual([]);
   });
 
-  it("rejects a relative import and accepts a subpath import", () => {
+  test("rejects a relative import and accepts a subpath import", () => {
     const neighbor = ["'.", "/neighbor.ts'"].join("");
     const paper = ['".', '/paper.css"'].join("");
     const relative = writeTree({
@@ -239,7 +239,7 @@ describe("source rules", () => {
     );
   });
 
-  it("rejects a blank line inside html and allows one in frontmatter", () => {
+  test("rejects a blank line inside html and allows one in frontmatter", () => {
     const blank = writeTree({
       "page.html": "<main>\n\n</main>\n",
       "page.astro": "---\nconst value = 1;\n---\n<section>\n\n</section>\n",
@@ -255,7 +255,15 @@ describe("source rules", () => {
     ).toBe(false);
   });
 
-  it("ignores an astro file whose frontmatter never closes", () => {
+  test("rejects an abbreviated class name", () => {
+    const name = ["b", "tn"].join("");
+    const root = writeTree({
+      "page.astro": `---\nconst value = 1;\n---\n<div class="${name}"></div>\n`,
+    });
+    expect(checkSourceRules(root).some((problem) => problem.includes("abbreviation"))).toBe(true);
+  });
+
+  test("ignores an astro file whose frontmatter never closes", () => {
     const root = writeTree({
       "page.astro": "---\nconst value = 1;\n<p>{copy.title}</p>\n",
     });

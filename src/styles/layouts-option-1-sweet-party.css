@@ -4,7 +4,7 @@
   --color-token-2:
     radial-gradient(circle at 10% 6%, #fdebf1 0%, transparent 28%),
     radial-gradient(circle at 90% 10%, #e8f6fd 0%, transparent 30%),
-    radial-gradient(circle at 50% 65%, #fff5dc 0%, transparent 36%), var(--bg);
+    radial-gradient(circle at 50% 65%, #fff5dc 0%, transparent 36%), var(--background);
   --color-token-3: #fff;
   --color-token-4: linear-gradient(90deg, #f9d5e0 0%, #fef1c9 50%, #d7eefb 100%);
   --color-token-5: #462f37;
@@ -81,7 +81,7 @@
   --color-token-69:
     radial-gradient(circle at 10% 6%, #3a2430 0%, transparent 28%),
     radial-gradient(circle at 90% 10%, #1b2c36 0%, transparent 30%),
-    radial-gradient(circle at 50% 65%, #2c2618 0%, transparent 36%), var(--bg);
+    radial-gradient(circle at 50% 65%, #2c2618 0%, transparent 36%), var(--background);
   --color-token-70: linear-gradient(90deg, #4a2834 0%, #3a311c 50%, #1c3342 100%);
   --color-token-71: #f7eef2;
   --color-token-72: rgba(26, 18, 22, 0.92);
@@ -124,7 +124,7 @@
   --color-token-109: rgba(32, 18, 24, 0.42);
   --color-token-110: rgba(8, 4, 6, 0.62);
   --color-token-111:
-    radial-gradient(circle at 0 0, var(--rose-soft) 0%, transparent 46%), var(--bg);
+    radial-gradient(circle at 0 0, var(--rose-soft) 0%, transparent 46%), var(--background);
   --color-token-112:
     radial-gradient(circle at 0.25rem 0.25rem, #fff 0.125rem, transparent 0.15rem),
     radial-gradient(circle at 0.75rem 0.25rem, #fff 0.125rem, transparent 0.15rem),
@@ -155,7 +155,7 @@
   --color-token-136:
     radial-gradient(circle at 12% 8%, #fdebf1 0%, transparent 32%),
     radial-gradient(circle at 88% 12%, #e8f6fd 0%, transparent 34%),
-    radial-gradient(circle at 50% 90%, #fff4d6 0%, transparent 40%), var(--bg);
+    radial-gradient(circle at 50% 90%, #fff4d6 0%, transparent 40%), var(--background);
   --color-token-137: linear-gradient(90deg, #f9d5e0, #fef1c9, #d7eefb);
   --color-token-138: #4a333c;
   --color-token-139: #1fa855;
@@ -169,7 +169,7 @@
 }
 
 :root {
-  --bg: #fffaf5;
+  --background: #fffaf5;
   --surface: #ffffff;
   --rose: #f6b6c8;
   --rose-deep: #d65780;
@@ -180,21 +180,21 @@
   --ink: #34262b;
   --muted: #6f5b62;
   --border: var(--color-token-135);
-  --wa: #25d366;
+  --whatsapp: #25d366;
 }
-.el-any {
+.element-any {
   box-sizing: border-box;
 }
 :root {
   scroll-behavior: smooth;
 }
-.el-body {
+.element-body {
   margin: 0;
   background: var(--color-token-136);
   color: var(--ink);
   font: 1rem/1.6 var(--font-text);
 }
-.el-a {
+.element-a {
   color: inherit;
   text-decoration: none;
 }
@@ -221,7 +221,7 @@
   background: var(--color-token-6);
   border-bottom: 0.0625rem solid var(--border);
 }
-.nav {
+.navigation {
   min-height: 4.625rem;
   display: flex;
   align-items: center;
@@ -247,14 +247,14 @@
   place-items: center;
   font-size: 1.125rem;
 }
-.brand .el-small {
+.brand .element-small {
   display: block;
   font-size: 0.6875rem;
   color: var(--rose-deep);
   font-weight: 700;
   letter-spacing: 0.04rem;
 }
-.nav-links {
+.navigation-links {
   display: flex;
   align-items: center;
   gap: 1.375rem;
@@ -262,10 +262,10 @@
   font-weight: 700;
   color: var(--muted);
 }
-.nav-links .el-a:hover {
+.navigation-links .element-a:hover {
   color: var(--rose-deep);
 }
-.btn {
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -280,20 +280,20 @@
   cursor: pointer;
   border: 0;
 }
-.btn:hover {
+.button:hover {
   transform: translateY(-0.125rem);
 }
-.btn-primary {
+.button-primary {
   background: var(--rose-deep);
   color: var(--color-token-3);
   box-shadow: 0 0.625rem 1.375rem rgba(214, 87, 128, 0.28);
 }
-.btn-secondary {
+.button-secondary {
   background: var(--color-token-3);
   color: var(--ink);
   border: 0.125rem solid var(--border);
 }
-.btn-wa {
+.button-whatsapp {
   background: var(--color-token-139);
   color: var(--color-token-3);
   box-shadow: 0 0.625rem 1.25rem rgba(31, 168, 85, 0.25);
@@ -320,17 +320,17 @@
   letter-spacing: 0.05rem;
   text-transform: uppercase;
 }
-.hero .el-h1 {
+.hero .element-h1 {
   margin: 1rem 0 1rem;
   font-size: clamp(2.25rem, 5vw, 3.625rem);
   line-height: 1.04;
   letter-spacing: -0.03rem;
 }
-.hero .el-h1 .el-span {
+.hero .element-h1 .element-span {
   color: var(--rose-deep);
   background: var(--color-token-140);
 }
-.hero .el-p {
+.hero .element-p {
   margin: 0 0 1.5rem;
   font-size: 1.0625rem;
   color: var(--muted);
@@ -351,7 +351,7 @@
   font-size: 0.8125rem;
   color: var(--muted);
 }
-.hero-stats .el-b {
+.hero-stats .element-b {
   display: block;
   font-size: 1.25rem;
   color: var(--ink);
@@ -365,7 +365,7 @@
   box-shadow: 0 1.5rem 3.125rem rgba(84, 45, 60, 0.1);
   position: relative;
 }
-.ig-bar {
+.instagram-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -375,19 +375,19 @@
   font-size: 0.8125rem;
   font-weight: 800;
 }
-.ig-handle {
+.instagram-handle {
   display: flex;
   align-items: center;
   gap: 0.625rem;
 }
-.ig-dot {
+.instagram-dot {
   width: 2.125rem;
   height: 2.125rem;
   border-radius: 50%;
   background: var(--color-token-16);
   padding: 0.125rem;
 }
-.ig-dot-inner {
+.instagram-dot-inner {
   width: 100%;
   height: 100%;
   background: var(--color-token-3);
@@ -402,7 +402,7 @@
   background: var(--color-token-17);
   padding: 1.125rem;
 }
-.art-stage .el-svg {
+.art-stage .element-svg {
   width: 100%;
   height: auto;
   display: block;
@@ -433,7 +433,7 @@
   gap: 1rem;
   margin-bottom: 1.375rem;
 }
-.section-head .el-h2 {
+.section-head .element-h2 {
   margin: 0.375rem 0 0;
   font-size: clamp(1.625rem, 3.4vw, 2.25rem);
   line-height: 1.1;
@@ -445,7 +445,7 @@
   overflow-x: auto;
   padding: 0.5rem 0.125rem 0.75rem;
 }
-.hl-item {
+.highlight-item {
   text-align: center;
   background: none;
   border: 0;
@@ -453,7 +453,7 @@
   font: inherit;
   color: var(--ink);
 }
-.hl-ring {
+.highlight-ring {
   width: 4.75rem;
   height: 4.75rem;
   margin: 0 auto 0.5rem;
@@ -462,10 +462,10 @@
   background: var(--color-token-141);
   transition: transform 0.18s ease;
 }
-.hl-item:hover .hl-ring {
+.highlight-item:hover .highlight-ring {
   transform: scale(1.06);
 }
-.hl-circle {
+.highlight-circle {
   width: 100%;
   height: 100%;
   border-radius: 50%;
@@ -475,7 +475,7 @@
   place-items: center;
   font-size: 1.625rem;
 }
-.hl-item .el-span {
+.highlight-item .element-span {
   display: block;
   font-size: 0.75rem;
   font-weight: 800;
@@ -553,11 +553,11 @@
   flex-direction: column;
   justify-content: space-between;
 }
-.card-body .el-h3 {
+.card-body .element-h3 {
   margin: 0 0 0.375rem;
   font-size: 1.125rem;
 }
-.card-body .el-p {
+.card-body .element-p {
   margin: 0 0 0.875rem;
   font-size: 0.875rem;
   color: var(--muted);
@@ -568,7 +568,7 @@
   color: var(--rose-deep);
 }
 
-.cta-banner {
+.call-to-action-banner {
   margin: 1.75rem 0 4rem;
   background: var(--color-token-146);
   border-radius: 1.75rem;
@@ -580,18 +580,18 @@
   border: 0.125rem solid var(--color-token-3);
   box-shadow: 0 1.125rem 2.5rem rgba(214, 87, 128, 0.12);
 }
-.cta-banner .el-h2 {
+.call-to-action-banner .element-h2 {
   margin: 0.375rem 0 0.5rem;
   font-size: 1.875rem;
   line-height: 1.1;
 }
-.cta-banner .el-p {
+.call-to-action-banner .element-p {
   margin: 0;
   color: var(--muted);
   max-width: 32.5rem;
 }
 
-.wa-float {
+.whatsapp-float {
   position: fixed;
   right: 1.25rem;
   bottom: 1.25rem;
@@ -609,7 +609,7 @@
 }
 
 @media (max-width: 53.75rem) {
-  .nav-links {
+  .navigation-links {
     display: none;
   }
   .hero {
@@ -619,7 +619,7 @@
   .cards {
     grid-template-columns: 1fr;
   }
-  .cta-banner {
+  .call-to-action-banner {
     flex-direction: column;
     align-items: flex-start;
     padding: 1.625rem;

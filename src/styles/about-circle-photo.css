@@ -4,7 +4,7 @@
   --color-token-2:
     radial-gradient(circle at 10% 6%, #fdebf1 0%, transparent 28%),
     radial-gradient(circle at 90% 10%, #e8f6fd 0%, transparent 30%),
-    radial-gradient(circle at 50% 65%, #fff5dc 0%, transparent 36%), var(--bg);
+    radial-gradient(circle at 50% 65%, #fff5dc 0%, transparent 36%), var(--background);
   --color-token-3: #fff;
   --color-token-4: linear-gradient(90deg, #f9d5e0 0%, #fef1c9 50%, #d7eefb 100%);
   --color-token-5: #462f37;
@@ -81,7 +81,7 @@
   --color-token-69:
     radial-gradient(circle at 10% 6%, #3a2430 0%, transparent 28%),
     radial-gradient(circle at 90% 10%, #1b2c36 0%, transparent 30%),
-    radial-gradient(circle at 50% 65%, #2c2618 0%, transparent 36%), var(--bg);
+    radial-gradient(circle at 50% 65%, #2c2618 0%, transparent 36%), var(--background);
   --color-token-70: linear-gradient(90deg, #4a2834 0%, #3a311c 50%, #1c3342 100%);
   --color-token-71: #f7eef2;
   --color-token-72: rgba(26, 18, 22, 0.92);
@@ -124,7 +124,7 @@
   --color-token-109: rgba(32, 18, 24, 0.42);
   --color-token-110: rgba(8, 4, 6, 0.62);
   --color-token-111:
-    radial-gradient(circle at 0 0, var(--rose-soft) 0%, transparent 46%), var(--bg);
+    radial-gradient(circle at 0 0, var(--rose-soft) 0%, transparent 46%), var(--background);
   --color-token-112:
     radial-gradient(circle at 0.25rem 0.25rem, #fff 0.125rem, transparent 0.15rem),
     radial-gradient(circle at 0.75rem 0.25rem, #fff 0.125rem, transparent 0.15rem),
@@ -155,7 +155,7 @@
   --color-token-136:
     radial-gradient(circle at 12% 8%, #fdebf1 0%, transparent 32%),
     radial-gradient(circle at 88% 12%, #e8f6fd 0%, transparent 34%),
-    radial-gradient(circle at 50% 90%, #fff4d6 0%, transparent 40%), var(--bg);
+    radial-gradient(circle at 50% 90%, #fff4d6 0%, transparent 40%), var(--background);
   --color-token-137: linear-gradient(90deg, #f9d5e0, #fef1c9, #d7eefb);
   --color-token-138: #4a333c;
   --color-token-139: #1fa855;
@@ -193,7 +193,7 @@
   --color-token-164: #4a353b;
 }
 
-.el-body {
+.element-body {
   margin: 0;
   background: var(--color-token-162);
   color: var(--color-token-63);
@@ -234,16 +234,16 @@
   font-weight: 900;
   font-size: 0.8rem;
 }
-.el-h1 {
+.element-h1 {
   margin: 0.8rem 0;
   font-size: 2.1rem;
   line-height: 1.15;
 }
-.el-p {
+.element-p {
   margin: 0 0 0.8rem;
   color: var(--color-token-164);
 }
-.el-a {
+.element-a {
   color: var(--color-token-47);
   font-weight: 800;
 }

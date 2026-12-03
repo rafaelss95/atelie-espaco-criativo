@@ -4,7 +4,7 @@
   --color-token-2:
     radial-gradient(circle at 10% 6%, #fdebf1 0%, transparent 28%),
     radial-gradient(circle at 90% 10%, #e8f6fd 0%, transparent 30%),
-    radial-gradient(circle at 50% 65%, #fff5dc 0%, transparent 36%), var(--bg);
+    radial-gradient(circle at 50% 65%, #fff5dc 0%, transparent 36%), var(--background);
   --color-token-3: #fff;
   --color-token-4: linear-gradient(90deg, #f9d5e0 0%, #fef1c9 50%, #d7eefb 100%);
   --color-token-5: #462f37;
@@ -81,7 +81,7 @@
   --color-token-69:
     radial-gradient(circle at 10% 6%, #3a2430 0%, transparent 28%),
     radial-gradient(circle at 90% 10%, #1b2c36 0%, transparent 30%),
-    radial-gradient(circle at 50% 65%, #2c2618 0%, transparent 36%), var(--bg);
+    radial-gradient(circle at 50% 65%, #2c2618 0%, transparent 36%), var(--background);
   --color-token-70: linear-gradient(90deg, #4a2834 0%, #3a311c 50%, #1c3342 100%);
   --color-token-71: #f7eef2;
   --color-token-72: rgba(26, 18, 22, 0.92);
@@ -124,7 +124,7 @@
   --color-token-109: rgba(32, 18, 24, 0.42);
   --color-token-110: rgba(8, 4, 6, 0.62);
   --color-token-111:
-    radial-gradient(circle at 0 0, var(--rose-soft) 0%, transparent 46%), var(--bg);
+    radial-gradient(circle at 0 0, var(--rose-soft) 0%, transparent 46%), var(--background);
   --color-token-112:
     radial-gradient(circle at 0.25rem 0.25rem, #fff 0.125rem, transparent 0.15rem),
     radial-gradient(circle at 0.75rem 0.25rem, #fff 0.125rem, transparent 0.15rem),
@@ -155,7 +155,7 @@
   --color-token-136:
     radial-gradient(circle at 12% 8%, #fdebf1 0%, transparent 32%),
     radial-gradient(circle at 88% 12%, #e8f6fd 0%, transparent 34%),
-    radial-gradient(circle at 50% 90%, #fff4d6 0%, transparent 40%), var(--bg);
+    radial-gradient(circle at 50% 90%, #fff4d6 0%, transparent 40%), var(--background);
   --color-token-137: linear-gradient(90deg, #f9d5e0, #fef1c9, #d7eefb);
   --color-token-138: #4a333c;
   --color-token-139: #1fa855;
@@ -172,7 +172,7 @@
 }
 
 :root {
-  --bg: #fbf8f3;
+  --background: #fbf8f3;
   --paper: #ffffff;
   --blush: #f3dfe3;
   --powder: #e2edf4;
@@ -183,26 +183,26 @@
   --muted: #685c5f;
   --line: #e6dad2;
 }
-.el-any {
+.element-any {
   box-sizing: border-box;
 }
-.el-body {
+.element-body {
   margin: 0;
-  background: var(--bg);
+  background: var(--background);
   color: var(--ink);
   font:
     1rem/1.65 "Helvetica Neue",
     Arial,
     sans-serif;
 }
-.el-h1,
-.el-h2,
-.el-h3,
+.element-h1,
+.element-h2,
+.element-h3,
 .serif {
   font-family: var(--font-text);
   font-weight: 500;
 }
-.el-a {
+.element-a {
   color: inherit;
   text-decoration: none;
 }
@@ -234,7 +234,7 @@
   font-size: 1.5rem;
   letter-spacing: -0.02rem;
 }
-.logo .el-span {
+.logo .element-span {
   display: block;
   font:
     700 0.625rem/1.2 Arial,
@@ -244,7 +244,7 @@
   color: var(--gold);
   margin-top: 0.1875rem;
 }
-.nav {
+.navigation {
   display: flex;
   gap: 1.75rem;
   font-size: 0.8125rem;
@@ -252,7 +252,7 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-.btn-gold {
+.button-gold {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
@@ -265,7 +265,7 @@
   text-transform: uppercase;
   border-radius: 62.4375rem;
 }
-.btn-outline {
+.button-outline {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
@@ -294,17 +294,17 @@
   letter-spacing: 0.2rem;
   text-transform: uppercase;
 }
-.hero .el-h1 {
+.hero .element-h1 {
   margin: 1rem 0 1.25rem;
   font-size: clamp(2.5rem, 5.4vw, 4.25rem);
   line-height: 0.98;
   letter-spacing: -0.03rem;
 }
-.hero .el-h1 .el-em {
+.hero .element-h1 .element-em {
   color: var(--berry);
   font-style: italic;
 }
-.hero .el-p {
+.hero .element-p {
   color: var(--muted);
   max-width: 28.75rem;
   margin-bottom: 1.75rem;
@@ -344,12 +344,12 @@
   gap: 1.25rem;
   flex-wrap: wrap;
 }
-.hl-list {
+.highlight-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.hl-pill {
+.highlight-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -360,7 +360,7 @@
   font-size: 0.75rem;
   color: var(--ink);
 }
-.hl-pill .el-i {
+.highlight-pill .element-i {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
@@ -377,7 +377,7 @@
   align-items: baseline;
   margin-bottom: 2.125rem;
 }
-.collections-head .el-h2 {
+.collections-head .element-h2 {
   font-size: 2.5rem;
   margin: 0.5rem 0 0;
 }
@@ -395,23 +395,23 @@
   justify-content: space-between;
   min-height: 18.125rem;
 }
-.atelier-card .num {
+.atelier-card .number {
   font-size: 0.6875rem;
   letter-spacing: 0.18rem;
   color: var(--gold);
   text-transform: uppercase;
   font-weight: 700;
 }
-.atelier-card .el-h3 {
+.atelier-card .element-h3 {
   font-size: 1.625rem;
   margin: 0.875rem 0 0.625rem;
 }
-.atelier-card .el-p {
+.atelier-card .element-p {
   color: var(--muted);
   font-size: 0.875rem;
   margin: 0 0 1.25rem;
 }
-.atelier-card .el-a {
+.atelier-card .element-a {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12rem;
@@ -430,7 +430,7 @@
   align-items: center;
   gap: 2rem;
 }
-.quote-inner .el-blockquote {
+.quote-inner .element-blockquote {
   margin: 0;
   font-size: clamp(1.5rem, 3.2vw, 2.125rem);
   line-height: 1.25;
@@ -438,7 +438,7 @@
 }
 
 @media (max-width: 53.75rem) {
-  .nav {
+  .navigation {
     display: none;
   }
   .hero,

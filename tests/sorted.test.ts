@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, test } from "vitest";
 import { listFiles } from "#source/checks/files.ts";
 import { checkSorted } from "#source/checks/sorted.ts";
 import { repositoryRoot } from "#tests/repository-root.ts";
@@ -9,11 +9,11 @@ const readme = "<!-- sort:names -->\n\n- alpha\n- beta\n\n<!-- /sort:names -->\n
 const gitignore = "*.log\n.env\n";
 
 describe("sorted files", () => {
-  it("accepts this repository", () => {
+  test("accepts this repository", () => {
     expect(checkSorted(repositoryRoot())).toEqual([]);
   });
 
-  it("lists files outside skipped directories", () => {
+  test("lists files outside skipped directories", () => {
     const root = writeTree({
       "a.txt": "a",
       "b.txt": "b",
@@ -28,7 +28,7 @@ describe("sorted files", () => {
     ]);
   });
 
-  it("checks json keys, including nested objects and arrays", () => {
+  test("checks json keys, including nested objects and arrays", () => {
     const root = writeTree({
       ".gitignore": gitignore,
       "README.md": readme,
@@ -44,7 +44,7 @@ describe("sorted files", () => {
     expect(problems.some((problem) => problem.includes("data.json"))).toBe(false);
   });
 
-  it("reports invalid json and missing repository files", () => {
+  test("reports invalid json and missing repository files", () => {
     const root = writeTree({
       "broken.json": "{",
     });
@@ -58,7 +58,7 @@ describe("sorted files", () => {
     expect(problems.some((problem) => problem.endsWith("README.md is missing"))).toBe(true);
   });
 
-  it("checks gitignore entries and readme lists", () => {
+  test("checks gitignore entries and readme lists", () => {
     const unsortedGitignore = writeTree({
       ".gitignore": ".env\n*.log\n",
       "README.md": readme,
@@ -102,7 +102,7 @@ describe("sorted files", () => {
     );
   });
 
-  it("checks enum members and type fields", () => {
+  test("checks enum members and type fields", () => {
     const root = writeTree({
       ".gitignore": gitignore,
       "README.md": readme,

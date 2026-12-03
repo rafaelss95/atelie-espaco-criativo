@@ -58,7 +58,9 @@ Sort JSON keys, enum members, `type` fields, `.gitignore` entries, and the marke
 
 `npm run check` runs oxlint, oxfmt, the TypeScript compiler, the sort check, the source rules, the tests, and the commit subject check.
 
-Oxlint enables the recommended correctness rules and `typescript/consistent-type-definitions` set to `type`.
+Oxlint enables the recommended correctness rules, `typescript/consistent-type-definitions` set to `type`, and `vitest/consistent-test-it` set to `test`.
+
+Use `test`, not `it`, for a test case.
 
 Vitest fails when coverage of `source` is under 90%.
 
