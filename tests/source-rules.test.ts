@@ -645,4 +645,16 @@ describe("source rules", () => {
     });
     expect(checkSourceRules(root)).toEqual([]);
   });
+  test("rejects reveal rules that hide interactive content", () => {
+    const root = writeTree({
+      "site.css":
+        ".javascript [data-animate] [data-reveal-item] {\n  opacity: 0;\n  transform: translateY(1rem);\n}\n",
+    });
+    const problems = checkSourceRules(root);
+    expect(
+      problems.some(
+        (problem) => problem.includes("data-reveal-item") && problem.includes("opacity"),
+      ),
+    ).toBe(true);
+  });
 });

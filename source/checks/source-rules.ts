@@ -32,6 +32,7 @@ import { oxlintConfigProblems } from "#source/checks/oxlint-rules.ts";
 import { playwrightProblems } from "#source/checks/playwright-rules.ts";
 import { polarityProblems } from "#source/checks/polarity-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
+import { revealInteractionProblems } from "#source/checks/reveal-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { valueProblems } from "#source/checks/value-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";
@@ -104,6 +105,7 @@ export function checkSourceRules(root: string): readonly string[] {
   for (const name of missingKeyframeNames(css)) {
     problems.push(`CSS animation ${name} has no keyframes`);
   }
+  problems.push(...revealInteractionProblems(css));
   return problems;
 }
 
