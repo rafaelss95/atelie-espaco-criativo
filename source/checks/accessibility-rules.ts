@@ -13,7 +13,7 @@ const INVENTED_LINKED_DATA_KEYS = [
   "ratingValue",
   "review",
 ];
-const MAXIMUM_PAGE_SIZE_IN_BYTES = 120_000;
+const MAXIMUM_PAGE_BYTES = 120_000;
 const MINIMUM_DESCRIPTION_LENGTH_IN_CHARACTERS = 40;
 const MINIMUM_TITLE_LENGTH_IN_CHARACTERS = 10;
 const REMOTE_GONE_STATUS_CODE = 410;
@@ -22,6 +22,7 @@ const SITE_ORIGIN = "https://atelie.espacocriativo.workers.dev";
 const requiredBrowserTests = [
   "a disabled control explains itself on hover, keyboard focus, and touch",
   "axe reports no violations on pages and open states",
+  "every disabled button computes cursor not-allowed",
   "every disabled control has a description in each page state",
 ];
 
@@ -434,7 +435,7 @@ function singleHeadingProblems(page: PageDocument): readonly string[] {
 function sizeProblems(pages: readonly PageDocument[]): readonly string[] {
   const problems: string[] = [];
   for (const page of pages) {
-    if (statSync(page.filePath).size <= MAXIMUM_PAGE_SIZE_IN_BYTES) {
+    if (statSync(page.filePath).size <= MAXIMUM_PAGE_BYTES) {
       continue;
     }
     problems.push(`${page.relativePath} exceeds the page size budget`);

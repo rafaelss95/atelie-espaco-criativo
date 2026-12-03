@@ -141,6 +141,7 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 | Rule                                                                                                                | Check                                 |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | A disabled control has a reason, and pages pass markup, link, metadata, and size checks                             | `source/checks/accessibility-rules.ts` |
+| Every disabled button computes cursor not-allowed, including the element under the pointer                         | `site/tests/accessibility.spec.js`    |
 | Custom properties in each style rule are alphabetical                                                               | `source/checks/css-order-rules.ts`    |
 | Properties are alphabetical only where the order does not change the computed style                                 | `source/checks/css-order-rules.ts`    |
 | Equality on one value is a switch without default, and exclusive tests use else if                                  | `source/checks/control-flow-rules.ts` |

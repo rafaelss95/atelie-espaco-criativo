@@ -8147,3 +8147,16 @@ a[aria-disabled="true"]:hover {
 .float-navigation {
   display: block;
 }
+
+button:disabled,
+button:disabled:active,
+button:disabled:hover,
+button[aria-disabled="true"],
+button[aria-disabled="true"]:active,
+button[aria-disabled="true"]:hover,
+a[aria-disabled="true"],
+a[aria-disabled="true"]:active,
+a[aria-disabled="true"]:hover {
+  cursor: not-allowed;
+  pointer-events: auto;
+}

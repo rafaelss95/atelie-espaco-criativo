@@ -57,6 +57,15 @@ async function unexplained(page) {
   return missing;
 }
 
+async function pointedCursor(button) {
+  await button.scrollIntoViewIfNeeded();
+  return button.evaluate((node, center) => {
+    const box = node.getBoundingClientRect();
+    const hit = document.elementFromPoint(box.left + box.width * center, box.top + box.height * center);
+    return getComputedStyle(hit && node.contains(hit) ? hit : node).cursor;
+  }, TOOLTIP_POINTER_CENTER_FRACTION);
+}
+
 async function settleMotion(page) {
   await page.waitForFunction(() =>
     document.getAnimations().every((animation) => {
@@ -77,11 +86,43 @@ async function openCart(page) {
     await opener.first().click();
     return;
   }
-  const named = page.getByRole("button", { name: "Carrinho", exact: true });
+  const named = page.getByRole("button", { exact: true, name: "Carrinho" });
   if (await named.isVisible()) {
     await named.click();
   }
 }
+
+test("every disabled button computes cursor not-allowed", async ({ page }, information) => {
+  selected(information);
+  test.skip(information.project.name !== "desktop-light", "pointer cursor");
+  const pages = ["/", "/catalogo.html", "/produtos/tubete.html"];
+  for (const url of pages) {
+    await page.goto(url);
+    await settleMotion(page);
+    const buttons = page.getByRole("button");
+    const count = await buttons.count();
+    const wrong = [];
+    for (let index = 0; index < count; index += 1) {
+      const button = buttons.nth(index);
+      if (!(await button.isVisible()) || !(await button.isDisabled())) {
+        continue;
+      }
+      const visibleText = await button.innerText();
+      const label = visibleText.replace(/\s+/g, " ").trim();
+      const cursor = await pointedCursor(button);
+      if (cursor !== "not-allowed") {
+        wrong.push(`${label} ${cursor}`);
+      }
+    }
+    expect(wrong, url).toEqual([]);
+  }
+  await page.goto("/");
+  for (const name of ["Desfazer", "Limpar tudo", "Baixar imagem"]) {
+    const button = page.getByRole("button", { name }).first();
+    await expect(button).toBeDisabled();
+    expect(await pointedCursor(button), name).toBe("not-allowed");
+  }
+});
 
 test("every disabled control has a description in each page state", async ({ page }, information) => {
   selected(information);
