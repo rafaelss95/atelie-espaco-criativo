@@ -4,7 +4,7 @@ const path = require("path");
 
 const root = path.join(__dirname, "..", "..", "dist");
 const sourceRoot = path.join(__dirname, "..", "..");
-const host = "https://atelie-espaco-criativo.pages.dev";
+const host = "https://atelie.espacocriativo.workers.dev";
 
 function htmlFiles() {
   const products = fs
@@ -1306,14 +1306,14 @@ test("o modo de revisão não existe na build publicada", async ({ request }, in
   expect(await script.text()).not.toContain("atelie-review");
   const review = await request.get(`${host}/local/review.js`);
   expect(await review.text()).not.toContain("atelie-review-list");
-  const pinned = await request.get("https://atelie-espaco-criativo.pages.dev/");
+  const pinned = await request.get("https://atelie.espacocriativo.workers.dev/");
   expect(pinned.status()).toBe(200);
   const published = await pinned.text();
   expect(published).not.toContain("atelie-review");
   expect(published).not.toContain("Finalizar");
   expect(published).not.toContain("Marcar para remover");
   expect(published).not.toContain("atelie-review-delete");
-  const liveReview = await request.get("https://atelie-espaco-criativo.pages.dev/local/review.js");
+  const liveReview = await request.get("https://atelie.espacocriativo.workers.dev/local/review.js");
   expect(liveReview.status()).toBeGreaterThanOrEqual(400);
 });
 
