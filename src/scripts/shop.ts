@@ -57,13 +57,6 @@ function decorateTree(root: ParentNode): void {
   if (root instanceof Element) elements.push(root);
   elements.push(...root.querySelectorAll("*"));
   for (const element of elements) {
-    const tagName = element.tagName.toLowerCase();
-    element.classList.add("element-any");
-    if (tagName !== "a" && tagName !== "button") {
-      const tagClass = tagName === "img" ? "image" : tagName === "nav" ? "navigation" : tagName;
-      element.classList.add(`element-${tagClass}`);
-    }
-    if (element.id.length > 0) element.classList.add(`anchor-${element.id}`);
     markTip(element);
   }
 }
@@ -72,10 +65,15 @@ decorateTree(document.documentElement);
 
 function startShop() {
   document.querySelectorAll("#cart-edge").forEach((node) => node.remove());
-  document.querySelectorAll("#cart-panel").forEach((panel) => {
-    if (!panel.closest("body")) panel.remove();
-  });
+  const cartPanels = [...document.querySelectorAll("#cart-panel")];
+  const persistedPanel = cartPanels.find((panel) => panel.parentElement === document.documentElement);
+  const keptPanel = persistedPanel ?? cartPanels[0];
+  for (const panel of cartPanels) {
+    if (panel !== keptPanel) panel.remove();
+  }
   if (document.body.dataset.shop !== "true") return;
+  let cartReady = false;
+  const emptyOrder = copy.text.t0572;
   document.documentElement.style.setProperty("--slate-placeholder", `"${copy.text.t0237}"`);
   const WHATSAPP_NUMBER = "5579999211250";
   function couponCode() {
@@ -375,7 +373,7 @@ function startShop() {
     return Promise.reject();
   }
 
-  document.querySelectorAll(".product-share").forEach((link) => {
+  document.querySelectorAll(".button[data-slot='share']").forEach((link) => {
     const target = link.dataset.share
       ? new URL(link.dataset.share, location.href).href
       : location.href;
@@ -585,7 +583,7 @@ function startShop() {
       const chosen = chosenItems();
       const same = chosen.length > 0 && chosen.every((entry) => entry.color === chosen[0].color);
       const active = chosen.length === 0 ? elementColor : same ? chosen[0].color : null;
-      document.querySelectorAll(".element-swatch").forEach((swatch) => {
+      document.querySelectorAll(".color-dot").forEach((swatch) => {
         const color = (swatch.dataset.color || "").toLowerCase();
         const activeName = active == null ? "" : String(active).toLowerCase();
         const activeHex = {
@@ -1234,7 +1232,7 @@ function startShop() {
 
     document
       .getElementById("composer-color-row")
-      ?.querySelectorAll(".element-swatch")
+      ?.querySelectorAll(".color-dot")
       .forEach((swatch) => {
         swatch.addEventListener("click", () =>
           applyElementColor(nearestStickerColor(swatch.dataset.color)),
@@ -1598,6 +1596,7 @@ function startShop() {
   }
 
   const faqItems = [...document.querySelectorAll(".faq-item")];
+  const closeFaq = new Map();
   faqItems.forEach((details) => {
     const summary = details.querySelector("summary");
     const content = details.querySelector(copy.text.t0543);
@@ -1627,16 +1626,8 @@ function startShop() {
       }
     };
 
-    summary.addEventListener("click", (event) => {
-      event.preventDefault();
-      const opening = !expanded;
-      if (opening) {
-        faqItems.forEach((other) => {
-          if (other !== details && other.open) other.querySelector("summary")?.click();
-        });
-      }
+    const play = (opening) => {
       expanded = opening;
-
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const startHeight = details.offsetHeight;
       running?.cancel();
@@ -1669,6 +1660,21 @@ function startShop() {
           : { duration: 140, easing: "ease-in", fill: "forwards" },
       );
       running.onfinish = finish;
+    };
+
+    closeFaq.set(details, () => {
+      if (!expanded) return;
+      play(false);
+    });
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      const opening = !expanded;
+      if (opening) {
+        for (const [other, closeOther] of closeFaq) {
+          if (other !== details) closeOther();
+        }
+      }
+      play(opening);
     });
   });
 
@@ -2005,6 +2011,7 @@ function startShop() {
   } catch {
     cart = [];
   }
+  cartReady = true;
 
   function prefersReduce() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2313,19 +2320,17 @@ function startShop() {
     if (window.__atelieOrdersReady) refreshOrderLinks();
   }
 
-  const EMPTY_ORDER = copy.text.t0572;
-
   function orderText() {
     const bits = [];
-    if (typeof cart !== "undefined" && cart.length) bits.push(cartMessage());
+    if (cartReady && cart.length) bits.push(cartMessage());
     if (window.__atelieThemeText) bits.push(window.__atelieThemeText);
     return bits.join("\n\n");
   }
 
   function refreshOrderLinks() {
     const text = orderText();
-    document.querySelectorAll(".javascript-order-whatsapp").forEach((link) => {
-      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || EMPTY_ORDER)}`;
+    document.querySelectorAll("[data-order='whatsapp']").forEach((link) => {
+      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || emptyOrder)}`;
       link.removeAttribute("aria-disabled");
     });
     const composerSend = document.getElementById("composer-send");
@@ -3449,7 +3454,7 @@ function startShop() {
       input.classList.add("is-shake");
     });
   });
-  document.querySelectorAll(".coupon-apply").forEach((button) => {
+  document.querySelectorAll(".button[data-slot='coupon']").forEach((button) => {
     button.addEventListener("click", () => {
       const field =
         button.parentElement?.querySelector(".coupon-input") ||
@@ -3669,7 +3674,7 @@ function startShop() {
       const input = row.querySelector(".coupon-input");
       const typed = (input?.value || "").trim();
       gateButton(
-        row.querySelector(".coupon-apply"),
+        row.querySelector(".button[data-slot='coupon']"),
         typed === couponCode(),
         typed ? copy.text.t0592 : copy.text.t0607,
       );
@@ -3771,9 +3776,9 @@ function startShop() {
   });
   syncToTop();
 
-  document.querySelectorAll(".javascript-order-whatsapp").forEach((link) => {
+  document.querySelectorAll("[data-order='whatsapp']").forEach((link) => {
     if (!link.getAttribute("href") || link.getAttribute("href") === "#") {
-      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(EMPTY_ORDER)}`;
+      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(emptyOrder)}`;
     }
   });
 
@@ -3851,26 +3856,30 @@ function startShop() {
     lilas: "#7a5ea7",
   };
 
+  function chooseSheetSwatch(row, swatch, input) {
+    if (!input) return;
+    input.value = SHEET_BACKGROUND[swatch.dataset.background] || "";
+    input.dataset.touched = "1";
+    for (const other of row.querySelectorAll(".background-swatch")) {
+      const on = other === swatch;
+      other.classList.toggle("is-active", on);
+      other.setAttribute("aria-pressed", String(on));
+    }
+    const picked = swatch.dataset.color || input.value;
+    row.style.setProperty("--picked", picked);
+    const custom = row.querySelector('input[type="color"]');
+    const hexLabel = row.querySelector(".color-hex");
+    if (custom) custom.value = picked;
+    if (hexLabel) hexLabel.textContent = picked.toUpperCase();
+    if (typeof scheduleProductArt === "function") scheduleProductArt();
+  }
+
   document.querySelectorAll("[data-sheet-background]").forEach((row) => {
     const form = row.closest("form");
     const input = form?.querySelector("[name=person-background]");
     row.querySelectorAll(".background-swatch").forEach((swatch) => {
       swatch.addEventListener("click", () => {
-        if (!input) return;
-        input.value = SHEET_BACKGROUND[swatch.dataset.background] || "";
-        input.dataset.touched = "1";
-        row.querySelectorAll(".background-swatch").forEach((other) => {
-          const on = other === swatch;
-          other.classList.toggle("is-active", on);
-          other.setAttribute("aria-pressed", String(on));
-        });
-        const picked = swatch.dataset.color || input.value;
-        row.style.setProperty("--picked", picked);
-        const custom = row.querySelector('input[type="color"]');
-        const hexLabel = row.querySelector(".color-hex");
-        if (custom) custom.value = picked;
-        if (hexLabel) hexLabel.textContent = picked.toUpperCase();
-        if (typeof scheduleProductArt === "function") scheduleProductArt();
+        chooseSheetSwatch(row, swatch, input);
       });
     });
   });

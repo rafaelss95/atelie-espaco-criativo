@@ -307,6 +307,45 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("bounce"))).toBe(true);
   });
 
+  test("rejects a playwright test that skips the real pointer", () => {
+    const forced = writeTree({
+      "site/tests/sample.spec.js":
+        'test("opens", async ({ page }) => { await page.locator("#cart").click({ force: true }); });\n',
+    });
+    const animation = writeTree({
+      "site/tests/sample.spec.js":
+        'test("moves", async ({ page }) => { await page.getByRole("button", { name: "Ask" }).evaluate((node) => node.getAnimations().length); });\n',
+    });
+    expect(
+      checkSourceRules(forced).some((problem) => problem.includes("class or id locator")),
+    ).toBe(true);
+    expect(checkSourceRules(forced).some((problem) => problem.includes("forces a pointer"))).toBe(
+      true,
+    );
+    expect(checkSourceRules(animation).some((problem) => problem.includes("evaluate"))).toBe(false);
+  });
+
+  test("rejects deep nesting and a negative name", () => {
+    const deep = writeTree({
+      "src/one/two/three/four/page.ts": "export const value = 1;\n",
+      "theme.css": ".one .two .three .four { color: var(--ink); }\n",
+      "sample.ts": "export const isNotReady = true;\n",
+    });
+    const allowed = writeTree({
+      "src/one/two/three/page.ts": "export const hasItems = true;\n",
+      "theme.css":
+        "button:disabled, [aria-disabled='true'] { cursor: not-allowed; }\n.note { color: var(--ink); }\n",
+    });
+    const problems = checkSourceRules(deep);
+    expect(problems.some((problem) => problem.includes("folders deep"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("nested"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("negative name"))).toBe(true);
+    expect(checkSourceRules(allowed).some((problem) => problem.includes("negative"))).toBe(false);
+    expect(checkSourceRules(allowed).some((problem) => problem.includes("folders deep"))).toBe(
+      false,
+    );
+  });
+
   test("rejects a pull request workflow that runs while the pull request is draft", () => {
     const draft = writeTree({
       ".github/workflows/ci.yml": [

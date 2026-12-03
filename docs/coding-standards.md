@@ -68,7 +68,7 @@ Name files, folders, and images in English. Keep the route files in `src/pages` 
 
 Do not use a retired Pages host. The WhatsApp number is `5579999211250`.
 
-Keep draft pages out of `src/pages`.
+Do not keep draft experiments in the repository.
 
 Link the missing page to `/catalogo`.
 
@@ -109,6 +109,12 @@ Oxlint enables the recommended correctness rules, `typescript/consistent-type-de
 Use `test`, not `it`, for a test case.
 
 Vitest fails when coverage of `source` is under 90%.
+
+Keep nesting at most 3 levels. That covers JavaScript blocks, nested callbacks, CSS selectors, and folders below a root such as `src`.
+
+Name variables, functions, methods, properties, and classes in the positive. Invert the condition instead of using a negative name.
+
+Playwright tests use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. `getAnimations()` may be read only to check that motion is running.
 
 ## Dependencies and commits
 
