@@ -1,4 +1,4 @@
-import { isCopyFile } from "./typescript-rules.ts";
+import { isCopyFile } from "#source/checks/typescript-rules.ts";
 
 export function markupProblems(filePath: string, text: string): readonly string[] {
   if (isCopyFile(filePath)) {

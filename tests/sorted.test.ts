@@ -1,9 +1,9 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { listFiles } from "../source/checks/files.ts";
-import { checkSorted } from "../source/checks/sorted.ts";
-import { repositoryRoot } from "./repository-root.ts";
-import { writeTree } from "./temporary-files.ts";
+import { listFiles } from "#source/checks/files.ts";
+import { checkSorted } from "#source/checks/sorted.ts";
+import { repositoryRoot } from "#tests/repository-root.ts";
+import { writeTree } from "#tests/temporary-files.ts";
 
 const readme = "<!-- sort:names -->\n\n- alpha\n- beta\n\n<!-- /sort:names -->\n";
 const gitignore = "*.log\n.env\n";

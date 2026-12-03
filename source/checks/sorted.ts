@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
-import { listFiles } from "./files.ts";
+import { listFiles } from "#source/checks/files.ts";
 
 export function checkSorted(root: string): readonly string[] {
   const problems: string[] = [];

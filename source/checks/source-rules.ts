@@ -1,14 +1,18 @@
 import { readFileSync } from "node:fs";
-import { cssProblems, keyframeCount } from "./css-rules.ts";
-import { listFiles } from "./files.ts";
-import { astroFrontmatter, markupProblems, styleContents } from "./markup-rules.ts";
-import { typescriptProblems } from "./typescript-rules.ts";
+import { cssProblems, keyframeCount } from "#source/checks/css-rules.ts";
+import { listFiles } from "#source/checks/files.ts";
+import { relativeImportProblems } from "#source/checks/import-rules.ts";
+import { astroFrontmatter, markupProblems, styleContents } from "#source/checks/markup-rules.ts";
+import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 
 export function checkSourceRules(root: string): readonly string[] {
   const problems: string[] = [];
   let keyframes = 0;
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");
+    if (usesModuleImports(filePath)) {
+      problems.push(...relativeImportProblems(filePath, text));
+    }
     if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
       problems.push(...typescriptProblems(filePath, text));
       continue;
@@ -35,4 +39,16 @@ export function checkSourceRules(root: string): readonly string[] {
     problems.push("CSS uses more than one keyframes animation");
   }
   return problems;
+}
+
+function usesModuleImports(filePath: string): boolean {
+  return (
+    filePath.endsWith(".astro") ||
+    filePath.endsWith(".cjs") ||
+    filePath.endsWith(".css") ||
+    filePath.endsWith(".js") ||
+    filePath.endsWith(".mjs") ||
+    filePath.endsWith(".ts") ||
+    filePath.endsWith(".tsx")
+  );
 }

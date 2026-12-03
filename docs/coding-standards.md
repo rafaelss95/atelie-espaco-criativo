@@ -12,6 +12,12 @@ Do not use an em dash in prose. Do not use a semicolon in prose. Use a period or
 
 Shopper-facing copy is the exception. It lives in `source/copy.ts` and may be Portuguese. No other file holds visible text.
 
+## Imports
+
+Import a project file through a `#` subpath declared in `package.json`.
+
+Do not use a relative import.
+
 ## Comments
 
 Do not write comments in code, style sheets, or markup.

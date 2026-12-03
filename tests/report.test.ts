@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { reportProblems } from "../source/checks/report.ts";
+import { reportProblems } from "#source/checks/report.ts";
 
 describe("report", () => {
   it("stays quiet when there is nothing to report", () => {

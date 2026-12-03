@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { commitTypeTokens } from "../source/checks/commit-type.ts";
-import { repositoryRoot } from "./repository-root.ts";
+import { commitTypeTokens } from "#source/checks/commit-type.ts";
+import { repositoryRoot } from "#tests/repository-root.ts";
 
 describe("repository documents", () => {
   it("keeps the commit type list aligned with the enum", () => {
