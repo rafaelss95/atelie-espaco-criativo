@@ -279,8 +279,92 @@ test("axe reports no violations on pages and open states", async ({ page }, info
   expect(toast.violations, violationText("toast", toast)).toEqual([]);
 });
 
+const MINIMUM_UNDO_TEXT_CONTRAST = 4.5;
+const MINIMUM_UNDO_EDGE_CONTRAST = 3;
+
 function violationText(label, results) {
   return results.violations
     .map((violation) => `${label} ${violation.id} ${violation.help}`)
     .join("\n");
 }
+
+async function undoToastContrast(page, undo) {
+  await undo.scrollIntoViewIfNeeded();
+  return undo.evaluate((button) => {
+    const toast = button.closest("[data-part='cart-toast'], [data-part='composer-clear-toast']");
+    if (toast === null) {
+      return { text: 0, border: 0, ring: 0 };
+    }
+    const styles = getComputedStyle(button);
+    const toastStyles = getComputedStyle(toast);
+    const parseRgb = (color) => {
+      const match = /rgba?\((\d+),\s*(\d+),\s*(\d+)/u.exec(color);
+      if (match === null) {
+        return null;
+      }
+      return [Number(match[1]), Number(match[2]), Number(match[3])];
+    };
+    const channel = (value) => {
+      const unit = value / 255;
+      if (unit <= 0.03928) {
+        return unit / 12.92;
+      }
+      return ((unit + 0.055) / 1.055) ** 2.4;
+    };
+    const luminance = (rgb) =>
+      0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2]);
+    const ratio = (foreground, background) => {
+      const first = luminance(foreground);
+      const second = luminance(background);
+      const lighter = Math.max(first, second);
+      const darker = Math.min(first, second);
+      return (lighter + 0.05) / (darker + 0.05);
+    };
+    const toastRgb = parseRgb(toastStyles.backgroundColor);
+    const textRgb = parseRgb(styles.color);
+    const borderRgb = parseRgb(styles.borderTopColor);
+    const ringRgb = parseRgb(styles.outlineColor);
+    if (toastRgb === null || textRgb === null || borderRgb === null || ringRgb === null) {
+      return { text: 0, border: 0, ring: 0 };
+    }
+    button.focus();
+    const focusedRing = parseRgb(getComputedStyle(button).outlineColor) ?? ringRgb;
+    return {
+      text: ratio(textRgb, toastRgb),
+      border: ratio(borderRgb, toastRgb),
+      ring: ratio(focusedRing, toastRgb),
+    };
+  });
+}
+
+test("toast undo text contrasts with the toast background", async ({ page }) => {
+  await page.goto("/produtos/kit-sacolinhas-meninas.html");
+  await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  if (!(await dialog.isVisible())) {
+    await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
+  }
+  await dialog.getByRole("button", { name: "Esvaziar" }).click();
+  const cartUndo = page
+    .getByRole("status")
+    .filter({ hasText: "Carrinho limpo" })
+    .getByRole("button", { name: "Desfazer" });
+  await expect(cartUndo).toBeVisible();
+  const cartContrast = await undoToastContrast(page, cartUndo);
+  expect(cartContrast.text).toBeGreaterThanOrEqual(MINIMUM_UNDO_TEXT_CONTRAST);
+  expect(cartContrast.border).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
+  expect(cartContrast.ring).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
+
+  await page.goto("/");
+  await page.getByRole("button", { exact: true, name: "Ursinho" }).click();
+  await page.getByRole("button", { name: /Limpar tudo/ }).click();
+  const boardUndo = page
+    .getByRole("status")
+    .filter({ hasText: "Quadro limpo" })
+    .getByRole("button", { name: "Desfazer" });
+  await expect(boardUndo).toBeVisible();
+  const boardContrast = await undoToastContrast(page, boardUndo);
+  expect(boardContrast.text).toBeGreaterThanOrEqual(MINIMUM_UNDO_TEXT_CONTRAST);
+  expect(boardContrast.border).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
+  expect(boardContrast.ring).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
+});

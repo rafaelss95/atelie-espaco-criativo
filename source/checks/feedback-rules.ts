@@ -237,6 +237,14 @@ function shopProblems(root: string): readonly string[] {
   if (!script.includes("showBoardToast") || !copySource.includes("Quadro limpo")) {
     problems.push("clearing the board has no undo toast");
   }
+  if (
+    !style.includes("--toast-undo-ink") ||
+    !style.includes("--toast-on-rose-ink") ||
+    !style.includes(".cart-toast-undo:focus-visible") ||
+    !style.includes(".composer-clear-toast button:focus-visible")
+  ) {
+    problems.push("toast undo must use shared contrast tokens and focus styles");
+  }
   if (!script.includes("syncBackgroundControls")) {
     problems.push("the background selection does not follow the board");
   }

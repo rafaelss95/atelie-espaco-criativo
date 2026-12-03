@@ -186,6 +186,13 @@
   --rose-dark: #a83359;
   --rose-deep: #c43b68;
   --rose-soft: #fdebf1;
+  --toast-on-rose-border: var(--color-token-3);
+  --toast-on-rose-ink: var(--color-token-3);
+  --toast-on-rose-ring: var(--color-token-3);
+  --toast-undo-bg: var(--color-token-3);
+  --toast-undo-border: var(--color-token-36);
+  --toast-undo-ink: var(--color-token-36);
+  --toast-undo-ring: var(--color-token-34);
   --shadow-large: 0 1.75rem 3.75rem rgba(214, 77, 121, 0.18);
   --shadow-medium: 0 1.25rem 2.875rem rgba(71, 37, 49, 0.12);
   --shadow-small: 0 0.625rem 1.5rem rgba(71, 37, 49, 0.06);
@@ -3555,11 +3562,11 @@ body[data-composer-dragging] {
 
 .composer-clear-toast {
   align-items: center;
-  background: var(--surface);
-  border: 0.0625rem solid var(--border);
+  background: var(--rose-deep);
+  border: 0.0625rem solid var(--toast-on-rose-border);
   border-radius: 0.875rem;
   box-shadow: var(--shadow-medium);
-  color: var(--ink);
+  color: var(--color-token-3);
   display: flex;
   gap: 0.75rem;
   padding: 0.75rem 0.875rem;
@@ -3576,14 +3583,19 @@ body[data-composer-dragging] {
 }
 
 .composer-clear-toast button {
-  background: var(--rose-deep);
-  border: 0;
+  background: transparent;
+  border: 0.125rem solid var(--toast-on-rose-border);
   border-radius: 62.4375rem;
-  color: var(--color-token-3);
+  color: var(--toast-on-rose-ink);
   cursor: pointer;
   font: inherit;
   font-weight: 800;
   padding: 0.5rem 0.875rem;
+}
+
+.composer-clear-toast button:focus-visible {
+  outline: 0.125rem solid var(--toast-on-rose-ring);
+  outline-offset: 0.125rem;
 }
 
 .composer-toolbar .button[data-kind="whatsapp"] {
@@ -4440,6 +4452,13 @@ body[data-composer-dragging] {
   --rose-dark: #ffd5e2;
   --rose-deep: #ffb7cc;
   --rose-soft: #3d2832;
+  --toast-on-rose-border: var(--color-token-34);
+  --toast-on-rose-ink: var(--color-token-34);
+  --toast-on-rose-ring: var(--color-token-36);
+  --toast-undo-bg: var(--color-token-3);
+  --toast-undo-border: var(--ink);
+  --toast-undo-ink: var(--ink);
+  --toast-undo-ring: var(--sky);
   --shadow-large: 0 1.75rem 3.75rem rgba(0, 0, 0, 0.5);
   --shadow-medium: 0 1.25rem 2.875rem rgba(0, 0, 0, 0.42);
   --shadow-small: 0 0.625rem 1.5rem rgba(0, 0, 0, 0.32);
@@ -5138,10 +5157,16 @@ body[data-composer-dragging] {
 }
 
 .cart-toast-undo {
-  background: var(--rose-deep);
+  background: var(--toast-undo-bg);
+  border: 0.125rem solid var(--toast-undo-border);
   border-radius: 62.4375rem;
-  color: var(--color-token-3);
+  color: var(--toast-undo-ink);
   padding: 0.5rem 0.875rem;
+}
+
+.cart-toast-undo:focus-visible {
+  outline: 0.125rem solid var(--toast-undo-ring);
+  outline-offset: 0.125rem;
 }
 
 .cart-toast-close {
