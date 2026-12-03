@@ -662,6 +662,24 @@ async function expectCartTapOpens(page, opener) {
   await expect(dialog).toBeVisible();
 }
 
+async function exercisePaletteOnTouch(page) {
+  for (const name of PALETTE_STICKER_NAMES) {
+    if (name === "Ursinho") {
+      continue;
+    }
+    await page.goto("/");
+    const sticker = page.getByRole("button", { exact: true, name });
+    await sticker.scrollIntoViewIfNeeded();
+    await sticker.tap();
+    await expect(page.getByRole("group", { name: new RegExp(name) })).toBeVisible();
+  }
+  await page.goto("/");
+  const slateText = page.getByRole("button", { name: "Escreva no quadro" });
+  await slateText.scrollIntoViewIfNeeded();
+  await slateText.tap();
+  await expect(page.getByRole("group", { name: /Recado/ })).toBeVisible();
+}
+
 async function expectEdgeCartCycle(page) {
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   const edge = page.getByRole("button", { exact: true, name: "Carrinho" });
@@ -699,21 +717,7 @@ test("one touch opens the cart, edge tab, and palette on mobile", async ({
     await bear.tap();
     await expect(page.getByRole("group", { name: /Ursinho/ })).toBeVisible();
     if (scenario.cart === null) {
-      for (const name of PALETTE_STICKER_NAMES) {
-        if (name === "Ursinho") {
-          continue;
-        }
-        await page.goto("/");
-        const sticker = page.getByRole("button", { exact: true, name });
-        await sticker.scrollIntoViewIfNeeded();
-        await sticker.tap();
-        await expect(page.getByRole("group", { name: new RegExp(name) })).toBeVisible();
-      }
-      await page.goto("/");
-      const slateText = page.getByRole("button", { name: "Escreva no quadro" });
-      await slateText.scrollIntoViewIfNeeded();
-      await slateText.tap();
-      await expect(page.getByRole("group", { name: /Recado/ })).toBeVisible();
+      await exercisePaletteOnTouch(page);
     }
     await page.goto("/");
     const headerCart = page.getByRole("button", { name: /Abrir carrinho/ });

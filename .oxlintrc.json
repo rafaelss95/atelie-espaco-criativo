@@ -103,6 +103,7 @@
     "no-ternary": "off",
     // because a leading underscore marks a shop helper that is not part of the page API
     "no-underscore-dangle": "off",
+    "no-use-before-define": ["error", { "classes": false, "functions": false, "variables": true }],
     // because each const stays its own declaration
     "one-var": "off",
     // because the member access shows which field was read
