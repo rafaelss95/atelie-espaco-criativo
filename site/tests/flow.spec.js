@@ -3,8 +3,8 @@ const { test, expect } = require("@playwright/test");
 test.beforeEach(async ({ page }, testInformation) => {
   const theme = testInformation.project.name.includes("dark") ? "dark" : "light";
   await page.emulateMedia({
-    reducedMotion: "reduce",
     colorScheme: theme === "dark" ? "dark" : "light",
+    reducedMotion: "reduce",
   });
   await page.addInitScript((chosen) => {
     localStorage.setItem("atelie-theme", chosen);
@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }, testInformation) => {
 test("home, catalog, product form, cart, coupon, freight, and WhatsApp", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("memórias inesquecíveis");
-  await page.getByRole("link", { name: "Catálogo", exact: true }).click();
+  await page.getByRole("link", { exact: true, name: "Catálogo" }).click();
   await expect(page).toHaveURL(/\/catalogo/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Catálogo");
   await page.getByRole("link", { name: "Kit Sacolinhas Personalizadas" }).click();

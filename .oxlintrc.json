@@ -115,8 +115,7 @@
     "require-unicode-regexp": "off",
     // because oxfmt sorts imports
     "sort-imports": "off",
-    // because object key order stays until the alphabetical pass compares the screenshots
-    "sort-keys": "off",
+    "sort-keys": "error",
     "typescript/consistent-type-definitions": ["error", "type"],
     "typescript/switch-exhaustiveness-check": [
       "error",

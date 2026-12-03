@@ -124,7 +124,7 @@ The cart edge rides the left side of the cart panel. Opening and closing share `
 
 CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. This does not apply to HTML. Oxfmt ignores `*.css` and `*.astro`. Astro files are formatted by Prettier through `scripts/format-astro.ts`, which then removes blank lines from the markup. `npm run format:check` fails when an Astro file is not in that shape.
 
-Custom properties in a style rule are alphabetical by name. A later duplicate keeps its place because it wins the cascade.
+Object keys are alphabetical. Oxlint `sort-keys` fails when they are not. Custom properties in a style rule are alphabetical by name. A later duplicate keeps its place because it wins the cascade.
 
 A chain of `===` tests on one value is a `switch` with a `case` for every value and no `default`. Sequential `if` tests that exclude each other on the same value use `else if`, after any leading guard that returns, throws, continues, or breaks.
 

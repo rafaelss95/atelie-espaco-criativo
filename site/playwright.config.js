@@ -17,14 +17,6 @@ const chromium = {
 };
 
 module.exports = defineConfig({
-  testDir: "./tests",
-  outputDir: "./tests/artifacts/videos",
-  snapshotPathTemplate: "{testDir}/artifacts/screenshots/{projectName}/{arg}{ext}",
-  fullyParallel: false,
-  workers: 1,
-  retries: 0,
-  timeout: TEST_TIMEOUT_IN_MILLISECONDS,
-  reporter: "list",
   expect: {
     toHaveScreenshot: {
       animations: "disabled",
@@ -32,62 +24,53 @@ module.exports = defineConfig({
       maxDiffPixelRatio: SCREENSHOT_DIFF_RATIO,
     },
   },
-  use: {
-    baseURL: "http://127.0.0.1:4173",
-    video: "on",
-    ...chromium,
-  },
-  webServer: {
-    command: "python3 tests/serve.py",
-    url: "http://127.0.0.1:4173",
-    reuseExistingServer: false,
-    timeout: SERVER_TIMEOUT_IN_MILLISECONDS,
-  },
+  fullyParallel: false,
+  outputDir: "./tests/artifacts/videos",
   projects: [
     {
       name: "desktop-light",
       use: {
         ...chromium,
-        viewport: { width: DESKTOP_WIDTH_IN_PIXELS, height: DESKTOP_HEIGHT_IN_PIXELS },
         colorScheme: "light",
-        isMobile: false,
         hasTouch: false,
+        isMobile: false,
+        viewport: { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
       },
     },
     {
       name: "desktop-dark",
       use: {
         ...chromium,
-        viewport: { width: DESKTOP_WIDTH_IN_PIXELS, height: DESKTOP_HEIGHT_IN_PIXELS },
         colorScheme: "dark",
-        isMobile: false,
         hasTouch: false,
+        isMobile: false,
+        viewport: { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
       },
     },
     {
       name: "mobile-light",
       use: {
         ...chromium,
-        viewport: { width: PHONE_WIDTH_IN_PIXELS, height: PHONE_HEIGHT_IN_PIXELS },
         colorScheme: "light",
-        isMobile: true,
         hasTouch: true,
+        isMobile: true,
+        viewport: { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
       },
     },
     {
       name: "mobile-dark",
       use: {
         ...chromium,
-        viewport: { width: PHONE_WIDTH_IN_PIXELS, height: PHONE_HEIGHT_IN_PIXELS },
         colorScheme: "dark",
-        isMobile: true,
         hasTouch: true,
+        isMobile: true,
+        viewport: { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
       },
     },
     ...phoneProjects(),
     {
-      name: "desktop-webkit",
       grep: /@cart-motion/,
+      name: "desktop-webkit",
       use: {
         browserName: "webkit",
         colorScheme: "light",
@@ -97,10 +80,27 @@ module.exports = defineConfig({
         locale: "pt-BR",
         timezoneId: "America/Maceio",
         video: "off",
-        viewport: { width: DESKTOP_WIDTH_IN_PIXELS, height: DESKTOP_HEIGHT_IN_PIXELS },
+        viewport: { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
       },
     },
   ],
+  reporter: "list",
+  retries: 0,
+  snapshotPathTemplate: "{testDir}/artifacts/screenshots/{projectName}/{arg}{ext}",
+  testDir: "./tests",
+  timeout: TEST_TIMEOUT_IN_MILLISECONDS,
+  use: {
+    baseURL: "http://127.0.0.1:4173",
+    video: "on",
+    ...chromium,
+  },
+  webServer: {
+    command: "python3 tests/serve.py",
+    reuseExistingServer: false,
+    timeout: SERVER_TIMEOUT_IN_MILLISECONDS,
+    url: "http://127.0.0.1:4173",
+  },
+  workers: 1,
 });
 
 function phoneProjects() {
@@ -125,7 +125,7 @@ function phoneProjects() {
           locale: "pt-BR",
           timezoneId: "America/Maceio",
           video: "off",
-          viewport: { width, height },
+          viewport: { height, width },
         },
       });
     }

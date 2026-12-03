@@ -3,7 +3,6 @@ const COVERAGE_MINIMUM_IN_PERCENT = 90;
 
 export default defineConfig({
   test: {
-    exclude: ["**/dist/**", "**/node_modules/**", "site/**"],
     coverage: {
       include: ["source/**/*.ts"],
       provider: "v8",
@@ -15,5 +14,6 @@ export default defineConfig({
         statements: COVERAGE_MINIMUM_IN_PERCENT,
       },
     },
+    exclude: ["**/dist/**", "**/node_modules/**", "site/**"],
   },
 });

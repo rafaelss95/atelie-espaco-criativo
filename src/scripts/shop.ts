@@ -469,7 +469,7 @@ function startShop() {
       target.getBoundingClientRect().top -
       offset -
       SCROLL_ANCHOR_GAP_IN_PIXELS;
-    scroller.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+    scroller.scrollTo({ behavior: reduce ? "auto" : "smooth", top: Math.max(0, top) });
   });
   const revealElements = document.querySelectorAll(".reveal");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -490,8 +490,8 @@ function startShop() {
     ".about-copy": "left",
     ".contact-copy": "left",
     ".contact-form": "right",
-    ".product-card": "pop",
     ".process-card": "stack",
+    ".product-card": "pop",
     ".testimonial-card": "pop",
   };
   function directionFor(element) {
@@ -554,7 +554,7 @@ function startShop() {
             revealObserver.unobserve(element);
           });
       },
-      { threshold: REVEAL_VISIBILITY_RATIO, rootMargin: copy.text.t0511 },
+      { rootMargin: copy.text.t0511, threshold: REVEAL_VISIBILITY_RATIO },
     );
     revealElements.forEach((element) => revealObserver.observe(element));
     document.querySelectorAll(".reveal-item").forEach((element) => revealObserver.observe(element));
@@ -686,25 +686,25 @@ function startShop() {
     ];
     let spawnIndex = 0;
     const BACKGROUND_LABELS = {
-      rosa: copy.text.t0514,
       azul: copy.text.t0515,
-      verde: copy.text.t0516,
       lilas: copy.text.t0517,
       neutro: copy.text.t0518,
+      rosa: copy.text.t0514,
+      verde: copy.text.t0516,
     };
     const COLOR_LABELS = {
-      rosa: copy.text.t0037,
       azul: copy.text.t0038,
-      verde: copy.text.t0039,
-      lilas: copy.text.t0040,
       dourado: copy.text.t0041,
+      lilas: copy.text.t0040,
+      rosa: copy.text.t0037,
+      verde: copy.text.t0039,
     };
     const COLOR_SUFFIX = {
-      rosa: "",
       azul: "-blue",
-      verde: "-green",
-      lilas: "-lilac",
       dourado: "-gold",
+      lilas: "-lilac",
+      rosa: "",
+      verde: "-green",
     };
     const HINT_ALL = copy.text.t0519;
     const HINT_ONE = copy.text.t0520;
@@ -816,7 +816,7 @@ function startShop() {
       }
       hideFixedTip(button);
     });
-    window.addEventListener("scroll", placeFixedTip, { passive: true, capture: true });
+    window.addEventListener("scroll", placeFixedTip, { capture: true, passive: true });
     window.addEventListener("resize", placeFixedTip);
     function chosenItems() {
       return items.filter((item) => selectedIds.has(item.id));
@@ -1000,10 +1000,10 @@ function startShop() {
         const originY = item.y;
         const group = keepGroup
           ? chosenItems().map((entry) => ({
+              element: nodeFor(entry.id),
               entry,
               x: entry.x,
               y: entry.y,
-              element: nodeFor(entry.id),
             }))
           : null;
         const pointerId = event.pointerId;
@@ -1083,10 +1083,10 @@ function startShop() {
         }
         const step = event.shiftKey ? COARSE_NUDGE_IN_PERCENT : FINE_NUDGE_IN_PERCENT;
         const moves = {
+          ArrowDown: [0, step],
           ArrowLeft: [-step, 0],
           ArrowRight: [step, 0],
           ArrowUp: [0, -step],
-          ArrowDown: [0, step],
         };
         if (moves[event.key]) {
           event.preventDefault();
@@ -1152,12 +1152,13 @@ function startShop() {
       snapshot();
       const slot = SLOTS[spawnIndex % SLOTS.length];
       const item = {
-        id: ++uid,
-        type: data.type,
-        src: data.type === "text" ? "" : srcFor(data.type),
-        label: data.label || "",
-        text: data.text || "",
         color: elementColor,
+        id: ++uid,
+        label: data.label || "",
+        scale: 1,
+        src: data.type === "text" ? "" : srcFor(data.type),
+        text: data.text || "",
+        type: data.type,
         x:
           x === undefined
             ? slot[0]
@@ -1166,7 +1167,6 @@ function startShop() {
           y === undefined
             ? slot[1]
             : clamp(y, STAGE_VERTICAL_INSET_IN_PERCENT, STAGE_VERTICAL_LIMIT_IN_PERCENT),
-        scale: 1,
       };
       spawnIndex++;
       items.push(item);
@@ -1376,7 +1376,7 @@ function startShop() {
       const pointerId = startEvent.pointerId;
       const startX = startEvent.clientX;
       const startY = startEvent.clientY;
-      const data = { type: button.dataset.type, label: button.dataset.label };
+      const data = { label: button.dataset.label, type: button.dataset.type };
       let ghost = null;
       let active = false;
       let over = false;
@@ -1481,9 +1481,9 @@ function startShop() {
         event.dataTransfer.setData(
           "application/json",
           JSON.stringify({
-            type: button.dataset.type,
-            src: button.dataset.src,
             label: button.dataset.label,
+            src: button.dataset.src,
+            type: button.dataset.type,
           }),
         );
         event.dataTransfer.effectAllowed = "copy";
@@ -1502,9 +1502,9 @@ function startShop() {
           return;
         }
         addItem({
-          type: button.dataset.type,
-          src: button.dataset.src,
           label: button.dataset.label,
+          src: button.dataset.src,
+          type: button.dataset.type,
         });
       });
     });
@@ -1650,9 +1650,9 @@ function startShop() {
             const distance = Math.abs(
               parseInt(entry[1].slice(1), 16) - parseInt(value.slice(1), 16),
             );
-            return distance < best.distance ? { name: entry[0], distance } : best;
+            return distance < best.distance ? { distance, name: entry[0] } : best;
           },
-          { name: "rosa", distance: Infinity },
+          { distance: Infinity, name: "rosa" },
         );
         applyElementColor(named.name);
       });
@@ -1670,11 +1670,11 @@ function startShop() {
         updateSend();
       });
     const STICKER_HEX = {
-      rosa: "#e2588a",
       azul: "#24729e",
-      verde: "#4fa87a",
-      lilas: "#7a5ea7",
       dourado: "#d2992f",
+      lilas: "#7a5ea7",
+      rosa: "#e2588a",
+      verde: "#4fa87a",
     };
     function nearestStickerColor(hex) {
       const [hue, sat] = hslFromHex(hex);
@@ -1702,10 +1702,10 @@ function startShop() {
         return "neutro";
       }
       const names = {
-        rosa: ROSE_HUE_IN_DEGREES,
         azul: BLUE_HUE_IN_DEGREES,
-        verde: GREEN_HUE_IN_DEGREES,
         lilas: LILAC_HUE_IN_DEGREES,
+        rosa: ROSE_HUE_IN_DEGREES,
+        verde: GREEN_HUE_IN_DEGREES,
       };
       let best = "rosa";
       let bestDist = 999;
@@ -1777,19 +1777,19 @@ function startShop() {
       renderAll();
     });
     const STAGE_BACKGROUNDS = {
-      light: {
-        rosa: ["#fffafc", "#ffe6f0", "#f9c3d6"],
-        azul: ["#f8fdff", "#e2f3fd", "#bfe3f8"],
-        verde: ["#f9fffb", "#e3f7ec", "#b7e6cc"],
-        lilas: ["#fdfaff", "#f0e6fb", "#d8c2f2"],
-        neutro: ["#fffdf8", "#faf1de", "#efdfc4"],
-      },
       dark: {
-        rosa: ["#5a3342", "#3a2230", "#26151e"],
         azul: ["#243846", "#1a2a36", "#141e28"],
-        verde: ["#1e3a2c", "#172c22", "#121f18"],
         lilas: ["#34283f", "#261e30", "#1b1624"],
         neutro: ["#3a3224", "#2a2418", "#1e1a14"],
+        rosa: ["#5a3342", "#3a2230", "#26151e"],
+        verde: ["#1e3a2c", "#172c22", "#121f18"],
+      },
+      light: {
+        azul: ["#f8fdff", "#e2f3fd", "#bfe3f8"],
+        lilas: ["#fdfaff", "#f0e6fb", "#d8c2f2"],
+        neutro: ["#fffdf8", "#faf1de", "#efdfc4"],
+        rosa: ["#fffafc", "#ffe6f0", "#f9c3d6"],
+        verde: ["#f9fffb", "#e3f7ec", "#b7e6cc"],
       },
     };
     function paintStageBackground(ctx, width, height) {
@@ -1977,7 +1977,7 @@ function startShop() {
         try {
           handle = await window.showSaveFilePicker({
             suggestedName: copy.text.t0645,
-            types: [{ description: copy.text.t0542, accept: { "image/png": [".png"] } }],
+            types: [{ accept: { "image/png": [".png"] }, description: copy.text.t0542 }],
           });
         } catch (error) {
           if (error && error.name === "AbortError") {
@@ -2086,8 +2086,8 @@ function startShop() {
           : { opacity: [1, 0], transform: ["translateY(0)", "translateY(-4px)"] },
         expanded
           ? {
-              duration: PANEL_CLOSE_DURATION_IN_MILLISECONDS,
               delay: PANEL_CLOSE_DELAY_IN_MILLISECONDS,
+              duration: PANEL_CLOSE_DURATION_IN_MILLISECONDS,
               easing: "ease-out",
               fill: "backwards",
             }
@@ -2193,10 +2193,10 @@ function startShop() {
   });
   const cepInput = document.getElementById("cep");
   const addressFields = {
-    logradouro: document.getElementById("logradouro"),
     bairro: document.getElementById("bairro"),
     cidade: document.getElementById("cidade"),
     estado: document.getElementById("estado"),
+    logradouro: document.getElementById("logradouro"),
   };
   let cepLookupToken = 0;
   function maskCep(raw) {
@@ -2216,10 +2216,10 @@ function startShop() {
           return null;
         }
         return {
-          logradouro: data.logradouro || "",
           bairro: data.bairro || "",
           cidade: data.localidade || "",
           estado: data.uf || "",
+          logradouro: data.logradouro || "",
         };
       }
       case "brasilapi": {
@@ -2227,10 +2227,10 @@ function startShop() {
           return null;
         }
         return {
-          logradouro: data.street || "",
           bairro: data.neighborhood || "",
           cidade: data.city || "",
           estado: data.state || "",
+          logradouro: data.street || "",
         };
       }
       case "opencep": {
@@ -2238,10 +2238,10 @@ function startShop() {
           return null;
         }
         return {
-          logradouro: data.logradouro || "",
           bairro: data.bairro || "",
           cidade: data.localidade || "",
           estado: data.uf || "",
+          logradouro: data.logradouro || "",
         };
       }
     }
@@ -2249,10 +2249,10 @@ function startShop() {
       return null;
     }
     return {
-      logradouro: data.logradouro || "",
       bairro: data.bairro || "",
       cidade: data.cidade || "",
       estado: data.estado || "",
+      logradouro: data.logradouro || "",
     };
   }
   function fillAddress(address) {
@@ -2485,19 +2485,19 @@ function startShop() {
       cart = saved
         .filter((item) => item && item.name && item.quantity > 0)
         .map((item) => ({
-          name: String(item.name),
-          price: item.price && item.price !== copy.text.t0422 ? String(item.price) : "",
-          quantity: Math.min(MAXIMUM_ITEM_QUANTITY, Math.max(1, Number(item.quantity) || 1)),
-          image: typeof item.image === "string" ? item.image : "",
-          imageAlt: typeof item.imageAlt === "string" ? item.imageAlt : "",
-          personName: typeof item.personName === "string" ? item.personName : "",
-          personAge: typeof item.personAge === "string" ? item.personAge : "",
-          personTheme: typeof item.personTheme === "string" ? item.personTheme : "",
-          units: typeof item.units === "string" ? item.units : "",
-          gender: typeof item.gender === "string" ? item.gender : "",
           color: typeof item.color === "string" ? item.color : "",
           eventDate: typeof item.eventDate === "string" ? item.eventDate : "",
+          gender: typeof item.gender === "string" ? item.gender : "",
+          image: typeof item.image === "string" ? item.image : "",
+          imageAlt: typeof item.imageAlt === "string" ? item.imageAlt : "",
+          name: String(item.name),
           notes: typeof item.notes === "string" ? item.notes : "",
+          personAge: typeof item.personAge === "string" ? item.personAge : "",
+          personName: typeof item.personName === "string" ? item.personName : "",
+          personTheme: typeof item.personTheme === "string" ? item.personTheme : "",
+          price: item.price && item.price !== copy.text.t0422 ? String(item.price) : "",
+          quantity: Math.min(MAXIMUM_ITEM_QUANTITY, Math.max(1, Number(item.quantity) || 1)),
+          units: typeof item.units === "string" ? item.units : "",
         }));
     }
   } catch {
@@ -2683,8 +2683,8 @@ function startShop() {
     );
     const image = card?.querySelector(".product-art");
     return {
-      src: image?.getAttribute("src") || "",
       alt: image?.getAttribute("alt") || "",
+      src: image?.getAttribute("src") || "",
     };
   }
   function renderCart(flags) {
@@ -3019,6 +3019,8 @@ function startShop() {
     );
   }
   const KIT_PAGES = {
+    Caixinhas: "/produtos/caixinhas.html",
+    Tubete: "/produtos/tubete.html",
     [copy.text.t0042]: "/produtos/kit-festa-luxo-meninas.html",
     [copy.text.t0057]: "/produtos/kit-sacolinhas-meninas.html",
     [copy.text.t0065]: "/produtos/kit-festa-aventura-meninos.html",
@@ -3031,9 +3033,7 @@ function startShop() {
     [copy.text.t0119]: "/produtos/kit-cineminha.html",
     [copy.text.t0126]: "/produtos/saquinho-ziplock.html",
     [copy.text.t0134]: "/produtos/lousa-magica.html",
-    Tubete: "/produtos/tubete.html",
     [copy.text.t0148]: "/produtos/kit-diversao-balde.html",
-    Caixinhas: "/produtos/caixinhas.html",
     [copy.text.t0211]: "/produtos/filtros-instagram.html",
   };
   function currentProductPath() {
@@ -3062,23 +3062,23 @@ function startShop() {
       if (imageAlt) {
         found.imageAlt = imageAlt;
       }
-      saveCart({ tickIndex: cart.indexOf(found), tickDirection: "up" });
+      saveCart({ tickDirection: "up", tickIndex: cart.indexOf(found) });
     } else {
       cart.push({
-        name,
-        price: price && price !== copy.text.t0422 ? price : "",
-        quantity: 1,
-        image: image || "",
-        imageAlt: imageAlt || "",
-        personName: person.name || "",
-        personAge: person.age || "",
-        personTheme: person.theme || "",
-        units: person.units || "",
-        gender: person.gender || "",
         color: person.color || "",
         eventDate: person.date || "",
+        gender: person.gender || "",
+        image: image || "",
+        imageAlt: imageAlt || "",
+        name,
         notes: person.notes || "",
         page: currentProductPath() || KIT_PAGES[name] || "",
+        personAge: person.age || "",
+        personName: person.name || "",
+        personTheme: person.theme || "",
+        price: price && price !== copy.text.t0422 ? price : "",
+        quantity: 1,
+        units: person.units || "",
       });
       saveCart({ enterIndex: cart.length - 1 });
     }
@@ -3502,17 +3502,17 @@ function startShop() {
       return null;
     }
     return {
-      src: image.getAttribute("src"),
-      color: (form.querySelector("[name=person-color]")?.value || "#e2588a").toLowerCase(),
+      age: form.querySelector("[name=person-age]")?.value.trim() || "",
       background: (() => {
         const input = form.querySelector("[name=person-background]");
         return input && input.dataset.touched === "1" ? input.value.toLowerCase() : "";
       })(),
-      units: form.querySelector("[name=person-units]:checked")?.value || "10",
+      color: (form.querySelector("[name=person-color]")?.value || "#e2588a").toLowerCase(),
       name: form.querySelector("[name=person-name]")?.value.trim() || "",
-      age: form.querySelector("[name=person-age]")?.value.trim() || "",
-      theme: form.querySelector("[name=person-theme]")?.value.trim() || "",
       notes: form.querySelector("[name=person-notes]")?.value.trim() || "",
+      src: image.getAttribute("src"),
+      theme: form.querySelector("[name=person-theme]")?.value.trim() || "",
+      units: form.querySelector("[name=person-units]:checked")?.value || "10",
     };
   }
   function artKey(state) {
@@ -4012,14 +4012,14 @@ function startShop() {
       const image = root?.querySelector(".product-art, .product-photo");
       const form = root?.querySelector(".product-personal");
       const person = {
-        name: form?.querySelector("[name=person-name]")?.value.trim() || "",
         age: form?.querySelector("[name=person-age]")?.value.trim() || "",
-        theme: form?.querySelector("[name=person-theme]")?.value.trim() || "",
-        units: form?.querySelector("[name=person-units]:checked")?.value.trim() || "",
-        gender: form?.querySelector("[name=person-gender]:checked")?.value.trim() || "",
         color: form?.querySelector("[name=person-color]")?.value.trim() || "",
         date: form?.querySelector("[name=person-date]")?.value.trim() || "",
+        gender: form?.querySelector("[name=person-gender]:checked")?.value.trim() || "",
+        name: form?.querySelector("[name=person-name]")?.value.trim() || "",
         notes: form?.querySelector("[name=person-notes]")?.value.trim() || "",
+        theme: form?.querySelector("[name=person-theme]")?.value.trim() || "",
+        units: form?.querySelector("[name=person-units]:checked")?.value.trim() || "",
       };
       if (!name) {
         return;
@@ -4074,9 +4074,9 @@ function startShop() {
     document.body.appendChild(ghost);
     const flight = ghost.animate(
       [
-        { offsetDistance: "0%", transform: copy.text.t0586, opacity: 1 },
-        { offsetDistance: "55%", transform: copy.text.t0587, opacity: 1 },
-        { offsetDistance: "100%", transform: copy.text.t0588, opacity: FLY_END_OPACITY },
+        { offsetDistance: "0%", opacity: 1, transform: copy.text.t0586 },
+        { offsetDistance: "55%", opacity: 1, transform: copy.text.t0587 },
+        { offsetDistance: "100%", opacity: FLY_END_OPACITY, transform: copy.text.t0588 },
       ],
       { duration: FLY_TO_CART_DURATION_IN_MILLISECONDS, easing: copy.text.t0589, fill: "forwards" },
     );
@@ -4309,10 +4309,10 @@ function startShop() {
     const packAt = packs.indexOf(packOf(item));
     if (button.dataset.action === "inc" && packAt < packs.length - 1) {
       item.units = String(packs[packAt + 1]);
-      saveCart({ tickIndex: index, tickDirection: "up" });
+      saveCart({ tickDirection: "up", tickIndex: index });
     } else if (button.dataset.action === "dec" && packAt > 0) {
       item.units = String(packs[packAt - 1]);
-      saveCart({ tickIndex: index, tickDirection: "down" });
+      saveCart({ tickDirection: "down", tickIndex: index });
     } else if (button.dataset.action === "remove" || button.dataset.action === "dec") {
       const snapshotName = item.name;
       if (prefersReduce()) {
@@ -4376,74 +4376,74 @@ function startShop() {
   refreshOrderLinks();
   const FREIGHT_BANDS = [
     {
-      min: SAO_PAULO_POSTAL_MINIMUM,
-      max: SAO_PAULO_POSTAL_MAXIMUM,
-      place: copy.text.t0594,
-      low: SAO_PAULO_LOW_FREIGHT,
       high: SAO_PAULO_HIGH_FREIGHT,
+      low: SAO_PAULO_LOW_FREIGHT,
+      max: SAO_PAULO_POSTAL_MAXIMUM,
+      min: SAO_PAULO_POSTAL_MINIMUM,
+      place: copy.text.t0594,
     },
     {
-      min: RIO_POSTAL_MINIMUM,
-      max: RIO_POSTAL_MAXIMUM,
-      place: copy.text.t0595,
-      low: RIO_LOW_FREIGHT,
       high: RIO_HIGH_FREIGHT,
+      low: RIO_LOW_FREIGHT,
+      max: RIO_POSTAL_MAXIMUM,
+      min: RIO_POSTAL_MINIMUM,
+      place: copy.text.t0595,
     },
     {
-      min: MINAS_POSTAL_MINIMUM,
-      max: MINAS_POSTAL_MAXIMUM,
-      place: copy.text.t0596,
-      low: MINAS_LOW_FREIGHT,
       high: MINAS_HIGH_FREIGHT,
+      low: MINAS_LOW_FREIGHT,
+      max: MINAS_POSTAL_MAXIMUM,
+      min: MINAS_POSTAL_MINIMUM,
+      place: copy.text.t0596,
     },
     {
-      min: BAHIA_POSTAL_MINIMUM,
-      max: BAHIA_POSTAL_MAXIMUM,
-      place: copy.text.t0648,
-      low: BAHIA_LOW_FREIGHT,
       high: BAHIA_HIGH_FREIGHT,
+      low: BAHIA_LOW_FREIGHT,
+      max: BAHIA_POSTAL_MAXIMUM,
+      min: BAHIA_POSTAL_MINIMUM,
+      place: copy.text.t0648,
     },
     {
-      min: SERGIPE_POSTAL_MINIMUM,
-      max: SERGIPE_POSTAL_MAXIMUM,
-      place: copy.text.t0649,
-      low: SERGIPE_LOW_FREIGHT,
       high: SERGIPE_HIGH_FREIGHT,
+      low: SERGIPE_LOW_FREIGHT,
+      max: SERGIPE_POSTAL_MAXIMUM,
+      min: SERGIPE_POSTAL_MINIMUM,
+      place: copy.text.t0649,
     },
     {
-      min: NORTHEAST_POSTAL_MINIMUM,
-      max: NORTHEAST_POSTAL_MAXIMUM,
-      place: copy.text.t0597,
-      low: NORTHEAST_LOW_FREIGHT,
       high: NORTHEAST_HIGH_FREIGHT,
+      low: NORTHEAST_LOW_FREIGHT,
+      max: NORTHEAST_POSTAL_MAXIMUM,
+      min: NORTHEAST_POSTAL_MINIMUM,
+      place: copy.text.t0597,
     },
     {
-      min: CEARA_POSTAL_MINIMUM,
-      max: CEARA_POSTAL_MAXIMUM,
-      place: copy.text.t0598,
-      low: CEARA_LOW_FREIGHT,
       high: CEARA_HIGH_FREIGHT,
+      low: CEARA_LOW_FREIGHT,
+      max: CEARA_POSTAL_MAXIMUM,
+      min: CEARA_POSTAL_MINIMUM,
+      place: copy.text.t0598,
     },
     {
-      min: CENTRAL_POSTAL_MINIMUM,
-      max: CENTRAL_POSTAL_MAXIMUM,
-      place: copy.text.t0650,
-      low: CENTRAL_LOW_FREIGHT,
       high: CENTRAL_HIGH_FREIGHT,
+      low: CENTRAL_LOW_FREIGHT,
+      max: CENTRAL_POSTAL_MAXIMUM,
+      min: CENTRAL_POSTAL_MINIMUM,
+      place: copy.text.t0650,
     },
     {
-      min: SOUTH_POSTAL_MINIMUM,
-      max: SOUTH_POSTAL_MAXIMUM,
-      place: copy.text.t0599,
-      low: SOUTH_LOW_FREIGHT,
       high: SOUTH_HIGH_FREIGHT,
+      low: SOUTH_LOW_FREIGHT,
+      max: SOUTH_POSTAL_MAXIMUM,
+      min: SOUTH_POSTAL_MINIMUM,
+      place: copy.text.t0599,
     },
     {
-      min: RIO_GRANDE_POSTAL_MINIMUM,
-      max: RIO_GRANDE_POSTAL_MAXIMUM,
-      place: copy.text.t0600,
-      low: RIO_GRANDE_LOW_FREIGHT,
       high: RIO_GRANDE_HIGH_FREIGHT,
+      low: RIO_GRANDE_LOW_FREIGHT,
+      max: RIO_GRANDE_POSTAL_MAXIMUM,
+      min: RIO_GRANDE_POSTAL_MINIMUM,
+      place: copy.text.t0600,
     },
   ];
   function freightSentence(digits) {
@@ -4699,7 +4699,7 @@ function startShop() {
   toTop?.addEventListener("click", (event) => {
     event.preventDefault();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.querySelector("main")?.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    document.querySelector("main")?.scrollTo({ behavior: reduce ? "auto" : "smooth", top: 0 });
   });
   syncToTop();
   document.querySelectorAll("[data-order='whatsapp']").forEach((link) => {
@@ -4783,10 +4783,10 @@ function startShop() {
     track.dataset.looped = "1";
   });
   const SHEET_BACKGROUND = {
-    rosa: "#e2588a",
     azul: "#24729e",
     dourado: "#d2992f",
     lilas: "#7a5ea7",
+    rosa: "#e2588a",
   };
   function chooseSheetSwatch(row, swatch, input) {
     if (!input) {
@@ -4914,7 +4914,7 @@ function startShop() {
     pageTipHost = null;
     hideTipElement(pageTip);
   });
-  window.addEventListener("scroll", placePageTip, { passive: true, capture: true });
+  window.addEventListener("scroll", placePageTip, { capture: true, passive: true });
   document.querySelectorAll("[data-sheet-background]").forEach((row) => {
     row.classList.add("color-picker");
     if (row.querySelector('input[type="color"]')) {

@@ -129,7 +129,7 @@ test("the header controls stay apart and large enough to tap @mobile-layout", as
       ...boxes,
       ...(await visibleBoxes(page.getByRole("link", { name: "Ver catálogo" }))),
       ...(await visibleBoxes(page.getByRole("link", { name: "Falar conosco no WhatsApp" }))),
-      ...(await visibleBoxes(page.getByRole("button", { name: "Carrinho", exact: true }))),
+      ...(await visibleBoxes(page.getByRole("button", { exact: true, name: "Carrinho" }))),
     ];
     for (const box of targets) {
       expect(box.width, url).toBeGreaterThanOrEqual(TOUCH_TARGET_IN_PIXELS);
@@ -213,7 +213,7 @@ test("the phone header keeps five controls on one line @mobile-layout", async ({
     expect(bar.height, url).toBeLessThanOrEqual(HEADER_HEIGHT_LIMIT_IN_PIXELS);
     const controls = [];
     for (const [role, name] of names) {
-      const control = header.getByRole(role, { name, exact: true });
+      const control = header.getByRole(role, { exact: true, name });
       await expect(control, url).toBeVisible();
       controls.push(await control.boundingBox());
     }

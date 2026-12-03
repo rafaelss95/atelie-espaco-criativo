@@ -283,8 +283,8 @@ test("the theme button shows light mode and dark mode", async ({ page }, informa
 
 test("the slate text is a palette item dragged onto the board", async ({ page }) => {
   await page.goto("/");
-  const chip = page.getByRole("button", { name: "Escreva no quadro", exact: true });
-  const bear = page.getByRole("button", { name: "Ursinho", exact: true });
+  const chip = page.getByRole("button", { exact: true, name: "Escreva no quadro" });
+  const bear = page.getByRole("button", { exact: true, name: "Ursinho" });
   const board = page.getByText("Arraste os elementos para cá", { exact: true });
   await chip.scrollIntoViewIfNeeded();
   const chipBox = await chip.boundingBox();
@@ -317,7 +317,7 @@ test("the piece palette closes in three columns", async ({ page }) => {
   ];
   const boxes = [];
   for (const name of names) {
-    const piece = page.getByRole("button", { name, exact: true });
+    const piece = page.getByRole("button", { exact: true, name });
     await piece.scrollIntoViewIfNeeded();
     boxes.push(await piece.boundingBox());
   }
@@ -475,7 +475,7 @@ test("navigation between pages keeps the cart and the theme", async ({ page }) =
     reloaded = true;
   });
   await openMenu(page);
-  await page.getByRole("link", { name: "Catálogo", exact: true }).click();
+  await page.getByRole("link", { exact: true, name: "Catálogo" }).click();
   await expect(page).toHaveURL(/\/catalogo/);
   expect(reloaded).toBe(false);
   await expect(page.getByRole("switch", { name: "Modo escuro" })).toBeVisible();
@@ -523,7 +523,7 @@ test("clearing the cart shows a toast with undo", async ({ page }, information) 
   await expect(opener).toContainText("2");
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   if (!(await dialog.isVisible())) {
-    await page.getByRole("button", { name: "Carrinho", exact: true }).click();
+    await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
   }
   const clear = dialog.getByRole("button", { name: "Esvaziar" });
   await clear.click();
@@ -559,7 +559,7 @@ test("the owner portrait stays on the left of the story", async ({ page }, infor
 test("the cart tab opens and closes at the edge", async ({ page }, information) => {
   test.skip(!information.project.name.startsWith("desktop"), "wide screen");
   await page.goto("/");
-  const edge = page.getByRole("button", { name: "Carrinho", exact: true });
+  const edge = page.getByRole("button", { exact: true, name: "Carrinho" });
   await expect(edge).toBeVisible();
   const box = await edge.boundingBox();
   const view = page.viewportSize();
@@ -576,7 +576,7 @@ test("the cart tab opens and closes at the edge", async ({ page }, information) 
 test("the cart icon lifts on hover and focus", async ({ page }, information) => {
   once(information);
   await page.goto("/");
-  const edge = page.getByRole("button", { name: "Carrinho", exact: true });
+  const edge = page.getByRole("button", { exact: true, name: "Carrinho" });
   await edge.hover();
   await expect
     .poll(() =>

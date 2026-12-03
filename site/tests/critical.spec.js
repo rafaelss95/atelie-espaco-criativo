@@ -9,7 +9,7 @@ async function animationCount(locator) {
 
 test("the cart opens and closes on the home page", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Carrinho", exact: true }).click();
+  await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
@@ -26,10 +26,10 @@ test("the cart still opens after a real catalog navigation", async ({ page }) =>
   if (await menu.isVisible()) {
     await menu.click();
   }
-  await page.getByRole("link", { name: "Catálogo", exact: true }).click();
+  await page.getByRole("link", { exact: true, name: "Catálogo" }).click();
   await expect(page).toHaveURL(/\/catalogo/);
   expect(reloaded).toBe(false);
-  await page.getByRole("button", { name: "Carrinho", exact: true }).click();
+  await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Fechar carrinho" }).click();

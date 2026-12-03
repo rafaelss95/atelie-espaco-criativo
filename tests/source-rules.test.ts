@@ -105,13 +105,13 @@ describe("source rules", () => {
         "const value = 1;",
         "",
       ].join("\n"),
+      "source/copy.ts": "export const copy = { greeting: 'Hello' };\n",
       "view.tsx": [
         "export function View() {",
         "  return <p>Hello <img alt=\"Flower\" style={{ color: 'red' }} />{copy.greeting}</p>;",
         "}",
         "",
       ].join("\n"),
-      "source/copy.ts": "export const copy = { greeting: 'Hello' };\n",
     });
     const problems = checkSourceRules(root);
     expect(
@@ -138,15 +138,6 @@ describe("source rules", () => {
   });
   test("rejects visible html and astro text, and reads astro style and frontmatter", () => {
     const root = writeTree({
-      "page.html": [
-        "<script>const value = 'Hello';</script>",
-        "<p>{copy.title}</p>",
-        "<p>Hello</p>",
-        '<img alt="Flower">',
-        '<div style="color: red"></div>',
-        "<!-- note -->",
-        "",
-      ].join("\n"),
       "page.astro": [
         "---",
         "interface Sample {",
@@ -157,6 +148,15 @@ describe("source rules", () => {
         "  .card { border-width: 1px; color: var(--ink); }",
         "</style>",
         "<p>Hello</p>",
+        "",
+      ].join("\n"),
+      "page.html": [
+        "<script>const value = 'Hello';</script>",
+        "<p>{copy.title}</p>",
+        "<p>Hello</p>",
+        '<img alt="Flower">',
+        '<div style="color: red"></div>',
+        "<!-- note -->",
         "",
       ].join("\n"),
       "plain.astro": "<p>{copy.title}</p>\n",
@@ -239,8 +239,8 @@ describe("source rules", () => {
   });
   test("rejects a blank line inside html and allows one in frontmatter", () => {
     const blank = writeTree({
-      "page.html": "<main>\n\n</main>\n",
       "page.astro": "---\nconst value = 1;\n---\n<section>\n\n</section>\n",
+      "page.html": "<main>\n\n</main>\n",
     });
     const frontmatter = writeTree({
       "page.astro": "---\nconst value = 1;\n\nconst other = 2;\n---\n<section></section>\n",
@@ -324,9 +324,9 @@ describe("source rules", () => {
   });
   test("rejects deep nesting and a negative name", () => {
     const deep = writeTree({
+      "sample.ts": "export const isNotReady = true;\n",
       "src/one/two/three/four/page.ts": "export const value = 1;\n",
       "theme.css": ".one .two .three .four { color: var(--ink); }\n",
-      "sample.ts": "export const isNotReady = true;\n",
     });
     const allowed = writeTree({
       "src/one/two/three/page.ts": "export const hasItems = true;\n",
@@ -370,6 +370,8 @@ describe("source rules", () => {
   });
   test("rejects undefined returns, inline object types, const gaps, and bad hrefs", () => {
     const values = writeTree({
+      "page.astro":
+        '<a class="skip-link" href="#content"></a><a href="catalogo.html"></a><a href="#about"></a>\n',
       "sample.ts": [
         "type Pair = { left: number };",
         "const first = 1;",
@@ -380,8 +382,6 @@ describe("source rules", () => {
         "}",
         "",
       ].join("\n"),
-      "page.astro":
-        '<a class="skip-link" href="#content"></a><a href="catalogo.html"></a><a href="#about"></a>\n',
     });
     const problems = checkSourceRules(values);
     expect(problems.some((problem) => problem.includes("returns undefined"))).toBe(true);

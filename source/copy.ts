@@ -1,28 +1,5 @@
 export const copy = {
   pages: {
-    missing: {
-      canonical: "",
-      description: "",
-      image: "",
-      robots: "noindex",
-      title: "Página não encontrada | Ateliê Espaço Criativo",
-    },
-    catalog: {
-      canonical: "https://atelie.espacocriativo.workers.dev/catalogo",
-      description:
-        "Catálogo do Ateliê Espaço Criativo: kits de festa, sacolinhas, batizado, chá revelação e montagem. Escolha o kit e peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
-      robots: "",
-      title: "Catálogo | Ateliê Espaço Criativo",
-    },
-    home: {
-      canonical: "https://atelie.espacocriativo.workers.dev/",
-      description:
-        "Ateliê Espaço Criativo (@atelieespacocriativo__): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
-      robots: "",
-      title: "Ateliê Espaço Criativo | Lembrancinhas Personalizadas • Envio para todo o Brasil",
-    },
     "caixa-padrinhos-batizado": {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/caixa-padrinhos-batizado",
       description:
@@ -39,6 +16,14 @@ export const copy = {
       robots: "",
       title: "Caixinhas | Ateliê Espaço Criativo",
     },
+    catalog: {
+      canonical: "https://atelie.espacocriativo.workers.dev/catalogo",
+      description:
+        "Catálogo do Ateliê Espaço Criativo: kits de festa, sacolinhas, batizado, chá revelação e montagem. Escolha o kit e peça no WhatsApp. Envio para todo o Brasil.",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
+      robots: "",
+      title: "Catálogo | Ateliê Espaço Criativo",
+    },
     "combo-mesa-meninos": {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/combo-mesa-meninos",
       description:
@@ -54,6 +39,14 @@ export const copy = {
       image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Filtros do Instagram | Ateliê Espaço Criativo",
+    },
+    home: {
+      canonical: "https://atelie.espacocriativo.workers.dev/",
+      description:
+        "Ateliê Espaço Criativo (@atelieespacocriativo__): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
+      robots: "",
+      title: "Ateliê Espaço Criativo | Lembrancinhas Personalizadas • Envio para todo o Brasil",
     },
     "kit-cha-revelacao": {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-cha-revelacao",
@@ -126,6 +119,13 @@ export const copy = {
       image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Lousa Mágica | Ateliê Espaço Criativo",
+    },
+    missing: {
+      canonical: "",
+      description: "",
+      image: "",
+      robots: "noindex",
+      title: "Página não encontrada | Ateliê Espaço Criativo",
     },
     "saquinho-ziplock": {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/saquinho-ziplock",
