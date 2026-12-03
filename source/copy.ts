@@ -903,5 +903,6 @@ export const copy = {
     t0666: "Não há itens no carrinho para enviar.",
     t0667: "Monte um tema ou adicione um kit para enviar.",
     t0668: "Quadro limpo",
+    t0669: "Item removido",
   },
 };

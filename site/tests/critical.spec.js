@@ -19,6 +19,10 @@ const WCAG_RGB_MAX = 255;
 const WCAG_SRGB_EXPONENT = 2.4;
 const { test, expect } = require("@playwright/test");
 
+function cartViewport(width) {
+  return width === PHONE_VIEWPORT_WIDTH_IN_PIXELS || width === WIDE_VIEWPORT_WIDTH_IN_PIXELS;
+}
+
 async function animationCount(locator) {
   return locator.evaluate((node) => {
     const target = node.closest("details") ?? node;
@@ -243,6 +247,60 @@ test("undoing a cleared cart restores the badge and leaves the order visible", a
   expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(orderBox.y);
   await toast.getByRole("button", { name: "Desfazer" }).click();
   await expect(opener).toContainText("1");
+  await expect(dialog.getByText("Kit Festa Luxo 3D")).toBeVisible();
+});
+
+test("the first add click counts right after the product loads", async ({ page }, information) => {
+  const width = information.project.use.viewport?.width ?? 0;
+  test.skip(!cartViewport(width), "390 or 1280");
+  const loaded = page.waitForFunction(() => window.__atelieOrdersReady === true);
+  await Promise.all([
+    loaded,
+    page.goto("/produtos/kit-festa-luxo-meninas.html", { waitUntil: "commit" }),
+  ]);
+  await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
+  await expect(page.getByRole("button", { name: /Abrir carrinho/ }).first()).toContainText("1");
+});
+
+test("the first add click still counts with reduced motion", async ({ page }, information) => {
+  const width = information.project.use.viewport?.width ?? 0;
+  test.skip(!cartViewport(width), "390 or 1280");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const loaded = page.waitForFunction(() => window.__atelieOrdersReady === true);
+  await Promise.all([
+    loaded,
+    page.goto("/produtos/kit-festa-luxo-meninas.html", { waitUntil: "commit" }),
+  ]);
+  await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
+  await expect(page.getByRole("button", { name: /Abrir carrinho/ }).first()).toContainText("1");
+});
+
+test("removing a cart row shows the same undo toast", async ({ page }, information) => {
+  const width = information.project.use.viewport?.width ?? 0;
+  test.skip(!cartViewport(width), "390 or 1280");
+  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  const buy = page.getByRole("button", { name: /Adicionar ao carrinho/ });
+  await buy.click();
+  const autoCart = page.getByRole("dialog", { name: "Carrinho" });
+  if (await autoCart.isVisible()) {
+    await autoCart.getByRole("button", { name: "Fechar carrinho" }).click();
+    await expect(autoCart).toBeHidden();
+  }
+  await buy.click();
+  const opener = page.getByRole("button", { name: /Abrir carrinho/ }).first();
+  await expect(opener).toContainText("2");
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  if (!(await dialog.isVisible())) {
+    const edge = page.getByRole("button", { exact: true, name: "Carrinho" });
+    await (information.project.use.hasTouch ? edge.tap() : edge.click());
+  }
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Remover" }).click();
+  const toast = page.getByRole("status").filter({ hasText: "Item removido" });
+  await expect(toast).toBeVisible();
+  await expect(opener).toContainText("0");
+  await toast.getByRole("button", { name: "Desfazer" }).click();
+  await expect(opener).toContainText("2");
   await expect(dialog.getByText("Kit Festa Luxo 3D")).toBeVisible();
 });
 

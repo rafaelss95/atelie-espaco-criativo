@@ -2985,6 +2985,7 @@ function startShop() {
     }
   }
   let undoSnapshot = null;
+  let undoRemove = null;
   let undoTimer = 0;
   let undoRemaining = 0;
   let undoStartedAt = 0;
@@ -3011,6 +3012,7 @@ function startShop() {
   }
   function finishUndoWindow() {
     undoSnapshot = null;
+    undoRemove = null;
     hideCartToast();
     syncClearTip();
   }
@@ -3030,7 +3032,7 @@ function startShop() {
   }
   function resumeUndoTimer() {
     const toast = cartToast();
-    if (!toast || undoSnapshot === null || undoTimer) {
+    if (!toast || (undoSnapshot === null && undoRemove === null) || undoTimer) {
       return;
     }
     if (toast.matches(":hover") || toast.contains(document.activeElement)) {
@@ -3044,40 +3046,56 @@ function startShop() {
   function clearUndoState() {
     finishUndoWindow();
   }
-  function showCartToast() {
+  function showCartToast(messageText) {
     const toast = cartToast();
     if (!toast) {
       return;
     }
     const message = toast.querySelector(".cart-toast-message");
     if (message) {
-      message.textContent = copy.text.t0654;
+      message.textContent = messageText;
     }
     toast.hidden = false;
     toast.setAttribute("data-open", "");
     startUndoTimer(UNDO_DURATION_IN_MILLISECONDS);
   }
-  function restoreClearedCart() {
-    if (!undoSnapshot) {
+  function restoreCartUndo() {
+    if (undoSnapshot) {
+      cart = undoSnapshot;
+      undoSnapshot = null;
+      undoRemove = null;
+      hideCartToast();
+      saveCart();
       return;
     }
-    cart = undoSnapshot;
+    if (!undoRemove) {
+      return;
+    }
+    const entry = undoRemove;
+    undoRemove = null;
     undoSnapshot = null;
+    cart.splice(entry.index, 0, entry.item);
     hideCartToast();
-    saveCart();
+    saveCart({ enterIndex: entry.index });
+  }
+  function rememberRemovedItem(index, item) {
+    undoSnapshot = null;
+    undoRemove = { index, item: { ...item } };
+    showCartToast(copy.text.t0669);
   }
   cartClear?.addEventListener("click", () => {
     if (!cart.length) {
       return;
     }
+    undoRemove = null;
     undoSnapshot = cart.map((item) => ({ ...item }));
     cart = [];
     saveCart();
-    showCartToast();
+    showCartToast(copy.text.t0654);
   });
   document
     .querySelector("[data-part='cart-toast-undo']")
-    ?.addEventListener("click", restoreClearedCart);
+    ?.addEventListener("click", restoreCartUndo);
   document
     .querySelector("[data-part='cart-toast-close']")
     ?.addEventListener("click", finishUndoWindow);
@@ -3117,7 +3135,7 @@ function startShop() {
     return file ? `/produtos/${file}` : "";
   }
   function addKit(name, price, image, imageAlt, person = {}) {
-    if (undoSnapshot) {
+    if (undoSnapshot || undoRemove) {
       clearUndoState();
     }
     const found = cart.find((item) => item.name === name && samePersonal(item, person));
@@ -4357,9 +4375,12 @@ function startShop() {
       saveCart({ tickDirection: "down", tickIndex: index });
     } else if (button.dataset.action === "remove" || button.dataset.action === "dec") {
       const snapshotName = item.name;
+      const removedItem = { ...item };
+      const removeIndex = index;
       if (prefersReduce()) {
         cart.splice(index, 1);
         saveCart();
+        rememberRemovedItem(removeIndex, removedItem);
         return;
       }
       const height = row.offsetHeight;
@@ -4386,6 +4407,7 @@ function startShop() {
           cart.splice(current, 1);
         }
         saveCart();
+        rememberRemovedItem(removeIndex, removedItem);
       };
       window.requestAnimationFrame(() => {
         row.setAttribute("data-leaving", "");
@@ -5035,5 +5057,12 @@ function bootShop() {
   }
 }
 
-document.addEventListener("astro:page-load", bootShop);
+document.addEventListener("astro:before-swap", () => {
+  window.__atelieOrdersReady = false;
+});
+document.addEventListener("astro:page-load", () => {
+  if (!window.__atelieOrdersReady) {
+    bootShop();
+  }
+});
 bootShop();

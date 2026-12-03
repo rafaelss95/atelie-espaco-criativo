@@ -1603,6 +1603,7 @@ a.inline-link {
   content: "";
   height: 100%;
   left: 0;
+  pointer-events: none;
   position: absolute;
   top: 0;
   transform: translateX(-150%) skewX(-20deg);
