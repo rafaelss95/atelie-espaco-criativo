@@ -23,42 +23,42 @@ export const copy = {
       robots: "",
       title: "Ateliê Espaço Criativo | Lembrancinhas Personalizadas • Envio para todo o Brasil",
     },
-    "layouts/opcao-1-doce-festa": {
+    "layouts/option-1-sweet-party": {
       canonical: "",
       description: "",
       image: "",
       robots: "noindex,nofollow",
       title: "Opção 1 · Doce Festa Pastel | Ateliê Espaço Criativo",
     },
-    "layouts/opcao-2-editorial-boutique": {
+    "layouts/option-2-editorial-boutique": {
       canonical: "",
       description: "",
       image: "",
       robots: "noindex,nofollow",
       title: "Opção 2 · Editorial Boutique & Ouro | Ateliê Espaço Criativo",
     },
-    "layouts/opcao-3-vitrine-instagram": {
+    "layouts/option-3-instagram-display": {
       canonical: "",
       description: "",
       image: "",
       robots: "noindex,nofollow",
       title: "Opção 3 · Vitrine Instagram-First | Ateliê Espaço Criativo",
     },
-    "local/quem-somos/faixa-fundo": {
+    "about/background-band": {
       canonical: "",
       description: "",
       image: "",
       robots: "",
       title: "Quem somos — faixa com foto de fundo",
     },
-    "local/quem-somos/foto-circulo": {
+    "about/circle-photo": {
       canonical: "",
       description: "",
       image: "",
       robots: "",
       title: "Quem somos — foto em círculo",
     },
-    "local/quem-somos/foto-esquerda": {
+    "about/left-photo": {
       canonical: "",
       description: "",
       image: "",
