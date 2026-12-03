@@ -122,7 +122,8 @@ export const copy = {
     },
     missing: {
       canonical: "",
-      description: "",
+      description:
+        "Não encontramos essa página. Volte para o início ou abra o catálogo do Ateliê Espaço Criativo.",
       image: "",
       robots: "noindex",
       title: "Página não encontrada | Ateliê Espaço Criativo",
@@ -792,7 +793,7 @@ export const copy = {
     t0563: '<img class="cart-thumb" alt="">',
     t0564:
       '<div class="cart-item-copy"><strong></strong><span class="cart-prices"><span class="cart-unit"></span><span class="cart-line"></span></span><span class="cart-person"></span></div>',
-    t0565: '<div class="cart-qty">',
+    t0565: '<div class="cart-quantity">',
     t0566:
       '<button type="button" data-action="dec" aria-label="Diminuir quantidade" data-tip="Diminuir">−</button>',
     t0567:
@@ -888,5 +889,18 @@ export const copy = {
     t0652: "O carrinho está vazio",
     t0653: "Caixa Pirâmide",
     t0654: "Carrinho limpo",
+    t0655: "Não há um passo anterior para desfazer.",
+    t0656: "O quadro está vazio, então não há o que desfazer.",
+    t0657: "Não há desenho no quadro para limpar.",
+    t0658: "Não há desenho no quadro para baixar.",
+    t0659: "A imagem está sendo gerada.",
+    t0660: "Não há itens no carrinho para esvaziar.",
+    t0661: "Digite o cupom para aplicar.",
+    t0662: "O cupom digitado não confere.",
+    t0663: "Digite o CEP com 8 números para calcular.",
+    t0664: "Esse CEP não foi reconhecido.",
+    t0665: "O frete está sendo calculado.",
+    t0666: "Não há itens no carrinho para enviar.",
+    t0667: "Monte um tema ou adicione um kit para enviar.",
   },
 };
