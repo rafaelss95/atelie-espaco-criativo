@@ -476,6 +476,7 @@ describe("source rules", () => {
     const problems = checkSourceRules(root);
     expect(problems.some((problem) => problem.includes("keeps the cart edge still"))).toBe(true);
     expect(problems.some((problem) => problem.includes("slides the cart edge apart"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("press animation"))).toBe(true);
     expect(problems.some((problem) => problem.includes("before the slide ends"))).toBe(true);
   });
   test("rejects a cart row whose quantity is not rendered", () => {

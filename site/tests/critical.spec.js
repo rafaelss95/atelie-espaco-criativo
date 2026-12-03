@@ -7,6 +7,14 @@ async function animationCount(locator) {
   });
 }
 
+test("the side cart tab opens the drawer", async ({ page }) => {
+  await page.goto("/");
+  const edge = page.getByRole("button", { exact: true, name: "Carrinho" });
+  const box = await edge.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeVisible();
+});
+
 test("the cart opens and closes on the home page", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { exact: true, name: "Carrinho" }).click();

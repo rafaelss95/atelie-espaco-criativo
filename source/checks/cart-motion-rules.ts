@@ -26,6 +26,9 @@ function cssCartProblems(filePath: string, text: string): readonly string[] {
   ) {
     problems.push(`${filePath} slides the cart edge apart from the panel`);
   }
+  if (!text.includes("button:active:not(.cart-edge)")) {
+    problems.push(`${filePath} lets the press animation pull the cart edge off the panel`);
+  }
   for (const rule of text.split("}")) {
     const selector = rule.split("{")[0] ?? "";
     if (

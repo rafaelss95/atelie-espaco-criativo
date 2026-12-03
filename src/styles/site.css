@@ -7682,7 +7682,7 @@ select {
   }
 }
 
-button:active,
+button:active:not(.cart-edge),
 a.button:active {
   animation: press 0.18s ease;
 }

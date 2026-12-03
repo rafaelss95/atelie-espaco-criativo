@@ -42,7 +42,7 @@ async function waitForSlideToFinish(page) {
 
 async function expectSteadySlide(page) {
   const samples = await page.evaluate(
-    () =>
+    (sampleWindowInMilliseconds) =>
       new Promise((resolve) => {
         const icon = document.querySelector(".cart-edge");
         const panel = document.querySelector(".cart-dialog");
@@ -56,7 +56,7 @@ async function expectSteadySlide(page) {
             iconRunning: icon.getAnimations().some((item) => item.playState === "running"),
             panelRunning: panel.getAnimations().some((item) => item.playState === "running"),
           });
-          if (performance.now() - started < SLIDE_SAMPLE_WINDOW_IN_MILLISECONDS) {
+          if (performance.now() - started < sampleWindowInMilliseconds) {
             requestAnimationFrame(step);
           } else {
             resolve(frames);
@@ -64,6 +64,7 @@ async function expectSteadySlide(page) {
         };
         requestAnimationFrame(step);
       }),
+    SLIDE_SAMPLE_WINDOW_IN_MILLISECONDS,
   );
   const moving = samples.filter((sample) => sample.iconRunning && sample.panelRunning);
   expect(moving.length).toBeGreaterThanOrEqual(MINIMUM_SLIDE_FRAMES);
