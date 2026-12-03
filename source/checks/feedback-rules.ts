@@ -221,6 +221,13 @@ function shopProblems(root: string): readonly string[] {
   if (!home.includes("sticker-text") || !home.includes('data-type="text"')) {
     problems.push("the slate text must be a palette item");
   }
+  const copyPath = join(root, "source/copy.ts");
+  const scriptPath = join(root, "src/scripts/shop.ts");
+  const copySource = existsSync(copyPath) ? readFileSync(copyPath, "utf8") : "";
+  const script = existsSync(scriptPath) ? readFileSync(scriptPath, "utf8") : "";
+  if (!copySource.includes('class="cart-quantity"') || !script.includes(".cart-quantity span")) {
+    problems.push("the cart row quantity is not rendered");
+  }
   if (!themeLabelIsVisible(style)) {
     problems.push("the theme label is hidden on a wide screen");
   }

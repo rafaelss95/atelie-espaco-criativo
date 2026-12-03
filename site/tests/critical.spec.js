@@ -36,6 +36,32 @@ test("the cart still opens after a real catalog navigation", async ({ page }) =>
   await expect(dialog).toBeHidden();
 });
 
+test("adding a kit from the product fills the cart drawer", async ({ page }) => {
+  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  await page.getByLabel("Nome").fill("Helena");
+  await page.getByText("Menina", { exact: true }).click();
+  await page.getByText("25", { exact: true }).click();
+  await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
+  const opener = page.getByRole("button", { name: "Abrir carrinho" }).first();
+  await expect(opener).toContainText("1");
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  if (await dialog.isVisible()) {
+    await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
+    await expect(dialog).toBeHidden();
+  }
+  await opener.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("Kit Festa Luxo 3D")).toBeVisible();
+  await expect(dialog.getByText("Helena")).toBeVisible();
+  await expect(dialog.getByText("25", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("Escolha um kit e adicione por aqui.")).toBeHidden();
+  await expect(dialog.getByText("R$ 89").first()).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /Pedir no WhatsApp/ })).toHaveAttribute(
+    "aria-disabled",
+    "false",
+  );
+});
+
 test("the cart opens from a direct product visit", async ({ page }) => {
   await page.goto("/produtos/kit-sacolinhas-meninas.html");
   await page.getByRole("button", { name: "Abrir carrinho" }).first().click();

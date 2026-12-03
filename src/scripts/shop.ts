@@ -2800,8 +2800,10 @@ function startShop() {
         personElement.after(note);
       }
       const quantity = row.querySelector(".cart-quantity span");
-      quantity.textContent = String(packOf(item));
-      if (flags && flags.tickIndex === index && !prefersReduce()) {
+      if (quantity) {
+        quantity.textContent = String(packOf(item));
+      }
+      if (quantity && flags && flags.tickIndex === index && !prefersReduce()) {
         quantity.classList.add(flags.tickDirection === "down" ? "is-down" : "is-up");
       }
       row.dataset.index = String(index);

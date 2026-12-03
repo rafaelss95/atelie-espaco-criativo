@@ -478,6 +478,19 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("slides the cart edge apart"))).toBe(true);
     expect(problems.some((problem) => problem.includes("before the slide ends"))).toBe(true);
   });
+  test("rejects a cart row whose quantity is not rendered", () => {
+    const root = writeTree({
+      "source/copy.ts": "export const copy = { text: { t0565: '<div class=\"cart-pack\">' } };\n",
+      "src/pages/index.astro": "<div></div>\n",
+      "src/scripts/shop.ts": "const node = row.querySelector('.missing');\n",
+      "src/styles/site.css": ".cart-edge { color: var(--ink); }\n",
+    });
+    expect(
+      checkSourceRules(root).some((problem) =>
+        problem.includes("cart row quantity is not rendered"),
+      ),
+    ).toBe(true);
+  });
   test("rejects custom properties that are out of alphabetical order", () => {
     const root = writeTree({
       "src/styles/site.css": ":root {\n  --b: 1;\n  --a: 2;\n}\n",
