@@ -281,6 +281,30 @@ test("axe reports no violations on pages and open states", async ({ page }, info
 
 const MINIMUM_UNDO_TEXT_CONTRAST = 4.5;
 const MINIMUM_UNDO_EDGE_CONTRAST = 3;
+const WCAG_BLUE_WEIGHT = 0.0722;
+const WCAG_CHANNEL_CUTOFF = 0.03928;
+const WCAG_CHANNEL_DIVISOR = 12.92;
+const WCAG_CONTRAST_LUMINANCE_PAD_PERCENT = 0.05;
+const WCAG_GREEN_WEIGHT = 0.7152;
+const WCAG_SRGB_CHANNEL_LINEAR_BIAS = 0.055;
+const WCAG_LINEAR_SCALE = 1.055;
+const WCAG_RED_WEIGHT = 0.2126;
+const WCAG_RGB_CHANNEL_COUNT = 3;
+const WCAG_RGB_MAX = 255;
+const WCAG_SRGB_EXPONENT = 2.4;
+const WCAG_LUMINANCE = {
+  BLUE_WEIGHT: WCAG_BLUE_WEIGHT,
+  CHANNEL_CUTOFF: WCAG_CHANNEL_CUTOFF,
+  CHANNEL_DIVISOR: WCAG_CHANNEL_DIVISOR,
+  CONTRAST_OFFSET: WCAG_CONTRAST_LUMINANCE_PAD_PERCENT,
+  GREEN_WEIGHT: WCAG_GREEN_WEIGHT,
+  LINEAR_OFFSET: WCAG_SRGB_CHANNEL_LINEAR_BIAS,
+  LINEAR_SCALE: WCAG_LINEAR_SCALE,
+  RED_WEIGHT: WCAG_RED_WEIGHT,
+  RGB_CHANNEL_COUNT: WCAG_RGB_CHANNEL_COUNT,
+  RGB_MAX: WCAG_RGB_MAX,
+  SRGB_EXPONENT: WCAG_SRGB_EXPONENT,
+};
 
 function violationText(label, results) {
   return results.violations
@@ -288,56 +312,83 @@ function violationText(label, results) {
     .join("\n");
 }
 
-async function undoToastContrast(page, undo) {
-  await undo.scrollIntoViewIfNeeded();
-  return undo.evaluate((button) => {
-    const toast = button.closest("[data-part='cart-toast'], [data-part='composer-clear-toast']");
-    if (toast === null) {
-      return { text: 0, border: 0, ring: 0 };
+async function toastSurfaceContrast(page, toast) {
+  await toast.scrollIntoViewIfNeeded();
+  return toast.evaluate((node, wcag) => {
+    const message = node.querySelector("p");
+    const undo = node.querySelector("button");
+    if (message === null || undo === null) {
+      return { messageText: 0, undoBorder: 0, undoRing: 0, undoText: 0 };
     }
-    const styles = getComputedStyle(button);
-    const toastStyles = getComputedStyle(toast);
+    const toastStyles = getComputedStyle(node);
+    const messageStyles = getComputedStyle(message);
+    const undoStyles = getComputedStyle(undo);
     const parseRgb = (color) => {
-      const match = /rgba?\((\d+),\s*(\d+),\s*(\d+)/u.exec(color);
-      if (match === null) {
+      const parts = color.match(/\d+/gu);
+      if (parts === null || parts.length < wcag.RGB_CHANNEL_COUNT) {
         return null;
       }
-      return [Number(match[1]), Number(match[2]), Number(match[3])];
+      return [Number(parts[0]), Number(parts[1]), Number(parts[2])];
     };
     const channel = (value) => {
-      const unit = value / 255;
-      if (unit <= 0.03928) {
-        return unit / 12.92;
+      const unit = value / wcag.RGB_MAX;
+      if (unit <= wcag.CHANNEL_CUTOFF) {
+        return unit / wcag.CHANNEL_DIVISOR;
       }
-      return ((unit + 0.055) / 1.055) ** 2.4;
+      return ((unit + wcag.LINEAR_OFFSET) / wcag.LINEAR_SCALE) ** wcag.SRGB_EXPONENT;
     };
     const luminance = (rgb) =>
-      0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2]);
+      wcag.RED_WEIGHT * channel(rgb[0]) +
+      wcag.GREEN_WEIGHT * channel(rgb[1]) +
+      wcag.BLUE_WEIGHT * channel(rgb[2]);
     const ratio = (foreground, background) => {
       const first = luminance(foreground);
       const second = luminance(background);
       const lighter = Math.max(first, second);
       const darker = Math.min(first, second);
-      return (lighter + 0.05) / (darker + 0.05);
+      return (lighter + wcag.CONTRAST_OFFSET) / (darker + wcag.CONTRAST_OFFSET);
     };
     const toastRgb = parseRgb(toastStyles.backgroundColor);
-    const textRgb = parseRgb(styles.color);
-    const borderRgb = parseRgb(styles.borderTopColor);
-    const ringRgb = parseRgb(styles.outlineColor);
-    if (toastRgb === null || textRgb === null || borderRgb === null || ringRgb === null) {
-      return { text: 0, border: 0, ring: 0 };
+    const messageRgb = parseRgb(messageStyles.color);
+    const undoTextRgb = parseRgb(undoStyles.color);
+    const undoSurfaceRgb = parseRgb(undoStyles.backgroundColor);
+    const undoIsTransparent =
+      undoStyles.backgroundColor === "transparent" ||
+      /^rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*0\s*\)/u.test(undoStyles.backgroundColor);
+    const undoContrastBase = undoIsTransparent ? toastRgb : undoSurfaceRgb;
+    const borderRgb = parseRgb(undoStyles.borderTopColor);
+    const ringRgb = parseRgb(undoStyles.outlineColor);
+    if (
+      toastRgb === null ||
+      messageRgb === null ||
+      undoTextRgb === null ||
+      undoContrastBase === null ||
+      borderRgb === null ||
+      ringRgb === null
+    ) {
+      return { messageText: 0, undoBorder: 0, undoRing: 0, undoText: 0 };
     }
-    button.focus();
-    const focusedRing = parseRgb(getComputedStyle(button).outlineColor) ?? ringRgb;
     return {
-      text: ratio(textRgb, toastRgb),
-      border: ratio(borderRgb, toastRgb),
-      ring: ratio(focusedRing, toastRgb),
+      messageText: ratio(messageRgb, toastRgb),
+      undoBorder: ratio(borderRgb, undoContrastBase),
+      undoRing: ratio(ringRgb, undoContrastBase),
+      undoText: ratio(undoTextRgb, undoContrastBase),
     };
-  });
+  }, WCAG_LUMINANCE);
 }
 
-test("toast undo text contrasts with the toast background", async ({ page }) => {
+function expectToastContrast(contrast) {
+  expect(contrast.messageText).toBeGreaterThanOrEqual(MINIMUM_UNDO_TEXT_CONTRAST);
+  expect(contrast.undoText).toBeGreaterThanOrEqual(MINIMUM_UNDO_TEXT_CONTRAST);
+  expect(contrast.undoBorder).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
+  expect(contrast.undoRing).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
+}
+
+test("toast undo text contrasts with the toast background", async ({ page }, information) => {
+  const theme = information.project.name.includes("dark") ? "dark" : "light";
+  await page.addInitScript((saved) => {
+    localStorage.setItem("atelie-theme", saved);
+  }, theme);
   await page.goto("/produtos/kit-sacolinhas-meninas.html");
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
@@ -345,26 +396,15 @@ test("toast undo text contrasts with the toast background", async ({ page }) => 
     await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
   }
   await dialog.getByRole("button", { name: "Esvaziar" }).click();
-  const cartUndo = page
-    .getByRole("status")
-    .filter({ hasText: "Carrinho limpo" })
-    .getByRole("button", { name: "Desfazer" });
-  await expect(cartUndo).toBeVisible();
-  const cartContrast = await undoToastContrast(page, cartUndo);
-  expect(cartContrast.text).toBeGreaterThanOrEqual(MINIMUM_UNDO_TEXT_CONTRAST);
-  expect(cartContrast.border).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
-  expect(cartContrast.ring).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
-
+  const cartToast = page.getByRole("status").filter({ hasText: "Carrinho limpo" });
+  await expect(cartToast).toBeVisible();
+  await cartToast.getByRole("button", { name: "Desfazer" }).focus();
+  expectToastContrast(await toastSurfaceContrast(page, cartToast));
   await page.goto("/");
   await page.getByRole("button", { exact: true, name: "Ursinho" }).click();
   await page.getByRole("button", { name: /Limpar tudo/ }).click();
-  const boardUndo = page
-    .getByRole("status")
-    .filter({ hasText: "Quadro limpo" })
-    .getByRole("button", { name: "Desfazer" });
-  await expect(boardUndo).toBeVisible();
-  const boardContrast = await undoToastContrast(page, boardUndo);
-  expect(boardContrast.text).toBeGreaterThanOrEqual(MINIMUM_UNDO_TEXT_CONTRAST);
-  expect(boardContrast.border).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
-  expect(boardContrast.ring).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
+  const boardToast = page.getByRole("status").filter({ hasText: "Quadro limpo" });
+  await expect(boardToast).toBeVisible();
+  await boardToast.getByRole("button", { name: "Desfazer" }).focus();
+  expectToastContrast(await toastSurfaceContrast(page, boardToast));
 });

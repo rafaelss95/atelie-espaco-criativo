@@ -240,6 +240,7 @@ function shopProblems(root: string): readonly string[] {
   if (
     !style.includes("--toast-undo-ink") ||
     !style.includes("--toast-on-rose-ink") ||
+    !/\.composer-clear-toast\s*\{[^}]*color:\s*var\(--toast-on-rose-ink\)/u.test(style) ||
     !style.includes(".cart-toast-undo:focus-visible") ||
     !style.includes(".composer-clear-toast button:focus-visible")
   ) {
