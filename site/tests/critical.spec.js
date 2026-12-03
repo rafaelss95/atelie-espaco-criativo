@@ -130,7 +130,9 @@ test("the cart close button stays flat, large, and readable", async ({ page }, i
   await page.goto("/");
   const opener = page.getByRole("button", { exact: true, name: "Carrinho" });
   await (information.project.use.hasTouch ? opener.tap() : opener.click());
-  const close = page.getByRole("button", { name: "Fechar carrinho" });
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  await expect(dialog).toBeVisible();
+  const close = dialog.getByRole("button", { name: "Fechar carrinho" });
   await expect(close).toBeVisible();
   const metrics = await close.evaluate(
     (node, wcag) => {
