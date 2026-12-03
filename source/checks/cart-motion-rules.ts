@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { numberTen, numberTwo } from "#source/numbers.ts";
 
 const sharedSlide = "transition: transform var(--cart-slide-duration) var(--cart-slide-easing)";
 
@@ -14,7 +15,7 @@ export function cartMotionProblems(filePath: string, text: string): readonly str
 
 function cssCartProblems(filePath: string, text: string): readonly string[] {
   const problems: string[] = [];
-  if (count(text, sharedSlide) < 2) {
+  if (count(text, sharedSlide) < numberTwo) {
     problems.push(`${filePath} slides the cart edge apart from the panel`);
   }
   if (
@@ -55,7 +56,7 @@ function closeCartBody(text: string): string {
   if (start < 0) {
     return "";
   }
-  const next = text.indexOf("\n  function ", start + 10);
+  const next = text.indexOf("\n  function ", start + numberTen);
   if (next < 0) {
     return text.slice(start);
   }

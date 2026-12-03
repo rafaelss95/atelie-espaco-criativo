@@ -106,7 +106,7 @@ CI runs the Playwright suite with `npm run test:browser`.
 
 GitHub Actions skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`. Each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request.
 
-Oxlint enables the recommended correctness rules, `typescript/consistent-type-definitions` set to `type`, and `vitest/consistent-test-it` set to `test`.
+Oxlint sets `correctness`, `suspicious`, `perf`, `pedantic`, and `style` to error. The plugins are `eslint`, `typescript`, `unicorn`, `import`, `oxc`, `vitest`, and `jest`. A rule set to `off` has a comment that says why. `no-magic-numbers` ignores only `0`, `1`, and `-1`, array indexes, enum values, and the initializer of a named `const`. Every other number is a named constant. The check fails when a recommended category or plugin is off, or when a rule is off without that comment.
 
 Use `test`, not `it`, for a test case.
 
@@ -132,6 +132,8 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 
 | Rule                                                                                                                | Check                                |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Recommended oxlint categories and plugins stay on, and a rule set to off has a written reason                       | `source/checks/oxlint-rules.ts`      |
+| A number other than 0, 1, -1, an array index, an enum value, or a named const initializer is a named constant       | `.oxlintrc.json`                     |
 | Accessible Playwright actions                                                                                       | `source/checks/playwright-rules.ts`  |
 | Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js`   |
 | A phone header is one row of at most 5rem, with five controls on one vertical center                                | `site/tests/mobile-layout.spec.js`   |

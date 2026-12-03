@@ -14,7 +14,7 @@ A push to main deploys the site via Cloudflare Workers Builds.
 
 `npm run check` runs every command below.
 
-- `npm run lint` runs oxlint with the recommended correctness rules
+- `npm run lint` runs oxlint with the correctness, suspicious, perf, pedantic, and style rules
 - `npm run format:check` runs oxfmt
 - `npm run typecheck` runs the TypeScript compiler
 - `npm run check:sorted` checks JSON keys, enum members, type fields, `.gitignore`, and the marked lists in this file

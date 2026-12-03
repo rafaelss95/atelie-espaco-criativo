@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
+import type { CommandOutput, CommandRunner } from "#source/checks/commit-range.ts";
 import {
-  type CommandOutput,
-  type CommandRunner,
   commandOutputFromError,
   commitRangeProblems,
   gitCommandRunner,
 } from "#source/checks/commit-range.ts";
+import { numberFour, numberThree, numberTwo } from "#source/numbers.ts";
 
 describe("commit range", () => {
   test("accepts an empty log and reports invalid subjects", () => {
@@ -30,12 +30,15 @@ describe("commit range", () => {
     expect(commandOutputFromError("missing")).toEqual({ status: 1, stdout: "" });
     expect(commandOutputFromError(null)).toEqual({ status: 1, stdout: "" });
     expect(commandOutputFromError({})).toEqual({ status: 1, stdout: "" });
-    expect(commandOutputFromError({ status: 2, stdout: "partial" })).toEqual({
-      status: 2,
+    expect(commandOutputFromError({ status: numberTwo, stdout: "partial" })).toEqual({
+      status: numberTwo,
       stdout: "partial",
     });
-    expect(commandOutputFromError({ status: "bad", stdout: 4 })).toEqual({ status: 1, stdout: "" });
-    const parent = { status: 3, stdout: "from-parent" };
+    expect(commandOutputFromError({ status: "bad", stdout: numberFour })).toEqual({
+      status: 1,
+      stdout: "",
+    });
+    const parent = { status: numberThree, stdout: "from-parent" };
     const child: object = Object.create(parent);
     expect(commandOutputFromError(child)).toEqual({ status: 1, stdout: "" });
   });

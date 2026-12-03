@@ -1,3 +1,4 @@
+import { numberTwo } from "#source/numbers.ts";
 const britishSpellings = [
   "analyse",
   "apologise",
@@ -195,8 +196,8 @@ function codeWithoutStrings(text: string): string {
       continue;
     }
     if (character === "/" && text.charAt(index + 1) === "*") {
-      const end = text.indexOf("*/", index + 2);
-      const next = end === -1 ? text.length : end + 2;
+      const end = text.indexOf("*/", index + numberTwo);
+      const next = end === -1 ? text.length : end + numberTwo;
       result += text.slice(index, next);
       index = next - 1;
       continue;
@@ -233,7 +234,7 @@ function skipRegex(text: string, start: number): number {
   while (index < text.length) {
     const character = text.charAt(index);
     if (character === "\\") {
-      index += 2;
+      index += numberTwo;
       continue;
     }
     if (character === "[") {

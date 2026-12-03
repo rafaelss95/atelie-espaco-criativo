@@ -47,7 +47,7 @@ function jobNames(text: string): readonly string[] {
 
 function jobBody(text: string, name: string): string {
   const lines = text.split("\n");
-  const start = lines.findIndex((line) => line === `  ${name}:`);
+  const start = lines.indexOf(`  ${name}:`);
   if (start === -1) {
     return "";
   }

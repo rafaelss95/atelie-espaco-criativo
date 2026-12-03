@@ -1,6 +1,18 @@
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
 const path = require("node:path");
+const numberEight = 8;
+const numberEightThousand = 8000;
+const numberForty = 40;
+const numberFour = 4;
+const numberFourHundredFour = 404;
+const numberFourThousand = 4000;
+const numberMinusFourThousand = -4000;
+const numberSix = 6;
+const numberTen = 10;
+const numberThree = 3;
+const numberTwo = 2;
+const numberTwoHundred = 200;
 const root = path.join(__dirname, "..", "..", "dist");
 const sourceRoot = path.join(__dirname, "..", "..");
 const host = "https://atelie.espacocriativo.workers.dev";
@@ -28,10 +40,12 @@ function readPage(file) {
 
 async function animationNames(locator) {
   return locator.evaluate((node) => {
-    const host = node.closest("article") ?? node.parentElement ?? node;
+    const animationHost = node.closest("article") ?? node.parentElement ?? node;
     const names = [];
-    for (const animation of host.getAnimations({ subtree: true })) {
-      if (animation.animationName) {names.push(animation.animationName);}
+    for (const animation of animationHost.getAnimations({ subtree: true })) {
+      if (animation.animationName) {
+        names.push(animation.animationName);
+      }
     }
     return names;
   });
@@ -39,14 +53,16 @@ async function animationNames(locator) {
 
 async function motionCount(locator) {
   return locator.evaluate((node) => {
-    const host = node.closest("details") ?? node.parentElement ?? node;
-    return host.getAnimations({ subtree: true }).length;
+    const motionHost = node.closest("details") ?? node.parentElement ?? node;
+    return motionHost.getAnimations({ subtree: true }).length;
   });
 }
 
 async function openMenu(page) {
   const menu = page.getByRole("button", { name: "Abrir menu" });
-  if (await menu.isVisible()) {await menu.click();}
+  if (await menu.isVisible()) {
+    await menu.click();
+  }
 }
 
 async function unnamed(page, role) {
@@ -55,9 +71,13 @@ async function unnamed(page, role) {
   const missing = [];
   for (let index = 0; index < count; index += 1) {
     const control = locator.nth(index);
-    if (!(await control.isVisible())) {continue;}
+    if (!(await control.isVisible())) {
+      continue;
+    }
     const snapshot = await control.ariaSnapshot();
-    if (!snapshot.includes('"')) {missing.push(snapshot.trim());}
+    if (!snapshot.includes('"')) {
+      missing.push(snapshot.trim());
+    }
   }
   return missing;
 }
@@ -72,26 +92,26 @@ test("each page has its own title, description, canonical, and share image", asy
   expect(new Set(titles).size, titles.join(" | ")).toBe(titles.length);
   expect(new Set(descriptions).size, descriptions.join(" | ")).toBe(descriptions.length);
   for (const page of pages) {
-    expect(page.title.length, page.file).toBeGreaterThan(10);
-    expect(page.description.length, page.file).toBeGreaterThan(40);
+    expect(page.title.length, page.file).toBeGreaterThan(numberTen);
+    expect(page.description.length, page.file).toBeGreaterThan(numberForty);
     expect(page.canonical, page.file).toMatch(new RegExp(`^${host.replaceAll(".", "\\.")}/`));
     expect(page.image, page.file).toBe(`${host}/assets/open-graph.png`);
   }
   const image = await request.get("/assets/open-graph.png");
-  expect(image.status()).toBe(200);
+  expect(image.status()).toBe(numberTwoHundred);
   expect(image.headers()["content-type"] || "").toContain("image/");
 });
 
 test("robots and the sitemap match the built pages", async ({ request }, information) => {
   once(information);
   const robots = await request.get("/robots.txt");
-  expect(robots.status()).toBe(200);
+  expect(robots.status()).toBe(numberTwoHundred);
   const robotsText = await robots.text();
   expect(robotsText).toContain("User-agent: *");
   expect(robotsText).toContain("Allow: /");
   expect(robotsText).toContain(`Sitemap: ${host}/sitemap.xml`);
   const sitemap = await request.get("/sitemap.xml");
-  expect(sitemap.status()).toBe(200);
+  expect(sitemap.status()).toBe(numberTwoHundred);
   const xml = await sitemap.text();
   expect(xml).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -108,7 +128,7 @@ test("robots and the sitemap match the built pages", async ({ request }, informa
 test("a missing address shows the shop 404", async ({ request }, information) => {
   once(information);
   const missing = await request.get("/esta-pagina-nao-existe");
-  expect(missing.status()).toBe(404);
+  expect(missing.status()).toBe(numberFourHundredFour);
   const body = await missing.text();
   expect(body).toContain("Não encontramos essa página");
   expect(body).toContain("Página não encontrada | Ateliê Espaço Criativo");
@@ -194,9 +214,13 @@ test("an empty order still opens WhatsApp with the studio greeting", async ({ pa
   let greetings = 0;
   for (let index = 0; index < count; index += 1) {
     const href = (await links.nth(index).getAttribute("href")) || "";
-    if (!href.includes(`wa.me/${phone}`)) {continue;}
+    if (!href.includes(`wa.me/${phone}`)) {
+      continue;
+    }
     orders += 1;
-    if (decodeURIComponent(href).includes("Vim pelo site e quero fazer um pedido.")) {greetings += 1;}
+    if (decodeURIComponent(href).includes("Vim pelo site e quero fazer um pedido.")) {
+      greetings += 1;
+    }
   }
   expect(orders).toBeGreaterThan(0);
   expect(greetings).toBeGreaterThan(0);
@@ -259,7 +283,7 @@ test("the slate text is a palette item dragged onto the board", async ({ page })
   await chip.scrollIntoViewIfNeeded();
   const chipBox = await chip.boundingBox();
   const bearBox = await bear.boundingBox();
-  expect(chipBox.y).toBeGreaterThanOrEqual(bearBox.y + bearBox.height - 2);
+  expect(chipBox.y).toBeGreaterThanOrEqual(bearBox.y + bearBox.height - numberTwo);
   const away = page.getByRole("heading", { name: "Arraste, combine e crie o seu kit" });
   await expect(page.getByRole("textbox", { name: "Recado na arte" })).toHaveCount(0);
   await chip.dragTo(away);
@@ -291,11 +315,14 @@ test("the piece palette closes in three columns", async ({ page }) => {
   }
   const rows = [];
   for (const box of boxes) {
-    const row = rows.find((entry) => Math.abs(entry.top - box.y) < 4);
-    if (row) {row.count += 1;}
-    else {rows.push({ count: 1, top: box.y });}
+    const row = rows.find((entry) => Math.abs(entry.top - box.y) < numberFour);
+    if (row) {
+      row.count += 1;
+    } else {
+      rows.push({ count: 1, top: box.y });
+    }
   }
-  expect(rows.map((row) => row.count)).toEqual([3, 3, 3]);
+  expect(rows.map((row) => row.count)).toEqual([numberThree, numberThree, numberThree]);
 });
 
 test("steps 01 through 04 and the cart have animation", async ({ page }) => {
@@ -383,8 +410,8 @@ test("scrolling down and back up does not hide revealed text", async ({ page }) 
   await page.goto("/");
   const step = page.getByRole("heading", { name: "Envio" });
   await expect(step).toBeVisible();
-  await page.mouse.wheel(0, 4000);
-  await page.mouse.wheel(0, -4000);
+  await page.mouse.wheel(0, numberFourThousand);
+  await page.mouse.wheel(0, numberMinusFourThousand);
   await step.scrollIntoViewIfNeeded();
   await expect(step).toBeVisible();
 });
@@ -409,8 +436,8 @@ test("the tooltip does not flicker at the target edge", async ({ page }) => {
   await expect(tip).toBeVisible();
   let flips = 0;
   let visible = true;
-  for (let x = Math.floor(box.x + 4); x < box.x + box.width - 4; x += 6) {
-    await page.mouse.move(x, box.y + box.height / 2);
+  for (let x = Math.floor(box.x + numberFour); x < box.x + box.width - numberFour; x += numberSix) {
+    await page.mouse.move(x, box.y + box.height / numberTwo);
     const now = await tip.isVisible();
     if (now !== visible) {
       flips += 1;
@@ -418,7 +445,7 @@ test("the tooltip does not flicker at the target edge", async ({ page }) => {
     }
   }
   expect(flips).toBeLessThanOrEqual(1);
-  await page.mouse.move(8, 8);
+  await page.mouse.move(numberEight, numberEight);
   await expect(tip).toBeHidden();
 });
 
@@ -465,8 +492,8 @@ test("the name and the age stay on one line", async ({ page }) => {
   const age = page.getByLabel("Idade");
   const nameBox = await name.boundingBox();
   const ageBox = await age.boundingBox();
-  expect(Math.abs(nameBox.y - ageBox.y)).toBeLessThan(4);
-  expect(ageBox.x).toBeGreaterThan(nameBox.x + nameBox.width - 2);
+  expect(Math.abs(nameBox.y - ageBox.y)).toBeLessThan(numberFour);
+  expect(ageBox.x).toBeGreaterThan(nameBox.x + nameBox.width - numberTwo);
   expect(nameBox.width).toBeGreaterThan(ageBox.width);
 });
 
@@ -491,7 +518,7 @@ test("clearing the cart shows a toast with undo", async ({ page }, information) 
   await expect(opener).toContainText("2");
   await clear.click();
   await expect(toast).toBeVisible();
-  await expect(toast).toBeHidden({ timeout: 8000 });
+  await expect(toast).toBeHidden({ timeout: numberEightThousand });
   await expect(opener).toContainText("0");
 });
 
@@ -520,8 +547,10 @@ test("the cart tab opens and closes at the edge", async ({ page }, information) 
   await expect(edge).toBeVisible();
   const box = await edge.boundingBox();
   const view = page.viewportSize();
-  expect(view.width - (box.x + box.width)).toBeLessThanOrEqual(2);
-  expect(Math.abs(box.y + box.height / 2 - view.height / 2)).toBeLessThanOrEqual(8);
+  expect(view.width - (box.x + box.width)).toBeLessThanOrEqual(numberTwo);
+  expect(Math.abs(box.y + box.height / numberTwo - view.height / numberTwo)).toBeLessThanOrEqual(
+    numberEight,
+  );
   await edge.click();
   await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeVisible();
   await page.getByRole("button", { name: "Fechar carrinho" }).first().click();

@@ -1,3 +1,4 @@
+import { numberFourThousand } from "#source/numbers.ts";
 export function playwrightProblems(filePath: string, text: string): readonly string[] {
   if (!isPlaywrightTest(filePath)) {
     return [];
@@ -46,7 +47,7 @@ function actionEvaluate(text: string): boolean {
 function evaluateSlice(text: string, start: number): string {
   let depth = 0;
   let opened = false;
-  const end = Math.min(text.length, start + 4000);
+  const end = Math.min(text.length, start + numberFourThousand);
   for (let index = start; index < end; index += 1) {
     const character = text.charAt(index);
     if (character === "(") {

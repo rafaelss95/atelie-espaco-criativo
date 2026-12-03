@@ -15,6 +15,7 @@ import {
   markupProblems,
   styleContents,
 } from "#source/checks/markup-rules.ts";
+import { oxlintConfigProblems } from "#source/checks/oxlint-rules.ts";
 import { playwrightProblems } from "#source/checks/playwright-rules.ts";
 import { polarityProblems } from "#source/checks/polarity-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
@@ -39,6 +40,7 @@ export function checkSourceRules(root: string): readonly string[] {
     problems.push(...languageProblems(filePath, text));
     problems.push(...workflowProblems(filePath, text));
     problems.push(...polarityProblems(filePath, text));
+    problems.push(...oxlintConfigProblems(filePath, text));
     problems.push(...playwrightProblems(filePath, text));
     problems.push(...cssDepthProblems(filePath, text));
     if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {

@@ -1,4 +1,5 @@
 import { isCopyFile } from "#source/checks/typescript-rules.ts";
+import { numberFour, numberThree } from "#source/numbers.ts";
 
 export function markupProblems(filePath: string, text: string): readonly string[] {
   if (isCopyFile(filePath)) {
@@ -25,11 +26,11 @@ export function astroFrontmatter(text: string): string {
   if (!text.startsWith("---")) {
     return "";
   }
-  const end = text.indexOf("\n---", 3);
+  const end = text.indexOf("\n---", numberThree);
   if (end === -1) {
     return "";
   }
-  return text.slice(3, end);
+  return text.slice(numberThree, end);
 }
 
 export function blankMarkupLineProblems(filePath: string, text: string): readonly string[] {
@@ -64,11 +65,11 @@ function astroTemplate(text: string): string {
   if (!text.startsWith("---")) {
     return text;
   }
-  const end = text.indexOf("\n---", 3);
+  const end = text.indexOf("\n---", numberThree);
   if (end === -1) {
     return text;
   }
-  return text.slice(end + 4);
+  return text.slice(end + numberFour);
 }
 
 function markupBody(filePath: string, text: string): string {
@@ -78,11 +79,11 @@ function markupBody(filePath: string, text: string): string {
   if (!text.startsWith("---")) {
     return text;
   }
-  const end = text.indexOf("\n---", 3);
+  const end = text.indexOf("\n---", numberThree);
   if (end === -1) {
     return "";
   }
-  let body = text.slice(end + 4);
+  let body = text.slice(end + numberFour);
   if (body.startsWith("\n")) {
     body = body.slice(1);
   }

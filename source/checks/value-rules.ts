@@ -6,9 +6,7 @@ export function valueProblems(filePath: string, text: string): readonly string[]
   if (!valueExtensions.some((extension) => filePath.endsWith(extension))) {
     return [];
   }
-  const problems: string[] = [];
-  problems.push(...undefinedValueProblems(filePath, text));
-  problems.push(...constGapProblems(filePath, text));
+  const problems = [...undefinedValueProblems(filePath, text), ...constGapProblems(filePath, text)];
   if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
     problems.push(...inlineTypeProblems(filePath, text));
   }

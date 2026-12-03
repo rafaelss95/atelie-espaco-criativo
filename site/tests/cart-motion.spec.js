@@ -1,4 +1,9 @@
 const { test, expect } = require("@playwright/test");
+const numberOneHundredForty = 140;
+const numberThree = 3;
+const numberThreeHundredTwenty = 320;
+const numberTwelve = 12;
+const numberTwo = 2;
 
 test("the cart edge tracks the panel while it opens and closes @cart-motion", async ({ page }) => {
   await page.goto("/");
@@ -19,7 +24,7 @@ test("the cart edge tracks the panel while it opens and closes @cart-motion", as
 
   await page.getByRole("button", { name: "Carrinho", exact: true }).click();
   await waitForSlideToFinish(page);
-  await page.mouse.click(12, 140);
+  await page.mouse.click(numberTwelve, numberOneHundredForty);
   await expectSteadySlide(page);
   await expect(dialog).toBeHidden();
 });
@@ -54,14 +59,17 @@ async function expectSteadySlide(page) {
             iconRunning: icon.getAnimations().some((item) => item.playState === "running"),
             panelRunning: panel.getAnimations().some((item) => item.playState === "running"),
           });
-          if (performance.now() - started < 320) {requestAnimationFrame(step);}
-          else {resolve(frames);}
+          if (performance.now() - started < numberThreeHundredTwenty) {
+            requestAnimationFrame(step);
+          } else {
+            resolve(frames);
+          }
         };
         requestAnimationFrame(step);
       }),
   );
   const moving = samples.filter((sample) => sample.iconRunning && sample.panelRunning);
-  expect(moving.length).toBeGreaterThanOrEqual(3);
+  expect(moving.length).toBeGreaterThanOrEqual(numberThree);
   const distances = moving.map((sample) => sample.distance);
-  expect(Math.max(...distances) - Math.min(...distances)).toBeLessThanOrEqual(2);
+  expect(Math.max(...distances) - Math.min(...distances)).toBeLessThanOrEqual(numberTwo);
 }

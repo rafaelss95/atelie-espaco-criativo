@@ -1,4 +1,5 @@
 import { listFiles } from "#source/checks/files.ts";
+import { numberTwo } from "#source/numbers.ts";
 
 const maximumDepth = 3;
 const folderRoots = [".github", "docs", "public", "scripts", "site", "source", "src", "tests"];
@@ -12,7 +13,7 @@ export function folderDepthProblems(root: string): readonly string[] {
     if (!folderRoots.includes(rootName)) {
       continue;
     }
-    const folderDepth = parts.length - 2;
+    const folderDepth = parts.length - numberTwo;
     if (folderDepth > maximumDepth) {
       problems.push(`${relativePath} is nested more than ${String(maximumDepth)} folders deep`);
     }
@@ -32,8 +33,8 @@ export function cssDepthProblems(filePath: string, text: string): readonly strin
   while (index < style.length) {
     const character = style.charAt(index);
     if (character === "/" && style.charAt(index + 1) === "*") {
-      const end = style.indexOf("*/", index + 2);
-      index = end === -1 ? style.length : end + 2;
+      const end = style.indexOf("*/", index + numberTwo);
+      index = end === -1 ? style.length : end + numberTwo;
       continue;
     }
     if (character === '"' || character === "'") {
@@ -147,7 +148,7 @@ function skipString(text: string, start: number): number {
   let index = start + 1;
   while (index < text.length) {
     if (text.charAt(index) === "\\") {
-      index += 2;
+      index += numberTwo;
       continue;
     }
     if (text.charAt(index) === quote) {

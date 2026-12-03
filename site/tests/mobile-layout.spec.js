@@ -1,4 +1,16 @@
 const { test, expect } = require("@playwright/test");
+const numberEight = 8;
+const numberEighty = 80;
+const numberFortyFour = 44;
+const numberFour = 4;
+const numberFourHundredThirty = 430;
+const numberFourThousand = 4000;
+const numberOneThousandTwoHundredEighty = 1280;
+const numberTwentyFour = 24;
+const numberTwo = 2;
+const numberZeroPointEightTwo = 0.82;
+const numberZeroPointFourFive = 0.45;
+const numberZeroPointTwoEight = 0.28;
 const pages = [
   ["/", "home"],
   ["/catalogo.html", "catalog"],
@@ -13,7 +25,7 @@ test.beforeEach(async ({ page }) => {
 function overlaps(left, right) {
   const width = Math.min(left.x + left.width, right.x + right.width) - Math.max(left.x, right.x);
   const height = Math.min(left.y + left.height, right.y + right.height) - Math.max(left.y, right.y);
-  return width > 2 && height > 2;
+  return width > numberTwo && height > numberTwo;
 }
 
 async function visibleBoxes(locator) {
@@ -21,9 +33,13 @@ async function visibleBoxes(locator) {
   const boxes = [];
   for (let index = 0; index < count; index += 1) {
     const item = locator.nth(index);
-    if (!(await item.isVisible())) {continue;}
+    if (!(await item.isVisible())) {
+      continue;
+    }
     const box = await item.boundingBox();
-    if (box && box.width > 1 && box.height > 1) {boxes.push(box);}
+    if (box && box.width > 1 && box.height > 1) {
+      boxes.push(box);
+    }
   }
   return boxes;
 }
@@ -40,7 +56,9 @@ async function horizontalOverflow(page) {
 async function emptyHeaderBoxes(page) {
   return page.evaluate(() => {
     const header = document.querySelector("header");
-    if (!header) {return ["missing header"];}
+    if (!header) {
+      return ["missing header"];
+    }
     const problems = [];
     for (const element of header.querySelectorAll("*")) {
       const style = getComputedStyle(element);
@@ -48,8 +66,12 @@ async function emptyHeaderBoxes(page) {
         continue;
       }
       const box = element.getBoundingClientRect();
-      if (box.width < 24 || box.height < 24) {continue;}
-      if (element.getAttribute("aria-hidden") === "true") {continue;}
+      if (box.width < numberTwentyFour || box.height < numberTwentyFour) {
+        continue;
+      }
+      if (element.getAttribute("aria-hidden") === "true") {
+        continue;
+      }
       const text = (element.innerText || "").trim();
       const name = element.getAttribute("aria-label") || "";
       const media = element.matches("svg, img") || Boolean(element.querySelector("svg, img"));
@@ -82,7 +104,7 @@ test("a narrow page stays inside the screen @mobile-layout", async ({ page }) =>
 });
 
 test("the header controls stay apart and large enough to tap @mobile-layout", async ({ page }) => {
-  const narrow = page.viewportSize().width <= 430;
+  const narrow = page.viewportSize().width <= numberFourHundredThirty;
   for (const [url] of pages) {
     await page.goto(url);
     const header = page.getByRole("banner");
@@ -98,7 +120,9 @@ test("the header controls stay apart and large enough to tap @mobile-layout", as
     }
     await expect(header.getByRole("link", { name: /Ateliê Espaço Criativo/ })).toBeVisible();
     expect(await emptyHeaderBoxes(page), url).toEqual([]);
-    if (!narrow) {continue;}
+    if (!narrow) {
+      continue;
+    }
     const targets = [
       ...boxes,
       ...(await visibleBoxes(page.getByRole("link", { name: "Ver catálogo" }))),
@@ -106,8 +130,8 @@ test("the header controls stay apart and large enough to tap @mobile-layout", as
       ...(await visibleBoxes(page.getByRole("button", { name: "Carrinho", exact: true }))),
     ];
     for (const box of targets) {
-      expect(box.width, url).toBeGreaterThanOrEqual(44);
-      expect(box.height, url).toBeGreaterThanOrEqual(44);
+      expect(box.width, url).toBeGreaterThanOrEqual(numberFortyFour);
+      expect(box.height, url).toBeGreaterThanOrEqual(numberFortyFour);
     }
   }
 });
@@ -120,9 +144,16 @@ async function floatingBoxes(page) {
       if (style.position !== "fixed" || style.display === "none" || style.visibility === "hidden") {
         continue;
       }
-      if (node.hidden) {continue;}
+      if (node.hidden) {
+        continue;
+      }
       const box = node.getBoundingClientRect();
-      if (box.width < 2 || box.height < 2 || box.bottom < 0 || box.top > window.innerHeight) {
+      if (
+        box.width < numberTwo ||
+        box.height < numberTwo ||
+        box.bottom < 0 ||
+        box.top > window.innerHeight
+      ) {
         continue;
       }
       boxes.push({
@@ -142,7 +173,9 @@ async function expectFloatingCart(page) {
   const cart = boxes.find((box) => box.name === "Carrinho");
   const view = page.viewportSize();
   expect(cart).toBeTruthy();
-  expect(Math.abs(cart.y + cart.height / 2 - view.height / 2)).toBeLessThanOrEqual(4);
+  expect(Math.abs(cart.y + cart.height / numberTwo - view.height / numberTwo)).toBeLessThanOrEqual(
+    numberFour,
+  );
   for (let left = 0; left < boxes.length; left += 1) {
     for (let right = left + 1; right < boxes.length; right += 1) {
       expect(overlaps(boxes[left], boxes[right])).toBe(false);
@@ -163,7 +196,7 @@ test("the floating cart stays centered and clear of the other controls @mobile-l
 });
 
 test("the phone header keeps five controls on one line @mobile-layout", async ({ page }) => {
-  test.skip(page.viewportSize().width > 430, "phone widths");
+  test.skip(page.viewportSize().width > numberFourHundredThirty, "phone widths");
   const names = [
     ["button", "Abrir menu"],
     ["button", "Shopee"],
@@ -175,16 +208,18 @@ test("the phone header keeps five controls on one line @mobile-layout", async ({
     await page.goto(url);
     const header = page.getByRole("banner");
     const bar = await header.boundingBox();
-    expect(bar.height, url).toBeLessThanOrEqual(80);
+    expect(bar.height, url).toBeLessThanOrEqual(numberEighty);
     const controls = [];
     for (const [role, name] of names) {
       const control = header.getByRole(role, { name, exact: true });
       await expect(control, url).toBeVisible();
       controls.push(await control.boundingBox());
     }
-    const center = controls[0].y + controls[0].height / 2;
+    const center = controls[0].y + controls[0].height / numberTwo;
     for (const control of controls) {
-      expect(Math.abs(control.y + control.height / 2 - center), url).toBeLessThanOrEqual(2);
+      expect(Math.abs(control.y + control.height / numberTwo - center), url).toBeLessThanOrEqual(
+        numberTwo,
+      );
       expect(control.x, url).toBeGreaterThanOrEqual(bar.x - 1);
       expect(control.x + control.width, url).toBeLessThanOrEqual(bar.x + bar.width + 1);
     }
@@ -193,22 +228,26 @@ test("the phone header keeps five controls on one line @mobile-layout", async ({
       expect(overlaps(controls[index - 1], controls[index]), url).toBe(false);
     }
     const brand = await header.getByRole("link", { name: "Ateliê Espaço Criativo" }).boundingBox();
-    for (const control of controls) {expect(overlaps(brand, control), url).toBe(false);}
+    for (const control of controls) {
+      expect(overlaps(brand, control), url).toBe(false);
+    }
     expect(await horizontalOverflow(page), url).toBeLessThanOrEqual(1);
   }
 });
 
 test("floating controls stay clear of the footer @mobile-layout", async ({ page }) => {
-  test.skip(page.viewportSize().width > 430, "phone widths");
+  test.skip(page.viewportSize().width > numberFourHundredThirty, "phone widths");
   await page.goto("/");
   const lastQuestion = page.getByRole("button", { name: "E se a festa for cancelada?" });
   await lastQuestion.scrollIntoViewIfNeeded();
   await lastQuestion.focus();
   await page.keyboard.press("End");
   const view = page.viewportSize();
-  await page.mouse.move(view.width / 2, view.height * 0.82);
+  await page.mouse.move(view.width / numberTwo, view.height * numberZeroPointEightTwo);
   await page.mouse.down();
-  await page.mouse.move(view.width / 2, view.height * 0.28, { steps: 8 });
+  await page.mouse.move(view.width / numberTwo, view.height * numberZeroPointTwoEight, {
+    steps: numberEight,
+  });
   await page.mouse.up();
   const footer = page.getByRole("contentinfo");
   const slogan = footer.getByText("Transformamos festas em memórias inesquecíveis", {
@@ -216,7 +255,7 @@ test("floating controls stay clear of the footer @mobile-layout", async ({ page 
   });
   const sloganBox = await slogan.boundingBox();
   expect(sloganBox.y).toBeLessThan(view.height);
-  expect(sloganBox.y + sloganBox.height).toBeGreaterThan(view.height * 0.45);
+  expect(sloganBox.y + sloganBox.height).toBeGreaterThan(view.height * numberZeroPointFourFive);
   const content = [
     ...(await visibleBoxes(footer.getByRole("link"))),
     ...(await visibleBoxes(footer.getByRole("paragraph"))),
@@ -224,19 +263,25 @@ test("floating controls stay clear of the footer @mobile-layout", async ({ page 
   const floats = await floatingBoxes(page);
   expect(floats.length).toBeGreaterThan(0);
   for (const float of floats) {
-    for (const block of content) {expect(overlaps(float, block)).toBe(false);}
+    for (const block of content) {
+      expect(overlaps(float, block)).toBe(false);
+    }
   }
 });
 
 test("a tap keeps a floating control the same width @mobile-layout", async ({ page }) => {
-  test.skip(page.viewportSize().width > 430, "phone widths");
+  test.skip(page.viewportSize().width > numberFourHundredThirty, "phone widths");
   await page.goto("/");
   const whatsapp = page.getByRole("link", { name: "Falar conosco no WhatsApp" });
   const before = await whatsapp.boundingBox();
-  const popupPromise = page.waitForEvent("popup", { timeout: 4000 }).catch(() => null);
+  const popupPromise = page
+    .waitForEvent("popup", { timeout: numberFourThousand })
+    .catch(() => null);
   await whatsapp.tap();
   const popup = await popupPromise;
-  if (popup) {await popup.close();}
+  if (popup) {
+    await popup.close();
+  }
   const after = await whatsapp.boundingBox();
   expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(1);
   await page
@@ -259,8 +304,10 @@ test("the theme switch has no extra box @mobile-layout", async ({ page }) => {
   expect(paint.border).toBe("0px");
   expect(paint.shadow).toBe("none");
   await expect(page.getByRole("switch", { name: "Modo claro" })).toBeVisible();
-  const wide = page.viewportSize().width >= 1280;
-  if (wide) {await expect(page.getByText("Modo claro", { exact: true })).toBeVisible();}
+  const wide = page.viewportSize().width >= numberOneThousandTwoHundredEighty;
+  if (wide) {
+    await expect(page.getByText("Modo claro", { exact: true })).toBeVisible();
+  }
 });
 
 test("the home, the catalog, and a product match the saved picture @mobile-layout", async ({

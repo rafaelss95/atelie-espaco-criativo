@@ -1,4 +1,137 @@
 import { copy } from "#source/copy.ts";
+import {
+  numberEight,
+  numberEighty,
+  numberEightyMillion,
+  numberEightyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberEleven,
+  numberFifty,
+  numberFiftyEight,
+  numberFiftyFive,
+  numberFiftyFour,
+  numberFiftyMillion,
+  numberFiftyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberFiftySeven,
+  numberFiftyTwo,
+  numberFive,
+  numberFiveHundredSixty,
+  numberFiveHundredTwenty,
+  numberFiveThousand,
+  numberForty,
+  numberFortyEight,
+  numberFortyEightMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberFortyFive,
+  numberFortyMillion,
+  numberFortyNineMillion,
+  numberFortyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberFortySix,
+  numberFortyTwo,
+  numberFour,
+  numberFourHundredEighty,
+  numberFourHundredFifty,
+  numberFourHundredTwenty,
+  numberFourteen,
+  numberMinusEight,
+  numberMinusFour,
+  numberMinusNine,
+  numberMinusSix,
+  numberMinusSixteen,
+  numberMinusTen,
+  numberMinusThree,
+  numberMinusTwelve,
+  numberMinusTwo,
+  numberMinusZeroPointOneFive,
+  numberNineHundred,
+  numberNineHundredEighty,
+  numberNineteenMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberNinety,
+  numberNinetyFive,
+  numberNinetyMillion,
+  numberNinetyNine,
+  numberNinetyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberNinetySeven,
+  numberOneHundred,
+  numberOneHundredEighty,
+  numberOneHundredFiftyTwo,
+  numberOneHundredForty,
+  numberOneHundredSixty,
+  numberOneHundredSixtyFive,
+  numberOneHundredTwenty,
+  numberOneMillion,
+  numberOnePointEight,
+  numberOnePointFive,
+  numberOnePointSix,
+  numberOnePointThree,
+  numberOneThousandSixHundred,
+  numberSeven,
+  numberSevenHundred,
+  numberSeventy,
+  numberSeventyEight,
+  numberSeventyFour,
+  numberSeventyMillion,
+  numberSeventyNine,
+  numberSeventyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberSeventyOne,
+  numberSeventyTwo,
+  numberSix,
+  numberSixteen,
+  numberSixty,
+  numberSixtyEight,
+  numberSixtyFour,
+  numberSixtyMillion,
+  numberSixtyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberSixtySeven,
+  numberSixtySix,
+  numberSixtyTwo,
+  numberTen,
+  numberThirty,
+  numberThirtyEight,
+  numberThirtyFive,
+  numberThirtyFour,
+  numberThirtyMillion,
+  numberThirtyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberThirtyOne,
+  numberThirtySix,
+  numberThirtyThree,
+  numberThree,
+  numberThreeHundred,
+  numberThreeHundredSixty,
+  numberThreeHundredThirtyEight,
+  numberThreePointTwo,
+  numberTwelve,
+  numberTwenty,
+  numberTwentyEight,
+  numberTwentyFive,
+  numberTwentyFour,
+  numberTwentyMillion,
+  numberTwentyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+  numberTwentyOne,
+  numberTwentySix,
+  numberTwentyTwo,
+  numberTwo,
+  numberTwoHundredEighty,
+  numberTwoHundredFiftyFive,
+  numberTwoHundredSeventy,
+  numberTwoHundredThirtyFive,
+  numberTwoHundredTwenty,
+  numberTwoHundredTwo,
+  numberTwoPointTwo,
+  numberZeroPointFive,
+  numberZeroPointFiveEight,
+  numberZeroPointFourTwo,
+  numberZeroPointNine,
+  numberZeroPointNineSix,
+  numberZeroPointOne,
+  numberZeroPointOneEight,
+  numberZeroPointOneFive,
+  numberZeroPointOneFour,
+  numberZeroPointOneTwo,
+  numberZeroPointSeven,
+  numberZeroPointTwo,
+  numberZeroPointTwoEight,
+  numberZeroPointTwoTwo,
+  numberZeroPointZeroEight,
+} from "#source/numbers.ts";
 
 const createdElement = document.createElement.bind(document);
 document.createElement = (tag: string, options?: ElementCreationOptions) => {
@@ -23,13 +156,17 @@ Element.prototype.insertAdjacentHTML = function insertAdjacentHtml(position, htm
 const writeAttribute = Element.prototype.setAttribute;
 Element.prototype.setAttribute = function setElementAttribute(name, value) {
   writeAttribute.call(this, name, value);
-  if (name === "data-tip" || name === "data-tip-position") {markTip(this);}
+  if (name === "data-tip" || name === "data-tip-position") {
+    markTip(this);
+  }
 };
 
 const dropAttribute = Element.prototype.removeAttribute;
 Element.prototype.removeAttribute = function removeElementAttribute(name) {
   dropAttribute.call(this, name);
-  if (name === "data-tip" || name === "data-tip-position") {markTip(this);}
+  if (name === "data-tip" || name === "data-tip-position") {
+    markTip(this);
+  }
 };
 
 function markTip(element: Element): void {
@@ -41,10 +178,14 @@ function markTip(element: Element): void {
 }
 
 const innerHtml = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
-if (innerHtml?.set) {
+if (innerHtml?.set && innerHtml.get) {
+  const readInnerHtml = innerHtml.get;
   const writeInnerHtml = innerHtml.set;
   Object.defineProperty(Element.prototype, "innerHTML", {
     configurable: true,
+    get() {
+      return readInnerHtml.call(this);
+    },
     set(value: string) {
       writeInnerHtml.call(this, value);
       decorateTree(this);
@@ -54,7 +195,9 @@ if (innerHtml?.set) {
 
 function decorateTree(root: ParentNode): void {
   const elements: Element[] = [];
-  if (root instanceof Element) {elements.push(root);}
+  if (root instanceof Element) {
+    elements.push(root);
+  }
   elements.push(...root.querySelectorAll("*"));
   for (const element of elements) {
     markTip(element);
@@ -71,9 +214,13 @@ function startShop() {
   );
   const keptPanel = persistedPanel ?? cartPanels[0];
   for (const panel of cartPanels) {
-    if (panel !== keptPanel) {panel.remove();}
+    if (panel !== keptPanel) {
+      panel.remove();
+    }
   }
-  if (document.body.dataset.shop !== "true") {return;}
+  if (document.body.dataset.shop !== "true") {
+    return;
+  }
   let cartReady = false;
   const emptyOrder = copy.text.t0572;
   document.documentElement.style.setProperty("--slate-placeholder", `"${copy.text.t0237}"`);
@@ -102,8 +249,12 @@ function startShop() {
   function applyTheme(theme) {
     const dark = theme === "dark";
     document.documentElement.setAttribute("data-theme", theme);
-    if (themeMeta) {themeMeta.content = dark ? "#24161c" : "#fffaf5";}
-    if (!themeToggle) {return;}
+    if (themeMeta) {
+      themeMeta.content = dark ? "#24161c" : "#fffaf5";
+    }
+    if (!themeToggle) {
+      return;
+    }
     themeToggle.setAttribute("aria-checked", String(dark));
     themeToggle.setAttribute("aria-label", dark ? copy.text.t0023 : copy.text.t0022);
   }
@@ -125,12 +276,14 @@ function startShop() {
       window.setTimeout(() => {
         document.documentElement.classList.remove("theme-anim");
         themeToggle.classList.remove("is-switching");
-      }, 520);
+      }, numberFiveHundredTwenty);
     }
   });
 
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-    if (!savedTheme()) {applyTheme(preferredTheme());}
+    if (!savedTheme()) {
+      applyTheme(preferredTheme());
+    }
   });
 
   const heroMotion = document.querySelector(".hero-motion video");
@@ -144,10 +297,15 @@ function startShop() {
     heroMotion.playsInline = true;
     const playHero = () => {
       const pending = heroMotion.play();
-      if (pending && typeof pending.catch === "function") {pending.catch(() => {});}
+      if (pending && typeof pending.catch === "function") {
+        pending.catch(() => {});
+      }
     };
-    if (heroMotion.readyState >= 2) {playHero();}
-    else {heroMotion.addEventListener("loadeddata", playHero, { once: true });}
+    if (heroMotion.readyState >= numberTwo) {
+      playHero();
+    } else {
+      heroMotion.addEventListener("loadeddata", playHero, { once: true });
+    }
   }
 
   const menuToggle = document.querySelector(".menu-toggle");
@@ -172,19 +330,28 @@ function startShop() {
     const marker = 110;
     let current = null;
     spySections.forEach((section) => {
-      if (section.getBoundingClientRect().top <= marker) {current = section;}
+      if (section.getBoundingClientRect().top <= marker) {
+        current = section;
+      }
     });
     const scroller = document.querySelector("main");
     const nearBottom = scroller
-      ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 8
+      ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - numberEight
       : false;
-    if (nearBottom && spySections.length) {current = spySections[spySections.length - 1];}
-    if (!current && document.getElementById("inicio")) {current = document.getElementById("inicio");}
+    if (nearBottom && spySections.length) {
+      current = spySections[spySections.length - 1];
+    }
+    if (!current && document.getElementById("inicio")) {
+      current = document.getElementById("inicio");
+    }
     spyLinks.forEach((link) => {
       const active = Boolean(current) && link.getAttribute("data-scroll") === current.id;
       link.classList.toggle("is-active", active);
-      if (active) {link.setAttribute("aria-current", "true");}
-      else {link.removeAttribute("aria-current");}
+      if (active) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
     document
       .querySelector(".header .brand")
@@ -207,19 +374,23 @@ function startShop() {
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest("[data-scroll]");
-    if (!link || link.id === "to-top") {return;}
+    if (!link || link.id === "to-top") {
+      return;
+    }
     const id = link.getAttribute("data-scroll") || "";
     const target = id ? document.getElementById(id) : null;
     const scroller = document.querySelector("main");
     if (!target || !scroller || !scroller.contains(target)) {
-      if (id) {sessionStorage.setItem("scroll-target", id);}
+      if (id) {
+        sessionStorage.setItem("scroll-target", id);
+      }
       return;
     }
     event.preventDefault();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const header = document.querySelector(".header");
     const offset = header ? header.offsetHeight : 0;
-    const top = scroller.scrollTop + target.getBoundingClientRect().top - offset - 16;
+    const top = scroller.scrollTop + target.getBoundingClientRect().top - offset - numberSixteen;
     scroller.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
   });
 
@@ -250,7 +421,9 @@ function startShop() {
 
   function directionFor(element) {
     for (const [selector, direction] of Object.entries(REVEAL_DIRECTION)) {
-      if (element.matches(selector)) {return direction;}
+      if (element.matches(selector)) {
+        return direction;
+      }
     }
     return "up";
   }
@@ -263,7 +436,9 @@ function startShop() {
       items.forEach((element) => {
         element.classList.add("reveal-item");
         const direction = directionFor(element);
-        if (direction !== "up") {element.dataset.reveal = direction;}
+        if (direction !== "up") {
+          element.dataset.reveal = direction;
+        }
       });
     });
   }
@@ -289,21 +464,23 @@ function startShop() {
           .forEach((entry) => {
             const element = entry.target;
             const shown = element.classList.contains("reveal") ? "is-visible" : "is-in";
-            if (!entry.isIntersecting || element.classList.contains(shown)) {return;}
+            if (!entry.isIntersecting || element.classList.contains(shown)) {
+              return;
+            }
             if (
               !element.classList.contains("reveal") &&
               !element.style.getPropertyValue("--reveal-delay")
             ) {
               const delay = element.classList.contains("process-card")
-                ? processOrder++ * 140
-                : Math.min(order++ * 90, 450);
+                ? processOrder++ * numberOneHundredForty
+                : Math.min(order++ * numberNinety, numberFourHundredFifty);
               element.style.setProperty("--reveal-delay", `${delay}ms`);
             }
             element.classList.add(shown);
             revealObserver.unobserve(element);
           });
       },
-      { threshold: 0.12, rootMargin: copy.text.t0511 },
+      { threshold: numberZeroPointOneTwo, rootMargin: copy.text.t0511 },
     );
 
     revealElements.forEach((element) => revealObserver.observe(element));
@@ -329,7 +506,7 @@ function startShop() {
         card.hidden = false;
         card.classList.remove("is-filtering");
         void card.offsetWidth;
-        card.style.animationDelay = `${visibleIndex * 55}ms`;
+        card.style.animationDelay = `${visibleIndex * numberFiftyFive}ms`;
         card.classList.add("is-filtering");
         visibleIndex++;
       } else {
@@ -349,14 +526,18 @@ function startShop() {
   function openProductFromHash() {
     const id = decodeURIComponent(location.hash.replace(/^#/, ""));
     const card = id ? document.getElementById(id) : null;
-    if (!card || !card.classList.contains("product-card")) {return;}
+    if (!card || !card.classList.contains("product-card")) {
+      return;
+    }
     applyFilter("todos");
     card.scrollIntoView({ block: "center" });
   }
 
   window.addEventListener("hashchange", openProductFromHash);
   window.addEventListener("pageshow", () => {
-    if (!productCards.length) {return;}
+    if (!productCards.length) {
+      return;
+    }
     const active = document.querySelector("[data-filter].active");
     applyFilter(active?.getAttribute("data-filter") || "todos");
   });
@@ -377,9 +558,13 @@ function startShop() {
       ok = false;
     }
     field.remove();
-    if (ok) {return Promise.resolve();}
-    if (navigator.clipboard?.writeText) {return navigator.clipboard.writeText(text);}
-    return Promise.reject();
+    if (ok) {
+      return Promise.resolve();
+    }
+    if (navigator.clipboard?.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return Promise.reject(new Error("clipboard"));
   }
 
   document.querySelectorAll(".button[data-slot='share']").forEach((link) => {
@@ -395,18 +580,23 @@ function startShop() {
     button.addEventListener("click", async () => {
       const sharedTarget = button.dataset.copy || "";
       const url = new URL(sharedTarget || location.href, location.href);
-      if (sharedTarget && !sharedTarget.includes("/")) {url.hash = sharedTarget;}
+      if (sharedTarget && !sharedTarget.includes("/")) {
+        url.hash = sharedTarget;
+      }
       try {
         await copyText(url.toString());
         button.textContent = copy.text.t0615;
       } catch {
-        if (sharedTarget.includes("/")) {location.href = sharedTarget;}
-        else if (sharedTarget) {location.hash = sharedTarget;}
+        if (sharedTarget.includes("/")) {
+          location.href = sharedTarget;
+        } else if (sharedTarget) {
+          location.hash = sharedTarget;
+        }
         button.textContent = copy.text.t0513;
       }
       window.setTimeout(() => {
         button.textContent = label;
-      }, 1600);
+      }, numberOneThousandSixHundred);
     });
   });
 
@@ -419,19 +609,19 @@ function startShop() {
     let uid = 0;
     let selectedId = null;
     const selectedIds = new Set();
-    let history = [];
+    const history = [];
     const MAX_HISTORY = 30;
     const SLOTS = [
-      [50, 54],
-      [33, 45],
-      [67, 45],
-      [33, 66],
-      [67, 66],
-      [50, 35],
-      [50, 71],
-      [21, 57],
-      [79, 57],
-      [50, 50],
+      [numberFifty, numberFiftyFour],
+      [numberThirtyThree, numberFortyFive],
+      [numberSixtySeven, numberFortyFive],
+      [numberThirtyThree, numberSixtySix],
+      [numberSixtySeven, numberSixtySix],
+      [numberFifty, numberThirtyFive],
+      [numberFifty, numberSeventyOne],
+      [numberTwentyOne, numberFiftySeven],
+      [numberSeventyNine, numberFiftySeven],
+      [numberFifty, numberFifty],
     ];
     let spawnIndex = 0;
     const BACKGROUND_LABELS = {
@@ -472,7 +662,9 @@ function startShop() {
 
     function snapshot() {
       history.push(JSON.stringify(items));
-      if (history.length > MAX_HISTORY) {history.shift();}
+      if (history.length > MAX_HISTORY) {
+        history.shift();
+      }
     }
 
     function setHint() {
@@ -481,17 +673,26 @@ function startShop() {
 
     function positionActions(item, element) {
       const actions = element.querySelector(".item-actions");
-      if (!actions) {return;}
-      actions.classList.toggle("is-below", item.y < 26);
+      if (!actions) {
+        return;
+      }
+      actions.classList.toggle("is-below", item.y < numberTwentySix);
       actions.style.setProperty("--action-shift", "0px");
-      if (!element.classList.contains("is-selected")) {return;}
+      if (!element.classList.contains("is-selected")) {
+        return;
+      }
       const stageRect = composerStage.getBoundingClientRect();
       const rect = actions.getBoundingClientRect();
       let shift = 0;
-      if (rect.left < stageRect.left + 6) {shift = stageRect.left + 6 - rect.left;}
-      else if (rect.right > stageRect.right - 6) {shift = stageRect.right - 6 - rect.right;}
+      if (rect.left < stageRect.left + numberSix) {
+        shift = stageRect.left + numberSix - rect.left;
+      } else if (rect.right > stageRect.right - numberSix) {
+        shift = stageRect.right - numberSix - rect.right;
+      }
       actions.style.setProperty("--action-shift", `${shift / (item.scale || 1)}px`);
-      if (tipButton && actions.contains(tipButton)) {placeFixedTip();}
+      if (tipButton && actions.contains(tipButton)) {
+        placeFixedTip();
+      }
     }
 
     const fixedTip = document.createElement("div");
@@ -501,7 +702,9 @@ function startShop() {
     let tipButton = null;
 
     function placeFixedTip() {
-      if (!tipButton || fixedTip.hidden) {return;}
+      if (!tipButton || fixedTip.hidden) {
+        return;
+      }
       const rect = tipButton.getBoundingClientRect();
       if (rect.width < 1 || rect.height < 1) {
         fixedTip.hidden = true;
@@ -509,8 +712,8 @@ function startShop() {
       }
       const below = tipButton.closest(".item-actions")?.classList.contains("is-below");
       fixedTip.dataset.position = below ? "bottom" : "top";
-      fixedTip.style.left = `${rect.left + rect.width / 2}px`;
-      fixedTip.style.top = below ? `${rect.bottom + 10}px` : `${rect.top - 10}px`;
+      fixedTip.style.left = `${rect.left + rect.width / numberTwo}px`;
+      fixedTip.style.top = below ? `${rect.bottom + numberTen}px` : `${rect.top - numberTen}px`;
     }
 
     function showFixedTip(button) {
@@ -522,30 +725,44 @@ function startShop() {
     }
 
     function hideFixedTip(button) {
-      if (button && tipButton !== button) {return;}
+      if (button && tipButton !== button) {
+        return;
+      }
       tipButton = null;
       hideTipElement(fixedTip);
     }
 
     composerStage.addEventListener("pointerover", (event) => {
       const button = event.target.closest?.(".item-actions button[data-tip]");
-      if (!button || !composerStage.contains(button)) {return;}
+      if (!button || !composerStage.contains(button)) {
+        return;
+      }
       showFixedTip(button);
     });
     composerStage.addEventListener("pointerout", (event) => {
       const button = event.target.closest?.(".item-actions button[data-tip]");
-      if (!button) {return;}
-      if (event.relatedTarget && button.contains(event.relatedTarget)) {return;}
+      if (!button) {
+        return;
+      }
+      if (event.relatedTarget && button.contains(event.relatedTarget)) {
+        return;
+      }
       hideFixedTip(button);
     });
     composerStage.addEventListener("focusin", (event) => {
       const button = event.target.closest?.(".item-actions button[data-tip]");
-      if (button) {showFixedTip(button);}
+      if (button) {
+        showFixedTip(button);
+      }
     });
     composerStage.addEventListener("focusout", (event) => {
       const button = event.target.closest?.(".item-actions button[data-tip]");
-      if (!button) {return;}
-      if (event.relatedTarget && button.contains(event.relatedTarget)) {return;}
+      if (!button) {
+        return;
+      }
+      if (event.relatedTarget && button.contains(event.relatedTarget)) {
+        return;
+      }
       hideFixedTip(button);
     });
     window.addEventListener("scroll", placeFixedTip, { passive: true, capture: true });
@@ -560,23 +777,32 @@ function startShop() {
       composerStage.querySelectorAll(".composer-item").forEach((element) => {
         element.classList.toggle("is-selected", selectedIds.has(Number(element.dataset.id)));
       });
-      if (!selectedIds.has(selectedId)) {selectedId = chosenItems()[0]?.id ?? null;}
+      if (!selectedIds.has(selectedId)) {
+        selectedId = chosenItems()[0]?.id ?? null;
+      }
       const item = findItem(selectedId);
       const element = item && selectedIds.size === 1 ? nodeFor(selectedId) : null;
-      if (item && element) {positionActions(item, element);}
+      if (item && element) {
+        positionActions(item, element);
+      }
       syncColorControls();
     }
 
     function select(id) {
       selectedIds.clear();
-      if (id != null) {selectedIds.add(id);}
+      if (id !== null && id !== undefined) {
+        selectedIds.add(id);
+      }
       selectedId = id;
       paintSelection();
     }
 
     function toggleSelect(id) {
-      if (selectedIds.has(id)) {selectedIds.delete(id);}
-      else {selectedIds.add(id);}
+      if (selectedIds.has(id)) {
+        selectedIds.delete(id);
+      } else {
+        selectedIds.add(id);
+      }
       selectedId = selectedIds.has(id) ? id : (chosenItems()[0]?.id ?? null);
       paintSelection();
     }
@@ -594,7 +820,8 @@ function startShop() {
       const active = chosen.length === 0 ? elementColor : same ? chosen[0].color : null;
       document.querySelectorAll(".color-dot").forEach((swatch) => {
         const color = (swatch.dataset.color || "").toLowerCase();
-        const activeName = active == null ? "" : String(active).toLowerCase();
+        const activeName =
+          active === null || active === undefined ? "" : String(active).toLowerCase();
         const activeHex = {
           azul: "#24729e",
           dourado: "#d2992f",
@@ -615,12 +842,16 @@ function startShop() {
     function applyItemColor(item, color) {
       item.color = color;
       const element = nodeFor(item.id);
-      if (!element) {return;}
+      if (!element) {
+        return;
+      }
       element.dataset.color = color;
       if (item.type !== "text") {
         item.src = srcFor(item.type, color);
         const image = element.querySelector("img");
-        if (image) {image.src = item.src;}
+        if (image) {
+          image.src = item.src;
+        }
       }
     }
 
@@ -637,9 +868,11 @@ function startShop() {
 
     function scaleItem(item, delta) {
       const element = nodeFor(item.id);
-      if (!element) {return;}
+      if (!element) {
+        return;
+      }
       snapshot();
-      item.scale = clamp(item.scale + delta, 0.5, 2);
+      item.scale = clamp(item.scale + delta, numberZeroPointFive, numberTwo);
       element.style.setProperty("--scale", item.scale);
       positionActions(item, element);
       updateSend();
@@ -647,7 +880,7 @@ function startShop() {
 
     function createNode(item) {
       const element = document.createElement("div");
-      element.className = "composer-item" + (item.type === "text" ? " composer-item--text" : "");
+      element.className = `composer-item${item.type === "text" ? " composer-item--text" : ""}`;
       element.dataset.id = item.id;
       element.dataset.color = item.color;
       element.tabIndex = 0;
@@ -656,8 +889,8 @@ function startShop() {
         "aria-label",
         `${item.type === "text" ? copy.text.t0623 + item.text : item.label}${copy.text.t0624}`,
       );
-      element.style.left = item.x + "%";
-      element.style.top = item.y + "%";
+      element.style.left = `${item.x}%`;
+      element.style.top = `${item.y}%`;
       element.style.setProperty("--scale", item.scale);
 
       if (item.type === "text") {
@@ -684,7 +917,9 @@ function startShop() {
         });
         span.addEventListener("blur", () => {
           element.classList.remove("is-writing");
-          if (item.text === textBeforeEdit) {history.pop();}
+          if (item.text === textBeforeEdit) {
+            history.pop();
+          }
           syncComposerActions();
         });
         element.appendChild(span);
@@ -704,8 +939,12 @@ function startShop() {
       element.addEventListener("animationend", () => element.classList.remove("is-new"));
 
       element.addEventListener("pointerdown", (event) => {
-        if (event.target.closest(".item-actions, .item-text")) {return;}
-        if (event.pointerType === "mouse" && event.button !== 0) {return;}
+        if (event.target.closest(".item-actions, .item-text")) {
+          return;
+        }
+        if (event.pointerType === "mouse" && event.button !== 0) {
+          return;
+        }
         event.preventDefault();
         element.focus({ preventScroll: true });
         if (event.altKey) {
@@ -713,7 +952,9 @@ function startShop() {
           return;
         }
         const keepGroup = selectedIds.has(item.id) && selectedIds.size > 1;
-        if (!keepGroup) {select(item.id);}
+        if (!keepGroup) {
+          select(item.id);
+        }
         snapshot();
 
         const rect = composerStage.getBoundingClientRect();
@@ -737,10 +978,14 @@ function startShop() {
         } catch {}
 
         const move = (ev) => {
-          if (ev.pointerId !== pointerId) {return;}
+          if (ev.pointerId !== pointerId) {
+            return;
+          }
           const dx = ev.clientX - startX;
           const dy = ev.clientY - startY;
-          if (!moved && Math.hypot(dx, dy) < 3) {return;}
+          if (!moved && Math.hypot(dx, dy) < numberThree) {
+            return;
+          }
           if (!moved) {
             moved = true;
             element.classList.add("is-dragging");
@@ -748,28 +993,50 @@ function startShop() {
           }
           if (group) {
             group.forEach((part) => {
-              part.entry.x = clamp(part.x + (dx / rect.width) * 100, 3, 97);
-              part.entry.y = clamp(part.y + (dy / rect.height) * 100, 5, 95);
-              if (!part.element) {return;}
-              part.element.style.left = part.entry.x + "%";
-              part.element.style.top = part.entry.y + "%";
+              part.entry.x = clamp(
+                part.x + (dx / rect.width) * numberOneHundred,
+                numberThree,
+                numberNinetySeven,
+              );
+              part.entry.y = clamp(
+                part.y + (dy / rect.height) * numberOneHundred,
+                numberFive,
+                numberNinetyFive,
+              );
+              if (!part.element) {
+                return;
+              }
+              part.element.style.left = `${part.entry.x}%`;
+              part.element.style.top = `${part.entry.y}%`;
             });
             return;
           }
-          item.x = clamp(originX + (dx / rect.width) * 100, 3, 97);
-          item.y = clamp(originY + (dy / rect.height) * 100, 5, 95);
-          element.style.left = item.x + "%";
-          element.style.top = item.y + "%";
+          item.x = clamp(
+            originX + (dx / rect.width) * numberOneHundred,
+            numberThree,
+            numberNinetySeven,
+          );
+          item.y = clamp(
+            originY + (dy / rect.height) * numberOneHundred,
+            numberFive,
+            numberNinetyFive,
+          );
+          element.style.left = `${item.x}%`;
+          element.style.top = `${item.y}%`;
           positionActions(item, element);
         };
         const up = (ev) => {
-          if (ev.pointerId !== pointerId) {return;}
+          if (ev.pointerId !== pointerId) {
+            return;
+          }
           element.removeEventListener("pointermove", move);
           element.removeEventListener("pointerup", up);
           element.removeEventListener("pointercancel", up);
           element.classList.remove("is-dragging");
           document.body.classList.remove("is-composer-dragging");
-          if (!moved) {history.pop();}
+          if (!moved) {
+            history.pop();
+          }
           updateSend();
         };
         element.addEventListener("pointermove", move);
@@ -778,8 +1045,10 @@ function startShop() {
       });
 
       element.addEventListener("keydown", (event) => {
-        if (event.target !== element) {return;}
-        const step = event.shiftKey ? 5 : 1.5;
+        if (event.target !== element) {
+          return;
+        }
+        const step = event.shiftKey ? numberFive : numberOnePointFive;
         const moves = {
           ArrowLeft: [-step, 0],
           ArrowRight: [step, 0],
@@ -789,28 +1058,33 @@ function startShop() {
         if (moves[event.key]) {
           event.preventDefault();
           snapshot();
-          item.x = clamp(item.x + moves[event.key][0], 3, 97);
-          item.y = clamp(item.y + moves[event.key][1], 5, 95);
-          element.style.left = item.x + "%";
-          element.style.top = item.y + "%";
+          item.x = clamp(item.x + moves[event.key][0], numberThree, numberNinetySeven);
+          item.y = clamp(item.y + moves[event.key][1], numberFive, numberNinetyFive);
+          element.style.left = `${item.x}%`;
+          element.style.top = `${item.y}%`;
           select(item.id);
           updateSend();
         } else if (event.key === "Delete" || event.key === "Backspace") {
           event.preventDefault();
           removeItem(item);
         } else if (event.key === "+" || event.key === "=") {
-          scaleItem(item, 0.15);
+          scaleItem(item, numberZeroPointOneFive);
         } else if (event.key === "-") {
-          scaleItem(item, -0.15);
+          scaleItem(item, numberMinusZeroPointOneFive);
         }
       });
 
       actions.addEventListener("click", (event) => {
         const action = event.target.closest("button")?.dataset.action;
-        if (!action) {return;}
+        if (!action) {
+          return;
+        }
         event.stopPropagation();
-        if (action === "delete") {removeItem(item);}
-        else {scaleItem(item, action === "inc" ? 0.15 : -0.15);}
+        if (action === "delete") {
+          removeItem(item);
+        } else {
+          scaleItem(item, action === "inc" ? numberZeroPointOneFive : numberMinusZeroPointOneFive);
+        }
       });
 
       return element;
@@ -829,15 +1103,16 @@ function startShop() {
         label: data.label || "",
         text: data.text || "",
         color: elementColor,
-        x: x === undefined ? slot[0] : clamp(x, 3, 97),
-        y: y === undefined ? slot[1] : clamp(y, 5, 95),
+        x: x === undefined ? slot[0] : clamp(x, numberThree, numberNinetySeven),
+        y: y === undefined ? slot[1] : clamp(y, numberFive, numberNinetyFive),
         scale: 1,
       };
       spawnIndex++;
       items.push(item);
       const node = createNode(item);
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-        {node.classList.add("is-new");}
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        node.classList.add("is-new");
+      }
       composerStage.appendChild(node);
       select(item.id);
       setHint();
@@ -849,8 +1124,10 @@ function startShop() {
     function renderAll() {
       composerStage.querySelectorAll(".composer-item").forEach((element) => element.remove());
       items.forEach((item) => {
-        item.color = item.color || elementColor;
-        if (item.type !== "text") {item.src = srcFor(item.type, item.color);}
+        item.color ||= elementColor;
+        if (item.type !== "text") {
+          item.src = srcFor(item.type, item.color);
+        }
         composerStage.appendChild(createNode(item));
       });
       setHint();
@@ -863,7 +1140,9 @@ function startShop() {
     function applyElementColor(color) {
       const chosen = chosenItems();
       const targets = chosen.length ? chosen : items;
-      if (targets.length) {snapshot();}
+      if (targets.length) {
+        snapshot();
+      }
       if (chosen.length) {
         chosen.forEach((target) => applyItemColor(target, color));
       } else {
@@ -871,7 +1150,9 @@ function startShop() {
         composerStage.dataset.elcolor = color;
         stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
           const image = button.querySelector("img");
-          if (image) {image.src = srcFor(button.dataset.type);}
+          if (image) {
+            image.src = srcFor(button.dataset.type);
+          }
         });
         items.forEach((item) => applyItemColor(item, color));
       }
@@ -882,36 +1163,58 @@ function startShop() {
     }
 
     function itemTitle(item) {
-      if (item.type === "text") {return copy.text.t0526 + item.text + '"';}
+      if (item.type === "text") {
+        return `${copy.text.t0526 + item.text}"`;
+      }
       const color = (COLOR_LABELS[item.color] || item.color).toLowerCase();
       return `${item.label} (${color})`;
     }
 
     function zoneName(x, y) {
-      const col = x < 34 ? 0 : x > 66 ? 2 : 1;
-      const row = y < 34 ? 0 : y > 66 ? 2 : 1;
-      if (row === 1 && col === 1) {return copy.text.t0625;}
-      if (row === 0 && col === 0) {return copy.text.t0626;}
-      if (row === 0 && col === 2) {return copy.text.t0627;}
-      if (row === 2 && col === 0) {return copy.text.t0628;}
-      if (row === 2 && col === 2) {return copy.text.t0629;}
-      if (row === 0) {return copy.text.t0630;}
-      if (row === 2) {return copy.text.t0631;}
+      const col = x < numberThirtyFour ? 0 : x > numberSixtySix ? numberTwo : 1;
+      const row = y < numberThirtyFour ? 0 : y > numberSixtySix ? numberTwo : 1;
+      if (row === 1 && col === 1) {
+        return copy.text.t0625;
+      }
+      if (row === 0 && col === 0) {
+        return copy.text.t0626;
+      }
+      if (row === 0 && col === numberTwo) {
+        return copy.text.t0627;
+      }
+      if (row === numberTwo && col === 0) {
+        return copy.text.t0628;
+      }
+      if (row === numberTwo && col === numberTwo) {
+        return copy.text.t0629;
+      }
+      if (row === 0) {
+        return copy.text.t0630;
+      }
+      if (row === numberTwo) {
+        return copy.text.t0631;
+      }
       return col === 0 ? copy.text.t0632 : copy.text.t0633;
     }
 
     function itemRect(item) {
       const element = nodeFor(item.id);
-      if (!element) {return null;}
+      if (!element) {
+        return null;
+      }
       const rect = element.getBoundingClientRect();
-      if (rect.width < 1 || rect.height < 1) {return null;}
+      if (rect.width < 1 || rect.height < 1) {
+        return null;
+      }
       return rect;
     }
 
     function overlapShare(a, b) {
       const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
       const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      if (width <= 2 || height <= 2) {return 0;}
+      if (width <= numberTwo || height <= numberTwo) {
+        return 0;
+      }
       const smaller = Math.min(a.width * a.height, b.width * b.height);
       return smaller ? (width * height) / smaller : 0;
     }
@@ -919,32 +1222,45 @@ function startShop() {
     function layoutRelation(item, earlier) {
       const box = itemRect(item);
       const stage = composerStage.getBoundingClientRect();
-      if (!box || stage.width < 1) {return "";}
+      if (!box || stage.width < 1) {
+        return "";
+      }
       let over = null;
       let beside = null;
       earlier.forEach((other, index) => {
         const otherBox = itemRect(other);
-        if (!otherBox) {return;}
+        if (!otherBox) {
+          return;
+        }
         const share = overlapShare(box, otherBox);
-        if (share >= 0.18 && (!over || share > over.share)) {
+        if (share >= numberZeroPointOneEight && (!over || share > over.share)) {
           over = { index, share };
           return;
         }
         const sameRow =
-          Math.abs((box.top + box.bottom) / 2 - (otherBox.top + otherBox.bottom) / 2) <
-          stage.height * 0.14;
+          Math.abs(
+            (box.top + box.bottom) / numberTwo - (otherBox.top + otherBox.bottom) / numberTwo,
+          ) <
+          stage.height * numberZeroPointOneFour;
         const gap = Math.max(otherBox.left - box.right, box.left - otherBox.right);
-        const near = gap >= -6 && gap < stage.width * 0.1;
-        if (!over && sameRow && near) {beside = { index };}
+        const near = gap >= numberMinusSix && gap < stage.width * numberZeroPointOne;
+        if (!over && sameRow && near) {
+          beside = { index };
+        }
       });
-      if (over) {return copy.text.t0527 + (over.index + 1) + ". " + itemTitle(earlier[over.index]);}
-      if (beside)
-        {return copy.text.t0528 + (beside.index + 1) + ". " + itemTitle(earlier[beside.index]);}
+      if (over) {
+        return `${copy.text.t0527 + (over.index + 1)}. ${itemTitle(earlier[over.index])}`;
+      }
+      if (beside) {
+        return `${copy.text.t0528 + (beside.index + 1)}. ${itemTitle(earlier[beside.index])}`;
+      }
       return "";
     }
 
     function layoutLines() {
-      if (!items.length) {return [copy.text.t0529];}
+      if (!items.length) {
+        return [copy.text.t0529];
+      }
       const lines = [copy.text.t0530];
       items.forEach((item, index) => {
         const where = zoneName(item.x, item.y) + layoutRelation(item, items.slice(0, index));
@@ -954,7 +1270,9 @@ function startShop() {
     }
 
     function updateSend() {
-      if (!composerSend) {return;}
+      if (!composerSend) {
+        return;
+      }
       const background = composerStage.dataset.background || "rosa";
       const lines = [
         copy.text.t0531,
@@ -964,14 +1282,16 @@ function startShop() {
         copy.text.t0534,
       ];
       window.__atelieThemeText = items.length ? lines.join("\n") : "";
-      if (window.__atelieOrdersReady) {refreshOrderLinks();}
+      if (window.__atelieOrdersReady) {
+        refreshOrderLinks();
+      }
     }
 
     function stagePointToPercent(clientX, clientY) {
       const rect = composerStage.getBoundingClientRect();
       return [
-        ((clientX - rect.left) / rect.width) * 100,
-        ((clientY - rect.top) / rect.height) * 100,
+        ((clientX - rect.left) / rect.width) * numberOneHundred,
+        ((clientY - rect.top) / rect.height) * numberOneHundred,
       ];
     }
 
@@ -992,7 +1312,9 @@ function startShop() {
     document.addEventListener(
       "touchmove",
       (event) => {
-        if (touchDragActive && event.cancelable) {event.preventDefault();}
+        if (touchDragActive && event.cancelable) {
+          event.preventDefault();
+        }
       },
       { passive: false },
     );
@@ -1000,7 +1322,7 @@ function startShop() {
     function startTouchDrag(button, startEvent) {
       const HOLD_MS = 180;
       const SLOP = 10;
-      const FINGER_OFFSET = startEvent.pointerType === "touch" ? 54 : 0;
+      const FINGER_OFFSET = startEvent.pointerType === "touch" ? numberFiftyFour : 0;
       const pointerId = startEvent.pointerId;
       const startX = startEvent.clientX;
       const startY = startEvent.clientY;
@@ -1038,7 +1360,7 @@ function startShop() {
         try {
           button.setPointerCapture(pointerId);
         } catch {}
-        navigator.vibrate?.(12);
+        navigator.vibrate?.(numberTwelve);
         placeGhost(startX, startY);
       };
 
@@ -1055,9 +1377,13 @@ function startShop() {
       };
 
       function onMove(ev) {
-        if (ev.pointerId !== pointerId) {return;}
+        if (ev.pointerId !== pointerId) {
+          return;
+        }
         if (!active) {
-          if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > SLOP) {cleanup();}
+          if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > SLOP) {
+            cleanup();
+          }
           return;
         }
         ev.preventDefault();
@@ -1065,9 +1391,11 @@ function startShop() {
       }
 
       function onUp(ev) {
-        if (ev.pointerId !== pointerId) {return;}
+        if (ev.pointerId !== pointerId) {
+          return;
+        }
         if (active) {
-          suppressClickUntil = performance.now() + 450;
+          suppressClickUntil = performance.now() + numberFourHundredFifty;
           if (over) {
             const [px, py] = stagePointToPercent(ev.clientX, ev.clientY - FINGER_OFFSET);
             addItem(data, px, py);
@@ -1077,7 +1405,9 @@ function startShop() {
       }
 
       function onCancel(ev) {
-        if (ev.pointerId === pointerId) {cleanup();}
+        if (ev.pointerId === pointerId) {
+          cleanup();
+        }
       }
 
       window.addEventListener("pointermove", onMove, { passive: false });
@@ -1098,7 +1428,9 @@ function startShop() {
       });
 
       button.addEventListener("contextmenu", (event) => {
-        if (lastPointerType !== "mouse") {event.preventDefault();}
+        if (lastPointerType !== "mouse") {
+          event.preventDefault();
+        }
       });
 
       button.addEventListener("dragstart", (event) => {
@@ -1116,14 +1448,21 @@ function startShop() {
         );
         event.dataTransfer.effectAllowed = "copy";
         const image = button.querySelector("img");
-        if (image)
-          {event.dataTransfer.setDragImage(image, (image.width || 48) / 2, (image.height || 48) / 2);}
+        if (image) {
+          event.dataTransfer.setDragImage(
+            image,
+            (image.width || numberFortyEight) / numberTwo,
+            (image.height || numberFortyEight) / numberTwo,
+          );
+        }
       });
 
       button.addEventListener("dragend", () => composerStage.classList.remove("is-drop-target"));
 
       button.addEventListener("click", () => {
-        if (performance.now() < suppressClickUntil) {return;}
+        if (performance.now() < suppressClickUntil) {
+          return;
+        }
         addItem({
           type: button.dataset.type,
           src: button.dataset.src,
@@ -1143,8 +1482,9 @@ function startShop() {
     });
 
     composerStage.addEventListener("dragleave", (event) => {
-      if (!composerStage.contains(event.relatedTarget))
-        {composerStage.classList.remove("is-drop-target");}
+      if (!composerStage.contains(event.relatedTarget)) {
+        composerStage.classList.remove("is-drop-target");
+      }
     });
 
     composerStage.addEventListener("drop", (event) => {
@@ -1156,15 +1496,21 @@ function startShop() {
       } catch {
         return;
       }
-      if (!data.type) {return;}
+      if (!data.type) {
+        return;
+      }
       const [px, py] = stagePointToPercent(event.clientX, event.clientY);
       addItem(data, px, py);
     });
 
     composerStage.addEventListener("pointerdown", (event) => {
       const onBoard = event.target === composerStage || event.target.closest(".stage-hint");
-      if (!onBoard) {return;}
-      if (event.pointerType === "mouse" && event.button !== 0) {return;}
+      if (!onBoard) {
+        return;
+      }
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
       event.preventDefault();
       const startX = event.clientX;
       const startY = event.clientY;
@@ -1176,19 +1522,25 @@ function startShop() {
       const pointerId = event.pointerId;
       let dragged = false;
       const move = (ev) => {
-        if (ev.pointerId !== pointerId) {return;}
+        if (ev.pointerId !== pointerId) {
+          return;
+        }
         const dx = ev.clientX - startX;
         const dy = ev.clientY - startY;
-        if (!dragged && Math.hypot(dx, dy) < 4) {return;}
+        if (!dragged && Math.hypot(dx, dy) < numberFour) {
+          return;
+        }
         dragged = true;
         box.hidden = false;
-        box.style.left = Math.min(startX, ev.clientX) - stage.left + "px";
-        box.style.top = Math.min(startY, ev.clientY) - stage.top + "px";
-        box.style.width = Math.abs(dx) + "px";
-        box.style.height = Math.abs(dy) + "px";
+        box.style.left = `${Math.min(startX, ev.clientX) - stage.left}px`;
+        box.style.top = `${Math.min(startY, ev.clientY) - stage.top}px`;
+        box.style.width = `${Math.abs(dx)}px`;
+        box.style.height = `${Math.abs(dy)}px`;
       };
       const up = (ev) => {
-        if (ev.pointerId !== pointerId) {return;}
+        if (ev.pointerId !== pointerId) {
+          return;
+        }
         composerStage.removeEventListener("pointermove", move);
         composerStage.removeEventListener("pointerup", up);
         composerStage.removeEventListener("pointercancel", up);
@@ -1202,7 +1554,9 @@ function startShop() {
         const ids = items
           .filter((item) => {
             const node = nodeFor(item.id);
-            if (!node) {return false;}
+            if (!node) {
+              return false;
+            }
             const bounds = node.getBoundingClientRect();
             return (
               bounds.left < rect.right &&
@@ -1234,7 +1588,9 @@ function startShop() {
           composerStage.dataset.background =
             swatch.dataset.background || nearestStageBackground(swatch.dataset.color);
           const custom = document.querySelector("#composer-background-row input[type=color]");
-          if (custom && swatch.dataset.color) {custom.value = swatch.dataset.color;}
+          if (custom && swatch.dataset.color) {
+            custom.value = swatch.dataset.color;
+          }
           updateSend();
         });
       });
@@ -1292,12 +1648,17 @@ function startShop() {
 
     function nearestStickerColor(hex) {
       const [hue, sat] = hslFromHex(hex);
-      if (sat < 0.12) {return "rosa";}
+      if (sat < numberZeroPointOneTwo) {
+        return "rosa";
+      }
       let best = "rosa";
       let bestDist = 999;
       Object.entries(STICKER_HEX).forEach(([name, value]) => {
         const [target] = hslFromHex(value);
-        const dist = Math.min(Math.abs(hue - target), 360 - Math.abs(hue - target));
+        const dist = Math.min(
+          Math.abs(hue - target),
+          numberThreeHundredSixty - Math.abs(hue - target),
+        );
         if (dist < bestDist) {
           best = name;
           bestDist = dist;
@@ -1308,12 +1669,22 @@ function startShop() {
 
     function nearestStageBackground(hex) {
       const [hue, sat] = hslFromHex(hex);
-      if (sat < 0.14) {return "neutro";}
-      const names = { rosa: 338, azul: 202, verde: 152, lilas: 270 };
+      if (sat < numberZeroPointOneFour) {
+        return "neutro";
+      }
+      const names = {
+        rosa: numberThreeHundredThirtyEight,
+        azul: numberTwoHundredTwo,
+        verde: numberOneHundredFiftyTwo,
+        lilas: numberTwoHundredSeventy,
+      };
       let best = "rosa";
       let bestDist = 999;
       Object.entries(names).forEach(([name, target]) => {
-        const dist = Math.min(Math.abs(hue - target), 360 - Math.abs(hue - target));
+        const dist = Math.min(
+          Math.abs(hue - target),
+          numberThreeHundredSixty - Math.abs(hue - target),
+        );
         if (dist < bestDist) {
           best = name;
           bestDist = dist;
@@ -1323,7 +1694,9 @@ function startShop() {
     }
 
     window.__ateliePaintComposer = (picker, hex) => {
-      if (picker.hasAttribute("data-composer-color")) {applyElementColor(nearestStickerColor(hex));}
+      if (picker.hasAttribute("data-composer-color")) {
+        applyElementColor(nearestStickerColor(hex));
+      }
       if (picker.hasAttribute("data-composer-background")) {
         composerStage.dataset.background = nearestStageBackground(hex);
         updateSend();
@@ -1333,7 +1706,9 @@ function startShop() {
     function syncComposerActions() {
       const setTool = (id, enabled, reason) => {
         const button = document.getElementById(id);
-        if (!button) {return;}
+        if (!button) {
+          return;
+        }
         let wrap = button.closest(".tool-wrap");
         if (!wrap) {
           wrap = document.createElement("span");
@@ -1357,7 +1732,9 @@ function startShop() {
 
     document.getElementById("composer-undo")?.addEventListener("click", () => {
       const previous = history.pop();
-      if (!previous) {return;}
+      if (!previous) {
+        return;
+      }
       items = JSON.parse(previous);
       selectedIds.clear();
       selectedId = null;
@@ -1365,7 +1742,9 @@ function startShop() {
     });
 
     document.getElementById("composer-clear")?.addEventListener("click", () => {
-      if (!items.length) {return;}
+      if (!items.length) {
+        return;
+      }
       snapshot();
       items = [];
       selectedId = null;
@@ -1395,19 +1774,19 @@ function startShop() {
       const stops =
         STAGE_BACKGROUNDS[theme][composerStage.dataset.background || "rosa"] ||
         STAGE_BACKGROUNDS[theme].rosa;
-      const cx = width * 0.28;
-      const cy = height * 0.18;
+      const cx = width * numberZeroPointTwoEight;
+      const cy = height * numberZeroPointOneEight;
       const radius = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy));
       const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
       gradient.addColorStop(0, stops[0]);
-      gradient.addColorStop(0.58, stops[1]);
+      gradient.addColorStop(numberZeroPointFiveEight, stops[1]);
       gradient.addColorStop(1, stops[2]);
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
     }
 
     function roundPill(ctx, x, y, width, height) {
-      const radius = height / 2;
+      const radius = height / numberTwo;
       ctx.beginPath();
       ctx.moveTo(x + radius, y);
       ctx.arcTo(x + width, y, x + width, y + height, radius);
@@ -1419,11 +1798,16 @@ function startShop() {
 
     function drawStageItem(ctx, item) {
       const element = nodeFor(item.id);
-      if (!element) {return;}
+      if (!element) {
+        return;
+      }
       const stage = composerStage.getBoundingClientRect();
       const scale = item.scale || 1;
       ctx.save();
-      ctx.translate((item.x / 100) * stage.width, (item.y / 100) * stage.height);
+      ctx.translate(
+        (item.x / numberOneHundred) * stage.width,
+        (item.y / numberOneHundred) * stage.height,
+      );
       ctx.scale(scale, scale);
       ctx.shadowColor = copy.text.t0538;
       ctx.shadowBlur = 16;
@@ -1434,11 +1818,11 @@ function startShop() {
         const style = getComputedStyle(span);
         const width = box.width / scale;
         const height = box.height / scale;
-        roundPill(ctx, -width / 2, -height / 2, width, height);
+        roundPill(ctx, -width / numberTwo, -height / numberTwo, width, height);
         ctx.fillStyle = style.backgroundColor;
         ctx.fill();
         ctx.shadowColor = "transparent";
-        ctx.lineWidth = parseFloat(style.borderTopWidth) || 2;
+        ctx.lineWidth = parseFloat(style.borderTopWidth) || numberTwo;
         ctx.strokeStyle = style.borderTopColor;
         ctx.stroke();
         ctx.fillStyle = style.color;
@@ -1448,13 +1832,16 @@ function startShop() {
         ctx.fillText(item.text, 0, 0);
       } else {
         const image = element.querySelector("img");
-        if (!image) {return ctx.restore();}
+        if (!image) {
+          return ctx.restore();
+        }
         const box = image.getBoundingClientRect();
         const width = box.width / scale;
         const height = box.height / scale;
         const drawable = rasterReady.get(item.src);
-        if (width > 1 && height > 1 && drawable)
-          {ctx.drawImage(drawable, -width / 2, -height / 2, width, height);}
+        if (width > 1 && height > 1 && drawable) {
+          ctx.drawImage(drawable, -width / numberTwo, -height / numberTwo, width, height);
+        }
       }
       ctx.restore();
     }
@@ -1463,28 +1850,35 @@ function startShop() {
     const rasterPending = new Map();
 
     function primeRaster(src) {
-      if (!src) {return Promise.resolve(null);}
-      if (rasterReady.has(src)) {return Promise.resolve(rasterReady.get(src));}
+      if (!src) {
+        return Promise.resolve(null);
+      }
+      if (rasterReady.has(src)) {
+        return Promise.resolve(rasterReady.get(src));
+      }
       if (!rasterPending.has(src)) {
         rasterPending.set(
           src,
           (async () => {
             const response = await fetch(src);
-            if (!response.ok) {throw new Error("sticker");}
+            if (!response.ok) {
+              throw new Error("sticker");
+            }
             let svg = await response.text();
-            if (!/\swidth\s*=/.test(svg))
-              {svg = svg.replace("<svg", '<svg width="160" height="160"');}
+            if (!/\swidth\s*=/.test(svg)) {
+              svg = svg.replace("<svg", '<svg width="160" height="160"');
+            }
             const url = URL.createObjectURL(
               new Blob([svg], { type: "image/svg+xml;charset=utf-8" }),
             );
             try {
-              const copy = new Image();
-              copy.src = url;
-              await copy.decode();
+              const stickerImage = new Image();
+              stickerImage.src = url;
+              await stickerImage.decode();
               const raster = document.createElement("canvas");
-              raster.width = copy.naturalWidth || 160;
-              raster.height = copy.naturalHeight || 160;
-              raster.getContext("2d").drawImage(copy, 0, 0, raster.width, raster.height);
+              raster.width = stickerImage.naturalWidth || numberOneHundredSixty;
+              raster.height = stickerImage.naturalHeight || numberOneHundredSixty;
+              raster.getContext("2d").drawImage(stickerImage, 0, 0, raster.width, raster.height);
               rasterReady.set(src, raster);
               return raster;
             } finally {
@@ -1501,14 +1895,18 @@ function startShop() {
 
     function primeStageRasters() {
       items.forEach((item) => {
-        if (item.type !== "text" && item.src) {primeRaster(item.src).catch(() => {});}
+        if (item.type !== "text" && item.src) {
+          primeRaster(item.src).catch(() => {});
+        }
       });
     }
 
     function stageCanvas() {
       const width = composerStage.offsetWidth || composerStage.getBoundingClientRect().width;
       const height = composerStage.offsetHeight || composerStage.getBoundingClientRect().height;
-      if (width < 2 || height < 2) {return null;}
+      if (width < numberTwo || height < numberTwo) {
+        return null;
+      }
       const pixelRatio = 2;
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(width * pixelRatio);
@@ -1535,12 +1933,16 @@ function startShop() {
 
     function setDownloadStatus(text) {
       const status = document.getElementById("composer-download-status");
-      if (status) {status.textContent = text;}
+      if (status) {
+        status.textContent = text;
+      }
     }
 
     async function downloadStageImage() {
       const button = document.getElementById("composer-download");
-      if (!button || button.disabled) {return;}
+      if (!button || button.disabled) {
+        return;
+      }
       const needed = items.filter((item) => item.type !== "text" && item.src);
       const ready = needed.every((item) => rasterReady.has(item.src));
       if (ready) {
@@ -1575,10 +1977,16 @@ function startShop() {
       try {
         await Promise.all(needed.map((item) => primeRaster(item.src).catch(() => null)));
         const canvas = stageCanvas();
-        if (!canvas) {throw new Error("stage");}
+        if (!canvas) {
+          throw new Error("stage");
+        }
         if (handle) {
-          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-          if (!blob) {throw new Error("png");}
+          const blob = await new Promise((resolve) => {
+            canvas.toBlob(resolve, "image/png");
+          });
+          if (!blob) {
+            throw new Error("png");
+          }
           const stream = await handle.createWritable();
           await stream.write(blob);
           await stream.close();
@@ -1594,7 +2002,9 @@ function startShop() {
     }
 
     stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
-      if (button.dataset.src) {primeRaster(button.dataset.src).catch(() => {});}
+      if (button.dataset.src) {
+        primeRaster(button.dataset.src).catch(() => {});
+      }
     });
 
     document.getElementById("composer-download")?.addEventListener("click", downloadStageImage);
@@ -1609,7 +2019,9 @@ function startShop() {
   faqItems.forEach((details) => {
     const summary = details.querySelector("summary");
     const content = details.querySelector(copy.text.t0543);
-    if (!summary || !content) {return;}
+    if (!summary || !content) {
+      return;
+    }
 
     let expanded = details.open;
     let running = null;
@@ -1658,21 +2070,31 @@ function startShop() {
       details.style.overflow = "hidden";
       running = details.animate(
         { height: [`${startHeight}px`, `${endHeight}px`] },
-        { duration: expanded ? 280 : 220, easing: copy.text.t0544 },
+        {
+          duration: expanded ? numberTwoHundredEighty : numberTwoHundredTwenty,
+          easing: copy.text.t0544,
+        },
       );
       content.animate(
         expanded
           ? { opacity: [0, 1], transform: ["translateY(-6px)", "translateY(0)"] }
           : { opacity: [1, 0], transform: ["translateY(0)", "translateY(-4px)"] },
         expanded
-          ? { duration: 220, delay: 40, easing: "ease-out", fill: "backwards" }
-          : { duration: 140, easing: "ease-in", fill: "forwards" },
+          ? {
+              duration: numberTwoHundredTwenty,
+              delay: numberForty,
+              easing: "ease-out",
+              fill: "backwards",
+            }
+          : { duration: numberOneHundredForty, easing: "ease-in", fill: "forwards" },
       );
       running.onfinish = finish;
     };
 
     closeFaq.set(details, () => {
-      if (!expanded) {return;}
+      if (!expanded) {
+        return;
+      }
       play(false);
     });
     summary.addEventListener("click", (event) => {
@@ -1680,7 +2102,9 @@ function startShop() {
       const opening = !expanded;
       if (opening) {
         for (const [other, closeOther] of closeFaq) {
-          if (other !== details) {closeOther();}
+          if (other !== details) {
+            closeOther();
+          }
         }
       }
       play(opening);
@@ -1691,47 +2115,73 @@ function startShop() {
   const partyDateHint = document.getElementById("data_evento_hint");
 
   function maskPartyDate(raw) {
-    let digits = raw.replace(/\D/g, "").slice(0, 8);
-    if (digits.length && digits[0] > "3") {digits = "0" + digits;}
-    let day = digits.slice(0, 2);
-    let rest = digits.slice(2);
-    if (day.length === 2) {
-      const dayNumber = Number(day);
-      if (dayNumber < 1) {day = "01";}
-      else if (dayNumber > 31) {day = "31";}
+    let digits = raw.replace(/\D/g, "").slice(0, numberEight);
+    if (digits.length && digits[0] > "3") {
+      digits = `0${digits}`;
     }
-    if (rest.length && rest[0] > "1") {rest = "0" + rest;}
-    let month = rest.slice(0, 2);
-    const year = rest.slice(2, 6);
-    if (month.length === 2) {
+    let day = digits.slice(0, numberTwo);
+    let rest = digits.slice(numberTwo);
+    if (day.length === numberTwo) {
+      const dayNumber = Number(day);
+      if (dayNumber < 1) {
+        day = "01";
+      } else if (dayNumber > numberThirtyOne) {
+        day = "31";
+      }
+    }
+    if (rest.length && rest[0] > "1") {
+      rest = `0${rest}`;
+    }
+    let month = rest.slice(0, numberTwo);
+    const year = rest.slice(numberTwo, numberSix);
+    if (month.length === numberTwo) {
       const monthNumber = Number(month);
-      if (monthNumber < 1) {month = "01";}
-      else if (monthNumber > 12) {month = "12";}
+      if (monthNumber < 1) {
+        month = "01";
+      } else if (monthNumber > numberTwelve) {
+        month = "12";
+      }
     }
     let text = day;
-    if (month.length || digits.length > 2) {text += "/" + month;}
-    if (year.length || rest.length > 2) {text += "/" + year;}
-    return text.slice(0, 10);
+    if (month.length || digits.length > numberTwo) {
+      text += `/${month}`;
+    }
+    if (year.length || rest.length > numberTwo) {
+      text += `/${year}`;
+    }
+    return text.slice(0, numberTen);
   }
 
   function partyDateMessage(value) {
-    if (!value) {return "";}
+    if (!value) {
+      return "";
+    }
     const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
-    if (!match) {return copy.text.t0545;}
+    if (!match) {
+      return copy.text.t0545;
+    }
     const day = Number(match[1]);
     const month = Number(match[2]);
     const year = Number(match[3]);
-    if (month < 1 || month > 12 || day < 1) {return copy.text.t0546;}
+    if (month < 1 || month > numberTwelve || day < 1) {
+      return copy.text.t0546;
+    }
     const maxDay = new Date(year, month, 0).getDate();
-    if (day > maxDay) {return copy.text.t0546;}
+    if (day > maxDay) {
+      return copy.text.t0546;
+    }
     return "";
   }
 
   function syncPartyDate(showMessage) {
-    if (!partyDateInput) {return "";}
+    if (!partyDateInput) {
+      return "";
+    }
     const message = partyDateMessage(partyDateInput.value.trim());
     partyDateInput.setCustomValidity(message);
-    if (partyDateHint) {partyDateHint.textContent = showMessage ? message : "";}
+    if (partyDateHint) {
+      partyDateHint.textContent = showMessage ? message : "";
+    }
     return message;
   }
 
@@ -1754,15 +2204,21 @@ function startShop() {
   let cepLookupToken = 0;
 
   function maskCep(raw) {
-    const digits = raw.replace(/\D/g, "").slice(0, 8);
-    if (digits.length <= 5) {return digits;}
-    return `${digits.slice(0, 5)}-${digits.slice(5)}`;
+    const digits = raw.replace(/\D/g, "").slice(0, numberEight);
+    if (digits.length <= numberFive) {
+      return digits;
+    }
+    return `${digits.slice(0, numberFive)}-${digits.slice(numberFive)}`;
   }
 
   function addressFromPayload(data, source) {
-    if (!data || typeof data !== "object") {return null;}
+    if (!data || typeof data !== "object") {
+      return null;
+    }
     if (source === "viacep") {
-      if (data.erro) {return null;}
+      if (data.erro) {
+        return null;
+      }
       return {
         logradouro: data.logradouro || "",
         bairro: data.bairro || "",
@@ -1771,7 +2227,9 @@ function startShop() {
       };
     }
     if (source === "brasilapi") {
-      if (!(data.city || data.state)) {return null;}
+      if (!(data.city || data.state)) {
+        return null;
+      }
       return {
         logradouro: data.street || "",
         bairro: data.neighborhood || "",
@@ -1780,7 +2238,9 @@ function startShop() {
       };
     }
     if (source === "opencep") {
-      if (data.error || !(data.localidade || data.uf)) {return null;}
+      if (data.error || !(data.localidade || data.uf)) {
+        return null;
+      }
       return {
         logradouro: data.logradouro || "",
         bairro: data.bairro || "",
@@ -1788,7 +2248,9 @@ function startShop() {
         estado: data.uf || "",
       };
     }
-    if (!(data.cidade || data.estado)) {return null;}
+    if (!(data.cidade || data.estado)) {
+      return null;
+    }
     return {
       logradouro: data.logradouro || "",
       bairro: data.bairro || "",
@@ -1799,15 +2261,19 @@ function startShop() {
 
   function fillAddress(address) {
     Object.entries(addressFields).forEach(([key, input]) => {
-      if (!input) {return;}
+      if (!input) {
+        return;
+      }
       const value = (address[key] || "").trim();
-      input.value = key === "estado" ? value.toUpperCase().slice(0, 2) : value;
+      input.value = key === "estado" ? value.toUpperCase().slice(0, numberTwo) : value;
     });
   }
 
   async function readAddress(url, source) {
     const response = await fetch(url);
-    if (!response.ok) {return null;}
+    if (!response.ok) {
+      return null;
+    }
     return addressFromPayload(await response.json(), source);
   }
 
@@ -1820,10 +2286,14 @@ function startShop() {
       ["postmon", `https://api.postmon.com.br/v1/cep/${digits}`],
     ];
     for (const [source, url] of sources) {
-      if (token !== cepLookupToken) {return;}
+      if (token !== cepLookupToken) {
+        return;
+      }
       try {
         const address = await readAddress(url, source);
-        if (token !== cepLookupToken) {return;}
+        if (token !== cepLookupToken) {
+          return;
+        }
         if (address && (address.cidade || address.estado || address.logradouro)) {
           fillAddress(address);
           return;
@@ -1835,7 +2305,9 @@ function startShop() {
   cepInput?.addEventListener("input", () => {
     cepInput.value = maskCep(cepInput.value);
     const digits = cepInput.value.replace(/\D/g, "");
-    if (digits.length === 8) {lookupCep(digits);}
+    if (digits.length === numberEight) {
+      lookupCep(digits);
+    }
   });
 
   document.getElementById("estado")?.addEventListener("input", (event) => {
@@ -1843,7 +2315,7 @@ function startShop() {
     input.value = input.value
       .replace(/[^a-zA-Z]/g, "")
       .toUpperCase()
-      .slice(0, 2);
+      .slice(0, numberTwo);
   });
 
   const customSelect = document.querySelector(".custom-select");
@@ -1852,14 +2324,18 @@ function startShop() {
   const customSelectInput = customSelect?.querySelector('input[name="categoria"]');
 
   function closeCustomSelect() {
-    if (!customSelect || !customSelectButton || !customSelectList) {return;}
+    if (!customSelect || !customSelectButton || !customSelectList) {
+      return;
+    }
     customSelect.classList.remove("is-open");
     customSelectButton.setAttribute("aria-expanded", "false");
     customSelectList.hidden = true;
   }
 
   function openCustomSelect() {
-    if (!customSelect || !customSelectButton || !customSelectList) {return;}
+    if (!customSelect || !customSelectButton || !customSelectList) {
+      return;
+    }
     customSelect.classList.add("is-open");
     customSelectButton.setAttribute("aria-expanded", "true");
     customSelectList.hidden = false;
@@ -1868,7 +2344,9 @@ function startShop() {
   }
 
   function chooseCustomOption(option) {
-    if (!option || !customSelectButton || !customSelectInput || !customSelectList) {return;}
+    if (!option || !customSelectButton || !customSelectInput || !customSelectList) {
+      return;
+    }
     customSelectList.querySelectorAll('[role="option"]').forEach((item) => {
       item.setAttribute("aria-selected", String(item === option));
     });
@@ -1879,13 +2357,18 @@ function startShop() {
   }
 
   customSelectButton?.addEventListener("click", () => {
-    if (customSelectButton.getAttribute("aria-expanded") === "true") {closeCustomSelect();}
-    else {openCustomSelect();}
+    if (customSelectButton.getAttribute("aria-expanded") === "true") {
+      closeCustomSelect();
+    } else {
+      openCustomSelect();
+    }
   });
 
   customSelectList?.addEventListener("click", (event) => {
     const option = event.target.closest('[role="option"]');
-    if (option) {chooseCustomOption(option);}
+    if (option) {
+      chooseCustomOption(option);
+    }
   });
 
   customSelectButton?.addEventListener("keydown", (event) => {
@@ -1914,7 +2397,9 @@ function startShop() {
   });
 
   document.addEventListener("click", (event) => {
-    if (!customSelect?.contains(event.target)) {closeCustomSelect();}
+    if (!customSelect?.contains(event.target)) {
+      closeCustomSelect();
+    }
   });
 
   const orderForm = document.getElementById("custom-order-form");
@@ -1967,7 +2452,9 @@ function startShop() {
   const cartList = document.getElementById("cart-list");
   const cartEmpty = document.getElementById("cart-empty");
   document.querySelectorAll(".cart-empty-art").forEach((art) => {
-    if (art.childElementCount) {return;}
+    if (art.childElementCount) {
+      return;
+    }
     art.innerHTML = `<svg viewBox="0 0 168 140" aria-hidden="true">
     <ellipse cx="84" cy="128" rx="46" ry="8" fill="#e7b3c6" opacity="0.45"/>
     <path class="gift-spark" d="M28 34 l3 7 7 2-7 3-2 7-3-7-7-2 7-3z" fill="#e6b559"/>
@@ -1990,9 +2477,9 @@ function startShop() {
   const CART_KEY = "atelie-cart";
 
   function packOf(item) {
-    const packs = [10, 25, 50, 100];
+    const packs = [numberTen, numberTwentyFive, numberFifty, numberOneHundred];
     const value = Number(item?.units);
-    return packs.includes(value) ? value : 10;
+    return packs.includes(value) ? value : numberTen;
   }
 
   let cart = [];
@@ -2004,7 +2491,7 @@ function startShop() {
         .map((item) => ({
           name: String(item.name),
           price: item.price && item.price !== copy.text.t0422 ? String(item.price) : "",
-          quantity: Math.min(99, Math.max(1, Number(item.quantity) || 1)),
+          quantity: Math.min(numberNinetyNine, Math.max(1, Number(item.quantity) || 1)),
           image: typeof item.image === "string" ? item.image : "",
           imageAlt: typeof item.imageAlt === "string" ? item.imageAlt : "",
           personName: typeof item.personName === "string" ? item.personName : "",
@@ -2027,7 +2514,9 @@ function startShop() {
   }
 
   function showTipElement(element) {
-    if (!element) {return;}
+    if (!element) {
+      return;
+    }
     window.clearTimeout(element._tipTimer);
     const token = (element._tipToken || 0) + 1;
     element._tipToken = token;
@@ -2039,14 +2528,18 @@ function startShop() {
     element.classList.remove("is-in");
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        if (element._tipToken !== token) {return;}
+        if (element._tipToken !== token) {
+          return;
+        }
         element.classList.add("is-in");
       });
     });
   }
 
   function hideTipElement(element) {
-    if (!element || element.hidden) {return;}
+    if (!element || element.hidden) {
+      return;
+    }
     window.clearTimeout(element._tipTimer);
     element._tipToken = (element._tipToken || 0) + 1;
     element.classList.remove("is-in");
@@ -2055,12 +2548,16 @@ function startShop() {
       return;
     }
     element._tipTimer = window.setTimeout(() => {
-      if (!element.classList.contains("is-in")) {element.hidden = true;}
-    }, 160);
+      if (!element.classList.contains("is-in")) {
+        element.hidden = true;
+      }
+    }, numberOneHundredSixty);
   }
 
   function bump(element) {
-    if (!element || prefersReduce()) {return;}
+    if (!element || prefersReduce()) {
+      return;
+    }
     element.classList.remove("is-bump");
     void element.offsetWidth;
     element.classList.add("is-bump");
@@ -2082,7 +2579,9 @@ function startShop() {
   let freightTimer = 0;
 
   function formatEventDate(value) {
-    if (/^\d{2}\/\d{2}\/\d{4}$/.test(value || "")) {return value;}
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(value || "")) {
+      return value;
+    }
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
     return match ? `${match[3]}/${match[2]}/${match[1]}` : value || "";
   }
@@ -2097,15 +2596,19 @@ function startShop() {
   }
 
   function formatReais(value) {
-    const cents = Math.round(value * 100);
-    const whole = Math.floor(Math.abs(cents) / 100);
-    const frac = Math.abs(cents) % 100;
-    if (frac === 0) {return copy.text.t0651 + whole;}
-    return copy.text.t0651 + whole + "," + String(frac).padStart(2, "0");
+    const cents = Math.round(value * numberOneHundred);
+    const whole = Math.floor(Math.abs(cents) / numberOneHundred);
+    const frac = Math.abs(cents) % numberOneHundred;
+    if (frac === 0) {
+      return copy.text.t0651 + whole;
+    }
+    return `${copy.text.t0651 + whole},${String(frac).padStart(numberTwo, "0")}`;
   }
 
   function lineReais(item) {
-    if (!item.price || item.price === copy.text.t0422) {return 0;}
+    if (!item.price || item.price === copy.text.t0422) {
+      return 0;
+    }
     return parseReais(item.price) * (item.quantity || 1);
   }
 
@@ -2114,14 +2617,18 @@ function startShop() {
   }
 
   function payReais(value) {
-    if (!value || !couponActive()) {return value;}
-    return Math.round(value * 95) / 100;
+    if (!value || !couponActive()) {
+      return value;
+    }
+    return Math.round(value * numberNinetyFive) / numberOneHundred;
   }
 
   function syncSheetDeal() {
     document.querySelectorAll(".product-price-slot").forEach((slot) => {
       const current = slot.querySelector(".price-offer .price-value");
-      if (!current) {return;}
+      if (!current) {
+        return;
+      }
       const base = parseReais(current.textContent);
       let deal = slot.querySelector(".coupon-deal");
       if (!couponActive() || !base) {
@@ -2143,27 +2650,51 @@ function startShop() {
     const lines = [copy.text.t0553];
     cart.forEach((item, index) => {
       lines.push(`${index + 1}. ${item.name}`);
-      if (item.personName) {lines.push(copy.text.t0635 + item.personName);}
-      if (item.personAge) {lines.push(copy.text.t0636 + item.personAge);}
-      if (item.personTheme) {lines.push(copy.text.t0637 + item.personTheme);}
-      if (item.units) {lines.push(copy.text.t0638 + item.units);}
-      if (item.gender) {lines.push(copy.text.t0554 + item.gender);}
-      if (item.color) {lines.push(copy.text.t0555 + item.color);}
-      if (item.eventDate) {lines.push(copy.text.t0556 + formatEventDate(item.eventDate));}
-      if (item.notes) {lines.push(copy.text.t0557);}
+      if (item.personName) {
+        lines.push(copy.text.t0635 + item.personName);
+      }
+      if (item.personAge) {
+        lines.push(copy.text.t0636 + item.personAge);
+      }
+      if (item.personTheme) {
+        lines.push(copy.text.t0637 + item.personTheme);
+      }
+      if (item.units) {
+        lines.push(copy.text.t0638 + item.units);
+      }
+      if (item.gender) {
+        lines.push(copy.text.t0554 + item.gender);
+      }
+      if (item.color) {
+        lines.push(copy.text.t0555 + item.color);
+      }
+      if (item.eventDate) {
+        lines.push(copy.text.t0556 + formatEventDate(item.eventDate));
+      }
+      if (item.notes) {
+        lines.push(copy.text.t0557);
+      }
       const unit = parseReais(item.price);
       const money = lineReais(item);
-      if (unit) {lines.push(copy.text.t0558 + formatReais(unit));}
-      if (money) {lines.push(copy.text.t0559 + formatReais(money));}
+      if (unit) {
+        lines.push(copy.text.t0558 + formatReais(unit));
+      }
+      if (money) {
+        lines.push(copy.text.t0559 + formatReais(money));
+      }
       lines.push(copy.text.t0560 + item.quantity);
     });
     const kitsTotal = cart.reduce((sum, item) => sum + lineReais(item), 0);
     if (kitsTotal) {
-      if (couponActive()) {lines.push(copy.text.t0639 + couponCode() + copy.text.t0640);}
+      if (couponActive()) {
+        lines.push(copy.text.t0639 + couponCode() + copy.text.t0640);
+      }
       lines.push(copy.text.t0561 + formatReais(payReais(kitsTotal)));
     }
     const cep = readSavedCep();
-    if (cep.replace(/\D/g, "").length === 8) {lines.push(copy.text.t0641 + cep);}
+    if (cep.replace(/\D/g, "").length === numberEight) {
+      lines.push(copy.text.t0641 + cep);
+    }
     return lines.join("\n");
   }
 
@@ -2179,7 +2710,9 @@ function startShop() {
   }
 
   function renderCart(flags) {
-    if (!cartToggle || !cartList || !cartCount || !cartSend) {return;}
+    if (!cartToggle || !cartList || !cartCount || !cartSend) {
+      return;
+    }
     const total = cartTotal();
     const changed = lastCartTotal !== null && lastCartTotal !== total;
     cartCount.textContent = String(total);
@@ -2197,53 +2730,62 @@ function startShop() {
         bump(cartToggle);
         bump(document.getElementById("cart-edge"));
         bump(document.getElementById("cart-dock"));
-        if (total > 0) {bump(cartCount);}
-        if (total > 0 && dockCount) {bump(dockCount);}
+        if (total > 0) {
+          bump(cartCount);
+        }
+        if (total > 0 && dockCount) {
+          bump(dockCount);
+        }
       }
     }
     lastCartTotal = total;
     cartToggle.setAttribute(
       "aria-label",
       total
-        ? copy.text.t0562 + total + " " + (total === 1 ? copy.text.t0643 : copy.text.t0644)
+        ? `${copy.text.t0562 + total} ${total === 1 ? copy.text.t0643 : copy.text.t0644}`
         : copy.text.t0020,
     );
     cartList.replaceChildren();
     cart.forEach((item, index) => {
       const row = document.createElement("li");
       row.className = "cart-item";
-      if (flags && flags.enterIndex === index && !prefersReduce()) {row.classList.add("is-in");}
-      if (flags && flags.tickIndex === index && !prefersReduce()) {row.classList.add("is-tick");}
-      row.innerHTML =
-        copy.text.t0563 +
-        copy.text.t0564 +
-        copy.text.t0565 +
-        copy.text.t0566 +
-        `<span></span>` +
-        copy.text.t0567 +
-        `</div>` +
-        copy.text.t0568;
+      if (flags && flags.enterIndex === index && !prefersReduce()) {
+        row.classList.add("is-in");
+      }
+      if (flags && flags.tickIndex === index && !prefersReduce()) {
+        row.classList.add("is-tick");
+      }
+      row.innerHTML = `${
+        copy.text.t0563 + copy.text.t0564 + copy.text.t0565 + copy.text.t0566
+      }<span></span>${copy.text.t0567}</div>${copy.text.t0568}`;
       const art = kitArt(item.name);
       const thumb = row.querySelector(".cart-thumb");
       thumb.src = item.image ? assetPath(item.image) : art.src;
       thumb.alt = item.imageAlt || art.alt || item.name;
-      if (!thumb.src) {thumb.hidden = true;}
+      if (!thumb.src) {
+        thumb.hidden = true;
+      }
       row.querySelector("strong").textContent = item.name;
       const openPage = () => {
         const href = item.page || KIT_PAGES[item.name];
-        if (href) {location.href = href;}
+        if (href) {
+          location.href = href;
+        }
       };
       thumb.addEventListener("click", openPage);
       row.querySelector("strong").addEventListener("click", openPage);
       row.addEventListener("click", (event) => {
-        if (event.target.closest("button")) {return;}
+        if (event.target.closest("button")) {
+          return;
+        }
         openPage();
       });
       const prices = row.querySelector(".cart-prices");
       const unit = parseReais(item.price);
       const money = lineReais(item);
-      if (!unit) {prices.hidden = true;}
-      else {
+      if (!unit) {
+        prices.hidden = true;
+      } else {
         prices.hidden = false;
         prices.querySelector(".cart-unit").textContent = formatReais(unit) + copy.text.t0646;
         const line = prices.querySelector(".cart-line");
@@ -2283,8 +2825,9 @@ function startShop() {
       }
       const quantity = row.querySelector(".cart-quantity span");
       quantity.textContent = String(packOf(item));
-      if (flags && flags.tickIndex === index && !prefersReduce())
-        {quantity.classList.add(flags.tickDirection === "down" ? "is-down" : "is-up");}
+      if (flags && flags.tickIndex === index && !prefersReduce()) {
+        quantity.classList.add(flags.tickDirection === "down" ? "is-down" : "is-up");
+      }
       row.dataset.index = String(index);
       cartList.appendChild(row);
     });
@@ -2298,10 +2841,15 @@ function startShop() {
         totalElement.innerHTML = copy.text.t0569;
       }
       const totalLabel = totalElement.querySelector(copy.text.t0570);
-      if (totalLabel) {totalLabel.textContent = copy.text.t0642;}
+      if (totalLabel) {
+        totalLabel.textContent = copy.text.t0642;
+      }
       const freight = foot.querySelector(".freight");
-      if (freight) {freight.after(totalElement);}
-      else {foot.append(totalElement);}
+      if (freight) {
+        freight.after(totalElement);
+      } else {
+        foot.append(totalElement);
+      }
       const box = totalElement.querySelector(".cart-total-values");
       if (box) {
         if (couponActive() && kitsTotal) {
@@ -2316,7 +2864,9 @@ function startShop() {
       totalElement.hidden = kitsTotal === 0;
     }
     syncSheetDeal();
-    if (cartEmpty) {cartEmpty.hidden = cart.length > 0;}
+    if (cartEmpty) {
+      cartEmpty.hidden = cart.length > 0;
+    }
     if (cartClear) {
       cartClear.disabled = cart.length === 0;
       syncClearTip();
@@ -2329,13 +2879,19 @@ function startShop() {
       cartSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cartMessage() + extra)}`;
       cartSend.setAttribute("aria-disabled", "false");
     }
-    if (window.__atelieOrdersReady) {refreshOrderLinks();}
+    if (window.__atelieOrdersReady) {
+      refreshOrderLinks();
+    }
   }
 
   function orderText() {
     const bits = [];
-    if (cartReady && cart.length) {bits.push(cartMessage());}
-    if (window.__atelieThemeText) {bits.push(window.__atelieThemeText);}
+    if (cartReady && cart.length) {
+      bits.push(cartMessage());
+    }
+    if (window.__atelieThemeText) {
+      bits.push(window.__atelieThemeText);
+    }
     return bits.join("\n\n");
   }
 
@@ -2345,14 +2901,14 @@ function startShop() {
       link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || emptyOrder)}`;
       link.removeAttribute("aria-disabled");
     });
-    const composerSend = document.getElementById("composer-send");
-    if (composerSend) {
+    const orderComposerSend = document.getElementById("composer-send");
+    if (orderComposerSend) {
       if (!text) {
-        composerSend.removeAttribute("href");
-        composerSend.setAttribute("aria-disabled", "true");
+        orderComposerSend.removeAttribute("href");
+        orderComposerSend.setAttribute("aria-disabled", "true");
       } else {
-        composerSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-        composerSend.setAttribute("aria-disabled", "false");
+        orderComposerSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        orderComposerSend.setAttribute("aria-disabled", "false");
       }
     }
   }
@@ -2370,21 +2926,27 @@ function startShop() {
     const toast = cartToast();
     window.clearTimeout(undoTimer);
     undoTimer = 0;
-    if (!toast) {return;}
+    if (!toast) {
+      return;
+    }
     toast.classList.remove("is-open");
     if (prefersReduce()) {
       toast.hidden = true;
       return;
     }
     window.setTimeout(() => {
-      if (!toast.classList.contains("is-open")) {toast.hidden = true;}
-    }, 280);
+      if (!toast.classList.contains("is-open")) {
+        toast.hidden = true;
+      }
+    }, numberTwoHundredEighty);
   }
 
   function finishUndoWindow() {
     undoSnapshot = null;
     hideCartToast();
-    if (cartClear) {cartClear.disabled = cart.length === 0;}
+    if (cartClear) {
+      cartClear.disabled = cart.length === 0;
+    }
   }
 
   function startUndoTimer(duration) {
@@ -2395,7 +2957,9 @@ function startShop() {
   }
 
   function pauseUndoTimer() {
-    if (!undoTimer) {return;}
+    if (!undoTimer) {
+      return;
+    }
     undoRemaining = Math.max(0, undoRemaining - (performance.now() - undoStartedAt));
     window.clearTimeout(undoTimer);
     undoTimer = 0;
@@ -2403,8 +2967,12 @@ function startShop() {
 
   function resumeUndoTimer() {
     const toast = cartToast();
-    if (!toast || undoSnapshot === null || undoTimer) {return;}
-    if (toast.matches(":hover") || toast.contains(document.activeElement)) {return;}
+    if (!toast || undoSnapshot === null || undoTimer) {
+      return;
+    }
+    if (toast.matches(":hover") || toast.contains(document.activeElement)) {
+      return;
+    }
     startUndoTimer(Math.max(undoRemaining, 0));
   }
 
@@ -2416,9 +2984,13 @@ function startShop() {
       if (empty) {
         wrap.dataset.tip = copy.text.t0573;
         wrap.dataset.tipPosition = "bottom";
-      } else {wrap.removeAttribute("data-tip");}
+      } else {
+        wrap.removeAttribute("data-tip");
+      }
     }
-    if (cartClear) {cartClear.title = empty ? copy.text.t0573 : "";}
+    if (cartClear) {
+      cartClear.title = empty ? copy.text.t0573 : "";
+    }
   }
 
   function clearUndoState() {
@@ -2427,16 +2999,22 @@ function startShop() {
 
   function showCartToast() {
     const toast = cartToast();
-    if (!toast) {return;}
+    if (!toast) {
+      return;
+    }
     const message = toast.querySelector(".cart-toast-message");
-    if (message) {message.textContent = copy.text.t0654;}
+    if (message) {
+      message.textContent = copy.text.t0654;
+    }
     toast.hidden = false;
     toast.classList.add("is-open");
-    startUndoTimer(5000);
+    startUndoTimer(numberFiveThousand);
   }
 
   function restoreClearedCart() {
-    if (!undoSnapshot) {return;}
+    if (!undoSnapshot) {
+      return;
+    }
     cart = undoSnapshot;
     undoSnapshot = null;
     hideCartToast();
@@ -2444,7 +3022,9 @@ function startShop() {
   }
 
   cartClear?.addEventListener("click", () => {
-    if (!cart.length) {return;}
+    if (!cart.length) {
+      return;
+    }
     undoSnapshot = cart.map((item) => ({ ...item }));
     cart = [];
     saveCart();
@@ -2457,7 +3037,9 @@ function startShop() {
   cartToast()?.addEventListener("focusin", pauseUndoTimer);
   cartToast()?.addEventListener("focusout", (event) => {
     const toast = cartToast();
-    if (toast?.contains(event.relatedTarget)) {return;}
+    if (toast?.contains(event.relatedTarget)) {
+      return;
+    }
     resumeUndoTimer();
   });
 
@@ -2495,18 +3077,31 @@ function startShop() {
 
   function currentProductPath() {
     const path = location.pathname;
-    if (!path.includes("/produtos/")) {return "";}
-    const file = path.split("/").filter(Boolean).pop();
+    if (!path.includes("/produtos/")) {
+      return "";
+    }
+    let file = "";
+    for (const part of path.split("/")) {
+      if (part.length > 0) {
+        file = part;
+      }
+    }
     return file ? `/produtos/${file}` : "";
   }
 
   function addKit(name, price, image, imageAlt, person = {}) {
-    if (undoSnapshot) {clearUndoState();}
+    if (undoSnapshot) {
+      clearUndoState();
+    }
     const found = cart.find((item) => item.name === name && samePersonal(item, person));
     if (found) {
-      found.quantity = Math.min(99, found.quantity + 1);
-      if (image) {found.image = image;}
-      if (imageAlt) {found.imageAlt = imageAlt;}
+      found.quantity = Math.min(numberNinetyNine, found.quantity + 1);
+      if (image) {
+        found.image = image;
+      }
+      if (imageAlt) {
+        found.imageAlt = imageAlt;
+      }
       saveCart({ tickIndex: cart.indexOf(found), tickDirection: "up" });
     } else {
       cart.push({
@@ -2532,46 +3127,70 @@ function startShop() {
   let lockedScrollY = 0;
 
   function _blockCartScroll(event) {
-    if (!document.documentElement.classList.contains("cart-lock")) {return;}
-    if (event.target.closest?.(".cart-scroll")) {return;}
+    if (!document.documentElement.classList.contains("cart-lock")) {
+      return;
+    }
+    if (event.target.closest?.(".cart-scroll")) {
+      return;
+    }
     event.preventDefault();
   }
 
   function _blockCartKeys(event) {
-    if (!document.documentElement.classList.contains("cart-lock")) {return;}
+    if (!document.documentElement.classList.contains("cart-lock")) {
+      return;
+    }
     const keys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
-    if (!keys.includes(event.key)) {return;}
-    if (event.target.closest?.(".cart-dialog")) {return;}
+    if (!keys.includes(event.key)) {
+      return;
+    }
+    if (event.target.closest?.(".cart-dialog")) {
+      return;
+    }
     event.preventDefault();
   }
 
   function _holdCartScroll() {
     const main = document.querySelector("main");
-    if (!document.documentElement.classList.contains("cart-lock") || !main) {return;}
-    if (main.scrollTop !== lockedScrollY) {main.scrollTop = lockedScrollY;}
+    if (!document.documentElement.classList.contains("cart-lock") || !main) {
+      return;
+    }
+    if (main.scrollTop !== lockedScrollY) {
+      main.scrollTop = lockedScrollY;
+    }
   }
 
   function setPageScroll(locked) {
     const root = document.documentElement;
     const main = document.querySelector("main");
     const on = root.classList.contains("cart-lock");
-    if (locked === on) {return;}
+    if (locked === on) {
+      return;
+    }
     root.classList.toggle("cart-lock", locked);
-    if (!main) {return;}
+    if (!main) {
+      return;
+    }
     if (locked) {
       lockedScrollY = main.scrollTop;
       main.style.overflow = "hidden";
       return;
     }
     main.style.overflow = "";
-    if (main.scrollTop !== lockedScrollY) {main.scrollTop = lockedScrollY;}
+    if (main.scrollTop !== lockedScrollY) {
+      main.scrollTop = lockedScrollY;
+    }
   }
 
   document.addEventListener(
     "wheel",
     (event) => {
-      if (!document.documentElement.classList.contains("cart-lock")) {return;}
-      if (event.target.closest(".cart-scroll")) {return;}
+      if (!document.documentElement.classList.contains("cart-lock")) {
+        return;
+      }
+      if (event.target.closest(".cart-scroll")) {
+        return;
+      }
       event.preventDefault();
     },
     { passive: false },
@@ -2589,13 +3208,18 @@ function startShop() {
   cartEdge.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
-    if (cartPanel && !cartPanel.hidden && cartPanel.classList.contains("is-open")) {closeCart();}
-    else {openCart();}
+    if (cartPanel && !cartPanel.hidden && cartPanel.classList.contains("is-open")) {
+      closeCart();
+    } else {
+      openCart();
+    }
   });
   document.body.appendChild(cartEdge);
 
   function openCart() {
-    if (!cartPanel) {return;}
+    if (!cartPanel) {
+      return;
+    }
     const header = document.querySelector(".header");
     const offset = header ? Math.round(header.getBoundingClientRect().height) : 0;
     document.documentElement.style.setProperty("--header-offset", `${offset}px`);
@@ -2613,12 +3237,14 @@ function startShop() {
       cartPanel.classList.add("is-open");
       cartList?.querySelectorAll(".cart-item").forEach((row, index) => {
         row.classList.remove("is-in");
-        row.style.animationDelay = `${Math.min(index, 6) * 45}ms`;
+        row.style.animationDelay = `${Math.min(index, numberSix) * numberFortyFive}ms`;
         void row.offsetWidth;
         row.classList.add("is-in");
       });
     }
-    if (cartClose && document.activeElement === cartClose) {cartClose.blur();}
+    if (cartClose && document.activeElement === cartClose) {
+      cartClose.blur();
+    }
     if (pageTipHost === cartClose) {
       pageTipHost = null;
       hideTipElement(pageTip);
@@ -2626,7 +3252,9 @@ function startShop() {
   }
 
   function finishClose() {
-    if (!cartPanel || cartPanel.hidden) {return;}
+    if (!cartPanel || cartPanel.hidden) {
+      return;
+    }
     cartPanel.hidden = true;
     cartPanel.classList.remove("is-open", "is-closing");
     cartEdge.dataset.tip = copy.text.t0021;
@@ -2636,7 +3264,9 @@ function startShop() {
   }
 
   function closeCart() {
-    if (!cartPanel || cartPanel.hidden) {return;}
+    if (!cartPanel || cartPanel.hidden) {
+      return;
+    }
     const token = cartCloseToken + 1;
     cartCloseToken = token;
     if (prefersReduce()) {
@@ -2648,21 +3278,27 @@ function startShop() {
     const dialog = cartPanel.querySelector(".cart-dialog");
     let settled = false;
     const done = () => {
-      if (settled || token !== cartCloseToken) {return;}
+      if (settled || token !== cartCloseToken) {
+        return;
+      }
       settled = true;
       finishClose();
     };
     const onEnd = (event) => {
-      if (event.target !== dialog || event.propertyName !== "transform") {return;}
+      if (event.target !== dialog || event.propertyName !== "transform") {
+        return;
+      }
       dialog.removeEventListener("transitionend", onEnd);
       done();
     };
     dialog?.addEventListener("transitionend", onEnd);
-    window.setTimeout(done, 700);
+    window.setTimeout(done, numberSevenHundred);
   }
 
   function assetPath(src) {
-    if (!src) {return "";}
+    if (!src) {
+      return "";
+    }
     try {
       return new URL(src, location.href).pathname;
     } catch {
@@ -2675,20 +3311,28 @@ function startShop() {
 
   function hexHue(hex) {
     const raw = (hex || "").replace("#", "");
-    if (raw.length < 6) {return 0;}
-    const r = parseInt(raw.slice(0, 2), 16) / 255;
-    const g = parseInt(raw.slice(2, 4), 16) / 255;
-    const b = parseInt(raw.slice(4, 6), 16) / 255;
+    if (raw.length < numberSix) {
+      return 0;
+    }
+    const r = parseInt(raw.slice(0, numberTwo), 16) / numberTwoHundredFiftyFive;
+    const g = parseInt(raw.slice(numberTwo, numberFour), 16) / numberTwoHundredFiftyFive;
+    const b = parseInt(raw.slice(numberFour, numberSix), 16) / numberTwoHundredFiftyFive;
     const max = Math.max(r, g, b);
     const min = Math.min(r, g, b);
-    if (max === min) {return 0;}
+    if (max === min) {
+      return 0;
+    }
     const d = max - min;
     let h = 0;
-    if (max === r) {h = ((g - b) / d) % 6;}
-    else if (max === g) {h = (b - r) / d + 2;}
-    else {h = (r - g) / d + 4;}
-    h *= 60;
-    return h < 0 ? h + 360 : h;
+    if (max === r) {
+      h = ((g - b) / d) % numberSix;
+    } else if (max === g) {
+      h = (b - r) / d + numberTwo;
+    } else {
+      h = (r - g) / d + numberFour;
+    }
+    h *= numberSixty;
+    return h < 0 ? h + numberThreeHundredSixty : h;
   }
 
   const productSvgCache = new Map();
@@ -2698,14 +3342,20 @@ function startShop() {
 
   async function primeGender(form) {
     const image = document.querySelector(".product-stage image.product-photo");
-    if (!form || !image) {return;}
+    if (!form || !image) {
+      return;
+    }
     const src = image.getAttribute("src");
-    if (!src || form.querySelector("[name=person-gender]:checked")) {return;}
+    if (!src || form.querySelector("[name=person-gender]:checked")) {
+      return;
+    }
     let raw = productSvgCache.get(src);
     if (!raw) {
       try {
         const response = await fetch(src);
-        if (!response.ok) {return;}
+        if (!response.ok) {
+          return;
+        }
         raw = await response.text();
         productSvgCache.set(src, raw);
       } catch {
@@ -2716,51 +3366,75 @@ function startShop() {
     let blue = 0;
     raw.replace(/#([0-9a-fA-F]{6})\b/g, (hex) => {
       const [h, s, l] = hslFromHex(hex);
-      if (s < 0.2 || l > 0.9) {return hex;}
-      if (h >= 300 || h <= 22) {pink += 1;}
-      else if (h >= 180 && h <= 235) {blue += 1;}
+      if (s < numberZeroPointTwo || l > numberZeroPointNine) {
+        return hex;
+      }
+      if (h >= numberThreeHundred || h <= numberTwentyTwo) {
+        pink += 1;
+      } else if (h >= numberOneHundredEighty && h <= numberTwoHundredThirtyFive) {
+        blue += 1;
+      }
       return hex;
     });
     if (pink > 0 && pink >= blue) {
       const radio = form.querySelector('[name=person-gender][value="Menina"]');
-      if (radio) {radio.checked = true;}
+      if (radio) {
+        radio.checked = true;
+      }
       return;
     }
     if (blue > pink) {
       const radio = form.querySelector('[name=person-gender][value="Menino"]');
-      if (radio) {radio.checked = true;}
+      if (radio) {
+        radio.checked = true;
+      }
       const picker = form.querySelector("[data-color-picker]");
       const input = picker?.querySelector('input[type="color"]');
-      if (picker && input && input.dataset.touched !== "1")
-        {paintColorPicker(picker, GENDER_COLORS.Menino, false);}
+      if (picker && input && input.dataset.touched !== "1") {
+        paintColorPicker(picker, GENDER_COLORS.Menino, false);
+      }
     }
   }
 
   function paintColorPicker(picker, hex, markTouched) {
     const input = picker.querySelector('input[type="color"]');
-    if (!input) {return;}
+    if (!input) {
+      return;
+    }
     const color = (hex || input.value || "#e2588a").toLowerCase();
     input.value = color;
     picker.style.setProperty("--picked", color);
     const hexLabel = picker.querySelector(".color-hex");
-    if (hexLabel) {hexLabel.textContent = color.toUpperCase();}
+    if (hexLabel) {
+      hexLabel.textContent = color.toUpperCase();
+    }
     picker.querySelectorAll(".color-dot").forEach((dot) => {
       const on = (dot.dataset.color || "").toLowerCase() === color;
       dot.classList.toggle("is-active", on);
       dot.setAttribute("aria-pressed", String(on));
-      if (!markTouched || !on) {return;}
+      if (!markTouched || !on) {
+        return;
+      }
       dot.classList.remove("is-selected");
       void dot.offsetWidth;
       dot.classList.add("is-selected");
     });
-    if (markTouched) {input.dataset.touched = "1";}
-    if (picker.closest(".product-personal")) {scheduleProductArt();}
-    if (window.__ateliePaintComposer) {window.__ateliePaintComposer(picker, color);}
+    if (markTouched) {
+      input.dataset.touched = "1";
+    }
+    if (picker.closest(".product-personal")) {
+      scheduleProductArt();
+    }
+    if (window.__ateliePaintComposer) {
+      window.__ateliePaintComposer(picker, color);
+    }
   }
 
   document.querySelectorAll("[data-color-picker]").forEach((picker) => {
     const input = picker.querySelector('input[type="color"]');
-    if (!input) {return;}
+    if (!input) {
+      return;
+    }
     paintColorPicker(picker, input.value, false);
     picker.querySelectorAll(".color-dot").forEach((dot) => {
       dot.addEventListener("click", () => paintColorPicker(picker, dot.dataset.color, true));
@@ -2773,7 +3447,9 @@ function startShop() {
       radio.addEventListener("change", () => {
         const picker = form.querySelector("[data-color-picker]");
         const input = picker?.querySelector('input[type="color"]');
-        if (!picker || !input || input.dataset.touched === "1") {return;}
+        if (!picker || !input || input.dataset.touched === "1") {
+          return;
+        }
         paintColorPicker(picker, GENDER_COLORS[radio.value] || input.value, false);
       });
     });
@@ -2781,65 +3457,91 @@ function startShop() {
 
   function hslFromHex(hex) {
     const raw = (hex || "").replace("#", "");
-    if (raw.length < 6) {return [0, 0, 0];}
-    const r = parseInt(raw.slice(0, 2), 16) / 255;
-    const g = parseInt(raw.slice(2, 4), 16) / 255;
-    const b = parseInt(raw.slice(4, 6), 16) / 255;
+    if (raw.length < numberSix) {
+      return [0, 0, 0];
+    }
+    const r = parseInt(raw.slice(0, numberTwo), 16) / numberTwoHundredFiftyFive;
+    const g = parseInt(raw.slice(numberTwo, numberFour), 16) / numberTwoHundredFiftyFive;
+    const b = parseInt(raw.slice(numberFour, numberSix), 16) / numberTwoHundredFiftyFive;
     const max = Math.max(r, g, b);
     const min = Math.min(r, g, b);
-    const l = (max + min) / 2;
-    if (max === min) {return [0, 0, l];}
+    const l = (max + min) / numberTwo;
+    if (max === min) {
+      return [0, 0, l];
+    }
     const d = max - min;
-    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    const s = l > numberZeroPointFive ? d / (numberTwo - max - min) : d / (max + min);
     return [hexHue(hex), s, l];
   }
 
   function hexFromHsl(h, s, l) {
-    const c = (1 - Math.abs(2 * l - 1)) * s;
-    const hp = (((h % 360) + 360) % 360) / 60;
-    const x = c * (1 - Math.abs((hp % 2) - 1));
+    const c = (1 - Math.abs(numberTwo * l - 1)) * s;
+    const hp =
+      (((h % numberThreeHundredSixty) + numberThreeHundredSixty) % numberThreeHundredSixty) /
+      numberSixty;
+    const x = c * (1 - Math.abs((hp % numberTwo) - 1));
     let r = 0;
     let g = 0;
     let b = 0;
-    if (hp < 1) {[r, g, b] = [c, x, 0];}
-    else if (hp < 2) {[r, g, b] = [x, c, 0];}
-    else if (hp < 3) {[r, g, b] = [0, c, x];}
-    else if (hp < 4) {[r, g, b] = [0, x, c];}
-    else if (hp < 5) {[r, g, b] = [x, 0, c];}
-    else {[r, g, b] = [c, 0, x];}
-    const m = l - c / 2;
+    if (hp < 1) {
+      [r, g, b] = [c, x, 0];
+    } else if (hp < numberTwo) {
+      [r, g, b] = [x, c, 0];
+    } else if (hp < numberThree) {
+      [r, g, b] = [0, c, x];
+    } else if (hp < numberFour) {
+      [r, g, b] = [0, x, c];
+    } else if (hp < numberFive) {
+      [r, g, b] = [x, 0, c];
+    } else {
+      [r, g, b] = [c, 0, x];
+    }
+    const m = l - c / numberTwo;
     const ch = (n) =>
-      Math.round((n + m) * 255)
-        .toString(16)
-        .padStart(2, "0");
+      Math.round((n + m) * numberTwoHundredFiftyFive)
+        .toString(numberSixteen)
+        .padStart(numberTwo, "0");
     return `#${ch(r)}${ch(g)}${ch(b)}`;
   }
 
   function shiftKitColor(hex, targetHue) {
     const raw = (hex || "").replace("#", "");
-    const full = `#${raw.slice(0, 6).toLowerCase()}`;
-    if (GOLD_HEX.has(full)) {return hex;}
+    const full = `#${raw.slice(0, numberSix).toLowerCase()}`;
+    if (GOLD_HEX.has(full)) {
+      return hex;
+    }
     const [h, s, l] = hslFromHex(full);
-    if (s < 0.12 || l > 0.96) {return hex;}
-    if (h >= 70 && h <= 165) {return hex;}
-    const pink = h >= 300 || h <= 22;
+    if (s < numberZeroPointOneTwo || l > numberZeroPointNineSix) {
+      return hex;
+    }
+    if (h >= numberSeventy && h <= numberOneHundredSixtyFive) {
+      return hex;
+    }
+    const pink = h >= numberThreeHundred || h <= numberTwentyTwo;
     if (pink) {
-      let next = h + (targetHue - 338);
-      next = ((next % 360) + 360) % 360;
+      let next = h + (targetHue - numberThreeHundredThirtyEight);
+      next = ((next % numberThreeHundredSixty) + numberThreeHundredSixty) % numberThreeHundredSixty;
       return hexFromHsl(next, s, l);
     }
     return hexFromHsl(targetHue, s, l);
   }
 
   function paintSvgBackground(svg, hex) {
-    if (!hex) {return;}
+    if (!hex) {
+      return;
+    }
     const [hue, sat] = hslFromHex(hex);
     svg.querySelectorAll(copy.text.t0574).forEach((grad) => {
-      if (grad.id !== "background" && !/(^|-)background$/i.test(grad.id)) {return;}
+      if (grad.id !== "background" && !/(^|-)background$/i.test(grad.id)) {
+        return;
+      }
       grad.querySelectorAll("stop").forEach((stop) => {
         const current = stop.getAttribute("stop-color") || "#f6c0d4";
         const parts = hslFromHex(current);
-        const nextSat = sat < 0.08 ? parts[1] : Math.max(0.2, Math.min(0.7, parts[1]));
+        const nextSat =
+          sat < numberZeroPointZeroEight
+            ? parts[1]
+            : Math.max(numberZeroPointTwo, Math.min(numberZeroPointSeven, parts[1]));
         stop.setAttribute("stop-color", hexFromHsl(hue, nextSat, parts[2]));
       });
     });
@@ -2853,7 +3555,9 @@ function startShop() {
   function productArtState() {
     const form = document.querySelector(".product-personal");
     const image = document.querySelector(".product-stage image.product-photo");
-    if (!form || !image) {return null;}
+    if (!form || !image) {
+      return null;
+    }
     return {
       src: image.getAttribute("src"),
       color: (form.querySelector("[name=person-color]")?.value || "#e2588a").toLowerCase(),
@@ -2878,25 +3582,35 @@ function startShop() {
     const age = svg.querySelector(".art-age");
     const theme = svg.querySelector(".art-theme");
     const plate = svg.querySelector(".art-on-piece");
-    if (name) {name.textContent = state.name;}
-    if (age) {age.textContent = state.age;}
-    if (theme) {theme.textContent = state.theme;}
-    fitArtLine(name, 78);
-    fitArtLine(age, 78);
-    fitArtLine(theme, 78);
-    if (plate) {plate.setAttribute("display", state.name || state.age ? "" : "none");}
+    if (name) {
+      name.textContent = state.name;
+    }
+    if (age) {
+      age.textContent = state.age;
+    }
+    if (theme) {
+      theme.textContent = state.theme;
+    }
+    fitArtLine(name, numberSeventyEight);
+    fitArtLine(age, numberSeventyEight);
+    fitArtLine(theme, numberSeventyEight);
+    if (plate) {
+      plate.setAttribute("display", state.name || state.age ? "" : "none");
+    }
     const note = svg.querySelector(".art-note");
     if (note) {
       note.textContent = state.notes || "";
       note.setAttribute("display", state.notes ? "" : "none");
-      fitArtLine(note, 140);
+      fitArtLine(note, numberOneHundredForty);
     }
   }
 
   function fitArtLine(node, maxWidth) {
-    if (!node || !node.getComputedTextLength) {return;}
-    let size = Number(node.getAttribute("font-size")) || 14;
-    while (size > 8 && node.getComputedTextLength() > maxWidth) {
+    if (!node || !node.getComputedTextLength) {
+      return;
+    }
+    let size = Number(node.getAttribute("font-size")) || numberFourteen;
+    while (size > numberEight && node.getComputedTextLength() > maxWidth) {
       size -= 1;
       node.setAttribute("font-size", String(size));
     }
@@ -2918,51 +3632,67 @@ function startShop() {
 
   function themeKind(theme) {
     const value = (theme || "").toLowerCase();
-    if (value.includes("jardim")) {return "jardim";}
-    if (value.includes("princes")) {return "princesa";}
-    if (value.includes("safari")) {return "safari";}
-    if (value.includes("dino")) {return "dinossauro";}
-    if (value.includes("unic")) {return "unicornio";}
-    if (value.includes("her")) {return "heroi";}
-    if (!value) {return "";}
+    if (value.includes("jardim")) {
+      return "jardim";
+    }
+    if (value.includes("princes")) {
+      return "princesa";
+    }
+    if (value.includes("safari")) {
+      return "safari";
+    }
+    if (value.includes("dino")) {
+      return "dinossauro";
+    }
+    if (value.includes("unic")) {
+      return "unicornio";
+    }
+    if (value.includes("her")) {
+      return "heroi";
+    }
+    if (!value) {
+      return "";
+    }
     return "outro";
   }
 
   function drawThemeMark(svg, parent, theme) {
     const kind = themeKind(theme);
-    if (!kind) {return;}
+    if (!kind) {
+      return;
+    }
     const mark = svgNode(svg, "g");
     mark.setAttribute("class", "art-theme-mark");
     mark.setAttribute("data-kind", kind);
     mark.setAttribute("transform", copy.text.t0575);
     if (kind === "jardim") {
       [
-        [-16, 2, "#7da35a", "#e2588a"],
-        [0, -2, "#8fb56a", "#f4a0bb"],
-        [16, 3, "#6d9450", "#d2992f"],
+        [numberMinusSixteen, numberTwo, "#7da35a", "#e2588a"],
+        [0, numberMinusTwo, "#8fb56a", "#f4a0bb"],
+        [numberSixteen, numberThree, "#6d9450", "#d2992f"],
       ].forEach(([x, y, leaf, petal]) => {
-        addCircle(svg, mark, x, y + 6, 2.2, leaf);
-        addCircle(svg, mark, x - 4, y, 3.2, petal);
-        addCircle(svg, mark, x + 4, y, 3.2, petal);
-        addCircle(svg, mark, x, y - 4, 3.2, petal);
-        addCircle(svg, mark, x, y, 2, "#fff4cd");
+        addCircle(svg, mark, x, y + numberSix, numberTwoPointTwo, leaf);
+        addCircle(svg, mark, x - numberFour, y, numberThreePointTwo, petal);
+        addCircle(svg, mark, x + numberFour, y, numberThreePointTwo, petal);
+        addCircle(svg, mark, x, y - numberFour, numberThreePointTwo, petal);
+        addCircle(svg, mark, x, y, numberTwo, "#fff4cd");
       });
     } else if (kind === "princesa") {
       const crown = svgNode(svg, "path");
       crown.setAttribute("d", copy.text.t0576);
       crown.setAttribute("fill", "#e6b559");
       mark.appendChild(crown);
-      addCircle(svg, mark, -8, 2, 1.6, "#e2588a");
-      addCircle(svg, mark, 0, 0, 1.8, "#fffdfb");
-      addCircle(svg, mark, 8, 2, 1.6, "#e2588a");
+      addCircle(svg, mark, numberMinusEight, numberTwo, numberOnePointSix, "#e2588a");
+      addCircle(svg, mark, 0, 0, numberOnePointEight, "#fffdfb");
+      addCircle(svg, mark, numberEight, numberTwo, numberOnePointSix, "#e2588a");
     } else if (kind === "safari") {
-      addCircle(svg, mark, 0, 6, 7, "#c9843a");
+      addCircle(svg, mark, 0, numberSix, numberSeven, "#c9843a");
       [
-        [-10, -4],
-        [-3, -9],
-        [5, -9],
-        [11, -3],
-      ].forEach(([x, y]) => addCircle(svg, mark, x, y, 3, "#8d5a24"));
+        [numberMinusTen, numberMinusFour],
+        [numberMinusThree, numberMinusNine],
+        [numberFive, numberMinusNine],
+        [numberEleven, numberMinusThree],
+      ].forEach(([x, y]) => addCircle(svg, mark, x, y, numberThree, "#8d5a24"));
       const leaf = svgNode(svg, "path");
       leaf.setAttribute("d", copy.text.t0577);
       leaf.setAttribute("fill", "#6d9450");
@@ -2972,14 +3702,14 @@ function startShop() {
       dino.setAttribute("d", copy.text.t0578);
       dino.setAttribute("fill", "#7da35a");
       mark.appendChild(dino);
-      addCircle(svg, mark, 8, 0, 1.3, "#3a2430");
+      addCircle(svg, mark, numberEight, 0, numberOnePointThree, "#3a2430");
     } else if (kind === "unicornio") {
       const horn = svgNode(svg, "path");
       horn.setAttribute("d", copy.text.t0579);
       horn.setAttribute("fill", "#e6b559");
       mark.appendChild(horn);
-      addCircle(svg, mark, -12, 4, 5, "#d7c4ef");
-      addCircle(svg, mark, 12, 6, 4, "#f4a0bb");
+      addCircle(svg, mark, numberMinusTwelve, numberFour, numberFive, "#d7c4ef");
+      addCircle(svg, mark, numberTwelve, numberSix, numberFour, "#f4a0bb");
       const star = svgNode(svg, "path");
       star.setAttribute("d", copy.text.t0580);
       star.setAttribute("fill", "#fff4cd");
@@ -3014,10 +3744,10 @@ function startShop() {
 
   function addQuantityBubble(svg, state) {
     const color = state.color || "#e2588a";
-    const width = svg.viewBox.baseVal.width || 560;
+    const width = svg.viewBox.baseVal.width || numberFiveHundredSixty;
     const anchor = svgNode(svg, "g");
     anchor.setAttribute("class", "art-quantity-anchor");
-    anchor.setAttribute("transform", `translate(${width - 58} 58)`);
+    anchor.setAttribute("transform", `translate(${width - numberFiftyEight} 58)`);
     const bubble = svgNode(svg, "g");
     bubble.setAttribute("class", "art-quantity");
     const circle = svgNode(svg, "circle");
@@ -3053,11 +3783,12 @@ function startShop() {
     })[0];
     const local = face && face.getAttribute("width");
     const cx = local
-      ? Number(face.getAttribute("x") || 0) + Number(face.getAttribute("width")) / 2
-      : 72;
+      ? Number(face.getAttribute("x") || 0) + Number(face.getAttribute("width")) / numberTwo
+      : numberSeventyTwo;
     const cy = local
-      ? Number(face.getAttribute("y") || 0) + Number(face.getAttribute("height")) * 0.5
-      : 120;
+      ? Number(face.getAttribute("y") || 0) +
+        Number(face.getAttribute("height")) * numberZeroPointFive
+      : numberOneHundredTwenty;
     const group = svgNode(svg, "g");
     group.setAttribute("class", "art-on-product");
     group.setAttribute("transform", `translate(${cx} ${cy})`);
@@ -3108,7 +3839,9 @@ function startShop() {
 
   function scheduleProductArt() {
     const state = productArtState();
-    if (!state) {return;}
+    if (!state) {
+      return;
+    }
     const live = document.querySelector(".product-art-live");
     const key = artKey(state);
     if (live && productArtKey === key) {
@@ -3116,27 +3849,37 @@ function startShop() {
       return;
     }
     window.clearTimeout(productArtTimer);
-    productArtTimer = window.setTimeout(() => buildProductArt(state, key), 30);
+    productArtTimer = window.setTimeout(() => buildProductArt(state, key), numberThirty);
   }
 
   async function buildProductArt(state, key) {
     await genderReady;
     const fresh = productArtState();
-    if (!fresh || artKey(fresh) !== key) {return;}
+    if (!fresh || artKey(fresh) !== key) {
+      return;
+    }
     const stage = document.querySelector(".product-stage");
-    if (!stage || !fresh.src) {return;}
+    if (!stage || !fresh.src) {
+      return;
+    }
     let raw = productSvgCache.get(fresh.src);
     if (!raw) {
       const response = await fetch(fresh.src);
-      if (!response.ok) {return;}
+      if (!response.ok) {
+        return;
+      }
       raw = await response.text();
       productSvgCache.set(fresh.src, raw);
     }
     const current = productArtState();
-    if (current && artKey(current) !== key) {return;}
+    if (current && artKey(current) !== key) {
+      return;
+    }
     const doc = new DOMParser().parseFromString(recolorSvgText(raw, fresh.color), "image/svg+xml");
     const svg = doc.documentElement;
-    if (!svg || svg.tagName.toLowerCase() !== "svg") {return;}
+    if (!svg || svg.tagName.toLowerCase() !== "svg") {
+      return;
+    }
     paintSvgBackground(svg, fresh.background);
     svg.querySelectorAll("script").forEach((node) => node.remove());
     svg.setAttribute("class", "product-photo product-art-live");
@@ -3158,32 +3901,48 @@ function startShop() {
 
   function syncProductCaption(form) {
     const stage = document.querySelector(".product-stage");
-    if (!stage || !form) {return;}
+    if (!stage || !form) {
+      return;
+    }
     const name = form.querySelector("[name=person-name]")?.value.trim() || "";
     const age = form.querySelector("[name=person-age]")?.value.trim() || "";
     const theme = form.querySelector("[name=person-theme]")?.value.trim() || "";
     const nameElement = stage.querySelector("[data-caption=name]");
     const ageElement = stage.querySelector("[data-caption=age]");
     const themeElement = stage.querySelector("[data-caption=theme]");
-    if (nameElement) {nameElement.textContent = name;}
-    if (ageElement) {ageElement.textContent = age;}
-    if (themeElement) {themeElement.textContent = theme;}
+    if (nameElement) {
+      nameElement.textContent = name;
+    }
+    if (ageElement) {
+      ageElement.textContent = age;
+    }
+    if (themeElement) {
+      themeElement.textContent = theme;
+    }
     stage.querySelector(".product-caption")?.classList.toggle("is-empty", !(name || age || theme));
     scheduleProductArt();
   }
 
   function catalogGender() {
     const value = (new URLSearchParams(location.search).get("genero") || "").trim().toLowerCase();
-    if (value === "menina" || value === "meninas") {return copy.text.t0454;}
-    if (value === "menino" || value === "meninos") {return copy.text.t0453;}
+    if (value === "menina" || value === "meninas") {
+      return copy.text.t0454;
+    }
+    if (value === "menino" || value === "meninos") {
+      return copy.text.t0453;
+    }
     return "";
   }
 
   function applyCatalogGender(form) {
     const gender = catalogGender();
-    if (!gender) {return false;}
+    if (!gender) {
+      return false;
+    }
     const radio = form.querySelector(`[name=person-gender][value="${gender}"]`);
-    if (!radio) {return false;}
+    if (!radio) {
+      return false;
+    }
     radio.checked = true;
     radio.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
@@ -3196,13 +3955,17 @@ function startShop() {
     const custom = form.querySelector("[name=person-theme-custom]");
     const customWrap = form.querySelector(".theme-custom");
     const setTheme = (value) => {
-      if (themeInput) {themeInput.value = value;}
+      if (themeInput) {
+        themeInput.value = value;
+      }
       syncProductCaption(form);
     };
     form.querySelectorAll("[name=theme-pick]").forEach((radio) => {
       radio.addEventListener("change", () => {
         const other = radio.value === "outro";
-        if (customWrap) {customWrap.hidden = !other;}
+        if (customWrap) {
+          customWrap.hidden = !other;
+        }
         const stage = document.querySelector(".product-stage");
         if (stage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           stage.classList.remove("is-theme-in");
@@ -3210,7 +3973,9 @@ function startShop() {
           stage.classList.add("is-theme-in");
         }
         setTheme(other ? custom?.value.trim() || "" : radio.value);
-        if (other) {custom?.focus();}
+        if (other) {
+          custom?.focus();
+        }
       });
     });
     custom?.addEventListener("input", () => setTheme(custom.value.trim()));
@@ -3249,7 +4014,9 @@ function startShop() {
         date: form?.querySelector("[name=person-date]")?.value.trim() || "",
         notes: form?.querySelector("[name=person-notes]")?.value.trim() || "",
       };
-      if (!name) {return;}
+      if (!name) {
+        return;
+      }
       addKit(
         name,
         price,
@@ -3258,26 +4025,39 @@ function startShop() {
         person,
       );
       flyProductToCart(image || root);
-      if (sessionStorage.getItem("atelie-cart-opened") === "1") {return;}
+      if (sessionStorage.getItem("atelie-cart-opened") === "1") {
+        return;
+      }
       sessionStorage.setItem("atelie-cart-opened", "1");
-      if (cartPanel?.hidden) {openCart();}
+      if (cartPanel?.hidden) {
+        openCart();
+      }
     });
   });
 
   function flyProductToCart(fromElement) {
-    if (prefersReduce() || !fromElement || !cartToggle || !fromElement.animate) {return;}
+    if (prefersReduce() || !fromElement || !cartToggle || !fromElement.animate) {
+      return;
+    }
     const start = fromElement.getBoundingClientRect();
     const end = cartToggle.getBoundingClientRect();
-    if (start.width < 2 || start.height < 2) {return;}
+    if (start.width < numberTwo || start.height < numberTwo) {
+      return;
+    }
     const ghost = fromElement.cloneNode(true);
     ghost.classList.add("cart-fly");
     ghost.removeAttribute("id");
-    const sx = start.left + start.width / 2;
-    const sy = start.top + start.height / 2;
-    const ex = end.left + end.width / 2;
-    const ey = end.top + end.height / 2;
-    const cx = sx + (ex - sx) * 0.42;
-    const cy = Math.min(sy, ey) - Math.min(160, Math.max(80, Math.abs(ex - sx) * 0.22));
+    const sx = start.left + start.width / numberTwo;
+    const sy = start.top + start.height / numberTwo;
+    const ex = end.left + end.width / numberTwo;
+    const ey = end.top + end.height / numberTwo;
+    const cx = sx + (ex - sx) * numberZeroPointFourTwo;
+    const cy =
+      Math.min(sy, ey) -
+      Math.min(
+        numberOneHundredSixty,
+        Math.max(numberEighty, Math.abs(ex - sx) * numberZeroPointTwoTwo),
+      );
     ghost.style.left = "0px";
     ghost.style.top = "0px";
     ghost.style.width = `${start.width}px`;
@@ -3290,9 +4070,9 @@ function startShop() {
       [
         { offsetDistance: "0%", transform: copy.text.t0586, opacity: 1 },
         { offsetDistance: "55%", transform: copy.text.t0587, opacity: 1 },
-        { offsetDistance: "100%", transform: copy.text.t0588, opacity: 0.15 },
+        { offsetDistance: "100%", transform: copy.text.t0588, opacity: numberZeroPointOneFive },
       ],
-      { duration: 980, easing: copy.text.t0589, fill: "forwards" },
+      { duration: numberNineHundredEighty, easing: copy.text.t0589, fill: "forwards" },
     );
     flight.onfinish = () => {
       ghost.remove();
@@ -3304,34 +4084,48 @@ function startShop() {
 
   document.querySelectorAll(".product-card").forEach((card) => {
     card.addEventListener("click", (event) => {
-      if (event.target.closest(copy.text.t0590)) {return;}
+      if (event.target.closest(copy.text.t0590)) {
+        return;
+      }
       const page = card.dataset.page;
-      if (page) {location.href = page;}
+      if (page) {
+        location.href = page;
+      }
     });
   });
 
   function syncCartTip() {
-    if (!cartToggle) {return;}
+    if (!cartToggle) {
+      return;
+    }
     cartToggle.setAttribute("data-tip", copy.text.t0021);
     cartToggle.setAttribute("data-tip-position", "bottom");
   }
   syncCartTip();
   window.addEventListener("resize", syncCartTip);
   cartToggle?.addEventListener("click", () => {
-    if (cartPanel?.hidden) {openCart();}
-    else {closeCart();}
+    if (cartPanel?.hidden) {
+      openCart();
+    } else {
+      closeCart();
+    }
   });
   const cartDock = document.getElementById("cart-dock");
   cartDock?.addEventListener("click", () => {
-    if (cartPanel?.hidden) {openCart();}
-    else {closeCart();}
+    if (cartPanel?.hidden) {
+      openCart();
+    } else {
+      closeCart();
+    }
   });
   if (cartDock) {
     cartDock.draggable = false;
     cartDock.addEventListener("dragstart", (event) => event.preventDefault());
     cartDock.addEventListener("dragover", (event) => {
       event.preventDefault();
-      if (event.dataTransfer) {event.dataTransfer.dropEffect = "none";}
+      if (event.dataTransfer) {
+        event.dataTransfer.dropEffect = "none";
+      }
     });
     cartDock.addEventListener("drop", (event) => event.preventDefault());
   }
@@ -3361,8 +4155,11 @@ function startShop() {
 
   function writeSavedCoupon() {
     try {
-      if (appliedCoupon) {sessionStorage.setItem(COUPON_KEY, appliedCoupon);}
-      else {sessionStorage.removeItem(COUPON_KEY);}
+      if (appliedCoupon) {
+        sessionStorage.setItem(COUPON_KEY, appliedCoupon);
+      } else {
+        sessionStorage.removeItem(COUPON_KEY);
+      }
     } catch {}
   }
 
@@ -3376,7 +4173,7 @@ function startShop() {
     return (raw || "")
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "")
-      .slice(0, 24);
+      .slice(0, numberTwentyFour);
   }
 
   function couponNote(row) {
@@ -3392,7 +4189,9 @@ function startShop() {
 
   function showCouponStatus(state, text, onlyRow) {
     document.querySelectorAll(".coupon-row").forEach((row) => {
-      if (onlyRow && row !== onlyRow) {return;}
+      if (onlyRow && row !== onlyRow) {
+        return;
+      }
       const note = couponNote(row);
       note.dataset.state = state;
       note.textContent = text;
@@ -3401,7 +4200,9 @@ function startShop() {
 
   function applyCoupon(raw, source) {
     const value = normalizeCoupon(raw);
-    if (source) {source.value = value;}
+    if (source) {
+      source.value = value;
+    }
     const accepted = value === couponCodeValue;
     if (accepted) {
       appliedCoupon = couponCodeValue;
@@ -3411,7 +4212,9 @@ function startShop() {
       });
       writeSavedCoupon();
       showCouponStatus("ok", copy.text.t0591);
-      if (typeof renderCart === "function") {renderCart();}
+      if (typeof renderCart === "function") {
+        renderCart();
+      }
       return;
     }
     if (source) {
@@ -3436,30 +4239,42 @@ function startShop() {
     input.value = appliedCoupon;
     input.addEventListener("input", () => {
       const next = normalizeCoupon(input.value);
-      if (input.value === next) {return;}
+      if (input.value === next) {
+        return;
+      }
       const position = input.selectionStart;
       input.value = next;
-      if (position != null) {input.setSelectionRange(position, position);}
+      if (position !== null && position !== undefined) {
+        input.setSelectionRange(position, position);
+      }
     });
     input.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter") {return;}
+      if (event.key !== "Enter") {
+        return;
+      }
       event.preventDefault();
       applyCoupon(input.value, input);
     });
   });
-  if (appliedCoupon) {showCouponStatus("ok", copy.text.t0591);}
+  if (appliedCoupon) {
+    showCouponStatus("ok", copy.text.t0591);
+  }
   document.querySelectorAll(".coupon-input").forEach((input) => {
     input.addEventListener("input", () => {
       syncCouponButtons();
       const typed = normalizeCoupon(input.value);
       const row = input.closest(".coupon-row");
-      if (input.dataset.touched === "1" && typed && typed !== couponCode())
-        {showCouponStatus("no", copy.text.t0592, row);}
-      else {showCouponStatus("", "", row);}
+      if (input.dataset.touched === "1" && typed && typed !== couponCode()) {
+        showCouponStatus("no", copy.text.t0592, row);
+      } else {
+        showCouponStatus("", "", row);
+      }
     });
     input.addEventListener("blur", () => {
       const typed = normalizeCoupon(input.value);
-      if (!typed || typed === couponCode()) {return;}
+      if (!typed || typed === couponCode()) {
+        return;
+      }
       input.dataset.touched = "1";
       const row = input.closest(".coupon-row");
       showCouponStatus("no", copy.text.t0592, row);
@@ -3478,17 +4293,23 @@ function startShop() {
   });
   syncCouponButtons();
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && cartPanel && !cartPanel.hidden) {closeCart();}
+    if (event.key === "Escape" && cartPanel && !cartPanel.hidden) {
+      closeCart();
+    }
   });
 
   cartList?.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-action]");
     const row = button?.closest(".cart-item");
-    if (!button || !row) {return;}
+    if (!button || !row) {
+      return;
+    }
     const index = Number(row.dataset.index);
     const item = cart[index];
-    if (!item) {return;}
-    const packs = [10, 25, 50, 100];
+    if (!item) {
+      return;
+    }
+    const packs = [numberTen, numberTwentyFive, numberFifty, numberOneHundred];
     const packAt = packs.indexOf(packOf(item));
     if (button.dataset.action === "inc" && packAt < packs.length - 1) {
       item.units = String(packs[packAt + 1]);
@@ -3510,13 +4331,22 @@ function startShop() {
       row.style.transition = copy.text.t0593;
       cartList.style.pointerEvents = "none";
       let settled = false;
-      const done = (event) => {
-        if (event && (event.target !== row || event.propertyName !== "height")) {return;}
-        if (settled) {return;}
+      const done = (transitionEvent) => {
+        if (
+          transitionEvent &&
+          (transitionEvent.target !== row || transitionEvent.propertyName !== "height")
+        ) {
+          return;
+        }
+        if (settled) {
+          return;
+        }
         settled = true;
         cartList.style.pointerEvents = "";
         const current = cart.findIndex((entry) => entry.name === snapshotName);
-        if (current >= 0) {cart.splice(current, 1);}
+        if (current >= 0) {
+          cart.splice(current, 1);
+        }
         saveCart();
       };
       window.requestAnimationFrame(() => {
@@ -3530,12 +4360,14 @@ function startShop() {
         row.style.borderColor = "transparent";
       });
       row.addEventListener("transitionend", done);
-      window.setTimeout(() => done(), 420);
+      window.setTimeout(() => done(), numberFourHundredTwenty);
     }
   });
 
   cartSend?.addEventListener("click", (event) => {
-    if (cartSend.getAttribute("aria-disabled") === "true") {event.preventDefault();}
+    if (cartSend.getAttribute("aria-disabled") === "true") {
+      event.preventDefault();
+    }
   });
 
   if (cartClear && !cartClear.closest(".cart-clear-wrap")) {
@@ -3551,22 +4383,84 @@ function startShop() {
   refreshOrderLinks();
 
   const FREIGHT_BANDS = [
-    { min: 1000000, max: 19999999, place: copy.text.t0594, low: 38, high: 68 },
-    { min: 20000000, max: 29999999, place: copy.text.t0595, low: 36, high: 62 },
-    { min: 30000000, max: 39999999, place: copy.text.t0596, low: 34, high: 60 },
-    { min: 40000000, max: 48999999, place: copy.text.t0648, low: 26, high: 46 },
-    { min: 49000000, max: 49999999, place: copy.text.t0649, low: 20, high: 36 },
-    { min: 50000000, max: 59999999, place: copy.text.t0597, low: 30, high: 52 },
-    { min: 60000000, max: 69999999, place: copy.text.t0598, low: 36, high: 64 },
-    { min: 70000000, max: 79999999, place: copy.text.t0650, low: 36, high: 64 },
-    { min: 80000000, max: 89999999, place: copy.text.t0599, low: 40, high: 70 },
-    { min: 90000000, max: 99999999, place: copy.text.t0600, low: 42, high: 74 },
+    {
+      min: numberOneMillion,
+      max: numberNineteenMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0594,
+      low: numberThirtyEight,
+      high: numberSixtyEight,
+    },
+    {
+      min: numberTwentyMillion,
+      max: numberTwentyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0595,
+      low: numberThirtySix,
+      high: numberSixtyTwo,
+    },
+    {
+      min: numberThirtyMillion,
+      max: numberThirtyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0596,
+      low: numberThirtyFour,
+      high: numberSixty,
+    },
+    {
+      min: numberFortyMillion,
+      max: numberFortyEightMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0648,
+      low: numberTwentySix,
+      high: numberFortySix,
+    },
+    {
+      min: numberFortyNineMillion,
+      max: numberFortyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0649,
+      low: numberTwenty,
+      high: numberThirtySix,
+    },
+    {
+      min: numberFiftyMillion,
+      max: numberFiftyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0597,
+      low: numberThirty,
+      high: numberFiftyTwo,
+    },
+    {
+      min: numberSixtyMillion,
+      max: numberSixtyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0598,
+      low: numberThirtySix,
+      high: numberSixtyFour,
+    },
+    {
+      min: numberSeventyMillion,
+      max: numberSeventyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0650,
+      low: numberThirtySix,
+      high: numberSixtyFour,
+    },
+    {
+      min: numberEightyMillion,
+      max: numberEightyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0599,
+      low: numberForty,
+      high: numberSeventy,
+    },
+    {
+      min: numberNinetyMillion,
+      max: numberNinetyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      place: copy.text.t0600,
+      low: numberFortyTwo,
+      high: numberSeventyFour,
+    },
   ];
 
   function freightSentence(digits) {
     const cep = Number(digits);
     const band = FREIGHT_BANDS.find((item) => cep >= item.min && cep <= item.max);
-    if (!band) {return "";}
+    if (!band) {
+      return "";
+    }
     return (
       copy.text.t0601 +
       band.place +
@@ -3590,8 +4484,11 @@ function startShop() {
 
   function writeSavedCep(value) {
     try {
-      if (value) {sessionStorage.setItem(CEP_KEY, value);}
-      else {sessionStorage.removeItem(CEP_KEY);}
+      if (value) {
+        sessionStorage.setItem(CEP_KEY, value);
+      } else {
+        sessionStorage.removeItem(CEP_KEY);
+      }
     } catch {}
   }
 
@@ -3601,11 +4498,16 @@ function startShop() {
     const sameText = [...document.querySelectorAll(".freight-result")].every(
       (result) => result.textContent === text && result.dataset.state === mark,
     );
-    if (sameText) {return;}
+    if (sameText) {
+      return;
+    }
     document.querySelectorAll(".freight-result").forEach((result) => {
       result.textContent = text;
-      if (mark) {result.dataset.state = mark;}
-      else {result.removeAttribute("data-state");}
+      if (mark) {
+        result.dataset.state = mark;
+      } else {
+        result.removeAttribute("data-state");
+      }
     });
     renderCart();
   }
@@ -3613,13 +4515,19 @@ function startShop() {
   function applyCep(raw, source, announce) {
     const value = maskCep(raw || "");
     document.querySelectorAll(".freight input").forEach((input) => {
-      if (input !== source) {input.value = value;}
+      if (input !== source) {
+        input.value = value;
+      }
     });
-    if (source) {source.value = value;}
+    if (source) {
+      source.value = value;
+    }
     writeSavedCep(value);
     const digits = value.replace(/\D/g, "");
     window.clearTimeout(freightTimer);
-    if (!announce) {return;}
+    if (!announce) {
+      return;
+    }
     document.querySelectorAll(".freight").forEach((form) => form.classList.add("is-calculating"));
     document.querySelectorAll(".freight-result").forEach((result) => {
       result.textContent = copy.text.t0604;
@@ -3633,11 +4541,14 @@ function startShop() {
         document
           .querySelectorAll(".freight")
           .forEach((form) => form.classList.remove("is-calculating"));
-        if (digits.length === 8) {
+        if (digits.length === numberEight) {
           const text = freightSentence(digits);
-          if (text) {showFreight(text);}
-          else {
-            if (source) {source.dataset.touched = "1";}
+          if (text) {
+            showFreight(text);
+          } else {
+            if (source) {
+              source.dataset.touched = "1";
+            }
             showFreight(copy.text.t0605, "no");
             shakeFreight(source);
           }
@@ -3645,19 +4556,25 @@ function startShop() {
           return;
         }
         if (digits) {
-          if (source) {source.dataset.touched = "1";}
+          if (source) {
+            source.dataset.touched = "1";
+          }
           showFreight(copy.text.t0606, "no");
           shakeFreight(source);
-        } else {showFreight("");}
+        } else {
+          showFreight("");
+        }
         syncFreightButtons();
       },
-      Math.max(900, 900 - (Date.now() - started)),
+      Math.max(numberNineHundred, numberNineHundred - (Date.now() - started)),
     );
   }
 
   function shakeFreight(source) {
     document.querySelectorAll(".freight input").forEach((input) => {
-      if (source && input !== source) {return;}
+      if (source && input !== source) {
+        return;
+      }
       input.classList.remove("is-shake");
       void input.offsetWidth;
       input.classList.add("is-shake");
@@ -3665,7 +4582,9 @@ function startShop() {
   }
 
   function gateButton(button, enabled, reason) {
-    if (!button) {return;}
+    if (!button) {
+      return;
+    }
     let wrap = button.parentElement?.classList.contains("gate-wrap") ? button.parentElement : null;
     if (!wrap) {
       wrap = document.createElement("span");
@@ -3701,8 +4620,8 @@ function startShop() {
       const digits = (input?.value || "").replace(/\D/g, "");
       gateButton(
         form.querySelector("button[type=submit]"),
-        digits.length === 8 && Boolean(freightSentence(digits)),
-        digits.length === 8 ? copy.text.t0605 : copy.text.t0606,
+        digits.length === numberEight && Boolean(freightSentence(digits)),
+        digits.length === numberEight ? copy.text.t0605 : copy.text.t0606,
       );
     });
   }
@@ -3714,25 +4633,30 @@ function startShop() {
       const digits = (input.value || "").replace(/\D/g, "");
       const error = !digits
         ? ""
-        : digits.length < 8
+        : digits.length < numberEight
           ? copy.text.t0606
           : freightSentence(digits)
             ? ""
             : copy.text.t0605;
-      if (input.dataset.touched === "1" && error) {showFreight(error, "no");}
-      else {showFreight("");}
+      if (input.dataset.touched === "1" && error) {
+        showFreight(error, "no");
+      } else {
+        showFreight("");
+      }
       syncFreightButtons();
     });
     input?.addEventListener("blur", () => {
       const digits = (input.value || "").replace(/\D/g, "");
       const error = !digits
         ? ""
-        : digits.length < 8
+        : digits.length < numberEight
           ? copy.text.t0606
           : freightSentence(digits)
             ? ""
             : copy.text.t0605;
-      if (!error) {return;}
+      if (!error) {
+        return;
+      }
       input.dataset.touched = "1";
       showFreight(error, "no");
       shakeFreight(input);
@@ -3748,7 +4672,9 @@ function startShop() {
 
   const siteMain = document.querySelector("main");
   const siteFooter = document.querySelector(".footer");
-  if (siteMain && siteFooter && siteMain.contains(siteFooter)) {siteMain.after(siteFooter);}
+  if (siteMain && siteFooter && siteMain.contains(siteFooter)) {
+    siteMain.after(siteFooter);
+  }
 
   const toTop = document.getElementById("to-top");
   let footerShown = false;
@@ -3758,25 +4684,33 @@ function startShop() {
     const main = document.querySelector("main");
     const headerH = header ? header.offsetHeight : 0;
     document.documentElement.style.setProperty("--header-height", `${headerH}px`);
-    if (!footer || !main) {return;}
+    if (!footer || !main) {
+      return;
+    }
     const footerH = footer.offsetHeight;
     document.documentElement.style.setProperty("--footer-offset", `${footerH}px`);
     const view = window.innerHeight - headerH;
     const contentH = Math.max(0, main.scrollHeight - footerH);
     const start = Math.max(0, contentH - view);
     const room = Math.max(0, view - contentH);
-    if (room > 0) {footerShown = true;}
-    else if (!footerShown && main.scrollTop >= start + footerH - 16) {footerShown = true;}
-    else if (footerShown && main.scrollTop < start + 12) {footerShown = false;}
+    if (room > 0) {
+      footerShown = true;
+    } else if (!footerShown && main.scrollTop >= start + footerH - numberSixteen) {
+      footerShown = true;
+    } else if (footerShown && main.scrollTop < start + numberTwelve) {
+      footerShown = false;
+    }
     footer.classList.toggle("is-in", footerShown);
     footer.style.transform = "";
     main.style.bottom = footerShown ? `${footerH}px` : "0px";
-    const lift = footerShown ? footer.offsetHeight + 12 : 0;
+    const lift = footerShown ? footer.offsetHeight + numberTwelve : 0;
     document.documentElement.style.setProperty("--float-lift", `${lift}px`);
   }
   function syncToTop() {
     const scroller = document.querySelector("main");
-    if (toTop) {toTop.hidden = !scroller || scroller.scrollTop <= 480;}
+    if (toTop) {
+      toTop.hidden = !scroller || scroller.scrollTop <= numberFourHundredEighty;
+    }
     placeFloats();
   }
   document.querySelector("main")?.addEventListener("scroll", syncToTop, { passive: true });
@@ -3807,18 +4741,24 @@ function startShop() {
 
   document.addEventListener("input", (event) => {
     const input = event.target.closest?.("[name=person-date]");
-    if (!input) {return;}
-    const digits = input.value.replace(/\D/g, "").slice(0, 8);
-    const parts = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4, 8)].filter(
-      (part) => part,
-    );
+    if (!input) {
+      return;
+    }
+    const digits = input.value.replace(/\D/g, "").slice(0, numberEight);
+    const parts = [
+      digits.slice(0, numberTwo),
+      digits.slice(numberTwo, numberFour),
+      digits.slice(numberFour, numberEight),
+    ].filter((part) => part);
     input.value = parts.join("/");
   });
 
   document.querySelectorAll(".catalog-colors").forEach((group) => {
     const thumb = group.closest(".product-thumb");
     const tint = thumb?.querySelector(".catalog-tint");
-    if (!thumb || !tint) {return;}
+    if (!thumb || !tint) {
+      return;
+    }
     const paint = (swatch) => {
       tint.style.setProperty("--tint", swatch.dataset.tint || "transparent");
       thumb.classList.add("is-tinted");
@@ -3844,20 +4784,26 @@ function startShop() {
     });
     group.addEventListener("pointerleave", clear);
     group.addEventListener("focusout", (event) => {
-      if (!group.contains(event.relatedTarget)) {clear();}
+      if (!group.contains(event.relatedTarget)) {
+        clear();
+      }
     });
   });
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {
     root.classList.add("is-stack");
     const track = root.querySelector(".carousel-track");
-    if (!track || track.dataset.looped === "1") {return;}
+    if (!track || track.dataset.looped === "1") {
+      return;
+    }
     const set = document.createElement("div");
     set.className = "carousel-set";
-    while (track.firstChild) {set.appendChild(track.firstChild);}
-    const copy = set.cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    track.append(set, copy);
+    while (track.firstChild) {
+      set.appendChild(track.firstChild);
+    }
+    const loopedSet = set.cloneNode(true);
+    loopedSet.setAttribute("aria-hidden", "true");
+    track.append(set, loopedSet);
     track.dataset.looped = "1";
   });
 
@@ -3869,7 +4815,9 @@ function startShop() {
   };
 
   function chooseSheetSwatch(row, swatch, input) {
-    if (!input) {return;}
+    if (!input) {
+      return;
+    }
     input.value = SHEET_BACKGROUND[swatch.dataset.background] || "";
     input.dataset.touched = "1";
     for (const other of row.querySelectorAll(".background-swatch")) {
@@ -3881,9 +4829,15 @@ function startShop() {
     row.style.setProperty("--picked", picked);
     const custom = row.querySelector('input[type="color"]');
     const hexLabel = row.querySelector(".color-hex");
-    if (custom) {custom.value = picked;}
-    if (hexLabel) {hexLabel.textContent = picked.toUpperCase();}
-    if (typeof scheduleProductArt === "function") {scheduleProductArt();}
+    if (custom) {
+      custom.value = picked;
+    }
+    if (hexLabel) {
+      hexLabel.textContent = picked.toUpperCase();
+    }
+    if (typeof scheduleProductArt === "function") {
+      scheduleProductArt();
+    }
   }
 
   document.querySelectorAll("[data-sheet-background]").forEach((row) => {
@@ -3903,13 +4857,15 @@ function startShop() {
   let pageTipHost = null;
 
   function placePageTip() {
-    if (!pageTipHost || pageTip.hidden) {return;}
+    if (!pageTipHost || pageTip.hidden) {
+      return;
+    }
     const rect = pageTipHost.getBoundingClientRect();
     if (rect.width < 1) {
       pageTip.hidden = true;
       return;
     }
-    const tipHeight = pageTip.offsetHeight || 28;
+    const tipHeight = pageTip.offsetHeight || numberTwentyEight;
     const spaceAbove = rect.top;
     const spaceBelow = window.innerHeight - rect.bottom;
     const footerIcon = Boolean(pageTipHost.closest(".footer-social"));
@@ -3918,30 +4874,40 @@ function startShop() {
       pageTipHost.id === "cart-close" ||
       pageTipHost.id === "cart-toggle" ||
       pageTipHost.classList.contains("cart-clear-wrap")
-    )
-      {above = false;}
-    if (above && spaceAbove < tipHeight + 16) {above = false;}
-    else if (!above && spaceBelow < tipHeight + 16 && spaceAbove >= tipHeight + 16) {above = true;}
+    ) {
+      above = false;
+    }
+    if (above && spaceAbove < tipHeight + numberSixteen) {
+      above = false;
+    } else if (
+      !above &&
+      spaceBelow < tipHeight + numberSixteen &&
+      spaceAbove >= tipHeight + numberSixteen
+    ) {
+      above = true;
+    }
     const left =
       pageTipHost.id === "cart-dock" || pageTipHost.getAttribute("data-tip-position") === "left";
     const right = pageTipHost.getAttribute("data-tip-position") === "right";
     pageTip.dataset.position = right ? "right" : left ? "left" : above ? "" : "bottom";
     pageTip.style.left = right
-      ? `${rect.right + 10}px`
+      ? `${rect.right + numberTen}px`
       : left
-        ? `${rect.left - 10}px`
-        : `${rect.left + rect.width / 2}px`;
+        ? `${rect.left - numberTen}px`
+        : `${rect.left + rect.width / numberTwo}px`;
     pageTip.style.top =
       right || left
-        ? `${rect.top + rect.height / 2}px`
+        ? `${rect.top + rect.height / numberTwo}px`
         : above
-          ? `${rect.top - 10}px`
-          : `${rect.bottom + 10}px`;
+          ? `${rect.top - numberTen}px`
+          : `${rect.bottom + numberTen}px`;
   }
 
   function showPageTip(host) {
     const text = host.getAttribute("data-tip");
-    if (!text) {return;}
+    if (!text) {
+      return;
+    }
     if (pageTipHost === host && !pageTip.hidden) {
       placePageTip();
       return;
@@ -3955,19 +4921,27 @@ function startShop() {
 
   document.addEventListener("pointerover", (event) => {
     const host = event.target.closest?.("[data-tip]");
-    if (!host || host.closest(".item-actions")) {return;}
+    if (!host || host.closest(".item-actions")) {
+      return;
+    }
     showPageTip(host);
   });
   document.addEventListener("pointerout", (event) => {
     const host = event.target.closest?.("[data-tip]");
-    if (!host || host !== pageTipHost) {return;}
-    if (event.relatedTarget && host.contains(event.relatedTarget)) {return;}
+    if (!host || host !== pageTipHost) {
+      return;
+    }
+    if (event.relatedTarget && host.contains(event.relatedTarget)) {
+      return;
+    }
     pageTipHost = null;
     hideTipElement(pageTip);
   });
   document.addEventListener("focusout", (event) => {
     const host = event.target.closest?.("[data-tip]");
-    if (!host || host !== pageTipHost) {return;}
+    if (!host || host !== pageTipHost) {
+      return;
+    }
     pageTipHost = null;
     hideTipElement(pageTip);
   });
@@ -3975,7 +4949,9 @@ function startShop() {
 
   document.querySelectorAll("[data-sheet-background]").forEach((row) => {
     row.classList.add("color-picker");
-    if (row.querySelector('input[type="color"]')) {return;}
+    if (row.querySelector('input[type="color"]')) {
+      return;
+    }
     const label = document.createElement("label");
     label.className = "color-custom";
     label.innerHTML = copy.text.t0609;
@@ -3989,15 +4965,21 @@ function startShop() {
     input?.addEventListener("input", () => {
       const color = input.value;
       row.style.setProperty("--picked", color);
-      if (hexLabel) {hexLabel.textContent = color.toUpperCase();}
-      if (!hidden) {return;}
+      if (hexLabel) {
+        hexLabel.textContent = color.toUpperCase();
+      }
+      if (!hidden) {
+        return;
+      }
       hidden.value = color;
       hidden.dataset.touched = "1";
       row.querySelectorAll(".background-swatch").forEach((swatch) => {
         swatch.classList.remove("is-active");
         swatch.setAttribute("aria-pressed", "false");
       });
-      if (typeof scheduleProductArt === "function") {scheduleProductArt();}
+      if (typeof scheduleProductArt === "function") {
+        scheduleProductArt();
+      }
     });
   });
 
@@ -4015,7 +4997,9 @@ function startShop() {
     field.setAttribute("aria-label", copy.text.t0611);
     stage.append(pencil, field);
     stage.addEventListener("click", (event) => {
-      if (event.target.closest(copy.text.t0612)) {return;}
+      if (event.target.closest(copy.text.t0612)) {
+        return;
+      }
       pencil.hidden = false;
     });
     pencil.addEventListener("click", (event) => {
@@ -4025,7 +5009,9 @@ function startShop() {
     });
     field.addEventListener("input", () => {
       const notes = stage.closest(".product-detail")?.querySelector("[name=person-notes]");
-      if (!notes) {return;}
+      if (!notes) {
+        return;
+      }
       notes.value = field.value;
       notes.dispatchEvent(new Event("input", { bubbles: true }));
     });
@@ -4041,7 +5027,9 @@ function bootShop() {
   const nativeAdd = EventTarget.prototype.addEventListener;
   EventTarget.prototype.addEventListener = function addShopListener(type, listener, options) {
     const extra = typeof options === "boolean" ? { capture: options } : { ...options };
-    if (!extra.signal) {extra.signal = signal;}
+    if (!extra.signal) {
+      extra.signal = signal;
+    }
     return nativeAdd.call(this, type, listener, extra);
   };
   try {

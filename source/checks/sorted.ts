@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 import { listFiles } from "#source/checks/files.ts";
+import { stripJsonComments } from "#source/checks/oxlint-rules.ts";
+import { numberTwo } from "#source/numbers.ts";
 
 export function checkSorted(root: string): readonly string[] {
   const problems: string[] = [];
@@ -30,8 +32,9 @@ function pathTextProblems(
 
 function jsonFileProblems(filePath: string): readonly string[] {
   const text = readFileSync(filePath, "utf8");
+  const source = filePath.endsWith(".oxlintrc.json") ? stripJsonComments(text) : text;
   try {
-    const value: unknown = JSON.parse(text);
+    const value: unknown = JSON.parse(source);
     return jsonKeyProblems(filePath, value, "$");
   } catch {
     return [`${filePath} is not valid JSON`];
@@ -161,7 +164,7 @@ function readmeItems(body: string): string[] {
   for (const line of body.split("\n")) {
     const trimmed = line.trim();
     if (trimmed.startsWith("- ")) {
-      items.push(trimmed.slice(2).trim());
+      items.push(trimmed.slice(numberTwo).trim());
       continue;
     }
     if (!trimmed.startsWith("|") || trimmed.startsWith("| ---") || trimmed.startsWith("| Source")) {

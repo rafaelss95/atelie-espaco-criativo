@@ -1,3 +1,4 @@
+import { numberTwo } from "#source/numbers.ts";
 enum Kind {
   AtRule = "at-rule",
   Comment = "comment",
@@ -137,9 +138,9 @@ function trailingIndent(gap: string): string {
 
 function readNode(text: string, index: number): Parsed {
   if (text.startsWith("/*", index)) {
-    const end = text.indexOf("*/", index + 2);
+    const end = text.indexOf("*/", index + numberTwo);
     return {
-      end: end === -1 ? text.length : end + 2,
+      end: end === -1 ? text.length : end + numberTwo,
       hasBlock: false,
       kind: Kind.Comment,
       start: index,
@@ -170,7 +171,7 @@ function readUntilBraceOrSemicolon(text: string, index: number): number {
     const character = text.charAt(cursor);
     if (quote.length > 0) {
       if (character === "\\") {
-        cursor += 2;
+        cursor += numberTwo;
         continue;
       }
       if (character === quote) {
@@ -185,8 +186,8 @@ function readUntilBraceOrSemicolon(text: string, index: number): number {
       continue;
     }
     if (character === "/" && text.charAt(cursor + 1) === "*") {
-      const end = text.indexOf("*/", cursor + 2);
-      cursor = end === -1 ? text.length : end + 2;
+      const end = text.indexOf("*/", cursor + numberTwo);
+      cursor = end === -1 ? text.length : end + numberTwo;
       continue;
     }
     if (character === "{" || character === ";") {
@@ -205,7 +206,7 @@ function matchingBrace(text: string, open: number): number {
     const character = text.charAt(cursor);
     if (quote.length > 0) {
       if (character === "\\") {
-        cursor += 2;
+        cursor += numberTwo;
         continue;
       }
       if (character === quote) {
@@ -220,8 +221,8 @@ function matchingBrace(text: string, open: number): number {
       continue;
     }
     if (character === "/" && text.charAt(cursor + 1) === "*") {
-      const end = text.indexOf("*/", cursor + 2);
-      cursor = end === -1 ? text.length : end + 2;
+      const end = text.indexOf("*/", cursor + numberTwo);
+      cursor = end === -1 ? text.length : end + numberTwo;
       continue;
     }
     if (character === "{") {

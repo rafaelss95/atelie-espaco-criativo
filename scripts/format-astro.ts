@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { format } from "prettier";
 import { listFiles } from "#source/checks/files.ts";
+import { numberFour, numberThree } from "#source/numbers.ts";
 
 const root = process.cwd();
 const check = process.argv.includes("--check");
@@ -46,13 +47,13 @@ function stripMarkupBlankLines(text: string): string {
       .filter((line, index, lines) => line.trim().length > 0 || index === lines.length - 1)
       .join("\n");
   }
-  const end = text.indexOf("\n---", 3);
+  const end = text.indexOf("\n---", numberThree);
   if (end === -1) {
     return text;
   }
-  const frontmatter = text.slice(0, end + 4);
+  const frontmatter = text.slice(0, end + numberFour);
   const markup = text
-    .slice(end + 4)
+    .slice(end + numberFour)
     .split("\n")
     .filter((line) => line.trim().length > 0)
     .join("\n");

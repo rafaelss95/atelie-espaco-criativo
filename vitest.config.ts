@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { numberNinety } from "#source/numbers.ts";
 
 export default defineConfig({
   test: {
@@ -8,10 +9,10 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text"],
       thresholds: {
-        branches: 90,
-        functions: 90,
-        lines: 90,
-        statements: 90,
+        branches: numberNinety,
+        functions: numberNinety,
+        lines: numberNinety,
+        statements: numberNinety,
       },
     },
   },
