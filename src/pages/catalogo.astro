@@ -14,40 +14,147 @@ import { copy } from "#source/copy.ts";
   <div class="season" aria-hidden="true">
     <div class="season-garland"></div>
   </div>
-  <a class="skip-link" href="#content">{copy.text.t0009}</a>
+  <a class="skip-link" href="#content">
+    {copy.text.t0009}
+  </a>
   <header class="header">
     <div class="wrap navigation-bar">
       <div class="brand-lockup">
-        <span class="brand-badge" aria-hidden="true">🎀</span>
-        <a class="brand" href="index.html#start" aria-label={copy.text.t0010}>
+        <span class="brand-badge" aria-hidden="true">
+          🎀
+        </span>
+        <a class="brand" href="/" aria-label={copy.text.t0010}>
           <span>{copy.text.t0008}</span>
         </a>
-              <a class="brand-handle" href="https://instagram.com/atelieespacocriativo__" target="_blank" rel="noopener">{copy.text.t0011}</a>
+        <a
+          class="brand-handle"
+          href="https://instagram.com/atelieespacocriativo__"
+          target="_blank"
+          rel="noopener"
+        >
+          {copy.text.t0011}
+        </a>
       </div>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label={copy.text.t0013} data-tip={copy.text.t0014} data-tip-position="bottom">
-        <span></span><span></span><span></span>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        aria-label={copy.text.t0013}
+        data-tip={copy.text.t0014}
+        data-tip-position="bottom"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
       <div class="navigation-end">
-      <nav class="site-navigation" id="site-navigation" aria-label={copy.text.t0015}>
-        <a class="is-active" aria-current="page" href="catalogo.html">{copy.text.t0016}</a>
-        <a href="index.html#theme-board">{copy.text.t0017}</a>
-        <a href="index.html#feedback">{copy.text.t0018}</a>
-        <a href="index.html#about">{copy.text.t0019}</a>
-      </nav>
-      <button type="button" class="shopee-seal" aria-label={copy.text.t0012}><svg class="shopee-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ee4d2d" d="M11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z"></path><path fill="#fff" d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554z"></path></svg><span class="shopee-name">{copy.text.t0012}</span></button>
-<button class="theme-toggle" type="button" id="theme-toggle" role="switch" aria-checked="false" aria-label={copy.text.t0022}>
-        <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
-        <span class="theme-switch-label">
-          <span class="theme-label-light">{copy.text.t0022}</span>
-          <span class="theme-label-dark">{copy.text.t0023}</span>
-        </span>
-      </button>
-<a class="button" href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label={copy.text.t0172} data-kind="whatsapp" data-slot="desktop-order" data-order="whatsapp">
-        <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg><span class="order-name">{copy.text.t0024}</span></a>
-      <button class="cart-toggle" type="button" id="cart-toggle" aria-haspopup="dialog" aria-controls="cart-dialog" aria-label={copy.text.t0020}>
-        <span class="cart-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"></path><circle cx="10" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8"></circle></svg><span class="cart-count" id="cart-count" hidden="">0</span></span>
-        <span class="cart-label">{copy.text.t0021}</span>
-      </button>
+        <nav
+          class="site-navigation"
+          id="site-navigation"
+          aria-label={copy.text.t0015}
+        >
+          <a class="is-active" aria-current="page" href="/catalogo.html">
+            {copy.text.t0016}
+          </a>
+          <a href="/" data-scroll="theme-board">
+            {copy.text.t0017}
+          </a>
+          <a href="/" data-scroll="feedback">
+            {copy.text.t0018}
+          </a>
+          <a href="/" data-scroll="about">
+            {copy.text.t0019}
+          </a>
+        </nav>
+        <button type="button" class="shopee-seal" aria-label={copy.text.t0012}>
+          <svg class="shopee-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="#ee4d2d"
+              d="M11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z"
+            ></path>
+            <path
+              fill="#fff"
+              d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554z"
+            ></path>
+          </svg>
+          <span class="shopee-name">{copy.text.t0012}</span>
+        </button>
+        <button
+          class="theme-toggle"
+          type="button"
+          id="theme-toggle"
+          role="switch"
+          aria-checked="false"
+          aria-label={copy.text.t0022}
+        >
+          <span class="theme-track" aria-hidden="true">
+            <span class="theme-knob"></span>
+          </span>
+          <span class="theme-switch-label">
+            <span class="theme-label-light">{copy.text.t0022}</span>
+            <span class="theme-label-dark">{copy.text.t0023}</span>
+          </span>
+        </button>
+        <a
+          class="button"
+          href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido."
+          target="_blank"
+          rel="noopener"
+          aria-label={copy.text.t0172}
+          data-kind="whatsapp"
+          data-slot="desktop-order"
+          data-order="whatsapp"
+        >
+          <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
+            ></path>
+          </svg>
+          <span class="order-name">{copy.text.t0024}</span>
+        </a>
+        <button
+          class="cart-toggle"
+          type="button"
+          id="cart-toggle"
+          aria-haspopup="dialog"
+          aria-controls="cart-dialog"
+          aria-label={copy.text.t0020}
+        >
+          <span class="cart-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
+              ></path>
+              <circle
+                cx="10"
+                cy="19.2"
+                r="1.35"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              ></circle>
+              <circle
+                cx="17"
+                cy="19.2"
+                r="1.35"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              ></circle>
+            </svg>
+            <span class="cart-count" id="cart-count" hidden="">
+              0
+            </span>
+          </span>
+          <span class="cart-label">{copy.text.t0021}</span>
+        </button>
       </div>
     </div>
   </header>
@@ -61,460 +168,1612 @@ import { copy } from "#source/copy.ts";
         </div>
       </div>
       <div class="filter-bar" role="tablist" aria-label={copy.text.t0027}>
-        <button class="filter-chip active" type="button" role="tab" aria-selected="true" data-filter="todos">{copy.text.t0028}</button>
-        <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="aniversario">{copy.text.t0029}</button>
-        <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="batizado">{copy.text.t0030}</button>
-        <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="cha-revelacao">{copy.text.t0031}</button>
-        <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="kit-montagem">{copy.text.t0032}</button>
-        <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="mais">{copy.text.t0033}</button>
+        <button
+          class="filter-chip active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-filter="todos"
+        >
+          {copy.text.t0028}
+        </button>
+        <button
+          class="filter-chip"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-filter="aniversario"
+        >
+          {copy.text.t0029}
+        </button>
+        <button
+          class="filter-chip"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-filter="batizado"
+        >
+          {copy.text.t0030}
+        </button>
+        <button
+          class="filter-chip"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-filter="cha-revelacao"
+        >
+          {copy.text.t0031}
+        </button>
+        <button
+          class="filter-chip"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-filter="kit-montagem"
+        >
+          {copy.text.t0032}
+        </button>
+        <button
+          class="filter-chip"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-filter="mais"
+        >
+          {copy.text.t0033}
+        </button>
       </div>
       <div class="products-grid">
-        <article class="product-card" id="girls-luxury-kit" data-page="produtos/kit-festa-luxo-meninas.html?genero=meninas" data-category="aniversario">
+        <article
+          class="product-card"
+          id="girls-luxury-kit"
+          data-page="produtos/kit-festa-luxo-meninas.html?genero=meninas"
+          data-category="aniversario"
+        >
           <div class="product-thumb theme-girls">
             <span class="product-tag-right">{copy.text.t0034}</span>
-            <img class="product-art" src="assets/products/01-girls-luxury-kit.svg" alt={copy.text.t0035} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/01-girls-luxury-kit.svg"
+              alt={copy.text.t0035}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/kit-festa-luxo-meninas.html?genero=meninas">{copy.text.t0042}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/kit-festa-luxo-meninas.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/kit-festa-luxo-meninas.html?genero=meninas">
+                  {copy.text.t0042}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/kit-festa-luxo-meninas.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0044}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0045}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0047}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0049}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0045}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0047}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0049}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0052}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0054}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/kit-festa-luxo-meninas.html?genero=meninas">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0052}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0054}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-festa-luxo-meninas.html?genero=meninas"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="girls-bags-kit" data-page="produtos/kit-sacolinhas-meninas.html?genero=meninas" data-category="aniversario">
+        <article
+          class="product-card"
+          id="girls-bags-kit"
+          data-page="produtos/kit-sacolinhas-meninas.html?genero=meninas"
+          data-category="aniversario"
+        >
           <div class="product-thumb theme-girls">
-            <img class="product-art" src="assets/products/02-girls-bags.svg" alt={copy.text.t0056} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/02-girls-bags.svg"
+              alt={copy.text.t0056}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/kit-sacolinhas-meninas.html?genero=meninas">{copy.text.t0057}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/kit-sacolinhas-meninas.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/kit-sacolinhas-meninas.html?genero=meninas">
+                  {copy.text.t0057}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/kit-sacolinhas-meninas.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0058}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0059}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0060}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0061}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0059}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0060}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0061}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0054}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0062}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/kit-sacolinhas-meninas.html?genero=meninas">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0054}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0062}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-sacolinhas-meninas.html?genero=meninas"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="boys-adventure-kit" data-page="produtos/kit-festa-aventura-meninos.html?genero=meninos" data-category="aniversario">
+        <article
+          class="product-card"
+          id="boys-adventure-kit"
+          data-page="produtos/kit-festa-aventura-meninos.html?genero=meninos"
+          data-category="aniversario"
+        >
           <div class="product-thumb theme-boys">
             <span class="product-tag-right">{copy.text.t0063}</span>
-            <img class="product-art" src="assets/products/03-boys-adventure.svg" alt={copy.text.t0064} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/03-boys-adventure.svg"
+              alt={copy.text.t0064}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/kit-festa-aventura-meninos.html?genero=meninos">{copy.text.t0065}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/kit-festa-aventura-meninos.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/kit-festa-aventura-meninos.html?genero=meninos">
+                  {copy.text.t0065}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/kit-festa-aventura-meninos.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0066}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0067}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0068}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0069}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0067}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0068}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0069}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0052}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0054}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/kit-festa-aventura-meninos.html?genero=meninos">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0052}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0054}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-festa-aventura-meninos.html?genero=meninos"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="boys-table-combo" data-page="produtos/combo-mesa-meninos.html?genero=meninos" data-category="aniversario">
+        <article
+          class="product-card"
+          id="boys-table-combo"
+          data-page="produtos/combo-mesa-meninos.html?genero=meninos"
+          data-category="aniversario"
+        >
           <div class="product-thumb theme-boys">
-            <img class="product-art" src="assets/products/04-boys-combo.svg" alt={copy.text.t0070} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/04-boys-combo.svg"
+              alt={copy.text.t0070}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/combo-mesa-meninos.html?genero=meninos">{copy.text.t0071}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/combo-mesa-meninos.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/combo-mesa-meninos.html?genero=meninos">
+                  {copy.text.t0071}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/combo-mesa-meninos.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0072}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0073}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0074}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0075}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0073}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0074}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0075}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0076}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0077}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/combo-mesa-meninos.html?genero=meninos">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0076}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0077}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/combo-mesa-meninos.html?genero=meninos"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="baptism-favors-kit" data-page="produtos/kit-lembrancinhas-batizado.html" data-category="batizado">
+        <article
+          class="product-card"
+          id="baptism-favors-kit"
+          data-page="produtos/kit-lembrancinhas-batizado.html"
+          data-category="batizado"
+        >
           <div class="product-thumb theme-baptism">
             <span class="product-badge">{copy.text.t0030}</span>
             <span class="product-tag-right">{copy.text.t0078}</span>
-            <img class="product-art" src="assets/products/05-baptism-kit.svg" alt={copy.text.t0079} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/05-baptism-kit.svg"
+              alt={copy.text.t0079}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/kit-lembrancinhas-batizado.html">{copy.text.t0080}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/kit-lembrancinhas-batizado.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/kit-lembrancinhas-batizado.html">
+                  {copy.text.t0080}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/kit-lembrancinhas-batizado.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0081}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0082}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0083}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0084}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0082}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0083}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0084}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0054}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0062}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/kit-lembrancinhas-batizado.html">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0054}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0062}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-lembrancinhas-batizado.html"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="baptism-godparents-box" data-page="produtos/caixa-padrinhos-batizado.html" data-category="batizado">
+        <article
+          class="product-card"
+          id="baptism-godparents-box"
+          data-page="produtos/caixa-padrinhos-batizado.html"
+          data-category="batizado"
+        >
           <div class="product-thumb theme-baptism">
             <span class="product-badge">{copy.text.t0030}</span>
-            <img class="product-art" src="assets/products/06-baptism-godparents.svg" alt={copy.text.t0085} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/06-baptism-godparents.svg"
+              alt={copy.text.t0085}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/caixa-padrinhos-batizado.html">{copy.text.t0086}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/caixa-padrinhos-batizado.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/caixa-padrinhos-batizado.html">
+                  {copy.text.t0086}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/caixa-padrinhos-batizado.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0087}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0088}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0089}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0090}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0088}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0089}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0090}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0062}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0091}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/caixa-padrinhos-batizado.html">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0062}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0091}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/caixa-padrinhos-batizado.html"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="gender-reveal-kit" data-page="produtos/kit-cha-revelacao.html" data-category="cha-revelacao">
+        <article
+          class="product-card"
+          id="gender-reveal-kit"
+          data-page="produtos/kit-cha-revelacao.html"
+          data-category="cha-revelacao"
+        >
           <div class="product-thumb theme-gender-reveal">
             <span class="product-badge">{copy.text.t0031}</span>
-            <img class="product-art" src="assets/products/07-gender-reveal.svg" alt={copy.text.t0092} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/07-gender-reveal.svg"
+              alt={copy.text.t0092}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/kit-cha-revelacao.html">{copy.text.t0093}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/kit-cha-revelacao.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/kit-cha-revelacao.html">{copy.text.t0093}</a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/kit-cha-revelacao.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0094}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0095}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0096}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0097}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0095}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0096}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0097}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0052}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0054}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/kit-cha-revelacao.html">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0052}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0054}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-cha-revelacao.html"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="easy-assembly-kit" data-page="produtos/kit-montagem-facil.html" data-category="kit-montagem">
+        <article
+          class="product-card"
+          id="easy-assembly-kit"
+          data-page="produtos/kit-montagem-facil.html"
+          data-category="kit-montagem"
+        >
           <div class="product-thumb theme-kit">
             <span class="product-badge">{copy.text.t0098}</span>
-            <img class="product-art" src="assets/products/08-assembly-kit.svg" alt={copy.text.t0099} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/08-assembly-kit.svg"
+              alt={copy.text.t0099}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/kit-montagem-facil.html">{copy.text.t0100}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/kit-montagem-facil.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/kit-montagem-facil.html">
+                  {copy.text.t0100}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/kit-montagem-facil.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0101}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0102}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0103}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0104}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0102}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0103}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0104}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0105}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0106}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/kit-montagem-facil.html">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0105}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0106}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-montagem-facil.html"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="super-party-kit" data-page="produtos/super-kit-festa.html" data-category="kit-montagem">
+        <article
+          class="product-card"
+          id="super-party-kit"
+          data-page="produtos/super-kit-festa.html"
+          data-category="kit-montagem"
+        >
           <div class="product-thumb theme-kit">
             <span class="product-badge">{copy.text.t0107}</span>
-            <img class="product-art" src="assets/products/09-super-kit.svg" alt={copy.text.t0108} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/09-super-kit.svg"
+              alt={copy.text.t0108}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/super-kit-festa.html">{copy.text.t0109}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/super-kit-festa.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/super-kit-festa.html">{copy.text.t0109}</a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/super-kit-festa.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0110}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0111}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0112}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0113}<a class="inline‑link" href="https://wa.me/5579999211250" target="_blank" rel="noopener">{copy.text.t0114}</a></li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0111}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0112}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0113}
+                  <a
+                    class="inline‑link"
+                    href="https://wa.me/5579999211250"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {copy.text.t0114}
+                  </a>
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0115}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0116}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/super-kit-festa.html">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0115}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0116}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/super-kit-festa.html"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="mini-cinema-kit" data-page="produtos/kit-cineminha.html" data-category="mais">
+        <article
+          class="product-card"
+          id="mini-cinema-kit"
+          data-page="produtos/kit-cineminha.html"
+          data-category="mais"
+        >
           <div class="product-thumb theme-kit">
             <span class="product-badge">{copy.text.t0117}</span>
-            <img class="product-art" src="assets/products/10-mini-cinema.svg" alt={copy.text.t0118} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/10-mini-cinema.svg"
+              alt={copy.text.t0118}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/kit-cineminha.html">{copy.text.t0119}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/kit-cineminha.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/kit-cineminha.html">{copy.text.t0119}</a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/kit-cineminha.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0120}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0121}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0122}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0123}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0121}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0122}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0123}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0091}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0105}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/kit-cineminha.html">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0091}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0105}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-cineminha.html"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="ziplock-bag" data-page="produtos/saquinho-ziplock.html?genero=meninas" data-category="mais">
+        <article
+          class="product-card"
+          id="ziplock-bag"
+          data-page="produtos/saquinho-ziplock.html?genero=meninas"
+          data-category="mais"
+        >
           <div class="product-thumb theme-girls">
             <span class="product-badge">{copy.text.t0124}</span>
-            <img class="product-art" src="assets/products/11-ziplock.svg" alt={copy.text.t0125} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/11-ziplock.svg"
+              alt={copy.text.t0125}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/saquinho-ziplock.html?genero=meninas">{copy.text.t0126}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/saquinho-ziplock.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/saquinho-ziplock.html?genero=meninas">
+                  {copy.text.t0126}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/saquinho-ziplock.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0127}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0128}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0129}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0130}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0128}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0129}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0130}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0106}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0131}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/saquinho-ziplock.html?genero=meninas">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0106}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0131}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/saquinho-ziplock.html?genero=meninas"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="magic-slate" data-page="produtos/lousa-magica.html?genero=meninos" data-category="mais">
+        <article
+          class="product-card"
+          id="magic-slate"
+          data-page="produtos/lousa-magica.html?genero=meninos"
+          data-category="mais"
+        >
           <div class="product-thumb theme-boys">
             <span class="product-badge">{copy.text.t0132}</span>
-            <img class="product-art" src="assets/products/12-magic-slate.svg" alt={copy.text.t0133} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/12-magic-slate.svg"
+              alt={copy.text.t0133}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/lousa-magica.html?genero=meninos">{copy.text.t0134}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/lousa-magica.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/lousa-magica.html?genero=meninos">
+                  {copy.text.t0134}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/lousa-magica.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0135}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0136}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0137}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0138}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0136}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0137}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0138}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span class="price-value">{copy.text.t0062}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/lousa-magica.html?genero=meninos">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span class="price-value">{copy.text.t0062}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/lousa-magica.html?genero=meninos"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="party-tube" data-page="produtos/tubete.html" data-category="mais">
+        <article
+          class="product-card"
+          id="party-tube"
+          data-page="produtos/tubete.html"
+          data-category="mais"
+        >
           <div class="product-thumb theme-kit">
             <span class="product-badge">{copy.text.t0139}</span>
-            <img class="product-art" src="assets/products/13-party-tube.svg" alt={copy.text.t0140} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/13-party-tube.svg"
+              alt={copy.text.t0140}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/tubete.html">{copy.text.t0141}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/tubete.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/tubete.html">{copy.text.t0141}</a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/tubete.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0142}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0143}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0144}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0145}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0143}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0144}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0145}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0106}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0131}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/tubete.html">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0106}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0131}</span>
+              </p>
+              <a class="button-buy-whatsapp" href="/produtos/tubete.html">
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="bucket-kit" data-page="produtos/kit-diversao-balde.html?genero=meninos" data-category="mais">
+        <article
+          class="product-card"
+          id="bucket-kit"
+          data-page="produtos/kit-diversao-balde.html?genero=meninos"
+          data-category="mais"
+        >
           <div class="product-thumb theme-boys">
             <span class="product-badge">{copy.text.t0146}</span>
-            <img class="product-art" src="assets/products/14-bucket.svg" alt={copy.text.t0147} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/14-bucket.svg"
+              alt={copy.text.t0147}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/kit-diversao-balde.html?genero=meninos">{copy.text.t0148}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/kit-diversao-balde.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/kit-diversao-balde.html?genero=meninos">
+                  {copy.text.t0148}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/kit-diversao-balde.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0149}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0150}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0151}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0152}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0150}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0151}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0152}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0062}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0091}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/kit-diversao-balde.html?genero=meninos">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0062}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0091}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-diversao-balde.html?genero=meninos"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
-        <article class="product-card" id="small-boxes" data-page="produtos/caixinhas.html?genero=meninas" data-category="mais">
+        <article
+          class="product-card"
+          id="small-boxes"
+          data-page="produtos/caixinhas.html?genero=meninas"
+          data-category="mais"
+        >
           <div class="product-thumb theme-girls">
             <span class="product-badge">{copy.text.t0153}</span>
-            <img class="product-art" src="assets/products/15-small-boxes.svg" alt={copy.text.t0154} loading="lazy" width="560" height="400">
-          <span class="catalog-tint" aria-hidden="true"></span>
-            <div class="catalog-colors" role="group" aria-label={copy.text.t0036}>
-              <button type="button" class="catalog-swatch inline-style-4" data-tint="#e2588a" aria-label={copy.text.t0037}></button>
-              <button type="button" class="catalog-swatch inline-style-5" data-tint="#24729e" aria-label={copy.text.t0038}></button>
-              <button type="button" class="catalog-swatch inline-style-6" data-tint="#2f9d6a" aria-label={copy.text.t0039}></button>
-              <button type="button" class="catalog-swatch inline-style-7" data-tint="#7a5ea7" aria-label={copy.text.t0040}></button>
-              <button type="button" class="catalog-swatch inline-style-8" data-tint="#d2992f" aria-label={copy.text.t0041}></button>
+            <img
+              class="product-art"
+              src="assets/products/15-small-boxes.svg"
+              alt={copy.text.t0154}
+              loading="lazy"
+              width="560"
+              height="400"
+            />
+            <span class="catalog-tint" aria-hidden="true"></span>
+            <div
+              class="catalog-colors"
+              role="group"
+              aria-label={copy.text.t0036}
+            >
+              <button
+                type="button"
+                class="catalog-swatch inline-style-4"
+                data-tint="#e2588a"
+                aria-label={copy.text.t0037}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-5"
+                data-tint="#24729e"
+                aria-label={copy.text.t0038}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-6"
+                data-tint="#2f9d6a"
+                aria-label={copy.text.t0039}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-7"
+                data-tint="#7a5ea7"
+                aria-label={copy.text.t0040}
+              ></button>
+              <button
+                type="button"
+                class="catalog-swatch inline-style-8"
+                data-tint="#d2992f"
+                aria-label={copy.text.t0041}
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
-              <h2><a href="produtos/caixinhas.html?genero=meninas">{copy.text.t0155}</a></h2>
-              <p class="product-link"><a class="button" data-share="produtos/caixinhas.html" href="#" data-kind="whatsapp" data-slot="share">{copy.text.t0043}</a></p>
+              <h2>
+                <a href="/produtos/caixinhas.html?genero=meninas">
+                  {copy.text.t0155}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-share="/produtos/caixinhas.html"
+                  href="https://wa.me/5579999211250"
+                  data-kind="whatsapp"
+                  data-slot="share"
+                >
+                  {copy.text.t0043}
+                </a>
+              </p>
               <p class="product-description">{copy.text.t0156}</p>
               <ul class="product-specs">
-                <li><strong>{copy.text.t0046}</strong>{copy.text.t0157}</li>
-                <li><strong>{copy.text.t0048}</strong>{copy.text.t0158}</li>
-                <li><strong>{copy.text.t0050}</strong>{copy.text.t0159}</li>
+                <li>
+                  <strong>{copy.text.t0046}</strong>
+                  {copy.text.t0157}
+                </li>
+                <li>
+                  <strong>{copy.text.t0048}</strong>
+                  {copy.text.t0158}
+                </li>
+                <li>
+                  <strong>{copy.text.t0050}</strong>
+                  {copy.text.t0159}
+                </li>
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer"><span>{copy.text.t0051}</span> <span class="price-was">{copy.text.t0091}</span> <span>{copy.text.t0053}</span> <span class="price-value">{copy.text.t0105}</span></p>
-              <a class="button-buy-whatsapp" href="produtos/caixinhas.html?genero=meninas">{copy.text.t0055}</a>
+              <p class="price-offer">
+                <span>{copy.text.t0051}</span>{" "}
+                <span class="price-was">{copy.text.t0091}</span>{" "}
+                <span>{copy.text.t0053}</span>{" "}
+                <span class="price-value">{copy.text.t0105}</span>
+              </p>
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/caixinhas.html?genero=meninas"
+              >
+                {copy.text.t0055}
+              </a>
             </div>
           </div>
         </article>
@@ -523,19 +1782,141 @@ import { copy } from "#source/copy.ts";
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div class="brand-lockup"><a class="brand" href="index.html#start"><span class="brand-badge" aria-hidden="true">🎀</span><span>{copy.text.t0008}</span></a>
+      <div class="brand-lockup">
+        <a class="brand" href="/">
+          <span class="brand-badge" aria-hidden="true">
+            🎀
+          </span>
+          <span>{copy.text.t0008}</span>
+        </a>
         <nav class="footer-social" aria-label={copy.text.t0160}>
-        <a href="https://instagram.com/atelieespacocriativo__" target="_blank" rel="noopener" aria-label={copy.text.t0161} data-tip={copy.text.t0161} data-tip-position="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"></circle></svg></a>
-        <a href="https://wa.me/5579999211250" target="_blank" rel="noopener" aria-label={copy.text.t0114} data-tip={copy.text.t0114} data-tip-position="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.86c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.28.64-.41 1.02-.41.12 0 .23 0 .33.01.3.01.44.03.64.49.24.57.82 1.98.89 2.12.07.15.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.3-.12.57.16.28.7 1.16 1.51 1.88 1.04.92 1.91 1.21 2.18 1.35.28.14.44.12.6-.07.16-.2.7-.81.88-1.09.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"></path></svg></a>
-      </nav>
+          <a
+            href="https://instagram.com/atelieespacocriativo__"
+            target="_blank"
+            rel="noopener"
+            aria-label={copy.text.t0161}
+            data-tip={copy.text.t0161}
+            data-tip-position="top"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect
+                x="4"
+                y="4"
+                width="16"
+                height="16"
+                rx="5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              ></rect>
+              <circle
+                cx="12"
+                cy="12"
+                r="3.4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              ></circle>
+              <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"></circle>
+            </svg>
+          </a>
+          <a
+            href="https://wa.me/5579999211250"
+            target="_blank"
+            rel="noopener"
+            aria-label={copy.text.t0114}
+            data-tip={copy.text.t0114}
+            data-tip-position="top"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.86c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.28.64-.41 1.02-.41.12 0 .23 0 .33.01.3.01.44.03.64.49.24.57.82 1.98.89 2.12.07.15.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.3-.12.57.16.28.7 1.16 1.51 1.88 1.04.92 1.91 1.21 2.18 1.35.28.14.44.12.6-.07.16-.2.7-.81.88-1.09.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"
+              ></path>
+            </svg>
+          </a>
+        </nav>
       </div>
-      <div class="footer-note"><p class="footer-slogan">{copy.text.t0162}</p><p class="footer-copy">© <span id="year"></span>{copy.text.t0163}</p></div>
+      <div class="footer-note">
+        <p class="footer-slogan">{copy.text.t0162}</p>
+        <p class="footer-copy">
+          © <span id="year"></span>
+          {copy.text.t0163}
+        </p>
+      </div>
     </div>
   </footer>
   <CartPanel />
-  <button class="cart-dock" type="button" id="cart-dock" data-tip={copy.text.t0021} aria-label={copy.text.t0020}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"></path><circle cx="10" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8"></circle></svg><span class="cart-count" id="cart-dock-count" hidden="">0</span></button>
-<a class="to-top" id="to-top" href="#content" hidden="" aria-label={copy.text.t0173}><svg class="to-top-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 14 6-6 6 6"></path></svg><span class="to-label">{copy.text.t0173}</span></a>
-  <a class="whatsapp-float" href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label={copy.text.t0174} data-order="whatsapp">
-    <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg><span class="whatsapp-label">{copy.text.t0175}</span>
+  <button
+    class="cart-dock"
+    type="button"
+    id="cart-dock"
+    data-tip={copy.text.t0021}
+    aria-label={copy.text.t0020}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
+      ></path>
+      <circle
+        cx="10"
+        cy="19.2"
+        r="1.35"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      ></circle>
+      <circle
+        cx="17"
+        cy="19.2"
+        r="1.35"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      ></circle>
+    </svg>
+    <span class="cart-count" id="cart-dock-count" hidden="">
+      0
+    </span>
+  </button>
+  <button
+    class="to-top"
+    id="to-top"
+    type="button"
+    hidden=""
+    aria-label={copy.text.t0173}
+  >
+    <svg class="to-top-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="m6 14 6-6 6 6"
+      ></path>
+    </svg>
+    <span class="to-label">{copy.text.t0173}</span>
+  </button>
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido."
+    target="_blank"
+    rel="noopener"
+    aria-label={copy.text.t0174}
+    data-order="whatsapp"
+  >
+    <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
+      ></path>
+    </svg>
+    <span class="whatsapp-label">{copy.text.t0175}</span>
   </a>
 </ShopLayout>

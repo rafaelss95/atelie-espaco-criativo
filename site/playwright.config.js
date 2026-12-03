@@ -1,5 +1,4 @@
 const { defineConfig } = require("@playwright/test");
-
 const chromium = {
   browserName: "chromium",
   deviceScaleFactor: 1,

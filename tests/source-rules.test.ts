@@ -386,6 +386,31 @@ describe("source rules", () => {
     expect(checkSourceRules(pushOnly).some((problem) => problem.includes("draft"))).toBe(false);
   });
 
+  test("rejects undefined returns, inline object types, const gaps, and bad hrefs", () => {
+    const values = writeTree({
+      "sample.ts": [
+        "type Pair = { left: number };",
+        "const first = 1;",
+        "",
+        "const second = undefined;",
+        "function read(): { value: number } {",
+        "  return undefined;",
+        "}",
+        "",
+      ].join("\n"),
+      "page.astro":
+        '<a class="skip-link" href="#content"></a><a href="catalogo.html"></a><a href="#about"></a>\n',
+    });
+    const problems = checkSourceRules(values);
+    expect(problems.some((problem) => problem.includes("returns undefined"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("assigns undefined"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("inline object type"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("blank line between const"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("relative href"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("hash href"))).toBe(true);
+    expect(problems.filter((problem) => problem.includes("hash href")).length).toBe(1);
+  });
+
   test("requires one blank line between CSS rules and keeps the formatter off CSS", () => {
     const tight = writeTree({
       "theme.css": ".one { color: var(--ink); }\n.two { color: var(--ink); }\n",

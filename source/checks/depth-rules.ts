@@ -1,7 +1,6 @@
 import { listFiles } from "#source/checks/files.ts";
 
 const maximumDepth = 3;
-
 const folderRoots = [".github", "docs", "public", "scripts", "site", "source", "src", "tests"];
 
 export function folderDepthProblems(root: string): readonly string[] {

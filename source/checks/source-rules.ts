@@ -6,6 +6,7 @@ import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spa
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
 import { listFiles } from "#source/checks/files.ts";
+import { hrefProblems } from "#source/checks/href-rules.ts";
 import { relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
 import {
@@ -17,6 +18,7 @@ import {
 import { playwrightProblems } from "#source/checks/playwright-rules.ts";
 import { polarityProblems } from "#source/checks/polarity-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
+import { valueProblems } from "#source/checks/value-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";
 
 export function checkSourceRules(root: string): readonly string[] {
@@ -31,6 +33,8 @@ export function checkSourceRules(root: string): readonly string[] {
       problems.push(...relativeImportProblems(filePath, text));
     }
     problems.push(...abbreviationProblems(filePath, text));
+    problems.push(...hrefProblems(filePath, text));
+    problems.push(...valueProblems(filePath, text));
     problems.push(...cartMotionProblems(filePath, text));
     problems.push(...languageProblems(filePath, text));
     problems.push(...workflowProblems(filePath, text));
@@ -41,7 +45,7 @@ export function checkSourceRules(root: string): readonly string[] {
       problems.push(...typescriptProblems(filePath, text));
       continue;
     }
-    if (filePath.endsWith(".oxfmtrc.json")) {
+    if (filePath.endsWith(".oxfmtrc.json") || filePath.endsWith("package.json")) {
       problems.push(...formatterCssProblems(filePath, text));
     }
     if (filePath.endsWith(".css")) {

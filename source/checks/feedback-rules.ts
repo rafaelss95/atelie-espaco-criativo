@@ -73,7 +73,6 @@ const browserTestNames = [
 ];
 
 const textExtensions = [".astro", ".css", ".js", ".json", ".md", ".ts", ".yml"];
-
 const whatsappNumber = "5579999211250";
 
 export function feedbackProblems(root: string): readonly string[] {
@@ -173,7 +172,9 @@ function assetBrandProblems(root: string): readonly string[] {
   const problems: string[] = [];
   for (const filePath of listFiles(root)) {
     const relativePath = filePath.slice(root.length + 1).replaceAll("\\", "/");
-    if (!relativePath.startsWith("public/")) continue;
+    if (!relativePath.startsWith("public/")) {
+      continue;
+    }
     const fileName = relativePath.split("/").pop() ?? "";
     const folded = fileName.toLowerCase();
     if (folded.includes("atelie") || folded.includes("ateliê")) {
