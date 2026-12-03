@@ -1,6 +1,10 @@
 # Ateliê Espaço Criativo
 
-Tooling foundation for the shop site. The pages are not in this repository yet, and nothing here publishes the site.
+The shop site is an Astro app in this repository. Nothing here publishes the site.
+
+## Shop
+
+`npm run dev` starts the local site. `npm run build` writes the static pages to `dist`.
 
 ## Checks
 

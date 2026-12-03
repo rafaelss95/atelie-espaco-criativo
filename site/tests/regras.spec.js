@@ -2,11 +2,14 @@ const { test, expect } = require("@playwright/test");
 const fs = require("fs");
 const path = require("path");
 
-const root = path.join(__dirname, "..");
+const root = path.join(__dirname, "..", "..", "dist");
+const sourceRoot = path.join(__dirname, "..", "..");
 const host = "https://atelie-espaco-criativo.pages.dev";
 
 function htmlFiles() {
-  const products = fs.readdirSync(path.join(root, "produtos")).filter((name) => name.endsWith(".html"));
+  const products = fs
+    .readdirSync(path.join(root, "produtos"))
+    .filter((name) => name.endsWith(".html"));
   return ["index.html", "catalogo.html", ...products.map((name) => path.join("produtos", name))];
 }
 
@@ -46,12 +49,16 @@ test("o site não mostra flocos de neve", async ({ page }, info) => {
     await expect(page.locator(".snow, .snow i")).toHaveCount(0);
     await expect(page.locator("body")).not.toContainText("❄");
   }
-  expect(fs.readFileSync(path.join(root, "script.js"), "utf8")).not.toContain("snow");
-  expect(fs.readFileSync(path.join(root, "styles.css"), "utf8")).not.toContain("snowFall");
+  expect(fs.readFileSync(path.join(sourceRoot, "src/scripts/shop.ts"), "utf8")).not.toContain(
+    "snow",
+  );
+  expect(fs.readFileSync(path.join(sourceRoot, "src/styles/site.css"), "utf8")).not.toContain(
+    "snowFall",
+  );
 });
 
 test.describe("regras determinísticas", () => {
-  test.beforeEach(({}, info) => {
+  test.beforeEach((_fixtures, info) => {
     test.skip(info.project.name !== "desktop-claro", "roda uma vez");
   });
 
@@ -107,18 +114,20 @@ test.describe("regras determinísticas", () => {
   test("botão só-ícone tem nome", async ({ page }) => {
     for (const url of ["/", "/catalogo.html", "/produtos/kit-sacolinhas-meninas.html"]) {
       await page.goto(url);
-      const unnamed = await page.locator("button, a").evaluateAll((els) => els.flatMap((el) => {
-        if (el.closest("[hidden]")) return [];
-        const style = getComputedStyle(el);
-        if (style.display === "none" || style.visibility === "hidden") return [];
-        const rect = el.getBoundingClientRect();
-        if (rect.width < 2 || rect.height < 2) return [];
-        const text = (el.innerText || "").replace(/\s+/g, " ").trim();
-        const name = el.getAttribute("aria-label") || el.getAttribute("title") || text;
-        const iconOnly = Boolean(el.querySelector("svg, img")) && text.length === 0;
-        if (!iconOnly || name) return [];
-        return [`${el.tagName}.${el.className} ${el.id}`.trim()];
-      }));
+      const unnamed = await page.locator("button, a").evaluateAll((els) =>
+        els.flatMap((el) => {
+          if (el.closest("[hidden]")) return [];
+          const style = getComputedStyle(el);
+          if (style.display === "none" || style.visibility === "hidden") return [];
+          const rect = el.getBoundingClientRect();
+          if (rect.width < 2 || rect.height < 2) return [];
+          const text = (el.innerText || "").replace(/\s+/g, " ").trim();
+          const name = el.getAttribute("aria-label") || el.getAttribute("title") || text;
+          const iconOnly = Boolean(el.querySelector("svg, img")) && text.length === 0;
+          if (!iconOnly || name) return [];
+          return [`${el.tagName}.${el.className} ${el.id}`.trim()];
+        }),
+      );
       expect(unnamed, url).toEqual([]);
     }
   });
@@ -135,7 +144,9 @@ test.describe("regras determinísticas", () => {
     for (let i = 0; i < count; i += 1) {
       const href = await links.nth(i).getAttribute("href");
       expect(href).toContain("https://wa.me/5579999211250?text=");
-      expect(decodeURIComponent(href)).toContain("Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.");
+      expect(decodeURIComponent(href)).toContain(
+        "Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.",
+      );
     }
   });
 
@@ -169,141 +180,164 @@ test.describe("regras determinísticas", () => {
   });
 
   test("contraste mínimo 4.5:1 nos textos e botões", async ({ page }) => {
-    const audit = () => page.evaluate(() => {
-      const parse = (value) => {
-        const match = String(value).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-        if (!match) return null;
-        return [Number(match[1]), Number(match[2]), Number(match[3]), match[4] === undefined ? 1 : Number(match[4])];
-      };
-      const channel = (part) => part / 255 <= 0.03928 ? part / 255 / 12.92 : ((part / 255 + 0.055) / 1.055) ** 2.4;
-      const lum = ([r, g, b]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-      const ratio = (a, b) => {
-        const left = lum(a);
-        const right = lum(b);
-        const light = Math.max(left, right);
-        const dark = Math.min(left, right);
-        return (light + 0.05) / (dark + 0.05);
-      };
-      const mix = (fg, bg) => [
-        Math.round(fg[0] * fg[3] + bg[0] * (1 - fg[3])),
-        Math.round(fg[1] * fg[3] + bg[1] * (1 - fg[3])),
-        Math.round(fg[2] * fg[3] + bg[2] * (1 - fg[3])),
-        1
-      ];
-      const sampleLinear = (image, t) => {
-        if (!image || image === "none" || !image.includes("gradient")) return null;
-        const body = image.slice(image.indexOf("(") + 1, image.lastIndexOf(")"));
-        const bits = [];
-        let depth = 0;
-        let start = 0;
-        for (let i = 0; i < body.length; i += 1) {
-          if (body[i] === "(") depth += 1;
-          else if (body[i] === ")") depth -= 1;
-          else if (body[i] === "," && depth === 0) {
-            bits.push(body.slice(start, i).trim());
-            start = i + 1;
+    const audit = () =>
+      page.evaluate(() => {
+        const parse = (value) => {
+          const match = String(value).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+          if (!match) return null;
+          return [
+            Number(match[1]),
+            Number(match[2]),
+            Number(match[3]),
+            match[4] === undefined ? 1 : Number(match[4]),
+          ];
+        };
+        const channel = (part) =>
+          part / 255 <= 0.03928 ? part / 255 / 12.92 : ((part / 255 + 0.055) / 1.055) ** 2.4;
+        const lum = ([r, g, b]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+        const ratio = (a, b) => {
+          const left = lum(a);
+          const right = lum(b);
+          const light = Math.max(left, right);
+          const dark = Math.min(left, right);
+          return (light + 0.05) / (dark + 0.05);
+        };
+        const mix = (fg, bg) => [
+          Math.round(fg[0] * fg[3] + bg[0] * (1 - fg[3])),
+          Math.round(fg[1] * fg[3] + bg[1] * (1 - fg[3])),
+          Math.round(fg[2] * fg[3] + bg[2] * (1 - fg[3])),
+          1,
+        ];
+        const sampleLinear = (image, t) => {
+          if (!image || image === "none" || !image.includes("gradient")) return null;
+          const body = image.slice(image.indexOf("(") + 1, image.lastIndexOf(")"));
+          const bits = [];
+          let depth = 0;
+          let start = 0;
+          for (let i = 0; i < body.length; i += 1) {
+            if (body[i] === "(") depth += 1;
+            else if (body[i] === ")") depth -= 1;
+            else if (body[i] === "," && depth === 0) {
+              bits.push(body.slice(start, i).trim());
+              start = i + 1;
+            }
           }
-        }
-        bits.push(body.slice(start).trim());
-        const colors = /rgb|hsl|#/.test(bits[0]) ? bits : bits.slice(1);
-        const parsed = colors.map((bit) => {
-          const color = parse(bit);
-          const pct = bit.match(/([\d.]+)%/);
-          return color ? { color, at: pct ? Number(pct[1]) / 100 : null } : null;
-        }).filter(Boolean);
-        if (!parsed.length) return null;
-        parsed.forEach((item, index) => {
-          if (item.at !== null) return;
-          item.at = parsed.length === 1 ? 0 : index / (parsed.length - 1);
-        });
-        const at = Math.min(1, Math.max(0, t));
-        let prev = parsed[0];
-        let next = parsed[parsed.length - 1];
-        for (let i = 0; i < parsed.length - 1; i += 1) {
-          if (at >= parsed[i].at && at <= parsed[i + 1].at) {
-            prev = parsed[i];
-            next = parsed[i + 1];
-            break;
+          bits.push(body.slice(start).trim());
+          const colors = /rgb|hsl|#/.test(bits[0]) ? bits : bits.slice(1);
+          const parsed = colors
+            .map((bit) => {
+              const color = parse(bit);
+              const pct = bit.match(/([\d.]+)%/);
+              return color ? { color, at: pct ? Number(pct[1]) / 100 : null } : null;
+            })
+            .filter(Boolean);
+          if (!parsed.length) return null;
+          parsed.forEach((item, index) => {
+            if (item.at !== null) return;
+            item.at = parsed.length === 1 ? 0 : index / (parsed.length - 1);
+          });
+          const at = Math.min(1, Math.max(0, t));
+          let prev = parsed[0];
+          let next = parsed[parsed.length - 1];
+          for (let i = 0; i < parsed.length - 1; i += 1) {
+            if (at >= parsed[i].at && at <= parsed[i + 1].at) {
+              prev = parsed[i];
+              next = parsed[i + 1];
+              break;
+            }
           }
-        }
-        const span = (next.at - prev.at) || 1;
-        const local = (at - prev.at) / span;
-        return [0, 1, 2, 3].map((channel) => prev.color[channel] + (next.color[channel] - prev.color[channel]) * local);
-      };
-      const scrim = (node, color, textEl) => {
-        ["::before", "::after"].forEach((pseudo) => {
-          const layer = getComputedStyle(node, pseudo);
-          if (layer.content === "none" || layer.transform !== "none") return;
-          if (layer.position !== "absolute" && layer.position !== "fixed") return;
-          const host = node.getBoundingClientRect();
-          const text = textEl.getBoundingClientRect();
-          const x = text.left + text.width / 2;
-          const y = text.top + text.height / 2;
-          if (x < host.left || x > host.right || y < host.top || y > host.bottom) return;
-          const spot = sampleLinear(layer.backgroundImage, host.height ? (y - host.top) / host.height : 0.5);
-          if (spot) color = mix(spot, color);
-          const solid = parse(layer.backgroundColor);
-          if (solid && solid[3] > 0) color = mix(solid, color);
-        });
-        return color;
-      };
-      const paint = (el) => {
-        let color = [255, 250, 245, 1];
-        const chain = [];
-        let node = el.parentElement;
-        while (node) {
-          chain.push(node);
-          node = node.parentElement;
-        }
-        chain.reverse().forEach((parent) => {
-          const style = getComputedStyle(parent);
+          const span = next.at - prev.at || 1;
+          const local = (at - prev.at) / span;
+          return [0, 1, 2, 3].map(
+            (channel) => prev.color[channel] + (next.color[channel] - prev.color[channel]) * local,
+          );
+        };
+        const scrim = (node, color, textEl) => {
+          ["::before", "::after"].forEach((pseudo) => {
+            const layer = getComputedStyle(node, pseudo);
+            if (layer.content === "none" || layer.transform !== "none") return;
+            if (layer.position !== "absolute" && layer.position !== "fixed") return;
+            const host = node.getBoundingClientRect();
+            const text = textEl.getBoundingClientRect();
+            const x = text.left + text.width / 2;
+            const y = text.top + text.height / 2;
+            if (x < host.left || x > host.right || y < host.top || y > host.bottom) return;
+            const spot = sampleLinear(
+              layer.backgroundImage,
+              host.height ? (y - host.top) / host.height : 0.5,
+            );
+            if (spot) color = mix(spot, color);
+            const solid = parse(layer.backgroundColor);
+            if (solid && solid[3] > 0) color = mix(solid, color);
+          });
+          return color;
+        };
+        const paint = (el) => {
+          let color = [255, 250, 245, 1];
+          const chain = [];
+          let node = el.parentElement;
+          while (node) {
+            chain.push(node);
+            node = node.parentElement;
+          }
+          chain.reverse().forEach((parent) => {
+            const style = getComputedStyle(parent);
+            const bg = parse(style.backgroundColor);
+            if (bg && bg[3] > 0) color = mix(bg, color);
+            color = scrim(parent, color, el);
+          });
+          return color;
+        };
+        const stops = (image) => {
+          const found = [];
+          const re = /rgba?\([^)]+\)/g;
+          let match = re.exec(image);
+          while (match) {
+            const color = parse(match[0]);
+            if (color) found.push(color);
+            match = re.exec(image);
+          }
+          return found;
+        };
+        const visible = (el) => {
+          if (el.closest("[hidden], [aria-hidden='true']")) return false;
+          const style = getComputedStyle(el);
+          if (
+            style.display === "none" ||
+            style.visibility === "hidden" ||
+            Number(style.opacity) === 0
+          )
+            return false;
+          const rect = el.getBoundingClientRect();
+          return rect.width > 1 && rect.height > 1;
+        };
+        const failures = [];
+        const nodes = document.querySelectorAll(
+          "h1,h2,h3,h4,p,li,a,label,legend,button,.btn,.btn-buy-wa,.stars,.best-info b,.best-info small,.best-badge",
+        );
+        nodes.forEach((el) => {
+          if (el.matches("a.best-item")) return;
+          if (!visible(el)) return;
+          const text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+          if (!text) return;
+          const style = getComputedStyle(el);
+          const fg = parse(style.color);
+          if (!fg || fg[3] === 0) return;
+          let own = paint(el);
           const bg = parse(style.backgroundColor);
-          if (bg && bg[3] > 0) color = mix(bg, color);
-          color = scrim(parent, color, el);
+          if (bg && bg[3] > 0) own = mix(bg, own);
+          own = scrim(el, own, el);
+          const gradient = stops(style.backgroundImage);
+          const backgrounds = gradient.length ? gradient.map((stop) => mix(stop, own)) : [own];
+          const worst = backgrounds.reduce((low, bgColor) => Math.min(low, ratio(fg, bgColor)), 21);
+          if (worst < 4.5) {
+            failures.push(
+              `${worst.toFixed(2)} ${el.tagName}.${String(el.className).split(" ")[0]} “${text.slice(0, 42)}”`,
+            );
+          }
         });
-        return color;
-      };
-      const stops = (image) => {
-        const found = [];
-        const re = /rgba?\([^)]+\)/g;
-        let match = re.exec(image);
-        while (match) {
-          const color = parse(match[0]);
-          if (color) found.push(color);
-          match = re.exec(image);
-        }
-        return found;
-      };
-      const visible = (el) => {
-        if (el.closest("[hidden], [aria-hidden='true']")) return false;
-        const style = getComputedStyle(el);
-        if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return false;
-        const rect = el.getBoundingClientRect();
-        return rect.width > 1 && rect.height > 1;
-      };
-      const failures = [];
-      const nodes = document.querySelectorAll("h1,h2,h3,h4,p,li,a,label,legend,button,.btn,.btn-buy-wa,.stars,.best-info b,.best-info small,.best-badge");
-      nodes.forEach((el) => {
-        if (el.matches("a.best-item")) return;
-        if (!visible(el)) return;
-        const text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
-        if (!text) return;
-        const style = getComputedStyle(el);
-        const fg = parse(style.color);
-        if (!fg || fg[3] === 0) return;
-        let own = paint(el);
-        const bg = parse(style.backgroundColor);
-        if (bg && bg[3] > 0) own = mix(bg, own);
-        own = scrim(el, own, el);
-        const gradient = stops(style.backgroundImage);
-        const backgrounds = gradient.length ? gradient.map((stop) => mix(stop, own)) : [own];
-        const worst = backgrounds.reduce((low, bgColor) => Math.min(low, ratio(fg, bgColor)), 21);
-        if (worst < 4.5) {
-          failures.push(`${worst.toFixed(2)} ${el.tagName}.${String(el.className).split(" ")[0]} “${text.slice(0, 42)}”`);
-        }
+        return failures;
       });
-      return failures;
-    });
 
     const pages = ["/", "/catalogo.html", "/produtos/kit-sacolinhas-meninas.html"];
     for (const theme of ["light", "dark"]) {
@@ -340,7 +374,7 @@ test.describe("regras determinísticas", () => {
     await expect(result).toContainText("Sergipe");
     const fonts = await page.evaluate(() => ({
       body: getComputedStyle(document.body).fontFamily,
-      result: getComputedStyle(document.querySelector("#freight-result")).fontFamily
+      result: getComputedStyle(document.querySelector("#freight-result")).fontFamily,
     }));
     expect(fonts.result).toBe(fonts.body);
     expect(fonts.body).toContain("Nunito");
@@ -357,7 +391,7 @@ test.describe("regras determinísticas", () => {
         left: row.left - card.left,
         top: row.top - card.top,
         right: card.right - row.right,
-        bottom: card.bottom - row.bottom
+        bottom: card.bottom - row.bottom,
       };
     });
     expect(cover.left).toBeLessThan(2);
@@ -372,7 +406,9 @@ test.describe("regras determinísticas", () => {
   test("as políticas do ateliê estão nas dúvidas frequentes", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#combinados")).toHaveCount(0);
-    const text = await page.locator("#faq").evaluate((node) => node.textContent.replace(/\s+/g, " "));
+    const text = await page
+      .locator("#faq")
+      .evaluate((node) => node.textContent.replace(/\s+/g, " "));
     expect(text).toContain("50%");
     expect(text).toContain("aprovação da arte");
     expect(text).toContain("R$ 150");
@@ -395,7 +431,11 @@ test.describe("regras determinísticas", () => {
     await page.goto("/");
     const measure = await page.locator(".footer").evaluate((footer) => {
       const box = footer.getBoundingClientRect();
-      const nodes = [...footer.querySelectorAll(".brand-badge, .brand > span:last-child, .footer-social, .footer-slogan, .footer-copy")];
+      const nodes = [
+        ...footer.querySelectorAll(
+          ".brand-badge, .brand > span:last-child, .footer-social, .footer-slogan, .footer-copy",
+        ),
+      ];
       const top = Math.min(...nodes.map((node) => node.getBoundingClientRect().top));
       const bottom = Math.max(...nodes.map((node) => node.getBoundingClientRect().bottom));
       return { height: box.height, above: top - box.top, below: box.bottom - bottom };
@@ -412,7 +452,7 @@ test.describe("regras determinísticas", () => {
       await link.hover();
       const motion = await link.evaluate((el) => ({
         transform: getComputedStyle(el).transform,
-        animation: getComputedStyle(el, "::after").animationName
+        animation: getComputedStyle(el, "::after").animationName,
       }));
       expect(motion.animation).toContain("shimmerSweep");
       const matrix = motion.transform.match(/-?\d+(?:\.\d+)?/g).map(Number);
@@ -426,20 +466,25 @@ test.describe("regras determinísticas", () => {
   });
 
   test("monte seu tema fecha em grade 3x3", async ({ page }) => {
-    const readGrid = () => page.locator("#sticker-grid").evaluate((grid) => {
-      const box = grid.getBoundingClientRect();
-      const items = [...grid.querySelectorAll(":scope > .sticker")].map((node) => {
-        const rect = node.getBoundingClientRect();
-        return { top: rect.top, right: box.right - rect.right };
+    const readGrid = () =>
+      page.locator("#sticker-grid").evaluate((grid) => {
+        const box = grid.getBoundingClientRect();
+        const items = [...grid.querySelectorAll(":scope > .sticker")].map((node) => {
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, right: box.right - rect.right };
+        });
+        const rows = [];
+        items.forEach((item) => {
+          const row = rows.find((entry) => Math.abs(entry.top - item.top) < 3);
+          if (row) row.count += 1;
+          else rows.push({ top: item.top, count: 1 });
+        });
+        return {
+          count: items.length,
+          rows: rows.map((row) => row.count),
+          lastGap: items.at(-1).right,
+        };
       });
-      const rows = [];
-      items.forEach((item) => {
-        const row = rows.find((entry) => Math.abs(entry.top - item.top) < 3);
-        if (row) row.count += 1;
-        else rows.push({ top: item.top, count: 1 });
-      });
-      return { count: items.length, rows: rows.map((row) => row.count), lastGap: items.at(-1).right };
-    });
     await page.goto("/");
     await page.locator("#sticker-grid").scrollIntoViewIfNeeded();
     const desktop = await readGrid();
@@ -461,18 +506,26 @@ test.describe("regras determinísticas", () => {
   });
 
   test("o projeto usa uma só fonte", async ({ page }) => {
-    const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+    const css = fs.readFileSync(path.join(sourceRoot, "src/styles/site.css"), "utf8");
     const declared = [...css.matchAll(/font-family:\s*([^;]+);/g)].map((match) => match[1].trim());
     const bodyStack = '"Nunito", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif';
-    expect(declared.every((value) => value === "inherit" || value === bodyStack)).toBeTruthy();
-    const js = fs.readFileSync(path.join(root, "script.js"), "utf8");
+    expect(css).toContain(`--font-text: ${bodyStack}`);
+    expect(declared.every((value) => value === "var(--font-text)")).toBeTruthy();
+    const js = fs.readFileSync(path.join(sourceRoot, "src/scripts/shop.ts"), "utf8");
     const faces = [...js.matchAll(/font-family", "([^"]+)"/g)].map((match) => match[1]);
     expect(faces.length).toBeGreaterThan(0);
     expect(faces.every((value) => value.startsWith("Nunito"))).toBeTruthy();
     await page.goto("/");
     const same = await page.evaluate(() => {
       const body = getComputedStyle(document.body).fontFamily;
-      return [".freight-result", ".home-kit b", ".faq-item summary", "#cart-title", "#cart-send", ".coupon-input"].map((selector) => {
+      return [
+        ".freight-result",
+        ".home-kit b",
+        ".faq-item summary",
+        "#cart-title",
+        "#cart-send",
+        ".coupon-input",
+      ].map((selector) => {
         const node = document.querySelector(selector);
         return node && getComputedStyle(node).fontFamily === body;
       });
@@ -481,14 +534,18 @@ test.describe("regras determinísticas", () => {
   });
 
   test("o cupom não fica solto no HTML", async ({ page, request }) => {
-    const js = fs.readFileSync(path.join(root, "script.js"), "utf8");
+    const js = fs.readFileSync(path.join(sourceRoot, "src/scripts/shop.ts"), "utf8");
     expect(js).toContain('atob("QkVNVklORE8=")');
     expect(js).not.toContain("BEMVINDO");
     for (const file of htmlFiles()) {
       expect(fs.readFileSync(path.join(root, file), "utf8"), file).not.toContain("BEMVINDO");
     }
-    const served = await request.get("/script.js");
-    expect(await served.text()).toContain('atob("QkVNVklORE8=")');
+    const servedPage = await request.get("/produtos/kit-sacolinhas-meninas.html");
+    const servedHtml = await servedPage.text();
+    const scriptSource = (servedHtml.match(/src="([^"]+\.js)"/) || [])[1];
+    expect(scriptSource).toBeTruthy();
+    const served = await request.get(scriptSource);
+    expect(await served.text()).toContain("QkVNVklORE8=");
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
     await page.locator(".product-detail .coupon-input").fill("errado");
     await page.locator(".product-detail .coupon-apply").click();
@@ -506,7 +563,12 @@ test.describe("regras determinísticas", () => {
     const boxes = await page.locator("#quem-somos").evaluate(() => {
       const photo = document.querySelector(".about-photo").getBoundingClientRect();
       const copy = document.querySelector(".about-copy").getBoundingClientRect();
-      return { photoLeft: photo.left, photoRight: photo.right, copyLeft: copy.left, copyRight: copy.right };
+      return {
+        photoLeft: photo.left,
+        photoRight: photo.right,
+        copyLeft: copy.left,
+        copyRight: copy.right,
+      };
     });
     expect(boxes.photoLeft).toBeLessThan(boxes.copyLeft);
     expect(boxes.copyLeft).toBeLessThan(boxes.photoRight);
@@ -563,7 +625,9 @@ test.describe("regras determinísticas", () => {
 
   test("as duas colunas do hero têm a mesma altura", async ({ page }) => {
     await page.goto("/");
-    const heights = await page.locator(".hero > *").evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().height)));
+    const heights = await page
+      .locator(".hero > *")
+      .evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().height)));
     expect(heights.length).toBeGreaterThan(1);
     expect(Math.abs(heights[0] - heights[1])).toBeLessThan(4);
   });
@@ -632,13 +696,19 @@ test.describe("regras determinísticas", () => {
 
   test("a borda do card segue a cor do tema", async ({ page }) => {
     await page.goto("/catalogo.html");
-    const border = await page.locator("#kit-sacolinhas-meninas").evaluate((card) => getComputedStyle(card).borderColor);
+    const border = await page
+      .locator("#kit-sacolinhas-meninas")
+      .evaluate((card) => getComputedStyle(card).borderColor);
     expect(border).toContain("226, 88, 138");
     await page.locator("#kit-sacolinhas-meninas").hover();
-    const hover = await page.locator("#kit-sacolinhas-meninas").evaluate((card) => getComputedStyle(card).borderColor);
+    const hover = await page
+      .locator("#kit-sacolinhas-meninas")
+      .evaluate((card) => getComputedStyle(card).borderColor);
     expect(hover).toContain("226, 88, 138");
     await page.locator("#kit-festa-aventura-meninos").hover();
-    const boys = await page.locator("#kit-festa-aventura-meninos").evaluate((card) => getComputedStyle(card).borderColor);
+    const boys = await page
+      .locator("#kit-festa-aventura-meninos")
+      .evaluate((card) => getComputedStyle(card).borderColor);
     expect(boys).toContain("36, 114, 158");
   });
 
@@ -661,7 +731,9 @@ test.describe("regras determinísticas", () => {
 
   test("cor principal e fundo ficam lado a lado no mesmo seletor", async ({ page }) => {
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
-    const boxes = await page.locator(".product-personal .color-field, .product-personal .bg-field").evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().top));
+    const boxes = await page
+      .locator(".product-personal .color-field, .product-personal .bg-field")
+      .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().top));
     expect(boxes.length).toBe(2);
     expect(Math.abs(boxes[0] - boxes[1])).toBeLessThan(8);
     await expect(page.locator(".product-personal .bg-field .color-picker")).toBeVisible();
@@ -700,7 +772,9 @@ test.describe("regras determinísticas", () => {
     const card = page.locator("#kit-sacolinhas-meninas");
     await card.hover();
     await expect(card.locator(".product-thumb")).not.toHaveClass(/is-tinted/);
-    const resting = await card.locator(".product-art").evaluate((node) => getComputedStyle(node).filter);
+    const resting = await card
+      .locator(".product-art")
+      .evaluate((node) => getComputedStyle(node).filter);
     expect(resting.includes("hue-rotate")).toBeFalsy();
     await card.locator(".catalog-swatch[aria-label='Azul']").hover();
     await expect(card.locator(".product-thumb")).toHaveClass(/is-tinted/);
@@ -714,7 +788,9 @@ test.describe("regras determinísticas", () => {
     const cards = page.locator("#depoimentos .testimonials-grid .testimonial-card");
     await expect(cards).toHaveCount(9);
     await expect(page.locator("#depoimentos [data-carousel]")).toHaveCount(0);
-    const columns = await cards.evaluateAll((nodes) => new Set(nodes.map((node) => Math.round(node.getBoundingClientRect().x))).size);
+    const columns = await cards.evaluateAll(
+      (nodes) => new Set(nodes.map((node) => Math.round(node.getBoundingClientRect().x))).size,
+    );
     expect(columns).toBeGreaterThan(1);
     const look = await cards.first().evaluate((node) => {
       const style = getComputedStyle(node);
@@ -726,13 +802,17 @@ test.describe("regras determinísticas", () => {
 
   test("nota determinística de SEO e acessibilidade", async ({ page }) => {
     const failures = [];
-    const pages = htmlFiles().map((file) => ({ file, html: fs.readFileSync(path.join(root, file), "utf8") }));
+    const pages = htmlFiles().map((file) => ({
+      file,
+      html: fs.readFileSync(path.join(root, file), "utf8"),
+    }));
     const titles = [];
     const descriptions = [];
     for (const pageFile of pages) {
       const { file, html } = pageFile;
       if (!html.includes('lang="pt-BR"')) failures.push(`${file} sem lang pt-BR`);
-      if (!html.includes('charset="utf-8"') && !html.includes("charset=utf-8")) failures.push(`${file} sem charset`);
+      if (!html.includes('charset="utf-8"') && !html.includes("charset=utf-8"))
+        failures.push(`${file} sem charset`);
       if (!html.includes('name="viewport"')) failures.push(`${file} sem viewport`);
       const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
       const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
@@ -762,19 +842,27 @@ test.describe("regras determinísticas", () => {
       await page.goto(url);
       const audit = await page.evaluate(() => {
         const problems = [];
-        if (!document.querySelector("a.skip-link[href='#conteudo']")) problems.push("sem skip link");
+        if (!document.querySelector("a.skip-link[href='#conteudo']"))
+          problems.push("sem skip link");
         if (!document.querySelector("main")) problems.push("sem main");
         if (!document.querySelector("header")) problems.push("sem header");
         if (!document.querySelector("footer")) problems.push("sem footer");
-        const headings = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((node) => Number(node.tagName.slice(1)));
+        const headings = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((node) =>
+          Number(node.tagName.slice(1)),
+        );
         let previous = 0;
         for (const level of headings) {
-          if (previous && level > previous + 1) problems.push(`salto de h${previous} para h${level}`);
+          if (previous && level > previous + 1)
+            problems.push(`salto de h${previous} para h${level}`);
           previous = level;
         }
         document.querySelectorAll("input, textarea, select").forEach((field) => {
           if (field.type === "hidden" || field.closest("[hidden]")) return;
-          const name = field.getAttribute("aria-label") || field.getAttribute("aria-labelledby") || field.labels?.length || field.id && document.querySelector(`label[for="${field.id}"]`);
+          const name =
+            field.getAttribute("aria-label") ||
+            field.getAttribute("aria-labelledby") ||
+            field.labels?.length ||
+            (field.id && document.querySelector(`label[for="${field.id}"]`));
           if (!name) problems.push(`campo sem nome ${field.name || field.id || field.className}`);
         });
         document.querySelectorAll("button, a").forEach((el) => {
@@ -785,7 +873,8 @@ test.describe("regras determinísticas", () => {
           if (rect.width < 2 || rect.height < 2) return;
           const text = (el.innerText || "").replace(/\s+/g, " ").trim();
           const accessible = el.getAttribute("aria-label") || el.getAttribute("title") || text;
-          if (el.querySelector("svg, img") && !text && !accessible) problems.push(`controle sem nome ${el.className}`);
+          if (el.querySelector("svg, img") && !text && !accessible)
+            problems.push(`controle sem nome ${el.className}`);
         });
         return problems;
       });
@@ -808,7 +897,11 @@ test.describe("regras determinísticas", () => {
     await expect(page.locator("#freight-form .freight-cep span")).toHaveText("CEP");
     const timing = await page.locator("#freight-cep").evaluate((input) => {
       const style = getComputedStyle(input);
-      return { border: style.transitionProperty.includes("border-color"), shadow: style.transitionProperty.includes("box-shadow"), duration: style.transitionDuration };
+      return {
+        border: style.transitionProperty.includes("border-color"),
+        shadow: style.transitionProperty.includes("box-shadow"),
+        duration: style.transitionDuration,
+      };
     });
     expect(timing.border).toBeTruthy();
     expect(timing.shadow).toBeTruthy();
@@ -817,7 +910,9 @@ test.describe("regras determinísticas", () => {
 
   test("todo WhatsApp aponta para 5579999211250", async ({ page }) => {
     await page.goto("/");
-    const hrefs = await page.locator("a[href*='wa.me']").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")));
+    const hrefs = await page
+      .locator("a[href*='wa.me']")
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")));
     expect(hrefs.length).toBeGreaterThan(2);
     for (const href of hrefs) expect(href).toContain("wa.me/5579999211250");
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
@@ -836,7 +931,10 @@ test.describe("regras determinísticas", () => {
     await link.hover();
     const tip = page.locator(".fixed-tip.is-in");
     await expect(tip).toBeVisible();
-    const above = await tip.evaluate((node) => ({ pos: node.dataset.pos || "top", top: node.getBoundingClientRect().top }));
+    const above = await tip.evaluate((node) => ({
+      pos: node.dataset.pos || "top",
+      top: node.getBoundingClientRect().top,
+    }));
     const host = await link.evaluate((node) => node.getBoundingClientRect().top);
     expect(above.pos).not.toBe("bottom");
     expect(above.top).toBeLessThan(host);
@@ -857,21 +955,26 @@ test.describe("regras determinísticas", () => {
 test("desfazer, limpar e baixar ficam na mesma linha em 390px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const row = await page.locator("#composer-undo, #composer-clear, #composer-download").evaluateAll((nodes) => {
-    const tools = document.querySelector(".composer-tools").getBoundingClientRect();
-    const dock = document.querySelector(".cart-dock").getBoundingClientRect();
-    return nodes.map((node) => {
-      const box = node.getBoundingClientRect();
-      return {
-        top: Math.round(box.top),
-        left: box.left,
-        right: box.right,
-        text: node.innerText.replace(/\s+/g, " ").trim(),
-        clipped: node.scrollWidth > node.clientWidth + 1,
-        inside: box.left >= tools.left - 1 && box.right <= tools.right + 1 && box.right <= dock.left + 1,
-      };
+  const row = await page
+    .locator("#composer-undo, #composer-clear, #composer-download")
+    .evaluateAll((nodes) => {
+      const tools = document.querySelector(".composer-tools").getBoundingClientRect();
+      const dock = document.querySelector(".cart-dock").getBoundingClientRect();
+      return nodes.map((node) => {
+        const box = node.getBoundingClientRect();
+        return {
+          top: Math.round(box.top),
+          left: box.left,
+          right: box.right,
+          text: node.innerText.replace(/\s+/g, " ").trim(),
+          clipped: node.scrollWidth > node.clientWidth + 1,
+          inside:
+            box.left >= tools.left - 1 &&
+            box.right <= tools.right + 1 &&
+            box.right <= dock.left + 1,
+        };
+      });
     });
-  });
   expect(row[0].text).toBe("Desfazer");
   expect(row[1].text).toContain("Limpar tudo");
   expect(row[2].text).toBe("Baixar imagem");
@@ -886,18 +989,19 @@ test("desfazer, limpar e baixar ficam na mesma linha em 390px", async ({ page })
 });
 
 test("os elementos ficam ao lado do quadro no computador e acima no celular", async ({ page }) => {
-  const place = () => page.evaluate(() => {
-    const grid = document.querySelector("#sticker-grid").getBoundingClientRect();
-    const stage = document.querySelector("#composer-stage").getBoundingClientRect();
-    return {
-      gridRight: grid.right,
-      stageLeft: stage.left,
-      gridBottom: grid.bottom,
-      stageTop: stage.top,
-      gridTop: grid.top,
-      stageBottom: stage.bottom,
-    };
-  });
+  const place = () =>
+    page.evaluate(() => {
+      const grid = document.querySelector("#sticker-grid").getBoundingClientRect();
+      const stage = document.querySelector("#composer-stage").getBoundingClientRect();
+      return {
+        gridRight: grid.right,
+        stageLeft: stage.left,
+        gridBottom: grid.bottom,
+        stageTop: stage.top,
+        gridTop: grid.top,
+        stageBottom: stage.bottom,
+      };
+    });
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
   const desktop = await place();
@@ -924,9 +1028,11 @@ test("as dúvidas ficam separadas em 390px", async ({ page }) => {
     const dock = document.querySelector(".cart-dock").getBoundingClientRect();
     const boxes = nodes.map((node) => node.getBoundingClientRect());
     const gaps = [];
-    for (let index = 1; index < boxes.length; index += 1) gaps.push(boxes[index].top - boxes[index - 1].bottom);
-    const hits = (box, other) => Math.max(box.left, other.left) < Math.min(box.right, other.right) - 1
-      && Math.max(box.top, other.top) < Math.min(box.bottom, other.bottom) - 1;
+    for (let index = 1; index < boxes.length; index += 1)
+      gaps.push(boxes[index].top - boxes[index - 1].bottom);
+    const hits = (box, other) =>
+      Math.max(box.left, other.left) < Math.min(box.right, other.right) - 1 &&
+      Math.max(box.top, other.top) < Math.min(box.bottom, other.bottom) - 1;
     return { gaps, overlap: boxes.filter((box) => hits(box, cta) || hits(box, dock)).length };
   });
   expect(result.gaps.length).toBeGreaterThan(2);
@@ -952,15 +1058,30 @@ test("o selo Mais vendidos fica legível no claro e no escuro", async ({ page })
 test("os cards usam o mesmo arredondamento", async ({ page }) => {
   await page.goto("/");
   const home = await page.evaluate(() => {
-    const selectors = [".home-kit", ".testimonial-card", ".process-card", ".faq-item", ".composer-stage", ".about-card"];
-    return selectors.map((selector) => getComputedStyle(document.querySelector(selector)).borderTopLeftRadius);
+    const selectors = [
+      ".home-kit",
+      ".testimonial-card",
+      ".process-card",
+      ".faq-item",
+      ".composer-stage",
+      ".about-card",
+    ];
+    return selectors.map(
+      (selector) => getComputedStyle(document.querySelector(selector)).borderTopLeftRadius,
+    );
   });
   expect(new Set(home).size).toBe(1);
   await page.goto("/catalogo.html");
-  const catalog = await page.locator(".product-card").first().evaluate((node) => getComputedStyle(node).borderTopLeftRadius);
+  const catalog = await page
+    .locator(".product-card")
+    .first()
+    .evaluate((node) => getComputedStyle(node).borderTopLeftRadius);
   expect(catalog).toBe(home[0]);
   await page.goto("/produtos/kit-sacolinhas-meninas.html");
-  const photo = await page.locator(".product-photo").first().evaluate((node) => getComputedStyle(node).borderTopLeftRadius);
+  const photo = await page
+    .locator(".product-photo")
+    .first()
+    .evaluate((node) => getComputedStyle(node).borderTopLeftRadius);
   expect(photo).toBe(home[0]);
 });
 
@@ -1031,10 +1152,19 @@ test("revisão local guarda o comentário e a posição arrastada", async ({ pag
 
   await expect(page.locator("#atelie-review-arm")).toHaveCount(0);
   await expect(panel).not.toContainText("Marcar para remover");
-  const headingName = (await page.locator("h1").innerText()).replace(/\s+/g, " ").trim().slice(0, 24);
+  const headingName = (await page.locator("h1").innerText())
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 24);
   await page.locator("h1").evaluate((node) => {
     const box = node.getBoundingClientRect();
-    const point = { clientX: box.left + 12, clientY: box.top + 12, bubbles: true, pointerId: 1, button: 0 };
+    const point = {
+      clientX: box.left + 12,
+      clientY: box.top + 12,
+      bubbles: true,
+      pointerId: 1,
+      button: 0,
+    };
     node.dispatchEvent(new PointerEvent("pointerdown", point));
     node.dispatchEvent(new PointerEvent("pointerup", point));
   });
@@ -1055,7 +1185,9 @@ test("revisão local guarda o comentário e a posição arrastada", async ({ pag
   const panelBox = await panel.boundingBox();
   expect(finishBox.y + finishBox.height).toBeGreaterThan(panelBox.y + panelBox.height - 36);
   await finish.click();
-  await expect.poll(async () => page.evaluate(() => navigator.clipboard.readText())).toContain("remover:");
+  await expect
+    .poll(async () => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain("remover:");
 
   const buttonLook = await page.locator(".atelie-review-btn").evaluateAll((nodes) => {
     const sample = getComputedStyle(document.querySelector(".btn-secondary"));
@@ -1093,9 +1225,13 @@ test("revisão local guarda o comentário e a posição arrastada", async ({ pag
   const tip = page.locator("[data-kind=remove] .atelie-review-delete-tip");
   await expect(tip).toHaveAttribute("data-tip", "Remover");
   await tip.hover();
-  await expect.poll(() => tip.evaluate((node) => getComputedStyle(node, "::after").opacity)).toBe("1");
+  await expect
+    .poll(() => tip.evaluate((node) => getComputedStyle(node, "::after").opacity))
+    .toBe("1");
   await page.mouse.move(400, 8);
-  await expect.poll(() => tip.evaluate((node) => getComputedStyle(node, "::after").opacity)).toBe("0");
+  await expect
+    .poll(() => tip.evaluate((node) => getComputedStyle(node, "::after").opacity))
+    .toBe("0");
   const openBox = await panel.boundingBox();
   expect(openBox.x).toBeLessThanOrEqual(2);
   const view = page.viewportSize();
@@ -1105,9 +1241,13 @@ test("revisão local guarda o comentário e a posição arrastada", async ({ pag
   expect(Math.abs(openEdge.y + openEdge.height / 2 - view.height / 2)).toBeLessThanOrEqual(8);
   await expect(edge).toHaveAttribute("data-tip", "Revisão local");
   await edge.hover();
-  await expect.poll(() => edge.evaluate((node) => getComputedStyle(node, "::after").opacity)).toBe("1");
+  await expect
+    .poll(() => edge.evaluate((node) => getComputedStyle(node, "::after").opacity))
+    .toBe("1");
   await page.mouse.move(view.width - 8, 8);
-  await expect.poll(() => edge.evaluate((node) => getComputedStyle(node, "::after").opacity)).toBe("0");
+  await expect
+    .poll(() => edge.evaluate((node) => getComputedStyle(node, "::after").opacity))
+    .toBe("0");
   const trashCursor = await trash.evaluate((node) => ({
     button: getComputedStyle(node).cursor,
     icon: getComputedStyle(node.querySelector("svg")).cursor,
@@ -1131,7 +1271,13 @@ test("revisão local guarda o comentário e a posição arrastada", async ({ pag
   await expect.poll(async () => (await panel.boundingBox()).x).toBeLessThan(-40);
   await page.locator("h1").evaluate((node) => {
     const box = node.getBoundingClientRect();
-    const point = { clientX: box.left + 20, clientY: box.top + 16, bubbles: true, pointerId: 1, button: 0 };
+    const point = {
+      clientX: box.left + 20,
+      clientY: box.top + 16,
+      bubbles: true,
+      pointerId: 1,
+      button: 0,
+    };
     node.dispatchEvent(new PointerEvent("pointerdown", point));
     node.dispatchEvent(new PointerEvent("pointerup", point));
   });
@@ -1141,10 +1287,16 @@ test("revisão local guarda o comentário e a posição arrastada", async ({ pag
 
 test("o modo de revisão não existe na build publicada", async ({ request }, info) => {
   test.skip(info.project.name !== "desktop-claro");
-  for (const file of ["index.html", "catalogo.html", "script.js", "styles.css"]) {
+  for (const file of ["index.html", "catalogo.html"]) {
     expect(fs.readFileSync(path.join(root, file), "utf8")).not.toContain("atelie-review");
   }
-  expect(fs.existsSync(path.join(root, "local", "review.js"))).toBeTruthy();
+  expect(fs.readFileSync(path.join(sourceRoot, "src/scripts/shop.ts"), "utf8")).not.toContain(
+    "atelie-review",
+  );
+  expect(fs.readFileSync(path.join(sourceRoot, "src/styles/site.css"), "utf8")).not.toContain(
+    "atelie-review",
+  );
+  expect(fs.existsSync(path.join(__dirname, "..", "local", "review.js"))).toBeTruthy();
   const home = await request.get(`${host}/`);
   expect(home.status()).toBe(200);
   const html = await home.text();
@@ -1173,7 +1325,9 @@ test.describe("responsividade", () => {
       const overflow = await page.evaluate(() => {
         document.documentElement.style.scrollBehavior = "auto";
         const width = document.documentElement.clientWidth;
-        const boxes = [...document.body.querySelectorAll("*")].map((node) => node.getBoundingClientRect());
+        const boxes = [...document.body.querySelectorAll("*")].map((node) =>
+          node.getBoundingClientRect(),
+        );
         const right = Math.max(width, ...boxes.map((box) => box.right));
         const left = Math.min(0, ...boxes.map((box) => box.left));
         return Math.max(right - width, -left);
@@ -1186,10 +1340,14 @@ test.describe("responsividade", () => {
     await page.goto("/");
     const cards = page.locator("#depoimentos .testimonial-card");
     await expect(cards).toHaveCount(9);
-    const columns = await cards.evaluateAll((nodes) => new Set(nodes.map((node) => Math.round(node.getBoundingClientRect().x))).size);
+    const columns = await cards.evaluateAll(
+      (nodes) => new Set(nodes.map((node) => Math.round(node.getBoundingClientRect().x))).size,
+    );
     const mobile = info.project.name.startsWith("mobile");
     expect(columns).toBe(mobile ? 1 : 3);
-    const widest = await cards.evaluateAll((nodes) => Math.max(...nodes.map((node) => node.getBoundingClientRect().width)));
+    const widest = await cards.evaluateAll((nodes) =>
+      Math.max(...nodes.map((node) => node.getBoundingClientRect().width)),
+    );
     const viewport = page.viewportSize().width;
     expect(widest).toBeLessThanOrEqual(viewport);
   });
@@ -1258,13 +1416,18 @@ test.describe("responsividade", () => {
     if (mobile) await swatch.tap();
     else await swatch.hover();
     await expect(page.locator("#kit-sacolinhas-meninas .product-thumb")).toHaveClass(/is-tinted/);
-    await expect(page.locator("#kit-sacolinhas-meninas .catalog-tint")).toHaveCSS("background-color", "rgb(47, 157, 106)");
+    await expect(page.locator("#kit-sacolinhas-meninas .catalog-tint")).toHaveCSS(
+      "background-color",
+      "rgb(47, 157, 106)",
+    );
   });
 
   test("as quantidades são 10, 25, 50 e 100", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop-claro", "roda uma vez");
     await page.goto("/produtos/lousa-magica.html");
-    const values = await page.locator(".product-detail [name=person-units]").evaluateAll((nodes) => nodes.map((node) => node.value));
+    const values = await page
+      .locator(".product-detail [name=person-units]")
+      .evaluateAll((nodes) => nodes.map((node) => node.value));
     expect(values).toEqual(["10", "25", "50", "100"]);
     await expect(page.locator(".product-detail [name=person-units]:checked")).toHaveValue("10");
     await page.locator(".product-detail .btn-buy-wa").click();
@@ -1336,17 +1499,24 @@ test.describe("responsividade", () => {
     await expect(edge.locator("svg")).toBeVisible();
     const closed = await edge.evaluate((node) => {
       const box = node.getBoundingClientRect();
-      return { right: window.innerWidth - box.right, mid: Math.abs(box.top + box.height / 2 - window.innerHeight / 2) };
+      return {
+        right: window.innerWidth - box.right,
+        mid: Math.abs(box.top + box.height / 2 - window.innerHeight / 2),
+      };
     });
     expect(closed.right).toBeLessThanOrEqual(2);
     expect(closed.mid).toBeLessThanOrEqual(8);
     await edge.click();
     await expect(page.locator("#cart-panel")).toBeVisible();
-    await expect.poll(async () => page.evaluate(() => {
-      const tab = document.getElementById("cart-edge").getBoundingClientRect();
-      const dialog = document.querySelector(".cart-dialog").getBoundingClientRect();
-      return Math.abs(tab.right - dialog.left);
-    })).toBeLessThanOrEqual(2);
+    await expect
+      .poll(async () =>
+        page.evaluate(() => {
+          const tab = document.getElementById("cart-edge").getBoundingClientRect();
+          const dialog = document.querySelector(".cart-dialog").getBoundingClientRect();
+          return Math.abs(tab.right - dialog.left);
+        }),
+      )
+      .toBeLessThanOrEqual(2);
     const mid = await page.evaluate(() => {
       const tab = document.getElementById("cart-edge").getBoundingClientRect();
       return Math.abs(tab.top + tab.height / 2 - window.innerHeight / 2);
@@ -1361,12 +1531,21 @@ test.describe("responsividade", () => {
     await page.goto("/produtos/lousa-magica.html");
     const cards = page.locator(".product-detail .theme-choices .sticker");
     await expect(cards).toHaveCount(6);
-    await expect(cards).toHaveText(["Jardim", "Princesa", "Safari", "Dinossauro", "Unicórnio", "Herói"]);
-    const centered = await cards.evaluateAll((nodes) => nodes.map((card) => {
-      const box = card.getBoundingClientRect();
-      const img = card.querySelector("img").getBoundingClientRect();
-      return Math.abs(img.left + img.width / 2 - (box.left + box.width / 2));
-    }));
+    await expect(cards).toHaveText([
+      "Jardim",
+      "Princesa",
+      "Safari",
+      "Dinossauro",
+      "Unicórnio",
+      "Herói",
+    ]);
+    const centered = await cards.evaluateAll((nodes) =>
+      nodes.map((card) => {
+        const box = card.getBoundingClientRect();
+        const img = card.querySelector("img").getBoundingClientRect();
+        return Math.abs(img.left + img.width / 2 - (box.left + box.width / 2));
+      }),
+    );
     expect(Math.max(...centered)).toBeLessThanOrEqual(4);
     await cards.first().click();
     await expect(cards.first().locator("input")).toBeChecked();

@@ -13,5 +13,5 @@ One or two sentences. The title should be a Conventional Commit.
 
 ## Notes
 
-- The shop pages are not in this repository yet.
+- The shop pages are an Astro app in this repository.
 - Nothing in this repository publishes to Cloudflare.

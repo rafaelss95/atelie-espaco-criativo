@@ -37,19 +37,43 @@ module.exports = defineConfig({
   projects: [
     {
       name: "desktop-claro",
-      use: { ...chromium, viewport: { width: 1280, height: 800 }, colorScheme: "light", isMobile: false, hasTouch: false },
+      use: {
+        ...chromium,
+        viewport: { width: 1280, height: 800 },
+        colorScheme: "light",
+        isMobile: false,
+        hasTouch: false,
+      },
     },
     {
       name: "desktop-escuro",
-      use: { ...chromium, viewport: { width: 1280, height: 800 }, colorScheme: "dark", isMobile: false, hasTouch: false },
+      use: {
+        ...chromium,
+        viewport: { width: 1280, height: 800 },
+        colorScheme: "dark",
+        isMobile: false,
+        hasTouch: false,
+      },
     },
     {
       name: "mobile-claro",
-      use: { ...chromium, viewport: { width: 390, height: 844 }, colorScheme: "light", isMobile: true, hasTouch: true },
+      use: {
+        ...chromium,
+        viewport: { width: 390, height: 844 },
+        colorScheme: "light",
+        isMobile: true,
+        hasTouch: true,
+      },
     },
     {
       name: "mobile-escuro",
-      use: { ...chromium, viewport: { width: 390, height: 844 }, colorScheme: "dark", isMobile: true, hasTouch: true },
+      use: {
+        ...chromium,
+        viewport: { width: 390, height: 844 },
+        colorScheme: "dark",
+        isMobile: true,
+        hasTouch: true,
+      },
     },
   ],
 });

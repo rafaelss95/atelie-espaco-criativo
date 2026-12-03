@@ -1,0 +1,26 @@
+---
+import ShopLayout from "../layouts/ShopLayout.astro";
+import { copy } from "../../source/copy.ts";
+---
+<ShopLayout
+  canonical={copy.pages["missing"].canonical}
+  clientScript={false}
+  description={copy.pages["missing"].description}
+  image={copy.pages["missing"].image}
+  robots={copy.pages["missing"].robots}
+  title={copy.pages["missing"].title}
+>
+
+  <main class="wrap inline-style-1 el-any el-main anchor-conteudo" id="conteudo">
+    <p class="pill el-any el-p">404</p>
+    <h1 class="inline-style-2 el-any el-h1">{copy.text.t0002}</h1>
+    <p class="el-any el-p">{copy.text.t0003}</p>
+    <p class="inline-style-3 el-any el-p">
+      <a class="btn btn-wa el-any el-a" href="/">{copy.text.t0004}</a>
+      <a class="btn btn-secondary el-any el-a" href="catalogo.html">{copy.text.t0005}</a>
+    </p>
+  </main>
+
+
+
+</ShopLayout>
