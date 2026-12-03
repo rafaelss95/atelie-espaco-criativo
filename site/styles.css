@@ -42,7 +42,7 @@
 }
 
 :root {
-  --page-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2));
+  --page-gutter: 1.75rem;
 }
 
 html {
@@ -3713,6 +3713,10 @@ body.is-composer-dragging {
 }
 
 @media (max-width: 42.5rem) {
+  :root {
+    --page-gutter: 0.75rem;
+  }
+
   .header .wrap {
     padding-inline: 0.75rem;
   }
