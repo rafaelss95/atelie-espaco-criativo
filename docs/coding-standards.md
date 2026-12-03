@@ -166,6 +166,7 @@ An element has an `id` only when it is the skip link target `content`, or when a
 | Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`     |
 | Every page keeps one phone header row, clear floats, and 2.75rem targets across the listed viewports                | `site/tests/responsive.spec.js`        |
 | The float band, the fine-pointer label, and the responsive viewports stay in the source                             | `source/checks/layout-rules.ts`        |
+| Floats stay clear of content, questions match their section, and the bow and handle stay inside                     | `source/checks/layout-rules.ts`        |
 
 ## Dependencies and commits
 

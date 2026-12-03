@@ -33,6 +33,21 @@ export function layoutProblems(root: string): readonly string[] {
   if (!suite.includes("hasTouch")) {
     problems.push("site/tests/responsive.spec.js lacks a touch pointer");
   }
+  if (!suite.includes("SCROLL_SAMPLE_DISTANCE_IN_PIXELS")) {
+    problems.push("site/tests/responsive.spec.js does not scroll the whole page");
+  }
+  if (!suite.includes("frequent questions are narrower")) {
+    problems.push("site/tests/responsive.spec.js ignores a narrow question list");
+  }
+  if (!suite.includes("logo bow is clipped") || !style.includes("padding-block: 0.75rem")) {
+    problems.push("the logo bow can leave the header");
+  }
+  if (!suite.includes("handle meets the header edge")) {
+    problems.push("site/tests/responsive.spec.js lets the handle meet the header edge");
+  }
+  if (/faq-list\s*\{[^}]*padding-right/u.test(style)) {
+    problems.push("src/styles/site.css narrows the frequent questions");
+  }
   for (const viewport of viewportNames) {
     if (!suite.includes(viewport)) {
       problems.push(`site/tests/responsive.spec.js misses ${viewport}`);

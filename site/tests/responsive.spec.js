@@ -13,12 +13,14 @@ const FINE_POINTER_PHONE_HEIGHT_IN_PIXELS = 844;
 const FINE_POINTER_PHONE_WIDTH_IN_PIXELS = 390;
 const FLOATING_LABEL_GROWTH_IN_PIXELS = 8;
 const FLOATING_LABEL_TIMEOUT_IN_MILLISECONDS = 120_000;
+const HANDLE_BOTTOM_CLEARANCE_IN_PIXELS = 8;
 const HANDLE_ROW_TOLERANCE_IN_PIXELS = 4;
 const HEADER_EDGE_TOLERANCE_IN_PIXELS = 1;
 const HORIZONTAL_OVERFLOW_TOLERANCE_IN_PIXELS = 1;
 const IMAGE_ESCAPE_TOLERANCE_IN_PIXELS = 2;
 const IMAGE_MINIMUM_SIZE_IN_PIXELS = 2;
 const MINIMUM_TARGET_SIZE_IN_PIXELS = 44;
+const NARROW_SECTION_MAX_WIDTH_IN_PIXELS = 720;
 const OPEN_PANEL_TIMEOUT_IN_MILLISECONDS = 240_000;
 const OVERLAP_LABEL_LENGTH = 28;
 const OVERLAP_TOLERANCE_IN_PIXELS = 2;
@@ -31,6 +33,10 @@ const POINTER_SAMPLE_X_IN_PIXELS = 30;
 const POINTER_SAMPLE_Y_IN_PIXELS = 220;
 const POPUP_WAIT_IN_MILLISECONDS = 4000;
 const SCREEN_EDGE_TOLERANCE_IN_PIXELS = 1;
+const SCROLL_SAMPLE_COUNT = 4;
+const SCROLL_SAMPLE_DISTANCE_IN_PIXELS = 1400;
+const SCROLL_SAMPLE_PAUSE_IN_MILLISECONDS = 80;
+const SECTION_WIDTH_TOLERANCE_IN_PIXELS = 8;
 const TAP_WIDTH_TOLERANCE_IN_PIXELS = 1;
 const TARGET_LABEL_LENGTH = 32;
 const TARGET_MINIMUM_BOX_IN_PIXELS = 2;
@@ -78,9 +84,11 @@ const viewportNames = [
 const picturedWidths = [PICTURED_PHONE_WIDTH_IN_PIXELS, PICTURED_DESKTOP_WIDTH_IN_PIXELS];
 const layoutLimits = {
   centerAlignmentToleranceInPixels: CENTER_ALIGNMENT_TOLERANCE_IN_PIXELS,
+  centerDivisor: CENTER_DIVISOR,
   clippedTextSampleLength: CLIPPED_TEXT_SAMPLE_LENGTH,
   clippedTextToleranceInPixels: CLIPPED_TEXT_TOLERANCE_IN_PIXELS,
   controlSizeToleranceInPixels: CONTROL_SIZE_TOLERANCE_IN_PIXELS,
+  handleClearanceInPixels: HANDLE_BOTTOM_CLEARANCE_IN_PIXELS,
   handleRowToleranceInPixels: HANDLE_ROW_TOLERANCE_IN_PIXELS,
   headerEdgeToleranceInPixels: HEADER_EDGE_TOLERANCE_IN_PIXELS,
   horizontalOverflowToleranceInPixels: HORIZONTAL_OVERFLOW_TOLERANCE_IN_PIXELS,
@@ -115,6 +123,18 @@ test("every page keeps the responsive invariants @responsive", async ({ page }, 
       await checkPage(page, url, label, name);
     }
   }
+});
+
+test("the desktop header keeps the bow and the handle inside @responsive", async ({ page }) => {
+  await page.setViewportSize({
+    height: FINE_POINTER_DESKTOP_HEIGHT_IN_PIXELS,
+    width: FINE_POINTER_DESKTOP_WIDTH_IN_PIXELS,
+  });
+  await page.goto("/");
+  const problems = await page.evaluate(layoutReport, layoutLimits);
+  expect(
+    problems.filter((problem) => problem.includes("bow") || problem.includes("handle")),
+  ).toEqual([]);
 });
 
 test("open panels stay inside the screen @responsive", async ({ page }, information) => {
@@ -199,17 +219,49 @@ test("saved pictures of every page @responsive", async ({ page }, information) =
 
 async function checkPage(page, url, label, name) {
   await page.goto(url);
-  const problems = await page.evaluate(layoutReport, layoutLimits);
-  expect(problems, `${label} ${name}`).toEqual([]);
+  await expectLayout(page, `${label} ${name}`, false);
+  for (let step = 0; step < SCROLL_SAMPLE_COUNT; step += 1) {
+    await page.mouse.move(POINTER_SAMPLE_X_IN_PIXELS, POINTER_SAMPLE_Y_IN_PIXELS);
+    await page.mouse.wheel(WHEEL_CROSS_AXIS_DISTANCE_IN_PIXELS, SCROLL_SAMPLE_DISTANCE_IN_PIXELS);
+    await page.waitForTimeout(SCROLL_SAMPLE_PAUSE_IN_MILLISECONDS);
+    await expectLayout(page, `${label} ${name} scroll ${step}`, true);
+  }
   if (url !== "/") {
     return;
   }
+  const view = page.viewportSize();
+  if (view.width <= NARROW_SECTION_MAX_WIDTH_IN_PIXELS) {
+    await expectQuestionWidth(page);
+  }
   await scrollToEnd(page);
-  await expect(
-    page.getByText("Transformamos festas em memórias inesquecíveis", { exact: true }),
-  ).toBeVisible();
-  const endProblems = await page.evaluate(layoutReport, layoutLimits);
-  expect(endProblems, `${label} ${name} end`).toEqual([]);
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toBeVisible();
+  const footerBox = await footer.boundingBox();
+  expect(footerBox.y).toBeGreaterThanOrEqual(VIEWPORT_TOP_IN_PIXELS);
+  expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
+    view.height + SCREEN_EDGE_TOLERANCE_IN_PIXELS,
+  );
+  await expectLayout(page, `${label} ${name} end`, false);
+}
+
+async function expectLayout(page, label, overlapOnly) {
+  const limits = { ...layoutLimits, overlapOnly };
+  const problems = await page.evaluate(layoutReport, limits);
+  expect(problems, label).toEqual([]);
+}
+
+async function expectQuestionWidth(page) {
+  const question = page.getByText("Como faço o pedido?", { exact: true });
+  const heading = page.getByRole("heading", {
+    exact: true,
+    name: "Tudo o que você precisa saber antes de pedir",
+  });
+  const questionBox = await question.boundingBox();
+  const headingBox = await heading.boundingBox();
+  expect(
+    Math.abs(questionBox.width - headingBox.width),
+    "frequent questions are narrower",
+  ).toBeLessThanOrEqual(SECTION_WIDTH_TOLERANCE_IN_PIXELS);
 }
 
 function readViewport(name) {
@@ -218,9 +270,15 @@ function readViewport(name) {
 }
 
 async function scrollToEnd(page) {
-  const slogan = page.getByText("Transformamos festas em memórias inesquecíveis", { exact: true });
+  const footer = page.getByRole("contentinfo");
   for (let step = 0; step < END_SCROLL_ATTEMPT_COUNT; step += 1) {
-    if (await slogan.isVisible()) {
+    const box = await footer.boundingBox();
+    const view = page.viewportSize();
+    if (
+      box &&
+      box.y >= VIEWPORT_TOP_IN_PIXELS &&
+      box.y + box.height <= view.height + SCREEN_EDGE_TOLERANCE_IN_PIXELS
+    ) {
       return;
     }
     await page.mouse.move(POINTER_SAMPLE_X_IN_PIXELS, POINTER_SAMPLE_Y_IN_PIXELS);
@@ -345,7 +403,12 @@ function layoutReport(limits) {
   }
   problems.push(overflowProblem());
   problems.push(...headerProblems(viewWidth));
-  return problems.filter((problem) => problem.length > 0);
+  problems.push(...wideHeaderProblems(viewWidth));
+  const reported = problems.filter((problem) => problem.length > 0);
+  if (limits.overlapOnly) {
+    return reported.filter((problem) => problem.includes("overlaps"));
+  }
+  return reported;
   function clippedText(node) {
     if (!shown(node) || node.closest(".brand, .brand-handle, .feedback-carousel")) {
       return "";
@@ -527,6 +590,27 @@ function layoutReport(limits) {
     }
     return `horizontal overflow ${Math.round(Math.max(rootGap, mainGap))}`;
   }
+  function wideHeaderProblems(pageWidth) {
+    const found = [];
+    const header = document.querySelector("header");
+    const badge = document.querySelector(".brand-badge");
+    const handle = document.querySelector(".brand-handle");
+    if (!header || !badge || !handle || pageWidth < limits.wideLayoutMinWidthInPixels) {
+      return found;
+    }
+    const headerBox = header.getBoundingClientRect();
+    const badgeBox = badge.getBoundingClientRect();
+    const bow = getComputedStyle(badge, "::after");
+    const bowTop = badgeBox.top + Number.parseFloat(bow.top);
+    if (bowTop < headerBox.top) {
+      found.push("logo bow is clipped");
+    }
+    const handleBox = handle.getBoundingClientRect();
+    if (headerBox.bottom - handleBox.bottom < limits.handleClearanceInPixels) {
+      found.push("handle meets the header edge");
+    }
+    return found;
+  }
   function headerProblems(pageWidth) {
     const found = [];
     const header = document.querySelector("header");
@@ -573,8 +657,8 @@ function layoutReport(limits) {
     if (!first) {
       return "";
     }
-    const center = first.y + first.height / CENTER_DIVISOR;
-    const delta = Math.abs(control.y + control.height / CENTER_DIVISOR - center);
+    const center = first.y + first.height / limits.centerDivisor;
+    const delta = Math.abs(control.y + control.height / limits.centerDivisor - center);
     if (
       delta > limits.centerAlignmentToleranceInPixels ||
       control.x < bar.x - limits.headerEdgeToleranceInPixels ||
@@ -603,8 +687,8 @@ function layoutReport(limits) {
     const brandBox = brand.getBoundingClientRect();
     const delta = Math.abs(
       handleBox.y +
-        handleBox.height / CENTER_DIVISOR -
-        (brandBox.y + brandBox.height / CENTER_DIVISOR),
+        handleBox.height / limits.centerDivisor -
+        (brandBox.y + brandBox.height / limits.centerDivisor),
     );
     if (delta > limits.handleRowToleranceInPixels) {
       return "the handle sits on a second line";

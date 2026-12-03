@@ -588,6 +588,14 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("every pointer"))).toBe(true);
     expect(problems.some((problem) => problem.includes("grow past 5rem"))).toBe(true);
     expect(problems.some((problem) => problem.includes("misses 320x640"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("does not scroll the whole page"))).toBe(
+      true,
+    );
+    expect(problems.some((problem) => problem.includes("narrow question list"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("logo bow can leave the header"))).toBe(
+      true,
+    );
+    expect(problems.some((problem) => problem.includes("handle meet the header edge"))).toBe(true);
   });
   test("rejects an id that no label or aria attribute needs", () => {
     const lookup = ["getElementBy", "Id"].join("");
