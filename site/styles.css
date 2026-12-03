@@ -246,7 +246,7 @@ textarea:focus-visible {
 .header .wrap {
   width: 100%;
   max-width: none;
-  padding-inline: var(--page-gutter);
+  padding-inline: 1.75rem;
 }
 
 .nav-bar {
@@ -3714,7 +3714,7 @@ body.is-composer-dragging {
 
 @media (max-width: 42.5rem) {
   .header .wrap {
-    padding-inline: var(--page-gutter);
+    padding-inline: 0.75rem;
   }
   .nav-bar {
     flex-wrap: nowrap;
