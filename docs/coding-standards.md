@@ -120,12 +120,12 @@ On a narrow screen the header keeps the logo and the studio name clear of the me
 
 ## Guardrails
 
-| Rule | Check |
-| --- | --- |
-| Accessible Playwright actions | `source/checks/playwright-rules.ts` |
-| Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js` |
-| The theme switch paints only its track | `site/tests/mobile-layout.spec.js` |
-| Saved pictures of the home, the catalog, and a product | `site/tests/mobile-layout.spec.js` |
+| Rule                                                                                                                | Check                               |
+| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Accessible Playwright actions                                                                                       | `source/checks/playwright-rules.ts` |
+| Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js`  |
+| The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`  |
+| Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`  |
 
 ## Dependencies and commits
 
