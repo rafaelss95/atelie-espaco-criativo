@@ -374,15 +374,15 @@ if (document.body.dataset.shop === "true") {
   document.querySelectorAll(".product-copy").forEach((button) => {
     const label = button.textContent;
     button.addEventListener("click", async () => {
-      const copy = button.dataset.copy || "";
-      const url = new URL(copy || location.href, location.href);
-      if (copy && !copy.includes("/")) url.hash = copy;
+      const sharedTarget = button.dataset.copy || "";
+      const url = new URL(sharedTarget || location.href, location.href);
+      if (sharedTarget && !sharedTarget.includes("/")) url.hash = sharedTarget;
       try {
         await copyText(url.toString());
-        button.textContent = "Copiado";
+        button.textContent = copy.text.t0615;
       } catch {
-        if (copy.includes("/")) location.href = copy;
-        else if (copy) location.hash = copy;
+        if (sharedTarget.includes("/")) location.href = sharedTarget;
+        else if (sharedTarget) location.hash = sharedTarget;
         button.textContent = copy.text.t0513;
       }
       window.setTimeout(() => {
@@ -423,11 +423,11 @@ if (document.body.dataset.shop === "true") {
       neutro: copy.text.t0518,
     };
     const COLOR_LABELS = {
-      rosa: "Rosa",
-      azul: "Azul",
-      verde: "Verde",
+      rosa: copy.text.t0037,
+      azul: copy.text.t0038,
+      verde: copy.text.t0039,
       lilas: copy.text.t0040,
-      dourado: "Dourado",
+      dourado: copy.text.t0041,
     };
     const COLOR_SUFFIX = {
       rosa: "",
@@ -626,7 +626,7 @@ if (document.body.dataset.shop === "true") {
       el.setAttribute("role", "group");
       el.setAttribute(
         "aria-label",
-        `${item.type === "text" ? "Recado, " + item.text : item.label}. Setas movem, + e − mudam o tamanho, Delete remove.`,
+        `${item.type === "text" ? copy.text.t0623 + item.text : item.label}${copy.text.t0624}`,
       );
       el.style.left = item.x + "%";
       el.style.top = item.y + "%";
@@ -857,14 +857,14 @@ if (document.body.dataset.shop === "true") {
     function zoneName(x, y) {
       const col = x < 34 ? 0 : x > 66 ? 2 : 1;
       const row = y < 34 ? 0 : y > 66 ? 2 : 1;
-      if (row === 1 && col === 1) return "centro";
-      if (row === 0 && col === 0) return "canto superior esquerdo";
-      if (row === 0 && col === 2) return "canto superior direito";
-      if (row === 2 && col === 0) return "canto inferior esquerdo";
-      if (row === 2 && col === 2) return "canto inferior direito";
-      if (row === 0) return "parte de cima";
-      if (row === 2) return "parte de baixo";
-      return col === 0 ? "lado esquerdo" : "lado direito";
+      if (row === 1 && col === 1) return copy.text.t0625;
+      if (row === 0 && col === 0) return copy.text.t0626;
+      if (row === 0 && col === 2) return copy.text.t0627;
+      if (row === 2 && col === 0) return copy.text.t0628;
+      if (row === 2 && col === 2) return copy.text.t0629;
+      if (row === 0) return copy.text.t0630;
+      if (row === 2) return copy.text.t0631;
+      return col === 0 ? copy.text.t0632 : copy.text.t0633;
     }
 
     function itemRect(item) {
@@ -1285,7 +1285,11 @@ if (document.body.dataset.shop === "true") {
               return;
             }
             const [px, py] = stagePointToPercent(ev.clientX, ev.clientY);
-            addItem({ type: "text", text: composerText.value.trim(), label: "Recado" }, px, py);
+            addItem(
+              { type: "text", text: composerText.value.trim(), label: copy.text.t0634 },
+              px,
+              py,
+            );
           };
           window.addEventListener("pointermove", move, { capture: true, passive: false });
           window.addEventListener("pointerup", up, true);
@@ -1298,7 +1302,7 @@ if (document.body.dataset.shop === "true") {
         event.preventDefault();
         const text = composerText.value.trim();
         if (!text) return;
-        addItem({ type: "text", text, label: "Recado" }, 50, 42);
+        addItem({ type: "text", text, label: copy.text.t0634 }, 50, 42);
         composerText.value = "";
       });
     }
@@ -1355,7 +1359,7 @@ if (document.body.dataset.shop === "true") {
       const [px, py] = stagePointToPercent(clientX, clientY);
       let item = items.find((entry) => entry.type === "text");
       if (!item) {
-        addItem({ type: "text", text: "", label: "Recado" }, px, py);
+        addItem({ type: "text", text: "", label: copy.text.t0634 }, px, py);
         item = items.find((entry) => entry.type === "text");
       }
       const span = nodeFor(item.id)?.querySelector(".item-text");
@@ -1560,7 +1564,7 @@ if (document.body.dataset.shop === "true") {
 
     function saveCanvasFile(canvas) {
       const link = document.createElement("a");
-      link.download = "meu-tema.png";
+      link.download = copy.text.t0645;
       link.href = canvas.toDataURL("image/png");
       document.body.appendChild(link);
       link.click();
@@ -1594,10 +1598,10 @@ if (document.body.dataset.shop === "true") {
       if (typeof window.showSaveFilePicker === "function") {
         try {
           handle = await window.showSaveFilePicker({
-            suggestedName: "meu-tema.png",
+            suggestedName: copy.text.t0645,
             types: [{ description: copy.text.t0542, accept: { "image/png": [".png"] } }],
           });
-        } catch {
+        } catch (error) {
           if (error && error.name === "AbortError") {
             syncComposerActions();
             setDownloadStatus("");
@@ -1956,24 +1960,24 @@ if (document.body.dataset.shop === "true") {
     const line = (label, text) => `• *${label}:* ${text || copy.text.t0613}`;
     const lines = [
       copy.text.t0547,
-      line("Nome", value("nome")),
-      line("Produto", value("categoria")),
+      line(copy.text.t0457, value("nome")),
+      line(copy.text.t0617, value("categoria")),
       line(copy.text.t0452, value("genero")),
       line(copy.text.t0226, value("cor")),
       line(copy.text.t0548, value("crianca")),
-      line("Idade", value("idade")),
-      line("Tema", value("tema")),
-      line("Quantidade", value("quantidade")),
+      line(copy.text.t0459, value("idade")),
+      line(copy.text.t0460, value("tema")),
+      line(copy.text.t0451, value("quantidade")),
       line(copy.text.t0549, value("data_evento")),
       line(copy.text.t0472, value("observacoes")),
-      line("CEP", value("cep")),
-      line("Logradouro", value("logradouro")),
+      line(copy.text.t0170, value("cep")),
+      line(copy.text.t0618, value("logradouro")),
       line(copy.text.t0550, value("numero")),
-      line("Complemento", value("complemento")),
+      line(copy.text.t0619, value("complemento")),
       line(copy.text.t0551, value("referencia")),
-      line("Bairro", value("bairro")),
-      line("Cidade", value("cidade")),
-      line("Estado", value("estado")),
+      line(copy.text.t0620, value("bairro")),
+      line(copy.text.t0621, value("cidade")),
+      line(copy.text.t0622, value("estado")),
     ];
 
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -2125,8 +2129,8 @@ if (document.body.dataset.shop === "true") {
     const cents = Math.round(value * 100);
     const whole = Math.floor(Math.abs(cents) / 100);
     const frac = Math.abs(cents) % 100;
-    if (frac === 0) return `R$ ${whole}`;
-    return `R$ ${whole},${String(frac).padStart(2, "0")}`;
+    if (frac === 0) return copy.text.t0651 + whole;
+    return copy.text.t0651 + whole + "," + String(frac).padStart(2, "0");
   }
 
   function lineReais(item) {
@@ -2168,10 +2172,10 @@ if (document.body.dataset.shop === "true") {
     const lines = [copy.text.t0553];
     cart.forEach((item, index) => {
       lines.push(`${index + 1}. ${item.name}`);
-      if (item.personName) lines.push(`Nome: ${item.personName}`);
-      if (item.personAge) lines.push(`Idade: ${item.personAge}`);
-      if (item.personTheme) lines.push(`Tema: ${item.personTheme}`);
-      if (item.units) lines.push(`Quantidade: ${item.units}`);
+      if (item.personName) lines.push(copy.text.t0635 + item.personName);
+      if (item.personAge) lines.push(copy.text.t0636 + item.personAge);
+      if (item.personTheme) lines.push(copy.text.t0637 + item.personTheme);
+      if (item.units) lines.push(copy.text.t0638 + item.units);
       if (item.gender) lines.push(copy.text.t0554 + item.gender);
       if (item.color) lines.push(copy.text.t0555 + item.color);
       if (item.eventDate) lines.push(copy.text.t0556 + formatEventDate(item.eventDate));
@@ -2184,11 +2188,11 @@ if (document.body.dataset.shop === "true") {
     });
     const kitsTotal = cart.reduce((sum, item) => sum + lineReais(item), 0);
     if (kitsTotal) {
-      if (couponActive()) lines.push(`Cupom: ${couponCode()} (5%)`);
+      if (couponActive()) lines.push(copy.text.t0639 + couponCode() + copy.text.t0640);
       lines.push(copy.text.t0561 + formatReais(payReais(kitsTotal)));
     }
     const cep = readSavedCep();
-    if (cep.replace(/\D/g, "").length === 8) lines.push(`CEP: ${cep}`);
+    if (cep.replace(/\D/g, "").length === 8) lines.push(copy.text.t0641 + cep);
     return lines.join("\n");
   }
 
@@ -2226,7 +2230,9 @@ if (document.body.dataset.shop === "true") {
     lastCartTotal = total;
     cartToggle.setAttribute(
       "aria-label",
-      total ? copy.text.t0562 + total + " " + (total === 1 ? "kit" : "kits") : copy.text.t0020,
+      total
+        ? copy.text.t0562 + total + " " + (total === 1 ? copy.text.t0643 : copy.text.t0644)
+        : copy.text.t0020,
     );
     cartList.replaceChildren();
     cart.forEach((item, index) => {
@@ -2265,7 +2271,7 @@ if (document.body.dataset.shop === "true") {
       if (!unit) prices.hidden = true;
       else {
         prices.hidden = false;
-        prices.querySelector(".cart-unit").textContent = `${formatReais(unit)} cada`;
+        prices.querySelector(".cart-unit").textContent = formatReais(unit) + copy.text.t0646;
         const line = prices.querySelector(".cart-line");
         line.textContent = formatReais(money);
         line.classList.toggle("price-strike", Boolean(couponActive()));
@@ -2286,7 +2292,7 @@ if (document.body.dataset.shop === "true") {
         item.personAge,
         item.personTheme,
         item.gender,
-        item.color && `Cor ${item.color}`,
+        item.color && copy.text.t0647 + item.color,
         formatEventDate(item.eventDate),
       ]
         .map((part) => (part || "").trim())
@@ -2318,7 +2324,7 @@ if (document.body.dataset.shop === "true") {
         totalEl.innerHTML = copy.text.t0569;
       }
       const totalLabel = totalEl.querySelector(copy.text.t0570);
-      if (totalLabel) totalLabel.textContent = "Total";
+      if (totalLabel) totalLabel.textContent = copy.text.t0642;
       const freight = foot.querySelector(".freight");
       if (freight) freight.after(totalEl);
       else foot.append(totalEl);
@@ -2384,7 +2390,7 @@ if (document.body.dataset.shop === "true") {
 
   function setClearLabel(text) {
     if (!cartClear) return;
-    cartClear.classList.toggle("is-undo", text === "Desfazer");
+    cartClear.classList.toggle("is-undo", text === copy.text.t0616);
     if (prefersReduce() || cartClear.textContent === text) {
       cartClear.textContent = text;
       return;
@@ -2415,7 +2421,7 @@ if (document.body.dataset.shop === "true") {
     undoSnapshot = null;
     if (!cartClear) return;
     delete cartClear.dataset.undo;
-    setClearLabel("Esvaziar");
+    setClearLabel(copy.text.t0165);
   }
 
   cartClear?.addEventListener("click", () => {
@@ -2429,7 +2435,7 @@ if (document.body.dataset.shop === "true") {
     undoSnapshot = cart.map((item) => ({ ...item }));
     cart = [];
     cartClear.dataset.undo = "1";
-    setClearLabel("Desfazer");
+    setClearLabel(copy.text.t0616);
     saveCart();
     undoTimer = window.setTimeout(() => {
       clearUndoState();
@@ -3493,6 +3499,7 @@ if (document.body.dataset.shop === "true") {
   if (cartClear && !cartClear.closest(".cart-clear-wrap")) {
     const wrap = document.createElement("span");
     wrap.className = "cart-clear-wrap";
+    wrap.dataset.emptyLabel = copy.text.t0652;
     cartClear.before(wrap);
     wrap.appendChild(cartClear);
   }
@@ -3505,11 +3512,11 @@ if (document.body.dataset.shop === "true") {
     { min: 1000000, max: 19999999, place: copy.text.t0594, low: 38, high: 68 },
     { min: 20000000, max: 29999999, place: copy.text.t0595, low: 36, high: 62 },
     { min: 30000000, max: 39999999, place: copy.text.t0596, low: 34, high: 60 },
-    { min: 40000000, max: 48999999, place: "Bahia", low: 26, high: 46 },
-    { min: 49000000, max: 49999999, place: "Sergipe", low: 20, high: 36 },
+    { min: 40000000, max: 48999999, place: copy.text.t0648, low: 26, high: 46 },
+    { min: 49000000, max: 49999999, place: copy.text.t0649, low: 20, high: 36 },
     { min: 50000000, max: 59999999, place: copy.text.t0597, low: 30, high: 52 },
     { min: 60000000, max: 69999999, place: copy.text.t0598, low: 36, high: 64 },
-    { min: 70000000, max: 79999999, place: "Centro-Oeste", low: 36, high: 64 },
+    { min: 70000000, max: 79999999, place: copy.text.t0650, low: 36, high: 64 },
     { min: 80000000, max: 89999999, place: copy.text.t0599, low: 40, high: 70 },
     { min: 90000000, max: 99999999, place: copy.text.t0600, low: 42, high: 74 },
   ];
