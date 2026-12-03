@@ -1,18 +1,24 @@
+const CENTER_DIVISOR = 2;
+const CHIP_OVERLAP_SLACK_IN_PIXELS = 2;
+const EDGE_ALIGNMENT_TOLERANCE_IN_PIXELS = 2;
+const FIELD_ALIGNMENT_TOLERANCE_IN_PIXELS = 4;
+const FIELD_GAP_SLACK_IN_PIXELS = 2;
+const HOVER_INSET_IN_PIXELS = 4;
+const HOVER_STEP_IN_PIXELS = 6;
+const MINIMUM_DESCRIPTION_LENGTH = 40;
+const MINIMUM_TITLE_LENGTH = 10;
+const MISSING_PAGE_STATUS = 404;
+const PALETTE_COLUMN_COUNT = 3;
+const PALETTE_ROW_TOLERANCE_IN_PIXELS = 4;
+const POINTER_EDGE_IN_PIXELS = 8;
+const SCROLL_WHEEL_DELTA_IN_PIXELS = 4000;
+const SCROLL_WHEEL_REVERSE_IN_PIXELS = -4000;
+const SUCCESS_STATUS = 200;
+const TOAST_WAIT_IN_MILLISECONDS = 8000;
+const VERTICAL_CENTER_TOLERANCE_IN_PIXELS = 8;
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
 const path = require("node:path");
-const numberEight = 8;
-const numberEightThousand = 8000;
-const numberForty = 40;
-const numberFour = 4;
-const numberFourHundredFour = 404;
-const numberFourThousand = 4000;
-const numberMinusFourThousand = -4000;
-const numberSix = 6;
-const numberTen = 10;
-const numberThree = 3;
-const numberTwo = 2;
-const numberTwoHundred = 200;
 const root = path.join(__dirname, "..", "..", "dist");
 const sourceRoot = path.join(__dirname, "..", "..");
 const host = "https://atelie.espacocriativo.workers.dev";
@@ -92,26 +98,26 @@ test("each page has its own title, description, canonical, and share image", asy
   expect(new Set(titles).size, titles.join(" | ")).toBe(titles.length);
   expect(new Set(descriptions).size, descriptions.join(" | ")).toBe(descriptions.length);
   for (const page of pages) {
-    expect(page.title.length, page.file).toBeGreaterThan(numberTen);
-    expect(page.description.length, page.file).toBeGreaterThan(numberForty);
+    expect(page.title.length, page.file).toBeGreaterThan(MINIMUM_TITLE_LENGTH);
+    expect(page.description.length, page.file).toBeGreaterThan(MINIMUM_DESCRIPTION_LENGTH);
     expect(page.canonical, page.file).toMatch(new RegExp(`^${host.replaceAll(".", "\\.")}/`));
     expect(page.image, page.file).toBe(`${host}/assets/open-graph.png`);
   }
   const image = await request.get("/assets/open-graph.png");
-  expect(image.status()).toBe(numberTwoHundred);
+  expect(image.status()).toBe(SUCCESS_STATUS);
   expect(image.headers()["content-type"] || "").toContain("image/");
 });
 
 test("robots and the sitemap match the built pages", async ({ request }, information) => {
   once(information);
   const robots = await request.get("/robots.txt");
-  expect(robots.status()).toBe(numberTwoHundred);
+  expect(robots.status()).toBe(SUCCESS_STATUS);
   const robotsText = await robots.text();
   expect(robotsText).toContain("User-agent: *");
   expect(robotsText).toContain("Allow: /");
   expect(robotsText).toContain(`Sitemap: ${host}/sitemap.xml`);
   const sitemap = await request.get("/sitemap.xml");
-  expect(sitemap.status()).toBe(numberTwoHundred);
+  expect(sitemap.status()).toBe(SUCCESS_STATUS);
   const xml = await sitemap.text();
   expect(xml).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -128,7 +134,7 @@ test("robots and the sitemap match the built pages", async ({ request }, informa
 test("a missing address shows the shop 404", async ({ request }, information) => {
   once(information);
   const missing = await request.get("/esta-pagina-nao-existe");
-  expect(missing.status()).toBe(numberFourHundredFour);
+  expect(missing.status()).toBe(MISSING_PAGE_STATUS);
   const body = await missing.text();
   expect(body).toContain("Não encontramos essa página");
   expect(body).toContain("Página não encontrada | Ateliê Espaço Criativo");
@@ -283,7 +289,9 @@ test("the slate text is a palette item dragged onto the board", async ({ page })
   await chip.scrollIntoViewIfNeeded();
   const chipBox = await chip.boundingBox();
   const bearBox = await bear.boundingBox();
-  expect(chipBox.y).toBeGreaterThanOrEqual(bearBox.y + bearBox.height - numberTwo);
+  expect(chipBox.y).toBeGreaterThanOrEqual(
+    bearBox.y + bearBox.height - CHIP_OVERLAP_SLACK_IN_PIXELS,
+  );
   const away = page.getByRole("heading", { name: "Arraste, combine e crie o seu kit" });
   await expect(page.getByRole("textbox", { name: "Recado na arte" })).toHaveCount(0);
   await chip.dragTo(away);
@@ -315,14 +323,18 @@ test("the piece palette closes in three columns", async ({ page }) => {
   }
   const rows = [];
   for (const box of boxes) {
-    const row = rows.find((entry) => Math.abs(entry.top - box.y) < numberFour);
+    const row = rows.find((entry) => Math.abs(entry.top - box.y) < PALETTE_ROW_TOLERANCE_IN_PIXELS);
     if (row) {
       row.count += 1;
     } else {
       rows.push({ count: 1, top: box.y });
     }
   }
-  expect(rows.map((row) => row.count)).toEqual([numberThree, numberThree, numberThree]);
+  expect(rows.map((row) => row.count)).toEqual([
+    PALETTE_COLUMN_COUNT,
+    PALETTE_COLUMN_COUNT,
+    PALETTE_COLUMN_COUNT,
+  ]);
 });
 
 test("steps 01 through 04 and the cart have animation", async ({ page }) => {
@@ -410,8 +422,8 @@ test("scrolling down and back up does not hide revealed text", async ({ page }) 
   await page.goto("/");
   const step = page.getByRole("heading", { name: "Envio" });
   await expect(step).toBeVisible();
-  await page.mouse.wheel(0, numberFourThousand);
-  await page.mouse.wheel(0, numberMinusFourThousand);
+  await page.mouse.wheel(0, SCROLL_WHEEL_DELTA_IN_PIXELS);
+  await page.mouse.wheel(0, SCROLL_WHEEL_REVERSE_IN_PIXELS);
   await step.scrollIntoViewIfNeeded();
   await expect(step).toBeVisible();
 });
@@ -436,8 +448,12 @@ test("the tooltip does not flicker at the target edge", async ({ page }) => {
   await expect(tip).toBeVisible();
   let flips = 0;
   let visible = true;
-  for (let x = Math.floor(box.x + numberFour); x < box.x + box.width - numberFour; x += numberSix) {
-    await page.mouse.move(x, box.y + box.height / numberTwo);
+  for (
+    let x = Math.floor(box.x + HOVER_INSET_IN_PIXELS);
+    x < box.x + box.width - HOVER_INSET_IN_PIXELS;
+    x += HOVER_STEP_IN_PIXELS
+  ) {
+    await page.mouse.move(x, box.y + box.height / CENTER_DIVISOR);
     const now = await tip.isVisible();
     if (now !== visible) {
       flips += 1;
@@ -445,7 +461,7 @@ test("the tooltip does not flicker at the target edge", async ({ page }) => {
     }
   }
   expect(flips).toBeLessThanOrEqual(1);
-  await page.mouse.move(numberEight, numberEight);
+  await page.mouse.move(POINTER_EDGE_IN_PIXELS, POINTER_EDGE_IN_PIXELS);
   await expect(tip).toBeHidden();
 });
 
@@ -492,8 +508,8 @@ test("the name and the age stay on one line", async ({ page }) => {
   const age = page.getByLabel("Idade");
   const nameBox = await name.boundingBox();
   const ageBox = await age.boundingBox();
-  expect(Math.abs(nameBox.y - ageBox.y)).toBeLessThan(numberFour);
-  expect(ageBox.x).toBeGreaterThan(nameBox.x + nameBox.width - numberTwo);
+  expect(Math.abs(nameBox.y - ageBox.y)).toBeLessThan(FIELD_ALIGNMENT_TOLERANCE_IN_PIXELS);
+  expect(ageBox.x).toBeGreaterThan(nameBox.x + nameBox.width - FIELD_GAP_SLACK_IN_PIXELS);
   expect(nameBox.width).toBeGreaterThan(ageBox.width);
 });
 
@@ -518,7 +534,7 @@ test("clearing the cart shows a toast with undo", async ({ page }, information) 
   await expect(opener).toContainText("2");
   await clear.click();
   await expect(toast).toBeVisible();
-  await expect(toast).toBeHidden({ timeout: numberEightThousand });
+  await expect(toast).toBeHidden({ timeout: TOAST_WAIT_IN_MILLISECONDS });
   await expect(opener).toContainText("0");
 });
 
@@ -547,10 +563,10 @@ test("the cart tab opens and closes at the edge", async ({ page }, information) 
   await expect(edge).toBeVisible();
   const box = await edge.boundingBox();
   const view = page.viewportSize();
-  expect(view.width - (box.x + box.width)).toBeLessThanOrEqual(numberTwo);
-  expect(Math.abs(box.y + box.height / numberTwo - view.height / numberTwo)).toBeLessThanOrEqual(
-    numberEight,
-  );
+  expect(view.width - (box.x + box.width)).toBeLessThanOrEqual(EDGE_ALIGNMENT_TOLERANCE_IN_PIXELS);
+  expect(
+    Math.abs(box.y + box.height / CENTER_DIVISOR - view.height / CENTER_DIVISOR),
+  ).toBeLessThanOrEqual(VERTICAL_CENTER_TOLERANCE_IN_PIXELS);
   await edge.click();
   await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeVisible();
   await page.getByRole("button", { name: "Fechar carrinho" }).first().click();

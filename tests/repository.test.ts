@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { commitTypeTokens } from "#source/checks/commit-type.ts";
-import { numberTwo } from "#source/numbers.ts";
 import { repositoryRoot } from "#tests/repository-root.ts";
+const LIST_MARKER_LENGTH = 2;
 
 describe("repository documents", () => {
   test("keeps the commit type list aligned with the enum", () => {
@@ -17,7 +17,7 @@ describe("repository documents", () => {
       .split("\n")
       .map((line) => line.trim())
       .filter((line) => line.startsWith("- "))
-      .map((line) => line.slice(numberTwo).trim());
+      .map((line) => line.slice(LIST_MARKER_LENGTH).trim());
     const tokens = [...commitTypeTokens()];
     tokens.sort((left, right) => (left < right ? -1 : 1));
     expect(items).toEqual(tokens);

@@ -1,5 +1,6 @@
 import { isCopyFile } from "#source/checks/typescript-rules.ts";
-import { numberFour, numberThree } from "#source/numbers.ts";
+const FRONTMATTER_CLOSING_LENGTH = 4;
+const FRONTMATTER_FENCE_LENGTH = 3;
 
 export function markupProblems(filePath: string, text: string): readonly string[] {
   if (isCopyFile(filePath)) {
@@ -26,11 +27,11 @@ export function astroFrontmatter(text: string): string {
   if (!text.startsWith("---")) {
     return "";
   }
-  const end = text.indexOf("\n---", numberThree);
+  const end = text.indexOf("\n---", FRONTMATTER_FENCE_LENGTH);
   if (end === -1) {
     return "";
   }
-  return text.slice(numberThree, end);
+  return text.slice(FRONTMATTER_FENCE_LENGTH, end);
 }
 
 export function blankMarkupLineProblems(filePath: string, text: string): readonly string[] {
@@ -65,11 +66,11 @@ function astroTemplate(text: string): string {
   if (!text.startsWith("---")) {
     return text;
   }
-  const end = text.indexOf("\n---", numberThree);
+  const end = text.indexOf("\n---", FRONTMATTER_FENCE_LENGTH);
   if (end === -1) {
     return text;
   }
-  return text.slice(end + numberFour);
+  return text.slice(end + FRONTMATTER_CLOSING_LENGTH);
 }
 
 function markupBody(filePath: string, text: string): string {
@@ -79,11 +80,11 @@ function markupBody(filePath: string, text: string): string {
   if (!text.startsWith("---")) {
     return text;
   }
-  const end = text.indexOf("\n---", numberThree);
+  const end = text.indexOf("\n---", FRONTMATTER_FENCE_LENGTH);
   if (end === -1) {
     return "";
   }
-  let body = text.slice(end + numberFour);
+  let body = text.slice(end + FRONTMATTER_CLOSING_LENGTH);
   if (body.startsWith("\n")) {
     body = body.slice(1);
   }

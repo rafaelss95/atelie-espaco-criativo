@@ -5,7 +5,10 @@ import {
   commitRangeProblems,
   gitCommandRunner,
 } from "#source/checks/commit-range.ts";
-import { numberFour, numberThree, numberTwo } from "#source/numbers.ts";
+
+const FAILED_PROCESS_STATUS = 2;
+const IGNORED_STDOUT = 4;
+const PARENT_PROCESS_STATUS = 3;
 
 describe("commit range", () => {
   test("accepts an empty log and reports invalid subjects", () => {
@@ -28,15 +31,15 @@ describe("commit range", () => {
     expect(commandOutputFromError("missing")).toEqual({ status: 1, stdout: "" });
     expect(commandOutputFromError(null)).toEqual({ status: 1, stdout: "" });
     expect(commandOutputFromError({})).toEqual({ status: 1, stdout: "" });
-    expect(commandOutputFromError({ status: numberTwo, stdout: "partial" })).toEqual({
-      status: numberTwo,
+    expect(commandOutputFromError({ status: FAILED_PROCESS_STATUS, stdout: "partial" })).toEqual({
+      status: FAILED_PROCESS_STATUS,
       stdout: "partial",
     });
-    expect(commandOutputFromError({ status: "bad", stdout: numberFour })).toEqual({
+    expect(commandOutputFromError({ status: "bad", stdout: IGNORED_STDOUT })).toEqual({
       status: 1,
       stdout: "",
     });
-    const parent = { status: numberThree, stdout: "from-parent" };
+    const parent = { status: PARENT_PROCESS_STATUS, stdout: "from-parent" };
     const child: object = Object.create(parent);
     expect(commandOutputFromError(child)).toEqual({ status: 1, stdout: "" });
   });

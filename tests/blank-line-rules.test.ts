@@ -3,8 +3,8 @@ import {
   blankLineInsideFunctionProblems,
   stripBlankLinesInsideFunctions,
 } from "#source/checks/blank-line-rules.ts";
-import { numberFour } from "#source/numbers.ts";
 
+const EXPECTED_BLANK_LINE_COUNT = 4;
 const filePath = "sample.ts";
 
 test("a blank line inside a function, method, arrow, and test fails", () => {
@@ -37,7 +37,7 @@ test("a blank line inside a function, method, arrow, and test fails", () => {
     "",
   ].join("\n");
   const problems = blankLineInsideFunctionProblems(filePath, source);
-  expect(problems).toHaveLength(numberFour);
+  expect(problems).toHaveLength(EXPECTED_BLANK_LINE_COUNT);
   const stripped = stripBlankLinesInsideFunctions(filePath, source);
   expect(blankLineInsideFunctionProblems(filePath, stripped)).toEqual([]);
   expect(stripped).toContain("function read() {\n  const value = 1;\n  return value;\n}");

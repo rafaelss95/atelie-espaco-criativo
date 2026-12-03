@@ -1,5 +1,5 @@
 import ts from "typescript";
-import { numberThree } from "#source/numbers.ts";
+const FRONTMATTER_FENCE_LENGTH = 3;
 
 type LineSpan = {
   end: number;
@@ -213,11 +213,11 @@ function frontmatterSlice(text: string): FrontmatterSlice | null {
   if (!text.startsWith("---")) {
     return null;
   }
-  const end = text.indexOf("\n---", numberThree);
+  const end = text.indexOf("\n---", FRONTMATTER_FENCE_LENGTH);
   if (end === -1) {
     return null;
   }
-  return { end, start: numberThree, text: text.slice(numberThree, end) };
+  return { end, start: FRONTMATTER_FENCE_LENGTH, text: text.slice(FRONTMATTER_FENCE_LENGTH, end) };
 }
 
 function isScript(filePath: string): boolean {

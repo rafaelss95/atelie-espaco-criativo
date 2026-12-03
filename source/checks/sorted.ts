@@ -3,7 +3,7 @@ import { join } from "node:path";
 import ts from "typescript";
 import { listFiles } from "#source/checks/files.ts";
 import { stripJsonComments } from "#source/checks/oxlint-rules.ts";
-import { numberTwo } from "#source/numbers.ts";
+const LIST_MARKER_LENGTH = 2;
 
 export function checkSorted(root: string): readonly string[] {
   const problems: string[] = [];
@@ -164,7 +164,7 @@ function readmeItems(body: string): string[] {
   for (const line of body.split("\n")) {
     const trimmed = line.trim();
     if (trimmed.startsWith("- ")) {
-      items.push(trimmed.slice(numberTwo).trim());
+      items.push(trimmed.slice(LIST_MARKER_LENGTH).trim());
       continue;
     }
     if (!trimmed.startsWith("|") || trimmed.startsWith("| ---") || trimmed.startsWith("| Source")) {

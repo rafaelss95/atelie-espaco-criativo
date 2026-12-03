@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import { numberNinety } from "#source/numbers.ts";
+const COVERAGE_MINIMUM_IN_PERCENT = 90;
 
 export default defineConfig({
   test: {
@@ -9,10 +9,10 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text"],
       thresholds: {
-        branches: numberNinety,
-        functions: numberNinety,
-        lines: numberNinety,
-        statements: numberNinety,
+        branches: COVERAGE_MINIMUM_IN_PERCENT,
+        functions: COVERAGE_MINIMUM_IN_PERCENT,
+        lines: COVERAGE_MINIMUM_IN_PERCENT,
+        statements: COVERAGE_MINIMUM_IN_PERCENT,
       },
     },
   },

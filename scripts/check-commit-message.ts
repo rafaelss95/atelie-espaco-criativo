@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { commitMessageProblems } from "#source/checks/commit-message.ts";
 import { reportProblems } from "#source/checks/report.ts";
-import { numberTwo } from "#source/numbers.ts";
+const COMMAND_ARGUMENT_INDEX = 2;
 
 function commitText(commandArguments: readonly string[]): string {
   const filePath = commandArguments[0];
@@ -11,4 +11,6 @@ function commitText(commandArguments: readonly string[]): string {
   return process.env["COMMIT_TITLE"] ?? "";
 }
 
-process.exitCode = reportProblems(commitMessageProblems(commitText(process.argv.slice(numberTwo))));
+process.exitCode = reportProblems(
+  commitMessageProblems(commitText(process.argv.slice(COMMAND_ARGUMENT_INDEX))),
+);

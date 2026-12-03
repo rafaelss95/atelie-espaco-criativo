@@ -1,138 +1,227 @@
 import { copy } from "#source/copy.ts";
-import {
-  numberEight,
-  numberEighty,
-  numberEightyMillion,
-  numberEightyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberEleven,
-  numberFifty,
-  numberFiftyEight,
-  numberFiftyFive,
-  numberFiftyFour,
-  numberFiftyMillion,
-  numberFiftyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberFiftySeven,
-  numberFiftyTwo,
-  numberFive,
-  numberFiveHundredSixty,
-  numberFiveHundredTwenty,
-  numberFiveThousand,
-  numberForty,
-  numberFortyEight,
-  numberFortyEightMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberFortyFive,
-  numberFortyMillion,
-  numberFortyNineMillion,
-  numberFortyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberFortySix,
-  numberFortyTwo,
-  numberFour,
-  numberFourHundredEighty,
-  numberFourHundredFifty,
-  numberFourHundredTwenty,
-  numberFourteen,
-  numberMinusEight,
-  numberMinusFour,
-  numberMinusNine,
-  numberMinusSix,
-  numberMinusSixteen,
-  numberMinusTen,
-  numberMinusThree,
-  numberMinusTwelve,
-  numberMinusTwo,
-  numberMinusZeroPointOneFive,
-  numberNineHundred,
-  numberNineHundredEighty,
-  numberNineteenMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberNinety,
-  numberNinetyFive,
-  numberNinetyMillion,
-  numberNinetyNine,
-  numberNinetyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberNinetySeven,
-  numberOneHundred,
-  numberOneHundredEighty,
-  numberOneHundredFiftyTwo,
-  numberOneHundredForty,
-  numberOneHundredSixty,
-  numberOneHundredSixtyFive,
-  numberOneHundredTwenty,
-  numberOneMillion,
-  numberOnePointEight,
-  numberOnePointFive,
-  numberOnePointSix,
-  numberOnePointThree,
-  numberOneThousandSixHundred,
-  numberSeven,
-  numberSevenHundred,
-  numberSeventy,
-  numberSeventyEight,
-  numberSeventyFour,
-  numberSeventyMillion,
-  numberSeventyNine,
-  numberSeventyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberSeventyOne,
-  numberSeventyTwo,
-  numberSix,
-  numberSixteen,
-  numberSixty,
-  numberSixtyEight,
-  numberSixtyFour,
-  numberSixtyMillion,
-  numberSixtyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberSixtySeven,
-  numberSixtySix,
-  numberSixtyTwo,
-  numberTen,
-  numberThirty,
-  numberThirtyEight,
-  numberThirtyFive,
-  numberThirtyFour,
-  numberThirtyMillion,
-  numberThirtyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberThirtyOne,
-  numberThirtySix,
-  numberThirtyThree,
-  numberThree,
-  numberThreeHundred,
-  numberThreeHundredSixty,
-  numberThreeHundredThirtyEight,
-  numberThreePointTwo,
-  numberTwelve,
-  numberTwenty,
-  numberTwentyEight,
-  numberTwentyFive,
-  numberTwentyFour,
-  numberTwentyMillion,
-  numberTwentyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
-  numberTwentyOne,
-  numberTwentySix,
-  numberTwentyTwo,
-  numberTwo,
-  numberTwoHundredEighty,
-  numberTwoHundredFiftyFive,
-  numberTwoHundredSeventy,
-  numberTwoHundredThirtyFive,
-  numberTwoHundredTwenty,
-  numberTwoHundredTwo,
-  numberTwoPointTwo,
-  numberZeroPointFive,
-  numberZeroPointFiveEight,
-  numberZeroPointFourTwo,
-  numberZeroPointNine,
-  numberZeroPointNineSix,
-  numberZeroPointOne,
-  numberZeroPointOneEight,
-  numberZeroPointOneFive,
-  numberZeroPointOneFour,
-  numberZeroPointOneTwo,
-  numberZeroPointSeven,
-  numberZeroPointTwo,
-  numberZeroPointTwoEight,
-  numberZeroPointTwoTwo,
-  numberZeroPointZeroEight,
-} from "#source/numbers.ts";
 
+const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
+const ART_FACE_MID_RATIO = 0.5;
+const ART_FALLBACK_X_IN_PIXELS = 72;
+const ART_FALLBACK_Y_IN_PIXELS = 120;
+const ART_FONT_MINIMUM_IN_PIXELS = 8;
+const ART_FONT_START_IN_PIXELS = 14;
+const ART_NAME_WIDTH_IN_PIXELS = 78;
+const ART_NOTE_WIDTH_IN_PIXELS = 140;
+const ART_VIEWBOX_FALLBACK_IN_PIXELS = 560;
+const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
+const BAHIA_HIGH_FREIGHT = 46;
+const BAHIA_LOW_FREIGHT = 26;
+const BAHIA_POSTAL_MAXIMUM = 48_999_999;
+const BAHIA_POSTAL_MINIMUM = 40_000_000;
+const BLUE_CHANNEL_START = 4;
+const BLUE_HUE_IN_DEGREES = 202;
+const BLUE_HUE_MAXIMUM_IN_DEGREES = 235;
+const BLUE_HUE_MINIMUM_IN_DEGREES = 180;
+const BULK_PACK_QUANTITY = 100;
+const CART_CLOSE_FALLBACK_IN_MILLISECONDS = 700;
+const CART_ROW_STAGGER_IN_MILLISECONDS = 45;
+const CART_ROW_STAGGER_LIMIT = 6;
+const CART_TOAST_HIDE_DELAY_IN_MILLISECONDS = 280;
+const CEARA_HIGH_FREIGHT = 64;
+const CEARA_LOW_FREIGHT = 36;
+const CEARA_POSTAL_MAXIMUM = 69_999_999;
+const CEARA_POSTAL_MINIMUM = 60_000_000;
+const CENTER_DIVISOR = 2;
+const CENTRAL_HIGH_FREIGHT = 64;
+const CENTRAL_LOW_FREIGHT = 36;
+const CENTRAL_POSTAL_MAXIMUM = 79_999_999;
+const CENTRAL_POSTAL_MINIMUM = 70_000_000;
+const CENTS_PER_REAL = 100;
+const CENT_DIGIT_COUNT = 2;
+const CHROMA_HALF_DIVISOR = 2;
+const COARSE_NUDGE_IN_PERCENT = 5;
+const COLOR_CHANNEL_MAXIMUM = 255;
+const COPY_NOTICE_DURATION_IN_MILLISECONDS = 1600;
+const COUPON_CODE_LENGTH = 24;
+const COUPON_FEEDBACK_DELAY_IN_MILLISECONDS = 420;
+const DATE_PART_DIGIT_COUNT = 2;
+const DINO_EYE_RADIUS_IN_PIXELS = 1.3;
+const DINO_EYE_X_IN_PIXELS = 8;
+const DISCOUNT_RATE_IN_PERCENT = 95;
+const DRAG_CLICK_LOCK_IN_MILLISECONDS = 450;
+const DRAG_PREVIEW_FALLBACK_IN_PIXELS = 48;
+const DRAG_START_SLOP_IN_PIXELS = 3;
+const FALLBACK_LINE_WIDTH_IN_PIXELS = 2;
+const FILTER_CARD_STAGGER_IN_MILLISECONDS = 55;
+const FINE_NUDGE_IN_PERCENT = 1.5;
+const FIXED_TIP_GAP_IN_PIXELS = 10;
+const FLOAT_CLEARANCE_IN_PIXELS = 12;
+const FLY_ARC_HEIGHT_IN_PIXELS = 160;
+const FLY_ARC_MINIMUM_IN_PIXELS = 80;
+const FLY_ARC_SPAN_RATIO = 0.22;
+const FLY_CURVE_RATIO = 0.42;
+const FLY_END_OPACITY = 0.15;
+const FLY_MINIMUM_SIZE_IN_PIXELS = 2;
+const FLY_TO_CART_DURATION_IN_MILLISECONDS = 980;
+const FOOTER_HIDE_SLACK_IN_PIXELS = 12;
+const FOOTER_REVEAL_SLACK_IN_PIXELS = 16;
+const FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS = 900;
+const FULL_CIRCLE_IN_DEGREES = 360;
+const GARDEN_CENTER_RADIUS_IN_PIXELS = 2;
+const GARDEN_CENTER_Y_IN_PIXELS = -2;
+const GARDEN_LEAF_DROP_IN_PIXELS = 6;
+const GARDEN_LEAF_RADIUS_IN_PIXELS = 2.2;
+const GARDEN_LEFT_X_IN_PIXELS = -16;
+const GARDEN_LEFT_Y_IN_PIXELS = 2;
+const GARDEN_PETAL_OFFSET_IN_PIXELS = 4;
+const GARDEN_PETAL_RADIUS_IN_PIXELS = 3.2;
+const GARDEN_RIGHT_X_IN_PIXELS = 16;
+const GARDEN_RIGHT_Y_IN_PIXELS = 3;
+const GENDER_LIGHTNESS_LIMIT = 0.9;
+const GENDER_SATURATION_LIMIT = 0.2;
+const GREEN_HUE_IN_DEGREES = 152;
+const GREEN_HUE_MAXIMUM_IN_DEGREES = 165;
+const GREEN_HUE_MINIMUM_IN_DEGREES = 70;
+const HEX_COLOR_LENGTH = 6;
+const HEX_PAIR_LENGTH = 2;
+const HEX_RADIX = 16;
+const HUE_BLUE_SHIFT = 4;
+const HUE_CYAN_LIMIT = 5;
+const HUE_DEGREES_PER_SECTOR = 60;
+const HUE_GREEN_LIMIT = 4;
+const HUE_GREEN_SHIFT = 2;
+const HUE_PAIR_MODULUS = 2;
+const HUE_RED_LIMIT = 2;
+const HUE_SECTOR_COUNT = 6;
+const HUE_YELLOW_LIMIT = 3;
+const LARGE_PACK_QUANTITY = 50;
+const LAST_ZONE_INDEX = 2;
+const LIGHTNESS_DIVISOR = 2;
+const LIGHTNESS_MIDPOINT = 0.5;
+const LIGHTNESS_SCALE = 2;
+const LILAC_HUE_IN_DEGREES = 270;
+const MAXIMUM_DAY = 31;
+const MAXIMUM_ITEM_QUANTITY = 99;
+const MAXIMUM_MONTH = 12;
+const MAXIMUM_STICKER_SCALE = 2;
+const MEDIA_HAVE_CURRENT_DATA = 2;
+const MEDIUM_PACK_QUANTITY = 25;
+const MINAS_HIGH_FREIGHT = 60;
+const MINAS_LOW_FREIGHT = 34;
+const MINAS_POSTAL_MAXIMUM = 39_999_999;
+const MINAS_POSTAL_MINIMUM = 30_000_000;
+const MINIMUM_ART_SIZE_IN_PIXELS = 2;
+const MINIMUM_RASTER_SIZE_IN_PIXELS = 2;
+const MINIMUM_STICKER_SCALE = 0.5;
+const MONTH_SLICE_END = 4;
+const MUTED_SATURATION = 0.12;
+const NEAR_ITEM_SPAN_RATIO = 0.1;
+const NEUTRAL_SATURATION = 0.14;
+const NORTHEAST_HIGH_FREIGHT = 52;
+const NORTHEAST_LOW_FREIGHT = 30;
+const NORTHEAST_POSTAL_MAXIMUM = 59_999_999;
+const NORTHEAST_POSTAL_MINIMUM = 50_000_000;
+const OVERLAP_GAP_IN_PIXELS = -6;
+const OVERLAP_SHARE = 0.18;
+const PAGE_TIP_GAP_IN_PIXELS = 10;
+const PALETTE_DRAG_SLOP_IN_PIXELS = 4;
+const PALE_LIGHTNESS = 0.96;
+const PALE_SATURATION = 0.12;
+const PANEL_CLOSE_DELAY_IN_MILLISECONDS = 40;
+const PANEL_CLOSE_DURATION_IN_MILLISECONDS = 220;
+const PANEL_EXIT_DURATION_IN_MILLISECONDS = 140;
+const PANEL_OPEN_DURATION_IN_MILLISECONDS = 280;
+const PARTY_DATE_DIGIT_COUNT = 8;
+const PARTY_DATE_TEXT_LIMIT = 10;
+const PINK_HUE_WRAP_END_IN_DEGREES = 22;
+const PINK_HUE_WRAP_START_IN_DEGREES = 300;
+const POSITION_SCALE_IN_PERCENT = 100;
+const POSTAL_CODE_DIGIT_COUNT = 8;
+const POSTAL_CODE_PREFIX_LENGTH = 5;
+const PRINCESS_CENTER_RADIUS_IN_PIXELS = 1.8;
+const PRINCESS_GEM_RADIUS_IN_PIXELS = 1.6;
+const PRINCESS_GEM_Y_IN_PIXELS = 2;
+const PRINCESS_LEFT_X_IN_PIXELS = -8;
+const PRINCESS_RIGHT_X_IN_PIXELS = 8;
+const PROCESS_STEP_STAGGER_IN_MILLISECONDS = 140;
+const PRODUCT_ART_DELAY_IN_MILLISECONDS = 30;
+const QUANTITY_BUBBLE_INSET_IN_PIXELS = 58;
+const REVEAL_STEP_DELAY_IN_MILLISECONDS = 90;
+const REVEAL_STEP_DELAY_LIMIT_IN_MILLISECONDS = 450;
+const REVEAL_VISIBILITY_RATIO = 0.12;
+const RIO_GRANDE_HIGH_FREIGHT = 74;
+const RIO_GRANDE_LOW_FREIGHT = 42;
+const RIO_GRANDE_POSTAL_MAXIMUM = 99_999_999;
+const RIO_GRANDE_POSTAL_MINIMUM = 90_000_000;
+const RIO_HIGH_FREIGHT = 62;
+const RIO_LOW_FREIGHT = 36;
+const RIO_POSTAL_MAXIMUM = 29_999_999;
+const RIO_POSTAL_MINIMUM = 20_000_000;
+const ROSE_HUE_IN_DEGREES = 338;
+const ROW_BAND_RATIO = 0.14;
+const SAFARI_FACE_RADIUS_IN_PIXELS = 7;
+const SAFARI_FACE_Y_IN_PIXELS = 6;
+const SAFARI_SPOT_LEFT_X_IN_PIXELS = -10;
+const SAFARI_SPOT_LEFT_Y_IN_PIXELS = -4;
+const SAFARI_SPOT_RADIUS_IN_PIXELS = 3;
+const SAFARI_SPOT_RIGHT_X_IN_PIXELS = 11;
+const SAFARI_SPOT_RIGHT_Y_IN_PIXELS = -3;
+const SAFARI_SPOT_TOP_LEFT_X_IN_PIXELS = -3;
+const SAFARI_SPOT_TOP_RIGHT_X_IN_PIXELS = 5;
+const SAFARI_SPOT_TOP_Y_IN_PIXELS = -9;
+const SAO_PAULO_HIGH_FREIGHT = 68;
+const SAO_PAULO_LOW_FREIGHT = 38;
+const SAO_PAULO_POSTAL_MAXIMUM = 19_999_999;
+const SAO_PAULO_POSTAL_MINIMUM = 1_000_000;
+const SCALE_STEP = 0.15;
+const SCALE_STEP_DOWN = -0.15;
+const SCROLL_ANCHOR_GAP_IN_PIXELS = 16;
+const SCROLL_END_SLACK_IN_PIXELS = 8;
+const SELECTION_VIBRATION_IN_MILLISECONDS = 12;
+const SERGIPE_HIGH_FREIGHT = 36;
+const SERGIPE_LOW_FREIGHT = 20;
+const SERGIPE_POSTAL_MAXIMUM = 49_999_999;
+const SERGIPE_POSTAL_MINIMUM = 49_000_000;
+const SLOT_BOTTOM_Y_IN_PERCENT = 71;
+const SLOT_HIGH_Y_IN_PERCENT = 35;
+const SLOT_LEFT_X_IN_PERCENT = 33;
+const SLOT_LOW_Y_IN_PERCENT = 66;
+const SLOT_MID_Y_IN_PERCENT = 45;
+const SLOT_OUTER_LEFT_X_IN_PERCENT = 21;
+const SLOT_OUTER_RIGHT_X_IN_PERCENT = 79;
+const SLOT_OUTER_Y_IN_PERCENT = 57;
+const SLOT_RAISED_Y_IN_PERCENT = 54;
+const SLOT_RIGHT_X_IN_PERCENT = 67;
+const SMALL_PACK_QUANTITY = 10;
+const SOUTH_HIGH_FREIGHT = 70;
+const SOUTH_LOW_FREIGHT = 40;
+const SOUTH_POSTAL_MAXIMUM = 89_999_999;
+const SOUTH_POSTAL_MINIMUM = 80_000_000;
+const STAGE_CENTER_IN_PERCENT = 50;
+const STAGE_EDGE_PADDING_IN_PIXELS = 6;
+const STAGE_HORIZONTAL_INSET_IN_PERCENT = 3;
+const STAGE_HORIZONTAL_LIMIT_IN_PERCENT = 97;
+const STAGE_VERTICAL_INSET_IN_PERCENT = 5;
+const STAGE_VERTICAL_LIMIT_IN_PERCENT = 95;
+const STATE_CODE_LENGTH = 2;
+const STICKER_RASTER_FALLBACK_IN_PIXELS = 160;
+const THEME_TRANSITION_DELAY_IN_MILLISECONDS = 520;
+const TIP_CLEARANCE_IN_PIXELS = 16;
+const TIP_FALLBACK_HEIGHT_IN_PIXELS = 28;
+const TIP_HIDE_DELAY_IN_MILLISECONDS = 160;
+const TOUCH_FINGER_OFFSET_IN_PIXELS = 54;
+const UNDO_DURATION_IN_MILLISECONDS = 5000;
+const UNICORN_LEFT_RADIUS_IN_PIXELS = 5;
+const UNICORN_LEFT_X_IN_PIXELS = -12;
+const UNICORN_LEFT_Y_IN_PIXELS = 4;
+const UNICORN_RIGHT_RADIUS_IN_PIXELS = 4;
+const UNICORN_RIGHT_X_IN_PIXELS = 12;
+const UNICORN_RIGHT_Y_IN_PIXELS = 6;
+const WASH_CENTER_X_RATIO = 0.28;
+const WASH_CENTER_Y_RATIO = 0.18;
+const WASH_COLOR_STOP = 0.58;
+const WASH_SATURATION_FLOOR = 0.08;
+const WASH_SATURATION_MAXIMUM = 0.7;
+const WASH_SATURATION_MINIMUM = 0.2;
+const YEAR_SLICE_END = 6;
+const ZONE_FAR_SPLIT_IN_PERCENT = 66;
+const ZONE_SPLIT_IN_PERCENT = 34;
 const createdElement = document.createElement.bind(document);
 document.createElement = (tag: string, options?: ElementCreationOptions) => {
   const element = createdElement(tag, options);
@@ -270,7 +359,7 @@ function startShop() {
       window.setTimeout(() => {
         document.documentElement.classList.remove("theme-anim");
         themeToggle.classList.remove("is-switching");
-      }, numberFiveHundredTwenty);
+      }, THEME_TRANSITION_DELAY_IN_MILLISECONDS);
     }
   });
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
@@ -293,7 +382,7 @@ function startShop() {
         pending.catch(() => {});
       }
     };
-    if (heroMotion.readyState >= numberTwo) {
+    if (heroMotion.readyState >= MEDIA_HAVE_CURRENT_DATA) {
       playHero();
     } else {
       heroMotion.addEventListener("loadeddata", playHero, { once: true });
@@ -323,7 +412,8 @@ function startShop() {
     });
     const scroller = document.querySelector("main");
     const nearBottom = scroller
-      ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - numberEight
+      ? scroller.scrollTop + scroller.clientHeight >=
+        scroller.scrollHeight - SCROLL_END_SLACK_IN_PIXELS
       : false;
     if (nearBottom && spySections.length) {
       current = spySections[spySections.length - 1];
@@ -374,7 +464,11 @@ function startShop() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const header = document.querySelector(".header");
     const offset = header ? header.offsetHeight : 0;
-    const top = scroller.scrollTop + target.getBoundingClientRect().top - offset - numberSixteen;
+    const top =
+      scroller.scrollTop +
+      target.getBoundingClientRect().top -
+      offset -
+      SCROLL_ANCHOR_GAP_IN_PIXELS;
     scroller.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
   });
   const revealElements = document.querySelectorAll(".reveal");
@@ -449,15 +543,18 @@ function startShop() {
               !element.style.getPropertyValue("--reveal-delay")
             ) {
               const delay = element.classList.contains("process-card")
-                ? processOrder++ * numberOneHundredForty
-                : Math.min(order++ * numberNinety, numberFourHundredFifty);
+                ? processOrder++ * PROCESS_STEP_STAGGER_IN_MILLISECONDS
+                : Math.min(
+                    order++ * REVEAL_STEP_DELAY_IN_MILLISECONDS,
+                    REVEAL_STEP_DELAY_LIMIT_IN_MILLISECONDS,
+                  );
               element.style.setProperty("--reveal-delay", `${delay}ms`);
             }
             element.classList.add(shown);
             revealObserver.unobserve(element);
           });
       },
-      { threshold: numberZeroPointOneTwo, rootMargin: copy.text.t0511 },
+      { threshold: REVEAL_VISIBILITY_RATIO, rootMargin: copy.text.t0511 },
     );
     revealElements.forEach((element) => revealObserver.observe(element));
     document.querySelectorAll(".reveal-item").forEach((element) => revealObserver.observe(element));
@@ -478,7 +575,7 @@ function startShop() {
         card.hidden = false;
         card.classList.remove("is-filtering");
         void card.offsetWidth;
-        card.style.animationDelay = `${visibleIndex * numberFiftyFive}ms`;
+        card.style.animationDelay = `${visibleIndex * FILTER_CARD_STAGGER_IN_MILLISECONDS}ms`;
         card.classList.add("is-filtering");
         visibleIndex++;
       } else {
@@ -562,7 +659,7 @@ function startShop() {
       }
       window.setTimeout(() => {
         button.textContent = label;
-      }, numberOneThousandSixHundred);
+      }, COPY_NOTICE_DURATION_IN_MILLISECONDS);
     });
   });
   const composerStage = document.getElementById("composer-stage");
@@ -576,16 +673,16 @@ function startShop() {
     const history = [];
     const MAX_HISTORY = 30;
     const SLOTS = [
-      [numberFifty, numberFiftyFour],
-      [numberThirtyThree, numberFortyFive],
-      [numberSixtySeven, numberFortyFive],
-      [numberThirtyThree, numberSixtySix],
-      [numberSixtySeven, numberSixtySix],
-      [numberFifty, numberThirtyFive],
-      [numberFifty, numberSeventyOne],
-      [numberTwentyOne, numberFiftySeven],
-      [numberSeventyNine, numberFiftySeven],
-      [numberFifty, numberFifty],
+      [STAGE_CENTER_IN_PERCENT, SLOT_RAISED_Y_IN_PERCENT],
+      [SLOT_LEFT_X_IN_PERCENT, SLOT_MID_Y_IN_PERCENT],
+      [SLOT_RIGHT_X_IN_PERCENT, SLOT_MID_Y_IN_PERCENT],
+      [SLOT_LEFT_X_IN_PERCENT, SLOT_LOW_Y_IN_PERCENT],
+      [SLOT_RIGHT_X_IN_PERCENT, SLOT_LOW_Y_IN_PERCENT],
+      [STAGE_CENTER_IN_PERCENT, SLOT_HIGH_Y_IN_PERCENT],
+      [STAGE_CENTER_IN_PERCENT, SLOT_BOTTOM_Y_IN_PERCENT],
+      [SLOT_OUTER_LEFT_X_IN_PERCENT, SLOT_OUTER_Y_IN_PERCENT],
+      [SLOT_OUTER_RIGHT_X_IN_PERCENT, SLOT_OUTER_Y_IN_PERCENT],
+      [STAGE_CENTER_IN_PERCENT, STAGE_CENTER_IN_PERCENT],
     ];
     let spawnIndex = 0;
     const BACKGROUND_LABELS = {
@@ -633,7 +730,7 @@ function startShop() {
       if (!actions) {
         return;
       }
-      actions.classList.toggle("is-below", item.y < numberTwentySix);
+      actions.classList.toggle("is-below", item.y < ACTIONS_BELOW_LIMIT_IN_PERCENT);
       actions.style.setProperty("--action-shift", "0px");
       if (!element.classList.contains("is-selected")) {
         return;
@@ -641,10 +738,10 @@ function startShop() {
       const stageRect = composerStage.getBoundingClientRect();
       const rect = actions.getBoundingClientRect();
       let shift = 0;
-      if (rect.left < stageRect.left + numberSix) {
-        shift = stageRect.left + numberSix - rect.left;
-      } else if (rect.right > stageRect.right - numberSix) {
-        shift = stageRect.right - numberSix - rect.right;
+      if (rect.left < stageRect.left + STAGE_EDGE_PADDING_IN_PIXELS) {
+        shift = stageRect.left + STAGE_EDGE_PADDING_IN_PIXELS - rect.left;
+      } else if (rect.right > stageRect.right - STAGE_EDGE_PADDING_IN_PIXELS) {
+        shift = stageRect.right - STAGE_EDGE_PADDING_IN_PIXELS - rect.right;
       }
       actions.style.setProperty("--action-shift", `${shift / (item.scale || 1)}px`);
       if (tipButton && actions.contains(tipButton)) {
@@ -667,8 +764,10 @@ function startShop() {
       }
       const below = tipButton.closest(".item-actions")?.classList.contains("is-below");
       fixedTip.dataset.position = below ? "bottom" : "top";
-      fixedTip.style.left = `${rect.left + rect.width / numberTwo}px`;
-      fixedTip.style.top = below ? `${rect.bottom + numberTen}px` : `${rect.top - numberTen}px`;
+      fixedTip.style.left = `${rect.left + rect.width / CENTER_DIVISOR}px`;
+      fixedTip.style.top = below
+        ? `${rect.bottom + FIXED_TIP_GAP_IN_PIXELS}px`
+        : `${rect.top - FIXED_TIP_GAP_IN_PIXELS}px`;
     }
     function showFixedTip(button) {
       tipButton = button;
@@ -815,7 +914,7 @@ function startShop() {
         return;
       }
       snapshot();
-      item.scale = clamp(item.scale + delta, numberZeroPointFive, numberTwo);
+      item.scale = clamp(item.scale + delta, MINIMUM_STICKER_SCALE, MAXIMUM_STICKER_SCALE);
       element.style.setProperty("--scale", item.scale);
       positionActions(item, element);
       updateSend();
@@ -918,7 +1017,7 @@ function startShop() {
           }
           const dx = ev.clientX - startX;
           const dy = ev.clientY - startY;
-          if (!moved && Math.hypot(dx, dy) < numberThree) {
+          if (!moved && Math.hypot(dx, dy) < DRAG_START_SLOP_IN_PIXELS) {
             return;
           }
           if (!moved) {
@@ -929,14 +1028,14 @@ function startShop() {
           if (group) {
             group.forEach((part) => {
               part.entry.x = clamp(
-                part.x + (dx / rect.width) * numberOneHundred,
-                numberThree,
-                numberNinetySeven,
+                part.x + (dx / rect.width) * POSITION_SCALE_IN_PERCENT,
+                STAGE_HORIZONTAL_INSET_IN_PERCENT,
+                STAGE_HORIZONTAL_LIMIT_IN_PERCENT,
               );
               part.entry.y = clamp(
-                part.y + (dy / rect.height) * numberOneHundred,
-                numberFive,
-                numberNinetyFive,
+                part.y + (dy / rect.height) * POSITION_SCALE_IN_PERCENT,
+                STAGE_VERTICAL_INSET_IN_PERCENT,
+                STAGE_VERTICAL_LIMIT_IN_PERCENT,
               );
               if (!part.element) {
                 return;
@@ -947,14 +1046,14 @@ function startShop() {
             return;
           }
           item.x = clamp(
-            originX + (dx / rect.width) * numberOneHundred,
-            numberThree,
-            numberNinetySeven,
+            originX + (dx / rect.width) * POSITION_SCALE_IN_PERCENT,
+            STAGE_HORIZONTAL_INSET_IN_PERCENT,
+            STAGE_HORIZONTAL_LIMIT_IN_PERCENT,
           );
           item.y = clamp(
-            originY + (dy / rect.height) * numberOneHundred,
-            numberFive,
-            numberNinetyFive,
+            originY + (dy / rect.height) * POSITION_SCALE_IN_PERCENT,
+            STAGE_VERTICAL_INSET_IN_PERCENT,
+            STAGE_VERTICAL_LIMIT_IN_PERCENT,
           );
           element.style.left = `${item.x}%`;
           element.style.top = `${item.y}%`;
@@ -982,7 +1081,7 @@ function startShop() {
         if (event.target !== element) {
           return;
         }
-        const step = event.shiftKey ? numberFive : numberOnePointFive;
+        const step = event.shiftKey ? COARSE_NUDGE_IN_PERCENT : FINE_NUDGE_IN_PERCENT;
         const moves = {
           ArrowLeft: [-step, 0],
           ArrowRight: [step, 0],
@@ -992,8 +1091,16 @@ function startShop() {
         if (moves[event.key]) {
           event.preventDefault();
           snapshot();
-          item.x = clamp(item.x + moves[event.key][0], numberThree, numberNinetySeven);
-          item.y = clamp(item.y + moves[event.key][1], numberFive, numberNinetyFive);
+          item.x = clamp(
+            item.x + moves[event.key][0],
+            STAGE_HORIZONTAL_INSET_IN_PERCENT,
+            STAGE_HORIZONTAL_LIMIT_IN_PERCENT,
+          );
+          item.y = clamp(
+            item.y + moves[event.key][1],
+            STAGE_VERTICAL_INSET_IN_PERCENT,
+            STAGE_VERTICAL_LIMIT_IN_PERCENT,
+          );
           element.style.left = `${item.x}%`;
           element.style.top = `${item.y}%`;
           select(item.id);
@@ -1002,9 +1109,9 @@ function startShop() {
           event.preventDefault();
           removeItem(item);
         } else if (event.key === "+" || event.key === "=") {
-          scaleItem(item, numberZeroPointOneFive);
+          scaleItem(item, SCALE_STEP);
         } else if (event.key === "-") {
-          scaleItem(item, numberMinusZeroPointOneFive);
+          scaleItem(item, SCALE_STEP_DOWN);
         }
       });
       actions.addEventListener("click", (event) => {
@@ -1016,7 +1123,7 @@ function startShop() {
         if (action === "delete") {
           removeItem(item);
         } else {
-          scaleItem(item, action === "inc" ? numberZeroPointOneFive : numberMinusZeroPointOneFive);
+          scaleItem(item, action === "inc" ? SCALE_STEP : SCALE_STEP_DOWN);
         }
       });
       return element;
@@ -1033,8 +1140,14 @@ function startShop() {
         label: data.label || "",
         text: data.text || "",
         color: elementColor,
-        x: x === undefined ? slot[0] : clamp(x, numberThree, numberNinetySeven),
-        y: y === undefined ? slot[1] : clamp(y, numberFive, numberNinetyFive),
+        x:
+          x === undefined
+            ? slot[0]
+            : clamp(x, STAGE_HORIZONTAL_INSET_IN_PERCENT, STAGE_HORIZONTAL_LIMIT_IN_PERCENT),
+        y:
+          y === undefined
+            ? slot[1]
+            : clamp(y, STAGE_VERTICAL_INSET_IN_PERCENT, STAGE_VERTICAL_LIMIT_IN_PERCENT),
         scale: 1,
       };
       spawnIndex++;
@@ -1097,27 +1210,29 @@ function startShop() {
       return `${item.label} (${color})`;
     }
     function zoneName(x, y) {
-      const col = x < numberThirtyFour ? 0 : x > numberSixtySix ? numberTwo : 1;
-      const row = y < numberThirtyFour ? 0 : y > numberSixtySix ? numberTwo : 1;
+      const col =
+        x < ZONE_SPLIT_IN_PERCENT ? 0 : x > ZONE_FAR_SPLIT_IN_PERCENT ? LAST_ZONE_INDEX : 1;
+      const row =
+        y < ZONE_SPLIT_IN_PERCENT ? 0 : y > ZONE_FAR_SPLIT_IN_PERCENT ? LAST_ZONE_INDEX : 1;
       if (row === 1 && col === 1) {
         return copy.text.t0625;
       }
       if (row === 0 && col === 0) {
         return copy.text.t0626;
       }
-      if (row === 0 && col === numberTwo) {
+      if (row === 0 && col === LAST_ZONE_INDEX) {
         return copy.text.t0627;
       }
-      if (row === numberTwo && col === 0) {
+      if (row === LAST_ZONE_INDEX && col === 0) {
         return copy.text.t0628;
       }
-      if (row === numberTwo && col === numberTwo) {
+      if (row === LAST_ZONE_INDEX && col === LAST_ZONE_INDEX) {
         return copy.text.t0629;
       }
       if (row === 0) {
         return copy.text.t0630;
       }
-      if (row === numberTwo) {
+      if (row === LAST_ZONE_INDEX) {
         return copy.text.t0631;
       }
       return col === 0 ? copy.text.t0632 : copy.text.t0633;
@@ -1136,7 +1251,7 @@ function startShop() {
     function overlapShare(a, b) {
       const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
       const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      if (width <= numberTwo || height <= numberTwo) {
+      if (width <= MINIMUM_ART_SIZE_IN_PIXELS || height <= MINIMUM_ART_SIZE_IN_PIXELS) {
         return 0;
       }
       const smaller = Math.min(a.width * a.height, b.width * b.height);
@@ -1156,17 +1271,18 @@ function startShop() {
           return;
         }
         const share = overlapShare(box, otherBox);
-        if (share >= numberZeroPointOneEight && (!over || share > over.share)) {
+        if (share >= OVERLAP_SHARE && (!over || share > over.share)) {
           over = { index, share };
           return;
         }
         const sameRow =
           Math.abs(
-            (box.top + box.bottom) / numberTwo - (otherBox.top + otherBox.bottom) / numberTwo,
+            (box.top + box.bottom) / CENTER_DIVISOR -
+              (otherBox.top + otherBox.bottom) / CENTER_DIVISOR,
           ) <
-          stage.height * numberZeroPointOneFour;
+          stage.height * ROW_BAND_RATIO;
         const gap = Math.max(otherBox.left - box.right, box.left - otherBox.right);
-        const near = gap >= numberMinusSix && gap < stage.width * numberZeroPointOne;
+        const near = gap >= OVERLAP_GAP_IN_PIXELS && gap < stage.width * NEAR_ITEM_SPAN_RATIO;
         if (!over && sameRow && near) {
           beside = { index };
         }
@@ -1210,8 +1326,8 @@ function startShop() {
     function stagePointToPercent(clientX, clientY) {
       const rect = composerStage.getBoundingClientRect();
       return [
-        ((clientX - rect.left) / rect.width) * numberOneHundred,
-        ((clientY - rect.top) / rect.height) * numberOneHundred,
+        ((clientX - rect.left) / rect.width) * POSITION_SCALE_IN_PERCENT,
+        ((clientY - rect.top) / rect.height) * POSITION_SCALE_IN_PERCENT,
       ];
     }
     function isOverStage(clientX, clientY) {
@@ -1238,7 +1354,7 @@ function startShop() {
     function startTouchDrag(button, startEvent) {
       const HOLD_MS = 180;
       const SLOP = 10;
-      const FINGER_OFFSET = startEvent.pointerType === "touch" ? numberFiftyFour : 0;
+      const FINGER_OFFSET = startEvent.pointerType === "touch" ? TOUCH_FINGER_OFFSET_IN_PIXELS : 0;
       const pointerId = startEvent.pointerId;
       const startX = startEvent.clientX;
       const startY = startEvent.clientY;
@@ -1274,7 +1390,7 @@ function startShop() {
         try {
           button.setPointerCapture(pointerId);
         } catch {}
-        navigator.vibrate?.(numberTwelve);
+        navigator.vibrate?.(SELECTION_VIBRATION_IN_MILLISECONDS);
         placeGhost(startX, startY);
       };
       const cleanup = () => {
@@ -1306,7 +1422,7 @@ function startShop() {
           return;
         }
         if (active) {
-          suppressClickUntil = performance.now() + numberFourHundredFifty;
+          suppressClickUntil = performance.now() + DRAG_CLICK_LOCK_IN_MILLISECONDS;
           if (over) {
             const [px, py] = stagePointToPercent(ev.clientX, ev.clientY - FINGER_OFFSET);
             addItem(data, px, py);
@@ -1357,8 +1473,8 @@ function startShop() {
         if (image) {
           event.dataTransfer.setDragImage(
             image,
-            (image.width || numberFortyEight) / numberTwo,
-            (image.height || numberFortyEight) / numberTwo,
+            (image.width || DRAG_PREVIEW_FALLBACK_IN_PIXELS) / CENTER_DIVISOR,
+            (image.height || DRAG_PREVIEW_FALLBACK_IN_PIXELS) / CENTER_DIVISOR,
           );
         }
       });
@@ -1426,7 +1542,7 @@ function startShop() {
         }
         const dx = ev.clientX - startX;
         const dy = ev.clientY - startY;
-        if (!dragged && Math.hypot(dx, dy) < numberFour) {
+        if (!dragged && Math.hypot(dx, dy) < PALETTE_DRAG_SLOP_IN_PIXELS) {
           return;
         }
         dragged = true;
@@ -1544,7 +1660,7 @@ function startShop() {
     };
     function nearestStickerColor(hex) {
       const [hue, sat] = hslFromHex(hex);
-      if (sat < numberZeroPointOneTwo) {
+      if (sat < MUTED_SATURATION) {
         return "rosa";
       }
       let best = "rosa";
@@ -1553,7 +1669,7 @@ function startShop() {
         const [target] = hslFromHex(value);
         const dist = Math.min(
           Math.abs(hue - target),
-          numberThreeHundredSixty - Math.abs(hue - target),
+          FULL_CIRCLE_IN_DEGREES - Math.abs(hue - target),
         );
         if (dist < bestDist) {
           best = name;
@@ -1564,21 +1680,21 @@ function startShop() {
     }
     function nearestStageBackground(hex) {
       const [hue, sat] = hslFromHex(hex);
-      if (sat < numberZeroPointOneFour) {
+      if (sat < NEUTRAL_SATURATION) {
         return "neutro";
       }
       const names = {
-        rosa: numberThreeHundredThirtyEight,
-        azul: numberTwoHundredTwo,
-        verde: numberOneHundredFiftyTwo,
-        lilas: numberTwoHundredSeventy,
+        rosa: ROSE_HUE_IN_DEGREES,
+        azul: BLUE_HUE_IN_DEGREES,
+        verde: GREEN_HUE_IN_DEGREES,
+        lilas: LILAC_HUE_IN_DEGREES,
       };
       let best = "rosa";
       let bestDist = 999;
       Object.entries(names).forEach(([name, target]) => {
         const dist = Math.min(
           Math.abs(hue - target),
-          numberThreeHundredSixty - Math.abs(hue - target),
+          FULL_CIRCLE_IN_DEGREES - Math.abs(hue - target),
         );
         if (dist < bestDist) {
           best = name;
@@ -1663,18 +1779,18 @@ function startShop() {
       const stops =
         STAGE_BACKGROUNDS[theme][composerStage.dataset.background || "rosa"] ||
         STAGE_BACKGROUNDS[theme].rosa;
-      const cx = width * numberZeroPointTwoEight;
-      const cy = height * numberZeroPointOneEight;
+      const cx = width * WASH_CENTER_X_RATIO;
+      const cy = height * WASH_CENTER_Y_RATIO;
       const radius = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy));
       const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
       gradient.addColorStop(0, stops[0]);
-      gradient.addColorStop(numberZeroPointFiveEight, stops[1]);
+      gradient.addColorStop(WASH_COLOR_STOP, stops[1]);
       gradient.addColorStop(1, stops[2]);
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
     }
     function roundPill(ctx, x, y, width, height) {
-      const radius = height / numberTwo;
+      const radius = height / CENTER_DIVISOR;
       ctx.beginPath();
       ctx.moveTo(x + radius, y);
       ctx.arcTo(x + width, y, x + width, y + height, radius);
@@ -1692,8 +1808,8 @@ function startShop() {
       const scale = item.scale || 1;
       ctx.save();
       ctx.translate(
-        (item.x / numberOneHundred) * stage.width,
-        (item.y / numberOneHundred) * stage.height,
+        (item.x / POSITION_SCALE_IN_PERCENT) * stage.width,
+        (item.y / POSITION_SCALE_IN_PERCENT) * stage.height,
       );
       ctx.scale(scale, scale);
       ctx.shadowColor = copy.text.t0538;
@@ -1705,11 +1821,11 @@ function startShop() {
         const style = getComputedStyle(span);
         const width = box.width / scale;
         const height = box.height / scale;
-        roundPill(ctx, -width / numberTwo, -height / numberTwo, width, height);
+        roundPill(ctx, -width / CENTER_DIVISOR, -height / CENTER_DIVISOR, width, height);
         ctx.fillStyle = style.backgroundColor;
         ctx.fill();
         ctx.shadowColor = "transparent";
-        ctx.lineWidth = parseFloat(style.borderTopWidth) || numberTwo;
+        ctx.lineWidth = parseFloat(style.borderTopWidth) || FALLBACK_LINE_WIDTH_IN_PIXELS;
         ctx.strokeStyle = style.borderTopColor;
         ctx.stroke();
         ctx.fillStyle = style.color;
@@ -1727,7 +1843,7 @@ function startShop() {
         const height = box.height / scale;
         const drawable = rasterReady.get(item.src);
         if (width > 1 && height > 1 && drawable) {
-          ctx.drawImage(drawable, -width / numberTwo, -height / numberTwo, width, height);
+          ctx.drawImage(drawable, -width / CENTER_DIVISOR, -height / CENTER_DIVISOR, width, height);
         }
       }
       ctx.restore();
@@ -1761,8 +1877,8 @@ function startShop() {
               stickerImage.src = url;
               await stickerImage.decode();
               const raster = document.createElement("canvas");
-              raster.width = stickerImage.naturalWidth || numberOneHundredSixty;
-              raster.height = stickerImage.naturalHeight || numberOneHundredSixty;
+              raster.width = stickerImage.naturalWidth || STICKER_RASTER_FALLBACK_IN_PIXELS;
+              raster.height = stickerImage.naturalHeight || STICKER_RASTER_FALLBACK_IN_PIXELS;
               raster.getContext("2d").drawImage(stickerImage, 0, 0, raster.width, raster.height);
               rasterReady.set(src, raster);
               return raster;
@@ -1787,7 +1903,7 @@ function startShop() {
     function stageCanvas() {
       const width = composerStage.offsetWidth || composerStage.getBoundingClientRect().width;
       const height = composerStage.offsetHeight || composerStage.getBoundingClientRect().height;
-      if (width < numberTwo || height < numberTwo) {
+      if (width < MINIMUM_RASTER_SIZE_IN_PIXELS || height < MINIMUM_RASTER_SIZE_IN_PIXELS) {
         return null;
       }
       const pixelRatio = 2;
@@ -1940,7 +2056,9 @@ function startShop() {
       running = details.animate(
         { height: [`${startHeight}px`, `${endHeight}px`] },
         {
-          duration: expanded ? numberTwoHundredEighty : numberTwoHundredTwenty,
+          duration: expanded
+            ? PANEL_OPEN_DURATION_IN_MILLISECONDS
+            : PANEL_CLOSE_DURATION_IN_MILLISECONDS,
           easing: copy.text.t0544,
         },
       );
@@ -1950,12 +2068,12 @@ function startShop() {
           : { opacity: [1, 0], transform: ["translateY(0)", "translateY(-4px)"] },
         expanded
           ? {
-              duration: numberTwoHundredTwenty,
-              delay: numberForty,
+              duration: PANEL_CLOSE_DURATION_IN_MILLISECONDS,
+              delay: PANEL_CLOSE_DELAY_IN_MILLISECONDS,
               easing: "ease-out",
               fill: "backwards",
             }
-          : { duration: numberOneHundredForty, easing: "ease-in", fill: "forwards" },
+          : { duration: PANEL_EXIT_DURATION_IN_MILLISECONDS, easing: "ease-in", fill: "forwards" },
       );
       running.onfinish = finish;
     };
@@ -1981,41 +2099,41 @@ function startShop() {
   const partyDateInput = document.getElementById("data_evento");
   const partyDateHint = document.getElementById("data_evento_hint");
   function maskPartyDate(raw) {
-    let digits = raw.replace(/\D/g, "").slice(0, numberEight);
+    let digits = raw.replace(/\D/g, "").slice(0, PARTY_DATE_DIGIT_COUNT);
     if (digits.length && digits[0] > "3") {
       digits = `0${digits}`;
     }
-    let day = digits.slice(0, numberTwo);
-    let rest = digits.slice(numberTwo);
-    if (day.length === numberTwo) {
+    let day = digits.slice(0, DATE_PART_DIGIT_COUNT);
+    let rest = digits.slice(DATE_PART_DIGIT_COUNT);
+    if (day.length === DATE_PART_DIGIT_COUNT) {
       const dayNumber = Number(day);
       if (dayNumber < 1) {
         day = "01";
-      } else if (dayNumber > numberThirtyOne) {
+      } else if (dayNumber > MAXIMUM_DAY) {
         day = "31";
       }
     }
     if (rest.length && rest[0] > "1") {
       rest = `0${rest}`;
     }
-    let month = rest.slice(0, numberTwo);
-    const year = rest.slice(numberTwo, numberSix);
-    if (month.length === numberTwo) {
+    let month = rest.slice(0, DATE_PART_DIGIT_COUNT);
+    const year = rest.slice(DATE_PART_DIGIT_COUNT, YEAR_SLICE_END);
+    if (month.length === DATE_PART_DIGIT_COUNT) {
       const monthNumber = Number(month);
       if (monthNumber < 1) {
         month = "01";
-      } else if (monthNumber > numberTwelve) {
+      } else if (monthNumber > MAXIMUM_MONTH) {
         month = "12";
       }
     }
     let text = day;
-    if (month.length || digits.length > numberTwo) {
+    if (month.length || digits.length > DATE_PART_DIGIT_COUNT) {
       text += `/${month}`;
     }
-    if (year.length || rest.length > numberTwo) {
+    if (year.length || rest.length > DATE_PART_DIGIT_COUNT) {
       text += `/${year}`;
     }
-    return text.slice(0, numberTen);
+    return text.slice(0, PARTY_DATE_TEXT_LIMIT);
   }
   function partyDateMessage(value) {
     if (!value) {
@@ -2028,7 +2146,7 @@ function startShop() {
     const day = Number(match[1]);
     const month = Number(match[2]);
     const year = Number(match[3]);
-    if (month < 1 || month > numberTwelve || day < 1) {
+    if (month < 1 || month > MAXIMUM_MONTH || day < 1) {
       return copy.text.t0546;
     }
     const maxDay = new Date(year, month, 0).getDate();
@@ -2064,11 +2182,11 @@ function startShop() {
   };
   let cepLookupToken = 0;
   function maskCep(raw) {
-    const digits = raw.replace(/\D/g, "").slice(0, numberEight);
-    if (digits.length <= numberFive) {
+    const digits = raw.replace(/\D/g, "").slice(0, POSTAL_CODE_DIGIT_COUNT);
+    if (digits.length <= POSTAL_CODE_PREFIX_LENGTH) {
       return digits;
     }
-    return `${digits.slice(0, numberFive)}-${digits.slice(numberFive)}`;
+    return `${digits.slice(0, POSTAL_CODE_PREFIX_LENGTH)}-${digits.slice(POSTAL_CODE_PREFIX_LENGTH)}`;
   }
   function addressFromPayload(data, source) {
     if (!data || typeof data !== "object") {
@@ -2123,7 +2241,7 @@ function startShop() {
         return;
       }
       const value = (address[key] || "").trim();
-      input.value = key === "estado" ? value.toUpperCase().slice(0, numberTwo) : value;
+      input.value = key === "estado" ? value.toUpperCase().slice(0, STATE_CODE_LENGTH) : value;
     });
   }
   async function readAddress(url, source) {
@@ -2160,7 +2278,7 @@ function startShop() {
   cepInput?.addEventListener("input", () => {
     cepInput.value = maskCep(cepInput.value);
     const digits = cepInput.value.replace(/\D/g, "");
-    if (digits.length === numberEight) {
+    if (digits.length === POSTAL_CODE_DIGIT_COUNT) {
       lookupCep(digits);
     }
   });
@@ -2169,7 +2287,7 @@ function startShop() {
     input.value = input.value
       .replace(/[^a-zA-Z]/g, "")
       .toUpperCase()
-      .slice(0, numberTwo);
+      .slice(0, STATE_CODE_LENGTH);
   });
   const customSelect = document.querySelector(".custom-select");
   const customSelectButton = document.getElementById("categoria");
@@ -2317,9 +2435,14 @@ function startShop() {
   const cartClose = document.getElementById("cart-close");
   const CART_KEY = "atelie-cart";
   function packOf(item) {
-    const packs = [numberTen, numberTwentyFive, numberFifty, numberOneHundred];
+    const packs = [
+      SMALL_PACK_QUANTITY,
+      MEDIUM_PACK_QUANTITY,
+      LARGE_PACK_QUANTITY,
+      BULK_PACK_QUANTITY,
+    ];
     const value = Number(item?.units);
-    return packs.includes(value) ? value : numberTen;
+    return packs.includes(value) ? value : SMALL_PACK_QUANTITY;
   }
   let cart = [];
   try {
@@ -2330,7 +2453,7 @@ function startShop() {
         .map((item) => ({
           name: String(item.name),
           price: item.price && item.price !== copy.text.t0422 ? String(item.price) : "",
-          quantity: Math.min(numberNinetyNine, Math.max(1, Number(item.quantity) || 1)),
+          quantity: Math.min(MAXIMUM_ITEM_QUANTITY, Math.max(1, Number(item.quantity) || 1)),
           image: typeof item.image === "string" ? item.image : "",
           imageAlt: typeof item.imageAlt === "string" ? item.imageAlt : "",
           personName: typeof item.personName === "string" ? item.personName : "",
@@ -2387,7 +2510,7 @@ function startShop() {
       if (!element.classList.contains("is-in")) {
         element.hidden = true;
       }
-    }, numberOneHundredSixty);
+    }, TIP_HIDE_DELAY_IN_MILLISECONDS);
   }
   function bump(element) {
     if (!element || prefersReduce()) {
@@ -2424,13 +2547,13 @@ function startShop() {
     return Number.isFinite(value) ? value : 0;
   }
   function formatReais(value) {
-    const cents = Math.round(value * numberOneHundred);
-    const whole = Math.floor(Math.abs(cents) / numberOneHundred);
-    const frac = Math.abs(cents) % numberOneHundred;
+    const cents = Math.round(value * CENTS_PER_REAL);
+    const whole = Math.floor(Math.abs(cents) / CENTS_PER_REAL);
+    const frac = Math.abs(cents) % CENTS_PER_REAL;
     if (frac === 0) {
       return copy.text.t0651 + whole;
     }
-    return `${copy.text.t0651 + whole},${String(frac).padStart(numberTwo, "0")}`;
+    return `${copy.text.t0651 + whole},${String(frac).padStart(CENT_DIGIT_COUNT, "0")}`;
   }
   function lineReais(item) {
     if (!item.price || item.price === copy.text.t0422) {
@@ -2445,7 +2568,7 @@ function startShop() {
     if (!value || !couponActive()) {
       return value;
     }
-    return Math.round(value * numberNinetyFive) / numberOneHundred;
+    return Math.round(value * DISCOUNT_RATE_IN_PERCENT) / CENTS_PER_REAL;
   }
   function syncSheetDeal() {
     document.querySelectorAll(".product-price-slot").forEach((slot) => {
@@ -2515,7 +2638,7 @@ function startShop() {
       lines.push(copy.text.t0561 + formatReais(payReais(kitsTotal)));
     }
     const cep = readSavedCep();
-    if (cep.replace(/\D/g, "").length === numberEight) {
+    if (cep.replace(/\D/g, "").length === POSTAL_CODE_DIGIT_COUNT) {
       lines.push(copy.text.t0641 + cep);
     }
     return lines.join("\n");
@@ -2754,7 +2877,7 @@ function startShop() {
       if (!toast.classList.contains("is-open")) {
         toast.hidden = true;
       }
-    }, numberTwoHundredEighty);
+    }, CART_TOAST_HIDE_DELAY_IN_MILLISECONDS);
   }
   function finishUndoWindow() {
     undoSnapshot = null;
@@ -2817,7 +2940,7 @@ function startShop() {
     }
     toast.hidden = false;
     toast.classList.add("is-open");
-    startUndoTimer(numberFiveThousand);
+    startUndoTimer(UNDO_DURATION_IN_MILLISECONDS);
   }
   function restoreClearedCart() {
     if (!undoSnapshot) {
@@ -2898,7 +3021,7 @@ function startShop() {
     }
     const found = cart.find((item) => item.name === name && samePersonal(item, person));
     if (found) {
-      found.quantity = Math.min(numberNinetyNine, found.quantity + 1);
+      found.quantity = Math.min(MAXIMUM_ITEM_QUANTITY, found.quantity + 1);
       if (image) {
         found.image = image;
       }
@@ -3032,7 +3155,7 @@ function startShop() {
       cartPanel.classList.add("is-open");
       cartList?.querySelectorAll(".cart-item").forEach((row, index) => {
         row.classList.remove("is-in");
-        row.style.animationDelay = `${Math.min(index, numberSix) * numberFortyFive}ms`;
+        row.style.animationDelay = `${Math.min(index, CART_ROW_STAGGER_LIMIT) * CART_ROW_STAGGER_IN_MILLISECONDS}ms`;
         void row.offsetWidth;
         row.classList.add("is-in");
       });
@@ -3085,7 +3208,7 @@ function startShop() {
       done();
     };
     dialog?.addEventListener("transitionend", onEnd);
-    window.setTimeout(done, numberSevenHundred);
+    window.setTimeout(done, CART_CLOSE_FALLBACK_IN_MILLISECONDS);
   }
   function assetPath(src) {
     if (!src) {
@@ -3101,12 +3224,12 @@ function startShop() {
   const GOLD_HEX = new Set(["#e6b559", "#a9761b", "#fff4cd", "#f0cd7f", "#fff8dc", "#e9cf9a"]);
   function hexHue(hex) {
     const raw = (hex || "").replace("#", "");
-    if (raw.length < numberSix) {
+    if (raw.length < HEX_COLOR_LENGTH) {
       return 0;
     }
-    const r = parseInt(raw.slice(0, numberTwo), 16) / numberTwoHundredFiftyFive;
-    const g = parseInt(raw.slice(numberTwo, numberFour), 16) / numberTwoHundredFiftyFive;
-    const b = parseInt(raw.slice(numberFour, numberSix), 16) / numberTwoHundredFiftyFive;
+    const r = parseInt(raw.slice(0, HEX_PAIR_LENGTH), 16) / COLOR_CHANNEL_MAXIMUM;
+    const g = parseInt(raw.slice(HEX_PAIR_LENGTH, BLUE_CHANNEL_START), 16) / COLOR_CHANNEL_MAXIMUM;
+    const b = parseInt(raw.slice(BLUE_CHANNEL_START, HEX_COLOR_LENGTH), 16) / COLOR_CHANNEL_MAXIMUM;
     const max = Math.max(r, g, b);
     const min = Math.min(r, g, b);
     if (max === min) {
@@ -3115,14 +3238,14 @@ function startShop() {
     const d = max - min;
     let h = 0;
     if (max === r) {
-      h = ((g - b) / d) % numberSix;
+      h = ((g - b) / d) % HUE_SECTOR_COUNT;
     } else if (max === g) {
-      h = (b - r) / d + numberTwo;
+      h = (b - r) / d + HUE_GREEN_SHIFT;
     } else {
-      h = (r - g) / d + numberFour;
+      h = (r - g) / d + HUE_BLUE_SHIFT;
     }
-    h *= numberSixty;
-    return h < 0 ? h + numberThreeHundredSixty : h;
+    h *= HUE_DEGREES_PER_SECTOR;
+    return h < 0 ? h + FULL_CIRCLE_IN_DEGREES : h;
   }
   const productSvgCache = new Map();
   let productArtTimer = 0;
@@ -3154,12 +3277,12 @@ function startShop() {
     let blue = 0;
     raw.replace(/#([0-9a-fA-F]{6})\b/g, (hex) => {
       const [h, s, l] = hslFromHex(hex);
-      if (s < numberZeroPointTwo || l > numberZeroPointNine) {
+      if (s < GENDER_SATURATION_LIMIT || l > GENDER_LIGHTNESS_LIMIT) {
         return hex;
       }
-      if (h >= numberThreeHundred || h <= numberTwentyTwo) {
+      if (h >= PINK_HUE_WRAP_START_IN_DEGREES || h <= PINK_HUE_WRAP_END_IN_DEGREES) {
         pink += 1;
-      } else if (h >= numberOneHundredEighty && h <= numberTwoHundredThirtyFive) {
+      } else if (h >= BLUE_HUE_MINIMUM_IN_DEGREES && h <= BLUE_HUE_MAXIMUM_IN_DEGREES) {
         blue += 1;
       }
       return hex;
@@ -3241,68 +3364,68 @@ function startShop() {
   });
   function hslFromHex(hex) {
     const raw = (hex || "").replace("#", "");
-    if (raw.length < numberSix) {
+    if (raw.length < HEX_COLOR_LENGTH) {
       return [0, 0, 0];
     }
-    const r = parseInt(raw.slice(0, numberTwo), 16) / numberTwoHundredFiftyFive;
-    const g = parseInt(raw.slice(numberTwo, numberFour), 16) / numberTwoHundredFiftyFive;
-    const b = parseInt(raw.slice(numberFour, numberSix), 16) / numberTwoHundredFiftyFive;
+    const r = parseInt(raw.slice(0, HEX_PAIR_LENGTH), 16) / COLOR_CHANNEL_MAXIMUM;
+    const g = parseInt(raw.slice(HEX_PAIR_LENGTH, BLUE_CHANNEL_START), 16) / COLOR_CHANNEL_MAXIMUM;
+    const b = parseInt(raw.slice(BLUE_CHANNEL_START, HEX_COLOR_LENGTH), 16) / COLOR_CHANNEL_MAXIMUM;
     const max = Math.max(r, g, b);
     const min = Math.min(r, g, b);
-    const l = (max + min) / numberTwo;
+    const l = (max + min) / LIGHTNESS_DIVISOR;
     if (max === min) {
       return [0, 0, l];
     }
     const d = max - min;
-    const s = l > numberZeroPointFive ? d / (numberTwo - max - min) : d / (max + min);
+    const s = l > LIGHTNESS_MIDPOINT ? d / (LIGHTNESS_SCALE - max - min) : d / (max + min);
     return [hexHue(hex), s, l];
   }
   function hexFromHsl(h, s, l) {
-    const c = (1 - Math.abs(numberTwo * l - 1)) * s;
+    const c = (1 - Math.abs(LIGHTNESS_SCALE * l - 1)) * s;
     const hp =
-      (((h % numberThreeHundredSixty) + numberThreeHundredSixty) % numberThreeHundredSixty) /
-      numberSixty;
-    const x = c * (1 - Math.abs((hp % numberTwo) - 1));
+      (((h % FULL_CIRCLE_IN_DEGREES) + FULL_CIRCLE_IN_DEGREES) % FULL_CIRCLE_IN_DEGREES) /
+      HUE_DEGREES_PER_SECTOR;
+    const x = c * (1 - Math.abs((hp % HUE_PAIR_MODULUS) - 1));
     let r = 0;
     let g = 0;
     let b = 0;
     if (hp < 1) {
       [r, g, b] = [c, x, 0];
-    } else if (hp < numberTwo) {
+    } else if (hp < HUE_RED_LIMIT) {
       [r, g, b] = [x, c, 0];
-    } else if (hp < numberThree) {
+    } else if (hp < HUE_YELLOW_LIMIT) {
       [r, g, b] = [0, c, x];
-    } else if (hp < numberFour) {
+    } else if (hp < HUE_GREEN_LIMIT) {
       [r, g, b] = [0, x, c];
-    } else if (hp < numberFive) {
+    } else if (hp < HUE_CYAN_LIMIT) {
       [r, g, b] = [x, 0, c];
     } else {
       [r, g, b] = [c, 0, x];
     }
-    const m = l - c / numberTwo;
+    const m = l - c / CHROMA_HALF_DIVISOR;
     const ch = (n) =>
-      Math.round((n + m) * numberTwoHundredFiftyFive)
-        .toString(numberSixteen)
-        .padStart(numberTwo, "0");
+      Math.round((n + m) * COLOR_CHANNEL_MAXIMUM)
+        .toString(HEX_RADIX)
+        .padStart(HEX_PAIR_LENGTH, "0");
     return `#${ch(r)}${ch(g)}${ch(b)}`;
   }
   function shiftKitColor(hex, targetHue) {
     const raw = (hex || "").replace("#", "");
-    const full = `#${raw.slice(0, numberSix).toLowerCase()}`;
+    const full = `#${raw.slice(0, HEX_COLOR_LENGTH).toLowerCase()}`;
     if (GOLD_HEX.has(full)) {
       return hex;
     }
     const [h, s, l] = hslFromHex(full);
-    if (s < numberZeroPointOneTwo || l > numberZeroPointNineSix) {
+    if (s < PALE_SATURATION || l > PALE_LIGHTNESS) {
       return hex;
     }
-    if (h >= numberSeventy && h <= numberOneHundredSixtyFive) {
+    if (h >= GREEN_HUE_MINIMUM_IN_DEGREES && h <= GREEN_HUE_MAXIMUM_IN_DEGREES) {
       return hex;
     }
-    const pink = h >= numberThreeHundred || h <= numberTwentyTwo;
+    const pink = h >= PINK_HUE_WRAP_START_IN_DEGREES || h <= PINK_HUE_WRAP_END_IN_DEGREES;
     if (pink) {
-      let next = h + (targetHue - numberThreeHundredThirtyEight);
-      next = ((next % numberThreeHundredSixty) + numberThreeHundredSixty) % numberThreeHundredSixty;
+      let next = h + (targetHue - ROSE_HUE_IN_DEGREES);
+      next = ((next % FULL_CIRCLE_IN_DEGREES) + FULL_CIRCLE_IN_DEGREES) % FULL_CIRCLE_IN_DEGREES;
       return hexFromHsl(next, s, l);
     }
     return hexFromHsl(targetHue, s, l);
@@ -3320,9 +3443,9 @@ function startShop() {
         const current = stop.getAttribute("stop-color") || "#f6c0d4";
         const parts = hslFromHex(current);
         const nextSat =
-          sat < numberZeroPointZeroEight
+          sat < WASH_SATURATION_FLOOR
             ? parts[1]
-            : Math.max(numberZeroPointTwo, Math.min(numberZeroPointSeven, parts[1]));
+            : Math.max(WASH_SATURATION_MINIMUM, Math.min(WASH_SATURATION_MAXIMUM, parts[1]));
         stop.setAttribute("stop-color", hexFromHsl(hue, nextSat, parts[2]));
       });
     });
@@ -3368,9 +3491,9 @@ function startShop() {
     if (theme) {
       theme.textContent = state.theme;
     }
-    fitArtLine(name, numberSeventyEight);
-    fitArtLine(age, numberSeventyEight);
-    fitArtLine(theme, numberSeventyEight);
+    fitArtLine(name, ART_NAME_WIDTH_IN_PIXELS);
+    fitArtLine(age, ART_NAME_WIDTH_IN_PIXELS);
+    fitArtLine(theme, ART_NAME_WIDTH_IN_PIXELS);
     if (plate) {
       plate.setAttribute("display", state.name || state.age ? "" : "none");
     }
@@ -3378,15 +3501,15 @@ function startShop() {
     if (note) {
       note.textContent = state.notes || "";
       note.setAttribute("display", state.notes ? "" : "none");
-      fitArtLine(note, numberOneHundredForty);
+      fitArtLine(note, ART_NOTE_WIDTH_IN_PIXELS);
     }
   }
   function fitArtLine(node, maxWidth) {
     if (!node || !node.getComputedTextLength) {
       return;
     }
-    let size = Number(node.getAttribute("font-size")) || numberFourteen;
-    while (size > numberEight && node.getComputedTextLength() > maxWidth) {
+    let size = Number(node.getAttribute("font-size")) || ART_FONT_START_IN_PIXELS;
+    while (size > ART_FONT_MINIMUM_IN_PIXELS && node.getComputedTextLength() > maxWidth) {
       size -= 1;
       node.setAttribute("font-size", String(size));
     }
@@ -3439,32 +3562,67 @@ function startShop() {
     mark.setAttribute("transform", copy.text.t0575);
     if (kind === "jardim") {
       [
-        [numberMinusSixteen, numberTwo, "#7da35a", "#e2588a"],
-        [0, numberMinusTwo, "#8fb56a", "#f4a0bb"],
-        [numberSixteen, numberThree, "#6d9450", "#d2992f"],
+        [GARDEN_LEFT_X_IN_PIXELS, GARDEN_LEFT_Y_IN_PIXELS, "#7da35a", "#e2588a"],
+        [0, GARDEN_CENTER_Y_IN_PIXELS, "#8fb56a", "#f4a0bb"],
+        [GARDEN_RIGHT_X_IN_PIXELS, GARDEN_RIGHT_Y_IN_PIXELS, "#6d9450", "#d2992f"],
       ].forEach(([x, y, leaf, petal]) => {
-        addCircle(svg, mark, x, y + numberSix, numberTwoPointTwo, leaf);
-        addCircle(svg, mark, x - numberFour, y, numberThreePointTwo, petal);
-        addCircle(svg, mark, x + numberFour, y, numberThreePointTwo, petal);
-        addCircle(svg, mark, x, y - numberFour, numberThreePointTwo, petal);
-        addCircle(svg, mark, x, y, numberTwo, "#fff4cd");
+        addCircle(svg, mark, x, y + GARDEN_LEAF_DROP_IN_PIXELS, GARDEN_LEAF_RADIUS_IN_PIXELS, leaf);
+        addCircle(
+          svg,
+          mark,
+          x - GARDEN_PETAL_OFFSET_IN_PIXELS,
+          y,
+          GARDEN_PETAL_RADIUS_IN_PIXELS,
+          petal,
+        );
+        addCircle(
+          svg,
+          mark,
+          x + GARDEN_PETAL_OFFSET_IN_PIXELS,
+          y,
+          GARDEN_PETAL_RADIUS_IN_PIXELS,
+          petal,
+        );
+        addCircle(
+          svg,
+          mark,
+          x,
+          y - GARDEN_PETAL_OFFSET_IN_PIXELS,
+          GARDEN_PETAL_RADIUS_IN_PIXELS,
+          petal,
+        );
+        addCircle(svg, mark, x, y, GARDEN_CENTER_RADIUS_IN_PIXELS, "#fff4cd");
       });
     } else if (kind === "princesa") {
       const crown = svgNode(svg, "path");
       crown.setAttribute("d", copy.text.t0576);
       crown.setAttribute("fill", "#e6b559");
       mark.appendChild(crown);
-      addCircle(svg, mark, numberMinusEight, numberTwo, numberOnePointSix, "#e2588a");
-      addCircle(svg, mark, 0, 0, numberOnePointEight, "#fffdfb");
-      addCircle(svg, mark, numberEight, numberTwo, numberOnePointSix, "#e2588a");
+      addCircle(
+        svg,
+        mark,
+        PRINCESS_LEFT_X_IN_PIXELS,
+        PRINCESS_GEM_Y_IN_PIXELS,
+        PRINCESS_GEM_RADIUS_IN_PIXELS,
+        "#e2588a",
+      );
+      addCircle(svg, mark, 0, 0, PRINCESS_CENTER_RADIUS_IN_PIXELS, "#fffdfb");
+      addCircle(
+        svg,
+        mark,
+        PRINCESS_RIGHT_X_IN_PIXELS,
+        PRINCESS_GEM_Y_IN_PIXELS,
+        PRINCESS_GEM_RADIUS_IN_PIXELS,
+        "#e2588a",
+      );
     } else if (kind === "safari") {
-      addCircle(svg, mark, 0, numberSix, numberSeven, "#c9843a");
+      addCircle(svg, mark, 0, SAFARI_FACE_Y_IN_PIXELS, SAFARI_FACE_RADIUS_IN_PIXELS, "#c9843a");
       [
-        [numberMinusTen, numberMinusFour],
-        [numberMinusThree, numberMinusNine],
-        [numberFive, numberMinusNine],
-        [numberEleven, numberMinusThree],
-      ].forEach(([x, y]) => addCircle(svg, mark, x, y, numberThree, "#8d5a24"));
+        [SAFARI_SPOT_LEFT_X_IN_PIXELS, SAFARI_SPOT_LEFT_Y_IN_PIXELS],
+        [SAFARI_SPOT_TOP_LEFT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
+        [SAFARI_SPOT_TOP_RIGHT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
+        [SAFARI_SPOT_RIGHT_X_IN_PIXELS, SAFARI_SPOT_RIGHT_Y_IN_PIXELS],
+      ].forEach(([x, y]) => addCircle(svg, mark, x, y, SAFARI_SPOT_RADIUS_IN_PIXELS, "#8d5a24"));
       const leaf = svgNode(svg, "path");
       leaf.setAttribute("d", copy.text.t0577);
       leaf.setAttribute("fill", "#6d9450");
@@ -3474,14 +3632,28 @@ function startShop() {
       dino.setAttribute("d", copy.text.t0578);
       dino.setAttribute("fill", "#7da35a");
       mark.appendChild(dino);
-      addCircle(svg, mark, numberEight, 0, numberOnePointThree, "#3a2430");
+      addCircle(svg, mark, DINO_EYE_X_IN_PIXELS, 0, DINO_EYE_RADIUS_IN_PIXELS, "#3a2430");
     } else if (kind === "unicornio") {
       const horn = svgNode(svg, "path");
       horn.setAttribute("d", copy.text.t0579);
       horn.setAttribute("fill", "#e6b559");
       mark.appendChild(horn);
-      addCircle(svg, mark, numberMinusTwelve, numberFour, numberFive, "#d7c4ef");
-      addCircle(svg, mark, numberTwelve, numberSix, numberFour, "#f4a0bb");
+      addCircle(
+        svg,
+        mark,
+        UNICORN_LEFT_X_IN_PIXELS,
+        UNICORN_LEFT_Y_IN_PIXELS,
+        UNICORN_LEFT_RADIUS_IN_PIXELS,
+        "#d7c4ef",
+      );
+      addCircle(
+        svg,
+        mark,
+        UNICORN_RIGHT_X_IN_PIXELS,
+        UNICORN_RIGHT_Y_IN_PIXELS,
+        UNICORN_RIGHT_RADIUS_IN_PIXELS,
+        "#f4a0bb",
+      );
       const star = svgNode(svg, "path");
       star.setAttribute("d", copy.text.t0580);
       star.setAttribute("fill", "#fff4cd");
@@ -3515,10 +3687,10 @@ function startShop() {
   }
   function addQuantityBubble(svg, state) {
     const color = state.color || "#e2588a";
-    const width = svg.viewBox.baseVal.width || numberFiveHundredSixty;
+    const width = svg.viewBox.baseVal.width || ART_VIEWBOX_FALLBACK_IN_PIXELS;
     const anchor = svgNode(svg, "g");
     anchor.setAttribute("class", "art-quantity-anchor");
-    anchor.setAttribute("transform", `translate(${width - numberFiftyEight} 58)`);
+    anchor.setAttribute("transform", `translate(${width - QUANTITY_BUBBLE_INSET_IN_PIXELS} 58)`);
     const bubble = svgNode(svg, "g");
     bubble.setAttribute("class", "art-quantity");
     const circle = svgNode(svg, "circle");
@@ -3553,12 +3725,12 @@ function startShop() {
     })[0];
     const local = face && face.getAttribute("width");
     const cx = local
-      ? Number(face.getAttribute("x") || 0) + Number(face.getAttribute("width")) / numberTwo
-      : numberSeventyTwo;
+      ? Number(face.getAttribute("x") || 0) + Number(face.getAttribute("width")) / CENTER_DIVISOR
+      : ART_FALLBACK_X_IN_PIXELS;
     const cy = local
       ? Number(face.getAttribute("y") || 0) +
-        Number(face.getAttribute("height")) * numberZeroPointFive
-      : numberOneHundredTwenty;
+        Number(face.getAttribute("height")) * ART_FACE_MID_RATIO
+      : ART_FALLBACK_Y_IN_PIXELS;
     const group = svgNode(svg, "g");
     group.setAttribute("class", "art-on-product");
     group.setAttribute("transform", `translate(${cx} ${cy})`);
@@ -3618,7 +3790,10 @@ function startShop() {
       return;
     }
     window.clearTimeout(productArtTimer);
-    productArtTimer = window.setTimeout(() => buildProductArt(state, key), numberThirty);
+    productArtTimer = window.setTimeout(
+      () => buildProductArt(state, key),
+      PRODUCT_ART_DELAY_IN_MILLISECONDS,
+    );
   }
   async function buildProductArt(state, key) {
     await genderReady;
@@ -3803,22 +3978,22 @@ function startShop() {
     }
     const start = fromElement.getBoundingClientRect();
     const end = cartToggle.getBoundingClientRect();
-    if (start.width < numberTwo || start.height < numberTwo) {
+    if (start.width < FLY_MINIMUM_SIZE_IN_PIXELS || start.height < FLY_MINIMUM_SIZE_IN_PIXELS) {
       return;
     }
     const ghost = fromElement.cloneNode(true);
     ghost.classList.add("cart-fly");
     ghost.removeAttribute("id");
-    const sx = start.left + start.width / numberTwo;
-    const sy = start.top + start.height / numberTwo;
-    const ex = end.left + end.width / numberTwo;
-    const ey = end.top + end.height / numberTwo;
-    const cx = sx + (ex - sx) * numberZeroPointFourTwo;
+    const sx = start.left + start.width / CENTER_DIVISOR;
+    const sy = start.top + start.height / CENTER_DIVISOR;
+    const ex = end.left + end.width / CENTER_DIVISOR;
+    const ey = end.top + end.height / CENTER_DIVISOR;
+    const cx = sx + (ex - sx) * FLY_CURVE_RATIO;
     const cy =
       Math.min(sy, ey) -
       Math.min(
-        numberOneHundredSixty,
-        Math.max(numberEighty, Math.abs(ex - sx) * numberZeroPointTwoTwo),
+        FLY_ARC_HEIGHT_IN_PIXELS,
+        Math.max(FLY_ARC_MINIMUM_IN_PIXELS, Math.abs(ex - sx) * FLY_ARC_SPAN_RATIO),
       );
     ghost.style.left = "0px";
     ghost.style.top = "0px";
@@ -3832,9 +4007,9 @@ function startShop() {
       [
         { offsetDistance: "0%", transform: copy.text.t0586, opacity: 1 },
         { offsetDistance: "55%", transform: copy.text.t0587, opacity: 1 },
-        { offsetDistance: "100%", transform: copy.text.t0588, opacity: numberZeroPointOneFive },
+        { offsetDistance: "100%", transform: copy.text.t0588, opacity: FLY_END_OPACITY },
       ],
-      { duration: numberNineHundredEighty, easing: copy.text.t0589, fill: "forwards" },
+      { duration: FLY_TO_CART_DURATION_IN_MILLISECONDS, easing: copy.text.t0589, fill: "forwards" },
     );
     flight.onfinish = () => {
       ghost.remove();
@@ -3926,7 +4101,7 @@ function startShop() {
     return (raw || "")
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "")
-      .slice(0, numberTwentyFour);
+      .slice(0, COUPON_CODE_LENGTH);
   }
   function couponNote(row) {
     let note = row.nextElementSibling;
@@ -4056,7 +4231,12 @@ function startShop() {
     if (!item) {
       return;
     }
-    const packs = [numberTen, numberTwentyFive, numberFifty, numberOneHundred];
+    const packs = [
+      SMALL_PACK_QUANTITY,
+      MEDIUM_PACK_QUANTITY,
+      LARGE_PACK_QUANTITY,
+      BULK_PACK_QUANTITY,
+    ];
     const packAt = packs.indexOf(packOf(item));
     if (button.dataset.action === "inc" && packAt < packs.length - 1) {
       item.units = String(packs[packAt + 1]);
@@ -4107,7 +4287,7 @@ function startShop() {
         row.style.borderColor = "transparent";
       });
       row.addEventListener("transitionend", done);
-      window.setTimeout(() => done(), numberFourHundredTwenty);
+      window.setTimeout(() => done(), COUPON_FEEDBACK_DELAY_IN_MILLISECONDS);
     }
   });
   cartSend?.addEventListener("click", (event) => {
@@ -4127,74 +4307,74 @@ function startShop() {
   refreshOrderLinks();
   const FREIGHT_BANDS = [
     {
-      min: numberOneMillion,
-      max: numberNineteenMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: SAO_PAULO_POSTAL_MINIMUM,
+      max: SAO_PAULO_POSTAL_MAXIMUM,
       place: copy.text.t0594,
-      low: numberThirtyEight,
-      high: numberSixtyEight,
+      low: SAO_PAULO_LOW_FREIGHT,
+      high: SAO_PAULO_HIGH_FREIGHT,
     },
     {
-      min: numberTwentyMillion,
-      max: numberTwentyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: RIO_POSTAL_MINIMUM,
+      max: RIO_POSTAL_MAXIMUM,
       place: copy.text.t0595,
-      low: numberThirtySix,
-      high: numberSixtyTwo,
+      low: RIO_LOW_FREIGHT,
+      high: RIO_HIGH_FREIGHT,
     },
     {
-      min: numberThirtyMillion,
-      max: numberThirtyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: MINAS_POSTAL_MINIMUM,
+      max: MINAS_POSTAL_MAXIMUM,
       place: copy.text.t0596,
-      low: numberThirtyFour,
-      high: numberSixty,
+      low: MINAS_LOW_FREIGHT,
+      high: MINAS_HIGH_FREIGHT,
     },
     {
-      min: numberFortyMillion,
-      max: numberFortyEightMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: BAHIA_POSTAL_MINIMUM,
+      max: BAHIA_POSTAL_MAXIMUM,
       place: copy.text.t0648,
-      low: numberTwentySix,
-      high: numberFortySix,
+      low: BAHIA_LOW_FREIGHT,
+      high: BAHIA_HIGH_FREIGHT,
     },
     {
-      min: numberFortyNineMillion,
-      max: numberFortyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: SERGIPE_POSTAL_MINIMUM,
+      max: SERGIPE_POSTAL_MAXIMUM,
       place: copy.text.t0649,
-      low: numberTwenty,
-      high: numberThirtySix,
+      low: SERGIPE_LOW_FREIGHT,
+      high: SERGIPE_HIGH_FREIGHT,
     },
     {
-      min: numberFiftyMillion,
-      max: numberFiftyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: NORTHEAST_POSTAL_MINIMUM,
+      max: NORTHEAST_POSTAL_MAXIMUM,
       place: copy.text.t0597,
-      low: numberThirty,
-      high: numberFiftyTwo,
+      low: NORTHEAST_LOW_FREIGHT,
+      high: NORTHEAST_HIGH_FREIGHT,
     },
     {
-      min: numberSixtyMillion,
-      max: numberSixtyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: CEARA_POSTAL_MINIMUM,
+      max: CEARA_POSTAL_MAXIMUM,
       place: copy.text.t0598,
-      low: numberThirtySix,
-      high: numberSixtyFour,
+      low: CEARA_LOW_FREIGHT,
+      high: CEARA_HIGH_FREIGHT,
     },
     {
-      min: numberSeventyMillion,
-      max: numberSeventyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: CENTRAL_POSTAL_MINIMUM,
+      max: CENTRAL_POSTAL_MAXIMUM,
       place: copy.text.t0650,
-      low: numberThirtySix,
-      high: numberSixtyFour,
+      low: CENTRAL_LOW_FREIGHT,
+      high: CENTRAL_HIGH_FREIGHT,
     },
     {
-      min: numberEightyMillion,
-      max: numberEightyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: SOUTH_POSTAL_MINIMUM,
+      max: SOUTH_POSTAL_MAXIMUM,
       place: copy.text.t0599,
-      low: numberForty,
-      high: numberSeventy,
+      low: SOUTH_LOW_FREIGHT,
+      high: SOUTH_HIGH_FREIGHT,
     },
     {
-      min: numberNinetyMillion,
-      max: numberNinetyNineMillionNineHundredNinetyNineThousandNineHundredNinetyNine,
+      min: RIO_GRANDE_POSTAL_MINIMUM,
+      max: RIO_GRANDE_POSTAL_MAXIMUM,
       place: copy.text.t0600,
-      low: numberFortyTwo,
-      high: numberSeventyFour,
+      low: RIO_GRANDE_LOW_FREIGHT,
+      high: RIO_GRANDE_HIGH_FREIGHT,
     },
   ];
   function freightSentence(digits) {
@@ -4278,7 +4458,7 @@ function startShop() {
         document
           .querySelectorAll(".freight")
           .forEach((form) => form.classList.remove("is-calculating"));
-        if (digits.length === numberEight) {
+        if (digits.length === POSTAL_CODE_DIGIT_COUNT) {
           const text = freightSentence(digits);
           if (text) {
             showFreight(text);
@@ -4303,7 +4483,10 @@ function startShop() {
         }
         syncFreightButtons();
       },
-      Math.max(numberNineHundred, numberNineHundred - (Date.now() - started)),
+      Math.max(
+        FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS,
+        FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS - (Date.now() - started),
+      ),
     );
   }
   function shakeFreight(source) {
@@ -4353,8 +4536,8 @@ function startShop() {
       const digits = (input?.value || "").replace(/\D/g, "");
       gateButton(
         form.querySelector("button[type=submit]"),
-        digits.length === numberEight && Boolean(freightSentence(digits)),
-        digits.length === numberEight ? copy.text.t0605 : copy.text.t0606,
+        digits.length === POSTAL_CODE_DIGIT_COUNT && Boolean(freightSentence(digits)),
+        digits.length === POSTAL_CODE_DIGIT_COUNT ? copy.text.t0605 : copy.text.t0606,
       );
     });
   }
@@ -4365,7 +4548,7 @@ function startShop() {
       const digits = (input.value || "").replace(/\D/g, "");
       const error = !digits
         ? ""
-        : digits.length < numberEight
+        : digits.length < POSTAL_CODE_DIGIT_COUNT
           ? copy.text.t0606
           : freightSentence(digits)
             ? ""
@@ -4381,7 +4564,7 @@ function startShop() {
       const digits = (input.value || "").replace(/\D/g, "");
       const error = !digits
         ? ""
-        : digits.length < numberEight
+        : digits.length < POSTAL_CODE_DIGIT_COUNT
           ? copy.text.t0606
           : freightSentence(digits)
             ? ""
@@ -4424,21 +4607,21 @@ function startShop() {
     const room = Math.max(0, view - contentH);
     if (room > 0) {
       footerShown = true;
-    } else if (!footerShown && main.scrollTop >= start + footerH - numberSixteen) {
+    } else if (!footerShown && main.scrollTop >= start + footerH - FOOTER_REVEAL_SLACK_IN_PIXELS) {
       footerShown = true;
-    } else if (footerShown && main.scrollTop < start + numberTwelve) {
+    } else if (footerShown && main.scrollTop < start + FOOTER_HIDE_SLACK_IN_PIXELS) {
       footerShown = false;
     }
     footer.classList.toggle("is-in", footerShown);
     footer.style.transform = "";
     main.style.bottom = footerShown ? `${footerH}px` : "0px";
-    const lift = footerShown ? footer.offsetHeight + numberTwelve : 0;
+    const lift = footerShown ? footer.offsetHeight + FLOAT_CLEARANCE_IN_PIXELS : 0;
     document.documentElement.style.setProperty("--float-lift", `${lift}px`);
   }
   function syncToTop() {
     const scroller = document.querySelector("main");
     if (toTop) {
-      toTop.hidden = !scroller || scroller.scrollTop <= numberFourHundredEighty;
+      toTop.hidden = !scroller || scroller.scrollTop <= BACK_TO_TOP_THRESHOLD_IN_PIXELS;
     }
     placeFloats();
   }
@@ -4470,11 +4653,11 @@ function startShop() {
     if (!input) {
       return;
     }
-    const digits = input.value.replace(/\D/g, "").slice(0, numberEight);
+    const digits = input.value.replace(/\D/g, "").slice(0, PARTY_DATE_DIGIT_COUNT);
     const parts = [
-      digits.slice(0, numberTwo),
-      digits.slice(numberTwo, numberFour),
-      digits.slice(numberFour, numberEight),
+      digits.slice(0, DATE_PART_DIGIT_COUNT),
+      digits.slice(DATE_PART_DIGIT_COUNT, MONTH_SLICE_END),
+      digits.slice(MONTH_SLICE_END, PARTY_DATE_DIGIT_COUNT),
     ].filter((part) => part);
     input.value = parts.join("/");
   });
@@ -4584,7 +4767,7 @@ function startShop() {
       pageTip.hidden = true;
       return;
     }
-    const tipHeight = pageTip.offsetHeight || numberTwentyEight;
+    const tipHeight = pageTip.offsetHeight || TIP_FALLBACK_HEIGHT_IN_PIXELS;
     const spaceAbove = rect.top;
     const spaceBelow = window.innerHeight - rect.bottom;
     const footerIcon = Boolean(pageTipHost.closest(".footer-social"));
@@ -4596,12 +4779,12 @@ function startShop() {
     ) {
       above = false;
     }
-    if (above && spaceAbove < tipHeight + numberSixteen) {
+    if (above && spaceAbove < tipHeight + TIP_CLEARANCE_IN_PIXELS) {
       above = false;
     } else if (
       !above &&
-      spaceBelow < tipHeight + numberSixteen &&
-      spaceAbove >= tipHeight + numberSixteen
+      spaceBelow < tipHeight + TIP_CLEARANCE_IN_PIXELS &&
+      spaceAbove >= tipHeight + TIP_CLEARANCE_IN_PIXELS
     ) {
       above = true;
     }
@@ -4610,16 +4793,16 @@ function startShop() {
     const right = pageTipHost.getAttribute("data-tip-position") === "right";
     pageTip.dataset.position = right ? "right" : left ? "left" : above ? "" : "bottom";
     pageTip.style.left = right
-      ? `${rect.right + numberTen}px`
+      ? `${rect.right + PAGE_TIP_GAP_IN_PIXELS}px`
       : left
-        ? `${rect.left - numberTen}px`
-        : `${rect.left + rect.width / numberTwo}px`;
+        ? `${rect.left - PAGE_TIP_GAP_IN_PIXELS}px`
+        : `${rect.left + rect.width / CENTER_DIVISOR}px`;
     pageTip.style.top =
       right || left
-        ? `${rect.top + rect.height / numberTwo}px`
+        ? `${rect.top + rect.height / CENTER_DIVISOR}px`
         : above
-          ? `${rect.top - numberTen}px`
-          : `${rect.bottom + numberTen}px`;
+          ? `${rect.top - PAGE_TIP_GAP_IN_PIXELS}px`
+          : `${rect.bottom + PAGE_TIP_GAP_IN_PIXELS}px`;
   }
   function showPageTip(host) {
     const text = host.getAttribute("data-tip");

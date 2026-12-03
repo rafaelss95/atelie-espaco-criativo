@@ -1,14 +1,14 @@
+const DESKTOP_HEIGHT_IN_PIXELS = 800;
+const DESKTOP_WIDTH_IN_PIXELS = 1280;
+const NARROW_PHONE_WIDTH_IN_PIXELS = 360;
+const PHONE_HEIGHT_IN_PIXELS = 844;
+const PHONE_WIDTH_IN_PIXELS = 390;
+const SCREENSHOT_DIFF_RATIO = 0.01;
+const SERVER_TIMEOUT_IN_MILLISECONDS = 15_000;
+const TALL_PHONE_HEIGHT_IN_PIXELS = 932;
+const TEST_TIMEOUT_IN_MILLISECONDS = 90_000;
+const WIDE_PHONE_WIDTH_IN_PIXELS = 430;
 const { defineConfig } = require("@playwright/test");
-const numberEightHundred = 800;
-const numberEightHundredFortyFour = 844;
-const numberFifteenThousand = 15_000;
-const numberFourHundredThirty = 430;
-const numberNineHundredThirtyTwo = 932;
-const numberNinetyThousand = 90_000;
-const numberOneThousandTwoHundredEighty = 1280;
-const numberThreeHundredNinety = 390;
-const numberThreeHundredSixty = 360;
-const numberZeroPointZeroOne = 0.01;
 const chromium = {
   browserName: "chromium",
   deviceScaleFactor: 1,
@@ -23,13 +23,13 @@ module.exports = defineConfig({
   fullyParallel: false,
   workers: 1,
   retries: 0,
-  timeout: numberNinetyThousand,
+  timeout: TEST_TIMEOUT_IN_MILLISECONDS,
   reporter: "list",
   expect: {
     toHaveScreenshot: {
       animations: "disabled",
       caret: "hide",
-      maxDiffPixelRatio: numberZeroPointZeroOne,
+      maxDiffPixelRatio: SCREENSHOT_DIFF_RATIO,
     },
   },
   use: {
@@ -41,14 +41,14 @@ module.exports = defineConfig({
     command: "python3 tests/serve.py",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: false,
-    timeout: numberFifteenThousand,
+    timeout: SERVER_TIMEOUT_IN_MILLISECONDS,
   },
   projects: [
     {
       name: "desktop-light",
       use: {
         ...chromium,
-        viewport: { width: numberOneThousandTwoHundredEighty, height: numberEightHundred },
+        viewport: { width: DESKTOP_WIDTH_IN_PIXELS, height: DESKTOP_HEIGHT_IN_PIXELS },
         colorScheme: "light",
         isMobile: false,
         hasTouch: false,
@@ -58,7 +58,7 @@ module.exports = defineConfig({
       name: "desktop-dark",
       use: {
         ...chromium,
-        viewport: { width: numberOneThousandTwoHundredEighty, height: numberEightHundred },
+        viewport: { width: DESKTOP_WIDTH_IN_PIXELS, height: DESKTOP_HEIGHT_IN_PIXELS },
         colorScheme: "dark",
         isMobile: false,
         hasTouch: false,
@@ -68,7 +68,7 @@ module.exports = defineConfig({
       name: "mobile-light",
       use: {
         ...chromium,
-        viewport: { width: numberThreeHundredNinety, height: numberEightHundredFortyFour },
+        viewport: { width: PHONE_WIDTH_IN_PIXELS, height: PHONE_HEIGHT_IN_PIXELS },
         colorScheme: "light",
         isMobile: true,
         hasTouch: true,
@@ -78,7 +78,7 @@ module.exports = defineConfig({
       name: "mobile-dark",
       use: {
         ...chromium,
-        viewport: { width: numberThreeHundredNinety, height: numberEightHundredFortyFour },
+        viewport: { width: PHONE_WIDTH_IN_PIXELS, height: PHONE_HEIGHT_IN_PIXELS },
         colorScheme: "dark",
         isMobile: true,
         hasTouch: true,
@@ -97,7 +97,7 @@ module.exports = defineConfig({
         locale: "pt-BR",
         timezoneId: "America/Maceio",
         video: "off",
-        viewport: { width: numberOneThousandTwoHundredEighty, height: numberEightHundred },
+        viewport: { width: DESKTOP_WIDTH_IN_PIXELS, height: DESKTOP_HEIGHT_IN_PIXELS },
       },
     },
   ],
@@ -105,9 +105,9 @@ module.exports = defineConfig({
 
 function phoneProjects() {
   const sizes = [
-    [numberThreeHundredSixty, numberEightHundred],
-    [numberThreeHundredNinety, numberEightHundredFortyFour],
-    [numberFourHundredThirty, numberNineHundredThirtyTwo],
+    [NARROW_PHONE_WIDTH_IN_PIXELS, DESKTOP_HEIGHT_IN_PIXELS],
+    [PHONE_WIDTH_IN_PIXELS, PHONE_HEIGHT_IN_PIXELS],
+    [WIDE_PHONE_WIDTH_IN_PIXELS, TALL_PHONE_HEIGHT_IN_PIXELS],
   ];
   const browsers = ["chromium", "webkit"];
   const projects = [];

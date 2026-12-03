@@ -458,6 +458,33 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("slides the cart edge apart"))).toBe(true);
     expect(problems.some((problem) => problem.includes("before the slide ends"))).toBe(true);
   });
+  test("rejects a quantity named after its value or missing a unit", () => {
+    const namedAfterValue = writeTree({
+      "sample.ts": "const numberThree = 3;\nconst three = 3;\nconst value3 = 3;\n",
+    });
+    const missingUnit = writeTree({
+      "sample.ts": "const toastDuration = 300;\nconst mobileBreakpoint = 390;\n",
+    });
+    const accepted = writeTree({
+      "sample.ts": [
+        "const TOAST_DURATION_IN_MILLISECONDS = 300;",
+        "const CART_ANIMATION_DURATION_IN_MILLISECONDS = 460;",
+        "const MAXIMUM_NAME_LENGTH = 40;",
+        "const MOBILE_BREAKPOINT_IN_PIXELS = 390;",
+        "",
+      ].join("\n"),
+    });
+    const valueProblems = checkSourceRules(namedAfterValue);
+    expect(valueProblems.some((problem) => problem.includes("numberThree"))).toBe(true);
+    expect(valueProblems.some((problem) => problem.includes("three"))).toBe(true);
+    expect(valueProblems.some((problem) => problem.includes("value3"))).toBe(true);
+    const unitProblems = checkSourceRules(missingUnit);
+    expect(unitProblems.some((problem) => problem.includes("toastDuration"))).toBe(true);
+    expect(unitProblems.some((problem) => problem.includes("mobileBreakpoint"))).toBe(true);
+    expect(checkSourceRules(accepted).filter((problem) => problem.includes("sample.ts"))).toEqual(
+      [],
+    );
+  });
   test("ignores an astro file whose frontmatter never closes", () => {
     const root = writeTree({
       "page.astro": "---\nconst value = 1;\n<p>{copy.title}</p>\n",

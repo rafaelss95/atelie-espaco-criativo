@@ -1,4 +1,4 @@
-import { numberTwo } from "#source/numbers.ts";
+const COMMENT_MARK_LENGTH = 2;
 enum Kind {
   AtRule = "at-rule",
   Comment = "comment",
@@ -138,9 +138,9 @@ function trailingIndent(gap: string): string {
 
 function readNode(text: string, index: number): Parsed {
   if (text.startsWith("/*", index)) {
-    const end = text.indexOf("*/", index + numberTwo);
+    const end = text.indexOf("*/", index + COMMENT_MARK_LENGTH);
     return {
-      end: end === -1 ? text.length : end + numberTwo,
+      end: end === -1 ? text.length : end + COMMENT_MARK_LENGTH,
       hasBlock: false,
       kind: Kind.Comment,
       start: index,
@@ -171,7 +171,7 @@ function readUntilBraceOrSemicolon(text: string, index: number): number {
     const character = text.charAt(cursor);
     if (quote.length > 0) {
       if (character === "\\") {
-        cursor += numberTwo;
+        cursor += COMMENT_MARK_LENGTH;
         continue;
       }
       if (character === quote) {
@@ -186,8 +186,8 @@ function readUntilBraceOrSemicolon(text: string, index: number): number {
       continue;
     }
     if (character === "/" && text.charAt(cursor + 1) === "*") {
-      const end = text.indexOf("*/", cursor + numberTwo);
-      cursor = end === -1 ? text.length : end + numberTwo;
+      const end = text.indexOf("*/", cursor + COMMENT_MARK_LENGTH);
+      cursor = end === -1 ? text.length : end + COMMENT_MARK_LENGTH;
       continue;
     }
     if (character === "{" || character === ";") {
@@ -206,7 +206,7 @@ function matchingBrace(text: string, open: number): number {
     const character = text.charAt(cursor);
     if (quote.length > 0) {
       if (character === "\\") {
-        cursor += numberTwo;
+        cursor += COMMENT_MARK_LENGTH;
         continue;
       }
       if (character === quote) {
@@ -221,8 +221,8 @@ function matchingBrace(text: string, open: number): number {
       continue;
     }
     if (character === "/" && text.charAt(cursor + 1) === "*") {
-      const end = text.indexOf("*/", cursor + numberTwo);
-      cursor = end === -1 ? text.length : end + numberTwo;
+      const end = text.indexOf("*/", cursor + COMMENT_MARK_LENGTH);
+      cursor = end === -1 ? text.length : end + COMMENT_MARK_LENGTH;
       continue;
     }
     if (character === "{") {
