@@ -1,5 +1,4 @@
 const skipLink = "skip-link";
-
 const allowedHashHrefs = new Set(["#content", "/#about", "/#feedback", "/#theme-board"]);
 
 export function hrefProblems(filePath: string, text: string): readonly string[] {
