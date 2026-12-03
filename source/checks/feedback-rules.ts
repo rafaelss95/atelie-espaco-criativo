@@ -228,6 +228,9 @@ function shopProblems(root: string): readonly string[] {
   if (!copySource.includes('class="cart-quantity"') || !script.includes(".cart-quantity span")) {
     problems.push("the cart row quantity is not rendered");
   }
+  if (script.includes("bump(cartCount)") || script.includes("bump(dockCount)")) {
+    problems.push("the cart badge must not shrink away while the count updates");
+  }
   if (/\.cart-toast\s*\{[^}]*position:\s*absolute/u.test(style)) {
     problems.push("the cart toast covers the order controls");
   }

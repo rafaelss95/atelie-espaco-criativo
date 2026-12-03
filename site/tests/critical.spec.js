@@ -48,6 +48,47 @@ test("the cart still opens after a real catalog navigation", async ({ page }) =>
   await expect(dialog).toBeHidden();
 });
 
+test("the cart badge stays visible while the count updates", async ({ page }) => {
+  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  await page.getByLabel("Nome").fill("Helena");
+  await page.getByText("Menina", { exact: true }).click();
+  await page.getByText("25", { exact: true }).click();
+  const samples = await page.evaluate(async () => {
+    const badge = document.querySelector("[data-part='cart-count']");
+    const addButton = Array.from(document.querySelectorAll("button")).find((button) =>
+      /Adicionar ao carrinho/.test(button.textContent ?? ""),
+    );
+    if (!badge || !addButton) {
+      return [];
+    }
+    return new Promise((resolve) => {
+      addButton.addEventListener(
+        "click",
+        () => {
+          const rows = [];
+          const deadline = performance.now() + 450;
+          const sample = () => {
+            rows.push({
+              hidden: badge.hidden,
+              text: badge.textContent?.trim() ?? "",
+            });
+            if (performance.now() < deadline) {
+              requestAnimationFrame(sample);
+            } else {
+              resolve(rows);
+            }
+          };
+          requestAnimationFrame(sample);
+        },
+        { once: true },
+      );
+      addButton.click();
+    });
+  });
+  expect(samples.length).toBeGreaterThan(0);
+  expect(samples.every((sample) => !sample.hidden && sample.text === "1")).toBe(true);
+});
+
 test("adding a kit from the product fills the cart drawer", async ({ page }) => {
   await page.goto("/produtos/kit-festa-luxo-meninas.html");
   await page.getByLabel("Nome").fill("Helena");

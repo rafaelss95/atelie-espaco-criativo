@@ -2752,12 +2752,6 @@ function startShop() {
         bump(cartToggle);
         bump(document.querySelector("[data-part='cart-edge']"));
         bump(document.querySelector("[data-part='cart-dock']"));
-        if (total > 0) {
-          bump(cartCount);
-        }
-        if (total > 0 && dockCount) {
-          bump(dockCount);
-        }
       }
     }
     lastCartTotal = total;
