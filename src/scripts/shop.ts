@@ -51,7 +51,6 @@ const FALLBACK_LINE_WIDTH_IN_PIXELS = 2;
 const FILTER_CARD_STAGGER_IN_MILLISECONDS = 55;
 const FINE_NUDGE_IN_PERCENT = 1.5;
 const FIXED_TIP_GAP_IN_PIXELS = 10;
-const FLOAT_CLEARANCE_IN_PIXELS = 12;
 const FLY_ARC_HEIGHT_IN_PIXELS = 160;
 const FLY_ARC_MINIMUM_IN_PIXELS = 80;
 const FLY_ARC_SPAN_RATIO = 0.22;
@@ -59,8 +58,7 @@ const FLY_CURVE_RATIO = 0.42;
 const FLY_END_OPACITY = 0.15;
 const FLY_MINIMUM_SIZE_IN_PIXELS = 2;
 const FLY_TO_CART_DURATION_IN_MILLISECONDS = 980;
-const FOOTER_HIDE_SLACK_IN_PIXELS = 12;
-const FOOTER_REVEAL_SLACK_IN_PIXELS = 16;
+const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 24;
 const FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS = 900;
 const FULL_CIRCLE_IN_DEGREES = 360;
 const GARDEN_CENTER_RADIUS_IN_PIXELS = 2;
@@ -4670,21 +4668,19 @@ function startShop() {
     }
     const footerH = footer.offsetHeight;
     document.documentElement.style.setProperty("--footer-offset", `${footerH}px`);
-    const view = window.innerHeight - headerH;
-    const contentH = Math.max(0, main.scrollHeight - footerH);
-    const start = Math.max(0, contentH - view);
-    const room = Math.max(0, view - contentH);
-    if (room > 0) {
+    main.style.bottom = "";
+    const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
+    const distance = maxScroll - main.scrollTop;
+    if (maxScroll <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
       footerShown = true;
-    } else if (!footerShown && main.scrollTop >= start + footerH - FOOTER_REVEAL_SLACK_IN_PIXELS) {
+    } else if (!footerShown && distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
       footerShown = true;
-    } else if (footerShown && main.scrollTop < start + FOOTER_HIDE_SLACK_IN_PIXELS) {
+    } else if (footerShown && distance > footerH) {
       footerShown = false;
     }
     footer.classList.toggle("is-in", footerShown);
     footer.style.transform = "";
-    main.style.bottom = footerShown ? `${footerH}px` : "0px";
-    const lift = footerShown ? footer.offsetHeight + FLOAT_CLEARANCE_IN_PIXELS : 0;
+    const lift = footerShown ? footerH : 0;
     document.documentElement.style.setProperty("--float-lift", `${lift}px`);
   }
   function syncToTop() {

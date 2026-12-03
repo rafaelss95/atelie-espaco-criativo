@@ -16,10 +16,10 @@ const card = [
   "}",
   "",
   ".muted {",
+  "  background: url(https://example.test/paper.png);",
   "  color: transparent;",
   '  content: "1px /*";',
   "  font-family: var(--font-text);",
-  "  background: url(https://example.test/paper.png);",
   "}",
   "",
   ".card:hover,",
@@ -321,6 +321,26 @@ describe("source rules", () => {
     });
     expect(checkSourceRules(animation).some((problem) => problem.includes("evaluate"))).toBe(false);
     expect(checkSourceRules(measured).some((problem) => problem.includes("evaluate"))).toBe(false);
+    const named = writeTree({
+      "site/tests/sample.spec.js": [
+        'test("fits", async ({ page }) => { await page.evaluate(layoutReport); });',
+        "function layoutReport() {",
+        "  return document.documentElement.scrollWidth - document.documentElement.clientWidth;",
+        "}",
+        "",
+      ].join("\n"),
+    });
+    const pressing = writeTree({
+      "site/tests/sample.spec.js": [
+        'test("presses", async ({ page }) => { await page.evaluate(pressControl); });',
+        "function pressControl() {",
+        '  document.querySelector("button").click();',
+        "}",
+        "",
+      ].join("\n"),
+    });
+    expect(checkSourceRules(named).some((problem) => problem.includes("evaluate"))).toBe(false);
+    expect(checkSourceRules(pressing).some((problem) => problem.includes("evaluate"))).toBe(true);
   });
   test("rejects deep nesting and a negative name", () => {
     const deep = writeTree({
@@ -543,6 +563,17 @@ describe("source rules", () => {
     expect(checkSourceRules(accepted).filter((problem) => problem.includes("sample.ts"))).toEqual(
       [],
     );
+  });
+  test("rejects a responsive suite that drops a viewport or the float band", () => {
+    const root = writeTree({
+      "site/tests/responsive.spec.js": 'const touch = hasTouch;\nconst size = "390x844";\n',
+      "src/styles/site.css": ".header { max-height: 4rem; }\n",
+    });
+    const problems = checkSourceRules(root);
+    expect(problems.some((problem) => problem.includes("lacks a float band"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("every pointer"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("grow past 5rem"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("misses 320x640"))).toBe(true);
   });
   test("ignores an astro file whose frontmatter never closes", () => {
     const root = writeTree({

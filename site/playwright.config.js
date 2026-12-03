@@ -28,6 +28,7 @@ module.exports = defineConfig({
   outputDir: "./tests/artifacts/videos",
   projects: [
     {
+      grepInvert: /@responsive/,
       name: "desktop-light",
       use: {
         ...chromium,
@@ -38,6 +39,7 @@ module.exports = defineConfig({
       },
     },
     {
+      grepInvert: /@responsive/,
       name: "desktop-dark",
       use: {
         ...chromium,
@@ -48,6 +50,7 @@ module.exports = defineConfig({
       },
     },
     {
+      grepInvert: /@responsive/,
       name: "mobile-light",
       use: {
         ...chromium,
@@ -58,6 +61,7 @@ module.exports = defineConfig({
       },
     },
     {
+      grepInvert: /@responsive/,
       name: "mobile-dark",
       use: {
         ...chromium,
@@ -68,6 +72,7 @@ module.exports = defineConfig({
       },
     },
     ...phoneProjects(),
+    ...responsiveProjects(),
     {
       grep: /@cart-motion/,
       name: "desktop-webkit",
@@ -131,4 +136,38 @@ function phoneProjects() {
     }
   }
   return projects;
+}
+
+function responsiveProjects() {
+  const browsers = ["chromium", "webkit"];
+  const projects = [];
+  const themes = ["dark", "light"];
+  for (const browserName of browsers) {
+    for (const colorScheme of themes) {
+      projects.push(responsiveProject(browserName, colorScheme, false));
+      projects.push(responsiveProject(browserName, colorScheme, true));
+    }
+  }
+  return projects;
+}
+
+function responsiveProject(browserName, colorScheme, touch) {
+  const kind = touch ? "touch" : "wide";
+  return {
+    grep: /@responsive/,
+    name: `responsive-${browserName}-${colorScheme}-${kind}`,
+    use: {
+      browserName,
+      colorScheme,
+      deviceScaleFactor: 1,
+      hasTouch: touch,
+      isMobile: touch,
+      locale: "pt-BR",
+      timezoneId: "America/Maceio",
+      video: "off",
+      viewport: touch
+        ? { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS }
+        : { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
+    },
+  };
 }

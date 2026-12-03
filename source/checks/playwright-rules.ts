@@ -34,14 +34,85 @@ const layoutReads = [
 
 const layoutActions = ["classList", "click(", "dispatchEvent", "setAttribute", "setProperty"];
 
+type BraceStep = {
+  depth: number;
+  index: number;
+};
+
 function actionEvaluate(text: string): boolean {
   for (const match of text.matchAll(/\.evaluate(?:All)?\s*\(/gu)) {
     const slice = evaluateSlice(text, match.index ?? 0);
-    if (!isLayoutRead(slice)) {
+    const named = namedEvaluateBody(text, slice);
+    const body = named.length > 0 ? named : slice;
+    if (!isLayoutRead(body)) {
       return true;
     }
   }
   return false;
+}
+
+function namedEvaluateBody(text: string, slice: string): string {
+  const match = /\.evaluate(?:All)?\s*\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*[,)]/u.exec(slice);
+  const name = match?.[1];
+  if (name === undefined) {
+    return "";
+  }
+  const marker = `function ${name}`;
+  const start = text.indexOf(marker);
+  if (start < 0) {
+    return "";
+  }
+  const open = text.indexOf("{", start);
+  if (open < 0) {
+    return "";
+  }
+  return braceSlice(text, open);
+}
+
+function braceSlice(text: string, open: number): string {
+  let depth = 0;
+  let index = open;
+  while (index < text.length) {
+    const step = nextBrace(text, index, depth);
+    depth = step.depth;
+    index = step.index;
+    if (depth === 0) {
+      return text.slice(open, index);
+    }
+  }
+  return text.slice(open);
+}
+
+function nextBrace(text: string, index: number, depth: number): BraceStep {
+  const character = text.charAt(index);
+  if (character === '"' || character === "'" || character === "`") {
+    return { depth, index: skipQuoted(text, index) };
+  }
+  if (character === "{") {
+    return { depth: depth + 1, index: index + 1 };
+  }
+  if (character === "}") {
+    return { depth: depth - 1, index: index + 1 };
+  }
+  return { depth, index: index + 1 };
+}
+
+const ESCAPED_PAIR_LENGTH = 2;
+
+function skipQuoted(text: string, start: number): number {
+  const quote = text.charAt(start);
+  let index = start + 1;
+  while (index < text.length) {
+    if (text.charAt(index) === "\\") {
+      index += ESCAPED_PAIR_LENGTH;
+      continue;
+    }
+    if (text.charAt(index) === quote) {
+      return index + 1;
+    }
+    index += 1;
+  }
+  return text.length;
 }
 
 function evaluateSlice(text: string, start: number): string {

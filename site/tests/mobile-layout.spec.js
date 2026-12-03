@@ -193,7 +193,7 @@ test("the floating cart stays centered and clear of the other controls @mobile-l
   await page
     .getByRole("heading", { name: "Tudo o que você precisa saber antes de pedir" })
     .scrollIntoViewIfNeeded();
-  await expect(page.getByRole("link", { name: "Topo" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Topo" })).toBeVisible();
   await expectFloatingCart(page);
 });
 
@@ -290,7 +290,7 @@ test("a tap keeps a floating control the same width @mobile-layout", async ({ pa
   await page
     .getByRole("heading", { name: "Tudo o que você precisa saber antes de pedir" })
     .scrollIntoViewIfNeeded();
-  const top = page.getByRole("link", { name: "Topo" });
+  const top = page.getByRole("button", { name: "Topo" });
   await expect(top).toBeVisible();
   const topBefore = await top.boundingBox();
   await top.hover();

@@ -140,8 +140,8 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 
 | Rule                                                                                                                | Check                                 |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Custom properties in each style rule are alphabetical                                                                 | `source/checks/css-order-rules.ts`   |
-| Properties are alphabetical only where the order does not change the computed style                                  | `source/checks/css-order-rules.ts`   |
+| Custom properties in each style rule are alphabetical                                                               | `source/checks/css-order-rules.ts`    |
+| Properties are alphabetical only where the order does not change the computed style                                 | `source/checks/css-order-rules.ts`    |
 | Equality on one value is a switch without default, and exclusive tests use else if                                  | `source/checks/control-flow-rules.ts` |
 | A numeric constant names its concept and, for a duration or size, its unit                                          | `source/checks/quantity-rules.ts`     |
 | A function body has no blank line inside it, and the formatter does not put one back                                | `source/checks/blank-line-rules.ts`   |
@@ -159,6 +159,8 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 | Opening and closing keep the cart edge a constant distance from the panel                                           | `site/tests/cart-motion.spec.js`      |
 | The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`    |
 | Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`    |
+| Every page keeps one phone header row, clear floats, and 2.75rem targets across the listed viewports                | `site/tests/responsive.spec.js`       |
+| The float band, the fine-pointer label, and the responsive viewports stay in the source                             | `source/checks/layout-rules.ts`       |
 
 ## Dependencies and commits
 

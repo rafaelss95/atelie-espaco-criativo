@@ -6,8 +6,11 @@ import {
 } from "#source/checks/blank-line-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
+import {
+  customPropertyOrderProblems,
+  propertyOrderProblems,
+} from "#source/checks/css-order-rules.ts";
 import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks/css-rules.ts";
-import { customPropertyOrderProblems, propertyOrderProblems } from "#source/checks/css-order-rules.ts";
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
@@ -15,6 +18,7 @@ import { listFiles } from "#source/checks/files.ts";
 import { hrefProblems } from "#source/checks/href-rules.ts";
 import { relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
+import { layoutProblems } from "#source/checks/layout-rules.ts";
 import {
   astroFrontmatter,
   blankMarkupLineProblems,
@@ -35,6 +39,7 @@ export function checkSourceRules(root: string): readonly string[] {
   let keyframes = 0;
   problems.push(...feedbackProblems(root));
   problems.push(...folderDepthProblems(root));
+  problems.push(...layoutProblems(root));
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");
     if (usesModuleImports(filePath)) {
