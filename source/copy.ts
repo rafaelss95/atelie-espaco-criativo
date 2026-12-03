@@ -11,7 +11,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/catalogo",
       description:
         "Catálogo do Ateliê Espaço Criativo: kits de festa, sacolinhas, batizado, chá revelação e montagem. Escolha o kit e peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Catálogo | Ateliê Espaço Criativo",
     },
@@ -19,7 +19,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/",
       description:
         "Ateliê Espaço Criativo (@atelieespacocriativo__): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Ateliê Espaço Criativo | Lembrancinhas Personalizadas • Envio para todo o Brasil",
     },
@@ -27,7 +27,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/caixa-padrinhos-batizado",
       description:
         "Caixa Especial Convite / Lembrança Padrinhos: Caixa estruturada com mensagem interna na tampa, divisórias personalizadas e brasão dourado para convidar ou homenagear padrinhos. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Caixa Especial Convite / Lembrança Padrinhos | Ateliê Espaço Criativo",
     },
@@ -35,7 +35,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/caixinhas",
       description:
         "Caixinhas: Caixinhas em formatos diferentes, no tema que você escolher. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Caixinhas | Ateliê Espaço Criativo",
     },
@@ -43,7 +43,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/combo-mesa-meninos",
       description:
         "Combo Mesa Completa: Pensado para preencher e decorar toda a mesa do bolo com variedade de alturas, formatos e personagens em 3D. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Combo Mesa Completa | Ateliê Espaço Criativo",
     },
@@ -51,7 +51,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/filtros-instagram",
       description:
         "Filtros do Instagram: Um filtro com o tema da festa para as fotos dos convidados. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Filtros do Instagram | Ateliê Espaço Criativo",
     },
@@ -59,7 +59,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-cha-revelacao",
       description:
         "Kit Chá Revelação Ursinhos Pastel: Combinação delicada em rosa e azul pastel (ou verde-menta e dourado) com ursinhos 3D para decorar a mesa da revelação. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Kit Chá Revelação Ursinhos Pastel | Ateliê Espaço Criativo",
     },
@@ -67,7 +67,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-cineminha",
       description:
         "Kit Cineminha: Caixa de pipoca, ticket e copo para a sessão em casa, no tema da festa. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Kit Cineminha | Ateliê Espaço Criativo",
     },
@@ -75,7 +75,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-diversao-balde",
       description:
         "Kit Diversão no Balde: Balde com brincadeiras para a criança levar para casa. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Kit Diversão no Balde | Ateliê Espaço Criativo",
     },
@@ -83,7 +83,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-festa-aventura-meninos",
       description:
         "Kit Festa Aventura 3D: Safari, Fundo do Mar, Dinossauros, Heróis, Carros ou Futebol com recortes especiais em camadas 3D e cores vibrantes. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Kit Festa Aventura 3D | Ateliê Espaço Criativo",
     },
@@ -91,7 +91,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-festa-luxo-meninas",
       description:
         "Kit Festa Luxo 3D: Jardim Encantado, Princesas, Bailarina ou Borboletas com apliques em camadas 3D, laço de cetim e detalhes em dourado lamicote. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Kit Festa Luxo 3D | Ateliê Espaço Criativo",
     },
@@ -99,7 +99,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-lembrancinhas-batizado",
       description:
         "Kit Lembrancinhas Batizado &amp; Anjinho: Delicadeza em branco, off-white e dourado lamicote com aplique 3D do Espírito Santo, asas em relevo, tercinho decorativo e laço nobre. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Kit Lembrancinhas Batizado &amp; Anjinho | Ateliê Espaço Criativo",
     },
@@ -107,7 +107,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-montagem-facil",
       description:
         "Kit Montagem Fácil: Monte em Casa: Como no destaque “Montando kit” do nosso Instagram: as peças vão impressas, recortadas e vincadas para você dobrar e colar com praticidade! Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Kit Montagem Fácil: Monte em Casa | Ateliê Espaço Criativo",
     },
@@ -115,7 +115,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-sacolinhas-meninas",
       description:
         "Kit Sacolinhas Personalizadas: Sacolinhas estruturadas ideais para lembrancinha de saída com guloseimas, brinquedos ou kit de colorir no tema da festa. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Kit Sacolinhas Personalizadas | Ateliê Espaço Criativo",
     },
@@ -123,7 +123,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/lousa-magica",
       description:
         "Lousa Mágica: Lousa para desenhar e apagar, com moldura no tema da criança. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Lousa Mágica | Ateliê Espaço Criativo",
     },
@@ -131,7 +131,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/saquinho-ziplock",
       description:
         "Saquinho Ziplock: Saquinho com fecho para guloseimas, com etiqueta no tema da festa. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Saquinho Ziplock | Ateliê Espaço Criativo",
     },
@@ -139,7 +139,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/super-kit-festa",
       description:
         "Super Kit Festa Personalizada: Para festas completas! Escolha entre receber pronto para uso ou na versão Kit Montagem para economizar no envio. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Super Kit Festa Personalizada | Ateliê Espaço Criativo",
     },
@@ -147,7 +147,7 @@ export const copy = {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/tubete",
       description:
         "Tubete: Tubete com tampa e rótulo no tema da festa, pronto para rechear. Peça no WhatsApp. Envio para todo o Brasil.",
-      image: "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png",
+      image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Tubete | Ateliê Espaço Criativo",
     },

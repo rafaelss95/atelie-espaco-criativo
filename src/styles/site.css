@@ -4660,12 +4660,27 @@ body.is-composer-dragging {
   display: block;
 }
 
-.cart-toggle:hover {
-  transform: translateY(-0.1875rem);
+.cart-toggle svg,
+.cart-edge svg,
+.cart-dock svg {
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.cart-toggle:active {
-  transform: translateY(0.0625rem) scale(0.98);
+.cart-toggle:hover svg,
+.cart-toggle:focus-visible svg,
+.cart-edge:hover svg,
+.cart-edge:focus-visible svg,
+.cart-dock:hover svg,
+.cart-dock:focus-visible svg {
+  transform: translateY(-0.125rem);
+}
+
+.cart-edge.is-bump svg,
+.cart-dock.is-bump svg,
+.cart-toggle.is-bump svg {
+  animation: cartIcon 0.28s var(--ease-spring);
 }
 
 .cart-count {
@@ -4685,12 +4700,9 @@ body.is-composer-dragging {
   transform-origin: center;
 }
 
-.cart-count.is-bump {
-  animation: cartBadge 0.42s var(--ease-spring);
-}
-
-.cart-toggle.is-bump svg {
-  animation: cartIcon 0.5s var(--ease-spring);
+.cart-count.is-bump,
+.cart-dock .cart-count.is-bump {
+  animation: cartBadge 0.28s var(--ease-spring);
 }
 
 .cart-edge {
