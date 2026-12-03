@@ -1,0 +1,30 @@
+{
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "name": "atelie-espaco-criativo",
+  "private": true,
+  "scripts": {
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run check:sorted && npm run check:source && npm run test && npm run check:commits",
+    "check:commit-title": "tsx scripts/check-commit-message.ts",
+    "check:commits": "tsx scripts/check-commit-range.ts",
+    "check:sorted": "tsx scripts/check-sorted.ts",
+    "check:source": "tsx scripts/check-source-rules.ts",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

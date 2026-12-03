@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": ["**/coverage/**", "**/dist/**", "**/node_modules/**"],
+  "rules": {
+    "typescript/consistent-type-definitions": ["error", "type"]
+  }
+}

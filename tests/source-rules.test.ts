@@ -1,0 +1,227 @@
+import { describe, expect, it } from "vitest";
+import { markupProblems } from "../source/checks/markup-rules.ts";
+import { checkSourceRules } from "../source/checks/source-rules.ts";
+import { repositoryRoot } from "./repository-root.ts";
+import { writeTree } from "./temporary-files.ts";
+
+const card = [
+  ":root {",
+  "  --font-text: Georgia;",
+  "  --ink: #112233;",
+  "}",
+  ".card {",
+  "  border: 0.0625rem solid var(--ink);",
+  "  color: var(--ink);",
+  "}",
+  ".muted {",
+  "  color: transparent;",
+  '  content: "1px /*";',
+  "  font-family: var(--font-text);",
+  "  background: url(https://example.test/paper.png);",
+  "}",
+  ".card:hover,",
+  ".card > .title,",
+  ".card:not(.hidden),",
+  ".card::before,",
+  ".card[data-open] {",
+  "  color: var(--ink);",
+  "}",
+  "@media (min-width: 40rem) {",
+  "  .card { padding: 1rem; }",
+  "}",
+  "@font-face { font-family: var(--font-text); }",
+  "@keyframes press {",
+  "  from { transform: scale(1); }",
+  "  to { transform: scale(0.98); }",
+  "}",
+  ".button:active { animation: press 0.2s; }",
+  "",
+].join("\n");
+
+describe("source rules", () => {
+  it("accepts this repository", () => {
+    expect(checkSourceRules(repositoryRoot())).toEqual([]);
+  });
+
+  it("accepts class selectors, variables, and rem", () => {
+    const root = writeTree({ "theme.css": card });
+    expect(checkSourceRules(root)).toEqual([]);
+  });
+
+  it("rejects comments, px, em, raw colors, extra fonts, and element selectors", () => {
+    const root = writeTree({
+      "theme.css": [
+        "/* note */",
+        "button { color: red; }",
+        "#menu { color: #ffffff; }",
+        ":hover { color: rgb(0, 0, 0); }",
+        ".card { border: thick solid red; font-family: Georgia; font-size: 1em; }",
+        ".wide { font-family: var(--font-display); padding: 1px; }",
+        "// late",
+        "@keyframes one { from { opacity: 1; } }",
+        "@keyframes two { from { opacity: 1; } }",
+        "",
+      ].join("\n"),
+    });
+    const problems = checkSourceRules(root);
+    expect(problems.some((problem) => problem.includes("has a comment"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("px or em"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("color must use a CSS variable"))).toBe(
+      true,
+    );
+    expect(problems.some((problem) => problem.includes("more than one font"))).toBe(true);
+    expect(
+      problems.some((problem) => problem.includes("font-family must use a CSS variable")),
+    ).toBe(true);
+    expect(problems.some((problem) => problem.includes("border must use rem"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("selector is not a class"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("more than one keyframes"))).toBe(true);
+  });
+
+  it("counts one animation in each of two files", () => {
+    const root = writeTree({
+      "first.css": "@keyframes one { from { opacity: 1; } }\n.card { color: var(--ink); }\n",
+      "second.css": "@keyframes two { from { opacity: 1; } }\n.card { color: var(--ink); }\n",
+    });
+    expect(
+      checkSourceRules(root).some((problem) => problem.includes("more than one keyframes")),
+    ).toBe(true);
+  });
+
+  it("rejects interfaces, literal unions, comments, and visible text in TypeScript", () => {
+    const root = writeTree({
+      "sample.ts": [
+        "interface Sample {",
+        "  name: string;",
+        "}",
+        "type Status = 'open' | 'closed';",
+        "type Pair = ('left' | 'right');",
+        "type Mixed = string | number;",
+        "type Named = Success | Failure;",
+        "const value = 1;",
+        "",
+      ].join("\n"),
+      "view.tsx": [
+        "export function View() {",
+        "  return <p>Hello <img alt=\"Flower\" style={{ color: 'red' }} />{copy.greeting}</p>;",
+        "}",
+        "",
+      ].join("\n"),
+      "source/copy.ts": "export const copy = { greeting: 'Hello' };\n",
+    });
+    const problems = checkSourceRules(root);
+    expect(
+      problems.some((problem) => problem.includes("sample.ts") && problem.includes("interface")),
+    ).toBe(true);
+    expect(
+      problems.some(
+        (problem) => problem.includes("sample.ts") && problem.includes("literal union"),
+      ),
+    ).toBe(true);
+    expect(
+      problems.some((problem) => problem.includes("view.tsx") && problem.includes("visible text")),
+    ).toBe(true);
+    expect(
+      problems.some((problem) => problem.includes("view.tsx") && problem.includes("inline style")),
+    ).toBe(true);
+    expect(problems.some((problem) => problem.includes(`${root}/source/copy.ts`))).toBe(false);
+  });
+
+  it("rejects a line comment and a block comment", () => {
+    const line = writeTree({ "sample.ts": "const value = 1; // note\n" });
+    const block = writeTree({ "sample.ts": "/* note */\nconst value = 1;\n" });
+    expect(checkSourceRules(line).some((problem) => problem.includes("has a comment"))).toBe(true);
+    expect(checkSourceRules(block).some((problem) => problem.includes("has a comment"))).toBe(true);
+  });
+
+  it("rejects visible html and astro text, and reads astro style and frontmatter", () => {
+    const root = writeTree({
+      "page.html": [
+        "<script>const value = 'Hello';</script>",
+        "<p>{copy.title}</p>",
+        "<p>Hello</p>",
+        '<img alt="Flower">',
+        '<div style="color: red"></div>',
+        "<!-- note -->",
+        "",
+      ].join("\n"),
+      "page.astro": [
+        "---",
+        "interface Sample {",
+        "  name: string;",
+        "}",
+        "---",
+        "<style>",
+        "  .card { border-width: 1px; color: var(--ink); }",
+        "</style>",
+        "<p>Hello</p>",
+        "",
+      ].join("\n"),
+      "plain.astro": "<p>{copy.title}</p>\n",
+    });
+    const problems = checkSourceRules(root);
+    expect(
+      problems.some((problem) => problem.includes("page.html") && problem.includes("visible text")),
+    ).toBe(true);
+    expect(
+      problems.some((problem) => problem.includes("page.html") && problem.includes("inline style")),
+    ).toBe(true);
+    expect(
+      problems.some(
+        (problem) => problem.includes("page.html") && problem.includes("has a comment"),
+      ),
+    ).toBe(true);
+    expect(
+      problems.some((problem) => problem.includes("page.astro") && problem.includes("interface")),
+    ).toBe(true);
+    expect(
+      problems.some((problem) => problem.includes("page.astro") && problem.includes("px or em")),
+    ).toBe(true);
+    expect(
+      problems.some(
+        (problem) => problem.includes("page.astro") && problem.includes("visible text"),
+      ),
+    ).toBe(true);
+    expect(problems.some((problem) => problem.includes("plain.astro"))).toBe(false);
+  });
+
+  it("reads border colors and selector functions", () => {
+    const root = writeTree({
+      "theme.css": [
+        "@import paper.css;",
+        "@page { margin: 1rem; }",
+        '.card[data-label="a"] { border: 0.0625rem solid #fff; color: var(--ink); }',
+        ".card[data-label='b'] { border: 0.0625rem solid rgb(0, 0, 0); }",
+        ".card { border-width: 0.0625rem; color: var(--ink); }",
+        ".parent > & { color: var(--ink); }",
+        ".card:is(.open, .wide) { color: var(--ink); }",
+        ".card:where(.open) { color: var(--ink); }",
+        ".card:has(.title) { color: var(--ink); }",
+        ".card:nth-child(2) { color: var(--ink); }",
+        ":nth-child(2) { color: var(--ink); }",
+        ". { color: var(--ink); }",
+        "[data-open] { color: var(--ink); }",
+        ".card[data-open { color: var(--ink); }",
+        ".card: { color: var(--ink); }",
+        ".card:is(.card { color: var(--ink); }",
+        ".card:is(div) { color: var(--ink); }",
+        ".card:is(.a:not(.b)) { color: var(--ink); }",
+        "",
+      ].join("\n"),
+    });
+    const problems = checkSourceRules(root);
+    expect(problems.some((problem) => problem.includes("border must use rem"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("selector is not a class"))).toBe(true);
+  });
+
+  it("leaves shopper copy out of the markup check", () => {
+    expect(markupProblems("/tmp/source/copy.ts", "<p>Hello</p>")).toEqual([]);
+  });
+
+  it("ignores an astro file whose frontmatter never closes", () => {
+    const root = writeTree({
+      "page.astro": "---\nconst value = 1;\n<p>{copy.title}</p>\n",
+    });
+    expect(checkSourceRules(root)).toEqual([]);
+  });
+});

@@ -1,0 +1,71 @@
+import { isCopyFile } from "./typescript-rules.ts";
+
+export function markupProblems(filePath: string, text: string): readonly string[] {
+  if (isCopyFile(filePath)) {
+    return [];
+  }
+  const template = astroTemplate(text);
+  const withoutEmbedded = template
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu, "")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/giu, "");
+  const problems: string[] = [];
+  if (/<!--/u.test(withoutEmbedded)) {
+    problems.push(`${filePath} has a comment`);
+  }
+  if (/\bstyle\s*=/iu.test(withoutEmbedded)) {
+    problems.push(`${filePath} uses an inline style`);
+  }
+  if (hasVisibleMarkupText(withoutEmbedded)) {
+    problems.push(`${filePath} has visible text outside source/copy.ts`);
+  }
+  return problems;
+}
+
+export function astroFrontmatter(text: string): string {
+  if (!text.startsWith("---")) {
+    return "";
+  }
+  const end = text.indexOf("\n---", 3);
+  if (end === -1) {
+    return "";
+  }
+  return text.slice(3, end);
+}
+
+export function styleContents(text: string): readonly string[] {
+  const contents: string[] = [];
+  const pattern = /<style\b[^>]*>([\s\S]*?)<\/style>/giu;
+  for (const match of text.matchAll(pattern)) {
+    const body = match[1];
+    if (body !== undefined) {
+      contents.push(body);
+    }
+  }
+  return contents;
+}
+
+function astroTemplate(text: string): string {
+  if (!text.startsWith("---")) {
+    return text;
+  }
+  const end = text.indexOf("\n---", 3);
+  if (end === -1) {
+    return text;
+  }
+  return text.slice(end + 4);
+}
+
+function hasVisibleMarkupText(text: string): boolean {
+  const pattern = />([^<]+)</gu;
+  for (const match of text.matchAll(pattern)) {
+    const content = match[1];
+    if (content === undefined) {
+      continue;
+    }
+    const withoutExpressions = content.replace(/\{[^}]*\}/gu, "");
+    if (/[\p{L}]/u.test(withoutExpressions)) {
+      return true;
+    }
+  }
+  return /\b(?:alt|aria-label|placeholder|title)\s*=\s*["'][^"']*[\p{L}][^"']*["']/iu.test(text);
+}
