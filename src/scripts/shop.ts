@@ -66,7 +66,9 @@ decorateTree(document.documentElement);
 function startShop() {
   document.querySelectorAll("#cart-edge").forEach((node) => node.remove());
   const cartPanels = [...document.querySelectorAll("#cart-panel")];
-  const persistedPanel = cartPanels.find((panel) => panel.parentElement === document.documentElement);
+  const persistedPanel = cartPanels.find(
+    (panel) => panel.parentElement === document.documentElement,
+  );
   const keptPanel = persistedPanel ?? cartPanels[0];
   for (const panel of cartPanels) {
     if (panel !== keptPanel) panel.remove();
