@@ -237,7 +237,7 @@ function shopProblems(root: string): readonly string[] {
   if (!script.includes("syncBackgroundControls")) {
     problems.push("the background selection does not follow the board");
   }
-  if (script.includes("data - animate") || !script.includes("dataset.reveal = direction")) {
+  if (script.includes("data - animate") || !script.includes("dataset.animate = direction")) {
     problems.push("the board script stops before the tools can follow the pieces");
   }
   const undoHandler = script.slice(

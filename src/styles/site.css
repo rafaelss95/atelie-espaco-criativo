@@ -288,35 +288,35 @@ summary {
   will-change: opacity, transform, filter;
 }
 
-.javascript [data-animate] [data-reveal-item][data-reveal=left] {
+.javascript [data-animate] [data-reveal-item][data-animate=left] {
   transform: translate3d(-2.75rem, 0.75rem, 0);
 }
 
-.javascript [data-animate] [data-reveal-item][data-reveal=right] {
+.javascript [data-animate] [data-reveal-item][data-animate=right] {
   transform: translate3d(2.75rem, 0.75rem, 0);
 }
 
-.javascript [data-animate] [data-reveal-item][data-reveal=zoom] {
+.javascript [data-animate] [data-reveal-item][data-animate=zoom] {
   transform: scale(0.92);
 }
 
-.javascript [data-animate] [data-reveal-item][data-reveal=pop] {
+.javascript [data-animate] [data-reveal-item][data-animate=pop] {
   transform: translate3d(0, 1.5rem, 0) scale(0.94);
 }
 
-.javascript [data-animate] [data-reveal-item][data-reveal=stack]:not([data-in]) {
+.javascript [data-animate] [data-reveal-item][data-animate=stack]:not([data-in]) {
   transform: translate3d(0, 1.25rem, 0) scale(0.97);
 }
 
-.javascript [data-animate] [data-reveal-item][data-reveal=stack]:nth-child(2):not([data-in]) {
+.javascript [data-animate] [data-reveal-item][data-animate=stack]:nth-child(2):not([data-in]) {
   transform: translate3d(-1rem, 1.875rem, 0) scale(0.95);
 }
 
-.javascript [data-animate] [data-reveal-item][data-reveal=stack]:nth-child(3):not([data-in]) {
+.javascript [data-animate] [data-reveal-item][data-animate=stack]:nth-child(3):not([data-in]) {
   transform: translate3d(-1.875rem, 2.5rem, 0) scale(0.93);
 }
 
-.javascript [data-animate] [data-reveal-item][data-reveal=stack]:nth-child(4):not([data-in]) {
+.javascript [data-animate] [data-reveal-item][data-animate=stack]:nth-child(4):not([data-in]) {
   transform: translate3d(-2.75rem, 3.125rem, 0) scale(0.91);
 }
 
@@ -4002,9 +4002,9 @@ body[data-composer-dragging] {
   .javascript [data-animate],
   .javascript main > section[data-animate]:nth-child(even),
   .javascript [data-animate] [data-reveal-item],
-  .javascript [data-animate] [data-reveal-item][data-reveal=left],
-  .javascript [data-animate] [data-reveal-item][data-reveal=right],
-  .javascript [data-animate] [data-reveal-item][data-reveal=stack]:not([data-in]) {
+  .javascript [data-animate] [data-reveal-item][data-animate=left],
+  .javascript [data-animate] [data-reveal-item][data-animate=right],
+  .javascript [data-animate] [data-reveal-item][data-animate=stack]:not([data-in]) {
     transform: none;
   }
 

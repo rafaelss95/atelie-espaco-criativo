@@ -516,7 +516,7 @@ function startShop() {
         element.setAttribute("data-reveal-item", "");
         const direction = directionFor(element);
         if (direction !== "up") {
-          element.dataset.reveal = direction;
+          element.dataset.animate = direction;
         }
       });
     });
@@ -541,12 +541,12 @@ function startShop() {
           )
           .forEach((entry) => {
             const element = entry.target;
-            const shown = element.hasAttribute("data-animate") ? "data-visible" : "data-in";
+            const shown = element.hasAttribute("data-reveal-item") ? "data-in" : "data-visible";
             if (!entry.isIntersecting || element.hasAttribute(shown)) {
               return;
             }
             if (
-              !element.hasAttribute("data-animate") &&
+              element.hasAttribute("data-reveal-item") &&
               !element.style.getPropertyValue("--reveal-delay")
             ) {
               const delay = element.classList.contains("process-card")
