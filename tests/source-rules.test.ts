@@ -458,6 +458,14 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("slides the cart edge apart"))).toBe(true);
     expect(problems.some((problem) => problem.includes("before the slide ends"))).toBe(true);
   });
+  test("rejects custom properties that are out of alphabetical order", () => {
+    const root = writeTree({
+      "src/styles/site.css": ":root {\n  --b: 1;\n  --a: 2;\n}\n",
+    });
+    expect(checkSourceRules(root).some((problem) => problem.includes("custom properties"))).toBe(
+      true,
+    );
+  });
   test("rejects default and an equality chain that is not a switch", () => {
     const root = writeTree({
       "sample.ts": [

@@ -124,6 +124,8 @@ The cart edge rides the left side of the cart panel. Opening and closing share `
 
 CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. This does not apply to HTML. Oxfmt ignores `*.css` and `*.astro`. Astro files are formatted by Prettier through `scripts/format-astro.ts`, which then removes blank lines from the markup. `npm run format:check` fails when an Astro file is not in that shape.
 
+Custom properties in a style rule are alphabetical by name. A later duplicate keeps its place because it wins the cascade.
+
 A chain of `===` tests on one value is a `switch` with a `case` for every value and no `default`. Sequential `if` tests that exclude each other on the same value use `else if`, after any leading guard that returns, throws, continues, or breaks.
 
 A numeric constant is named for what it measures. A duration or a size includes the unit, such as `IN_MILLISECONDS`, `IN_SECONDS`, `IN_PIXELS`, or `IN_PERCENT`. Two concepts that share a value still get two constants. A name such as `numberThree`, `three`, or `value3` fails the check.
@@ -138,6 +140,7 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 
 | Rule                                                                                                                | Check                                 |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Custom properties in each style rule are alphabetical                                                                 | `source/checks/css-order-rules.ts`   |
 | Equality on one value is a switch without default, and exclusive tests use else if                                  | `source/checks/control-flow-rules.ts` |
 | A numeric constant names its concept and, for a duration or size, its unit                                          | `source/checks/quantity-rules.ts`     |
 | A function body has no blank line inside it, and the formatter does not put one back                                | `source/checks/blank-line-rules.ts`   |
