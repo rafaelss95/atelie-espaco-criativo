@@ -5,6 +5,8 @@
   },
   "ignorePatterns": ["**/.astro/**", "**/coverage/**", "**/dist/**", "**/node_modules/**"],
   "rules": {
+    "max-depth": ["error", 3],
+    "max-nested-callbacks": ["error", 3],
     "typescript/consistent-type-definitions": ["error", "type"],
     "vitest/consistent-test-it": ["error", { "fn": "test", "withinDescribe": "test" }]
   }

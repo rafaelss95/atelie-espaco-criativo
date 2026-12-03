@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { abbreviationProblems } from "#source/checks/abbreviation-rules.ts";
+import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
 import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks/css-rules.ts";
+import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
 import { listFiles } from "#source/checks/files.ts";
@@ -29,6 +31,7 @@ export function checkSourceRules(root: string): readonly string[] {
       problems.push(...relativeImportProblems(filePath, text));
     }
     problems.push(...abbreviationProblems(filePath, text));
+    problems.push(...cartMotionProblems(filePath, text));
     problems.push(...languageProblems(filePath, text));
     problems.push(...workflowProblems(filePath, text));
     problems.push(...polarityProblems(filePath, text));
@@ -38,8 +41,12 @@ export function checkSourceRules(root: string): readonly string[] {
       problems.push(...typescriptProblems(filePath, text));
       continue;
     }
+    if (filePath.endsWith(".oxfmtrc.json")) {
+      problems.push(...formatterCssProblems(filePath, text));
+    }
     if (filePath.endsWith(".css")) {
       problems.push(...cssProblems(filePath, text));
+      problems.push(...cssSpacingProblems(filePath, text));
       css += text;
       keyframes += keyframeCount(text);
       continue;
@@ -55,6 +62,7 @@ export function checkSourceRules(root: string): readonly string[] {
       problems.push(...typescriptProblems(filePath, astroFrontmatter(text)));
       for (const style of styleContents(text)) {
         problems.push(...cssProblems(filePath, style));
+        problems.push(...cssSpacingProblems(filePath, style));
         css += style;
         keyframes += keyframeCount(style);
       }

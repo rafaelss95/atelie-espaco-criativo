@@ -1,6 +1,14 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["*.css", ".astro", "coverage", "dist", "node_modules", "package-lock.json"],
+  "ignorePatterns": [
+    "*.astro",
+    "*.css",
+    ".astro",
+    "coverage",
+    "dist",
+    "node_modules",
+    "package-lock.json"
+  ],
   "printWidth": 100,
   "sortImports": {
     "groups": [

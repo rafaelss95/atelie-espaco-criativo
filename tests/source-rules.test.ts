@@ -9,16 +9,19 @@ const card = [
   "  --font-text: Georgia;",
   "  --ink: #112233;",
   "}",
+  "",
   ".card {",
   "  border: 0.0625rem solid var(--ink);",
   "  color: var(--ink);",
   "}",
+  "",
   ".muted {",
   "  color: transparent;",
   '  content: "1px /*";',
   "  font-family: var(--font-text);",
   "  background: url(https://example.test/paper.png);",
   "}",
+  "",
   ".card:hover,",
   ".card > .title,",
   ".card:not(.hidden),",
@@ -26,14 +29,19 @@ const card = [
   ".card[data-open] {",
   "  color: var(--ink);",
   "}",
+  "",
   "@media (min-width: 40rem) {",
   "  .card { padding: 1rem; }",
   "}",
+  "",
   "@font-face { font-family: var(--font-text); }",
+  "",
   "@keyframes press {",
   "  from { transform: scale(1); }",
+  "",
   "  to { transform: scale(0.98); }",
   "}",
+  "",
   ".button:active { animation: press 0.2s; }",
   "",
 ].join("\n");
@@ -376,6 +384,74 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("draft pull request"))).toBe(true);
     expect(problems.some((problem) => problem.includes("does not cancel"))).toBe(true);
     expect(checkSourceRules(pushOnly).some((problem) => problem.includes("draft"))).toBe(false);
+  });
+
+  test("requires one blank line between CSS rules and keeps the formatter off CSS", () => {
+    const tight = writeTree({
+      "theme.css": ".one { color: var(--ink); }\n.two { color: var(--ink); }\n",
+    });
+    const wide = writeTree({
+      "theme.css": ".one { color: var(--ink); }\n\n\n.two { color: var(--ink); }\n",
+    });
+    const nested = writeTree({
+      "theme.css": ".one {\n\n  .two { color: var(--ink); }\n}\n",
+    });
+    const styled = writeTree({
+      "page.astro":
+        "---\nconst value = 1;\n---\n<style>\na { color: var(--ink); }\nb { color: var(--ink); }\n</style>\n",
+    });
+    const formatter = writeTree({
+      ".oxfmtrc.json": '{ "ignorePatterns": ["*.css"] }\n',
+    });
+    expect(checkSourceRules(tight).some((problem) => problem.includes("one blank line"))).toBe(
+      true,
+    );
+    expect(checkSourceRules(wide).some((problem) => problem.includes("one blank line"))).toBe(true);
+    expect(checkSourceRules(nested).some((problem) => problem.includes("one blank line"))).toBe(
+      true,
+    );
+    expect(checkSourceRules(styled).some((problem) => problem.includes("one blank line"))).toBe(
+      true,
+    );
+    expect(
+      checkSourceRules(formatter).some((problem) => problem.includes("formatter change CSS")),
+    ).toBe(true);
+    const plain = writeTree({ ".oxfmtrc.json": "{}\n" });
+    const quoted = writeTree({
+      "theme.css": '.quote { content: "a\\\\b"; }\n/* note */\n.one { color: var(--ink); }\n',
+    });
+    const unclosed = writeTree({ "theme.css": ".open { color: var(--ink);\n" });
+    expect(
+      checkSourceRules(plain).some((problem) => problem.includes("formatter change CSS")),
+    ).toBe(true);
+    expect(checkSourceRules(quoted).some((problem) => problem.includes("one blank line"))).toBe(
+      false,
+    );
+    expect(checkSourceRules(unclosed).some((problem) => problem.includes("one blank line"))).toBe(
+      true,
+    );
+  });
+
+  test("rejects a cart edge that stays put while the panel closes", () => {
+    const root = writeTree({
+      "src/scripts/shop.ts": [
+        "function closeCart() {",
+        '  cartPanel.classList.remove("is-open", "is-closing");',
+        "}",
+        "",
+      ].join("\n"),
+      "src/styles/site.css": [
+        ":root:has(.cart-panel.is-open) .cart-edge,",
+        ":root:has(.cart-panel.is-closing) .cart-edge {",
+        "  right: 1rem;",
+        "}",
+        "",
+      ].join("\n"),
+    });
+    const problems = checkSourceRules(root);
+    expect(problems.some((problem) => problem.includes("keeps the cart edge still"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("slides the cart edge apart"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("before the slide ends"))).toBe(true);
   });
 
   test("ignores an astro file whose frontmatter never closes", () => {
