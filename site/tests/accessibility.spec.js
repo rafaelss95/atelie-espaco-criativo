@@ -59,11 +59,23 @@ async function unexplained(page) {
 
 async function pointedCursor(button) {
   await button.scrollIntoViewIfNeeded();
-  return button.evaluate((node, center) => {
-    const box = node.getBoundingClientRect();
-    const hit = document.elementFromPoint(box.left + box.width * center, box.top + box.height * center);
-    return getComputedStyle(hit && node.contains(hit) ? hit : node).cursor;
-  }, TOOLTIP_POINTER_CENTER_FRACTION);
+  const box = await button.boundingBox();
+  if (box === null) {
+    return "auto";
+  }
+  const x = box.x + box.width * TOOLTIP_POINTER_CENTER_FRACTION;
+  const y = box.y + box.height * TOOLTIP_POINTER_CENTER_FRACTION;
+  await button.page().mouse.move(x, y);
+  return button.page().evaluate(
+    (point) => {
+      const hit = document.elementFromPoint(point.x, point.y);
+      if (hit === null) {
+        return "auto";
+      }
+      return getComputedStyle(hit).cursor;
+    },
+    { x, y },
+  );
 }
 
 async function settleMotion(page) {
@@ -124,7 +136,9 @@ test("every disabled button computes cursor not-allowed", async ({ page }, infor
   }
 });
 
-test("every disabled control has a description in each page state", async ({ page }, information) => {
+test("every disabled control has a description in each page state", async ({
+  page,
+}, information) => {
   selected(information);
   for (const url of pageList()) {
     await page.goto(url);
@@ -150,7 +164,10 @@ test("every disabled control has a description in each page state", async ({ pag
   await buy.click();
   await expect(page.getByRole("button", { name: "Abrir carrinho" }).first()).toContainText("1");
   await openCart(page);
-  await page.getByRole("dialog", { name: "Carrinho" }).getByRole("button", { name: "Esvaziar" }).click();
+  await page
+    .getByRole("dialog", { name: "Carrinho" })
+    .getByRole("button", { name: "Esvaziar" })
+    .click();
   await expect(page.getByRole("status").filter({ hasText: "Carrinho limpo" })).toBeVisible();
   expect(await unexplained(page), "toast").toEqual([]);
 });
@@ -181,9 +198,7 @@ test("a disabled control explains itself on hover, keyboard focus, and touch", a
   }
   await page.goto("/");
   const undo = page.getByRole("button", { name: "Desfazer" }).first();
-  await undo.scrollIntoViewIfNeeded();
-  const cursor = await undo.evaluate((node) => getComputedStyle(node).cursor);
-  expect(cursor).toBe("not-allowed");
+  expect(await pointedCursor(undo), "Desfazer").toBe("not-allowed");
   await undo.hover();
   const tip = page.getByRole("tooltip", {
     name: "O quadro está vazio, então não há o que desfazer.",
@@ -255,7 +270,10 @@ test("axe reports no violations on pages and open states", async ({ page }, info
   await buy.click();
   await expect(page.getByRole("button", { name: "Abrir carrinho" }).first()).toContainText("1");
   await openCart(page);
-  await page.getByRole("dialog", { name: "Carrinho" }).getByRole("button", { name: "Esvaziar" }).click();
+  await page
+    .getByRole("dialog", { name: "Carrinho" })
+    .getByRole("button", { name: "Esvaziar" })
+    .click();
   await expect(page.getByRole("status").filter({ hasText: "Carrinho limpo" })).toBeVisible();
   const toast = await new AxeBuilder({ page }).analyze();
   expect(toast.violations, violationText("toast", toast)).toEqual([]);
