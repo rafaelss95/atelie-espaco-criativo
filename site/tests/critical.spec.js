@@ -6,29 +6,18 @@ const CART_CLOSE_CONTRAST_MINIMUM_RATIO = 3;
 const MINIMUM_TOUCH_TARGET_IN_PIXELS = 44;
 const PHONE_VIEWPORT_WIDTH_IN_PIXELS = 390;
 const WIDE_VIEWPORT_WIDTH_IN_PIXELS = 1280;
+const WCAG_BLUE_WEIGHT = 0.0722;
+const WCAG_CHANNEL_CUTOFF = 0.03928;
+const WCAG_CHANNEL_DIVISOR = 12.92;
+const WCAG_CONTRAST_LUMINANCE_PAD_PERCENT = 0.05;
+const WCAG_GREEN_WEIGHT = 0.7152;
+const WCAG_SRGB_CHANNEL_LINEAR_BIAS = 0.055;
+const WCAG_LINEAR_SCALE = 1.055;
+const WCAG_RED_WEIGHT = 0.2126;
+const WCAG_RGB_CHANNEL_COUNT = 3;
+const WCAG_RGB_MAX = 255;
+const WCAG_SRGB_EXPONENT = 2.4;
 const { test, expect } = require("@playwright/test");
-
-function relativeLuminance([red, green, blue]) {
-  const channel = (value) => {
-    const unit = value / 255;
-    return unit <= 0.03928 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue);
-}
-
-function contrastRatio(foreground, background) {
-  const lighter = Math.max(foreground, background);
-  const darker = Math.min(foreground, background);
-  return (lighter + 0.05) / (darker + 0.05);
-}
-
-function parseRgb(value) {
-  const match = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/u.exec(value);
-  if (match === null) {
-    return null;
-  }
-  return [Number(match[1]), Number(match[2]), Number(match[3])];
-}
 
 async function animationCount(locator) {
   return locator.evaluate((node) => {
@@ -136,47 +125,76 @@ test("the cart close button stays flat, large, and readable", async ({ page }, i
   );
   await page.goto("/");
   const opener = page.getByRole("button", { exact: true, name: "Carrinho" });
-  if (information.project.use.hasTouch) {
-    await opener.tap();
-  } else {
-    await opener.click();
-  }
+  await (information.project.use.hasTouch ? opener.tap() : opener.click());
   const close = page.getByRole("button", { name: "Fechar carrinho" });
   await expect(close).toBeVisible();
-  const metrics = await close.evaluate((node) => {
-    const computed = getComputedStyle(node);
-    const panel = node.closest(".cart-dialog");
-    const panelColor = panel ? getComputedStyle(panel).backgroundColor : "rgb(255, 255, 255)";
-    const box = node.getBoundingClientRect();
-    return {
-      background: computed.backgroundColor,
-      color: computed.color,
-      height: box.height,
-      panelColor,
-      width: box.width,
-    };
-  });
+  const metrics = await close.evaluate(
+    (node, wcag) => {
+      const computed = getComputedStyle(node);
+      const panel = node.closest(".cart-dialog");
+      const panelColor = panel ? getComputedStyle(panel).backgroundColor : "rgb(255, 255, 255)";
+      const box = node.getBoundingClientRect();
+      const parseRgb = (color) => {
+        const parts = color.match(/\d+/gu);
+        if (parts === null || parts.length < wcag.RGB_CHANNEL_COUNT) {
+          return null;
+        }
+        return [Number(parts[0]), Number(parts[1]), Number(parts[2])];
+      };
+      const channel = (value) => {
+        const unit = value / wcag.RGB_MAX;
+        if (unit <= wcag.CHANNEL_CUTOFF) {
+          return unit / wcag.CHANNEL_DIVISOR;
+        }
+        return ((unit + wcag.LINEAR_OFFSET) / wcag.LINEAR_SCALE) ** wcag.SRGB_EXPONENT;
+      };
+      const luminance = (rgb) =>
+        wcag.RED_WEIGHT * channel(rgb[0]) +
+        wcag.GREEN_WEIGHT * channel(rgb[1]) +
+        wcag.BLUE_WEIGHT * channel(rgb[2]);
+      const ratio = (foreground, background) => {
+        const first = luminance(foreground);
+        const second = luminance(background);
+        const lighter = Math.max(first, second);
+        const darker = Math.min(first, second);
+        return (lighter + wcag.CONTRAST_OFFSET) / (darker + wcag.CONTRAST_OFFSET);
+      };
+      const ink = parseRgb(computed.color);
+      const panelRgb = parseRgb(panelColor);
+      const contrast =
+        ink && panelRgb ? ratio(ink, panelRgb) : Number.NEGATIVE_INFINITY;
+      return {
+        background: computed.backgroundColor,
+        contrast,
+        height: box.height,
+        width: box.width,
+      };
+    },
+    {
+      BLUE_WEIGHT: WCAG_BLUE_WEIGHT,
+      CHANNEL_CUTOFF: WCAG_CHANNEL_CUTOFF,
+      CHANNEL_DIVISOR: WCAG_CHANNEL_DIVISOR,
+      CONTRAST_OFFSET: WCAG_CONTRAST_LUMINANCE_PAD_PERCENT,
+      GREEN_WEIGHT: WCAG_GREEN_WEIGHT,
+      LINEAR_OFFSET: WCAG_SRGB_CHANNEL_LINEAR_BIAS,
+      LINEAR_SCALE: WCAG_LINEAR_SCALE,
+      RED_WEIGHT: WCAG_RED_WEIGHT,
+      RGB_CHANNEL_COUNT: WCAG_RGB_CHANNEL_COUNT,
+      RGB_MAX: WCAG_RGB_MAX,
+      SRGB_EXPONENT: WCAG_SRGB_EXPONENT,
+    },
+  );
   expect(metrics.width).toBeGreaterThanOrEqual(MINIMUM_TOUCH_TARGET_IN_PIXELS);
   expect(metrics.height).toBeGreaterThanOrEqual(MINIMUM_TOUCH_TARGET_IN_PIXELS);
   expect(metrics.background).toBe("rgba(0, 0, 0, 0)");
-  const ink = parseRgb(metrics.color);
-  const panel = parseRgb(metrics.panelColor);
-  expect(ink).not.toBeNull();
-  expect(panel).not.toBeNull();
-  expect(contrastRatio(relativeLuminance(ink), relativeLuminance(panel))).toBeGreaterThanOrEqual(
-    CART_CLOSE_CONTRAST_MINIMUM_RATIO,
-  );
+  expect(metrics.contrast).toBeGreaterThanOrEqual(CART_CLOSE_CONTRAST_MINIMUM_RATIO);
   await close.focus();
   const ring = await close.evaluate((node) => {
     const computed = getComputedStyle(node);
     return computed.outlineStyle !== "none" || computed.boxShadow !== "none";
   });
   expect(ring).toBe(true);
-  if (information.project.use.hasTouch) {
-    await close.tap();
-  } else {
-    await close.click();
-  }
+  await (information.project.use.hasTouch ? close.tap() : close.click());
   await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeHidden();
 });
 

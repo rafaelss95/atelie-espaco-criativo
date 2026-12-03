@@ -1827,15 +1827,15 @@ function startShop() {
     const STAGE_BACKGROUNDS = {
       dark: {
         azul: ["#243846", "#1a2a36", "#141e28"],
-        lilas: ["#34283f", "#261e30", "#1b1624"],
         dourado: ["#3a3224", "#2a2418", "#1e1a14"],
+        lilas: ["#34283f", "#261e30", "#1b1624"],
         rosa: ["#5a3342", "#3a2230", "#26151e"],
         verde: ["#1e3a2c", "#172c22", "#121f18"],
       },
       light: {
         azul: ["#f8fdff", "#e2f3fd", "#bfe3f8"],
-        lilas: ["#fdfaff", "#f0e6fb", "#d8c2f2"],
         dourado: ["#fffdf8", "#faf1de", "#efdfc4"],
+        lilas: ["#fdfaff", "#f0e6fb", "#d8c2f2"],
         rosa: ["#fffafc", "#ffe6f0", "#f9c3d6"],
         verde: ["#f9fffb", "#e3f7ec", "#b7e6cc"],
       },

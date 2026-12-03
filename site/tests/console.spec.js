@@ -99,11 +99,10 @@ test("saved state survives a cold load and client-router navigation", async ({ p
   const mobileCatalog = page
     .getByRole("banner")
     .getByRole("link", { exact: true, name: "Ver catálogo" });
-  if (await mobileCatalog.isVisible()) {
-    await mobileCatalog.click();
-  } else {
-    await page.getByRole("link", { exact: true, name: "Catálogo" }).click();
-  }
+  const catalogLink = (await mobileCatalog.isVisible())
+    ? mobileCatalog
+    : page.getByRole("link", { exact: true, name: "Catálogo" });
+  await catalogLink.click();
   await expect(page).toHaveURL(/catalogo/);
   expect(loads).toBe(FIRST_LOAD_COUNT);
   await page.getByRole("link", { exact: true, name: "Kit Festa Luxo 3D" }).click();
