@@ -463,63 +463,119 @@ function compoundIsClassBased(compound: string): boolean {
   let index = 0;
   let sawAnchor = false;
   while (index < compound.length) {
-    const character = compound.charAt(index);
-    if (character === ".") {
-      const start = index + 1;
-      index = readIdentifier(compound, start);
-      if (index === start) {
-        return false;
-      }
-      sawAnchor = true;
-      continue;
-    }
-    if (character === "&") {
-      sawAnchor = true;
-      index += 1;
-      continue;
-    }
-    if (character === "#" || character === "*") {
+    const step = readCompoundStep(compound, index, sawAnchor);
+    if (step === undefined) {
       return false;
     }
-    if (/[a-z]/iu.test(character)) {
-      const start = index;
-      index = readIdentifier(compound, start);
-      if (index === start) {
-        return false;
-      }
-      sawAnchor = true;
-      continue;
-    }
-    if (character === ":") {
-      const pseudo = readPseudo(compound, index);
-      if (pseudo === undefined) {
-        return false;
-      }
-      if (pseudo.functional && isLogicalPseudo(pseudo.name)) {
-        if (!selectorIsClassBased(pseudo.argument)) {
-          return false;
-        }
-        sawAnchor = true;
-      } else if (pseudo.name === "root" || pseudo.name.startsWith("view-transition")) {
-        sawAnchor = true;
-      } else if (!sawAnchor) {
-        return false;
-      }
-      index = pseudo.nextIndex;
-      continue;
-    }
-    if (character === "[") {
-      sawAnchor = true;
-      const end = compound.indexOf("]", index);
-      if (end === -1) {
-        return false;
-      }
-      index = end + 1;
-      continue;
-    }
-    return false;
+    sawAnchor = step.sawAnchor;
+    index = step.index;
   }
   return sawAnchor;
+}
+
+function readCompoundStep(
+  compound: string,
+  index: number,
+  sawAnchor: boolean,
+): { index: number; sawAnchor: boolean } | undefined {
+  const character = compound.charAt(index);
+  if (character === ".") {
+    return readClassStep(compound, index);
+  }
+  if (character === "&") {
+    return { index: index + 1, sawAnchor: true };
+  }
+  if (character === "#" || character === "*") {
+    return undefined;
+  }
+  if (/[a-z]/iu.test(character)) {
+    return readElementStep(compound, index);
+  }
+  if (character === ":") {
+    return readPseudoStep(compound, index, sawAnchor);
+  }
+  if (character === "[") {
+    return readAttributeStep(compound, index);
+  }
+  return undefined;
+}
+
+function readClassStep(
+  compound: string,
+  index: number,
+): { index: number; sawAnchor: boolean } | undefined {
+  const start = index + 1;
+  const next = readIdentifier(compound, start);
+  if (next === start) {
+    return undefined;
+  }
+  return { index: next, sawAnchor: true };
+}
+
+function readElementStep(
+  compound: string,
+  index: number,
+): { index: number; sawAnchor: boolean } | undefined {
+  const next = readIdentifier(compound, index);
+  if (next === index) {
+    return undefined;
+  }
+  return { index: next, sawAnchor: true };
+}
+
+function readPseudoStep(
+  compound: string,
+  index: number,
+  sawAnchor: boolean,
+): { index: number; sawAnchor: boolean } | undefined {
+  const pseudo = readPseudo(compound, index);
+  if (pseudo === undefined) {
+    return undefined;
+  }
+  if (pseudo.functional && isLogicalPseudo(pseudo.name)) {
+    if (!selectorIsClassBased(pseudo.argument)) {
+      return undefined;
+    }
+    return { index: pseudo.nextIndex, sawAnchor: true };
+  }
+  if (statePseudo(pseudo.name) || pseudo.name.startsWith("view-transition")) {
+    return { index: pseudo.nextIndex, sawAnchor: true };
+  }
+  if (!sawAnchor) {
+    return undefined;
+  }
+  return { index: pseudo.nextIndex, sawAnchor };
+}
+
+function readAttributeStep(
+  compound: string,
+  index: number,
+): { index: number; sawAnchor: boolean } | undefined {
+  const end = compound.indexOf("]", index);
+  if (end === -1) {
+    return undefined;
+  }
+  return { index: end + 1, sawAnchor: true };
+}
+
+function statePseudo(name: string): boolean {
+  return (
+    name === "active" ||
+    name === "after" ||
+    name === "before" ||
+    name === "checked" ||
+    name === "disabled" ||
+    name === "empty" ||
+    name === "focus" ||
+    name === "focus-visible" ||
+    name === "focus-within" ||
+    name === "hover" ||
+    name === "optional" ||
+    name === "placeholder-shown" ||
+    name === "required" ||
+    name === "root" ||
+    name === "target"
+  );
 }
 
 function isLogicalPseudo(name: string): boolean {

@@ -114,7 +114,18 @@ Keep nesting at most 3 levels. That covers JavaScript blocks, nested callbacks, 
 
 Name variables, functions, methods, properties, and classes in the positive. Invert the condition instead of using a negative name.
 
-Playwright tests use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. `getAnimations()` may be read only to check that motion is running.
+Playwright tests use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. A test may read `getAnimations()`, `getComputedStyle()`, `scrollWidth`, `clientWidth`, or `getBoundingClientRect()` to check motion or layout. It may not use that read to click, dispatch an event, or change state.
+
+On a narrow screen the header keeps the logo and the studio name clear of the menu, the cart, the theme switch, and the shop button. The theme switch has no background, border, or extra box around the track. The label stays available on a wide screen, and the accessible name stays on every screen. The hero stays inside the viewport. The side cart, the WhatsApp button, and the catalog button do not cover that hero.
+
+## Guardrails
+
+| Rule | Check |
+| --- | --- |
+| Accessible Playwright actions | `source/checks/playwright-rules.ts` |
+| Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js` |
+| The theme switch paints only its track | `site/tests/mobile-layout.spec.js` |
+| Saved pictures of the home, the catalog, and a product | `site/tests/mobile-layout.spec.js` |
 
 ## Dependencies and commits
 

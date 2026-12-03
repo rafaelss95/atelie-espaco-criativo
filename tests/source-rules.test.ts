@@ -322,7 +322,12 @@ describe("source rules", () => {
     expect(checkSourceRules(forced).some((problem) => problem.includes("forces a pointer"))).toBe(
       true,
     );
+    const measured = writeTree({
+      "site/tests/sample.spec.js":
+        'test("fits", async ({ page }) => { await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth); });\n',
+    });
     expect(checkSourceRules(animation).some((problem) => problem.includes("evaluate"))).toBe(false);
+    expect(checkSourceRules(measured).some((problem) => problem.includes("evaluate"))).toBe(false);
   });
 
   test("rejects deep nesting and a negative name", () => {

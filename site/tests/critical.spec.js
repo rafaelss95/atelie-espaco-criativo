@@ -12,7 +12,7 @@ test("the cart opens and closes on the home page", async ({ page }) => {
   await page.getByRole("button", { name: "Carrinho", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   await expect(dialog).toBeVisible();
-  await page.getByRole("button", { name: "Fechar carrinho" }).first().click();
+  await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
   await expect(dialog).toBeHidden();
 });
 
@@ -32,7 +32,7 @@ test("the cart still opens after a real catalog navigation", async ({ page }) =>
   await page.getByRole("button", { name: "Carrinho", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   await expect(dialog).toBeVisible();
-  await page.getByRole("button", { name: "Fechar carrinho" }).first().click();
+  await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
   await expect(dialog).toBeHidden();
 });
 

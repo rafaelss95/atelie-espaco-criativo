@@ -75,5 +75,36 @@ module.exports = defineConfig({
         hasTouch: true,
       },
     },
+    ...phoneProjects(),
   ],
 });
+
+function phoneProjects() {
+  const sizes = [
+    [360, 800],
+    [390, 844],
+    [430, 932],
+  ];
+  const browsers = ["chromium", "webkit"];
+  const projects = [];
+  for (const browserName of browsers) {
+    for (const [width, height] of sizes) {
+      projects.push({
+        grep: /@mobile-layout/,
+        name: `phone-${browserName}-${width}`,
+        use: {
+          browserName,
+          colorScheme: "light",
+          deviceScaleFactor: 1,
+          hasTouch: true,
+          isMobile: true,
+          locale: "pt-BR",
+          timezoneId: "America/Maceio",
+          video: "off",
+          viewport: { width, height },
+        },
+      });
+    }
+  }
+  return projects;
+}
