@@ -32,12 +32,12 @@ test("accepts described controls and the repository gates", () => {
 
 test("rejects a disabled control without a description and a missing gate", () => {
   const root = writeTree({
+    "notes.txt": "disabled",
     "page.astro": [
       '<button type="button" disabled="">Save</button>',
       '<a aria-disabled="true" href="/">Go</a>',
       '<button type="button" aria-describedby="reason" aria-disabled="true">Wait</button>',
     ].join("\n"),
-    "notes.txt": "disabled",
   });
   const problems = accessibilitySourceProblems(root);
   const undescribed = problems.filter((problem) => problem.includes("without aria-describedby"));

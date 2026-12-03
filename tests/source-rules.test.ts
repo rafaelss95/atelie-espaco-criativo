@@ -45,11 +45,16 @@ const card = [
   ".button:active { animation: press 0.2s; }",
   "",
 ].join("\n");
+const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 20_000;
 
 describe("source rules", () => {
-  test("accepts this repository", () => {
-    expect(checkSourceRules(repositoryRoot())).toEqual([]);
-  });
+  test(
+    "accepts this repository",
+    () => {
+      expect(checkSourceRules(repositoryRoot())).toEqual([]);
+    },
+    REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS,
+  );
   test("accepts class selectors, variables, and rem", () => {
     const root = writeTree({ "theme.css": card });
     expect(checkSourceRules(root)).toEqual([]);

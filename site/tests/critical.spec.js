@@ -74,9 +74,7 @@ test("adding a kit from the product fills the cart drawer", async ({ page }) => 
   );
 });
 
-test("undoing a cleared cart restores the badge and leaves the order visible", async ({
-  page,
-}) => {
+test("undoing a cleared cart restores the badge and leaves the order visible", async ({ page }) => {
   await page.goto("/produtos/kit-festa-luxo-meninas.html");
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   const opener = page.getByRole("button", { name: "Abrir carrinho" }).first();
