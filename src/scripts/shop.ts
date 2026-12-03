@@ -69,6 +69,7 @@ decorateTree(document.documentElement);
 
 if (document.body.dataset.shop === "true") {
   const WHATSAPP_NUMBER = "5579999211250";
+  let placeBoardText = () => {};
   function couponCode() {
     return atob("QkVNVklORE8=");
   }
@@ -579,7 +580,16 @@ if (document.body.dataset.shop === "true") {
       const same = chosen.length > 0 && chosen.every((entry) => entry.color === chosen[0].color);
       const active = chosen.length === 0 ? elementColor : same ? chosen[0].color : null;
       document.querySelectorAll(".element-swatch").forEach((swatch) => {
-        const on = active != null && swatch.dataset.color === active;
+        const color = (swatch.dataset.color || "").toLowerCase();
+        const activeName = active == null ? "" : String(active).toLowerCase();
+        const activeHex = {
+          azul: "#24729e",
+          dourado: "#d2992f",
+          lilas: "#7a5ea7",
+          rosa: "#e2588a",
+          verde: "#4fa87a",
+        }[activeName];
+        const on = activeName.length > 0 && (color === activeName || color === activeHex);
         swatch.classList.toggle("is-active", on);
         swatch.setAttribute("aria-pressed", String(on));
       });
@@ -1166,7 +1176,7 @@ if (document.body.dataset.shop === "true") {
         composerStage.removeEventListener("pointercancel", up);
         if (!dragged) {
           box.remove();
-          setSelection([]);
+          _openRecado(ev.clientX, ev.clientY);
           return;
         }
         const rect = box.getBoundingClientRect();
@@ -1254,74 +1264,6 @@ if (document.body.dataset.shop === "true") {
         composerStage.style.setProperty("--stage-custom", value);
         updateSend();
       });
-    const composerText = document.getElementById("composer-text");
-    if (composerText) {
-      window.addEventListener(
-        "pointerdown",
-        (event) => {
-          if (
-            event.target !== composerText ||
-            (event.pointerType === "mouse" && event.button !== 0)
-          )
-            return;
-          const pointerId = event.pointerId;
-          const startX = event.clientX;
-          const startY = event.clientY;
-          let ghost = null;
-          let dragging = false;
-          const move = (ev) => {
-            if (ev.pointerId !== pointerId) return;
-            if (!dragging && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 8) return;
-            if (!dragging) {
-              dragging = true;
-              composerText.blur();
-              ghost = document.createElement("div");
-              ghost.className = "composer-ghost composer-ghost-text";
-              ghost.textContent = composerText.value.trim() || copy.text.t0237;
-              document.body.appendChild(ghost);
-              document.body.classList.add("is-composer-dragging");
-            }
-            ev.preventDefault();
-            ghost.style.left = ev.clientX + "px";
-            ghost.style.top = ev.clientY + "px";
-            composerStage.classList.toggle("is-drop-target", isOverStage(ev.clientX, ev.clientY));
-          };
-          const up = (ev) => {
-            if (ev.pointerId !== pointerId) return;
-            window.removeEventListener("pointermove", move, true);
-            window.removeEventListener("pointerup", up, true);
-            window.removeEventListener("pointercancel", up, true);
-            ghost?.remove();
-            document.body.classList.remove("is-composer-dragging");
-            composerStage.classList.remove("is-drop-target");
-            composerText.style.transform = "";
-            if (!dragging || !isOverStage(ev.clientX, ev.clientY)) {
-              composerText.focus();
-              return;
-            }
-            const [px, py] = stagePointToPercent(ev.clientX, ev.clientY);
-            addItem(
-              { type: "text", text: composerText.value.trim(), label: copy.text.t0634 },
-              px,
-              py,
-            );
-          };
-          window.addEventListener("pointermove", move, { capture: true, passive: false });
-          window.addEventListener("pointerup", up, true);
-          window.addEventListener("pointercancel", up, true);
-        },
-        true,
-      );
-      composerText.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter") return;
-        event.preventDefault();
-        const text = composerText.value.trim();
-        if (!text) return;
-        addItem({ type: "text", text, label: copy.text.t0634 }, 50, 42);
-        composerText.value = "";
-      });
-    }
-
     const STICKER_HEX = {
       rosa: "#e2588a",
       azul: "#24729e",
@@ -1370,6 +1312,13 @@ if (document.body.dataset.shop === "true") {
       }
     };
 
+    placeBoardText = () => {
+      if (items.some((entry) => entry.type === "text")) return;
+      addItem({ type: "text", text: "", label: copy.text.t0634 }, 50, 42);
+      history.length = 0;
+      syncComposerActions();
+    };
+
     function _openRecado(clientX, clientY) {
       const [px, py] = stagePointToPercent(clientX, clientY);
       let item = items.find((entry) => entry.type === "text");
@@ -1377,6 +1326,8 @@ if (document.body.dataset.shop === "true") {
         addItem({ type: "text", text: "", label: copy.text.t0634 }, px, py);
         item = items.find((entry) => entry.type === "text");
       }
+      if (!item) return;
+      select(item.id);
       const span = nodeFor(item.id)?.querySelector(".item-text");
       if (!span) return;
       nodeFor(item.id).classList.add("is-writing");
@@ -3999,4 +3950,6 @@ if (document.body.dataset.shop === "true") {
       notes.dispatchEvent(new Event("input", { bubbles: true }));
     });
   });
+
+  placeBoardText();
 }
