@@ -1,6 +1,10 @@
 # Ateliê Espaço Criativo
 
-The shop site is an Astro app in this repository. Nothing here publishes the site.
+The shop site is an Astro app in this repository.
+
+## Deploy
+
+A push to main deploys the site via Cloudflare Workers Builds.
 
 ## Shop
 
