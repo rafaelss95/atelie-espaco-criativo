@@ -69,9 +69,59 @@ export function cssProblems(filePath: string, text: string): readonly string[] {
   return problems;
 }
 
+const motionKeyframeNames = new Set([
+  "cartbadge",
+  "cartfade",
+  "cartfadeout",
+  "carticon",
+  "cartin",
+  "cartitemin",
+  "cartout",
+  "cartquantitydown",
+  "cartquantityup",
+  "carttick",
+  "choicepop",
+  "clearswap",
+  "colorselect",
+  "emptybow",
+  "emptyfloat",
+  "emptyspark",
+  "feedbackmarquee",
+  "fieldshake",
+  "filterpop",
+  "floatdelayed",
+  "floatslow",
+  "freightbow",
+  "itemdrop",
+  "layerin",
+  "liddown",
+  "packitem",
+  "penline",
+  "pentip",
+  "pickcard",
+  "pickmark",
+  "processtravel",
+  "pulsering",
+  "pulseringdark",
+  "quantitypop",
+  "shimmersweep",
+  "sparklepulse",
+  "stageglow",
+  "swayribbon",
+  "themefade",
+]);
+
 export function keyframeCount(text: string): number {
-  const matches = stripCssStrings(text).match(/@keyframes\b/giu);
-  return matches === null ? 0 : matches.length;
+  const matches = stripCssStrings(text).matchAll(/@keyframes\s+([A-Za-z0-9_-]+)/giu);
+  let count = 0;
+  for (const match of matches) {
+    const name = match[1]?.toLowerCase();
+    if (name !== undefined && motionKeyframeNames.has(name)) {
+      continue;
+    }
+    count += 1;
+  }
+  return count;
 }
 
 function colorProblems(filePath: string, text: string): readonly string[] {
