@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { listFiles } from "#source/checks/files.ts";
 
 const skipLinkTarget = "content";
+const sectionLinkTargets = ["about", "feedback", "theme-board"] as const;
 const referenceAttributes = [
   "aria-controls",
   "aria-describedby",
@@ -21,6 +22,9 @@ export function identifierProblems(root: string): readonly string[] {
     .map((filePath) => ({ filePath, text: readFileSync(filePath, "utf8") }));
   const allowed = referencedIdentifiers(texts);
   allowed.add(skipLinkTarget);
+  sectionLinkTargets.forEach((name) => {
+    allowed.add(name);
+  });
   const problems: string[] = [];
   texts.forEach((file) => {
     problems.push(...fileIdentifierProblems(file, allowed));

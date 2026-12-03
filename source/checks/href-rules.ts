@@ -1,5 +1,12 @@
 const skipLink = "skip-link";
 
+const allowedHashHrefs = new Set([
+  "#content",
+  "/#about",
+  "/#feedback",
+  "/#theme-board",
+]);
+
 export function hrefProblems(filePath: string, text: string): readonly string[] {
   if (!filePath.endsWith(".astro") && !filePath.endsWith(".html")) {
     return [];
@@ -13,7 +20,8 @@ export function hrefProblems(filePath: string, text: string): readonly string[] 
       continue;
     }
     if (href.includes("#")) {
-      if (!(href === "#content" && attributes.includes(skipLink))) {
+      const skipTarget = href === "#content" && attributes.includes(skipLink);
+      if (!skipTarget && !allowedHashHrefs.has(href)) {
         problems.push(`${filePath} uses a hash href`);
       }
       continue;

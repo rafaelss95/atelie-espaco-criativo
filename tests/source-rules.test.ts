@@ -396,7 +396,7 @@ describe("source rules", () => {
   test("rejects undefined returns, inline object types, const gaps, and bad hrefs", () => {
     const values = writeTree({
       "page.astro":
-        '<a class="skip-link" href="#content"></a><a href="catalogo.html"></a><a href="#about"></a>\n',
+        '<a class="skip-link" href="#content"></a><a href="catalogo.html"></a><a href="#legacy"></a>\n',
       "sample.ts": [
         "type Pair = { left: number };",
         "const first = 1;",
