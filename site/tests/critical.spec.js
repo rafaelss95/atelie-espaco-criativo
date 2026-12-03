@@ -161,8 +161,7 @@ test("the cart close button stays flat, large, and readable", async ({ page }, i
       };
       const ink = parseRgb(computed.color);
       const panelRgb = parseRgb(panelColor);
-      const contrast =
-        ink && panelRgb ? ratio(ink, panelRgb) : Number.NEGATIVE_INFINITY;
+      const contrast = ink && panelRgb ? ratio(ink, panelRgb) : Number.NEGATIVE_INFINITY;
       return {
         background: computed.backgroundColor,
         contrast,

@@ -1,11 +1,6 @@
 const skipLink = "skip-link";
 
-const allowedHashHrefs = new Set([
-  "#content",
-  "/#about",
-  "/#feedback",
-  "/#theme-board",
-]);
+const allowedHashHrefs = new Set(["#content", "/#about", "/#feedback", "/#theme-board"]);
 
 export function hrefProblems(filePath: string, text: string): readonly string[] {
   if (!filePath.endsWith(".astro") && !filePath.endsWith(".html")) {
