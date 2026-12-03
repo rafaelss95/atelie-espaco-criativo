@@ -1,28 +1,28 @@
 ---
 import { copy } from "#source/copy.ts";
 ---
-<div class="cart-panel el-any el-div anchor-cart-panel" id="cart-panel" hidden="">
-    <button class="cart-backdrop el-any el-button anchor-cart-backdrop" type="button" id="cart-backdrop" aria-label={copy.text.t0164}></button>
-    <div class="cart-dialog el-any el-div anchor-cart-dialog" id="cart-dialog" role="dialog" aria-modal="true" aria-labelledby="cart-title">
-      <div class="cart-head el-any el-div">
-        <h2 id="cart-title" class="el-any el-h2 anchor-cart-title">{copy.text.t0021}</h2>
-        <button class="cart-clear el-any el-button anchor-cart-clear" type="button" id="cart-clear">{copy.text.t0165}</button>
-        <button class="cart-close el-any el-button anchor-cart-close has-data-tip has-data-tip-bottom" type="button" id="cart-close" aria-label={copy.text.t0164} data-tip={copy.text.t0166} data-tip-pos="bottom">✕</button>
+<div class="cart-panel element-any element-div anchor-cart-panel" id="cart-panel" hidden="">
+    <button class="cart-backdrop element-any element-button anchor-cart-backdrop" type="button" id="cart-backdrop" aria-label={copy.text.t0164}></button>
+    <div class="cart-dialog element-any element-div anchor-cart-dialog" id="cart-dialog" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-head element-any element-div">
+        <h2 id="cart-title" class="element-any element-h2 anchor-cart-title">{copy.text.t0021}</h2>
+        <button class="cart-clear element-any element-button anchor-cart-clear" type="button" id="cart-clear">{copy.text.t0165}</button>
+        <button class="cart-close element-any element-button anchor-cart-close has-data-tip has-data-tip-bottom" type="button" id="cart-close" aria-label={copy.text.t0164} data-tip={copy.text.t0166} data-tip-position="bottom">✕</button>
       </div>
-      <div class="cart-scroll el-any el-div">
-        <div class="cart-empty el-any el-div anchor-cart-empty" id="cart-empty"><span class="cart-empty-art el-any el-span" aria-hidden="true"></span><p class="el-any el-p">{copy.text.t0167}</p></div>
-        <ul class="cart-list el-any el-ul anchor-cart-list" id="cart-list"></ul>
+      <div class="cart-scroll element-any element-div">
+        <div class="cart-empty element-any element-div anchor-cart-empty" id="cart-empty"><span class="cart-empty-art element-any element-span" aria-hidden="true"></span><p class="element-any element-p">{copy.text.t0167}</p></div>
+        <ul class="cart-list element-any element-ul anchor-cart-list" id="cart-list"></ul>
       </div>
-      <div class="cart-foot el-any el-div">
-        <div class="coupon-row el-any el-div"><label class="float-field cart-coupon el-any el-label"><input class="coupon-input el-any el-input anchor-cart-coupon" id="cart-coupon" type="text" maxlength="24" placeholder=" " autocomplete="off" aria-label={copy.text.t0168}><span class="el-any el-span">{copy.text.t0168}</span></label><button type="button" class="btn btn-secondary coupon-apply el-any el-button" disabled="">{copy.text.t0169}</button></div>
-        <form class="freight el-any el-form anchor-freight-form" id="freight-form">
-          <div class="freight-row el-any el-div">
-            <label class="float-field freight-cep el-any el-label"><input id="freight-cep" name="freight-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" aria-label={copy.text.t0170} aria-describedby="freight-result" class="el-any el-input anchor-freight-cep"><span class="el-any el-span">{copy.text.t0170}</span></label>
-            <button class="btn btn-secondary el-any el-button" type="submit" disabled="">{copy.text.t0171}</button>
+      <div class="cart-foot element-any element-div">
+        <div class="coupon-row element-any element-div"><label class="float-field cart-coupon element-any element-label"><input class="coupon-input element-any element-input anchor-cart-coupon" id="cart-coupon" type="text" maxlength="24" placeholder=" " autocomplete="off" aria-label={copy.text.t0168}><span class="element-any element-span">{copy.text.t0168}</span></label><button type="button" class="button button-secondary coupon-apply element-any element-button" disabled="">{copy.text.t0169}</button></div>
+        <form class="freight element-any element-form anchor-freight-form" id="freight-form">
+          <div class="freight-row element-any element-div">
+            <label class="float-field freight-cep element-any element-label"><input id="freight-cep" name="freight-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" aria-label={copy.text.t0170} aria-describedby="freight-result" class="element-any element-input anchor-freight-cep"><span class="element-any element-span">{copy.text.t0170}</span></label>
+            <button class="button button-secondary element-any element-button" type="submit" disabled="">{copy.text.t0171}</button>
           </div>
-          <p class="freight-result el-any el-p anchor-freight-result" id="freight-result" role="status"></p>
+          <p class="freight-result element-any element-p anchor-freight-result" id="freight-result" role="status"></p>
         </form>
-                <a class="btn btn-wa cart-send el-any el-a anchor-cart-send" id="cart-send" target="_blank" rel="noopener" aria-disabled="true"><svg class="wa-icon el-any el-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" class="el-any el-path"></path></svg>{copy.text.t0172}</a>
+                <a class="button button-whatsapp cart-send element-any element-a anchor-cart-send" id="cart-send" target="_blank" rel="noopener" aria-disabled="true"><svg class="whatsapp-icon element-any element-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" class="element-any element-path"></path></svg>{copy.text.t0172}</a>
       </div>
     </div>
   </div>

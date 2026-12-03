@@ -4,7 +4,7 @@
   --color-token-2:
     radial-gradient(circle at 10% 6%, #fdebf1 0%, transparent 28%),
     radial-gradient(circle at 90% 10%, #e8f6fd 0%, transparent 30%),
-    radial-gradient(circle at 50% 65%, #fff5dc 0%, transparent 36%), var(--bg);
+    radial-gradient(circle at 50% 65%, #fff5dc 0%, transparent 36%), var(--background);
   --color-token-3: #fff;
   --color-token-4: linear-gradient(90deg, #f9d5e0 0%, #fef1c9 50%, #d7eefb 100%);
   --color-token-5: #462f37;
@@ -81,7 +81,7 @@
   --color-token-69:
     radial-gradient(circle at 10% 6%, #3a2430 0%, transparent 28%),
     radial-gradient(circle at 90% 10%, #1b2c36 0%, transparent 30%),
-    radial-gradient(circle at 50% 65%, #2c2618 0%, transparent 36%), var(--bg);
+    radial-gradient(circle at 50% 65%, #2c2618 0%, transparent 36%), var(--background);
   --color-token-70: linear-gradient(90deg, #4a2834 0%, #3a311c 50%, #1c3342 100%);
   --color-token-71: #f7eef2;
   --color-token-72: rgba(26, 18, 22, 0.92);
@@ -124,7 +124,7 @@
   --color-token-109: rgba(32, 18, 24, 0.42);
   --color-token-110: rgba(8, 4, 6, 0.62);
   --color-token-111:
-    radial-gradient(circle at 0 0, var(--rose-soft) 0%, transparent 46%), var(--bg);
+    radial-gradient(circle at 0 0, var(--rose-soft) 0%, transparent 46%), var(--background);
   --color-token-112:
     radial-gradient(circle at 0.25rem 0.25rem, #fff 0.125rem, transparent 0.15rem),
     radial-gradient(circle at 0.75rem 0.25rem, #fff 0.125rem, transparent 0.15rem),
@@ -155,7 +155,7 @@
   --color-token-136:
     radial-gradient(circle at 12% 8%, #fdebf1 0%, transparent 32%),
     radial-gradient(circle at 88% 12%, #e8f6fd 0%, transparent 34%),
-    radial-gradient(circle at 50% 90%, #fff4d6 0%, transparent 40%), var(--bg);
+    radial-gradient(circle at 50% 90%, #fff4d6 0%, transparent 40%), var(--background);
   --color-token-137: linear-gradient(90deg, #f9d5e0, #fef1c9, #d7eefb);
   --color-token-138: #4a333c;
   --color-token-139: #1fa855;
@@ -184,7 +184,7 @@
 }
 
 :root {
-  --bg: #fdf9fb;
+  --background: #fdf9fb;
   --card: #ffffff;
   --pink: #e84c88;
   --pink-soft: #fde6ef;
@@ -193,14 +193,14 @@
   --ink: #1f1a1c;
   --muted: #6c6065;
   --border: var(--color-token-150);
-  --wa: #1eb955;
+  --whatsapp: #1eb955;
 }
-.el-any {
+.element-any {
   box-sizing: border-box;
 }
-.el-body {
+.element-body {
   margin: 0;
-  background: var(--bg);
+  background: var(--background);
   color: var(--ink);
   font:
     0.9375rem/1.55 -apple-system,
@@ -209,7 +209,7 @@
     Roboto,
     sans-serif;
 }
-.el-a {
+.element-a {
   color: inherit;
   text-decoration: none;
 }
@@ -255,7 +255,7 @@
   gap: 0.625rem;
   flex-wrap: wrap;
 }
-.handle-row .el-h1 {
+.handle-row .element-h1 {
   font-size: 1.5rem;
   margin: 0;
 }
@@ -273,7 +273,7 @@
   margin: 0.75rem 0;
   font-size: 0.875rem;
 }
-.metrics .el-b {
+.metrics .element-b {
   font-size: 1rem;
 }
 .bio {
@@ -281,12 +281,12 @@
   margin: 0;
   max-width: 35rem;
 }
-.cta-stack {
+.call-to-action-stack {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
 }
-.btn {
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -296,11 +296,11 @@
   font-weight: 800;
   font-size: 0.875rem;
 }
-.btn-wa {
-  background: var(--wa);
+.button-whatsapp {
+  background: var(--whatsapp);
   color: var(--color-token-3);
 }
-.btn-ig {
+.button-instagram {
   background: var(--pink-soft);
   color: var(--pink);
 }
@@ -348,7 +348,7 @@
   gap: 1.5rem;
   align-items: center;
 }
-.hero-banner .el-h2 {
+.hero-banner .element-h2 {
   margin: 0.5rem 0 0.75rem;
   font-size: clamp(1.875rem, 4.2vw, 2.875rem);
   line-height: 1.05;
@@ -394,22 +394,22 @@
   flex-direction: column;
   justify-content: space-between;
 }
-.p1 {
+.post-1 {
   background: var(--color-token-155);
 }
-.p2 {
+.post-2 {
   background: var(--color-token-156);
 }
-.p3 {
+.post-3 {
   background: var(--color-token-157);
 }
-.p4 {
+.post-4 {
   background: var(--color-token-158);
 }
-.p5 {
+.post-5 {
   background: var(--color-token-159);
 }
-.p6 {
+.post-6 {
   background: var(--color-token-160);
 }
 .post-tag {
@@ -432,11 +432,11 @@
   gap: 0.625rem;
   font-size: 0.8125rem;
 }
-.post-foot .el-strong {
+.post-foot .element-strong {
   display: block;
   font-size: 0.9375rem;
 }
-.mini-wa {
+.mini-whatsapp {
   background: var(--pink-soft);
   color: var(--pink);
   padding: 0.4375rem 0.75rem;

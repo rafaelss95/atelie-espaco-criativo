@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { abbreviationProblems } from "#source/checks/abbreviation-rules.ts";
 import { cssProblems, keyframeCount } from "#source/checks/css-rules.ts";
 import { listFiles } from "#source/checks/files.ts";
 import { relativeImportProblems } from "#source/checks/import-rules.ts";
@@ -18,6 +19,7 @@ export function checkSourceRules(root: string): readonly string[] {
     if (usesModuleImports(filePath)) {
       problems.push(...relativeImportProblems(filePath, text));
     }
+    problems.push(...abbreviationProblems(filePath, text));
     if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
       problems.push(...typescriptProblems(filePath, text));
       continue;

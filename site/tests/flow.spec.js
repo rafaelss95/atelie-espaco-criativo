@@ -18,8 +18,8 @@ async function freeze(page) {
   });
 }
 
-test.beforeEach(async ({ page }, testInfo) => {
-  const theme = testInfo.project.name.includes("escuro") ? "dark" : "light";
+test.beforeEach(async ({ page }, testInformation) => {
+  const theme = testInformation.project.name.includes("escuro") ? "dark" : "light";
   await page.emulateMedia({
     reducedMotion: "reduce",
     colorScheme: theme === "dark" ? "dark" : "light",
@@ -60,7 +60,7 @@ test("home, catálogo, ficha, carrinho, cupom, frete e WhatsApp", async ({ page 
   await page.locator(".choice-gender").getByText("Menina", { exact: true }).click();
   await page.locator(".theme-choices").getByText("Jardim", { exact: true }).click();
   await page.locator("[name=person-date]").fill("02062027");
-  await page.locator("button.btn-buy-wa").click();
+  await page.locator("button.button-buy-whatsapp").click();
 
   const cart = page.locator("#cart-dialog");
   await expect(cart).toBeVisible();

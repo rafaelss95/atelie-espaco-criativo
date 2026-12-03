@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, test } from "vitest";
 import { commitMessageProblems } from "#source/checks/commit-message.ts";
 import { commitTypeTokens } from "#source/checks/commit-type.ts";
 
 describe("commit subjects", () => {
-  it("accepts every allowed type", () => {
+  test("accepts every allowed type", () => {
     for (const token of commitTypeTokens()) {
       expect(commitMessageProblems(`${token}: add a change`)).toEqual([]);
       expect(commitMessageProblems(`${token}(copy): add a change`)).toEqual([]);
@@ -12,11 +12,11 @@ describe("commit subjects", () => {
     }
   });
 
-  it("reads the subject from the first line", () => {
+  test("reads the subject from the first line", () => {
     expect(commitMessageProblems("  feat: add a change\n\nMore text.")).toEqual([]);
   });
 
-  it("rejects an unknown type and a missing space", () => {
+  test("rejects an unknown type and a missing space", () => {
     const chore = commitMessageProblems("chore: tidy the files");
     expect(chore[0]).toBe("Commit subject must be a Conventional Commit.");
     expect(chore[1]?.includes("chore")).toBe(false);
