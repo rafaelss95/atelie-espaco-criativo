@@ -1753,7 +1753,20 @@ function startShop() {
       setTool("composer-clear", items.length > 0, copy.text.t0657);
       setTool("composer-download", items.length > 0, copy.text.t0658);
     }
-    document.querySelector("[data-part='composer-undo']")?.addEventListener("click", () => {
+    const boardToast = document.querySelector("[data-part='composer-clear-toast']");
+    function hideBoardToast() {
+      if (!boardToast) {
+        return;
+      }
+      boardToast.hidden = true;
+    }
+    function showBoardToast() {
+      if (!boardToast) {
+        return;
+      }
+      boardToast.hidden = false;
+    }
+    function restoreBoard() {
       const previous = history.pop();
       if (!previous) {
         return;
@@ -1762,6 +1775,10 @@ function startShop() {
       selectedIds.clear();
       selectedId = null;
       renderAll();
+      hideBoardToast();
+    }
+    document.querySelector("[data-part='composer-undo']")?.addEventListener("click", () => {
+      restoreBoard();
     });
     document.querySelector("[data-part='composer-clear']")?.addEventListener("click", () => {
       if (!items.length) {
@@ -1772,7 +1789,13 @@ function startShop() {
       selectedId = null;
       spawnIndex = 0;
       renderAll();
+      showBoardToast();
     });
+    boardToast
+      ?.querySelector("[data-part='composer-clear-undo']")
+      ?.addEventListener("click", () => {
+        restoreBoard();
+      });
     const STAGE_BACKGROUNDS = {
       dark: {
         azul: ["#243846", "#1a2a36", "#141e28"],

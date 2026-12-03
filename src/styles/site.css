@@ -3552,6 +3552,39 @@ body.is-composer-dragging {
   margin-top: 0.75rem;
 }
 
+.composer-clear-toast {
+  align-items: center;
+  background: var(--surface);
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-medium);
+  color: var(--ink);
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+}
+
+.composer-clear-toast[hidden] {
+  display: none;
+}
+
+.composer-clear-toast p {
+  flex: 1;
+  font-weight: 800;
+  margin: 0;
+}
+
+.composer-clear-toast button {
+  background: var(--rose-deep);
+  border: 0;
+  border-radius: 62.4375rem;
+  color: var(--color-token-3);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 0.5rem 0.875rem;
+}
+
 .composer-toolbar .button[data-kind="whatsapp"] {
   align-self: flex-start;
 }

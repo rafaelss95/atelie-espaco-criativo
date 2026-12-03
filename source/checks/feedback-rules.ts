@@ -231,6 +231,9 @@ function shopProblems(root: string): readonly string[] {
   if (/\.cart-toast\s*\{[^}]*position:\s*absolute/u.test(style)) {
     problems.push("the cart toast covers the order controls");
   }
+  if (!script.includes("showBoardToast") || !copySource.includes("Quadro limpo")) {
+    problems.push("clearing the board has no undo toast");
+  }
   if (!themeLabelIsVisible(style)) {
     problems.push("the theme label is hidden on a wide screen");
   }

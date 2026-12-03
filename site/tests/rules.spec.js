@@ -538,6 +538,21 @@ test("clearing the cart shows a toast with undo", async ({ page }, information) 
   await expect(opener).toContainText("0");
 });
 
+test("clearing the board shows a toast with undo", async ({ page }) => {
+  await page.goto("/");
+  const bear = page.getByRole("button", { exact: true, name: "Ursinho" });
+  await bear.scrollIntoViewIfNeeded();
+  await bear.click();
+  const piece = page.getByRole("group", { name: /Ursinho/ });
+  await expect(piece).toBeVisible();
+  await page.getByRole("button", { name: /Limpar tudo/ }).click();
+  const toast = page.getByRole("status").filter({ hasText: "Quadro limpo" });
+  await expect(toast).toBeVisible();
+  await expect(piece).toHaveCount(0);
+  await toast.getByRole("button", { name: "Desfazer" }).click();
+  await expect(page.getByRole("group", { name: /Ursinho/ })).toBeVisible();
+});
+
 test("the owner portrait stays on the left of the story", async ({ page }, information) => {
   test.skip(!information.project.name.startsWith("desktop"), "wide screen");
   await page.goto("/");
