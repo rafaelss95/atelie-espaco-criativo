@@ -299,8 +299,8 @@ function decorateTree(root: ParentNode): void {
 decorateTree(document.documentElement);
 
 function startShop() {
-  document.querySelectorAll("#cart-edge").forEach((node) => node.remove());
-  const cartPanels = [...document.querySelectorAll("#cart-panel")];
+  document.querySelectorAll("[data-part='cart-edge']").forEach((node) => node.remove());
+  const cartPanels = [...document.querySelectorAll("[data-part='cart-panel']")];
   const persistedPanel = cartPanels.find(
     (panel) => panel.parentElement === document.documentElement,
   );
@@ -323,7 +323,7 @@ function startShop() {
     return atob("QkVNVklORE8=");
   }
   const THEME_KEY = "atelie-theme";
-  const themeToggle = document.getElementById("theme-toggle");
+  const themeToggle = document.querySelector("[data-part='theme-toggle']");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   function preferredTheme() {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -423,11 +423,11 @@ function startShop() {
     if (nearBottom && spySections.length) {
       current = spySections[spySections.length - 1];
     }
-    if (!current && document.getElementById("inicio")) {
-      current = document.getElementById("inicio");
+    if (!current && document.querySelector("[data-part='inicio']")) {
+      current = document.querySelector("[data-part='inicio']");
     }
     spyLinks.forEach((link) => {
-      const active = Boolean(current) && link.getAttribute("data-scroll") === current.id;
+      const active = Boolean(current) && link.getAttribute("data-scroll") === current.dataset.part;
       link.classList.toggle("is-active", active);
       if (active) {
         link.setAttribute("aria-current", "true");
@@ -437,12 +437,12 @@ function startShop() {
     });
     document
       .querySelector(".header .brand")
-      ?.classList.toggle("is-active", current?.id === "inicio");
+      ?.classList.toggle("is-active", current?.dataset.part === "inicio");
   }
   const pendingScroll = sessionStorage.getItem("scroll-target");
   if (pendingScroll) {
     sessionStorage.removeItem("scroll-target");
-    document.getElementById(pendingScroll)?.scrollIntoView();
+    document.querySelector(`[data-part="${pendingScroll}"]`)?.scrollIntoView();
   }
   updateScrollSpy();
   document.querySelector("main")?.addEventListener("scroll", updateScrollSpy, { passive: true });
@@ -453,11 +453,11 @@ function startShop() {
   });
   document.addEventListener("click", (event) => {
     const link = event.target.closest("[data-scroll]");
-    if (!link || link.id === "to-top") {
+    if (!link || link.dataset.part === "to-top") {
       return;
     }
     const id = link.getAttribute("data-scroll") || "";
-    const target = id ? document.getElementById(id) : null;
+    const target = id ? document.querySelector(`[data-part="${id}"]`) : null;
     const scroller = document.querySelector("main");
     if (!target || !scroller || !scroller.contains(target)) {
       if (id) {
@@ -597,7 +597,7 @@ function startShop() {
   });
   function openProductFromHash() {
     const id = decodeURIComponent(location.hash.replace(/^#/, ""));
-    const card = id ? document.getElementById(id) : null;
+    const card = id ? document.querySelector(`[data-part="${id}"]`) : null;
     if (!card || !card.classList.contains("product-card")) {
       return;
     }
@@ -667,9 +667,9 @@ function startShop() {
       }, COPY_NOTICE_DURATION_IN_MILLISECONDS);
     });
   });
-  const composerStage = document.getElementById("composer-stage");
-  const stickerGrid = document.getElementById("sticker-grid");
-  const composerSend = document.getElementById("composer-send");
+  const composerStage = document.querySelector("[data-part='composer-stage']");
+  const stickerGrid = document.querySelector("[data-part='sticker-grid']");
+  const composerSend = document.querySelector("[data-part='composer-send']");
   if (composerStage) {
     let items = [];
     let uid = 0;
@@ -714,7 +714,7 @@ function startShop() {
     const HINT_ALL = copy.text.t0519;
     const HINT_ONE = copy.text.t0520;
     let elementColor = "rosa";
-    const colorHint = document.getElementById("composer-color-hint");
+    const colorHint = document.querySelector("[data-part='composer-color-hint']");
     function srcFor(type, color = elementColor) {
       return `assets/stickers/${type}${COLOR_SUFFIX[color] || ""}.svg`;
     }
@@ -1464,56 +1464,58 @@ function startShop() {
       window.addEventListener("pointercancel", onCancel);
       timer = window.setTimeout(begin, HOLD_MS);
     }
-    document.querySelectorAll("#sticker-grid .sticker, .sticker-text").forEach((button) => {
-      button.addEventListener("pointerdown", (event) => {
-        lastPointerType = event.pointerType || "mouse";
-        if (lastPointerType === "mouse") {
-          button.draggable = true;
-          return;
-        }
-        button.draggable = false;
-        startTouchDrag(button, event);
-      });
-      button.addEventListener("contextmenu", (event) => {
-        if (lastPointerType !== "mouse") {
-          event.preventDefault();
-        }
-      });
-      button.addEventListener("dragstart", (event) => {
-        if (lastPointerType !== "mouse") {
-          event.preventDefault();
-          return;
-        }
-        event.dataTransfer.setData(
-          "application/json",
-          JSON.stringify({
+    document
+      .querySelectorAll("[data-part='sticker-grid'] .sticker, .sticker-text")
+      .forEach((button) => {
+        button.addEventListener("pointerdown", (event) => {
+          lastPointerType = event.pointerType || "mouse";
+          if (lastPointerType === "mouse") {
+            button.draggable = true;
+            return;
+          }
+          button.draggable = false;
+          startTouchDrag(button, event);
+        });
+        button.addEventListener("contextmenu", (event) => {
+          if (lastPointerType !== "mouse") {
+            event.preventDefault();
+          }
+        });
+        button.addEventListener("dragstart", (event) => {
+          if (lastPointerType !== "mouse") {
+            event.preventDefault();
+            return;
+          }
+          event.dataTransfer.setData(
+            "application/json",
+            JSON.stringify({
+              label: button.dataset.label,
+              src: button.dataset.src,
+              type: button.dataset.type,
+            }),
+          );
+          event.dataTransfer.effectAllowed = "copy";
+          const image = button.querySelector("img");
+          if (image) {
+            event.dataTransfer.setDragImage(
+              image,
+              (image.width || DRAG_PREVIEW_FALLBACK_IN_PIXELS) / CENTER_DIVISOR,
+              (image.height || DRAG_PREVIEW_FALLBACK_IN_PIXELS) / CENTER_DIVISOR,
+            );
+          }
+        });
+        button.addEventListener("dragend", () => composerStage.classList.remove("is-drop-target"));
+        button.addEventListener("click", () => {
+          if (performance.now() < suppressClickUntil) {
+            return;
+          }
+          addItem({
             label: button.dataset.label,
             src: button.dataset.src,
             type: button.dataset.type,
-          }),
-        );
-        event.dataTransfer.effectAllowed = "copy";
-        const image = button.querySelector("img");
-        if (image) {
-          event.dataTransfer.setDragImage(
-            image,
-            (image.width || DRAG_PREVIEW_FALLBACK_IN_PIXELS) / CENTER_DIVISOR,
-            (image.height || DRAG_PREVIEW_FALLBACK_IN_PIXELS) / CENTER_DIVISOR,
-          );
-        }
-      });
-      button.addEventListener("dragend", () => composerStage.classList.remove("is-drop-target"));
-      button.addEventListener("click", () => {
-        if (performance.now() < suppressClickUntil) {
-          return;
-        }
-        addItem({
-          label: button.dataset.label,
-          src: button.dataset.src,
-          type: button.dataset.type,
+          });
         });
       });
-    });
     composerStage.addEventListener("dragenter", (event) => {
       event.preventDefault();
       composerStage.classList.add("is-drop-target");
@@ -1612,20 +1614,24 @@ function startShop() {
       composerStage.addEventListener("pointercancel", up);
     });
     document
-      .getElementById("composer-background-row")
+      .querySelector("[data-part='composer-background-row']")
       ?.querySelectorAll(".color-dot")
       .forEach((swatch) => {
         swatch.setAttribute("aria-pressed", String(swatch.classList.contains("is-active")));
         swatch.addEventListener("click", () => {
-          document.querySelectorAll("#composer-background-row .color-dot").forEach((s) => {
-            s.classList.remove("is-active");
-            s.setAttribute("aria-pressed", "false");
-          });
+          document
+            .querySelectorAll("[data-part='composer-background-row'] .color-dot")
+            .forEach((s) => {
+              s.classList.remove("is-active");
+              s.setAttribute("aria-pressed", "false");
+            });
           swatch.classList.add("is-active");
           swatch.setAttribute("aria-pressed", "true");
           composerStage.dataset.background =
             swatch.dataset.background || nearestStageBackground(swatch.dataset.color);
-          const custom = document.querySelector("#composer-background-row input[type=color]");
+          const custom = document.querySelector(
+            "[data-part='composer-background-row'] input[type=color]",
+          );
           if (custom && swatch.dataset.color) {
             custom.value = swatch.dataset.color;
           }
@@ -1633,7 +1639,7 @@ function startShop() {
         });
       });
     document
-      .getElementById("composer-color-row")
+      .querySelector("[data-part='composer-color-row']")
       ?.querySelectorAll(".color-dot")
       .forEach((swatch) => {
         swatch.addEventListener("click", () =>
@@ -1648,7 +1654,7 @@ function startShop() {
       ["dourado", "#d2992f"],
     ];
     document
-      .querySelector("#composer-color-row input[type=color]")
+      .querySelector("[data-part='composer-color-row'] input[type=color]")
       ?.addEventListener("input", (event) => {
         const value = event.target.value.toLowerCase();
         const named = palette.reduce(
@@ -1663,14 +1669,16 @@ function startShop() {
         applyElementColor(named.name);
       });
     document
-      .querySelector("#composer-background-row input[type=color]")
+      .querySelector("[data-part='composer-background-row'] input[type=color]")
       ?.addEventListener("input", (event) => {
         const value = event.target.value.toLowerCase();
-        document.querySelectorAll("#composer-background-row .color-dot").forEach((dot) => {
-          const on = (dot.dataset.color || "").toLowerCase() === value;
-          dot.classList.toggle("is-active", on);
-          dot.setAttribute("aria-pressed", String(on));
-        });
+        document
+          .querySelectorAll("[data-part='composer-background-row'] .color-dot")
+          .forEach((dot) => {
+            const on = (dot.dataset.color || "").toLowerCase() === value;
+            dot.classList.toggle("is-active", on);
+            dot.setAttribute("aria-pressed", String(on));
+          });
         composerStage.dataset.background = nearestStageBackground(value);
         composerStage.style.setProperty("--stage-custom", value);
         updateSend();
@@ -1738,14 +1746,14 @@ function startShop() {
     };
     function syncComposerActions() {
       const setTool = (id, enabled, reason) => {
-        syncDisabledReason(document.getElementById(id), enabled, reason);
+        syncDisabledReason(document.querySelector(`[data-part="${id}"]`), enabled, reason);
       };
       const undoReason = items.length === 0 ? copy.text.t0656 : copy.text.t0655;
       setTool("composer-undo", items.length > 0 && history.length > 0, undoReason);
       setTool("composer-clear", items.length > 0, copy.text.t0657);
       setTool("composer-download", items.length > 0, copy.text.t0658);
     }
-    document.getElementById("composer-undo")?.addEventListener("click", () => {
+    document.querySelector("[data-part='composer-undo']")?.addEventListener("click", () => {
       const previous = history.pop();
       if (!previous) {
         return;
@@ -1755,7 +1763,7 @@ function startShop() {
       selectedId = null;
       renderAll();
     });
-    document.getElementById("composer-clear")?.addEventListener("click", () => {
+    document.querySelector("[data-part='composer-clear']")?.addEventListener("click", () => {
       if (!items.length) {
         return;
       }
@@ -1936,13 +1944,13 @@ function startShop() {
       link.remove();
     }
     function setDownloadStatus(text) {
-      const status = document.getElementById("composer-download-status");
+      const status = document.querySelector("[data-part='composer-download-status']");
       if (status) {
         status.textContent = text;
       }
     }
     async function downloadStageImage() {
-      const button = document.getElementById("composer-download");
+      const button = document.querySelector("[data-part='composer-download']");
       if (!button || button.getAttribute("aria-disabled") === "true") {
         return;
       }
@@ -2007,7 +2015,9 @@ function startShop() {
         primeRaster(button.dataset.src).catch(() => {});
       }
     });
-    document.getElementById("composer-download")?.addEventListener("click", downloadStageImage);
+    document
+      .querySelector("[data-part='composer-download']")
+      ?.addEventListener("click", downloadStageImage);
     syncColorControls();
     updateSend();
     syncComposerActions();
@@ -2102,8 +2112,8 @@ function startShop() {
       play(opening);
     });
   });
-  const partyDateInput = document.getElementById("data_evento");
-  const partyDateHint = document.getElementById("data_evento_hint");
+  const partyDateInput = document.querySelector("[data-part='data_evento']");
+  const partyDateHint = document.querySelector("[data-part='data_evento_hint']");
   function maskPartyDate(raw) {
     let digits = raw.replace(/\D/g, "").slice(0, PARTY_DATE_DIGIT_COUNT);
     if (digits.length && digits[0] > "3") {
@@ -2179,12 +2189,12 @@ function startShop() {
   partyDateInput?.addEventListener("blur", () => {
     syncPartyDate(true);
   });
-  const cepInput = document.getElementById("cep");
+  const cepInput = document.querySelector("[data-part='cep']");
   const addressFields = {
-    bairro: document.getElementById("bairro"),
-    cidade: document.getElementById("cidade"),
-    estado: document.getElementById("estado"),
-    logradouro: document.getElementById("logradouro"),
+    bairro: document.querySelector("[data-part='bairro']"),
+    cidade: document.querySelector("[data-part='cidade']"),
+    estado: document.querySelector("[data-part='estado']"),
+    logradouro: document.querySelector("[data-part='logradouro']"),
   };
   let cepLookupToken = 0;
   function maskCep(raw) {
@@ -2290,7 +2300,7 @@ function startShop() {
       lookupCep(digits);
     }
   });
-  document.getElementById("estado")?.addEventListener("input", (event) => {
+  document.querySelector("[data-part='estado']")?.addEventListener("input", (event) => {
     const input = event.currentTarget;
     input.value = input.value
       .replace(/[^a-zA-Z]/g, "")
@@ -2298,8 +2308,8 @@ function startShop() {
       .slice(0, STATE_CODE_LENGTH);
   });
   const customSelect = document.querySelector(".custom-select");
-  const customSelectButton = document.getElementById("categoria");
-  const customSelectList = document.getElementById("categoria-list");
+  const customSelectButton = document.querySelector("[data-part='categoria']");
+  const customSelectList = document.querySelector("[data-part='categoria-list']");
   const customSelectInput = customSelect?.querySelector('input[name="categoria"]');
   function closeCustomSelect() {
     if (!customSelect || !customSelectButton || !customSelectList) {
@@ -2386,7 +2396,7 @@ function startShop() {
       closeCustomSelect();
     }
   });
-  const orderForm = document.getElementById("custom-order-form");
+  const orderForm = document.querySelector("[data-part='custom-order-form']");
   orderForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     if (syncPartyDate(true)) {
@@ -2421,17 +2431,17 @@ function startShop() {
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
     window.open(url, "_blank", "noopener");
   });
-  const yearElement = document.getElementById("year");
+  const yearElement = document.querySelector("[data-part='year']");
   if (yearElement) {
     yearElement.textContent = String(new Date().getFullYear());
   }
-  const cartToggle = document.getElementById("cart-toggle");
-  const cartPanel = document.getElementById("cart-panel");
+  const cartToggle = document.querySelector("[data-part='cart-toggle']");
+  const cartPanel = document.querySelector("[data-part='cart-panel']");
   if (cartPanel && cartPanel.parentElement !== document.documentElement) {
     document.documentElement.appendChild(cartPanel);
   }
-  const cartList = document.getElementById("cart-list");
-  const cartEmpty = document.getElementById("cart-empty");
+  const cartList = document.querySelector("[data-part='cart-list']");
+  const cartEmpty = document.querySelector("[data-part='cart-empty']");
   document.querySelectorAll(".cart-empty-art").forEach((art) => {
     if (art.childElementCount) {
       return;
@@ -2451,10 +2461,10 @@ function startShop() {
     </g>
   </svg>`;
   });
-  const cartCount = document.getElementById("cart-count");
-  const cartSend = document.getElementById("cart-send");
-  const cartClear = document.getElementById("cart-clear");
-  const cartClose = document.getElementById("cart-close");
+  const cartCount = document.querySelector("[data-part='cart-count']");
+  const cartSend = document.querySelector("[data-part='cart-send']");
+  const cartClear = document.querySelector("[data-part='cart-clear']");
+  const cartClose = document.querySelector("[data-part='cart-close']");
   const CART_KEY = "atelie-cart";
   function packOf(item) {
     const packs = [
@@ -2683,7 +2693,7 @@ function startShop() {
     const changed = lastCartTotal !== null && lastCartTotal !== total;
     cartCount.textContent = String(total);
     cartCount.hidden = total === 0;
-    const dockCount = document.getElementById("cart-dock-count");
+    const dockCount = document.querySelector("[data-part='cart-dock-count']");
     if (dockCount) {
       dockCount.textContent = String(total);
       dockCount.hidden = total === 0;
@@ -2694,8 +2704,8 @@ function startShop() {
         cartCount.classList.remove("is-bump");
       } else {
         bump(cartToggle);
-        bump(document.getElementById("cart-edge"));
-        bump(document.getElementById("cart-dock"));
+        bump(document.querySelector("[data-part='cart-edge']"));
+        bump(document.querySelector("[data-part='cart-dock']"));
         if (total > 0) {
           bump(cartCount);
         }
@@ -2868,7 +2878,7 @@ function startShop() {
       link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || emptyOrder)}`;
       link.removeAttribute("aria-disabled");
     });
-    const orderComposerSend = document.getElementById("composer-send");
+    const orderComposerSend = document.querySelector("[data-part='composer-send']");
     if (orderComposerSend) {
       if (!text) {
         orderComposerSend.removeAttribute("href");
@@ -2884,7 +2894,7 @@ function startShop() {
   let undoRemaining = 0;
   let undoStartedAt = 0;
   function cartToast() {
-    return document.getElementById("cart-toast");
+    return document.querySelector("[data-part='cart-toast']");
   }
   function hideCartToast() {
     const toast = cartToast();
@@ -2970,8 +2980,12 @@ function startShop() {
     saveCart();
     showCartToast();
   });
-  document.getElementById("cart-toast-undo")?.addEventListener("click", restoreClearedCart);
-  document.getElementById("cart-toast-close")?.addEventListener("click", finishUndoWindow);
+  document
+    .querySelector("[data-part='cart-toast-undo']")
+    ?.addEventListener("click", restoreClearedCart);
+  document
+    .querySelector("[data-part='cart-toast-close']")
+    ?.addEventListener("click", finishUndoWindow);
   cartToast()?.addEventListener("pointerenter", pauseUndoTimer);
   cartToast()?.addEventListener("pointerleave", resumeUndoTimer);
   cartToast()?.addEventListener("focusin", pauseUndoTimer);
@@ -3127,7 +3141,7 @@ function startShop() {
   );
   const cartEdge = document.createElement("button");
   cartEdge.type = "button";
-  cartEdge.id = "cart-edge";
+  cartEdge.dataset.part = "cart-edge";
   cartEdge.className = "cart-edge";
   cartEdge.setAttribute("aria-label", copy.text.t0021);
   cartEdge.dataset.tip = copy.text.t0021;
@@ -4060,8 +4074,8 @@ function startShop() {
     flight.onfinish = () => {
       ghost.remove();
       bump(cartToggle);
-      bump(document.getElementById("cart-edge"));
-      bump(document.getElementById("cart-dock"));
+      bump(document.querySelector("[data-part='cart-edge']"));
+      bump(document.querySelector("[data-part='cart-dock']"));
     };
   }
   document.querySelectorAll(".product-card").forEach((card) => {
@@ -4091,7 +4105,7 @@ function startShop() {
       closeCart();
     }
   });
-  const cartDock = document.getElementById("cart-dock");
+  const cartDock = document.querySelector("[data-part='cart-dock']");
   cartDock?.addEventListener("click", () => {
     if (cartPanel?.hidden) {
       openCart();
@@ -4111,7 +4125,7 @@ function startShop() {
     cartDock.addEventListener("drop", (event) => event.preventDefault());
   }
   cartClose?.addEventListener("click", closeCart);
-  document.getElementById("cart-backdrop")?.addEventListener("click", closeCart);
+  document.querySelector("[data-part='cart-backdrop']")?.addEventListener("click", closeCart);
   const COUPON_KEY = "atelie-coupon";
   function navigationIsReload() {
     const entry = performance.getEntriesByType("navigation")[0];
@@ -4618,7 +4632,7 @@ function startShop() {
   if (siteMain && siteFooter && siteMain.contains(siteFooter)) {
     siteMain.after(siteFooter);
   }
-  const toTop = document.getElementById("to-top");
+  const toTop = document.querySelector("[data-part='to-top']");
   let footerShown = false;
   function placeFloats() {
     const header = document.querySelector(".header");
@@ -4802,8 +4816,8 @@ function startShop() {
     const footerIcon = Boolean(pageTipHost.closest(".footer-social"));
     let above = footerIcon || pageTipHost.getAttribute("data-tip-position") !== "bottom";
     if (
-      pageTipHost.id === "cart-close" ||
-      pageTipHost.id === "cart-toggle" ||
+      pageTipHost.dataset.part === "cart-close" ||
+      pageTipHost.dataset.part === "cart-toggle" ||
       pageTipHost.classList.contains("cart-clear-wrap")
     ) {
       above = false;
@@ -4818,7 +4832,8 @@ function startShop() {
       above = true;
     }
     const left =
-      pageTipHost.id === "cart-dock" || pageTipHost.getAttribute("data-tip-position") === "left";
+      pageTipHost.dataset.part === "cart-dock" ||
+      pageTipHost.getAttribute("data-tip-position") === "left";
     const right = pageTipHost.getAttribute("data-tip-position") === "right";
     pageTip.dataset.position = right ? "right" : left ? "left" : above ? "" : "bottom";
     pageTip.style.left = right

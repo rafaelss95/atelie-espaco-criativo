@@ -71,7 +71,7 @@ import { copy } from "#source/copy.ts";
       <button
         class="theme-toggle"
         type="button"
-        id="theme-toggle"
+        data-part="theme-toggle"
         role="switch"
         aria-checked="false"
         aria-label={copy.text.t0022}
@@ -105,7 +105,7 @@ import { copy } from "#source/copy.ts";
       <button
         class="cart-toggle"
         type="button"
-        id="cart-toggle"
+        data-part="cart-toggle"
         aria-haspopup="dialog"
         aria-controls="cart-dialog"
         aria-label={copy.text.t0020}
@@ -137,7 +137,7 @@ import { copy } from "#source/copy.ts";
               stroke-width="1.8"
             ></circle>
           </svg>
-          <span class="cart-count" id="cart-count" hidden="">
+          <span class="cart-count" data-part="cart-count" hidden="">
             0
           </span>
         </span>
@@ -209,7 +209,7 @@ import { copy } from "#source/copy.ts";
     <div class="footer-note">
       <p class="footer-slogan">{copy.text.t0162}</p>
       <p class="footer-copy">
-        © <span id="year"></span>
+        © <span data-part="year"></span>
         {copy.text.t0163}
       </p>
     </div>
@@ -219,7 +219,7 @@ import { copy } from "#source/copy.ts";
 <button
   class="cart-dock"
   type="button"
-  id="cart-dock"
+  data-part="cart-dock"
   data-tip={copy.text.t0021}
   aria-label={copy.text.t0020}
 >
@@ -249,13 +249,13 @@ import { copy } from "#source/copy.ts";
       stroke-width="1.8"
     ></circle>
   </svg>
-  <span class="cart-count" id="cart-dock-count" hidden="">
+  <span class="cart-count" data-part="cart-dock-count" hidden="">
     0
   </span>
 </button>
 <button
   class="to-top"
-  id="to-top"
+  data-part="to-top"
   type="button"
   hidden=""
   aria-label={copy.text.t0173}

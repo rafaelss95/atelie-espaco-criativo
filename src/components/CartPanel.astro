@@ -2,11 +2,11 @@
 import DisabledTooltip from "#components/DisabledTooltip.astro";
 import { copy } from "#source/copy.ts";
 ---
-<div class="cart-panel" id="cart-panel" hidden="">
+<div class="cart-panel" data-part="cart-panel" hidden="">
   <button
     class="cart-backdrop"
     type="button"
-    id="cart-backdrop"
+    data-part="cart-backdrop"
     aria-label={copy.text.t0164}
   ></button>
   <div
@@ -19,25 +19,29 @@ import { copy } from "#source/copy.ts";
     <div class="cart-head">
       <h2 id="cart-title">{copy.text.t0021}</h2>
       <DisabledTooltip describedBy="cart-clear-reason" reason={copy.text.t0660}>
-        <button class="cart-clear" type="button" id="cart-clear">
+        <button class="cart-clear" type="button" data-part="cart-clear">
           {copy.text.t0165}
         </button>
       </DisabledTooltip>
       <div
         class="cart-toast"
-        id="cart-toast"
+        data-part="cart-toast"
         role="status"
         aria-live="polite"
         hidden=""
       >
         <p class="cart-toast-message">{copy.text.t0654}</p>
-        <button class="cart-toast-undo" type="button" id="cart-toast-undo">
+        <button
+          class="cart-toast-undo"
+          type="button"
+          data-part="cart-toast-undo"
+        >
           {copy.text.t0616}
         </button>
         <button
           class="cart-toast-close"
           type="button"
-          id="cart-toast-close"
+          data-part="cart-toast-close"
           aria-label={copy.text.t0166}
         >
           ✕
@@ -46,7 +50,7 @@ import { copy } from "#source/copy.ts";
       <button
         class="cart-close"
         type="button"
-        id="cart-close"
+        data-part="cart-close"
         aria-label={copy.text.t0164}
         data-tip={copy.text.t0166}
         data-tip-position="bottom"
@@ -55,18 +59,18 @@ import { copy } from "#source/copy.ts";
       </button>
     </div>
     <div class="cart-scroll">
-      <div class="cart-empty" id="cart-empty">
+      <div class="cart-empty" data-part="cart-empty">
         <span class="cart-empty-art" aria-hidden="true"></span>
         <p>{copy.text.t0167}</p>
       </div>
-      <ul class="cart-list" id="cart-list"></ul>
+      <ul class="cart-list" data-part="cart-list"></ul>
     </div>
     <div class="cart-foot">
       <div class="coupon-row">
         <label class="float-field cart-coupon">
           <input
             class="coupon-input"
-            id="cart-coupon"
+            data-part="cart-coupon"
             type="text"
             maxlength="24"
             placeholder=" "
@@ -91,11 +95,11 @@ import { copy } from "#source/copy.ts";
           </button>
         </DisabledTooltip>
       </div>
-      <form class="freight" id="freight-form">
+      <form class="freight" data-part="freight-form">
         <div class="freight-row">
           <label class="float-field freight-cep">
             <input
-              id="freight-cep"
+              data-part="freight-cep"
               name="freight-cep"
               type="text"
               inputmode="numeric"
@@ -127,7 +131,7 @@ import { copy } from "#source/copy.ts";
       <DisabledTooltip describedBy="cart-send-reason" reason={copy.text.t0666}>
         <a
           class="button"
-          id="cart-send"
+          data-part="cart-send"
           aria-describedby="cart-send-reason"
           aria-disabled="true"
           data-kind="whatsapp"

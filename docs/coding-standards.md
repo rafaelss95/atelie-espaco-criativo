@@ -136,33 +136,36 @@ A function returns `null` for an absent value. It does not return or assign `und
 
 An internal `href` starts with `/`. External links stay absolute. A `href` has no `#`, except the skip link `href="#content"`.
 
+An element has an `id` only when it is the skip link target `content`, or when a `for`, `aria-controls`, `aria-labelledby`, `aria-describedby`, or `aria-errormessage` attribute points at it. Every other hook is `data-part`. Scripts find it with `querySelector`.
+
 ## Guardrails
 
-| Rule                                                                                                                | Check                                 |
-| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Rule                                                                                                                | Check                                  |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | A disabled control has a reason, and pages pass markup, link, metadata, and size checks                             | `source/checks/accessibility-rules.ts` |
-| Every disabled button computes cursor not-allowed, including the element under the pointer                         | `site/tests/accessibility.spec.js`    |
-| Custom properties in each style rule are alphabetical                                                               | `source/checks/css-order-rules.ts`    |
-| Properties are alphabetical only where the order does not change the computed style                                 | `source/checks/css-order-rules.ts`    |
-| Equality on one value is a switch without default, and exclusive tests use else if                                  | `source/checks/control-flow-rules.ts` |
-| A numeric constant names its concept and, for a duration or size, its unit                                          | `source/checks/quantity-rules.ts`     |
-| A function body has no blank line inside it, and the formatter does not put one back                                | `source/checks/blank-line-rules.ts`   |
-| Recommended oxlint categories and plugins stay on, and a rule set to off has a written reason                       | `source/checks/oxlint-rules.ts`       |
-| A number other than 0, 1, -1, an array index, an enum value, or a named const initializer is a named constant       | `.oxlintrc.json`                      |
-| Accessible Playwright actions                                                                                       | `source/checks/playwright-rules.ts`   |
-| Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js`    |
-| A phone header is one row of at most 5rem, with five controls on one vertical center                                | `site/tests/mobile-layout.spec.js`    |
-| Floating controls stay above the footer and do not grow on a tap                                                    | `site/tests/mobile-layout.spec.js`    |
-| CSS keeps one blank line between sibling rules and at-rules, and Oxfmt does not format those files                  | `source/checks/css-spacing-rules.ts`  |
-| Astro files are formatted and `format:check` fails when one is not                                                  | `scripts/format-astro.ts`             |
-| Absent values are `null`, object types are named, and consecutive `const` declarations stay together                | `source/checks/value-rules.ts`        |
-| Internal hrefs are root-relative and only the skip link uses `#content`                                             | `source/checks/href-rules.ts`         |
-| The cart edge shares the panel slide and keeps the closing state until the transition ends                          | `source/checks/cart-motion-rules.ts`  |
-| Opening and closing keep the cart edge a constant distance from the panel                                           | `site/tests/cart-motion.spec.js`      |
-| The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`    |
-| Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`    |
-| Every page keeps one phone header row, clear floats, and 2.75rem targets across the listed viewports                | `site/tests/responsive.spec.js`       |
-| The float band, the fine-pointer label, and the responsive viewports stay in the source                             | `source/checks/layout-rules.ts`       |
+| Every disabled button computes cursor not-allowed, including the element under the pointer                          | `site/tests/accessibility.spec.js`     |
+| Custom properties in each style rule are alphabetical                                                               | `source/checks/css-order-rules.ts`     |
+| Properties are alphabetical only where the order does not change the computed style                                 | `source/checks/css-order-rules.ts`     |
+| Equality on one value is a switch without default, and exclusive tests use else if                                  | `source/checks/control-flow-rules.ts`  |
+| A numeric constant names its concept and, for a duration or size, its unit                                          | `source/checks/quantity-rules.ts`      |
+| A function body has no blank line inside it, and the formatter does not put one back                                | `source/checks/blank-line-rules.ts`    |
+| Recommended oxlint categories and plugins stay on, and a rule set to off has a written reason                       | `source/checks/oxlint-rules.ts`        |
+| A number other than 0, 1, -1, an array index, an enum value, or a named const initializer is a named constant       | `.oxlintrc.json`                       |
+| Accessible Playwright actions                                                                                       | `source/checks/playwright-rules.ts`    |
+| Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js`     |
+| A phone header is one row of at most 5rem, with five controls on one vertical center                                | `site/tests/mobile-layout.spec.js`     |
+| Floating controls stay above the footer and do not grow on a tap                                                    | `site/tests/mobile-layout.spec.js`     |
+| CSS keeps one blank line between sibling rules and at-rules, and Oxfmt does not format those files                  | `source/checks/css-spacing-rules.ts`   |
+| Astro files are formatted and `format:check` fails when one is not                                                  | `scripts/format-astro.ts`              |
+| Absent values are `null`, object types are named, and consecutive `const` declarations stay together                | `source/checks/value-rules.ts`         |
+| Internal hrefs are root-relative and only the skip link uses `#content`                                             | `source/checks/href-rules.ts`          |
+| An id is the skip link target or the target of a label or aria reference, and scripts use querySelector             | `source/checks/identifier-rules.ts`    |
+| The cart edge shares the panel slide and keeps the closing state until the transition ends                          | `source/checks/cart-motion-rules.ts`   |
+| Opening and closing keep the cart edge a constant distance from the panel                                           | `site/tests/cart-motion.spec.js`       |
+| The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`     |
+| Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`     |
+| Every page keeps one phone header row, clear floats, and 2.75rem targets across the listed viewports                | `site/tests/responsive.spec.js`        |
+| The float band, the fine-pointer label, and the responsive viewports stay in the source                             | `source/checks/layout-rules.ts`        |
 
 ## Dependencies and commits
 

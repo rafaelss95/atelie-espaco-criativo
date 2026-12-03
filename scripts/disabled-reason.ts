@@ -127,7 +127,7 @@ function bubbleFor(host: HTMLElement): HTMLElement | null {
   if (reasonId === undefined || reasonId.length === 0) {
     return null;
   }
-  const bubble = document.getElementById(reasonId);
+  const bubble = document.querySelector(`#${CSS.escape(reasonId)}`);
   if (bubble instanceof HTMLElement) {
     return bubble;
   }
@@ -136,7 +136,8 @@ function bubbleFor(host: HTMLElement): HTMLElement | null {
 
 function ensureBubble(host: HTMLElement, control: Element): HTMLElement {
   const describedBy = control.getAttribute("aria-describedby");
-  const described = describedBy === null ? null : document.getElementById(describedBy);
+  const described =
+    describedBy === null ? null : document.querySelector(`#${CSS.escape(describedBy)}`);
   if (described instanceof HTMLElement) {
     return described;
   }

@@ -17,6 +17,7 @@ import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rule
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
 import { listFiles } from "#source/checks/files.ts";
 import { hrefProblems } from "#source/checks/href-rules.ts";
+import { identifierProblems } from "#source/checks/identifier-rules.ts";
 import { relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
 import { layoutProblems } from "#source/checks/layout-rules.ts";
@@ -40,6 +41,7 @@ export function checkSourceRules(root: string): readonly string[] {
   let keyframes = 0;
   problems.push(...accessibilitySourceProblems(root));
   problems.push(...feedbackProblems(root));
+  problems.push(...identifierProblems(root));
   problems.push(...folderDepthProblems(root));
   problems.push(...layoutProblems(root));
   for (const filePath of listFiles(root)) {

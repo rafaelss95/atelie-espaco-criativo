@@ -163,8 +163,6 @@
     "unicorn/prefer-number-coercion": "off",
     // because the catch binding is the error the handler reads
     "unicorn/prefer-optional-catch-binding": "off",
-    // because getElementById stays until the ids are removed
-    "unicorn/prefer-query-selector": "off",
     // because the lists are short and stay arrays
     "unicorn/prefer-set-has": "off",
     // because each DOM write stays its own call
