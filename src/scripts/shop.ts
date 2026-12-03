@@ -431,10 +431,10 @@ if (document.body.dataset.shop === "true") {
     };
     const COLOR_SUFFIX = {
       rosa: "",
-      azul: "-azul",
-      verde: "-verde",
-      lilas: "-lilas",
-      dourado: "-dourado",
+      azul: "-blue",
+      verde: "-green",
+      lilas: "-lilac",
+      dourado: "-gold",
     };
     const HINT_ALL = copy.text.t0519;
     const HINT_ONE = copy.text.t0520;
