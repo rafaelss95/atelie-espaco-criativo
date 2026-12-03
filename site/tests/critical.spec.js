@@ -1,4 +1,7 @@
 const EDGE_CENTER_DIVISOR = 2;
+const BADGE_SAMPLE_WINDOW_MS = 450;
+const MINIMUM_BADGE_HEIGHT_IN_PIXELS = 14;
+const MINIMUM_BADGE_WIDTH_IN_PIXELS = 14;
 const { test, expect } = require("@playwright/test");
 
 async function animationCount(locator) {
@@ -53,24 +56,25 @@ test("the cart badge stays visible while the count updates", async ({ page }) =>
   await page.getByLabel("Nome").fill("Helena");
   await page.getByText("Menina", { exact: true }).click();
   await page.getByText("25", { exact: true }).click();
-  const samples = await page.evaluate(async () => {
+  const addButton = page.getByRole("button", { name: /Adicionar ao carrinho/ });
+  const samplesPromise = addButton.evaluate((submit, sampleWindowMs) => {
     const badge = document.querySelector("[data-part='cart-count']");
-    const addButton = Array.from(document.querySelectorAll("button")).find((button) =>
-      /Adicionar ao carrinho/.test(button.textContent ?? ""),
-    );
-    if (!badge || !addButton) {
-      return [];
+    if (badge === null) {
+      return Promise.resolve([]);
     }
     return new Promise((resolve) => {
-      addButton.addEventListener(
+      submit.addEventListener(
         "click",
         () => {
           const rows = [];
-          const deadline = performance.now() + 450;
+          const deadline = performance.now() + sampleWindowMs;
           const sample = () => {
+            const box = badge.getBoundingClientRect();
             rows.push({
+              height: box.height,
               hidden: badge.hidden,
               text: badge.textContent?.trim() ?? "",
+              width: box.width,
             });
             if (performance.now() < deadline) {
               requestAnimationFrame(sample);
@@ -82,11 +86,20 @@ test("the cart badge stays visible while the count updates", async ({ page }) =>
         },
         { once: true },
       );
-      addButton.click();
     });
-  });
+  }, BADGE_SAMPLE_WINDOW_MS);
+  await addButton.click();
+  const samples = await samplesPromise;
   expect(samples.length).toBeGreaterThan(0);
-  expect(samples.every((sample) => !sample.hidden && sample.text === "1")).toBe(true);
+  expect(
+    samples.every(
+      (sample) =>
+        !sample.hidden &&
+        sample.text === "1" &&
+        sample.width >= MINIMUM_BADGE_WIDTH_IN_PIXELS &&
+        sample.height >= MINIMUM_BADGE_HEIGHT_IN_PIXELS,
+    ),
+  ).toBe(true);
 });
 
 test("adding a kit from the product fills the cart drawer", async ({ page }) => {
