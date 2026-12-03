@@ -552,6 +552,40 @@ test("clearing the board keeps the chosen background selected", async ({ page })
   await expect(pink).toHaveAttribute("aria-pressed", "false");
 });
 
+test("board tools follow the pieces on the board", async ({ page }) => {
+  await page.goto("/");
+  const undo = page.getByRole("button", { exact: true, name: "Desfazer" });
+  const clear = page.getByRole("button", { exact: true, name: "Limpar tudo" });
+  const download = page.getByRole("button", { exact: true, name: "Baixar imagem" });
+  const milk = page.getByRole("button", { exact: true, name: "Caixa Milk" });
+  const piece = page.getByRole("group", { name: /Caixa Milk/ });
+  await expect(undo).toHaveAttribute("aria-disabled", "true");
+  await expect(clear).toHaveAttribute("aria-disabled", "true");
+  await expect(download).toHaveAttribute("aria-disabled", "true");
+  await milk.scrollIntoViewIfNeeded();
+  await milk.click();
+  await expect(piece).toBeVisible();
+  await expect(undo).not.toHaveAttribute("aria-disabled", "true");
+  await expect(clear).not.toHaveAttribute("aria-disabled", "true");
+  await expect(download).not.toHaveAttribute("aria-disabled", "true");
+  await undo.click();
+  await expect(piece).toHaveCount(0);
+  await expect(undo).toHaveAttribute("aria-disabled", "true");
+  await expect(clear).toHaveAttribute("aria-disabled", "true");
+  await expect(download).toHaveAttribute("aria-disabled", "true");
+  await milk.click();
+  await expect(piece).toBeVisible();
+  await clear.click();
+  await expect(piece).toHaveCount(0);
+  await expect(clear).toHaveAttribute("aria-disabled", "true");
+  await expect(download).toHaveAttribute("aria-disabled", "true");
+  const blocked = page.getByRole("button", { disabled: true, exact: true, name: "Desfazer" });
+  await blocked.scrollIntoViewIfNeeded();
+  const box = await blocked.boundingBox();
+  await page.mouse.click(box.x + box.width / CENTER_DIVISOR, box.y + box.height / CENTER_DIVISOR);
+  await expect(piece).toHaveCount(0);
+});
+
 test("clearing the board shows a toast with undo", async ({ page }) => {
   await page.goto("/");
   const bear = page.getByRole("button", { exact: true, name: "Ursinho" });

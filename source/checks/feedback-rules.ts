@@ -237,6 +237,16 @@ function shopProblems(root: string): readonly string[] {
   if (!script.includes("syncBackgroundControls")) {
     problems.push("the background selection does not follow the board");
   }
+  if (script.includes("data - animate") || !script.includes("dataset.reveal = direction")) {
+    problems.push("the board script stops before the tools can follow the pieces");
+  }
+  const undoHandler = script.slice(
+    script.indexOf("[data-part='composer-undo']"),
+    script.indexOf("[data-part='composer-clear']"),
+  );
+  if (!undoHandler.includes('getAttribute("aria-disabled")') || !undoHandler.includes("return")) {
+    problems.push("the disabled board undo still restores the board");
+  }
   if (!themeLabelIsVisible(style)) {
     problems.push("the theme label is hidden on a wide screen");
   }

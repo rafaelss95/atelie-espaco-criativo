@@ -516,7 +516,7 @@ function startShop() {
         element.setAttribute("data-reveal-item", "");
         const direction = directionFor(element);
         if (direction !== "up") {
-          element.dataset[data - animate] = direction;
+          element.dataset.reveal = direction;
         }
       });
     });
@@ -927,6 +927,7 @@ function startShop() {
       setHint();
       updateSend();
       paintSelection();
+      syncComposerActions();
     }
     function scaleItem(item, delta) {
       const element = nodeFor(item.id);
@@ -1795,7 +1796,11 @@ function startShop() {
       renderAll();
       hideBoardToast();
     }
-    document.querySelector("[data-part='composer-undo']")?.addEventListener("click", () => {
+    document.querySelector("[data-part='composer-undo']")?.addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      if (!(button instanceof Element) || button.getAttribute("aria-disabled") === "true") {
+        return;
+      }
       restoreBoard();
     });
     document.querySelector("[data-part='composer-clear']")?.addEventListener("click", () => {
