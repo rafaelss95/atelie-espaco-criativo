@@ -18,7 +18,7 @@ const robotsMarkup = robots.length > 0 ? `<meta name="robots" content="${robots}
 const shopScript = clientScript ? "true" : "false";
 ---
 <!doctype html>
-<html lang="pt-BR" class="no-javascript element-any element-html" transition:persist>
+<html lang="pt-BR" class="before-script" transition:persist>
 <head>
   <ClientRouter />
   <meta charset="utf-8">
@@ -41,7 +41,7 @@ const shopScript = clientScript ? "true" : "false";
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script is:inline>
-    document.documentElement.classList.replace("no-javascript", "javascript");
+    document.documentElement.classList.replace("before-script", "javascript");
     (function () {
       try {
         var saved = localStorage.getItem("atelie-theme");
@@ -56,7 +56,7 @@ const shopScript = clientScript ? "true" : "false";
     })();
   </script>
 </head>
-<body class="element-any element-body" data-shop={shopScript}>
+<body data-shop={shopScript}>
   <slot />
   <script src="../scripts/shop.ts"></script>
 </body>

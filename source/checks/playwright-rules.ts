@@ -23,12 +23,42 @@ function isPlaywrightTest(filePath: string): boolean {
   return normalized.includes("/site/tests/") && normalized.endsWith(".js");
 }
 
+const layoutReads = [
+  "clientWidth",
+  "getAnimations",
+  "getBoundingClientRect",
+  "getComputedStyle",
+  "scrollWidth",
+];
+
+const layoutActions = ["classList", "click(", "dispatchEvent", "setAttribute", "setProperty"];
+
 function actionEvaluate(text: string): boolean {
   for (const match of text.matchAll(/\.evaluate(?:All)?\s*\(/gu)) {
-    const slice = text.slice(match.index ?? 0, (match.index ?? 0) + 500);
-    if (!slice.includes("getAnimations")) {
-      return true;
-    }
+    const slice = evaluateSlice(text, match.index ?? 0);
+    if (!isLayoutRead(slice)) return true;
   }
   return false;
+}
+
+function evaluateSlice(text: string, start: number): string {
+  let depth = 0;
+  let opened = false;
+  const end = Math.min(text.length, start + 4000);
+  for (let index = start; index < end; index += 1) {
+    const character = text.charAt(index);
+    if (character === "(") {
+      depth += 1;
+      opened = true;
+    } else if (character === ")") {
+      depth -= 1;
+      if (opened && depth === 0) return text.slice(start, index + 1);
+    }
+  }
+  return text.slice(start, end);
+}
+
+function isLayoutRead(slice: string): boolean {
+  if (!layoutReads.some((name) => slice.includes(name))) return false;
+  return !layoutActions.some((name) => slice.includes(name));
 }
