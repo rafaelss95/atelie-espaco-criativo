@@ -251,6 +251,12 @@ function shopProblems(root: string): readonly string[] {
   if (script.includes("data - animate") || !script.includes("dataset.animate = direction")) {
     problems.push("the board script stops before the tools can follow the pieces");
   }
+  if (script.includes("typeof couponValue")) {
+    problems.push("couponActive must not read appliedCoupon before it is initialized");
+  }
+  if (!script.includes("let appliedCoupon")) {
+    problems.push("the cart coupon state must be declared before the first render");
+  }
   const undoHandler = script.slice(
     script.indexOf("[data-part='composer-undo']"),
     script.indexOf("[data-part='composer-clear']"),
