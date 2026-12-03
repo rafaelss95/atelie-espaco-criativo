@@ -189,7 +189,7 @@
       rgba(255, 250, 245, 0.55) 58%,
       rgba(255, 250, 245, 0.15)
     ),
-    url("../../assets/milene.jpg") right center / cover no-repeat;
+    url("../../public/assets/owner.jpg") right center / cover no-repeat;
   --color-token-164: #4a353b;
 }
 
