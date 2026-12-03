@@ -163,6 +163,96 @@ test("the floating cart stays centered and clear of the other controls @mobile-l
   await expectFloatingCart(page);
 });
 
+test("the phone header keeps five controls on one line @mobile-layout", async ({ page }) => {
+  test.skip(page.viewportSize().width > 430, "phone widths");
+  const names = [
+    ["button", "Abrir menu"],
+    ["button", "Shopee"],
+    ["button", "Abrir carrinho"],
+    ["switch", "Modo claro"],
+    ["link", "Pedir no WhatsApp"],
+  ];
+  for (const [url] of pages) {
+    await page.goto(url);
+    const header = page.getByRole("banner");
+    const bar = await header.boundingBox();
+    expect(bar.height, url).toBeLessThanOrEqual(80);
+    const controls = [];
+    for (const [role, name] of names) {
+      const control = header.getByRole(role, { name, exact: true });
+      await expect(control, url).toBeVisible();
+      controls.push(await control.boundingBox());
+    }
+    const center = controls[0].y + controls[0].height / 2;
+    for (const control of controls) {
+      expect(Math.abs(control.y + control.height / 2 - center), url).toBeLessThanOrEqual(2);
+      expect(control.x, url).toBeGreaterThanOrEqual(bar.x - 1);
+      expect(control.x + control.width, url).toBeLessThanOrEqual(bar.x + bar.width + 1);
+    }
+    for (let index = 1; index < controls.length; index += 1) {
+      expect(controls[index].x, url).toBeGreaterThan(controls[index - 1].x);
+      expect(overlaps(controls[index - 1], controls[index]), url).toBe(false);
+    }
+    const brand = await header.getByRole("link", { name: "Ateliê Espaço Criativo" }).boundingBox();
+    for (const control of controls) expect(overlaps(brand, control), url).toBe(false);
+    expect(await horizontalOverflow(page), url).toBeLessThanOrEqual(1);
+  }
+});
+
+test("floating controls stay clear of the footer @mobile-layout", async ({ page }) => {
+  test.skip(page.viewportSize().width > 430, "phone widths");
+  await page.goto("/");
+  const lastQuestion = page.getByRole("button", { name: "E se a festa for cancelada?" });
+  await lastQuestion.scrollIntoViewIfNeeded();
+  await lastQuestion.focus();
+  await page.keyboard.press("End");
+  const view = page.viewportSize();
+  await page.mouse.move(view.width / 2, view.height * 0.82);
+  await page.mouse.down();
+  await page.mouse.move(view.width / 2, view.height * 0.28, { steps: 8 });
+  await page.mouse.up();
+  const footer = page.getByRole("contentinfo");
+  const slogan = footer.getByText("Transformamos festas em memórias inesquecíveis", {
+    exact: true,
+  });
+  const sloganBox = await slogan.boundingBox();
+  expect(sloganBox.y).toBeLessThan(view.height);
+  expect(sloganBox.y + sloganBox.height).toBeGreaterThan(view.height * 0.45);
+  const content = [
+    ...(await visibleBoxes(footer.getByRole("link"))),
+    ...(await visibleBoxes(footer.getByRole("paragraph"))),
+  ];
+  const floats = await floatingBoxes(page);
+  expect(floats.length).toBeGreaterThan(0);
+  for (const float of floats) {
+    for (const block of content) expect(overlaps(float, block)).toBe(false);
+  }
+});
+
+test("a tap keeps a floating control the same width @mobile-layout", async ({ page }) => {
+  test.skip(page.viewportSize().width > 430, "phone widths");
+  await page.goto("/");
+  const whatsapp = page.getByRole("link", { name: "Falar conosco no WhatsApp" });
+  const before = await whatsapp.boundingBox();
+  const popupPromise = page.waitForEvent("popup", { timeout: 4000 }).catch(() => null);
+  await whatsapp.tap();
+  const popup = await popupPromise;
+  if (popup) await popup.close();
+  const after = await whatsapp.boundingBox();
+  expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(1);
+  await page
+    .getByRole("heading", { name: "Tudo o que você precisa saber antes de pedir" })
+    .scrollIntoViewIfNeeded();
+  const top = page.getByRole("link", { name: "Topo" });
+  await expect(top).toBeVisible();
+  const topBefore = await top.boundingBox();
+  await top.hover();
+  const topHover = await top.boundingBox();
+  expect(Math.abs(topHover.width - topBefore.width)).toBeLessThanOrEqual(1);
+  await top.tap();
+  await expect(top).toBeHidden();
+});
+
 test("the theme switch has no extra box @mobile-layout", async ({ page }) => {
   await page.goto("/");
   const paint = await themePaint(page);

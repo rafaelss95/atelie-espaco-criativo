@@ -76,6 +76,21 @@ module.exports = defineConfig({
       },
     },
     ...phoneProjects(),
+    {
+      name: "desktop-webkit",
+      grep: /@cart-motion/,
+      use: {
+        browserName: "webkit",
+        colorScheme: "light",
+        deviceScaleFactor: 1,
+        hasTouch: false,
+        isMobile: false,
+        locale: "pt-BR",
+        timezoneId: "America/Maceio",
+        video: "off",
+        viewport: { width: 1280, height: 800 },
+      },
+    },
   ],
 });
 
@@ -90,7 +105,7 @@ function phoneProjects() {
   for (const browserName of browsers) {
     for (const [width, height] of sizes) {
       projects.push({
-        grep: /@mobile-layout/,
+        grep: /@mobile-layout|@cart-motion/,
         name: `phone-${browserName}-${width}`,
         use: {
           browserName,

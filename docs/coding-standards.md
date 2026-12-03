@@ -118,16 +118,25 @@ Name variables, functions, methods, properties, and classes in the positive. Inv
 
 Playwright tests use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. A test may read `getAnimations()`, `getComputedStyle()`, `scrollWidth`, `clientWidth`, or `getBoundingClientRect()` to check motion or layout. It may not use that read to click, dispatch an event, or change state.
 
-On a narrow screen the header keeps the logo and the studio name clear of the menu, the cart, the theme switch, and the shop button. The theme switch has no background, border, or extra box around the track. The label stays available on a wide screen, and the accessible name stays on every screen. The hero stays inside the viewport. The side cart, the WhatsApp button, and the catalog button do not cover that hero.
+On a narrow screen the header is one row, at most 5rem tall. The logo and the studio name sit on the left. The menu, Shopee, the cart, the theme switch, and WhatsApp sit on the right in that order, on the same vertical center. The @ handle hides when the row needs the room. Those controls stay visible, do not wrap, and do not overlap. The theme switch has no background, border, or extra box around the track. The label stays available on a wide screen, and the accessible name stays on every screen. The hero stays inside the viewport. The side cart, the WhatsApp button, and the catalog button do not cover that hero. A floating control sits above the footer. Its label opens only for a fine pointer that can hover, and a tap keeps the control the same width.
+
+The cart edge rides the left side of the cart panel. Opening and closing share `--cart-slide-duration` and `--cart-slide-easing` on the same transform. The closing state stays until that transform transition ends.
+
+CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. This does not apply to HTML. Oxfmt ignores `*.css` and `*.astro`, so the formatter leaves those blank lines in place.
 
 ## Guardrails
 
-| Rule                                                                                                                | Check                               |
-| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Accessible Playwright actions                                                                                       | `source/checks/playwright-rules.ts` |
-| Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js`  |
-| The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`  |
-| Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`  |
+| Rule                                                                                                                | Check                                |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Accessible Playwright actions                                                                                       | `source/checks/playwright-rules.ts`  |
+| Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js`   |
+| A phone header is one row of at most 5rem, with five controls on one vertical center                                | `site/tests/mobile-layout.spec.js`   |
+| Floating controls stay above the footer and do not grow on a tap                                                    | `site/tests/mobile-layout.spec.js`   |
+| CSS keeps one blank line between sibling rules and at-rules, and Oxfmt does not format those files                  | `source/checks/css-spacing-rules.ts` |
+| The cart edge shares the panel slide and keeps the closing state until the transition ends                          | `source/checks/cart-motion-rules.ts` |
+| Opening and closing keep the cart edge a constant distance from the panel                                           | `site/tests/cart-motion.spec.js`     |
+| The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`   |
+| Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`   |
 
 ## Dependencies and commits
 

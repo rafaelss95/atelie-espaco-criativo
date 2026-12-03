@@ -2646,12 +2646,12 @@ function startShop() {
       finishClose();
     };
     const onEnd = (event) => {
-      if (event.target !== dialog) return;
-      dialog.removeEventListener("animationend", onEnd);
+      if (event.target !== dialog || event.propertyName !== "transform") return;
+      dialog.removeEventListener("transitionend", onEnd);
       done();
     };
-    dialog?.addEventListener("animationend", onEnd);
-    window.setTimeout(done, 480);
+    dialog?.addEventListener("transitionend", onEnd);
+    window.setTimeout(done, 700);
   }
 
   function assetPath(src) {
@@ -3764,9 +3764,7 @@ function startShop() {
     footer.classList.toggle("is-in", footerShown);
     footer.style.transform = "";
     main.style.bottom = footerShown ? `${footerH}px` : "0px";
-    const rect = footer.getBoundingClientRect();
-    const overlap = Math.max(0, window.innerHeight - rect.top);
-    const lift = rect.top < window.innerHeight ? Math.min(overlap, footer.offsetHeight) + 8 : 0;
+    const lift = footerShown ? footer.offsetHeight + 12 : 0;
     document.documentElement.style.setProperty("--float-lift", `${lift}px`);
   }
   function syncToTop() {
