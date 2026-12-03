@@ -23,48 +23,6 @@ export const copy = {
       robots: "",
       title: "Ateliê Espaço Criativo | Lembrancinhas Personalizadas • Envio para todo o Brasil",
     },
-    "layouts/option-1-sweet-party": {
-      canonical: "",
-      description: "",
-      image: "",
-      robots: "noindex,nofollow",
-      title: "Opção 1 · Doce Festa Pastel | Ateliê Espaço Criativo",
-    },
-    "layouts/option-2-editorial-boutique": {
-      canonical: "",
-      description: "",
-      image: "",
-      robots: "noindex,nofollow",
-      title: "Opção 2 · Editorial Boutique & Ouro | Ateliê Espaço Criativo",
-    },
-    "layouts/option-3-instagram-display": {
-      canonical: "",
-      description: "",
-      image: "",
-      robots: "noindex,nofollow",
-      title: "Opção 3 · Vitrine Instagram-First | Ateliê Espaço Criativo",
-    },
-    "about/background-band": {
-      canonical: "",
-      description: "",
-      image: "",
-      robots: "",
-      title: "Quem somos — faixa com foto de fundo",
-    },
-    "about/circle-photo": {
-      canonical: "",
-      description: "",
-      image: "",
-      robots: "",
-      title: "Quem somos — foto em círculo",
-    },
-    "about/left-photo": {
-      canonical: "",
-      description: "",
-      image: "",
-      robots: "",
-      title: "Quem somos — foto à esquerda",
-    },
     "caixa-padrinhos-batizado": {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/caixa-padrinhos-batizado",
       description:

@@ -17,7 +17,6 @@
   "imports": {
     "#assets/*": "./public/assets/*",
     "#components/*": "./src/components/*",
-    "#drafts/*": "./src/drafts/*",
     "#layouts/*": "./src/layouts/*",
     "#pages/*": "./src/pages/*",
     "#scripts/*": "./scripts/*",
