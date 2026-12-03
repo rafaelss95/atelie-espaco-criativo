@@ -96,11 +96,14 @@ test("saved state survives a cold load and client-router navigation", async ({ p
   await page.getByRole("switch", { name: "Modo escuro" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.getByRole("button", { name: /Abrir carrinho/ }).first()).toContainText("1");
-  const menu = page.getByRole("button", { name: "Abrir menu" });
-  if (await menu.isVisible()) {
-    await menu.click();
+  const mobileCatalog = page
+    .getByRole("banner")
+    .getByRole("link", { exact: true, name: "Ver catálogo" });
+  if (await mobileCatalog.isVisible()) {
+    await mobileCatalog.click();
+  } else {
+    await page.getByRole("link", { exact: true, name: "Catálogo" }).click();
   }
-  await page.getByRole("link", { exact: true, name: "Catálogo" }).click();
   await expect(page).toHaveURL(/catalogo/);
   expect(loads).toBe(FIRST_LOAD_COUNT);
   await page.getByRole("link", { exact: true, name: "Kit Festa Luxo 3D" }).click();
