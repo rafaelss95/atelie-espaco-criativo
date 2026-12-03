@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { abbreviationProblems } from "#source/checks/abbreviation-rules.ts";
 import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks/css-rules.ts";
+import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
 import { listFiles } from "#source/checks/files.ts";
 import { relativeImportProblems } from "#source/checks/import-rules.ts";
@@ -11,6 +12,8 @@ import {
   markupProblems,
   styleContents,
 } from "#source/checks/markup-rules.ts";
+import { playwrightProblems } from "#source/checks/playwright-rules.ts";
+import { polarityProblems } from "#source/checks/polarity-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";
 
@@ -19,6 +22,7 @@ export function checkSourceRules(root: string): readonly string[] {
   let css = "";
   let keyframes = 0;
   problems.push(...feedbackProblems(root));
+  problems.push(...folderDepthProblems(root));
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");
     if (usesModuleImports(filePath)) {
@@ -27,6 +31,9 @@ export function checkSourceRules(root: string): readonly string[] {
     problems.push(...abbreviationProblems(filePath, text));
     problems.push(...languageProblems(filePath, text));
     problems.push(...workflowProblems(filePath, text));
+    problems.push(...polarityProblems(filePath, text));
+    problems.push(...playwrightProblems(filePath, text));
+    problems.push(...cssDepthProblems(filePath, text));
     if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
       problems.push(...typescriptProblems(filePath, text));
       continue;
