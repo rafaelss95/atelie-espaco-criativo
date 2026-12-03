@@ -307,6 +307,33 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("bounce"))).toBe(true);
   });
 
+  test("rejects a pull request workflow that runs while the pull request is draft", () => {
+    const draft = writeTree({
+      ".github/workflows/ci.yml": [
+        "on:",
+        "  pull_request:",
+        "    types:",
+        "      - opened",
+        "      - synchronize",
+        "      - reopened",
+        "jobs:",
+        "  check:",
+        "    runs-on: ubuntu-latest",
+        "",
+      ].join("\n"),
+    });
+    const pushOnly = writeTree({
+      ".github/workflows/ci.yml": ["on:", "  push:", "    branches:", "      - main", ""].join(
+        "\n",
+      ),
+    });
+    const problems = checkSourceRules(draft);
+    expect(problems.some((problem) => problem.includes("ready_for_review"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("draft pull request"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("does not cancel"))).toBe(true);
+    expect(checkSourceRules(pushOnly).some((problem) => problem.includes("draft"))).toBe(false);
+  });
+
   test("ignores an astro file whose frontmatter never closes", () => {
     const root = writeTree({
       "page.astro": "---\nconst value = 1;\n<p>{copy.title}</p>\n",

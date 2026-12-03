@@ -12,6 +12,7 @@ import {
   styleContents,
 } from "#source/checks/markup-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
+import { workflowProblems } from "#source/checks/workflow-rules.ts";
 
 export function checkSourceRules(root: string): readonly string[] {
   const problems: string[] = [];
@@ -25,6 +26,7 @@ export function checkSourceRules(root: string): readonly string[] {
     }
     problems.push(...abbreviationProblems(filePath, text));
     problems.push(...languageProblems(filePath, text));
+    problems.push(...workflowProblems(filePath, text));
     if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
       problems.push(...typescriptProblems(filePath, text));
       continue;
