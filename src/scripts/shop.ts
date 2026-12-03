@@ -3,6 +3,7 @@ import {
   startDisabledTooltips,
   syncDisabledReason,
 } from "#scripts/disabled-reason.ts";
+import { wireUndoToast } from "#scripts/undo-toast.ts";
 import { copy } from "#source/copy.ts";
 
 const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
@@ -175,6 +176,7 @@ const SAO_PAULO_POSTAL_MINIMUM = 1_000_000;
 const SCALE_STEP = 0.15;
 const SCALE_STEP_DOWN = -0.15;
 const SCROLL_ANCHOR_GAP_IN_PIXELS = 16;
+const SCROLL_HASH_SPY_SCROLL_UNLOCK_SLACK_IN_PIXELS = 40;
 const SCROLL_END_SLACK_IN_PIXELS = 8;
 const SELECTION_VIBRATION_IN_MILLISECONDS = 12;
 const SERGIPE_HIGH_FREIGHT = 36;
@@ -209,7 +211,6 @@ const TIP_CLEARANCE_IN_PIXELS = 16;
 const TIP_FALLBACK_HEIGHT_IN_PIXELS = 28;
 const TIP_HIDE_DELAY_IN_MILLISECONDS = 160;
 const TOUCH_FINGER_OFFSET_IN_PIXELS = 54;
-const UNDO_DURATION_IN_MILLISECONDS = 5000;
 const UNICORN_LEFT_RADIUS_IN_PIXELS = 5;
 const UNICORN_LEFT_X_IN_PIXELS = -12;
 const UNICORN_LEFT_Y_IN_PIXELS = 4;
@@ -403,18 +404,40 @@ function startShop() {
   menuToggle?.addEventListener("click", () => {
     setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
   });
-  const spyLinks = [...(siteNavigation?.querySelectorAll("a[href^='#']") || [])];
+  const spyLinks = [...(siteNavigation?.querySelectorAll("a[data-scroll]") || [])];
   const spySections = spyLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
+    .map((link) => {
+      const id = link.getAttribute("data-scroll");
+      return id ? document.querySelector(`[data-part="${id}"]`) : null;
+    })
     .filter(Boolean);
+  let hashSpyId = "";
+  let hashSpyScrollTop = 0;
   function updateScrollSpy() {
     const marker = 110;
     let current = null;
-    spySections.forEach((section) => {
-      if (section.getBoundingClientRect().top <= marker) {
-        current = section;
+    if (hashSpyId) {
+      const scroller = document.querySelector("main");
+      if (
+        scroller &&
+        Math.abs(scroller.scrollTop - hashSpyScrollTop) >
+          SCROLL_HASH_SPY_SCROLL_UNLOCK_SLACK_IN_PIXELS
+      ) {
+        hashSpyId = "";
+      } else {
+        current = document.querySelector(`[data-part="${hashSpyId}"]`);
       }
-    });
+    }
+    let bestTop = Number.NEGATIVE_INFINITY;
+    if (!current) {
+      spySections.forEach((section) => {
+        const top = section.getBoundingClientRect().top;
+        if (top <= marker && top > bestTop) {
+          bestTop = top;
+          current = section;
+        }
+      });
+    }
     const scroller = document.querySelector("main");
     const nearBottom = scroller
       ? scroller.scrollTop + scroller.clientHeight >=
@@ -444,7 +467,48 @@ function startShop() {
     sessionStorage.removeItem("scroll-target");
     document.querySelector(`[data-part="${pendingScroll}"]`)?.scrollIntoView();
   }
+  function scrollMainToPart(id, behavior = "auto") {
+    const target = id ? document.querySelector(`[data-part="${id}"]`) : null;
+    const scroller = document.querySelector("main");
+    if (!target || !scroller || !scroller.contains(target)) {
+      return false;
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const header = document.querySelector(".header");
+    const offset = header ? header.offsetHeight : 0;
+    const top =
+      scroller.scrollTop +
+      target.getBoundingClientRect().top -
+      offset -
+      SCROLL_ANCHOR_GAP_IN_PIXELS;
+    scroller.scrollTo({
+      behavior: reduce ? "auto" : behavior,
+      top: Math.max(0, top),
+    });
+    return true;
+  }
+  function applyHomeHashScroll() {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!id || document.querySelector(`[data-part="${id}"]`)?.classList.contains("product-card")) {
+      return;
+    }
+    const scroller = document.querySelector("main");
+    const linked = spyLinks.some((link) => link.getAttribute("data-scroll") === id);
+    if (!linked) {
+      return;
+    }
+    scrollMainToPart(id);
+    hashSpyId = id;
+    hashSpyScrollTop = scroller?.scrollTop ?? 0;
+    updateScrollSpy();
+  }
   updateScrollSpy();
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(applyHomeHashScroll);
+  });
+  window.addEventListener("hashchange", () => {
+    applyHomeHashScroll();
+  });
   document.querySelector("main")?.addEventListener("scroll", updateScrollSpy, { passive: true });
   siteNavigation?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
@@ -466,15 +530,8 @@ function startShop() {
       return;
     }
     event.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const header = document.querySelector(".header");
-    const offset = header ? header.offsetHeight : 0;
-    const top =
-      scroller.scrollTop +
-      target.getBoundingClientRect().top -
-      offset -
-      SCROLL_ANCHOR_GAP_IN_PIXELS;
-    scroller.scrollTo({ behavior: reduce ? "auto" : "smooth", top: Math.max(0, top) });
+    scrollMainToPart(link.getAttribute("data-scroll") || "", "smooth");
+    window.requestAnimationFrame(updateScrollSpy);
   });
   const revealElements = document.querySelectorAll("[data-animate]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1778,17 +1835,29 @@ function startShop() {
       setTool("composer-download", items.length > 0, copy.text.t0658);
     }
     const boardToast = document.querySelector("[data-part='composer-clear-toast']");
-    function hideBoardToast() {
-      if (!boardToast) {
-        return;
-      }
-      boardToast.hidden = true;
+    let boardToastApi = null;
+    function boardHasUndo() {
+      return history.length > 0;
     }
     function showBoardToast() {
       if (!boardToast) {
         return;
       }
-      boardToast.hidden = false;
+      if (!boardToastApi) {
+        boardToastApi = wireUndoToast(boardToast, {
+          closeSelector: "[data-part='composer-clear-close']",
+          hasUndo: boardHasUndo,
+          hideVisual: () => {
+            boardToast.hidden = true;
+          },
+          onUndo: restoreBoard,
+          showVisual: () => {
+            boardToast.hidden = false;
+          },
+          undoSelector: "[data-part='composer-clear-undo']",
+        });
+      }
+      boardToastApi.show();
     }
     function restoreBoard() {
       const previous = history.pop();
@@ -1799,7 +1868,6 @@ function startShop() {
       selectedIds.clear();
       selectedId = null;
       renderAll();
-      hideBoardToast();
     }
     document.querySelector("[data-part='composer-undo']")?.addEventListener("click", (event) => {
       const button = event.currentTarget;
@@ -1819,11 +1887,6 @@ function startShop() {
       renderAll();
       showBoardToast();
     });
-    boardToast
-      ?.querySelector("[data-part='composer-clear-undo']")
-      ?.addEventListener("click", () => {
-        restoreBoard();
-      });
     const STAGE_BACKGROUNDS = {
       dark: {
         azul: ["#243846", "#1a2a36", "#141e28"],
@@ -2986,85 +3049,75 @@ function startShop() {
   }
   let undoSnapshot = null;
   let undoRemove = null;
-  let undoTimer = 0;
-  let undoRemaining = 0;
-  let undoStartedAt = 0;
+  let cartToastApi = null;
   function cartToast() {
     return document.querySelector("[data-part='cart-toast']");
-  }
-  function hideCartToast() {
-    const toast = cartToast();
-    window.clearTimeout(undoTimer);
-    undoTimer = 0;
-    if (!toast) {
-      return;
-    }
-    toast.removeAttribute("data-open");
-    if (prefersReduce()) {
-      toast.hidden = true;
-      return;
-    }
-    window.setTimeout(() => {
-      if (!toast.hasAttribute("data-open")) {
-        toast.hidden = true;
-      }
-    }, CART_TOAST_HIDE_DELAY_IN_MILLISECONDS);
-  }
-  function finishUndoWindow() {
-    undoSnapshot = null;
-    undoRemove = null;
-    hideCartToast();
-    syncClearTip();
-  }
-  function startUndoTimer(duration) {
-    window.clearTimeout(undoTimer);
-    undoRemaining = duration;
-    undoStartedAt = performance.now();
-    undoTimer = window.setTimeout(finishUndoWindow, duration);
-  }
-  function pauseUndoTimer() {
-    if (!undoTimer) {
-      return;
-    }
-    undoRemaining = Math.max(0, undoRemaining - (performance.now() - undoStartedAt));
-    window.clearTimeout(undoTimer);
-    undoTimer = 0;
-  }
-  function resumeUndoTimer() {
-    const toast = cartToast();
-    if (!toast || (undoSnapshot === null && undoRemove === null) || undoTimer) {
-      return;
-    }
-    if (toast.matches(":hover") || toast.contains(document.activeElement)) {
-      return;
-    }
-    startUndoTimer(Math.max(undoRemaining, 0));
   }
   function syncClearTip() {
     syncDisabledReason(cartClear, cart.length > 0, copy.text.t0660);
   }
+  function cartHasUndo() {
+    return undoSnapshot !== null || undoRemove !== null;
+  }
+  function finishUndoWindow() {
+    undoSnapshot = null;
+    undoRemove = null;
+    cartToastApi?.hide();
+    syncClearTip();
+  }
   function clearUndoState() {
     finishUndoWindow();
+  }
+  function initCartToast() {
+    const toast = cartToast();
+    if (!toast || cartToastApi) {
+      return;
+    }
+    cartToastApi = wireUndoToast(toast, {
+      closeSelector: "[data-part='cart-toast-close']",
+      hasUndo: cartHasUndo,
+      hideVisual: () => {
+        toast.removeAttribute("data-open");
+        if (prefersReduce()) {
+          toast.hidden = true;
+          return;
+        }
+        window.setTimeout(() => {
+          if (!toast.hasAttribute("data-open")) {
+            toast.hidden = true;
+          }
+        }, CART_TOAST_HIDE_DELAY_IN_MILLISECONDS);
+      },
+      onClose: () => {
+        undoSnapshot = null;
+        undoRemove = null;
+        syncClearTip();
+      },
+      onUndo: restoreCartUndo,
+      showVisual: () => {
+        toast.hidden = false;
+        toast.setAttribute("data-open", "");
+      },
+      undoSelector: "[data-part='cart-toast-undo']",
+    });
   }
   function showCartToast(messageText) {
     const toast = cartToast();
     if (!toast) {
       return;
     }
+    initCartToast();
     const message = toast.querySelector(".cart-toast-message");
     if (message) {
       message.textContent = messageText;
     }
-    toast.hidden = false;
-    toast.setAttribute("data-open", "");
-    startUndoTimer(UNDO_DURATION_IN_MILLISECONDS);
+    cartToastApi.show();
   }
   function restoreCartUndo() {
     if (undoSnapshot) {
       cart = undoSnapshot;
       undoSnapshot = null;
       undoRemove = null;
-      hideCartToast();
       saveCart();
       return;
     }
@@ -3075,7 +3128,6 @@ function startShop() {
     undoRemove = null;
     undoSnapshot = null;
     cart.splice(entry.index, 0, entry.item);
-    hideCartToast();
     saveCart({ enterIndex: entry.index });
   }
   function rememberRemovedItem(index, item) {
@@ -3093,22 +3145,7 @@ function startShop() {
     saveCart();
     showCartToast(copy.text.t0654);
   });
-  document
-    .querySelector("[data-part='cart-toast-undo']")
-    ?.addEventListener("click", restoreCartUndo);
-  document
-    .querySelector("[data-part='cart-toast-close']")
-    ?.addEventListener("click", finishUndoWindow);
-  cartToast()?.addEventListener("pointerenter", pauseUndoTimer);
-  cartToast()?.addEventListener("pointerleave", resumeUndoTimer);
-  cartToast()?.addEventListener("focusin", pauseUndoTimer);
-  cartToast()?.addEventListener("focusout", (event) => {
-    const toast = cartToast();
-    if (toast?.contains(event.relatedTarget)) {
-      return;
-    }
-    resumeUndoTimer();
-  });
+  initCartToast();
   function samePersonal(item, person) {
     return (
       (item.personName || "") === (person.name || "") &&
@@ -4345,7 +4382,20 @@ function startShop() {
   });
   syncCouponButtons();
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && cartPanel && !cartPanel.hidden) {
+    if (event.key !== "Escape") {
+      return;
+    }
+    const toast = cartToast();
+    if (toast && !toast.hidden && toast.hasAttribute("data-open")) {
+      const undo = toast.querySelector("[data-part='cart-toast-undo']");
+      if (undo && document.activeElement === undo) {
+        return;
+      }
+      finishUndoWindow();
+      event.preventDefault();
+      return;
+    }
+    if (cartPanel && !cartPanel.hidden) {
       closeCart();
     }
   });
@@ -4374,13 +4424,13 @@ function startShop() {
       item.units = String(packs[packAt - 1]);
       saveCart({ tickDirection: "down", tickIndex: index });
     } else if (button.dataset.action === "remove" || button.dataset.action === "dec") {
-      const snapshotName = item.name;
       const removedItem = { ...item };
       const removeIndex = index;
+      cart.splice(removeIndex, 1);
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      rememberRemovedItem(removeIndex, removedItem);
       if (prefersReduce()) {
-        cart.splice(index, 1);
         saveCart();
-        rememberRemovedItem(removeIndex, removedItem);
         return;
       }
       const height = row.offsetHeight;
@@ -4402,12 +4452,7 @@ function startShop() {
         }
         settled = true;
         cartList.style.pointerEvents = "";
-        const current = cart.findIndex((entry) => entry.name === snapshotName);
-        if (current >= 0) {
-          cart.splice(current, 1);
-        }
         saveCart();
-        rememberRemovedItem(removeIndex, removedItem);
       };
       window.requestAnimationFrame(() => {
         row.setAttribute("data-leaving", "");

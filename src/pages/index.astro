@@ -945,11 +945,20 @@ import { copy } from "#source/copy.ts";
               class="composer-clear-toast"
               data-part="composer-clear-toast"
               role="status"
+              aria-live="polite"
               hidden=""
             >
               <p>{copy.text.t0668}</p>
               <button type="button" data-part="composer-clear-undo">
                 {copy.text.t0616}
+              </button>
+              <button
+                type="button"
+                class="composer-clear-close"
+                data-part="composer-clear-close"
+                aria-label={copy.text.t0166}
+              >
+                ✕
               </button>
             </div>
             <p class="composer-note">
