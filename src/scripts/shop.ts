@@ -734,29 +734,6 @@ function startShop() {
     function setHint() {
       composerStage.toggleAttribute("data-items", items.length > 0);
     }
-    function positionActions(item, element) {
-      const actions = element.querySelector(".item-actions");
-      if (!actions) {
-        return;
-      }
-      actions.toggleAttribute("data-below", item.y < ACTIONS_BELOW_LIMIT_IN_PERCENT);
-      actions.style.setProperty("--action-shift", "0px");
-      if (!element.hasAttribute("data-selected")) {
-        return;
-      }
-      const stageRect = composerStage.getBoundingClientRect();
-      const rect = actions.getBoundingClientRect();
-      let shift = 0;
-      if (rect.left < stageRect.left + STAGE_EDGE_PADDING_IN_PIXELS) {
-        shift = stageRect.left + STAGE_EDGE_PADDING_IN_PIXELS - rect.left;
-      } else if (rect.right > stageRect.right - STAGE_EDGE_PADDING_IN_PIXELS) {
-        shift = stageRect.right - STAGE_EDGE_PADDING_IN_PIXELS - rect.right;
-      }
-      actions.style.setProperty("--action-shift", `${shift / (item.scale || 1)}px`);
-      if (tipButton && actions.contains(tipButton)) {
-        placeFixedTip();
-      }
-    }
     const fixedTip = document.createElement("div");
     fixedTip.className = "fixed-tip";
     fixedTip.setAttribute("aria-hidden", "true");
@@ -792,6 +769,29 @@ function startShop() {
       }
       tipButton = null;
       hideTipElement(fixedTip);
+    }
+    function positionActions(item, element) {
+      const actions = element.querySelector(".item-actions");
+      if (!actions) {
+        return;
+      }
+      actions.toggleAttribute("data-below", item.y < ACTIONS_BELOW_LIMIT_IN_PERCENT);
+      actions.style.setProperty("--action-shift", "0px");
+      if (!element.hasAttribute("data-selected")) {
+        return;
+      }
+      const stageRect = composerStage.getBoundingClientRect();
+      const rect = actions.getBoundingClientRect();
+      let shift = 0;
+      if (rect.left < stageRect.left + STAGE_EDGE_PADDING_IN_PIXELS) {
+        shift = stageRect.left + STAGE_EDGE_PADDING_IN_PIXELS - rect.left;
+      } else if (rect.right > stageRect.right - STAGE_EDGE_PADDING_IN_PIXELS) {
+        shift = stageRect.right - STAGE_EDGE_PADDING_IN_PIXELS - rect.right;
+      }
+      actions.style.setProperty("--action-shift", `${shift / (item.scale || 1)}px`);
+      if (tipButton && actions.contains(tipButton)) {
+        placeFixedTip();
+      }
     }
     composerStage.addEventListener("pointerover", (event) => {
       const button = event.target.closest?.(".item-actions button[data-tip]");
@@ -1401,7 +1401,12 @@ function startShop() {
       const pointerId = startEvent.pointerId;
       const startX = startEvent.clientX;
       const startY = startEvent.clientY;
-      const data = { label: button.dataset.label, type: button.dataset.type };
+      const data = {
+        label: button.dataset.label,
+        src: button.dataset.src,
+        text: button.dataset.text,
+        type: button.dataset.type,
+      };
       let ghost = null;
       let active = false;
       let over = false;
@@ -1767,8 +1772,8 @@ function startShop() {
       const setTool = (id, enabled, reason) => {
         syncDisabledReason(document.querySelector(`[data-part="${id}"]`), enabled, reason);
       };
-      const undoReason = items.length === 0 ? copy.text.t0656 : copy.text.t0655;
-      setTool("composer-undo", items.length > 0 && history.length > 0, undoReason);
+      const undoReason = history.length === 0 ? copy.text.t0656 : copy.text.t0655;
+      setTool("composer-undo", history.length > 0, undoReason);
       setTool("composer-clear", items.length > 0, copy.text.t0657);
       setTool("composer-download", items.length > 0, copy.text.t0658);
     }
@@ -1860,6 +1865,8 @@ function startShop() {
       ctx.arcTo(x, y, x + width, y, radius);
       ctx.closePath();
     }
+    const rasterReady = new Map();
+    const rasterPending = new Map();
     function drawStageItem(ctx, item) {
       const element = nodeFor(item.id);
       if (!element) {
@@ -1909,8 +1916,6 @@ function startShop() {
       }
       ctx.restore();
     }
-    const rasterReady = new Map();
-    const rasterPending = new Map();
     function primeRaster(src) {
       if (!src) {
         return Promise.resolve(null);
@@ -2548,6 +2553,36 @@ function startShop() {
     cart = [];
   }
   cartReady = true;
+  const COUPON_KEY = "atelie-coupon";
+  function readSavedCoupon() {
+    try {
+      return sessionStorage.getItem(COUPON_KEY) || "";
+    } catch {
+      return "";
+    }
+  }
+  let appliedCoupon = "";
+  function writeSavedCoupon() {
+    try {
+      if (appliedCoupon) {
+        sessionStorage.setItem(COUPON_KEY, appliedCoupon);
+      } else {
+        sessionStorage.removeItem(COUPON_KEY);
+      }
+    } catch {}
+  }
+  const navigationEntry = performance.getEntriesByType("navigation")[0];
+  if (navigationEntry?.type === "reload") {
+    try {
+      sessionStorage.removeItem(COUPON_KEY);
+      sessionStorage.removeItem("atelie-cep");
+    } catch {}
+  }
+  const couponCodeValue = couponCode();
+  {
+    const savedCouponOnLoad = readSavedCoupon();
+    appliedCoupon = savedCouponOnLoad === couponCodeValue ? savedCouponOnLoad : "";
+  }
   function prefersReduce() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
@@ -2640,7 +2675,7 @@ function startShop() {
     return parseReais(item.price) * (item.quantity || 1);
   }
   function couponActive() {
-    return typeof couponValue === "function" && couponValue() === couponCode();
+    return appliedCoupon === couponCode();
   }
   function payReais(value) {
     if (!value || !couponActive()) {
@@ -2731,6 +2766,24 @@ function startShop() {
       src: image?.getAttribute("src") || "",
     };
   }
+  const KIT_PAGES = {
+    Caixinhas: "/produtos/caixinhas.html",
+    Tubete: "/produtos/tubete.html",
+    [copy.text.t0042]: "/produtos/kit-festa-luxo-meninas.html",
+    [copy.text.t0057]: "/produtos/kit-sacolinhas-meninas.html",
+    [copy.text.t0065]: "/produtos/kit-festa-aventura-meninos.html",
+    [copy.text.t0071]: "/produtos/combo-mesa-meninos.html",
+    [copy.text.t0080]: "/produtos/kit-lembrancinhas-batizado.html",
+    [copy.text.t0086]: "/produtos/caixa-padrinhos-batizado.html",
+    [copy.text.t0093]: "/produtos/kit-cha-revelacao.html",
+    [copy.text.t0100]: "/produtos/kit-montagem-facil.html",
+    [copy.text.t0109]: "/produtos/super-kit-festa.html",
+    [copy.text.t0119]: "/produtos/kit-cineminha.html",
+    [copy.text.t0126]: "/produtos/saquinho-ziplock.html",
+    [copy.text.t0134]: "/produtos/lousa-magica.html",
+    [copy.text.t0148]: "/produtos/kit-diversao-balde.html",
+    [copy.text.t0211]: "/produtos/filtros-instagram.html",
+  };
   function renderCart(flags) {
     if (!cartToggle || !cartList || !cartCount || !cartSend) {
       return;
@@ -3050,24 +3103,6 @@ function startShop() {
       (item.notes || "") === (person.notes || "")
     );
   }
-  const KIT_PAGES = {
-    Caixinhas: "/produtos/caixinhas.html",
-    Tubete: "/produtos/tubete.html",
-    [copy.text.t0042]: "/produtos/kit-festa-luxo-meninas.html",
-    [copy.text.t0057]: "/produtos/kit-sacolinhas-meninas.html",
-    [copy.text.t0065]: "/produtos/kit-festa-aventura-meninos.html",
-    [copy.text.t0071]: "/produtos/combo-mesa-meninos.html",
-    [copy.text.t0080]: "/produtos/kit-lembrancinhas-batizado.html",
-    [copy.text.t0086]: "/produtos/caixa-padrinhos-batizado.html",
-    [copy.text.t0093]: "/produtos/kit-cha-revelacao.html",
-    [copy.text.t0100]: "/produtos/kit-montagem-facil.html",
-    [copy.text.t0109]: "/produtos/super-kit-festa.html",
-    [copy.text.t0119]: "/produtos/kit-cineminha.html",
-    [copy.text.t0126]: "/produtos/saquinho-ziplock.html",
-    [copy.text.t0134]: "/produtos/lousa-magica.html",
-    [copy.text.t0148]: "/produtos/kit-diversao-balde.html",
-    [copy.text.t0211]: "/produtos/filtros-instagram.html",
-  };
   function currentProductPath() {
     const path = location.pathname;
     if (!path.includes("/produtos/")) {
@@ -3200,6 +3235,12 @@ function startShop() {
     }
   });
   document.body.appendChild(cartEdge);
+  const pageTip = document.createElement("div");
+  pageTip.className = "fixed-tip";
+  pageTip.setAttribute("aria-hidden", "true");
+  pageTip.hidden = true;
+  document.body.appendChild(pageTip);
+  let pageTipHost = null;
   function openCart() {
     if (!cartPanel) {
       return;
@@ -4169,37 +4210,6 @@ function startShop() {
   }
   cartClose?.addEventListener("click", closeCart);
   document.querySelector("[data-part='cart-backdrop']")?.addEventListener("click", closeCart);
-  const COUPON_KEY = "atelie-coupon";
-  function navigationIsReload() {
-    const entry = performance.getEntriesByType("navigation")[0];
-    return Boolean(entry && entry.type === "reload");
-  }
-  if (navigationIsReload()) {
-    try {
-      sessionStorage.removeItem(COUPON_KEY);
-      sessionStorage.removeItem("atelie-cep");
-    } catch {}
-  }
-  function readSavedCoupon() {
-    try {
-      return sessionStorage.getItem(COUPON_KEY) || "";
-    } catch {
-      return "";
-    }
-  }
-  function writeSavedCoupon() {
-    try {
-      if (appliedCoupon) {
-        sessionStorage.setItem(COUPON_KEY, appliedCoupon);
-      } else {
-        sessionStorage.removeItem(COUPON_KEY);
-      }
-    } catch {}
-  }
-  function couponValue() {
-    return appliedCoupon;
-  }
-  const couponCodeValue = couponCode();
   function normalizeCoupon(raw) {
     return (raw || "")
       .toUpperCase()
@@ -4259,8 +4269,6 @@ function startShop() {
     localStorage.removeItem(COUPON_KEY);
     localStorage.removeItem("atelie-cep");
   } catch {}
-  const savedCoupon = readSavedCoupon();
-  let appliedCoupon = savedCoupon === couponCodeValue ? savedCoupon : "";
   document.querySelectorAll(".coupon-input").forEach((input) => {
     input.value = appliedCoupon;
     input.addEventListener("input", () => {
@@ -4840,12 +4848,6 @@ function startShop() {
       });
     });
   });
-  const pageTip = document.createElement("div");
-  pageTip.className = "fixed-tip";
-  pageTip.setAttribute("aria-hidden", "true");
-  pageTip.hidden = true;
-  document.body.appendChild(pageTip);
-  let pageTipHost = null;
   function placePageTip() {
     if (!pageTipHost || pageTip.hidden) {
       return;

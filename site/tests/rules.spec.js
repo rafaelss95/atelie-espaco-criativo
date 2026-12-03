@@ -554,7 +554,7 @@ test("clearing the board keeps the chosen background selected", async ({ page })
 
 test("board tools follow the pieces on the board", async ({ page }) => {
   await page.goto("/");
-  const undo = page.getByRole("button", { exact: true, name: "Desfazer" });
+  const undo = page.getByRole("button", { exact: true, name: "Desfazer" }).first();
   const clear = page.getByRole("button", { exact: true, name: "Limpar tudo" });
   const download = page.getByRole("button", { exact: true, name: "Baixar imagem" });
   const milk = page.getByRole("button", { exact: true, name: "Caixa Milk" });
@@ -579,11 +579,12 @@ test("board tools follow the pieces on the board", async ({ page }) => {
   await expect(piece).toHaveCount(0);
   await expect(clear).toHaveAttribute("aria-disabled", "true");
   await expect(download).toHaveAttribute("aria-disabled", "true");
-  const blocked = page.getByRole("button", { disabled: true, exact: true, name: "Desfazer" });
-  await blocked.scrollIntoViewIfNeeded();
-  const box = await blocked.boundingBox();
-  await page.mouse.click(box.x + box.width / CENTER_DIVISOR, box.y + box.height / CENTER_DIVISOR);
+  await expect(undo).not.toHaveAttribute("aria-disabled", "true");
+  await undo.click();
+  await expect(piece).toBeVisible();
+  await clear.click();
   await expect(piece).toHaveCount(0);
+  await expect(undo).not.toHaveAttribute("aria-disabled", "true");
 });
 
 test("clearing the board shows a toast with undo", async ({ page }) => {
@@ -599,6 +600,140 @@ test("clearing the board shows a toast with undo", async ({ page }) => {
   await expect(piece).toHaveCount(0);
   await toast.getByRole("button", { name: "Desfazer" }).click();
   await expect(page.getByRole("group", { name: /Ursinho/ })).toBeVisible();
+});
+
+test("clearing the board lets the toolbar undo and the toast undo restore it", async ({ page }) => {
+  await page.goto("/");
+  const undo = page.getByRole("button", { exact: true, name: "Desfazer" }).first();
+  const bear = page.getByRole("button", { exact: true, name: "Ursinho" });
+  await bear.scrollIntoViewIfNeeded();
+  await bear.click();
+  const piece = page.getByRole("group", { name: /Ursinho/ });
+  await expect(piece).toBeVisible();
+  await page.getByRole("button", { name: /Limpar tudo/ }).click();
+  const toast = page.getByRole("status").filter({ hasText: "Quadro limpo" });
+  await expect(toast).toBeVisible();
+  await expect(piece).toHaveCount(0);
+  await expect(undo).not.toHaveAttribute("aria-disabled", "true");
+  await undo.click();
+  await expect(piece).toBeVisible();
+  await page.getByRole("button", { name: /Limpar tudo/ }).click();
+  await expect(toast).toBeVisible();
+  await expect(piece).toHaveCount(0);
+  await toast.getByRole("button", { name: "Desfazer" }).click();
+  await expect(piece).toBeVisible();
+});
+
+const MOBILE_SCROLL_OFFSET_IN_PIXELS = 900;
+const PALETTE_STICKER_NAMES = [
+  "Caixa Milk",
+  "Pirâmide",
+  "Sacolinha",
+  "Laço",
+  "Balão",
+  "Estrela",
+  "Flor",
+  "Nuvem",
+  "Ursinho",
+];
+const SAVED_CART_KIT = [
+  {
+    color: "",
+    eventDate: "",
+    gender: "Menina",
+    image: "/assets/products/01-girls-luxury-kit.svg",
+    imageAlt: "Kit Festa Luxo 3D",
+    name: "Kit Festa Luxo 3D",
+    notes: "",
+    page: "/produtos/kit-festa-luxo-meninas.html",
+    personAge: "25",
+    personName: "Helena",
+    personTheme: "",
+    price: "R$ 89",
+    quantity: 1,
+    units: "25",
+  },
+];
+
+async function expectCartTapOpens(page, opener) {
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  await opener.scrollIntoViewIfNeeded();
+  await opener.tap();
+  await expect(dialog).toBeVisible();
+}
+
+async function expectEdgeCartCycle(page) {
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  const edge = page.getByRole("button", { exact: true, name: "Carrinho" });
+  await edge.scrollIntoViewIfNeeded();
+  await edge.tap();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Fechar carrinho" }).tap();
+  await expect(dialog).toBeHidden();
+  await edge.tap();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Fechar carrinho" }).tap();
+  await expect(dialog).toBeHidden();
+}
+
+test("one touch opens the cart, edge tab, and palette on mobile", async ({
+  page,
+  context,
+}, information) => {
+  test.skip(!information.project.use.isMobile, "touch phone");
+  const scenarios = [
+    { cart: null, label: "empty cart" },
+    { cart: SAVED_CART_KIT, label: "saved cart" },
+  ];
+  for (const scenario of scenarios) {
+    await context.addInitScript((cart) => {
+      if (cart) {
+        localStorage.setItem("atelie-cart", JSON.stringify(cart));
+      } else {
+        localStorage.removeItem("atelie-cart");
+      }
+    }, scenario.cart);
+    await page.goto("/");
+    const bear = page.getByRole("button", { exact: true, name: "Ursinho" });
+    await bear.scrollIntoViewIfNeeded();
+    await bear.tap();
+    await expect(page.getByRole("group", { name: /Ursinho/ })).toBeVisible();
+    if (scenario.cart === null) {
+      for (const name of PALETTE_STICKER_NAMES) {
+        if (name === "Ursinho") {
+          continue;
+        }
+        await page.goto("/");
+        const sticker = page.getByRole("button", { exact: true, name });
+        await sticker.scrollIntoViewIfNeeded();
+        await sticker.tap();
+        await expect(page.getByRole("group", { name: new RegExp(name) })).toBeVisible();
+      }
+      await page.goto("/");
+      const slateText = page.getByRole("button", { name: "Escreva no quadro" });
+      await slateText.scrollIntoViewIfNeeded();
+      await slateText.tap();
+      await expect(page.getByRole("group", { name: /Recado/ })).toBeVisible();
+    }
+    await page.goto("/");
+    const headerCart = page.getByRole("button", { name: /Abrir carrinho/ });
+    await expectCartTapOpens(page, headerCart);
+    const dialog = page.getByRole("dialog", { name: "Carrinho" });
+    await dialog.getByRole("button", { name: "Fechar carrinho" }).tap();
+    await expect(dialog).toBeHidden();
+    await headerCart.tap();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Fechar carrinho" }).tap();
+    await expect(dialog).toBeHidden();
+    await expectEdgeCartCycle(page);
+    await page.mouse.wheel(0, MOBILE_SCROLL_OFFSET_IN_PIXELS);
+    const scrolledEdge = page.getByRole("button", { exact: true, name: "Carrinho" });
+    await expectCartTapOpens(page, scrolledEdge);
+    await page
+      .getByRole("dialog", { name: "Carrinho" })
+      .getByRole("button", { name: "Fechar carrinho" })
+      .tap();
+  }
 });
 
 test("the owner portrait stays on the left of the story", async ({ page }, information) => {
