@@ -1,4 +1,4 @@
-import { copy } from "../../source/copy.ts";
+import { copy } from "#source/copy.ts";
 
 const createdElement = document.createElement.bind(document);
 document.createElement = (tag: string, options?: ElementCreationOptions) => {

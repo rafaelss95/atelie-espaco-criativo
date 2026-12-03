@@ -5,7 +5,7 @@ import {
   commandOutputFromError,
   commitRangeProblems,
   gitCommandRunner,
-} from "../source/checks/commit-range.ts";
+} from "#source/checks/commit-range.ts";
 
 describe("commit range", () => {
   it("accepts an empty log and reports invalid subjects", () => {

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { isConventionalCommitSubject } from "./commit-type.ts";
+import { isConventionalCommitSubject } from "#source/checks/commit-type.ts";
 
 export type CommandOutput = {
   status: number;

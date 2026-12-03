@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { markupProblems } from "../source/checks/markup-rules.ts";
-import { checkSourceRules } from "../source/checks/source-rules.ts";
-import { repositoryRoot } from "./repository-root.ts";
-import { writeTree } from "./temporary-files.ts";
+import { markupProblems } from "#source/checks/markup-rules.ts";
+import { checkSourceRules } from "#source/checks/source-rules.ts";
+import { repositoryRoot } from "#tests/repository-root.ts";
+import { writeTree } from "#tests/temporary-files.ts";
 
 const card = [
   ":root {",
@@ -216,6 +216,27 @@ describe("source rules", () => {
 
   it("leaves shopper copy out of the markup check", () => {
     expect(markupProblems("/tmp/source/copy.ts", "<p>Hello</p>")).toEqual([]);
+  });
+
+  it("rejects a relative import and accepts a subpath import", () => {
+    const neighbor = ["'.", "/neighbor.ts'"].join("");
+    const paper = ['".', '/paper.css"'].join("");
+    const relative = writeTree({
+      "sample.ts": `import { value } from ${neighbor};\nexport const value = 1;\n`,
+      "sheet.css": `@import ${paper};\n.card { color: var(--ink); }\n`,
+    });
+    const subpath = writeTree({
+      "sample.ts": 'import { copy } from "#source/copy.ts";\nexport const copy = {};\n',
+    });
+    expect(checkSourceRules(relative).some((problem) => problem.includes("relative import"))).toBe(
+      true,
+    );
+    expect(checkSourceRules(relative).some((problem) => problem.includes("./paper.css"))).toBe(
+      true,
+    );
+    expect(checkSourceRules(subpath).some((problem) => problem.includes("relative import"))).toBe(
+      false,
+    );
   });
 
   it("ignores an astro file whose frontmatter never closes", () => {

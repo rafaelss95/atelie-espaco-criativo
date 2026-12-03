@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { commitMessageProblems } from "../source/checks/commit-message.ts";
-import { commitTypeTokens } from "../source/checks/commit-type.ts";
+import { commitMessageProblems } from "#source/checks/commit-message.ts";
+import { commitTypeTokens } from "#source/checks/commit-type.ts";
 
 describe("commit subjects", () => {
   it("accepts every allowed type", () => {

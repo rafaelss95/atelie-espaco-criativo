@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { commitMessageProblems } from "../source/checks/commit-message.ts";
-import { reportProblems } from "../source/checks/report.ts";
+import { commitMessageProblems } from "#source/checks/commit-message.ts";
+import { reportProblems } from "#source/checks/report.ts";
 
 function commitText(commandArguments: readonly string[]): string {
   const filePath = commandArguments[0];

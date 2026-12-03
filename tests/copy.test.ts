@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { copy } from "../source/copy.ts";
+import { copy } from "#source/copy.ts";
 
 it("keeps the shopper facing copy in one module", () => {
   expect(copy.pages.home.title.length).toBeGreaterThan(10);

@@ -13,6 +13,17 @@
   "engines": {
     "node": ">=22.23.5 <23"
   },
+  "imports": {
+    "#assets/*": "./public/assets/*",
+    "#components/*": "./src/components/*",
+    "#drafts/*": "./src/drafts/*",
+    "#layouts/*": "./src/layouts/*",
+    "#pages/*": "./src/pages/*",
+    "#scripts/*": "./scripts/*",
+    "#source/*": "./source/*",
+    "#styles/*": "./src/styles/*",
+    "#tests/*": "./tests/*"
+  },
   "name": "atelie-espaco-criativo",
   "private": true,
   "scripts": {
