@@ -35,6 +35,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:sorted
       - run: npm run check:source
+      - run: npm run check:documents
       - run: npm test
 
   browser:

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { abbreviationProblems } from "#source/checks/abbreviation-rules.ts";
+import { accessibilitySourceProblems } from "#source/checks/accessibility-rules.ts";
 import {
   blankLineInsideFunctionProblems,
   formatterBlankLineProblems,
@@ -37,6 +38,7 @@ export function checkSourceRules(root: string): readonly string[] {
   const problems: string[] = [];
   let css = "";
   let keyframes = 0;
+  problems.push(...accessibilitySourceProblems(root));
   problems.push(...feedbackProblems(root));
   problems.push(...folderDepthProblems(root));
   problems.push(...layoutProblems(root));

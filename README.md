@@ -19,6 +19,7 @@ A push to main deploys the site via Cloudflare Workers Builds.
 - `npm run typecheck` runs the TypeScript compiler
 - `npm run check:sorted` checks JSON keys, enum members, type fields, `.gitignore`, and the marked lists in this file
 - `npm run check:source` checks types, visible text, and CSS
+- `npm run check:documents` builds the site and checks accessibility, links, and page metadata
 - `npm test` runs Vitest and fails under 90% coverage of `source`
 - `npm run check:commits` checks commit subjects since `origin/main`
 
