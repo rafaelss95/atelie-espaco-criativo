@@ -47,8 +47,6 @@ const card = [
 ].join("\n");
 const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 20_000;
 
-const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 20_000;
-
 describe("source rules", () => {
   test(
     "accepts this repository",
