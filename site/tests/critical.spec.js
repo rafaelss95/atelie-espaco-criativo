@@ -2,7 +2,33 @@ const EDGE_CENTER_DIVISOR = 2;
 const BADGE_SAMPLE_WINDOW_MS = 450;
 const MINIMUM_BADGE_HEIGHT_IN_PIXELS = 14;
 const MINIMUM_BADGE_WIDTH_IN_PIXELS = 14;
+const CART_CLOSE_CONTRAST_MINIMUM_RATIO = 3;
+const MINIMUM_TOUCH_TARGET_IN_PIXELS = 44;
+const PHONE_VIEWPORT_WIDTH_IN_PIXELS = 390;
+const WIDE_VIEWPORT_WIDTH_IN_PIXELS = 1280;
 const { test, expect } = require("@playwright/test");
+
+function relativeLuminance([red, green, blue]) {
+  const channel = (value) => {
+    const unit = value / 255;
+    return unit <= 0.03928 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue);
+}
+
+function contrastRatio(foreground, background) {
+  const lighter = Math.max(foreground, background);
+  const darker = Math.min(foreground, background);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function parseRgb(value) {
+  const match = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/u.exec(value);
+  if (match === null) {
+    return null;
+  }
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
 
 async function animationCount(locator) {
   return locator.evaluate((node) => {
@@ -100,6 +126,58 @@ test("the cart badge stays visible while the count updates", async ({ page }) =>
         sample.height >= MINIMUM_BADGE_HEIGHT_IN_PIXELS,
     ),
   ).toBe(true);
+});
+
+test("the cart close button stays flat, large, and readable", async ({ page }, information) => {
+  const width = information.project.use.viewport?.width ?? 0;
+  test.skip(
+    width !== PHONE_VIEWPORT_WIDTH_IN_PIXELS && width !== WIDE_VIEWPORT_WIDTH_IN_PIXELS,
+    "390 or 1280",
+  );
+  await page.goto("/");
+  const opener = page.getByRole("button", { exact: true, name: "Carrinho" });
+  if (information.project.use.hasTouch) {
+    await opener.tap();
+  } else {
+    await opener.click();
+  }
+  const close = page.getByRole("button", { name: "Fechar carrinho" });
+  await expect(close).toBeVisible();
+  const metrics = await close.evaluate((node) => {
+    const computed = getComputedStyle(node);
+    const panel = node.closest(".cart-dialog");
+    const panelColor = panel ? getComputedStyle(panel).backgroundColor : "rgb(255, 255, 255)";
+    const box = node.getBoundingClientRect();
+    return {
+      background: computed.backgroundColor,
+      color: computed.color,
+      height: box.height,
+      panelColor,
+      width: box.width,
+    };
+  });
+  expect(metrics.width).toBeGreaterThanOrEqual(MINIMUM_TOUCH_TARGET_IN_PIXELS);
+  expect(metrics.height).toBeGreaterThanOrEqual(MINIMUM_TOUCH_TARGET_IN_PIXELS);
+  expect(metrics.background).toBe("rgba(0, 0, 0, 0)");
+  const ink = parseRgb(metrics.color);
+  const panel = parseRgb(metrics.panelColor);
+  expect(ink).not.toBeNull();
+  expect(panel).not.toBeNull();
+  expect(contrastRatio(relativeLuminance(ink), relativeLuminance(panel))).toBeGreaterThanOrEqual(
+    CART_CLOSE_CONTRAST_MINIMUM_RATIO,
+  );
+  await close.focus();
+  const ring = await close.evaluate((node) => {
+    const computed = getComputedStyle(node);
+    return computed.outlineStyle !== "none" || computed.boxShadow !== "none";
+  });
+  expect(ring).toBe(true);
+  if (information.project.use.hasTouch) {
+    await close.tap();
+  } else {
+    await close.click();
+  }
+  await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeHidden();
 });
 
 test("adding a kit from the product fills the cart drawer", async ({ page }) => {
