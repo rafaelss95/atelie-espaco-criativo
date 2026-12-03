@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf8ea"/><stop offset=".58" stop-color="#f9ebc3"/><stop offset="1" stop-color="#f0dca1"/>
+    </linearGradient>
+    <linearGradient id="pinkDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2c058"/><stop offset="1" stop-color="#ad8c2a"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eff9ff"/><stop offset=".58" stop-color="#bfe3f8"/><stop offset="1" stop-color="#95cbec"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4cd"/><stop offset=".45" stop-color="#e6b559"/><stop offset="1" stop-color="#a9761b"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#efdfc2"/>
+    </linearGradient>
+    <filter id="sh" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" fill="#8a7a4a" flood-opacity=".26"/>
+    </filter>
+  </defs>
+  <g filter="url(#sh)">
+    <circle cx="46" cy="54" r="20" fill="#c99a3a"/><circle cx="46" cy="54" r="11" fill="#f8ecd0"/>
+    <circle cx="114" cy="54" r="20" fill="#c99a3a"/><circle cx="114" cy="54" r="11" fill="#f8ecd0"/>
+    <circle cx="80" cy="88" r="44" fill="#c99a3a"/>
+    <ellipse cx="80" cy="102" rx="23" ry="17" fill="#f8ecd0"/>
+    <ellipse cx="64" cy="80" rx="4.6" ry="5.6" fill="#3a2a1e"/>
+    <ellipse cx="96" cy="80" rx="4.6" ry="5.6" fill="#3a2a1e"/>
+    <circle cx="65.6" cy="78" r="1.7" fill="#fff"/><circle cx="97.6" cy="78" r="1.7" fill="#fff"/>
+    <ellipse cx="80" cy="98" rx="5.6" ry="4.2" fill="#8a6620"/>
+    <path d="M80 102 v5 M80 107 q-5 5 -9 1 M80 107 q5 5 9 1" fill="none" stroke="#8a6620" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="58" cy="94" r="6" fill="#f0d7a0" opacity=".7"/><circle cx="102" cy="94" r="6" fill="#f0d7a0" opacity=".7"/>
+    <path d="M80 128 C64 118 58 136 76 132 Z" fill="#8a6620"/>
+    <path d="M80 128 C96 118 102 136 84 132 Z" fill="#8a6620"/>
+    <circle cx="80" cy="129" r="5" fill="#f8ecd0"/>
+  </g>
+</svg>

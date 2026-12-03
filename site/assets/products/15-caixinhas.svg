@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+  <defs>
+    <radialGradient id="cx-bg" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#f8d5e4"/>
+      <stop offset="55%" stop-color="#f4c3d4"/>
+      <stop offset="100%" stop-color="#eeafc4"/>
+    </radialGradient>
+    <linearGradient id="cx-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4cd"/><stop offset="100%" stop-color="#e6b559"/>
+    </linearGradient>
+    <linearGradient id="cx-pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde7ef"/><stop offset="100%" stop-color="#ef9fba"/>
+    </linearGradient>
+    <filter id="cx-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#8d3f57" flood-opacity="0.2"/>
+    </filter>
+    <pattern id="cx-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ffffff" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <style>
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+    .cx-a { animation: bob 5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .cx-a { animation: none } }
+  </style>
+  <rect width="560" height="400" fill="url(#cx-bg)"/>
+  <rect width="560" height="400" fill="url(#cx-dots)"/>
+  <ellipse cx="280" cy="348" rx="190" ry="22" fill="#c9708c" opacity="0.22"/>
+  <path d="M24 36 Q160 78 280 36 Q400 78 536 36" fill="none" stroke="url(#cx-gold)" stroke-width="2.2"/>
+  <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
+  <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
+  <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
+  
+  <g class="cx-a" filter="url(#cx-soft)">
+    <g transform="translate(120 170)">
+      <rect width="110" height="90" rx="8" fill="#f7b8cd" stroke="#d9758f" stroke-width="3"/>
+      <path d="M0 28 h110" stroke="#fff" stroke-width="8"/>
+      <path d="M55 8 q-16 20 0 36 q16 -16 0 -36" fill="#e2588a"/>
+    </g>
+    <g transform="translate(230 140)">
+      <rect width="120" height="120" rx="8" fill="#fff" stroke="#e6b559" stroke-width="3"/>
+      <path d="M0 34 h120" stroke="#f3c8da" stroke-width="10"/>
+      <path d="M60 8 q-18 24 0 42 q18 -18 0 -42" fill="#d64d79"/>
+    </g>
+    <g transform="translate(350 186)">
+      <rect width="100" height="80" rx="8" fill="#bfe3f7" stroke="#7eb6d8" stroke-width="3"/>
+      <path d="M0 24 h100" stroke="#fff" stroke-width="8"/>
+      <path d="M50 6 q-14 16 0 30 q14 -14 0 -30" fill="#e2588a"/>
+    </g>
+  </g>
+
+</svg>

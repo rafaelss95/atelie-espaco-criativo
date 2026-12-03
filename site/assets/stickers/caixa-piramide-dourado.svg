@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf8ea"/><stop offset=".58" stop-color="#f9ebc3"/><stop offset="1" stop-color="#f0dca1"/>
+    </linearGradient>
+    <linearGradient id="pinkDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2c058"/><stop offset="1" stop-color="#ad8c2a"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eff9ff"/><stop offset=".58" stop-color="#bfe3f8"/><stop offset="1" stop-color="#95cbec"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4cd"/><stop offset=".45" stop-color="#e6b559"/><stop offset="1" stop-color="#a9761b"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#efdfc2"/>
+    </linearGradient>
+    <filter id="sh" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" fill="#8a7a4a" flood-opacity=".26"/>
+    </filter>
+  </defs>
+  <g filter="url(#sh)">
+    <polygon points="80,18 24,132 136,132" fill="url(#pink)" stroke="#cfac44" stroke-width="2"/>
+    <polygon points="80,18 136,132 104,132" fill="#e7d18d" opacity=".45"/>
+    <rect x="34" y="120" width="92" height="14" rx="7" fill="#d4bc75" opacity=".35"/>
+    <path d="M80 54 C60 34 48 62 76 60 Z" fill="#d6b44d"/>
+    <path d="M80 54 C100 34 112 62 84 60 Z" fill="#d6b44d"/>
+    <circle cx="80" cy="55" r="5" fill="url(#gold)"/>
+    <circle cx="80" cy="92" r="20" fill="#fffffd" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M80 82 l2.6 6 6.4 .8 -4.8 4.4 1.4 6.4 -5.6 -3.4 -5.6 3.4 1.4 -6.4 -4.8 -4.4 6.4 -.8 Z" fill="#e6b559"/>
+  </g>
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#dff6ec"/>
+      <stop offset="55%" stop-color="#c9ead9"/>
+      <stop offset="100%" stop-color="#b4dec6"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4cd"/><stop offset="32%" stop-color="#e6b559"/>
+      <stop offset="64%" stop-color="#a9761b"/><stop offset="100%" stop-color="#f0cd7f"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#e9f8f0"/><stop offset="100%" stop-color="#cbeadd"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f3faf6"/>
+    </linearGradient>
+    <linearGradient id="pinkFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdeaf2"/><stop offset="58%" stop-color="#f9c3d6"/><stop offset="100%" stop-color="#f0a1bd"/>
+    </linearGradient>
+    <linearGradient id="pinkSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e78da9"/><stop offset="100%" stop-color="#d4758f"/>
+    </linearGradient>
+    <linearGradient id="pinkDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2588a"/><stop offset="100%" stop-color="#ad2a58"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9eef2"/><stop offset="45%" stop-color="#b9c6d0"/><stop offset="100%" stop-color="#8a9aa6"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ffffff" opacity="0.7"/>
+    </pattern>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M14 0 H0 V14" fill="none" stroke="#dfeee6" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3d6d58" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+    @keyframes twinkle { 0%,100% { opacity:.3; transform: scale(.78) } 50% { opacity:1; transform: scale(1.16) } }
+    .a1 { animation: bob 5.6s ease-in-out infinite; transform-origin: center; }
+    .a2 { animation: bob 6.5s ease-in-out infinite .8s; transform-origin: center; }
+    .sp { animation: twinkle 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) { .a1,.a2,.sp { animation: none } }
+  </style>
+
+  <rect width="560" height="400" fill="url(#bg)"/>
+  <rect width="560" height="400" fill="url(#dots)"/>
+  <circle cx="76" cy="80" r="56" fill="#fff" opacity="0.5"/>
+  <circle cx="490" cy="96" r="68" fill="#fff" opacity="0.34"/>
+  <ellipse cx="280" cy="356" rx="212" ry="25" fill="#3d6d58" opacity="0.2"/>
+
+  <!-- flat die-cut template sheet, left -->
+  <g class="a2"><g filter="url(#soft)" transform="translate(30 118) rotate(-5 100 110)">
+    <rect x="0" y="0" width="200" height="212" rx="8" fill="url(#paper)" stroke="#8fbfa8" stroke-width="2"/>
+    <rect x="0" y="0" width="200" height="212" rx="8" fill="url(#grid)" opacity="0.7"/>
+    <!-- die cut outline of a milk box net -->
+    <g fill="none" stroke="#5d947c" stroke-width="1.8">
+      <path d="M44 150 V64 H156 V150 Z"/>
+      <path d="M44 64 L100 26 L156 64" />
+      <path d="M44 150 H156"/>
+    </g>
+    <!-- score lines -->
+    <g stroke="#9ecfba" stroke-width="1.2" stroke-dasharray="5 4">
+      <line x1="70" y1="64" x2="70" y2="150"/>
+      <line x1="130" y1="64" x2="130" y2="150"/>
+      <line x1="44" y1="96" x2="156" y2="96"/>
+    </g>
+    <!-- glue tabs -->
+    <g fill="#e9f8f0" stroke="#5d947c" stroke-width="1.2">
+      <path d="M44 64 L28 78 L44 92 Z"/>
+      <path d="M156 64 L172 78 L156 92 Z"/>
+    </g>
+    <!-- ribbon slot marks -->
+    <circle cx="100" cy="96" r="4" fill="#fff" stroke="#9ecfba" stroke-width="1.2"/>
+    <!-- label -->
+    <rect x="56" y="166" width="88" height="22" rx="11" fill="#e9f8f0" stroke="#8fbfa8" stroke-width="1.2"/>
+    <text x="100" y="181" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="800" fill="#3d6d58">VINCADO E CORTADO</text>
+    <text x="100" y="204" text-anchor="middle" font-family="Nunito, sans-serif" font-size="8" fill="#7ba894">só dobrar e colar</text>
+  </g></g>
+
+  <!-- scissors -->
+  <g class="a2"><g transform="translate(196 74) rotate(14)">
+    <path d="M0 0 L44 30" stroke="url(#steel)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 34 L44 6" stroke="url(#steel)" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="48" cy="2" r="9" fill="none" stroke="#8a9aa6" stroke-width="4"/>
+    <circle cx="48" cy="34" r="9" fill="none" stroke="#8a9aa6" stroke-width="4"/>
+    <circle cx="22" cy="17" r="2.6" fill="#8a9aa6"/>
+    <path d="M0 0 L-8 -4 M0 34 L-8 38" stroke="#8a9aa6" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+
+  <!-- assembled box, right -->
+  <g class="a1"><g filter="url(#soft)" transform="translate(300 122)">
+    <polygon points="0,34 74,-8 148,34" fill="#fdeef4" stroke="#cf4472" stroke-width="2"/>
+    <rect x="0" y="34" width="148" height="170" rx="8" fill="url(#pinkFront)" stroke="#cf4472" stroke-width="2.2"/>
+    <rect x="148" y="34" width="12" height="170" rx="4" fill="url(#pinkSide)"/>
+    <rect x="0" y="176" width="148" height="28" rx="8" fill="#dd829d" opacity="0.28"/>
+    <path d="M0 52 q9.25 10 18.5 0 q9.25 10 18.5 0 q9.25 10 18.5 0 q9.25 10 18.5 0 q9.25 10 18.5 0 q9.25 10 18.5 0 q9.25 10 18.5 0 q9.25 10 18.5 0" fill="#fff" opacity="0.9"/>
+    <rect x="66" y="-8" width="16" height="206" fill="#fff" opacity="0.82"/>
+    <path d="M74 22 C52 2 44 30 70 28 Z" fill="url(#pinkDeep)"/>
+    <path d="M74 22 C96 2 104 30 78 28 Z" fill="url(#pinkDeep)"/>
+    <circle cx="74" cy="23" r="5.5" fill="url(#gold)"/>
+    <circle cx="74" cy="102" r="34" fill="#fffdfe" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="74" cy="102" r="26" fill="none" stroke="#f0c9d8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text x="74" y="96" text-anchor="middle" font-family="Nunito, sans-serif" font-size="15" font-weight="800" fill="#d64d79">PRONTO</text>
+    <text x="74" y="112" text-anchor="middle" font-family="Nunito, sans-serif" font-size="8" font-weight="800" fill="#24729e">EM 5 MINUTOS</text>
+    <rect x="40" y="150" width="68" height="20" rx="10" fill="url(#gold)"/>
+    <text x="74" y="164" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="800" fill="#fffdf4">KIT FÁCIL</text>
+  </g></g>
+
+  <!-- glue stick + loose appliques -->
+  <g class="a2"><g transform="translate(56 292)">
+    <rect x="0" y="0" width="22" height="58" rx="9" fill="#fdf7e8" stroke="#d9b066" stroke-width="1.6"/>
+    <rect x="0" y="0" width="22" height="16" rx="8" fill="#e6b559"/>
+    <rect x="4" y="18" width="14" height="30" rx="4" fill="#fffdf6" stroke="#e8d3ae" stroke-width="1"/>
+    <text x="11" y="42" text-anchor="middle" font-family="Nunito, sans-serif" font-size="6" font-weight="800" fill="#a9761b">COLA</text>
+  </g></g>
+  <g transform="translate(96 318)">
+    <path d="M0 8 C-12 -4 -20 8 -6 12 C-16 18 -8 28 0 18 C8 28 16 18 6 12 C20 8 12 -4 0 8 Z" fill="#f6a8c0"/>
+  </g>
+  <g transform="translate(432 306)">
+    <path d="M0 8 C-12 -4 -20 8 -6 12 C-16 18 -8 28 0 18 C8 28 16 18 6 12 C20 8 12 -4 0 8 Z" fill="#bfe3f7"/>
+  </g>
+  <circle cx="146" cy="332" r="9" fill="none" stroke="#e2588a" stroke-width="3"/>
+  <circle cx="392" cy="336" r="8" fill="none" stroke="#3d8ec4" stroke-width="3"/>
+
+  <g fill="#c9a55a">
+    <path class="sp" d="M246 296 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
+    <path class="sp" d="M486 214 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" style="animation-delay:1.2s"/>
+  </g>
+</svg>

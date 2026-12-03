@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#f6d5e6"/>
+      <stop offset="48%" stop-color="#fdeaf1"/>
+      <stop offset="76%" stop-color="#e8f4fd"/>
+      <stop offset="100%" stop-color="#d3e6f4"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4cd"/><stop offset="32%" stop-color="#e6b559"/>
+      <stop offset="64%" stop-color="#a9761b"/><stop offset="100%" stop-color="#f0cd7f"/>
+    </linearGradient>
+    <linearGradient id="pinkFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdeaf2"/><stop offset="58%" stop-color="#f9c3d6"/><stop offset="100%" stop-color="#f0a1bd"/>
+    </linearGradient>
+    <linearGradient id="pinkSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e78da9"/><stop offset="100%" stop-color="#d4758f"/>
+    </linearGradient>
+    <linearGradient id="blueFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff9ff"/><stop offset="58%" stop-color="#bfe3f8"/><stop offset="100%" stop-color="#95cbec"/>
+    </linearGradient>
+    <linearGradient id="blueSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7fb5da"/><stop offset="100%" stop-color="#5f96bb"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0b48a"/><stop offset="100%" stop-color="#c08e63"/>
+    </linearGradient>
+    <linearGradient id="furLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2d7bb"/><stop offset="100%" stop-color="#e0bd9a"/>
+    </linearGradient>
+    <linearGradient id="pinkDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2588a"/><stop offset="100%" stop-color="#ad2a58"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ffffff" opacity="0.6"/>
+    </pattern>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#7c5670" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-9px) } }
+    @keyframes twinkle { 0%,100% { opacity:.3; transform: scale(.78) } 50% { opacity:1; transform: scale(1.16) } }
+    @keyframes confetti { 0% { transform: translateY(-6px) rotate(0deg) } 100% { transform: translateY(6px) rotate(12deg) } }
+    .a1 { animation: bob 5.4s ease-in-out infinite; transform-origin: center; }
+    .a2 { animation: bob 6.4s ease-in-out infinite .7s; transform-origin: center; }
+    .a3 { animation: bob 5.9s ease-in-out infinite 1.3s; transform-origin: center; }
+    .cf { animation: confetti 4s ease-in-out infinite alternate; transform-box: fill-box; }
+    .sp { animation: twinkle 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) { .a1,.a2,.a3,.cf,.sp { animation: none } }
+  </style>
+
+  <rect width="560" height="400" fill="url(#bg)"/>
+  <rect width="560" height="400" fill="url(#dots)"/>
+  <circle cx="82" cy="86" r="58" fill="#fff" opacity="0.46"/>
+  <circle cx="486" cy="98" r="70" fill="#fff" opacity="0.32"/>
+  <ellipse cx="280" cy="356" rx="210" ry="25" fill="#8b6b84" opacity="0.2"/>
+
+  <!-- balloons -->
+  <g class="a3">
+    <path d="M92 132 Q86 178 100 208" fill="none" stroke="#d9a851" stroke-width="1.6"/>
+    <ellipse cx="92" cy="98" rx="30" ry="36" fill="#f9c3d6" stroke="#d64d79" stroke-width="1.8"/>
+    <ellipse cx="82" cy="86" rx="8" ry="13" fill="#fff" opacity="0.55" transform="rotate(-18 82 86)"/>
+    <path d="M92 134 l-5 7 l10 0 Z" fill="#d64d79"/>
+  </g>
+  <g class="a2">
+    <path d="M470 128 Q476 176 462 206" fill="none" stroke="#d9a851" stroke-width="1.6"/>
+    <ellipse cx="470" cy="94" rx="29" ry="35" fill="#bfe3f8" stroke="#24729e" stroke-width="1.8"/>
+    <ellipse cx="460" cy="82" rx="8" ry="13" fill="#fff" opacity="0.55" transform="rotate(-18 460 82)"/>
+    <path d="M470 130 l-5 7 l10 0 Z" fill="#24729e"/>
+  </g>
+
+  <!-- left pink box -->
+  <g class="a3"><g filter="url(#soft)" transform="translate(78 168) rotate(-4 70 90)">
+    <polygon points="0,30 70,-6 140,30" fill="#fdeef4" stroke="#cf4472" stroke-width="2"/>
+    <rect x="0" y="30" width="140" height="150" rx="8" fill="url(#pinkFront)" stroke="#cf4472" stroke-width="2.2"/>
+    <rect x="140" y="30" width="12" height="150" rx="4" fill="url(#pinkSide)"/>
+    <rect x="0" y="152" width="140" height="28" rx="8" fill="#dd829d" opacity="0.28"/>
+    <path d="M0 48 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0" fill="#fff" opacity="0.9"/>
+    <rect x="62" y="-6" width="16" height="186" fill="#fff" opacity="0.8"/>
+    <path d="M70 22 C50 4 42 30 66 28 Z" fill="url(#pinkDeep)"/>
+    <path d="M70 22 C90 4 98 30 74 28 Z" fill="url(#pinkDeep)"/>
+    <circle cx="70" cy="23" r="5" fill="url(#gold)"/>
+    <circle cx="70" cy="96" r="30" fill="#fffdfe" stroke="url(#gold)" stroke-width="2.8"/>
+    <!-- baby girl silhouette -->
+    <circle cx="70" cy="86" r="9" fill="#f6a8c0"/>
+    <path d="M58 104 q12 -10 24 0" fill="#f6a8c0"/>
+    <path d="M70 76 q6 -6 0 -10 q-6 4 0 10" fill="#e2588a"/>
+    <rect x="36" y="136" width="68" height="18" rx="9" fill="url(#gold)"/>
+    <text x="70" y="149" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="800" fill="#fffdf4">MENINA?</text>
+  </g></g>
+
+  <!-- right blue box -->
+  <g class="a2"><g filter="url(#soft)" transform="translate(344 168) rotate(4 70 90)">
+    <polygon points="0,30 70,-6 140,30" fill="#eefaff" stroke="#2f78a4" stroke-width="2"/>
+    <rect x="0" y="30" width="140" height="150" rx="8" fill="url(#blueFront)" stroke="#2f78a4" stroke-width="2.2"/>
+    <rect x="140" y="30" width="12" height="150" rx="4" fill="url(#blueSide)"/>
+    <rect x="0" y="152" width="140" height="28" rx="8" fill="#6ba6c9" opacity="0.26"/>
+    <path d="M0 48 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0 q8.75 10 17.5 0" fill="#fff" opacity="0.9"/>
+    <rect x="62" y="-6" width="16" height="186" fill="#fff" opacity="0.8"/>
+    <path d="M70 22 C50 4 42 30 66 28 Z" fill="#24729e"/>
+    <path d="M70 22 C90 4 98 30 74 28 Z" fill="#24729e"/>
+    <circle cx="70" cy="23" r="5" fill="url(#gold)"/>
+    <circle cx="70" cy="96" r="30" fill="#fffdfe" stroke="url(#gold)" stroke-width="2.8"/>
+    <!-- baby boy silhouette -->
+    <circle cx="70" cy="88" r="9" fill="#8fc6e9"/>
+    <path d="M58 106 q12 -10 24 0" fill="#8fc6e9"/>
+    <path d="M62 78 q8 -8 16 0" fill="none" stroke="#3d8ec4" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="36" y="136" width="68" height="18" rx="9" fill="url(#gold)"/>
+    <text x="70" y="149" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="800" fill="#fffdf4">MENINO?</text>
+  </g></g>
+
+  <!-- center teddy bear -->
+  <g class="a1"><g filter="url(#soft)" transform="translate(246 148)">
+    <!-- ears -->
+    <circle cx="22" cy="26" r="17" fill="url(#fur)"/>
+    <circle cx="22" cy="26" r="9" fill="url(#furLight)"/>
+    <circle cx="90" cy="26" r="17" fill="url(#fur)"/>
+    <circle cx="90" cy="26" r="9" fill="url(#furLight)"/>
+    <!-- body -->
+    <ellipse cx="56" cy="122" rx="40" ry="44" fill="url(#fur)"/>
+    <ellipse cx="56" cy="126" rx="26" ry="30" fill="url(#furLight)"/>
+    <!-- arms & legs -->
+    <ellipse cx="14" cy="112" rx="15" ry="21" fill="url(#fur)" transform="rotate(-16 14 112)"/>
+    <ellipse cx="98" cy="112" rx="15" ry="21" fill="url(#fur)" transform="rotate(16 98 112)"/>
+    <ellipse cx="32" cy="164" rx="17" ry="13" fill="url(#fur)"/>
+    <ellipse cx="80" cy="164" rx="17" ry="13" fill="url(#fur)"/>
+    <ellipse cx="32" cy="164" rx="9" ry="7" fill="url(#furLight)"/>
+    <ellipse cx="80" cy="164" rx="9" ry="7" fill="url(#furLight)"/>
+    <!-- head -->
+    <circle cx="56" cy="62" r="42" fill="url(#fur)"/>
+    <ellipse cx="56" cy="76" rx="21" ry="16" fill="url(#furLight)"/>
+    <!-- eyes -->
+    <ellipse cx="42" cy="54" rx="4.6" ry="5.4" fill="#3a2a1e"/>
+    <ellipse cx="70" cy="54" rx="4.6" ry="5.4" fill="#3a2a1e"/>
+    <circle cx="43.5" cy="52" r="1.6" fill="#fff"/>
+    <circle cx="71.5" cy="52" r="1.6" fill="#fff"/>
+    <!-- muzzle -->
+    <ellipse cx="56" cy="76" rx="10" ry="7.6" fill="#fdf3e6"/>
+    <ellipse cx="56" cy="71" rx="4.6" ry="3.4" fill="#6b4630"/>
+    <path d="M56 74 V80" stroke="#6b4630" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M56 80 q-5 5 -9 1 M56 80 q5 5 9 1" fill="none" stroke="#6b4630" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="32" cy="72" r="6" fill="#e79a86" opacity="0.5"/>
+    <circle cx="80" cy="72" r="6" fill="#e79a86" opacity="0.5"/>
+    <!-- bow tie: half pink half blue -->
+    <path d="M56 92 C40 82 34 100 52 96 Z" fill="#e2588a"/>
+    <path d="M56 92 C72 82 78 100 60 96 Z" fill="#3d8ec4"/>
+    <circle cx="56" cy="93" r="5" fill="url(#gold)"/>
+    <!-- heart with ? -->
+    <g transform="translate(56 108)">
+      <path d="M0 30 C-30 10 -24 -12 0 2 C24 -12 30 10 0 30 Z" fill="url(#gold)" stroke="#b0801f" stroke-width="1.4"/>
+      <text x="0" y="18" text-anchor="middle" font-family="Nunito, sans-serif" font-size="20" font-weight="800" fill="#fffdf4">?</text>
+    </g>
+  </g></g>
+
+  <!-- confetti -->
+  <g>
+    <rect class="cf" x="128" y="96" width="7" height="4" rx="2" fill="#e2588a" transform="rotate(24 128 96)"/>
+    <rect class="cf" x="176" y="66" width="7" height="4" rx="2" fill="#3d8ec4" transform="rotate(-30 176 66)" style="animation-delay:.5s"/>
+    <rect class="cf" x="380" y="70" width="7" height="4" rx="2" fill="#e6b559" transform="rotate(18 380 70)" style="animation-delay:.9s"/>
+    <rect class="cf" x="424" y="112" width="7" height="4" rx="2" fill="#e2588a" transform="rotate(-22 424 112)" style="animation-delay:1.4s"/>
+    <circle cx="210" cy="112" r="3" fill="#e6b559"/>
+    <circle cx="352" cy="104" r="3" fill="#e2588a"/>
+    <circle cx="286" cy="58" r="2.6" fill="#3d8ec4"/>
+    <path d="M160 320 q9 -9 18 -2 q-10 9 -18 2 Z" fill="#f4a8c1" opacity="0.9"/>
+    <path d="M392 316 q9 -9 18 -2 q-10 9 -18 2 Z" fill="#bfe3f8" opacity="0.9"/>
+  </g>
+
+  <g fill="#e6b559">
+    <path class="sp" d="M146 150 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
+    <path class="sp" d="M414 156 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" style="animation-delay:1.2s"/>
+  </g>
+</svg>

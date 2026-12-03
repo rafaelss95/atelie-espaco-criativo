@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+  <defs>
+    <radialGradient id="fil-bg" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#f6d3e2"/>
+      <stop offset="55%" stop-color="#f2c1d2"/>
+      <stop offset="100%" stop-color="#ecadc4"/>
+    </radialGradient>
+    <linearGradient id="fil-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4cd"/><stop offset="100%" stop-color="#e6b559"/>
+    </linearGradient>
+    <linearGradient id="fil-pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde7ef"/><stop offset="100%" stop-color="#ef9fba"/>
+    </linearGradient>
+    <filter id="fil-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#8d3f57" flood-opacity="0.2"/>
+    </filter>
+    <pattern id="fil-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ffffff" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <style>
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+    .fil-a { animation: bob 5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .fil-a { animation: none } }
+  </style>
+  <rect width="560" height="400" fill="url(#fil-bg)"/>
+  <rect width="560" height="400" fill="url(#fil-dots)"/>
+  <ellipse cx="280" cy="348" rx="190" ry="22" fill="#c9708c" opacity="0.22"/>
+  <path d="M24 36 Q160 78 280 36 Q400 78 536 36" fill="none" stroke="url(#fil-gold)" stroke-width="2.2"/>
+  <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
+  <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
+  <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
+  
+  <g class="fil-a" filter="url(#fil-soft)">
+    <rect x="196" y="70" width="168" height="250" rx="28" fill="#fff" stroke="#e7a3b8" stroke-width="4"/>
+    <rect x="210" y="96" width="140" height="180" rx="12" fill="#fde7ef"/>
+    <circle cx="280" cy="160" r="28" fill="#fde7a9"/>
+    <path d="M236 230 q44 -40 88 0 v20 h-88 z" fill="#e2588a"/>
+    <rect x="248" y="292" width="64" height="8" rx="4" fill="#f3c8da"/>
+    <path d="M168 120 l18 8 -18 8 z" fill="#e6b559"/>
+    <path d="M392 150 l-18 8 18 8 z" fill="#e2588a"/>
+    <circle cx="150" cy="210" r="8" fill="#bfe3f7"/><circle cx="410" cy="220" r="6" fill="#fde7a9"/>
+  </g>
+
+</svg>

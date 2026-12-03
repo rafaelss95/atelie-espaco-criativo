@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atelie-espaco-criativo.pages.dev/sitemap.xml
