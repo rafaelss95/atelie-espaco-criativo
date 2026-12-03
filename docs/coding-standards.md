@@ -18,6 +18,10 @@ Import a project file through a `#` subpath declared in `package.json`.
 
 Do not use a relative import.
 
+## Markup
+
+Do not leave a blank line inside HTML markup.
+
 ## Comments
 
 Do not write comments in code, style sheets, or markup.

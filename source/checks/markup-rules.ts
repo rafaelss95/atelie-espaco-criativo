@@ -32,6 +32,22 @@ export function astroFrontmatter(text: string): string {
   return text.slice(3, end);
 }
 
+export function blankMarkupLineProblems(filePath: string, text: string): readonly string[] {
+  if (!filePath.endsWith(".astro") && !filePath.endsWith(".html")) {
+    return [];
+  }
+  const lines = markupBody(filePath, text).split("\n");
+  if (lines.length > 0 && lines[lines.length - 1] === "") {
+    lines.pop();
+  }
+  for (const line of lines) {
+    if (line.trim().length === 0) {
+      return [`${filePath} has a blank line inside html`];
+    }
+  }
+  return [];
+}
+
 export function styleContents(text: string): readonly string[] {
   const contents: string[] = [];
   const pattern = /<style\b[^>]*>([\s\S]*?)<\/style>/giu;
@@ -53,6 +69,24 @@ function astroTemplate(text: string): string {
     return text;
   }
   return text.slice(end + 4);
+}
+
+function markupBody(filePath: string, text: string): string {
+  if (!filePath.endsWith(".astro")) {
+    return text;
+  }
+  if (!text.startsWith("---")) {
+    return text;
+  }
+  const end = text.indexOf("\n---", 3);
+  if (end === -1) {
+    return "";
+  }
+  let body = text.slice(end + 4);
+  if (body.startsWith("\n")) {
+    body = body.slice(1);
+  }
+  return body;
 }
 
 function hasVisibleMarkupText(text: string): boolean {

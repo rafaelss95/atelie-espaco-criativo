@@ -239,6 +239,22 @@ describe("source rules", () => {
     );
   });
 
+  it("rejects a blank line inside html and allows one in frontmatter", () => {
+    const blank = writeTree({
+      "page.html": "<main>\n\n</main>\n",
+      "page.astro": "---\nconst value = 1;\n---\n<section>\n\n</section>\n",
+    });
+    const frontmatter = writeTree({
+      "page.astro": "---\nconst value = 1;\n\nconst other = 2;\n---\n<section></section>\n",
+    });
+    expect(
+      checkSourceRules(blank).some((problem) => problem.includes("blank line inside html")),
+    ).toBe(true);
+    expect(
+      checkSourceRules(frontmatter).some((problem) => problem.includes("blank line inside html")),
+    ).toBe(false);
+  });
+
   it("ignores an astro file whose frontmatter never closes", () => {
     const root = writeTree({
       "page.astro": "---\nconst value = 1;\n<p>{copy.title}</p>\n",

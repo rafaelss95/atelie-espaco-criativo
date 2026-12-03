@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 import { cssProblems, keyframeCount } from "#source/checks/css-rules.ts";
 import { listFiles } from "#source/checks/files.ts";
 import { relativeImportProblems } from "#source/checks/import-rules.ts";
-import { astroFrontmatter, markupProblems, styleContents } from "#source/checks/markup-rules.ts";
+import {
+  astroFrontmatter,
+  blankMarkupLineProblems,
+  markupProblems,
+  styleContents,
+} from "#source/checks/markup-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 
 export function checkSourceRules(root: string): readonly string[] {
@@ -24,10 +29,12 @@ export function checkSourceRules(root: string): readonly string[] {
     }
     if (filePath.endsWith(".html")) {
       problems.push(...markupProblems(filePath, text));
+      problems.push(...blankMarkupLineProblems(filePath, text));
       continue;
     }
     if (filePath.endsWith(".astro")) {
       problems.push(...markupProblems(filePath, text));
+      problems.push(...blankMarkupLineProblems(filePath, text));
       problems.push(...typescriptProblems(filePath, astroFrontmatter(text)));
       for (const style of styleContents(text)) {
         problems.push(...cssProblems(filePath, style));
