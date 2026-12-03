@@ -1,1 +1,36 @@
-# atelie-espaco-criativo
+# Ateliê Espaço Criativo
+
+Tooling foundation for the shop site. The pages are not in this repository yet, and nothing here publishes the site.
+
+## Checks
+
+`npm run check` runs every command below.
+
+- `npm run lint` runs oxlint with the recommended correctness rules
+- `npm run format:check` runs oxfmt
+- `npm run typecheck` runs the TypeScript compiler
+- `npm run check:sorted` checks JSON keys, enum members, type fields, `.gitignore`, and the marked lists in this file
+- `npm run check:source` checks types, visible text, and CSS
+- `npm test` runs Vitest and fails under 90% coverage of `source`
+- `npm run check:commits` checks commit subjects since `origin/main`
+
+## Commit subjects
+
+<!-- sort:commit-types -->
+
+- build
+- ci
+- docs
+- feat
+- fix
+- perf
+- refactor
+- revert
+- style
+- test
+
+<!-- /sort:commit-types -->
+
+## Standards
+
+Read [docs/coding-standards.md](docs/coding-standards.md) before changing this repository.

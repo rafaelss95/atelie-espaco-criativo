@@ -1,0 +1,152 @@
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { listFiles } from "../source/checks/files.ts";
+import { checkSorted } from "../source/checks/sorted.ts";
+import { repositoryRoot } from "./repository-root.ts";
+import { writeTree } from "./temporary-files.ts";
+
+const readme = "<!-- sort:names -->\n\n- alpha\n- beta\n\n<!-- /sort:names -->\n";
+const gitignore = "*.log\n.env\n";
+
+describe("sorted files", () => {
+  it("accepts this repository", () => {
+    expect(checkSorted(repositoryRoot())).toEqual([]);
+  });
+
+  it("lists files outside skipped directories", () => {
+    const root = writeTree({
+      "a.txt": "a",
+      "b.txt": "b",
+      "coverage/skipped.txt": "no",
+      "nested/c.txt": "c",
+      "node_modules/skipped.txt": "no",
+    });
+    expect(listFiles(root)).toEqual([
+      join(root, "a.txt"),
+      join(root, "b.txt"),
+      join(root, "nested", "c.txt"),
+    ]);
+  });
+
+  it("checks json keys, including nested objects and arrays", () => {
+    const root = writeTree({
+      ".gitignore": gitignore,
+      "README.md": readme,
+      "data.json": '{ "alpha": [1, null, "text", true, { "beta": 2 }], "gamma": false }\n',
+      "package-lock.json": '{ "zeta": 1, "alpha": 2 }\n',
+      "wrong.json": '{ "zeta": { "beta": 1, "alpha": 2 }, "alpha": 1 }\n',
+    });
+    const problems = checkSorted(root);
+    expect(
+      problems.some((problem) => problem.includes("wrong.json") && problem.includes("not sorted")),
+    ).toBe(true);
+    expect(problems.some((problem) => problem.includes("package-lock.json"))).toBe(false);
+    expect(problems.some((problem) => problem.includes("data.json"))).toBe(false);
+  });
+
+  it("reports invalid json and missing repository files", () => {
+    const root = writeTree({
+      "broken.json": "{",
+    });
+    const problems = checkSorted(root);
+    expect(
+      problems.some(
+        (problem) => problem.includes("broken.json") && problem.includes("not valid JSON"),
+      ),
+    ).toBe(true);
+    expect(problems.some((problem) => problem.endsWith(".gitignore is missing"))).toBe(true);
+    expect(problems.some((problem) => problem.endsWith("README.md is missing"))).toBe(true);
+  });
+
+  it("checks gitignore entries and readme lists", () => {
+    const unsortedGitignore = writeTree({
+      ".gitignore": ".env\n*.log\n",
+      "README.md": readme,
+    });
+    expect(checkSorted(unsortedGitignore).some((problem) => problem.includes("not sorted"))).toBe(
+      true,
+    );
+
+    const missingEnd = writeTree({
+      ".gitignore": gitignore,
+      "README.md": "<!-- sort:names -->\n- alpha\n",
+    });
+    expect(
+      checkSorted(missingEnd).some((problem) =>
+        problem.includes("missing the names sort end marker"),
+      ),
+    ).toBe(true);
+
+    const unsortedList = writeTree({
+      ".gitignore": gitignore,
+      "README.md": "<!-- sort:names -->\n- beta\n- alpha\n<!-- /sort:names -->\n",
+    });
+    expect(
+      checkSorted(unsortedList).some((problem) => problem.includes("names is not sorted")),
+    ).toBe(true);
+
+    const table = writeTree({
+      ".gitignore": gitignore,
+      "README.md": [
+        "<!-- sort:sources -->",
+        "| Source | Note |",
+        "| --- | --- |",
+        "| Zulu | later |",
+        "| Alpha | earlier |",
+        "<!-- /sort:sources -->",
+        "",
+      ].join("\n"),
+    });
+    expect(checkSorted(table).some((problem) => problem.includes("sources is not sorted"))).toBe(
+      true,
+    );
+  });
+
+  it("checks enum members and type fields", () => {
+    const root = writeTree({
+      ".gitignore": gitignore,
+      "README.md": readme,
+      "members.ts": [
+        "const zebra = 'zebra';",
+        "const alpha = 'alpha';",
+        "enum Computed {",
+        "  [zebra] = 'zebra',",
+        "  [alpha] = 'alpha',",
+        "}",
+        "type Quoted = { beta: string; 'alpha': string };",
+        "enum Letters {",
+        "  Zebra = 'zebra',",
+        "  Alpha = 'alpha',",
+        "}",
+        "enum Numbers {",
+        "  2,",
+        "  1,",
+        "}",
+        "type Ordered = { alpha: string; zeta: string };",
+        "type Unordered = { zeta: string; alpha: string };",
+        "type Callback = { (value: string): void };",
+        "type Dictionary = { [key: string]: string };",
+        "type Action = { zeta: string; run(): void };",
+        "",
+      ].join("\n"),
+      "view.tsx": "export const label = 'view';\n",
+    });
+    const problems = checkSorted(root);
+    expect(
+      problems.some((problem) => problem.includes("Computed") && problem.includes("not sorted")),
+    ).toBe(true);
+    expect(
+      problems.some((problem) => problem.includes("Letters") && problem.includes("not sorted")),
+    ).toBe(true);
+    expect(
+      problems.some((problem) => problem.includes("Numbers") && problem.includes("not sorted")),
+    ).toBe(true);
+    expect(
+      problems.some((problem) => problem.includes("Unordered") && problem.includes("not sorted")),
+    ).toBe(true);
+    expect(problems.some((problem) => problem.includes("Ordered"))).toBe(false);
+    expect(problems.some((problem) => problem.includes("Callback"))).toBe(false);
+    expect(problems.some((problem) => problem.includes("Dictionary"))).toBe(false);
+    expect(problems.some((problem) => problem.includes("Action"))).toBe(false);
+  });
+});

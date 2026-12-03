@@ -1,0 +1,101 @@
+import { join } from "node:path";
+import ts from "typescript";
+
+const visibleAttributeNames = new Set(["alt", "aria-label", "placeholder", "title"]);
+
+export function isCopyFile(filePath: string): boolean {
+  return filePath.endsWith(join("source", "copy.ts"));
+}
+
+export function typescriptProblems(filePath: string, text: string): readonly string[] {
+  const sourceFile = ts.createSourceFile(
+    filePath,
+    text,
+    ts.ScriptTarget.Latest,
+    true,
+    scriptKind(filePath),
+  );
+  const problems: string[] = [];
+  if (hasComment(sourceFile)) {
+    problems.push(`${filePath} has a comment`);
+  }
+  const visit = (node: ts.Node): void => {
+    if (ts.isInterfaceDeclaration(node)) {
+      problems.push(`${filePath} uses an interface where a type is required`);
+    }
+    if (ts.isUnionTypeNode(node) && isLiteralUnion(node)) {
+      problems.push(`${filePath} uses a literal union where an enum is required`);
+    }
+    if (!isCopyFile(filePath) && ts.isJsxText(node) && hasLetters(node.getText())) {
+      problems.push(`${filePath} has visible text outside source/copy.ts`);
+    }
+    if (ts.isJsxAttribute(node)) {
+      problems.push(...jsxAttributeProblems(filePath, node));
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return problems;
+}
+
+function jsxAttributeProblems(filePath: string, node: ts.JsxAttribute): readonly string[] {
+  const problems: string[] = [];
+  const attributeName = jsxAttributeName(node.name);
+  if (attributeName === "style") {
+    problems.push(`${filePath} uses an inline style`);
+  }
+  if (
+    !isCopyFile(filePath) &&
+    visibleAttributeNames.has(attributeName) &&
+    node.initializer !== undefined &&
+    ts.isStringLiteral(node.initializer) &&
+    hasLetters(node.initializer.text)
+  ) {
+    problems.push(`${filePath} has visible text outside source/copy.ts`);
+  }
+  return problems;
+}
+
+function jsxAttributeName(name: ts.JsxAttributeName): string {
+  if (ts.isIdentifier(name)) {
+    return name.text;
+  }
+  return name.getText();
+}
+
+function isLiteralUnion(node: ts.UnionTypeNode): boolean {
+  return node.types.every((part) => ts.isLiteralTypeNode(part));
+}
+
+function hasComment(sourceFile: ts.SourceFile): boolean {
+  const text = sourceFile.getFullText();
+  let found = false;
+  const visit = (node: ts.Node): void => {
+    if (found) {
+      return;
+    }
+    const leading = ts.getLeadingCommentRanges(text, node.pos);
+    const trailing = ts.getTrailingCommentRanges(text, node.end);
+    if (
+      (leading !== undefined && leading.length > 0) ||
+      (trailing !== undefined && trailing.length > 0)
+    ) {
+      found = true;
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return found;
+}
+
+function scriptKind(filePath: string): ts.ScriptKind {
+  if (filePath.endsWith(".tsx")) {
+    return ts.ScriptKind.TSX;
+  }
+  return ts.ScriptKind.TS;
+}
+
+function hasLetters(text: string): boolean {
+  return /[\p{L}]/u.test(text);
+}
