@@ -23,30 +23,6 @@ import { copy } from "#source/copy.ts";
           {copy.text.t0165}
         </button>
       </DisabledTooltip>
-      <div
-        class="cart-toast"
-        data-part="cart-toast"
-        role="status"
-        aria-live="polite"
-        hidden=""
-      >
-        <p class="cart-toast-message">{copy.text.t0654}</p>
-        <button
-          class="cart-toast-undo"
-          type="button"
-          data-part="cart-toast-undo"
-        >
-          {copy.text.t0616}
-        </button>
-        <button
-          class="cart-toast-close"
-          type="button"
-          data-part="cart-toast-close"
-          aria-label={copy.text.t0166}
-        >
-          ✕
-        </button>
-      </div>
       <button
         class="cart-close"
         type="button"
@@ -64,6 +40,26 @@ import { copy } from "#source/copy.ts";
         <p>{copy.text.t0167}</p>
       </div>
       <ul class="cart-list" data-part="cart-list"></ul>
+    </div>
+    <div
+      class="cart-toast"
+      data-part="cart-toast"
+      role="status"
+      aria-live="polite"
+      hidden=""
+    >
+      <p class="cart-toast-message">{copy.text.t0654}</p>
+      <button class="cart-toast-undo" type="button" data-part="cart-toast-undo">
+        {copy.text.t0616}
+      </button>
+      <button
+        class="cart-toast-close"
+        type="button"
+        data-part="cart-toast-close"
+        aria-label={copy.text.t0166}
+      >
+        ✕
+      </button>
     </div>
     <div class="cart-foot">
       <div class="coupon-row">

@@ -228,6 +228,9 @@ function shopProblems(root: string): readonly string[] {
   if (!copySource.includes('class="cart-quantity"') || !script.includes(".cart-quantity span")) {
     problems.push("the cart row quantity is not rendered");
   }
+  if (/\.cart-toast\s*\{[^}]*position:\s*absolute/u.test(style)) {
+    problems.push("the cart toast covers the order controls");
+  }
   if (!themeLabelIsVisible(style)) {
     problems.push("the theme label is hidden on a wide screen");
   }

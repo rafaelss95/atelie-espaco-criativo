@@ -5066,21 +5066,18 @@ body.is-composer-dragging {
   background: var(--surface);
   border: 0.0625rem solid var(--border);
   border-radius: 0.875rem;
-  bottom: 1rem;
   box-shadow: var(--shadow-medium);
   color: var(--ink);
   display: flex;
+  flex: none;
   gap: 0.75rem;
-  left: 1rem;
+  margin: 0 0 0.75rem;
   opacity: 0;
   padding: 0.75rem 0.875rem;
-  position: absolute;
-  right: 1rem;
   transform: translateY(0.5rem);
   transition:
     opacity 0.28s ease,
     transform 0.28s var(--ease-spring);
-  z-index: 6;
 }
 
 .cart-toast[hidden] {

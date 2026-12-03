@@ -1,3 +1,4 @@
+const EDGE_CENTER_DIVISOR = 2;
 const { test, expect } = require("@playwright/test");
 
 async function animationCount(locator) {
@@ -11,7 +12,10 @@ test("the side cart tab opens the drawer", async ({ page }) => {
   await page.goto("/");
   const edge = page.getByRole("button", { exact: true, name: "Carrinho" });
   const box = await edge.boundingBox();
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.click(
+    box.x + box.width / EDGE_CENTER_DIVISOR,
+    box.y + box.height / EDGE_CENTER_DIVISOR,
+  );
   await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeVisible();
 });
 
@@ -68,6 +72,31 @@ test("adding a kit from the product fills the cart drawer", async ({ page }) => 
     "aria-disabled",
     "false",
   );
+});
+
+test("undoing a cleared cart restores the badge and leaves the order visible", async ({
+  page,
+}) => {
+  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
+  const opener = page.getByRole("button", { name: "Abrir carrinho" }).first();
+  await expect(opener).toContainText("1");
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  if (!(await dialog.isVisible())) {
+    await opener.click();
+  }
+  await dialog.getByRole("button", { name: "Esvaziar" }).click();
+  const toast = page.getByRole("status").filter({ hasText: "Carrinho limpo" });
+  await expect(toast).toBeVisible();
+  await expect(opener).toContainText("0");
+  const toastBox = await toast.boundingBox();
+  const totalBox = await dialog.getByText("Total", { exact: true }).boundingBox();
+  const orderBox = await dialog.getByRole("link", { name: /Pedir no WhatsApp/ }).boundingBox();
+  expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(totalBox.y);
+  expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(orderBox.y);
+  await toast.getByRole("button", { name: "Desfazer" }).click();
+  await expect(opener).toContainText("1");
+  await expect(dialog.getByText("Kit Festa Luxo 3D")).toBeVisible();
 });
 
 test("the cart opens from a direct product visit", async ({ page }) => {
