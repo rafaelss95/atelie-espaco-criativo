@@ -1,0 +1,9 @@
+import { expect, it } from "vitest";
+import { copy } from "../source/copy.ts";
+
+it("keeps the shopper facing copy in one module", () => {
+  expect(copy.pages.home.title.length).toBeGreaterThan(10);
+  expect(copy.pages.home.canonical.startsWith("https://")).toBe(true);
+  expect(copy.pages.catalog.title.length).toBeGreaterThan(10);
+  expect(Object.keys(copy.text).length).toBeGreaterThan(20);
+});

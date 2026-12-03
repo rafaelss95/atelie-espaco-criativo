@@ -1,0 +1,399 @@
+---
+import CartPanel from "../components/CartPanel.astro";
+import ShopLayout from "../layouts/ShopLayout.astro";
+import { copy } from "../../source/copy.ts";
+---
+<ShopLayout
+  canonical={copy.pages["home"].canonical}
+  clientScript={true}
+  description={copy.pages["home"].description}
+  image={copy.pages["home"].image}
+  robots={copy.pages["home"].robots}
+  title={copy.pages["home"].title}
+>
+
+  <div class="season el-any el-div" aria-hidden="true">
+    <div class="season-garland el-any el-div"></div>
+  </div>
+  <a class="skip-link el-any el-a" href="#conteudo">{copy.text.t0009}</a>
+  <a class="mobile-catalog-cta el-any el-a" href="catalogo.html">{copy.text.t0005}</a>
+
+  <header class="header el-any el-header">
+    <div class="wrap nav-bar el-any el-div">
+      <div class="brand-lockup el-any el-div">
+        <a class="brand el-any el-a" href="#inicio" aria-label={copy.text.t0010}>
+          <span class="brand-badge el-any el-span" aria-hidden="true">🎀</span>
+          <span class="el-any el-span">{copy.text.t0008}</span>
+        </a>
+        
+              <a class="brand-handle el-any el-a" href="https://instagram.com/atelieespacocriativo__" target="_blank" rel="noopener">{copy.text.t0011}</a>
+      </div>
+
+      <button type="button" class="shopee-seal el-any el-button"><svg class="shopee-mark el-any el-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ee4d2d" d="M11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z" class="el-any el-path"></path><path fill="#fff" d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554z" class="el-any el-path"></path></svg>{copy.text.t0012}</button>
+      <button class="menu-toggle el-any el-button has-data-tip has-data-tip-bottom" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={copy.text.t0013} data-tip={copy.text.t0014} data-tip-pos="bottom">
+        <span class="el-any el-span"></span><span class="el-any el-span"></span><span class="el-any el-span"></span>
+      </button>
+
+      <div class="nav-end el-any el-div">
+      <nav class="site-nav el-any el-nav anchor-site-nav" id="site-nav" aria-label={copy.text.t0015}>
+        <a href="catalogo.html" class="el-any el-a">{copy.text.t0016}</a>
+        <a href="#monte-seu-tema" class="el-any el-a">{copy.text.t0017}</a>
+        <a href="#depoimentos" class="el-any el-a">{copy.text.t0018}</a>
+        <a href="#quem-somos" class="el-any el-a">{copy.text.t0019}</a>
+      </nav>
+
+      <button class="cart-toggle el-any el-button anchor-cart-toggle" type="button" id="cart-toggle" aria-haspopup="dialog" aria-controls="cart-dialog" aria-label={copy.text.t0020}>
+        <span class="cart-icon el-any el-span"><svg viewBox="0 0 24 24" aria-hidden="true" class="el-any el-svg"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2" class="el-any el-path"></path><circle cx="10" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-circle"></circle><circle cx="17" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-circle"></circle></svg><span class="cart-count el-any el-span anchor-cart-count" id="cart-count" hidden="">0</span></span>
+        <span class="cart-label el-any el-span">{copy.text.t0021}</span>
+      </button>
+
+      <button class="theme-toggle el-any el-button anchor-theme-toggle" type="button" id="theme-toggle" role="switch" aria-checked="false" aria-label={copy.text.t0022}>
+        <span class="theme-track el-any el-span" aria-hidden="true"><span class="theme-knob el-any el-span"></span></span>
+        <span class="theme-switch-label el-any el-span">
+          <span class="theme-label-light el-any el-span">{copy.text.t0022}</span>
+          <span class="theme-label-dark el-any el-span">{copy.text.t0023}</span>
+        </span>
+      </button>
+
+      <a class="btn btn-wa nav-cta-desktop js-order-wa el-any el-a" href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
+        <svg class="wa-icon el-any el-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" class="el-any el-path"></path></svg>{copy.text.t0024}</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="wrap el-any el-main anchor-conteudo">
+    
+    <section class="hero reveal el-any el-section anchor-inicio" id="inicio">
+      <div class="el-any el-div">
+        <span class="pill el-any el-span">{copy.text.t0178}</span>
+        <h1 class="el-any el-h1">{copy.text.t0179}<span class="el-any el-span">{copy.text.t0180}</span>.</h1>
+        <p class="hero-sub el-any el-p">{copy.text.t0181}<strong class="el-any el-strong">{copy.text.t0184}</strong>{copy.text.t0182}<a class="inline-link el-any el-a" href="https://wa.me/5579999211250" target="_blank" rel="noopener">{copy.text.t0114}</a>{copy.text.t0183}</p>
+        <div class="hero-actions el-any el-div">
+          <a class="btn btn-wa js-order-wa el-any el-a" href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg class="wa-icon el-any el-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" class="el-any el-path"></path></svg>{copy.text.t0172}</a>
+          <a class="btn btn-secondary el-any el-a" href="catalogo.html">{copy.text.t0005}</a>
+        </div>
+        <div class="process-board el-any el-div" aria-label={copy.text.t0185}>
+          <div class="process-line el-any el-div" aria-hidden="true"><span class="el-any el-span"></span></div>
+          <div class="process-columns el-any el-div">
+            <article class="process-card el-any el-article">
+              <span class="process-icon process-pick el-any el-span" aria-hidden="true"><span class="el-any el-span"></span><span class="el-any el-span"></span><span class="el-any el-span"></span></span>
+              <span class="el-any el-span">01</span>
+              <h2 class="el-any el-h2">{copy.text.t0186}</h2>
+              <p class="el-any el-p">{copy.text.t0187}<a class="inline-link el-any el-a" href="https://wa.me/5579999211250" target="_blank" rel="noopener">{copy.text.t0114}</a>.</p>
+            </article>
+            <article class="process-card el-any el-article">
+              <span class="process-icon process-pen el-any el-span" aria-hidden="true"><span class="pen-sheet el-any el-span"></span><span class="pen-line el-any el-span"></span><span class="pen-tip el-any el-span"></span></span>
+              <span class="el-any el-span">02</span>
+              <h2 class="el-any el-h2">{copy.text.t0188}</h2>
+              <p class="el-any el-p">{copy.text.t0189}</p>
+            </article>
+            <article class="process-card el-any el-article">
+              <span class="process-icon process-make el-any el-span" aria-hidden="true"><span class="el-any el-span"></span><span class="el-any el-span"></span><span class="el-any el-span"></span></span>
+              <span class="el-any el-span">03</span>
+              <h2 class="el-any el-h2">{copy.text.t0190}</h2>
+              <p class="el-any el-p">{copy.text.t0191}</p>
+            </article>
+            <article class="process-card el-any el-article">
+              <span class="process-icon process-pack el-any el-span" aria-hidden="true"><span class="pack-item el-any el-span"></span><span class="pack-box el-any el-span"></span><span class="pack-lid el-any el-span"></span></span>
+              <span class="el-any el-span">04</span>
+              <h2 class="el-any el-h2">{copy.text.t0192}</h2>
+              <p class="el-any el-p">{copy.text.t0193}</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card hero-best el-any el-div" aria-label={copy.text.t0194}>
+        <figure class="hero-motion el-any el-figure">
+          <video autoplay="" muted="" loop="" playsinline="" preload="auto" width="960" height="686" poster="assets/products/01-meninas-kit-luxo.svg" aria-label={copy.text.t0195} class="el-any el-video">
+            <source src="assets/hero-kits.mp4" type="video/mp4" class="el-any el-source">
+          </video>
+        </figure>
+        <div class="best-head el-any el-div">
+          <div class="el-any el-div">
+            <span class="best-kicker el-any el-span">{copy.text.t0196}</span>
+            <h2 class="best-title el-any el-h2">{copy.text.t0197}</h2>
+          </div>
+          <span class="best-count el-any el-span">{copy.text.t0198}</span>
+        </div>
+
+        <div class="best-grid el-any el-div">
+          <a class="best-item el-any el-a" href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Quero%20comprar%20o%20Kit%20Festa%20Aventura%203D%20(20%20pe%C3%A7as).%20Meu%20tema%2C%20nome%20e%20idade%3A%20" target="_blank" rel="noopener" aria-label={copy.text.t0199}>
+            <img src="assets/products/03-meninos-aventura.svg" alt={copy.text.t0200} width="560" height="400" class="el-any el-img">
+            <span class="best-info el-any el-span">
+              <b class="el-any el-b">{copy.text.t0201}</b>
+              <small class="el-any el-small">{copy.text.t0202}</small>
+            </span>
+          </a>
+
+          <a class="best-item el-any el-a" href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Quero%20comprar%20o%20Kit%20Lembrancinhas%20Batizado%20%26%20Anjinho%20(15%20pe%C3%A7as).%20Nome%20do%20beb%C3%AA%20e%20data%3A%20" target="_blank" rel="noopener" aria-label={copy.text.t0203}>
+            <img src="assets/products/05-batizado-kit.svg" alt={copy.text.t0204} width="560" height="400" class="el-any el-img">
+            <span class="best-info el-any el-span">
+              <b class="el-any el-b">{copy.text.t0205}</b>
+              <small class="el-any el-small">{copy.text.t0206}</small>
+            </span>
+          </a>
+        </div>
+
+        <a class="best-link el-any el-a" href="catalogo.html">{copy.text.t0207}<span aria-hidden="true" class="el-any el-span">→</span></a>
+      </div>
+
+    </section>
+
+    <section class="home-catalog el-any el-section anchor-catalogo-home" id="catalogo-home">
+      <div class="section-head el-any el-div">
+        <div class="el-any el-div">
+          <span class="pill el-any el-span"><svg viewBox="0 0 24 24" aria-hidden="true" class="el-any el-svg"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-rect"></rect><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-rect"></rect><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-rect"></rect><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-rect"></rect></svg>{copy.text.t0208}</span>
+          <h2 class="el-any el-h2">{copy.text.t0209}</h2>
+          <p class="el-any el-p">{copy.text.t0210}</p>
+        </div>
+      </div>
+      <div class="home-catalog-grid el-any el-div">
+          <a class="home-kit tone-meninas el-any el-a" href="produtos/kit-festa-luxo-meninas.html"><img src="assets/products/01-meninas-kit-luxo.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0042}</b></a>
+          <a class="home-kit tone-meninas el-any el-a" href="produtos/kit-sacolinhas-meninas.html"><img src="assets/products/02-meninas-sacolinhas.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0057}</b></a>
+          <a class="home-kit tone-meninos el-any el-a" href="produtos/kit-festa-aventura-meninos.html"><img src="assets/products/03-meninos-aventura.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0065}</b></a>
+          <a class="home-kit tone-meninos el-any el-a" href="produtos/combo-mesa-meninos.html"><img src="assets/products/04-meninos-combo.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0071}</b></a>
+          <a class="home-kit tone-batizado el-any el-a" href="produtos/kit-lembrancinhas-batizado.html"><img src="assets/products/05-batizado-kit.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0080}</b></a>
+          <a class="home-kit tone-batizado el-any el-a" href="produtos/caixa-padrinhos-batizado.html"><img src="assets/products/06-batizado-padrinhos.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0086}</b></a>
+          <a class="home-kit tone-revelacao el-any el-a" href="produtos/kit-cha-revelacao.html"><img src="assets/products/07-cha-revelacao.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0093}</b></a>
+          <a class="home-kit tone-kit el-any el-a" href="produtos/kit-montagem-facil.html"><img src="assets/products/08-kit-montagem.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0100}</b></a>
+          <a class="home-kit tone-kit el-any el-a" href="produtos/super-kit-festa.html"><img src="assets/products/09-super-kit.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0109}</b></a>
+          <a class="home-kit tone-kit el-any el-a" href="produtos/kit-cineminha.html"><img src="assets/products/10-cineminha.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0119}</b></a>
+          <a class="home-kit tone-meninas el-any el-a" href="produtos/saquinho-ziplock.html"><img src="assets/products/11-ziplock.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0126}</b></a>
+          <a class="home-kit tone-meninos el-any el-a" href="produtos/lousa-magica.html"><img src="assets/products/12-lousa.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0134}</b></a>
+          <a class="home-kit tone-kit el-any el-a" href="produtos/tubete.html"><img src="assets/products/13-tubete.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0141}</b></a>
+          <a class="home-kit tone-meninos el-any el-a" href="produtos/kit-diversao-balde.html"><img src="assets/products/14-balde.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0148}</b></a>
+          <a class="home-kit tone-meninas el-any el-a" href="produtos/caixinhas.html"><img src="assets/products/15-caixinhas.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0155}</b></a>
+          <a class="home-kit tone-kit el-any el-a" href="produtos/filtros-instagram.html"><img src="assets/products/16-filtros.svg" alt="" width="560" height="400" class="el-any el-img"><b class="el-any el-b">{copy.text.t0211}</b></a>
+      </div>
+    </section>
+
+    
+    <section class="composer-section reveal el-any el-section anchor-monte-seu-tema" id="monte-seu-tema">
+      <div class="section-head el-any el-div">
+        <div class="el-any el-div">
+          <span class="pill el-any el-span">{copy.text.t0212}</span>
+          <h2 class="el-any el-h2">{copy.text.t0213}</h2>
+          <p class="el-any el-p">{copy.text.t0214}<a class="inline-link el-any el-a" href="https://wa.me/5579999211250" target="_blank" rel="noopener">{copy.text.t0114}</a>{copy.text.t0215}</p>
+        </div>
+        <div class="composer-badge el-any el-div">{copy.text.t0216}</div>
+      </div>
+
+      <div class="composer el-any el-div">
+        <div class="composer-block composer-block--stickers el-any el-div">
+            <h3 class="el-any el-h3">{copy.text.t0217}</h3>
+            <p class="composer-hint el-any el-p">{copy.text.t0218}</p>
+            <div class="tone-pair el-any el-div">
+              <div class="el-any el-div">
+                <h3 class="el-any el-h3">{copy.text.t0219}</h3>
+                <div class="color-picker el-any el-div anchor-composer-bg-row" id="composer-bg-row" data-color-picker="" data-composer-bg="" role="group" aria-label={copy.text.t0219}>
+                  <button type="button" class="color-dot is-active el-any el-button swatch-e2588a" data-color="#e2588a" data-bg="rosa" aria-label={copy.text.t0220} aria-pressed="true"></button>
+                  <button type="button" class="color-dot el-any el-button swatch-24729e" data-color="#24729e" data-bg="azul" aria-label={copy.text.t0221} aria-pressed="false"></button>
+                  <button type="button" class="color-dot el-any el-button swatch-d2992f" data-color="#d2992f" data-bg="neutro" aria-label={copy.text.t0222} aria-pressed="false"></button>
+                  <button type="button" class="color-dot el-any el-button swatch-7a5ea7" data-color="#7a5ea7" data-bg="lilas" aria-label={copy.text.t0223} aria-pressed="false"></button>
+                  <label class="color-custom el-any el-label">
+                    <input type="color" value="#e2588a" aria-label={copy.text.t0224} class="el-any el-input">
+                    <span class="color-custom-face el-any el-span" aria-hidden="true"></span>
+                    <span class="color-hex el-any el-span">{copy.text.t0225}</span>
+                  </label>
+                </div>
+              </div>
+              <div class="el-any el-div">
+                <h3 class="el-any el-h3">{copy.text.t0226}</h3>
+                <div class="color-picker el-any el-div anchor-composer-color-row" id="composer-color-row" data-color-picker="" data-composer-color="" role="group" aria-label={copy.text.t0226}>
+                  <button type="button" class="color-dot el-swatch is-active el-any el-button swatch-e2588a" data-color="#e2588a" aria-label={copy.text.t0037} aria-pressed="true"></button>
+                  <button type="button" class="color-dot el-swatch el-any el-button swatch-24729e" data-color="#24729e" aria-label={copy.text.t0038} aria-pressed="false"></button>
+                  <button type="button" class="color-dot el-swatch el-any el-button swatch-d2992f" data-color="#d2992f" aria-label={copy.text.t0041} aria-pressed="false"></button>
+                  <button type="button" class="color-dot el-swatch el-any el-button swatch-7a5ea7" data-color="#7a5ea7" aria-label={copy.text.t0040} aria-pressed="false"></button>
+                  <label class="color-custom el-any el-label">
+                    <input type="color" value="#e2588a" aria-label={copy.text.t0227} class="el-any el-input">
+                    <span class="color-custom-face el-any el-span" aria-hidden="true"></span>
+                    <span class="color-hex el-any el-span">{copy.text.t0225}</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="sticker-grid el-any el-div anchor-sticker-grid" id="sticker-grid">
+              <button type="button" class="sticker el-any el-button" draggable="true" data-type="caixa-milk" data-src="assets/stickers/caixa-milk.svg" data-label="Caixa Milk"><img src="assets/stickers/caixa-milk.svg" alt="" class="el-any el-img"><span class="el-any el-span">{copy.text.t0228}</span></button>
+              <button type="button" class="sticker el-any el-button" draggable="true" data-type="caixa-piramide" data-src="assets/stickers/caixa-piramide.svg" data-label="Caixa Pirâmide"><img src="assets/stickers/caixa-piramide.svg" alt="" class="el-any el-img"><span class="el-any el-span">{copy.text.t0229}</span></button>
+              <button type="button" class="sticker el-any el-button" draggable="true" data-type="sacolinha" data-src="assets/stickers/sacolinha.svg" data-label="Sacolinha"><img src="assets/stickers/sacolinha.svg" alt="" class="el-any el-img"><span class="el-any el-span">{copy.text.t0230}</span></button>
+              <button type="button" class="sticker el-any el-button" draggable="true" data-type="laco" data-src="assets/stickers/laco.svg" data-label="Laço"><img src="assets/stickers/laco.svg" alt="" class="el-any el-img"><span class="el-any el-span">{copy.text.t0231}</span></button>
+              <button type="button" class="sticker el-any el-button" draggable="true" data-type="balao" data-src="assets/stickers/balao.svg" data-label="Balão"><img src="assets/stickers/balao.svg" alt="" class="el-any el-img"><span class="el-any el-span">{copy.text.t0232}</span></button>
+              <button type="button" class="sticker el-any el-button" draggable="true" data-type="estrela" data-src="assets/stickers/estrela.svg" data-label="Estrela"><img src="assets/stickers/estrela.svg" alt="" class="el-any el-img"><span class="el-any el-span">{copy.text.t0233}</span></button>
+              <button type="button" class="sticker el-any el-button" draggable="true" data-type="flor" data-src="assets/stickers/flor.svg" data-label="Flor"><img src="assets/stickers/flor.svg" alt="" class="el-any el-img"><span class="el-any el-span">{copy.text.t0234}</span></button>
+              <button type="button" class="sticker el-any el-button" draggable="true" data-type="nuvem" data-src="assets/stickers/nuvem.svg" data-label="Nuvem"><img src="assets/stickers/nuvem.svg" alt="" class="el-any el-img"><span class="el-any el-span">{copy.text.t0235}</span></button>
+              <button type="button" class="sticker el-any el-button" draggable="true" data-type="ursinho" data-src="assets/stickers/ursinho.svg" data-label="Ursinho"><img src="assets/stickers/ursinho.svg" alt="" class="el-any el-img"><span class="el-any el-span">{copy.text.t0236}</span></button>
+            </div>
+            <label class="composer-text el-any el-label"><input id="composer-text" type="text" maxlength="40" placeholder={copy.text.t0237} aria-label={copy.text.t0238} class="el-any el-input anchor-composer-text"></label>
+          </div>
+
+        <div class="composer-main el-any el-div">
+          <div class="composer-stage el-any el-div anchor-composer-stage" id="composer-stage" data-bg="rosa">
+            <div class="stage-hint el-any el-div anchor-stage-hint" id="stage-hint">
+              <span class="el-any el-span">✨</span>
+              <b class="el-any el-b">{copy.text.t0239}</b>
+              <small class="el-any el-small">{copy.text.t0240}</small>
+            </div>
+          </div>
+          <div class="composer-toolbar el-any el-div">
+            <div class="composer-tools el-any el-div">
+              <button type="button" class="tool el-any el-button anchor-composer-undo" id="composer-undo" disabled=""><svg viewBox="0 0 24 24" aria-hidden="true" class="el-any el-svg"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 14 4 9l5-5" class="el-any el-path"></path><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" class="el-any el-path"></path></svg>{copy.text.t0241}</button>
+              <button type="button" class="tool el-any el-button anchor-composer-clear" id="composer-clear" disabled=""><span aria-hidden="true" class="el-any el-span">🗑</span>{copy.text.t0242}</button>
+              <button type="button" class="tool el-any el-button anchor-composer-download" id="composer-download" disabled=""><svg viewBox="0 0 24 24" aria-hidden="true" class="el-any el-svg"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v10" class="el-any el-path"></path><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 10 4 4 4-4" class="el-any el-path"></path><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 18h14" class="el-any el-path"></path></svg>{copy.text.t0243}</button>
+              <p class="composer-download-status el-any el-p anchor-composer-download-status" id="composer-download-status" role="status"></p>
+              <p class="composer-shortcuts el-any el-p">{copy.text.t0244}<br class="el-any el-br">{copy.text.t0245}</p>
+            </div>
+            <p class="composer-note el-any el-p">{copy.text.t0246}<span class="note-heart el-any el-span" aria-hidden="true">♥</span></p>
+            <a class="btn btn-wa el-any el-a anchor-composer-send" id="composer-send" href="#" target="_blank" rel="noopener"><svg class="wa-icon el-any el-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" class="el-any el-path"></path></svg>{copy.text.t0172}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="testimonials-section reveal el-any el-section anchor-depoimentos" id="depoimentos">
+      <div class="section-head el-any el-div">
+        <div class="el-any el-div">
+          <span class="pill el-any el-span">{copy.text.t0247}</span>
+          <h2 class="el-any el-h2">{copy.text.t0248}</h2>
+        </div>
+      </div>
+
+      <div class="testimonials-grid el-any el-div">
+            <article class="testimonial-card el-any el-article">
+              <div class="stars el-any el-div" aria-label={copy.text.t0249}>★★★★★</div>
+              <p class="el-any el-p">{copy.text.t0250}</p>
+              <div class="client-meta el-any el-div">{copy.text.t0251}<span class="el-any el-span">{copy.text.t0252}</span></div>
+            </article>
+            <article class="testimonial-card el-any el-article">
+              <div class="stars el-any el-div" aria-label={copy.text.t0249}>★★★★★</div>
+              <p class="el-any el-p">{copy.text.t0253}</p>
+              <div class="client-meta el-any el-div">{copy.text.t0254}<span class="el-any el-span">{copy.text.t0255}</span></div>
+            </article>
+            <article class="testimonial-card el-any el-article">
+              <div class="stars el-any el-div" aria-label={copy.text.t0249}>★★★★★</div>
+              <p class="el-any el-p">{copy.text.t0256}</p>
+              <div class="client-meta el-any el-div">{copy.text.t0257}<span class="el-any el-span">{copy.text.t0258}</span></div>
+            </article>
+            <article class="testimonial-card el-any el-article">
+              <div class="stars el-any el-div" aria-label={copy.text.t0249}>★★★★★</div>
+              <p class="el-any el-p">{copy.text.t0259}</p>
+              <div class="client-meta el-any el-div">{copy.text.t0260}<span class="el-any el-span">{copy.text.t0261}</span></div>
+            </article>
+            <article class="testimonial-card el-any el-article">
+              <div class="stars el-any el-div" aria-label={copy.text.t0249}>★★★★★</div>
+              <p class="el-any el-p">{copy.text.t0262}</p>
+              <div class="client-meta el-any el-div">{copy.text.t0263}<span class="el-any el-span">{copy.text.t0264}</span></div>
+            </article>
+            <article class="testimonial-card el-any el-article">
+              <div class="stars el-any el-div" aria-label={copy.text.t0249}>★★★★★</div>
+              <p class="el-any el-p">{copy.text.t0265}</p>
+              <div class="client-meta el-any el-div">{copy.text.t0266}<span class="el-any el-span">{copy.text.t0267}</span></div>
+            </article>
+            <article class="testimonial-card el-any el-article">
+              <div class="stars el-any el-div" aria-label={copy.text.t0249}>★★★★★</div>
+              <p class="el-any el-p">{copy.text.t0268}</p>
+              <div class="client-meta el-any el-div">{copy.text.t0269}<span class="el-any el-span">{copy.text.t0270}</span></div>
+            </article>
+            <article class="testimonial-card el-any el-article">
+              <div class="stars el-any el-div" aria-label={copy.text.t0249}>★★★★★</div>
+              <p class="el-any el-p">{copy.text.t0271}</p>
+              <div class="client-meta el-any el-div">{copy.text.t0272}<span class="el-any el-span">{copy.text.t0273}</span></div>
+            </article>
+            <article class="testimonial-card el-any el-article">
+              <div class="stars el-any el-div" aria-label={copy.text.t0249}>★★★★★</div>
+              <p class="el-any el-p">{copy.text.t0274}</p>
+              <div class="client-meta el-any el-div">{copy.text.t0275}<span class="el-any el-span">{copy.text.t0276}</span></div>
+            </article>
+      </div>
+    </section>
+
+    
+    <section class="about-section reveal el-any el-section anchor-quem-somos" id="quem-somos">
+      <div class="about-card el-any el-div">
+        <figure class="about-photo el-any el-figure">
+          <img src="assets/milene.jpg" width="1440" height="1651" alt={copy.text.t0277} class="el-any el-img">
+        </figure>
+        <div class="about-copy el-any el-div">
+          <span class="pill el-any el-span">{copy.text.t0278}</span>
+          <h2 class="el-any el-h2">{copy.text.t0279}</h2>
+          <p class="el-any el-p">{copy.text.t0280}<strong class="el-any el-strong">{copy.text.t0008}</strong>{copy.text.t0281}</p>
+          <p class="el-any el-p">{copy.text.t0282}<a class="inline-link el-any el-a" href="https://instagram.com/atelieespacocriativo__" target="_blank" rel="noopener"><strong class="el-any el-strong">{copy.text.t0011}</strong></a>{copy.text.t0283}</p>
+          <p class="el-any el-p">{copy.text.t0284}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section reveal el-any el-section anchor-faq" id="faq">
+      <div class="section-head el-any el-div">
+        <div class="el-any el-div">
+          <span class="pill el-any el-span">{copy.text.t0285}</span>
+          <h2 class="el-any el-h2">{copy.text.t0286}</h2>
+        </div>
+      </div>
+      <div class="faq-list el-any el-div">
+        <div class="faq-col el-any el-div">
+          <details class="faq-item el-any el-details">
+            <summary class="el-any el-summary">{copy.text.t0287}</summary>
+            <p class="el-any el-p">{copy.text.t0288}</p>
+          </details>
+          <details class="faq-item el-any el-details">
+            <summary class="el-any el-summary">{copy.text.t0289}</summary>
+            <p class="el-any el-p">{copy.text.t0290}</p>
+          </details>
+          <details class="faq-item el-any el-details">
+            <summary class="el-any el-summary">{copy.text.t0291}</summary>
+            <p class="el-any el-p">{copy.text.t0292}</p>
+          </details>
+          <details class="faq-item el-any el-details">
+            <summary class="el-any el-summary">{copy.text.t0293}</summary>
+            <p class="el-any el-p">{copy.text.t0294}</p>
+          </details>
+        </div>
+        <div class="faq-col el-any el-div">
+          <details class="faq-item el-any el-details">
+            <summary class="el-any el-summary">{copy.text.t0295}</summary>
+            <p class="el-any el-p">{copy.text.t0296}</p>
+          </details>
+          <details class="faq-item el-any el-details">
+            <summary class="el-any el-summary">{copy.text.t0297}</summary>
+            <p class="el-any el-p">{copy.text.t0298}</p>
+          </details>
+          <details class="faq-item el-any el-details">
+            <summary class="el-any el-summary">{copy.text.t0299}</summary>
+            <p class="el-any el-p">{copy.text.t0300}</p>
+          </details>
+          <details class="faq-item el-any el-details">
+            <summary class="el-any el-summary">{copy.text.t0301}</summary>
+            <p class="el-any el-p">{copy.text.t0302}</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer el-any el-footer">
+    <div class="wrap footer-inner el-any el-div">
+      <div class="brand-lockup el-any el-div"><a class="brand el-any el-a" href="#inicio"><span class="brand-badge el-any el-span" aria-hidden="true">🎀</span><span class="el-any el-span">{copy.text.t0008}</span></a>
+        <nav class="footer-social el-any el-nav" aria-label={copy.text.t0160}>
+        <a href="https://instagram.com/atelieespacocriativo__" target="_blank" rel="noopener" aria-label={copy.text.t0161} data-tip={copy.text.t0161} data-tip-pos="top" class="el-any el-a has-data-tip"><svg viewBox="0 0 24 24" aria-hidden="true" class="el-any el-svg"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-rect"></rect><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-circle"></circle><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" class="el-any el-circle"></circle></svg></a>
+        <a href="https://wa.me/5579999211250" target="_blank" rel="noopener" aria-label={copy.text.t0114} data-tip={copy.text.t0114} data-tip-pos="top" class="el-any el-a has-data-tip"><svg viewBox="0 0 24 24" aria-hidden="true" class="el-any el-svg"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.86c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.28.64-.41 1.02-.41.12 0 .23 0 .33.01.3.01.44.03.64.49.24.57.82 1.98.89 2.12.07.15.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.3-.12.57.16.28.7 1.16 1.51 1.88 1.04.92 1.91 1.21 2.18 1.35.28.14.44.12.6-.07.16-.2.7-.81.88-1.09.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z" class="el-any el-path"></path></svg></a>
+      </nav>
+      </div>
+      <div class="footer-note el-any el-div"><p class="footer-slogan el-any el-p">{copy.text.t0162}</p><p class="footer-copy el-any el-p">© <span id="year" class="el-any el-span anchor-year"></span>{copy.text.t0163}</p></div>
+    </div>
+  </footer>
+
+  <CartPanel />
+
+  <button class="cart-dock el-any el-button anchor-cart-dock has-data-tip" type="button" id="cart-dock" data-tip={copy.text.t0021} aria-label={copy.text.t0020}><svg viewBox="0 0 24 24" aria-hidden="true" class="el-any el-svg"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2" class="el-any el-path"></path><circle cx="10" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-circle"></circle><circle cx="17" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8" class="el-any el-circle"></circle></svg><span class="cart-count el-any el-span anchor-cart-dock-count" id="cart-dock-count" hidden="">0</span></button>
+<a class="to-top el-any el-a anchor-to-top" id="to-top" href="#conteudo" hidden="" aria-label={copy.text.t0173}><svg class="to-top-icon el-any el-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 14 6-6 6 6" class="el-any el-path"></path></svg><span class="to-label el-any el-span">{copy.text.t0173}</span></a>
+
+  <a class="wa-float js-order-wa el-any el-a" href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label={copy.text.t0174}>
+    <svg class="wa-icon el-any el-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" class="el-any el-path"></path></svg><span class="wa-label el-any el-span">{copy.text.t0175}</span>
+  </a>
+
+
+
+</ShopLayout>

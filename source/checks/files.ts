@@ -1,7 +1,7 @@
 import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const skippedDirectoryNames = new Set([".git", "coverage", "dist", "node_modules"]);
+const skippedDirectoryNames = new Set([".astro", ".git", "coverage", "dist", "node_modules"]);
 
 export function listFiles(root: string): readonly string[] {
   const found: string[] = [];

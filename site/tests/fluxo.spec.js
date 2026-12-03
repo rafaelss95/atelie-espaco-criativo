@@ -2,14 +2,15 @@ const { test, expect } = require("@playwright/test");
 
 async function freeze(page) {
   await page.addStyleTag({
-    content: "*,*::before,*::after{animation:none!important;transition:none!important}.snow{display:none!important}html,body{height:auto!important;max-height:none!important;overflow:visible!important}.header,.footer{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important}main{position:relative!important;inset:auto!important;overflow:visible!important;height:auto!important;padding-top:0!important;padding-bottom:0!important}@media (max-width:45rem){main{padding-bottom:6.5rem!important}}",
+    content:
+      "*,*::before,*::after{animation:none!important;transition:none!important}.snow{display:none!important}html,body{height:auto!important;max-height:none!important;overflow:visible!important}.header,.footer{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important}main{position:relative!important;inset:auto!important;overflow:visible!important;height:auto!important;padding-top:0!important;padding-bottom:0!important}@media (max-width:45rem){main{padding-bottom:6.5rem!important}}",
   });
   await page.evaluate(async () => {
     document.querySelectorAll("video").forEach((video) => {
       video.pause();
       try {
         video.currentTime = 0;
-      } catch (error) {
+      } catch {
         /* o quadro parado já basta para o screenshot */
       }
     });
@@ -19,7 +20,10 @@ async function freeze(page) {
 
 test.beforeEach(async ({ page }, testInfo) => {
   const theme = testInfo.project.name.includes("escuro") ? "dark" : "light";
-  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: theme === "dark" ? "dark" : "light" });
+  await page.emulateMedia({
+    reducedMotion: "reduce",
+    colorScheme: theme === "dark" ? "dark" : "light",
+  });
   await page.addInitScript((chosen) => {
     localStorage.setItem("atelie-theme", chosen);
     localStorage.removeItem("atelie-cart");
@@ -44,7 +48,10 @@ test("home, catálogo, ficha, carrinho, cupom, frete e WhatsApp", async ({ page 
   await page.goto("/produtos/kit-sacolinhas-meninas.html");
   await freeze(page);
   await expect(page.locator("h1")).toHaveText("Kit Sacolinhas Personalizadas");
-  await page.locator(".product-art-live").waitFor({ state: "attached", timeout: 8000 }).catch(() => {});
+  await page
+    .locator(".product-art-live")
+    .waitFor({ state: "attached", timeout: 8000 })
+    .catch(() => {});
   await freeze(page);
   await expect(page).toHaveScreenshot("ficha.png", { fullPage: true });
 
@@ -68,12 +75,16 @@ test("home, catálogo, ficha, carrinho, cupom, frete e WhatsApp", async ({ page 
   await expect(cart.locator(".price-strike")).toHaveText("R$ 79");
   await expect(cart.locator(".cart-total strong")).toHaveText("R$ 75,05");
   const freight = cart.locator("#freight-form");
-  await expect.poll(async () => cart.evaluate(() => {
-    const form = document.querySelector("#freight-form");
-    const total = document.querySelector(".cart-total");
-    if (!form || !total) return false;
-    return Boolean(form.compareDocumentPosition(total) & Node.DOCUMENT_POSITION_FOLLOWING);
-  })).toBe(true);
+  await expect
+    .poll(async () =>
+      cart.evaluate(() => {
+        const form = document.querySelector("#freight-form");
+        const total = document.querySelector(".cart-total");
+        if (!form || !total) return false;
+        return Boolean(form.compareDocumentPosition(total) & Node.DOCUMENT_POSITION_FOLLOWING);
+      }),
+    )
+    .toBe(true);
 
   await freight.locator("input").fill("49010000");
   await freight.locator("button[type=submit]").click();
