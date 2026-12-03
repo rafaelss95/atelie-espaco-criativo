@@ -50,13 +50,18 @@ function evaluateSlice(text: string, start: number): string {
   const end = Math.min(text.length, start + EVALUATE_SOURCE_WINDOW);
   for (let index = start; index < end; index += 1) {
     const character = text.charAt(index);
-    if (character === "(") {
-      depth += 1;
-      opened = true;
-    } else if (character === ")") {
-      depth -= 1;
-      if (opened && depth === 0) {
-        return text.slice(start, index + 1);
+    switch (character) {
+      case "(": {
+        depth += 1;
+        opened = true;
+        break;
+      }
+      case ")": {
+        depth -= 1;
+        if (opened && depth === 0) {
+          return text.slice(start, index + 1);
+        }
+        break;
       }
     }
   }

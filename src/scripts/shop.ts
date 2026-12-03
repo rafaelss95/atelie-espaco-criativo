@@ -1105,13 +1105,31 @@ function startShop() {
           element.style.top = `${item.y}%`;
           select(item.id);
           updateSend();
-        } else if (event.key === "Delete" || event.key === "Backspace") {
-          event.preventDefault();
-          removeItem(item);
-        } else if (event.key === "+" || event.key === "=") {
-          scaleItem(item, SCALE_STEP);
-        } else if (event.key === "-") {
-          scaleItem(item, SCALE_STEP_DOWN);
+        } else {
+          switch (event.key) {
+            case "Delete": {
+              event.preventDefault();
+              removeItem(item);
+              break;
+            }
+            case "Backspace": {
+              event.preventDefault();
+              removeItem(item);
+              break;
+            }
+            case "+": {
+              scaleItem(item, SCALE_STEP);
+              break;
+            }
+            case "=": {
+              scaleItem(item, SCALE_STEP);
+              break;
+            }
+            case "-": {
+              scaleItem(item, SCALE_STEP_DOWN);
+              break;
+            }
+          }
         }
       });
       actions.addEventListener("click", (event) => {
@@ -2192,38 +2210,40 @@ function startShop() {
     if (!data || typeof data !== "object") {
       return null;
     }
-    if (source === "viacep") {
-      if (data.erro) {
-        return null;
+    switch (source) {
+      case "viacep": {
+        if (data.erro) {
+          return null;
+        }
+        return {
+          logradouro: data.logradouro || "",
+          bairro: data.bairro || "",
+          cidade: data.localidade || "",
+          estado: data.uf || "",
+        };
       }
-      return {
-        logradouro: data.logradouro || "",
-        bairro: data.bairro || "",
-        cidade: data.localidade || "",
-        estado: data.uf || "",
-      };
-    }
-    if (source === "brasilapi") {
-      if (!(data.city || data.state)) {
-        return null;
+      case "brasilapi": {
+        if (!(data.city || data.state)) {
+          return null;
+        }
+        return {
+          logradouro: data.street || "",
+          bairro: data.neighborhood || "",
+          cidade: data.city || "",
+          estado: data.state || "",
+        };
       }
-      return {
-        logradouro: data.street || "",
-        bairro: data.neighborhood || "",
-        cidade: data.city || "",
-        estado: data.state || "",
-      };
-    }
-    if (source === "opencep") {
-      if (data.error || !(data.localidade || data.uf)) {
-        return null;
+      case "opencep": {
+        if (data.error || !(data.localidade || data.uf)) {
+          return null;
+        }
+        return {
+          logradouro: data.logradouro || "",
+          bairro: data.bairro || "",
+          cidade: data.localidade || "",
+          estado: data.uf || "",
+        };
       }
-      return {
-        logradouro: data.logradouro || "",
-        bairro: data.bairro || "",
-        cidade: data.localidade || "",
-        estado: data.uf || "",
-      };
     }
     if (!(data.cidade || data.estado)) {
       return null;
@@ -2345,18 +2365,32 @@ function startShop() {
   customSelectList?.addEventListener("keydown", (event) => {
     const options = [...customSelectList.querySelectorAll('[role="option"]')];
     const index = options.indexOf(document.activeElement);
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeCustomSelect();
-    } else if (event.key === "ArrowDown") {
-      event.preventDefault();
-      options[Math.min(options.length - 1, index + 1)]?.focus();
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      options[Math.max(0, index - 1)]?.focus();
-    } else if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      chooseCustomOption(document.activeElement);
+    switch (event.key) {
+      case "Escape": {
+        event.preventDefault();
+        closeCustomSelect();
+        break;
+      }
+      case "ArrowDown": {
+        event.preventDefault();
+        options[Math.min(options.length - 1, index + 1)]?.focus();
+        break;
+      }
+      case "ArrowUp": {
+        event.preventDefault();
+        options[Math.max(0, index - 1)]?.focus();
+        break;
+      }
+      case "Enter": {
+        event.preventDefault();
+        chooseCustomOption(document.activeElement);
+        break;
+      }
+      case " ": {
+        event.preventDefault();
+        chooseCustomOption(document.activeElement);
+        break;
+      }
     }
   });
   document.addEventListener("click", (event) => {
@@ -3237,12 +3271,19 @@ function startShop() {
     }
     const d = max - min;
     let h = 0;
-    if (max === r) {
-      h = ((g - b) / d) % HUE_SECTOR_COUNT;
-    } else if (max === g) {
-      h = (b - r) / d + HUE_GREEN_SHIFT;
-    } else {
-      h = (r - g) / d + HUE_BLUE_SHIFT;
+    switch (max) {
+      case r: {
+        h = ((g - b) / d) % HUE_SECTOR_COUNT;
+        break;
+      }
+      case g: {
+        h = (b - r) / d + HUE_GREEN_SHIFT;
+        break;
+      }
+      case b: {
+        h = (r - g) / d + HUE_BLUE_SHIFT;
+        break;
+      }
     }
     h *= HUE_DEGREES_PER_SECTOR;
     return h < 0 ? h + FULL_CIRCLE_IN_DEGREES : h;
@@ -3560,114 +3601,142 @@ function startShop() {
     mark.setAttribute("class", "art-theme-mark");
     mark.setAttribute("data-kind", kind);
     mark.setAttribute("transform", copy.text.t0575);
-    if (kind === "jardim") {
-      [
-        [GARDEN_LEFT_X_IN_PIXELS, GARDEN_LEFT_Y_IN_PIXELS, "#7da35a", "#e2588a"],
-        [0, GARDEN_CENTER_Y_IN_PIXELS, "#8fb56a", "#f4a0bb"],
-        [GARDEN_RIGHT_X_IN_PIXELS, GARDEN_RIGHT_Y_IN_PIXELS, "#6d9450", "#d2992f"],
-      ].forEach(([x, y, leaf, petal]) => {
-        addCircle(svg, mark, x, y + GARDEN_LEAF_DROP_IN_PIXELS, GARDEN_LEAF_RADIUS_IN_PIXELS, leaf);
+    switch (kind) {
+      case "jardim": {
+        [
+          [GARDEN_LEFT_X_IN_PIXELS, GARDEN_LEFT_Y_IN_PIXELS, "#7da35a", "#e2588a"],
+          [0, GARDEN_CENTER_Y_IN_PIXELS, "#8fb56a", "#f4a0bb"],
+          [GARDEN_RIGHT_X_IN_PIXELS, GARDEN_RIGHT_Y_IN_PIXELS, "#6d9450", "#d2992f"],
+        ].forEach(([x, y, leaf, petal]) => {
+          addCircle(
+            svg,
+            mark,
+            x,
+            y + GARDEN_LEAF_DROP_IN_PIXELS,
+            GARDEN_LEAF_RADIUS_IN_PIXELS,
+            leaf,
+          );
+          addCircle(
+            svg,
+            mark,
+            x - GARDEN_PETAL_OFFSET_IN_PIXELS,
+            y,
+            GARDEN_PETAL_RADIUS_IN_PIXELS,
+            petal,
+          );
+          addCircle(
+            svg,
+            mark,
+            x + GARDEN_PETAL_OFFSET_IN_PIXELS,
+            y,
+            GARDEN_PETAL_RADIUS_IN_PIXELS,
+            petal,
+          );
+          addCircle(
+            svg,
+            mark,
+            x,
+            y - GARDEN_PETAL_OFFSET_IN_PIXELS,
+            GARDEN_PETAL_RADIUS_IN_PIXELS,
+            petal,
+          );
+          addCircle(svg, mark, x, y, GARDEN_CENTER_RADIUS_IN_PIXELS, "#fff4cd");
+        });
+        break;
+      }
+      case "princesa": {
+        const crown = svgNode(svg, "path");
+        crown.setAttribute("d", copy.text.t0576);
+        crown.setAttribute("fill", "#e6b559");
+        mark.appendChild(crown);
         addCircle(
           svg,
           mark,
-          x - GARDEN_PETAL_OFFSET_IN_PIXELS,
-          y,
-          GARDEN_PETAL_RADIUS_IN_PIXELS,
-          petal,
+          PRINCESS_LEFT_X_IN_PIXELS,
+          PRINCESS_GEM_Y_IN_PIXELS,
+          PRINCESS_GEM_RADIUS_IN_PIXELS,
+          "#e2588a",
+        );
+        addCircle(svg, mark, 0, 0, PRINCESS_CENTER_RADIUS_IN_PIXELS, "#fffdfb");
+        addCircle(
+          svg,
+          mark,
+          PRINCESS_RIGHT_X_IN_PIXELS,
+          PRINCESS_GEM_Y_IN_PIXELS,
+          PRINCESS_GEM_RADIUS_IN_PIXELS,
+          "#e2588a",
+        );
+        break;
+      }
+      case "safari": {
+        addCircle(svg, mark, 0, SAFARI_FACE_Y_IN_PIXELS, SAFARI_FACE_RADIUS_IN_PIXELS, "#c9843a");
+        [
+          [SAFARI_SPOT_LEFT_X_IN_PIXELS, SAFARI_SPOT_LEFT_Y_IN_PIXELS],
+          [SAFARI_SPOT_TOP_LEFT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
+          [SAFARI_SPOT_TOP_RIGHT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
+          [SAFARI_SPOT_RIGHT_X_IN_PIXELS, SAFARI_SPOT_RIGHT_Y_IN_PIXELS],
+        ].forEach(([x, y]) => addCircle(svg, mark, x, y, SAFARI_SPOT_RADIUS_IN_PIXELS, "#8d5a24"));
+        const leaf = svgNode(svg, "path");
+        leaf.setAttribute("d", copy.text.t0577);
+        leaf.setAttribute("fill", "#6d9450");
+        mark.appendChild(leaf);
+        break;
+      }
+      case "dinossauro": {
+        const dino = svgNode(svg, "path");
+        dino.setAttribute("d", copy.text.t0578);
+        dino.setAttribute("fill", "#7da35a");
+        mark.appendChild(dino);
+        addCircle(svg, mark, DINO_EYE_X_IN_PIXELS, 0, DINO_EYE_RADIUS_IN_PIXELS, "#3a2430");
+        break;
+      }
+      case "unicornio": {
+        const horn = svgNode(svg, "path");
+        horn.setAttribute("d", copy.text.t0579);
+        horn.setAttribute("fill", "#e6b559");
+        mark.appendChild(horn);
+        addCircle(
+          svg,
+          mark,
+          UNICORN_LEFT_X_IN_PIXELS,
+          UNICORN_LEFT_Y_IN_PIXELS,
+          UNICORN_LEFT_RADIUS_IN_PIXELS,
+          "#d7c4ef",
         );
         addCircle(
           svg,
           mark,
-          x + GARDEN_PETAL_OFFSET_IN_PIXELS,
-          y,
-          GARDEN_PETAL_RADIUS_IN_PIXELS,
-          petal,
+          UNICORN_RIGHT_X_IN_PIXELS,
+          UNICORN_RIGHT_Y_IN_PIXELS,
+          UNICORN_RIGHT_RADIUS_IN_PIXELS,
+          "#f4a0bb",
         );
-        addCircle(
-          svg,
-          mark,
-          x,
-          y - GARDEN_PETAL_OFFSET_IN_PIXELS,
-          GARDEN_PETAL_RADIUS_IN_PIXELS,
-          petal,
-        );
-        addCircle(svg, mark, x, y, GARDEN_CENTER_RADIUS_IN_PIXELS, "#fff4cd");
-      });
-    } else if (kind === "princesa") {
-      const crown = svgNode(svg, "path");
-      crown.setAttribute("d", copy.text.t0576);
-      crown.setAttribute("fill", "#e6b559");
-      mark.appendChild(crown);
-      addCircle(
-        svg,
-        mark,
-        PRINCESS_LEFT_X_IN_PIXELS,
-        PRINCESS_GEM_Y_IN_PIXELS,
-        PRINCESS_GEM_RADIUS_IN_PIXELS,
-        "#e2588a",
-      );
-      addCircle(svg, mark, 0, 0, PRINCESS_CENTER_RADIUS_IN_PIXELS, "#fffdfb");
-      addCircle(
-        svg,
-        mark,
-        PRINCESS_RIGHT_X_IN_PIXELS,
-        PRINCESS_GEM_Y_IN_PIXELS,
-        PRINCESS_GEM_RADIUS_IN_PIXELS,
-        "#e2588a",
-      );
-    } else if (kind === "safari") {
-      addCircle(svg, mark, 0, SAFARI_FACE_Y_IN_PIXELS, SAFARI_FACE_RADIUS_IN_PIXELS, "#c9843a");
-      [
-        [SAFARI_SPOT_LEFT_X_IN_PIXELS, SAFARI_SPOT_LEFT_Y_IN_PIXELS],
-        [SAFARI_SPOT_TOP_LEFT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
-        [SAFARI_SPOT_TOP_RIGHT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
-        [SAFARI_SPOT_RIGHT_X_IN_PIXELS, SAFARI_SPOT_RIGHT_Y_IN_PIXELS],
-      ].forEach(([x, y]) => addCircle(svg, mark, x, y, SAFARI_SPOT_RADIUS_IN_PIXELS, "#8d5a24"));
-      const leaf = svgNode(svg, "path");
-      leaf.setAttribute("d", copy.text.t0577);
-      leaf.setAttribute("fill", "#6d9450");
-      mark.appendChild(leaf);
-    } else if (kind === "dinossauro") {
-      const dino = svgNode(svg, "path");
-      dino.setAttribute("d", copy.text.t0578);
-      dino.setAttribute("fill", "#7da35a");
-      mark.appendChild(dino);
-      addCircle(svg, mark, DINO_EYE_X_IN_PIXELS, 0, DINO_EYE_RADIUS_IN_PIXELS, "#3a2430");
-    } else if (kind === "unicornio") {
-      const horn = svgNode(svg, "path");
-      horn.setAttribute("d", copy.text.t0579);
-      horn.setAttribute("fill", "#e6b559");
-      mark.appendChild(horn);
-      addCircle(
-        svg,
-        mark,
-        UNICORN_LEFT_X_IN_PIXELS,
-        UNICORN_LEFT_Y_IN_PIXELS,
-        UNICORN_LEFT_RADIUS_IN_PIXELS,
-        "#d7c4ef",
-      );
-      addCircle(
-        svg,
-        mark,
-        UNICORN_RIGHT_X_IN_PIXELS,
-        UNICORN_RIGHT_Y_IN_PIXELS,
-        UNICORN_RIGHT_RADIUS_IN_PIXELS,
-        "#f4a0bb",
-      );
-      const star = svgNode(svg, "path");
-      star.setAttribute("d", copy.text.t0580);
-      star.setAttribute("fill", "#fff4cd");
-      mark.appendChild(star);
-    } else if (kind === "heroi") {
-      const shield = svgNode(svg, "path");
-      shield.setAttribute("d", copy.text.t0581);
-      shield.setAttribute("fill", "#24729e");
-      mark.appendChild(shield);
-      const star = svgNode(svg, "path");
-      star.setAttribute("d", copy.text.t0582);
-      star.setAttribute("fill", "#fff4cd");
-      mark.appendChild(star);
-    } else {
+        const star = svgNode(svg, "path");
+        star.setAttribute("d", copy.text.t0580);
+        star.setAttribute("fill", "#fff4cd");
+        mark.appendChild(star);
+        break;
+      }
+      case "heroi": {
+        const shield = svgNode(svg, "path");
+        shield.setAttribute("d", copy.text.t0581);
+        shield.setAttribute("fill", "#24729e");
+        mark.appendChild(shield);
+        const star = svgNode(svg, "path");
+        star.setAttribute("d", copy.text.t0582);
+        star.setAttribute("fill", "#fff4cd");
+        mark.appendChild(star);
+        break;
+      }
+    }
+    if (
+      kind !== "jardim" &&
+      kind !== "princesa" &&
+      kind !== "safari" &&
+      kind !== "dinossauro" &&
+      kind !== "unicornio" &&
+      kind !== "heroi"
+    ) {
       const star = svgNode(svg, "path");
       star.setAttribute("d", copy.text.t0583);
       star.setAttribute("fill", "#e6b559");

@@ -162,13 +162,11 @@ function codeWithoutStrings(text: string): string {
         stack.push("{");
         result += character;
         continue;
-      }
-      if (character === "}") {
+      } else if (character === "}") {
         stack.pop();
         result += " ";
         continue;
-      }
-      if (character === '"' || character === "'" || character === "`") {
+      } else if (character === '"' || character === "'" || character === "`") {
         stack.push(character);
         result += " ";
         continue;
@@ -181,8 +179,7 @@ function codeWithoutStrings(text: string): string {
         index += 1;
         result += "  ";
         continue;
-      }
-      if (character === quote) {
+      } else if (character === quote) {
         stack.pop();
       }
       result += " ";

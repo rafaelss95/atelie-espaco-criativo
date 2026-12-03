@@ -42,23 +42,25 @@ export function cssDepthProblems(filePath: string, text: string): readonly strin
       buffer += " ";
       continue;
     }
-    if (character === "{") {
-      const selector = buffer.trim();
-      buffer = "";
-      const own = selector.startsWith("@") ? 0 : deepestSelector(selector);
-      const depth = parentDepth(parents) + own;
-      if (own > 0 && depth > maximumDepth) {
-        problems.push(`${filePath} selector is nested ${String(depth)} levels deep`);
+    switch (character) {
+      case "{": {
+        const selector = buffer.trim();
+        buffer = "";
+        const own = selector.startsWith("@") ? 0 : deepestSelector(selector);
+        const depth = parentDepth(parents) + own;
+        if (own > 0 && depth > maximumDepth) {
+          problems.push(`${filePath} selector is nested ${String(depth)} levels deep`);
+        }
+        parents.push(own);
+        index += 1;
+        continue;
       }
-      parents.push(own);
-      index += 1;
-      continue;
-    }
-    if (character === "}") {
-      parents.pop();
-      buffer = "";
-      index += 1;
-      continue;
+      case "}": {
+        parents.pop();
+        buffer = "";
+        index += 1;
+        continue;
+      }
     }
     buffer += character;
     index += 1;

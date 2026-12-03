@@ -34,10 +34,18 @@ export function stripJsonComments(text: string): string {
       result += current;
       if (escaped) {
         escaped = false;
-      } else if (current === "\\") {
-        escaped = true;
-      } else if (current === '"') {
-        inString = false;
+        index += 1;
+        continue;
+      }
+      switch (current) {
+        case "\\": {
+          escaped = true;
+          break;
+        }
+        case '"': {
+          inString = false;
+          break;
+        }
       }
       index += 1;
       continue;

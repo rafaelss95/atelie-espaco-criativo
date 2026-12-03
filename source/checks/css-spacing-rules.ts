@@ -173,8 +173,7 @@ function readUntilBraceOrSemicolon(text: string, index: number): number {
       if (character === "\\") {
         cursor += COMMENT_MARK_LENGTH;
         continue;
-      }
-      if (character === quote) {
+      } else if (character === quote) {
         quote = "";
       }
       cursor += 1;
@@ -208,8 +207,7 @@ function matchingBrace(text: string, open: number): number {
       if (character === "\\") {
         cursor += COMMENT_MARK_LENGTH;
         continue;
-      }
-      if (character === quote) {
+      } else if (character === quote) {
         quote = "";
       }
       cursor += 1;
@@ -225,13 +223,17 @@ function matchingBrace(text: string, open: number): number {
       cursor = end === -1 ? text.length : end + COMMENT_MARK_LENGTH;
       continue;
     }
-    if (character === "{") {
-      depth += 1;
-    }
-    if (character === "}") {
-      depth -= 1;
-      if (depth === 0) {
-        return cursor;
+    switch (character) {
+      case "{": {
+        depth += 1;
+        break;
+      }
+      case "}": {
+        depth -= 1;
+        if (depth === 0) {
+          return cursor;
+        }
+        break;
       }
     }
     cursor += 1;

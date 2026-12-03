@@ -339,13 +339,11 @@ function collectSelectors(text: string): readonly string[] {
       }
       frames.push(next);
       continue;
-    }
-    if (character === "}") {
+    } else if (character === "}") {
       frames.pop();
       buffer = "";
       continue;
-    }
-    if (character === ";" && currentFrame(frames) !== FrameKind.Rule) {
+    } else if (character === ";" && currentFrame(frames) !== FrameKind.Rule) {
       buffer = "";
       continue;
     }
@@ -406,13 +404,11 @@ function splitTopLevel(text: string, separator: string): string[] {
       depth += 1;
       buffer += character;
       continue;
-    }
-    if (character === ")") {
+    } else if (character === ")") {
       depth -= 1;
       buffer += character;
       continue;
-    }
-    if (character === separator && depth === 0) {
+    } else if (character === separator && depth === 0) {
       if (buffer.trim().length > 0) {
         parts.push(buffer);
       }
@@ -432,25 +428,27 @@ function splitCompounds(selector: string): string[] {
   let buffer = "";
   let depth = 0;
   for (const character of selector) {
-    if (character === "(") {
-      depth += 1;
-      buffer += character;
-      continue;
-    }
-    if (character === ")") {
-      depth -= 1;
-      buffer += character;
-      continue;
-    }
-    if (character === "[") {
-      depth += 1;
-      buffer += character;
-      continue;
-    }
-    if (character === "]") {
-      depth -= 1;
-      buffer += character;
-      continue;
+    switch (character) {
+      case "(": {
+        depth += 1;
+        buffer += character;
+        continue;
+      }
+      case ")": {
+        depth -= 1;
+        buffer += character;
+        continue;
+      }
+      case "[": {
+        depth += 1;
+        buffer += character;
+        continue;
+      }
+      case "]": {
+        depth -= 1;
+        buffer += character;
+        continue;
+      }
     }
     const isCombinator = character === ">" || character === "+" || character === "~";
     if (depth === 0 && (isCombinator || /\s/u.test(character))) {
@@ -597,10 +595,15 @@ function readPseudo(text: string, start: number): PseudoRead | null {
   index += 1;
   while (index < text.length && depth > 0) {
     const character = text.charAt(index);
-    if (character === "(") {
-      depth += 1;
-    } else if (character === ")") {
-      depth -= 1;
+    switch (character) {
+      case "(": {
+        depth += 1;
+        break;
+      }
+      case ")": {
+        depth -= 1;
+        break;
+      }
     }
     index += 1;
   }

@@ -458,6 +458,41 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("slides the cart edge apart"))).toBe(true);
     expect(problems.some((problem) => problem.includes("before the slide ends"))).toBe(true);
   });
+  test("rejects default and an equality chain that is not a switch", () => {
+    const root = writeTree({
+      "sample.ts": [
+        "function read(kind: string): string {",
+        "  switch (kind) {",
+        "    default:",
+        "      return kind;",
+        "  }",
+        "}",
+        "function choose(kind: string): string {",
+        '  if (kind === "a") {',
+        '    return "a";',
+        '  } else if (kind === "b") {',
+        '    return "b";',
+        "  }",
+        '  return "";',
+        "}",
+        "function paint(mode: string): string {",
+        '  let label = "";',
+        '  if (mode === "red") {',
+        '    label = "warm";',
+        "  }",
+        '  if (mode === "blue") {',
+        '    label = "cool";',
+        "  }",
+        "  return label;",
+        "}",
+        "",
+      ].join("\n"),
+    });
+    const problems = checkSourceRules(root);
+    expect(problems.some((problem) => problem.includes("uses default"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("instead of switch"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("separate if statements"))).toBe(true);
+  });
   test("rejects a quantity named after its value or missing a unit", () => {
     const namedAfterValue = writeTree({
       "sample.ts": "const numberThree = 3;\nconst three = 3;\nconst value3 = 3;\n",

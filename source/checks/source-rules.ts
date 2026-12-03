@@ -5,6 +5,7 @@ import {
   formatterBlankLineProblems,
 } from "#source/checks/blank-line-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
+import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks/css-rules.ts";
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
@@ -40,6 +41,7 @@ export function checkSourceRules(root: string): readonly string[] {
     }
     problems.push(...abbreviationProblems(filePath, text));
     problems.push(...blankLineInsideFunctionProblems(filePath, text));
+    problems.push(...controlFlowProblems(filePath, text));
     problems.push(...hrefProblems(filePath, text));
     problems.push(...valueProblems(filePath, text));
     problems.push(...cartMotionProblems(filePath, text));

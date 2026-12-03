@@ -118,6 +118,14 @@
     // because object key order stays until the alphabetical pass compares the screenshots
     "sort-keys": "off",
     "typescript/consistent-type-definitions": ["error", "type"],
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      {
+        "allowDefaultCaseForExhaustiveSwitch": false,
+        "considerDefaultExhaustiveForUnions": false,
+        "requireDefaultForNonUnion": false
+      }
+    ],
     // because a missing index is any negative result
     "unicorn/consistent-existence-index-check": "off",
     // because moving a helper out of startShop is the module split
