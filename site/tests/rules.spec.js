@@ -58,7 +58,7 @@ test("o site não mostra flocos de neve", async ({ page }, information) => {
 });
 
 test.describe("regras determinísticas", () => {
-  test.beforeEach((_fixtures, information) => {
+  test.beforeEach(({ page: _page }, information) => {
     test.skip(information.project.name !== "desktop-claro", "roda uma vez");
   });
 
@@ -1539,6 +1539,114 @@ test.describe("responsividade", () => {
     expect(mid).toBeLessThanOrEqual(8);
     await edge.click();
     await expect(page.locator("#cart-panel")).toBeHidden();
+  });
+
+  test("o botão de tema mostra o modo claro e o modo escuro", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+    await page.goto("/");
+    const light = page.locator(".theme-label-light");
+    const dark = page.locator(".theme-label-dark");
+    await expect(light).toBeVisible();
+    await expect(light).toHaveText("Modo claro");
+    await expect(dark).toBeHidden();
+    await page.locator("#theme-toggle").click();
+    await expect(dark).toBeVisible();
+    await expect(dark).toHaveText("Modo escuro");
+    await expect(light).toBeHidden();
+  });
+
+  test("a lousa escreve só dentro do quadro", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+    await page.goto("/#monte-seu-tema");
+    await expect(page.locator("#composer-text")).toHaveCount(0);
+    const field = page.locator("#composer-stage .item-text");
+    await expect(field).toBeVisible();
+    const look = await field.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const stage = document.getElementById("composer-stage").getBoundingClientRect();
+      const box = node.getBoundingClientRect();
+      return {
+        background: style.backgroundColor,
+        borderStyle: style.borderTopStyle,
+        inside:
+          box.left >= stage.left - 1 &&
+          box.right <= stage.right + 1 &&
+          box.top >= stage.top - 1 &&
+          box.bottom <= stage.bottom + 1,
+        placeholder: getComputedStyle(node, "::before").content,
+      };
+    });
+    expect(look.borderStyle).toBe("dotted");
+    expect(look.background).not.toBe("rgb(255, 255, 255)");
+    expect(look.inside).toBeTruthy();
+    expect(look.placeholder).toContain("Escreva no quadro");
+    await field.click();
+    await page.keyboard.type("Ana");
+    await expect(field).toHaveText("Ana");
+  });
+
+  test("os passos 01 a 04 e o carrinho têm animação", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+    await page.goto("/");
+    const names = await page.evaluate(() => {
+      const found = [];
+      for (const sheet of document.styleSheets) {
+        let rules;
+        try {
+          rules = sheet.cssRules;
+        } catch {
+          continue;
+        }
+        for (const rule of rules) {
+          if (rule.type === CSSRule.KEYFRAMES_RULE) found.push(rule.name);
+        }
+      }
+      return found;
+    });
+    expect(names).toEqual(
+      expect.arrayContaining([
+        "processTravel",
+        "pickCard",
+        "penLine",
+        "layerIn",
+        "packItem",
+        "cartIn",
+      ]),
+    );
+    const running = await page
+      .locator(".process-pick span")
+      .first()
+      .evaluate((node) => {
+        return getComputedStyle(node).animationName;
+      });
+    expect(running).toBe("pickCard");
+  });
+
+  test("escolher uma cor anima e respeita reduced motion", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+    await page.goto("/#monte-seu-tema");
+    const dot = page.locator("#composer-color-row .color-dot").nth(1);
+    await dot.click();
+    await expect(dot).toHaveAttribute("aria-pressed", "true");
+    await expect
+      .poll(async () => dot.evaluate((node) => getComputedStyle(node).animationName))
+      .toBe("colorSelect");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const quiet = page.locator("#composer-color-row .color-dot").nth(1);
+    await quiet.click();
+    await expect
+      .poll(async () => quiet.evaluate((node) => getComputedStyle(node).animationName))
+      .toBe("none");
+  });
+
+  test("um botão desabilitado usa cursor not-allowed", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+    await page.goto("/");
+    const cursor = await page
+      .locator("#composer-undo")
+      .evaluate((node) => getComputedStyle(node).cursor);
+    expect(cursor).toBe("not-allowed");
   });
 
   test("a ficha tem seis temas com ícone centralizado", async ({ page }, information) => {
