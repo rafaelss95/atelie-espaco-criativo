@@ -1,3 +1,8 @@
+import {
+  clearMovedTooltips,
+  startDisabledTooltips,
+  syncDisabledReason,
+} from "#scripts/disabled-reason.ts";
 import { copy } from "#source/copy.ts";
 
 const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
@@ -308,6 +313,8 @@ function startShop() {
   if (document.body.dataset.shop !== "true") {
     return;
   }
+  clearMovedTooltips();
+  startDisabledTooltips();
   let cartReady = false;
   const emptyOrder = copy.text.t0572;
   document.documentElement.style.setProperty("--slate-placeholder", `"${copy.text.t0237}"`);
@@ -748,6 +755,7 @@ function startShop() {
     }
     const fixedTip = document.createElement("div");
     fixedTip.className = "fixed-tip";
+    fixedTip.setAttribute("aria-hidden", "true");
     fixedTip.hidden = true;
     document.body.appendChild(fixedTip);
     let tipButton = null;
@@ -1730,29 +1738,12 @@ function startShop() {
     };
     function syncComposerActions() {
       const setTool = (id, enabled, reason) => {
-        const button = document.getElementById(id);
-        if (!button) {
-          return;
-        }
-        let wrap = button.closest(".tool-wrap");
-        if (!wrap) {
-          wrap = document.createElement("span");
-          wrap.className = "tool-wrap";
-          button.before(wrap);
-          wrap.appendChild(button);
-        }
-        button.disabled = !enabled;
-        if (enabled) {
-          wrap.removeAttribute("data-tip");
-          wrap.removeAttribute("data-tip-position");
-        } else {
-          wrap.dataset.tip = reason;
-          wrap.dataset.tipPosition = "bottom";
-        }
+        syncDisabledReason(document.getElementById(id), enabled, reason);
       };
-      setTool("composer-undo", items.length > 0 && history.length > 0, copy.text.t0535);
-      setTool("composer-clear", items.length > 0, copy.text.t0536);
-      setTool("composer-download", items.length > 0, copy.text.t0537);
+      const undoReason = items.length === 0 ? copy.text.t0656 : copy.text.t0655;
+      setTool("composer-undo", items.length > 0 && history.length > 0, undoReason);
+      setTool("composer-clear", items.length > 0, copy.text.t0657);
+      setTool("composer-download", items.length > 0, copy.text.t0658);
     }
     document.getElementById("composer-undo")?.addEventListener("click", () => {
       const previous = history.pop();
@@ -1952,7 +1943,7 @@ function startShop() {
     }
     async function downloadStageImage() {
       const button = document.getElementById("composer-download");
-      if (!button || button.disabled) {
+      if (!button || button.getAttribute("aria-disabled") === "true") {
         return;
       }
       const needed = items.filter((item) => item.type !== "text" && item.src);
@@ -1967,8 +1958,7 @@ function startShop() {
         setDownloadStatus(copy.text.t0540);
         return;
       }
-      button.disabled = true;
-      button.closest(".tool-wrap")?.removeAttribute("data-tip");
+      syncDisabledReason(button, false, copy.text.t0659);
       setDownloadStatus(copy.text.t0541);
       let handle = null;
       if (typeof window.showSaveFilePicker === "function") {
@@ -2844,16 +2834,19 @@ function startShop() {
       cartEmpty.hidden = cart.length > 0;
     }
     if (cartClear) {
-      cartClear.disabled = cart.length === 0;
       syncClearTip();
     }
     if (total === 0) {
       cartSend.removeAttribute("href");
-      cartSend.setAttribute("aria-disabled", "true");
+      cartSend.removeAttribute("rel");
+      cartSend.removeAttribute("target");
+      syncDisabledReason(cartSend, false, copy.text.t0666);
     } else {
       const extra = window.__atelieThemeText ? `\n\n${window.__atelieThemeText}` : "";
       cartSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cartMessage() + extra)}`;
-      cartSend.setAttribute("aria-disabled", "false");
+      cartSend.rel = "noopener";
+      cartSend.target = "_blank";
+      syncDisabledReason(cartSend, true, "");
     }
     if (window.__atelieOrdersReady) {
       refreshOrderLinks();
@@ -2879,10 +2872,10 @@ function startShop() {
     if (orderComposerSend) {
       if (!text) {
         orderComposerSend.removeAttribute("href");
-        orderComposerSend.setAttribute("aria-disabled", "true");
+        syncDisabledReason(orderComposerSend, false, copy.text.t0667);
       } else {
         orderComposerSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-        orderComposerSend.setAttribute("aria-disabled", "false");
+        syncDisabledReason(orderComposerSend, true, "");
       }
     }
   }
@@ -2914,9 +2907,7 @@ function startShop() {
   function finishUndoWindow() {
     undoSnapshot = null;
     hideCartToast();
-    if (cartClear) {
-      cartClear.disabled = cart.length === 0;
-    }
+    syncClearTip();
   }
   function startUndoTimer(duration) {
     window.clearTimeout(undoTimer);
@@ -2943,20 +2934,7 @@ function startShop() {
     startUndoTimer(Math.max(undoRemaining, 0));
   }
   function syncClearTip() {
-    const wrap = cartClear?.closest(".cart-clear-wrap");
-    const empty = Boolean(cartClear?.disabled);
-    if (wrap) {
-      wrap.classList.toggle("has-tip", empty);
-      if (empty) {
-        wrap.dataset.tip = copy.text.t0573;
-        wrap.dataset.tipPosition = "bottom";
-      } else {
-        wrap.removeAttribute("data-tip");
-      }
-    }
-    if (cartClear) {
-      cartClear.title = empty ? copy.text.t0573 : "";
-    }
+    syncDisabledReason(cartClear, cart.length > 0, copy.text.t0660);
   }
   function clearUndoState() {
     finishUndoWindow();
@@ -4050,6 +4028,7 @@ function startShop() {
     }
     const ghost = fromElement.cloneNode(true);
     ghost.classList.add("cart-fly");
+    ghost.setAttribute("aria-hidden", "true");
     ghost.removeAttribute("id");
     const sx = start.left + start.width / CENTER_DIVISOR;
     const sy = start.top + start.height / CENTER_DIVISOR;
@@ -4363,11 +4342,11 @@ function startShop() {
     }
   });
   if (cartClear && !cartClear.closest(".cart-clear-wrap")) {
+    const host = cartClear.closest(".disabled-tooltip") ?? cartClear;
     const wrap = document.createElement("span");
     wrap.className = "cart-clear-wrap";
-    wrap.dataset.emptyLabel = copy.text.t0652;
-    cartClear.before(wrap);
-    wrap.appendChild(cartClear);
+    host.before(wrap);
+    wrap.appendChild(host);
   }
   renderCart();
   window.__atelieOrdersReady = true;
@@ -4517,7 +4496,7 @@ function startShop() {
       result.textContent = copy.text.t0604;
     });
     document.querySelectorAll(".freight .button").forEach((button) => {
-      button.disabled = true;
+      syncDisabledReason(button, false, copy.text.t0665);
     });
     const started = Date.now();
     freightTimer = window.setTimeout(
@@ -4566,34 +4545,14 @@ function startShop() {
       input.classList.add("is-shake");
     });
   }
-  function gateButton(button, enabled, reason) {
-    if (!button) {
-      return;
-    }
-    let wrap = button.parentElement?.classList.contains("gate-wrap") ? button.parentElement : null;
-    if (!wrap) {
-      wrap = document.createElement("span");
-      wrap.className = "gate-wrap";
-      button.before(wrap);
-      wrap.appendChild(button);
-    }
-    button.disabled = !enabled;
-    if (enabled) {
-      wrap.removeAttribute("data-tip");
-      wrap.removeAttribute("data-tip-position");
-    } else {
-      wrap.dataset.tip = reason;
-      wrap.dataset.tipPosition = "top";
-    }
-  }
   function syncCouponButtons() {
     document.querySelectorAll(".coupon-row").forEach((row) => {
       const input = row.querySelector(".coupon-input");
       const typed = (input?.value || "").trim();
-      gateButton(
+      syncDisabledReason(
         row.querySelector(".button[data-slot='coupon']"),
         typed === couponCode(),
-        typed ? copy.text.t0592 : copy.text.t0607,
+        typed ? copy.text.t0662 : copy.text.t0661,
       );
     });
   }
@@ -4601,10 +4560,10 @@ function startShop() {
     document.querySelectorAll(".freight").forEach((form) => {
       const input = form.querySelector("input");
       const digits = (input?.value || "").replace(/\D/g, "");
-      gateButton(
+      syncDisabledReason(
         form.querySelector("button[type=submit]"),
         digits.length === POSTAL_CODE_DIGIT_COUNT && Boolean(freightSentence(digits)),
-        digits.length === POSTAL_CODE_DIGIT_COUNT ? copy.text.t0605 : copy.text.t0606,
+        digits.length === POSTAL_CODE_DIGIT_COUNT ? copy.text.t0664 : copy.text.t0663,
       );
     });
   }
@@ -4645,6 +4604,10 @@ function startShop() {
     });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      const button = form.querySelector("button[type=submit]");
+      if (button?.getAttribute("aria-disabled") === "true") {
+        return;
+      }
       applyCep(input?.value || "", input, true);
     });
   });
@@ -4820,6 +4783,7 @@ function startShop() {
   });
   const pageTip = document.createElement("div");
   pageTip.className = "fixed-tip";
+  pageTip.setAttribute("aria-hidden", "true");
   pageTip.hidden = true;
   document.body.appendChild(pageTip);
   let pageTipHost = null;
@@ -4978,6 +4942,13 @@ function startShop() {
       notes.value = field.value;
       notes.dispatchEvent(new Event("input", { bubbles: true }));
     });
+  });
+  document.querySelectorAll("video").forEach((video) => {
+    if (!(video instanceof HTMLVideoElement) || prefersReduce()) {
+      return;
+    }
+    const playback = video.play();
+    void playback.catch(() => null);
   });
 }
 

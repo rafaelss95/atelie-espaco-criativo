@@ -775,10 +775,11 @@ a.inline-link {
 }
 
 .button[data-slot="coupon"]:disabled,
-.freight .button:disabled {
+.button[data-slot="coupon"][aria-disabled="true"],
+.freight .button:disabled,
+.freight .button[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.45;
-  pointer-events: none;
 }
 
 .button[data-kind="whatsapp"] {
@@ -3604,9 +3605,9 @@ body.is-composer-dragging {
   width: 1rem;
 }
 
-.tool:disabled {
+.tool:disabled,
+.tool[aria-disabled="true"] {
   opacity: 0.45;
-  pointer-events: none;
 }
 
 .tool-wrap {
@@ -4971,6 +4972,12 @@ body.is-composer-dragging {
   width: 9.75rem;
 }
 
+.coupon-row > .disabled-tooltip,
+.freight-row > .disabled-tooltip {
+  flex: 0 0 9.75rem;
+  width: 9.75rem;
+}
+
 .cart-total {
   align-items: baseline;
   display: flex;
@@ -5049,9 +5056,9 @@ body.is-composer-dragging {
   z-index: 5;
 }
 
-.cart-clear:disabled {
+.cart-clear:disabled,
+.cart-clear[aria-disabled="true"] {
   opacity: 0.45;
-  pointer-events: none;
 }
 
 .cart-toast {
@@ -5149,7 +5156,8 @@ body.is-composer-dragging {
 }
 
 .cart-head .cart-clear-wrap,
-.cart-head .cart-clear {
+.cart-head .cart-clear,
+.cart-head .disabled-tooltip:has(.cart-clear) {
   margin-left: auto;
 }
 
@@ -5452,9 +5460,8 @@ body.is-composer-dragging {
   z-index: 80;
 }
 
-.button[data-slot="send"][aria-disabled=true] {
+.button[data-slot="send"][aria-disabled="true"] {
   opacity: 0.45;
-  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -8071,4 +8078,72 @@ textarea {
   .product-personal select {
     min-height: 3rem;
   }
+}
+
+.button[aria-disabled="true"]:active,
+.button[aria-disabled="true"]:hover,
+.cart-clear[aria-disabled="true"]:active,
+.cart-clear[aria-disabled="true"]:hover,
+.tool[aria-disabled="true"]:active,
+.tool[aria-disabled="true"]:hover,
+a[aria-disabled="true"]:active,
+a[aria-disabled="true"]:hover {
+  animation: none;
+  transform: none;
+}
+
+.composer-tools .disabled-tooltip {
+  display: flex;
+  min-width: 0;
+}
+
+.disabled-tooltip {
+  display: inline-flex;
+  max-width: 100%;
+  position: relative;
+}
+
+.disabled-tooltip-bubble {
+  background: var(--color-token-65);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-medium);
+  clip-path: inset(50%);
+  color: var(--color-token-66);
+  font-family: var(--font-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  height: 0.0625rem;
+  left: 0;
+  line-height: 1.35;
+  max-width: calc(100vw - 1.5rem);
+  overflow: hidden;
+  padding: 0.5rem 0.75rem;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  white-space: nowrap;
+  width: 0.0625rem;
+  z-index: 560;
+}
+
+.disabled-tooltip-bubble.is-shown {
+  clip-path: none;
+  height: auto;
+  overflow: visible;
+  white-space: normal;
+  width: max-content;
+}
+
+.disabled-tooltip:has(.button[data-slot="send"]) {
+  display: flex;
+  width: 100%;
+}
+
+:root[data-theme=dark] .disabled-tooltip-bubble {
+  background: var(--color-token-66);
+  color: var(--color-token-65);
+}
+
+.float-navigation {
+  display: block;
 }

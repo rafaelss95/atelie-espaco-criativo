@@ -1,4 +1,5 @@
 ---
+import DisabledTooltip from "#components/DisabledTooltip.astro";
 import ProductShell from "#components/ProductShell.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
@@ -357,7 +358,6 @@ import { copy } from "#source/copy.ts";
           <label class="float-field cart-coupon">
             <input
               class="coupon-input"
-              id="cart-coupon"
               type="text"
               maxlength="24"
               placeholder=" "
@@ -366,15 +366,21 @@ import { copy } from "#source/copy.ts";
             />
             <span>{copy.text.t0168}</span>
           </label>
-          <button
-            type="button"
-            class="button"
-            disabled=""
-            data-kind="secondary"
-            data-slot="coupon"
+          <DisabledTooltip
+            describedBy="page-coupon-reason"
+            reason={copy.text.t0661}
           >
-            {copy.text.t0169}
-          </button>
+            <button
+              type="button"
+              class="button"
+              aria-describedby="page-coupon-reason"
+              aria-disabled="true"
+              data-kind="secondary"
+              data-slot="coupon"
+            >
+              {copy.text.t0169}
+            </button>
+          </DisabledTooltip>
         </div>
         <form class="freight" id="freight-page">
           <div class="freight-row">
@@ -392,14 +398,20 @@ import { copy } from "#source/copy.ts";
               />
               <span>{copy.text.t0170}</span>
             </label>
-            <button
-              class="button"
-              type="submit"
-              disabled=""
-              data-kind="secondary"
+            <DisabledTooltip
+              describedBy="page-freight-reason"
+              reason={copy.text.t0663}
             >
-              {copy.text.t0171}
-            </button>
+              <button
+                class="button"
+                type="submit"
+                aria-describedby="page-freight-reason"
+                aria-disabled="true"
+                data-kind="secondary"
+              >
+                {copy.text.t0171}
+              </button>
+            </DisabledTooltip>
           </div>
           <p class="freight-result" id="freight-page-result" role="status"></p>
         </form>
