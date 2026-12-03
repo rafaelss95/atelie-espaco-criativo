@@ -234,6 +234,9 @@ function shopProblems(root: string): readonly string[] {
   if (!script.includes("showBoardToast") || !copySource.includes("Quadro limpo")) {
     problems.push("clearing the board has no undo toast");
   }
+  if (!script.includes("syncBackgroundControls")) {
+    problems.push("the background selection does not follow the board");
+  }
   if (!themeLabelIsVisible(style)) {
     problems.push("the theme label is hidden on a wide screen");
   }

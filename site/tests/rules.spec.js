@@ -538,6 +538,20 @@ test("clearing the cart shows a toast with undo", async ({ page }, information) 
   await expect(opener).toContainText("0");
 });
 
+test("clearing the board keeps the chosen background selected", async ({ page }) => {
+  await page.goto("/");
+  const background = page.getByRole("group", { name: "Cor de fundo" });
+  const blue = background.getByRole("button", { name: "Fundo azul" });
+  const pink = background.getByRole("button", { name: "Fundo rosa" });
+  await blue.scrollIntoViewIfNeeded();
+  await blue.click();
+  const bear = page.getByRole("button", { exact: true, name: "Ursinho" });
+  await bear.click();
+  await page.getByRole("button", { name: /Limpar tudo/ }).click();
+  await expect(blue).toHaveAttribute("aria-pressed", "true");
+  await expect(pink).toHaveAttribute("aria-pressed", "false");
+});
+
 test("clearing the board shows a toast with undo", async ({ page }) => {
   await page.goto("/");
   const bear = page.getByRole("button", { exact: true, name: "Ursinho" });

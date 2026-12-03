@@ -865,11 +865,21 @@ function startShop() {
       selectedId = chosenItems()[0]?.id ?? null;
       paintSelection();
     }
+    function syncBackgroundControls() {
+      const chosen = composerStage.dataset.background || "rosa";
+      document
+        .querySelectorAll("[data-part='composer-background-row'] .color-dot")
+        .forEach((swatch) => {
+          const on = swatch.dataset.background === chosen;
+          swatch.classList.toggle("is-active", on);
+          swatch.setAttribute("aria-pressed", String(on));
+        });
+    }
     function syncColorControls() {
       const chosen = chosenItems();
       const same = chosen.length > 0 && chosen.every((entry) => entry.color === chosen[0].color);
       const active = chosen.length === 0 ? elementColor : same ? chosen[0].color : null;
-      document.querySelectorAll(".color-dot").forEach((swatch) => {
+      document.querySelectorAll("[data-part='composer-color-row'] .color-dot").forEach((swatch) => {
         const color = (swatch.dataset.color || "").toLowerCase();
         const activeName =
           active === null || active === undefined ? "" : String(active).toLowerCase();
@@ -1199,6 +1209,7 @@ function startShop() {
       setHint();
       updateSend();
       syncColorControls();
+      syncBackgroundControls();
       syncComposerActions();
       primeStageRasters();
     }
