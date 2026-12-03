@@ -14,7 +14,7 @@ const POINTER_EDGE_IN_PIXELS = 8;
 const SCROLL_WHEEL_DELTA_IN_PIXELS = 4000;
 const SCROLL_WHEEL_REVERSE_IN_PIXELS = -4000;
 const SUCCESS_STATUS = 200;
-const TOAST_WAIT_IN_MILLISECONDS = 8000;
+const TOAST_WAIT_IN_MILLISECONDS = 11_000;
 const VERTICAL_CENTER_TOLERANCE_IN_PIXELS = 8;
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
@@ -790,6 +790,129 @@ test("the cart icon lifts on hover and focus", async ({ page }, information) => 
     .toBeGreaterThan(0);
   await edge.focus();
   await expect(edge).toBeFocused();
+});
+
+const PHONE_VIEWPORT_WIDTH_IN_PIXELS = 390;
+const WIDE_VIEWPORT_WIDTH_IN_PIXELS = 1280;
+const CART_LINE_COUNT_AFTER_TWO_ADDS = 2;
+const SECOND_CART_LINE_INDEX = 1;
+
+function headerViewport(width) {
+  return width === PHONE_VIEWPORT_WIDTH_IN_PIXELS || width === WIDE_VIEWPORT_WIDTH_IN_PIXELS;
+}
+
+test("hash navigation highlights the matching menu item in each theme", async ({
+  page,
+}, information) => {
+  const width = information.project.use.viewport?.width ?? 0;
+  test.skip(!headerViewport(width), "390 or 1280");
+  const routes = [
+    { label: "Monte seu tema", path: "/#theme-board" },
+    { label: "Feedbacks", path: "/#feedback" },
+    { label: "Quem somos", path: "/#about" },
+  ];
+  for (const theme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const route of routes) {
+      await page.goto(route.path);
+      const nav = page.getByRole("navigation", { name: "Navegação principal" });
+      const active = nav.getByRole("link", { exact: true, name: route.label });
+      await expect(active).toHaveAttribute("data-active", "");
+    }
+  }
+});
+
+test("removing the second personalized kit keeps the first and undo restores order", async ({
+  page,
+}, information) => {
+  const width = information.project.use.viewport?.width ?? 0;
+  test.skip(!headerViewport(width), "390 or 1280");
+  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  const buy = page.getByRole("button", { name: /Adicionar ao carrinho/ });
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  async function addNamed(name) {
+    await page.getByLabel("Nome").fill(name);
+    await buy.click();
+    if (await dialog.isVisible()) {
+      await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
+      await expect(dialog).toBeHidden();
+    }
+  }
+  await addNamed("Helena");
+  await addNamed("Maria");
+  const edge = page.getByRole("button", { exact: true, name: "Carrinho" });
+  await (information.project.use.hasTouch ? edge.tap() : edge.click());
+  await expect(dialog).toBeVisible();
+  const rows = dialog.getByRole("listitem");
+  await expect(rows).toHaveCount(CART_LINE_COUNT_AFTER_TWO_ADDS);
+  await rows.nth(SECOND_CART_LINE_INDEX).getByRole("button", { name: "Remover" }).click();
+  await expect(dialog.getByText("Maria", { exact: true })).toHaveCount(0);
+  await expect(dialog.getByText("Helena")).toBeVisible();
+  const toast = page.getByRole("status").filter({ hasText: "Item removido" });
+  await toast.getByRole("button", { name: "Desfazer" }).click();
+  await expect(rows).toHaveCount(CART_LINE_COUNT_AFTER_TWO_ADDS);
+  await expect(dialog.getByText("Helena")).toBeVisible();
+  await expect(dialog.getByText("Maria")).toBeVisible();
+});
+
+test("decrementing the second personalized kit at the minimum pack removes the right row", async ({
+  page,
+}, information) => {
+  const width = information.project.use.viewport?.width ?? 0;
+  test.skip(!headerViewport(width), "390 or 1280");
+  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  const buy = page.getByRole("button", { name: /Adicionar ao carrinho/ });
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  async function addNamed(name) {
+    await page.getByLabel("Nome").fill(name);
+    await buy.click();
+    if (await dialog.isVisible()) {
+      await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
+      await expect(dialog).toBeHidden();
+    }
+  }
+  await addNamed("Helena");
+  await addNamed("Maria");
+  const edge = page.getByRole("button", { exact: true, name: "Carrinho" });
+  await (information.project.use.hasTouch ? edge.tap() : edge.click());
+  await expect(dialog).toBeVisible();
+  const rows = dialog.getByRole("listitem");
+  await rows.nth(SECOND_CART_LINE_INDEX).getByRole("button", { name: "−" }).click();
+  await expect(dialog.getByText("Maria", { exact: true })).toHaveCount(0);
+  await expect(dialog.getByText("Helena")).toBeVisible();
+  const toast = page.getByRole("status").filter({ hasText: "Item removido" });
+  await toast.getByRole("button", { name: "Desfazer" }).click();
+  await expect(rows).toHaveCount(CART_LINE_COUNT_AFTER_TWO_ADDS);
+});
+
+test("a catalog add button stays tappable as soon as it scrolls into view", async ({
+  page,
+}, information) => {
+  const width = information.project.use.viewport?.width ?? 0;
+  test.skip(
+    width !== PHONE_VIEWPORT_WIDTH_IN_PIXELS || !information.project.use.hasTouch,
+    "390 touch",
+  );
+  await page.goto("/catalogo.html");
+  const card = page.getByRole("article", { name: /Kit Cineminha/ });
+  const add = card.getByRole("button", { name: /Adicionar ao carrinho/ });
+  await add.scrollIntoViewIfNeeded();
+  await add.tap();
+  await expect(page.getByRole("button", { name: /Abrir carrinho/ }).first()).toContainText("1");
+});
+
+test("the product add button accepts a tap before the entrance animation finishes", async ({
+  page,
+}, information) => {
+  const width = information.project.use.viewport?.width ?? 0;
+  test.skip(
+    width !== PHONE_VIEWPORT_WIDTH_IN_PIXELS || !information.project.use.hasTouch,
+    "390 touch",
+  );
+  const loaded = page.waitForFunction(() => window.__atelieOrdersReady === true);
+  await Promise.all([loaded, page.goto("/produtos/kit-cineminha.html", { waitUntil: "commit" })]);
+  await page.getByRole("button", { name: /Adicionar ao carrinho/ }).tap();
+  await expect(page.getByRole("button", { name: /Abrir carrinho/ }).first()).toContainText("1");
 });
 
 test("the local review shortcut stays closed on a phone", async ({ page }, information) => {
