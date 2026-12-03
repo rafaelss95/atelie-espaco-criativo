@@ -43,6 +43,7 @@
 
 :root {
   --page-gutter: 1.75rem;
+  --main-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2));
 }
 
 html {
@@ -2172,8 +2173,8 @@ main.wrap {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding-left: var(--page-gutter);
-  padding-right: var(--page-gutter);
+  padding-left: var(--main-gutter);
+  padding-right: var(--main-gutter);
 }
 
 .footer {
