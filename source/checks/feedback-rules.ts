@@ -215,7 +215,7 @@ function shopProblems(root: string): readonly string[] {
   if (!style.includes(":root:has(.cart-panel[data-open]) .cart-edge")) {
     problems.push("the cart edge does not follow the open cart");
   }
-  if (!itemTextIsDotted(style) || !style.includes('[data-kind="text"]')) {
+  if (!itemTextIsDotted(style) || !style.includes('.sticker[data-kind="text"]')) {
     problems.push("the slate text must use a gray background and a dotted border");
   }
   if (!home.includes('data-kind="text"') || !home.includes('data-type="text"')) {
