@@ -19,11 +19,9 @@ test.beforeEach(async ({ page }, testInformation) => {
 test("home, catalog, product form, cart, coupon, freight, and WhatsApp", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("memórias inesquecíveis");
-
   await page.getByRole("link", { name: "Catálogo", exact: true }).click();
   await expect(page).toHaveURL(/\/catalogo/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Catálogo");
-
   await page.getByRole("link", { name: "Kit Sacolinhas Personalizadas" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kit Sacolinhas Personalizadas");
   await page.getByLabel("Nome").fill("Helena");
@@ -32,7 +30,6 @@ test("home, catalog, product form, cart, coupon, freight, and WhatsApp", async (
   await page.getByText("Jardim", { exact: true }).click();
   await page.getByLabel("Data do evento").fill("02062027");
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
-
   const cart = page.getByRole("dialog", { name: "Carrinho" });
   await expect(cart).toBeVisible();
   await expect(cart.getByText("R$ 79")).toBeVisible();

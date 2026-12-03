@@ -1,5 +1,9 @@
 import { readFileSync } from "node:fs";
 import { abbreviationProblems } from "#source/checks/abbreviation-rules.ts";
+import {
+  blankLineInsideFunctionProblems,
+  formatterBlankLineProblems,
+} from "#source/checks/blank-line-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
 import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks/css-rules.ts";
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
@@ -34,6 +38,7 @@ export function checkSourceRules(root: string): readonly string[] {
       problems.push(...relativeImportProblems(filePath, text));
     }
     problems.push(...abbreviationProblems(filePath, text));
+    problems.push(...blankLineInsideFunctionProblems(filePath, text));
     problems.push(...hrefProblems(filePath, text));
     problems.push(...valueProblems(filePath, text));
     problems.push(...cartMotionProblems(filePath, text));
@@ -49,6 +54,7 @@ export function checkSourceRules(root: string): readonly string[] {
     }
     if (filePath.endsWith(".oxfmtrc.json") || filePath.endsWith("package.json")) {
       problems.push(...formatterCssProblems(filePath, text));
+      problems.push(...formatterBlankLineProblems(filePath, text));
     }
     if (filePath.endsWith(".css")) {
       problems.push(...cssProblems(filePath, text));

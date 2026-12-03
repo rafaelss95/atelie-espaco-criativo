@@ -1,0 +1,237 @@
+import ts from "typescript";
+import { numberThree } from "#source/numbers.ts";
+
+type LineSpan = {
+  end: number;
+  start: number;
+};
+
+export function blankLineInsideFunctionProblems(filePath: string, text: string): readonly string[] {
+  if (filePath.endsWith(".astro")) {
+    return astroProblems(filePath, text);
+  }
+  if (!isScript(filePath)) {
+    return [];
+  }
+  return problemsInSource(filePath, text, scriptKind(filePath));
+}
+
+export function stripBlankLinesInsideFunctions(filePath: string, text: string): string {
+  if (filePath.endsWith(".astro")) {
+    return stripAstro(text);
+  }
+  if (!isScript(filePath)) {
+    return text;
+  }
+  return stripSource(text, scriptKind(filePath));
+}
+
+export function formatterBlankLineProblems(filePath: string, text: string): readonly string[] {
+  if (!filePath.endsWith("package.json") || filePath.includes("/site/package.json")) {
+    return [];
+  }
+  if (text.includes("strip-function-blank-lines.ts") && text.includes("--check")) {
+    return [];
+  }
+  return [`${filePath} does not check blank lines inside functions`];
+}
+
+function astroProblems(filePath: string, text: string): readonly string[] {
+  const problems: string[] = [];
+  const frontmatter = frontmatterSlice(text);
+  if (frontmatter !== null) {
+    problems.push(...problemsInSource(filePath, frontmatter.text, ts.ScriptKind.TS));
+  }
+  for (const script of scriptSlices(text)) {
+    problems.push(...problemsInSource(filePath, script.text, script.kind));
+  }
+  return problems;
+}
+
+function stripAstro(text: string): string {
+  let next = text;
+  const scripts = scriptSlices(text);
+  for (let index = scripts.length - 1; index >= 0; index -= 1) {
+    const script = scripts[index];
+    if (script === undefined) {
+      continue;
+    }
+    const stripped = stripSource(script.text, script.kind);
+    next = next.slice(0, script.start) + stripped + next.slice(script.end);
+  }
+  const frontmatter = frontmatterSlice(next);
+  if (frontmatter === null) {
+    return next;
+  }
+  const stripped = stripSource(frontmatter.text, ts.ScriptKind.TS);
+  return next.slice(0, frontmatter.start) + stripped + next.slice(frontmatter.end);
+}
+
+function problemsInSource(filePath: string, text: string, kind: ts.ScriptKind): readonly string[] {
+  const lines = text.split("\n");
+  const problems: string[] = [];
+  for (const line of interiorBlankLines(text, kind)) {
+    const content = lines[line];
+    if (content !== undefined && content.trim().length === 0) {
+      problems.push(`${filePath} has a blank line inside a function at line ${String(line + 1)}`);
+    }
+  }
+  return problems;
+}
+
+function stripSource(text: string, kind: ts.ScriptKind): string {
+  const lines = text.split("\n");
+  const blank = new Set(interiorBlankLines(text, kind));
+  const kept = lines.filter((line, index) => line.trim().length > 0 || !blank.has(index));
+  return kept.join("\n");
+}
+
+function interiorBlankLines(text: string, kind: ts.ScriptKind): readonly number[] {
+  const source = ts.createSourceFile("snippet.ts", text, ts.ScriptTarget.Latest, true, kind);
+  const strings = stringSpans(source);
+  const lines: number[] = [];
+  const visit = (node: ts.Node): void => {
+    const body = blockBody(node);
+    if (body !== null) {
+      const start = source.getLineAndCharacterOfPosition(body.getStart(source)).line;
+      const end = source.getLineAndCharacterOfPosition(body.getEnd() - 1).line;
+      for (let line = start + 1; line < end; line += 1) {
+        if (isBlankLine(text, line) && !insideSpan(lineStart(text, line), strings)) {
+          lines.push(line);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return lines;
+}
+
+function blockBody(node: ts.Node): ts.Block | null {
+  const body = functionBody(node);
+  if (body !== null && ts.isBlock(body)) {
+    return body;
+  }
+  return null;
+}
+
+function functionBody(node: ts.Node): ts.Node | null {
+  if (
+    ts.isArrowFunction(node) ||
+    ts.isConstructorDeclaration(node) ||
+    ts.isFunctionDeclaration(node) ||
+    ts.isFunctionExpression(node) ||
+    ts.isGetAccessorDeclaration(node) ||
+    ts.isMethodDeclaration(node) ||
+    ts.isSetAccessorDeclaration(node)
+  ) {
+    return node.body ?? null;
+  }
+  return null;
+}
+
+function stringSpans(source: ts.SourceFile): readonly LineSpan[] {
+  const spans: LineSpan[] = [];
+  const visit = (node: ts.Node): void => {
+    if (
+      ts.isStringLiteral(node) ||
+      ts.isTemplateExpression(node) ||
+      node.kind === ts.SyntaxKind.FirstTemplateToken
+    ) {
+      spans.push({ end: node.getEnd(), start: node.getStart(source) });
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return spans;
+}
+
+function isBlankLine(text: string, line: number): boolean {
+  const lines = text.split("\n");
+  const content = lines[line];
+  return content !== undefined && content.trim().length === 0;
+}
+
+function lineStart(text: string, line: number): number {
+  let offset = 0;
+  let current = 0;
+  while (current < line) {
+    const next = text.indexOf("\n", offset);
+    if (next === -1) {
+      return text.length;
+    }
+    offset = next + 1;
+    current += 1;
+  }
+  return offset;
+}
+
+function insideSpan(offset: number, spans: readonly LineSpan[]): boolean {
+  for (const span of spans) {
+    if (offset >= span.start && offset < span.end) {
+      return true;
+    }
+  }
+  return false;
+}
+
+type ScriptSlice = {
+  end: number;
+  kind: ts.ScriptKind;
+  start: number;
+  text: string;
+};
+
+function scriptSlices(text: string): readonly ScriptSlice[] {
+  const slices: ScriptSlice[] = [];
+  const pattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/giu;
+  for (const match of text.matchAll(pattern)) {
+    const body = match[2];
+    const index = match.index;
+    if (body === undefined || index === undefined) {
+      continue;
+    }
+    const open = match[0].indexOf(">") + 1;
+    const kind = (match[1] ?? "").includes("tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+    slices.push({
+      end: index + open + body.length,
+      kind,
+      start: index + open,
+      text: body,
+    });
+  }
+  return slices;
+}
+
+type FrontmatterSlice = {
+  end: number;
+  start: number;
+  text: string;
+};
+
+function frontmatterSlice(text: string): FrontmatterSlice | null {
+  if (!text.startsWith("---")) {
+    return null;
+  }
+  const end = text.indexOf("\n---", numberThree);
+  if (end === -1) {
+    return null;
+  }
+  return { end, start: numberThree, text: text.slice(numberThree, end) };
+}
+
+function isScript(filePath: string): boolean {
+  return (
+    filePath.endsWith(".js") ||
+    filePath.endsWith(".mjs") ||
+    filePath.endsWith(".ts") ||
+    filePath.endsWith(".tsx")
+  );
+}
+
+function scriptKind(filePath: string): ts.ScriptKind {
+  if (filePath.endsWith(".tsx")) {
+    return ts.ScriptKind.TSX;
+  }
+  return ts.ScriptKind.TS;
+}

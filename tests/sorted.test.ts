@@ -12,7 +12,6 @@ describe("sorted files", () => {
   test("accepts this repository", () => {
     expect(checkSorted(repositoryRoot())).toEqual([]);
   });
-
   test("lists files outside skipped directories", () => {
     const root = writeTree({
       "a.txt": "a",
@@ -27,7 +26,6 @@ describe("sorted files", () => {
       join(root, "nested", "c.txt"),
     ]);
   });
-
   test("checks json keys, including nested objects and arrays", () => {
     const root = writeTree({
       ".gitignore": gitignore,
@@ -43,7 +41,6 @@ describe("sorted files", () => {
     expect(problems.some((problem) => problem.includes("package-lock.json"))).toBe(false);
     expect(problems.some((problem) => problem.includes("data.json"))).toBe(false);
   });
-
   test("reports invalid json and missing repository files", () => {
     const root = writeTree({
       "broken.json": "{",
@@ -57,7 +54,6 @@ describe("sorted files", () => {
     expect(problems.some((problem) => problem.endsWith(".gitignore is missing"))).toBe(true);
     expect(problems.some((problem) => problem.endsWith("README.md is missing"))).toBe(true);
   });
-
   test("checks gitignore entries and readme lists", () => {
     const unsortedGitignore = writeTree({
       ".gitignore": ".env\n*.log\n",
@@ -66,7 +62,6 @@ describe("sorted files", () => {
     expect(checkSorted(unsortedGitignore).some((problem) => problem.includes("not sorted"))).toBe(
       true,
     );
-
     const missingEnd = writeTree({
       ".gitignore": gitignore,
       "README.md": "<!-- sort:names -->\n- alpha\n",
@@ -76,7 +71,6 @@ describe("sorted files", () => {
         problem.includes("missing the names sort end marker"),
       ),
     ).toBe(true);
-
     const unsortedList = writeTree({
       ".gitignore": gitignore,
       "README.md": "<!-- sort:names -->\n- beta\n- alpha\n<!-- /sort:names -->\n",
@@ -84,7 +78,6 @@ describe("sorted files", () => {
     expect(
       checkSorted(unsortedList).some((problem) => problem.includes("names is not sorted")),
     ).toBe(true);
-
     const table = writeTree({
       ".gitignore": gitignore,
       "README.md": [
@@ -101,7 +94,6 @@ describe("sorted files", () => {
       true,
     );
   });
-
   test("checks enum members and type fields", () => {
     const root = writeTree({
       ".gitignore": gitignore,

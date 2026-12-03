@@ -124,6 +124,8 @@ The cart edge rides the left side of the cart panel. Opening and closing share `
 
 CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. This does not apply to HTML. Oxfmt ignores `*.css` and `*.astro`. Astro files are formatted by Prettier through `scripts/format-astro.ts`, which then removes blank lines from the markup. `npm run format:check` fails when an Astro file is not in that shape.
 
+A function, method, arrow, callback, and test body has no blank line inside it. A blank line between top-level functions stays. `npm run format` strips those inner lines after Oxfmt and Prettier, and `format:check` fails if they come back.
+
 A function returns `null` for an absent value. It does not return or assign `undefined`. Object types are named `type` aliases, not inline `{ ... }` and not `interface`. Consecutive `const` declarations have no blank line between them.
 
 An internal `href` starts with `/`. External links stay absolute. A `href` has no `#`, except the skip link `href="#content"`.
@@ -132,6 +134,7 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 
 | Rule                                                                                                                | Check                                |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| A function body has no blank line inside it, and the formatter does not put one back                                | `source/checks/blank-line-rules.ts`  |
 | Recommended oxlint categories and plugins stay on, and a rule set to off has a written reason                       | `source/checks/oxlint-rules.ts`      |
 | A number other than 0, 1, -1, an array index, an enum value, or a named const initializer is a named constant       | `.oxlintrc.json`                     |
 | Accessible Playwright actions                                                                                       | `source/checks/playwright-rules.ts`  |

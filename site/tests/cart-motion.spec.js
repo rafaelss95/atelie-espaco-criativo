@@ -8,20 +8,17 @@ const numberTwo = 2;
 test("the cart edge tracks the panel while it opens and closes @cart-motion", async ({ page }) => {
   await page.goto("/");
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
-
   await page.getByRole("button", { name: "Carrinho", exact: true }).click();
   await expectSteadySlide(page);
   await waitForSlideToFinish(page);
   await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
   await expectSteadySlide(page);
   await expect(dialog).toBeHidden();
-
   await page.getByRole("button", { name: "Carrinho", exact: true }).click();
   await waitForSlideToFinish(page);
   await page.keyboard.press("Escape");
   await expectSteadySlide(page);
   await expect(dialog).toBeHidden();
-
   await page.getByRole("button", { name: "Carrinho", exact: true }).click();
   await waitForSlideToFinish(page);
   await page.mouse.click(numberTwelve, numberOneHundredForty);

@@ -22,7 +22,6 @@ describe("repository documents", () => {
     tokens.sort((left, right) => (left < right ? -1 : 1));
     expect(items).toEqual(tokens);
   });
-
   test("does not name chore in the written rules", () => {
     for (const relativePath of [
       "README.md",
@@ -33,7 +32,6 @@ describe("repository documents", () => {
       expect(text.includes("chore")).toBe(false);
     }
   });
-
   test("keeps the standards free of an em dash or a semicolon", () => {
     for (const relativePath of ["AGENTS.md", "README.md", "docs/coding-standards.md"]) {
       const text = readFileSync(join(repositoryRoot(), relativePath), "utf8");

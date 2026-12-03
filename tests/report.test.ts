@@ -8,7 +8,6 @@ describe("report", () => {
     expect(write).not.toHaveBeenCalled();
     write.mockRestore();
   });
-
   test("writes each problem", () => {
     const write = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
     expect(reportProblems(["one", "two"])).toBe(1);

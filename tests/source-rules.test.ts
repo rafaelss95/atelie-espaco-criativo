@@ -50,12 +50,10 @@ describe("source rules", () => {
   test("accepts this repository", () => {
     expect(checkSourceRules(repositoryRoot())).toEqual([]);
   });
-
   test("accepts class selectors, variables, and rem", () => {
     const root = writeTree({ "theme.css": card });
     expect(checkSourceRules(root)).toEqual([]);
   });
-
   test("rejects comments, px, em, raw colors, extra fonts, and element selectors", () => {
     const root = writeTree({
       "theme.css": [
@@ -85,7 +83,6 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("selector is not a class"))).toBe(true);
     expect(problems.some((problem) => problem.includes("more than one keyframes"))).toBe(true);
   });
-
   test("counts one animation in each of two files", () => {
     const root = writeTree({
       "first.css": "@keyframes one { from { opacity: 1; } }\n.card { color: var(--ink); }\n",
@@ -95,7 +92,6 @@ describe("source rules", () => {
       checkSourceRules(root).some((problem) => problem.includes("more than one keyframes")),
     ).toBe(true);
   });
-
   test("rejects interfaces, literal unions, comments, and visible text in TypeScript", () => {
     const root = writeTree({
       "sample.ts": [
@@ -134,14 +130,12 @@ describe("source rules", () => {
     ).toBe(true);
     expect(problems.some((problem) => problem.includes(`${root}/source/copy.ts`))).toBe(false);
   });
-
   test("rejects a line comment and a block comment", () => {
     const line = writeTree({ "sample.ts": "const value = 1; // note\n" });
     const block = writeTree({ "sample.ts": "/* note */\nconst value = 1;\n" });
     expect(checkSourceRules(line).some((problem) => problem.includes("has a comment"))).toBe(true);
     expect(checkSourceRules(block).some((problem) => problem.includes("has a comment"))).toBe(true);
   });
-
   test("rejects visible html and astro text, and reads astro style and frontmatter", () => {
     const root = writeTree({
       "page.html": [
@@ -192,7 +186,6 @@ describe("source rules", () => {
     ).toBe(true);
     expect(problems.some((problem) => problem.includes("plain.astro"))).toBe(false);
   });
-
   test("reads border colors and selector functions", () => {
     const root = writeTree({
       "theme.css": [
@@ -221,11 +214,9 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("border must use rem"))).toBe(true);
     expect(problems.some((problem) => problem.includes("selector is not a class"))).toBe(true);
   });
-
   test("leaves shopper copy out of the markup check", () => {
     expect(markupProblems("/tmp/source/copy.ts", "<p>Hello</p>")).toEqual([]);
   });
-
   test("rejects a relative import and accepts a subpath import", () => {
     const neighbor = ["'.", "/neighbor.ts'"].join("");
     const paper = ['".', '/paper.css"'].join("");
@@ -246,7 +237,6 @@ describe("source rules", () => {
       false,
     );
   });
-
   test("rejects a blank line inside html and allows one in frontmatter", () => {
     const blank = writeTree({
       "page.html": "<main>\n\n</main>\n",
@@ -262,7 +252,6 @@ describe("source rules", () => {
       checkSourceRules(frontmatter).some((problem) => problem.includes("blank line inside html")),
     ).toBe(false);
   });
-
   test("rejects an abbreviated class name", () => {
     const name = ["b", "tn"].join("");
     const root = writeTree({
@@ -270,7 +259,6 @@ describe("source rules", () => {
     });
     expect(checkSourceRules(root).some((problem) => problem.includes("abbreviation"))).toBe(true);
   });
-
   test("rejects Portuguese test titles and British spelling", () => {
     const title = ["o", "botao", "abre"].join(" ");
     const call = ["te", "st"].join("");
@@ -290,7 +278,6 @@ describe("source rules", () => {
     expect(checkSourceRules(british).some((problem) => problem.includes("British"))).toBe(true);
     expect(checkSourceRules(american).some((problem) => problem.includes("British"))).toBe(false);
   });
-
   test("allows faq and an element selector for a disabled button", () => {
     const faq = writeTree({
       "page.astro": '---\nconst value = 1;\n---\n<div class="faq-item"></div>\n',
@@ -301,7 +288,6 @@ describe("source rules", () => {
     expect(checkSourceRules(faq)).toEqual([]);
     expect(checkSourceRules(button)).toEqual([]);
   });
-
   test("rejects a Portuguese asset name, a retired host, and a missing keyframe", () => {
     const retiredHost = ["pages", "dev"].join(".");
     const root = writeTree({
@@ -314,7 +300,6 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes(retiredHost))).toBe(true);
     expect(problems.some((problem) => problem.includes("bounce"))).toBe(true);
   });
-
   test("rejects a playwright test that skips the real pointer", () => {
     const forced = writeTree({
       "site/tests/sample.spec.js":
@@ -337,7 +322,6 @@ describe("source rules", () => {
     expect(checkSourceRules(animation).some((problem) => problem.includes("evaluate"))).toBe(false);
     expect(checkSourceRules(measured).some((problem) => problem.includes("evaluate"))).toBe(false);
   });
-
   test("rejects deep nesting and a negative name", () => {
     const deep = writeTree({
       "src/one/two/three/four/page.ts": "export const value = 1;\n",
@@ -358,7 +342,6 @@ describe("source rules", () => {
       false,
     );
   });
-
   test("rejects a pull request workflow that runs while the pull request is draft", () => {
     const draft = writeTree({
       ".github/workflows/ci.yml": [
@@ -385,7 +368,6 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("does not cancel"))).toBe(true);
     expect(checkSourceRules(pushOnly).some((problem) => problem.includes("draft"))).toBe(false);
   });
-
   test("rejects undefined returns, inline object types, const gaps, and bad hrefs", () => {
     const values = writeTree({
       "sample.ts": [
@@ -410,7 +392,6 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("hash href"))).toBe(true);
     expect(problems.filter((problem) => problem.includes("hash href")).length).toBe(1);
   });
-
   test("requires one blank line between CSS rules and keeps the formatter off CSS", () => {
     const tight = writeTree({
       "theme.css": ".one { color: var(--ink); }\n.two { color: var(--ink); }\n",
@@ -456,7 +437,6 @@ describe("source rules", () => {
       true,
     );
   });
-
   test("rejects a cart edge that stays put while the panel closes", () => {
     const root = writeTree({
       "src/scripts/shop.ts": [
@@ -478,7 +458,6 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("slides the cart edge apart"))).toBe(true);
     expect(problems.some((problem) => problem.includes("before the slide ends"))).toBe(true);
   });
-
   test("ignores an astro file whose frontmatter never closes", () => {
     const root = writeTree({
       "page.astro": "---\nconst value = 1;\n<p>{copy.title}</p>\n",

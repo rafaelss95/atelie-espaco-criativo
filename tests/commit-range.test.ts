@@ -19,13 +19,11 @@ describe("commit range", () => {
       ),
     ).toEqual(["Commits that are not Conventional Commits:", "chore: tidy", "wip: tidy"]);
   });
-
   test("reports a failed git read", () => {
     expect(commitRangeProblems(runner({ status: 1, stdout: "" }))).toEqual([
       "Could not read commits from origin/main to HEAD.",
     ]);
   });
-
   test("reads command failures without treating them as success", () => {
     expect(commandOutputFromError("missing")).toEqual({ status: 1, stdout: "" });
     expect(commandOutputFromError(null)).toEqual({ status: 1, stdout: "" });
@@ -42,7 +40,6 @@ describe("commit range", () => {
     const child: object = Object.create(parent);
     expect(commandOutputFromError(child)).toEqual({ status: 1, stdout: "" });
   });
-
   test("runs git", () => {
     expect(gitCommandRunner([]).status).toBe(1);
     expect(gitCommandRunner(["git", "--version"]).status).toBe(0);

@@ -11,11 +11,9 @@ describe("commit subjects", () => {
       expect(commitMessageProblems(`${token}(copy)!: add a change`)).toEqual([]);
     }
   });
-
   test("reads the subject from the first line", () => {
     expect(commitMessageProblems("  feat: add a change\n\nMore text.")).toEqual([]);
   });
-
   test("rejects an unknown type and a missing space", () => {
     const chore = commitMessageProblems("chore: tidy the files");
     expect(chore[0]).toBe("Commit subject must be a Conventional Commit.");
