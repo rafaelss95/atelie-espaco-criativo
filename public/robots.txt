@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://atelie-espaco-criativo.pages.dev/sitemap.xml
+Sitemap: https://atelie.espacocriativo.workers.dev/sitemap.xml

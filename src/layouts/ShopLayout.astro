@@ -11,8 +11,8 @@ type ShopDocumentProperties = {
 };
 
 const { canonical, clientScript, description, image, robots, title } = Astro.props as ShopDocumentProperties;
-const canonicalHref = canonical.length > 0 ? canonical : "https://atelie-espaco-criativo.pages.dev/";
-const imageHref = image.length > 0 ? image : "https://atelie-espaco-criativo.pages.dev/assets/og-atelie.png";
+const canonicalHref = canonical.length > 0 ? canonical : "https://atelie.espacocriativo.workers.dev/";
+const imageHref = image.length > 0 ? image : "https://atelie.espacocriativo.workers.dev/assets/og-atelie.png";
 const shopScript = clientScript ? "true" : "false";
 ---
 <!doctype html>
