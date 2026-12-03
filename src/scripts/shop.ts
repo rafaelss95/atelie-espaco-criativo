@@ -58,8 +58,11 @@ function decorateTree(root: ParentNode): void {
   elements.push(...root.querySelectorAll("*"));
   for (const element of elements) {
     const tagName = element.tagName.toLowerCase();
-    const tagClass = tagName === "img" ? "image" : tagName === "nav" ? "navigation" : tagName;
-    element.classList.add("element-any", `element-${tagClass}`);
+    element.classList.add("element-any");
+    if (tagName !== "a" && tagName !== "button") {
+      const tagClass = tagName === "img" ? "image" : tagName === "nav" ? "navigation" : tagName;
+      element.classList.add(`element-${tagClass}`);
+    }
     if (element.id.length > 0) element.classList.add(`anchor-${element.id}`);
     markTip(element);
   }
@@ -67,9 +70,14 @@ function decorateTree(root: ParentNode): void {
 
 decorateTree(document.documentElement);
 
-if (document.body.dataset.shop === "true") {
+function startShop() {
+  document.querySelectorAll("#cart-edge").forEach((node) => node.remove());
+  document.querySelectorAll("#cart-panel").forEach((panel) => {
+    if (!panel.closest("body")) panel.remove();
+  });
+  if (document.body.dataset.shop !== "true") return;
+  document.documentElement.style.setProperty("--slate-placeholder", `"${copy.text.t0237}"`);
   const WHATSAPP_NUMBER = "5579999211250";
-  let placeBoardText = () => {};
   function couponCode() {
     return atob("QkVNVklORE8=");
   }
@@ -219,7 +227,7 @@ if (document.body.dataset.shop === "true") {
     ".value-item",
     ".process-card",
     ".testimonial-card",
-    ".frequently-asked-questions-item",
+    ".faq-item",
     ".contact-copy",
     ".contact-form",
   ].join(",");
@@ -274,10 +282,7 @@ if (document.body.dataset.shop === "true") {
           .forEach((entry) => {
             const element = entry.target;
             const shown = element.classList.contains("reveal") ? "is-visible" : "is-in";
-            if (!entry.isIntersecting) {
-              element.classList.remove(shown);
-              return;
-            }
+            if (!entry.isIntersecting || element.classList.contains(shown)) return;
             if (
               !element.classList.contains("reveal") &&
               !element.style.getPropertyValue("--reveal-delay")
@@ -288,6 +293,7 @@ if (document.body.dataset.shop === "true") {
               element.style.setProperty("--reveal-delay", `${delay}ms`);
             }
             element.classList.add(shown);
+            revealObserver.unobserve(element);
           });
       },
       { threshold: 0.12, rootMargin: copy.text.t0511 },
@@ -1010,10 +1016,15 @@ if (document.body.dataset.shop === "true") {
         touchDragActive = true;
         ghost = document.createElement("div");
         ghost.className = "composer-ghost";
-        const image = document.createElement("img");
-        image.src = srcFor(data.type);
-        image.alt = "";
-        ghost.appendChild(image);
+        if (data.type === "text") {
+          ghost.classList.add("composer-ghost-text");
+          ghost.textContent = copy.text.t0237;
+        } else {
+          const image = document.createElement("img");
+          image.src = srcFor(data.type);
+          image.alt = "";
+          ghost.appendChild(image);
+        }
         document.body.appendChild(ghost);
         document.body.classList.add("is-composer-dragging");
         button.classList.add("is-picked");
@@ -1068,7 +1079,7 @@ if (document.body.dataset.shop === "true") {
       timer = window.setTimeout(begin, HOLD_MS);
     }
 
-    stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
+    document.querySelectorAll("#sticker-grid .sticker, .sticker-text").forEach((button) => {
       button.addEventListener("pointerdown", (event) => {
         lastPointerType = event.pointerType || "mouse";
         if (lastPointerType === "mouse") {
@@ -1176,7 +1187,7 @@ if (document.body.dataset.shop === "true") {
         composerStage.removeEventListener("pointercancel", up);
         if (!dragged) {
           box.remove();
-          _openRecado(ev.clientX, ev.clientY);
+          setSelection([]);
           return;
         }
         const rect = box.getBoundingClientRect();
@@ -1311,28 +1322,6 @@ if (document.body.dataset.shop === "true") {
         updateSend();
       }
     };
-
-    placeBoardText = () => {
-      if (items.some((entry) => entry.type === "text")) return;
-      addItem({ type: "text", text: "", label: copy.text.t0634 }, 50, 42);
-      history.length = 0;
-      syncComposerActions();
-    };
-
-    function _openRecado(clientX, clientY) {
-      const [px, py] = stagePointToPercent(clientX, clientY);
-      let item = items.find((entry) => entry.type === "text");
-      if (!item) {
-        addItem({ type: "text", text: "", label: copy.text.t0634 }, px, py);
-        item = items.find((entry) => entry.type === "text");
-      }
-      if (!item) return;
-      select(item.id);
-      const span = nodeFor(item.id)?.querySelector(".item-text");
-      if (!span) return;
-      nodeFor(item.id).classList.add("is-writing");
-      span.focus();
-    }
 
     function syncComposerActions() {
       const setTool = (id, enabled, reason) => {
@@ -1608,10 +1597,8 @@ if (document.body.dataset.shop === "true") {
     syncComposerActions();
   }
 
-  const frequentlyAskedQuestionsItems = [
-    ...document.querySelectorAll(".frequently-asked-questions-item"),
-  ];
-  frequentlyAskedQuestionsItems.forEach((details) => {
+  const faqItems = [...document.querySelectorAll(".faq-item")];
+  faqItems.forEach((details) => {
     const summary = details.querySelector("summary");
     const content = details.querySelector(copy.text.t0543);
     if (!summary || !content) return;
@@ -1644,7 +1631,7 @@ if (document.body.dataset.shop === "true") {
       event.preventDefault();
       const opening = !expanded;
       if (opening) {
-        frequentlyAskedQuestionsItems.forEach((other) => {
+        faqItems.forEach((other) => {
           if (other !== details && other.open) other.querySelector("summary")?.click();
         });
       }
@@ -2312,7 +2299,7 @@ if (document.body.dataset.shop === "true") {
     syncSheetDeal();
     if (cartEmpty) cartEmpty.hidden = cart.length > 0;
     if (cartClear) {
-      cartClear.disabled = cart.length === 0 && cartClear.dataset.undo !== "1";
+      cartClear.disabled = cart.length === 0;
       syncClearTip();
     }
     if (total === 0) {
@@ -2355,19 +2342,53 @@ if (document.body.dataset.shop === "true") {
 
   let undoSnapshot = null;
   let undoTimer = 0;
+  let undoRemaining = 0;
+  let undoStartedAt = 0;
 
-  function setClearLabel(text) {
-    if (!cartClear) return;
-    cartClear.classList.toggle("is-undo", text === copy.text.t0616);
-    if (prefersReduce() || cartClear.textContent === text) {
-      cartClear.textContent = text;
+  function cartToast() {
+    return document.getElementById("cart-toast");
+  }
+
+  function hideCartToast() {
+    const toast = cartToast();
+    window.clearTimeout(undoTimer);
+    undoTimer = 0;
+    if (!toast) return;
+    toast.classList.remove("is-open");
+    if (prefersReduce()) {
+      toast.hidden = true;
       return;
     }
-    cartClear.classList.add("is-swap");
     window.setTimeout(() => {
-      cartClear.textContent = text;
-    }, 140);
-    window.setTimeout(() => cartClear.classList.remove("is-swap"), 320);
+      if (!toast.classList.contains("is-open")) toast.hidden = true;
+    }, 280);
+  }
+
+  function finishUndoWindow() {
+    undoSnapshot = null;
+    hideCartToast();
+    if (cartClear) cartClear.disabled = cart.length === 0;
+  }
+
+  function startUndoTimer(duration) {
+    window.clearTimeout(undoTimer);
+    undoRemaining = duration;
+    undoStartedAt = performance.now();
+    undoTimer = window.setTimeout(finishUndoWindow, duration);
+  }
+
+  function pauseUndoTimer() {
+    if (!undoTimer) return;
+    undoRemaining = Math.max(0, undoRemaining - (performance.now() - undoStartedAt));
+    window.clearTimeout(undoTimer);
+    undoTimer = 0;
+  }
+
+  function resumeUndoTimer() {
+    const toast = cartToast();
+    if (!toast || undoSnapshot === null || undoTimer) return;
+    if (toast.matches(":hover") || toast.contains(document.activeElement)) return;
+    startUndoTimer(Math.max(undoRemaining, 0));
   }
 
   function syncClearTip() {
@@ -2384,31 +2405,43 @@ if (document.body.dataset.shop === "true") {
   }
 
   function clearUndoState() {
-    window.clearTimeout(undoTimer);
-    undoTimer = 0;
+    finishUndoWindow();
+  }
+
+  function showCartToast() {
+    const toast = cartToast();
+    if (!toast) return;
+    const message = toast.querySelector(".cart-toast-message");
+    if (message) message.textContent = copy.text.t0654;
+    toast.hidden = false;
+    toast.classList.add("is-open");
+    startUndoTimer(5000);
+  }
+
+  function restoreClearedCart() {
+    if (!undoSnapshot) return;
+    cart = undoSnapshot;
     undoSnapshot = null;
-    if (!cartClear) return;
-    delete cartClear.dataset.undo;
-    setClearLabel(copy.text.t0165);
+    hideCartToast();
+    saveCart();
   }
 
   cartClear?.addEventListener("click", () => {
-    if (cartClear.dataset.undo === "1") {
-      cart = undoSnapshot || [];
-      clearUndoState();
-      saveCart();
-      return;
-    }
     if (!cart.length) return;
     undoSnapshot = cart.map((item) => ({ ...item }));
     cart = [];
-    cartClear.dataset.undo = "1";
-    setClearLabel(copy.text.t0616);
     saveCart();
-    undoTimer = window.setTimeout(() => {
-      clearUndoState();
-      if (cartClear) cartClear.disabled = cart.length === 0;
-    }, 5000);
+    showCartToast();
+  });
+  document.getElementById("cart-toast-undo")?.addEventListener("click", restoreClearedCart);
+  document.getElementById("cart-toast-close")?.addEventListener("click", finishUndoWindow);
+  cartToast()?.addEventListener("pointerenter", pauseUndoTimer);
+  cartToast()?.addEventListener("pointerleave", resumeUndoTimer);
+  cartToast()?.addEventListener("focusin", pauseUndoTimer);
+  cartToast()?.addEventListener("focusout", (event) => {
+    const toast = cartToast();
+    if (toast?.contains(event.relatedTarget)) return;
+    resumeUndoTimer();
   });
 
   function samePersonal(item, person) {
@@ -2451,7 +2484,7 @@ if (document.body.dataset.shop === "true") {
   }
 
   function addKit(name, price, image, imageAlt, person = {}) {
-    if (cartClear?.dataset.undo === "1") clearUndoState();
+    if (undoSnapshot) clearUndoState();
     const found = cart.find((item) => item.name === name && samePersonal(item, person));
     if (found) {
       found.quantity = Math.min(99, found.quantity + 1);
@@ -2698,6 +2731,10 @@ if (document.body.dataset.shop === "true") {
       const on = (dot.dataset.color || "").toLowerCase() === color;
       dot.classList.toggle("is-active", on);
       dot.setAttribute("aria-pressed", String(on));
+      if (!markTouched || !on) return;
+      dot.classList.remove("is-selected");
+      void dot.offsetWidth;
+      dot.classList.add("is-selected");
     });
     if (markTouched) input.dataset.touched = "1";
     if (picker.closest(".product-personal")) scheduleProductArt();
@@ -3118,7 +3155,25 @@ if (document.body.dataset.shop === "true") {
     scheduleProductArt();
   }
 
+  function catalogGender() {
+    const value = (new URLSearchParams(location.search).get("genero") || "").trim().toLowerCase();
+    if (value === "menina" || value === "meninas") return copy.text.t0454;
+    if (value === "menino" || value === "meninos") return copy.text.t0453;
+    return "";
+  }
+
+  function applyCatalogGender(form) {
+    const gender = catalogGender();
+    if (!gender) return false;
+    const radio = form.querySelector(`[name=person-gender][value="${gender}"]`);
+    if (!radio) return false;
+    radio.checked = true;
+    radio.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }
+
   document.querySelectorAll(".product-personal").forEach((form) => {
+    applyCatalogGender(form);
     genderReady = primeGender(form);
     const themeInput = form.querySelector("[name=person-theme]");
     const custom = form.querySelector("[name=person-theme-custom]");
@@ -3866,6 +3921,10 @@ if (document.body.dataset.shop === "true") {
   function showPageTip(host) {
     const text = host.getAttribute("data-tip");
     if (!text) return;
+    if (pageTipHost === host && !pageTip.hidden) {
+      placePageTip();
+      return;
+    }
     pageTipHost = host;
     pageTip.textContent = text;
     pageTip.hidden = false;
@@ -3950,6 +4009,26 @@ if (document.body.dataset.shop === "true") {
       notes.dispatchEvent(new Event("input", { bubbles: true }));
     });
   });
-
-  placeBoardText();
 }
+
+let shopNavigation = null;
+
+function bootShop() {
+  shopNavigation?.abort();
+  shopNavigation = new AbortController();
+  const signal = shopNavigation.signal;
+  const nativeAdd = EventTarget.prototype.addEventListener;
+  EventTarget.prototype.addEventListener = function addShopListener(type, listener, options) {
+    const extra = typeof options === "boolean" ? { capture: options } : { ...options };
+    if (!extra.signal) extra.signal = signal;
+    return nativeAdd.call(this, type, listener, extra);
+  };
+  try {
+    startShop();
+  } finally {
+    EventTarget.prototype.addEventListener = nativeAdd;
+  }
+}
+
+document.addEventListener("astro:page-load", bootShop);
+bootShop();

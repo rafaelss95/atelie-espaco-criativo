@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "@playwright/test": "1.49.1",
     "@types/node": "22.20.7",
     "@vitest/coverage-v8": "5.1.2",
     "astro": "7.4.14",
@@ -39,6 +40,7 @@
     "lint": "oxlint",
     "preview": "astro preview",
     "test": "vitest run --coverage",
+    "test:browser": "playwright test --config site/playwright.config.js",
     "typecheck": "tsc --noEmit"
   },
   "type": "module",

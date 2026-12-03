@@ -11,7 +11,7 @@ async function freeze(page) {
       try {
         video.currentTime = 0;
       } catch {
-        /* o quadro parado já basta para o screenshot */
+        /* a still frame is enough for the screenshot */
       }
     });
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -19,7 +19,7 @@ async function freeze(page) {
 }
 
 test.beforeEach(async ({ page }, testInformation) => {
-  const theme = testInformation.project.name.includes("escuro") ? "dark" : "light";
+  const theme = testInformation.project.name.includes("dark") ? "dark" : "light";
   await page.emulateMedia({
     reducedMotion: "reduce",
     colorScheme: theme === "dark" ? "dark" : "light",
@@ -34,7 +34,7 @@ test.beforeEach(async ({ page }, testInformation) => {
   await page.route("**/*.mp4", (route) => route.abort());
 });
 
-test("home, catálogo, ficha, carrinho, cupom, frete e WhatsApp", async ({ page }) => {
+test("home, catalog, product form, cart, coupon, freight, and WhatsApp", async ({ page }) => {
   await page.goto("/");
   await freeze(page);
   await expect(page.locator("h1")).toContainText("memórias inesquecíveis");

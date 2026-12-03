@@ -22,7 +22,7 @@ function readPage(file) {
   return { file, title, description, canonical, image };
 }
 
-test("o número do carrinho fica no topo do ícone", async ({ page }) => {
+test("the cart count sits on top of the icon", async ({ page }) => {
   await page.goto("/produtos/kit-sacolinhas-meninas.html");
   await page.locator(".product-detail .button-buy-whatsapp").click();
   const count = page.locator("#cart-count");
@@ -42,8 +42,8 @@ test("o número do carrinho fica no topo do ícone", async ({ page }) => {
   expect(place.clearOfWord).toBeTruthy();
 });
 
-test("o site não mostra flocos de neve", async ({ page }, information) => {
-  test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+test("the site does not show snowflakes", async ({ page }, information) => {
+  test.skip(information.project.name !== "desktop-light", "runs once");
   for (const url of ["/", "/catalogo.html", "/produtos/kit-sacolinhas-meninas.html", "/404.html"]) {
     await page.goto(url);
     await expect(page.locator(".snow, .snow i")).toHaveCount(0);
@@ -57,12 +57,12 @@ test("o site não mostra flocos de neve", async ({ page }, information) => {
   );
 });
 
-test.describe("regras determinísticas", () => {
+test.describe("deterministic rules", () => {
   test.beforeEach(({ page: _page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+    test.skip(information.project.name !== "desktop-light", "runs once");
   });
 
-  test("title, description, canonical e og:image únicos", async ({ request }) => {
+  test("title, description, canonical, and og:image are unique", async ({ request }) => {
     const pages = htmlFiles().map(readPage);
     const titles = pages.map((page) => page.title);
     const descriptions = pages.map((page) => page.description);
@@ -79,7 +79,7 @@ test.describe("regras determinísticas", () => {
     expect(image.headers()["content-type"] || "").toContain("image/");
   });
 
-  test("robots.txt e sitemap válidos", async ({ request }) => {
+  test("robots.txt and sitemap are valid", async ({ request }) => {
     const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
     const robotsText = await robots.text();
@@ -102,7 +102,7 @@ test.describe("regras determinísticas", () => {
     }
   });
 
-  test("404 real", async ({ request }) => {
+  test("a real 404", async ({ request }) => {
     const missing = await request.get("/esta-pagina-nao-existe");
     expect(missing.status()).toBe(404);
     const body = await missing.text();
@@ -111,7 +111,7 @@ test.describe("regras determinísticas", () => {
     expect(body).not.toContain("Error response");
   });
 
-  test("botão só-ícone tem nome", async ({ page }) => {
+  test("an icon-only button has a name", async ({ page }) => {
     for (const url of ["/", "/catalogo.html", "/produtos/kit-sacolinhas-meninas.html"]) {
       await page.goto(url);
       const unnamed = await page.locator("button, a").evaluateAll((els) =>
@@ -132,7 +132,7 @@ test.describe("regras determinísticas", () => {
     }
   });
 
-  test("wa.me com carrinho vazio", async ({ page }) => {
+  test("wa.me with an empty cart", async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.removeItem("atelie-cart");
       localStorage.removeItem("atelie-coupon");
@@ -150,7 +150,7 @@ test.describe("regras determinísticas", () => {
     }
   });
 
-  test("CALL_TO_ACTION do catálogo visível em 390×844", async ({ page }) => {
+  test("the catalog call to action is visible at 390 by 844", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     const callToAction = page.locator(".mobile-catalog-call-to-action");
@@ -164,7 +164,7 @@ test.describe("regras determinísticas", () => {
     expect(box.x + box.width).toBeLessThanOrEqual(390);
   });
 
-  test("cupom BEMVINDO aplica 5%", async ({ page }) => {
+  test("coupon BEMVINDO applies 5 percent", async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.removeItem("atelie-cart");
       localStorage.removeItem("atelie-coupon");
@@ -179,7 +179,7 @@ test.describe("regras determinísticas", () => {
     await expect(sheet.locator(".coupon-off")).toHaveText("O cupom tirou 5%.");
   });
 
-  test("contraste mínimo 4.5:1 nos textos e botões", async ({ page }) => {
+  test("text and buttons meet the 4.5 to 1 contrast", async ({ page }) => {
     const audit = () =>
       page.evaluate(() => {
         const parse = (value) => {
@@ -354,7 +354,7 @@ test.describe("regras determinísticas", () => {
     }
   });
 
-  test("pedir no WhatsApp do carrinho é o mesmo botão", async () => {
+  test("the cart WhatsApp request uses the same button", async () => {
     const sample = fs.readFileSync(path.join(root, "index.html"), "utf8");
     const navigation = sample.match(
       /<a class="button button-whatsapp navigation-call-to-action-desktop[\s\S]*?<\/a>/,
@@ -371,7 +371,7 @@ test.describe("regras determinísticas", () => {
     }
   });
 
-  test("retorno do frete usa a fonte do site", async ({ page }) => {
+  test("the freight result uses the site font", async ({ page }) => {
     await page.goto("/");
     await page.locator("#cart-dock").click();
     await page.locator("#freight-cep").fill("49010000");
@@ -386,9 +386,9 @@ test.describe("regras determinísticas", () => {
     expect(fonts.body).toContain("Nunito");
   });
 
-  test("a linha inteira da dúvida abre a resposta", async ({ page }) => {
+  test("the whole question row opens the answer", async ({ page }) => {
     await page.goto("/");
-    const item = page.locator(".frequently-asked-questions-item").first();
+    const item = page.locator(".faq-item").first();
     const summary = item.locator("summary");
     const cover = await item.evaluate((element) => {
       const row = element.querySelector("summary").getBoundingClientRect();
@@ -409,11 +409,11 @@ test.describe("regras determinísticas", () => {
     await expect(item.locator("p")).toBeVisible();
   });
 
-  test("as políticas do ateliê estão nas dúvidas frequentes", async ({ page }) => {
+  test("the studio policies are in the frequent questions", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#combinados")).toHaveCount(0);
     const text = await page
-      .locator("#frequently-asked-questions")
+      .locator("#faq")
       .evaluate((node) => node.textContent.replace(/\s+/g, " "));
     expect(text).toContain("50%");
     expect(text).toContain("aprovação da arte");
@@ -432,7 +432,7 @@ test.describe("regras determinísticas", () => {
     expect(text.toLowerCase()).toContain("a gente");
   });
 
-  test("footer no celular acompanha o conteúdo", async ({ page }) => {
+  test("the footer follows the content on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     const measure = await page.locator(".footer").evaluate((footer) => {
@@ -451,7 +451,7 @@ test.describe("regras determinísticas", () => {
     expect(measure.height).toBeLessThan(100);
   });
 
-  test("ícones do footer sobem no hover e o tooltip some", async ({ page }) => {
+  test("footer icons rise on hover and the tooltip leaves", async ({ page }) => {
     await page.goto("/");
     const link = page.locator(".footer-social a[aria-label='Instagram']");
     await expect(async () => {
@@ -471,7 +471,7 @@ test.describe("regras determinísticas", () => {
     await expect(tip).toBeHidden();
   });
 
-  test("monte seu tema fecha em grade 3x3", async ({ page }) => {
+  test("the theme builder closes in a 3 by 3 grid", async ({ page }) => {
     const readGrid = () =>
       page.locator("#sticker-grid").evaluate((grid) => {
         const box = grid.getBoundingClientRect();
@@ -504,14 +504,14 @@ test.describe("regras determinísticas", () => {
     expect(mobile.lastGap).toBeLessThan(8);
   });
 
-  test("o selo diz Vários modelos", async ({ page }) => {
+  test("the badge says several models", async ({ page }) => {
     const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
     expect(html).not.toContain("Muitos modelos");
     await page.goto("/");
     await expect(page.locator(".best-count")).toHaveText("Vários modelos");
   });
 
-  test("o projeto usa uma só fonte", async ({ page }) => {
+  test("the project uses one font", async ({ page }) => {
     const css = fs.readFileSync(path.join(sourceRoot, "src/styles/site.css"), "utf8");
     const declared = [...css.matchAll(/font-family:\s*([^;]+);/g)].map((match) => match[1].trim());
     const bodyStack = '"Nunito", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif';
@@ -527,7 +527,7 @@ test.describe("regras determinísticas", () => {
       return [
         ".freight-result",
         ".home-kit b",
-        ".frequently-asked-questions-item summary",
+        ".faq-item summary",
         "#cart-title",
         "#cart-send",
         ".coupon-input",
@@ -539,7 +539,7 @@ test.describe("regras determinísticas", () => {
     expect(same).toEqual([true, true, true, true, true, true]);
   });
 
-  test("o cupom não fica solto no HTML", async ({ page, request }) => {
+  test("the coupon is not loose in the HTML", async ({ page, request }) => {
     const javascript = fs.readFileSync(path.join(sourceRoot, "src/scripts/shop.ts"), "utf8");
     expect(javascript).toContain('atob("QkVNVklORE8=")');
     expect(javascript).not.toContain("BEMVINDO");
@@ -559,7 +559,7 @@ test.describe("regras determinísticas", () => {
     await expect(page.locator(".product-detail .coupon-input")).toHaveClass(/is-shake/);
   });
 
-  test("a foto da Milene fica à esquerda e o texto sobrepõe", async ({ page }) => {
+  test("the owner photo stays on the left and the text overlaps", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#quem-somos")).not.toContainText("Foto no Instagram");
     await expect(page.locator("#quem-somos figcaption")).toHaveCount(0);
@@ -581,7 +581,7 @@ test.describe("regras determinísticas", () => {
     expect(boxes.copyRight).toBeGreaterThan(boxes.photoRight);
   });
 
-  test("a barra de rolagem fica no canto direito da janela", async ({ page }) => {
+  test("the scrollbar stays at the right edge of the window", async ({ page }) => {
     await page.goto("/");
     const before = await page.evaluate(() => {
       const main = document.querySelector("main");
@@ -629,7 +629,7 @@ test.describe("regras determinísticas", () => {
     expect(after.footerTop).toBeGreaterThanOrEqual(after.view - 1);
   });
 
-  test("as duas colunas do hero têm a mesma altura", async ({ page }) => {
+  test("the two hero columns have the same height", async ({ page }) => {
     await page.goto("/");
     const heights = await page
       .locator(".hero > *")
@@ -638,7 +638,9 @@ test.describe("regras determinísticas", () => {
     expect(Math.abs(heights[0] - heights[1])).toBeLessThan(4);
   });
 
-  test("o hover do item do carrinho não pinta a miniatura nem o remover", async ({ page }) => {
+  test("hovering a cart item does not paint the thumbnail or the remove control", async ({
+    page,
+  }) => {
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
     await page.locator(".button-buy-whatsapp").click();
     const row = page.locator(".cart-item").first();
@@ -655,14 +657,14 @@ test.describe("regras determinísticas", () => {
     }).toPass();
   });
 
-  test("cada item do carrinho mostra o preço unitário e o total da linha", async ({ page }) => {
+  test("each cart item shows the unit price and the line total", async ({ page }) => {
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
     await page.locator(".button-buy-whatsapp").click();
     await expect(page.locator(".cart-unit").first()).toContainText("cada");
     await expect(page.locator(".cart-line").first()).toContainText("R$");
   });
 
-  test("o cupom segue para a outra tela", async ({ page }) => {
+  test("the coupon follows to the other screen", async ({ page }) => {
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
     await page.locator(".product-detail .coupon-input").fill("bemvindo");
     await page.locator(".product-detail .coupon-apply").click();
@@ -673,7 +675,7 @@ test.describe("regras determinísticas", () => {
     await expect(page.locator(".product-detail .coupon-status")).toHaveText("Cupom aplicado");
   });
 
-  test("recarregar limpa cupom e CEP", async ({ page }) => {
+  test("reloading clears the coupon and the postal code", async ({ page }) => {
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
     await page.locator(".product-detail .coupon-input").fill("bemvindo");
     await page.locator(".product-detail .coupon-apply").click();
@@ -690,7 +692,7 @@ test.describe("regras determinísticas", () => {
     expect(stored).toEqual([null, null, null, null]);
   });
 
-  test("compartilhar usa o mesmo verde do WhatsApp", async ({ page }) => {
+  test("share uses the same WhatsApp green", async ({ page }) => {
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
     const colors = await page.evaluate(() => ({
       share: getComputedStyle(document.querySelector(".product-share")).backgroundImage,
@@ -700,7 +702,7 @@ test.describe("regras determinísticas", () => {
     expect(colors.share).toContain("17, 117, 58");
   });
 
-  test("a borda do card segue a cor do tema", async ({ page }) => {
+  test("the card border follows the theme color", async ({ page }) => {
     await page.goto("/catalogo.html");
     const border = await page
       .locator("#kit-sacolinhas-meninas")
@@ -718,7 +720,7 @@ test.describe("regras determinísticas", () => {
     expect(boys).toContain("36, 114, 158");
   });
 
-  test("a lousa mostra R$ 79 sem preço de promoção", async ({ page }) => {
+  test("the slate shows R$ 79 without a sale price", async ({ page }) => {
     await page.goto("/catalogo.html");
     const text = await page.locator("#lousa-magica .price-offer").innerText();
     expect(text.replace(/\s+/g, " ")).toContain("R$ 79");
@@ -729,13 +731,15 @@ test.describe("regras determinísticas", () => {
     expect(sheet.toLowerCase()).not.toContain("de");
   });
 
-  test("a prévia não anuncia que começou", async ({ page }) => {
+  test("the preview does not announce that it started", async ({ page }) => {
     await page.goto("/");
     await page.locator("#sticker-grid .sticker").first().click();
     await expect(page.locator("body")).not.toContainText("Sua prévia começou");
   });
 
-  test("cor principal e fundo ficam lado a lado no mesmo seletor", async ({ page }) => {
+  test("the main color and the background sit side by side in the same picker", async ({
+    page,
+  }) => {
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
     const boxes = await page
       .locator(".product-personal .color-field, .product-personal .background-field")
@@ -748,7 +752,9 @@ test.describe("regras determinísticas", () => {
     await expect(page.locator("#composer-background-row.color-picker")).toBeVisible();
   });
 
-  test("clicar no fundo da arte abre o lápis e o texto entra na arte", async ({ page }) => {
+  test("clicking the art background opens the pencil and the text enters the art", async ({
+    page,
+  }) => {
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
     const stage = page.locator(".product-stage");
     await stage.click({ position: { x: 40, y: 40 } });
@@ -759,7 +765,7 @@ test.describe("regras determinísticas", () => {
     await expect(page.locator("[name=person-notes]")).toHaveValue("Ana");
   });
 
-  test("o botão de comprar fica separado do bloco de CEP", async ({ page }) => {
+  test("the buy button stays apart from the postal-code block", async ({ page }) => {
     await page.goto("/produtos/kit-sacolinhas-meninas.html");
     const gap = await page.locator(".product-detail .button-buy-whatsapp").evaluate((button) => {
       const form = button.previousElementSibling;
@@ -768,7 +774,7 @@ test.describe("regras determinísticas", () => {
     expect(gap).toBeGreaterThan(16);
   });
 
-  test("o seletor de cor do catálogo muda a arte só na bolinha", async ({ page }) => {
+  test("the catalog color picker changes the art only on the swatch", async ({ page }) => {
     await page.goto("/catalogo.html");
     const cards = page.locator(".product-card");
     expect(await cards.count()).toBe(15);
@@ -789,7 +795,7 @@ test.describe("regras determinísticas", () => {
     await expect(card.locator(".product-thumb")).not.toHaveClass(/is-tinted/);
   });
 
-  test("os feedbacks aparecem em cartas", async ({ page }) => {
+  test("the feedback appears on cards", async ({ page }) => {
     await page.goto("/");
     const cards = page.locator("#depoimentos .testimonials-grid .testimonial-card");
     await expect(cards).toHaveCount(9);
@@ -806,7 +812,7 @@ test.describe("regras determinísticas", () => {
     expect(look.background).not.toBe("rgba(0, 0, 0, 0)");
   });
 
-  test("nota determinística de SEO e acessibilidade", async ({ page }) => {
+  test("a deterministic note for SEO and accessibility", async ({ page }) => {
     const failures = [];
     const pages = htmlFiles().map((file) => ({
       file,
@@ -892,13 +898,15 @@ test.describe("regras determinísticas", () => {
     expect(score).toBe(100);
   });
 
-  test("a pílula do catálogo não repete o título", async ({ page }) => {
+  test("the catalog pill does not repeat the title", async ({ page }) => {
     await page.goto("/catalogo.html");
     await expect(page.locator("h1")).toHaveText("Catálogo");
     await expect(page.locator("#produtos .section-head .pill")).toHaveText("Para a festa");
   });
 
-  test("CEP é rótulo flutuante e o foco anima borda e sombra juntas", async ({ page }) => {
+  test("the postal code is a floating label and focus animates the border and the shadow together", async ({
+    page,
+  }) => {
     await page.goto("/");
     await expect(page.locator(".freight-cep-label")).toHaveCount(0);
     await expect(page.locator("#freight-form .freight-cep span")).toHaveText("CEP");
@@ -915,7 +923,7 @@ test.describe("regras determinísticas", () => {
     expect(timing.duration.split(",")[0].trim()).toBe(timing.duration.split(",")[1].trim());
   });
 
-  test("todo WhatsApp aponta para 5579999211250", async ({ page }) => {
+  test("every WhatsApp link points to 5579999211250", async ({ page }) => {
     await page.goto("/");
     const hrefs = await page
       .locator("a[href*='wa.me']")
@@ -927,7 +935,7 @@ test.describe("regras determinísticas", () => {
     await expect(page.locator("#cart-send")).toHaveAttribute("href", /whatsapp\.me\/5579999211250/);
   });
 
-  test("o tooltip do rodapé sobe e vira quando não cabe", async ({ page }) => {
+  test("the footer tooltip rises and flips when it does not fit", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => {
       const main = document.querySelector("main");
@@ -961,7 +969,7 @@ test.describe("regras determinísticas", () => {
   });
 });
 
-test("desfazer, limpar e baixar ficam na mesma linha em 390px", async ({ page }) => {
+test("undo, clear, and download stay on one line at 390px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const row = await page
@@ -997,7 +1005,7 @@ test("desfazer, limpar e baixar ficam na mesma linha em 390px", async ({ page })
   expect(row[1].right).toBeLessThanOrEqual(row[2].left + 1);
 });
 
-test("os elementos ficam ao lado do quadro no computador e acima no celular", async ({ page }) => {
+test("the pieces sit beside the board on a computer and above it on a phone", async ({ page }) => {
   const place = () =>
     page.evaluate(() => {
       const grid = document.querySelector("#sticker-grid").getBoundingClientRect();
@@ -1023,16 +1031,16 @@ test("os elementos ficam ao lado do quadro no computador e acima no celular", as
   expect(mobile.gridBottom).toBeLessThanOrEqual(mobile.stageTop + 1);
 });
 
-test("as dúvidas ficam separadas em 390px", async ({ page }) => {
+test("the questions stay apart at 390px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.locator("#frequently-asked-questions").evaluate(() => {
+  await page.locator("#faq").evaluate(() => {
     document.documentElement.style.scrollBehavior = "auto";
     const main = document.querySelector("main");
     main.style.scrollBehavior = "auto";
     main.scrollTop = main.scrollHeight;
   });
-  const result = await page.locator(".frequently-asked-questions-item").evaluateAll((nodes) => {
+  const result = await page.locator(".faq-item").evaluateAll((nodes) => {
     const callToAction = document
       .querySelector(".mobile-catalog-call-to-action")
       .getBoundingClientRect();
@@ -1054,7 +1062,7 @@ test("as dúvidas ficam separadas em 390px", async ({ page }) => {
   expect(result.overlap).toBe(0);
 });
 
-test("o selo Mais vendidos fica legível no claro e no escuro", async ({ page }) => {
+test("the best-seller badge stays readable in light and dark", async ({ page }) => {
   await page.goto("/");
   for (const theme of ["light", "dark"]) {
     await page.evaluate((chosen) => {
@@ -1069,14 +1077,14 @@ test("o selo Mais vendidos fica legível no claro e no escuro", async ({ page })
   }
 });
 
-test("os cards usam o mesmo arredondamento", async ({ page }) => {
+test("the cards use the same corner radius", async ({ page }) => {
   await page.goto("/");
   const home = await page.evaluate(() => {
     const selectors = [
       ".home-kit",
       ".testimonial-card",
       ".process-card",
-      ".frequently-asked-questions-item",
+      ".faq-item",
       ".composer-stage",
       ".about-card",
     ];
@@ -1099,7 +1107,7 @@ test("os cards usam o mesmo arredondamento", async ({ page }) => {
   expect(photo).toBe(home[0]);
 });
 
-test("o atalho de revisão não abre fora do computador", async ({ page }) => {
+test("the review shortcut does not open outside the computer", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.keyboard.press("Alt+Shift+R");
@@ -1108,7 +1116,9 @@ test("o atalho de revisão não abre fora do computador", async ({ page }) => {
   expect(source).toContain('data-atelie-review="local"');
 });
 
-test("revisão local guarda o comentário e a posição arrastada", async ({ page }, information) => {
+test("the local review stores the comment and the dragged position", async ({
+  page,
+}, information) => {
   test.skip(!information.project.name.startsWith("desktop"));
   await page.goto("/");
   await page.evaluate(() => sessionStorage.removeItem("atelie-review-list"));
@@ -1300,8 +1310,8 @@ test("revisão local guarda o comentário e a posição arrastada", async ({ pag
   await expect(page.locator("#atelie-review-form")).toBeVisible();
 });
 
-test("o modo de revisão não existe na build publicada", async ({ request }, information) => {
-  test.skip(information.project.name !== "desktop-claro");
+test("the review mode is absent from the published build", async ({ request }, information) => {
+  test.skip(information.project.name !== "desktop-light");
   for (const file of ["index.html", "catalogo.html"]) {
     expect(fs.readFileSync(path.join(root, file), "utf8")).not.toContain("atelie-review");
   }
@@ -1332,7 +1342,7 @@ test("o modo de revisão não existe na build publicada", async ({ request }, in
   expect(liveReview.status()).toBeGreaterThanOrEqual(400);
 });
 
-test.describe("responsividade", () => {
+test.describe("responsiveness", () => {
   for (const url of ["/", "/catalogo.html", "/produtos/kit-sacolinhas-meninas.html"]) {
     test(`${url} cabe na largura da tela`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -1351,7 +1361,7 @@ test.describe("responsividade", () => {
     });
   }
 
-  test("as cartas de feedback acompanham a largura", async ({ page }, information) => {
+  test("the feedback cards follow the width", async ({ page }, information) => {
     await page.goto("/");
     const cards = page.locator("#depoimentos .testimonial-card");
     await expect(cards).toHaveCount(9);
@@ -1367,7 +1377,7 @@ test.describe("responsividade", () => {
     expect(widest).toBeLessThanOrEqual(viewport);
   });
 
-  test("quem somos e o seletor de cor cabem na tela", async ({ page }, information) => {
+  test("about and the color picker fit on the screen", async ({ page }, information) => {
     const mobile = information.project.name.startsWith("mobile");
     await page.goto("/");
     const section = page.locator("#quem-somos");
@@ -1437,8 +1447,8 @@ test.describe("responsividade", () => {
     );
   });
 
-  test("as quantidades são 10, 25, 50 e 100", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("the quantities are 10, 25, 50, and 100", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/produtos/lousa-magica.html");
     const values = await page
       .locator(".product-detail [name=person-units]")
@@ -1462,8 +1472,8 @@ test.describe("responsividade", () => {
     await expect(quantity).toHaveText("50");
   });
 
-  test("os campos da ficha têm distância visível", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("the form fields have a visible gap", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/produtos/lousa-magica.html");
     const gaps = await page.locator(".product-detail .product-personal").evaluate((form) => {
       const boxes = [...form.children].map((node) => node.getBoundingClientRect());
@@ -1481,8 +1491,8 @@ test.describe("responsividade", () => {
     expect(Math.max(...gaps)).toBeLessThanOrEqual(18);
   });
 
-  test("o footer separa marca e texto", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("the footer separates the brand and the text", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/");
     const place = await page.locator(".footer-inner").evaluate((inner) => {
       const style = getComputedStyle(inner);
@@ -1506,8 +1516,8 @@ test.describe("responsividade", () => {
     expect(place.cut).toBeLessThanOrEqual(1);
   });
 
-  test("a aba do carrinho abre e fecha na borda", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("the cart tab opens and closes at the edge", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/");
     const edge = page.locator("#cart-edge");
     await expect(edge).toBeVisible();
@@ -1541,8 +1551,8 @@ test.describe("responsividade", () => {
     await expect(page.locator("#cart-panel")).toBeHidden();
   });
 
-  test("o botão de tema mostra o modo claro e o modo escuro", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("the theme button shows light mode and dark mode", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/");
     const light = page.locator(".theme-label-light");
     const dark = page.locator(".theme-label-dark");
@@ -1555,38 +1565,40 @@ test.describe("responsividade", () => {
     await expect(light).toBeHidden();
   });
 
-  test("a lousa escreve só dentro do quadro", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("the slate text is a palette item dragged onto the board", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/#monte-seu-tema");
-    await expect(page.locator("#composer-text")).toHaveCount(0);
-    const field = page.locator("#composer-stage .item-text");
-    await expect(field).toBeVisible();
-    const look = await field.evaluate((node) => {
-      const style = getComputedStyle(node);
-      const stage = document.getElementById("composer-stage").getBoundingClientRect();
-      const box = node.getBoundingClientRect();
+    const chip = page.locator(".sticker-text");
+    const grid = page.locator("#sticker-grid");
+    await expect(chip).toBeVisible();
+    await expect(chip).toHaveText("Escreva no quadro");
+    const place = await page.evaluate(() => {
+      const palette = document.querySelector("#sticker-grid").getBoundingClientRect();
+      const box = document.querySelector(".sticker-text").getBoundingClientRect();
+      const style = getComputedStyle(document.querySelector(".sticker-text"));
       return {
+        below: box.top >= palette.bottom - 2,
         background: style.backgroundColor,
         borderStyle: style.borderTopStyle,
-        inside:
-          box.left >= stage.left - 1 &&
-          box.right <= stage.right + 1 &&
-          box.top >= stage.top - 1 &&
-          box.bottom <= stage.bottom + 1,
-        placeholder: getComputedStyle(node, "::before").content,
       };
     });
-    expect(look.borderStyle).toBe("dotted");
-    expect(look.background).not.toBe("rgb(255, 255, 255)");
-    expect(look.inside).toBeTruthy();
-    expect(look.placeholder).toContain("Escreva no quadro");
-    await field.click();
-    await page.keyboard.type("Ana");
-    await expect(field).toHaveText("Ana");
+    expect(place.below).toBeTruthy();
+    expect(place.borderStyle).toBe("dotted");
+    expect(place.background).not.toBe("rgb(255, 255, 255)");
+    await expect(
+      page.locator("#monte-seu-tema input[type=text], #monte-seu-tema textarea"),
+    ).toHaveCount(0);
+    await chip.dragTo(page.locator(".composer-toolbar"));
+    await expect(page.locator("#composer-stage .item-text")).toHaveCount(0);
+    await page.locator("#composer-stage").click();
+    await expect(page.locator("#composer-stage .item-text")).toHaveCount(0);
+    await chip.dragTo(page.locator("#composer-stage"));
+    await expect(page.locator("#composer-stage .item-text")).toHaveCount(1);
+    expect(grid).toBeVisible();
   });
 
-  test("os passos 01 a 04 e o carrinho têm animação", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("steps 01 through 04 and the cart have animation", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/");
     const names = await page.evaluate(() => {
       const found = [];
@@ -1622,8 +1634,8 @@ test.describe("responsividade", () => {
     expect(running).toBe("pickCard");
   });
 
-  test("escolher uma cor anima e respeita reduced motion", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("choosing a color animates and honors reduced motion", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/#monte-seu-tema");
     const dot = page.locator("#composer-color-row .color-dot").nth(1);
     await dot.click();
@@ -1640,8 +1652,8 @@ test.describe("responsividade", () => {
       .toBe("none");
   });
 
-  test("um botão desabilitado usa cursor not-allowed", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("a disabled button uses cursor not-allowed", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/");
     const cursor = await page
       .locator("#composer-undo")
@@ -1649,8 +1661,8 @@ test.describe("responsividade", () => {
     expect(cursor).toBe("not-allowed");
   });
 
-  test("a ficha tem seis temas com ícone centralizado", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("the form has six themes with a centered icon", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/produtos/lousa-magica.html");
     const cards = page.locator(".product-detail .theme-choices .sticker");
     await expect(cards).toHaveCount(6);
@@ -1674,8 +1686,10 @@ test.describe("responsividade", () => {
     await expect(cards.first().locator("input")).toBeChecked();
   });
 
-  test("cupom e frete só reagem quando o campo foi usado", async ({ page }, information) => {
-    test.skip(information.project.name !== "desktop-claro", "roda uma vez");
+  test("the coupon and the freight react only after the field is used", async ({
+    page,
+  }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
     await page.goto("/produtos/lousa-magica.html");
     const coupon = page.locator(".product-detail .coupon-input");
     const apply = page.locator(".product-detail .coupon-apply");
@@ -1705,5 +1719,175 @@ test.describe("responsividade", () => {
     await expect(calc).toBeEnabled();
     await calc.click();
     await expect(result).toContainText("Estimativa para Sergipe");
+  });
+
+  test("scrolling down and back up does not hide revealed text", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    await page.goto("/");
+    const card = page.locator(".process-card").first();
+    await expect
+      .poll(async () => card.evaluate((node) => getComputedStyle(node).opacity))
+      .toBe("1");
+    await page.locator("main").evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    await page.locator("main").evaluate((node) => {
+      node.scrollTop = 0;
+    });
+    await expect
+      .poll(async () => card.evaluate((node) => getComputedStyle(node).opacity))
+      .toBe("1");
+  });
+
+  test("a question changes on hover and focus", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    await page.goto("/#faq");
+    const item = page.locator(".faq-item").first();
+    const summary = item.locator("summary");
+    const resting = await item.evaluate((node) => getComputedStyle(node).transform);
+    await item.hover();
+    const hovered = await item.evaluate((node) => getComputedStyle(node).transform);
+    expect(hovered).not.toBe(resting);
+    await summary.focus();
+    const focused = await item.evaluate((node) => getComputedStyle(node).backgroundColor);
+    const plain = await page
+      .locator(".faq-item")
+      .nth(1)
+      .evaluate((node) => getComputedStyle(node).backgroundColor);
+    expect(focused).not.toBe(plain);
+  });
+
+  test("the tooltip does not flicker at the target edge", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    await page.goto("/");
+    const host = page.locator(".footer-social a").first();
+    await host.scrollIntoViewIfNeeded();
+    const box = await host.boundingBox();
+    let visible = false;
+    let flips = 0;
+    for (let x = Math.floor(box.x + 2); x < box.x + box.width - 2; x += 1) {
+      await page.mouse.move(x, box.y + box.height / 2);
+      const now = await page.locator(".fixed-tip.is-in").isVisible();
+      if (now !== visible) {
+        flips += 1;
+        visible = now;
+      }
+    }
+    expect(flips).toBeLessThanOrEqual(1);
+    const events = await page.evaluate(() => {
+      const tip = document.querySelector(".fixed-tip");
+      const bubble = document.querySelector(".has-data-tip");
+      return {
+        tip: tip ? getComputedStyle(tip).pointerEvents : "",
+        bubble: bubble ? getComputedStyle(bubble, "::after").pointerEvents : "",
+      };
+    });
+    expect(events.tip).toBe("none");
+    expect(events.bubble).toBe("none");
+  });
+
+  test("navigation between pages keeps the cart and the theme", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    await page.goto("/produtos/kit-sacolinhas-meninas.html");
+    await page.locator("#theme-toggle").click();
+    await page.locator(".product-detail .button-buy-whatsapp").click();
+    await expect(page.locator("#cart-count")).toHaveText("1");
+    await page.locator(".product-back").click();
+    await page.waitForURL(/catalogo/);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("#cart-count")).toHaveText("1");
+    const loads = await page.evaluate(() => performance.getEntriesByType("navigation").length);
+    expect(loads).toBe(1);
+  });
+
+  test("clicking a color starts the animation", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    await page.goto("/#monte-seu-tema");
+    const dot = page.locator("#composer-color-row .color-dot").nth(1);
+    await dot.click();
+    await expect
+      .poll(async () =>
+        dot.evaluate((node) => node.getAnimations().map((animation) => animation.animationName)),
+      )
+      .toContain("colorSelect");
+    await dot.locator("xpath=following-sibling::button").first().click();
+    await expect
+      .poll(async () =>
+        page
+          .locator("#composer-color-row .color-dot")
+          .nth(2)
+          .evaluate((node) =>
+            node.getAnimations().some((animation) => animation.animationName === "colorSelect"),
+          ),
+      )
+      .toBe(true);
+  });
+
+  test("the catalog opens the kit with the chosen gender", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    await page.goto("/catalogo");
+    await page.locator("a[href*='kit-festa-luxo-meninas.html?genero=meninas']").first().click();
+    await expect(page.locator("[name=person-gender][value='Menina']")).toBeChecked();
+  });
+
+  test("a kit without a gender in the url keeps the default", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    await page.goto("/produtos/kit-festa-aventura-meninos.html");
+    await expect(page).not.toHaveURL(/genero=/);
+    await expect(page.locator("[name=person-gender][value='Menina']")).not.toBeChecked();
+  });
+
+  test("a direct link with genero preselects the gender", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    await page.goto("/produtos/kit-festa-aventura-meninos.html?genero=meninas");
+    await expect(page.locator("[name=person-gender][value='Menina']")).toBeChecked();
+  });
+
+  test("the name and the age stay on one line", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    const place = () =>
+      page.evaluate(() => {
+        const name = document
+          .querySelector("[name=person-name]")
+          .closest("label")
+          .getBoundingClientRect();
+        const age = document
+          .querySelector("[name=person-age]")
+          .closest("label")
+          .getBoundingClientRect();
+        return { ageLeft: age.left, ageTop: age.top, nameRight: name.right, nameTop: name.top };
+      });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/produtos/tubete.html");
+    let box = await place();
+    expect(Math.abs(box.nameTop - box.ageTop)).toBeLessThan(2);
+    expect(box.ageLeft).toBeGreaterThan(box.nameRight - 1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    box = await place();
+    expect(Math.abs(box.nameTop - box.ageTop)).toBeLessThan(2);
+    expect(box.ageLeft).toBeGreaterThan(box.nameRight - 1);
+  });
+
+  test("clearing the cart shows a toast with undo", async ({ page }, information) => {
+    test.skip(information.project.name !== "desktop-light", "runs once");
+    await page.goto("/produtos/kit-sacolinhas-meninas.html");
+    const buy = page.locator(".product-detail .button-buy-whatsapp");
+    await buy.click();
+    await buy.click();
+    await expect(page.locator("#cart-count")).toHaveText("2");
+    await page.locator("#cart-clear").click();
+    const toast = page.locator("#cart-toast");
+    await expect(toast).toBeVisible();
+    await expect(toast).toHaveAttribute("role", "status");
+    await expect(toast).toHaveAttribute("aria-live", "polite");
+    await expect(toast).toContainText("Carrinho limpo");
+    await expect(page.locator("#cart-clear")).toHaveText("Esvaziar");
+    await page.locator("#cart-toast-undo").click();
+    await expect(page.locator("#cart-count")).toHaveText("2");
+    await page.locator("#cart-clear").click();
+    await expect(toast).toBeVisible();
+    await page.waitForTimeout(5200);
+    await expect(toast).toBeHidden();
+    await expect(page.locator("#cart-count")).toHaveText("0");
   });
 });

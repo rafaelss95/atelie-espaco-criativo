@@ -243,7 +243,7 @@
   margin: 0 0 0.8rem;
   color: var(--color-token-164);
 }
-.element-a {
+a {
   color: var(--color-token-47);
   font-weight: 800;
 }

@@ -111,6 +111,64 @@ const motionKeyframeNames = new Set([
   "themefade",
 ]);
 
+const animationKeywords = new Set([
+  "alternate",
+  "alternate-reverse",
+  "backwards",
+  "both",
+  "ease",
+  "ease-in",
+  "ease-in-out",
+  "ease-out",
+  "forwards",
+  "infinite",
+  "linear",
+  "none",
+  "normal",
+  "paused",
+  "reverse",
+  "running",
+  "step-end",
+  "step-start",
+]);
+
+export function missingKeyframeNames(text: string): readonly string[] {
+  const stripped = stripCssComments(stripCssStrings(text));
+  const defined = new Set<string>();
+  for (const match of stripped.matchAll(/@keyframes\s+([a-z0-9_-]+)/giu)) {
+    const name = match[1]?.toLowerCase();
+    if (name !== undefined) {
+      defined.add(name);
+    }
+  }
+  const missing: string[] = [];
+  const seen = new Set<string>();
+  for (const match of stripped.matchAll(/animation(?:-name)?\s*:\s*([^;}{]+)/giu)) {
+    const value = match[1];
+    if (value === undefined) {
+      continue;
+    }
+    for (const token of value.split(/[,\s]+/u)) {
+      const name = token.trim().toLowerCase();
+      if (
+        name.length === 0 ||
+        name.startsWith("!") ||
+        name.includes("(") ||
+        animationKeywords.has(name) ||
+        /^[\d.-]/u.test(name)
+      ) {
+        continue;
+      }
+      if (defined.has(name) || seen.has(name)) {
+        continue;
+      }
+      seen.add(name);
+      missing.push(name);
+    }
+  }
+  return missing;
+}
+
 export function keyframeCount(text: string): number {
   const matches = stripCssStrings(text).matchAll(/@keyframes\s+([A-Za-z0-9_-]+)/giu);
   let count = 0;
@@ -375,6 +433,16 @@ function splitCompounds(selector: string): string[] {
       buffer += character;
       continue;
     }
+    if (character === "[") {
+      depth += 1;
+      buffer += character;
+      continue;
+    }
+    if (character === "]") {
+      depth -= 1;
+      buffer += character;
+      continue;
+    }
     const isCombinator = character === ">" || character === "+" || character === "~";
     if (depth === 0 && (isCombinator || /\s/u.test(character))) {
       if (buffer.trim().length > 0) {
@@ -413,6 +481,15 @@ function compoundIsClassBased(compound: string): boolean {
     if (character === "#" || character === "*") {
       return false;
     }
+    if (/[a-z]/iu.test(character)) {
+      const start = index;
+      index = readIdentifier(compound, start);
+      if (index === start) {
+        return false;
+      }
+      sawAnchor = true;
+      continue;
+    }
     if (character === ":") {
       const pseudo = readPseudo(compound, index);
       if (pseudo === undefined) {
@@ -423,7 +500,7 @@ function compoundIsClassBased(compound: string): boolean {
           return false;
         }
         sawAnchor = true;
-      } else if (pseudo.name === "root") {
+      } else if (pseudo.name === "root" || pseudo.name.startsWith("view-transition")) {
         sawAnchor = true;
       } else if (!sawAnchor) {
         return false;
@@ -432,9 +509,7 @@ function compoundIsClassBased(compound: string): boolean {
       continue;
     }
     if (character === "[") {
-      if (!sawAnchor) {
-        return false;
-      }
+      sawAnchor = true;
       const end = compound.indexOf("]", index);
       if (end === -1) {
         return false;

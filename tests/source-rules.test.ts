@@ -263,6 +263,50 @@ describe("source rules", () => {
     expect(checkSourceRules(root).some((problem) => problem.includes("abbreviation"))).toBe(true);
   });
 
+  test("rejects Portuguese test titles and British spelling", () => {
+    const title = ["o", "botao", "abre"].join(" ");
+    const call = ["te", "st"].join("");
+    const portuguese = writeTree({
+      "sample.test.js": `${call}(${JSON.stringify(title)}, () => {});\n`,
+    });
+    const spelling = ["colo", "ur"].join("");
+    const british = writeTree({
+      "theme.css": `/* ${spelling} */\n.card { color: var(--ink); }\n`,
+    });
+    const american = writeTree({
+      "theme.css": "/* color */\n.card { color: var(--ink); }\n",
+    });
+    expect(checkSourceRules(portuguese).some((problem) => problem.includes("Portuguese"))).toBe(
+      true,
+    );
+    expect(checkSourceRules(british).some((problem) => problem.includes("British"))).toBe(true);
+    expect(checkSourceRules(american).some((problem) => problem.includes("British"))).toBe(false);
+  });
+
+  test("allows faq and an element selector for a disabled button", () => {
+    const faq = writeTree({
+      "page.astro": '---\nconst value = 1;\n---\n<div class="faq-item"></div>\n',
+    });
+    const button = writeTree({
+      "theme.css": 'button:disabled, [aria-disabled="true"] { cursor: not-allowed; }\n',
+    });
+    expect(checkSourceRules(faq)).toEqual([]);
+    expect(checkSourceRules(button)).toEqual([]);
+  });
+
+  test("rejects a Portuguese asset name, a retired host, and a missing keyframe", () => {
+    const retiredHost = ["pages", "dev"].join(".");
+    const root = writeTree({
+      "public/assets/lousa.svg": "<svg></svg>\n",
+      "src/pages/catalogo.astro": `---\nconst value = 1;\n---\n<a href="https://old.${retiredHost}"></a>\n`,
+      "theme.css": ".card { animation: bounce 1s; color: var(--ink); }\n",
+    });
+    const problems = checkSourceRules(root);
+    expect(problems.some((problem) => problem.includes("Portuguese name"))).toBe(true);
+    expect(problems.some((problem) => problem.includes(retiredHost))).toBe(true);
+    expect(problems.some((problem) => problem.includes("bounce"))).toBe(true);
+  });
+
   test("ignores an astro file whose frontmatter never closes", () => {
     const root = writeTree({
       "page.astro": "---\nconst value = 1;\n<p>{copy.title}</p>\n",
