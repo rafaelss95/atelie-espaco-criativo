@@ -1,7 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
 const path = require("node:path");
-
 const root = path.join(__dirname, "..", "..", "dist");
 const sourceRoot = path.join(__dirname, "..", "..");
 const host = "https://atelie.espacocriativo.workers.dev";
@@ -32,7 +31,7 @@ async function animationNames(locator) {
     const host = node.closest("article") ?? node.parentElement ?? node;
     const names = [];
     for (const animation of host.getAnimations({ subtree: true })) {
-      if (animation.animationName) names.push(animation.animationName);
+      if (animation.animationName) {names.push(animation.animationName);}
     }
     return names;
   });
@@ -47,7 +46,7 @@ async function motionCount(locator) {
 
 async function openMenu(page) {
   const menu = page.getByRole("button", { name: "Abrir menu" });
-  if (await menu.isVisible()) await menu.click();
+  if (await menu.isVisible()) {await menu.click();}
 }
 
 async function unnamed(page, role) {
@@ -56,9 +55,9 @@ async function unnamed(page, role) {
   const missing = [];
   for (let index = 0; index < count; index += 1) {
     const control = locator.nth(index);
-    if (!(await control.isVisible())) continue;
+    if (!(await control.isVisible())) {continue;}
     const snapshot = await control.ariaSnapshot();
-    if (!snapshot.includes('"')) missing.push(snapshot.trim());
+    if (!snapshot.includes('"')) {missing.push(snapshot.trim());}
   }
   return missing;
 }
@@ -195,9 +194,9 @@ test("an empty order still opens WhatsApp with the studio greeting", async ({ pa
   let greetings = 0;
   for (let index = 0; index < count; index += 1) {
     const href = (await links.nth(index).getAttribute("href")) || "";
-    if (!href.includes(`wa.me/${phone}`)) continue;
+    if (!href.includes(`wa.me/${phone}`)) {continue;}
     orders += 1;
-    if (decodeURIComponent(href).includes("Vim pelo site e quero fazer um pedido.")) greetings += 1;
+    if (decodeURIComponent(href).includes("Vim pelo site e quero fazer um pedido.")) {greetings += 1;}
   }
   expect(orders).toBeGreaterThan(0);
   expect(greetings).toBeGreaterThan(0);
@@ -293,8 +292,8 @@ test("the piece palette closes in three columns", async ({ page }) => {
   const rows = [];
   for (const box of boxes) {
     const row = rows.find((entry) => Math.abs(entry.top - box.y) < 4);
-    if (row) row.count += 1;
-    else rows.push({ count: 1, top: box.y });
+    if (row) {row.count += 1;}
+    else {rows.push({ count: 1, top: box.y });}
   }
   expect(rows.map((row) => row.count)).toEqual([3, 3, 3]);
 });

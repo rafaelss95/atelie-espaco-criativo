@@ -11,53 +11,64 @@ type ShopDocumentProperties = {
   title: string;
 };
 
-const { canonical, clientScript, description, image, robots, title } = Astro.props as ShopDocumentProperties;
-const canonicalHref = canonical.length > 0 ? canonical : "https://atelie.espacocriativo.workers.dev/";
-const imageHref = image.length > 0 ? image : "https://atelie.espacocriativo.workers.dev/assets/open-graph.png";
-const robotsMarkup = robots.length > 0 ? `<meta name="robots" content="${robots}" />` : "";
+const { canonical, clientScript, description, image, robots, title } =
+  Astro.props as ShopDocumentProperties;
+const canonicalHref =
+  canonical.length > 0
+    ? canonical
+    : "https://atelie.espacocriativo.workers.dev/";
+const imageHref =
+  image.length > 0
+    ? image
+    : "https://atelie.espacocriativo.workers.dev/assets/open-graph.png";
+const robotsMarkup =
+  robots.length > 0 ? `<meta name="robots" content="${robots}" />` : "";
 const shopScript = clientScript ? "true" : "false";
 ---
 <!doctype html>
 <html lang="pt-BR" class="before-script" transition:persist>
-<head>
-  <ClientRouter />
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf5">
-  <meta name="description" content={description} />
-  <title>{title}</title>
-  <link rel="canonical" href={canonicalHref} />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content={title} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonicalHref} />
-  <meta property="og:image" content={imageHref} />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={imageHref} />
-  <Fragment set:html={robotsMarkup} />
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <script is:inline>
-    document.documentElement.classList.replace("before-script", "javascript");
-    (function () {
-      try {
-        var saved = localStorage.getItem("atelie-theme");
-        var theme = saved === "dark" || saved === "light"
-          ? saved
-          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
-      } catch (error) {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-      document.documentElement.setAttribute("data-season", "natal");
-    })();
-  </script>
-</head>
-<body data-shop={shopScript}>
-  <slot />
-  <script src="../scripts/shop.ts"></script>
-</body>
+  <head>
+    <ClientRouter />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffaf5" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="canonical" href={canonicalHref} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalHref} />
+    <meta property="og:image" content={imageHref} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageHref} />
+    <Fragment set:html={robotsMarkup} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      document.documentElement.classList.replace("before-script", "javascript");
+      (function () {
+        try {
+          var saved = localStorage.getItem("atelie-theme");
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        document.documentElement.setAttribute("data-season", "natal");
+      })();
+    </script>
+  </head>
+  <body data-shop={shopScript}>
+    <slot />
+    <script src="../scripts/shop.ts"></script>
+  </body>
 </html>

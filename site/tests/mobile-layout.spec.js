@@ -1,5 +1,4 @@
 const { test, expect } = require("@playwright/test");
-
 const pages = [
   ["/", "home"],
   ["/catalogo.html", "catalog"],
@@ -22,9 +21,9 @@ async function visibleBoxes(locator) {
   const boxes = [];
   for (let index = 0; index < count; index += 1) {
     const item = locator.nth(index);
-    if (!(await item.isVisible())) continue;
+    if (!(await item.isVisible())) {continue;}
     const box = await item.boundingBox();
-    if (box && box.width > 1 && box.height > 1) boxes.push(box);
+    if (box && box.width > 1 && box.height > 1) {boxes.push(box);}
   }
   return boxes;
 }
@@ -41,7 +40,7 @@ async function horizontalOverflow(page) {
 async function emptyHeaderBoxes(page) {
   return page.evaluate(() => {
     const header = document.querySelector("header");
-    if (!header) return ["missing header"];
+    if (!header) {return ["missing header"];}
     const problems = [];
     for (const element of header.querySelectorAll("*")) {
       const style = getComputedStyle(element);
@@ -49,8 +48,8 @@ async function emptyHeaderBoxes(page) {
         continue;
       }
       const box = element.getBoundingClientRect();
-      if (box.width < 24 || box.height < 24) continue;
-      if (element.getAttribute("aria-hidden") === "true") continue;
+      if (box.width < 24 || box.height < 24) {continue;}
+      if (element.getAttribute("aria-hidden") === "true") {continue;}
       const text = (element.innerText || "").trim();
       const name = element.getAttribute("aria-label") || "";
       const media = element.matches("svg, img") || Boolean(element.querySelector("svg, img"));
@@ -99,7 +98,7 @@ test("the header controls stay apart and large enough to tap @mobile-layout", as
     }
     await expect(header.getByRole("link", { name: /Ateliê Espaço Criativo/ })).toBeVisible();
     expect(await emptyHeaderBoxes(page), url).toEqual([]);
-    if (!narrow) continue;
+    if (!narrow) {continue;}
     const targets = [
       ...boxes,
       ...(await visibleBoxes(page.getByRole("link", { name: "Ver catálogo" }))),
@@ -121,7 +120,7 @@ async function floatingBoxes(page) {
       if (style.position !== "fixed" || style.display === "none" || style.visibility === "hidden") {
         continue;
       }
-      if (node.hidden) continue;
+      if (node.hidden) {continue;}
       const box = node.getBoundingClientRect();
       if (box.width < 2 || box.height < 2 || box.bottom < 0 || box.top > window.innerHeight) {
         continue;
@@ -194,7 +193,7 @@ test("the phone header keeps five controls on one line @mobile-layout", async ({
       expect(overlaps(controls[index - 1], controls[index]), url).toBe(false);
     }
     const brand = await header.getByRole("link", { name: "Ateliê Espaço Criativo" }).boundingBox();
-    for (const control of controls) expect(overlaps(brand, control), url).toBe(false);
+    for (const control of controls) {expect(overlaps(brand, control), url).toBe(false);}
     expect(await horizontalOverflow(page), url).toBeLessThanOrEqual(1);
   }
 });
@@ -225,7 +224,7 @@ test("floating controls stay clear of the footer @mobile-layout", async ({ page 
   const floats = await floatingBoxes(page);
   expect(floats.length).toBeGreaterThan(0);
   for (const float of floats) {
-    for (const block of content) expect(overlaps(float, block)).toBe(false);
+    for (const block of content) {expect(overlaps(float, block)).toBe(false);}
   }
 });
 
@@ -237,7 +236,7 @@ test("a tap keeps a floating control the same width @mobile-layout", async ({ pa
   const popupPromise = page.waitForEvent("popup", { timeout: 4000 }).catch(() => null);
   await whatsapp.tap();
   const popup = await popupPromise;
-  if (popup) await popup.close();
+  if (popup) {await popup.close();}
   const after = await whatsapp.boundingBox();
   expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(1);
   await page
@@ -261,7 +260,7 @@ test("the theme switch has no extra box @mobile-layout", async ({ page }) => {
   expect(paint.shadow).toBe("none");
   await expect(page.getByRole("switch", { name: "Modo claro" })).toBeVisible();
   const wide = page.viewportSize().width >= 1280;
-  if (wide) await expect(page.getByText("Modo claro", { exact: true })).toBeVisible();
+  if (wide) {await expect(page.getByText("Modo claro", { exact: true })).toBeVisible();}
 });
 
 test("the home, the catalog, and a product match the saved picture @mobile-layout", async ({

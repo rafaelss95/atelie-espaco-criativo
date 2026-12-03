@@ -1,5 +1,4 @@
 const draftCondition = "github.event.pull_request.draft == false";
-
 const pullRequestTypes = ["opened", "ready_for_review", "reopened", "synchronize"];
 
 export function workflowProblems(filePath: string, text: string): readonly string[] {

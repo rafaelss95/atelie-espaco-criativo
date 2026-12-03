@@ -122,7 +122,11 @@ On a narrow screen the header is one row, at most 5rem tall. The logo and the st
 
 The cart edge rides the left side of the cart panel. Opening and closing share `--cart-slide-duration` and `--cart-slide-easing` on the same transform. The closing state stays until that transform transition ends.
 
-CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. This does not apply to HTML. Oxfmt ignores `*.css` and `*.astro`, so the formatter leaves those blank lines in place.
+CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. This does not apply to HTML. Oxfmt ignores `*.css` and `*.astro`. Astro files are formatted by Prettier through `scripts/format-astro.ts`, which then removes blank lines from the markup. `npm run format:check` fails when an Astro file is not in that shape.
+
+A function returns `null` for an absent value. It does not return or assign `undefined`. Object types are named `type` aliases, not inline `{ ... }` and not `interface`. Consecutive `const` declarations have no blank line between them.
+
+An internal `href` starts with `/`. External links stay absolute. A `href` has no `#`, except the skip link `href="#content"`.
 
 ## Guardrails
 
@@ -133,6 +137,9 @@ CSS, including a `<style>` block, keeps one blank line between sibling rules and
 | A phone header is one row of at most 5rem, with five controls on one vertical center                                | `site/tests/mobile-layout.spec.js`   |
 | Floating controls stay above the footer and do not grow on a tap                                                    | `site/tests/mobile-layout.spec.js`   |
 | CSS keeps one blank line between sibling rules and at-rules, and Oxfmt does not format those files                  | `source/checks/css-spacing-rules.ts` |
+| Astro files are formatted and `format:check` fails when one is not                                                  | `scripts/format-astro.ts`            |
+| Absent values are `null`, object types are named, and consecutive `const` declarations stay together                | `source/checks/value-rules.ts`       |
+| Internal hrefs are root-relative and only the skip link uses `#content`                                             | `source/checks/href-rules.ts`        |
 | The cart edge shares the panel slide and keeps the closing state until the transition ends                          | `source/checks/cart-motion-rules.ts` |
 | Opening and closing keep the cart edge a constant distance from the panel                                           | `site/tests/cart-motion.spec.js`     |
 | The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`   |

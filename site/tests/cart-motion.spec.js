@@ -54,8 +54,8 @@ async function expectSteadySlide(page) {
             iconRunning: icon.getAnimations().some((item) => item.playState === "running"),
             panelRunning: panel.getAnimations().some((item) => item.playState === "running"),
           });
-          if (performance.now() - started < 320) requestAnimationFrame(step);
-          else resolve(frames);
+          if (performance.now() - started < 320) {requestAnimationFrame(step);}
+          else {resolve(frames);}
         };
         requestAnimationFrame(step);
       }),

@@ -1,7 +1,6 @@
 import ts from "typescript";
 
 const negativeWords = ["cannot", "hasno", "isnot", "isun", "no", "non", "nor", "not"];
-
 const negativePrefixes = [
   [
     "dis",

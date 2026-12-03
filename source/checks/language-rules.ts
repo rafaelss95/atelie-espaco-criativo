@@ -71,7 +71,6 @@ const portugueseWords = [
 ];
 
 const brandNames = ["Ateliê Espaço Criativo", "Ateliê"];
-
 const textExtensions = [".astro", ".css", ".html", ".js", ".md", ".mjs", ".ts", ".tsx", ".yml"];
 
 export function languageProblems(filePath: string, text: string): readonly string[] {

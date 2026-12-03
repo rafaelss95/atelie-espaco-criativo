@@ -11,6 +11,11 @@ enum GapMode {
   One = "one",
 }
 
+type CssSlice = {
+  index: number;
+  text: string;
+};
+
 type Parsed = {
   end: number;
   hasBlock: boolean;
@@ -29,6 +34,12 @@ export function cssSpacingProblems(filePath: string, text: string): readonly str
 }
 
 export function formatterCssProblems(filePath: string, text: string): readonly string[] {
+  if (filePath.endsWith("package.json") && !filePath.includes("/site/package.json")) {
+    if (text.includes("format-astro.ts") && text.includes("--check")) {
+      return [];
+    }
+    return [`${filePath} does not check Astro formatting`];
+  }
   if (!filePath.endsWith(".oxfmtrc.json")) {
     return [];
   }
@@ -43,11 +54,7 @@ export function normalizeCssSpacing(text: string): string {
   return normalizeList(text, 0, false).text;
 }
 
-function normalizeList(
-  text: string,
-  index: number,
-  nested: boolean,
-): { index: number; text: string } {
+function normalizeList(text: string, index: number, nested: boolean): CssSlice {
   let output = "";
   let cursor = index;
   let previousKind = "";

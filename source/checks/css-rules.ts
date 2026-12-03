@@ -42,6 +42,11 @@ enum FrameKind {
   Rule = "rule",
 }
 
+type CompoundStep = {
+  index: number;
+  sawAnchor: boolean;
+};
+
 type CssDeclaration = {
   property: string;
   value: string;
@@ -352,7 +357,7 @@ function collectSelectors(text: string): readonly string[] {
   return selectors;
 }
 
-function frameForPrelude(prelude: string, parent: FrameKind | undefined): FrameKind {
+function frameForPrelude(prelude: string, parent: FrameKind | null): FrameKind {
   if (prelude.startsWith("@")) {
     const separator = prelude.search(/[\s(]/u);
     const name = (separator === -1 ? prelude : prelude.slice(0, separator)).toLowerCase();
@@ -370,8 +375,12 @@ function frameForPrelude(prelude: string, parent: FrameKind | undefined): FrameK
   return FrameKind.Rule;
 }
 
-function currentFrame(frames: readonly FrameKind[]): FrameKind | undefined {
-  return frames.at(-1);
+function currentFrame(frames: readonly FrameKind[]): FrameKind | null {
+  const frame = frames.at(-1);
+  if (frame === undefined) {
+    return null;
+  }
+  return frame;
 }
 
 function selectorIsClassBased(selector: string): boolean {
@@ -464,7 +473,7 @@ function compoundIsClassBased(compound: string): boolean {
   let sawAnchor = false;
   while (index < compound.length) {
     const step = readCompoundStep(compound, index, sawAnchor);
-    if (step === undefined) {
+    if (step === null) {
       return false;
     }
     sawAnchor = step.sawAnchor;
@@ -477,7 +486,7 @@ function readCompoundStep(
   compound: string,
   index: number,
   sawAnchor: boolean,
-): { index: number; sawAnchor: boolean } | undefined {
+): CompoundStep | null {
   const character = compound.charAt(index);
   if (character === ".") {
     return readClassStep(compound, index);
@@ -486,7 +495,7 @@ function readCompoundStep(
     return { index: index + 1, sawAnchor: true };
   }
   if (character === "#" || character === "*") {
-    return undefined;
+    return null;
   }
   if (/[a-z]/iu.test(character)) {
     return readElementStep(compound, index);
@@ -497,44 +506,34 @@ function readCompoundStep(
   if (character === "[") {
     return readAttributeStep(compound, index);
   }
-  return undefined;
+  return null;
 }
 
-function readClassStep(
-  compound: string,
-  index: number,
-): { index: number; sawAnchor: boolean } | undefined {
+function readClassStep(compound: string, index: number): CompoundStep | null {
   const start = index + 1;
   const next = readIdentifier(compound, start);
   if (next === start) {
-    return undefined;
+    return null;
   }
   return { index: next, sawAnchor: true };
 }
 
-function readElementStep(
-  compound: string,
-  index: number,
-): { index: number; sawAnchor: boolean } | undefined {
+function readElementStep(compound: string, index: number): CompoundStep | null {
   const next = readIdentifier(compound, index);
   if (next === index) {
-    return undefined;
+    return null;
   }
   return { index: next, sawAnchor: true };
 }
 
-function readPseudoStep(
-  compound: string,
-  index: number,
-  sawAnchor: boolean,
-): { index: number; sawAnchor: boolean } | undefined {
+function readPseudoStep(compound: string, index: number, sawAnchor: boolean): CompoundStep | null {
   const pseudo = readPseudo(compound, index);
-  if (pseudo === undefined) {
-    return undefined;
+  if (pseudo === null) {
+    return null;
   }
   if (pseudo.functional && isLogicalPseudo(pseudo.name)) {
     if (!selectorIsClassBased(pseudo.argument)) {
-      return undefined;
+      return null;
     }
     return { index: pseudo.nextIndex, sawAnchor: true };
   }
@@ -542,18 +541,15 @@ function readPseudoStep(
     return { index: pseudo.nextIndex, sawAnchor: true };
   }
   if (!sawAnchor) {
-    return undefined;
+    return null;
   }
   return { index: pseudo.nextIndex, sawAnchor };
 }
 
-function readAttributeStep(
-  compound: string,
-  index: number,
-): { index: number; sawAnchor: boolean } | undefined {
+function readAttributeStep(compound: string, index: number): CompoundStep | null {
   const end = compound.indexOf("]", index);
   if (end === -1) {
-    return undefined;
+    return null;
   }
   return { index: end + 1, sawAnchor: true };
 }
@@ -582,7 +578,7 @@ function isLogicalPseudo(name: string): boolean {
   return name === "has" || name === "is" || name === "not" || name === "where";
 }
 
-function readPseudo(text: string, start: number): PseudoRead | undefined {
+function readPseudo(text: string, start: number): PseudoRead | null {
   let index = start + 1;
   if (text.charAt(index) === ":") {
     index += 1;
@@ -590,7 +586,7 @@ function readPseudo(text: string, start: number): PseudoRead | undefined {
   const nameStart = index;
   index = readIdentifier(text, index);
   if (index === nameStart) {
-    return undefined;
+    return null;
   }
   const name = text.slice(nameStart, index).toLowerCase();
   if (text.charAt(index) !== "(") {
@@ -609,7 +605,7 @@ function readPseudo(text: string, start: number): PseudoRead | undefined {
     index += 1;
   }
   if (depth !== 0) {
-    return undefined;
+    return null;
   }
   return {
     argument: text.slice(argumentStart, index - 1),

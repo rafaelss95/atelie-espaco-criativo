@@ -62,7 +62,7 @@ export function commitRangeProblems(runner: CommandRunner): readonly string[] {
 function ownField(value: object, key: string): unknown {
   const descriptor = Object.getOwnPropertyDescriptor(value, key);
   if (descriptor === undefined) {
-    return undefined;
+    return null;
   }
   const field: unknown = descriptor.value;
   return field;
