@@ -875,7 +875,7 @@ function startShop() {
         .querySelectorAll("[data-part='composer-background-row'] .color-dot")
         .forEach((swatch) => {
           const on = swatch.dataset.background === chosen;
-          swatch.classList.toggle("is-active", on);
+          swatch.toggleAttribute("data-active", on);
           swatch.setAttribute("aria-pressed", String(on));
         });
     }
