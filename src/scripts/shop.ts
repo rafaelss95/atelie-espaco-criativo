@@ -696,8 +696,8 @@ function startShop() {
     let spawnIndex = 0;
     const BACKGROUND_LABELS = {
       azul: copy.text.t0515,
+      dourado: copy.text.t0518,
       lilas: copy.text.t0517,
-      neutro: copy.text.t0518,
       rosa: copy.text.t0514,
       verde: copy.text.t0516,
     };
@@ -1737,7 +1737,7 @@ function startShop() {
     function nearestStageBackground(hex) {
       const [hue, sat] = hslFromHex(hex);
       if (sat < NEUTRAL_SATURATION) {
-        return "neutro";
+        return "dourado";
       }
       const names = {
         azul: BLUE_HUE_IN_DEGREES,
@@ -1828,14 +1828,14 @@ function startShop() {
       dark: {
         azul: ["#243846", "#1a2a36", "#141e28"],
         lilas: ["#34283f", "#261e30", "#1b1624"],
-        neutro: ["#3a3224", "#2a2418", "#1e1a14"],
+        dourado: ["#3a3224", "#2a2418", "#1e1a14"],
         rosa: ["#5a3342", "#3a2230", "#26151e"],
         verde: ["#1e3a2c", "#172c22", "#121f18"],
       },
       light: {
         azul: ["#f8fdff", "#e2f3fd", "#bfe3f8"],
         lilas: ["#fdfaff", "#f0e6fb", "#d8c2f2"],
-        neutro: ["#fffdf8", "#faf1de", "#efdfc4"],
+        dourado: ["#fffdf8", "#faf1de", "#efdfc4"],
         rosa: ["#fffafc", "#ffe6f0", "#f9c3d6"],
         verde: ["#f9fffb", "#e3f7ec", "#b7e6cc"],
       },
