@@ -102,6 +102,8 @@ Place the name and age fields on one row. The name is wider than the age.
 
 CI runs the Playwright suite with `npm run test:browser`.
 
+GitHub Actions skips a draft pull request. A workflow that listens to `pull_request` uses `opened`, `synchronize`, `reopened`, and `ready_for_review`. Each job checks `github.event.pull_request.draft == false`, so the run starts when the pull request leaves draft. A push to `main` still runs. Concurrency cancels the older run for that pull request.
+
 Oxlint enables the recommended correctness rules, `typescript/consistent-type-definitions` set to `type`, and `vitest/consistent-test-it` set to `test`.
 
 Use `test`, not `it`, for a test case.
