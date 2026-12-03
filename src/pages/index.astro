@@ -22,7 +22,7 @@ import { copy } from "#source/copy.ts";
     <a class="mobile-catalog-call-to-action" href="/catalogo.html">
       {copy.text.t0005}
     </a>
-    <div class="wrap navigation-bar">
+    <div class="wrap" data-region="navigation">
       <div class="brand-lockup">
         <span class="brand-badge" aria-hidden="true">
           🎀
@@ -166,7 +166,7 @@ import { copy } from "#source/copy.ts";
     </div>
   </header>
   <main id="content" class="wrap">
-    <section class="hero reveal" data-part="start">
+    <section class="hero" data-animate="" data-part="start">
       <div>
         <span class="pill">{copy.text.t0178}</span>
         <h1>
@@ -214,7 +214,7 @@ import { copy } from "#source/copy.ts";
           </div>
           <div class="process-columns">
             <article class="process-card">
-              <span class="process-icon process-pick" aria-hidden="true">
+              <span class="process-icon" data-step="pick" aria-hidden="true">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -235,7 +235,7 @@ import { copy } from "#source/copy.ts";
               </p>
             </article>
             <article class="process-card">
-              <span class="process-icon process-pen" aria-hidden="true">
+              <span class="process-icon" data-step="pen" aria-hidden="true">
                 <span class="pen-sheet"></span>
                 <span class="pen-line"></span>
                 <span class="pen-tip"></span>
@@ -245,7 +245,7 @@ import { copy } from "#source/copy.ts";
               <p>{copy.text.t0189}</p>
             </article>
             <article class="process-card">
-              <span class="process-icon process-make" aria-hidden="true">
+              <span class="process-icon" data-step="make" aria-hidden="true">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -255,7 +255,7 @@ import { copy } from "#source/copy.ts";
               <p>{copy.text.t0191}</p>
             </article>
             <article class="process-card">
-              <span class="process-icon process-pack" aria-hidden="true">
+              <span class="process-icon" data-step="pack" aria-hidden="true">
                 <span class="pack-item"></span>
                 <span class="pack-box"></span>
                 <span class="pack-lid"></span>
@@ -267,7 +267,11 @@ import { copy } from "#source/copy.ts";
           </div>
         </section>
       </div>
-      <section class="hero-card hero-best" aria-label={copy.text.t0194}>
+      <section
+        class="hero-card"
+        data-feature="best"
+        aria-label={copy.text.t0194}
+      >
         <figure class="hero-motion" aria-label={copy.text.t0195}>
           <video
             muted=""
@@ -384,7 +388,8 @@ import { copy } from "#source/copy.ts";
       </div>
       <div class="home-catalog-grid">
         <a
-          class="home-kit tone-girls"
+          class="home-kit"
+          data-tone="girls"
           href="/produtos/kit-festa-luxo-meninas.html"
         >
           <img
@@ -396,7 +401,8 @@ import { copy } from "#source/copy.ts";
           <b>{copy.text.t0042}</b>
         </a>
         <a
-          class="home-kit tone-girls"
+          class="home-kit"
+          data-tone="girls"
           href="/produtos/kit-sacolinhas-meninas.html"
         >
           <img
@@ -408,7 +414,8 @@ import { copy } from "#source/copy.ts";
           <b>{copy.text.t0057}</b>
         </a>
         <a
-          class="home-kit tone-boys"
+          class="home-kit"
+          data-tone="boys"
           href="/produtos/kit-festa-aventura-meninos.html"
         >
           <img
@@ -419,7 +426,11 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0065}</b>
         </a>
-        <a class="home-kit tone-boys" href="/produtos/combo-mesa-meninos.html">
+        <a
+          class="home-kit"
+          data-tone="boys"
+          href="/produtos/combo-mesa-meninos.html"
+        >
           <img
             src="assets/products/04-boys-combo.svg"
             alt=""
@@ -429,7 +440,8 @@ import { copy } from "#source/copy.ts";
           <b>{copy.text.t0071}</b>
         </a>
         <a
-          class="home-kit tone-baptism"
+          class="home-kit"
+          data-tone="baptism"
           href="/produtos/kit-lembrancinhas-batizado.html"
         >
           <img
@@ -441,7 +453,8 @@ import { copy } from "#source/copy.ts";
           <b>{copy.text.t0080}</b>
         </a>
         <a
-          class="home-kit tone-baptism"
+          class="home-kit"
+          data-tone="baptism"
           href="/produtos/caixa-padrinhos-batizado.html"
         >
           <img
@@ -453,7 +466,8 @@ import { copy } from "#source/copy.ts";
           <b>{copy.text.t0086}</b>
         </a>
         <a
-          class="home-kit tone-gender-reveal"
+          class="home-kit"
+          data-tone="gender-reveal"
           href="/produtos/kit-cha-revelacao.html"
         >
           <img
@@ -464,7 +478,11 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0093}</b>
         </a>
-        <a class="home-kit tone-kit" href="/produtos/kit-montagem-facil.html">
+        <a
+          class="home-kit"
+          data-tone="kit"
+          href="/produtos/kit-montagem-facil.html"
+        >
           <img
             src="assets/products/08-assembly-kit.svg"
             alt=""
@@ -473,7 +491,11 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0100}</b>
         </a>
-        <a class="home-kit tone-kit" href="/produtos/super-kit-festa.html">
+        <a
+          class="home-kit"
+          data-tone="kit"
+          href="/produtos/super-kit-festa.html"
+        >
           <img
             src="assets/products/09-super-kit.svg"
             alt=""
@@ -482,7 +504,7 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0109}</b>
         </a>
-        <a class="home-kit tone-kit" href="/produtos/kit-cineminha.html">
+        <a class="home-kit" data-tone="kit" href="/produtos/kit-cineminha.html">
           <img
             src="assets/products/10-mini-cinema.svg"
             alt=""
@@ -491,7 +513,11 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0119}</b>
         </a>
-        <a class="home-kit tone-girls" href="/produtos/saquinho-ziplock.html">
+        <a
+          class="home-kit"
+          data-tone="girls"
+          href="/produtos/saquinho-ziplock.html"
+        >
           <img
             src="assets/products/11-ziplock.svg"
             alt=""
@@ -500,7 +526,7 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0126}</b>
         </a>
-        <a class="home-kit tone-boys" href="/produtos/lousa-magica.html">
+        <a class="home-kit" data-tone="boys" href="/produtos/lousa-magica.html">
           <img
             src="assets/products/12-magic-slate.svg"
             alt=""
@@ -509,7 +535,7 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0134}</b>
         </a>
-        <a class="home-kit tone-kit" href="/produtos/tubete.html">
+        <a class="home-kit" data-tone="kit" href="/produtos/tubete.html">
           <img
             src="assets/products/13-party-tube.svg"
             alt=""
@@ -518,7 +544,11 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0141}</b>
         </a>
-        <a class="home-kit tone-boys" href="/produtos/kit-diversao-balde.html">
+        <a
+          class="home-kit"
+          data-tone="boys"
+          href="/produtos/kit-diversao-balde.html"
+        >
           <img
             src="assets/products/14-bucket.svg"
             alt=""
@@ -527,7 +557,7 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0148}</b>
         </a>
-        <a class="home-kit tone-girls" href="/produtos/caixinhas.html">
+        <a class="home-kit" data-tone="girls" href="/produtos/caixinhas.html">
           <img
             src="assets/products/15-small-boxes.svg"
             alt=""
@@ -536,7 +566,11 @@ import { copy } from "#source/copy.ts";
           />
           <b>{copy.text.t0155}</b>
         </a>
-        <a class="home-kit tone-kit" href="/produtos/filtros-instagram.html">
+        <a
+          class="home-kit"
+          data-tone="kit"
+          href="/produtos/filtros-instagram.html"
+        >
           <img
             src="assets/products/16-filters.svg"
             alt=""
@@ -547,7 +581,7 @@ import { copy } from "#source/copy.ts";
         </a>
       </div>
     </section>
-    <section class="composer-section reveal" data-part="theme-board">
+    <section class="composer-section" data-animate="" data-part="theme-board">
       <div class="section-head">
         <div>
           <span class="pill">{copy.text.t0212}</span>
@@ -568,7 +602,7 @@ import { copy } from "#source/copy.ts";
         <div class="composer-badge">{copy.text.t0216}</div>
       </div>
       <div class="composer">
-        <div class="composer-block composer-block--stickers">
+        <div class="composer-block" data-block="stickers">
           <h3>{copy.text.t0217}</h3>
           <p class="composer-hint">{copy.text.t0218}</p>
           <div class="tone-pair">
@@ -576,6 +610,7 @@ import { copy } from "#source/copy.ts";
               <h3>{copy.text.t0219}</h3>
               <div
                 class="color-picker"
+                data-picker=""
                 data-part="composer-background-row"
                 data-color-picker=""
                 data-composer-background=""
@@ -584,7 +619,8 @@ import { copy } from "#source/copy.ts";
               >
                 <button
                   type="button"
-                  class="color-dot is-active"
+                  class="color-dot"
+                  data-active=""
                   data-color="#e2588a"
                   data-background="rosa"
                   aria-label={copy.text.t0220}
@@ -629,6 +665,7 @@ import { copy } from "#source/copy.ts";
               <h3>{copy.text.t0226}</h3>
               <div
                 class="color-picker"
+                data-picker=""
                 data-part="composer-color-row"
                 data-color-picker=""
                 data-composer-color=""
@@ -637,7 +674,8 @@ import { copy } from "#source/copy.ts";
               >
                 <button
                   type="button"
-                  class="color-dot is-active"
+                  class="color-dot"
+                  data-active=""
                   data-color="#e2588a"
                   aria-label={copy.text.t0037}
                   aria-pressed="true"
@@ -778,7 +816,8 @@ import { copy } from "#source/copy.ts";
           </div>
           <button
             type="button"
-            class="sticker sticker-text"
+            class="sticker"
+            data-kind="text"
             draggable="true"
             data-type="text"
             data-label={copy.text.t0237}
@@ -945,7 +984,7 @@ import { copy } from "#source/copy.ts";
         </div>
       </div>
     </section>
-    <section class="testimonials-section reveal" data-part="feedback">
+    <section class="testimonials-section" data-animate="" data-part="feedback">
       <div class="section-head">
         <div>
           <span class="pill">{copy.text.t0247}</span>
@@ -1045,7 +1084,7 @@ import { copy } from "#source/copy.ts";
         </article>
       </div>
     </section>
-    <section class="about-section reveal" data-part="about">
+    <section class="about-section" data-animate="" data-part="about">
       <div class="about-card">
         <figure class="about-photo">
           <img
@@ -1079,7 +1118,7 @@ import { copy } from "#source/copy.ts";
         </div>
       </div>
     </section>
-    <section class="faq-section reveal" data-part="faq">
+    <section class="faq-section" data-animate="" data-part="faq">
       <div class="section-head">
         <div>
           <span class="pill">{copy.text.t0285}</span>
@@ -1127,7 +1166,7 @@ import { copy } from "#source/copy.ts";
     </section>
   </main>
   <footer class="footer">
-    <div class="wrap footer-inner">
+    <div class="wrap" data-region="footer">
       <div class="brand-lockup">
         <a class="brand" href="/" data-scroll="start">
           <span class="brand-badge" aria-hidden="true">

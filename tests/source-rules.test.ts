@@ -47,6 +47,8 @@ const card = [
 ].join("\n");
 const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 20_000;
 
+const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 20_000;
+
 describe("source rules", () => {
   test(
     "accepts this repository",
@@ -466,13 +468,13 @@ describe("source rules", () => {
     const root = writeTree({
       "src/scripts/shop.ts": [
         "function closeCart() {",
-        '  cartPanel.classList.remove("is-open", "is-closing");',
+        '  cartPanel.removeAttribute("data-open");',
         "}",
         "",
       ].join("\n"),
       "src/styles/site.css": [
-        ":root:has(.cart-panel.is-open) .cart-edge,",
-        ":root:has(.cart-panel.is-closing) .cart-edge {",
+        ":root:has(.cart-panel[data-open]) .cart-edge,",
+        ":root:has(.cart-panel[data-closing]) .cart-edge {",
         "  right: 1rem;",
         "}",
         "",
@@ -601,6 +603,23 @@ describe("source rules", () => {
       true,
     );
     expect(problems.some((problem) => problem.includes("handle meet the header edge"))).toBe(true);
+  });
+  test("rejects an element with two classes", () => {
+    const classes = ["card", ["is", "open"].join("-")].join(" ");
+    const root = writeTree({
+      "page.astro": `<div class="${classes}"></div>\n`,
+    });
+    expect(checkSourceRules(root).some((problem) => problem.includes("more than one class"))).toBe(
+      true,
+    );
+  });
+  test("keeps one class and a state attribute", () => {
+    const root = writeTree({
+      "page.astro": '<div class="card" data-open=""></div>\n',
+    });
+    expect(checkSourceRules(root).some((problem) => problem.includes("more than one class"))).toBe(
+      false,
+    );
   });
   test("rejects an id that no label or aria attribute needs", () => {
     const lookup = ["getElementBy", "Id"].join("");

@@ -138,6 +138,8 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 
 An element has an `id` only when it is the skip link target `content`, or when a `for`, `aria-controls`, `aria-labelledby`, `aria-describedby`, or `aria-errormessage` attribute points at it. Every other hook is `data-part`. Scripts find it with `querySelector`.
 
+An element has one class. A state or a variant is a data attribute, such as `data-open` or `data-tone`, not a second class and not an `is-` or `has-` class.
+
 ## Guardrails
 
 | Rule                                                                                                                | Check                                  |
@@ -160,6 +162,7 @@ An element has an `id` only when it is the skip link target `content`, or when a
 | Absent values are `null`, object types are named, and consecutive `const` declarations stay together                | `source/checks/value-rules.ts`         |
 | Internal hrefs are root-relative and only the skip link uses `#content`                                             | `source/checks/href-rules.ts`          |
 | An id is the skip link target or the target of a label or aria reference, and scripts use querySelector             | `source/checks/identifier-rules.ts`    |
+| An element has one class, and a state is a data attribute instead of an is- or has- class                           | `source/checks/class-rules.ts`         |
 | The cart edge shares the panel slide and keeps the closing state until the transition ends                          | `source/checks/cart-motion-rules.ts`   |
 | Opening and closing keep the cart edge a constant distance from the panel                                           | `site/tests/cart-motion.spec.js`       |
 | The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`     |

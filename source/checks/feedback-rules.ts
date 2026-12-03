@@ -212,13 +212,13 @@ function shopProblems(root: string): readonly string[] {
   if (home.includes('id="composer-text"')) {
     problems.push("the slate has a separate text field");
   }
-  if (!style.includes(":root:has(.cart-panel.is-open) .cart-edge")) {
+  if (!style.includes(":root:has(.cart-panel[data-open]) .cart-edge")) {
     problems.push("the cart edge does not follow the open cart");
   }
-  if (!itemTextIsDotted(style) || !style.includes(".sticker-text")) {
+  if (!itemTextIsDotted(style) || !style.includes('[data-kind="text"]')) {
     problems.push("the slate text must use a gray background and a dotted border");
   }
-  if (!home.includes("sticker-text") || !home.includes('data-type="text"')) {
+  if (!home.includes('data-kind="text"') || !home.includes('data-type="text"')) {
     problems.push("the slate text must be a palette item");
   }
   const copyPath = join(root, "source/copy.ts");
@@ -245,7 +245,7 @@ function shopProblems(root: string): readonly string[] {
       problems.push(`the shop is missing @keyframes ${name}`);
     }
   }
-  if (!style.includes("animation: colorSelect") || !style.includes(".color-dot.is-selected")) {
+  if (!style.includes("animation: colorSelect") || !style.includes(".color-dot[data-selected]")) {
     problems.push("a chosen color has no selection animation");
   }
   if (!style.includes("pointer-events: none")) {
@@ -313,7 +313,7 @@ function themeLabelIsVisible(style: string): boolean {
 }
 
 function reducedMotionSkipsColor(style: string): boolean {
-  return /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)[\s\S]*\.color-dot\.is-selected[\s\S]*animation:\s*none/u.test(
+  return /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)[\s\S]*\.color-dot\[data-selected\][\s\S]*animation:\s*none/u.test(
     style,
   );
 }

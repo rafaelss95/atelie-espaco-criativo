@@ -33,8 +33,8 @@ function cssCartProblems(filePath: string, text: string): readonly string[] {
     const selector = rule.split("{")[0] ?? "";
     if (
       selector.includes(".cart-edge") &&
-      selector.includes("is-open") &&
-      selector.includes("is-closing")
+      selector.includes("data-open") &&
+      selector.includes("data-closing")
     ) {
       problems.push(`${filePath} keeps the cart edge still while the cart closes`);
     }
@@ -45,10 +45,13 @@ function cssCartProblems(filePath: string, text: string): readonly string[] {
 function scriptCartProblems(filePath: string, text: string): readonly string[] {
   const problems: string[] = [];
   const closeCart = closeCartBody(text);
-  if (!closeCart.includes('classList.add("is-closing")') || !closeCart.includes("transitionend")) {
+  if (
+    !closeCart.includes('setAttribute("data-closing", "")') ||
+    !closeCart.includes("transitionend")
+  ) {
     problems.push(`${filePath} removes the cart before the slide ends`);
   }
-  if (/classList\.remove\([^)]*is-closing/u.test(closeCart)) {
+  if (/removeAttribute\(\s*"data-closing"/u.test(closeCart)) {
     problems.push(`${filePath} drops the cart closing state before the slide ends`);
   }
   return problems;

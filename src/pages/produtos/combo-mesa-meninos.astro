@@ -13,7 +13,7 @@ import { copy } from "#source/copy.ts";
   title={copy.pages["combo-mesa-meninos"].title}
 >
   <ProductShell>
-    <section class="product-detail wrap">
+    <section class="product-detail">
       <a class="product-back" href="/catalogo.html">
         {copy.text.t0450}
       </a>
@@ -25,7 +25,7 @@ import { copy } from "#source/copy.ts";
           width="560"
           height="400"
         />
-        <div class="product-caption is-empty" aria-live="polite">
+        <div class="product-caption" data-empty="" aria-live="polite">
           <p class="caption-name" data-caption="name"></p>
           <p class="caption-age" data-caption="age"></p>
           <p class="caption-theme" data-caption="theme"></p>
@@ -92,7 +92,7 @@ import { copy } from "#source/copy.ts";
           </fieldset>
           <fieldset class="choice-row">
             <legend>{copy.text.t0452}</legend>
-            <div class="choice-toggle choice-gender">
+            <div class="choice-toggle" data-choice="gender">
               <label>
                 <input
                   type="radio"
@@ -170,14 +170,16 @@ import { copy } from "#source/copy.ts";
               {copy.text.t0219}
             </p>
             <div
-              class="background-row color-picker"
+              class="background-row"
+              data-picker=""
               data-sheet-background=""
               role="group"
               aria-labelledby="background-label"
             >
               <button
                 type="button"
-                class="background-swatch is-active"
+                class="background-swatch"
+                data-active=""
                 data-color="#e2588a"
                 data-background="rosa"
                 aria-label={copy.text.t0037}
@@ -225,13 +227,15 @@ import { copy } from "#source/copy.ts";
             </p>
             <div
               class="color-picker"
+              data-picker=""
               data-color-picker=""
               role="group"
               aria-labelledby="color-label"
             >
               <button
                 type="button"
-                class="color-dot is-active"
+                class="color-dot"
+                data-active=""
                 data-color="#e2588a"
                 aria-label={copy.text.t0037}
                 aria-pressed="true"
@@ -324,7 +328,7 @@ import { copy } from "#source/copy.ts";
                 <span>{copy.text.t0466}</span>
               </label>
             </div>
-            <label class="float-field theme-custom" hidden="">
+            <label class="float-field" data-field="theme" hidden="">
               <input
                 name="person-theme-custom"
                 type="text"
@@ -358,7 +362,7 @@ import { copy } from "#source/copy.ts";
           </label>
         </form>
         <div class="coupon-row">
-          <label class="float-field cart-coupon">
+          <label class="float-field" data-field="coupon">
             <input
               class="coupon-input"
               type="text"
@@ -387,7 +391,7 @@ import { copy } from "#source/copy.ts";
         </div>
         <form class="freight" data-part="freight-page">
           <div class="freight-row">
-            <label class="float-field freight-cep">
+            <label class="float-field" data-field="cep">
               <input
                 data-part="freight-page-cep"
                 name="freight-page-cep"

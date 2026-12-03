@@ -6,6 +6,7 @@ import {
   formatterBlankLineProblems,
 } from "#source/checks/blank-line-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
+import { classProblems } from "#source/checks/class-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import {
   customPropertyOrderProblems,
@@ -55,6 +56,7 @@ export function checkSourceRules(root: string): readonly string[] {
     problems.push(...hrefProblems(filePath, text));
     problems.push(...valueProblems(filePath, text));
     problems.push(...cartMotionProblems(filePath, text));
+    problems.push(...classProblems(filePath, text));
     problems.push(...languageProblems(filePath, text));
     problems.push(...workflowProblems(filePath, text));
     problems.push(...polarityProblems(filePath, text));

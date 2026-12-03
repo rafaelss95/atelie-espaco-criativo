@@ -18,7 +18,7 @@ import { copy } from "#source/copy.ts";
     {copy.text.t0009}
   </a>
   <header class="header">
-    <div class="wrap navigation-bar">
+    <div class="wrap" data-region="navigation">
       <div class="brand-lockup">
         <span class="brand-badge" aria-hidden="true">
           🎀
@@ -54,7 +54,7 @@ import { copy } from "#source/copy.ts";
           id="site-navigation"
           aria-label={copy.text.t0015}
         >
-          <a class="is-active" aria-current="page" href="/catalogo.html">
+          <a data-active="" aria-current="page" href="/catalogo.html">
             {copy.text.t0016}
           </a>
           <a href="/" data-scroll="theme-board">
@@ -159,7 +159,7 @@ import { copy } from "#source/copy.ts";
     </div>
   </header>
   <main id="content" class="wrap">
-    <section class="products-section reveal" data-part="products">
+    <section class="products-section" data-animate="" data-part="products">
       <div class="section-head">
         <div>
           <span class="pill">{copy.text.t0025}</span>
@@ -169,7 +169,8 @@ import { copy } from "#source/copy.ts";
       </div>
       <div class="filter-bar" role="tablist" aria-label={copy.text.t0027}>
         <button
-          class="filter-chip active"
+          class="filter-chip"
+          data-active=""
           type="button"
           role="tab"
           aria-selected="true"
@@ -230,7 +231,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/kit-festa-luxo-meninas.html?genero=meninas"
           data-category="aniversario"
         >
-          <div class="product-thumb theme-girls">
+          <div class="product-thumb" data-theme="girls">
             <span class="product-tag-right">{copy.text.t0034}</span>
             <img
               class="product-art"
@@ -248,31 +249,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -334,7 +340,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/kit-sacolinhas-meninas.html?genero=meninas"
           data-category="aniversario"
         >
-          <div class="product-thumb theme-girls">
+          <div class="product-thumb" data-theme="girls">
             <img
               class="product-art"
               src="assets/products/02-girls-bags.svg"
@@ -351,31 +357,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -437,7 +448,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/kit-festa-aventura-meninos.html?genero=meninos"
           data-category="aniversario"
         >
-          <div class="product-thumb theme-boys">
+          <div class="product-thumb" data-theme="boys">
             <span class="product-tag-right">{copy.text.t0063}</span>
             <img
               class="product-art"
@@ -455,31 +466,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -541,7 +557,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/combo-mesa-meninos.html?genero=meninos"
           data-category="aniversario"
         >
-          <div class="product-thumb theme-boys">
+          <div class="product-thumb" data-theme="boys">
             <img
               class="product-art"
               src="assets/products/04-boys-combo.svg"
@@ -558,31 +574,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -644,7 +665,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/kit-lembrancinhas-batizado.html"
           data-category="batizado"
         >
-          <div class="product-thumb theme-baptism">
+          <div class="product-thumb" data-theme="baptism">
             <span class="product-badge">{copy.text.t0030}</span>
             <span class="product-tag-right">{copy.text.t0078}</span>
             <img
@@ -663,31 +684,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -749,7 +775,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/caixa-padrinhos-batizado.html"
           data-category="batizado"
         >
-          <div class="product-thumb theme-baptism">
+          <div class="product-thumb" data-theme="baptism">
             <span class="product-badge">{copy.text.t0030}</span>
             <img
               class="product-art"
@@ -767,31 +793,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -853,7 +884,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/kit-cha-revelacao.html"
           data-category="cha-revelacao"
         >
-          <div class="product-thumb theme-gender-reveal">
+          <div class="product-thumb" data-theme="gender-reveal">
             <span class="product-badge">{copy.text.t0031}</span>
             <img
               class="product-art"
@@ -871,31 +902,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -955,7 +991,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/kit-montagem-facil.html"
           data-category="kit-montagem"
         >
-          <div class="product-thumb theme-kit">
+          <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.t0098}</span>
             <img
               class="product-art"
@@ -973,31 +1009,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -1059,7 +1100,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/super-kit-festa.html"
           data-category="kit-montagem"
         >
-          <div class="product-thumb theme-kit">
+          <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.t0107}</span>
             <img
               class="product-art"
@@ -1077,31 +1118,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -1169,7 +1215,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/kit-cineminha.html"
           data-category="mais"
         >
-          <div class="product-thumb theme-kit">
+          <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.t0117}</span>
             <img
               class="product-art"
@@ -1187,31 +1233,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -1271,7 +1322,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/saquinho-ziplock.html?genero=meninas"
           data-category="mais"
         >
-          <div class="product-thumb theme-girls">
+          <div class="product-thumb" data-theme="girls">
             <span class="product-badge">{copy.text.t0124}</span>
             <img
               class="product-art"
@@ -1289,31 +1340,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -1375,7 +1431,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/lousa-magica.html?genero=meninos"
           data-category="mais"
         >
-          <div class="product-thumb theme-boys">
+          <div class="product-thumb" data-theme="boys">
             <span class="product-badge">{copy.text.t0132}</span>
             <img
               class="product-art"
@@ -1393,31 +1449,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -1476,7 +1537,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/tubete.html"
           data-category="mais"
         >
-          <div class="product-thumb theme-kit">
+          <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.t0139}</span>
             <img
               class="product-art"
@@ -1494,31 +1555,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -1575,7 +1641,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/kit-diversao-balde.html?genero=meninos"
           data-category="mais"
         >
-          <div class="product-thumb theme-boys">
+          <div class="product-thumb" data-theme="boys">
             <span class="product-badge">{copy.text.t0146}</span>
             <img
               class="product-art"
@@ -1593,31 +1659,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -1679,7 +1750,7 @@ import { copy } from "#source/copy.ts";
           data-page="produtos/caixinhas.html?genero=meninas"
           data-category="mais"
         >
-          <div class="product-thumb theme-girls">
+          <div class="product-thumb" data-theme="girls">
             <span class="product-badge">{copy.text.t0153}</span>
             <img
               class="product-art"
@@ -1697,31 +1768,36 @@ import { copy } from "#source/copy.ts";
             >
               <button
                 type="button"
-                class="catalog-swatch inline-style-4"
+                class="catalog-swatch"
+                data-swatch="4"
                 data-tint="#e2588a"
                 aria-label={copy.text.t0037}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-5"
+                class="catalog-swatch"
+                data-swatch="5"
                 data-tint="#24729e"
                 aria-label={copy.text.t0038}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-6"
+                class="catalog-swatch"
+                data-swatch="6"
                 data-tint="#2f9d6a"
                 aria-label={copy.text.t0039}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-7"
+                class="catalog-swatch"
+                data-swatch="7"
                 data-tint="#7a5ea7"
                 aria-label={copy.text.t0040}
               ></button>
               <button
                 type="button"
-                class="catalog-swatch inline-style-8"
+                class="catalog-swatch"
+                data-swatch="8"
                 data-tint="#d2992f"
                 aria-label={copy.text.t0041}
               ></button>
@@ -1781,7 +1857,7 @@ import { copy } from "#source/copy.ts";
     </section>
   </main>
   <footer class="footer">
-    <div class="wrap footer-inner">
+    <div class="wrap" data-region="footer">
       <div class="brand-lockup">
         <a class="brand" href="/">
           <span class="brand-badge" aria-hidden="true">

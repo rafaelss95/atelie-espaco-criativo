@@ -6,7 +6,7 @@ import { copy } from "#source/copy.ts";
   {copy.text.t0009}
 </a>
 <header class="header">
-  <div class="wrap navigation-bar">
+  <div class="wrap" data-region="navigation">
     <div class="brand-lockup">
       <span class="brand-badge" aria-hidden="true">
         🎀
@@ -42,7 +42,7 @@ import { copy } from "#source/copy.ts";
         id="site-navigation"
         aria-label={copy.text.t0015}
       >
-        <a class="is-active" aria-current="page" href="/catalogo.html">
+        <a data-active="" aria-current="page" href="/catalogo.html">
           {copy.text.t0016}
         </a>
         <a href="/" data-scroll="theme-board">
@@ -150,7 +150,7 @@ import { copy } from "#source/copy.ts";
   <slot />
 </main>
 <footer class="footer">
-  <div class="wrap footer-inner">
+  <div class="wrap" data-region="footer">
     <div class="brand-lockup">
       <a class="brand" href="/">
         <span class="brand-badge" aria-hidden="true">

@@ -114,7 +114,7 @@ export function syncDisabledReason(
   if (enabled) {
     control.removeAttribute("aria-describedby");
     control.removeAttribute("aria-disabled");
-    bubble.classList.remove("is-shown");
+    bubble.removeAttribute("data-shown");
     return;
   }
   bubble.textContent = reason;
@@ -174,18 +174,18 @@ function hideBubble(host: HTMLElement): void {
   if (bubble === null) {
     return;
   }
-  bubble.classList.remove("is-shown");
+  bubble.removeAttribute("data-shown");
 }
 
 function hideBubblesExcept(host: HTMLElement | null): void {
-  document.querySelectorAll(".disabled-tooltip-bubble.is-shown").forEach((node) => {
+  document.querySelectorAll(".disabled-tooltip-bubble[data-shown]").forEach((node) => {
     if (!(node instanceof HTMLElement)) {
       return;
     }
     if (host !== null && hostByBubble.get(node) === host) {
       return;
     }
-    node.classList.remove("is-shown");
+    node.removeAttribute("data-shown");
   });
 }
 
@@ -238,13 +238,13 @@ function placeBubble(bubble: HTMLElement, host: HTMLElement): void {
 }
 
 function repositionShownBubbles(): void {
-  document.querySelectorAll(".disabled-tooltip-bubble.is-shown").forEach((node) => {
+  document.querySelectorAll(".disabled-tooltip-bubble[data-shown]").forEach((node) => {
     if (!(node instanceof HTMLElement)) {
       return;
     }
     const host = hostByBubble.get(node);
     if (host === undefined) {
-      node.classList.remove("is-shown");
+      node.removeAttribute("data-shown");
       return;
     }
     placeBubble(node, host);
@@ -261,6 +261,6 @@ function showBubble(host: HTMLElement): void {
     document.documentElement.append(bubble);
   }
   hostByBubble.set(bubble, host);
-  bubble.classList.add("is-shown");
+  bubble.setAttribute("data-shown", "");
   placeBubble(bubble, host);
 }

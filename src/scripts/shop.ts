@@ -262,9 +262,9 @@ Element.prototype.removeAttribute = function removeElementAttribute(name) {
 };
 
 function markTip(element: Element): void {
-  element.classList.toggle("has-data-tip", element.hasAttribute("data-tip"));
-  element.classList.toggle(
-    "has-data-tip-bottom",
+  element.toggleAttribute("data-tip-mark", element.hasAttribute("data-tip"));
+  element.toggleAttribute(
+    "data-tip-mark-bottom",
     element.getAttribute("data-tip-position") === "bottom",
   );
 }
@@ -356,14 +356,14 @@ function startShop() {
     } catch {}
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce) {
-      document.documentElement.classList.add("theme-anim");
-      themeToggle.classList.add("is-switching");
+      document.documentElement.setAttribute("data-theme-anim", "");
+      themeToggle.setAttribute("data-switching", "");
     }
     applyTheme(next);
     if (!reduce) {
       window.setTimeout(() => {
-        document.documentElement.classList.remove("theme-anim");
-        themeToggle.classList.remove("is-switching");
+        document.documentElement.removeAttribute("data-theme-anim");
+        themeToggle.removeAttribute("data-switching");
       }, THEME_TRANSITION_DELAY_IN_MILLISECONDS);
     }
   });
@@ -398,7 +398,7 @@ function startShop() {
   function setMenu(open) {
     menuToggle?.setAttribute("aria-expanded", String(open));
     menuToggle?.setAttribute("aria-label", open ? copy.text.t0510 : copy.text.t0013);
-    siteNavigation?.classList.toggle("is-open", open);
+    siteNavigation?.toggleAttribute("data-open", open);
   }
   menuToggle?.addEventListener("click", () => {
     setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
@@ -428,7 +428,7 @@ function startShop() {
     }
     spyLinks.forEach((link) => {
       const active = Boolean(current) && link.getAttribute("data-scroll") === current.dataset.part;
-      link.classList.toggle("is-active", active);
+      link.toggleAttribute("data-active", active);
       if (active) {
         link.setAttribute("aria-current", "true");
       } else {
@@ -437,7 +437,7 @@ function startShop() {
     });
     document
       .querySelector(".header .brand")
-      ?.classList.toggle("is-active", current?.dataset.part === "inicio");
+      ?.toggleAttribute("data-active", current?.dataset.part === "inicio");
   }
   const pendingScroll = sessionStorage.getItem("scroll-target");
   if (pendingScroll) {
@@ -476,7 +476,7 @@ function startShop() {
       SCROLL_ANCHOR_GAP_IN_PIXELS;
     scroller.scrollTo({ behavior: reduce ? "auto" : "smooth", top: Math.max(0, top) });
   });
-  const revealElements = document.querySelectorAll(".reveal");
+  const revealElements = document.querySelectorAll("[data-animate]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const STAGGER_SELECTOR = [
     ".section-head",
@@ -510,21 +510,23 @@ function startShop() {
   function prepareStaggerItems() {
     revealElements.forEach((section) => {
       const items = Array.from(section.querySelectorAll(STAGGER_SELECTOR)).filter(
-        (element) => !element.closest(".reveal-item"),
+        (element) => !element.closest("[data-reveal-item]"),
       );
       items.forEach((element) => {
-        element.classList.add("reveal-item");
+        element.setAttribute("data-reveal-item", "");
         const direction = directionFor(element);
         if (direction !== "up") {
-          element.dataset.reveal = direction;
+          element.dataset[data - animate] = direction;
         }
       });
     });
   }
   function _settleRevealItem() {}
   if (reducedMotion || !("IntersectionObserver" in window)) {
-    revealElements.forEach((element) => element.classList.add("is-visible"));
-    document.querySelectorAll(".reveal-item").forEach((element) => element.classList.add("is-in"));
+    revealElements.forEach((element) => element.setAttribute("data-visible", ""));
+    document
+      .querySelectorAll("[data-reveal-item]")
+      .forEach((element) => element.setAttribute("data-in", ""));
   } else {
     prepareStaggerItems();
     let processOrder = 0;
@@ -539,12 +541,12 @@ function startShop() {
           )
           .forEach((entry) => {
             const element = entry.target;
-            const shown = element.classList.contains("reveal") ? "is-visible" : "is-in";
-            if (!entry.isIntersecting || element.classList.contains(shown)) {
+            const shown = element.hasAttribute("data-animate") ? "data-visible" : "data-in";
+            if (!entry.isIntersecting || element.hasAttribute(shown)) {
               return;
             }
             if (
-              !element.classList.contains("reveal") &&
+              !element.hasAttribute("data-animate") &&
               !element.style.getPropertyValue("--reveal-delay")
             ) {
               const delay = element.classList.contains("process-card")
@@ -555,21 +557,23 @@ function startShop() {
                   );
               element.style.setProperty("--reveal-delay", `${delay}ms`);
             }
-            element.classList.add(shown);
+            element.setAttribute(shown, "");
             revealObserver.unobserve(element);
           });
       },
       { rootMargin: copy.text.t0511, threshold: REVEAL_VISIBILITY_RATIO },
     );
     revealElements.forEach((element) => revealObserver.observe(element));
-    document.querySelectorAll(".reveal-item").forEach((element) => revealObserver.observe(element));
+    document
+      .querySelectorAll("[data-reveal-item]")
+      .forEach((element) => revealObserver.observe(element));
   }
   const filterChips = document.querySelectorAll("[data-filter]");
   const productCards = document.querySelectorAll(".product-card");
   function applyFilter(category) {
     filterChips.forEach((chip) => {
       const isMatch = chip.getAttribute("data-filter") === category;
-      chip.classList.toggle("active", isMatch);
+      chip.toggleAttribute("data-active", isMatch);
       chip.setAttribute("aria-selected", String(isMatch));
     });
     let visibleIndex = 0;
@@ -578,14 +582,14 @@ function startShop() {
       const shouldShow = category === "todos" || cardCat === category;
       if (shouldShow) {
         card.hidden = false;
-        card.classList.remove("is-filtering");
+        card.removeAttribute("data-filtering");
         void card.offsetWidth;
         card.style.animationDelay = `${visibleIndex * FILTER_CARD_STAGGER_IN_MILLISECONDS}ms`;
-        card.classList.add("is-filtering");
+        card.setAttribute("data-filtering", "");
         visibleIndex++;
       } else {
         card.hidden = true;
-        card.classList.remove("is-filtering");
+        card.removeAttribute("data-filtering");
       }
     });
   }
@@ -609,7 +613,7 @@ function startShop() {
     if (!productCards.length) {
       return;
     }
-    const active = document.querySelector("[data-filter].active");
+    const active = document.querySelector("[data-filter][data-active]");
     applyFilter(active?.getAttribute("data-filter") || "todos");
   });
   openProductFromHash();
@@ -728,16 +732,16 @@ function startShop() {
       }
     }
     function setHint() {
-      composerStage.classList.toggle("has-items", items.length > 0);
+      composerStage.toggleAttribute("data-items", items.length > 0);
     }
     function positionActions(item, element) {
       const actions = element.querySelector(".item-actions");
       if (!actions) {
         return;
       }
-      actions.classList.toggle("is-below", item.y < ACTIONS_BELOW_LIMIT_IN_PERCENT);
+      actions.toggleAttribute("data-below", item.y < ACTIONS_BELOW_LIMIT_IN_PERCENT);
       actions.style.setProperty("--action-shift", "0px");
-      if (!element.classList.contains("is-selected")) {
+      if (!element.hasAttribute("data-selected")) {
         return;
       }
       const stageRect = composerStage.getBoundingClientRect();
@@ -768,7 +772,7 @@ function startShop() {
         fixedTip.hidden = true;
         return;
       }
-      const below = tipButton.closest(".item-actions")?.classList.contains("is-below");
+      const below = tipButton.closest(".item-actions")?.hasAttribute("data-below");
       fixedTip.dataset.position = below ? "bottom" : "top";
       fixedTip.style.left = `${rect.left + rect.width / CENTER_DIVISOR}px`;
       fixedTip.style.top = below
@@ -828,9 +832,9 @@ function startShop() {
       return items.filter((item) => selectedIds.has(item.id));
     }
     function paintSelection() {
-      composerStage.classList.toggle("has-multi", selectedIds.size > 1);
+      composerStage.toggleAttribute("data-multi", selectedIds.size > 1);
       composerStage.querySelectorAll(".composer-item").forEach((element) => {
-        element.classList.toggle("is-selected", selectedIds.has(Number(element.dataset.id)));
+        element.toggleAttribute("data-selected", selectedIds.has(Number(element.dataset.id)));
       });
       if (!selectedIds.has(selectedId)) {
         selectedId = chosenItems()[0]?.id ?? null;
@@ -891,7 +895,7 @@ function startShop() {
           verde: "#4fa87a",
         }[activeName];
         const on = activeName.length > 0 && (color === activeName || color === activeHex);
-        swatch.classList.toggle("is-active", on);
+        swatch.toggleAttribute("data-active", on);
         swatch.setAttribute("aria-pressed", String(on));
       });
       if (colorHint) {
@@ -937,7 +941,10 @@ function startShop() {
     }
     function createNode(item) {
       const element = document.createElement("div");
-      element.className = `composer-item${item.type === "text" ? " composer-item--text" : ""}`;
+      element.className = "composer-item";
+      if (item.type === "text") {
+        element.setAttribute("data-item-text", "");
+      }
       element.dataset.id = item.id;
       element.dataset.color = item.color;
       element.tabIndex = 0;
@@ -962,17 +969,17 @@ function startShop() {
         });
         span.addEventListener("input", () => {
           item.text = span.textContent.replace(/\s+/g, " ").replace(/^\s|\s$/g, "");
-          element.classList.toggle("is-writing", document.activeElement === span);
+          element.toggleAttribute("data-writing", document.activeElement === span);
           updateSend();
         });
         let textBeforeEdit = item.text;
         span.addEventListener("focus", () => {
-          element.classList.add("is-writing");
+          element.setAttribute("data-writing", "");
           textBeforeEdit = item.text;
           snapshot();
         });
         span.addEventListener("blur", () => {
-          element.classList.remove("is-writing");
+          element.removeAttribute("data-writing");
           if (item.text === textBeforeEdit) {
             history.pop();
           }
@@ -990,7 +997,7 @@ function startShop() {
       actions.className = "item-actions";
       actions.innerHTML = copy.text.t0523 + copy.text.t0524 + copy.text.t0525;
       element.appendChild(actions);
-      element.addEventListener("animationend", () => element.classList.remove("is-new"));
+      element.addEventListener("animationend", () => element.removeAttribute("data-new"));
       element.addEventListener("pointerdown", (event) => {
         if (event.target.closest(".item-actions, .item-text")) {
           return;
@@ -1038,8 +1045,8 @@ function startShop() {
           }
           if (!moved) {
             moved = true;
-            element.classList.add("is-dragging");
-            document.body.classList.add("is-composer-dragging");
+            element.setAttribute("data-dragging", "");
+            document.body.setAttribute("data-composer-dragging", "");
           }
           if (group) {
             group.forEach((part) => {
@@ -1082,8 +1089,8 @@ function startShop() {
           element.removeEventListener("pointermove", move);
           element.removeEventListener("pointerup", up);
           element.removeEventListener("pointercancel", up);
-          element.classList.remove("is-dragging");
-          document.body.classList.remove("is-composer-dragging");
+          element.removeAttribute("data-dragging");
+          document.body.removeAttribute("data-composer-dragging");
           if (!moved) {
             history.pop();
           }
@@ -1188,7 +1195,7 @@ function startShop() {
       items.push(item);
       const node = createNode(item);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        node.classList.add("is-new");
+        node.setAttribute("data-new", "");
       }
       composerStage.appendChild(node);
       select(item.id);
@@ -1402,8 +1409,8 @@ function startShop() {
         ghost.style.left = `${x}px`;
         ghost.style.top = `${y - FINGER_OFFSET}px`;
         over = isOverStage(x, y - FINGER_OFFSET);
-        composerStage.classList.toggle("is-drop-target", over);
-        ghost.classList.toggle("is-over", over);
+        composerStage.toggleAttribute("data-drop-target", over);
+        ghost.toggleAttribute("data-over", over);
       };
       const begin = () => {
         active = true;
@@ -1411,7 +1418,7 @@ function startShop() {
         ghost = document.createElement("div");
         ghost.className = "composer-ghost";
         if (data.type === "text") {
-          ghost.classList.add("composer-ghost-text");
+          ghost.setAttribute("data-ghost-text", "");
           ghost.textContent = copy.text.t0237;
         } else {
           const image = document.createElement("img");
@@ -1420,8 +1427,8 @@ function startShop() {
           ghost.appendChild(image);
         }
         document.body.appendChild(ghost);
-        document.body.classList.add("is-composer-dragging");
-        button.classList.add("is-picked");
+        document.body.setAttribute("data-composer-dragging", "");
+        button.setAttribute("data-picked", "");
         try {
           button.setPointerCapture(pointerId);
         } catch {}
@@ -1435,9 +1442,9 @@ function startShop() {
         window.removeEventListener("pointercancel", onCancel);
         touchDragActive = false;
         ghost?.remove();
-        button.classList.remove("is-picked");
-        composerStage.classList.remove("is-drop-target");
-        document.body.classList.remove("is-composer-dragging");
+        button.removeAttribute("data-picked");
+        composerStage.removeAttribute("data-drop-target");
+        document.body.removeAttribute("data-composer-dragging");
       };
       function onMove(ev) {
         if (ev.pointerId !== pointerId) {
@@ -1476,7 +1483,7 @@ function startShop() {
       timer = window.setTimeout(begin, HOLD_MS);
     }
     document
-      .querySelectorAll("[data-part='sticker-grid'] .sticker, .sticker-text")
+      .querySelectorAll("[data-part='sticker-grid'] .sticker, [data-kind='text']")
       .forEach((button) => {
         button.addEventListener("pointerdown", (event) => {
           lastPointerType = event.pointerType || "mouse";
@@ -1515,7 +1522,7 @@ function startShop() {
             );
           }
         });
-        button.addEventListener("dragend", () => composerStage.classList.remove("is-drop-target"));
+        button.addEventListener("dragend", () => composerStage.removeAttribute("data-drop-target"));
         button.addEventListener("click", () => {
           if (performance.now() < suppressClickUntil) {
             return;
@@ -1529,7 +1536,7 @@ function startShop() {
       });
     composerStage.addEventListener("dragenter", (event) => {
       event.preventDefault();
-      composerStage.classList.add("is-drop-target");
+      composerStage.setAttribute("data-drop-target", "");
     });
     composerStage.addEventListener("dragover", (event) => {
       event.preventDefault();
@@ -1537,12 +1544,12 @@ function startShop() {
     });
     composerStage.addEventListener("dragleave", (event) => {
       if (!composerStage.contains(event.relatedTarget)) {
-        composerStage.classList.remove("is-drop-target");
+        composerStage.removeAttribute("data-drop-target");
       }
     });
     composerStage.addEventListener("drop", (event) => {
       event.preventDefault();
-      composerStage.classList.remove("is-drop-target");
+      composerStage.removeAttribute("data-drop-target");
       let data = {};
       try {
         data = JSON.parse(event.dataTransfer.getData("application/json") || "{}");
@@ -1628,15 +1635,15 @@ function startShop() {
       .querySelector("[data-part='composer-background-row']")
       ?.querySelectorAll(".color-dot")
       .forEach((swatch) => {
-        swatch.setAttribute("aria-pressed", String(swatch.classList.contains("is-active")));
+        swatch.setAttribute("aria-pressed", String(swatch.hasAttribute("data-active")));
         swatch.addEventListener("click", () => {
           document
             .querySelectorAll("[data-part='composer-background-row'] .color-dot")
             .forEach((s) => {
-              s.classList.remove("is-active");
+              s.removeAttribute("data-active");
               s.setAttribute("aria-pressed", "false");
             });
-          swatch.classList.add("is-active");
+          swatch.setAttribute("data-active", "");
           swatch.setAttribute("aria-pressed", "true");
           composerStage.dataset.background =
             swatch.dataset.background || nearestStageBackground(swatch.dataset.color);
@@ -1687,7 +1694,7 @@ function startShop() {
           .querySelectorAll("[data-part='composer-background-row'] .color-dot")
           .forEach((dot) => {
             const on = (dot.dataset.color || "").toLowerCase() === value;
-            dot.classList.toggle("is-active", on);
+            dot.toggleAttribute("data-active", on);
             dot.setAttribute("aria-pressed", String(on));
           });
         composerStage.dataset.background = nearestStageBackground(value);
@@ -2079,7 +2086,7 @@ function startShop() {
     const finish = () => {
       running = null;
       details.style.overflow = "";
-      details.classList.remove("is-closing");
+      details.removeAttribute("data-closing");
       if (!expanded) {
         details.open = false;
         content.getAnimations().forEach((a) => a.cancel());
@@ -2093,9 +2100,9 @@ function startShop() {
       content.getAnimations().forEach((a) => a.cancel());
       if (expanded) {
         details.open = true;
-        details.classList.remove("is-closing");
+        details.removeAttribute("data-closing");
       } else {
-        details.classList.add("is-closing");
+        details.setAttribute("data-closing", "");
       }
       if (reduce) {
         finish();
@@ -2349,7 +2356,7 @@ function startShop() {
     if (!customSelect || !customSelectButton || !customSelectList) {
       return;
     }
-    customSelect.classList.remove("is-open");
+    customSelect.removeAttribute("data-open");
     customSelectButton.setAttribute("aria-expanded", "false");
     customSelectList.hidden = true;
   }
@@ -2357,7 +2364,7 @@ function startShop() {
     if (!customSelect || !customSelectButton || !customSelectList) {
       return;
     }
-    customSelect.classList.add("is-open");
+    customSelect.setAttribute("data-open", "");
     customSelectButton.setAttribute("aria-expanded", "true");
     customSelectList.hidden = false;
     const current = customSelectList.querySelector('[aria-selected="true"]');
@@ -2548,16 +2555,16 @@ function startShop() {
     element._tipToken = token;
     element.hidden = false;
     if (prefersReduce()) {
-      element.classList.add("is-in");
+      element.setAttribute("data-in", "");
       return;
     }
-    element.classList.remove("is-in");
+    element.removeAttribute("data-in");
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         if (element._tipToken !== token) {
           return;
         }
-        element.classList.add("is-in");
+        element.setAttribute("data-in", "");
       });
     });
   }
@@ -2567,13 +2574,13 @@ function startShop() {
     }
     window.clearTimeout(element._tipTimer);
     element._tipToken = (element._tipToken || 0) + 1;
-    element.classList.remove("is-in");
+    element.removeAttribute("data-in");
     if (prefersReduce()) {
       element.hidden = true;
       return;
     }
     element._tipTimer = window.setTimeout(() => {
-      if (!element.classList.contains("is-in")) {
+      if (!element.hasAttribute("data-in")) {
         element.hidden = true;
       }
     }, TIP_HIDE_DELAY_IN_MILLISECONDS);
@@ -2582,9 +2589,9 @@ function startShop() {
     if (!element || prefersReduce()) {
       return;
     }
-    element.classList.remove("is-bump");
+    element.removeAttribute("data-bump");
     void element.offsetWidth;
-    element.classList.add("is-bump");
+    element.setAttribute("data-bump", "");
   }
   let lastCartTotal = null;
   let cartCloseToken = 0;
@@ -2734,8 +2741,8 @@ function startShop() {
     }
     if (changed) {
       if (prefersReduce()) {
-        cartToggle.classList.remove("is-bump");
-        cartCount.classList.remove("is-bump");
+        cartToggle.removeAttribute("data-bump");
+        cartCount.removeAttribute("data-bump");
       } else {
         bump(cartToggle);
         bump(document.querySelector("[data-part='cart-edge']"));
@@ -2760,10 +2767,10 @@ function startShop() {
       const row = document.createElement("li");
       row.className = "cart-item";
       if (flags && flags.enterIndex === index && !prefersReduce()) {
-        row.classList.add("is-in");
+        row.setAttribute("data-in", "");
       }
       if (flags && flags.tickIndex === index && !prefersReduce()) {
-        row.classList.add("is-tick");
+        row.setAttribute("data-tick", "");
       }
       row.innerHTML = `${
         copy.text.t0563 + copy.text.t0564 + copy.text.t0565 + copy.text.t0566
@@ -2800,7 +2807,7 @@ function startShop() {
         prices.querySelector(".cart-unit").textContent = formatReais(unit) + copy.text.t0646;
         const line = prices.querySelector(".cart-line");
         line.textContent = formatReais(money);
-        line.classList.toggle("price-strike", Boolean(couponActive()));
+        line.toggleAttribute("data-strike", Boolean(couponActive()));
         let pay = prices.querySelector(".cart-pay");
         if (couponActive()) {
           if (!pay) {
@@ -2838,7 +2845,7 @@ function startShop() {
         quantity.textContent = String(packOf(item));
       }
       if (quantity && flags && flags.tickIndex === index && !prefersReduce()) {
-        quantity.classList.add(flags.tickDirection === "down" ? "is-down" : "is-up");
+        quantity.setAttribute(flags.tickDirection === "down" ? "data-down" : "data-up", "");
       }
       row.dataset.index = String(index);
       cartList.appendChild(row);
@@ -2939,13 +2946,13 @@ function startShop() {
     if (!toast) {
       return;
     }
-    toast.classList.remove("is-open");
+    toast.removeAttribute("data-open");
     if (prefersReduce()) {
       toast.hidden = true;
       return;
     }
     window.setTimeout(() => {
-      if (!toast.classList.contains("is-open")) {
+      if (!toast.hasAttribute("data-open")) {
         toast.hidden = true;
       }
     }, CART_TOAST_HIDE_DELAY_IN_MILLISECONDS);
@@ -2995,7 +3002,7 @@ function startShop() {
       message.textContent = copy.text.t0654;
     }
     toast.hidden = false;
-    toast.classList.add("is-open");
+    toast.setAttribute("data-open", "");
     startUndoTimer(UNDO_DURATION_IN_MILLISECONDS);
   }
   function restoreClearedCart() {
@@ -3111,7 +3118,7 @@ function startShop() {
   }
   let lockedScrollY = 0;
   function _blockCartScroll(event) {
-    if (!document.documentElement.classList.contains("cart-lock")) {
+    if (!document.documentElement.hasAttribute("data-cart-lock")) {
       return;
     }
     if (event.target.closest?.(".cart-scroll")) {
@@ -3120,7 +3127,7 @@ function startShop() {
     event.preventDefault();
   }
   function _blockCartKeys(event) {
-    if (!document.documentElement.classList.contains("cart-lock")) {
+    if (!document.documentElement.hasAttribute("data-cart-lock")) {
       return;
     }
     const keys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
@@ -3134,7 +3141,7 @@ function startShop() {
   }
   function _holdCartScroll() {
     const main = document.querySelector("main");
-    if (!document.documentElement.classList.contains("cart-lock") || !main) {
+    if (!document.documentElement.hasAttribute("data-cart-lock") || !main) {
       return;
     }
     if (main.scrollTop !== lockedScrollY) {
@@ -3144,11 +3151,11 @@ function startShop() {
   function setPageScroll(locked) {
     const root = document.documentElement;
     const main = document.querySelector("main");
-    const on = root.classList.contains("cart-lock");
+    const on = root.hasAttribute("data-cart-lock");
     if (locked === on) {
       return;
     }
-    root.classList.toggle("cart-lock", locked);
+    root.toggleAttribute("data-cart-lock", locked);
     if (!main) {
       return;
     }
@@ -3165,7 +3172,7 @@ function startShop() {
   document.addEventListener(
     "wheel",
     (event) => {
-      if (!document.documentElement.classList.contains("cart-lock")) {
+      if (!document.documentElement.hasAttribute("data-cart-lock")) {
         return;
       }
       if (event.target.closest(".cart-scroll")) {
@@ -3187,7 +3194,7 @@ function startShop() {
   cartEdge.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
-    if (cartPanel && !cartPanel.hidden && cartPanel.classList.contains("is-open")) {
+    if (cartPanel && !cartPanel.hidden && cartPanel.hasAttribute("data-open")) {
       closeCart();
     } else {
       openCart();
@@ -3204,20 +3211,20 @@ function startShop() {
     cartCloseToken += 1;
     setPageScroll(true);
     cartPanel.hidden = false;
-    cartPanel.classList.remove("is-closing");
+    cartPanel.removeAttribute("data-closing");
     cartEdge.dataset.tip = copy.text.t0166;
     cartEdge.setAttribute("aria-label", copy.text.t0164);
     if (prefersReduce()) {
-      cartPanel.classList.add("is-open");
+      cartPanel.setAttribute("data-open", "");
     } else {
-      cartPanel.classList.remove("is-open");
+      cartPanel.removeAttribute("data-open");
       void cartPanel.offsetWidth;
-      cartPanel.classList.add("is-open");
+      cartPanel.setAttribute("data-open", "");
       cartList?.querySelectorAll(".cart-item").forEach((row, index) => {
-        row.classList.remove("is-in");
+        row.removeAttribute("data-in");
         row.style.animationDelay = `${Math.min(index, CART_ROW_STAGGER_LIMIT) * CART_ROW_STAGGER_IN_MILLISECONDS}ms`;
         void row.offsetWidth;
-        row.classList.add("is-in");
+        row.setAttribute("data-in", "");
       });
     }
     if (cartClose && document.activeElement === cartClose) {
@@ -3233,7 +3240,8 @@ function startShop() {
       return;
     }
     cartPanel.hidden = true;
-    cartPanel.classList.remove("is-open", "is-closing");
+    cartPanel.removeAttribute("data-open");
+    cartPanel.removeAttribute("data-closing");
     cartEdge.dataset.tip = copy.text.t0021;
     cartEdge.setAttribute("aria-label", copy.text.t0021);
     setPageScroll(false);
@@ -3249,8 +3257,8 @@ function startShop() {
       finishClose();
       return;
     }
-    cartPanel.classList.remove("is-open");
-    cartPanel.classList.add("is-closing");
+    cartPanel.removeAttribute("data-open");
+    cartPanel.setAttribute("data-closing", "");
     const dialog = cartPanel.querySelector(".cart-dialog");
     let settled = false;
     const done = () => {
@@ -3387,14 +3395,14 @@ function startShop() {
     }
     picker.querySelectorAll(".color-dot").forEach((dot) => {
       const on = (dot.dataset.color || "").toLowerCase() === color;
-      dot.classList.toggle("is-active", on);
+      dot.toggleAttribute("data-active", on);
       dot.setAttribute("aria-pressed", String(on));
       if (!markTouched || !on) {
         return;
       }
-      dot.classList.remove("is-selected");
+      dot.removeAttribute("data-selected");
       void dot.offsetWidth;
-      dot.classList.add("is-selected");
+      dot.setAttribute("data-selected", "");
     });
     if (markTouched) {
       input.dataset.touched = "1";
@@ -3956,7 +3964,7 @@ function startShop() {
     if (themeElement) {
       themeElement.textContent = theme;
     }
-    stage.querySelector(".product-caption")?.classList.toggle("is-empty", !(name || age || theme));
+    stage.querySelector(".product-caption")?.toggleAttribute("data-empty", !(name || age || theme));
     scheduleProductArt();
   }
   function catalogGender() {
@@ -3987,7 +3995,7 @@ function startShop() {
     genderReady = primeGender(form);
     const themeInput = form.querySelector("[name=person-theme]");
     const custom = form.querySelector("[name=person-theme-custom]");
-    const customWrap = form.querySelector(".theme-custom");
+    const customWrap = form.querySelector("[data-field='theme']");
     const setTheme = (value) => {
       if (themeInput) {
         themeInput.value = value;
@@ -4002,9 +4010,9 @@ function startShop() {
         }
         const stage = document.querySelector(".product-stage");
         if (stage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          stage.classList.remove("is-theme-in");
+          stage.removeAttribute("data-theme-in");
           void stage.offsetWidth;
-          stage.classList.add("is-theme-in");
+          stage.setAttribute("data-theme-in", "");
         }
         setTheme(other ? custom?.value.trim() || "" : radio.value);
         if (other) {
@@ -4077,7 +4085,7 @@ function startShop() {
       return;
     }
     const ghost = fromElement.cloneNode(true);
-    ghost.classList.add("cart-fly");
+    ghost.setAttribute("data-cart-fly", "");
     ghost.setAttribute("aria-hidden", "true");
     ghost.removeAttribute("id");
     const sx = start.left + start.width / CENTER_DIVISOR;
@@ -4229,7 +4237,7 @@ function startShop() {
       appliedCoupon = couponCodeValue;
       document.querySelectorAll(".coupon-input").forEach((input) => {
         input.value = couponCodeValue;
-        input.classList.remove("is-shake");
+        input.removeAttribute("data-shake");
       });
       writeSavedCoupon();
       showCouponStatus("ok", copy.text.t0591);
@@ -4240,9 +4248,9 @@ function startShop() {
     }
     if (source) {
       source.dataset.touched = "1";
-      source.classList.remove("is-shake");
+      source.removeAttribute("data-shake");
       void source.offsetWidth;
-      source.classList.add("is-shake");
+      source.setAttribute("data-shake", "");
     }
     const row = source?.closest(".coupon-row") || null;
     showCouponStatus("no", copy.text.t0592, row);
@@ -4297,9 +4305,9 @@ function startShop() {
       input.dataset.touched = "1";
       const row = input.closest(".coupon-row");
       showCouponStatus("no", copy.text.t0592, row);
-      input.classList.remove("is-shake");
+      input.removeAttribute("data-shake");
       void input.offsetWidth;
-      input.classList.add("is-shake");
+      input.setAttribute("data-shake", "");
     });
   });
   document.querySelectorAll(".button[data-slot='coupon']").forEach((button) => {
@@ -4373,7 +4381,7 @@ function startShop() {
         saveCart();
       };
       window.requestAnimationFrame(() => {
-        row.classList.add("is-leaving");
+        row.setAttribute("data-leaving", "");
         row.style.height = "0px";
         row.style.marginBottom = "-12px";
         row.style.paddingTop = "0px";
@@ -4541,7 +4549,9 @@ function startShop() {
     if (!announce) {
       return;
     }
-    document.querySelectorAll(".freight").forEach((form) => form.classList.add("is-calculating"));
+    document
+      .querySelectorAll(".freight")
+      .forEach((form) => form.setAttribute("data-calculating", ""));
     document.querySelectorAll(".freight-result").forEach((result) => {
       result.textContent = copy.text.t0604;
     });
@@ -4553,7 +4563,7 @@ function startShop() {
       () => {
         document
           .querySelectorAll(".freight")
-          .forEach((form) => form.classList.remove("is-calculating"));
+          .forEach((form) => form.removeAttribute("data-calculating"));
         if (digits.length === POSTAL_CODE_DIGIT_COUNT) {
           const text = freightSentence(digits);
           if (text) {
@@ -4590,9 +4600,9 @@ function startShop() {
       if (source && input !== source) {
         return;
       }
-      input.classList.remove("is-shake");
+      input.removeAttribute("data-shake");
       void input.offsetWidth;
-      input.classList.add("is-shake");
+      input.setAttribute("data-shake", "");
     });
   }
   function syncCouponButtons() {
@@ -4691,7 +4701,7 @@ function startShop() {
     } else if (footerShown && distance > footerH) {
       footerShown = false;
     }
-    footer.classList.toggle("is-in", footerShown);
+    footer.toggleAttribute("data-in", footerShown);
     footer.style.transform = "";
     const lift = footerShown ? footerH : 0;
     document.documentElement.style.setProperty("--float-lift", `${lift}px`);
@@ -4747,18 +4757,18 @@ function startShop() {
     }
     const paint = (swatch) => {
       tint.style.setProperty("--tint", swatch.dataset.tint || "transparent");
-      thumb.classList.add("is-tinted");
+      thumb.setAttribute("data-tinted", "");
       group.querySelectorAll(".catalog-swatch").forEach((other) => {
         const on = other === swatch;
-        other.classList.toggle("is-active", on);
+        other.toggleAttribute("data-active", on);
         other.setAttribute("aria-pressed", String(on));
       });
     };
     const clear = () => {
-      thumb.classList.remove("is-tinted");
+      thumb.removeAttribute("data-tinted");
       tint.style.removeProperty("--tint");
       group.querySelectorAll(".catalog-swatch").forEach((swatch) => {
-        swatch.classList.remove("is-active");
+        swatch.removeAttribute("data-active");
         swatch.setAttribute("aria-pressed", "false");
       });
     };
@@ -4776,7 +4786,7 @@ function startShop() {
     });
   });
   document.querySelectorAll("[data-carousel]").forEach((root) => {
-    root.classList.add("is-stack");
+    root.setAttribute("data-stack", "");
     const track = root.querySelector(".carousel-track");
     if (!track || track.dataset.looped === "1") {
       return;
@@ -4805,7 +4815,7 @@ function startShop() {
     input.dataset.touched = "1";
     for (const other of row.querySelectorAll(".background-swatch")) {
       const on = other === swatch;
-      other.classList.toggle("is-active", on);
+      other.toggleAttribute("data-active", on);
       other.setAttribute("aria-pressed", String(on));
     }
     const picked = swatch.dataset.color || input.value;
@@ -4927,7 +4937,7 @@ function startShop() {
   });
   window.addEventListener("scroll", placePageTip, { capture: true, passive: true });
   document.querySelectorAll("[data-sheet-background]").forEach((row) => {
-    row.classList.add("color-picker");
+    row.setAttribute("data-picker", "");
     if (row.querySelector('input[type="color"]')) {
       return;
     }
@@ -4953,7 +4963,7 @@ function startShop() {
       hidden.value = color;
       hidden.dataset.touched = "1";
       row.querySelectorAll(".background-swatch").forEach((swatch) => {
-        swatch.classList.remove("is-active");
+        swatch.removeAttribute("data-active");
         swatch.setAttribute("aria-pressed", "false");
       });
       if (typeof scheduleProductArt === "function") {
