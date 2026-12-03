@@ -113,6 +113,56 @@ test("the header controls stay apart and large enough to tap @mobile-layout", as
   }
 });
 
+async function floatingBoxes(page) {
+  return page.evaluate(() => {
+    const boxes = [];
+    for (const node of document.querySelectorAll("a, button")) {
+      const style = getComputedStyle(node);
+      if (style.position !== "fixed" || style.display === "none" || style.visibility === "hidden") {
+        continue;
+      }
+      if (node.hidden) continue;
+      const box = node.getBoundingClientRect();
+      if (box.width < 2 || box.height < 2 || box.bottom < 0 || box.top > window.innerHeight) {
+        continue;
+      }
+      boxes.push({
+        height: box.height,
+        name: node.getAttribute("aria-label") || "",
+        width: box.width,
+        x: box.x,
+        y: box.y,
+      });
+    }
+    return boxes;
+  });
+}
+
+async function expectFloatingCart(page) {
+  const boxes = await floatingBoxes(page);
+  const cart = boxes.find((box) => box.name === "Carrinho");
+  const view = page.viewportSize();
+  expect(cart).toBeTruthy();
+  expect(Math.abs(cart.y + cart.height / 2 - view.height / 2)).toBeLessThanOrEqual(4);
+  for (let left = 0; left < boxes.length; left += 1) {
+    for (let right = left + 1; right < boxes.length; right += 1) {
+      expect(overlaps(boxes[left], boxes[right])).toBe(false);
+    }
+  }
+}
+
+test("the floating cart stays centered and clear of the other controls @mobile-layout", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expectFloatingCart(page);
+  await page
+    .getByRole("heading", { name: "Tudo o que você precisa saber antes de pedir" })
+    .scrollIntoViewIfNeeded();
+  await expect(page.getByRole("link", { name: "Topo" })).toBeVisible();
+  await expectFloatingCart(page);
+});
+
 test("the theme switch has no extra box @mobile-layout", async ({ page }) => {
   await page.goto("/");
   const paint = await themePaint(page);

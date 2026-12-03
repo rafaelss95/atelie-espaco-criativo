@@ -76,7 +76,7 @@ Serve `public/favicon.ico`.
 
 Image file names do not contain `atelie`. The share image is `open-graph.png`.
 
-The side button opens the cart. Its icon lifts on hover and focus, using only transform and opacity for 0.2s. Adding an item bumps the icon and the counter. The click box stays still.
+The side button opens the cart and stays centered on the right edge. It does not cover the top button, WhatsApp, or the catalog button. Its icon lifts on hover and focus, using only transform and opacity for 0.2s. Adding an item bumps the icon and the counter. The click box stays still.
 
 The slate text is a palette item under the other pieces, with a gray background and a dotted border. It reaches the board only when it is dragged there.
 
