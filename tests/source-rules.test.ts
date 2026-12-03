@@ -466,6 +466,22 @@ describe("source rules", () => {
       true,
     );
   });
+  test("rejects properties whose order does not change the result", () => {
+    const root = writeTree({
+      "src/styles/site.css": "body {\n  margin: 0;\n  color: red;\n}\n",
+    });
+    expect(checkSourceRules(root).some((problem) => problem.includes("safe alphabetical"))).toBe(
+      true,
+    );
+  });
+  test("keeps a longhand after the shorthand that sets it", () => {
+    const root = writeTree({
+      "src/styles/site.css": "body {\n  margin-top: 1rem;\n  margin: 0;\n}\n",
+    });
+    expect(checkSourceRules(root).some((problem) => problem.includes("safe alphabetical"))).toBe(
+      false,
+    );
+  });
   test("rejects default and an equality chain that is not a switch", () => {
     const root = writeTree({
       "sample.ts": [

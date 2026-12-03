@@ -124,7 +124,7 @@ The cart edge rides the left side of the cart panel. Opening and closing share `
 
 CSS, including a `<style>` block, keeps one blank line between sibling rules and at-rules. The first rule in a block has none before it. Two blank lines in a row are not allowed. This does not apply to HTML. Oxfmt ignores `*.css` and `*.astro`. Astro files are formatted by Prettier through `scripts/format-astro.ts`, which then removes blank lines from the markup. `npm run format:check` fails when an Astro file is not in that shape.
 
-Object keys are alphabetical. Oxlint `sort-keys` fails when they are not. Custom properties in a style rule are alphabetical by name. A later duplicate keeps its place because it wins the cascade.
+Object keys are alphabetical. Oxlint `sort-keys` fails when they are not. Custom properties in a style rule are alphabetical by name. A later duplicate keeps its place because it wins the cascade. Other properties in the same rule are alphabetical only while that order leaves the computed style the same. A shorthand stays before the longhand that follows it, and a repeated property keeps its place.
 
 A chain of `===` tests on one value is a `switch` with a `case` for every value and no `default`. Sequential `if` tests that exclude each other on the same value use `else if`, after any leading guard that returns, throws, continues, or breaks.
 
@@ -141,6 +141,7 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 | Rule                                                                                                                | Check                                 |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | Custom properties in each style rule are alphabetical                                                                 | `source/checks/css-order-rules.ts`   |
+| Properties are alphabetical only where the order does not change the computed style                                  | `source/checks/css-order-rules.ts`   |
 | Equality on one value is a switch without default, and exclusive tests use else if                                  | `source/checks/control-flow-rules.ts` |
 | A numeric constant names its concept and, for a duration or size, its unit                                          | `source/checks/quantity-rules.ts`     |
 | A function body has no blank line inside it, and the formatter does not put one back                                | `source/checks/blank-line-rules.ts`   |

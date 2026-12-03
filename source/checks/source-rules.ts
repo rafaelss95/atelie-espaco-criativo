@@ -7,7 +7,7 @@ import {
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks/css-rules.ts";
-import { customPropertyOrderProblems } from "#source/checks/css-order-rules.ts";
+import { customPropertyOrderProblems, propertyOrderProblems } from "#source/checks/css-order-rules.ts";
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
@@ -65,6 +65,7 @@ export function checkSourceRules(root: string): readonly string[] {
       problems.push(...cssProblems(filePath, text));
       problems.push(...cssSpacingProblems(filePath, text));
       problems.push(...customPropertyOrderProblems(filePath, text));
+      problems.push(...propertyOrderProblems(filePath, text));
       css += text;
       keyframes += keyframeCount(text);
       continue;
