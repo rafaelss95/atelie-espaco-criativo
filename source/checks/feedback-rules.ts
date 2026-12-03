@@ -140,15 +140,16 @@ function addressProblems(root: string): readonly string[] {
 
 function draftProblems(root: string): readonly string[] {
   const problems: string[] = [];
-  if (!existsSync(join(root, "src/drafts"))) {
-    problems.push("src/drafts is missing");
+  if (existsSync(join(root, "src/drafts"))) {
+    problems.push("src/drafts is still in the repository");
+  }
+  const manifest = join(root, "package.json");
+  if (existsSync(manifest) && readFileSync(manifest, "utf8").includes("#drafts/")) {
+    problems.push("package.json still imports drafts");
   }
   for (const filePath of listFiles(root)) {
     const relativePath = filePath.slice(root.length + 1);
-    if (!relativePath.startsWith("src/pages/")) {
-      continue;
-    }
-    if (relativePath.includes("draft") || relativePath.includes("option-")) {
+    if (relativePath.startsWith("src/pages/") && relativePath.includes("option-")) {
       problems.push(`${relativePath} publishes a draft page`);
     }
   }
