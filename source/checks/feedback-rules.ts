@@ -86,6 +86,7 @@ export function feedbackProblems(root: string): readonly string[] {
     ...draftProblems(root),
     ...missingPageProblems(root),
     ...faviconProblems(root),
+    ...assetBrandProblems(root),
     ...shopProblems(root),
     ...browserTestProblems(root),
   ];
@@ -166,6 +167,20 @@ function missingPageProblems(root: string): readonly string[] {
     return ["src/pages/404.astro must link to /catalogo"];
   }
   return [];
+}
+
+function assetBrandProblems(root: string): readonly string[] {
+  const problems: string[] = [];
+  for (const filePath of listFiles(root)) {
+    const relativePath = filePath.slice(root.length + 1).replaceAll("\\", "/");
+    if (!relativePath.startsWith("public/")) continue;
+    const fileName = relativePath.split("/").pop() ?? "";
+    const folded = fileName.toLowerCase();
+    if (folded.includes("atelie") || folded.includes("ateliê")) {
+      problems.push(`${relativePath} has atelie in the file name`);
+    }
+  }
+  return problems;
 }
 
 function faviconProblems(root: string): readonly string[] {

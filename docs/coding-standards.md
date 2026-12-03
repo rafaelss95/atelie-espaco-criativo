@@ -74,7 +74,9 @@ Link the missing page to `/catalogo`.
 
 Serve `public/favicon.ico`.
 
-The side button opens the cart.
+Image file names do not contain `atelie`. The share image is `open-graph.png`.
+
+The side button opens the cart. Its icon lifts on hover and focus, using only transform and opacity for 0.2s. Adding an item bumps the icon and the counter. The click box stays still.
 
 The slate text is a palette item under the other pieces, with a gray background and a dotted border. It reaches the board only when it is dragged there.
 

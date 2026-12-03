@@ -2188,7 +2188,10 @@ function startShop() {
         cartCount.classList.remove("is-bump");
       } else {
         bump(cartToggle);
+        bump(document.getElementById("cart-edge"));
+        bump(document.getElementById("cart-dock"));
         if (total > 0) bump(cartCount);
+        if (total > 0 && dockCount) bump(dockCount);
       }
     }
     lastCartTotal = total;
@@ -3287,6 +3290,8 @@ function startShop() {
     flight.onfinish = () => {
       ghost.remove();
       bump(cartToggle);
+      bump(document.getElementById("cart-edge"));
+      bump(document.getElementById("cart-dock"));
     };
   }
 

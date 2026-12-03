@@ -76,9 +76,9 @@ test("each page has its own title, description, canonical, and share image", asy
     expect(page.title.length, page.file).toBeGreaterThan(10);
     expect(page.description.length, page.file).toBeGreaterThan(40);
     expect(page.canonical, page.file).toMatch(new RegExp(`^${host.replaceAll(".", "\\.")}/`));
-    expect(page.image, page.file).toBe(`${host}/assets/og-atelie.png`);
+    expect(page.image, page.file).toBe(`${host}/assets/open-graph.png`);
   }
-  const image = await request.get("/assets/og-atelie.png");
+  const image = await request.get("/assets/open-graph.png");
   expect(image.status()).toBe(200);
   expect(image.headers()["content-type"] || "").toContain("image/");
 });
@@ -527,6 +527,23 @@ test("the cart tab opens and closes at the edge", async ({ page }, information) 
   await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeVisible();
   await page.getByRole("button", { name: "Fechar carrinho" }).first().click();
   await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeHidden();
+});
+
+test("the cart icon lifts on hover and focus", async ({ page }, information) => {
+  once(information);
+  await page.goto("/");
+  const edge = page.getByRole("button", { name: "Carrinho", exact: true });
+  await edge.hover();
+  await expect
+    .poll(() =>
+      edge.evaluate((node) => {
+        const icon = node.querySelector("svg");
+        return icon ? icon.getAnimations().length : 0;
+      }),
+    )
+    .toBeGreaterThan(0);
+  await edge.focus();
+  await expect(edge).toBeFocused();
 });
 
 test("the local review shortcut stays closed on a phone", async ({ page }, information) => {
