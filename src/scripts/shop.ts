@@ -3753,6 +3753,7 @@ function startShop() {
   const toTop = document.getElementById("to-top");
   let footerShown = false;
   function placeFloats() {
+    const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 24;
     const header = document.querySelector(".header");
     const footer = document.querySelector(".footer");
     const main = document.querySelector("main");
@@ -3761,17 +3762,15 @@ function startShop() {
     if (!footer || !main) {return;}
     const footerH = footer.offsetHeight;
     document.documentElement.style.setProperty("--footer-offset", `${footerH}px`);
-    const view = window.innerHeight - headerH;
-    const contentH = Math.max(0, main.scrollHeight - footerH);
-    const start = Math.max(0, contentH - view);
-    const room = Math.max(0, view - contentH);
-    if (room > 0) {footerShown = true;}
-    else if (!footerShown && main.scrollTop >= start + footerH - 16) {footerShown = true;}
-    else if (footerShown && main.scrollTop < start + 12) {footerShown = false;}
+    main.style.bottom = "";
+    const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
+    const distance = maxScroll - main.scrollTop;
+    if (maxScroll <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {footerShown = true;}
+    else if (!footerShown && distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {footerShown = true;}
+    else if (footerShown && distance > footerH) {footerShown = false;}
     footer.classList.toggle("is-in", footerShown);
     footer.style.transform = "";
-    main.style.bottom = footerShown ? `${footerH}px` : "0px";
-    const lift = footerShown ? footer.offsetHeight + 12 : 0;
+    const lift = footerShown ? footerH : 0;
     document.documentElement.style.setProperty("--float-lift", `${lift}px`);
   }
   function syncToTop() {

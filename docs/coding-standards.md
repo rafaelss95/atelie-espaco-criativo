@@ -144,6 +144,8 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 | Opening and closing keep the cart edge a constant distance from the panel                                           | `site/tests/cart-motion.spec.js`     |
 | The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`   |
 | Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`   |
+| Every page keeps one phone header row, clear floats, and 2.75rem targets across the listed viewports               | `site/tests/responsive.spec.js`      |
+| The float band, the fine-pointer label, and the responsive viewports stay in the source                             | `source/checks/layout-rules.ts`      |
 
 ## Dependencies and commits
 

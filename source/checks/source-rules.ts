@@ -9,6 +9,7 @@ import { listFiles } from "#source/checks/files.ts";
 import { hrefProblems } from "#source/checks/href-rules.ts";
 import { relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
+import { layoutProblems } from "#source/checks/layout-rules.ts";
 import {
   astroFrontmatter,
   blankMarkupLineProblems,
@@ -27,6 +28,7 @@ export function checkSourceRules(root: string): readonly string[] {
   let keyframes = 0;
   problems.push(...feedbackProblems(root));
   problems.push(...folderDepthProblems(root));
+  problems.push(...layoutProblems(root));
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");
     if (usesModuleImports(filePath)) {
