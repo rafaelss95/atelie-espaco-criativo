@@ -788,11 +788,11 @@ export const copy = {
     t0521: "A cor pinta os elementos selecionados.",
     t0522: "Recado na arte",
     t0523:
-      '<button type="button" data-act="inc" aria-label="Aumentar" data-tip="Aumentar">+</button>',
+      '<button type="button" data-action="inc" aria-label="Aumentar" data-tip="Aumentar">+</button>',
     t0524:
-      '<button type="button" data-act="dec" aria-label="Diminuir" data-tip="Diminuir">−</button>',
+      '<button type="button" data-action="dec" aria-label="Diminuir" data-tip="Diminuir">−</button>',
     t0525:
-      '<button type="button" data-act="del" aria-label="Remover" data-tip="Remover"><span aria-hidden="true">✕</span></button>',
+      '<button type="button" data-action="delete" aria-label="Remover" data-tip="Remover"><span aria-hidden="true">✕</span></button>',
     t0526: 'Texto "',
     t0527: ", por cima de ",
     t0528: ", ao lado de ",
@@ -836,10 +836,10 @@ export const copy = {
       '<div class="cart-item-copy"><strong></strong><span class="cart-prices"><span class="cart-unit"></span><span class="cart-line"></span></span><span class="cart-person"></span></div>',
     t0565: '<div class="cart-qty">',
     t0566:
-      '<button type="button" data-act="dec" aria-label="Diminuir quantidade" data-tip="Diminuir">−</button>',
+      '<button type="button" data-action="dec" aria-label="Diminuir quantidade" data-tip="Diminuir">−</button>',
     t0567:
-      '<button type="button" data-act="inc" aria-label="Aumentar quantidade" data-tip="Aumentar">+</button>',
-    t0568: '<button type="button" class="cart-remove" data-act="remove">Remover</button>',
+      '<button type="button" data-action="inc" aria-label="Aumentar quantidade" data-tip="Aumentar">+</button>',
+    t0568: '<button type="button" class="cart-remove" data-action="remove">Remover</button>',
     t0569: '<span>Total</span><span class="cart-total-values"></span>',
     t0570: ":scope > span:first-child",
     t0571: '<span class="price-strike"></span><strong></strong>',
@@ -929,5 +929,6 @@ export const copy = {
     t0651: "R$ ",
     t0652: "O carrinho está vazio",
     t0653: "Caixa Pirâmide",
+    t0654: "Carrinho limpo",
   },
 };

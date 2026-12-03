@@ -36,7 +36,7 @@ module.exports = defineConfig({
   },
   projects: [
     {
-      name: "desktop-claro",
+      name: "desktop-light",
       use: {
         ...chromium,
         viewport: { width: 1280, height: 800 },
@@ -46,7 +46,7 @@ module.exports = defineConfig({
       },
     },
     {
-      name: "desktop-escuro",
+      name: "desktop-dark",
       use: {
         ...chromium,
         viewport: { width: 1280, height: 800 },
@@ -56,7 +56,7 @@ module.exports = defineConfig({
       },
     },
     {
-      name: "mobile-claro",
+      name: "mobile-light",
       use: {
         ...chromium,
         viewport: { width: 390, height: 844 },
@@ -66,7 +66,7 @@ module.exports = defineConfig({
       },
     },
     {
-      name: "mobile-escuro",
+      name: "mobile-dark",
       use: {
         ...chromium,
         viewport: { width: 390, height: 844 },

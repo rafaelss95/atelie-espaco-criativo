@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "#styles/site.css";
 
 type ShopDocumentProperties = {
@@ -17,8 +18,9 @@ const robotsMarkup = robots.length > 0 ? `<meta name="robots" content="${robots}
 const shopScript = clientScript ? "true" : "false";
 ---
 <!doctype html>
-<html lang="pt-BR" class="no-javascript element-any element-html">
+<html lang="pt-BR" class="no-javascript element-any element-html" transition:persist>
 <head>
+  <ClientRouter />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf5">

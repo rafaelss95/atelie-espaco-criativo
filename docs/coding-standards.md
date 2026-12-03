@@ -4,13 +4,15 @@ These rules apply to every change in this repository.
 
 ## Language
 
-Write code, docs, commits, and logs in English.
+Write code, docs, commits, and logs in American English.
 
-Do not abbreviate names. Write `configuration`, not `config`.
+Use `color`, not `colour`. Use `center`, not `centre`. Use `gray`, not `grey`. Use `-ize`, not `-ise`. Use `behavior`, not `behaviour`. Use `canceled`, not `cancelled`. Use `catalog`, not `catalogue`. Use `favorite`, not `favourite`. Use `license`, not `licence`.
+
+Do not abbreviate names. Write `configuration`, not `config`. The allowed abbreviations are `alt`, `css`, `faq`, `href`, `html`, `id`, `json`, `og`, `src`, and `url`.
 
 Do not use an em dash in prose. Do not use a semicolon in prose. Use a period or a comma and start a new sentence when you need a break.
 
-Shopper-facing copy is the exception. It lives in `source/copy.ts` and may be Portuguese. No other file holds visible text.
+Shopper-facing copy is the exception. It lives in `source/copy.ts` and may be Portuguese. Public route files in `src/pages` and public URL parameters such as `?genero=` stay Portuguese. No other file holds visible text. Identifiers, comments, test titles, and docs stay in American English.
 
 ## Imports
 
@@ -38,13 +40,19 @@ The TypeScript package is 5.9. The checks walk `createSourceFile` from that comp
 
 ## Style sheets
 
-Style elements with classes. Do not style an element selector, an id selector, or an inline style.
+Style elements with classes or element selectors. Do not style an id selector or an inline style.
 
 Use CSS variables for colors and the font.
 
 Use `rem` for lengths, including borders. Do not use `px` or `em`.
 
 One font. One button animation.
+
+Define `@keyframes` for every animation name. The four process steps keep their keyframes.
+
+A chosen color uses a selection animation that `prefers-reduced-motion` turns off.
+
+Use `cursor: not-allowed` on `button:disabled` and `[aria-disabled="true"]`.
 
 ## Sorting
 
@@ -54,9 +62,45 @@ Sort JSON keys, enum members, `type` fields, `.gitignore` entries, and the marke
 
 `npm run check:sorted` enforces that order. Oxfmt sorts imports.
 
+## Shop
+
+Name files, folders, and images in English. Keep the route files in `src/pages` in Portuguese.
+
+Do not use a retired Pages host. The WhatsApp number is `5579999211250`.
+
+Keep draft pages out of `src/pages`.
+
+Link the missing page to `/catalogo`.
+
+Serve `public/favicon.ico`.
+
+The side button opens the cart.
+
+The slate text is a palette item under the other pieces, with a gray background and a dotted border. It reaches the board only when it is dragged there.
+
+Show the light and dark label on a wide screen.
+
+A destructive action shows a toast with undo.
+
+Reveal each element once. Do not hide it again when it leaves the screen.
+
+A frequent question reacts to hover and keyboard focus, and `prefers-reduced-motion` turns that motion off.
+
+Tooltip layers use `pointer-events: none`, and the hover target does not move out from under the pointer.
+
+Navigate between pages with Astro view transitions. Prefetch links. Keep the cart, the theme, and the page scripts working, and do not flash the theme.
+
+A chosen color plays a visible animation on every click.
+
+A catalog choice or `?genero=` preselects that gender on the kit. Without a choice, keep the current default.
+
+Place the name and age fields on one row. The name is wider than the age.
+
 ## Checks
 
 `npm run check` runs oxlint, oxfmt, the TypeScript compiler, the sort check, the source rules, the tests, and the commit subject check.
+
+CI runs the Playwright suite with `npm run test:browser`.
 
 Oxlint enables the recommended correctness rules, `typescript/consistent-type-definitions` set to `type`, and `vitest/consistent-test-it` set to `test`.
 

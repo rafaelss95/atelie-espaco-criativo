@@ -9,7 +9,6 @@ const forbiddenWords = [
   "desc",
   "el",
   "evt",
-  "faq",
   "hl",
   "ig",
   "img",
@@ -26,6 +25,19 @@ const forbiddenWords = [
   "wa",
   "wpp",
 ];
+
+const allowedAbbreviations = new Set([
+  "alt",
+  "css",
+  "faq",
+  "href",
+  "html",
+  "id",
+  "json",
+  "og",
+  "src",
+  "url",
+]);
 
 const htmlTags = new Set(["img", "nav"]);
 
@@ -66,7 +78,7 @@ function forbiddenWordsIn(text: string): readonly string[] {
       continue;
     }
     for (const word of tokenWords(token)) {
-      if (forbiddenWords.includes(word)) {
+      if (forbiddenWords.includes(word) && !allowedAbbreviations.has(word)) {
         words.push(word);
       }
     }
