@@ -23,7 +23,7 @@ import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spa
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { disabledMarkupProblems } from "#source/checks/disabled-markup-rules.ts";
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
-import { filenameProblems } from "#source/checks/filename-rules.ts";
+import { fileExtensionProblems } from "#source/checks/file-extension-rules.ts";
 import {
   isAstroFile,
   isConventionScriptFile,
@@ -34,8 +34,8 @@ import {
   isPackageJsonFile,
   isTypeScriptSourceFile,
 } from "#source/checks/file-kinds.ts";
+import { filenameProblems } from "#source/checks/filename-rules.ts";
 import { listFiles } from "#source/checks/files.ts";
-import { nullComparisonProblems } from "#source/checks/null-comparison-rules.ts";
 import { hrefProblems } from "#source/checks/href-rules.ts";
 import { identifierProblems } from "#source/checks/identifier-rules.ts";
 import { importCycleProblems, relativeImportProblems } from "#source/checks/import-rules.ts";
@@ -48,6 +48,7 @@ import {
   markupProblems,
   styleContents,
 } from "#source/checks/markup-rules.ts";
+import { nullComparisonProblems } from "#source/checks/null-comparison-rules.ts";
 import { oxlintConfigProblems } from "#source/checks/oxlint-rules.ts";
 import { personalizationThemeProblems } from "#source/checks/personalization-theme-rules.ts";
 import { playwrightProblems } from "#source/checks/playwright-rules.ts";
@@ -74,6 +75,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...accessibilitySourceProblems(root));
   problems.push(...importCycleProblems(root));
   problems.push(...nullComparisonProblems(root));
+  problems.push(...fileExtensionProblems(root));
   problems.push(...disabledMarkupProblems(root));
   problems.push(...feedbackProblems(root));
   problems.push(...filenameProblems(root));
@@ -163,4 +165,3 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...revealInteractionProblems(css));
   return problems;
 }
-

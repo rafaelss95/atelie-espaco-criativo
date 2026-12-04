@@ -6,6 +6,8 @@ const TOOLTIP_SAMPLE_STEP_IN_PIXELS = 6;
 const { expect, test } = require("@playwright/test");
 const fs = require("node:fs");
 const path = require("node:path");
+require("tsx/cjs/api").register();
+const { isHtmlFile } = require("#source/checks/file-kinds.ts");
 const root = path.join(__dirname, "..", "..", "dist");
 
 function selected(information) {
@@ -16,7 +18,7 @@ function selected(information) {
 function pageList() {
   const products = fs
     .readdirSync(path.join(root, "produtos"))
-    .filter((name) => name.endsWith(".html"))
+    .filter((name) => isHtmlFile(name))
     .map((name) => `/produtos/${name}`);
   return ["/", "/catalogo.html", "/404.html", ...products];
 }

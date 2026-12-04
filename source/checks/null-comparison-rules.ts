@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import ts from "typescript";
-import { isScriptFile, isTypeScriptSourceFile, scriptKindForPath } from "#source/checks/file-kinds.ts";
+import {
+  isScriptFile,
+  isTypeScriptSourceFile,
+  scriptKindForPath,
+} from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const scopedRoots = ["scripts", "site", "source", "src"];
@@ -23,19 +27,17 @@ function isScopedComparisonFile(filePath: string, root: string): boolean {
   if (!scopedRoots.includes(top)) {
     return false;
   }
-  return filePath.endsWith(".ts") || filePath.endsWith(".tsx") || filePath.endsWith(".js");
+  return isScriptFile(filePath);
 }
 
 function undefinedEqualityProblems(filePath: string, text: string): readonly string[] {
   if (filePath.endsWith("null-comparison-rules.ts")) {
     return [];
   }
-  if (!isScriptFile(filePath) && !filePath.endsWith(".js")) {
+  if (!isScriptFile(filePath)) {
     return [];
   }
-  const kind = isTypeScriptSourceFile(filePath)
-    ? scriptKindForPath(filePath)
-    : ts.ScriptKind.JS;
+  const kind = isTypeScriptSourceFile(filePath) ? scriptKindForPath(filePath) : ts.ScriptKind.JS;
   const source = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, kind);
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
