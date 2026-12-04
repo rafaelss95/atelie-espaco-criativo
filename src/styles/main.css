@@ -4402,11 +4402,13 @@ body[data-composer-dragging] {
   }
 }
 
-:root[data-theme=dark] .header .theme-toggle {
-  background: var(--color-surface);
-  border: 0.0625rem solid var(--color-border);
-  box-shadow: var(--shadow-small);
-  color: var(--color-text);
+@media (min-width: 64rem) {
+  :root[data-theme=dark] .header .theme-toggle {
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-border);
+    box-shadow: var(--shadow-small);
+    color: var(--color-text);
+  }
 }
 
 :root[data-theme=dark] .header .theme-switch-label span {
