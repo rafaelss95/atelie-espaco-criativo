@@ -69,6 +69,10 @@ const FILTER_CARD_STAGGER_IN_MILLISECONDS = 55;
 const FINE_NUDGE_IN_PERCENT = 1.5;
 const FIXED_TIP_GAP_IN_PIXELS = 10;
 const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 24;
+const SCROLL_END_TAIL_GAP_IN_PIXELS = 16;
+const FLOAT_CHROME_FALLBACK_IN_PIXELS = 72;
+const PRODUCT_SCROLL_TAIL_EXTRA_IN_PIXELS = 38;
+const PRODUCT_SCROLL_TAIL_EXTRA_MOBILE_IN_PIXELS = 48;
 const FLY_ARC_HEIGHT_IN_PIXELS = 160;
 const FLY_ARC_MINIMUM_IN_PIXELS = 80;
 const FLY_ARC_SPAN_RATIO = 0.22;
@@ -4978,6 +4982,44 @@ function startShop() {
   }
   const toTop = document.querySelector("[data-part='to-top']");
   let footerShown = false;
+  function syncScrollTailAdjust() {
+    const productPage = Boolean(document.querySelector("main .product-detail"));
+    const smallScreen = window.matchMedia("(max-width: 45rem)").matches;
+    let adjust = 0;
+    if (productPage) {
+      adjust = smallScreen
+        ? PRODUCT_SCROLL_TAIL_EXTRA_MOBILE_IN_PIXELS
+        : PRODUCT_SCROLL_TAIL_EXTRA_IN_PIXELS;
+    }
+    document.documentElement.style.setProperty("--scroll-tail-adjust", `${adjust}px`);
+  }
+  function syncFloatChromeHeight() {
+    const nodes = [
+      ...document.querySelectorAll(".float-navigation"),
+      ...document.querySelectorAll(".whatsapp-float"),
+      ...document.querySelectorAll("[data-part='to-top']"),
+      ...document.querySelectorAll(".float-catalog-call-to-action"),
+    ];
+    let floatChrome = 0;
+    for (const node of nodes) {
+      const style = getComputedStyle(node);
+      if (
+        node.hidden ||
+        style.display === "none" ||
+        style.visibility === "hidden" ||
+        node.getAttribute("aria-hidden") === "true"
+      ) {
+        continue;
+      }
+      const rect = node.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        floatChrome = Math.max(floatChrome, rect.height);
+      }
+    }
+    const tail = (floatChrome || FLOAT_CHROME_FALLBACK_IN_PIXELS) + SCROLL_END_TAIL_GAP_IN_PIXELS;
+    document.documentElement.style.setProperty("--float-chrome-height", `${tail}px`);
+    syncScrollTailAdjust();
+  }
   function placeFloats() {
     const header = document.querySelector(".header");
     const footer = document.querySelector(".footer");
@@ -4986,11 +5028,11 @@ function startShop() {
     document.documentElement.style.setProperty("--header-height", `${headerH}px`);
     if (!footer || !main) {
       document.documentElement.style.setProperty("--float-lift", "0rem");
+      syncFloatChromeHeight();
       syncCartEdgeVisibility();
       return;
     }
     const footerH = footer.offsetHeight;
-    document.documentElement.style.setProperty("--footer-offset", `${footerH}px`);
     main.style.bottom = "";
     const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
     const distance = maxScroll - main.scrollTop;
@@ -5005,6 +5047,7 @@ function startShop() {
     footer.style.transform = "";
     const lift = footerShown ? footerH : 0;
     document.documentElement.style.setProperty("--float-lift", `${lift}px`);
+    syncFloatChromeHeight();
     syncCartEdgeVisibility();
   }
   function syncToTop() {
