@@ -5115,8 +5115,9 @@ function startShop() {
     const tipHeight = pageTip.offsetHeight || TIP_FALLBACK_HEIGHT_IN_PIXELS;
     const spaceAbove = rect.top;
     const spaceBelow = window.innerHeight - rect.bottom;
-    const footerIcon = Boolean(pageTipHost.closest(".footer-social"));
-    let above = footerIcon || pageTipHost.getAttribute("data-tip-position") !== "bottom";
+    const tipPosition = pageTipHost.getAttribute("data-tip-position");
+    const footerSocialHost = Boolean(pageTipHost.closest(".footer-social"));
+    let above = tipPosition !== "bottom";
     if (
       pageTipHost.dataset.part === "cart-close" ||
       pageTipHost.dataset.part === "cart-toggle" ||
@@ -5129,7 +5130,8 @@ function startShop() {
     } else if (
       !above &&
       spaceBelow < tipHeight + TIP_CLEARANCE_IN_PIXELS &&
-      spaceAbove >= tipHeight + TIP_CLEARANCE_IN_PIXELS
+      spaceAbove >= tipHeight + TIP_CLEARANCE_IN_PIXELS &&
+      !(footerSocialHost && tipPosition === "bottom")
     ) {
       above = true;
     }
