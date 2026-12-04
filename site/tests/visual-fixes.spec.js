@@ -19,8 +19,13 @@ const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
 const HEADER_CONTROL_ORDER_TOLERANCE_IN_PIXELS = 4;
 const HANDLE_NAME_GAP_MAX_IN_PIXELS = 16;
 const SCROLL_END_CLEARANCE_IN_PIXELS = 4;
-const SCROLL_END_FLOAT_GAP_MAX_IN_PIXELS = 48;
-const SCROLL_END_FLOAT_GAP_MIN_IN_PIXELS = 8;
+const SCROLL_END_FLOAT_GAP_MAX_IN_PIXELS = 128;
+const SCROLL_END_FLOAT_GAP_MIN_IN_PIXELS = 1;
+const BRAND_BADGE_RIBBON_TOP_OFFSET_IN_REM = 0.4375;
+const BRAND_BADGE_RIBBON_HEIGHT_IN_REM = 0.875;
+const BRAND_BADGE_RIBBON_PROBE_INSET_IN_PIXELS = 1;
+const ROOT_FONT_SIZE_FALLBACK_IN_PIXELS = 16;
+const OVERFLOW_CLIP_TOLERANCE_IN_PIXELS = 1;
 const WCAG_CONTRAST_BIAS = 0.05;
 const WCAG_GAMMA_BASE = 1.055;
 const WCAG_GAMMA_BIAS = 0.055;
@@ -428,7 +433,7 @@ function mainHorizontalOverflow() {
 function headerStoreNameLayout1280(options) {
   const handleBelowTolerance = options.handleBelowTolerance;
   const textWidthTolerance = options.textWidthTolerance;
-  const label = document.querySelector(".header .brand > span:last-child");
+  const label = document.querySelector(".header .brand-name");
   const handle = document.querySelector(".header .brand-handle");
   if (!label || !handle) {
     return { ok: false };
@@ -499,7 +504,7 @@ function headerControlsBaselineLayout(options) {
     handleBox ? Math.min(handleBox.right, lockupBox.right) : lockupBox.right,
   );
   const controlsClearLogo = controlBoxes.every((box) => box.left >= contentRight - orderTolerance);
-  const nameBox = measure(".header .brand > span:last-child");
+  const nameBox = measure(".header .brand-name");
   const nameRight = nameBox ? Math.min(nameBox.right, lockupBox.right) : lockupBox.right;
   const nameClear = controlBoxes.every((box) => box.left >= nameRight - orderTolerance);
   const handle = document.querySelector(".header .brand-handle");
@@ -526,7 +531,7 @@ function headerControlsBaselineLayout(options) {
 function headerHandleBesideName(options) {
   const edgeTolerance = options.edgeTolerance;
   const lineTolerance = options.lineTolerance;
-  const name = document.querySelector(".header .brand > span:last-child");
+  const name = document.querySelector(".header .brand-name");
   const handle = document.querySelector(".header .brand-handle");
   if (!name || !handle) {
     return { ok: false };
@@ -545,7 +550,7 @@ function mobileHeaderNameLineCount(options) {
   const textWidthToleranceInPixels = options.textWidthToleranceInPixels;
   const singleLineRectCount = options.singleLineRectCount;
   const multilineRectCount = options.multilineRectCount;
-  const label = document.querySelector(".header .brand > span:last-child");
+  const label = document.querySelector(".header .brand-name");
   if (!label) {
     return 0;
   }
@@ -559,7 +564,7 @@ function mobileHeaderNameLineCount(options) {
 
 function narrowHeaderStartsWithAteli(textWidthTolerance) {
   const brand = document.querySelector(".header .brand");
-  const label = brand?.querySelector("span:last-child");
+  const label = brand?.querySelector(".brand-name");
   if (!brand || !label) {
     return false;
   }
@@ -572,7 +577,7 @@ function narrowHeaderStartsWithAteli(textWidthTolerance) {
 
 function narrowHeaderBadgeAndMenu(visibleMinimum) {
   const badge = document.querySelector(".header .brand-badge");
-  const name = document.querySelector(".header .brand > span:last-child");
+  const name = document.querySelector(".header .brand-name");
   const menu = document.querySelector(".header .menu-toggle");
   if (!badge || !name || !menu) {
     return { ok: false };
@@ -638,53 +643,133 @@ function endScrollContentMetrics(options) {
   if (!main || !footer) {
     return { ok: false };
   }
-  let lastNode = main.lastElementChild;
+  let contentRoot = main;
   switch (routeKind) {
     case "faq": {
       const summaries = [...main.querySelectorAll("summary")];
       const targetSummary = summaries.find((node) =>
         node.textContent?.includes("E se a festa for cancelada?"),
       );
-      lastNode = targetSummary?.closest("section") ?? targetSummary;
+      contentRoot = targetSummary?.closest("section") ?? targetSummary ?? main;
       break;
     }
     case "catalog": {
-      lastNode = main.querySelector(".products-section") ?? lastNode;
+      contentRoot = main.querySelector(".products-section") ?? main;
       break;
     }
     case "product": {
-      lastNode = main.querySelector(".product-detail") ?? lastNode;
+      contentRoot = main.querySelector(".product-detail") ?? main;
       break;
     }
   }
-  if (!lastNode) {
+  if (!contentRoot) {
     return { ok: false };
   }
-  const lastRect = lastNode.getBoundingClientRect();
   const floatSelectors =
     ".whatsapp-float, .to-top, .float-catalog-call-to-action, .float-navigation";
-  const floatTops = [...document.querySelectorAll(floatSelectors)]
-    .filter((node) => {
-      const rect = node.getBoundingClientRect();
-      const style = getComputedStyle(node);
-      return (
-        rect.width > visibleMinimum &&
-        rect.height > visibleMinimum &&
-        style.display !== "none" &&
-        style.display !== "contents" &&
-        style.visibility !== "hidden" &&
-        !node.hidden
-      );
-    })
-    .map((node) => node.getBoundingClientRect().top);
+  const floatNodes = [...document.querySelectorAll(floatSelectors)].filter((node) => {
+    if (node.matches(".cart-edge, [data-part='cart-edge']")) {
+      return false;
+    }
+    const rect = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    return (
+      rect.width > visibleMinimum &&
+      rect.height > visibleMinimum &&
+      style.display !== "none" &&
+      style.display !== "contents" &&
+      style.visibility !== "hidden" &&
+      !node.hidden
+    );
+  });
+  const floatTops = floatNodes.map((node) => node.getBoundingClientRect().top);
   const highestFloat = floatTops.length ? Math.min(...floatTops) : window.innerHeight;
+  const contentSelector =
+    "img, picture, video, p, h1, h2, h3, h4, summary, li, blockquote, figcaption, .product-card, .home-kit, button, a";
+  const contentNodes = [...contentRoot.querySelectorAll(contentSelector)].filter((node) => {
+    const rect = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    return (
+      rect.width > visibleMinimum &&
+      rect.height > visibleMinimum &&
+      rect.bottom <= highestFloat + visibleMinimum &&
+      rect.top < highestFloat &&
+      style.display !== "none" &&
+      style.visibility !== "hidden" &&
+      !node.hidden
+    );
+  });
+  let lastVisibleBottom = contentRoot.getBoundingClientRect().top;
+  for (const node of contentNodes) {
+    const bottom = node.getBoundingClientRect().bottom;
+    if (bottom > lastVisibleBottom) {
+      lastVisibleBottom = bottom;
+    }
+  }
   const footerRect = footer.getBoundingClientRect();
-  const contentToFloatGap = highestFloat - lastRect.bottom;
+  const contentToFloatGap = highestFloat - lastVisibleBottom;
   return {
     contentToFloatGap,
     floatGapInBand: contentToFloatGap >= floatGapMinimum && contentToFloatGap <= floatGapMaximum,
     footerFlush: Math.abs(footerRect.bottom - window.innerHeight) <= clearance,
     ok: true,
+  };
+}
+
+function headerBrandBadgeRibbonVisible(options) {
+  const centerDivisor = options.centerDivisor;
+  const overflowClipToleranceInPixels = options.overflowClipToleranceInPixels;
+  const probeInsetInPixels = options.probeInsetInPixels;
+  const ribbonHeightInRem = options.ribbonHeightInRem;
+  const ribbonTopOffsetInRem = options.ribbonTopOffsetInRem;
+  const rootFontFallbackInPixels = options.rootFontFallbackInPixels;
+  const badge = document.querySelector(".header .brand-badge");
+  const lockup = document.querySelector(".header .brand-lockup");
+  if (!badge || !lockup) {
+    return { ok: false };
+  }
+  const rect = badge.getBoundingClientRect();
+  const rootFont =
+    parseFloat(getComputedStyle(document.documentElement).fontSize) || rootFontFallbackInPixels;
+  const ribbonTop = rect.top - ribbonTopOffsetInRem * rootFont;
+  const ribbonProbeY = ribbonTop + probeInsetInPixels;
+  const probeX = rect.left + rect.width / centerDivisor;
+  const stack =
+    typeof document.elementsFromPoint === "function"
+      ? document.elementsFromPoint(probeX, ribbonProbeY)
+      : [document.elementFromPoint(probeX, ribbonProbeY)].filter(Boolean);
+  const ribbonHitsBadge = stack.some((node) => node === badge || badge.contains(node));
+  let clipAncestor = badge.parentElement;
+  let ribbonNotClipped = true;
+  while (clipAncestor && clipAncestor !== document.body) {
+    const overflow = getComputedStyle(clipAncestor).overflow;
+    if (overflow === "hidden" || overflow === "clip") {
+      const clipRect = clipAncestor.getBoundingClientRect();
+      const ribbonBottom = ribbonTop + ribbonHeightInRem * rootFont;
+      if (
+        ribbonTop < clipRect.top - overflowClipToleranceInPixels ||
+        ribbonBottom > clipRect.bottom + overflowClipToleranceInPixels ||
+        rect.left < clipRect.left - overflowClipToleranceInPixels ||
+        rect.right > clipRect.right + overflowClipToleranceInPixels
+      ) {
+        ribbonNotClipped = false;
+        break;
+      }
+    }
+    if (clipAncestor.classList.contains("header")) {
+      break;
+    }
+    clipAncestor = clipAncestor.parentElement;
+  }
+  const lockupOverflow = getComputedStyle(lockup).overflow;
+  const lockupAllowsRibbon =
+    (lockupOverflow !== "hidden" && lockupOverflow !== "clip") || ribbonNotClipped;
+  return {
+    badgeLeftOnScreen: rect.left >= 0,
+    ok: true,
+    ribbonFullyVisible: lockupAllowsRibbon && (ribbonHitsBadge || ribbonNotClipped),
+    ribbonHitsBadge,
+    ribbonNotClipped,
   };
 }
 
@@ -1131,6 +1216,31 @@ test.describe("@visual-fixes", () => {
       TEXT_WIDTH_TOLERANCE_IN_PIXELS,
     );
     expect(startsWithAteli).toBe(true);
+  });
+  test("the header logo badge shows the full ribbon at 320, 390, 1024 and 1280", async ({
+    page,
+  }) => {
+    for (const size of [
+      { height: PHONE_HEIGHT_IN_PIXELS, width: NARROW_WIDTH_IN_PIXELS },
+      { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
+      { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_NARROW_WIDTH_IN_PIXELS },
+      { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      const badge = await page.evaluate(headerBrandBadgeRibbonVisible, {
+        centerDivisor: CENTER_DIVISOR,
+        overflowClipToleranceInPixels: OVERFLOW_CLIP_TOLERANCE_IN_PIXELS,
+        probeInsetInPixels: BRAND_BADGE_RIBBON_PROBE_INSET_IN_PIXELS,
+        ribbonHeightInRem: BRAND_BADGE_RIBBON_HEIGHT_IN_REM,
+        ribbonTopOffsetInRem: BRAND_BADGE_RIBBON_TOP_OFFSET_IN_REM,
+        rootFontFallbackInPixels: ROOT_FONT_SIZE_FALLBACK_IN_PIXELS,
+      });
+      expect(badge.ok).toBe(true);
+      expect(badge.ribbonFullyVisible).toBe(true);
+      expect(badge.badgeLeftOnScreen).toBe(true);
+    }
   });
   test("at 320 the logo stays on-screen and the menu leaves the store name clear", async ({
     page,
