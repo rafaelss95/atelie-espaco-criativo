@@ -11,6 +11,21 @@ import {
   formatMixDivision,
   kitMixByProductName,
 } from "#source/kit-piece-mix.ts";
+import {
+  mountPersonalizationLabelPlate,
+  syncPersonalizationArtCopy,
+} from "#source/personalization-preview-art.ts";
+import {
+  formatPersonalizationAgeLabel,
+  PersonalizationThemeKind,
+  resolvePersonalizationThemeKind,
+} from "#source/personalization-preview.ts";
+import {
+  productPreviewImageSource,
+  readProductAccentHex,
+  readProductBackgroundHex,
+  syncProductPreviewColorVariables,
+} from "#source/product-preview-colors.ts";
 import { parsePiecePriceAttribute, piecePriceByProductId } from "#source/product-pricing.ts";
 import { productIdForRouteSlug } from "#source/products.ts";
 import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
@@ -3630,11 +3645,11 @@ function startShop() {
   let productArtKey = "";
   let genderReady = Promise.resolve();
   async function primeGender(form) {
-    const image = document.querySelector(".product-stage image.product-photo");
-    if (!form || !image) {
+    const stage = document.querySelector(".product-stage");
+    const src = productPreviewImageSource(stage);
+    if (!form || !src) {
       return;
     }
-    const src = image.getAttribute("src");
     if (!src || form.querySelector("[name=person-gender]:checked")) {
       return;
     }
@@ -3711,6 +3726,7 @@ function startShop() {
       input.dataset.touched = "1";
     }
     if (picker.closest(".product-personal")) {
+      syncProductPreviewColorVariables(picker.closest(".product-personal"));
       scheduleProductArt();
     }
     if (window.__ateliePaintComposer) {
@@ -3834,20 +3850,19 @@ function startShop() {
   }
   function productArtState() {
     const form = document.querySelector(".product-personal");
-    const image = document.querySelector(".product-stage image.product-photo");
-    if (!form || !image) {
+    const stage = document.querySelector(".product-stage");
+    const src = productPreviewImageSource(stage);
+    if (!form || !src) {
       return null;
     }
+    syncProductPreviewColorVariables(form);
     return {
       age: form.querySelector("[name=person-age]")?.value.trim() || "",
-      background: (() => {
-        const input = form.querySelector("[name=person-background]");
-        return input && input.dataset.touched === "1" ? input.value.toLowerCase() : "";
-      })(),
-      color: (form.querySelector("[name=person-color]")?.value || "#e2588a").toLowerCase(),
+      background: readProductBackgroundHex(form),
+      color: readProductAccentHex(form),
       name: form.querySelector("[name=person-name]")?.value.trim() || "",
       notes: form.querySelector("[name=person-notes]")?.value.trim() || "",
-      src: image.getAttribute("src"),
+      src,
       theme: form.querySelector("[name=person-theme]")?.value.trim() || "",
       units: form.querySelector("[name=person-units]:checked")?.value || "10",
     };
@@ -3855,26 +3870,14 @@ function startShop() {
   function artKey(state) {
     return `${state.src}|${state.color}|${state.background}|${state.units}|${state.theme}`;
   }
+  function personalizationPlaceholders() {
+    return {
+      age: copy.text.personalizationPreviewPlaceholderAge,
+      name: copy.text.personalizationPreviewPlaceholderName,
+    };
+  }
   function writeArtCopy(svg, state) {
-    const name = svg.querySelector(".art-name");
-    const age = svg.querySelector(".art-age");
-    const theme = svg.querySelector(".art-theme");
-    const plate = svg.querySelector(".art-on-piece");
-    if (name) {
-      name.textContent = state.name;
-    }
-    if (age) {
-      age.textContent = state.age;
-    }
-    if (theme) {
-      theme.textContent = state.theme;
-    }
-    fitArtLine(name, ART_NAME_WIDTH_IN_PIXELS);
-    fitArtLine(age, ART_NAME_WIDTH_IN_PIXELS);
-    fitArtLine(theme, ART_NAME_WIDTH_IN_PIXELS);
-    if (plate) {
-      plate.setAttribute("display", state.name || state.age ? "" : "none");
-    }
+    syncPersonalizationArtCopy(svg, state, personalizationPlaceholders());
     const note = svg.querySelector(".art-note");
     if (note) {
       note.textContent = state.notes || "";
@@ -3905,29 +3908,7 @@ function startShop() {
     return node;
   }
   function themeKind(theme) {
-    const value = (theme || "").toLowerCase();
-    if (value.includes("jardim")) {
-      return "jardim";
-    }
-    if (value.includes("princes")) {
-      return "princesa";
-    }
-    if (value.includes("safari")) {
-      return "safari";
-    }
-    if (value.includes("dino")) {
-      return "dinossauro";
-    }
-    if (value.includes("unic")) {
-      return "unicornio";
-    }
-    if (value.includes("her")) {
-      return "heroi";
-    }
-    if (!value) {
-      return "";
-    }
-    return "outro";
+    return resolvePersonalizationThemeKind(theme);
   }
   function drawThemeMark(svg, parent, theme) {
     const kind = themeKind(theme);
@@ -3939,7 +3920,7 @@ function startShop() {
     mark.setAttribute("data-kind", kind);
     mark.setAttribute("transform", copy.text.themeSvgTranslateScale);
     switch (kind) {
-      case "jardim": {
+      case PersonalizationThemeKind.Garden: {
         [
           [GARDEN_LEFT_X_IN_PIXELS, GARDEN_LEFT_Y_IN_PIXELS, "#7da35a", "#e2588a"],
           [0, GARDEN_CENTER_Y_IN_PIXELS, "#8fb56a", "#f4a0bb"],
@@ -3981,7 +3962,7 @@ function startShop() {
         });
         break;
       }
-      case "princesa": {
+      case PersonalizationThemeKind.Princess: {
         const crown = svgNode(svg, "path");
         crown.setAttribute("d", copy.text.themeSvgMountainPath);
         crown.setAttribute("fill", "#e6b559");
@@ -4005,7 +3986,7 @@ function startShop() {
         );
         break;
       }
-      case "safari": {
+      case PersonalizationThemeKind.Safari: {
         addCircle(svg, mark, 0, SAFARI_FACE_Y_IN_PIXELS, SAFARI_FACE_RADIUS_IN_PIXELS, "#c9843a");
         [
           [SAFARI_SPOT_LEFT_X_IN_PIXELS, SAFARI_SPOT_LEFT_Y_IN_PIXELS],
@@ -4019,7 +4000,7 @@ function startShop() {
         mark.appendChild(leaf);
         break;
       }
-      case "dinossauro": {
+      case PersonalizationThemeKind.Dinosaur: {
         const dino = svgNode(svg, "path");
         dino.setAttribute("d", copy.text.themeSvgCloudPath);
         dino.setAttribute("fill", "#7da35a");
@@ -4027,7 +4008,7 @@ function startShop() {
         addCircle(svg, mark, DINO_EYE_X_IN_PIXELS, 0, DINO_EYE_RADIUS_IN_PIXELS, "#3a2430");
         break;
       }
-      case "unicornio": {
+      case PersonalizationThemeKind.Unicorn: {
         const horn = svgNode(svg, "path");
         horn.setAttribute("d", copy.text.themeSvgSmallStarPath);
         horn.setAttribute("fill", "#e6b559");
@@ -4054,7 +4035,7 @@ function startShop() {
         mark.appendChild(star);
         break;
       }
-      case "heroi": {
+      case PersonalizationThemeKind.Hero: {
         const shield = svgNode(svg, "path");
         shield.setAttribute("d", copy.text.themeSvgHeartPath);
         shield.setAttribute("fill", "#24729e");
@@ -4065,15 +4046,39 @@ function startShop() {
         mark.appendChild(star);
         break;
       }
+      case PersonalizationThemeKind.Ballerina: {
+        const skirt = svgNode(svg, "ellipse");
+        skirt.setAttribute("cx", "0");
+        skirt.setAttribute("cy", "8");
+        skirt.setAttribute("rx", "18");
+        skirt.setAttribute("ry", "9");
+        skirt.setAttribute("fill", "#f4a0bb");
+        mark.appendChild(skirt);
+        addCircle(svg, mark, 0, -4, 7, "#ffe3ef");
+        const slipper = svgNode(svg, "path");
+        slipper.setAttribute("d", "M-10 12 Q0 18 12 10 L8 14 Q0 20 -8 14 Z");
+        slipper.setAttribute("fill", "#c9b8ef");
+        mark.appendChild(slipper);
+        break;
+      }
+      case PersonalizationThemeKind.Butterfly: {
+        [
+          [-10, 0, "#f4a0bb"],
+          [10, 0, "#e2588a"],
+          [-6, -6, "#d7c4ef"],
+          [6, -6, "#fff4cd"],
+        ].forEach(([x, y, fill]) => addCircle(svg, mark, x, y, 9, fill));
+        const body = svgNode(svg, "ellipse");
+        body.setAttribute("cx", "0");
+        body.setAttribute("cy", "0");
+        body.setAttribute("rx", "2.5");
+        body.setAttribute("ry", "14");
+        body.setAttribute("fill", "#3a2430");
+        mark.appendChild(body);
+        break;
+      }
     }
-    if (
-      kind !== "jardim" &&
-      kind !== "princesa" &&
-      kind !== "safari" &&
-      kind !== "dinossauro" &&
-      kind !== "unicornio" &&
-      kind !== "heroi"
-    ) {
+    if (kind === PersonalizationThemeKind.Other) {
       const star = svgNode(svg, "path");
       star.setAttribute("d", copy.text.themeSvgDecorStarPath);
       star.setAttribute("fill", "#e6b559");
@@ -4141,33 +4146,16 @@ function startShop() {
     group.setAttribute("class", "art-on-product");
     group.setAttribute("transform", `translate(${cx} ${cy})`);
     drawThemeMark(svg, group, state.theme);
-    const plate = svgNode(svg, "g");
-    plate.setAttribute("class", "art-on-piece");
-    const card = svgNode(svg, "rect");
-    card.setAttribute("x", "-40");
-    card.setAttribute("y", "-12");
-    card.setAttribute("width", "80");
-    card.setAttribute("height", "32");
-    card.setAttribute("rx", "10");
-    card.setAttribute("fill", "#fffdfb");
-    card.setAttribute("opacity", "0.94");
-    plate.appendChild(card);
-    [
-      ["art-name", state.name, "2", "13", "#3a2430"],
-      ["art-age", state.age, "15", "10", "#a83359"],
-    ].forEach(([cls, text, y, size, fill]) => {
-      const node = svgNode(svg, "text");
-      node.setAttribute("class", cls);
-      node.setAttribute("text-anchor", "middle");
-      node.setAttribute("y", y);
-      node.setAttribute("font-family", "Nunito, Trebuchet MS, sans-serif");
-      node.setAttribute("font-size", size);
-      node.setAttribute("font-weight", "800");
-      node.setAttribute("fill", fill);
-      node.textContent = text;
-      plate.appendChild(node);
-    });
-    plate.setAttribute("display", state.name || state.age ? "" : "none");
+    const plate = svgNode(svg, "g") as SVGGElement;
+    mountPersonalizationLabelPlate(
+      {
+        create: (name) => svgNode(svg, name),
+        root: svg,
+      },
+      plate,
+      state,
+      personalizationPlaceholders(),
+    );
     group.appendChild(plate);
     const note = svgNode(svg, "text");
     note.setAttribute("class", "art-note");
@@ -4258,16 +4246,23 @@ function startShop() {
     const nameElement = stage.querySelector("[data-caption=name]");
     const ageElement = stage.querySelector("[data-caption=age]");
     const themeElement = stage.querySelector("[data-caption=theme]");
+    const placeholders = personalizationPlaceholders();
+    const caption = stage.querySelector(".product-caption");
+    const captionName = name || placeholders.name;
+    const captionAge = age ? formatPersonalizationAgeLabel(age) : placeholders.age;
     if (nameElement) {
-      nameElement.textContent = name;
+      nameElement.textContent = captionName;
+      nameElement.toggleAttribute("data-muted", !name);
     }
     if (ageElement) {
-      ageElement.textContent = age;
+      ageElement.textContent = captionAge;
+      ageElement.toggleAttribute("data-muted", !age);
     }
     if (themeElement) {
       themeElement.textContent = theme;
+      themeElement.toggleAttribute("data-muted", !theme);
     }
-    stage.querySelector(".product-caption")?.toggleAttribute("data-empty", !(name || age || theme));
+    caption?.toggleAttribute("data-empty", !(name || age || theme));
     scheduleProductArt();
   }
   function catalogGender() {
@@ -4341,6 +4336,7 @@ function startShop() {
         scheduleProductArt();
       });
     });
+    syncProductCaption(form);
     scheduleProductArt();
   });
   document.querySelectorAll("button.button-buy-whatsapp").forEach((button) => {
@@ -4506,7 +4502,7 @@ function startShop() {
     return note;
   }
   function showCouponStatus(state, text, onlyRow) {
-    document.querySelectorAll(".coupon-row").forEach((row) => {
+    document.querySelectorAll('.field-action-row[data-field-action="coupon"]').forEach((row) => {
       if (onlyRow && row !== onlyRow) {
         return;
       }
@@ -4540,7 +4536,7 @@ function startShop() {
       void source.offsetWidth;
       source.setAttribute("data-shake", "");
     }
-    const row = source?.closest(".coupon-row") || null;
+    const row = source?.closest('.field-action-row[data-field-action="coupon"]') || null;
     showCouponStatus("no", copy.text.invalidCouponMessage, row);
     syncSheetDeal();
   }
@@ -4576,7 +4572,7 @@ function startShop() {
     input.addEventListener("input", () => {
       syncCouponButtons();
       const typed = normalizeCoupon(input.value);
-      const row = input.closest(".coupon-row");
+      const row = input.closest('.field-action-row[data-field-action="coupon"]');
       if (input.dataset.touched === "1" && typed && typed !== couponCode()) {
         showCouponStatus("no", copy.text.invalidCouponMessage, row);
       } else {
@@ -4589,7 +4585,7 @@ function startShop() {
         return;
       }
       input.dataset.touched = "1";
-      const row = input.closest(".coupon-row");
+      const row = input.closest('.field-action-row[data-field-action="coupon"]');
       showCouponStatus("no", copy.text.invalidCouponMessage, row);
       input.removeAttribute("data-shake");
       void input.offsetWidth;
@@ -4600,7 +4596,9 @@ function startShop() {
     button.addEventListener("click", () => {
       const field =
         button.parentElement?.querySelector(".coupon-input") ||
-        button.closest(".coupon-row")?.querySelector(".coupon-input");
+        button
+          .closest('.field-action-row[data-field-action="coupon"]')
+          ?.querySelector(".coupon-input");
       applyCoupon(field?.value || "", field);
     });
   });
@@ -4905,7 +4903,7 @@ function startShop() {
     });
   }
   function syncCouponButtons() {
-    document.querySelectorAll(".coupon-row").forEach((row) => {
+    document.querySelectorAll('.field-action-row[data-field-action="coupon"]').forEach((row) => {
       const input = row.querySelector(".coupon-input");
       const typed = (input?.value || "").trim();
       syncDisabledReason(
@@ -5170,6 +5168,10 @@ function startShop() {
     }
     if (hexLabel) {
       hexLabel.textContent = picked.toUpperCase();
+    }
+    const form = row.closest("form");
+    if (form) {
+      syncProductPreviewColorVariables(form);
     }
     if (typeof scheduleProductArt === "function") {
       scheduleProductArt();

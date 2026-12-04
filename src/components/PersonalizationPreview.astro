@@ -1,0 +1,33 @@
+---
+import { copy } from "#source/copy.ts";
+type Props = {
+  imageAlt: string;
+  imageSrc: string;
+};
+const { imageAlt, imageSrc } = Astro.props;
+---
+<figure class="product-stage" data-part="personalization-preview">
+  <img
+    alt={imageAlt}
+    class="product-photo"
+    height="400"
+    loading="eager"
+    src={imageSrc}
+    width="560"
+  />
+  <div
+    aria-live="polite"
+    class="product-caption"
+    data-empty=""
+    data-placeholder-age={copy.text.personalizationPreviewPlaceholderAge}
+    data-placeholder-name={copy.text.personalizationPreviewPlaceholderName}
+  >
+    <p class="caption-name" data-caption="name" data-muted="">
+      {copy.text.personalizationPreviewPlaceholderName}
+    </p>
+    <p class="caption-age" data-caption="age" data-muted="">
+      {copy.text.personalizationPreviewPlaceholderAge}
+    </p>
+    <p class="caption-theme" data-caption="theme"></p>
+  </div>
+</figure>

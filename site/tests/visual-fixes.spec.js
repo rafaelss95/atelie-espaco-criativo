@@ -57,8 +57,47 @@ const FLOAT_VISIBLE_MIN_IN_PIXELS = 1;
 const HANDLE_PLACEHOLDER_SUFFIX = "__";
 const MIN_FILTER_ICON_COUNT = 2;
 const MIN_PRODUCT_SPEC_ITEMS = 1;
+const CART_ICON_BUTTON_MIN_HIT_IN_PIXELS = 44;
+const CART_LAYOUT_TOLERANCE_IN_PIXELS = 1;
+const CART_SEND_BORDER_RADIUS_MAX_IN_PIXELS = 0.5;
+const FOOTER_ROW_CENTER_TOLERANCE_IN_PIXELS = 4;
+const CATALOG_PRODUCT_ART_COUNT = 18;
+const HEADER_ICON_BUTTON_MATCH_TOLERANCE_IN_PIXELS = 1;
+const HEADER_HANDLE_MIN_HIT_IN_PIXELS = 44;
+const PERSONALIZATION_ART_WAIT_MS = 400;
+const PERSONALIZATION_LABEL_BOUNDS_TOLERANCE_IN_PIXELS = 1;
+const PERSONALIZATION_PREVIEW_ARTIFACT_DIR = "/opt/cursor/artifacts";
+const PERSONALIZATION_PREVIEW_LONG_NAME = "Ana Beatriz Conceição Silva";
+const PERSONALIZATION_PREVIEW_AGE_VALUE = "3";
+const PERSONALIZATION_PREVIEW_MAX_NAME_LINES = 2;
 const TO_TOP_MIN_RIGHT_RATIO = 0.7;
 const WHATSAPP_LEFT_MAX_VIEWPORT_RATIO = 0.35;
+function personalizationLabelBoundsMetrics(toleranceInPixels) {
+  const svg = document.querySelector("svg.product-art-live");
+  const card = svg?.querySelector(".art-label-card");
+  const name = svg?.querySelector(".art-name");
+  if (!svg || !card || !name) {
+    return { inside: false, lineCount: 0, ok: false, theme: "" };
+  }
+  const cardBox = card.getBBox();
+  const nameBox = name.getBBox();
+  const inside =
+    nameBox.x >= cardBox.x - toleranceInPixels &&
+    nameBox.y >= cardBox.y - toleranceInPixels &&
+    nameBox.x + nameBox.width <= cardBox.x + cardBox.width + toleranceInPixels &&
+    nameBox.y + nameBox.height <= cardBox.y + cardBox.height + toleranceInPixels;
+  const lineCount = name.querySelectorAll("tspan").length || SINGLE_LINE_RECT_COUNT;
+  return {
+    inside,
+    lineCount,
+    ok: true,
+    theme:
+      svg.getAttribute("data-personalization-theme") ||
+      document.querySelector(".product-stage")?.dataset.personalizationTheme ||
+      "",
+  };
+}
+
 function parseRgbTriplet(value) {
   const parts = value.match(/\d+/g)?.map(Number);
   if (!parts || parts.length < RGB_CHANNEL_COUNT) {
@@ -411,6 +450,144 @@ function cartPanelContrastSample() {
   };
 }
 
+function cartFieldControlGeometryMatches(first, second, toleranceInPixels) {
+  return (
+    Math.abs(first.x - second.x) <= toleranceInPixels &&
+    Math.abs(first.width - second.width) <= toleranceInPixels &&
+    Math.abs(first.height - second.height) <= toleranceInPixels
+  );
+}
+
+function catalogProductArtMetrics(expectedCount) {
+  const images = [...document.querySelectorAll(".products-grid img.product-art")];
+  if (images.length !== expectedCount) {
+    return { ok: false };
+  }
+  const broken = images.find((image) => image.naturalWidth <= 0);
+  return {
+    allLoaded: !broken,
+    ok: true,
+  };
+}
+
+function headerCartMatchesMenuMetrics(toleranceInPixels) {
+  const menu = document.querySelector(".header .menu-toggle");
+  const cart = document.querySelector(".header .cart-toggle");
+  const menuBar = menu?.querySelector("span");
+  const cartIcon = cart?.querySelector(".cart-icon svg");
+  if (!menu || !cart || !menuBar || !cartIcon) {
+    return { ok: false };
+  }
+  const menuRect = menu.getBoundingClientRect();
+  const cartRect = cart.getBoundingClientRect();
+  const menuIconColor = getComputedStyle(menuBar).backgroundColor;
+  const cartIconColor = getComputedStyle(cartIcon).color;
+  return {
+    iconColorMatches: menuIconColor === cartIconColor,
+    ok: true,
+    sizeMatches:
+      Math.abs(menuRect.width - cartRect.width) <= toleranceInPixels &&
+      Math.abs(menuRect.height - cartRect.height) <= toleranceInPixels,
+  };
+}
+
+function cartDrawerLayoutMetrics(options) {
+  const toleranceInPixels = options.toleranceInPixels;
+  const minIconHitInPixels = options.minIconHitInPixels;
+  const sendRadiusMaxInPixels = options.sendRadiusMaxInPixels;
+  const dialog = document.querySelector('[role="dialog"].cart-dialog');
+  if (!dialog) {
+    return { ok: false };
+  }
+  const dialogRect = dialog.getBoundingClientRect();
+  const dialogStyle = getComputedStyle(dialog);
+  const paddingInlineInPixels = Number.parseFloat(dialogStyle.paddingLeft);
+  const title = dialog.querySelector(".cart-head h2");
+  const closeButton = dialog.querySelector("[data-part='cart-close']");
+  const footBody = dialog.querySelector(".cart-foot-body");
+  const couponRow = footBody?.querySelector('[data-field-action="coupon"]');
+  const cepRow = footBody?.querySelector('[data-field-action="cep"]');
+  const totalRow = footBody?.querySelector(".cart-total");
+  const sendButton = dialog.querySelector("[data-part='cart-send']");
+  if (!title || !closeButton || !footBody || !couponRow || !cepRow || !sendButton) {
+    return { ok: false };
+  }
+  const titleRect = title.getBoundingClientRect();
+  const closeRect = closeButton.getBoundingClientRect();
+  const couponInput = couponRow.querySelector("input");
+  const cepInput = cepRow.querySelector("input");
+  const couponButton = couponRow.querySelector(".button");
+  const cepButton = cepRow.querySelector(".button");
+  if (!couponInput || !cepInput || !couponButton || !cepButton) {
+    return { ok: false };
+  }
+  const couponInputRect = couponInput.getBoundingClientRect();
+  const cepInputRect = cepInput.getBoundingClientRect();
+  const couponButtonRect = couponButton.getBoundingClientRect();
+  const cepButtonRect = cepButton.getBoundingClientRect();
+  const footBodyRect = footBody.getBoundingClientRect();
+  const footBodyStyle = getComputedStyle(footBody);
+  const footPaddingInlineInPixels = Number.parseFloat(footBodyStyle.paddingLeft);
+  const footContentRight = footBodyRect.right - Number.parseFloat(footBodyStyle.paddingRight);
+  const contentLeft = dialogRect.left + paddingInlineInPixels;
+  const inputsMatch = cartFieldControlGeometryMatches(
+    couponInputRect,
+    cepInputRect,
+    toleranceInPixels,
+  );
+  const buttonsMatch = cartFieldControlGeometryMatches(
+    couponButtonRect,
+    cepButtonRect,
+    toleranceInPixels,
+  );
+  const rowLeftAligned =
+    Math.abs(couponInputRect.left - titleRect.left) <= toleranceInPixels &&
+    Math.abs(couponInputRect.left - contentLeft) <= toleranceInPixels;
+  const rowRightAligned = Math.abs(couponButtonRect.right - footContentRight) <= toleranceInPixels;
+  let isTotalAligned = true;
+  if (totalRow && !totalRow.hidden) {
+    const totalRect = totalRow.getBoundingClientRect();
+    isTotalAligned =
+      Math.abs(totalRect.left - titleRect.left) <= toleranceInPixels &&
+      Math.abs(totalRect.right - footContentRight) <= toleranceInPixels;
+  }
+  const sendRect = sendButton.getBoundingClientRect();
+  const sendStyle = getComputedStyle(sendButton);
+  const isSendFullBleed =
+    Math.abs(sendRect.width - dialogRect.width) <= toleranceInPixels &&
+    Math.abs(sendRect.left - dialogRect.left) <= toleranceInPixels;
+  const isSendFlat =
+    Number.parseFloat(sendStyle.borderBottomLeftRadius) <= sendRadiusMaxInPixels &&
+    Number.parseFloat(sendStyle.borderBottomRightRadius) <= sendRadiusMaxInPixels &&
+    Number.parseFloat(sendStyle.borderTopLeftRadius) <= sendRadiusMaxInPixels &&
+    Number.parseFloat(sendStyle.borderTopRightRadius) <= sendRadiusMaxInPixels;
+  let maxRight = dialogRect.left;
+  for (const node of dialog.querySelectorAll("*")) {
+    const box = node.getBoundingClientRect();
+    if (box.width > 0) {
+      maxRight = Math.max(maxRight, box.right);
+    }
+  }
+  const overflowInPixels = maxRight - dialogRect.right;
+  const headCenter = titleRect.top + titleRect.height / CENTER_DIVISOR;
+  const closeCenter = closeRect.top + closeRect.height / CENTER_DIVISOR;
+  return {
+    buttonsMatch,
+    closeHitOk: closeRect.width >= minIconHitInPixels && closeRect.height >= minIconHitInPixels,
+    closeVerticallyAligned:
+      Math.abs(headCenter - closeCenter) <=
+      toleranceInPixels + HEADER_CLEARANCE_TOLERANCE_IN_PIXELS,
+    isSendFlat,
+    isSendFullBleed,
+    inputsMatch,
+    withinHorizontalBounds: overflowInPixels <= toleranceInPixels,
+    ok: true,
+    rowLeftAligned,
+    rowRightAligned,
+    isTotalAligned,
+  };
+}
+
 function themeChoiceCardContained() {
   const card = document.querySelector(".theme-choices label.sticker");
   if (!card) {
@@ -531,6 +708,37 @@ function headerControlsBaselineLayout(options) {
     nameClear,
     ok: true,
     orderOk,
+  };
+}
+
+function headerMobileHandleLayout(options) {
+  const minHitInPixels = options.minHitInPixels;
+  const toleranceInPixels = options.toleranceInPixels;
+  const handle = document.querySelector(".header .brand-handle");
+  const name = document.querySelector(".header .brand-name");
+  if (!handle || !name) {
+    return { ok: false };
+  }
+  const handleStyle = getComputedStyle(handle);
+  if (handleStyle.display === "none" || handleStyle.visibility === "hidden" || handle.hidden) {
+    return { ok: false, visible: false };
+  }
+  const handleRect = handle.getBoundingClientRect();
+  const nameRect = name.getBoundingClientRect();
+  if (
+    handleRect.width < VISIBLE_BOX_MINIMUM_IN_PIXELS ||
+    handleRect.height < VISIBLE_BOX_MINIMUM_IN_PIXELS
+  ) {
+    return { ok: false, visible: false };
+  }
+  const hitHeightOk = handleRect.height >= minHitInPixels;
+  const hitWidthOk = handleRect.width >= minHitInPixels;
+  return {
+    belowName: handleRect.top >= nameRect.bottom - toleranceInPixels,
+    hitOk: hitHeightOk && hitWidthOk,
+    leftAligned: Math.abs(handleRect.left - nameRect.left) <= toleranceInPixels,
+    ok: true,
+    visible: true,
   };
 }
 
@@ -775,6 +983,62 @@ function headerBrandBadgeRibbonVisible(options) {
   };
 }
 
+function footerSingleRowMetrics(options) {
+  const rowCenterToleranceInPixels = options.rowCenterToleranceInPixels;
+  const layoutToleranceInPixels = options.layoutToleranceInPixels;
+  const footer = document.querySelector(".footer");
+  const region = document.querySelector('[data-region="footer"]');
+  if (!footer?.hasAttribute("data-in") || !region) {
+    return { ok: false };
+  }
+  const selectors = [
+    ".footer .brand-badge",
+    ".footer .brand-name",
+    ".footer .footer-social",
+    ".footer .footer-slogan",
+    ".footer .footer-copy",
+  ];
+  const centers = [];
+  for (const selector of selectors) {
+    const node = document.querySelector(selector);
+    if (!node) {
+      return { ok: false };
+    }
+    const rect = node.getBoundingClientRect();
+    if (rect.height <= 0) {
+      return { ok: false };
+    }
+    centers.push(rect.top + rect.height / CENTER_DIVISOR);
+  }
+  const minCenter = Math.min(...centers);
+  const maxCenter = Math.max(...centers);
+  const rowAligned = maxCenter - minCenter <= rowCenterToleranceInPixels;
+  const footerRect = footer.getBoundingClientRect();
+  let maxRight = footerRect.left;
+  for (const node of footer.querySelectorAll("*")) {
+    const box = node.getBoundingClientRect();
+    if (box.width > 0) {
+      maxRight = Math.max(maxRight, box.right);
+    }
+  }
+  const overflowInPixels = maxRight - footerRect.right;
+  const regionRect = region.getBoundingClientRect();
+  const singleLineFooter =
+    regionRect.height <=
+    Math.max(
+      ...selectors.map(
+        (selector) => document.querySelector(selector).getBoundingClientRect().height,
+      ),
+    ) +
+      layoutToleranceInPixels;
+  return {
+    withinHorizontalBounds: overflowInPixels <= layoutToleranceInPixels,
+    ok: true,
+    rowAligned,
+    singleLineFooter,
+  };
+}
+
 function footerBrandNameLayoutMetrics(options) {
   const expectedHeightInPixels = options.expectedHeightInPixels;
   const expectedLineHeightInPixels = options.expectedLineHeightInPixels;
@@ -855,6 +1119,23 @@ async function scrollMainToBottom(page) {
 }
 
 test.describe("@visual-fixes", () => {
+  test("footer stays one horizontal row without overflow at 320, 390 and 1280", async ({
+    page,
+  }) => {
+    for (const width of [NARROW_WIDTH_IN_PIXELS, PHONE_WIDTH_IN_PIXELS, DESKTOP_WIDTH_IN_PIXELS]) {
+      await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width });
+      await page.goto("/");
+      await scrollMainToBottom(page);
+      const layout = await page.evaluate(footerSingleRowMetrics, {
+        layoutToleranceInPixels: FOOTER_VIEWPORT_EDGE_TOLERANCE_IN_PIXELS,
+        rowCenterToleranceInPixels: FOOTER_ROW_CENTER_TOLERANCE_IN_PIXELS,
+      });
+      expect(layout.ok).toBe(true);
+      expect(layout.rowAligned).toBe(true);
+      expect(layout.singleLineFooter).toBe(true);
+      expect(layout.withinHorizontalBounds).toBe(true);
+    }
+  });
   test("footer brand name keeps line-height 1.1 and baseline footer height at 320, 390 and 1280", async ({
     page,
   }) => {
@@ -1265,6 +1546,24 @@ test.describe("@visual-fixes", () => {
     expect(layout.gap).toBeLessThanOrEqual(HANDLE_NAME_GAP_MAX_IN_PIXELS);
     expect(layout.gap).toBeGreaterThanOrEqual(HANDLE_GAP_NEGATIVE_TOLERANCE_IN_PIXELS);
   });
+  test("at 320 and 390 the Instagram handle sits below the store name with a full tap target", async ({
+    page,
+  }) => {
+    for (const width of [NARROW_WIDTH_IN_PIXELS, PHONE_WIDTH_IN_PIXELS]) {
+      await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      const layout = await page.evaluate(headerMobileHandleLayout, {
+        minHitInPixels: HEADER_HANDLE_MIN_HIT_IN_PIXELS,
+        toleranceInPixels: TEXT_WIDTH_TOLERANCE_IN_PIXELS,
+      });
+      expect(layout.ok).toBe(true);
+      expect(layout.visible).toBe(true);
+      expect(layout.belowName).toBe(true);
+      expect(layout.leftAligned).toBe(true);
+      expect(layout.hitOk).toBe(true);
+    }
+  });
   test("the mobile header shows shopee and a single-line store name", async ({ page }) => {
     await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS });
     await page.goto("/");
@@ -1394,6 +1693,142 @@ test.describe("@visual-fixes", () => {
         expect(metrics.floatGapInBand).toBe(true);
         expect(metrics.footerFlush).toBe(true);
       }
+    }
+  });
+  test("cart drawer aligns field rows, close control, and full-bleed WhatsApp CTA at 390 and 1280", async ({
+    page,
+  }) => {
+    for (const viewport of [
+      { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
+      { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
+      await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeVisible();
+      const layout = await page.evaluate(cartDrawerLayoutMetrics, {
+        sendRadiusMaxInPixels: CART_SEND_BORDER_RADIUS_MAX_IN_PIXELS,
+        minIconHitInPixels: CART_ICON_BUTTON_MIN_HIT_IN_PIXELS,
+        toleranceInPixels: CART_LAYOUT_TOLERANCE_IN_PIXELS,
+      });
+      expect(layout.ok).toBe(true);
+      expect(layout.closeHitOk).toBe(true);
+      expect(layout.closeVerticallyAligned).toBe(true);
+      expect(layout.inputsMatch).toBe(true);
+      expect(layout.buttonsMatch).toBe(true);
+      expect(layout.rowLeftAligned).toBe(true);
+      expect(layout.rowRightAligned).toBe(true);
+      expect(layout.isTotalAligned).toBe(true);
+      expect(layout.isSendFullBleed).toBe(true);
+      expect(layout.isSendFlat).toBe(true);
+      expect(layout.withinHorizontalBounds).toBe(true);
+      await page.getByRole("button", { name: "Fechar carrinho" }).click();
+    }
+  });
+  test("catalog product art loads for every card @catalog-images @visual-fixes", async ({
+    page,
+  }) => {
+    await page.setViewportSize({
+      height: PHONE_HEIGHT_IN_PIXELS,
+      width: PHONE_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/catalogo.html");
+    await page.waitForLoadState("networkidle");
+    await page.waitForFunction((expectedCount) => {
+      const images = [...document.querySelectorAll(".products-grid img.product-art")];
+      return (
+        images.length === expectedCount &&
+        images.every((image) => image.complete && image.naturalWidth > 0)
+      );
+    }, CATALOG_PRODUCT_ART_COUNT);
+    const metrics = await page.evaluate(catalogProductArtMetrics, CATALOG_PRODUCT_ART_COUNT);
+    expect(metrics.ok).toBe(true);
+    expect(metrics.allLoaded).toBe(true);
+  });
+  test("catalog product art resolves from a trailing-slash catalog URL @catalog-images @visual-fixes", async ({
+    page,
+  }) => {
+    const response = await page.goto("/catalogo/");
+    expect(response?.status()).toBe(200);
+    await page.waitForFunction((expectedCount) => {
+      const images = [...document.querySelectorAll(".products-grid img.product-art")];
+      return (
+        images.length === expectedCount &&
+        images.every((image) => image.complete && image.naturalWidth > 0)
+      );
+    }, CATALOG_PRODUCT_ART_COUNT);
+  });
+  test("header cart button matches the menu icon button at 390 @visual-fixes", async ({ page }) => {
+    await page.setViewportSize({
+      height: PHONE_HEIGHT_IN_PIXELS,
+      width: PHONE_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    await ensureDarkTheme(page);
+    const metrics = await page.evaluate(
+      headerCartMatchesMenuMetrics,
+      HEADER_ICON_BUTTON_MATCH_TOLERANCE_IN_PIXELS,
+    );
+    expect(metrics.ok).toBe(true);
+    expect(metrics.sizeMatches).toBe(true);
+    expect(metrics.iconColorMatches).toBe(true);
+  });
+  test("product personalization preview fits long names and reflects each theme @visual-fixes", async ({
+    page,
+  }) => {
+    const viewports = [
+      {
+        height: PHONE_HEIGHT_IN_PIXELS,
+        label: PHONE_WIDTH_IN_PIXELS,
+        width: PHONE_WIDTH_IN_PIXELS,
+      },
+      {
+        height: DESKTOP_HEIGHT_IN_PIXELS,
+        label: DESKTOP_WIDTH_IN_PIXELS,
+        width: DESKTOP_WIDTH_IN_PIXELS,
+      },
+    ];
+    for (const viewport of viewports) {
+      await page.setViewportSize({
+        height: viewport.height,
+        width: viewport.width,
+      });
+      await page.goto("/produtos/cofrinho.html");
+      await page.waitForSelector("svg.product-art-live");
+      await page.screenshot({
+        path: `${PERSONALIZATION_PREVIEW_ARTIFACT_DIR}/personalization-preview-before-${viewport.label}.png`,
+      });
+      await page.fill("[name=person-name]", PERSONALIZATION_PREVIEW_LONG_NAME);
+      await page.fill("[name=person-age]", PERSONALIZATION_PREVIEW_AGE_VALUE);
+      await page.waitForTimeout(PERSONALIZATION_ART_WAIT_MS);
+      const themeValues = await page.$$eval("[name=theme-pick]", (inputs) =>
+        inputs.map((input) => input.value),
+      );
+      let previousTheme = "";
+      for (const themeValue of themeValues) {
+        await page
+          .locator("label.sticker", {
+            has: page.locator(`input[name="theme-pick"][value="${themeValue}"]`),
+          })
+          .click();
+        await page.waitForTimeout(PERSONALIZATION_ART_WAIT_MS);
+        const metrics = await page.evaluate(
+          personalizationLabelBoundsMetrics,
+          PERSONALIZATION_LABEL_BOUNDS_TOLERANCE_IN_PIXELS,
+        );
+        expect(metrics.ok).toBe(true);
+        expect(metrics.inside).toBe(true);
+        expect(metrics.lineCount).toBeLessThanOrEqual(PERSONALIZATION_PREVIEW_MAX_NAME_LINES);
+        expect(metrics.theme).toBeTruthy();
+        if (previousTheme) {
+          expect(metrics.theme).not.toBe(previousTheme);
+        }
+        previousTheme = metrics.theme;
+      }
+      await page.screenshot({
+        path: `${PERSONALIZATION_PREVIEW_ARTIFACT_DIR}/personalization-preview-after-${viewport.label}.png`,
+      });
     }
   });
   test("catalog sticky filters keep opaque chrome at 1024, 390 and 320", async ({ page }) => {

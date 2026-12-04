@@ -1,6 +1,7 @@
 ---
 import ProductAddToCartButton from "#components/ProductAddToCartButton.astro";
-import DisabledTooltip from "#components/DisabledTooltip.astro";
+import ProductCouponFreightFields from "#components/ProductCouponFreightFields.astro";
+import PersonalizationPreview from "#components/PersonalizationPreview.astro";
 import ProductShell from "#components/ProductShell.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
@@ -23,20 +24,10 @@ import { whatsappMeHref } from "#source/store.ts";
       <a class="product-back" href="/catalogo.html">
         {copy.text.backToCatalog}
       </a>
-      <figure class="product-stage">
-        <img
-          alt={copy.text.instagramFilterProductTitle}
-          class="product-photo"
-          height="400"
-          src="../assets/products/16-filters.svg"
-          width="560"
-        />
-        <div aria-live="polite" class="product-caption" data-empty="">
-          <p class="caption-name" data-caption="name"></p>
-          <p class="caption-age" data-caption="age"></p>
-          <p class="caption-theme" data-caption="theme"></p>
-        </div>
-      </figure>
+      <PersonalizationPreview
+        imageAlt={copy.text.instagramFilterProductTitle}
+        imageSrc="/assets/products/16-filters.svg"
+      />
       <div>
         <div class="product-heading">
           <h1>{copy.text.instagramFiltersTitle}</h1>
@@ -376,67 +367,7 @@ import { whatsappMeHref } from "#source/store.ts";
             <span>{copy.text.observationsLabel}</span>
           </label>
         </form>
-        <div class="coupon-row">
-          <label class="float-field" data-field="coupon">
-            <input
-              aria-label={copy.text.couponLabel}
-              autocomplete="off"
-              class="coupon-input"
-              maxlength="24"
-              placeholder=" "
-              type="text"
-            />
-            <span>{copy.text.couponLabel}</span>
-          </label>
-          <DisabledTooltip
-            describedBy="page-coupon-reason"
-            reason={copy.text.enterCouponToApplyToast}
-          >
-            <button
-              aria-describedby="page-coupon-reason"
-              aria-disabled="true"
-              class="button"
-              data-kind="secondary"
-              data-slot="coupon"
-              type="button"
-            >
-              {copy.text.applyCouponButton}
-            </button>
-          </DisabledTooltip>
-        </div>
-        <form class="freight" data-part="freight-page">
-          <div class="freight-row">
-            <label class="float-field" data-field="cep">
-              <input
-                aria-describedby="freight-page-result"
-                aria-label={copy.text.zipCodeLabel}
-                autocomplete="postal-code"
-                data-part="freight-page-cep"
-                inputmode="numeric"
-                maxlength="9"
-                name="freight-page-cep"
-                placeholder="00000-000"
-                type="text"
-              />
-              <span>{copy.text.zipCodeLabel}</span>
-            </label>
-            <DisabledTooltip
-              describedBy="page-freight-reason"
-              reason={copy.text.enterZipToCalculateToast}
-            >
-              <button
-                aria-describedby="page-freight-reason"
-                aria-disabled="true"
-                class="button"
-                data-kind="secondary"
-                type="submit"
-              >
-                {copy.text.calculateShippingButton}
-              </button>
-            </DisabledTooltip>
-          </div>
-          <p class="freight-result" id="freight-page-result" role="status"></p>
-        </form>
+        <ProductCouponFreightFields />
         <ProductAddToCartButton />
       </div>
     </section>
