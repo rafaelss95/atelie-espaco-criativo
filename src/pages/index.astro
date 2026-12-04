@@ -15,7 +15,11 @@ import { copy } from "#source/copy.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
 import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
-import { whatsappMeHref, whatsappSiteOrderHref } from "#source/store.ts";
+import {
+  applyStoreCopyTokens,
+  whatsappMeHref,
+  whatsappSiteOrderHref,
+} from "#source/store.ts";
 ---
 <ShopLayout
   canonical={copy.pages["home"].canonical}
@@ -898,7 +902,9 @@ import { whatsappMeHref, whatsappSiteOrderHref } from "#source/store.ts";
           <p>
             {copy.text.aboutUsInstagramLeadPrefix}
             <InstagramProfileLink surface={InstagramProfileLinkSurface.Inline}>
-              <strong>{copy.text.instagramHandleTemplate}</strong>
+              <strong>
+                {applyStoreCopyTokens(copy.text.instagramHandleTemplate)}
+              </strong>
             </InstagramProfileLink>
             {copy.text.aboutUsInstagramBody}
           </p>
