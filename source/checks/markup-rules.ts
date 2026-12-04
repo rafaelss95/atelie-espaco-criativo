@@ -100,10 +100,47 @@ function hasVisibleMarkupText(text: string): boolean {
     if (content == null) {
       continue;
     }
-    const withoutExpressions = content.replace(/\{[^}]*\}/gu, "");
+    const withoutExpressions = stripExpressions(content);
     if (/[\p{L}]/u.test(withoutExpressions)) {
       return true;
     }
   }
   return /\b(?:alt|aria-label|placeholder|title)\s*=\s*["'][^"']*[\p{L}][^"']*["']/iu.test(text);
+}
+
+function stripExpressions(content: string): string {
+  let result = "";
+  let index = 0;
+  while (index < content.length) {
+    if (content.charAt(index) === "{") {
+      index = matchingExpressionEnd(content, index);
+      continue;
+    }
+    result += content.charAt(index);
+    index += 1;
+  }
+  return result;
+}
+
+function matchingExpressionEnd(text: string, start: number): number {
+  let depth = 0;
+  let index = start;
+  while (index < text.length) {
+    const character = text.charAt(index);
+    switch (character) {
+      case "{": {
+        depth += 1;
+        break;
+      }
+      case "}": {
+        depth -= 1;
+        if (depth === 0) {
+          return index + 1;
+        }
+        break;
+      }
+    }
+    index += 1;
+  }
+  return text.length;
 }

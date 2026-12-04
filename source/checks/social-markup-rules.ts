@@ -5,6 +5,9 @@ import { listFiles } from "#source/checks/files.ts";
 
 const allowedInstagramGlyphFiles = new Set(["src/components/InstagramGlyph.astro"]);
 const allowedInstagramHrefFiles = new Set([
+  "src/components/InstagramBrandHandleLink.astro",
+  "src/components/InstagramFooterHandleLink.astro",
+  "src/components/InstagramInlineProfileLink.astro",
   "src/components/InstagramProfileLink.astro",
   "src/components/InstagramSocialLink.astro",
 ]);

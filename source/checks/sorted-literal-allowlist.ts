@@ -6,6 +6,11 @@ export type SemanticLiteralOrderBinding = {
 
 export const SEMANTIC_LITERAL_ORDER_ALLOWLIST = [
   {
+    binding: "catalogProductCardDataParts",
+    path: "source/catalog-listing-order.ts",
+    reason: "catalog cards follow shopper-facing section order with instagram-filters last",
+  },
+  {
     binding: "commitLogCommand",
     path: "source/checks/commit-range.ts",
     reason: "git argv must stay in execution order",

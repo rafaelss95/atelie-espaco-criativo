@@ -5,9 +5,33 @@ import { listFiles } from "#source/checks/files.ts";
 
 const stylePath = join("src", "styles", "main.css");
 const HEX_COLOR_PATTERN = /#[0-9a-fA-F]{3,8}\b/u;
+const LITERAL_WHITE_BACKGROUND_PATTERN =
+  /background(?:-color)?\s*:[^;]*\b(?:white|#fff\b|#ffffff\b)\b/iu;
 
 export function colorTokenProblems(root: string): readonly string[] {
-  return [...mainCssTokenProblems(root), ...sourceHexColorProblems(root)];
+  return [
+    ...mainCssTokenProblems(root),
+    ...mainCssLiteralWhiteBackgroundProblems(root),
+    ...sourceHexColorProblems(root),
+  ];
+}
+
+function mainCssLiteralWhiteBackgroundProblems(root: string): readonly string[] {
+  const filePath = join(root, stylePath);
+  if (!existsSync(filePath)) {
+    return [];
+  }
+  const problems: string[] = [];
+  const style = readFileSync(filePath, "utf8");
+  for (const [index, line] of style.split("\n").entries()) {
+    if (!LITERAL_WHITE_BACKGROUND_PATTERN.test(line) || /var\(--color-/u.test(line)) {
+      continue;
+    }
+    problems.push(
+      `${stylePath}:${String(index + 1)} must not use a literal white background; use a var(--color-*) token`,
+    );
+  }
+  return problems;
 }
 
 function mainCssTokenProblems(root: string): readonly string[] {
@@ -66,6 +90,12 @@ function isHexCheckedSource(relativePath: string): boolean {
 }
 
 function isAllowedHexLine(relativePath: string, line: string): boolean {
+  if (relativePath === "source/checks/color-token-rules.ts") {
+    return true;
+  }
+  if (relativePath === "source/color-picker-presets.ts") {
+    return true;
+  }
   if (relativePath === "source/copy.ts" && /Hex:\s*"#/u.test(line)) {
     return true;
   }

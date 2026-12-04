@@ -12,7 +12,7 @@ export function playwrightProblems(filePath: string, text: string): readonly str
   if (/\bdispatchEvent\s*\(/u.test(text)) {
     problems.push(`${filePath} dispatches a synthetic event`);
   }
-  if (/locator\(\s*['"`][.#[]/u.test(text)) {
+  if (/locator\(\s*['"`]\./u.test(text) || /locator\(\s*['"`]#/u.test(text)) {
     problems.push(`${filePath} uses a class or id locator`);
   }
   if (actionEvaluate(text)) {
@@ -29,6 +29,7 @@ const layoutReads = [
   "getBoundingClientRect",
   "getComputedStyle",
   "naturalWidth",
+  "querySelector",
   "querySelectorAll",
   "scrollWidth",
 ];

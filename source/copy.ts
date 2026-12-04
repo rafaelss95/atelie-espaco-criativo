@@ -551,6 +551,7 @@ const copySource = {
     instagramFiltersTitle: "Filtros do Instagram",
     instagramFollowersAriaSuffix: "seguidores no Instagram",
     instagramFollowersLine: "@{instagram} • 12,4 mil seguidores",
+    instagramHandlePrefix: "@",
     instagramHandleTemplate: "@{instagram}",
     instagramHighlightsHeading: "Destaques do Instagram",
     instagramLabel: "Instagram",
