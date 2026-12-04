@@ -253,7 +253,7 @@
   --color-fixed-white: var(--color-neutral-100);
   --color-float-label: var(--color-rose-530);
   --color-gold-330: #8a6620;
-  --color-header: var(--color-neutral-120-alpha-88);
+  --color-header: var(--color-surface);
   --color-hero-accent: var(--color-rose-500);
   --color-hero-mark: linear-gradient(180deg, transparent 62%, var(--color-rose-210) 62%);
   --color-hero-motion: var(--color-rose-230);
@@ -528,11 +528,12 @@ textarea:focus-visible {
   backdrop-filter: blur(1rem);
   background: var(--color-header);
   border-bottom: 0.0625rem solid var(--color-border);
+  isolation: isolate;
   left: 0;
   position: fixed;
   right: 0;
   top: 0;
-  z-index: 40;
+  z-index: 50;
 }
 
 .header .wrap {
@@ -1218,6 +1219,17 @@ a.inline-link {
   margin-bottom: 1.75rem;
 }
 
+@media (--large-screen) {
+  .products-section .filter-bar {
+    background: var(--color-neutral-100);
+    margin-bottom: 1.25rem;
+    padding-block: 0.625rem;
+    position: sticky;
+    top: 0;
+    z-index: 35;
+  }
+}
+
 .filter-chip {
   align-items: center;
   background: var(--color-fixed-white);
@@ -1407,7 +1419,7 @@ a.inline-link {
   flex-direction: column;
   overflow: hidden;
   position: relative;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: calc(var(--header-height, 4.75rem) + 0.75rem);
   transition:
     transform 0.35s var(--ease-spring),
     box-shadow 0.35s var(--ease-spring),
@@ -1457,6 +1469,7 @@ a.inline-link {
   padding: 0;
   place-items: center;
   position: relative;
+  scroll-margin-top: calc(var(--header-height, 4.75rem) + 0.75rem);
 }
 
 .product-thumb::after {
@@ -2701,16 +2714,24 @@ main.wrap > .footer {
 }
 
 .footer .brand {
-  font-size: 1.0625rem;
+  display: contents;
+  font-size: 0.9375rem;
   font-weight: 900;
-  min-width: max-content;
+}
+
+.footer .brand > span:last-child {
+  align-self: center;
+  grid-column: 2;
+  grid-row: 1;
+  white-space: nowrap;
 }
 
 .footer .brand-badge {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  grid-column: 1;
   grid-row: 1 / span 2;
-  height: 3.25rem;
-  width: 3.25rem;
+  height: 2.75rem;
+  width: 2.75rem;
 }
 
 .footer-note {
@@ -2749,12 +2770,12 @@ main.wrap > .footer {
 
 .footer .brand-lockup {
   align-items: center;
-  column-gap: 0.875rem;
+  column-gap: 0.75rem;
   display: grid;
-  grid-template-columns: 3.25rem auto;
+  grid-template-columns: 2.75rem auto;
   margin-right: auto;
   order: 0;
-  row-gap: 0.5rem;
+  row-gap: 0.375rem;
 }
 
 .footer .footer-social {
@@ -4302,6 +4323,23 @@ body[data-composer-dragging] {
   }
 }
 
+:root[data-theme=dark] .header .theme-toggle {
+  background: var(--color-surface);
+  border: 0.0625rem solid var(--color-border);
+  box-shadow: var(--shadow-small);
+  color: var(--color-text);
+}
+
+:root[data-theme=dark] .header .theme-switch-label span {
+  color: var(--color-text);
+}
+
+@media (--large-screen) {
+  :root[data-theme=dark] .products-section .filter-bar {
+    background: var(--color-surface);
+  }
+}
+
 @media (min-width: 95rem) {
   [data-region="navigation"] {
     gap: 1.375rem;
@@ -4417,9 +4455,12 @@ body[data-composer-dragging] {
   .footer-link,
   .footer-slogan,
   .footer-copy,
-  .footer-phone,
-  .footer .brand > span:last-child {
+  .footer-phone {
     white-space: normal;
+  }
+
+  .footer .brand > span:last-child {
+    white-space: nowrap;
   }
 
   .composer {
@@ -4572,15 +4613,6 @@ body[data-composer-dragging] {
     left: 0.75rem;
   }
 
-  .footer .brand,
-  .footer .brand > span:last-child {
-    flex-shrink: 1;
-    min-width: 0;
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
-  }
-
   .navigation-end,
   .menu-toggle,
   .theme-toggle,
@@ -4718,7 +4750,7 @@ body[data-composer-dragging] {
   --color-control-focus-halo: var(--color-rose-440-alpha-28);
   --color-control-placeholder: var(--color-rose-380);
   --color-control-text: var(--color-rose-120);
-  --color-header: var(--color-neutral-420-alpha-92);
+  --color-header: var(--color-surface);
   --color-pill: var(--color-surface-rose);
   --color-surface: var(--color-neutral-380);
   --color-surface-rose: var(--color-neutral-300);
@@ -7608,15 +7640,31 @@ button[data-tip]:active,
   }
 
   .footer .brand-lockup {
-    column-gap: 0.5rem;
-    grid-template-columns: 2rem auto;
-    row-gap: 0.125rem;
+    column-gap: 0.75rem;
+    grid-template-columns: 2.75rem auto;
+    row-gap: 0.375rem;
   }
 
   .footer .brand-badge {
-    font-size: 0.95rem;
-    height: 2rem;
-    width: 2rem;
+    font-size: 1.25rem;
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+
+  .footer .brand {
+    font-size: 0.9375rem;
+  }
+
+  [data-region="footer"] {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-note {
+    align-items: flex-start;
+    margin-left: 0;
+    text-align: left;
+    width: 100%;
   }
 
   .footer-social a {
