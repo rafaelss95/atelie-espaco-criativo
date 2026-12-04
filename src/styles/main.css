@@ -3900,7 +3900,6 @@ body[data-composer-dragging] {
   width: 2rem;
 }
 
-
 .composer-toolbar {
   width: 100%;
 }
@@ -8427,7 +8426,7 @@ button:disabled,
   }
 }
 
-@media (max-width: 45rem) {
+@media (--small-screen) {
   .composer-tools {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -8775,7 +8774,6 @@ a[aria-disabled="true"]:hover {
   background: var(--color-neutral-130);
   color: var(--color-neutral-410);
 }
-
 
 .button[data-slot="coupon"]:disabled,
 .button[data-slot="coupon"]:disabled:active,
