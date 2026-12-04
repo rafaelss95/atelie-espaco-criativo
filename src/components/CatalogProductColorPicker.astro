@@ -1,0 +1,16 @@
+---
+import ColorPicker from "#components/ColorPicker.astro";
+import { copy } from "#source/copy.ts";
+import {
+  catalogPreviewSwatches,
+  ColorPickerPreset,
+} from "#source/color-picker-presets.ts";
+---
+<ColorPicker
+  ariaLabel={copy.text.viewInThisColor}
+  customInputAriaLabel={copy.text.customPrimaryColorLabel}
+  defaultHex={copy.text.defaultPrimaryColorHex}
+  preset={ColorPickerPreset.CatalogPreview}
+  showCustomInput={false}
+  swatches={catalogPreviewSwatches}
+/>

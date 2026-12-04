@@ -1,0 +1,63 @@
+---
+import ColorPickerSwatchButton from "#components/ColorPickerSwatchButton.astro";
+import { copy } from "#source/copy.ts";
+import type { ColorPickerSwatch } from "#source/color-picker-presets.ts";
+import { ColorPickerPreset } from "#source/color-picker-presets.ts";
+
+type ColorPickerProperties = {
+  ariaLabel: string;
+  customInputAriaLabel: string;
+  dataPart?: string;
+  defaultHex: string;
+  preset: ColorPickerPreset;
+  showCustomInput?: boolean;
+  swatches: readonly ColorPickerSwatch[];
+};
+
+const {
+  ariaLabel,
+  customInputAriaLabel,
+  dataPart,
+  defaultHex,
+  preset,
+  showCustomInput = true,
+  swatches,
+} = Astro.props as ColorPickerProperties;
+
+const catalogPreset = preset === ColorPickerPreset.CatalogPreview;
+const composerBackground = preset === ColorPickerPreset.ComposerBackground;
+const composerPrimary = preset === ColorPickerPreset.ComposerPrimary;
+const defaultPink =
+  defaultHex.toLowerCase() === copy.text.defaultPrimaryColorHex.toLowerCase();
+const rootClass = catalogPreset ? "catalog-color-picker" : "color-picker";
+---
+<div
+  aria-label={ariaLabel}
+  class={rootClass}
+  data-catalog-color-picker={catalogPreset ? "" : undefined}
+  data-color-picker={catalogPreset ? undefined : ""}
+  data-composer-background={composerBackground ? "" : undefined}
+  data-composer-color={composerPrimary ? "" : undefined}
+  data-part={dataPart}
+  data-picker=""
+  role="group"
+>
+  {swatches.map((swatch, index) => (
+    <ColorPickerSwatchButton
+      active={index === 0 && defaultPink}
+      catalogPreset={catalogPreset}
+      swatch={swatch}
+    />
+  ))}
+  {showCustomInput && (
+    <label class="color-custom">
+      <input
+        aria-label={customInputAriaLabel}
+        type="color"
+        value={defaultHex}
+      />
+      <span aria-hidden="true" class="color-custom-face"></span>
+      <span class="color-hex">{copy.text.defaultPrimaryColorHex}</span>
+    </label>
+  )}
+</div>
