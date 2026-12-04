@@ -1968,7 +1968,7 @@ function startShop() {
     }
     document.querySelector("[data-part='composer-undo']")?.addEventListener("click", (event) => {
       const button = event.currentTarget;
-      if (!(button instanceof Element) || button.getAttribute("aria-disabled") === "true") {
+      if (!(button instanceof HTMLButtonElement) || button.disabled) {
         return;
       }
       restoreBoard();
@@ -2162,7 +2162,7 @@ function startShop() {
     }
     async function downloadStageImage() {
       const button = document.querySelector("[data-part='composer-download']");
-      if (!button || button.getAttribute("aria-disabled") === "true") {
+      if (!(button instanceof HTMLButtonElement) || button.disabled) {
         return;
       }
       const needed = items.filter((item) => item.type !== "text" && item.src);
@@ -5065,7 +5065,7 @@ function startShop() {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const button = form.querySelector("button[type=submit]");
-      if (button?.getAttribute("aria-disabled") === "true") {
+      if (button instanceof HTMLButtonElement && button.disabled) {
         return;
       }
       applyCep(input?.value || "", input, true);

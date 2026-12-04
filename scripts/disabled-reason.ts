@@ -79,7 +79,10 @@ export function startDisabledTooltips(): void {
       if (!(target instanceof Element)) {
         return;
       }
-      if (target.closest("[aria-disabled='true']") === null) {
+      if (
+        target.closest("button:disabled, [aria-disabled='true']") === null &&
+        !(target instanceof HTMLButtonElement && target.disabled)
+      ) {
         return;
       }
       event.preventDefault();
@@ -104,7 +107,7 @@ export function syncDisabledReason(
   host.dataset.reason = bubble.id;
   hostByBubble.set(bubble, host);
   if (control instanceof HTMLButtonElement) {
-    control.disabled = false;
+    control.disabled = !isEnabled;
   }
   if (control instanceof HTMLAnchorElement && isEnabled) {
     control.removeAttribute("role");
@@ -119,7 +122,9 @@ export function syncDisabledReason(
   }
   bubble.textContent = reason;
   control.setAttribute("aria-describedby", bubble.id);
-  control.setAttribute("aria-disabled", "true");
+  if (control instanceof HTMLAnchorElement) {
+    control.setAttribute("aria-disabled", "true");
+  }
 }
 
 function bubbleFor(host: HTMLElement): HTMLElement | null {
@@ -197,7 +202,7 @@ function hostFrom(target: EventTarget | null): HTMLElement | null {
   if (!(host instanceof HTMLElement)) {
     return null;
   }
-  if (host.querySelector("[aria-disabled='true']") === null) {
+  if (host.querySelector("button:disabled, [aria-disabled='true']") === null) {
     return null;
   }
   return host;

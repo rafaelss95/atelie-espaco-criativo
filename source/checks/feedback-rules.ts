@@ -249,7 +249,7 @@ function shopProblems(root: string): readonly string[] {
     script.indexOf("[data-part='composer-undo']"),
     script.indexOf("[data-part='composer-clear']"),
   );
-  if (!undoHandler.includes('getAttribute("aria-disabled")') || !undoHandler.includes("return")) {
+  if (!undoHandler.includes(".disabled") || !undoHandler.includes("return")) {
     problems.push("the disabled board undo still restores the board");
   }
   if (!themeLabelIsVisible(style)) {
