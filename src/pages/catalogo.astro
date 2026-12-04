@@ -117,7 +117,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <div>
           <span class="pill">{copy.text.forThePartyPill}</span>
           <h1>{copy.text.catalogNavLabel}</h1>
-          <p>{copy.text.catalogHeroSubtitle}</p>
+          <p>{copy.pages.catalog.description}</p>
         </div>
       </div>
       <div
@@ -214,7 +214,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-thumb" data-theme="girls">
             <span class="product-tag-right">{copy.text.mostOrderedBadge}</span>
             <img
-              alt={copy.text.luxuryPartyKitImageAlt}
+              alt={copy.text.luxuryBoxIllustrationAlt}
               class="product-art"
               height="400"
               loading="lazy"
@@ -283,11 +283,11 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.luxuryPartyKitDescription}
+                {copy.pages["kit-festa-luxo-meninas"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
-                  detail={copy.text.luxuryPartyKitPiecesAverage}
+                  detail={copy.text.luxuryPartyKitIncludesDetail}
                   label={copy.text.includesLabel}
                 />
                 <ProductSpecListItem
@@ -322,7 +322,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="girls">
             <img
-              alt={copy.text.partyBagsImageAlt}
+              alt={copy.text.littleBoxesImageAlt}
               class="product-art"
               height="400"
               loading="lazy"
@@ -391,7 +391,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.partyBagsKitDescription}
+                {copy.pages["kit-sacolinhas-meninas"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
@@ -431,7 +431,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-thumb" data-theme="boys">
             <span class="product-tag-right">{copy.text.featuredBadge}</span>
             <img
-              alt={copy.text.adventurePartyKitImageAlt}
+              alt={copy.text.superPartyKitImageAlt}
               class="product-art"
               height="400"
               loading="lazy"
@@ -500,11 +500,11 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.adventurePartyKitDescription}
+                {copy.pages["kit-festa-aventura-meninos"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
-                  detail={copy.text.adventurePartyKitPiecesAverage}
+                  detail={copy.text.adventurePartyKitIncludesDetail}
                   label={copy.text.includesLabel}
                 />
                 <ProductSpecListItem
@@ -539,7 +539,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="boys">
             <img
-              alt={copy.text.cakeTableComboImageAlt}
+              alt={copy.text.designOption2ShowcaseIllustrationAlt}
               class="product-art"
               height="400"
               loading="lazy"
@@ -608,11 +608,11 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.cakeTableComboDescription}
+                {copy.pages["combo-mesa-meninos"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
-                  detail={copy.text.cakeTableComboPiecesAverage}
+                  detail={copy.text.cakeTableComboFinishingDetail}
                   label={copy.text.includesLabel}
                 />
                 <ProductSpecListItem
@@ -649,7 +649,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
             <span class="product-tag-right">{copy.text.classicGoldBadge}</span>
             <img
-              alt={copy.text.baptismKeepsakesImageAlt}
+              alt={copy.text.baptismKitCarouselImageAlt}
               class="product-art"
               height="400"
               loading="lazy"
@@ -718,11 +718,11 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.baptismKeepsakesDescription}
+                {copy.pages["kit-lembrancinhas-batizado"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
-                  detail={copy.text.baptismKeepsakesPiecesAverage}
+                  detail={copy.text.baptismKeepsakesFinishingDetail}
                   label={copy.text.includesLabel}
                 />
                 <ProductSpecListItem
@@ -758,7 +758,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-thumb" data-theme="baptism">
             <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
             <img
-              alt={copy.text.godparentBoxImageAlt}
+              alt={copy.text.luxuryBoxIllustrationAlt}
               class="product-art"
               height="400"
               loading="lazy"
@@ -827,7 +827,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.godparentInvitationBoxDescription}
+                {copy.pages["caixa-padrinhos-batizado"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
@@ -869,7 +869,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               {copy.text.genderRevealCategoryFilter}
             </span>
             <img
-              alt={copy.text.genderRevealBearsImageAlt}
+              alt={copy.text.baptismKitCarouselImageAlt}
               class="product-art"
               height="400"
               loading="lazy"
@@ -938,11 +938,11 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.genderRevealBearsKitDescription}
+                {copy.pages["kit-cha-revelacao"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
-                  detail={copy.text.genderRevealBearsPiecesAverage}
+                  detail={copy.text.genderRevealBearsFinishingDetail}
                   label={copy.text.includesLabel}
                 />
                 <ProductSpecListItem
@@ -980,7 +980,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               {copy.text.assemblyKitCategoryEmoji}
             </span>
             <img
-              alt={copy.text.easyAssemblyKitImageAlt}
+              alt={copy.text.designOption2ShowcaseIllustrationAlt}
               class="product-art"
               height="400"
               loading="lazy"
@@ -1049,11 +1049,11 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.easyAssemblyKitDescription}
+                {copy.pages["kit-montagem-facil"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
-                  detail={copy.text.easyAssemblyKitPiecesAverage}
+                  detail={copy.text.easyAssemblyKitIncludesDetail}
                   label={copy.text.includesLabel}
                 />
                 <ProductSpecListItem
@@ -1275,7 +1275,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.movieNightKitDescription}
+                {copy.pages["kit-cineminha"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
@@ -1343,7 +1343,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.instagramFilterProductDescription}
+                {copy.pages["filtros-instagram"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
@@ -1437,7 +1437,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             <div>
               <h2>
                 <a href="/produtos/saquinho-ziplock.html?genero=meninas">
-                  {copy.text.ziplockBagTitle}
+                  {copy.text.ziplockBagEmoji}
                 </a>
               </h2>
               <p class="product-link">
@@ -1772,7 +1772,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.piggyBankDescription}
+                {copy.pages["cofrinho"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
@@ -1878,7 +1878,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </p>
               <p class="product-description">
-                {copy.text.coloringKitDescription}
+                {copy.pages["kit-de-colorir"].description}
               </p>
               <ul class="product-specs">
                 <ProductSpecListItem
