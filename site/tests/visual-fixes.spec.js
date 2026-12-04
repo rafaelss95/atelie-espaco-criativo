@@ -18,7 +18,10 @@ const TIP_HOST_HOVER_SETTLE_MS = 300;
 const CART_EDGE_CENTER_TOLERANCE_IN_PIXELS = 16;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
 const HEADER_CONTROL_ORDER_TOLERANCE_IN_PIXELS = 4;
+const HANDLE_NAME_GAP_MAX_IN_PIXELS = 16;
 const SCROLL_END_CLEARANCE_IN_PIXELS = 4;
+const SCROLL_END_FLOAT_GAP_MAX_IN_PIXELS = 48;
+const SCROLL_END_FLOAT_GAP_MIN_IN_PIXELS = 8;
 const WCAG_CONTRAST_BIAS = 0.05;
 const WCAG_GAMMA_BASE = 1.055;
 const WCAG_GAMMA_BIAS = 0.055;
@@ -77,7 +80,27 @@ async function ensureDarkTheme(page) {
 
 async function scrollMainToBottom(page) {
   await page.locator("main").focus();
-  await page.keyboard.press("End");
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    await page.evaluate(() => {
+      const main = document.querySelector("main");
+      if (main) {
+        main.scrollTop = main.scrollHeight;
+      }
+    });
+    await page.keyboard.press("End");
+    await page.waitForTimeout(SCROLL_SETTLE_MS);
+    const ready = await page.evaluate((tolerance) => {
+      const footer = document.querySelector(".footer");
+      if (!footer?.hasAttribute("data-in")) {
+        return false;
+      }
+      const footerRect = footer.getBoundingClientRect();
+      return Math.abs(footerRect.bottom - window.innerHeight) <= tolerance;
+    }, FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS);
+    if (ready) {
+      return;
+    }
+  }
   await page.waitForFunction((tolerance) => {
     const footer = document.querySelector(".footer");
     if (!footer?.hasAttribute("data-in")) {
@@ -702,8 +725,11 @@ test.describe("@visual-fixes", () => {
           const lockupBox = measure(".header .brand-lockup");
           const handleBox = measure(".header .brand-handle");
           const controlBoxes = controls.slice(1).map(measure);
-          if (!brandBadge || !brand || !lockupBox || controlBoxes.some((box) => !box)) {
+          if (!brandBadge || !brand || controlBoxes.some((box) => !box)) {
             return { ok: false, reason: "missing control" };
+          }
+          if (!lockupBox) {
+            return { ok: false, reason: "missing lockup" };
           }
           const anchors = [
             brandBadge,
@@ -757,31 +783,37 @@ test.describe("@visual-fixes", () => {
       expect(layout.handleOk).toBe(true);
     }
   });
-  test("at 1024 the Instagram handle sits on the same line as the store name", async ({ page }) => {
+  test("at 1024 the Instagram handle sits beside the store name within 16px", async ({ page }) => {
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_NARROW_WIDTH_IN_PIXELS,
     });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
     const layout = await page.evaluate(() => {
-      const brand = document.querySelector(".header .brand");
+      const name = document.querySelector(".header .brand > span:last-child");
       const handle = document.querySelector(".header .brand-handle");
-      if (!brand || !handle) {
+      if (!name || !handle) {
         return { ok: false };
       }
-      const nameRect = brand.getBoundingClientRect();
+      const nameRect = name.getBoundingClientRect();
       const handleRect = handle.getBoundingClientRect();
       const lineTolerance = 6;
       return {
+        gap: handleRect.left - nameRect.right,
         handleRightOfName: handleRect.left >= nameRect.right - 2,
         ok: true,
         sameLine: Math.abs(handleRect.top - nameRect.top) <= lineTolerance,
       };
-    });
+    }, HANDLE_NAME_GAP_MAX_IN_PIXELS);
     expect(layout.ok).toBe(true);
     expect(layout.sameLine).toBe(true);
     expect(layout.handleRightOfName).toBe(true);
+    expect(layout.gap).toBeLessThanOrEqual(HANDLE_NAME_GAP_MAX_IN_PIXELS);
+    expect(layout.gap).toBeGreaterThanOrEqual(-2);
   });
   test("the mobile header shows shopee and a single-line store name", async ({ page }) => {
     await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS });
@@ -832,6 +864,33 @@ test.describe("@visual-fixes", () => {
       return fullText.slice(0, visibleCharacters).startsWith("Ateli");
     });
     expect(startsWithAteli).toBe(true);
+  });
+  test("at 320 the logo stays on-screen and the menu leaves the store name clear", async ({ page }) => {
+    await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width: NARROW_WIDTH_IN_PIXELS });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const layout = await page.evaluate((visibleMinimum) => {
+      const badge = document.querySelector(".header .brand-badge");
+      const name = document.querySelector(".header .brand > span:last-child");
+      const menu = document.querySelector(".header .menu-toggle");
+      if (!badge || !name || !menu) {
+        return { ok: false };
+      }
+      const badgeRect = badge.getBoundingClientRect();
+      const nameRect = name.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      const overlapWidth = Math.min(nameRect.right, menuRect.right) - Math.max(nameRect.left, menuRect.left);
+      const overlapHeight =
+        Math.min(nameRect.bottom, menuRect.bottom) - Math.max(nameRect.top, menuRect.top);
+      return {
+        badgeOnScreen: badgeRect.left >= 0,
+        menuClearOfName: !(overlapWidth > visibleMinimum && overlapHeight > visibleMinimum),
+        ok: true,
+      };
+    }, VISIBLE_BOX_MINIMUM_IN_PIXELS);
+    expect(layout.ok).toBe(true);
+    expect(layout.badgeOnScreen).toBe(true);
+    expect(layout.menuClearOfName).toBe(true);
   });
   test("at page end floats stay above the footer without overlap at 1280 and 390", async ({
     page,
@@ -893,18 +952,15 @@ test.describe("@visual-fixes", () => {
   }) => {
     const routes = [
       {
-        lastSelector: "summary",
-        lastText: "E se a festa for cancelada?",
+        routeKind: "faq",
         url: "/",
       },
       {
-        lastSelector: "main",
-        lastText: null,
+        routeKind: "catalog",
         url: "/catalogo.html",
       },
       {
-        lastSelector: "main",
-        lastText: null,
+        routeKind: "product",
         url: "/produtos/cofrinho.html",
       },
     ];
@@ -916,12 +972,22 @@ test.describe("@visual-fixes", () => {
         await page.setViewportSize(size);
         await page.goto(route.url);
         await page.waitForLoadState("networkidle");
-        if (route.lastText) {
-          await page.locator(route.lastSelector, { hasText: route.lastText }).scrollIntoViewIfNeeded();
+        if (route.routeKind === "faq") {
+          await page
+            .locator("summary", { hasText: "E se a festa for cancelada?" })
+            .scrollIntoViewIfNeeded();
         }
         await scrollMainToBottom(page);
         const metrics = await page.evaluate(
-          ({ clearance, routeKind, visibleMinimum }) => {
+          ({
+            clearance,
+            floatGapMaximum,
+            floatGapMinimum,
+            phoneWidth,
+            routeKind,
+            viewportWidth,
+            visibleMinimum,
+          }) => {
             const main = document.querySelector("main");
             const footer = document.querySelector(".footer");
             if (!main || !footer) {
@@ -930,9 +996,14 @@ test.describe("@visual-fixes", () => {
             let lastNode = main.lastElementChild;
             if (routeKind === "faq") {
               const summaries = [...main.querySelectorAll("summary")];
-              lastNode = summaries.find((node) =>
+              const targetSummary = summaries.find((node) =>
                 node.textContent?.includes("E se a festa for cancelada?"),
               );
+              lastNode = targetSummary?.closest("section") ?? targetSummary;
+            } else if (routeKind === "catalog") {
+              lastNode = main.querySelector(".products-section") ?? lastNode;
+            } else if (routeKind === "product") {
+              lastNode = main.querySelector(".product-detail") ?? lastNode;
             }
             if (!lastNode) {
               return { ok: false };
@@ -948,6 +1019,7 @@ test.describe("@visual-fixes", () => {
                   rect.width > visibleMinimum &&
                   rect.height > visibleMinimum &&
                   style.display !== "none" &&
+                  style.display !== "contents" &&
                   style.visibility !== "hidden" &&
                   !node.hidden
                 );
@@ -955,20 +1027,27 @@ test.describe("@visual-fixes", () => {
               .map((node) => node.getBoundingClientRect().top);
             const highestFloat = floatTops.length ? Math.min(...floatTops) : window.innerHeight;
             const footerRect = footer.getBoundingClientRect();
+            const contentToFloatGap = highestFloat - lastRect.bottom;
             return {
-              contentClearsFloats: lastRect.bottom <= highestFloat + clearance,
+              contentToFloatGap,
+              floatGapInBand:
+                contentToFloatGap >= floatGapMinimum && contentToFloatGap <= floatGapMaximum,
               footerFlush: Math.abs(footerRect.bottom - window.innerHeight) <= clearance,
               ok: true,
             };
           },
           {
             clearance: SCROLL_END_CLEARANCE_IN_PIXELS,
-            routeKind: route.lastText ? "faq" : "default",
+            floatGapMaximum: SCROLL_END_FLOAT_GAP_MAX_IN_PIXELS,
+            floatGapMinimum: SCROLL_END_FLOAT_GAP_MIN_IN_PIXELS,
+            phoneWidth: PHONE_WIDTH_IN_PIXELS,
+            routeKind: route.routeKind,
+            viewportWidth: size.width,
             visibleMinimum: VISIBLE_BOX_MINIMUM_IN_PIXELS,
           },
         );
         expect(metrics.ok).toBe(true);
-        expect(metrics.contentClearsFloats).toBe(true);
+        expect(metrics.floatGapInBand).toBe(true);
         expect(metrics.footerFlush).toBe(true);
       }
     }
