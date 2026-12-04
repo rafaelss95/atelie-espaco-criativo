@@ -68,7 +68,6 @@ export type ResolvedProductPrice = {
 };
 
 const SITE_WIDE_DISCOUNT_PERCENT = 5;
-
 export const promotionRules: readonly PromotionRule[] = [
   {
     id: "site-wide-5",

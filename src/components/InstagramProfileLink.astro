@@ -1,0 +1,33 @@
+---
+import { copy } from "#source/copy.ts";
+import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
+import { store } from "#source/store.ts";
+
+type InstagramProfileLinkProperties = {
+  surface: InstagramProfileLinkSurface;
+};
+
+const { surface } = Astro.props as InstagramProfileLinkProperties;
+const brandHandleSurface = surface === InstagramProfileLinkSurface.BrandHandle;
+---
+{
+  brandHandleSurface ? (
+    <a
+      class="brand-handle"
+      href={store.instagram.url}
+      rel="noopener"
+      target="_blank"
+    >
+      {copy.text.instagramHandleTemplate}
+    </a>
+  ) : (
+    <a
+      class="inline-link"
+      href={store.instagram.url}
+      rel="noopener"
+      target="_blank"
+    >
+      <slot />
+    </a>
+  )
+}

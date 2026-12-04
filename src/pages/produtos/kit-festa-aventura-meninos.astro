@@ -1,4 +1,5 @@
 ---
+import ProductAddToCartButton from "#components/ProductAddToCartButton.astro";
 import DisabledTooltip from "#components/DisabledTooltip.astro";
 import ProductShell from "#components/ProductShell.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
@@ -438,28 +439,7 @@ import { whatsappMeHref } from "#source/store.ts";
           </div>
           <p class="freight-result" id="freight-page-result" role="status"></p>
         </form>
-        <button class="button-buy-whatsapp" type="button">
-          <svg aria-hidden="true" class="whatsapp-icon" viewBox="0 0 24 24">
-            <path
-              d="M6 7h15l-1.5 9h-12z"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.8"
-            ></path>
-            <path
-              d="M6 7 5 4H2"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-width="1.8"
-            ></path>
-            <circle cx="9" cy="20" fill="currentColor" r="1.2"></circle>
-            <circle cx="17" cy="20" fill="currentColor" r="1.2"></circle>
-          </svg>
-          {copy.text.addToCartButton}
-        </button>
+        <ProductAddToCartButton />
       </div>
     </section>
   </ProductShell>
