@@ -42,7 +42,7 @@ export function sortStyleOrder(text: string): string {
   return current;
 }
 
-function scan(text: string, start: number, end: number, safe: boolean): string {
+function scan(text: string, start: number, end: number, isSafe: boolean): string {
   const pieces: Piece[] = [];
   let cursor = start;
   while (cursor < end) {
@@ -55,7 +55,7 @@ function scan(text: string, start: number, end: number, safe: boolean): string {
     const stop = readUntilBraceOrSemicolon(text, cursor, end);
     if (text.charAt(stop) === "{") {
       const close = matchingBrace(text, stop);
-      const inner = scan(text, stop + 1, close, safe);
+      const inner = scan(text, stop + 1, close, isSafe);
       pieces.push({
         custom: false,
         text: `${text.slice(gapStart, stop + 1)}${inner}}`,
@@ -90,7 +90,7 @@ function scan(text: string, start: number, end: number, safe: boolean): string {
     order += 1;
     return { custom: true, text: next };
   });
-  const ordered = safe ? sortSafePieces(customSorted) : customSorted;
+  const ordered = isSafe ? sortSafePieces(customSorted) : customSorted;
   return ordered.map((piece) => piece.text).join("");
 }
 

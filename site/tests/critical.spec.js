@@ -52,9 +52,9 @@ test("the cart opens and closes on the home page", async ({ page }) => {
 
 test("the cart still opens after a real catalog navigation", async ({ page }) => {
   await page.goto("/");
-  let reloaded = false;
+  let hasReloaded = false;
   page.once("load", () => {
-    reloaded = true;
+    hasReloaded = true;
   });
   const menu = page.getByRole("button", { name: "Abrir menu" });
   if (await menu.isVisible()) {
@@ -62,7 +62,7 @@ test("the cart still opens after a real catalog navigation", async ({ page }) =>
   }
   await page.getByRole("link", { exact: true, name: "Catálogo" }).click();
   await expect(page).toHaveURL(/\/catalogo/);
-  expect(reloaded).toBe(false);
+  expect(hasReloaded).toBe(false);
   await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   await expect(dialog).toBeVisible();

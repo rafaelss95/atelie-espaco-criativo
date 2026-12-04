@@ -46,7 +46,7 @@ enum FrameKind {
 
 type CompoundStep = {
   index: number;
-  sawAnchor: boolean;
+  hasSeenAnchor: boolean;
 };
 
 type CssDeclaration = {
@@ -485,29 +485,29 @@ function splitCompounds(selector: string): string[] {
 
 function compoundIsClassBased(compound: string): boolean {
   let index = 0;
-  let sawAnchor = false;
+  let hasSeenAnchor = false;
   while (index < compound.length) {
-    const step = readCompoundStep(compound, index, sawAnchor);
+    const step = readCompoundStep(compound, index, hasSeenAnchor);
     if (step === null) {
       return false;
     }
-    sawAnchor = step.sawAnchor;
+    hasSeenAnchor = step.hasSeenAnchor;
     index = step.index;
   }
-  return sawAnchor;
+  return hasSeenAnchor;
 }
 
 function readCompoundStep(
   compound: string,
   index: number,
-  sawAnchor: boolean,
+  hasSeenAnchor: boolean,
 ): CompoundStep | null {
   const character = compound.charAt(index);
   if (character === ".") {
     return readClassStep(compound, index);
   }
   if (character === "&") {
-    return { index: index + 1, sawAnchor: true };
+    return { index: index + 1, hasSeenAnchor: true };
   }
   if (character === "#" || character === "*") {
     return null;
@@ -516,7 +516,7 @@ function readCompoundStep(
     return readElementStep(compound, index);
   }
   if (character === ":") {
-    return readPseudoStep(compound, index, sawAnchor);
+    return readPseudoStep(compound, index, hasSeenAnchor);
   }
   if (character === "[") {
     return readAttributeStep(compound, index);
@@ -530,7 +530,7 @@ function readClassStep(compound: string, index: number): CompoundStep | null {
   if (next === start) {
     return null;
   }
-  return { index: next, sawAnchor: true };
+  return { index: next, hasSeenAnchor: true };
 }
 
 function readElementStep(compound: string, index: number): CompoundStep | null {
@@ -538,10 +538,10 @@ function readElementStep(compound: string, index: number): CompoundStep | null {
   if (next === index) {
     return null;
   }
-  return { index: next, sawAnchor: true };
+  return { index: next, hasSeenAnchor: true };
 }
 
-function readPseudoStep(compound: string, index: number, sawAnchor: boolean): CompoundStep | null {
+function readPseudoStep(compound: string, index: number, hasSeenAnchor: boolean): CompoundStep | null {
   const pseudo = readPseudo(compound, index);
   if (pseudo === null) {
     return null;
@@ -550,15 +550,15 @@ function readPseudoStep(compound: string, index: number, sawAnchor: boolean): Co
     if (!selectorIsClassBased(pseudo.argument)) {
       return null;
     }
-    return { index: pseudo.nextIndex, sawAnchor: true };
+    return { index: pseudo.nextIndex, hasSeenAnchor: true };
   }
   if (statePseudo(pseudo.name) || pseudo.name.startsWith("view-transition")) {
-    return { index: pseudo.nextIndex, sawAnchor: true };
+    return { index: pseudo.nextIndex, hasSeenAnchor: true };
   }
-  if (!sawAnchor) {
+  if (!hasSeenAnchor) {
     return null;
   }
-  return { index: pseudo.nextIndex, sawAnchor };
+  return { index: pseudo.nextIndex, hasSeenAnchor };
 }
 
 function readAttributeStep(compound: string, index: number): CompoundStep | null {
@@ -566,7 +566,7 @@ function readAttributeStep(compound: string, index: number): CompoundStep | null
   if (end === -1) {
     return null;
   }
-  return { index: end + 1, sawAnchor: true };
+  return { index: end + 1, hasSeenAnchor: true };
 }
 
 function statePseudo(name: string): boolean {

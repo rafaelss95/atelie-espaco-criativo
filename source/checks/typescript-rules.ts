@@ -69,9 +69,9 @@ function isLiteralUnion(node: ts.UnionTypeNode): boolean {
 
 function hasComment(sourceFile: ts.SourceFile): boolean {
   const text = sourceFile.getFullText();
-  let found = false;
+  let hasFound = false;
   const visit = (node: ts.Node): void => {
-    if (found) {
+    if (hasFound) {
       return;
     }
     const leading = ts.getLeadingCommentRanges(text, node.pos);
@@ -80,13 +80,13 @@ function hasComment(sourceFile: ts.SourceFile): boolean {
       (leading !== undefined && leading.length > 0) ||
       (trailing !== undefined && trailing.length > 0)
     ) {
-      found = true;
+      hasFound = true;
       return;
     }
     ts.forEachChild(node, visit);
   };
   visit(sourceFile);
-  return found;
+  return hasFound;
 }
 
 function scriptKind(filePath: string): ts.ScriptKind {

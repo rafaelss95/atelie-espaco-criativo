@@ -55,25 +55,25 @@ export function normalizeCssSpacing(text: string): string {
   return normalizeList(text, 0, false).text;
 }
 
-function normalizeList(text: string, index: number, nested: boolean): CssSlice {
+function normalizeList(text: string, index: number, isNested: boolean): CssSlice {
   let output = "";
   let cursor = index;
   let previousKind = "";
-  let seenChild = false;
+  let hasSeenChild = false;
   while (cursor < text.length) {
     const gapStart = cursor;
     cursor = skipWhitespace(text, cursor);
-    if (cursor >= text.length || (nested && text.charAt(cursor) === "}")) {
+    if (cursor >= text.length || (isNested && text.charAt(cursor) === "}")) {
       output += formatGap(text.slice(gapStart, cursor), GapMode.Keep);
       break;
     }
     const node = readNode(text, cursor);
     output += formatGap(
       text.slice(gapStart, node.start),
-      gapMode(nested, seenChild, previousKind, node.kind),
+      gapMode(isNested, hasSeenChild, previousKind, node.kind),
     );
     output += node.hasBlock ? normalizeBlock(text, node) : text.slice(node.start, node.end);
-    seenChild = true;
+    hasSeenChild = true;
     previousKind = node.kind;
     cursor = node.end;
   }
@@ -87,17 +87,17 @@ function normalizeBlock(text: string, node: Parsed): string {
   return `${header}${inner.text}}`;
 }
 
-function gapMode(nested: boolean, seenChild: boolean, previousKind: string, kind: Kind): GapMode {
+function gapMode(isNested: boolean, hasSeenChild: boolean, previousKind: string, kind: Kind): GapMode {
   if (kind !== Kind.Rule && kind !== Kind.AtRule) {
     return GapMode.Keep;
   }
-  if (!nested && !seenChild) {
+  if (!isNested && !hasSeenChild) {
     return GapMode.Keep;
   }
   if (previousKind === Kind.Comment) {
     return GapMode.Keep;
   }
-  if (nested && !seenChild) {
+  if (isNested && !hasSeenChild) {
     return GapMode.None;
   }
   return GapMode.One;

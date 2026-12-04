@@ -117,19 +117,19 @@ function skipQuoted(text: string, start: number): number {
 
 function evaluateSlice(text: string, start: number): string {
   let depth = 0;
-  let opened = false;
+  let hasOpened = false;
   const end = Math.min(text.length, start + EVALUATE_SOURCE_WINDOW);
   for (let index = start; index < end; index += 1) {
     const character = text.charAt(index);
     switch (character) {
       case "(": {
         depth += 1;
-        opened = true;
+        hasOpened = true;
         break;
       }
       case ")": {
         depth -= 1;
-        if (opened && depth === 0) {
+        if (hasOpened && depth === 0) {
           return text.slice(start, index + 1);
         }
         break;

@@ -227,7 +227,7 @@ function regexCanStart(result: string): boolean {
 
 function skipRegex(text: string, start: number): number {
   let index = start + 1;
-  let characterClass = false;
+  let isCharacterClass = false;
   while (index < text.length) {
     const character = text.charAt(index);
     if (character === "\\") {
@@ -235,10 +235,10 @@ function skipRegex(text: string, start: number): number {
       continue;
     }
     if (character === "[") {
-      characterClass = true;
+      isCharacterClass = true;
     } else if (character === "]") {
-      characterClass = false;
-    } else if (character === "/" && !characterClass) {
+      isCharacterClass = false;
+    } else if (character === "/" && !isCharacterClass) {
       return index;
     } else if (character === "\n") {
       return index;

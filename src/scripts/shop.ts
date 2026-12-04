@@ -58,6 +58,7 @@ const DINO_EYE_RADIUS_IN_PIXELS = 1.3;
 const DINO_EYE_X_IN_PIXELS = 8;
 const DISCOUNT_RATE_IN_PERCENT = 95;
 const DRAG_CLICK_LOCK_IN_MILLISECONDS = 450;
+const TOUCH_DRAG_HOLD_IN_MILLISECONDS = 180;
 const DRAG_PREVIEW_FALLBACK_IN_PIXELS = 48;
 const DRAG_START_SLOP_IN_PIXELS = 3;
 const FALLBACK_LINE_WIDTH_IN_PIXELS = 2;
@@ -285,6 +286,7 @@ if (innerHtml?.set && innerHtml.get) {
     get() {
       return readInnerHtml.call(this);
     },
+
     set(value: string) {
       writeInnerHtml.call(this, value);
       decorateTree(this);
@@ -322,7 +324,7 @@ function startShop() {
   }
   clearMovedTooltips();
   startDisabledTooltips();
-  let cartReady = false;
+  let isCartReady = false;
   const emptyOrder = copy.text.t0572;
   document.documentElement.style.setProperty("--slate-placeholder", `"${copy.text.t0237}"`);
   const WHATSAPP_NUMBER = store.whatsapp.number;
@@ -686,14 +688,14 @@ function startShop() {
     field.style.left = "-9999px";
     document.body.appendChild(field);
     field.select();
-    let ok = false;
+    let isCopied = false;
     try {
-      ok = document.execCommand("copy");
+      isCopied = document.execCommand("copy");
     } catch {
-      ok = false;
+      isCopied = false;
     }
     field.remove();
-    if (ok) {
+    if (isCopied) {
       return Promise.resolve();
     }
     if (navigator.clipboard?.writeText) {
@@ -1092,7 +1094,7 @@ function startShop() {
             }))
           : null;
         const pointerId = event.pointerId;
-        let moved = false;
+        let hasMoved = false;
         try {
           element.setPointerCapture(pointerId);
         } catch {}
@@ -1102,11 +1104,11 @@ function startShop() {
           }
           const dx = ev.clientX - startX;
           const dy = ev.clientY - startY;
-          if (!moved && Math.hypot(dx, dy) < DRAG_START_SLOP_IN_PIXELS) {
+          if (!hasMoved && Math.hypot(dx, dy) < DRAG_START_SLOP_IN_PIXELS) {
             return;
           }
-          if (!moved) {
-            moved = true;
+          if (!hasMoved) {
+            hasMoved = true;
             element.setAttribute("data-dragging", "");
             document.body.setAttribute("data-composer-dragging", "");
           }
@@ -1445,18 +1447,17 @@ function startShop() {
     }
     let lastPointerType = "mouse";
     let suppressClickUntil = 0;
-    let touchDragActive = false;
+    let isTouchDragActive = false;
     document.addEventListener(
       "touchmove",
       (event) => {
-        if (touchDragActive && event.cancelable) {
+        if (isTouchDragActive && event.cancelable) {
           event.preventDefault();
         }
       },
       { passive: false },
     );
     function startTouchDrag(button, startEvent) {
-      const HOLD_IN_MILLISECONDS = 180;
       const SLOP = 10;
       const FINGER_OFFSET = startEvent.pointerType === "touch" ? TOUCH_FINGER_OFFSET_IN_PIXELS : 0;
       const pointerId = startEvent.pointerId;
@@ -1469,19 +1470,19 @@ function startShop() {
         type: button.dataset.type,
       };
       let ghost = null;
-      let active = false;
-      let over = false;
+      let isActive = false;
+      let isOver = false;
       let timer = null;
       const placeGhost = (x, y) => {
         ghost.style.left = `${x}px`;
         ghost.style.top = `${y - FINGER_OFFSET}px`;
-        over = isOverStage(x, y - FINGER_OFFSET);
-        composerStage.toggleAttribute("data-drop-target", over);
-        ghost.toggleAttribute("data-over", over);
+        isOver = isOverStage(x, y - FINGER_OFFSET);
+        composerStage.toggleAttribute("data-drop-target", isOver);
+        ghost.toggleAttribute("data-over", isOver);
       };
       const begin = () => {
-        active = true;
-        touchDragActive = true;
+        isActive = true;
+        isTouchDragActive = true;
         ghost = document.createElement("div");
         ghost.className = "composer-ghost";
         if (data.type === "text") {
@@ -1507,7 +1508,7 @@ function startShop() {
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("pointerup", onUp);
         window.removeEventListener("pointercancel", onCancel);
-        touchDragActive = false;
+        isTouchDragActive = false;
         ghost?.remove();
         button.removeAttribute("data-picked");
         composerStage.removeAttribute("data-drop-target");
@@ -1517,7 +1518,7 @@ function startShop() {
         if (ev.pointerId !== pointerId) {
           return;
         }
-        if (!active) {
+        if (!isActive) {
           if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > SLOP) {
             cleanup();
           }
@@ -1530,9 +1531,9 @@ function startShop() {
         if (ev.pointerId !== pointerId) {
           return;
         }
-        if (active) {
+        if (isActive) {
           suppressClickUntil = performance.now() + DRAG_CLICK_LOCK_IN_MILLISECONDS;
-          if (over) {
+          if (isOver) {
             const [px, py] = stagePointToPercent(ev.clientX, ev.clientY - FINGER_OFFSET);
             addItem(data, px, py);
           }
@@ -1547,7 +1548,7 @@ function startShop() {
       window.addEventListener("pointermove", onMove, { passive: false });
       window.addEventListener("pointerup", onUp);
       window.addEventListener("pointercancel", onCancel);
-      timer = window.setTimeout(begin, HOLD_IN_MILLISECONDS);
+      timer = window.setTimeout(begin, TOUCH_DRAG_HOLD_IN_MILLISECONDS);
     }
     document
       .querySelectorAll("[data-part='sticker-grid'] .sticker, [data-kind='text']")
@@ -1646,17 +1647,17 @@ function startShop() {
       box.hidden = true;
       composerStage.appendChild(box);
       const pointerId = event.pointerId;
-      let dragged = false;
+      let hasDragged = false;
       const move = (ev) => {
         if (ev.pointerId !== pointerId) {
           return;
         }
         const dx = ev.clientX - startX;
         const dy = ev.clientY - startY;
-        if (!dragged && Math.hypot(dx, dy) < PALETTE_DRAG_SLOP_IN_PIXELS) {
+        if (!hasDragged && Math.hypot(dx, dy) < PALETTE_DRAG_SLOP_IN_PIXELS) {
           return;
         }
-        dragged = true;
+        hasDragged = true;
         box.hidden = false;
         box.style.left = `${Math.min(startX, ev.clientX) - stage.left}px`;
         box.style.top = `${Math.min(startY, ev.clientY) - stage.top}px`;
@@ -2619,7 +2620,7 @@ function startShop() {
   } catch {
     cart = [];
   }
-  cartReady = true;
+  isCartReady = true;
   const COUPON_KEY = "atelie-coupon";
   function readSavedCoupon() {
     try {
@@ -3093,7 +3094,7 @@ function startShop() {
   }
   function orderText() {
     const bits = [];
-    if (cartReady && cart.length) {
+    if (isCartReady && cart.length) {
       bits.push(cartMessage());
     }
     if (window.__atelieThemeText) {
@@ -3426,12 +3427,12 @@ function startShop() {
     cartPanel.removeAttribute("data-open");
     cartPanel.setAttribute("data-closing", "");
     const dialog = cartPanel.querySelector(".cart-dialog");
-    let settled = false;
+    let hasSettled = false;
     const done = () => {
-      if (settled || token !== cartCloseToken) {
+      if (hasSettled || token !== cartCloseToken) {
         return;
       }
-      settled = true;
+      hasSettled = true;
       finishClose();
     };
     const onEnd = (event) => {
@@ -4518,7 +4519,7 @@ function startShop() {
       row.style.overflow = "hidden";
       row.style.transition = copy.text.t0593;
       cartList.style.pointerEvents = "none";
-      let settled = false;
+      let hasSettled = false;
       const done = (transitionEvent) => {
         if (
           transitionEvent &&
@@ -4526,10 +4527,10 @@ function startShop() {
         ) {
           return;
         }
-        if (settled) {
+        if (hasSettled) {
           return;
         }
-        settled = true;
+        hasSettled = true;
         cartList.style.pointerEvents = "";
         saveCart();
       };
@@ -4833,7 +4834,7 @@ function startShop() {
     siteMain.after(siteFooter);
   }
   const toTop = document.querySelector("[data-part='to-top']");
-  let footerShown = false;
+  let isFooterShown = false;
   function placeFloats() {
     const header = document.querySelector(".header");
     const footer = document.querySelector(".footer");
@@ -4849,15 +4850,15 @@ function startShop() {
     const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
     const distance = maxScroll - main.scrollTop;
     if (maxScroll <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
-      footerShown = true;
-    } else if (!footerShown && distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
-      footerShown = true;
-    } else if (footerShown && distance > footerH) {
-      footerShown = false;
+      isFooterShown = true;
+    } else if (!isFooterShown && distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
+      isFooterShown = true;
+    } else if (isFooterShown && distance > footerH) {
+      isFooterShown = false;
     }
-    footer.toggleAttribute("data-in", footerShown);
+    footer.toggleAttribute("data-in", isFooterShown);
     footer.style.transform = "";
-    const lift = footerShown ? footerH : 0;
+    const lift = isFooterShown ? footerH : 0;
     document.documentElement.style.setProperty("--float-lift", `${lift}px`);
   }
   function syncToTop() {

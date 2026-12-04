@@ -17,7 +17,7 @@ export function wireUndoToast(toast: HTMLElement | null, options: UndoToastOptio
   const host = toast;
   const { closeSelector, hasUndo, hideVisual, onClose, onUndo, showVisual, undoSelector } = options;
   let timer = 0;
-  let paused = false;
+  let isPaused = false;
   function undoButton() {
     return undoSelector ? host.querySelector(undoSelector) : null;
   }
@@ -34,13 +34,13 @@ export function wireUndoToast(toast: HTMLElement | null, options: UndoToastOptio
   }
   function hide() {
     clearTimer();
-    paused = false;
+    isPaused = false;
     hideVisual();
     onClose?.();
   }
   function scheduleClose() {
     clearTimer();
-    if (paused) {
+    if (isPaused) {
       return;
     }
     timer = window.setTimeout(() => {
@@ -57,25 +57,25 @@ export function wireUndoToast(toast: HTMLElement | null, options: UndoToastOptio
     }, UNDO_TOAST_DURATION_IN_MILLISECONDS);
   }
   function pause() {
-    if (!hasUndo() || paused) {
+    if (!hasUndo() || isPaused) {
       return;
     }
-    paused = true;
+    isPaused = true;
     clearTimer();
   }
   function resume() {
-    if (!hasUndo() || !paused) {
+    if (!hasUndo() || !isPaused) {
       return;
     }
     if (host.matches(":hover") || host.contains(document.activeElement)) {
       return;
     }
-    paused = false;
+    isPaused = false;
     scheduleClose();
   }
   function show() {
     showVisual();
-    paused = false;
+    isPaused = false;
     scheduleClose();
   }
   host.addEventListener("pointerenter", pause);

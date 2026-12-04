@@ -93,7 +93,7 @@ export function startDisabledTooltips(): void {
 
 export function syncDisabledReason(
   control: Element | null,
-  enabled: boolean,
+  isEnabled: boolean,
   reason: string,
 ): void {
   if (control === null) {
@@ -106,12 +106,12 @@ export function syncDisabledReason(
   if (control instanceof HTMLButtonElement) {
     control.disabled = false;
   }
-  if (control instanceof HTMLAnchorElement && enabled) {
+  if (control instanceof HTMLAnchorElement && isEnabled) {
     control.removeAttribute("role");
   } else if (control instanceof HTMLAnchorElement) {
     control.setAttribute("role", "link");
   }
-  if (enabled) {
+  if (isEnabled) {
     control.removeAttribute("aria-describedby");
     control.removeAttribute("aria-disabled");
     bubble.removeAttribute("data-shown");

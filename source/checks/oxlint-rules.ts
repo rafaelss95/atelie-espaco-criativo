@@ -24,26 +24,26 @@ export function oxlintConfigProblems(filePath: string, text: string): readonly s
 
 export function stripJsonComments(text: string): string {
   let result = "";
-  let inString = false;
-  let escaped = false;
+  let isInString = false;
+  let hasEscaped = false;
   let index = 0;
   while (index < text.length) {
     const current = text[index] ?? "";
     const next = text[index + 1] ?? "";
-    if (inString) {
+    if (isInString) {
       result += current;
-      if (escaped) {
-        escaped = false;
+      if (hasEscaped) {
+        hasEscaped = false;
         index += 1;
         continue;
       }
       switch (current) {
         case "\\": {
-          escaped = true;
+          hasEscaped = true;
           break;
         }
         case '"': {
-          inString = false;
+          isInString = false;
           break;
         }
       }
@@ -51,7 +51,7 @@ export function stripJsonComments(text: string): string {
       continue;
     }
     if (current === '"') {
-      inString = true;
+      isInString = true;
       result += current;
       index += 1;
       continue;
@@ -188,7 +188,7 @@ function disabledRuleProblems(text: string, rules: unknown): readonly string[] {
 
 function justifiedOffRules(text: string): ReadonlySet<string> {
   const justified = new Set<string>();
-  let pending = false;
+  let isPending = false;
   for (const line of text.split("\n")) {
     const trimmed = line.trim();
     if (trimmed.length === 0) {
@@ -196,15 +196,15 @@ function justifiedOffRules(text: string): ReadonlySet<string> {
     }
     if (isComment(trimmed)) {
       if (trimmed.includes("because")) {
-        pending = true;
+        isPending = true;
       }
       continue;
     }
     const matched = /^"([^"]+)"\s*:/u.exec(trimmed);
-    if (matched && (pending || trimmed.includes("because")) && isOffText(trimmed)) {
+    if (matched && (isPending || trimmed.includes("because")) && isOffText(trimmed)) {
       justified.add(matched[1] ?? "");
     }
-    pending = false;
+    isPending = false;
   }
   return justified;
 }

@@ -454,7 +454,7 @@ test("the tooltip does not flicker at the target edge", async ({ page }) => {
   const tip = page.getByText("Instagram", { exact: true });
   await expect(tip).toBeVisible();
   let flips = 0;
-  let visible = true;
+  let isVisible = true;
   for (
     let x = Math.floor(box.x + HOVER_INSET_IN_PIXELS);
     x < box.x + box.width - HOVER_INSET_IN_PIXELS;
@@ -462,9 +462,9 @@ test("the tooltip does not flicker at the target edge", async ({ page }) => {
   ) {
     await page.mouse.move(x, box.y + box.height / CENTER_DIVISOR);
     const now = await tip.isVisible();
-    if (now !== visible) {
+    if (now !== isVisible) {
       flips += 1;
-      visible = now;
+      isVisible = now;
     }
   }
   expect(flips).toBeLessThanOrEqual(1);
@@ -477,14 +477,14 @@ test("navigation between pages keeps the cart and the theme", async ({ page }) =
   await page.getByRole("switch", { name: "Modo claro" }).click();
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   await expect(page.getByRole("button", { name: "Abrir carrinho" }).first()).toContainText("1");
-  let reloaded = false;
+  let hasReloaded = false;
   page.once("load", () => {
-    reloaded = true;
+    hasReloaded = true;
   });
   await openMenu(page);
   await page.getByRole("link", { exact: true, name: "Catálogo" }).click();
   await expect(page).toHaveURL(/\/catalogo/);
-  expect(reloaded).toBe(false);
+  expect(hasReloaded).toBe(false);
   await expect(page.getByRole("switch", { name: "Modo escuro" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Abrir carrinho" }).first()).toContainText("1");
 });

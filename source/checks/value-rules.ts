@@ -62,17 +62,17 @@ function inlineTypeProblems(filePath: string, text: string): readonly string[] {
 
 function constGapProblems(filePath: string, text: string): readonly string[] {
   const lines = text.split("\n");
-  let previousConst = false;
+  let isPreviousConst = false;
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index] ?? "";
     if (line.trim().length === 0) {
       const next = lines[index + 1] ?? "";
-      if (previousConst && /^\s*(?:export\s+)?const\s/u.test(next)) {
+      if (isPreviousConst && /^\s*(?:export\s+)?const\s/u.test(next)) {
         return [`${filePath} has a blank line between const declarations`];
       }
       continue;
     }
-    previousConst = /^\s*(?:export\s+)?const\s/u.test(line);
+    isPreviousConst = /^\s*(?:export\s+)?const\s/u.test(line);
   }
   return [];
 }
