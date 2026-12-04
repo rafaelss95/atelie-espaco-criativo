@@ -813,6 +813,7 @@ function startShop() {
   const stickerGrid = document.querySelector("[data-part='sticker-grid']");
   const composerSend = document.querySelector("[data-part='composer-send']");
   if (composerStage) {
+    let pendingComposerDrag = null;
     let items = [];
     let uid = 0;
     let selectedId = null;
@@ -876,6 +877,17 @@ function startShop() {
         );
       }
       return stickerSvgReady.get(type);
+    }
+    function paintPaletteStickerGraphic(graphic, type, tone) {
+      if (!(graphic instanceof HTMLElement)) {
+        return;
+      }
+      setStickerTone(graphic, tone);
+      void loadStickerSvg(type)
+        .then((markup) => {
+          graphic.innerHTML = resolveStickerSvg(markup, tone);
+        })
+        .catch(() => {});
     }
     function mountStickerGraphic(graphic, type) {
       void loadStickerSvg(type)
@@ -1452,8 +1464,8 @@ function startShop() {
         composerStage.dataset.elcolor = paint;
         stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
           const graphic = button.querySelector(".sticker-graphic");
-          if (graphic) {
-            setStickerTone(graphic, paint);
+          if (graphic && button.dataset.type) {
+            paintPaletteStickerGraphic(graphic, button.dataset.type, paint);
           }
         });
         items.forEach((item) => applyItemColor(item, paint));
@@ -1723,6 +1735,10 @@ function startShop() {
           lastPointerType = event.pointerType || "mouse";
           if (lastPointerType === "mouse") {
             button.draggable = true;
+            pendingComposerDrag = {
+              label: button.dataset.label,
+              type: button.dataset.type,
+            };
             return;
           }
           button.draggable = false;
@@ -1738,13 +1754,11 @@ function startShop() {
             event.preventDefault();
             return;
           }
-          event.dataTransfer.setData(
-            "application/json",
-            JSON.stringify({
-              label: button.dataset.label,
-              type: button.dataset.type,
-            }),
-          );
+          pendingComposerDrag = {
+            label: button.dataset.label,
+            type: button.dataset.type,
+          };
+          event.dataTransfer.setData("application/json", JSON.stringify(pendingComposerDrag));
           event.dataTransfer.effectAllowed = "copy";
           const graphic = button.querySelector(".sticker-graphic");
           if (graphic) {
@@ -1758,7 +1772,22 @@ function startShop() {
             );
           }
         });
-        button.addEventListener("dragend", () => composerStage.removeAttribute("data-drop-target"));
+        button.addEventListener("dragend", (event) => {
+          const payload = pendingComposerDrag;
+          const rect = composerStage.getBoundingClientRect();
+          const insideStage =
+            payload &&
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom;
+          if (insideStage) {
+            const [px, py] = stagePointToPercent(event.clientX, event.clientY);
+            addItem(payload, px, py);
+          }
+          pendingComposerDrag = null;
+          composerStage.removeAttribute("data-drop-target");
+        });
         button.addEventListener("click", () => {
           if (performance.now() < suppressClickUntil) {
             return;
@@ -1788,9 +1817,11 @@ function startShop() {
       let data = {};
       try {
         data = JSON.parse(event.dataTransfer.getData("application/json") || "{}");
-      } catch {
-        return;
+      } catch {}
+      if (!data.type && pendingComposerDrag) {
+        data = pendingComposerDrag;
       }
+      pendingComposerDrag = null;
       if (!data.type) {
         return;
       }
@@ -2265,10 +2296,8 @@ function startShop() {
     }
     stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
       const graphic = button.querySelector(".sticker-graphic");
-      if (graphic) {
-        setStickerTone(graphic, elementColor);
-      }
-      if (button.dataset.type) {
+      if (graphic && button.dataset.type) {
+        paintPaletteStickerGraphic(graphic, button.dataset.type, elementColor);
         primeRaster(button.dataset.type, elementColor).catch(() => {});
       }
     });
@@ -4735,6 +4764,7 @@ function startShop() {
       });
       writeSavedCoupon();
       showCouponStatus("ok", copy.text.couponAppliedMessage);
+      syncSheetDeal();
       if (typeof renderCart === "function") {
         renderCart();
       }

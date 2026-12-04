@@ -372,7 +372,7 @@ function catalogCardTitleClearsHeader(tolerance) {
 }
 
 function composerWhatsappFillsCell(widthTolerance) {
-  const link = document.querySelector('.composer-tools a.tool[data-kind="whatsapp"]');
+  const link = document.querySelector('[data-part="composer-send"]');
   const host = link?.closest(".disabled-tooltip");
   if (!link || !host) {
     return false;
@@ -1201,9 +1201,26 @@ function footerSingleRowMetrics(options) {
   const regionRect = region.getBoundingClientRect();
   const singleHorizontalRow =
     regionRect.height <= Math.max(startRect.height, socialRect.height) + layoutToleranceInPixels;
+  const messageStacked =
+    taglineRect.top >= lockupRect.bottom - layoutToleranceInPixels &&
+    taglineRect.left <= startRect.left + layoutToleranceInPixels;
+  const storeName = document.querySelector(".footer-store-name");
+  let isStoreNameIntact = false;
+  if (storeName) {
+    const storeRect = storeName.getBoundingClientRect();
+    const storeStyle = getComputedStyle(storeName);
+    const lineHeight = parseFloat(storeStyle.lineHeight) || storeRect.height;
+    isStoreNameIntact = storeRect.height <= lineHeight + layoutToleranceInPixels;
+  }
+  const messageWidthSlackToleranceInPixels = layoutToleranceInPixels + layoutToleranceInPixels;
+  const messageFullWidth =
+    taglineRect.width >= startRect.width - messageWidthSlackToleranceInPixels;
   return {
+    isStoreNameIntact,
     messageBesideLockup,
+    messageFullWidth,
     messageHasTwoLines,
+    messageStacked,
     ok: true,
     rowAligned,
     singleHorizontalRow,
@@ -1283,6 +1300,17 @@ async function readStickerTone10(page, locator) {
     return getComputedStyle(graphic).getPropertyValue("--sticker-tone-10").trim();
   });
 }
+
+async function paletteGraphicIncludesFill(page, locator, hex) {
+  return locator.evaluate((button, expected) => {
+    const markup = button.querySelector(".sticker-graphic")?.innerHTML.toLowerCase() || "";
+    return markup.includes(String(expected).toLowerCase());
+  }, hex);
+}
+
+const AZUL_STICKER_TILE_BAKED_FILL = "#4d92d6";
+const DOURADO_STICKER_TILE_BAKED_FILL = "#d6b44d";
+const LILAS_STICKER_TILE_BAKED_FILL = "#9d4dd6";
 
 async function readStageStickerTone10(page, index) {
   return page
@@ -1394,9 +1422,17 @@ test.describe("@visual-fixes", () => {
       expect(layout.ok).toBe(true);
       expect(layout.rowAligned).toBe(true);
       expect(layout.messageHasTwoLines).toBe(true);
-      expect(layout.messageBesideLockup).toBe(true);
       expect(layout.singleHorizontalRow).toBe(true);
       expect(layout.withinHorizontalBounds).toBe(true);
+      if (width <= PHONE_WIDTH_IN_PIXELS) {
+        expect(layout.messageStacked).toBe(true);
+        expect(layout.isStoreNameIntact).toBe(true);
+        if (width === PHONE_WIDTH_IN_PIXELS) {
+          expect(layout.messageFullWidth).toBe(true);
+        }
+      } else {
+        expect(layout.messageBesideLockup).toBe(true);
+      }
     }
   });
   test("footer brand name keeps line-height 1.1 and baseline footer height at 320, 390 and 1280", async ({
@@ -2237,12 +2273,30 @@ test.describe("@visual-fixes", () => {
   test("composer primary color dots recolor sticker previews @visual-fixes", async ({ page }) => {
     await page.goto("/");
     const colorRow = page.getByRole("group", { name: /Cor principal/i });
-    const blueDot = colorRow.getByRole("button", { exact: true, name: "Azul" });
-    await blueDot.click();
-    await expect(blueDot).toHaveAttribute("aria-pressed", "true");
-    await expect(blueDot).toHaveAttribute("data-active", "");
     const pyramidStickerButton = page.getByRole("button", { name: /^Pirâmide$/i }).first();
-    await expect(pyramidStickerButton).toHaveAttribute("data-sticker-tone", "azul");
+    const presets = [
+      ["Azul", "azul", AZUL_STICKER_TILE_BAKED_FILL],
+      ["Dourado", "dourado", DOURADO_STICKER_TILE_BAKED_FILL],
+      ["Lilás", "lilas", LILAS_STICKER_TILE_BAKED_FILL],
+    ];
+    for (const [label, tone, expectedFill] of presets) {
+      await colorRow.getByRole("button", { exact: true, name: label }).click();
+      const dot = colorRow.getByRole("button", { exact: true, name: label });
+      await expect(dot).toHaveAttribute("aria-pressed", "true");
+      await expect(pyramidStickerButton).toHaveAttribute("data-sticker-tone", tone);
+      await expect
+        .poll(async () => paletteGraphicIncludesFill(page, pyramidStickerButton, expectedFill))
+        .toBe(true);
+    }
+    const customGreen = "#2f9d6a";
+    await page.waitForFunction(() => typeof window.__ateliePaintComposer === "function");
+    await page.evaluate((hex) => {
+      const picker = document.querySelector("[data-composer-color]");
+      window.__ateliePaintComposer(picker, hex);
+    }, customGreen);
+    await expect
+      .poll(async () => paletteGraphicIncludesFill(page, pyramidStickerButton, "#4dd692"))
+      .toBe(true);
   });
   test("composer stickers and stage follow preset and custom primary colors @visual-fixes", async ({
     page,
