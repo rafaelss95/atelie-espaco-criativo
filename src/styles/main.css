@@ -4662,6 +4662,7 @@ body[data-composer-dragging] {
   --color-background-wash: radial-gradient(circle at 10% 6%, var(--color-neutral-340) 0%, transparent 28%), radial-gradient(circle at 90% 10%, var(--color-sky-300) 0%, transparent 30%), radial-gradient(circle at 50% 65%, var(--color-gold-390) 0%, transparent 36%), var(--color-neutral-420);
   --color-border: var(--color-neutral-230);
   --color-border-accent-soft: var(--color-rose-440);
+  --color-border-tool: var(--color-neutral-200);
   --color-button-whatsapp: linear-gradient(135deg, var(--color-mint-200), var(--color-mint-230));
   --color-composer-panel: var(--color-neutral-360);
   --color-control-background: var(--color-neutral-390);
@@ -4676,6 +4677,8 @@ body[data-composer-dragging] {
   --color-text: var(--color-rose-190);
   --color-text-accent-strong: var(--color-rose-250);
   --color-text-muted: var(--color-neutral-150);
+  --color-tool: var(--color-control-background);
+  --color-tool-text: var(--color-control-text);
   --color-topbar: linear-gradient(90deg, var(--color-rose-580), var(--color-gold-360), var(--color-sky-280));
   --color-topbar-text: var(--color-rose-190);
   --shadow-large: 0 1.75rem 3.75rem var(--color-neutral-440-alpha-50);
@@ -4934,7 +4937,7 @@ body[data-composer-dragging] {
 :root[data-theme=dark] .tool {
   background: var(--color-tool);
   border-color: var(--color-border-tool);
-  color: var(--color-rose-110);
+  color: var(--color-tool-text);
 }
 
 :root[data-theme=dark] .composer-stage {
