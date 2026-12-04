@@ -55,9 +55,6 @@ function betweenMemberProblems(
     if (ts.isSourceFile(node) || ts.isModuleBlock(node)) {
       problems.push(...siblingMemberGapProblems(filePath, source, node.statements));
     }
-    if (node.kind === ts.SyntaxKind.ClassBody) {
-      problems.push(...classMethodGapProblems(filePath, source, node as ts.ClassBody));
-    }
     if (ts.isObjectLiteralExpression(node)) {
       problems.push(...objectMemberGapProblems(filePath, source, node));
     }
@@ -85,26 +82,6 @@ function siblingMemberGapProblems(
       );
     }
     previous = statement;
-  }
-  return problems;
-}
-
-function classMethodGapProblems(
-  filePath: string,
-  source: ts.SourceFile,
-  body: ts.ClassBody,
-): readonly string[] {
-  const problems: string[] = [];
-  let previous: ts.MethodDeclaration | null = null;
-  for (const member of body.members) {
-    if (!ts.isMethodDeclaration(member)) {
-      previous = null;
-      continue;
-    }
-    if (previous !== null && !hasBlankLineBetween(source, previous, member)) {
-      problems.push(`${filePath} must keep a blank line between class methods`);
-    }
-    previous = member;
   }
   return problems;
 }

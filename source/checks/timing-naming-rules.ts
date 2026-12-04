@@ -42,10 +42,10 @@ function initializeFunctionNameProblems(filePath: string, name: string): readonl
 }
 
 function timeConstantProblems(filePath: string, node: ts.VariableDeclaration): readonly string[] {
-  const name = node.name.text;
   if (!ts.isIdentifier(node.name) || node.initializer === undefined || !isNumeric(node.initializer)) {
     return [];
   }
+  const name = node.name.text;
   if (name.endsWith("_IN_MILLISECONDS")) {
     return [];
   }
