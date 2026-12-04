@@ -11,7 +11,7 @@ export type CommandRunner = (command: readonly string[]) => CommandOutput;
 const commitLogCommand = ["git", "log", "--no-merges", "--format=%s", "origin/main..HEAD"] as const;
 
 export function commandOutputFromError(error: unknown): CommandOutput {
-  if (typeof error !== "object" || error === null || !("status" in error)) {
+  if (typeof error !== "object" || error == null || !("status" in error)) {
     return { status: 1, stdout: "" };
   }
   const statusValue = ownField(error, "status");
@@ -24,7 +24,7 @@ export function commandOutputFromError(error: unknown): CommandOutput {
 
 export function gitCommandRunner(command: readonly string[]): CommandOutput {
   const file = command[0];
-  if (file === undefined) {
+  if (file == null) {
     return { status: 1, stdout: "" };
   }
   try {
@@ -61,7 +61,7 @@ export function commitRangeProblems(runner: CommandRunner): readonly string[] {
 
 function ownField(value: object, key: string): unknown {
   const descriptor = Object.getOwnPropertyDescriptor(value, key);
-  if (descriptor === undefined) {
+  if (descriptor == null) {
     return null;
   }
   const field: unknown = descriptor.value;

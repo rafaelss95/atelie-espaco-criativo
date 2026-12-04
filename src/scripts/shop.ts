@@ -1,7 +1,7 @@
 import {
   clearMovedTooltips,
   startDisabledTooltips,
-  syncDisabledReason,
+  setControlDisabled,
 } from "#scripts/disabled-reason.ts";
 import { wireUndoToast } from "#scripts/undo-toast.ts";
 import { catalogCategoryByProductId } from "#source/catalog-categories.ts";
@@ -15,11 +15,9 @@ import {
   mountPersonalizationLabelPlate,
   syncPersonalizationArtCopy,
 } from "#source/personalization-preview-art.ts";
-import {
-  formatPersonalizationAgeLabel,
-  PersonalizationThemeKind,
-  resolvePersonalizationThemeKind,
-} from "#source/personalization-preview.ts";
+import { formatPersonalizationAgeLabel } from "#source/personalization-preview.ts";
+import { PersonalizationThemeKind } from "#source/personalization-theme-kind.ts";
+import { resolvePersonalizationThemeKind } from "#source/personalization-themes.ts";
 import {
   productPreviewImageSource,
   readProductAccentHex,
@@ -980,7 +978,7 @@ function startShop() {
     }
     function select(id) {
       selectedIds.clear();
-      if (id !== null && id !== undefined) {
+      if (id != null) {
         selectedIds.add(id);
       }
       selectedId = id;
@@ -1023,7 +1021,7 @@ function startShop() {
       document.querySelectorAll("[data-part='composer-color-row'] .color-dot").forEach((swatch) => {
         const color = (swatch.dataset.color || "").toLowerCase();
         const activeName =
-          active === null || active === undefined ? "" : String(active).toLowerCase();
+          active == null ? "" : String(active).toLowerCase();
         const activeHex = {
           azul: "var(--color-sky-250)",
           dourado: "var(--color-gold-310)",
@@ -1329,11 +1327,11 @@ function startShop() {
         text: data.text || "",
         type: data.type,
         x:
-          x === undefined
+          x == null
             ? slot[0]
             : clamp(x, STAGE_HORIZONTAL_INSET_IN_PERCENT, STAGE_HORIZONTAL_LIMIT_IN_PERCENT),
         y:
-          y === undefined
+          y == null
             ? slot[1]
             : clamp(y, STAGE_VERTICAL_INSET_IN_PERCENT, STAGE_VERTICAL_LIMIT_IN_PERCENT),
       };
@@ -1921,7 +1919,7 @@ function startShop() {
     };
     function syncComposerActions() {
       const setTool = (id, enabled, reason) => {
-        syncDisabledReason(document.querySelector(`[data-part="${id}"]`), enabled, reason);
+        setControlDisabled(document.querySelector(`[data-part="${id}"]`), enabled, reason);
       };
       const undoReason =
         history.length === 0
@@ -2177,7 +2175,7 @@ function startShop() {
         setDownloadStatus(copy.text.imageDownloadedToast);
         return;
       }
-      syncDisabledReason(button, false, copy.text.imageStillGeneratingToast);
+      setControlDisabled(button, false, copy.text.imageStillGeneratingToast);
       setDownloadStatus(copy.text.downloadingImageToast);
       let handle = null;
       if (typeof window.showSaveFilePicker === "function") {
@@ -3077,6 +3075,24 @@ function startShop() {
     }
     return lines.join("\n");
   }
+  function updateCartSendControl() {
+    if (!cartSend) {
+      return;
+    }
+    const total = cartTotal();
+    if (total === 0) {
+      cartSend.removeAttribute("href");
+      cartSend.removeAttribute("rel");
+      cartSend.removeAttribute("target");
+      setControlDisabled(cartSend, false, copy.text.nothingInCartToSendToast);
+      return;
+    }
+    const extra = window.__atelieThemeText ? `\n\n${window.__atelieThemeText}` : "";
+    cartSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cartMessage() + extra)}`;
+    cartSend.rel = "noopener";
+    cartSend.target = "_blank";
+    setControlDisabled(cartSend, true, "");
+  }
   function kitArt(name) {
     const card = [...document.querySelectorAll(".product-card")].find(
       (node) => node.querySelector("h3")?.textContent.trim() === name,
@@ -3092,7 +3108,7 @@ function startShop() {
       return;
     }
     const total = cartTotal();
-    const changed = lastCartTotal !== null && lastCartTotal !== total;
+    const changed = lastCartTotal != null && lastCartTotal !== total;
     cartCount.textContent = String(total);
     cartCount.hidden = total === 0;
     const dockCount = document.querySelector("[data-part='cart-dock-count']");
@@ -3268,18 +3284,7 @@ function startShop() {
     if (cartClear) {
       syncClearTip();
     }
-    if (total === 0) {
-      cartSend.removeAttribute("href");
-      cartSend.removeAttribute("rel");
-      cartSend.removeAttribute("target");
-      syncDisabledReason(cartSend, false, copy.text.nothingInCartToSendToast);
-    } else {
-      const extra = window.__atelieThemeText ? `\n\n${window.__atelieThemeText}` : "";
-      cartSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cartMessage() + extra)}`;
-      cartSend.rel = "noopener";
-      cartSend.target = "_blank";
-      syncDisabledReason(cartSend, true, "");
-    }
+    updateCartSendControl();
     if (window.__atelieOrdersReady) {
       refreshOrderLinks();
     }
@@ -3304,10 +3309,10 @@ function startShop() {
     if (orderComposerSend) {
       if (!text) {
         orderComposerSend.removeAttribute("href");
-        syncDisabledReason(orderComposerSend, false, copy.text.addKitOrThemeToSendToast);
+        setControlDisabled(orderComposerSend, false, copy.text.addKitOrThemeToSendToast);
       } else {
         orderComposerSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-        syncDisabledReason(orderComposerSend, true, "");
+        setControlDisabled(orderComposerSend, true, "");
       }
     }
   }
@@ -3318,10 +3323,10 @@ function startShop() {
     return document.querySelector("[data-part='cart-toast']");
   }
   function syncClearTip() {
-    syncDisabledReason(cartClear, cart.length > 0, copy.text.nothingToEmptyCartToast);
+    setControlDisabled(cartClear, cart.length > 0, copy.text.nothingToEmptyCartToast);
   }
   function cartHasUndo() {
-    return undoSnapshot !== null || undoRemove !== null;
+    return undoSnapshot != null || undoRemove != null;
   }
   function finishUndoWindow() {
     undoSnapshot = null;
@@ -4654,7 +4659,7 @@ function startShop() {
       }
       const position = input.selectionStart;
       input.value = next;
-      if (position !== null && position !== undefined) {
+      if (position != null) {
         input.setSelectionRange(position, position);
       }
     });
@@ -4804,6 +4809,7 @@ function startShop() {
     wrap.appendChild(host);
   }
   syncProductPiecePrices();
+  updateCartSendControl();
   renderCart();
   window.__atelieOrdersReady = true;
   refreshOrderLinks();
@@ -4954,7 +4960,7 @@ function startShop() {
       result.textContent = copy.text.calculatingShippingMessage;
     });
     document.querySelectorAll(".freight .button").forEach((button) => {
-      syncDisabledReason(button, false, copy.text.shippingStillCalculatingToast);
+      setControlDisabled(button, false, copy.text.shippingStillCalculatingToast);
     });
     const started = Date.now();
     freightTimer = window.setTimeout(
@@ -5007,7 +5013,7 @@ function startShop() {
     document.querySelectorAll('.field-action-row[data-field-action="coupon"]').forEach((row) => {
       const input = row.querySelector(".coupon-input");
       const typed = (input?.value || "").trim();
-      syncDisabledReason(
+      setControlDisabled(
         row.querySelector(".button[data-slot='coupon']"),
         typed === couponCode(),
         typed ? copy.text.couponDoesNotMatchToast : copy.text.enterCouponToApplyToast,
@@ -5018,7 +5024,7 @@ function startShop() {
     document.querySelectorAll(".freight").forEach((form) => {
       const input = form.querySelector("input");
       const digits = (input?.value || "").replace(/\D/g, "");
-      syncDisabledReason(
+      setControlDisabled(
         form.querySelector("button[type=submit]"),
         digits.length === POSTAL_CODE_DIGIT_COUNT && Boolean(freightSentence(digits)),
         digits.length === POSTAL_CODE_DIGIT_COUNT

@@ -16,7 +16,7 @@ export function getStaticPaths() {
 
 const slug = Astro.params.slug ?? "";
 const productId = productIdForRouteSlug(slug);
-if (productId === null) {
+if (productId == null) {
   return [];
 }
 const pageMeta = copy.pages[slug as keyof typeof copy.pages];

@@ -1917,7 +1917,7 @@ test.describe("@visual-fixes", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await page.waitForFunction(
-      () => document.querySelector("button[data-part='cart-edge']") !== null,
+      () => document.querySelector("button[data-part='cart-edge']") != null,
     );
     const cartEdge = page.locator("button[data-part='cart-edge']");
     await cartEdge.hover();

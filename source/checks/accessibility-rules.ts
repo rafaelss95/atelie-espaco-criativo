@@ -2,6 +2,7 @@ import type { Message } from "html-validate";
 import { HtmlValidate } from "html-validate";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, normalize, resolve } from "node:path";
+import { isHtmlFile, isMarkupFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 import { copy } from "#source/copy.ts";
 import { store } from "#source/store.ts";
@@ -65,7 +66,7 @@ export async function documentProblems(
 function attributeValue(tag: string, name: string): string | null {
   const match = new RegExp(`\\b${name}="([^"]*)"`, "u").exec(tag);
   const value = match?.[1];
-  if (value === undefined) {
+  if (value == null) {
     return null;
   }
   return value;
@@ -91,7 +92,7 @@ function browserGateProblems(root: string): readonly string[] {
   if (!style.includes(".disabled-tooltip-bubble") || !style.includes("pointer-events: none")) {
     problems.push("the disabled tooltip must use pointer-events: none");
   }
-  if (!shop.includes("syncDisabledReason")) {
+  if (!shop.includes("setControlDisabled")) {
     problems.push("shop.ts must describe every disabled control");
   }
   if (!manifest.includes("check:documents")) {
@@ -136,7 +137,7 @@ function titleIncludesStore(value: string): boolean {
 function disabledControlProblems(root: string): readonly string[] {
   const problems: string[] = [];
   for (const filePath of listFiles(root)) {
-    if (!filePath.endsWith(".astro") && !filePath.endsWith(".html")) {
+    if (!isMarkupFile(filePath)) {
       continue;
     }
     const text = readFileSync(filePath, "utf8");
@@ -158,7 +159,7 @@ function headingCount(html: string): number {
 function htmlPages(root: string): readonly PageDocument[] {
   const pages: PageDocument[] = [];
   for (const filePath of listFiles(root)) {
-    if (!filePath.endsWith(".html")) {
+    if (!isHtmlFile(filePath)) {
       continue;
     }
     const relativePath = normalize(filePath.slice(root.length + 1)).replaceAll("\\", "/");
@@ -218,7 +219,7 @@ async function pageLinkProblems(
     }
     seen.add(raw);
     const local = localPath(page, raw);
-    if (local !== null) {
+    if (local != null) {
       problems.push(...localLinkProblems(root, local, raw));
     } else if (raw.startsWith("https://") || raw.startsWith("http://")) {
       problems.push(...(await remoteLinkProblems(raw, readStatus)));
@@ -282,7 +283,7 @@ function localPath(page: PageDocument, raw: string): string | null {
 function localLinkProblems(root: string, pathname: string, raw: string): readonly string[] {
   const bare = pathname === "/" ? "index.html" : pathname.replace(/^\//u, "");
   const candidates = [bare];
-  if (!bare.endsWith(".html") && !bare.includes(".")) {
+  if (!isHtmlFile(bare) && !bare.includes(".")) {
     candidates.push(`${bare}.html`);
   }
   const found = candidates.some((candidate) => fileExists(root, candidate));
@@ -338,7 +339,7 @@ function validationErrors(page: PageDocument, messages: readonly Message[]): rea
 
 function metaByName(html: string, name: string): string | null {
   const match = new RegExp(`<meta\\b[^>]*\\bname="${name}"[^>]*>`, "u").exec(html);
-  if (match === null) {
+  if (match == null) {
     return null;
   }
   return attributeValue(match[0], "content");
@@ -346,7 +347,7 @@ function metaByName(html: string, name: string): string | null {
 
 function metaByProperty(html: string, property: string): string | null {
   const match = new RegExp(`<meta\\b[^>]*\\bproperty="${property}"[^>]*>`, "u").exec(html);
-  if (match === null) {
+  if (match == null) {
     return null;
   }
   return attributeValue(match[0], "content");
@@ -438,7 +439,7 @@ function shareProblems(page: PageDocument, title: string, description: string): 
   if (description.length < MINIMUM_DESCRIPTION_LENGTH_IN_CHARACTERS) {
     problems.push(`${page.relativePath} needs a description`);
   }
-  if (canonical === null || !canonical.startsWith(`${SITE_ORIGIN}/`)) {
+  if (canonical == null || !canonical.startsWith(`${SITE_ORIGIN}/`)) {
     problems.push(`${page.relativePath} needs an absolute canonical`);
   } else if (isIndexable(page) && canonical !== `${SITE_ORIGIN}${page.route}`) {
     problems.push(`${page.relativePath} canonical does not match its route`);
@@ -452,7 +453,7 @@ function shareProblems(page: PageDocument, title: string, description: string): 
   if (shareUrl !== canonical) {
     problems.push(`${page.relativePath} og:url does not match the canonical`);
   }
-  if (image === null || !image.startsWith(`${SITE_ORIGIN}/`)) {
+  if (image == null || !image.startsWith(`${SITE_ORIGIN}/`)) {
     problems.push(`${page.relativePath} needs an absolute og:image`);
   }
   return problems;
@@ -506,7 +507,7 @@ function sitemapProblems(root: string, pages: readonly PageDocument[]): readonly
 
 function tagHref(html: string, rel: string): string | null {
   const match = new RegExp(`<link\\b[^>]*\\brel="${rel}"[^>]*>`, "u").exec(html);
-  if (match === null) {
+  if (match == null) {
     return null;
   }
   return attributeValue(match[0], "href");

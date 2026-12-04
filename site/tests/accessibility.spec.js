@@ -36,7 +36,7 @@ async function unexplained(page) {
     const describedBy = await control.getAttribute("aria-describedby");
     const visibleText = await control.innerText();
     const label = visibleText.replace(/\s+/g, " ").trim();
-    if (describedBy === null || describedBy.length === 0) {
+    if (describedBy == null || describedBy.length === 0) {
       missing.push(label);
       continue;
     }
@@ -61,7 +61,7 @@ async function unexplained(page) {
 async function pointedCursor(button) {
   await button.scrollIntoViewIfNeeded();
   const box = await button.boundingBox();
-  if (box === null) {
+  if (box == null) {
     return "auto";
   }
   const x = box.x + box.width * TOOLTIP_POINTER_CENTER_FRACTION;
@@ -70,7 +70,7 @@ async function pointedCursor(button) {
   return button.page().evaluate(
     (point) => {
       const hit = document.elementFromPoint(point.x, point.y);
-      if (hit === null) {
+      if (hit == null) {
         return "auto";
       }
       return getComputedStyle(hit).cursor;
@@ -320,7 +320,7 @@ async function toastSurfaceContrast(page, toast) {
   return toast.evaluate((node, wcag) => {
     const message = node.querySelector("p");
     const undo = node.querySelector("button");
-    if (message === null || undo === null) {
+    if (message == null || undo == null) {
       return { messageText: 0, undoBorder: 0, undoRing: 0, undoText: 0 };
     }
     const toastStyles = getComputedStyle(node);
@@ -328,7 +328,7 @@ async function toastSurfaceContrast(page, toast) {
     const undoStyles = getComputedStyle(undo);
     const parseRgb = (color) => {
       const parts = color.match(/\d+/gu);
-      if (parts === null || parts.length < wcag.RGB_CHANNEL_COUNT) {
+      if (parts == null || parts.length < wcag.RGB_CHANNEL_COUNT) {
         return null;
       }
       return [Number(parts[0]), Number(parts[1]), Number(parts[2])];
@@ -362,12 +362,12 @@ async function toastSurfaceContrast(page, toast) {
     const borderRgb = parseRgb(undoStyles.borderTopColor);
     const ringRgb = parseRgb(undoStyles.outlineColor);
     if (
-      toastRgb === null ||
-      messageRgb === null ||
-      undoTextRgb === null ||
-      undoContrastBase === null ||
-      borderRgb === null ||
-      ringRgb === null
+      toastRgb == null ||
+      messageRgb == null ||
+      undoTextRgb == null ||
+      undoContrastBase == null ||
+      borderRgb == null ||
+      ringRgb == null
     ) {
       return { messageText: 0, undoBorder: 0, undoRing: 0, undoText: 0 };
     }

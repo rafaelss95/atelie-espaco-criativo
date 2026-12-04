@@ -1,6 +1,8 @@
+import { isPlaywrightTestFile } from "#source/checks/file-kinds.ts";
+
 const EVALUATE_SOURCE_WINDOW = 4000;
 export function playwrightProblems(filePath: string, text: string): readonly string[] {
-  if (!isPlaywrightTest(filePath)) {
+  if (!isPlaywrightTestFile(filePath)) {
     return [];
   }
   const problems: string[] = [];
@@ -17,11 +19,6 @@ export function playwrightProblems(filePath: string, text: string): readonly str
     problems.push(`${filePath} uses evaluate for an action`);
   }
   return problems;
-}
-
-function isPlaywrightTest(filePath: string): boolean {
-  const normalized = filePath.replaceAll("\\", "/");
-  return normalized.includes("/site/tests/") && normalized.endsWith(".js");
 }
 
 const layoutReads = [
@@ -58,7 +55,7 @@ function actionEvaluate(text: string): boolean {
 function namedEvaluateBody(text: string, slice: string): string {
   const match = /\.evaluate(?:All)?\s*\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*[,)]/u.exec(slice);
   const name = match?.[1];
-  if (name === undefined) {
+  if (name == null) {
     return "";
   }
   const marker = `function ${name}`;

@@ -19,6 +19,8 @@ const VERTICAL_CENTER_TOLERANCE_IN_PIXELS = 8;
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
 const path = require("node:path");
+require("tsx/cjs/api").register();
+const { isHtmlFile, isJavaScriptFile } = require("#source/checks/file-kinds.ts");
 const root = path.join(__dirname, "..", "..", "dist");
 const sourceRoot = path.join(__dirname, "..", "..");
 const host = "https://atelie.espacocriativo.workers.dev";
@@ -38,7 +40,7 @@ function once(information) {
 function htmlFiles() {
   const products = fs
     .readdirSync(path.join(root, "produtos"))
-    .filter((name) => name.endsWith(".html"));
+    .filter((name) => isHtmlFile(name));
   return ["index.html", "catalogo.html", ...products.map((name) => path.join("produtos", name))];
 }
 
@@ -171,7 +173,7 @@ test("the coupon word stays out of the html and a wrong code is rejected", async
   }
   const builtScripts = fs
     .readdirSync(path.join(root, "_astro"))
-    .filter((name) => name.endsWith(".js"));
+    .filter((name) => isJavaScriptFile(name));
   const encoded = builtScripts.some((name) =>
     fs.readFileSync(path.join(root, "_astro", name), "utf8").includes("QkVNVklORE8="),
   );
@@ -421,6 +423,8 @@ test("coupon and freight wait until the field is used", async ({ page }) => {
   await coupon.fill("errado");
   await coupon.blur();
   await expect(page.getByText("Cupom inválido")).toBeVisible();
+  await coupon.fill("bemvindo");
+  await expect(apply).toBeEnabled();
   await postal.fill("49010");
   await postal.blur();
   await expect(page.getByText("Digite o CEP com 8 números.").first()).toBeVisible();
@@ -667,6 +671,16 @@ const SAVED_CART_KIT = [
   },
 ];
 
+test("cart send is enabled when a saved cart loads", async ({ page }) => {
+  await page.addInitScript((cart) => {
+    localStorage.setItem("atelie-cart", JSON.stringify(cart));
+  }, SAVED_CART_KIT);
+  await page.goto("/");
+  const send = page.locator("[data-part='cart-send']");
+  await expect(send).not.toHaveAttribute("aria-disabled", "true");
+  await expect.poll(async () => send.getAttribute("href")).toMatch(/wa\.me/);
+});
+
 async function expectCartTapOpens(page, opener) {
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   await opener.scrollIntoViewIfNeeded();
@@ -728,7 +742,7 @@ test("one touch opens the cart, edge tab, and palette on mobile", async ({
     await bear.scrollIntoViewIfNeeded();
     await bear.tap();
     await expect(page.getByRole("group", { name: /Ursinho/ })).toBeVisible();
-    if (scenario.cart === null) {
+    if (scenario.cart == null) {
       await exercisePaletteOnTouch(page);
     }
     await page.goto("/");

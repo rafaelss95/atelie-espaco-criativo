@@ -115,7 +115,7 @@ export function cartTotalInReais(
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
     const product = products[index];
-    if (line === undefined || product === undefined) {
+    if (line == null || product == null) {
       continue;
     }
     const resolved = resolveProductPrice(product, rules, at);

@@ -496,7 +496,7 @@ function layoutReport(limits) {
     for (const node of nodes) {
       found.push(boxRecord(node));
     }
-    return found.filter((box) => box !== null);
+    return found.filter((box) => box != null);
   }
   function boxRecord(node) {
     if (!shown(node) || String(node.className).includes("skip-link")) {
@@ -527,7 +527,7 @@ function layoutReport(limits) {
       .trim()
       .slice(0, limits.overlapLabelLength);
     const clipped = clipBox(box, kind);
-    if (clipped === null) {
+    if (clipped == null) {
       return null;
     }
     return {
@@ -559,7 +559,7 @@ function layoutReport(limits) {
     return { height: bottom - top, width: right - left, x: left, y: top };
   }
   function pairProblem(left, right) {
-    if (left === null || right === null) {
+    if (left == null || right == null) {
       return "";
     }
     if (left.node.contains(right.node) || right.node.contains(left.node)) {

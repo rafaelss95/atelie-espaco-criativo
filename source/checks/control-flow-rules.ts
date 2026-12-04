@@ -1,9 +1,10 @@
 import ts from "typescript";
+import { isScriptFile, scriptKindForPath } from "#source/checks/file-kinds.ts";
 
 const minimumChainLength = 2;
 
 export function controlFlowProblems(filePath: string, text: string): readonly string[] {
-  if (!isScript(filePath)) {
+  if (!isScriptFile(filePath)) {
     return [];
   }
   const source = ts.createSourceFile(
@@ -11,7 +12,7 @@ export function controlFlowProblems(filePath: string, text: string): readonly st
     text,
     ts.ScriptTarget.Latest,
     true,
-    scriptKind(filePath),
+    scriptKindForPath(filePath),
   );
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
@@ -22,9 +23,9 @@ export function controlFlowProblems(filePath: string, text: string): readonly st
         }
       }
     }
-    if (ts.isIfStatement(node) && node.elseStatement !== undefined) {
+    if (ts.isIfStatement(node) && node.elseStatement != null) {
       const compared = equalityChain(node, source);
-      if (compared !== null) {
+      if (compared != null) {
         problems.push(`${filePath} compares ${compared} with if instead of switch`);
       }
     }
@@ -46,9 +47,9 @@ function equalityChain(statement: ts.IfStatement, source: ts.SourceFile): string
   let count = 0;
   let compared = "";
   let current: ts.Statement | undefined = statement;
-  while (current !== undefined && ts.isIfStatement(current)) {
+  while (current != null && ts.isIfStatement(current)) {
     const name = comparedName(current.expression, source);
-    if (name === null) {
+    if (name == null) {
       return null;
     }
     if (compared === "") {
@@ -59,7 +60,7 @@ function equalityChain(statement: ts.IfStatement, source: ts.SourceFile): string
     }
     count += 1;
     const following: ts.Statement | undefined = current.elseStatement;
-    if (following !== undefined && ts.isIfStatement(following)) {
+    if (following != null && ts.isIfStatement(following)) {
       current = following;
       continue;
     }
@@ -102,13 +103,13 @@ function exclusiveIfProblems(
   for (let cursor = index; cursor < statements.length; cursor += 1) {
     const statement = statements[cursor];
     if (
-      statement !== undefined &&
+      statement != null &&
       ts.isIfStatement(statement) &&
-      statement.elseStatement === undefined &&
+      statement.elseStatement == null &&
       !isGuard(statement)
     ) {
       const name = comparedName(statement.expression, source);
-      if (name !== null && (compared === "" || compared === name)) {
+      if (name != null && (compared === "" || compared === name)) {
         compared = name;
         run += 1;
         continue;
@@ -128,9 +129,9 @@ function exclusiveIfProblems(
 
 function isGuard(statement: ts.Statement | undefined): boolean {
   if (
-    statement === undefined ||
+    statement == null ||
     !ts.isIfStatement(statement) ||
-    statement.elseStatement !== undefined
+    statement.elseStatement != null
   ) {
     return false;
   }
@@ -147,20 +148,4 @@ function isExit(statement: ts.Statement): boolean {
     ts.isBreakStatement(statement) ||
     ts.isContinueStatement(statement)
   );
-}
-
-function isScript(filePath: string): boolean {
-  return (
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
-  );
-}
-
-function scriptKind(filePath: string): ts.ScriptKind {
-  if (filePath.endsWith(".tsx")) {
-    return ts.ScriptKind.TSX;
-  }
-  return ts.ScriptKind.TS;
 }

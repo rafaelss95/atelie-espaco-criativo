@@ -1,16 +1,25 @@
+import { isOxlintConfigFile } from "#source/checks/file-kinds.ts";
+import { formatList } from "#source/checks/format-list.ts";
+
 const commentMarkerLength = 2;
 const recommendedCategories = ["correctness", "pedantic", "perf", "style", "suspicious"];
 const requiredPlugins = ["import", "jest", "oxc", "typescript", "unicorn", "vitest"];
-const ignoredMagicNumbers = [-1, 0, 1];
+
+export const OXLINT_IGNORED_MAGIC_NUMBERS = [-1, 0, 1] as const;
+
+export function oxlintIgnoredMagicNumberListMessage(): string {
+  const labels = OXLINT_IGNORED_MAGIC_NUMBERS.map((value) => String(value));
+  return `no-magic-numbers ignore list must be ${formatList(labels)}`;
+}
 
 type JsonRecord = Record<string, unknown>;
 
 export function oxlintConfigProblems(filePath: string, text: string): readonly string[] {
-  if (!filePath.endsWith(".oxlintrc.json")) {
+  if (!isOxlintConfigFile(filePath)) {
     return [];
   }
   const config = parsedConfig(text);
-  if (config === null) {
+  if (config == null) {
     return [`${filePath} oxlint config is not valid JSON`];
   }
   const problems = [
@@ -138,8 +147,8 @@ function magicNumberProblems(rules: unknown): readonly string[] {
     problems.push("no-magic-numbers does not ignore enums");
   }
   const ignore = options["ignore"];
-  if (!Array.isArray(ignore) || !sameNumbers(ignore, ignoredMagicNumbers)) {
-    problems.push("no-magic-numbers ignore list must be -1, 0, and 1");
+  if (!Array.isArray(ignore) || !sameNumbers(ignore, [...OXLINT_IGNORED_MAGIC_NUMBERS])) {
+    problems.push(oxlintIgnoredMagicNumberListMessage());
   }
   for (const key of Object.keys(options)) {
     if (extraIgnore(key, options[key])) {
@@ -225,5 +234,5 @@ function isOffText(trimmed: string): boolean {
 }
 
 function isRecord(value: unknown): value is JsonRecord {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
+  return typeof value === "object" && value != null && !Array.isArray(value);
 }

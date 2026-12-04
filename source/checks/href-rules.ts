@@ -1,8 +1,10 @@
+import { isMarkupFile } from "#source/checks/file-kinds.ts";
+
 const skipLink = "skip-link";
 const allowedHashHrefs = new Set(["#content", "/#about", "/#feedback", "/#theme-board"]);
 
 export function hrefProblems(filePath: string, text: string): readonly string[] {
-  if (!filePath.endsWith(".astro") && !filePath.endsWith(".html")) {
+  if (!isMarkupFile(filePath)) {
     return [];
   }
   const problems: string[] = [];
@@ -10,7 +12,7 @@ export function hrefProblems(filePath: string, text: string): readonly string[] 
   for (const match of text.matchAll(pattern)) {
     const attributes = match[1] ?? "";
     const href = readHref(attributes);
-    if (href === null) {
+    if (href == null) {
       continue;
     }
     if (href.includes("#")) {
@@ -32,7 +34,7 @@ export function hrefProblems(filePath: string, text: string): readonly string[] 
 
 function readHref(attributes: string): string | null {
   const match = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|\{[^}]*\})/iu.exec(` ${attributes}`);
-  if (match === null) {
+  if (match == null) {
     return null;
   }
   if (match[0].includes("{")) {

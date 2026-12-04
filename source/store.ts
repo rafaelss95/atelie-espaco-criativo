@@ -44,7 +44,7 @@ const SITE_ORDER_TEXT = "Olá, Ateliê Espaço Criativo! Vim pelo site e quero f
 
 export function whatsappMeHref(text?: string): string {
   const base = `https://wa.me/${store.whatsapp.number}`;
-  if (text === undefined || text.length === 0) {
+  if (text == null || text.length === 0) {
     return base;
   }
   return `${base}?text=${encodeURIComponent(text)}`;

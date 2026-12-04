@@ -11,6 +11,7 @@
   "plugins": ["eslint", "import", "jest", "oxc", "typescript", "unicorn", "vitest"],
   "rules": {
     "curly": "error",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
     // because the wrapper name describes the shop behavior and the property is the DOM method
     "func-name-matching": "off",
     // because a function declaration already carries its name
@@ -42,6 +43,7 @@
     "import/max-dependencies": "off",
     // because oxfmt owns the blank line after an import
     "import/newline-after-import": "off",
+    "import/no-cycle": "error",
     // because the project uses named exports
     "import/no-named-export": "off",
     "import/no-nodejs-modules": [

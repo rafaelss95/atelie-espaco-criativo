@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { booleanPrefixViolationMessage } from "#source/checks/boolean-prefix-rules.ts";
 import { markupProblems } from "#source/checks/markup-rules.ts";
 import { checkSourceRules } from "#source/checks/source-rules.ts";
 import { repositoryRoot } from "#tests/repository-root.ts";
@@ -675,11 +676,11 @@ describe("source rules", () => {
       true,
     );
   });
-  test("requires a boolean name to start with is, has, can, or should", () => {
+  test("requires a boolean name to use an approved prefix", () => {
     const root = writeTree({
       "sample.ts": "let ready = false;\n",
     });
-    expect(checkSourceRules(root).some((problem) => problem.includes("boolean ready"))).toBe(true);
+    expect(checkSourceRules(root)).toContain(booleanPrefixViolationMessage("sample.ts", "ready"));
   });
   test("requires a blank line between consecutive top-level functions", () => {
     const root = writeTree({

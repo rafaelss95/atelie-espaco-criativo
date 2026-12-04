@@ -1,8 +1,10 @@
+import { isWorkflowFile } from "#source/checks/file-kinds.ts";
+
 const draftCondition = "github.event.pull_request.draft == false";
 const pullRequestTypes = ["opened", "ready_for_review", "reopened", "synchronize"];
 
 export function workflowProblems(filePath: string, text: string): readonly string[] {
-  if (!filePath.endsWith(".yml") && !filePath.endsWith(".yaml")) {
+  if (!isWorkflowFile(filePath)) {
     return [];
   }
   if (!triggersPullRequest(text)) {
@@ -38,7 +40,7 @@ function jobNames(text: string): readonly string[] {
   const names: string[] = [];
   for (const line of jobs.split("\n")) {
     const match = /^ {2}([a-z0-9-]+):\s*$/u.exec(line);
-    if (match?.[1] !== undefined) {
+    if (match?.[1] != null) {
       names.push(match[1]);
     }
   }

@@ -65,7 +65,7 @@ export function parsePiecePriceAttribute(value: string | null): number | null {
 
 export function piecePriceForRouteSlug(routeSlug: string): number | null {
   const productId = productIdForRouteSlug(routeSlug);
-  if (productId === null) {
+  if (productId == null) {
     return null;
   }
   return piecePriceByProductId[productId];

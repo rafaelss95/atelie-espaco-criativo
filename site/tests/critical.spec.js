@@ -78,7 +78,7 @@ test("the cart badge stays visible while the count updates", async ({ page }) =>
   const addButton = page.getByRole("button", { name: /Adicionar ao carrinho/ });
   const samplesPromise = addButton.evaluate((submit, sampleWindowMs) => {
     const badge = document.querySelector("[data-part='cart-count']");
-    if (badge === null) {
+    if (badge == null) {
       return Promise.resolve([]);
     }
     return new Promise((resolve) => {
@@ -142,7 +142,7 @@ test("the cart close button stays flat, large, and readable", async ({ page }, i
       const box = node.getBoundingClientRect();
       const parseRgb = (color) => {
         const parts = color.match(/\d+/gu);
-        if (parts === null || parts.length < wcag.RGB_CHANNEL_COUNT) {
+        if (parts == null || parts.length < wcag.RGB_CHANNEL_COUNT) {
           return null;
         }
         return [Number(parts[0]), Number(parts[1]), Number(parts[2])];

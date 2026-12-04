@@ -15,7 +15,7 @@ type Props = {
 
 const { piecePriceInReais, productId } = Astro.props;
 const resolved = resolvedOfferForProductId(productId, piecePriceInReais);
-const promoActive = resolved.appliedRule !== null;
+const promoActive = resolved.appliedRule != null;
 const pieceForDisplay = promoActive
   ? resolved.finalPriceInReais
   : resolved.basePriceInReais;

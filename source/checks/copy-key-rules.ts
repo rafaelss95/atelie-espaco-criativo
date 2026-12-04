@@ -7,11 +7,11 @@ export function copyKeyProblems(filePath: string, text: string): readonly string
   }
   const problems: string[] = [];
   const textBlock = text.match(/text:\s*\{([\s\S]*?)\n  \},/u);
-  if (textBlock === null) {
+  if (textBlock == null) {
     return problems;
   }
   const body = textBlock[1];
-  if (body === undefined) {
+  if (body == null) {
     return problems;
   }
   for (const match of body.matchAll(/^\s+([A-Za-z0-9]+):/gmu)) {

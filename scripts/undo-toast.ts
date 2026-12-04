@@ -11,7 +11,7 @@ type UndoToastOptions = {
 };
 
 export function wireUndoToast(toast: HTMLElement | null, options: UndoToastOptions) {
-  if (toast === null) {
+  if (toast == null) {
     return { clear: () => {}, hide: () => {}, show: () => {} };
   }
   const host = toast;

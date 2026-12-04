@@ -144,7 +144,7 @@ export function missingKeyframeNames(text: string): readonly string[] {
   const defined = new Set<string>();
   for (const match of stripped.matchAll(/@keyframes\s+([a-z0-9_-]+)/giu)) {
     const name = match[1]?.toLowerCase();
-    if (name !== undefined) {
+    if (name != null) {
       defined.add(name);
     }
   }
@@ -152,7 +152,7 @@ export function missingKeyframeNames(text: string): readonly string[] {
   const seen = new Set<string>();
   for (const match of stripped.matchAll(/animation(?:-name)?\s*:\s*([^;}{]+)/giu)) {
     const value = match[1];
-    if (value === undefined) {
+    if (value == null) {
       continue;
     }
     for (const token of value.split(/[,\s]+/u)) {
@@ -181,7 +181,7 @@ export function keyframeCount(text: string): number {
   let count = 0;
   for (const match of matches) {
     const name = match[1]?.toLowerCase();
-    if (name !== undefined && motionKeyframeNames.has(name)) {
+    if (name != null && motionKeyframeNames.has(name)) {
       continue;
     }
     count += 1;
@@ -252,7 +252,7 @@ function declarations(text: string): readonly CssDeclaration[] {
   for (const match of stripCssStrings(text).matchAll(pattern)) {
     const property = match[1]?.toLowerCase();
     const value = match[2]?.trim();
-    if (property === undefined || value === undefined) {
+    if (property == null || value == null) {
       continue;
     }
     found.push({ property, value });
@@ -392,7 +392,7 @@ function frameForPrelude(prelude: string, parent: FrameKind | null): FrameKind {
 
 function currentFrame(frames: readonly FrameKind[]): FrameKind | null {
   const frame = frames.at(-1);
-  if (frame === undefined) {
+  if (frame == null) {
     return null;
   }
   return frame;
@@ -488,7 +488,7 @@ function compoundIsClassBased(compound: string): boolean {
   let hasSeenAnchor = false;
   while (index < compound.length) {
     const step = readCompoundStep(compound, index, hasSeenAnchor);
-    if (step === null) {
+    if (step == null) {
       return false;
     }
     hasSeenAnchor = step.hasSeenAnchor;
@@ -547,7 +547,7 @@ function readPseudoStep(
   hasSeenAnchor: boolean,
 ): CompoundStep | null {
   const pseudo = readPseudo(compound, index);
-  if (pseudo === null) {
+  if (pseudo == null) {
     return null;
   }
   if (pseudo.functional && isLogicalPseudo(pseudo.name)) {

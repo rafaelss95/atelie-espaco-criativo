@@ -1,3 +1,4 @@
+import { isAstroFile, isMarkupFile } from "#source/checks/file-kinds.ts";
 import { isCopyFile } from "#source/checks/typescript-rules.ts";
 
 const FRONTMATTER_CLOSING_SLICE_LENGTH = 4;
@@ -6,10 +7,10 @@ const MINIMUM_ATTRIBUTE_COUNT = 2;
 const attributePattern = /(?:^|\s)([A-Za-z_:][\w:.-]*)(?=\s*(?:=|\/?\s*>))/gu;
 
 export function markupAttributeOrderProblems(filePath: string, text: string): readonly string[] {
-  if (!isMarkup(filePath) || isCopyFile(filePath)) {
+  if (!isMarkupFile(filePath) || isCopyFile(filePath)) {
     return [];
   }
-  const body = filePath.endsWith(".astro") ? astroMarkup(text) : text;
+  const body = isAstroFile(filePath) ? astroMarkup(text) : text;
   const problems: string[] = [];
   const tagPattern = /<([A-Za-z][\w.-]*)\b([^<>]*?)(\/?)>/gu;
   for (const match of body.matchAll(tagPattern)) {
@@ -45,13 +46,9 @@ function attributeNames(attrs: string): readonly string[] {
   const names: string[] = [];
   for (const match of attrs.matchAll(attributePattern)) {
     const name = match[1];
-    if (name !== undefined && name !== "/" && !name.startsWith("/")) {
+    if (name != null && name !== "/" && !name.startsWith("/")) {
       names.push(name.toLowerCase());
     }
   }
   return names;
-}
-
-function isMarkup(filePath: string): boolean {
-  return filePath.endsWith(".astro") || filePath.endsWith(".html");
 }

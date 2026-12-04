@@ -1,13 +1,12 @@
 import ts from "typescript";
-
-const valueExtensions = [".js", ".mjs", ".ts", ".tsx"];
+import { isScriptFile, isTypeScriptSourceFile } from "#source/checks/file-kinds.ts";
 
 export function valueProblems(filePath: string, text: string): readonly string[] {
-  if (!valueExtensions.some((extension) => filePath.endsWith(extension))) {
+  if (!isScriptFile(filePath)) {
     return [];
   }
   const problems = [...undefinedValueProblems(filePath, text), ...constGapProblems(filePath, text)];
-  if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
+  if (isTypeScriptSourceFile(filePath)) {
     problems.push(...inlineTypeProblems(filePath, text));
   }
   return problems;
@@ -19,7 +18,7 @@ function undefinedValueProblems(filePath: string, text: string): readonly string
   const visit = (node: ts.Node): void => {
     if (
       ts.isReturnStatement(node) &&
-      node.expression !== undefined &&
+      node.expression != null &&
       isUndefined(node.expression)
     ) {
       problems.push(`${filePath} returns undefined where null is required`);
@@ -33,7 +32,7 @@ function undefinedValueProblems(filePath: string, text: string): readonly string
     }
     if (
       ts.isVariableDeclaration(node) &&
-      node.initializer !== undefined &&
+      node.initializer != null &&
       isUndefined(node.initializer)
     ) {
       problems.push(`${filePath} assigns undefined where null is required`);

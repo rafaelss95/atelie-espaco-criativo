@@ -309,7 +309,7 @@ function pathStems(relativePath: string): readonly string[] {
 
 function itemTextIsDotted(style: string): boolean {
   const match = style.match(/(?:^|\n)\.item-text\s*\{[^}]*\}/u);
-  if (match === null) {
+  if (match == null) {
     return false;
   }
   return (
@@ -328,7 +328,7 @@ function themeLabelIsVisible(style: string): boolean {
   }
   const match = style.slice(start, end).match(/\.theme-switch-label\s*\{[^}]*\}/u);
   return (
-    match !== null && match[0].includes("display: grid") && !match[0].includes("display: none")
+    match != null && match[0].includes("display: grid") && !match[0].includes("display: none")
   );
 }
 

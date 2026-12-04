@@ -1,4 +1,5 @@
 import ts from "typescript";
+import { isPolarityStyleFile, isScriptFile, scriptKindForPath } from "#source/checks/file-kinds.ts";
 
 const negativeWords = ["cannot", "hasno", "isnot", "isun", "no", "non", "nor", "not"];
 const negativePrefixes = [
@@ -38,10 +39,10 @@ const allowedNames = [
 ];
 
 export function polarityProblems(filePath: string, text: string): readonly string[] {
-  if (isScript(filePath)) {
+  if (isScriptFile(filePath)) {
     return scriptProblems(filePath, text);
   }
-  if (filePath.endsWith(".css") || filePath.endsWith(".astro") || filePath.endsWith(".html")) {
+  if (isPolarityStyleFile(filePath)) {
     return classProblems(filePath, text);
   }
   return [];
@@ -68,15 +69,6 @@ function isCopyTextKey(node: ts.Identifier): boolean {
 function isMatcher(node: ts.Identifier): boolean {
   return (
     node.text === "not" && ts.isPropertyAccessExpression(node.parent) && node.parent.name === node
-  );
-}
-
-function isScript(filePath: string): boolean {
-  return (
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
   );
 }
 
@@ -114,7 +106,7 @@ function scriptProblems(filePath: string, text: string): readonly string[] {
     text,
     ts.ScriptTarget.Latest,
     true,
-    scriptKind(filePath),
+    scriptKindForPath(filePath),
   );
   return polarityScriptProblemsFromSource(source, filePath);
 }
@@ -123,7 +115,7 @@ function classProblems(filePath: string, text: string): readonly string[] {
   const problems: string[] = [];
   for (const match of text.matchAll(/(?:^|[^-\w])\.(-?[_a-z][\w-]*)/giu)) {
     const name = match[1];
-    if (name !== undefined) {
+    if (name != null) {
       problems.push(...nameProblem(filePath, name));
     }
   }
@@ -177,11 +169,4 @@ function negativePrefix(segment: string): boolean {
 
 function unique(problems: readonly string[]): readonly string[] {
   return [...new Set(problems)];
-}
-
-function scriptKind(filePath: string): ts.ScriptKind {
-  if (filePath.endsWith(".tsx")) {
-    return ts.ScriptKind.TSX;
-  }
-  return ts.ScriptKind.TS;
 }

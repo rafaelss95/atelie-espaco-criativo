@@ -21,12 +21,24 @@ import {
 import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks/css-rules.ts";
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
+import { disabledMarkupProblems } from "#source/checks/disabled-markup-rules.ts";
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
 import { filenameProblems } from "#source/checks/filename-rules.ts";
+import {
+  isAstroFile,
+  isConventionScriptFile,
+  isCssFile,
+  isHtmlFile,
+  isModuleImportFile,
+  isOxfmtConfigFile,
+  isPackageJsonFile,
+  isTypeScriptSourceFile,
+} from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
+import { nullComparisonProblems } from "#source/checks/null-comparison-rules.ts";
 import { hrefProblems } from "#source/checks/href-rules.ts";
 import { identifierProblems } from "#source/checks/identifier-rules.ts";
-import { relativeImportProblems } from "#source/checks/import-rules.ts";
+import { importCycleProblems, relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
 import { layoutProblems } from "#source/checks/layout-rules.ts";
 import { markupAttributeOrderProblems } from "#source/checks/markup-attribute-rules.ts";
@@ -60,6 +72,9 @@ export function checkSourceRules(root: string): readonly string[] {
   let css = "";
   let keyframes = 0;
   problems.push(...accessibilitySourceProblems(root));
+  problems.push(...importCycleProblems(root));
+  problems.push(...nullComparisonProblems(root));
+  problems.push(...disabledMarkupProblems(root));
   problems.push(...feedbackProblems(root));
   problems.push(...filenameProblems(root));
   problems.push(...storeProblems(root));
@@ -76,15 +91,15 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...layoutProblems(root));
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");
-    if (usesModuleImports(filePath)) {
+    if (isModuleImportFile(filePath)) {
       problems.push(...relativeImportProblems(filePath, text));
     }
     problems.push(...abbreviationProblems(filePath, text));
     problems.push(...blankLineAfterImportProblems(filePath, text));
     problems.push(...blankLineInsideFunctionProblems(filePath, text));
-    if (filePath.endsWith(".astro")) {
+    if (isAstroFile(filePath)) {
       problems.push(...blankLineBetweenMemberProblems(filePath, text));
-    } else if (isConventionScript(filePath)) {
+    } else if (isConventionScriptFile(filePath)) {
       problems.push(...scriptConventionProblems(filePath, text));
     }
     problems.push(...controlFlowProblems(filePath, text));
@@ -94,23 +109,23 @@ export function checkSourceRules(root: string): readonly string[] {
     problems.push(...classProblems(filePath, text));
     problems.push(...languageProblems(filePath, text));
     problems.push(...workflowProblems(filePath, text));
-    if (!isConventionScript(filePath)) {
+    if (!isConventionScriptFile(filePath)) {
       problems.push(...polarityProblems(filePath, text));
     }
     problems.push(...quantityNameProblems(filePath, text));
     problems.push(...oxlintConfigProblems(filePath, text));
     problems.push(...playwrightProblems(filePath, text));
     problems.push(...cssDepthProblems(filePath, text));
-    if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
+    if (isTypeScriptSourceFile(filePath)) {
       problems.push(...copyKeyProblems(filePath, text));
       problems.push(...typescriptProblems(filePath, text));
       continue;
     }
-    if (filePath.endsWith(".oxfmtrc.json") || filePath.endsWith("package.json")) {
+    if (isOxfmtConfigFile(filePath) || isPackageJsonFile(filePath)) {
       problems.push(...formatterCssProblems(filePath, text));
       problems.push(...formatterBlankLineProblems(filePath, text));
     }
-    if (filePath.endsWith(".css")) {
+    if (isCssFile(filePath)) {
       problems.push(...cssProblems(filePath, text));
       problems.push(...cssSpacingProblems(filePath, text));
       problems.push(...breakpointProblems(filePath, text));
@@ -120,13 +135,13 @@ export function checkSourceRules(root: string): readonly string[] {
       keyframes += keyframeCount(text);
       continue;
     }
-    if (filePath.endsWith(".html")) {
+    if (isHtmlFile(filePath)) {
       problems.push(...markupProblems(filePath, text));
       problems.push(...markupAttributeOrderProblems(filePath, text));
       problems.push(...blankMarkupLineProblems(filePath, text));
       continue;
     }
-    if (filePath.endsWith(".astro")) {
+    if (isAstroFile(filePath)) {
       problems.push(...markupProblems(filePath, text));
       problems.push(...markupAttributeOrderProblems(filePath, text));
       problems.push(...blankMarkupLineProblems(filePath, text));
@@ -149,23 +164,3 @@ export function checkSourceRules(root: string): readonly string[] {
   return problems;
 }
 
-function isConventionScript(filePath: string): boolean {
-  return (
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
-  );
-}
-
-function usesModuleImports(filePath: string): boolean {
-  return (
-    filePath.endsWith(".astro") ||
-    filePath.endsWith(".cjs") ||
-    filePath.endsWith(".css") ||
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
-  );
-}

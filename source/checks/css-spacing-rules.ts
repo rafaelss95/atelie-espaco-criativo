@@ -1,3 +1,5 @@
+import { isOxfmtConfigFile, isPackageJsonFile } from "#source/checks/file-kinds.ts";
+
 const COMMENT_MARK_LENGTH = 2;
 enum Kind {
   AtRule = "at-rule",
@@ -35,13 +37,13 @@ export function cssSpacingProblems(filePath: string, text: string): readonly str
 }
 
 export function formatterCssProblems(filePath: string, text: string): readonly string[] {
-  if (filePath.endsWith("package.json") && !filePath.includes("/site/package.json")) {
+  if (isPackageJsonFile(filePath) && !filePath.includes("/site/package.json")) {
     if (text.includes("format-astro.ts") && text.includes("--check")) {
       return [];
     }
     return [`${filePath} does not check Astro formatting`];
   }
-  if (!filePath.endsWith(".oxfmtrc.json")) {
+  if (!isOxfmtConfigFile(filePath)) {
     return [];
   }
   const patterns = ignorePatterns(text);
@@ -127,7 +129,7 @@ function formatGap(gap: string, mode: GapMode): string {
 
 function emptyLineCount(gap: string): number {
   const matches = gap.match(/\n[ \t]*(?=\n)/gu);
-  if (matches === null) {
+  if (matches == null) {
     return 0;
   }
   return matches.length;
@@ -135,7 +137,7 @@ function emptyLineCount(gap: string): number {
 
 function trailingIndent(gap: string): string {
   const match = /\n([ \t]*)$/u.exec(gap);
-  if (match === null || match[1] === undefined) {
+  if (match == null) {
     return "";
   }
   return match[1];
@@ -267,13 +269,13 @@ function firstDifferentLine(left: string, right: string): number {
 
 function ignorePatterns(text: string): readonly string[] {
   const match = /"ignorePatterns"\s*:\s*\[([\s\S]*?)\]/u.exec(text);
-  if (match === null || match[1] === undefined) {
+  if (match == null) {
     return [];
   }
   const patterns: string[] = [];
   for (const item of match[1].matchAll(/"([^"]+)"/gu)) {
     const pattern = item[1];
-    if (pattern !== undefined) {
+    if (pattern != null) {
       patterns.push(pattern);
     }
   }

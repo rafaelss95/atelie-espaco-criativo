@@ -1,3 +1,4 @@
+import { isAstroFile, isStyleSourceFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const COMMENT_MARK_LENGTH = 2;
@@ -23,11 +24,11 @@ export function folderDepthProblems(root: string): readonly string[] {
 }
 
 export function cssDepthProblems(filePath: string, text: string): readonly string[] {
-  if (!filePath.endsWith(".css") && !filePath.endsWith(".astro")) {
+  if (!isStyleSourceFile(filePath)) {
     return [];
   }
   const problems: string[] = [];
-  const style = filePath.endsWith(".astro") ? styleText(text) : text;
+  const style = isAstroFile(filePath) ? styleText(text) : text;
   let index = 0;
   let buffer = "";
   const parents: number[] = [];
@@ -73,7 +74,7 @@ function styleText(text: string): string {
   const blocks: string[] = [];
   for (const match of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/giu)) {
     const body = match[1];
-    if (body !== undefined) {
+    if (body != null) {
       blocks.push(body);
     }
   }

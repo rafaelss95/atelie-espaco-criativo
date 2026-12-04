@@ -1,3 +1,15 @@
+import {
+  WORKFLOW_YML_EXTENSION,
+  hasExtension,
+  isAstroFile,
+  isCssFile,
+  isHtmlFile,
+  isJavaScriptFile,
+  isMarkdownFile,
+  isMjsFile,
+  isTypeScriptSourceFile,
+} from "#source/checks/file-kinds.ts";
+
 const COMMENT_MARK_LENGTH = 2;
 const britishSpellings = [
   "analyse",
@@ -72,14 +84,13 @@ const portugueseWords = [
 ];
 
 const brandNames = ["Ateliê Espaço Criativo", "Ateliê"];
-const textExtensions = [".astro", ".css", ".html", ".js", ".md", ".mjs", ".ts", ".tsx", ".yml"];
 
 export function languageProblems(filePath: string, text: string): readonly string[] {
   if (isExempt(filePath) || !isText(filePath)) {
     return [];
   }
   const problems: string[] = [];
-  const scanned = isMarkdown(filePath) ? markdownProse(text) : codeRegions(text);
+  const scanned = isMarkdownFile(filePath) ? markdownProse(text) : codeRegions(text);
   if (hasAccent(scanned)) {
     problems.push(`${filePath} uses Portuguese outside shopper copy`);
   } else {
@@ -107,11 +118,16 @@ function isExempt(filePath: string): boolean {
 }
 
 function isText(filePath: string): boolean {
-  return textExtensions.some((extension) => filePath.endsWith(extension));
-}
-
-function isMarkdown(filePath: string): boolean {
-  return filePath.endsWith(".md");
+  return (
+    isAstroFile(filePath) ||
+    isCssFile(filePath) ||
+    isHtmlFile(filePath) ||
+    isJavaScriptFile(filePath) ||
+    isMarkdownFile(filePath) ||
+    isMjsFile(filePath) ||
+    isTypeScriptSourceFile(filePath) ||
+    hasExtension(filePath, WORKFLOW_YML_EXTENSION)
+  );
 }
 
 function withoutBrand(text: string): string {
@@ -138,7 +154,7 @@ function testTitles(text: string): readonly string[] {
   const titles: string[] = [];
   for (const match of text.matchAll(/(?:test\.describe|test|describe)\(\s*(['"`])([\s\S]*?)\1/gu)) {
     const title = match[2];
-    if (title !== undefined) {
+    if (title != null) {
       titles.push(title);
     }
   }

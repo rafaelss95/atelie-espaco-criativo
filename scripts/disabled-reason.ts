@@ -15,7 +15,7 @@ export function startDisabledTooltips(): void {
       return;
     }
     const host = hostFrom(event.target);
-    if (host === null) {
+    if (host == null) {
       return;
     }
     showBubble(host);
@@ -25,7 +25,7 @@ export function startDisabledTooltips(): void {
       return;
     }
     const host = hostFrom(event.target);
-    if (host === null) {
+    if (host == null) {
       return;
     }
     const next = event.relatedTarget;
@@ -36,14 +36,14 @@ export function startDisabledTooltips(): void {
   });
   document.addEventListener("focusin", (event) => {
     const host = hostFrom(event.target);
-    if (host === null) {
+    if (host == null) {
       return;
     }
     showBubble(host);
   });
   document.addEventListener("focusout", (event) => {
     const host = hostFrom(event.target);
-    if (host === null) {
+    if (host == null) {
       return;
     }
     const next = event.relatedTarget;
@@ -57,7 +57,7 @@ export function startDisabledTooltips(): void {
       return;
     }
     const host = hostFrom(event.target);
-    if (host === null) {
+    if (host == null) {
       return;
     }
     showBubble(host);
@@ -80,7 +80,7 @@ export function startDisabledTooltips(): void {
         return;
       }
       if (
-        target.closest("button:disabled, [aria-disabled='true']") === null &&
+        target.closest("button:disabled, [aria-disabled='true']") == null &&
         !(target instanceof HTMLButtonElement && target.disabled)
       ) {
         return;
@@ -94,12 +94,12 @@ export function startDisabledTooltips(): void {
   window.addEventListener("scroll", repositionShownBubbles, true);
 }
 
-export function syncDisabledReason(
+export function setControlDisabled(
   control: Element | null,
   isEnabled: boolean,
   reason: string,
 ): void {
-  if (control === null) {
+  if (control == null) {
     return;
   }
   const host = ensureHost(control);
@@ -127,9 +127,12 @@ export function syncDisabledReason(
   }
 }
 
+/** @deprecated Use setControlDisabled */
+export const syncDisabledReason = setControlDisabled;
+
 function bubbleFor(host: HTMLElement): HTMLElement | null {
   const reasonId = host.dataset.reason;
-  if (reasonId === undefined || reasonId.length === 0) {
+  if (reasonId == null || reasonId.length === 0) {
     return null;
   }
   const bubble = document.querySelector(`#${CSS.escape(reasonId)}`);
@@ -142,12 +145,12 @@ function bubbleFor(host: HTMLElement): HTMLElement | null {
 function ensureBubble(host: HTMLElement, control: Element): HTMLElement {
   const describedBy = control.getAttribute("aria-describedby");
   const described =
-    describedBy === null ? null : document.querySelector(`#${CSS.escape(describedBy)}`);
+    describedBy == null ? null : document.querySelector(`#${CSS.escape(describedBy)}`);
   if (described instanceof HTMLElement) {
     return described;
   }
   const saved = bubbleFor(host);
-  if (saved !== null) {
+  if (saved != null) {
     return saved;
   }
   const found = host.querySelector(".disabled-tooltip-bubble");
@@ -164,7 +167,7 @@ function ensureBubble(host: HTMLElement, control: Element): HTMLElement {
 
 function ensureHost(control: Element): HTMLElement {
   const parent = control.parentElement;
-  if (parent !== null && parent.classList.contains("disabled-tooltip")) {
+  if (parent != null && parent.classList.contains("disabled-tooltip")) {
     return parent;
   }
   const host = document.createElement("span");
@@ -176,7 +179,7 @@ function ensureHost(control: Element): HTMLElement {
 
 function hideBubble(host: HTMLElement): void {
   const bubble = bubbleFor(host);
-  if (bubble === null) {
+  if (bubble == null) {
     return;
   }
   bubble.removeAttribute("data-shown");
@@ -187,7 +190,7 @@ function hideBubblesExcept(host: HTMLElement | null): void {
     if (!(node instanceof HTMLElement)) {
       return;
     }
-    if (host !== null && hostByBubble.get(node) === host) {
+    if (host != null && hostByBubble.get(node) === host) {
       return;
     }
     node.removeAttribute("data-shown");
@@ -202,7 +205,7 @@ function hostFrom(target: EventTarget | null): HTMLElement | null {
   if (!(host instanceof HTMLElement)) {
     return null;
   }
-  if (host.querySelector("button:disabled, [aria-disabled='true']") === null) {
+  if (host.querySelector("button:disabled, [aria-disabled='true']") == null) {
     return null;
   }
   return host;
@@ -248,7 +251,7 @@ function repositionShownBubbles(): void {
       return;
     }
     const host = hostByBubble.get(node);
-    if (host === undefined) {
+    if (host == null) {
       node.removeAttribute("data-shown");
       return;
     }
@@ -258,7 +261,7 @@ function repositionShownBubbles(): void {
 
 function showBubble(host: HTMLElement): void {
   const bubble = bubbleFor(host);
-  if (bubble === null) {
+  if (bubble == null) {
     return;
   }
   hideBubblesExcept(host);

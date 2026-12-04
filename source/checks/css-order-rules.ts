@@ -1,3 +1,5 @@
+import { isCssFile } from "#source/checks/file-kinds.ts";
+
 const commentMarkLength = 2;
 const maximumOrderPasses = 8;
 
@@ -7,7 +9,7 @@ type Piece = {
 };
 
 export function customPropertyOrderProblems(filePath: string, text: string): readonly string[] {
-  if (!filePath.endsWith(".css")) {
+  if (!isCssFile(filePath)) {
     return [];
   }
   if (sortCustomProperties(text) === text) {
@@ -17,7 +19,7 @@ export function customPropertyOrderProblems(filePath: string, text: string): rea
 }
 
 export function propertyOrderProblems(filePath: string, text: string): readonly string[] {
-  if (!filePath.endsWith(".css")) {
+  if (!isCssFile(filePath)) {
     return [];
   }
   if (sortStyleOrder(text) === text) {
@@ -153,7 +155,7 @@ function sortSafePieces(pieces: readonly Piece[]): Piece[] {
     const texts = sorted.map((index) => next[index]?.text ?? "");
     segment.forEach((index, order) => {
       const piece = next[index];
-      if (piece !== undefined) {
+      if (piece != null) {
         piece.text = texts[order] ?? piece.text;
       }
     });
@@ -185,7 +187,7 @@ function expandsTo(name: string): readonly string[] {
   const pending = [...(shorthandLonghands[name] ?? [])];
   while (pending.length > 0) {
     const next = pending.pop();
-    if (next === undefined || found.has(next)) {
+    if (next == null || found.has(next)) {
       continue;
     }
     found.add(next);
@@ -200,7 +202,7 @@ function declarationName(declaration: string): string {
     return custom;
   }
   const match = /^\s*(-?[a-z]+(?:-[a-z]+)*)\s*:/u.exec(declaration);
-  if (match === null || match[1] === undefined) {
+  if (match == null) {
     return "";
   }
   return match[1];
@@ -208,7 +210,7 @@ function declarationName(declaration: string): string {
 
 function propertyName(declaration: string): string {
   const match = /^\s*(--[A-Za-z0-9_-]+)\s*:/u.exec(declaration);
-  if (match === null || match[1] === undefined) {
+  if (match == null) {
     return "";
   }
   return match[1];

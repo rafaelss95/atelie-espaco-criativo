@@ -6,7 +6,7 @@ const COMMAND_ARGUMENT_INDEX = 2;
 
 function commitText(commandArguments: readonly string[]): string {
   const filePath = commandArguments[0];
-  if (filePath !== undefined && !filePath.startsWith("--")) {
+  if (filePath != null && !filePath.startsWith("--")) {
     return readFileSync(filePath, "utf8");
   }
   return process.env["COMMIT_TITLE"] ?? "";

@@ -1,3 +1,4 @@
+import { isAstroFile, isMarkupFile } from "#source/checks/file-kinds.ts";
 import { isCopyFile } from "#source/checks/typescript-rules.ts";
 
 const FRONTMATTER_CLOSING_LENGTH = 4;
@@ -36,7 +37,7 @@ export function astroFrontmatter(text: string): string {
 }
 
 export function blankMarkupLineProblems(filePath: string, text: string): readonly string[] {
-  if (!filePath.endsWith(".astro") && !filePath.endsWith(".html")) {
+  if (!isMarkupFile(filePath)) {
     return [];
   }
   const lines = markupBody(filePath, text).split("\n");
@@ -56,7 +57,7 @@ export function styleContents(text: string): readonly string[] {
   const pattern = /<style\b[^>]*>([\s\S]*?)<\/style>/giu;
   for (const match of text.matchAll(pattern)) {
     const body = match[1];
-    if (body !== undefined) {
+    if (body != null) {
       contents.push(body);
     }
   }
@@ -75,7 +76,7 @@ function astroTemplate(text: string): string {
 }
 
 function markupBody(filePath: string, text: string): string {
-  if (!filePath.endsWith(".astro")) {
+  if (!isAstroFile(filePath)) {
     return text;
   }
   if (!text.startsWith("---")) {
@@ -96,7 +97,7 @@ function hasVisibleMarkupText(text: string): boolean {
   const pattern = />([^<]+)</gu;
   for (const match of text.matchAll(pattern)) {
     const content = match[1];
-    if (content === undefined) {
+    if (content == null) {
       continue;
     }
     const withoutExpressions = content.replace(/\{[^}]*\}/gu, "");

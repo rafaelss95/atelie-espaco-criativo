@@ -1,4 +1,5 @@
 import ts from "typescript";
+import { isScriptFile, scriptKindForPath } from "#source/checks/file-kinds.ts";
 
 const numberWords = [
   "billion",
@@ -71,7 +72,7 @@ const unitWords = [
 ];
 
 export function quantityNameProblems(filePath: string, text: string): readonly string[] {
-  if (!isScript(filePath)) {
+  if (!isScriptFile(filePath)) {
     return [];
   }
   const source = ts.createSourceFile(
@@ -79,7 +80,7 @@ export function quantityNameProblems(filePath: string, text: string): readonly s
     text,
     ts.ScriptTarget.Latest,
     true,
-    scriptKind(filePath),
+    scriptKindForPath(filePath),
   );
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
@@ -146,7 +147,7 @@ function isConst(node: ts.VariableDeclaration): boolean {
 }
 
 function isNumericInitializer(initializer: ts.Expression | undefined): boolean {
-  if (initializer === undefined) {
+  if (initializer == null) {
     return false;
   }
   if (ts.isNumericLiteral(initializer)) {
@@ -157,20 +158,4 @@ function isNumericInitializer(initializer: ts.Expression | undefined): boolean {
     initializer.operator === ts.SyntaxKind.MinusToken &&
     ts.isNumericLiteral(initializer.operand)
   );
-}
-
-function isScript(filePath: string): boolean {
-  return (
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
-  );
-}
-
-function scriptKind(filePath: string): ts.ScriptKind {
-  if (filePath.endsWith(".tsx")) {
-    return ts.ScriptKind.TSX;
-  }
-  return ts.ScriptKind.TS;
 }

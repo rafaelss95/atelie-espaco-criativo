@@ -1,10 +1,13 @@
 import ts from "typescript";
+import { isScriptFile, scriptKindForPath } from "#source/checks/file-kinds.ts";
+
+export const TIME_CONSTANT_MILLISECONDS_SUFFIX = "_IN_MILLISECONDS";
 
 const timeMeasurePattern =
   /(?:Delay|Duration|Timeout|Interval|Hold|Stagger|Pause|Wait|Vibrate|SampleWindow)/u;
 
 export function timingNamingProblems(filePath: string, text: string): readonly string[] {
-  if (!isScript(filePath)) {
+  if (!isScriptFile(filePath)) {
     return [];
   }
   const source = ts.createSourceFile(
@@ -12,7 +15,7 @@ export function timingNamingProblems(filePath: string, text: string): readonly s
     text,
     ts.ScriptTarget.Latest,
     true,
-    scriptKind(filePath),
+    scriptKindForPath(filePath),
   );
   return timingNamingProblemsFromSource(source, filePath);
 }
@@ -35,13 +38,13 @@ export function timingNamingProblemsFromSource(
 function timeConstantProblems(filePath: string, node: ts.VariableDeclaration): readonly string[] {
   if (
     !ts.isIdentifier(node.name) ||
-    node.initializer === undefined ||
+    node.initializer == null ||
     !isNumeric(node.initializer)
   ) {
     return [];
   }
   const name = node.name.text;
-  if (name.endsWith("_IN_MILLISECONDS")) {
+  if (name.endsWith(TIME_CONSTANT_MILLISECONDS_SUFFIX)) {
     return [];
   }
   if (!timeMeasurePattern.test(name)) {
@@ -53,7 +56,9 @@ function timeConstantProblems(filePath: string, node: ts.VariableDeclaration): r
       .getModifiers(node.parent as ts.VariableStatement)
       ?.some((modifier) => modifier.kind === ts.SyntaxKind.ConstKeyword)
   ) {
-    return [`${filePath} must name the time constant ${name} with an _IN_MILLISECONDS suffix`];
+    return [
+      `${filePath} must name the time constant ${name} with a ${TIME_CONSTANT_MILLISECONDS_SUFFIX} suffix`,
+    ];
   }
   return [];
 }
@@ -67,20 +72,4 @@ function isNumeric(initializer: ts.Expression): boolean {
     initializer.operator === ts.SyntaxKind.MinusToken &&
     ts.isNumericLiteral(initializer.operand)
   );
-}
-
-function isScript(filePath: string): boolean {
-  return (
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
-  );
-}
-
-function scriptKind(filePath: string): ts.ScriptKind {
-  if (filePath.endsWith(".tsx")) {
-    return ts.ScriptKind.TSX;
-  }
-  return ts.ScriptKind.TS;
 }
