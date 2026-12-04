@@ -40,6 +40,7 @@ import { oxlintConfigProblems } from "#source/checks/oxlint-rules.ts";
 import { playwrightProblems } from "#source/checks/playwright-rules.ts";
 import { polarityProblems } from "#source/checks/polarity-rules.ts";
 import { pricingProblems } from "#source/checks/pricing-rules.ts";
+import { productIdentifierProblems } from "#source/checks/product-identifier-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
 import { revealInteractionProblems } from "#source/checks/reveal-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
@@ -62,6 +63,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...folderDepthProblems(root));
   problems.push(...catalogProblems(root));
   problems.push(...pricingProblems(root));
+  problems.push(...productIdentifierProblems(root));
   problems.push(...layoutProblems(root));
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");

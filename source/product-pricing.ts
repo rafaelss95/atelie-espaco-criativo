@@ -1,30 +1,30 @@
+import { productIdForRouteSlug } from "#source/products.ts";
+
 const CATALOG_DEFAULT_PIECES = 10;
 const CENTS_PER_REAL = 100;
 const CENT_DIGIT_COUNT = 2;
 const REAL_PREFIX = "R$ ";
 export const catalogDefaultPieces = CATALOG_DEFAULT_PIECES;
-export const piecePriceBySlug = {
-  "caixa-padrinhos-batizado": 69,
-  caixinhas: 5.5,
-  cofrinho: 5.5,
-  "combo-mesa-meninos": 5.9,
-  "filtros-instagram": 29,
-  "kit-cha-revelacao": 5.5,
-  "kit-cineminha": 19.9,
-  "kit-de-colorir": 9.5,
-  "kit-diversao-balde": 31.5,
-  "kit-festa-aventura-meninos": 5.5,
-  "kit-festa-luxo-meninas": 5.5,
-  "kit-lembrancinhas-batizado": 5.5,
-  "kit-montagem-facil": 5.5,
-  "kit-sacolinhas-meninas": 7.5,
-  "lousa-magica": 15.5,
-  "saquinho-ziplock": 8,
-  "super-kit-festa": 5.9,
-  tubete: 4,
+export const piecePriceByProductId = {
+  baptismFavorsKit: 5.5,
+  baptismGodparentsBox: 69,
+  boysAdventureKit: 5.5,
+  boysTableCombo: 5.9,
+  bucketKit: 31.5,
+  coloringKit: 9.5,
+  easyAssemblyKit: 5.5,
+  genderRevealKit: 5.5,
+  girlsBagsKit: 7.5,
+  girlsLuxuryKit: 5.5,
+  instagramFilters: 29,
+  magicSlate: 15.5,
+  miniCinemaKit: 19.9,
+  partyTube: 4,
+  piggyBank: 5.5,
+  smallBoxes: 5.5,
+  superPartyKit: 5.9,
+  ziplockBag: 8,
 } as const;
-
-export type ProductSlug = keyof typeof piecePriceBySlug;
 
 export function formatReaisDigits(value: number): string {
   const cents = Math.round(value * CENTS_PER_REAL);
@@ -50,4 +50,12 @@ export function parsePiecePriceAttribute(value: string | null): number | null {
   }
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
+}
+
+export function piecePriceForRouteSlug(routeSlug: string): number | null {
+  const productId = productIdForRouteSlug(routeSlug);
+  if (productId === null) {
+    return null;
+  }
+  return piecePriceByProductId[productId];
 }

@@ -1,8 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { piecePriceBySlug } from "#source/product-pricing.ts";
+import { productRouteSlugById } from "#source/products.ts";
 
 const PRODUCT_PAGE_FOLDER = join("src", "pages", "produtos");
+const productRouteSlugs = new Set<string>(Object.values(productRouteSlugById));
 
 export function pricingProblems(root: string): string[] {
   const problems: string[] = [];
@@ -15,7 +16,7 @@ export function pricingProblems(root: string): string[] {
       continue;
     }
     const slug = fileName.replace(/\.astro$/, "");
-    if (!(slug in piecePriceBySlug)) {
+    if (!productRouteSlugs.has(slug)) {
       continue;
     }
     const text = readFileSync(join(productFolder, fileName), "utf8");
@@ -28,6 +29,9 @@ export function pricingProblems(root: string): string[] {
     if (text.includes("copy.text.t0051")) {
       problems.push(`${fileName} must not keep de/por price markup`);
     }
+    if (!text.includes("piecePriceByProductId")) {
+      problems.push(`${fileName} must read piecePriceByProductId`);
+    }
   }
   const catalogPath = join(root, "src", "pages", "catalogo.astro");
   if (existsSync(catalogPath)) {
@@ -36,10 +40,13 @@ export function pricingProblems(root: string): string[] {
       problems.push("catalogo.astro must not keep de/por price markup");
     }
     if (
-      !catalog.includes('data-part="cofrinho"') ||
+      !catalog.includes('data-part="piggy-bank"') ||
       !catalog.includes('data-part="coloring-kit"')
     ) {
-      problems.push("catalogo.astro must list Cofrinho and Kit de Colorir cards");
+      problems.push("catalogo.astro must list piggy bank and coloring kit cards");
+    }
+    if (!catalog.includes("piecePriceByProductId")) {
+      problems.push("catalogo.astro must read piecePriceByProductId");
     }
   }
   const shopPath = join(root, "src", "scripts", "shop.ts");

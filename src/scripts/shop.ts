@@ -1671,7 +1671,7 @@ function startShop() {
         composerStage.removeEventListener("pointermove", move);
         composerStage.removeEventListener("pointerup", up);
         composerStage.removeEventListener("pointercancel", up);
-        if (!dragged) {
+        if (!hasDragged) {
           box.remove();
           setSelection([]);
           return;

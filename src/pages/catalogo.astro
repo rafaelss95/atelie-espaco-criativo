@@ -3,7 +3,7 @@ import CartPanel from "#components/CartPanel.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import ProductCatalogPriceOffer from "#components/ProductCatalogPriceOffer.astro";
 import { catalogProductCardCount } from "#source/catalog.ts";
-import { piecePriceBySlug } from "#source/product-pricing.ts";
+import { piecePriceByProductId } from "#source/product-pricing.ts";
 import { copy } from "#source/copy.ts";
 import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
 ---
@@ -340,7 +340,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["kit-festa-luxo-meninas"]}
+                piecePriceInReais={piecePriceByProductId.girlsLuxuryKit}
               />
               <a
                 class="button-buy-whatsapp"
@@ -445,7 +445,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["kit-sacolinhas-meninas"]}
+                piecePriceInReais={piecePriceByProductId.girlsBagsKit}
               />
               <a
                 class="button-buy-whatsapp"
@@ -552,7 +552,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={
-                  piecePriceBySlug["kit-festa-aventura-meninos"]
+                  piecePriceByProductId.boysAdventureKit
                 }
               />
               <a
@@ -658,7 +658,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["combo-mesa-meninos"]}
+                piecePriceInReais={piecePriceByProductId.boysTableCombo}
               />
               <a
                 class="button-buy-whatsapp"
@@ -766,7 +766,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={
-                  piecePriceBySlug["kit-lembrancinhas-batizado"]
+                  piecePriceByProductId.baptismFavorsKit
                 }
               />
               <a
@@ -873,7 +873,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["caixa-padrinhos-batizado"]}
+                piecePriceInReais={piecePriceByProductId.baptismGodparentsBox}
               />
               <a
                 class="button-buy-whatsapp"
@@ -977,7 +977,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["kit-cha-revelacao"]}
+                piecePriceInReais={piecePriceByProductId.genderRevealKit}
               />
               <a
                 class="button-buy-whatsapp"
@@ -1083,7 +1083,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["kit-montagem-facil"]}
+                piecePriceInReais={piecePriceByProductId.easyAssemblyKit}
               />
               <a
                 class="button-buy-whatsapp"
@@ -1195,7 +1195,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["super-kit-festa"]}
+                piecePriceInReais={piecePriceByProductId.superPartyKit}
               />
               <a
                 class="button-buy-whatsapp"
@@ -1299,7 +1299,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["kit-cineminha"]}
+                piecePriceInReais={piecePriceByProductId.miniCinemaKit}
               />
               <a
                 class="button-buy-whatsapp"
@@ -1405,7 +1405,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["saquinho-ziplock"]}
+                piecePriceInReais={piecePriceByProductId.ziplockBag}
               />
               <a
                 class="button-buy-whatsapp"
@@ -1615,7 +1615,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["tubete"]}
+                piecePriceInReais={piecePriceByProductId.partyTube}
               />
               <a class="button-buy-whatsapp" href="/produtos/tubete.html">
                 {copy.text.t0055}
@@ -1626,7 +1626,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
   class="product-card"
   data-category="mais"
   data-page="produtos/cofrinho.html"
-  data-part="cofrinho"
+  data-part="piggy-bank"
 >
             <div class="product-thumb" data-theme="kit">
               <span class="product-badge">{copy.text.t0700}</span>
@@ -1635,7 +1635,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
   class="product-art"
   height="400"
   loading="lazy"
-  src="assets/products/17-cofrinho.svg"
+  src="assets/products/17-piggy-bank.svg"
   width="560"
 />
               <span aria-hidden="true" class="catalog-tint"></span>
@@ -1715,7 +1715,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </div>
               <div class="product-footer">
                 <ProductCatalogPriceOffer
-                  piecePriceInReais={piecePriceBySlug["cofrinho"]}
+                  piecePriceInReais={piecePriceByProductId.piggyBank}
                 />
                 <a class="button-buy-whatsapp" href="/produtos/cofrinho.html">
                   {copy.text.t0055}
@@ -1816,7 +1816,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </div>
               <div class="product-footer">
                 <ProductCatalogPriceOffer
-                  piecePriceInReais={piecePriceBySlug["kit-de-colorir"]}
+                  piecePriceInReais={piecePriceByProductId.coloringKit}
                 />
                 <a
                   class="button-buy-whatsapp"
@@ -1923,7 +1923,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["kit-diversao-balde"]}
+                piecePriceInReais={piecePriceByProductId.bucketKit}
               />
               <a
                 class="button-buy-whatsapp"
@@ -2029,7 +2029,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceBySlug["caixinhas"]}
+                piecePriceInReais={piecePriceByProductId.smallBoxes}
               />
               <a
                 class="button-buy-whatsapp"
