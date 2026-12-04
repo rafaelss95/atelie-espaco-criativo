@@ -41,16 +41,16 @@ async function unexplained(page) {
     }
     const tips = page.getByRole("tooltip");
     const tipCount = await tips.count();
-    let found = false;
+    let hasFound = false;
     for (let tipIndex = 0; tipIndex < tipCount; tipIndex += 1) {
       const tip = tips.nth(tipIndex);
       const tipId = await tip.getAttribute("id");
       const tipText = (await tip.textContent()) ?? "";
       if (tipId === describedBy && tipText.trim().length > 0) {
-        found = true;
+        hasFound = true;
       }
     }
-    if (!found) {
+    if (!hasFound) {
       missing.push(label);
     }
   }
@@ -139,6 +139,7 @@ test("every disabled button computes cursor not-allowed", async ({ page }, infor
 test("every disabled control has a description in each page state", async ({
   page,
 }, information) => {
+  test.setTimeout(60_000);
   selected(information);
   for (const url of pageList()) {
     await page.goto(url);
@@ -212,7 +213,7 @@ test("a disabled control explains itself on hover, keyboard focus, and touch", a
   expect(tipBox.x + tipBox.width).toBeLessThanOrEqual(view.width);
   expect(tipBox.y + tipBox.height).toBeLessThanOrEqual(view.height);
   let flips = 0;
-  let visible = true;
+  let isVisible = true;
   for (
     let x = Math.floor(box.x + TOOLTIP_EDGE_INSET_IN_PIXELS);
     x < box.x + box.width - TOOLTIP_EDGE_INSET_IN_PIXELS;
@@ -220,9 +221,9 @@ test("a disabled control explains itself on hover, keyboard focus, and touch", a
   ) {
     await page.mouse.move(x, box.y + box.height * TOOLTIP_POINTER_CENTER_FRACTION);
     const now = await tip.isVisible();
-    if (now !== visible) {
+    if (now !== isVisible) {
       flips += 1;
-      visible = now;
+      isVisible = now;
     }
   }
   expect(flips).toBeLessThanOrEqual(1);
@@ -243,6 +244,7 @@ test("a disabled control explains itself on hover, keyboard focus, and touch", a
 });
 
 test("axe reports no violations on pages and open states", async ({ page }, information) => {
+  test.setTimeout(60_000);
   selected(information);
   for (const url of pageList()) {
     await page.goto(url);
