@@ -8451,6 +8451,34 @@ main {
   min-width: 0;
 }
 
+.product-personal .background-row,
+.product-personal .color-picker {
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.375rem;
+}
+
+.product-personal .background-swatch,
+.product-personal .color-dot {
+  flex: none;
+  height: 1.875rem;
+  min-height: 1.875rem;
+  min-width: 1.875rem;
+  width: 1.875rem;
+}
+
+.product-personal .color-custom {
+  flex: 1 1 0;
+  min-height: 2.25rem;
+  min-width: 0;
+}
+
+:root[data-theme=dark] .product-personal .background-swatch,
+:root[data-theme=dark] .product-personal .color-dot {
+  border-color: var(--color-control-border);
+  box-shadow: 0 0 0 0.09375rem var(--color-control-border);
+}
+
 .filter-chip,
 .footer-social a,
 .site-navigation a,
