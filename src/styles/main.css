@@ -1222,6 +1222,8 @@ a.inline-link {
 @media (--large-screen) {
   .products-section .filter-bar {
     background: var(--color-neutral-100);
+    border-bottom: 0.0625rem solid var(--color-border);
+    box-shadow: 0 0.25rem 0.75rem rgba(71, 37, 49, 0.08);
     margin-bottom: 1.25rem;
     padding-block: 0.625rem;
     position: sticky;
