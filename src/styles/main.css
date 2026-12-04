@@ -2820,12 +2820,17 @@ main.wrap {
   text-decoration: none;
 }
 
+.footer .brand-lockup {
+  max-width: 11.5rem;
+  min-width: 0;
+}
+
 .footer .brand-name {
   flex: 1 1 auto;
   line-height: 1.1;
   min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
   white-space: nowrap;
 }
 
@@ -2856,8 +2861,19 @@ main.wrap {
   display: grid;
   flex: 1 1 auto;
   gap: 0.5rem 0.75rem;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
   min-width: 0;
+}
+
+.footer-start > .brand-lockup {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.footer-start > .footer-message {
+  align-self: center;
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .footer-message {
@@ -2892,22 +2908,6 @@ main.wrap {
 .footer-link,
 .footer-phone {
   white-space: nowrap;
-}
-
-.footer-start {
-  align-items: center;
-  display: grid;
-  flex: 1 1 auto;
-  gap: 0.5rem 0.75rem;
-  grid-template-columns: auto minmax(0, 1fr);
-  min-width: 0;
-}
-
-.footer-message {
-  display: grid;
-  gap: 0.125rem;
-  min-width: 0;
-  text-align: left;
 }
 
 .footer-tagline-line,

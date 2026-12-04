@@ -29,11 +29,12 @@ const BRAND_BADGE_RIBBON_PROBE_INSET_IN_PIXELS = 1;
 const ROOT_FONT_SIZE_FALLBACK_IN_PIXELS = 16;
 const OVERFLOW_CLIP_TOLERANCE_IN_PIXELS = 1;
 const FOOTER_BRAND_NAME_LINE_HEIGHT_IN_PIXELS = 16.5;
+const FOOTER_MOBILE_BRAND_NAME_LINE_HEIGHT_IN_PIXELS = 12.1;
 const FOOTER_BRAND_NAME_LINE_HEIGHT_TOLERANCE_IN_PIXELS = 1;
 const FOOTER_HEIGHT_TOLERANCE_IN_PIXELS = 1;
-const NARROW_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS = 122.89;
-const PHONE_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS = 109.09;
-const DESKTOP_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS = 89.5;
+const NARROW_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS = 166.48;
+const PHONE_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS = 101;
+const DESKTOP_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS = 82.19;
 const WCAG_CONTRAST_BIAS = 0.05;
 const WCAG_GAMMA_BASE = 1.055;
 const WCAG_GAMMA_BIAS = 0.055;
@@ -329,23 +330,23 @@ function darkThemeToggleSample() {
 
 function footerViewportMetrics() {
   const footer = document.querySelector(".footer");
-  const slogan = document.querySelector(".footer-slogan");
-  const copyLine = document.querySelector(".footer-copy");
-  if (!footer || !slogan || !copyLine) {
+  const tagline = document.querySelector(".footer-tagline-line");
+  const legalLine = document.querySelector(".footer-legal-line");
+  if (!footer || !tagline || !legalLine) {
     return null;
   }
   const footerRect = footer.getBoundingClientRect();
-  const sloganRect = slogan.getBoundingClientRect();
-  const copyRect = copyLine.getBoundingClientRect();
+  const taglineRect = tagline.getBoundingClientRect();
+  const legalRect = legalLine.getBoundingClientRect();
   const viewportWidth = document.documentElement.clientWidth;
   return {
     copyrightVisible:
-      copyRect.height > 0 && copyLine.textContent.includes("Envio para todo o Brasil"),
+      legalRect.height > 0 && legalLine.textContent.includes("Envio para todo o Brasil"),
     footerLeft: footerRect.left,
     footerWidth: footerRect.width,
     sloganVisible:
-      sloganRect.height > 0 &&
-      slogan.textContent.includes("Transformamos festas em memórias inesquecíveis"),
+      taglineRect.height > 0 &&
+      tagline.textContent.includes("Transformamos festas em memórias inesquecíveis"),
     viewportWidth,
   };
 }
@@ -1148,31 +1149,38 @@ function footerSingleRowMetrics(options) {
   const layoutToleranceInPixels = options.layoutToleranceInPixels;
   const footer = document.querySelector(".footer");
   const region = document.querySelector('[data-region="footer"]');
-  if (!footer?.hasAttribute("data-in") || !region) {
+  const footerStart = document.querySelector(".footer-start");
+  const footerSocial = document.querySelector(".footer .footer-social");
+  const tagline = document.querySelector(".footer-tagline-line");
+  const legalLine = document.querySelector(".footer-legal-line");
+  const lockup = document.querySelector(".footer .brand-lockup");
+  if (
+    !footer?.hasAttribute("data-in") ||
+    !region ||
+    !footerStart ||
+    !footerSocial ||
+    !tagline ||
+    !legalLine ||
+    !lockup
+  ) {
     return { ok: false };
   }
-  const selectors = [
-    ".footer .brand-badge",
-    ".footer .brand-name",
-    ".footer .footer-social",
-    ".footer .footer-slogan",
-    ".footer .footer-copy",
-  ];
-  const centers = [];
-  for (const selector of selectors) {
-    const node = document.querySelector(selector);
-    if (!node) {
-      return { ok: false };
-    }
-    const rect = node.getBoundingClientRect();
-    if (rect.height <= 0) {
-      return { ok: false };
-    }
-    centers.push(rect.top + rect.height / CENTER_DIVISOR);
-  }
-  const minCenter = Math.min(...centers);
-  const maxCenter = Math.max(...centers);
-  const rowAligned = maxCenter - minCenter <= rowCenterToleranceInPixels;
+  const startRect = footerStart.getBoundingClientRect();
+  const socialRect = footerSocial.getBoundingClientRect();
+  const startCenter = startRect.top + startRect.height / 2;
+  const socialCenter = socialRect.top + socialRect.height / 2;
+  const rowAligned = Math.abs(startCenter - socialCenter) <= rowCenterToleranceInPixels;
+  const taglineRect = tagline.getBoundingClientRect();
+  const legalRect = legalLine.getBoundingClientRect();
+  const lockupRect = lockup.getBoundingClientRect();
+  const messageHasTwoLines =
+    legalRect.top >= taglineRect.bottom - layoutToleranceInPixels &&
+    taglineRect.height > 0 &&
+    legalRect.height > 0;
+  const messageBesideLockup =
+    taglineRect.left >= lockupRect.right - layoutToleranceInPixels ||
+    tagline.closest(".footer-message")?.getBoundingClientRect().left >=
+      lockupRect.right - layoutToleranceInPixels;
   const footerRect = footer.getBoundingClientRect();
   let maxRight = footerRect.left;
   for (const node of footer.querySelectorAll("*")) {
@@ -1183,18 +1191,15 @@ function footerSingleRowMetrics(options) {
   }
   const overflowInPixels = maxRight - footerRect.right;
   const regionRect = region.getBoundingClientRect();
-  const singleLineFooter =
+  const singleHorizontalRow =
     regionRect.height <=
-    Math.max(
-      ...selectors.map(
-        (selector) => document.querySelector(selector).getBoundingClientRect().height,
-      ),
-    ) +
-      layoutToleranceInPixels;
+    Math.max(startRect.height, socialRect.height) + layoutToleranceInPixels;
   return {
+    messageBesideLockup,
+    messageHasTwoLines,
     ok: true,
     rowAligned,
-    singleLineFooter,
+    singleHorizontalRow,
     withinHorizontalBounds: overflowInPixels <= layoutToleranceInPixels,
   };
 }
@@ -1340,7 +1345,9 @@ test.describe("@visual-fixes", () => {
       });
       expect(layout.ok).toBe(true);
       expect(layout.rowAligned).toBe(true);
-      expect(layout.singleLineFooter).toBe(true);
+      expect(layout.messageHasTwoLines).toBe(true);
+      expect(layout.messageBesideLockup).toBe(true);
+      expect(layout.singleHorizontalRow).toBe(true);
       expect(layout.withinHorizontalBounds).toBe(true);
     }
   });
@@ -1350,16 +1357,19 @@ test.describe("@visual-fixes", () => {
     const cases = [
       {
         expectedHeightInPixels: NARROW_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS,
+        expectedLineHeightInPixels: FOOTER_MOBILE_BRAND_NAME_LINE_HEIGHT_IN_PIXELS,
         height: PHONE_HEIGHT_IN_PIXELS,
         width: NARROW_WIDTH_IN_PIXELS,
       },
       {
         expectedHeightInPixels: PHONE_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS,
+        expectedLineHeightInPixels: FOOTER_MOBILE_BRAND_NAME_LINE_HEIGHT_IN_PIXELS,
         height: PHONE_HEIGHT_IN_PIXELS,
         width: PHONE_WIDTH_IN_PIXELS,
       },
       {
         expectedHeightInPixels: DESKTOP_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS,
+        expectedLineHeightInPixels: FOOTER_BRAND_NAME_LINE_HEIGHT_IN_PIXELS,
         height: DESKTOP_HEIGHT_IN_PIXELS,
         width: DESKTOP_WIDTH_IN_PIXELS,
       },
@@ -1374,7 +1384,7 @@ test.describe("@visual-fixes", () => {
       await scrollMainToBottom(page);
       const layout = await page.evaluate(footerBrandNameLayoutMetrics, {
         expectedHeightInPixels: viewport.expectedHeightInPixels,
-        expectedLineHeightInPixels: FOOTER_BRAND_NAME_LINE_HEIGHT_IN_PIXELS,
+        expectedLineHeightInPixels: viewport.expectedLineHeightInPixels,
         footerHeightToleranceInPixels: FOOTER_HEIGHT_TOLERANCE_IN_PIXELS,
         lineHeightToleranceInPixels: FOOTER_BRAND_NAME_LINE_HEIGHT_TOLERANCE_IN_PIXELS,
       });
@@ -1407,7 +1417,7 @@ test.describe("@visual-fixes", () => {
     await page.goto("/");
     await scrollMainToBottom(page);
     const footer = page.locator("[data-region='footer']");
-    const instagramLink = footer.getByRole("link", {
+    const instagramLink = footer.locator(".footer-social").getByRole("link", {
       name: "Instagram do Ateliê Espaço Criativo",
     });
     await instagramLink.hover();
