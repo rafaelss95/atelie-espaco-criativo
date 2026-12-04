@@ -6989,13 +6989,13 @@ svg.product-art-live {
 
 .choice-toggle input {
   border: 0;
+  cursor: pointer;
   height: 100%;
   inset: 0;
   margin: 0;
   min-height: 0;
   opacity: 0;
   padding: 0;
-  pointer-events: none;
   position: absolute;
   width: 100%;
 }
@@ -7020,7 +7020,6 @@ svg.product-art-live {
   justify-content: center;
   min-height: 2.75rem;
   min-width: 2.75rem;
-  pointer-events: none;
   transition:
     transform 0.22s var(--ease-spring),
     background-color 0.22s ease,
