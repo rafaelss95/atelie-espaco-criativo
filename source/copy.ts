@@ -201,50 +201,28 @@ export const copy = copyWithTokens({
   },
   text: {
     aboutMileneImageAlt: "Milene, do Ateliê Espaço Criativo, segurando uma lembrança com flores",
-    aboutUsBannerCraftsmanship:
-      "Cada laço amarrado à mão, cada aplique 3D em camadas e cada escolha de papel são pensados para encantar os olhos das crianças e emocionar quem você ama.",
-    aboutUsBannerInstagramBody:
-      ", você acompanha os bastidores, a montagem cuidadosa de cada kit e as caixas que viajam para famílias em todos os estados do Brasil.",
     aboutUsBannerInstagramLead: "No perfil ",
-    aboutUsBannerLeadBody:
-      " nasceu da paixão por celebrar a vida nos detalhes. Acreditamos que uma festa de aniversário, um batizado ou um chá revelação não é apenas um evento no calendário: é um capítulo inesquecível na história de uma família.",
     aboutUsBannerLeadPrefix: "O ",
     aboutUsBannerPhotoAlt: "Quem somos — faixa com foto de fundo",
     aboutUsCirclePhotoAlt: "Quem somos — foto em círculo",
-    aboutUsCraftsmanshipParagraph:
-      "\n            Cada laço amarrado à mão, cada aplique 3D em camadas e cada escolha de papel são pensados para encantar os olhos das crianças e emocionar quem você ama.\n          ",
     aboutUsEmoji: "💖 Quem Somos",
     aboutUsHeading: "Quem Somos",
-    aboutUsInstagramBody:
-      ", você acompanha os bastidores, a montagem cuidadosa de cada kit e as caixas que viajam para famílias em todos os estados do Brasil.\n          ",
     aboutUsInstagramLeadPrefix: "\n            No nosso perfil ",
     aboutUsLeftPhotoAlt: "Quem somos — foto à esquerda",
     aboutUsMileneCaption: "Milene, do Ateliê Espaço Criativo",
     aboutUsNavLabel: "Quem somos",
     aboutUsStoryHeading: "A história por trás do Ateliê Espaço Criativo",
-    aboutUsStoryLeadBody:
-      " nasceu da paixão por celebrar a vida nos detalhes. Acreditamos que uma festa de aniversário, um batizado ou um chá revelação não é apenas um evento no calendário: é um capítulo inesquecível na história de uma família.\n          ",
     aboutUsStoryLeadPrefix: "\n            O ",
     addKitOrThemeToSendToast: "Monte um tema ou adicione um kit para enviar.",
     addToCartButton: " Adicionar ao carrinho",
     addressComplementFieldLabel: "Complemento",
     addressNumberFieldLabel: "Número",
     addressReferenceFieldLabel: "Ponto de referência",
-    adventureKitCarouselImageAlt:
-      "Kit Festa Aventura 3D com maletinha azul, leãozinho e bússola dourada",
     adventureKitCarouselThemes: "Safari, Heróis, Dinossauros",
     adventureKitCarouselTitle: "Aventura 3D",
-    adventurePartyKitDescription:
-      "Safari, Fundo do Mar, Dinossauros, Heróis, Carros ou Futebol com recortes especiais em camadas 3D e cores vibrantes.",
     adventurePartyKitDifferentialDetail: " Nome, idade e o personagem favorito",
-    adventurePartyKitImageAlt:
-      "Kit safari para menino com maletinha 3D azul, leãozinho com coroa, caixa milk e bússola dourada",
     adventurePartyKitIncludesDetail: " Papel Offset 180g/240g com apliques em relevo",
     adventurePartyKitPageTitle: "Kit Festa Aventura 3D | Ateliê Espaço Criativo",
-    adventurePartyKitPiecesAverage:
-      " Em média, a cada 4 peças: 1 Caixa Milk, 1 Cone/Pirâmide, 1 Maletinha e 1 Cubo 3D",
-    adventurePartyKitSeoDescription:
-      "Kit Festa Aventura 3D: Safari, Fundo do Mar, Dinossauros, Heróis, Carros ou Futebol com recortes especiais em camadas 3D e cores vibrantes. Peça no WhatsApp. Envio para todo o Brasil.",
     adventurePartyKitTitle: "Kit Festa Aventura 3D",
     ageLabel: "Idade",
     agePlaceholderExample: "Ex.: 5 anos",
@@ -269,24 +247,14 @@ export const copy = copyWithTokens({
     backgroundGoldLabel: "Fundo dourado",
     backgroundLilacLabel: "Fundo lilás",
     backgroundPinkLabel: "Fundo rosa",
-    baptismAndRevealSectionDescription:
-      "Acabamento delicado em branco, dourado e tons pastel para momentos únicos da família.",
     baptismAndRevealSectionTitle: "Batizado & Chá Revelação",
     baptismAndRevealSectionTitleAlt: "Batizados & Chá Revelação",
     baptismCategoryFilter: "🕊️ Batizado",
     baptismGoldWhiteDetails: "Detalhes em dourado e branco",
     baptismKeepsakesCardTitle: "Lembrancinhas Batizado",
-    baptismKeepsakesDescription:
-      "Delicadeza em branco, off-white e dourado lamicote com aplique 3D do Espírito Santo, asas em relevo, tercinho decorativo e laço nobre.",
     baptismKeepsakesDifferentialDetail: " Nome do bebê, a data e a mensagem",
     baptismKeepsakesFinishingDetail: " Papel dourado espelhado lamicote, pérolas e fita de cetim",
-    baptismKeepsakesImageAlt:
-      "Caixa capela de batizado em marfim e dourado com pomba do Espírito Santo, tercinho de pérolas, asas de anjo e renda",
     baptismKeepsakesPageTitle: "Kit Lembrancinhas Batizado & Anjinho | Ateliê Espaço Criativo",
-    baptismKeepsakesPiecesAverage:
-      " Em média, a cada 3 peças: 1 Caixa Anjinho, 1 Caixa Capela e 1 Porta‑Amêndoas/Bem‑Casado",
-    baptismKeepsakesSeoDescription:
-      "Kit Lembrancinhas Batizado & Anjinho: Delicadeza em branco, off-white e dourado lamicote com aplique 3D do Espírito Santo, asas em relevo, tercinho decorativo e laço nobre. Peça no WhatsApp. Envio para todo o Brasil.",
     baptismKeepsakesTitle: "Kit Lembrancinhas Batizado & Anjinho",
     baptismKitCarouselImageAlt: "Kit Lembrancinhas Batizado e Anjinho em marfim e dourado",
     baptismKitCarouselSubtitle: "Capela, anjinho e padrinhos",
@@ -307,8 +275,6 @@ export const copy = copyWithTokens({
     boysAndGirlsCollection: "Meninos & Meninas",
     boysEmojiFilter: "👦 Meninos",
     boysPartyKitCardTitle: "Kit Festa Meninos",
-    boysThemesSectionDescription:
-      "Personalizados criativos para aniversários temáticos, safari, fundo do mar, heróis e muito mais.",
     boysThemesSectionTitle: "Temas Infantis Meninos",
     brazilLabel: "Brasil",
     brazilShippingBadge: "ENVIOS BRASIL",
@@ -320,31 +286,19 @@ export const copy = copyWithTokens({
     bucketFunKitImageAlt: "Kit diversão no balde com brinquedos e etiqueta",
     bucketFunKitIncludesDetail: " Balde, etiqueta e itens de diversão",
     bucketFunKitPageTitle: "Kit Diversão no Balde | Ateliê Espaço Criativo",
-    bucketFunKitSeoDescription:
-      "Kit Diversão no Balde: Balde com brincadeiras para a criança levar para casa. Peça no WhatsApp. Envio para todo o Brasil.",
     bucketFunKitTitle: "Kit Diversão no Balde",
     budgetHeading: "Orçamento",
     buildFavoriteCombination: "Monte a sua combinação favorita",
     buildYourThemeEmoji: "🎨 Monte seu tema",
     buildYourThemeHeading: "Arraste, combine e crie o seu kit",
     buildYourThemeNavLabel: "Monte seu tema",
-    buildYourThemeSubtitle:
-      "Escolha os elementos, arraste para a mesa e monte a composição do seu jeito. Depois envie a prévia para o nosso ",
     buildYourThemeTeamSuffix: ". Nossa equipe transforma em arte final.",
     buttonLinkEaseBezier: "button, a",
-    cakeTableComboDescription:
-      "Pensado para preencher e decorar toda a mesa do bolo com variedade de alturas, formatos e personagens em 3D.",
     cakeTableComboDifferentialDetail: " Qualquer tema sob medida",
     cakeTableComboFinishingDetail: " Fitas coordenadas + tags em camadas 3D",
-    cakeTableComboImageAlt:
-      "Combo de mesa completa para meninos com caixa pirâmide de balão de ar quente, caixa cúbica e caixa hexagonal",
     cakeTableComboPageTitle: "Combo Mesa Completa | Ateliê Espaço Criativo",
-    cakeTableComboPiecesAverage:
-      " A cada 5 peças: 1 Milk, 1 Pirâmide, 1 Hexagonal, 1 Sacolinha e 1 Porta‑Tubete",
     cakeTableComboPriceNow: "R$ 109",
     cakeTableComboPriceWas: "R$ 119",
-    cakeTableComboSeoDescription:
-      "Combo Mesa Completa: Pensado para preencher e decorar toda a mesa do bolo com variedade de alturas, formatos e personagens em 3D. Peça no WhatsApp. Envio para todo o Brasil.",
     cakeTableComboTitle: "Combo Mesa Completa",
     calculateShippingButton: "Calcular frete",
     calculateShort: "Calcular",
@@ -352,13 +306,7 @@ export const copy = copyWithTokens({
     callOnWhatsAppButton: "\n        Chamar no WhatsApp ({whatsapp})\n      ",
     cartCheckoutWhatsAppGreeting: "Olá, Ateliê Espaço Criativo! Quero pedir estes kits:",
     cartClearedToast: "Carrinho limpo",
-    cartDecreaseQuantityButtonHtml:
-      '<button type="button" data-action="dec" aria-label="Diminuir quantidade de peças" data-tip="Diminuir">−</button>',
-    cartIncreaseQuantityButtonHtml:
-      '<button type="button" data-action="inc" aria-label="Aumentar quantidade de peças" data-tip="Aumentar">+</button>',
     cartIsEmptyMessage: "O carrinho está vazio",
-    cartItemCopyHtml:
-      '<div class="cart-item-copy"><strong></strong><span class="cart-prices"><span class="cart-unit"></span><span class="cart-line"></span></span><span class="cart-person"></span></div>',
     cartItemThumbnailHtml: '<img class="cart-thumb" alt="">',
     cartKitPlural: "kits",
     cartKitSingular: "kit",
@@ -372,8 +320,6 @@ export const copy = copyWithTokens({
     cartMessageUnitPricePrefix: "Valor por peça: ",
     cartMessageWithObservations: "Com observações",
     cartQuantityWrapperHtml: '<div class="cart-quantity">',
-    cartRemoveItemButtonHtml:
-      '<button type="button" class="cart-remove" data-action="remove">Remover</button>',
     cartScopeFirstSpanSelector: ":scope > span:first-child",
     cartStrikePriceHtml: '<span class="price-strike"></span><strong></strong>',
     cartSummaryAgePrefix: "Idade: ",
@@ -384,13 +330,9 @@ export const copy = copyWithTokens({
     cartSummaryZipPrefix: "CEP: ",
     cartTotalLabel: "Total",
     cartTotalRowHtml: '<span>Total</span><span class="cart-total-values"></span>',
-    catalogHeroSubtitle:
-      "Kits de festa, batizado, chá revelação e montagem. Escolha o kit e peça no WhatsApp.",
     catalogNavLabel: "Catálogo",
     catalogNavSecondaryLabel: " Catálogo",
     catalogPageTitle: "Catálogo | Ateliê Espaço Criativo",
-    catalogSeoDescription:
-      "Catálogo do Ateliê Espaço Criativo: kits de festa, sacolinhas, batizado, chá revelação e montagem. Escolha o kit e peça no WhatsApp. Envio para todo o Brasil.",
     categoryBaptismUpper: "BATIZADO",
     categoryBoysUpper: "MENINOS",
     categoryGirlsUpper: "MENINAS",
@@ -404,8 +346,8 @@ export const copy = copyWithTokens({
     clearAllButton: " Limpar tudo",
     clipboardInsetShadow: "0px 0px -8% 0px",
     closeButton: "Fechar",
-    closeGlyphMark: "✕",
     closeCartAriaLabel: "Fechar carrinho",
+    closeGlyphMark: "✕",
     closeMenuAriaLabel: "Fechar menu",
     collectionKidsPartiesNumber: "01 / Festas Infantis",
     collectionPracticalityNumber: "03 / Praticidade",
@@ -417,8 +359,6 @@ export const copy = copyWithTokens({
     colorLilac: "Lilás",
     colorPink: "Rosa",
     colorWordPrefix: "Cor ",
-    coloringKitDescription:
-      "Kit de colorir com desenhos no tema da festa e giz, para a criança se divertir na festa ou levar para casa.",
     coloringKitEmoji: "🖍️ Kit de Colorir",
     coloringKitFinishingDetail: "Impressão em alta definição",
     coloringKitHeading: "Kit de Colorir",
@@ -429,17 +369,13 @@ export const copy = copyWithTokens({
     contactUsOnWhatsAppAriaLabel: "Falar conosco no WhatsApp",
     copiedToast: "Copiado",
     couponAppliedMessage: "Cupom aplicado",
-    couponFloatingPlaceholder: " ",
-    couponAppliedPriceHtml:
-      '<span class="price-strike"></span><strong class="coupon-now"></strong><span class="coupon-off">5% de desconto</span>',
     couponDiscountPercentSuffix: " (5%)",
     couponDoesNotMatchToast: "O cupom digitado não confere.",
+    couponFloatingPlaceholder: " ",
     couponLabel: "Cupom",
     cssSummarySelector: "summary ~ *",
     curationByOccasionHeading: "Curadoria por ocasião",
     currencyPrefix: "R$ ",
-    customBackgroundColorInputHtml:
-      '<input type="color" value="#f9c3d6" aria-label="Outra cor de fundo"><span class="color-custom-face" aria-hidden="true"></span><span class="color-hex">#F9C3D6</span>',
     customBackgroundColorLabel: "Outra cor de fundo",
     customCollectionsHeading: "Coleções sob medida",
     customColorOption: "Outra cor",
@@ -449,51 +385,25 @@ export const copy = copyWithTokens({
     defaultPrimaryColorHex: "#E2588A",
     designOption1ContactCta: "Falar com o Ateliê",
     designOption1FollowerCount: "✨ +12,4 mil seguidores apaixonados por festas",
-    designOption1HeroDescription:
-      "Criamos lembrancinhas personalizadas, kits montagem, mimos para batizado e chá revelação com acabamento artesanal e envio seguro para todo o Brasil.",
-    designOption1HeroIllustrationAlt:
-      "Ilustração de caixinhas personalizadas, laços, balões em tons pastel rosa, azul e dourado",
     designOption1PageTitle: "Opção 1 · Doce Festa Pastel | Ateliê Espaço Criativo",
     designOption1PortfolioCta: "Ver Portfólio",
     designOption1StoreName: "Ateliê Espaço Criativo ",
-    designOption1Tagline:
-      "🎈 Lembrancinhas personalizadas • 🚚 Enviamos para todo o Brasil • 📲 WhatsApp: {whatsapp}",
     designOption1WhatsAppBudgetButton: "\n        Orçamento no WhatsApp\n      ",
-    designOption2FeaturedTestimonial:
-      "“Chegou tudo perfeito, muito bem embalado e ainda mais lindo pessoalmente. Transformou a festa do meu filho!”",
-    designOption2HeroDescription:
-      "Curadoria artesanal em lembrancinhas personalizadas para aniversários infantis, batizados, chá revelação e kits montagem enviados para todo o Brasil.",
     designOption2PageTitle: "Opção 2 · Editorial Boutique & Ouro | Ateliê Espaço Criativo",
     designOption2ShowcaseIllustrationAlt: "Vitrine ilustrada do Ateliê",
     designOption2StoreNameBlock: "\n      Ateliê Espaço Criativo\n      ",
-    designOption2Tagline:
-      "Ateliê Espaço Criativo • Lembrancinhas Personalizadas • Enviamos para todo o Brasil",
-    designOption3HeroTagline:
-      "Lembrancinhas Personalizadas • Transformamos festas em memórias inesquecíveis 🎈🎉 • 🚚 Enviamos para todo o Brasil • 📲 WhatsApp: {whatsapp}",
     designOption3PageTitle: "Opção 3 · Vitrine Instagram-First | Ateliê Espaço Criativo",
-    detailsTransitionCss:
-      "height 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), padding 0.32s ease, margin 0.32s ease",
     differentialLabel: "Diferencial:",
     downloadImageButton: " Baixar imagem",
     downloadingImageToast: "Baixando imagem...",
     dragElementsHere: "Arraste os elementos para cá",
-    dragToBoardInstructions:
-      "Arraste para a mesa ou toque para adicionar. No celular, segure e arraste.",
     easeOutSoftBezier: "cubic-bezier(0.16, 1, 0.3, 1)",
     easyAssemblyKitCardTitle: "Kit Montagem Fácil",
-    easyAssemblyKitDescription:
-      "Como no destaque “Montando kit” do nosso Instagram: as peças vão impressas, recortadas e vincadas para você dobrar e colar com praticidade!",
     easyAssemblyKitDifferentialDetail: " Disponível em qualquer tema infantil ou batizado",
-    easyAssemblyKitImageAlt:
-      "Kit montagem fácil: molde de caixa vincado e cortado, tesoura, cola, apliques e caixa pronta montada",
     easyAssemblyKitIncludesDetail: " Peças impressas, recortadas e vincadas",
     easyAssemblyKitPageTitle: "Kit Montagem Fácil: Monte em Casa | Ateliê Espaço Criativo",
-    easyAssemblyKitPiecesAverage:
-      " A cada peça: 1 caixa pré‑cortada e vincada, com apliques 3D e laço",
     easyAssemblyKitPriceNow: "R$ 49",
     easyAssemblyKitPriceWas: "R$ 59",
-    easyAssemblyKitSeoDescription:
-      "Kit Montagem Fácil: Monte em Casa: Como no destaque “Montando kit” do nosso Instagram: as peças vão impressas, recortadas e vincadas para você dobrar e colar com praticidade! Peça no WhatsApp. Envio para todo o Brasil.",
     easyAssemblyKitTitle: "Kit Montagem Fácil: Monte em Casa",
     easyHomeAssembly: "Prático para montar em casa",
     emptyBoardNothingToClearToast: "Não há desenho no quadro para limpar.",
@@ -509,33 +419,16 @@ export const copy = copyWithTokens({
     eventDateFormatHint: "Use o formato dd/mm/aaaa.",
     eventDateLabel: "Data do evento",
     eventDatePlaceholder: "dd/mm/aaaa",
-    exactModelCountsWhatsAppNote: "A quantidade exata de cada modelo vai na mensagem do WhatsApp.",
     explorePortfolioButton: "Explorar Portfólio",
-    faqAnyThemeAnswer:
-      "Pode. A arte é exclusiva para o seu tema, em papel offset 180g. A gente não copia arte pronta. No formulário, você conta o tema, a paleta, os elementos, e manda foto da decoração e das referências.",
     faqAnyThemeQuestion: "Posso escolher qualquer tema?",
-    faqArtApprovalAnswer:
-      "Sim. A arte só é feita depois da entrada, e a gente envia 5 dias após os 50%. Confere nomes e detalhes antes de aprovar. A produção só começa com o seu ok. Se a resposta atrasar, o prazo de produção também atrasa.",
     faqArtApprovalQuestion: "Eu aprovo a arte antes da produção?",
-    faqCancellationAnswer:
-      "Até 10 dias antes da entrega combinada, dá para cancelar e pedir a devolução. A gente devolve 30% da entrada. Se a arte já foi feita e aprovada, a entrada não volta.",
     faqCancellationQuestion: "E se a festa for cancelada?",
     faqEmoji: "❓ Dúvidas frequentes",
-    faqOrderAnswer:
-      "Conta a data da festa e quais itens você quer. A gente manda o orçamento. O pedido só fica confirmado quando chega o comprovante do pagamento: orçamento não reserva a data. Depois desse pagamento, a gente envia um formulário com os dados para criar a arte.",
     faqOrderQuestion: "Como faço o pedido?",
-    faqPaymentAnswer:
-      "A entrada é 50%, e os outros 50% ficam para depois da aprovação da arte. Pedido abaixo de R$ 150 é pago inteiro antes. Pagamento total antecipado tem 4% de desconto. Aceitamos Pix e Mercado Pago; no cartão entra a taxa da operadora. A gente só entrega com o pagamento completo.",
     faqPaymentQuestion: "Como funciona o pagamento?",
-    faqProductionTimeAnswer:
-      "A encomenda precisa ser feita com no mínimo 20 dias antes da data de entrega ou envio, e a vaga depende da agenda. O prazo começa no dia em que a entrada é confirmada. A arte sai 5 dias depois do pagamento dos 50%. A produção só começa quando você aprova a arte.",
     faqProductionTimeQuestion: "Quanto tempo leva para produzir?",
     faqSectionHeading: "Tudo o que você precisa saber antes de pedir",
-    faqShippingBrazilAnswer:
-      "Sim. Valor e prazo do frete seguem o CEP. Pedido enviado pelos Correios é pago 100% antes. Depois que a caixa sai, atraso dos Correios não fica com a gente. Algumas caixas vão desmontadas, com fundo de encaixe e fáceis de montar.",
     faqShippingBrazilQuestion: "Vocês enviam para todo o Brasil?",
-    faqStudioLocationAnswer:
-      "No Condomínio Eucaliptos, Avenida Tancredo Neves, 131, Ponto Novo, Aracaju, SE. A retirada é de segunda a sexta, com hora marcada, combinada na confirmação do pedido.",
     faqStudioLocationQuestion: "Onde fica o ateliê?",
     featuredBadge: "★ Destaque",
     featuredCollectionsFragment: " coleções em destaque",
@@ -554,44 +447,26 @@ export const copy = copyWithTokens({
     followersWordFragment: " seguidores",
     footerStoreName: "Ateliê Espaço Criativo",
     forThePartyPill: "Para a festa",
-    fullPartyKitsDescription:
-      "Aniversário, batizado, chá revelação e montagem em casa. Escolha o modelo, veja o que entra e peça com o nome da criança.",
     fullPartyKitsHeading: "Kits para a festa inteira",
     genderBoy: "Menino",
     genderGirl: "Menina",
     genderLabel: "Gênero",
     genderRevealBearsDifferentialDetail: " Nomes do bebê e o par de cores da revelação",
     genderRevealBearsFinishingDetail: " Papel colorido e apliques em camadas",
-    genderRevealBearsImageAlt:
-      "Chá revelação com caixas rosa e azul, ursinho de pelúcia 3D segurando coração dourado com interrogação e balões",
-    genderRevealBearsKitDescription:
-      "Combinação delicada em rosa e azul pastel (ou verde-menta e dourado) com ursinhos 3D para decorar a mesa da revelação.",
     genderRevealBearsKitTitle: "Kit Chá Revelação Ursinhos Pastel",
     genderRevealBearsPageTitle: "Kit Chá Revelação Ursinhos Pastel | Ateliê Espaço Criativo",
-    genderRevealBearsPiecesAverage:
-      " Em média, a cada 2 peças: 1 caixa temática Menina e 1 caixa temática Menino",
-    genderRevealBearsSeoDescription:
-      "Kit Chá Revelação Ursinhos Pastel: Combinação delicada em rosa e azul pastel (ou verde-menta e dourado) com ursinhos 3D para decorar a mesa da revelação. Peça no WhatsApp. Envio para todo o Brasil.",
     genderRevealCategoryFilter: "🧸 Chá Revelação",
     genderRevealNavShort: "Chá revelação",
     girls3dWithBow: "Personalizados 3D com laço",
     girlsEmojiFilter: "👧 Meninas",
-    girlsKitsSectionDescription:
-      "Caixinhas milk, pirâmide, sacolinhas e apliques 3D com laços acetinados e detalhes dourados.",
     girlsKitsSectionTitle: "Kits & Lembrancinhas Meninas",
     girlsPartyKitCardTitle: "Kit Festa Meninas",
     goToHomeLink: "Ir para o início",
     godparentBoxDifferentialDetail: " Nome dos padrinhos, do bebê e o convite",
     godparentBoxFinishingDetail: " Moldura em dourado lamicote e impressão na tampa",
-    godparentBoxImageAlt:
-      "Caixa de padrinhos aberta, com tampa personalizada, brasão dourado, vela, tercinho, laço de cetim e selo de cera",
     godparentBoxIncludesDetail: " Caixa estruturada + berço interno + laço de cetim + brasão 3D",
     godparentBoxPageTitle: "Caixa Especial Convite / Lembrança Padrinhos | Ateliê Espaço Criativo",
     godparentBoxPriceNow: "R$ 69",
-    godparentBoxSeoDescription:
-      "Caixa Especial Convite / Lembrança Padrinhos: Caixa estruturada com mensagem interna na tampa, divisórias personalizadas e brasão dourado para convidar ou homenagear padrinhos. Peça no WhatsApp. Envio para todo o Brasil.",
-    godparentInvitationBoxDescription:
-      "Caixa estruturada com mensagem interna na tampa, divisórias personalizadas e brasão dourado para convidar ou homenagear padrinhos.",
     godparentInvitationBoxTitle: "Caixa Especial Convite / Lembrança Padrinhos",
     handmadeFavorsTagline: "Mimos feitos à mão para cada celebração",
     handmadeInStudioBadge: "FEITO À MÃO NO ATELIÊ",
@@ -609,15 +484,9 @@ export const copy = copyWithTokens({
     homeHeroArtApprovalHighlight: "sua arte aprovada antes da produção",
     homeHeroEyebrow: "🎉 Lembrancinhas 3D feitas à mão • Envio para todo o Brasil",
     homeHeroLeadClosing: " em poucos minutos.\n        ",
-    homeHeroLeadMiddle:
-      "\n          Kits personalizados para aniversários, batizados e chá revelação, com a ",
     homeHeroLeadPrefix: "Transformamos festas em ",
     homeHeroLeadSuffix: ", acabamento 3D e envio protegido para todo o país. Peça no ",
     homeHeroMemorableMemories: "memórias inesquecíveis",
-    homePageTitle:
-      "Ateliê Espaço Criativo | Lembrancinhas Personalizadas • Envio para todo o Brasil",
-    homeSeoDescription:
-      "Ateliê Espaço Criativo (@{instagram}): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
     howWeFulfillOrdersHeading: "Como produzimos as encomendas",
     imageDownloadedToast: "Imagem baixada.",
     imageGenerationFailedToast: "Não consegui gerar a imagem. Tente de novo.",
@@ -627,13 +496,9 @@ export const copy = copyWithTokens({
     instagramFilterFinishingDetail: " Arte aprovada com você antes de publicar",
     instagramFilterIncludesDetail: " Filtro personalizado com nome e tema",
     instagramFilterPrice: "R$ 29",
-    instagramFilterProductDescription:
-      "Um filtro com o tema da festa para as fotos dos convidados.",
     instagramFilterProductTitle: "Filtro personalizado para o Instagram",
     instagramFiltersEmoji: "📷 Instagram",
     instagramFiltersPageTitle: "Filtros do Instagram | Ateliê Espaço Criativo",
-    instagramFiltersSeoDescription:
-      "Filtros do Instagram: Um filtro com o tema da festa para as fotos dos convidados. Peça no WhatsApp. Envio para todo o Brasil.",
     instagramFiltersTitle: "Filtros do Instagram",
     instagramFollowersAriaSuffix: "seguidores no Instagram",
     instagramFollowersLine: "@{instagram} • 12,4 mil seguidores",
@@ -641,14 +506,11 @@ export const copy = copyWithTokens({
     instagramHighlightsHeading: "Destaques do Instagram",
     instagramLabel: "Instagram",
     instagramPlaceholder: "{instagram}",
-    interactiveCatalogDescription:
-      "Escolha o tema, clique no modelo desejado e envie sua mensagem pronta direto para o WhatsApp do Ateliê.",
     interactiveCatalogHeading: "Catálogo Interativo & Orçamento Rápido",
     interactiveElementsSelector: "button, input, a, textarea",
     invalidCouponMessage: "Cupom inválido",
     itemRemovedToast: "Item removido",
-    kidsPartiesCollectionDescription:
-      "Papelaria personalizada em camadas, apliques em relevo e paleta pensada para harmonizar com a mesa principal.",
+    keepsakesCategoryFilter: "🎀 Lembrancinhas",
     kitPreviewLabel: "Prévia do kit",
     kitsInMotionSectionLabel: "Kits em movimento",
     labelColonSuffix: ": ",
@@ -664,22 +526,12 @@ export const copy = copyWithTokens({
     littleBoxesIncludesDetail: " Caixinhas coordenadas para a mesa",
     littleBoxesPageTitle: "Caixinhas | Ateliê Espaço Criativo",
     littleBoxesProductName: "Caixinhas",
-    littleBoxesSeoDescription:
-      "Caixinhas: Caixinhas em formatos diferentes, no tema que você escolher. Peça no WhatsApp. Envio para todo o Brasil.",
     luxuryBoxIllustrationAlt: "Caixa de luxo com laço dourado e tags personalizadas",
-    luxuryPartyKitDescription:
-      "Jardim Encantado, Princesas, Bailarina ou Borboletas com apliques em camadas 3D, laço de cetim e detalhes em dourado lamicote.",
     luxuryPartyKitFinishingDetail: " Nome, idade e tema entram na arte",
-    luxuryPartyKitImageAlt:
-      "Conjunto de caixas 3D para festa de menina em rosa pastel, com laço de cetim, medalhão dourado e apliques de borboleta",
     luxuryPartyKitIncludesDetail: " Papel Offset 180g/240g + laço acetinado + meia‑pérola",
     luxuryPartyKitPageTitle: "Kit Festa Luxo 3D | Ateliê Espaço Criativo",
-    luxuryPartyKitPiecesAverage:
-      " Em média, a cada 4 peças: 1 Caixa Milk, 1 Pirâmide, 1 Sushi e 1 Porta‑Bis Duplo",
     luxuryPartyKitPriceNow: "R$ 89",
     luxuryPartyKitPriceWas: "R$ 99",
-    luxuryPartyKitSeoDescription:
-      "Kit Festa Luxo 3D: Jardim Encantado, Princesas, Bailarina ou Borboletas com apliques em camadas 3D, laço de cetim e detalhes em dourado lamicote. Peça no WhatsApp. Envio para todo o Brasil.",
     luxuryPartyKitTitle: "Kit Festa Luxo 3D",
     madeByYouFinishedByUs: "Feito por você • Finalizado por nós",
     madeToOrder: "Sob encomenda",
@@ -690,8 +542,6 @@ export const copy = copyWithTokens({
     magicSlateImageAlt: "Lousa mágica com moldura personalizada",
     magicSlateIncludesDetail: " Lousa com moldura e caneta",
     magicSlatePageTitle: "Lousa Mágica | Ateliê Espaço Criativo",
-    magicSlateSeoDescription:
-      "Lousa Mágica: Lousa para desenhar e apagar, com moldura no tema da criança. Peça no WhatsApp. Envio para todo o Brasil.",
     magicSlateTitle: "Lousa Mágica",
     mainNavigationAriaLabel: "Navegação principal",
     marqueeSelectHint: "Arraste no fundo do quadro para selecionar vários.",
@@ -701,21 +551,14 @@ export const copy = copyWithTokens({
     menuTooltip: "Menu",
     messageOnArtLabel: "Recado na arte",
     messageOnBoardLabel: "Recado",
-    keepsakesCategoryFilter: "🎀 Lembrancinhas",
     mostOrderedBadge: "★ Mais pedido",
     movieNightEmoji: "🎬 Cinema",
-    movieNightKitDescription:
-      "Caixa de pipoca, ticket e copo para a sessão em casa, no tema da festa.",
     movieNightKitDifferentialDetail: " A criança monta a sessão com o tema que você escolher",
     movieNightKitFinishingDetail: " Papel firme e impressão nítida",
     movieNightKitImageAlt: "Kit cineminha com caixa de pipoca, ticket e copo",
     movieNightKitIncludesDetail: " Caixa de pipoca, ticket e copo personalizados",
     movieNightKitPageTitle: "Kit Cineminha | Ateliê Espaço Criativo",
-    movieNightKitSeoDescription:
-      "Kit Cineminha: Caixa de pipoca, ticket e copo para a sessão em casa, no tema da festa. Peça no WhatsApp. Envio para todo o Brasil.",
     movieNightKitTitle: "Kit Cineminha",
-    multiSelectModifierHint:
-      "No Mac, Option (⌥) + clique marca ou desmarca cada elemento. No Windows e no Linux, use Alt + clique.",
     nameLabel: "Nome",
     namePlaceholderExample: "Ex.: Helena",
     nationalShippingFragment: " envio nacional",
@@ -754,33 +597,23 @@ export const copy = copyWithTokens({
     partiesBecomeMemoriesTagline: "Festas que viram memórias",
     partyBagsDifferentialDetail: " Qualquer tema da festa",
     partyBagsFinishingDetail: " Impressão alta definição + laço duplo e ilhós",
-    partyBagsImageAlt:
-      "Sacolinhas de luxo personalizadas em rosa com alças de cetim, tag dourada em relevo e papel de seda",
     partyBagsIncludesDetail: " Sacolinha personalizada com alça de cetim e tag 3D",
-    partyBagsKitDescription:
-      "Sacolinhas estruturadas ideais para lembrancinha de saída com guloseimas, brinquedos ou kit de colorir no tema da festa.",
     partyBagsKitTitle: "Kit Sacolinhas Personalizadas",
     partyBagsPageTitle: "Kit Sacolinhas Personalizadas | Ateliê Espaço Criativo",
     partyBagsPriceNow: "R$ 79",
-    partyBagsSeoDescription:
-      "Kit Sacolinhas Personalizadas: Sacolinhas estruturadas ideais para lembrancinha de saída com guloseimas, brinquedos ou kit de colorir no tema da festa. Peça no WhatsApp. Envio para todo o Brasil.",
     partyDateFieldLabel: "Data da festa",
     partyFavoritesHeading: "Os favoritos das festas",
     pastelPinkBlueOrBears: "Rosa & azul pastel ou ursinhos",
     perPieceAriaSuffix: " por peça",
     perPieceSuffix: " por peça",
-    personalizedPartyFavors: "Lembrancinhas Personalizadas",
-    personalizedServiceDescription:
-      "Conte para nós o tema, a data do evento e a quantidade desejada. Respondemos rapidinho pelo WhatsApp!",
-    personalizedServiceHeading: "Atendimento Personalizado",
-    personalizedServiceQuestion: "Vamos montar o kit perfeito para a sua festa?",
     personalizationPreviewPlaceholderAge: "1 ano",
     personalizationPreviewPlaceholderName: "Nome aqui",
+    personalizedPartyFavors: "Lembrancinhas Personalizadas",
+    personalizedServiceHeading: "Atendimento Personalizado",
+    personalizedServiceQuestion: "Vamos montar o kit perfeito para a sua festa?",
     piecePluralSuffix: " peças",
     pieceQuantityLabel: "Quantidade de peças",
     pieceSingularSuffix: " peça",
-    piggyBankDescription:
-      "Cofrinho com etiqueta no tema da festa, para a criança guardar as moedinhas depois da festa.",
     piggyBankDifferentialDetail: "Uma lembrança que continua sendo usada depois da festa",
     piggyBankEmoji: "🐷 Cofrinho",
     piggyBankFinishingDetail: "Etiqueta impressa em alta definição",
@@ -795,8 +628,6 @@ export const copy = copyWithTokens({
     portfolioFilterBoys: "Meninos",
     portfolioFilterGenderReveal: "Chá Revelação",
     portfolioFilterGirls: "Meninas",
-    practicalityCollectionDescription:
-      "Receba em qualquer estado do Brasil com montagem prática, segura e suporte próximo pelo nosso WhatsApp.",
     priceFromWord: "de",
     pricePerPiecePrefix: "Preço por peça: ",
     pricePerWord: "por",
@@ -812,8 +643,6 @@ export const copy = copyWithTokens({
     productFieldLabel: "Produto",
     protectedShipping: "envio com proteção",
     pyramidBoxElementName: "Caixa Pirâmide",
-    quickOrderWhatsAppGreeting:
-      "Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.",
     realFeedbacksHeading: "Feedbacks reais",
     reelsAndFavorsCardsHeading: "Cards de Reels e Lembrancinhas",
     reelsAssemblyKitLabel: "Reels • Montando Kit",
@@ -829,8 +658,6 @@ export const copy = copyWithTokens({
     resizeHandleTop: "parte de cima",
     resizeHandleTopLeft: "canto superior esquerdo",
     resizeHandleTopRight: "canto superior direito",
-    sacredMomentsDescription:
-      "Lembrancinhas clássicas com detalhes em dourado, laços delicados e acabamento impecável para padrinhos e convidados.",
     severalModelsLabel: "Vários modelos",
     shareButton: "Compartilhar",
     shareKitGreeting: "Olá! Olha este kit: ",
@@ -839,8 +666,6 @@ export const copy = copyWithTokens({
     shippingAllBrazilShort: "Todo Brasil",
     shippingEstimateAndPrefix: " e R$ ",
     shippingEstimateBetweenPrefix: ": entre R$ ",
-    shippingEstimateDisclaimerSuffix:
-      ". É uma faixa por região do CEP, não o valor fechado do frete. Nós confirmamos no WhatsApp.",
     shippingEstimateForPrefix: "Estimativa para ",
     shippingNationwideSuffix: " • Envio para todo o Brasil",
     shippingRegionBahia: "Bahia",
@@ -858,8 +683,6 @@ export const copy = copyWithTokens({
     shopeeLabel: "Shopee",
     shopeeStoreAriaLabel: "Loja do Ateliê Espaço Criativo na Shopee (abre em nova aba)",
     shortcutsHeading: "Atalhos",
-    siteOrderWhatsAppGreeting:
-      "Olá, Ateliê Espaço Criativo! Vim pelo site e gostaria de fazer um pedido/orçamento:",
     skipToMainContent: "Pular para o conteúdo principal",
     socialNetworksLabel: "Redes",
     stateFieldLabel: "Estado",
@@ -868,31 +691,13 @@ export const copy = copyWithTokens({
     streetAddressFieldLabel: "Logradouro",
     studioInstagramAriaLabel: "Instagram do Ateliê Espaço Criativo",
     superPartyEmoji: "🎉 Super Festa",
-    superPartyKitDescription:
-      "Para festas completas! Escolha entre receber pronto para uso ou na versão Kit Montagem para economizar no envio.",
     superPartyKitDifferentialPrefix: " Arte exclusiva aprovada com você no ",
     superPartyKitFinishingDetail: " Papel firme, laços e apliques em camadas",
-    superPartyKitImageAlt:
-      "Super kit com cinco modelos de caixas 3D coordenadas sobre bandeja dourada",
     superPartyKitPageTitle: "Super Kit Festa Personalizada | Ateliê Espaço Criativo",
-    superPartyKitPiecesAverage:
-      " A cada 5 peças: 1 Milk, 1 Pirâmide, 1 Sushi, 1 Sacolinha e 1 Porta‑Bis",
     superPartyKitPriceNow: "R$ 139",
     superPartyKitPriceWas: "R$ 149",
-    superPartyKitSeoDescription:
-      "Super Kit Festa Personalizada: Para festas completas! Escolha entre receber pronto para uso ou na versão Kit Montagem para economizar no envio. Peça no WhatsApp. Envio para todo o Brasil.",
     superPartyKitTitle: "Super Kit Festa Personalizada",
     svgGradientTagNames: "radialGradient, linearGradient",
-    testimonialBodyAnaClara:
-      "“Eu tinha medo de errar o versículo da caixa. Eles mandaram a arte antes de produzir e ainda perguntaram se o dourado podia ser mais fechado. Ficou discreto, do jeito da igreja.”",
-    testimonialBodyCaio:
-      "“Mandei umas fotos da festa da prima e falei que queria rosa, mas sem parecer tudo igual. A Milene, de Aracaju, devolveu a arte com o nome da Olivia já na sacolinha, e a gente ajustou um detalhe antes de produzir. As crianças não largaram o kit.”",
-    testimonialBodyHelena:
-      "“Pedi a caixa de padrinhos da afilhada com o versículo que a madrinha escolheu. Explicaram com clareza o que dava para personalizar, e a caixa chegou com a data da missa impressa.”",
-    testimonialBodyLucia:
-      "“A revelação era na festa, então pedi uma arte azul e outra rosa. Eles deixaram as duas separadas e eu avisei qual usar. As caixinhas vieram com o nome certo.”",
-    testimonialBodyPedro:
-      "“Meu filho desenhou em cima na hora. A tinta saiu fácil, como tinham dito.”",
     testimonialMetaAnaClara: "Batizado • Ribeirão Preto/SP",
     testimonialMetaCaio: "Combo mesa • Itabaiana/SE",
     testimonialMetaDiego: "Sacolinhas • Rio de Janeiro/RJ",
@@ -922,10 +727,6 @@ export const copy = copyWithTokens({
     themeColorPaintsAllElements: "A cor pinta todos os elementos da mesa.",
     themeColorPaintsMultiSelection: "A cor pinta os elementos selecionados.",
     themeColorPaintsSelectedOnly: "A cor pinta só o elemento selecionado.",
-    themeDecreaseButtonHtml:
-      '<button type="button" data-action="dec" aria-label="Diminuir" data-tip="Diminuir">−</button>',
-    themeDeleteButtonHtml:
-      '<button type="button" data-action="delete" aria-label="Remover" data-tip="Remover"><span aria-hidden="true">✕</span></button>',
     themeDinosaur: "Dinossauro",
     themeElementBalloon: "Balão",
     themeElementBow: "Laço",
@@ -940,8 +741,6 @@ export const copy = copyWithTokens({
     themeGarden: "Jardim",
     themeHero: "Herói",
     themeIdleScaleRotate: "scale(0.55) rotate(-6deg)",
-    themeIncreaseButtonHtml:
-      '<button type="button" data-action="inc" aria-label="Aumentar" data-tip="Aumentar">+</button>',
     themeIntroScaleRotate: "scale(1) rotate(0deg)",
     themeLabel: "Tema",
     themeMessageBackgroundPrefix: "• Fundo: ",
@@ -952,23 +751,11 @@ export const copy = copyWithTokens({
     themePaletteLilacRose: "Lilás & Rosé",
     themePaletteNeutralGold: "Neutro & Ouro",
     themePalettePinkGold: "Rosa & Dourado",
-    themePreviewDisclaimer:
-      "A prévia é uma referência: nós ajustamos proporções, cores e acabamento antes de produzir. ",
     themePrincess: "Princesa",
     themeQuoteClosingLine: "Gostaria de receber o orçamento e a arte final personalizada.",
     themeRevealEaseBezier: "cubic-bezier(0.33, 0.04, 0.18, 1)",
     themeSafari: "Safari",
-    themeSvgCloudPath:
-      "M-16 8 C-16 0 -8 -2 -2 -8 L2 -14 L4 -8 C12 -8 18 -2 18 6 C18 12 10 12 8 8 L-6 8 C-8 14 -16 14 -16 8 Z",
-    themeSvgDecorStarPath:
-      "M0 -12 l2.4 6 6.2.6 -4.6 4 1.4 6.2 L0 1.2 -5.4 4.8 l1.4-6.2 -4.6-4 6.2-.6 Z",
-    themeSvgHeartPath:
-      "M0 -14 C12 -14 14 -8 14 0 C14 10 0 16 0 16 C0 16 -14 10 -14 0 C-14 -8 -12 -14 0 -14 Z",
     themeSvgHillPath: "M16 10 C28 2 30 16 18 18 C14 14 14 12 16 10 Z",
-    themeSvgLargeStarPath:
-      "M0 -6 l2.2 4.4 4.8.6 -3.6 3.2 1 4.8 L0 4.4 -4.4 6.8 l1-4.8 -3.6-3.2 4.8-.6 Z",
-    themeSvgMediumStarPath:
-      "M0 2 l1.6 3.4 3.6.4 -2.7 2.4.8 3.6 L0 10 l-3.3 1.8.8-3.6 -2.7-2.4 3.6-.4 Z",
     themeSvgMountainPath: "M-16 8 L-16 -2 L-8 4 L0 -10 L8 4 L16 -2 L16 8 Z",
     themeSvgSmallStarPath: "M0 -16 L5 -2 L-5 -2 Z",
     themeSvgTranslateScale: "translate(0 -30) scale(1.45)",
@@ -985,8 +772,6 @@ export const copy = copyWithTokens({
     tubeIncludesDetail: " Tubete com rótulo e tampa",
     tubePageTitle: "Tubete | Ateliê Espaço Criativo",
     tubeProductName: "Tubete",
-    tubeSeoDescription:
-      "Tubete: Tubete com tampa e rótulo no tema da festa, pronto para rechear. Peça no WhatsApp. Envio para todo o Brasil.",
     undoActionLabel: "Desfazer",
     undoButton: " Desfazer",
     unrecognizedZipCodeMessage: "Não reconheci esse CEP.",
@@ -1014,8 +799,5 @@ export const copy = copyWithTokens({
     ziplockBagIncludesDetail: " Saquinhos com fecho e etiqueta",
     ziplockBagPageTitle: "Saquinho Ziplock | Ateliê Espaço Criativo",
     ziplockBagPriceNow: "R$ 39",
-    ziplockBagSeoDescription:
-      "Saquinho Ziplock: Saquinho com fecho para guloseimas, com etiqueta no tema da festa. Peça no WhatsApp. Envio para todo o Brasil.",
-    ziplockBagTitle: "Saquinho Ziplock",
   },
 });
