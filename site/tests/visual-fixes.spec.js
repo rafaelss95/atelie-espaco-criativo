@@ -11,6 +11,7 @@ const RGB_CHANNEL_COUNT = 3;
 const RGB_CHANNEL_MAX = 255;
 const HTTP_OK_STATUS = 200;
 const SCROLL_SETTLE_MS = 200;
+const SCROLL_PROBE_MAX_IN_PIXELS = 1200;
 const FOOTER_VIEWPORT_WIDTH_TOLERANCE_IN_PIXELS = 2;
 const FOOTER_VIEWPORT_EDGE_TOLERANCE_IN_PIXELS = 2;
 const HEADER_CLEARANCE_TOLERANCE_IN_PIXELS = 2;
@@ -106,13 +107,13 @@ function catalogGridArtReady(expectedCount) {
 }
 
 async function waitForCatalogGridArt(page, expectedCount) {
-  await page.evaluate(() => {
-    const grid = document.querySelector(".products-grid");
-    grid?.scrollIntoView();
-    document.querySelectorAll(".products-grid img.product-art").forEach((image) => {
-      image.scrollIntoView();
-    });
-  });
+  const grid = page.locator("[data-part='products']");
+  await grid.scrollIntoViewIfNeeded();
+  const images = page.locator("[data-part='products'] img");
+  const imageCount = await images.count();
+  for (let index = 0; index < imageCount; index += 1) {
+    await images.nth(index).scrollIntoViewIfNeeded();
+  }
   await page.waitForFunction(catalogGridArtReady, expectedCount);
 }
 
@@ -1397,15 +1398,15 @@ test.describe("@visual-fixes", () => {
   });
   test("footer Instagram tooltip stays clear of the store name on desktop", async ({
     page,
-  }, testInformation) => {
-    test.skip(!testInformation.project.name.startsWith("desktop"), "desktop layout");
+  }, testCaseMetadata) => {
+    test.skip(!testCaseMetadata.project.name.startsWith("desktop"), "desktop layout");
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
     await page.goto("/");
     await scrollMainToBottom(page);
-    const footer = page.getByRole("contentinfo");
+    const footer = page.locator("[data-region='footer']");
     const instagramLink = footer.getByRole("link", {
       name: "Instagram do Ateliê Espaço Criativo",
     });
@@ -1426,8 +1427,8 @@ test.describe("@visual-fixes", () => {
   });
   test("catalog art and sticky filters stay below the fixed header when scrolled", async ({
     page,
-  }, testInformation) => {
-    test.skip(!testInformation.project.name.startsWith("desktop"), "desktop layout");
+  }, testCaseMetadata) => {
+    test.skip(!testCaseMetadata.project.name.startsWith("desktop"), "desktop layout");
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
@@ -1445,8 +1446,8 @@ test.describe("@visual-fixes", () => {
   });
   test("dark theme header toggle capsule keeps readable contrast", async ({
     page,
-  }, testInformation) => {
-    test.skip(!testInformation.project.name.endsWith("-dark"), "dark theme");
+  }, testCaseMetadata) => {
+    test.skip(!testCaseMetadata.project.name.endsWith("-dark"), "dark theme");
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
@@ -1520,7 +1521,7 @@ test.describe("@visual-fixes", () => {
       });
       await page.goto(url);
       await scrollMainToBottom(page);
-      const footer = page.getByRole("contentinfo");
+      const footer = page.locator("[data-region='footer']");
       await expect(footer).toBeVisible();
       const revealed = await page.evaluate(footerHasDataIn);
       expect(revealed).toBe(true);
@@ -1551,8 +1552,8 @@ test.describe("@visual-fixes", () => {
   });
   test("fixed floats stay low and leave the header brand clear on desktop home", async ({
     page,
-  }, testInformation) => {
-    test.skip(!testInformation.project.name.startsWith("desktop"), "desktop layout");
+  }, testCaseMetadata) => {
+    test.skip(!testCaseMetadata.project.name.startsWith("desktop"), "desktop layout");
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
@@ -1595,8 +1596,8 @@ test.describe("@visual-fixes", () => {
   });
   test("cart-edge sits on the right center on desktop and stays hidden on mobile", async ({
     page,
-  }, testInformation) => {
-    const desktop = testInformation.project.name.startsWith("desktop");
+  }, testCaseMetadata) => {
+    const desktop = testCaseMetadata.project.name.startsWith("desktop");
     const width = desktop ? DESKTOP_WIDTH_IN_PIXELS : PHONE_WIDTH_IN_PIXELS;
     const height = desktop ? DESKTOP_HEIGHT_IN_PIXELS : PHONE_HEIGHT_IN_PIXELS;
     await page.setViewportSize({ height, width });
@@ -1644,8 +1645,8 @@ test.describe("@visual-fixes", () => {
   });
   test("dark theme cards keep readable contrast on home and cofrinho", async ({
     page,
-  }, testInformation) => {
-    test.skip(!testInformation.project.name.endsWith("-dark"), "dark theme");
+  }, testCaseMetadata) => {
+    test.skip(!testCaseMetadata.project.name.endsWith("-dark"), "dark theme");
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
@@ -1664,8 +1665,8 @@ test.describe("@visual-fixes", () => {
       expect(ratio).toBeGreaterThanOrEqual(CONTRAST_RATIO_MINIMUM);
     }
   });
-  test("dark theme cart panel keeps readable contrast", async ({ page }, testInformation) => {
-    test.skip(!testInformation.project.name.endsWith("-dark"), "dark theme");
+  test("dark theme cart panel keeps readable contrast", async ({ page }, testCaseMetadata) => {
+    test.skip(!testCaseMetadata.project.name.endsWith("-dark"), "dark theme");
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
@@ -1861,7 +1862,7 @@ test.describe("@visual-fixes", () => {
     await page.waitForLoadState("networkidle");
     await scrollMainToBottom(page);
     const footerBrand = page
-      .getByRole("contentinfo")
+      .locator("[data-region='footer']")
       .getByRole("link", { name: "Ateliê Espaço Criativo, início" });
     await expect(footerBrand).toBeVisible();
     await footerBrand.click();
@@ -1869,19 +1870,18 @@ test.describe("@visual-fixes", () => {
   });
   test("desktop back-to-top keeps the arrow and reveals Topo on hover and click @to-top-desktop", async ({
     page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name !== "desktop-light", "desktop viewport");
+  }, testCase) => {
+    test.skip(testCase.project.name !== "desktop-light", "desktop viewport");
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
     await page.goto("/");
-    await page.locator("main").evaluate((main) => {
-      main.scrollTop = Math.min(1200, Math.max(0, main.scrollHeight - main.clientHeight));
-    });
+    await page.locator("main").click();
+    await page.mouse.wheel(0, SCROLL_PROBE_MAX_IN_PIXELS);
     const toTop = page.getByRole("button", { name: "Voltar ao topo" });
     await expect(toTop).toBeVisible();
-    const icon = toTop.locator(".to-top-icon");
+    const icon = toTop.locator("svg");
     await expect(icon).toBeVisible();
     await toTop.hover();
     await expect(toTop.getByText("Topo", { exact: true })).toBeVisible();
@@ -1889,29 +1889,17 @@ test.describe("@visual-fixes", () => {
       const style = getComputedStyle(node);
       const box = node.getBoundingClientRect();
       return (
-        style.opacity !== "0" &&
-        style.visibility !== "hidden" &&
-        box.width > 0 &&
-        box.height > 0
+        style.opacity !== "0" && style.visibility !== "hidden" && box.width > 0 && box.height > 0
       );
     });
     expect(iconVisibleOnHover).toBe(true);
-    await page.evaluate(() => {
-      const main = document.querySelector("main");
-      if (main) {
-        main.scrollTo = () => {};
-      }
-    });
     await toTop.click();
     await expect(toTop.getByText("Topo", { exact: true })).toBeVisible();
     const iconVisibleAfterClick = await icon.evaluate((node) => {
       const style = getComputedStyle(node);
       const box = node.getBoundingClientRect();
       return (
-        style.opacity !== "0" &&
-        style.visibility !== "hidden" &&
-        box.width > 0 &&
-        box.height > 0
+        style.opacity !== "0" && style.visibility !== "hidden" && box.width > 0 && box.height > 0
       );
     });
     expect(iconVisibleAfterClick).toBe(true);
