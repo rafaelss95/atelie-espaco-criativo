@@ -47,6 +47,7 @@ const TOUCH_LAYOUT_MAX_WIDTH_IN_PIXELS = 768;
 const VIEWPORT_TOP_IN_PIXELS = 0;
 const VISIBLE_BOX_MINIMUM_SIZE_IN_PIXELS = 2;
 const WHEEL_CROSS_AXIS_DISTANCE_IN_PIXELS = 0;
+const DESKTOP_HANDLE_BESIDE_NAME_MIN_WIDTH_IN_PIXELS = 1024;
 const WIDE_LAYOUT_MIN_WIDTH_IN_PIXELS = 1280;
 const pages = [
   ["/", "home"],
@@ -88,6 +89,7 @@ const layoutLimits = {
   clippedTextSampleLength: CLIPPED_TEXT_SAMPLE_LENGTH,
   clippedTextToleranceInPixels: CLIPPED_TEXT_TOLERANCE_IN_PIXELS,
   controlSizeToleranceInPixels: CONTROL_SIZE_TOLERANCE_IN_PIXELS,
+  handleBesideNameMinWidthInPixels: DESKTOP_HANDLE_BESIDE_NAME_MIN_WIDTH_IN_PIXELS,
   handleClearanceInPixels: HANDLE_BOTTOM_CLEARANCE_IN_PIXELS,
   handleRowToleranceInPixels: HANDLE_ROW_TOLERANCE_IN_PIXELS,
   headerEdgeToleranceInPixels: HEADER_EDGE_TOLERANCE_IN_PIXELS,
@@ -679,19 +681,33 @@ function layoutReport(limits) {
   }
   function handleProblem(header) {
     const handle = header.querySelector(".brand-handle");
-    const brand = header.querySelector(".brand");
-    if (!handle || !brand || !shown(handle)) {
+    const name = header.querySelector(".brand-name");
+    if (!handle || !name || !shown(handle)) {
       return "";
     }
     const handleBox = handle.getBoundingClientRect();
-    const brandBox = brand.getBoundingClientRect();
+    const nameBox = name.getBoundingClientRect();
+    const pageWidth = window.innerWidth;
+    const besideNameLayout = pageWidth >= limits.handleBesideNameMinWidthInPixels;
+    if (!besideNameLayout) {
+      if (handleBox.top < nameBox.bottom - limits.handleRowToleranceInPixels) {
+        return "the handle should sit below the store name";
+      }
+      if (Math.abs(handleBox.left - nameBox.left) > limits.handleRowToleranceInPixels) {
+        return "the handle should align with the store name";
+      }
+      if (handleBox.height < limits.minimumTargetSizeInPixels) {
+        return "the handle tap target is too short";
+      }
+      return "";
+    }
     const delta = Math.abs(
       handleBox.y +
         handleBox.height / limits.centerDivisor -
-        (brandBox.y + brandBox.height / limits.centerDivisor),
+        (nameBox.y + nameBox.height / limits.centerDivisor),
     );
     if (delta > limits.handleRowToleranceInPixels) {
-      return "the handle sits on a second line";
+      return "the handle should stay beside the store name";
     }
     return "";
   }

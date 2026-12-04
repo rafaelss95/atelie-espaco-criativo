@@ -26,9 +26,13 @@ function isPlaywrightTest(filePath: string): boolean {
 
 const layoutReads = [
   "clientWidth",
+  "complete",
   "getAnimations",
+  "getBBox",
   "getBoundingClientRect",
   "getComputedStyle",
+  "naturalWidth",
+  "querySelectorAll",
   "scrollWidth",
 ];
 

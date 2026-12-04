@@ -68,6 +68,7 @@ const HEADER_HANDLE_MIN_HIT_IN_PIXELS = 44;
 const PERSONALIZATION_ART_WAIT_MS = 400;
 const PERSONALIZATION_LABEL_BOUNDS_TOLERANCE_IN_PIXELS = 1;
 const PERSONALIZATION_PREVIEW_ARTIFACT_DIR = "/opt/cursor/artifacts";
+const VISUAL_BATCH_ARTIFACT_DIR = "/opt/cursor/artifacts";
 const PERSONALIZATION_PREVIEW_LONG_NAME = "Ana Beatriz Conceição Silva";
 const PERSONALIZATION_PREVIEW_AGE_VALUE = "3";
 const PERSONALIZATION_PREVIEW_MAX_NAME_LINES = 2;
@@ -89,11 +90,26 @@ function catalogGridArtReady(expectedCount) {
   const images = [...document.querySelectorAll(".products-grid img.product-art")];
   return (
     images.length === expectedCount &&
-    images.every((image) => image.complete && image.naturalWidth > 0)
+    images.every((image) => {
+      if (!image.complete) {
+        return false;
+      }
+      if (image.naturalWidth > 0) {
+        return true;
+      }
+      return image.currentSrc.includes(".svg");
+    })
   );
 }
 
 async function waitForCatalogGridArt(page, expectedCount) {
+  await page.evaluate(() => {
+    const grid = document.querySelector(".products-grid");
+    grid?.scrollIntoView();
+    document.querySelectorAll(".products-grid img.product-art").forEach((image) => {
+      image.scrollIntoView();
+    });
+  });
   await page.waitForFunction(catalogGridArtReady, expectedCount);
 }
 
@@ -536,6 +552,28 @@ function catalogProductArtMetrics(expectedCount) {
   const broken = images.find((image) => image.naturalWidth <= 0);
   return {
     allLoaded: !broken,
+    ok: true,
+  };
+}
+
+function catalogGridCardsLayOutFlat(visibleMinimumInPixels) {
+  const cards = [...document.querySelectorAll(".products-grid .product-card")];
+  const boxes = cards.map((card) => card.getBoundingClientRect());
+  for (let left = 0; left < boxes.length; left += 1) {
+    for (let right = left + 1; right < boxes.length; right += 1) {
+      const overlapWidth =
+        Math.min(boxes[left].right, boxes[right].right) -
+        Math.max(boxes[left].left, boxes[right].left);
+      const overlapHeight =
+        Math.min(boxes[left].bottom, boxes[right].bottom) -
+        Math.max(boxes[left].top, boxes[right].top);
+      if (overlapWidth > visibleMinimumInPixels && overlapHeight > visibleMinimumInPixels) {
+        return { ok: false };
+      }
+    }
+  }
+  return {
+    count: cards.length,
     ok: true,
   };
 }
@@ -1857,6 +1895,37 @@ test.describe("@visual-fixes", () => {
       await page.getByRole("button", { name: "Fechar carrinho" }).click();
     }
   });
+  test("catalog product cards do not overlap in the grid @catalog-images @visual-fixes", async ({
+    page,
+  }) => {
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/catalogo.html");
+    await page.waitForLoadState("networkidle");
+    await waitForCatalogGridArt(page, CATALOG_PRODUCT_ART_COUNT);
+    const layout = await page.evaluate(catalogGridCardsLayOutFlat, VISIBLE_BOX_MINIMUM_IN_PIXELS);
+    expect(layout.ok).toBe(true);
+    expect(layout.count).toBe(CATALOG_PRODUCT_ART_COUNT);
+  });
+  test("cart-edge opens the cart drawer after hover and click @visual-fixes", async ({ page }) => {
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.waitForFunction(
+      () => document.querySelector("button[data-part='cart-edge']") !== null,
+    );
+    const cartEdge = page.locator("button[data-part='cart-edge']");
+    await cartEdge.hover();
+    await cartEdge.click();
+    const dialog = page.getByRole("dialog", { name: /Carrinho/i });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
+  });
   test("catalog product art loads for every card @catalog-images @visual-fixes", async ({
     page,
   }) => {
@@ -1940,6 +2009,56 @@ test.describe("@visual-fixes", () => {
         `${PERSONALIZATION_PREVIEW_ARTIFACT_DIR}/personalization-preview-after-${viewport.label}-${viewport.theme}.png`,
       );
       await assertPersonalizationThemeLoop(page, PERSONALIZATION_PREVIEW_THEME_VALUES);
+    }
+  });
+  test("visual batch screenshots for header, home, and catalog @visual-fixes", async ({ page }) => {
+    const viewports = [
+      {
+        height: PHONE_HEIGHT_IN_PIXELS,
+        label: PHONE_WIDTH_IN_PIXELS,
+        theme: "light",
+        width: PHONE_WIDTH_IN_PIXELS,
+      },
+      {
+        height: PHONE_HEIGHT_IN_PIXELS,
+        label: PHONE_WIDTH_IN_PIXELS,
+        theme: "dark",
+        width: PHONE_WIDTH_IN_PIXELS,
+      },
+      {
+        height: DESKTOP_HEIGHT_IN_PIXELS,
+        label: DESKTOP_WIDTH_IN_PIXELS,
+        theme: "light",
+        width: DESKTOP_WIDTH_IN_PIXELS,
+      },
+      {
+        height: DESKTOP_HEIGHT_IN_PIXELS,
+        label: DESKTOP_WIDTH_IN_PIXELS,
+        theme: "dark",
+        width: DESKTOP_WIDTH_IN_PIXELS,
+      },
+    ];
+    for (const viewport of viewports) {
+      await page.setViewportSize({
+        height: viewport.height,
+        width: viewport.width,
+      });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      await (viewport.theme === "dark" ? ensureDarkTheme(page) : ensureLightTheme(page));
+      await page.screenshot({
+        path: `${VISUAL_BATCH_ARTIFACT_DIR}/visual-batch-home-after-${viewport.label}-${viewport.theme}.png`,
+      });
+      await page.goto("/catalogo.html");
+      await page.waitForLoadState("networkidle");
+      await waitForCatalogGridArt(page, CATALOG_PRODUCT_ART_COUNT);
+      await page
+        .getByRole("heading", { name: /Cofrinho/i })
+        .first()
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: `${VISUAL_BATCH_ARTIFACT_DIR}/visual-batch-catalog-after-${viewport.label}-${viewport.theme}.png`,
+      });
     }
   });
   test("catalog sticky filters keep opaque chrome at 1024, 390 and 320", async ({ page }) => {

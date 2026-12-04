@@ -74,6 +74,21 @@ module.exports = defineConfig({
     ...phoneProjects(),
     ...responsiveProjects(),
     {
+      grep: /@catalog-images/,
+      name: "mobile-webkit-catalog",
+      use: {
+        browserName: "webkit",
+        colorScheme: "dark",
+        deviceScaleFactor: 1,
+        hasTouch: true,
+        isMobile: true,
+        locale: "pt-BR",
+        timezoneId: "America/Maceio",
+        video: "off",
+        viewport: { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
+      },
+    },
+    {
       grep: /@cart-motion/,
       name: "desktop-webkit",
       use: {
