@@ -603,7 +603,18 @@ summary {
 }
 
 .brand-lockup > .brand {
-  grid-column: 1 / -1;
+  display: contents;
+}
+
+.brand-lockup .brand-badge {
+  align-self: center;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.brand-lockup .brand-name {
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .brand-lockup .brand-handle {
@@ -754,6 +765,10 @@ summary {
   color: var(--color-accent);
 }
 
+.site-navigation a:focus-visible {
+  outline-offset: -0.125rem;
+}
+
 .theme-toggle {
   align-items: center;
   background: transparent;
@@ -896,6 +911,13 @@ a.inline-link {
 
 .header-icon-button:active {
   transform: translateY(0.0625rem) scale(0.98);
+}
+
+.header .header-icon-button.cart-toggle,
+.header .theme-toggle {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .menu-toggle {
@@ -2829,6 +2851,39 @@ main.wrap {
   text-align: right;
 }
 
+.footer-start {
+  align-items: center;
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.5rem 0.75rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-width: 0;
+}
+
+.footer-message {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+  text-align: left;
+}
+
+.footer-tagline-line,
+.footer-legal-line {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.footer-tagline-line {
+  font-weight: 800;
+}
+
+.footer-legal-line {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
 .footer-slogan,
 .footer-copy {
   margin: 0;
@@ -2837,6 +2892,39 @@ main.wrap {
 .footer-link,
 .footer-phone {
   white-space: nowrap;
+}
+
+.footer-start {
+  align-items: center;
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.5rem 0.75rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-width: 0;
+}
+
+.footer-message {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+  text-align: left;
+}
+
+.footer-tagline-line,
+.footer-legal-line {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.footer-tagline-line {
+  font-weight: 800;
+}
+
+.footer-legal-line {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
 }
 
 .footer-slogan,
@@ -2943,6 +3031,7 @@ main.wrap {
   width: 1.625rem;
 }
 
+.whatsapp-float .float-whatsapp-label,
 .whatsapp-float .whatsapp-label {
   margin-left: 0;
   max-width: 0;
@@ -2961,7 +3050,9 @@ main.wrap {
     width: 13.125rem;
   }
 
+  .whatsapp-float:hover .float-whatsapp-label,
   .whatsapp-float:hover .whatsapp-label,
+  .whatsapp-float:focus-visible .float-whatsapp-label,
   .whatsapp-float:focus-visible .whatsapp-label {
     margin-left: 0.5rem;
     max-width: 10rem;
@@ -4426,10 +4517,20 @@ body[data-composer-dragging] {
 
 @media (min-width: 64rem) {
   :root[data-theme=dark] .header .theme-toggle {
-    background: var(--color-surface);
-    border: 0.0625rem solid var(--color-border);
-    box-shadow: var(--shadow-small);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
     color: var(--color-text);
+  }
+
+  .header .theme-toggle {
+    justify-content: flex-start;
+    min-width: 7.75rem;
+    width: 7.75rem;
+  }
+
+  .theme-switch-label {
+    min-width: 5.625rem;
   }
 }
 
@@ -6345,10 +6446,10 @@ body[data-composer-dragging] {
   .to-top:focus-visible,
   .to-top:active {
     gap: 0.375rem;
+    min-width: 3.25rem;
     padding: 0 1rem;
     transform: translateY(-0.1875rem);
     width: auto;
-    min-width: 3.25rem;
   }
 
   .to-top:hover .to-label,
@@ -6832,6 +6933,8 @@ svg.product-art-live {
   line-height: 0;
 }
 
+.button-whatsapp-label,
+.header-order-label,
 .icon-label-link__label {
   line-height: 1;
 }
@@ -7394,6 +7497,38 @@ svg.product-art-live {
   display: none;
 }
 
+@media (max-width: 47.5rem) {
+  .float-navigation .cart-dock {
+    align-items: center;
+    background: var(--color-fixed-white);
+    border: 0;
+    border-radius: 62.4375rem;
+    box-shadow: 0 0.625rem 1.375rem rgba(28, 18, 22, 0.2);
+    color: var(--color-text);
+    display: inline-flex;
+    grid-column: 2;
+    height: 2.75rem;
+    justify-content: center;
+    justify-self: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    pointer-events: auto;
+    position: relative;
+    width: 2.75rem;
+  }
+
+  :root[data-theme=dark] .float-navigation .cart-dock {
+    background: var(--color-surface);
+    box-shadow: 0 0.625rem 1.375rem rgba(0, 0, 0, 0.42);
+    color: var(--color-text);
+  }
+
+  .float-catalog-call-to-action {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
 .cart-dock svg,
 .cart-dock .cart-count {
   pointer-events: none;
@@ -7574,6 +7709,7 @@ a.button[data-slot="share"],
     z-index: 2;
   }
 
+  .float-navigation .whatsapp-float .float-whatsapp-label,
   .float-navigation .whatsapp-float .whatsapp-label {
     display: none;
     max-width: 0;
@@ -7838,10 +7974,6 @@ button[data-tip]:active,
     line-height: 1.1;
   }
 
-  .footer-slogan {
-    display: none;
-  }
-
   .footer .brand-name {
     flex: 0 1 auto;
     overflow: visible;
@@ -7932,7 +8064,7 @@ select {
   align-items: stretch;
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   margin: 0 0 0.875rem;
 }
 
@@ -7947,15 +8079,16 @@ select {
   justify-items: center;
 }
 
+.composer .tone-pair .color-custom {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+
 :root[data-theme=dark] .composer-block .color-dot {
   border-color: var(--color-composer-panel);
   box-shadow:
     0 0 0 0.09375rem var(--color-border),
     0 0 0 0.125rem var(--color-neutral-170);
-}
-
-:root[data-theme=dark] .products-section .filter-bar {
-  background: var(--color-neutral-100);
 }
 
 .product-detail .button-buy-whatsapp {
@@ -8049,17 +8182,30 @@ select {
   opacity: 0.92;
 }
 
-.catalog-colors {
+.catalog-colors,
+.product-card > .catalog-color-picker {
   background: color-mix(in srgb, var(--color-neutral-100) 90%, transparent);
   border-radius: 62.4375rem;
-  bottom: 0.75rem;
   box-shadow: 0 0.35rem 0.9rem rgba(40, 20, 30, 0.12);
-  display: flex;
+  display: inline-flex;
+  flex-wrap: wrap;
   gap: 0.375rem;
-  left: 0.75rem;
+  margin: 0.5rem 0 0 0.75rem;
   padding: 0.375rem;
-  position: absolute;
-  z-index: 3;
+  position: relative;
+  width: fit-content;
+  z-index: 1;
+}
+
+.product-card > .catalog-color-picker .color-dot {
+  background: var(--swatch);
+  border: 0.125rem solid var(--color-fixed-white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.0625rem rgba(0, 0, 0, 0.16);
+  flex: 0 0 1.625rem;
+  height: 1.625rem;
+  padding: 0;
+  width: 1.625rem;
 }
 
 .catalog-swatch {
@@ -8766,6 +8912,7 @@ textarea {
   }
 
   .header .cart-label,
+  .header .header-order-label,
   .header .order-name,
   .header .shopee-name,
   .header .theme-switch-label {
