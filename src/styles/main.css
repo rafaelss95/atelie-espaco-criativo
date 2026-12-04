@@ -2641,7 +2641,12 @@ main {
   max-width: 100vw;
   overflow-x: hidden;
   overflow-y: scroll;
-  padding-bottom: calc(var(--footer-offset, 0rem) + var(--float-band, 0rem));
+  padding-bottom: max(
+    1rem,
+    calc(
+      var(--float-chrome-height, 4.5rem) - var(--float-band, 0rem) + 0.875rem + var(--scroll-tail-adjust, 0px)
+    )
+  );
   padding-top: 0;
   position: fixed;
   right: 0;
@@ -4226,7 +4231,12 @@ body[data-composer-dragging] {
     border-bottom: 0;
   }
 
-  .button[data-slot="desktop-order"] {
+  .header .button[data-slot="desktop-order"] {
+    margin-left: 0;
+    order: 6;
+  }
+
+  .header .menu-toggle {
     margin-left: auto;
     order: 2;
   }
@@ -7323,7 +7333,12 @@ a.button[data-slot="share"],
   }
 
   main {
-    padding-bottom: calc(var(--footer-offset, 0rem) + var(--float-band, 5.75rem));
+    padding-bottom: max(
+      1rem,
+      calc(
+        var(--float-chrome-height, 4.5rem) - var(--float-band, 5.75rem) + 0.875rem + var(--scroll-tail-adjust, 0px)
+      )
+    );
   }
 
   main,
@@ -8335,7 +8350,12 @@ button:disabled,
 
   main {
     bottom: calc(var(--float-lift, 0rem) + var(--float-band, 5.5rem));
-    padding-bottom: calc(var(--footer-offset, 0rem) + var(--float-band, 5.5rem));
+    padding-bottom: max(
+    1rem,
+    calc(
+      var(--float-chrome-height, 4.5rem) - var(--float-band, 0rem) + 0.875rem + var(--scroll-tail-adjust, 0px)
+    )
+  );
   }
 
   main,
@@ -8370,8 +8390,14 @@ button:disabled,
 @media (--small-screen) {
   main {
     bottom: calc(var(--float-lift, 0rem) + var(--float-band, 5.75rem));
-    padding-bottom: calc(var(--footer-offset, 0rem) + var(--float-band, 5.75rem));
+    padding-bottom: max(
+      1rem,
+      calc(
+        var(--float-chrome-height, 4.5rem) - var(--float-band, 5.75rem) + 0.875rem + var(--scroll-tail-adjust, 0px)
+      )
+    );
   }
+
 }
 
 .background-swatch,
@@ -8486,12 +8512,12 @@ textarea {
 
   .header .brand-lockup {
     align-items: center;
-    container-type: inline-size;
     display: flex;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     flex-direction: row;
     gap: 0.25rem;
-    max-width: none;
+    justify-content: flex-start;
+    max-width: calc(100% - 12.5rem);
     min-width: 0;
     order: 1;
     overflow: hidden;
@@ -8499,16 +8525,18 @@ textarea {
 
   .header .brand-badge {
     flex: 0 0 2rem;
+    flex-shrink: 0;
     font-size: 0.95rem;
     height: 2rem;
     width: 2rem;
   }
 
   .header .brand {
-    flex: 1 1 auto;
+    align-items: center;
+    flex: 0 1 auto;
     font-size: 0.8125rem;
     max-width: 100%;
-    min-height: 2.75rem;
+    min-height: 0;
     min-width: 0;
     overflow: hidden;
   }
@@ -8524,14 +8552,15 @@ textarea {
 
   .header .brand-handle {
     align-items: center;
+    align-self: center;
     display: inline-flex;
     flex: 0 1 auto;
     font-size: 0.6875rem;
-    line-height: 1;
+    line-height: 1.1;
     margin: 0;
     max-width: 46%;
-    min-height: 2.75rem;
-    min-width: 2.75rem;
+    min-height: 0;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -8559,6 +8588,7 @@ textarea {
 
   .header .menu-toggle {
     display: inline-flex;
+    margin-left: auto;
     order: 2;
   }
 
@@ -8578,6 +8608,7 @@ textarea {
   }
 
   .header .button[data-slot="desktop-order"] {
+    margin-left: 0;
     order: 6;
   }
 
@@ -8595,8 +8626,43 @@ textarea {
   }
 
   .header .brand {
-    flex: 1 1 auto;
-    min-width: 5.5rem;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .header .brand-badge {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 20rem) {
+  :root {
+    --header-control-gap: 0.125rem;
+  }
+
+  .header .wrap {
+    padding-inline: 0.25rem;
+  }
+
+  .header [data-region="navigation"] {
+    gap: 0.125rem;
+  }
+
+  .header .brand-lockup {
+    flex: 1 1 0;
+    max-width: calc(100% - 10.25rem);
+  }
+
+  .header .button[data-slot="desktop-order"],
+  .header .cart-toggle,
+  .header .menu-toggle,
+  .header .shopee-seal,
+  .header .theme-toggle {
+    flex: 0 0 2.5rem;
+    height: 2.5rem;
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    width: 2.5rem;
   }
 }
 
