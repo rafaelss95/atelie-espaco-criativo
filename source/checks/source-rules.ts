@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { abbreviationProblems } from "#source/checks/abbreviation-rules.ts";
 import { accessibilitySourceProblems } from "#source/checks/accessibility-rules.ts";
 import { boardColorProblems } from "#source/checks/board-color-rules.ts";
+import { colorTokenProblems } from "#source/checks/color-token-rules.ts";
 import {
   blankLineInsideFunctionProblems,
   formatterBlankLineProblems,
@@ -47,6 +48,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...feedbackProblems(root));
   problems.push(...storeProblems(root));
   problems.push(...boardColorProblems(root));
+  problems.push(...colorTokenProblems(root));
   problems.push(...identifierProblems(root));
   problems.push(...folderDepthProblems(root));
   problems.push(...layoutProblems(root));

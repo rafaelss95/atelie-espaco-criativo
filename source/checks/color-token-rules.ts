@@ -1,0 +1,17 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const stylePath = join("src", "styles", "site.css");
+
+export function colorTokenProblems(root: string): readonly string[] {
+  const filePath = join(root, stylePath);
+  const style = readFileSync(filePath, "utf8");
+  const problems: string[] = [];
+  if (/--color-token-\d+/u.test(style)) {
+    problems.push("site.css must not keep legacy --color-token-* names after the palette rename");
+  }
+  if (!style.includes("--color-neutral-100:") || !style.includes("--color-text:")) {
+    problems.push("site.css must expose the semantic --color-* palette and role tokens");
+  }
+  return problems;
+}

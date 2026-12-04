@@ -1,5 +1,5 @@
 const EDGE_CENTER_DIVISOR = 2;
-const BADGE_SAMPLE_WINDOW_MS = 450;
+const BADGE_SAMPLE_WINDOW_IN_MILLISECONDS = 450;
 const MINIMUM_BADGE_HEIGHT_IN_PIXELS = 14;
 const MINIMUM_BADGE_WIDTH_IN_PIXELS = 14;
 const CART_CLOSE_CONTRAST_MINIMUM_RATIO = 3;
@@ -106,7 +106,7 @@ test("the cart badge stays visible while the count updates", async ({ page }) =>
         { once: true },
       );
     });
-  }, BADGE_SAMPLE_WINDOW_MS);
+  }, BADGE_SAMPLE_WINDOW_IN_MILLISECONDS);
   await addButton.click();
   const samples = await samplesPromise;
   expect(samples.length).toBeGreaterThan(0);

@@ -1450,7 +1450,7 @@ function startShop() {
       { passive: false },
     );
     function startTouchDrag(button, startEvent) {
-      const HOLD_MS = 180;
+      const HOLD_IN_MILLISECONDS = 180;
       const SLOP = 10;
       const FINGER_OFFSET = startEvent.pointerType === "touch" ? TOUCH_FINGER_OFFSET_IN_PIXELS : 0;
       const pointerId = startEvent.pointerId;
@@ -1541,7 +1541,7 @@ function startShop() {
       window.addEventListener("pointermove", onMove, { passive: false });
       window.addEventListener("pointerup", onUp);
       window.addEventListener("pointercancel", onCancel);
-      timer = window.setTimeout(begin, HOLD_MS);
+      timer = window.setTimeout(begin, HOLD_IN_MILLISECONDS);
     }
     document
       .querySelectorAll("[data-part='sticker-grid'] .sticker, [data-kind='text']")
@@ -3066,7 +3066,7 @@ function startShop() {
   function clearUndoState() {
     finishUndoWindow();
   }
-  function initCartToast() {
+  function initializeCartToast() {
     const toast = cartToast();
     if (!toast || cartToastApi) {
       return;
@@ -3104,7 +3104,7 @@ function startShop() {
     if (!toast) {
       return;
     }
-    initCartToast();
+    initializeCartToast();
     const message = toast.querySelector(".cart-toast-message");
     if (message) {
       message.textContent = messageText;
@@ -3143,7 +3143,7 @@ function startShop() {
     saveCart();
     showCartToast(copy.text.t0654);
   });
-  initCartToast();
+  initializeCartToast();
   function samePersonal(item, person) {
     return (
       (item.personName || "") === (person.name || "") &&

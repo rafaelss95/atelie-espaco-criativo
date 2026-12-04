@@ -1,4 +1,5 @@
 const allowedBorderWords = new Set([
+  "currentcolor",
   "dashed",
   "dotted",
   "double",
@@ -9,6 +10,7 @@ const allowedBorderWords = new Set([
   "outset",
   "ridge",
   "solid",
+  "transparent",
 ]);
 
 const allowedColorWords = new Set([
@@ -263,7 +265,22 @@ function colorValueIsVariable(property: string, value: string): boolean {
   if (normalized.startsWith("var(") || allowedColorWords.has(normalized)) {
     return true;
   }
-  return property === "background" && normalized.startsWith("url(");
+  if (property === "background" && normalized.startsWith("url(")) {
+    return true;
+  }
+  if (
+    normalized.startsWith("linear-gradient(") ||
+    normalized.startsWith("radial-gradient(") ||
+    normalized.startsWith("conic-gradient(") ||
+    normalized.startsWith("color-mix(")
+  ) {
+  const withoutVariables = value.replace(/var\([^)]*\)/gu, " ");
+    return (
+      !/#[0-9a-f]{3,8}\b/iu.test(withoutVariables) &&
+      !/\b(?:hwb|lab|lch|oklab|oklch|rgb|rgba|hsl|hsla)\(/iu.test(withoutVariables)
+    );
+  }
+  return false;
 }
 
 function borderValueIsInvalid(value: string): boolean {

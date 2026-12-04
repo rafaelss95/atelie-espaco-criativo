@@ -312,7 +312,12 @@ function itemTextIsDotted(style: string): boolean {
   if (match === null) {
     return false;
   }
-  return match[0].includes("dotted") && match[0].includes("var(--color-token-9)");
+  return (
+    match[0].includes("dotted") &&
+    (match[0].includes("var(--color-item-text-fill)") ||
+      match[0].includes("var(--color-rose-340)") ||
+      match[0].includes("var(--color-border-slate)"))
+  );
 }
 
 function themeLabelIsVisible(style: string): boolean {
