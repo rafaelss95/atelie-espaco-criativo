@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, test } from "vitest";
 import {
   formatPersonalizationAgeLabel,
   PersonalizationThemeKind,
@@ -6,14 +6,14 @@ import {
 } from "#source/personalization-preview.ts";
 
 describe("personalization preview helpers", () => {
-  it("formats age labels for badges", () => {
+  test("formats age labels for badges", () => {
     expect(formatPersonalizationAgeLabel("")).toBe("");
     expect(formatPersonalizationAgeLabel("1")).toBe("1 ano");
     expect(formatPersonalizationAgeLabel("3")).toBe("3 anos");
     expect(formatPersonalizationAgeLabel("5 anos")).toBe("5 anos");
     expect(formatPersonalizationAgeLabel("ano 3")).toBe("Ano 3");
   });
-  it("resolves theme kinds including garden party names", () => {
+  test("resolves theme kinds including garden party names", () => {
     expect(resolvePersonalizationThemeKind("Jardim")).toBe(PersonalizationThemeKind.Garden);
     expect(resolvePersonalizationThemeKind("Jardim Encantado")).toBe(
       PersonalizationThemeKind.Garden,

@@ -97,24 +97,33 @@ export function themeAccentHex(kind: PersonalizationThemeKind | "", accentHex: s
     return accentHex || "#e2588a";
   }
   switch (kind) {
-    case PersonalizationThemeKind.Ballerina:
+    case PersonalizationThemeKind.Ballerina: {
       return "#c9b8ef";
-    case PersonalizationThemeKind.Butterfly:
+    }
+    case PersonalizationThemeKind.Butterfly: {
       return "#f4a0bb";
-    case PersonalizationThemeKind.Dinosaur:
+    }
+    case PersonalizationThemeKind.Dinosaur: {
       return "#7da35a";
-    case PersonalizationThemeKind.Garden:
+    }
+    case PersonalizationThemeKind.Garden: {
       return "#8fb56a";
-    case PersonalizationThemeKind.Hero:
+    }
+    case PersonalizationThemeKind.Hero: {
       return "#24729e";
-    case PersonalizationThemeKind.Princess:
+    }
+    case PersonalizationThemeKind.Princess: {
       return "#e6b559";
-    case PersonalizationThemeKind.Safari:
+    }
+    case PersonalizationThemeKind.Safari: {
       return "#c9843a";
-    case PersonalizationThemeKind.Unicorn:
+    }
+    case PersonalizationThemeKind.Unicorn: {
       return "#d7c4ef";
-    case PersonalizationThemeKind.Other:
+    }
+    case PersonalizationThemeKind.Other: {
       return accentHex || "#e2588a";
+    }
   }
 }
 

@@ -1,3 +1,7 @@
+import type {
+  PersonalizationArtSlice,
+  PersonalizationPreviewPlaceholders,
+} from "#source/personalization-preview.ts";
 import {
   personalizationDisplayFontFamily,
   personalizationLabelAgeBadgeMaxWidthInPixels,
@@ -8,16 +12,16 @@ import {
   resolvePersonalizationNameDisplay,
   resolvePersonalizationThemeKind,
   themeAccentHex,
-  type PersonalizationArtSlice,
-  type PersonalizationPreviewPlaceholders,
 } from "#source/personalization-preview.ts";
 
 const centerDivisor = 2;
 const personalizationPlatePulseClass = "art-on-piece--pulse";
 const ageBadgeHeightInPixels = 18;
 const ageBadgePaddingInPixels = 10;
-const labelCardHeightInPixels = 58;
-const labelCardWidthInPixels = 112;
+const ageBadgeFontSizeInPixels = 10;
+const ageBadgeMinimumWidthInPixels = 44;
+const labelCardHeightInPixels = 44;
+const labelCardWidthInPixels = 84;
 const nameLineSpacingFactor = 1.15;
 
 type SvgFactory = {
@@ -56,16 +60,11 @@ function splitNameLines(text: string): [string] | [string, string] {
 }
 
 function layoutNameText(node: SVGTextElement, text: string): void {
-  while (node.firstChild) {
-    node.removeChild(node.firstChild);
-  }
-  node.textContent = "";
+  node.replaceChildren();
   const lines = splitNameLines(text);
   let size = personalizationLabelNameStartFontSizeInPixels;
   const tryFit = (): boolean => {
-    while (node.firstChild) {
-      node.removeChild(node.firstChild);
-    }
+    node.replaceChildren();
     node.setAttribute("font-size", String(size));
     if (lines.length === 1) {
       node.textContent = lines[0];
@@ -114,17 +113,17 @@ function syncAgeBadgeGeometry(
   }
   text.textContent = label;
   text.setAttribute("fill", isPlaceholder ? "#b48da0" : "#fffdfb");
-  text.setAttribute("font-size", "10");
+  text.setAttribute("font-size", String(ageBadgeFontSizeInPixels));
   text.setAttribute("font-weight", "800");
   fitSingleLineText(
     text,
     personalizationLabelAgeBadgeMaxWidthInPixels,
-    10,
+    ageBadgeFontSizeInPixels,
     personalizationLabelNameMinimumFontSizeInPixels,
   );
   const width = Math.max(
     text.getComputedTextLength() + ageBadgePaddingInPixels * centerDivisor,
-    44,
+    ageBadgeMinimumWidthInPixels,
   );
   background.setAttribute("x", String(-width / centerDivisor));
   background.setAttribute("y", String(-ageBadgeHeightInPixels / centerDivisor));
@@ -159,14 +158,14 @@ export function mountPersonalizationLabelPlate(
   const name = svgNode(factory, "text") as SVGTextElement;
   name.setAttribute("class", "art-name");
   name.setAttribute("text-anchor", "middle");
-  name.setAttribute("y", "-4");
+  name.setAttribute("y", "-6");
   name.setAttribute("font-family", personalizationDisplayFontFamily);
   name.setAttribute("font-weight", "900");
   name.setAttribute("letter-spacing", "0.02em");
   plate.appendChild(name);
   const badge = svgNode(factory, "g") as SVGGElement;
   badge.setAttribute("class", "art-age-badge");
-  badge.setAttribute("transform", "translate(0 16)");
+  badge.setAttribute("transform", "translate(0 12)");
   const badgeBackground = svgNode(factory, "rect") as SVGRectElement;
   badgeBackground.setAttribute("class", "art-age-badge-background");
   badge.appendChild(badgeBackground);
