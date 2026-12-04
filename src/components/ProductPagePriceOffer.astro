@@ -1,20 +1,25 @@
 ---
 import { copy } from "#source/copy.ts";
+import { resolvedOfferForProductId } from "#source/product-offer-price.ts";
+import type { ProductId } from "#source/products.ts";
 import {
   catalogDefaultPieces,
   formatReaisDigits,
+  formatReaisAmount,
 } from "#source/product-pricing.ts";
 
 type Props = {
   piecePriceInReais: number;
+  productId: ProductId;
 };
 
-const { piecePriceInReais } = Astro.props;
-const unitAmount =
-  copy.text.currencyPrefix + formatReaisDigits(piecePriceInReais);
+const { piecePriceInReais, productId } = Astro.props;
+const resolved = resolvedOfferForProductId(productId, piecePriceInReais);
+const promoActive = resolved.appliedRule !== null;
+const pieceForDisplay = promoActive ? resolved.finalPriceInReais : resolved.basePriceInReais;
+const unitAmount = copy.text.currencyPrefix + formatReaisDigits(pieceForDisplay);
 const defaultTotal =
-  copy.text.currencyPrefix +
-  formatReaisDigits(piecePriceInReais * catalogDefaultPieces);
+  copy.text.currencyPrefix + formatReaisDigits(pieceForDisplay * catalogDefaultPieces);
 const pageTotalLine =
   copy.text.totalPricePrefix +
   defaultTotal +
@@ -22,9 +27,22 @@ const pageTotalLine =
   String(catalogDefaultPieces) +
   copy.text.piecePluralSuffix;
 const unitLine = unitAmount + copy.text.perPieceAriaSuffix;
+const promoWasLabel = promoActive ? formatReaisAmount(resolved.basePriceInReais) : "";
+const promoNowLabel = promoActive ? formatReaisAmount(resolved.finalPriceInReais) : "";
 ---
-<p class="price-offer" data-piece-price={String(piecePriceInReais)}>
-  <span class="price-unit-line">{unitLine}</span>
+<p
+  class="price-offer"
+  data-base-piece-price={String(resolved.basePriceInReais)}
+  data-piece-price={String(pieceForDisplay)}
+  data-product-id={productId}
+>
+  <span class="price-promo-line" hidden={!promoActive}>
+    {copy.text.priceFromWord}{" "}
+    <span class="price-was">{promoWasLabel}</span>{" "}
+    {copy.text.pricePerWord}{" "}
+    <span class="price-value">{promoNowLabel}</span>
+  </span>
+  <span class="price-unit-line" hidden={promoActive}>{unitLine}</span>
   <span aria-live="polite" class="price-total-line">
     {pageTotalLine}
   </span>

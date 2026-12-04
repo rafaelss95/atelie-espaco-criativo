@@ -10,7 +10,10 @@ import {
   formatMixDivision,
   kitMixByProductName,
 } from "#source/kit-piece-mix.ts";
-import { parsePiecePriceAttribute } from "#source/product-pricing.ts";
+import { catalogCategoryByProductId } from "#source/catalog-categories.ts";
+import { parsePiecePriceAttribute, piecePriceByProductId } from "#source/product-pricing.ts";
+import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
+import { productIdForRouteSlug } from "#source/products.ts";
 import { store } from "#source/store.ts";
 
 const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
@@ -72,7 +75,6 @@ const FLY_CURVE_RATIO = 0.42;
 const FLY_END_OPACITY = 0.15;
 const FLY_MINIMUM_SIZE_IN_PIXELS = 2;
 const FLY_TO_CART_DURATION_IN_MILLISECONDS = 980;
-const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 24;
 const FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS = 900;
 const FULL_CIRCLE_IN_DEGREES = 360;
 const GARDEN_CENTER_RADIUS_IN_PIXELS = 2;
@@ -2764,11 +2766,55 @@ function startShop() {
     }
     return `${copy.text.currencyPrefix + whole},${String(frac).padStart(CENT_DIGIT_COUNT, "0")}`;
   }
+  function productIdFromCartItem(item) {
+    const href = item.page || KIT_PAGES[item.name] || "";
+    const slugMatch = href.match(/\/produtos\/([^./]+)/u);
+    if (!slugMatch) {
+      return null;
+    }
+    return productIdForRouteSlug(slugMatch[1]);
+  }
+  function resolvedUnitForCartItem(item, at = new Date()) {
+    if (!item.price || item.price === copy.text.madeToOrder) {
+      return null;
+    }
+    const productId = productIdFromCartItem(item);
+    if (!productId) {
+      const parsed = parseReais(item.price);
+      return { base: parsed, final: parsed, rule: null };
+    }
+    const baseFromCatalog = piecePriceByProductId[productId];
+    const base = baseFromCatalog ?? parseReais(item.price);
+    const resolved = resolveProductPrice(
+      {
+        basePriceInReais: base,
+        categoryId: catalogCategoryByProductId[productId],
+        productId,
+      },
+      promotionRules,
+      at,
+    );
+    return {
+      base: resolved.basePriceInReais,
+      final: resolved.finalPriceInReais,
+      rule: resolved.appliedRule,
+    };
+  }
   function lineReais(item) {
     if (!item.price || item.price === copy.text.madeToOrder) {
       return 0;
     }
-    const unit = parseReais(item.price);
+    const priced = resolvedUnitForCartItem(item);
+    const unit = priced ? priced.final : parseReais(item.price);
+    const pieces = packOf(item);
+    return unit * pieces * (item.quantity || 1);
+  }
+  function baseLineReais(item) {
+    if (!item.price || item.price === copy.text.madeToOrder) {
+      return 0;
+    }
+    const priced = resolvedUnitForCartItem(item);
+    const unit = priced ? priced.base : parseReais(item.price);
     const pieces = packOf(item);
     return unit * pieces * (item.quantity || 1);
   }
@@ -2788,9 +2834,14 @@ function startShop() {
   function piecePriceFromOffer(offer) {
     return parsePiecePriceAttribute(offer?.getAttribute("data-piece-price"));
   }
+  function basePiecePriceFromOffer(offer) {
+    const base = parsePiecePriceAttribute(offer?.getAttribute("data-base-piece-price"));
+    return base ?? piecePriceFromOffer(offer);
+  }
   function syncProductPiecePrices() {
     document.querySelectorAll(".price-offer[data-piece-price]").forEach((offer) => {
       const piecePrice = piecePriceFromOffer(offer);
+      const basePiecePrice = basePiecePriceFromOffer(offer);
       if (!piecePrice) {
         return;
       }
@@ -2798,11 +2849,30 @@ function startShop() {
       const form = slot?.closest("form") || offer.closest(".product-card")?.querySelector("form");
       const variant = offer.getAttribute("data-price-variant");
       const pieces = variant === "catalog" ? SMALL_PACK_QUANTITY : selectedCatalogPieces(form);
-      const unitElement = offer.querySelector(".price-value");
-      const totalElement = offer.querySelector(".price-total-line");
-      if (unitElement) {
-        unitElement.textContent = formatReais(piecePrice);
+      const promoLine = offer.querySelector(".price-promo-line");
+      const unitLine = offer.querySelector(".price-unit-line");
+      const promoActive = Boolean(promoLine && basePiecePrice && basePiecePrice !== piecePrice);
+      if (promoLine) {
+        promoLine.hidden = !promoActive;
+        const wasElement = promoLine.querySelector(".price-was");
+        const valueElement = promoLine.querySelector(".price-value");
+        if (wasElement) {
+          wasElement.textContent = formatReais(basePiecePrice);
+        }
+        if (valueElement) {
+          valueElement.textContent = formatReais(piecePrice);
+        }
       }
+      if (unitLine) {
+        unitLine.hidden = promoActive;
+        if (!promoActive) {
+          const unitText = offer.querySelector(".price-unit-line");
+          if (unitText) {
+            unitText.textContent = formatReais(piecePrice) + copy.text.perPieceAriaSuffix;
+          }
+        }
+      }
+      const totalElement = offer.querySelector(".price-total-line");
       if (!totalElement) {
         return;
       }
@@ -3022,8 +3092,10 @@ function startShop() {
         openPage();
       });
       const prices = row.querySelector(".cart-prices");
-      const unit = parseReais(item.price);
+      const priced = resolvedUnitForCartItem(item);
+      const unit = priced ? priced.final : parseReais(item.price);
       const money = lineReais(item);
+      const baseMoney = baseLineReais(item);
       if (!unit) {
         prices.hidden = true;
       } else {
@@ -3032,9 +3104,19 @@ function startShop() {
           formatReais(unit) + copy.text.perPieceSuffix;
         const line = prices.querySelector(".cart-line");
         line.textContent = formatReais(money);
-        line.toggleAttribute("data-strike", Boolean(couponActive()));
+        const promotionApplies = Boolean(priced?.rule);
+        const strikeLine = promotionApplies || couponActive();
+        line.toggleAttribute("data-strike", strikeLine);
         let pay = prices.querySelector(".cart-pay");
-        if (couponActive()) {
+        if (promotionApplies) {
+          line.textContent = formatReais(baseMoney);
+          if (!pay) {
+            pay = document.createElement("strong");
+            pay.className = "cart-pay";
+            prices.append(pay);
+          }
+          pay.textContent = formatReais(couponActive() ? payReais(money) : money);
+        } else if (couponActive()) {
           if (!pay) {
             pay = document.createElement("strong");
             pay.className = "cart-pay";
@@ -3043,6 +3125,7 @@ function startShop() {
           pay.textContent = formatReais(payReais(money));
         } else {
           pay?.remove();
+          line.textContent = formatReais(money);
         }
       }
       const person = [
@@ -3076,6 +3159,8 @@ function startShop() {
       cartList.appendChild(row);
     });
     const kitsTotal = cart.reduce((sum, item) => sum + lineReais(item), 0);
+    const kitsBaseTotal = cart.reduce((sum, item) => sum + baseLineReais(item), 0);
+    const promotionDiscount = kitsBaseTotal > kitsTotal;
     const foot = document.querySelector(".cart-foot");
     if (foot) {
       let totalElement = foot.querySelector(".cart-total");
@@ -3096,10 +3181,15 @@ function startShop() {
       }
       const box = totalElement.querySelector(".cart-total-values");
       if (box) {
-        if (couponActive() && kitsTotal) {
+        const showStrike = (couponActive() || promotionDiscount) && kitsTotal;
+        if (showStrike) {
           box.innerHTML = copy.text.cartStrikePriceHtml;
-          box.querySelector(".price-strike").textContent = formatReais(kitsTotal);
-          box.querySelector("strong").textContent = formatReais(payReais(kitsTotal));
+          box.querySelector(".price-strike").textContent = formatReais(
+            promotionDiscount ? kitsBaseTotal : kitsTotal,
+          );
+          box.querySelector("strong").textContent = formatReais(
+            couponActive() ? payReais(kitsTotal) : kitsTotal,
+          );
         } else {
           box.innerHTML = "<strong></strong>";
           box.querySelector("strong").textContent = formatReais(kitsTotal);
@@ -4880,38 +4970,12 @@ function startShop() {
   });
   applyCep(readSavedCep(), null, false);
   syncFreightButtons();
-  const siteMain = document.querySelector("main");
-  const siteFooter = document.querySelector(".footer");
-  if (siteMain && siteFooter && siteMain.contains(siteFooter)) {
-    siteMain.after(siteFooter);
-  }
   const toTop = document.querySelector("[data-part='to-top']");
-  let isFooterShown = false;
   function placeFloats() {
     const header = document.querySelector(".header");
-    const footer = document.querySelector(".footer");
-    const main = document.querySelector("main");
     const headerH = header ? header.offsetHeight : 0;
     document.documentElement.style.setProperty("--header-height", `${headerH}px`);
-    if (!footer || !main) {
-      return;
-    }
-    const footerH = footer.offsetHeight;
-    document.documentElement.style.setProperty("--footer-offset", `${footerH}px`);
-    main.style.bottom = "";
-    const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
-    const distance = maxScroll - main.scrollTop;
-    if (maxScroll <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
-      isFooterShown = true;
-    } else if (!isFooterShown && distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
-      isFooterShown = true;
-    } else if (isFooterShown && distance > footerH) {
-      isFooterShown = false;
-    }
-    footer.toggleAttribute("data-in", isFooterShown);
-    footer.style.transform = "";
-    const lift = isFooterShown ? footerH : 0;
-    document.documentElement.style.setProperty("--float-lift", `${lift}px`);
+    document.documentElement.style.setProperty("--float-lift", "0");
     syncCartEdgeVisibility();
   }
   function syncToTop() {
