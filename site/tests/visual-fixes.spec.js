@@ -121,6 +121,73 @@ test.describe("@visual-fixes", () => {
     const catalogBox = await catalogLink.boundingBox();
     expect(overlaps(shortcutBand, catalogBox)).toBe(false);
   });
+  test("fixed floats stay low and leave the header brand clear on desktop home", async ({
+    page,
+  }, testInformation) => {
+    test.skip(!testInformation.project.name.startsWith("desktop"), "desktop layout");
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const probe = await page.evaluate(() => {
+      const brand = document.querySelector(".header .brand");
+      const cartEdge = document.querySelector(".cart-edge");
+      const floats = [
+        ...document.querySelectorAll(".whatsapp-float, .to-top, .float-navigation"),
+      ];
+      if (!brand) {
+        return { ok: false, reason: "missing brand" };
+      }
+      const brandRect = brand.getBoundingClientRect();
+      const pointX = brandRect.left + brandRect.width / 2;
+      const pointY = brandRect.top + brandRect.height / 2;
+      const topElement = document.elementFromPoint(pointX, pointY);
+      const onBrand = Boolean(topElement && brand.contains(topElement));
+      const cartEdgeHidden =
+        !cartEdge || cartEdge.hidden || getComputedStyle(cartEdge).display === "none";
+      const viewportHeight = window.innerHeight;
+      const anchorsLow = floats.every((node) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.height < 1 && rect.width < 1) {
+          return true;
+        }
+        return rect.top > viewportHeight * 0.45;
+      });
+      const whatsapp = document.querySelector(
+        ".float-navigation .whatsapp-float, body > .whatsapp-float",
+      );
+      const waRect = whatsapp?.getBoundingClientRect();
+      const whatsappRight = Boolean(waRect && waRect.right > window.innerWidth * 0.7);
+      return {
+        anchorsLow,
+        cartEdgeHidden,
+        ok: onBrand && cartEdgeHidden && anchorsLow && whatsappRight,
+        onBrand,
+        whatsappRight,
+      };
+    });
+    await page.evaluate(() => {
+      const main = document.querySelector("main");
+      if (main) {
+        main.scrollTop = 400;
+      }
+    });
+    await page.waitForTimeout(SCROLL_SETTLE_MS);
+    const toTopLow = await page.evaluate(() => {
+      const toTop = document.querySelector(".to-top");
+      if (!toTop || toTop.hidden) {
+        return true;
+      }
+      const rect = toTop.getBoundingClientRect();
+      return rect.top > window.innerHeight * 0.45 && rect.right > window.innerWidth * 0.7;
+    });
+    expect(probe.ok).toBe(true);
+    expect(probe.onBrand).toBe(true);
+    expect(probe.cartEdgeHidden).toBe(true);
+    expect(toTopLow).toBe(true);
+  });
   test("fixed floats do not cover the header brand on mobile home", async ({ page }) => {
     await page.setViewportSize({
       height: PHONE_HEIGHT_IN_PIXELS,
