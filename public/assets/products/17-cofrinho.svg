@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+  <defs>
+    <radialGradient id="cof-bg" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#f8d4e4"/>
+      <stop offset="55%" stop-color="#f4c2d5"/>
+      <stop offset="100%" stop-color="#eeb0c7"/>
+    </radialGradient>
+    <linearGradient id="cof-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4cd"/><stop offset="100%" stop-color="#e6b559"/>
+    </linearGradient>
+    <linearGradient id="cof-pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde7ef"/><stop offset="100%" stop-color="#ef9fba"/>
+    </linearGradient>
+    <filter id="cof-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#8d3f57" flood-opacity="0.2"/>
+    </filter>
+    <pattern id="cof-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ffffff" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <style>
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+    .cof-a { animation: bob 5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .cof-a { animation: none } }
+  </style>
+  <rect width="560" height="400" fill="url(#cof-bg)"/>
+  <rect width="560" height="400" fill="url(#cof-dots)"/>
+  <ellipse cx="280" cy="348" rx="190" ry="22" fill="#c9708c" opacity="0.22"/>
+  <path d="M24 36 Q160 78 280 36 Q400 78 536 36" fill="none" stroke="url(#cof-gold)" stroke-width="2.2"/>
+  <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
+  <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
+  <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
+  
+  <g class="cof-a" filter="url(#cof-soft)">
+    <path d="M156 214 q-22 4 -22 -14 q0 -14 14 -12 q10 2 6 12 q-3 6 -8 2" fill="none" stroke="#d9758f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M206 146 q-22 -40 14 -58 q22 16 18 48 z" fill="#f7b8cd" stroke="#d9758f" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="206" y="284" width="36" height="36" rx="12" fill="#e2588a"/>
+    <rect x="318" y="284" width="36" height="36" rx="12" fill="#e2588a"/>
+    <ellipse cx="276" cy="216" rx="124" ry="90" fill="url(#cof-pink)" stroke="#e7a3b8" stroke-width="3"/>
+    <ellipse cx="392" cy="228" rx="32" ry="24" fill="#f7b8cd" stroke="#d9758f" stroke-width="3"/>
+    <ellipse cx="382" cy="228" rx="4" ry="6" fill="#b02c5b"/>
+    <ellipse cx="402" cy="228" rx="4" ry="6" fill="#b02c5b"/>
+    <circle cx="350" cy="192" r="6" fill="#6b4630"/>
+    <circle cx="352" cy="190" r="2" fill="#fff"/>
+    <circle cx="334" cy="214" r="9" fill="#e79a86" opacity="0.5"/>
+    <rect x="256" y="130" width="40" height="9" rx="4.5" fill="#b02c5b"/>
+    <circle cx="276" cy="112" r="22" fill="url(#cof-gold)" stroke="#e6b559" stroke-width="2"/>
+    <circle cx="276" cy="112" r="14" fill="none" stroke="#fff4cd" stroke-width="2"/>
+    <rect x="222" y="222" width="104" height="58" rx="8" fill="#fde7ef" stroke="#e6b559" stroke-width="2" transform="rotate(-6 274 251)"/>
+    <text x="274" y="257" text-anchor="middle" font-family="Nunito, sans-serif" font-size="16" font-weight="800" fill="#b02c5b" transform="rotate(-6 274 251)">Festa</text>
+  </g>
+
+</svg>
