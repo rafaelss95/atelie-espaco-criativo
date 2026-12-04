@@ -1,5 +1,6 @@
 import ts from "typescript";
 
+const INITIALIZE_PREFIX_LENGTH = 4;
 const timeMeasurePattern =
   /(?:Delay|Duration|Timeout|Interval|Hold|Stagger|Pause|Wait|Vibrate|SampleWindow)/u;
 
@@ -33,7 +34,9 @@ export function timingNamingProblems(filePath: string, text: string): readonly s
 
 function initializeFunctionNameProblems(filePath: string, name: string): readonly string[] {
   if (name.startsWith("init") && !name.startsWith("initialize")) {
-    return [`${filePath} must rename ${name} to initialize${name.slice(4)}`];
+    return [
+      `${filePath} must rename ${name} to initialize${name.slice(INITIALIZE_PREFIX_LENGTH)}`,
+    ];
   }
   return [];
 }

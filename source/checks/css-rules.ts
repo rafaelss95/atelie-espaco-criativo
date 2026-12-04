@@ -507,7 +507,7 @@ function readCompoundStep(
     return readClassStep(compound, index);
   }
   if (character === "&") {
-    return { index: index + 1, hasSeenAnchor: true };
+    return { hasSeenAnchor: true, index: index + 1 };
   }
   if (character === "#" || character === "*") {
     return null;
@@ -530,7 +530,7 @@ function readClassStep(compound: string, index: number): CompoundStep | null {
   if (next === start) {
     return null;
   }
-  return { index: next, hasSeenAnchor: true };
+  return { hasSeenAnchor: true, index: next };
 }
 
 function readElementStep(compound: string, index: number): CompoundStep | null {
@@ -538,7 +538,7 @@ function readElementStep(compound: string, index: number): CompoundStep | null {
   if (next === index) {
     return null;
   }
-  return { index: next, hasSeenAnchor: true };
+  return { hasSeenAnchor: true, index: next };
 }
 
 function readPseudoStep(compound: string, index: number, hasSeenAnchor: boolean): CompoundStep | null {
@@ -550,15 +550,15 @@ function readPseudoStep(compound: string, index: number, hasSeenAnchor: boolean)
     if (!selectorIsClassBased(pseudo.argument)) {
       return null;
     }
-    return { index: pseudo.nextIndex, hasSeenAnchor: true };
+    return { hasSeenAnchor: true, index: pseudo.nextIndex };
   }
   if (statePseudo(pseudo.name) || pseudo.name.startsWith("view-transition")) {
-    return { index: pseudo.nextIndex, hasSeenAnchor: true };
+    return { hasSeenAnchor: true, index: pseudo.nextIndex };
   }
   if (!hasSeenAnchor) {
     return null;
   }
-  return { index: pseudo.nextIndex, hasSeenAnchor };
+  return { hasSeenAnchor, index: pseudo.nextIndex };
 }
 
 function readAttributeStep(compound: string, index: number): CompoundStep | null {
@@ -566,7 +566,7 @@ function readAttributeStep(compound: string, index: number): CompoundStep | null
   if (end === -1) {
     return null;
   }
-  return { index: end + 1, hasSeenAnchor: true };
+  return { hasSeenAnchor: true, index: end + 1 };
 }
 
 function statePseudo(name: string): boolean {

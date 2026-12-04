@@ -1,5 +1,8 @@
 import { isCopyFile } from "#source/checks/typescript-rules.ts";
 
+const FRONTMATTER_CLOSING_SLICE_LENGTH = 4;
+const FRONTMATTER_FENCE_LENGTH = 3;
+const MINIMUM_ATTRIBUTE_COUNT = 2;
 const attributePattern = /(?:^|\s)([A-Za-z_:][\w:.-]*)(?=\s*(?:=|\/?\s*>))/gu;
 
 export function markupAttributeOrderProblems(filePath: string, text: string): readonly string[] {
@@ -15,7 +18,7 @@ export function markupAttributeOrderProblems(filePath: string, text: string): re
       continue;
     }
     const names = attributeNames(attrs);
-    if (names.length < 2) {
+    if (names.length < MINIMUM_ATTRIBUTE_COUNT) {
       continue;
     }
     const sorted = [...names].sort((left, right) => left.localeCompare(right, "en"));
@@ -31,11 +34,11 @@ function astroMarkup(text: string): string {
   if (!text.startsWith("---")) {
     return text;
   }
-  const end = text.indexOf("\n---", 3);
+  const end = text.indexOf("\n---", FRONTMATTER_FENCE_LENGTH);
   if (end === -1) {
     return text;
   }
-  return text.slice(end + 4);
+  return text.slice(end + FRONTMATTER_CLOSING_SLICE_LENGTH);
 }
 
 function attributeNames(attrs: string): readonly string[] {

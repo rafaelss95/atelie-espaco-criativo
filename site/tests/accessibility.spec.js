@@ -1,4 +1,5 @@
 const { AxeBuilder } = require("@axe-core/playwright");
+const ACCESSIBILITY_SLOW_SPEC_TIMEOUT_IN_MILLISECONDS = 60_000;
 const TOOLTIP_EDGE_INSET_IN_PIXELS = 4;
 const TOOLTIP_POINTER_CENTER_FRACTION = 0.5;
 const TOOLTIP_SAMPLE_STEP_IN_PIXELS = 6;
@@ -139,7 +140,7 @@ test("every disabled button computes cursor not-allowed", async ({ page }, infor
 test("every disabled control has a description in each page state", async ({
   page,
 }, information) => {
-  test.setTimeout(60_000);
+  test.setTimeout(ACCESSIBILITY_SLOW_SPEC_TIMEOUT_IN_MILLISECONDS);
   selected(information);
   for (const url of pageList()) {
     await page.goto(url);
@@ -244,7 +245,7 @@ test("a disabled control explains itself on hover, keyboard focus, and touch", a
 });
 
 test("axe reports no violations on pages and open states", async ({ page }, information) => {
-  test.setTimeout(60_000);
+  test.setTimeout(ACCESSIBILITY_SLOW_SPEC_TIMEOUT_IN_MILLISECONDS);
   selected(information);
   for (const url of pageList()) {
     await page.goto(url);

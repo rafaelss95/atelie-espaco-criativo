@@ -2,13 +2,6 @@ import { defineConfig } from "astro/config";
 import postcssCustomMedia from "postcss-custom-media";
 
 export default defineConfig({
-  vite: {
-    css: {
-      postcss: {
-        plugins: [postcssCustomMedia()],
-      },
-    },
-  },
   build: {
     format: "file",
   },
@@ -18,4 +11,11 @@ export default defineConfig({
   },
   site: "https://atelie.espacocriativo.workers.dev",
   trailingSlash: "never",
+  vite: {
+    css: {
+      postcss: {
+        plugins: [postcssCustomMedia()],
+      },
+    },
+  },
 });
