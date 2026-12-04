@@ -41,7 +41,10 @@ import { pricingProblems } from "#source/checks/pricing-rules.ts";
 import { productIdentifierProblems } from "#source/checks/product-identifier-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
 import { revealInteractionProblems } from "#source/checks/reveal-rules.ts";
-import { scriptConventionProblems } from "#source/checks/script-conventions-pass.ts";
+import {
+  scriptConventionProblems,
+  siteStylesheetConventionProblems,
+} from "#source/checks/script-conventions-pass.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { valueProblems } from "#source/checks/value-rules.ts";
@@ -55,6 +58,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...feedbackProblems(root));
   problems.push(...storeProblems(root));
   problems.push(...colorTokenProblems(root));
+  problems.push(...siteStylesheetConventionProblems(root));
   problems.push(...identifierProblems(root));
   problems.push(...folderDepthProblems(root));
   problems.push(...catalogProblems(root));

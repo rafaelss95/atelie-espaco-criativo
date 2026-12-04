@@ -7,6 +7,7 @@
 @custom-media --large-screen (min-width: 80rem);
 
 :root {
+  --about-photo-radius: calc(var(--card-radius) - 0.25rem);
   --color-coral-100: #ffb0a8;
   --color-coral-200: #c23312;
   --color-coral-300: #9f1d1d;
@@ -200,7 +201,6 @@
   --color-sky-310: #1a2a36;
   --color-sky-320: #141e28;
   --font-text: "Nunito", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
-  --radius-token-1: calc(var(--card-radius) - 0.25rem);
 }
 
 :root {
@@ -1833,7 +1833,7 @@ a.inline-link {
 
 .about-photo {
   align-self: stretch;
-  border-radius: var(--radius-token-1);
+  border-radius: var(--about-photo-radius);
   height: 100%;
   justify-self: end;
   margin: 0;
@@ -1847,7 +1847,7 @@ a.inline-link {
 }
 
 .about-photo img {
-  border-radius: var(--radius-token-1);
+  border-radius: var(--about-photo-radius);
   display: block;
   height: 100%;
   inset: 0;

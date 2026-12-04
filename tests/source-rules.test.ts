@@ -505,6 +505,14 @@ describe("source rules", () => {
       true,
     );
   });
+  test("rejects custom property names that contain token", () => {
+    const root = writeTree({
+      "src/styles/site.css": ":root {\n  --color-text: #111;\n  --radius-token-1: 1rem;\n}\n",
+    });
+    expect(
+      checkSourceRules(root).some((problem) => problem.includes("contain 'token'")),
+    ).toBe(true);
+  });
   test("rejects properties whose order does not change the result", () => {
     const root = writeTree({
       "src/styles/site.css": "body {\n  margin: 0;\n  color: red;\n}\n",

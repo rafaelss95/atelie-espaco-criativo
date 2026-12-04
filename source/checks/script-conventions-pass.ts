@@ -1,8 +1,25 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import ts from "typescript";
 import { blankLineBetweenMemberProblemsFromSource } from "#source/checks/blank-line-rules.ts";
 import { booleanPrefixProblemsFromSource } from "#source/checks/boolean-prefix-rules.ts";
 import { polarityScriptProblemsFromSource } from "#source/checks/polarity-rules.ts";
 import { timingNamingProblemsFromSource } from "#source/checks/timing-naming-rules.ts";
+
+const siteStylePath = join("src", "styles", "site.css");
+const customPropertyNameWithTokenPattern = /--[a-z0-9-]*token[a-z0-9-]*\s*:/giu;
+
+export function siteStylesheetConventionProblems(root: string): readonly string[] {
+  const filePath = join(root, siteStylePath);
+  if (!existsSync(filePath)) {
+    return [];
+  }
+  const style = readFileSync(filePath, "utf8");
+  if (customPropertyNameWithTokenPattern.test(style)) {
+    return ["site.css must not declare custom properties whose names contain 'token'"];
+  }
+  return [];
+}
 
 export function scriptConventionProblems(filePath: string, text: string): readonly string[] {
   if (!isScript(filePath)) {
