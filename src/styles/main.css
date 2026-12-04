@@ -1312,6 +1312,7 @@ a.inline-link {
 }
 
 .surface-lift-card {
+  isolation: isolate;
   overflow: hidden;
   position: relative;
   transition:
@@ -6708,7 +6709,9 @@ svg.product-art-live {
 }
 
 .theme-choices label.sticker {
-  overflow: visible;
+  border-radius: 0.875rem;
+  isolation: isolate;
+  overflow: hidden;
 }
 
 .theme-choices .sticker span {
