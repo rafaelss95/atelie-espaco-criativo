@@ -74,6 +74,7 @@ const ART_FONT_MINIMUM_IN_PIXELS = 8;
 const ART_FONT_START_IN_PIXELS = 14;
 const ART_NOTE_WIDTH_IN_PIXELS = 140;
 const ART_VIEWBOX_FALLBACK_IN_PIXELS = 560;
+const ART_LABEL_RECT_MAX_VIEWBOX_FRACTION = 0.75;
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
 const BAHIA_HIGH_FREIGHT = 46;
 const BAHIA_LOW_FREIGHT = 26;
@@ -884,6 +885,10 @@ function startShop() {
     }
     function setStickerTone(graphic, tone) {
       graphic.className = stickerGraphicClass(tone);
+      const button = graphic.closest(".sticker");
+      if (button instanceof HTMLElement) {
+        button.dataset.stickerTone = tone;
+      }
     }
     function resolveStickerSvg(svg, tone) {
       const probe = document.createElement("div");
@@ -3158,6 +3163,58 @@ function startShop() {
       src: image?.getAttribute("src") || "",
     };
   }
+  function applyCartLinePricing(prices, priced, money, baseMoney) {
+    const line = prices.querySelector(".cart-line");
+    if (!line) {
+      return;
+    }
+    line.textContent = formatReais(money);
+    const promotionApplies = Boolean(priced?.rule);
+    const strikeLine = promotionApplies || couponActive();
+    line.toggleAttribute("data-strike", strikeLine);
+    let pay = prices.querySelector(".cart-pay");
+    if (promotionApplies) {
+      line.textContent = formatReais(baseMoney);
+      if (!pay) {
+        pay = document.createElement("strong");
+        pay.className = "cart-pay";
+        prices.append(pay);
+      }
+      pay.textContent = formatReais(couponActive() ? payReais(money) : money);
+      return;
+    }
+    if (couponActive()) {
+      if (!pay) {
+        pay = document.createElement("strong");
+        pay.className = "cart-pay";
+        prices.append(pay);
+      }
+      pay.textContent = formatReais(payReais(money));
+      return;
+    }
+    pay?.remove();
+    line.textContent = formatReais(money);
+  }
+  function paintCartTotalValues(box, kitsTotal, kitsBaseTotal, promotionDiscount) {
+    const showStrike = (couponActive() || promotionDiscount) && kitsTotal;
+    if (showStrike) {
+      box.innerHTML = copy.text.cartStrikePriceHtml;
+      const strike = box.querySelector(".price-strike");
+      const totalValue = box.querySelector("strong");
+      if (strike) {
+        strike.textContent = formatReais(promotionDiscount ? kitsBaseTotal : kitsTotal);
+      }
+      if (totalValue) {
+        totalValue.textContent = formatReais(couponActive() ? payReais(kitsTotal) : kitsTotal);
+      }
+      return;
+    }
+    box.innerHTML = "<strong></strong>";
+    const totalValue = box.querySelector("strong");
+    if (totalValue) {
+      totalValue.textContent = formatReais(kitsTotal);
+    }
+  }
   function renderCart(flags) {
     if (!cartToggle || !cartList || !cartCount || !cartSend) {
       return;
@@ -3246,33 +3303,7 @@ function startShop() {
         if (unitElement) {
           unitElement.textContent = formatReais(unit) + copy.text.perPieceSuffix;
         }
-        const line = prices.querySelector(".cart-line");
-        if (line) {
-          line.textContent = formatReais(money);
-          const promotionApplies = Boolean(priced?.rule);
-          const strikeLine = promotionApplies || couponActive();
-          line.toggleAttribute("data-strike", strikeLine);
-          let pay = prices.querySelector(".cart-pay");
-          if (promotionApplies) {
-            line.textContent = formatReais(baseMoney);
-            if (!pay) {
-              pay = document.createElement("strong");
-              pay.className = "cart-pay";
-              prices.append(pay);
-            }
-            pay.textContent = formatReais(couponActive() ? payReais(money) : money);
-          } else if (couponActive()) {
-            if (!pay) {
-              pay = document.createElement("strong");
-              pay.className = "cart-pay";
-              prices.append(pay);
-            }
-            pay.textContent = formatReais(payReais(money));
-          } else {
-            pay?.remove();
-            line.textContent = formatReais(money);
-          }
-        }
+        applyCartLinePricing(prices, priced, money, baseMoney);
       }
       const person = [
         item.personName,
@@ -3329,24 +3360,7 @@ function startShop() {
       }
       const box = totalElement.querySelector(".cart-total-values");
       if (box) {
-        const showStrike = (couponActive() || promotionDiscount) && kitsTotal;
-        if (showStrike) {
-          box.innerHTML = copy.text.cartStrikePriceHtml;
-          const strike = box.querySelector(".price-strike");
-          const totalValue = box.querySelector("strong");
-          if (strike) {
-            strike.textContent = formatReais(promotionDiscount ? kitsBaseTotal : kitsTotal);
-          }
-          if (totalValue) {
-            totalValue.textContent = formatReais(couponActive() ? payReais(kitsTotal) : kitsTotal);
-          }
-        } else {
-          box.innerHTML = "<strong></strong>";
-          const totalValue = box.querySelector("strong");
-          if (totalValue) {
-            totalValue.textContent = formatReais(kitsTotal);
-          }
-        }
+        paintCartTotalValues(box, kitsTotal, kitsBaseTotal, promotionDiscount);
       }
       totalElement.hidden = kitsTotal === 0;
     }
@@ -4333,7 +4347,7 @@ function startShop() {
     const labelSlot = rects.find((rect) => rect.hasAttribute("data-label-slot"));
     const labelRects = rects.filter((rect) => {
       const width = Number(rect.getAttribute("width")) || 0;
-      return width < viewWidth * 0.75;
+      return width < viewWidth * ART_LABEL_RECT_MAX_VIEWBOX_FRACTION;
     });
     const face =
       labelSlot ||

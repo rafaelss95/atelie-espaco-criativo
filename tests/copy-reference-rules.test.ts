@@ -1,5 +1,4 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
@@ -9,12 +8,14 @@ import {
 } from "#source/checks/copy-reference-rules.ts";
 import { repositoryRoot } from "#tests/repository-root.ts";
 
+const minimumCopyTextKeyCount = 600;
+
 describe("copy reference rules", () => {
   test("reads text keys from copySource", () => {
     const keys = copyTextKeysFromSource(
       readFileSync(join(repositoryRoot(), "source", "copy.ts"), "utf8"),
     );
-    expect(keys.size).toBeGreaterThan(600);
+    expect(keys.size).toBeGreaterThan(minimumCopyTextKeyCount);
     expect(keys.has("cartItemCopyHtml")).toBe(true);
   });
   test("reports missing text keys referenced from pages", () => {

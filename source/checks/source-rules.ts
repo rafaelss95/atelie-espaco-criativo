@@ -64,9 +64,9 @@ import {
   siteStylesheetConventionProblems,
 } from "#source/checks/script-conventions-pass.ts";
 import { socialMarkupProblems } from "#source/checks/social-markup-rules.ts";
-import { svgMarkupProblems } from "#source/checks/svg-rules.ts";
 import { stickerProblems } from "#source/checks/sticker-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
+import { svgMarkupProblems } from "#source/checks/svg-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { valueProblems } from "#source/checks/value-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";

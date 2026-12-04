@@ -228,10 +228,7 @@ export function syncPersonalizationArtCopy(
     themeMark.setAttribute("data-kind", kind || "");
   }
   if (plate instanceof SVGGElement) {
-    plate.toggleAttribute(
-      "hidden",
-      nameDisplay.isPlaceholder && ageDisplay.isPlaceholder,
-    );
+    plate.toggleAttribute("hidden", nameDisplay.isPlaceholder && ageDisplay.isPlaceholder);
     pulsePersonalizationPlate(plate);
   }
 }

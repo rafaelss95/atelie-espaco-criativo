@@ -1271,20 +1271,6 @@ async function assertPersonalizationThemeLoop(page, themeValues) {
   }
 }
 
-function composerStickerToneMetrics() {
-  const sticker = document.querySelector(
-    "[data-part='sticker-grid'] .sticker[data-type] .sticker-graphic",
-  );
-  const activeDot = document.querySelector(
-    "[data-part='composer-color-row'] .color-dot[data-active]",
-  );
-  return {
-    activePressed: activeDot?.getAttribute("aria-pressed") === "true",
-    hasSticker: Boolean(sticker),
-    toneClass: sticker?.className || "",
-  };
-}
-
 async function scrollMainToBottom(page) {
   const main = page.getByRole("main");
   await main.focus();
@@ -2001,7 +1987,9 @@ test.describe("@visual-fixes", () => {
     expect(metrics.sizeMatches).toBe(true);
     expect(metrics.iconColorMatches).toBe(true);
   });
-  test("product personalization default hides placeholder plate @visual-fixes", async ({ page }) => {
+  test("product personalization default hides placeholder plate @visual-fixes", async ({
+    page,
+  }) => {
     const consoleErrors = [];
     page.on("console", (message) => {
       if (message.type() === "error") {
@@ -2014,7 +2002,6 @@ test.describe("@visual-fixes", () => {
     expect(metrics.plateHidden).toBe(true);
     expect(consoleErrors).toEqual([]);
   });
-
   test("product personalization preview fits long names and reflects each theme @visual-fixes", async ({
     page,
   }) => {
@@ -2071,43 +2058,39 @@ test.describe("@visual-fixes", () => {
       expect(consoleErrors).toEqual([]);
     }
   });
-
-  test("adding a kit from the product page updates cart send @visual-fixes", async ({ page }) => {
-    await page.goto("/produtos/cofrinho.html");
-    await page.waitForLoadState("networkidle");
-    await page.evaluate(() => {
+  test("adding a kit from the product page updates cart send @visual-fixes", async ({
+    page,
+    context,
+  }) => {
+    await context.addInitScript(() => {
       localStorage.removeItem("atelie-cart");
       sessionStorage.removeItem("atelie-cart-opened");
     });
-    await page.reload();
+    await page.goto("/produtos/cofrinho.html");
     await page.waitForLoadState("networkidle");
-    const buyButton = page.locator(".product-detail .button-buy-whatsapp").first();
+    const buyButton = page
+      .getByRole("main")
+      .getByRole("button")
+      .filter({ hasText: /WhatsApp/i })
+      .first();
     await buyButton.click();
-    const cartList = page.locator("[data-part='cart-list'] .cart-item");
-    await expect(cartList).toHaveCount(1);
-    await expect(page.locator(".cart-total strong")).not.toHaveText(/^R\$\s*0/);
-    const send = page.locator("[data-part='cart-send']");
+    const cartDialog = page.getByRole("dialog", { name: /Carrinho/i });
+    await expect(cartDialog.getByRole("listitem")).toHaveCount(1);
+    await expect(cartDialog.getByText(/Total/i).locator("strong")).not.toHaveText(/^R\$\s*0/);
+    const send = cartDialog.getByRole("link", { name: /Pedir no WhatsApp/i });
     await expect(send).toHaveAttribute("href", /wa\.me/);
     await expect(send).toHaveAttribute("aria-disabled", "false");
   });
-
   test("composer primary color dots recolor sticker previews @visual-fixes", async ({ page }) => {
     await page.goto("/");
-    await page.waitForSelector("[data-part='composer-color-row']");
-    const blueDot = page.locator('[data-part="composer-color-row"] .color-dot[data-color="#24729e"]');
+    const colorRow = page.getByRole("group", { name: /Cor principal/i });
+    const blueDot = colorRow.getByRole("button", { exact: true, name: "Azul" });
     await blueDot.click();
     await expect(blueDot).toHaveAttribute("aria-pressed", "true");
     await expect(blueDot).toHaveAttribute("data-active", "");
-    const tone = await page.evaluate(composerStickerToneMetrics);
-    expect(tone.hasSticker).toBe(true);
-    expect(tone.activePressed).toBe(true);
-    expect(tone.toneClass).toContain("sticker-tone-azul");
-    const pyramidSticker = page
-      .locator('[data-part="sticker-grid"] .sticker[data-type="pyramid-box"] .sticker-graphic')
-      .first();
-    await expect(pyramidSticker).toHaveClass(/sticker-tone-azul/);
+    const pyramidStickerButton = page.getByRole("button", { name: /Caixa Pirâmide/i }).first();
+    await expect(pyramidStickerButton).toHaveAttribute("data-sticker-tone", "azul");
   });
-
   test("visual batch screenshots for header, home, and catalog @visual-fixes", async ({ page }) => {
     const viewports = [
       {

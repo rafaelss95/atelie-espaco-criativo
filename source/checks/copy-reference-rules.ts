@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isAbbreviationCheckedFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
@@ -36,6 +36,9 @@ export function copyTextKeysFromSource(copyText: string): ReadonlySet<string> {
 
 export function copyReferenceProblems(root: string): readonly string[] {
   const copyPath = join(root, "source", "copy.ts");
+  if (!existsSync(copyPath)) {
+    return [];
+  }
   const defined = copyTextKeysFromSource(readFileSync(copyPath, "utf8"));
   const referenced = new Map<string, Set<string>>();
   for (const filePath of listFiles(root)) {

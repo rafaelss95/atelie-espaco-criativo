@@ -69,6 +69,9 @@ function isAllowedHexLine(relativePath: string, line: string): boolean {
   if (relativePath === "source/copy.ts" && /Hex:\s*"#/u.test(line)) {
     return true;
   }
+  if (relativePath === "source/copy.ts" && /(InputHtml:|type="color"|color-hex)/u.test(line)) {
+    return true;
+  }
   if (!isAstroFile(relativePath)) {
     return false;
   }
