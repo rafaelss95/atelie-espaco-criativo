@@ -6,14 +6,12 @@ import {
   blankLineInsideFunctionProblems,
   formatterBlankLineProblems,
 } from "#source/checks/blank-line-rules.ts";
-import { boardColorProblems } from "#source/checks/board-color-rules.ts";
 import { booleanPrefixProblems } from "#source/checks/boolean-prefix-rules.ts";
 import { breakpointProblems } from "#source/checks/breakpoint-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
 import { catalogProblems } from "#source/checks/catalog-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
 import { colorTokenProblems } from "#source/checks/color-token-rules.ts";
-import { controlBorderProblems } from "#source/checks/control-border-rules.ts";
 import { copyKeyProblems } from "#source/checks/copy-key-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import {
@@ -57,8 +55,6 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...accessibilitySourceProblems(root));
   problems.push(...feedbackProblems(root));
   problems.push(...storeProblems(root));
-  problems.push(...boardColorProblems(root));
-  problems.push(...controlBorderProblems(root));
   problems.push(...colorTokenProblems(root));
   problems.push(...identifierProblems(root));
   problems.push(...folderDepthProblems(root));

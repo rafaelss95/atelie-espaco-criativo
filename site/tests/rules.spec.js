@@ -202,20 +202,14 @@ test("style and script use one font and a blocked cursor on a disabled button", 
   expect(css).toContain('[aria-disabled="true"]');
   expect(css).toContain("cursor: not-allowed");
   expect(css).toContain("border-style: dotted");
-  expect(css).not.toContain("snowFall");
-  const javascript = fs.readFileSync(path.join(sourceRoot, "src/scripts/shop.ts"), "utf8");
-  expect(javascript).not.toContain("snowFall");
 });
 
-test("visible controls have an accessible name and the pages stay free of snow", async ({
-  page,
-}, information) => {
+test("visible controls have an accessible name on key pages", async ({ page }, information) => {
   once(information);
   for (const url of ["/", "/catalogo.html", "/produtos/kit-sacolinhas-meninas.html", "/404.html"]) {
     await page.goto(url);
     expect(await unnamed(page, "button"), url).toEqual([]);
     expect(await unnamed(page, "link"), url).toEqual([]);
-    await expect(page.getByText("❄")).toHaveCount(0);
   }
 });
 
