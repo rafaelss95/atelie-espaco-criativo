@@ -4975,7 +4975,7 @@ function startShop() {
     const header = document.querySelector(".header");
     const headerH = header ? header.offsetHeight : 0;
     document.documentElement.style.setProperty("--header-height", `${headerH}px`);
-    document.documentElement.style.setProperty("--float-lift", "0");
+    document.documentElement.style.setProperty("--float-lift", "0rem");
     syncCartEdgeVisibility();
   }
   function syncToTop() {
