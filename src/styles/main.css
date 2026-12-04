@@ -478,6 +478,30 @@ a {
   text-decoration: none;
 }
 
+.background-swatch,
+.button,
+.button-buy-whatsapp,
+.button-mini,
+.cart-edge,
+.cart-toggle,
+.catalog-swatch,
+.color-dot,
+.filter-chip,
+.float-catalog-call-to-action,
+.header-icon-button,
+.menu-toggle,
+.shopee-seal,
+.theme-toggle,
+.to-top,
+.tool,
+.whatsapp-float,
+a[href]:not([aria-disabled="true"]),
+button:not(:disabled):not([aria-disabled="true"]),
+label.color-custom,
+summary {
+  cursor: pointer;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -5218,9 +5242,9 @@ body[data-composer-dragging] {
 }
 
 .cart-toggle {
-  gap: 0.375rem;
   font-size: 0.8125rem;
   font-weight: 800;
+  gap: 0.375rem;
 }
 
 .cart-icon {
