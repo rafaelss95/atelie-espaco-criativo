@@ -5,6 +5,7 @@ import ProductShell from "#components/ProductShell.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
 import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
+import ProductSpecListItem from "#components/ProductSpecListItem.astro";
 import { copy } from "#source/copy.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
 import { whatsappMeHref } from "#source/store.ts";
@@ -60,18 +61,9 @@ import { whatsappMeHref } from "#source/store.ts";
             />
           </div>
           <ul class="product-specs">
-            <li>
-              <strong>{copy.text.includesLabel}</strong>
-              {copy.text.luxuryPartyKitPiecesAverage}
-            </li>
-            <li>
-              <strong>{copy.text.finishingLabel}</strong>
-              {copy.text.luxuryPartyKitIncludesDetail}
-            </li>
-            <li>
-              <strong>{copy.text.differentialLabel}</strong>
-              {copy.text.luxuryPartyKitFinishingDetail}
-            </li>
+            <ProductSpecListItem detail={copy.text.luxuryPartyKitPiecesAverage} label={copy.text.includesLabel} />
+            <ProductSpecListItem detail={copy.text.luxuryPartyKitIncludesDetail} label={copy.text.finishingLabel} />
+            <ProductSpecListItem detail={copy.text.luxuryPartyKitFinishingDetail} label={copy.text.differentialLabel} />
           </ul>
           <p class="product-description">
             {copy.text.exactModelCountsWhatsAppNote}

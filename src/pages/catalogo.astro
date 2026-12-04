@@ -8,6 +8,7 @@ import ShopLayout from "#layouts/ShopLayout.astro";
 import ProductCatalogPriceOffer from "#components/ProductCatalogPriceOffer.astro";
 import { catalogProductCardCount } from "#source/catalog.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
+import ProductSpecListItem from "#components/ProductSpecListItem.astro";
 import { copy } from "#source/copy.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
@@ -329,18 +330,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.luxuryPartyKitDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.luxuryPartyKitPiecesAverage}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.luxuryPartyKitIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.luxuryPartyKitFinishingDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.luxuryPartyKitPiecesAverage} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.luxuryPartyKitIncludesDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.luxuryPartyKitFinishingDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -437,18 +429,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.partyBagsKitDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.partyBagsIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.partyBagsFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.partyBagsDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.partyBagsIncludesDetail} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.partyBagsFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.partyBagsDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -546,18 +529,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.adventurePartyKitDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.adventurePartyKitPiecesAverage}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.adventurePartyKitIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.adventurePartyKitDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.adventurePartyKitPiecesAverage} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.adventurePartyKitIncludesDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.adventurePartyKitDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -654,18 +628,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.cakeTableComboDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.cakeTableComboPiecesAverage}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.cakeTableComboFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.cakeTableComboDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.cakeTableComboPiecesAverage} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.cakeTableComboFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.cakeTableComboDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -764,18 +729,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.baptismKeepsakesDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.baptismKeepsakesPiecesAverage}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.baptismKeepsakesFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.baptismKeepsakesDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.baptismKeepsakesPiecesAverage} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.baptismKeepsakesFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.baptismKeepsakesDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -873,18 +829,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.godparentInvitationBoxDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.godparentBoxIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.godparentBoxFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.godparentBoxDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.godparentBoxIncludesDetail} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.godparentBoxFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.godparentBoxDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -984,18 +931,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.genderRevealBearsKitDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.genderRevealBearsPiecesAverage}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.genderRevealBearsFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.genderRevealBearsDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.genderRevealBearsPiecesAverage} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.genderRevealBearsFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.genderRevealBearsDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -1095,18 +1033,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.easyAssemblyKitDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.easyAssemblyKitPiecesAverage}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.easyAssemblyKitIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.easyAssemblyKitDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.easyAssemblyKitPiecesAverage} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.easyAssemblyKitIncludesDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.easyAssemblyKitDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -1204,14 +1133,8 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.superPartyKitDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.superPartyKitPiecesAverage}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.superPartyKitFinishingDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.superPartyKitPiecesAverage} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.superPartyKitFinishingDetail} label={copy.text.finishingLabel} />
                 <li>
                   <strong>{copy.text.differentialLabel}</strong>
                   {copy.text.superPartyKitDifferentialPrefix}
@@ -1321,18 +1244,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.movieNightKitDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.movieNightKitIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.movieNightKitFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.movieNightKitDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.movieNightKitIncludesDetail} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.movieNightKitFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.movieNightKitDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -1389,18 +1303,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.instagramFilterProductDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.instagramFilterIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.instagramFilterFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.instagramFilterDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.instagramFilterIncludesDetail} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.instagramFilterFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.instagramFilterDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -1498,18 +1403,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.ziplockBagDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.ziplockBagIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.ziplockBagFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.ziplockBagDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.ziplockBagIncludesDetail} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.ziplockBagFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.ziplockBagDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -1607,18 +1503,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.magicSlateDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.magicSlateIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.magicSlateFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.magicSlateDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.magicSlateIncludesDetail} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.magicSlateFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.magicSlateDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -1712,18 +1599,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
               </p>
               <p class="product-description">{copy.text.tubeDescription}</p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.tubeIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.tubeFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.tubeDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.tubeIncludesDetail} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.tubeFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.tubeDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -1817,18 +1695,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                   {copy.text.piggyBankDescription}
                 </p>
                 <ul class="product-specs">
-                  <li>
-                    <strong>{copy.text.includesLabel}</strong>
-                    {copy.text.piggyBankIncludesDetail}
-                  </li>
-                  <li>
-                    <strong>{copy.text.finishingLabel}</strong>
-                    {copy.text.piggyBankFinishingDetail}
-                  </li>
-                  <li>
-                    <strong>{copy.text.differentialLabel}</strong>
-                    {copy.text.piggyBankDifferentialDetail}
-                  </li>
+                  <ProductSpecListItem detail={copy.text.piggyBankIncludesDetail} label={copy.text.includesLabel} />
+                  <ProductSpecListItem detail={copy.text.piggyBankFinishingDetail} label={copy.text.finishingLabel} />
+                  <ProductSpecListItem detail={copy.text.piggyBankDifferentialDetail} label={copy.text.differentialLabel} />
                 </ul>
               </div>
               <div class="product-footer">
@@ -1923,18 +1792,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                   {copy.text.coloringKitDescription}
                 </p>
                 <ul class="product-specs">
-                  <li>
-                    <strong>{copy.text.includesLabel}</strong>
-                    {copy.text.coloringKitIncludesDetail}
-                  </li>
-                  <li>
-                    <strong>{copy.text.finishingLabel}</strong>
-                    {copy.text.coloringKitFinishingDetail}
-                  </li>
-                  <li>
-                    <strong>{copy.text.differentialLabel}</strong>
-                    {copy.text.coloringKitPartyBagFillDetail}
-                  </li>
+                  <ProductSpecListItem detail={copy.text.coloringKitIncludesDetail} label={copy.text.includesLabel} />
+                  <ProductSpecListItem detail={copy.text.coloringKitFinishingDetail} label={copy.text.finishingLabel} />
+                  <ProductSpecListItem detail={copy.text.coloringKitPartyBagFillDetail} label={copy.text.differentialLabel} />
                 </ul>
               </div>
               <div class="product-footer">
@@ -2033,18 +1893,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.bucketFunKitDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.bucketFunKitIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.bucketFunKitFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.bucketFunKitDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.bucketFunKitIncludesDetail} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.bucketFunKitFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.bucketFunKitDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
@@ -2142,18 +1993,9 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
                 {copy.text.littleBoxesDescription}
               </p>
               <ul class="product-specs">
-                <li>
-                  <strong>{copy.text.includesLabel}</strong>
-                  {copy.text.littleBoxesIncludesDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.finishingLabel}</strong>
-                  {copy.text.littleBoxesFinishingDetail}
-                </li>
-                <li>
-                  <strong>{copy.text.differentialLabel}</strong>
-                  {copy.text.littleBoxesDifferentialDetail}
-                </li>
+                <ProductSpecListItem detail={copy.text.littleBoxesIncludesDetail} label={copy.text.includesLabel} />
+                <ProductSpecListItem detail={copy.text.littleBoxesFinishingDetail} label={copy.text.finishingLabel} />
+                <ProductSpecListItem detail={copy.text.littleBoxesDifferentialDetail} label={copy.text.differentialLabel} />
               </ul>
             </div>
             <div class="product-footer">
