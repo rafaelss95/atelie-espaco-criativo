@@ -63,7 +63,7 @@ async function addBoardText(page, theme) {
   if (theme === "dark") {
     await ensureDarkTheme(page);
   }
-  const slate = page.getByRole("button", { exact: true, name: "Escreva no quadro" });
+  const slate = page.getByRole("button", { exact: true, name: "Texto" });
   await slate.scrollIntoViewIfNeeded();
   await slate.click();
   await expect(page.getByRole("textbox", { name: "Recado na arte" })).toBeVisible();

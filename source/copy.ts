@@ -541,6 +541,7 @@ export const copy = copyWithTokens({
     feedbacksEmoji: "💬 Feedbacks",
     feedbacksNavLabel: "Feedbacks",
     feedbacksSectionHeading: "O que dizem as famílias que já encomendaram",
+    filterAllProductsIcon: "▦",
     filterAllProductsLong: " os Produtos ",
     filterAllProductsShort: "Todos",
     filterProductsByCategoryAriaLabel: "Filtrar produtos por categoria",
@@ -627,6 +628,7 @@ export const copy = copyWithTokens({
     instagramFilterProductDescription:
       "Um filtro com o tema da festa para as fotos dos convidados.",
     instagramFilterProductTitle: "Filtro personalizado para o Instagram",
+    instagramFiltersEmoji: "📷 Instagram",
     instagramFiltersPageTitle: "Filtros do Instagram | Ateliê Espaço Criativo",
     instagramFiltersSeoDescription:
       "Filtros do Instagram: Um filtro com o tema da festa para as fotos dos convidados. Peça no WhatsApp. Envio para todo o Brasil.",
@@ -996,7 +998,7 @@ export const copy = copyWithTokens({
     whatsappPlaceOrderLine: "{whatsapp} • Fazer Pedido",
     whatsappWord: "WhatsApp",
     writeOnArtLabel: "Escrever na arte",
-    writeOnBoardPrompt: "Escreva no quadro",
+    writeOnBoardPrompt: "Texto",
     zipCodeLabel: "CEP",
     zipNotRecognizedToast: "Esse CEP não foi reconhecido.",
     ziplockBagDescription: "Saquinho com fecho para guloseimas, com etiqueta no tema da festa.",

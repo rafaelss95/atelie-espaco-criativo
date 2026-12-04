@@ -1,11 +1,30 @@
 ---
 import CartPanel from "#components/CartPanel.astro";
+import WhatsAppButton from "#components/WhatsAppButton.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import ProductCatalogPriceOffer from "#components/ProductCatalogPriceOffer.astro";
 import { catalogProductCardCount } from "#source/catalog.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
 import { copy } from "#source/copy.ts";
+import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
+
+function filterChipParts(label: string) {
+  const spaceIndex = label.indexOf(" ");
+  if (spaceIndex === -1) {
+    return { icon: "", text: label };
+  }
+  return {
+    icon: label.slice(0, spaceIndex),
+    text: label.slice(spaceIndex + 1),
+  };
+}
+
+const birthdayFilter = filterChipParts(copy.text.birthdayCategoryFilter);
+const baptismFilter = filterChipParts(copy.text.baptismCategoryFilter);
+const genderRevealFilter = filterChipParts(copy.text.genderRevealCategoryFilter);
+const assemblyFilter = filterChipParts(copy.text.assemblyKitCategoryFilter);
+const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter);
 ---
 <ShopLayout
   canonical={copy.pages["catalog"].canonical}
@@ -114,24 +133,12 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
           </span>
         </button>
-        <a
-          aria-label={copy.text.orderOnWhatsAppCartButton}
-          class="button"
-          data-kind="whatsapp"
-          data-order="whatsapp"
-          data-slot="desktop-order"
+        <WhatsAppButton
+          ariaLabel={copy.text.orderOnWhatsAppCartButton}
           href={whatsappSiteOrderHref()}
-          rel="noopener"
-          target="_blank"
-        >
-          <svg aria-hidden="true" class="whatsapp-icon" viewBox="0 0 24 24">
-            <path
-              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
-              fill="currentColor"
-            ></path>
-          </svg>
-          <span class="order-name">{copy.text.orderOnWhatsAppNavButton}</span>
-        </a>
+          label={copy.text.orderOnWhatsAppNavButton}
+          layout={WhatsAppButtonLayout.Header}
+        />
         <button
           aria-controls="cart-dialog"
           aria-haspopup="dialog"
@@ -198,11 +205,15 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           role="tab"
           type="button"
         >
-          {copy.text.filterAllProductsShort}
-          <span class="filter-label-long">
-            {copy.text.filterAllProductsLong}
+          <span aria-hidden="true" class="filter-chip-icon">
+            {copy.text.filterAllProductsIcon}
           </span>
-          (<span data-part="filter-count">{catalogProductCardCount}</span>)
+          <span class="filter-chip-label">
+            {copy.text.filterAllProductsShort} ({catalogProductCardCount})
+          </span>
+          <span data-part="filter-count" hidden="">
+            {catalogProductCardCount}
+          </span>
         </button>
         <button
           aria-selected="false"
@@ -211,7 +222,10 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           role="tab"
           type="button"
         >
-          {copy.text.birthdayCategoryFilter}
+          <span aria-hidden="true" class="filter-chip-icon">
+            {birthdayFilter.icon}
+          </span>
+          <span class="filter-chip-label">{birthdayFilter.text}</span>
         </button>
         <button
           aria-selected="false"
@@ -220,7 +234,10 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           role="tab"
           type="button"
         >
-          {copy.text.baptismCategoryFilter}
+          <span aria-hidden="true" class="filter-chip-icon">
+            {baptismFilter.icon}
+          </span>
+          <span class="filter-chip-label">{baptismFilter.text}</span>
         </button>
         <button
           aria-selected="false"
@@ -229,7 +246,10 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           role="tab"
           type="button"
         >
-          {copy.text.genderRevealCategoryFilter}
+          <span aria-hidden="true" class="filter-chip-icon">
+            {genderRevealFilter.icon}
+          </span>
+          <span class="filter-chip-label">{genderRevealFilter.text}</span>
         </button>
         <button
           aria-selected="false"
@@ -238,7 +258,10 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           role="tab"
           type="button"
         >
-          {copy.text.assemblyKitCategoryFilter}
+          <span aria-hidden="true" class="filter-chip-icon">
+            {assemblyFilter.icon}
+          </span>
+          <span class="filter-chip-label">{assemblyFilter.text}</span>
         </button>
         <button
           aria-selected="false"
@@ -247,7 +270,10 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           role="tab"
           type="button"
         >
-          {copy.text.moreProductsCategoryFilter}
+          <span aria-hidden="true" class="filter-chip-icon">
+            {moreProductsFilter.icon}
+          </span>
+          <span class="filter-chip-label">{moreProductsFilter.text}</span>
         </button>
       </div>
       <div class="products-grid">
@@ -349,6 +375,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.girlsLuxuryKit}
+                productId="girlsLuxuryKit"
               />
               <a
                 class="button-buy-whatsapp"
@@ -456,6 +483,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.girlsBagsKit}
+                productId="girlsBagsKit"
               />
               <a
                 class="button-buy-whatsapp"
@@ -564,6 +592,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.boysAdventureKit}
+                productId="boysAdventureKit"
               />
               <a
                 class="button-buy-whatsapp"
@@ -671,6 +700,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.boysTableCombo}
+                productId="boysTableCombo"
               />
               <a
                 class="button-buy-whatsapp"
@@ -780,6 +810,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.baptismFavorsKit}
+                productId="baptismFavorsKit"
               />
               <a
                 class="button-buy-whatsapp"
@@ -888,6 +919,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.baptismGodparentsBox}
+                productId="baptismGodparentsBox"
               />
               <a
                 class="button-buy-whatsapp"
@@ -998,6 +1030,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.genderRevealKit}
+                productId="genderRevealKit"
               />
               <a
                 class="button-buy-whatsapp"
@@ -1108,6 +1141,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.easyAssemblyKit}
+                productId="easyAssemblyKit"
               />
               <a
                 class="button-buy-whatsapp"
@@ -1224,6 +1258,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.superPartyKit}
+                productId="superPartyKit"
               />
               <a
                 class="button-buy-whatsapp"
@@ -1332,10 +1367,79 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.miniCinemaKit}
+                productId="miniCinemaKit"
               />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-cineminha.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category="mais"
+          data-page="produtos/filtros-instagram.html"
+          data-part="instagram-filters"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.instagramFiltersEmoji}</span>
+            <img
+              alt={copy.text.instagramFilterProductTitle}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/16-filters.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/filtros-instagram.html">
+                  {copy.text.instagramFiltersTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/filtros-instagram.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.instagramFilterProductDescription}
+              </p>
+              <ul class="product-specs">
+                <li>
+                  <strong>{copy.text.includesLabel}</strong>
+                  {copy.text.instagramFilterIncludesDetail}
+                </li>
+                <li>
+                  <strong>{copy.text.finishingLabel}</strong>
+                  {copy.text.instagramFilterFinishingDetail}
+                </li>
+                <li>
+                  <strong>{copy.text.differentialLabel}</strong>
+                  {copy.text.instagramFilterDifferentialDetail}
+                </li>
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.instagramFilters}
+                productId="instagramFilters"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/filtros-instagram.html"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -1440,6 +1544,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.ziplockBag}
+                productId="ziplockBag"
               />
               <a
                 class="button-buy-whatsapp"
@@ -1546,9 +1651,10 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span class="price-value">{copy.text.partyBagsPriceNow}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.magicSlate}
+                productId="magicSlate"
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/lousa-magica.html?genero=meninos"
@@ -1652,6 +1758,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.partyTube}
+                productId="partyTube"
               />
               <a class="button-buy-whatsapp" href="/produtos/tubete.html">
                 {copy.text.chooseKitButton}
@@ -1756,6 +1863,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               <div class="product-footer">
                 <ProductCatalogPriceOffer
                   piecePriceInReais={piecePriceByProductId.piggyBank}
+                productId="piggyBank"
                 />
                 <a class="button-buy-whatsapp" href="/produtos/cofrinho.html">
                   {copy.text.chooseKitButton}
@@ -1861,6 +1969,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               <div class="product-footer">
                 <ProductCatalogPriceOffer
                   piecePriceInReais={piecePriceByProductId.coloringKit}
+                productId="coloringKit"
                 />
                 <a
                   class="button-buy-whatsapp"
@@ -1970,6 +2079,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.bucketKit}
+                productId="bucketKit"
               />
               <a
                 class="button-buy-whatsapp"
@@ -2078,6 +2188,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             <div class="product-footer">
               <ProductCatalogPriceOffer
                 piecePriceInReais={piecePriceByProductId.smallBoxes}
+                productId="smallBoxes"
               />
               <a
                 class="button-buy-whatsapp"
@@ -2090,76 +2201,75 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
         </article>
       </div>
     </section>
+    <footer class="footer" role="contentinfo">
+      <div class="wrap" data-region="footer">
+        <div class="brand-lockup">
+          <a class="brand" href="/">
+            <span aria-hidden="true" class="brand-badge">
+              🎀
+            </span>
+            <span>{copy.text.storeName}</span>
+          </a>
+          <nav aria-label={copy.text.socialNetworksLabel} class="footer-social">
+            <a
+              aria-label={copy.text.studioInstagramAriaLabel}
+              data-tip={copy.text.studioInstagramAriaLabel}
+              data-tip-position="top"
+              href={store.instagram.url}
+              rel="noopener"
+              target="_blank"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect
+                  fill="none"
+                  height="16"
+                  rx="5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  width="16"
+                  x="4"
+                  y="4"
+                ></rect>
+                <circle
+                  cx="12"
+                  cy="12"
+                  fill="none"
+                  r="3.4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                ></circle>
+                <circle cx="17.2" cy="6.8" fill="currentColor" r="0.9"></circle>
+              </svg>
+            </a>
+            <a
+              aria-label={copy.text.whatsappWord}
+              data-tip={copy.text.whatsappWord}
+              data-tip-position="top"
+              href={whatsappMeHref()}
+              rel="noopener"
+              target="_blank"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.86c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.28.64-.41 1.02-.41.12 0 .23 0 .33.01.3.01.44.03.64.49.24.57.82 1.98.89 2.12.07.15.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.3-.12.57.16.28.7 1.16 1.51 1.88 1.04.92 1.91 1.21 2.18 1.35.28.14.44.12.6-.07.16-.2.7-.81.88-1.09.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </a>
+          </nav>
+        </div>
+        <div class="footer-note">
+          <p class="footer-slogan">{copy.text.partiesBecomeMemoriesTagline}</p>
+          <p class="footer-copy">
+            © <span data-part="year"></span> {copy.text.footerStoreName}
+            <span class="footer-shipping">
+              {copy.text.shippingNationwideSuffix}
+            </span>
+          </p>
+        </div>
+      </div>
+    </footer>
   </main>
-  <footer class="footer">
-    <div class="wrap" data-region="footer">
-      <div class="brand-lockup">
-        <a class="brand" href="/">
-          <span aria-hidden="true" class="brand-badge">
-            🎀
-          </span>
-          <span>{copy.text.storeName}</span>
-        </a>
-        <nav aria-label={copy.text.socialNetworksLabel} class="footer-social">
-          <a
-            aria-label={copy.text.studioInstagramAriaLabel}
-            data-tip={copy.text.studioInstagramAriaLabel}
-            data-tip-position="top"
-            href={store.instagram.url}
-            rel="noopener"
-            target="_blank"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <rect
-                fill="none"
-                height="16"
-                rx="5"
-                stroke="currentColor"
-                stroke-width="1.8"
-                width="16"
-                x="4"
-                y="4"
-              ></rect>
-              <circle
-                cx="12"
-                cy="12"
-                fill="none"
-                r="3.4"
-                stroke="currentColor"
-                stroke-width="1.8"
-              ></circle>
-              <circle cx="17.2" cy="6.8" fill="currentColor" r="0.9"></circle>
-            </svg>
-          </a>
-          <a
-            aria-label={copy.text.whatsappWord}
-            data-tip={copy.text.whatsappWord}
-            data-tip-position="top"
-            href={whatsappMeHref()}
-            rel="noopener"
-            target="_blank"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.86c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.28.64-.41 1.02-.41.12 0 .23 0 .33.01.3.01.44.03.64.49.24.57.82 1.98.89 2.12.07.15.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.3-.12.57.16.28.7 1.16 1.51 1.88 1.04.92 1.91 1.21 2.18 1.35.28.14.44.12.6-.07.16-.2.7-.81.88-1.09.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"
-                fill="currentColor"
-              ></path>
-            </svg>
-          </a>
-        </nav>
-      </div>
-      <div class="footer-note">
-        <p class="footer-slogan">{copy.text.partiesBecomeMemoriesTagline}</p>
-        <p class="footer-copy">
-          © <span data-part="year"></span>
-          {copy.text.footerStoreName}
-          <span class="footer-shipping">
-            {copy.text.shippingNationwideSuffix}
-          </span>
-        </p>
-      </div>
-    </div>
-  </footer>
   <CartPanel />
   <button
     aria-label={copy.text.openCartAriaLabel}
@@ -2200,30 +2310,20 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
   </button>
   <nav aria-label={copy.text.shortcutsHeading} class="float-navigation">
     <div data-part="float-navigation-start">
-      <a
-        aria-label={copy.text.contactUsOnWhatsAppAriaLabel}
-        class="whatsapp-float"
-        data-order="whatsapp"
+      <WhatsAppButton
+        ariaLabel={copy.text.contactUsOnWhatsAppAriaLabel}
         href={whatsappSiteOrderHref()}
-        rel="noopener"
-        target="_blank"
-      >
-        <svg aria-hidden="true" class="whatsapp-icon" viewBox="0 0 24 24">
-          <path
-            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
-            fill="currentColor"
-          ></path>
-        </svg>
-        <span class="whatsapp-label">{copy.text.orderOnWhatsAppLabel}</span>
-      </a>
-      <a
-        aria-label={copy.text.viewCatalogFooter}
-        class="float-catalog-call-to-action"
-        href="/catalogo.html"
-      >
-        {copy.text.viewCatalogLink}
-      </a>
+        label={copy.text.orderOnWhatsAppLabel}
+        layout={WhatsAppButtonLayout.Float}
+      />
     </div>
+    <a
+      aria-label={copy.text.viewCatalogFooter}
+      class="float-catalog-call-to-action"
+      href="/catalogo.html"
+    >
+      {copy.text.viewCatalogLink}
+    </a>
   </nav>
   <button
     aria-label={copy.text.backToTopAriaLabel}
