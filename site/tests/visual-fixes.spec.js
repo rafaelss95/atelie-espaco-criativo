@@ -3,7 +3,9 @@ const PHONE_WIDTH_IN_PIXELS = 390;
 const PHONE_HEIGHT_IN_PIXELS = 844;
 const NARROW_WIDTH_IN_PIXELS = 320;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
+const DESKTOP_NARROW_WIDTH_IN_PIXELS = 1024;
 const DESKTOP_HEIGHT_IN_PIXELS = 800;
+const FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS = 2;
 const CONTRAST_RATIO_MINIMUM = 4.5;
 const RGB_CHANNEL_COUNT = 3;
 const RGB_CHANNEL_MAX = 255;
@@ -613,26 +615,63 @@ test.describe("@visual-fixes", () => {
     });
     expect(overflow).toBeLessThanOrEqual(0);
   });
-  test("the header brand fits at 320px without truncation ellipsis", async ({ page }) => {
+  test("the header store name stays on one line at 1280 and 1024", async ({ page }) => {
+    for (const width of [DESKTOP_WIDTH_IN_PIXELS, DESKTOP_NARROW_WIDTH_IN_PIXELS]) {
+      await page.setViewportSize({ height: DESKTOP_HEIGHT_IN_PIXELS, width });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      const nameLines = await page.evaluate(() => {
+        const label = document.querySelector(".header .brand > span:last-child");
+        if (!label) {
+          return 0;
+        }
+        return label.getClientRects().length;
+      });
+      expect(nameLines).toBe(1);
+    }
+  });
+  test("the mobile header shows shopee and a single-line store name", async ({ page }) => {
+    for (const width of [PHONE_WIDTH_IN_PIXELS, NARROW_WIDTH_IN_PIXELS]) {
+      await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator(".header .shopee-seal")).toBeVisible();
+      const nameLines = await page.evaluate(() => {
+        const label = document.querySelector(".header .brand > span:last-child");
+        if (!label) {
+          return 0;
+        }
+        return label.getClientRects().length;
+      });
+      expect(nameLines).toBe(1);
+      const usesEllipsis = await page.evaluate(() => {
+        const label = document.querySelector(".header .brand > span:last-child");
+        if (!label) {
+          return false;
+        }
+        const style = getComputedStyle(label);
+        return style.textOverflow === "ellipsis" && style.whiteSpace === "nowrap";
+      });
+      expect(usesEllipsis).toBe(true);
+    }
+  });
+  test("the home footer sits flush with the viewport bottom on desktop", async ({
+    page,
+  }, testInformation) => {
+    test.skip(!testInformation.project.name.startsWith("desktop"), "desktop layout");
     await page.setViewportSize({
-      height: PHONE_HEIGHT_IN_PIXELS,
-      width: NARROW_WIDTH_IN_PIXELS,
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
     });
     await page.goto("/");
-    const brandLink = page.getByRole("link", { name: /Ateliê Espaço Criativo/ }).first();
-    await expect(brandLink).toBeVisible();
-    const fits = await brandLink.evaluate((node) => {
-      const label = node.querySelector("span:last-child");
-      if (!label) {
-        return false;
+    await scrollMainToBottom(page);
+    const bottomGap = await page.evaluate((tolerance) => {
+      const footer = document.querySelector(".footer");
+      if (!footer) {
+        return Number.POSITIVE_INFINITY;
       }
-      const style = getComputedStyle(label);
-      return (
-        style.textOverflow !== "ellipsis" &&
-        style.whiteSpace !== "nowrap" &&
-        label.textContent?.includes("Ateliê Espaço Criativo")
-      );
-    });
-    expect(fits).toBe(true);
+      return Math.abs(footer.getBoundingClientRect().bottom - window.innerHeight);
+    }, FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS);
+    expect(bottomGap).toBeLessThanOrEqual(FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS);
   });
 });
