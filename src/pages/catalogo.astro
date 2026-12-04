@@ -31,33 +31,33 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           <span>{copy.text.storeName}</span>
         </a>
         <a
-  class="brand-handle"
-  href={store.instagram.url}
-  rel="noopener"
-  target="_blank"
->
+          class="brand-handle"
+          href={store.instagram.url}
+          rel="noopener"
+          target="_blank"
+        >
           {copy.text.instagramHandleTemplate}
         </a>
       </div>
       <button
-  aria-controls="site-navigation"
-  aria-expanded="false"
-  aria-label={copy.text.openMenuAriaLabel}
-  class="menu-toggle"
-  data-tip={copy.text.menuTooltip}
-  data-tip-position="bottom"
-  type="button"
->
+        aria-controls="site-navigation"
+        aria-expanded="false"
+        aria-label={copy.text.openMenuAriaLabel}
+        class="menu-toggle"
+        data-tip={copy.text.menuTooltip}
+        data-tip-position="bottom"
+        type="button"
+      >
         <span></span>
         <span></span>
         <span></span>
       </button>
       <div class="navigation-end">
         <nav
-  aria-label={copy.text.mainNavigationAriaLabel}
-  class="site-navigation"
-  id="site-navigation"
->
+          aria-label={copy.text.mainNavigationAriaLabel}
+          class="site-navigation"
+          id="site-navigation"
+        >
           <a aria-current="page" data-active="" href="/catalogo.html">
             {copy.text.catalogNavLabel}
           </a>
@@ -71,41 +71,41 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             {copy.text.aboutUsNavLabel}
           </a>
           <a
-  aria-label={copy.text.shopeeStoreAriaLabel}
-  href={store.shopee.url}
-  rel="noopener"
-  target="_blank"
->
+            aria-label={copy.text.shopeeStoreAriaLabel}
+            href={store.shopee.url}
+            rel="noopener"
+            target="_blank"
+          >
             {copy.text.shopeeLabel}
           </a>
         </nav>
         <a
-  aria-label={copy.text.shopeeLabel}
-  class="shopee-seal"
-  href={store.shopee.url}
-  rel="noopener"
-  target="_blank"
->
+          aria-label={copy.text.shopeeLabel}
+          class="shopee-seal"
+          href={store.shopee.url}
+          rel="noopener"
+          target="_blank"
+        >
           <svg aria-hidden="true" class="shopee-mark" viewBox="0 0 24 24">
             <path
-  d="M11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z"
-  fill="#ee4d2d"
-></path>
+              d="M11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z"
+              fill="#ee4d2d"
+            ></path>
             <path
-  d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554z"
-  fill="#fff"
-></path>
+              d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554z"
+              fill="#fff"
+            ></path>
           </svg>
           <span class="shopee-name">{copy.text.shopeeLabel}</span>
         </a>
         <button
-  aria-checked="false"
-  aria-label={copy.text.lightModeLabel}
-  class="theme-toggle"
-  data-part="theme-toggle"
-  role="switch"
-  type="button"
->
+          aria-checked="false"
+          aria-label={copy.text.lightModeLabel}
+          class="theme-toggle"
+          data-part="theme-toggle"
+          role="switch"
+          type="button"
+        >
           <span aria-hidden="true" class="theme-track">
             <span class="theme-knob"></span>
           </span>
@@ -115,57 +115,57 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </span>
         </button>
         <a
-  aria-label={copy.text.orderOnWhatsAppCartButton}
-  class="button"
-  data-kind="whatsapp"
-  data-order="whatsapp"
-  data-slot="desktop-order"
-  href={whatsappSiteOrderHref()}
-  rel="noopener"
-  target="_blank"
->
+          aria-label={copy.text.orderOnWhatsAppCartButton}
+          class="button"
+          data-kind="whatsapp"
+          data-order="whatsapp"
+          data-slot="desktop-order"
+          href={whatsappSiteOrderHref()}
+          rel="noopener"
+          target="_blank"
+        >
           <svg aria-hidden="true" class="whatsapp-icon" viewBox="0 0 24 24">
             <path
-  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
-  fill="currentColor"
-></path>
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
+              fill="currentColor"
+            ></path>
           </svg>
           <span class="order-name">{copy.text.orderOnWhatsAppNavButton}</span>
         </a>
         <button
-  aria-controls="cart-dialog"
-  aria-haspopup="dialog"
-  aria-label={copy.text.openCartAriaLabel}
-  class="cart-toggle"
-  data-part="cart-toggle"
-  type="button"
->
+          aria-controls="cart-dialog"
+          aria-haspopup="dialog"
+          aria-label={copy.text.openCartAriaLabel}
+          class="cart-toggle"
+          data-part="cart-toggle"
+          type="button"
+        >
           <span class="cart-icon">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path
-  d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="1.8"
-></path>
+                d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              ></path>
               <circle
-  cx="10"
-  cy="19.2"
-  fill="none"
-  r="1.35"
-  stroke="currentColor"
-  stroke-width="1.8"
-></circle>
+                cx="10"
+                cy="19.2"
+                fill="none"
+                r="1.35"
+                stroke="currentColor"
+                stroke-width="1.8"
+              ></circle>
               <circle
-  cx="17"
-  cy="19.2"
-  fill="none"
-  r="1.35"
-  stroke="currentColor"
-  stroke-width="1.8"
-></circle>
+                cx="17"
+                cy="19.2"
+                fill="none"
+                r="1.35"
+                stroke="currentColor"
+                stroke-width="1.8"
+              ></circle>
             </svg>
             <span class="cart-count" data-part="cart-count" hidden="">
               0
@@ -185,123 +185,129 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           <p>{copy.text.catalogHeroSubtitle}</p>
         </div>
       </div>
-      <div aria-label={copy.text.filterProductsByCategoryAriaLabel} class="filter-bar" role="tablist">
+      <div
+        aria-label={copy.text.filterProductsByCategoryAriaLabel}
+        class="filter-bar"
+        role="tablist"
+      >
         <button
-  aria-selected="true"
-  class="filter-chip"
-  data-active=""
-  data-filter="todos"
-  role="tab"
-  type="button"
->
+          aria-selected="true"
+          class="filter-chip"
+          data-active=""
+          data-filter="todos"
+          role="tab"
+          type="button"
+        >
           {copy.text.filterAllProductsShort}
-          <span class="filter-label-long">{copy.text.filterAllProductsLong}</span>(
-          <span data-part="filter-count">{catalogProductCardCount}</span>)
+          <span class="filter-label-long">
+            {copy.text.filterAllProductsLong}
+          </span>
+          (<span data-part="filter-count">{catalogProductCardCount}</span>)
         </button>
         <button
-  aria-selected="false"
-  class="filter-chip"
-  data-filter="aniversario"
-  role="tab"
-  type="button"
->
+          aria-selected="false"
+          class="filter-chip"
+          data-filter="aniversario"
+          role="tab"
+          type="button"
+        >
           {copy.text.birthdayCategoryFilter}
         </button>
         <button
-  aria-selected="false"
-  class="filter-chip"
-  data-filter="batizado"
-  role="tab"
-  type="button"
->
+          aria-selected="false"
+          class="filter-chip"
+          data-filter="batizado"
+          role="tab"
+          type="button"
+        >
           {copy.text.baptismCategoryFilter}
         </button>
         <button
-  aria-selected="false"
-  class="filter-chip"
-  data-filter="cha-revelacao"
-  role="tab"
-  type="button"
->
+          aria-selected="false"
+          class="filter-chip"
+          data-filter="cha-revelacao"
+          role="tab"
+          type="button"
+        >
           {copy.text.genderRevealCategoryFilter}
         </button>
         <button
-  aria-selected="false"
-  class="filter-chip"
-  data-filter="kit-montagem"
-  role="tab"
-  type="button"
->
+          aria-selected="false"
+          class="filter-chip"
+          data-filter="kit-montagem"
+          role="tab"
+          type="button"
+        >
           {copy.text.assemblyKitCategoryFilter}
         </button>
         <button
-  aria-selected="false"
-  class="filter-chip"
-  data-filter="mais"
-  role="tab"
-  type="button"
->
+          aria-selected="false"
+          class="filter-chip"
+          data-filter="mais"
+          role="tab"
+          type="button"
+        >
           {copy.text.moreProductsCategoryFilter}
         </button>
       </div>
       <div class="products-grid">
         <article
-  class="product-card"
-  data-category="aniversario"
-  data-page="produtos/kit-festa-luxo-meninas.html?genero=meninas"
-  data-part="girls-luxury-kit"
->
+          class="product-card"
+          data-category="aniversario"
+          data-page="produtos/kit-festa-luxo-meninas.html?genero=meninas"
+          data-part="girls-luxury-kit"
+        >
           <div class="product-thumb" data-theme="girls">
             <span class="product-tag-right">{copy.text.mostOrderedBadge}</span>
             <img
-  alt={copy.text.luxuryPartyKitImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/01-girls-luxury-kit.svg"
-  width="560"
-/>
+              alt={copy.text.luxuryPartyKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/01-girls-luxury-kit.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -313,16 +319,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/kit-festa-luxo-meninas.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-festa-luxo-meninas.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.luxuryPartyKitDescription}</p>
+              <p class="product-description">
+                {copy.text.luxuryPartyKitDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -352,61 +360,61 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="aniversario"
-  data-page="produtos/kit-sacolinhas-meninas.html?genero=meninas"
-  data-part="girls-bags-kit"
->
+          class="product-card"
+          data-category="aniversario"
+          data-page="produtos/kit-sacolinhas-meninas.html?genero=meninas"
+          data-part="girls-bags-kit"
+        >
           <div class="product-thumb" data-theme="girls">
             <img
-  alt={copy.text.partyBagsImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/02-girls-bags.svg"
-  width="560"
-/>
+              alt={copy.text.partyBagsImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/02-girls-bags.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -418,16 +426,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/kit-sacolinhas-meninas.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-sacolinhas-meninas.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.partyBagsKitDescription}</p>
+              <p class="product-description">
+                {copy.text.partyBagsKitDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -457,62 +467,62 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="aniversario"
-  data-page="produtos/kit-festa-aventura-meninos.html?genero=meninos"
-  data-part="boys-adventure-kit"
->
+          class="product-card"
+          data-category="aniversario"
+          data-page="produtos/kit-festa-aventura-meninos.html?genero=meninos"
+          data-part="boys-adventure-kit"
+        >
           <div class="product-thumb" data-theme="boys">
             <span class="product-tag-right">{copy.text.featuredBadge}</span>
             <img
-  alt={copy.text.adventurePartyKitImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/03-boys-adventure.svg"
-  width="560"
-/>
+              alt={copy.text.adventurePartyKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/03-boys-adventure.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -524,16 +534,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/kit-festa-aventura-meninos.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-festa-aventura-meninos.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.adventurePartyKitDescription}</p>
+              <p class="product-description">
+                {copy.text.adventurePartyKitDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -551,9 +563,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={
-                  piecePriceByProductId.boysAdventureKit
-                }
+                piecePriceInReais={piecePriceByProductId.boysAdventureKit}
               />
               <a
                 class="button-buy-whatsapp"
@@ -565,61 +575,61 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="aniversario"
-  data-page="produtos/combo-mesa-meninos.html?genero=meninos"
-  data-part="boys-table-combo"
->
+          class="product-card"
+          data-category="aniversario"
+          data-page="produtos/combo-mesa-meninos.html?genero=meninos"
+          data-part="boys-table-combo"
+        >
           <div class="product-thumb" data-theme="boys">
             <img
-  alt={copy.text.cakeTableComboImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/04-boys-combo.svg"
-  width="560"
-/>
+              alt={copy.text.cakeTableComboImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/04-boys-combo.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -631,16 +641,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/combo-mesa-meninos.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/combo-mesa-meninos.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.cakeTableComboDescription}</p>
+              <p class="product-description">
+                {copy.text.cakeTableComboDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -670,63 +682,63 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="batizado"
-  data-page="produtos/kit-lembrancinhas-batizado.html"
-  data-part="baptism-favors-kit"
->
+          class="product-card"
+          data-category="batizado"
+          data-page="produtos/kit-lembrancinhas-batizado.html"
+          data-part="baptism-favors-kit"
+        >
           <div class="product-thumb" data-theme="baptism">
             <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
             <span class="product-tag-right">{copy.text.classicGoldBadge}</span>
             <img
-  alt={copy.text.baptismKeepsakesImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/05-baptism-kit.svg"
-  width="560"
-/>
+              alt={copy.text.baptismKeepsakesImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/05-baptism-kit.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -738,16 +750,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/kit-lembrancinhas-batizado.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-lembrancinhas-batizado.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.baptismKeepsakesDescription}</p>
+              <p class="product-description">
+                {copy.text.baptismKeepsakesDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -765,9 +779,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
             <div class="product-footer">
               <ProductCatalogPriceOffer
-                piecePriceInReais={
-                  piecePriceByProductId.baptismFavorsKit
-                }
+                piecePriceInReais={piecePriceByProductId.baptismFavorsKit}
               />
               <a
                 class="button-buy-whatsapp"
@@ -779,62 +791,62 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="batizado"
-  data-page="produtos/caixa-padrinhos-batizado.html"
-  data-part="baptism-godparents-box"
->
+          class="product-card"
+          data-category="batizado"
+          data-page="produtos/caixa-padrinhos-batizado.html"
+          data-part="baptism-godparents-box"
+        >
           <div class="product-thumb" data-theme="baptism">
             <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
             <img
-  alt={copy.text.godparentBoxImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/06-baptism-godparents.svg"
-  width="560"
-/>
+              alt={copy.text.godparentBoxImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/06-baptism-godparents.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -846,16 +858,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/caixa-padrinhos-batizado.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/caixa-padrinhos-batizado.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.godparentInvitationBoxDescription}</p>
+              <p class="product-description">
+                {copy.text.godparentInvitationBoxDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -885,81 +899,87 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="cha-revelacao"
-  data-page="produtos/kit-cha-revelacao.html"
-  data-part="gender-reveal-kit"
->
+          class="product-card"
+          data-category="cha-revelacao"
+          data-page="produtos/kit-cha-revelacao.html"
+          data-part="gender-reveal-kit"
+        >
           <div class="product-thumb" data-theme="gender-reveal">
-            <span class="product-badge">{copy.text.genderRevealCategoryFilter}</span>
+            <span class="product-badge">
+              {copy.text.genderRevealCategoryFilter}
+            </span>
             <img
-  alt={copy.text.genderRevealBearsImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/07-gender-reveal.svg"
-  width="560"
-/>
+              alt={copy.text.genderRevealBearsImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/07-gender-reveal.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-cha-revelacao.html">{copy.text.genderRevealBearsKitTitle}</a>
+                <a href="/produtos/kit-cha-revelacao.html">
+                  {copy.text.genderRevealBearsKitTitle}
+                </a>
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/kit-cha-revelacao.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-cha-revelacao.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.genderRevealBearsKitDescription}</p>
+              <p class="product-description">
+                {copy.text.genderRevealBearsKitDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -989,62 +1009,64 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="kit-montagem"
-  data-page="produtos/kit-montagem-facil.html"
-  data-part="easy-assembly-kit"
->
+          class="product-card"
+          data-category="kit-montagem"
+          data-page="produtos/kit-montagem-facil.html"
+          data-part="easy-assembly-kit"
+        >
           <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.assemblyKitCategoryEmoji}</span>
+            <span class="product-badge">
+              {copy.text.assemblyKitCategoryEmoji}
+            </span>
             <img
-  alt={copy.text.easyAssemblyKitImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/08-assembly-kit.svg"
-  width="560"
-/>
+              alt={copy.text.easyAssemblyKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/08-assembly-kit.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -1056,16 +1078,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/kit-montagem-facil.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-montagem-facil.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.easyAssemblyKitDescription}</p>
+              <p class="product-description">
+                {copy.text.easyAssemblyKitDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -1095,81 +1119,85 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="kit-montagem"
-  data-page="produtos/super-kit-festa.html"
-  data-part="super-party-kit"
->
+          class="product-card"
+          data-category="kit-montagem"
+          data-page="produtos/super-kit-festa.html"
+          data-part="super-party-kit"
+        >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.superPartyEmoji}</span>
             <img
-  alt={copy.text.superPartyKitImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/09-super-kit.svg"
-  width="560"
-/>
+              alt={copy.text.superPartyKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/09-super-kit.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/super-kit-festa.html">{copy.text.superPartyKitTitle}</a>
+                <a href="/produtos/super-kit-festa.html">
+                  {copy.text.superPartyKitTitle}
+                </a>
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/super-kit-festa.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/super-kit-festa.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.superPartyKitDescription}</p>
+              <p class="product-description">
+                {copy.text.superPartyKitDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -1183,11 +1211,11 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
                   <strong>{copy.text.differentialLabel}</strong>
                   {copy.text.superPartyKitDifferentialPrefix}
                   <a
-  class="inline‑link"
-  href={whatsappMeHref()}
-  rel="noopener"
-  target="_blank"
->
+                    class="inline‑link"
+                    href={whatsappMeHref()}
+                    rel="noopener"
+                    target="_blank"
+                  >
                     {copy.text.whatsappWord}
                   </a>
                 </li>
@@ -1207,81 +1235,85 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="mais"
-  data-page="produtos/kit-cineminha.html"
-  data-part="mini-cinema-kit"
->
+          class="product-card"
+          data-category="mais"
+          data-page="produtos/kit-cineminha.html"
+          data-part="mini-cinema-kit"
+        >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.movieNightEmoji}</span>
             <img
-  alt={copy.text.movieNightKitImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/10-mini-cinema.svg"
-  width="560"
-/>
+              alt={copy.text.movieNightKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/10-mini-cinema.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-cineminha.html">{copy.text.movieNightKitTitle}</a>
+                <a href="/produtos/kit-cineminha.html">
+                  {copy.text.movieNightKitTitle}
+                </a>
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/kit-cineminha.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-cineminha.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.movieNightKitDescription}</p>
+              <p class="product-description">
+                {copy.text.movieNightKitDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -1311,62 +1343,62 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="mais"
-  data-page="produtos/saquinho-ziplock.html?genero=meninas"
-  data-part="ziplock-bag"
->
+          class="product-card"
+          data-category="mais"
+          data-page="produtos/saquinho-ziplock.html?genero=meninas"
+          data-part="ziplock-bag"
+        >
           <div class="product-thumb" data-theme="girls">
             <span class="product-badge">{copy.text.ziplockBagEmoji}</span>
             <img
-  alt={copy.text.ziplockBagImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/11-ziplock.svg"
-  width="560"
-/>
+              alt={copy.text.ziplockBagImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/11-ziplock.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -1378,16 +1410,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/saquinho-ziplock.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/saquinho-ziplock.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.ziplockBagDescription}</p>
+              <p class="product-description">
+                {copy.text.ziplockBagDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -1417,62 +1451,62 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="mais"
-  data-page="produtos/lousa-magica.html?genero=meninos"
-  data-part="magic-slate"
->
+          class="product-card"
+          data-category="mais"
+          data-page="produtos/lousa-magica.html?genero=meninos"
+          data-part="magic-slate"
+        >
           <div class="product-thumb" data-theme="boys">
             <span class="product-badge">{copy.text.magicSlateEmoji}</span>
             <img
-  alt={copy.text.magicSlateImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/12-magic-slate.svg"
-  width="560"
-/>
+              alt={copy.text.magicSlateImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/12-magic-slate.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -1484,16 +1518,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/lousa-magica.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/lousa-magica.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.magicSlateDescription}</p>
+              <p class="product-description">
+                {copy.text.magicSlateDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -1523,62 +1559,62 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="mais"
-  data-page="produtos/tubete.html"
-  data-part="party-tube"
->
+          class="product-card"
+          data-category="mais"
+          data-page="produtos/tubete.html"
+          data-part="party-tube"
+        >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.tubeEmoji}</span>
             <img
-  alt={copy.text.tubeImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/13-party-tube.svg"
-  width="560"
-/>
+              alt={copy.text.tubeImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/13-party-tube.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -1588,12 +1624,12 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/tubete.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/tubete.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
@@ -1623,81 +1659,85 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
           </div>
           <article
-  class="product-card"
-  data-category="mais"
-  data-page="produtos/cofrinho.html"
-  data-part="piggy-bank"
->
+            class="product-card"
+            data-category="mais"
+            data-page="produtos/cofrinho.html"
+            data-part="piggy-bank"
+          >
             <div class="product-thumb" data-theme="kit">
               <span class="product-badge">{copy.text.piggyBankEmoji}</span>
               <img
-  alt={copy.text.piggyBankImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/17-piggy-bank.svg"
-  width="560"
-/>
+                alt={copy.text.piggyBankImageAlt}
+                class="product-art"
+                height="400"
+                loading="lazy"
+                src="assets/products/17-piggy-bank.svg"
+                width="560"
+              />
               <span aria-hidden="true" class="catalog-tint"></span>
               <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+                aria-label={copy.text.viewInThisColor}
+                class="catalog-colors"
+                role="group"
+              >
                 <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                  aria-label={copy.text.colorPink}
+                  class="catalog-swatch"
+                  data-swatch="4"
+                  data-tint="#e2588a"
+                  type="button"
+                ></button>
                 <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                  aria-label={copy.text.colorBlue}
+                  class="catalog-swatch"
+                  data-swatch="5"
+                  data-tint="#24729e"
+                  type="button"
+                ></button>
                 <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                  aria-label={copy.text.colorGreen}
+                  class="catalog-swatch"
+                  data-swatch="6"
+                  data-tint="#2f9d6a"
+                  type="button"
+                ></button>
                 <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                  aria-label={copy.text.colorLilac}
+                  class="catalog-swatch"
+                  data-swatch="7"
+                  data-tint="#7a5ea7"
+                  type="button"
+                ></button>
                 <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                  aria-label={copy.text.colorGold}
+                  class="catalog-swatch"
+                  data-swatch="8"
+                  data-tint="#d2992f"
+                  type="button"
+                ></button>
               </div>
             </div>
             <div class="product-body">
               <div>
                 <h2>
-                  <a href="/produtos/cofrinho.html">{copy.text.piggyBankHeading}</a>
+                  <a href="/produtos/cofrinho.html">
+                    {copy.text.piggyBankHeading}
+                  </a>
                 </h2>
                 <p class="product-link">
                   <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/cofrinho.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                    class="button"
+                    data-kind="whatsapp"
+                    data-share="/produtos/cofrinho.html"
+                    data-slot="share"
+                    href={whatsappMeHref()}
+                  >
                     {copy.text.shareButton}
                   </a>
                 </p>
-                <p class="product-description">{copy.text.piggyBankDescription}</p>
+                <p class="product-description">
+                  {copy.text.piggyBankDescription}
+                </p>
                 <ul class="product-specs">
                   <li>
                     <strong>{copy.text.includesLabel}</strong>
@@ -1724,81 +1764,85 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             </div>
           </article>
           <article
-  class="product-card"
-  data-category="mais"
-  data-page="produtos/kit-de-colorir.html"
-  data-part="coloring-kit"
->
+            class="product-card"
+            data-category="mais"
+            data-page="produtos/kit-de-colorir.html"
+            data-part="coloring-kit"
+          >
             <div class="product-thumb" data-theme="kit">
               <span class="product-badge">{copy.text.coloringKitEmoji}</span>
               <img
-  alt={copy.text.coloringKitImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/18-coloring-kit.svg"
-  width="560"
-/>
+                alt={copy.text.coloringKitImageAlt}
+                class="product-art"
+                height="400"
+                loading="lazy"
+                src="assets/products/18-coloring-kit.svg"
+                width="560"
+              />
               <span aria-hidden="true" class="catalog-tint"></span>
               <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+                aria-label={copy.text.viewInThisColor}
+                class="catalog-colors"
+                role="group"
+              >
                 <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                  aria-label={copy.text.colorPink}
+                  class="catalog-swatch"
+                  data-swatch="4"
+                  data-tint="#e2588a"
+                  type="button"
+                ></button>
                 <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                  aria-label={copy.text.colorBlue}
+                  class="catalog-swatch"
+                  data-swatch="5"
+                  data-tint="#24729e"
+                  type="button"
+                ></button>
                 <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                  aria-label={copy.text.colorGreen}
+                  class="catalog-swatch"
+                  data-swatch="6"
+                  data-tint="#2f9d6a"
+                  type="button"
+                ></button>
                 <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                  aria-label={copy.text.colorLilac}
+                  class="catalog-swatch"
+                  data-swatch="7"
+                  data-tint="#7a5ea7"
+                  type="button"
+                ></button>
                 <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                  aria-label={copy.text.colorGold}
+                  class="catalog-swatch"
+                  data-swatch="8"
+                  data-tint="#d2992f"
+                  type="button"
+                ></button>
               </div>
             </div>
             <div class="product-body">
               <div>
                 <h2>
-                  <a href="/produtos/kit-de-colorir.html">{copy.text.coloringKitHeading}</a>
+                  <a href="/produtos/kit-de-colorir.html">
+                    {copy.text.coloringKitHeading}
+                  </a>
                 </h2>
                 <p class="product-link">
                   <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/kit-de-colorir.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                    class="button"
+                    data-kind="whatsapp"
+                    data-share="/produtos/kit-de-colorir.html"
+                    data-slot="share"
+                    href={whatsappMeHref()}
+                  >
                     {copy.text.shareButton}
                   </a>
                 </p>
-                <p class="product-description">{copy.text.coloringKitDescription}</p>
+                <p class="product-description">
+                  {copy.text.coloringKitDescription}
+                </p>
                 <ul class="product-specs">
                   <li>
                     <strong>{copy.text.includesLabel}</strong>
@@ -1829,62 +1873,62 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </article>
         </article>
         <article
-  class="product-card"
-  data-category="mais"
-  data-page="produtos/kit-diversao-balde.html?genero=meninos"
-  data-part="bucket-kit"
->
+          class="product-card"
+          data-category="mais"
+          data-page="produtos/kit-diversao-balde.html?genero=meninos"
+          data-part="bucket-kit"
+        >
           <div class="product-thumb" data-theme="boys">
             <span class="product-badge">{copy.text.bucketFunEmoji}</span>
             <img
-  alt={copy.text.bucketFunKitImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/14-bucket.svg"
-  width="560"
-/>
+              alt={copy.text.bucketFunKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/14-bucket.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -1896,16 +1940,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/kit-diversao-balde.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-diversao-balde.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.bucketFunKitDescription}</p>
+              <p class="product-description">
+                {copy.text.bucketFunKitDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -1935,62 +1981,62 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </div>
         </article>
         <article
-  class="product-card"
-  data-category="mais"
-  data-page="produtos/caixinhas.html?genero=meninas"
-  data-part="small-boxes"
->
+          class="product-card"
+          data-category="mais"
+          data-page="produtos/caixinhas.html?genero=meninas"
+          data-part="small-boxes"
+        >
           <div class="product-thumb" data-theme="girls">
             <span class="product-badge">{copy.text.littleBoxesEmoji}</span>
             <img
-  alt={copy.text.littleBoxesImageAlt}
-  class="product-art"
-  height="400"
-  loading="lazy"
-  src="assets/products/15-small-boxes.svg"
-  width="560"
-/>
+              alt={copy.text.littleBoxesImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="assets/products/15-small-boxes.svg"
+              width="560"
+            />
             <span aria-hidden="true" class="catalog-tint"></span>
             <div
-  aria-label={copy.text.viewInThisColor}
-  class="catalog-colors"
-  role="group"
->
+              aria-label={copy.text.viewInThisColor}
+              class="catalog-colors"
+              role="group"
+            >
               <button
-  aria-label={copy.text.colorPink}
-  class="catalog-swatch"
-  data-swatch="4"
-  data-tint="#e2588a"
-  type="button"
-></button>
+                aria-label={copy.text.colorPink}
+                class="catalog-swatch"
+                data-swatch="4"
+                data-tint="#e2588a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorBlue}
-  class="catalog-swatch"
-  data-swatch="5"
-  data-tint="#24729e"
-  type="button"
-></button>
+                aria-label={copy.text.colorBlue}
+                class="catalog-swatch"
+                data-swatch="5"
+                data-tint="#24729e"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGreen}
-  class="catalog-swatch"
-  data-swatch="6"
-  data-tint="#2f9d6a"
-  type="button"
-></button>
+                aria-label={copy.text.colorGreen}
+                class="catalog-swatch"
+                data-swatch="6"
+                data-tint="#2f9d6a"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorLilac}
-  class="catalog-swatch"
-  data-swatch="7"
-  data-tint="#7a5ea7"
-  type="button"
-></button>
+                aria-label={copy.text.colorLilac}
+                class="catalog-swatch"
+                data-swatch="7"
+                data-tint="#7a5ea7"
+                type="button"
+              ></button>
               <button
-  aria-label={copy.text.colorGold}
-  class="catalog-swatch"
-  data-swatch="8"
-  data-tint="#d2992f"
-  type="button"
-></button>
+                aria-label={copy.text.colorGold}
+                class="catalog-swatch"
+                data-swatch="8"
+                data-tint="#d2992f"
+                type="button"
+              ></button>
             </div>
           </div>
           <div class="product-body">
@@ -2002,16 +2048,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </h2>
               <p class="product-link">
                 <a
-  class="button"
-  data-kind="whatsapp"
-  data-share="/produtos/caixinhas.html"
-  data-slot="share"
-  href={whatsappMeHref()}
->
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/caixinhas.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
                   {copy.text.shareButton}
                 </a>
               </p>
-              <p class="product-description">{copy.text.littleBoxesDescription}</p>
+              <p class="product-description">
+                {copy.text.littleBoxesDescription}
+              </p>
               <ul class="product-specs">
                 <li>
                   <strong>{copy.text.includesLabel}</strong>
@@ -2054,48 +2102,48 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
         </a>
         <nav aria-label={copy.text.socialNetworksLabel} class="footer-social">
           <a
-  aria-label={copy.text.studioInstagramAriaLabel}
-  data-tip={copy.text.studioInstagramAriaLabel}
-  data-tip-position="top"
-  href={store.instagram.url}
-  rel="noopener"
-  target="_blank"
->
+            aria-label={copy.text.studioInstagramAriaLabel}
+            data-tip={copy.text.studioInstagramAriaLabel}
+            data-tip-position="top"
+            href={store.instagram.url}
+            rel="noopener"
+            target="_blank"
+          >
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <rect
-  fill="none"
-  height="16"
-  rx="5"
-  stroke="currentColor"
-  stroke-width="1.8"
-  width="16"
-  x="4"
-  y="4"
-></rect>
+                fill="none"
+                height="16"
+                rx="5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                width="16"
+                x="4"
+                y="4"
+              ></rect>
               <circle
-  cx="12"
-  cy="12"
-  fill="none"
-  r="3.4"
-  stroke="currentColor"
-  stroke-width="1.8"
-></circle>
+                cx="12"
+                cy="12"
+                fill="none"
+                r="3.4"
+                stroke="currentColor"
+                stroke-width="1.8"
+              ></circle>
               <circle cx="17.2" cy="6.8" fill="currentColor" r="0.9"></circle>
             </svg>
           </a>
           <a
-  aria-label={copy.text.whatsappWord}
-  data-tip={copy.text.whatsappWord}
-  data-tip-position="top"
-  href={whatsappMeHref()}
-  rel="noopener"
-  target="_blank"
->
+            aria-label={copy.text.whatsappWord}
+            data-tip={copy.text.whatsappWord}
+            data-tip-position="top"
+            href={whatsappMeHref()}
+            rel="noopener"
+            target="_blank"
+          >
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path
-  d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.86c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.28.64-.41 1.02-.41.12 0 .23 0 .33.01.3.01.44.03.64.49.24.57.82 1.98.89 2.12.07.15.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.3-.12.57.16.28.7 1.16 1.51 1.88 1.04.92 1.91 1.21 2.18 1.35.28.14.44.12.6-.07.16-.2.7-.81.88-1.09.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"
-  fill="currentColor"
-></path>
+                d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.86c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.28.64-.41 1.02-.41.12 0 .23 0 .33.01.3.01.44.03.64.49.24.57.82 1.98.89 2.12.07.15.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.3-.12.57.16.28.7 1.16 1.51 1.88 1.04.92 1.91 1.21 2.18 1.35.28.14.44.12.6-.07.16-.2.7-.81.88-1.09.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"
+                fill="currentColor"
+              ></path>
             </svg>
           </a>
         </nav>
@@ -2105,44 +2153,46 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
         <p class="footer-copy">
           © <span data-part="year"></span>
           {copy.text.footerStoreName}
-          <span class="footer-shipping">{copy.text.shippingNationwideSuffix}</span>
+          <span class="footer-shipping">
+            {copy.text.shippingNationwideSuffix}
+          </span>
         </p>
       </div>
     </div>
   </footer>
   <CartPanel />
   <button
-  aria-label={copy.text.openCartAriaLabel}
-  class="cart-dock"
-  data-part="cart-dock"
-  data-tip={copy.text.cartLabel}
-  type="button"
->
+    aria-label={copy.text.openCartAriaLabel}
+    class="cart-dock"
+    data-part="cart-dock"
+    data-tip={copy.text.cartLabel}
+    type="button"
+  >
     <svg aria-hidden="true" viewBox="0 0 24 24">
       <path
-  d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="1.8"
-></path>
+        d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.8"
+      ></path>
       <circle
-  cx="10"
-  cy="19.2"
-  fill="none"
-  r="1.35"
-  stroke="currentColor"
-  stroke-width="1.8"
-></circle>
+        cx="10"
+        cy="19.2"
+        fill="none"
+        r="1.35"
+        stroke="currentColor"
+        stroke-width="1.8"
+      ></circle>
       <circle
-  cx="17"
-  cy="19.2"
-  fill="none"
-  r="1.35"
-  stroke="currentColor"
-  stroke-width="1.8"
-></circle>
+        cx="17"
+        cy="19.2"
+        fill="none"
+        r="1.35"
+        stroke="currentColor"
+        stroke-width="1.8"
+      ></circle>
     </svg>
     <span class="cart-count" data-part="cart-dock-count" hidden="">
       0
@@ -2151,47 +2201,47 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
   <nav aria-label={copy.text.shortcutsHeading} class="float-navigation">
     <div data-part="float-navigation-start">
       <a
-  aria-label={copy.text.contactUsOnWhatsAppAriaLabel}
-  class="whatsapp-float"
-  data-order="whatsapp"
-  href={whatsappSiteOrderHref()}
-  rel="noopener"
-  target="_blank"
->
+        aria-label={copy.text.contactUsOnWhatsAppAriaLabel}
+        class="whatsapp-float"
+        data-order="whatsapp"
+        href={whatsappSiteOrderHref()}
+        rel="noopener"
+        target="_blank"
+      >
         <svg aria-hidden="true" class="whatsapp-icon" viewBox="0 0 24 24">
           <path
-  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
-  fill="currentColor"
-></path>
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
+            fill="currentColor"
+          ></path>
         </svg>
         <span class="whatsapp-label">{copy.text.orderOnWhatsAppLabel}</span>
       </a>
       <a
-  aria-label={copy.text.viewCatalogFooter}
-  class="float-catalog-call-to-action"
-  href="/catalogo.html"
->
+        aria-label={copy.text.viewCatalogFooter}
+        class="float-catalog-call-to-action"
+        href="/catalogo.html"
+      >
         {copy.text.viewCatalogLink}
       </a>
     </div>
-    <button
-  aria-label={copy.text.backToTopAriaLabel}
-  class="to-top"
-  data-part="to-top"
-  hidden=""
-  type="button"
->
-      <svg aria-hidden="true" class="to-top-icon" viewBox="0 0 24 24">
-        <path
-  d="m6 14 6-6 6 6"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2.2"
-></path>
-      </svg>
-      <span class="to-label">{copy.text.backToTopLabel}</span>
-    </button>
   </nav>
+  <button
+    aria-label={copy.text.backToTopAriaLabel}
+    class="to-top"
+    data-part="to-top"
+    hidden=""
+    type="button"
+  >
+    <svg aria-hidden="true" class="to-top-icon" viewBox="0 0 24 24">
+      <path
+        d="m6 14 6-6 6 6"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.2"
+      ></path>
+    </svg>
+    <span class="to-label">{copy.text.backToTopLabel}</span>
+  </button>
 </ShopLayout>
