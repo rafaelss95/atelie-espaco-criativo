@@ -107,7 +107,7 @@ export function setControlDisabled(
   host.dataset.reason = bubble.id;
   hostByBubble.set(bubble, host);
   if (control instanceof HTMLButtonElement) {
-    control.disabled = !isEnabled;
+    control.disabled = false;
   }
   if (control instanceof HTMLAnchorElement && isEnabled) {
     control.removeAttribute("role");
@@ -122,9 +122,7 @@ export function setControlDisabled(
   }
   bubble.textContent = reason;
   control.setAttribute("aria-describedby", bubble.id);
-  if (control instanceof HTMLAnchorElement) {
-    control.setAttribute("aria-disabled", "true");
-  }
+  control.setAttribute("aria-disabled", "true");
 }
 
 export const syncDisabledReason = setControlDisabled;
