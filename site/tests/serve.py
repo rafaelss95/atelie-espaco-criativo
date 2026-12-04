@@ -33,6 +33,12 @@ class Handler(SimpleHTTPRequestHandler):
         if clean == "/":
             self._send_html((ROOT / "index.html").read_bytes(), 200)
             return
+        if clean.endswith("/") and clean != "/":
+            html_name = clean.strip("/").split("/")[-1] + ".html"
+            html_target = ROOT / html_name
+            if html_target.is_file():
+                self._send_html(html_target.read_bytes(), 200)
+                return
         target = (ROOT / clean.lstrip("/")).resolve()
         if not self._inside(target):
             self._send_html(NOT_FOUND, 404)
