@@ -15,67 +15,86 @@ export type EasyAssemblyMixLine = {
 
 export type KitMixDefinition = KitPieceMix | EasyAssemblyMixLine;
 
+const MIX_PART_WEIGHT_FIVE = 5;
+const MIX_PART_WEIGHT_SIX = 6;
+const MIX_PART_WEIGHT_TEN = 10;
+const MIX_REFERENCE_TOTAL_FIFTEEN = 15;
+const MIX_REFERENCE_TOTAL_TWENTY = 20;
+const MIX_REFERENCE_TOTAL_THIRTY = 30;
+const MIX_REFERENCE_TOTAL_FIFTY = 50;
 const LUXURY_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: 5 },
-    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: 5 },
-    { pluralName: "Sushi", singularName: "Sushi", weight: 5 },
-    { pluralName: "Porta‑Bis Duplo", singularName: "Porta‑Bis Duplo", weight: 5 },
+    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: MIX_PART_WEIGHT_FIVE },
+    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: MIX_PART_WEIGHT_FIVE },
+    { pluralName: "Sushi", singularName: "Sushi", weight: MIX_PART_WEIGHT_FIVE },
+    {
+      pluralName: "Porta‑Bis Duplo",
+      singularName: "Porta‑Bis Duplo",
+      weight: MIX_PART_WEIGHT_FIVE,
+    },
   ],
-  referenceTotal: 20,
+  referenceTotal: MIX_REFERENCE_TOTAL_TWENTY,
 };
 
 const ADVENTURE_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: 5 },
-    { pluralName: "Cone/Pirâmide", singularName: "Cone/Pirâmide", weight: 5 },
-    { pluralName: "Maletinhas", singularName: "Maletinha", weight: 5 },
-    { pluralName: "Cubos 3D", singularName: "Cubo 3D", weight: 5 },
+    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: MIX_PART_WEIGHT_FIVE },
+    { pluralName: "Cone/Pirâmide", singularName: "Cone/Pirâmide", weight: MIX_PART_WEIGHT_FIVE },
+    { pluralName: "Maletinhas", singularName: "Maletinha", weight: MIX_PART_WEIGHT_FIVE },
+    { pluralName: "Cubos 3D", singularName: "Cubo 3D", weight: MIX_PART_WEIGHT_FIVE },
   ],
-  referenceTotal: 20,
+  referenceTotal: MIX_REFERENCE_TOTAL_TWENTY,
 };
 
 const TABLE_COMBO_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Milk", singularName: "Milk", weight: 6 },
-    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: 6 },
-    { pluralName: "Hexagonais", singularName: "Hexagonal", weight: 6 },
-    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: 6 },
-    { pluralName: "Porta‑Tubete", singularName: "Porta‑Tubete", weight: 6 },
+    { pluralName: "Milk", singularName: "Milk", weight: MIX_PART_WEIGHT_SIX },
+    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: MIX_PART_WEIGHT_SIX },
+    { pluralName: "Hexagonais", singularName: "Hexagonal", weight: MIX_PART_WEIGHT_SIX },
+    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: MIX_PART_WEIGHT_SIX },
+    { pluralName: "Porta‑Tubete", singularName: "Porta‑Tubete", weight: MIX_PART_WEIGHT_SIX },
   ],
-  referenceTotal: 30,
+  referenceTotal: MIX_REFERENCE_TOTAL_THIRTY,
 };
 
 const BAPTISM_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Caixas Anjinho", singularName: "Caixa Anjinho", weight: 5 },
-    { pluralName: "Caixas Capela", singularName: "Caixa Capela", weight: 5 },
+    { pluralName: "Caixas Anjinho", singularName: "Caixa Anjinho", weight: MIX_PART_WEIGHT_FIVE },
+    { pluralName: "Caixas Capela", singularName: "Caixa Capela", weight: MIX_PART_WEIGHT_FIVE },
     {
       pluralName: "Porta‑Amêndoas/Bem‑Casado",
       singularName: "Porta‑Amêndoas/Bem‑Casado",
-      weight: 5,
+      weight: MIX_PART_WEIGHT_FIVE,
     },
   ],
-  referenceTotal: 15,
+  referenceTotal: MIX_REFERENCE_TOTAL_FIFTEEN,
 };
 
 const GENDER_REVEAL_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "caixas temáticas Menina", singularName: "caixa temática Menina", weight: 10 },
-    { pluralName: "caixas temáticas Menino", singularName: "caixa temática Menino", weight: 10 },
+    {
+      pluralName: "caixas temáticas Menina",
+      singularName: "caixa temática Menina",
+      weight: MIX_PART_WEIGHT_TEN,
+    },
+    {
+      pluralName: "caixas temáticas Menino",
+      singularName: "caixa temática Menino",
+      weight: MIX_PART_WEIGHT_TEN,
+    },
   ],
-  referenceTotal: 20,
+  referenceTotal: MIX_REFERENCE_TOTAL_TWENTY,
 };
 
 const SUPER_PARTY_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Milk", singularName: "Milk", weight: 10 },
-    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: 10 },
-    { pluralName: "Sushi", singularName: "Sushi", weight: 10 },
-    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: 10 },
-    { pluralName: "Porta‑Bis", singularName: "Porta‑Bis", weight: 10 },
+    { pluralName: "Milk", singularName: "Milk", weight: MIX_PART_WEIGHT_TEN },
+    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: MIX_PART_WEIGHT_TEN },
+    { pluralName: "Sushi", singularName: "Sushi", weight: MIX_PART_WEIGHT_TEN },
+    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: MIX_PART_WEIGHT_TEN },
+    { pluralName: "Porta‑Bis", singularName: "Porta‑Bis", weight: MIX_PART_WEIGHT_TEN },
   ],
-  referenceTotal: 50,
+  referenceTotal: MIX_REFERENCE_TOTAL_FIFTY,
 };
 
 export const kitMixByProductName: Record<string, KitMixDefinition> = {
@@ -91,7 +110,7 @@ export const kitMixByProductName: Record<string, KitMixDefinition> = {
 export function splitLargestRemainder(quantity: number, mix: KitPieceMix): number[] {
   const ideals = mix.parts.map((part) => (quantity * part.weight) / mix.referenceTotal);
   const floors = ideals.map((value) => Math.floor(value));
-  let remainder = quantity - floors.reduce((sum, value) => sum + value, 0);
+  const remainder = quantity - floors.reduce((sum, value) => sum + value, 0);
   const order = ideals
     .map((value, index) => ({ fraction: value - (floors[index] ?? 0), index }))
     .sort((left, right) => {
@@ -101,11 +120,7 @@ export function splitLargestRemainder(quantity: number, mix: KitPieceMix): numbe
       return left.index - right.index;
     });
   const counts = [...floors];
-  for (let step = 0; step < remainder; step += 1) {
-    const winner = order[step];
-    if (!winner) {
-      continue;
-    }
+  for (const winner of order.slice(0, remainder)) {
     const bucket = counts[winner.index] ?? 0;
     counts[winner.index] = bucket + 1;
   }
@@ -119,16 +134,12 @@ export function formatMixDivision(
   lastJoin: string,
 ): string {
   const counts = splitLargestRemainder(quantity, mix);
-  const segments = counts
-    .map((count, index) => {
-      const part = mix.parts[index];
-      if (!part) {
-        return null;
-      }
-      const label = count === 1 ? part.singularName : part.pluralName;
-      return `${count} ${label}`;
-    })
-    .filter((segment): segment is string => Boolean(segment));
+  const segments: string[] = [];
+  for (const [index, part] of mix.parts.entries()) {
+    const count = counts[index] ?? 0;
+    const label = count === 1 ? part.singularName : part.pluralName;
+    segments.push(`${count} ${label}`);
+  }
   if (segments.length === 1) {
     return segments[0] ?? "";
   }

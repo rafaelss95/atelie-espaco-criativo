@@ -1,8 +1,12 @@
-import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 
-const javascriptExtension = String.fromCodePoint(106, 115);
-const markdownExtension = String.fromCodePoint(109, 100);
+const LOWERCASE_J_CODE_POINT = 106;
+const LOWERCASE_S_CODE_POINT = 115;
+const LOWERCASE_M_CODE_POINT = 109;
+const LOWERCASE_D_CODE_POINT = 100;
+const javascriptExtension = String.fromCodePoint(LOWERCASE_J_CODE_POINT, LOWERCASE_S_CODE_POINT);
+const markdownExtension = String.fromCodePoint(LOWERCASE_M_CODE_POINT, LOWERCASE_D_CODE_POINT);
 const textFileExtensions = [
   "astro",
   "css",

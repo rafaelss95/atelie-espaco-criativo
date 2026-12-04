@@ -649,49 +649,42 @@ describe("source rules", () => {
     const root = writeTree({
       "src/styles/site.css": "@media (max-width: 45rem) { color: red; }\n",
     });
-    expect(checkSourceRules(root).some((problem) => problem.includes("--small-screen"))).toBe(
-      true,
-    );
+    expect(checkSourceRules(root).some((problem) => problem.includes("--small-screen"))).toBe(true);
   });
   test("requires html attributes in alphabetical order", () => {
     const root = writeTree({
       "page.astro": '<a class="link" href="/" aria-label="home"></a>\n',
     });
-    expect(
-      checkSourceRules(root).some((problem) => problem.includes("sort html attributes")),
-    ).toBe(true);
+    expect(checkSourceRules(root).some((problem) => problem.includes("sort html attributes"))).toBe(
+      true,
+    );
   });
   test("requires a boolean name to start with is, has, can, or should", () => {
     const root = writeTree({
       "sample.ts": "let ready = false;\n",
     });
-    expect(
-      checkSourceRules(root).some((problem) => problem.includes("boolean ready")),
-    ).toBe(true);
+    expect(checkSourceRules(root).some((problem) => problem.includes("boolean ready"))).toBe(true);
   });
   test("requires a blank line between consecutive top-level functions", () => {
     const root = writeTree({
       "sample.ts": "function read() { return 1; }\nfunction write() { return 2; }\n",
     });
-    expect(
-      checkSourceRules(root).some((problem) => problem.includes("blank line between")),
-    ).toBe(true);
+    expect(checkSourceRules(root).some((problem) => problem.includes("blank line between"))).toBe(
+      true,
+    );
   });
   test("rejects shortened initialize names and time units without a millisecond suffix", () => {
-    const starter = `${String.fromCharCode(105, 110, 105, 116)}Cart`;
-    const abbreviatedInitialize = String.fromCharCode(105, 110, 105, 116);
+    const abbreviatedInitialize = ["i", "n", "i", "t"].join("");
+    const starter = `${abbreviatedInitialize}Cart`;
     const root = writeTree({
-      "sample.ts": [
-        `function ${starter}() { return null; }`,
-        "const toastDelay = 300;",
-        "",
-      ].join("\n"),
+      "sample.ts": [`function ${starter}() { return null; }`, "const toastDelay = 300;", ""].join(
+        "\n",
+      ),
     });
     const problems = checkSourceRules(root);
     expect(
       problems.some(
-        (problem) =>
-          problem.includes("abbreviation") && problem.includes(abbreviatedInitialize),
+        (problem) => problem.includes("abbreviation") && problem.includes(abbreviatedInitialize),
       ),
     ).toBe(true);
     expect(problems.some((problem) => problem.includes("toastDelay"))).toBe(true);
@@ -701,8 +694,8 @@ describe("source rules", () => {
       "source/copy.ts": [
         "export const copy = {",
         "  text: {",
-        "    t0001: \"Olá\",",
-        "    greeting: \"Oi\",",
+        '    t0001: "Olá",',
+        '    greeting: "Oi",',
         "  },",
         "} as const;",
         "",

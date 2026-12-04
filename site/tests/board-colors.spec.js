@@ -1,5 +1,15 @@
 const { test, expect } = require("@playwright/test");
 const MINIMUM_TEXT_CONTRAST = 4.5;
+const RGB_CHANNEL_MAX = 255;
+const WCAG_LINEAR_THRESHOLD = 0.03928;
+const WCAG_LINEAR_DIVISOR = 12.92;
+const WCAG_GAMMA_BIAS = 0.055;
+const WCAG_GAMMA_BASE = 1.055;
+const WCAG_GAMMA_EXPONENT = 2.4;
+const WCAG_LUMINANCE_RED = 0.2126;
+const WCAG_LUMINANCE_GREEN = 0.7152;
+const WCAG_LUMINANCE_BLUE = 0.0722;
+const WCAG_CONTRAST_BIAS = 0.05;
 const BOARD_COLORS = [
   { color: "azul", label: "Azul" },
   { color: "lilas", label: "Lilás" },
@@ -16,10 +26,10 @@ function parseRgb(value) {
 }
 
 function luminance(channel) {
-  const normalized = channel / 255;
-  return normalized <= 0.03928
-    ? normalized / 12.92
-    : ((normalized + 0.055) / 1.055) ** 2.4;
+  const normalized = channel / RGB_CHANNEL_MAX;
+  return normalized <= WCAG_LINEAR_THRESHOLD
+    ? normalized / WCAG_LINEAR_DIVISOR
+    : ((normalized + WCAG_GAMMA_BIAS) / WCAG_GAMMA_BASE) ** WCAG_GAMMA_EXPONENT;
 }
 
 function contrastRatio(foreground, background) {
@@ -29,12 +39,16 @@ function contrastRatio(foreground, background) {
     return 0;
   }
   const firstLuminance =
-    0.2126 * luminance(first.r) + 0.7152 * luminance(first.g) + 0.0722 * luminance(first.b);
+    WCAG_LUMINANCE_RED * luminance(first.r) +
+    WCAG_LUMINANCE_GREEN * luminance(first.g) +
+    WCAG_LUMINANCE_BLUE * luminance(first.b);
   const secondLuminance =
-    0.2126 * luminance(second.r) + 0.7152 * luminance(second.g) + 0.0722 * luminance(second.b);
+    WCAG_LUMINANCE_RED * luminance(second.r) +
+    WCAG_LUMINANCE_GREEN * luminance(second.g) +
+    WCAG_LUMINANCE_BLUE * luminance(second.b);
   const lighter = Math.max(firstLuminance, secondLuminance);
   const darker = Math.min(firstLuminance, secondLuminance);
-  return (lighter + 0.05) / (darker + 0.05);
+  return (lighter + WCAG_CONTRAST_BIAS) / (darker + WCAG_CONTRAST_BIAS);
 }
 
 async function ensureDarkTheme(page) {
@@ -58,7 +72,7 @@ async function addBoardText(page, theme) {
 async function pickBoardColor(page, entry) {
   await page
     .getByRole("group", { name: "Cor principal" })
-    .getByRole("button", { name: entry.label, exact: true })
+    .getByRole("button", { exact: true, name: entry.label })
     .click();
 }
 

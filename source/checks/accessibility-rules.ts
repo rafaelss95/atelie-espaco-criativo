@@ -39,11 +39,11 @@ type PageDocument = {
 export type RemoteStatusReader = (url: string) => Promise<number | null>;
 
 export function accessibilitySourceProblems(root: string): readonly string[] {
-  const problems = [...disabledControlProblems(root)];
-  problems.push(...shopMetadataProblems(root));
-  if (existsSync(join(root, "src/scripts/shop.ts"))) {
-    problems.push(...browserGateProblems(root));
-  }
+  const problems = [
+    ...disabledControlProblems(root),
+    ...shopMetadataProblems(root),
+    ...(existsSync(join(root, "src/scripts/shop.ts")) ? browserGateProblems(root) : []),
+  ];
   return problems;
 }
 

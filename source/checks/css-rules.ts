@@ -45,8 +45,8 @@ enum FrameKind {
 }
 
 type CompoundStep = {
-  index: number;
   hasSeenAnchor: boolean;
+  index: number;
 };
 
 type CssDeclaration = {
@@ -274,7 +274,7 @@ function colorValueIsVariable(property: string, value: string): boolean {
     normalized.startsWith("conic-gradient(") ||
     normalized.startsWith("color-mix(")
   ) {
-  const withoutVariables = value.replace(/var\([^)]*\)/gu, " ");
+    const withoutVariables = value.replace(/var\([^)]*\)/gu, " ");
     return (
       !/#[0-9a-f]{3,8}\b/iu.test(withoutVariables) &&
       !/\b(?:hwb|lab|lch|oklab|oklch|rgb|rgba|hsl|hsla)\(/iu.test(withoutVariables)
@@ -541,7 +541,11 @@ function readElementStep(compound: string, index: number): CompoundStep | null {
   return { hasSeenAnchor: true, index: next };
 }
 
-function readPseudoStep(compound: string, index: number, hasSeenAnchor: boolean): CompoundStep | null {
+function readPseudoStep(
+  compound: string,
+  index: number,
+  hasSeenAnchor: boolean,
+): CompoundStep | null {
   const pseudo = readPseudo(compound, index);
   if (pseudo === null) {
     return null;

@@ -17,8 +17,6 @@
     "func-names": "off",
     // because the project uses function declarations
     "func-style": "off",
-    // because the abbreviation rule already decides which short names are allowed
-    "id-length": "off",
     "id-denylist": [
       "error",
       "btn",
@@ -34,6 +32,8 @@
       "wa",
       "wpp"
     ],
+    // because the abbreviation rule already decides which short names are allowed
+    "id-length": "off",
     // because a named export stays next to the function it publishes
     "import/exports-last": "off",
     // because each function keeps its own named export

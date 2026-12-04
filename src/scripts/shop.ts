@@ -326,7 +326,10 @@ function startShop() {
   startDisabledTooltips();
   let isCartReady = false;
   const emptyOrder = copy.text.quickOrderWhatsAppGreeting;
-  document.documentElement.style.setProperty("--slate-placeholder", `"${copy.text.writeOnBoardPrompt}"`);
+  document.documentElement.style.setProperty(
+    "--slate-placeholder",
+    `"${copy.text.writeOnBoardPrompt}"`,
+  );
   const WHATSAPP_NUMBER = store.whatsapp.number;
   function couponCode() {
     return atob("QkVNVklORE8=");
@@ -355,7 +358,10 @@ function startShop() {
       return;
     }
     themeToggle.setAttribute("aria-checked", String(dark));
-    themeToggle.setAttribute("aria-label", dark ? copy.text.darkModeLabel : copy.text.lightModeLabel);
+    themeToggle.setAttribute(
+      "aria-label",
+      dark ? copy.text.darkModeLabel : copy.text.lightModeLabel,
+    );
   }
   applyTheme(savedTheme() || preferredTheme());
   themeToggle?.addEventListener("click", () => {
@@ -406,7 +412,10 @@ function startShop() {
   const siteNavigation = document.querySelector(".site-navigation");
   function setMenu(open) {
     menuToggle?.setAttribute("aria-expanded", String(open));
-    menuToggle?.setAttribute("aria-label", open ? copy.text.closeMenuAriaLabel : copy.text.openMenuAriaLabel);
+    menuToggle?.setAttribute(
+      "aria-label",
+      open ? copy.text.closeMenuAriaLabel : copy.text.openMenuAriaLabel,
+    );
     siteNavigation?.toggleAttribute("data-open", open);
   }
   menuToggle?.addEventListener("click", () => {
@@ -489,7 +498,14 @@ function startShop() {
     });
     return true;
   }
-  const HASH_SCROLL_SPY_RETRY_DELAYS_IN_MILLISECONDS = [0, 50, 150];
+  const HASH_SCROLL_SPY_INSTANT_RETRY_IN_MILLISECONDS = 0;
+  const HASH_SCROLL_SPY_SHORT_RETRY_IN_MILLISECONDS = 50;
+  const HASH_SCROLL_SPY_LONG_RETRY_IN_MILLISECONDS = 150;
+  const HASH_SCROLL_SPY_RETRY_DELAYS_IN_MILLISECONDS = [
+    HASH_SCROLL_SPY_INSTANT_RETRY_IN_MILLISECONDS,
+    HASH_SCROLL_SPY_SHORT_RETRY_IN_MILLISECONDS,
+    HASH_SCROLL_SPY_LONG_RETRY_IN_MILLISECONDS,
+  ];
   function applyHomeHashScroll() {
     const id = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (!id || document.querySelector(`[data-part="${id}"]`)?.classList.contains("product-card")) {
@@ -963,7 +979,11 @@ function startShop() {
       });
       if (colorHint) {
         colorHint.textContent =
-          chosen.length > 1 ? copy.text.themeColorPaintsMultiSelection : chosen.length === 1 ? HINT_ONE : HINT_ALL;
+          chosen.length > 1
+            ? copy.text.themeColorPaintsMultiSelection
+            : chosen.length === 1
+              ? HINT_ONE
+              : HINT_ALL;
       }
     }
     function applyItemColor(item, color) {
@@ -1059,7 +1079,10 @@ function startShop() {
       }
       const actions = document.createElement("span");
       actions.className = "item-actions";
-      actions.innerHTML = copy.text.themeIncreaseButtonHtml + copy.text.themeDecreaseButtonHtml + copy.text.themeDeleteButtonHtml;
+      actions.innerHTML =
+        copy.text.themeIncreaseButtonHtml +
+        copy.text.themeDecreaseButtonHtml +
+        copy.text.themeDeleteButtonHtml;
       element.appendChild(actions);
       element.addEventListener("animationend", () => element.removeAttribute("data-new"));
       element.addEventListener("pointerdown", (event) => {
@@ -1834,7 +1857,10 @@ function startShop() {
       const setTool = (id, enabled, reason) => {
         syncDisabledReason(document.querySelector(`[data-part="${id}"]`), enabled, reason);
       };
-      const undoReason = history.length === 0 ? copy.text.emptyBoardNothingToUndoToast : copy.text.noPreviousUndoStepToast;
+      const undoReason =
+        history.length === 0
+          ? copy.text.emptyBoardNothingToUndoToast
+          : copy.text.noPreviousUndoStepToast;
       setTool("composer-undo", history.length > 0, undoReason);
       setTool("composer-clear", items.length > 0, copy.text.emptyBoardNothingToClearToast);
       setTool("composer-download", items.length > 0, copy.text.emptyBoardNothingToDownloadToast);
@@ -2092,7 +2118,9 @@ function startShop() {
         try {
           handle = await window.showSaveFilePicker({
             suggestedName: copy.text.themeBoardDownloadFilename,
-            types: [{ accept: { "image/png": [".png"] }, description: copy.text.pngImageMimeLabel }],
+            types: [
+              { accept: { "image/png": [".png"] }, description: copy.text.pngImageMimeLabel },
+            ],
           });
         } catch (error) {
           if (error && error.name === "AbortError") {
@@ -2780,11 +2808,15 @@ function startShop() {
       }
       const total = formatReais(piecePrice * pieces);
       if (variant === "catalog") {
-        totalElement.textContent = copy.text.totalForQuantityLabelPrefix + pieces + copy.text.piecePluralSuffix + ": " + total;
+        totalElement.textContent = `${copy.text.totalForQuantityLabelPrefix}${pieces}${copy.text.piecePluralSuffix}: ${total}`;
         return;
       }
       totalElement.textContent =
-        copy.text.totalPricePrefix + total + copy.text.totalForQuantityPrefix + pieces + pieceWord(pieces);
+        copy.text.totalPricePrefix +
+        total +
+        copy.text.totalForQuantityPrefix +
+        pieces +
+        pieceWord(pieces);
     });
   }
   function mixBreakdownLine(item) {
@@ -2879,7 +2911,9 @@ function startShop() {
     const kitsTotal = cart.reduce((sum, item) => sum + lineReais(item), 0);
     if (kitsTotal) {
       if (couponActive()) {
-        lines.push(copy.text.cartSummaryCouponPrefix + couponCode() + copy.text.couponDiscountPercentSuffix);
+        lines.push(
+          copy.text.cartSummaryCouponPrefix + couponCode() + copy.text.couponDiscountPercentSuffix,
+        );
       }
       lines.push(copy.text.cartMessageCartTotalPrefix + formatReais(payReais(kitsTotal)));
     }
@@ -2960,7 +2994,10 @@ function startShop() {
         row.setAttribute("data-tick", "");
       }
       row.innerHTML = `${
-        copy.text.cartItemThumbnailHtml + copy.text.cartItemCopyHtml + copy.text.cartQuantityWrapperHtml + copy.text.cartDecreaseQuantityButtonHtml
+        copy.text.cartItemThumbnailHtml +
+        copy.text.cartItemCopyHtml +
+        copy.text.cartQuantityWrapperHtml +
+        copy.text.cartDecreaseQuantityButtonHtml
       }<span></span>${copy.text.cartIncreaseQuantityButtonHtml}</div>${copy.text.cartRemoveItemButtonHtml}`;
       const art = kitArt(item.name);
       const thumb = row.querySelector(".cart-thumb");
@@ -2991,7 +3028,8 @@ function startShop() {
         prices.hidden = true;
       } else {
         prices.hidden = false;
-        prices.querySelector(".cart-unit").textContent = formatReais(unit) + copy.text.perPieceSuffix;
+        prices.querySelector(".cart-unit").textContent =
+          formatReais(unit) + copy.text.perPieceSuffix;
         const line = prices.querySelector(".cart-line");
         line.textContent = formatReais(money);
         line.toggleAttribute("data-strike", Boolean(couponActive()));
@@ -4286,9 +4324,17 @@ function startShop() {
       [
         { offsetDistance: "0%", opacity: 1, transform: copy.text.themeIntroScaleRotate },
         { offsetDistance: "55%", opacity: 1, transform: copy.text.themeIdleScaleRotate },
-        { offsetDistance: "100%", opacity: FLY_END_OPACITY, transform: copy.text.themeExitScaleRotate },
+        {
+          offsetDistance: "100%",
+          opacity: FLY_END_OPACITY,
+          transform: copy.text.themeExitScaleRotate,
+        },
       ],
-      { duration: FLY_TO_CART_DURATION_IN_MILLISECONDS, easing: copy.text.themeRevealEaseBezier, fill: "forwards" },
+      {
+        duration: FLY_TO_CART_DURATION_IN_MILLISECONDS,
+        easing: copy.text.themeRevealEaseBezier,
+        fill: "forwards",
+      },
     );
     flight.onfinish = () => {
       ghost.remove();
@@ -4778,7 +4824,9 @@ function startShop() {
       syncDisabledReason(
         form.querySelector("button[type=submit]"),
         digits.length === POSTAL_CODE_DIGIT_COUNT && Boolean(freightSentence(digits)),
-        digits.length === POSTAL_CODE_DIGIT_COUNT ? copy.text.zipNotRecognizedToast : copy.text.enterZipToCalculateToast,
+        digits.length === POSTAL_CODE_DIGIT_COUNT
+          ? copy.text.zipNotRecognizedToast
+          : copy.text.enterZipToCalculateToast,
       );
     });
   }
