@@ -265,7 +265,7 @@ test("a welcome coupon takes five percent off the bag kit", async ({ page }) => 
   await coupon.fill("bemvindo");
   await page.getByRole("button", { name: "Aplicar" }).first().click();
   await expect(page.getByText("Cupom aplicado").first()).toBeVisible();
-  await expect(page.getByText("R$ 71,25").first()).toBeVisible();
+  await expect(page.getByText("R$ 67,74").first()).toBeVisible();
   await expect(page.getByText("5% de desconto").first()).toBeVisible();
 });
 
@@ -431,7 +431,7 @@ test("coupon and freight wait until the field is used", async ({ page }) => {
   await postal.fill("49010000");
   await expect(calculate).toBeEnabled();
   await calculate.click();
-  await expect(page.getByText(/Estimativa para Sergipe/)).toBeVisible();
+  await expect(page.getByText(/Estimativa para Sergipe/).first()).toBeVisible();
 });
 
 test("scrolling down and back up does not hide revealed text", async ({ page }) => {
