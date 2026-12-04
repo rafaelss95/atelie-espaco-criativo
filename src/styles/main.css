@@ -2641,7 +2641,7 @@ main {
   max-width: 100vw;
   overflow-x: hidden;
   overflow-y: scroll;
-  padding-bottom: var(--footer-offset, 0rem);
+  padding-bottom: calc(var(--footer-offset, 0rem) + var(--float-band, 0rem));
   padding-top: 0;
   position: fixed;
   right: 0;
@@ -2678,7 +2678,7 @@ main.wrap {
 }
 
 .footer[data-in] {
-  transform: translateY(0);
+  transform: none;
 }
 
 .footer .wrap {
@@ -4176,24 +4176,6 @@ body[data-composer-dragging] {
     row-gap: 0;
     gap: 0.5rem;
     min-height: 4rem;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
-    order: 2;
-  }
-
-  .shopee-seal {
-    order: 3;
-  }
-
-  .navigation-end {
-    order: 4;
-  }
-
-  .button[data-slot="desktop-order"] {
-    margin-left: 0;
-    order: 0;
   }
 
   .site-navigation {
@@ -7341,7 +7323,7 @@ a.button[data-slot="share"],
   }
 
   main {
-    padding-bottom: 4.5rem;
+    padding-bottom: calc(var(--footer-offset, 0rem) + var(--float-band, 5.75rem));
   }
 
   main,
@@ -8343,10 +8325,6 @@ button:disabled,
     height: 4.5rem;
     max-height: 4.5rem;
   }
-
-  .header .brand-handle {
-    display: none;
-  }
 }
 
 @media (min-width: 45.0625rem) {
@@ -8357,7 +8335,7 @@ button:disabled,
 
   main {
     bottom: calc(var(--float-lift, 0rem) + var(--float-band, 5.5rem));
-    padding-bottom: 0;
+    padding-bottom: calc(var(--footer-offset, 0rem) + var(--float-band, 5.5rem));
   }
 
   main,
@@ -8392,7 +8370,7 @@ button:disabled,
 @media (--small-screen) {
   main {
     bottom: calc(var(--float-lift, 0rem) + var(--float-band, 5.75rem));
-    padding-bottom: 4.5rem;
+    padding-bottom: calc(var(--footer-offset, 0rem) + var(--float-band, 5.75rem));
   }
 }
 
@@ -8516,6 +8494,7 @@ textarea {
     max-width: none;
     min-width: 0;
     order: 1;
+    overflow: hidden;
   }
 
   .header .brand-badge {
@@ -8578,6 +8557,30 @@ textarea {
     width: 2.75rem;
   }
 
+  .header .menu-toggle {
+    display: inline-flex;
+    order: 2;
+  }
+
+  .header .shopee-seal {
+    order: 3;
+  }
+
+  .header .cart-toggle {
+    order: 4;
+  }
+
+  .header .theme-toggle {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    order: 5;
+  }
+
+  .header .button[data-slot="desktop-order"] {
+    order: 6;
+  }
+
   .header .cart-label,
   .header .order-name,
   .header .shopee-name,
@@ -8587,6 +8590,10 @@ textarea {
 }
 
 @media (max-width: 30rem) {
+  .header .brand-handle {
+    display: none;
+  }
+
   .header .brand {
     flex: 1 1 auto;
     min-width: 5.5rem;
