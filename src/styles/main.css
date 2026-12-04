@@ -1281,6 +1281,10 @@ a.inline-link {
   z-index: 35;
 }
 
+.products-section .product-card {
+  scroll-margin-top: 4.75rem;
+}
+
 .filter-chip {
   align-items: center;
   background: var(--color-fixed-white);
@@ -3032,6 +3036,12 @@ main.wrap {
   object-fit: cover;
   object-position: center 42%;
   width: 100%;
+}
+
+a.best-item {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .best-item {
@@ -5408,6 +5418,11 @@ body[data-composer-dragging] {
   transform: translate3d(var(--cart-panel-width), -50%, 0);
 }
 
+:root:has(.cart-panel[data-open]) .footer,
+:root:has(.cart-panel[data-closing]) .footer {
+  transform: translateY(100%);
+}
+
 .cart-edge svg {
   display: block;
   height: 1.35rem;
@@ -7528,6 +7543,12 @@ a.button[data-slot="share"],
     margin: 0;
   }
 
+  .cart-foot-body {
+    box-shadow: 0 -0.5rem 1.25rem rgba(28, 18, 22, 0.16);
+    position: relative;
+    z-index: 2;
+  }
+
   .float-navigation .whatsapp-float .whatsapp-label {
     display: none;
     max-width: 0;
@@ -7790,6 +7811,16 @@ button[data-tip]:active,
   .footer-slogan,
   .footer-copy {
     line-height: 1.1;
+  }
+
+  .footer-slogan {
+    display: none;
+  }
+
+  .footer .brand-name {
+    flex: 0 1 auto;
+    overflow: visible;
+    text-overflow: clip;
   }
 }
 
@@ -8725,7 +8756,7 @@ textarea {
     flex: 0 1 auto;
     grid-template-columns: 2rem minmax(0, 1fr);
     grid-template-rows: auto auto;
-    max-width: calc(100% - 12.5rem);
+    max-width: min(100%, calc(100% - 10.75rem));
     min-width: 0;
     row-gap: 0.0625rem;
   }
@@ -8755,11 +8786,17 @@ textarea {
     line-height: 1.1;
     margin: 0;
     max-width: 100%;
-    min-height: 2.75rem;
-    min-width: 2.75rem;
-    overflow: hidden;
+    min-height: 0;
+    min-width: 0;
+    overflow: visible;
     padding-inline: 0;
-    text-overflow: ellipsis;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  .header .brand {
+    overflow: visible;
+    text-overflow: clip;
     white-space: nowrap;
   }
 
