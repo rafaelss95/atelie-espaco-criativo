@@ -1,5 +1,7 @@
 ---
+import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
 import CartPanel from "#components/CartPanel.astro";
+import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
 import DisabledTooltip from "#components/DisabledTooltip.astro";
 import SiteFooter from "#components/SiteFooter.astro";
 import InstagramProfileLink from "#components/InstagramProfileLink.astro";
@@ -9,14 +11,7 @@ import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
-import { whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
-
-const bestAventuraWhatsapp = whatsappMeHref(
-  "Olá, Ateliê Espaço Criativo! Quero comprar o Kit Festa Aventura 3D (20 peças). Meu tema, nome e idade: ",
-);
-const bestBaptismWhatsapp = whatsappMeHref(
-  "Olá, Ateliê Espaço Criativo! Quero comprar o Kit Lembrancinhas Batizado & Anjinho (15 peças). Nome do bebê e data: ",
-);
+import { whatsappMeHref, whatsappSiteOrderHref } from "#source/store.ts";
 ---
 <ShopLayout
   canonical={copy.pages["home"].canonical}
@@ -50,20 +45,9 @@ const bestBaptismWhatsapp = whatsappMeHref(
           surface={InstagramProfileLinkSurface.BrandHandle}
         />
       </div>
-      <button
-        aria-controls="site-navigation"
-        aria-expanded="false"
-        aria-label={copy.text.openMenuAriaLabel}
-        class="menu-toggle"
-        data-tip={copy.text.menuTooltip}
-        data-tip-position="bottom"
-        type="button"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <MenuHeaderIconButton />
       <div class="navigation-end">
+        <span aria-controls="site-navigation" hidden=""></span>
         <nav
           aria-label={copy.text.mainNavigationAriaLabel}
           class="site-navigation"
@@ -103,47 +87,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           label={copy.text.orderOnWhatsAppNavButton}
           layout={WhatsAppButtonLayout.Header}
         />
-        <button
-          aria-controls="cart-dialog"
-          aria-haspopup="dialog"
-          aria-label={copy.text.openCartAriaLabel}
-          class="cart-toggle"
-          data-part="cart-toggle"
-          type="button"
-        >
-          <span class="cart-icon">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.8"
-              ></path>
-              <circle
-                cx="10"
-                cy="19.2"
-                fill="none"
-                r="1.35"
-                stroke="currentColor"
-                stroke-width="1.8"
-              ></circle>
-              <circle
-                cx="17"
-                cy="19.2"
-                fill="none"
-                r="1.35"
-                stroke="currentColor"
-                stroke-width="1.8"
-              ></circle>
-            </svg>
-            <span class="cart-count" data-part="cart-count" hidden="">
-              0
-            </span>
-          </span>
-          <span class="cart-label">{copy.text.cartLabel}</span>
-        </button>
+        <CartHeaderIconButton />
       </div>
     </div>
   </header>
@@ -257,7 +201,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
             loop=""
             muted=""
             playsinline=""
-            poster="assets/products/01-girls-luxury-kit.svg"
+            poster="/assets/products/01-girls-luxury-kit.svg"
             preload="auto"
             width="960"
           >
@@ -272,40 +216,30 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <span class="best-count">{copy.text.severalModelsLabel}</span>
         </div>
         <div class="best-grid">
-          <a
-            class="best-item"
-            href={bestAventuraWhatsapp}
-            rel="noopener"
-            target="_blank"
-          >
+          <article class="best-item">
             <img
               alt={copy.text.adventureKitCarouselImageAlt}
               height="400"
-              src="assets/products/03-boys-adventure.svg"
+              src="/assets/products/03-boys-adventure.svg"
               width="560"
             />
             <span class="best-information">
               <b>{copy.text.adventureKitCarouselTitle}</b>
               <small>{copy.text.adventureKitCarouselThemes}</small>
             </span>
-          </a>
-          <a
-            class="best-item"
-            href={bestBaptismWhatsapp}
-            rel="noopener"
-            target="_blank"
-          >
+          </article>
+          <article class="best-item">
             <img
               alt={copy.text.baptismKitCarouselImageAlt}
               height="400"
-              src="assets/products/05-baptism-kit.svg"
+              src="/assets/products/05-baptism-kit.svg"
               width="560"
             />
             <span class="best-information">
               <b>{copy.text.baptismKitCarouselTitle}</b>
               <small>{copy.text.baptismKitCarouselSubtitle}</small>
             </span>
-          </a>
+          </article>
         </div>
         <a class="best-link" href="/catalogo.html">
           {copy.text.viewCatalogLinkWithSpace}
@@ -370,7 +304,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/01-girls-luxury-kit.svg"
+            src="/assets/products/01-girls-luxury-kit.svg"
             width="560"
           />
           <b>{copy.text.luxuryPartyKitTitle}</b>
@@ -379,7 +313,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/02-girls-bags.svg"
+            src="/assets/products/02-girls-bags.svg"
             width="560"
           />
           <b>{copy.text.partyBagsKitTitle}</b>
@@ -388,7 +322,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/03-boys-adventure.svg"
+            src="/assets/products/03-boys-adventure.svg"
             width="560"
           />
           <b>{copy.text.adventurePartyKitTitle}</b>
@@ -397,7 +331,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/04-boys-combo.svg"
+            src="/assets/products/04-boys-combo.svg"
             width="560"
           />
           <b>{copy.text.cakeTableComboTitle}</b>
@@ -406,7 +340,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/05-baptism-kit.svg"
+            src="/assets/products/05-baptism-kit.svg"
             width="560"
           />
           <b>{copy.text.baptismKeepsakesTitle}</b>
@@ -415,7 +349,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/06-baptism-godparents.svg"
+            src="/assets/products/06-baptism-godparents.svg"
             width="560"
           />
           <b>{copy.text.godparentInvitationBoxTitle}</b>
@@ -424,7 +358,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/07-gender-reveal.svg"
+            src="/assets/products/07-gender-reveal.svg"
             width="560"
           />
           <b>{copy.text.genderRevealBearsKitTitle}</b>
@@ -433,7 +367,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/08-assembly-kit.svg"
+            src="/assets/products/08-assembly-kit.svg"
             width="560"
           />
           <b>{copy.text.easyAssemblyKitTitle}</b>
@@ -442,7 +376,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/09-super-kit.svg"
+            src="/assets/products/09-super-kit.svg"
             width="560"
           />
           <b>{copy.text.superPartyKitTitle}</b>
@@ -451,7 +385,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/10-mini-cinema.svg"
+            src="/assets/products/10-mini-cinema.svg"
             width="560"
           />
           <b>{copy.text.movieNightKitTitle}</b>
@@ -460,7 +394,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/11-ziplock.svg"
+            src="/assets/products/11-ziplock.svg"
             width="560"
           />
           <b>{copy.text.ziplockBagTitle}</b>
@@ -469,7 +403,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/12-magic-slate.svg"
+            src="/assets/products/12-magic-slate.svg"
             width="560"
           />
           <b>{copy.text.magicSlateTitle}</b>
@@ -478,7 +412,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/13-party-tube.svg"
+            src="/assets/products/13-party-tube.svg"
             width="560"
           />
           <b>{copy.text.tubeProductName}</b>
@@ -487,7 +421,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/14-bucket.svg"
+            src="/assets/products/14-bucket.svg"
             width="560"
           />
           <b>{copy.text.bucketFunKitTitle}</b>
@@ -496,7 +430,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/15-small-boxes.svg"
+            src="/assets/products/15-small-boxes.svg"
             width="560"
           />
           <b>{copy.text.littleBoxesProductName}</b>
@@ -505,7 +439,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <img
             alt=""
             height="400"
-            src="assets/products/16-filters.svg"
+            src="/assets/products/16-filters.svg"
             width="560"
           />
           <b>{copy.text.instagramFiltersTitle}</b>
