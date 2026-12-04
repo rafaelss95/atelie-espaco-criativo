@@ -1,0 +1,15 @@
+---
+import SocialTooltipLink from "#components/SocialTooltipLink.astro";
+import { copy } from "#source/copy.ts";
+import { store } from "#source/store.ts";
+
+const instagramTip = copy.text.instagramLabel;
+---
+<SocialTooltipLink
+  ariaLabel={copy.text.studioInstagramAriaLabel}
+  href={store.instagram.url}
+  linkClass="brand-handle"
+  tip={instagramTip}
+>
+  {copy.text.instagramHandleTemplate}
+</SocialTooltipLink>

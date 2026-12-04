@@ -7,13 +7,8 @@ type IconLabelLinkProperties = {
   target?: string;
 };
 
-const {
-  ariaLabel,
-  href,
-  linkClass,
-  rel,
-  target,
-} = Astro.props as IconLabelLinkProperties;
+const { ariaLabel, href, linkClass, rel, target } =
+  Astro.props as IconLabelLinkProperties;
 ---
 <a
   aria-label={ariaLabel}

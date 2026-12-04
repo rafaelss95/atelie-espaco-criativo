@@ -1,8 +1,8 @@
 ---
-import SocialTooltipLink from "#components/SocialTooltipLink.astro";
-import { copy } from "#source/copy.ts";
+import InstagramBrandHandleLink from "#components/InstagramBrandHandleLink.astro";
+import InstagramFooterHandleLink from "#components/InstagramFooterHandleLink.astro";
+import InstagramInlineProfileLink from "#components/InstagramInlineProfileLink.astro";
 import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
-import { store } from "#source/store.ts";
 
 type InstagramProfileLinkProperties = {
   surface: InstagramProfileLinkSurface;
@@ -12,35 +12,13 @@ const { surface } = Astro.props as InstagramProfileLinkProperties;
 const brandHandleSurface = surface === InstagramProfileLinkSurface.BrandHandle;
 const footerHandleSurface =
   surface === InstagramProfileLinkSurface.FooterHandle;
-const instagramTip = copy.text.instagramLabel;
-const instagramAriaLabel = copy.text.studioInstagramAriaLabel;
+let Selected = InstagramInlineProfileLink;
+if (footerHandleSurface) {
+  Selected = InstagramFooterHandleLink;
+} else if (brandHandleSurface) {
+  Selected = InstagramBrandHandleLink;
+}
 ---
-{footerHandleSurface ? (
-  <a
-    aria-label={instagramAriaLabel}
-    class="brand-handle"
-    href={store.instagram.url}
-    rel="noopener"
-    target="_blank"
-  >
-    {copy.text.instagramHandleTemplate}
-  </a>
-) : brandHandleSurface ? (
-  <SocialTooltipLink
-    ariaLabel={instagramAriaLabel}
-    href={store.instagram.url}
-    linkClass="brand-handle"
-    tip={instagramTip}
-  >
-    {copy.text.instagramHandleTemplate}
-  </SocialTooltipLink>
-) : (
-  <SocialTooltipLink
-    ariaLabel={instagramAriaLabel}
-    href={store.instagram.url}
-    linkClass="inline-link"
-    tip={instagramTip}
-  >
-    <slot />
-  </SocialTooltipLink>
-)}
+<Selected>
+  <slot />
+</Selected>

@@ -1,0 +1,13 @@
+---
+import { copy } from "#source/copy.ts";
+import { store } from "#source/store.ts";
+---
+<a
+  aria-label={copy.text.studioInstagramAriaLabel}
+  class="brand-handle"
+  href={store.instagram.url}
+  rel="noopener"
+  target="_blank"
+>
+  {copy.text.instagramHandleTemplate}
+</a>

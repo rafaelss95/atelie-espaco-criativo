@@ -1,13 +1,12 @@
 ---
 import WhatsAppGlyph from "#components/WhatsAppGlyph.astro";
+import { copy } from "#source/copy.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 
 type WhatsAppButtonProperties = {
   ariaDescribedBy?: string;
   ariaLabel: string;
-  buttonText?: string;
   href: string;
-  label: string;
   layout: WhatsAppButtonLayout;
   partId?: string;
   trackOrder?: boolean;
@@ -16,9 +15,7 @@ type WhatsAppButtonProperties = {
 const {
   ariaDescribedBy,
   ariaLabel,
-  buttonText,
   href,
-  label,
   layout,
   partId,
   trackOrder = true,
@@ -36,18 +33,16 @@ if (floatLayout) {
 }
 const desktopOrderSlot = headerLayout ? "desktop-order" : undefined;
 const whatsappKind = floatLayout ? undefined : "whatsapp";
-const orderNameText = label;
-const floatLabelText = label;
-const buttonLabelText = (buttonText ?? (toolLayout ? label : "")).trimStart();
 const hideHeaderLabel = !headerLayout;
 const hideFloatLabel = !floatLayout;
 const hideButtonLabel = !(buttonLayout || toolLayout);
 const iconLabelLayout = headerLayout || buttonLayout || toolLayout;
+const anchorClass = iconLabelLayout ? "icon-label-link" : linkClass;
 ---
 <a
   aria-describedby={ariaDescribedBy}
   aria-label={ariaLabel}
-  class:list={[linkClass, iconLabelLayout ? "icon-label-link" : ""]}
+  class={anchorClass}
   data-kind={whatsappKind}
   data-order={orderAttr}
   data-part={partId}
@@ -61,21 +56,21 @@ const iconLabelLayout = headerLayout || buttonLayout || toolLayout;
       <span class="icon-label-link__icon">
         <WhatsAppGlyph />
       </span>
-      <span class="icon-label-link__label order-name" hidden={hideHeaderLabel}>
-        {orderNameText}
+      <span class="header-order-label" hidden={hideHeaderLabel}>
+        {copy.text.orderOnWhatsAppNavButton}
       </span>
-      <span class="icon-label-link__label whatsapp-label" hidden={hideFloatLabel}>
-        {floatLabelText}
+      <span class="float-whatsapp-label" hidden={hideFloatLabel}>
+        {copy.text.orderOnWhatsAppLabel}
       </span>
-      <span class="icon-label-link__label" hidden={hideButtonLabel}>
-        {buttonLabelText}
+      <span class="button-whatsapp-label" hidden={hideButtonLabel}>
+        {copy.text.orderOnWhatsAppCartButton}
       </span>
     </>
   ) : (
     <>
       <WhatsAppGlyph />
-      <span class="whatsapp-label" hidden={hideFloatLabel}>
-        {floatLabelText}
+      <span class="float-whatsapp-label" hidden={hideFloatLabel}>
+        {copy.text.orderOnWhatsAppLabel}
       </span>
     </>
   )}
