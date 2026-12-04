@@ -1,0 +1,55 @@
+---
+import DisabledTooltip from "#components/DisabledTooltip.astro";
+import {
+  FieldActionRowActionType,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
+import { copy } from "#source/copy.ts";
+
+type CepFieldActionRowProperties = {
+  actionDescribedBy: string;
+  actionDisabledReason: string;
+  actionLabel: string;
+  actionType: FieldActionRowActionType;
+  scope: FieldActionRowScope;
+};
+
+const {
+  actionDescribedBy,
+  actionDisabledReason,
+  actionLabel,
+  actionType,
+  scope,
+} = Astro.props as CepFieldActionRowProperties;
+const isCart = scope === FieldActionRowScope.Cart;
+---
+<div class="field-action-row" data-field-action="cep">
+  <label class="float-field" data-field="cep">
+    <input
+      aria-describedby={isCart ? "freight-result" : "freight-page-result"}
+      aria-label={copy.text.zipCodeLabel}
+      autocomplete="postal-code"
+      data-part={isCart ? "freight-cep" : "freight-page-cep"}
+      inputmode="numeric"
+      maxlength={9}
+      name={isCart ? "freight-cep" : "freight-page-cep"}
+      placeholder={copy.text.zipCodeInputPlaceholder}
+      type="text"
+    />
+    <span>{copy.text.zipCodeLabel}</span>
+  </label>
+  <DisabledTooltip
+    describedBy={actionDescribedBy}
+    reason={actionDisabledReason}
+  >
+    <button
+      aria-describedby={actionDescribedBy}
+      aria-disabled="true"
+      class="button"
+      data-kind="secondary"
+      type={actionType}
+    >
+      {actionLabel}
+    </button>
+  </DisabledTooltip>
+</div>

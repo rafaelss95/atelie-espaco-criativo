@@ -1,0 +1,45 @@
+---
+import HeaderIconButton from "#components/HeaderIconButton.astro";
+import { copy } from "#source/copy.ts";
+---
+<span aria-controls="cart-dialog" hidden=""></span>
+<HeaderIconButton
+  ariaControls="cart-dialog"
+  ariaHaspopup="dialog"
+  ariaLabel={copy.text.openCartAriaLabel}
+  class="cart-toggle"
+  dataPart="cart-toggle"
+>
+  <span class="cart-icon">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path
+        d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.8"
+      ></path>
+      <circle
+        cx="10"
+        cy="19.2"
+        fill="none"
+        r="1.35"
+        stroke="currentColor"
+        stroke-width="1.8"
+      ></circle>
+      <circle
+        cx="17"
+        cy="19.2"
+        fill="none"
+        r="1.35"
+        stroke="currentColor"
+        stroke-width="1.8"
+      ></circle>
+    </svg>
+    <span class="cart-count" data-part="cart-count" hidden="">
+      0
+    </span>
+  </span>
+  <span class="cart-label">{copy.text.cartLabel}</span>
+</HeaderIconButton>

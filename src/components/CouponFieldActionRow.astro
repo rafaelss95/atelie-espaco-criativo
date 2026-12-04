@@ -1,0 +1,57 @@
+---
+import DisabledTooltip from "#components/DisabledTooltip.astro";
+import {
+  FieldActionRowActionType,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
+import { copy } from "#source/copy.ts";
+
+type CouponFieldActionRowProperties = {
+  actionDescribedBy: string;
+  actionDisabledReason: string;
+  actionLabel: string;
+  actionSlot?: string;
+  actionType: FieldActionRowActionType;
+  scope: FieldActionRowScope;
+};
+
+const {
+  actionDescribedBy,
+  actionDisabledReason,
+  actionLabel,
+  actionSlot,
+  actionType,
+  scope,
+} = Astro.props as CouponFieldActionRowProperties;
+const isCart = scope === FieldActionRowScope.Cart;
+const inputDataPart = isCart ? "cart-coupon" : undefined;
+---
+<div class="field-action-row" data-field-action="coupon">
+  <label class="float-field" data-field="coupon">
+    <input
+      aria-label={copy.text.couponLabel}
+      autocomplete="off"
+      class="coupon-input"
+      data-part={inputDataPart}
+      maxlength={24}
+      placeholder={copy.text.couponFloatingPlaceholder}
+      type="text"
+    />
+    <span>{copy.text.couponLabel}</span>
+  </label>
+  <DisabledTooltip
+    describedBy={actionDescribedBy}
+    reason={actionDisabledReason}
+  >
+    <button
+      aria-describedby={actionDescribedBy}
+      aria-disabled="true"
+      class="button"
+      data-kind="secondary"
+      data-slot={actionSlot}
+      type={actionType}
+    >
+      {actionLabel}
+    </button>
+  </DisabledTooltip>
+</div>

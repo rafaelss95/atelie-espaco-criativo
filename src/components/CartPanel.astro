@@ -1,8 +1,17 @@
 ---
 import DisabledTooltip from "#components/DisabledTooltip.astro";
+import FieldActionRow from "#components/FieldActionRow.astro";
+import IconButton from "#components/IconButton.astro";
 import WhatsAppGlyph from "#components/WhatsAppGlyph.astro";
+import {
+  FieldActionRowActionType,
+  FieldActionRowField,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
 import { copy } from "#source/copy.ts";
 ---
+<span aria-controls="cart-dialog" hidden=""></span>
+<span aria-describedby="freight-result" hidden=""></span>
 <div class="cart-panel" data-part="cart-panel" hidden="">
   <button
     aria-label={copy.text.closeCartAriaLabel}
@@ -27,16 +36,13 @@ import { copy } from "#source/copy.ts";
           {copy.text.emptyCartButton}
         </button>
       </DisabledTooltip>
-      <button
-        aria-label={copy.text.closeCartAriaLabel}
+      <IconButton
+        ariaLabel={copy.text.closeCartAriaLabel}
         class="cart-close"
-        data-part="cart-close"
-        data-tip={copy.text.closeButton}
-        data-tip-position="bottom"
-        type="button"
-      >
-        ✕
-      </button>
+        dataPart="cart-close"
+        dataTip={copy.text.closeButton}
+        dataTipPosition="bottom"
+      />
     </div>
     <div class="cart-scroll">
       <div class="cart-empty" data-part="cart-empty">
@@ -56,94 +62,53 @@ import { copy } from "#source/copy.ts";
       <button class="cart-toast-undo" data-part="cart-toast-undo" type="button">
         {copy.text.undoActionLabel}
       </button>
-      <button
-        aria-label={copy.text.closeButton}
+      <IconButton
+        ariaLabel={copy.text.closeButton}
         class="cart-toast-close"
-        data-part="cart-toast-close"
-        type="button"
-      >
-        ✕
-      </button>
+        dataPart="cart-toast-close"
+      />
     </div>
     <div class="cart-foot">
-      <div class="coupon-row">
-        <label class="float-field" data-field="coupon">
-          <input
-            aria-label={copy.text.couponLabel}
-            autocomplete="off"
-            class="coupon-input"
-            data-part="cart-coupon"
-            maxlength="24"
-            placeholder=" "
-            type="text"
+      <div class="cart-foot-body">
+        <FieldActionRow
+          actionDescribedBy="cart-coupon-reason"
+          actionDisabledReason={copy.text.enterCouponToApplyToast}
+          actionLabel={copy.text.applyCouponButton}
+          actionSlot="coupon"
+          actionType={FieldActionRowActionType.Button}
+          field={FieldActionRowField.Coupon}
+          scope={FieldActionRowScope.Cart}
+        />
+        <form class="freight" data-part="freight-form">
+          <FieldActionRow
+            actionDescribedBy="cart-freight-reason"
+            actionDisabledReason={copy.text.enterZipToCalculateToast}
+            actionLabel={copy.text.calculateShippingButton}
+            actionType={FieldActionRowActionType.Submit}
+            field={FieldActionRowField.Cep}
+            scope={FieldActionRowScope.Cart}
           />
-          <span>{copy.text.couponLabel}</span>
-        </label>
+          <p class="freight-result" id="freight-result" role="status"></p>
+        </form>
+      </div>
+      <div class="cart-foot-action">
         <DisabledTooltip
-          describedBy="cart-coupon-reason"
-          reason={copy.text.enterCouponToApplyToast}
+          describedBy="cart-send-reason"
+          reason={copy.text.nothingInCartToSendToast}
         >
-          <button
-            aria-describedby="cart-coupon-reason"
+          <a
+            aria-describedby="cart-send-reason"
             aria-disabled="true"
             class="button"
-            data-kind="secondary"
-            data-slot="coupon"
-            type="button"
+            data-kind="whatsapp"
+            data-part="cart-send"
+            data-slot="send"
           >
-            {copy.text.applyCouponButton}
-          </button>
+            <WhatsAppGlyph />
+            {copy.text.orderOnWhatsAppCartButton}
+          </a>
         </DisabledTooltip>
       </div>
-      <form class="freight" data-part="freight-form">
-        <div class="freight-row">
-          <label class="float-field" data-field="cep">
-            <input
-              aria-describedby="freight-result"
-              aria-label={copy.text.zipCodeLabel}
-              autocomplete="postal-code"
-              data-part="freight-cep"
-              inputmode="numeric"
-              maxlength="9"
-              name="freight-cep"
-              placeholder="00000-000"
-              type="text"
-            />
-            <span>{copy.text.zipCodeLabel}</span>
-          </label>
-          <DisabledTooltip
-            describedBy="cart-freight-reason"
-            reason={copy.text.enterZipToCalculateToast}
-          >
-            <button
-              aria-describedby="cart-freight-reason"
-              aria-disabled="true"
-              class="button"
-              data-kind="secondary"
-              type="submit"
-            >
-              {copy.text.calculateShippingButton}
-            </button>
-          </DisabledTooltip>
-        </div>
-        <p class="freight-result" id="freight-result" role="status"></p>
-      </form>
-      <DisabledTooltip
-        describedBy="cart-send-reason"
-        reason={copy.text.nothingInCartToSendToast}
-      >
-        <a
-          aria-describedby="cart-send-reason"
-          aria-disabled="true"
-          class="button"
-          data-kind="whatsapp"
-          data-part="cart-send"
-          data-slot="send"
-        >
-          <WhatsAppGlyph />
-          {copy.text.orderOnWhatsAppCartButton}
-        </a>
-      </DisabledTooltip>
     </div>
   </div>
 </div>

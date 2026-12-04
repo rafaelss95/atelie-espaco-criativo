@@ -1,0 +1,38 @@
+---
+type HeaderIconButtonProperties = {
+  ariaControls?: string;
+  ariaExpanded?: boolean | string;
+  ariaHaspopup?: string;
+  ariaLabel: string;
+  class?: string;
+  dataPart?: string;
+  dataTip?: string;
+  dataTipPosition?: string;
+  type?: "button";
+};
+
+const {
+  ariaControls,
+  ariaExpanded,
+  ariaHaspopup,
+  ariaLabel,
+  class: className,
+  dataPart,
+  dataTip,
+  dataTipPosition,
+  type = "button",
+} = Astro.props as HeaderIconButtonProperties;
+---
+<button
+  aria-controls={ariaControls}
+  aria-expanded={ariaExpanded}
+  aria-haspopup={ariaHaspopup}
+  aria-label={ariaLabel}
+  class:list={["header-icon-button", className]}
+  data-part={dataPart}
+  data-tip={dataTip}
+  data-tip-position={dataTipPosition}
+  type={type}
+>
+  <slot />
+</button>

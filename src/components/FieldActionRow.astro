@@ -1,11 +1,11 @@
 ---
-import DisabledTooltip from "#components/DisabledTooltip.astro";
+import CepFieldActionRow from "#components/CepFieldActionRow.astro";
+import CouponFieldActionRow from "#components/CouponFieldActionRow.astro";
 import {
   FieldActionRowActionType,
   FieldActionRowField,
   FieldActionRowScope,
 } from "#source/field-action-row.ts";
-import { copy } from "#source/copy.ts";
 
 type FieldActionRowProperties = {
   actionDescribedBy: string;
@@ -17,79 +17,10 @@ type FieldActionRowProperties = {
   scope: FieldActionRowScope;
 };
 
-const {
-  actionDescribedBy,
-  actionDisabledReason,
-  actionLabel,
-  actionSlot,
-  actionType,
-  field,
-  scope,
-} = Astro.props as FieldActionRowProperties;
-
-const isCoupon = field === FieldActionRowField.Coupon;
-const isCart = scope === FieldActionRowScope.Cart;
-const rowClass = "field-action-row";
-const labelText = isCoupon ? copy.text.couponLabel : copy.text.zipCodeLabel;
-const inputAriaLabel = labelText;
-const inputDescribedBy = isCoupon
-  ? undefined
-  : isCart
-    ? "freight-result"
-    : "freight-page-result";
-const inputDataPart = isCoupon
-  ? isCart
-    ? "cart-coupon"
-    : undefined
-  : isCart
-    ? "freight-cep"
-    : "freight-page-cep";
-const inputName = isCoupon
-  ? undefined
-  : isCart
-    ? "freight-cep"
-    : "freight-page-cep";
+const properties = Astro.props as FieldActionRowProperties;
+const Row =
+  properties.field === FieldActionRowField.Coupon
+    ? CouponFieldActionRow
+    : CepFieldActionRow;
 ---
-<div class={rowClass} data-field-action={field}>
-  <label class="float-field" data-field={field}>
-    {isCoupon ? (
-      <input
-        aria-label={inputAriaLabel}
-        autocomplete="off"
-        class="coupon-input"
-        data-part={inputDataPart}
-        maxlength={24}
-        placeholder={copy.text.couponFloatingPlaceholder}
-        type="text"
-      />
-    ) : (
-      <input
-        aria-describedby={inputDescribedBy}
-        aria-label={inputAriaLabel}
-        autocomplete="postal-code"
-        data-part={inputDataPart}
-        inputmode="numeric"
-        maxlength={9}
-        name={inputName}
-        placeholder={copy.text.zipCodeInputPlaceholder}
-        type="text"
-      />
-    )}
-    <span>{labelText}</span>
-  </label>
-  <DisabledTooltip
-    describedBy={actionDescribedBy}
-    reason={actionDisabledReason}
-  >
-    <button
-      aria-describedby={actionDescribedBy}
-      aria-disabled="true"
-      class="button"
-      data-kind="secondary"
-      data-slot={actionSlot}
-      type={actionType}
-    >
-      {actionLabel}
-    </button>
-  </DisabledTooltip>
-</div>
+<Row {...properties} />
