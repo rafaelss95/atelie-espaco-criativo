@@ -74,7 +74,7 @@ function attributeValue(tag: string, name: string): string | null {
 function browserGateProblems(root: string): readonly string[] {
   const problems: string[] = [];
   const specPath = join(root, "site/tests/accessibility.spec.js");
-  const stylePath = join(root, "src/styles/site.css");
+  const stylePath = join(root, "src/styles/main.css");
   const shopPath = join(root, "src/scripts/shop.ts");
   const workflowPath = join(root, ".github/workflows/ci.yml");
   const packagePath = join(root, "package.json");

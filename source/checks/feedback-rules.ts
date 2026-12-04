@@ -195,7 +195,7 @@ function faviconProblems(root: string): readonly string[] {
 
 function shopProblems(root: string): readonly string[] {
   const problems: string[] = [];
-  const stylePath = join(root, "src/styles/site.css");
+  const stylePath = join(root, "src/styles/main.css");
   const homePath = join(root, "src/pages/index.astro");
   if (!existsSync(stylePath) || !existsSync(homePath)) {
     return ["the shop styles or home page are missing"];

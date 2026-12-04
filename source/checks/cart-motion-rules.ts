@@ -4,7 +4,7 @@ const REQUIRED_SLIDE_DECLARATIONS = 2;
 const sharedSlide = "transition: transform var(--cart-slide-duration) var(--cart-slide-easing)";
 
 export function cartMotionProblems(filePath: string, text: string): readonly string[] {
-  if (filePath.endsWith(join("src", "styles", "site.css"))) {
+  if (filePath.endsWith(join("src", "styles", "main.css"))) {
     return cssCartProblems(filePath, text);
   }
   if (filePath.endsWith(join("src", "scripts", "shop.ts"))) {

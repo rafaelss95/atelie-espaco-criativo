@@ -17,18 +17,18 @@ export function layoutProblems(root: string): readonly string[] {
   if (!existsSync(suitePath)) {
     return [];
   }
-  const stylePath = join(root, "src/styles/site.css");
+  const stylePath = join(root, "src/styles/main.css");
   const style = existsSync(stylePath) ? readFileSync(stylePath, "utf8") : "";
   const suite = readFileSync(suitePath, "utf8");
   const problems: string[] = [];
   if (!style.includes("--float-band")) {
-    problems.push("src/styles/site.css lacks a float band");
+    problems.push("src/styles/main.css lacks a float band");
   }
   if (!style.includes("@media (hover: hover) and (pointer: fine)")) {
-    problems.push("src/styles/site.css opens a floating label for every pointer");
+    problems.push("src/styles/main.css opens a floating label for every pointer");
   }
   if (!style.includes("max-height: 5rem")) {
-    problems.push("src/styles/site.css lets the phone header grow past 5rem");
+    problems.push("src/styles/main.css lets the phone header grow past 5rem");
   }
   if (!suite.includes("hasTouch")) {
     problems.push("site/tests/responsive.spec.js lacks a touch pointer");
@@ -46,7 +46,7 @@ export function layoutProblems(root: string): readonly string[] {
     problems.push("site/tests/responsive.spec.js lets the handle meet the header edge");
   }
   if (/faq-list\s*\{[^}]*padding-right/u.test(style)) {
-    problems.push("src/styles/site.css narrows the frequent questions");
+    problems.push("src/styles/main.css narrows the frequent questions");
   }
   for (const viewport of viewportNames) {
     if (!suite.includes(viewport)) {

@@ -193,7 +193,7 @@ test("the published pages do not ship the local review tool", async ({
   expect(fs.readFileSync(path.join(sourceRoot, "src/scripts/shop.ts"), "utf8")).not.toContain(
     "atelie-review",
   );
-  expect(fs.readFileSync(path.join(sourceRoot, "src/styles/site.css"), "utf8")).not.toContain(
+  expect(fs.readFileSync(path.join(sourceRoot, "src/styles/main.css"), "utf8")).not.toContain(
     "atelie-review",
   );
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -204,7 +204,7 @@ test("style and script use one font and a blocked cursor on a disabled button", 
   page: _page,
 }, information) => {
   once(information);
-  const css = fs.readFileSync(path.join(sourceRoot, "src/styles/site.css"), "utf8");
+  const css = fs.readFileSync(path.join(sourceRoot, "src/styles/main.css"), "utf8");
   const declared = [...css.matchAll(/font-family:\s*([^;]+);/g)].map((match) => match[1].trim());
   expect(
     declared.every((value) => value === "var(--font-text)" || value.includes("Nunito")),
@@ -295,7 +295,7 @@ test("the theme button shows light mode and dark mode", async ({ page }, informa
 
 test("the slate text is a palette item dragged onto the board", async ({ page }) => {
   await page.goto("/");
-  const chip = page.getByRole("button", { exact: true, name: "Escreva no quadro" });
+  const chip = page.getByRole("button", { exact: true, name: "Texto" });
   const bear = page.getByRole("button", { exact: true, name: "Ursinho" });
   const board = page.getByText("Arraste os elementos para cá", { exact: true });
   await chip.scrollIntoViewIfNeeded();
@@ -350,7 +350,7 @@ test("the piece palette closes in three columns", async ({ page }) => {
 });
 
 test("steps 01 through 04 and the cart have animation", async ({ page }) => {
-  const css = fs.readFileSync(path.join(sourceRoot, "src/styles/site.css"), "utf8");
+  const css = fs.readFileSync(path.join(sourceRoot, "src/styles/main.css"), "utf8");
   expect(css).toContain("@keyframes cartIn");
   await page.goto("/");
   const step = page.getByText("01", { exact: true });
@@ -391,7 +391,7 @@ test("clicking a color starts the animation", async ({ page }) => {
 });
 
 test("a disabled button uses cursor not-allowed", async ({ page }) => {
-  const css = fs.readFileSync(path.join(sourceRoot, "src/styles/site.css"), "utf8");
+  const css = fs.readFileSync(path.join(sourceRoot, "src/styles/main.css"), "utf8");
   expect(css).toContain("button:disabled");
   expect(css).toContain('[aria-disabled="true"]');
   expect(css).toContain("cursor: not-allowed");
@@ -686,7 +686,7 @@ async function exercisePaletteOnTouch(page) {
     await expect(page.getByRole("group", { name: new RegExp(name) })).toBeVisible();
   }
   await page.goto("/");
-  const slateText = page.getByRole("button", { name: "Escreva no quadro" });
+  const slateText = page.getByRole("button", { name: "Texto" });
   await slateText.scrollIntoViewIfNeeded();
   await slateText.tap();
   await expect(page.getByRole("group", { name: /Recado/ })).toBeVisible();
