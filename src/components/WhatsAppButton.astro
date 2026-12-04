@@ -6,7 +6,6 @@ type WhatsAppButtonProperties = {
   ariaDescribedBy?: string;
   ariaLabel: string;
   buttonText?: string;
-  disabled?: boolean;
   href: string;
   label: string;
   layout: WhatsAppButtonLayout;
@@ -18,7 +17,6 @@ const {
   ariaDescribedBy,
   ariaLabel,
   buttonText,
-  disabled = false,
   href,
   label,
   layout,
@@ -47,7 +45,6 @@ const hideButtonLabel = !(buttonLayout || toolLayout);
 ---
 <a
   aria-describedby={ariaDescribedBy}
-  aria-disabled={disabled ? "true" : undefined}
   aria-label={ariaLabel}
   class={linkClass}
   data-kind={whatsappKind}
