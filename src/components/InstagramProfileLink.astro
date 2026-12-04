@@ -1,4 +1,5 @@
 ---
+import SocialTooltipLink from "#components/SocialTooltipLink.astro";
 import { copy } from "#source/copy.ts";
 import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
 import { store } from "#source/store.ts";
@@ -9,25 +10,27 @@ type InstagramProfileLinkProperties = {
 
 const { surface } = Astro.props as InstagramProfileLinkProperties;
 const brandHandleSurface = surface === InstagramProfileLinkSurface.BrandHandle;
+const instagramTip = copy.text.instagramLabel;
+const instagramAriaLabel = copy.text.studioInstagramAriaLabel;
 ---
 {
   brandHandleSurface ? (
-    <a
-      class="brand-handle"
+    <SocialTooltipLink
+      ariaLabel={instagramAriaLabel}
       href={store.instagram.url}
-      rel="noopener"
-      target="_blank"
+      linkClass="brand-handle"
+      tip={instagramTip}
     >
       {copy.text.instagramHandleTemplate}
-    </a>
+    </SocialTooltipLink>
   ) : (
-    <a
-      class="inline-link"
+    <SocialTooltipLink
+      ariaLabel={instagramAriaLabel}
       href={store.instagram.url}
-      rel="noopener"
-      target="_blank"
+      linkClass="inline-link"
+      tip={instagramTip}
     >
       <slot />
-    </a>
+    </SocialTooltipLink>
   )
 }

@@ -156,8 +156,10 @@ test.describe("@visual-fixes", () => {
       const whatsapp = document.querySelector(
         ".float-navigation .whatsapp-float, body > .whatsapp-float",
       );
-      const waRect = whatsapp?.getBoundingClientRect();
-      const whatsappLeft = Boolean(waRect && waRect.left < window.innerWidth * 0.35);
+      const whatsappRect = whatsapp?.getBoundingClientRect();
+      const whatsappLeft = Boolean(
+        whatsappRect && whatsappRect.left < window.innerWidth * 0.35,
+      );
       return {
         anchorsLow,
         ok: onBrand && anchorsLow && whatsappLeft,
@@ -165,12 +167,7 @@ test.describe("@visual-fixes", () => {
         whatsappLeft,
       };
     });
-    await page.evaluate(() => {
-      const main = document.querySelector("main");
-      if (main) {
-        main.scrollTop = 400;
-      }
-    });
+    await page.mouse.wheel(0, 400);
     await page.waitForTimeout(SCROLL_SETTLE_MS);
     const toTopLow = await page.evaluate(() => {
       const toTop = document.querySelector(".to-top");
@@ -231,9 +228,9 @@ test.describe("@visual-fixes", () => {
     await page.waitForLoadState("networkidle");
     const hitBrand = await page.evaluate(() => {
       const brand = document.querySelector(".header .brand");
-      const floatNav = document.querySelector(".float-navigation");
+      const floatShortcuts = document.querySelector(".float-navigation");
       const main = document.querySelector("main");
-      if (!brand || !floatNav || !main) {
+      if (!brand || !floatShortcuts || !main) {
         return { ok: false, reason: "missing nodes" };
       }
       const brandRect = brand.getBoundingClientRect();
@@ -241,10 +238,10 @@ test.describe("@visual-fixes", () => {
       const pointY = brandRect.top + brandRect.height / 2;
       const topElement = document.elementFromPoint(pointX, pointY);
       const onBrand = Boolean(topElement && brand.contains(topElement));
-      const floatRect = floatNav.getBoundingClientRect();
+      const floatRect = floatShortcuts.getBoundingClientRect();
       const mainRect = main.getBoundingClientRect();
       const floatAnchoredLow = floatRect.top > mainRect.height / 2;
-      const floatStyle = getComputedStyle(floatNav);
+      const floatStyle = getComputedStyle(floatShortcuts);
       return {
         bottom: floatStyle.bottom,
         floatAnchoredLow,

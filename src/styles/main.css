@@ -1311,6 +1311,8 @@ a.inline-link {
   grid-template-columns: repeat(4, 1fr);
 }
 
+.about-photo,
+.home-kit,
 .surface-lift-card {
   isolation: isolate;
   overflow: hidden;
@@ -1320,6 +1322,8 @@ a.inline-link {
     box-shadow 0.45s ease;
 }
 
+.about-photo::after,
+.home-kit::after,
 .surface-lift-card::after {
   background: var(--color-shine);
   content: "";
@@ -1332,10 +1336,14 @@ a.inline-link {
   width: 45%;
 }
 
+.about-photo:hover,
+.home-kit:hover,
 .surface-lift-card:hover {
   transform: translateY(-0.1875rem);
 }
 
+.about-photo:hover::after,
+.home-kit:hover::after,
 .surface-lift-card:hover::after {
   animation: shimmerSweep 0.75s ease;
 }
@@ -4015,6 +4023,9 @@ body[data-composer-dragging] {
 }
 
 .composer-intro-note {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
   margin: 0.625rem 0 0;
   max-width: 42rem;
 }
@@ -4926,6 +4937,7 @@ body[data-composer-dragging] {
 :root[data-theme=dark] .composer-block h3,
 :root[data-theme=dark] .composer-hint,
 :root[data-theme=dark] .sticker span,
+:root[data-theme=dark] .composer-intro-note,
 :root[data-theme=dark] .composer-note,
 :root[data-theme=dark] .composer-badge {
   color: var(--color-rose-150);

@@ -2,6 +2,7 @@
 type SocialTooltipLinkProperties = {
   ariaLabel: string;
   href: string;
+  linkClass?: string;
   tip: string;
   tipPosition?: string;
 };
@@ -9,12 +10,14 @@ type SocialTooltipLinkProperties = {
 const {
   ariaLabel,
   href,
+  linkClass,
   tip,
   tipPosition = "top",
 } = Astro.props as SocialTooltipLinkProperties;
 ---
 <a
   aria-label={ariaLabel}
+  class={linkClass}
   data-tip={tip}
   data-tip-position={tipPosition}
   href={href}
