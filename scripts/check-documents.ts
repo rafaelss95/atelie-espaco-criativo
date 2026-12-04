@@ -1,8 +1,12 @@
 import { documentProblems } from "#source/checks/accessibility-rules.ts";
+import { productImageBuildProblems } from "#source/checks/product-image-rules.ts";
 
 const REMOTE_LINK_TIMEOUT_IN_MILLISECONDS = 8000;
 const root = new URL("../dist", import.meta.url);
-const problems = await documentProblems(root.pathname, readStatus);
+const problems = [
+  ...(await documentProblems(root.pathname, readStatus)),
+  ...productImageBuildProblems(root.pathname),
+];
 if (problems.length > 0) {
   for (const problem of problems) {
     console.error(problem);
