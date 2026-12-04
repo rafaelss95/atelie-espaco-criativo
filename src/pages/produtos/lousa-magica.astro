@@ -57,13 +57,22 @@ import { whatsappMeHref } from "#source/store.ts";
             <ProductUnitsFieldset />
             <ProductPagePriceOffer
               piecePriceInReais={piecePriceByProductId.magicSlate}
-                productId="magicSlate"
+              productId="magicSlate"
             />
           </div>
           <ul class="product-specs">
-            <ProductSpecListItem detail={copy.text.magicSlateIncludesDetail} label={copy.text.includesLabel} />
-            <ProductSpecListItem detail={copy.text.magicSlateFinishingDetail} label={copy.text.finishingLabel} />
-            <ProductSpecListItem detail={copy.text.magicSlateDifferentialDetail} label={copy.text.differentialLabel} />
+            <ProductSpecListItem
+              detail={copy.text.magicSlateIncludesDetail}
+              label={copy.text.includesLabel}
+            />
+            <ProductSpecListItem
+              detail={copy.text.magicSlateFinishingDetail}
+              label={copy.text.finishingLabel}
+            />
+            <ProductSpecListItem
+              detail={copy.text.magicSlateDifferentialDetail}
+              label={copy.text.differentialLabel}
+            />
           </ul>
           <fieldset class="choice-row">
             <legend>{copy.text.genderLabel}</legend>

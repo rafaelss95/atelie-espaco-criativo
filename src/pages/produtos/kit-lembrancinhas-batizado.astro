@@ -59,13 +59,22 @@ import { whatsappMeHref } from "#source/store.ts";
             <ProductUnitsFieldset />
             <ProductPagePriceOffer
               piecePriceInReais={piecePriceByProductId.baptismFavorsKit}
-                productId="baptismFavorsKit"
+              productId="baptismFavorsKit"
             />
           </div>
           <ul class="product-specs">
-            <ProductSpecListItem detail={copy.text.baptismKeepsakesPiecesAverage} label={copy.text.includesLabel} />
-            <ProductSpecListItem detail={copy.text.baptismKeepsakesFinishingDetail} label={copy.text.finishingLabel} />
-            <ProductSpecListItem detail={copy.text.baptismKeepsakesDifferentialDetail} label={copy.text.differentialLabel} />
+            <ProductSpecListItem
+              detail={copy.text.baptismKeepsakesPiecesAverage}
+              label={copy.text.includesLabel}
+            />
+            <ProductSpecListItem
+              detail={copy.text.baptismKeepsakesFinishingDetail}
+              label={copy.text.finishingLabel}
+            />
+            <ProductSpecListItem
+              detail={copy.text.baptismKeepsakesDifferentialDetail}
+              label={copy.text.differentialLabel}
+            />
           </ul>
           <p class="product-description">
             {copy.text.exactModelCountsWhatsAppNote}

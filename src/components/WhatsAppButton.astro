@@ -30,7 +30,11 @@ const headerLayout = layout === WhatsAppButtonLayout.Header;
 const floatLayout = layout === WhatsAppButtonLayout.Float;
 const buttonLayout = layout === WhatsAppButtonLayout.Button;
 const toolLayout = layout === WhatsAppButtonLayout.Tool;
-const linkClass = floatLayout ? "whatsapp-float" : toolLayout ? "tool" : "button";
+const linkClass = floatLayout
+  ? "whatsapp-float"
+  : toolLayout
+    ? "tool"
+    : "button";
 const desktopOrderSlot = headerLayout ? "desktop-order" : undefined;
 const whatsappKind = floatLayout ? undefined : "whatsapp";
 const orderNameText = label;

@@ -13,24 +13,22 @@ const brandHandleSurface = surface === InstagramProfileLinkSurface.BrandHandle;
 const instagramTip = copy.text.instagramLabel;
 const instagramAriaLabel = copy.text.studioInstagramAriaLabel;
 ---
-{
-  brandHandleSurface ? (
-    <SocialTooltipLink
-      ariaLabel={instagramAriaLabel}
-      href={store.instagram.url}
-      linkClass="brand-handle"
-      tip={instagramTip}
-    >
-      {copy.text.instagramHandleTemplate}
-    </SocialTooltipLink>
-  ) : (
-    <SocialTooltipLink
-      ariaLabel={instagramAriaLabel}
-      href={store.instagram.url}
-      linkClass="inline-link"
-      tip={instagramTip}
-    >
-      <slot />
-    </SocialTooltipLink>
-  )
-}
+{brandHandleSurface ? (
+  <SocialTooltipLink
+    ariaLabel={instagramAriaLabel}
+    href={store.instagram.url}
+    linkClass="brand-handle"
+    tip={instagramTip}
+  >
+    {copy.text.instagramHandleTemplate}
+  </SocialTooltipLink>
+) : (
+  <SocialTooltipLink
+    ariaLabel={instagramAriaLabel}
+    href={store.instagram.url}
+    linkClass="inline-link"
+    tip={instagramTip}
+  >
+    <slot />
+  </SocialTooltipLink>
+)}

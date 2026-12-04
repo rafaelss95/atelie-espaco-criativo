@@ -509,17 +509,17 @@ describe("source rules", () => {
     const root = writeTree({
       "src/styles/main.css": ":root {\n  --color-text: #111;\n  --radius-token-1: 1rem;\n}\n",
     });
-    expect(
-      checkSourceRules(root).some((problem) => problem.includes("contain 'token'")),
-    ).toBe(true);
+    expect(checkSourceRules(root).some((problem) => problem.includes("contain 'token'"))).toBe(
+      true,
+    );
   });
   test("rejects border-radius custom properties outside the --radius- prefix", () => {
     const root = writeTree({
       "src/styles/main.css": ":root {\n  --photo-radius-card: 1rem;\n}\n",
     });
-    expect(
-      checkSourceRules(root).some((problem) => problem.includes("prefix border-radius")),
-    ).toBe(true);
+    expect(checkSourceRules(root).some((problem) => problem.includes("prefix border-radius"))).toBe(
+      true,
+    );
   });
   test("rejects properties whose order does not change the result", () => {
     const root = writeTree({

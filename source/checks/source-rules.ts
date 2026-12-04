@@ -39,13 +39,13 @@ import { playwrightProblems } from "#source/checks/playwright-rules.ts";
 import { polarityProblems } from "#source/checks/polarity-rules.ts";
 import { pricingProblems } from "#source/checks/pricing-rules.ts";
 import { productIdentifierProblems } from "#source/checks/product-identifier-rules.ts";
-import { socialMarkupProblems } from "#source/checks/social-markup-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
 import { revealInteractionProblems } from "#source/checks/reveal-rules.ts";
 import {
   scriptConventionProblems,
   siteStylesheetConventionProblems,
 } from "#source/checks/script-conventions-pass.ts";
+import { socialMarkupProblems } from "#source/checks/social-markup-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { valueProblems } from "#source/checks/value-rules.ts";

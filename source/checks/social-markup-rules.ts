@@ -39,7 +39,9 @@ export function socialMarkupProblems(root: string): readonly string[] {
       );
     }
     if (whatsAppBrandPattern.test(text) && !allowedWhatsAppGlyphFiles.has(normalized)) {
-      problems.push(`${normalized} must render WhatsAppGlyph instead of an inline brand WhatsApp SVG`);
+      problems.push(
+        `${normalized} must render WhatsAppGlyph instead of an inline brand WhatsApp SVG`,
+      );
     }
   }
   return problems;
