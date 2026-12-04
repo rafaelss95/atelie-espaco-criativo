@@ -9,7 +9,6 @@ describe("null comparison rules", () => {
     });
     expect(nullComparisonProblems(root).length).toBeGreaterThan(0);
   });
-
   test("allows nullish comparisons with loose equality", () => {
     const root = writeTree({
       "source/sample.ts": "const ready = value == null;\nconst set = value != null;\n",

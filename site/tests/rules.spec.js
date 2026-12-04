@@ -676,7 +676,7 @@ test("cart send is enabled when a saved cart loads", async ({ page }) => {
     localStorage.setItem("atelie-cart", JSON.stringify(cart));
   }, SAVED_CART_KIT);
   await page.goto("/");
-  const send = page.locator("[data-part='cart-send']");
+  const send = page.getByRole("link", { exact: true, name: "Pedir no WhatsApp" });
   await expect(send).not.toHaveAttribute("aria-disabled", "true");
   await expect.poll(async () => send.getAttribute("href")).toMatch(/wa\.me/);
 });

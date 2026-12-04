@@ -36,22 +36,7 @@ const requiredRoutes = [
   "src/pages/404.astro",
   "src/pages/catalogo.astro",
   "src/pages/index.astro",
-  "src/pages/produtos/caixa-padrinhos-batizado.astro",
-  "src/pages/produtos/caixinhas.astro",
-  "src/pages/produtos/combo-mesa-meninos.astro",
-  "src/pages/produtos/filtros-instagram.astro",
-  "src/pages/produtos/kit-cha-revelacao.astro",
-  "src/pages/produtos/kit-cineminha.astro",
-  "src/pages/produtos/kit-diversao-balde.astro",
-  "src/pages/produtos/kit-festa-aventura-meninos.astro",
-  "src/pages/produtos/kit-festa-luxo-meninas.astro",
-  "src/pages/produtos/kit-lembrancinhas-batizado.astro",
-  "src/pages/produtos/kit-montagem-facil.astro",
-  "src/pages/produtos/kit-sacolinhas-meninas.astro",
-  "src/pages/produtos/lousa-magica.astro",
-  "src/pages/produtos/saquinho-ziplock.astro",
-  "src/pages/produtos/super-kit-festa.astro",
-  "src/pages/produtos/tubete.astro",
+  join("src", "pages", "produtos", "[slug].astro"),
 ];
 
 const browserTestNames = [
@@ -339,7 +324,8 @@ function reducedMotionSkipsColor(style: string): boolean {
 }
 
 function disabledCursor(style: string): boolean {
-  return /button:disabled\s*,\s*\[aria-disabled="true"\]\s*\{[^}]*cursor:\s*not-allowed/u.test(
-    style,
+  return (
+    /button:disabled[^}]*cursor:\s*not-allowed/u.test(style) &&
+    /\[aria-disabled="true"\][^}]*cursor:\s*not-allowed/u.test(style)
   );
 }

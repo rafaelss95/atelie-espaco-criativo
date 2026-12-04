@@ -127,7 +127,6 @@ export function setControlDisabled(
   }
 }
 
-/** @deprecated Use setControlDisabled */
 export const syncDisabledReason = setControlDisabled;
 
 function bubbleFor(host: HTMLElement): HTMLElement | null {

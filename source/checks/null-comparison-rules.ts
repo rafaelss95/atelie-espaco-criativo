@@ -37,7 +37,7 @@ function undefinedEqualityProblems(filePath: string, text: string): readonly str
   if (!isScriptFile(filePath)) {
     return [];
   }
-  const kind = isTypeScriptSourceFile(filePath) ? scriptKindForPath(filePath) : ts.ScriptKind.JS;
+  const kind = scriptKindForPath(filePath);
   const source = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, kind);
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {

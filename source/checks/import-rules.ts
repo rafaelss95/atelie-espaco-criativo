@@ -71,10 +71,14 @@ type ImportAlias = {
 
 type ImportAliases = readonly ImportAlias[];
 
+type PackageImportsField = {
+  imports?: Record<string, string>;
+};
+
 function readImportAliases(root: string): ImportAliases {
   const packagePath = join(root, "package.json");
   const packageText = readFileSync(packagePath, "utf8");
-  const packageJson = JSON.parse(packageText) as { imports?: Record<string, string> };
+  const packageJson = JSON.parse(packageText) as PackageImportsField;
   const imports = packageJson.imports ?? {};
   return Object.entries(imports)
     .map(([key, target]) => ({

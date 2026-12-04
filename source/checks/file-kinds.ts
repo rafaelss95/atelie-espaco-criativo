@@ -27,7 +27,6 @@ export const TS_EXTENSION = ".ts";
 export const TSX_EXTENSION = ".tsx";
 export const WORKFLOW_YAML_EXTENSION = ".yaml";
 export const WORKFLOW_YML_EXTENSION = ".yml";
-
 export const SCRIPT_EXTENSIONS = [
   JAVA_SCRIPT_EXTENSION,
   MJS_EXTENSION,
@@ -44,9 +43,7 @@ export const SCRIPT_WITH_CJS_EXTENSIONS = [
 ] as const;
 
 export const MARKUP_EXTENSIONS = [ASTRO_EXTENSION, HTML_EXTENSION] as const;
-
 export const STYLE_SOURCE_EXTENSIONS = [ASTRO_EXTENSION, CSS_EXTENSION] as const;
-
 export const ABBREVIATION_CHECK_EXTENSIONS = [
   ASTRO_EXTENSION,
   CSS_EXTENSION,
@@ -65,9 +62,7 @@ export const MODULE_IMPORT_EXTENSIONS = [
 ] as const;
 
 export const WORKFLOW_EXTENSIONS = [WORKFLOW_YAML_EXTENSION, WORKFLOW_YML_EXTENSION] as const;
-
 export const TYPESCRIPT_EXTENSIONS = [TS_EXTENSION, TSX_EXTENSION] as const;
-
 const scriptExtensionSet = new Set<string>(SCRIPT_EXTENSIONS);
 const scriptWithCjsExtensionSet = new Set<string>(SCRIPT_WITH_CJS_EXTENSIONS);
 const markupExtensionSet = new Set<string>(MARKUP_EXTENSIONS);

@@ -4,7 +4,6 @@ import { formatList } from "#source/checks/format-list.ts";
 const commentMarkerLength = 2;
 const recommendedCategories = ["correctness", "pedantic", "perf", "style", "suspicious"];
 const requiredPlugins = ["import", "jest", "oxc", "typescript", "unicorn", "vitest"];
-
 export const OXLINT_IGNORED_MAGIC_NUMBERS = [-1, 0, 1] as const;
 
 export function oxlintIgnoredMagicNumberListMessage(): string {

@@ -9,7 +9,6 @@ describe("file extension rules", () => {
     });
     expect(fileExtensionProblems(root).length).toBeGreaterThan(0);
   });
-
   test("allows file-kinds.ts to use extension suffix checks", () => {
     const root = writeTree({
       "source/checks/file-kinds.ts": 'return filePath.endsWith(".oxlintrc.json");\n',

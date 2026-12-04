@@ -5,6 +5,7 @@ import PersonalizationPreview from "#components/PersonalizationPreview.astro";
 import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
 import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
 import ProductSpecListItem from "#components/ProductSpecListItem.astro";
+import ProductSpecListItemWithWhatsapp from "#components/ProductSpecListItemWithWhatsapp.astro";
 import { copy } from "#source/copy.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
 import { productPageContentById } from "#source/product-page-content.ts";
@@ -18,6 +19,8 @@ type ProductDetailSectionProperties = {
 const { productId } = Astro.props as ProductDetailSectionProperties;
 const content = productPageContentById[productId];
 const pageText = copy.text;
+const DifferentialSpecListItem =
+  productId === "superPartyKit" ? ProductSpecListItemWithWhatsapp : ProductSpecListItem;
 ---
 <section class="product-detail">
   <a class="product-back" href="/catalogo.html">
@@ -59,25 +62,10 @@ const pageText = copy.text;
           detail={pageText[content.finishingDetailKey]}
           label={copy.text.finishingLabel}
         />
-        {productId === "superPartyKit" ? (
-          <li>
-            <strong>{copy.text.differentialLabel}</strong>
-            {pageText[content.differentialDetailKey]}
-            <a
-              class="inline‑link"
-              href={whatsappMeHref()}
-              rel="noopener"
-              target="_blank"
-            >
-              {copy.text.whatsappWord}
-            </a>
-          </li>
-        ) : (
-          <ProductSpecListItem
-            detail={pageText[content.differentialDetailKey]}
-            label={copy.text.differentialLabel}
-          />
-        )}
+        <DifferentialSpecListItem
+          detail={pageText[content.differentialDetailKey]}
+          label={copy.text.differentialLabel}
+        />
       </ul>
       <fieldset class="choice-row">
         <legend>{copy.text.genderLabel}</legend>

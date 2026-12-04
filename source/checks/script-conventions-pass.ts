@@ -8,7 +8,6 @@ import { polarityScriptProblemsFromSource } from "#source/checks/polarity-rules.
 import { timingNamingProblemsFromSource } from "#source/checks/timing-naming-rules.ts";
 
 export const BORDER_RADIUS_CUSTOM_PROPERTY_PREFIX = "--radius-";
-
 const siteStylePath = join("src", "styles", "main.css");
 const customPropertyNameWithTokenPattern = /--[a-z0-9-]*token[a-z0-9-]*\s*:/giu;
 const customPropertyRadiusNamePattern = /--(?!radius-)[a-z0-9-]*radius[a-z0-9-]*\s*:/giu;

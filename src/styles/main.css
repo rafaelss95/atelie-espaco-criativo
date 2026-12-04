@@ -508,15 +508,6 @@ a {
   text-decoration: none;
 }
 
-button:not(:disabled),
-[role="button"],
-a[href],
-label[for],
-select,
-summary {
-  cursor: pointer;
-}
-
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -524,6 +515,15 @@ select:focus-visible,
 textarea:focus-visible {
   outline: 0.1875rem solid var(--color-accent);
   outline-offset: 0.1875rem;
+}
+
+button:not(:disabled),
+[role="button"],
+a[href],
+label[for],
+select,
+summary {
+  cursor: pointer;
 }
 
 .skip-link {

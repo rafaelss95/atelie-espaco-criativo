@@ -1,0 +1,12 @@
+---
+import { copy } from "#source/copy.ts";
+import { whatsappMeHref } from "#source/store.ts";
+
+type ProductSpecListItemWithWhatsappProperties = {
+  detail: string;
+  label: string;
+};
+
+const { detail, label } = Astro.props as ProductSpecListItemWithWhatsappProperties;
+---
+<li><strong>{label}</strong> {detail}<a class="inline-link" href={whatsappMeHref()} rel="noopener" target="_blank">{copy.text.whatsappWord}</a></li>
