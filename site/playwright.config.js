@@ -165,24 +165,27 @@ function phoneProjects() {
     [WIDE_PHONE_WIDTH_IN_PIXELS, TALL_PHONE_HEIGHT_IN_PIXELS],
   ];
   const browsers = ["chromium", "webkit"];
+  const colorSchemes = ["dark", "light"];
   const projects = [];
   for (const browserName of browsers) {
-    for (const [width, height] of sizes) {
-      projects.push({
-        grep: /@mobile-layout|@cart-motion|@scroll-bounds/,
-        name: `phone-${browserName}-${width}`,
-        use: {
-          browserName,
-          colorScheme: "light",
-          deviceScaleFactor: 1,
-          hasTouch: true,
-          isMobile: true,
-          locale: "pt-BR",
-          timezoneId: "America/Maceio",
-          video: "off",
-          viewport: { height, width },
-        },
-      });
+    for (const colorScheme of colorSchemes) {
+      for (const [width, height] of sizes) {
+        projects.push({
+          grep: /@mobile-layout|@cart-motion|@scroll-bounds/,
+          name: `phone-${browserName}-${width}-${colorScheme}`,
+          use: {
+            browserName,
+            colorScheme,
+            deviceScaleFactor: 1,
+            hasTouch: true,
+            isMobile: true,
+            locale: "pt-BR",
+            timezoneId: "America/Maceio",
+            video: "off",
+            viewport: { height, width },
+          },
+        });
+      }
     }
   }
   return projects;

@@ -15,12 +15,22 @@ const viewports = [
   { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
 ];
 
-test.beforeEach(async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test.beforeEach(async ({ page }, testInformation) => {
+  const theme = testInformation.project.name.includes("dark") ? "dark" : "light";
+  await page.emulateMedia({
+    colorScheme: theme,
+    reducedMotion: "reduce",
+  });
+  await page.addInitScript((chosen) => {
+    localStorage.setItem("atelie-theme", chosen);
+  }, theme);
   await page.route("**/*.mp4", (route) => route.abort());
 });
 
-test("the document width stays within the viewport @scroll-bounds", async ({ page }) => {
+test("the document width stays within the viewport @scroll-bounds", async ({
+  page,
+}, testInformation) => {
+  const theme = testInformation.project.name.includes("dark") ? "dark" : "light";
   for (const [url, label] of pages) {
     for (const viewport of viewports) {
       await page.setViewportSize(viewport);
@@ -29,7 +39,7 @@ test("the document width stays within the viewport @scroll-bounds", async ({ pag
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
-      expect(overflow, `${label} ${viewport.width}`).toBeLessThanOrEqual(0);
+      expect(overflow, `${label} ${viewport.width} ${theme}`).toBeLessThanOrEqual(0);
     }
   }
 });
