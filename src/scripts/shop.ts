@@ -3400,6 +3400,10 @@ function startShop() {
     }
   });
   document.body.appendChild(cartEdge);
+  function syncCartEdgeVisibility() {
+    const narrow = window.matchMedia("(max-width: 45rem)").matches;
+    cartEdge.hidden = narrow;
+  }
   const pageTip = document.createElement("div");
   pageTip.className = "fixed-tip";
   pageTip.setAttribute("aria-hidden", "true");
@@ -4908,6 +4912,7 @@ function startShop() {
     footer.style.transform = "";
     const lift = isFooterShown ? footerH : 0;
     document.documentElement.style.setProperty("--float-lift", `${lift}px`);
+    syncCartEdgeVisibility();
   }
   function syncToTop() {
     const scroller = document.querySelector("main");
