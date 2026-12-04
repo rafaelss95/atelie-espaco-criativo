@@ -60,37 +60,7 @@ export function formatPersonalizationAgeLabel(age: string): string {
   return `${value} anos`;
 }
 
-export function resolvePersonalizationThemeKind(theme: string): PersonalizationThemeKind | "" {
-  const value = theme.trim().toLowerCase();
-  if (!value) {
-    return "";
-  }
-  if (value.includes("borbolet")) {
-    return PersonalizationThemeKind.Butterfly;
-  }
-  if (value.includes("bailar")) {
-    return PersonalizationThemeKind.Ballerina;
-  }
-  if (value.includes("jardim")) {
-    return PersonalizationThemeKind.Garden;
-  }
-  if (value.includes("princes")) {
-    return PersonalizationThemeKind.Princess;
-  }
-  if (value.includes("safari")) {
-    return PersonalizationThemeKind.Safari;
-  }
-  if (value.includes("dino")) {
-    return PersonalizationThemeKind.Dinosaur;
-  }
-  if (value.includes("unic")) {
-    return PersonalizationThemeKind.Unicorn;
-  }
-  if (value.includes("her")) {
-    return PersonalizationThemeKind.Hero;
-  }
-  return PersonalizationThemeKind.Other;
-}
+export { resolvePersonalizationThemeKind } from "#source/personalization-themes.ts";
 
 export function themeAccentColor(kind: PersonalizationThemeKind | "", accentColor: string): string {
   if (!kind) {
