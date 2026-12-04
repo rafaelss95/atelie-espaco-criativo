@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 import {
   formatPersonalizationAgeLabel,
-  PersonalizationThemeKind,
-  resolvePersonalizationThemeKind,
 } from "#source/personalization-preview.ts";
+import { PersonalizationThemeKind } from "#source/personalization-theme-kind.ts";
+import { resolvePersonalizationThemeKind } from "#source/personalization-themes.ts";
 
 describe("personalization preview helpers", () => {
   test("formats age labels for badges", () => {

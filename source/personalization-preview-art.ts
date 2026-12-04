@@ -10,9 +10,9 @@ import {
   personalizationLabelNameStartFontSizeInPixels,
   resolvePersonalizationAgeDisplay,
   resolvePersonalizationNameDisplay,
-  resolvePersonalizationThemeKind,
   themeAccentColor,
 } from "#source/personalization-preview.ts";
+import { resolvePersonalizationThemeKind } from "#source/personalization-themes.ts";
 
 const centerDivisor = 2;
 const personalizationPlatePulseClass = "art-on-piece--pulse";

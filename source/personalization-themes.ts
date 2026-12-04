@@ -1,5 +1,5 @@
 import { copy } from "#source/copy.ts";
-import { PersonalizationThemeKind } from "#source/personalization-preview.ts";
+import { PersonalizationThemeKind } from "#source/personalization-theme-kind.ts";
 
 const personalizationThemeCopyKeyByKind: Record<PersonalizationThemeKind, keyof typeof copy.text> =
   {

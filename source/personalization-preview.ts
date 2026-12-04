@@ -1,14 +1,4 @@
-export enum PersonalizationThemeKind {
-  Ballerina = "ballerina",
-  Butterfly = "butterfly",
-  Dinosaur = "dinosaur",
-  Garden = "garden",
-  Hero = "hero",
-  Other = "other",
-  Princess = "princess",
-  Safari = "safari",
-  Unicorn = "unicorn",
-}
+import { PersonalizationThemeKind } from "#source/personalization-theme-kind.ts";
 
 export const personalizationDisplayFontFamily = "Nunito, Trebuchet MS, sans-serif";
 export const personalizationLabelAgeBadgeMaxWidthInPixels = 88;
@@ -59,8 +49,6 @@ export function formatPersonalizationAgeLabel(age: string): string {
   }
   return `${value} anos`;
 }
-
-export { resolvePersonalizationThemeKind } from "#source/personalization-themes.ts";
 
 export function themeAccentColor(kind: PersonalizationThemeKind | "", accentColor: string): string {
   if (!kind) {

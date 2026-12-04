@@ -89,6 +89,36 @@ module.exports = defineConfig({
       },
     },
     {
+      grep: /@built-quiet/,
+      name: "built-quiet-desktop-webkit",
+      use: {
+        browserName: "webkit",
+        colorScheme: "light",
+        deviceScaleFactor: 1,
+        hasTouch: false,
+        isMobile: false,
+        locale: "pt-BR",
+        timezoneId: "America/Maceio",
+        video: "off",
+        viewport: { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
+      },
+    },
+    {
+      grep: /@built-quiet/,
+      name: "built-quiet-mobile-webkit",
+      use: {
+        browserName: "webkit",
+        colorScheme: "light",
+        deviceScaleFactor: 1,
+        hasTouch: true,
+        isMobile: true,
+        locale: "pt-BR",
+        timezoneId: "America/Maceio",
+        video: "off",
+        viewport: { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
+      },
+    },
+    {
       grep: /@cart-motion/,
       name: "desktop-webkit",
       use: {
