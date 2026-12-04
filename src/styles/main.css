@@ -322,7 +322,7 @@
   --color-topbar-text: var(--color-neutral-280);
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --float-band: 5.5rem;
+  --float-band: 0rem;
   --float-lift: 0rem;
   --footer-height: 4.75rem;
   --header-control-gap: 0.25rem;
@@ -2637,13 +2637,13 @@ a.inline-link {
 }
 
 main {
-  bottom: calc(var(--float-band, 5.5rem));
+  bottom: calc(var(--float-lift, 0rem) + var(--float-band, 0rem));
   box-sizing: border-box;
   left: 0;
   max-width: 100vw;
   overflow-x: hidden;
   overflow-y: scroll;
-  padding-bottom: var(--main-end-padding, 1rem);
+  padding-bottom: var(--main-end-padding, 0rem);
   padding-top: 0;
   position: fixed;
   right: 0;
@@ -4339,6 +4339,7 @@ body[data-composer-dragging] {
 @media (--large-screen) {
   :root[data-theme=dark] .products-section .filter-bar {
     background: var(--color-surface);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.24);
   }
 }
 
@@ -8502,8 +8503,10 @@ button:disabled,
   }
 }
 
-main {
-  bottom: var(--float-band, 5.5rem);
+@media (--small-screen) {
+  main {
+    bottom: calc(var(--float-lift, 0rem) + var(--float-band, 5.75rem));
+  }
 }
 
 .background-swatch,
