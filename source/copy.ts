@@ -968,7 +968,7 @@ export const copy = copyWithTokens({
     t0684: "Atalhos",
     t0685: "Todos",
     t0686: " os Produtos ",
-    t0689: "Abrir loja na Shopee",
+    t0689: "Loja do Ateliê Espaço Criativo na Shopee (abre em nova aba)",
     t0690: ": ",
     t0700: "🐷 Cofrinho",
     t0701: "Cofrinho personalizado com etiqueta no tema da festa",
