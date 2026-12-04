@@ -10,6 +10,9 @@ const RGB_CHANNEL_MAX = 255;
 const SCROLL_SETTLE_MS = 200;
 const FOOTER_VIEWPORT_WIDTH_TOLERANCE_IN_PIXELS = 2;
 const FOOTER_VIEWPORT_EDGE_TOLERANCE_IN_PIXELS = 2;
+const HEADER_CLEARANCE_TOLERANCE_IN_PIXELS = 2;
+const CATALOG_SCROLL_PROBE_IN_PIXELS = 600;
+const TIP_HOST_HOVER_SETTLE_MS = 300;
 const CART_EDGE_CENTER_TOLERANCE_IN_PIXELS = 16;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
 const WCAG_CONTRAST_BIAS = 0.05;
@@ -74,6 +77,134 @@ async function scrollMainToBottom(page) {
 }
 
 test.describe("@visual-fixes", () => {
+  test("footer store name stays on one line at 390px", async ({ page }) => {
+    await page.setViewportSize({
+      height: PHONE_HEIGHT_IN_PIXELS,
+      width: PHONE_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    const singleLine = await page.evaluate(() => {
+      const label = document.querySelector(".footer .brand > span:last-child");
+      if (!label) {
+        return false;
+      }
+      return label.getClientRects().length <= 1;
+    });
+    expect(singleLine).toBe(true);
+  });
+  test("footer Instagram tooltip stays clear of the store name on desktop", async ({
+    page,
+  }, testInformation) => {
+    test.skip(!testInformation.project.name.startsWith("desktop"), "desktop layout");
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    await scrollMainToBottom(page);
+    const instagramLink = page.locator(".footer-social a").first();
+    await instagramLink.hover();
+    await page.waitForTimeout(TIP_HOST_HOVER_SETTLE_MS);
+    const placement = await page.evaluate((clearanceTolerance) => {
+      const tip = [...document.querySelectorAll(".fixed-tip")].find(
+        (node) => !node.hidden && node.hasAttribute("data-in"),
+      );
+      const storeName = document.querySelector(".footer .brand > span:last-child");
+      if (!tip || !storeName) {
+        return { ok: false };
+      }
+      const tipRect = tip.getBoundingClientRect();
+      const nameRect = storeName.getBoundingClientRect();
+      const overlaps = !(
+        tipRect.right < nameRect.left ||
+        tipRect.left > nameRect.right ||
+        tipRect.bottom < nameRect.top ||
+        tipRect.top > nameRect.bottom
+      );
+      return {
+        bottom: tip.dataset.position === "bottom",
+        ok: !overlaps && tip.dataset.position === "bottom",
+        tipBelowName: tipRect.top >= nameRect.bottom - clearanceTolerance,
+      };
+    }, HEADER_CLEARANCE_TOLERANCE_IN_PIXELS);
+    expect(placement.ok).toBe(true);
+    expect(placement.bottom).toBe(true);
+    expect(placement.tipBelowName).toBe(true);
+  });
+  test("product spec labels keep a space after the colon", async ({ page }) => {
+    await page.goto("/produtos/cofrinho.html");
+    const labelsSpaced = await page.evaluate(() => {
+      const items = [...document.querySelectorAll(".product-specs li")];
+      if (items.length < 1) {
+        return false;
+      }
+      const colonGluePattern = /\p{L}:[^\s]/u;
+      return items.every((item) => !colonGluePattern.test(item.textContent || ""));
+    });
+    expect(labelsSpaced).toBe(true);
+  });
+  test("catalog art and sticky filters stay below the fixed header when scrolled", async ({
+    page,
+  }, testInformation) => {
+    test.skip(!testInformation.project.name.startsWith("desktop"), "desktop layout");
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/catalogo.html");
+    await page.waitForLoadState("networkidle");
+    await page.evaluate((scrollOffset) => {
+      const main = document.querySelector("main");
+      if (main) {
+        main.scrollTop = scrollOffset;
+      }
+    }, CATALOG_SCROLL_PROBE_IN_PIXELS);
+    await page.waitForTimeout(SCROLL_SETTLE_MS);
+    const clearsHeader = await page.evaluate((tolerance) => {
+      const header = document.querySelector(".header");
+      const filterBar = document.querySelector(".filter-bar");
+      const thumb = document.querySelector(".product-thumb");
+      if (!header || !filterBar || !thumb) {
+        return false;
+      }
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const filterTop = filterBar.getBoundingClientRect().top;
+      const thumbTop = thumb.getBoundingClientRect().top;
+      return (
+        filterTop >= headerBottom - tolerance && thumbTop >= headerBottom - tolerance
+      );
+    }, HEADER_CLEARANCE_TOLERANCE_IN_PIXELS);
+    expect(clearsHeader).toBe(true);
+  });
+  test("dark theme header toggle capsule keeps readable contrast", async ({ page }, testInformation) => {
+    test.skip(!testInformation.project.name.endsWith("-dark"), "dark theme");
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    await ensureDarkTheme(page);
+    const sample = await page.evaluate(() => {
+      const toggle = document.querySelector(".header .theme-toggle");
+      if (!toggle) {
+        return null;
+      }
+      const label = [...toggle.querySelectorAll(".theme-switch-label span")].find((node) => {
+        const style = getComputedStyle(node);
+        return style.display !== "none" && style.visibility !== "hidden" && node.textContent;
+      });
+      if (!label) {
+        return null;
+      }
+      return {
+        background: getComputedStyle(toggle).backgroundColor,
+        color: getComputedStyle(label).color,
+      };
+    });
+    expect(sample).not.toBeNull();
+    const ratio = contrastRatio(sample.color, sample.background);
+    expect(ratio).toBeGreaterThanOrEqual(CONTRAST_RATIO_MINIMUM);
+  });
   test("the footer spans the viewport with slogan and shipping line visible", async ({ page }) => {
     for (const size of [
       { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
