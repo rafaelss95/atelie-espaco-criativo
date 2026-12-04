@@ -3,7 +3,7 @@ import { join, normalize } from "node:path";
 import { isScriptFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
-const hashImportPattern = /\bfrom\s+["'](#[^"']+)["']/gu;
+const hashImportPattern = /(?:\bfrom\s+|\bimport\s+)["'](#[^"']+)["']/gu;
 const cycleRoots = new Set(["scripts", "source", "src"]);
 
 export function relativeImportProblems(filePath: string, text: string): readonly string[] {
