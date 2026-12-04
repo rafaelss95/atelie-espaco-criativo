@@ -588,7 +588,7 @@ textarea:focus-visible {
   text-decoration: none;
 }
 
-.brand > span:last-child {
+.brand-name {
   line-height: 1.1;
   min-width: 0;
 }
@@ -4312,7 +4312,7 @@ body[data-composer-dragging] {
     display: none;
   }
 
-  .header .brand > span:last-child {
+  .header .brand-name {
     line-height: 1.1;
     overflow: visible;
     text-overflow: clip;
@@ -4586,7 +4586,7 @@ body[data-composer-dragging] {
     min-width: 0;
   }
 
-  .brand > span:last-child {
+  .header .brand-name {
     font-size: 0.9375rem;
     line-height: 1.1;
     max-width: 100%;
@@ -8521,7 +8521,6 @@ textarea {
     max-width: calc(100% - 12.5rem);
     min-width: 0;
     order: 1;
-    overflow: hidden;
   }
 
   .header .brand-badge {
@@ -8539,13 +8538,13 @@ textarea {
     max-width: 100%;
     min-height: 0;
     min-width: 0;
-    overflow: hidden;
   }
 
-  .header .brand > span:last-child {
+  .header .brand-name {
     display: block;
     font-size: 0.8125rem;
     line-height: 1.1;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
