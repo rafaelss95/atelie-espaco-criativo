@@ -7343,10 +7343,6 @@ a.button[data-slot="share"],
     visibility: hidden;
   }
 
-  .header .shopee-seal {
-    display: none;
-  }
-
   .header .wrap {
     padding-inline: var(--page-gutter);
   }
