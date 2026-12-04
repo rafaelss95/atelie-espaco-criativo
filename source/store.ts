@@ -84,6 +84,7 @@ export function storeJsonLd(): Record<string, unknown> {
 
 export function applyStoreCopyTokens(value: string): string {
   return value
+    .replaceAll("{storeName}", store.name)
     .replaceAll("{whatsapp}", store.whatsapp.display)
     .replaceAll("{instagram}", store.instagram.handle);
 }

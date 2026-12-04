@@ -6,6 +6,7 @@ import {
   formatterBlankLineProblems,
 } from "#source/checks/blank-line-rules.ts";
 import { boardColorProblems } from "#source/checks/board-color-rules.ts";
+import { controlBorderProblems } from "#source/checks/control-border-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
 import { catalogProblems } from "#source/checks/catalog-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
@@ -49,6 +50,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...feedbackProblems(root));
   problems.push(...storeProblems(root));
   problems.push(...boardColorProblems(root));
+  problems.push(...controlBorderProblems(root));
   problems.push(...colorTokenProblems(root));
   problems.push(...identifierProblems(root));
   problems.push(...folderDepthProblems(root));

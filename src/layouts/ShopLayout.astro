@@ -1,6 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import { storeJsonLd } from "#source/store.ts";
+import { store, storeJsonLd } from "#source/store.ts";
 import "#styles/site.css";
 
 type ShopDocumentProperties = {
@@ -38,7 +38,7 @@ const linkedData = JSON.stringify(storeJsonLd());
     <title>{title}</title>
     <link rel="canonical" href={canonicalHref} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={title} />
+    <meta property="og:site_name" content={store.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalHref} />

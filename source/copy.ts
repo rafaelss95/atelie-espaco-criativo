@@ -73,10 +73,10 @@ export const copy = copyWithTokens({
     home: {
       canonical: "https://atelie.espacocriativo.workers.dev/",
       description:
-        "Ateliê Espaço Criativo (@{instagram}): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
+        "{storeName} (@{instagram}): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
       image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
-      title: "Ateliê Espaço Criativo | Lembrancinhas Personalizadas • Envio para todo o Brasil",
+      title: "{storeName} | Lembrancinhas Personalizadas • Envio para todo o Brasil",
     },
     "kit-cha-revelacao": {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/kit-cha-revelacao",

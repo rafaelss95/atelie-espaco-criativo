@@ -77,11 +77,13 @@
   --color-neutral-150: #d8c6cd;
   --color-neutral-160: #d8c2cb;
   --color-neutral-170: #8a6270;
+  --color-neutral-176: #8a7880;
   --color-neutral-180: #7d656d;
   --color-neutral-190: #6c575e;
   --color-neutral-200: #6a4e58;
   --color-neutral-210: #6a4554;
   --color-neutral-220: #5c3d48;
+  --color-neutral-225: #8f7f86;
   --color-neutral-230: #534048;
   --color-neutral-240: #5a3544;
   --color-neutral-250: #5a3342;
@@ -239,7 +241,7 @@
   --color-contact-box: linear-gradient(135deg, var(--color-rose-200), var(--color-gold-160), var(--color-sky-160));
   --color-contact-form: var(--color-neutral-120);
   --color-control-background: var(--color-neutral-120);
-  --color-control-border: var(--color-rose-300);
+  --color-control-border: var(--color-neutral-225);
   --color-control-focus-halo: var(--color-rose-470-alpha-16);
   --color-control-placeholder: var(--color-neutral-180);
   --color-control-text: var(--color-neutral-370);
@@ -801,7 +803,7 @@ a.inline-link {
 .menu-toggle {
   align-items: center;
   background: var(--color-fixed-white);
-  border: 0.0625rem solid var(--color-border);
+  border: 0.0625rem solid var(--color-control-border);
   border-radius: 0.75rem;
   cursor: pointer;
   display: none;
@@ -907,7 +909,7 @@ a.inline-link {
 
 .button[data-kind="secondary"] {
   background: var(--color-fixed-white);
-  border: 0.125rem solid var(--color-border);
+  border: 0.125rem solid var(--color-control-border);
   color: var(--color-text);
 }
 
@@ -1203,7 +1205,7 @@ a.inline-link {
 
 .filter-chip {
   background: var(--color-fixed-white);
-  border: 0.09375rem solid var(--color-border);
+  border: 0.09375rem solid var(--color-control-border);
   border-radius: 62.4375rem;
   color: var(--color-text-muted);
   cursor: pointer;
@@ -2417,9 +2419,10 @@ a.inline-link {
 .custom-select[data-open] .custom-select-button {
   background: var(--color-control-background);
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 0.1875rem var(--color-control-focus-halo);
+  box-shadow: none;
   color: var(--color-control-text);
-  outline: none;
+  outline: 0.125rem solid var(--color-accent);
+  outline-offset: 0.125rem;
 }
 
 .custom-select {
@@ -3004,7 +3007,7 @@ main.wrap {
 .background-swatch {
   border: 0.125rem solid var(--color-fixed-white);
   border-radius: 50%;
-  box-shadow: 0 0 0 0.09375rem var(--color-border);
+  box-shadow: 0 0 0 0.09375rem var(--color-control-border);
   cursor: pointer;
   height: 2.125rem;
   transition:
@@ -3047,7 +3050,7 @@ main.wrap {
   background: var(--sw, #e2588a);
   border: 0.125rem solid var(--color-fixed-white);
   border-radius: 50%;
-  box-shadow: 0 0 0 0.09375rem var(--color-border);
+  box-shadow: 0 0 0 0.09375rem var(--color-control-border);
   cursor: pointer;
   height: 2.125rem;
   transition:
@@ -4612,7 +4615,7 @@ body[data-composer-dragging] {
   --color-border-accent-soft: var(--color-rose-400);
   --color-composer-panel: var(--color-surface);
   --color-control-background: var(--color-neutral-390);
-  --color-control-border: var(--color-neutral-200);
+  --color-control-border: var(--color-neutral-176);
   --color-control-focus-halo: var(--color-rose-470-alpha-28);
   --color-control-placeholder: var(--color-rose-380);
   --color-control-text: var(--color-rose-120);
@@ -4634,10 +4637,10 @@ body[data-composer-dragging] {
   --toast-on-rose-border: var(--color-rose-560);
   --toast-on-rose-ink: var(--color-rose-560);
   --toast-on-rose-ring: var(--color-rose-530);
-  --toast-undo-border: var(--color-rose-560);
-  --toast-undo-ink: var(--color-rose-560);
-  --toast-undo-ring: var(--color-sky-180);
-  --toast-undo-surface: var(--color-fixed-white);
+  --toast-undo-border: var(--color-rose-530);
+  --toast-undo-ink: var(--color-rose-190);
+  --toast-undo-ring: var(--color-rose-530);
+  --toast-undo-surface: var(--color-neutral-380);
   color-scheme: dark;
 }
 
@@ -5673,7 +5676,7 @@ body[data-composer-dragging] {
 .cart-quantity button,
 .cart-remove {
   background: var(--color-surface);
-  border: 0.0625rem solid var(--color-border);
+  border: 0.0625rem solid var(--color-control-border);
   color: var(--color-text);
   cursor: pointer;
   font: inherit;
@@ -5682,7 +5685,7 @@ body[data-composer-dragging] {
 
 .cart-quantity button {
   background: var(--color-surface-rose);
-  border-color: transparent;
+  border-color: var(--color-control-border);
   border-radius: 50%;
   color: var(--color-text-accent-strong);
   height: 2rem;
@@ -5868,7 +5871,7 @@ body[data-composer-dragging] {
 
 .freight-row input {
   background: var(--color-control-background);
-  border: 0.0625rem solid var(--color-border);
+  border: 0.0625rem solid var(--color-control-border);
   border-radius: 62.4375rem;
   color: var(--color-control-text);
   flex: 1 1 8rem;
@@ -6072,7 +6075,7 @@ body[data-composer-dragging] {
 .product-personal select,
 .product-personal textarea {
   background: var(--color-control-background);
-  border: 0.0625rem solid var(--color-border);
+  border: 0.0625rem solid var(--color-control-border);
   border-radius: 0.75rem;
   color: var(--color-control-text);
   font: inherit;
@@ -6776,7 +6779,7 @@ svg.product-art-live {
   background: var(--sw, #e2588a);
   border: 0.125rem solid var(--color-fixed-white);
   border-radius: 50%;
-  box-shadow: 0 0 0 0.09375rem var(--color-border);
+  box-shadow: 0 0 0 0.09375rem var(--color-control-border);
   cursor: pointer;
   height: 2.25rem;
   padding: 0;
@@ -7475,8 +7478,9 @@ select {
 [data-field="cep"] input:focus,
 .coupon-input:focus {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 0.1875rem var(--color-control-focus-halo);
-  outline: none;
+  box-shadow: none;
+  outline: 0.125rem solid var(--color-accent);
+  outline-offset: 0.125rem;
 }
 
 .freight-row [data-field="cep"] {

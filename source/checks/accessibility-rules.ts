@@ -3,6 +3,8 @@ import { HtmlValidate } from "html-validate";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, normalize, resolve } from "node:path";
 import { listFiles } from "#source/checks/files.ts";
+import { copy } from "#source/copy.ts";
+import { store } from "#source/store.ts";
 
 const HTML_VALIDATE_ERROR_SEVERITY = 2;
 const INVENTED_LINKED_DATA_KEYS = [
@@ -38,6 +40,7 @@ export type RemoteStatusReader = (url: string) => Promise<number | null>;
 
 export function accessibilitySourceProblems(root: string): readonly string[] {
   const problems = [...disabledControlProblems(root)];
+  problems.push(...shopMetadataProblems(root));
   if (existsSync(join(root, "src/scripts/shop.ts"))) {
     problems.push(...browserGateProblems(root));
   }
@@ -98,6 +101,34 @@ function browserGateProblems(root: string): readonly string[] {
     problems.push("CI must run check:documents");
   }
   return problems;
+}
+
+function shopMetadataProblems(root: string): readonly string[] {
+  const problems: string[] = [];
+  const layoutPath = join(root, "src/layouts/ShopLayout.astro");
+  const layout = readOptional(layoutPath);
+  if (
+    layout.length > 0 &&
+    (!layout.includes("store.name") || !layout.includes('property="og:site_name" content={store.name}'))
+  ) {
+    problems.push("ShopLayout must publish og:site_name from store.name");
+  }
+  if (!existsSync(join(root, "source/copy.ts"))) {
+    return problems;
+  }
+  for (const [key, page] of Object.entries(copy.pages)) {
+    if (!titleIncludesStore(page.title)) {
+      problems.push(`copy title is missing the store name: ${page.title}`);
+    }
+    if (key === "home" && !titleIncludesStore(page.description)) {
+      problems.push("the home description must mention the store name");
+    }
+  }
+  return problems;
+}
+
+function titleIncludesStore(value: string): boolean {
+  return value.includes(store.name);
 }
 
 function disabledControlProblems(root: string): readonly string[] {
