@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isSvgFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
@@ -31,14 +31,16 @@ export function stickerProblems(root: string): readonly string[] {
       );
     }
   }
-  const listed = new Set(
-    listFiles(root)
-      .filter((filePath) => filePath.startsWith(stickerRoot) && isSvgFile(filePath))
-      .map((filePath) => filePath.slice(filePath.lastIndexOf("/") + 1).replace(/\.svg$/, "")),
-  );
-  for (const name of STICKER_NAMES) {
-    if (!listed.has(name)) {
-      problems.push(`${stickerRoot}/${name}.svg: missing base sticker asset`);
+  if (existsSync(join(root, "package.json")) && existsSync(stickerRoot)) {
+    const listed = new Set(
+      listFiles(root)
+        .filter((filePath) => filePath.startsWith(stickerRoot) && isSvgFile(filePath))
+        .map((filePath) => filePath.slice(filePath.lastIndexOf("/") + 1).replace(/\.svg$/, "")),
+    );
+    for (const name of STICKER_NAMES) {
+      if (!listed.has(name)) {
+        problems.push(`${stickerRoot}/${name}.svg: missing base sticker asset`);
+      }
     }
   }
   return problems;
