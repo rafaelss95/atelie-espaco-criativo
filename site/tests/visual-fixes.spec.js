@@ -15,7 +15,6 @@ const SCROLL_PROBE_MAX_IN_PIXELS = 1200;
 const FOOTER_VIEWPORT_WIDTH_TOLERANCE_IN_PIXELS = 2;
 const FOOTER_VIEWPORT_EDGE_TOLERANCE_IN_PIXELS = 2;
 const HEADER_CLEARANCE_TOLERANCE_IN_PIXELS = 2;
-const TIP_HOST_HOVER_SETTLE_MS = 300;
 const CART_EDGE_CENTER_TOLERANCE_IN_PIXELS = 16;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
 const HEADER_CONTROL_ORDER_TOLERANCE_IN_PIXELS = 4;
@@ -232,26 +231,34 @@ function footerStoreNameSingleLine(textWidthToleranceInPixels) {
   return rect.height <= lineHeight + textWidthToleranceInPixels;
 }
 
-function footerInstagramTooltipPlacement(clearanceTolerance) {
-  const tip = [...document.querySelectorAll(".fixed-tip")].find(
-    (node) => !node.hidden && node.hasAttribute("data-in"),
-  );
-  const storeName = document.querySelector(".footer .brand-name");
-  if (!tip || !storeName) {
-    return { ok: false };
+function brandLockupTextMetrics(textWidthToleranceInPixels) {
+  function fits(selector) {
+    const node = document.querySelector(selector);
+    if (!node) {
+      return { fits: false, text: "" };
+    }
+    const style = getComputedStyle(node);
+    if (style.display === "none" || style.visibility === "hidden") {
+      return { fits: false, text: "" };
+    }
+    return {
+      fits: node.scrollWidth <= node.clientWidth + textWidthToleranceInPixels,
+      text: (node.textContent || "").trim(),
+    };
   }
-  const tipRect = tip.getBoundingClientRect();
-  const nameRect = storeName.getBoundingClientRect();
-  const tipOverlapsName = !(
-    tipRect.right < nameRect.left ||
-    tipRect.left > nameRect.right ||
-    tipRect.bottom < nameRect.top ||
-    tipRect.top > nameRect.bottom
-  );
+  const headerName = fits(".header .brand-name");
+  const headerHandle = fits(".header .brand-handle");
+  const footerName = fits(".footer .brand-name");
+  const footerHandle = fits(".footer .brand-handle");
+  const footerHandleBox = document.querySelector(".footer .brand-handle")?.getBoundingClientRect();
   return {
-    bottom: tip.dataset.position === "bottom",
-    ok: !tipOverlapsName && tip.dataset.position === "bottom",
-    tipBelowName: tipRect.top >= nameRect.bottom - clearanceTolerance,
+    footerHandleFits: footerHandle.fits,
+    footerHandleWidth: footerHandleBox?.width ?? 0,
+    footerNameFits: footerName.fits,
+    headerHandleFits: headerHandle.fits,
+    headerNameFits: headerName.fits,
+    headerNameText: headerName.text,
+    ok: true,
   };
 }
 
@@ -1267,6 +1274,46 @@ async function ensureLightTheme(page) {
   }
 }
 
+async function readStickerTone10(page, locator) {
+  return locator.evaluate((button) => {
+    const graphic = button.querySelector(".sticker-graphic");
+    if (!graphic) {
+      return "";
+    }
+    return getComputedStyle(graphic).getPropertyValue("--sticker-tone-10").trim();
+  });
+}
+
+async function readStageStickerTone10(page, index) {
+  return page
+    .locator("[data-part='composer-stage'] [role='group'] .sticker-graphic")
+    .nth(index)
+    .evaluate((graphic) => getComputedStyle(graphic).getPropertyValue("--sticker-tone-10").trim());
+}
+
+async function composerStickerLabelContrasts(page) {
+  return page.evaluate(() => {
+    const read = (selector) => {
+      const node = document.querySelector(selector);
+      if (!node) {
+        return null;
+      }
+      const textNode = node.matches("[data-kind='text']") ? node : node.querySelector("span");
+      if (!textNode) {
+        return null;
+      }
+      return {
+        background: getComputedStyle(node).backgroundColor,
+        color: getComputedStyle(textNode).color,
+      };
+    };
+    return {
+      label: read('[data-block="stickers"] .sticker:not([data-kind="text"])'),
+      text: read('[data-block="stickers"] .sticker[data-kind="text"]'),
+    };
+  });
+}
+
 async function personalizationPreviewStageScreenshot(page, filePath) {
   const stage = page.getByRole("group", { name: /Prévia do kit/i });
   await stage.scrollIntoViewIfNeeded();
@@ -1407,29 +1454,36 @@ test.describe("@visual-fixes", () => {
     );
     expect(singleLine).toBe(true);
   });
-  test("footer Instagram tooltip stays clear of the store name on desktop", async ({
-    page,
-  }, testCaseMetadata) => {
-    test.skip(!testCaseMetadata.project.name.startsWith("desktop"), "desktop layout");
-    await page.setViewportSize({
-      height: DESKTOP_HEIGHT_IN_PIXELS,
-      width: DESKTOP_WIDTH_IN_PIXELS,
-    });
+  test("footer social Instagram link has no tooltip host @visual-fixes", async ({ page }) => {
     await page.goto("/");
     await scrollMainToBottom(page);
-    const footer = page.locator("[data-region='footer']");
-    const instagramLink = footer.locator(".footer-social").getByRole("link", {
-      name: "Instagram do Ateliê Espaço Criativo",
-    });
-    await instagramLink.hover();
-    await page.waitForTimeout(TIP_HOST_HOVER_SETTLE_MS);
-    const placement = await page.evaluate(
-      footerInstagramTooltipPlacement,
-      HEADER_CLEARANCE_TOLERANCE_IN_PIXELS,
-    );
-    expect(placement.ok).toBe(true);
-    expect(placement.bottom).toBe(true);
-    expect(placement.tipBelowName).toBe(true);
+    const instagramLink = page
+      .getByRole("navigation", { name: /Redes/i })
+      .getByRole("link")
+      .first();
+    await expect(instagramLink).not.toHaveAttribute("data-tip");
+  });
+  test("header and footer brand lines stay unclipped at 390 and 1280 @visual-fixes", async ({
+    page,
+  }) => {
+    for (const width of [PHONE_WIDTH_IN_PIXELS, DESKTOP_WIDTH_IN_PIXELS]) {
+      const height =
+        width === PHONE_WIDTH_IN_PIXELS ? PHONE_HEIGHT_IN_PIXELS : DESKTOP_HEIGHT_IN_PIXELS;
+      await page.setViewportSize({ height, width });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      if (width === DESKTOP_WIDTH_IN_PIXELS) {
+        await scrollMainToBottom(page);
+      }
+      const metrics = await page.evaluate(brandLockupTextMetrics, TEXT_WIDTH_TOLERANCE_IN_PIXELS);
+      expect(metrics.ok).toBe(true);
+      expect(metrics.headerNameFits).toBe(true);
+      expect(metrics.headerHandleFits).toBe(true);
+      expect(metrics.headerNameText).toBe("Ateliê Espaço Criativo");
+      expect(metrics.footerNameFits).toBe(true);
+      expect(metrics.footerHandleFits).toBe(true);
+      expect(metrics.footerHandleWidth).toBeGreaterThan(VISIBLE_BOX_MINIMUM_IN_PIXELS);
+    }
   });
   test("product spec labels keep a space after the colon", async ({ page }) => {
     await page.goto("/produtos/cofrinho.html");
@@ -1739,7 +1793,7 @@ test.describe("@visual-fixes", () => {
       ".header .shopee-seal",
       ".header .cart-toggle",
       ".header .theme-toggle",
-      ".header .button[data-slot='desktop-order']",
+      ".header [data-slot='desktop-order']",
     ];
     for (const width of [
       DESKTOP_NARROW_WIDTH_IN_PIXELS,
@@ -2187,8 +2241,47 @@ test.describe("@visual-fixes", () => {
     await blueDot.click();
     await expect(blueDot).toHaveAttribute("aria-pressed", "true");
     await expect(blueDot).toHaveAttribute("data-active", "");
-    const pyramidStickerButton = page.getByRole("button", { name: /Caixa Pirâmide/i }).first();
+    const pyramidStickerButton = page.getByRole("button", { name: /^Pirâmide$/i }).first();
     await expect(pyramidStickerButton).toHaveAttribute("data-sticker-tone", "azul");
+  });
+  test("composer stickers and stage follow preset and custom primary colors @visual-fixes", async ({
+    page,
+  }) => {
+    const defaultPinkTone = "#e2588a";
+    const customGreen = "#316845";
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.waitForFunction(() => typeof window.__ateliePaintComposer === "function");
+    await ensureDarkTheme(page);
+    const colorRow = page.getByRole("group", { name: /Cor principal/i });
+    await colorRow.scrollIntoViewIfNeeded();
+    const pyramidPalette = page.getByRole("button", { name: /^Pirâmide$/i }).first();
+    const balloonPalette = page.getByRole("button", { name: /^Balão$/i }).first();
+    const contrasts = await composerStickerLabelContrasts(page);
+    expect(contrastRatio(contrasts.label.color, contrasts.label.background)).toBeGreaterThanOrEqual(
+      CONTRAST_RATIO_MINIMUM,
+    );
+    expect(contrastRatio(contrasts.text.color, contrasts.text.background)).toBeGreaterThanOrEqual(
+      CONTRAST_RATIO_MINIMUM,
+    );
+    await colorRow.getByRole("button", { exact: true, name: "Azul" }).click();
+    const blueTone = await readStickerTone10(page, pyramidPalette);
+    expect(blueTone.toLowerCase()).not.toBe(defaultPinkTone);
+    await page.evaluate((hex) => {
+      const picker = document.querySelector("[data-composer-color]");
+      window.__ateliePaintComposer(picker, hex);
+    }, customGreen);
+    await expect
+      .poll(async () => pyramidPalette.getAttribute("data-sticker-tone"))
+      .toBe(customGreen);
+    const customTone = await readStickerTone10(page, pyramidPalette);
+    expect(customTone.toLowerCase()).toBe(customGreen);
+    await pyramidPalette.click();
+    await balloonPalette.click();
+    const stageBalloonTone = await readStageStickerTone10(page, 1);
+    expect(stageBalloonTone.toLowerCase()).not.toBe(defaultPinkTone);
+    const stagePyramidTone = await readStageStickerTone10(page, 0);
+    expect(stagePyramidTone.toLowerCase()).toBe(customGreen);
   });
   test("visual batch screenshots for header, home, and catalog @visual-fixes", async ({ page }) => {
     const viewports = [

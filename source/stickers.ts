@@ -1,3 +1,10 @@
+import type { ColorPickerSwatch } from "#source/color-picker-presets.ts";
+import {
+  ColorPickerSwatchLabelKey,
+  catalogPreviewSwatches,
+  composerPrimarySwatches,
+} from "#source/color-picker-presets.ts";
+
 export enum StickerName {
   Balloon = "balloon",
   Bow = "bow",
@@ -27,6 +34,24 @@ export enum StickerTone {
 
 export const STICKER_NAMES = Object.values(StickerName);
 export const STICKER_TONES = Object.values(StickerTone);
+function presetHex(
+  swatches: readonly ColorPickerSwatch[],
+  ariaLabelKey: ColorPickerSwatchLabelKey,
+): string {
+  const match = swatches.find((entry) => entry.ariaLabelKey === ariaLabelKey);
+  if (!match) {
+    throw new Error("missing swatch");
+  }
+  return match.hex;
+}
+
+export const STICKER_TONE_HEX: Record<StickerTone, string> = {
+  [StickerTone.Azul]: presetHex(composerPrimarySwatches, ColorPickerSwatchLabelKey.ColorBlue),
+  [StickerTone.Dourado]: presetHex(composerPrimarySwatches, ColorPickerSwatchLabelKey.ColorGold),
+  [StickerTone.Lilas]: presetHex(composerPrimarySwatches, ColorPickerSwatchLabelKey.ColorLilac),
+  [StickerTone.Rosa]: presetHex(composerPrimarySwatches, ColorPickerSwatchLabelKey.ColorPink),
+  [StickerTone.Verde]: presetHex(catalogPreviewSwatches, ColorPickerSwatchLabelKey.ColorGreen),
+};
 export const STICKER_RIBBON_PROPERTIES = [
   "--sticker-ribbon-01",
   "--sticker-ribbon-02",
@@ -78,6 +103,39 @@ export function isStickerName(value: string): value is StickerName {
 
 export function isStickerTone(value: string): value is StickerTone {
   return (STICKER_TONES as readonly string[]).includes(value);
+}
+
+export function normalizeStickerHex(hex: string): string {
+  return hex.trim().toLowerCase();
+}
+
+export function stickerToneFromHex(hex: string): StickerTone | null {
+  const normalized = normalizeStickerHex(hex);
+  for (const tone of STICKER_TONES) {
+    if (STICKER_TONE_HEX[tone] === normalized) {
+      return tone;
+    }
+  }
+  return null;
+}
+
+export function resolveStickerPaintColor(input: string): string {
+  const normalized = normalizeStickerHex(input);
+  const exactTone = stickerToneFromHex(normalized);
+  if (exactTone) {
+    return exactTone;
+  }
+  if (isStickerTone(normalized)) {
+    return normalized;
+  }
+  if (normalized.startsWith("#")) {
+    return normalized;
+  }
+  return StickerTone.Rosa;
+}
+
+export function stickerColorControlKey(input: string): string {
+  return resolveStickerPaintColor(input);
 }
 
 export function stickerAssetPath(name: StickerName | string): string {

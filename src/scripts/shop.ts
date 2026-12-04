@@ -29,7 +29,9 @@ import { productIdForRouteSlug } from "#source/products.ts";
 import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
 import {
   STICKER_PAINT_PROPERTIES,
+  resolveStickerPaintColor,
   stickerAssetPath,
+  stickerColorControlKey,
   stickerGraphicClass,
   stickerRasterKey,
 } from "#source/stickers.ts";
@@ -178,7 +180,6 @@ const MINIMUM_ART_SIZE_IN_PIXELS = 2;
 const MINIMUM_RASTER_SIZE_IN_PIXELS = 2;
 const MINIMUM_STICKER_SCALE = 0.5;
 const MONTH_SLICE_END = 4;
-const MUTED_SATURATION = 0.12;
 const NEAR_ITEM_SPAN_RATIO = 0.1;
 const NEUTRAL_SATURATION = 0.14;
 const NORTHEAST_HIGH_FREIGHT = 52;
@@ -885,16 +886,25 @@ function startShop() {
     }
     function setStickerTone(graphic, tone) {
       const block = graphic.closest(".composer-block");
+      const item = graphic.closest(".composer-item");
       if (typeof tone === "string" && tone.startsWith("#")) {
         graphic.className = "sticker-graphic sticker-tone-custom";
+        graphic.style.setProperty("--composer-sticker-hex", tone);
         if (block instanceof HTMLElement) {
           block.style.setProperty("--composer-sticker-hex", tone);
           block.setAttribute("data-sticker-hex", "");
         }
+        if (item instanceof HTMLElement) {
+          item.style.setProperty("--composer-sticker-hex", tone);
+        }
       } else {
+        graphic.style.removeProperty("--composer-sticker-hex");
         if (block instanceof HTMLElement) {
           block.style.removeProperty("--composer-sticker-hex");
           block.removeAttribute("data-sticker-hex");
+        }
+        if (item instanceof HTMLElement) {
+          item.style.removeProperty("--composer-sticker-hex");
         }
         graphic.className = stickerGraphicClass(tone);
       }
@@ -1090,7 +1100,9 @@ function startShop() {
       document.querySelectorAll("[data-part='composer-color-row'] .color-dot").forEach((swatch) => {
         const color = (swatch.dataset.color || "").toLowerCase();
         const activeName = active == null ? "" : String(active).toLowerCase();
-        const on = activeName.length > 0 && nearestStickerColor(color) === activeName;
+        const on =
+          activeName.length > 0 &&
+          stickerColorControlKey(color) === stickerColorControlKey(activeName);
         swatch.toggleAttribute("data-active", on);
         swatch.setAttribute("aria-pressed", String(on));
       });
@@ -1427,23 +1439,24 @@ function startShop() {
       primeStageRasters();
     }
     function applyElementColor(color) {
+      const paint = resolveStickerPaintColor(color);
       const chosen = chosenItems();
       const targets = chosen.length ? chosen : items;
       if (targets.length) {
         snapshot();
       }
       if (chosen.length) {
-        chosen.forEach((target) => applyItemColor(target, color));
+        chosen.forEach((target) => applyItemColor(target, paint));
       } else {
-        elementColor = color;
-        composerStage.dataset.elcolor = color;
+        elementColor = paint;
+        composerStage.dataset.elcolor = paint;
         stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
           const graphic = button.querySelector(".sticker-graphic");
           if (graphic) {
-            setStickerTone(graphic, color);
+            setStickerTone(graphic, paint);
           }
         });
-        items.forEach((item) => applyItemColor(item, color));
+        items.forEach((item) => applyItemColor(item, paint));
       }
       syncColorControls();
       updateSend();
@@ -1882,16 +1895,19 @@ function startShop() {
       .querySelector("[data-part='composer-color-row']")
       ?.querySelectorAll(".color-dot")
       .forEach((swatch) => {
-        swatch.addEventListener("click", () =>
-          applyElementColor(nearestStickerColor(swatch.dataset.color)),
-        );
+        swatch.addEventListener("click", () => applyElementColor(swatch.dataset.color || ""));
       });
-    document
-      .querySelector("[data-part='composer-color-row'] input[type=color]")
-      ?.addEventListener("input", (event) => {
+    const composerColorInput = document.querySelector(
+      "[data-part='composer-color-row'] input[type=color]",
+    );
+    if (composerColorInput) {
+      const onComposerColorInput = (event) => {
         const value = event.target.value.toLowerCase();
         applyElementColor(value);
-      });
+      };
+      composerColorInput.addEventListener("input", onComposerColorInput);
+      composerColorInput.addEventListener("change", onComposerColorInput);
+    }
     document
       .querySelector("[data-part='composer-background-row'] input[type=color]")
       ?.addEventListener("input", (event) => {
@@ -1907,33 +1923,6 @@ function startShop() {
         composerStage.style.setProperty("--stage-custom", value);
         updateSend();
       });
-    const STICKER_HEX = {
-      azul: "var(--color-sky-250)",
-      dourado: "var(--color-gold-310)",
-      lilas: "var(--color-lilac-400)",
-      rosa: "var(--color-rose-460)",
-      verde: "var(--color-mint-150)",
-    };
-    function nearestStickerColor(hex) {
-      const [hue, sat] = hslFromHex(hex);
-      if (sat < MUTED_SATURATION) {
-        return "rosa";
-      }
-      let best = "rosa";
-      let bestDist = 999;
-      Object.entries(STICKER_HEX).forEach(([name, value]) => {
-        const [target] = hslFromHex(value);
-        const dist = Math.min(
-          Math.abs(hue - target),
-          FULL_CIRCLE_IN_DEGREES - Math.abs(hue - target),
-        );
-        if (dist < bestDist) {
-          best = name;
-          bestDist = dist;
-        }
-      });
-      return best;
-    }
     function nearestStageBackground(hex) {
       const [hue, sat] = hslFromHex(hex);
       if (sat < NEUTRAL_SATURATION) {
