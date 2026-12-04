@@ -105,11 +105,89 @@ test.describe("@visual-fixes", () => {
     const shortcutBand = await page.getByRole("navigation", { name: "Atalhos" }).boundingBox();
     expect(mainBox).toBeTruthy();
     expect(shortcutBand).toBeTruthy();
-    expect(mainBox.y + mainBox.height - shortcutBand.y).toBeGreaterThanOrEqual(0);
+    const viewport = page.viewportSize();
+    expect(shortcutBand.y + shortcutBand.height).toBeLessThanOrEqual(viewport.height + 1);
+    expect(shortcutBand.y).toBeGreaterThan(viewport.height * 0.55);
+    const mainBottomGap = await page.evaluate(() => {
+      const main = document.querySelector("main");
+      if (!main) {
+        return 0;
+      }
+      return parseFloat(getComputedStyle(main).bottom);
+    });
+    expect(mainBottomGap).toBeGreaterThan(0);
     const catalogLink = page.getByRole("link", { name: "Ver catálogo" }).first();
     await catalogLink.scrollIntoViewIfNeeded();
     const catalogBox = await catalogLink.boundingBox();
     expect(overlaps(shortcutBand, catalogBox)).toBe(false);
+  });
+  test("fixed floats do not cover the header brand on mobile home", async ({ page }) => {
+    await page.setViewportSize({
+      height: PHONE_HEIGHT_IN_PIXELS,
+      width: PHONE_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const hitBrand = await page.evaluate(() => {
+      const brand = document.querySelector(".header .brand");
+      const floatNav = document.querySelector(".float-navigation");
+      const main = document.querySelector("main");
+      if (!brand || !floatNav || !main) {
+        return { ok: false, reason: "missing nodes" };
+      }
+      const brandRect = brand.getBoundingClientRect();
+      const pointX = brandRect.left + brandRect.width / 2;
+      const pointY = brandRect.top + brandRect.height / 2;
+      const topElement = document.elementFromPoint(pointX, pointY);
+      const onBrand = Boolean(topElement && brand.contains(topElement));
+      const floatRect = floatNav.getBoundingClientRect();
+      const mainRect = main.getBoundingClientRect();
+      const floatAnchoredLow = floatRect.top > mainRect.height / 2;
+      const floatStyle = getComputedStyle(floatNav);
+      return {
+        bottom: floatStyle.bottom,
+        floatAnchoredLow,
+        ok: onBrand && floatAnchoredLow,
+        onBrand,
+        top: floatStyle.top,
+      };
+    });
+    expect(hitBrand.ok).toBe(true);
+    expect(hitBrand.onBrand).toBe(true);
+    expect(hitBrand.floatAnchoredLow).toBe(true);
+  });
+  test("catalog filter icons align in each mobile column", async ({ page }) => {
+    await page.setViewportSize({
+      height: PHONE_HEIGHT_IN_PIXELS,
+      width: PHONE_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/catalogo.html");
+    await page.waitForLoadState("networkidle");
+    const aligned = await page.evaluate(() => {
+      const chips = [...document.querySelectorAll(".filter-bar .filter-chip")];
+      const icons = chips
+        .map((chip) => chip.querySelector(".filter-chip-icon"))
+        .filter(Boolean);
+      if (icons.length < 2) {
+        return { ok: false, reason: "not enough icons" };
+      }
+      const columnBuckets = [[], []];
+      for (const icon of icons) {
+        const column = icon.getBoundingClientRect().left < window.innerWidth / 2 ? 0 : 1;
+        columnBuckets[column].push(icon.getBoundingClientRect().left);
+      }
+      const tolerance = 1;
+      const columnsOk = columnBuckets.every((values) => {
+        if (values.length < 2) {
+          return true;
+        }
+        const first = values[0];
+        return values.every((value) => Math.abs(value - first) <= tolerance);
+      });
+      return { columnsOk, columnBuckets, ok: columnsOk };
+    });
+    expect(aligned.ok).toBe(true);
+    expect(aligned.columnsOk).toBe(true);
   });
   test("dark theme cards keep readable contrast on home and cofrinho", async ({
     page,
