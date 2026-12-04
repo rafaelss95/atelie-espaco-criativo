@@ -312,9 +312,7 @@ function themeLabelIsVisible(style: string): boolean {
     return false;
   }
   const match = style.slice(start, end).match(/\.theme-switch-label\s*\{[^}]*\}/u);
-  return (
-    match != null && match[0].includes("display: grid") && !match[0].includes("display: none")
-  );
+  return match != null && match[0].includes("display: grid") && !match[0].includes("display: none");
 }
 
 function reducedMotionSkipsColor(style: string): boolean {

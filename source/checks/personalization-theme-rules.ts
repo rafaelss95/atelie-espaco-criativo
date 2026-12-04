@@ -29,7 +29,9 @@ export function personalizationThemeProblems(root: string): readonly string[] {
     problems.push(`${THEME_RESOLVER_PATH} must build theme lookups from copy labels`);
   }
   if (text.includes("personalization-preview.ts")) {
-    problems.push(`${THEME_RESOLVER_PATH} must import PersonalizationThemeKind from the leaf module`);
+    problems.push(
+      `${THEME_RESOLVER_PATH} must import PersonalizationThemeKind from the leaf module`,
+    );
   }
   return problems;
 }

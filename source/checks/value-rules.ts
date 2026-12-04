@@ -16,11 +16,7 @@ function undefinedValueProblems(filePath: string, text: string): readonly string
   const problems: string[] = [];
   const source = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true);
   const visit = (node: ts.Node): void => {
-    if (
-      ts.isReturnStatement(node) &&
-      node.expression != null &&
-      isUndefined(node.expression)
-    ) {
+    if (ts.isReturnStatement(node) && node.expression != null && isUndefined(node.expression)) {
       problems.push(`${filePath} returns undefined where null is required`);
     }
     if (

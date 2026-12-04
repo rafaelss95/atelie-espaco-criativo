@@ -1,10 +1,6 @@
 import { readFileSync } from "node:fs";
 import ts from "typescript";
-import {
-  isScriptFile,
-  isTypeScriptSourceFile,
-  scriptKindForPath,
-} from "#source/checks/file-kinds.ts";
+import { isScriptFile, scriptKindForPath } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const scopedRoots = ["scripts", "site", "source", "src"];

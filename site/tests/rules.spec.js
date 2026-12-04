@@ -38,9 +38,7 @@ function once(information) {
 }
 
 function htmlFiles() {
-  const products = fs
-    .readdirSync(path.join(root, "produtos"))
-    .filter((name) => isHtmlFile(name));
+  const products = fs.readdirSync(path.join(root, "produtos")).filter((name) => isHtmlFile(name));
   return ["index.html", "catalogo.html", ...products.map((name) => path.join("produtos", name))];
 }
 

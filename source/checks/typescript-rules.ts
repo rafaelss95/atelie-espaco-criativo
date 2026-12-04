@@ -77,10 +77,7 @@ function hasComment(sourceFile: ts.SourceFile): boolean {
     }
     const leading = ts.getLeadingCommentRanges(text, node.pos);
     const trailing = ts.getTrailingCommentRanges(text, node.end);
-    if (
-      (leading != null && leading.length > 0) ||
-      (trailing != null && trailing.length > 0)
-    ) {
+    if ((leading != null && leading.length > 0) || (trailing != null && trailing.length > 0)) {
       hasFound = true;
       return;
     }

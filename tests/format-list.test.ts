@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
+import {
+  BOOLEAN_PREFIXES,
+  booleanPrefixViolationMessage,
+} from "#source/checks/boolean-prefix-rules.ts";
 import { formatList } from "#source/checks/format-list.ts";
-import { BOOLEAN_PREFIXES, booleanPrefixViolationMessage } from "#source/checks/boolean-prefix-rules.ts";
 import { oxlintIgnoredMagicNumberListMessage } from "#source/checks/oxlint-rules.ts";
 
 describe("format list helper", () => {

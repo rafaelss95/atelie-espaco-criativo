@@ -128,11 +128,7 @@ function exclusiveIfProblems(
 }
 
 function isGuard(statement: ts.Statement | undefined): boolean {
-  if (
-    statement == null ||
-    !ts.isIfStatement(statement) ||
-    statement.elseStatement != null
-  ) {
+  if (statement == null || !ts.isIfStatement(statement) || statement.elseStatement != null) {
     return false;
   }
   return isExit(statement.thenStatement);

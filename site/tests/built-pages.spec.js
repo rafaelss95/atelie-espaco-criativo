@@ -22,13 +22,12 @@ test("@built-quiet built shop routes stay free of page and console errors", asyn
   await page.goto("/");
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  const catalogLink =
-    (await page
-      .getByRole("banner")
-      .getByRole("link", { exact: true, name: "Ver catálogo" })
-      .isVisible())
-      ? page.getByRole("banner").getByRole("link", { exact: true, name: "Ver catálogo" })
-      : page.getByRole("link", { exact: true, name: "Catálogo" });
+  const catalogLink = (await page
+    .getByRole("banner")
+    .getByRole("link", { exact: true, name: "Ver catálogo" })
+    .isVisible())
+    ? page.getByRole("banner").getByRole("link", { exact: true, name: "Ver catálogo" })
+    : page.getByRole("link", { exact: true, name: "Catálogo" });
   await catalogLink.click();
   await expect(page).toHaveURL(/catalogo/);
   await expect(page.getByRole("heading", { name: "Kit Festa Luxo 3D" })).toBeVisible();

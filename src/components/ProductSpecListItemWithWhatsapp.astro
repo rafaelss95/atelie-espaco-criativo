@@ -7,6 +7,12 @@ type ProductSpecListItemWithWhatsappProperties = {
   label: string;
 };
 
-const { detail, label } = Astro.props as ProductSpecListItemWithWhatsappProperties;
+const { detail, label } =
+  Astro.props as ProductSpecListItemWithWhatsappProperties;
 ---
-<li><strong>{label}</strong> {detail}<a class="inline-link" href={whatsappMeHref()} rel="noopener" target="_blank">{copy.text.whatsappWord}</a></li>
+<li>
+  <strong>{label}</strong> {detail}
+  <a class="inline-link" href={whatsappMeHref()} rel="noopener" target="_blank">
+    {copy.text.whatsappWord}
+  </a>
+</li>

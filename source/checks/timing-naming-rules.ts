@@ -35,11 +35,7 @@ export function timingNamingProblemsFromSource(
 }
 
 function timeConstantProblems(filePath: string, node: ts.VariableDeclaration): readonly string[] {
-  if (
-    !ts.isIdentifier(node.name) ||
-    node.initializer == null ||
-    !isNumeric(node.initializer)
-  ) {
+  if (!ts.isIdentifier(node.name) || node.initializer == null || !isNumeric(node.initializer)) {
     return [];
   }
   const name = node.name.text;

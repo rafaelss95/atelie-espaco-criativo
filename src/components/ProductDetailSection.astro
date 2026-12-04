@@ -22,7 +22,8 @@ type ProductDetailSectionProperties = {
 const { productId } = Astro.props as ProductDetailSectionProperties;
 const content = productPageContentById[productId];
 const pageText = copy.text;
-const productDescription = copy.pages[productPageRouteSlugById[productId]].description;
+const productDescription =
+  copy.pages[productPageRouteSlugById[productId]].description;
 const DifferentialSpecListItem =
   productId === "superPartyKit"
     ? ProductSpecListItemWithWhatsapp

@@ -1,7 +1,5 @@
 import { describe, expect, test } from "vitest";
-import {
-  formatPersonalizationAgeLabel,
-} from "#source/personalization-preview.ts";
+import { formatPersonalizationAgeLabel } from "#source/personalization-preview.ts";
 import { PersonalizationThemeKind } from "#source/personalization-theme-kind.ts";
 import { resolvePersonalizationThemeKind } from "#source/personalization-themes.ts";
 
