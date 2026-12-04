@@ -1147,6 +1147,7 @@ function headerBrandBadgeRibbonVisible(options) {
 function footerSingleRowMetrics(options) {
   const rowCenterToleranceInPixels = options.rowCenterToleranceInPixels;
   const layoutToleranceInPixels = options.layoutToleranceInPixels;
+  const rowCenterDivisor = options.rowCenterDivisor;
   const footer = document.querySelector(".footer");
   const region = document.querySelector('[data-region="footer"]');
   const footerStart = document.querySelector(".footer-start");
@@ -1167,8 +1168,8 @@ function footerSingleRowMetrics(options) {
   }
   const startRect = footerStart.getBoundingClientRect();
   const socialRect = footerSocial.getBoundingClientRect();
-  const startCenter = startRect.top + startRect.height / 2;
-  const socialCenter = socialRect.top + socialRect.height / 2;
+  const startCenter = startRect.top + startRect.height / rowCenterDivisor;
+  const socialCenter = socialRect.top + socialRect.height / rowCenterDivisor;
   const rowAligned = Math.abs(startCenter - socialCenter) <= rowCenterToleranceInPixels;
   const taglineRect = tagline.getBoundingClientRect();
   const legalRect = legalLine.getBoundingClientRect();
@@ -1192,8 +1193,7 @@ function footerSingleRowMetrics(options) {
   const overflowInPixels = maxRight - footerRect.right;
   const regionRect = region.getBoundingClientRect();
   const singleHorizontalRow =
-    regionRect.height <=
-    Math.max(startRect.height, socialRect.height) + layoutToleranceInPixels;
+    regionRect.height <= Math.max(startRect.height, socialRect.height) + layoutToleranceInPixels;
   return {
     messageBesideLockup,
     messageHasTwoLines,
@@ -1341,6 +1341,7 @@ test.describe("@visual-fixes", () => {
       await scrollMainToBottom(page);
       const layout = await page.evaluate(footerSingleRowMetrics, {
         layoutToleranceInPixels: FOOTER_VIEWPORT_EDGE_TOLERANCE_IN_PIXELS,
+        rowCenterDivisor: CENTER_DIVISOR,
         rowCenterToleranceInPixels: FOOTER_ROW_CENTER_TOLERANCE_IN_PIXELS,
       });
       expect(layout.ok).toBe(true);

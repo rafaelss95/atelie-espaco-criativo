@@ -643,7 +643,6 @@ const copySource = {
     orderOnWhatsAppEmoji: "📲 Pedir no WhatsApp",
     orderOnWhatsAppLabel: "Pedir no WhatsApp",
     orderOnWhatsAppNavButton: "Pedir no WhatsApp",
-    themeComposerWhatsAppAriaLabel: "Enviar montagem no WhatsApp",
     otherThemeLabel: "Outro tema",
     otherThemePlaceholder: "Ex.: Circo",
     packagedWithCareNationwide: "Embalados com carinho para todo o país",
@@ -804,6 +803,7 @@ const copySource = {
     themeColorPaintsAllElements: "A cor pinta todos os elementos da mesa.",
     themeColorPaintsMultiSelection: "A cor pinta os elementos selecionados.",
     themeColorPaintsSelectedOnly: "A cor pinta só o elemento selecionado.",
+    themeComposerWhatsAppAriaLabel: "Enviar montagem no WhatsApp",
     themeDecreaseButtonHtml:
       '<button type="button" data-action="dec" aria-label="Diminuir" data-tip="Diminuir">−</button>',
     themeDeleteButtonHtml:
