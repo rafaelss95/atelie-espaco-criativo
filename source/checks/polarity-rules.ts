@@ -80,17 +80,13 @@ function isScript(filePath: string): boolean {
   );
 }
 
-function scriptProblems(filePath: string, text: string): readonly string[] {
+export function polarityScriptProblemsFromSource(
+  source: ts.SourceFile,
+  filePath: string,
+): readonly string[] {
   if (filePath.endsWith("copy.ts")) {
     return [];
   }
-  const source = ts.createSourceFile(
-    filePath,
-    text,
-    ts.ScriptTarget.Latest,
-    true,
-    scriptKind(filePath),
-  );
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
     if (ts.isIdentifier(node) && !isMatcher(node) && !isCopyTextKey(node)) {
@@ -107,6 +103,20 @@ function scriptProblems(filePath: string, text: string): readonly string[] {
   };
   visit(source);
   return unique(problems);
+}
+
+function scriptProblems(filePath: string, text: string): readonly string[] {
+  if (filePath.endsWith("copy.ts")) {
+    return [];
+  }
+  const source = ts.createSourceFile(
+    filePath,
+    text,
+    ts.ScriptTarget.Latest,
+    true,
+    scriptKind(filePath),
+  );
+  return polarityScriptProblemsFromSource(source, filePath);
 }
 
 function classProblems(filePath: string, text: string): readonly string[] {

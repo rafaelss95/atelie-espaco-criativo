@@ -6,7 +6,7 @@ import {
   blankLineInsideFunctionProblems,
   formatterBlankLineProblems,
 } from "#source/checks/blank-line-rules.ts";
-import { booleanPrefixProblems } from "#source/checks/boolean-prefix-rules.ts";
+import { scriptConventionProblems } from "#source/checks/script-conventions-pass.ts";
 import { breakpointProblems } from "#source/checks/breakpoint-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
 import { catalogProblems } from "#source/checks/catalog-rules.ts";
@@ -43,7 +43,6 @@ import { productIdentifierProblems } from "#source/checks/product-identifier-rul
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
 import { revealInteractionProblems } from "#source/checks/reveal-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
-import { timingNamingProblems } from "#source/checks/timing-naming-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { valueProblems } from "#source/checks/value-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";
@@ -69,9 +68,11 @@ export function checkSourceRules(root: string): readonly string[] {
     }
     problems.push(...abbreviationProblems(filePath, text));
     problems.push(...blankLineInsideFunctionProblems(filePath, text));
-    problems.push(...blankLineBetweenMemberProblems(filePath, text));
-    problems.push(...booleanPrefixProblems(filePath, text));
-    problems.push(...timingNamingProblems(filePath, text));
+    if (filePath.endsWith(".astro")) {
+      problems.push(...blankLineBetweenMemberProblems(filePath, text));
+    } else if (isConventionScript(filePath)) {
+      problems.push(...scriptConventionProblems(filePath, text));
+    }
     problems.push(...controlFlowProblems(filePath, text));
     problems.push(...hrefProblems(filePath, text));
     problems.push(...valueProblems(filePath, text));
@@ -79,7 +80,9 @@ export function checkSourceRules(root: string): readonly string[] {
     problems.push(...classProblems(filePath, text));
     problems.push(...languageProblems(filePath, text));
     problems.push(...workflowProblems(filePath, text));
-    problems.push(...polarityProblems(filePath, text));
+    if (!isConventionScript(filePath)) {
+      problems.push(...polarityProblems(filePath, text));
+    }
     problems.push(...quantityNameProblems(filePath, text));
     problems.push(...oxlintConfigProblems(filePath, text));
     problems.push(...playwrightProblems(filePath, text));
@@ -130,6 +133,15 @@ export function checkSourceRules(root: string): readonly string[] {
   }
   problems.push(...revealInteractionProblems(css));
   return problems;
+}
+
+function isConventionScript(filePath: string): boolean {
+  return (
+    filePath.endsWith(".js") ||
+    filePath.endsWith(".mjs") ||
+    filePath.endsWith(".ts") ||
+    filePath.endsWith(".tsx")
+  );
 }
 
 function usesModuleImports(filePath: string): boolean {

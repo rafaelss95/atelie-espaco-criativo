@@ -44,12 +44,10 @@ export function blankLineBetweenMemberProblems(filePath: string, text: string): 
   return betweenMemberProblems(filePath, text, scriptKind(filePath));
 }
 
-function betweenMemberProblems(
+export function blankLineBetweenMemberProblemsFromSource(
   filePath: string,
-  text: string,
-  kind: ts.ScriptKind,
+  source: ts.SourceFile,
 ): readonly string[] {
-  const source = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, kind);
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
     if (ts.isSourceFile(node) || ts.isModuleBlock(node)) {
@@ -62,6 +60,15 @@ function betweenMemberProblems(
   };
   visit(source);
   return problems;
+}
+
+function betweenMemberProblems(
+  filePath: string,
+  text: string,
+  kind: ts.ScriptKind,
+): readonly string[] {
+  const source = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, kind);
+  return blankLineBetweenMemberProblemsFromSource(filePath, source);
 }
 
 function siblingMemberGapProblems(

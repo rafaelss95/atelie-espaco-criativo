@@ -14,6 +14,13 @@ export function timingNamingProblems(filePath: string, text: string): readonly s
     true,
     scriptKind(filePath),
   );
+  return timingNamingProblemsFromSource(source, filePath);
+}
+
+export function timingNamingProblemsFromSource(
+  source: ts.SourceFile,
+  filePath: string,
+): readonly string[] {
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {

@@ -13,6 +13,13 @@ export function booleanPrefixProblems(filePath: string, text: string): readonly 
     true,
     scriptKind(filePath),
   );
+  return booleanPrefixProblemsFromSource(source, filePath);
+}
+
+export function booleanPrefixProblemsFromSource(
+  source: ts.SourceFile,
+  filePath: string,
+): readonly string[] {
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
     for (const name of booleanNames(node)) {
