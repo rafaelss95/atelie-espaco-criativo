@@ -4665,6 +4665,9 @@ body[data-composer-dragging] {
   --color-border-accent-soft: var(--color-rose-440);
   --color-border-tool: var(--color-neutral-200);
   --color-button-whatsapp: linear-gradient(135deg, var(--color-mint-200), var(--color-mint-230));
+  --color-cart-backdrop: var(--color-neutral-440-alpha-50);
+  --color-cart-dialog: radial-gradient(circle at 0 0, var(--color-neutral-340) 0%, transparent 46%), var(--color-neutral-380);
+  --color-cart-item-hover: var(--color-neutral-300);
   --color-composer-panel: var(--color-neutral-360);
   --color-control-background: var(--color-neutral-390);
   --color-control-border: var(--color-neutral-200);
@@ -4939,6 +4942,30 @@ body[data-composer-dragging] {
   background: var(--color-tool);
   border-color: var(--color-border-tool);
   color: var(--color-tool-text);
+}
+
+:root[data-theme=dark] .cart-dialog {
+  --field-surface: var(--color-control-background);
+  color: var(--color-text);
+}
+
+:root[data-theme=dark] .cart-foot {
+  background: var(--color-background);
+}
+
+:root[data-theme=dark] .cart-clear {
+  background: var(--color-control-background);
+  border-color: var(--color-control-border);
+  color: var(--color-text);
+}
+
+:root[data-theme=dark] .cart-empty,
+:root[data-theme=dark] .cart-head h2 {
+  color: var(--color-text);
+}
+
+:root[data-theme=dark] .cart-empty {
+  color: var(--color-text-muted);
 }
 
 :root[data-theme=dark] .composer-stage {
