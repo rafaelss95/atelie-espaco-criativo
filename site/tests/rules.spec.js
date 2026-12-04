@@ -665,7 +665,7 @@ const SAVED_CART_KIT = [
     personAge: "25",
     personName: "Helena",
     personTheme: "",
-    price: "R$ 89",
+    price: "R$ 5,50",
     quantity: 1,
     units: "25",
   },

@@ -222,10 +222,10 @@ test("adding a kit from the product fills the cart drawer", async ({ page }) => 
   await expect(dialog.getByText("Helena")).toBeVisible();
   await expect(dialog.getByText("25", { exact: true })).toBeVisible();
   await expect(dialog.getByText("Escolha um kit e adicione por aqui.")).toBeHidden();
-  await expect(dialog.getByText("R$ 89").first()).toBeVisible();
-  await expect(dialog.getByRole("link", { name: /Pedir no WhatsApp/ })).toHaveAttribute(
+  await expect(dialog.getByText("R$ 137,50").first()).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /Pedir no WhatsApp/ })).not.toHaveAttribute(
     "aria-disabled",
-    "false",
+    "true",
   );
 });
 

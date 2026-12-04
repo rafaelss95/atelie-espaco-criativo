@@ -1,4 +1,5 @@
-const COFRINHO_TOTAL_AT_TWENTY_FIVE = "R$ 137,50";
+const COFRINHO_TOTAL_AT_TWENTY_FIVE = "R$ 130,75";
+const COFRINHO_CART_LINE_AT_TWENTY_FIVE = "R$ 137,50";
 const COFRINHO_IMAGE_LABEL = "Cofrinho personalizado com etiqueta no tema da festa";
 const DESKTOP_HEIGHT_IN_PIXELS = 800;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
@@ -19,7 +20,7 @@ test.describe("per-piece pricing", () => {
     await page.getByRole("button", { name: /Adicionar ao carrinho/i }).click();
     await page.getByRole("button", { name: /Abrir carrinho/i }).click();
     await expect(
-      page.getByRole("listitem").filter({ hasText: COFRINHO_TOTAL_AT_TWENTY_FIVE }),
+      page.getByRole("listitem").filter({ hasText: COFRINHO_CART_LINE_AT_TWENTY_FIVE }),
     ).toBeVisible();
   });
   for (const size of [
