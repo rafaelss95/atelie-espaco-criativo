@@ -26,6 +26,126 @@ export function stripBlankLinesInsideFunctions(filePath: string, text: string): 
   return stripSource(text, scriptKind(filePath));
 }
 
+export function blankLineBetweenMemberProblems(filePath: string, text: string): readonly string[] {
+  if (filePath.endsWith(".astro")) {
+    const problems: string[] = [];
+    const frontmatter = frontmatterSlice(text);
+    if (frontmatter !== null) {
+      problems.push(...betweenMemberProblems(filePath, frontmatter.text, ts.ScriptKind.TS));
+    }
+    for (const script of scriptSlices(text)) {
+      problems.push(...betweenMemberProblems(filePath, script.text, script.kind));
+    }
+    return problems;
+  }
+  if (!isScript(filePath)) {
+    return [];
+  }
+  return betweenMemberProblems(filePath, text, scriptKind(filePath));
+}
+
+function betweenMemberProblems(
+  filePath: string,
+  text: string,
+  kind: ts.ScriptKind,
+): readonly string[] {
+  const source = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, kind);
+  const problems: string[] = [];
+  const visit = (node: ts.Node): void => {
+    if (ts.isSourceFile(node) || ts.isModuleBlock(node)) {
+      problems.push(...siblingMemberGapProblems(filePath, source, node.statements));
+    }
+    if (node.kind === ts.SyntaxKind.ClassBody) {
+      problems.push(...classMethodGapProblems(filePath, source, node as ts.ClassBody));
+    }
+    if (ts.isObjectLiteralExpression(node)) {
+      problems.push(...objectMemberGapProblems(filePath, source, node));
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return problems;
+}
+
+function siblingMemberGapProblems(
+  filePath: string,
+  source: ts.SourceFile,
+  statements: ts.NodeArray<ts.Statement>,
+): readonly string[] {
+  const problems: string[] = [];
+  let previous: ts.FunctionDeclaration | null = null;
+  for (const statement of statements) {
+    if (!ts.isFunctionDeclaration(statement)) {
+      previous = null;
+      continue;
+    }
+    if (previous !== null && !hasBlankLineBetween(source, previous, statement)) {
+      problems.push(
+        `${filePath} must keep a blank line between ${previous.name?.text ?? "function"} and ${statement.name?.text ?? "function"}`,
+      );
+    }
+    previous = statement;
+  }
+  return problems;
+}
+
+function classMethodGapProblems(
+  filePath: string,
+  source: ts.SourceFile,
+  body: ts.ClassBody,
+): readonly string[] {
+  const problems: string[] = [];
+  let previous: ts.MethodDeclaration | null = null;
+  for (const member of body.members) {
+    if (!ts.isMethodDeclaration(member)) {
+      previous = null;
+      continue;
+    }
+    if (previous !== null && !hasBlankLineBetween(source, previous, member)) {
+      problems.push(`${filePath} must keep a blank line between class methods`);
+    }
+    previous = member;
+  }
+  return problems;
+}
+
+function objectMemberGapProblems(
+  filePath: string,
+  source: ts.SourceFile,
+  object: ts.ObjectLiteralExpression,
+): readonly string[] {
+  const problems: string[] = [];
+  let previous: ts.MethodDeclaration | null = null;
+  for (const property of object.properties) {
+    if (!ts.isMethodDeclaration(property)) {
+      previous = null;
+      continue;
+    }
+    if (previous !== null && !hasBlankLineBetween(source, previous, property)) {
+      problems.push(`${filePath} must keep a blank line between object methods`);
+    }
+    previous = property;
+  }
+  return problems;
+}
+
+function hasBlankLineBetween(
+  source: ts.SourceFile,
+  left: ts.Node,
+  right: ts.Node,
+): boolean {
+  const endLine = source.getLineAndCharacterOfPosition(left.end).line;
+  const startLine = source.getLineAndCharacterOfPosition(right.getStart(source)).line;
+  const lines = source.text.split("\n");
+  for (let line = endLine + 1; line < startLine; line += 1) {
+    const content = lines[line];
+    if (content !== undefined && content.trim().length === 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function formatterBlankLineProblems(filePath: string, text: string): readonly string[] {
   if (!filePath.endsWith("package.json") || filePath.includes("/site/package.json")) {
     return [];
