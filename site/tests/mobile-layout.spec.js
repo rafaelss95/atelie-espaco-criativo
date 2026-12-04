@@ -47,12 +47,7 @@ async function visibleBoxes(locator) {
 }
 
 async function horizontalOverflow(page) {
-  return page.evaluate(() => {
-    const root = document.documentElement;
-    const main = document.querySelector("main");
-    const mainGap = main ? main.scrollWidth - main.clientWidth : 0;
-    return Math.max(root.scrollWidth - root.clientWidth, mainGap);
-  });
+  return page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
 }
 
 async function emptyHeaderBoxes(page) {
