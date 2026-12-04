@@ -1,5 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap");
 
+@custom-media --small-screen (max-width: 45rem);
+
+@custom-media --medium-screen (max-width: 79.9375rem);
+
+@custom-media --large-screen (min-width: 80rem);
+
 :root {
   --color-coral-100: #ffb0a8;
   --color-coral-200: #c23312;
@@ -4012,7 +4018,7 @@ body[data-composer-dragging] {
   }
 }
 
-@media (max-width: 79.9375rem) {
+@media (--medium-screen) {
   [data-region="navigation"] {
     align-items: center;
     flex-wrap: nowrap;
@@ -4093,7 +4099,7 @@ body[data-composer-dragging] {
   }
 }
 
-@media (min-width: 80rem) {
+@media (--large-screen) {
   [data-region="navigation"] {
     flex-wrap: nowrap;
     gap: 0.875rem;
@@ -7107,7 +7113,7 @@ a.button[data-slot="share"],
   display: none;
 }
 
-@media (max-width: 45rem) {
+@media (--small-screen) {
   :root {
     --main-gutter: var(--page-gutter);
   }
@@ -8095,7 +8101,7 @@ button:disabled,
   cursor: not-allowed;
 }
 
-@media (max-width: 79.9375rem) {
+@media (--medium-screen) {
   :root {
     --header-height: 4.5rem;
   }
@@ -8305,7 +8311,7 @@ textarea {
   min-height: 2.75rem;
 }
 
-@media (max-width: 79.9375rem) {
+@media (--medium-screen) {
   :root {
     --header-height: 4.5rem;
   }

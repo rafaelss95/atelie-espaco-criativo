@@ -321,7 +321,7 @@ function itemTextIsDotted(style: string): boolean {
 }
 
 function themeLabelIsVisible(style: string): boolean {
-  const start = style.indexOf("@media (min-width: 80rem)");
+  const start = style.indexOf("@media (--large-screen)");
   const end = style.indexOf("@media (min-width: 95rem)");
   if (start === -1 || end <= start) {
     return false;
