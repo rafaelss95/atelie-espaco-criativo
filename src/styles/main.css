@@ -5335,9 +5335,20 @@ body[data-composer-dragging] {
   transform: translateY(-0.125rem);
 }
 
+.cart-edge:hover,
+.cart-edge:focus-visible {
+  transform: translate3d(var(--cart-panel-width), -50%, 0);
+}
+
+:root:has(.cart-panel[data-open]) .cart-edge:hover,
+:root:has(.cart-panel[data-open]) .cart-edge:focus-visible {
+  transform: translate3d(0, -50%, 0);
+}
+
 .cart-edge:hover svg,
 .cart-edge:focus-visible svg {
-  opacity: 0.72;
+  opacity: 1;
+  transform: translateY(-0.125rem);
 }
 
 .cart-edge[data-bump] svg,
