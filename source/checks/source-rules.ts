@@ -64,6 +64,7 @@ import {
   siteStylesheetConventionProblems,
 } from "#source/checks/script-conventions-pass.ts";
 import { socialMarkupProblems } from "#source/checks/social-markup-rules.ts";
+import { svgMarkupProblems } from "#source/checks/svg-rules.ts";
 import { stickerProblems } from "#source/checks/sticker-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
@@ -92,6 +93,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...pricingProblems(root));
   problems.push(...socialMarkupProblems(root));
   problems.push(...stickerProblems(root));
+  problems.push(...svgMarkupProblems(root));
   problems.push(...productIdentifierProblems(root));
   problems.push(...personalizationThemeProblems(root));
   problems.push(...layoutProblems(root));
