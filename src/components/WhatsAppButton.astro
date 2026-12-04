@@ -42,11 +42,12 @@ const buttonLabelText = (buttonText ?? (toolLayout ? label : "")).trimStart();
 const hideHeaderLabel = !headerLayout;
 const hideFloatLabel = !floatLayout;
 const hideButtonLabel = !(buttonLayout || toolLayout);
+const iconLabelLayout = headerLayout || buttonLayout || toolLayout;
 ---
 <a
   aria-describedby={ariaDescribedBy}
   aria-label={ariaLabel}
-  class={linkClass}
+  class:list={[linkClass, iconLabelLayout ? "icon-label-link" : ""]}
   data-kind={whatsappKind}
   data-order={orderAttr}
   data-part={partId}
@@ -55,12 +56,27 @@ const hideButtonLabel = !(buttonLayout || toolLayout);
   rel="noopener"
   target="_blank"
 >
-  <WhatsAppGlyph />
-  <span class="order-name" hidden={hideHeaderLabel}>
-    {orderNameText}
-  </span>
-  <span class="whatsapp-label" hidden={hideFloatLabel}>
-    {floatLabelText}
-  </span>
-  <span hidden={hideButtonLabel}>{buttonLabelText}</span>
+  {iconLabelLayout ? (
+    <>
+      <span class="icon-label-link__icon">
+        <WhatsAppGlyph />
+      </span>
+      <span class="icon-label-link__label order-name" hidden={hideHeaderLabel}>
+        {orderNameText}
+      </span>
+      <span class="icon-label-link__label whatsapp-label" hidden={hideFloatLabel}>
+        {floatLabelText}
+      </span>
+      <span class="icon-label-link__label" hidden={hideButtonLabel}>
+        {buttonLabelText}
+      </span>
+    </>
+  ) : (
+    <>
+      <WhatsAppGlyph />
+      <span class="whatsapp-label" hidden={hideFloatLabel}>
+        {floatLabelText}
+      </span>
+    </>
+  )}
 </a>

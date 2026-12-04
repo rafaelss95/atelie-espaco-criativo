@@ -48,6 +48,7 @@ const DESKTOP_PROBE_WHEEL_IN_PIXELS = 400;
 const FILTER_COLUMN_COUNT = 2;
 const TEXT_WIDTH_TOLERANCE_IN_PIXELS = 1;
 const HANDLE_SAME_LINE_TOLERANCE_IN_PIXELS = 6;
+const SHOPEE_BASELINE_TOLERANCE_IN_PIXELS = 2;
 const HANDLE_RIGHT_OF_NAME_TOLERANCE_IN_PIXELS = 2;
 const HANDLE_GAP_NEGATIVE_TOLERANCE_IN_PIXELS = -2;
 const VIEWPORT_EDGE_SLACK_IN_PIXELS = 1;
@@ -262,6 +263,36 @@ function productSpecLabelsSpaced(minProductSpecItems) {
     const display = getComputedStyle(item).display;
     return display !== "none" && !colonGluePattern.test(item.textContent || "");
   });
+}
+
+function shopeeSealIconLabelBaseline(toleranceInPixels) {
+  const link = document.querySelector(".shopee-seal");
+  const icon = link?.querySelector(".icon-label-link__icon svg, .shopee-mark");
+  const label = link?.querySelector(".icon-label-link__label");
+  if (!link || !icon || !label) {
+    return { ok: false };
+  }
+  const iconRect = icon.getBoundingClientRect();
+  const labelRect = label.getBoundingClientRect();
+  return {
+    ok: Math.abs(iconRect.bottom - labelRect.bottom) <= toleranceInPixels,
+  };
+}
+
+function catalogFilterBarSurfaceMatch() {
+  const bar = document.querySelector(".products-section .filter-bar");
+  if (!bar) {
+    return { ok: false };
+  }
+  const probe = document.createElement("div");
+  probe.style.background = "var(--color-surface)";
+  probe.style.position = "absolute";
+  probe.style.left = "-62.4375rem";
+  document.body.appendChild(probe);
+  const expected = getComputedStyle(probe).backgroundColor;
+  probe.remove();
+  const actual = getComputedStyle(bar).backgroundColor;
+  return { actual, expected, ok: actual === expected };
 }
 
 function catalogClearsHeaderAfterScroll(tolerance) {
@@ -1816,6 +1847,26 @@ test.describe("@visual-fixes", () => {
     expect(layout.badgeOnScreen).toBe(true);
     expect(layout.menuClearOfName).toBe(true);
   });
+  test("header and footer brand links return home from catalog and product @brand-home", async ({
+    page,
+  }) => {
+    await page.goto("/catalogo.html");
+    await page.waitForLoadState("networkidle");
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "Ateliê Espaço Criativo, início" })
+      .click();
+    await expect(page).toHaveURL(/\/(\?.*)?$/);
+    await page.goto("/produtos/cofrinho.html");
+    await page.waitForLoadState("networkidle");
+    await scrollMainToBottom(page);
+    const footerBrand = page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Ateliê Espaço Criativo, início" });
+    await expect(footerBrand).toBeVisible();
+    await footerBrand.click();
+    await expect(page).toHaveURL(/\/(\?.*)?$/);
+  });
   test("desktop back-to-top keeps the arrow and reveals Topo on hover and click @to-top-desktop", async ({
     page,
   }, testInfo) => {
@@ -2189,6 +2240,38 @@ test.describe("@visual-fixes", () => {
         path: `${VISUAL_BATCH_ARTIFACT_DIR}/visual-batch-catalog-after-${viewport.label}-${viewport.theme}.png`,
       });
     }
+  });
+  test("Shopee seal aligns icon base with label at 390 and 1280 @shopee-align", async ({
+    page,
+  }) => {
+    for (const size of [
+      { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
+      { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      const layout = await page.evaluate(
+        shopeeSealIconLabelBaseline,
+        SHOPEE_BASELINE_TOLERANCE_IN_PIXELS,
+      );
+      expect(layout.ok).toBe(true);
+    }
+  });
+  test("catalog filter bar uses the surface token in light and dark @filter-surface", async ({
+    page,
+  }) => {
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/catalogo.html");
+    await ensureLightTheme(page);
+    let match = await page.evaluate(catalogFilterBarSurfaceMatch);
+    expect(match.ok).toBe(true);
+    await ensureDarkTheme(page);
+    match = await page.evaluate(catalogFilterBarSurfaceMatch);
+    expect(match.ok).toBe(true);
   });
   test("catalog sticky filters keep opaque chrome at 1024, 390 and 320", async ({ page }) => {
     for (const width of [

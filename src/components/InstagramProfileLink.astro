@@ -10,10 +10,22 @@ type InstagramProfileLinkProperties = {
 
 const { surface } = Astro.props as InstagramProfileLinkProperties;
 const brandHandleSurface = surface === InstagramProfileLinkSurface.BrandHandle;
+const footerHandleSurface =
+  surface === InstagramProfileLinkSurface.FooterHandle;
 const instagramTip = copy.text.instagramLabel;
 const instagramAriaLabel = copy.text.studioInstagramAriaLabel;
 ---
-{brandHandleSurface ? (
+{footerHandleSurface ? (
+  <a
+    aria-label={instagramAriaLabel}
+    class="brand-handle"
+    href={store.instagram.url}
+    rel="noopener"
+    target="_blank"
+  >
+    {copy.text.instagramHandleTemplate}
+  </a>
+) : brandHandleSurface ? (
   <SocialTooltipLink
     ariaLabel={instagramAriaLabel}
     href={store.instagram.url}

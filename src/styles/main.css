@@ -592,13 +592,23 @@ summary {
 }
 
 .brand-lockup {
-  align-items: flex-start;
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  justify-content: center;
-  min-width: 0;
+  align-items: center;
+  column-gap: 0.5rem;
+  display: grid;
   flex: 1 1 auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-content: flex-start;
+  min-width: 0;
+  row-gap: 0.125rem;
+}
+
+.brand-lockup > .brand {
+  grid-column: 1 / -1;
+}
+
+.brand-lockup .brand-handle {
+  grid-column: 2;
+  grid-row: 2;
 }
 
 .brand-handle {
@@ -607,8 +617,9 @@ summary {
   font-weight: 800;
   letter-spacing: 0;
   line-height: 1.2;
-  margin: 0 0 0 3.25rem;
-  max-width: calc(100% - 3.25rem);
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -617,7 +628,8 @@ summary {
 .brand {
   align-items: center;
   color: var(--color-text);
-  display: flex;
+  cursor: pointer;
+  display: inline-flex;
   font-size: 1.125rem;
   font-weight: 900;
   gap: 0.5rem;
@@ -6808,8 +6820,23 @@ svg.product-art-live {
   animation-play-state: paused;
 }
 
+.icon-label-link {
+  align-items: flex-end;
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.icon-label-link__icon {
+  display: block;
+  flex: none;
+  line-height: 0;
+}
+
+.icon-label-link__label {
+  line-height: 1;
+}
+
 .shopee-seal {
-  align-items: center;
   background: var(--color-neutral-140);
   border: 0.09375rem solid var(--color-shopee-seal);
   border-radius: 62.4375rem;

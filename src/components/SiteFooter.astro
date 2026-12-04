@@ -1,15 +1,12 @@
 ---
+import BrandLockup from "#components/BrandLockup.astro";
 import FooterSocialLinks from "#components/FooterSocialLinks.astro";
 import { copy } from "#source/copy.ts";
+import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
 ---
 <footer class="footer">
   <div class="wrap" data-region="footer">
-    <a class="brand" data-scroll="start" href="/">
-      <span aria-hidden="true" class="brand-badge">
-        🎀
-      </span>
-      <span class="brand-name">{copy.text.storeName}</span>
-    </a>
+    <BrandLockup surface={BrandLockupSurface.Footer} />
     <FooterSocialLinks />
     <div class="footer-note">
       <p class="footer-slogan">{copy.text.memorablePartiesTagline}</p>

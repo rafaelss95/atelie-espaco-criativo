@@ -3,11 +3,11 @@ import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
 import CartPanel from "#components/CartPanel.astro";
 import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
 import SiteFooter from "#components/SiteFooter.astro";
-import InstagramProfileLink from "#components/InstagramProfileLink.astro";
+import BrandLockup from "#components/BrandLockup.astro";
 import ShopeeSealLink from "#components/ShopeeSealLink.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
 import { copy } from "#source/copy.ts";
-import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
+import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 import { whatsappSiteOrderHref } from "#source/store.ts";
 ---
@@ -16,15 +16,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
 </a>
 <header class="header">
   <div class="wrap" data-region="navigation">
-    <div class="brand-lockup">
-      <span aria-hidden="true" class="brand-badge">
-        🎀
-      </span>
-      <a aria-label={copy.text.homeBrandAriaLabel} class="brand" href="/">
-        <span class="brand-name">{copy.text.storeName}</span>
-      </a>
-      <InstagramProfileLink surface={InstagramProfileLinkSurface.BrandHandle} />
-    </div>
+    <BrandLockup surface={BrandLockupSurface.Header} />
     <MenuHeaderIconButton />
     <div class="navigation-end">
       <span aria-controls="site-navigation" hidden=""></span>

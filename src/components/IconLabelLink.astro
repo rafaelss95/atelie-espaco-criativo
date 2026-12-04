@@ -1,0 +1,31 @@
+---
+type IconLabelLinkProperties = {
+  ariaLabel: string;
+  href: string;
+  linkClass?: string;
+  rel?: string;
+  target?: string;
+};
+
+const {
+  ariaLabel,
+  href,
+  linkClass,
+  rel,
+  target,
+} = Astro.props as IconLabelLinkProperties;
+---
+<a
+  aria-label={ariaLabel}
+  class:list={["icon-label-link", linkClass]}
+  href={href}
+  rel={rel}
+  target={target}
+>
+  <span class="icon-label-link__icon">
+    <slot name="icon" />
+  </span>
+  <span class="icon-label-link__label">
+    <slot />
+  </span>
+</a>
