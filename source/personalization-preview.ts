@@ -92,37 +92,37 @@ export function resolvePersonalizationThemeKind(theme: string): PersonalizationT
   return PersonalizationThemeKind.Other;
 }
 
-export function themeAccentHex(kind: PersonalizationThemeKind | "", accentHex: string): string {
+export function themeAccentColor(kind: PersonalizationThemeKind | "", accentColor: string): string {
   if (!kind) {
-    return accentHex || "#e2588a";
+    return accentColor || "var(--personalization-accent-default)";
   }
   switch (kind) {
     case PersonalizationThemeKind.Ballerina: {
-      return "#c9b8ef";
+      return "var(--personalization-accent-ballerina)";
     }
     case PersonalizationThemeKind.Butterfly: {
-      return "#f4a0bb";
+      return "var(--personalization-accent-butterfly)";
     }
     case PersonalizationThemeKind.Dinosaur: {
-      return "#7da35a";
+      return "var(--personalization-accent-dinosaur)";
     }
     case PersonalizationThemeKind.Garden: {
-      return "#8fb56a";
+      return "var(--personalization-accent-garden)";
     }
     case PersonalizationThemeKind.Hero: {
-      return "#24729e";
+      return "var(--personalization-accent-hero)";
     }
     case PersonalizationThemeKind.Princess: {
-      return "#e6b559";
+      return "var(--personalization-accent-princess)";
     }
     case PersonalizationThemeKind.Safari: {
-      return "#c9843a";
+      return "var(--personalization-accent-safari)";
     }
     case PersonalizationThemeKind.Unicorn: {
-      return "#d7c4ef";
+      return "var(--personalization-accent-unicorn)";
     }
     case PersonalizationThemeKind.Other: {
-      return accentHex || "#e2588a";
+      return accentColor || "var(--personalization-accent-default)";
     }
   }
 }

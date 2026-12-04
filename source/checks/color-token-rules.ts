@@ -1,9 +1,15 @@
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
+import { listFiles } from "#source/checks/files.ts";
 
 const stylePath = join("src", "styles", "main.css");
+const HEX_COLOR_PATTERN = /#[0-9a-fA-F]{3,8}\b/u;
 
 export function colorTokenProblems(root: string): readonly string[] {
+  return [...mainCssTokenProblems(root), ...sourceHexColorProblems(root)];
+}
+
+function mainCssTokenProblems(root: string): readonly string[] {
   const filePath = join(root, stylePath);
   if (!existsSync(filePath)) {
     return [];
@@ -23,4 +29,59 @@ export function colorTokenProblems(root: string): readonly string[] {
     problems.push("main.css must style controls with var(--color-control-border)");
   }
   return problems;
+}
+
+function sourceHexColorProblems(root: string): readonly string[] {
+  const problems: string[] = [];
+  for (const filePath of listFiles(root)) {
+    const relativePath = relative(root, filePath).replaceAll("\\", "/");
+    if (!isHexCheckedSource(relativePath)) {
+      continue;
+    }
+    const text = readFileSync(filePath, "utf8");
+    for (const [index, line] of text.split("\n").entries()) {
+      if (!HEX_COLOR_PATTERN.test(line) || isAllowedHexLine(relativePath, line)) {
+        continue;
+      }
+      problems.push(
+        `${relativePath}:${String(index + 1)} must not use a hex color literal; define a CSS token and reference it with var()`,
+      );
+    }
+  }
+  return problems;
+}
+
+function isHexCheckedSource(relativePath: string): boolean {
+  if (relativePath.endsWith(".css")) {
+    return false;
+  }
+  if (relativePath.startsWith("source/") && relativePath.endsWith(".ts")) {
+    return true;
+  }
+  if (
+    relativePath.startsWith("src/") &&
+    (relativePath.endsWith(".ts") || relativePath.endsWith(".astro"))
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function isAllowedHexLine(relativePath: string, line: string): boolean {
+  if (relativePath === "source/copy.ts" && /Hex:\s*"#/u.test(line)) {
+    return true;
+  }
+  if (!relativePath.endsWith(".astro")) {
+    return false;
+  }
+  if (line.includes('type="color"') || line.includes('value="#')) {
+    return true;
+  }
+  if (line.includes("data-color=") || line.includes("data-tint=")) {
+    return true;
+  }
+  if (line.includes('name="theme-color"')) {
+    return true;
+  }
+  return false;
 }

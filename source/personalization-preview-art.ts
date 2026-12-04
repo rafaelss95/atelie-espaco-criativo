@@ -11,7 +11,7 @@ import {
   resolvePersonalizationAgeDisplay,
   resolvePersonalizationNameDisplay,
   resolvePersonalizationThemeKind,
-  themeAccentHex,
+  themeAccentColor,
 } from "#source/personalization-preview.ts";
 
 const centerDivisor = 2;
@@ -112,7 +112,12 @@ function syncAgeBadgeGeometry(
     return;
   }
   text.textContent = label;
-  text.setAttribute("fill", isPlaceholder ? "#b48da0" : "#fffdfb");
+  text.setAttribute(
+    "fill",
+    isPlaceholder
+      ? "var(--personalization-placeholder-muted)"
+      : "var(--personalization-label-on-accent)",
+  );
   text.setAttribute("font-size", String(ageBadgeFontSizeInPixels));
   text.setAttribute("font-weight", "800");
   fitSingleLineText(
@@ -130,7 +135,10 @@ function syncAgeBadgeGeometry(
   background.setAttribute("width", String(width));
   background.setAttribute("height", String(ageBadgeHeightInPixels));
   background.setAttribute("rx", "9");
-  background.setAttribute("fill", isPlaceholder ? "#f0e4eb" : accent);
+  background.setAttribute(
+    "fill",
+    isPlaceholder ? "var(--personalization-age-badge-placeholder)" : accent,
+  );
   background.setAttribute("opacity", isPlaceholder ? "0.82" : "1");
 }
 
@@ -141,7 +149,7 @@ export function mountPersonalizationLabelPlate(
   placeholders: PersonalizationPreviewPlaceholders,
 ): void {
   const kind = resolvePersonalizationThemeKind(state.theme);
-  const accent = themeAccentHex(kind, state.color);
+  const accent = themeAccentColor(kind, state.color);
   plate.setAttribute("class", "art-on-piece");
   const card = svgNode(factory, "rect") as SVGRectElement;
   card.setAttribute("class", "art-label-card");
@@ -150,7 +158,7 @@ export function mountPersonalizationLabelPlate(
   card.setAttribute("width", String(labelCardWidthInPixels));
   card.setAttribute("height", String(labelCardHeightInPixels));
   card.setAttribute("rx", "14");
-  card.setAttribute("fill", "#fffdfb");
+  card.setAttribute("fill", "var(--color-neutral-110)");
   card.setAttribute("stroke", accent);
   card.setAttribute("stroke-width", "2.2");
   card.setAttribute("opacity", "0.96");
@@ -186,7 +194,7 @@ export function syncPersonalizationArtCopy(
   placeholders: PersonalizationPreviewPlaceholders,
 ): void {
   const kind = resolvePersonalizationThemeKind(state.theme);
-  const accent = themeAccentHex(kind, state.color);
+  const accent = themeAccentColor(kind, state.color);
   svg.setAttribute("data-personalization-theme", kind || "none");
   const stage = svg.closest(".product-stage");
   if (stage instanceof HTMLElement) {
@@ -203,7 +211,12 @@ export function syncPersonalizationArtCopy(
   const ageDisplay = resolvePersonalizationAgeDisplay(state.age, placeholders);
   if (name) {
     layoutNameText(name, nameDisplay.text);
-    name.setAttribute("fill", nameDisplay.isPlaceholder ? "#c4a3b4" : "#3a2430");
+    name.setAttribute(
+      "fill",
+      nameDisplay.isPlaceholder
+        ? "var(--personalization-name-placeholder)"
+        : "var(--personalization-name-ink)",
+    );
     name.toggleAttribute("data-placeholder", nameDisplay.isPlaceholder);
   }
   if (badge) {

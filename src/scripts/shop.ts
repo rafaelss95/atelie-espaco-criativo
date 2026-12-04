@@ -46,15 +46,19 @@ const BUTTERFLY_WING_RIGHT_BACK_X_IN_PIXELS = 10;
 const BUTTERFLY_WING_RIGHT_FRONT_X_IN_PIXELS = 6;
 const BUTTERFLY_WING_RIGHT_FRONT_Y_IN_PIXELS = -6;
 const BUTTERFLY_WING_LAYOUTS = [
-  { fill: "#f4a0bb", x: BUTTERFLY_WING_LEFT_BACK_X_IN_PIXELS, y: 0 },
-  { fill: "#e2588a", x: BUTTERFLY_WING_RIGHT_BACK_X_IN_PIXELS, y: 0 },
   {
-    fill: "#d7c4ef",
+    fill: "var(--personalization-accent-butterfly)",
+    x: BUTTERFLY_WING_LEFT_BACK_X_IN_PIXELS,
+    y: 0,
+  },
+  { fill: "var(--color-rose-460)", x: BUTTERFLY_WING_RIGHT_BACK_X_IN_PIXELS, y: 0 },
+  {
+    fill: "var(--personalization-accent-unicorn)",
     x: BUTTERFLY_WING_LEFT_FRONT_X_IN_PIXELS,
     y: BUTTERFLY_WING_LEFT_FRONT_Y_IN_PIXELS,
   },
   {
-    fill: "#fff4cd",
+    fill: "var(--personalization-art-gold-pale)",
     x: BUTTERFLY_WING_RIGHT_FRONT_X_IN_PIXELS,
     y: BUTTERFLY_WING_RIGHT_FRONT_Y_IN_PIXELS,
   },
@@ -399,7 +403,9 @@ function startShop() {
     const dark = theme === "dark";
     document.documentElement.setAttribute("data-theme", theme);
     if (themeMeta) {
-      themeMeta.content = dark ? "#24161c" : "#fffaf5";
+      themeMeta.content = dark
+        ? "var(--personalization-art-hero-shadow)"
+        : "var(--color-neutral-120)";
     }
     if (!themeToggle) {
       return;
@@ -1014,11 +1020,11 @@ function startShop() {
         const activeName =
           active === null || active === undefined ? "" : String(active).toLowerCase();
         const activeHex = {
-          azul: "#24729e",
-          dourado: "#d2992f",
-          lilas: "#7a5ea7",
-          rosa: "#e2588a",
-          verde: "#4fa87a",
+          azul: "var(--color-sky-250)",
+          dourado: "var(--color-gold-310)",
+          lilas: "var(--color-lilac-400)",
+          rosa: "var(--color-rose-460)",
+          verde: "var(--color-mint-150)",
         }[activeName];
         const on = activeName.length > 0 && (color === activeName || color === activeHex);
         swatch.toggleAttribute("data-active", on);
@@ -1803,11 +1809,11 @@ function startShop() {
         );
       });
     const palette = [
-      ["rosa", "#e2588a"],
-      ["azul", "#24729e"],
-      ["verde", "#2f9d6a"],
-      ["lilas", "#7a5ea7"],
-      ["dourado", "#d2992f"],
+      ["rosa", "var(--color-rose-460)"],
+      ["azul", "var(--color-sky-250)"],
+      ["verde", "var(--color-mint-160)"],
+      ["lilas", "var(--color-lilac-400)"],
+      ["dourado", "var(--color-gold-310)"],
     ];
     document
       .querySelector("[data-part='composer-color-row'] input[type=color]")
@@ -1840,11 +1846,11 @@ function startShop() {
         updateSend();
       });
     const STICKER_HEX = {
-      azul: "#24729e",
-      dourado: "#d2992f",
-      lilas: "#7a5ea7",
-      rosa: "#e2588a",
-      verde: "#4fa87a",
+      azul: "var(--color-sky-250)",
+      dourado: "var(--color-gold-310)",
+      lilas: "var(--color-lilac-400)",
+      rosa: "var(--color-rose-460)",
+      verde: "var(--color-mint-150)",
     };
     function nearestStickerColor(hex) {
       const [hue, sat] = hslFromHex(hex);
@@ -1967,18 +1973,18 @@ function startShop() {
     });
     const STAGE_BACKGROUNDS = {
       dark: {
-        azul: ["#243846", "#1a2a36", "#141e28"],
-        dourado: ["#3a3224", "#2a2418", "#1e1a14"],
-        lilas: ["#34283f", "#261e30", "#1b1624"],
-        rosa: ["#5a3342", "#3a2230", "#26151e"],
-        verde: ["#1e3a2c", "#172c22", "#121f18"],
+        azul: ["var(--color-sky-270)", "var(--color-sky-310)", "var(--color-sky-320)"],
+        dourado: ["var(--color-gold-350)", "var(--color-gold-400)", "var(--color-gold-410)"],
+        lilas: ["var(--color-lilac-550)", "var(--color-lilac-650)", "var(--color-lilac-700)"],
+        rosa: ["var(--color-neutral-250)", "var(--color-neutral-350)", "var(--color-rose-590)"],
+        verde: ["var(--color-mint-240)", "var(--color-mint-260)", "var(--color-mint-270)"],
       },
       light: {
-        azul: ["#f8fdff", "#e2f3fd", "#bfe3f8"],
-        dourado: ["#fffdf8", "#faf1de", "#efdfc4"],
-        lilas: ["#fdfaff", "#f0e6fb", "#d8c2f2"],
-        rosa: ["#fffafc", "#ffe6f0", "#f9c3d6"],
-        verde: ["#f9fffb", "#e3f7ec", "#b7e6cc"],
+        azul: ["var(--color-sky-100)", "var(--color-sky-150)", "var(--color-sky-190)"],
+        dourado: ["var(--color-gold-100)", "var(--color-gold-150)", "var(--color-gold-200)"],
+        lilas: ["var(--color-lilac-100)", "var(--color-lilac-250)", "var(--color-lilac-300)"],
+        rosa: ["var(--color-rose-100)", "var(--color-rose-180)", "var(--color-rose-350)"],
+        verde: ["var(--color-mint-100)", "var(--color-mint-130)", "var(--color-mint-140)"],
       },
     };
     function paintStageBackground(ctx, width, height) {
@@ -2641,17 +2647,17 @@ function startShop() {
       return;
     }
     art.innerHTML = `<svg viewBox="0 0 168 140" aria-hidden="true">
-    <ellipse cx="84" cy="128" rx="46" ry="8" fill="#e7b3c6" opacity="0.45"/>
-    <path class="gift-spark" d="M28 34 l3 7 7 2-7 3-2 7-3-7-7-2 7-3z" fill="#e6b559"/>
-    <path class="gift-spark" d="M136 28 l2.4 5.2 5.4 1.4-5.4 2-1.6 5.4-2-5.2-5.4-1.6 5.2-2z" fill="#f4a0bb"/>
-    <rect x="30" y="62" width="108" height="58" rx="14" fill="#e2588a"/>
-    <rect x="30" y="96" width="108" height="24" rx="12" fill="#c43d6e"/>
-    <rect x="22" y="50" width="124" height="20" rx="8" fill="#f4a0bb"/>
-    <path d="M84 50 v70" stroke="#fff4cd" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="84" cy="128" rx="46" ry="8" fill="var(--personalization-art-pink-mid)" opacity="0.45"/>
+    <path class="gift-spark" d="M28 34 l3 7 7 2-7 3-2 7-3-7-7-2 7-3z" fill="var(--personalization-accent-princess)"/>
+    <path class="gift-spark" d="M136 28 l2.4 5.2 5.4 1.4-5.4 2-1.6 5.4-2-5.2-5.4-1.6 5.2-2z" fill="var(--personalization-accent-butterfly)"/>
+    <rect x="30" y="62" width="108" height="58" rx="14" fill="var(--color-rose-460)"/>
+    <rect x="30" y="96" width="108" height="24" rx="12" fill="var(--personalization-art-pink-deep)"/>
+    <rect x="22" y="50" width="124" height="20" rx="8" fill="var(--personalization-accent-butterfly)"/>
+    <path d="M84 50 v70" stroke="var(--personalization-art-gold-pale)" stroke-width="8" stroke-linecap="round"/>
     <g class="gift-bow">
-      <path d="M84 54 c-14-24-40-10-28 6 8 10 28 6 28-6z" fill="#e6b559"/>
-      <path d="M84 54 c14-24 40-10 28 6-8 10-28 6-28-6z" fill="#f0cd7f"/>
-      <circle cx="84" cy="55" r="6" fill="#fff4cd"/>
+      <path d="M84 54 c-14-24-40-10-28 6 8 10 28 6 28-6z" fill="var(--personalization-accent-princess)"/>
+      <path d="M84 54 c14-24 40-10 28 6-8 10-28 6-28-6z" fill="var(--personalization-art-gold-soft)"/>
+      <circle cx="84" cy="55" r="6" fill="var(--personalization-art-gold-pale)"/>
     </g>
   </svg>`;
   });
@@ -3632,8 +3638,15 @@ function startShop() {
       return src;
     }
   }
-  const GENDER_COLORS = { Menina: "#e2588a", Menino: "#24729e" };
-  const GOLD_HEX = new Set(["#e6b559", "#a9761b", "#fff4cd", "#f0cd7f", "#fff8dc", "#e9cf9a"]);
+  const GENDER_COLORS = { Menina: "var(--color-rose-460)", Menino: "var(--color-sky-250)" };
+  const GOLD_HEX = new Set([
+    "var(--personalization-accent-princess)",
+    "var(--personalization-art-gold-deep)",
+    "var(--personalization-art-gold-pale)",
+    "var(--personalization-art-gold-soft)",
+    "var(--personalization-art-gold-yellow)",
+    "var(--personalization-art-gold-warm)",
+  ]);
   function hexHue(hex) {
     const raw = (hex || "").replace("#", "");
     if (raw.length < HEX_COLOR_LENGTH) {
@@ -3730,7 +3743,7 @@ function startShop() {
     if (!input) {
       return;
     }
-    const color = (hex || input.value || "#e2588a").toLowerCase();
+    const color = (hex || input.value || "var(--color-rose-460)").toLowerCase();
     input.value = color;
     picker.style.setProperty("--picked", color);
     const hexLabel = picker.querySelector(".color-hex");
@@ -3860,7 +3873,7 @@ function startShop() {
         return;
       }
       grad.querySelectorAll("stop").forEach((stop) => {
-        const current = stop.getAttribute("stop-color") || "#f6c0d4";
+        const current = stop.getAttribute("stop-color") || "var(--personalization-art-pink-soft)";
         const parts = hslFromHex(current);
         const nextSat =
           sat < WASH_SATURATION_FLOOR
@@ -3871,7 +3884,7 @@ function startShop() {
     });
   }
   function recolorSvgText(svgText, color) {
-    const target = hexHue(color || "#e2588a");
+    const target = hexHue(color || "var(--color-rose-460)");
     return svgText.replace(/#([0-9a-fA-F]{6})\b/g, (hex) => shiftKitColor(hex, target));
   }
   function productArtState() {
@@ -3948,9 +3961,24 @@ function startShop() {
     switch (kind) {
       case PersonalizationThemeKind.Garden: {
         [
-          [GARDEN_LEFT_X_IN_PIXELS, GARDEN_LEFT_Y_IN_PIXELS, "#7da35a", "#e2588a"],
-          [0, GARDEN_CENTER_Y_IN_PIXELS, "#8fb56a", "#f4a0bb"],
-          [GARDEN_RIGHT_X_IN_PIXELS, GARDEN_RIGHT_Y_IN_PIXELS, "#6d9450", "#d2992f"],
+          [
+            GARDEN_LEFT_X_IN_PIXELS,
+            GARDEN_LEFT_Y_IN_PIXELS,
+            "var(--personalization-accent-dinosaur)",
+            "var(--color-rose-460)",
+          ],
+          [
+            0,
+            GARDEN_CENTER_Y_IN_PIXELS,
+            "var(--personalization-accent-garden)",
+            "var(--personalization-accent-butterfly)",
+          ],
+          [
+            GARDEN_RIGHT_X_IN_PIXELS,
+            GARDEN_RIGHT_Y_IN_PIXELS,
+            "var(--personalization-art-green-dark)",
+            "var(--color-gold-310)",
+          ],
         ].forEach(([x, y, leaf, petal]) => {
           addCircle(
             svg,
@@ -3984,14 +4012,21 @@ function startShop() {
             GARDEN_PETAL_RADIUS_IN_PIXELS,
             petal,
           );
-          addCircle(svg, mark, x, y, GARDEN_CENTER_RADIUS_IN_PIXELS, "#fff4cd");
+          addCircle(
+            svg,
+            mark,
+            x,
+            y,
+            GARDEN_CENTER_RADIUS_IN_PIXELS,
+            "var(--personalization-art-gold-pale)",
+          );
         });
         break;
       }
       case PersonalizationThemeKind.Princess: {
         const crown = svgNode(svg, "path");
         crown.setAttribute("d", copy.text.themeSvgMountainPath);
-        crown.setAttribute("fill", "#e6b559");
+        crown.setAttribute("fill", "var(--personalization-accent-princess)");
         mark.appendChild(crown);
         addCircle(
           svg,
@@ -3999,45 +4034,68 @@ function startShop() {
           PRINCESS_LEFT_X_IN_PIXELS,
           PRINCESS_GEM_Y_IN_PIXELS,
           PRINCESS_GEM_RADIUS_IN_PIXELS,
-          "#e2588a",
+          "var(--color-rose-460)",
         );
-        addCircle(svg, mark, 0, 0, PRINCESS_CENTER_RADIUS_IN_PIXELS, "#fffdfb");
+        addCircle(svg, mark, 0, 0, PRINCESS_CENTER_RADIUS_IN_PIXELS, "var(--color-neutral-110)");
         addCircle(
           svg,
           mark,
           PRINCESS_RIGHT_X_IN_PIXELS,
           PRINCESS_GEM_Y_IN_PIXELS,
           PRINCESS_GEM_RADIUS_IN_PIXELS,
-          "#e2588a",
+          "var(--color-rose-460)",
         );
         break;
       }
       case PersonalizationThemeKind.Safari: {
-        addCircle(svg, mark, 0, SAFARI_FACE_Y_IN_PIXELS, SAFARI_FACE_RADIUS_IN_PIXELS, "#c9843a");
+        addCircle(
+          svg,
+          mark,
+          0,
+          SAFARI_FACE_Y_IN_PIXELS,
+          SAFARI_FACE_RADIUS_IN_PIXELS,
+          "var(--personalization-accent-safari)",
+        );
         [
           [SAFARI_SPOT_LEFT_X_IN_PIXELS, SAFARI_SPOT_LEFT_Y_IN_PIXELS],
           [SAFARI_SPOT_TOP_LEFT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
           [SAFARI_SPOT_TOP_RIGHT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
           [SAFARI_SPOT_RIGHT_X_IN_PIXELS, SAFARI_SPOT_RIGHT_Y_IN_PIXELS],
-        ].forEach(([x, y]) => addCircle(svg, mark, x, y, SAFARI_SPOT_RADIUS_IN_PIXELS, "#8d5a24"));
+        ].forEach(([x, y]) =>
+          addCircle(
+            svg,
+            mark,
+            x,
+            y,
+            SAFARI_SPOT_RADIUS_IN_PIXELS,
+            "var(--personalization-art-safari-deep)",
+          ),
+        );
         const leaf = svgNode(svg, "path");
         leaf.setAttribute("d", copy.text.themeSvgHillPath);
-        leaf.setAttribute("fill", "#6d9450");
+        leaf.setAttribute("fill", "var(--personalization-art-green-dark)");
         mark.appendChild(leaf);
         break;
       }
       case PersonalizationThemeKind.Dinosaur: {
         const dino = svgNode(svg, "path");
         dino.setAttribute("d", copy.text.themeSvgCloudPath);
-        dino.setAttribute("fill", "#7da35a");
+        dino.setAttribute("fill", "var(--personalization-accent-dinosaur)");
         mark.appendChild(dino);
-        addCircle(svg, mark, DINO_EYE_X_IN_PIXELS, 0, DINO_EYE_RADIUS_IN_PIXELS, "#3a2430");
+        addCircle(
+          svg,
+          mark,
+          DINO_EYE_X_IN_PIXELS,
+          0,
+          DINO_EYE_RADIUS_IN_PIXELS,
+          "var(--color-neutral-340)",
+        );
         break;
       }
       case PersonalizationThemeKind.Unicorn: {
         const horn = svgNode(svg, "path");
         horn.setAttribute("d", copy.text.themeSvgSmallStarPath);
-        horn.setAttribute("fill", "#e6b559");
+        horn.setAttribute("fill", "var(--personalization-accent-princess)");
         mark.appendChild(horn);
         addCircle(
           svg,
@@ -4045,7 +4103,7 @@ function startShop() {
           UNICORN_LEFT_X_IN_PIXELS,
           UNICORN_LEFT_Y_IN_PIXELS,
           UNICORN_LEFT_RADIUS_IN_PIXELS,
-          "#d7c4ef",
+          "var(--personalization-accent-unicorn)",
         );
         addCircle(
           svg,
@@ -4053,22 +4111,22 @@ function startShop() {
           UNICORN_RIGHT_X_IN_PIXELS,
           UNICORN_RIGHT_Y_IN_PIXELS,
           UNICORN_RIGHT_RADIUS_IN_PIXELS,
-          "#f4a0bb",
+          "var(--personalization-accent-butterfly)",
         );
         const star = svgNode(svg, "path");
         star.setAttribute("d", copy.text.themeSvgMediumStarPath);
-        star.setAttribute("fill", "#fff4cd");
+        star.setAttribute("fill", "var(--personalization-art-gold-pale)");
         mark.appendChild(star);
         break;
       }
       case PersonalizationThemeKind.Hero: {
         const shield = svgNode(svg, "path");
         shield.setAttribute("d", copy.text.themeSvgHeartPath);
-        shield.setAttribute("fill", "#24729e");
+        shield.setAttribute("fill", "var(--color-sky-250)");
         mark.appendChild(shield);
         const star = svgNode(svg, "path");
         star.setAttribute("d", copy.text.themeSvgLargeStarPath);
-        star.setAttribute("fill", "#fff4cd");
+        star.setAttribute("fill", "var(--personalization-art-gold-pale)");
         mark.appendChild(star);
         break;
       }
@@ -4078,7 +4136,7 @@ function startShop() {
         skirt.setAttribute("cy", String(BALLERINA_SKIRT_CENTER_Y_IN_PIXELS));
         skirt.setAttribute("rx", String(BALLERINA_SKIRT_RADIUS_X_IN_PIXELS));
         skirt.setAttribute("ry", String(BALLERINA_SKIRT_RADIUS_Y_IN_PIXELS));
-        skirt.setAttribute("fill", "#f4a0bb");
+        skirt.setAttribute("fill", "var(--personalization-accent-butterfly)");
         mark.appendChild(skirt);
         addCircle(
           svg,
@@ -4086,11 +4144,11 @@ function startShop() {
           0,
           BALLERINA_HEAD_CENTER_Y_IN_PIXELS,
           BALLERINA_HEAD_RADIUS_IN_PIXELS,
-          "#ffe3ef",
+          "var(--personalization-art-pink-light)",
         );
         const slipper = svgNode(svg, "path");
         slipper.setAttribute("d", "M-10 12 Q0 18 12 10 L8 14 Q0 20 -8 14 Z");
-        slipper.setAttribute("fill", "#c9b8ef");
+        slipper.setAttribute("fill", "var(--personalization-accent-ballerina)");
         mark.appendChild(slipper);
         break;
       }
@@ -4103,7 +4161,7 @@ function startShop() {
         body.setAttribute("cy", "0");
         body.setAttribute("rx", "2.5");
         body.setAttribute("ry", "14");
-        body.setAttribute("fill", "#3a2430");
+        body.setAttribute("fill", "var(--color-neutral-340)");
         mark.appendChild(body);
         break;
       }
@@ -4111,7 +4169,7 @@ function startShop() {
     if (kind === PersonalizationThemeKind.Other) {
       const star = svgNode(svg, "path");
       star.setAttribute("d", copy.text.themeSvgDecorStarPath);
-      star.setAttribute("fill", "#e6b559");
+      star.setAttribute("fill", "var(--personalization-accent-princess)");
       mark.appendChild(star);
       const word = svgNode(svg, "text");
       word.setAttribute("class", "art-theme");
@@ -4120,14 +4178,14 @@ function startShop() {
       word.setAttribute("font-family", "Nunito, Trebuchet MS, sans-serif");
       word.setAttribute("font-size", "9");
       word.setAttribute("font-weight", "800");
-      word.setAttribute("fill", "#a83359");
+      word.setAttribute("fill", "var(--color-rose-530)");
       word.textContent = theme;
       mark.appendChild(word);
     }
     parent.appendChild(mark);
   }
   function addQuantityBubble(svg, state) {
-    const color = state.color || "#e2588a";
+    const color = state.color || "var(--color-rose-460)";
     const width = svg.viewBox.baseVal.width || ART_VIEWBOX_FALLBACK_IN_PIXELS;
     const anchor = svgNode(svg, "g");
     anchor.setAttribute("class", "art-quantity-anchor");
@@ -4136,7 +4194,7 @@ function startShop() {
     bubble.setAttribute("class", "art-quantity");
     const circle = svgNode(svg, "circle");
     circle.setAttribute("r", "26");
-    circle.setAttribute("fill", "#fffdfb");
+    circle.setAttribute("fill", "var(--color-neutral-110)");
     circle.setAttribute("stroke", color);
     circle.setAttribute("stroke-width", "3");
     const text = svgNode(svg, "text");
@@ -4194,7 +4252,7 @@ function startShop() {
     note.setAttribute("font-family", "Nunito, Trebuchet MS, sans-serif");
     note.setAttribute("font-size", "11");
     note.setAttribute("font-weight", "800");
-    note.setAttribute("fill", "#a83359");
+    note.setAttribute("fill", "var(--color-rose-530)");
     note.textContent = state.notes || "";
     note.setAttribute("display", state.notes ? "" : "none");
     group.appendChild(note);
@@ -5173,10 +5231,10 @@ function startShop() {
     track.dataset.looped = "1";
   });
   const SHEET_BACKGROUND = {
-    azul: "#24729e",
-    dourado: "#d2992f",
-    lilas: "#7a5ea7",
-    rosa: "#e2588a",
+    azul: "var(--color-sky-250)",
+    dourado: "var(--color-gold-310)",
+    lilas: "var(--color-lilac-400)",
+    rosa: "var(--color-rose-460)",
   };
   function chooseSheetSwatch(row, swatch, input) {
     if (!input) {
@@ -5316,7 +5374,7 @@ function startShop() {
     label.className = "color-custom";
     label.innerHTML = copy.text.customBackgroundColorInputHtml;
     row.appendChild(label);
-    row.style.setProperty("--picked", "#f9c3d6");
+    row.style.setProperty("--picked", "var(--color-rose-350)");
     const input = label.querySelector("input");
     const hexLabel = label.querySelector(".color-hex");
     const hidden =

@@ -12,14 +12,14 @@ export function readProductBackgroundHex(form: ParentNode): string {
     return activeColor.toLowerCase();
   }
   const input = row?.querySelector<HTMLInputElement>('input[type="color"]');
-  return (input?.value || "#e2588a").toLowerCase();
+  return (input?.value || "var(--color-accent)").toLowerCase();
 }
 
 export function readProductAccentHex(form: ParentNode): string {
   const picker = form.querySelector("[data-color-picker]");
   const named = form.querySelector<HTMLInputElement>("[name=person-color]");
   const input = picker?.querySelector<HTMLInputElement>('input[type="color"]') || named;
-  return (input?.value || "#e2588a").toLowerCase();
+  return (input?.value || "var(--color-accent)").toLowerCase();
 }
 
 export function syncProductPreviewColorVariables(form: ParentNode): void {
