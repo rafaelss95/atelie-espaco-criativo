@@ -17,6 +17,11 @@ const BOARD_COLORS = [
 ];
 
 function parseRgb(value) {
+  const srgbMatch = value.match(/color\(srgb ([^)]+)\)/u);
+  if (srgbMatch) {
+    const channels = srgbMatch[1].split(/\s+/u).map((part) => Number(part) * RGB_CHANNEL_MAX);
+    return { b: channels[2], g: channels[1], r: channels[0] };
+  }
   const match = value.match(/rgba?\(([^)]+)\)/u);
   if (!match) {
     return null;

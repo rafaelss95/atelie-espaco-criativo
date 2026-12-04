@@ -1,9 +1,5 @@
 import type { ColorPickerSwatch } from "#source/color-picker-presets.ts";
-import {
-  ColorPickerSwatchLabelKey,
-  catalogPreviewSwatches,
-  composerPrimarySwatches,
-} from "#source/color-picker-presets.ts";
+import { ColorPickerSwatchLabelKey, colorPickerSwatches } from "#source/color-picker-presets.ts";
 
 export enum StickerName {
   Balloon = "balloon",
@@ -46,11 +42,11 @@ function presetHex(
 }
 
 export const STICKER_TONE_HEX: Record<StickerTone, string> = {
-  [StickerTone.Azul]: presetHex(composerPrimarySwatches, ColorPickerSwatchLabelKey.ColorBlue),
-  [StickerTone.Dourado]: presetHex(composerPrimarySwatches, ColorPickerSwatchLabelKey.ColorGold),
-  [StickerTone.Lilas]: presetHex(composerPrimarySwatches, ColorPickerSwatchLabelKey.ColorLilac),
-  [StickerTone.Rosa]: presetHex(composerPrimarySwatches, ColorPickerSwatchLabelKey.ColorPink),
-  [StickerTone.Verde]: presetHex(catalogPreviewSwatches, ColorPickerSwatchLabelKey.ColorGreen),
+  [StickerTone.Azul]: presetHex(colorPickerSwatches, ColorPickerSwatchLabelKey.ColorBlue),
+  [StickerTone.Dourado]: presetHex(colorPickerSwatches, ColorPickerSwatchLabelKey.ColorGold),
+  [StickerTone.Lilas]: presetHex(colorPickerSwatches, ColorPickerSwatchLabelKey.ColorLilac),
+  [StickerTone.Rosa]: presetHex(colorPickerSwatches, ColorPickerSwatchLabelKey.ColorPink),
+  [StickerTone.Verde]: presetHex(colorPickerSwatches, ColorPickerSwatchLabelKey.ColorGreen),
 };
 export const STICKER_RIBBON_PROPERTIES = [
   "--sticker-ribbon-01",
@@ -148,4 +144,28 @@ export function stickerGraphicClass(tone: StickerTone | string): string {
 
 export function stickerRasterKey(type: string, tone: string): string {
   return `${type}:${tone}`;
+}
+
+let stickerInstanceCount = 0;
+
+export function nextStickerInstanceSuffix(): string {
+  stickerInstanceCount += 1;
+  return `sticker-${stickerInstanceCount}`;
+}
+
+export function uniquifyStickerSvgIds(svg: string, suffix: string): string {
+  const ids = [
+    ...new Set([...svg.matchAll(/\sid="([^"]+)"/gu)].flatMap((match) => match.slice(1))),
+  ].sort((left, right) => right.length - left.length);
+  let result = svg;
+  for (const id of ids) {
+    const unique = `${id}-${suffix}`;
+    result = result
+      .replaceAll(`id="${id}"`, `id="${unique}"`)
+      .replaceAll(`url(#${id})`, `url(#${unique})`)
+      .replaceAll(`url("#${id}")`, `url("#${unique}")`)
+      .replaceAll(`url('#${id}')`, `url('#${unique}')`)
+      .replaceAll(`href="#${id}"`, `href="#${unique}"`);
+  }
+  return result;
 }

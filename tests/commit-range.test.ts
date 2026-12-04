@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import type { CommandOutput, CommandRunner } from "#source/checks/commit-range.ts";
 import {
   commandOutputFromError,
+  COMMIT_RANGE_BASE_SHA,
   commitRangeProblems,
   gitCommandRunner,
 } from "#source/checks/commit-range.ts";
@@ -24,7 +25,7 @@ describe("commit range", () => {
   });
   test("reports a failed git read", () => {
     expect(commitRangeProblems(runner({ status: 1, stdout: "" }))).toEqual([
-      "Could not read commits from origin/main to HEAD.",
+      `Could not read commits from ${COMMIT_RANGE_BASE_SHA} to HEAD.`,
     ]);
   });
   test("reads command failures without treating them as success", () => {
@@ -42,6 +43,21 @@ describe("commit range", () => {
     const parent = { status: PARENT_PROCESS_STATUS, stdout: "from-parent" };
     const child: object = Object.create(parent);
     expect(commandOutputFromError(child)).toEqual({ status: 1, stdout: "" });
+  });
+  test("starts the range after the fixed base commit", () => {
+    const calls: (readonly string[])[] = [];
+    const recording: CommandRunner = (command) => {
+      calls.push(command);
+      return { status: 0, stdout: "" };
+    };
+    expect(commitRangeProblems(recording)).toEqual([]);
+    expect(calls).toEqual([
+      ["git", "log", "--no-merges", "--format=%s", `${COMMIT_RANGE_BASE_SHA}..HEAD`],
+    ]);
+    expect(
+      gitCommandRunner(["git", "merge-base", "--is-ancestor", COMMIT_RANGE_BASE_SHA, "HEAD"])
+        .status,
+    ).toBe(0);
   });
   test("runs git", () => {
     expect(gitCommandRunner([]).status).toBe(1);

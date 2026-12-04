@@ -1,7 +1,7 @@
 import { isMarkupFile } from "#source/checks/file-kinds.ts";
 
 const skipLink = "skip-link";
-const allowedHashHrefs = new Set(["#content", "/#about", "/#feedback", "/#theme-board"]);
+const allowedHashHrefs = new Set(["#content", "/#about", "/#faq", "/#feedback", "/#theme-board"]);
 
 export function hrefProblems(filePath: string, text: string): readonly string[] {
   if (!isMarkupFile(filePath)) {

@@ -1,4 +1,5 @@
 ---
+import SiteNavigation from "#components/SiteNavigation.astro";
 import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
 import CatalogProductColorPicker from "#components/CatalogProductColorPicker.astro";
 import MobileFloatChrome from "#components/MobileFloatChrome.astro";
@@ -58,47 +59,32 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
       <MenuHeaderIconButton />
       <div class="navigation-end">
         <span aria-controls="site-navigation" hidden=""></span>
-        <nav
-          aria-label={copy.text.mainNavigationAriaLabel}
-          class="site-navigation"
-          id="site-navigation"
-        >
-          <a aria-current="page" data-active="" href="/catalogo.html">
-            {copy.text.catalogNavLabel}
-          </a>
-          <a data-scroll="theme-board" href="/#theme-board">
-            {copy.text.buildYourThemeNavLabel}
-          </a>
-          <a data-scroll="feedback" href="/#feedback">
-            {copy.text.feedbacksNavLabel}
-          </a>
-          <a data-scroll="about" href="/#about">
-            {copy.text.aboutUsNavLabel}
-          </a>
-        </nav>
-        <ShopeeSealLink />
-        <button
-          aria-checked="false"
-          aria-label={copy.text.lightModeLabel}
-          class="theme-toggle"
-          data-part="theme-toggle"
-          role="switch"
-          type="button"
-        >
-          <span aria-hidden="true" class="theme-track">
-            <span class="theme-knob"></span>
-          </span>
-          <span class="theme-switch-label">
-            <span class="theme-label-light">{copy.text.lightModeLabel}</span>
-            <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
-          </span>
-        </button>
-        <WhatsAppButton
-          ariaLabel={copy.text.orderOnWhatsAppNavButton}
-          href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayout.Header}
-        />
-        <CartHeaderIconButton />
+        <SiteNavigation catalogIsCurrent />
+        <div class="header-actions">
+          <ShopeeSealLink />
+          <button
+            aria-checked="false"
+            aria-label={copy.text.lightModeLabel}
+            class="theme-toggle"
+            data-part="theme-toggle"
+            role="switch"
+            type="button"
+          >
+            <span aria-hidden="true" class="theme-track">
+              <span class="theme-knob"></span>
+            </span>
+            <span class="theme-switch-label">
+              <span class="theme-label-light">{copy.text.lightModeLabel}</span>
+              <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
+            </span>
+          </button>
+          <WhatsAppButton
+            ariaLabel={copy.text.orderOnWhatsAppNavButton}
+            href={whatsappSiteOrderHref()}
+            layout={WhatsAppButtonLayout.Header}
+          />
+          <CartHeaderIconButton />
+        </div>
       </div>
     </div>
   </header>

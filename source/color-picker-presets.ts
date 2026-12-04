@@ -10,12 +10,14 @@ export enum ColorPickerPreset {
   CatalogPreview = "catalog-preview",
   ComposerBackground = "composer-background",
   ComposerPrimary = "composer-primary",
+  ProductBackground = "product-background",
   ProductPrimary = "product-primary",
 }
 
 export enum ColorPickerSwatchLabelKey {
   BackgroundBlueLabel = "backgroundBlueLabel",
   BackgroundGoldLabel = "backgroundGoldLabel",
+  BackgroundGreenLabel = "backgroundGreenLabel",
   BackgroundLilacLabel = "backgroundLilacLabel",
   BackgroundPinkLabel = "backgroundPinkLabel",
   ColorBlue = "colorBlue",
@@ -30,6 +32,7 @@ export enum ComposerBackgroundKey {
   Dourado = "dourado",
   Lilas = "lilas",
   Rosa = "rosa",
+  Verde = "verde",
 }
 
 export type ColorPickerSwatch = {
@@ -39,35 +42,40 @@ export type ColorPickerSwatch = {
   hex: string;
 };
 
-export const catalogPreviewSwatches: readonly ColorPickerSwatch[] = [
+export const colorPickerSwatches: readonly ColorPickerSwatch[] = [
   {
     ariaLabelKey: ColorPickerSwatchLabelKey.ColorPink,
+    backgroundKey: ComposerBackgroundKey.Rosa,
     catalogSwatchKey: CatalogSwatchKey.Four,
     hex: "#e2588a",
   },
   {
     ariaLabelKey: ColorPickerSwatchLabelKey.ColorBlue,
+    backgroundKey: ComposerBackgroundKey.Azul,
     catalogSwatchKey: CatalogSwatchKey.Five,
     hex: "#24729e",
   },
   {
     ariaLabelKey: ColorPickerSwatchLabelKey.ColorGreen,
+    backgroundKey: ComposerBackgroundKey.Verde,
     catalogSwatchKey: CatalogSwatchKey.Six,
     hex: "#2f9d6a",
   },
   {
     ariaLabelKey: ColorPickerSwatchLabelKey.ColorLilac,
+    backgroundKey: ComposerBackgroundKey.Lilas,
     catalogSwatchKey: CatalogSwatchKey.Seven,
     hex: "#7a5ea7",
   },
   {
     ariaLabelKey: ColorPickerSwatchLabelKey.ColorGold,
+    backgroundKey: ComposerBackgroundKey.Dourado,
     catalogSwatchKey: CatalogSwatchKey.Eight,
     hex: "#d2992f",
   },
 ];
 
-export const composerBackgroundSwatches: readonly ColorPickerSwatch[] = [
+export const colorPickerBackgroundSwatches: readonly ColorPickerSwatch[] = [
   {
     ariaLabelKey: ColorPickerSwatchLabelKey.BackgroundPinkLabel,
     backgroundKey: ComposerBackgroundKey.Rosa,
@@ -79,20 +87,18 @@ export const composerBackgroundSwatches: readonly ColorPickerSwatch[] = [
     hex: "#24729e",
   },
   {
-    ariaLabelKey: ColorPickerSwatchLabelKey.BackgroundGoldLabel,
-    backgroundKey: ComposerBackgroundKey.Dourado,
-    hex: "#d2992f",
+    ariaLabelKey: ColorPickerSwatchLabelKey.BackgroundGreenLabel,
+    backgroundKey: ComposerBackgroundKey.Verde,
+    hex: "#2f9d6a",
   },
   {
     ariaLabelKey: ColorPickerSwatchLabelKey.BackgroundLilacLabel,
     backgroundKey: ComposerBackgroundKey.Lilas,
     hex: "#7a5ea7",
   },
-];
-
-export const composerPrimarySwatches: readonly ColorPickerSwatch[] = [
-  { ariaLabelKey: ColorPickerSwatchLabelKey.ColorPink, hex: "#e2588a" },
-  { ariaLabelKey: ColorPickerSwatchLabelKey.ColorBlue, hex: "#24729e" },
-  { ariaLabelKey: ColorPickerSwatchLabelKey.ColorGold, hex: "#d2992f" },
-  { ariaLabelKey: ColorPickerSwatchLabelKey.ColorLilac, hex: "#7a5ea7" },
+  {
+    ariaLabelKey: ColorPickerSwatchLabelKey.BackgroundGoldLabel,
+    backgroundKey: ComposerBackgroundKey.Dourado,
+    hex: "#d2992f",
+  },
 ];

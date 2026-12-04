@@ -29,11 +29,14 @@ import { productIdForRouteSlug } from "#source/products.ts";
 import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
 import {
   STICKER_PAINT_PROPERTIES,
+  STICKER_TONE_HEX,
+  nextStickerInstanceSuffix,
   resolveStickerPaintColor,
   stickerAssetPath,
   stickerColorControlKey,
   stickerGraphicClass,
   stickerRasterKey,
+  uniquifyStickerSvgIds,
 } from "#source/stickers.ts";
 import { store } from "#source/store.ts";
 
@@ -57,7 +60,11 @@ const BUTTERFLY_WING_LAYOUTS = [
     x: BUTTERFLY_WING_LEFT_BACK_X_IN_PIXELS,
     y: 0,
   },
-  { fill: "var(--color-rose-460)", x: BUTTERFLY_WING_RIGHT_BACK_X_IN_PIXELS, y: 0 },
+  {
+    fill: "var(--color-rose-460)",
+    x: BUTTERFLY_WING_RIGHT_BACK_X_IN_PIXELS,
+    y: 0,
+  },
   {
     fill: "var(--personalization-accent-unicorn)",
     x: BUTTERFLY_WING_LEFT_FRONT_X_IN_PIXELS,
@@ -112,6 +119,7 @@ const DATE_PART_DIGIT_COUNT = 2;
 const DINO_EYE_RADIUS_IN_PIXELS = 1.3;
 const DINO_EYE_X_IN_PIXELS = 8;
 const DISCOUNT_RATE_IN_PERCENT = 95;
+const DOWNLOAD_URL_REVOKE_DELAY_IN_MILLISECONDS = 1000;
 const DRAG_CLICK_LOCK_IN_MILLISECONDS = 450;
 const TOUCH_DRAG_HOLD_IN_MILLISECONDS = 180;
 const DRAG_PREVIEW_FALLBACK_IN_PIXELS = 48;
@@ -133,18 +141,9 @@ const FLY_MINIMUM_SIZE_IN_PIXELS = 2;
 const FLY_TO_CART_DURATION_IN_MILLISECONDS = 980;
 const FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS = 900;
 const FULL_CIRCLE_IN_DEGREES = 360;
-const GARDEN_CENTER_RADIUS_IN_PIXELS = 2;
-const GARDEN_CENTER_Y_IN_PIXELS = -2;
-const GARDEN_LEAF_DROP_IN_PIXELS = 6;
-const GARDEN_LEAF_RADIUS_IN_PIXELS = 2.2;
-const GARDEN_LEFT_X_IN_PIXELS = -16;
-const GARDEN_LEFT_Y_IN_PIXELS = 2;
-const GARDEN_PETAL_OFFSET_IN_PIXELS = 4;
-const GARDEN_PETAL_RADIUS_IN_PIXELS = 3.2;
-const GARDEN_RIGHT_X_IN_PIXELS = 16;
-const GARDEN_RIGHT_Y_IN_PIXELS = 3;
 const GENDER_LIGHTNESS_LIMIT = 0.9;
 const GENDER_SATURATION_LIMIT = 0.2;
+const GOLD_HUE_IN_DEGREES = 39;
 const GREEN_HUE_IN_DEGREES = 152;
 const GREEN_HUE_MAXIMUM_IN_DEGREES = 165;
 const GREEN_HUE_MINIMUM_IN_DEGREES = 70;
@@ -699,7 +698,10 @@ function startShop() {
             revealObserver.unobserve(element);
           });
       },
-      { rootMargin: copy.text.clipboardInsetShadow, threshold: REVEAL_VISIBILITY_RATIO },
+      {
+        rootMargin: copy.text.clipboardInsetShadow,
+        threshold: REVEAL_VISIBILITY_RATIO,
+      },
     );
     revealElements.forEach((element) => revealObserver.observe(element));
     document
@@ -885,14 +887,17 @@ function startShop() {
       setStickerTone(graphic, tone);
       void loadStickerSvg(type)
         .then((markup) => {
-          graphic.innerHTML = resolveStickerSvg(markup, tone);
+          graphic.innerHTML = uniquifyStickerSvgIds(
+            resolveStickerSvg(markup, tone),
+            nextStickerInstanceSuffix(),
+          );
         })
         .catch(() => {});
     }
     function mountStickerGraphic(graphic, type) {
       void loadStickerSvg(type)
         .then((svg) => {
-          graphic.innerHTML = svg;
+          graphic.innerHTML = uniquifyStickerSvgIds(svg, nextStickerInstanceSuffix());
         })
         .catch(() => {});
     }
@@ -1047,7 +1052,10 @@ function startShop() {
       }
       hideFixedTip(button);
     });
-    window.addEventListener("scroll", placeFixedTip, { capture: true, passive: true });
+    window.addEventListener("scroll", placeFixedTip, {
+      capture: true,
+      passive: true,
+    });
     window.addEventListener("resize", placeFixedTip);
     function chosenItems() {
       return items.filter((item) => selectedIds.has(item.id));
@@ -1118,6 +1126,21 @@ function startShop() {
         swatch.toggleAttribute("data-active", on);
         swatch.setAttribute("aria-pressed", String(on));
       });
+      const primaryPicker = document.querySelector("[data-part='composer-color-row']");
+      const primaryCustom = primaryPicker && primaryPicker.querySelector(".color-custom");
+      if (primaryCustom) {
+        const anyPresetActive = primaryPicker.querySelector(".color-dot[data-active]") != null;
+        const activeText = active == null ? "" : String(active).toLowerCase();
+        const primaryHex = colorToHex(STICKER_TONE_HEX[activeText] || activeText);
+        primaryCustom.toggleAttribute("data-active", active != null && !anyPresetActive);
+        if (active != null) {
+          primaryCustom.setAttribute("data-tip", primaryHex.toUpperCase());
+          const primaryHexLabel = primaryCustom.querySelector(".color-hex");
+          if (primaryHexLabel) {
+            primaryHexLabel.textContent = primaryHex.toUpperCase();
+          }
+        }
+      }
       if (colorHint) {
         let hintText = HINT_ALL;
         if (chosen.length > 1) {
@@ -1450,6 +1473,26 @@ function startShop() {
       syncComposerActions();
       primeStageRasters();
     }
+    const composerRoot = composerStage.closest(".composer");
+    function syncComposerElementColor(paint) {
+      if (!(composerRoot instanceof HTMLElement)) {
+        return;
+      }
+      if (paint.startsWith("#")) {
+        composerRoot.style.setProperty("--composer-element-hex", paint);
+      } else {
+        composerRoot.style.removeProperty("--composer-element-hex");
+      }
+      composerRoot.dataset.elementColor = paint.startsWith("#") ? "custom" : paint;
+    }
+    function paintStickerPalette(paint) {
+      stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
+        const graphic = button.querySelector(".sticker-graphic");
+        if (graphic && button.dataset.type) {
+          paintPaletteStickerGraphic(graphic, button.dataset.type, paint);
+        }
+      });
+    }
     function applyElementColor(color) {
       const paint = resolveStickerPaintColor(color);
       const chosen = chosenItems();
@@ -1457,19 +1500,11 @@ function startShop() {
       if (targets.length) {
         snapshot();
       }
-      if (chosen.length) {
-        chosen.forEach((target) => applyItemColor(target, paint));
-      } else {
-        elementColor = paint;
-        composerStage.dataset.elcolor = paint;
-        stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
-          const graphic = button.querySelector(".sticker-graphic");
-          if (graphic && button.dataset.type) {
-            paintPaletteStickerGraphic(graphic, button.dataset.type, paint);
-          }
-        });
-        items.forEach((item) => applyItemColor(item, paint));
-      }
+      elementColor = paint;
+      composerStage.dataset.elcolor = paint;
+      syncComposerElementColor(paint);
+      paintStickerPalette(paint);
+      targets.forEach((target) => applyItemColor(target, paint));
       syncColorControls();
       updateSend();
       syncComposerActions();
@@ -1911,8 +1946,13 @@ function startShop() {
             });
           swatch.setAttribute("data-active", "");
           swatch.setAttribute("aria-pressed", "true");
+          syncCustomSwatchState(
+            swatch.closest("[data-part='composer-background-row']"),
+            swatch.dataset.color,
+          );
           composerStage.dataset.background =
             swatch.dataset.background || nearestStageBackground(swatch.dataset.color);
+          composerStage.removeAttribute("data-custom-background");
           const custom = document.querySelector(
             "[data-part='composer-background-row'] input[type=color]",
           );
@@ -1952,6 +1992,8 @@ function startShop() {
           });
         composerStage.dataset.background = nearestStageBackground(value);
         composerStage.style.setProperty("--stage-custom", value);
+        composerStage.setAttribute("data-custom-background", "");
+        syncCustomSwatchState(event.target.closest("[data-part='composer-background-row']"), value);
         updateSend();
       });
     function nearestStageBackground(hex) {
@@ -1961,6 +2003,7 @@ function startShop() {
       }
       const names = {
         azul: BLUE_HUE_IN_DEGREES,
+        dourado: GOLD_HUE_IN_DEGREES,
         lilas: LILAC_HUE_IN_DEGREES,
         rosa: ROSE_HUE_IN_DEGREES,
         verde: GREEN_HUE_IN_DEGREES,
@@ -2063,7 +2106,7 @@ function startShop() {
       },
       light: {
         azul: ["var(--color-sky-100)", "var(--color-sky-150)", "var(--color-sky-190)"],
-        dourado: ["var(--color-gold-100)", "var(--color-gold-150)", "var(--color-gold-200)"],
+        dourado: ["var(--color-gold-140)", "var(--color-gold-210)", "var(--color-gold-240)"],
         lilas: ["var(--color-lilac-100)", "var(--color-lilac-250)", "var(--color-lilac-300)"],
         rosa: ["var(--color-rose-100)", "var(--color-rose-180)", "var(--color-rose-350)"],
         verde: ["var(--color-mint-100)", "var(--color-mint-130)", "var(--color-mint-140)"],
@@ -2078,9 +2121,9 @@ function startShop() {
       const cy = height * WASH_CENTER_Y_RATIO;
       const radius = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy));
       const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-      gradient.addColorStop(0, stops[0]);
-      gradient.addColorStop(WASH_COLOR_STOP, stops[1]);
-      gradient.addColorStop(1, stops[2]);
+      gradient.addColorStop(0, resolveCanvasColor(stops[0]));
+      gradient.addColorStop(WASH_COLOR_STOP, resolveCanvasColor(stops[1]));
+      gradient.addColorStop(1, resolveCanvasColor(stops[2]));
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
     }
@@ -2214,12 +2257,23 @@ function startShop() {
       return canvas;
     }
     function saveCanvasFile(canvas) {
-      const link = document.createElement("a");
-      link.download = copy.text.themeBoardDownloadFilename;
-      link.href = canvas.toDataURL("image/png");
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          setDownloadStatus(copy.text.imageGenerationFailedToast);
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.download = copy.text.themeBoardDownloadFilename;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(
+          () => URL.revokeObjectURL(url),
+          DOWNLOAD_URL_REVOKE_DELAY_IN_MILLISECONDS,
+        );
+      }, "image/png");
     }
     function setDownloadStatus(text) {
       const status = document.querySelector("[data-part='composer-download-status']");
@@ -2254,7 +2308,10 @@ function startShop() {
           handle = await window.showSaveFilePicker({
             suggestedName: copy.text.themeBoardDownloadFilename,
             types: [
-              { accept: { "image/png": [".png"] }, description: copy.text.pngImageMimeLabel },
+              {
+                accept: { "image/png": [".png"] },
+                description: copy.text.pngImageMimeLabel,
+              },
             ],
           });
         } catch (error) {
@@ -2307,6 +2364,36 @@ function startShop() {
     syncColorControls();
     updateSend();
     syncComposerActions();
+  }
+  function resolveCanvasColor(value) {
+    const match = /^var\((--[a-z0-9-]+)\)$/u.exec(value.trim());
+    if (!match) {
+      return value;
+    }
+    const resolved = getComputedStyle(document.documentElement).getPropertyValue(match[1]).trim();
+    return resolved.length > 0 ? resolved : value;
+  }
+  function normalizeColorToHex(resolved) {
+    const context = document.createElement("canvas").getContext("2d");
+    if (context == null || resolved.length === 0) {
+      return "";
+    }
+    const sentinel = resolveCanvasColor("var(--color-mint-100)");
+    context.fillStyle = sentinel;
+    context.fillStyle = resolved;
+    const normalized = String(context.fillStyle);
+    if (normalized === sentinel && resolved.toLowerCase() !== sentinel.toLowerCase()) {
+      return "";
+    }
+    return normalized.startsWith("rgb") ? "" : normalized.toUpperCase();
+  }
+  function colorToHex(value) {
+    const resolved = resolveCanvasColor(String(value || "")).trim();
+    const hex = normalizeColorToHex(resolved);
+    if (hex.length > 0) {
+      return hex;
+    }
+    return normalizeColorToHex(resolveCanvasColor("var(--color-rose-460)"));
   }
   const faqItems = [...document.querySelectorAll(".faq-item")];
   const closeFaq = new Map();
@@ -2366,8 +2453,14 @@ function startShop() {
       );
       content.animate(
         expanded
-          ? { opacity: [0, 1], transform: ["translateY(-6px)", "translateY(0)"] }
-          : { opacity: [1, 0], transform: ["translateY(0)", "translateY(-4px)"] },
+          ? {
+              opacity: [0, 1],
+              transform: ["translateY(-6px)", "translateY(0)"],
+            }
+          : {
+              opacity: [1, 0],
+              transform: ["translateY(0)", "translateY(-4px)"],
+            },
         expanded
           ? {
               delay: PANEL_CLOSE_DELAY_IN_MILLISECONDS,
@@ -2375,7 +2468,11 @@ function startShop() {
               easing: "ease-out",
               fill: "backwards",
             }
-          : { duration: PANEL_EXIT_DURATION_IN_MILLISECONDS, easing: "ease-in", fill: "forwards" },
+          : {
+              duration: PANEL_EXIT_DURATION_IN_MILLISECONDS,
+              easing: "ease-in",
+              fill: "forwards",
+            },
       );
       running.onfinish = finish;
     };
@@ -3758,7 +3855,10 @@ function startShop() {
       return src;
     }
   }
-  const GENDER_COLORS = { Menina: "var(--color-rose-460)", Menino: "var(--color-sky-250)" };
+  const GENDER_COLORS = {
+    Menina: "var(--color-rose-460)",
+    Menino: "var(--color-sky-250)",
+  };
   const GOLD_HEX = new Set([
     "var(--personalization-accent-princess)",
     "var(--personalization-art-gold-deep)",
@@ -3858,18 +3958,33 @@ function startShop() {
       }
     }
   }
+  function syncCustomSwatchState(picker, hex) {
+    const custom = picker.querySelector(".color-custom");
+    if (!custom) {
+      return;
+    }
+    const normalized = String(hex || "").toLowerCase();
+    const matchesPreset = [...picker.querySelectorAll(".color-dot")].some(
+      (dot) => (dot.dataset.color || "").toLowerCase() === normalized,
+    );
+    custom.toggleAttribute("data-active", !matchesPreset && normalized.length > 0);
+    if (normalized.length > 0) {
+      custom.setAttribute("data-tip", normalized.toUpperCase());
+    }
+  }
   function paintColorPicker(picker, hex, markTouched) {
     const input = picker.querySelector('input[type="color"]');
     if (!input) {
       return;
     }
-    const color = (hex || input.value || "var(--color-rose-460)").toLowerCase();
+    const color = colorToHex(hex || input.value || "var(--color-rose-460)");
     input.value = color;
     picker.style.setProperty("--picked", color);
     const hexLabel = picker.querySelector(".color-hex");
     if (hexLabel) {
       hexLabel.textContent = color.toUpperCase();
     }
+    syncCustomSwatchState(picker, color);
     picker.querySelectorAll(".color-dot").forEach((dot) => {
       const on = (dot.dataset.color || "").toLowerCase() === color;
       dot.toggleAttribute("data-active", on);
@@ -4094,70 +4209,6 @@ function startShop() {
     mark.setAttribute("data-kind", kind);
     mark.setAttribute("transform", `translate(0 ${BALLERINA_MARK_OFFSET_Y_IN_PIXELS}) scale(1.05)`);
     switch (kind) {
-      case PersonalizationThemeKind.Garden: {
-        [
-          [
-            GARDEN_LEFT_X_IN_PIXELS,
-            GARDEN_LEFT_Y_IN_PIXELS,
-            "var(--personalization-accent-dinosaur)",
-            "var(--color-rose-460)",
-          ],
-          [
-            0,
-            GARDEN_CENTER_Y_IN_PIXELS,
-            "var(--personalization-accent-garden)",
-            "var(--personalization-accent-butterfly)",
-          ],
-          [
-            GARDEN_RIGHT_X_IN_PIXELS,
-            GARDEN_RIGHT_Y_IN_PIXELS,
-            "var(--personalization-art-green-dark)",
-            "var(--color-gold-310)",
-          ],
-        ].forEach(([x, y, leaf, petal]) => {
-          addCircle(
-            svg,
-            mark,
-            x,
-            y + GARDEN_LEAF_DROP_IN_PIXELS,
-            GARDEN_LEAF_RADIUS_IN_PIXELS,
-            leaf,
-          );
-          addCircle(
-            svg,
-            mark,
-            x - GARDEN_PETAL_OFFSET_IN_PIXELS,
-            y,
-            GARDEN_PETAL_RADIUS_IN_PIXELS,
-            petal,
-          );
-          addCircle(
-            svg,
-            mark,
-            x + GARDEN_PETAL_OFFSET_IN_PIXELS,
-            y,
-            GARDEN_PETAL_RADIUS_IN_PIXELS,
-            petal,
-          );
-          addCircle(
-            svg,
-            mark,
-            x,
-            y - GARDEN_PETAL_OFFSET_IN_PIXELS,
-            GARDEN_PETAL_RADIUS_IN_PIXELS,
-            petal,
-          );
-          addCircle(
-            svg,
-            mark,
-            x,
-            y,
-            GARDEN_CENTER_RADIUS_IN_PIXELS,
-            "var(--personalization-art-gold-pale)",
-          );
-        });
-        break;
-      }
       case PersonalizationThemeKind.Princess: {
         const crown = svgNode(svg, "path");
         if (setThemePath(crown, "themeSvgMountainPath")) {
@@ -4655,8 +4706,16 @@ function startShop() {
     document.body.appendChild(ghost);
     const flight = ghost.animate(
       [
-        { offsetDistance: "0%", opacity: 1, transform: copy.text.themeIntroScaleRotate },
-        { offsetDistance: "55%", opacity: 1, transform: copy.text.themeIdleScaleRotate },
+        {
+          offsetDistance: "0%",
+          opacity: 1,
+          transform: copy.text.themeIntroScaleRotate,
+        },
+        {
+          offsetDistance: "55%",
+          opacity: 1,
+          transform: copy.text.themeIdleScaleRotate,
+        },
         {
           offsetDistance: "100%",
           opacity: FLY_END_OPACITY,
@@ -5389,19 +5448,13 @@ function startShop() {
     track.append(set, loopedSet);
     track.dataset.looped = "1";
   });
-  const SHEET_BACKGROUND = {
-    azul: "var(--color-sky-250)",
-    dourado: "var(--color-gold-310)",
-    lilas: "var(--color-lilac-400)",
-    rosa: "var(--color-rose-460)",
-  };
   function chooseSheetSwatch(row, swatch, input) {
     if (!input) {
       return;
     }
-    input.value = SHEET_BACKGROUND[swatch.dataset.background] || "";
+    input.value = swatch.dataset.color || "";
     input.dataset.touched = "1";
-    for (const other of row.querySelectorAll(".background-swatch")) {
+    for (const other of row.querySelectorAll(".color-dot")) {
       const on = other === swatch;
       other.toggleAttribute("data-active", on);
       other.setAttribute("aria-pressed", String(on));
@@ -5427,7 +5480,7 @@ function startShop() {
   document.querySelectorAll("[data-sheet-background]").forEach((row) => {
     const form = row.closest("form");
     const input = form?.querySelector("[name=person-background]");
-    row.querySelectorAll(".background-swatch").forEach((swatch) => {
+    row.querySelectorAll(".color-dot").forEach((swatch) => {
       swatch.addEventListener("click", () => {
         chooseSheetSwatch(row, swatch, input);
       });
@@ -5446,7 +5499,6 @@ function startShop() {
     const spaceAbove = rect.top;
     const spaceBelow = window.innerHeight - rect.bottom;
     const tipPosition = pageTipHost.getAttribute("data-tip-position");
-    const footerSocialHost = Boolean(pageTipHost.closest(".footer-social"));
     let above = tipPosition !== "bottom";
     if (
       pageTipHost.dataset.part === "cart-close" ||
@@ -5460,8 +5512,7 @@ function startShop() {
     } else if (
       !above &&
       spaceBelow < tipHeight + TIP_CLEARANCE_IN_PIXELS &&
-      spaceAbove >= tipHeight + TIP_CLEARANCE_IN_PIXELS &&
-      !(footerSocialHost && tipPosition === "bottom")
+      spaceAbove >= tipHeight + TIP_CLEARANCE_IN_PIXELS
     ) {
       above = true;
     }
@@ -5534,19 +5585,17 @@ function startShop() {
     pageTipHost = null;
     hideTipElement(pageTip);
   });
-  window.addEventListener("scroll", placePageTip, { capture: true, passive: true });
+  window.addEventListener("scroll", placePageTip, {
+    capture: true,
+    passive: true,
+  });
   document.querySelectorAll("[data-sheet-background]").forEach((row) => {
     row.setAttribute("data-picker", "");
-    if (row.querySelector('input[type="color"]')) {
+    const input = row.querySelector('input[type="color"]');
+    const hexLabel = row.querySelector(".color-hex");
+    if (!input) {
       return;
     }
-    const label = document.createElement("label");
-    label.className = "color-custom";
-    label.innerHTML = copy.text.customBackgroundColorInputHtml;
-    row.appendChild(label);
-    row.style.setProperty("--picked", "var(--color-rose-350)");
-    const input = label.querySelector("input");
-    const hexLabel = label.querySelector(".color-hex");
     const hidden =
       row.parentElement?.querySelector("[name=person-background]") ||
       row.closest("form")?.querySelector("[name=person-background]");
@@ -5561,7 +5610,7 @@ function startShop() {
       }
       hidden.value = color;
       hidden.dataset.touched = "1";
-      row.querySelectorAll(".background-swatch").forEach((swatch) => {
+      row.querySelectorAll(".color-dot").forEach((swatch) => {
         swatch.removeAttribute("data-active");
         swatch.setAttribute("aria-pressed", "false");
       });

@@ -8,7 +8,14 @@ export type CommandOutput = {
 
 export type CommandRunner = (command: readonly string[]) => CommandOutput;
 
-const commitLogCommand = ["git", "log", "--no-merges", "--format=%s", "origin/main..HEAD"] as const;
+export const COMMIT_RANGE_BASE_SHA = "8b0d6803e208fa20c8ecf3be11d406b649723662";
+const commitLogCommand = [
+  "git",
+  "log",
+  "--no-merges",
+  "--format=%s",
+  `${COMMIT_RANGE_BASE_SHA}..HEAD`,
+] as const;
 
 export function commandOutputFromError(error: unknown): CommandOutput {
   if (typeof error !== "object" || error == null || !("status" in error)) {
@@ -41,7 +48,7 @@ export function gitCommandRunner(command: readonly string[]): CommandOutput {
 export function commitRangeProblems(runner: CommandRunner): readonly string[] {
   const result = runner(commitLogCommand);
   if (result.status !== 0) {
-    return ["Could not read commits from origin/main to HEAD."];
+    return [`Could not read commits from ${COMMIT_RANGE_BASE_SHA} to HEAD.`];
   }
   const invalid: string[] = [];
   for (const line of result.stdout.split("\n")) {

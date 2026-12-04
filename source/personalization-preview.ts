@@ -64,9 +64,6 @@ export function themeAccentColor(kind: PersonalizationThemeKind | "", accentColo
     case PersonalizationThemeKind.Dinosaur: {
       return "var(--personalization-accent-dinosaur)";
     }
-    case PersonalizationThemeKind.Garden: {
-      return "var(--personalization-accent-garden)";
-    }
     case PersonalizationThemeKind.Hero: {
       return "var(--personalization-accent-hero)";
     }

@@ -2,7 +2,8 @@
 import DisabledTooltip from "#components/DisabledTooltip.astro";
 import FieldActionRow from "#components/FieldActionRow.astro";
 import IconButton from "#components/IconButton.astro";
-import WhatsAppGlyph from "#components/WhatsAppGlyph.astro";
+import WhatsAppButton from "#components/WhatsAppButton.astro";
+import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 import {
   FieldActionRowActionType,
   FieldActionRowField,
@@ -96,15 +97,11 @@ import { copy } from "#source/copy.ts";
           describedBy="cart-send-reason"
           reason={copy.text.nothingInCartToSendToast}
         >
-          <a
-            class="button"
-            data-kind="whatsapp"
-            data-part="cart-send"
-            data-slot="send"
-          >
-            <WhatsAppGlyph />
-            {copy.text.orderOnWhatsAppCartButton}
-          </a>
+          <WhatsAppButton
+            layout={WhatsAppButtonLayout.Button}
+            partId="cart-send"
+            slotName="send"
+          />
         </DisabledTooltip>
       </div>
     </div>

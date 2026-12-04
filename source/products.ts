@@ -41,6 +41,10 @@ export function productIdForRouteSlug(routeSlug: string): ProductId | null {
   return null;
 }
 
+export function productCanonicalPagePath(productId: ProductId): string {
+  return `/produtos/${productRouteSlugById[productId]}`;
+}
+
 export function productPagePath(productId: ProductId): string {
-  return `/produtos/${productRouteSlugById[productId]}.html`;
+  return `${productCanonicalPagePath(productId)}.html`;
 }

@@ -5,14 +5,18 @@ type IconLabelLinkProperties = {
   linkClass?: string;
   rel?: string;
   target?: string;
+  tip?: string;
+  tipPosition?: string;
 };
 
-const { ariaLabel, href, linkClass, rel, target } =
+const { ariaLabel, href, linkClass, rel, target, tip, tipPosition } =
   Astro.props as IconLabelLinkProperties;
 ---
 <a
   aria-label={ariaLabel}
   class:list={["icon-label-link", linkClass]}
+  data-tip={tip}
+  data-tip-position={tipPosition}
   href={href}
   rel={rel}
   target={target}

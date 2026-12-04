@@ -27,7 +27,7 @@ test("home, catalog, product form, cart, coupon, freight, and WhatsApp", async (
   await page.getByLabel("Nome").fill("Helena");
   await page.getByLabel("Idade").fill("5 anos");
   await page.getByText("Menina", { exact: true }).click();
-  await page.getByText("Jardim", { exact: true }).click();
+  await page.getByText("Princesa", { exact: true }).click();
   await page.getByLabel("Data do evento").fill("02062027");
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   const cart = page.getByRole("dialog", { name: "Carrinho" });

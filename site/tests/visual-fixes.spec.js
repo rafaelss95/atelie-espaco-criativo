@@ -74,13 +74,11 @@ const VISUAL_BATCH_ARTIFACT_DIR = "/opt/cursor/artifacts";
 const PERSONALIZATION_PREVIEW_LONG_NAME = "Ana Beatriz Conceição Silva";
 const PERSONALIZATION_PREVIEW_AGE_VALUE = "3";
 const PERSONALIZATION_PREVIEW_MAX_NAME_LINES = 2;
-const PERSONALIZATION_PREVIEW_THEME_GARDEN_VALUE = "Jardim";
 const PERSONALIZATION_PREVIEW_THEME_HERO_VALUE = "Herói";
 const PERSONALIZATION_PREVIEW_THEME_PRINCESS_VALUE = "Princesa";
 const PERSONALIZATION_PREVIEW_THEME_SAFARI_VALUE = "Safari";
 const PERSONALIZATION_PREVIEW_THEME_BALLERINA_VALUE = "Bailarina";
 const PERSONALIZATION_PREVIEW_THEME_VALUES = [
-  PERSONALIZATION_PREVIEW_THEME_GARDEN_VALUE,
   PERSONALIZATION_PREVIEW_THEME_PRINCESS_VALUE,
   PERSONALIZATION_PREVIEW_THEME_SAFARI_VALUE,
   "Dinossauro",
@@ -1156,39 +1154,33 @@ function footerSingleRowMetrics(options) {
   const layoutToleranceInPixels = options.layoutToleranceInPixels;
   const rowCenterDivisor = options.rowCenterDivisor;
   const footer = document.querySelector(".footer");
-  const region = document.querySelector('[data-region="footer"]');
-  const footerStart = document.querySelector(".footer-start");
-  const footerSocial = document.querySelector(".footer .footer-social");
+  const region = document.querySelector("[data-region='footer']");
+  const message = document.querySelector(".footer .footer-message");
   const tagline = document.querySelector(".footer-tagline-line");
   const legalLine = document.querySelector(".footer-legal-line");
   const lockup = document.querySelector(".footer .brand-lockup");
   if (
     !footer?.hasAttribute("data-in") ||
     !region ||
-    !footerStart ||
-    !footerSocial ||
+    !message ||
     !tagline ||
     !legalLine ||
     !lockup
   ) {
     return { ok: false };
   }
-  const startRect = footerStart.getBoundingClientRect();
-  const socialRect = footerSocial.getBoundingClientRect();
-  const startCenter = startRect.top + startRect.height / rowCenterDivisor;
-  const socialCenter = socialRect.top + socialRect.height / rowCenterDivisor;
-  const rowAligned = Math.abs(startCenter - socialCenter) <= rowCenterToleranceInPixels;
+  const lockupRect = lockup.getBoundingClientRect();
+  const messageRect = message.getBoundingClientRect();
+  const lockupCenter = lockupRect.top + lockupRect.height / rowCenterDivisor;
+  const messageCenter = messageRect.top + messageRect.height / rowCenterDivisor;
+  const rowAligned = Math.abs(lockupCenter - messageCenter) <= rowCenterToleranceInPixels;
   const taglineRect = tagline.getBoundingClientRect();
   const legalRect = legalLine.getBoundingClientRect();
-  const lockupRect = lockup.getBoundingClientRect();
   const messageHasTwoLines =
     legalRect.top >= taglineRect.bottom - layoutToleranceInPixels &&
     taglineRect.height > 0 &&
     legalRect.height > 0;
-  const messageBesideLockup =
-    taglineRect.left >= lockupRect.right - layoutToleranceInPixels ||
-    tagline.closest(".footer-message")?.getBoundingClientRect().left >=
-      lockupRect.right - layoutToleranceInPixels;
+  const messageBesideLockup = messageRect.left >= lockupRect.right - layoutToleranceInPixels;
   const footerRect = footer.getBoundingClientRect();
   let maxRight = footerRect.left;
   for (const node of footer.querySelectorAll("*")) {
@@ -1200,10 +1192,26 @@ function footerSingleRowMetrics(options) {
   const overflowInPixels = maxRight - footerRect.right;
   const regionRect = region.getBoundingClientRect();
   const singleHorizontalRow =
-    regionRect.height <= Math.max(startRect.height, socialRect.height) + layoutToleranceInPixels;
+    regionRect.height <= Math.max(lockupRect.height, messageRect.height) + layoutToleranceInPixels;
   const messageStacked =
-    taglineRect.top >= lockupRect.bottom - layoutToleranceInPixels &&
-    taglineRect.left <= startRect.left + layoutToleranceInPixels;
+    messageRect.top >= lockupRect.bottom - layoutToleranceInPixels &&
+    messageRect.left <= lockupRect.left + layoutToleranceInPixels;
+  const messageTextRightAligned =
+    getComputedStyle(message).textAlign === "right" &&
+    Math.abs(taglineRect.right - messageRect.right) <= layoutToleranceInPixels &&
+    Math.abs(legalRect.right - messageRect.right) <= layoutToleranceInPixels;
+  const messageAtRegionRightEdge =
+    Math.abs(messageRect.right - regionRect.right) <= layoutToleranceInPixels;
+  const lockupAtRegionLeftEdge =
+    Math.abs(lockupRect.left - regionRect.left) <= layoutToleranceInPixels;
+  const instagramLinks = [...footer.querySelectorAll("a[href*='instagram']")];
+  const onlyInstagramLinkIsLockupHandle =
+    instagramLinks.length === 1 &&
+    lockup.contains(instagramLinks[0]) &&
+    instagramLinks[0].textContent.trim().startsWith("@");
+  const footerSocialIconButtonsAbsent =
+    footer.querySelectorAll(".footer-social, .footer-social a, a.instagram-social-link").length ===
+    0;
   const storeName = document.querySelector(".footer-store-name");
   let isStoreNameIntact = false;
   if (storeName) {
@@ -1212,16 +1220,17 @@ function footerSingleRowMetrics(options) {
     const lineHeight = parseFloat(storeStyle.lineHeight) || storeRect.height;
     isStoreNameIntact = storeRect.height <= lineHeight + layoutToleranceInPixels;
   }
-  const messageWidthSlackToleranceInPixels = layoutToleranceInPixels + layoutToleranceInPixels;
-  const messageFullWidth =
-    taglineRect.width >= startRect.width - messageWidthSlackToleranceInPixels;
   return {
+    footerSocialIconButtonsAbsent,
     isStoreNameIntact,
+    lockupAtRegionLeftEdge,
+    messageAtRegionRightEdge,
     messageBesideLockup,
-    messageFullWidth,
     messageHasTwoLines,
     messageStacked,
+    messageTextRightAligned,
     ok: true,
+    onlyInstagramLinkIsLockupHandle,
     rowAligned,
     singleHorizontalRow,
     withinHorizontalBounds: overflowInPixels <= layoutToleranceInPixels,
@@ -1355,7 +1364,7 @@ async function fillPersonalizationPreviewExample(page) {
     .getByRole("textbox", { name: copyNameLabelPattern })
     .fill(PERSONALIZATION_PREVIEW_LONG_NAME);
   await page.getByLabel(/Idade/i).fill(PERSONALIZATION_PREVIEW_AGE_VALUE);
-  await page.getByRole("radio", { name: PERSONALIZATION_PREVIEW_THEME_GARDEN_VALUE }).click();
+  await page.getByRole("radio", { name: PERSONALIZATION_PREVIEW_THEME_PRINCESS_VALUE }).click();
   await page.waitForTimeout(PERSONALIZATION_ART_WAIT_MS);
 }
 
@@ -1407,7 +1416,7 @@ async function scrollMainToBottom(page) {
 }
 
 test.describe("@visual-fixes", () => {
-  test("footer stays one horizontal row without overflow at 320, 390 and 1280", async ({
+  test("footer keeps lockup left and message right without Instagram icon at 320, 390 and 1280", async ({
     page,
   }) => {
     for (const width of [NARROW_WIDTH_IN_PIXELS, PHONE_WIDTH_IN_PIXELS, DESKTOP_WIDTH_IN_PIXELS]) {
@@ -1420,18 +1429,20 @@ test.describe("@visual-fixes", () => {
         rowCenterToleranceInPixels: FOOTER_ROW_CENTER_TOLERANCE_IN_PIXELS,
       });
       expect(layout.ok).toBe(true);
-      expect(layout.rowAligned).toBe(true);
       expect(layout.messageHasTwoLines).toBe(true);
-      expect(layout.singleHorizontalRow).toBe(true);
       expect(layout.withinHorizontalBounds).toBe(true);
+      expect(layout.footerSocialIconButtonsAbsent).toBe(true);
+      expect(layout.onlyInstagramLinkIsLockupHandle).toBe(true);
+      expect(layout.lockupAtRegionLeftEdge).toBe(true);
       if (width <= PHONE_WIDTH_IN_PIXELS) {
         expect(layout.messageStacked).toBe(true);
         expect(layout.isStoreNameIntact).toBe(true);
-        if (width === PHONE_WIDTH_IN_PIXELS) {
-          expect(layout.messageFullWidth).toBe(true);
-        }
       } else {
+        expect(layout.rowAligned).toBe(true);
+        expect(layout.singleHorizontalRow).toBe(true);
         expect(layout.messageBesideLockup).toBe(true);
+        expect(layout.messageTextRightAligned).toBe(true);
+        expect(layout.messageAtRegionRightEdge).toBe(true);
       }
     }
   });
@@ -1820,15 +1831,15 @@ test.describe("@visual-fixes", () => {
     expect(layout.isFullTextVisible).toBe(true);
     expect(layout.handleBelow).toBe(true);
   });
-  test("at 1024, 390 and 320 header controls follow baseline left-to-right order", async ({
+  test("at 1024, 390 and 320 header controls follow baseline left-to-right order with Shopee after the theme switch", async ({
     page,
   }) => {
     const selectorList = [
       ".header .brand-badge",
       ".header .menu-toggle",
-      ".header .shopee-seal",
-      ".header .cart-toggle",
       ".header .theme-toggle",
+      ".header .cart-toggle",
+      ".header .shopee-seal",
       ".header [data-slot='desktop-order']",
     ];
     for (const width of [

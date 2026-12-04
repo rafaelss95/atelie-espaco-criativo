@@ -405,11 +405,11 @@ test("a disabled button uses cursor not-allowed", async ({ page }) => {
 
 test("the product offers six themes", async ({ page }) => {
   await page.goto("/produtos/lousa-magica.html");
-  for (const name of ["Jardim", "Princesa", "Safari", "Dinossauro", "Unicórnio", "Herói"]) {
+  for (const name of ["Princesa", "Safari", "Dinossauro", "Unicórnio", "Herói", "Bailarina"]) {
     await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
   }
-  await page.getByText("Jardim", { exact: true }).first().click();
-  await expect(page.getByRole("radio", { name: "Jardim" })).toBeChecked();
+  await page.getByText("Princesa", { exact: true }).first().click();
+  await expect(page.getByRole("radio", { name: "Princesa" })).toBeChecked();
 });
 
 test("coupon and freight wait until the field is used", async ({ page }) => {

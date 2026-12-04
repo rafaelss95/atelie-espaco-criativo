@@ -256,6 +256,7 @@ const copySource = {
     backgroundBlueLabel: "Fundo azul",
     backgroundColorLabel: "Cor de fundo",
     backgroundGoldLabel: "Fundo dourado",
+    backgroundGreenLabel: "Fundo verde",
     backgroundLilacLabel: "Fundo lilás",
     backgroundPinkLabel: "Fundo rosa",
     baptismAndRevealSectionTitle: "Batizado & Chá Revelação",
@@ -307,6 +308,7 @@ const copySource = {
       "Escolha os elementos, arraste para a mesa e monte a composição do seu jeito. Depois envie a prévia para o nosso ",
     buildYourThemeTeamSuffix: ". Nossa equipe transforma em arte final.",
     buttonLinkEaseBezier: "button, a",
+    buyOnShopeeLabel: "Comprar na Shopee",
     cakeTableComboDifferentialDetail: " Qualquer tema sob medida",
     cakeTableComboFinishingDetail: " Fitas coordenadas + tags em camadas 3D",
     cakeTableComboPageTitle: "Combo Mesa Completa | Ateliê Espaço Criativo",
@@ -459,6 +461,7 @@ const copySource = {
       "Até 10 dias antes da entrega combinada, dá para cancelar e pedir a devolução. A gente devolve 30% da entrada. Se a arte já foi feita e aprovada, a entrada não volta.",
     faqCancellationQuestion: "E se a festa for cancelada?",
     faqEmoji: "❓ Dúvidas frequentes",
+    faqNavLabel: "Dúvidas frequentes",
     faqOrderAnswer:
       "Conta a data da festa e quais itens você quer. A gente manda o orçamento. O pedido só fica confirmado quando chega o comprovante do pagamento: orçamento não reserva a data. Depois desse pagamento, a gente envia um formulário com os dados para criar a arte.",
     faqOrderQuestion: "Como faço o pedido?",
@@ -473,7 +476,7 @@ const copySource = {
       "Sim. Valor e prazo do frete seguem o CEP. Pedido enviado pelos Correios é pago 100% antes. Depois que a caixa sai, atraso dos Correios não fica com a gente. Algumas caixas vão desmontadas, com fundo de encaixe e fáceis de montar.",
     faqShippingBrazilQuestion: "Vocês enviam para todo o Brasil?",
     faqStudioLocationAnswer:
-      "No Condomínio Eucaliptos, Avenida Tancredo Neves, 131, Ponto Novo, Aracaju, SE. A retirada é de segunda a sexta, com hora marcada, combinada na confirmação do pedido.",
+      "No Condomínio Eucaliptos, Avenida Tancredo Neves, 131, Ponto Novo, Aracaju, SE. {pickupSentence}",
     faqStudioLocationQuestion: "Onde fica o ateliê?",
     featuredBadge: "★ Destaque",
     featuredCollectionsFragment: " coleções em destaque",
@@ -819,7 +822,6 @@ const copySource = {
     themeElementStar: "Estrela",
     themeElementTeddyBear: "Ursinho",
     themeExitScaleRotate: "scale(0.1) rotate(4deg)",
-    themeGarden: "Jardim",
     themeHero: "Herói",
     themeIdleScaleRotate: "scale(0.55) rotate(-6deg)",
     themeIncreaseButtonHtml:
@@ -873,6 +875,7 @@ const copySource = {
     viewCatalogFooter: "Ver catálogo",
     viewCatalogLink: "Ver catálogo",
     viewCatalogLinkWithSpace: "Ver catálogo ",
+    viewFullCatalogLink: "Ver catálogo completo",
     viewInThisColor: "Ver nesta cor",
     viewThemeShowcase: "Ver Vitrine de Temas",
     wantThisKit: "Quero esse",

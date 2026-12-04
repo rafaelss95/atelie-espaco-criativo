@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const LOWERCASE_J_CODE_POINT = 106;
 const LOWERCASE_S_CODE_POINT = 115;
@@ -29,6 +29,9 @@ const files = execSync("git ls-files -z", { encoding: "buffer" })
 
 const problems: string[] = [];
 for (const file of files) {
+  if (!existsSync(file)) {
+    continue;
+  }
   const buffer = readFileSync(file);
   if (buffer.length === 0) {
     continue;

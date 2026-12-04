@@ -1,4 +1,5 @@
 ---
+import SiteNavigation from "#components/SiteNavigation.astro";
 import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
 import CartPanel from "#components/CartPanel.astro";
 import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
@@ -9,9 +10,17 @@ import InstagramProfileLink from "#components/InstagramProfileLink.astro";
 import ShopeeSealLink from "#components/ShopeeSealLink.astro";
 import MobileFloatChrome from "#components/MobileFloatChrome.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
+import ColorPicker from "#components/ColorPicker.astro";
 import ComposerStickerGrid from "#components/ComposerStickerGrid.astro";
+import HomeHighlightedProductCard from "#components/HomeHighlightedProductCard.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
+import {
+  colorPickerBackgroundSwatches,
+  colorPickerSwatches,
+  ColorPickerPreset,
+} from "#source/color-picker-presets.ts";
 import { copy } from "#source/copy.ts";
+import { homeHighlightedProductIds } from "#source/home-highlights.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
 import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
@@ -41,45 +50,32 @@ import {
       <MenuHeaderIconButton />
       <div class="navigation-end">
         <span aria-controls="site-navigation" hidden=""></span>
-        <nav
-          aria-label={copy.text.mainNavigationAriaLabel}
-          class="site-navigation"
-          id="site-navigation"
-        >
-          <a href="/catalogo.html">{copy.text.catalogNavLabel}</a>
-          <a data-scroll="theme-board" href="/#theme-board">
-            {copy.text.buildYourThemeNavLabel}
-          </a>
-          <a data-scroll="feedback" href="/#feedback">
-            {copy.text.feedbacksNavLabel}
-          </a>
-          <a data-scroll="about" href="/#about">
-            {copy.text.aboutUsNavLabel}
-          </a>
-        </nav>
-        <ShopeeSealLink />
-        <button
-          aria-checked="false"
-          aria-label={copy.text.lightModeLabel}
-          class="theme-toggle"
-          data-part="theme-toggle"
-          role="switch"
-          type="button"
-        >
-          <span aria-hidden="true" class="theme-track">
-            <span class="theme-knob"></span>
-          </span>
-          <span class="theme-switch-label">
-            <span class="theme-label-light">{copy.text.lightModeLabel}</span>
-            <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
-          </span>
-        </button>
-        <WhatsAppButton
-          ariaLabel={copy.text.orderOnWhatsAppNavButton}
-          href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayout.Header}
-        />
-        <CartHeaderIconButton />
+        <SiteNavigation />
+        <div class="header-actions">
+          <ShopeeSealLink />
+          <button
+            aria-checked="false"
+            aria-label={copy.text.lightModeLabel}
+            class="theme-toggle"
+            data-part="theme-toggle"
+            role="switch"
+            type="button"
+          >
+            <span aria-hidden="true" class="theme-track">
+              <span class="theme-knob"></span>
+            </span>
+            <span class="theme-switch-label">
+              <span class="theme-label-light">{copy.text.lightModeLabel}</span>
+              <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
+            </span>
+          </button>
+          <WhatsAppButton
+            ariaLabel={copy.text.orderOnWhatsAppNavButton}
+            href={whatsappSiteOrderHref()}
+            layout={WhatsAppButtonLayout.Header}
+          />
+          <CartHeaderIconButton />
+        </div>
       </div>
     </div>
   </header>
@@ -289,152 +285,21 @@ import {
           <p>{copy.text.fullPartyKitsDescription}</p>
         </div>
       </div>
-      <div class="home-catalog-grid">
-        <article class="home-kit" data-tone="girls">
-          <img
-            alt={copy.text.luxuryBoxIllustrationAlt}
-            height="400"
-            src="/assets/products/01-girls-luxury-kit.svg"
-            width="560"
-          />
-          <b>{copy.text.luxuryPartyKitTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="girls">
-          <img
-            alt={copy.text.littleBoxesImageAlt}
-            height="400"
-            src="/assets/products/02-girls-bags.svg"
-            width="560"
-          />
-          <b>{copy.text.partyBagsKitTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="boys">
-          <img
-            alt={copy.text.superPartyKitImageAlt}
-            height="400"
-            src="/assets/products/03-boys-adventure.svg"
-            width="560"
-          />
-          <b>{copy.text.adventurePartyKitTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="boys">
-          <img
-            alt={copy.text.designOption2ShowcaseIllustrationAlt}
-            height="400"
-            src="/assets/products/04-boys-combo.svg"
-            width="560"
-          />
-          <b>{copy.text.cakeTableComboTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="baptism">
-          <img
-            alt={copy.text.baptismKitCarouselImageAlt}
-            height="400"
-            src="/assets/products/05-baptism-kit.svg"
-            width="560"
-          />
-          <b>{copy.text.baptismKeepsakesTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="baptism">
-          <img
-            alt={copy.text.luxuryBoxIllustrationAlt}
-            height="400"
-            src="/assets/products/06-baptism-godparents.svg"
-            width="560"
-          />
-          <b>{copy.text.godparentInvitationBoxTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="gender-reveal">
-          <img
-            alt={copy.text.baptismKitCarouselImageAlt}
-            height="400"
-            src="/assets/products/07-gender-reveal.svg"
-            width="560"
-          />
-          <b>{copy.text.genderRevealBearsKitTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="kit">
-          <img
-            alt={copy.text.designOption2ShowcaseIllustrationAlt}
-            height="400"
-            src="/assets/products/08-assembly-kit.svg"
-            width="560"
-          />
-          <b>{copy.text.easyAssemblyKitTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="kit">
-          <img
-            alt={copy.text.superPartyKitImageAlt}
-            height="400"
-            src="/assets/products/09-super-kit.svg"
-            width="560"
-          />
-          <b>{copy.text.superPartyKitTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="kit">
-          <img
-            alt={copy.text.movieNightKitImageAlt}
-            height="400"
-            src="/assets/products/10-mini-cinema.svg"
-            width="560"
-          />
-          <b>{copy.text.movieNightKitTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="girls">
-          <img
-            alt={copy.text.ziplockBagImageAlt}
-            height="400"
-            src="/assets/products/11-ziplock.svg"
-            width="560"
-          />
-          <b>{copy.text.ziplockBagEmoji}</b>
-        </article>
-        <article class="home-kit" data-tone="boys">
-          <img
-            alt={copy.text.magicSlateImageAlt}
-            height="400"
-            src="/assets/products/12-magic-slate.svg"
-            width="560"
-          />
-          <b>{copy.text.magicSlateTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="kit">
-          <img
-            alt={copy.text.tubeImageAlt}
-            height="400"
-            src="/assets/products/13-party-tube.svg"
-            width="560"
-          />
-          <b>{copy.text.tubeProductName}</b>
-        </article>
-        <article class="home-kit" data-tone="boys">
-          <img
-            alt={copy.text.bucketFunKitImageAlt}
-            height="400"
-            src="/assets/products/14-bucket.svg"
-            width="560"
-          />
-          <b>{copy.text.bucketFunKitTitle}</b>
-        </article>
-        <article class="home-kit" data-tone="girls">
-          <img
-            alt={copy.text.littleBoxesImageAlt}
-            height="400"
-            src="/assets/products/15-small-boxes.svg"
-            width="560"
-          />
-          <b>{copy.text.littleBoxesProductName}</b>
-        </article>
-        <article class="home-kit" data-tone="kit">
-          <img
-            alt={copy.text.instagramFilterProductTitle}
-            height="400"
-            src="/assets/products/16-filters.svg"
-            width="560"
-          />
-          <b>{copy.text.instagramFiltersTitle}</b>
-        </article>
+      <div class="home-catalog-grid" data-part="home-highlights">
+        {homeHighlightedProductIds.map((productId) => (
+          <HomeHighlightedProductCard productId={productId} />
+        ))}
       </div>
+      <p class="home-catalog-more">
+        <a
+          class="button"
+          data-kind="secondary"
+          data-part="home-catalog-link"
+          href="/catalogo"
+        >
+          {copy.text.viewFullCatalogLink}
+        </a>
+      </p>
     </section>
     <section
       class="composer-section"
@@ -467,120 +332,32 @@ import {
         </div>
         <div class="composer-badge">{copy.text.madeByYouFinishedByUs}</div>
       </div>
-      <div class="composer">
+      <div class="composer" data-element-color="rosa">
         <div class="composer-block" data-block="stickers">
           <h3>{copy.text.touchOrDragElements}</h3>
           <p class="composer-hint">{copy.text.dragToBoardInstructions}</p>
           <div class="tone-pair">
             <div>
               <h3>{copy.text.backgroundColorLabel}</h3>
-              <div
-                aria-label={copy.text.backgroundColorLabel}
-                class="color-picker"
-                data-color-picker=""
-                data-composer-background=""
-                data-part="composer-background-row"
-                data-picker=""
-                role="group"
-              >
-                <button
-                  aria-label={copy.text.backgroundPinkLabel}
-                  aria-pressed="true"
-                  class="color-dot"
-                  data-active=""
-                  data-background="rosa"
-                  data-color="#e2588a"
-                  type="button"
-                ></button>
-                <button
-                  aria-label={copy.text.backgroundBlueLabel}
-                  aria-pressed="false"
-                  class="color-dot"
-                  data-background="azul"
-                  data-color="#24729e"
-                  type="button"
-                ></button>
-                <button
-                  aria-label={copy.text.backgroundGoldLabel}
-                  aria-pressed="false"
-                  class="color-dot"
-                  data-background="dourado"
-                  data-color="#d2992f"
-                  type="button"
-                ></button>
-                <button
-                  aria-label={copy.text.backgroundLilacLabel}
-                  aria-pressed="false"
-                  class="color-dot"
-                  data-background="lilas"
-                  data-color="#7a5ea7"
-                  type="button"
-                ></button>
-                <label class="color-custom">
-                  <input
-                    aria-label={copy.text.customBackgroundColorLabel}
-                    type="color"
-                    value="#e2588a"
-                  />
-                  <span aria-hidden="true" class="color-custom-face"></span>
-                  <span class="color-hex">
-                    {copy.text.defaultPrimaryColorHex}
-                  </span>
-                </label>
-              </div>
+              <ColorPicker
+                ariaLabel={copy.text.backgroundColorLabel}
+                customInputAriaLabel={copy.text.customBackgroundColorLabel}
+                dataPart="composer-background-row"
+                defaultHex={copy.text.defaultPrimaryColorHex}
+                preset={ColorPickerPreset.ComposerBackground}
+                swatches={colorPickerBackgroundSwatches}
+              />
             </div>
             <div>
               <h3>{copy.text.primaryColorLabel}</h3>
-              <div
-                aria-label={copy.text.primaryColorLabel}
-                class="color-picker"
-                data-color-picker=""
-                data-composer-color=""
-                data-part="composer-color-row"
-                data-picker=""
-                role="group"
-              >
-                <button
-                  aria-label={copy.text.colorPink}
-                  aria-pressed="true"
-                  class="color-dot"
-                  data-active=""
-                  data-color="#e2588a"
-                  type="button"
-                ></button>
-                <button
-                  aria-label={copy.text.colorBlue}
-                  aria-pressed="false"
-                  class="color-dot"
-                  data-color="#24729e"
-                  type="button"
-                ></button>
-                <button
-                  aria-label={copy.text.colorGold}
-                  aria-pressed="false"
-                  class="color-dot"
-                  data-color="#d2992f"
-                  type="button"
-                ></button>
-                <button
-                  aria-label={copy.text.colorLilac}
-                  aria-pressed="false"
-                  class="color-dot"
-                  data-color="#7a5ea7"
-                  type="button"
-                ></button>
-                <label class="color-custom">
-                  <input
-                    aria-label={copy.text.customPrimaryColorLabel}
-                    type="color"
-                    value="#e2588a"
-                  />
-                  <span aria-hidden="true" class="color-custom-face"></span>
-                  <span class="color-hex">
-                    {copy.text.defaultPrimaryColorHex}
-                  </span>
-                </label>
-              </div>
+              <ColorPicker
+                ariaLabel={copy.text.primaryColorLabel}
+                customInputAriaLabel={copy.text.customPrimaryColorLabel}
+                dataPart="composer-color-row"
+                defaultHex={copy.text.defaultPrimaryColorHex}
+                preset={ColorPickerPreset.ComposerPrimary}
+                swatches={colorPickerSwatches}
+              />
             </div>
           </div>
           <ComposerStickerGrid />
@@ -912,7 +689,7 @@ import {
         </div>
       </div>
     </section>
-    <section class="faq-section" data-animate="" data-part="faq">
+    <section class="faq-section" data-animate="" data-part="faq" id="faq">
       <div class="section-head">
         <div>
           <span class="pill">{copy.text.faqEmoji}</span>

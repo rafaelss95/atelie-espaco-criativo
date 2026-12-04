@@ -1,18 +1,21 @@
+const { test, expect } = require("@playwright/test");
 const CART_CENTER_TOLERANCE_IN_PIXELS = 4;
 const CENTER_DIVISOR = 2;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const DRAG_STEP_COUNT = 8;
+const FOOTER_TAGLINE = "Transformamos festas em memórias inesquecíveis";
 const FOOTER_VISIBLE_RATIO = 0.45;
 const HEADER_CENTER_TOLERANCE_IN_PIXELS = 2;
 const HEADER_HEIGHT_LIMIT_IN_PIXELS = 80;
 const IGNORED_BOX_IN_PIXELS = 24;
+const OPEN_CART_LABEL = "Abrir carrinho";
 const PHONE_WIDTH_LIMIT_IN_PIXELS = 430;
 const POPUP_WAIT_IN_MILLISECONDS = 4000;
 const SCROLL_END_RATIO = 0.28;
 const SCROLL_START_RATIO = 0.82;
+const THEME_SWITCH_NAME = /^Modo (claro|escuro)$/u;
 const TOUCH_TARGET_IN_PIXELS = 44;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
-const { test, expect } = require("@playwright/test");
 const pages = [
   ["/", "home"],
   ["/catalogo.html", "catalog"],
@@ -138,7 +141,11 @@ async function floatingBoxes(page) {
     const boxes = [];
     for (const node of document.querySelectorAll("a, button")) {
       const style = getComputedStyle(node);
-      if (style.position !== "fixed" || style.display === "none" || style.visibility === "hidden") {
+      const fixed =
+        style.position === "fixed" ||
+        (node.closest(".float-navigation") != null &&
+          getComputedStyle(node.closest(".float-navigation")).position === "fixed");
+      if (!fixed || style.display === "none" || style.visibility === "hidden") {
         continue;
       }
       if (node.hidden) {
@@ -167,7 +174,7 @@ async function floatingBoxes(page) {
 
 async function expectFloatingCart(page) {
   const boxes = await floatingBoxes(page);
-  const cart = boxes.find((box) => box.name === "Carrinho");
+  const cart = boxes.find((box) => box.name === OPEN_CART_LABEL);
   const view = page.viewportSize();
   expect(cart).toBeTruthy();
   expect(
@@ -197,8 +204,8 @@ test("the phone header keeps four controls on one line @mobile-layout", async ({
   const names = [
     ["button", "Abrir menu"],
     ["button", "Abrir carrinho"],
-    ["switch", "Modo claro"],
-    ["link", "Pedir no WhatsApp"],
+    ["switch", THEME_SWITCH_NAME],
+    ["link", "Shopee"],
   ];
   for (const [url] of pages) {
     await page.goto(url);
@@ -247,7 +254,7 @@ test("floating controls stay clear of the footer @mobile-layout", async ({ page 
   });
   await page.mouse.up();
   const footer = page.getByRole("contentinfo");
-  const slogan = footer.getByText("Festas que viram memórias", {
+  const slogan = footer.getByText(FOOTER_TAGLINE, {
     exact: true,
   });
   const sloganBox = await slogan.boundingBox();
@@ -300,10 +307,10 @@ test("the theme switch has no extra box @mobile-layout", async ({ page }) => {
   expect(paint.background).toBe("rgba(0, 0, 0, 0)");
   expect(paint.border).toBe("0px");
   expect(paint.shadow).toBe("none");
-  await expect(page.getByRole("switch", { name: "Modo claro" })).toBeVisible();
+  await expect(page.getByRole("switch", { name: THEME_SWITCH_NAME })).toBeVisible();
   const wide = page.viewportSize().width >= DESKTOP_WIDTH_IN_PIXELS;
   if (wide) {
-    await expect(page.getByText("Modo claro", { exact: true })).toBeVisible();
+    await expect(page.getByText(THEME_SWITCH_NAME, { exact: true })).toBeVisible();
   }
 });
 

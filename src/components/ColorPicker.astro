@@ -7,6 +7,7 @@ import { ColorPickerPreset } from "#source/color-picker-presets.ts";
 type ColorPickerProperties = {
   ariaLabel: string;
   customInputAriaLabel: string;
+  customInputName?: string;
   dataPart?: string;
   defaultHex: string;
   preset: ColorPickerPreset;
@@ -17,6 +18,7 @@ type ColorPickerProperties = {
 const {
   ariaLabel,
   customInputAriaLabel,
+  customInputName,
   dataPart,
   defaultHex,
   preset,
@@ -27,19 +29,20 @@ const {
 const catalogPreset = preset === ColorPickerPreset.CatalogPreview;
 const composerBackground = preset === ColorPickerPreset.ComposerBackground;
 const composerPrimary = preset === ColorPickerPreset.ComposerPrimary;
+const sheetBackground = preset === ColorPickerPreset.ProductBackground;
 const defaultPink =
   defaultHex.toLowerCase() === copy.text.defaultPrimaryColorHex.toLowerCase();
-const rootClass = catalogPreset ? "catalog-color-picker" : "color-picker";
 ---
 <div
   aria-label={ariaLabel}
-  class={rootClass}
+  class="color-picker"
   data-catalog-color-picker={catalogPreset ? "" : undefined}
   data-color-picker={catalogPreset ? undefined : ""}
   data-composer-background={composerBackground ? "" : undefined}
   data-composer-color={composerPrimary ? "" : undefined}
   data-part={dataPart}
   data-picker=""
+  data-sheet-background={sheetBackground ? "" : undefined}
   role="group"
 >
   {swatches.map((swatch, index) => (
@@ -50,14 +53,15 @@ const rootClass = catalogPreset ? "catalog-color-picker" : "color-picker";
     />
   ))}
   {showCustomInput && (
-    <label class="color-custom">
+    <label class="color-custom" data-tip={defaultHex.toUpperCase()}>
       <input
         aria-label={customInputAriaLabel}
+        name={customInputName}
         type="color"
         value={defaultHex}
       />
       <span aria-hidden="true" class="color-custom-face"></span>
-      <span class="color-hex">{copy.text.defaultPrimaryColorHex}</span>
+      <span class="color-hex">{defaultHex.toUpperCase()}</span>
     </label>
   )}
 </div>

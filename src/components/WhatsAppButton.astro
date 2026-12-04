@@ -1,14 +1,17 @@
 ---
+import HeaderIconButton from "#components/HeaderIconButton.astro";
 import WhatsAppGlyph from "#components/WhatsAppGlyph.astro";
+import WhatsAppOutlineGlyph from "#components/WhatsAppOutlineGlyph.astro";
 import { copy } from "#source/copy.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 
 type WhatsAppButtonProperties = {
   ariaDescribedBy?: string;
-  ariaLabel: string;
-  href: string;
+  ariaLabel?: string;
+  href?: string;
   layout: WhatsAppButtonLayout;
   partId?: string;
+  slotName?: string;
   trackOrder?: boolean;
 };
 
@@ -18,63 +21,51 @@ const {
   href,
   layout,
   partId,
+  slotName,
   trackOrder = true,
 } = Astro.props as WhatsAppButtonProperties;
 const orderAttr = trackOrder ? "whatsapp" : undefined;
 const headerLayout = layout === WhatsAppButtonLayout.Header;
 const floatLayout = layout === WhatsAppButtonLayout.Float;
-const buttonLayout = layout === WhatsAppButtonLayout.Button;
-const toolLayout = layout === WhatsAppButtonLayout.Tool;
-let linkClass = "button";
-if (floatLayout) {
-  linkClass = "whatsapp-float";
-} else if (toolLayout) {
-  linkClass = "tool";
-}
 const desktopOrderSlot = headerLayout ? "desktop-order" : undefined;
-const whatsappKind = floatLayout ? undefined : "whatsapp";
-const hideHeaderLabel = !headerLayout;
-const hideFloatLabel = !floatLayout;
-const hideButtonLabel = !(buttonLayout || toolLayout);
-const iconLabelLayout = headerLayout || buttonLayout || toolLayout;
-let anchorClass = linkClass;
-if (iconLabelLayout) {
-  anchorClass = toolLayout ? "icon-label-link tool" : "icon-label-link";
-}
+const slotAttr = slotName ?? desktopOrderSlot;
+const anchorClass = floatLayout
+  ? "whatsapp-float"
+  : "button icon-label-link whatsapp-order";
+const headerAccessibleName = copy.text.whatsappWord;
 ---
-<a
-  aria-describedby={ariaDescribedBy}
-  aria-label={ariaLabel}
-  class={anchorClass}
-  data-kind={whatsappKind}
-  data-order={orderAttr}
-  data-part={partId}
-  data-slot={desktopOrderSlot}
-  href={href}
-  rel="noopener"
-  target="_blank"
->
-  {iconLabelLayout ? (
-    <>
-      <span class="icon-label-link__icon">
-        <WhatsAppGlyph />
-      </span>
-      <span class="header-order-label" hidden={hideHeaderLabel}>
-        {copy.text.orderOnWhatsAppNavButton}
-      </span>
-      <span class="float-whatsapp-label" hidden={hideFloatLabel}>
-        {copy.text.orderOnWhatsAppLabel}
-      </span>
-      <span class="button-whatsapp-label" hidden={hideButtonLabel}>
-        {copy.text.orderOnWhatsAppCartButton}
-      </span>
-    </>
-  ) : (
-    <>
+{headerLayout ? (
+  <HeaderIconButton
+    ariaLabel={headerAccessibleName}
+    class="whatsapp-order-icon"
+    dataKind="whatsapp"
+    dataOrder={orderAttr}
+    dataPart={partId}
+    dataSlot={slotAttr}
+    dataTip={copy.text.whatsappWord}
+    dataTipPosition="bottom"
+    href={href}
+    rel="noopener"
+    target="_blank"
+  >
+    <WhatsAppOutlineGlyph />
+  </HeaderIconButton>
+) : (
+  <a
+    aria-describedby={ariaDescribedBy}
+    aria-label={ariaLabel}
+    class={anchorClass}
+    data-kind="whatsapp"
+    data-order={orderAttr}
+    data-part={partId}
+    data-slot={slotAttr}
+    href={href}
+    rel={href == null ? undefined : "noopener"}
+    target={href == null ? undefined : "_blank"}
+  >
+    <span class="icon-label-link__icon">
       <WhatsAppGlyph />
-      <span class="float-whatsapp-label" hidden={hideFloatLabel}>
-        {copy.text.orderOnWhatsAppLabel}
-      </span>
-    </>
-  )}
-</a>
+    </span>
+    <span class="whatsapp-order-label">{copy.text.orderOnWhatsAppLabel}</span>
+  </a>
+)}

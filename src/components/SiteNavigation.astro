@@ -1,0 +1,36 @@
+---
+import { copy } from "#source/copy.ts";
+
+type SiteNavigationProperties = {
+  catalogIsCurrent?: boolean;
+};
+
+const { catalogIsCurrent = false } = Astro.props as SiteNavigationProperties;
+const catalogCurrent = catalogIsCurrent ? "page" : undefined;
+const catalogActive = catalogIsCurrent ? "" : undefined;
+---
+<nav
+  aria-label={copy.text.mainNavigationAriaLabel}
+  class="site-navigation"
+  id="site-navigation"
+>
+  <a
+    aria-current={catalogCurrent}
+    data-active={catalogActive}
+    href="/catalogo.html"
+  >
+    {copy.text.catalogNavLabel}
+  </a>
+  <a data-scroll="theme-board" href="/#theme-board">
+    {copy.text.buildYourThemeNavLabel}
+  </a>
+  <a data-scroll="feedback" href="/#feedback">
+    {copy.text.feedbacksNavLabel}
+  </a>
+  <a data-scroll="about" href="/#about">
+    {copy.text.aboutUsNavLabel}
+  </a>
+  <a data-scroll="faq" href="/#faq">
+    {copy.text.faqNavLabel}
+  </a>
+</nav>

@@ -9,7 +9,9 @@ export type StoreAddress = {
 };
 
 export type StorePickup = {
-  note: string;
+  closes: string;
+  days: string;
+  opens: string;
 };
 
 export const store = {
@@ -29,7 +31,9 @@ export const store = {
   },
   name: "Ateliê Espaço Criativo",
   pickup: {
-    note: "Retirada: segunda a sexta, 9h–18h, com hora marcada.",
+    closes: "18:30",
+    days: "segunda a sexta",
+    opens: "09:00",
   },
   shopee: {
     url: "https://shopee.com.br/atelieespacocriativo",
@@ -72,9 +76,9 @@ export function storeJsonLd(): Record<string, unknown> {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        closes: "18:00",
+        closes: store.pickup.closes,
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
+        opens: store.pickup.opens,
       },
     ],
     sameAs: [store.instagram.url, store.shopee.url],
@@ -82,8 +86,29 @@ export function storeJsonLd(): Record<string, unknown> {
   };
 }
 
+export function formatPickupClock(value: string): string {
+  const [hours = "", minutes = ""] = value.split(":");
+  const hour = String(Number(hours));
+  if (minutes === "00" || minutes.length === 0) {
+    return `${hour}h`;
+  }
+  return `${hour}h${minutes}`;
+}
+
+export function pickupNote(): string {
+  const { closes, days, opens } = store.pickup;
+  return `Retirada: ${days}, ${formatPickupClock(opens)}–${formatPickupClock(closes)}, com hora marcada.`;
+}
+
+export function pickupSentence(): string {
+  const { closes, days, opens } = store.pickup;
+  return `A retirada é de ${days}, das ${formatPickupClock(opens)} às ${formatPickupClock(closes)}, com hora marcada, combinada na confirmação do pedido.`;
+}
+
 export function applyStoreCopyTokens(value: string): string {
   return value
+    .replaceAll("{pickupNote}", pickupNote())
+    .replaceAll("{pickupSentence}", pickupSentence())
     .replaceAll("{storeName}", store.name)
     .replaceAll("{whatsapp}", store.whatsapp.display)
     .replaceAll("{instagram}", store.instagram.handle);

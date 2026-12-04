@@ -22,7 +22,7 @@ describe("personalization preview helpers", () => {
     expect(formatPersonalizationAgeLabel("sem numero")).toBe("sem numero");
   });
   test("resolves theme kinds including garden party names", () => {
-    expect(resolvePersonalizationThemeKind("Jardim")).toBe(PersonalizationThemeKind.Garden);
+    expect(resolvePersonalizationThemeKind("Jardim")).toBe(PersonalizationThemeKind.Other);
     expect(resolvePersonalizationThemeKind("Jardim Encantado")).toBe(
       PersonalizationThemeKind.Other,
     );
@@ -41,9 +41,6 @@ describe("personalization preview helpers", () => {
     );
     expect(themeAccentColor(PersonalizationThemeKind.Dinosaur, "")).toBe(
       "var(--personalization-accent-dinosaur)",
-    );
-    expect(themeAccentColor(PersonalizationThemeKind.Garden, "")).toBe(
-      "var(--personalization-accent-garden)",
     );
     expect(themeAccentColor(PersonalizationThemeKind.Hero, "")).toBe(
       "var(--personalization-accent-hero)",

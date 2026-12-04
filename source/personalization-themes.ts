@@ -6,7 +6,6 @@ const personalizationThemeCopyKeyByKind: Record<PersonalizationThemeKind, keyof 
     [PersonalizationThemeKind.Ballerina]: "themeBallerina",
     [PersonalizationThemeKind.Butterfly]: "themeButterfly",
     [PersonalizationThemeKind.Dinosaur]: "themeDinosaur",
-    [PersonalizationThemeKind.Garden]: "themeGarden",
     [PersonalizationThemeKind.Hero]: "themeHero",
     [PersonalizationThemeKind.Other]: "themeLabel",
     [PersonalizationThemeKind.Princess]: "themePrincess",

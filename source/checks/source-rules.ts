@@ -63,12 +63,17 @@ import {
   scriptConventionProblems,
   siteStylesheetConventionProblems,
 } from "#source/checks/script-conventions-pass.ts";
-import { socialMarkupProblems } from "#source/checks/social-markup-rules.ts";
+import {
+  shopeeGlyphProblems,
+  socialMarkupProblems,
+  whatsAppOutlineGlyphProblems,
+} from "#source/checks/social-markup-rules.ts";
 import { stickerProblems } from "#source/checks/sticker-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
 import { svgMarkupProblems } from "#source/checks/svg-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { valueProblems } from "#source/checks/value-rules.ts";
+import { whatsAppColorProblems } from "#source/checks/whatsapp-color-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";
 
 export function checkSourceRules(root: string): readonly string[] {
@@ -91,7 +96,10 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...catalogProblems(root));
   problems.push(...productImageSourceProblems(root));
   problems.push(...pricingProblems(root));
+  problems.push(...shopeeGlyphProblems(root));
   problems.push(...socialMarkupProblems(root));
+  problems.push(...whatsAppColorProblems(root));
+  problems.push(...whatsAppOutlineGlyphProblems(root));
   problems.push(...stickerProblems(root));
   problems.push(...svgMarkupProblems(root));
   problems.push(...productIdentifierProblems(root));

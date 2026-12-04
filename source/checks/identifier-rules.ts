@@ -3,7 +3,7 @@ import { isCssFile, isMarkupFile, isScriptWithCjsFile } from "#source/checks/fil
 import { listFiles } from "#source/checks/files.ts";
 
 const skipLinkTarget = "content";
-const sectionLinkTargets = ["about", "feedback", "theme-board"] as const;
+const sectionLinkTargets = ["about", "faq", "feedback", "theme-board"] as const;
 const referenceAttributes = [
   "aria-controls",
   "aria-describedby",

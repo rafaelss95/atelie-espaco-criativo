@@ -4,7 +4,9 @@ import { join } from "node:path";
 import {
   StickerName,
   StickerTone,
+  nextStickerInstanceSuffix,
   stickerGraphicClass,
+  uniquifyStickerSvgIds,
 } from "#source/stickers.ts";
 
 type Props = {
@@ -16,7 +18,10 @@ type Props = {
 const { class: className = "", name, tone = StickerTone.Rosa } = Astro.props;
 
 const stickerDirectory = join(process.cwd(), "public", "assets", "stickers");
-const markup = readFileSync(join(stickerDirectory, `${name}.svg`), "utf8");
+const markup = uniquifyStickerSvgIds(
+  readFileSync(join(stickerDirectory, `${name}.svg`), "utf8"),
+  nextStickerInstanceSuffix(),
+);
 const graphicClass = stickerGraphicClass(tone);
 const rootClass = [graphicClass, className].filter(Boolean).join(" ");
 ---

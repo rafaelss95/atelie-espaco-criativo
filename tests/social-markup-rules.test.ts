@@ -19,7 +19,7 @@ test("flags inline social icons in a scratch tree", () => {
   const problems = socialMarkupProblems(root);
   expect(problems).toEqual(
     expect.arrayContaining([
-      "src/pages/index.astro must route Instagram profile links through InstagramProfileLink or InstagramSocialLink",
+      "src/pages/index.astro must route Instagram profile links through InstagramProfileLink",
       "src/pages/index.astro must render InstagramGlyph instead of an inline Instagram SVG",
       "src/pages/index.astro must render WhatsAppGlyphCompact instead of an inline compact WhatsApp SVG",
     ]),

@@ -1,11 +1,17 @@
 ---
 import ProductAddToCartButton from "#components/ProductAddToCartButton.astro";
 import ProductCouponFreightFields from "#components/ProductCouponFreightFields.astro";
+import ColorPicker from "#components/ColorPicker.astro";
 import PersonalizationPreview from "#components/PersonalizationPreview.astro";
 import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
 import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
 import ProductSpecListItem from "#components/ProductSpecListItem.astro";
 import ProductSpecListItemWithWhatsapp from "#components/ProductSpecListItemWithWhatsapp.astro";
+import {
+  colorPickerBackgroundSwatches,
+  colorPickerSwatches,
+  ColorPickerPreset,
+} from "#source/color-picker-presets.ts";
 import { copy } from "#source/copy.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
 import {
@@ -142,112 +148,26 @@ const DifferentialSpecListItem =
         </div>
       </fieldset>
       <div class="background-field">
-        <p class="color-field-label" id="background-label">
-          {copy.text.backgroundColorLabel}
-        </p>
-        <div
-          aria-labelledby="background-label"
-          class="background-row"
-          data-picker=""
-          data-sheet-background=""
-          role="group"
-        >
-          <button
-            aria-label={copy.text.colorPink}
-            aria-pressed="true"
-            class="background-swatch"
-            data-active=""
-            data-background="rosa"
-            data-color="#e2588a"
-            type="button"
-          ></button>
-          <button
-            aria-label={copy.text.colorBlue}
-            aria-pressed="false"
-            class="background-swatch"
-            data-background="azul"
-            data-color="#24729e"
-            type="button"
-          ></button>
-          <button
-            aria-label={copy.text.colorGold}
-            aria-pressed="false"
-            class="background-swatch"
-            data-background="dourado"
-            data-color="#d2992f"
-            type="button"
-          ></button>
-          <button
-            aria-label={copy.text.colorLilac}
-            aria-pressed="false"
-            class="background-swatch"
-            data-background="lilas"
-            data-color="#7a5ea7"
-            type="button"
-          ></button>
-          <label class="color-custom">
-            <input
-              aria-label={copy.text.customBackgroundColorLabel}
-              type="color"
-              value="#e2588a"
-            />
-            <span aria-hidden="true" class="color-custom-face"></span>
-            <span class="color-hex">{copy.text.defaultPrimaryColorHex}</span>
-          </label>
-        </div>
+        <p class="color-field-label">{copy.text.backgroundColorLabel}</p>
+        <ColorPicker
+          ariaLabel={copy.text.backgroundColorLabel}
+          customInputAriaLabel={copy.text.customBackgroundColorLabel}
+          defaultHex={copy.text.defaultPrimaryColorHex}
+          preset={ColorPickerPreset.ProductBackground}
+          swatches={colorPickerBackgroundSwatches}
+        />
         <input name="person-background" type="hidden" value="" />
       </div>
       <div class="color-field">
-        <p class="color-field-label" id="color-label">
-          {copy.text.primaryColorLabel}
-        </p>
-        <div
-          aria-labelledby="color-label"
-          class="color-picker"
-          data-color-picker=""
-          data-picker=""
-          role="group"
-        >
-          <button
-            aria-label={copy.text.colorPink}
-            aria-pressed="true"
-            class="color-dot"
-            data-active=""
-            data-color="#e2588a"
-            type="button"
-          ></button>
-          <button
-            aria-label={copy.text.colorBlue}
-            aria-pressed="false"
-            class="color-dot"
-            data-color="#24729e"
-            type="button"
-          ></button>
-          <button
-            aria-label={copy.text.colorGold}
-            aria-pressed="false"
-            class="color-dot"
-            data-color="#d2992f"
-            type="button"
-          ></button>
-          <button
-            aria-label={copy.text.colorLilac}
-            aria-pressed="false"
-            class="color-dot"
-            data-color="#7a5ea7"
-            type="button"
-          ></button>
-          <label class="color-custom">
-            <input
-              aria-label={copy.text.customColorOption}
-              name="person-color"
-              type="color"
-              value="#e2588a"
-            />
-            <span aria-hidden="true" class="color-custom-face"></span>
-            <span class="color-hex">{copy.text.defaultPrimaryColorHex}</span>
-          </label>
-        </div>
+        <p class="color-field-label">{copy.text.primaryColorLabel}</p>
+        <ColorPicker
+          ariaLabel={copy.text.primaryColorLabel}
+          customInputAriaLabel={copy.text.customColorOption}
+          customInputName="person-color"
+          defaultHex={copy.text.defaultPrimaryColorHex}
+          preset={ColorPickerPreset.ProductPrimary}
+          swatches={colorPickerSwatches}
+        />
       </div>
       <div class="person-identity">
         <label class="float-field">
@@ -277,18 +197,25 @@ const DifferentialSpecListItem =
             <input
               name="theme-pick"
               type="radio"
-              value={copy.text.themeGarden}
-            />
-            <img alt="" src="../assets/stickers/flower.svg" />
-            <span>{copy.text.themeGarden}</span>
-          </label>
-          <label class="sticker">
-            <input
-              name="theme-pick"
-              type="radio"
               value={copy.text.themePrincess}
             />
-            <img alt="" src="../assets/stickers/crown.svg" />
+            <svg aria-hidden="true" class="theme-crown" viewBox="0 0 160 160">
+              <path
+                d="M28 114 L20 54 L54 78 L80 42 L106 78 L140 54 L132 114 Z"
+                fill="var(--color-rose-460)"
+                stroke="var(--color-rose-470)"
+                stroke-linejoin="round"
+                stroke-width="2.4"
+              ></path>
+              <rect
+                fill="var(--color-rose-470)"
+                height="16"
+                rx="8"
+                width="104"
+                x="28"
+                y="112"
+              ></rect>
+            </svg>
             <span>{copy.text.themePrincess}</span>
           </label>
           <label class="sticker">
