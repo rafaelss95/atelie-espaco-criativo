@@ -35,6 +35,7 @@ import {
   styleContents,
 } from "#source/checks/markup-rules.ts";
 import { oxlintConfigProblems } from "#source/checks/oxlint-rules.ts";
+import { personalizationThemeProblems } from "#source/checks/personalization-theme-rules.ts";
 import { playwrightProblems } from "#source/checks/playwright-rules.ts";
 import { polarityProblems } from "#source/checks/polarity-rules.ts";
 import { pricingProblems } from "#source/checks/pricing-rules.ts";
