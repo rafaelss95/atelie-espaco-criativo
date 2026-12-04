@@ -20,4 +20,13 @@ const markup = readFileSync(join(stickerDirectory, `${name}.svg`), "utf8");
 const graphicClass = stickerGraphicClass(tone);
 const rootClass = [graphicClass, className].filter(Boolean).join(" ");
 ---
+<<<<<<< HEAD
 <span aria-hidden="true" class={rootClass} data-sticker={name} set:html={markup}></span>
+=======
+<span
+  aria-hidden="true"
+  class={rootClass}
+  data-sticker={name}
+  set:html={markup}
+/>
+>>>>>>> 53c4340 (fix(catalog): restore product image alts and page-backed blurbs)
