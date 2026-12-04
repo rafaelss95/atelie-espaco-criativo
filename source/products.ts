@@ -23,13 +23,20 @@ export type ProductId = keyof typeof productRouteSlugById;
 
 export type ProductRouteSlug = (typeof productRouteSlugById)[ProductId];
 
+const productRouteAliases = {
+  "kit-colorir": "kit-de-colorir",
+} as const;
+
 const productIdByRouteSlug = Object.fromEntries(
   Object.entries(productRouteSlugById).map(([productId, routeSlug]) => [routeSlug, productId]),
 ) as Record<ProductRouteSlug, ProductId>;
 
 export function productIdForRouteSlug(routeSlug: string): ProductId | null {
-  if (Object.hasOwn(productIdByRouteSlug, routeSlug)) {
-    return productIdByRouteSlug[routeSlug as ProductRouteSlug];
+  const resolvedSlug = Object.hasOwn(productRouteAliases, routeSlug)
+    ? productRouteAliases[routeSlug as keyof typeof productRouteAliases]
+    : routeSlug;
+  if (Object.hasOwn(productIdByRouteSlug, resolvedSlug)) {
+    return productIdByRouteSlug[resolvedSlug as ProductRouteSlug];
   }
   return null;
 }

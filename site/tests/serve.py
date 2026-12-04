@@ -4,6 +4,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2] / "dist"
 NOT_FOUND = (ROOT / "404.html").read_bytes()
+REDIRECTS = {
+    "/produtos/kit-colorir": "/produtos/kit-de-colorir.html",
+    "/produtos/kit-colorir.html": "/produtos/kit-de-colorir.html",
+}
 REVIEW = b'<script src="/local/review.js" data-atelie-review="local"></script>'
 
 
@@ -30,6 +34,12 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         clean = self.path.split("?", 1)[0]
+        redirect = REDIRECTS.get(clean)
+        if redirect:
+            self.send_response(301)
+            self.send_header("Location", redirect)
+            self.end_headers()
+            return
         if clean == "/":
             self._send_html((ROOT / "index.html").read_bytes(), 200)
             return

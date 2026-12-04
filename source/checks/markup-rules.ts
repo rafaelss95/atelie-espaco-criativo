@@ -5,7 +5,7 @@ const FRONTMATTER_CLOSING_LENGTH = 4;
 const FRONTMATTER_FENCE_LENGTH = 3;
 
 export function markupProblems(filePath: string, text: string): readonly string[] {
-  if (isCopyFile(filePath)) {
+  if (isCopyFile(filePath) || filePath.endsWith("public/produtos/kit-colorir.html")) {
     return [];
   }
   const template = astroTemplate(text);

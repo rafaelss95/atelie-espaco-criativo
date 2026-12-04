@@ -3,6 +3,7 @@ import ProductDetailSection from "#components/ProductDetailSection.astro";
 import ProductShell from "#components/ProductShell.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
+import type { ProductId } from "#source/products.ts";
 import {
   productIdForRouteSlug,
   productRouteSlugById,
@@ -15,11 +16,11 @@ export function getStaticPaths() {
 }
 
 const slug = Astro.params.slug ?? "";
-const productId = productIdForRouteSlug(slug);
+const productId = productIdForRouteSlug(slug) as ProductId | null;
 if (productId == null) {
   return [];
 }
-const pageMeta = copy.pages[slug as keyof typeof copy.pages];
+const pageMeta = copy.pages[productRouteSlugById[productId]];
 ---
 <ShopLayout
   canonical={pageMeta.canonical}
