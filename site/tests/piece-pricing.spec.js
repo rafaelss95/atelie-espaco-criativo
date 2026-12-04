@@ -1,6 +1,5 @@
 const COFRINHO_TOTAL_AT_TWENTY_FIVE = "R$ 137,50";
-const COFRINHO_IMAGE_LABEL =
-  "Cofrinho personalizado com etiqueta no tema da festa";
+const COFRINHO_IMAGE_LABEL = "Cofrinho personalizado com etiqueta no tema da festa";
 const DESKTOP_HEIGHT_IN_PIXELS = 800;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const PHONE_HEIGHT_IN_PIXELS = 844;

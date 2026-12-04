@@ -25,7 +25,9 @@ export function catalogProblems(root: string): readonly string[] {
     problems.push(`${catalogPagePath} must import catalogProductCardCount from source/catalog.ts`);
   }
   if (text.includes("copy.text.allProductsFilterCount")) {
-    problems.push(`${catalogPagePath} must not use the static filter label copy.text.allProductsFilterCount`);
+    problems.push(
+      `${catalogPagePath} must not use the static filter label copy.text.allProductsFilterCount`,
+    );
   }
   return problems;
 }

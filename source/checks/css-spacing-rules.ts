@@ -87,7 +87,12 @@ function normalizeBlock(text: string, node: Parsed): string {
   return `${header}${inner.text}}`;
 }
 
-function gapMode(isNested: boolean, hasSeenChild: boolean, previousKind: string, kind: Kind): GapMode {
+function gapMode(
+  isNested: boolean,
+  hasSeenChild: boolean,
+  previousKind: string,
+  kind: Kind,
+): GapMode {
   if (kind !== Kind.Rule && kind !== Kind.AtRule) {
     return GapMode.Keep;
   }

@@ -24,7 +24,9 @@ export function booleanPrefixProblemsFromSource(
   const visit = (node: ts.Node): void => {
     for (const name of booleanNames(node)) {
       if (!hasAllowedPrefix(name)) {
-        problems.push(`${filePath} names the boolean ${name} without an is, has, can, or should prefix`);
+        problems.push(
+          `${filePath} names the boolean ${name} without an is, has, can, or should prefix`,
+        );
       }
     }
     ts.forEachChild(node, visit);
@@ -51,7 +53,10 @@ function isBoolean(node: ts.VariableDeclaration | ts.ParameterDeclaration): bool
   if (initializer === undefined) {
     return false;
   }
-  if (initializer.kind === ts.SyntaxKind.TrueKeyword || initializer.kind === ts.SyntaxKind.FalseKeyword) {
+  if (
+    initializer.kind === ts.SyntaxKind.TrueKeyword ||
+    initializer.kind === ts.SyntaxKind.FalseKeyword
+  ) {
     return true;
   }
   return false;

@@ -113,11 +113,7 @@ function objectMemberGapProblems(
   return problems;
 }
 
-function hasBlankLineBetween(
-  source: ts.SourceFile,
-  left: ts.Node,
-  right: ts.Node,
-): boolean {
+function hasBlankLineBetween(source: ts.SourceFile, left: ts.Node, right: ts.Node): boolean {
   const endLine = source.getLineAndCharacterOfPosition(left.end).line;
   const startLine = source.getLineAndCharacterOfPosition(right.getStart(source)).line;
   const lines = source.text.split("\n");
