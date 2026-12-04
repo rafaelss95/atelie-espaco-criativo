@@ -2086,7 +2086,7 @@ test.describe("@visual-fixes", () => {
     const cartList = page.locator("[data-part='cart-list'] .cart-item");
     await expect(cartList).toHaveCount(1);
     await expect(page.locator(".cart-total strong")).not.toHaveText(/^R\$\s*0/);
-    const send = page.locator("[data-part='cart-send']");
+    const send = page.locator("[data-part='cart-send"]');
     await expect(send).toHaveAttribute("href", /wa\.me/);
     await expect(send).toHaveAttribute("aria-disabled", "false");
   });
