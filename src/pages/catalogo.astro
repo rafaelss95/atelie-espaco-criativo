@@ -1,5 +1,7 @@
 ---
 import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
+import CatalogProductColorPicker from "#components/CatalogProductColorPicker.astro";
+import MobileFloatChrome from "#components/MobileFloatChrome.astro";
 import CartPanel from "#components/CartPanel.astro";
 import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
 import SiteFooter from "#components/SiteFooter.astro";
@@ -94,7 +96,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <WhatsAppButton
           ariaLabel={copy.text.orderOnWhatsAppCartButton}
           href={whatsappSiteOrderHref()}
-          label={copy.text.orderOnWhatsAppNavButton}
           layout={WhatsAppButtonLayout.Header}
         />
         <CartHeaderIconButton />
@@ -212,48 +213,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -320,48 +281,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -429,48 +350,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -537,48 +418,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -647,48 +488,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -756,48 +557,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -867,48 +628,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -978,48 +699,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -1087,48 +768,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -1204,48 +845,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               width="560"
             />
             <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
           </div>
+          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -1290,6 +891,479 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-cineminha.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/saquinho-ziplock.html?genero=meninas"
+          data-part="ziplock-bag"
+        >
+          <div class="product-thumb" data-theme="girls">
+            <span class="product-badge">{copy.text.ziplockBagEmoji}</span>
+            <img
+              alt={copy.text.ziplockBagImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/11-ziplock.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/saquinho-ziplock.html?genero=meninas">
+                  {copy.text.ziplockBagEmoji}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/saquinho-ziplock.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.ziplockBagDescription}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.ziplockBagIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.ziplockBagFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.ziplockBagDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.ziplockBag}
+                productId="ziplockBag"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/saquinho-ziplock.html?genero=meninas"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/lousa-magica.html?genero=meninos"
+          data-part="magic-slate"
+        >
+          <div class="product-thumb" data-theme="boys">
+            <span class="product-badge">{copy.text.magicSlateEmoji}</span>
+            <img
+              alt={copy.text.magicSlateImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/12-magic-slate.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/lousa-magica.html?genero=meninos">
+                  {copy.text.magicSlateTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/lousa-magica.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.magicSlateDescription}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.magicSlateIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.magicSlateFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.magicSlateDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.magicSlate}
+                productId="magicSlate"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/lousa-magica.html?genero=meninos"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/tubete.html"
+          data-part="party-tube"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.tubeEmoji}</span>
+            <img
+              alt={copy.text.tubeImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/13-party-tube.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/tubete.html">{copy.text.tubeProductName}</a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/tubete.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">{copy.text.tubeDescription}</p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.tubeIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.tubeFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.tubeDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.partyTube}
+                productId="partyTube"
+              />
+              <a class="button-buy-whatsapp" href="/produtos/tubete.html">
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/cofrinho.html"
+          data-part="piggy-bank"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.piggyBankEmoji}</span>
+            <img
+              alt={copy.text.piggyBankImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/17-piggy-bank.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/cofrinho.html">
+                  {copy.text.piggyBankHeading}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/cofrinho.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["cofrinho"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.piggyBankIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.piggyBankFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.piggyBankDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.piggyBank}
+                productId="piggyBank"
+              />
+              <a class="button-buy-whatsapp" href="/produtos/cofrinho.html">
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/kit-de-colorir.html"
+          data-part="coloring-kit"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.coloringKitEmoji}</span>
+            <img
+              alt={copy.text.coloringKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/18-coloring-kit.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-de-colorir.html">
+                  {copy.text.coloringKitHeading}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-de-colorir.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["kit-de-colorir"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.coloringKitIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.coloringKitFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.coloringKitPartyBagFillDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.coloringKit}
+                productId="coloringKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-de-colorir.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/kit-diversao-balde.html?genero=meninos"
+          data-part="bucket-kit"
+        >
+          <div class="product-thumb" data-theme="boys">
+            <span class="product-badge">{copy.text.bucketFunEmoji}</span>
+            <img
+              alt={copy.text.bucketFunKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/14-bucket.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-diversao-balde.html?genero=meninos">
+                  {copy.text.bucketFunKitTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-diversao-balde.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.bucketFunKitDescription}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.bucketFunKitIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.bucketFunKitFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.bucketFunKitDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.bucketKit}
+                productId="bucketKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-diversao-balde.html?genero=meninos"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/caixinhas.html?genero=meninas"
+          data-part="small-boxes"
+        >
+          <div class="product-thumb" data-theme="girls">
+            <span class="product-badge">{copy.text.littleBoxesEmoji}</span>
+            <img
+              alt={copy.text.littleBoxesImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/15-small-boxes.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/caixinhas.html?genero=meninas">
+                  {copy.text.littleBoxesProductName}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/caixinhas.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.littleBoxesDescription}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.littleBoxesIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.littleBoxesFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.littleBoxesDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.smallBoxes}
+                productId="smallBoxes"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/caixinhas.html?genero=meninas"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -1364,818 +1438,12 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             </div>
           </div>
         </article>
-        <article
-          class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
-          data-page="produtos/saquinho-ziplock.html?genero=meninas"
-          data-part="ziplock-bag"
-        >
-          <div class="product-thumb" data-theme="girls">
-            <span class="product-badge">{copy.text.ziplockBagEmoji}</span>
-            <img
-              alt={copy.text.ziplockBagImageAlt}
-              class="product-art"
-              height="400"
-              loading="lazy"
-              src="/assets/products/11-ziplock.svg"
-              width="560"
-            />
-            <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
-          </div>
-          <div class="product-body">
-            <div>
-              <h2>
-                <a href="/produtos/saquinho-ziplock.html?genero=meninas">
-                  {copy.text.ziplockBagEmoji}
-                </a>
-              </h2>
-              <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/saquinho-ziplock.html"
-                  data-slot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </a>
-              </p>
-              <p class="product-description">
-                {copy.text.ziplockBagDescription}
-              </p>
-              <ul class="product-specs">
-                <ProductSpecListItem
-                  detail={copy.text.ziplockBagIncludesDetail}
-                  label={copy.text.includesLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.ziplockBagFinishingDetail}
-                  label={copy.text.finishingLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.ziplockBagDifferentialDetail}
-                  label={copy.text.differentialLabel}
-                />
-              </ul>
-            </div>
-            <div class="product-footer">
-              <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceByProductId.ziplockBag}
-                productId="ziplockBag"
-              />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/saquinho-ziplock.html?genero=meninas"
-              >
-                {copy.text.chooseKitButton}
-              </a>
-            </div>
-          </div>
-        </article>
-        <article
-          class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
-          data-page="produtos/lousa-magica.html?genero=meninos"
-          data-part="magic-slate"
-        >
-          <div class="product-thumb" data-theme="boys">
-            <span class="product-badge">{copy.text.magicSlateEmoji}</span>
-            <img
-              alt={copy.text.magicSlateImageAlt}
-              class="product-art"
-              height="400"
-              loading="lazy"
-              src="/assets/products/12-magic-slate.svg"
-              width="560"
-            />
-            <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
-          </div>
-          <div class="product-body">
-            <div>
-              <h2>
-                <a href="/produtos/lousa-magica.html?genero=meninos">
-                  {copy.text.magicSlateTitle}
-                </a>
-              </h2>
-              <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/lousa-magica.html"
-                  data-slot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </a>
-              </p>
-              <p class="product-description">
-                {copy.text.magicSlateDescription}
-              </p>
-              <ul class="product-specs">
-                <ProductSpecListItem
-                  detail={copy.text.magicSlateIncludesDetail}
-                  label={copy.text.includesLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.magicSlateFinishingDetail}
-                  label={copy.text.finishingLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.magicSlateDifferentialDetail}
-                  label={copy.text.differentialLabel}
-                />
-              </ul>
-            </div>
-            <div class="product-footer">
-              <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceByProductId.magicSlate}
-                productId="magicSlate"
-              />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/lousa-magica.html?genero=meninos"
-              >
-                {copy.text.chooseKitButton}
-              </a>
-            </div>
-          </div>
-        </article>
-        <article
-          class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
-          data-page="produtos/tubete.html"
-          data-part="party-tube"
-        >
-          <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.tubeEmoji}</span>
-            <img
-              alt={copy.text.tubeImageAlt}
-              class="product-art"
-              height="400"
-              loading="lazy"
-              src="/assets/products/13-party-tube.svg"
-              width="560"
-            />
-            <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
-          </div>
-          <div class="product-body">
-            <div>
-              <h2>
-                <a href="/produtos/tubete.html">{copy.text.tubeProductName}</a>
-              </h2>
-              <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/tubete.html"
-                  data-slot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </a>
-              </p>
-              <p class="product-description">{copy.text.tubeDescription}</p>
-              <ul class="product-specs">
-                <ProductSpecListItem
-                  detail={copy.text.tubeIncludesDetail}
-                  label={copy.text.includesLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.tubeFinishingDetail}
-                  label={copy.text.finishingLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.tubeDifferentialDetail}
-                  label={copy.text.differentialLabel}
-                />
-              </ul>
-            </div>
-            <div class="product-footer">
-              <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceByProductId.partyTube}
-                productId="partyTube"
-              />
-              <a class="button-buy-whatsapp" href="/produtos/tubete.html">
-                {copy.text.chooseKitButton}
-              </a>
-            </div>
-          </div>
-        </article>
-        <article
-          class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
-          data-page="produtos/cofrinho.html"
-          data-part="piggy-bank"
-        >
-          <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.piggyBankEmoji}</span>
-            <img
-              alt={copy.text.piggyBankImageAlt}
-              class="product-art"
-              height="400"
-              loading="lazy"
-              src="/assets/products/17-piggy-bank.svg"
-              width="560"
-            />
-            <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
-          </div>
-          <div class="product-body">
-            <div>
-              <h2>
-                <a href="/produtos/cofrinho.html">
-                  {copy.text.piggyBankHeading}
-                </a>
-              </h2>
-              <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/cofrinho.html"
-                  data-slot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </a>
-              </p>
-              <p class="product-description">
-                {copy.pages["cofrinho"].description}
-              </p>
-              <ul class="product-specs">
-                <ProductSpecListItem
-                  detail={copy.text.piggyBankIncludesDetail}
-                  label={copy.text.includesLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.piggyBankFinishingDetail}
-                  label={copy.text.finishingLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.piggyBankDifferentialDetail}
-                  label={copy.text.differentialLabel}
-                />
-              </ul>
-            </div>
-            <div class="product-footer">
-              <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceByProductId.piggyBank}
-                productId="piggyBank"
-              />
-              <a class="button-buy-whatsapp" href="/produtos/cofrinho.html">
-                {copy.text.chooseKitButton}
-              </a>
-            </div>
-          </div>
-        </article>
-        <article
-          class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
-          data-page="produtos/kit-de-colorir.html"
-          data-part="coloring-kit"
-        >
-          <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.coloringKitEmoji}</span>
-            <img
-              alt={copy.text.coloringKitImageAlt}
-              class="product-art"
-              height="400"
-              loading="lazy"
-              src="/assets/products/18-coloring-kit.svg"
-              width="560"
-            />
-            <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
-          </div>
-          <div class="product-body">
-            <div>
-              <h2>
-                <a href="/produtos/kit-de-colorir.html">
-                  {copy.text.coloringKitHeading}
-                </a>
-              </h2>
-              <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-de-colorir.html"
-                  data-slot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </a>
-              </p>
-              <p class="product-description">
-                {copy.pages["kit-de-colorir"].description}
-              </p>
-              <ul class="product-specs">
-                <ProductSpecListItem
-                  detail={copy.text.coloringKitIncludesDetail}
-                  label={copy.text.includesLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.coloringKitFinishingDetail}
-                  label={copy.text.finishingLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.coloringKitPartyBagFillDetail}
-                  label={copy.text.differentialLabel}
-                />
-              </ul>
-            </div>
-            <div class="product-footer">
-              <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceByProductId.coloringKit}
-                productId="coloringKit"
-              />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/kit-de-colorir.html"
-              >
-                {copy.text.chooseKitButton}
-              </a>
-            </div>
-          </div>
-        </article>
-        <article
-          class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
-          data-page="produtos/kit-diversao-balde.html?genero=meninos"
-          data-part="bucket-kit"
-        >
-          <div class="product-thumb" data-theme="boys">
-            <span class="product-badge">{copy.text.bucketFunEmoji}</span>
-            <img
-              alt={copy.text.bucketFunKitImageAlt}
-              class="product-art"
-              height="400"
-              loading="lazy"
-              src="/assets/products/14-bucket.svg"
-              width="560"
-            />
-            <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
-          </div>
-          <div class="product-body">
-            <div>
-              <h2>
-                <a href="/produtos/kit-diversao-balde.html?genero=meninos">
-                  {copy.text.bucketFunKitTitle}
-                </a>
-              </h2>
-              <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-diversao-balde.html"
-                  data-slot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </a>
-              </p>
-              <p class="product-description">
-                {copy.text.bucketFunKitDescription}
-              </p>
-              <ul class="product-specs">
-                <ProductSpecListItem
-                  detail={copy.text.bucketFunKitIncludesDetail}
-                  label={copy.text.includesLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.bucketFunKitFinishingDetail}
-                  label={copy.text.finishingLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.bucketFunKitDifferentialDetail}
-                  label={copy.text.differentialLabel}
-                />
-              </ul>
-            </div>
-            <div class="product-footer">
-              <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceByProductId.bucketKit}
-                productId="bucketKit"
-              />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/kit-diversao-balde.html?genero=meninos"
-              >
-                {copy.text.chooseKitButton}
-              </a>
-            </div>
-          </div>
-        </article>
-        <article
-          class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
-          data-page="produtos/caixinhas.html?genero=meninas"
-          data-part="small-boxes"
-        >
-          <div class="product-thumb" data-theme="girls">
-            <span class="product-badge">{copy.text.littleBoxesEmoji}</span>
-            <img
-              alt={copy.text.littleBoxesImageAlt}
-              class="product-art"
-              height="400"
-              loading="lazy"
-              src="/assets/products/15-small-boxes.svg"
-              width="560"
-            />
-            <span aria-hidden="true" class="catalog-tint"></span>
-            <div
-              aria-label={copy.text.viewInThisColor}
-              class="catalog-colors"
-              role="group"
-            >
-              <button
-                aria-label={copy.text.colorPink}
-                class="catalog-swatch"
-                data-swatch="4"
-                data-tint="#e2588a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorBlue}
-                class="catalog-swatch"
-                data-swatch="5"
-                data-tint="#24729e"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGreen}
-                class="catalog-swatch"
-                data-swatch="6"
-                data-tint="#2f9d6a"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorLilac}
-                class="catalog-swatch"
-                data-swatch="7"
-                data-tint="#7a5ea7"
-                type="button"
-              ></button>
-              <button
-                aria-label={copy.text.colorGold}
-                class="catalog-swatch"
-                data-swatch="8"
-                data-tint="#d2992f"
-                type="button"
-              ></button>
-            </div>
-          </div>
-          <div class="product-body">
-            <div>
-              <h2>
-                <a href="/produtos/caixinhas.html?genero=meninas">
-                  {copy.text.littleBoxesProductName}
-                </a>
-              </h2>
-              <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/caixinhas.html"
-                  data-slot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </a>
-              </p>
-              <p class="product-description">
-                {copy.text.littleBoxesDescription}
-              </p>
-              <ul class="product-specs">
-                <ProductSpecListItem
-                  detail={copy.text.littleBoxesIncludesDetail}
-                  label={copy.text.includesLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.littleBoxesFinishingDetail}
-                  label={copy.text.finishingLabel}
-                />
-                <ProductSpecListItem
-                  detail={copy.text.littleBoxesDifferentialDetail}
-                  label={copy.text.differentialLabel}
-                />
-              </ul>
-            </div>
-            <div class="product-footer">
-              <ProductCatalogPriceOffer
-                piecePriceInReais={piecePriceByProductId.smallBoxes}
-                productId="smallBoxes"
-              />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/caixinhas.html?genero=meninas"
-              >
-                {copy.text.chooseKitButton}
-              </a>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
   </main>
   <SiteFooter />
   <CartPanel />
-  <button
-    aria-label={copy.text.openCartAriaLabel}
-    class="cart-dock"
-    data-part="cart-dock"
-    data-tip={copy.text.cartLabel}
-    type="button"
-  >
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path
-        d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
-        fill="none"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="1.8"
-      ></path>
-      <circle
-        cx="10"
-        cy="19.2"
-        fill="none"
-        r="1.35"
-        stroke="currentColor"
-        stroke-width="1.8"
-      ></circle>
-      <circle
-        cx="17"
-        cy="19.2"
-        fill="none"
-        r="1.35"
-        stroke="currentColor"
-        stroke-width="1.8"
-      ></circle>
-    </svg>
-    <span class="cart-count" data-part="cart-dock-count" hidden="">
-      0
-    </span>
-  </button>
-  <nav aria-label={copy.text.shortcutsHeading} class="float-navigation">
-    <div data-part="float-navigation-start">
-      <WhatsAppButton
-        ariaLabel={copy.text.contactUsOnWhatsAppAriaLabel}
-        href={whatsappSiteOrderHref()}
-        label={copy.text.orderOnWhatsAppLabel}
-        layout={WhatsAppButtonLayout.Float}
-      />
-    </div>
-    <a
-      aria-label={copy.text.viewCatalogFooter}
-      class="float-catalog-call-to-action"
-      href="/catalogo.html"
-    >
-      {copy.text.viewCatalogLink}
-    </a>
-  </nav>
+  <MobileFloatChrome />
   <button
     aria-label={copy.text.backToTopAriaLabel}
     class="to-top"

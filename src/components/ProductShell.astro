@@ -2,6 +2,7 @@
 import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
 import CartPanel from "#components/CartPanel.astro";
 import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
+import MobileFloatChrome from "#components/MobileFloatChrome.astro";
 import SiteFooter from "#components/SiteFooter.astro";
 import BrandLockup from "#components/BrandLockup.astro";
 import ShopeeSealLink from "#components/ShopeeSealLink.astro";
@@ -58,7 +59,6 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
       <WhatsAppButton
         ariaLabel={copy.text.orderOnWhatsAppCartButton}
         href={whatsappSiteOrderHref()}
-        label={copy.text.orderOnWhatsAppNavButton}
         layout={WhatsAppButtonLayout.Header}
       />
       <CartHeaderIconButton />
@@ -70,60 +70,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
 </main>
 <SiteFooter />
 <CartPanel />
-<button
-  aria-label={copy.text.openCartAriaLabel}
-  class="cart-dock"
-  data-part="cart-dock"
-  data-tip={copy.text.cartLabel}
-  type="button"
->
-  <svg aria-hidden="true" viewBox="0 0 24 24">
-    <path
-      d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"
-      fill="none"
-      stroke="currentColor"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="1.8"
-    ></path>
-    <circle
-      cx="10"
-      cy="19.2"
-      fill="none"
-      r="1.35"
-      stroke="currentColor"
-      stroke-width="1.8"
-    ></circle>
-    <circle
-      cx="17"
-      cy="19.2"
-      fill="none"
-      r="1.35"
-      stroke="currentColor"
-      stroke-width="1.8"
-    ></circle>
-  </svg>
-  <span class="cart-count" data-part="cart-dock-count" hidden="">
-    0
-  </span>
-</button>
-<nav aria-label={copy.text.shortcutsHeading} class="float-navigation">
-  <div data-part="float-navigation-start">
-    <WhatsAppButton
-      ariaLabel={copy.text.contactUsOnWhatsAppAriaLabel}
-      href={whatsappSiteOrderHref()}
-      label={copy.text.orderOnWhatsAppLabel}
-      layout={WhatsAppButtonLayout.Float}
-    />
-  </div>
-  <a
-    aria-label={copy.text.viewCatalogFooter}
-    class="float-catalog-call-to-action"
-    href="/catalogo.html"
-  >
-    {copy.text.viewCatalogLink}
-  </a>
-</nav>
+<MobileFloatChrome />
 <button
   aria-label={copy.text.backToTopAriaLabel}
   class="to-top"
