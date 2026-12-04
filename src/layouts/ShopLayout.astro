@@ -32,24 +32,24 @@ const linkedData = JSON.stringify(storeJsonLd());
   <head>
     <ClientRouter />
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1" name="viewport"/>
-    <meta content="#fffaf5" name="theme-color"/>
-    <meta content={description} name="description"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#fffaf5" name="theme-color" />
+    <meta content={description} name="description" />
     <title>{title}</title>
-    <link href={canonicalHref} rel="canonical"/>
-    <meta content="website" property="og:type"/>
-    <meta content={store.name} property="og:site_name"/>
-    <meta content={title} property="og:title"/>
-    <meta content={description} property="og:description"/>
-    <meta content={canonicalHref} property="og:url"/>
-    <meta content={imageHref} property="og:image"/>
-    <meta content="summary_large_image" name="twitter:card"/>
-    <meta content={title} name="twitter:title"/>
-    <meta content={description} name="twitter:description"/>
-    <meta content={imageHref} name="twitter:image"/>
+    <link href={canonicalHref} rel="canonical" />
+    <meta content="website" property="og:type" />
+    <meta content={store.name} property="og:site_name" />
+    <meta content={title} property="og:title" />
+    <meta content={description} property="og:description" />
+    <meta content={canonicalHref} property="og:url" />
+    <meta content={imageHref} property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={title} name="twitter:title" />
+    <meta content={description} name="twitter:description" />
+    <meta content={imageHref} name="twitter:image" />
     <Fragment set:html={robotsMarkup} />
-    <link href="/favicon.ico" rel="icon" sizes="32x32"/>
-    <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml" />
     <script is:inline set:html={linkedData} type="application/ld+json"></script>
     <script is:inline>
       document.documentElement.classList.replace("before-script", "javascript");

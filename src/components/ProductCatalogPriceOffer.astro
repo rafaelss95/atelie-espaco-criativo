@@ -10,7 +10,8 @@ type Props = {
 };
 
 const { piecePriceInReais } = Astro.props;
-const unitAmount = copy.text.currencyPrefix + formatReaisDigits(piecePriceInReais);
+const unitAmount =
+  copy.text.currencyPrefix + formatReaisDigits(piecePriceInReais);
 const defaultTotal =
   copy.text.currencyPrefix +
   formatReaisDigits(piecePriceInReais * catalogDefaultPieces);
