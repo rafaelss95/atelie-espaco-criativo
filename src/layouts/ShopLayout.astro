@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import { storeJsonLd } from "#source/store.ts";
 import "#styles/site.css";
 
 type ShopDocumentProperties = {
@@ -24,6 +25,7 @@ const imageHref =
 const robotsMarkup =
   robots.length > 0 ? `<meta name="robots" content="${robots}" />` : "";
 const shopScript = clientScript ? "true" : "false";
+const linkedData = JSON.stringify(storeJsonLd());
 ---
 <!doctype html>
 <html lang="pt-BR" class="before-script" transition:persist>
@@ -48,6 +50,7 @@ const shopScript = clientScript ? "true" : "false";
     <Fragment set:html={robotsMarkup} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <script is:inline type="application/ld+json" set:html={linkedData}></script>
     <script is:inline>
       document.documentElement.classList.replace("before-script", "javascript");
       (function () {

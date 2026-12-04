@@ -33,6 +33,7 @@ import { playwrightProblems } from "#source/checks/playwright-rules.ts";
 import { polarityProblems } from "#source/checks/polarity-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
 import { revealInteractionProblems } from "#source/checks/reveal-rules.ts";
+import { storeProblems } from "#source/checks/store-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { valueProblems } from "#source/checks/value-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";
@@ -43,6 +44,7 @@ export function checkSourceRules(root: string): readonly string[] {
   let keyframes = 0;
   problems.push(...accessibilitySourceProblems(root));
   problems.push(...feedbackProblems(root));
+  problems.push(...storeProblems(root));
   problems.push(...identifierProblems(root));
   problems.push(...folderDepthProblems(root));
   problems.push(...layoutProblems(root));

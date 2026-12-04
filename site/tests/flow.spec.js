@@ -41,5 +41,10 @@ test("home, catalog, product form, cart, coupon, freight, and WhatsApp", async (
   await cart.getByRole("button", { name: "Calcular frete" }).click();
   await expect(cart.getByText(/Sergipe/)).toBeVisible();
   const order = cart.getByRole("link", { name: /Pedir no WhatsApp/ });
-  await expect(order).toHaveAttribute("href", /wa\.me\/5579999211250/);
+  const storeBody = require("node:fs").readFileSync(
+    require("node:path").join(__dirname, "..", "..", "source", "store.ts"),
+    "utf8",
+  );
+  const phoneMatch = storeBody.match(/whatsapp:\s*\{[^}]*number: "(\d+)"/su);
+  await expect(order).toHaveAttribute("href", new RegExp(phoneMatch[1]));
 });

@@ -1,6 +1,7 @@
 ---
 import CartPanel from "#components/CartPanel.astro";
 import { copy } from "#source/copy.ts";
+import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
 ---
 <a class="skip-link" href="#content">
   {copy.text.t0009}
@@ -16,7 +17,7 @@ import { copy } from "#source/copy.ts";
       </a>
       <a
         class="brand-handle"
-        href="https://instagram.com/atelieespacocriativo__"
+        href={store.instagram.url}
         target="_blank"
         rel="noopener"
       >
@@ -86,7 +87,7 @@ import { copy } from "#source/copy.ts";
       </button>
       <a
         class="button"
-        href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido."
+        href={whatsappSiteOrderHref()}
         target="_blank"
         rel="noopener"
         aria-label={copy.text.t0172}
@@ -160,7 +161,7 @@ import { copy } from "#source/copy.ts";
       </a>
       <nav class="footer-social" aria-label={copy.text.t0160}>
         <a
-          href="https://instagram.com/atelieespacocriativo__"
+          href={store.instagram.url}
           target="_blank"
           rel="noopener"
           aria-label={copy.text.t0161}
@@ -190,7 +191,7 @@ import { copy } from "#source/copy.ts";
           </svg>
         </a>
         <a
-          href="https://wa.me/5579999211250"
+          href={whatsappMeHref()}
           target="_blank"
           rel="noopener"
           aria-label={copy.text.t0114}
@@ -275,7 +276,7 @@ import { copy } from "#source/copy.ts";
 <nav class="float-navigation" aria-label={copy.text.t0174}>
   <a
     class="whatsapp-float"
-    href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido."
+    href={whatsappSiteOrderHref()}
     target="_blank"
     rel="noopener"
     aria-label={copy.text.t0174}

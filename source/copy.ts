@@ -1,4 +1,34 @@
-export const copy = {
+import { applyStoreCopyTokens } from "#source/store.ts";
+
+type CopyPage = {
+  canonical: string;
+  description: string;
+  image: string;
+  robots: string;
+  title: string;
+};
+
+type CopySource = {
+  pages: Record<string, CopyPage>;
+  text: Record<string, string>;
+};
+
+function copyWithTokens<T extends CopySource>(source: T): T {
+  const pages = Object.fromEntries(
+    Object.entries(source.pages).map(([key, page]) => [
+      key,
+      Object.fromEntries(
+        Object.entries(page).map(([field, text]) => [field, applyStoreCopyTokens(text)]),
+      ),
+    ]),
+  );
+  const text = Object.fromEntries(
+    Object.entries(source.text).map(([key, value]) => [key, applyStoreCopyTokens(value)]),
+  );
+  return { pages, text } as T;
+}
+
+export const copy = copyWithTokens({
   pages: {
     "caixa-padrinhos-batizado": {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/caixa-padrinhos-batizado",
@@ -43,7 +73,7 @@ export const copy = {
     home: {
       canonical: "https://atelie.espacocriativo.workers.dev/",
       description:
-        "Ateliê Espaço Criativo (@atelieespacocriativo__): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
+        "Ateliê Espaço Criativo (@{instagram}): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
       image: "https://atelie.espacocriativo.workers.dev/assets/open-graph.png",
       robots: "",
       title: "Ateliê Espaço Criativo | Lembrancinhas Personalizadas • Envio para todo o Brasil",
@@ -165,7 +195,7 @@ export const copy = {
     t0008: "Ateliê Espaço Criativo",
     t0009: "Pular para o conteúdo principal",
     t0010: "Ateliê Espaço Criativo, início",
-    t0011: "@atelieespacocriativo__",
+    t0011: "@{instagram}",
     t0012: "Shopee",
     t0013: "Abrir menu",
     t0014: "Menu",
@@ -348,7 +378,7 @@ export const copy = {
     t0174: "Falar conosco no WhatsApp",
     t0175: "Pedir no WhatsApp",
     t0176:
-      "Ateliê Espaço Criativo (@atelieespacocriativo__): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
+      "Ateliê Espaço Criativo (@{instagram}): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.",
     t0177: "Ateliê Espaço Criativo | Lembrancinhas Personalizadas • Envio para todo o Brasil",
     t0178: "🎉 Lembrancinhas 3D feitas à mão • Envio para todo o Brasil",
     t0179: "Transformamos festas em ",
@@ -496,7 +526,7 @@ export const copy = {
       "Até 10 dias antes da entrega combinada, dá para cancelar e pedir a devolução. A gente devolve 30% da entrada. Se a arte já foi feita e aprovada, a entrada não volta.",
     t0303: "Opção 1 · Doce Festa Pastel | Ateliê Espaço Criativo",
     t0304:
-      "🎈 Lembrancinhas personalizadas • 🚚 Enviamos para todo o Brasil • 📲 WhatsApp: +55 79 99992-1250",
+      "🎈 Lembrancinhas personalizadas • 🚚 Enviamos para todo o Brasil • 📲 WhatsApp: {whatsapp}",
     t0305: "Ateliê Espaço Criativo ",
     t0306: "Principal",
     t0307: "Destaques",
@@ -514,7 +544,7 @@ export const copy = {
     t0318: "personalizado no seu tema",
     t0319: "envio com proteção",
     t0320: "Todo Brasil",
-    t0321: "atelieespacocriativo__",
+    t0321: "{instagram}",
     t0322: "Lembrancinhas Personalizadas",
     t0323: "Destaque",
     t0324:
@@ -547,7 +577,7 @@ export const copy = {
     t0348: "Vamos montar o kit perfeito para a sua festa?",
     t0349:
       "Conte para nós o tema, a data do evento e a quantidade desejada. Respondemos rapidinho pelo WhatsApp!",
-    t0350: "\n        Chamar no WhatsApp (+55 79 99992-1250)\n      ",
+    t0350: "\n        Chamar no WhatsApp ({whatsapp})\n      ",
     t0351: "Falar no WhatsApp",
     t0352: " WhatsApp\n  ",
     t0353: "Opção 2 · Editorial Boutique & Ouro | Ateliê Espaço Criativo",
@@ -559,7 +589,7 @@ export const copy = {
     t0359: "O Ateliê",
     t0360: "Orçamento",
     t0361: "WhatsApp ↗",
-    t0362: "@atelieespacocriativo__ • 12,4 mil seguidores",
+    t0362: "@{instagram} • 12,4 mil seguidores",
     t0363: " inesquecíveis.",
     t0364: "memórias",
     t0365:
@@ -598,7 +628,7 @@ export const copy = {
     t0394: "Feedbacks reais",
     t0395:
       "“Chegou tudo perfeito, muito bem embalado e ainda mais lindo pessoalmente. Transformou a festa do meu filho!”",
-    t0396: "+55 79 99992-1250 • Fazer Pedido",
+    t0396: "{whatsapp} • Fazer Pedido",
     t0397: "Opção 3 · Vitrine Instagram-First | Ateliê Espaço Criativo",
     t0398: " seguidores",
     t0399: "12,4 mil",
@@ -606,7 +636,7 @@ export const copy = {
     t0401: " envio nacional",
     t0402: "Brasil",
     t0403:
-      "Lembrancinhas Personalizadas • Transformamos festas em memórias inesquecíveis 🎈🎉 • 🚚 Enviamos para todo o Brasil • 📲 WhatsApp: +55 79 99992-1250",
+      "Lembrancinhas Personalizadas • Transformamos festas em memórias inesquecíveis 🎈🎉 • 🚚 Enviamos para todo o Brasil • 📲 WhatsApp: {whatsapp}",
     t0404: "📲 Pedir no WhatsApp",
     t0405: "Ver Vitrine de Temas",
     t0406: "Envios",
@@ -905,4 +935,4 @@ export const copy = {
     t0668: "Quadro limpo",
     t0669: "Item removido",
   },
-};
+});

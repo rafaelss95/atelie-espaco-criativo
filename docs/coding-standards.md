@@ -66,7 +66,7 @@ Sort JSON keys, enum members, `type` fields, `.gitignore` entries, and the marke
 
 Name files, folders, and images in English. Keep the route files in `src/pages` in Portuguese.
 
-Do not use a retired Pages host. The WhatsApp number is `5579999211250`.
+Do not use a retired Pages host. The WhatsApp number lives in `source/store.ts`.
 
 Do not keep draft experiments in the repository.
 

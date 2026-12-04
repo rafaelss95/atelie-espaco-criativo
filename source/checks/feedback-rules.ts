@@ -73,7 +73,6 @@ const browserTestNames = [
 ];
 
 const textExtensions = [".astro", ".css", ".js", ".json", ".md", ".ts", ".yml"];
-const whatsappNumber = "5579999211250";
 
 export function feedbackProblems(root: string): readonly string[] {
   if (!existsSync(join(root, "src/pages"))) {
@@ -127,12 +126,6 @@ function addressProblems(root: string): readonly string[] {
     const text = readFileSync(filePath, "utf8");
     if (text.includes(retiredHost)) {
       problems.push(`${relativePath} uses a ${retiredHost} URL`);
-    }
-    for (const match of text.matchAll(/55\d{11}/gu)) {
-      if (match[0] !== whatsappNumber) {
-        problems.push(`${relativePath} uses the wrong WhatsApp number`);
-        break;
-      }
     }
   }
   return problems;

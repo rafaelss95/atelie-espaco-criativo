@@ -2,6 +2,7 @@
 import CartPanel from "#components/CartPanel.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
+import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
 ---
 <ShopLayout
   canonical={copy.pages["catalog"].canonical}
@@ -28,7 +29,7 @@ import { copy } from "#source/copy.ts";
         </a>
         <a
           class="brand-handle"
-          href="https://instagram.com/atelieespacocriativo__"
+          href={store.instagram.url}
           target="_blank"
           rel="noopener"
         >
@@ -98,7 +99,7 @@ import { copy } from "#source/copy.ts";
         </button>
         <a
           class="button"
-          href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido."
+          href={whatsappSiteOrderHref()}
           target="_blank"
           rel="noopener"
           aria-label={copy.text.t0172}
@@ -295,7 +296,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/kit-festa-luxo-meninas.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -403,7 +404,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/kit-sacolinhas-meninas.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -512,7 +513,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/kit-festa-aventura-meninos.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -620,7 +621,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/combo-mesa-meninos.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -730,7 +731,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/kit-lembrancinhas-batizado.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -839,7 +840,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/caixa-padrinhos-batizado.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -946,7 +947,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/kit-cha-revelacao.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -1055,7 +1056,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/kit-montagem-facil.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -1162,7 +1163,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/super-kit-festa.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -1184,7 +1185,7 @@ import { copy } from "#source/copy.ts";
                   {copy.text.t0113}
                   <a
                     class="inline‑link"
-                    href="https://wa.me/5579999211250"
+                    href={whatsappMeHref()}
                     target="_blank"
                     rel="noopener"
                   >
@@ -1277,7 +1278,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/kit-cineminha.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -1386,7 +1387,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/saquinho-ziplock.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -1495,7 +1496,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/lousa-magica.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -1599,7 +1600,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/tubete.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -1705,7 +1706,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/kit-diversao-balde.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -1814,7 +1815,7 @@ import { copy } from "#source/copy.ts";
                 <a
                   class="button"
                   data-share="/produtos/caixinhas.html"
-                  href="https://wa.me/5579999211250"
+                  href={whatsappMeHref()}
                   data-kind="whatsapp"
                   data-slot="share"
                 >
@@ -1867,7 +1868,7 @@ import { copy } from "#source/copy.ts";
         </a>
         <nav class="footer-social" aria-label={copy.text.t0160}>
           <a
-            href="https://instagram.com/atelieespacocriativo__"
+            href={store.instagram.url}
             target="_blank"
             rel="noopener"
             aria-label={copy.text.t0161}
@@ -1897,7 +1898,7 @@ import { copy } from "#source/copy.ts";
             </svg>
           </a>
           <a
-            href="https://wa.me/5579999211250"
+            href={whatsappMeHref()}
             target="_blank"
             rel="noopener"
             aria-label={copy.text.t0114}
@@ -1982,7 +1983,7 @@ import { copy } from "#source/copy.ts";
   <nav class="float-navigation" aria-label={copy.text.t0174}>
     <a
       class="whatsapp-float"
-      href="https://wa.me/5579999211250?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Espa%C3%A7o%20Criativo!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido."
+      href={whatsappSiteOrderHref()}
       target="_blank"
       rel="noopener"
       aria-label={copy.text.t0174}

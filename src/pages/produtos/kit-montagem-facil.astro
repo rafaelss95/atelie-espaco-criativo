@@ -3,6 +3,7 @@ import DisabledTooltip from "#components/DisabledTooltip.astro";
 import ProductShell from "#components/ProductShell.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
+import { whatsappMeHref } from "#source/store.ts";
 ---
 <ShopLayout
   canonical={copy.pages["kit-montagem-facil"].canonical}
@@ -36,7 +37,7 @@ import { copy } from "#source/copy.ts";
           <h1>{copy.text.t0100}</h1>
           <a
             class="button"
-            href="https://wa.me/5579999211250"
+            href={whatsappMeHref()}
             target="_blank"
             rel="noopener"
             data-kind="whatsapp"

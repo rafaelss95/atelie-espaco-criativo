@@ -5,6 +5,7 @@ import {
 } from "#scripts/disabled-reason.ts";
 import { wireUndoToast } from "#scripts/undo-toast.ts";
 import { copy } from "#source/copy.ts";
+import { store } from "#source/store.ts";
 
 const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
 const ART_FACE_MID_RATIO = 0.5;
@@ -318,7 +319,7 @@ function startShop() {
   let cartReady = false;
   const emptyOrder = copy.text.t0572;
   document.documentElement.style.setProperty("--slate-placeholder", `"${copy.text.t0237}"`);
-  const WHATSAPP_NUMBER = "5579999211250";
+  const WHATSAPP_NUMBER = store.whatsapp.number;
   function couponCode() {
     return atob("QkVNVklORE8=");
   }

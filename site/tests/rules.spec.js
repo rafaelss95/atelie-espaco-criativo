@@ -22,7 +22,14 @@ const path = require("node:path");
 const root = path.join(__dirname, "..", "..", "dist");
 const sourceRoot = path.join(__dirname, "..", "..");
 const host = "https://atelie.espacocriativo.workers.dev";
-const phone = "5579999211250";
+const phone = (() => {
+  const body = fs.readFileSync(path.join(sourceRoot, "source", "store.ts"), "utf8");
+  const found = body.match(/whatsapp:\s*\{[^}]*number: "(\d+)"/su);
+  if (!found) {
+    throw new Error("WhatsApp number is missing from source/store.ts");
+  }
+  return found[1];
+})();
 
 function once(information) {
   test.skip(information.project.name !== "desktop-light", "runs once");
