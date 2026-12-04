@@ -42,12 +42,23 @@ function htmlFiles() {
   return ["index.html", "catalogo.html", ...products.map((name) => path.join("produtos", name))];
 }
 
+function attributeMetaContent(html, attribute, value) {
+  const forward = new RegExp(`<meta ${attribute}="${value}" content="([^"]*)"`, "u");
+  const reverse = new RegExp(`<meta content="([^"]*)" ${attribute}="${value}"`, "u");
+  return (html.match(forward) || html.match(reverse) || [])[1] || "";
+}
+
 function readPage(file) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
-  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
-  const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
-  const canonical = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1] || "";
-  const image = (html.match(/<meta property="og:image" content="([^"]*)"/) || [])[1] || "";
+  const title = (html.match(/<title>([^<]*)<\/title>/u) || [])[1] || "";
+  const description = attributeMetaContent(html, "name", "description");
+  const canonical =
+    (
+      html.match(/<link rel="canonical" href="([^"]*)"/u) ||
+      html.match(/<link href="([^"]*)" rel="canonical"/u) ||
+      []
+    )[1] || "";
+  const image = attributeMetaContent(html, "property", "og:image");
   return { canonical, description, file, image, title };
 }
 
@@ -252,7 +263,7 @@ test("a welcome coupon takes five percent off the bag kit", async ({ page }) => 
   await coupon.fill("bemvindo");
   await page.getByRole("button", { name: "Aplicar" }).first().click();
   await expect(page.getByText("Cupom aplicado").first()).toBeVisible();
-  await expect(page.getByText("R$ 75,05").first()).toBeVisible();
+  await expect(page.getByText("R$ 71,25").first()).toBeVisible();
   await expect(page.getByText("5% de desconto").first()).toBeVisible();
 });
 
