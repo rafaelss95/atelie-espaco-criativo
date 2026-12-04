@@ -1072,14 +1072,7 @@ function startShop() {
       document.querySelectorAll("[data-part='composer-color-row'] .color-dot").forEach((swatch) => {
         const color = (swatch.dataset.color || "").toLowerCase();
         const activeName = active == null ? "" : String(active).toLowerCase();
-        const activeHex = {
-          azul: "var(--color-sky-250)",
-          dourado: "var(--color-gold-310)",
-          lilas: "var(--color-lilac-400)",
-          rosa: "var(--color-rose-460)",
-          verde: "var(--color-mint-150)",
-        }[activeName];
-        const on = activeName.length > 0 && (color === activeName || color === activeHex);
+        const on = activeName.length > 0 && nearestStickerColor(color) === activeName;
         swatch.toggleAttribute("data-active", on);
         swatch.setAttribute("aria-pressed", String(on));
       });
@@ -2280,6 +2273,10 @@ function startShop() {
       }
     }
     stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
+      const graphic = button.querySelector(".sticker-graphic");
+      if (graphic) {
+        setStickerTone(graphic, elementColor);
+      }
       if (button.dataset.type) {
         primeRaster(button.dataset.type, elementColor).catch(() => {});
       }
@@ -3209,20 +3206,25 @@ function startShop() {
       }<span></span>${copy.text.cartIncreaseQuantityButtonHtml}</div>${copy.text.cartRemoveItemButtonHtml}`;
       const art = kitArt(item.name);
       const thumb = row.querySelector(".cart-thumb");
-      thumb.src = item.image ? assetPath(item.image) : art.src;
-      thumb.alt = item.imageAlt || art.alt || item.name;
-      if (!thumb.src) {
-        thumb.hidden = true;
+      if (thumb instanceof HTMLImageElement) {
+        thumb.src = item.image ? assetPath(item.image) : art.src;
+        thumb.alt = item.imageAlt || art.alt || item.name;
+        if (!thumb.src) {
+          thumb.hidden = true;
+        }
       }
-      row.querySelector("strong").textContent = item.name;
+      const title = row.querySelector("strong");
+      if (title) {
+        title.textContent = item.name;
+      }
       const openPage = () => {
         const href = item.page || KIT_PAGES[item.name];
         if (href) {
           location.href = href;
         }
       };
-      thumb.addEventListener("click", openPage);
-      row.querySelector("strong").addEventListener("click", openPage);
+      thumb?.addEventListener("click", openPage);
+      title?.addEventListener("click", openPage);
       row.addEventListener("click", (event) => {
         if (event.target.closest("button")) {
           return;
@@ -3234,36 +3236,42 @@ function startShop() {
       const unit = priced ? priced.final : parseReais(item.price);
       const money = lineReais(item);
       const baseMoney = baseLineReais(item);
-      if (!unit) {
-        prices.hidden = true;
+      if (!unit || !(prices instanceof HTMLElement)) {
+        if (prices instanceof HTMLElement) {
+          prices.hidden = true;
+        }
       } else {
         prices.hidden = false;
-        prices.querySelector(".cart-unit").textContent =
-          formatReais(unit) + copy.text.perPieceSuffix;
+        const unitElement = prices.querySelector(".cart-unit");
+        if (unitElement) {
+          unitElement.textContent = formatReais(unit) + copy.text.perPieceSuffix;
+        }
         const line = prices.querySelector(".cart-line");
-        line.textContent = formatReais(money);
-        const promotionApplies = Boolean(priced?.rule);
-        const strikeLine = promotionApplies || couponActive();
-        line.toggleAttribute("data-strike", strikeLine);
-        let pay = prices.querySelector(".cart-pay");
-        if (promotionApplies) {
-          line.textContent = formatReais(baseMoney);
-          if (!pay) {
-            pay = document.createElement("strong");
-            pay.className = "cart-pay";
-            prices.append(pay);
-          }
-          pay.textContent = formatReais(couponActive() ? payReais(money) : money);
-        } else if (couponActive()) {
-          if (!pay) {
-            pay = document.createElement("strong");
-            pay.className = "cart-pay";
-            prices.append(pay);
-          }
-          pay.textContent = formatReais(payReais(money));
-        } else {
-          pay?.remove();
+        if (line) {
           line.textContent = formatReais(money);
+          const promotionApplies = Boolean(priced?.rule);
+          const strikeLine = promotionApplies || couponActive();
+          line.toggleAttribute("data-strike", strikeLine);
+          let pay = prices.querySelector(".cart-pay");
+          if (promotionApplies) {
+            line.textContent = formatReais(baseMoney);
+            if (!pay) {
+              pay = document.createElement("strong");
+              pay.className = "cart-pay";
+              prices.append(pay);
+            }
+            pay.textContent = formatReais(couponActive() ? payReais(money) : money);
+          } else if (couponActive()) {
+            if (!pay) {
+              pay = document.createElement("strong");
+              pay.className = "cart-pay";
+              prices.append(pay);
+            }
+            pay.textContent = formatReais(payReais(money));
+          } else {
+            pay?.remove();
+            line.textContent = formatReais(money);
+          }
         }
       }
       const person = [
@@ -3278,13 +3286,15 @@ function startShop() {
         .filter(Boolean)
         .join(" · ");
       const personElement = row.querySelector(".cart-person");
-      personElement.textContent = person;
-      personElement.hidden = !person;
+      if (personElement) {
+        personElement.textContent = person;
+        personElement.hidden = !person;
+      }
       if ((item.notes || "").trim()) {
         const note = document.createElement("span");
         note.className = "cart-notes";
         note.textContent = copy.text.cartMessageWithObservations;
-        personElement.after(note);
+        personElement?.after(note);
       }
       const quantity = row.querySelector(".cart-quantity span");
       if (quantity) {
@@ -3322,15 +3332,20 @@ function startShop() {
         const showStrike = (couponActive() || promotionDiscount) && kitsTotal;
         if (showStrike) {
           box.innerHTML = copy.text.cartStrikePriceHtml;
-          box.querySelector(".price-strike").textContent = formatReais(
-            promotionDiscount ? kitsBaseTotal : kitsTotal,
-          );
-          box.querySelector("strong").textContent = formatReais(
-            couponActive() ? payReais(kitsTotal) : kitsTotal,
-          );
+          const strike = box.querySelector(".price-strike");
+          const totalValue = box.querySelector("strong");
+          if (strike) {
+            strike.textContent = formatReais(promotionDiscount ? kitsBaseTotal : kitsTotal);
+          }
+          if (totalValue) {
+            totalValue.textContent = formatReais(couponActive() ? payReais(kitsTotal) : kitsTotal);
+          }
         } else {
           box.innerHTML = "<strong></strong>";
-          box.querySelector("strong").textContent = formatReais(kitsTotal);
+          const totalValue = box.querySelector("strong");
+          if (totalValue) {
+            totalValue.textContent = formatReais(kitsTotal);
+          }
         }
       }
       totalElement.hidden = kitsTotal === 0;
@@ -4023,7 +4038,22 @@ function startShop() {
     return node;
   }
   function themeKind(theme) {
-    return resolvePersonalizationThemeKind(theme);
+    return resolvePersonalizationThemeKind(theme || "");
+  }
+  function themeSvgPath(key) {
+    const value = copy.text[key];
+    if (typeof value !== "string" || value.length === 0) {
+      return null;
+    }
+    return value;
+  }
+  function setThemePath(node, key) {
+    const pathValue = themeSvgPath(key);
+    if (pathValue == null) {
+      return false;
+    }
+    node.setAttribute("d", pathValue);
+    return true;
   }
   function drawThemeMark(svg, parent, theme) {
     const kind = themeKind(theme);
@@ -4101,9 +4131,10 @@ function startShop() {
       }
       case PersonalizationThemeKind.Princess: {
         const crown = svgNode(svg, "path");
-        crown.setAttribute("d", copy.text.themeSvgMountainPath);
-        crown.setAttribute("fill", "var(--personalization-accent-princess)");
-        mark.appendChild(crown);
+        if (setThemePath(crown, "themeSvgMountainPath")) {
+          crown.setAttribute("fill", "var(--personalization-accent-princess)");
+          mark.appendChild(crown);
+        }
         addCircle(
           svg,
           mark,
@@ -4148,16 +4179,18 @@ function startShop() {
           ),
         );
         const leaf = svgNode(svg, "path");
-        leaf.setAttribute("d", copy.text.themeSvgHillPath);
-        leaf.setAttribute("fill", "var(--personalization-art-green-dark)");
-        mark.appendChild(leaf);
+        if (setThemePath(leaf, "themeSvgHillPath")) {
+          leaf.setAttribute("fill", "var(--personalization-art-green-dark)");
+          mark.appendChild(leaf);
+        }
         break;
       }
       case PersonalizationThemeKind.Dinosaur: {
         const dino = svgNode(svg, "path");
-        dino.setAttribute("d", copy.text.themeSvgCloudPath);
-        dino.setAttribute("fill", "var(--personalization-accent-dinosaur)");
-        mark.appendChild(dino);
+        if (setThemePath(dino, "themeSvgCloudPath")) {
+          dino.setAttribute("fill", "var(--personalization-accent-dinosaur)");
+          mark.appendChild(dino);
+        }
         addCircle(
           svg,
           mark,
@@ -4170,9 +4203,10 @@ function startShop() {
       }
       case PersonalizationThemeKind.Unicorn: {
         const horn = svgNode(svg, "path");
-        horn.setAttribute("d", copy.text.themeSvgSmallStarPath);
-        horn.setAttribute("fill", "var(--personalization-accent-princess)");
-        mark.appendChild(horn);
+        if (setThemePath(horn, "themeSvgSmallStarPath")) {
+          horn.setAttribute("fill", "var(--personalization-accent-princess)");
+          mark.appendChild(horn);
+        }
         addCircle(
           svg,
           mark,
@@ -4190,20 +4224,23 @@ function startShop() {
           "var(--personalization-accent-butterfly)",
         );
         const star = svgNode(svg, "path");
-        star.setAttribute("d", copy.text.themeSvgMediumStarPath);
-        star.setAttribute("fill", "var(--personalization-art-gold-pale)");
-        mark.appendChild(star);
+        if (setThemePath(star, "themeSvgMediumStarPath")) {
+          star.setAttribute("fill", "var(--personalization-art-gold-pale)");
+          mark.appendChild(star);
+        }
         break;
       }
       case PersonalizationThemeKind.Hero: {
         const shield = svgNode(svg, "path");
-        shield.setAttribute("d", copy.text.themeSvgHeartPath);
-        shield.setAttribute("fill", "var(--color-sky-250)");
-        mark.appendChild(shield);
+        if (setThemePath(shield, "themeSvgHeartPath")) {
+          shield.setAttribute("fill", "var(--color-sky-250)");
+          mark.appendChild(shield);
+        }
         const star = svgNode(svg, "path");
-        star.setAttribute("d", copy.text.themeSvgLargeStarPath);
-        star.setAttribute("fill", "var(--personalization-art-gold-pale)");
-        mark.appendChild(star);
+        if (setThemePath(star, "themeSvgLargeStarPath")) {
+          star.setAttribute("fill", "var(--personalization-art-gold-pale)");
+          mark.appendChild(star);
+        }
         break;
       }
       case PersonalizationThemeKind.Ballerina: {
@@ -4244,9 +4281,10 @@ function startShop() {
     }
     if (kind === PersonalizationThemeKind.Other) {
       const star = svgNode(svg, "path");
-      star.setAttribute("d", copy.text.themeSvgDecorStarPath);
-      star.setAttribute("fill", "var(--personalization-accent-princess)");
-      mark.appendChild(star);
+      if (setThemePath(star, "themeSvgDecorStarPath")) {
+        star.setAttribute("fill", "var(--personalization-accent-princess)");
+        mark.appendChild(star);
+      }
       const word = svgNode(svg, "text");
       word.setAttribute("class", "art-theme");
       word.setAttribute("text-anchor", "middle");
@@ -4291,13 +4329,21 @@ function startShop() {
     const piece =
       svg.querySelector(".a1") || svg.querySelector("g[class]") || svg.querySelector("g");
     const rects = piece ? [...piece.querySelectorAll("rect")] : [];
-    const face = rects.sort((a, b) => {
-      const aw = Number(a.getAttribute("width")) || 0;
-      const ah = Number(a.getAttribute("height")) || 0;
-      const bw = Number(b.getAttribute("width")) || 0;
-      const bh = Number(b.getAttribute("height")) || 0;
-      return bw * bh - aw * ah;
-    })[0];
+    const viewWidth = svg.viewBox.baseVal.width || ART_VIEWBOX_FALLBACK_IN_PIXELS;
+    const labelSlot = rects.find((rect) => rect.hasAttribute("data-label-slot"));
+    const labelRects = rects.filter((rect) => {
+      const width = Number(rect.getAttribute("width")) || 0;
+      return width < viewWidth * 0.75;
+    });
+    const face =
+      labelSlot ||
+      labelRects.sort((a, b) => {
+        const aw = Number(a.getAttribute("width")) || 0;
+        const ah = Number(a.getAttribute("height")) || 0;
+        const bw = Number(b.getAttribute("width")) || 0;
+        const bh = Number(b.getAttribute("height")) || 0;
+        return bw * bh - aw * ah;
+      })[0];
     const local = face && face.getAttribute("width");
     const cx = local
       ? Number(face.getAttribute("x") || 0) + Number(face.getAttribute("width")) / CENTER_DIVISOR

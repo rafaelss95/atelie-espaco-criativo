@@ -76,6 +76,7 @@ const PERSONALIZATION_PREVIEW_THEME_GARDEN_VALUE = "Jardim";
 const PERSONALIZATION_PREVIEW_THEME_HERO_VALUE = "Herói";
 const PERSONALIZATION_PREVIEW_THEME_PRINCESS_VALUE = "Princesa";
 const PERSONALIZATION_PREVIEW_THEME_SAFARI_VALUE = "Safari";
+const PERSONALIZATION_PREVIEW_THEME_BALLERINA_VALUE = "Bailarina";
 const PERSONALIZATION_PREVIEW_THEME_VALUES = [
   PERSONALIZATION_PREVIEW_THEME_GARDEN_VALUE,
   PERSONALIZATION_PREVIEW_THEME_PRINCESS_VALUE,
@@ -83,6 +84,7 @@ const PERSONALIZATION_PREVIEW_THEME_VALUES = [
   "Dinossauro",
   "Unicórnio",
   PERSONALIZATION_PREVIEW_THEME_HERO_VALUE,
+  PERSONALIZATION_PREVIEW_THEME_BALLERINA_VALUE,
 ];
 const TO_TOP_MIN_RIGHT_RATIO = 0.7;
 const WHATSAPP_LEFT_MAX_VIEWPORT_RATIO = 0.35;
@@ -111,6 +113,25 @@ async function waitForCatalogGridArt(page, expectedCount) {
     });
   });
   await page.waitForFunction(catalogGridArtReady, expectedCount);
+}
+
+function personalizationSvgPathMetrics() {
+  const svg = document.querySelector("svg.product-art-live");
+  if (!svg) {
+    return { hasMark: false, ok: false, undefinedPath: false };
+  }
+  const undefinedPath = [...svg.querySelectorAll("path[d]")].some(
+    (path) => path.getAttribute("d") === "undefined",
+  );
+  const mark = svg.querySelector(".art-theme-mark");
+  const plate = svg.querySelector(".art-on-piece");
+  const plateHidden = plate?.hasAttribute("hidden") ?? false;
+  return {
+    hasMark: Boolean(mark && mark.getAttribute("display") !== "none"),
+    ok: true,
+    plateHidden,
+    undefinedPath,
+  };
 }
 
 function personalizationLabelBoundsMetrics(toleranceInPixels) {
@@ -1231,6 +1252,10 @@ async function assertPersonalizationThemeLoop(page, themeValues) {
   for (const themeValue of themeValues) {
     await page.getByRole("radio", { name: themeValue }).click();
     await page.waitForTimeout(PERSONALIZATION_ART_WAIT_MS);
+    const pathMetrics = await page.evaluate(personalizationSvgPathMetrics);
+    expect(pathMetrics.ok).toBe(true);
+    expect(pathMetrics.undefinedPath).toBe(false);
+    expect(pathMetrics.hasMark).toBe(true);
     const metrics = await page.evaluate(
       personalizationLabelBoundsMetrics,
       PERSONALIZATION_LABEL_BOUNDS_TOLERANCE_IN_PIXELS,
@@ -1244,6 +1269,20 @@ async function assertPersonalizationThemeLoop(page, themeValues) {
     }
     previousTheme = metrics.theme;
   }
+}
+
+function composerStickerToneMetrics() {
+  const sticker = document.querySelector(
+    "[data-part='sticker-grid'] .sticker[data-type] .sticker-graphic",
+  );
+  const activeDot = document.querySelector(
+    "[data-part='composer-color-row'] .color-dot[data-active]",
+  );
+  return {
+    activePressed: activeDot?.getAttribute("aria-pressed") === "true",
+    hasSticker: Boolean(sticker),
+    toneClass: sticker?.className || "",
+  };
 }
 
 async function scrollMainToBottom(page) {
@@ -1962,9 +2001,29 @@ test.describe("@visual-fixes", () => {
     expect(metrics.sizeMatches).toBe(true);
     expect(metrics.iconColorMatches).toBe(true);
   });
+  test("product personalization default hides placeholder plate @visual-fixes", async ({ page }) => {
+    const consoleErrors = [];
+    page.on("console", (message) => {
+      if (message.type() === "error") {
+        consoleErrors.push(message.text());
+      }
+    });
+    await page.goto("/produtos/cofrinho.html");
+    await page.waitForSelector("svg.product-art-live");
+    const metrics = await page.evaluate(personalizationSvgPathMetrics);
+    expect(metrics.plateHidden).toBe(true);
+    expect(consoleErrors).toEqual([]);
+  });
+
   test("product personalization preview fits long names and reflects each theme @visual-fixes", async ({
     page,
   }) => {
+    const consoleErrors = [];
+    page.on("console", (message) => {
+      if (message.type() === "error") {
+        consoleErrors.push(message.text());
+      }
+    });
     const viewports = [
       {
         height: PHONE_HEIGHT_IN_PIXELS,
@@ -2009,8 +2068,46 @@ test.describe("@visual-fixes", () => {
         `${PERSONALIZATION_PREVIEW_ARTIFACT_DIR}/personalization-preview-after-${viewport.label}-${viewport.theme}.png`,
       );
       await assertPersonalizationThemeLoop(page, PERSONALIZATION_PREVIEW_THEME_VALUES);
+      expect(consoleErrors).toEqual([]);
     }
   });
+
+  test("adding a kit from the product page updates cart send @visual-fixes", async ({ page }) => {
+    await page.goto("/produtos/cofrinho.html");
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => {
+      localStorage.removeItem("atelie-cart");
+      sessionStorage.removeItem("atelie-cart-opened");
+    });
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    const buyButton = page.locator(".product-detail .button-buy-whatsapp").first();
+    await buyButton.click();
+    const cartList = page.locator("[data-part='cart-list'] .cart-item");
+    await expect(cartList).toHaveCount(1);
+    await expect(page.locator(".cart-total strong")).not.toHaveText(/^R\$\s*0/);
+    const send = page.locator("[data-part='cart-send']");
+    await expect(send).toHaveAttribute("href", /wa\.me/);
+    await expect(send).toHaveAttribute("aria-disabled", "false");
+  });
+
+  test("composer primary color dots recolor sticker previews @visual-fixes", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForSelector("[data-part='composer-color-row']");
+    const blueDot = page.locator('[data-part="composer-color-row"] .color-dot[data-color="#24729e"]');
+    await blueDot.click();
+    await expect(blueDot).toHaveAttribute("aria-pressed", "true");
+    await expect(blueDot).toHaveAttribute("data-active", "");
+    const tone = await page.evaluate(composerStickerToneMetrics);
+    expect(tone.hasSticker).toBe(true);
+    expect(tone.activePressed).toBe(true);
+    expect(tone.toneClass).toContain("sticker-tone-azul");
+    const pyramidSticker = page
+      .locator('[data-part="sticker-grid"] .sticker[data-type="pyramid-box"] .sticker-graphic')
+      .first();
+    await expect(pyramidSticker).toHaveClass(/sticker-tone-azul/);
+  });
+
   test("visual batch screenshots for header, home, and catalog @visual-fixes", async ({ page }) => {
     const viewports = [
       {
