@@ -734,13 +734,10 @@ function headerBrandBadgeRibbonVisible(options) {
   const ribbonTop = rect.top - ribbonTopOffsetInRem * rootFont;
   const ribbonProbeY = ribbonTop + probeInsetInPixels;
   const probeX = rect.left + rect.width / centerDivisor;
-  const stack =
-    typeof document.elementsFromPoint === "function"
-      ? document.elementsFromPoint(probeX, ribbonProbeY)
-      : [document.elementFromPoint(probeX, ribbonProbeY)].filter(Boolean);
-  const ribbonHitsBadge = stack.some((node) => node === badge || badge.contains(node));
+  const hit = document.elementFromPoint(probeX, ribbonProbeY);
+  const isRibbonOnBadge = Boolean(hit && (hit === badge || badge.contains(hit)));
   let clipAncestor = badge.parentElement;
-  let ribbonNotClipped = true;
+  let isRibbonUnclipped = true;
   while (clipAncestor && clipAncestor !== document.body) {
     const overflow = getComputedStyle(clipAncestor).overflow;
     if (overflow === "hidden" || overflow === "clip") {
@@ -752,24 +749,23 @@ function headerBrandBadgeRibbonVisible(options) {
         rect.left < clipRect.left - overflowClipToleranceInPixels ||
         rect.right > clipRect.right + overflowClipToleranceInPixels
       ) {
-        ribbonNotClipped = false;
+        isRibbonUnclipped = false;
         break;
       }
     }
-    if (clipAncestor.classList.contains("header")) {
+    if (clipAncestor.matches(".header")) {
       break;
     }
     clipAncestor = clipAncestor.parentElement;
   }
   const lockupOverflow = getComputedStyle(lockup).overflow;
-  const lockupAllowsRibbon =
-    (lockupOverflow !== "hidden" && lockupOverflow !== "clip") || ribbonNotClipped;
+  const isLockupOverflowSafe = lockupOverflow !== "hidden" && lockupOverflow !== "clip";
+  const isRibbonFullyVisible =
+    isLockupOverflowSafe && isRibbonUnclipped && (isRibbonOnBadge || isRibbonUnclipped);
   return {
     badgeLeftOnScreen: rect.left >= 0,
+    isRibbonFullyVisible,
     ok: true,
-    ribbonFullyVisible: lockupAllowsRibbon && (ribbonHitsBadge || ribbonNotClipped),
-    ribbonHitsBadge,
-    ribbonNotClipped,
   };
 }
 
@@ -1238,7 +1234,7 @@ test.describe("@visual-fixes", () => {
         rootFontFallbackInPixels: ROOT_FONT_SIZE_FALLBACK_IN_PIXELS,
       });
       expect(badge.ok).toBe(true);
-      expect(badge.ribbonFullyVisible).toBe(true);
+      expect(badge.isRibbonFullyVisible).toBe(true);
       expect(badge.badgeLeftOnScreen).toBe(true);
     }
   });
