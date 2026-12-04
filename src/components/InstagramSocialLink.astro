@@ -1,14 +1,13 @@
 ---
 import InstagramGlyph from "#components/InstagramGlyph.astro";
-import SocialTooltipLink from "#components/SocialTooltipLink.astro";
 import { copy } from "#source/copy.ts";
 import { store } from "#source/store.ts";
 ---
-<SocialTooltipLink
-  ariaLabel={copy.text.studioInstagramAriaLabel}
+<a
+  aria-label={copy.text.studioInstagramAriaLabel}
   href={store.instagram.url}
-  tip={copy.text.instagramLabel}
-  tipPosition="bottom"
+  rel="noopener"
+  target="_blank"
 >
   <InstagramGlyph />
-</SocialTooltipLink>
+</a>
