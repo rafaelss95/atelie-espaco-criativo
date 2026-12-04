@@ -94,6 +94,32 @@ describe("sorted files", () => {
       true,
     );
   });
+  test("checks sorted string literal arrays when entries are sortable tokens", () => {
+    const root = writeTree({
+      ".gitignore": gitignore,
+      "README.md": readme,
+      "source/checks/sample-rules.ts": [
+        'const PREFIXES = ["is", "can", "has"] as const;',
+        'const ARGV = ["git", "log", "--help"];',
+        'const TAGS = new Set(["zulu", "alpha"]);',
+        "",
+      ].join("\n"),
+    });
+    expect(listFiles(root).some((filePath) => filePath.endsWith("sample-rules.ts"))).toBe(true);
+    const problems = checkSorted(root);
+    expect(problems).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/PREFIXES entries are not sorted: is, can, has/),
+      ]),
+    );
+    expect(problems.some((problem) => problem.includes("ARGV"))).toBe(false);
+    expect(
+      problems.some(
+        (problem) =>
+          problem.includes("TAGS entries are not sorted") && problem.includes("zulu, alpha"),
+      ),
+    ).toBe(true);
+  });
   test("checks enum members and type fields", () => {
     const root = writeTree({
       ".gitignore": gitignore,
