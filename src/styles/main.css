@@ -1857,28 +1857,30 @@ a.inline-link {
 }
 
 .about-photo {
-  align-self: stretch;
+  align-self: center;
+  aspect-ratio: 1440 / 1651;
+  background: var(--color-surface-rose);
   border-radius: var(--radius-about-photo);
-  height: 100%;
+  height: auto;
   justify-self: end;
   margin: 0;
+  max-height: 100%;
   max-width: 100%;
   min-height: 0;
   min-width: 0;
   order: 2;
   overflow: hidden;
   position: relative;
-  width: 20rem;
+  width: min(20rem, 100%);
 }
 
 .about-photo img {
   border-radius: var(--radius-about-photo);
   display: block;
   height: 100%;
-  inset: 0;
-  object-fit: cover;
-  object-position: center 16%;
-  position: absolute;
+  object-fit: contain;
+  object-position: center center;
+  position: relative;
   width: 100%;
 }
 
@@ -7753,8 +7755,10 @@ select {
 
   .about-photo {
     align-self: stretch;
-    height: 16rem;
+    aspect-ratio: 1440 / 1651;
+    height: auto;
     margin: 0;
+    max-height: none;
     order: 0;
     width: 100%;
   }
@@ -7769,10 +7773,10 @@ select {
   .about-photo img {
     border-radius: 0;
     height: 100%;
-    inset: 0;
-    object-fit: cover;
-    object-position: center 16%;
-    position: absolute;
+    inset: auto;
+    object-fit: contain;
+    object-position: center center;
+    position: relative;
     width: 100%;
   }
 }
