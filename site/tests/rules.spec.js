@@ -815,6 +815,9 @@ test("hash navigation highlights the matching menu item in each theme", async ({
     await page.emulateMedia({ colorScheme: theme });
     for (const route of routes) {
       await page.goto(route.path);
+      if (width === PHONE_VIEWPORT_WIDTH_IN_PIXELS) {
+        await page.getByRole("button", { name: "Abrir menu" }).click();
+      }
       const nav = page.getByRole("navigation", { name: "Navegação principal" });
       const active = nav.getByRole("link", { exact: true, name: route.label });
       await expect(active).toHaveAttribute("data-active", "");

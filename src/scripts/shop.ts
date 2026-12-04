@@ -176,7 +176,6 @@ const SAO_PAULO_POSTAL_MINIMUM = 1_000_000;
 const SCALE_STEP = 0.15;
 const SCALE_STEP_DOWN = -0.15;
 const SCROLL_ANCHOR_GAP_IN_PIXELS = 16;
-const SCROLL_HASH_SPY_SCROLL_UNLOCK_SLACK_IN_PIXELS = 40;
 const SCROLL_END_SLACK_IN_PIXELS = 8;
 const SELECTION_VIBRATION_IN_MILLISECONDS = 12;
 const SERGIPE_HIGH_FREIGHT = 36;
@@ -411,21 +410,15 @@ function startShop() {
       return id ? document.querySelector(`[data-part="${id}"]`) : null;
     })
     .filter(Boolean);
-  let hashSpyId = "";
-  let hashSpyScrollTop = 0;
   function updateScrollSpy() {
     const marker = 110;
     let current = null;
-    if (hashSpyId) {
-      const scroller = document.querySelector("main");
-      if (
-        scroller &&
-        Math.abs(scroller.scrollTop - hashSpyScrollTop) >
-          SCROLL_HASH_SPY_SCROLL_UNLOCK_SLACK_IN_PIXELS
-      ) {
-        hashSpyId = "";
-      } else {
-        current = document.querySelector(`[data-part="${hashSpyId}"]`);
+    const hashId = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (hashId) {
+      const hashSection = spySections.find((section) => section.dataset.part === hashId);
+      const hashLinked = spyLinks.some((link) => link.getAttribute("data-scroll") === hashId);
+      if (hashSection && hashLinked) {
+        current = hashSection;
       }
     }
     let bestTop = Number.NEGATIVE_INFINITY;
@@ -443,7 +436,7 @@ function startShop() {
       ? scroller.scrollTop + scroller.clientHeight >=
         scroller.scrollHeight - SCROLL_END_SLACK_IN_PIXELS
       : false;
-    if (nearBottom && spySections.length) {
+    if (!current && nearBottom && spySections.length) {
       current = spySections[spySections.length - 1];
     }
     if (!current && document.querySelector("[data-part='inicio']")) {
@@ -487,20 +480,24 @@ function startShop() {
     });
     return true;
   }
+  const HASH_SCROLL_SPY_RETRY_DELAYS_IN_MILLISECONDS = [0, 50, 150];
   function applyHomeHashScroll() {
     const id = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (!id || document.querySelector(`[data-part="${id}"]`)?.classList.contains("product-card")) {
       return;
     }
-    const scroller = document.querySelector("main");
     const linked = spyLinks.some((link) => link.getAttribute("data-scroll") === id);
     if (!linked) {
       return;
     }
-    scrollMainToPart(id);
-    hashSpyId = id;
-    hashSpyScrollTop = scroller?.scrollTop ?? 0;
-    updateScrollSpy();
+    const syncHashSpy = () => {
+      scrollMainToPart(id);
+      updateScrollSpy();
+    };
+    syncHashSpy();
+    HASH_SCROLL_SPY_RETRY_DELAYS_IN_MILLISECONDS.forEach((delay) => {
+      window.setTimeout(syncHashSpy, delay);
+    });
   }
   updateScrollSpy();
   window.requestAnimationFrame(() => {
