@@ -67,7 +67,16 @@ export type ResolvedProductPrice = {
   finalPriceInReais: number;
 };
 
-export const promotionRules: readonly PromotionRule[] = [];
+const SITE_WIDE_DISCOUNT_PERCENT = 5;
+
+export const promotionRules: readonly PromotionRule[] = [
+  {
+    id: "site-wide-5",
+    scope: { kind: PromotionScopeKind.All },
+    type: PromotionRuleType.Percentage,
+    value: SITE_WIDE_DISCOUNT_PERCENT,
+  },
+];
 
 export function resolveProductPrice(
   product: PromotionProduct,

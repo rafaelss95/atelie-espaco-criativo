@@ -30,9 +30,15 @@ const cinema: PromotionProduct = {
   productId: "miniCinemaKit",
 };
 
-test("starts with no promotion rules enabled", () => {
-  expect(promotionRules).toEqual([]);
-  expect(resolveProductPrice(piggy, promotionRules, SAMPLE_DATE).appliedRule).toBeNull();
+const SITE_WIDE_DISCOUNT_PERCENT = 5;
+const PIGGY_DISCOUNTED_PRICE_IN_REAIS = 5.23;
+
+test("applies the site-wide five percent promotion", () => {
+  expect(promotionRules).toHaveLength(1);
+  const resolved = resolveProductPrice(piggy, promotionRules, SAMPLE_DATE);
+  expect(resolved.appliedRule?.id).toBe("site-wide-5");
+  expect(resolved.appliedRule?.value).toBe(SITE_WIDE_DISCOUNT_PERCENT);
+  expect(resolved.finalPriceInReais).toBe(PIGGY_DISCOUNTED_PRICE_IN_REAIS);
 });
 
 test("applies an all-scope percentage rule", () => {
