@@ -4,15 +4,13 @@ import { copy } from "#source/copy.ts";
 ---
 <footer class="footer">
   <div class="wrap" data-region="footer">
-    <div class="brand-lockup">
-      <a class="brand" data-scroll="start" href="/">
-        <span aria-hidden="true" class="brand-badge">
-          🎀
-        </span>
-        <span class="brand-name">{copy.text.storeName}</span>
-      </a>
-      <FooterSocialLinks />
-    </div>
+    <a class="brand" data-scroll="start" href="/">
+      <span aria-hidden="true" class="brand-badge">
+        🎀
+      </span>
+      <span class="brand-name">{copy.text.storeName}</span>
+    </a>
+    <FooterSocialLinks />
     <div class="footer-note">
       <p class="footer-slogan">{copy.text.memorablePartiesTagline}</p>
       <p class="footer-copy">
