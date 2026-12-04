@@ -37,7 +37,10 @@ const hideHeaderLabel = !headerLayout;
 const hideFloatLabel = !floatLayout;
 const hideButtonLabel = !(buttonLayout || toolLayout);
 const iconLabelLayout = headerLayout || buttonLayout || toolLayout;
-const anchorClass = iconLabelLayout ? "icon-label-link" : linkClass;
+let anchorClass = linkClass;
+if (iconLabelLayout) {
+  anchorClass = toolLayout ? "icon-label-link tool" : "icon-label-link";
+}
 ---
 <a
   aria-describedby={ariaDescribedBy}
