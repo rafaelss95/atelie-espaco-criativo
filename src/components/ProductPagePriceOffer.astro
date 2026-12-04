@@ -10,17 +10,17 @@ type Props = {
 };
 
 const { piecePriceInReais } = Astro.props;
-const unitAmount = copy.text.t0651 + formatReaisDigits(piecePriceInReais);
+const unitAmount = copy.text.currencyPrefix + formatReaisDigits(piecePriceInReais);
 const defaultTotal =
-  copy.text.t0651 +
+  copy.text.currencyPrefix +
   formatReaisDigits(piecePriceInReais * catalogDefaultPieces);
 const pageTotalLine =
-  copy.text.t0674 +
+  copy.text.totalPricePrefix +
   defaultTotal +
-  copy.text.t0675 +
+  copy.text.totalForQuantityPrefix +
   String(catalogDefaultPieces) +
-  copy.text.t0671;
-const unitLine = unitAmount + copy.text.t0672;
+  copy.text.piecePluralSuffix;
+const unitLine = unitAmount + copy.text.perPieceAriaSuffix;
 ---
 <p class="price-offer" data-piece-price={String(piecePriceInReais)}>
   <span class="price-unit-line">{unitLine}</span>

@@ -689,6 +689,22 @@ describe("source rules", () => {
     expect(problems.some((problem) => problem.includes("initializeCart"))).toBe(true);
     expect(problems.some((problem) => problem.includes("toastDelay"))).toBe(true);
   });
+  test("rejects legacy t-prefixed copy keys", () => {
+    const root = writeTree({
+      "source/copy.ts": [
+        "export const copy = {",
+        "  text: {",
+        "    t0001: \"Olá\",",
+        "    greeting: \"Oi\",",
+        "  },",
+        "} as const;",
+        "",
+      ].join("\n"),
+    });
+    expect(
+      checkSourceRules(root).some((problem) => problem.includes("legacy copy key t0001")),
+    ).toBe(true);
+  });
   test("rejects reveal rules that hide interactive content", () => {
     const root = writeTree({
       "site.css":

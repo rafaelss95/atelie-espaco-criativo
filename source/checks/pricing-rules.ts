@@ -26,7 +26,7 @@ export function pricingProblems(root: string): string[] {
     if (!text.includes("ProductUnitsFieldset")) {
       problems.push(`${fileName} must render ProductUnitsFieldset for piece packs`);
     }
-    if (text.includes("copy.text.t0051")) {
+    if (text.includes("copy.text.priceFromWord")) {
       problems.push(`${fileName} must not keep de/por price markup`);
     }
     if (!text.includes("piecePriceByProductId")) {
@@ -36,7 +36,7 @@ export function pricingProblems(root: string): string[] {
   const catalogPath = join(root, "src", "pages", "catalogo.astro");
   if (existsSync(catalogPath)) {
     const catalog = readFileSync(catalogPath, "utf8");
-    if (catalog.includes("copy.text.t0051")) {
+    if (catalog.includes("copy.text.priceFromWord")) {
       problems.push("catalogo.astro must not keep de/por price markup");
     }
     if (

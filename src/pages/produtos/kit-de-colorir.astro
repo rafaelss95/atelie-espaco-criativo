@@ -19,11 +19,11 @@ import { whatsappMeHref } from "#source/store.ts";
   <ProductShell>
     <section class="product-detail">
       <a class="product-back" href="/catalogo.html">
-        {copy.text.t0450}
+        {copy.text.backToCatalog}
       </a>
       <figure class="product-stage">
         <img
-  alt={copy.text.t0708}
+  alt={copy.text.coloringKitImageAlt}
   class="product-photo"
   height="400"
   src="../assets/products/18-coloring-kit.svg"
@@ -37,7 +37,7 @@ import { whatsappMeHref } from "#source/store.ts";
       </figure>
       <div>
         <div class="product-heading">
-          <h1>{copy.text.t0709}</h1>
+          <h1>{copy.text.coloringKitHeading}</h1>
           <a
   class="button"
   data-kind="whatsapp"
@@ -46,10 +46,10 @@ import { whatsappMeHref } from "#source/store.ts";
   rel="noopener"
   target="_blank"
 >
-            {copy.text.t0043}
+            {copy.text.shareButton}
           </a>
         </div>
-        <p class="product-description">{copy.text.t0710}</p>
+        <p class="product-description">{copy.text.coloringKitDescription}</p>
         <form class="product-personal">
           <div class="product-price-slot">
             <ProductUnitsFieldset />
@@ -59,26 +59,26 @@ import { whatsappMeHref } from "#source/store.ts";
           </div>
           <ul class="product-specs">
             <li>
-              <strong>{copy.text.t0046}</strong>
-              {copy.text.t0711}
+              <strong>{copy.text.includesLabel}</strong>
+              {copy.text.coloringKitIncludesDetail}
             </li>
             <li>
-              <strong>{copy.text.t0048}</strong>
-              {copy.text.t0712}
+              <strong>{copy.text.finishingLabel}</strong>
+              {copy.text.coloringKitFinishingDetail}
             </li>
             <li>
-              <strong>{copy.text.t0050}</strong>
-              {copy.text.t0713}
+              <strong>{copy.text.differentialLabel}</strong>
+              {copy.text.coloringKitPartyBagFillDetail}
             </li>
           </ul>
           <fieldset class="choice-row">
-            <legend>{copy.text.t0452}</legend>
+            <legend>{copy.text.genderLabel}</legend>
             <div class="choice-toggle" data-choice="gender">
               <label>
                 <input
   name="person-gender"
   type="radio"
-  value={copy.text.t0453}
+  value={copy.text.genderBoy}
 />
                 <span>
                   <svg
@@ -102,14 +102,14 @@ import { whatsappMeHref } from "#source/store.ts";
   stroke-width="1.8"
 ></path>
                   </svg>
-                  {copy.text.t0453}
+                  {copy.text.genderBoy}
                 </span>
               </label>
               <label>
                 <input
   name="person-gender"
   type="radio"
-  value={copy.text.t0454}
+  value={copy.text.genderGirl}
 />
                 <span>
                   <svg
@@ -141,14 +141,14 @@ import { whatsappMeHref } from "#source/store.ts";
   stroke-width="1.8"
 ></path>
                   </svg>
-                  {copy.text.t0454}
+                  {copy.text.genderGirl}
                 </span>
               </label>
             </div>
           </fieldset>
           <div class="background-field">
             <p class="color-field-label" id="background-label">
-              {copy.text.t0219}
+              {copy.text.backgroundColorLabel}
             </p>
             <div
   aria-labelledby="background-label"
@@ -158,7 +158,7 @@ import { whatsappMeHref } from "#source/store.ts";
   role="group"
 >
               <button
-  aria-label={copy.text.t0037}
+  aria-label={copy.text.colorPink}
   aria-pressed="true"
   class="background-swatch"
   data-active=""
@@ -167,7 +167,7 @@ import { whatsappMeHref } from "#source/store.ts";
   type="button"
 ></button>
               <button
-  aria-label={copy.text.t0038}
+  aria-label={copy.text.colorBlue}
   aria-pressed="false"
   class="background-swatch"
   data-background="azul"
@@ -175,7 +175,7 @@ import { whatsappMeHref } from "#source/store.ts";
   type="button"
 ></button>
               <button
-  aria-label={copy.text.t0041}
+  aria-label={copy.text.colorGold}
   aria-pressed="false"
   class="background-swatch"
   data-background="dourado"
@@ -183,7 +183,7 @@ import { whatsappMeHref } from "#source/store.ts";
   type="button"
 ></button>
               <button
-  aria-label={copy.text.t0040}
+  aria-label={copy.text.colorLilac}
   aria-pressed="false"
   class="background-swatch"
   data-background="lilas"
@@ -192,19 +192,19 @@ import { whatsappMeHref } from "#source/store.ts";
 ></button>
               <label class="color-custom">
                 <input
-  aria-label={copy.text.t0224}
+  aria-label={copy.text.customBackgroundColorLabel}
   type="color"
   value="#e2588a"
 />
                 <span aria-hidden="true" class="color-custom-face"></span>
-                <span class="color-hex">{copy.text.t0225}</span>
+                <span class="color-hex">{copy.text.defaultPrimaryColorHex}</span>
               </label>
             </div>
             <input name="person-background" type="hidden" value=""/>
           </div>
           <div class="color-field">
             <p class="color-field-label" id="color-label">
-              {copy.text.t0226}
+              {copy.text.primaryColorLabel}
             </p>
             <div
   aria-labelledby="color-label"
@@ -214,7 +214,7 @@ import { whatsappMeHref } from "#source/store.ts";
   role="group"
 >
               <button
-  aria-label={copy.text.t0037}
+  aria-label={copy.text.colorPink}
   aria-pressed="true"
   class="color-dot"
   data-active=""
@@ -222,21 +222,21 @@ import { whatsappMeHref } from "#source/store.ts";
   type="button"
 ></button>
               <button
-  aria-label={copy.text.t0038}
+  aria-label={copy.text.colorBlue}
   aria-pressed="false"
   class="color-dot"
   data-color="#24729e"
   type="button"
 ></button>
               <button
-  aria-label={copy.text.t0041}
+  aria-label={copy.text.colorGold}
   aria-pressed="false"
   class="color-dot"
   data-color="#d2992f"
   type="button"
 ></button>
               <button
-  aria-label={copy.text.t0040}
+  aria-label={copy.text.colorLilac}
   aria-pressed="false"
   class="color-dot"
   data-color="#7a5ea7"
@@ -244,13 +244,13 @@ import { whatsappMeHref } from "#source/store.ts";
 ></button>
               <label class="color-custom">
                 <input
-  aria-label={copy.text.t0455}
+  aria-label={copy.text.customColorOption}
   name="person-color"
   type="color"
   value="#e2588a"
 />
                 <span aria-hidden="true" class="color-custom-face"></span>
-                <span class="color-hex">{copy.text.t0225}</span>
+                <span class="color-hex">{copy.text.defaultPrimaryColorHex}</span>
               </label>
             </div>
           </div>
@@ -260,53 +260,53 @@ import { whatsappMeHref } from "#source/store.ts";
   autocomplete="name"
   maxlength="40"
   name="person-name"
-  placeholder={copy.text.t0456}
+  placeholder={copy.text.namePlaceholderExample}
   type="text"
 />
-              <span>{copy.text.t0457}</span>
+              <span>{copy.text.nameLabel}</span>
             </label>
             <label class="float-field">
               <input
   maxlength="20"
   name="person-age"
-  placeholder={copy.text.t0458}
+  placeholder={copy.text.agePlaceholderExample}
   type="text"
 />
-              <span>{copy.text.t0459}</span>
+              <span>{copy.text.ageLabel}</span>
             </label>
           </div>
           <fieldset class="choice-row">
-            <legend>{copy.text.t0460}</legend>
+            <legend>{copy.text.themeLabel}</legend>
             <div class="theme-choices">
               <label class="sticker">
-                <input name="theme-pick" type="radio" value={copy.text.t0461}/>
+                <input name="theme-pick" type="radio" value={copy.text.themeGarden}/>
                 <img alt="" src="../assets/stickers/flower.svg"/>
-                <span>{copy.text.t0461}</span>
+                <span>{copy.text.themeGarden}</span>
               </label>
               <label class="sticker">
-                <input name="theme-pick" type="radio" value={copy.text.t0462}/>
+                <input name="theme-pick" type="radio" value={copy.text.themePrincess}/>
                 <img alt="" src="../assets/stickers/crown.svg"/>
-                <span>{copy.text.t0462}</span>
+                <span>{copy.text.themePrincess}</span>
               </label>
               <label class="sticker">
-                <input name="theme-pick" type="radio" value={copy.text.t0463}/>
+                <input name="theme-pick" type="radio" value={copy.text.themeSafari}/>
                 <img alt="" src="../assets/themes/safari.svg"/>
-                <span>{copy.text.t0463}</span>
+                <span>{copy.text.themeSafari}</span>
               </label>
               <label class="sticker">
-                <input name="theme-pick" type="radio" value={copy.text.t0464}/>
+                <input name="theme-pick" type="radio" value={copy.text.themeDinosaur}/>
                 <img alt="" src="../assets/themes/dinosaur.svg"/>
-                <span>{copy.text.t0464}</span>
+                <span>{copy.text.themeDinosaur}</span>
               </label>
               <label class="sticker">
-                <input name="theme-pick" type="radio" value={copy.text.t0465}/>
+                <input name="theme-pick" type="radio" value={copy.text.themeUnicorn}/>
                 <img alt="" src="../assets/themes/unicorn.svg"/>
-                <span>{copy.text.t0465}</span>
+                <span>{copy.text.themeUnicorn}</span>
               </label>
               <label class="sticker">
-                <input name="theme-pick" type="radio" value={copy.text.t0466}/>
+                <input name="theme-pick" type="radio" value={copy.text.themeHero}/>
                 <img alt="" src="../assets/themes/hero.svg"/>
-                <span>{copy.text.t0466}</span>
+                <span>{copy.text.themeHero}</span>
               </label>
             </div>
             <label class="float-field" data-field="theme" hidden="">
@@ -314,10 +314,10 @@ import { whatsappMeHref } from "#source/store.ts";
   autocomplete="off"
   maxlength="40"
   name="person-theme-custom"
-  placeholder={copy.text.t0467}
+  placeholder={copy.text.otherThemePlaceholder}
   type="text"
 />
-              <span>{copy.text.t0468}</span>
+              <span>{copy.text.otherThemeLabel}</span>
             </label>
             <input name="person-theme" type="hidden" value=""/>
           </fieldset>
@@ -327,36 +327,36 @@ import { whatsappMeHref } from "#source/store.ts";
   inputmode="numeric"
   maxlength="10"
   name="person-date"
-  placeholder={copy.text.t0469}
+  placeholder={copy.text.eventDatePlaceholder}
   type="text"
 />
-            <span>{copy.text.t0470}</span>
+            <span>{copy.text.eventDateLabel}</span>
           </label>
           <label class="float-field">
             <textarea
   maxlength="280"
   name="person-notes"
-  placeholder={copy.text.t0471}
+  placeholder={copy.text.observationsPlaceholder}
   rows="3"
 ></textarea>
-            <span>{copy.text.t0472}</span>
+            <span>{copy.text.observationsLabel}</span>
           </label>
         </form>
         <div class="coupon-row">
           <label class="float-field" data-field="coupon">
             <input
-  aria-label={copy.text.t0168}
+  aria-label={copy.text.couponLabel}
   autocomplete="off"
   class="coupon-input"
   maxlength="24"
   placeholder=" "
   type="text"
 />
-            <span>{copy.text.t0168}</span>
+            <span>{copy.text.couponLabel}</span>
           </label>
           <DisabledTooltip
             describedBy="page-coupon-reason"
-            reason={copy.text.t0661}
+            reason={copy.text.enterCouponToApplyToast}
           >
             <button
   aria-describedby="page-coupon-reason"
@@ -366,7 +366,7 @@ import { whatsappMeHref } from "#source/store.ts";
   data-slot="coupon"
   type="button"
 >
-              {copy.text.t0169}
+              {copy.text.applyCouponButton}
             </button>
           </DisabledTooltip>
         </div>
@@ -375,7 +375,7 @@ import { whatsappMeHref } from "#source/store.ts";
             <label class="float-field" data-field="cep">
               <input
   aria-describedby="freight-page-result"
-  aria-label={copy.text.t0170}
+  aria-label={copy.text.zipCodeLabel}
   autocomplete="postal-code"
   data-part="freight-page-cep"
   inputmode="numeric"
@@ -384,11 +384,11 @@ import { whatsappMeHref } from "#source/store.ts";
   placeholder="00000-000"
   type="text"
 />
-              <span>{copy.text.t0170}</span>
+              <span>{copy.text.zipCodeLabel}</span>
             </label>
             <DisabledTooltip
               describedBy="page-freight-reason"
-              reason={copy.text.t0663}
+              reason={copy.text.enterZipToCalculateToast}
             >
               <button
   aria-describedby="page-freight-reason"
@@ -397,7 +397,7 @@ import { whatsappMeHref } from "#source/store.ts";
   data-kind="secondary"
   type="submit"
 >
-                {copy.text.t0171}
+                {copy.text.calculateShippingButton}
               </button>
             </DisabledTooltip>
           </div>
@@ -423,7 +423,7 @@ import { whatsappMeHref } from "#source/store.ts";
             <circle cx="9" cy="20" fill="currentColor" r="1.2"></circle>
             <circle cx="17" cy="20" fill="currentColor" r="1.2"></circle>
           </svg>
-          {copy.text.t0473}
+          {copy.text.addToCartButton}
         </button>
       </div>
     </section>

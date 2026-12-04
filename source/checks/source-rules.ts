@@ -14,6 +14,7 @@ import { catalogProblems } from "#source/checks/catalog-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
 import { colorTokenProblems } from "#source/checks/color-token-rules.ts";
 import { controlBorderProblems } from "#source/checks/control-border-rules.ts";
+import { copyKeyProblems } from "#source/checks/copy-key-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import {
   customPropertyOrderProblems,
@@ -88,6 +89,7 @@ export function checkSourceRules(root: string): readonly string[] {
     problems.push(...playwrightProblems(filePath, text));
     problems.push(...cssDepthProblems(filePath, text));
     if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
+      problems.push(...copyKeyProblems(filePath, text));
       problems.push(...typescriptProblems(filePath, text));
       continue;
     }

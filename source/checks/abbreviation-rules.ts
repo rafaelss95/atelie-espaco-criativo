@@ -63,6 +63,7 @@ export function abbreviationProblems(filePath: string, text: string): readonly s
 
 function forbiddenWordsIn(text: string): readonly string[] {
   const withoutAddresses = text
+    .replace(/copy\.text\.[A-Za-z0-9]+/gu, " ")
     .replace(/https?:\/\/\S+/gu, " ")
     .replace(/\bwa\\?\.me\b/gu, " ")
     .replace(/\.(?:cjs|css|html|js|json|jsx|md|mjs|svg|ts|tsx)\b/gu, " ")

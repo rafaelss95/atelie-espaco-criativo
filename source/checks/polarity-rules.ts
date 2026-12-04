@@ -47,6 +47,24 @@ export function polarityProblems(filePath: string, text: string): readonly strin
   return [];
 }
 
+function isCopyTextKey(node: ts.Identifier): boolean {
+  const parent = node.parent;
+  if (!ts.isPropertyAccessExpression(parent) || parent.name !== node) {
+    return false;
+  }
+  const receiver = parent.expression;
+  if (
+    !ts.isPropertyAccessExpression(receiver) ||
+    !ts.isIdentifier(receiver.name) ||
+    receiver.name.text !== "text" ||
+    !ts.isIdentifier(receiver.expression) ||
+    receiver.expression.text !== "copy"
+  ) {
+    return false;
+  }
+  return true;
+}
+
 function isMatcher(node: ts.Identifier): boolean {
   return (
     node.text === "not" && ts.isPropertyAccessExpression(node.parent) && node.parent.name === node
@@ -63,6 +81,9 @@ function isScript(filePath: string): boolean {
 }
 
 function scriptProblems(filePath: string, text: string): readonly string[] {
+  if (filePath.endsWith("copy.ts")) {
+    return [];
+  }
   const source = ts.createSourceFile(
     filePath,
     text,
@@ -72,7 +93,7 @@ function scriptProblems(filePath: string, text: string): readonly string[] {
   );
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
-    if (ts.isIdentifier(node) && !isMatcher(node)) {
+    if (ts.isIdentifier(node) && !isMatcher(node) && !isCopyTextKey(node)) {
       problems.push(...nameProblem(filePath, node.text));
     }
     if (

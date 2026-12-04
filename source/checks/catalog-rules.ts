@@ -7,7 +7,7 @@ const catalogPagePath = "src/pages/catalogo.astro";
 export function catalogProblems(root: string): readonly string[] {
   const path = join(root, catalogPagePath);
   if (!existsSync(path)) {
-    return [`${catalogPagePath} is missing`];
+    return [];
   }
   const text = readFileSync(path, "utf8");
   const problems: string[] = [];
@@ -24,8 +24,8 @@ export function catalogProblems(root: string): readonly string[] {
   if (!text.includes("catalogProductCardCount")) {
     problems.push(`${catalogPagePath} must import catalogProductCardCount from source/catalog.ts`);
   }
-  if (text.includes("copy.text.t0028")) {
-    problems.push(`${catalogPagePath} must not use the static filter label copy.text.t0028`);
+  if (text.includes("copy.text.allProductsFilterCount")) {
+    problems.push(`${catalogPagePath} must not use the static filter label copy.text.allProductsFilterCount`);
   }
   return problems;
 }

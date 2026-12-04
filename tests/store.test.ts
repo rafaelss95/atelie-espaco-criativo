@@ -15,7 +15,7 @@ test("builds WhatsApp links from the store number", () => {
 
 test("interpolates WhatsApp copy tokens", () => {
   expect(applyStoreCopyTokens("📲 {whatsapp}")).toBe(`📲 ${store.whatsapp.display}`);
-  expect(copy.text.t0396).toBe(`${store.whatsapp.display} • Fazer Pedido`);
+  expect(copy.text.whatsappPlaceOrderLine).toBe(`${store.whatsapp.display} • Fazer Pedido`);
 });
 
 test("emits Store JSON-LD without ratings", () => {

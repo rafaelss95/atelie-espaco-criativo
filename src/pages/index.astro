@@ -24,7 +24,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
     <div class="season-garland"></div>
   </div>
   <a class="skip-link" href="#content">
-    {copy.text.t0009}
+    {copy.text.skipToMainContent}
   </a>
   <header class="header">
     <div class="wrap" data-region="navigation">
@@ -33,12 +33,12 @@ const bestBaptismWhatsapp = whatsappMeHref(
           🎀
         </span>
         <a
-  aria-label={copy.text.t0010}
+  aria-label={copy.text.homeBrandAriaLabel}
   class="brand"
   data-scroll="start"
   href="/"
 >
-          <span>{copy.text.t0008}</span>
+          <span>{copy.text.storeName}</span>
         </a>
         <a
   class="brand-handle"
@@ -46,15 +46,15 @@ const bestBaptismWhatsapp = whatsappMeHref(
   rel="noopener"
   target="_blank"
 >
-          {copy.text.t0011}
+          {copy.text.instagramHandleTemplate}
         </a>
       </div>
       <button
   aria-controls="site-navigation"
   aria-expanded="false"
-  aria-label={copy.text.t0013}
+  aria-label={copy.text.openMenuAriaLabel}
   class="menu-toggle"
-  data-tip={copy.text.t0014}
+  data-tip={copy.text.menuTooltip}
   data-tip-position="bottom"
   type="button"
 >
@@ -64,31 +64,31 @@ const bestBaptismWhatsapp = whatsappMeHref(
       </button>
       <div class="navigation-end">
         <nav
-  aria-label={copy.text.t0015}
+  aria-label={copy.text.mainNavigationAriaLabel}
   class="site-navigation"
   id="site-navigation"
 >
-          <a href="/catalogo.html">{copy.text.t0016}</a>
+          <a href="/catalogo.html">{copy.text.catalogNavLabel}</a>
           <a data-scroll="theme-board" href="/#theme-board">
-            {copy.text.t0017}
+            {copy.text.buildYourThemeNavLabel}
           </a>
           <a data-scroll="feedback" href="/#feedback">
-            {copy.text.t0018}
+            {copy.text.feedbacksNavLabel}
           </a>
           <a data-scroll="about" href="/#about">
-            {copy.text.t0019}
+            {copy.text.aboutUsNavLabel}
           </a>
           <a
-  aria-label={copy.text.t0689}
+  aria-label={copy.text.shopeeStoreAriaLabel}
   href={store.shopee.url}
   rel="noopener"
   target="_blank"
 >
-            {copy.text.t0012}
+            {copy.text.shopeeLabel}
           </a>
         </nav>
         <a
-  aria-label={copy.text.t0012}
+  aria-label={copy.text.shopeeLabel}
   class="shopee-seal"
   href={store.shopee.url}
   rel="noopener"
@@ -104,11 +104,11 @@ const bestBaptismWhatsapp = whatsappMeHref(
   fill="#fff"
 ></path>
           </svg>
-          <span class="shopee-name">{copy.text.t0012}</span>
+          <span class="shopee-name">{copy.text.shopeeLabel}</span>
         </a>
         <button
   aria-checked="false"
-  aria-label={copy.text.t0022}
+  aria-label={copy.text.lightModeLabel}
   class="theme-toggle"
   data-part="theme-toggle"
   role="switch"
@@ -118,12 +118,12 @@ const bestBaptismWhatsapp = whatsappMeHref(
             <span class="theme-knob"></span>
           </span>
           <span class="theme-switch-label">
-            <span class="theme-label-light">{copy.text.t0022}</span>
-            <span class="theme-label-dark">{copy.text.t0023}</span>
+            <span class="theme-label-light">{copy.text.lightModeLabel}</span>
+            <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
           </span>
         </button>
         <a
-  aria-label={copy.text.t0172}
+  aria-label={copy.text.orderOnWhatsAppCartButton}
   class="button"
   data-kind="whatsapp"
   data-order="whatsapp"
@@ -138,12 +138,12 @@ const bestBaptismWhatsapp = whatsappMeHref(
   fill="currentColor"
 ></path>
           </svg>
-          <span class="order-name">{copy.text.t0024}</span>
+          <span class="order-name">{copy.text.orderOnWhatsAppNavButton}</span>
         </a>
         <button
   aria-controls="cart-dialog"
   aria-haspopup="dialog"
-  aria-label={copy.text.t0020}
+  aria-label={copy.text.openCartAriaLabel}
   class="cart-toggle"
   data-part="cart-toggle"
   type="button"
@@ -179,7 +179,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
               0
             </span>
           </span>
-          <span class="cart-label">{copy.text.t0021}</span>
+          <span class="cart-label">{copy.text.cartLabel}</span>
         </button>
       </div>
     </div>
@@ -187,24 +187,24 @@ const bestBaptismWhatsapp = whatsappMeHref(
   <main class="wrap" id="content">
     <section class="hero" data-animate="" data-part="start">
       <div>
-        <span class="pill">{copy.text.t0178}</span>
+        <span class="pill">{copy.text.homeHeroEyebrow}</span>
         <h1>
-          {copy.text.t0179}
-          <span>{copy.text.t0180}</span>.
+          {copy.text.homeHeroLeadPrefix}
+          <span>{copy.text.homeHeroMemorableMemories}</span>.
         </h1>
         <p class="hero-sub">
-          {copy.text.t0181}
-          <strong>{copy.text.t0184}</strong>
-          {copy.text.t0182}
+          {copy.text.homeHeroLeadMiddle}
+          <strong>{copy.text.homeHeroArtApprovalHighlight}</strong>
+          {copy.text.homeHeroLeadSuffix}
           <a
   class="inline-link"
   href={whatsappMeHref()}
   rel="noopener"
   target="_blank"
 >
-            {copy.text.t0114}
+            {copy.text.whatsappWord}
           </a>
-          {copy.text.t0183}
+          {copy.text.homeHeroLeadClosing}
         </p>
         <div class="hero-actions">
           <a
@@ -221,13 +221,13 @@ const bestBaptismWhatsapp = whatsappMeHref(
   fill="currentColor"
 ></path>
             </svg>
-            {copy.text.t0172}
+            {copy.text.orderOnWhatsAppCartButton}
           </a>
           <a class="button" data-kind="secondary" href="/catalogo.html">
-            {copy.text.t0005}
+            {copy.text.viewCatalogLink}
           </a>
         </div>
-        <section aria-label={copy.text.t0185} class="process-board">
+        <section aria-label={copy.text.howWeFulfillOrdersHeading} class="process-board">
           <div aria-hidden="true" class="process-line">
             <span></span>
           </div>
@@ -239,16 +239,16 @@ const bestBaptismWhatsapp = whatsappMeHref(
                 <span></span>
               </span>
               <span>01</span>
-              <h2>{copy.text.t0186}</h2>
+              <h2>{copy.text.processStepChoose}</h2>
               <p>
-                {copy.text.t0187}
+                {copy.text.processStepChooseDetailPrefix}
                 <a
   class="inline-link"
   href={whatsappMeHref()}
   rel="noopener"
   target="_blank"
 >
-                  {copy.text.t0114}
+                  {copy.text.whatsappWord}
                 </a>
                 .
               </p>
@@ -260,8 +260,8 @@ const bestBaptismWhatsapp = whatsappMeHref(
                 <span class="pen-tip"></span>
               </span>
               <span>02</span>
-              <h2>{copy.text.t0188}</h2>
-              <p>{copy.text.t0189}</p>
+              <h2>{copy.text.processStepPersonalization}</h2>
+              <p>{copy.text.processStepPersonalizationDetail}</p>
             </article>
             <article class="process-card">
               <span aria-hidden="true" class="process-icon" data-step="make">
@@ -270,8 +270,8 @@ const bestBaptismWhatsapp = whatsappMeHref(
                 <span></span>
               </span>
               <span>03</span>
-              <h2>{copy.text.t0190}</h2>
-              <p>{copy.text.t0191}</p>
+              <h2>{copy.text.processStepProduction}</h2>
+              <p>{copy.text.processStepProductionDetail}</p>
             </article>
             <article class="process-card">
               <span aria-hidden="true" class="process-icon" data-step="pack">
@@ -280,18 +280,18 @@ const bestBaptismWhatsapp = whatsappMeHref(
                 <span class="pack-lid"></span>
               </span>
               <span>04</span>
-              <h2>{copy.text.t0192}</h2>
-              <p>{copy.text.t0193}</p>
+              <h2>{copy.text.processStepShipping}</h2>
+              <p>{copy.text.processStepShippingDetail}</p>
             </article>
           </div>
         </section>
       </div>
       <section
-  aria-label={copy.text.t0194}
+  aria-label={copy.text.bestSellingProductsHeading}
   class="hero-card"
   data-feature="best"
 >
-        <figure aria-label={copy.text.t0195} class="hero-motion">
+        <figure aria-label={copy.text.kitsInMotionSectionLabel} class="hero-motion">
           <video
   height="686"
   loop=""
@@ -306,10 +306,10 @@ const bestBaptismWhatsapp = whatsappMeHref(
         </figure>
         <div class="best-head">
           <div>
-            <span class="best-kicker">{copy.text.t0196}</span>
-            <h2 class="best-title">{copy.text.t0197}</h2>
+            <span class="best-kicker">{copy.text.bestSellersBadge}</span>
+            <h2 class="best-title">{copy.text.partyFavoritesHeading}</h2>
           </div>
-          <span class="best-count">{copy.text.t0198}</span>
+          <span class="best-count">{copy.text.severalModelsLabel}</span>
         </div>
         <div class="best-grid">
           <a
@@ -319,14 +319,14 @@ const bestBaptismWhatsapp = whatsappMeHref(
   target="_blank"
 >
             <img
-  alt={copy.text.t0200}
+  alt={copy.text.adventureKitCarouselImageAlt}
   height="400"
   src="assets/products/03-boys-adventure.svg"
   width="560"
 />
             <span class="best-information">
-              <b>{copy.text.t0201}</b>
-              <small>{copy.text.t0202}</small>
+              <b>{copy.text.adventureKitCarouselTitle}</b>
+              <small>{copy.text.adventureKitCarouselThemes}</small>
             </span>
           </a>
           <a
@@ -336,19 +336,19 @@ const bestBaptismWhatsapp = whatsappMeHref(
   target="_blank"
 >
             <img
-  alt={copy.text.t0204}
+  alt={copy.text.baptismKitCarouselImageAlt}
   height="400"
   src="assets/products/05-baptism-kit.svg"
   width="560"
 />
             <span class="best-information">
-              <b>{copy.text.t0205}</b>
-              <small>{copy.text.t0206}</small>
+              <b>{copy.text.baptismKitCarouselTitle}</b>
+              <small>{copy.text.baptismKitCarouselSubtitle}</small>
             </span>
           </a>
         </div>
         <a class="best-link" href="/catalogo.html">
-          {copy.text.t0207}
+          {copy.text.viewCatalogLinkWithSpace}
           <span aria-hidden="true">→</span>
         </a>
       </section>
@@ -399,10 +399,10 @@ const bestBaptismWhatsapp = whatsappMeHref(
   y="14"
 ></rect>
             </svg>
-            {copy.text.t0208}
+            {copy.text.catalogNavSecondaryLabel}
           </span>
-          <h2>{copy.text.t0209}</h2>
-          <p>{copy.text.t0210}</p>
+          <h2>{copy.text.fullPartyKitsHeading}</h2>
+          <p>{copy.text.fullPartyKitsDescription}</p>
         </div>
       </div>
       <div class="home-catalog-grid">
@@ -417,7 +417,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/01-girls-luxury-kit.svg"
   width="560"
 />
-          <b>{copy.text.t0042}</b>
+          <b>{copy.text.luxuryPartyKitTitle}</b>
         </a>
         <a
           class="home-kit"
@@ -430,7 +430,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/02-girls-bags.svg"
   width="560"
 />
-          <b>{copy.text.t0057}</b>
+          <b>{copy.text.partyBagsKitTitle}</b>
         </a>
         <a
           class="home-kit"
@@ -443,7 +443,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/03-boys-adventure.svg"
   width="560"
 />
-          <b>{copy.text.t0065}</b>
+          <b>{copy.text.adventurePartyKitTitle}</b>
         </a>
         <a
           class="home-kit"
@@ -456,7 +456,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/04-boys-combo.svg"
   width="560"
 />
-          <b>{copy.text.t0071}</b>
+          <b>{copy.text.cakeTableComboTitle}</b>
         </a>
         <a
           class="home-kit"
@@ -469,7 +469,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/05-baptism-kit.svg"
   width="560"
 />
-          <b>{copy.text.t0080}</b>
+          <b>{copy.text.baptismKeepsakesTitle}</b>
         </a>
         <a
           class="home-kit"
@@ -482,7 +482,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/06-baptism-godparents.svg"
   width="560"
 />
-          <b>{copy.text.t0086}</b>
+          <b>{copy.text.godparentInvitationBoxTitle}</b>
         </a>
         <a
           class="home-kit"
@@ -495,7 +495,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/07-gender-reveal.svg"
   width="560"
 />
-          <b>{copy.text.t0093}</b>
+          <b>{copy.text.genderRevealBearsKitTitle}</b>
         </a>
         <a
           class="home-kit"
@@ -508,7 +508,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/08-assembly-kit.svg"
   width="560"
 />
-          <b>{copy.text.t0100}</b>
+          <b>{copy.text.easyAssemblyKitTitle}</b>
         </a>
         <a
           class="home-kit"
@@ -521,7 +521,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/09-super-kit.svg"
   width="560"
 />
-          <b>{copy.text.t0109}</b>
+          <b>{copy.text.superPartyKitTitle}</b>
         </a>
         <a class="home-kit" data-tone="kit" href="/produtos/kit-cineminha.html">
           <img
@@ -530,7 +530,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/10-mini-cinema.svg"
   width="560"
 />
-          <b>{copy.text.t0119}</b>
+          <b>{copy.text.movieNightKitTitle}</b>
         </a>
         <a
           class="home-kit"
@@ -543,7 +543,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/11-ziplock.svg"
   width="560"
 />
-          <b>{copy.text.t0126}</b>
+          <b>{copy.text.ziplockBagTitle}</b>
         </a>
         <a class="home-kit" data-tone="boys" href="/produtos/lousa-magica.html">
           <img
@@ -552,7 +552,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/12-magic-slate.svg"
   width="560"
 />
-          <b>{copy.text.t0134}</b>
+          <b>{copy.text.magicSlateTitle}</b>
         </a>
         <a class="home-kit" data-tone="kit" href="/produtos/tubete.html">
           <img
@@ -561,7 +561,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/13-party-tube.svg"
   width="560"
 />
-          <b>{copy.text.t0141}</b>
+          <b>{copy.text.tubeProductName}</b>
         </a>
         <a
           class="home-kit"
@@ -574,7 +574,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/14-bucket.svg"
   width="560"
 />
-          <b>{copy.text.t0148}</b>
+          <b>{copy.text.bucketFunKitTitle}</b>
         </a>
         <a class="home-kit" data-tone="girls" href="/produtos/caixinhas.html">
           <img
@@ -583,7 +583,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/15-small-boxes.svg"
   width="560"
 />
-          <b>{copy.text.t0155}</b>
+          <b>{copy.text.littleBoxesProductName}</b>
         </a>
         <a
           class="home-kit"
@@ -596,7 +596,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   src="assets/products/16-filters.svg"
   width="560"
 />
-          <b>{copy.text.t0211}</b>
+          <b>{copy.text.instagramFiltersTitle}</b>
         </a>
       </div>
     </section>
@@ -608,32 +608,32 @@ const bestBaptismWhatsapp = whatsappMeHref(
 >
       <div class="section-head">
         <div>
-          <span class="pill">{copy.text.t0212}</span>
-          <h2>{copy.text.t0213}</h2>
+          <span class="pill">{copy.text.buildYourThemeEmoji}</span>
+          <h2>{copy.text.buildYourThemeHeading}</h2>
           <p>
-            {copy.text.t0214}
+            {copy.text.buildYourThemeSubtitle}
             <a
   class="inline-link"
   href={whatsappMeHref()}
   rel="noopener"
   target="_blank"
 >
-              {copy.text.t0114}
+              {copy.text.whatsappWord}
             </a>
-            {copy.text.t0215}
+            {copy.text.buildYourThemeTeamSuffix}
           </p>
         </div>
-        <div class="composer-badge">{copy.text.t0216}</div>
+        <div class="composer-badge">{copy.text.madeByYouFinishedByUs}</div>
       </div>
       <div class="composer">
         <div class="composer-block" data-block="stickers">
-          <h3>{copy.text.t0217}</h3>
-          <p class="composer-hint">{copy.text.t0218}</p>
+          <h3>{copy.text.touchOrDragElements}</h3>
+          <p class="composer-hint">{copy.text.dragToBoardInstructions}</p>
           <div class="tone-pair">
             <div>
-              <h3>{copy.text.t0219}</h3>
+              <h3>{copy.text.backgroundColorLabel}</h3>
               <div
-  aria-label={copy.text.t0219}
+  aria-label={copy.text.backgroundColorLabel}
   class="color-picker"
   data-color-picker=""
   data-composer-background=""
@@ -642,7 +642,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   role="group"
 >
                 <button
-  aria-label={copy.text.t0220}
+  aria-label={copy.text.backgroundPinkLabel}
   aria-pressed="true"
   class="color-dot"
   data-active=""
@@ -651,7 +651,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   type="button"
 ></button>
                 <button
-  aria-label={copy.text.t0221}
+  aria-label={copy.text.backgroundBlueLabel}
   aria-pressed="false"
   class="color-dot"
   data-background="azul"
@@ -659,7 +659,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   type="button"
 ></button>
                 <button
-  aria-label={copy.text.t0222}
+  aria-label={copy.text.backgroundGoldLabel}
   aria-pressed="false"
   class="color-dot"
   data-background="dourado"
@@ -667,7 +667,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   type="button"
 ></button>
                 <button
-  aria-label={copy.text.t0223}
+  aria-label={copy.text.backgroundLilacLabel}
   aria-pressed="false"
   class="color-dot"
   data-background="lilas"
@@ -676,19 +676,19 @@ const bestBaptismWhatsapp = whatsappMeHref(
 ></button>
                 <label class="color-custom">
                   <input
-  aria-label={copy.text.t0224}
+  aria-label={copy.text.customBackgroundColorLabel}
   type="color"
   value="#e2588a"
 />
                   <span aria-hidden="true" class="color-custom-face"></span>
-                  <span class="color-hex">{copy.text.t0225}</span>
+                  <span class="color-hex">{copy.text.defaultPrimaryColorHex}</span>
                 </label>
               </div>
             </div>
             <div>
-              <h3>{copy.text.t0226}</h3>
+              <h3>{copy.text.primaryColorLabel}</h3>
               <div
-  aria-label={copy.text.t0226}
+  aria-label={copy.text.primaryColorLabel}
   class="color-picker"
   data-color-picker=""
   data-composer-color=""
@@ -697,7 +697,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   role="group"
 >
                 <button
-  aria-label={copy.text.t0037}
+  aria-label={copy.text.colorPink}
   aria-pressed="true"
   class="color-dot"
   data-active=""
@@ -705,21 +705,21 @@ const bestBaptismWhatsapp = whatsappMeHref(
   type="button"
 ></button>
                 <button
-  aria-label={copy.text.t0038}
+  aria-label={copy.text.colorBlue}
   aria-pressed="false"
   class="color-dot"
   data-color="#24729e"
   type="button"
 ></button>
                 <button
-  aria-label={copy.text.t0041}
+  aria-label={copy.text.colorGold}
   aria-pressed="false"
   class="color-dot"
   data-color="#d2992f"
   type="button"
 ></button>
                 <button
-  aria-label={copy.text.t0040}
+  aria-label={copy.text.colorLilac}
   aria-pressed="false"
   class="color-dot"
   data-color="#7a5ea7"
@@ -727,12 +727,12 @@ const bestBaptismWhatsapp = whatsappMeHref(
 ></button>
                 <label class="color-custom">
                   <input
-  aria-label={copy.text.t0227}
+  aria-label={copy.text.customPrimaryColorLabel}
   type="color"
   value="#e2588a"
 />
                   <span aria-hidden="true" class="color-custom-face"></span>
-                  <span class="color-hex">{copy.text.t0225}</span>
+                  <span class="color-hex">{copy.text.defaultPrimaryColorHex}</span>
                 </label>
               </div>
             </div>
@@ -740,113 +740,113 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <div class="sticker-grid" data-part="sticker-grid">
             <button
   class="sticker"
-  data-label={copy.text.t0228}
+  data-label={copy.text.themeElementMilkBox}
   data-src="assets/stickers/milk-box.svg"
   data-type="milk-box"
   draggable="true"
   type="button"
 >
               <img alt="" src="assets/stickers/milk-box.svg"/>
-              <span>{copy.text.t0228}</span>
+              <span>{copy.text.themeElementMilkBox}</span>
             </button>
             <button
   class="sticker"
-  data-label={copy.text.t0653}
+  data-label={copy.text.pyramidBoxElementName}
   data-src="assets/stickers/pyramid-box.svg"
   data-type="pyramid-box"
   draggable="true"
   type="button"
 >
               <img alt="" src="assets/stickers/pyramid-box.svg"/>
-              <span>{copy.text.t0229}</span>
+              <span>{copy.text.themeElementPyramid}</span>
             </button>
             <button
   class="sticker"
-  data-label={copy.text.t0230}
+  data-label={copy.text.themeElementPartyBag}
   data-src="assets/stickers/small-bag.svg"
   data-type="small-bag"
   draggable="true"
   type="button"
 >
               <img alt="" src="assets/stickers/small-bag.svg"/>
-              <span>{copy.text.t0230}</span>
+              <span>{copy.text.themeElementPartyBag}</span>
             </button>
             <button
   class="sticker"
-  data-label={copy.text.t0231}
+  data-label={copy.text.themeElementBow}
   data-src="assets/stickers/bow.svg"
   data-type="bow"
   draggable="true"
   type="button"
 >
               <img alt="" src="assets/stickers/bow.svg"/>
-              <span>{copy.text.t0231}</span>
+              <span>{copy.text.themeElementBow}</span>
             </button>
             <button
   class="sticker"
-  data-label={copy.text.t0232}
+  data-label={copy.text.themeElementBalloon}
   data-src="assets/stickers/balloon.svg"
   data-type="balloon"
   draggable="true"
   type="button"
 >
               <img alt="" src="assets/stickers/balloon.svg"/>
-              <span>{copy.text.t0232}</span>
+              <span>{copy.text.themeElementBalloon}</span>
             </button>
             <button
   class="sticker"
-  data-label={copy.text.t0233}
+  data-label={copy.text.themeElementStar}
   data-src="assets/stickers/star.svg"
   data-type="star"
   draggable="true"
   type="button"
 >
               <img alt="" src="assets/stickers/star.svg"/>
-              <span>{copy.text.t0233}</span>
+              <span>{copy.text.themeElementStar}</span>
             </button>
             <button
   class="sticker"
-  data-label={copy.text.t0234}
+  data-label={copy.text.themeElementFlower}
   data-src="assets/stickers/flower.svg"
   data-type="flower"
   draggable="true"
   type="button"
 >
               <img alt="" src="assets/stickers/flower.svg"/>
-              <span>{copy.text.t0234}</span>
+              <span>{copy.text.themeElementFlower}</span>
             </button>
             <button
   class="sticker"
-  data-label={copy.text.t0235}
+  data-label={copy.text.themeElementCloud}
   data-src="assets/stickers/cloud.svg"
   data-type="cloud"
   draggable="true"
   type="button"
 >
               <img alt="" src="assets/stickers/cloud.svg"/>
-              <span>{copy.text.t0235}</span>
+              <span>{copy.text.themeElementCloud}</span>
             </button>
             <button
   class="sticker"
-  data-label={copy.text.t0236}
+  data-label={copy.text.themeElementTeddyBear}
   data-src="assets/stickers/teddy.svg"
   data-type="teddy"
   draggable="true"
   type="button"
 >
               <img alt="" src="assets/stickers/teddy.svg"/>
-              <span>{copy.text.t0236}</span>
+              <span>{copy.text.themeElementTeddyBear}</span>
             </button>
           </div>
           <button
   class="sticker"
   data-kind="text"
-  data-label={copy.text.t0237}
+  data-label={copy.text.writeOnBoardPrompt}
   data-type="text"
   draggable="true"
   type="button"
 >
-            {copy.text.t0237}
+            {copy.text.writeOnBoardPrompt}
           </button>
         </div>
         <div class="composer-main">
@@ -857,15 +857,15 @@ const bestBaptismWhatsapp = whatsappMeHref(
 >
             <div class="stage-hint" data-part="stage-hint">
               <span>✨</span>
-              <b>{copy.text.t0239}</b>
-              <small>{copy.text.t0240}</small>
+              <b>{copy.text.dragElementsHere}</b>
+              <small>{copy.text.buildFavoriteCombination}</small>
             </div>
           </div>
           <div class="composer-toolbar">
             <div class="composer-tools">
               <DisabledTooltip
                 describedBy="composer-undo-reason"
-                reason={copy.text.t0656}
+                reason={copy.text.emptyBoardNothingToUndoToast}
               >
                 <button
   aria-describedby="composer-undo-reason"
@@ -892,12 +892,12 @@ const bestBaptismWhatsapp = whatsappMeHref(
   stroke-width="1.8"
 ></path>
                   </svg>
-                  {copy.text.t0241}
+                  {copy.text.undoButton}
                 </button>
               </DisabledTooltip>
               <DisabledTooltip
                 describedBy="composer-clear-reason"
-                reason={copy.text.t0657}
+                reason={copy.text.emptyBoardNothingToClearToast}
               >
                 <button
   aria-describedby="composer-clear-reason"
@@ -907,12 +907,12 @@ const bestBaptismWhatsapp = whatsappMeHref(
   type="button"
 >
                   <span aria-hidden="true">🗑</span>
-                  {copy.text.t0242}
+                  {copy.text.clearAllButton}
                 </button>
               </DisabledTooltip>
               <DisabledTooltip
                 describedBy="composer-download-reason"
-                reason={copy.text.t0658}
+                reason={copy.text.emptyBoardNothingToDownloadToast}
               >
                 <button
   aria-describedby="composer-download-reason"
@@ -946,7 +946,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   stroke-width="1.8"
 ></path>
                   </svg>
-                  {copy.text.t0243}
+                  {copy.text.downloadImageButton}
                 </button>
               </DisabledTooltip>
               <p
@@ -955,9 +955,9 @@ const bestBaptismWhatsapp = whatsappMeHref(
                 role="status"
               ></p>
               <p class="composer-shortcuts">
-                {copy.text.t0244}
+                {copy.text.marqueeSelectHint}
                 <br />
-                {copy.text.t0245}
+                {copy.text.multiSelectModifierHint}
               </p>
             </div>
             <div
@@ -967,12 +967,12 @@ const bestBaptismWhatsapp = whatsappMeHref(
   hidden=""
   role="status"
 >
-              <p>{copy.text.t0668}</p>
+              <p>{copy.text.boardClearedToast}</p>
               <button data-part="composer-clear-undo" type="button">
-                {copy.text.t0616}
+                {copy.text.undoActionLabel}
               </button>
               <button
-  aria-label={copy.text.t0166}
+  aria-label={copy.text.closeButton}
   class="composer-clear-close"
   data-part="composer-clear-close"
   type="button"
@@ -981,14 +981,14 @@ const bestBaptismWhatsapp = whatsappMeHref(
               </button>
             </div>
             <p class="composer-note">
-              {copy.text.t0246}
+              {copy.text.themePreviewDisclaimer}
               <span aria-hidden="true" class="note-heart">
                 ♥
               </span>
             </p>
             <DisabledTooltip
               describedBy="composer-send-reason"
-              reason={copy.text.t0667}
+              reason={copy.text.addKitOrThemeToSendToast}
             >
               <a
   aria-describedby="composer-send-reason"
@@ -1010,7 +1010,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   fill="currentColor"
 ></path>
                 </svg>
-                {copy.text.t0172}
+                {copy.text.orderOnWhatsAppCartButton}
               </a>
             </DisabledTooltip>
           </div>
@@ -1025,99 +1025,99 @@ const bestBaptismWhatsapp = whatsappMeHref(
 >
       <div class="section-head">
         <div>
-          <span class="pill">{copy.text.t0247}</span>
-          <h2>{copy.text.t0248}</h2>
+          <span class="pill">{copy.text.feedbacksEmoji}</span>
+          <h2>{copy.text.feedbacksSectionHeading}</h2>
         </div>
       </div>
       <div class="testimonials-grid">
         <article class="testimonial-card">
-          <div aria-label={copy.text.t0249} class="stars" role="img">
+          <div aria-label={copy.text.fiveStarRatingLabel} class="stars" role="img">
             ★★★★★
           </div>
-          <p>{copy.text.t0250}</p>
+          <p>{copy.text.testimonialQuoteCaio}</p>
           <div class="client-meta">
-            {copy.text.t0251}
-            <span>{copy.text.t0252}</span>
+            {copy.text.testimonialNameCaio}
+            <span>{copy.text.testimonialMetaCaio}</span>
           </div>
         </article>
         <article class="testimonial-card">
-          <div aria-label={copy.text.t0249} class="stars" role="img">
+          <div aria-label={copy.text.fiveStarRatingLabel} class="stars" role="img">
             ★★★★★
           </div>
-          <p>{copy.text.t0253}</p>
+          <p>{copy.text.testimonialBodyCaio}</p>
           <div class="client-meta">
-            {copy.text.t0254}
-            <span>{copy.text.t0255}</span>
+            {copy.text.testimonialNameMariaLuiza}
+            <span>{copy.text.testimonialMetaMariaLuiza}</span>
           </div>
         </article>
         <article class="testimonial-card">
-          <div aria-label={copy.text.t0249} class="stars" role="img">
+          <div aria-label={copy.text.fiveStarRatingLabel} class="stars" role="img">
             ★★★★★
           </div>
-          <p>{copy.text.t0256}</p>
+          <p>{copy.text.testimonialQuoteDiego}</p>
           <div class="client-meta">
-            {copy.text.t0257}
-            <span>{copy.text.t0258}</span>
+            {copy.text.testimonialNameDiego}
+            <span>{copy.text.testimonialMetaDiego}</span>
           </div>
         </article>
         <article class="testimonial-card">
-          <div aria-label={copy.text.t0249} class="stars" role="img">
+          <div aria-label={copy.text.fiveStarRatingLabel} class="stars" role="img">
             ★★★★★
           </div>
-          <p>{copy.text.t0259}</p>
+          <p>{copy.text.testimonialBodyAnaClara}</p>
           <div class="client-meta">
-            {copy.text.t0260}
-            <span>{copy.text.t0261}</span>
+            {copy.text.testimonialNameAnaClara}
+            <span>{copy.text.testimonialMetaAnaClara}</span>
           </div>
         </article>
         <article class="testimonial-card">
-          <div aria-label={copy.text.t0249} class="stars" role="img">
+          <div aria-label={copy.text.fiveStarRatingLabel} class="stars" role="img">
             ★★★★★
           </div>
-          <p>{copy.text.t0262}</p>
+          <p>{copy.text.testimonialQuoteJoao}</p>
           <div class="client-meta">
-            {copy.text.t0263}
-            <span>{copy.text.t0264}</span>
+            {copy.text.testimonialNameJoao}
+            <span>{copy.text.testimonialMetaJoao}</span>
           </div>
         </article>
         <article class="testimonial-card">
-          <div aria-label={copy.text.t0249} class="stars" role="img">
+          <div aria-label={copy.text.fiveStarRatingLabel} class="stars" role="img">
             ★★★★★
           </div>
-          <p>{copy.text.t0265}</p>
+          <p>{copy.text.testimonialBodyLucia}</p>
           <div class="client-meta">
-            {copy.text.t0266}
-            <span>{copy.text.t0267}</span>
+            {copy.text.testimonialNameLucia}
+            <span>{copy.text.testimonialMetaLucia}</span>
           </div>
         </article>
         <article class="testimonial-card">
-          <div aria-label={copy.text.t0249} class="stars" role="img">
+          <div aria-label={copy.text.fiveStarRatingLabel} class="stars" role="img">
             ★★★★★
           </div>
-          <p>{copy.text.t0268}</p>
+          <p>{copy.text.testimonialBodyPedro}</p>
           <div class="client-meta">
-            {copy.text.t0269}
-            <span>{copy.text.t0270}</span>
+            {copy.text.testimonialNamePedro}
+            <span>{copy.text.testimonialMetaPedro}</span>
           </div>
         </article>
         <article class="testimonial-card">
-          <div aria-label={copy.text.t0249} class="stars" role="img">
+          <div aria-label={copy.text.fiveStarRatingLabel} class="stars" role="img">
             ★★★★★
           </div>
-          <p>{copy.text.t0271}</p>
+          <p>{copy.text.testimonialQuoteMarina}</p>
           <div class="client-meta">
-            {copy.text.t0272}
-            <span>{copy.text.t0273}</span>
+            {copy.text.testimonialNameMarina}
+            <span>{copy.text.testimonialMetaMarina}</span>
           </div>
         </article>
         <article class="testimonial-card">
-          <div aria-label={copy.text.t0249} class="stars" role="img">
+          <div aria-label={copy.text.fiveStarRatingLabel} class="stars" role="img">
             ★★★★★
           </div>
-          <p>{copy.text.t0274}</p>
+          <p>{copy.text.testimonialBodyHelena}</p>
           <div class="client-meta">
-            {copy.text.t0275}
-            <span>{copy.text.t0276}</span>
+            {copy.text.testimonialNameHelena}
+            <span>{copy.text.testimonialMetaHelena}</span>
           </div>
         </article>
       </div>
@@ -1126,78 +1126,78 @@ const bestBaptismWhatsapp = whatsappMeHref(
       <div class="about-card">
         <figure class="about-photo">
           <img
-  alt={copy.text.t0277}
+  alt={copy.text.aboutMileneImageAlt}
   height="1651"
   src="assets/owner.jpg"
   width="1440"
 />
         </figure>
         <div class="about-copy">
-          <span class="pill">{copy.text.t0278}</span>
-          <h2>{copy.text.t0279}</h2>
+          <span class="pill">{copy.text.aboutUsEmoji}</span>
+          <h2>{copy.text.aboutUsStoryHeading}</h2>
           <p>
-            {copy.text.t0280}
-            <strong>{copy.text.t0008}</strong>
-            {copy.text.t0281}
+            {copy.text.aboutUsStoryLeadPrefix}
+            <strong>{copy.text.storeName}</strong>
+            {copy.text.aboutUsStoryLeadBody}
           </p>
           <p>
-            {copy.text.t0282}
+            {copy.text.aboutUsInstagramLeadPrefix}
             <a
   class="inline-link"
   href={store.instagram.url}
   rel="noopener"
   target="_blank"
 >
-              <strong>{copy.text.t0011}</strong>
+              <strong>{copy.text.instagramHandleTemplate}</strong>
             </a>
-            {copy.text.t0283}
+            {copy.text.aboutUsInstagramBody}
           </p>
-          <p>{copy.text.t0284}</p>
+          <p>{copy.text.aboutUsCraftsmanshipParagraph}</p>
         </div>
       </div>
     </section>
     <section class="faq-section" data-animate="" data-part="faq">
       <div class="section-head">
         <div>
-          <span class="pill">{copy.text.t0285}</span>
-          <h2>{copy.text.t0286}</h2>
+          <span class="pill">{copy.text.faqEmoji}</span>
+          <h2>{copy.text.faqSectionHeading}</h2>
         </div>
       </div>
       <div class="faq-list">
         <div class="faq-col">
           <details class="faq-item" name="faq">
-            <summary>{copy.text.t0287}</summary>
-            <p>{copy.text.t0288}</p>
+            <summary>{copy.text.faqOrderQuestion}</summary>
+            <p>{copy.text.faqOrderAnswer}</p>
           </details>
           <details class="faq-item" name="faq">
-            <summary>{copy.text.t0289}</summary>
-            <p>{copy.text.t0290}</p>
+            <summary>{copy.text.faqProductionTimeQuestion}</summary>
+            <p>{copy.text.faqProductionTimeAnswer}</p>
           </details>
           <details class="faq-item" name="faq">
-            <summary>{copy.text.t0291}</summary>
-            <p>{copy.text.t0292}</p>
+            <summary>{copy.text.faqShippingBrazilQuestion}</summary>
+            <p>{copy.text.faqShippingBrazilAnswer}</p>
           </details>
           <details class="faq-item" name="faq">
-            <summary>{copy.text.t0293}</summary>
-            <p>{copy.text.t0294}</p>
+            <summary>{copy.text.faqStudioLocationQuestion}</summary>
+            <p>{copy.text.faqStudioLocationAnswer}</p>
           </details>
         </div>
         <div class="faq-col">
           <details class="faq-item" name="faq">
-            <summary>{copy.text.t0295}</summary>
-            <p>{copy.text.t0296}</p>
+            <summary>{copy.text.faqAnyThemeQuestion}</summary>
+            <p>{copy.text.faqAnyThemeAnswer}</p>
           </details>
           <details class="faq-item" name="faq">
-            <summary>{copy.text.t0297}</summary>
-            <p>{copy.text.t0298}</p>
+            <summary>{copy.text.faqArtApprovalQuestion}</summary>
+            <p>{copy.text.faqArtApprovalAnswer}</p>
           </details>
           <details class="faq-item" name="faq">
-            <summary>{copy.text.t0299}</summary>
-            <p>{copy.text.t0300}</p>
+            <summary>{copy.text.faqPaymentQuestion}</summary>
+            <p>{copy.text.faqPaymentAnswer}</p>
           </details>
           <details class="faq-item" name="faq">
-            <summary>{copy.text.t0301}</summary>
-            <p>{copy.text.t0302}</p>
+            <summary>{copy.text.faqCancellationQuestion}</summary>
+            <p>{copy.text.faqCancellationAnswer}</p>
           </details>
         </div>
       </div>
@@ -1210,12 +1210,12 @@ const bestBaptismWhatsapp = whatsappMeHref(
           <span aria-hidden="true" class="brand-badge">
             🎀
           </span>
-          <span>{copy.text.t0008}</span>
+          <span>{copy.text.storeName}</span>
         </a>
-        <nav aria-label={copy.text.t0160} class="footer-social">
+        <nav aria-label={copy.text.socialNetworksLabel} class="footer-social">
           <a
-  aria-label={copy.text.t0681}
-  data-tip={copy.text.t0681}
+  aria-label={copy.text.studioInstagramAriaLabel}
+  data-tip={copy.text.studioInstagramAriaLabel}
   data-tip-position="top"
   href={store.instagram.url}
   rel="noopener"
@@ -1244,8 +1244,8 @@ const bestBaptismWhatsapp = whatsappMeHref(
             </svg>
           </a>
           <a
-  aria-label={copy.text.t0114}
-  data-tip={copy.text.t0114}
+  aria-label={copy.text.whatsappWord}
+  data-tip={copy.text.whatsappWord}
   data-tip-position="top"
   href={whatsappMeHref()}
   rel="noopener"
@@ -1261,21 +1261,21 @@ const bestBaptismWhatsapp = whatsappMeHref(
         </nav>
       </div>
       <div class="footer-note">
-        <p class="footer-slogan">{copy.text.t0162}</p>
+        <p class="footer-slogan">{copy.text.partiesBecomeMemoriesTagline}</p>
         <p class="footer-copy">
           © <span data-part="year"></span>
-          {copy.text.t0163}
-          <span class="footer-shipping">{copy.text.t0680}</span>
+          {copy.text.footerStoreName}
+          <span class="footer-shipping">{copy.text.shippingNationwideSuffix}</span>
         </p>
       </div>
     </div>
   </footer>
   <CartPanel />
   <button
-  aria-label={copy.text.t0020}
+  aria-label={copy.text.openCartAriaLabel}
   class="cart-dock"
   data-part="cart-dock"
-  data-tip={copy.text.t0021}
+  data-tip={copy.text.cartLabel}
   type="button"
 >
     <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -1308,10 +1308,10 @@ const bestBaptismWhatsapp = whatsappMeHref(
       0
     </span>
   </button>
-  <nav aria-label={copy.text.t0684} class="float-navigation">
+  <nav aria-label={copy.text.shortcutsHeading} class="float-navigation">
     <div data-part="float-navigation-start">
       <a
-  aria-label={copy.text.t0174}
+  aria-label={copy.text.contactUsOnWhatsAppAriaLabel}
   class="whatsapp-float"
   data-order="whatsapp"
   href={whatsappSiteOrderHref()}
@@ -1324,18 +1324,18 @@ const bestBaptismWhatsapp = whatsappMeHref(
   fill="currentColor"
 ></path>
         </svg>
-        <span class="whatsapp-label">{copy.text.t0175}</span>
+        <span class="whatsapp-label">{copy.text.orderOnWhatsAppLabel}</span>
       </a>
       <a
-  aria-label={copy.text.t0682}
+  aria-label={copy.text.viewCatalogFooter}
   class="float-catalog-call-to-action"
   href="/catalogo.html"
 >
-        {copy.text.t0005}
+        {copy.text.viewCatalogLink}
       </a>
     </div>
     <button
-  aria-label={copy.text.t0683}
+  aria-label={copy.text.backToTopAriaLabel}
   class="to-top"
   data-part="to-top"
   hidden=""
@@ -1351,7 +1351,7 @@ const bestBaptismWhatsapp = whatsappMeHref(
   stroke-width="2.2"
 ></path>
       </svg>
-      <span class="to-label">{copy.text.t0173}</span>
+      <span class="to-label">{copy.text.backToTopLabel}</span>
     </button>
   </nav>
 </ShopLayout>

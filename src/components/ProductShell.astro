@@ -4,7 +4,7 @@ import { copy } from "#source/copy.ts";
 import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
 ---
 <a class="skip-link" href="#content">
-  {copy.text.t0009}
+  {copy.text.skipToMainContent}
 </a>
 <header class="header">
   <div class="wrap" data-region="navigation">
@@ -12,8 +12,8 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
       <span aria-hidden="true" class="brand-badge">
         🎀
       </span>
-      <a aria-label={copy.text.t0010} class="brand" href="/">
-        <span>{copy.text.t0008}</span>
+      <a aria-label={copy.text.homeBrandAriaLabel} class="brand" href="/">
+        <span>{copy.text.storeName}</span>
       </a>
       <a
   class="brand-handle"
@@ -21,15 +21,15 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
   rel="noopener"
   target="_blank"
 >
-        {copy.text.t0011}
+        {copy.text.instagramHandleTemplate}
       </a>
     </div>
     <button
   aria-controls="site-navigation"
   aria-expanded="false"
-  aria-label={copy.text.t0013}
+  aria-label={copy.text.openMenuAriaLabel}
   class="menu-toggle"
-  data-tip={copy.text.t0014}
+  data-tip={copy.text.menuTooltip}
   data-tip-position="bottom"
   type="button"
 >
@@ -39,33 +39,33 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
     </button>
     <div class="navigation-end">
       <nav
-  aria-label={copy.text.t0015}
+  aria-label={copy.text.mainNavigationAriaLabel}
   class="site-navigation"
   id="site-navigation"
 >
         <a aria-current="page" data-active="" href="/catalogo.html">
-          {copy.text.t0016}
+          {copy.text.catalogNavLabel}
         </a>
         <a data-scroll="theme-board" href="/#theme-board">
-          {copy.text.t0017}
+          {copy.text.buildYourThemeNavLabel}
         </a>
         <a data-scroll="feedback" href="/#feedback">
-          {copy.text.t0018}
+          {copy.text.feedbacksNavLabel}
         </a>
         <a data-scroll="about" href="/#about">
-          {copy.text.t0019}
+          {copy.text.aboutUsNavLabel}
         </a>
         <a
-  aria-label={copy.text.t0689}
+  aria-label={copy.text.shopeeStoreAriaLabel}
   href={store.shopee.url}
   rel="noopener"
   target="_blank"
 >
-          {copy.text.t0012}
+          {copy.text.shopeeLabel}
         </a>
       </nav>
       <a
-  aria-label={copy.text.t0012}
+  aria-label={copy.text.shopeeLabel}
   class="shopee-seal"
   href={store.shopee.url}
   rel="noopener"
@@ -81,11 +81,11 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
   fill="#fff"
 ></path>
         </svg>
-        <span class="shopee-name">{copy.text.t0012}</span>
+        <span class="shopee-name">{copy.text.shopeeLabel}</span>
       </a>
       <button
   aria-checked="false"
-  aria-label={copy.text.t0022}
+  aria-label={copy.text.lightModeLabel}
   class="theme-toggle"
   data-part="theme-toggle"
   role="switch"
@@ -95,12 +95,12 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           <span class="theme-knob"></span>
         </span>
         <span class="theme-switch-label">
-          <span class="theme-label-light">{copy.text.t0022}</span>
-          <span class="theme-label-dark">{copy.text.t0023}</span>
+          <span class="theme-label-light">{copy.text.lightModeLabel}</span>
+          <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
         </span>
       </button>
       <a
-  aria-label={copy.text.t0172}
+  aria-label={copy.text.orderOnWhatsAppCartButton}
   class="button"
   data-kind="whatsapp"
   data-order="whatsapp"
@@ -115,12 +115,12 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
   fill="currentColor"
 ></path>
         </svg>
-        <span class="order-name">{copy.text.t0024}</span>
+        <span class="order-name">{copy.text.orderOnWhatsAppNavButton}</span>
       </a>
       <button
   aria-controls="cart-dialog"
   aria-haspopup="dialog"
-  aria-label={copy.text.t0020}
+  aria-label={copy.text.openCartAriaLabel}
   class="cart-toggle"
   data-part="cart-toggle"
   type="button"
@@ -156,7 +156,7 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
             0
           </span>
         </span>
-        <span class="cart-label">{copy.text.t0021}</span>
+        <span class="cart-label">{copy.text.cartLabel}</span>
       </button>
     </div>
   </div>
@@ -171,12 +171,12 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
         <span aria-hidden="true" class="brand-badge">
           🎀
         </span>
-        <span>{copy.text.t0008}</span>
+        <span>{copy.text.storeName}</span>
       </a>
-      <nav aria-label={copy.text.t0160} class="footer-social">
+      <nav aria-label={copy.text.socialNetworksLabel} class="footer-social">
         <a
-  aria-label={copy.text.t0681}
-  data-tip={copy.text.t0681}
+  aria-label={copy.text.studioInstagramAriaLabel}
+  data-tip={copy.text.studioInstagramAriaLabel}
   data-tip-position="top"
   href={store.instagram.url}
   rel="noopener"
@@ -205,8 +205,8 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
           </svg>
         </a>
         <a
-  aria-label={copy.text.t0114}
-  data-tip={copy.text.t0114}
+  aria-label={copy.text.whatsappWord}
+  data-tip={copy.text.whatsappWord}
   data-tip-position="top"
   href={whatsappMeHref()}
   rel="noopener"
@@ -222,21 +222,21 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
       </nav>
     </div>
     <div class="footer-note">
-      <p class="footer-slogan">{copy.text.t0162}</p>
+      <p class="footer-slogan">{copy.text.partiesBecomeMemoriesTagline}</p>
       <p class="footer-copy">
         © <span data-part="year"></span>
-        {copy.text.t0163}
-        <span class="footer-shipping">{copy.text.t0680}</span>
+        {copy.text.footerStoreName}
+        <span class="footer-shipping">{copy.text.shippingNationwideSuffix}</span>
       </p>
     </div>
   </div>
 </footer>
 <CartPanel />
 <button
-  aria-label={copy.text.t0020}
+  aria-label={copy.text.openCartAriaLabel}
   class="cart-dock"
   data-part="cart-dock"
-  data-tip={copy.text.t0021}
+  data-tip={copy.text.cartLabel}
   type="button"
 >
   <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -269,10 +269,10 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
     0
   </span>
 </button>
-<nav aria-label={copy.text.t0684} class="float-navigation">
+<nav aria-label={copy.text.shortcutsHeading} class="float-navigation">
   <div data-part="float-navigation-start">
     <a
-  aria-label={copy.text.t0174}
+  aria-label={copy.text.contactUsOnWhatsAppAriaLabel}
   class="whatsapp-float"
   data-order="whatsapp"
   href={whatsappSiteOrderHref()}
@@ -285,18 +285,18 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
   fill="currentColor"
 ></path>
       </svg>
-      <span class="whatsapp-label">{copy.text.t0175}</span>
+      <span class="whatsapp-label">{copy.text.orderOnWhatsAppLabel}</span>
     </a>
     <a
-  aria-label={copy.text.t0682}
+  aria-label={copy.text.viewCatalogFooter}
   class="float-catalog-call-to-action"
   href="/catalogo.html"
 >
-      {copy.text.t0005}
+      {copy.text.viewCatalogLink}
     </a>
   </div>
   <button
-  aria-label={copy.text.t0683}
+  aria-label={copy.text.backToTopAriaLabel}
   class="to-top"
   data-part="to-top"
   hidden=""
@@ -312,6 +312,6 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
   stroke-width="2.2"
 ></path>
     </svg>
-    <span class="to-label">{copy.text.t0173}</span>
+    <span class="to-label">{copy.text.backToTopLabel}</span>
   </button>
 </nav>
