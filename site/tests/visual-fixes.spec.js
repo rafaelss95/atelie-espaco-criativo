@@ -1816,6 +1816,55 @@ test.describe("@visual-fixes", () => {
     expect(layout.badgeOnScreen).toBe(true);
     expect(layout.menuClearOfName).toBe(true);
   });
+  test("desktop back-to-top keeps the arrow and reveals Topo on hover and click @to-top-desktop", async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop-light", "desktop viewport");
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    await page.locator("main").evaluate((main) => {
+      main.scrollTop = Math.min(1200, Math.max(0, main.scrollHeight - main.clientHeight));
+    });
+    const toTop = page.getByRole("button", { name: "Voltar ao topo" });
+    await expect(toTop).toBeVisible();
+    const icon = toTop.locator(".to-top-icon");
+    await expect(icon).toBeVisible();
+    await toTop.hover();
+    await expect(toTop.getByText("Topo", { exact: true })).toBeVisible();
+    const iconVisibleOnHover = await icon.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const box = node.getBoundingClientRect();
+      return (
+        style.opacity !== "0" &&
+        style.visibility !== "hidden" &&
+        box.width > 0 &&
+        box.height > 0
+      );
+    });
+    expect(iconVisibleOnHover).toBe(true);
+    await page.evaluate(() => {
+      const main = document.querySelector("main");
+      if (main) {
+        main.scrollTo = () => {};
+      }
+    });
+    await toTop.click();
+    await expect(toTop.getByText("Topo", { exact: true })).toBeVisible();
+    const iconVisibleAfterClick = await icon.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const box = node.getBoundingClientRect();
+      return (
+        style.opacity !== "0" &&
+        style.visibility !== "hidden" &&
+        box.width > 0 &&
+        box.height > 0
+      );
+    });
+    expect(iconVisibleAfterClick).toBe(true);
+  });
   test("at page end floats stay above the footer without overlap at 1280 and 390", async ({
     page,
   }) => {

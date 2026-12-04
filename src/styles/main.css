@@ -6330,20 +6330,18 @@ body[data-composer-dragging] {
 
 @media (hover: hover) and (pointer: fine) {
   .to-top:hover,
-  .to-top:focus-visible {
+  .to-top:focus-visible,
+  .to-top:active {
+    gap: 0.375rem;
     padding: 0 1rem;
     transform: translateY(-0.1875rem);
-    width: 6rem;
-  }
-
-  .to-top:hover .to-top-icon,
-  .to-top:focus-visible .to-top-icon {
-    opacity: 0;
-    width: 0;
+    width: auto;
+    min-width: 3.25rem;
   }
 
   .to-top:hover .to-label,
-  .to-top:focus-visible .to-label {
+  .to-top:focus-visible .to-label,
+  .to-top:active .to-label {
     max-width: 3rem;
     opacity: 1;
   }
