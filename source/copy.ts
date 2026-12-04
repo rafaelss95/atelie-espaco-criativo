@@ -620,7 +620,7 @@ export const copy = copyWithTokens({
     imageDownloadedToast: "Imagem baixada.",
     imageGenerationFailedToast: "Não consegui gerar a imagem. Tente de novo.",
     imageStillGeneratingToast: "A imagem está sendo gerada.",
-    includesLabel: "Inclui:",
+    includesLabel: "Inclui: ",
     instagramFilterDifferentialDetail: " As fotos da festa saem com a cara do aniversariante",
     instagramFilterFinishingDetail: " Arte aprovada com você antes de publicar",
     instagramFilterIncludesDetail: " Filtro personalizado com nome e tema",
