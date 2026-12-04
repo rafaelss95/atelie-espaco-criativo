@@ -448,8 +448,8 @@ function startShop() {
     if (!current && nearBottom && spySections.length) {
       current = spySections[spySections.length - 1];
     }
-    if (!current && document.querySelector("[data-part='inicio']")) {
-      current = document.querySelector("[data-part='inicio']");
+    if (!current && document.querySelector("[data-part='start']")) {
+      current = document.querySelector("[data-part='start']");
     }
     spyLinks.forEach((link) => {
       const active = Boolean(current) && link.getAttribute("data-scroll") === current.dataset.part;
@@ -2231,8 +2231,8 @@ function startShop() {
       play(opening);
     });
   });
-  const partyDateInput = document.querySelector("[data-part='data_evento']");
-  const partyDateHint = document.querySelector("[data-part='data_evento_hint']");
+  const partyDateInput = document.querySelector("[data-part='party-date']");
+  const partyDateHint = document.querySelector("[data-part='party-date-hint']");
   function maskPartyDate(raw) {
     let digits = raw.replace(/\D/g, "").slice(0, PARTY_DATE_DIGIT_COUNT);
     if (digits.length && digits[0] > "3") {
@@ -2536,7 +2536,7 @@ function startShop() {
       line(copy.text.ageLabel, value("idade")),
       line(copy.text.themeLabel, value("tema")),
       line(copy.text.pieceQuantityLabel, value("quantidade")),
-      line(copy.text.partyDateFieldLabel, value("data_evento")),
+      line(copy.text.partyDateFieldLabel, value("person-date")),
       line(copy.text.observationsLabel, value("observacoes")),
       line(copy.text.zipCodeLabel, value("cep")),
       line(copy.text.streetAddressFieldLabel, value("logradouro")),

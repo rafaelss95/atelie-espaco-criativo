@@ -16,5 +16,11 @@ export function colorTokenProblems(root: string): readonly string[] {
   if (!style.includes("--color-neutral-100:") || !style.includes("--color-text:")) {
     problems.push("site.css must expose the semantic --color-* palette and role tokens");
   }
+  if (!/--color-control-border:\s*var\(--color-/u.test(style)) {
+    problems.push("site.css must define --color-control-border with a semantic --color-* token");
+  }
+  if (!style.includes("var(--color-control-border)")) {
+    problems.push("site.css must style controls with var(--color-control-border)");
+  }
   return problems;
 }

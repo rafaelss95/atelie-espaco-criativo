@@ -140,6 +140,21 @@ An element has an `id` only when it is the skip link target `content`, or when a
 
 An element has one class. A state or a variant is a data attribute, such as `data-open` or `data-tone`, not a second class and not an `is-` or `has-` class.
 
+## Automated conventions
+
+These checks complement the prose rules above. They run in `npm run check:source`, `npm run lint`, or both.
+
+| Convention | Tool |
+| --- | --- |
+| Allowed abbreviations in identifiers and markup | `source/checks/abbreviation-rules.ts` and oxlint `id-denylist` in `.oxlintrc.json` |
+| Boolean names start with `is`, `has`, `can`, or `should` | `source/checks/boolean-prefix-rules.ts` |
+| Time constants use an `_IN_MILLISECONDS` suffix | `source/checks/timing-naming-rules.ts` |
+| Semantic `--color-*` tokens and control borders through `var(--color-control-border)` | `source/checks/color-token-rules.ts` |
+| Breakpoints use `--small-screen`, `--medium-screen`, and `--large-screen` | `source/checks/breakpoint-rules.ts` |
+| Shopper copy keys are English camelCase | `source/checks/copy-key-rules.ts` |
+| Tracked text files use LF and end with a newline | `scripts/check-line-endings.ts` and `.editorconfig` |
+| English identifiers, including `data-part` kebab-case hooks | `source/checks/identifier-rules.ts` and `source/checks/product-identifier-rules.ts` |
+
 ## Guardrails
 
 | Rule                                                                                                                | Check                                  |

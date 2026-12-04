@@ -2,6 +2,7 @@ const forbiddenWords = [
   "act",
   "bg",
   "btn",
+  "init",
   "cap",
   "cfg",
   "cta",
@@ -79,9 +80,13 @@ function forbiddenWordsIn(text: string): readonly string[] {
       continue;
     }
     for (const word of tokenWords(token)) {
-      if (forbiddenWords.includes(word) && !allowedAbbreviations.has(word)) {
-        words.push(word);
+      if (!forbiddenWords.includes(word) || allowedAbbreviations.has(word)) {
+        continue;
       }
+      if (word === "init" && !isInitAbbreviation(token)) {
+        continue;
+      }
+      words.push(word);
     }
   }
   return words;
@@ -94,6 +99,10 @@ function isCheckedFile(filePath: string): boolean {
     filePath.endsWith(".js") ||
     filePath.endsWith(".ts")
   );
+}
+
+function isInitAbbreviation(token: string): boolean {
+  return /^init[A-Z]/u.test(token) || token === "init";
 }
 
 function tokenWords(token: string): readonly string[] {

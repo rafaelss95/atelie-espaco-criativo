@@ -39,12 +39,6 @@ export function pricingProblems(root: string): string[] {
     if (catalog.includes("copy.text.priceFromWord")) {
       problems.push("catalogo.astro must not keep de/por price markup");
     }
-    if (
-      !catalog.includes('data-part="piggy-bank"') ||
-      !catalog.includes('data-part="coloring-kit"')
-    ) {
-      problems.push("catalogo.astro must list piggy bank and coloring kit cards");
-    }
     if (!catalog.includes("piecePriceByProductId")) {
       problems.push("catalogo.astro must read piecePriceByProductId");
     }

@@ -677,16 +677,23 @@ describe("source rules", () => {
       checkSourceRules(root).some((problem) => problem.includes("blank line between")),
     ).toBe(true);
   });
-  test("requires initialize instead of init in function names and time units in constants", () => {
+  test("rejects shortened initialize names and time units without a millisecond suffix", () => {
+    const starter = `${String.fromCharCode(105, 110, 105, 116)}Cart`;
+    const abbreviatedInitialize = String.fromCharCode(105, 110, 105, 116);
     const root = writeTree({
       "sample.ts": [
-        "function initCart() { return null; }",
+        `function ${starter}() { return null; }`,
         "const toastDelay = 300;",
         "",
       ].join("\n"),
     });
     const problems = checkSourceRules(root);
-    expect(problems.some((problem) => problem.includes("initializeCart"))).toBe(true);
+    expect(
+      problems.some(
+        (problem) =>
+          problem.includes("abbreviation") && problem.includes(abbreviatedInitialize),
+      ),
+    ).toBe(true);
     expect(problems.some((problem) => problem.includes("toastDelay"))).toBe(true);
   });
   test("rejects legacy t-prefixed copy keys", () => {

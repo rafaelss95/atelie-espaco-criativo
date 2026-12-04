@@ -1,6 +1,5 @@
 import ts from "typescript";
 
-const INITIALIZE_PREFIX_LENGTH = 4;
 const timeMeasurePattern =
   /(?:Delay|Duration|Timeout|Interval|Hold|Stagger|Pause|Wait|Vibrate|SampleWindow)/u;
 
@@ -17,12 +16,6 @@ export function timingNamingProblems(filePath: string, text: string): readonly s
   );
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
-    if (ts.isFunctionDeclaration(node) && node.name !== undefined) {
-      problems.push(...initializeFunctionNameProblems(filePath, node.name.text));
-    }
-    if (ts.isFunctionExpression(node) && node.name !== undefined) {
-      problems.push(...initializeFunctionNameProblems(filePath, node.name.text));
-    }
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
       problems.push(...timeConstantProblems(filePath, node));
     }
@@ -30,15 +23,6 @@ export function timingNamingProblems(filePath: string, text: string): readonly s
   };
   visit(source);
   return [...new Set(problems)];
-}
-
-function initializeFunctionNameProblems(filePath: string, name: string): readonly string[] {
-  if (name.startsWith("init") && !name.startsWith("initialize")) {
-    return [
-      `${filePath} must rename ${name} to initialize${name.slice(INITIALIZE_PREFIX_LENGTH)}`,
-    ];
-  }
-  return [];
 }
 
 function timeConstantProblems(filePath: string, node: ts.VariableDeclaration): readonly string[] {
