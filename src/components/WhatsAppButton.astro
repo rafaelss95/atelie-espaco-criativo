@@ -2,27 +2,34 @@
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 
 type WhatsAppButtonProperties = {
+  ariaDescribedBy?: string;
   ariaLabel: string;
   buttonText?: string;
+  disabled?: boolean;
   href: string;
   label: string;
   layout: WhatsAppButtonLayout;
+  partId?: string;
   trackOrder?: boolean;
 };
 
 const {
+  ariaDescribedBy,
   ariaLabel,
   buttonText,
+  disabled = false,
   href,
   label,
   layout,
+  partId,
   trackOrder = true,
 } = Astro.props as WhatsAppButtonProperties;
 const orderAttr = trackOrder ? "whatsapp" : undefined;
 const headerLayout = layout === WhatsAppButtonLayout.Header;
 const floatLayout = layout === WhatsAppButtonLayout.Float;
 const buttonLayout = layout === WhatsAppButtonLayout.Button;
-const linkClass = floatLayout ? "whatsapp-float" : "button";
+const toolLayout = layout === WhatsAppButtonLayout.Tool;
+const linkClass = floatLayout ? "whatsapp-float" : toolLayout ? "tool" : "button";
 const desktopOrderSlot = headerLayout ? "desktop-order" : undefined;
 const whatsappKind = floatLayout ? undefined : "whatsapp";
 const orderNameText = label;
@@ -30,13 +37,16 @@ const floatLabelText = label;
 const buttonLabelText = buttonText ?? "";
 const hideHeaderLabel = !headerLayout;
 const hideFloatLabel = !floatLayout;
-const hideButtonLabel = !buttonLayout;
+const hideButtonLabel = !(buttonLayout || toolLayout);
 ---
 <a
   aria-label={ariaLabel}
   class={linkClass}
   data-kind={whatsappKind}
+  aria-describedby={ariaDescribedBy}
+  aria-disabled={disabled ? "true" : undefined}
   data-order={orderAttr}
+  data-part={partId}
   data-slot={desktopOrderSlot}
   href={href}
   rel="noopener"

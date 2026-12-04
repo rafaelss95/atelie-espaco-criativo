@@ -159,13 +159,13 @@ test.describe("@visual-fixes", () => {
         ".float-navigation .whatsapp-float, body > .whatsapp-float",
       );
       const waRect = whatsapp?.getBoundingClientRect();
-      const whatsappRight = Boolean(waRect && waRect.right > window.innerWidth * 0.7);
+      const whatsappLeft = Boolean(waRect && waRect.left < window.innerWidth * 0.35);
       return {
         anchorsLow,
         cartEdgeHidden,
-        ok: onBrand && cartEdgeHidden && anchorsLow && whatsappRight,
+        ok: onBrand && cartEdgeHidden && anchorsLow && whatsappLeft,
         onBrand,
-        whatsappRight,
+        whatsappLeft,
       };
     });
     await page.evaluate(() => {
