@@ -593,7 +593,7 @@ textarea:focus-visible {
   min-width: 0;
 }
 
-.brand[data-active] > span:last-child {
+.brand[data-active] .brand-name {
   box-shadow: inset 0 -0.15625rem 0 var(--color-accent);
 }
 
@@ -2722,10 +2722,13 @@ main.wrap {
   font-weight: 900;
 }
 
-.footer .brand > span:last-child {
+.footer .brand-name {
   align-self: center;
   grid-column: 2;
   grid-row: 1;
+  line-height: 1.1;
+  overflow: visible;
+  text-overflow: clip;
   white-space: nowrap;
 }
 
@@ -4469,7 +4472,7 @@ body[data-composer-dragging] {
     white-space: normal;
   }
 
-  .footer .brand > span:last-child {
+  .footer .brand-name {
     white-space: nowrap;
   }
 

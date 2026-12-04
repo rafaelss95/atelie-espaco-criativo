@@ -26,6 +26,12 @@ const BRAND_BADGE_RIBBON_HEIGHT_IN_REM = 0.875;
 const BRAND_BADGE_RIBBON_PROBE_INSET_IN_PIXELS = 1;
 const ROOT_FONT_SIZE_FALLBACK_IN_PIXELS = 16;
 const OVERFLOW_CLIP_TOLERANCE_IN_PIXELS = 1;
+const FOOTER_BRAND_NAME_LINE_HEIGHT_IN_PIXELS = 16.5;
+const FOOTER_BRAND_NAME_LINE_HEIGHT_TOLERANCE_IN_PIXELS = 1;
+const FOOTER_HEIGHT_TOLERANCE_IN_PIXELS = 1;
+const NARROW_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS = 122.89;
+const PHONE_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS = 109.09;
+const DESKTOP_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS = 89.5;
 const WCAG_CONTRAST_BIAS = 0.05;
 const WCAG_GAMMA_BASE = 1.055;
 const WCAG_GAMMA_BIAS = 0.055;
@@ -112,7 +118,7 @@ function readScrollEndSettled(tolerance) {
 }
 
 function footerStoreNameSingleLine(textWidthToleranceInPixels) {
-  const label = document.querySelector(".footer .brand > span:last-child");
+  const label = document.querySelector(".footer .brand-name");
   if (!label) {
     return false;
   }
@@ -126,7 +132,7 @@ function footerInstagramTooltipPlacement(clearanceTolerance) {
   const tip = [...document.querySelectorAll(".fixed-tip")].find(
     (node) => !node.hidden && node.hasAttribute("data-in"),
   );
-  const storeName = document.querySelector(".footer .brand > span:last-child");
+  const storeName = document.querySelector(".footer .brand-name");
   if (!tip || !storeName) {
     return { ok: false };
   }
@@ -769,6 +775,34 @@ function headerBrandBadgeRibbonVisible(options) {
   };
 }
 
+function footerBrandNameLayoutMetrics(options) {
+  const expectedHeightInPixels = options.expectedHeightInPixels;
+  const expectedLineHeightInPixels = options.expectedLineHeightInPixels;
+  const footerHeightToleranceInPixels = options.footerHeightToleranceInPixels;
+  const lineHeightToleranceInPixels = options.lineHeightToleranceInPixels;
+  const footer = document.querySelector(".footer");
+  const name = document.querySelector(".footer .brand-name");
+  if (!footer?.hasAttribute("data-in") || !name) {
+    return { ok: false };
+  }
+  const nameStyle = getComputedStyle(name);
+  const lineHeight = parseFloat(nameStyle.lineHeight);
+  const footerHeight = footer.getBoundingClientRect().height;
+  const isLineHeightOk =
+    Math.abs(lineHeight - expectedLineHeightInPixels) <= lineHeightToleranceInPixels;
+  const isFooterHeightOk =
+    Math.abs(footerHeight - expectedHeightInPixels) <= footerHeightToleranceInPixels;
+  const isEllipsisOff = nameStyle.textOverflow !== "ellipsis";
+  return {
+    footerHeight,
+    isEllipsisOff,
+    isFooterHeightOk,
+    isLineHeightOk,
+    lineHeight,
+    ok: true,
+  };
+}
+
 function catalogFilterChrome() {
   const filterBar = document.querySelector(".products-section .filter-bar");
   if (!filterBar) {
@@ -821,6 +855,46 @@ async function scrollMainToBottom(page) {
 }
 
 test.describe("@visual-fixes", () => {
+  test("footer brand name keeps line-height 1.1 and baseline footer height at 320, 390 and 1280", async ({
+    page,
+  }) => {
+    const cases = [
+      {
+        expectedHeightInPixels: NARROW_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS,
+        height: PHONE_HEIGHT_IN_PIXELS,
+        width: NARROW_WIDTH_IN_PIXELS,
+      },
+      {
+        expectedHeightInPixels: PHONE_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS,
+        height: PHONE_HEIGHT_IN_PIXELS,
+        width: PHONE_WIDTH_IN_PIXELS,
+      },
+      {
+        expectedHeightInPixels: DESKTOP_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS,
+        height: DESKTOP_HEIGHT_IN_PIXELS,
+        width: DESKTOP_WIDTH_IN_PIXELS,
+      },
+    ];
+    for (const viewport of cases) {
+      await page.setViewportSize({
+        height: viewport.height,
+        width: viewport.width,
+      });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      await scrollMainToBottom(page);
+      const layout = await page.evaluate(footerBrandNameLayoutMetrics, {
+        expectedHeightInPixels: viewport.expectedHeightInPixels,
+        expectedLineHeightInPixels: FOOTER_BRAND_NAME_LINE_HEIGHT_IN_PIXELS,
+        footerHeightToleranceInPixels: FOOTER_HEIGHT_TOLERANCE_IN_PIXELS,
+        lineHeightToleranceInPixels: FOOTER_BRAND_NAME_LINE_HEIGHT_TOLERANCE_IN_PIXELS,
+      });
+      expect(layout.ok).toBe(true);
+      expect(layout.isLineHeightOk).toBe(true);
+      expect(layout.isFooterHeightOk).toBe(true);
+      expect(layout.isEllipsisOff).toBe(true);
+    }
+  });
   test("footer store name stays on one line at 390px", async ({ page }) => {
     await page.setViewportSize({
       height: PHONE_HEIGHT_IN_PIXELS,
