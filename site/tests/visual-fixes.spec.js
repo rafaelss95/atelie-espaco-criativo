@@ -299,7 +299,7 @@ test.describe("@visual-fixes", () => {
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
     const selectorMap = {
-      "/": [".process-card h2", ".composer-tools .sticker span"],
+      "/": [".process-card h2", ".composer-tools .tool"],
       "/produtos/cofrinho.html": [".theme-choices .sticker span"],
     };
     for (const [url, selectors] of Object.entries(selectorMap)) {
@@ -327,6 +327,48 @@ test.describe("@visual-fixes", () => {
         : CONTRAST_RATIO_MINIMUM;
       expect(ratio).toBeGreaterThanOrEqual(CONTRAST_RATIO_MINIMUM);
     }
+  });
+  test("dark theme cart panel keeps readable contrast", async ({ page }, testInformation) => {
+    test.skip(!testInformation.project.name.endsWith("-dark"), "dark theme");
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    await ensureDarkTheme(page);
+    await page.getByRole("button", { name: /Carrinho/ }).first().click();
+    await page.getByRole("dialog").waitFor({ state: "visible" });
+    const sample = await page.evaluate(() => {
+      const dialog = document.querySelector('[role="dialog"]');
+      const title = dialog?.querySelector(".cart-head h2");
+      if (!title || !dialog) {
+        return null;
+      }
+      return {
+        background: getComputedStyle(dialog).backgroundColor,
+        color: getComputedStyle(title).color,
+      };
+    });
+    expect(sample).not.toBeNull();
+    const ratio = contrastRatio(sample.color, sample.background);
+    expect(ratio).toBeGreaterThanOrEqual(CONTRAST_RATIO_MINIMUM);
+  });
+  test("theme choice cards clip shimmer inside their bounds", async ({ page }) => {
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/produtos/cofrinho.html");
+    await page.waitForLoadState("networkidle");
+    const contained = await page.evaluate(() => {
+      const card = document.querySelector(".theme-choices label.sticker");
+      if (!card) {
+        return false;
+      }
+      const style = getComputedStyle(card);
+      return style.overflow === "hidden" && style.isolation === "isolate";
+    });
+    expect(contained).toBe(true);
   });
   test("the home main does not overflow horizontally at desktop width", async ({ page }) => {
     await page.setViewportSize({
