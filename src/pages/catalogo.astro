@@ -1,6 +1,6 @@
 ---
 import CartPanel from "#components/CartPanel.astro";
-import FooterSocialLinks from "#components/FooterSocialLinks.astro";
+import SiteFooter from "#components/SiteFooter.astro";
 import InstagramProfileLink from "#components/InstagramProfileLink.astro";
 import ShopeeSealLink from "#components/ShopeeSealLink.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
@@ -2172,28 +2172,7 @@ const moreProductsFilter = filterChipParts(copy.text.moreProductsCategoryFilter)
         </article>
       </div>
     </section>
-    <footer class="footer" role="contentinfo">
-      <div class="wrap" data-region="footer">
-        <div class="brand-lockup">
-          <a class="brand" href="/">
-            <span aria-hidden="true" class="brand-badge">
-              🎀
-            </span>
-            <span>{copy.text.storeName}</span>
-          </a>
-          <FooterSocialLinks />
-        </div>
-        <div class="footer-note">
-          <p class="footer-slogan">{copy.text.partiesBecomeMemoriesTagline}</p>
-          <p class="footer-copy">
-            © <span data-part="year"></span> {copy.text.footerStoreName}
-            <span class="footer-shipping">
-              {copy.text.shippingNationwideSuffix}
-            </span>
-          </p>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
   </main>
   <CartPanel />
   <button

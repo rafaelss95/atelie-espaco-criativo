@@ -1,0 +1,25 @@
+---
+import FooterSocialLinks from "#components/FooterSocialLinks.astro";
+import { copy } from "#source/copy.ts";
+---
+<footer class="footer" role="contentinfo">
+  <div class="wrap" data-region="footer">
+    <div class="brand-lockup">
+      <a class="brand" data-scroll="start" href="/">
+        <span aria-hidden="true" class="brand-badge">
+          🎀
+        </span>
+        <span>{copy.text.storeName}</span>
+      </a>
+      <FooterSocialLinks />
+    </div>
+    <div class="footer-note">
+      <p class="footer-slogan">{copy.text.memorablePartiesTagline}</p>
+      <p class="footer-copy">
+        © <span data-part="year"></span>
+        {copy.text.footerStoreName}
+        {copy.text.shippingNationwideSuffix}
+      </p>
+    </div>
+  </div>
+</footer>
