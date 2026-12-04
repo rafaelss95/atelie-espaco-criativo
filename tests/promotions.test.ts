@@ -29,12 +29,12 @@ const TWO_LINES = 2;
 const TEN_PIECES = 10;
 const piggy: PromotionProduct = {
   basePriceInReais: FIVE_AND_HALF_IN_REAIS,
-  categoryId: "mais",
+  categoryId: "keepsakes",
   productId: "piggyBank",
 };
 const cinema: PromotionProduct = {
   basePriceInReais: CINEMA_BASE_PRICE_IN_REAIS,
-  categoryId: "mais",
+  categoryId: "keepsakes",
   productId: "miniCinemaKit",
 };
 
@@ -98,8 +98,8 @@ test("applies an allExcept-scope rule", () => {
 test("applies a categories scope rule", () => {
   const rules: PromotionRule[] = [
     {
-      id: "mais-percent",
-      scope: { categoryIds: ["mais"], kind: PromotionScopeKind.Categories },
+      id: "keepsakes-percent",
+      scope: { categoryIds: ["keepsakes"], kind: PromotionScopeKind.Categories },
       type: PromotionRuleType.Percentage,
       value: TEN_PERCENT,
     },
@@ -169,7 +169,7 @@ test("never prices below zero and rounds to cents", () => {
   expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(0);
   const fractional: PromotionProduct = {
     basePriceInReais: NINE_AND_HALF_IN_REAIS,
-    categoryId: "mais",
+    categoryId: "keepsakes",
     productId: "coloringKit",
   };
   const percentRules: PromotionRule[] = [
@@ -203,7 +203,7 @@ test("sums cart totals with promotion per line", () => {
     [
       {
         basePriceInReais: FIVE_IN_REAIS,
-        categoryId: "mais",
+        categoryId: "keepsakes",
         productId: "partyTube",
       },
       piggy,

@@ -32,12 +32,38 @@ import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
 import { store } from "#source/store.ts";
 
 const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
-const ART_FACE_MID_RATIO = 0.5;
+const ART_LABEL_VERTICAL_RATIO = 0.82;
+const BALLERINA_HEAD_CENTER_Y_IN_PIXELS = -4;
+const BALLERINA_HEAD_RADIUS_IN_PIXELS = 7;
+const BALLERINA_MARK_OFFSET_Y_IN_PIXELS = -30;
+const BALLERINA_SKIRT_CENTER_Y_IN_PIXELS = 8;
+const BALLERINA_SKIRT_RADIUS_X_IN_PIXELS = 18;
+const BALLERINA_SKIRT_RADIUS_Y_IN_PIXELS = 9;
+const BUTTERFLY_WING_LEFT_BACK_X_IN_PIXELS = -10;
+const BUTTERFLY_WING_LEFT_FRONT_X_IN_PIXELS = -6;
+const BUTTERFLY_WING_LEFT_FRONT_Y_IN_PIXELS = -6;
+const BUTTERFLY_WING_RIGHT_BACK_X_IN_PIXELS = 10;
+const BUTTERFLY_WING_RIGHT_FRONT_X_IN_PIXELS = 6;
+const BUTTERFLY_WING_RIGHT_FRONT_Y_IN_PIXELS = -6;
+const BUTTERFLY_WING_LAYOUTS = [
+  { fill: "#f4a0bb", x: BUTTERFLY_WING_LEFT_BACK_X_IN_PIXELS, y: 0 },
+  { fill: "#e2588a", x: BUTTERFLY_WING_RIGHT_BACK_X_IN_PIXELS, y: 0 },
+  {
+    fill: "#d7c4ef",
+    x: BUTTERFLY_WING_LEFT_FRONT_X_IN_PIXELS,
+    y: BUTTERFLY_WING_LEFT_FRONT_Y_IN_PIXELS,
+  },
+  {
+    fill: "#fff4cd",
+    x: BUTTERFLY_WING_RIGHT_FRONT_X_IN_PIXELS,
+    y: BUTTERFLY_WING_RIGHT_FRONT_Y_IN_PIXELS,
+  },
+];
+const BUTTERFLY_WING_RADIUS_IN_PIXELS = 9;
 const ART_FALLBACK_X_IN_PIXELS = 72;
 const ART_FALLBACK_Y_IN_PIXELS = 120;
 const ART_FONT_MINIMUM_IN_PIXELS = 8;
 const ART_FONT_START_IN_PIXELS = 14;
-const ART_NAME_WIDTH_IN_PIXELS = 78;
 const ART_NOTE_WIDTH_IN_PIXELS = 140;
 const ART_VIEWBOX_FALLBACK_IN_PIXELS = 560;
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
@@ -3918,7 +3944,7 @@ function startShop() {
     const mark = svgNode(svg, "g");
     mark.setAttribute("class", "art-theme-mark");
     mark.setAttribute("data-kind", kind);
-    mark.setAttribute("transform", copy.text.themeSvgTranslateScale);
+    mark.setAttribute("transform", `translate(0 ${BALLERINA_MARK_OFFSET_Y_IN_PIXELS}) scale(1.05)`);
     switch (kind) {
       case PersonalizationThemeKind.Garden: {
         [
@@ -4049,12 +4075,19 @@ function startShop() {
       case PersonalizationThemeKind.Ballerina: {
         const skirt = svgNode(svg, "ellipse");
         skirt.setAttribute("cx", "0");
-        skirt.setAttribute("cy", "8");
-        skirt.setAttribute("rx", "18");
-        skirt.setAttribute("ry", "9");
+        skirt.setAttribute("cy", String(BALLERINA_SKIRT_CENTER_Y_IN_PIXELS));
+        skirt.setAttribute("rx", String(BALLERINA_SKIRT_RADIUS_X_IN_PIXELS));
+        skirt.setAttribute("ry", String(BALLERINA_SKIRT_RADIUS_Y_IN_PIXELS));
         skirt.setAttribute("fill", "#f4a0bb");
         mark.appendChild(skirt);
-        addCircle(svg, mark, 0, -4, 7, "#ffe3ef");
+        addCircle(
+          svg,
+          mark,
+          0,
+          BALLERINA_HEAD_CENTER_Y_IN_PIXELS,
+          BALLERINA_HEAD_RADIUS_IN_PIXELS,
+          "#ffe3ef",
+        );
         const slipper = svgNode(svg, "path");
         slipper.setAttribute("d", "M-10 12 Q0 18 12 10 L8 14 Q0 20 -8 14 Z");
         slipper.setAttribute("fill", "#c9b8ef");
@@ -4062,12 +4095,9 @@ function startShop() {
         break;
       }
       case PersonalizationThemeKind.Butterfly: {
-        [
-          [-10, 0, "#f4a0bb"],
-          [10, 0, "#e2588a"],
-          [-6, -6, "#d7c4ef"],
-          [6, -6, "#fff4cd"],
-        ].forEach(([x, y, fill]) => addCircle(svg, mark, x, y, 9, fill));
+        BUTTERFLY_WING_LAYOUTS.forEach((wing) =>
+          addCircle(svg, mark, wing.x, wing.y, BUTTERFLY_WING_RADIUS_IN_PIXELS, wing.fill),
+        );
         const body = svgNode(svg, "ellipse");
         body.setAttribute("cx", "0");
         body.setAttribute("cy", "0");
@@ -4140,7 +4170,7 @@ function startShop() {
       : ART_FALLBACK_X_IN_PIXELS;
     const cy = local
       ? Number(face.getAttribute("y") || 0) +
-        Number(face.getAttribute("height")) * ART_FACE_MID_RATIO
+        Number(face.getAttribute("height")) * ART_LABEL_VERTICAL_RATIO
       : ART_FALLBACK_Y_IN_PIXELS;
     const group = svgNode(svg, "g");
     group.setAttribute("class", "art-on-product");
