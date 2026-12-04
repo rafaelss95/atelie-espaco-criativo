@@ -13,7 +13,12 @@ type CopySource = {
   text: Record<string, string>;
 };
 
-function copyWithTokens<T extends CopySource>(source: T): T {
+type CopyWithTokensResult<T extends CopySource> = {
+  pages: T["pages"];
+  text: { readonly [Key in keyof T["text"]]: string };
+};
+
+function copyWithTokens<T extends CopySource>(source: T): CopyWithTokensResult<T> {
   const pages = Object.fromEntries(
     Object.entries(source.pages).map(([key, page]) => [
       key,
@@ -21,14 +26,14 @@ function copyWithTokens<T extends CopySource>(source: T): T {
         Object.entries(page).map(([field, text]) => [field, applyStoreCopyTokens(text)]),
       ),
     ]),
-  );
+  ) as T["pages"];
   const text = Object.fromEntries(
     Object.entries(source.text).map(([key, value]) => [key, applyStoreCopyTokens(value)]),
-  );
-  return { pages, text } as T;
+  ) as CopyWithTokensResult<T>["text"];
+  return { pages, text };
 }
 
-export const copy = copyWithTokens({
+const copySource = {
   pages: {
     "caixa-padrinhos-batizado": {
       canonical: "https://atelie.espacocriativo.workers.dev/produtos/caixa-padrinhos-batizado",
@@ -205,19 +210,25 @@ export const copy = copyWithTokens({
     aboutUsBannerLeadPrefix: "O ",
     aboutUsBannerPhotoAlt: "Quem somos — faixa com foto de fundo",
     aboutUsCirclePhotoAlt: "Quem somos — foto em círculo",
+    aboutUsCraftsmanshipParagraph:
+      "\n            Cada laço amarrado à mão, cada aplique 3D em camadas e cada escolha de papel são pensados para encantar os olhos das crianças e emocionar quem você ama.\n          ",
     aboutUsEmoji: "💖 Quem Somos",
     aboutUsHeading: "Quem Somos",
+    aboutUsInstagramBody:
+      ", você acompanha os bastidores, a montagem cuidadosa de cada kit e as caixas que viajam para famílias em todos os estados do Brasil.\n          ",
     aboutUsInstagramLeadPrefix: "\n            No nosso perfil ",
     aboutUsLeftPhotoAlt: "Quem somos — foto à esquerda",
     aboutUsMileneCaption: "Milene, do Ateliê Espaço Criativo",
     aboutUsNavLabel: "Quem somos",
     aboutUsStoryHeading: "A história por trás do Ateliê Espaço Criativo",
+    aboutUsStoryLeadBody:
+      " nasceu da paixão por celebrar a vida nos detalhes. Acreditamos que uma festa de aniversário, um batizado ou um chá revelação não é apenas um evento no calendário: é um capítulo inesquecível na história de uma família.\n          ",
     aboutUsStoryLeadPrefix: "\n            O ",
     addKitOrThemeToSendToast: "Monte um tema ou adicione um kit para enviar.",
-    addToCartButton: " Adicionar ao carrinho",
     addressComplementFieldLabel: "Complemento",
     addressNumberFieldLabel: "Número",
     addressReferenceFieldLabel: "Ponto de referência",
+    addToCartButton: " Adicionar ao carrinho",
     adventureKitCarouselThemes: "Safari, Heróis, Dinossauros",
     adventureKitCarouselTitle: "Aventura 3D",
     adventurePartyKitDifferentialDetail: " Nome, idade e o personagem favorito",
@@ -230,8 +241,8 @@ export const copy = copyWithTokens({
     allProductsFilterCount: "Todos os Produtos (16)",
     andPartiesFragment: "& Festas",
     applyCouponButton: "Aplicar",
-    artTextLabel: "Texto na arte",
     artisanProductionSafeShipping: "Produção artesanal e envio seguro",
+    artTextLabel: "Texto na arte",
     assemblyKitAndShippingCollection: "Kit Montagem & Envios",
     assemblyKitAndShippingLine: "Kit montagem e envios",
     assemblyKitCardTitle: "Montando Kit",
@@ -239,14 +250,14 @@ export const copy = copyWithTokens({
     assemblyKitCategoryFilter: "✂️ Kit Montagem",
     assemblyKitNavShort: "Montando kit",
     attachBoardImageInstruction: "Anexe a imagem do quadro que você baixou.",
-    backToCatalog: "Voltar ao catálogo",
-    backToTopAriaLabel: "Voltar ao topo",
-    backToTopLabel: "Topo",
     backgroundBlueLabel: "Fundo azul",
     backgroundColorLabel: "Cor de fundo",
     backgroundGoldLabel: "Fundo dourado",
     backgroundLilacLabel: "Fundo lilás",
     backgroundPinkLabel: "Fundo rosa",
+    backToCatalog: "Voltar ao catálogo",
+    backToTopAriaLabel: "Voltar ao topo",
+    backToTopLabel: "Topo",
     baptismAndRevealSectionTitle: "Batizado & Chá Revelação",
     baptismAndRevealSectionTitleAlt: "Batizados & Chá Revelação",
     baptismCategoryFilter: "🕊️ Batizado",
@@ -292,6 +303,8 @@ export const copy = copyWithTokens({
     buildYourThemeEmoji: "🎨 Monte seu tema",
     buildYourThemeHeading: "Arraste, combine e crie o seu kit",
     buildYourThemeNavLabel: "Monte seu tema",
+    buildYourThemeSubtitle:
+      "Escolha os elementos, arraste para a mesa e monte a composição do seu jeito. Depois envie a prévia para o nosso ",
     buildYourThemeTeamSuffix: ". Nossa equipe transforma em arte final.",
     buttonLinkEaseBezier: "button, a",
     cakeTableComboDifferentialDetail: " Qualquer tema sob medida",
@@ -306,7 +319,13 @@ export const copy = copyWithTokens({
     callOnWhatsAppButton: "\n        Chamar no WhatsApp ({whatsapp})\n      ",
     cartCheckoutWhatsAppGreeting: "Olá, Ateliê Espaço Criativo! Quero pedir estes kits:",
     cartClearedToast: "Carrinho limpo",
+    cartDecreaseQuantityButtonHtml:
+      '<button type="button" data-action="dec" aria-label="Diminuir quantidade de peças" data-tip="Diminuir">−</button>',
+    cartIncreaseQuantityButtonHtml:
+      '<button type="button" data-action="inc" aria-label="Aumentar quantidade de peças" data-tip="Aumentar">+</button>',
     cartIsEmptyMessage: "O carrinho está vazio",
+    cartItemCopyHtml:
+      '<div class="cart-item-copy"><strong></strong><span class="cart-prices"><span class="cart-unit"></span><span class="cart-line"></span></span><span class="cart-person"></span></div>',
     cartItemThumbnailHtml: '<img class="cart-thumb" alt="">',
     cartKitPlural: "kits",
     cartKitSingular: "kit",
@@ -320,6 +339,8 @@ export const copy = copyWithTokens({
     cartMessageUnitPricePrefix: "Valor por peça: ",
     cartMessageWithObservations: "Com observações",
     cartQuantityWrapperHtml: '<div class="cart-quantity">',
+    cartRemoveItemButtonHtml:
+      '<button type="button" class="cart-remove" data-action="remove">Remover</button>',
     cartScopeFirstSpanSelector: ":scope > span:first-child",
     cartStrikePriceHtml: '<span class="price-strike"></span><strong></strong>',
     cartSummaryAgePrefix: "Idade: ",
@@ -356,19 +377,21 @@ export const copy = copyWithTokens({
     colorBlue: "Azul",
     colorGold: "Dourado",
     colorGreen: "Verde",
-    colorLilac: "Lilás",
-    colorPink: "Rosa",
-    colorWordPrefix: "Cor ",
     coloringKitEmoji: "🖍️ Kit de Colorir",
     coloringKitFinishingDetail: "Impressão em alta definição",
     coloringKitHeading: "Kit de Colorir",
     coloringKitImageAlt: "Kit de colorir personalizado no tema da festa, com giz",
     coloringKitIncludesDetail: "Desenhos para colorir no tema da festa e giz",
     coloringKitPartyBagFillDetail: "Também combina como recheio da Sacolinha",
+    colorLilac: "Lilás",
+    colorPink: "Rosa",
+    colorWordPrefix: "Cor ",
     consultFreight: "Consulte frete",
     contactUsOnWhatsAppAriaLabel: "Falar conosco no WhatsApp",
     copiedToast: "Copiado",
     couponAppliedMessage: "Cupom aplicado",
+    couponAppliedPriceHtml:
+      '<span class="price-strike"></span><strong class="coupon-now"></strong><span class="coupon-off">5% de desconto</span>',
     couponDiscountPercentSuffix: " (5%)",
     couponDoesNotMatchToast: "O cupom digitado não confere.",
     couponFloatingPlaceholder: " ",
@@ -376,6 +399,8 @@ export const copy = copyWithTokens({
     cssSummarySelector: "summary ~ *",
     curationByOccasionHeading: "Curadoria por ocasião",
     currencyPrefix: "R$ ",
+    customBackgroundColorInputHtml:
+      '<input type="color" value="#f9c3d6" aria-label="Outra cor de fundo"><span class="color-custom-face" aria-hidden="true"></span><span class="color-hex">#F9C3D6</span>',
     customBackgroundColorLabel: "Outra cor de fundo",
     customCollectionsHeading: "Coleções sob medida",
     customColorOption: "Outra cor",
@@ -393,10 +418,14 @@ export const copy = copyWithTokens({
     designOption2ShowcaseIllustrationAlt: "Vitrine ilustrada do Ateliê",
     designOption2StoreNameBlock: "\n      Ateliê Espaço Criativo\n      ",
     designOption3PageTitle: "Opção 3 · Vitrine Instagram-First | Ateliê Espaço Criativo",
+    detailsTransitionCss:
+      "height 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), padding 0.32s ease, margin 0.32s ease",
     differentialLabel: "Diferencial:",
     downloadImageButton: " Baixar imagem",
     downloadingImageToast: "Baixando imagem...",
     dragElementsHere: "Arraste os elementos para cá",
+    dragToBoardInstructions:
+      "Arraste para a mesa ou toque para adicionar. No celular, segure e arraste.",
     easeOutSoftBezier: "cubic-bezier(0.16, 1, 0.3, 1)",
     easyAssemblyKitCardTitle: "Kit Montagem Fácil",
     easyAssemblyKitDifferentialDetail: " Disponível em qualquer tema infantil ou batizado",
@@ -420,22 +449,38 @@ export const copy = copyWithTokens({
     eventDateLabel: "Data do evento",
     eventDatePlaceholder: "dd/mm/aaaa",
     explorePortfolioButton: "Explorar Portfólio",
+    faqAnyThemeAnswer:
+      "Pode. A arte é exclusiva para o seu tema, em papel offset 180g. A gente não copia arte pronta. No formulário, você conta o tema, a paleta, os elementos, e manda foto da decoração e das referências.",
     faqAnyThemeQuestion: "Posso escolher qualquer tema?",
+    faqArtApprovalAnswer:
+      "Sim. A arte só é feita depois da entrada, e a gente envia 5 dias após os 50%. Confere nomes e detalhes antes de aprovar. A produção só começa com o seu ok. Se a resposta atrasar, o prazo de produção também atrasa.",
     faqArtApprovalQuestion: "Eu aprovo a arte antes da produção?",
+    faqCancellationAnswer:
+      "Até 10 dias antes da entrega combinada, dá para cancelar e pedir a devolução. A gente devolve 30% da entrada. Se a arte já foi feita e aprovada, a entrada não volta.",
     faqCancellationQuestion: "E se a festa for cancelada?",
     faqEmoji: "❓ Dúvidas frequentes",
+    faqOrderAnswer:
+      "Conta a data da festa e quais itens você quer. A gente manda o orçamento. O pedido só fica confirmado quando chega o comprovante do pagamento: orçamento não reserva a data. Depois desse pagamento, a gente envia um formulário com os dados para criar a arte.",
     faqOrderQuestion: "Como faço o pedido?",
+    faqPaymentAnswer:
+      "A entrada é 50%, e os outros 50% ficam para depois da aprovação da arte. Pedido abaixo de R$ 150 é pago inteiro antes. Pagamento total antecipado tem 4% de desconto. Aceitamos Pix e Mercado Pago; no cartão entra a taxa da operadora. A gente só entrega com o pagamento completo.",
     faqPaymentQuestion: "Como funciona o pagamento?",
+    faqProductionTimeAnswer:
+      "A encomenda precisa ser feita com no mínimo 20 dias antes da data de entrega ou envio, e a vaga depende da agenda. O prazo começa no dia em que a entrada é confirmada. A arte sai 5 dias depois do pagamento dos 50%. A produção só começa quando você aprova a arte.",
     faqProductionTimeQuestion: "Quanto tempo leva para produzir?",
     faqSectionHeading: "Tudo o que você precisa saber antes de pedir",
+    faqShippingBrazilAnswer:
+      "Sim. Valor e prazo do frete seguem o CEP. Pedido enviado pelos Correios é pago 100% antes. Depois que a caixa sai, atraso dos Correios não fica com a gente. Algumas caixas vão desmontadas, com fundo de encaixe e fáceis de montar.",
     faqShippingBrazilQuestion: "Vocês enviam para todo o Brasil?",
+    faqStudioLocationAnswer:
+      "No Condomínio Eucaliptos, Avenida Tancredo Neves, 131, Ponto Novo, Aracaju, SE. A retirada é de segunda a sexta, com hora marcada, combinada na confirmação do pedido.",
     faqStudioLocationQuestion: "Onde fica o ateliê?",
     featuredBadge: "★ Destaque",
     featuredCollectionsFragment: " coleções em destaque",
-    feedFavoritesHeading: "Favoritos do Feed",
     feedbacksEmoji: "💬 Feedbacks",
     feedbacksNavLabel: "Feedbacks",
     feedbacksSectionHeading: "O que dizem as famílias que já encomendaram",
+    feedFavoritesHeading: "Favoritos do Feed",
     filterAllProductsIcon: "▦",
     filterAllProductsLong: " os Produtos ",
     filterAllProductsShort: "Todos",
@@ -447,6 +492,8 @@ export const copy = copyWithTokens({
     followersWordFragment: " seguidores",
     footerStoreName: "Ateliê Espaço Criativo",
     forThePartyPill: "Para a festa",
+    fullPartyKitsDescription:
+      "Aniversário, batizado, chá revelação e montagem em casa. Escolha o modelo, veja o que entra e peça com o nome da criança.",
     fullPartyKitsHeading: "Kits para a festa inteira",
     genderBoy: "Menino",
     genderGirl: "Menina",
@@ -461,13 +508,13 @@ export const copy = copyWithTokens({
     girlsEmojiFilter: "👧 Meninas",
     girlsKitsSectionTitle: "Kits & Lembrancinhas Meninas",
     girlsPartyKitCardTitle: "Kit Festa Meninas",
-    goToHomeLink: "Ir para o início",
     godparentBoxDifferentialDetail: " Nome dos padrinhos, do bebê e o convite",
     godparentBoxFinishingDetail: " Moldura em dourado lamicote e impressão na tampa",
     godparentBoxIncludesDetail: " Caixa estruturada + berço interno + laço de cetim + brasão 3D",
     godparentBoxPageTitle: "Caixa Especial Convite / Lembrança Padrinhos | Ateliê Espaço Criativo",
     godparentBoxPriceNow: "R$ 69",
     godparentInvitationBoxTitle: "Caixa Especial Convite / Lembrança Padrinhos",
+    goToHomeLink: "Ir para o início",
     handmadeFavorsTagline: "Mimos feitos à mão para cada celebração",
     handmadeInStudioBadge: "FEITO À MÃO NO ATELIÊ",
     headingSelectorsForAnimation: "h1, h3",
@@ -484,6 +531,8 @@ export const copy = copyWithTokens({
     homeHeroArtApprovalHighlight: "sua arte aprovada antes da produção",
     homeHeroEyebrow: "🎉 Lembrancinhas 3D feitas à mão • Envio para todo o Brasil",
     homeHeroLeadClosing: " em poucos minutos.\n        ",
+    homeHeroLeadMiddle:
+      "\n          Kits personalizados para aniversários, batizados e chá revelação, com a ",
     homeHeroLeadPrefix: "Transformamos festas em ",
     homeHeroLeadSuffix: ", acabamento 3D e envio protegido para todo o país. Peça no ",
     homeHeroMemorableMemories: "memórias inesquecíveis",
@@ -559,27 +608,29 @@ export const copy = copyWithTokens({
     movieNightKitIncludesDetail: " Caixa de pipoca, ticket e copo personalizados",
     movieNightKitPageTitle: "Kit Cineminha | Ateliê Espaço Criativo",
     movieNightKitTitle: "Kit Cineminha",
+    multiSelectModifierHint:
+      "No Mac, Option (⌥) + clique marca ou desmarca cada elemento. No Windows e no Linux, use Alt + clique.",
     nameLabel: "Nome",
     namePlaceholderExample: "Ex.: Helena",
     nationalShippingFragment: " envio nacional",
     navCategories: "Categorias",
     navContact: "Contato",
     navHighlights: "Destaques",
+    navigationHeading: "Navegação",
     navPortfolio: "Portfólio",
     navPrimary: "Principal",
-    navigationHeading: "Navegação",
     neighborhoodFieldLabel: "Bairro",
     noPreviousUndoStepToast: "Não há um passo anterior para desfazer.",
     notFoundDescription: "O endereço não existe. Volte para o início ou abra o catálogo.",
     notFoundHeading: "Não encontramos essa página",
     notFoundPageTitle: "Página não encontrada | Ateliê Espaço Criativo",
-    notProvidedLabel: "Não informado",
     nothingInCartToSendToast: "Não há itens no carrinho para enviar.",
     nothingToClearToast: "Nada para limpar",
     nothingToDownloadToast: "Nada para baixar",
     nothingToEmptyCartToast: "Não há itens no carrinho para esvaziar.",
     nothingToEmptyToast: "Nada para esvaziar",
     nothingToUndoToast: "Nada para desfazer",
+    notProvidedLabel: "Não informado",
     observationsLabel: "Observações",
     observationsPlaceholder: "Cores, recados e o que não pode faltar",
     openCartAriaLabel: "Abrir carrinho",
@@ -643,6 +694,8 @@ export const copy = copyWithTokens({
     productFieldLabel: "Produto",
     protectedShipping: "envio com proteção",
     pyramidBoxElementName: "Caixa Pirâmide",
+    quickOrderWhatsAppGreeting:
+      "Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.",
     realFeedbacksHeading: "Feedbacks reais",
     reelsAndFavorsCardsHeading: "Cards de Reels e Lembrancinhas",
     reelsAssemblyKitLabel: "Reels • Montando Kit",
@@ -666,6 +719,8 @@ export const copy = copyWithTokens({
     shippingAllBrazilShort: "Todo Brasil",
     shippingEstimateAndPrefix: " e R$ ",
     shippingEstimateBetweenPrefix: ": entre R$ ",
+    shippingEstimateDisclaimerSuffix:
+      ". É uma faixa por região do CEP, não o valor fechado do frete. Nós confirmamos no WhatsApp.",
     shippingEstimateForPrefix: "Estimativa para ",
     shippingNationwideSuffix: " • Envio para todo o Brasil",
     shippingRegionBahia: "Bahia",
@@ -683,6 +738,8 @@ export const copy = copyWithTokens({
     shopeeLabel: "Shopee",
     shopeeStoreAriaLabel: "Loja do Ateliê Espaço Criativo na Shopee (abre em nova aba)",
     shortcutsHeading: "Atalhos",
+    siteOrderWhatsAppGreeting:
+      "Olá, Ateliê Espaço Criativo! Vim pelo site e gostaria de fazer um pedido/orçamento:",
     skipToMainContent: "Pular para o conteúdo principal",
     socialNetworksLabel: "Redes",
     stateFieldLabel: "Estado",
@@ -704,6 +761,16 @@ export const copy = copyWithTokens({
     superPartyKitPriceWas: "R$ 149",
     superPartyKitTitle: "Super Kit Festa Personalizada",
     svgGradientTagNames: "radialGradient, linearGradient",
+    testimonialBodyAnaClara:
+      "“Eu tinha medo de errar o versículo da caixa. Eles mandaram a arte antes de produzir e ainda perguntaram se o dourado podia ser mais fechado. Ficou discreto, do jeito da igreja.”",
+    testimonialBodyCaio:
+      "“Mandei umas fotos da festa da prima e falei que queria rosa, mas sem parecer tudo igual. A Milene, de Aracaju, devolveu a arte com o nome da Olivia já na sacolinha, e a gente ajustou um detalhe antes de produzir. As crianças não largaram o kit.”",
+    testimonialBodyHelena:
+      "“Pedi a caixa de padrinhos da afilhada com o versículo que a madrinha escolheu. Explicaram com clareza o que dava para personalizar, e a caixa chegou com a data da missa impressa.”",
+    testimonialBodyLucia:
+      "“A revelação era na festa, então pedi uma arte azul e outra rosa. Eles deixaram as duas separadas e eu avisei qual usar. As caixinhas vieram com o nome certo.”",
+    testimonialBodyPedro:
+      "“Meu filho desenhou em cima na hora. A tinta saiu fácil, como tinham dito.”",
     testimonialMetaAnaClara: "Batizado • Ribeirão Preto/SP",
     testimonialMetaCaio: "Combo mesa • Itabaiana/SE",
     testimonialMetaDiego: "Sacolinhas • Rio de Janeiro/RJ",
@@ -726,7 +793,6 @@ export const copy = copyWithTokens({
     testimonialQuoteDiego: "“Os nomes vieram certos.”",
     testimonialQuoteJoao: "“Pedido simples, sem enrolação.”",
     testimonialQuoteMarina: "“Ficou a cara da festa.”",
-    theStudioHeading: "O Ateliê",
     themeBallerina: "Bailarina",
     themeBoardDownloadFilename: "meu-tema.png",
     themeBuilderWhatsAppGreeting: "Olá, Ateliê Espaço Criativo! Montei meu tema no site:",
@@ -735,6 +801,10 @@ export const copy = copyWithTokens({
     themeColorPaintsAllElements: "A cor pinta todos os elementos da mesa.",
     themeColorPaintsMultiSelection: "A cor pinta os elementos selecionados.",
     themeColorPaintsSelectedOnly: "A cor pinta só o elemento selecionado.",
+    themeDecreaseButtonHtml:
+      '<button type="button" data-action="dec" aria-label="Diminuir" data-tip="Diminuir">−</button>',
+    themeDeleteButtonHtml:
+      '<button type="button" data-action="delete" aria-label="Remover" data-tip="Remover"><span aria-hidden="true">✕</span></button>',
     themeDinosaur: "Dinossauro",
     themeElementBalloon: "Balão",
     themeElementBow: "Laço",
@@ -749,6 +819,8 @@ export const copy = copyWithTokens({
     themeGarden: "Jardim",
     themeHero: "Herói",
     themeIdleScaleRotate: "scale(0.55) rotate(-6deg)",
+    themeIncreaseButtonHtml:
+      '<button type="button" data-action="inc" aria-label="Aumentar" data-tip="Aumentar">+</button>',
     themeIntroScaleRotate: "scale(1) rotate(0deg)",
     themeLabel: "Tema",
     themeMessageBackgroundPrefix: "• Fundo: ",
@@ -759,15 +831,28 @@ export const copy = copyWithTokens({
     themePaletteLilacRose: "Lilás & Rosé",
     themePaletteNeutralGold: "Neutro & Ouro",
     themePalettePinkGold: "Rosa & Dourado",
+    themePreviewDisclaimer:
+      "A prévia é uma referência: nós ajustamos proporções, cores e acabamento antes de produzir. ",
     themePrincess: "Princesa",
     themeQuoteClosingLine: "Gostaria de receber o orçamento e a arte final personalizada.",
     themeRevealEaseBezier: "cubic-bezier(0.33, 0.04, 0.18, 1)",
     themeSafari: "Safari",
+    themeSvgCloudPath:
+      "M-16 8 C-16 0 -8 -2 -2 -8 L2 -14 L4 -8 C12 -8 18 -2 18 6 C18 12 10 12 8 8 L-6 8 C-8 14 -16 14 -16 8 Z",
+    themeSvgDecorStarPath:
+      "M0 -12 l2.4 6 6.2.6 -4.6 4 1.4 6.2 L0 1.2 -5.4 4.8 l1.4-6.2 -4.6-4 6.2-.6 Z",
+    themeSvgHeartPath:
+      "M0 -14 C12 -14 14 -8 14 0 C14 10 0 16 0 16 C0 16 -14 10 -14 0 C-14 -8 -12 -14 0 -14 Z",
     themeSvgHillPath: "M16 10 C28 2 30 16 18 18 C14 14 14 12 16 10 Z",
+    themeSvgLargeStarPath:
+      "M0 -6 l2.2 4.4 4.8.6 -3.6 3.2 1 4.8 L0 4.4 -4.4 6.8 l1-4.8 -3.6-3.2 4.8-.6 Z",
+    themeSvgMediumStarPath:
+      "M0 2 l1.6 3.4 3.6.4 -2.7 2.4.8 3.6 L0 10 l-3.3 1.8.8-3.6 -2.7-2.4 3.6-.4 Z",
     themeSvgMountainPath: "M-16 8 L-16 -2 L-8 4 L0 -10 L8 4 L16 -2 L16 8 Z",
     themeSvgSmallStarPath: "M0 -16 L5 -2 L-5 -2 Z",
     themeSvgTranslateScale: "translate(0 -30) scale(1.45)",
     themeUnicorn: "Unicórnio",
+    theStudioHeading: "O Ateliê",
     totalForQuantityLabelPrefix: "Total para ",
     totalForQuantityPrefix: " para ",
     totalPricePrefix: "Total: ",
@@ -798,7 +883,6 @@ export const copy = copyWithTokens({
     writeOnBoardPrompt: "Texto",
     zipCodeInputPlaceholder: "00000-000",
     zipCodeLabel: "CEP",
-    zipNotRecognizedToast: "Esse CEP não foi reconhecido.",
     ziplockBagDescription: "Saquinho com fecho para guloseimas, com etiqueta no tema da festa.",
     ziplockBagDifferentialDetail: " Fecha e abre de novo, fácil de entregar na saída",
     ziplockBagEmoji: "🎁 Saquinho",
@@ -807,7 +891,10 @@ export const copy = copyWithTokens({
     ziplockBagIncludesDetail: " Saquinhos com fecho e etiqueta",
     ziplockBagPageTitle: "Saquinho Ziplock | Ateliê Espaço Criativo",
     ziplockBagPriceNow: "R$ 39",
+    ziplockBagTitle: "Saquinho Ziplock",
+    zipNotRecognizedToast: "Esse CEP não foi reconhecido.",
   },
-});
+} satisfies CopySource;
 
-export type CopyTextKey = keyof (typeof copy)["text"];
+export const copy = copyWithTokens(copySource);
+export type CopyTextKey = keyof typeof copySource.text;

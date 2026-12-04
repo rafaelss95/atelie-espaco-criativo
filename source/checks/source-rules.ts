@@ -14,6 +14,7 @@ import { classProblems } from "#source/checks/class-rules.ts";
 import { colorTokenProblems } from "#source/checks/color-token-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import { copyKeyProblems } from "#source/checks/copy-key-rules.ts";
+import { copyReferenceProblems } from "#source/checks/copy-reference-rules.ts";
 import {
   customPropertyOrderProblems,
   propertyOrderProblems,
@@ -81,6 +82,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...feedbackProblems(root));
   problems.push(...filenameProblems(root));
   problems.push(...storeProblems(root));
+  problems.push(...copyReferenceProblems(root));
   problems.push(...colorTokenProblems(root));
   problems.push(...siteStylesheetConventionProblems(root));
   problems.push(...identifierProblems(root));

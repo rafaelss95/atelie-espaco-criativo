@@ -48,7 +48,7 @@
     "preview": "astro preview",
     "test": "vitest run --coverage",
     "test:browser": "playwright test --config site/playwright.config.js",
-    "typecheck": "tsc --noEmit && tsx scripts/check-src-types.ts"
+    "typecheck": "tsc --noEmit && tsx scripts/check-src-types.ts && tsx scripts/check-shop-copy-keys.ts"
   },
   "type": "module",
   "version": "0.1.0"
