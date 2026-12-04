@@ -884,7 +884,20 @@ function startShop() {
         .catch(() => {});
     }
     function setStickerTone(graphic, tone) {
-      graphic.className = stickerGraphicClass(tone);
+      const block = graphic.closest(".composer-block");
+      if (typeof tone === "string" && tone.startsWith("#")) {
+        graphic.className = "sticker-graphic sticker-tone-custom";
+        if (block instanceof HTMLElement) {
+          block.style.setProperty("--composer-sticker-hex", tone);
+          block.setAttribute("data-sticker-hex", "");
+        }
+      } else {
+        if (block instanceof HTMLElement) {
+          block.style.removeProperty("--composer-sticker-hex");
+          block.removeAttribute("data-sticker-hex");
+        }
+        graphic.className = stickerGraphicClass(tone);
+      }
       const button = graphic.closest(".sticker");
       if (button instanceof HTMLElement) {
         button.dataset.stickerTone = tone;
@@ -1873,27 +1886,11 @@ function startShop() {
           applyElementColor(nearestStickerColor(swatch.dataset.color)),
         );
       });
-    const palette = [
-      ["rosa", "var(--color-rose-460)"],
-      ["azul", "var(--color-sky-250)"],
-      ["verde", "var(--color-mint-160)"],
-      ["lilas", "var(--color-lilac-400)"],
-      ["dourado", "var(--color-gold-310)"],
-    ];
     document
       .querySelector("[data-part='composer-color-row'] input[type=color]")
       ?.addEventListener("input", (event) => {
         const value = event.target.value.toLowerCase();
-        const named = palette.reduce(
-          (best, entry) => {
-            const distance = Math.abs(
-              parseInt(entry[1].slice(1), 16) - parseInt(value.slice(1), 16),
-            );
-            return distance < best.distance ? { distance, name: entry[0] } : best;
-          },
-          { distance: Infinity, name: "rosa" },
-        );
-        applyElementColor(named.name);
+        applyElementColor(value);
       });
     document
       .querySelector("[data-part='composer-background-row'] input[type=color]")
@@ -1964,7 +1961,7 @@ function startShop() {
     }
     window.__ateliePaintComposer = (picker, hex) => {
       if (picker.hasAttribute("data-composer-color")) {
-        applyElementColor(nearestStickerColor(hex));
+        applyElementColor(hex);
       }
       if (picker.hasAttribute("data-composer-background")) {
         composerStage.dataset.background = nearestStageBackground(hex);
@@ -5315,16 +5312,22 @@ function startShop() {
     ].filter((part) => part);
     input.value = parts.join("/");
   });
-  document.querySelectorAll(".catalog-colors").forEach((group) => {
-    const thumb = group.closest(".product-thumb");
+  document.querySelectorAll("[data-catalog-color-picker], .catalog-colors").forEach((group) => {
+    const thumb =
+      group.previousElementSibling instanceof HTMLElement &&
+      group.previousElementSibling.classList.contains("product-thumb")
+        ? group.previousElementSibling
+        : group.closest(".product-thumb");
     const tint = thumb?.querySelector(".catalog-tint");
     if (!thumb || !tint) {
       return;
     }
+    const swatches = group.querySelectorAll(".color-dot, .catalog-swatch");
     const paint = (swatch) => {
-      tint.style.setProperty("--tint", swatch.dataset.tint || "transparent");
+      const tintColor = swatch.dataset.tint || swatch.dataset.color || "transparent";
+      tint.style.setProperty("--tint", tintColor);
       thumb.setAttribute("data-tinted", "");
-      group.querySelectorAll(".catalog-swatch").forEach((other) => {
+      swatches.forEach((other) => {
         const on = other === swatch;
         other.toggleAttribute("data-active", on);
         other.setAttribute("aria-pressed", String(on));
@@ -5333,12 +5336,12 @@ function startShop() {
     const clear = () => {
       thumb.removeAttribute("data-tinted");
       tint.style.removeProperty("--tint");
-      group.querySelectorAll(".catalog-swatch").forEach((swatch) => {
+      swatches.forEach((swatch) => {
         swatch.removeAttribute("data-active");
         swatch.setAttribute("aria-pressed", "false");
       });
     };
-    group.querySelectorAll(".catalog-swatch").forEach((swatch) => {
+    swatches.forEach((swatch) => {
       swatch.setAttribute("aria-pressed", "false");
       swatch.addEventListener("pointerenter", () => paint(swatch));
       swatch.addEventListener("focus", () => paint(swatch));
