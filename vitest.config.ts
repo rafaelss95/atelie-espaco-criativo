@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+
 const COVERAGE_MINIMUM_IN_PERCENT = 90;
 
 export default defineConfig({

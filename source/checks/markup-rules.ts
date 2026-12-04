@@ -1,4 +1,5 @@
 import { isCopyFile } from "#source/checks/typescript-rules.ts";
+
 const FRONTMATTER_CLOSING_LENGTH = 4;
 const FRONTMATTER_FENCE_LENGTH = 3;
 

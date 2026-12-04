@@ -3,6 +3,7 @@ import { join } from "node:path";
 import ts from "typescript";
 import { listFiles } from "#source/checks/files.ts";
 import { stripJsonComments } from "#source/checks/oxlint-rules.ts";
+
 const LIST_MARKER_LENGTH = 2;
 
 export function checkSorted(root: string): readonly string[] {

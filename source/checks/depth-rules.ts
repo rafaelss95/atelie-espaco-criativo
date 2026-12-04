@@ -1,4 +1,5 @@
 import { listFiles } from "#source/checks/files.ts";
+
 const COMMENT_MARK_LENGTH = 2;
 const FOLDER_DEPTH_ADJUSTMENT = 2;
 const maximumDepth = 3;

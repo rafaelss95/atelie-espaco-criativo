@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { commitMessageProblems } from "#source/checks/commit-message.ts";
 import { reportProblems } from "#source/checks/report.ts";
+
 const COMMAND_ARGUMENT_INDEX = 2;
 
 function commitText(commandArguments: readonly string[]): string {

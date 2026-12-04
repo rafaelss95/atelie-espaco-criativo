@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { listFiles } from "#source/checks/files.ts";
+
 const PRODUCT_PAGE_FOLDER = join("src", "pages", "produtos");
 const DYNAMIC_PRODUCT_PAGE = "[slug].astro";
 const englishKebabPartPattern = /^[a-z][a-z0-9]*$/u;

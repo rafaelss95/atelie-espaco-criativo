@@ -1,4 +1,5 @@
 import { join } from "node:path";
+
 const FOLLOWING_FUNCTION_SKIP = 10;
 const REQUIRED_SLIDE_DECLARATIONS = 2;
 const sharedSlide = "transition: transform var(--cart-slide-duration) var(--cart-slide-easing)";

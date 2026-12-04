@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { commitTypeTokens } from "#source/checks/commit-type.ts";
 import { repositoryRoot } from "#tests/repository-root.ts";
+
 const LIST_MARKER_LENGTH = 2;
 
 describe("repository documents", () => {

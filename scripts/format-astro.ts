@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { format } from "prettier";
 import { listFiles } from "#source/checks/files.ts";
+
 const FRONTMATTER_CLOSING_LENGTH = 4;
 const FRONTMATTER_FENCE_LENGTH = 3;
 const root = process.cwd();

@@ -1,10 +1,60 @@
 import ts from "typescript";
+
 const FRONTMATTER_FENCE_LENGTH = 3;
 
 type LineSpan = {
   end: number;
   start: number;
 };
+
+export function blankLineAfterImportProblems(filePath: string, text: string): readonly string[] {
+  if (filePath.endsWith(".astro")) {
+    const problems: string[] = [];
+    const frontmatter = frontmatterSlice(text);
+    if (frontmatter !== null) {
+      problems.push(...importGapProblems(filePath, frontmatter.text, ts.ScriptKind.TS));
+    }
+    for (const script of scriptSlices(text)) {
+      problems.push(...importGapProblems(filePath, script.text, script.kind));
+    }
+    return problems;
+  }
+  if (!isScript(filePath)) {
+    return [];
+  }
+  return importGapProblems(filePath, text, scriptKind(filePath));
+}
+
+function importGapProblems(
+  filePath: string,
+  text: string,
+  kind: ts.ScriptKind,
+): readonly string[] {
+  const source = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, kind);
+  let lastImport: ts.Statement | null = null;
+  for (const statement of source.statements) {
+    if (ts.isImportDeclaration(statement) || ts.isImportEqualsDeclaration(statement)) {
+      lastImport = statement;
+      continue;
+    }
+    if (lastImport !== null) {
+      break;
+    }
+  }
+  if (lastImport === null) {
+    return [];
+  }
+  const endLine = source.getLineAndCharacterOfPosition(lastImport.end).line;
+  const lines = text.split("\n");
+  const nextLine = lines[endLine + 1];
+  if (nextLine !== undefined && nextLine.trim().length === 0) {
+    return [];
+  }
+  if (endLine + 1 >= lines.length) {
+    return [];
+  }
+  return [`${filePath} must keep a blank line after the import block`];
+}
 
 export function blankLineInsideFunctionProblems(filePath: string, text: string): readonly string[] {
   if (filePath.endsWith(".astro")) {

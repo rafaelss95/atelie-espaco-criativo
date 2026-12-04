@@ -156,15 +156,6 @@ export const productPageContentById = {
     includesDetailKey: "littleBoxesIncludesDetail",
     titleKey: "littleBoxesProductName",
   },
-  ziplockBag: {
-    descriptionKey: "ziplockBagDescription",
-    differentialDetailKey: "ziplockBagDifferentialDetail",
-    finishingDetailKey: "ziplockBagFinishingDetail",
-    imageAltKey: "ziplockBagImageAlt",
-    imageSrc: "/assets/products/11-ziplock.svg",
-    includesDetailKey: "ziplockBagIncludesDetail",
-    titleKey: "ziplockBagTitle",
-  },
   superPartyKit: {
     descriptionKey: "superPartyKitDescription",
     differentialDetailKey: "superPartyKitDifferentialPrefix",
@@ -173,5 +164,14 @@ export const productPageContentById = {
     imageSrc: "/assets/products/09-super-kit.svg",
     includesDetailKey: "superPartyKitPiecesAverage",
     titleKey: "superPartyKitTitle",
+  },
+  ziplockBag: {
+    descriptionKey: "ziplockBagDescription",
+    differentialDetailKey: "ziplockBagDifferentialDetail",
+    finishingDetailKey: "ziplockBagFinishingDetail",
+    imageAltKey: "ziplockBagImageAlt",
+    imageSrc: "/assets/products/11-ziplock.svg",
+    includesDetailKey: "ziplockBagIncludesDetail",
+    titleKey: "ziplockBagTitle",
   },
 } satisfies Record<ProductId, ProductPageContent>;

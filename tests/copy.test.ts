@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { copy } from "#source/copy.ts";
+
 const MINIMUM_COPY_KEY_COUNT = 20;
 const MINIMUM_TITLE_LENGTH = 10;
 

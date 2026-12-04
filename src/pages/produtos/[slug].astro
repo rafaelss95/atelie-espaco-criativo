@@ -3,10 +3,15 @@ import ProductDetailSection from "#components/ProductDetailSection.astro";
 import ProductShell from "#components/ProductShell.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
-import { productIdForRouteSlug, productRouteSlugById } from "#source/products.ts";
+import {
+  productIdForRouteSlug,
+  productRouteSlugById,
+} from "#source/products.ts";
 
 export function getStaticPaths() {
-  return Object.values(productRouteSlugById).map((slug) => ({ params: { slug } }));
+  return Object.values(productRouteSlugById).map((slug) => ({
+    params: { slug },
+  }));
 }
 
 const slug = Astro.params.slug ?? "";

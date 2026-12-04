@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { abbreviationProblems } from "#source/checks/abbreviation-rules.ts";
 import { accessibilitySourceProblems } from "#source/checks/accessibility-rules.ts";
 import {
+  blankLineAfterImportProblems,
   blankLineBetweenMemberProblems,
   blankLineInsideFunctionProblems,
   formatterBlankLineProblems,
@@ -21,6 +22,7 @@ import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
+import { filenameProblems } from "#source/checks/filename-rules.ts";
 import { listFiles } from "#source/checks/files.ts";
 import { hrefProblems } from "#source/checks/href-rules.ts";
 import { identifierProblems } from "#source/checks/identifier-rules.ts";
@@ -59,6 +61,7 @@ export function checkSourceRules(root: string): readonly string[] {
   let keyframes = 0;
   problems.push(...accessibilitySourceProblems(root));
   problems.push(...feedbackProblems(root));
+  problems.push(...filenameProblems(root));
   problems.push(...storeProblems(root));
   problems.push(...colorTokenProblems(root));
   problems.push(...siteStylesheetConventionProblems(root));
@@ -69,6 +72,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...pricingProblems(root));
   problems.push(...socialMarkupProblems(root));
   problems.push(...productIdentifierProblems(root));
+  problems.push(...personalizationThemeProblems(root));
   problems.push(...layoutProblems(root));
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");
@@ -76,6 +80,7 @@ export function checkSourceRules(root: string): readonly string[] {
       problems.push(...relativeImportProblems(filePath, text));
     }
     problems.push(...abbreviationProblems(filePath, text));
+    problems.push(...blankLineAfterImportProblems(filePath, text));
     problems.push(...blankLineInsideFunctionProblems(filePath, text));
     if (filePath.endsWith(".astro")) {
       problems.push(...blankLineBetweenMemberProblems(filePath, text));
