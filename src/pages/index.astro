@@ -7,6 +7,7 @@ import SiteFooter from "#components/SiteFooter.astro";
 import InstagramProfileLink from "#components/InstagramProfileLink.astro";
 import ShopeeSealLink from "#components/ShopeeSealLink.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
+import ComposerStickerGrid from "#components/ComposerStickerGrid.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
@@ -593,107 +594,7 @@ import { whatsappMeHref, whatsappSiteOrderHref } from "#source/store.ts";
               </div>
             </div>
           </div>
-          <div class="sticker-grid" data-part="sticker-grid">
-            <button
-              class="sticker"
-              data-label={copy.text.themeElementMilkBox}
-              data-src="assets/stickers/milk-box.svg"
-              data-type="milk-box"
-              draggable="true"
-              type="button"
-            >
-              <img alt="" src="assets/stickers/milk-box.svg" />
-              <span>{copy.text.themeElementMilkBox}</span>
-            </button>
-            <button
-              class="sticker"
-              data-label={copy.text.pyramidBoxElementName}
-              data-src="assets/stickers/pyramid-box.svg"
-              data-type="pyramid-box"
-              draggable="true"
-              type="button"
-            >
-              <img alt="" src="assets/stickers/pyramid-box.svg" />
-              <span>{copy.text.themeElementPyramid}</span>
-            </button>
-            <button
-              class="sticker"
-              data-label={copy.text.themeElementPartyBag}
-              data-src="assets/stickers/small-bag.svg"
-              data-type="small-bag"
-              draggable="true"
-              type="button"
-            >
-              <img alt="" src="assets/stickers/small-bag.svg" />
-              <span>{copy.text.themeElementPartyBag}</span>
-            </button>
-            <button
-              class="sticker"
-              data-label={copy.text.themeElementBow}
-              data-src="assets/stickers/bow.svg"
-              data-type="bow"
-              draggable="true"
-              type="button"
-            >
-              <img alt="" src="assets/stickers/bow.svg" />
-              <span>{copy.text.themeElementBow}</span>
-            </button>
-            <button
-              class="sticker"
-              data-label={copy.text.themeElementBalloon}
-              data-src="assets/stickers/balloon.svg"
-              data-type="balloon"
-              draggable="true"
-              type="button"
-            >
-              <img alt="" src="assets/stickers/balloon.svg" />
-              <span>{copy.text.themeElementBalloon}</span>
-            </button>
-            <button
-              class="sticker"
-              data-label={copy.text.themeElementStar}
-              data-src="assets/stickers/star.svg"
-              data-type="star"
-              draggable="true"
-              type="button"
-            >
-              <img alt="" src="assets/stickers/star.svg" />
-              <span>{copy.text.themeElementStar}</span>
-            </button>
-            <button
-              class="sticker"
-              data-label={copy.text.themeElementFlower}
-              data-src="assets/stickers/flower.svg"
-              data-type="flower"
-              draggable="true"
-              type="button"
-            >
-              <img alt="" src="assets/stickers/flower.svg" />
-              <span>{copy.text.themeElementFlower}</span>
-            </button>
-            <button
-              class="sticker"
-              data-label={copy.text.themeElementCloud}
-              data-src="assets/stickers/cloud.svg"
-              data-type="cloud"
-              draggable="true"
-              type="button"
-            >
-              <img alt="" src="assets/stickers/cloud.svg" />
-              <span>{copy.text.themeElementCloud}</span>
-            </button>
-            <button
-              class="sticker"
-              data-label={copy.text.themeElementTeddyBear}
-              data-src="assets/stickers/teddy.svg"
-              data-type="teddy"
-              draggable="true"
-              type="button"
-            >
-              <img alt="" src="assets/stickers/teddy.svg" />
-              <span>{copy.text.themeElementTeddyBear}</span>
-            </button>
-          </div>
+          <ComposerStickerGrid />
           <button
             class="sticker"
             data-kind="text"

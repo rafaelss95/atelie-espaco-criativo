@@ -2,6 +2,7 @@
 import { ClientRouter } from "astro:transitions";
 import { store, storeJsonLd } from "#source/store.ts";
 import "#styles/main.css";
+import "#styles/sticker-tones.css";
 
 type ShopDocumentProperties = {
   canonical: string;
@@ -59,7 +60,9 @@ const linkedData = JSON.stringify(storeJsonLd());
           var theme = "light";
           if (saved === "dark" || saved === "light") {
             theme = saved;
-          } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          } else if (
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
             theme = "dark";
           }
           document.documentElement.setAttribute("data-theme", theme);

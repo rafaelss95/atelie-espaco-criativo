@@ -3478,6 +3478,20 @@ main.wrap {
   }
 }
 
+.sticker .sticker-graphic {
+  -webkit-user-drag: none;
+  height: 2.5rem;
+  pointer-events: none;
+  width: 2.5rem;
+}
+
+.sticker .sticker-graphic svg {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
 .sticker img {
   -webkit-user-drag: none;
   height: 2.5rem;
@@ -3746,6 +3760,20 @@ body[data-composer-dragging] {
   border-color: var(--color-accent);
   opacity: 0.45;
   transform: scale(0.94);
+}
+
+.composer-item .sticker-graphic {
+  aspect-ratio: 1;
+  display: block;
+  pointer-events: none;
+  width: 100%;
+}
+
+.composer-item .sticker-graphic svg {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
 }
 
 .composer-item img {
@@ -4577,6 +4605,11 @@ body[data-composer-dragging] {
 
   [data-block="stickers"] .sticker {
     min-width: 0;
+  }
+
+  [data-block="stickers"] .sticker .sticker-graphic {
+    height: 2.125rem;
+    width: 2.125rem;
   }
 
   [data-block="stickers"] .sticker img {

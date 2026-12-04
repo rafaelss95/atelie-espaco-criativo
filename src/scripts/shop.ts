@@ -27,6 +27,12 @@ import {
 import { parsePiecePriceAttribute, piecePriceByProductId } from "#source/product-pricing.ts";
 import { productIdForRouteSlug } from "#source/products.ts";
 import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
+import {
+  STICKER_PAINT_PROPERTIES,
+  stickerAssetPath,
+  stickerGraphicClass,
+  stickerRasterKey,
+} from "#source/stickers.ts";
 import { store } from "#source/store.ts";
 
 const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
@@ -838,19 +844,64 @@ function startShop() {
       rosa: copy.text.colorPink,
       verde: copy.text.colorGreen,
     };
-    const COLOR_SUFFIX = {
-      azul: "-blue",
-      dourado: "-gold",
-      lilas: "-lilac",
-      rosa: "",
-      verde: "-green",
-    };
     const HINT_ALL = copy.text.themeColorPaintsAllElements;
     const HINT_ONE = copy.text.themeColorPaintsSelectedOnly;
     let elementColor = "rosa";
     const colorHint = document.querySelector("[data-part='composer-color-hint']");
-    function srcFor(type, color = elementColor) {
-      return `assets/stickers/${type}${COLOR_SUFFIX[color] || ""}.svg`;
+    const OFF_SCREEN_PROBE_LEFT_IN_REM = "-100rem";
+    const stickerSvgCache = new Map();
+    const stickerSvgReady = new Map();
+    async function loadStickerSvg(type) {
+      if (stickerSvgCache.has(type)) {
+        return stickerSvgCache.get(type);
+      }
+      if (!stickerSvgReady.has(type)) {
+        stickerSvgReady.set(
+          type,
+          (async () => {
+            const response = await fetch(stickerAssetPath(type));
+            if (!response.ok) {
+              throw new Error("sticker");
+            }
+            const svg = await response.text();
+            stickerSvgCache.set(type, svg);
+            stickerSvgReady.delete(type);
+            return svg;
+          })().catch((error) => {
+            stickerSvgReady.delete(type);
+            throw error;
+          }),
+        );
+      }
+      return stickerSvgReady.get(type);
+    }
+    function mountStickerGraphic(graphic, type) {
+      void loadStickerSvg(type)
+        .then((svg) => {
+          graphic.innerHTML = svg;
+        })
+        .catch(() => {});
+    }
+    function setStickerTone(graphic, tone) {
+      graphic.className = stickerGraphicClass(tone);
+    }
+    function resolveStickerSvg(svg, tone) {
+      const probe = document.createElement("div");
+      probe.className = stickerGraphicClass(tone);
+      probe.hidden = true;
+      probe.style.position = "absolute";
+      probe.style.left = OFF_SCREEN_PROBE_LEFT_IN_REM;
+      document.body.appendChild(probe);
+      const styles = getComputedStyle(probe);
+      let painted = svg;
+      for (const property of STICKER_PAINT_PROPERTIES) {
+        const value = styles.getPropertyValue(property).trim();
+        if (value.length > 0) {
+          painted = painted.replaceAll(`var(${property})`, value);
+        }
+      }
+      probe.remove();
+      return painted;
     }
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
     const findItem = (id) => items.find((entry) => entry.id === id);
@@ -1020,8 +1071,7 @@ function startShop() {
       }
       document.querySelectorAll("[data-part='composer-color-row'] .color-dot").forEach((swatch) => {
         const color = (swatch.dataset.color || "").toLowerCase();
-        const activeName =
-          active == null ? "" : String(active).toLowerCase();
+        const activeName = active == null ? "" : String(active).toLowerCase();
         const activeHex = {
           azul: "var(--color-sky-250)",
           dourado: "var(--color-gold-310)",
@@ -1051,11 +1101,12 @@ function startShop() {
       }
       element.dataset.color = color;
       if (item.type !== "text") {
-        item.src = srcFor(item.type, color);
-        const image = element.querySelector("img");
-        if (image) {
-          image.src = item.src;
+        item.src = stickerAssetPath(item.type);
+        const graphic = element.querySelector(".sticker-graphic");
+        if (graphic) {
+          setStickerTone(graphic, color);
         }
+        primeRaster(item.type, color).catch(() => {});
       }
     }
     function removeItem(item) {
@@ -1128,11 +1179,11 @@ function startShop() {
         });
         element.appendChild(span);
       } else {
-        const image = document.createElement("img");
-        image.src = item.src;
-        image.alt = item.label;
-        image.draggable = false;
-        element.appendChild(image);
+        const graphic = document.createElement("div");
+        setStickerTone(graphic, item.color);
+        graphic.setAttribute("aria-hidden", "true");
+        mountStickerGraphic(graphic, item.type);
+        element.appendChild(graphic);
       }
       const actions = document.createElement("span");
       actions.className = "item-actions";
@@ -1323,7 +1374,7 @@ function startShop() {
         id: ++uid,
         label: data.label || "",
         scale: 1,
-        src: data.type === "text" ? "" : srcFor(data.type),
+        src: data.type === "text" ? "" : stickerAssetPath(data.type),
         text: data.text || "",
         type: data.type,
         x:
@@ -1353,7 +1404,7 @@ function startShop() {
       items.forEach((item) => {
         item.color ||= elementColor;
         if (item.type !== "text") {
-          item.src = srcFor(item.type, item.color);
+          item.src = stickerAssetPath(item.type);
         }
         composerStage.appendChild(createNode(item));
       });
@@ -1376,9 +1427,9 @@ function startShop() {
         elementColor = color;
         composerStage.dataset.elcolor = color;
         stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
-          const image = button.querySelector("img");
-          if (image) {
-            image.src = srcFor(button.dataset.type);
+          const graphic = button.querySelector(".sticker-graphic");
+          if (graphic) {
+            setStickerTone(graphic, color);
           }
         });
         items.forEach((item) => applyItemColor(item, color));
@@ -1552,7 +1603,6 @@ function startShop() {
       const startY = startEvent.clientY;
       const data = {
         label: button.dataset.label,
-        src: button.dataset.src,
         text: button.dataset.text,
         type: button.dataset.type,
       };
@@ -1576,10 +1626,15 @@ function startShop() {
           ghost.setAttribute("data-ghost-text", "");
           ghost.textContent = copy.text.writeOnBoardPrompt;
         } else {
-          const image = document.createElement("img");
-          image.src = srcFor(data.type);
-          image.alt = "";
-          ghost.appendChild(image);
+          const sourceGraphic = button.querySelector(".sticker-graphic");
+          if (sourceGraphic) {
+            ghost.appendChild(sourceGraphic.cloneNode(true));
+          } else {
+            const graphic = document.createElement("div");
+            setStickerTone(graphic, elementColor);
+            mountStickerGraphic(graphic, data.type);
+            ghost.appendChild(graphic);
+          }
         }
         document.body.appendChild(ghost);
         document.body.setAttribute("data-composer-dragging", "");
@@ -1663,17 +1718,19 @@ function startShop() {
             "application/json",
             JSON.stringify({
               label: button.dataset.label,
-              src: button.dataset.src,
               type: button.dataset.type,
             }),
           );
           event.dataTransfer.effectAllowed = "copy";
-          const image = button.querySelector("img");
-          if (image) {
+          const graphic = button.querySelector(".sticker-graphic");
+          if (graphic) {
+            const rect = graphic.getBoundingClientRect();
+            const previewWidth = rect.width || DRAG_PREVIEW_FALLBACK_IN_PIXELS;
+            const previewHeight = rect.height || DRAG_PREVIEW_FALLBACK_IN_PIXELS;
             event.dataTransfer.setDragImage(
-              image,
-              (image.width || DRAG_PREVIEW_FALLBACK_IN_PIXELS) / CENTER_DIVISOR,
-              (image.height || DRAG_PREVIEW_FALLBACK_IN_PIXELS) / CENTER_DIVISOR,
+              graphic,
+              previewWidth / CENTER_DIVISOR,
+              previewHeight / CENTER_DIVISOR,
             );
           }
         });
@@ -1684,7 +1741,6 @@ function startShop() {
           }
           addItem({
             label: button.dataset.label,
-            src: button.dataset.src,
             type: button.dataset.type,
           });
         });
@@ -2060,36 +2116,34 @@ function startShop() {
         ctx.textBaseline = "middle";
         ctx.fillText(item.text, 0, 0);
       } else {
-        const image = element.querySelector("img");
-        if (!image) {
+        const graphic = element.querySelector(".sticker-graphic");
+        if (!graphic) {
           return ctx.restore();
         }
-        const box = image.getBoundingClientRect();
+        const box = graphic.getBoundingClientRect();
         const width = box.width / scale;
         const height = box.height / scale;
-        const drawable = rasterReady.get(item.src);
+        const drawable = rasterReady.get(stickerRasterKey(item.type, item.color));
         if (width > 1 && height > 1 && drawable) {
           ctx.drawImage(drawable, -width / CENTER_DIVISOR, -height / CENTER_DIVISOR, width, height);
         }
       }
       ctx.restore();
     }
-    function primeRaster(src) {
-      if (!src) {
+    function primeRaster(type, tone) {
+      if (!type) {
         return Promise.resolve(null);
       }
-      if (rasterReady.has(src)) {
-        return Promise.resolve(rasterReady.get(src));
+      const key = stickerRasterKey(type, tone);
+      if (rasterReady.has(key)) {
+        return Promise.resolve(rasterReady.get(key));
       }
-      if (!rasterPending.has(src)) {
+      if (!rasterPending.has(key)) {
         rasterPending.set(
-          src,
+          key,
           (async () => {
-            const response = await fetch(src);
-            if (!response.ok) {
-              throw new Error("sticker");
-            }
-            let svg = await response.text();
+            let svg = await loadStickerSvg(type);
+            svg = resolveStickerSvg(svg, tone);
             if (!/\swidth\s*=/.test(svg)) {
               svg = svg.replace("<svg", '<svg width="160" height="160"');
             }
@@ -2104,23 +2158,23 @@ function startShop() {
               raster.width = stickerImage.naturalWidth || STICKER_RASTER_FALLBACK_IN_PIXELS;
               raster.height = stickerImage.naturalHeight || STICKER_RASTER_FALLBACK_IN_PIXELS;
               raster.getContext("2d").drawImage(stickerImage, 0, 0, raster.width, raster.height);
-              rasterReady.set(src, raster);
+              rasterReady.set(key, raster);
               return raster;
             } finally {
               URL.revokeObjectURL(url);
             }
           })().catch((error) => {
-            rasterPending.delete(src);
+            rasterPending.delete(key);
             throw error;
           }),
         );
       }
-      return rasterPending.get(src);
+      return rasterPending.get(key);
     }
     function primeStageRasters() {
       items.forEach((item) => {
-        if (item.type !== "text" && item.src) {
-          primeRaster(item.src).catch(() => {});
+        if (item.type !== "text") {
+          primeRaster(item.type, item.color).catch(() => {});
         }
       });
     }
@@ -2163,8 +2217,10 @@ function startShop() {
       if (!(button instanceof HTMLButtonElement) || button.disabled) {
         return;
       }
-      const needed = items.filter((item) => item.type !== "text" && item.src);
-      const ready = needed.every((item) => rasterReady.has(item.src));
+      const needed = items.filter((item) => item.type !== "text");
+      const ready = needed.every((item) =>
+        rasterReady.has(stickerRasterKey(item.type, item.color)),
+      );
       if (ready) {
         const canvas = stageCanvas();
         if (!canvas) {
@@ -2196,7 +2252,9 @@ function startShop() {
         }
       }
       try {
-        await Promise.all(needed.map((item) => primeRaster(item.src).catch(() => null)));
+        await Promise.all(
+          needed.map((item) => primeRaster(item.type, item.color).catch(() => null)),
+        );
         const canvas = stageCanvas();
         if (!canvas) {
           throw new Error("stage");
@@ -2222,8 +2280,8 @@ function startShop() {
       }
     }
     stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
-      if (button.dataset.src) {
-        primeRaster(button.dataset.src).catch(() => {});
+      if (button.dataset.type) {
+        primeRaster(button.dataset.type, elementColor).catch(() => {});
       }
     });
     document

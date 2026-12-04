@@ -21,6 +21,7 @@ export const CSS_EXTENSION = ".css";
 export const HTML_EXTENSION = ".html";
 export const JAVA_SCRIPT_EXTENSION = ".js";
 export const JSON_EXTENSION = ".json";
+export const SVG_EXTENSION = ".svg";
 export const MARKDOWN_EXTENSION = ".md";
 export const MJS_EXTENSION = ".mjs";
 export const TS_EXTENSION = ".ts";
@@ -106,6 +107,10 @@ export function isJavaScriptFile(filePath: string): boolean {
 
 export function isJsonFile(filePath: string): boolean {
   return hasExtension(filePath, JSON_EXTENSION);
+}
+
+export function isSvgFile(filePath: string): boolean {
+  return hasExtension(filePath, SVG_EXTENSION);
 }
 
 export function isMarkdownFile(filePath: string): boolean {

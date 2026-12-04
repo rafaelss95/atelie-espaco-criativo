@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
   <defs>
     <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fdeaf2"/><stop offset=".58" stop-color="#f9c3d6"/><stop offset="1" stop-color="#f0a1bd"/>
+      <stop offset="0" stop-color="var(--sticker-tone-19)"/><stop offset=".58" stop-color="var(--sticker-tone-18)"/><stop offset="1" stop-color="var(--sticker-tone-13)"/>
     </linearGradient>
     <linearGradient id="pinkDeep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e2588a"/><stop offset="1" stop-color="#ad2a58"/>
+      <stop offset="0" stop-color="var(--sticker-tone-11)"/><stop offset="1" stop-color="var(--sticker-tone-02)"/>
     </linearGradient>
     <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#eff9ff"/><stop offset=".58" stop-color="#bfe3f8"/><stop offset="1" stop-color="#95cbec"/>
+      <stop offset="0" stop-color="var(--sticker-ribbon-07)"/><stop offset=".58" stop-color="var(--sticker-ribbon-04)"/><stop offset="1" stop-color="var(--sticker-ribbon-02)"/>
     </linearGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff4cd"/><stop offset=".45" stop-color="#e6b559"/><stop offset="1" stop-color="#a9761b"/>
+      <stop offset="0" stop-color="var(--sticker-ribbon-11)"/><stop offset=".45" stop-color="var(--sticker-ribbon-05)"/><stop offset="1" stop-color="var(--sticker-ribbon-03)"/>
     </linearGradient>
     <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#efdfc2"/>
+      <stop offset="0" stop-color="var(--sticker-ribbon-13)"/><stop offset="1" stop-color="var(--sticker-ribbon-06)"/>
     </linearGradient>
     <filter id="sh" x="-35%" y="-35%" width="170%" height="170%">
-      <feDropShadow dx="0" dy="5" stdDeviation="4" fill="#8a4a62" flood-opacity=".26"/>
+      <feDropShadow dx="0" dy="5" stdDeviation="4" fill="var(--sticker-tone-01)" flood-opacity=".26"/>
     </filter>
   </defs>
   <g filter="url(#sh)">
-    <polygon points="34,46 80,20 126,46" fill="#fdeef4" stroke="#cf4472" stroke-width="2"/>
-    <rect x="34" y="46" width="92" height="92" rx="6" fill="url(#pink)" stroke="#cf4472" stroke-width="2"/>
-    <path d="M34 58 q11.5 12 23 0 q11.5 12 23 0 q11.5 12 23 0 q11.5 12 23 0" fill="#fff" opacity=".9"/>
-    <rect x="72" y="24" width="16" height="114" fill="#fff" opacity=".8"/>
-    <path d="M80 40 C60 22 52 48 76 46 Z" fill="#d64d79"/>
-    <path d="M80 40 C100 22 108 48 84 46 Z" fill="#d64d79"/>
+    <polygon points="34,46 80,20 126,46" fill="var(--sticker-tone-20)" stroke="var(--sticker-tone-06)" stroke-width="2"/>
+    <rect x="34" y="46" width="92" height="92" rx="6" fill="url(#pink)" stroke="var(--sticker-tone-06)" stroke-width="2"/>
+    <path d="M34 58 q11.5 12 23 0 q11.5 12 23 0 q11.5 12 23 0 q11.5 12 23 0" fill="var(--sticker-ribbon-10)" opacity=".9"/>
+    <rect x="72" y="24" width="16" height="114" fill="var(--sticker-ribbon-10)" opacity=".8"/>
+    <path d="M80 40 C60 22 52 48 76 46 Z" fill="var(--sticker-tone-08)"/>
+    <path d="M80 40 C100 22 108 48 84 46 Z" fill="var(--sticker-tone-08)"/>
     <circle cx="80" cy="41" r="5" fill="url(#gold)"/>
-    <circle cx="80" cy="98" r="24" fill="#fffdfe" stroke="url(#gold)" stroke-width="3"/>
-    <path d="M80 86 l3.5 8 8.5 1 -6.5 6 1.8 8.5 -7.3 -4.5 -7.3 4.5 1.8 -8.5 -6.5 -6 8.5 -1 Z" fill="#e6b559"/>
+    <circle cx="80" cy="98" r="24" fill="var(--sticker-tone-21)" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M80 86 l3.5 8 8.5 1 -6.5 6 1.8 8.5 -7.3 -4.5 -7.3 4.5 1.8 -8.5 -6.5 -6 8.5 -1 Z" fill="var(--sticker-ribbon-05)"/>
   </g>
 </svg>
