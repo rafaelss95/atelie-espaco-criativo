@@ -7856,10 +7856,32 @@ select {
 
 .tone-pair {
   align-items: stretch;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0 0 0.875rem;
+}
+
+.composer .tone-pair > div {
+  min-width: 0;
+}
+
+.composer .tone-pair .color-picker {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+}
+
+:root[data-theme=dark] .composer-block .color-dot {
+  border-color: var(--color-composer-panel);
+  box-shadow:
+    0 0 0 0.09375rem var(--color-border),
+    0 0 0 0.125rem var(--color-neutral-170);
+}
+
+:root[data-theme=dark] .products-section .filter-bar {
+  background: var(--color-neutral-100);
 }
 
 .product-detail .button-buy-whatsapp {
