@@ -470,7 +470,7 @@ describe("source rules", () => {
         "}",
         "",
       ].join("\n"),
-      "src/styles/site.css": [
+      "src/styles/main.css": [
         ":root:has(.cart-panel[data-open]) .cart-edge,",
         ":root:has(.cart-panel[data-closing]) .cart-edge {",
         "  right: 1rem;",
@@ -489,7 +489,7 @@ describe("source rules", () => {
       "source/copy.ts": "export const copy = { text: { t0565: '<div class=\"cart-pack\">' } };\n",
       "src/pages/index.astro": "<div></div>\n",
       "src/scripts/shop.ts": "const node = row.querySelector('.missing');\n",
-      "src/styles/site.css": ".cart-edge { color: var(--ink); }\n",
+      "src/styles/main.css": ".cart-edge { color: var(--ink); }\n",
     });
     expect(
       checkSourceRules(root).some((problem) =>
@@ -499,7 +499,7 @@ describe("source rules", () => {
   });
   test("rejects custom properties that are out of alphabetical order", () => {
     const root = writeTree({
-      "src/styles/site.css": ":root {\n  --b: 1;\n  --a: 2;\n}\n",
+      "src/styles/main.css": ":root {\n  --b: 1;\n  --a: 2;\n}\n",
     });
     expect(checkSourceRules(root).some((problem) => problem.includes("custom properties"))).toBe(
       true,
@@ -507,15 +507,23 @@ describe("source rules", () => {
   });
   test("rejects custom property names that contain token", () => {
     const root = writeTree({
-      "src/styles/site.css": ":root {\n  --color-text: #111;\n  --radius-token-1: 1rem;\n}\n",
+      "src/styles/main.css": ":root {\n  --color-text: #111;\n  --radius-token-1: 1rem;\n}\n",
     });
     expect(
       checkSourceRules(root).some((problem) => problem.includes("contain 'token'")),
     ).toBe(true);
   });
+  test("rejects border-radius custom properties outside the --radius- prefix", () => {
+    const root = writeTree({
+      "src/styles/main.css": ":root {\n  --photo-radius-card: 1rem;\n}\n",
+    });
+    expect(
+      checkSourceRules(root).some((problem) => problem.includes("prefix border-radius")),
+    ).toBe(true);
+  });
   test("rejects properties whose order does not change the result", () => {
     const root = writeTree({
-      "src/styles/site.css": "body {\n  margin: 0;\n  color: red;\n}\n",
+      "src/styles/main.css": "body {\n  margin: 0;\n  color: red;\n}\n",
     });
     expect(checkSourceRules(root).some((problem) => problem.includes("safe alphabetical"))).toBe(
       true,
@@ -523,7 +531,7 @@ describe("source rules", () => {
   });
   test("keeps a longhand after the shorthand that sets it", () => {
     const root = writeTree({
-      "src/styles/site.css": "body {\n  margin-top: 1rem;\n  margin: 0;\n}\n",
+      "src/styles/main.css": "body {\n  margin-top: 1rem;\n  margin: 0;\n}\n",
     });
     expect(checkSourceRules(root).some((problem) => problem.includes("safe alphabetical"))).toBe(
       false,
@@ -594,7 +602,7 @@ describe("source rules", () => {
   test("rejects a responsive suite that drops a viewport or the float band", () => {
     const root = writeTree({
       "site/tests/responsive.spec.js": 'const touch = hasTouch;\nconst size = "390x844";\n',
-      "src/styles/site.css": ".header { max-height: 4rem; }\n",
+      "src/styles/main.css": ".header { max-height: 4rem; }\n",
     });
     const problems = checkSourceRules(root);
     expect(problems.some((problem) => problem.includes("lacks a float band"))).toBe(true);
@@ -655,7 +663,7 @@ describe("source rules", () => {
   });
   test("requires named small, medium, and large screen custom media", () => {
     const root = writeTree({
-      "src/styles/site.css": "@media (max-width: 45rem) { color: red; }\n",
+      "src/styles/main.css": "@media (max-width: 45rem) { color: red; }\n",
     });
     expect(checkSourceRules(root).some((problem) => problem.includes("--small-screen"))).toBe(true);
   });
@@ -715,7 +723,7 @@ describe("source rules", () => {
   });
   test("rejects reveal rules that hide interactive content", () => {
     const root = writeTree({
-      "site.css":
+      "main.css":
         ".javascript [data-animate] [data-reveal-item] {\n  opacity: 0;\n  transform: translateY(1rem);\n}\n",
     });
     const problems = checkSourceRules(root);

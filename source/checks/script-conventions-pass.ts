@@ -6,8 +6,9 @@ import { booleanPrefixProblemsFromSource } from "#source/checks/boolean-prefix-r
 import { polarityScriptProblemsFromSource } from "#source/checks/polarity-rules.ts";
 import { timingNamingProblemsFromSource } from "#source/checks/timing-naming-rules.ts";
 
-const siteStylePath = join("src", "styles", "site.css");
+const siteStylePath = join("src", "styles", "main.css");
 const customPropertyNameWithTokenPattern = /--[a-z0-9-]*token[a-z0-9-]*\s*:/giu;
+const customPropertyRadiusNamePattern = /--(?!radius-)[a-z0-9-]*radius[a-z0-9-]*\s*:/giu;
 
 export function siteStylesheetConventionProblems(root: string): readonly string[] {
   const filePath = join(root, siteStylePath);
@@ -16,7 +17,10 @@ export function siteStylesheetConventionProblems(root: string): readonly string[
   }
   const style = readFileSync(filePath, "utf8");
   if (customPropertyNameWithTokenPattern.test(style)) {
-    return ["site.css must not declare custom properties whose names contain 'token'"];
+    return ["main.css must not declare custom properties whose names contain 'token'"];
+  }
+  if (customPropertyRadiusNamePattern.test(style)) {
+    return ["main.css must prefix border-radius custom properties with --radius-"];
   }
   return [];
 }
