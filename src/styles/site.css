@@ -45,6 +45,8 @@
   --color-token-132: #11753a;
   --color-token-133: color-mix(in srgb, var(--surface) 88%, transparent);
   --color-token-134: color-mix(in srgb, #fff 90%, transparent);
+  --color-token-135: #4fa87a;
+  --color-token-136: #d8c2f2;
   --color-token-14: linear-gradient(135deg, #11753a, #0d6e36);
   --color-token-15: linear-gradient(180deg, transparent 62%, #fde0ea 62%);
   --color-token-16: conic-gradient(#f9ce34, #ee2a7b, #6228d7, #f9ce34);
@@ -97,15 +99,15 @@
   --color-token-52: radial-gradient(circle at 28% 18%, #f9fffb, #e3f7ec 58%, #b7e6cc);
   --color-token-53: radial-gradient(circle at 28% 18%, #fdfaff, #f0e6fb 58%, #d8c2f2);
   --color-token-54: radial-gradient(circle at 28% 18%, #fffdf8, #faf1de 58%, #efdfc4);
-  --color-token-55: #1f6f9e;
-  --color-token-56: #3d8ec4;
-  --color-token-57: #2f7a54;
-  --color-token-58: #4fa87a;
+  --color-token-55: #1c6691;
+  --color-token-56: #24729e;
+  --color-token-57: #0d6e36;
+  --color-token-58: #2f7a54;
   --color-token-59: #6a3fa0;
   --color-token-6: rgba(255, 250, 245, 0.88);
-  --color-token-60: #9a6fd0;
-  --color-token-61: #8a6620;
-  --color-token-62: #c99a3a;
+  --color-token-60: #7a5ea7;
+  --color-token-61: #7c5b1d;
+  --color-token-62: #8a6620;
   --color-token-63: #322328;
   --color-token-64: rgba(255, 255, 255, 0.92);
   --color-token-65: #18181b;
@@ -3205,21 +3207,25 @@ main.wrap {
 }
 
 .composer-item[data-color=azul] .item-text {
+  -webkit-text-fill-color: var(--color-token-55);
   border-color: var(--color-token-56);
   color: var(--color-token-55);
 }
 
 .composer-item[data-color=verde] .item-text {
+  -webkit-text-fill-color: var(--color-token-57);
   border-color: var(--color-token-58);
   color: var(--color-token-57);
 }
 
 .composer-item[data-color=lilas] .item-text {
+  -webkit-text-fill-color: var(--color-token-59);
   border-color: var(--color-token-60);
   color: var(--color-token-59);
 }
 
 .composer-item[data-color=dourado] .item-text {
+  -webkit-text-fill-color: var(--color-token-61);
   border-color: var(--color-token-62);
   color: var(--color-token-61);
 }
@@ -4539,6 +4545,33 @@ body[data-composer-dragging] {
   --hero-mark: none;
 }
 
+:root[data-theme=dark] .filter-chip:hover {
+  border-color: var(--rose-deep);
+  color: var(--rose-deep);
+}
+
+:root[data-theme=dark] .faq-item:hover,
+:root[data-theme=dark] .faq-item:focus-within {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+}
+
+:root[data-theme=dark] .sticker:hover {
+  border-color: var(--rose);
+}
+
+:root[data-theme=dark] .sticker[data-picked] {
+  border-color: var(--rose-deep);
+}
+
+:root[data-theme=dark] .tool:hover {
+  border-color: var(--rose);
+}
+
+:root[data-theme=dark] .composer-stage[data-drop-target] {
+  border-color: var(--rose-deep);
+}
+
 :root[data-theme=dark] .filter-chip[data-active] {
   background: var(--color-token-47);
   border-color: var(--color-token-47);
@@ -4609,6 +4642,34 @@ body[data-composer-dragging] {
   border-color: var(--color-token-90);
   caret-color: var(--color-token-71);
   color: var(--color-token-71);
+}
+
+:root[data-theme=dark] .composer-item[data-color=azul] [data-item-text] .item-text,
+:root[data-theme=dark] .composer-item[data-color=azul] [data-item-text] .item-text:empty::before {
+  -webkit-text-fill-color: var(--color-token-123);
+  border-color: var(--color-token-56);
+  color: var(--color-token-123);
+}
+
+:root[data-theme=dark] .composer-item[data-color=verde] [data-item-text] .item-text,
+:root[data-theme=dark] .composer-item[data-color=verde] [data-item-text] .item-text:empty::before {
+  -webkit-text-fill-color: var(--color-token-135);
+  border-color: var(--color-token-58);
+  color: var(--color-token-135);
+}
+
+:root[data-theme=dark] .composer-item[data-color=lilas] [data-item-text] .item-text,
+:root[data-theme=dark] .composer-item[data-color=lilas] [data-item-text] .item-text:empty::before {
+  -webkit-text-fill-color: var(--color-token-136);
+  border-color: var(--color-token-60);
+  color: var(--color-token-136);
+}
+
+:root[data-theme=dark] .composer-item[data-color=dourado] [data-item-text] .item-text,
+:root[data-theme=dark] .composer-item[data-color=dourado] [data-item-text] .item-text:empty::before {
+  -webkit-text-fill-color: var(--color-token-128);
+  border-color: var(--color-token-62);
+  color: var(--color-token-128);
 }
 
 :root[data-theme=dark] .item-actions {
