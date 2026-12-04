@@ -1014,7 +1014,12 @@ function startShop() {
     function syncColorControls() {
       const chosen = chosenItems();
       const same = chosen.length > 0 && chosen.every((entry) => entry.color === chosen[0].color);
-      const active = chosen.length === 0 ? elementColor : same ? chosen[0].color : null;
+      let active = null;
+      if (chosen.length === 0) {
+        active = elementColor;
+      } else if (same) {
+        active = chosen[0].color;
+      }
       document.querySelectorAll("[data-part='composer-color-row'] .color-dot").forEach((swatch) => {
         const color = (swatch.dataset.color || "").toLowerCase();
         const activeName =
@@ -1031,12 +1036,13 @@ function startShop() {
         swatch.setAttribute("aria-pressed", String(on));
       });
       if (colorHint) {
-        colorHint.textContent =
-          chosen.length > 1
-            ? copy.text.themeColorPaintsMultiSelection
-            : chosen.length === 1
-              ? HINT_ONE
-              : HINT_ALL;
+        let hintText = HINT_ALL;
+        if (chosen.length > 1) {
+          hintText = copy.text.themeColorPaintsMultiSelection;
+        } else if (chosen.length === 1) {
+          hintText = HINT_ONE;
+        }
+        colorHint.textContent = hintText;
       }
     }
     function applyItemColor(item, color) {
@@ -1391,11 +1397,18 @@ function startShop() {
       const color = (COLOR_LABELS[item.color] || item.color).toLowerCase();
       return `${item.label} (${color})`;
     }
+    function zoneAxis(value) {
+      if (value < ZONE_SPLIT_IN_PERCENT) {
+        return 0;
+      }
+      if (value > ZONE_FAR_SPLIT_IN_PERCENT) {
+        return LAST_ZONE_INDEX;
+      }
+      return 1;
+    }
     function zoneName(x, y) {
-      const col =
-        x < ZONE_SPLIT_IN_PERCENT ? 0 : x > ZONE_FAR_SPLIT_IN_PERCENT ? LAST_ZONE_INDEX : 1;
-      const row =
-        y < ZONE_SPLIT_IN_PERCENT ? 0 : y > ZONE_FAR_SPLIT_IN_PERCENT ? LAST_ZONE_INDEX : 1;
+      const col = zoneAxis(x);
+      const row = zoneAxis(y);
       if (row === 1 && col === 1) {
         return copy.text.resizeHandleCenter;
       }
@@ -5014,18 +5027,24 @@ function startShop() {
       );
     });
   }
+  function postalCodeFieldError(digits) {
+    if (!digits) {
+      return "";
+    }
+    if (digits.length < POSTAL_CODE_DIGIT_COUNT) {
+      return copy.text.enterEightDigitZipMessage;
+    }
+    if (freightSentence(digits)) {
+      return "";
+    }
+    return copy.text.unrecognizedZipCodeMessage;
+  }
   document.querySelectorAll(".freight").forEach((form) => {
     const input = form.querySelector("input");
     input?.addEventListener("input", () => {
       applyCep(input.value, input, false);
       const digits = (input.value || "").replace(/\D/g, "");
-      const error = !digits
-        ? ""
-        : digits.length < POSTAL_CODE_DIGIT_COUNT
-          ? copy.text.enterEightDigitZipMessage
-          : freightSentence(digits)
-            ? ""
-            : copy.text.unrecognizedZipCodeMessage;
+      const error = postalCodeFieldError(digits);
       if (input.dataset.touched === "1" && error) {
         showFreight(error, "no");
       } else {
@@ -5035,13 +5054,7 @@ function startShop() {
     });
     input?.addEventListener("blur", () => {
       const digits = (input.value || "").replace(/\D/g, "");
-      const error = !digits
-        ? ""
-        : digits.length < POSTAL_CODE_DIGIT_COUNT
-          ? copy.text.enterEightDigitZipMessage
-          : freightSentence(digits)
-            ? ""
-            : copy.text.unrecognizedZipCodeMessage;
+      const error = postalCodeFieldError(digits);
       if (!error) {
         return;
       }
@@ -5310,18 +5323,29 @@ function startShop() {
       pageTipHost.dataset.part === "cart-dock" ||
       pageTipHost.getAttribute("data-tip-position") === "left";
     const right = pageTipHost.getAttribute("data-tip-position") === "right";
-    pageTip.dataset.position = right ? "right" : left ? "left" : above ? "" : "bottom";
-    pageTip.style.left = right
-      ? `${rect.right + PAGE_TIP_GAP_IN_PIXELS}px`
-      : left
-        ? `${rect.left - PAGE_TIP_GAP_IN_PIXELS}px`
-        : `${rect.left + rect.width / CENTER_DIVISOR}px`;
-    pageTip.style.top =
-      right || left
-        ? `${rect.top + rect.height / CENTER_DIVISOR}px`
-        : above
-          ? `${rect.top - PAGE_TIP_GAP_IN_PIXELS}px`
-          : `${rect.bottom + PAGE_TIP_GAP_IN_PIXELS}px`;
+    let tipPositionName = "bottom";
+    if (right) {
+      tipPositionName = "right";
+    } else if (left) {
+      tipPositionName = "left";
+    } else if (above) {
+      tipPositionName = "";
+    }
+    pageTip.dataset.position = tipPositionName;
+    if (right) {
+      pageTip.style.left = `${rect.right + PAGE_TIP_GAP_IN_PIXELS}px`;
+    } else if (left) {
+      pageTip.style.left = `${rect.left - PAGE_TIP_GAP_IN_PIXELS}px`;
+    } else {
+      pageTip.style.left = `${rect.left + rect.width / CENTER_DIVISOR}px`;
+    }
+    if (right || left) {
+      pageTip.style.top = `${rect.top + rect.height / CENTER_DIVISOR}px`;
+    } else if (above) {
+      pageTip.style.top = `${rect.top - PAGE_TIP_GAP_IN_PIXELS}px`;
+    } else {
+      pageTip.style.top = `${rect.bottom + PAGE_TIP_GAP_IN_PIXELS}px`;
+    }
   }
   function showPageTip(host) {
     const text = host.getAttribute("data-tip");

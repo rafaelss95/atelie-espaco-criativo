@@ -112,8 +112,7 @@
     ],
     // because an early guard keeps the negative condition and the polarity rule covers names
     "no-negated-condition": "off",
-    // because a short choice stays a ternary and nesting is already capped at 3
-    "no-nested-ternary": "off",
+    "no-nested-ternary": "error",
     // because a short choice stays a ternary and nesting is already capped at 3
     "no-ternary": "off",
     // because a leading underscore marks a shop helper that is not part of the page API
@@ -157,8 +156,7 @@
     "unicorn/no-array-sort": "off",
     // because an early guard keeps the negative condition and the polarity rule covers names
     "unicorn/no-negated-condition": "off",
-    // because a short choice stays a ternary and nesting is already capped at 3
-    "unicorn/no-nested-ternary": "off",
+    "unicorn/no-nested-ternary": "error",
     // because an absent value is null
     "unicorn/no-null": "off",
     // because the index is an offset from the length

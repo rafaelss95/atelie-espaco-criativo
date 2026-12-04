@@ -56,12 +56,12 @@ const linkedData = JSON.stringify(storeJsonLd());
       (function () {
         try {
           var saved = localStorage.getItem("atelie-theme");
-          var theme =
-            saved === "dark" || saved === "light"
-              ? saved
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          var theme = "light";
+          if (saved === "dark" || saved === "light") {
+            theme = saved;
+          } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "dark";
+          }
           document.documentElement.setAttribute("data-theme", theme);
         } catch (error) {
           document.documentElement.setAttribute("data-theme", "light");
