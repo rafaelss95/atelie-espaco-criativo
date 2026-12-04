@@ -691,12 +691,20 @@ export const copy = copyWithTokens({
     streetAddressFieldLabel: "Logradouro",
     studioInstagramAriaLabel: "Instagram do Ateliê Espaço Criativo",
     superPartyEmoji: "🎉 Super Festa",
+    superPartyKitDescription:
+      "Para festas completas! Escolha entre receber pronto para uso ou na versão Kit Montagem para economizar no envio.",
     superPartyKitDifferentialPrefix: " Arte exclusiva aprovada com você no ",
     superPartyKitFinishingDetail: " Papel firme, laços e apliques em camadas",
+    superPartyKitImageAlt:
+      "Super kit com cinco modelos de caixas 3D coordenadas sobre bandeja dourada",
     superPartyKitPageTitle: "Super Kit Festa Personalizada | Ateliê Espaço Criativo",
+    superPartyKitPiecesAverage:
+      " A cada 5 peças: 1 Milk, 1 Pirâmide, 1 Sushi, 1 Sacolinha e 1 Porta‑Bis",
     superPartyKitPriceNow: "R$ 139",
     superPartyKitPriceWas: "R$ 149",
     superPartyKitTitle: "Super Kit Festa Personalizada",
+    themeBallerina: "Bailarina",
+    themeButterfly: "Borboletas",
     svgGradientTagNames: "radialGradient, linearGradient",
     testimonialMetaAnaClara: "Batizado • Ribeirão Preto/SP",
     testimonialMetaCaio: "Combo mesa • Itabaiana/SE",
@@ -801,3 +809,5 @@ export const copy = copyWithTokens({
     ziplockBagPriceNow: "R$ 39",
   },
 });
+
+export type CopyTextKey = keyof (typeof copy)["text"];

@@ -1,9 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { listFiles } from "#source/checks/files.ts";
-import { productRouteSlugById } from "#source/products.ts";
-
 const PRODUCT_PAGE_FOLDER = join("src", "pages", "produtos");
+const DYNAMIC_PRODUCT_PAGE = "[slug].astro";
 const englishKebabPartPattern = /^[a-z][a-z0-9]*$/u;
 
 export function productIdentifierProblems(root: string): readonly string[] {
@@ -29,18 +28,39 @@ export function productIdentifierProblems(root: string): readonly string[] {
       problems.push(...dataPartValueProblems(filePath, value));
     }
   }
+  problems.push(...productPageRouteProblems(root));
+  return problems;
+}
+
+function productPageRouteProblems(root: string): readonly string[] {
+  const problems: string[] = [];
   const productFolder = join(root, PRODUCT_PAGE_FOLDER);
   if (!existsSync(productFolder)) {
+    problems.push(`${PRODUCT_PAGE_FOLDER} is missing`);
     return problems;
   }
-  for (const routeSlug of Object.values(productRouteSlugById)) {
-    const pagePath = join(productFolder, `${routeSlug}.astro`);
-    if (!existsSync(pagePath)) {
+  const dynamicPagePath = join(productFolder, DYNAMIC_PRODUCT_PAGE);
+  if (!existsSync(dynamicPagePath)) {
+    problems.push(`${PRODUCT_PAGE_FOLDER}/${DYNAMIC_PRODUCT_PAGE} must serve all product pages`);
+  }
+  const entries = readdirSync(productFolder, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith(".astro")) {
       continue;
     }
-    if (!readFileSync(pagePath, "utf8").includes("piecePriceByProductId")) {
-      problems.push(`${routeSlug}.astro must read piecePriceByProductId`);
+    if (entry.name === DYNAMIC_PRODUCT_PAGE) {
+      const text = readFileSync(dynamicPagePath, "utf8");
+      if (!text.includes("getStaticPaths") || !text.includes("productRouteSlugById")) {
+        problems.push(`${DYNAMIC_PRODUCT_PAGE} must build paths from productRouteSlugById`);
+      }
+      if (!text.includes("ProductDetailSection")) {
+        problems.push(`${DYNAMIC_PRODUCT_PAGE} must render ProductDetailSection`);
+      }
+      continue;
     }
+    problems.push(
+      `${join(PRODUCT_PAGE_FOLDER, entry.name)} must not publish a single product; use ${DYNAMIC_PRODUCT_PAGE}`,
+    );
   }
   return problems;
 }

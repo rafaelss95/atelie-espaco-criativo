@@ -2,35 +2,34 @@
 import ProductAddToCartButton from "#components/ProductAddToCartButton.astro";
 import ProductCouponFreightFields from "#components/ProductCouponFreightFields.astro";
 import PersonalizationPreview from "#components/PersonalizationPreview.astro";
-import ProductShell from "#components/ProductShell.astro";
-import ShopLayout from "#layouts/ShopLayout.astro";
 import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
 import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
 import ProductSpecListItem from "#components/ProductSpecListItem.astro";
 import { copy } from "#source/copy.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
+import { productPageContentById } from "#source/product-page-content.ts";
+import type { ProductId } from "#source/products.ts";
 import { whatsappMeHref } from "#source/store.ts";
+
+type ProductDetailSectionProperties = {
+  productId: ProductId;
+};
+
+const { productId } = Astro.props as ProductDetailSectionProperties;
+const content = productPageContentById[productId];
+const pageText = copy.text;
 ---
-<ShopLayout
-  canonical={copy.pages["tubete"].canonical}
-  clientScript={true}
-  description={copy.pages["tubete"].description}
-  image={copy.pages["tubete"].image}
-  robots={copy.pages["tubete"].robots}
-  title={copy.pages["tubete"].title}
->
-  <ProductShell>
-    <section class="product-detail">
+<section class="product-detail">
       <a class="product-back" href="/catalogo.html">
         {copy.text.backToCatalog}
       </a>
       <PersonalizationPreview
-        imageAlt={copy.text.tubeImageAlt}
-        imageSrc="/assets/products/13-party-tube.svg"
+        imageAlt={pageText[content.imageAltKey]}
+        imageSrc={content.imageSrc}
       />
       <div>
         <div class="product-heading">
-          <h1>{copy.text.tubeProductName}</h1>
+          <h1>{pageText[content.titleKey]}</h1>
           <a
             class="button"
             data-kind="whatsapp"
@@ -42,28 +41,43 @@ import { whatsappMeHref } from "#source/store.ts";
             {copy.text.shareButton}
           </a>
         </div>
-        <p class="product-description">{copy.text.tubeDescription}</p>
+        <p class="product-description">{pageText[content.descriptionKey]}</p>
         <form class="product-personal">
           <div class="product-price-slot">
             <ProductUnitsFieldset />
             <ProductPagePriceOffer
-              piecePriceInReais={piecePriceByProductId.partyTube}
-              productId="partyTube"
+              piecePriceInReais={piecePriceByProductId[productId]}
+              productId={productId}
             />
           </div>
           <ul class="product-specs">
             <ProductSpecListItem
-              detail={copy.text.tubeIncludesDetail}
+              detail={pageText[content.includesDetailKey]}
               label={copy.text.includesLabel}
             />
             <ProductSpecListItem
-              detail={copy.text.tubeFinishingDetail}
+              detail={pageText[content.finishingDetailKey]}
               label={copy.text.finishingLabel}
             />
-            <ProductSpecListItem
-              detail={copy.text.tubeDifferentialDetail}
-              label={copy.text.differentialLabel}
-            />
+            {productId === "superPartyKit" ? (
+              <li>
+                <strong>{copy.text.differentialLabel}</strong>
+                {pageText[content.differentialDetailKey]}
+                <a
+                  class="inline‑link"
+                  href={whatsappMeHref()}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  {copy.text.whatsappWord}
+                </a>
+              </li>
+            ) : (
+              <ProductSpecListItem
+                detail={pageText[content.differentialDetailKey]}
+                label={copy.text.differentialLabel}
+              />
+            )}
           </ul>
           <fieldset class="choice-row">
             <legend>{copy.text.genderLabel}</legend>
@@ -369,5 +383,4 @@ import { whatsappMeHref } from "#source/store.ts";
         <ProductAddToCartButton />
       </div>
     </section>
-  </ProductShell>
-</ShopLayout>
+  
