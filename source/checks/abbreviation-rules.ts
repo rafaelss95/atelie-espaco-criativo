@@ -1,8 +1,9 @@
+import { isAbbreviationCheckedFile } from "#source/checks/file-kinds.ts";
+
 const forbiddenWords = [
   "act",
   "bg",
   "btn",
-  "init",
   "cap",
   "cfg",
   "cta",
@@ -14,6 +15,7 @@ const forbiddenWords = [
   "ig",
   "img",
   "info",
+  "init",
   "js",
   "lg",
   "md",
@@ -44,7 +46,7 @@ const htmlTags = new Set(["img", "nav"]);
 
 export function abbreviationProblems(filePath: string, text: string): readonly string[] {
   if (
-    !isCheckedFile(filePath) ||
+    !isAbbreviationCheckedFile(filePath) ||
     filePath.endsWith("abbreviation-rules.ts") ||
     filePath.endsWith("copy.ts")
   ) {
@@ -90,15 +92,6 @@ function forbiddenWordsIn(text: string): readonly string[] {
     }
   }
   return words;
-}
-
-function isCheckedFile(filePath: string): boolean {
-  return (
-    filePath.endsWith(".astro") ||
-    filePath.endsWith(".css") ||
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".ts")
-  );
 }
 
 function isInitAbbreviation(token: string): boolean {

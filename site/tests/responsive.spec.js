@@ -72,14 +72,14 @@ const pages = [
 ];
 
 const viewportNames = [
+  "1024x768",
+  "1280x800",
+  "1440x900",
   "320x640",
   "360x800",
   "390x844",
   "430x932",
   "768x1024",
-  "1024x768",
-  "1280x800",
-  "1440x900",
 ];
 
 const picturedWidths = [PICTURED_PHONE_WIDTH_IN_PIXELS, PICTURED_DESKTOP_WIDTH_IN_PIXELS];

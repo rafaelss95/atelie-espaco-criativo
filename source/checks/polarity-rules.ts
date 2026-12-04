@@ -26,14 +26,14 @@ const negativePrefixes = [
 
 const allowedNames = [
   "disabled",
+  "node",
+  "nodes",
   "none",
   "normal",
   "note",
   "notes",
   "notification",
   "notifications",
-  "node",
-  "nodes",
   "undefined",
   "unknown",
 ];
