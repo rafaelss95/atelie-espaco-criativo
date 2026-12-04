@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { format } from "prettier";
+import { isAstroFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const FRONTMATTER_CLOSING_LENGTH = 4;
@@ -10,7 +11,7 @@ const check = process.argv.includes("--check");
 const problems: string[] = [];
 
 for (const filePath of listFiles(root)) {
-  if (!filePath.endsWith(".astro")) {
+  if (!isAstroFile(filePath)) {
     continue;
   }
   const source = readFileSync(filePath, "utf8");

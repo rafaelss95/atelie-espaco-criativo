@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isAstroFile } from "#source/checks/file-kinds.ts";
 import { productRouteSlugById } from "#source/products.ts";
 
 const PRODUCT_PAGE_FOLDER = join("src", "pages", "produtos");
@@ -12,7 +13,7 @@ export function pricingProblems(root: string): string[] {
     return problems;
   }
   for (const fileName of readdirSync(productFolder)) {
-    if (!fileName.endsWith(".astro")) {
+    if (!isAstroFile(fileName)) {
       continue;
     }
     const slug = fileName.replace(/\.astro$/, "");

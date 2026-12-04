@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { isCssFile, isMarkupFile, isScriptWithCjsFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const skipLinkTarget = "content";
@@ -57,7 +58,7 @@ function addNames(value: string, allowed: Set<string>): void {
 
 function fileIdentifierProblems(file: SourceText, allowed: ReadonlySet<string>): readonly string[] {
   const problems: string[] = [];
-  if (isMarkup(file.filePath)) {
+  if (isMarkupFile(file.filePath)) {
     for (const match of file.text.matchAll(/(?<![\w-])id="([^"]+)"/gu)) {
       const name = match[1] ?? "";
       if (!allowed.has(name)) {
@@ -75,7 +76,7 @@ function fileIdentifierProblems(file: SourceText, allowed: ReadonlySet<string>):
       problems.push(`${file.filePath} selects #${name}`);
     }
   }
-  if (file.filePath.endsWith(".css")) {
+  if (isCssFile(file.filePath)) {
     problems.push(...styleIdentifierProblems(file, allowed));
   }
   return problems;
@@ -103,19 +104,5 @@ function isHexColor(name: string): boolean {
 }
 
 function isChecked(filePath: string): boolean {
-  return isMarkup(filePath) || isScript(filePath) || filePath.endsWith(".css");
-}
-
-function isMarkup(filePath: string): boolean {
-  return filePath.endsWith(".astro") || filePath.endsWith(".html");
-}
-
-function isScript(filePath: string): boolean {
-  return (
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".cjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
-  );
+  return isMarkupFile(filePath) || isScriptWithCjsFile(filePath) || isCssFile(filePath);
 }

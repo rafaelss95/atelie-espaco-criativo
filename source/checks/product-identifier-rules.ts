@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isAstroFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const PRODUCT_PAGE_FOLDER = join("src", "pages", "produtos");
@@ -46,7 +47,7 @@ function productPageRouteProblems(root: string): readonly string[] {
   }
   const entries = readdirSync(productFolder, { withFileTypes: true });
   for (const entry of entries) {
-    if (!entry.isFile() || !entry.name.endsWith(".astro")) {
+    if (!entry.isFile() || !isAstroFile(entry.name)) {
       continue;
     }
     if (entry.name === DYNAMIC_PRODUCT_PAGE) {

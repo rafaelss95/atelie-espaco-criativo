@@ -1,10 +1,12 @@
+import { isCssFile, isMarkupFile, isScriptFile } from "#source/checks/file-kinds.ts";
+
 const stateCall = /classList\.(?:add|remove|toggle|contains)\(\s*["'`](?:is|has)-[a-z0-9-]+/u;
 const stateSelector = /\.(?:is|has)-[a-z0-9-]+/u;
 const stateToken = /^(?:is|has)-[a-z0-9-]+$/u;
 
 export function classProblems(filePath: string, text: string): readonly string[] {
   const problems: string[] = [];
-  if (isMarkup(filePath) || isScript(filePath)) {
+  if (isMarkupFile(filePath) || isScriptFile(filePath)) {
     for (const match of text.matchAll(/class="([^"]*)"/gu)) {
       const tokens = (match[1] ?? "")
         .trim()
@@ -18,24 +20,11 @@ export function classProblems(filePath: string, text: string): readonly string[]
       }
     }
   }
-  if (isScript(filePath) && stateCall.test(text)) {
+  if (isScriptFile(filePath) && stateCall.test(text)) {
     problems.push(`${filePath} uses a state class`);
   }
-  if (filePath.endsWith(".css") && stateSelector.test(text)) {
+  if (isCssFile(filePath) && stateSelector.test(text)) {
     problems.push(`${filePath} uses a state class`);
   }
   return problems;
-}
-
-function isMarkup(filePath: string): boolean {
-  return filePath.endsWith(".astro") || filePath.endsWith(".html");
-}
-
-function isScript(filePath: string): boolean {
-  return (
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
-  );
 }

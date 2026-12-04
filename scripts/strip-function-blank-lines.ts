@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { stripBlankLinesInsideFunctions } from "#source/checks/blank-line-rules.ts";
+import { isAstroFile, isScriptFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const root = process.cwd();
@@ -31,11 +32,5 @@ if (problems.length > 0) {
 }
 
 function isChecked(filePath: string): boolean {
-  return (
-    filePath.endsWith(".astro") ||
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
-  );
+  return isAstroFile(filePath) || isScriptFile(filePath);
 }

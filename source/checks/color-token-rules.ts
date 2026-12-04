@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { isAstroFile, isCssFile, isTsFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const stylePath = join("src", "styles", "main.css");
@@ -52,16 +53,13 @@ function sourceHexColorProblems(root: string): readonly string[] {
 }
 
 function isHexCheckedSource(relativePath: string): boolean {
-  if (relativePath.endsWith(".css")) {
+  if (isCssFile(relativePath)) {
     return false;
   }
-  if (relativePath.startsWith("source/") && relativePath.endsWith(".ts")) {
+  if (relativePath.startsWith("source/") && isTsFile(relativePath)) {
     return true;
   }
-  if (
-    relativePath.startsWith("src/") &&
-    (relativePath.endsWith(".ts") || relativePath.endsWith(".astro"))
-  ) {
+  if (relativePath.startsWith("src/") && (isTsFile(relativePath) || isAstroFile(relativePath))) {
     return true;
   }
   return false;
@@ -71,7 +69,7 @@ function isAllowedHexLine(relativePath: string, line: string): boolean {
   if (relativePath === "source/copy.ts" && /Hex:\s*"#/u.test(line)) {
     return true;
   }
-  if (!relativePath.endsWith(".astro")) {
+  if (!isAstroFile(relativePath)) {
     return false;
   }
   if (line.includes('type="color"') || line.includes('value="#')) {

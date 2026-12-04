@@ -3,12 +3,19 @@ import { join } from "node:path";
 import ts from "typescript";
 import { blankLineBetweenMemberProblemsFromSource } from "#source/checks/blank-line-rules.ts";
 import { booleanPrefixProblemsFromSource } from "#source/checks/boolean-prefix-rules.ts";
+import { isScriptFile, scriptKindForPath } from "#source/checks/file-kinds.ts";
 import { polarityScriptProblemsFromSource } from "#source/checks/polarity-rules.ts";
 import { timingNamingProblemsFromSource } from "#source/checks/timing-naming-rules.ts";
+
+export const BORDER_RADIUS_CUSTOM_PROPERTY_PREFIX = "--radius-";
 
 const siteStylePath = join("src", "styles", "main.css");
 const customPropertyNameWithTokenPattern = /--[a-z0-9-]*token[a-z0-9-]*\s*:/giu;
 const customPropertyRadiusNamePattern = /--(?!radius-)[a-z0-9-]*radius[a-z0-9-]*\s*:/giu;
+
+function borderRadiusPrefixMessage(): string {
+  return `main.css must prefix border-radius custom properties with ${BORDER_RADIUS_CUSTOM_PROPERTY_PREFIX}`;
+}
 
 export function siteStylesheetConventionProblems(root: string): readonly string[] {
   const filePath = join(root, siteStylePath);
@@ -20,13 +27,13 @@ export function siteStylesheetConventionProblems(root: string): readonly string[
     return ["main.css must not declare custom properties whose names contain 'token'"];
   }
   if (customPropertyRadiusNamePattern.test(style)) {
-    return ["main.css must prefix border-radius custom properties with --radius-"];
+    return [borderRadiusPrefixMessage()];
   }
   return [];
 }
 
 export function scriptConventionProblems(filePath: string, text: string): readonly string[] {
-  if (!isScript(filePath)) {
+  if (!isScriptFile(filePath)) {
     return [];
   }
   const source = ts.createSourceFile(
@@ -34,7 +41,7 @@ export function scriptConventionProblems(filePath: string, text: string): readon
     text,
     ts.ScriptTarget.Latest,
     true,
-    scriptKind(filePath),
+    scriptKindForPath(filePath),
   );
   return [
     ...booleanPrefixProblemsFromSource(source, filePath),
@@ -42,20 +49,4 @@ export function scriptConventionProblems(filePath: string, text: string): readon
     ...blankLineBetweenMemberProblemsFromSource(filePath, source),
     ...polarityScriptProblemsFromSource(source, filePath),
   ];
-}
-
-function isScript(filePath: string): boolean {
-  return (
-    filePath.endsWith(".js") ||
-    filePath.endsWith(".mjs") ||
-    filePath.endsWith(".ts") ||
-    filePath.endsWith(".tsx")
-  );
-}
-
-function scriptKind(filePath: string): ts.ScriptKind {
-  if (filePath.endsWith(".tsx")) {
-    return ts.ScriptKind.TSX;
-  }
-  return ts.ScriptKind.TS;
 }

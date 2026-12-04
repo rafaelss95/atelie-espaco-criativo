@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { relative } from "node:path";
+import { isAstroFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const allowedInstagramGlyphFiles = new Set(["src/components/InstagramGlyph.astro"]);
@@ -20,7 +21,7 @@ const whatsAppCompactPattern = /M12\.04 2C6\.58/u;
 export function socialMarkupProblems(root: string): readonly string[] {
   const problems: string[] = [];
   for (const filePath of listFiles(root)) {
-    if (!filePath.endsWith(".astro")) {
+    if (!isAstroFile(filePath)) {
       continue;
     }
     const normalized = relative(root, filePath).split("\\").join("/");
