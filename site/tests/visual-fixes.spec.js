@@ -17,6 +17,8 @@ const CATALOG_SCROLL_PROBE_IN_PIXELS = 600;
 const TIP_HOST_HOVER_SETTLE_MS = 300;
 const CART_EDGE_CENTER_TOLERANCE_IN_PIXELS = 16;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
+const HEADER_CONTROL_ORDER_TOLERANCE_IN_PIXELS = 4;
+const SCROLL_END_CLEARANCE_IN_PIXELS = 4;
 const WCAG_CONTRAST_BIAS = 0.05;
 const WCAG_GAMMA_BASE = 1.055;
 const WCAG_GAMMA_BIAS = 0.055;
@@ -646,6 +648,115 @@ test.describe("@visual-fixes", () => {
     expect(layout.noEllipsis).toBe(true);
     expect(layout.handleBelow).toBe(true);
   });
+  test("at 1024, 390 and 320 header controls follow baseline left-to-right order", async ({
+    page,
+  }) => {
+    const selectorList = [
+      ".header .brand-badge",
+      ".header .menu-toggle",
+      ".header .shopee-seal",
+      ".header .cart-toggle",
+      ".header .theme-toggle",
+      ".header .button[data-slot='desktop-order']",
+    ];
+    for (const width of [
+      DESKTOP_NARROW_WIDTH_IN_PIXELS,
+      PHONE_WIDTH_IN_PIXELS,
+      NARROW_WIDTH_IN_PIXELS,
+    ]) {
+      const height = width <= NARROW_WIDTH_IN_PIXELS ? PHONE_HEIGHT_IN_PIXELS : DESKTOP_HEIGHT_IN_PIXELS;
+      await page.setViewportSize({ height, width });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      const layout = await page.evaluate(
+        ({ controls, orderTolerance, visibleMinimum }) => {
+          function measure(selector) {
+            const node = document.querySelector(selector);
+            if (!node) {
+              return null;
+            }
+            const style = getComputedStyle(node);
+            if (style.display === "none" || style.visibility === "hidden" || node.hidden) {
+              return null;
+            }
+            const rect = node.getBoundingClientRect();
+            if (rect.width < visibleMinimum || rect.height < visibleMinimum) {
+              return null;
+            }
+            return {
+              bottom: rect.bottom,
+              centerX: rect.left + rect.width / 2,
+              left: rect.left,
+              right: rect.right,
+              top: rect.top,
+            };
+          }
+          function rectsOverlap(first, second) {
+            const overlapWidth = Math.min(first.right, second.right) - Math.max(first.left, second.left);
+            const overlapHeight =
+              Math.min(first.bottom, second.bottom) - Math.max(first.top, second.top);
+            return overlapWidth > visibleMinimum && overlapHeight > visibleMinimum;
+          }
+          const brandBadge = measure(".header .brand-badge");
+          const brand = measure(".header .brand");
+          const lockupBox = measure(".header .brand-lockup");
+          const handleBox = measure(".header .brand-handle");
+          const controlBoxes = controls.slice(1).map(measure);
+          if (!brandBadge || !brand || !lockupBox || controlBoxes.some((box) => !box)) {
+            return { ok: false, reason: "missing control" };
+          }
+          const anchors = [
+            brandBadge,
+            ...controlBoxes,
+          ].map((box) => box.centerX);
+          const orderOk = anchors.every(
+            (value, index) => index === 0 || value > anchors[index - 1] - orderTolerance,
+          );
+          const contentRight = Math.max(
+            brandBadge.right,
+            Math.min(brand.right, lockupBox.right),
+            handleBox ? Math.min(handleBox.right, lockupBox.right) : lockupBox.right,
+          );
+          const controlsClearLogo = controlBoxes.every(
+            (box) => box.left >= contentRight - orderTolerance,
+          );
+          const nameBox = measure(".header .brand > span:last-child");
+          const nameRight = nameBox
+            ? Math.min(nameBox.right, lockupBox.right)
+            : lockupBox.right;
+          const nameClear = controlBoxes.every((box) => box.left >= nameRight - orderTolerance);
+          const handle = document.querySelector(".header .brand-handle");
+          let handleOk = true;
+          if (handle) {
+            const handleStyle = getComputedStyle(handle);
+            if (handleStyle.display !== "none" && !handle.hidden) {
+              const handleText = (handle.textContent || "").trim();
+              const notClipped =
+                handle.scrollWidth <= handle.clientWidth + 1 || handleText.endsWith("__");
+              handleOk = notClipped;
+            }
+          }
+          return {
+            controlsClearLogo,
+            handleOk,
+            nameClear,
+            ok: true,
+            orderOk,
+          };
+        },
+        {
+          controls: selectorList,
+          orderTolerance: HEADER_CONTROL_ORDER_TOLERANCE_IN_PIXELS,
+          visibleMinimum: VISIBLE_BOX_MINIMUM_IN_PIXELS,
+        },
+      );
+      expect(layout.ok).toBe(true);
+      expect(layout.orderOk).toBe(true);
+      expect(layout.controlsClearLogo).toBe(true);
+      expect(layout.nameClear).toBe(true);
+      expect(layout.handleOk).toBe(true);
+    }
+  });
   test("at 1024 the Instagram handle sits on the same line as the store name", async ({ page }) => {
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
@@ -775,6 +886,91 @@ test.describe("@visual-fixes", () => {
       expect(metrics.ok).toBe(true);
       expect(metrics.bottomFlush).toBe(true);
       expect(metrics.intersectsFooter).toBe(false);
+    }
+  });
+  test("end scroll leaves last content clear of floats with a flush footer on key pages", async ({
+    page,
+  }) => {
+    const routes = [
+      {
+        lastSelector: "summary",
+        lastText: "E se a festa for cancelada?",
+        url: "/",
+      },
+      {
+        lastSelector: "main",
+        lastText: null,
+        url: "/catalogo.html",
+      },
+      {
+        lastSelector: "main",
+        lastText: null,
+        url: "/produtos/cofrinho.html",
+      },
+    ];
+    for (const route of routes) {
+      for (const size of [
+        { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
+        { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
+      ]) {
+        await page.setViewportSize(size);
+        await page.goto(route.url);
+        await page.waitForLoadState("networkidle");
+        if (route.lastText) {
+          await page.locator(route.lastSelector, { hasText: route.lastText }).scrollIntoViewIfNeeded();
+        }
+        await scrollMainToBottom(page);
+        const metrics = await page.evaluate(
+          ({ clearance, routeKind, visibleMinimum }) => {
+            const main = document.querySelector("main");
+            const footer = document.querySelector(".footer");
+            if (!main || !footer) {
+              return { ok: false };
+            }
+            let lastNode = main.lastElementChild;
+            if (routeKind === "faq") {
+              const summaries = [...main.querySelectorAll("summary")];
+              lastNode = summaries.find((node) =>
+                node.textContent?.includes("E se a festa for cancelada?"),
+              );
+            }
+            if (!lastNode) {
+              return { ok: false };
+            }
+            const lastRect = lastNode.getBoundingClientRect();
+            const floatSelectors =
+              ".whatsapp-float, .to-top, .float-catalog-call-to-action, .float-navigation";
+            const floatTops = [...document.querySelectorAll(floatSelectors)]
+              .filter((node) => {
+                const rect = node.getBoundingClientRect();
+                const style = getComputedStyle(node);
+                return (
+                  rect.width > visibleMinimum &&
+                  rect.height > visibleMinimum &&
+                  style.display !== "none" &&
+                  style.visibility !== "hidden" &&
+                  !node.hidden
+                );
+              })
+              .map((node) => node.getBoundingClientRect().top);
+            const highestFloat = floatTops.length ? Math.min(...floatTops) : window.innerHeight;
+            const footerRect = footer.getBoundingClientRect();
+            return {
+              contentClearsFloats: lastRect.bottom <= highestFloat + clearance,
+              footerFlush: Math.abs(footerRect.bottom - window.innerHeight) <= clearance,
+              ok: true,
+            };
+          },
+          {
+            clearance: SCROLL_END_CLEARANCE_IN_PIXELS,
+            routeKind: route.lastText ? "faq" : "default",
+            visibleMinimum: VISIBLE_BOX_MINIMUM_IN_PIXELS,
+          },
+        );
+        expect(metrics.ok).toBe(true);
+        expect(metrics.contentClearsFloats).toBe(true);
+        expect(metrics.footerFlush).toBe(true);
+      }
     }
   });
   test("catalog sticky filters keep opaque chrome at 1024, 390 and 320", async ({ page }) => {
