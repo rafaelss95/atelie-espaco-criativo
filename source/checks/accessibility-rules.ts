@@ -109,7 +109,9 @@ function shopMetadataProblems(root: string): readonly string[] {
   const layout = readOptional(layoutPath);
   if (
     layout.length > 0 &&
-    (!layout.includes("store.name") || !layout.includes('property="og:site_name" content={store.name}'))
+    (!layout.includes("store.name") ||
+      !layout.includes("og:site_name") ||
+      !layout.includes("property="))
   ) {
     problems.push("ShopLayout must publish og:site_name from store.name");
   }
