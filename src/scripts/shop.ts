@@ -3491,8 +3491,7 @@ function startShop() {
   });
   document.body.appendChild(cartEdge);
   function syncCartEdgeVisibility() {
-    const narrow = window.matchMedia("(max-width: 45rem)").matches;
-    cartEdge.hidden = narrow;
+    cartEdge.hidden = true;
   }
   const pageTip = document.createElement("div");
   pageTip.className = "fixed-tip";
