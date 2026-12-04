@@ -115,6 +115,9 @@ export function cartTotalInReais(
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
     const product = products[index];
+    if (line === undefined || product === undefined) {
+      continue;
+    }
     const resolved = resolveProductPrice(product, rules, at);
     sum += resolved.finalPriceInReais * line.pieces * line.lineQuantity;
   }
@@ -157,13 +160,13 @@ function scopeMatches(scope: PromotionScope, product: PromotionProduct): boolean
   return scope.categoryIds.includes(product.categoryId);
 }
 
+const PERCENTAGE_DIVISOR = 100;
+
 function priceAfterRule(basePriceInReais: number, rule: PromotionRule): number {
-  let next = basePriceInReais;
-  if (rule.type === PromotionRuleType.Percentage) {
-    next = basePriceInReais * (1 - rule.value / 100);
-  } else {
-    next = basePriceInReais - rule.value;
-  }
+  const next =
+    rule.type === PromotionRuleType.Percentage
+      ? basePriceInReais * (1 - rule.value / PERCENTAGE_DIVISOR)
+      : basePriceInReais - rule.value;
   return roundReais(Math.max(0, next));
 }
 

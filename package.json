@@ -25,6 +25,7 @@
     "#layouts/*": "./src/layouts/*",
     "#pages/*": "./src/pages/*",
     "#scripts/*": "./scripts/*",
+    "#site/*": "./site/*",
     "#source/*": "./source/*",
     "#styles/*": "./src/styles/*",
     "#tests/*": "./tests/*"

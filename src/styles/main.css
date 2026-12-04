@@ -328,6 +328,7 @@
   --header-control-gap: 0.25rem;
   --header-height: 4.75rem;
   --radius-card: 1.5rem;
+  --scroll-tail-adjust: 0rem;
   --shadow-large: 0 1.75rem 3.75rem rgba(214, 77, 121, 0.18);
   --shadow-medium: 0 1.25rem 2.875rem rgba(71, 37, 49, 0.12);
   --shadow-small: 0 0.625rem 1.5rem rgba(71, 37, 49, 0.06);
@@ -1615,12 +1616,12 @@ a.inline-link {
 }
 
 .products-grid .product-body h2 {
-  scroll-margin-top: calc(var(--header-height, 5.5rem) + 0.75rem);
   align-self: start;
   grid-column: 1;
   grid-row: 1;
   height: 3.75rem;
   overflow: hidden;
+  scroll-margin-top: calc(var(--header-height, 5.5rem) + 0.75rem);
 }
 
 .product-body h2 a {
@@ -2634,6 +2635,11 @@ a.inline-link {
   color: var(--color-text-hint);
 }
 
+button:active:not(.cart-edge),
+a.button:active {
+  animation: press 0.18s ease;
+}
+
 main {
   bottom: 0;
   box-sizing: border-box;
@@ -2644,7 +2650,7 @@ main {
   padding-bottom: max(
     1rem,
     calc(
-      var(--float-chrome-height, 4.5rem) - var(--float-band, 0rem) + 0.875rem + var(--scroll-tail-adjust, 0px)
+      var(--float-chrome-height, 4.5rem) - var(--float-band, 0rem) + 0.875rem + var(--scroll-tail-adjust, 0rem)
     )
   );
   padding-top: 0;
@@ -7336,7 +7342,7 @@ a.button[data-slot="share"],
     padding-bottom: max(
       1rem,
       calc(
-        var(--float-chrome-height, 4.5rem) - var(--float-band, 5.75rem) + 0.875rem + var(--scroll-tail-adjust, 0px)
+        var(--float-chrome-height, 4.5rem) - var(--float-band, 5.75rem) + 0.875rem + var(--scroll-tail-adjust, 0rem)
       )
     );
   }
@@ -8325,11 +8331,6 @@ select {
   }
 }
 
-button:active:not(.cart-edge),
-a.button:active {
-  animation: press 0.18s ease;
-}
-
 button:disabled,
 [aria-disabled="true"] {
   cursor: not-allowed;
@@ -8353,7 +8354,7 @@ button:disabled,
     padding-bottom: max(
     1rem,
     calc(
-      var(--float-chrome-height, 4.5rem) - var(--float-band, 0rem) + 0.875rem + var(--scroll-tail-adjust, 0px)
+      var(--float-chrome-height, 4.5rem) - var(--float-band, 0rem) + 0.875rem + var(--scroll-tail-adjust, 0rem)
     )
   );
   }
@@ -8393,7 +8394,7 @@ button:disabled,
     padding-bottom: max(
       1rem,
       calc(
-        var(--float-chrome-height, 4.5rem) - var(--float-band, 5.75rem) + 0.875rem + var(--scroll-tail-adjust, 0px)
+        var(--float-chrome-height, 4.5rem) - var(--float-band, 5.75rem) + 0.875rem + var(--scroll-tail-adjust, 0rem)
       )
     );
   }

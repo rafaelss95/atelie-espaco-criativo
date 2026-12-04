@@ -4,16 +4,16 @@ import {
   syncDisabledReason,
 } from "#scripts/disabled-reason.ts";
 import { wireUndoToast } from "#scripts/undo-toast.ts";
+import { catalogCategoryByProductId } from "#source/catalog-categories.ts";
 import { copy } from "#source/copy.ts";
 import {
   easyAssemblyDivision,
   formatMixDivision,
   kitMixByProductName,
 } from "#source/kit-piece-mix.ts";
-import { catalogCategoryByProductId } from "#source/catalog-categories.ts";
 import { parsePiecePriceAttribute, piecePriceByProductId } from "#source/product-pricing.ts";
-import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
 import { productIdForRouteSlug } from "#source/products.ts";
+import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
 import { store } from "#source/store.ts";
 
 const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
@@ -69,10 +69,9 @@ const FILTER_CARD_STAGGER_IN_MILLISECONDS = 55;
 const FINE_NUDGE_IN_PERCENT = 1.5;
 const FIXED_TIP_GAP_IN_PIXELS = 10;
 const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 24;
-const SCROLL_END_TAIL_GAP_IN_PIXELS = 16;
+const SCROLL_END_TAIL_GAP_IN_PIXELS = 8;
 const FLOAT_CHROME_FALLBACK_IN_PIXELS = 72;
-const PRODUCT_SCROLL_TAIL_EXTRA_IN_PIXELS = 38;
-const PRODUCT_SCROLL_TAIL_EXTRA_MOBILE_IN_PIXELS = 48;
+const SCROLL_END_SNAP_TOLERANCE_IN_PIXELS = 1;
 const FLY_ARC_HEIGHT_IN_PIXELS = 160;
 const FLY_ARC_MINIMUM_IN_PIXELS = 80;
 const FLY_ARC_SPAN_RATIO = 0.22;
@@ -2771,6 +2770,26 @@ function startShop() {
     }
     return `${copy.text.currencyPrefix + whole},${String(frac).padStart(CENT_DIGIT_COUNT, "0")}`;
   }
+  const KIT_PAGES = {
+    Caixinhas: "/produtos/caixinhas.html",
+    Tubete: "/produtos/tubete.html",
+    [copy.text.luxuryPartyKitTitle]: "/produtos/kit-festa-luxo-meninas.html",
+    [copy.text.partyBagsKitTitle]: "/produtos/kit-sacolinhas-meninas.html",
+    [copy.text.adventurePartyKitTitle]: "/produtos/kit-festa-aventura-meninos.html",
+    [copy.text.cakeTableComboTitle]: "/produtos/combo-mesa-meninos.html",
+    [copy.text.baptismKeepsakesTitle]: "/produtos/kit-lembrancinhas-batizado.html",
+    [copy.text.godparentInvitationBoxTitle]: "/produtos/caixa-padrinhos-batizado.html",
+    [copy.text.genderRevealBearsKitTitle]: "/produtos/kit-cha-revelacao.html",
+    [copy.text.easyAssemblyKitTitle]: "/produtos/kit-montagem-facil.html",
+    [copy.text.superPartyKitTitle]: "/produtos/super-kit-festa.html",
+    [copy.text.movieNightKitTitle]: "/produtos/kit-cineminha.html",
+    [copy.text.ziplockBagTitle]: "/produtos/saquinho-ziplock.html",
+    [copy.text.magicSlateTitle]: "/produtos/lousa-magica.html",
+    [copy.text.bucketFunKitTitle]: "/produtos/kit-diversao-balde.html",
+    [copy.text.instagramFiltersTitle]: "/produtos/filtros-instagram.html",
+    [copy.text.piggyBankHeading]: "/produtos/cofrinho.html",
+    [copy.text.coloringKitHeading]: "/produtos/kit-de-colorir.html",
+  };
   function productIdFromCartItem(item) {
     const href = item.page || KIT_PAGES[item.name] || "";
     const slugMatch = href.match(/\/produtos\/([^./]+)/u);
@@ -3008,26 +3027,6 @@ function startShop() {
       src: image?.getAttribute("src") || "",
     };
   }
-  const KIT_PAGES = {
-    Caixinhas: "/produtos/caixinhas.html",
-    Tubete: "/produtos/tubete.html",
-    [copy.text.luxuryPartyKitTitle]: "/produtos/kit-festa-luxo-meninas.html",
-    [copy.text.partyBagsKitTitle]: "/produtos/kit-sacolinhas-meninas.html",
-    [copy.text.adventurePartyKitTitle]: "/produtos/kit-festa-aventura-meninos.html",
-    [copy.text.cakeTableComboTitle]: "/produtos/combo-mesa-meninos.html",
-    [copy.text.baptismKeepsakesTitle]: "/produtos/kit-lembrancinhas-batizado.html",
-    [copy.text.godparentInvitationBoxTitle]: "/produtos/caixa-padrinhos-batizado.html",
-    [copy.text.genderRevealBearsKitTitle]: "/produtos/kit-cha-revelacao.html",
-    [copy.text.easyAssemblyKitTitle]: "/produtos/kit-montagem-facil.html",
-    [copy.text.superPartyKitTitle]: "/produtos/super-kit-festa.html",
-    [copy.text.movieNightKitTitle]: "/produtos/kit-cineminha.html",
-    [copy.text.ziplockBagTitle]: "/produtos/saquinho-ziplock.html",
-    [copy.text.magicSlateTitle]: "/produtos/lousa-magica.html",
-    [copy.text.bucketFunKitTitle]: "/produtos/kit-diversao-balde.html",
-    [copy.text.instagramFiltersTitle]: "/produtos/filtros-instagram.html",
-    [copy.text.piggyBankHeading]: "/produtos/cofrinho.html",
-    [copy.text.coloringKitHeading]: "/produtos/kit-de-colorir.html",
-  };
   function renderCart(flags) {
     if (!cartToggle || !cartList || !cartCount || !cartSend) {
       return;
@@ -4981,17 +4980,11 @@ function startShop() {
     siteMain.after(siteFooter);
   }
   const toTop = document.querySelector("[data-part='to-top']");
-  let footerShown = false;
-  function syncScrollTailAdjust() {
-    const productPage = Boolean(document.querySelector("main .product-detail"));
-    const smallScreen = window.matchMedia("(max-width: 45rem)").matches;
-    let adjust = 0;
-    if (productPage) {
-      adjust = smallScreen
-        ? PRODUCT_SCROLL_TAIL_EXTRA_MOBILE_IN_PIXELS
-        : PRODUCT_SCROLL_TAIL_EXTRA_IN_PIXELS;
-    }
-    document.documentElement.style.setProperty("--scroll-tail-adjust", `${adjust}px`);
+  let isFooterShown = false;
+  function lengthInRemFromPixels(pixels: number): string {
+    const parsed = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const rootFont = Number.isFinite(parsed) && parsed > 0 ? parsed : SCROLL_END_TAIL_GAP_IN_PIXELS;
+    return `${pixels / rootFont}rem`;
   }
   function syncFloatChromeHeight() {
     const nodes = [
@@ -5017,8 +5010,10 @@ function startShop() {
       }
     }
     const tail = (floatChrome || FLOAT_CHROME_FALLBACK_IN_PIXELS) + SCROLL_END_TAIL_GAP_IN_PIXELS;
-    document.documentElement.style.setProperty("--float-chrome-height", `${tail}px`);
-    syncScrollTailAdjust();
+    document.documentElement.style.setProperty(
+      "--float-chrome-height",
+      lengthInRemFromPixels(tail),
+    );
   }
   function placeFloats() {
     const header = document.querySelector(".header");
@@ -5034,20 +5029,34 @@ function startShop() {
     }
     const footerH = footer.offsetHeight;
     main.style.bottom = "";
-    const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
-    const distance = maxScroll - main.scrollTop;
-    if (maxScroll <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
-      footerShown = true;
-    } else if (!footerShown && distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
-      footerShown = true;
-    } else if (footerShown && distance > footerH) {
-      footerShown = false;
-    }
-    footer.toggleAttribute("data-in", footerShown);
-    footer.style.transform = "";
-    const lift = footerShown ? footerH : 0;
-    document.documentElement.style.setProperty("--float-lift", `${lift}px`);
     syncFloatChromeHeight();
+    let maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
+    let distance = maxScroll - main.scrollTop;
+    if (maxScroll <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
+      isFooterShown = true;
+    } else if (!isFooterShown && distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
+      isFooterShown = true;
+    } else if (isFooterShown && distance > footerH) {
+      isFooterShown = false;
+    }
+    footer.toggleAttribute("data-in", isFooterShown);
+    footer.style.transform = "";
+    const lift = isFooterShown ? footerH : 0;
+    document.documentElement.style.setProperty("--float-lift", lengthInRemFromPixels(lift));
+    maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
+    distance = maxScroll - main.scrollTop;
+    if (distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
+      if (main.scrollTop < maxScroll) {
+        main.scrollTop = maxScroll;
+      }
+      isFooterShown = true;
+      footer.toggleAttribute("data-in", true);
+      document.documentElement.style.setProperty("--float-lift", lengthInRemFromPixels(footerH));
+    }
+    main.toggleAttribute(
+      "data-scroll-end",
+      main.scrollTop >= maxScroll - SCROLL_END_SNAP_TOLERANCE_IN_PIXELS,
+    );
     syncCartEdgeVisibility();
   }
   function syncToTop() {

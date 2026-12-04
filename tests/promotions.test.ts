@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import type { PromotionProduct, PromotionRule } from "#source/promotions.ts";
 import {
   PromotionRuleType,
   PromotionScopeKind,
@@ -6,7 +7,6 @@ import {
   promotionRules,
   resolveProductPrice,
 } from "#source/promotions.ts";
-import type { PromotionProduct, PromotionRule } from "#source/promotions.ts";
 
 const SAMPLE_DATE = new Date("2026-06-15T12:00:00.000Z");
 const BEFORE_WINDOW = new Date("2026-05-01T12:00:00.000Z");
@@ -16,6 +16,14 @@ const TWENTY_REAIS = 20;
 const FIVE_AND_HALF_IN_REAIS = 5.5;
 const FIVE_IN_REAIS = 5;
 const NINE_AND_HALF_IN_REAIS = 9.5;
+const CINEMA_BASE_PRICE_IN_REAIS = 19.9;
+const PIGGY_AFTER_TEN_PERCENT_IN_REAIS = 4.95;
+const PIGGY_AFTER_ONE_REAL_OFF_IN_REAIS = 4.5;
+const HALF_REAL_OFF_IN_REAIS = 0.5;
+const SMALL_SITE_PERCENT = 5;
+const THIRD_OFF_PERCENT = 33.33;
+const COLORING_KIT_DISCOUNTED_IN_REAIS = 6.33;
+const CART_PROMO_TOTAL_IN_REAIS = 144;
 const ONE_LINE_QUANTITY = 1;
 const TWO_LINES = 2;
 const TEN_PIECES = 10;
@@ -25,7 +33,7 @@ const piggy: PromotionProduct = {
   productId: "piggyBank",
 };
 const cinema: PromotionProduct = {
-  basePriceInReais: 19.9,
+  basePriceInReais: CINEMA_BASE_PRICE_IN_REAIS,
   categoryId: "mais",
   productId: "miniCinemaKit",
 };
@@ -51,7 +59,7 @@ test("applies an all-scope percentage rule", () => {
     },
   ];
   const resolved = resolveProductPrice(piggy, rules, SAMPLE_DATE);
-  expect(resolved.finalPriceInReais).toBe(4.95);
+  expect(resolved.finalPriceInReais).toBe(PIGGY_AFTER_TEN_PERCENT_IN_REAIS);
   expect(resolved.appliedRule?.id).toBe("ten-all");
 });
 
@@ -64,8 +72,12 @@ test("applies an only-scope rule", () => {
       value: 1,
     },
   ];
-  expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(4.5);
-  expect(resolveProductPrice(cinema, rules, SAMPLE_DATE).finalPriceInReais).toBe(19.9);
+  expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(
+    PIGGY_AFTER_ONE_REAL_OFF_IN_REAIS,
+  );
+  expect(resolveProductPrice(cinema, rules, SAMPLE_DATE).finalPriceInReais).toBe(
+    CINEMA_BASE_PRICE_IN_REAIS,
+  );
 });
 
 test("applies an allExcept-scope rule", () => {
@@ -74,23 +86,27 @@ test("applies an allExcept-scope rule", () => {
       id: "except-cinema",
       scope: { kind: PromotionScopeKind.AllExcept, productIds: ["miniCinemaKit"] },
       type: PromotionRuleType.FixedAmount,
-      value: 0.5,
+      value: HALF_REAL_OFF_IN_REAIS,
     },
   ];
-  expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(5);
-  expect(resolveProductPrice(cinema, rules, SAMPLE_DATE).finalPriceInReais).toBe(19.9);
+  expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(FIVE_IN_REAIS);
+  expect(resolveProductPrice(cinema, rules, SAMPLE_DATE).finalPriceInReais).toBe(
+    CINEMA_BASE_PRICE_IN_REAIS,
+  );
 });
 
 test("applies a categories scope rule", () => {
   const rules: PromotionRule[] = [
     {
       id: "mais-percent",
-      scope: { kind: PromotionScopeKind.Categories, categoryIds: ["mais"] },
+      scope: { categoryIds: ["mais"], kind: PromotionScopeKind.Categories },
       type: PromotionRuleType.Percentage,
       value: TEN_PERCENT,
     },
   ];
-  expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(4.95);
+  expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(
+    PIGGY_AFTER_TEN_PERCENT_IN_REAIS,
+  );
   expect(
     resolveProductPrice(
       {
@@ -126,7 +142,7 @@ test("picks the best rule without stacking", () => {
       id: "small-percent",
       scope: { kind: PromotionScopeKind.All },
       type: PromotionRuleType.Percentage,
-      value: 5,
+      value: SMALL_SITE_PERCENT,
     },
     {
       id: "better-fixed",
@@ -136,7 +152,9 @@ test("picks the best rule without stacking", () => {
     },
   ];
   expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).appliedRule?.id).toBe("better-fixed");
-  expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(4.5);
+  expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(
+    PIGGY_AFTER_ONE_REAL_OFF_IN_REAIS,
+  );
 });
 
 test("never prices below zero and rounds to cents", () => {
@@ -159,10 +177,12 @@ test("never prices below zero and rounds to cents", () => {
       id: "third-off",
       scope: { kind: PromotionScopeKind.All },
       type: PromotionRuleType.Percentage,
-      value: 33.33,
+      value: THIRD_OFF_PERCENT,
     },
   ];
-  expect(resolveProductPrice(fractional, percentRules, SAMPLE_DATE).finalPriceInReais).toBe(6.33);
+  expect(resolveProductPrice(fractional, percentRules, SAMPLE_DATE).finalPriceInReais).toBe(
+    COLORING_KIT_DISCOUNTED_IN_REAIS,
+  );
 });
 
 test("sums cart totals with promotion per line", () => {
@@ -190,5 +210,5 @@ test("sums cart totals with promotion per line", () => {
     ],
     SAMPLE_DATE,
   );
-  expect(total).toBe(144);
+  expect(total).toBe(CART_PROMO_TOTAL_IN_REAIS);
 });
