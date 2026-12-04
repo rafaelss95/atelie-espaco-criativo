@@ -9,6 +9,12 @@ describe("disabled markup rules", () => {
     });
     expect(disabledMarkupProblems(root).length).toBeGreaterThan(0);
   });
+  test("rejects hardcoded aria-disabled attributes", () => {
+    const root = writeTree({
+      "src/components/Sample.astro": '<button aria-disabled="true" type="button"></button>\n',
+    });
+    expect(disabledMarkupProblems(root).length).toBeGreaterThan(0);
+  });
   test("allows controls without hardcoded disabled state", () => {
     const root = writeTree({
       "src/components/Sample.astro": '<button type="button"></button>\n',

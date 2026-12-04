@@ -1,3 +1,8 @@
+const path = require("node:path");
+
+process.chdir(path.join(__dirname, ".."));
+require("tsx/cjs/api").register();
+
 const DESKTOP_HEIGHT_IN_PIXELS = 800;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const NARROW_PHONE_WIDTH_IN_PIXELS = 360;

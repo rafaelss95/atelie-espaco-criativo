@@ -7,8 +7,9 @@ const { expect, test } = require("@playwright/test");
 const fs = require("node:fs");
 const path = require("node:path");
 require("tsx/cjs/api").register();
-const { isHtmlFile } = require("#source/checks/file-kinds.ts");
-const root = path.join(__dirname, "..", "..", "dist");
+const sourceRoot = path.join(__dirname, "..", "..");
+const { isHtmlFile } = require(path.join(sourceRoot, "source/checks/file-kinds.ts"));
+const root = path.join(sourceRoot, "dist");
 
 function selected(information) {
   const name = information.project.name;

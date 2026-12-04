@@ -20,9 +20,11 @@ const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
 const path = require("node:path");
 require("tsx/cjs/api").register();
-const { isHtmlFile, isJavaScriptFile } = require("#source/checks/file-kinds.ts");
-const root = path.join(__dirname, "..", "..", "dist");
 const sourceRoot = path.join(__dirname, "..", "..");
+const { isHtmlFile, isJavaScriptFile } = require(
+  path.join(sourceRoot, "source/checks/file-kinds.ts"),
+);
+const root = path.join(sourceRoot, "dist");
 const host = "https://atelie.espacocriativo.workers.dev";
 const phone = (() => {
   const body = fs.readFileSync(path.join(sourceRoot, "source", "store.ts"), "utf8");
