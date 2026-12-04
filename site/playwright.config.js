@@ -124,7 +124,7 @@ module.exports = defineConfig({
       },
     },
     {
-      grep: /@cart-motion/,
+      grep: /@cart-motion|@cart-webkit/,
       name: "desktop-webkit",
       use: {
         browserName: "webkit",
@@ -169,7 +169,7 @@ function phoneProjects() {
   for (const browserName of browsers) {
     for (const [width, height] of sizes) {
       projects.push({
-        grep: /@mobile-layout|@cart-motion/,
+        grep: /@mobile-layout|@cart-motion|@scroll-bounds/,
         name: `phone-${browserName}-${width}`,
         use: {
           browserName,

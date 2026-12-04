@@ -1,9 +1,56 @@
+const CART_EDGE_HOVER_SETTLE_MS = 120;
+const CART_EDGE_HOVER_TOLERANCE_IN_PIXELS = 2;
 const MINIMUM_SLIDE_FRAMES = 3;
 const OUTSIDE_CLICK_X_IN_PIXELS = 12;
 const OUTSIDE_CLICK_Y_IN_PIXELS = 140;
 const SLIDE_DISTANCE_TOLERANCE_IN_PIXELS = 2;
 const SLIDE_SAMPLE_WINDOW_IN_MILLISECONDS = 320;
 const { test, expect } = require("@playwright/test");
+
+test("the closed cart edge stays put while hovered @cart-motion", async ({ page }) => {
+  await page.goto("/");
+  const edge = page.locator("[data-part='cart-edge']");
+  await expect(edge).toBeVisible();
+  const before = await edge.boundingBox();
+  await edge.hover();
+  await page.waitForTimeout(CART_EDGE_HOVER_SETTLE_MS);
+  const after = await edge.boundingBox();
+  expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(CART_EDGE_HOVER_TOLERANCE_IN_PIXELS);
+  expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(CART_EDGE_HOVER_TOLERANCE_IN_PIXELS);
+});
+
+test("the cart drawer paints an opaque panel and hides float chrome on WebKit @cart-webkit", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
+  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  await expect(dialog).toBeVisible();
+  const panelStyle = await page.evaluate(() => {
+    const panel = document.querySelector(".cart-dialog");
+    const style = getComputedStyle(panel);
+    return {
+      background: style.background,
+      backgroundColor: style.backgroundColor,
+    };
+  });
+  expect(panelStyle.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+  expect(panelStyle.background).not.toBe("none");
+  const floatHidden = await page.evaluate(() => {
+    const nodes = [
+      ...document.querySelectorAll(
+        ".float-navigation, .whatsapp-float, .float-catalog-call-to-action",
+      ),
+    ];
+    return nodes.every((node) => {
+      const style = getComputedStyle(node);
+      return (
+        style.visibility === "hidden" || style.opacity === "0" || style.pointerEvents === "none"
+      );
+    });
+  });
+  expect(floatHidden).toBe(true);
+});
 
 test("the cart edge tracks the panel while it opens and closes @cart-motion", async ({ page }) => {
   await page.goto("/");
