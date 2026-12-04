@@ -508,26 +508,11 @@ a {
   text-decoration: none;
 }
 
-.background-swatch,
-.button,
-.button-buy-whatsapp,
-.button-mini,
-.cart-edge,
-.cart-toggle,
-.catalog-swatch,
-.color-dot,
-.filter-chip,
-.float-catalog-call-to-action,
-.header-icon-button,
-.menu-toggle,
-.shopee-seal,
-.theme-toggle,
-.to-top,
-.tool,
-.whatsapp-float,
-a[href]:not([aria-disabled="true"]),
-button:not(:disabled):not([aria-disabled="true"]),
-label.color-custom,
+button:not(:disabled),
+[role="button"],
+a[href],
+label[for],
+select,
 summary {
   cursor: pointer;
 }
@@ -8378,7 +8363,8 @@ select {
 }
 
 button:disabled,
-[aria-disabled="true"] {
+a[aria-disabled="true"],
+[role="button"][aria-disabled="true"] {
   cursor: not-allowed;
 }
 
