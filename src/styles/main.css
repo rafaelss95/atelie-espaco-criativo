@@ -8581,8 +8581,10 @@ a[aria-disabled="true"]:hover {
   color: var(--color-neutral-410);
 }
 
-.float-navigation {
-  display: block;
+@media (min-width: 45.0625rem) {
+  .float-navigation {
+    display: block;
+  }
 }
 
 .button[data-slot="coupon"]:disabled,
