@@ -1,7 +1,9 @@
 ---
 import CartPanel from "#components/CartPanel.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
+import ProductCatalogPriceOffer from "#components/ProductCatalogPriceOffer.astro";
 import { catalogProductCardCount } from "#source/catalog.ts";
+import { piecePriceBySlug } from "#source/product-pricing.ts";
 import { copy } from "#source/copy.ts";
 import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
 ---
@@ -337,12 +339,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0052}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0054}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["kit-festa-luxo-meninas"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-festa-luxo-meninas.html?genero=meninas"
@@ -445,12 +444,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0054}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0062}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["kit-sacolinhas-meninas"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-sacolinhas-meninas.html?genero=meninas"
@@ -554,12 +550,11 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0052}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0054}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={
+                  piecePriceBySlug["kit-festa-aventura-meninos"]
+                }
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-festa-aventura-meninos.html?genero=meninos"
@@ -662,12 +657,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0076}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0077}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["combo-mesa-meninos"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/combo-mesa-meninos.html?genero=meninos"
@@ -772,12 +764,11 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0054}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0062}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={
+                  piecePriceBySlug["kit-lembrancinhas-batizado"]
+                }
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-lembrancinhas-batizado.html"
@@ -881,12 +872,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0062}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0091}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["caixa-padrinhos-batizado"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/caixa-padrinhos-batizado.html"
@@ -988,12 +976,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0052}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0054}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["kit-cha-revelacao"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-cha-revelacao.html"
@@ -1097,12 +1082,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0105}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0106}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["kit-montagem-facil"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-montagem-facil.html"
@@ -1212,12 +1194,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0115}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0116}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["super-kit-festa"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/super-kit-festa.html"
@@ -1319,12 +1298,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0091}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0105}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["kit-cineminha"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-cineminha.html"
@@ -1428,12 +1404,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0106}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0131}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["saquinho-ziplock"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/saquinho-ziplock.html?genero=meninas"
@@ -1641,17 +1614,219 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0106}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0131}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["tubete"]}
+              />
               <a class="button-buy-whatsapp" href="/produtos/tubete.html">
                 {copy.text.t0055}
               </a>
             </div>
           </div>
+          <article
+            class="product-card"
+            data-part="cofrinho"
+            data-page="produtos/cofrinho.html"
+            data-category="mais"
+          >
+            <div class="product-thumb" data-theme="kit">
+              <span class="product-badge">{copy.text.t0700}</span>
+              <img
+                class="product-art"
+                src="assets/products/17-cofrinho.svg"
+                alt={copy.text.t0701}
+                loading="lazy"
+                width="560"
+                height="400"
+              />
+              <span class="catalog-tint" aria-hidden="true"></span>
+              <div
+                class="catalog-colors"
+                role="group"
+                aria-label={copy.text.t0036}
+              >
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="4"
+                  data-tint="#e2588a"
+                  aria-label={copy.text.t0037}
+                ></button>
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="5"
+                  data-tint="#24729e"
+                  aria-label={copy.text.t0038}
+                ></button>
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="6"
+                  data-tint="#2f9d6a"
+                  aria-label={copy.text.t0039}
+                ></button>
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="7"
+                  data-tint="#7a5ea7"
+                  aria-label={copy.text.t0040}
+                ></button>
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="8"
+                  data-tint="#d2992f"
+                  aria-label={copy.text.t0041}
+                ></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div>
+                <h2>
+                  <a href="/produtos/cofrinho.html">{copy.text.t0702}</a>
+                </h2>
+                <p class="product-link">
+                  <a
+                    class="button"
+                    data-share="/produtos/cofrinho.html"
+                    href={whatsappMeHref()}
+                    data-kind="whatsapp"
+                    data-slot="share"
+                  >
+                    {copy.text.t0043}
+                  </a>
+                </p>
+                <p class="product-description">{copy.text.t0703}</p>
+                <ul class="product-specs">
+                  <li>
+                    <strong>{copy.text.t0046}</strong>
+                    {copy.text.t0704}
+                  </li>
+                  <li>
+                    <strong>{copy.text.t0048}</strong>
+                    {copy.text.t0705}
+                  </li>
+                  <li>
+                    <strong>{copy.text.t0050}</strong>
+                    {copy.text.t0706}
+                  </li>
+                </ul>
+              </div>
+              <div class="product-footer">
+                <ProductCatalogPriceOffer
+                  piecePriceInReais={piecePriceBySlug["cofrinho"]}
+                />
+                <a class="button-buy-whatsapp" href="/produtos/cofrinho.html">
+                  {copy.text.t0055}
+                </a>
+              </div>
+            </div>
+          </article>
+          <article
+            class="product-card"
+            data-part="coloring-kit"
+            data-page="produtos/kit-de-colorir.html"
+            data-category="mais"
+          >
+            <div class="product-thumb" data-theme="kit">
+              <span class="product-badge">{copy.text.t0707}</span>
+              <img
+                class="product-art"
+                src="assets/products/18-coloring-kit.svg"
+                alt={copy.text.t0708}
+                loading="lazy"
+                width="560"
+                height="400"
+              />
+              <span class="catalog-tint" aria-hidden="true"></span>
+              <div
+                class="catalog-colors"
+                role="group"
+                aria-label={copy.text.t0036}
+              >
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="4"
+                  data-tint="#e2588a"
+                  aria-label={copy.text.t0037}
+                ></button>
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="5"
+                  data-tint="#24729e"
+                  aria-label={copy.text.t0038}
+                ></button>
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="6"
+                  data-tint="#2f9d6a"
+                  aria-label={copy.text.t0039}
+                ></button>
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="7"
+                  data-tint="#7a5ea7"
+                  aria-label={copy.text.t0040}
+                ></button>
+                <button
+                  type="button"
+                  class="catalog-swatch"
+                  data-swatch="8"
+                  data-tint="#d2992f"
+                  aria-label={copy.text.t0041}
+                ></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div>
+                <h2>
+                  <a href="/produtos/kit-de-colorir.html">{copy.text.t0709}</a>
+                </h2>
+                <p class="product-link">
+                  <a
+                    class="button"
+                    data-share="/produtos/kit-de-colorir.html"
+                    href={whatsappMeHref()}
+                    data-kind="whatsapp"
+                    data-slot="share"
+                  >
+                    {copy.text.t0043}
+                  </a>
+                </p>
+                <p class="product-description">{copy.text.t0710}</p>
+                <ul class="product-specs">
+                  <li>
+                    <strong>{copy.text.t0046}</strong>
+                    {copy.text.t0711}
+                  </li>
+                  <li>
+                    <strong>{copy.text.t0048}</strong>
+                    {copy.text.t0712}
+                  </li>
+                  <li>
+                    <strong>{copy.text.t0050}</strong>
+                    {copy.text.t0713}
+                  </li>
+                </ul>
+              </div>
+              <div class="product-footer">
+                <ProductCatalogPriceOffer
+                  piecePriceInReais={piecePriceBySlug["kit-de-colorir"]}
+                />
+                <a
+                  class="button-buy-whatsapp"
+                  href="/produtos/kit-de-colorir.html"
+                >
+                  {copy.text.t0055}
+                </a>
+              </div>
+            </div>
+          </article>
         </article>
         <article
           class="product-card"
@@ -1747,12 +1922,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0062}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0091}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["kit-diversao-balde"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/kit-diversao-balde.html?genero=meninos"
@@ -1856,12 +2028,9 @@ import { store, whatsappSiteOrderHref, whatsappMeHref } from "#source/store.ts";
               </ul>
             </div>
             <div class="product-footer">
-              <p class="price-offer">
-                <span>{copy.text.t0051}</span>{" "}
-                <span class="price-was">{copy.text.t0091}</span>{" "}
-                <span>{copy.text.t0053}</span>{" "}
-                <span class="price-value">{copy.text.t0105}</span>
-              </p>
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceBySlug["caixinhas"]}
+              />
               <a
                 class="button-buy-whatsapp"
                 href="/produtos/caixinhas.html?genero=meninas"

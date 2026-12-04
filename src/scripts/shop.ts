@@ -5,6 +5,12 @@ import {
 } from "#scripts/disabled-reason.ts";
 import { wireUndoToast } from "#scripts/undo-toast.ts";
 import { copy } from "#source/copy.ts";
+import {
+  easyAssemblyDivision,
+  formatMixDivision,
+  kitMixByProductName,
+} from "#source/kit-piece-mix.ts";
+import { parsePiecePriceAttribute } from "#source/product-pricing.ts";
 import { store } from "#source/store.ts";
 
 const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
@@ -2733,7 +2739,64 @@ function startShop() {
     if (!item.price || item.price === copy.text.t0422) {
       return 0;
     }
-    return parseReais(item.price) * (item.quantity || 1);
+    const unit = parseReais(item.price);
+    const pieces = packOf(item);
+    return unit * pieces * (item.quantity || 1);
+  }
+  function pieceWord(pieces) {
+    return pieces === 1 ? copy.text.t0670 : copy.text.t0671;
+  }
+  function selectedCatalogPieces(form) {
+    const value = Number(form?.querySelector("[name=person-units]:checked")?.value);
+    const packs = [
+      SMALL_PACK_QUANTITY,
+      MEDIUM_PACK_QUANTITY,
+      LARGE_PACK_QUANTITY,
+      BULK_PACK_QUANTITY,
+    ];
+    return packs.includes(value) ? value : SMALL_PACK_QUANTITY;
+  }
+  function piecePriceFromOffer(offer) {
+    return parsePiecePriceAttribute(offer?.getAttribute("data-piece-price"));
+  }
+  function syncProductPiecePrices() {
+    document.querySelectorAll(".price-offer[data-piece-price]").forEach((offer) => {
+      const piecePrice = piecePriceFromOffer(offer);
+      if (!piecePrice) {
+        return;
+      }
+      const slot = offer.closest(".product-price-slot, .product-footer");
+      const form = slot?.closest("form") || offer.closest(".product-card")?.querySelector("form");
+      const variant = offer.getAttribute("data-price-variant");
+      const pieces = variant === "catalog" ? SMALL_PACK_QUANTITY : selectedCatalogPieces(form);
+      const unitElement = offer.querySelector(".price-value");
+      const totalElement = offer.querySelector(".price-total-line");
+      if (unitElement) {
+        unitElement.textContent = formatReais(piecePrice);
+      }
+      if (!totalElement) {
+        return;
+      }
+      const total = formatReais(piecePrice * pieces);
+      if (variant === "catalog") {
+        totalElement.textContent = copy.text.t0676 + pieces + copy.text.t0671 + ": " + total;
+        return;
+      }
+      totalElement.textContent =
+        copy.text.t0674 + total + copy.text.t0675 + pieces + pieceWord(pieces);
+    });
+  }
+  function mixBreakdownLine(item) {
+    const definition = kitMixByProductName[item.name];
+    if (!definition) {
+      return null;
+    }
+    const pieces = packOf(item);
+    const division =
+      "kind" in definition && definition.kind === "easy-assembly"
+        ? easyAssemblyDivision(pieces)
+        : formatMixDivision(pieces, definition, copy.text.t0679, copy.text.t0678);
+    return `${pieces}${pieceWord(pieces)}: ${division}`;
   }
   function couponActive() {
     return appliedCoupon === couponCode();
@@ -2746,11 +2809,15 @@ function startShop() {
   }
   function syncSheetDeal() {
     document.querySelectorAll(".product-price-slot").forEach((slot) => {
-      const current = slot.querySelector(".price-offer .price-value");
-      if (!current) {
+      const offer = slot.querySelector(".price-offer[data-piece-price]");
+      const piecePrice = piecePriceFromOffer(offer);
+      const form = slot.closest("form");
+      const base = piecePrice
+        ? piecePrice * selectedCatalogPieces(form)
+        : parseReais(offer?.querySelector(".price-value")?.textContent);
+      if (!offer) {
         return;
       }
-      const base = parseReais(current.textContent);
       let deal = slot.querySelector(".coupon-deal");
       if (!couponActive() || !base) {
         deal?.remove();
@@ -2781,6 +2848,10 @@ function startShop() {
       }
       if (item.units) {
         lines.push(copy.text.t0638 + item.units);
+      }
+      const breakdown = mixBreakdownLine(item);
+      if (breakdown) {
+        lines.push(breakdown);
       }
       if (item.gender) {
         lines.push(copy.text.t0554 + item.gender);
@@ -2844,6 +2915,8 @@ function startShop() {
     [copy.text.t0134]: "/produtos/lousa-magica.html",
     [copy.text.t0148]: "/produtos/kit-diversao-balde.html",
     [copy.text.t0211]: "/produtos/filtros-instagram.html",
+    [copy.text.t0702]: "/produtos/cofrinho.html",
+    [copy.text.t0709]: "/produtos/kit-de-colorir.html",
   };
   function renderCart(flags) {
     if (!cartToggle || !cartList || !cartCount || !cartSend) {
@@ -4125,7 +4198,11 @@ function startShop() {
       scheduleProductArt();
     });
     form.querySelectorAll("[name=person-units]").forEach((radio) => {
-      radio.addEventListener("change", () => scheduleProductArt());
+      radio.addEventListener("change", () => {
+        syncProductPiecePrices();
+        syncSheetDeal();
+        scheduleProductArt();
+      });
     });
     scheduleProductArt();
   });
@@ -4135,7 +4212,11 @@ function startShop() {
       event.stopPropagation();
       const root = button.closest(".product-card, .product-detail");
       const name = root?.querySelector(copy.text.t0585)?.textContent.trim();
-      const price = root?.querySelector(".price-value")?.textContent.trim();
+      const offer = root?.querySelector(".price-offer[data-piece-price]");
+      const piecePrice = piecePriceFromOffer(offer);
+      const price = piecePrice
+        ? formatReais(piecePrice)
+        : root?.querySelector(".price-value")?.textContent.trim();
       const image = root?.querySelector(".product-art, .product-photo");
       const form = root?.querySelector(".product-personal");
       const person = {
@@ -4478,6 +4559,7 @@ function startShop() {
     host.before(wrap);
     wrap.appendChild(host);
   }
+  syncProductPiecePrices();
   renderCart();
   window.__atelieOrdersReady = true;
   refreshOrderLinks();

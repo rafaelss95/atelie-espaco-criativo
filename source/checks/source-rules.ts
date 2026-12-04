@@ -6,11 +6,11 @@ import {
   formatterBlankLineProblems,
 } from "#source/checks/blank-line-rules.ts";
 import { boardColorProblems } from "#source/checks/board-color-rules.ts";
-import { controlBorderProblems } from "#source/checks/control-border-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
 import { catalogProblems } from "#source/checks/catalog-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
 import { colorTokenProblems } from "#source/checks/color-token-rules.ts";
+import { controlBorderProblems } from "#source/checks/control-border-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import {
   customPropertyOrderProblems,
@@ -35,6 +35,7 @@ import {
 import { oxlintConfigProblems } from "#source/checks/oxlint-rules.ts";
 import { playwrightProblems } from "#source/checks/playwright-rules.ts";
 import { polarityProblems } from "#source/checks/polarity-rules.ts";
+import { pricingProblems } from "#source/checks/pricing-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
 import { revealInteractionProblems } from "#source/checks/reveal-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
@@ -55,6 +56,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...identifierProblems(root));
   problems.push(...folderDepthProblems(root));
   problems.push(...catalogProblems(root));
+  problems.push(...pricingProblems(root));
   problems.push(...layoutProblems(root));
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");

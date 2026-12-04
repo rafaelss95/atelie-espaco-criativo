@@ -2,7 +2,10 @@
 import DisabledTooltip from "#components/DisabledTooltip.astro";
 import ProductShell from "#components/ProductShell.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
+import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
+import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
 import { copy } from "#source/copy.ts";
+import { piecePriceBySlug } from "#source/product-pricing.ts";
 import { whatsappMeHref } from "#source/store.ts";
 ---
 <ShopLayout
@@ -47,50 +50,28 @@ import { whatsappMeHref } from "#source/store.ts";
           </a>
         </div>
         <p class="product-description">{copy.text.t0044}</p>
-        <div class="product-price-slot">
-          <p class="price-offer">
-            <span>{copy.text.t0051}</span>{" "}
-            <span class="price-was">{copy.text.t0052}</span>{" "}
-            <span>{copy.text.t0053}</span>{" "}
-            <span class="price-value">{copy.text.t0054}</span>
-          </p>
-        </div>
-        <ul class="product-specs">
-          <li>
-            <strong>{copy.text.t0046}</strong>
-            {copy.text.t0045}
-          </li>
-          <li>
-            <strong>{copy.text.t0048}</strong>
-            {copy.text.t0047}
-          </li>
-          <li>
-            <strong>{copy.text.t0050}</strong>
-            {copy.text.t0049}
-          </li>
-        </ul>
         <form class="product-personal">
-          <fieldset class="choice-row">
-            <legend>{copy.text.t0451}</legend>
-            <div class="choice-toggle">
-              <label>
-                <input type="radio" name="person-units" value="10" checked="" />
-                <span>10</span>
-              </label>
-              <label>
-                <input type="radio" name="person-units" value="25" />
-                <span>25</span>
-              </label>
-              <label>
-                <input type="radio" name="person-units" value="50" />
-                <span>50</span>
-              </label>
-              <label>
-                <input type="radio" name="person-units" value="100" />
-                <span>100</span>
-              </label>
-            </div>
-          </fieldset>
+          <div class="product-price-slot">
+            <ProductUnitsFieldset />
+            <ProductPagePriceOffer
+              piecePriceInReais={piecePriceBySlug["kit-festa-luxo-meninas"]}
+            />
+          </div>
+          <ul class="product-specs">
+            <li>
+              <strong>{copy.text.t0046}</strong>
+              {copy.text.t0045}
+            </li>
+            <li>
+              <strong>{copy.text.t0048}</strong>
+              {copy.text.t0047}
+            </li>
+            <li>
+              <strong>{copy.text.t0050}</strong>
+              {copy.text.t0049}
+            </li>
+          </ul>
+          <p class="product-description">{copy.text.t0677}</p>
           <fieldset class="choice-row">
             <legend>{copy.text.t0452}</legend>
             <div class="choice-toggle" data-choice="gender">

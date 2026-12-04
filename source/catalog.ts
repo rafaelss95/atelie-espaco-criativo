@@ -1,1 +1,1 @@
-export const catalogProductCardCount = 15;
+export const catalogProductCardCount = 17;

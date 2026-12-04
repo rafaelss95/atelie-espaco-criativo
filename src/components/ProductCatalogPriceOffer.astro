@@ -1,0 +1,28 @@
+---
+import { copy } from "#source/copy.ts";
+import {
+  catalogDefaultPieces,
+  formatReaisDigits,
+} from "#source/product-pricing.ts";
+
+type Props = {
+  piecePriceInReais: number;
+};
+
+const { piecePriceInReais } = Astro.props;
+const unitAmount = copy.text.t0651 + formatReaisDigits(piecePriceInReais);
+const defaultTotal =
+  copy.text.t0651 +
+  formatReaisDigits(piecePriceInReais * catalogDefaultPieces);
+const catalogTotalLine =
+  copy.text.t0676 +
+  String(catalogDefaultPieces) +
+  copy.text.t0671 +
+  copy.text.t0690 +
+  defaultTotal;
+const unitLine = unitAmount + copy.text.t0672;
+---
+<p class="price-offer" data-piece-price={String(piecePriceInReais)}>
+  <span class="price-unit-line">{unitLine}</span>
+  <span class="price-total-line">{catalogTotalLine}</span>
+</p>
