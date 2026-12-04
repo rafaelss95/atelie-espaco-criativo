@@ -4323,6 +4323,58 @@ body[data-composer-dragging] {
   .menu-toggle {
     display: none;
   }
+
+  .header .brand-lockup {
+    align-items: center;
+    column-gap: 0.25rem;
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    max-width: none;
+    min-width: 0;
+    row-gap: 0;
+  }
+
+  .header .brand-badge {
+    align-self: center;
+    font-size: 1rem;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    height: 2.25rem;
+    width: 2.25rem;
+  }
+
+  .header .brand {
+    align-items: center;
+    display: flex;
+    font-size: 0.8125rem;
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 100%;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .header .brand > span:last-child {
+    font-size: 0.8125rem;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header .brand-handle {
+    display: block;
+    font-size: 0.625rem;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    line-height: 1;
+    margin: 0;
+    max-width: 100%;
+    min-height: 0;
+    text-align: center;
+  }
 }
 
 :root[data-theme=dark] .header .theme-toggle {
@@ -8359,9 +8411,10 @@ button:disabled,
   }
 
   .header .brand-badge {
+    align-self: center;
     font-size: 1rem;
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 1 / span 2;
     height: 2.25rem;
     width: 2.25rem;
   }
@@ -8373,17 +8426,16 @@ button:disabled,
     grid-column: 2;
     grid-row: 1;
     max-width: 100%;
-    min-height: 2.75rem;
+    min-height: 0;
     min-width: 0;
   }
 
   .header .brand > span:last-child {
     font-size: clamp(0.6875rem, 3.4vw, 0.8125rem);
-    line-height: 1.15;
-    overflow: visible;
-    overflow-wrap: anywhere;
-    text-overflow: clip;
-    white-space: normal;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .header .brand-handle {
@@ -8391,10 +8443,12 @@ button:disabled,
     font-size: 0.625rem;
     grid-column: 2;
     grid-row: 2;
+    justify-self: center;
     line-height: 1;
     margin: 0;
     max-width: 100%;
     min-height: 0;
+    text-align: center;
   }
 
   .header .menu-toggle,
@@ -8457,10 +8511,10 @@ button:disabled,
 
   .header .brand > span:last-child {
     font-size: 0.6875rem;
-    line-height: 1.2;
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
@@ -8617,53 +8671,58 @@ textarea {
 
   .header .brand-lockup {
     align-items: center;
+    column-gap: 0.25rem;
     container-type: inline-size;
-    display: flex;
+    display: grid;
     flex: 1 1 auto;
-    flex-direction: row;
-    gap: 0.25rem;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
     max-width: none;
     min-width: 0;
     order: 1;
+    row-gap: 0;
   }
 
   .header .brand-badge {
-    flex: 0 0 2rem;
-    font-size: 0.95rem;
-    height: 2rem;
-    width: 2rem;
+    align-self: center;
+    font-size: 1rem;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    height: 2.25rem;
+    width: 2.25rem;
   }
 
   .header .brand {
-    flex: 0 1 auto;
+    align-items: center;
+    display: flex;
     font-size: 0.8125rem;
+    grid-column: 2;
+    grid-row: 1;
     max-width: 100%;
-    min-height: 2.75rem;
+    min-height: 0;
     min-width: 0;
-    overflow: visible;
   }
 
   .header .brand > span:last-child {
     display: block;
     font-size: clamp(0.6875rem, 3.4vw, 0.8125rem);
-    line-height: 1.15;
-    overflow: visible;
-    overflow-wrap: anywhere;
-    text-overflow: clip;
-    white-space: normal;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .header .brand-handle {
-    align-items: center;
-    display: inline-flex;
-    flex: 0 1 auto;
-    font-size: 0.6875rem;
+    display: block;
+    font-size: 0.625rem;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
     line-height: 1;
     margin: 0;
-    max-width: 46%;
-    min-height: 2.75rem;
-    min-width: 2.75rem;
+    max-width: 100%;
+    min-height: 0;
     overflow: hidden;
+    text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
