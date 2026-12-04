@@ -1,10 +1,13 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const stylePath = join("src", "styles", "site.css");
 
 export function boardColorProblems(root: string): readonly string[] {
   const filePath = join(root, stylePath);
+  if (!existsSync(filePath)) {
+    return [];
+  }
   const style = readFileSync(filePath, "utf8");
   const problems: string[] = [];
   if (!style.includes("--color-sky-265: #1c6691") && !style.includes("var(--color-sky-260)") && !style.includes("var(--color-text-item-azul)")) {

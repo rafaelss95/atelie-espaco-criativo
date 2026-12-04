@@ -645,6 +645,50 @@ describe("source rules", () => {
     });
     expect(checkSourceRules(root)).toEqual([]);
   });
+  test("requires named small, medium, and large screen custom media", () => {
+    const root = writeTree({
+      "src/styles/site.css": "@media (max-width: 45rem) { color: red; }\n",
+    });
+    expect(checkSourceRules(root).some((problem) => problem.includes("--small-screen"))).toBe(
+      true,
+    );
+  });
+  test("requires html attributes in alphabetical order", () => {
+    const root = writeTree({
+      "page.astro": '<a class="link" href="/" aria-label="home"></a>\n',
+    });
+    expect(
+      checkSourceRules(root).some((problem) => problem.includes("sort html attributes")),
+    ).toBe(true);
+  });
+  test("requires a boolean name to start with is, has, can, or should", () => {
+    const root = writeTree({
+      "sample.ts": "let ready = false;\n",
+    });
+    expect(
+      checkSourceRules(root).some((problem) => problem.includes("boolean ready")),
+    ).toBe(true);
+  });
+  test("requires a blank line between consecutive top-level functions", () => {
+    const root = writeTree({
+      "sample.ts": "function read() { return 1; }\nfunction write() { return 2; }\n",
+    });
+    expect(
+      checkSourceRules(root).some((problem) => problem.includes("blank line between")),
+    ).toBe(true);
+  });
+  test("requires initialize instead of init in function names and time units in constants", () => {
+    const root = writeTree({
+      "sample.ts": [
+        "function initCart() { return null; }",
+        "const toastDelay = 300;",
+        "",
+      ].join("\n"),
+    });
+    const problems = checkSourceRules(root);
+    expect(problems.some((problem) => problem.includes("initializeCart"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("toastDelay"))).toBe(true);
+  });
   test("rejects reveal rules that hide interactive content", () => {
     const root = writeTree({
       "site.css":

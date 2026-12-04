@@ -2,10 +2,13 @@ import { readFileSync } from "node:fs";
 import { abbreviationProblems } from "#source/checks/abbreviation-rules.ts";
 import { accessibilitySourceProblems } from "#source/checks/accessibility-rules.ts";
 import {
+  blankLineBetweenMemberProblems,
   blankLineInsideFunctionProblems,
   formatterBlankLineProblems,
 } from "#source/checks/blank-line-rules.ts";
 import { boardColorProblems } from "#source/checks/board-color-rules.ts";
+import { booleanPrefixProblems } from "#source/checks/boolean-prefix-rules.ts";
+import { breakpointProblems } from "#source/checks/breakpoint-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
 import { catalogProblems } from "#source/checks/catalog-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
@@ -26,6 +29,7 @@ import { identifierProblems } from "#source/checks/identifier-rules.ts";
 import { relativeImportProblems } from "#source/checks/import-rules.ts";
 import { languageProblems } from "#source/checks/language-rules.ts";
 import { layoutProblems } from "#source/checks/layout-rules.ts";
+import { markupAttributeOrderProblems } from "#source/checks/markup-attribute-rules.ts";
 import {
   astroFrontmatter,
   blankMarkupLineProblems,
@@ -39,6 +43,7 @@ import { pricingProblems } from "#source/checks/pricing-rules.ts";
 import { quantityNameProblems } from "#source/checks/quantity-rules.ts";
 import { revealInteractionProblems } from "#source/checks/reveal-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
+import { timingNamingProblems } from "#source/checks/timing-naming-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
 import { valueProblems } from "#source/checks/value-rules.ts";
 import { workflowProblems } from "#source/checks/workflow-rules.ts";
@@ -65,6 +70,9 @@ export function checkSourceRules(root: string): readonly string[] {
     }
     problems.push(...abbreviationProblems(filePath, text));
     problems.push(...blankLineInsideFunctionProblems(filePath, text));
+    problems.push(...blankLineBetweenMemberProblems(filePath, text));
+    problems.push(...booleanPrefixProblems(filePath, text));
+    problems.push(...timingNamingProblems(filePath, text));
     problems.push(...controlFlowProblems(filePath, text));
     problems.push(...hrefProblems(filePath, text));
     problems.push(...valueProblems(filePath, text));
@@ -88,6 +96,7 @@ export function checkSourceRules(root: string): readonly string[] {
     if (filePath.endsWith(".css")) {
       problems.push(...cssProblems(filePath, text));
       problems.push(...cssSpacingProblems(filePath, text));
+      problems.push(...breakpointProblems(filePath, text));
       problems.push(...customPropertyOrderProblems(filePath, text));
       problems.push(...propertyOrderProblems(filePath, text));
       css += text;
@@ -96,11 +105,13 @@ export function checkSourceRules(root: string): readonly string[] {
     }
     if (filePath.endsWith(".html")) {
       problems.push(...markupProblems(filePath, text));
+      problems.push(...markupAttributeOrderProblems(filePath, text));
       problems.push(...blankMarkupLineProblems(filePath, text));
       continue;
     }
     if (filePath.endsWith(".astro")) {
       problems.push(...markupProblems(filePath, text));
+      problems.push(...markupAttributeOrderProblems(filePath, text));
       problems.push(...blankMarkupLineProblems(filePath, text));
       problems.push(...typescriptProblems(filePath, astroFrontmatter(text)));
       for (const style of styleContents(text)) {

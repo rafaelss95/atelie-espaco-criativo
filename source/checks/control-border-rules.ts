@@ -1,10 +1,13 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const stylePath = join("src", "styles", "site.css");
 
 export function controlBorderProblems(root: string): readonly string[] {
   const filePath = join(root, stylePath);
+  if (!existsSync(filePath)) {
+    return [];
+  }
   const style = readFileSync(filePath, "utf8");
   const problems: string[] = [];
   if (!style.includes("--color-neutral-225: #8f7f86")) {
