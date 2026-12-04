@@ -8377,9 +8377,8 @@ button:disabled,
   }
 
   .cart-edge {
-    display: none !important;
-    pointer-events: none;
-    visibility: hidden;
+    bottom: auto;
+    top: calc(50% - (var(--float-lift, 0rem) / 2));
   }
 
   .float-navigation {

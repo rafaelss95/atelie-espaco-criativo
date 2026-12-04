@@ -8,6 +8,7 @@ const CONTRAST_RATIO_MINIMUM = 4.5;
 const RGB_CHANNEL_COUNT = 3;
 const RGB_CHANNEL_MAX = 255;
 const SCROLL_SETTLE_MS = 200;
+const CART_EDGE_CENTER_TOLERANCE_IN_PIXELS = 16;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
 const WCAG_CONTRAST_BIAS = 0.05;
 const WCAG_GAMMA_BASE = 1.055;
@@ -133,7 +134,6 @@ test.describe("@visual-fixes", () => {
     await page.waitForLoadState("networkidle");
     const probe = await page.evaluate(() => {
       const brand = document.querySelector(".header .brand");
-      const cartEdge = document.querySelector(".cart-edge");
       const floats = [
         ...document.querySelectorAll(".whatsapp-float, .to-top, .float-navigation"),
       ];
@@ -145,8 +145,6 @@ test.describe("@visual-fixes", () => {
       const pointY = brandRect.top + brandRect.height / 2;
       const topElement = document.elementFromPoint(pointX, pointY);
       const onBrand = Boolean(topElement && brand.contains(topElement));
-      const cartEdgeHidden =
-        !cartEdge || cartEdge.hidden || getComputedStyle(cartEdge).display === "none";
       const viewportHeight = window.innerHeight;
       const anchorsLow = floats.every((node) => {
         const rect = node.getBoundingClientRect();
@@ -162,8 +160,7 @@ test.describe("@visual-fixes", () => {
       const whatsappLeft = Boolean(waRect && waRect.left < window.innerWidth * 0.35);
       return {
         anchorsLow,
-        cartEdgeHidden,
-        ok: onBrand && cartEdgeHidden && anchorsLow && whatsappLeft,
+        ok: onBrand && anchorsLow && whatsappLeft,
         onBrand,
         whatsappLeft,
       };
@@ -185,8 +182,45 @@ test.describe("@visual-fixes", () => {
     });
     expect(probe.ok).toBe(true);
     expect(probe.onBrand).toBe(true);
-    expect(probe.cartEdgeHidden).toBe(true);
     expect(toTopLow).toBe(true);
+  });
+  test("cart-edge sits on the right center on desktop and stays hidden on mobile", async ({
+    page,
+  }, testInformation) => {
+    const desktop = testInformation.project.name.startsWith("desktop");
+    const width = desktop ? DESKTOP_WIDTH_IN_PIXELS : PHONE_WIDTH_IN_PIXELS;
+    const height = desktop ? DESKTOP_HEIGHT_IN_PIXELS : PHONE_HEIGHT_IN_PIXELS;
+    await page.setViewportSize({ height, width });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const placement = await page.evaluate((toleranceInPixels) => {
+      const cartEdge = document.querySelector(".cart-edge");
+      if (!cartEdge) {
+        return { missing: true };
+      }
+      const style = getComputedStyle(cartEdge);
+      const hidden =
+        cartEdge.hidden || style.display === "none" || style.visibility === "hidden";
+      if (hidden) {
+        return { hidden: true };
+      }
+      const rect = cartEdge.getBoundingClientRect();
+      const viewportCenterY = window.innerHeight / 2;
+      const centerY = rect.top + rect.height / 2;
+      return {
+        centerAligned: Math.abs(centerY - viewportCenterY) <= toleranceInPixels,
+        hidden: false,
+        rightAligned: Math.abs(rect.right - window.innerWidth) <= toleranceInPixels,
+      };
+    }, CART_EDGE_CENTER_TOLERANCE_IN_PIXELS);
+    expect(placement.missing).not.toBe(true);
+    if (desktop) {
+      expect(placement.hidden).toBe(false);
+      expect(placement.centerAligned).toBe(true);
+      expect(placement.rightAligned).toBe(true);
+    } else {
+      expect(placement.hidden).toBe(true);
+    }
   });
   test("fixed floats do not cover the header brand on mobile home", async ({ page }) => {
     await page.setViewportSize({
