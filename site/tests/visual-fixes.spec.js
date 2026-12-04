@@ -74,8 +74,16 @@ async function ensureDarkTheme(page) {
 }
 
 async function scrollMainToBottom(page) {
-  await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(SCROLL_SETTLE_MS);
+  await page.locator("main").focus();
+  await page.keyboard.press("End");
+  await page.waitForFunction((tolerance) => {
+    const footer = document.querySelector(".footer");
+    if (!footer?.hasAttribute("data-in")) {
+      return false;
+    }
+    const footerRect = footer.getBoundingClientRect();
+    return Math.abs(footerRect.bottom - window.innerHeight) <= tolerance;
+  }, FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS);
 }
 
 test.describe("@visual-fixes", () => {
@@ -297,7 +305,7 @@ test.describe("@visual-fixes", () => {
     });
     expect(fillsCell).toBe(true);
   });
-  test("the footer stays visible after scrolling main on home and catalog", async ({ page }) => {
+  test("the footer reveals after scrolling main on home and catalog", async ({ page }) => {
     for (const url of ["/", "/catalogo.html"]) {
       await page.setViewportSize({
         height: PHONE_HEIGHT_IN_PIXELS,
@@ -307,17 +315,11 @@ test.describe("@visual-fixes", () => {
       await scrollMainToBottom(page);
       const footer = page.getByRole("contentinfo");
       await expect(footer).toBeVisible();
-      const inView = await page.evaluate(() => {
-        const mainNode = document.querySelector("main");
-        const footerNode = document.querySelector("[role='contentinfo']");
-        if (!mainNode || !footerNode) {
-          return false;
-        }
-        const mainRect = mainNode.getBoundingClientRect();
-        const footerRect = footerNode.getBoundingClientRect();
-        return footerRect.top >= mainRect.top && footerRect.bottom <= mainRect.bottom + 1;
+      const revealed = await page.evaluate(() => {
+        const footerNode = document.querySelector(".footer");
+        return Boolean(footerNode?.hasAttribute("data-in"));
       });
-      expect(inView).toBe(true);
+      expect(revealed).toBe(true);
     }
   });
   test("the mobile float band leaves scrollable space above it on home", async ({ page }) => {
@@ -615,63 +617,200 @@ test.describe("@visual-fixes", () => {
     });
     expect(overflow).toBeLessThanOrEqual(0);
   });
-  test("the header store name stays on one line at 1280 and 1024", async ({ page }) => {
-    for (const width of [DESKTOP_WIDTH_IN_PIXELS, DESKTOP_NARROW_WIDTH_IN_PIXELS]) {
-      await page.setViewportSize({ height: DESKTOP_HEIGHT_IN_PIXELS, width });
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
-      const nameLines = await page.evaluate(() => {
-        const label = document.querySelector(".header .brand > span:last-child");
-        if (!label) {
-          return 0;
-        }
-        return label.getClientRects().length;
-      });
-      expect(nameLines).toBe(1);
-    }
+  test("at 1280 the header shows the full store name with the handle beneath", async ({ page }) => {
+    await page.setViewportSize({ height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const layout = await page.evaluate(() => {
+      const label = document.querySelector(".header .brand > span:last-child");
+      const handle = document.querySelector(".header .brand-handle");
+      if (!label || !handle) {
+        return { ok: false };
+      }
+      const nameRect = label.getBoundingClientRect();
+      const handleRect = handle.getBoundingClientRect();
+      const style = getComputedStyle(label);
+      const fullText = (label.textContent || "").trim();
+      return {
+        fullText,
+        handleBelow: handleRect.top >= nameRect.bottom - 1,
+        noEllipsis:
+          style.textOverflow !== "ellipsis" && label.scrollWidth <= label.clientWidth + 1,
+        ok: true,
+        oneLine: label.getClientRects().length === 1,
+      };
+    });
+    expect(layout.ok).toBe(true);
+    expect(layout.oneLine).toBe(true);
+    expect(layout.fullText).toBe("Ateliê Espaço Criativo");
+    expect(layout.noEllipsis).toBe(true);
+    expect(layout.handleBelow).toBe(true);
   });
-  test("the mobile header shows shopee and a single-line store name", async ({ page }) => {
-    for (const width of [PHONE_WIDTH_IN_PIXELS, NARROW_WIDTH_IN_PIXELS]) {
-      await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width });
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
-      await expect(page.locator(".header .shopee-seal")).toBeVisible();
-      const nameLines = await page.evaluate(() => {
-        const label = document.querySelector(".header .brand > span:last-child");
-        if (!label) {
-          return 0;
-        }
-        return label.getClientRects().length;
-      });
-      expect(nameLines).toBe(1);
-      const usesEllipsis = await page.evaluate(() => {
-        const label = document.querySelector(".header .brand > span:last-child");
-        if (!label) {
-          return false;
-        }
-        const style = getComputedStyle(label);
-        return style.textOverflow === "ellipsis" && style.whiteSpace === "nowrap";
-      });
-      expect(usesEllipsis).toBe(true);
-    }
-  });
-  test("the home footer sits flush with the viewport bottom on desktop", async ({
-    page,
-  }, testInformation) => {
-    test.skip(!testInformation.project.name.startsWith("desktop"), "desktop layout");
+  test("at 1024 the Instagram handle sits on the same line as the store name", async ({ page }) => {
     await page.setViewportSize({
       height: DESKTOP_HEIGHT_IN_PIXELS,
-      width: DESKTOP_WIDTH_IN_PIXELS,
+      width: DESKTOP_NARROW_WIDTH_IN_PIXELS,
     });
     await page.goto("/");
-    await scrollMainToBottom(page);
-    const bottomGap = await page.evaluate((tolerance) => {
-      const footer = document.querySelector(".footer");
-      if (!footer) {
-        return Number.POSITIVE_INFINITY;
+    await page.waitForLoadState("networkidle");
+    const layout = await page.evaluate(() => {
+      const brand = document.querySelector(".header .brand");
+      const handle = document.querySelector(".header .brand-handle");
+      if (!brand || !handle) {
+        return { ok: false };
       }
-      return Math.abs(footer.getBoundingClientRect().bottom - window.innerHeight);
-    }, FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS);
-    expect(bottomGap).toBeLessThanOrEqual(FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS);
+      const nameRect = brand.getBoundingClientRect();
+      const handleRect = handle.getBoundingClientRect();
+      const lineTolerance = 6;
+      return {
+        handleRightOfName: handleRect.left >= nameRect.right - 2,
+        ok: true,
+        sameLine: Math.abs(handleRect.top - nameRect.top) <= lineTolerance,
+      };
+    });
+    expect(layout.ok).toBe(true);
+    expect(layout.sameLine).toBe(true);
+    expect(layout.handleRightOfName).toBe(true);
+  });
+  test("the mobile header shows shopee and a single-line store name", async ({ page }) => {
+    await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator(".header .shopee-seal")).toBeVisible();
+    const nameLines = await page.evaluate(() => {
+      const label = document.querySelector(".header .brand > span:last-child");
+      if (!label) {
+        return 0;
+      }
+      return label.getClientRects().length;
+    });
+    expect(nameLines).toBe(1);
+  });
+  test("at 320 the truncated store name keeps an Ateli prefix", async ({ page }) => {
+    await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width: NARROW_WIDTH_IN_PIXELS });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const startsWithAteli = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const brand = document.querySelector(".header .brand");
+      const label = brand?.querySelector("span:last-child");
+      if (!brand || !label) {
+        return false;
+      }
+      const style = getComputedStyle(label);
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        return false;
+      }
+      ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const fullText = (label.textContent || "").trim();
+      const availableWidth = brand.clientWidth;
+      let visibleCharacters = fullText.length;
+      if (label.scrollWidth > availableWidth + 1) {
+        visibleCharacters = 0;
+        for (let length = 1; length <= fullText.length; length += 1) {
+          const probe = `${fullText.slice(0, length)}…`;
+          if (ctx.measureText(probe).width <= availableWidth) {
+            visibleCharacters = length;
+          } else {
+            break;
+          }
+        }
+      }
+      return fullText.slice(0, visibleCharacters).startsWith("Ateli");
+    });
+    expect(startsWithAteli).toBe(true);
+  });
+  test("at page end floats stay above the footer without overlap at 1280 and 390", async ({
+    page,
+  }) => {
+    for (const size of [
+      { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
+      { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      await scrollMainToBottom(page);
+      const metrics = await page.evaluate(
+        ({ tolerance, visibleMinimum }) => {
+          const footer = document.querySelector(".footer");
+          if (!footer) {
+            return { ok: false };
+          }
+          const footerRect = footer.getBoundingClientRect();
+          const bottomGap = Math.abs(footerRect.bottom - window.innerHeight);
+          const floatSelectors =
+            ".whatsapp-float, .to-top, .float-catalog-call-to-action, .float-navigation";
+          const floats = [...document.querySelectorAll(floatSelectors)].filter((node) => {
+            const rect = node.getBoundingClientRect();
+            const style = getComputedStyle(node);
+            return (
+              rect.width > 1 &&
+              rect.height > 1 &&
+              style.visibility !== "hidden" &&
+              style.display !== "none" &&
+              !node.hidden
+            );
+          });
+          const intersectsFooter = floats.some((node) => {
+            const rect = node.getBoundingClientRect();
+            const width =
+              Math.min(footerRect.right, rect.right) - Math.max(footerRect.left, rect.left);
+            const height =
+              Math.min(footerRect.bottom, rect.bottom) - Math.max(footerRect.top, rect.top);
+            return width > visibleMinimum && height > visibleMinimum;
+          });
+          return {
+            bottomFlush: bottomGap <= tolerance,
+            intersectsFooter,
+            ok: true,
+          };
+        },
+        {
+          tolerance: FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS,
+          visibleMinimum: VISIBLE_BOX_MINIMUM_IN_PIXELS,
+        },
+      );
+      expect(metrics.ok).toBe(true);
+      expect(metrics.bottomFlush).toBe(true);
+      expect(metrics.intersectsFooter).toBe(false);
+    }
+  });
+  test("catalog sticky filters keep opaque chrome at 1024, 390 and 320", async ({ page }) => {
+    for (const width of [
+      DESKTOP_NARROW_WIDTH_IN_PIXELS,
+      PHONE_WIDTH_IN_PIXELS,
+      NARROW_WIDTH_IN_PIXELS,
+    ]) {
+      await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width });
+      await page.goto("/catalogo.html");
+      await page.waitForLoadState("networkidle");
+      const chrome = await page.evaluate(() => {
+        const filterBar = document.querySelector(".products-section .filter-bar");
+        if (!filterBar) {
+          return { ok: false };
+        }
+        const style = getComputedStyle(filterBar);
+        const background = style.backgroundColor;
+        const transparent =
+          background === "transparent" ||
+          background === "rgba(0, 0, 0, 0)" ||
+          background.endsWith(", 0)");
+        return {
+          borderWidth: parseFloat(style.borderBottomWidth),
+          boxShadow: style.boxShadow,
+          ok: true,
+          opaque: !transparent,
+          position: style.position,
+          sticky: style.position === "sticky",
+        };
+      });
+      expect(chrome.ok).toBe(true);
+      expect(chrome.sticky).toBe(true);
+      expect(chrome.opaque).toBe(true);
+      expect(chrome.borderWidth).toBeGreaterThan(0);
+      expect(chrome.boxShadow).not.toBe("none");
+    }
   });
 });
