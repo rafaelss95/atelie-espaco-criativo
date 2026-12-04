@@ -4798,16 +4798,6 @@ function startShop() {
       link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(emptyOrder)}`;
     }
   });
-  document.querySelectorAll(".shopee-seal").forEach((button) => {
-    button.addEventListener("click", () => {
-      const text = copy.text.t0608;
-      window.open(
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
-        "_blank",
-        "noopener",
-      );
-    });
-  });
   document.addEventListener("input", (event) => {
     const input = event.target.closest?.("[name=person-date]");
     if (!input) {

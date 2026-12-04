@@ -56,7 +56,7 @@ async function horizontalOverflow(page) {
 }
 
 async function emptyHeaderBoxes(page) {
-  return page.evaluate(() => {
+  return page.evaluate((ignoredBoxInPixels) => {
     const header = document.querySelector("header");
     if (!header) {
       return ["missing header"];
@@ -68,7 +68,7 @@ async function emptyHeaderBoxes(page) {
         continue;
       }
       const box = element.getBoundingClientRect();
-      if (box.width < IGNORED_BOX_IN_PIXELS || box.height < IGNORED_BOX_IN_PIXELS) {
+      if (box.width < ignoredBoxInPixels || box.height < ignoredBoxInPixels) {
         continue;
       }
       if (element.getAttribute("aria-hidden") === "true") {
@@ -82,7 +82,7 @@ async function emptyHeaderBoxes(page) {
       }
     }
     return problems;
-  });
+  }, IGNORED_BOX_IN_PIXELS);
 }
 
 async function themePaint(page) {
@@ -139,7 +139,7 @@ test("the header controls stay apart and large enough to tap @mobile-layout", as
 });
 
 async function floatingBoxes(page) {
-  return page.evaluate(() => {
+  return page.evaluate((visibleMinimumInPixels) => {
     const boxes = [];
     for (const node of document.querySelectorAll("a, button")) {
       const style = getComputedStyle(node);
@@ -151,8 +151,8 @@ async function floatingBoxes(page) {
       }
       const box = node.getBoundingClientRect();
       if (
-        box.width < VISIBLE_BOX_MINIMUM_IN_PIXELS ||
-        box.height < VISIBLE_BOX_MINIMUM_IN_PIXELS ||
+        box.width < visibleMinimumInPixels ||
+        box.height < visibleMinimumInPixels ||
         box.bottom < 0 ||
         box.top > window.innerHeight
       ) {
@@ -167,7 +167,7 @@ async function floatingBoxes(page) {
       });
     }
     return boxes;
-  });
+  }, VISIBLE_BOX_MINIMUM_IN_PIXELS);
 }
 
 async function expectFloatingCart(page) {
@@ -193,15 +193,14 @@ test("the floating cart stays centered and clear of the other controls @mobile-l
   await page
     .getByRole("heading", { name: "Tudo o que você precisa saber antes de pedir" })
     .scrollIntoViewIfNeeded();
-  await expect(page.getByRole("button", { name: "Topo" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Voltar ao topo" })).toBeVisible();
   await expectFloatingCart(page);
 });
 
-test("the phone header keeps five controls on one line @mobile-layout", async ({ page }) => {
+test("the phone header keeps four controls on one line @mobile-layout", async ({ page }) => {
   test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, "phone widths");
   const names = [
     ["button", "Abrir menu"],
-    ["button", "Shopee"],
     ["button", "Abrir carrinho"],
     ["switch", "Modo claro"],
     ["link", "Pedir no WhatsApp"],
@@ -241,7 +240,7 @@ test("the phone header keeps five controls on one line @mobile-layout", async ({
 test("floating controls stay clear of the footer @mobile-layout", async ({ page }) => {
   test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, "phone widths");
   await page.goto("/");
-  const lastQuestion = page.getByRole("button", { name: "E se a festa for cancelada?" });
+  const lastQuestion = page.locator("summary", { hasText: "E se a festa for cancelada?" });
   await lastQuestion.scrollIntoViewIfNeeded();
   await lastQuestion.focus();
   await page.keyboard.press("End");
@@ -253,7 +252,7 @@ test("floating controls stay clear of the footer @mobile-layout", async ({ page 
   });
   await page.mouse.up();
   const footer = page.getByRole("contentinfo");
-  const slogan = footer.getByText("Transformamos festas em memórias inesquecíveis", {
+  const slogan = footer.getByText("Festas que viram memórias", {
     exact: true,
   });
   const sloganBox = await slogan.boundingBox();
@@ -290,7 +289,7 @@ test("a tap keeps a floating control the same width @mobile-layout", async ({ pa
   await page
     .getByRole("heading", { name: "Tudo o que você precisa saber antes de pedir" })
     .scrollIntoViewIfNeeded();
-  const top = page.getByRole("button", { name: "Topo" });
+  const top = page.getByRole("button", { name: "Voltar ao topo" });
   await expect(top).toBeVisible();
   const topBefore = await top.boundingBox();
   await top.hover();

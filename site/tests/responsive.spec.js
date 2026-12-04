@@ -621,7 +621,7 @@ function layoutReport(limits) {
     if (bar.height > limits.phoneHeaderMaxHeightInPixels) {
       found.push(`header height ${Math.round(bar.height)}`);
     }
-    const names = ["Abrir menu", "Shopee", "Abrir carrinho", "Modo", "Pedir no WhatsApp"];
+    const names = ["Abrir menu", "Abrir carrinho", "Modo", "Pedir no WhatsApp"];
     const controls = [];
     for (const name of names) {
       controls.push(findControl(header, name));
@@ -649,7 +649,7 @@ function layoutReport(limits) {
   }
   function controlProblem(controls, index, bar) {
     const control = controls[index];
-    const names = ["Abrir menu", "Shopee", "Abrir carrinho", "Modo", "Pedir no WhatsApp"];
+    const names = ["Abrir menu", "Abrir carrinho", "Modo", "Pedir no WhatsApp"];
     if (!control) {
       return `missing ${names[index]}`;
     }

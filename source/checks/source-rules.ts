@@ -1,14 +1,15 @@
 import { readFileSync } from "node:fs";
 import { abbreviationProblems } from "#source/checks/abbreviation-rules.ts";
 import { accessibilitySourceProblems } from "#source/checks/accessibility-rules.ts";
-import { boardColorProblems } from "#source/checks/board-color-rules.ts";
-import { colorTokenProblems } from "#source/checks/color-token-rules.ts";
 import {
   blankLineInsideFunctionProblems,
   formatterBlankLineProblems,
 } from "#source/checks/blank-line-rules.ts";
+import { boardColorProblems } from "#source/checks/board-color-rules.ts";
 import { cartMotionProblems } from "#source/checks/cart-motion-rules.ts";
+import { catalogProblems } from "#source/checks/catalog-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
+import { colorTokenProblems } from "#source/checks/color-token-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
 import {
   customPropertyOrderProblems,
@@ -51,6 +52,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...colorTokenProblems(root));
   problems.push(...identifierProblems(root));
   problems.push(...folderDepthProblems(root));
+  problems.push(...catalogProblems(root));
   problems.push(...layoutProblems(root));
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");
