@@ -8,6 +8,8 @@ const CONTRAST_RATIO_MINIMUM = 4.5;
 const RGB_CHANNEL_COUNT = 3;
 const RGB_CHANNEL_MAX = 255;
 const SCROLL_SETTLE_MS = 200;
+const FOOTER_VIEWPORT_WIDTH_TOLERANCE_IN_PIXELS = 2;
+const FOOTER_VIEWPORT_EDGE_TOLERANCE_IN_PIXELS = 2;
 const CART_EDGE_CENTER_TOLERANCE_IN_PIXELS = 16;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
 const WCAG_CONTRAST_BIAS = 0.05;
@@ -72,6 +74,96 @@ async function scrollMainToBottom(page) {
 }
 
 test.describe("@visual-fixes", () => {
+  test("the footer spans the viewport with slogan and shipping line visible", async ({ page }) => {
+    for (const size of [
+      { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
+      { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      await scrollMainToBottom(page);
+      const metrics = await page.evaluate(() => {
+        const footer = document.querySelector(".footer");
+        const slogan = document.querySelector(".footer-slogan");
+        const copyLine = document.querySelector(".footer-copy");
+        if (!footer || !slogan || !copyLine) {
+          return null;
+        }
+        const footerRect = footer.getBoundingClientRect();
+        const sloganRect = slogan.getBoundingClientRect();
+        const copyRect = copyLine.getBoundingClientRect();
+        const viewportWidth = document.documentElement.clientWidth;
+        return {
+          copyrightVisible:
+            copyRect.height > 0 && copyLine.textContent.includes("Envio para todo o Brasil"),
+          footerLeft: footerRect.left,
+          footerWidth: footerRect.width,
+          sloganVisible:
+            sloganRect.height > 0 &&
+            slogan.textContent.includes("Transformamos festas em memórias inesquecíveis"),
+          viewportWidth,
+        };
+      });
+      expect(metrics).not.toBeNull();
+      expect(
+        Math.abs(metrics.footerWidth - metrics.viewportWidth),
+      ).toBeLessThanOrEqual(FOOTER_VIEWPORT_WIDTH_TOLERANCE_IN_PIXELS);
+      expect(Math.abs(metrics.footerLeft)).toBeLessThanOrEqual(
+        FOOTER_VIEWPORT_EDGE_TOLERANCE_IN_PIXELS,
+      );
+      expect(metrics.sloganVisible).toBe(true);
+      expect(metrics.copyrightVisible).toBe(true);
+    }
+  });
+  test("catalog card titles stay below the fixed header when scrolled into view", async ({ page }) => {
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/catalogo.html");
+    await page.waitForLoadState("networkidle");
+    const title = page
+      .locator(".products-grid .product-body h2")
+      .filter({ hasText: /Kit Festa Luxo 3D/i })
+      .first();
+    await title.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(SCROLL_SETTLE_MS);
+    const clearsHeader = await page.evaluate(() => {
+      const heading = [...document.querySelectorAll(".products-grid .product-body h2")].find(
+        (node) => node.textContent?.includes("Kit Festa Luxo 3D"),
+      );
+      const header = document.querySelector(".header");
+      if (!heading || !header) {
+        return false;
+      }
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const titleTop = heading.getBoundingClientRect().top;
+      return titleTop >= headerBottom - 2;
+    });
+    expect(clearsHeader).toBe(true);
+  });
+  test("composer WhatsApp tool shows icon and label in the toolbar grid", async ({ page }) => {
+    await page.setViewportSize({
+      height: DESKTOP_HEIGHT_IN_PIXELS,
+      width: DESKTOP_WIDTH_IN_PIXELS,
+    });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const tool = page.locator('.composer-tools a.tool[data-kind="whatsapp"]');
+    await expect(tool).toBeVisible();
+    await expect(tool).toContainText("Pedir no WhatsApp");
+    const fillsCell = await page.evaluate(() => {
+      const link = document.querySelector('.composer-tools a.tool[data-kind="whatsapp"]');
+      const host = link?.closest(".disabled-tooltip");
+      if (!link || !host) {
+        return false;
+      }
+      const hostRect = host.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      return Math.abs(hostRect.width - linkRect.width) <= 2;
+    });
+    expect(fillsCell).toBe(true);
+  });
   test("the footer stays visible after scrolling main on home and catalog", async ({ page }) => {
     for (const url of ["/", "/catalogo.html"]) {
       await page.setViewportSize({
