@@ -3792,7 +3792,7 @@ a.best-item {
 .stage-hint b,
 .stage-hint small,
 .stage-hint span {
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .stage-hint span {
@@ -5006,6 +5006,12 @@ body[data-composer-dragging] {
   background: var(--color-background-wash);
 }
 
+:root[data-theme=dark] main,
+:root[data-theme=dark] .wrap {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 :root[data-theme=dark] .topbar {
   background: var(--color-topbar);
   color: var(--color-rose-190);
@@ -5627,7 +5633,7 @@ body[data-composer-dragging] {
   --cart-padding-block-start: 1.375rem;
   --cart-padding-inline: 1.125rem;
   background-color: var(--color-neutral-120);
-  background: var(--color-cart-dialog);
+  background-image: radial-gradient(circle at 0 0, var(--color-rose-170) 0%, transparent 46%);
   border-left: 0.0625rem solid var(--color-border);
   border-radius: 1.75rem 0 0 1.75rem;
   box-shadow: var(--shadow-large);
@@ -5647,6 +5653,7 @@ body[data-composer-dragging] {
 
 :root[data-theme=dark] .cart-dialog {
   background-color: var(--color-neutral-380);
+  background-image: radial-gradient(circle at 0 0, var(--color-neutral-340) 0%, transparent 46%);
 }
 
 :root[data-cart-lock] .float-navigation,
@@ -7888,13 +7895,18 @@ a.button[data-slot="share"],
 .color-dot,
 .background-swatch,
 .cart-clear,
-.footer-social a,
+.footer-social a:not([data-tip]),
 .tool,
 .filter-chip,
 .menu-toggle,
 .sticker,
 .choice-toggle span {
   overflow: hidden;
+  position: relative;
+}
+
+.footer-social a[data-tip] {
+  overflow: visible;
   position: relative;
 }
 
@@ -7983,9 +7995,40 @@ button[data-tip]:active:not(.cart-edge),
   animation: shimmerSweep 0.75s ease;
 }
 
+.footer-store-name {
+  white-space: nowrap;
+}
+
 @media (max-width: 42.5rem) {
   .footer {
     padding: 0.3125rem var(--main-gutter);
+  }
+
+  .footer-start {
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-start > .brand-lockup {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .footer-start > .footer-message {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .footer-tagline-line {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  .footer-legal-line {
+    overflow: visible;
+    text-overflow: clip;
   }
 
   [data-region="footer"] {
@@ -9212,8 +9255,14 @@ a[aria-disabled="true"]:hover {
 }
 
 .disabled-tooltip:has(.button[data-slot="send"]),
-.composer-tools .disabled-tooltip:has(a.tool[data-kind="whatsapp"]) {
+.composer-tools .disabled-tooltip:has(a.tool[data-kind="whatsapp"]),
+.composer-tools .disabled-tooltip:has([data-part="composer-send"]) {
   display: block;
+  width: 100%;
+}
+
+.composer-tools .disabled-tooltip .icon-label-link.tool {
+  justify-content: center;
   width: 100%;
 }
 
