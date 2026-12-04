@@ -68,6 +68,7 @@ const FALLBACK_LINE_WIDTH_IN_PIXELS = 2;
 const FILTER_CARD_STAGGER_IN_MILLISECONDS = 55;
 const FINE_NUDGE_IN_PERCENT = 1.5;
 const FIXED_TIP_GAP_IN_PIXELS = 10;
+const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 24;
 const FLY_ARC_HEIGHT_IN_PIXELS = 160;
 const FLY_ARC_MINIMUM_IN_PIXELS = 80;
 const FLY_ARC_SPAN_RATIO = 0.22;
@@ -4970,12 +4971,40 @@ function startShop() {
   });
   applyCep(readSavedCep(), null, false);
   syncFreightButtons();
+  const siteMain = document.querySelector("main");
+  const siteFooter = document.querySelector(".footer");
+  if (siteMain && siteFooter && siteMain.contains(siteFooter)) {
+    siteMain.after(siteFooter);
+  }
   const toTop = document.querySelector("[data-part='to-top']");
+  let footerShown = false;
   function placeFloats() {
     const header = document.querySelector(".header");
+    const footer = document.querySelector(".footer");
+    const main = document.querySelector("main");
     const headerH = header ? header.offsetHeight : 0;
     document.documentElement.style.setProperty("--header-height", `${headerH}px`);
-    document.documentElement.style.setProperty("--float-lift", "0rem");
+    if (!footer || !main) {
+      document.documentElement.style.setProperty("--float-lift", "0rem");
+      syncCartEdgeVisibility();
+      return;
+    }
+    const footerH = footer.offsetHeight;
+    document.documentElement.style.setProperty("--footer-offset", `${footerH}px`);
+    main.style.bottom = "";
+    const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
+    const distance = maxScroll - main.scrollTop;
+    if (maxScroll <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
+      footerShown = true;
+    } else if (!footerShown && distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
+      footerShown = true;
+    } else if (footerShown && distance > footerH) {
+      footerShown = false;
+    }
+    footer.toggleAttribute("data-in", footerShown);
+    footer.style.transform = "";
+    const lift = footerShown ? footerH : 0;
+    document.documentElement.style.setProperty("--float-lift", `${lift}px`);
     syncCartEdgeVisibility();
   }
   function syncToTop() {
