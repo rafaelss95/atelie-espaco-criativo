@@ -140,7 +140,7 @@ function trailingIndent(gap: string): string {
   if (match == null) {
     return "";
   }
-  return match[1];
+  return match[1] ?? "";
 }
 
 function readNode(text: string, index: number): Parsed {
@@ -273,7 +273,8 @@ function ignorePatterns(text: string): readonly string[] {
     return [];
   }
   const patterns: string[] = [];
-  for (const item of match[1].matchAll(/"([^"]+)"/gu)) {
+  const body = match[1] ?? "";
+  for (const item of body.matchAll(/"([^"]+)"/gu)) {
     const pattern = item[1];
     if (pattern != null) {
       patterns.push(pattern);

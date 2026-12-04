@@ -205,7 +205,7 @@ function declarationName(declaration: string): string {
   if (match == null) {
     return "";
   }
-  return match[1];
+  return match[1] ?? "";
 }
 
 function propertyName(declaration: string): string {
@@ -213,7 +213,7 @@ function propertyName(declaration: string): string {
   if (match == null) {
     return "";
   }
-  return match[1];
+  return match[1] ?? "";
 }
 
 function matchingBrace(text: string, open: number): number {

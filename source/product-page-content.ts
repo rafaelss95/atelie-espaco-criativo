@@ -1,8 +1,7 @@
 import type { CopyTextKey } from "#source/copy.ts";
-import type { ProductId } from "#source/products.ts";
+import type { ProductId, ProductRouteSlug } from "#source/products.ts";
 
 export type ProductPageContent = {
-  descriptionKey: CopyTextKey;
   differentialDetailKey: CopyTextKey;
   finishingDetailKey: CopyTextKey;
   imageAltKey: CopyTextKey;
@@ -11,45 +10,61 @@ export type ProductPageContent = {
   titleKey: CopyTextKey;
 };
 
+export const productPageRouteSlugById = {
+  baptismFavorsKit: "kit-lembrancinhas-batizado",
+  baptismGodparentsBox: "caixa-padrinhos-batizado",
+  boysAdventureKit: "kit-festa-aventura-meninos",
+  boysTableCombo: "combo-mesa-meninos",
+  bucketKit: "kit-diversao-balde",
+  coloringKit: "kit-de-colorir",
+  easyAssemblyKit: "kit-montagem-facil",
+  genderRevealKit: "kit-cha-revelacao",
+  girlsBagsKit: "kit-sacolinhas-meninas",
+  girlsLuxuryKit: "kit-festa-luxo-meninas",
+  instagramFilters: "filtros-instagram",
+  magicSlate: "lousa-magica",
+  miniCinemaKit: "kit-cineminha",
+  partyTube: "tubete",
+  piggyBank: "cofrinho",
+  smallBoxes: "caixinhas",
+  superPartyKit: "super-kit-festa",
+  ziplockBag: "saquinho-ziplock",
+} as const satisfies Record<ProductId, ProductRouteSlug>;
+
 export const productPageContentById = {
   baptismFavorsKit: {
-    descriptionKey: "baptismKeepsakesDescription",
     differentialDetailKey: "baptismKeepsakesDifferentialDetail",
     finishingDetailKey: "baptismKeepsakesFinishingDetail",
-    imageAltKey: "baptismKeepsakesImageAlt",
+    imageAltKey: "baptismKitCarouselImageAlt",
     imageSrc: "/assets/products/05-baptism-kit.svg",
-    includesDetailKey: "baptismKeepsakesPiecesAverage",
+    includesDetailKey: "baptismKeepsakesFinishingDetail",
     titleKey: "baptismKeepsakesTitle",
   },
   baptismGodparentsBox: {
-    descriptionKey: "godparentInvitationBoxDescription",
     differentialDetailKey: "godparentBoxDifferentialDetail",
     finishingDetailKey: "godparentBoxFinishingDetail",
-    imageAltKey: "godparentBoxImageAlt",
+    imageAltKey: "luxuryBoxIllustrationAlt",
     imageSrc: "/assets/products/06-baptism-godparents.svg",
     includesDetailKey: "godparentBoxIncludesDetail",
     titleKey: "godparentInvitationBoxTitle",
   },
   boysAdventureKit: {
-    descriptionKey: "adventurePartyKitDescription",
     differentialDetailKey: "adventurePartyKitDifferentialDetail",
     finishingDetailKey: "adventurePartyKitIncludesDetail",
-    imageAltKey: "adventurePartyKitImageAlt",
+    imageAltKey: "superPartyKitImageAlt",
     imageSrc: "/assets/products/03-boys-adventure.svg",
-    includesDetailKey: "adventurePartyKitPiecesAverage",
+    includesDetailKey: "adventurePartyKitIncludesDetail",
     titleKey: "adventurePartyKitTitle",
   },
   boysTableCombo: {
-    descriptionKey: "cakeTableComboDescription",
     differentialDetailKey: "cakeTableComboDifferentialDetail",
     finishingDetailKey: "cakeTableComboFinishingDetail",
-    imageAltKey: "cakeTableComboImageAlt",
+    imageAltKey: "designOption2ShowcaseIllustrationAlt",
     imageSrc: "/assets/products/04-boys-combo.svg",
-    includesDetailKey: "cakeTableComboPiecesAverage",
+    includesDetailKey: "cakeTableComboFinishingDetail",
     titleKey: "cakeTableComboTitle",
   },
   bucketKit: {
-    descriptionKey: "bucketFunKitDescription",
     differentialDetailKey: "bucketFunKitDifferentialDetail",
     finishingDetailKey: "bucketFunKitFinishingDetail",
     imageAltKey: "bucketFunKitImageAlt",
@@ -58,7 +73,6 @@ export const productPageContentById = {
     titleKey: "bucketFunKitTitle",
   },
   coloringKit: {
-    descriptionKey: "coloringKitDescription",
     differentialDetailKey: "coloringKitPartyBagFillDetail",
     finishingDetailKey: "coloringKitFinishingDetail",
     imageAltKey: "coloringKitImageAlt",
@@ -67,43 +81,38 @@ export const productPageContentById = {
     titleKey: "coloringKitHeading",
   },
   easyAssemblyKit: {
-    descriptionKey: "easyAssemblyKitDescription",
     differentialDetailKey: "easyAssemblyKitDifferentialDetail",
     finishingDetailKey: "easyAssemblyKitIncludesDetail",
-    imageAltKey: "easyAssemblyKitImageAlt",
+    imageAltKey: "designOption2ShowcaseIllustrationAlt",
     imageSrc: "/assets/products/08-assembly-kit.svg",
-    includesDetailKey: "easyAssemblyKitPiecesAverage",
+    includesDetailKey: "easyAssemblyKitIncludesDetail",
     titleKey: "easyAssemblyKitTitle",
   },
   genderRevealKit: {
-    descriptionKey: "genderRevealBearsKitDescription",
     differentialDetailKey: "genderRevealBearsDifferentialDetail",
     finishingDetailKey: "genderRevealBearsFinishingDetail",
-    imageAltKey: "genderRevealBearsImageAlt",
+    imageAltKey: "baptismKitCarouselImageAlt",
     imageSrc: "/assets/products/07-gender-reveal.svg",
-    includesDetailKey: "genderRevealBearsPiecesAverage",
+    includesDetailKey: "genderRevealBearsFinishingDetail",
     titleKey: "genderRevealBearsKitTitle",
   },
   girlsBagsKit: {
-    descriptionKey: "partyBagsKitDescription",
     differentialDetailKey: "partyBagsDifferentialDetail",
     finishingDetailKey: "partyBagsFinishingDetail",
-    imageAltKey: "partyBagsImageAlt",
+    imageAltKey: "littleBoxesImageAlt",
     imageSrc: "/assets/products/02-girls-bags.svg",
     includesDetailKey: "partyBagsIncludesDetail",
     titleKey: "partyBagsKitTitle",
   },
   girlsLuxuryKit: {
-    descriptionKey: "luxuryPartyKitDescription",
     differentialDetailKey: "luxuryPartyKitFinishingDetail",
     finishingDetailKey: "luxuryPartyKitIncludesDetail",
-    imageAltKey: "luxuryPartyKitImageAlt",
+    imageAltKey: "luxuryBoxIllustrationAlt",
     imageSrc: "/assets/products/01-girls-luxury-kit.svg",
-    includesDetailKey: "luxuryPartyKitPiecesAverage",
+    includesDetailKey: "luxuryPartyKitIncludesDetail",
     titleKey: "luxuryPartyKitTitle",
   },
   instagramFilters: {
-    descriptionKey: "instagramFilterProductDescription",
     differentialDetailKey: "instagramFilterDifferentialDetail",
     finishingDetailKey: "instagramFilterFinishingDetail",
     imageAltKey: "instagramFilterProductTitle",
@@ -112,7 +121,6 @@ export const productPageContentById = {
     titleKey: "instagramFiltersTitle",
   },
   magicSlate: {
-    descriptionKey: "magicSlateDescription",
     differentialDetailKey: "magicSlateDifferentialDetail",
     finishingDetailKey: "magicSlateFinishingDetail",
     imageAltKey: "magicSlateImageAlt",
@@ -121,7 +129,6 @@ export const productPageContentById = {
     titleKey: "magicSlateTitle",
   },
   miniCinemaKit: {
-    descriptionKey: "movieNightKitDescription",
     differentialDetailKey: "movieNightKitDifferentialDetail",
     finishingDetailKey: "movieNightKitFinishingDetail",
     imageAltKey: "movieNightKitImageAlt",
@@ -130,7 +137,6 @@ export const productPageContentById = {
     titleKey: "movieNightKitTitle",
   },
   partyTube: {
-    descriptionKey: "tubeDescription",
     differentialDetailKey: "tubeDifferentialDetail",
     finishingDetailKey: "tubeFinishingDetail",
     imageAltKey: "tubeImageAlt",
@@ -139,7 +145,6 @@ export const productPageContentById = {
     titleKey: "tubeProductName",
   },
   piggyBank: {
-    descriptionKey: "piggyBankDescription",
     differentialDetailKey: "piggyBankDifferentialDetail",
     finishingDetailKey: "piggyBankFinishingDetail",
     imageAltKey: "piggyBankImageAlt",
@@ -148,7 +153,6 @@ export const productPageContentById = {
     titleKey: "piggyBankHeading",
   },
   smallBoxes: {
-    descriptionKey: "littleBoxesDescription",
     differentialDetailKey: "littleBoxesDifferentialDetail",
     finishingDetailKey: "littleBoxesFinishingDetail",
     imageAltKey: "littleBoxesImageAlt",
@@ -157,7 +161,6 @@ export const productPageContentById = {
     titleKey: "littleBoxesProductName",
   },
   superPartyKit: {
-    descriptionKey: "superPartyKitDescription",
     differentialDetailKey: "superPartyKitDifferentialPrefix",
     finishingDetailKey: "superPartyKitFinishingDetail",
     imageAltKey: "superPartyKitImageAlt",
@@ -166,12 +169,11 @@ export const productPageContentById = {
     titleKey: "superPartyKitTitle",
   },
   ziplockBag: {
-    descriptionKey: "ziplockBagDescription",
     differentialDetailKey: "ziplockBagDifferentialDetail",
     finishingDetailKey: "ziplockBagFinishingDetail",
     imageAltKey: "ziplockBagImageAlt",
     imageSrc: "/assets/products/11-ziplock.svg",
     includesDetailKey: "ziplockBagIncludesDetail",
-    titleKey: "ziplockBagTitle",
+    titleKey: "ziplockBagEmoji",
   },
 } satisfies Record<ProductId, ProductPageContent>;

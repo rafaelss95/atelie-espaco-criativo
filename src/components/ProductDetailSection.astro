@@ -8,7 +8,10 @@ import ProductSpecListItem from "#components/ProductSpecListItem.astro";
 import ProductSpecListItemWithWhatsapp from "#components/ProductSpecListItemWithWhatsapp.astro";
 import { copy } from "#source/copy.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
-import { productPageContentById } from "#source/product-page-content.ts";
+import {
+  productPageContentById,
+  productPageRouteSlugById,
+} from "#source/product-page-content.ts";
 import type { ProductId } from "#source/products.ts";
 import { whatsappMeHref } from "#source/store.ts";
 
@@ -19,8 +22,11 @@ type ProductDetailSectionProperties = {
 const { productId } = Astro.props as ProductDetailSectionProperties;
 const content = productPageContentById[productId];
 const pageText = copy.text;
+const productDescription = copy.pages[productPageRouteSlugById[productId]].description;
 const DifferentialSpecListItem =
-  productId === "superPartyKit" ? ProductSpecListItemWithWhatsapp : ProductSpecListItem;
+  productId === "superPartyKit"
+    ? ProductSpecListItemWithWhatsapp
+    : ProductSpecListItem;
 ---
 <section class="product-detail">
   <a class="product-back" href="/catalogo.html">
@@ -44,7 +50,7 @@ const DifferentialSpecListItem =
         {copy.text.shareButton}
       </a>
     </div>
-    <p class="product-description">{pageText[content.descriptionKey]}</p>
+    <p class="product-description">{productDescription}</p>
     <form class="product-personal">
       <div class="product-price-slot">
         <ProductUnitsFieldset />
