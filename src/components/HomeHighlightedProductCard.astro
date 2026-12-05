@@ -1,0 +1,34 @@
+---
+import { copy } from "#source/copy.ts";
+import { Image } from "astro:assets";
+import {
+  homeHighlightedProductImageAltKey,
+  homeHighlightedProductTitleKey,
+  homeHighlightedProductTone,
+} from "#source/home-highlights.ts";
+import type { HomeHighlightedProductId } from "#source/home-highlights.ts";
+import { productImageAssetById } from "#source/product-images.ts";
+import { productCanonicalPagePath } from "#source/products.ts";
+
+type HomeHighlightedProductCardProperties = {
+  productId: HomeHighlightedProductId;
+};
+
+const { productId } = Astro.props as HomeHighlightedProductCardProperties;
+const title = copy.text[homeHighlightedProductTitleKey[productId]];
+const imageAlt = copy.text[homeHighlightedProductImageAltKey[productId]];
+---
+<a
+  class="home-kit"
+  data-tone={homeHighlightedProductTone[productId]}
+  href={productCanonicalPagePath(productId)}
+>
+  <Image
+    alt={imageAlt}
+    height="400"
+    loading="lazy"
+    src={productImageAssetById[productId]}
+    width="560"
+  />
+  <b>{title}</b>
+</a>

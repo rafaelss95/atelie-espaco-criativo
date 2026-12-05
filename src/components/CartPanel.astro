@@ -1,0 +1,109 @@
+---
+import DisabledTooltip from "#components/DisabledTooltip.astro";
+import FieldActionRow from "#components/FieldActionRow.astro";
+import IconButton from "#components/IconButton.astro";
+import WhatsAppButton from "#components/WhatsAppButton.astro";
+import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
+import {
+  FieldActionRowActionType,
+  FieldActionRowField,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
+import { copy } from "#source/copy.ts";
+---
+<span aria-controls="cart-dialog" hidden=""></span>
+<span aria-describedby="freight-result" hidden=""></span>
+<div class="cart-panel" data-part="cart-panel" hidden="">
+  <button
+    aria-label={copy.text.closeCartAriaLabel}
+    class="cart-backdrop"
+    data-part="cart-backdrop"
+    type="button"
+  ></button>
+  <div
+    aria-labelledby="cart-title"
+    aria-modal="true"
+    class="cart-dialog"
+    id="cart-dialog"
+    role="dialog"
+  >
+    <div class="cart-head">
+      <h2 id="cart-title">{copy.text.cartLabel}</h2>
+      <DisabledTooltip
+        describedBy="cart-clear-reason"
+        reason={copy.text.nothingToEmptyCartToast}
+      >
+        <button class="cart-clear" data-part="cart-clear" type="button">
+          {copy.text.emptyCartButton}
+        </button>
+      </DisabledTooltip>
+      <IconButton
+        ariaLabel={copy.text.closeCartAriaLabel}
+        class="cart-close"
+        dataPart="cart-close"
+        dataTip={copy.text.closeButton}
+        dataTipPosition="bottom"
+      />
+    </div>
+    <div class="cart-scroll">
+      <div class="cart-empty" data-part="cart-empty">
+        <span aria-hidden="true" class="cart-empty-art"></span>
+        <p>{copy.text.emptyCartHint}</p>
+      </div>
+      <ul class="cart-list" data-part="cart-list"></ul>
+    </div>
+    <div
+      aria-live="polite"
+      class="cart-toast"
+      data-part="cart-toast"
+      hidden=""
+      role="status"
+    >
+      <p class="cart-toast-message">{copy.text.cartClearedToast}</p>
+      <button class="cart-toast-undo" data-part="cart-toast-undo" type="button">
+        {copy.text.undoActionLabel}
+      </button>
+      <IconButton
+        ariaLabel={copy.text.closeButton}
+        class="cart-toast-close"
+        dataPart="cart-toast-close"
+      />
+    </div>
+    <div class="cart-foot">
+      <div class="cart-foot-body">
+        <FieldActionRow
+          actionDescribedBy="cart-coupon-reason"
+          actionDisabledReason={copy.text.enterCouponToApplyToast}
+          actionLabel={copy.text.applyCouponButton}
+          actionSlot="coupon"
+          actionType={FieldActionRowActionType.Button}
+          field={FieldActionRowField.Coupon}
+          scope={FieldActionRowScope.Cart}
+        />
+        <form class="freight" data-part="freight-form">
+          <FieldActionRow
+            actionDescribedBy="cart-freight-reason"
+            actionDisabledReason={copy.text.enterZipToCalculateToast}
+            actionLabel={copy.text.calculateShippingButton}
+            actionType={FieldActionRowActionType.Submit}
+            field={FieldActionRowField.Cep}
+            scope={FieldActionRowScope.Cart}
+          />
+          <p class="freight-result" id="freight-result" role="status"></p>
+        </form>
+      </div>
+      <div class="cart-foot-action">
+        <DisabledTooltip
+          describedBy="cart-send-reason"
+          reason={copy.text.nothingInCartToSendToast}
+        >
+          <WhatsAppButton
+            layout={WhatsAppButtonLayout.Button}
+            partId="cart-send"
+            slotName="send"
+          />
+        </DisabledTooltip>
+      </div>
+    </div>
+  </div>
+</div>

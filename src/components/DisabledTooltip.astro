@@ -1,0 +1,14 @@
+---
+type DisabledTooltipProperties = {
+  describedBy: string;
+  reason: string;
+};
+
+const { describedBy, reason } = Astro.props as DisabledTooltipProperties;
+---
+<span class="disabled-tooltip">
+  <slot />
+  <span class="disabled-tooltip-bubble" id={describedBy} role="tooltip">
+    {reason}
+  </span>
+</span>

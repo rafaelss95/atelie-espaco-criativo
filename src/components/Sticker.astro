@@ -1,0 +1,33 @@
+---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  StickerName,
+  StickerTone,
+  nextStickerInstanceSuffix,
+  stickerGraphicClass,
+  uniquifyStickerSvgIds,
+} from "#source/stickers.ts";
+
+type Props = {
+  class?: string;
+  name: StickerName;
+  tone?: StickerTone;
+};
+
+const { class: className = "", name, tone = StickerTone.Rosa } = Astro.props;
+
+const stickerDirectory = join(process.cwd(), "public", "assets", "stickers");
+const markup = uniquifyStickerSvgIds(
+  readFileSync(join(stickerDirectory, `${name}.svg`), "utf8"),
+  nextStickerInstanceSuffix(),
+);
+const graphicClass = stickerGraphicClass(tone);
+const rootClass = [graphicClass, className].filter(Boolean).join(" ");
+---
+<span
+  aria-hidden="true"
+  class={rootClass}
+  data-sticker={name}
+  set:html={markup}
+/>

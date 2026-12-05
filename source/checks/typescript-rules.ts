@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import ts from "typescript";
+import { scriptKindForPath } from "#source/checks/file-kinds.ts";
 
 const visibleAttributeNames = new Set(["alt", "aria-label", "placeholder", "title"]);
 
@@ -13,7 +14,7 @@ export function typescriptProblems(filePath: string, text: string): readonly str
     text,
     ts.ScriptTarget.Latest,
     true,
-    scriptKind(filePath),
+    scriptKindForPath(filePath),
   );
   const problems: string[] = [];
   if (hasComment(sourceFile)) {
@@ -47,7 +48,7 @@ function jsxAttributeProblems(filePath: string, node: ts.JsxAttribute): readonly
   if (
     !isCopyFile(filePath) &&
     visibleAttributeNames.has(attributeName) &&
-    node.initializer !== undefined &&
+    node.initializer != null &&
     ts.isStringLiteral(node.initializer) &&
     hasLetters(node.initializer.text)
   ) {
@@ -69,31 +70,21 @@ function isLiteralUnion(node: ts.UnionTypeNode): boolean {
 
 function hasComment(sourceFile: ts.SourceFile): boolean {
   const text = sourceFile.getFullText();
-  let found = false;
+  let hasFound = false;
   const visit = (node: ts.Node): void => {
-    if (found) {
+    if (hasFound) {
       return;
     }
     const leading = ts.getLeadingCommentRanges(text, node.pos);
     const trailing = ts.getTrailingCommentRanges(text, node.end);
-    if (
-      (leading !== undefined && leading.length > 0) ||
-      (trailing !== undefined && trailing.length > 0)
-    ) {
-      found = true;
+    if ((leading != null && leading.length > 0) || (trailing != null && trailing.length > 0)) {
+      hasFound = true;
       return;
     }
     ts.forEachChild(node, visit);
   };
   visit(sourceFile);
-  return found;
-}
-
-function scriptKind(filePath: string): ts.ScriptKind {
-  if (filePath.endsWith(".tsx")) {
-    return ts.ScriptKind.TSX;
-  }
-  return ts.ScriptKind.TS;
+  return hasFound;
 }
 
 function hasLetters(text: string): boolean {

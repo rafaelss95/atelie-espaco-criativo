@@ -1,16 +1,33 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
-import { listFiles } from "./files.ts";
+import {
+  isJavaScriptFile,
+  isJsonFile,
+  isOxlintConfigFile,
+  isPackageLockJsonFile,
+  isTypeScriptSourceFile,
+  scriptKindForPath,
+} from "#source/checks/file-kinds.ts";
+import { listFiles } from "#source/checks/files.ts";
+import { stripJsonComments } from "#source/checks/oxlint-rules.ts";
+import { isSemanticLiteralOrderBinding } from "#source/checks/sorted-literal-allowlist.ts";
+
+const LIST_MARKER_LENGTH = 2;
+const MIN_SORTABLE_LITERAL_COUNT = 2;
+const sortedLiteralRoots = new Set(["scripts", "site", "source", "src"]);
 
 export function checkSorted(root: string): readonly string[] {
   const problems: string[] = [];
   for (const filePath of listFiles(root)) {
-    if (filePath.endsWith(".json") && !filePath.endsWith("package-lock.json")) {
+    if (isJsonFile(filePath) && !isPackageLockJsonFile(filePath)) {
       problems.push(...jsonFileProblems(filePath));
     }
-    if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
+    if (isTypeScriptSourceFile(filePath)) {
       problems.push(...structureProblems(filePath, readFileSync(filePath, "utf8")));
+    }
+    if (isSortedLiteralScope(filePath, root) && isLiteralCollectionFile(filePath)) {
+      problems.push(...literalCollectionProblems(filePath, readFileSync(filePath, "utf8"), root));
     }
   }
   problems.push(...pathTextProblems(join(root, ".gitignore"), gitignoreProblems));
@@ -30,8 +47,9 @@ function pathTextProblems(
 
 function jsonFileProblems(filePath: string): readonly string[] {
   const text = readFileSync(filePath, "utf8");
+  const source = isOxlintConfigFile(filePath) ? stripJsonComments(text) : text;
   try {
-    const value: unknown = JSON.parse(text);
+    const value: unknown = JSON.parse(source);
     return jsonKeyProblems(filePath, value, "$");
   } catch {
     return [`${filePath} is not valid JSON`];
@@ -46,7 +64,7 @@ function jsonKeyProblems(filePath: string, value: unknown, pointer: string): str
     }
     return problems;
   }
-  if (typeof value !== "object" || value === null) {
+  if (typeof value !== "object" || value == null) {
     return [];
   }
   const entries = Object.entries(value);
@@ -67,7 +85,7 @@ function structureProblems(filePath: string, text: string): string[] {
     text,
     ts.ScriptTarget.Latest,
     true,
-    scriptKind(filePath),
+    scriptKindForPath(filePath),
   );
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
@@ -81,6 +99,116 @@ function structureProblems(filePath: string, text: string): string[] {
   };
   visit(sourceFile);
   return problems;
+}
+
+function isSortedLiteralScope(filePath: string, root: string): boolean {
+  const relativePath = filePath.slice(root.length + 1).replaceAll("\\", "/");
+  const top = relativePath.split("/")[0] ?? "";
+  return sortedLiteralRoots.has(top);
+}
+
+function isLiteralCollectionFile(filePath: string): boolean {
+  return isTypeScriptSourceFile(filePath) || isJavaScriptFile(filePath);
+}
+
+function literalCollectionProblems(filePath: string, text: string, root: string): string[] {
+  const relativePath = filePath.slice(root.length + 1).replaceAll("\\", "/");
+  const sourceFile = ts.createSourceFile(
+    filePath,
+    text,
+    ts.ScriptTarget.Latest,
+    true,
+    scriptKindForPath(filePath),
+  );
+  const problems: string[] = [];
+  const visit = (node: ts.Node): void => {
+    if (ts.isVariableStatement(node) && hasConstModifier(node)) {
+      for (const declaration of node.declarationList.declarations) {
+        problems.push(...literalCollectionBindingProblems(relativePath, filePath, declaration));
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return problems;
+}
+
+const sortableLiteralPattern = /^[a-z0-9._-]+$/u;
+
+function hasConstModifier(node: ts.VariableStatement): boolean {
+  if (node.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ConstKeyword)) {
+    return true;
+  }
+  return (node.declarationList.flags & ts.NodeFlags.Const) !== 0;
+}
+
+function literalCollectionBindingProblems(
+  relativePath: string,
+  filePath: string,
+  declaration: ts.VariableDeclaration,
+): readonly string[] {
+  if (!ts.isIdentifier(declaration.name) || declaration.initializer == null) {
+    return [];
+  }
+  const binding = declaration.name.text;
+  const allowlisted = isSemanticLiteralOrderBinding(relativePath, binding);
+  if (allowlisted != null) {
+    return [];
+  }
+  const values = literalStringValues(declaration.initializer);
+  if (values == null) {
+    return [];
+  }
+  if (values.length < MIN_SORTABLE_LITERAL_COUNT || !isSortableLiteralList(values)) {
+    return [];
+  }
+  if (isSorted(values)) {
+    return [];
+  }
+  return [`${filePath} ${binding} entries are not sorted: ${values.join(", ")}`];
+}
+
+function literalStringValues(initializer: ts.Expression): string[] | null {
+  const expression = unwrapConstAssertion(initializer);
+  if (ts.isArrayLiteralExpression(expression)) {
+    return stringLiteralElements(expression);
+  }
+  if (!ts.isNewExpression(expression) || expression.arguments == null) {
+    return null;
+  }
+  if (!ts.isIdentifier(expression.expression) || expression.expression.text !== "Set") {
+    return null;
+  }
+  const argument = expression.arguments[0];
+  if (argument == null || !ts.isArrayLiteralExpression(argument)) {
+    return null;
+  }
+  return stringLiteralElements(argument);
+}
+
+function unwrapConstAssertion(expression: ts.Expression): ts.Expression {
+  if (ts.isAsExpression(expression) || ts.isTypeAssertionExpression(expression)) {
+    return unwrapConstAssertion(expression.expression);
+  }
+  return expression;
+}
+
+function stringLiteralElements(node: ts.ArrayLiteralExpression): string[] {
+  const values: string[] = [];
+  for (const element of node.elements) {
+    if (!ts.isStringLiteral(element)) {
+      return [];
+    }
+    values.push(element.text);
+  }
+  return values;
+}
+
+function isSortableLiteralList(values: readonly string[]): boolean {
+  if (values.some((value) => value.startsWith("--"))) {
+    return false;
+  }
+  return values.every((value) => sortableLiteralPattern.test(value));
 }
 
 function enumMemberProblems(
@@ -98,7 +226,7 @@ function enumMemberProblems(
 function typeFieldProblems(filePath: string, typeName: string, node: ts.TypeLiteralNode): string[] {
   const names: string[] = [];
   for (const member of node.members) {
-    if (!ts.isPropertySignature(member) || member.name === undefined) {
+    if (!ts.isPropertySignature(member) || member.name == null) {
       return [];
     }
     names.push(staticPropertyName(member.name));
@@ -114,13 +242,6 @@ function staticPropertyName(name: ts.PropertyName): string {
     return name.text;
   }
   return name.getText();
-}
-
-function scriptKind(filePath: string): ts.ScriptKind {
-  if (filePath.endsWith(".tsx")) {
-    return ts.ScriptKind.TSX;
-  }
-  return ts.ScriptKind.TS;
 }
 
 function gitignoreProblems(text: string): readonly string[] {
@@ -161,7 +282,7 @@ function readmeItems(body: string): string[] {
   for (const line of body.split("\n")) {
     const trimmed = line.trim();
     if (trimmed.startsWith("- ")) {
-      items.push(trimmed.slice(2).trim());
+      items.push(trimmed.slice(LIST_MARKER_LENGTH).trim());
       continue;
     }
     if (!trimmed.startsWith("|") || trimmed.startsWith("| ---") || trimmed.startsWith("| Source")) {
@@ -182,7 +303,7 @@ function readmeItems(body: string): string[] {
 function isSorted(values: readonly string[]): boolean {
   let previous: string | undefined;
   for (const current of values) {
-    if (previous !== undefined && previous > current) {
+    if (previous != null && previous > current) {
       return false;
     }
     previous = current;

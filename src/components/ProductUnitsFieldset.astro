@@ -1,0 +1,45 @@
+---
+import { copy } from "#source/copy.ts";
+---
+<fieldset class="choice-row">
+  <legend>{copy.text.pieceQuantityLabel}</legend>
+  <div class="choice-toggle">
+    <label>
+      <input
+        aria-label={`10${copy.text.piecePluralSuffix}`}
+        checked=""
+        name="person-units"
+        type="radio"
+        value="10"
+      />
+      <span>10</span>
+    </label>
+    <label>
+      <input
+        aria-label={`25${copy.text.piecePluralSuffix}`}
+        name="person-units"
+        type="radio"
+        value="25"
+      />
+      <span>25</span>
+    </label>
+    <label>
+      <input
+        aria-label={`50${copy.text.piecePluralSuffix}`}
+        name="person-units"
+        type="radio"
+        value="50"
+      />
+      <span>50</span>
+    </label>
+    <label>
+      <input
+        aria-label={`100${copy.text.piecePluralSuffix}`}
+        name="person-units"
+        type="radio"
+        value="100"
+      />
+      <span>100</span>
+    </label>
+  </div>
+</fieldset>

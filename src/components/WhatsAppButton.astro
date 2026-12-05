@@ -1,0 +1,54 @@
+---
+import WhatsAppGlyph from "#components/WhatsAppGlyph.astro";
+import { copy } from "#source/copy.ts";
+import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
+
+type WhatsAppButtonProperties = {
+  ariaDescribedBy?: string;
+  ariaLabel?: string;
+  href?: string;
+  layout: WhatsAppButtonLayout;
+  partId?: string;
+  slotName?: string;
+  trackOrder?: boolean;
+};
+
+const {
+  ariaDescribedBy,
+  ariaLabel,
+  href,
+  layout,
+  partId,
+  slotName,
+  trackOrder = true,
+} = Astro.props as WhatsAppButtonProperties;
+const orderAttr = trackOrder ? "whatsapp" : undefined;
+const headerLayout = layout === WhatsAppButtonLayout.Header;
+const floatLayout = layout === WhatsAppButtonLayout.Float;
+const desktopOrderSlot = headerLayout ? "desktop-order" : undefined;
+const slotAttr = slotName ?? desktopOrderSlot;
+const anchorClass = floatLayout
+  ? "whatsapp-float"
+  : "button icon-label-link whatsapp-order";
+const headerAccessibleName = copy.text.whatsappWord;
+---
+<a
+  aria-describedby={ariaDescribedBy}
+  aria-label={headerLayout ? headerAccessibleName : ariaLabel}
+  class:list={[anchorClass, headerLayout && "whatsapp-order-icon"]}
+  data-kind="whatsapp"
+  data-header-action={headerLayout ? "true" : undefined}
+  data-order={orderAttr}
+  data-part={partId}
+  data-slot={slotAttr}
+  data-tip={headerLayout ? copy.text.whatsappWord : undefined}
+  data-tip-position={headerLayout ? "bottom" : undefined}
+  href={href}
+  rel={href == null ? undefined : "noopener"}
+  target={href == null ? undefined : "_blank"}
+>
+  <span class="icon-label-link__icon">
+    <WhatsAppGlyph />
+  </span>
+  <span class="whatsapp-order-label">{copy.text.orderOnWhatsAppLabel}</span>
+</a>

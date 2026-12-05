@@ -4,6 +4,7 @@
     "esModuleInterop": true,
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
+    "lib": ["dom", "dom.iterable", "es2024"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "noEmit": true,
@@ -15,5 +16,11 @@
     "target": "es2024",
     "verbatimModuleSyntax": true
   },
-  "include": ["scripts/**/*.ts", "source/**/*.ts", "tests/**/*.ts", "vitest.config.ts"]
+  "include": [
+    "astro.config.ts",
+    "scripts/**/*.ts",
+    "source/**/*.ts",
+    "tests/**/*.ts",
+    "vitest.config.ts"
+  ]
 }

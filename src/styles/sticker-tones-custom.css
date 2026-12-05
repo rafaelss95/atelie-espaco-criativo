@@ -1,0 +1,23 @@
+.sticker-graphic.sticker-tone-custom {
+  --sticker-tone-01: color-mix(in srgb, var(--composer-sticker-hex) 72%, black);
+  --sticker-tone-02: color-mix(in srgb, var(--composer-sticker-hex) 86%, black);
+  --sticker-tone-03: color-mix(in srgb, var(--composer-sticker-hex) 78%, black);
+  --sticker-tone-04: color-mix(in srgb, var(--composer-sticker-hex) 82%, black);
+  --sticker-tone-05: color-mix(in srgb, var(--composer-sticker-hex) 80%, black);
+  --sticker-tone-06: color-mix(in srgb, var(--composer-sticker-hex) 76%, black);
+  --sticker-tone-07: color-mix(in srgb, var(--composer-sticker-hex) 62%, white);
+  --sticker-tone-08: color-mix(in srgb, var(--composer-sticker-hex) 88%, black);
+  --sticker-tone-09: color-mix(in srgb, var(--composer-sticker-hex) 58%, white);
+  --sticker-tone-10: var(--composer-sticker-hex);
+  --sticker-tone-11: var(--composer-sticker-hex);
+  --sticker-tone-12: color-mix(in srgb, var(--composer-sticker-hex) 72%, white);
+  --sticker-tone-13: color-mix(in srgb, var(--composer-sticker-hex) 64%, white);
+  --sticker-tone-14: color-mix(in srgb, var(--composer-sticker-hex) 60%, white);
+  --sticker-tone-15: color-mix(in srgb, var(--composer-sticker-hex) 62%, white);
+  --sticker-tone-16: color-mix(in srgb, var(--composer-sticker-hex) 62%, white);
+  --sticker-tone-17: color-mix(in srgb, var(--composer-sticker-hex) 82%, white);
+  --sticker-tone-18: color-mix(in srgb, var(--composer-sticker-hex) 74%, white);
+  --sticker-tone-19: color-mix(in srgb, var(--composer-sticker-hex) 92%, white);
+  --sticker-tone-20: color-mix(in srgb, var(--composer-sticker-hex) 94%, white);
+  --sticker-tone-21: color-mix(in srgb, var(--composer-sticker-hex) 98%, white);
+}

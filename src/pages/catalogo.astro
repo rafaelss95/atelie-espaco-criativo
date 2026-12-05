@@ -1,0 +1,1455 @@
+---
+import SiteNavigation from "#components/SiteNavigation.astro";
+import { Image } from "astro:assets";
+import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
+import CatalogProductColorPicker from "#components/CatalogProductColorPicker.astro";
+import MobileFloatChrome from "#components/MobileFloatChrome.astro";
+import CartPanel from "#components/CartPanel.astro";
+import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
+import SiteFooter from "#components/SiteFooter.astro";
+import BrandLockup from "#components/BrandLockup.astro";
+import ShopeeSealLink from "#components/ShopeeSealLink.astro";
+import WhatsAppButton from "#components/WhatsAppButton.astro";
+import ShopLayout from "#layouts/ShopLayout.astro";
+import ProductCatalogPriceOffer from "#components/ProductCatalogPriceOffer.astro";
+import { CatalogCategoryId } from "#source/catalog-categories.ts";
+import { catalogProductCardCount } from "#source/catalog.ts";
+import { piecePriceByProductId } from "#source/product-pricing.ts";
+import ProductSpecListItem from "#components/ProductSpecListItem.astro";
+import { copy } from "#source/copy.ts";
+import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
+import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
+import { whatsappMeHref, whatsappSiteOrderHref } from "#source/store.ts";
+import Pill from "#components/Pill.astro";
+import PillIconSparkle from "#components/PillIconSparkle.astro";
+
+function filterChipParts(label: string) {
+  const spaceIndex = label.indexOf(" ");
+  if (spaceIndex === -1) {
+    return { icon: "", text: label };
+  }
+  return {
+    icon: label.slice(0, spaceIndex),
+    text: label.slice(spaceIndex + 1),
+  };
+}
+
+const birthdayFilter = filterChipParts(copy.text.birthdayCategoryFilter);
+const baptismFilter = filterChipParts(copy.text.baptismCategoryFilter);
+const genderRevealFilter = filterChipParts(
+  copy.text.genderRevealCategoryFilter,
+);
+const assemblyFilter = filterChipParts(copy.text.assemblyKitCategoryFilter);
+const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
+---
+<ShopLayout
+  canonical={copy.pages["catalog"].canonical}
+  clientScript={true}
+  description={copy.pages["catalog"].description}
+  image={copy.pages["catalog"].image}
+  robots={copy.pages["catalog"].robots}
+  title={copy.pages["catalog"].title}
+>
+  <div aria-hidden="true" class="season">
+    <div class="season-garland"></div>
+  </div>
+  <a class="skip-link" href="#content">
+    {copy.text.skipToMainContent}
+  </a>
+  <header class="header">
+    <div class="wrap" data-region="navigation">
+      <BrandLockup surface={BrandLockupSurface.Header} />
+      <div class="navigation-end">
+        <span aria-controls="site-navigation" hidden=""></span>
+        <SiteNavigation catalogIsCurrent />
+        <div class="header-actions">
+          <MenuHeaderIconButton />
+          <ShopeeSealLink />
+          <button
+            aria-checked="false"
+            aria-label={copy.text.lightModeLabel}
+            class="theme-toggle"
+            data-part="theme-toggle"
+            role="switch"
+            type="button"
+          >
+            <span aria-hidden="true" class="theme-track">
+              <span class="theme-knob"></span>
+            </span>
+            <span class="theme-switch-label">
+              <span class="theme-label-light">{copy.text.lightModeLabel}</span>
+              <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
+            </span>
+          </button>
+          <WhatsAppButton
+            ariaLabel={copy.text.orderOnWhatsAppNavButton}
+            href={whatsappSiteOrderHref()}
+            layout={WhatsAppButtonLayout.Header}
+          />
+          <CartHeaderIconButton />
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <section class="products-section" data-animate="" data-part="products">
+      <div class="section-head">
+        <div>
+          <Pill icon={PillIconSparkle} label={copy.text.forThePartyPill} />
+          <h1>{copy.text.catalogNavLabel}</h1>
+          <p>{copy.pages.catalog.description}</p>
+        </div>
+      </div>
+      <div
+        aria-label={copy.text.filterProductsByCategoryAriaLabel}
+        class="filter-bar"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="filter-chip"
+          data-active=""
+          data-filter="todos"
+          role="tab"
+          type="button"
+        >
+          <span aria-hidden="true" class="filter-chip-icon">
+            {copy.text.filterAllProductsIcon}
+          </span>
+          <span class="filter-chip-label">
+            {copy.text.filterAllProductsShort} ({catalogProductCardCount})
+          </span>
+          <span data-part="filter-count" hidden="">
+            {catalogProductCardCount}
+          </span>
+        </button>
+        <button
+          aria-selected="false"
+          class="filter-chip"
+          data-filter="aniversario"
+          role="tab"
+          type="button"
+        >
+          <span aria-hidden="true" class="filter-chip-icon">
+            {birthdayFilter.icon}
+          </span>
+          <span class="filter-chip-label">{birthdayFilter.text}</span>
+        </button>
+        <button
+          aria-selected="false"
+          class="filter-chip"
+          data-filter="batizado"
+          role="tab"
+          type="button"
+        >
+          <span aria-hidden="true" class="filter-chip-icon">
+            {baptismFilter.icon}
+          </span>
+          <span class="filter-chip-label">{baptismFilter.text}</span>
+        </button>
+        <button
+          aria-selected="false"
+          class="filter-chip"
+          data-filter="cha-revelacao"
+          role="tab"
+          type="button"
+        >
+          <span aria-hidden="true" class="filter-chip-icon">
+            {genderRevealFilter.icon}
+          </span>
+          <span class="filter-chip-label">{genderRevealFilter.text}</span>
+        </button>
+        <button
+          aria-selected="false"
+          class="filter-chip"
+          data-filter="kit-montagem"
+          role="tab"
+          type="button"
+        >
+          <span aria-hidden="true" class="filter-chip-icon">
+            {assemblyFilter.icon}
+          </span>
+          <span class="filter-chip-label">{assemblyFilter.text}</span>
+        </button>
+        <button
+          aria-selected="false"
+          class="filter-chip"
+          data-filter={CatalogCategoryId.Keepsakes}
+          role="tab"
+          type="button"
+        >
+          <span aria-hidden="true" class="filter-chip-icon">
+            {keepsakesFilter.icon}
+          </span>
+          <span class="filter-chip-label">{keepsakesFilter.text}</span>
+        </button>
+      </div>
+      <div class="products-grid">
+        <article
+          class="product-card"
+          data-category="aniversario"
+          data-page="produtos/kit-festa-luxo-meninas.html?genero=meninas"
+          data-part="girls-luxury-kit"
+        >
+          <div class="product-thumb" data-theme="girls">
+            <span class="product-tag-right">{copy.text.mostOrderedBadge}</span>
+            <Image
+              alt={copy.text.luxuryBoxIllustrationAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/01-girls-luxury-kit.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-festa-luxo-meninas.html?genero=meninas">
+                  {copy.text.luxuryPartyKitTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-festa-luxo-meninas.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["kit-festa-luxo-meninas"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.luxuryPartyKitIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.luxuryPartyKitIncludesDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.luxuryPartyKitFinishingDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.girlsLuxuryKit}
+                productId="girlsLuxuryKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-festa-luxo-meninas.html?genero=meninas"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category="aniversario"
+          data-page="produtos/kit-sacolinhas-meninas.html?genero=meninas"
+          data-part="girls-bags-kit"
+        >
+          <div class="product-thumb" data-theme="girls">
+            <Image
+              alt={copy.text.littleBoxesImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/02-girls-bags.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-sacolinhas-meninas.html?genero=meninas">
+                  {copy.text.partyBagsKitTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-sacolinhas-meninas.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["kit-sacolinhas-meninas"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.partyBagsIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.partyBagsFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.partyBagsDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.girlsBagsKit}
+                productId="girlsBagsKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-sacolinhas-meninas.html?genero=meninas"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category="aniversario"
+          data-page="produtos/kit-festa-aventura-meninos.html?genero=meninos"
+          data-part="boys-adventure-kit"
+        >
+          <div class="product-thumb" data-theme="boys">
+            <span class="product-tag-right">{copy.text.featuredBadge}</span>
+            <Image
+              alt={copy.text.superPartyKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/03-boys-adventure.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-festa-aventura-meninos.html?genero=meninos">
+                  {copy.text.adventurePartyKitTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-festa-aventura-meninos.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["kit-festa-aventura-meninos"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.adventurePartyKitIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.adventurePartyKitIncludesDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.adventurePartyKitDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.boysAdventureKit}
+                productId="boysAdventureKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-festa-aventura-meninos.html?genero=meninos"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category="aniversario"
+          data-page="produtos/combo-mesa-meninos.html?genero=meninos"
+          data-part="boys-table-combo"
+        >
+          <div class="product-thumb" data-theme="boys">
+            <Image
+              alt={copy.text.designOption2ShowcaseIllustrationAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/04-boys-combo.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/combo-mesa-meninos.html?genero=meninos">
+                  {copy.text.cakeTableComboTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/combo-mesa-meninos.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["combo-mesa-meninos"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.cakeTableComboFinishingDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.cakeTableComboFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.cakeTableComboDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.boysTableCombo}
+                productId="boysTableCombo"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/combo-mesa-meninos.html?genero=meninos"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category="batizado"
+          data-page="produtos/kit-lembrancinhas-batizado.html"
+          data-part="baptism-favors-kit"
+        >
+          <div class="product-thumb" data-theme="baptism">
+            <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
+            <span class="product-tag-right">{copy.text.classicGoldBadge}</span>
+            <Image
+              alt={copy.text.baptismKitCarouselImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/05-baptism-kit.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-lembrancinhas-batizado.html">
+                  {copy.text.baptismKeepsakesTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-lembrancinhas-batizado.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["kit-lembrancinhas-batizado"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.baptismKeepsakesFinishingDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.baptismKeepsakesFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.baptismKeepsakesDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.baptismFavorsKit}
+                productId="baptismFavorsKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-lembrancinhas-batizado.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category="batizado"
+          data-page="produtos/caixa-padrinhos-batizado.html"
+          data-part="baptism-godparents-box"
+        >
+          <div class="product-thumb" data-theme="baptism">
+            <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
+            <Image
+              alt={copy.text.luxuryBoxIllustrationAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/06-baptism-godparents.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/caixa-padrinhos-batizado.html">
+                  {copy.text.godparentInvitationBoxTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/caixa-padrinhos-batizado.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["caixa-padrinhos-batizado"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.godparentBoxIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.godparentBoxFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.godparentBoxDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.baptismGodparentsBox}
+                productId="baptismGodparentsBox"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/caixa-padrinhos-batizado.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category="cha-revelacao"
+          data-page="produtos/kit-cha-revelacao.html"
+          data-part="gender-reveal-kit"
+        >
+          <div class="product-thumb" data-theme="gender-reveal">
+            <span class="product-badge">
+              {copy.text.genderRevealCategoryFilter}
+            </span>
+            <Image
+              alt={copy.text.baptismKitCarouselImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/07-gender-reveal.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-cha-revelacao.html">
+                  {copy.text.genderRevealBearsKitTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-cha-revelacao.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["kit-cha-revelacao"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.genderRevealBearsFinishingDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.genderRevealBearsFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.genderRevealBearsDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.genderRevealKit}
+                productId="genderRevealKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-cha-revelacao.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category="kit-montagem"
+          data-page="produtos/kit-montagem-facil.html"
+          data-part="easy-assembly-kit"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">
+              {copy.text.assemblyKitCategoryEmoji}
+            </span>
+            <Image
+              alt={copy.text.designOption2ShowcaseIllustrationAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/08-assembly-kit.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-montagem-facil.html">
+                  {copy.text.easyAssemblyKitTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-montagem-facil.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["kit-montagem-facil"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.easyAssemblyKitIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.easyAssemblyKitIncludesDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.easyAssemblyKitDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.easyAssemblyKit}
+                productId="easyAssemblyKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-montagem-facil.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category="kit-montagem"
+          data-page="produtos/super-kit-festa.html"
+          data-part="super-party-kit"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.superPartyEmoji}</span>
+            <Image
+              alt={copy.text.superPartyKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/09-super-kit.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/super-kit-festa.html">
+                  {copy.text.superPartyKitTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/super-kit-festa.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.superPartyKitDescription}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.superPartyKitPiecesAverage}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.superPartyKitFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <li>
+                  <strong>{copy.text.differentialLabel}</strong>
+                  {copy.text.superPartyKitDifferentialPrefix}
+                  <a
+                    class="inline‑link"
+                    href={whatsappMeHref()}
+                    rel="noopener"
+                    target="_blank"
+                  >
+                    {copy.text.whatsappWord}
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.superPartyKit}
+                productId="superPartyKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/super-kit-festa.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/kit-cineminha.html"
+          data-part="mini-cinema-kit"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.movieNightEmoji}</span>
+            <Image
+              alt={copy.text.movieNightKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/10-mini-cinema.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-cineminha.html">
+                  {copy.text.movieNightKitTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-cineminha.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["kit-cineminha"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.movieNightKitIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.movieNightKitFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.movieNightKitDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.miniCinemaKit}
+                productId="miniCinemaKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-cineminha.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/saquinho-ziplock.html?genero=meninas"
+          data-part="ziplock-bag"
+        >
+          <div class="product-thumb" data-theme="girls">
+            <span class="product-badge">{copy.text.ziplockBagEmoji}</span>
+            <Image
+              alt={copy.text.ziplockBagImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/11-ziplock.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/saquinho-ziplock.html?genero=meninas">
+                  {copy.text.ziplockBagEmoji}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/saquinho-ziplock.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.ziplockBagDescription}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.ziplockBagIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.ziplockBagFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.ziplockBagDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.ziplockBag}
+                productId="ziplockBag"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/saquinho-ziplock.html?genero=meninas"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/lousa-magica.html?genero=meninos"
+          data-part="magic-slate"
+        >
+          <div class="product-thumb" data-theme="boys">
+            <span class="product-badge">{copy.text.magicSlateEmoji}</span>
+            <Image
+              alt={copy.text.magicSlateImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/12-magic-slate.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/lousa-magica.html?genero=meninos">
+                  {copy.text.magicSlateTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/lousa-magica.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.magicSlateDescription}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.magicSlateIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.magicSlateFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.magicSlateDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.magicSlate}
+                productId="magicSlate"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/lousa-magica.html?genero=meninos"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/tubete.html"
+          data-part="party-tube"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.tubeEmoji}</span>
+            <Image
+              alt={copy.text.tubeImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/13-party-tube.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/tubete.html">{copy.text.tubeProductName}</a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/tubete.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">{copy.text.tubeDescription}</p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.tubeIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.tubeFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.tubeDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.partyTube}
+                productId="partyTube"
+              />
+              <a class="button-buy-whatsapp" href="/produtos/tubete.html">
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/cofrinho.html"
+          data-part="piggy-bank"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.piggyBankEmoji}</span>
+            <Image
+              alt={copy.text.piggyBankImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/17-piggy-bank.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/cofrinho.html">
+                  {copy.text.piggyBankHeading}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/cofrinho.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["cofrinho"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.piggyBankIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.piggyBankFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.piggyBankDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.piggyBank}
+                productId="piggyBank"
+              />
+              <a class="button-buy-whatsapp" href="/produtos/cofrinho.html">
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/kit-de-colorir.html"
+          data-part="coloring-kit"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.coloringKitEmoji}</span>
+            <Image
+              alt={copy.text.coloringKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/18-coloring-kit.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-de-colorir.html">
+                  {copy.text.coloringKitHeading}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-de-colorir.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["kit-de-colorir"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.coloringKitIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.coloringKitFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.coloringKitPartyBagFillDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.coloringKit}
+                productId="coloringKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-de-colorir.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/kit-diversao-balde.html?genero=meninos"
+          data-part="bucket-kit"
+        >
+          <div class="product-thumb" data-theme="boys">
+            <span class="product-badge">{copy.text.bucketFunEmoji}</span>
+            <Image
+              alt={copy.text.bucketFunKitImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/14-bucket.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/kit-diversao-balde.html?genero=meninos">
+                  {copy.text.bucketFunKitTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/kit-diversao-balde.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.bucketFunKitDescription}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.bucketFunKitIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.bucketFunKitFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.bucketFunKitDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.bucketKit}
+                productId="bucketKit"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/kit-diversao-balde.html?genero=meninos"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/caixinhas.html?genero=meninas"
+          data-part="small-boxes"
+        >
+          <div class="product-thumb" data-theme="girls">
+            <span class="product-badge">{copy.text.littleBoxesEmoji}</span>
+            <Image
+              alt={copy.text.littleBoxesImageAlt}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/15-small-boxes.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <CatalogProductColorPicker />
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/caixinhas.html?genero=meninas">
+                  {copy.text.littleBoxesProductName}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/caixinhas.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.text.littleBoxesDescription}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.littleBoxesIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.littleBoxesFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.littleBoxesDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.smallBoxes}
+                productId="smallBoxes"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/caixinhas.html?genero=meninas"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+        <article
+          class="product-card"
+          data-category={CatalogCategoryId.Keepsakes}
+          data-page="produtos/filtros-instagram.html"
+          data-part="instagram-filters"
+        >
+          <div class="product-thumb" data-theme="kit">
+            <span class="product-badge">{copy.text.instagramFiltersEmoji}</span>
+            <Image
+              alt={copy.text.instagramFilterProductTitle}
+              class="product-art"
+              height="400"
+              loading="lazy"
+              src="/assets/products/16-filters.svg"
+              width="560"
+            />
+            <span aria-hidden="true" class="catalog-tint"></span>
+          </div>
+          <div class="product-body">
+            <div>
+              <h2>
+                <a href="/produtos/filtros-instagram.html">
+                  {copy.text.instagramFiltersTitle}
+                </a>
+              </h2>
+              <p class="product-link">
+                <a
+                  class="button"
+                  data-kind="whatsapp"
+                  data-share="/produtos/filtros-instagram.html"
+                  data-slot="share"
+                  href={whatsappMeHref()}
+                >
+                  {copy.text.shareButton}
+                </a>
+              </p>
+              <p class="product-description">
+                {copy.pages["filtros-instagram"].description}
+              </p>
+              <ul class="product-specs">
+                <ProductSpecListItem
+                  detail={copy.text.instagramFilterIncludesDetail}
+                  label={copy.text.includesLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.instagramFilterFinishingDetail}
+                  label={copy.text.finishingLabel}
+                />
+                <ProductSpecListItem
+                  detail={copy.text.instagramFilterDifferentialDetail}
+                  label={copy.text.differentialLabel}
+                />
+              </ul>
+            </div>
+            <div class="product-footer">
+              <ProductCatalogPriceOffer
+                piecePriceInReais={piecePriceByProductId.instagramFilters}
+                productId="instagramFilters"
+              />
+              <a
+                class="button-buy-whatsapp"
+                href="/produtos/filtros-instagram.html"
+              >
+                {copy.text.chooseKitButton}
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+  <CartPanel />
+  <MobileFloatChrome />
+  <button
+    aria-label={copy.text.backToTopAriaLabel}
+    class="to-top"
+    data-part="to-top"
+    hidden=""
+    type="button"
+  >
+    <svg aria-hidden="true" class="to-top-icon" viewBox="0 0 24 24">
+      <path
+        d="m6 14 6-6 6 6"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.2"
+      ></path>
+    </svg>
+    <span class="to-label">{copy.text.backToTopLabel}</span>
+  </button>
+</ShopLayout>

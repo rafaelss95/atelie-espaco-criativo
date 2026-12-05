@@ -1,0 +1,25 @@
+---
+import { copy } from "#source/copy.ts";
+import type { ColorPickerSwatch } from "#source/color-picker-presets.ts";
+
+type ColorPickerSwatchButtonProperties = {
+  active: boolean;
+  catalogPreset: boolean;
+  swatch: ColorPickerSwatch;
+};
+
+const { active, catalogPreset, swatch } =
+  Astro.props as ColorPickerSwatchButtonProperties;
+---
+<button
+  aria-label={copy.text[swatch.ariaLabelKey]}
+  aria-pressed={active ? "true" : "false"}
+  class="color-dot"
+  data-active={active ? "" : undefined}
+  data-background={swatch.backgroundKey}
+  data-color={swatch.hex}
+  data-swatch={swatch.catalogSwatchKey}
+  data-tint={catalogPreset ? swatch.hex : undefined}
+  data-tip={copy.text[swatch.ariaLabelKey]}
+  type="button"
+/>

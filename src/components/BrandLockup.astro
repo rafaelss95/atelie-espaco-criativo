@@ -1,0 +1,33 @@
+---
+import InstagramProfileLink from "#components/InstagramProfileLink.astro";
+import { copy } from "#source/copy.ts";
+import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
+import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
+
+type BrandLockupProperties = {
+  surface: BrandLockupSurface;
+};
+
+const { surface } = Astro.props as BrandLockupProperties;
+const headerSurface = surface === BrandLockupSurface.Header;
+---
+<div class="brand-lockup" data-surface={surface}>
+  <a
+    aria-label={copy.text.homeBrandAriaLabel}
+    class="brand"
+    data-scroll="start"
+    href="/"
+  >
+    <span aria-hidden="true" class="brand-badge">
+      🎀
+    </span>
+    <span class="brand-name">{copy.text.storeName}</span>
+  </a>
+  <InstagramProfileLink
+    surface={
+      headerSurface
+        ? InstagramProfileLinkSurface.BrandHandle
+        : InstagramProfileLinkSurface.FooterHandle
+    }
+  />
+</div>

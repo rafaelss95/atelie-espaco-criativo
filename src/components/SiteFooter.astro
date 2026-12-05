@@ -1,0 +1,18 @@
+---
+import BrandLockup from "#components/BrandLockup.astro";
+import { copy } from "#source/copy.ts";
+import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
+---
+<footer class="footer">
+  <div class="wrap" data-region="footer">
+    <BrandLockup surface={BrandLockupSurface.Footer} />
+    <div class="footer-message">
+      <p class="footer-tagline-line">{copy.text.memorablePartiesTagline}</p>
+      <p class="footer-legal-line">
+        © <span data-part="year"></span>{" "}
+        <span class="footer-store-name">{copy.text.footerStoreName}</span>
+        {copy.text.shippingNationwideSuffix}
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+---
+import HeaderIconButton from "#components/HeaderIconButton.astro";
+import ShopeeGlyph from "#components/ShopeeGlyph.astro";
+import { copy } from "#source/copy.ts";
+import { store } from "#source/store.ts";
+---
+<HeaderIconButton
+  ariaLabel={copy.text.shopeeLabel}
+  class="shopee-seal"
+  dataTip={copy.text.shopeeLabel}
+  dataTipPosition="bottom"
+  href={store.shopee.url}
+  rel="noopener"
+  target="_blank"
+>
+  <ShopeeGlyph />
+</HeaderIconButton>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+  <defs>
+    <radialGradient id="lou-bg" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#f5d0e0"/>
+      <stop offset="55%" stop-color="#f1becf"/>
+      <stop offset="100%" stop-color="#ebacc2"/>
+    </radialGradient>
+    <linearGradient id="lou-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4cd"/><stop offset="100%" stop-color="#e6b559"/>
+    </linearGradient>
+    <linearGradient id="lou-pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde7ef"/><stop offset="100%" stop-color="#ef9fba"/>
+    </linearGradient>
+    <filter id="lou-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#8d3f57" flood-opacity="0.2"/>
+    </filter>
+    <pattern id="lou-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ffffff" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <style>
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+    .lou-a { animation: bob 5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .lou-a { animation: none } }
+  </style>
+  <rect width="560" height="400" fill="url(#lou-bg)"/>
+  <rect width="560" height="400" fill="url(#lou-dots)"/>
+  <ellipse cx="280" cy="348" rx="190" ry="22" fill="#c9708c" opacity="0.22"/>
+  <path d="M24 36 Q160 78 280 36 Q400 78 536 36" fill="none" stroke="url(#lou-gold)" stroke-width="2.2"/>
+  <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
+  <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
+  <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
+  <g class="lou-a" filter="url(#lou-soft)">
+    <rect x="150" y="90" width="250" height="190" rx="18" fill="#fff" stroke="#e2588a" stroke-width="10"/>
+    <rect x="172" y="112" width="206" height="146" rx="8" fill="#f7fbff" stroke="#d7e7f2"/>
+    <path d="M196 176 q30 -28 52 4 t48 -6" fill="none" stroke="#e2588a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="250" cy="214" r="16" fill="none" stroke="#7eb6d8" stroke-width="4"/>
+    <path d="M300 220 l28 8" stroke="#e6b559" stroke-width="4" stroke-linecap="round"/>
+    <rect x="390" y="150" width="16" height="110" rx="6" fill="#f3c8da" transform="rotate(28 398 205)"/>
+    <polygon points="430,250 446,268 414,262" fill="#e2588a"/>
+  </g>
+</svg>

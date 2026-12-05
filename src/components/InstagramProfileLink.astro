@@ -1,0 +1,24 @@
+---
+import InstagramBrandHandleLink from "#components/InstagramBrandHandleLink.astro";
+import InstagramFooterHandleLink from "#components/InstagramFooterHandleLink.astro";
+import InstagramInlineProfileLink from "#components/InstagramInlineProfileLink.astro";
+import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
+
+type InstagramProfileLinkProperties = {
+  surface: InstagramProfileLinkSurface;
+};
+
+const { surface } = Astro.props as InstagramProfileLinkProperties;
+const brandHandleSurface = surface === InstagramProfileLinkSurface.BrandHandle;
+const footerHandleSurface =
+  surface === InstagramProfileLinkSurface.FooterHandle;
+let Selected = InstagramInlineProfileLink;
+if (footerHandleSurface) {
+  Selected = InstagramFooterHandleLink;
+} else if (brandHandleSurface) {
+  Selected = InstagramBrandHandleLink;
+}
+---
+<Selected>
+  <slot />
+</Selected>

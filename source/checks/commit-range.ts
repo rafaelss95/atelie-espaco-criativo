@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { isConventionalCommitSubject } from "./commit-type.ts";
+import { isConventionalCommitSubject } from "#source/checks/commit-type.ts";
 
 export type CommandOutput = {
   status: number;
@@ -8,10 +8,17 @@ export type CommandOutput = {
 
 export type CommandRunner = (command: readonly string[]) => CommandOutput;
 
-const commitLogCommand = ["git", "log", "--no-merges", "--format=%s", "origin/main..HEAD"] as const;
+export const COMMIT_RANGE_BASE_SHA = "8b0d6803e208fa20c8ecf3be11d406b649723662";
+const commitLogCommand = [
+  "git",
+  "log",
+  "--no-merges",
+  "--format=%s",
+  `${COMMIT_RANGE_BASE_SHA}..HEAD`,
+] as const;
 
 export function commandOutputFromError(error: unknown): CommandOutput {
-  if (typeof error !== "object" || error === null || !("status" in error)) {
+  if (typeof error !== "object" || error == null || !("status" in error)) {
     return { status: 1, stdout: "" };
   }
   const statusValue = ownField(error, "status");
@@ -24,7 +31,7 @@ export function commandOutputFromError(error: unknown): CommandOutput {
 
 export function gitCommandRunner(command: readonly string[]): CommandOutput {
   const file = command[0];
-  if (file === undefined) {
+  if (file == null) {
     return { status: 1, stdout: "" };
   }
   try {
@@ -41,7 +48,7 @@ export function gitCommandRunner(command: readonly string[]): CommandOutput {
 export function commitRangeProblems(runner: CommandRunner): readonly string[] {
   const result = runner(commitLogCommand);
   if (result.status !== 0) {
-    return ["Could not read commits from origin/main to HEAD."];
+    return [`Could not read commits from ${COMMIT_RANGE_BASE_SHA} to HEAD.`];
   }
   const invalid: string[] = [];
   for (const line of result.stdout.split("\n")) {
@@ -61,8 +68,8 @@ export function commitRangeProblems(runner: CommandRunner): readonly string[] {
 
 function ownField(value: object, key: string): unknown {
   const descriptor = Object.getOwnPropertyDescriptor(value, key);
-  if (descriptor === undefined) {
-    return undefined;
+  if (descriptor == null) {
+    return null;
   }
   const field: unknown = descriptor.value;
   return field;

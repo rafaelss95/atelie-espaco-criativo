@@ -1,4 +1,5 @@
 const allowedBorderWords = new Set([
+  "currentcolor",
   "dashed",
   "dotted",
   "double",
@@ -9,6 +10,7 @@ const allowedBorderWords = new Set([
   "outset",
   "ridge",
   "solid",
+  "transparent",
 ]);
 
 const allowedColorWords = new Set([
@@ -42,6 +44,11 @@ enum FrameKind {
   Rule = "rule",
 }
 
+type CompoundStep = {
+  hasSeenAnchor: boolean;
+  index: number;
+};
+
 type CssDeclaration = {
   property: string;
   value: string;
@@ -69,9 +76,117 @@ export function cssProblems(filePath: string, text: string): readonly string[] {
   return problems;
 }
 
+const motionKeyframeNames = new Set([
+  "cartbadge",
+  "cartfade",
+  "cartfadeout",
+  "carticon",
+  "cartin",
+  "cartitemin",
+  "cartout",
+  "cartquantitydown",
+  "cartquantityup",
+  "carttick",
+  "choicepop",
+  "clearswap",
+  "colorselect",
+  "emptybow",
+  "emptyfloat",
+  "emptyspark",
+  "feedbackmarquee",
+  "fieldshake",
+  "filterpop",
+  "floatdelayed",
+  "floatslow",
+  "freightbow",
+  "itemdrop",
+  "layerin",
+  "liddown",
+  "packitem",
+  "penline",
+  "pentip",
+  "pickcard",
+  "pickmark",
+  "processtravel",
+  "pulsering",
+  "pulseringdark",
+  "quantitypop",
+  "shimmersweep",
+  "sparklepulse",
+  "stageglow",
+  "swayribbon",
+  "themefade",
+]);
+
+const animationKeywords = new Set([
+  "alternate",
+  "alternate-reverse",
+  "backwards",
+  "both",
+  "ease",
+  "ease-in",
+  "ease-in-out",
+  "ease-out",
+  "forwards",
+  "infinite",
+  "linear",
+  "none",
+  "normal",
+  "paused",
+  "reverse",
+  "running",
+  "step-end",
+  "step-start",
+]);
+
+export function missingKeyframeNames(text: string): readonly string[] {
+  const stripped = stripCssComments(stripCssStrings(text));
+  const defined = new Set<string>();
+  for (const match of stripped.matchAll(/@keyframes\s+([a-z0-9_-]+)/giu)) {
+    const name = match[1]?.toLowerCase();
+    if (name != null) {
+      defined.add(name);
+    }
+  }
+  const missing: string[] = [];
+  const seen = new Set<string>();
+  for (const match of stripped.matchAll(/animation(?:-name)?\s*:\s*([^;}{]+)/giu)) {
+    const value = match[1];
+    if (value == null) {
+      continue;
+    }
+    for (const token of value.split(/[,\s]+/u)) {
+      const name = token.trim().toLowerCase();
+      if (
+        name.length === 0 ||
+        name.startsWith("!") ||
+        name.includes("(") ||
+        animationKeywords.has(name) ||
+        /^[\d.-]/u.test(name)
+      ) {
+        continue;
+      }
+      if (defined.has(name) || seen.has(name)) {
+        continue;
+      }
+      seen.add(name);
+      missing.push(name);
+    }
+  }
+  return missing;
+}
+
 export function keyframeCount(text: string): number {
-  const matches = stripCssStrings(text).match(/@keyframes\b/giu);
-  return matches === null ? 0 : matches.length;
+  const matches = stripCssStrings(text).matchAll(/@keyframes\s+([A-Za-z0-9_-]+)/giu);
+  let count = 0;
+  for (const match of matches) {
+    const name = match[1]?.toLowerCase();
+    if (name != null && motionKeyframeNames.has(name)) {
+      continue;
+    }
+    count += 1;
+  }
+  return count;
 }
 
 function colorProblems(filePath: string, text: string): readonly string[] {
@@ -137,7 +252,7 @@ function declarations(text: string): readonly CssDeclaration[] {
   for (const match of stripCssStrings(text).matchAll(pattern)) {
     const property = match[1]?.toLowerCase();
     const value = match[2]?.trim();
-    if (property === undefined || value === undefined) {
+    if (property == null || value == null) {
       continue;
     }
     found.push({ property, value });
@@ -150,7 +265,22 @@ function colorValueIsVariable(property: string, value: string): boolean {
   if (normalized.startsWith("var(") || allowedColorWords.has(normalized)) {
     return true;
   }
-  return property === "background" && normalized.startsWith("url(");
+  if (property === "background" && normalized.startsWith("url(")) {
+    return true;
+  }
+  if (
+    normalized.startsWith("linear-gradient(") ||
+    normalized.startsWith("radial-gradient(") ||
+    normalized.startsWith("conic-gradient(") ||
+    normalized.startsWith("color-mix(")
+  ) {
+    const withoutVariables = value.replace(/var\([^)]*\)/gu, " ");
+    return (
+      !/#[0-9a-f]{3,8}\b/iu.test(withoutVariables) &&
+      !/\b(?:hwb|lab|lch|oklab|oklch|rgb|rgba|hsl|hsla)\(/iu.test(withoutVariables)
+    );
+  }
+  return false;
 }
 
 function borderValueIsInvalid(value: string): boolean {
@@ -226,13 +356,11 @@ function collectSelectors(text: string): readonly string[] {
       }
       frames.push(next);
       continue;
-    }
-    if (character === "}") {
+    } else if (character === "}") {
       frames.pop();
       buffer = "";
       continue;
-    }
-    if (character === ";" && currentFrame(frames) !== FrameKind.Rule) {
+    } else if (character === ";" && currentFrame(frames) !== FrameKind.Rule) {
       buffer = "";
       continue;
     }
@@ -244,7 +372,7 @@ function collectSelectors(text: string): readonly string[] {
   return selectors;
 }
 
-function frameForPrelude(prelude: string, parent: FrameKind | undefined): FrameKind {
+function frameForPrelude(prelude: string, parent: FrameKind | null): FrameKind {
   if (prelude.startsWith("@")) {
     const separator = prelude.search(/[\s(]/u);
     const name = (separator === -1 ? prelude : prelude.slice(0, separator)).toLowerCase();
@@ -262,8 +390,12 @@ function frameForPrelude(prelude: string, parent: FrameKind | undefined): FrameK
   return FrameKind.Rule;
 }
 
-function currentFrame(frames: readonly FrameKind[]): FrameKind | undefined {
-  return frames.at(-1);
+function currentFrame(frames: readonly FrameKind[]): FrameKind | null {
+  const frame = frames.at(-1);
+  if (frame == null) {
+    return null;
+  }
+  return frame;
 }
 
 function selectorIsClassBased(selector: string): boolean {
@@ -289,13 +421,11 @@ function splitTopLevel(text: string, separator: string): string[] {
       depth += 1;
       buffer += character;
       continue;
-    }
-    if (character === ")") {
+    } else if (character === ")") {
       depth -= 1;
       buffer += character;
       continue;
-    }
-    if (character === separator && depth === 0) {
+    } else if (character === separator && depth === 0) {
       if (buffer.trim().length > 0) {
         parts.push(buffer);
       }
@@ -315,15 +445,27 @@ function splitCompounds(selector: string): string[] {
   let buffer = "";
   let depth = 0;
   for (const character of selector) {
-    if (character === "(") {
-      depth += 1;
-      buffer += character;
-      continue;
-    }
-    if (character === ")") {
-      depth -= 1;
-      buffer += character;
-      continue;
+    switch (character) {
+      case "(": {
+        depth += 1;
+        buffer += character;
+        continue;
+      }
+      case ")": {
+        depth -= 1;
+        buffer += character;
+        continue;
+      }
+      case "[": {
+        depth += 1;
+        buffer += character;
+        continue;
+      }
+      case "]": {
+        depth -= 1;
+        buffer += character;
+        continue;
+      }
     }
     const isCombinator = character === ">" || character === "+" || character === "~";
     if (depth === 0 && (isCombinator || /\s/u.test(character))) {
@@ -343,65 +485,119 @@ function splitCompounds(selector: string): string[] {
 
 function compoundIsClassBased(compound: string): boolean {
   let index = 0;
-  let sawAnchor = false;
+  let hasSeenAnchor = false;
   while (index < compound.length) {
-    const character = compound.charAt(index);
-    if (character === ".") {
-      const start = index + 1;
-      index = readIdentifier(compound, start);
-      if (index === start) {
-        return false;
-      }
-      sawAnchor = true;
-      continue;
-    }
-    if (character === "&") {
-      sawAnchor = true;
-      index += 1;
-      continue;
-    }
-    if (character === "#" || character === "*") {
+    const step = readCompoundStep(compound, index, hasSeenAnchor);
+    if (step == null) {
       return false;
     }
-    if (character === ":") {
-      const pseudo = readPseudo(compound, index);
-      if (pseudo === undefined) {
-        return false;
-      }
-      if (pseudo.functional && isLogicalPseudo(pseudo.name)) {
-        if (!selectorIsClassBased(pseudo.argument)) {
-          return false;
-        }
-        sawAnchor = true;
-      } else if (pseudo.name === "root") {
-        sawAnchor = true;
-      } else if (!sawAnchor) {
-        return false;
-      }
-      index = pseudo.nextIndex;
-      continue;
-    }
-    if (character === "[") {
-      if (!sawAnchor) {
-        return false;
-      }
-      const end = compound.indexOf("]", index);
-      if (end === -1) {
-        return false;
-      }
-      index = end + 1;
-      continue;
-    }
-    return false;
+    hasSeenAnchor = step.hasSeenAnchor;
+    index = step.index;
   }
-  return sawAnchor;
+  return hasSeenAnchor;
+}
+
+function readCompoundStep(
+  compound: string,
+  index: number,
+  hasSeenAnchor: boolean,
+): CompoundStep | null {
+  const character = compound.charAt(index);
+  if (character === ".") {
+    return readClassStep(compound, index);
+  }
+  if (character === "&") {
+    return { hasSeenAnchor: true, index: index + 1 };
+  }
+  if (character === "#" || character === "*") {
+    return null;
+  }
+  if (/[a-z]/iu.test(character)) {
+    return readElementStep(compound, index);
+  }
+  if (character === ":") {
+    return readPseudoStep(compound, index, hasSeenAnchor);
+  }
+  if (character === "[") {
+    return readAttributeStep(compound, index);
+  }
+  return null;
+}
+
+function readClassStep(compound: string, index: number): CompoundStep | null {
+  const start = index + 1;
+  const next = readIdentifier(compound, start);
+  if (next === start) {
+    return null;
+  }
+  return { hasSeenAnchor: true, index: next };
+}
+
+function readElementStep(compound: string, index: number): CompoundStep | null {
+  const next = readIdentifier(compound, index);
+  if (next === index) {
+    return null;
+  }
+  return { hasSeenAnchor: true, index: next };
+}
+
+function readPseudoStep(
+  compound: string,
+  index: number,
+  hasSeenAnchor: boolean,
+): CompoundStep | null {
+  const pseudo = readPseudo(compound, index);
+  if (pseudo == null) {
+    return null;
+  }
+  if (pseudo.functional && isLogicalPseudo(pseudo.name)) {
+    if (!selectorIsClassBased(pseudo.argument)) {
+      return null;
+    }
+    return { hasSeenAnchor: true, index: pseudo.nextIndex };
+  }
+  if (statePseudo(pseudo.name) || pseudo.name.startsWith("view-transition")) {
+    return { hasSeenAnchor: true, index: pseudo.nextIndex };
+  }
+  if (!hasSeenAnchor) {
+    return null;
+  }
+  return { hasSeenAnchor, index: pseudo.nextIndex };
+}
+
+function readAttributeStep(compound: string, index: number): CompoundStep | null {
+  const end = compound.indexOf("]", index);
+  if (end === -1) {
+    return null;
+  }
+  return { hasSeenAnchor: true, index: end + 1 };
+}
+
+function statePseudo(name: string): boolean {
+  return (
+    name === "active" ||
+    name === "after" ||
+    name === "before" ||
+    name === "checked" ||
+    name === "disabled" ||
+    name === "empty" ||
+    name === "focus" ||
+    name === "focus-visible" ||
+    name === "focus-within" ||
+    name === "hover" ||
+    name === "optional" ||
+    name === "placeholder-shown" ||
+    name === "required" ||
+    name === "root" ||
+    name === "target"
+  );
 }
 
 function isLogicalPseudo(name: string): boolean {
   return name === "has" || name === "is" || name === "not" || name === "where";
 }
 
-function readPseudo(text: string, start: number): PseudoRead | undefined {
+function readPseudo(text: string, start: number): PseudoRead | null {
   let index = start + 1;
   if (text.charAt(index) === ":") {
     index += 1;
@@ -409,7 +605,7 @@ function readPseudo(text: string, start: number): PseudoRead | undefined {
   const nameStart = index;
   index = readIdentifier(text, index);
   if (index === nameStart) {
-    return undefined;
+    return null;
   }
   const name = text.slice(nameStart, index).toLowerCase();
   if (text.charAt(index) !== "(") {
@@ -420,15 +616,20 @@ function readPseudo(text: string, start: number): PseudoRead | undefined {
   index += 1;
   while (index < text.length && depth > 0) {
     const character = text.charAt(index);
-    if (character === "(") {
-      depth += 1;
-    } else if (character === ")") {
-      depth -= 1;
+    switch (character) {
+      case "(": {
+        depth += 1;
+        break;
+      }
+      case ")": {
+        depth -= 1;
+        break;
+      }
     }
     index += 1;
   }
   if (depth !== 0) {
-    return undefined;
+    return null;
   }
   return {
     argument: text.slice(argumentStart, index - 1),

@@ -1,0 +1,28 @@
+---
+import ShopLayout from "#layouts/ShopLayout.astro";
+import { copy } from "#source/copy.ts";
+import Pill from "#components/Pill.astro";
+import PillIconSparkle from "#components/PillIconSparkle.astro";
+---
+<ShopLayout
+  canonical={copy.pages["missing"].canonical}
+  clientScript={false}
+  description={copy.pages["missing"].description}
+  image={copy.pages["missing"].image}
+  robots={copy.pages["missing"].robots}
+  title={copy.pages["missing"].title}
+>
+  <main class="wrap" data-swatch="1" id="content">
+    <Pill icon={PillIconSparkle} label="404" />
+    <h1 data-swatch="2">{copy.text.notFoundHeading}</h1>
+    <p>{copy.text.notFoundDescription}</p>
+    <p data-swatch="3">
+      <a class="button" data-kind="whatsapp" href="/">
+        {copy.text.goToHomeLink}
+      </a>
+      <a class="button" data-kind="secondary" href="/catalogo">
+        {copy.text.viewCatalogLink}
+      </a>
+    </p>
+  </main>
+</ShopLayout>

@@ -1,4 +1,4 @@
-import { commitTypeTokens, isConventionalCommitSubject } from "./commit-type.ts";
+import { commitTypeTokens, isConventionalCommitSubject } from "#source/checks/commit-type.ts";
 
 export function commitMessageProblems(text: string): readonly string[] {
   let firstLine = "";

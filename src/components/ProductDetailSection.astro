@@ -1,0 +1,218 @@
+---
+import ProductAddToCartButton from "#components/ProductAddToCartButton.astro";
+import ProductCouponFreightFields from "#components/ProductCouponFreightFields.astro";
+import ColorPicker from "#components/ColorPicker.astro";
+import PersonalizationPreview from "#components/PersonalizationPreview.astro";
+import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
+import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
+import ProductSpecListItem from "#components/ProductSpecListItem.astro";
+import ProductSpecListItemWithWhatsapp from "#components/ProductSpecListItemWithWhatsapp.astro";
+import {
+  colorPickerBackgroundSwatches,
+  colorPickerSwatches,
+  ColorPickerPreset,
+} from "#source/color-picker-presets.ts";
+import { copy } from "#source/copy.ts";
+import { piecePriceByProductId } from "#source/product-pricing.ts";
+import {
+  productPageContentById,
+  productPageRouteSlugById,
+} from "#source/product-page-content.ts";
+import type { ProductId } from "#source/products.ts";
+import { whatsappMeHref } from "#source/store.ts";
+
+type ProductDetailSectionProperties = {
+  productId: ProductId;
+};
+
+const { productId } = Astro.props as ProductDetailSectionProperties;
+const content = productPageContentById[productId];
+const pageText = copy.text;
+const productDescription =
+  copy.pages[productPageRouteSlugById[productId]].description;
+const DifferentialSpecListItem =
+  productId === "superPartyKit"
+    ? ProductSpecListItemWithWhatsapp
+    : ProductSpecListItem;
+---
+<section class="product-detail">
+  <a class="product-back" href="/catalogo.html">
+    {copy.text.backToCatalog}
+  </a>
+  <PersonalizationPreview
+    imageAlt={pageText[content.imageAltKey]}
+    imageSrc={content.imageSrc}
+  />
+  <div>
+    <div class="product-heading">
+      <h1>{pageText[content.titleKey]}</h1>
+      <a
+        class="button"
+        data-kind="whatsapp"
+        data-slot="share"
+        href={whatsappMeHref()}
+        rel="noopener"
+        target="_blank"
+      >
+        {copy.text.shareButton}
+      </a>
+    </div>
+    <p class="product-description">{productDescription}</p>
+    <form class="product-personal">
+      <div class="product-price-slot">
+        <ProductUnitsFieldset />
+        <ProductPagePriceOffer
+          piecePriceInReais={piecePriceByProductId[productId]}
+          productId={productId}
+        />
+      </div>
+      <ul class="product-specs">
+        <ProductSpecListItem
+          detail={pageText[content.includesDetailKey]}
+          label={copy.text.includesLabel}
+        />
+        <ProductSpecListItem
+          detail={pageText[content.finishingDetailKey]}
+          label={copy.text.finishingLabel}
+        />
+        <DifferentialSpecListItem
+          detail={pageText[content.differentialDetailKey]}
+          label={copy.text.differentialLabel}
+        />
+      </ul>
+      <fieldset class="choice-row">
+        <legend>{copy.text.genderLabel}</legend>
+        <div class="choice-toggle" data-choice="gender">
+          <label>
+            <input
+              name="person-gender"
+              type="radio"
+              value={copy.text.genderBoy}
+            />
+            <span>
+              <svg aria-hidden="true" class="choice-icon" viewBox="0 0 24 24">
+                <circle
+                  cx="12"
+                  cy="7.2"
+                  fill="none"
+                  r="3"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                ></circle>
+                <path
+                  d="M7 19.5v-.6a5 5 0 0 1 5-4.4h0a5 5 0 0 1 5 4.4v.6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                ></path>
+              </svg>
+              {copy.text.genderBoy}
+            </span>
+          </label>
+          <label>
+            <input
+              name="person-gender"
+              type="radio"
+              value={copy.text.genderGirl}
+            />
+            <span>
+              <svg aria-hidden="true" class="choice-icon" viewBox="0 0 24 24">
+                <circle
+                  cx="12"
+                  cy="8"
+                  fill="none"
+                  r="3"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                ></circle>
+                <path
+                  d="M15.2 5.4c1.2-.9 2.6.1 2.3 1.3-.3.9-1.5 1.1-2.3.6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                ></path>
+                <path
+                  d="M7 19.8v-.5a5 5 0 0 1 5-4.5h0a5 5 0 0 1 5 4.5v.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                ></path>
+              </svg>
+              {copy.text.genderGirl}
+            </span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="background-field">
+        <p class="color-field-label">{copy.text.backgroundColorLabel}</p>
+        <ColorPicker
+          ariaLabel={copy.text.backgroundColorLabel}
+          customInputAriaLabel={copy.text.customBackgroundColorLabel}
+          defaultHex={copy.text.defaultPrimaryColorHex}
+          preset={ColorPickerPreset.ProductBackground}
+          swatches={colorPickerBackgroundSwatches}
+        />
+        <input name="person-background" type="hidden" value="" />
+      </div>
+      <div class="color-field">
+        <p class="color-field-label">{copy.text.primaryColorLabel}</p>
+        <ColorPicker
+          ariaLabel={copy.text.primaryColorLabel}
+          customInputAriaLabel={copy.text.customColorOption}
+          customInputName="person-color"
+          defaultHex={copy.text.defaultPrimaryColorHex}
+          preset={ColorPickerPreset.ProductPrimary}
+          swatches={colorPickerSwatches}
+        />
+      </div>
+      <div class="person-identity">
+        <label class="float-field">
+          <input
+            autocomplete="name"
+            maxlength="40"
+            name="person-name"
+            placeholder={copy.text.namePlaceholderExample}
+            type="text"
+          />
+          <span>{copy.text.nameLabel}</span>
+        </label>
+        <label class="float-field">
+          <input
+            maxlength="20"
+            name="person-age"
+            placeholder={copy.text.agePlaceholderExample}
+            type="text"
+          />
+          <span>{copy.text.ageLabel}</span>
+        </label>
+      </div>
+      <label class="float-field">
+        <input
+          autocomplete="off"
+          data-part="party-date"
+          inputmode="numeric"
+          maxlength="10"
+          name="person-date"
+          placeholder={copy.text.eventDatePlaceholder}
+          type="text"
+        />
+        <span>{copy.text.eventDateLabel}</span>
+      </label>
+      <label class="float-field">
+        <textarea
+          maxlength="280"
+          name="person-notes"
+          placeholder={copy.text.observationsPlaceholder}
+          rows="3"
+        ></textarea>
+        <span>{copy.text.observationsLabel}</span>
+      </label>
+    </form>
+    <ProductCouponFreightFields />
+    <ProductAddToCartButton />
+  </div>
+</section>

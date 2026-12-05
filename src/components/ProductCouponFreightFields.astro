@@ -1,0 +1,30 @@
+---
+import FieldActionRow from "#components/FieldActionRow.astro";
+import {
+  FieldActionRowActionType,
+  FieldActionRowField,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
+import { copy } from "#source/copy.ts";
+---
+<span aria-describedby="freight-page-result" hidden=""></span>
+<FieldActionRow
+  actionDescribedBy="page-coupon-reason"
+  actionDisabledReason={copy.text.enterCouponToApplyToast}
+  actionLabel={copy.text.applyCouponButton}
+  actionSlot="coupon"
+  actionType={FieldActionRowActionType.Button}
+  field={FieldActionRowField.Coupon}
+  scope={FieldActionRowScope.Page}
+/>
+<form class="freight" data-part="freight-page">
+  <FieldActionRow
+    actionDescribedBy="page-freight-reason"
+    actionDisabledReason={copy.text.enterZipToCalculateToast}
+    actionLabel={copy.text.calculateShippingButton}
+    actionType={FieldActionRowActionType.Submit}
+    field={FieldActionRowField.Cep}
+    scope={FieldActionRowScope.Page}
+  />
+  <p class="freight-result" id="freight-page-result" role="status"></p>
+</form>

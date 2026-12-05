@@ -1,0 +1,34 @@
+---
+import { copy } from "#source/copy.ts";
+import { IconButtonType } from "#source/icon-button.ts";
+
+type IconButtonProperties = {
+  ariaLabel: string;
+  class?: string;
+  dataPart?: string;
+  dataTip?: string;
+  dataTipPosition?: string;
+  type?: IconButtonType;
+};
+
+const {
+  ariaLabel,
+  class: className,
+  dataPart,
+  dataTip,
+  dataTipPosition,
+  type = IconButtonType.Button,
+} = Astro.props as IconButtonProperties;
+---
+<button
+  aria-label={ariaLabel}
+  class:list={["icon-button", className]}
+  data-part={dataPart}
+  data-tip={dataTip}
+  data-tip-position={dataTipPosition}
+  type={type}
+>
+  <span aria-hidden="true" class="icon-button-glyph">
+    {copy.text.closeGlyphMark}
+  </span>
+</button>

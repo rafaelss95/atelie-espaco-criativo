@@ -1,0 +1,58 @@
+---
+type HeaderIconButtonProperties = {
+  ariaControls?: string;
+  ariaExpanded?: boolean | string;
+  ariaHaspopup?: string;
+  ariaLabel: string;
+  class?: string;
+  dataKind?: string;
+  dataOrder?: string;
+  dataPart?: string;
+  dataSlot?: string;
+  dataTip?: string;
+  dataTipPosition?: string;
+  href?: string;
+  rel?: string;
+  target?: string;
+  type?: "button";
+};
+
+const {
+  ariaControls,
+  ariaExpanded,
+  ariaHaspopup,
+  ariaLabel,
+  class: className,
+  dataKind,
+  dataOrder,
+  dataPart,
+  dataSlot,
+  dataTip,
+  dataTipPosition,
+  href,
+  rel,
+  target,
+  type = "button",
+} = Astro.props as HeaderIconButtonProperties;
+const Tag = href == null ? "button" : "a";
+---
+<Tag
+  aria-controls={ariaControls}
+  aria-expanded={ariaExpanded}
+  aria-haspopup={ariaHaspopup}
+  aria-label={ariaLabel}
+  class:list={["header-icon-button", className]}
+  data-header-action="true"
+  data-kind={dataKind}
+  data-order={dataOrder}
+  data-part={dataPart}
+  data-slot={dataSlot}
+  data-tip={dataTip}
+  data-tip-position={dataTipPosition}
+  href={href}
+  rel={href == null ? undefined : rel}
+  target={href == null ? undefined : target}
+  type={href == null ? type : undefined}
+>
+  <slot />
+</Tag>

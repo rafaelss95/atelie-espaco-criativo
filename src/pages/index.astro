@@ -1,0 +1,716 @@
+---
+import SiteNavigation from "#components/SiteNavigation.astro";
+import { Image } from "astro:assets";
+import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
+import CartPanel from "#components/CartPanel.astro";
+import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
+import DisabledTooltip from "#components/DisabledTooltip.astro";
+import SiteFooter from "#components/SiteFooter.astro";
+import BrandLockup from "#components/BrandLockup.astro";
+import InstagramProfileLink from "#components/InstagramProfileLink.astro";
+import ShopeeSealLink from "#components/ShopeeSealLink.astro";
+import MobileFloatChrome from "#components/MobileFloatChrome.astro";
+import WhatsAppButton from "#components/WhatsAppButton.astro";
+import Pill from "#components/Pill.astro";
+import PillIconFeedback from "#components/PillIconFeedback.astro";
+import PillIconBook from "#components/PillIconBook.astro";
+import PillIconKeepsake from "#components/PillIconKeepsake.astro";
+import PillIconQuestion from "#components/PillIconQuestion.astro";
+import PillIconSewingMachine from "#components/PillIconSewingMachine.astro";
+import PillIconSparkle from "#components/PillIconSparkle.astro";
+import PillIconStar from "#components/PillIconStar.astro";
+import ColorPicker from "#components/ColorPicker.astro";
+import ComposerStickerGrid from "#components/ComposerStickerGrid.astro";
+import ShopLayout from "#layouts/ShopLayout.astro";
+import {
+  colorPickerBackgroundSwatches,
+  colorPickerSwatches,
+  ColorPickerPreset,
+} from "#source/color-picker-presets.ts";
+import { copy } from "#source/copy.ts";
+import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
+import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
+import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
+import {
+  applyStoreCopyTokens,
+  whatsappMeHref,
+  whatsappSiteOrderHref,
+} from "#source/store.ts";
+---
+<ShopLayout
+  canonical={copy.pages["home"].canonical}
+  clientScript={true}
+  description={copy.pages["home"].description}
+  image={copy.pages["home"].image}
+  robots={copy.pages["home"].robots}
+  title={copy.pages["home"].title}
+>
+  <div aria-hidden="true" class="season">
+    <div class="season-garland"></div>
+  </div>
+  <a class="skip-link" href="#content">
+    {copy.text.skipToMainContent}
+  </a>
+  <header class="header">
+    <div class="wrap" data-region="navigation">
+      <BrandLockup surface={BrandLockupSurface.Header} />
+      <div class="navigation-end">
+        <span aria-controls="site-navigation" hidden=""></span>
+        <SiteNavigation />
+        <div class="header-actions">
+          <MenuHeaderIconButton />
+          <ShopeeSealLink />
+          <button
+            aria-checked="false"
+            aria-label={copy.text.lightModeLabel}
+            class="theme-toggle"
+            data-part="theme-toggle"
+            role="switch"
+            type="button"
+          >
+            <span aria-hidden="true" class="theme-track">
+              <span class="theme-knob"></span>
+            </span>
+            <span class="theme-switch-label">
+              <span class="theme-label-light">{copy.text.lightModeLabel}</span>
+              <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
+            </span>
+          </button>
+          <WhatsAppButton
+            ariaLabel={copy.text.orderOnWhatsAppNavButton}
+            href={whatsappSiteOrderHref()}
+            layout={WhatsAppButtonLayout.Header}
+          />
+          <CartHeaderIconButton />
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <section class="hero" data-animate="" data-part="start">
+      <div>
+        <Pill icon={PillIconKeepsake} label={copy.text.homeHeroEyebrow} />
+        <h1>
+          {copy.text.homeHeroLeadPrefix}
+          <span>{copy.text.homeHeroMemorableMemories}</span>.
+        </h1>
+        <p class="hero-sub">
+          {copy.text.homeHeroLeadMiddle}
+          <strong>{copy.text.homeHeroArtApprovalHighlight}</strong>
+          {copy.text.homeHeroLeadSuffix}
+          {copy.text.homeHeroLeadClosing}
+        </p>
+        <div class="hero-actions">
+          <WhatsAppButton
+            ariaLabel={copy.text.orderOnWhatsAppEmoji}
+            href={whatsappSiteOrderHref()}
+            layout={WhatsAppButtonLayout.Button}
+          />
+          <a class="button" data-kind="secondary" href="/catalogo.html">
+            {copy.text.viewCatalogLink}
+          </a>
+        </div>
+      </div>
+      <section
+        aria-label={copy.text.bestSellingProductsHeading}
+        class="hero-card"
+        data-feature="best"
+      >
+        <figure
+          aria-label={copy.text.kitsInMotionSectionLabel}
+          class="hero-motion"
+        >
+          <video
+            height="686"
+            loop=""
+            muted=""
+            playsinline=""
+            poster="/assets/products/01-girls-luxury-kit.svg"
+            preload="auto"
+            width="960"
+          >
+            <source src="assets/hero-kits.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <div class="best-head">
+          <div>
+            <Pill icon={PillIconStar} label={copy.text.bestSellersBadge} />
+            <h2 class="best-title">{copy.text.partyFavoritesHeading}</h2>
+          </div>
+        </div>
+        <div class="best-grid">
+          <a class="best-item" href="/produtos/kit-festa-aventura-meninos.html">
+            <Image
+              alt={copy.text.superPartyKitImageAlt}
+              height="400"
+              loading="eager"
+              src="/assets/products/03-boys-adventure.svg"
+              width="560"
+            />
+            <span class="best-information">
+              <b>{copy.text.adventureKitCarouselTitle}</b>
+              <small>{copy.text.adventureKitCarouselThemes}</small>
+            </span>
+          </a>
+          <a class="best-item" href="/produtos/kit-lembrancinhas-batizado.html">
+            <Image
+              alt={copy.text.baptismKitCarouselImageAlt}
+              height="400"
+              loading="eager"
+              src="/assets/products/05-baptism-kit.svg"
+              width="560"
+            />
+            <span class="best-information">
+              <b>{copy.text.baptismKitCarouselTitle}</b>
+              <small>{copy.text.baptismKitCarouselSubtitle}</small>
+            </span>
+          </a>
+        </div>
+        <a class="button" data-kind="secondary" href="/catalogo.html">
+          {copy.text.viewCatalogLinkWithSpace}
+        </a>
+      </section>
+    </section>
+    <section
+      class="composer-section"
+      data-animate=""
+      data-part="theme-board"
+      hidden=""
+      id="theme-board"
+    >
+      <div class="section-head">
+        <div>
+          <Pill
+            icon={PillIconSparkle}
+            label={copy.text.buildYourThemeEmoji.replace("🎨 ", "")}
+          />
+          <h2>{copy.text.buildYourThemeHeading}</h2>
+          <p>
+            {copy.text.buildYourThemeSubtitle}
+            <a
+              class="inline-link"
+              href={whatsappMeHref()}
+              rel="noopener"
+              target="_blank"
+            >
+              {copy.text.whatsappWord}
+            </a>
+            {copy.text.buildYourThemeTeamSuffix}
+          </p>
+          <p class="composer-intro-note">
+            {copy.text.themePreviewDisclaimer}
+            <span aria-hidden="true" class="note-heart">
+              ♥
+            </span>
+          </p>
+        </div>
+        <div class="composer-badge">{copy.text.madeByYouFinishedByUs}</div>
+      </div>
+      <div class="composer" data-element-color="rosa">
+        <div class="composer-block" data-block="stickers">
+          <h3>{copy.text.touchOrDragElements}</h3>
+          <p class="composer-hint">{copy.text.dragToBoardInstructions}</p>
+          <div class="tone-pair">
+            <div>
+              <h3>{copy.text.backgroundColorLabel}</h3>
+              <ColorPicker
+                ariaLabel={copy.text.backgroundColorLabel}
+                customInputAriaLabel={copy.text.customBackgroundColorLabel}
+                dataPart="composer-background-row"
+                defaultHex={copy.text.defaultPrimaryColorHex}
+                preset={ColorPickerPreset.ComposerBackground}
+                swatches={colorPickerBackgroundSwatches}
+              />
+            </div>
+            <div>
+              <h3>{copy.text.primaryColorLabel}</h3>
+              <ColorPicker
+                ariaLabel={copy.text.primaryColorLabel}
+                customInputAriaLabel={copy.text.customPrimaryColorLabel}
+                dataPart="composer-color-row"
+                defaultHex={copy.text.defaultPrimaryColorHex}
+                preset={ColorPickerPreset.ComposerPrimary}
+                swatches={colorPickerSwatches}
+              />
+            </div>
+          </div>
+          <ComposerStickerGrid />
+          <button
+            class="sticker"
+            data-kind="text"
+            data-label={copy.text.writeOnBoardPrompt}
+            data-type="text"
+            draggable="true"
+            type="button"
+          >
+            {copy.text.writeOnBoardPrompt}
+          </button>
+        </div>
+        <div class="composer-main">
+          <div
+            class="composer-stage"
+            data-background="rosa"
+            data-part="composer-stage"
+          >
+            <div class="stage-hint" data-part="stage-hint">
+              <span>✨</span>
+              <b>{copy.text.dragElementsHere}</b>
+              <small>{copy.text.buildFavoriteCombination}</small>
+            </div>
+          </div>
+          <div class="composer-toolbar">
+            <div class="composer-tools">
+              <DisabledTooltip
+                describedBy="composer-undo-reason"
+                reason={copy.text.emptyBoardNothingToUndoToast}
+              >
+                <button
+                  aria-describedby="composer-undo-reason"
+                  class="tool"
+                  data-part="composer-undo"
+                  type="button"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      d="M9 14 4 9l5-5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                    ></path>
+                    <path
+                      d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                    ></path>
+                  </svg>
+                  {copy.text.undoButton}
+                </button>
+              </DisabledTooltip>
+              <DisabledTooltip
+                describedBy="composer-clear-reason"
+                reason={copy.text.emptyBoardNothingToClearToast}
+              >
+                <button
+                  aria-describedby="composer-clear-reason"
+                  class="tool"
+                  data-part="composer-clear"
+                  type="button"
+                >
+                  <span aria-hidden="true">🗑</span>
+                  {copy.text.clearAllButton}
+                </button>
+              </DisabledTooltip>
+              <DisabledTooltip
+                describedBy="composer-download-reason"
+                reason={copy.text.emptyBoardNothingToDownloadToast}
+              >
+                <button
+                  aria-describedby="composer-download-reason"
+                  class="tool"
+                  data-part="composer-download"
+                  type="button"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      d="M12 4v10"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                    ></path>
+                    <path
+                      d="m8 10 4 4 4-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                    ></path>
+                    <path
+                      d="M5 18h14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-width="1.8"
+                    ></path>
+                  </svg>
+                  {copy.text.downloadImageButton}
+                </button>
+              </DisabledTooltip>
+              <DisabledTooltip
+                describedBy="composer-send-reason"
+                reason={copy.text.addKitOrThemeToSendToast}
+              >
+                <WhatsAppButton
+                  ariaDescribedBy="composer-send-reason"
+                  ariaLabel={copy.text.themeComposerWhatsAppAriaLabel}
+                  href={whatsappMeHref()}
+                  layout={WhatsAppButtonLayout.Tool}
+                  partId="composer-send"
+                  trackOrder={false}
+                />
+              </DisabledTooltip>
+              <p
+                class="composer-download-status"
+                data-part="composer-download-status"
+                role="status"
+              ></p>
+            </div>
+            <p class="composer-shortcuts">
+              {copy.text.marqueeSelectHint}
+              <br />
+              {copy.text.multiSelectModifierHint}
+            </p>
+            <div
+              aria-live="polite"
+              class="composer-clear-toast"
+              data-part="composer-clear-toast"
+              hidden=""
+              role="status"
+            >
+              <p>{copy.text.boardClearedToast}</p>
+              <button data-part="composer-clear-undo" type="button">
+                {copy.text.undoActionLabel}
+              </button>
+              <button
+                aria-label={copy.text.closeButton}
+                class="composer-clear-close"
+                data-part="composer-clear-close"
+                type="button"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      aria-label={copy.text.howWeFulfillOrdersHeading}
+      class="process-board"
+      data-animate=""
+      data-part="process"
+      id="process"
+    >
+      <div class="section-head process-heading">
+        <div>
+          <Pill
+            icon={PillIconSewingMachine}
+            label={copy.text.howWeFulfillOrdersHeading}
+          />
+          <h2>{copy.text.processIntro}</h2>
+        </div>
+      </div>
+      <div class="process-columns">
+        <article class="process-card">
+          <span aria-hidden="true" class="process-icon" data-step="pick">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <h2>{copy.text.processStepChoose}</h2>
+          <p>
+            {copy.text.processStepChooseDetailPrefix}
+            <a
+              class="inline-link"
+              href={whatsappMeHref()}
+              rel="noopener"
+              target="_blank"
+            >
+              {copy.text.whatsappWord}
+            </a>
+            .
+          </p>
+        </article>
+        <article class="process-card">
+          <span aria-hidden="true" class="process-icon" data-step="pen">
+            <span class="pen-sheet"></span>
+            <span class="pen-line"></span>
+            <span class="pen-tip"></span>
+          </span>
+          <h2>{copy.text.processStepPersonalization}</h2>
+          <p>{copy.text.processStepPersonalizationDetail}</p>
+        </article>
+        <article class="process-card">
+          <span aria-hidden="true" class="process-icon" data-step="make">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <h2>{copy.text.processStepProduction}</h2>
+          <p>{copy.text.processStepProductionDetail}</p>
+        </article>
+        <article class="process-card">
+          <span aria-hidden="true" class="process-icon" data-step="pack">
+            <span class="pack-item"></span>
+            <span class="pack-box"></span>
+            <span class="pack-lid"></span>
+          </span>
+          <h2>{copy.text.processStepShipping}</h2>
+          <p>{copy.text.processStepShippingDetail}</p>
+        </article>
+      </div>
+    </section>
+    <section
+      class="testimonials-section"
+      data-animate=""
+      data-part="feedback"
+      id="feedback"
+    >
+      <div class="section-head">
+        <div>
+          <Pill icon={PillIconFeedback} label={copy.text.feedbacksEmoji} />
+          <h2>{copy.text.feedbacksSectionHeading}</h2>
+        </div>
+      </div>
+      <div
+        aria-label={copy.text.feedbacksSectionHeading}
+        class="feedback-carousel"
+        data-carousel="feedback"
+        role="region"
+        tabindex="0"
+      >
+        <div class="carousel-track">
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialQuoteCaio}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameCaio}
+              <span>{copy.text.testimonialMetaCaio}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyCaio}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameMariaLuiza}
+              <span>{copy.text.testimonialMetaMariaLuiza}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialQuoteDiego}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameDiego}
+              <span>{copy.text.testimonialMetaDiego}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyAnaClara}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameAnaClara}
+              <span>{copy.text.testimonialMetaAnaClara}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialQuoteJoao}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameJoao}
+              <span>{copy.text.testimonialMetaJoao}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyLucia}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameLucia}
+              <span>{copy.text.testimonialMetaLucia}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyPedro}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNamePedro}
+              <span>{copy.text.testimonialMetaPedro}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialQuoteMarina}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameMarina}
+              <span>{copy.text.testimonialMetaMarina}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyHelena}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameHelena}
+              <span>{copy.text.testimonialMetaHelena}</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="about-section" data-animate="" data-part="about" id="about">
+      <div class="about-card">
+        <figure class="about-photo">
+          <Image
+            alt={copy.text.aboutMileneImageAlt}
+            height="1651"
+            loading="lazy"
+            src="/assets/owner.jpg"
+            width="1440"
+          />
+        </figure>
+        <div class="about-copy">
+          <Pill
+            icon={PillIconBook}
+            label={copy.text.aboutUsEmoji.replace("💖 ", "")}
+          />
+          <h2>{copy.text.aboutUsStoryHeading}</h2>
+          <p>
+            {copy.text.aboutUsStoryLeadPrefix}
+            <strong>{copy.text.storeName}</strong>
+            {copy.text.aboutUsStoryLeadBody}
+          </p>
+          <p>
+            {copy.text.aboutUsInstagramLeadPrefix}
+            <InstagramProfileLink surface={InstagramProfileLinkSurface.Inline}>
+              <strong>
+                {applyStoreCopyTokens(copy.text.instagramHandleTemplate)}
+              </strong>
+            </InstagramProfileLink>
+            {copy.text.aboutUsInstagramBody}
+          </p>
+          <p>{copy.text.aboutUsCraftsmanshipParagraph}</p>
+        </div>
+      </div>
+    </section>
+    <section class="faq-section" data-animate="" data-part="faq" id="faq">
+      <div class="section-head">
+        <div>
+          <Pill
+            icon={PillIconQuestion}
+            label={copy.text.faqEmoji.replace("❓ ", "")}
+          />
+          <h2>{copy.text.faqSectionHeading}</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-col">
+          <details class="faq-item" name="faq">
+            <summary>{copy.text.faqOrderQuestion}</summary>
+            <p>{copy.text.faqOrderAnswer}</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>{copy.text.faqProductionTimeQuestion}</summary>
+            <p>{copy.text.faqProductionTimeAnswer}</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>{copy.text.faqShippingBrazilQuestion}</summary>
+            <p>{copy.text.faqShippingBrazilAnswer}</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>{copy.text.faqStudioLocationQuestion}</summary>
+            <p>{copy.text.faqStudioLocationAnswer}</p>
+          </details>
+        </div>
+        <div class="faq-col">
+          <details class="faq-item" name="faq">
+            <summary>{copy.text.faqAnyThemeQuestion}</summary>
+            <p>{copy.text.faqAnyThemeAnswer}</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>{copy.text.faqArtApprovalQuestion}</summary>
+            <p>{copy.text.faqArtApprovalAnswer}</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>{copy.text.faqPaymentQuestion}</summary>
+            <p>{copy.text.faqPaymentAnswer}</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>{copy.text.faqCancellationQuestion}</summary>
+            <p>{copy.text.faqCancellationAnswer}</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+  <CartPanel />
+  <MobileFloatChrome />
+  <button
+    aria-label={copy.text.backToTopAriaLabel}
+    class="to-top"
+    data-part="to-top"
+    hidden=""
+    type="button"
+  >
+    <svg aria-hidden="true" class="to-top-icon" viewBox="0 0 24 24">
+      <path
+        d="m6 14 6-6 6 6"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.2"
+      ></path>
+    </svg>
+    <span class="to-label">{copy.text.backToTopLabel}</span>
+  </button>
+</ShopLayout>

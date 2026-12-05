@@ -1,0 +1,32 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { expect, test } from "vitest";
+import { pricingProblems } from "#source/checks/pricing-rules.ts";
+
+test("pricing guardrails pass for this repository", () => {
+  expect(pricingProblems(process.cwd())).toEqual([]);
+});
+
+test("flags incomplete product pricing pages in a scratch tree", () => {
+  const root = mkdtempSync(join(tmpdir(), "pricing-rules-"));
+  const productFolder = join(root, "src", "pages", "produtos");
+  const scriptFolder = join(root, "src", "scripts");
+  mkdirSync(productFolder, { recursive: true });
+  mkdirSync(scriptFolder, { recursive: true });
+  writeFileSync(join(productFolder, "cofrinho.astro"), "<!-- missing pricing blocks -->\n");
+  writeFileSync(join(root, "src", "pages", "catalogo.astro"), "copy.text.priceFromWord\n");
+  writeFileSync(join(scriptFolder, "shop.ts"), "// missing pricing hooks\n");
+  const problems = pricingProblems(root);
+  expect(problems).toEqual(
+    expect.arrayContaining([
+      "cofrinho.astro must render ProductPagePriceOffer for per-piece pricing",
+      "cofrinho.astro must render ProductUnitsFieldset for piece packs",
+      "cofrinho.astro must read piecePriceByProductId",
+      "catalogo.astro must not keep de/por price markup",
+      "catalogo.astro must read piecePriceByProductId",
+      "shop.ts must sync per-piece totals on product pages and catalog cards",
+      "shop.ts line totals must multiply per-piece price by piece count",
+    ]),
+  );
+});

@@ -1,0 +1,11 @@
+---
+type ProductSpecListItemProperties = {
+  detail: string;
+  label: string;
+};
+
+const { detail, label } = Astro.props as ProductSpecListItemProperties;
+---
+<li>
+  <strong>{label}</strong> {detail}
+</li>

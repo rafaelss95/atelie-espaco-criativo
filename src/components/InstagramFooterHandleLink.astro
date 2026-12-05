@@ -1,0 +1,18 @@
+---
+import { copy } from "#source/copy.ts";
+import { applyStoreCopyTokens, store } from "#source/store.ts";
+
+const instagramHandleLabel = applyStoreCopyTokens(
+  copy.text.instagramHandleTemplate,
+);
+const instagramLinkAriaLabel = `${instagramHandleLabel}, ${copy.text.instagramLabel}`;
+---
+<a
+  aria-label={instagramLinkAriaLabel}
+  class="brand-handle"
+  href={store.instagram.url}
+  rel="noopener"
+  target="_blank"
+>
+  {instagramHandleLabel}
+</a>

@@ -1,11 +1,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
-import { commitTypeTokens } from "../source/checks/commit-type.ts";
-import { repositoryRoot } from "./repository-root.ts";
+import { describe, expect, test } from "vitest";
+import { commitTypeTokens } from "#source/checks/commit-type.ts";
+import { repositoryRoot } from "#tests/repository-root.ts";
+
+const LIST_MARKER_LENGTH = 2;
 
 describe("repository documents", () => {
-  it("keeps the commit type list aligned with the enum", () => {
+  test("keeps the commit type list aligned with the enum", () => {
     const readme = readFileSync(join(repositoryRoot(), "README.md"), "utf8");
     const start = readme.indexOf("<!-- sort:commit-types -->");
     const end = readme.indexOf("<!-- /sort:commit-types -->");
@@ -16,13 +18,12 @@ describe("repository documents", () => {
       .split("\n")
       .map((line) => line.trim())
       .filter((line) => line.startsWith("- "))
-      .map((line) => line.slice(2).trim());
+      .map((line) => line.slice(LIST_MARKER_LENGTH).trim());
     const tokens = [...commitTypeTokens()];
     tokens.sort((left, right) => (left < right ? -1 : 1));
     expect(items).toEqual(tokens);
   });
-
-  it("does not name chore in the written rules", () => {
+  test("does not name chore in the written rules", () => {
     for (const relativePath of [
       "README.md",
       "docs/coding-standards.md",
@@ -32,8 +33,7 @@ describe("repository documents", () => {
       expect(text.includes("chore")).toBe(false);
     }
   });
-
-  it("keeps the standards free of an em dash or a semicolon", () => {
+  test("keeps the standards free of an em dash or a semicolon", () => {
     for (const relativePath of ["AGENTS.md", "README.md", "docs/coding-standards.md"]) {
       const text = readFileSync(join(repositoryRoot(), relativePath), "utf8");
       expect(text.includes("—")).toBe(false);

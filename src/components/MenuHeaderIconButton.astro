@@ -1,0 +1,17 @@
+---
+import HeaderIconButton from "#components/HeaderIconButton.astro";
+import { copy } from "#source/copy.ts";
+---
+<span aria-controls="site-navigation" hidden=""></span>
+<HeaderIconButton
+  ariaControls="site-navigation"
+  ariaExpanded={false}
+  ariaLabel={copy.text.openMenuAriaLabel}
+  class="menu-toggle"
+  dataTip={copy.text.menuTooltip}
+  dataTipPosition="bottom"
+>
+  <span></span>
+  <span></span>
+  <span></span>
+</HeaderIconButton>

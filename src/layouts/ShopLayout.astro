@@ -1,0 +1,81 @@
+---
+import { ClientRouter } from "astro:transitions";
+import { store, storeJsonLd } from "#source/store.ts";
+import "#styles/main.css";
+import "#styles/sticker-tones.css";
+import "#styles/sticker-tones-custom.css";
+
+type ShopDocumentProperties = {
+  canonical: string;
+  clientScript: boolean;
+  description: string;
+  image: string;
+  robots: string;
+  title: string;
+};
+
+const { canonical, clientScript, description, image, robots, title } =
+  Astro.props as ShopDocumentProperties;
+const canonicalHref =
+  canonical.length > 0
+    ? canonical
+    : "https://atelie.espacocriativo.workers.dev/";
+const imageHref =
+  image.length > 0
+    ? image
+    : "https://atelie.espacocriativo.workers.dev/assets/open-graph.png";
+const robotsMarkup =
+  robots.length > 0 ? `<meta content="${robots}" name="robots"/>` : "";
+const shopScript = clientScript ? "true" : "false";
+const linkedData = JSON.stringify(storeJsonLd());
+---
+<!doctype html>
+<html class="before-script" lang="pt-BR" transition:persist>
+  <head>
+    <ClientRouter />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#fffaf5" name="theme-color" />
+    <meta content={description} name="description" />
+    <title>{title}</title>
+    <link href={canonicalHref} rel="canonical" />
+    <meta content="website" property="og:type" />
+    <meta content={store.name} property="og:site_name" />
+    <meta content={title} property="og:title" />
+    <meta content={description} property="og:description" />
+    <meta content={canonicalHref} property="og:url" />
+    <meta content={imageHref} property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={title} name="twitter:title" />
+    <meta content={description} name="twitter:description" />
+    <meta content={imageHref} name="twitter:image" />
+    <Fragment set:html={robotsMarkup} />
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml" />
+    <script is:inline set:html={linkedData} type="application/ld+json"></script>
+    <script is:inline>
+      document.documentElement.classList.replace("before-script", "javascript");
+      (function () {
+        try {
+          var saved = localStorage.getItem("atelie-theme");
+          var theme = "light";
+          if (saved === "dark" || saved === "light") {
+            theme = saved;
+          } else if (
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
+            theme = "dark";
+          }
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        document.documentElement.setAttribute("data-season", "natal");
+      })();
+    </script>
+  </head>
+  <body data-shop={shopScript}>
+    <slot />
+    <script src="../scripts/shop.ts"></script>
+  </body>
+</html>

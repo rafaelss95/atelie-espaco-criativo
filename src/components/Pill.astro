@@ -1,0 +1,15 @@
+---
+import type { Component } from "astro";
+
+type Props = {
+  icon: Component;
+  label: string;
+};
+
+const { icon, label } = Astro.props;
+const Icon = icon;
+---
+<span class="pill">
+  <Icon />
+  <span class="pill-label">{label}</span>
+</span>
