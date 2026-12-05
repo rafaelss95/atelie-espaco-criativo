@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { relative, join } from "node:path";
+import { isAstroFile } from "#source/checks/file-kinds.ts";
+import { listFiles } from "#source/checks/files.ts";
 
 const EXPECTED_FEEDBACK_COUNT = 9;
 
@@ -9,6 +11,11 @@ function read(root: string, relativePath: string): string {
 
 export function experienceProblems(root: string): readonly string[] {
   const problems: string[] = [];
+  for (const filePath of listFiles(join(root, "src"))) {
+    if (isAstroFile(filePath) && /<img\b/gu.test(readFileSync(filePath, "utf8"))) {
+      problems.push(`${relative(root, filePath)} must use Astro Image instead of img`);
+    }
+  }
   const home = read(root, "src/pages/index.astro");
   const navigation = read(root, "src/components/SiteNavigation.astro");
   const catalogPicker = read(root, "src/components/CatalogProductColorPicker.astro");
@@ -23,6 +30,18 @@ export function experienceProblems(root: string): readonly string[] {
   }
   if (catalogPicker.includes("<ColorPicker")) {
     problems.push("catalog product cards must not render color pickers");
+  }
+  for (const imagePath of [
+    "/assets/products/03-boys-adventure.svg",
+    "/assets/products/05-baptism-kit.svg",
+  ]) {
+    const imagePattern = new RegExp(
+      `<Image[\\s\\S]*?loading="eager"[\\s\\S]*?src="${imagePath}"`,
+      "u",
+    );
+    if (!imagePattern.test(home)) {
+      problems.push(`above-the-fold image ${imagePath} must load eagerly`);
+    }
   }
   if (!styles.includes(".product-personal .background-field")) {
     problems.push("product color controls must have an explicit removal rule");

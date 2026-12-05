@@ -30,7 +30,6 @@
   <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
   <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
   <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
-  
   <g class="bal-a" filter="url(#bal-soft)">
     <path d="M168 150 h224 l-22 150 h-180 z" fill="url(#bal-pink)" stroke="#d9758f" stroke-width="3"/>
     <rect x="160" y="136" width="240" height="22" rx="8" fill="#e2588a"/>
@@ -40,5 +39,4 @@
     <rect x="318" y="176" width="36" height="36" rx="8" fill="#fff" stroke="#e2588a" stroke-width="3"/>
     <path d="M326 194 h20 M336 184 v20" stroke="#e2588a" stroke-width="3" stroke-linecap="round"/>
   </g>
-
 </svg>

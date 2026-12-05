@@ -19,7 +19,6 @@
     </filter>
   </defs>
   <g filter="url(#sh)">
-
     <rect x="38" y="74" width="84" height="54" rx="8" fill="url(#tone)"/>
     <rect x="74" y="74" width="12" height="54" fill="var(--sticker-tone-05)"/>
     <rect x="38" y="92" width="84" height="12" fill="var(--sticker-tone-05)"/>

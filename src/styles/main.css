@@ -792,7 +792,6 @@ summary {
   flex-shrink: 0;
   font: inherit;
   gap: 0.5rem;
-  justify-content: center;
   min-height: 2.75rem;
   min-width: 2.75rem;
   padding: 0;
@@ -885,6 +884,14 @@ a.inline-link {
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 0.125rem;
+}
+
+a.inline-link .whatsapp-icon {
+  display: inline-block;
+  height: 0.95rem;
+  margin-right: 0.2rem;
+  vertical-align: -0.12rem;
+  width: 0.95rem;
 }
 
 .about-copy a.inline-link {
@@ -1059,12 +1066,12 @@ a.inline-link {
 .pill svg {
   display: block;
   flex: none;
-  height: 0.875rem;
-  width: 0.875rem;
+  height: 1.125rem;
+  width: 1.125rem;
 }
 
 .pill {
-  align-items: center;
+  align-items: flex-end;
   background: var(--color-fixed-white);
   border: 0.0625rem solid var(--color-border);
   border-radius: 62.4375rem;
@@ -1077,6 +1084,108 @@ a.inline-link {
   letter-spacing: 0.05rem;
   padding: 0.375rem 0.875rem;
   text-transform: uppercase;
+}
+
+.pill-label {
+  line-height: 1.2;
+}
+
+.hero > div:first-child > .pill {
+  align-self: flex-start;
+}
+
+.pill-icon {
+  align-items: center;
+  color: inherit;
+  display: inline-flex;
+  flex: none;
+  line-height: 1;
+}
+
+.pill-icon-feedback {
+  fill: none;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  width: 1.125rem;
+}
+
+.pill-icon-sparkle {
+  fill: none;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  width: 1.125rem;
+}
+
+.pill > .pill-icon-sparkle {
+  height: 1.125rem;
+  width: 1.125rem;
+}
+
+.pill-icon-heart {
+  fill: none;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  width: 1.125rem;
+}
+
+.pill-icon-process {
+  fill: none;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  width: 1.125rem;
+}
+
+.pill-icon-book,
+.pill-icon-question {
+  fill: none;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  width: 1.125rem;
+}
+
+.pill-icon-sewing-machine {
+  fill: none;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  width: 1.125rem;
+}
+
+.pill > .pill-icon {
+  height: 1.125rem;
+  width: 1.125rem;
+}
+
+.pill-icon-keepsake {
+  fill: none;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+  width: 1.25rem;
+}
+
+.pill > .pill-icon-keepsake {
+  height: 1.125rem;
+  width: 1.125rem;
 }
 
 .hero {
@@ -1189,7 +1298,7 @@ a.inline-link {
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
-  padding: 1.25rem;
+  padding: 0 1.25rem 1.25rem;
   position: relative;
 }
 
@@ -2288,7 +2397,7 @@ a.inline-link {
   min-height: 12.5rem;
   min-width: 0;
   overflow: hidden;
-  padding: 1.25rem;
+  padding: 0 1.25rem 1.25rem;
   position: relative;
   transition:
     transform 0.36s var(--ease-spring),
@@ -2322,10 +2431,12 @@ a.inline-link {
 
 .process-card::before {
   background: var(--color-accent);
+  border-radius: inherit;
   content: "";
   height: 0.25rem;
   inset: 0 0 auto;
   position: absolute;
+  z-index: 1;
 }
 
 .process-icon {
@@ -2419,15 +2530,14 @@ a.inline-link {
 
 [data-step="pen"] .pen-tip {
   animation: penTip 3.2s ease-in-out infinite;
-  border-bottom: 0.5625rem solid currentColor;
-  border-left: 0.3125rem solid transparent;
-  border-right: 0.3125rem solid transparent;
-  height: 0;
-  left: calc(50% + 1.25rem);
+  background: currentColor;
+  border-radius: 0.125rem;
+  height: 0.75rem;
+  left: calc(50% + 1.75rem);
   position: absolute;
   top: 50%;
-  transform: translateY(-50%) rotate(35deg);
-  width: 0;
+  transform: translateY(-50%);
+  width: 0.125rem;
   animation-delay: 0.6s;
 }
 
@@ -2540,7 +2650,7 @@ a.inline-link {
 }
 
 [data-step="make"] span {
-  left: calc(50% - 2.5rem);
+  left: 50%;
   width: 5rem;
 }
 
@@ -2580,6 +2690,7 @@ a.inline-link {
 }
 
 .process-card h2 {
+  color: var(--color-rose-500);
   font-size: 1.125rem;
   font-weight: 900;
   margin: 0 0 0.375rem;
@@ -2892,9 +3003,7 @@ main {
   overflow-y: scroll;
   padding-bottom: max(
     1rem,
-    calc(
-      var(--float-chrome-height, 4.5rem) - var(--float-band, 0rem) + 0.875rem + var(--scroll-tail-adjust, 0rem)
-    )
+    calc(var(--scroll-tail-adjust, 0rem) + 0.875rem)
   );
   padding-top: 0;
   position: fixed;
@@ -2952,7 +3061,7 @@ main.wrap {
   line-height: 1.2;
   max-width: none;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
   padding-right: 0;
   width: 100%;
 }
@@ -3127,10 +3236,11 @@ main.wrap {
   font-weight: 900;
   gap: 0;
   height: 3.25rem;
-  justify-content: center;
+  justify-content: flex-start;
   left: var(--page-gutter);
   overflow: hidden;
   padding: 0;
+  padding-left: 0.8125rem;
   position: fixed;
   right: auto;
   transition:
@@ -3206,37 +3316,11 @@ main.wrap {
   justify-content: space-between;
 }
 
-.best-kicker {
-  align-items: center;
-  background: var(--color-fixed-white);
-  border: 0.0625rem solid var(--color-border);
-  border-radius: 62.4375rem;
-  color: var(--color-rose-530);
-  display: inline-flex;
-  font-size: 0.71875rem;
-  font-weight: 900;
-  letter-spacing: 0.08rem;
-  min-height: 2.25rem;
-  padding: 0.5rem 0.875rem;
-  text-transform: uppercase;
-  background: var(--color-fixed-white);
-}
-
 .best-title {
   font-size: 1.375rem;
   font-weight: 900;
   line-height: 1.15;
   margin: 0.25rem 0 0;
-}
-
-.best-count {
-  background: var(--color-surface-rose);
-  border-radius: 62.4375rem;
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 0.375rem 0.75rem;
-  white-space: nowrap;
 }
 
 .best-grid {
@@ -3256,7 +3340,7 @@ main.wrap {
 .hero-motion video {
   background: var(--color-rose-230);
   display: block;
-  height: 21.25rem;
+  height: clamp(14rem, 32vh, 18rem);
   max-width: 100%;
   min-width: 0;
   object-fit: cover;
@@ -5112,6 +5196,7 @@ body[data-composer-dragging] {
 
 :root[data-theme=dark] {
   --color-accent: var(--color-rose-370);
+  --color-rose-530: var(--color-rose-420);
   --color-background: var(--color-neutral-420);
   --color-background-wash: radial-gradient(circle at 10% 6%, var(--color-neutral-340) 0%, transparent 28%), radial-gradient(circle at 90% 10%, var(--color-sky-300) 0%, transparent 30%), radial-gradient(circle at 50% 65%, var(--color-gold-390) 0%, transparent 36%), var(--color-neutral-420);
   --color-border: var(--color-neutral-230);
@@ -5150,6 +5235,24 @@ body[data-composer-dragging] {
   --toast-undo-ring: var(--color-sky-220);
   --toast-undo-surface: var(--color-fixed-white);
   color-scheme: dark;
+}
+
+:root[data-theme=dark] .best-badge {
+  color: var(--color-rose-250);
+}
+
+:root[data-theme=dark] .header .header-actions a.whatsapp-order-icon {
+  color: var(--color-mint-150);
+}
+
+.header .header-actions .cart-toggle:hover,
+.header .header-actions .cart-toggle:focus-visible,
+.header .header-actions .shopee-seal:hover,
+.header .header-actions .shopee-seal:focus-visible,
+:root[data-theme="dark"] .header .header-actions .cart-toggle,
+:root[data-theme="dark"] .header .header-actions .shopee-seal {
+  background: transparent;
+  box-shadow: none;
 }
 
 :root[data-theme=dark] body {
@@ -5509,7 +5612,7 @@ body[data-composer-dragging] {
 }
 
 :root[data-theme=dark] .process-card h2 {
-  color: var(--color-text);
+  color: var(--color-rose-500);
 }
 
 :root[data-theme=dark] .process-card > span:not(.process-icon) {
@@ -6598,6 +6701,17 @@ body[data-composer-dragging] {
   text-transform: uppercase;
 }
 
+.pill-icon-star {
+  fill: none;
+  color: var(--color-rose-500);
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  width: 1rem;
+}
+
 .composer-field-label {
   display: block;
   font-size: 1rem;
@@ -7662,11 +7776,6 @@ svg.product-art-live {
   border-color: var(--color-border-hover-pink);
 }
 
-:root[data-theme=dark] .best-kicker {
-  background: var(--color-fixed-white);
-  color: var(--color-rose-530);
-}
-
 .cart-scroll:has(.cart-empty:not(.cart-empty[hidden])) {
   align-items: center;
   display: flex;
@@ -7843,9 +7952,7 @@ a.button[data-slot="share"],
   main {
     padding-bottom: max(
       1rem,
-      calc(
-        var(--float-chrome-height, 4.5rem) - var(--float-band, 5.75rem) + 0.875rem + var(--scroll-tail-adjust, 0rem)
-      )
+      calc(var(--scroll-tail-adjust, 0rem) + 0.875rem)
     );
   }
 
@@ -7922,6 +8029,7 @@ a.button[data-slot="share"],
     left: auto;
     min-height: 2.75rem;
     min-width: 2.75rem;
+    padding: 0;
     position: static;
     width: 2.75rem;
   }
@@ -8228,7 +8336,7 @@ button[data-tip]:active:not(.cart-edge),
   display: flex;
   flex-direction: column;
   height: auto;
-  min-height: 100%;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -8674,19 +8782,19 @@ select {
 }
 
 @keyframes penTip {
-  0% { transform: translateX(-1.625rem) rotate(35deg); }
+  0%, 12% { opacity: 0; transform: translate(-1.75rem, -50%); }
 
-  20%, 82% { transform: translateX(0) rotate(35deg); }
+  20%, 78% { opacity: 1; transform: translate(0, -50%); }
 
-  100% { transform: translateX(-1.625rem) rotate(35deg); }
+  88%, 100% { opacity: 0; transform: translate(1.75rem, -50%); }
 }
 
 @keyframes layerIn {
-  0% { opacity: 0; transform: translateY(-1rem); }
+  0% { opacity: 0; transform: translate(-50%, 1rem); }
 
-  16%, 82% { opacity: 1; transform: translateY(0); }
+  16%, 82% { opacity: 1; transform: translate(-50%, 0); }
 
-  100% { opacity: 0; transform: translateY(-1rem); }
+  100% { opacity: 0; transform: translate(-50%, 1rem); }
 }
 
 @keyframes packItem {
@@ -8907,13 +9015,11 @@ a[aria-disabled="true"],
   }
 
   main {
-    bottom: calc(var(--float-lift, 0rem) + var(--float-band, 5.5rem));
+    bottom: var(--float-lift, 0rem);
     padding-bottom: max(
-    1rem,
-    calc(
-      var(--float-chrome-height, 4.5rem) - var(--float-band, 0rem) + 0.875rem + var(--scroll-tail-adjust, 0rem)
-    )
-  );
+      1rem,
+      calc(var(--scroll-tail-adjust, 0rem) + 0.875rem)
+    );
   }
 
   main,
@@ -8940,12 +9046,10 @@ a[aria-disabled="true"],
 
 @media (--small-screen) {
   main {
-    bottom: calc(var(--float-lift, 0rem) + var(--float-band, 5.75rem));
+    bottom: var(--float-lift, 0rem);
     padding-bottom: max(
       1rem,
-      calc(
-        var(--float-chrome-height, 4.5rem) - var(--float-band, 5.75rem) + 0.875rem + var(--scroll-tail-adjust, 0rem)
-      )
+      calc(var(--scroll-tail-adjust, 0rem) + 0.875rem)
     );
   }
 
@@ -9131,6 +9235,7 @@ textarea {
 
   .header [data-slot="desktop-order"],
   .header .header-icon-button,
+  .header .whatsapp-order-icon,
   .header .shopee-seal,
   .header .theme-toggle {
     align-self: center;
@@ -9182,7 +9287,7 @@ textarea {
 
 @media (--medium-screen) and (max-width: 63.9375rem) {
   .header [data-slot="desktop-order"] {
-    display: none !important;
+    display: inline-flex !important;
   }
 
   .header .brand-lockup {
@@ -9204,12 +9309,7 @@ textarea {
   }
 
   .header .brand {
-    display: block;
-    grid-column: 2;
-    grid-row: 1;
-    max-width: 100%;
-    min-height: 0;
-    min-width: 0;
+    display: contents;
   }
 
   .header .brand-handle {
@@ -9283,6 +9383,7 @@ textarea {
 
   .header [data-slot="desktop-order"],
   .header .header-icon-button,
+  .header .whatsapp-order-icon,
   .header .shopee-seal,
   .header .theme-toggle {
     flex: 0 0 2.5rem;
@@ -9783,6 +9884,93 @@ a[aria-disabled="true"]:hover {
   color: var(--color-shopee-hover);
 }
 
+.header .header-actions .cart-toggle svg,
+.header .header-actions .shopee-seal .shopee-mark,
+.header .header-actions .whatsapp-order-icon .whatsapp-icon {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.header .header-actions .cart-toggle:hover svg,
+.header .header-actions .cart-toggle:focus-visible svg,
+.header .header-actions .shopee-seal:hover .shopee-mark,
+.header .header-actions .shopee-seal:focus-visible .shopee-mark,
+.header .header-actions .whatsapp-order-icon:hover .whatsapp-icon,
+.header .header-actions .whatsapp-order-icon:focus-visible .whatsapp-icon {
+  opacity: 1;
+  transform: translateY(-0.125rem);
+}
+
+.header .menu-toggle {
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
+}
+
+.header .menu-toggle:hover,
+.header .menu-toggle:focus-visible {
+  opacity: 0.82;
+  transform: translateY(-0.1875rem);
+}
+
+.header [data-header-action] {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-spring);
+}
+
+.header [data-header-action]:hover,
+.header [data-header-action]:focus-visible {
+  opacity: 0.82;
+  transform: translateY(-0.1875rem);
+}
+
+.header [data-header-action] > svg,
+.header [data-header-action] .cart-icon svg,
+.header [data-header-action] .whatsapp-icon {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.header [data-header-action]:hover > svg,
+.header [data-header-action]:focus-visible > svg,
+.header [data-header-action]:hover .cart-icon svg,
+.header [data-header-action]:focus-visible .cart-icon svg,
+.header [data-header-action]:hover .whatsapp-icon,
+.header [data-header-action]:focus-visible .whatsapp-icon {
+  opacity: 1;
+  transform: none;
+}
+
+.header .menu-toggle,
+.header .menu-toggle:hover,
+.header .menu-toggle:focus-visible {
+  transform: none;
+}
+
+.header .menu-toggle span {
+  pointer-events: none;
+  transition:
+    translate 0.28s var(--ease-spring),
+    transform 0.28s ease,
+    opacity 0.2s ease;
+}
+
+.header .menu-toggle:hover span,
+.header .menu-toggle:focus-visible span {
+  translate: 0 0;
+  scale: 1 1;
+}
+
+.header [data-header-action],
+.header [data-header-action]:hover,
+.header [data-header-action]:focus-visible {
+  transform: none;
+}
+
+.header [data-header-action] > svg,
+.header [data-header-action] .cart-icon,
+.header [data-header-action] .whatsapp-icon,
+.header [data-header-action] .shopee-mark {
+  pointer-events: none;
+}
+
 @media (--large-screen) {
   .header .site-navigation {
     gap: var(--header-navigation-gap);
@@ -9803,4 +9991,20 @@ a[aria-disabled="true"]:hover {
   background: color-mix(in srgb, var(--composer-element-color) 6%, var(--color-neutral-430));
   border-color: var(--composer-element-color);
   color: var(--composer-element-color);
+}
+
+.header .header-actions .cart-toggle,
+.header .header-actions .cart-toggle:hover,
+.header .header-actions .cart-toggle:focus-visible,
+.header .header-actions .shopee-seal,
+.header .header-actions .shopee-seal:hover,
+.header .header-actions .shopee-seal:focus-visible,
+:root[data-theme="dark"] .header .header-actions .cart-toggle,
+:root[data-theme="dark"] .header .header-actions .cart-toggle:hover,
+:root[data-theme="dark"] .header .header-actions .cart-toggle:focus-visible,
+:root[data-theme="dark"] .header .header-actions .shopee-seal,
+:root[data-theme="dark"] .header .header-actions .shopee-seal:hover,
+:root[data-theme="dark"] .header .header-actions .shopee-seal:focus-visible {
+  background: transparent !important;
+  box-shadow: none !important;
 }

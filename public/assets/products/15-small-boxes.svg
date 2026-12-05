@@ -30,7 +30,6 @@
   <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
   <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
   <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
-  
   <g class="cx-a" filter="url(#cx-soft)">
     <g transform="translate(120 170)">
       <rect width="110" height="90" rx="8" fill="#f7b8cd" stroke="#d9758f" stroke-width="3"/>
@@ -48,5 +47,4 @@
       <path d="M50 6 q-14 16 0 30 q14 -14 0 -30" fill="#e2588a"/>
     </g>
   </g>
-
 </svg>

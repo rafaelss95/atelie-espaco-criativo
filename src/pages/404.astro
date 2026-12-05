@@ -1,6 +1,8 @@
 ---
 import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
+import Pill from "#components/Pill.astro";
+import PillIconSparkle from "#components/PillIconSparkle.astro";
 ---
 <ShopLayout
   canonical={copy.pages["missing"].canonical}
@@ -11,7 +13,7 @@ import { copy } from "#source/copy.ts";
   title={copy.pages["missing"].title}
 >
   <main class="wrap" data-swatch="1" id="content">
-    <p class="pill">404</p>
+    <Pill icon={PillIconSparkle} label="404" />
     <h1 data-swatch="2">{copy.text.notFoundHeading}</h1>
     <p>{copy.text.notFoundDescription}</p>
     <p data-swatch="3">

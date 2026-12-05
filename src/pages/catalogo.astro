@@ -1,5 +1,6 @@
 ---
 import SiteNavigation from "#components/SiteNavigation.astro";
+import { Image } from "astro:assets";
 import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
 import CatalogProductColorPicker from "#components/CatalogProductColorPicker.astro";
 import MobileFloatChrome from "#components/MobileFloatChrome.astro";
@@ -19,6 +20,8 @@ import { copy } from "#source/copy.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
 import { whatsappMeHref, whatsappSiteOrderHref } from "#source/store.ts";
+import Pill from "#components/Pill.astro";
+import PillIconSparkle from "#components/PillIconSparkle.astro";
 
 function filterChipParts(label: string) {
   const spaceIndex = label.indexOf(" ");
@@ -92,7 +95,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
     <section class="products-section" data-animate="" data-part="products">
       <div class="section-head">
         <div>
-          <span class="pill">{copy.text.forThePartyPill}</span>
+          <Pill icon={PillIconSparkle} label={copy.text.forThePartyPill} />
           <h1>{copy.text.catalogNavLabel}</h1>
           <p>{copy.pages.catalog.description}</p>
         </div>
@@ -190,7 +193,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="girls">
             <span class="product-tag-right">{copy.text.mostOrderedBadge}</span>
-            <img
+            <Image
               alt={copy.text.luxuryBoxIllustrationAlt}
               class="product-art"
               height="400"
@@ -258,7 +261,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           data-part="girls-bags-kit"
         >
           <div class="product-thumb" data-theme="girls">
-            <img
+            <Image
               alt={copy.text.littleBoxesImageAlt}
               class="product-art"
               height="400"
@@ -327,7 +330,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="boys">
             <span class="product-tag-right">{copy.text.featuredBadge}</span>
-            <img
+            <Image
               alt={copy.text.superPartyKitImageAlt}
               class="product-art"
               height="400"
@@ -395,7 +398,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           data-part="boys-table-combo"
         >
           <div class="product-thumb" data-theme="boys">
-            <img
+            <Image
               alt={copy.text.designOption2ShowcaseIllustrationAlt}
               class="product-art"
               height="400"
@@ -465,7 +468,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-thumb" data-theme="baptism">
             <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
             <span class="product-tag-right">{copy.text.classicGoldBadge}</span>
-            <img
+            <Image
               alt={copy.text.baptismKitCarouselImageAlt}
               class="product-art"
               height="400"
@@ -534,7 +537,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="baptism">
             <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
-            <img
+            <Image
               alt={copy.text.luxuryBoxIllustrationAlt}
               class="product-art"
               height="400"
@@ -605,7 +608,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             <span class="product-badge">
               {copy.text.genderRevealCategoryFilter}
             </span>
-            <img
+            <Image
               alt={copy.text.baptismKitCarouselImageAlt}
               class="product-art"
               height="400"
@@ -676,7 +679,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             <span class="product-badge">
               {copy.text.assemblyKitCategoryEmoji}
             </span>
-            <img
+            <Image
               alt={copy.text.designOption2ShowcaseIllustrationAlt}
               class="product-art"
               height="400"
@@ -745,7 +748,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.superPartyEmoji}</span>
-            <img
+            <Image
               alt={copy.text.superPartyKitImageAlt}
               class="product-art"
               height="400"
@@ -822,7 +825,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.movieNightEmoji}</span>
-            <img
+            <Image
               alt={copy.text.movieNightKitImageAlt}
               class="product-art"
               height="400"
@@ -891,7 +894,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="girls">
             <span class="product-badge">{copy.text.ziplockBagEmoji}</span>
-            <img
+            <Image
               alt={copy.text.ziplockBagImageAlt}
               class="product-art"
               height="400"
@@ -960,7 +963,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="boys">
             <span class="product-badge">{copy.text.magicSlateEmoji}</span>
-            <img
+            <Image
               alt={copy.text.magicSlateImageAlt}
               class="product-art"
               height="400"
@@ -1029,7 +1032,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.tubeEmoji}</span>
-            <img
+            <Image
               alt={copy.text.tubeImageAlt}
               class="product-art"
               height="400"
@@ -1091,7 +1094,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.piggyBankEmoji}</span>
-            <img
+            <Image
               alt={copy.text.piggyBankImageAlt}
               class="product-art"
               height="400"
@@ -1157,7 +1160,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.coloringKitEmoji}</span>
-            <img
+            <Image
               alt={copy.text.coloringKitImageAlt}
               class="product-art"
               height="400"
@@ -1226,7 +1229,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="boys">
             <span class="product-badge">{copy.text.bucketFunEmoji}</span>
-            <img
+            <Image
               alt={copy.text.bucketFunKitImageAlt}
               class="product-art"
               height="400"
@@ -1295,7 +1298,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="girls">
             <span class="product-badge">{copy.text.littleBoxesEmoji}</span>
-            <img
+            <Image
               alt={copy.text.littleBoxesImageAlt}
               class="product-art"
               height="400"
@@ -1364,7 +1367,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">{copy.text.instagramFiltersEmoji}</span>
-            <img
+            <Image
               alt={copy.text.instagramFilterProductTitle}
               class="product-art"
               height="400"

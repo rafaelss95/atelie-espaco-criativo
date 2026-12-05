@@ -5200,7 +5200,12 @@ function startShop() {
     if (!text) {
       return;
     }
-    if (pageTipHost === host && !pageTip.hidden) {
+    if (pageTipHost === host) {
+      window.clearTimeout(pageTip._tipTimer);
+      if (pageTip.hidden) {
+        pageTip.hidden = false;
+      }
+      pageTip.setAttribute("data-in", "");
       placePageTip();
       return;
     }
@@ -5213,6 +5218,9 @@ function startShop() {
   document.addEventListener("pointerover", (event) => {
     const host = event.target.closest?.("[data-tip]");
     if (!host || host.closest(".item-actions")) {
+      return;
+    }
+    if (event.relatedTarget && host.contains(event.relatedTarget)) {
       return;
     }
     showPageTip(host);

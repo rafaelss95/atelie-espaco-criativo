@@ -33,7 +33,6 @@
       <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#8a6a2e" flood-opacity="0.26"/>
     </filter>
   </defs>
-
   <style>
     @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
     @keyframes twinkle { 0%,100% { opacity:.3; transform: scale(.78) } 50% { opacity:1; transform: scale(1.16) } }
@@ -42,19 +41,15 @@
     .sp { animation: twinkle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     @media (prefers-reduced-motion: reduce) { .a1,.a2,.sp { animation: none } }
   </style>
-
   <rect width="560" height="400" fill="url(#bg)"/>
   <rect width="560" height="400" fill="url(#dots)"/>
   <circle cx="78" cy="74" r="52" fill="#fff" opacity="0.42"/>
   <circle cx="492" cy="92" r="64" fill="#fff" opacity="0.3"/>
   <ellipse cx="280" cy="358" rx="216" ry="24" fill="#9c7a37" opacity="0.22"/>
-
-  <!-- open lid, angled back -->
   <g class="a2"><g filter="url(#soft)" transform="translate(126 52)">
     <rect x="0" y="0" width="308" height="120" rx="10" fill="url(#lidFace)" stroke="url(#gold)" stroke-width="3"/>
     <rect x="12" y="12" width="284" height="96" rx="6" fill="none" stroke="#e0c48d" stroke-width="1.2"/>
     <rect x="12" y="12" width="284" height="96" rx="6" fill="url(#damask)" opacity="0.75"/>
-    <!-- gold crest -->
     <g transform="translate(154 44)">
       <path d="M0 -22 C14 -14 22 -6 22 8 C22 20 12 28 0 34 C-12 28 -22 20 -22 8 C-22 -6 -14 -14 0 -22 Z" fill="#fffdf6" stroke="url(#gold)" stroke-width="2"/>
       <path d="M0 -12 L4 -3 L14 -2 L6 5 L8 15 L0 9 L-8 15 L-6 5 L-14 -2 L-4 -3 Z" fill="url(#gold)"/>
@@ -64,18 +59,12 @@
     <path d="M74 96 h160" stroke="url(#gold)" stroke-width="1.2"/>
     <text x="154" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#a98a4d">com todo o nosso amor</text>
   </g></g>
-
-  <!-- box base -->
   <g class="a1"><g filter="url(#soft)" transform="translate(96 168)">
-    <!-- outer walls -->
     <polygon points="0,14 368,14 388,52 388,150 368,176 20,176 0,150" fill="url(#baseFace)" stroke="#c9a55a" stroke-width="2.6"/>
-    <!-- inner velvet compartments -->
     <rect x="20" y="34" width="160" height="112" rx="10" fill="url(#velvet)" stroke="#dcc091" stroke-width="1.6"/>
     <rect x="192" y="34" width="160" height="112" rx="10" fill="url(#velvet)" stroke="#dcc091" stroke-width="1.6"/>
     <rect x="26" y="40" width="148" height="100" rx="7" fill="none" stroke="#ead8b6" stroke-width="1" stroke-dasharray="4 4"/>
     <rect x="198" y="40" width="148" height="100" rx="7" fill="none" stroke="#ead8b6" stroke-width="1" stroke-dasharray="4 4"/>
-
-    <!-- left compartment: keepsake candle in glass + mini rosary -->
     <g transform="translate(56 52)">
       <rect x="0" y="16" width="44" height="62" rx="8" fill="#fffdf7" stroke="#dcc091" stroke-width="1.6"/>
       <rect x="0" y="34" width="44" height="22" fill="url(#goldSoft)" opacity="0.55"/>
@@ -90,20 +79,14 @@
       <circle cx="14" cy="24" r="4" fill="#fff" stroke="#dcc091" stroke-width="1"/>
       <path d="M14 24 v16 M8 32 h12" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
     </g>
-
-    <!-- right compartment: keepsake frame with dove -->
     <g transform="translate(240 52)">
       <rect x="0" y="0" width="56" height="76" rx="6" fill="#fffdf7" stroke="url(#gold)" stroke-width="2"/>
       <rect x="6" y="6" width="44" height="44" rx="4" fill="#fdf6e6" stroke="#e0c48d" stroke-width="1"/>
       <path d="M28 32 C20 20 8 24 11 34 C16 35 22 37 26 41 C23 46 21 52 26 53 C29 51 30 47 28 45 C30 47 32 50 36 51 C40 48 37 43 33 40 C38 37 44 35 45 31 C42 22 32 22 28 32 Z" fill="#fff" stroke="#c9a55a" stroke-width="1.3"/>
       <text x="28" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#8a6620">PAZ</text>
     </g>
-
-    <!-- gold rim -->
     <rect x="0" y="14" width="368" height="7" fill="url(#gold)" opacity="0.9"/>
     <rect x="0" y="150" width="368" height="6" fill="url(#gold)" opacity="0.55"/>
-
-    <!-- satin bow closure -->
     <g transform="translate(186 120)">
       <path d="M0 0 C-34 -26 -50 8 -14 12 Z" fill="url(#goldSoft)"/>
       <path d="M0 0 C34 -26 50 8 14 12 Z" fill="url(#goldSoft)"/>
@@ -112,21 +95,15 @@
       <circle cx="0" cy="2" r="8" fill="url(#gold)"/>
       <circle cx="-2" cy="-1" r="2.6" fill="#fff8dd" opacity="0.9"/>
     </g>
-
-    <!-- side depth -->
     <polygon points="368,14 388,52 388,150 368,176" fill="#cbb083" opacity="0.45"/>
     <path d="M368 14 L388 52" stroke="#c9a55a" stroke-width="2"/>
   </g></g>
-
-  <!-- wax seal & envelope prop -->
   <g class="a2"><g transform="translate(432 300)">
     <rect x="0" y="0" width="86" height="58" rx="5" fill="#fffdf6" stroke="#e0c48d" stroke-width="1.6" transform="rotate(-6 43 29)"/>
     <path d="M6 8 L43 32 L80 8" fill="none" stroke="#e8d3ae" stroke-width="1.4" transform="rotate(-6 43 29)"/>
     <circle cx="43" cy="34" r="15" fill="url(#goldSoft)" stroke="#b0801f" stroke-width="1.4" transform="rotate(-6 43 29)"/>
     <text x="43" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#6d4f12" transform="rotate(-6 43 29)">A</text>
   </g></g>
-
-  <!-- petals & pearls -->
   <g>
     <circle cx="150" cy="368" r="3.4" fill="#fff" stroke="#dcc091" stroke-width="0.9"/>
     <circle cx="164" cy="374" r="2.6" fill="#fff" stroke="#dcc091" stroke-width="0.9"/>
@@ -134,7 +111,6 @@
     <path d="M246 374 q10 -10 20 -2 q-12 10 -20 2 Z" fill="#f7e7c6" opacity="0.95"/>
     <path d="M286 368 q9 -9 18 -2 q-10 9 -18 2 Z" fill="#fbf1dc" opacity="0.9"/>
   </g>
-
   <g fill="#c9a55a">
     <path class="sp" d="M104 128 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
     <path class="sp" d="M466 168 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" style="animation-delay:1.1s"/>

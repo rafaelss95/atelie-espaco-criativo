@@ -37,6 +37,7 @@ const headerAccessibleName = copy.text.whatsappWord;
   aria-label={headerLayout ? headerAccessibleName : ariaLabel}
   class:list={[anchorClass, headerLayout && "whatsapp-order-icon"]}
   data-kind="whatsapp"
+  data-header-action={headerLayout ? "true" : undefined}
   data-order={orderAttr}
   data-part={partId}
   data-slot={slotAttr}

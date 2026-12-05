@@ -19,7 +19,6 @@
     </filter>
   </defs>
   <g filter="url(#sh)">
-
     <rect x="36" y="28" width="8" height="108" rx="4" fill="url(#gold)"/>
     <path d="M44 34h78l-16 22 16 22H44z" fill="url(#tone)"/>
     <path d="M44 40h62" stroke="var(--sticker-tone-16)" stroke-width="4" stroke-linecap="round" opacity=".7"/>

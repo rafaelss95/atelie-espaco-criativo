@@ -30,7 +30,6 @@
   <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
   <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
   <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
-  
   <g class="lou-a" filter="url(#lou-soft)">
     <rect x="150" y="90" width="250" height="190" rx="18" fill="#fff" stroke="#e2588a" stroke-width="10"/>
     <rect x="172" y="112" width="206" height="146" rx="8" fill="#f7fbff" stroke="#d7e7f2"/>
@@ -40,5 +39,4 @@
     <rect x="390" y="150" width="16" height="110" rx="6" fill="#f3c8da" transform="rotate(28 398 205)"/>
     <polygon points="430,250 446,268 414,262" fill="#e2588a"/>
   </g>
-
 </svg>

@@ -30,7 +30,6 @@
   <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
   <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
   <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
-  
   <g class="zip-a" filter="url(#zip-soft)">
     <path d="M190 92 h180 l18 210 h-216 z" fill="#fff" fill-opacity="0.55" stroke="#e7a3b8" stroke-width="3"/>
     <rect x="196" y="118" width="168" height="16" rx="4" fill="#fff" stroke="#d64d79" stroke-width="2"/>
@@ -39,5 +38,4 @@
     <circle cx="330" cy="186" r="12" fill="#fde7a9"/><rect x="236" y="230" width="88" height="36" rx="8" fill="#fde7ef" stroke="#e6b559" stroke-width="2"/>
     <text x="280" y="254" text-anchor="middle" font-family="Nunito, sans-serif" font-size="16" font-weight="800" fill="#b02c5b">Festa</text>
   </g>
-
 </svg>

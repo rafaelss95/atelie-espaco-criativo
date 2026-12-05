@@ -1,5 +1,6 @@
 ---
 import { copy } from "#source/copy.ts";
+import { Image } from "astro:assets";
 import {
   homeHighlightedProductImageAltKey,
   homeHighlightedProductTitleKey,
@@ -22,7 +23,7 @@ const imageAlt = copy.text[homeHighlightedProductImageAltKey[productId]];
   data-tone={homeHighlightedProductTone[productId]}
   href={productCanonicalPagePath(productId)}
 >
-  <img
+  <Image
     alt={imageAlt}
     height="400"
     loading="lazy"

@@ -43,7 +43,6 @@
       <feGaussianBlur stdDeviation="9"/>
     </filter>
   </defs>
-
   <style>
     @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
     @keyframes twinkle { 0%,100% { opacity:.3; transform: scale(.78) } 50% { opacity:1; transform: scale(1.16) } }
@@ -55,18 +54,13 @@
     .glow { animation: halo 3.4s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) { .a1,.a2,.a3,.sp,.glow { animation: none } }
   </style>
-
   <rect width="560" height="400" fill="url(#bg)"/>
   <rect width="560" height="400" fill="url(#dots)"/>
-  <!-- warm light bloom -->
   <ellipse cx="280" cy="180" rx="230" ry="170" fill="url(#rayGlow)" class="glow"/>
   <circle cx="86" cy="80" r="54" fill="#fff" opacity="0.4"/>
   <circle cx="486" cy="96" r="66" fill="#fff" opacity="0.28"/>
   <ellipse cx="280" cy="358" rx="208" ry="24" fill="#9c7a37" opacity="0.22"/>
-
-  <!-- left angel wing box -->
   <g class="a3"><g filter="url(#soft)" transform="translate(52 176)">
-    <!-- feathered wings -->
     <g fill="url(#wing)" stroke="#d9bd88" stroke-width="1.4">
       <path d="M28 44 C-4 14 -12 62 12 74 C-12 82 -2 116 22 104 C14 120 30 128 40 112 Z"/>
       <path d="M28 44 C8 34 2 56 16 66 C0 74 8 96 24 92" fill="none"/>
@@ -84,31 +78,23 @@
     <path d="M56 78 V110 M40 94 H72" stroke="#fff8dd" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
     <circle cx="56" cy="94" r="5" fill="url(#gold)"/>
   </g></g>
-
-  <!-- main chapel box -->
   <g class="a1"><g filter="url(#soft)" transform="translate(180 62)">
-    <!-- cross finial -->
     <rect x="88" y="0" width="7" height="30" rx="2.5" fill="url(#gold)"/>
     <rect x="80" y="7" width="23" height="7" rx="2.5" fill="url(#gold)"/>
     <circle cx="91.5" cy="15" r="4" fill="#fff6d6" opacity="0.75"/>
-    <!-- arch body -->
     <path d="M14 276 V96 A78 78 0 0 1 170 96 V276 Z" fill="url(#ivory)" stroke="url(#gold)" stroke-width="3.4"/>
     <path d="M26 268 V96 A66 66 0 0 1 158 96 V268 Z" fill="url(#damask)" opacity="0.85"/>
-    <!-- inner gold filigree arch -->
     <path d="M32 264 V96 A60 60 0 0 1 152 96 V264" fill="none" stroke="url(#gold)" stroke-width="1.8"/>
     <path d="M40 260 V96 A52 52 0 0 1 144 96 V260" fill="none" stroke="#e3c489" stroke-width="1" stroke-dasharray="3 4"/>
-    <!-- side scrolls -->
     <g stroke="url(#gold)" stroke-width="1.6" fill="none" opacity="0.9">
       <path d="M32 150 q-10 12 0 24 q10 12 0 24"/>
       <path d="M152 150 q10 12 0 24 q-10 12 0 24"/>
     </g>
-    <!-- gothic window panels -->
     <g fill="#fffdf6" stroke="#dcc091" stroke-width="1.2" opacity="0.9">
       <path d="M56 196 V150 A9 9 0 0 1 74 150 V196 Z"/>
       <path d="M108 196 V150 A9 9 0 0 1 126 150 V196 Z"/>
     </g>
     <path d="M65 158 V192 M117 158 V192" stroke="#e8d3ae" stroke-width="1"/>
-    <!-- radiant halo with dove -->
     <circle cx="92" cy="118" r="52" fill="#fffaf0" opacity="0.55"/>
     <g stroke="url(#goldSoft)" stroke-width="1.6" opacity="0.85">
       <line x1="92" y1="54" x2="92" y2="62"/><line x1="92" y1="174" x2="92" y2="182"/>
@@ -118,7 +104,6 @@
     </g>
     <circle cx="92" cy="118" r="38" fill="url(#halo)" stroke="url(#gold)" stroke-width="2.4"/>
     <circle cx="92" cy="118" r="32" fill="#fffdf6" opacity="0.55"/>
-    <!-- dove -->
     <g transform="translate(92 118)">
       <path d="M0 -6 C-14 -24 -34 -18 -30 -4 C-22 -2 -12 0 -4 6 C-10 14 -14 24 -6 26 C0 22 2 16 0 12 C4 16 10 22 16 26 C24 24 20 14 14 6 C22 0 32 -2 40 -4 C44 -18 24 -24 12 -6 Z" fill="#ffffff" stroke="#c9a55a" stroke-width="1.8"/>
       <path d="M0 -6 C-8 -16 -18 -16 -22 -10" fill="none" stroke="#e8d3ae" stroke-width="1.2"/>
@@ -126,23 +111,17 @@
       <circle cx="0" cy="-12" r="4.6" fill="#fff" stroke="#c9a55a" stroke-width="1.6"/>
       <path d="M4 -13 l6 2 l-6 2 Z" fill="#e6b559"/>
     </g>
-    <!-- pearl rosary -->
     <g fill="#fffdf8" stroke="#dcc091" stroke-width="1">
       <circle cx="56" cy="196" r="3.2"/><circle cx="66" cy="203" r="3.2"/><circle cx="77" cy="207" r="3.2"/>
       <circle cx="92" cy="209" r="3.8"/><circle cx="107" cy="207" r="3.2"/><circle cx="118" cy="203" r="3.2"/><circle cx="128" cy="196" r="3.2"/>
     </g>
     <path d="M92 214 V230 M84 221 H100" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/>
     <circle cx="92" cy="221" r="3" fill="#fff6d6" stroke="#c9a55a" stroke-width="1"/>
-    <!-- lace hem -->
     <path d="M14 258 q9.75 11 19.5 0 q9.75 11 19.5 0 q9.75 11 19.5 0 q9.75 11 19.5 0 q9.75 11 19.5 0 q9.75 11 19.5 0 q9.75 11 19.5 0 q9.75 11 19.5 0" fill="#fffdf6" stroke="#e0c99a" stroke-width="1" opacity="0.95"/>
-    <!-- nameplate -->
     <rect x="34" y="238" width="116" height="26" rx="13" fill="url(#gold)"/>
     <text x="92" y="255" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#fffdf4" letter-spacing="1.2">BATIZADO</text>
-    <!-- side depth -->
     <path d="M170 96 V276" stroke="#c8a86a" stroke-width="1.6" opacity="0.6"/>
   </g></g>
-
-  <!-- right small angel box -->
   <g class="a2"><g filter="url(#soft)" transform="translate(400 236)">
     <rect x="0" y="14" width="94" height="102" rx="10" fill="url(#ivory)" stroke="#c9a55a" stroke-width="2.2"/>
     <rect x="0" y="14" width="94" height="102" rx="10" fill="url(#damask)" opacity="0.85"/>
@@ -153,8 +132,6 @@
     <circle cx="47" cy="60" r="3" fill="#e6b559"/>
     <rect x="16" y="98" width="62" height="9" rx="4.5" fill="url(#gold)" opacity="0.85"/>
   </g></g>
-
-  <!-- candles -->
   <g class="a2"><g transform="translate(140 286)">
     <rect x="0" y="10" width="16" height="52" rx="4" fill="#fffdf6" stroke="#e0c99a" stroke-width="1.4"/>
     <rect x="0" y="26" width="16" height="8" fill="url(#goldSoft)" opacity="0.8"/>
@@ -162,8 +139,6 @@
     <rect x="26" y="22" width="14" height="40" rx="4" fill="#fffdf6" stroke="#e0c99a" stroke-width="1.4"/>
     <path d="M33 22 C33 16 30 15 30 11 C35 11 37 17 33 22 Z" fill="#f3b32b"/>
   </g></g>
-
-  <!-- pearls and petals -->
   <g>
     <circle cx="212" cy="368" r="3.4" fill="#fff" stroke="#dcc091" stroke-width="0.9"/>
     <circle cx="226" cy="374" r="2.6" fill="#fff" stroke="#dcc091" stroke-width="0.9"/>
@@ -173,7 +148,6 @@
     <path d="M268 372 q10 -10 20 -2 q-12 10 -20 2 Z" fill="#f7e7c6" opacity="0.95"/>
     <path d="M300 366 q9 -9 18 -2 q-10 9 -18 2 Z" fill="#fbf1dc" opacity="0.9"/>
   </g>
-
   <g fill="#c9a55a">
     <path class="sp" d="M132 112 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
     <path class="sp" d="M438 132 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" style="animation-delay:1s"/>

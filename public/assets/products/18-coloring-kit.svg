@@ -30,7 +30,6 @@
   <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
   <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
   <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
-  
   <g class="cor-a" filter="url(#cor-soft)">
     <g transform="rotate(-10 230 210)">
       <rect x="140" y="96" width="180" height="230" rx="8" fill="#fff" stroke="#e7a3b8" stroke-width="3"/>

@@ -30,7 +30,6 @@
   <polygon points="70,46 96,52 80,82" fill="#f7b8cd"/>
   <polygon points="250,48 276,44 262,78" fill="#fde7a9"/>
   <polygon points="450,46 476,52 462,82" fill="#bfe3f7"/>
-  
   <g class="fil-a" filter="url(#fil-soft)">
     <rect x="196" y="70" width="168" height="250" rx="28" fill="#fff" stroke="#e7a3b8" stroke-width="4"/>
     <rect x="210" y="96" width="140" height="180" rx="12" fill="#fde7ef"/>
@@ -41,5 +40,4 @@
     <path d="M392 150 l-18 8 18 8 z" fill="#e2588a"/>
     <circle cx="150" cy="210" r="8" fill="#bfe3f7"/><circle cx="410" cy="220" r="6" fill="#fde7a9"/>
   </g>
-
 </svg>
