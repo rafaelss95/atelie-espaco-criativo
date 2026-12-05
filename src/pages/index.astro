@@ -12,7 +12,6 @@ import MobileFloatChrome from "#components/MobileFloatChrome.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
 import ColorPicker from "#components/ColorPicker.astro";
 import ComposerStickerGrid from "#components/ComposerStickerGrid.astro";
-import HomeHighlightedProductCard from "#components/HomeHighlightedProductCard.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import {
   colorPickerBackgroundSwatches,
@@ -20,7 +19,6 @@ import {
   ColorPickerPreset,
 } from "#source/color-picker-presets.ts";
 import { copy } from "#source/copy.ts";
-import { homeHighlightedProductIds } from "#source/home-highlights.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
 import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
@@ -47,11 +45,11 @@ import {
   <header class="header">
     <div class="wrap" data-region="navigation">
       <BrandLockup surface={BrandLockupSurface.Header} />
-      <MenuHeaderIconButton />
       <div class="navigation-end">
         <span aria-controls="site-navigation" hidden=""></span>
         <SiteNavigation />
         <div class="header-actions">
+          <MenuHeaderIconButton />
           <ShopeeSealLink />
           <button
             aria-checked="false"
@@ -111,67 +109,6 @@ import {
             {copy.text.viewCatalogLink}
           </a>
         </div>
-        <section
-          aria-label={copy.text.howWeFulfillOrdersHeading}
-          class="process-board"
-        >
-          <div aria-hidden="true" class="process-line">
-            <span></span>
-          </div>
-          <div class="process-columns">
-            <article class="process-card">
-              <span aria-hidden="true" class="process-icon" data-step="pick">
-                <span></span>
-                <span></span>
-                <span></span>
-              </span>
-              <span>01</span>
-              <h2>{copy.text.processStepChoose}</h2>
-              <p>
-                {copy.text.processStepChooseDetailPrefix}
-                <a
-                  class="inline-link"
-                  href={whatsappMeHref()}
-                  rel="noopener"
-                  target="_blank"
-                >
-                  {copy.text.whatsappWord}
-                </a>
-                .
-              </p>
-            </article>
-            <article class="process-card">
-              <span aria-hidden="true" class="process-icon" data-step="pen">
-                <span class="pen-sheet"></span>
-                <span class="pen-line"></span>
-                <span class="pen-tip"></span>
-              </span>
-              <span>02</span>
-              <h2>{copy.text.processStepPersonalization}</h2>
-              <p>{copy.text.processStepPersonalizationDetail}</p>
-            </article>
-            <article class="process-card">
-              <span aria-hidden="true" class="process-icon" data-step="make">
-                <span></span>
-                <span></span>
-                <span></span>
-              </span>
-              <span>03</span>
-              <h2>{copy.text.processStepProduction}</h2>
-              <p>{copy.text.processStepProductionDetail}</p>
-            </article>
-            <article class="process-card">
-              <span aria-hidden="true" class="process-icon" data-step="pack">
-                <span class="pack-item"></span>
-                <span class="pack-box"></span>
-                <span class="pack-lid"></span>
-              </span>
-              <span>04</span>
-              <h2>{copy.text.processStepShipping}</h2>
-              <p>{copy.text.processStepShippingDetail}</p>
-            </article>
-          </div>
-        </section>
       </div>
       <section
         aria-label={copy.text.bestSellingProductsHeading}
@@ -227,84 +164,16 @@ import {
             </span>
           </a>
         </div>
-        <a class="best-link" href="/catalogo.html">
+        <a class="button" data-kind="secondary" href="/catalogo.html">
           {copy.text.viewCatalogLinkWithSpace}
-          <span aria-hidden="true">→</span>
         </a>
       </section>
-    </section>
-    <section class="home-catalog" data-part="home-catalog">
-      <div class="section-head">
-        <div>
-          <span class="pill">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <rect
-                fill="none"
-                height="7"
-                rx="1.5"
-                stroke="currentColor"
-                stroke-width="1.8"
-                width="7"
-                x="3"
-                y="3"
-              ></rect>
-              <rect
-                fill="none"
-                height="7"
-                rx="1.5"
-                stroke="currentColor"
-                stroke-width="1.8"
-                width="7"
-                x="14"
-                y="3"
-              ></rect>
-              <rect
-                fill="none"
-                height="7"
-                rx="1.5"
-                stroke="currentColor"
-                stroke-width="1.8"
-                width="7"
-                x="3"
-                y="14"
-              ></rect>
-              <rect
-                fill="none"
-                height="7"
-                rx="1.5"
-                stroke="currentColor"
-                stroke-width="1.8"
-                width="7"
-                x="14"
-                y="14"
-              ></rect>
-            </svg>
-            {copy.text.catalogNavSecondaryLabel}
-          </span>
-          <h2>{copy.text.fullPartyKitsHeading}</h2>
-          <p>{copy.text.fullPartyKitsDescription}</p>
-        </div>
-      </div>
-      <div class="home-catalog-grid" data-part="home-highlights">
-        {homeHighlightedProductIds.map((productId) => (
-          <HomeHighlightedProductCard productId={productId} />
-        ))}
-      </div>
-      <p class="home-catalog-more">
-        <a
-          class="button"
-          data-kind="secondary"
-          data-part="home-catalog-link"
-          href="/catalogo"
-        >
-          {copy.text.viewFullCatalogLink}
-        </a>
-      </p>
     </section>
     <section
       class="composer-section"
       data-animate=""
       data-part="theme-board"
+      hidden=""
       id="theme-board"
     >
       <div class="section-head">
@@ -518,6 +387,69 @@ import {
       </div>
     </section>
     <section
+      aria-label={copy.text.howWeFulfillOrdersHeading}
+      class="process-board"
+      data-animate=""
+      data-part="process"
+      id="process"
+    >
+      <div class="section-head process-heading">
+        <div>
+          <span class="pill">✨ {copy.text.howWeFulfillOrdersHeading}</span>
+          <h2>{copy.text.processIntro}</h2>
+        </div>
+      </div>
+      <div class="process-columns">
+        <article class="process-card">
+          <span aria-hidden="true" class="process-icon" data-step="pick">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <h2>{copy.text.processStepChoose}</h2>
+          <p>
+            {copy.text.processStepChooseDetailPrefix}
+            <a
+              class="inline-link"
+              href={whatsappMeHref()}
+              rel="noopener"
+              target="_blank"
+            >
+              {copy.text.whatsappWord}
+            </a>
+            .
+          </p>
+        </article>
+        <article class="process-card">
+          <span aria-hidden="true" class="process-icon" data-step="pen">
+            <span class="pen-sheet"></span>
+            <span class="pen-line"></span>
+            <span class="pen-tip"></span>
+          </span>
+          <h2>{copy.text.processStepPersonalization}</h2>
+          <p>{copy.text.processStepPersonalizationDetail}</p>
+        </article>
+        <article class="process-card">
+          <span aria-hidden="true" class="process-icon" data-step="make">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <h2>{copy.text.processStepProduction}</h2>
+          <p>{copy.text.processStepProductionDetail}</p>
+        </article>
+        <article class="process-card">
+          <span aria-hidden="true" class="process-icon" data-step="pack">
+            <span class="pack-item"></span>
+            <span class="pack-box"></span>
+            <span class="pack-lid"></span>
+          </span>
+          <h2>{copy.text.processStepShipping}</h2>
+          <p>{copy.text.processStepShippingDetail}</p>
+        </article>
+      </div>
+    </section>
+    <section
       class="testimonials-section"
       data-animate=""
       data-part="feedback"
@@ -529,133 +461,141 @@ import {
           <h2>{copy.text.feedbacksSectionHeading}</h2>
         </div>
       </div>
-      <div class="testimonials-grid">
-        <article class="testimonial-card">
-          <div
-            aria-label={copy.text.fiveStarRatingLabel}
-            class="stars"
-            role="img"
-          >
-            ★★★★★
-          </div>
-          <p>{copy.text.testimonialQuoteCaio}</p>
-          <div class="client-meta">
-            {copy.text.testimonialNameCaio}
-            <span>{copy.text.testimonialMetaCaio}</span>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div
-            aria-label={copy.text.fiveStarRatingLabel}
-            class="stars"
-            role="img"
-          >
-            ★★★★★
-          </div>
-          <p>{copy.text.testimonialBodyCaio}</p>
-          <div class="client-meta">
-            {copy.text.testimonialNameMariaLuiza}
-            <span>{copy.text.testimonialMetaMariaLuiza}</span>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div
-            aria-label={copy.text.fiveStarRatingLabel}
-            class="stars"
-            role="img"
-          >
-            ★★★★★
-          </div>
-          <p>{copy.text.testimonialQuoteDiego}</p>
-          <div class="client-meta">
-            {copy.text.testimonialNameDiego}
-            <span>{copy.text.testimonialMetaDiego}</span>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div
-            aria-label={copy.text.fiveStarRatingLabel}
-            class="stars"
-            role="img"
-          >
-            ★★★★★
-          </div>
-          <p>{copy.text.testimonialBodyAnaClara}</p>
-          <div class="client-meta">
-            {copy.text.testimonialNameAnaClara}
-            <span>{copy.text.testimonialMetaAnaClara}</span>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div
-            aria-label={copy.text.fiveStarRatingLabel}
-            class="stars"
-            role="img"
-          >
-            ★★★★★
-          </div>
-          <p>{copy.text.testimonialQuoteJoao}</p>
-          <div class="client-meta">
-            {copy.text.testimonialNameJoao}
-            <span>{copy.text.testimonialMetaJoao}</span>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div
-            aria-label={copy.text.fiveStarRatingLabel}
-            class="stars"
-            role="img"
-          >
-            ★★★★★
-          </div>
-          <p>{copy.text.testimonialBodyLucia}</p>
-          <div class="client-meta">
-            {copy.text.testimonialNameLucia}
-            <span>{copy.text.testimonialMetaLucia}</span>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div
-            aria-label={copy.text.fiveStarRatingLabel}
-            class="stars"
-            role="img"
-          >
-            ★★★★★
-          </div>
-          <p>{copy.text.testimonialBodyPedro}</p>
-          <div class="client-meta">
-            {copy.text.testimonialNamePedro}
-            <span>{copy.text.testimonialMetaPedro}</span>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div
-            aria-label={copy.text.fiveStarRatingLabel}
-            class="stars"
-            role="img"
-          >
-            ★★★★★
-          </div>
-          <p>{copy.text.testimonialQuoteMarina}</p>
-          <div class="client-meta">
-            {copy.text.testimonialNameMarina}
-            <span>{copy.text.testimonialMetaMarina}</span>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div
-            aria-label={copy.text.fiveStarRatingLabel}
-            class="stars"
-            role="img"
-          >
-            ★★★★★
-          </div>
-          <p>{copy.text.testimonialBodyHelena}</p>
-          <div class="client-meta">
-            {copy.text.testimonialNameHelena}
-            <span>{copy.text.testimonialMetaHelena}</span>
-          </div>
-        </article>
+      <div
+        aria-label={copy.text.feedbacksSectionHeading}
+        class="feedback-carousel"
+        data-carousel="feedback"
+        role="region"
+        tabindex="0"
+      >
+        <div class="carousel-track">
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialQuoteCaio}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameCaio}
+              <span>{copy.text.testimonialMetaCaio}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyCaio}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameMariaLuiza}
+              <span>{copy.text.testimonialMetaMariaLuiza}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialQuoteDiego}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameDiego}
+              <span>{copy.text.testimonialMetaDiego}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyAnaClara}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameAnaClara}
+              <span>{copy.text.testimonialMetaAnaClara}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialQuoteJoao}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameJoao}
+              <span>{copy.text.testimonialMetaJoao}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyLucia}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameLucia}
+              <span>{copy.text.testimonialMetaLucia}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyPedro}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNamePedro}
+              <span>{copy.text.testimonialMetaPedro}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialQuoteMarina}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameMarina}
+              <span>{copy.text.testimonialMetaMarina}</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div
+              aria-label={copy.text.fiveStarRatingLabel}
+              class="stars"
+              role="img"
+            >
+              ★★★★★
+            </div>
+            <p>{copy.text.testimonialBodyHelena}</p>
+            <div class="client-meta">
+              {copy.text.testimonialNameHelena}
+              <span>{copy.text.testimonialMetaHelena}</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
     <section class="about-section" data-animate="" data-part="about" id="about">

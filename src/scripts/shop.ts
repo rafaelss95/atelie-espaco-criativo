@@ -16,8 +16,6 @@ import {
   syncPersonalizationArtCopy,
 } from "#source/personalization-preview-art.ts";
 import { formatPersonalizationAgeLabel } from "#source/personalization-preview.ts";
-import { PersonalizationThemeKind } from "#source/personalization-theme-kind.ts";
-import { resolvePersonalizationThemeKind } from "#source/personalization-themes.ts";
 import {
   productPreviewImageSource,
   readProductAccentHex,
@@ -42,41 +40,6 @@ import { store } from "#source/store.ts";
 
 const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
 const ART_LABEL_VERTICAL_RATIO = 0.82;
-const BALLERINA_HEAD_CENTER_Y_IN_PIXELS = -4;
-const BALLERINA_HEAD_RADIUS_IN_PIXELS = 7;
-const BALLERINA_MARK_OFFSET_Y_IN_PIXELS = -30;
-const BALLERINA_SKIRT_CENTER_Y_IN_PIXELS = 8;
-const BALLERINA_SKIRT_RADIUS_X_IN_PIXELS = 18;
-const BALLERINA_SKIRT_RADIUS_Y_IN_PIXELS = 9;
-const BUTTERFLY_WING_LEFT_BACK_X_IN_PIXELS = -10;
-const BUTTERFLY_WING_LEFT_FRONT_X_IN_PIXELS = -6;
-const BUTTERFLY_WING_LEFT_FRONT_Y_IN_PIXELS = -6;
-const BUTTERFLY_WING_RIGHT_BACK_X_IN_PIXELS = 10;
-const BUTTERFLY_WING_RIGHT_FRONT_X_IN_PIXELS = 6;
-const BUTTERFLY_WING_RIGHT_FRONT_Y_IN_PIXELS = -6;
-const BUTTERFLY_WING_LAYOUTS = [
-  {
-    fill: "var(--personalization-accent-butterfly)",
-    x: BUTTERFLY_WING_LEFT_BACK_X_IN_PIXELS,
-    y: 0,
-  },
-  {
-    fill: "var(--color-rose-460)",
-    x: BUTTERFLY_WING_RIGHT_BACK_X_IN_PIXELS,
-    y: 0,
-  },
-  {
-    fill: "var(--personalization-accent-unicorn)",
-    x: BUTTERFLY_WING_LEFT_FRONT_X_IN_PIXELS,
-    y: BUTTERFLY_WING_LEFT_FRONT_Y_IN_PIXELS,
-  },
-  {
-    fill: "var(--personalization-art-gold-pale)",
-    x: BUTTERFLY_WING_RIGHT_FRONT_X_IN_PIXELS,
-    y: BUTTERFLY_WING_RIGHT_FRONT_Y_IN_PIXELS,
-  },
-];
-const BUTTERFLY_WING_RADIUS_IN_PIXELS = 9;
 const ART_FALLBACK_X_IN_PIXELS = 72;
 const ART_FALLBACK_Y_IN_PIXELS = 120;
 const ART_FONT_MINIMUM_IN_PIXELS = 8;
@@ -91,8 +54,6 @@ const BAHIA_POSTAL_MAXIMUM = 48_999_999;
 const BAHIA_POSTAL_MINIMUM = 40_000_000;
 const BLUE_CHANNEL_START = 4;
 const BLUE_HUE_IN_DEGREES = 202;
-const BLUE_HUE_MAXIMUM_IN_DEGREES = 235;
-const BLUE_HUE_MINIMUM_IN_DEGREES = 180;
 const BULK_PACK_QUANTITY = 100;
 const CART_CLOSE_FALLBACK_IN_MILLISECONDS = 700;
 const CART_ROW_STAGGER_IN_MILLISECONDS = 45;
@@ -116,8 +77,6 @@ const COPY_NOTICE_DURATION_IN_MILLISECONDS = 1600;
 const COUPON_CODE_LENGTH = 24;
 const COUPON_FEEDBACK_DELAY_IN_MILLISECONDS = 420;
 const DATE_PART_DIGIT_COUNT = 2;
-const DINO_EYE_RADIUS_IN_PIXELS = 1.3;
-const DINO_EYE_X_IN_PIXELS = 8;
 const DISCOUNT_RATE_IN_PERCENT = 95;
 const DOWNLOAD_URL_REVOKE_DELAY_IN_MILLISECONDS = 1000;
 const DRAG_CLICK_LOCK_IN_MILLISECONDS = 450;
@@ -128,7 +87,8 @@ const FALLBACK_LINE_WIDTH_IN_PIXELS = 2;
 const FILTER_CARD_STAGGER_IN_MILLISECONDS = 55;
 const FINE_NUDGE_IN_PERCENT = 1.5;
 const FIXED_TIP_GAP_IN_PIXELS = 10;
-const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 24;
+const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 1;
+const FOOTER_SCROLL_GAP_IN_PIXELS = 72;
 const SCROLL_END_TAIL_GAP_IN_PIXELS = 8;
 const FLOAT_CHROME_FALLBACK_IN_PIXELS = 72;
 const SCROLL_END_SNAP_TOLERANCE_IN_PIXELS = 1;
@@ -141,8 +101,6 @@ const FLY_MINIMUM_SIZE_IN_PIXELS = 2;
 const FLY_TO_CART_DURATION_IN_MILLISECONDS = 980;
 const FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS = 900;
 const FULL_CIRCLE_IN_DEGREES = 360;
-const GENDER_LIGHTNESS_LIMIT = 0.9;
-const GENDER_SATURATION_LIMIT = 0.2;
 const GOLD_HUE_IN_DEGREES = 39;
 const GREEN_HUE_IN_DEGREES = 152;
 const GREEN_HUE_MAXIMUM_IN_DEGREES = 165;
@@ -202,11 +160,6 @@ const PINK_HUE_WRAP_START_IN_DEGREES = 300;
 const POSITION_SCALE_IN_PERCENT = 100;
 const POSTAL_CODE_DIGIT_COUNT = 8;
 const POSTAL_CODE_PREFIX_LENGTH = 5;
-const PRINCESS_CENTER_RADIUS_IN_PIXELS = 1.8;
-const PRINCESS_GEM_RADIUS_IN_PIXELS = 1.6;
-const PRINCESS_GEM_Y_IN_PIXELS = 2;
-const PRINCESS_LEFT_X_IN_PIXELS = -8;
-const PRINCESS_RIGHT_X_IN_PIXELS = 8;
 const PROCESS_STEP_STAGGER_IN_MILLISECONDS = 140;
 const PRODUCT_ART_DELAY_IN_MILLISECONDS = 30;
 const QUANTITY_BUBBLE_INSET_IN_PIXELS = 58;
@@ -223,16 +176,6 @@ const RIO_POSTAL_MAXIMUM = 29_999_999;
 const RIO_POSTAL_MINIMUM = 20_000_000;
 const ROSE_HUE_IN_DEGREES = 338;
 const ROW_BAND_RATIO = 0.14;
-const SAFARI_FACE_RADIUS_IN_PIXELS = 7;
-const SAFARI_FACE_Y_IN_PIXELS = 6;
-const SAFARI_SPOT_LEFT_X_IN_PIXELS = -10;
-const SAFARI_SPOT_LEFT_Y_IN_PIXELS = -4;
-const SAFARI_SPOT_RADIUS_IN_PIXELS = 3;
-const SAFARI_SPOT_RIGHT_X_IN_PIXELS = 11;
-const SAFARI_SPOT_RIGHT_Y_IN_PIXELS = -3;
-const SAFARI_SPOT_TOP_LEFT_X_IN_PIXELS = -3;
-const SAFARI_SPOT_TOP_RIGHT_X_IN_PIXELS = 5;
-const SAFARI_SPOT_TOP_Y_IN_PIXELS = -9;
 const SAO_PAULO_HIGH_FREIGHT = 68;
 const SAO_PAULO_LOW_FREIGHT = 38;
 const SAO_PAULO_POSTAL_MAXIMUM = 19_999_999;
@@ -272,14 +215,9 @@ const STICKER_RASTER_FALLBACK_IN_PIXELS = 160;
 const THEME_TRANSITION_DELAY_IN_MILLISECONDS = 520;
 const TIP_CLEARANCE_IN_PIXELS = 16;
 const TIP_FALLBACK_HEIGHT_IN_PIXELS = 28;
+const TIP_FALLBACK_WIDTH_IN_PIXELS = 120;
 const TIP_HIDE_DELAY_IN_MILLISECONDS = 160;
 const TOUCH_FINGER_OFFSET_IN_PIXELS = 54;
-const UNICORN_LEFT_RADIUS_IN_PIXELS = 5;
-const UNICORN_LEFT_X_IN_PIXELS = -12;
-const UNICORN_LEFT_Y_IN_PIXELS = 4;
-const UNICORN_RIGHT_RADIUS_IN_PIXELS = 4;
-const UNICORN_RIGHT_X_IN_PIXELS = 12;
-const UNICORN_RIGHT_Y_IN_PIXELS = 6;
 const WASH_CENTER_X_RATIO = 0.28;
 const WASH_CENTER_Y_RATIO = 0.18;
 const WASH_COLOR_STOP = 0.58;
@@ -416,10 +354,16 @@ function startShop() {
       return;
     }
     themeToggle.setAttribute("aria-checked", String(dark));
-    themeToggle.setAttribute(
-      "aria-label",
-      dark ? copy.text.darkModeLabel : copy.text.lightModeLabel,
-    );
+    const themeLabel = dark ? copy.text.darkModeLabel : copy.text.lightModeLabel;
+    themeToggle.setAttribute("aria-label", themeLabel);
+    const themeSwitchLabel = themeToggle.querySelector(".theme-switch-label");
+    const isThemeLabelHidden =
+      themeSwitchLabel && getComputedStyle(themeSwitchLabel).display === "none";
+    if (isThemeLabelHidden) {
+      themeToggle.setAttribute("data-tip", themeLabel);
+    } else {
+      themeToggle.removeAttribute("data-tip");
+    }
   }
   applyTheme(savedTheme() || preferredTheme());
   themeToggle?.addEventListener("click", () => {
@@ -623,7 +567,6 @@ function startShop() {
     ".about-copy",
     ".value-item",
     ".process-card",
-    ".testimonial-card",
     ".faq-item",
     ".contact-copy",
     ".contact-form",
@@ -634,7 +577,6 @@ function startShop() {
     ".contact-form": "right",
     ".process-card": "stack",
     ".product-card": "pop",
-    ".testimonial-card": "pop",
   };
   function directionFor(element) {
     for (const [selector, direction] of Object.entries(REVEAL_DIRECTION)) {
@@ -1134,7 +1076,6 @@ function startShop() {
         const primaryHex = colorToHex(STICKER_TONE_HEX[activeText] || activeText);
         primaryCustom.toggleAttribute("data-active", active != null && !anyPresetActive);
         if (active != null) {
-          primaryCustom.setAttribute("data-tip", primaryHex.toUpperCase());
           const primaryHexLabel = primaryCustom.querySelector(".color-hex");
           if (primaryHexLabel) {
             primaryHexLabel.textContent = primaryHex.toUpperCase();
@@ -2875,7 +2816,6 @@ function startShop() {
           notes: typeof item.notes === "string" ? item.notes : "",
           personAge: typeof item.personAge === "string" ? item.personAge : "",
           personName: typeof item.personName === "string" ? item.personName : "",
-          personTheme: typeof item.personTheme === "string" ? item.personTheme : "",
           price: item.price && item.price !== copy.text.madeToOrder ? String(item.price) : "",
           quantity: Math.min(MAXIMUM_ITEM_QUANTITY, Math.max(1, Number(item.quantity) || 1)),
           units: typeof item.units === "string" ? item.units : "",
@@ -3200,9 +3140,6 @@ function startShop() {
       if (item.personAge) {
         lines.push(copy.text.cartSummaryAgePrefix + item.personAge);
       }
-      if (item.personTheme) {
-        lines.push(copy.text.cartSummaryThemePrefix + item.personTheme);
-      }
       if (item.units) {
         lines.push(copy.text.cartSummaryPieceCountPrefix + item.units);
       }
@@ -3420,7 +3357,6 @@ function startShop() {
       const person = [
         item.personName,
         item.personAge,
-        item.personTheme,
         item.gender,
         item.color && copy.text.colorWordPrefix + item.color,
         formatEventDate(item.eventDate),
@@ -3618,7 +3554,6 @@ function startShop() {
     return (
       (item.personName || "") === (person.name || "") &&
       (item.personAge || "") === (person.age || "") &&
-      (item.personTheme || "") === (person.theme || "") &&
       (item.units || "") === (person.units || "") &&
       (item.gender || "") === (person.gender || "") &&
       (item.color || "") === (person.color || "") &&
@@ -3665,7 +3600,6 @@ function startShop() {
         page: currentProductPath() || KIT_PAGES[name] || "",
         personAge: person.age || "",
         personName: person.name || "",
-        personTheme: person.theme || "",
         price: price && price !== copy.text.madeToOrder ? price : "",
         quantity: 1,
         units: person.units || "",
@@ -3768,6 +3702,10 @@ function startShop() {
   pageTip.hidden = true;
   document.body.appendChild(pageTip);
   let pageTipHost = null;
+  function hidePageTip() {
+    pageTipHost = null;
+    hideTipElement(pageTip);
+  }
   function openCart() {
     if (!cartPanel) {
       return;
@@ -3855,10 +3793,6 @@ function startShop() {
       return src;
     }
   }
-  const GENDER_COLORS = {
-    Menina: "var(--color-rose-460)",
-    Menino: "var(--color-sky-250)",
-  };
   const GOLD_HEX = new Set([
     "var(--personalization-accent-princess)",
     "var(--personalization-art-gold-deep)",
@@ -3902,62 +3836,6 @@ function startShop() {
   const productSvgCache = new Map();
   let productArtTimer = 0;
   let productArtKey = "";
-  let genderReady = Promise.resolve();
-  async function primeGender(form) {
-    const stage = document.querySelector(".product-stage");
-    const src = productPreviewImageSource(stage);
-    if (!form || !src) {
-      return;
-    }
-    if (!src || form.querySelector("[name=person-gender]:checked")) {
-      return;
-    }
-    let raw = productSvgCache.get(src);
-    if (!raw) {
-      try {
-        const response = await fetch(src);
-        if (!response.ok) {
-          return;
-        }
-        raw = await response.text();
-        productSvgCache.set(src, raw);
-      } catch {
-        return;
-      }
-    }
-    let pink = 0;
-    let blue = 0;
-    raw.replace(/#([0-9a-fA-F]{6})\b/g, (hex) => {
-      const [h, s, l] = hslFromHex(hex);
-      if (s < GENDER_SATURATION_LIMIT || l > GENDER_LIGHTNESS_LIMIT) {
-        return hex;
-      }
-      if (h >= PINK_HUE_WRAP_START_IN_DEGREES || h <= PINK_HUE_WRAP_END_IN_DEGREES) {
-        pink += 1;
-      } else if (h >= BLUE_HUE_MINIMUM_IN_DEGREES && h <= BLUE_HUE_MAXIMUM_IN_DEGREES) {
-        blue += 1;
-      }
-      return hex;
-    });
-    if (pink > 0 && pink >= blue) {
-      const radio = form.querySelector('[name=person-gender][value="Menina"]');
-      if (radio) {
-        radio.checked = true;
-      }
-      return;
-    }
-    if (blue > pink) {
-      const radio = form.querySelector('[name=person-gender][value="Menino"]');
-      if (radio) {
-        radio.checked = true;
-      }
-      const picker = form.querySelector("[data-color-picker]");
-      const input = picker?.querySelector('input[type="color"]');
-      if (picker && input && input.dataset.touched !== "1") {
-        paintColorPicker(picker, GENDER_COLORS.Menino, false);
-      }
-    }
-  }
   function syncCustomSwatchState(picker, hex) {
     const custom = picker.querySelector(".color-custom");
     if (!custom) {
@@ -3968,9 +3846,6 @@ function startShop() {
       (dot) => (dot.dataset.color || "").toLowerCase() === normalized,
     );
     custom.toggleAttribute("data-active", !matchesPreset && normalized.length > 0);
-    if (normalized.length > 0) {
-      custom.setAttribute("data-tip", normalized.toUpperCase());
-    }
   }
   function paintColorPicker(picker, hex, markTouched) {
     const input = picker.querySelector('input[type="color"]');
@@ -3985,6 +3860,12 @@ function startShop() {
       hexLabel.textContent = color.toUpperCase();
     }
     syncCustomSwatchState(picker, color);
+    picker
+      .querySelectorAll(".color-dot[data-selected], .color-custom[data-selected]")
+      .forEach((element) => {
+        element.removeAttribute("data-selected");
+      });
+    let isSelectedDot = false;
     picker.querySelectorAll(".color-dot").forEach((dot) => {
       const on = (dot.dataset.color || "").toLowerCase() === color;
       dot.toggleAttribute("data-active", on);
@@ -3992,10 +3873,17 @@ function startShop() {
       if (!markTouched || !on) {
         return;
       }
-      dot.removeAttribute("data-selected");
       void dot.offsetWidth;
       dot.setAttribute("data-selected", "");
+      isSelectedDot = true;
     });
+    if (markTouched && !isSelectedDot) {
+      const custom = picker.querySelector(".color-custom");
+      if (custom) {
+        void custom.offsetWidth;
+        custom.setAttribute("data-selected", "");
+      }
+    }
     if (markTouched) {
       input.dataset.touched = "1";
     }
@@ -4017,18 +3905,6 @@ function startShop() {
       dot.addEventListener("click", () => paintColorPicker(picker, dot.dataset.color, true));
     });
     input.addEventListener("input", () => paintColorPicker(picker, input.value, true));
-  });
-  document.querySelectorAll(".product-personal, #custom-order-form").forEach((form) => {
-    form.querySelectorAll("[name=person-gender], [name=genero]").forEach((radio) => {
-      radio.addEventListener("change", () => {
-        const picker = form.querySelector("[data-color-picker]");
-        const input = picker?.querySelector('input[type="color"]');
-        if (!picker || !input || input.dataset.touched === "1") {
-          return;
-        }
-        paintColorPicker(picker, GENDER_COLORS[radio.value] || input.value, false);
-      });
-    });
   });
   function hslFromHex(hex) {
     const raw = (hex || "").replace("#", "");
@@ -4137,12 +4013,11 @@ function startShop() {
       name: form.querySelector("[name=person-name]")?.value.trim() || "",
       notes: form.querySelector("[name=person-notes]")?.value.trim() || "",
       src,
-      theme: form.querySelector("[name=person-theme]")?.value.trim() || "",
       units: form.querySelector("[name=person-units]:checked")?.value || "10",
     };
   }
   function artKey(state) {
-    return `${state.src}|${state.color}|${state.background}|${state.units}|${state.theme}`;
+    return `${state.src}|${state.color}|${state.background}|${state.units}`;
   }
   function personalizationPlaceholders() {
     return {
@@ -4171,212 +4046,6 @@ function startShop() {
   }
   function svgNode(svg, name) {
     return svg.ownerDocument.createElementNS("http://www.w3.org/2000/svg", name);
-  }
-  function addCircle(svg, parent, cx, cy, r, fill) {
-    const node = svgNode(svg, "circle");
-    node.setAttribute("cx", String(cx));
-    node.setAttribute("cy", String(cy));
-    node.setAttribute("r", String(r));
-    node.setAttribute("fill", fill);
-    parent.appendChild(node);
-    return node;
-  }
-  function themeKind(theme) {
-    return resolvePersonalizationThemeKind(theme || "");
-  }
-  function themeSvgPath(key) {
-    const value = copy.text[key];
-    if (typeof value !== "string" || value.length === 0) {
-      return null;
-    }
-    return value;
-  }
-  function setThemePath(node, key) {
-    const pathValue = themeSvgPath(key);
-    if (pathValue == null) {
-      return false;
-    }
-    node.setAttribute("d", pathValue);
-    return true;
-  }
-  function drawThemeMark(svg, parent, theme) {
-    const kind = themeKind(theme);
-    if (!kind) {
-      return;
-    }
-    const mark = svgNode(svg, "g");
-    mark.setAttribute("class", "art-theme-mark");
-    mark.setAttribute("data-kind", kind);
-    mark.setAttribute("transform", `translate(0 ${BALLERINA_MARK_OFFSET_Y_IN_PIXELS}) scale(1.05)`);
-    switch (kind) {
-      case PersonalizationThemeKind.Princess: {
-        const crown = svgNode(svg, "path");
-        if (setThemePath(crown, "themeSvgMountainPath")) {
-          crown.setAttribute("fill", "var(--personalization-accent-princess)");
-          mark.appendChild(crown);
-        }
-        addCircle(
-          svg,
-          mark,
-          PRINCESS_LEFT_X_IN_PIXELS,
-          PRINCESS_GEM_Y_IN_PIXELS,
-          PRINCESS_GEM_RADIUS_IN_PIXELS,
-          "var(--color-rose-460)",
-        );
-        addCircle(svg, mark, 0, 0, PRINCESS_CENTER_RADIUS_IN_PIXELS, "var(--color-neutral-110)");
-        addCircle(
-          svg,
-          mark,
-          PRINCESS_RIGHT_X_IN_PIXELS,
-          PRINCESS_GEM_Y_IN_PIXELS,
-          PRINCESS_GEM_RADIUS_IN_PIXELS,
-          "var(--color-rose-460)",
-        );
-        break;
-      }
-      case PersonalizationThemeKind.Safari: {
-        addCircle(
-          svg,
-          mark,
-          0,
-          SAFARI_FACE_Y_IN_PIXELS,
-          SAFARI_FACE_RADIUS_IN_PIXELS,
-          "var(--personalization-accent-safari)",
-        );
-        [
-          [SAFARI_SPOT_LEFT_X_IN_PIXELS, SAFARI_SPOT_LEFT_Y_IN_PIXELS],
-          [SAFARI_SPOT_TOP_LEFT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
-          [SAFARI_SPOT_TOP_RIGHT_X_IN_PIXELS, SAFARI_SPOT_TOP_Y_IN_PIXELS],
-          [SAFARI_SPOT_RIGHT_X_IN_PIXELS, SAFARI_SPOT_RIGHT_Y_IN_PIXELS],
-        ].forEach(([x, y]) =>
-          addCircle(
-            svg,
-            mark,
-            x,
-            y,
-            SAFARI_SPOT_RADIUS_IN_PIXELS,
-            "var(--personalization-art-safari-deep)",
-          ),
-        );
-        const leaf = svgNode(svg, "path");
-        if (setThemePath(leaf, "themeSvgHillPath")) {
-          leaf.setAttribute("fill", "var(--personalization-art-green-dark)");
-          mark.appendChild(leaf);
-        }
-        break;
-      }
-      case PersonalizationThemeKind.Dinosaur: {
-        const dino = svgNode(svg, "path");
-        if (setThemePath(dino, "themeSvgCloudPath")) {
-          dino.setAttribute("fill", "var(--personalization-accent-dinosaur)");
-          mark.appendChild(dino);
-        }
-        addCircle(
-          svg,
-          mark,
-          DINO_EYE_X_IN_PIXELS,
-          0,
-          DINO_EYE_RADIUS_IN_PIXELS,
-          "var(--color-neutral-340)",
-        );
-        break;
-      }
-      case PersonalizationThemeKind.Unicorn: {
-        const horn = svgNode(svg, "path");
-        if (setThemePath(horn, "themeSvgSmallStarPath")) {
-          horn.setAttribute("fill", "var(--personalization-accent-princess)");
-          mark.appendChild(horn);
-        }
-        addCircle(
-          svg,
-          mark,
-          UNICORN_LEFT_X_IN_PIXELS,
-          UNICORN_LEFT_Y_IN_PIXELS,
-          UNICORN_LEFT_RADIUS_IN_PIXELS,
-          "var(--personalization-accent-unicorn)",
-        );
-        addCircle(
-          svg,
-          mark,
-          UNICORN_RIGHT_X_IN_PIXELS,
-          UNICORN_RIGHT_Y_IN_PIXELS,
-          UNICORN_RIGHT_RADIUS_IN_PIXELS,
-          "var(--personalization-accent-butterfly)",
-        );
-        const star = svgNode(svg, "path");
-        if (setThemePath(star, "themeSvgMediumStarPath")) {
-          star.setAttribute("fill", "var(--personalization-art-gold-pale)");
-          mark.appendChild(star);
-        }
-        break;
-      }
-      case PersonalizationThemeKind.Hero: {
-        const shield = svgNode(svg, "path");
-        if (setThemePath(shield, "themeSvgHeartPath")) {
-          shield.setAttribute("fill", "var(--color-sky-250)");
-          mark.appendChild(shield);
-        }
-        const star = svgNode(svg, "path");
-        if (setThemePath(star, "themeSvgLargeStarPath")) {
-          star.setAttribute("fill", "var(--personalization-art-gold-pale)");
-          mark.appendChild(star);
-        }
-        break;
-      }
-      case PersonalizationThemeKind.Ballerina: {
-        const skirt = svgNode(svg, "ellipse");
-        skirt.setAttribute("cx", "0");
-        skirt.setAttribute("cy", String(BALLERINA_SKIRT_CENTER_Y_IN_PIXELS));
-        skirt.setAttribute("rx", String(BALLERINA_SKIRT_RADIUS_X_IN_PIXELS));
-        skirt.setAttribute("ry", String(BALLERINA_SKIRT_RADIUS_Y_IN_PIXELS));
-        skirt.setAttribute("fill", "var(--personalization-accent-butterfly)");
-        mark.appendChild(skirt);
-        addCircle(
-          svg,
-          mark,
-          0,
-          BALLERINA_HEAD_CENTER_Y_IN_PIXELS,
-          BALLERINA_HEAD_RADIUS_IN_PIXELS,
-          "var(--personalization-art-pink-light)",
-        );
-        const slipper = svgNode(svg, "path");
-        slipper.setAttribute("d", "M-10 12 Q0 18 12 10 L8 14 Q0 20 -8 14 Z");
-        slipper.setAttribute("fill", "var(--personalization-accent-ballerina)");
-        mark.appendChild(slipper);
-        break;
-      }
-      case PersonalizationThemeKind.Butterfly: {
-        BUTTERFLY_WING_LAYOUTS.forEach((wing) =>
-          addCircle(svg, mark, wing.x, wing.y, BUTTERFLY_WING_RADIUS_IN_PIXELS, wing.fill),
-        );
-        const body = svgNode(svg, "ellipse");
-        body.setAttribute("cx", "0");
-        body.setAttribute("cy", "0");
-        body.setAttribute("rx", "2.5");
-        body.setAttribute("ry", "14");
-        body.setAttribute("fill", "var(--color-neutral-340)");
-        mark.appendChild(body);
-        break;
-      }
-    }
-    if (kind === PersonalizationThemeKind.Other) {
-      const star = svgNode(svg, "path");
-      if (setThemePath(star, "themeSvgDecorStarPath")) {
-        star.setAttribute("fill", "var(--personalization-accent-princess)");
-        mark.appendChild(star);
-      }
-      const word = svgNode(svg, "text");
-      word.setAttribute("class", "art-theme");
-      word.setAttribute("text-anchor", "middle");
-      word.setAttribute("y", "12");
-      word.setAttribute("font-family", "Nunito, Trebuchet MS, sans-serif");
-      word.setAttribute("font-size", "9");
-      word.setAttribute("font-weight", "800");
-      word.setAttribute("fill", "var(--color-rose-530)");
-      word.textContent = theme;
-      mark.appendChild(word);
-    }
-    parent.appendChild(mark);
   }
   function addQuantityBubble(svg, state) {
     const color = state.color || "var(--color-rose-460)";
@@ -4435,7 +4104,6 @@ function startShop() {
     const group = svgNode(svg, "g");
     group.setAttribute("class", "art-on-product");
     group.setAttribute("transform", `translate(${cx} ${cy})`);
-    drawThemeMark(svg, group, state.theme);
     const plate = svgNode(svg, "g") as SVGGElement;
     mountPersonalizationLabelPlate(
       {
@@ -4480,7 +4148,6 @@ function startShop() {
     );
   }
   async function buildProductArt(state, key) {
-    await genderReady;
     const fresh = productArtState();
     if (!fresh || artKey(fresh) !== key) {
       return;
@@ -4532,10 +4199,8 @@ function startShop() {
     }
     const name = form.querySelector("[name=person-name]")?.value.trim() || "";
     const age = form.querySelector("[name=person-age]")?.value.trim() || "";
-    const theme = form.querySelector("[name=person-theme]")?.value.trim() || "";
     const nameElement = stage.querySelector("[data-caption=name]");
     const ageElement = stage.querySelector("[data-caption=age]");
-    const themeElement = stage.querySelector("[data-caption=theme]");
     const placeholders = personalizationPlaceholders();
     const caption = stage.querySelector(".product-caption");
     const captionName = name || placeholders.name;
@@ -4548,11 +4213,7 @@ function startShop() {
       ageElement.textContent = captionAge;
       ageElement.toggleAttribute("data-muted", !age);
     }
-    if (themeElement) {
-      themeElement.textContent = theme;
-      themeElement.toggleAttribute("data-muted", !theme);
-    }
-    caption?.toggleAttribute("data-empty", !(name || age || theme));
+    caption?.toggleAttribute("data-empty", !(name || age));
     scheduleProductArt();
   }
   function catalogGender() {
@@ -4580,35 +4241,6 @@ function startShop() {
   }
   document.querySelectorAll(".product-personal").forEach((form) => {
     applyCatalogGender(form);
-    genderReady = primeGender(form);
-    const themeInput = form.querySelector("[name=person-theme]");
-    const custom = form.querySelector("[name=person-theme-custom]");
-    const customWrap = form.querySelector("[data-field='theme']");
-    const setTheme = (value) => {
-      if (themeInput) {
-        themeInput.value = value;
-      }
-      syncProductCaption(form);
-    };
-    form.querySelectorAll("[name=theme-pick]").forEach((radio) => {
-      radio.addEventListener("change", () => {
-        const other = radio.value === "outro";
-        if (customWrap) {
-          customWrap.hidden = !other;
-        }
-        const stage = document.querySelector(".product-stage");
-        if (stage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          stage.removeAttribute("data-theme-in");
-          void stage.offsetWidth;
-          stage.setAttribute("data-theme-in", "");
-        }
-        setTheme(other ? custom?.value.trim() || "" : radio.value);
-        if (other) {
-          custom?.focus();
-        }
-      });
-    });
-    custom?.addEventListener("input", () => setTheme(custom.value.trim()));
     form
       .querySelector("[name=person-name]")
       ?.addEventListener("input", () => syncProductCaption(form));
@@ -4649,7 +4281,6 @@ function startShop() {
         gender: form?.querySelector("[name=person-gender]:checked")?.value.trim() || "",
         name: form?.querySelector("[name=person-name]")?.value.trim() || "",
         notes: form?.querySelector("[name=person-notes]")?.value.trim() || "",
-        theme: form?.querySelector("[name=person-theme]")?.value.trim() || "",
         units: form?.querySelector("[name=person-units]:checked")?.value.trim() || "",
       };
       if (!name) {
@@ -4756,6 +4387,7 @@ function startShop() {
   syncCartTip();
   window.addEventListener("resize", syncCartTip);
   cartToggle?.addEventListener("click", () => {
+    hidePageTip();
     if (cartPanel?.hidden) {
       openCart();
     } else {
@@ -4781,7 +4413,10 @@ function startShop() {
     });
     cartDock.addEventListener("drop", (event) => event.preventDefault());
   }
-  cartClose?.addEventListener("click", closeCart);
+  cartClose?.addEventListener("click", () => {
+    hidePageTip();
+    closeCart();
+  });
   document.querySelector("[data-part='cart-backdrop']")?.addEventListener("click", closeCart);
   function normalizeCoupon(raw) {
     return (raw || "")
@@ -5326,6 +4961,10 @@ function startShop() {
       return;
     }
     const footerH = footer.offsetHeight;
+    document.documentElement.style.setProperty(
+      "--scroll-tail-adjust",
+      lengthInRemFromPixels(footerH + FOOTER_SCROLL_GAP_IN_PIXELS),
+    );
     main.style.bottom = "";
     syncFloatChromeHeight();
     let maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
@@ -5496,52 +5135,64 @@ function startShop() {
       return;
     }
     const tipHeight = pageTip.offsetHeight || TIP_FALLBACK_HEIGHT_IN_PIXELS;
-    const spaceAbove = rect.top;
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const tipPosition = pageTipHost.getAttribute("data-tip-position");
-    let above = tipPosition !== "bottom";
-    if (
-      pageTipHost.dataset.part === "cart-close" ||
-      pageTipHost.dataset.part === "cart-toggle" ||
-      pageTipHost.classList.contains("cart-clear-wrap")
-    ) {
-      above = false;
-    }
-    if (above && spaceAbove < tipHeight + TIP_CLEARANCE_IN_PIXELS) {
-      above = false;
-    } else if (
-      !above &&
-      spaceBelow < tipHeight + TIP_CLEARANCE_IN_PIXELS &&
-      spaceAbove >= tipHeight + TIP_CLEARANCE_IN_PIXELS
-    ) {
-      above = true;
-    }
-    const left =
-      pageTipHost.dataset.part === "cart-dock" ||
-      pageTipHost.getAttribute("data-tip-position") === "left";
-    const right = pageTipHost.getAttribute("data-tip-position") === "right";
+    const tipWidth = pageTip.offsetWidth || TIP_FALLBACK_WIDTH_IN_PIXELS;
+    const clearance = TIP_CLEARANCE_IN_PIXELS;
+    const canFitAbove = rect.top >= tipHeight + clearance;
+    const canFitBelow = window.innerHeight - rect.bottom >= tipHeight + clearance;
+    const canFitRight = window.innerWidth - rect.right >= tipWidth + clearance;
+    const canFitLeft = rect.left >= tipWidth + clearance;
+    const prefersLeft = rect.right + tipWidth / CENTER_DIVISOR > window.innerWidth;
     let tipPositionName = "bottom";
-    if (right) {
-      tipPositionName = "right";
-    } else if (left) {
-      tipPositionName = "left";
-    } else if (above) {
-      tipPositionName = "";
+    switch (true) {
+      case canFitLeft && prefersLeft: {
+        tipPositionName = "left";
+        break;
+      }
+      case canFitAbove: {
+        tipPositionName = "";
+        break;
+      }
+      case canFitBelow: {
+        tipPositionName = "bottom";
+        break;
+      }
+      case canFitLeft: {
+        tipPositionName = "left";
+        break;
+      }
+      case canFitRight: {
+        tipPositionName = "right";
+        break;
+      }
     }
     pageTip.dataset.position = tipPositionName;
-    if (right) {
-      pageTip.style.left = `${rect.right + PAGE_TIP_GAP_IN_PIXELS}px`;
-    } else if (left) {
-      pageTip.style.left = `${rect.left - PAGE_TIP_GAP_IN_PIXELS}px`;
-    } else {
-      pageTip.style.left = `${rect.left + rect.width / CENTER_DIVISOR}px`;
-    }
-    if (right || left) {
-      pageTip.style.top = `${rect.top + rect.height / CENTER_DIVISOR}px`;
-    } else if (above) {
-      pageTip.style.top = `${rect.top - PAGE_TIP_GAP_IN_PIXELS}px`;
-    } else {
-      pageTip.style.top = `${rect.bottom + PAGE_TIP_GAP_IN_PIXELS}px`;
+    switch (tipPositionName) {
+      case "right": {
+        pageTip.style.left = `${rect.right + PAGE_TIP_GAP_IN_PIXELS}px`;
+        pageTip.style.top = `${rect.top + rect.height / CENTER_DIVISOR}px`;
+        break;
+      }
+      case "left": {
+        pageTip.style.left = `${rect.left - PAGE_TIP_GAP_IN_PIXELS}px`;
+        pageTip.style.top = `${rect.top + rect.height / CENTER_DIVISOR}px`;
+        break;
+      }
+      case "": {
+        pageTip.style.left = `${Math.min(
+          Math.max(rect.left + rect.width / CENTER_DIVISOR, tipWidth / CENTER_DIVISOR + clearance),
+          window.innerWidth - tipWidth / CENTER_DIVISOR - clearance,
+        )}px`;
+        pageTip.style.top = `${rect.top - PAGE_TIP_GAP_IN_PIXELS}px`;
+        break;
+      }
+      case "bottom": {
+        pageTip.style.left = `${Math.min(
+          Math.max(rect.left + rect.width / CENTER_DIVISOR, tipWidth / CENTER_DIVISOR + clearance),
+          window.innerWidth - tipWidth / CENTER_DIVISOR - clearance,
+        )}px`;
+        pageTip.style.top = `${rect.bottom + PAGE_TIP_GAP_IN_PIXELS}px`;
+        break;
+      }
     }
   }
   function showPageTip(host) {

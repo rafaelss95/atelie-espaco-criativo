@@ -20,5 +20,6 @@ const { active, catalogPreset, swatch } =
   data-color={swatch.hex}
   data-swatch={swatch.catalogSwatchKey}
   data-tint={catalogPreset ? swatch.hex : undefined}
+  data-tip={copy.text[swatch.ariaLabelKey]}
   type="button"
 />

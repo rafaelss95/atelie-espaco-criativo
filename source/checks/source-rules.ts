@@ -23,6 +23,7 @@ import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { disabledMarkupProblems } from "#source/checks/disabled-markup-rules.ts";
+import { experienceProblems } from "#source/checks/experience-rules.ts";
 import { feedbackProblems } from "#source/checks/feedback-rules.ts";
 import { fileExtensionProblems } from "#source/checks/file-extension-rules.ts";
 import {
@@ -51,7 +52,6 @@ import {
 } from "#source/checks/markup-rules.ts";
 import { nullComparisonProblems } from "#source/checks/null-comparison-rules.ts";
 import { oxlintConfigProblems } from "#source/checks/oxlint-rules.ts";
-import { personalizationThemeProblems } from "#source/checks/personalization-theme-rules.ts";
 import { playwrightProblems } from "#source/checks/playwright-rules.ts";
 import { polarityProblems } from "#source/checks/polarity-rules.ts";
 import { pricingProblems } from "#source/checks/pricing-rules.ts";
@@ -86,6 +86,7 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...fileExtensionProblems(root));
   problems.push(...disabledMarkupProblems(root));
   problems.push(...feedbackProblems(root));
+  problems.push(...experienceProblems(root));
   problems.push(...filenameProblems(root));
   problems.push(...storeProblems(root));
   problems.push(...copyReferenceProblems(root));
@@ -103,7 +104,6 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...stickerProblems(root));
   problems.push(...svgMarkupProblems(root));
   problems.push(...productIdentifierProblems(root));
-  problems.push(...personalizationThemeProblems(root));
   problems.push(...layoutProblems(root));
   for (const filePath of listFiles(root)) {
     const text = readFileSync(filePath, "utf8");

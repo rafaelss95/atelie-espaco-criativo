@@ -1,5 +1,3 @@
-import { PersonalizationThemeKind } from "#source/personalization-theme-kind.ts";
-
 export const personalizationDisplayFontFamily = "Nunito, Trebuchet MS, sans-serif";
 export const personalizationLabelAgeBadgeMaxWidthInPixels = 88;
 export const personalizationLabelNameMaxWidthInPixels = 96;
@@ -20,7 +18,6 @@ export type PersonalizationArtSlice = {
   age: string;
   color: string;
   name: string;
-  theme: string;
 };
 
 export function formatPersonalizationAgeLabel(age: string): string {
@@ -48,38 +45,6 @@ export function formatPersonalizationAgeLabel(age: string): string {
     return "1 ano";
   }
   return `${value} anos`;
-}
-
-export function themeAccentColor(kind: PersonalizationThemeKind | "", accentColor: string): string {
-  if (!kind) {
-    return accentColor || "var(--personalization-accent-default)";
-  }
-  switch (kind) {
-    case PersonalizationThemeKind.Ballerina: {
-      return "var(--personalization-accent-ballerina)";
-    }
-    case PersonalizationThemeKind.Butterfly: {
-      return "var(--personalization-accent-butterfly)";
-    }
-    case PersonalizationThemeKind.Dinosaur: {
-      return "var(--personalization-accent-dinosaur)";
-    }
-    case PersonalizationThemeKind.Hero: {
-      return "var(--personalization-accent-hero)";
-    }
-    case PersonalizationThemeKind.Princess: {
-      return "var(--personalization-accent-princess)";
-    }
-    case PersonalizationThemeKind.Safari: {
-      return "var(--personalization-accent-safari)";
-    }
-    case PersonalizationThemeKind.Unicorn: {
-      return "var(--personalization-accent-unicorn)";
-    }
-    case PersonalizationThemeKind.Other: {
-      return accentColor || "var(--personalization-accent-default)";
-    }
-  }
 }
 
 export function resolvePersonalizationNameDisplay(

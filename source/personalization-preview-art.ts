@@ -10,9 +10,7 @@ import {
   personalizationLabelNameStartFontSizeInPixels,
   resolvePersonalizationAgeDisplay,
   resolvePersonalizationNameDisplay,
-  themeAccentColor,
 } from "#source/personalization-preview.ts";
-import { resolvePersonalizationThemeKind } from "#source/personalization-themes.ts";
 
 const centerDivisor = 2;
 const personalizationPlatePulseClass = "art-on-piece--pulse";
@@ -148,8 +146,7 @@ export function mountPersonalizationLabelPlate(
   state: PersonalizationArtSlice,
   placeholders: PersonalizationPreviewPlaceholders,
 ): void {
-  const kind = resolvePersonalizationThemeKind(state.theme);
-  const accent = themeAccentColor(kind, state.color);
+  const accent = state.color || "var(--personalization-accent-default)";
   plate.setAttribute("class", "art-on-piece");
   const card = svgNode(factory, "rect") as SVGRectElement;
   card.setAttribute("class", "art-label-card");
@@ -193,13 +190,7 @@ export function syncPersonalizationArtCopy(
   state: PersonalizationArtSlice,
   placeholders: PersonalizationPreviewPlaceholders,
 ): void {
-  const kind = resolvePersonalizationThemeKind(state.theme);
-  const accent = themeAccentColor(kind, state.color);
-  svg.setAttribute("data-personalization-theme", kind || "none");
-  const stage = svg.closest(".product-stage");
-  if (stage instanceof HTMLElement) {
-    stage.dataset.personalizationTheme = kind || "none";
-  }
+  const accent = state.color || "var(--personalization-accent-default)";
   const plate = svg.querySelector(".art-on-piece");
   const card = svg.querySelector(".art-label-card") as SVGRectElement | null;
   if (card) {
@@ -221,11 +212,6 @@ export function syncPersonalizationArtCopy(
   }
   if (badge) {
     syncAgeBadgeGeometry(badge, ageDisplay.text, accent, ageDisplay.isPlaceholder);
-  }
-  const themeMark = svg.querySelector(".art-theme-mark");
-  if (themeMark) {
-    themeMark.setAttribute("display", kind ? "" : "none");
-    themeMark.setAttribute("data-kind", kind || "");
   }
   if (plate instanceof SVGGElement) {
     plate.toggleAttribute("hidden", nameDisplay.isPlaceholder && ageDisplay.isPlaceholder);

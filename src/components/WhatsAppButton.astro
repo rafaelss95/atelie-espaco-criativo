@@ -1,7 +1,5 @@
 ---
-import HeaderIconButton from "#components/HeaderIconButton.astro";
 import WhatsAppGlyph from "#components/WhatsAppGlyph.astro";
-import WhatsAppOutlineGlyph from "#components/WhatsAppOutlineGlyph.astro";
 import { copy } from "#source/copy.ts";
 import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
 
@@ -34,38 +32,22 @@ const anchorClass = floatLayout
   : "button icon-label-link whatsapp-order";
 const headerAccessibleName = copy.text.whatsappWord;
 ---
-{headerLayout ? (
-  <HeaderIconButton
-    ariaLabel={headerAccessibleName}
-    class="whatsapp-order-icon"
-    dataKind="whatsapp"
-    dataOrder={orderAttr}
-    dataPart={partId}
-    dataSlot={slotAttr}
-    dataTip={copy.text.whatsappWord}
-    dataTipPosition="bottom"
-    href={href}
-    rel="noopener"
-    target="_blank"
-  >
-    <WhatsAppOutlineGlyph />
-  </HeaderIconButton>
-) : (
-  <a
-    aria-describedby={ariaDescribedBy}
-    aria-label={ariaLabel}
-    class={anchorClass}
-    data-kind="whatsapp"
-    data-order={orderAttr}
-    data-part={partId}
-    data-slot={slotAttr}
-    href={href}
-    rel={href == null ? undefined : "noopener"}
-    target={href == null ? undefined : "_blank"}
-  >
-    <span class="icon-label-link__icon">
-      <WhatsAppGlyph />
-    </span>
-    <span class="whatsapp-order-label">{copy.text.orderOnWhatsAppLabel}</span>
-  </a>
-)}
+<a
+  aria-describedby={ariaDescribedBy}
+  aria-label={headerLayout ? headerAccessibleName : ariaLabel}
+  class:list={[anchorClass, headerLayout && "whatsapp-order-icon"]}
+  data-kind="whatsapp"
+  data-order={orderAttr}
+  data-part={partId}
+  data-slot={slotAttr}
+  data-tip={headerLayout ? copy.text.whatsappWord : undefined}
+  data-tip-position={headerLayout ? "bottom" : undefined}
+  href={href}
+  rel={href == null ? undefined : "noopener"}
+  target={href == null ? undefined : "_blank"}
+>
+  <span class="icon-label-link__icon">
+    <WhatsAppGlyph />
+  </span>
+  <span class="whatsapp-order-label">{copy.text.orderOnWhatsAppLabel}</span>
+</a>
