@@ -915,17 +915,8 @@ a.inline-link .whatsapp-icon {
   min-width: 2.75rem;
   padding: 0;
   position: relative;
-  transition:
-    transform 0.36s var(--ease-spring),
-    translate 0.36s var(--ease-spring),
-    background-color 0.2s ease,
-    border-color 0.2s ease;
   width: 2.75rem;
   z-index: 5;
-}
-
-.header-icon-button:hover {
-  translate: 0 -0.25rem;
 }
 
 .header-icon-button:active {
@@ -942,15 +933,6 @@ a.inline-link .whatsapp-icon {
 .menu-toggle {
   display: none;
   flex-direction: column;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s var(--ease-spring);
-}
-
-.menu-toggle:hover,
-.menu-toggle:focus-visible {
-  opacity: 0.82;
-  transform: translateY(-0.1875rem);
 }
 
 .menu-toggle span {
@@ -959,9 +941,6 @@ a.inline-link .whatsapp-icon {
   height: 0.15625rem;
   left: 0.75rem;
   position: absolute;
-  transition:
-    transform 0.28s ease,
-    opacity 0.2s ease;
   width: 1.25rem;
 }
 
@@ -1543,7 +1522,6 @@ a.inline-link .whatsapp-icon {
   grid-template-columns: repeat(4, 1fr);
 }
 
-.about-photo,
 .best-item,
 .home-kit {
   isolation: isolate;
@@ -1554,7 +1532,6 @@ a.inline-link .whatsapp-icon {
     box-shadow 0.45s ease;
 }
 
-.about-photo::after,
 .best-item::after,
 .home-kit::after {
   background: var(--color-shine);
@@ -1569,16 +1546,19 @@ a.inline-link .whatsapp-icon {
   z-index: 2;
 }
 
-.about-photo:hover,
+.card:hover,
 .best-item:hover,
 .home-kit:hover {
   transform: translateY(-0.1875rem);
 }
 
-.about-photo:hover::after,
 .best-item:hover::after,
 .home-kit:hover::after {
   animation: shimmerSweep 0.75s ease;
+}
+
+.card {
+  transition: transform 0.2s var(--ease-spring);
 }
 
 .home-kit {
@@ -2131,7 +2111,7 @@ a.inline-link .whatsapp-icon {
 .about-photo {
   align-self: center;
   aspect-ratio: 1440 / 1651;
-  background: var(--color-surface-rose);
+  background: var(--color-surface);
   border-radius: var(--radius-about-photo);
   height: auto;
   justify-self: end;
@@ -3024,6 +3004,13 @@ main.wrap {
   width: 100%;
 }
 
+@media (min-width: 60.0625rem) {
+  main.wrap > section {
+    margin-inline: auto;
+    max-width: 72rem;
+  }
+}
+
 .footer {
   background: var(--color-fixed-white);
   border-top: 0.0625rem solid var(--color-border);
@@ -3069,69 +3056,6 @@ main.wrap {
 [data-region="footer"] > div {
   flex: 0 1 auto;
   min-width: 0;
-}
-
-.footer .brand {
-  align-items: center;
-  color: inherit;
-  display: inline-flex;
-  flex: 0 1 auto;
-  font-size: inherit;
-  font-weight: 900;
-  gap: 0.375rem;
-  min-width: 0;
-  text-decoration: none;
-}
-
-.footer .brand-lockup {
-  align-items: start;
-  column-gap: 0.375rem;
-  display: grid;
-  flex: 0 1 auto;
-  grid-template-columns: 2.75rem minmax(0, max-content);
-  grid-template-rows: auto auto;
-  min-width: 0;
-  row-gap: 0.0625rem;
-}
-
-.footer .brand-lockup > .brand {
-  display: contents;
-}
-
-.footer .brand-lockup .brand-badge {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-}
-
-.footer .brand-lockup .brand-name {
-  grid-column: 2;
-  grid-row: 1;
-  line-height: 1.1;
-  min-width: 0;
-  overflow: visible;
-  text-overflow: clip;
-  white-space: nowrap;
-}
-
-.footer .brand-lockup .brand-handle {
-  grid-column: 2;
-  grid-row: 2;
-  justify-self: start;
-  line-height: 1.1;
-  max-width: none;
-  min-width: 0;
-  overflow: visible;
-  text-overflow: clip;
-  white-space: nowrap;
-}
-
-.footer .brand-badge {
-  flex: none;
-  font-size: 1.25rem;
-  height: 2.75rem;
-  line-height: 2.75rem;
-  text-align: center;
-  width: 2.75rem;
 }
 
 .footer-note {
@@ -7658,7 +7582,7 @@ svg.product-art-live {
     transform: none;
   }
 
-  .about-photo:hover,
+  .about-card:hover,
   .best-item:hover,
   .testimonial-card:hover {
     transform: none;
@@ -8597,19 +8521,38 @@ select {
 
 @media (max-width: 60rem) {
   .about-card {
+    background: var(--color-surface);
     gap: 0;
     grid-template-columns: 1fr;
     padding: 0;
   }
 
+  .about-card::before {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-surface) 24%, transparent) 0%,
+      color-mix(in srgb, var(--color-surface) 54%, transparent) 54%,
+      color-mix(in srgb, var(--color-surface) 92%, transparent) 82%,
+      var(--color-surface) 100%
+    );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+
   .about-photo {
-    align-self: stretch;
-    aspect-ratio: 1440 / 1651;
-    height: auto;
+    align-self: auto;
+    aspect-ratio: auto;
+    height: 100%;
     margin: 0;
     max-height: none;
     order: 0;
+    position: absolute;
+    inset: 0;
     width: 100%;
+    z-index: 0;
   }
 
   .about-copy {
@@ -8617,6 +8560,7 @@ select {
     order: 0;
     padding: 1.25rem var(--main-gutter);
     width: 100%;
+    z-index: 2;
   }
 
   .about-photo img {
@@ -8624,7 +8568,8 @@ select {
     height: 100%;
     inset: auto;
     object-fit: contain;
-    object-position: center center;
+    object-position: right center;
+    opacity: 0.55;
     position: relative;
     width: 100%;
   }
@@ -9790,12 +9735,12 @@ a[aria-disabled="true"]:hover {
 
 .header .header-actions .header-icon-button:hover,
 .header .header-actions .header-icon-button:focus-visible {
-  background: var(--color-rose-470-alpha-16);
+  background: transparent;
 }
 
 :root[data-theme="dark"] .header .header-actions .header-icon-button:hover,
 :root[data-theme="dark"] .header .header-actions .header-icon-button:focus-visible {
-  background: var(--color-rose-470-alpha-16);
+  background: transparent;
 }
 
 .header .header-actions .header-icon-button {
@@ -9817,31 +9762,6 @@ a[aria-disabled="true"]:hover {
   border: 0;
   box-shadow: none;
   margin-inline-start: 0.75rem;
-}
-
-.header .header-actions .cart-toggle,
-.header .header-actions .shopee-seal,
-.header .header-actions .whatsapp-order-icon {
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s var(--ease-spring);
-}
-
-.header .header-actions .cart-toggle:hover,
-.header .header-actions .cart-toggle:focus-visible,
-.header .header-actions .shopee-seal:hover,
-.header .header-actions .shopee-seal:focus-visible,
-.header .header-actions .whatsapp-order-icon:hover,
-.header .header-actions .whatsapp-order-icon:focus-visible {
-  background: transparent;
-  opacity: 0.82;
-  transform: translateY(-0.1875rem);
-}
-
-.header .header-actions .cart-toggle:hover svg,
-.header .header-actions .cart-toggle:focus-visible svg {
-  opacity: 1;
-  transform: none;
 }
 
 @media (--large-screen) {
@@ -9884,32 +9804,6 @@ a[aria-disabled="true"]:hover {
   color: var(--color-shopee-hover);
 }
 
-.header .header-actions .cart-toggle svg,
-.header .header-actions .shopee-seal .shopee-mark,
-.header .header-actions .whatsapp-order-icon .whatsapp-icon {
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.header .header-actions .cart-toggle:hover svg,
-.header .header-actions .cart-toggle:focus-visible svg,
-.header .header-actions .shopee-seal:hover .shopee-mark,
-.header .header-actions .shopee-seal:focus-visible .shopee-mark,
-.header .header-actions .whatsapp-order-icon:hover .whatsapp-icon,
-.header .header-actions .whatsapp-order-icon:focus-visible .whatsapp-icon {
-  opacity: 1;
-  transform: translateY(-0.125rem);
-}
-
-.header .menu-toggle {
-  transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
-}
-
-.header .menu-toggle:hover,
-.header .menu-toggle:focus-visible {
-  opacity: 0.82;
-  transform: translateY(-0.1875rem);
-}
-
 .header [data-header-action] {
   transition:
     opacity 0.2s ease,
@@ -9922,10 +9816,17 @@ a[aria-disabled="true"]:hover {
   transform: translateY(-0.1875rem);
 }
 
+.header [data-header-action]:active {
+  transform: translateY(0.0625rem) scale(0.98);
+}
+
 .header [data-header-action] > svg,
 .header [data-header-action] .cart-icon svg,
-.header [data-header-action] .whatsapp-icon {
-  transition: transform 0.2s ease, opacity 0.2s ease;
+.header [data-header-action] .whatsapp-icon,
+.header [data-header-action] .shopee-mark {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .header [data-header-action]:hover > svg,
@@ -9933,42 +9834,25 @@ a[aria-disabled="true"]:hover {
 .header [data-header-action]:hover .cart-icon svg,
 .header [data-header-action]:focus-visible .cart-icon svg,
 .header [data-header-action]:hover .whatsapp-icon,
-.header [data-header-action]:focus-visible .whatsapp-icon {
+.header [data-header-action]:focus-visible .whatsapp-icon,
+.header [data-header-action]:hover .shopee-mark,
+.header [data-header-action]:focus-visible .shopee-mark {
   opacity: 1;
-  transform: none;
+  transform: translateY(-0.125rem);
 }
 
-.header .menu-toggle,
-.header .menu-toggle:hover,
-.header .menu-toggle:focus-visible {
-  transform: none;
+.header [data-header-action]:active > svg,
+.header [data-header-action]:active .cart-icon svg,
+.header [data-header-action]:active .whatsapp-icon,
+.header [data-header-action]:active .shopee-mark {
+  transform: translateY(0.0625rem) scale(0.96);
 }
 
-.header .menu-toggle span {
+.header [data-header-action].menu-toggle span {
   pointer-events: none;
   transition:
-    translate 0.28s var(--ease-spring),
-    transform 0.28s ease,
-    opacity 0.2s ease;
-}
-
-.header .menu-toggle:hover span,
-.header .menu-toggle:focus-visible span {
-  translate: 0 0;
-  scale: 1 1;
-}
-
-.header [data-header-action],
-.header [data-header-action]:hover,
-.header [data-header-action]:focus-visible {
-  transform: none;
-}
-
-.header [data-header-action] > svg,
-.header [data-header-action] .cart-icon,
-.header [data-header-action] .whatsapp-icon,
-.header [data-header-action] .shopee-mark {
-  pointer-events: none;
+    opacity 0.2s ease,
+    transform 0.28s ease;
 }
 
 @media (--large-screen) {
@@ -10007,4 +9891,54 @@ a[aria-disabled="true"]:hover {
 :root[data-theme="dark"] .header .header-actions .shopee-seal:focus-visible {
   background: transparent !important;
   box-shadow: none !important;
+}
+
+.header .brand-lockup,
+.footer .brand-lockup {
+  align-items: center;
+  column-gap: 0.5rem;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  max-width: none;
+  row-gap: 0.125rem;
+}
+
+.header .brand-lockup .brand-badge,
+.footer .brand-lockup .brand-badge {
+  align-self: center;
+  font-size: 1.25rem;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  height: 2.75rem;
+  line-height: 2.75rem;
+  width: 2.75rem;
+}
+
+.header .brand-lockup .brand-name,
+.footer .brand-lockup .brand-name,
+.header .brand-lockup .brand-handle,
+.footer .brand-lockup .brand-handle {
+  grid-column: 2;
+  line-height: 1.2;
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header .brand-lockup .brand-name,
+.footer .brand-lockup .brand-name {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.header .brand-lockup .brand-handle,
+.footer .brand-lockup .brand-handle {
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: 800;
 }

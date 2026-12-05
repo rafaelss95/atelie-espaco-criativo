@@ -7,6 +7,7 @@ import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
 import DisabledTooltip from "#components/DisabledTooltip.astro";
 import SiteFooter from "#components/SiteFooter.astro";
 import BrandLockup from "#components/BrandLockup.astro";
+import Card from "#components/Card.astro";
 import InstagramProfileLink from "#components/InstagramProfileLink.astro";
 import ShopeeSealLink from "#components/ShopeeSealLink.astro";
 import MobileFloatChrome from "#components/MobileFloatChrome.astro";
@@ -79,7 +80,7 @@ import {
           <WhatsAppButton
             ariaLabel={copy.text.orderOnWhatsAppNavButton}
             href={whatsappSiteOrderHref()}
-            layout={WhatsAppButtonLayout.Header}
+            layout={WhatsAppButtonLayout.COMPACT}
           />
           <CartHeaderIconButton />
         </div>
@@ -104,7 +105,7 @@ import {
           <WhatsAppButton
             ariaLabel={copy.text.orderOnWhatsAppEmoji}
             href={whatsappSiteOrderHref()}
-            layout={WhatsAppButtonLayout.Button}
+            layout={WhatsAppButtonLayout.EXPANDED}
           />
           <a class="button" data-kind="secondary" href="/catalogo.html">
             {copy.text.viewCatalogLink}
@@ -351,9 +352,9 @@ import {
                   ariaDescribedBy="composer-send-reason"
                   ariaLabel={copy.text.themeComposerWhatsAppAriaLabel}
                   href={whatsappMeHref()}
-                  layout={WhatsAppButtonLayout.Tool}
+                  layout={WhatsAppButtonLayout.EXPANDED}
                   partId="composer-send"
-                  trackOrder={false}
+                  shouldTrackOrder={false}
                 />
               </DisabledTooltip>
               <p
@@ -607,13 +608,13 @@ import {
       </div>
     </section>
     <section class="about-section" data-animate="" data-part="about" id="about">
-      <div class="about-card">
+      <Card class="about-card">
         <figure class="about-photo">
           <Image
             alt={copy.text.aboutMileneImageAlt}
             height="1651"
             loading="lazy"
-            src="/assets/owner.jpg"
+            src="/assets/owner.png"
             width="1440"
           />
         </figure>
@@ -639,7 +640,7 @@ import {
           </p>
           <p>{copy.text.aboutUsCraftsmanshipParagraph}</p>
         </div>
-      </div>
+      </Card>
     </section>
     <section class="faq-section" data-animate="" data-part="faq" id="faq">
       <div class="section-head">

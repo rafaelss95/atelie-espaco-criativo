@@ -21,6 +21,13 @@ export function typescriptProblems(filePath: string, text: string): readonly str
     problems.push(`${filePath} has a comment`);
   }
   const visit = (node: ts.Node): void => {
+    if (ts.isEnumDeclaration(node)) {
+      for (const member of node.members) {
+        if (ts.isIdentifier(member.name) && !/^[A-Z][A-Z\d_]*$/u.test(member.name.text)) {
+          problems.push(`${filePath} uses a non-uppercase enum member ${member.name.text}`);
+        }
+      }
+    }
     if (ts.isInterfaceDeclaration(node)) {
       problems.push(`${filePath} uses an interface where a type is required`);
     }

@@ -99,7 +99,7 @@ function styleIdentifierProblems(
 
 function isHexColor(name: string): boolean {
   return (
-    /^[0-9a-f]{3}$/iu.test(name) || /^[0-9a-f]{6}$/iu.test(name) || /^[0-9a-f]{8}$/iu.test(name)
+    /^[\da-f]{3}$/iu.test(name) || /^[\da-f]{6}$/iu.test(name) || /^[\da-f]{8}$/iu.test(name)
   );
 }
 

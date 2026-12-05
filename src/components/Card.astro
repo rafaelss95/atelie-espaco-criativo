@@ -1,0 +1,17 @@
+---
+type Props = {
+  class?: string;
+  href?: string;
+  as?: "div" | "article" | "a";
+};
+
+const { as = "div", class: className = "", href } = Astro.props as Props;
+---
+
+{as === "article" ? (
+  <article class:list={["card", className]}><slot /></article>
+) : as === "a" ? (
+  <a class:list={["card", className]} href={href}><slot /></a>
+) : (
+  <div class:list={["card", className]}><slot /></div>
+)}

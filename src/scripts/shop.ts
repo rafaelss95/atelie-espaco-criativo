@@ -423,6 +423,16 @@ function startShop() {
   menuToggle?.addEventListener("click", () => {
     setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
   });
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Node) || menuToggle?.getAttribute("aria-expanded") !== "true") {
+      return;
+    }
+    if (menuToggle?.contains(target) || siteNavigation?.contains(target)) {
+      return;
+    }
+    setMenu(false);
+  });
   const spyLinks = [...(siteNavigation?.querySelectorAll("a[data-scroll]") || [])];
   const spySections = spyLinks
     .map((link) => {
@@ -4377,15 +4387,6 @@ function startShop() {
       }
     });
   });
-  function syncCartTip() {
-    if (!cartToggle) {
-      return;
-    }
-    cartToggle.setAttribute("data-tip", copy.text.cartLabel);
-    cartToggle.setAttribute("data-tip-position", "bottom");
-  }
-  syncCartTip();
-  window.addEventListener("resize", syncCartTip);
   cartToggle?.addEventListener("click", () => {
     hidePageTip();
     if (cartPanel?.hidden) {
