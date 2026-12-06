@@ -8,7 +8,7 @@ import {
 import { repositoryRoot } from "#tests/repository-root.ts";
 
 const magic =
-  '"no-magic-numbers": ["error", { "detectObjects": true, "ignore": [-1, 0, 1], "ignoreArrayIndexes": true, "ignoreEnums": true }]';
+  '"no-magic-numbers": ["error", { "detectObjects": false, "ignore": [-1, 0, 1], "ignoreArrayIndexes": true, "ignoreEnums": true, "ignoreDefaultValues": true, "ignoreClassFieldInitialValues": true, "ignoreNumericLiteralTypes": true, "ignoreReadonlyClassProperties": true, "ignoreTypeIndexes": true }]';
 
 function config(
   rules: string,
@@ -90,18 +90,24 @@ test("an extra ignored magic number fails", () => {
 
 test("magic number options stay strict", () => {
   expect(
-    joined(config(magic.replace('"detectObjects": true', '"detectObjects": false'))),
-  ).toContain("ignores object values");
+    joined(config(magic.replace('"detectObjects": false', '"detectObjects": true'))),
+  ).toContain("must allow object values");
   expect(
     joined(config(magic.replace('"ignoreArrayIndexes": true', '"ignoreArrayIndexes": false'))),
   ).toContain("does not ignore array indexes");
   expect(joined(config(magic.replace('"ignoreEnums": true', '"ignoreEnums": false')))).toContain(
     "does not ignore enums",
   );
-  const extra = config(
-    magic.replace('"ignoreEnums": true', '"ignoreDefaultValues": true, "ignoreEnums": true'),
+  expect(
+    joined(config(magic.replace('"ignoreNumericLiteralTypes": true', '"ignoreNumericLiteralTypes": false'))),
+  ).toContain("does not ignore numeric literal types");
+  expect(joined(config(magic.replace('"ignoreTypeIndexes": true', '"ignoreTypeIndexes": false')))).toContain(
+    "does not ignore type indexes",
   );
-  expect(joined(extra)).toContain("no-magic-numbers enables ignoreDefaultValues");
+  const extra = config(
+    magic.replace('"ignoreEnums": true', '"ignoreUnexpectedValues": true, "ignoreEnums": true'),
+  );
+  expect(joined(extra)).toContain("no-magic-numbers enables ignoreUnexpectedValues");
 });
 
 test("turning no-magic-numbers off fails", () => {

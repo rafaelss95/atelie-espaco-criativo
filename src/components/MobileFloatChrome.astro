@@ -1,7 +1,7 @@
 ---
 import WhatsAppButton from "#components/WhatsAppButton.astro";
 import { copy } from "#source/copy.ts";
-import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
+import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
 import { whatsappSiteOrderHref } from "#source/store.ts";
 ---
 <nav aria-label={copy.text.shortcutsHeading} class="float-navigation">
@@ -9,7 +9,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     <WhatsAppButton
       ariaLabel={copy.text.contactUsOnWhatsAppAriaLabel}
       href={whatsappSiteOrderHref()}
-      layout={WhatsAppButtonLayout.FLOATING}
+      layout={WhatsAppButtonLayoutType.FLOATING}
     />
   </div>
   <a

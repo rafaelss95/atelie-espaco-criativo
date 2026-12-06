@@ -136,14 +136,29 @@ function magicNumberProblems(rules: unknown): readonly string[] {
     return ["no-magic-numbers is missing its options"];
   }
   const problems: string[] = [];
-  if (options["detectObjects"] !== true) {
-    problems.push("no-magic-numbers ignores object values");
+  if (options["detectObjects"] !== false) {
+    problems.push("no-magic-numbers must allow object values");
   }
   if (options["ignoreArrayIndexes"] !== true) {
     problems.push("no-magic-numbers does not ignore array indexes");
   }
   if (options["ignoreEnums"] !== true) {
     problems.push("no-magic-numbers does not ignore enums");
+  }
+  if (options["ignoreDefaultValues"] !== true) {
+    problems.push("no-magic-numbers does not ignore default values");
+  }
+  if (options["ignoreClassFieldInitialValues"] !== true) {
+    problems.push("no-magic-numbers does not ignore class field initial values");
+  }
+  if (options["ignoreNumericLiteralTypes"] !== true) {
+    problems.push("no-magic-numbers does not ignore numeric literal types");
+  }
+  if (options["ignoreReadonlyClassProperties"] !== true) {
+    problems.push("no-magic-numbers does not ignore readonly class properties");
+  }
+  if (options["ignoreTypeIndexes"] !== true) {
+    problems.push("no-magic-numbers does not ignore type indexes");
   }
   const ignore = options["ignore"];
   if (!Array.isArray(ignore) || !sameNumbers(ignore, [...OXLINT_IGNORED_MAGIC_NUMBERS])) {
@@ -161,7 +176,15 @@ function extraIgnore(key: string, value: unknown): boolean {
   if (!key.startsWith("ignore") || key === "ignore") {
     return false;
   }
-  if (key === "ignoreArrayIndexes" || key === "ignoreEnums") {
+  if (
+    key === "ignoreArrayIndexes" ||
+    key === "ignoreEnums" ||
+    key === "ignoreDefaultValues" ||
+    key === "ignoreClassFieldInitialValues" ||
+    key === "ignoreNumericLiteralTypes" ||
+    key === "ignoreReadonlyClassProperties" ||
+    key === "ignoreTypeIndexes"
+  ) {
     return false;
   }
   return value === true;

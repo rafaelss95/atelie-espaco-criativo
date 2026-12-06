@@ -4,7 +4,6 @@ import { Image } from "astro:assets";
 import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
 import CartPanel from "#components/CartPanel.astro";
 import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
-import DisabledTooltip from "#components/DisabledTooltip.astro";
 import SiteFooter from "#components/SiteFooter.astro";
 import BrandLockup from "#components/BrandLockup.astro";
 import Card from "#components/Card.astro";
@@ -18,33 +17,31 @@ import PillIconBook from "#components/PillIconBook.astro";
 import PillIconKeepsake from "#components/PillIconKeepsake.astro";
 import PillIconQuestion from "#components/PillIconQuestion.astro";
 import PillIconSewingMachine from "#components/PillIconSewingMachine.astro";
-import PillIconSparkle from "#components/PillIconSparkle.astro";
 import PillIconStar from "#components/PillIconStar.astro";
-import ColorPicker from "#components/ColorPicker.astro";
-import ComposerStickerGrid from "#components/ComposerStickerGrid.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import Section from "#components/Section.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
-import {
-  colorPickerBackgroundSwatches,
-  colorPickerSwatches,
-  ColorPickerPreset,
-} from "#source/color-picker-presets.ts";
 import { copy } from "#source/copy.ts";
-import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
+import { getFeedbacks } from "#source/feedback-repository.ts";
+import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
 import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
 import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
+import { SectionHeadingVariant } from "#source/section-heading-variant.ts";
 import {
   applyStoreCopyTokens,
   whatsappMeHref,
   whatsappSiteOrderHref,
 } from "#source/store.ts";
+
+const feedbacks = await getFeedbacks();
 ---
 <ShopLayout
-  canonical={copy.pages["home"].canonical}
+  canonical={copy.pages.home.canonical}
   clientScript={true}
-  description={copy.pages["home"].description}
-  image={copy.pages["home"].image}
-  robots={copy.pages["home"].robots}
-  title={copy.pages["home"].title}
+  description={copy.pages.home.description}
+  image={copy.pages.home.image}
+  robots={copy.pages.home.robots}
+  title={copy.pages.home.title}
 >
   <div aria-hidden="true" class="season">
     <div class="season-garland"></div>
@@ -54,7 +51,7 @@ import {
   </a>
   <header class="header">
     <div class="wrap" data-region="navigation">
-      <BrandLockup surface={BrandLockupSurface.Header} />
+      <BrandLockup surface={BrandLockupSurface.HEADER} />
       <div class="navigation-end">
         <span aria-controls="site-navigation" hidden=""></span>
         <SiteNavigation />
@@ -80,7 +77,7 @@ import {
           <WhatsAppButton
             ariaLabel={copy.text.orderOnWhatsAppNavButton}
             href={whatsappSiteOrderHref()}
-            layout={WhatsAppButtonLayout.COMPACT}
+            layout={WhatsAppButtonLayoutType.COMPACT}
           />
           <CartHeaderIconButton />
         </div>
@@ -103,16 +100,17 @@ import {
         </p>
         <div class="hero-actions">
           <WhatsAppButton
-            ariaLabel={copy.text.orderOnWhatsAppEmoji}
+            ariaLabel={copy.text.orderOnWhatsAppLabel}
             href={whatsappSiteOrderHref()}
-            layout={WhatsAppButtonLayout.EXPANDED}
+            layout={WhatsAppButtonLayoutType.EXPANDED}
           />
           <a class="button" data-kind="secondary" href="/catalogo.html">
             {copy.text.viewCatalogLink}
           </a>
         </div>
       </div>
-      <section
+      <Card
+        as="section"
         aria-label={copy.text.bestSellingProductsHeading}
         class="hero-card"
         data-feature="best"
@@ -135,12 +133,16 @@ import {
         </figure>
         <div class="best-head">
           <div>
-            <Pill icon={PillIconStar} label={copy.text.bestSellersBadge} />
-            <h2 class="best-title">{copy.text.partyFavoritesHeading}</h2>
+            <SectionHeading
+              heading={copy.text.partyFavoritesHeading}
+              icon={PillIconStar}
+              label={copy.text.bestSellersBadge}
+              variant={SectionHeadingVariant.BEST}
+            />
           </div>
         </div>
         <div class="best-grid">
-          <a class="best-item" href="/produtos/kit-festa-aventura-meninos.html">
+          <Card as="a" class="best-item" href="/produtos/kit-festa-aventura-meninos.html">
             <Image
               alt={copy.text.superPartyKitImageAlt}
               height="400"
@@ -152,8 +154,8 @@ import {
               <b>{copy.text.adventureKitCarouselTitle}</b>
               <small>{copy.text.adventureKitCarouselThemes}</small>
             </span>
-          </a>
-          <a class="best-item" href="/produtos/kit-lembrancinhas-batizado.html">
+          </Card>
+          <Card as="a" class="best-item" href="/produtos/kit-lembrancinhas-batizado.html">
             <Image
               alt={copy.text.baptismKitCarouselImageAlt}
               height="400"
@@ -165,251 +167,28 @@ import {
               <b>{copy.text.baptismKitCarouselTitle}</b>
               <small>{copy.text.baptismKitCarouselSubtitle}</small>
             </span>
-          </a>
+          </Card>
         </div>
         <a class="button" data-kind="secondary" href="/catalogo.html">
           {copy.text.viewCatalogLinkWithSpace}
         </a>
-      </section>
+      </Card>
     </section>
-    <section
-      class="composer-section"
-      data-animate=""
-      data-part="theme-board"
-      hidden=""
-      id="theme-board"
-    >
-      <div class="section-head">
-        <div>
-          <Pill
-            icon={PillIconSparkle}
-            label={copy.text.buildYourThemeEmoji.replace("🎨 ", "")}
-          />
-          <h2>{copy.text.buildYourThemeHeading}</h2>
-          <p>
-            {copy.text.buildYourThemeSubtitle}
-            <a
-              class="inline-link"
-              href={whatsappMeHref()}
-              rel="noopener"
-              target="_blank"
-            >
-              {copy.text.whatsappWord}
-            </a>
-            {copy.text.buildYourThemeTeamSuffix}
-          </p>
-          <p class="composer-intro-note">
-            {copy.text.themePreviewDisclaimer}
-            <span aria-hidden="true" class="note-heart">
-              ♥
-            </span>
-          </p>
-        </div>
-        <div class="composer-badge">{copy.text.madeByYouFinishedByUs}</div>
-      </div>
-      <div class="composer" data-element-color="rosa">
-        <div class="composer-block" data-block="stickers">
-          <h3>{copy.text.touchOrDragElements}</h3>
-          <p class="composer-hint">{copy.text.dragToBoardInstructions}</p>
-          <div class="tone-pair">
-            <div>
-              <h3>{copy.text.backgroundColorLabel}</h3>
-              <ColorPicker
-                ariaLabel={copy.text.backgroundColorLabel}
-                customInputAriaLabel={copy.text.customBackgroundColorLabel}
-                dataPart="composer-background-row"
-                defaultHex={copy.text.defaultPrimaryColorHex}
-                preset={ColorPickerPreset.ComposerBackground}
-                swatches={colorPickerBackgroundSwatches}
-              />
-            </div>
-            <div>
-              <h3>{copy.text.primaryColorLabel}</h3>
-              <ColorPicker
-                ariaLabel={copy.text.primaryColorLabel}
-                customInputAriaLabel={copy.text.customPrimaryColorLabel}
-                dataPart="composer-color-row"
-                defaultHex={copy.text.defaultPrimaryColorHex}
-                preset={ColorPickerPreset.ComposerPrimary}
-                swatches={colorPickerSwatches}
-              />
-            </div>
-          </div>
-          <ComposerStickerGrid />
-          <button
-            class="sticker"
-            data-kind="text"
-            data-label={copy.text.writeOnBoardPrompt}
-            data-type="text"
-            draggable="true"
-            type="button"
-          >
-            {copy.text.writeOnBoardPrompt}
-          </button>
-        </div>
-        <div class="composer-main">
-          <div
-            class="composer-stage"
-            data-background="rosa"
-            data-part="composer-stage"
-          >
-            <div class="stage-hint" data-part="stage-hint">
-              <span>✨</span>
-              <b>{copy.text.dragElementsHere}</b>
-              <small>{copy.text.buildFavoriteCombination}</small>
-            </div>
-          </div>
-          <div class="composer-toolbar">
-            <div class="composer-tools">
-              <DisabledTooltip
-                describedBy="composer-undo-reason"
-                reason={copy.text.emptyBoardNothingToUndoToast}
-              >
-                <button
-                  aria-describedby="composer-undo-reason"
-                  class="tool"
-                  data-part="composer-undo"
-                  type="button"
-                >
-                  <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <path
-                      d="M9 14 4 9l5-5"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="1.8"
-                    ></path>
-                    <path
-                      d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="1.8"
-                    ></path>
-                  </svg>
-                  {copy.text.undoButton}
-                </button>
-              </DisabledTooltip>
-              <DisabledTooltip
-                describedBy="composer-clear-reason"
-                reason={copy.text.emptyBoardNothingToClearToast}
-              >
-                <button
-                  aria-describedby="composer-clear-reason"
-                  class="tool"
-                  data-part="composer-clear"
-                  type="button"
-                >
-                  <span aria-hidden="true">🗑</span>
-                  {copy.text.clearAllButton}
-                </button>
-              </DisabledTooltip>
-              <DisabledTooltip
-                describedBy="composer-download-reason"
-                reason={copy.text.emptyBoardNothingToDownloadToast}
-              >
-                <button
-                  aria-describedby="composer-download-reason"
-                  class="tool"
-                  data-part="composer-download"
-                  type="button"
-                >
-                  <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <path
-                      d="M12 4v10"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="1.8"
-                    ></path>
-                    <path
-                      d="m8 10 4 4 4-4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="1.8"
-                    ></path>
-                    <path
-                      d="M5 18h14"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-width="1.8"
-                    ></path>
-                  </svg>
-                  {copy.text.downloadImageButton}
-                </button>
-              </DisabledTooltip>
-              <DisabledTooltip
-                describedBy="composer-send-reason"
-                reason={copy.text.addKitOrThemeToSendToast}
-              >
-                <WhatsAppButton
-                  ariaDescribedBy="composer-send-reason"
-                  ariaLabel={copy.text.themeComposerWhatsAppAriaLabel}
-                  href={whatsappMeHref()}
-                  layout={WhatsAppButtonLayout.EXPANDED}
-                  partId="composer-send"
-                  shouldTrackOrder={false}
-                />
-              </DisabledTooltip>
-              <p
-                class="composer-download-status"
-                data-part="composer-download-status"
-                role="status"
-              ></p>
-            </div>
-            <p class="composer-shortcuts">
-              {copy.text.marqueeSelectHint}
-              <br />
-              {copy.text.multiSelectModifierHint}
-            </p>
-            <div
-              aria-live="polite"
-              class="composer-clear-toast"
-              data-part="composer-clear-toast"
-              hidden=""
-              role="status"
-            >
-              <p>{copy.text.boardClearedToast}</p>
-              <button data-part="composer-clear-undo" type="button">
-                {copy.text.undoActionLabel}
-              </button>
-              <button
-                aria-label={copy.text.closeButton}
-                class="composer-clear-close"
-                data-part="composer-clear-close"
-                type="button"
-              >
-                ✕
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section
+    <Section
       aria-label={copy.text.howWeFulfillOrdersHeading}
       class="process-board"
       data-animate=""
       data-part="process"
       id="process"
     >
-      <div class="section-head process-heading">
-        <div>
-          <Pill
-            icon={PillIconSewingMachine}
-            label={copy.text.howWeFulfillOrdersHeading}
-          />
-          <h2>{copy.text.processIntro}</h2>
-        </div>
-      </div>
+      <SectionHeading
+        heading={copy.text.processIntro}
+        icon={PillIconSewingMachine}
+        label={copy.text.howWeFulfillOrdersHeading}
+        variant={SectionHeadingVariant.PROCESS}
+      />
       <div class="process-columns">
-        <article class="process-card">
+        <Card as="article" class="process-card">
           <span aria-hidden="true" class="process-icon" data-step="pick">
             <span></span>
             <span></span>
@@ -428,8 +207,8 @@ import {
             </a>
             .
           </p>
-        </article>
-        <article class="process-card">
+        </Card>
+        <Card as="article" class="process-card">
           <span aria-hidden="true" class="process-icon" data-step="pen">
             <span class="pen-sheet"></span>
             <span class="pen-line"></span>
@@ -437,8 +216,8 @@ import {
           </span>
           <h2>{copy.text.processStepPersonalization}</h2>
           <p>{copy.text.processStepPersonalizationDetail}</p>
-        </article>
-        <article class="process-card">
+        </Card>
+        <Card as="article" class="process-card">
           <span aria-hidden="true" class="process-icon" data-step="make">
             <span></span>
             <span></span>
@@ -446,8 +225,8 @@ import {
           </span>
           <h2>{copy.text.processStepProduction}</h2>
           <p>{copy.text.processStepProductionDetail}</p>
-        </article>
-        <article class="process-card">
+        </Card>
+        <Card as="article" class="process-card">
           <span aria-hidden="true" class="process-icon" data-step="pack">
             <span class="pack-item"></span>
             <span class="pack-box"></span>
@@ -455,21 +234,20 @@ import {
           </span>
           <h2>{copy.text.processStepShipping}</h2>
           <p>{copy.text.processStepShippingDetail}</p>
-        </article>
+        </Card>
       </div>
-    </section>
-    <section
-      class="testimonials-section"
+    </Section>
+    <Section
+      class="feedback-section"
       data-animate=""
       data-part="feedback"
       id="feedback"
     >
-      <div class="section-head">
-        <div>
-          <Pill icon={PillIconFeedback} label={copy.text.feedbacksEmoji} />
-          <h2>{copy.text.feedbacksSectionHeading}</h2>
-        </div>
-      </div>
+      <SectionHeading
+        heading={copy.text.feedbacksSectionHeading}
+        icon={PillIconFeedback}
+        label={copy.text.feedbacksLabel}
+      />
       <div
         aria-label={copy.text.feedbacksSectionHeading}
         class="feedback-carousel"
@@ -478,136 +256,20 @@ import {
         tabindex="0"
       >
         <div class="carousel-track">
-          <article class="testimonial-card">
-            <div
-              aria-label={copy.text.fiveStarRatingLabel}
-              class="stars"
-              role="img"
-            >
-              ★★★★★
-            </div>
-            <p>{copy.text.testimonialQuoteCaio}</p>
-            <div class="client-meta">
-              {copy.text.testimonialNameCaio}
-              <span>{copy.text.testimonialMetaCaio}</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div
-              aria-label={copy.text.fiveStarRatingLabel}
-              class="stars"
-              role="img"
-            >
-              ★★★★★
-            </div>
-            <p>{copy.text.testimonialBodyCaio}</p>
-            <div class="client-meta">
-              {copy.text.testimonialNameMariaLuiza}
-              <span>{copy.text.testimonialMetaMariaLuiza}</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div
-              aria-label={copy.text.fiveStarRatingLabel}
-              class="stars"
-              role="img"
-            >
-              ★★★★★
-            </div>
-            <p>{copy.text.testimonialQuoteDiego}</p>
-            <div class="client-meta">
-              {copy.text.testimonialNameDiego}
-              <span>{copy.text.testimonialMetaDiego}</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div
-              aria-label={copy.text.fiveStarRatingLabel}
-              class="stars"
-              role="img"
-            >
-              ★★★★★
-            </div>
-            <p>{copy.text.testimonialBodyAnaClara}</p>
-            <div class="client-meta">
-              {copy.text.testimonialNameAnaClara}
-              <span>{copy.text.testimonialMetaAnaClara}</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div
-              aria-label={copy.text.fiveStarRatingLabel}
-              class="stars"
-              role="img"
-            >
-              ★★★★★
-            </div>
-            <p>{copy.text.testimonialQuoteJoao}</p>
-            <div class="client-meta">
-              {copy.text.testimonialNameJoao}
-              <span>{copy.text.testimonialMetaJoao}</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div
-              aria-label={copy.text.fiveStarRatingLabel}
-              class="stars"
-              role="img"
-            >
-              ★★★★★
-            </div>
-            <p>{copy.text.testimonialBodyLucia}</p>
-            <div class="client-meta">
-              {copy.text.testimonialNameLucia}
-              <span>{copy.text.testimonialMetaLucia}</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div
-              aria-label={copy.text.fiveStarRatingLabel}
-              class="stars"
-              role="img"
-            >
-              ★★★★★
-            </div>
-            <p>{copy.text.testimonialBodyPedro}</p>
-            <div class="client-meta">
-              {copy.text.testimonialNamePedro}
-              <span>{copy.text.testimonialMetaPedro}</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div
-              aria-label={copy.text.fiveStarRatingLabel}
-              class="stars"
-              role="img"
-            >
-              ★★★★★
-            </div>
-            <p>{copy.text.testimonialQuoteMarina}</p>
-            <div class="client-meta">
-              {copy.text.testimonialNameMarina}
-              <span>{copy.text.testimonialMetaMarina}</span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <div
-              aria-label={copy.text.fiveStarRatingLabel}
-              class="stars"
-              role="img"
-            >
-              ★★★★★
-            </div>
-            <p>{copy.text.testimonialBodyHelena}</p>
-            <div class="client-meta">
-              {copy.text.testimonialNameHelena}
-              <span>{copy.text.testimonialMetaHelena}</span>
-            </div>
-          </article>
+          {feedbacks.map((feedback) => (
+            <Card as="article" class="feedback-card">
+              <div aria-label={`${feedback.rating} de 5 estrelas`} class="stars" role="img">★★★★★</div>
+              <p>{feedback.text}</p>
+              <div class="client-meta">
+                {feedback.name}
+                <span>{feedback.productName} • {feedback.quantity} peças • {feedback.city}/{feedback.countryDivision}</span>
+              </div>
+            </Card>
+          ))}
         </div>
       </div>
-    </section>
-    <section class="about-section" data-animate="" data-part="about" id="about">
+    </Section>
+    <Section class="about-section" data-animate="" data-part="about" id="about">
       <Card class="about-card">
         <figure class="about-photo">
           <Image
@@ -619,11 +281,11 @@ import {
           />
         </figure>
         <div class="about-copy">
-          <Pill
+          <SectionHeading
+            heading={copy.text.aboutUsStoryHeading}
             icon={PillIconBook}
-            label={copy.text.aboutUsEmoji.replace("💖 ", "")}
+            label={copy.text.aboutUsHeading}
           />
-          <h2>{copy.text.aboutUsStoryHeading}</h2>
           <p>
             {copy.text.aboutUsStoryLeadPrefix}
             <strong>{copy.text.storeName}</strong>
@@ -631,7 +293,7 @@ import {
           </p>
           <p>
             {copy.text.aboutUsInstagramLeadPrefix}
-            <InstagramProfileLink surface={InstagramProfileLinkSurface.Inline}>
+            <InstagramProfileLink surface={InstagramProfileLinkSurface.INLINE}>
               <strong>
                 {applyStoreCopyTokens(copy.text.instagramHandleTemplate)}
               </strong>
@@ -641,17 +303,13 @@ import {
           <p>{copy.text.aboutUsCraftsmanshipParagraph}</p>
         </div>
       </Card>
-    </section>
-    <section class="faq-section" data-animate="" data-part="faq" id="faq">
-      <div class="section-head">
-        <div>
-          <Pill
-            icon={PillIconQuestion}
-            label={copy.text.faqEmoji.replace("❓ ", "")}
-          />
-          <h2>{copy.text.faqSectionHeading}</h2>
-        </div>
-      </div>
+    </Section>
+    <Section class="faq-section" data-animate="" data-part="faq" id="faq">
+      <SectionHeading
+        heading={copy.text.faqSectionHeading}
+        icon={PillIconQuestion}
+        label={copy.text.faqNavLabel}
+      />
       <div class="faq-list">
         <div class="faq-col">
           <details class="faq-item" name="faq">
@@ -690,7 +348,7 @@ import {
           </details>
         </div>
       </div>
-    </section>
+    </Section>
   </main>
   <SiteFooter />
   <CartPanel />

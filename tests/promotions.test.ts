@@ -53,8 +53,8 @@ test("applies an all-scope percentage rule", () => {
   const rules: PromotionRule[] = [
     {
       id: "ten-all",
-      scope: { kind: PromotionScopeKind.All },
-      type: PromotionRuleType.Percentage,
+      scope: { kind: PromotionScopeKind.ALL },
+      type: PromotionRuleType.PERCENTAGE,
       value: TEN_PERCENT,
     },
   ];
@@ -67,8 +67,8 @@ test("applies an only-scope rule", () => {
   const rules: PromotionRule[] = [
     {
       id: "only-piggy",
-      scope: { kind: PromotionScopeKind.Only, productIds: ["piggyBank"] },
-      type: PromotionRuleType.FixedAmount,
+      scope: { kind: PromotionScopeKind.ONLY, productIds: ["piggyBank"] },
+      type: PromotionRuleType.FIXED_AMOUNT,
       value: 1,
     },
   ];
@@ -84,8 +84,8 @@ test("applies an allExcept-scope rule", () => {
   const rules: PromotionRule[] = [
     {
       id: "except-cinema",
-      scope: { kind: PromotionScopeKind.AllExcept, productIds: ["miniCinemaKit"] },
-      type: PromotionRuleType.FixedAmount,
+      scope: { kind: PromotionScopeKind.ALL_EXCEPT, productIds: ["miniCinemaKit"] },
+      type: PromotionRuleType.FIXED_AMOUNT,
       value: HALF_REAL_OFF_IN_REAIS,
     },
   ];
@@ -99,8 +99,8 @@ test("applies a categories scope rule", () => {
   const rules: PromotionRule[] = [
     {
       id: "keepsakes-percent",
-      scope: { categoryIds: ["keepsakes"], kind: PromotionScopeKind.Categories },
-      type: PromotionRuleType.Percentage,
+      scope: { categoryIds: ["keepsakes"], kind: PromotionScopeKind.CATEGORIES },
+      type: PromotionRuleType.PERCENTAGE,
       value: TEN_PERCENT,
     },
   ];
@@ -125,9 +125,9 @@ test("respects startsAt and endsAt windows", () => {
     {
       endsAt: "2026-06-30T23:59:59.000Z",
       id: "window",
-      scope: { kind: PromotionScopeKind.All },
+      scope: { kind: PromotionScopeKind.ALL },
       startsAt: "2026-06-01T00:00:00.000Z",
-      type: PromotionRuleType.Percentage,
+      type: PromotionRuleType.PERCENTAGE,
       value: TEN_PERCENT,
     },
   ];
@@ -140,14 +140,14 @@ test("picks the best rule without stacking", () => {
   const rules: PromotionRule[] = [
     {
       id: "small-percent",
-      scope: { kind: PromotionScopeKind.All },
-      type: PromotionRuleType.Percentage,
+      scope: { kind: PromotionScopeKind.ALL },
+      type: PromotionRuleType.PERCENTAGE,
       value: SMALL_SITE_PERCENT,
     },
     {
       id: "better-fixed",
-      scope: { kind: PromotionScopeKind.All },
-      type: PromotionRuleType.FixedAmount,
+      scope: { kind: PromotionScopeKind.ALL },
+      type: PromotionRuleType.FIXED_AMOUNT,
       value: 1,
     },
   ];
@@ -161,8 +161,8 @@ test("never prices below zero and rounds to cents", () => {
   const rules: PromotionRule[] = [
     {
       id: "huge-fixed",
-      scope: { kind: PromotionScopeKind.All },
-      type: PromotionRuleType.FixedAmount,
+      scope: { kind: PromotionScopeKind.ALL },
+      type: PromotionRuleType.FIXED_AMOUNT,
       value: TWENTY_REAIS,
     },
   ];
@@ -175,8 +175,8 @@ test("never prices below zero and rounds to cents", () => {
   const percentRules: PromotionRule[] = [
     {
       id: "third-off",
-      scope: { kind: PromotionScopeKind.All },
-      type: PromotionRuleType.Percentage,
+      scope: { kind: PromotionScopeKind.ALL },
+      type: PromotionRuleType.PERCENTAGE,
       value: THIRD_OFF_PERCENT,
     },
   ];
@@ -189,8 +189,8 @@ test("sums cart totals with promotion per line", () => {
   const rules: PromotionRule[] = [
     {
       id: "ten-all",
-      scope: { kind: PromotionScopeKind.All },
-      type: PromotionRuleType.Percentage,
+      scope: { kind: PromotionScopeKind.ALL },
+      type: PromotionRuleType.PERCENTAGE,
       value: TEN_PERCENT,
     },
   ];

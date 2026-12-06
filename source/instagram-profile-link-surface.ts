@@ -1,5 +1,5 @@
 export enum InstagramProfileLinkSurface {
-  BrandHandle = "brand-handle",
-  FooterHandle = "footer-handle",
-  Inline = "inline",
+  BRAND_HANDLE = "brand-handle",
+  FOOTER_HANDLE = "footer-handle",
+  INLINE = "inline",
 }

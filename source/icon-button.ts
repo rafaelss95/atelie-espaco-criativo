@@ -1,4 +1,4 @@
 export enum IconButtonType {
-  Button = "button",
-  Submit = "submit",
+  BUTTON = "button",
+  SUBMIT = "submit",
 }

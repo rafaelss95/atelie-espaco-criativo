@@ -2,16 +2,16 @@ import { isOxfmtConfigFile, isPackageJsonFile } from "#source/checks/file-kinds.
 
 const COMMENT_MARK_LENGTH = 2;
 enum Kind {
-  AtRule = "at-rule",
-  Comment = "comment",
-  Declaration = "declaration",
-  Rule = "rule",
+  AT_RULE = "at-rule",
+  COMMENT = "comment",
+  DECLARATION = "declaration",
+  RULE = "rule",
 }
 
 enum GapMode {
-  Keep = "keep",
-  None = "none",
-  One = "one",
+  KEEP = "keep",
+  NONE = "none",
+  ONE = "one",
 }
 
 type CssSlice = {
@@ -66,7 +66,7 @@ function normalizeList(text: string, index: number, isNested: boolean): CssSlice
     const gapStart = cursor;
     cursor = skipWhitespace(text, cursor);
     if (cursor >= text.length || (isNested && text.charAt(cursor) === "}")) {
-      output += formatGap(text.slice(gapStart, cursor), GapMode.Keep);
+      output += formatGap(text.slice(gapStart, cursor), GapMode.KEEP);
       break;
     }
     const node = readNode(text, cursor);
@@ -95,27 +95,27 @@ function gapMode(
   previousKind: string,
   kind: Kind,
 ): GapMode {
-  if (kind !== Kind.Rule && kind !== Kind.AtRule) {
-    return GapMode.Keep;
+  if (kind !== Kind.RULE && kind !== Kind.AT_RULE) {
+    return GapMode.KEEP;
   }
   if (!isNested && !hasSeenChild) {
-    return GapMode.Keep;
+    return GapMode.KEEP;
   }
-  if (previousKind === Kind.Comment) {
-    return GapMode.Keep;
+  if (previousKind === Kind.COMMENT) {
+    return GapMode.KEEP;
   }
   if (isNested && !hasSeenChild) {
-    return GapMode.None;
+    return GapMode.NONE;
   }
-  return GapMode.One;
+  return GapMode.ONE;
 }
 
 function formatGap(gap: string, mode: GapMode): string {
   const indent = trailingIndent(gap);
-  if (mode === GapMode.One) {
+  if (mode === GapMode.ONE) {
     return `\n\n${indent}`;
   }
-  if (mode === GapMode.None) {
+  if (mode === GapMode.NONE) {
     return `\n${indent}`;
   }
   if (emptyLineCount(gap) > 0) {
@@ -149,7 +149,7 @@ function readNode(text: string, index: number): Parsed {
     return {
       end: end === -1 ? text.length : end + COMMENT_MARK_LENGTH,
       hasBlock: false,
-      kind: Kind.Comment,
+      kind: Kind.COMMENT,
       start: index,
     };
   }
@@ -158,7 +158,7 @@ function readNode(text: string, index: number): Parsed {
     return {
       end: matchingBrace(text, headerEnd) + 1,
       hasBlock: true,
-      kind: text.charAt(index) === "@" ? Kind.AtRule : Kind.Rule,
+      kind: text.charAt(index) === "@" ? Kind.AT_RULE : Kind.RULE,
       start: index,
     };
   }
@@ -166,7 +166,7 @@ function readNode(text: string, index: number): Parsed {
   return {
     end,
     hasBlock: false,
-    kind: text.charAt(index) === "@" ? Kind.AtRule : Kind.Declaration,
+      kind: text.charAt(index) === "@" ? Kind.AT_RULE : Kind.DECLARATION,
     start: index,
   };
 }

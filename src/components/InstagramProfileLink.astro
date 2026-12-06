@@ -8,9 +8,9 @@ type InstagramProfileLinkProperties = {
 };
 
 const { surface } = Astro.props as InstagramProfileLinkProperties;
-const brandHandleSurface = surface === InstagramProfileLinkSurface.BrandHandle;
+const brandHandleSurface = surface === InstagramProfileLinkSurface.BRAND_HANDLE;
 let Selected = InstagramInlineProfileLink;
-if (brandHandleSurface || surface === InstagramProfileLinkSurface.FooterHandle) {
+if (brandHandleSurface || surface === InstagramProfileLinkSurface.FOOTER_HANDLE) {
   Selected = InstagramBrandHandleLink;
 }
 ---

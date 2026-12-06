@@ -19,7 +19,7 @@ type FieldActionRowProperties = {
 
 const properties = Astro.props as FieldActionRowProperties;
 const Row =
-  properties.field === FieldActionRowField.Coupon
+  properties.field === FieldActionRowField.COUPON
     ? CouponFieldActionRow
     : CepFieldActionRow;
 ---

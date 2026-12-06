@@ -13,18 +13,18 @@ import { copy } from "#source/copy.ts";
   actionDisabledReason={copy.text.enterCouponToApplyToast}
   actionLabel={copy.text.applyCouponButton}
   actionSlot="coupon"
-  actionType={FieldActionRowActionType.Button}
-  field={FieldActionRowField.Coupon}
-  scope={FieldActionRowScope.Page}
+  actionType={FieldActionRowActionType.BUTTON}
+  field={FieldActionRowField.COUPON}
+  scope={FieldActionRowScope.PAGE}
 />
 <form class="freight" data-part="freight-page">
   <FieldActionRow
     actionDescribedBy="page-freight-reason"
     actionDisabledReason={copy.text.enterZipToCalculateToast}
     actionLabel={copy.text.calculateShippingButton}
-    actionType={FieldActionRowActionType.Submit}
-    field={FieldActionRowField.Cep}
-    scope={FieldActionRowScope.Page}
+    actionType={FieldActionRowActionType.SUBMIT}
+    field={FieldActionRowField.CEP}
+    scope={FieldActionRowScope.PAGE}
   />
   <p class="freight-result" id="freight-page-result" role="status"></p>
 </form>

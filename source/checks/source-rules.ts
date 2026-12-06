@@ -68,7 +68,6 @@ import {
   socialMarkupProblems,
   whatsAppOutlineGlyphProblems,
 } from "#source/checks/social-markup-rules.ts";
-import { stickerProblems } from "#source/checks/sticker-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
 import { svgMarkupProblems } from "#source/checks/svg-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
@@ -101,7 +100,6 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...socialMarkupProblems(root));
   problems.push(...whatsAppColorProblems(root));
   problems.push(...whatsAppOutlineGlyphProblems(root));
-  problems.push(...stickerProblems(root));
   problems.push(...svgMarkupProblems(root));
   problems.push(...productIdentifierProblems(root));
   problems.push(...layoutProblems(root));

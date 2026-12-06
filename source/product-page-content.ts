@@ -174,6 +174,6 @@ export const productPageContentById = {
     imageAltKey: "ziplockBagImageAlt",
     imageSrc: "/assets/products/11-ziplock.svg",
     includesDetailKey: "ziplockBagIncludesDetail",
-    titleKey: "ziplockBagEmoji",
+    titleKey: "ziplockBagLabel",
   },
 } satisfies Record<ProductId, ProductPageContent>;

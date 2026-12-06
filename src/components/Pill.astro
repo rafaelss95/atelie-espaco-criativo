@@ -2,14 +2,25 @@
 import type { Component } from "astro";
 
 type Props = {
-  icon: Component;
+  dataFilter?: string;
+  icon: Component | string;
+  interactive?: boolean;
   label: string;
+  selected?: boolean;
 };
 
-const { icon, label } = Astro.props;
+const { dataFilter, icon, interactive = false, label, selected = false } = Astro.props;
+const Element = interactive ? "button" : "span";
 const Icon = icon;
 ---
-<span class="pill">
-  <Icon />
+<Element
+  aria-selected={interactive ? selected : undefined}
+  class="pill"
+  data-active={selected ? "" : undefined}
+  data-filter={dataFilter}
+  role={interactive ? "tab" : undefined}
+  type={interactive ? "button" : undefined}
+>
+  {typeof icon === "string" ? <span aria-hidden="true">{icon}</span> : <Icon kind={dataFilter || ""} />}
   <span class="pill-label">{label}</span>
-</span>
+</Element>

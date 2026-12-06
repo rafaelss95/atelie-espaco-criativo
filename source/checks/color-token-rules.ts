@@ -93,9 +93,6 @@ function isAllowedHexLine(relativePath: string, line: string): boolean {
   if (relativePath === "source/checks/color-token-rules.ts") {
     return true;
   }
-  if (relativePath === "source/color-picker-presets.ts") {
-    return true;
-  }
   if (relativePath === "source/copy.ts" && /Hex:\s*"#/u.test(line)) {
     return true;
   }

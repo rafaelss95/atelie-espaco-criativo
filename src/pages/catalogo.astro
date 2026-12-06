@@ -2,12 +2,13 @@
 import SiteNavigation from "#components/SiteNavigation.astro";
 import { Image } from "astro:assets";
 import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
-import CatalogProductColorPicker from "#components/CatalogProductColorPicker.astro";
 import MobileFloatChrome from "#components/MobileFloatChrome.astro";
 import CartPanel from "#components/CartPanel.astro";
 import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
 import SiteFooter from "#components/SiteFooter.astro";
 import BrandLockup from "#components/BrandLockup.astro";
+import Card from "#components/Card.astro";
+import CatalogFilterIcon from "#components/CatalogFilterIcon.astro";
 import ShopeeSealLink from "#components/ShopeeSealLink.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
@@ -16,12 +17,17 @@ import { CatalogCategoryId } from "#source/catalog-categories.ts";
 import { catalogProductCardCount } from "#source/catalog.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
 import ProductSpecListItem from "#components/ProductSpecListItem.astro";
+import ProductBadge from "#components/ProductBadge.astro";
 import { copy } from "#source/copy.ts";
-import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
+import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
+import { HeadingLevel } from "#source/heading-level.ts";
+import { ProductBadgeIconKind } from "#source/product-badge-icon.ts";
 import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
 import { whatsappMeHref, whatsappSiteOrderHref } from "#source/store.ts";
 import Pill from "#components/Pill.astro";
 import PillIconSparkle from "#components/PillIconSparkle.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import Section from "#components/Section.astro";
 
 function filterChipParts(label: string) {
   const spaceIndex = label.indexOf(" ");
@@ -43,12 +49,12 @@ const assemblyFilter = filterChipParts(copy.text.assemblyKitCategoryFilter);
 const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
 ---
 <ShopLayout
-  canonical={copy.pages["catalog"].canonical}
+  canonical={copy.pages.catalog.canonical}
   clientScript={true}
-  description={copy.pages["catalog"].description}
-  image={copy.pages["catalog"].image}
-  robots={copy.pages["catalog"].robots}
-  title={copy.pages["catalog"].title}
+  description={copy.pages.catalog.description}
+  image={copy.pages.catalog.image}
+  robots={copy.pages.catalog.robots}
+  title={copy.pages.catalog.title}
 >
   <div aria-hidden="true" class="season">
     <div class="season-garland"></div>
@@ -58,7 +64,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
   </a>
   <header class="header">
     <div class="wrap" data-region="navigation">
-      <BrandLockup surface={BrandLockupSurface.Header} />
+      <BrandLockup surface={BrandLockupSurface.HEADER} />
       <div class="navigation-end">
         <span aria-controls="site-navigation" hidden=""></span>
         <SiteNavigation catalogIsCurrent />
@@ -84,7 +90,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <WhatsAppButton
             ariaLabel={copy.text.orderOnWhatsAppNavButton}
             href={whatsappSiteOrderHref()}
-            layout={WhatsAppButtonLayout.COMPACT}
+            layout={WhatsAppButtonLayoutType.COMPACT}
           />
           <CartHeaderIconButton />
         </div>
@@ -92,100 +98,28 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
     </div>
   </header>
   <main class="wrap" id="content">
-    <section class="products-section" data-animate="" data-part="products">
-      <div class="section-head">
-        <div>
-          <Pill icon={PillIconSparkle} label={copy.text.forThePartyPill} />
-          <h1>{copy.text.catalogNavLabel}</h1>
-          <p>{copy.pages.catalog.description}</p>
-        </div>
-      </div>
+    <Section class="products-section" data-animate="" data-part="products">
+      <SectionHeading
+        heading={copy.text.catalogNavLabel}
+        headingLevel={HeadingLevel.H1}
+        icon={PillIconSparkle}
+        label={copy.text.forThePartyPill}
+      />
+      <p class="section-description">{copy.pages.catalog.description}</p>
       <div
         aria-label={copy.text.filterProductsByCategoryAriaLabel}
         class="filter-bar"
         role="tablist"
       >
-        <button
-          aria-selected="true"
-          class="filter-chip"
-          data-active=""
-          data-filter="todos"
-          role="tab"
-          type="button"
-        >
-          <span aria-hidden="true" class="filter-chip-icon">
-            {copy.text.filterAllProductsIcon}
-          </span>
-          <span class="filter-chip-label">
-            {copy.text.filterAllProductsShort} ({catalogProductCardCount})
-          </span>
-          <span data-part="filter-count" hidden="">
-            {catalogProductCardCount}
-          </span>
-        </button>
-        <button
-          aria-selected="false"
-          class="filter-chip"
-          data-filter="aniversario"
-          role="tab"
-          type="button"
-        >
-          <span aria-hidden="true" class="filter-chip-icon">
-            {birthdayFilter.icon}
-          </span>
-          <span class="filter-chip-label">{birthdayFilter.text}</span>
-        </button>
-        <button
-          aria-selected="false"
-          class="filter-chip"
-          data-filter="batizado"
-          role="tab"
-          type="button"
-        >
-          <span aria-hidden="true" class="filter-chip-icon">
-            {baptismFilter.icon}
-          </span>
-          <span class="filter-chip-label">{baptismFilter.text}</span>
-        </button>
-        <button
-          aria-selected="false"
-          class="filter-chip"
-          data-filter="cha-revelacao"
-          role="tab"
-          type="button"
-        >
-          <span aria-hidden="true" class="filter-chip-icon">
-            {genderRevealFilter.icon}
-          </span>
-          <span class="filter-chip-label">{genderRevealFilter.text}</span>
-        </button>
-        <button
-          aria-selected="false"
-          class="filter-chip"
-          data-filter="kit-montagem"
-          role="tab"
-          type="button"
-        >
-          <span aria-hidden="true" class="filter-chip-icon">
-            {assemblyFilter.icon}
-          </span>
-          <span class="filter-chip-label">{assemblyFilter.text}</span>
-        </button>
-        <button
-          aria-selected="false"
-          class="filter-chip"
-          data-filter={CatalogCategoryId.Keepsakes}
-          role="tab"
-          type="button"
-        >
-          <span aria-hidden="true" class="filter-chip-icon">
-            {keepsakesFilter.icon}
-          </span>
-          <span class="filter-chip-label">{keepsakesFilter.text}</span>
-        </button>
+        <Pill dataFilter="todos" icon={CatalogFilterIcon} interactive label={copy.text.filterAllProductsShort + " (" + catalogProductCardCount + ")"} selected />
+        <Pill dataFilter="aniversario" icon={CatalogFilterIcon} interactive label={birthdayFilter.text} />
+        <Pill dataFilter="batizado" icon={CatalogFilterIcon} interactive label={baptismFilter.text} />
+        <Pill dataFilter="cha-revelacao" icon={CatalogFilterIcon} interactive label={genderRevealFilter.text} />
+        <Pill dataFilter="kit-montagem" icon={CatalogFilterIcon} interactive label={assemblyFilter.text} />
+        <Pill dataFilter={CatalogCategoryId.KEEPSAKES} icon={CatalogFilterIcon} interactive label={keepsakesFilter.text} />
       </div>
       <div class="products-grid">
-        <article
+        <Card as="article"
           class="product-card"
           data-category="aniversario"
           data-page="produtos/kit-festa-luxo-meninas.html?genero=meninas"
@@ -203,7 +137,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -253,8 +186,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
           data-category="aniversario"
           data-page="produtos/kit-sacolinhas-meninas.html?genero=meninas"
@@ -271,7 +204,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -321,8 +253,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
           data-category="aniversario"
           data-page="produtos/kit-festa-aventura-meninos.html?genero=meninos"
@@ -340,7 +272,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -390,8 +321,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
           data-category="aniversario"
           data-page="produtos/combo-mesa-meninos.html?genero=meninos"
@@ -408,7 +339,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -458,8 +388,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
           data-category="batizado"
           data-page="produtos/kit-lembrancinhas-batizado.html"
@@ -478,7 +408,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -528,8 +457,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
           data-category="batizado"
           data-page="produtos/caixa-padrinhos-batizado.html"
@@ -547,7 +476,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -597,8 +525,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
           data-category="cha-revelacao"
           data-page="produtos/kit-cha-revelacao.html"
@@ -618,7 +546,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -668,8 +595,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
           data-category="kit-montagem"
           data-page="produtos/kit-montagem-facil.html"
@@ -677,7 +604,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         >
           <div class="product-thumb" data-theme="kit">
             <span class="product-badge">
-              {copy.text.assemblyKitCategoryEmoji}
+              <ProductBadge icon={ProductBadgeIconKind.ASSEMBLY} label={copy.text.assemblyKitCategoryLabel} />
             </span>
             <Image
               alt={copy.text.designOption2ShowcaseIllustrationAlt}
@@ -689,7 +616,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -739,15 +665,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
           data-category="kit-montagem"
           data-page="produtos/super-kit-festa.html"
           data-part="super-party-kit"
         >
           <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.superPartyEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.SUPER_PARTY} label={copy.text.superPartyLabel} />
             <Image
               alt={copy.text.superPartyKitImageAlt}
               class="product-art"
@@ -758,7 +684,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -816,15 +741,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
+          data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/kit-cineminha.html"
           data-part="mini-cinema-kit"
         >
           <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.movieNightEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.MOVIE_NIGHT} label={copy.text.movieNightLabel} />
             <Image
               alt={copy.text.movieNightKitImageAlt}
               class="product-art"
@@ -835,7 +760,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -885,15 +809,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
+          data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/saquinho-ziplock.html?genero=meninas"
           data-part="ziplock-bag"
         >
           <div class="product-thumb" data-theme="girls">
-            <span class="product-badge">{copy.text.ziplockBagEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.ZIPLOCK} label={copy.text.ziplockBagLabel} />
             <Image
               alt={copy.text.ziplockBagImageAlt}
               class="product-art"
@@ -904,12 +828,11 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
                 <a href="/produtos/saquinho-ziplock.html?genero=meninas">
-                  {copy.text.ziplockBagEmoji}
+                  {copy.text.ziplockBagLabel}
                 </a>
               </h2>
               <p class="product-link">
@@ -954,15 +877,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
+          data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/lousa-magica.html?genero=meninos"
           data-part="magic-slate"
         >
           <div class="product-thumb" data-theme="boys">
-            <span class="product-badge">{copy.text.magicSlateEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.MAGIC_SLATE} label={copy.text.magicSlateLabel} />
             <Image
               alt={copy.text.magicSlateImageAlt}
               class="product-art"
@@ -973,7 +896,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -1023,15 +945,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
+          data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/tubete.html"
           data-part="party-tube"
         >
           <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.tubeEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.TUBE} label={copy.text.tubeLabel} />
             <Image
               alt={copy.text.tubeImageAlt}
               class="product-art"
@@ -1042,7 +964,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -1085,15 +1006,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
+          data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/cofrinho.html"
           data-part="piggy-bank"
         >
           <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.piggyBankEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.PIGGY_BANK} label={copy.text.piggyBankLabel} />
             <Image
               alt={copy.text.piggyBankImageAlt}
               class="product-art"
@@ -1104,7 +1025,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -1151,15 +1071,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
+          data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/kit-de-colorir.html"
           data-part="coloring-kit"
         >
           <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.coloringKitEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.COLORING} label={copy.text.coloringKitLabel} />
             <Image
               alt={copy.text.coloringKitImageAlt}
               class="product-art"
@@ -1170,7 +1090,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -1220,15 +1139,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
+          data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/kit-diversao-balde.html?genero=meninos"
           data-part="bucket-kit"
         >
           <div class="product-thumb" data-theme="boys">
-            <span class="product-badge">{copy.text.bucketFunEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.BUCKET} label={copy.text.bucketFunLabel} />
             <Image
               alt={copy.text.bucketFunKitImageAlt}
               class="product-art"
@@ -1239,7 +1158,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -1289,15 +1207,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
+          data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/caixinhas.html?genero=meninas"
           data-part="small-boxes"
         >
           <div class="product-thumb" data-theme="girls">
-            <span class="product-badge">{copy.text.littleBoxesEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.LITTLE_BOXES} label={copy.text.littleBoxesLabel} />
             <Image
               alt={copy.text.littleBoxesImageAlt}
               class="product-art"
@@ -1308,7 +1226,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
             />
             <span aria-hidden="true" class="catalog-tint"></span>
           </div>
-          <CatalogProductColorPicker />
           <div class="product-body">
             <div>
               <h2>
@@ -1358,15 +1275,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
-        <article
+        </Card>
+        <Card as="article"
           class="product-card"
-          data-category={CatalogCategoryId.Keepsakes}
+          data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/filtros-instagram.html"
           data-part="instagram-filters"
         >
           <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">{copy.text.instagramFiltersEmoji}</span>
+            <ProductBadge icon={ProductBadgeIconKind.INSTAGRAM} label={copy.text.instagramFiltersLabel} />
             <Image
               alt={copy.text.instagramFilterProductTitle}
               class="product-art"
@@ -1426,9 +1343,9 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </article>
+        </Card>
       </div>
-    </section>
+    </Section>
   </main>
   <SiteFooter />
   <CartPanel />

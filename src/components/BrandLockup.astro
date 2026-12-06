@@ -9,7 +9,7 @@ type BrandLockupProperties = {
 };
 
 const { surface } = Astro.props as BrandLockupProperties;
-const headerSurface = surface === BrandLockupSurface.Header;
+const headerSurface = surface === BrandLockupSurface.HEADER;
 ---
 <div class="brand-lockup" data-surface={surface}>
   <a
@@ -26,8 +26,8 @@ const headerSurface = surface === BrandLockupSurface.Header;
   <InstagramProfileLink
     surface={
       headerSurface
-        ? InstagramProfileLinkSurface.BrandHandle
-        : InstagramProfileLinkSurface.FooterHandle
+        ? InstagramProfileLinkSurface.BRAND_HANDLE
+        : InstagramProfileLinkSurface.FOOTER_HANDLE
     }
   />
 </div>

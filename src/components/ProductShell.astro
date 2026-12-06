@@ -10,7 +10,7 @@ import ShopeeSealLink from "#components/ShopeeSealLink.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
 import { copy } from "#source/copy.ts";
 import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
-import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
+import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
 import { whatsappSiteOrderHref } from "#source/store.ts";
 ---
 <a class="skip-link" href="#content">
@@ -18,7 +18,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
 </a>
 <header class="header">
   <div class="wrap" data-region="navigation">
-    <BrandLockup surface={BrandLockupSurface.Header} />
+    <BrandLockup surface={BrandLockupSurface.HEADER} />
     <div class="navigation-end">
       <span aria-controls="site-navigation" hidden=""></span>
       <SiteNavigation catalogIsCurrent />
@@ -44,7 +44,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
         <WhatsAppButton
           ariaLabel={copy.text.orderOnWhatsAppNavButton}
           href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayout.COMPACT}
+          layout={WhatsAppButtonLayoutType.COMPACT}
         />
         <CartHeaderIconButton />
       </div>

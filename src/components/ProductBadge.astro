@@ -1,0 +1,24 @@
+---
+import { ProductBadgeIconKind } from "#source/product-badge-icon.ts";
+
+type Props = {
+  icon: ProductBadgeIconKind;
+  label: string;
+};
+
+const { icon, label } = Astro.props;
+const iconLabel = {
+  [ProductBadgeIconKind.ASSEMBLY]: "✂️",
+  [ProductBadgeIconKind.BUCKET]: "🪣",
+  [ProductBadgeIconKind.COLORING]: "🖍️",
+  [ProductBadgeIconKind.INSTAGRAM]: "📷",
+  [ProductBadgeIconKind.LITTLE_BOXES]: "📦",
+  [ProductBadgeIconKind.MAGIC_SLATE]: "✏️",
+  [ProductBadgeIconKind.MOVIE_NIGHT]: "🎬",
+  [ProductBadgeIconKind.PIGGY_BANK]: "🐷",
+  [ProductBadgeIconKind.SUPER_PARTY]: "🎉",
+  [ProductBadgeIconKind.TUBE]: "🎉",
+  [ProductBadgeIconKind.ZIPLOCK]: "🎁",
+}[icon];
+---
+<span class="product-badge"><span aria-hidden="true">{iconLabel}</span>{label}</span>

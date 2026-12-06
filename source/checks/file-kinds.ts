@@ -2,17 +2,17 @@ import { basename, extname } from "node:path";
 import ts from "typescript";
 
 export enum FileKind {
-  Astro = "astro",
-  Cjs = "cjs",
-  Css = "css",
-  Html = "html",
-  JavaScript = "javascript",
-  Json = "json",
-  Markdown = "markdown",
-  Mjs = "mjs",
-  Tsx = "tsx",
-  TypeScript = "typescript",
-  Workflow = "workflow",
+  ASTRO = "astro",
+  CJS = "cjs",
+  CSS = "css",
+  HTML = "html",
+  JAVA_SCRIPT = "javascript",
+  JSON = "json",
+  MARKDOWN = "markdown",
+  MJS = "mjs",
+  TSX = "tsx",
+  TYPE_SCRIPT = "typescript",
+  WORKFLOW = "workflow",
 }
 
 export const ASTRO_EXTENSION = ".astro";

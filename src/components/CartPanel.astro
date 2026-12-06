@@ -3,7 +3,7 @@ import DisabledTooltip from "#components/DisabledTooltip.astro";
 import FieldActionRow from "#components/FieldActionRow.astro";
 import IconButton from "#components/IconButton.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
-import { WhatsAppButtonLayout } from "#source/whatsapp-button-layout.ts";
+import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
 import {
   FieldActionRowActionType,
   FieldActionRowField,
@@ -76,18 +76,18 @@ import { copy } from "#source/copy.ts";
           actionDisabledReason={copy.text.enterCouponToApplyToast}
           actionLabel={copy.text.applyCouponButton}
           actionSlot="coupon"
-          actionType={FieldActionRowActionType.Button}
-          field={FieldActionRowField.Coupon}
-          scope={FieldActionRowScope.Cart}
+          actionType={FieldActionRowActionType.BUTTON}
+          field={FieldActionRowField.COUPON}
+          scope={FieldActionRowScope.CART}
         />
         <form class="freight" data-part="freight-form">
           <FieldActionRow
             actionDescribedBy="cart-freight-reason"
             actionDisabledReason={copy.text.enterZipToCalculateToast}
             actionLabel={copy.text.calculateShippingButton}
-            actionType={FieldActionRowActionType.Submit}
-            field={FieldActionRowField.Cep}
-            scope={FieldActionRowScope.Cart}
+            actionType={FieldActionRowActionType.SUBMIT}
+            field={FieldActionRowField.CEP}
+            scope={FieldActionRowScope.CART}
           />
           <p class="freight-result" id="freight-result" role="status"></p>
         </form>
@@ -98,7 +98,7 @@ import { copy } from "#source/copy.ts";
           reason={copy.text.nothingInCartToSendToast}
         >
           <WhatsAppButton
-            layout={WhatsAppButtonLayout.EXPANDED}
+            layout={WhatsAppButtonLayoutType.EXPANDED}
             partId="cart-send"
             slotName="send"
           />

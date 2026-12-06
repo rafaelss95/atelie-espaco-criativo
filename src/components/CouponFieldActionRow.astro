@@ -23,7 +23,7 @@ const {
   actionType,
   scope,
 } = Astro.props as CouponFieldActionRowProperties;
-const isCart = scope === FieldActionRowScope.Cart;
+const isCart = scope === FieldActionRowScope.CART;
 const inputDataPart = isCart ? "cart-coupon" : undefined;
 ---
 <div class="field-action-row" data-field-action="coupon">

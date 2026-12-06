@@ -15,59 +15,52 @@ export type EasyAssemblyMixLine = {
 
 export type KitMixDefinition = KitPieceMix | EasyAssemblyMixLine;
 
-const MIX_PART_WEIGHT_FIVE = 5;
-const MIX_PART_WEIGHT_SIX = 6;
-const MIX_PART_WEIGHT_TEN = 10;
-const MIX_REFERENCE_TOTAL_FIFTEEN = 15;
-const MIX_REFERENCE_TOTAL_TWENTY = 20;
-const MIX_REFERENCE_TOTAL_THIRTY = 30;
-const MIX_REFERENCE_TOTAL_FIFTY = 50;
 const LUXURY_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: MIX_PART_WEIGHT_FIVE },
-    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: MIX_PART_WEIGHT_FIVE },
-    { pluralName: "Sushi", singularName: "Sushi", weight: MIX_PART_WEIGHT_FIVE },
+    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: 5 },
+    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: 5 },
+    { pluralName: "Sushi", singularName: "Sushi", weight: 5 },
     {
       pluralName: "Porta‑Bis Duplo",
       singularName: "Porta‑Bis Duplo",
-      weight: MIX_PART_WEIGHT_FIVE,
+      weight: 5,
     },
   ],
-  referenceTotal: MIX_REFERENCE_TOTAL_TWENTY,
+  referenceTotal: 20,
 };
 
 const ADVENTURE_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: MIX_PART_WEIGHT_FIVE },
-    { pluralName: "Cone/Pirâmide", singularName: "Cone/Pirâmide", weight: MIX_PART_WEIGHT_FIVE },
-    { pluralName: "Maletinhas", singularName: "Maletinha", weight: MIX_PART_WEIGHT_FIVE },
-    { pluralName: "Cubos 3D", singularName: "Cubo 3D", weight: MIX_PART_WEIGHT_FIVE },
+    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: 5 },
+    { pluralName: "Cone/Pirâmide", singularName: "Cone/Pirâmide", weight: 5 },
+    { pluralName: "Maletinhas", singularName: "Maletinha", weight: 5 },
+    { pluralName: "Cubos 3D", singularName: "Cubo 3D", weight: 5 },
   ],
-  referenceTotal: MIX_REFERENCE_TOTAL_TWENTY,
+  referenceTotal: 20,
 };
 
 const TABLE_COMBO_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Milk", singularName: "Milk", weight: MIX_PART_WEIGHT_SIX },
-    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: MIX_PART_WEIGHT_SIX },
-    { pluralName: "Hexagonais", singularName: "Hexagonal", weight: MIX_PART_WEIGHT_SIX },
-    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: MIX_PART_WEIGHT_SIX },
-    { pluralName: "Porta‑Tubete", singularName: "Porta‑Tubete", weight: MIX_PART_WEIGHT_SIX },
+    { pluralName: "Milk", singularName: "Milk", weight: 6 },
+    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: 6 },
+    { pluralName: "Hexagonais", singularName: "Hexagonal", weight: 6 },
+    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: 6 },
+    { pluralName: "Porta‑Tubete", singularName: "Porta‑Tubete", weight: 6 },
   ],
-  referenceTotal: MIX_REFERENCE_TOTAL_THIRTY,
+  referenceTotal: 30,
 };
 
 const BAPTISM_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Caixas Anjinho", singularName: "Caixa Anjinho", weight: MIX_PART_WEIGHT_FIVE },
-    { pluralName: "Caixas Capela", singularName: "Caixa Capela", weight: MIX_PART_WEIGHT_FIVE },
+    { pluralName: "Caixas Anjinho", singularName: "Caixa Anjinho", weight: 5 },
+    { pluralName: "Caixas Capela", singularName: "Caixa Capela", weight: 5 },
     {
       pluralName: "Porta‑Amêndoas/Bem‑Casado",
       singularName: "Porta‑Amêndoas/Bem‑Casado",
-      weight: MIX_PART_WEIGHT_FIVE,
+      weight: 5,
     },
   ],
-  referenceTotal: MIX_REFERENCE_TOTAL_FIFTEEN,
+  referenceTotal: 15,
 };
 
 const GENDER_REVEAL_MIX: KitPieceMix = {
@@ -75,26 +68,26 @@ const GENDER_REVEAL_MIX: KitPieceMix = {
     {
       pluralName: "caixas temáticas Menina",
       singularName: "caixa temática Menina",
-      weight: MIX_PART_WEIGHT_TEN,
+      weight: 10,
     },
     {
       pluralName: "caixas temáticas Menino",
       singularName: "caixa temática Menino",
-      weight: MIX_PART_WEIGHT_TEN,
+      weight: 10,
     },
   ],
-  referenceTotal: MIX_REFERENCE_TOTAL_TWENTY,
+  referenceTotal: 20,
 };
 
 const SUPER_PARTY_MIX: KitPieceMix = {
   parts: [
-    { pluralName: "Milk", singularName: "Milk", weight: MIX_PART_WEIGHT_TEN },
-    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: MIX_PART_WEIGHT_TEN },
-    { pluralName: "Sushi", singularName: "Sushi", weight: MIX_PART_WEIGHT_TEN },
-    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: MIX_PART_WEIGHT_TEN },
-    { pluralName: "Porta‑Bis", singularName: "Porta‑Bis", weight: MIX_PART_WEIGHT_TEN },
+    { pluralName: "Milk", singularName: "Milk", weight: 10 },
+    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: 10 },
+    { pluralName: "Sushi", singularName: "Sushi", weight: 10 },
+    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: 10 },
+    { pluralName: "Porta‑Bis", singularName: "Porta‑Bis", weight: 10 },
   ],
-  referenceTotal: MIX_REFERENCE_TOTAL_FIFTY,
+  referenceTotal: 50,
 };
 
 export const kitMixByProductName: Record<string, KitMixDefinition> = {

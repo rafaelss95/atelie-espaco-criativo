@@ -1,0 +1,27 @@
+---
+import type { Component } from "astro";
+import Pill from "#components/Pill.astro";
+import { HeadingLevel } from "#source/heading-level.ts";
+import { SectionHeadingVariant } from "#source/section-heading-variant.ts";
+
+type Props = {
+  heading: string;
+  headingLevel?: HeadingLevel;
+  icon: Component | string;
+  label: string;
+  variant?: SectionHeadingVariant;
+};
+
+const {
+  heading,
+  headingLevel = HeadingLevel.H2,
+  icon,
+  label,
+  variant = SectionHeadingVariant.DEFAULT,
+} = Astro.props;
+const Heading = headingLevel;
+---
+<div class="section-head" data-variant={variant}>
+  <Pill icon={icon} label={label} />
+  <Heading>{heading}</Heading>
+</div>

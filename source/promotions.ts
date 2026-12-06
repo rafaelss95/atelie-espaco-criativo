@@ -3,33 +3,33 @@ import type { ProductId } from "#source/products.ts";
 const CENTS_PER_REAL = 100;
 
 export enum PromotionRuleType {
-  FixedAmount = "fixedAmount",
-  Percentage = "percentage",
+  FIXED_AMOUNT = "fixedAmount",
+  PERCENTAGE = "percentage",
 }
 
 export enum PromotionScopeKind {
-  All = "all",
-  AllExcept = "allExcept",
-  Categories = "categories",
-  Only = "only",
+  ALL = "all",
+  ALL_EXCEPT = "allExcept",
+  CATEGORIES = "categories",
+  ONLY = "only",
 }
 
 export type PromotionScopeAll = {
-  kind: PromotionScopeKind.All;
+  kind: PromotionScopeKind.ALL;
 };
 
 export type PromotionScopeAllExcept = {
-  kind: PromotionScopeKind.AllExcept;
+  kind: PromotionScopeKind.ALL_EXCEPT;
   productIds: readonly ProductId[];
 };
 
 export type PromotionScopeCategories = {
   categoryIds: readonly string[];
-  kind: PromotionScopeKind.Categories;
+  kind: PromotionScopeKind.CATEGORIES;
 };
 
 export type PromotionScopeOnly = {
-  kind: PromotionScopeKind.Only;
+  kind: PromotionScopeKind.ONLY;
   productIds: readonly ProductId[];
 };
 
@@ -67,13 +67,12 @@ export type ResolvedProductPrice = {
   finalPriceInReais: number;
 };
 
-const SITE_WIDE_DISCOUNT_PERCENT = 5;
 export const promotionRules: readonly PromotionRule[] = [
   {
     id: "site-wide-5",
-    scope: { kind: PromotionScopeKind.All },
-    type: PromotionRuleType.Percentage,
-    value: SITE_WIDE_DISCOUNT_PERCENT,
+    scope: { kind: PromotionScopeKind.ALL },
+    type: PromotionRuleType.PERCENTAGE,
+    value: 5,
   },
 ];
 
@@ -148,23 +147,27 @@ function ruleIsActive(rule: PromotionRule, at: Date): boolean {
 }
 
 function scopeMatches(scope: PromotionScope, product: PromotionProduct): boolean {
-  if (scope.kind === PromotionScopeKind.All) {
-    return true;
+  switch (scope.kind) {
+    case PromotionScopeKind.ALL: {
+      return true;
+    }
+    case PromotionScopeKind.ALL_EXCEPT: {
+      return !scope.productIds.includes(product.productId);
+    }
+    case PromotionScopeKind.CATEGORIES: {
+      return scope.categoryIds.includes(product.categoryId);
+    }
+    case PromotionScopeKind.ONLY: {
+      return scope.productIds.includes(product.productId);
+    }
   }
-  if (scope.kind === PromotionScopeKind.Only) {
-    return scope.productIds.includes(product.productId);
-  }
-  if (scope.kind === PromotionScopeKind.AllExcept) {
-    return !scope.productIds.includes(product.productId);
-  }
-  return scope.categoryIds.includes(product.categoryId);
 }
 
 const PERCENTAGE_DIVISOR = 100;
 
 function priceAfterRule(basePriceInReais: number, rule: PromotionRule): number {
   const next =
-    rule.type === PromotionRuleType.Percentage
+    rule.type === PromotionRuleType.PERCENTAGE
       ? basePriceInReais * (1 - rule.value / PERCENTAGE_DIVISOR)
       : basePriceInReais - rule.value;
   return roundReais(Math.max(0, next));

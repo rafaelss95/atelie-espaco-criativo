@@ -39,9 +39,9 @@ const colorPropertyNames = new Set([
 ]);
 
 enum FrameKind {
-  Conditional = "conditional",
-  Keyframes = "keyframes",
-  Rule = "rule",
+  CONDITIONAL = "conditional",
+  KEYFRAMES = "keyframes",
+  RULE = "rule",
 }
 
 type CompoundStep = {
@@ -347,8 +347,8 @@ function collectSelectors(text: string): readonly string[] {
       const parent = currentFrame(frames);
       const next = frameForPrelude(prelude, parent);
       if (
-        next === FrameKind.Rule &&
-        parent !== FrameKind.Keyframes &&
+        next === FrameKind.RULE &&
+        parent !== FrameKind.KEYFRAMES &&
         !prelude.startsWith("@") &&
         prelude.length > 0
       ) {
@@ -360,11 +360,11 @@ function collectSelectors(text: string): readonly string[] {
       frames.pop();
       buffer = "";
       continue;
-    } else if (character === ";" && currentFrame(frames) !== FrameKind.Rule) {
+    } else if (character === ";" && currentFrame(frames) !== FrameKind.RULE) {
       buffer = "";
       continue;
     }
-    if (currentFrame(frames) === FrameKind.Rule || currentFrame(frames) === FrameKind.Keyframes) {
+    if (currentFrame(frames) === FrameKind.RULE || currentFrame(frames) === FrameKind.KEYFRAMES) {
       continue;
     }
     buffer += character;
@@ -377,17 +377,17 @@ function frameForPrelude(prelude: string, parent: FrameKind | null): FrameKind {
     const separator = prelude.search(/[\s(]/u);
     const name = (separator === -1 ? prelude : prelude.slice(0, separator)).toLowerCase();
     if (name === "@keyframes") {
-      return FrameKind.Keyframes;
+      return FrameKind.KEYFRAMES;
     }
     if (name === "@font-face" || name === "@page") {
-      return FrameKind.Rule;
+      return FrameKind.RULE;
     }
-    return FrameKind.Conditional;
+    return FrameKind.CONDITIONAL;
   }
-  if (parent === FrameKind.Keyframes) {
-    return FrameKind.Rule;
+  if (parent === FrameKind.KEYFRAMES) {
+    return FrameKind.RULE;
   }
-  return FrameKind.Rule;
+  return FrameKind.RULE;
 }
 
 function currentFrame(frames: readonly FrameKind[]): FrameKind | null {

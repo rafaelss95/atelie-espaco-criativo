@@ -9,6 +9,7 @@ import {
 import type { HomeHighlightedProductId } from "#source/home-highlights.ts";
 import { productImageAssetById } from "#source/product-images.ts";
 import { productCanonicalPagePath } from "#source/products.ts";
+import Card from "#components/Card.astro";
 
 type HomeHighlightedProductCardProperties = {
   productId: HomeHighlightedProductId;
@@ -18,7 +19,8 @@ const { productId } = Astro.props as HomeHighlightedProductCardProperties;
 const title = copy.text[homeHighlightedProductTitleKey[productId]];
 const imageAlt = copy.text[homeHighlightedProductImageAltKey[productId]];
 ---
-<a
+<Card
+  as="a"
   class="home-kit"
   data-tone={homeHighlightedProductTone[productId]}
   href={productCanonicalPagePath(productId)}
@@ -31,4 +33,4 @@ const imageAlt = copy.text[homeHighlightedProductImageAltKey[productId]];
     width="560"
   />
   <b>{title}</b>
-</a>
+</Card>

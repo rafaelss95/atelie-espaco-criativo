@@ -1,17 +1,11 @@
 ---
 import ProductAddToCartButton from "#components/ProductAddToCartButton.astro";
 import ProductCouponFreightFields from "#components/ProductCouponFreightFields.astro";
-import ColorPicker from "#components/ColorPicker.astro";
 import PersonalizationPreview from "#components/PersonalizationPreview.astro";
 import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
 import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
 import ProductSpecListItem from "#components/ProductSpecListItem.astro";
 import ProductSpecListItemWithWhatsapp from "#components/ProductSpecListItemWithWhatsapp.astro";
-import {
-  colorPickerBackgroundSwatches,
-  colorPickerSwatches,
-  ColorPickerPreset,
-} from "#source/color-picker-presets.ts";
 import { copy } from "#source/copy.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
 import {
@@ -147,28 +141,6 @@ const DifferentialSpecListItem =
           </label>
         </div>
       </fieldset>
-      <div class="background-field">
-        <p class="color-field-label">{copy.text.backgroundColorLabel}</p>
-        <ColorPicker
-          ariaLabel={copy.text.backgroundColorLabel}
-          customInputAriaLabel={copy.text.customBackgroundColorLabel}
-          defaultHex={copy.text.defaultPrimaryColorHex}
-          preset={ColorPickerPreset.ProductBackground}
-          swatches={colorPickerBackgroundSwatches}
-        />
-        <input name="person-background" type="hidden" value="" />
-      </div>
-      <div class="color-field">
-        <p class="color-field-label">{copy.text.primaryColorLabel}</p>
-        <ColorPicker
-          ariaLabel={copy.text.primaryColorLabel}
-          customInputAriaLabel={copy.text.customColorOption}
-          customInputName="person-color"
-          defaultHex={copy.text.defaultPrimaryColorHex}
-          preset={ColorPickerPreset.ProductPrimary}
-          swatches={colorPickerSwatches}
-        />
-      </div>
       <div class="person-identity">
         <label class="float-field">
           <input

@@ -30,11 +30,6 @@ export function catalogProblems(root: string): readonly string[] {
       `${catalogPagePath} must not use the static filter label copy.text.allProductsFilterCount`,
     );
   }
-  if (text.includes("catalog-swatch") || text.includes('class="catalog-colors"')) {
-    problems.push(
-      `${catalogPagePath} must use CatalogProductColorPicker instead of inline catalog swatches`,
-    );
-  }
   const cardParts = [
     ...text.matchAll(/<article\s+class="product-card"[\s\S]*?data-part="([^"]+)"/gu),
   ].map((match) => match[1]);

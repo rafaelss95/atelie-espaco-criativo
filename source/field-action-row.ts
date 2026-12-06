@@ -1,14 +1,14 @@
 export enum FieldActionRowActionType {
-  Button = "button",
-  Submit = "submit",
+  BUTTON = "button",
+  SUBMIT = "submit",
 }
 
 export enum FieldActionRowField {
-  Cep = "cep",
-  Coupon = "coupon",
+  CEP = "cep",
+  COUPON = "coupon",
 }
 
 export enum FieldActionRowScope {
-  Cart = "cart",
-  Page = "page",
+  CART = "cart",
+  PAGE = "page",
 }

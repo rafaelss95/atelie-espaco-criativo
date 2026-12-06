@@ -25,20 +25,8 @@ import {
 import { parsePiecePriceAttribute, piecePriceByProductId } from "#source/product-pricing.ts";
 import { productIdForRouteSlug } from "#source/products.ts";
 import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
-import {
-  STICKER_PAINT_PROPERTIES,
-  STICKER_TONE_HEX,
-  nextStickerInstanceSuffix,
-  resolveStickerPaintColor,
-  stickerAssetPath,
-  stickerColorControlKey,
-  stickerGraphicClass,
-  stickerRasterKey,
-  uniquifyStickerSvgIds,
-} from "#source/stickers.ts";
 import { store } from "#source/store.ts";
 
-const ACTIONS_BELOW_LIMIT_IN_PERCENT = 26;
 const ART_LABEL_VERTICAL_RATIO = 0.82;
 const ART_FALLBACK_X_IN_PIXELS = 72;
 const ART_FALLBACK_Y_IN_PIXELS = 120;
@@ -53,7 +41,6 @@ const BAHIA_LOW_FREIGHT = 26;
 const BAHIA_POSTAL_MAXIMUM = 48_999_999;
 const BAHIA_POSTAL_MINIMUM = 40_000_000;
 const BLUE_CHANNEL_START = 4;
-const BLUE_HUE_IN_DEGREES = 202;
 const BULK_PACK_QUANTITY = 100;
 const CART_CLOSE_FALLBACK_IN_MILLISECONDS = 700;
 const CART_ROW_STAGGER_IN_MILLISECONDS = 45;
@@ -71,22 +58,13 @@ const CENTRAL_POSTAL_MINIMUM = 70_000_000;
 const CENTS_PER_REAL = 100;
 const CENT_DIGIT_COUNT = 2;
 const CHROMA_HALF_DIVISOR = 2;
-const COARSE_NUDGE_IN_PERCENT = 5;
 const COLOR_CHANNEL_MAXIMUM = 255;
 const COPY_NOTICE_DURATION_IN_MILLISECONDS = 1600;
 const COUPON_CODE_LENGTH = 24;
 const COUPON_FEEDBACK_DELAY_IN_MILLISECONDS = 420;
 const DATE_PART_DIGIT_COUNT = 2;
 const DISCOUNT_RATE_IN_PERCENT = 95;
-const DOWNLOAD_URL_REVOKE_DELAY_IN_MILLISECONDS = 1000;
-const DRAG_CLICK_LOCK_IN_MILLISECONDS = 450;
-const TOUCH_DRAG_HOLD_IN_MILLISECONDS = 180;
-const DRAG_PREVIEW_FALLBACK_IN_PIXELS = 48;
-const DRAG_START_SLOP_IN_PIXELS = 3;
-const FALLBACK_LINE_WIDTH_IN_PIXELS = 2;
 const FILTER_CARD_STAGGER_IN_MILLISECONDS = 55;
-const FINE_NUDGE_IN_PERCENT = 1.5;
-const FIXED_TIP_GAP_IN_PIXELS = 10;
 const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 1;
 const FOOTER_SCROLL_GAP_IN_PIXELS = 72;
 const SCROLL_END_TAIL_GAP_IN_PIXELS = 8;
@@ -101,8 +79,6 @@ const FLY_MINIMUM_SIZE_IN_PIXELS = 2;
 const FLY_TO_CART_DURATION_IN_MILLISECONDS = 980;
 const FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS = 900;
 const FULL_CIRCLE_IN_DEGREES = 360;
-const GOLD_HUE_IN_DEGREES = 39;
-const GREEN_HUE_IN_DEGREES = 152;
 const GREEN_HUE_MAXIMUM_IN_DEGREES = 165;
 const GREEN_HUE_MINIMUM_IN_DEGREES = 70;
 const HEX_COLOR_LENGTH = 6;
@@ -118,35 +94,24 @@ const HUE_RED_LIMIT = 2;
 const HUE_SECTOR_COUNT = 6;
 const HUE_YELLOW_LIMIT = 3;
 const LARGE_PACK_QUANTITY = 50;
-const LAST_ZONE_INDEX = 2;
 const LIGHTNESS_DIVISOR = 2;
 const LIGHTNESS_MIDPOINT = 0.5;
 const LIGHTNESS_SCALE = 2;
-const LILAC_HUE_IN_DEGREES = 270;
 const MAXIMUM_DAY = 31;
 const MAXIMUM_ITEM_QUANTITY = 99;
 const MAXIMUM_MONTH = 12;
-const MAXIMUM_STICKER_SCALE = 2;
 const MEDIA_HAVE_CURRENT_DATA = 2;
 const MEDIUM_PACK_QUANTITY = 25;
 const MINAS_HIGH_FREIGHT = 60;
 const MINAS_LOW_FREIGHT = 34;
 const MINAS_POSTAL_MAXIMUM = 39_999_999;
 const MINAS_POSTAL_MINIMUM = 30_000_000;
-const MINIMUM_ART_SIZE_IN_PIXELS = 2;
-const MINIMUM_RASTER_SIZE_IN_PIXELS = 2;
-const MINIMUM_STICKER_SCALE = 0.5;
 const MONTH_SLICE_END = 4;
-const NEAR_ITEM_SPAN_RATIO = 0.1;
-const NEUTRAL_SATURATION = 0.14;
 const NORTHEAST_HIGH_FREIGHT = 52;
 const NORTHEAST_LOW_FREIGHT = 30;
 const NORTHEAST_POSTAL_MAXIMUM = 59_999_999;
 const NORTHEAST_POSTAL_MINIMUM = 50_000_000;
-const OVERLAP_GAP_IN_PIXELS = -6;
-const OVERLAP_SHARE = 0.18;
 const PAGE_TIP_GAP_IN_PIXELS = 10;
-const PALETTE_DRAG_SLOP_IN_PIXELS = 4;
 const PALE_LIGHTNESS = 0.96;
 const PALE_SATURATION = 0.12;
 const PANEL_CLOSE_DELAY_IN_MILLISECONDS = 40;
@@ -157,7 +122,6 @@ const PARTY_DATE_DIGIT_COUNT = 8;
 const PARTY_DATE_TEXT_LIMIT = 10;
 const PINK_HUE_WRAP_END_IN_DEGREES = 22;
 const PINK_HUE_WRAP_START_IN_DEGREES = 300;
-const POSITION_SCALE_IN_PERCENT = 100;
 const POSTAL_CODE_DIGIT_COUNT = 8;
 const POSTAL_CODE_PREFIX_LENGTH = 5;
 const PROCESS_STEP_STAGGER_IN_MILLISECONDS = 140;
@@ -175,58 +139,32 @@ const RIO_LOW_FREIGHT = 36;
 const RIO_POSTAL_MAXIMUM = 29_999_999;
 const RIO_POSTAL_MINIMUM = 20_000_000;
 const ROSE_HUE_IN_DEGREES = 338;
-const ROW_BAND_RATIO = 0.14;
 const SAO_PAULO_HIGH_FREIGHT = 68;
 const SAO_PAULO_LOW_FREIGHT = 38;
 const SAO_PAULO_POSTAL_MAXIMUM = 19_999_999;
 const SAO_PAULO_POSTAL_MINIMUM = 1_000_000;
-const SCALE_STEP = 0.15;
-const SCALE_STEP_DOWN = -0.15;
 const SCROLL_ANCHOR_GAP_IN_PIXELS = 16;
+const SCROLL_SPY_MARKER_IN_PIXELS = 110;
 const SCROLL_END_SLACK_IN_PIXELS = 8;
-const SELECTION_VIBRATION_IN_MILLISECONDS = 12;
 const SERGIPE_HIGH_FREIGHT = 36;
 const SERGIPE_LOW_FREIGHT = 20;
 const SERGIPE_POSTAL_MAXIMUM = 49_999_999;
 const SERGIPE_POSTAL_MINIMUM = 49_000_000;
-const SLOT_BOTTOM_Y_IN_PERCENT = 71;
-const SLOT_HIGH_Y_IN_PERCENT = 35;
-const SLOT_LEFT_X_IN_PERCENT = 33;
-const SLOT_LOW_Y_IN_PERCENT = 66;
-const SLOT_MID_Y_IN_PERCENT = 45;
-const SLOT_OUTER_LEFT_X_IN_PERCENT = 21;
-const SLOT_OUTER_RIGHT_X_IN_PERCENT = 79;
-const SLOT_OUTER_Y_IN_PERCENT = 57;
-const SLOT_RAISED_Y_IN_PERCENT = 54;
-const SLOT_RIGHT_X_IN_PERCENT = 67;
 const SMALL_PACK_QUANTITY = 10;
 const SOUTH_HIGH_FREIGHT = 70;
 const SOUTH_LOW_FREIGHT = 40;
 const SOUTH_POSTAL_MAXIMUM = 89_999_999;
 const SOUTH_POSTAL_MINIMUM = 80_000_000;
-const STAGE_CENTER_IN_PERCENT = 50;
-const STAGE_EDGE_PADDING_IN_PIXELS = 6;
-const STAGE_HORIZONTAL_INSET_IN_PERCENT = 3;
-const STAGE_HORIZONTAL_LIMIT_IN_PERCENT = 97;
-const STAGE_VERTICAL_INSET_IN_PERCENT = 5;
-const STAGE_VERTICAL_LIMIT_IN_PERCENT = 95;
 const STATE_CODE_LENGTH = 2;
-const STICKER_RASTER_FALLBACK_IN_PIXELS = 160;
 const THEME_TRANSITION_DELAY_IN_MILLISECONDS = 520;
 const TIP_CLEARANCE_IN_PIXELS = 16;
 const TIP_FALLBACK_HEIGHT_IN_PIXELS = 28;
 const TIP_FALLBACK_WIDTH_IN_PIXELS = 120;
 const TIP_HIDE_DELAY_IN_MILLISECONDS = 160;
-const TOUCH_FINGER_OFFSET_IN_PIXELS = 54;
-const WASH_CENTER_X_RATIO = 0.28;
-const WASH_CENTER_Y_RATIO = 0.18;
-const WASH_COLOR_STOP = 0.58;
 const WASH_SATURATION_FLOOR = 0.08;
 const WASH_SATURATION_MAXIMUM = 0.7;
 const WASH_SATURATION_MINIMUM = 0.2;
 const YEAR_SLICE_END = 6;
-const ZONE_FAR_SPLIT_IN_PERCENT = 66;
-const ZONE_SPLIT_IN_PERCENT = 34;
 const createdElement = document.createElement.bind(document);
 document.createElement = (tag: string, options?: ElementCreationOptions) => {
   const element = createdElement(tag, options);
@@ -441,7 +379,7 @@ function startShop() {
     })
     .filter(Boolean);
   function updateScrollSpy() {
-    const marker = 110;
+    const marker = SCROLL_SPY_MARKER_IN_PIXELS;
     let current = null;
     const hashId = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (hashId) {
@@ -572,8 +510,6 @@ function startShop() {
   const STAGGER_SELECTOR = [
     ".section-head",
     ".product-card",
-    ".composer-side",
-    ".composer-main",
     ".about-copy",
     ".value-item",
     ".process-card",
@@ -662,12 +598,20 @@ function startShop() {
   }
   const filterChips = document.querySelectorAll("[data-filter]");
   const productCards = document.querySelectorAll(".product-card");
+  const filterQueryParameter = "filtro";
   function applyFilter(category) {
     filterChips.forEach((chip) => {
       const isMatch = chip.getAttribute("data-filter") === category;
       chip.toggleAttribute("data-active", isMatch);
       chip.setAttribute("aria-selected", String(isMatch));
     });
+    const url = new URL(window.location.href);
+    if (category === "todos") {
+      url.searchParams.delete(filterQueryParameter);
+    } else {
+      url.searchParams.set(filterQueryParameter, category);
+    }
+    window.history.replaceState({}, "", url);
     let visibleIndex = 0;
     productCards.forEach((card) => {
       const cardCat = card.getAttribute("data-category");
@@ -705,7 +649,8 @@ function startShop() {
     if (!productCards.length) {
       return;
     }
-    const active = document.querySelector("[data-filter][data-active]");
+    const requested = new URL(window.location.href).searchParams.get(filterQueryParameter);
+    const active = document.querySelector(`[data-filter="${requested || "todos"}"]`);
     applyFilter(active?.getAttribute("data-filter") || "todos");
   });
   openProductFromHash();
@@ -763,1589 +708,6 @@ function startShop() {
       }, COPY_NOTICE_DURATION_IN_MILLISECONDS);
     });
   });
-  const composerStage = document.querySelector("[data-part='composer-stage']");
-  const stickerGrid = document.querySelector("[data-part='sticker-grid']");
-  const composerSend = document.querySelector("[data-part='composer-send']");
-  if (composerStage) {
-    let pendingComposerDrag = null;
-    let items = [];
-    let uid = 0;
-    let selectedId = null;
-    const selectedIds = new Set();
-    const history = [];
-    const MAX_HISTORY = 30;
-    const SLOTS = [
-      [STAGE_CENTER_IN_PERCENT, SLOT_RAISED_Y_IN_PERCENT],
-      [SLOT_LEFT_X_IN_PERCENT, SLOT_MID_Y_IN_PERCENT],
-      [SLOT_RIGHT_X_IN_PERCENT, SLOT_MID_Y_IN_PERCENT],
-      [SLOT_LEFT_X_IN_PERCENT, SLOT_LOW_Y_IN_PERCENT],
-      [SLOT_RIGHT_X_IN_PERCENT, SLOT_LOW_Y_IN_PERCENT],
-      [STAGE_CENTER_IN_PERCENT, SLOT_HIGH_Y_IN_PERCENT],
-      [STAGE_CENTER_IN_PERCENT, SLOT_BOTTOM_Y_IN_PERCENT],
-      [SLOT_OUTER_LEFT_X_IN_PERCENT, SLOT_OUTER_Y_IN_PERCENT],
-      [SLOT_OUTER_RIGHT_X_IN_PERCENT, SLOT_OUTER_Y_IN_PERCENT],
-      [STAGE_CENTER_IN_PERCENT, STAGE_CENTER_IN_PERCENT],
-    ];
-    let spawnIndex = 0;
-    const BACKGROUND_LABELS = {
-      azul: copy.text.themePaletteBlueSilver,
-      dourado: copy.text.themePaletteNeutralGold,
-      lilas: copy.text.themePaletteLilacRose,
-      rosa: copy.text.themePalettePinkGold,
-      verde: copy.text.themePaletteGreenGold,
-    };
-    const COLOR_LABELS = {
-      azul: copy.text.colorBlue,
-      dourado: copy.text.colorGold,
-      lilas: copy.text.colorLilac,
-      rosa: copy.text.colorPink,
-      verde: copy.text.colorGreen,
-    };
-    const HINT_ALL = copy.text.themeColorPaintsAllElements;
-    const HINT_ONE = copy.text.themeColorPaintsSelectedOnly;
-    let elementColor = "rosa";
-    const colorHint = document.querySelector("[data-part='composer-color-hint']");
-    const OFF_SCREEN_PROBE_LEFT_IN_REM = "-100rem";
-    const stickerSvgCache = new Map();
-    const stickerSvgReady = new Map();
-    async function loadStickerSvg(type) {
-      if (stickerSvgCache.has(type)) {
-        return stickerSvgCache.get(type);
-      }
-      if (!stickerSvgReady.has(type)) {
-        stickerSvgReady.set(
-          type,
-          (async () => {
-            const response = await fetch(stickerAssetPath(type));
-            if (!response.ok) {
-              throw new Error("sticker");
-            }
-            const svg = await response.text();
-            stickerSvgCache.set(type, svg);
-            stickerSvgReady.delete(type);
-            return svg;
-          })().catch((error) => {
-            stickerSvgReady.delete(type);
-            throw error;
-          }),
-        );
-      }
-      return stickerSvgReady.get(type);
-    }
-    function paintPaletteStickerGraphic(graphic, type, tone) {
-      if (!(graphic instanceof HTMLElement)) {
-        return;
-      }
-      setStickerTone(graphic, tone);
-      void loadStickerSvg(type)
-        .then((markup) => {
-          graphic.innerHTML = uniquifyStickerSvgIds(
-            resolveStickerSvg(markup, tone),
-            nextStickerInstanceSuffix(),
-          );
-        })
-        .catch(() => {});
-    }
-    function mountStickerGraphic(graphic, type) {
-      void loadStickerSvg(type)
-        .then((svg) => {
-          graphic.innerHTML = uniquifyStickerSvgIds(svg, nextStickerInstanceSuffix());
-        })
-        .catch(() => {});
-    }
-    function setStickerTone(graphic, tone) {
-      const block = graphic.closest(".composer-block");
-      const item = graphic.closest(".composer-item");
-      if (typeof tone === "string" && tone.startsWith("#")) {
-        graphic.className = "sticker-graphic sticker-tone-custom";
-        graphic.style.setProperty("--composer-sticker-hex", tone);
-        if (block instanceof HTMLElement) {
-          block.style.setProperty("--composer-sticker-hex", tone);
-          block.setAttribute("data-sticker-hex", "");
-        }
-        if (item instanceof HTMLElement) {
-          item.style.setProperty("--composer-sticker-hex", tone);
-        }
-      } else {
-        graphic.style.removeProperty("--composer-sticker-hex");
-        if (block instanceof HTMLElement) {
-          block.style.removeProperty("--composer-sticker-hex");
-          block.removeAttribute("data-sticker-hex");
-        }
-        if (item instanceof HTMLElement) {
-          item.style.removeProperty("--composer-sticker-hex");
-        }
-        graphic.className = stickerGraphicClass(tone);
-      }
-      const button = graphic.closest(".sticker");
-      if (button instanceof HTMLElement) {
-        button.dataset.stickerTone = tone;
-      }
-    }
-    function resolveStickerSvg(svg, tone) {
-      const probe = document.createElement("div");
-      probe.className = stickerGraphicClass(tone);
-      probe.hidden = true;
-      probe.style.position = "absolute";
-      probe.style.left = OFF_SCREEN_PROBE_LEFT_IN_REM;
-      document.body.appendChild(probe);
-      const styles = getComputedStyle(probe);
-      let painted = svg;
-      for (const property of STICKER_PAINT_PROPERTIES) {
-        const value = styles.getPropertyValue(property).trim();
-        if (value.length > 0) {
-          painted = painted.replaceAll(`var(${property})`, value);
-        }
-      }
-      probe.remove();
-      return painted;
-    }
-    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-    const findItem = (id) => items.find((entry) => entry.id === id);
-    const nodeFor = (id) => composerStage.querySelector(`.composer-item[data-id="${id}"]`);
-    function snapshot() {
-      history.push(JSON.stringify(items));
-      if (history.length > MAX_HISTORY) {
-        history.shift();
-      }
-    }
-    function setHint() {
-      composerStage.toggleAttribute("data-items", items.length > 0);
-    }
-    const fixedTip = document.createElement("div");
-    fixedTip.className = "fixed-tip";
-    fixedTip.setAttribute("aria-hidden", "true");
-    fixedTip.hidden = true;
-    document.body.appendChild(fixedTip);
-    let tipButton = null;
-    function placeFixedTip() {
-      if (!tipButton || fixedTip.hidden) {
-        return;
-      }
-      const rect = tipButton.getBoundingClientRect();
-      if (rect.width < 1 || rect.height < 1) {
-        fixedTip.hidden = true;
-        return;
-      }
-      const below = tipButton.closest(".item-actions")?.hasAttribute("data-below");
-      fixedTip.dataset.position = below ? "bottom" : "top";
-      fixedTip.style.left = `${rect.left + rect.width / CENTER_DIVISOR}px`;
-      fixedTip.style.top = below
-        ? `${rect.bottom + FIXED_TIP_GAP_IN_PIXELS}px`
-        : `${rect.top - FIXED_TIP_GAP_IN_PIXELS}px`;
-    }
-    function showFixedTip(button) {
-      tipButton = button;
-      fixedTip.textContent = button.getAttribute("data-tip") || "";
-      fixedTip.hidden = false;
-      placeFixedTip();
-      showTipElement(fixedTip);
-    }
-    function hideFixedTip(button) {
-      if (button && tipButton !== button) {
-        return;
-      }
-      tipButton = null;
-      hideTipElement(fixedTip);
-    }
-    function positionActions(item, element) {
-      const actions = element.querySelector(".item-actions");
-      if (!actions) {
-        return;
-      }
-      actions.toggleAttribute("data-below", item.y < ACTIONS_BELOW_LIMIT_IN_PERCENT);
-      actions.style.setProperty("--action-shift", "0px");
-      if (!element.hasAttribute("data-selected")) {
-        return;
-      }
-      const stageRect = composerStage.getBoundingClientRect();
-      const rect = actions.getBoundingClientRect();
-      let shift = 0;
-      if (rect.left < stageRect.left + STAGE_EDGE_PADDING_IN_PIXELS) {
-        shift = stageRect.left + STAGE_EDGE_PADDING_IN_PIXELS - rect.left;
-      } else if (rect.right > stageRect.right - STAGE_EDGE_PADDING_IN_PIXELS) {
-        shift = stageRect.right - STAGE_EDGE_PADDING_IN_PIXELS - rect.right;
-      }
-      actions.style.setProperty("--action-shift", `${shift / (item.scale || 1)}px`);
-      if (tipButton && actions.contains(tipButton)) {
-        placeFixedTip();
-      }
-    }
-    composerStage.addEventListener("pointerover", (event) => {
-      const button = event.target.closest?.(".item-actions button[data-tip]");
-      if (!button || !composerStage.contains(button)) {
-        return;
-      }
-      showFixedTip(button);
-    });
-    composerStage.addEventListener("pointerout", (event) => {
-      const button = event.target.closest?.(".item-actions button[data-tip]");
-      if (!button) {
-        return;
-      }
-      if (event.relatedTarget && button.contains(event.relatedTarget)) {
-        return;
-      }
-      hideFixedTip(button);
-    });
-    composerStage.addEventListener("focusin", (event) => {
-      const button = event.target.closest?.(".item-actions button[data-tip]");
-      if (button) {
-        showFixedTip(button);
-      }
-    });
-    composerStage.addEventListener("focusout", (event) => {
-      const button = event.target.closest?.(".item-actions button[data-tip]");
-      if (!button) {
-        return;
-      }
-      if (event.relatedTarget && button.contains(event.relatedTarget)) {
-        return;
-      }
-      hideFixedTip(button);
-    });
-    window.addEventListener("scroll", placeFixedTip, {
-      capture: true,
-      passive: true,
-    });
-    window.addEventListener("resize", placeFixedTip);
-    function chosenItems() {
-      return items.filter((item) => selectedIds.has(item.id));
-    }
-    function paintSelection() {
-      composerStage.toggleAttribute("data-multi", selectedIds.size > 1);
-      composerStage.querySelectorAll(".composer-item").forEach((element) => {
-        element.toggleAttribute("data-selected", selectedIds.has(Number(element.dataset.id)));
-      });
-      if (!selectedIds.has(selectedId)) {
-        selectedId = chosenItems()[0]?.id ?? null;
-      }
-      const item = findItem(selectedId);
-      const element = item && selectedIds.size === 1 ? nodeFor(selectedId) : null;
-      if (item && element) {
-        positionActions(item, element);
-      }
-      syncColorControls();
-    }
-    function select(id) {
-      selectedIds.clear();
-      if (id != null) {
-        selectedIds.add(id);
-      }
-      selectedId = id;
-      paintSelection();
-    }
-    function toggleSelect(id) {
-      if (selectedIds.has(id)) {
-        selectedIds.delete(id);
-      } else {
-        selectedIds.add(id);
-      }
-      selectedId = selectedIds.has(id) ? id : (chosenItems()[0]?.id ?? null);
-      paintSelection();
-    }
-    function setSelection(ids) {
-      selectedIds.clear();
-      ids.forEach((id) => selectedIds.add(id));
-      selectedId = chosenItems()[0]?.id ?? null;
-      paintSelection();
-    }
-    function syncBackgroundControls() {
-      const chosen = composerStage.dataset.background || "rosa";
-      document
-        .querySelectorAll("[data-part='composer-background-row'] .color-dot")
-        .forEach((swatch) => {
-          const on = swatch.dataset.background === chosen;
-          swatch.toggleAttribute("data-active", on);
-          swatch.setAttribute("aria-pressed", String(on));
-        });
-    }
-    function syncColorControls() {
-      const chosen = chosenItems();
-      const same = chosen.length > 0 && chosen.every((entry) => entry.color === chosen[0].color);
-      let active = null;
-      if (chosen.length === 0) {
-        active = elementColor;
-      } else if (same) {
-        active = chosen[0].color;
-      }
-      document.querySelectorAll("[data-part='composer-color-row'] .color-dot").forEach((swatch) => {
-        const color = (swatch.dataset.color || "").toLowerCase();
-        const activeName = active == null ? "" : String(active).toLowerCase();
-        const on =
-          activeName.length > 0 &&
-          stickerColorControlKey(color) === stickerColorControlKey(activeName);
-        swatch.toggleAttribute("data-active", on);
-        swatch.setAttribute("aria-pressed", String(on));
-      });
-      const primaryPicker = document.querySelector("[data-part='composer-color-row']");
-      const primaryCustom = primaryPicker && primaryPicker.querySelector(".color-custom");
-      if (primaryCustom) {
-        const anyPresetActive = primaryPicker.querySelector(".color-dot[data-active]") != null;
-        const activeText = active == null ? "" : String(active).toLowerCase();
-        const primaryHex = colorToHex(STICKER_TONE_HEX[activeText] || activeText);
-        primaryCustom.toggleAttribute("data-active", active != null && !anyPresetActive);
-        if (active != null) {
-          const primaryHexLabel = primaryCustom.querySelector(".color-hex");
-          if (primaryHexLabel) {
-            primaryHexLabel.textContent = primaryHex.toUpperCase();
-          }
-        }
-      }
-      if (colorHint) {
-        let hintText = HINT_ALL;
-        if (chosen.length > 1) {
-          hintText = copy.text.themeColorPaintsMultiSelection;
-        } else if (chosen.length === 1) {
-          hintText = HINT_ONE;
-        }
-        colorHint.textContent = hintText;
-      }
-    }
-    function applyItemColor(item, color) {
-      item.color = color;
-      const element = nodeFor(item.id);
-      if (!element) {
-        return;
-      }
-      element.dataset.color = color;
-      if (item.type !== "text") {
-        item.src = stickerAssetPath(item.type);
-        const graphic = element.querySelector(".sticker-graphic");
-        if (graphic) {
-          setStickerTone(graphic, color);
-        }
-        primeRaster(item.type, color).catch(() => {});
-      }
-    }
-    function removeItem(item) {
-      snapshot();
-      items = items.filter((entry) => entry.id !== item.id);
-      nodeFor(item.id)?.remove();
-      selectedIds.delete(item.id);
-      selectedId = chosenItems()[0]?.id ?? null;
-      setHint();
-      updateSend();
-      paintSelection();
-      syncComposerActions();
-    }
-    function scaleItem(item, delta) {
-      const element = nodeFor(item.id);
-      if (!element) {
-        return;
-      }
-      snapshot();
-      item.scale = clamp(item.scale + delta, MINIMUM_STICKER_SCALE, MAXIMUM_STICKER_SCALE);
-      element.style.setProperty("--scale", item.scale);
-      positionActions(item, element);
-      updateSend();
-    }
-    function createNode(item) {
-      const element = document.createElement("div");
-      element.className = "composer-item";
-      if (item.type === "text") {
-        element.setAttribute("data-item-text", "");
-      }
-      element.dataset.id = item.id;
-      element.dataset.color = item.color;
-      element.tabIndex = 0;
-      element.setAttribute("role", "group");
-      element.setAttribute(
-        "aria-label",
-        `${item.type === "text" ? copy.text.boardMessagePrefix + item.text : item.label}${copy.text.boardKeyboardHints}`,
-      );
-      element.style.left = `${item.x}%`;
-      element.style.top = `${item.y}%`;
-      element.style.setProperty("--scale", item.scale);
-      if (item.type === "text") {
-        const span = document.createElement("span");
-        span.className = "item-text";
-        span.textContent = item.text;
-        span.contentEditable = "true";
-        span.setAttribute("role", "textbox");
-        span.setAttribute("aria-label", copy.text.messageOnArtLabel);
-        span.addEventListener("pointerdown", (event) => {
-          event.stopPropagation();
-          span.focus();
-        });
-        span.addEventListener("input", () => {
-          item.text = span.textContent.replace(/\s+/g, " ").replace(/^\s|\s$/g, "");
-          element.toggleAttribute("data-writing", document.activeElement === span);
-          updateSend();
-        });
-        let textBeforeEdit = item.text;
-        span.addEventListener("focus", () => {
-          element.setAttribute("data-writing", "");
-          textBeforeEdit = item.text;
-          snapshot();
-        });
-        span.addEventListener("blur", () => {
-          element.removeAttribute("data-writing");
-          if (item.text === textBeforeEdit) {
-            history.pop();
-          }
-          syncComposerActions();
-        });
-        element.appendChild(span);
-      } else {
-        const graphic = document.createElement("div");
-        setStickerTone(graphic, item.color);
-        graphic.setAttribute("aria-hidden", "true");
-        mountStickerGraphic(graphic, item.type);
-        element.appendChild(graphic);
-      }
-      const actions = document.createElement("span");
-      actions.className = "item-actions";
-      actions.innerHTML =
-        copy.text.themeIncreaseButtonHtml +
-        copy.text.themeDecreaseButtonHtml +
-        copy.text.themeDeleteButtonHtml;
-      element.appendChild(actions);
-      element.addEventListener("animationend", () => element.removeAttribute("data-new"));
-      element.addEventListener("pointerdown", (event) => {
-        if (event.target.closest(".item-actions, .item-text")) {
-          return;
-        }
-        if (event.pointerType === "mouse" && event.button !== 0) {
-          return;
-        }
-        event.preventDefault();
-        element.focus({ preventScroll: true });
-        if (event.altKey) {
-          toggleSelect(item.id);
-          return;
-        }
-        const keepGroup = selectedIds.has(item.id) && selectedIds.size > 1;
-        if (!keepGroup) {
-          select(item.id);
-        }
-        snapshot();
-        const rect = composerStage.getBoundingClientRect();
-        const startX = event.clientX;
-        const startY = event.clientY;
-        const originX = item.x;
-        const originY = item.y;
-        const group = keepGroup
-          ? chosenItems().map((entry) => ({
-              element: nodeFor(entry.id),
-              entry,
-              x: entry.x,
-              y: entry.y,
-            }))
-          : null;
-        const pointerId = event.pointerId;
-        let hasMoved = false;
-        try {
-          element.setPointerCapture(pointerId);
-        } catch {}
-        const move = (ev) => {
-          if (ev.pointerId !== pointerId) {
-            return;
-          }
-          const dx = ev.clientX - startX;
-          const dy = ev.clientY - startY;
-          if (!hasMoved && Math.hypot(dx, dy) < DRAG_START_SLOP_IN_PIXELS) {
-            return;
-          }
-          if (!hasMoved) {
-            hasMoved = true;
-            element.setAttribute("data-dragging", "");
-            document.body.setAttribute("data-composer-dragging", "");
-          }
-          if (group) {
-            group.forEach((part) => {
-              part.entry.x = clamp(
-                part.x + (dx / rect.width) * POSITION_SCALE_IN_PERCENT,
-                STAGE_HORIZONTAL_INSET_IN_PERCENT,
-                STAGE_HORIZONTAL_LIMIT_IN_PERCENT,
-              );
-              part.entry.y = clamp(
-                part.y + (dy / rect.height) * POSITION_SCALE_IN_PERCENT,
-                STAGE_VERTICAL_INSET_IN_PERCENT,
-                STAGE_VERTICAL_LIMIT_IN_PERCENT,
-              );
-              if (!part.element) {
-                return;
-              }
-              part.element.style.left = `${part.entry.x}%`;
-              part.element.style.top = `${part.entry.y}%`;
-            });
-            return;
-          }
-          item.x = clamp(
-            originX + (dx / rect.width) * POSITION_SCALE_IN_PERCENT,
-            STAGE_HORIZONTAL_INSET_IN_PERCENT,
-            STAGE_HORIZONTAL_LIMIT_IN_PERCENT,
-          );
-          item.y = clamp(
-            originY + (dy / rect.height) * POSITION_SCALE_IN_PERCENT,
-            STAGE_VERTICAL_INSET_IN_PERCENT,
-            STAGE_VERTICAL_LIMIT_IN_PERCENT,
-          );
-          element.style.left = `${item.x}%`;
-          element.style.top = `${item.y}%`;
-          positionActions(item, element);
-        };
-        const up = (ev) => {
-          if (ev.pointerId !== pointerId) {
-            return;
-          }
-          element.removeEventListener("pointermove", move);
-          element.removeEventListener("pointerup", up);
-          element.removeEventListener("pointercancel", up);
-          element.removeAttribute("data-dragging");
-          document.body.removeAttribute("data-composer-dragging");
-          if (!moved) {
-            history.pop();
-          }
-          updateSend();
-        };
-        element.addEventListener("pointermove", move);
-        element.addEventListener("pointerup", up);
-        element.addEventListener("pointercancel", up);
-      });
-      element.addEventListener("keydown", (event) => {
-        if (event.target !== element) {
-          return;
-        }
-        const step = event.shiftKey ? COARSE_NUDGE_IN_PERCENT : FINE_NUDGE_IN_PERCENT;
-        const moves = {
-          ArrowDown: [0, step],
-          ArrowLeft: [-step, 0],
-          ArrowRight: [step, 0],
-          ArrowUp: [0, -step],
-        };
-        if (moves[event.key]) {
-          event.preventDefault();
-          snapshot();
-          item.x = clamp(
-            item.x + moves[event.key][0],
-            STAGE_HORIZONTAL_INSET_IN_PERCENT,
-            STAGE_HORIZONTAL_LIMIT_IN_PERCENT,
-          );
-          item.y = clamp(
-            item.y + moves[event.key][1],
-            STAGE_VERTICAL_INSET_IN_PERCENT,
-            STAGE_VERTICAL_LIMIT_IN_PERCENT,
-          );
-          element.style.left = `${item.x}%`;
-          element.style.top = `${item.y}%`;
-          select(item.id);
-          updateSend();
-        } else {
-          switch (event.key) {
-            case "Delete": {
-              event.preventDefault();
-              removeItem(item);
-              break;
-            }
-            case "Backspace": {
-              event.preventDefault();
-              removeItem(item);
-              break;
-            }
-            case "+": {
-              scaleItem(item, SCALE_STEP);
-              break;
-            }
-            case "=": {
-              scaleItem(item, SCALE_STEP);
-              break;
-            }
-            case "-": {
-              scaleItem(item, SCALE_STEP_DOWN);
-              break;
-            }
-          }
-        }
-      });
-      actions.addEventListener("click", (event) => {
-        const action = event.target.closest("button")?.dataset.action;
-        if (!action) {
-          return;
-        }
-        event.stopPropagation();
-        if (action === "delete") {
-          removeItem(item);
-        } else {
-          scaleItem(item, action === "inc" ? SCALE_STEP : SCALE_STEP_DOWN);
-        }
-      });
-      return element;
-    }
-    function _flashPreview() {}
-    function addItem(data, x, y) {
-      const _first = items.length === 0;
-      snapshot();
-      const slot = SLOTS[spawnIndex % SLOTS.length];
-      const item = {
-        color: elementColor,
-        id: ++uid,
-        label: data.label || "",
-        scale: 1,
-        src: data.type === "text" ? "" : stickerAssetPath(data.type),
-        text: data.text || "",
-        type: data.type,
-        x:
-          x == null
-            ? slot[0]
-            : clamp(x, STAGE_HORIZONTAL_INSET_IN_PERCENT, STAGE_HORIZONTAL_LIMIT_IN_PERCENT),
-        y:
-          y == null
-            ? slot[1]
-            : clamp(y, STAGE_VERTICAL_INSET_IN_PERCENT, STAGE_VERTICAL_LIMIT_IN_PERCENT),
-      };
-      spawnIndex++;
-      items.push(item);
-      const node = createNode(item);
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        node.setAttribute("data-new", "");
-      }
-      composerStage.appendChild(node);
-      select(item.id);
-      setHint();
-      updateSend();
-      syncComposerActions();
-      primeStageRasters();
-    }
-    function renderAll() {
-      composerStage.querySelectorAll(".composer-item").forEach((element) => element.remove());
-      items.forEach((item) => {
-        item.color ||= elementColor;
-        if (item.type !== "text") {
-          item.src = stickerAssetPath(item.type);
-        }
-        composerStage.appendChild(createNode(item));
-      });
-      setHint();
-      updateSend();
-      syncColorControls();
-      syncBackgroundControls();
-      syncComposerActions();
-      primeStageRasters();
-    }
-    const composerRoot = composerStage.closest(".composer");
-    function syncComposerElementColor(paint) {
-      if (!(composerRoot instanceof HTMLElement)) {
-        return;
-      }
-      if (paint.startsWith("#")) {
-        composerRoot.style.setProperty("--composer-element-hex", paint);
-      } else {
-        composerRoot.style.removeProperty("--composer-element-hex");
-      }
-      composerRoot.dataset.elementColor = paint.startsWith("#") ? "custom" : paint;
-    }
-    function paintStickerPalette(paint) {
-      stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
-        const graphic = button.querySelector(".sticker-graphic");
-        if (graphic && button.dataset.type) {
-          paintPaletteStickerGraphic(graphic, button.dataset.type, paint);
-        }
-      });
-    }
-    function applyElementColor(color) {
-      const paint = resolveStickerPaintColor(color);
-      const chosen = chosenItems();
-      const targets = chosen.length ? chosen : items;
-      if (targets.length) {
-        snapshot();
-      }
-      elementColor = paint;
-      composerStage.dataset.elcolor = paint;
-      syncComposerElementColor(paint);
-      paintStickerPalette(paint);
-      targets.forEach((target) => applyItemColor(target, paint));
-      syncColorControls();
-      updateSend();
-      syncComposerActions();
-      primeStageRasters();
-    }
-    function itemTitle(item) {
-      if (item.type === "text") {
-        return `${copy.text.boardTextQuotePrefix + item.text}"`;
-      }
-      const color = (COLOR_LABELS[item.color] || item.color).toLowerCase();
-      return `${item.label} (${color})`;
-    }
-    function zoneAxis(value) {
-      if (value < ZONE_SPLIT_IN_PERCENT) {
-        return 0;
-      }
-      if (value > ZONE_FAR_SPLIT_IN_PERCENT) {
-        return LAST_ZONE_INDEX;
-      }
-      return 1;
-    }
-    function zoneName(x, y) {
-      const col = zoneAxis(x);
-      const row = zoneAxis(y);
-      if (row === 1 && col === 1) {
-        return copy.text.resizeHandleCenter;
-      }
-      if (row === 0 && col === 0) {
-        return copy.text.resizeHandleTopLeft;
-      }
-      if (row === 0 && col === LAST_ZONE_INDEX) {
-        return copy.text.resizeHandleTopRight;
-      }
-      if (row === LAST_ZONE_INDEX && col === 0) {
-        return copy.text.resizeHandleBottomLeft;
-      }
-      if (row === LAST_ZONE_INDEX && col === LAST_ZONE_INDEX) {
-        return copy.text.resizeHandleBottomRight;
-      }
-      if (row === 0) {
-        return copy.text.resizeHandleTop;
-      }
-      if (row === LAST_ZONE_INDEX) {
-        return copy.text.resizeHandleBottom;
-      }
-      return col === 0 ? copy.text.resizeHandleLeft : copy.text.resizeHandleRight;
-    }
-    function itemRect(item) {
-      const element = nodeFor(item.id);
-      if (!element) {
-        return null;
-      }
-      const rect = element.getBoundingClientRect();
-      if (rect.width < 1 || rect.height < 1) {
-        return null;
-      }
-      return rect;
-    }
-    function overlapShare(a, b) {
-      const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-      const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      if (width <= MINIMUM_ART_SIZE_IN_PIXELS || height <= MINIMUM_ART_SIZE_IN_PIXELS) {
-        return 0;
-      }
-      const smaller = Math.min(a.width * a.height, b.width * b.height);
-      return smaller ? (width * height) / smaller : 0;
-    }
-    function layoutRelation(item, earlier) {
-      const box = itemRect(item);
-      const stage = composerStage.getBoundingClientRect();
-      if (!box || stage.width < 1) {
-        return "";
-      }
-      let over = null;
-      let beside = null;
-      earlier.forEach((other, index) => {
-        const otherBox = itemRect(other);
-        if (!otherBox) {
-          return;
-        }
-        const share = overlapShare(box, otherBox);
-        if (share >= OVERLAP_SHARE && (!over || share > over.share)) {
-          over = { index, share };
-          return;
-        }
-        const sameRow =
-          Math.abs(
-            (box.top + box.bottom) / CENTER_DIVISOR -
-              (otherBox.top + otherBox.bottom) / CENTER_DIVISOR,
-          ) <
-          stage.height * ROW_BAND_RATIO;
-        const gap = Math.max(otherBox.left - box.right, box.left - otherBox.right);
-        const near = gap >= OVERLAP_GAP_IN_PIXELS && gap < stage.width * NEAR_ITEM_SPAN_RATIO;
-        if (!over && sameRow && near) {
-          beside = { index };
-        }
-      });
-      if (over) {
-        return `${copy.text.boardTextAboveConnector + (over.index + 1)}. ${itemTitle(earlier[over.index])}`;
-      }
-      if (beside) {
-        return `${copy.text.boardTextBesideConnector + (beside.index + 1)}. ${itemTitle(earlier[beside.index])}`;
-      }
-      return "";
-    }
-    function layoutLines() {
-      if (!items.length) {
-        return [copy.text.themeMessageElementsPending];
-      }
-      const lines = [copy.text.themeMessageLayoutOrder];
-      items.forEach((item, index) => {
-        const where = zoneName(item.x, item.y) + layoutRelation(item, items.slice(0, index));
-        lines.push(`${index + 1}. ${itemTitle(item)}: ${where}`);
-      });
-      return lines;
-    }
-    function updateSend() {
-      if (!composerSend) {
-        return;
-      }
-      const background = composerStage.dataset.background || "rosa";
-      const lines = [
-        copy.text.themeBuilderWhatsAppGreeting,
-        copy.text.themeMessageBackgroundPrefix + (BACKGROUND_LABELS[background] || background),
-        ...layoutLines(),
-        copy.text.attachBoardImageInstruction,
-        copy.text.themeQuoteClosingLine,
-      ];
-      window.__atelieThemeText = items.length ? lines.join("\n") : "";
-      if (window.__atelieOrdersReady) {
-        refreshOrderLinks();
-      }
-    }
-    function stagePointToPercent(clientX, clientY) {
-      const rect = composerStage.getBoundingClientRect();
-      return [
-        ((clientX - rect.left) / rect.width) * POSITION_SCALE_IN_PERCENT,
-        ((clientY - rect.top) / rect.height) * POSITION_SCALE_IN_PERCENT,
-      ];
-    }
-    function isOverStage(clientX, clientY) {
-      const rect = composerStage.getBoundingClientRect();
-      return (
-        clientX >= rect.left &&
-        clientX <= rect.right &&
-        clientY >= rect.top &&
-        clientY <= rect.bottom
-      );
-    }
-    let lastPointerType = "mouse";
-    let suppressClickUntil = 0;
-    let isTouchDragActive = false;
-    document.addEventListener(
-      "touchmove",
-      (event) => {
-        if (isTouchDragActive && event.cancelable) {
-          event.preventDefault();
-        }
-      },
-      { passive: false },
-    );
-    function startTouchDrag(button, startEvent) {
-      const SLOP = 10;
-      const FINGER_OFFSET = startEvent.pointerType === "touch" ? TOUCH_FINGER_OFFSET_IN_PIXELS : 0;
-      const pointerId = startEvent.pointerId;
-      const startX = startEvent.clientX;
-      const startY = startEvent.clientY;
-      const data = {
-        label: button.dataset.label,
-        text: button.dataset.text,
-        type: button.dataset.type,
-      };
-      let ghost = null;
-      let isActive = false;
-      let isOver = false;
-      let timer = null;
-      const placeGhost = (x, y) => {
-        ghost.style.left = `${x}px`;
-        ghost.style.top = `${y - FINGER_OFFSET}px`;
-        isOver = isOverStage(x, y - FINGER_OFFSET);
-        composerStage.toggleAttribute("data-drop-target", isOver);
-        ghost.toggleAttribute("data-over", isOver);
-      };
-      const begin = () => {
-        isActive = true;
-        isTouchDragActive = true;
-        ghost = document.createElement("div");
-        ghost.className = "composer-ghost";
-        if (data.type === "text") {
-          ghost.setAttribute("data-ghost-text", "");
-          ghost.textContent = copy.text.writeOnBoardPrompt;
-        } else {
-          const sourceGraphic = button.querySelector(".sticker-graphic");
-          if (sourceGraphic) {
-            ghost.appendChild(sourceGraphic.cloneNode(true));
-          } else {
-            const graphic = document.createElement("div");
-            setStickerTone(graphic, elementColor);
-            mountStickerGraphic(graphic, data.type);
-            ghost.appendChild(graphic);
-          }
-        }
-        document.body.appendChild(ghost);
-        document.body.setAttribute("data-composer-dragging", "");
-        button.setAttribute("data-picked", "");
-        try {
-          button.setPointerCapture(pointerId);
-        } catch {}
-        navigator.vibrate?.(SELECTION_VIBRATION_IN_MILLISECONDS);
-        placeGhost(startX, startY);
-      };
-      const cleanup = () => {
-        window.clearTimeout(timer);
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerup", onUp);
-        window.removeEventListener("pointercancel", onCancel);
-        isTouchDragActive = false;
-        ghost?.remove();
-        button.removeAttribute("data-picked");
-        composerStage.removeAttribute("data-drop-target");
-        document.body.removeAttribute("data-composer-dragging");
-      };
-      function onMove(ev) {
-        if (ev.pointerId !== pointerId) {
-          return;
-        }
-        if (!isActive) {
-          if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > SLOP) {
-            cleanup();
-          }
-          return;
-        }
-        ev.preventDefault();
-        placeGhost(ev.clientX, ev.clientY);
-      }
-      function onUp(ev) {
-        if (ev.pointerId !== pointerId) {
-          return;
-        }
-        if (isActive) {
-          suppressClickUntil = performance.now() + DRAG_CLICK_LOCK_IN_MILLISECONDS;
-          if (isOver) {
-            const [px, py] = stagePointToPercent(ev.clientX, ev.clientY - FINGER_OFFSET);
-            addItem(data, px, py);
-          }
-        }
-        cleanup();
-      }
-      function onCancel(ev) {
-        if (ev.pointerId === pointerId) {
-          cleanup();
-        }
-      }
-      window.addEventListener("pointermove", onMove, { passive: false });
-      window.addEventListener("pointerup", onUp);
-      window.addEventListener("pointercancel", onCancel);
-      timer = window.setTimeout(begin, TOUCH_DRAG_HOLD_IN_MILLISECONDS);
-    }
-    document
-      .querySelectorAll("[data-part='sticker-grid'] .sticker, [data-kind='text']")
-      .forEach((button) => {
-        button.addEventListener("pointerdown", (event) => {
-          lastPointerType = event.pointerType || "mouse";
-          if (lastPointerType === "mouse") {
-            button.draggable = true;
-            pendingComposerDrag = {
-              label: button.dataset.label,
-              type: button.dataset.type,
-            };
-            return;
-          }
-          button.draggable = false;
-          startTouchDrag(button, event);
-        });
-        button.addEventListener("contextmenu", (event) => {
-          if (lastPointerType !== "mouse") {
-            event.preventDefault();
-          }
-        });
-        button.addEventListener("dragstart", (event) => {
-          if (lastPointerType !== "mouse") {
-            event.preventDefault();
-            return;
-          }
-          pendingComposerDrag = {
-            label: button.dataset.label,
-            type: button.dataset.type,
-          };
-          event.dataTransfer.setData("application/json", JSON.stringify(pendingComposerDrag));
-          event.dataTransfer.effectAllowed = "copy";
-          const graphic = button.querySelector(".sticker-graphic");
-          if (graphic) {
-            const rect = graphic.getBoundingClientRect();
-            const previewWidth = rect.width || DRAG_PREVIEW_FALLBACK_IN_PIXELS;
-            const previewHeight = rect.height || DRAG_PREVIEW_FALLBACK_IN_PIXELS;
-            event.dataTransfer.setDragImage(
-              graphic,
-              previewWidth / CENTER_DIVISOR,
-              previewHeight / CENTER_DIVISOR,
-            );
-          }
-        });
-        button.addEventListener("dragend", (event) => {
-          const payload = pendingComposerDrag;
-          const rect = composerStage.getBoundingClientRect();
-          const insideStage =
-            payload &&
-            event.clientX >= rect.left &&
-            event.clientX <= rect.right &&
-            event.clientY >= rect.top &&
-            event.clientY <= rect.bottom;
-          if (insideStage) {
-            const [px, py] = stagePointToPercent(event.clientX, event.clientY);
-            addItem(payload, px, py);
-          }
-          pendingComposerDrag = null;
-          composerStage.removeAttribute("data-drop-target");
-        });
-        button.addEventListener("click", () => {
-          if (performance.now() < suppressClickUntil) {
-            return;
-          }
-          addItem({
-            label: button.dataset.label,
-            type: button.dataset.type,
-          });
-        });
-      });
-    composerStage.addEventListener("dragenter", (event) => {
-      event.preventDefault();
-      composerStage.setAttribute("data-drop-target", "");
-    });
-    composerStage.addEventListener("dragover", (event) => {
-      event.preventDefault();
-      event.dataTransfer.dropEffect = "copy";
-    });
-    composerStage.addEventListener("dragleave", (event) => {
-      if (!composerStage.contains(event.relatedTarget)) {
-        composerStage.removeAttribute("data-drop-target");
-      }
-    });
-    composerStage.addEventListener("drop", (event) => {
-      event.preventDefault();
-      composerStage.removeAttribute("data-drop-target");
-      let data = {};
-      try {
-        data = JSON.parse(event.dataTransfer.getData("application/json") || "{}");
-      } catch {}
-      if (!data.type && pendingComposerDrag) {
-        data = pendingComposerDrag;
-      }
-      pendingComposerDrag = null;
-      if (!data.type) {
-        return;
-      }
-      const [px, py] = stagePointToPercent(event.clientX, event.clientY);
-      addItem(data, px, py);
-    });
-    composerStage.addEventListener("pointerdown", (event) => {
-      const onBoard = event.target === composerStage || event.target.closest(".stage-hint");
-      if (!onBoard) {
-        return;
-      }
-      if (event.pointerType === "mouse" && event.button !== 0) {
-        return;
-      }
-      event.preventDefault();
-      const startX = event.clientX;
-      const startY = event.clientY;
-      const stage = composerStage.getBoundingClientRect();
-      const box = document.createElement("div");
-      box.className = "stage-marquee";
-      box.hidden = true;
-      composerStage.appendChild(box);
-      const pointerId = event.pointerId;
-      let hasDragged = false;
-      const move = (ev) => {
-        if (ev.pointerId !== pointerId) {
-          return;
-        }
-        const dx = ev.clientX - startX;
-        const dy = ev.clientY - startY;
-        if (!hasDragged && Math.hypot(dx, dy) < PALETTE_DRAG_SLOP_IN_PIXELS) {
-          return;
-        }
-        hasDragged = true;
-        box.hidden = false;
-        box.style.left = `${Math.min(startX, ev.clientX) - stage.left}px`;
-        box.style.top = `${Math.min(startY, ev.clientY) - stage.top}px`;
-        box.style.width = `${Math.abs(dx)}px`;
-        box.style.height = `${Math.abs(dy)}px`;
-      };
-      const up = (ev) => {
-        if (ev.pointerId !== pointerId) {
-          return;
-        }
-        composerStage.removeEventListener("pointermove", move);
-        composerStage.removeEventListener("pointerup", up);
-        composerStage.removeEventListener("pointercancel", up);
-        if (!hasDragged) {
-          box.remove();
-          setSelection([]);
-          return;
-        }
-        const rect = box.getBoundingClientRect();
-        box.remove();
-        const ids = items
-          .filter((item) => {
-            const node = nodeFor(item.id);
-            if (!node) {
-              return false;
-            }
-            const bounds = node.getBoundingClientRect();
-            return (
-              bounds.left < rect.right &&
-              bounds.right > rect.left &&
-              bounds.top < rect.bottom &&
-              bounds.bottom > rect.top
-            );
-          })
-          .map((item) => item.id);
-        setSelection(ids);
-      };
-      composerStage.addEventListener("pointermove", move);
-      composerStage.addEventListener("pointerup", up);
-      composerStage.addEventListener("pointercancel", up);
-    });
-    document
-      .querySelector("[data-part='composer-background-row']")
-      ?.querySelectorAll(".color-dot")
-      .forEach((swatch) => {
-        swatch.setAttribute("aria-pressed", String(swatch.hasAttribute("data-active")));
-        swatch.addEventListener("click", () => {
-          document
-            .querySelectorAll("[data-part='composer-background-row'] .color-dot")
-            .forEach((s) => {
-              s.removeAttribute("data-active");
-              s.setAttribute("aria-pressed", "false");
-            });
-          swatch.setAttribute("data-active", "");
-          swatch.setAttribute("aria-pressed", "true");
-          syncCustomSwatchState(
-            swatch.closest("[data-part='composer-background-row']"),
-            swatch.dataset.color,
-          );
-          composerStage.dataset.background =
-            swatch.dataset.background || nearestStageBackground(swatch.dataset.color);
-          composerStage.removeAttribute("data-custom-background");
-          const custom = document.querySelector(
-            "[data-part='composer-background-row'] input[type=color]",
-          );
-          if (custom && swatch.dataset.color) {
-            custom.value = swatch.dataset.color;
-          }
-          updateSend();
-        });
-      });
-    document
-      .querySelector("[data-part='composer-color-row']")
-      ?.querySelectorAll(".color-dot")
-      .forEach((swatch) => {
-        swatch.addEventListener("click", () => applyElementColor(swatch.dataset.color || ""));
-      });
-    const composerColorInput = document.querySelector(
-      "[data-part='composer-color-row'] input[type=color]",
-    );
-    if (composerColorInput) {
-      const onComposerColorInput = (event) => {
-        const value = event.target.value.toLowerCase();
-        applyElementColor(value);
-      };
-      composerColorInput.addEventListener("input", onComposerColorInput);
-      composerColorInput.addEventListener("change", onComposerColorInput);
-    }
-    document
-      .querySelector("[data-part='composer-background-row'] input[type=color]")
-      ?.addEventListener("input", (event) => {
-        const value = event.target.value.toLowerCase();
-        document
-          .querySelectorAll("[data-part='composer-background-row'] .color-dot")
-          .forEach((dot) => {
-            const on = (dot.dataset.color || "").toLowerCase() === value;
-            dot.toggleAttribute("data-active", on);
-            dot.setAttribute("aria-pressed", String(on));
-          });
-        composerStage.dataset.background = nearestStageBackground(value);
-        composerStage.style.setProperty("--stage-custom", value);
-        composerStage.setAttribute("data-custom-background", "");
-        syncCustomSwatchState(event.target.closest("[data-part='composer-background-row']"), value);
-        updateSend();
-      });
-    function nearestStageBackground(hex) {
-      const [hue, sat] = hslFromHex(hex);
-      if (sat < NEUTRAL_SATURATION) {
-        return "dourado";
-      }
-      const names = {
-        azul: BLUE_HUE_IN_DEGREES,
-        dourado: GOLD_HUE_IN_DEGREES,
-        lilas: LILAC_HUE_IN_DEGREES,
-        rosa: ROSE_HUE_IN_DEGREES,
-        verde: GREEN_HUE_IN_DEGREES,
-      };
-      let best = "rosa";
-      let bestDist = 999;
-      Object.entries(names).forEach(([name, target]) => {
-        const dist = Math.min(
-          Math.abs(hue - target),
-          FULL_CIRCLE_IN_DEGREES - Math.abs(hue - target),
-        );
-        if (dist < bestDist) {
-          best = name;
-          bestDist = dist;
-        }
-      });
-      return best;
-    }
-    window.__ateliePaintComposer = (picker, hex) => {
-      if (picker.hasAttribute("data-composer-color")) {
-        applyElementColor(hex);
-      }
-      if (picker.hasAttribute("data-composer-background")) {
-        composerStage.dataset.background = nearestStageBackground(hex);
-        updateSend();
-      }
-    };
-    function syncComposerActions() {
-      const setTool = (id, enabled, reason) => {
-        setControlDisabled(document.querySelector(`[data-part="${id}"]`), enabled, reason);
-      };
-      const undoReason =
-        history.length === 0
-          ? copy.text.emptyBoardNothingToUndoToast
-          : copy.text.noPreviousUndoStepToast;
-      setTool("composer-undo", history.length > 0, undoReason);
-      setTool("composer-clear", items.length > 0, copy.text.emptyBoardNothingToClearToast);
-      setTool("composer-download", items.length > 0, copy.text.emptyBoardNothingToDownloadToast);
-    }
-    const boardToast = document.querySelector("[data-part='composer-clear-toast']");
-    let boardToastApi = null;
-    function boardHasUndo() {
-      return history.length > 0;
-    }
-    function showBoardToast() {
-      if (!boardToast) {
-        return;
-      }
-      if (!boardToastApi) {
-        boardToastApi = wireUndoToast(boardToast, {
-          closeSelector: "[data-part='composer-clear-close']",
-          hasUndo: boardHasUndo,
-          hideVisual: () => {
-            boardToast.hidden = true;
-          },
-          onUndo: restoreBoard,
-          showVisual: () => {
-            boardToast.hidden = false;
-          },
-          undoSelector: "[data-part='composer-clear-undo']",
-        });
-      }
-      boardToastApi.show();
-    }
-    function restoreBoard() {
-      const previous = history.pop();
-      if (!previous) {
-        return;
-      }
-      items = JSON.parse(previous);
-      selectedIds.clear();
-      selectedId = null;
-      renderAll();
-    }
-    document.querySelector("[data-part='composer-undo']")?.addEventListener("click", (event) => {
-      const button = event.currentTarget;
-      if (!(button instanceof HTMLButtonElement) || button.disabled) {
-        return;
-      }
-      restoreBoard();
-    });
-    document.querySelector("[data-part='composer-clear']")?.addEventListener("click", () => {
-      if (!items.length) {
-        return;
-      }
-      snapshot();
-      items = [];
-      selectedId = null;
-      spawnIndex = 0;
-      renderAll();
-      showBoardToast();
-    });
-    const STAGE_BACKGROUNDS = {
-      dark: {
-        azul: ["var(--color-sky-270)", "var(--color-sky-310)", "var(--color-sky-320)"],
-        dourado: ["var(--color-gold-350)", "var(--color-gold-400)", "var(--color-gold-410)"],
-        lilas: ["var(--color-lilac-550)", "var(--color-lilac-650)", "var(--color-lilac-700)"],
-        rosa: ["var(--color-neutral-250)", "var(--color-neutral-350)", "var(--color-rose-590)"],
-        verde: ["var(--color-mint-240)", "var(--color-mint-260)", "var(--color-mint-270)"],
-      },
-      light: {
-        azul: ["var(--color-sky-100)", "var(--color-sky-150)", "var(--color-sky-190)"],
-        dourado: ["var(--color-gold-140)", "var(--color-gold-210)", "var(--color-gold-240)"],
-        lilas: ["var(--color-lilac-100)", "var(--color-lilac-250)", "var(--color-lilac-300)"],
-        rosa: ["var(--color-rose-100)", "var(--color-rose-180)", "var(--color-rose-350)"],
-        verde: ["var(--color-mint-100)", "var(--color-mint-130)", "var(--color-mint-140)"],
-      },
-    };
-    function paintStageBackground(ctx, width, height) {
-      const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-      const stops =
-        STAGE_BACKGROUNDS[theme][composerStage.dataset.background || "rosa"] ||
-        STAGE_BACKGROUNDS[theme].rosa;
-      const cx = width * WASH_CENTER_X_RATIO;
-      const cy = height * WASH_CENTER_Y_RATIO;
-      const radius = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy));
-      const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-      gradient.addColorStop(0, resolveCanvasColor(stops[0]));
-      gradient.addColorStop(WASH_COLOR_STOP, resolveCanvasColor(stops[1]));
-      gradient.addColorStop(1, resolveCanvasColor(stops[2]));
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, width, height);
-    }
-    function roundPill(ctx, x, y, width, height) {
-      const radius = height / CENTER_DIVISOR;
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.arcTo(x + width, y, x + width, y + height, radius);
-      ctx.arcTo(x + width, y + height, x, y + height, radius);
-      ctx.arcTo(x, y + height, x, y, radius);
-      ctx.arcTo(x, y, x + width, y, radius);
-      ctx.closePath();
-    }
-    const rasterReady = new Map();
-    const rasterPending = new Map();
-    function drawStageItem(ctx, item) {
-      const element = nodeFor(item.id);
-      if (!element) {
-        return;
-      }
-      const stage = composerStage.getBoundingClientRect();
-      const scale = item.scale || 1;
-      ctx.save();
-      ctx.translate(
-        (item.x / POSITION_SCALE_IN_PERCENT) * stage.width,
-        (item.y / POSITION_SCALE_IN_PERCENT) * stage.height,
-      );
-      ctx.scale(scale, scale);
-      ctx.shadowColor = copy.text.themeCanvasShadowRgba;
-      ctx.shadowBlur = 16;
-      ctx.shadowOffsetY = 10;
-      if (item.type === "text") {
-        const span = element.querySelector(".item-text");
-        const box = span.getBoundingClientRect();
-        const style = getComputedStyle(span);
-        const width = box.width / scale;
-        const height = box.height / scale;
-        roundPill(ctx, -width / CENTER_DIVISOR, -height / CENTER_DIVISOR, width, height);
-        ctx.fillStyle = style.backgroundColor;
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.lineWidth = parseFloat(style.borderTopWidth) || FALLBACK_LINE_WIDTH_IN_PIXELS;
-        ctx.strokeStyle = style.borderTopColor;
-        ctx.stroke();
-        ctx.fillStyle = style.color;
-        ctx.font = style.font;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(item.text, 0, 0);
-      } else {
-        const graphic = element.querySelector(".sticker-graphic");
-        if (!graphic) {
-          return ctx.restore();
-        }
-        const box = graphic.getBoundingClientRect();
-        const width = box.width / scale;
-        const height = box.height / scale;
-        const drawable = rasterReady.get(stickerRasterKey(item.type, item.color));
-        if (width > 1 && height > 1 && drawable) {
-          ctx.drawImage(drawable, -width / CENTER_DIVISOR, -height / CENTER_DIVISOR, width, height);
-        }
-      }
-      ctx.restore();
-    }
-    function primeRaster(type, tone) {
-      if (!type) {
-        return Promise.resolve(null);
-      }
-      const key = stickerRasterKey(type, tone);
-      if (rasterReady.has(key)) {
-        return Promise.resolve(rasterReady.get(key));
-      }
-      if (!rasterPending.has(key)) {
-        rasterPending.set(
-          key,
-          (async () => {
-            let svg = await loadStickerSvg(type);
-            svg = resolveStickerSvg(svg, tone);
-            if (!/\swidth\s*=/.test(svg)) {
-              svg = svg.replace("<svg", '<svg width="160" height="160"');
-            }
-            const url = URL.createObjectURL(
-              new Blob([svg], { type: "image/svg+xml;charset=utf-8" }),
-            );
-            try {
-              const stickerImage = new Image();
-              stickerImage.src = url;
-              await stickerImage.decode();
-              const raster = document.createElement("canvas");
-              raster.width = stickerImage.naturalWidth || STICKER_RASTER_FALLBACK_IN_PIXELS;
-              raster.height = stickerImage.naturalHeight || STICKER_RASTER_FALLBACK_IN_PIXELS;
-              raster.getContext("2d").drawImage(stickerImage, 0, 0, raster.width, raster.height);
-              rasterReady.set(key, raster);
-              return raster;
-            } finally {
-              URL.revokeObjectURL(url);
-            }
-          })().catch((error) => {
-            rasterPending.delete(key);
-            throw error;
-          }),
-        );
-      }
-      return rasterPending.get(key);
-    }
-    function primeStageRasters() {
-      items.forEach((item) => {
-        if (item.type !== "text") {
-          primeRaster(item.type, item.color).catch(() => {});
-        }
-      });
-    }
-    function stageCanvas() {
-      const width = composerStage.offsetWidth || composerStage.getBoundingClientRect().width;
-      const height = composerStage.offsetHeight || composerStage.getBoundingClientRect().height;
-      if (width < MINIMUM_RASTER_SIZE_IN_PIXELS || height < MINIMUM_RASTER_SIZE_IN_PIXELS) {
-        return null;
-      }
-      const pixelRatio = 2;
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      const ctx = canvas.getContext("2d");
-      ctx.scale(pixelRatio, pixelRatio);
-      paintStageBackground(ctx, width, height);
-      items.forEach((item) => {
-        try {
-          drawStageItem(ctx, item);
-        } catch {}
-      });
-      return canvas;
-    }
-    function saveCanvasFile(canvas) {
-      canvas.toBlob((blob) => {
-        if (!blob) {
-          setDownloadStatus(copy.text.imageGenerationFailedToast);
-          return;
-        }
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.download = copy.text.themeBoardDownloadFilename;
-        link.href = url;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        window.setTimeout(
-          () => URL.revokeObjectURL(url),
-          DOWNLOAD_URL_REVOKE_DELAY_IN_MILLISECONDS,
-        );
-      }, "image/png");
-    }
-    function setDownloadStatus(text) {
-      const status = document.querySelector("[data-part='composer-download-status']");
-      if (status) {
-        status.textContent = text;
-      }
-    }
-    async function downloadStageImage() {
-      const button = document.querySelector("[data-part='composer-download']");
-      if (!(button instanceof HTMLButtonElement) || button.disabled) {
-        return;
-      }
-      const needed = items.filter((item) => item.type !== "text");
-      const ready = needed.every((item) =>
-        rasterReady.has(stickerRasterKey(item.type, item.color)),
-      );
-      if (ready) {
-        const canvas = stageCanvas();
-        if (!canvas) {
-          setDownloadStatus(copy.text.imageGenerationFailedToast);
-          return;
-        }
-        saveCanvasFile(canvas);
-        setDownloadStatus(copy.text.imageDownloadedToast);
-        return;
-      }
-      setControlDisabled(button, false, copy.text.imageStillGeneratingToast);
-      setDownloadStatus(copy.text.downloadingImageToast);
-      let handle = null;
-      if (typeof window.showSaveFilePicker === "function") {
-        try {
-          handle = await window.showSaveFilePicker({
-            suggestedName: copy.text.themeBoardDownloadFilename,
-            types: [
-              {
-                accept: { "image/png": [".png"] },
-                description: copy.text.pngImageMimeLabel,
-              },
-            ],
-          });
-        } catch (error) {
-          if (error && error.name === "AbortError") {
-            syncComposerActions();
-            setDownloadStatus("");
-            return;
-          }
-          handle = null;
-        }
-      }
-      try {
-        await Promise.all(
-          needed.map((item) => primeRaster(item.type, item.color).catch(() => null)),
-        );
-        const canvas = stageCanvas();
-        if (!canvas) {
-          throw new Error("stage");
-        }
-        if (handle) {
-          const blob = await new Promise((resolve) => {
-            canvas.toBlob(resolve, "image/png");
-          });
-          if (!blob) {
-            throw new Error("png");
-          }
-          const stream = await handle.createWritable();
-          await stream.write(blob);
-          await stream.close();
-        } else {
-          saveCanvasFile(canvas);
-        }
-        setDownloadStatus(copy.text.imageDownloadedToast);
-      } catch {
-        setDownloadStatus(copy.text.imageGenerationFailedToast);
-      } finally {
-        syncComposerActions();
-      }
-    }
-    stickerGrid?.querySelectorAll(".sticker").forEach((button) => {
-      const graphic = button.querySelector(".sticker-graphic");
-      if (graphic && button.dataset.type) {
-        paintPaletteStickerGraphic(graphic, button.dataset.type, elementColor);
-        primeRaster(button.dataset.type, elementColor).catch(() => {});
-      }
-    });
-    document
-      .querySelector("[data-part='composer-download']")
-      ?.addEventListener("click", downloadStageImage);
-    syncColorControls();
-    updateSend();
-    syncComposerActions();
-  }
-  function resolveCanvasColor(value) {
-    const match = /^var\((--[a-z0-9-]+)\)$/u.exec(value.trim());
-    if (!match) {
-      return value;
-    }
-    const resolved = getComputedStyle(document.documentElement).getPropertyValue(match[1]).trim();
-    return resolved.length > 0 ? resolved : value;
-  }
-  function normalizeColorToHex(resolved) {
-    const context = document.createElement("canvas").getContext("2d");
-    if (context == null || resolved.length === 0) {
-      return "";
-    }
-    const sentinel = resolveCanvasColor("var(--color-mint-100)");
-    context.fillStyle = sentinel;
-    context.fillStyle = resolved;
-    const normalized = String(context.fillStyle);
-    if (normalized === sentinel && resolved.toLowerCase() !== sentinel.toLowerCase()) {
-      return "";
-    }
-    return normalized.startsWith("rgb") ? "" : normalized.toUpperCase();
-  }
-  function colorToHex(value) {
-    const resolved = resolveCanvasColor(String(value || "")).trim();
-    const hex = normalizeColorToHex(resolved);
-    if (hex.length > 0) {
-      return hex;
-    }
-    return normalizeColorToHex(resolveCanvasColor("var(--color-rose-460)"));
-  }
   const faqItems = [...document.querySelectorAll(".faq-item")];
   const closeFaq = new Map();
   faqItems.forEach((details) => {
@@ -3450,16 +1812,6 @@ function startShop() {
       link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || emptyOrder)}`;
       link.removeAttribute("aria-disabled");
     });
-    const orderComposerSend = document.querySelector("[data-part='composer-send']");
-    if (orderComposerSend) {
-      if (!text) {
-        orderComposerSend.removeAttribute("href");
-        setControlDisabled(orderComposerSend, false, copy.text.addKitOrThemeToSendToast);
-      } else {
-        orderComposerSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-        setControlDisabled(orderComposerSend, true, "");
-      }
-    }
   }
   let undoSnapshot = null;
   let undoRemove = null;
@@ -3693,6 +2045,7 @@ function startShop() {
   cartEdge.innerHTML =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h2.2l1.7 9.4a1.4 1.4 0 0 0 1.4 1.1h8.2a1.4 1.4 0 0 0 1.4-1.1L20.2 8H7.2"/><circle cx="10" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="19.2" r="1.35" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   cartEdge.addEventListener("click", (event) => {
+    hidePageTip();
     event.preventDefault();
     event.stopPropagation();
     if (cartPanel && !cartPanel.hidden && cartPanel.hasAttribute("data-open")) {
@@ -3846,76 +2199,6 @@ function startShop() {
   const productSvgCache = new Map();
   let productArtTimer = 0;
   let productArtKey = "";
-  function syncCustomSwatchState(picker, hex) {
-    const custom = picker.querySelector(".color-custom");
-    if (!custom) {
-      return;
-    }
-    const normalized = String(hex || "").toLowerCase();
-    const matchesPreset = [...picker.querySelectorAll(".color-dot")].some(
-      (dot) => (dot.dataset.color || "").toLowerCase() === normalized,
-    );
-    custom.toggleAttribute("data-active", !matchesPreset && normalized.length > 0);
-  }
-  function paintColorPicker(picker, hex, markTouched) {
-    const input = picker.querySelector('input[type="color"]');
-    if (!input) {
-      return;
-    }
-    const color = colorToHex(hex || input.value || "var(--color-rose-460)");
-    input.value = color;
-    picker.style.setProperty("--picked", color);
-    const hexLabel = picker.querySelector(".color-hex");
-    if (hexLabel) {
-      hexLabel.textContent = color.toUpperCase();
-    }
-    syncCustomSwatchState(picker, color);
-    picker
-      .querySelectorAll(".color-dot[data-selected], .color-custom[data-selected]")
-      .forEach((element) => {
-        element.removeAttribute("data-selected");
-      });
-    let isSelectedDot = false;
-    picker.querySelectorAll(".color-dot").forEach((dot) => {
-      const on = (dot.dataset.color || "").toLowerCase() === color;
-      dot.toggleAttribute("data-active", on);
-      dot.setAttribute("aria-pressed", String(on));
-      if (!markTouched || !on) {
-        return;
-      }
-      void dot.offsetWidth;
-      dot.setAttribute("data-selected", "");
-      isSelectedDot = true;
-    });
-    if (markTouched && !isSelectedDot) {
-      const custom = picker.querySelector(".color-custom");
-      if (custom) {
-        void custom.offsetWidth;
-        custom.setAttribute("data-selected", "");
-      }
-    }
-    if (markTouched) {
-      input.dataset.touched = "1";
-    }
-    if (picker.closest(".product-personal")) {
-      syncProductPreviewColorVariables(picker.closest(".product-personal"));
-      scheduleProductArt();
-    }
-    if (window.__ateliePaintComposer) {
-      window.__ateliePaintComposer(picker, color);
-    }
-  }
-  document.querySelectorAll("[data-color-picker]").forEach((picker) => {
-    const input = picker.querySelector('input[type="color"]');
-    if (!input) {
-      return;
-    }
-    paintColorPicker(picker, input.value, false);
-    picker.querySelectorAll(".color-dot").forEach((dot) => {
-      dot.addEventListener("click", () => paintColorPicker(picker, dot.dataset.color, true));
-    });
-    input.addEventListener("input", () => paintColorPicker(picker, input.value, true));
-  });
   function hslFromHex(hex) {
     const raw = (hex || "").replace("#", "");
     if (raw.length < HEX_COLOR_LENGTH) {
@@ -4397,6 +2680,7 @@ function startShop() {
   });
   const cartDock = document.querySelector("[data-part='cart-dock']");
   cartDock?.addEventListener("click", () => {
+    hidePageTip();
     if (cartPanel?.hidden) {
       openCart();
     } else {
@@ -5030,48 +3314,6 @@ function startShop() {
     ].filter((part) => part);
     input.value = parts.join("/");
   });
-  document.querySelectorAll("[data-catalog-color-picker], .catalog-colors").forEach((group) => {
-    const thumb =
-      group.previousElementSibling instanceof HTMLElement &&
-      group.previousElementSibling.classList.contains("product-thumb")
-        ? group.previousElementSibling
-        : group.closest(".product-thumb");
-    const tint = thumb?.querySelector(".catalog-tint");
-    if (!thumb || !tint) {
-      return;
-    }
-    const swatches = group.querySelectorAll(".color-dot, .catalog-swatch");
-    const paint = (swatch) => {
-      const tintColor = swatch.dataset.tint || swatch.dataset.color || "transparent";
-      tint.style.setProperty("--tint", tintColor);
-      thumb.setAttribute("data-tinted", "");
-      swatches.forEach((other) => {
-        const on = other === swatch;
-        other.toggleAttribute("data-active", on);
-        other.setAttribute("aria-pressed", String(on));
-      });
-    };
-    const clear = () => {
-      thumb.removeAttribute("data-tinted");
-      tint.style.removeProperty("--tint");
-      swatches.forEach((swatch) => {
-        swatch.removeAttribute("data-active");
-        swatch.setAttribute("aria-pressed", "false");
-      });
-    };
-    swatches.forEach((swatch) => {
-      swatch.setAttribute("aria-pressed", "false");
-      swatch.addEventListener("pointerenter", () => paint(swatch));
-      swatch.addEventListener("focus", () => paint(swatch));
-      swatch.addEventListener("click", () => paint(swatch));
-    });
-    group.addEventListener("pointerleave", clear);
-    group.addEventListener("focusout", (event) => {
-      if (!group.contains(event.relatedTarget)) {
-        clear();
-      }
-    });
-  });
   document.querySelectorAll("[data-carousel]").forEach((root) => {
     root.setAttribute("data-stack", "");
     const track = root.querySelector(".carousel-track");
@@ -5221,6 +3463,7 @@ function startShop() {
     if (!host || host.closest(".item-actions")) {
       return;
     }
+    host.removeAttribute("data-tip-dismissed");
     if (event.relatedTarget && host.contains(event.relatedTarget)) {
       return;
     }
@@ -5244,6 +3487,14 @@ function startShop() {
     }
     pageTipHost = null;
     hideTipElement(pageTip);
+  });
+  document.addEventListener("click", (event) => {
+    const host = event.target.closest?.("[data-tip]");
+    if (!host) {
+      return;
+    }
+    host.setAttribute("data-tip-dismissed", "");
+    hidePageTip();
   });
   window.addEventListener("scroll", placePageTip, {
     capture: true,

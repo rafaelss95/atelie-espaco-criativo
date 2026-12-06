@@ -4,37 +4,26 @@ const CATALOG_DEFAULT_PIECES = 10;
 const CENTS_PER_REAL = 100;
 const CENT_DIGIT_COUNT = 2;
 const REAL_PREFIX = "R$ ";
-const PIECE_PRICE_FOUR_IN_REAIS = 4;
-const PIECE_PRICE_FIVE_AND_A_HALF_IN_REAIS = 5.5;
-const PIECE_PRICE_FIVE_AND_NINE_IN_REAIS = 5.9;
-const PIECE_PRICE_SEVEN_AND_A_HALF_IN_REAIS = 7.5;
-const PIECE_PRICE_EIGHT_IN_REAIS = 8;
-const PIECE_PRICE_NINE_AND_A_HALF_IN_REAIS = 9.5;
-const PIECE_PRICE_FIFTEEN_AND_A_HALF_IN_REAIS = 15.5;
-const PIECE_PRICE_NINETEEN_AND_NINE_IN_REAIS = 19.9;
-const PIECE_PRICE_TWENTY_NINE_IN_REAIS = 29;
-const PIECE_PRICE_THIRTY_ONE_AND_A_HALF_IN_REAIS = 31.5;
-const PIECE_PRICE_SIXTY_NINE_IN_REAIS = 69;
 export const catalogDefaultPieces = CATALOG_DEFAULT_PIECES;
 export const piecePriceByProductId = {
-  baptismFavorsKit: PIECE_PRICE_FIVE_AND_A_HALF_IN_REAIS,
-  baptismGodparentsBox: PIECE_PRICE_SIXTY_NINE_IN_REAIS,
-  boysAdventureKit: PIECE_PRICE_FIVE_AND_A_HALF_IN_REAIS,
-  boysTableCombo: PIECE_PRICE_FIVE_AND_NINE_IN_REAIS,
-  bucketKit: PIECE_PRICE_THIRTY_ONE_AND_A_HALF_IN_REAIS,
-  coloringKit: PIECE_PRICE_NINE_AND_A_HALF_IN_REAIS,
-  easyAssemblyKit: PIECE_PRICE_FIVE_AND_A_HALF_IN_REAIS,
-  genderRevealKit: PIECE_PRICE_FIVE_AND_A_HALF_IN_REAIS,
-  girlsBagsKit: PIECE_PRICE_SEVEN_AND_A_HALF_IN_REAIS,
-  girlsLuxuryKit: PIECE_PRICE_FIVE_AND_A_HALF_IN_REAIS,
-  instagramFilters: PIECE_PRICE_TWENTY_NINE_IN_REAIS,
-  magicSlate: PIECE_PRICE_FIFTEEN_AND_A_HALF_IN_REAIS,
-  miniCinemaKit: PIECE_PRICE_NINETEEN_AND_NINE_IN_REAIS,
-  partyTube: PIECE_PRICE_FOUR_IN_REAIS,
-  piggyBank: PIECE_PRICE_FIVE_AND_A_HALF_IN_REAIS,
-  smallBoxes: PIECE_PRICE_FIVE_AND_A_HALF_IN_REAIS,
-  superPartyKit: PIECE_PRICE_FIVE_AND_NINE_IN_REAIS,
-  ziplockBag: PIECE_PRICE_EIGHT_IN_REAIS,
+  baptismFavorsKit: 5.5,
+  baptismGodparentsBox: 69,
+  boysAdventureKit: 5.5,
+  boysTableCombo: 5.9,
+  bucketKit: 31.5,
+  coloringKit: 9.5,
+  easyAssemblyKit: 5.5,
+  genderRevealKit: 5.5,
+  girlsBagsKit: 7.5,
+  girlsLuxuryKit: 5.5,
+  instagramFilters: 29,
+  magicSlate: 15.5,
+  miniCinemaKit: 19.9,
+  partyTube: 4,
+  piggyBank: 5.5,
+  smallBoxes: 5.5,
+  superPartyKit: 5.9,
+  ziplockBag: 8,
 } as const;
 
 export function formatReaisDigits(value: number): string {

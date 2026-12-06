@@ -1,17 +1,27 @@
 ---
+import { CardContentType } from "#source/card.ts";
+
 type Props = {
   class?: string;
   href?: string;
-  as?: "div" | "article" | "a";
+  as?: CardContentType;
+  "data-tone"?: string;
 };
 
-const { as = "div", class: className = "", href } = Astro.props as Props;
+const {
+  as = CardContentType.DIV,
+  class: className = "",
+  href,
+  ...attributes
+} = Astro.props as Props;
 ---
 
-{as === "article" ? (
-  <article class:list={["card", className]}><slot /></article>
-) : as === "a" ? (
-  <a class:list={["card", className]} href={href}><slot /></a>
+{as === CardContentType.ARTICLE ? (
+  <article {...attributes} class:list={["card", className]}><slot /></article>
+) : as === CardContentType.SECTION ? (
+  <section {...attributes} class:list={["card", className]}><slot /></section>
+) : as === CardContentType.ANCHOR ? (
+  <a {...attributes} class:list={["card", className]} href={href}><slot /></a>
 ) : (
-  <div class:list={["card", className]}><slot /></div>
+  <div {...attributes} class:list={["card", className]}><slot /></div>
 )}
