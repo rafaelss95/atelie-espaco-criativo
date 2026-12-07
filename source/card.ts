@@ -4,3 +4,8 @@ export enum CardContentType {
   DIV = "div",
   SECTION = "section",
 }
+
+export enum CardVariant {
+  FEEDBACK = "feedback",
+  PROCESS = "process",
+}

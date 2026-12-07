@@ -1,37 +1,18 @@
 ---
-import SiteNavigation from "#components/SiteNavigation.astro";
-import { Image } from "astro:assets";
-import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
+import Header from "#components/Header.astro";
 import CartPanel from "#components/CartPanel.astro";
-import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
-import SiteFooter from "#components/SiteFooter.astro";
-import BrandLockup from "#components/BrandLockup.astro";
-import Card from "#components/Card.astro";
-import InstagramProfileLink from "#components/InstagramProfileLink.astro";
-import ShopeeSealLink from "#components/ShopeeSealLink.astro";
+import Footer from "#components/Footer.astro";
 import MobileFloatChrome from "#components/MobileFloatChrome.astro";
-import WhatsAppButton from "#components/WhatsAppButton.astro";
-import Pill from "#components/Pill.astro";
-import PillIconFeedback from "#components/PillIconFeedback.astro";
-import PillIconBook from "#components/PillIconBook.astro";
-import PillIconKeepsake from "#components/PillIconKeepsake.astro";
-import PillIconQuestion from "#components/PillIconQuestion.astro";
-import PillIconSewingMachine from "#components/PillIconSewingMachine.astro";
-import PillIconStar from "#components/PillIconStar.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import Section from "#components/Section.astro";
+import FeedbackIcon from "#components/FeedbackIcon.astro";
+import FeedbackSection from "#components/FeedbackSection.astro";
+import ProcessSection from "#components/ProcessSection.astro";
+import AboutSection from "#components/AboutSection.astro";
+import HeroSection from "#components/HeroSection.astro";
+import FaqSection from "#components/FaqSection.astro";
+import ToTopButton from "#components/ToTopButton.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
 import { getFeedbacks } from "#source/feedback-repository.ts";
-import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
-import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
-import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
-import { SectionHeadingVariant } from "#source/section-heading-variant.ts";
-import {
-  applyStoreCopyTokens,
-  whatsappMeHref,
-  whatsappSiteOrderHref,
-} from "#source/store.ts";
 
 const feedbacks = await getFeedbacks();
 ---
@@ -43,333 +24,24 @@ const feedbacks = await getFeedbacks();
   robots={copy.pages.home.robots}
   title={copy.pages.home.title}
 >
-  <div aria-hidden="true" class="season">
-    <div class="season-garland"></div>
-  </div>
   <a class="skip-link" href="#content">
     {copy.text.skipToMainContent}
   </a>
-  <header class="header">
-    <div class="wrap" data-region="navigation">
-      <BrandLockup surface={BrandLockupSurface.HEADER} />
-      <div class="navigation-end">
-        <span aria-controls="site-navigation" hidden=""></span>
-        <SiteNavigation />
-        <div class="header-actions">
-          <MenuHeaderIconButton />
-          <ShopeeSealLink />
-          <button
-            aria-checked="false"
-            aria-label={copy.text.lightModeLabel}
-            class="theme-toggle"
-            data-part="theme-toggle"
-            role="switch"
-            type="button"
-          >
-            <span aria-hidden="true" class="theme-track">
-              <span class="theme-knob"></span>
-            </span>
-            <span class="theme-switch-label">
-              <span class="theme-label-light">{copy.text.lightModeLabel}</span>
-              <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
-            </span>
-          </button>
-          <WhatsAppButton
-            ariaLabel={copy.text.orderOnWhatsAppNavButton}
-            href={whatsappSiteOrderHref()}
-            layout={WhatsAppButtonLayoutType.COMPACT}
-          />
-          <CartHeaderIconButton />
-        </div>
-      </div>
-    </div>
-  </header>
+  <Header />
   <main class="wrap" id="content">
-    <section class="hero" data-animate="" data-part="start">
-      <div>
-        <Pill icon={PillIconKeepsake} label={copy.text.homeHeroEyebrow} />
-        <h1>
-          {copy.text.homeHeroLeadPrefix}
-          <span>{copy.text.homeHeroMemorableMemories}</span>.
-        </h1>
-        <p class="hero-sub">
-          {copy.text.homeHeroLeadMiddle}
-          <strong>{copy.text.homeHeroArtApprovalHighlight}</strong>
-          {copy.text.homeHeroLeadSuffix}
-          {copy.text.homeHeroLeadClosing}
-        </p>
-        <div class="hero-actions">
-          <WhatsAppButton
-            ariaLabel={copy.text.orderOnWhatsAppLabel}
-            href={whatsappSiteOrderHref()}
-            layout={WhatsAppButtonLayoutType.EXPANDED}
-          />
-          <a class="button" data-kind="secondary" href="/catalogo.html">
-            {copy.text.viewCatalogLink}
-          </a>
-        </div>
-      </div>
-      <Card
-        as="section"
-        aria-label={copy.text.bestSellingProductsHeading}
-        class="hero-card"
-        data-feature="best"
-      >
-        <figure
-          aria-label={copy.text.kitsInMotionSectionLabel}
-          class="hero-motion"
-        >
-          <video
-            height="686"
-            loop=""
-            muted=""
-            playsinline=""
-            poster="/assets/products/01-girls-luxury-kit.svg"
-            preload="auto"
-            width="960"
-          >
-            <source src="assets/hero-kits.mp4" type="video/mp4" />
-          </video>
-        </figure>
-        <div class="best-head">
-          <div>
-            <SectionHeading
-              heading={copy.text.partyFavoritesHeading}
-              icon={PillIconStar}
-              label={copy.text.bestSellersBadge}
-              variant={SectionHeadingVariant.BEST}
-            />
-          </div>
-        </div>
-        <div class="best-grid">
-          <Card as="a" class="best-item" href="/produtos/kit-festa-aventura-meninos.html">
-            <Image
-              alt={copy.text.superPartyKitImageAlt}
-              height="400"
-              loading="eager"
-              src="/assets/products/03-boys-adventure.svg"
-              width="560"
-            />
-            <span class="best-information">
-              <b>{copy.text.adventureKitCarouselTitle}</b>
-              <small>{copy.text.adventureKitCarouselThemes}</small>
-            </span>
-          </Card>
-          <Card as="a" class="best-item" href="/produtos/kit-lembrancinhas-batizado.html">
-            <Image
-              alt={copy.text.baptismKitCarouselImageAlt}
-              height="400"
-              loading="eager"
-              src="/assets/products/05-baptism-kit.svg"
-              width="560"
-            />
-            <span class="best-information">
-              <b>{copy.text.baptismKitCarouselTitle}</b>
-              <small>{copy.text.baptismKitCarouselSubtitle}</small>
-            </span>
-          </Card>
-        </div>
-        <a class="button" data-kind="secondary" href="/catalogo.html">
-          {copy.text.viewCatalogLinkWithSpace}
-        </a>
-      </Card>
-    </section>
-    <Section
-      aria-label={copy.text.howWeFulfillOrdersHeading}
-      class="process-board"
-      data-animate=""
-      data-part="process"
-      id="process"
-    >
-      <SectionHeading
-        heading={copy.text.processIntro}
-        icon={PillIconSewingMachine}
-        label={copy.text.howWeFulfillOrdersHeading}
-        variant={SectionHeadingVariant.PROCESS}
-      />
-      <div class="process-columns">
-        <Card as="article" class="process-card">
-          <span aria-hidden="true" class="process-icon" data-step="pick">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-          <h2>{copy.text.processStepChoose}</h2>
-          <p>
-            {copy.text.processStepChooseDetailPrefix}
-            <a
-              class="inline-link"
-              href={whatsappMeHref()}
-              rel="noopener"
-              target="_blank"
-            >
-              {copy.text.whatsappWord}
-            </a>
-            .
-          </p>
-        </Card>
-        <Card as="article" class="process-card">
-          <span aria-hidden="true" class="process-icon" data-step="pen">
-            <span class="pen-sheet"></span>
-            <span class="pen-line"></span>
-            <span class="pen-tip"></span>
-          </span>
-          <h2>{copy.text.processStepPersonalization}</h2>
-          <p>{copy.text.processStepPersonalizationDetail}</p>
-        </Card>
-        <Card as="article" class="process-card">
-          <span aria-hidden="true" class="process-icon" data-step="make">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-          <h2>{copy.text.processStepProduction}</h2>
-          <p>{copy.text.processStepProductionDetail}</p>
-        </Card>
-        <Card as="article" class="process-card">
-          <span aria-hidden="true" class="process-icon" data-step="pack">
-            <span class="pack-item"></span>
-            <span class="pack-box"></span>
-            <span class="pack-lid"></span>
-          </span>
-          <h2>{copy.text.processStepShipping}</h2>
-          <p>{copy.text.processStepShippingDetail}</p>
-        </Card>
-      </div>
-    </Section>
-    <Section
-      class="feedback-section"
-      data-animate=""
-      data-part="feedback"
-      id="feedback"
-    >
-      <SectionHeading
-        heading={copy.text.feedbacksSectionHeading}
-        icon={PillIconFeedback}
-        label={copy.text.feedbacksLabel}
-      />
-      <div
-        aria-label={copy.text.feedbacksSectionHeading}
-        class="feedback-carousel"
-        data-carousel="feedback"
-        role="region"
-        tabindex="0"
-      >
-        <div class="carousel-track">
-          {feedbacks.map((feedback) => (
-            <Card as="article" class="feedback-card">
-              <div aria-label={`${feedback.rating} de 5 estrelas`} class="stars" role="img">★★★★★</div>
-              <p>{feedback.text}</p>
-              <div class="client-meta">
-                {feedback.name}
-                <span>{feedback.productName} • {feedback.quantity} peças • {feedback.city}/{feedback.countryDivision}</span>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </Section>
-    <Section class="about-section" data-animate="" data-part="about" id="about">
-      <Card class="about-card">
-        <figure class="about-photo">
-          <Image
-            alt={copy.text.aboutMileneImageAlt}
-            height="1651"
-            loading="lazy"
-            src="/assets/owner.png"
-            width="1440"
-          />
-        </figure>
-        <div class="about-copy">
-          <SectionHeading
-            heading={copy.text.aboutUsStoryHeading}
-            icon={PillIconBook}
-            label={copy.text.aboutUsHeading}
-          />
-          <p>
-            {copy.text.aboutUsStoryLeadPrefix}
-            <strong>{copy.text.storeName}</strong>
-            {copy.text.aboutUsStoryLeadBody}
-          </p>
-          <p>
-            {copy.text.aboutUsInstagramLeadPrefix}
-            <InstagramProfileLink surface={InstagramProfileLinkSurface.INLINE}>
-              <strong>
-                {applyStoreCopyTokens(copy.text.instagramHandleTemplate)}
-              </strong>
-            </InstagramProfileLink>
-            {copy.text.aboutUsInstagramBody}
-          </p>
-          <p>{copy.text.aboutUsCraftsmanshipParagraph}</p>
-        </div>
-      </Card>
-    </Section>
-    <Section class="faq-section" data-animate="" data-part="faq" id="faq">
-      <SectionHeading
-        heading={copy.text.faqSectionHeading}
-        icon={PillIconQuestion}
-        label={copy.text.faqNavLabel}
-      />
-      <div class="faq-list">
-        <div class="faq-col">
-          <details class="faq-item" name="faq">
-            <summary>{copy.text.faqOrderQuestion}</summary>
-            <p>{copy.text.faqOrderAnswer}</p>
-          </details>
-          <details class="faq-item" name="faq">
-            <summary>{copy.text.faqProductionTimeQuestion}</summary>
-            <p>{copy.text.faqProductionTimeAnswer}</p>
-          </details>
-          <details class="faq-item" name="faq">
-            <summary>{copy.text.faqShippingBrazilQuestion}</summary>
-            <p>{copy.text.faqShippingBrazilAnswer}</p>
-          </details>
-          <details class="faq-item" name="faq">
-            <summary>{copy.text.faqStudioLocationQuestion}</summary>
-            <p>{copy.text.faqStudioLocationAnswer}</p>
-          </details>
-        </div>
-        <div class="faq-col">
-          <details class="faq-item" name="faq">
-            <summary>{copy.text.faqAnyThemeQuestion}</summary>
-            <p>{copy.text.faqAnyThemeAnswer}</p>
-          </details>
-          <details class="faq-item" name="faq">
-            <summary>{copy.text.faqArtApprovalQuestion}</summary>
-            <p>{copy.text.faqArtApprovalAnswer}</p>
-          </details>
-          <details class="faq-item" name="faq">
-            <summary>{copy.text.faqPaymentQuestion}</summary>
-            <p>{copy.text.faqPaymentAnswer}</p>
-          </details>
-          <details class="faq-item" name="faq">
-            <summary>{copy.text.faqCancellationQuestion}</summary>
-            <p>{copy.text.faqCancellationAnswer}</p>
-          </details>
-        </div>
-      </div>
-    </Section>
+    <HeroSection />
+    <ProcessSection />
+    <FeedbackSection
+      feedbacks={feedbacks}
+      heading={copy.text.feedbacksSectionHeading}
+      icon={FeedbackIcon}
+      label={copy.text.feedbacksLabel}
+    />
+    <AboutSection />
+    <FaqSection />
   </main>
-  <SiteFooter />
+  <Footer />
   <CartPanel />
   <MobileFloatChrome />
-  <button
-    aria-label={copy.text.backToTopAriaLabel}
-    class="to-top"
-    data-part="to-top"
-    hidden=""
-    type="button"
-  >
-    <svg aria-hidden="true" class="to-top-icon" viewBox="0 0 24 24">
-      <path
-        d="m6 14 6-6 6 6"
-        fill="none"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2.2"
-      ></path>
-    </svg>
-    <span class="to-label">{copy.text.backToTopLabel}</span>
-  </button>
+  <ToTopButton />
 </ShopLayout>

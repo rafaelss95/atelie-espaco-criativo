@@ -5,7 +5,9 @@ type Props = HTMLAttributes<"section">;
 
 const { class: className = "", ...attributes } = Astro.props as Props;
 ---
-<section {...attributes} class={className}><slot /></section>
+<section {...attributes} class={className}>
+  <slot />
+</section>
 <style>
   section {
     display: flex;

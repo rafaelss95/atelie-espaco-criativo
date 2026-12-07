@@ -1,0 +1,160 @@
+---
+import QuestionIcon from "#components/QuestionIcon.astro";
+import Section from "#components/Section.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import { copy } from "#source/copy.ts";
+
+const questions = [
+  [copy.text.faqOrderQuestion, copy.text.faqOrderAnswer],
+  [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeAnswer],
+  [copy.text.faqShippingBrazilQuestion, copy.text.faqShippingBrazilAnswer],
+  [copy.text.faqStudioLocationQuestion, copy.text.faqStudioLocationAnswer],
+  [copy.text.faqAnyThemeQuestion, copy.text.faqAnyThemeAnswer],
+  [copy.text.faqArtApprovalQuestion, copy.text.faqArtApprovalAnswer],
+  [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
+  [copy.text.faqCancellationQuestion, copy.text.faqCancellationAnswer],
+];
+---
+<Section class="faq-section" data-animate data-part="duvidas-frequentes" id="duvidas-frequentes">
+  <SectionHeading
+    heading={copy.text.faqSectionHeading}
+    icon={QuestionIcon}
+    label={copy.text.faqNavLabel}
+  />
+  <div class="faq-list">
+    {questions.map(([question, answer]) => (
+      <details class="faq-item" name="faq">
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</Section>
+<style>
+  .faq-section {
+    padding: 3rem 0;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 60rem) {
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  .faq-item {
+    background: var(--faq-item-background);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    padding: 0;
+    transition:
+      border-color 0.24s ease,
+      box-shadow 0.24s ease,
+      background-color 0.24s ease,
+      transform 0.2s var(--ease-spring);
+  }
+
+  .faq-item:hover {
+    background: var(--faq-item-hover-background);
+    border-color: var(--color-border-accent-soft);
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-0.1875rem);
+  }
+
+  .faq-item:focus-within {
+    background: var(--faq-item-open-background);
+    border-color: var(--faq-item-open-border);
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-0.1875rem);
+  }
+
+  .faq-item[open] {
+    background: var(--faq-item-open-background);
+    border-color: var(--faq-item-open-border);
+    box-shadow: var(--shadow-medium);
+  }
+
+  .faq-item[open] summary {
+    color: var(--faq-item-open-color);
+  }
+
+  .faq-item summary {
+    align-items: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    font-family: var(--font-text);
+    font-size: 0.90625rem;
+    font-weight: 900;
+    font-synthesis: none;
+    gap: 0.75rem;
+    justify-content: space-between;
+    list-style: none;
+    line-height: 1.2;
+    padding: 1rem 1.125rem;
+    transition: color 0.24s ease;
+    width: 100%;
+  }
+
+  .faq-item:hover summary,
+  .faq-item:focus-within summary {
+    color: var(--color-accent);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    color: var(--color-accent);
+    content: "+";
+    display: inline-block;
+    font-size: 1.125rem;
+    line-height: 1;
+    transform-origin: center;
+    transition: transform 0.36s var(--ease-spring);
+  }
+
+  .faq-item[open] summary::after {
+    transform: rotate(45deg) scale(1.15);
+  }
+
+  .faq-item[data-closing] summary::after {
+    transform: rotate(0deg) scale(1);
+    transition-duration: 0.2s;
+  }
+
+  .faq-item[open][data-closing] summary::after {
+    transform: rotate(0deg) scale(1);
+    transition-duration: 0.14s;
+  }
+
+  .faq-item summary:focus-visible {
+    border-radius: 0.5rem;
+    outline: 0.1875rem solid var(--color-accent);
+    outline-offset: 0.375rem;
+  }
+
+  .faq-item:not([open]) > p {
+    display: none;
+  }
+
+  .faq-item p {
+    color: var(--color-text-muted);
+    font-family: var(--font-text);
+    font-size: 0.84375rem;
+    font-weight: 600;
+    font-synthesis: none;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0 1.125rem 1rem;
+  }
+</style>

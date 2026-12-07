@@ -1,0 +1,101 @@
+---
+import FeedbackCard from "#components/FeedbackCard.astro";
+import Section from "#components/Section.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import type { Component } from "astro";
+import type { FeedbackRecord } from "#source/feedback-repository.ts";
+
+type Properties = {
+  feedbacks: readonly FeedbackRecord[];
+  heading: string;
+  icon: Component;
+  label: string;
+};
+
+const { feedbacks, heading, icon, label } = Astro.props as Properties;
+---
+<Section
+  class="feedback-section"
+  data-animate
+  data-part="feedbacks"
+  id="feedbacks"
+>
+  <SectionHeading heading={heading} icon={icon} label={label} />
+  <div
+    aria-label={heading}
+    class="feedback-carousel"
+    data-carousel="feedback"
+    role="region"
+    tabindex="0"
+  >
+    <div class="carousel-track" data-looped="1">
+      <div class="carousel-set">
+        {feedbacks.map((feedback) => (
+          <FeedbackCard feedback={feedback} />
+        ))}
+      </div>
+      <div aria-hidden="true" class="carousel-set">
+        {feedbacks.map((feedback) => (
+          <FeedbackCard feedback={feedback} />
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
+<style>
+  .feedback-section {
+    max-width: 100%;
+    overflow-x: clip;
+    padding: 3rem 0;
+  }
+
+  .javascript .feedback-section [data-reveal-item] {
+    opacity: 0;
+    transform: translate3d(0, 2.75rem, 0) scale(0.96);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft),
+      box-shadow 0.35s var(--ease-spring);
+  }
+
+  .javascript .feedback-section [data-reveal-item][data-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .feedback-carousel {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding-block: 0.5rem 1rem;
+  }
+
+  .carousel-track {
+    align-items: flex-start;
+    animation: feedbackMarquee 35.9s linear infinite;
+    display: flex;
+    min-height: 21rem;
+    width: max-content;
+  }
+
+  .carousel-set {
+    display: flex;
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  .javascript .carousel-track [data-variant="feedback"] {
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .javascript .carousel-track [data-variant="feedback"]:hover {
+    transform: translateY(-0.1875rem);
+  }
+
+  .feedback-carousel:hover .carousel-track,
+  .feedback-carousel:focus-within .carousel-track {
+    animation-play-state: paused;
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import type { Component } from "astro";
+import { IconSize } from "#source/icon-size.ts";
 
 type Props = {
   dataFilter?: string;
@@ -7,9 +8,17 @@ type Props = {
   interactive?: boolean;
   label: string;
   selected?: boolean;
+  size?: IconSize;
 };
 
-const { dataFilter, icon, interactive = false, label, selected = false } = Astro.props;
+const {
+  dataFilter,
+  icon,
+  interactive = false,
+  label,
+  selected = false,
+  size = IconSize.MEDIUM,
+} = Astro.props;
 const Element = interactive ? "button" : "span";
 const Icon = icon;
 ---
@@ -21,6 +30,54 @@ const Icon = icon;
   role={interactive ? "tab" : undefined}
   type={interactive ? "button" : undefined}
 >
-  {typeof icon === "string" ? <span aria-hidden="true">{icon}</span> : <Icon kind={dataFilter || ""} />}
+  {typeof icon === "string" ? (
+    <span aria-hidden="true">{icon}</span>
+  ) : (
+    <Icon kind={dataFilter || ""} size={size} />
+  )}
   <span class="pill-label">{label}</span>
 </Element>
+<style>
+  .pill {
+    align-items: center;
+    background: var(--pill-background);
+    border: 0.0625rem solid var(--pill-border);
+    border-radius: 62.4375rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(214, 77, 121, 0.08);
+    color: var(--pill-color);
+    display: inline-flex;
+    font-size: 0.75rem;
+    font-weight: 800;
+    gap: 0.4375rem;
+    letter-spacing: 0.05rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.875rem;
+    text-transform: uppercase;
+    transition:
+      background-color 0.48s ease,
+      color 0.48s ease,
+      border-color 0.48s ease,
+      box-shadow 0.48s ease,
+      transform 0.2s var(--ease-spring);
+  }
+
+  .pill-label {
+    line-height: 1.2;
+  }
+
+  .pill[aria-selected="true"] {
+    background: var(--color-rose-530);
+    border-color: var(--color-rose-530);
+    color: var(--color-fixed-white);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pill {
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .pill:hover {
+      transform: translateY(-0.1875rem);
+    }
+  }
+</style>

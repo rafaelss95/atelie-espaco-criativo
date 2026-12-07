@@ -1,0 +1,107 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"article">;
+
+const { class: className = "", ...attributes } = Astro.props as Props;
+---
+<article {...attributes} class={className || "product-card"}>
+  <slot />
+</article>
+<style>
+  .product-card {
+    background: var(--color-surface);
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+    scroll-margin-top: calc(var(--header-height, 4.75rem) + 0.75rem);
+    color: var(--color-text);
+    transition:
+      background-color 0.48s ease,
+      border-color 0.3s ease,
+      color 0.48s ease,
+      box-shadow 0.35s var(--ease-spring),
+      transform 0.35s var(--ease-spring);
+    will-change: transform;
+  }
+
+  .product-card:target {
+    border-color: var(--color-accent);
+    box-shadow:
+      0 0 0 0.1875rem rgba(214, 77, 121, 0.28),
+      var(--shadow-small);
+  }
+
+  .product-card[data-filtering] {
+    animation: filterPop 0.42s var(--ease-spring) both;
+  }
+
+  .product-card::after {
+    background: var(--color-shine);
+    content: "";
+    height: 100%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: translateX(-150%) skewX(-20deg);
+    width: 45%;
+  }
+
+  .product-card:hover {
+    transform: translateY(-0.1875rem);
+  }
+
+  .product-card:hover::after {
+    animation: shimmerSweep 0.75s ease;
+  }
+
+  .product-card[hidden] {
+    display: none !important;
+  }
+
+  .product-card:has([data-theme="girls"]),
+  .product-card:has([data-theme="gender-reveal"]) {
+    border-color: var(--color-accent-girls);
+  }
+
+  .product-card:has([data-theme="boys"]) {
+    border-color: var(--color-accent-boys);
+  }
+
+  .product-card:has([data-theme="baptism"]) {
+    border-color: var(--color-accent-baptism);
+  }
+
+  .product-card:has([data-theme="kit"]) {
+    border-color: var(--color-accent-kit);
+  }
+
+  .product-card:has([data-theme="girls"]):hover,
+  .product-card:has([data-theme="gender-reveal"]):hover {
+    border-color: var(--color-accent-girls);
+    box-shadow: 0 0.75rem 1.5rem rgba(226, 88, 138, 0.28);
+  }
+
+  .product-card:has([data-theme="boys"]):hover {
+    border-color: var(--color-accent-boys);
+    box-shadow: 0 0.75rem 1.5rem rgba(36, 114, 158, 0.28);
+  }
+
+  .product-card:has([data-theme="baptism"]):hover {
+    border-color: var(--color-accent-baptism);
+    box-shadow: 0 0.75rem 1.5rem rgba(210, 153, 47, 0.28);
+  }
+
+  .product-card:has([data-theme="kit"]):hover {
+    border-color: var(--color-accent-kit);
+    box-shadow: 0 0.75rem 1.5rem rgba(194, 58, 104, 0.28);
+  }
+</style>

@@ -1,10 +1,11 @@
 ---
-import { CardContentType } from "#source/card.ts";
+import { CardContentType, CardVariant } from "#source/card.ts";
 
 type Props = {
   class?: string;
   href?: string;
   as?: CardContentType;
+  variant?: CardVariant;
   "data-tone"?: string;
 };
 
@@ -12,16 +13,94 @@ const {
   as = CardContentType.DIV,
   class: className = "",
   href,
+  variant,
   ...attributes
 } = Astro.props as Props;
 ---
-
 {as === CardContentType.ARTICLE ? (
-  <article {...attributes} class:list={["card", className]}><slot /></article>
+  <article
+    data-variant={variant}
+    {...attributes}
+    class:list={["card", className]}
+  >
+    <slot />
+  </article>
 ) : as === CardContentType.SECTION ? (
-  <section {...attributes} class:list={["card", className]}><slot /></section>
+  <section
+    data-variant={variant}
+    {...attributes}
+    class:list={["card", className]}
+  >
+    <slot />
+  </section>
 ) : as === CardContentType.ANCHOR ? (
-  <a {...attributes} class:list={["card", className]} href={href}><slot /></a>
+  <a
+    data-variant={variant}
+    {...attributes}
+    class:list={["card", className]}
+    href={href}
+  >
+    <slot />
+  </a>
 ) : (
-  <div {...attributes} class:list={["card", className]}><slot /></div>
+  <div data-variant={variant} {...attributes} class:list={["card", className]}>
+    <slot />
+  </div>
 )}
+<style>
+  .card {
+    cursor: default;
+    transition: transform 0.2s var(--ease-spring);
+  }
+
+  .card[href] {
+    cursor: pointer;
+  }
+
+  .card:hover {
+    transform: translateY(-0.1875rem);
+  }
+
+  .card[data-variant="feedback"] {
+    background: var(--feedback-card-background);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 20rem;
+    flex-direction: column;
+    height: 21rem;
+    overflow: visible;
+    padding: 1.625rem;
+    transition:
+      background-color 0.48s ease,
+      color 0.48s ease,
+      border-color 0.48s ease,
+      box-shadow 0.48s ease,
+      transform 0.2s var(--ease-spring);
+    width: 20rem;
+  }
+
+  .card[data-variant="process"] {
+    transition:
+      border-color 0.24s ease,
+      box-shadow 0.24s ease,
+      transform 0.36s var(--ease-spring);
+  }
+
+  .card[data-variant="process"]:hover,
+  .card[data-variant="process"]:focus-within {
+    border-color: var(--color-border-accent-soft);
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-0.5rem);
+  }
+
+  @media (max-width: 47.5rem) {
+    .card[data-variant="feedback"] {
+      flex-basis: 16.25rem;
+      height: 23rem;
+      width: 16.25rem;
+    }
+  }
+</style>

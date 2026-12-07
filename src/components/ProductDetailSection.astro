@@ -1,5 +1,10 @@
 ---
 import ProductAddToCartButton from "#components/ProductAddToCartButton.astro";
+import Button from "#components/Button.astro";
+import FloatField from "#components/FloatField.astro";
+import ChoiceFieldset from "#components/ChoiceFieldset.astro";
+import BoyIcon from "#components/BoyIcon.astro";
+import GirlIcon from "#components/GirlIcon.astro";
 import ProductCouponFreightFields from "#components/ProductCouponFreightFields.astro";
 import PersonalizationPreview from "#components/PersonalizationPreview.astro";
 import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
@@ -35,21 +40,14 @@ const DifferentialSpecListItem =
   </a>
   <PersonalizationPreview
     imageAlt={pageText[content.imageAltKey]}
-    imageSrc={content.imageSrc}
+    imageSrc={content.images[0].src}
   />
   <div>
     <div class="product-heading">
-      <h1>{pageText[content.titleKey]}</h1>
-      <a
-        class="button"
-        data-kind="whatsapp"
-        data-slot="share"
-        href={whatsappMeHref()}
-        rel="noopener"
-        target="_blank"
-      >
+      <h1 class="product-title">{pageText[content.titleKey]}</h1>
+      <Button dataKind="whatsapp" dataSlot="share" href={whatsappMeHref()}>
         {copy.text.shareButton}
-      </a>
+      </Button>
     </div>
     <p class="product-description">{productDescription}</p>
     <form class="product-personal">
@@ -74,75 +72,17 @@ const DifferentialSpecListItem =
           label={copy.text.differentialLabel}
         />
       </ul>
-      <fieldset class="choice-row">
-        <legend>{copy.text.genderLabel}</legend>
-        <div class="choice-toggle" data-choice="gender">
-          <label>
-            <input
-              name="person-gender"
-              type="radio"
-              value={copy.text.genderBoy}
-            />
-            <span>
-              <svg aria-hidden="true" class="choice-icon" viewBox="0 0 24 24">
-                <circle
-                  cx="12"
-                  cy="7.2"
-                  fill="none"
-                  r="3"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                ></circle>
-                <path
-                  d="M7 19.5v-.6a5 5 0 0 1 5-4.4h0a5 5 0 0 1 5 4.4v.6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-width="1.8"
-                ></path>
-              </svg>
-              {copy.text.genderBoy}
-            </span>
-          </label>
-          <label>
-            <input
-              name="person-gender"
-              type="radio"
-              value={copy.text.genderGirl}
-            />
-            <span>
-              <svg aria-hidden="true" class="choice-icon" viewBox="0 0 24 24">
-                <circle
-                  cx="12"
-                  cy="8"
-                  fill="none"
-                  r="3"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                ></circle>
-                <path
-                  d="M15.2 5.4c1.2-.9 2.6.1 2.3 1.3-.3.9-1.5 1.1-2.3.6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                ></path>
-                <path
-                  d="M7 19.8v-.5a5 5 0 0 1 5-4.5h0a5 5 0 0 1 5 4.5v.5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-width="1.8"
-                ></path>
-              </svg>
-              {copy.text.genderGirl}
-            </span>
-          </label>
-        </div>
-      </fieldset>
+      <ChoiceFieldset
+        dataChoice="gender"
+        label={copy.text.genderLabel}
+        name="person-gender"
+        options={[
+          { icon: BoyIcon, value: copy.text.genderBoy },
+          { icon: GirlIcon, value: copy.text.genderGirl },
+        ]}
+      />
       <div class="person-identity">
-        <label class="float-field">
+        <FloatField label={copy.text.nameLabel}>
           <input
             autocomplete="name"
             maxlength="40"
@@ -150,19 +90,17 @@ const DifferentialSpecListItem =
             placeholder={copy.text.namePlaceholderExample}
             type="text"
           />
-          <span>{copy.text.nameLabel}</span>
-        </label>
-        <label class="float-field">
+        </FloatField>
+        <FloatField label={copy.text.ageLabel}>
           <input
             maxlength="20"
             name="person-age"
             placeholder={copy.text.agePlaceholderExample}
             type="text"
           />
-          <span>{copy.text.ageLabel}</span>
-        </label>
+        </FloatField>
       </div>
-      <label class="float-field">
+      <FloatField label={copy.text.eventDateLabel}>
         <input
           autocomplete="off"
           data-part="party-date"
@@ -172,19 +110,247 @@ const DifferentialSpecListItem =
           placeholder={copy.text.eventDatePlaceholder}
           type="text"
         />
-        <span>{copy.text.eventDateLabel}</span>
-      </label>
-      <label class="float-field">
+      </FloatField>
+      <FloatField label={copy.text.observationsLabel}>
         <textarea
           maxlength="280"
           name="person-notes"
           placeholder={copy.text.observationsPlaceholder}
           rows="3"
         ></textarea>
-        <span>{copy.text.observationsLabel}</span>
-      </label>
+      </FloatField>
     </form>
     <ProductCouponFreightFields />
     <ProductAddToCartButton />
   </div>
 </section>
+<style>
+  .product-detail {
+    align-items: start;
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    margin: 0 auto;
+    padding: 3rem 0;
+    width: min(73.75rem, calc(100% - 2.5rem));
+    --field-surface: var(--color-background);
+  }
+
+  .product-heading {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    margin-bottom: 0.625rem;
+  }
+
+  .product-title {
+    font-family: var(--font-text);
+    font-size: 2.125rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 0;
+    text-decoration: none;
+  }
+
+  .product-personal {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+    margin: 1.125rem 0 1rem;
+  }
+
+  .product-price-slot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin: 0.25rem 0 1.125rem;
+  }
+
+  .person-identity {
+    align-items: start;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 2fr) minmax(6.5rem, 1fr);
+  }
+
+  .person-identity .float-field {
+    min-width: 0;
+  }
+
+  @media (max-width: 20rem) {
+    .person-identity {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .product-personal > div,
+  .product-personal > fieldset,
+  .product-personal > label,
+  .product-personal > p {
+    grid-column: 1 / -1;
+  }
+
+  .product-personal > label:has(label[name="person-name"]),
+  .product-personal > label:has(label[name="person-age"]) {
+    grid-column: auto;
+  }
+
+  .product-personal label {
+    color: var(--color-text);
+    display: grid;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    gap: 0.25rem;
+  }
+
+  .product-personal
+    input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
+  .product-personal select,
+  .product-personal textarea {
+    background: var(--color-control-background);
+    border: 0.0625rem solid var(--color-control-border);
+    border-radius: 0.75rem;
+    color: var(--color-control-text);
+    font: inherit;
+    padding: 0.625rem 0.75rem;
+    width: 100%;
+    font-weight: 700;
+  }
+
+  .product-personal
+    input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
+  .product-personal select {
+    height: 2.625rem;
+  }
+
+  .product-detail .price-row {
+    align-items: center;
+    background: var(--color-surface-rose);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 1rem;
+    gap: 0.75rem;
+    justify-content: flex-start;
+    margin-bottom: 0.75rem;
+    max-width: 100%;
+    padding: 0.625rem 0.875rem;
+    width: fit-content;
+  }
+
+  .product-detail .freight {
+    margin-top: 1rem;
+  }
+
+  .product-detail .button-buy-whatsapp {
+    margin-top: 0;
+  }
+
+  .product-detail .field-action-row[data-field-action="coupon"] {
+    margin-top: 0.875rem;
+  }
+
+  @media (max-width: 50rem) {
+    .product-description {
+      order: 3;
+    }
+
+    .product-price-slot {
+      order: 4;
+    }
+
+    .product-specs {
+      order: 5;
+    }
+
+    .product-personal {
+      order: 7;
+    }
+
+    .product-detail .field-action-row[data-field-action="coupon"] {
+      order: 8;
+    }
+
+    .product-detail .freight {
+      order: 9;
+    }
+
+    .product-detail .button-buy-whatsapp {
+      order: 10;
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .product-personal {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .product-heading .button[data-slot="share"] {
+    flex: none;
+    margin-top: 0.125rem;
+  }
+
+  .product-detail .button[data-slot="share"] {
+    margin-top: 0.625rem;
+  }
+
+  .product-back {
+    align-items: center;
+    color: var(--color-text-accent-strong);
+    display: inline-flex;
+    font-weight: 800;
+    gap: 0.5rem;
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    min-height: 3rem;
+    width: fit-content;
+  }
+
+  .product-back::before {
+    content: "←";
+    font-size: 1.125rem;
+    line-height: 1;
+    transition: transform 0.28s var(--ease-spring);
+  }
+
+  .product-back:hover {
+    color: var(--color-accent);
+  }
+
+  .product-back:hover::before {
+    transform: translateX(-0.25rem);
+  }
+
+  @media (max-width: 50rem) {
+    .product-personal input,
+    .product-personal select {
+      min-height: 3rem;
+    }
+
+    .product-detail {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-detail > div {
+      display: contents;
+    }
+
+    .product-back {
+      order: 1;
+    }
+
+    .product-heading {
+      flex-wrap: wrap;
+      order: 2;
+    }
+
+    .product-title {
+      font-size: 1.75rem;
+    }
+  }
+
+  .product-description + .price-offer {
+    margin-top: 0.5rem;
+  }
+</style>

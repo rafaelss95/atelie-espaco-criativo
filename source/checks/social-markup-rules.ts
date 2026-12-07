@@ -3,23 +3,18 @@ import { relative } from "node:path";
 import { isAstroFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
-const allowedInstagramGlyphFiles = new Set(["src/components/InstagramGlyph.astro"]);
+export type SocialMarkupRule = "instagram" | "shopee" | "whatsapp";
+
 const allowedInstagramHrefFiles = new Set([
   "src/components/InstagramBrandHandleLink.astro",
   "src/components/InstagramFooterHandleLink.astro",
   "src/components/InstagramInlineProfileLink.astro",
   "src/components/InstagramProfileLink.astro",
 ]);
-const allowedWhatsAppGlyphFiles = new Set([
-  "src/components/WhatsAppGlyph.astro",
-  "src/components/WhatsAppGlyphCompact.astro",
-]);
+const allowedWhatsAppIconFiles = new Set(["src/components/WhatsAppIcon.astro"]);
 
-const allowedShopeeGlyphFiles = new Set(["src/components/ShopeeGlyph.astro"]);
-const allowedWhatsAppOutlineGlyphFiles = new Set(["src/components/WhatsAppOutlineGlyph.astro"]);
-const shopeeGlyphPattern = /M4\.6 7\.3h14\.8l\.7 12\.1/u;
-const whatsAppOutlineGlyphPattern = /M3\.6 20\.4l1\.2-3\.6A8\.6/u;
-const instagramGlyphPattern = /cx="17\.2"\s+cy="6\.8"/u;
+const allowedShopeeIconFiles = new Set(["src/components/ShopeeIcon.astro"]);
+const shopeeIconPattern = /M4\.6 7\.3h14\.8l\.7 12\.1/u;
 const instagramHrefPattern = /store\.instagram\.url/u;
 const whatsAppBrandPattern = /M17\.472 14\.382/u;
 const whatsAppCompactPattern = /M12\.04 2C6\.58/u;
@@ -37,49 +32,32 @@ export function socialMarkupProblems(root: string): readonly string[] {
         `${normalized} must route Instagram profile links through InstagramProfileLink`,
       );
     }
-    if (instagramGlyphPattern.test(text) && !allowedInstagramGlyphFiles.has(normalized)) {
-      problems.push(`${normalized} must render InstagramGlyph instead of an inline Instagram SVG`);
-    }
-    if (whatsAppCompactPattern.test(text) && !allowedWhatsAppGlyphFiles.has(normalized)) {
+    if (whatsAppCompactPattern.test(text) && !allowedWhatsAppIconFiles.has(normalized)) {
       problems.push(
-        `${normalized} must render WhatsAppGlyphCompact instead of an inline compact WhatsApp SVG`,
+        `${normalized} must render WhatsAppIcon instead of an inline compact WhatsApp SVG`,
       );
     }
-    if (whatsAppBrandPattern.test(text) && !allowedWhatsAppGlyphFiles.has(normalized)) {
+    if (whatsAppBrandPattern.test(text) && !allowedWhatsAppIconFiles.has(normalized)) {
       problems.push(
-        `${normalized} must render WhatsAppGlyph instead of an inline brand WhatsApp SVG`,
+        `${normalized} must render WhatsAppIcon instead of an inline brand WhatsApp SVG`,
       );
     }
   }
   return problems;
 }
 
-export function shopeeGlyphProblems(root: string): readonly string[] {
+export function shopeeIconProblems(root: string): readonly string[] {
   const problems: string[] = [];
   for (const filePath of listFiles(root)) {
     const normalized = relative(root, filePath).split("\\").join("/");
     if (
-      shopeeGlyphPattern.test(readFileSync(filePath, "utf8")) &&
-      !allowedShopeeGlyphFiles.has(normalized)
+      shopeeIconPattern.test(readFileSync(filePath, "utf8")) &&
+      !allowedShopeeIconFiles.has(normalized)
     ) {
-      problems.push(`${normalized} must render ShopeeGlyph instead of an inline Shopee SVG`);
+      problems.push(`${normalized} must render ShopeeIcon instead of an inline Shopee SVG`);
     }
   }
   return problems;
 }
 
-export function whatsAppOutlineGlyphProblems(root: string): readonly string[] {
-  const problems: string[] = [];
-  for (const filePath of listFiles(root)) {
-    const normalized = relative(root, filePath).split("\\").join("/");
-    if (
-      whatsAppOutlineGlyphPattern.test(readFileSync(filePath, "utf8")) &&
-      !allowedWhatsAppOutlineGlyphFiles.has(normalized)
-    ) {
-      problems.push(
-        `${normalized} must render WhatsAppOutlineGlyph instead of an inline outline WhatsApp SVG`,
-      );
-    }
-  }
-  return problems;
-}
+export const socialMarkupRuleNames = ["instagram", "shopee", "whatsapp"] as const;

@@ -1,78 +1,19 @@
 ---
-import SiteNavigation from "#components/SiteNavigation.astro";
-import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
+import Header from "#components/Header.astro";
 import CartPanel from "#components/CartPanel.astro";
-import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
 import MobileFloatChrome from "#components/MobileFloatChrome.astro";
-import SiteFooter from "#components/SiteFooter.astro";
-import BrandLockup from "#components/BrandLockup.astro";
-import ShopeeSealLink from "#components/ShopeeSealLink.astro";
-import WhatsAppButton from "#components/WhatsAppButton.astro";
+import ToTopButton from "#components/ToTopButton.astro";
+import Footer from "#components/Footer.astro";
 import { copy } from "#source/copy.ts";
-import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
-import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
-import { whatsappSiteOrderHref } from "#source/store.ts";
 ---
 <a class="skip-link" href="#content">
   {copy.text.skipToMainContent}
 </a>
-<header class="header">
-  <div class="wrap" data-region="navigation">
-    <BrandLockup surface={BrandLockupSurface.HEADER} />
-    <div class="navigation-end">
-      <span aria-controls="site-navigation" hidden=""></span>
-      <SiteNavigation catalogIsCurrent />
-      <div class="header-actions">
-        <MenuHeaderIconButton />
-        <ShopeeSealLink />
-        <button
-          aria-checked="false"
-          aria-label={copy.text.lightModeLabel}
-          class="theme-toggle"
-          data-part="theme-toggle"
-          role="switch"
-          type="button"
-        >
-          <span aria-hidden="true" class="theme-track">
-            <span class="theme-knob"></span>
-          </span>
-          <span class="theme-switch-label">
-            <span class="theme-label-light">{copy.text.lightModeLabel}</span>
-            <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
-          </span>
-        </button>
-        <WhatsAppButton
-          ariaLabel={copy.text.orderOnWhatsAppNavButton}
-          href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayoutType.COMPACT}
-        />
-        <CartHeaderIconButton />
-      </div>
-    </div>
-  </div>
-</header>
+<Header catalogIsCurrent />
 <main id="content">
   <slot />
 </main>
-<SiteFooter />
+<Footer />
 <CartPanel />
 <MobileFloatChrome />
-<button
-  aria-label={copy.text.backToTopAriaLabel}
-  class="to-top"
-  data-part="to-top"
-  hidden=""
-  type="button"
->
-  <svg aria-hidden="true" class="to-top-icon" viewBox="0 0 24 24">
-    <path
-      d="m6 14 6-6 6 6"
-      fill="none"
-      stroke="currentColor"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="2.2"
-    ></path>
-  </svg>
-  <span class="to-label">{copy.text.backToTopLabel}</span>
-</button>
+<ToTopButton />

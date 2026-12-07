@@ -12,3 +12,9 @@ export enum FieldActionRowScope {
   CART = "cart",
   PAGE = "page",
 }
+
+export enum DisabledTooltipLayout {
+  CART_HEADER = "cart-header",
+  CART_FOOTER = "cart-footer",
+  FIELD_ACTION = "field-action",
+}

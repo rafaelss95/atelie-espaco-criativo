@@ -28,3 +28,20 @@ const { ariaLabel, href, linkClass, rel, target, tip, tipPosition } =
     <slot />
   </span>
 </a>
+<style>
+  .icon-label-link {
+    align-items: flex-end;
+    display: inline-flex;
+    text-decoration: none;
+  }
+
+  .icon-label-link__icon {
+    display: block;
+    flex: none;
+    line-height: 0;
+  }
+
+  .icon-label-link__label {
+    line-height: 1;
+  }
+</style>

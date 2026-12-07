@@ -1,5 +1,6 @@
 ---
 import { copy } from "#source/copy.ts";
+import Price from "#components/Price.astro";
 import { resolvedOfferForProductId } from "#source/product-offer-price.ts";
 import type { ProductId } from "#source/products.ts";
 import {
@@ -38,6 +39,7 @@ const promoNowLabel = promoActive
   ? formatReaisAmount(resolved.finalPriceInReais)
   : "";
 ---
+
 <p
   class="price-offer"
   data-base-piece-price={String(resolved.basePriceInReais)}
@@ -45,8 +47,8 @@ const promoNowLabel = promoActive
   data-product-id={productId}
 >
   <span class="price-promo-line" hidden={!promoActive}>
-    {copy.text.priceFromWord} <span class="price-was">{promoWasLabel}</span>{" "}
-    {copy.text.pricePerWord} <span class="price-value">{promoNowLabel}</span>
+    {copy.text.priceFromWord} <Price amount={promoWasLabel} isStruck />{" "}
+    {copy.text.pricePerWord} <Price amount={promoNowLabel} />
   </span>
   <span class="price-unit-line" hidden={promoActive}>
     {unitLine}
@@ -55,3 +57,17 @@ const promoNowLabel = promoActive
     {pageTotalLine}
   </span>
 </p>
+<style>
+  .coupon-deal {
+    align-items: baseline;
+    display: flex;
+    gap: 0.625rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .coupon-now {
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: 900;
+  }
+</style>

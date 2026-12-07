@@ -201,9 +201,15 @@ function shopProblems(root: string): readonly string[] {
   }
   const copyPath = join(root, "source/copy.ts");
   const scriptPath = join(root, "src/scripts/shop.ts");
+  const cartPanelPath = join(root, "src/components/CartPanel.astro");
   const copySource = existsSync(copyPath) ? readFileSync(copyPath, "utf8") : "";
+  const cartPanelSource = existsSync(cartPanelPath) ? readFileSync(cartPanelPath, "utf8") : "";
   const script = existsSync(scriptPath) ? readFileSync(scriptPath, "utf8") : "";
-  if (!copySource.includes('class="cart-quantity"') || !script.includes(".cart-quantity span")) {
+  if (
+    (!copySource.includes('class="cart-quantity"') &&
+      !cartPanelSource.includes('class="cart-quantity"')) ||
+    !script.includes(".cart-quantity span")
+  ) {
     problems.push("the cart row quantity is not rendered");
   }
   if (script.includes("bump(cartCount)") || script.includes("bump(dockCount)")) {

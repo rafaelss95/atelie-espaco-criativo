@@ -1,0 +1,62 @@
+---
+type Props = {
+  amount: string;
+  className?: string;
+  isEmphasized?: boolean;
+  isStruck?: boolean;
+};
+
+const {
+  amount,
+  className,
+  isEmphasized = false,
+  isStruck = false,
+} = Astro.props;
+---
+
+<span
+  class={className}
+  data-emphasis={isEmphasized ? "" : null}
+  data-part="price"
+  data-strike={isStruck ? "" : null}
+>
+  {amount}
+</span>
+<style>
+  :global([data-part="price"]) {
+    color: var(--color-text);
+    display: inline-block;
+    font: inherit;
+    justify-self: start;
+    letter-spacing: 0;
+    position: relative;
+    white-space: nowrap;
+    width: fit-content;
+  }
+
+  :global([data-part="price"][data-strike]) {
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  :global([data-part="price"][data-strike])::after {
+    background: currentColor;
+    border-radius: 6.1875rem;
+    content: "";
+    height: 0.125rem;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 55%;
+    transform: rotate(-8deg);
+  }
+
+  :global([data-part="price"][data-emphasis]) {
+    color: var(--color-text);
+    font-size: 1.125rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+</style>

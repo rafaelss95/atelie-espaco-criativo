@@ -61,6 +61,14 @@ describe("source rules", () => {
     const root = writeTree({ "theme.css": card });
     expect(checkSourceRules(root)).toEqual([]);
   });
+  test("rejects undefined CSS custom properties", () => {
+    const root = writeTree({
+      "theme.css": ".card { color: var(--missing-token, pink); }\n",
+    });
+    expect(checkSourceRules(root).some((problem) => problem.includes("--missing-token"))).toBe(
+      true,
+    );
+  });
   test("rejects comments, px, em, raw colors, extra fonts, and element selectors", () => {
     const root = writeTree({
       "theme.css": [

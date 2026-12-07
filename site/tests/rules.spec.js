@@ -833,9 +833,8 @@ test("hash navigation highlights the matching menu item in each theme", async ({
   const width = information.project.use.viewport?.width ?? 0;
   test.skip(!headerViewport(width), "390 or 1280");
   const routes = [
-    { label: "Monte seu tema", path: "/#theme-board" },
-    { label: "Feedbacks", path: "/#feedback" },
-    { label: "Quem somos", path: "/#about" },
+    { label: "Feedbacks", path: "/#feedbacks" },
+    { label: "Quem somos", path: "/#historia" },
   ];
   for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme });

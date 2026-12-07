@@ -1,6 +1,6 @@
 ---
 import HeaderIconButton from "#components/HeaderIconButton.astro";
-import ShopeeGlyph from "#components/ShopeeGlyph.astro";
+import ShopeeIcon from "#components/ShopeeIcon.astro";
 import { copy } from "#source/copy.ts";
 import { store } from "#source/store.ts";
 ---
@@ -13,5 +13,15 @@ import { store } from "#source/store.ts";
   rel="noopener"
   target="_blank"
 >
-  <ShopeeGlyph />
+  <ShopeeIcon />
 </HeaderIconButton>
+<style>
+  .header-icon-button.shopee-seal {
+    color: var(--color-shopee);
+  }
+
+  .header-icon-button.shopee-seal:hover,
+  .header-icon-button.shopee-seal:focus-visible {
+    color: var(--color-shopee-hover);
+  }
+</style>

@@ -34,3 +34,111 @@ const imageAlt = copy.text[homeHighlightedProductImageAltKey[productId]];
   />
   <b>{title}</b>
 </Card>
+<style>
+  .home-kit {
+    background: transparent;
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    gap: 0.875rem;
+    isolation: isolate;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 1rem;
+    position: relative;
+  }
+
+  .home-kit::after {
+    background: var(--color-shine);
+    content: "";
+    height: 100%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: translateX(-150%) skewX(-20deg);
+    width: 45%;
+    z-index: 2;
+  }
+
+  .home-kit img {
+    aspect-ratio: 7 / 5;
+    background: var(--color-surface-rose);
+    border-radius: 0.75rem;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .home-kit,
+  .home-kit b {
+    color: var(--color-text);
+    font-family: var(--font-text);
+    text-decoration: none;
+  }
+
+  .home-kit b {
+    font-size: 0.875rem;
+    font-weight: 900;
+    line-height: 1.25;
+    min-height: 2.5rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .home-kit[data-tone="girls"] {
+    border-color: var(--color-rose-450);
+  }
+
+  .home-kit[data-tone="boys"] {
+    border-color: var(--color-sky-230);
+  }
+
+  .home-kit[data-tone="baptism"] {
+    border-color: var(--color-gold-250);
+  }
+
+  .home-kit[data-tone="gender-reveal"] {
+    border-color: var(--color-rose-430);
+  }
+
+  .home-kit[data-tone="kit"] {
+    border-color: var(--color-gold-230);
+  }
+
+  .home-kit:hover {
+    transform: translateY(-0.1875rem);
+  }
+
+  .home-kit:hover::after {
+    animation: shimmerSweep 0.75s ease;
+  }
+
+  .home-kit[data-tone="girls"]:hover {
+    border-color: var(--color-accent-girls);
+    box-shadow: 0 0.75rem 1.5rem rgba(226, 88, 138, 0.28);
+  }
+
+  .home-kit[data-tone="boys"]:hover {
+    border-color: var(--color-accent-boys);
+    box-shadow: 0 0.75rem 1.5rem rgba(36, 114, 158, 0.28);
+  }
+
+  .home-kit[data-tone="baptism"]:hover {
+    border-color: var(--color-accent-baptism);
+    box-shadow: 0 0.75rem 1.5rem rgba(210, 153, 47, 0.28);
+  }
+
+  .home-kit[data-tone="gender-reveal"]:hover {
+    border-color: var(--color-accent-girls);
+    box-shadow: 0 0.75rem 1.5rem rgba(226, 88, 138, 0.28);
+  }
+
+  .home-kit[data-tone="kit"]:hover {
+    border-color: var(--color-accent-kit);
+    box-shadow: 0 0.75rem 1.5rem rgba(194, 58, 104, 0.28);
+  }
+</style>

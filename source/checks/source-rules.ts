@@ -21,6 +21,7 @@ import {
 } from "#source/checks/css-order-rules.ts";
 import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks/css-rules.ts";
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
+import { cssVariableProblems } from "#source/checks/css-variable-rules.ts";
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
 import { disabledMarkupProblems } from "#source/checks/disabled-markup-rules.ts";
 import { experienceProblems } from "#source/checks/experience-rules.ts";
@@ -38,6 +39,7 @@ import {
 } from "#source/checks/file-kinds.ts";
 import { filenameProblems } from "#source/checks/filename-rules.ts";
 import { listFiles } from "#source/checks/files.ts";
+import { globalProblems } from "#source/checks/global-rules.ts";
 import { hrefProblems } from "#source/checks/href-rules.ts";
 import { identifierProblems } from "#source/checks/identifier-rules.ts";
 import { importCycleProblems, relativeImportProblems } from "#source/checks/import-rules.ts";
@@ -63,11 +65,7 @@ import {
   scriptConventionProblems,
   siteStylesheetConventionProblems,
 } from "#source/checks/script-conventions-pass.ts";
-import {
-  shopeeGlyphProblems,
-  socialMarkupProblems,
-  whatsAppOutlineGlyphProblems,
-} from "#source/checks/social-markup-rules.ts";
+import { shopeeIconProblems, socialMarkupProblems } from "#source/checks/social-markup-rules.ts";
 import { storeProblems } from "#source/checks/store-rules.ts";
 import { svgMarkupProblems } from "#source/checks/svg-rules.ts";
 import { typescriptProblems } from "#source/checks/typescript-rules.ts";
@@ -90,16 +88,16 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...storeProblems(root));
   problems.push(...copyReferenceProblems(root));
   problems.push(...colorTokenProblems(root));
+  problems.push(...cssVariableProblems(root));
   problems.push(...siteStylesheetConventionProblems(root));
   problems.push(...identifierProblems(root));
   problems.push(...folderDepthProblems(root));
   problems.push(...catalogProblems(root));
   problems.push(...productImageSourceProblems(root));
   problems.push(...pricingProblems(root));
-  problems.push(...shopeeGlyphProblems(root));
+  problems.push(...shopeeIconProblems(root));
   problems.push(...socialMarkupProblems(root));
   problems.push(...whatsAppColorProblems(root));
-  problems.push(...whatsAppOutlineGlyphProblems(root));
   problems.push(...svgMarkupProblems(root));
   problems.push(...productIdentifierProblems(root));
   problems.push(...layoutProblems(root));
@@ -123,6 +121,7 @@ export function checkSourceRules(root: string): readonly string[] {
     problems.push(...classProblems(filePath, text));
     problems.push(...languageProblems(filePath, text));
     problems.push(...workflowProblems(filePath, text));
+    problems.push(...globalProblems(filePath, text));
     if (!isConventionScriptFile(filePath)) {
       problems.push(...polarityProblems(filePath, text));
     }

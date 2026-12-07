@@ -3,7 +3,12 @@ import { isCssFile, isMarkupFile, isScriptWithCjsFile } from "#source/checks/fil
 import { listFiles } from "#source/checks/files.ts";
 
 const skipLinkTarget = "content";
-const sectionLinkTargets = ["about", "faq", "feedback"] as const;
+const sectionLinkTargets = [
+  "como-funciona",
+  "duvidas-frequentes",
+  "feedbacks",
+  "historia",
+] as const;
 const referenceAttributes = [
   "aria-controls",
   "aria-describedby",
@@ -98,9 +103,7 @@ function styleIdentifierProblems(
 }
 
 function isHexColor(name: string): boolean {
-  return (
-    /^[\da-f]{3}$/iu.test(name) || /^[\da-f]{6}$/iu.test(name) || /^[\da-f]{8}$/iu.test(name)
-  );
+  return /^[\da-f]{3}$/iu.test(name) || /^[\da-f]{6}$/iu.test(name) || /^[\da-f]{8}$/iu.test(name);
 }
 
 function isChecked(filePath: string): boolean {

@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
-const FAQ_LINK_SELECTOR = '.site-navigation a[data-scroll="faq"]';
+const FAQ_LINK_SELECTOR = '.site-navigation a[data-scroll="duvidas-frequentes"]';
 const FAQ_LINK_LABEL = "Dúvidas frequentes";
 const HEADER_CLEARANCE_TOLERANCE_IN_PIXELS = 1;
 const PHONE_WIDTH_IN_PIXELS = 390;
@@ -9,7 +9,7 @@ const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 
 async function readFaqPosition(page) {
   return page.evaluate(() => {
-    const faq = document.querySelector("#faq");
+    const faq = document.querySelector("#duvidas-frequentes");
     const heading = faq.querySelector("h2");
     const header = document.querySelector(".header");
     const active = [...document.querySelectorAll(".site-navigation a[data-active]")].map((link) =>
@@ -37,9 +37,9 @@ for (const width of [PHONE_WIDTH_IN_PIXELS, DESKTOP_WIDTH_IN_PIXELS]) {
       }
       const link = page.locator(FAQ_LINK_SELECTOR);
       await expect(link).toHaveText(FAQ_LINK_LABEL);
-      await expect(link).toHaveAttribute("href", "/#faq");
+      await expect(link).toHaveAttribute("href", "/#duvidas-frequentes");
       await link.click();
-      await page.waitForURL(/\/#faq$/u);
+      await page.waitForURL(/\/#duvidas-frequentes$/u);
       await expect
         .poll(async () => {
           const position = await readFaqPosition(page);

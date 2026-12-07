@@ -1,5 +1,6 @@
 ---
 import FieldActionRow from "#components/FieldActionRow.astro";
+import FreightForm from "#components/FreightForm.astro";
 import {
   FieldActionRowActionType,
   FieldActionRowField,
@@ -17,14 +18,8 @@ import { copy } from "#source/copy.ts";
   field={FieldActionRowField.COUPON}
   scope={FieldActionRowScope.PAGE}
 />
-<form class="freight" data-part="freight-page">
-  <FieldActionRow
-    actionDescribedBy="page-freight-reason"
-    actionDisabledReason={copy.text.enterZipToCalculateToast}
-    actionLabel={copy.text.calculateShippingButton}
-    actionType={FieldActionRowActionType.SUBMIT}
-    field={FieldActionRowField.CEP}
-    scope={FieldActionRowScope.PAGE}
-  />
-  <p class="freight-result" id="freight-page-result" role="status"></p>
-</form>
+<FreightForm
+  partId="freight-page"
+  resultId="freight-page-result"
+  scope={FieldActionRowScope.PAGE}
+/>

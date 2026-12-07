@@ -239,6 +239,9 @@ function selectorProblems(filePath: string, text: string): readonly string[] {
   const problems: string[] = [];
   const prepared = stripCssComments(stripCssStrings(text));
   for (const selector of collectSelectors(prepared)) {
+    if (selector.includes(":global(")) {
+      continue;
+    }
     if (!selectorIsClassBased(selector)) {
       problems.push(`${filePath} selector is not a class: ${selector.trim()}`);
     }

@@ -23,5 +23,28 @@ const Heading = headingLevel;
 ---
 <div class="section-head" data-variant={variant}>
   <Pill icon={icon} label={label} />
-  <Heading>{heading}</Heading>
+  <Heading class="section-title">{heading}</Heading>
 </div>
+<style>
+  .section-head {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-start;
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    font-size: clamp(1.625rem, 3.4vw, 2.375rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .section-head[data-variant="best"] .section-title {
+    font-size: 1.375rem;
+    line-height: 1.15;
+  }
+</style>

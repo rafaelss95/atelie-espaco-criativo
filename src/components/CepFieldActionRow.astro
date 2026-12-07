@@ -1,7 +1,10 @@
 ---
 import DisabledTooltip from "#components/DisabledTooltip.astro";
+import Button from "#components/Button.astro";
+import FloatField from "#components/FloatField.astro";
 import {
   FieldActionRowActionType,
+  DisabledTooltipLayout,
   FieldActionRowScope,
 } from "#source/field-action-row.ts";
 import { copy } from "#source/copy.ts";
@@ -24,7 +27,7 @@ const {
 const isCart = scope === FieldActionRowScope.CART;
 ---
 <div class="field-action-row" data-field-action="cep">
-  <label class="float-field" data-field="cep">
+  <FloatField action field="cep" label={copy.text.zipCodeLabel}>
     <input
       aria-describedby={isCart ? "freight-result" : "freight-page-result"}
       aria-label={copy.text.zipCodeLabel}
@@ -36,19 +39,38 @@ const isCart = scope === FieldActionRowScope.CART;
       placeholder={copy.text.zipCodeInputPlaceholder}
       type="text"
     />
-    <span>{copy.text.zipCodeLabel}</span>
-  </label>
+  </FloatField>
   <DisabledTooltip
     describedBy={actionDescribedBy}
+    layout={DisabledTooltipLayout.FIELD_ACTION}
     reason={actionDisabledReason}
   >
-    <button
-      aria-describedby={actionDescribedBy}
-      class="button"
-      data-kind="secondary"
+    <Button
+      ariaDescribedBy={actionDescribedBy}
+      class="field-action-button"
+      dataKind="secondary"
       type={actionType}
     >
       {actionLabel}
-    </button>
+    </Button>
   </DisabledTooltip>
 </div>
+<style>
+  .field-action-row {
+    align-items: stretch;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.625rem;
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .field-action-row [data-field="cep"] {
+    flex: 1 1 0;
+    margin: 0;
+    min-width: 0;
+    width: auto;
+  }
+
+</style>

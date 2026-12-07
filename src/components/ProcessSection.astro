@@ -1,0 +1,373 @@
+---
+import Card from "#components/Card.astro";
+import { CardVariant } from "#source/card.ts";
+import Section from "#components/Section.astro";
+import SewingMachineIcon from "#components/SewingMachineIcon.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import { copy } from "#source/copy.ts";
+import { SectionHeadingVariant } from "#source/section-heading-variant.ts";
+import { whatsappMeHref } from "#source/store.ts";
+---
+<Section
+  aria-label={copy.text.howWeFulfillOrdersHeading}
+  class="process-board"
+  data-animate
+  data-part="como-funciona"
+  id="como-funciona"
+>
+  <SectionHeading
+    heading={copy.text.processIntro}
+    icon={SewingMachineIcon}
+    label={copy.text.howWeFulfillOrdersHeading}
+    variant={SectionHeadingVariant.PROCESS}
+  />
+  <div class="process-columns">
+      <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+      <span aria-hidden="true" class="process-icon" data-step="pick">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <h2 class="process-title">{copy.text.processStepChoose}</h2>
+      <p>
+        {copy.text.processStepChooseDetailPrefix}{" "}
+        <a
+          class="inline-link"
+          href={whatsappMeHref()}
+          rel="noopener"
+          target="_blank"
+        >
+          {copy.text.whatsappWord}
+        </a>
+        .
+      </p>
+    </Card>
+      <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+      <span aria-hidden="true" class="process-icon" data-step="pen">
+        <span class="pen-sheet"></span>
+        <span class="pen-line"></span>
+        <span class="pen-tip"></span>
+      </span>
+      <h2 class="process-title">{copy.text.processStepPersonalization}</h2>
+      <p>{copy.text.processStepPersonalizationDetail}</p>
+    </Card>
+      <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+      <span aria-hidden="true" class="process-icon" data-step="make">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <h2 class="process-title">{copy.text.processStepProduction}</h2>
+      <p>{copy.text.processStepProductionDetail}</p>
+    </Card>
+      <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+      <span aria-hidden="true" class="process-icon" data-step="pack">
+        <span class="pack-item"></span>
+        <span class="pack-box"></span>
+        <span class="pack-lid"></span>
+      </span>
+      <h2 class="process-title">{copy.text.processStepShipping}</h2>
+      <p>{copy.text.processStepShippingDetail}</p>
+    </Card>
+  </div>
+</Section>
+<style>
+  .process-board {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+  }
+
+  .process-columns {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .process-card {
+    align-self: start;
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    min-height: 12.5rem;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 1.25rem 1.25rem;
+    position: relative;
+    transition:
+      transform 0.36s var(--ease-spring),
+      box-shadow 0.24s ease,
+      border-color 0.24s ease;
+  }
+
+  .process-card:hover,
+  .process-card:focus-within {
+    border-color: var(--color-border-accent-soft);
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-0.5rem);
+  }
+
+  .process-card:hover .process-icon,
+  .process-card:focus-within .process-icon {
+    transform: scale(1.025);
+  }
+
+  .process-card::before {
+    background: var(--color-rose-500);
+    border-radius: inherit;
+    content: "";
+    height: 0.25rem;
+    inset: 0 0 auto;
+    position: absolute;
+    z-index: 1;
+  }
+
+  .process-icon {
+    --lid: var(--process-icon-lid);
+    --mark: var(--process-icon-mark);
+    background: var(--process-icon-background);
+    border: 0.0625rem solid var(--process-icon-border);
+    color: var(--process-icon-color);
+    display: block;
+    height: 4.5rem;
+    margin: 0 -1.25rem 1rem;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.36s var(--ease-spring);
+    width: calc(100% + 2.5rem);
+  }
+
+  .process-card > span:not(.process-icon) {
+    align-items: center;
+    background: var(--color-surface-rose);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-accent);
+    display: flex;
+    font-size: 0.75rem;
+    font-weight: 900;
+    height: 2rem;
+    justify-content: center;
+    letter-spacing: 0.06rem;
+    margin-bottom: 0.75rem;
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    right: auto;
+    z-index: 2;
+    width: 2rem;
+  }
+
+  .process-title {
+    color: var(--color-rose-500);
+    font-size: 1.125rem;
+    font-weight: 900;
+    margin: 0 0 0.375rem;
+  }
+
+  .process-card p {
+    color: var(--color-text-muted);
+    font-size: 0.90625rem;
+    height: auto;
+    line-height: 1.35;
+    margin: 0;
+    max-width: 30ch;
+  }
+
+  .javascript [data-animate] [data-reveal-item].process-card {
+    transition:
+      transform 0.36s var(--ease-spring),
+      box-shadow 0.24s ease,
+      border-color 0.24s ease;
+  }
+
+  [data-step="pick"] {
+    align-items: center;
+    display: flex;
+    gap: 0.3125rem;
+    justify-content: center;
+  }
+
+  [data-step="pick"] span {
+    animation: pickCard 3.2s ease-in-out infinite;
+    background: transparent;
+    border: 0.125rem solid currentColor;
+    border-radius: 0.1875rem;
+    height: 1.125rem;
+    position: relative;
+    width: 0.875rem;
+  }
+
+  [data-step="pick"] span:nth-child(2),
+  [data-step="pick"] span:nth-child(2)::after {
+    animation-delay: 0.45s;
+  }
+
+  [data-step="pick"] span:nth-child(3),
+  [data-step="pick"] span:nth-child(3)::after {
+    animation-delay: 0.9s;
+  }
+
+  [data-step="pick"] span::after {
+    animation: pickMark 3.2s ease-in-out infinite;
+    border-bottom: 0.125rem solid var(--mark);
+    border-left: 0.125rem solid var(--mark);
+    content: "";
+    display: block;
+    height: 0.25rem;
+    margin: 0.3125rem 0 0 0.125rem;
+    opacity: 0;
+    transform: rotate(-45deg);
+    width: 0.4375rem;
+  }
+
+  [data-step="pen"] .pen-sheet {
+    border: 0.125rem solid currentColor;
+    border-radius: 0.1875rem;
+    height: 1.75rem;
+    left: 50%;
+    margin-left: -2.5rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.5rem;
+  }
+
+  [data-step="pen"] .pen-line {
+    animation: penLine 3.2s ease-in-out infinite 0.6s;
+    background: currentColor;
+    border-radius: 0.125rem;
+    height: 0.125rem;
+    left: calc(50% - 1.75rem);
+    position: absolute;
+    top: 50%;
+    transform: scaleX(1) translateY(-50%);
+    transform-origin: left center;
+    width: 1.625rem;
+  }
+
+  [data-step="pen"] .pen-tip {
+    animation: penTip 3.2s ease-in-out infinite 0.6s;
+    background: currentColor;
+    border-radius: 0.125rem;
+    height: 0.75rem;
+    left: calc(50% + 1.75rem);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.125rem;
+  }
+
+  [data-step="make"] span {
+    background: currentColor;
+    border-radius: 0.125rem;
+    height: 0.5rem;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 2.5rem;
+  }
+
+  [data-step="make"] span:nth-child(1) {
+    opacity: 0.45;
+    top: calc(50% + 0.625rem);
+  }
+
+  [data-step="make"] span:nth-child(2) {
+    animation: layerIn 3.2s ease-in-out infinite 1.22s;
+    opacity: 0.75;
+    top: 50%;
+  }
+
+  [data-step="make"] span:nth-child(3) {
+    animation: layerIn 3.2s ease-in-out infinite 1.35s;
+    top: calc(50% - 0.625rem);
+  }
+
+  [data-step="pack"] .pack-box {
+    border: 0.125rem solid currentColor;
+    border-radius: 0.1875rem;
+    height: 2rem;
+    left: 50%;
+    margin-left: -2rem;
+    position: absolute;
+    top: calc(50% - 0.125rem);
+    transform: translateY(-50%);
+    width: 4rem;
+  }
+
+  [data-step="pack"] .pack-item {
+    animation: packItem 3.2s ease-in-out infinite 1.8s;
+    background: currentColor;
+    border-radius: 0.125rem;
+    height: 0.75rem;
+    left: calc(50% - 0.5rem);
+    position: absolute;
+    top: calc(50% - 0.125rem);
+    transform: translateY(-50%);
+    width: 1rem;
+  }
+
+  [data-step="pack"] .pack-lid {
+    animation: lidDown 3.2s ease-in-out infinite 1.8s;
+    background: var(--lid, #fff);
+    border: 0.125rem solid currentColor;
+    border-radius: 0.125rem;
+    height: 0.5rem;
+    left: 50%;
+    margin-left: -2.25rem;
+    position: absolute;
+    top: calc(50% - 1rem);
+    transform: translateY(-50%);
+    width: 4.5rem;
+  }
+
+  [data-step="pack"] .pack-lid::after {
+    background: currentColor;
+    border-radius: 0.125rem;
+    content: "";
+    height: 0.875rem;
+    left: 50%;
+    margin-left: -0.1875rem;
+    opacity: 0.55;
+    position: absolute;
+    top: -0.1875rem;
+    width: 0.375rem;
+  }
+
+  @media (max-width: 47.5rem) {
+    [data-step="pick"] span {
+      height: 2rem;
+      width: 1.5rem;
+    }
+
+    [data-step="pick"] span::after {
+      height: 0.5rem;
+      margin: 0.5rem 0 0 0.25rem;
+      width: 0.75rem;
+    }
+
+    [data-step="pen"] .pen-sheet {
+      height: 2.5rem;
+      width: 5rem;
+    }
+
+    [data-step="pen"] .pen-line {
+      width: 3.5rem;
+    }
+
+    [data-step="pen"] .pen-tip {
+      left: calc(50% + 1.25rem);
+    }
+
+    [data-step="make"] span {
+      width: 5rem;
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .process-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,16 +1,21 @@
 ---
+import CartEdge from "#components/CartEdge.astro";
 import DisabledTooltip from "#components/DisabledTooltip.astro";
+import FreightForm from "#components/FreightForm.astro";
 import FieldActionRow from "#components/FieldActionRow.astro";
 import IconButton from "#components/IconButton.astro";
+import Price from "#components/Price.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
 import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
 import {
   FieldActionRowActionType,
+  DisabledTooltipLayout,
   FieldActionRowField,
   FieldActionRowScope,
 } from "#source/field-action-row.ts";
 import { copy } from "#source/copy.ts";
 ---
+
 <span aria-controls="cart-dialog" hidden=""></span>
 <span aria-describedby="freight-result" hidden=""></span>
 <div class="cart-panel" data-part="cart-panel" hidden="">
@@ -31,6 +36,7 @@ import { copy } from "#source/copy.ts";
       <h2 id="cart-title">{copy.text.cartLabel}</h2>
       <DisabledTooltip
         describedBy="cart-clear-reason"
+        layout={DisabledTooltipLayout.CART_HEADER}
         reason={copy.text.nothingToEmptyCartToast}
       >
         <button class="cart-clear" data-part="cart-clear" type="button">
@@ -52,6 +58,25 @@ import { copy } from "#source/copy.ts";
       </div>
       <ul class="cart-list" data-part="cart-list"></ul>
     </div>
+    <template data-part="cart-item-template">
+      <li class="cart-item">
+        <Fragment set:html={copy.text.cartItemThumbnailHtml} />
+        <div class="cart-item-copy">
+          <strong></strong>
+          <span class="cart-prices">
+            <span class="cart-unit"></span>
+            <Price amount="" className="cart-line" />
+          </span>
+          <span class="cart-person"></span>
+        </div>
+        <div class="cart-quantity">
+          <Fragment set:html={copy.text.cartDecreaseQuantityButtonHtml} />
+          <span></span>
+          <Fragment set:html={copy.text.cartIncreaseQuantityButtonHtml} />
+        </div>
+        <Fragment set:html={copy.text.cartRemoveItemButtonHtml} />
+      </li>
+    </template>
     <div
       aria-live="polite"
       class="cart-toast"
@@ -80,21 +105,29 @@ import { copy } from "#source/copy.ts";
           field={FieldActionRowField.COUPON}
           scope={FieldActionRowScope.CART}
         />
-        <form class="freight" data-part="freight-form">
-          <FieldActionRow
-            actionDescribedBy="cart-freight-reason"
-            actionDisabledReason={copy.text.enterZipToCalculateToast}
-            actionLabel={copy.text.calculateShippingButton}
-            actionType={FieldActionRowActionType.SUBMIT}
-            field={FieldActionRowField.CEP}
-            scope={FieldActionRowScope.CART}
-          />
-          <p class="freight-result" id="freight-result" role="status"></p>
-        </form>
+        <FreightForm
+          partId="freight-form"
+          resultId="freight-result"
+          scope={FieldActionRowScope.CART}
+        />
+        <p class="cart-total" hidden>
+          <span>{copy.text.cartTotalLabel}</span>
+          <span class="cart-total-values">
+            <Price amount="" className="cart-pay" isEmphasized />
+          </span>
+        </p>
+        <template data-part="cart-total-price-template">
+          <Price amount="" className="cart-line" />
+          <Price amount="" className="cart-pay" isEmphasized />
+        </template>
+        <template data-part="cart-pay-template">
+          <Price amount="" className="cart-pay" isEmphasized />
+        </template>
       </div>
       <div class="cart-foot-action">
         <DisabledTooltip
           describedBy="cart-send-reason"
+          layout={DisabledTooltipLayout.CART_FOOTER}
           reason={copy.text.nothingInCartToSendToast}
         >
           <WhatsAppButton
@@ -107,3 +140,630 @@ import { copy } from "#source/copy.ts";
     </div>
   </div>
 </div>
+<CartEdge />
+<style>
+  .cart-panel {
+    bottom: 0;
+    display: grid;
+    justify-items: end;
+    left: 0;
+    margin: 0;
+    position: fixed;
+    right: 0;
+    top: var(--header-offset, 0);
+    z-index: 400;
+  }
+
+  .cart-dialog {
+    font-family: var(--font-text);
+  }
+
+  .cart-panel[hidden] {
+    display: none !important;
+  }
+
+  .cart-backdrop {
+    background: var(--color-cart-backdrop);
+    border: 0;
+    cursor: pointer;
+    inset: 0;
+    position: absolute;
+  }
+
+  .cart-panel:not([data-open]):not([data-closing]) .cart-backdrop {
+    opacity: 0;
+  }
+
+  .cart-panel[data-open] .cart-backdrop {
+    animation: cartFade 0.36s ease both;
+  }
+
+  .cart-panel[data-closing] .cart-backdrop {
+    animation: cartFadeOut 0.28s ease both;
+  }
+
+  .cart-dialog {
+    --cart-padding-block-start: 1.375rem;
+    --cart-padding-inline: 1.125rem;
+    background: var(--color-cart-dialog);
+    border-left: 0.0625rem solid var(--color-border);
+    border-radius: 1.75rem 0 0 1.75rem;
+    box-shadow: var(--shadow-large);
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    padding: var(--cart-padding-block-start) var(--cart-padding-inline) 0;
+    position: relative;
+    transition: transform var(--cart-slide-duration) var(--cart-slide-easing);
+    width: var(--cart-panel-width);
+  }
+
+  .cart-total {
+    align-items: baseline;
+    display: flex;
+    font-size: 1rem;
+    font-weight: 800;
+    justify-content: space-between;
+    margin: 0.375rem 0 0;
+    padding-block: 0.375rem;
+    width: 100%;
+  }
+
+  .cart-total strong {
+    font-size: 1.25rem;
+  }
+
+  .cart-total-values {
+    align-items: baseline;
+    display: inline-flex;
+    gap: 0.625rem;
+  }
+
+  .cart-clear {
+    align-self: flex-start;
+    background: var(--cart-clear-background);
+    border: 0.0625rem solid var(--cart-clear-border);
+    border-radius: 62.4375rem;
+    color: var(--cart-clear-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    padding: 0.5rem 0.875rem;
+  }
+
+  .cart-clear-wrap {
+    display: inline-flex;
+    position: relative;
+  }
+
+  .cart-clear-wrap[data-tip-on]:hover::after,
+  .cart-clear-wrap[data-tip-on]:focus-within::after {
+    background: var(--color-text);
+    border-radius: 0.5rem;
+    color: var(--color-fixed-white);
+    content: attr(data-empty-label);
+    font-size: 0.75rem;
+    font-weight: 800;
+    left: 0;
+    line-height: 1.2;
+    padding: 0.4375rem 0.625rem;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    white-space: nowrap;
+    z-index: 5;
+  }
+
+  .cart-clear:disabled,
+  .cart-clear[aria-disabled="true"] {
+    opacity: 0.45;
+  }
+
+  .cart-panel:not([data-open]):not([data-closing]) .cart-dialog {
+    transform: translate3d(var(--cart-panel-width), 0, 0);
+  }
+
+  .cart-panel[data-open] .cart-dialog {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .cart-panel[data-closing] .cart-dialog {
+    transform: translate3d(var(--cart-panel-width), 0, 0);
+  }
+
+  .cart-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .cart-foot {
+    --field-surface: var(--color-background);
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    margin-inline: calc(-1 * var(--cart-padding-inline));
+    margin-top: auto;
+    min-width: 0;
+    width: calc(100% + 2 * var(--cart-padding-inline));
+  }
+
+  .cart-foot-body {
+    background: var(--cart-footer-background);
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-width: 0;
+    padding: 1rem var(--cart-padding-inline) 1rem;
+  }
+
+  .cart-foot .freight {
+    margin-top: 0;
+  }
+
+  .cart-foot-action {
+    flex: none;
+    width: 100%;
+  }
+
+  .cart-foot-action .disabled-tooltip {
+    display: block;
+    width: 100%;
+  }
+
+  .cart-foot-action .button[data-part="cart-send"] {
+    border-radius: 0;
+    justify-content: center;
+    min-height: 3.5rem;
+    width: 100%;
+  }
+
+  .cart-head {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
+  .cart-head h2 {
+    font-size: 1.375rem;
+    font-weight: 900;
+    margin: 0;
+    margin-right: auto;
+  }
+
+  .cart-head .cart-clear,
+  .cart-head .cart-clear-wrap,
+  .cart-head .disabled-tooltip:has(.cart-clear) {
+    margin-left: 0;
+  }
+
+  .cart-empty {
+    align-content: center;
+    color: var(--cart-empty-color);
+    display: grid;
+    font-weight: 700;
+    gap: 0.875rem;
+    justify-items: center;
+    margin: 0;
+    min-height: 15rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  .cart-panel[data-open] .cart-empty {
+    animation: cartItemIn 0.4s var(--ease-spring) both;
+  }
+
+  .cart-empty[hidden] {
+    display: none;
+  }
+
+  .cart-toast {
+    align-items: center;
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 0.875rem;
+    box-shadow: var(--shadow-medium);
+    color: var(--color-text);
+    display: flex;
+    flex: none;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    opacity: 0;
+    padding: 0.75rem 0.875rem;
+    transform: translateY(0.5rem);
+    transition:
+      opacity 0.28s ease,
+      transform 0.28s var(--ease-spring);
+  }
+
+  .cart-toast[hidden] {
+    display: none;
+  }
+
+  .cart-toast[data-open] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cart-toast-message {
+    flex: 1;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .cart-toast-undo,
+  .cart-toast-close {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+  }
+
+  .cart-toast-undo {
+    background: var(--toast-undo-surface);
+    border: 0.125rem solid var(--toast-undo-border);
+    border-radius: 62.4375rem;
+    color: var(--toast-undo-ink);
+    padding: 0.5rem 0.875rem;
+  }
+
+  .cart-toast-undo:focus-visible {
+    outline: 0.125rem solid var(--toast-undo-ring);
+    outline-offset: 0.125rem;
+  }
+
+  .cart-toast-close {
+    flex: none;
+  }
+
+  .cart-close {
+    flex: none;
+  }
+
+  .cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem;
+  }
+
+  .cart-item {
+    align-items: center;
+    background: var(--color-surface);
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    cursor: default;
+    display: grid;
+    gap: 0.5rem 0.75rem;
+    grid-template-areas:
+      "thumb copy quantity"
+      "thumb copy remove";
+    grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+    padding: 0.75rem;
+    transition:
+      background 0.28s ease,
+      border-color 0.28s ease,
+      transform 0.2s var(--ease-spring);
+  }
+
+  :global(.cart-item-copy strong),
+  :global(.cart-thumb) {
+    cursor: pointer;
+  }
+
+  :global(.cart-quantity),
+  :global(.cart-remove) {
+    background-color: transparent;
+  }
+
+  .cart-remove {
+    background: var(--color-surface-rose);
+  }
+
+  :global(.cart-item:hover),
+  :global(.cart-item[data-in]:hover) {
+    background: var(--color-cart-item-hover);
+    border-color: var(--color-border-hover-pink);
+    transform: translateY(-0.1875rem);
+  }
+
+  :global(.cart-item:hover .cart-thumb),
+  :global(.cart-item:hover .cart-quantity) {
+    background-color: transparent;
+  }
+
+  :global(.cart-item:hover .cart-remove) {
+    background: var(--color-surface-rose);
+  }
+
+  :global(.cart-thumb) {
+    background: var(--color-surface-rose);
+    border-radius: 1rem;
+    display: block;
+    filter: var(--cart-thumb-filter);
+    grid-area: thumb;
+    height: 4.75rem;
+    object-fit: cover;
+    width: 4.75rem;
+  }
+
+  .cart-item[data-in] {
+    animation: cartItemIn 0.42s var(--ease-spring) both;
+  }
+
+  .cart-item[data-tick] {
+    animation: cartTick 0.5s ease;
+  }
+
+  .cart-item[data-leaving] {
+    pointer-events: none;
+  }
+
+  :global(.cart-item-copy) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    grid-area: copy;
+    min-width: 0;
+  }
+
+  :global(.cart-item-copy strong) {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  :global(.cart-item-copy span) {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+
+  :global(.cart-notes) {
+    color: var(--color-text-muted);
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    margin-top: 0.25rem;
+  }
+
+  :global(.cart-prices) {
+    align-items: baseline;
+    display: grid;
+    gap: 0.25rem 0.75rem;
+    grid-template-columns: max-content max-content;
+  }
+
+  :global(.cart-prices .cart-unit) {
+    grid-column: 1 / -1;
+  }
+
+  :global(.cart-prices .cart-line) {
+    font-size: 0.75rem;
+  }
+
+  :global(.cart-prices .cart-line[data-strike]),
+  :global(.cart-total-values .cart-line[data-strike]) {
+    font-size: 0.75rem;
+  }
+
+  :global(.cart-prices .cart-pay) {
+    font-size: 0.9375rem;
+  }
+
+  :global(.cart-total-values .cart-pay) {
+    font-size: 1rem;
+  }
+
+  :global(.cart-person) {
+    font-weight: 700;
+  }
+
+  :global(.cart-quantity) {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.375rem;
+    grid-area: quantity;
+  }
+
+  :global(.cart-quantity button),
+  :global(.cart-remove) {
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-control-border);
+    color: var(--color-text);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 900;
+  }
+
+  :global(.cart-quantity button) {
+    background: var(--color-surface-rose);
+    border-color: var(--color-control-border);
+    border-radius: 50%;
+    color: var(--color-text-accent-strong);
+    height: 2rem;
+    transition:
+      transform 0.24s var(--ease-spring),
+      background-color 0.2s ease;
+    width: 2rem;
+  }
+
+  :global(.cart-quantity button:hover),
+  :global(.cart-remove:hover) {
+    transform: translateY(-0.125rem);
+  }
+
+  :global(.cart-quantity button:active),
+  :global(.cart-remove:active) {
+    transform: translateY(0.0625rem) scale(0.98);
+  }
+
+  :global(.cart-quantity button:disabled) {
+    opacity: 0.4;
+  }
+
+  :global(.cart-quantity button:disabled:hover),
+  :global(.cart-quantity button:disabled:active) {
+    transform: none;
+  }
+
+  :global(.cart-quantity span) {
+    display: inline-block;
+    font-weight: 900;
+    min-width: 1.4rem;
+    text-align: center;
+  }
+
+  :global(.cart-quantity span[data-up]) {
+    animation: cartQuantityUp 0.36s var(--ease-spring);
+  }
+
+  :global(.cart-quantity span[data-down]) {
+    animation: cartQuantityDown 0.36s var(--ease-spring);
+  }
+
+  :global(.cart-remove) {
+    background: var(--color-surface-rose);
+    border-color: transparent;
+    border-radius: 62.4375rem;
+    color: var(--color-text-accent-strong);
+    font-size: 0.8125rem;
+    grid-area: remove;
+    justify-self: end;
+    padding: 0.375rem 0.75rem;
+    transition:
+      transform 0.24s var(--ease-spring),
+      background-color 0.2s ease;
+  }
+
+  .cart-clear[data-swap] {
+    animation: clearSwap 0.32s ease;
+  }
+
+  .cart-clear:hover::after {
+    animation: shimmerSweep 0.75s ease;
+  }
+
+  .cart-clear[data-undo] {
+    background: var(--color-surface-rose);
+    border-color: var(--color-border-accent-soft);
+  }
+
+  .cart-scroll:has(.cart-empty:not(.cart-empty[hidden])) {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  .cart-empty p {
+    margin: 0;
+  }
+
+  .cart-empty-art {
+    animation: emptyFloat 2.8s ease-in-out infinite;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    height: 8.75rem;
+    width: 10.5rem;
+  }
+
+  .cart-empty-art svg {
+    display: block;
+    height: 100%;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .cart-empty-art .gift-bow {
+    animation: emptyBow 2.8s ease-in-out infinite;
+    transform-origin: 5.25rem 3.375rem;
+  }
+
+  .cart-empty-art .gift-spark {
+    animation: emptySpark 2.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .cart-empty-art .gift-spark:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+
+  :global(:root:has(.cart-panel[data-open]) .cart-edge) {
+    transform: translate3d(0, -50%, 0);
+  }
+
+  :global(:root:has(.cart-panel[data-closing]) .cart-edge) {
+    transform: translate3d(var(--cart-panel-width), -50%, 0);
+  }
+
+  :global(:root:has(.cart-panel[data-open]) .footer),
+  :global(:root:has(.cart-panel[data-closing]) .footer) {
+    transform: translateY(100%);
+  }
+
+  :global(:root[data-cart-lock] .float-navigation),
+  :global(:root[data-cart-lock] .whatsapp-float),
+  :global(:root[data-cart-lock] .float-catalog-call-to-action),
+  :global(:root[data-cart-lock] .to-top) {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  :global([data-cart-fly]) {
+    border-radius: 1.125rem;
+    box-shadow: var(--shadow-medium);
+    margin: 0;
+    object-fit: cover;
+    pointer-events: none;
+    position: fixed;
+    z-index: 80;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.cart-quantity button:hover),
+    :global(.cart-quantity button:active),
+    :global(.cart-remove:hover),
+    :global(.cart-remove:active) {
+      transform: none;
+    }
+
+    :global(.cart-dialog),
+    :global(.cart-backdrop),
+    :global(.cart-item),
+    :global(.cart-item:hover),
+    :global(.cart-item[data-in]:hover),
+    :global(.cart-empty),
+    :global(.cart-quantity span) {
+      animation: none !important;
+    }
+
+    :global(.cart-item:hover),
+    :global(.cart-item[data-in]:hover) {
+      transform: none;
+      transition: none;
+    }
+
+    :global(.cart-panel:not([data-open]):not([data-closing]) .cart-dialog),
+    :global(.cart-panel[data-closing] .cart-dialog),
+    :global(.cart-item[data-leaving]) {
+      transform: none;
+      transition: none;
+    }
+
+    :global(.cart-panel:not([data-open]):not([data-closing]) .cart-backdrop),
+    :global(.cart-panel[data-closing] .cart-backdrop) {
+      opacity: 1;
+    }
+  }
+</style>

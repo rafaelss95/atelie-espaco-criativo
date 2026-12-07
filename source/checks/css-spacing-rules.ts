@@ -166,7 +166,7 @@ function readNode(text: string, index: number): Parsed {
   return {
     end,
     hasBlock: false,
-      kind: text.charAt(index) === "@" ? Kind.AT_RULE : Kind.DECLARATION,
+    kind: text.charAt(index) === "@" ? Kind.AT_RULE : Kind.DECLARATION,
     start: index,
   };
 }

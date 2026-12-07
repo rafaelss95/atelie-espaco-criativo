@@ -99,11 +99,15 @@ test("magic number options stay strict", () => {
     "does not ignore enums",
   );
   expect(
-    joined(config(magic.replace('"ignoreNumericLiteralTypes": true', '"ignoreNumericLiteralTypes": false'))),
+    joined(
+      config(
+        magic.replace('"ignoreNumericLiteralTypes": true', '"ignoreNumericLiteralTypes": false'),
+      ),
+    ),
   ).toContain("does not ignore numeric literal types");
-  expect(joined(config(magic.replace('"ignoreTypeIndexes": true', '"ignoreTypeIndexes": false')))).toContain(
-    "does not ignore type indexes",
-  );
+  expect(
+    joined(config(magic.replace('"ignoreTypeIndexes": true', '"ignoreTypeIndexes": false'))),
+  ).toContain("does not ignore type indexes");
   const extra = config(
     magic.replace('"ignoreEnums": true', '"ignoreUnexpectedValues": true, "ignoreEnums": true'),
   );

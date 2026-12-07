@@ -6,7 +6,7 @@ export enum CatalogCategoryId {
   BAPTISM = "batizado",
   BIRTHDAY = "aniversario",
   GENDER_REVEAL = "cha-revelacao",
-  KEEPSAKES = "keepsakes",
+  KEEPSAKES = "lembrancinhas",
 }
 
 export type CatalogCategoryDefinition = {

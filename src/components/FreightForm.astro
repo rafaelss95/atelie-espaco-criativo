@@ -1,0 +1,107 @@
+---
+import FieldActionRow from "#components/FieldActionRow.astro";
+import {
+  FieldActionRowActionType,
+  FieldActionRowField,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
+import { copy } from "#source/copy.ts";
+
+type Properties = {
+  partId: string;
+  resultId: string;
+  scope: FieldActionRowScope;
+};
+
+const { partId, resultId, scope } = Astro.props as Properties;
+const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
+---
+<form class="freight" data-part={partId}>
+  <FieldActionRow
+    actionDescribedBy={scopeLabel + "-freight-reason"}
+    actionDisabledReason={copy.text.enterZipToCalculateToast}
+    actionLabel={copy.text.calculateShippingButton}
+    actionType={FieldActionRowActionType.SUBMIT}
+    field={FieldActionRowField.CEP}
+    scope={scope}
+  />
+  <p class="freight-result" id={resultId} role="status"></p>
+</form>
+<style>
+  .freight {
+    background: transparent;
+    border: 0;
+    margin-top: 0;
+    padding: 0;
+    font-family: var(--font-text);
+  }
+
+  .freight-result {
+    color: var(--color-text);
+    font-family: var(--font-text);
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.45;
+    margin: 0.625rem 0 0;
+    min-height: 1.25rem;
+    visibility: hidden;
+  }
+
+  .freight-result:not(:empty) {
+    visibility: visible;
+  }
+
+  .freight-result[data-state="loading"],
+  .freight-result[data-state="ok"] {
+    animation: freightResultFade 0.28s ease;
+  }
+
+  .freight-result[data-state="no"] {
+    animation: fieldShake 0.28s ease;
+    color: var(--color-text-error);
+  }
+
+  .freight input[data-shake] {
+    animation: fieldShake 0.28s ease;
+  }
+
+  .freight .button:disabled,
+  .freight .button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  @keyframes freightResultFade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  .freight[data-calculating] .freight-result::before {
+    animation: freightBow 0.9s ease-in-out infinite;
+    background:
+      radial-gradient(
+        circle at 0.25rem 0.25rem,
+        var(--color-neutral-100) 0.125rem,
+        transparent 0.15rem
+      ),
+      radial-gradient(
+        circle at 0.75rem 0.25rem,
+        var(--color-neutral-100) 0.125rem,
+        transparent 0.15rem
+      ),
+      linear-gradient(var(--color-rose-500), var(--color-rose-500)) 0 0.375rem /
+        1rem 0.5rem no-repeat;
+    border-radius: 0.1875rem;
+    content: "";
+    display: inline-block;
+    height: 0.875rem;
+    margin-right: 0.5rem;
+    vertical-align: -0.125rem;
+    width: 1rem;
+  }
+</style>

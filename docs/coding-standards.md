@@ -44,6 +44,17 @@ Style elements with classes or element selectors. Do not style an id selector or
 
 Use CSS variables for colors and the font.
 
+Do not use Astro `:global` escapes by default. The source lint allows only documented selector families that cross a component or runtime boundary. Move all other styles to the component that owns the markup.
+
+The remaining approved escapes have these boundaries:
+
+- `.cart-*` and `[data-cart-fly]`: cart rows, price fragments, edge controls, and the fly animation are created or filled by `shop.ts`.
+- `.fixed-tip`, `.art-pencil`, and `.art-write`: these elements are created by runtime code after Astro has rendered the page.
+- `.float-field`: the input is rendered through a component slot.
+- `:root` and `[data-*]`: these selectors represent document-level state or runtime state rather than component-owned markup.
+
+Each new exception must identify the runtime or component boundary that prevents a local selector. A shared visual style is not, by itself, a reason to add `:global`.
+
 Use `rem` for lengths, including borders. Do not use `px` or `em`.
 
 One font. One button animation.
@@ -160,6 +171,7 @@ These checks complement the prose rules above. They run in `npm run check:source
 | Rule                                                                                                                | Check                                  |
 | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | A disabled control has a reason, and pages pass markup, link, metadata, and size checks                             | `source/checks/accessibility-rules.ts` |
+| Astro `:global` escapes are limited to approved component and runtime boundaries                                    | `source/checks/global-rules.ts`        |
 | Every disabled button computes cursor not-allowed, including the element under the pointer                          | `site/tests/accessibility.spec.js`     |
 | Custom properties in each style rule are alphabetical                                                               | `source/checks/css-order-rules.ts`     |
 | Properties are alphabetical only where the order does not change the computed style                                 | `source/checks/css-order-rules.ts`     |

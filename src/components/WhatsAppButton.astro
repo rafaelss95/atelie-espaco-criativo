@@ -1,7 +1,9 @@
 ---
-import WhatsAppGlyph from "#components/WhatsAppGlyph.astro";
+import WhatsAppIcon from "#components/WhatsAppIcon.astro";
+import Button from "#components/Button.astro";
 import HeaderIconButton from "#components/HeaderIconButton.astro";
 import { copy } from "#source/copy.ts";
+import { IconSize } from "#source/icon-size.ts";
 import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
 
 type WhatsAppButtonProperties = {
@@ -37,7 +39,6 @@ const headerAccessibleName = copy.text.whatsappWord;
   <HeaderIconButton
     ariaLabel={headerAccessibleName}
     class="whatsapp-order-icon"
-    dataKind="whatsapp"
     dataOrder={orderAttr}
     dataPart={partId}
     dataSlot={slotAttr}
@@ -47,24 +48,44 @@ const headerAccessibleName = copy.text.whatsappWord;
     rel="noopener"
     target="_blank"
   >
-    <WhatsAppGlyph />
+    <WhatsAppIcon size={IconSize.MEDIUM} />
   </HeaderIconButton>
 ) : (
-  <a
-    aria-describedby={ariaDescribedBy}
+  <Button
+    ariaDescribedBy={ariaDescribedBy}
     aria-label={ariaLabel}
-    class={anchorClass}
-    data-kind="whatsapp"
-    data-order={orderAttr}
-    data-part={partId}
-    data-slot={slotAttr}
+    class={anchorClass.replace("button ", "")}
+    dataKind="whatsapp"
+    dataLayout={floatingLayout ? "floating" : undefined}
+    dataOrder={orderAttr}
+    dataPart={partId}
+    dataSlot={slotAttr}
     href={href}
     rel={href == null ? undefined : "noopener"}
     target={href == null ? undefined : "_blank"}
   >
-    <span class="icon-label-link__icon">
-      <WhatsAppGlyph />
+      <span class:list={["icon-label-link__icon", { "floating-icon": floatingLayout }]}>
+      <WhatsAppIcon size={IconSize.MEDIUM} />
     </span>
     <span class="whatsapp-order-label">{copy.text.orderOnWhatsAppLabel}</span>
-  </a>
+  </Button>
 )}
+<style>
+  .whatsapp-order-label {
+    margin-left: var(--whatsapp-label-margin-left, 0);
+    max-width: var(--whatsapp-label-max-width, none);
+    opacity: var(--whatsapp-label-opacity, 1);
+    overflow: hidden;
+    transition:
+      max-width 0.28s var(--ease-spring),
+      opacity 0.2s ease,
+      margin 0.28s var(--ease-spring);
+  }
+
+  .floating-icon {
+    left: 1.0625rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+</style>

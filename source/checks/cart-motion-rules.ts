@@ -1,4 +1,5 @@
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const FOLLOWING_FUNCTION_SKIP = 10;
 const REQUIRED_SLIDE_DECLARATIONS = 2;
@@ -6,7 +7,14 @@ const sharedSlide = "transition: transform var(--cart-slide-duration) var(--cart
 
 export function cartMotionProblems(filePath: string, text: string): readonly string[] {
   if (filePath.endsWith(join("src", "styles", "main.css"))) {
-    return cssCartProblems(filePath, text);
+    const componentPath = join(dirname(filePath), "..", "components", "CartPanel.astro");
+    const componentStyle = readFileSync(componentPath, "utf8");
+    return cssCartProblems(filePath, `${text}\n${componentStyle}`);
+  }
+  if (filePath.endsWith(join("src", "components", "CartPanel.astro"))) {
+    const mainPath = join(dirname(filePath), "..", "styles", "main.css");
+    const globalStyle = readFileSync(mainPath, "utf8");
+    return cssCartProblems(filePath, `${globalStyle}\n${text}`);
   }
   if (filePath.endsWith(join("src", "scripts", "shop.ts"))) {
     return scriptCartProblems(filePath, text);

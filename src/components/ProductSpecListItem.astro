@@ -9,3 +9,18 @@ const { detail, label } = Astro.props as ProductSpecListItemProperties;
 <li>
   <strong>{label}</strong> {detail}
 </li>
+<style>
+  li {
+    -webkit-hyphens: none;
+    hyphens: none;
+    line-height: 1.45;
+    margin: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  strong {
+    color: var(--spec-label, var(--color-text-accent-strong));
+    font-weight: 800;
+  }
+</style>

@@ -38,3 +38,156 @@ const { imageAlt, imageSrc } = Astro.props;
     <p class="caption-theme" data-caption="theme"></p>
   </div>
 </figure>
+<style>
+  .product-stage {
+    align-self: start;
+    display: grid;
+    height: fit-content;
+    min-width: 0;
+    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .product-photo {
+    background: var(--color-surface);
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    display: block;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .product-stage .product-photo,
+  .product-stage .product-art-live {
+    background: var(--color-neutral-110);
+    grid-area: 1 / 1;
+    height: auto;
+    max-height: 22rem;
+    object-fit: contain;
+    width: 100%;
+  }
+
+  :global(.art-pencil),
+  :global(.art-write) {
+    font-family: var(--font-text);
+    position: absolute;
+    z-index: 4;
+  }
+
+  :global(.art-pencil) {
+    background: var(--color-accent-mint);
+    border: 0;
+    border-radius: 50%;
+    bottom: 0.75rem;
+    color: var(--color-fixed-white);
+    cursor: pointer;
+    font-size: 1.125rem;
+    height: 2.5rem;
+    right: 0.75rem;
+    width: 2.5rem;
+  }
+
+  :global(.art-write) {
+    background: var(--color-fixed-white);
+    border: 0.09375rem solid var(--color-accent);
+    border-radius: 0.875rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    right: 4rem;
+  }
+
+  svg.product-art-live {
+    aspect-ratio: 560 / 400;
+    height: auto;
+  }
+
+  .product-art-live .art-quantity {
+    animation: quantityPop 0.55s var(--ease-spring);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .product-stage:has(.product-art-live) img.product-photo,
+  .product-stage:has(.product-art-live) .product-caption {
+    display: none;
+  }
+
+  .product-caption {
+    align-self: end;
+    background: var(--color-product-caption);
+    border: 0.09375rem solid var(--color-border);
+    border-radius: 1.125rem;
+    box-shadow: var(--shadow-small);
+    grid-area: 1 / 1;
+    justify-self: center;
+    margin: 0 0 1.375rem;
+    padding: 0.75rem 1rem;
+    pointer-events: none;
+    text-align: center;
+    width: min(17.5rem, calc(100% - 2.25rem));
+    z-index: 1;
+  }
+
+  .product-caption[data-empty] {
+    display: none;
+  }
+
+  .product-stage[data-part="personalization-preview"]
+    .product-caption[data-empty] {
+    display: block;
+  }
+
+  .product-caption p {
+    color: var(--color-text);
+    font-weight: 900;
+    line-height: 1.25;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .product-caption p:empty {
+    display: none;
+  }
+
+  .product-caption .caption-name {
+    font-size: 1.375rem;
+  }
+
+  .product-caption .caption-age,
+  .product-caption .caption-theme {
+    color: var(--color-text-accent-strong);
+    font-size: 0.875rem;
+    font-weight: 800;
+    margin-top: 0.125rem;
+  }
+
+  .product-caption [data-muted] {
+    color: var(--color-text-muted);
+    opacity: 0.82;
+  }
+
+  .product-art-live .art-on-piece--pulse {
+    animation: themeFade 0.34s ease;
+  }
+
+  @media (max-width: 50rem) {
+    .product-stage {
+      background: transparent;
+      order: 6;
+      padding-bottom: 0;
+      position: static;
+    }
+
+    .product-stage .product-photo,
+    .product-stage .product-art-live {
+      max-height: none;
+    }
+  }
+</style>

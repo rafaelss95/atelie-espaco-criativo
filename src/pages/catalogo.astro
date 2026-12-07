@@ -1,33 +1,28 @@
 ---
-import SiteNavigation from "#components/SiteNavigation.astro";
 import { Image } from "astro:assets";
-import CartHeaderIconButton from "#components/CartHeaderIconButton.astro";
+import Button from "#components/Button.astro";
+import Header from "#components/Header.astro";
 import MobileFloatChrome from "#components/MobileFloatChrome.astro";
 import CartPanel from "#components/CartPanel.astro";
-import MenuHeaderIconButton from "#components/MenuHeaderIconButton.astro";
-import SiteFooter from "#components/SiteFooter.astro";
-import BrandLockup from "#components/BrandLockup.astro";
-import Card from "#components/Card.astro";
+import Footer from "#components/Footer.astro";
+import ProductCard from "#components/ProductCard.astro";
 import CatalogFilterIcon from "#components/CatalogFilterIcon.astro";
-import ShopeeSealLink from "#components/ShopeeSealLink.astro";
-import WhatsAppButton from "#components/WhatsAppButton.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import ProductCatalogPriceOffer from "#components/ProductCatalogPriceOffer.astro";
 import { CatalogCategoryId } from "#source/catalog-categories.ts";
 import { catalogProductCardCount } from "#source/catalog.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
 import ProductSpecListItem from "#components/ProductSpecListItem.astro";
-import ProductBadge from "#components/ProductBadge.astro";
+import ProductTag from "#components/ProductTag.astro";
 import { copy } from "#source/copy.ts";
-import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
 import { HeadingLevel } from "#source/heading-level.ts";
-import { ProductBadgeIconKind } from "#source/product-badge-icon.ts";
-import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
-import { whatsappMeHref, whatsappSiteOrderHref } from "#source/store.ts";
+import { whatsappMeHref } from "#source/store.ts";
 import Pill from "#components/Pill.astro";
-import PillIconSparkle from "#components/PillIconSparkle.astro";
+import SparkleIcon from "#components/SparkleIcon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import Section from "#components/Section.astro";
+import CatalogFilterBar from "#components/CatalogFilterBar.astro";
+import ToTopButton from "#components/ToTopButton.astro";
 
 function filterChipParts(label: string) {
   const spaceIndex = label.indexOf(" ");
@@ -56,77 +51,74 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
   robots={copy.pages.catalog.robots}
   title={copy.pages.catalog.title}
 >
-  <div aria-hidden="true" class="season">
-    <div class="season-garland"></div>
-  </div>
   <a class="skip-link" href="#content">
     {copy.text.skipToMainContent}
   </a>
-  <header class="header">
-    <div class="wrap" data-region="navigation">
-      <BrandLockup surface={BrandLockupSurface.HEADER} />
-      <div class="navigation-end">
-        <span aria-controls="site-navigation" hidden=""></span>
-        <SiteNavigation catalogIsCurrent />
-        <div class="header-actions">
-          <MenuHeaderIconButton />
-          <ShopeeSealLink />
-          <button
-            aria-checked="false"
-            aria-label={copy.text.lightModeLabel}
-            class="theme-toggle"
-            data-part="theme-toggle"
-            role="switch"
-            type="button"
-          >
-            <span aria-hidden="true" class="theme-track">
-              <span class="theme-knob"></span>
-            </span>
-            <span class="theme-switch-label">
-              <span class="theme-label-light">{copy.text.lightModeLabel}</span>
-              <span class="theme-label-dark">{copy.text.darkModeLabel}</span>
-            </span>
-          </button>
-          <WhatsAppButton
-            ariaLabel={copy.text.orderOnWhatsAppNavButton}
-            href={whatsappSiteOrderHref()}
-            layout={WhatsAppButtonLayoutType.COMPACT}
-          />
-          <CartHeaderIconButton />
-        </div>
-      </div>
-    </div>
-  </header>
+  <Header catalogIsCurrent />
   <main class="wrap" id="content">
     <Section class="products-section" data-animate="" data-part="products">
       <SectionHeading
         heading={copy.text.catalogNavLabel}
         headingLevel={HeadingLevel.H1}
-        icon={PillIconSparkle}
+        icon={SparkleIcon}
         label={copy.text.forThePartyPill}
       />
       <p class="section-description">{copy.pages.catalog.description}</p>
-      <div
+      <CatalogFilterBar
         aria-label={copy.text.filterProductsByCategoryAriaLabel}
-        class="filter-bar"
-        role="tablist"
       >
-        <Pill dataFilter="todos" icon={CatalogFilterIcon} interactive label={copy.text.filterAllProductsShort + " (" + catalogProductCardCount + ")"} selected />
-        <Pill dataFilter="aniversario" icon={CatalogFilterIcon} interactive label={birthdayFilter.text} />
-        <Pill dataFilter="batizado" icon={CatalogFilterIcon} interactive label={baptismFilter.text} />
-        <Pill dataFilter="cha-revelacao" icon={CatalogFilterIcon} interactive label={genderRevealFilter.text} />
-        <Pill dataFilter="kit-montagem" icon={CatalogFilterIcon} interactive label={assemblyFilter.text} />
-        <Pill dataFilter={CatalogCategoryId.KEEPSAKES} icon={CatalogFilterIcon} interactive label={keepsakesFilter.text} />
-      </div>
+        <Pill
+          dataFilter="todos"
+          icon={CatalogFilterIcon}
+          interactive
+          label={
+            copy.text.filterAllProductsShort +
+            " (" +
+            catalogProductCardCount +
+            ")"
+          }
+          selected
+        />
+        <Pill
+          dataFilter="aniversario"
+          icon={CatalogFilterIcon}
+          interactive
+          label={birthdayFilter.text}
+        />
+        <Pill
+          dataFilter="batizado"
+          icon={CatalogFilterIcon}
+          interactive
+          label={baptismFilter.text}
+        />
+        <Pill
+          dataFilter="cha-revelacao"
+          icon={CatalogFilterIcon}
+          interactive
+          label={genderRevealFilter.text}
+        />
+        <Pill
+          dataFilter="kit-montagem"
+          icon={CatalogFilterIcon}
+          interactive
+          label={assemblyFilter.text}
+        />
+        <Pill
+          dataFilter={CatalogCategoryId.KEEPSAKES}
+          icon={CatalogFilterIcon}
+          interactive
+          label={keepsakesFilter.text}
+        />
+      </CatalogFilterBar>
       <div class="products-grid">
-        <Card as="article"
+        <ProductCard
           class="product-card"
           data-category="aniversario"
           data-page="produtos/kit-festa-luxo-meninas.html?genero=meninas"
           data-part="girls-luxury-kit"
         >
           <div class="product-thumb" data-theme="girls">
-            <span class="product-tag-right">{copy.text.mostOrderedBadge}</span>
+            <ProductTag label={copy.text.mostOrderedBadge} />
             <Image
               alt={copy.text.luxuryBoxIllustrationAlt}
               class="product-art"
@@ -145,15 +137,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-festa-luxo-meninas.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/kit-festa-luxo-meninas.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["kit-festa-luxo-meninas"].description}
@@ -186,8 +177,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category="aniversario"
           data-page="produtos/kit-sacolinhas-meninas.html?genero=meninas"
@@ -212,15 +203,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-sacolinhas-meninas.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/kit-sacolinhas-meninas.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["kit-sacolinhas-meninas"].description}
@@ -253,15 +243,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category="aniversario"
           data-page="produtos/kit-festa-aventura-meninos.html?genero=meninos"
           data-part="boys-adventure-kit"
         >
           <div class="product-thumb" data-theme="boys">
-            <span class="product-tag-right">{copy.text.featuredBadge}</span>
+            <ProductTag label={copy.text.featuredBadge} />
             <Image
               alt={copy.text.superPartyKitImageAlt}
               class="product-art"
@@ -280,15 +270,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-festa-aventura-meninos.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/kit-festa-aventura-meninos.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["kit-festa-aventura-meninos"].description}
@@ -321,8 +310,8 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category="aniversario"
           data-page="produtos/combo-mesa-meninos.html?genero=meninos"
@@ -347,15 +336,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/combo-mesa-meninos.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/combo-mesa-meninos.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["combo-mesa-meninos"].description}
@@ -388,16 +376,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category="batizado"
           data-page="produtos/kit-lembrancinhas-batizado.html"
           data-part="baptism-favors-kit"
         >
           <div class="product-thumb" data-theme="baptism">
-            <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
-            <span class="product-tag-right">{copy.text.classicGoldBadge}</span>
             <Image
               alt={copy.text.baptismKitCarouselImageAlt}
               class="product-art"
@@ -416,15 +402,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-lembrancinhas-batizado.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/kit-lembrancinhas-batizado.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["kit-lembrancinhas-batizado"].description}
@@ -457,15 +442,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category="batizado"
           data-page="produtos/caixa-padrinhos-batizado.html"
           data-part="baptism-godparents-box"
         >
           <div class="product-thumb" data-theme="baptism">
-            <span class="product-badge">{copy.text.baptismCategoryFilter}</span>
             <Image
               alt={copy.text.luxuryBoxIllustrationAlt}
               class="product-art"
@@ -484,15 +468,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/caixa-padrinhos-batizado.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/caixa-padrinhos-batizado.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["caixa-padrinhos-batizado"].description}
@@ -525,17 +508,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category="cha-revelacao"
           data-page="produtos/kit-cha-revelacao.html"
           data-part="gender-reveal-kit"
         >
           <div class="product-thumb" data-theme="gender-reveal">
-            <span class="product-badge">
-              {copy.text.genderRevealCategoryFilter}
-            </span>
             <Image
               alt={copy.text.baptismKitCarouselImageAlt}
               class="product-art"
@@ -554,15 +534,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-cha-revelacao.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/kit-cha-revelacao.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["kit-cha-revelacao"].description}
@@ -595,17 +574,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category="kit-montagem"
           data-page="produtos/kit-montagem-facil.html"
           data-part="easy-assembly-kit"
         >
           <div class="product-thumb" data-theme="kit">
-            <span class="product-badge">
-              <ProductBadge icon={ProductBadgeIconKind.ASSEMBLY} label={copy.text.assemblyKitCategoryLabel} />
-            </span>
             <Image
               alt={copy.text.designOption2ShowcaseIllustrationAlt}
               class="product-art"
@@ -624,15 +600,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-montagem-facil.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/kit-montagem-facil.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["kit-montagem-facil"].description}
@@ -665,15 +640,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category="kit-montagem"
           data-page="produtos/super-kit-festa.html"
           data-part="super-party-kit"
         >
           <div class="product-thumb" data-theme="kit">
-            <ProductBadge icon={ProductBadgeIconKind.SUPER_PARTY} label={copy.text.superPartyLabel} />
             <Image
               alt={copy.text.superPartyKitImageAlt}
               class="product-art"
@@ -692,15 +666,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/super-kit-festa.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/super-kit-festa.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.text.superPartyKitDescription}
@@ -741,15 +714,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/kit-cineminha.html"
           data-part="mini-cinema-kit"
         >
           <div class="product-thumb" data-theme="kit">
-            <ProductBadge icon={ProductBadgeIconKind.MOVIE_NIGHT} label={copy.text.movieNightLabel} />
             <Image
               alt={copy.text.movieNightKitImageAlt}
               class="product-art"
@@ -768,15 +740,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-cineminha.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/kit-cineminha.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["kit-cineminha"].description}
@@ -809,15 +780,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/saquinho-ziplock.html?genero=meninas"
           data-part="ziplock-bag"
         >
           <div class="product-thumb" data-theme="girls">
-            <ProductBadge icon={ProductBadgeIconKind.ZIPLOCK} label={copy.text.ziplockBagLabel} />
             <Image
               alt={copy.text.ziplockBagImageAlt}
               class="product-art"
@@ -836,15 +806,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/saquinho-ziplock.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/saquinho-ziplock.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.text.ziplockBagDescription}
@@ -877,15 +846,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/lousa-magica.html?genero=meninos"
           data-part="magic-slate"
         >
           <div class="product-thumb" data-theme="boys">
-            <ProductBadge icon={ProductBadgeIconKind.MAGIC_SLATE} label={copy.text.magicSlateLabel} />
             <Image
               alt={copy.text.magicSlateImageAlt}
               class="product-art"
@@ -904,15 +872,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/lousa-magica.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/lousa-magica.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.text.magicSlateDescription}
@@ -945,15 +912,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/tubete.html"
           data-part="party-tube"
         >
           <div class="product-thumb" data-theme="kit">
-            <ProductBadge icon={ProductBadgeIconKind.TUBE} label={copy.text.tubeLabel} />
             <Image
               alt={copy.text.tubeImageAlt}
               class="product-art"
@@ -970,15 +936,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 <a href="/produtos/tubete.html">{copy.text.tubeProductName}</a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/tubete.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/tubete.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">{copy.text.tubeDescription}</p>
               <ul class="product-specs">
@@ -1006,15 +971,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/cofrinho.html"
           data-part="piggy-bank"
         >
           <div class="product-thumb" data-theme="kit">
-            <ProductBadge icon={ProductBadgeIconKind.PIGGY_BANK} label={copy.text.piggyBankLabel} />
             <Image
               alt={copy.text.piggyBankImageAlt}
               class="product-art"
@@ -1033,15 +997,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/cofrinho.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/cofrinho.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["cofrinho"].description}
@@ -1071,15 +1034,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/kit-de-colorir.html"
           data-part="coloring-kit"
         >
           <div class="product-thumb" data-theme="kit">
-            <ProductBadge icon={ProductBadgeIconKind.COLORING} label={copy.text.coloringKitLabel} />
             <Image
               alt={copy.text.coloringKitImageAlt}
               class="product-art"
@@ -1098,15 +1060,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-de-colorir.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/kit-de-colorir.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["kit-de-colorir"].description}
@@ -1139,15 +1100,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/kit-diversao-balde.html?genero=meninos"
           data-part="bucket-kit"
         >
           <div class="product-thumb" data-theme="boys">
-            <ProductBadge icon={ProductBadgeIconKind.BUCKET} label={copy.text.bucketFunLabel} />
             <Image
               alt={copy.text.bucketFunKitImageAlt}
               class="product-art"
@@ -1166,15 +1126,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/kit-diversao-balde.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/kit-diversao-balde.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.text.bucketFunKitDescription}
@@ -1207,15 +1166,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/caixinhas.html?genero=meninas"
           data-part="small-boxes"
         >
           <div class="product-thumb" data-theme="girls">
-            <ProductBadge icon={ProductBadgeIconKind.LITTLE_BOXES} label={copy.text.littleBoxesLabel} />
             <Image
               alt={copy.text.littleBoxesImageAlt}
               class="product-art"
@@ -1234,15 +1192,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/caixinhas.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/caixinhas.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.text.littleBoxesDescription}
@@ -1275,15 +1232,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
-        <Card as="article"
+        </ProductCard>
+        <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
           data-page="produtos/filtros-instagram.html"
           data-part="instagram-filters"
         >
           <div class="product-thumb" data-theme="kit">
-            <ProductBadge icon={ProductBadgeIconKind.INSTAGRAM} label={copy.text.instagramFiltersLabel} />
             <Image
               alt={copy.text.instagramFilterProductTitle}
               class="product-art"
@@ -1302,15 +1258,14 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                 </a>
               </h2>
               <p class="product-link">
-                <a
-                  class="button"
-                  data-kind="whatsapp"
-                  data-share="/produtos/filtros-instagram.html"
-                  data-slot="share"
+                <Button
+                  dataKind="whatsapp"
+                  dataShare="/produtos/filtros-instagram.html"
+                  dataSlot="share"
                   href={whatsappMeHref()}
                 >
                   {copy.text.shareButton}
-                </a>
+                </Button>
               </p>
               <p class="product-description">
                 {copy.pages["filtros-instagram"].description}
@@ -1343,30 +1298,388 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
               </a>
             </div>
           </div>
-        </Card>
+        </ProductCard>
       </div>
     </Section>
   </main>
-  <SiteFooter />
+  <Footer />
   <CartPanel />
   <MobileFloatChrome />
-  <button
-    aria-label={copy.text.backToTopAriaLabel}
-    class="to-top"
-    data-part="to-top"
-    hidden=""
-    type="button"
-  >
-    <svg aria-hidden="true" class="to-top-icon" viewBox="0 0 24 24">
-      <path
-        d="m6 14 6-6 6 6"
-        fill="none"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2.2"
-      ></path>
-    </svg>
-    <span class="to-label">{copy.text.backToTopLabel}</span>
-  </button>
+  <ToTopButton />
 </ShopLayout>
+<style>
+  .button-buy-whatsapp {
+    align-items: center;
+    background: var(--product-whatsapp-background);
+    border: 0;
+    border-radius: 0.9375rem;
+    box-shadow: 0 0.625rem 1.25rem rgba(214, 77, 121, 0.24);
+    color: var(--color-fixed-white);
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 800;
+    gap: 0.5rem;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0.8125rem 1rem;
+    position: relative;
+    transition:
+      transform 0.24s var(--ease-spring),
+      box-shadow 0.24s var(--ease-spring);
+    width: 100%;
+  }
+
+  .button-buy-whatsapp::after {
+    background: var(--color-shine);
+    content: "";
+    height: 100%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: translateX(-150%) skewX(-20deg);
+    width: 45%;
+  }
+
+  .button-buy-whatsapp:hover {
+    box-shadow: 0 0.875rem 1.625rem rgba(214, 77, 121, 0.34);
+    transform: translateY(-0.1875rem);
+  }
+
+  .button-buy-whatsapp:active {
+    transform: translateY(0.0625rem) scale(0.98);
+  }
+
+  .button-buy-whatsapp:hover::after {
+    animation: shimmerSweep 0.75s ease;
+  }
+
+  .products-grid .product-description {
+    color: var(--color-text-muted);
+    font-family: var(--font-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .products-grid .product-specs {
+    align-content: start;
+    background: var(--color-surface-rose);
+    border: 0.0625rem solid var(--product-specs-border);
+    border-radius: 0.9375rem;
+    color: var(--color-text);
+    display: grid;
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    gap: 0.5rem;
+    line-height: 1.45;
+    list-style: none;
+    margin: 0;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .products-grid .product-specs strong {
+    color: var(--product-specs-strong-color);
+  }
+
+  .products-section .product-card {
+    scroll-margin-top: 4.75rem;
+  }
+
+  .products-section {
+    padding: 3rem 0;
+  }
+
+  .section-description {
+    color: var(--color-text-muted);
+    margin: 0.375rem 0 1.5rem;
+    max-width: 36.25rem;
+  }
+
+  .products-grid {
+    column-gap: 1.625rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 0;
+  }
+
+  .product-thumb {
+    aspect-ratio: 7 / 5;
+    display: grid;
+    overflow: hidden;
+    padding: 0;
+    place-items: center;
+    position: relative;
+    scroll-margin-top: calc(var(--header-height, 4.75rem) + 0.75rem);
+  }
+
+  .product-thumb::after {
+    background: linear-gradient(
+      180deg,
+      var(--color-neutral-100-alpha-18) 0%,
+      transparent 30%
+    );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .product-thumb[data-theme="baptism"] {
+    background: var(--color-gold-190);
+  }
+
+  .product-thumb[data-theme="boys"] {
+    background: var(--color-sky-180);
+  }
+
+  .product-thumb[data-theme="gender-reveal"] {
+    background: var(--color-rose-290);
+  }
+
+  .product-thumb[data-theme="girls"] {
+    background: var(--color-rose-310);
+  }
+
+  .product-thumb[data-theme="kit"] {
+    background: var(--color-gold-180);
+  }
+
+  .product-art {
+    background: transparent;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    position: relative;
+    transition: transform 0.55s var(--ease-spring);
+    width: 100%;
+    z-index: 1;
+  }
+
+  .product-card:hover .product-art {
+    transform: scale(1.06);
+  }
+
+  .catalog-tint {
+    background: var(--tint, transparent);
+    inset: 0;
+    mix-blend-mode: color;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+  }
+
+  .product-thumb[data-tinted] .catalog-tint {
+    opacity: 0.92;
+  }
+
+  .product-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.625rem;
+    justify-content: space-between;
+    padding: 0.875rem;
+  }
+
+  .products-grid > .product-card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.625rem;
+  }
+
+  .products-grid .product-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .products-grid .product-body > div:first-child {
+    align-items: start;
+    column-gap: 0.625rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 3.75rem 3.875rem auto;
+    row-gap: 0.5rem;
+  }
+
+  .products-grid .product-body h2,
+  .products-grid .product-description {
+    margin-bottom: 0;
+  }
+
+  .products-grid .product-body h2,
+  .products-grid .product-specs {
+    align-self: stretch;
+  }
+
+  .products-grid .product-link {
+    align-self: start;
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    margin: 0;
+  }
+
+  .products-grid .product-description,
+  .products-grid .product-specs,
+  .products-grid .price-offer {
+    grid-column: 1 / -1;
+  }
+
+  .product-body h2 {
+    font-family: var(--font-text);
+    font-size: 0.9375rem;
+    font-weight: 900;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .products-grid .product-body h2 {
+    align-self: start;
+    grid-column: 1;
+    grid-row: 1;
+    height: 3.75rem;
+    overflow: hidden;
+    scroll-margin-top: calc(var(--header-height, 5.5rem) + 0.75rem);
+  }
+
+  .product-body h2 a {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    display: -webkit-box;
+    overflow: hidden;
+  }
+
+  .product-body h2,
+  .product-body h2 a {
+    color: var(--product-link, var(--color-text));
+    font-family: var(--font-text);
+    font-weight: 900;
+    text-decoration: none;
+  }
+
+  .product-body h2 a:hover,
+  .product-body h2 a:focus-visible {
+    text-decoration: none;
+  }
+
+  .product-link {
+    align-items: center;
+    display: flex;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .product-link a {
+    color: var(--color-text-accent-strong);
+    font-family: var(--font-text);
+    text-decoration: none;
+  }
+
+  .products-grid .product-description {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    display: -webkit-box;
+    height: 3.875rem;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .product-footer {
+    border-top: 0.0625rem dashed var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding-top: 0.625rem;
+  }
+
+  .products-grid .product-footer {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    margin-top: auto;
+    min-height: 2.75rem;
+    width: 100%;
+  }
+
+  .products-grid .product-footer .price-offer {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .products-grid .product-footer .price-offer .price-unit-line {
+    font-size: 0.875rem;
+  }
+
+  .products-grid .product-footer .price-offer .price-total-line {
+    font-size: 0.75rem;
+  }
+
+  .products-grid .product-footer .button-buy-whatsapp {
+    flex: 0 0 auto;
+    font-size: 0.8125rem;
+    margin-top: 0;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    white-space: nowrap;
+    width: auto;
+  }
+
+  @media (max-width: 50rem) {
+    .button[data-slot="share"] {
+      min-height: 3rem;
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 50rem) {
+    .products-grid .product-body > div:first-child {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
+
+    .products-grid .product-body h2,
+    .products-grid .product-link {
+      grid-column: 1;
+      grid-row: auto;
+      height: auto;
+      width: 100%;
+    }
+
+    .product-body h2 a {
+      align-items: center;
+      display: flex;
+      min-height: 3rem;
+      overflow: visible;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    .products-grid .product-footer .button-buy-whatsapp {
+      align-items: center;
+      display: inline-flex;
+      min-height: 3rem;
+    }
+  }
+
+  .product-description + .price-offer {
+    margin-top: 0.5rem;
+  }
+</style>

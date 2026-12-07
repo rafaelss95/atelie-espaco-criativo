@@ -1,0 +1,140 @@
+---
+import BrandLockup from "#components/BrandLockup.astro";
+import { copy } from "#source/copy.ts";
+import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
+---
+<footer class="footer">
+  <div class="wrap" data-region="footer">
+    <BrandLockup surface={BrandLockupSurface.FOOTER} />
+    <div class="footer-message">
+      <p class="footer-tagline-line">{copy.text.memorablePartiesTagline}</p>
+      <p class="footer-legal-line">
+        © <span data-part="year"></span>{" "}
+        <span class="footer-store-name">{copy.text.footerStoreName}</span>
+        {copy.text.shippingNationwideSuffix}
+      </p>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer {
+    background: var(--color-surface);
+    border-top: 0.0625rem solid var(--color-border);
+    bottom: 0;
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    left: 0;
+    margin: 0;
+    padding: 0.5rem var(--page-gutter) 0.875rem;
+    position: fixed;
+    right: 0;
+    transform: translateY(100%);
+    transition:
+      background-color 0.48s ease,
+      border-color 0.48s ease,
+      color 0.48s ease,
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 40;
+  }
+
+  .footer[data-in] {
+    transform: none;
+  }
+
+  .footer .wrap {
+    margin: 0;
+    max-width: none;
+    width: 100%;
+  }
+
+  [data-region="footer"] {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: nowrap;
+    font-size: clamp(0.6875rem, 2.4vw, 0.9375rem);
+    gap: 0.375rem 0.625rem;
+    justify-content: flex-start;
+    line-height: 1.2;
+    max-width: none;
+    min-width: 0;
+    overflow: visible;
+    padding-right: 0;
+    width: 100%;
+  }
+
+  [data-region="footer"] > div {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .footer-message {
+    align-self: center;
+    display: grid;
+    gap: 0.125rem;
+    margin-left: auto;
+    min-width: 0;
+    text-align: right;
+  }
+
+  .footer-tagline-line,
+  .footer-legal-line {
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .footer-tagline-line {
+    font-weight: 800;
+  }
+
+  .footer-legal-line {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+  }
+
+  .footer-store-name {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 42.5rem) {
+    .footer {
+      padding: 0.3125rem var(--main-gutter);
+    }
+
+    [data-region="footer"] {
+      align-items: start;
+      flex-direction: column;
+      gap: 0.1875rem 0.3125rem;
+    }
+
+    .footer .footer-message {
+      margin-left: auto;
+      text-align: right;
+      width: 100%;
+    }
+
+    .footer-tagline-line {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: nowrap;
+    }
+
+    .footer-legal-line {
+      overflow: visible;
+      text-overflow: clip;
+    }
+  }
+
+  @media (min-width: 42.5625rem) and (max-width: 60rem) {
+    .footer {
+      padding: 0.625rem var(--main-gutter);
+    }
+
+    [data-region="footer"] {
+      font-size: 0.6875rem;
+      gap: 0.25rem 0.375rem;
+    }
+  }
+</style>
