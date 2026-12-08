@@ -38,7 +38,9 @@ const DifferentialSpecListItem =
     : ProductSpecListItem;
 ---
 <section class="product-detail">
-  <BackLink href="/catalogo" label={copy.text.backToCatalog} />
+  <div class="product-back-link">
+    <BackLink href="/catalogo" label={copy.text.backToCatalog} />
+  </div>
   <PersonalizationPreview
     imageAlt={pageText[content.imageAltKey]}
     imageSrc={content.images[0].src}
@@ -139,7 +141,15 @@ const DifferentialSpecListItem =
     align-items: start;
     display: grid;
     column-gap: 1.75rem;
+    grid-template-areas:
+      "back back"
+      "preview heading"
+      "preview description"
+      "preview personal"
+      "preview coupon"
+      "preview add";
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto auto auto auto auto;
     margin: 0 auto;
     max-width: 72rem;
     padding: 3rem 0;
@@ -148,10 +158,15 @@ const DifferentialSpecListItem =
     --field-surface: var(--color-background);
   }
 
+  .product-back-link {
+    grid-area: back;
+  }
+
   .product-heading {
     align-items: center;
     display: flex;
     gap: 0.75rem;
+    grid-area: heading;
     justify-content: space-between;
     margin-bottom: 0.625rem;
     min-width: 0;
@@ -159,8 +174,11 @@ const DifferentialSpecListItem =
   }
 
   .product-content {
-    min-width: 0;
-    width: 100%;
+    display: contents;
+  }
+
+  .product-description {
+    grid-area: description;
   }
 
   .product-title {
@@ -177,6 +195,7 @@ const DifferentialSpecListItem =
   .product-personal {
     display: grid;
     gap: 1rem;
+    grid-area: personal;
     grid-template-columns: 1fr 1fr;
     margin: 1.125rem 0 1rem;
   }
@@ -235,40 +254,6 @@ const DifferentialSpecListItem =
     width: fit-content;
   }
 
-  @media (max-width: 50rem) {
-    .product-description {
-      order: 3;
-    }
-
-    .product-price-slot {
-      order: 1;
-    }
-
-    .product-specs {
-      order: 2;
-    }
-
-    .person-identity {
-      order: 3;
-    }
-
-    .gender-field {
-      order: 4;
-    }
-
-    .event-date-field {
-      order: 5;
-    }
-
-    .observations-field {
-      order: 6;
-    }
-
-    .product-personal {
-      order: 7;
-    }
-  }
-
   @media (max-width: 60rem) {
     .product-personal {
       grid-template-columns: 1fr;
@@ -283,18 +268,22 @@ const DifferentialSpecListItem =
 
     .product-detail {
       align-items: stretch;
-      display: flex;
-      flex-direction: column;
+      display: grid;
       gap: 1rem;
-    }
-
-    .product-detail > div {
-      display: contents;
+      grid-template-areas:
+        "back"
+        "heading"
+        "description"
+        "preview"
+        "personal"
+        "coupon"
+        "add";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto auto auto auto auto auto;
     }
 
     .product-heading {
       flex-wrap: nowrap;
-      order: 2;
     }
 
     .product-title {

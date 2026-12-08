@@ -20,6 +20,7 @@ import { copy } from "#source/copy.ts";
     font-size: 0.875rem;
     font-weight: 800;
     gap: 0.5rem;
+    grid-area: add;
     justify-content: center;
     margin-top: 1rem;
     overflow: hidden;
@@ -54,11 +55,5 @@ import { copy } from "#source/copy.ts";
 
   .button-buy-whatsapp:hover::after {
     animation: shimmerSweep 0.75s ease;
-  }
-
-  @media (max-width: 50rem) {
-    .button-buy-whatsapp {
-      order: 11;
-    }
   }
 </style>
