@@ -7,7 +7,7 @@ const sectionLinkTargets = [
   "como-funciona",
   "duvidas-frequentes",
   "feedbacks",
-  "historia",
+  "nossa-historia",
 ] as const;
 const referenceAttributes = [
   "aria-controls",

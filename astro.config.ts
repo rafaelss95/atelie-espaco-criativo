@@ -12,9 +12,13 @@ export default defineConfig({
   site: "https://atelie.espacocriativo.workers.dev",
   trailingSlash: "never",
   vite: {
+    css: {
+      postcss: {
+        plugins: [postcssCustomMedia()],
+      },
+    },
     plugins: [
       {
-        name: "local-coupon-api",
         configureServer(server) {
           server.middlewares.use("/api/coupons", (request, response, next) => {
             if (request.method !== "POST") {
@@ -67,12 +71,8 @@ export default defineConfig({
             response.end(JSON.stringify({ error: "shipping_not_configured" }));
           });
         },
+        name: "local-coupon-api",
       },
     ],
-    css: {
-      postcss: {
-        plugins: [postcssCustomMedia()],
-      },
-    },
   },
 });

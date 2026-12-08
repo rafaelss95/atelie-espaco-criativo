@@ -69,6 +69,7 @@ const FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS = 900;
 const FULL_CIRCLE_IN_DEGREES = 360;
 const GREEN_HUE_MAXIMUM_IN_DEGREES = 165;
 const GREEN_HUE_MINIMUM_IN_DEGREES = 70;
+const HERO_VIDEO_OPENING_FRAME_IN_SECONDS = 1;
 const HEX_COLOR_LENGTH = 6;
 const HEX_PAIR_LENGTH = 2;
 const HEX_RADIX = 16;
@@ -88,7 +89,7 @@ const LIGHTNESS_SCALE = 2;
 const MAXIMUM_DAY = 31;
 const MAXIMUM_ITEM_QUANTITY = 99;
 const MAXIMUM_MONTH = 12;
-const MEDIA_HAVE_CURRENT_DATA = 2;
+const MEDIA_HAVE_METADATA = 1;
 const MEDIUM_PACK_QUANTITY = 25;
 const MONTH_SLICE_END = 4;
 const PAGE_TIP_GAP_IN_PIXELS = 10;
@@ -213,6 +214,8 @@ function startShop() {
   if (document.body.dataset.shop !== "true") {
     return;
   }
+  const cartPanel = document.querySelector("[data-part='cart-panel']");
+  const cartToggle = document.querySelector("[data-part='cart-toggle']");
   clearMovedTooltips();
   startDisabledTooltips();
   let isCartReady = false;
@@ -277,24 +280,49 @@ function startShop() {
     }
   });
   const heroMotion = document.querySelector(".hero-motion video");
-  if (heroMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    heroMotion.removeAttribute("autoplay");
-    heroMotion.pause();
-  } else if (heroMotion) {
-    heroMotion.muted = true;
-    heroMotion.defaultMuted = true;
-    heroMotion.loop = true;
-    heroMotion.playsInline = true;
-    const playHero = () => {
-      const pending = heroMotion.play();
-      if (pending && typeof pending.catch === "function") {
-        pending.catch(() => {});
-      }
-    };
-    if (heroMotion.readyState >= MEDIA_HAVE_CURRENT_DATA) {
-      playHero();
+  if (heroMotion instanceof HTMLVideoElement) {
+    heroMotion.loop = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroMotion.removeAttribute("autoplay");
+      heroMotion.pause();
     } else {
-      heroMotion.addEventListener("loadeddata", playHero, { once: true });
+      heroMotion.muted = true;
+      heroMotion.defaultMuted = true;
+      heroMotion.playsInline = true;
+      const playHero = () => {
+        const pending = heroMotion.play();
+        if (pending && typeof pending.catch === "function") {
+          pending.catch(() => {});
+        }
+      };
+      const startHeroPlayback = () => {
+        heroMotion.setAttribute("data-opening-frame-ready", "");
+        playHero();
+      };
+      const playFromOpeningFrame = () => {
+        if (heroMotion.hasAttribute("data-opening-frame-ready")) {
+          playHero();
+          return;
+        }
+        heroMotion.addEventListener("seeked", startHeroPlayback, { once: true });
+        if (heroMotion.seeking) {
+          return;
+        }
+        if (heroMotion.currentTime < HERO_VIDEO_OPENING_FRAME_IN_SECONDS) {
+          heroMotion.currentTime = HERO_VIDEO_OPENING_FRAME_IN_SECONDS;
+          return;
+        }
+        startHeroPlayback();
+      };
+      heroMotion.addEventListener("ended", () => {
+        heroMotion.removeAttribute("data-opening-frame-ready");
+        playFromOpeningFrame();
+      });
+      if (heroMotion.readyState >= MEDIA_HAVE_METADATA) {
+        playFromOpeningFrame();
+      } else {
+        heroMotion.addEventListener("loadedmetadata", playFromOpeningFrame, { once: true });
+      }
     }
   }
   const menuToggle = document.querySelector(".menu-toggle");
@@ -330,25 +358,13 @@ function startShop() {
   function updateScrollSpy() {
     const marker = SCROLL_SPY_MARKER_IN_PIXELS;
     let current = null;
-    const hashId = decodeURIComponent(location.hash.replace(/^#/, ""));
-    if (hashId) {
-      const hashSection = spySections.find((section) => section.dataset.part === hashId);
-      const hashLinked = spyLinks.some((link) => link.getAttribute("data-scroll") === hashId);
-      if (hashSection && hashLinked) {
-        current = hashSection;
+    spySections.forEach((section) => {
+      const top = section.getBoundingClientRect().top;
+      const currentTop = current?.getBoundingClientRect().top;
+      if (top <= marker && (currentTop == null || top > currentTop)) {
+        current = section;
       }
-    }
-    let bestDistance = Number.POSITIVE_INFINITY;
-    if (!current) {
-      spySections.forEach((section) => {
-        const top = section.getBoundingClientRect().top;
-        const distance = Math.abs(top - marker);
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          current = section;
-        }
-      });
-    }
+    });
     const scroller = document.querySelector("main");
     const nearBottom = scroller
       ? scroller.scrollTop + scroller.clientHeight >=
@@ -453,8 +469,15 @@ function startShop() {
       return;
     }
     event.preventDefault();
-    scrollMainToPart(link.getAttribute("data-scroll") || "", "smooth");
-    window.requestAnimationFrame(updateScrollSpy);
+    const scrollToLink = () => {
+      scrollMainToPart(id, "smooth");
+      window.requestAnimationFrame(updateScrollSpy);
+    };
+    if (cartPanel && !cartPanel.hidden) {
+      closeCart(scrollToLink);
+      return;
+    }
+    scrollToLink();
   });
   const revealElements = document.querySelectorAll("[data-animate]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -927,8 +950,6 @@ function startShop() {
   if (yearElement) {
     yearElement.textContent = String(new Date().getFullYear());
   }
-  const cartToggle = document.querySelector("[data-part='cart-toggle']");
-  const cartPanel = document.querySelector("[data-part='cart-panel']");
   if (cartPanel && cartPanel.parentElement !== document.documentElement) {
     document.documentElement.appendChild(cartPanel);
   }
@@ -1020,13 +1041,6 @@ function startShop() {
       } else {
         sessionStorage.removeItem(COUPON_KEY);
       }
-    } catch {}
-  }
-  const navigationEntry = performance.getEntriesByType("navigation")[0];
-  if (navigationEntry?.type === "reload") {
-    try {
-      sessionStorage.removeItem(COUPON_KEY);
-      sessionStorage.removeItem("atelie-cep");
     } catch {}
   }
   function prefersReduce() {
@@ -1144,9 +1158,6 @@ function startShop() {
     const cents = Math.round(value * CENTS_PER_REAL);
     const whole = Math.floor(Math.abs(cents) / CENTS_PER_REAL);
     const frac = Math.abs(cents) % CENTS_PER_REAL;
-    if (frac === 0) {
-      return formatCopyText(copy.text.currencyAmountTemplate, { amount: whole });
-    }
     return formatCopyText(copy.text.currencyAmountTemplate, {
       amount: `${whole},${String(frac).padStart(CENT_DIGIT_COUNT, "0")}`,
     });
@@ -1352,6 +1363,7 @@ function startShop() {
   function cartMessage() {
     const lines = [copy.text.cartCheckoutWhatsAppGreeting];
     cart.forEach((item, index) => {
+      lines.push("");
       lines.push(
         formatCopyText(copy.text.cartMessageItemTemplate, { index: index + 1, name: item.name }),
       );
@@ -1371,11 +1383,6 @@ function startShop() {
       if (item.gender) {
         lines.push(formatCopyText(copy.text.cartMessageGenderTemplate, { value: item.gender }));
       }
-      if (item.color) {
-        lines.push(
-          formatCopyText(copy.text.cartMessagePrimaryColorTemplate, { value: item.color }),
-        );
-      }
       if (item.eventDate) {
         lines.push(
           formatCopyText(copy.text.cartMessageEventDateTemplate, {
@@ -1386,35 +1393,13 @@ function startShop() {
       if (item.notes) {
         lines.push(copy.text.cartMessageWithObservations);
       }
-      const unit = parseReais(item.price);
-      const money = lineReais(item);
-      if (unit) {
-        lines.push(
-          formatCopyText(copy.text.cartMessageUnitPriceTemplate, { value: formatReais(unit) }),
-        );
-      }
-      if (money) {
-        lines.push(
-          formatCopyText(copy.text.cartMessageLineTotalTemplate, { value: formatReais(money) }),
-        );
-      }
-      lines.push(formatCopyText(copy.text.cartMessageKitsInCartTemplate, { value: item.quantity }));
-    });
-    const kitsTotal = cart.reduce((sum, item) => sum + lineReais(item), 0);
-    if (kitsTotal) {
-      if (couponActive()) {
-        lines.push(
-          formatCopyText(copy.text.cartMessageCouponTemplate, {
-            code: appliedCoupon,
-            discount: couponDiscountLabel(),
-          }),
-        );
-      }
       lines.push(
-        formatCopyText(copy.text.cartMessageCartTotalTemplate, {
-          value: formatReais(payReais(kitsTotal)),
-        }),
+        formatCopyText(copy.text.cartMessageProductQuantityTemplate, { value: item.quantity }),
       );
+    });
+    if (couponActive()) {
+      lines.push("");
+      lines.push(formatCopyText(copy.text.cartMessageCouponTemplate, { code: appliedCoupon }));
     }
     const postalCode = readSavedPostalCode();
     if (postalCode.replace(/\D/g, "").length === POSTAL_CODE_DIGIT_COUNT) {
@@ -1434,8 +1419,7 @@ function startShop() {
       setControlDisabled(cartSend, false, copy.text.nothingInCartToSendToast);
       return;
     }
-    const extra = window.__atelieThemeText ? `\n\n${window.__atelieThemeText}` : "";
-    cartSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cartMessage() + extra)}`;
+    cartSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cartMessage())}`;
     cartSend.rel = "noopener";
     cartSend.target = "_blank";
     setControlDisabled(cartSend, true, "");
@@ -1656,9 +1640,6 @@ function startShop() {
     const bits = [];
     if (isCartReady && cart.length) {
       bits.push(cartMessage());
-    }
-    if (window.__atelieThemeText) {
-      bits.push(window.__atelieThemeText);
     }
     return bits.join("\n\n");
   }
@@ -1967,14 +1948,16 @@ function startShop() {
     setPageScroll(false);
     cartToggle?.focus({ preventScroll: true });
   }
-  function closeCart() {
+  function closeCart(afterClose = () => {}) {
     if (!cartPanel || cartPanel.hidden) {
+      afterClose();
       return;
     }
     const token = cartCloseToken + 1;
     cartCloseToken = token;
     if (prefersReduce()) {
       finishClose();
+      afterClose();
       return;
     }
     cartPanel.removeAttribute("data-open");
@@ -1987,6 +1970,7 @@ function startShop() {
       }
       hasSettled = true;
       finishClose();
+      afterClose();
     };
     const onEnd = (event) => {
       if (event.target !== dialog || event.propertyName !== "transform") {
@@ -2559,7 +2543,20 @@ function startShop() {
     hidePageTip();
     closeCart();
   });
-  document.querySelector("[data-part='cart-backdrop']")?.addEventListener("click", closeCart);
+  document
+    .querySelector("[data-part='cart-backdrop']")
+    ?.addEventListener("click", () => closeCart());
+  document.querySelector(".header")?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (
+      !(target instanceof Element) ||
+      cartToggle?.contains(target) ||
+      target.closest("[data-scroll]")
+    ) {
+      return;
+    }
+    closeCart();
+  });
   function normalizeCoupon(raw) {
     return (raw || "")
       .toUpperCase()
@@ -2900,6 +2897,7 @@ function startShop() {
     });
   }
   const POSTAL_CODE_STORAGE_KEY = "atelie-cep";
+  const FREIGHT_ESTIMATE_STORAGE_KEY = "atelie-freight-estimate";
   function readSavedPostalCode() {
     try {
       return sessionStorage.getItem(POSTAL_CODE_STORAGE_KEY) || "";
@@ -2914,6 +2912,30 @@ function startShop() {
       } else {
         sessionStorage.removeItem(POSTAL_CODE_STORAGE_KEY);
       }
+    } catch {}
+  }
+  function readSavedFreightEstimate(postalCode) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(FREIGHT_ESTIMATE_STORAGE_KEY) || "null");
+      if (
+        saved &&
+        typeof saved.postalCode === "string" &&
+        saved.postalCode === postalCode &&
+        typeof saved.text === "string"
+      ) {
+        return saved.text;
+      }
+    } catch {}
+    return "";
+  }
+  function writeSavedFreightEstimate(postalCode, text) {
+    try {
+      sessionStorage.setItem(FREIGHT_ESTIMATE_STORAGE_KEY, JSON.stringify({ postalCode, text }));
+    } catch {}
+  }
+  function clearSavedFreightEstimate() {
+    try {
+      sessionStorage.removeItem(FREIGHT_ESTIMATE_STORAGE_KEY);
     } catch {}
   }
   function showFreight(text, state) {
@@ -2940,6 +2962,12 @@ function startShop() {
   }
   function applyPostalCode(raw, source, announce) {
     const value = maskPostalCode(raw || "");
+    if (value !== readSavedPostalCode()) {
+      clearSavedFreightEstimate();
+      freightStatusState = "";
+      freightStatusText = "";
+      showFreight("", "");
+    }
     checkoutTargets(".freight input").forEach((input) => {
       if (input !== source) {
         input.value = value;
@@ -2983,8 +3011,11 @@ function startShop() {
         checkoutTargets(".freight").forEach((form) => form.removeAttribute("data-calculating"));
         const estimate = await estimateRequest;
         if (estimate) {
-          showFreight(freightSentence(estimate), "ok");
+          const result = freightSentence(estimate);
+          writeSavedFreightEstimate(digits, result);
+          showFreight(result, "ok");
         } else {
+          clearSavedFreightEstimate();
           if (source) {
             source.dataset.touched = "1";
           }
@@ -3049,6 +3080,11 @@ function startShop() {
     });
   });
   applyPostalCode(readSavedPostalCode(), null, false);
+  const savedPostalCode = readSavedPostalCode().replace(/\D/g, "");
+  const savedFreightEstimate = readSavedFreightEstimate(savedPostalCode);
+  if (savedPostalCode.length === POSTAL_CODE_DIGIT_COUNT && savedFreightEstimate) {
+    showFreight(savedFreightEstimate, "ok");
+  }
   syncFreightButtons();
   const siteMain = document.querySelector("main");
   const siteFooter = document.querySelector(".footer");

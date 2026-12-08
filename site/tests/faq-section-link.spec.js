@@ -32,7 +32,7 @@ for (const width of [PHONE_WIDTH_IN_PIXELS, DESKTOP_WIDTH_IN_PIXELS]) {
     }) => {
       await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
       await page.goto(source);
-      if (width === PHONE_WIDTH_IN_PIXELS) {
+      if (!(await page.getByRole("link", { name: FAQ_LINK_LABEL }).isVisible())) {
         await page.getByRole("button", { name: /menu/i }).first().click();
       }
       const link = page.locator(FAQ_LINK_SELECTOR);

@@ -3,7 +3,7 @@ const CENTER_ALIGNMENT_TOLERANCE_IN_PIXELS = 2;
 const CENTER_DIVISOR = 2;
 
 test("the missing page centers its content and keeps the site chrome", async ({ page }) => {
-  await page.goto("/nao-encontrado");
+  await page.goto("/404.html");
   await expect(page.getByText("404", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("banner")).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeAttached();

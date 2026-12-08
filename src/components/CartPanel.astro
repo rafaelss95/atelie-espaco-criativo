@@ -11,6 +11,7 @@ import {
   FieldActionRowScope,
 } from "#source/field-action-row.ts";
 import { copy } from "#source/copy.ts";
+import { whatsappSiteOrderHref } from "#source/store.ts";
 ---
 <span aria-controls="cart-dialog" hidden=""></span>
 <span aria-describedby="freight-result" hidden=""></span>
@@ -114,6 +115,7 @@ import { copy } from "#source/copy.ts";
           reason={copy.text.nothingInCartToSendToast}
         >
           <WhatsAppButton
+            href={whatsappSiteOrderHref()}
             layout={WhatsAppButtonLayoutType.EXPANDED}
             partId="cart-send"
             slotName="send"
@@ -616,7 +618,7 @@ import { copy } from "#source/copy.ts";
 
   :global(.cart-remove) {
     background: var(--color-surface-rose);
-    border-color: transparent;
+    border-color: var(--color-control-border);
     border-radius: 62.4375rem;
     color: var(--color-text-accent-strong);
     font-size: 0.8125rem;

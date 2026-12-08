@@ -88,9 +88,9 @@ const headerAccessibleName = copy.text.whatsappWord;
   }
 
   .floating-icon {
-    left: 1rem;
+    left: var(--floating-icon-left, 50%);
     position: absolute;
     top: 50%;
-    transform: translateY(-50%);
+    transform: var(--floating-icon-transform, translate(-50%, -50%));
   }
 </style>

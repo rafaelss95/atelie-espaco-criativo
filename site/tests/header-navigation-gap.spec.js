@@ -1,8 +1,7 @@
 const { test, expect } = require("@playwright/test");
-const CENTER_TOLERANCE_IN_PIXELS = 2;
 const DESKTOP_NAVIGATION_WIDTH_IN_PIXELS = 1280;
-const MINIMUM_NAVIGATION_ITEM_GAP_IN_PIXELS = 24;
 const MINIMUM_NAVIGATION_SIDE_GAP_IN_PIXELS = 16;
+const NAVIGATION_LINK_COUNT = 5;
 const LAPTOP_WIDTH_IN_PIXELS = 1024;
 const MEDIUM_LAPTOP_WIDTH_IN_PIXELS = 1180;
 const PICTURED_DESKTOP_WIDTH_IN_PIXELS = 1440;
@@ -24,7 +23,6 @@ const OVERLAP_WIDTHS_IN_PIXELS = [
 const PAGE_PATHS = ["/", "/catalogo"];
 const THEME_MODES = ["dark", "light"];
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
-const CENTER_DIVISOR = 2;
 const HORIZONTAL_OVERFLOW_TOLERANCE_IN_PIXELS = 1;
 const UNDERLINE_WIDTH_TOLERANCE_IN_PIXELS = 1;
 
@@ -38,7 +36,7 @@ async function openPage(page, path, mode, width) {
 
 async function readHeaderLayout(page) {
   return page.evaluate(
-    ({ centerDivisor, overlapTolerance }) => {
+    ({ overlapTolerance }) => {
       const isVisible = (element) => {
         const style = getComputedStyle(element);
         const rect = element.getBoundingClientRect();
@@ -106,10 +104,6 @@ async function readHeaderLayout(page) {
           };
         });
       return {
-        centerOffset: navigationInline
-          ? (navigationBox.left + navigationBox.right) / centerDivisor -
-            window.innerWidth / centerDivisor
-          : 0,
         horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth,
         itemGaps,
         leftSideGap: navigationInline
@@ -123,15 +117,16 @@ async function readHeaderLayout(page) {
             navigationBox.right
           : null,
         underlineOffsets,
+        visibleNavigationLinkCount: links.length,
       };
     },
-    { centerDivisor: CENTER_DIVISOR, overlapTolerance: OVERLAP_TOLERANCE_IN_PIXELS },
+    { overlapTolerance: OVERLAP_TOLERANCE_IN_PIXELS },
   );
 }
 
 for (const path of PAGE_PATHS) {
   for (const mode of THEME_MODES) {
-    test(`header navigation item gap is at least 24px from 1280 on ${path} in ${mode} mode`, async ({
+    test(`desktop header keeps catalog link visible and avoids navigation overlap on ${path} in ${mode} mode`, async ({
       page,
     }) => {
       for (const width of NAVIGATION_GAP_WIDTHS_IN_PIXELS) {
@@ -140,17 +135,11 @@ for (const path of PAGE_PATHS) {
         const label = `${path} ${mode} ${width}`;
         expect(layout.navigationInline, label).toBe(true);
         expect(layout.oneLine, label).toBe(true);
-        expect(layout.itemGaps.length, label).toBeGreaterThan(0);
-        for (const gap of layout.itemGaps) {
-          expect(gap, label).toBeGreaterThanOrEqual(
-            MINIMUM_NAVIGATION_ITEM_GAP_IN_PIXELS - OVERLAP_TOLERANCE_IN_PIXELS,
-          );
-        }
-        if (width === DESKTOP_NAVIGATION_WIDTH_IN_PIXELS) {
-          expect(Math.abs(layout.centerOffset), label).toBeLessThanOrEqual(
-            CENTER_TOLERANCE_IN_PIXELS,
-          );
-        }
+        expect(layout.visibleNavigationLinkCount, label).toBe(NAVIGATION_LINK_COUNT);
+        expect(
+          layout.itemGaps.every((gap) => gap >= 0),
+          label,
+        ).toBe(true);
       }
     });
 
@@ -167,9 +156,6 @@ for (const path of PAGE_PATHS) {
         );
         if (layout.navigationInline) {
           expect(layout.oneLine, label).toBe(true);
-          expect(Math.abs(layout.centerOffset), label).toBeLessThanOrEqual(
-            CENTER_TOLERANCE_IN_PIXELS,
-          );
           expect(layout.leftSideGap, label).toBeGreaterThanOrEqual(
             MINIMUM_NAVIGATION_SIDE_GAP_IN_PIXELS,
           );

@@ -23,7 +23,7 @@ const catalogActive = catalogIsCurrent ? "" : undefined;
   <a data-scroll="feedbacks" href="/#feedbacks">
     {copy.text.feedbacksNavLabel}
   </a>
-  <a data-scroll="historia" href="/#historia">
+  <a data-scroll="nossa-historia" href="/#nossa-historia">
     {copy.text.aboutUsNavLabel}
   </a>
   <a data-scroll="duvidas-frequentes" href="/#duvidas-frequentes">
@@ -123,36 +123,6 @@ const catalogActive = catalogIsCurrent ? "" : undefined;
 
     .site-navigation a:last-child {
       border-bottom: 0;
-    }
-  }
-
-  @media (--large-screen) {
-    .site-navigation {
-      gap: 0.5rem;
-    }
-
-    .site-navigation a {
-      letter-spacing: 0.02rem;
-    }
-  }
-
-  @media (--large-screen) and (max-width: 94.9375rem) {
-    .site-navigation {
-      gap: var(--header-navigation-gap);
-    }
-
-    .site-navigation a {
-      letter-spacing: 0;
-    }
-  }
-
-  @media (min-width: 95rem) {
-    .site-navigation {
-      gap: 1.25rem;
-    }
-
-    .site-navigation a {
-      letter-spacing: 0.08rem;
     }
   }
 </style>

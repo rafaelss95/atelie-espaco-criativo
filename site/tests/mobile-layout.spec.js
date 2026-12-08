@@ -301,6 +301,35 @@ test("a tap keeps a floating control the same width @mobile-layout", async ({ pa
   await expect(top).toBeHidden();
 });
 
+test("the floating WhatsApp icon stays centered on phone widths @mobile-layout", async ({
+  page,
+}) => {
+  test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, "phone widths");
+  await page.goto("/");
+  const whatsapp = page.getByRole("link", { name: "Pedir no WhatsApp" }).last();
+  const buttonBox = await whatsapp.boundingBox();
+  const iconBox = await whatsapp.locator("svg").boundingBox();
+  const buttonCenter = buttonBox.x + buttonBox.width / CENTER_DIVISOR;
+  const iconCenter = iconBox.x + iconBox.width / CENTER_DIVISOR;
+  expect(Math.abs(iconCenter - buttonCenter)).toBeLessThanOrEqual(
+    HEADER_CENTER_TOLERANCE_IN_PIXELS,
+  );
+});
+
+test("the floating WhatsApp icon stays beside its label on hover @mobile-layout", async ({
+  page,
+}) => {
+  test.skip(page.viewportSize().width <= PHONE_WIDTH_LIMIT_IN_PIXELS, "fine pointers");
+  await page.goto("/");
+  const whatsapp = page.getByRole("link", { name: "Pedir no WhatsApp" }).last();
+  await whatsapp.hover();
+  const buttonBox = await whatsapp.boundingBox();
+  const iconBox = await whatsapp.locator("svg").boundingBox();
+  const labelBox = await whatsapp.getByText("Pedir no WhatsApp", { exact: true }).boundingBox();
+  expect(iconBox.x).toBeGreaterThanOrEqual(buttonBox.x);
+  expect(iconBox.x + iconBox.width).toBeLessThan(labelBox.x);
+});
+
 test("the theme switch has no extra box @mobile-layout", async ({ page }) => {
   await page.goto("/");
   const paint = await themePaint(page);

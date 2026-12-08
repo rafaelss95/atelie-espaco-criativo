@@ -6,7 +6,7 @@ const allowedHashHrefs = new Set([
   "/#como-funciona",
   "/#duvidas-frequentes",
   "/#feedbacks",
-  "/#historia",
+  "/#nossa-historia",
 ]);
 
 export function hrefProblems(filePath: string, text: string): readonly string[] {

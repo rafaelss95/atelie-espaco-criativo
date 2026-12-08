@@ -5,6 +5,7 @@ export enum ButtonKind {
 }
 
 export enum ButtonLayout {
+  EXPANDED = "expanded",
   FLOATING = "floating",
 }
 

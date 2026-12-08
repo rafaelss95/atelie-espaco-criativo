@@ -119,11 +119,22 @@ const Tag = href == null ? "button" : "a";
     color: var(--color-text);
   }
 
+  .button[data-layout="expanded"] {
+    height: 3.25rem;
+    padding-bottom: 0;
+    padding-top: 0;
+    white-space: nowrap;
+  }
+
   .button[data-kind="whatsapp"] {
     background: var(--color-whatsapp);
     border-color: transparent;
     box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
     color: var(--color-fixed-white);
+  }
+
+  .button[data-part="hero-whatsapp"] {
+    box-shadow: none;
   }
 
   .button[data-kind="whatsapp"]:not([data-layout="floating"]) {
@@ -194,13 +205,15 @@ const Tag = href == null ? "button" : "a";
 
   @media (hover: hover) and (pointer: fine) {
     .button[data-layout="floating"]:hover {
+      --floating-icon-left: 1.0625rem;
+      --floating-icon-transform: translateY(-50%);
+      --whatsapp-label-margin-left: 1.875rem;
+      --whatsapp-label-max-width: 10rem;
+      --whatsapp-label-opacity: 1;
       justify-content: flex-start;
       padding-right: 1rem;
       padding-left: 1.0625rem;
       width: 13.125rem;
-      --whatsapp-label-margin-left: 1.875rem;
-      --whatsapp-label-max-width: 10rem;
-      --whatsapp-label-opacity: 1;
     }
   }
 

@@ -2,6 +2,8 @@ const CENTER_DIVISOR = 2;
 const EDGE_ALIGNMENT_TOLERANCE_IN_PIXELS = 2;
 const FIELD_ALIGNMENT_TOLERANCE_IN_PIXELS = 4;
 const FIELD_GAP_SLACK_IN_PIXELS = 2;
+const MAXIMUM_PRODUCT_FIELD_GAP_IN_PIXELS = 28;
+const REDUCED_MOTION_MAX_DURATION_IN_SECONDS = 0.001;
 const HOVER_INSET_IN_PIXELS = 4;
 const HOVER_STEP_IN_PIXELS = 6;
 const MINIMUM_DESCRIPTION_LENGTH = 40;
@@ -287,18 +289,48 @@ test("the theme button shows light mode and dark mode", async ({ page }, informa
   );
 });
 
-test("steps 01 through 04 and the cart have animation", async ({ page }) => {
+test("process icons animate continuously and respect reduced motion", async ({ page }) => {
   const css = fs.readFileSync(path.join(sourceRoot, "src/styles/main.css"), "utf8");
   expect(css).toContain("@keyframes cartIn");
   await page.goto("/");
-  const step = page.getByText("01", { exact: true });
-  await step.scrollIntoViewIfNeeded();
-  await expect.poll(() => animationNames(step)).toContain("pickCard");
+  const firstProcessCard = page
+    .getByRole("article")
+    .filter({ has: page.getByRole("heading", { name: "Escolha" }) });
+  const firstProcessIcon = firstProcessCard.locator('[aria-hidden="true"]');
+  await firstProcessCard.scrollIntoViewIfNeeded();
+  await expect.poll(() => animationNames(firstProcessIcon)).toContain("processPickCard");
+  const processAnimations = [
+    { animation: "processPickCard", step: "pick" },
+    { animation: "processWriteLine", step: "pen" },
+    { animation: "processAssembleLayer", step: "make" },
+    { animation: "processPackItem", step: "pack" },
+  ];
+  for (const processAnimation of processAnimations) {
+    const icon = page.locator(`[data-step="${processAnimation.step}"]`);
+    await expect.poll(() => animationNames(icon)).toContain(processAnimation.animation);
+    const animationIterationCounts = await icon
+      .locator("span")
+      .evaluateAll((elements) =>
+        elements
+          .map((element) => getComputedStyle(element).animationIterationCount)
+          .filter((iterationCount) => iterationCount !== "1"),
+      );
+    expect(animationIterationCounts).toContain("infinite");
+  }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
-  const quiet = page.getByText("01", { exact: true });
-  await quiet.scrollIntoViewIfNeeded();
-  await expect.poll(() => animationNames(quiet)).not.toContain("pickCard");
+  const quietCard = page
+    .getByRole("article")
+    .filter({ has: page.getByRole("heading", { name: "Escolha" }) });
+  const quietIcon = quietCard.locator('[aria-hidden="true"]');
+  await quietCard.scrollIntoViewIfNeeded();
+  const quietAnimationDuration = await quietIcon
+    .locator("span")
+    .first()
+    .evaluate((element) => getComputedStyle(element).animationDuration);
+  expect(Number.parseFloat(quietAnimationDuration)).toBeLessThan(
+    REDUCED_MOTION_MAX_DURATION_IN_SECONDS,
+  );
 });
 
 test("a disabled button uses cursor not-allowed", async ({ page }) => {
@@ -454,6 +486,15 @@ test("the name and the age stay on one line", async ({ page }) => {
   expect(Math.abs(nameBox.y - ageBox.y)).toBeLessThan(FIELD_ALIGNMENT_TOLERANCE_IN_PIXELS);
   expect(ageBox.x).toBeGreaterThan(nameBox.x + nameBox.width - FIELD_GAP_SLACK_IN_PIXELS);
   expect(nameBox.width).toBeGreaterThan(ageBox.width);
+});
+
+test("observations and coupon fields keep the regular vertical gap", async ({ page }) => {
+  await page.goto("/produtos/tubete");
+  const observations = await page.getByLabel("Observações").boundingBox();
+  const coupon = await page.getByRole("textbox", { name: "Cupom" }).boundingBox();
+  expect(coupon.y - (observations.y + observations.height)).toBeLessThanOrEqual(
+    MAXIMUM_PRODUCT_FIELD_GAP_IN_PIXELS,
+  );
 });
 
 test("clearing the cart shows a toast with undo", async ({ page }, information) => {
@@ -615,17 +656,20 @@ test("hash navigation highlights the matching menu item in each theme", async ({
   test.skip(!headerViewport(width), "390 or 1280");
   const routes = [
     { label: "Feedbacks", path: "/#feedbacks" },
-    { label: "Quem somos", path: "/#historia" },
+    { label: "Nossa história", path: "/#nossa-historia" },
   ];
   for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme });
     for (const route of routes) {
       await page.goto(route.path);
-      if (width === PHONE_VIEWPORT_WIDTH_IN_PIXELS) {
-        await page.getByRole("button", { name: "Abrir menu" }).click();
-      }
       const navigation = page.getByRole("navigation", { name: "Navegação principal" });
       const active = navigation.getByRole("link", { exact: true, name: route.label });
+      if (
+        !(await active.isVisible()) &&
+        (await page.getByRole("button", { name: /menu/i }).getAttribute("aria-expanded")) !== "true"
+      ) {
+        await page.getByRole("button", { name: /menu/i }).click();
+      }
       await expect(active).toHaveAttribute("data-active", "");
     }
   }

@@ -168,7 +168,7 @@ const copySource = {
       title: "Lousa Mágica | Ateliê Espaço Criativo",
     },
     missing: {
-      canonical: "https://atelie.espacocriativo.workers.dev/nao-encontrado",
+      canonical: "https://atelie.espacocriativo.workers.dev/404",
       description:
         "Não encontramos essa página. Volte para o início ou abra o catálogo do Ateliê Espaço Criativo.",
       image: "",
@@ -263,15 +263,11 @@ const copySource = {
     cartKitPlural: "kits",
     cartKitSingular: "kit",
     cartLabel: "Carrinho",
-    cartMessageCartTotalTemplate: "Total dos kits: {value}",
-    cartMessageCouponTemplate: "Cupom {code} ({discount})",
+    cartMessageCouponTemplate: "Cupom: {code}",
     cartMessageEventDateTemplate: "Data do evento: {value}",
     cartMessageGenderTemplate: "Gênero: {value}",
     cartMessageItemTemplate: "{index}. {name}",
-    cartMessageKitsInCartTemplate: "Kits no carrinho: {value}",
-    cartMessageLineTotalTemplate: "Valor da linha: {value}",
-    cartMessagePrimaryColorTemplate: "Cor principal: {value}",
-    cartMessageUnitPriceTemplate: "Valor por peça: {value}",
+    cartMessageProductQuantityTemplate: "Quantidade do produto: {value}",
     cartMessageWithObservations: "Com observações",
     cartRemoveItemButtonHtml:
       '<button type="button" class="cart-remove" data-action="remove">Remover</button>',
@@ -371,13 +367,10 @@ const copySource = {
     godparentInvitationBoxTitle: "Caixa Especial Convite / Lembrança Padrinhos",
     headingSelectorsForAnimation: "h1, h3",
     homeBrandAriaLabel: "Ateliê Espaço Criativo, início",
-    homeHeroArtApprovalHighlight: "sua arte aprovada antes da produção",
+    homeHeroDescription:
+      "Peças personalizadas com nome e tema da festa. Você aprova a arte antes da produção, e enviamos com cuidado para todo o Brasil.",
     homeHeroEyebrow: "Lembrancinhas personalizadas",
-    homeHeroLeadClosing: "",
-    homeHeroLeadMiddle:
-      "\n          Kits personalizados para aniversários, batizados e chá revelação, com a ",
     homeHeroLeadPrefix: "Transformamos festas em ",
-    homeHeroLeadSuffix: ", acabamento 3D e envio protegido para todo o Brasil.",
     homeHeroMemorableMemories: "memórias inesquecíveis",
     homeLinkLabel: "Início",
     howWeFulfillOrdersHeading: "Como funciona",

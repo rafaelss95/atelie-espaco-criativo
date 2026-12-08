@@ -5,6 +5,9 @@ import SectionHeading from "#components/SectionHeading.astro";
 import type { Component } from "astro";
 import type { FeedbackRecord } from "#source/feedback-repository.ts";
 
+const FEEDBACK_PREVIEW_MAX_LENGTH_IN_CHARACTERS = 60;
+const INITIAL_FEEDBACK_COUNT = 3;
+
 type Properties = {
   feedbacks: readonly FeedbackRecord[];
   heading: string;
@@ -13,6 +16,12 @@ type Properties = {
 };
 
 const { feedbacks, heading, icon, label } = Astro.props as Properties;
+const previewFeedbacks = feedbacks
+  .filter(
+    (feedback) =>
+      feedback.text.length <= FEEDBACK_PREVIEW_MAX_LENGTH_IN_CHARACTERS,
+  )
+  .slice(0, INITIAL_FEEDBACK_COUNT);
 ---
 <Section
   class="feedback-section"
@@ -30,12 +39,12 @@ const { feedbacks, heading, icon, label } = Astro.props as Properties;
   >
     <div class="carousel-track" data-looped="1">
       <div class="carousel-set">
-        {feedbacks.map((feedback) => (
+        {previewFeedbacks.map((feedback) => (
           <FeedbackCard feedback={feedback} />
         ))}
       </div>
       <div aria-hidden="true" class="carousel-set">
-        {feedbacks.map((feedback) => (
+        {previewFeedbacks.map((feedback) => (
           <FeedbackCard feedback={feedback} />
         ))}
       </div>

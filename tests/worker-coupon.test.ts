@@ -3,6 +3,23 @@ import type { WorkerEnvironment } from "#worker";
 import { HttpStatusCode } from "#source/http-status-code.ts";
 import worker from "#worker";
 
+type CouponDatabase = {
+  prepare: (query: string) => CouponStatement;
+};
+
+type CouponRecord = {
+  code: string;
+  discountPercentage: number;
+};
+
+type CouponStatement = {
+  bind: (code: string) => CouponStatementResult;
+};
+
+type CouponStatementResult = {
+  first: () => Promise<CouponRecord>;
+};
+
 const workerEnvironment = {} as WorkerEnvironment;
 
 test("serves valid and unknown coupons through the backend route", async () => {
@@ -29,9 +46,11 @@ test("serves valid and unknown coupons through the backend route", async () => {
 });
 
 test("looks up coupon records in D1 when the database binding is present", async () => {
-  const first = vi.fn().mockResolvedValue({ code: "BEMVINDO", discountPercentage: 5 });
-  const bind = vi.fn().mockReturnValue({ first });
-  const prepare = vi.fn().mockReturnValue({ bind });
+  const first = vi
+    .fn<CouponStatementResult["first"]>()
+    .mockResolvedValue({ code: "BEMVINDO", discountPercentage: 5 });
+  const bind = vi.fn<CouponStatement["bind"]>().mockReturnValue({ first });
+  const prepare = vi.fn<CouponDatabase["prepare"]>().mockReturnValue({ bind });
   const environment = { ...workerEnvironment, COUPON_DATABASE: { prepare } } as WorkerEnvironment;
   const response = await worker.fetch(
     new Request("https://atelie.test/api/coupons", {
