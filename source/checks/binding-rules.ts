@@ -32,8 +32,8 @@ export function bindingProblems(fileName: string, text: string): readonly string
   };
   const program = ts.createProgram([fileName], options, host);
   const diagnostics: ts.Diagnostic[] = [
-    ...program.getSyntacticDiagnostics(),
-    ...program.getSemanticDiagnostics(),
+    ...program.getSyntacticDiagnostics(source),
+    ...program.getSemanticDiagnostics(source),
   ];
   return diagnostics
     .filter((diagnostic) => isBlocking(diagnostic.code))
