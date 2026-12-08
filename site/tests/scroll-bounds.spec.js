@@ -5,8 +5,8 @@ const DESKTOP_HEIGHT_IN_PIXELS = 800;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const pages = [
   ["/", "home"],
-  ["/catalogo.html", "catalog"],
-  ["/produtos/kit-sacolinhas-meninas.html", "product"],
+  ["/catalogo", "catalog"],
+  ["/produtos/kit-sacolinhas-meninas", "product"],
   ["/404.html", "not-found"],
 ];
 

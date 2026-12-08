@@ -1,7 +1,7 @@
 ---
 import Card from "#components/Card.astro";
+import { formatCopyText, copy } from "#source/copy.ts";
 import type { FeedbackRecord } from "#source/feedback-repository.ts";
-import { copy } from "#source/copy.ts";
 import { CardVariant } from "#source/card.ts";
 
 type Properties = {
@@ -11,7 +11,13 @@ type Properties = {
 const { feedback } = Astro.props as Properties;
 ---
 <Card as="article" variant={CardVariant.FEEDBACK}>
-  <div aria-label={`${feedback.rating} de 5 estrelas`} class="stars" role="img">
+  <div
+    aria-label={formatCopyText(copy.text.feedbackRatingAriaLabel, {
+      rating: feedback.rating,
+    })}
+    class="stars"
+    role="img"
+  >
     ★★★★★
   </div>
   <p>{feedback.text}</p>

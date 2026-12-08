@@ -20,7 +20,7 @@ test("flags incomplete product pricing pages in a scratch tree", () => {
   const problems = pricingProblems(root);
   expect(problems).toEqual(
     expect.arrayContaining([
-      "cofrinho.astro must render ProductPagePriceOffer for per-piece pricing",
+      "cofrinho.astro must render ProductPriceOffer for per-piece pricing",
       "cofrinho.astro must render ProductUnitsFieldset for piece packs",
       "cofrinho.astro must read piecePriceByProductId",
       "catalogo.astro must not keep de/por price markup",

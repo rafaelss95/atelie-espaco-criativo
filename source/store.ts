@@ -1,9 +1,9 @@
 export type StoreAddress = {
-  cep: string;
   city: string;
   condominium: string;
   neighborhood: string;
   number: string;
+  postalCode: string;
   state: string;
   street: string;
 };
@@ -16,11 +16,11 @@ export type StorePickup = {
 
 export const store = {
   address: {
-    cep: "49025-620",
     city: "Aracaju",
     condominium: "Condomínio Eucaliptos",
     neighborhood: "Ponto Novo",
     number: "131",
+    postalCode: "49025-620",
     state: "SE",
     street: "Av. Tancredo Neves",
   },
@@ -68,7 +68,7 @@ export function storeJsonLd(): Record<string, unknown> {
       addressCountry: "BR",
       addressLocality: store.address.city,
       addressRegion: store.address.state,
-      postalCode: store.address.cep,
+      postalCode: store.address.postalCode,
       streetAddress,
     },
     email: store.email,

@@ -8,7 +8,7 @@ const SAVED_CART_KIT = [
     imageAlt: "Kit Festa Luxo 3D",
     name: "Kit Festa Luxo 3D",
     notes: "",
-    page: "/produtos/kit-festa-luxo-meninas.html",
+    page: "/produtos/kit-festa-luxo-meninas",
     personAge: "25",
     personName: "Helena",
     personTheme: "",
@@ -91,9 +91,8 @@ test("saved state survives a cold load and client-router navigation", async ({ p
     loads += 1;
   });
   await page.goto("/");
-  await page.getByRole("button", { exact: true, name: "Ursinho" }).click();
-  await expect(page.getByRole("group", { name: /Ursinho/ })).toBeVisible();
-  await page.getByRole("switch", { name: "Modo escuro" }).click();
+  await expect(page.getByRole("switch", { name: "Mudar para modo claro" })).toBeVisible();
+  await page.getByRole("switch", { name: "Mudar para modo claro" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.getByRole("button", { name: /Abrir carrinho/ }).first()).toContainText("1");
   const mobileCatalog = page

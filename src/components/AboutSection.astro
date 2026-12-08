@@ -66,7 +66,8 @@ import { applyStoreCopyTokens } from "#source/store.ts";
       background-color 0.48s ease,
       color 0.48s ease,
       border-color 0.48s ease,
-      box-shadow 0.48s ease;
+      box-shadow 0.48s ease,
+      transform 0.95s var(--ease-out-soft);
   }
 
   .about-photo {
@@ -117,11 +118,6 @@ import { applyStoreCopyTokens } from "#source/store.ts";
 
   .about-copy p:last-child {
     margin-bottom: 0;
-  }
-
-  .about-copy a.inline-link {
-    color: var(--color-accent);
-    text-decoration-color: var(--color-accent);
   }
 
   @media (max-width: 60rem) {

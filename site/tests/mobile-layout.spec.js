@@ -18,8 +18,8 @@ const TOUCH_TARGET_IN_PIXELS = 44;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
 const pages = [
   ["/", "home"],
-  ["/catalogo.html", "catalog"],
-  ["/produtos/kit-sacolinhas-meninas.html", "product"],
+  ["/catalogo", "catalog"],
+  ["/produtos/kit-sacolinhas-meninas", "product"],
 ];
 
 test.beforeEach(async ({ page }) => {

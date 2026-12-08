@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "@astrojs/compiler-rs": "0.5.3",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.49.1",
     "@types/node": "22.20.7",
@@ -29,7 +30,8 @@
     "#site/*": "./site/*",
     "#source/*": "./source/*",
     "#styles/*": "./src/styles/*",
-    "#tests/*": "./tests/*"
+    "#tests/*": "./tests/*",
+    "#worker": "./src/worker.ts"
   },
   "name": "atelie-espaco-criativo",
   "private": true,
@@ -38,8 +40,8 @@
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run check:sorted && npm run check:line-endings && npm run check:source && npm run check:documents && npm run test && npm run check:commits",
     "check:commit-title": "tsx scripts/check-commit-message.ts",
     "check:commits": "tsx scripts/check-commit-range.ts",
-    "check:documents": "npm run build && tsx scripts/check-documents.ts",
     "check:dead-code": "knip --reporter compact",
+    "check:documents": "npm run build && tsx scripts/check-documents.ts",
     "check:line-endings": "tsx scripts/check-line-endings.ts",
     "check:sorted": "tsx scripts/check-sorted.ts",
     "check:source": "tsx scripts/check-source-rules.ts",
@@ -50,7 +52,8 @@
     "preview": "astro preview",
     "test": "vitest run --coverage",
     "test:browser": "playwright test --config site/playwright.config.js",
-    "typecheck": "tsc --noEmit && tsx scripts/check-src-types.ts && tsx scripts/check-shop-copy-keys.ts"
+    "typecheck": "tsc --noEmit && tsx scripts/check-src-types.ts && tsx scripts/check-shop-copy-keys.ts",
+    "verify": "npm run check && npm run test:browser"
   },
   "type": "module",
   "version": "0.1.0"

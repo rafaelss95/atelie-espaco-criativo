@@ -10,6 +10,8 @@ A push to main deploys the site via Cloudflare Workers Builds.
 
 `npm run dev` starts the local site. `npm run build` writes the static pages to `dist`.
 
+See [docs/melhor-envio.md](docs/melhor-envio.md) for the Melhor Envio Worker setup.
+
 ## Checks
 
 `npm run check` runs every command below.

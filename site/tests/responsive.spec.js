@@ -52,23 +52,23 @@ const WIDE_LAYOUT_MIN_WIDTH_IN_PIXELS = 1280;
 const pages = [
   ["/", "home"],
   ["/404.html", "missing"],
-  ["/catalogo.html", "catalog"],
-  ["/produtos/caixa-padrinhos-batizado.html", "baptism-box"],
-  ["/produtos/caixinhas.html", "small-boxes"],
-  ["/produtos/combo-mesa-meninos.html", "boy-table"],
-  ["/produtos/filtros-instagram.html", "filters"],
-  ["/produtos/kit-cha-revelacao.html", "reveal"],
-  ["/produtos/kit-cineminha.html", "cinema"],
-  ["/produtos/kit-diversao-balde.html", "bucket"],
-  ["/produtos/kit-festa-aventura-meninos.html", "adventure"],
-  ["/produtos/kit-festa-luxo-meninas.html", "luxury"],
-  ["/produtos/kit-lembrancinhas-batizado.html", "baptism-favors"],
-  ["/produtos/kit-montagem-facil.html", "easy-kit"],
-  ["/produtos/kit-sacolinhas-meninas.html", "bags"],
-  ["/produtos/lousa-magica.html", "board"],
-  ["/produtos/saquinho-ziplock.html", "ziplock"],
-  ["/produtos/super-kit-festa.html", "super-kit"],
-  ["/produtos/tubete.html", "tube"],
+  ["/catalogo", "catalog"],
+  ["/produtos/caixa-padrinhos-batizado", "baptism-box"],
+  ["/produtos/caixinhas", "small-boxes"],
+  ["/produtos/combo-mesa-meninos", "boy-table"],
+  ["/produtos/filtros-instagram", "filters"],
+  ["/produtos/kit-cha-revelacao", "reveal"],
+  ["/produtos/kit-cineminha", "cinema"],
+  ["/produtos/kit-diversao-balde", "bucket"],
+  ["/produtos/kit-festa-aventura-meninos", "adventure"],
+  ["/produtos/kit-festa-luxo-meninas", "luxury"],
+  ["/produtos/kit-lembrancinhas-batizado", "baptism-favors"],
+  ["/produtos/kit-montagem-facil", "easy-kit"],
+  ["/produtos/kit-sacolinhas-meninas", "bags"],
+  ["/produtos/lousa-magica", "board"],
+  ["/produtos/saquinho-ziplock", "ziplock"],
+  ["/produtos/super-kit-festa", "super-kit"],
+  ["/produtos/tubete", "tube"],
 ];
 
 const viewportNames = [
@@ -153,7 +153,7 @@ test("open panels stay inside the screen @responsive", async ({ page }, informat
     await openCart(page);
     await openQuestion(page);
     await openTip(page, size);
-    await page.goto("/produtos/tubete.html");
+    await page.goto("/produtos/tubete");
     await openToast(page);
   }
 });

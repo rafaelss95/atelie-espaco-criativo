@@ -15,7 +15,12 @@ const questions = [
   [copy.text.faqCancellationQuestion, copy.text.faqCancellationAnswer],
 ];
 ---
-<Section class="faq-section" data-animate data-part="duvidas-frequentes" id="duvidas-frequentes">
+<Section
+  class="faq-section"
+  data-animate
+  data-part="duvidas-frequentes"
+  id="duvidas-frequentes"
+>
   <SectionHeading
     heading={copy.text.faqSectionHeading}
     icon={QuestionIcon}
@@ -107,6 +112,11 @@ const questions = [
   .faq-item:hover summary,
   .faq-item:focus-within summary {
     color: var(--color-accent);
+  }
+
+  .faq-item[open]:hover summary,
+  .faq-item[open]:focus-within summary {
+    color: var(--faq-item-open-color);
   }
 
   .faq-item summary::-webkit-details-marker {

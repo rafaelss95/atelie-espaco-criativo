@@ -1,11 +1,27 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isAbbreviationCheckedFile } from "#source/checks/file-kinds.ts";
+import {
+  isAstroFile,
+  isAbbreviationCheckedFile,
+  isJavaScriptFile,
+  isTypeScriptSourceFile,
+} from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
 const copyReferencePattern = /\bcopy\.text\.([a-zA-Z][a-zA-Z0-9]*)/gu;
 const copyTextKeyPattern = /^\s+([a-zA-Z][a-zA-Z0-9]*):/gmu;
+const copyIconCharacterPattern = /[\p{Extended_Pictographic}★☆]/u;
 const copySourceMarker = "const copySource = {";
+
+function isCopyConsumerFile(filePath: string, copyPath: string): boolean {
+  const normalizedPath = filePath.replaceAll("\\", "/");
+  return (
+    filePath !== copyPath &&
+    !normalizedPath.includes("/source/checks/") &&
+    !normalizedPath.includes("/test/") &&
+    !normalizedPath.includes("/tests/")
+  );
+}
 
 export function copyTextKeysFromSource(copyText: string): ReadonlySet<string> {
   const sourceStart = copyText.indexOf(copySourceMarker);
@@ -42,7 +58,7 @@ export function copyReferenceProblems(root: string): readonly string[] {
   const defined = copyTextKeysFromSource(readFileSync(copyPath, "utf8"));
   const referenced = new Map<string, Set<string>>();
   for (const filePath of listFiles(root)) {
-    if (!isAbbreviationCheckedFile(filePath)) {
+    if (!isAbbreviationCheckedFile(filePath) || !isCopyConsumerFile(filePath, copyPath)) {
       continue;
     }
     const text = readFileSync(filePath, "utf8");
@@ -65,4 +81,38 @@ export function copyReferenceProblems(root: string): readonly string[] {
     }
   }
   return problems.sort((left, right) => (left < right ? -1 : 1));
+}
+
+export function copyIconProblems(root: string): readonly string[] {
+  const copyPath = join(root, "source", "copy.ts");
+  if (!existsSync(copyPath)) {
+    return [];
+  }
+  return readFileSync(copyPath, "utf8")
+    .split("\n")
+    .flatMap((line, index) =>
+      copyIconCharacterPattern.test(line)
+        ? [`source/copy.ts contains an icon character on line ${index + 1}`]
+        : [],
+    );
+}
+
+export function unreferencedCopyTextKeyProblems(root: string): readonly string[] {
+  const copyPath = join(root, "source", "copy.ts");
+  if (!existsSync(copyPath)) {
+    return [];
+  }
+  const defined = copyTextKeysFromSource(readFileSync(copyPath, "utf8"));
+  const sourceFiles = listFiles(root).filter((filePath) => {
+    if (!isCopyConsumerFile(filePath, copyPath)) {
+      return false;
+    }
+    return isAstroFile(filePath) || isJavaScriptFile(filePath) || isTypeScriptSourceFile(filePath);
+  });
+  const source = sourceFiles.map((filePath) => readFileSync(filePath, "utf8")).join("\n");
+  const unreferenced = [...defined].filter((key) => {
+    const quotedKey = new RegExp(`(["'])${key}\\1`, "u");
+    return !source.includes(`copy.text.${key}`) && !quotedKey.test(source);
+  });
+  return unreferenced.sort().map((key) => `source/copy.ts has unreferenced text key ${key}`);
 }

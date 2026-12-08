@@ -19,8 +19,11 @@ export function catalogProblems(root: string): readonly string[] {
       `${catalogPagePath} lists ${cardCount} product cards but catalogProductCardCount is ${catalogProductCardCount}`,
     );
   }
-  if (!text.includes('data-part="filter-count"')) {
-    problems.push(`${catalogPagePath} must expose the catalog filter product count`);
+  if (
+    !text.includes("allFilterLabelWithCount") ||
+    !text.includes("count: catalogProductCardCount")
+  ) {
+    problems.push(`${catalogPagePath} must show the dynamic catalog filter product count`);
   }
   if (!text.includes("catalogProductCardCount")) {
     problems.push(`${catalogPagePath} must import catalogProductCardCount from source/catalog.ts`);

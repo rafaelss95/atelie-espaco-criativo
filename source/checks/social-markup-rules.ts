@@ -3,7 +3,11 @@ import { relative } from "node:path";
 import { isAstroFile } from "#source/checks/file-kinds.ts";
 import { listFiles } from "#source/checks/files.ts";
 
-export type SocialMarkupRule = "instagram" | "shopee" | "whatsapp";
+export enum SocialMarkupRule {
+  INSTAGRAM = "instagram",
+  SHOPEE = "shopee",
+  WHATSAPP = "whatsapp",
+}
 
 const allowedInstagramHrefFiles = new Set([
   "src/components/InstagramBrandHandleLink.astro",
@@ -12,7 +16,6 @@ const allowedInstagramHrefFiles = new Set([
   "src/components/InstagramProfileLink.astro",
 ]);
 const allowedWhatsAppIconFiles = new Set(["src/components/WhatsAppIcon.astro"]);
-
 const allowedShopeeIconFiles = new Set(["src/components/ShopeeIcon.astro"]);
 const shopeeIconPattern = /M4\.6 7\.3h14\.8l\.7 12\.1/u;
 const instagramHrefPattern = /store\.instagram\.url/u;
@@ -60,4 +63,4 @@ export function shopeeIconProblems(root: string): readonly string[] {
   return problems;
 }
 
-export const socialMarkupRuleNames = ["instagram", "shopee", "whatsapp"] as const;
+export const socialMarkupRuleNames = Object.values(SocialMarkupRule);

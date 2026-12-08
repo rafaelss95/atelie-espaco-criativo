@@ -1,14 +1,33 @@
-<svg aria-hidden="true" class="pill-icon pill-icon-star" viewBox="0 0 24 24">
+---
+import { IconSize } from "#source/icon-size.ts";
+
+type Properties = { size?: IconSize };
+const { size = IconSize.MEDIUM } = Astro.props as Properties;
+---
+<svg
+  aria-hidden="true"
+  class="pill-icon pill-icon-star"
+  data-size={size}
+  viewBox="0 0 24 24"
+>
   <path d="m12 2.5 2.9 5.9 6.6 1-4.8 4.7 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6-4.8-4.7 6.6-1L12 2.5Z" />
 </svg>
 <style>
   svg {
     fill: none;
-    height: 1.125rem;
+    height: var(--icon-star-size, 1.125rem);
     stroke: currentColor;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 1.5;
-    width: 1.125rem;
+    width: var(--icon-star-size, 1.125rem);
+  }
+
+  svg[data-size="large"] {
+    --icon-star-size: 1.5rem;
+  }
+
+  svg[data-size="small"] {
+    --icon-star-size: 0.875rem;
   }
 </style>

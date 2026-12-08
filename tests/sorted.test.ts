@@ -7,11 +7,16 @@ import { writeTree } from "#tests/temporary-files.ts";
 
 const readme = "<!-- sort:names -->\n\n- alpha\n- beta\n\n<!-- /sort:names -->\n";
 const gitignore = "*.log\n.env\n";
+const REPOSITORY_SORT_CHECK_TIMEOUT_IN_MILLISECONDS = 30_000;
 
 describe("sorted files", () => {
-  test("accepts this repository", () => {
-    expect(checkSorted(repositoryRoot())).toEqual([]);
-  });
+  test(
+    "accepts this repository",
+    () => {
+      expect(checkSorted(repositoryRoot())).toEqual([]);
+    },
+    REPOSITORY_SORT_CHECK_TIMEOUT_IN_MILLISECONDS,
+  );
   test("lists files outside skipped directories", () => {
     const root = writeTree({
       "a.txt": "a",

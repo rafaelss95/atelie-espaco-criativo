@@ -45,7 +45,7 @@ async function formatAstro(source: string): Promise<string> {
 
 function stripMarkupBlankLines(text: string): string {
   if (!text.startsWith("---")) {
-    return stripMarkupSegments(text);
+    return `${stripMarkupSegments(text).replace(/\n+$/u, "")}\n`;
   }
   const end = text.indexOf("\n---", FRONTMATTER_FENCE_LENGTH);
   if (end === -1) {

@@ -12,9 +12,6 @@ export function classProblems(filePath: string, text: string): readonly string[]
         .trim()
         .split(/\s+/u)
         .filter((token) => token.length > 0);
-      if (tokens.length > 1) {
-        problems.push(`${filePath} gives an element more than one class`);
-      }
       if (tokens.some((token) => stateToken.test(token))) {
         problems.push(`${filePath} uses a state class`);
       }

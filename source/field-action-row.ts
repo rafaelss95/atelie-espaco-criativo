@@ -4,8 +4,8 @@ export enum FieldActionRowActionType {
 }
 
 export enum FieldActionRowField {
-  CEP = "cep",
   COUPON = "coupon",
+  POSTAL_CODE = "postal-code",
 }
 
 export enum FieldActionRowScope {
@@ -14,7 +14,7 @@ export enum FieldActionRowScope {
 }
 
 export enum DisabledTooltipLayout {
-  CART_HEADER = "cart-header",
   CART_FOOTER = "cart-footer",
+  CART_HEADER = "cart-header",
   FIELD_ACTION = "field-action",
 }

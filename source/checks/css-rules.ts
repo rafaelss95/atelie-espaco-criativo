@@ -76,48 +76,6 @@ export function cssProblems(filePath: string, text: string): readonly string[] {
   return problems;
 }
 
-const motionKeyframeNames = new Set([
-  "cartbadge",
-  "cartfade",
-  "cartfadeout",
-  "carticon",
-  "cartin",
-  "cartitemin",
-  "cartout",
-  "cartquantitydown",
-  "cartquantityup",
-  "carttick",
-  "choicepop",
-  "clearswap",
-  "colorselect",
-  "emptybow",
-  "emptyfloat",
-  "emptyspark",
-  "feedbackmarquee",
-  "fieldshake",
-  "filterpop",
-  "floatdelayed",
-  "floatslow",
-  "freightbow",
-  "itemdrop",
-  "layerin",
-  "liddown",
-  "packitem",
-  "penline",
-  "pentip",
-  "pickcard",
-  "pickmark",
-  "processtravel",
-  "pulsering",
-  "pulseringdark",
-  "quantitypop",
-  "shimmersweep",
-  "sparklepulse",
-  "stageglow",
-  "swayribbon",
-  "themefade",
-]);
-
 const animationKeywords = new Set([
   "alternate",
   "alternate-reverse",
@@ -176,19 +134,6 @@ export function missingKeyframeNames(text: string): readonly string[] {
   return missing;
 }
 
-export function keyframeCount(text: string): number {
-  const matches = stripCssStrings(text).matchAll(/@keyframes\s+([A-Za-z0-9_-]+)/giu);
-  let count = 0;
-  for (const match of matches) {
-    const name = match[1]?.toLowerCase();
-    if (name != null && motionKeyframeNames.has(name)) {
-      continue;
-    }
-    count += 1;
-  }
-  return count;
-}
-
 function colorProblems(filePath: string, text: string): readonly string[] {
   const problems: string[] = [];
   for (const declaration of declarations(text)) {
@@ -225,7 +170,7 @@ function fontProblems(filePath: string, text: string): readonly string[] {
 
 function borderProblems(filePath: string, text: string): readonly string[] {
   for (const declaration of declarations(text)) {
-    if (!declaration.property.startsWith("border")) {
+    if (!isBorderDeclaration(declaration.property)) {
       continue;
     }
     if (borderValueIsInvalid(declaration.value)) {
@@ -233,6 +178,10 @@ function borderProblems(filePath: string, text: string): readonly string[] {
     }
   }
   return [];
+}
+
+function isBorderDeclaration(property: string): boolean {
+  return property === "border" || (property.startsWith("border-") && !property.endsWith("-radius"));
 }
 
 function selectorProblems(filePath: string, text: string): readonly string[] {
@@ -402,6 +351,9 @@ function currentFrame(frames: readonly FrameKind[]): FrameKind | null {
 }
 
 function selectorIsClassBased(selector: string): boolean {
+  if (selector.replaceAll(/\s+/gu, " ").trim() === "*, *::before, *::after") {
+    return true;
+  }
   const complexes = splitTopLevel(selector, ",");
   if (complexes.length === 0) {
     return false;

@@ -16,12 +16,8 @@ export function controlFlowProblems(filePath: string, text: string): readonly st
   );
   const problems: string[] = [];
   const visit = (node: ts.Node): void => {
-    if (ts.isSwitchStatement(node)) {
-      for (const clause of node.caseBlock.clauses) {
-        if (ts.isDefaultClause(clause)) {
-          problems.push(`${filePath} uses default in a switch`);
-        }
-      }
+    if (ts.isIfStatement(node) && isNegatedLogicalCondition(node.expression)) {
+      problems.push(`${filePath} negates a logical group instead of negating each condition`);
     }
     if (ts.isIfStatement(node) && node.elseStatement != null) {
       const compared = equalityChain(node, source);
@@ -41,6 +37,28 @@ export function controlFlowProblems(filePath: string, text: string): readonly st
   };
   visit(source);
   return problems;
+}
+
+function isNegatedLogicalCondition(expression: ts.Expression): boolean {
+  let condition = expression;
+  while (ts.isParenthesizedExpression(condition)) {
+    condition = condition.expression;
+  }
+  if (
+    !ts.isPrefixUnaryExpression(condition) ||
+    condition.operator !== ts.SyntaxKind.ExclamationToken
+  ) {
+    return false;
+  }
+  let operand: ts.Expression = condition.operand;
+  while (ts.isParenthesizedExpression(operand)) {
+    operand = operand.expression;
+  }
+  return (
+    ts.isBinaryExpression(operand) &&
+    (operand.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken ||
+      operand.operatorToken.kind === ts.SyntaxKind.BarBarToken)
+  );
 }
 
 function equalityChain(statement: ts.IfStatement, source: ts.SourceFile): string | null {

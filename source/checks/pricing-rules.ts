@@ -21,8 +21,8 @@ export function pricingProblems(root: string): string[] {
       continue;
     }
     const text = readFileSync(join(productFolder, fileName), "utf8");
-    if (!text.includes("ProductPagePriceOffer")) {
-      problems.push(`${fileName} must render ProductPagePriceOffer for per-piece pricing`);
+    if (!text.includes("ProductPriceOffer")) {
+      problems.push(`${fileName} must render ProductPriceOffer for per-piece pricing`);
     }
     if (!text.includes("ProductUnitsFieldset")) {
       problems.push(`${fileName} must render ProductUnitsFieldset for piece packs`);

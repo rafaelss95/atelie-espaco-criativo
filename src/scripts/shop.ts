@@ -5,7 +5,8 @@ import {
 } from "#scripts/disabled-reason.ts";
 import { wireUndoToast } from "#scripts/undo-toast.ts";
 import { catalogCategoryByProductId } from "#source/catalog-categories.ts";
-import { copy } from "#source/copy.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
+import { getCoupon } from "#source/coupon-repository.ts";
 import {
   easyAssemblyDivision,
   formatMixDivision,
@@ -25,6 +26,7 @@ import {
 import { parsePiecePriceAttribute, piecePriceByProductId } from "#source/product-pricing.ts";
 import { productIdForRouteSlug } from "#source/products.ts";
 import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
+import { getShippingEstimate, ShippingRegion } from "#source/shipping-repository.ts";
 import { store } from "#source/store.ts";
 
 const ART_LABEL_VERTICAL_RATIO = 0.82;
@@ -36,25 +38,13 @@ const ART_NOTE_WIDTH_IN_PIXELS = 140;
 const ART_VIEWBOX_FALLBACK_IN_PIXELS = 560;
 const ART_LABEL_RECT_MAX_VIEWBOX_FRACTION = 0.75;
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
-const BAHIA_HIGH_FREIGHT = 46;
-const BAHIA_LOW_FREIGHT = 26;
-const BAHIA_POSTAL_MAXIMUM = 48_999_999;
-const BAHIA_POSTAL_MINIMUM = 40_000_000;
 const BLUE_CHANNEL_START = 4;
 const BULK_PACK_QUANTITY = 100;
 const CART_CLOSE_FALLBACK_IN_MILLISECONDS = 700;
 const CART_ROW_STAGGER_IN_MILLISECONDS = 45;
 const CART_ROW_STAGGER_LIMIT = 6;
 const CART_TOAST_HIDE_DELAY_IN_MILLISECONDS = 280;
-const CEARA_HIGH_FREIGHT = 64;
-const CEARA_LOW_FREIGHT = 36;
-const CEARA_POSTAL_MAXIMUM = 69_999_999;
-const CEARA_POSTAL_MINIMUM = 60_000_000;
 const CENTER_DIVISOR = 2;
-const CENTRAL_HIGH_FREIGHT = 64;
-const CENTRAL_LOW_FREIGHT = 36;
-const CENTRAL_POSTAL_MAXIMUM = 79_999_999;
-const CENTRAL_POSTAL_MINIMUM = 70_000_000;
 const CENTS_PER_REAL = 100;
 const CENT_DIGIT_COUNT = 2;
 const CHROMA_HALF_DIVISOR = 2;
@@ -62,7 +52,6 @@ const COLOR_CHANNEL_MAXIMUM = 255;
 const COUPON_CODE_LENGTH = 24;
 const COUPON_FEEDBACK_DELAY_IN_MILLISECONDS = 420;
 const DATE_PART_DIGIT_COUNT = 2;
-const DISCOUNT_RATE_IN_PERCENT = 95;
 const FILTER_CARD_STAGGER_IN_MILLISECONDS = 55;
 const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 1;
 const FOOTER_SCROLL_GAP_IN_PIXELS = 72;
@@ -101,15 +90,7 @@ const MAXIMUM_ITEM_QUANTITY = 99;
 const MAXIMUM_MONTH = 12;
 const MEDIA_HAVE_CURRENT_DATA = 2;
 const MEDIUM_PACK_QUANTITY = 25;
-const MINAS_HIGH_FREIGHT = 60;
-const MINAS_LOW_FREIGHT = 34;
-const MINAS_POSTAL_MAXIMUM = 39_999_999;
-const MINAS_POSTAL_MINIMUM = 30_000_000;
 const MONTH_SLICE_END = 4;
-const NORTHEAST_HIGH_FREIGHT = 52;
-const NORTHEAST_LOW_FREIGHT = 30;
-const NORTHEAST_POSTAL_MAXIMUM = 59_999_999;
-const NORTHEAST_POSTAL_MINIMUM = 50_000_000;
 const PAGE_TIP_GAP_IN_PIXELS = 10;
 const PALE_LIGHTNESS = 0.96;
 const PALE_SATURATION = 0.12;
@@ -117,44 +98,24 @@ const PANEL_CLOSE_DELAY_IN_MILLISECONDS = 40;
 const PANEL_CLOSE_DURATION_IN_MILLISECONDS = 220;
 const PANEL_EXIT_DURATION_IN_MILLISECONDS = 140;
 const PANEL_OPEN_DURATION_IN_MILLISECONDS = 280;
-const PARTY_DATE_DIGIT_COUNT = 8;
-const PARTY_DATE_TEXT_LIMIT = 10;
+const EVENT_DATE_DIGIT_COUNT = 8;
+const EVENT_DATE_TEXT_LIMIT = 10;
 const PINK_HUE_WRAP_END_IN_DEGREES = 22;
 const PINK_HUE_WRAP_START_IN_DEGREES = 300;
 const POSTAL_CODE_DIGIT_COUNT = 8;
 const POSTAL_CODE_PREFIX_LENGTH = 5;
+const PERCENTAGE_BASE = 100;
 const PROCESS_STEP_STAGGER_IN_MILLISECONDS = 140;
 const PRODUCT_ART_DELAY_IN_MILLISECONDS = 30;
 const QUANTITY_BUBBLE_INSET_IN_PIXELS = 58;
 const REVEAL_STEP_DELAY_IN_MILLISECONDS = 90;
 const REVEAL_STEP_DELAY_LIMIT_IN_MILLISECONDS = 450;
 const REVEAL_VISIBILITY_RATIO = 0.12;
-const RIO_GRANDE_HIGH_FREIGHT = 74;
-const RIO_GRANDE_LOW_FREIGHT = 42;
-const RIO_GRANDE_POSTAL_MAXIMUM = 99_999_999;
-const RIO_GRANDE_POSTAL_MINIMUM = 90_000_000;
-const RIO_HIGH_FREIGHT = 62;
-const RIO_LOW_FREIGHT = 36;
-const RIO_POSTAL_MAXIMUM = 29_999_999;
-const RIO_POSTAL_MINIMUM = 20_000_000;
 const ROSE_HUE_IN_DEGREES = 338;
-const SAO_PAULO_HIGH_FREIGHT = 68;
-const SAO_PAULO_LOW_FREIGHT = 38;
-const SAO_PAULO_POSTAL_MAXIMUM = 19_999_999;
-const SAO_PAULO_POSTAL_MINIMUM = 1_000_000;
 const SCROLL_ANCHOR_GAP_IN_PIXELS = 16;
 const SCROLL_SPY_MARKER_IN_PIXELS = 110;
 const SCROLL_END_SLACK_IN_PIXELS = 8;
-const SERGIPE_HIGH_FREIGHT = 36;
-const SERGIPE_LOW_FREIGHT = 20;
-const SERGIPE_POSTAL_MAXIMUM = 49_999_999;
-const SERGIPE_POSTAL_MINIMUM = 49_000_000;
 const SMALL_PACK_QUANTITY = 10;
-const SOUTH_HIGH_FREIGHT = 70;
-const SOUTH_LOW_FREIGHT = 40;
-const SOUTH_POSTAL_MAXIMUM = 89_999_999;
-const SOUTH_POSTAL_MINIMUM = 80_000_000;
-const STATE_CODE_LENGTH = 2;
 const THEME_TRANSITION_DELAY_IN_MILLISECONDS = 520;
 const TIP_CLEARANCE_IN_PIXELS = 16;
 const TIP_FALLBACK_HEIGHT_IN_PIXELS = 28;
@@ -258,12 +219,9 @@ function startShop() {
   const emptyOrder = copy.text.quickOrderWhatsAppGreeting;
   document.documentElement.style.setProperty(
     "--slate-placeholder",
-    `"${copy.text.writeOnBoardPrompt}"`,
+    JSON.stringify(copy.text.writeOnBoardPrompt),
   );
   const WHATSAPP_NUMBER = store.whatsapp.number;
-  function couponCode() {
-    return atob("QkVNVklORE8=");
-  }
   const THEME_KEY = "atelie-theme";
   const themeToggle = document.querySelector("[data-part='theme-toggle']");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -646,11 +604,11 @@ function startShop() {
     applyFilter(active?.getAttribute("data-filter") || "todos");
   });
   openProductFromHash();
-  document.querySelectorAll(".button[data-slot='share']").forEach((link) => {
+  document.querySelectorAll("[data-slot='share']").forEach((link) => {
     const target = link.dataset.share
       ? new URL(link.dataset.share, location.href).href
       : location.href;
-    const text = copy.text.shareKitGreeting + target;
+    const text = formatCopyText(copy.text.shareKitGreetingTemplate, { url: target });
     link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   });
   const faqItems = [...document.querySelectorAll(".faq-item")];
@@ -753,10 +711,10 @@ function startShop() {
       play(opening);
     });
   });
-  const partyDateInput = document.querySelector("[data-part='party-date']");
-  const partyDateHint = document.querySelector("[data-part='party-date-hint']");
-  function maskPartyDate(raw) {
-    let digits = raw.replace(/\D/g, "").slice(0, PARTY_DATE_DIGIT_COUNT);
+  const eventDateInput = document.querySelector("[data-part='event-date']");
+  const eventDateHint = document.querySelector("[data-part='event-date-hint']");
+  function maskEventDate(raw) {
+    let digits = raw.replace(/\D/g, "").slice(0, EVENT_DATE_DIGIT_COUNT);
     if (digits.length && digits[0] > "3") {
       digits = `0${digits}`;
     }
@@ -790,9 +748,9 @@ function startShop() {
     if (year.length || rest.length > DATE_PART_DIGIT_COUNT) {
       text += `/${year}`;
     }
-    return text.slice(0, PARTY_DATE_TEXT_LIMIT);
+    return text.slice(0, EVENT_DATE_TEXT_LIMIT);
   }
-  function partyDateMessage(value) {
+  function eventDateMessage(value) {
     if (!value) {
       return "";
     }
@@ -812,142 +770,31 @@ function startShop() {
     }
     return "";
   }
-  function syncPartyDate(showMessage) {
-    if (!partyDateInput) {
+  function syncEventDate(showMessage) {
+    if (!eventDateInput) {
       return "";
     }
-    const message = partyDateMessage(partyDateInput.value.trim());
-    partyDateInput.setCustomValidity(message);
-    if (partyDateHint) {
-      partyDateHint.textContent = showMessage ? message : "";
+    const message = eventDateMessage(eventDateInput.value.trim());
+    eventDateInput.setCustomValidity(message);
+    if (eventDateHint) {
+      eventDateHint.textContent = showMessage ? message : "";
     }
     return message;
   }
-  partyDateInput?.addEventListener("input", () => {
-    partyDateInput.value = maskPartyDate(partyDateInput.value);
-    syncPartyDate(false);
+  eventDateInput?.addEventListener("input", () => {
+    eventDateInput.value = maskEventDate(eventDateInput.value);
+    syncEventDate(false);
   });
-  partyDateInput?.addEventListener("blur", () => {
-    syncPartyDate(true);
+  eventDateInput?.addEventListener("blur", () => {
+    syncEventDate(true);
   });
-  const cepInput = document.querySelector("[data-part='cep']");
-  const addressFields = {
-    bairro: document.querySelector("[data-part='bairro']"),
-    cidade: document.querySelector("[data-part='cidade']"),
-    estado: document.querySelector("[data-part='estado']"),
-    logradouro: document.querySelector("[data-part='logradouro']"),
-  };
-  let cepLookupToken = 0;
-  function maskCep(raw) {
+  function maskPostalCode(raw) {
     const digits = raw.replace(/\D/g, "").slice(0, POSTAL_CODE_DIGIT_COUNT);
     if (digits.length <= POSTAL_CODE_PREFIX_LENGTH) {
       return digits;
     }
     return `${digits.slice(0, POSTAL_CODE_PREFIX_LENGTH)}-${digits.slice(POSTAL_CODE_PREFIX_LENGTH)}`;
   }
-  function addressFromPayload(data, source) {
-    if (!data || typeof data !== "object") {
-      return null;
-    }
-    switch (source) {
-      case "viacep": {
-        if (data.erro) {
-          return null;
-        }
-        return {
-          bairro: data.bairro || "",
-          cidade: data.localidade || "",
-          estado: data.uf || "",
-          logradouro: data.logradouro || "",
-        };
-      }
-      case "brasilapi": {
-        if (!(data.city || data.state)) {
-          return null;
-        }
-        return {
-          bairro: data.neighborhood || "",
-          cidade: data.city || "",
-          estado: data.state || "",
-          logradouro: data.street || "",
-        };
-      }
-      case "opencep": {
-        if (data.error || !(data.localidade || data.uf)) {
-          return null;
-        }
-        return {
-          bairro: data.bairro || "",
-          cidade: data.localidade || "",
-          estado: data.uf || "",
-          logradouro: data.logradouro || "",
-        };
-      }
-    }
-    if (!(data.cidade || data.estado)) {
-      return null;
-    }
-    return {
-      bairro: data.bairro || "",
-      cidade: data.cidade || "",
-      estado: data.estado || "",
-      logradouro: data.logradouro || "",
-    };
-  }
-  function fillAddress(address) {
-    Object.entries(addressFields).forEach(([key, input]) => {
-      if (!input) {
-        return;
-      }
-      const value = (address[key] || "").trim();
-      input.value = key === "estado" ? value.toUpperCase().slice(0, STATE_CODE_LENGTH) : value;
-    });
-  }
-  async function readAddress(url, source) {
-    const response = await fetch(url);
-    if (!response.ok) {
-      return null;
-    }
-    return addressFromPayload(await response.json(), source);
-  }
-  async function lookupCep(digits) {
-    const token = ++cepLookupToken;
-    const sources = [
-      ["viacep", `https://viacep.com.br/ws/${digits}/json/`],
-      ["brasilapi", `https://brasilapi.com.br/api/cep/v1/${digits}`],
-      ["opencep", `https://opencep.com/v1/${digits}`],
-      ["postmon", `https://api.postmon.com.br/v1/cep/${digits}`],
-    ];
-    for (const [source, url] of sources) {
-      if (token !== cepLookupToken) {
-        return;
-      }
-      try {
-        const address = await readAddress(url, source);
-        if (token !== cepLookupToken) {
-          return;
-        }
-        if (address && (address.cidade || address.estado || address.logradouro)) {
-          fillAddress(address);
-          return;
-        }
-      } catch {}
-    }
-  }
-  cepInput?.addEventListener("input", () => {
-    cepInput.value = maskCep(cepInput.value);
-    const digits = cepInput.value.replace(/\D/g, "");
-    if (digits.length === POSTAL_CODE_DIGIT_COUNT) {
-      lookupCep(digits);
-    }
-  });
-  document.querySelector("[data-part='estado']")?.addEventListener("input", (event) => {
-    const input = event.currentTarget;
-    input.value = input.value
-      .replace(/[^a-zA-Z]/g, "")
-      .toUpperCase()
-      .slice(0, STATE_CODE_LENGTH);
-  });
   const customSelect = document.querySelector(".custom-select");
   const customSelectButton = document.querySelector("[data-part='categoria']");
   const customSelectList = document.querySelector("[data-part='categoria-list']");
@@ -1040,14 +887,18 @@ function startShop() {
   const orderForm = document.querySelector("[data-part='custom-order-form']");
   orderForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (syncPartyDate(true)) {
-      partyDateInput?.reportValidity();
-      partyDateInput?.focus();
+    if (syncEventDate(true)) {
+      eventDateInput?.reportValidity();
+      eventDateInput?.focus();
       return;
     }
     const formData = new FormData(orderForm);
     const value = (name) => (formData.get(name) || "").toString().trim();
-    const line = (label, text) => `• *${label}:* ${text || copy.text.notProvidedLabel}`;
+    const line = (label, text) =>
+      formatCopyText(copy.text.whatsappFormLineTemplate, {
+        label,
+        value: text || copy.text.notProvidedLabel,
+      });
     const lines = [
       copy.text.siteOrderWhatsAppGreeting,
       line(copy.text.nameLabel, value("nome")),
@@ -1058,9 +909,9 @@ function startShop() {
       line(copy.text.ageLabel, value("idade")),
       line(copy.text.themeLabel, value("tema")),
       line(copy.text.pieceQuantityLabel, value("quantidade")),
-      line(copy.text.partyDateFieldLabel, value("person-date")),
+      line(copy.text.eventDateFieldLabel, value("event-date")),
       line(copy.text.observationsLabel, value("observacoes")),
-      line(copy.text.zipCodeLabel, value("cep")),
+      line(copy.text.postalCodeLabel, value("postalCode")),
       line(copy.text.streetAddressFieldLabel, value("logradouro")),
       line(copy.text.addressNumberFieldLabel, value("numero")),
       line(copy.text.addressComplementFieldLabel, value("complemento")),
@@ -1124,20 +975,24 @@ function startShop() {
     if (Array.isArray(saved)) {
       cart = saved
         .filter((item) => item && item.name && item.quantity > 0)
-        .map((item) => ({
-          color: typeof item.color === "string" ? item.color : "",
-          eventDate: typeof item.eventDate === "string" ? item.eventDate : "",
-          gender: typeof item.gender === "string" ? item.gender : "",
-          image: typeof item.image === "string" ? item.image : "",
-          imageAlt: typeof item.imageAlt === "string" ? item.imageAlt : "",
-          name: String(item.name),
-          notes: typeof item.notes === "string" ? item.notes : "",
-          personAge: typeof item.personAge === "string" ? item.personAge : "",
-          personName: typeof item.personName === "string" ? item.personName : "",
-          price: item.price && item.price !== copy.text.madeToOrder ? String(item.price) : "",
-          quantity: Math.min(MAXIMUM_ITEM_QUANTITY, Math.max(1, Number(item.quantity) || 1)),
-          units: typeof item.units === "string" ? item.units : "",
-        }));
+        .map((item) => {
+          const page = typeof item.page === "string" ? item.page : "";
+          return {
+            color: typeof item.color === "string" ? item.color : "",
+            eventDate: typeof item.eventDate === "string" ? item.eventDate : "",
+            gender: typeof item.gender === "string" ? item.gender : "",
+            image: typeof item.image === "string" ? item.image : "",
+            imageAlt: typeof item.imageAlt === "string" ? item.imageAlt : "",
+            name: String(item.name),
+            notes: typeof item.notes === "string" ? item.notes : "",
+            page,
+            personAge: typeof item.personAge === "string" ? item.personAge : "",
+            personName: typeof item.personName === "string" ? item.personName : "",
+            price: item.price && item.price !== copy.text.madeToOrder ? String(item.price) : "",
+            quantity: Math.min(MAXIMUM_ITEM_QUANTITY, Math.max(1, Number(item.quantity) || 1)),
+            units: typeof item.units === "string" ? item.units : "",
+          };
+        });
     }
   } catch {
     cart = [];
@@ -1152,6 +1007,12 @@ function startShop() {
     }
   }
   let appliedCoupon = "";
+  let appliedCouponDiscountPercentage = 0;
+  let couponLookupToken = 0;
+  let couponStatusState = "";
+  let couponStatusText = "";
+  let freightStatusState = "";
+  let freightStatusText = "";
   function writeSavedCoupon() {
     try {
       if (appliedCoupon) {
@@ -1167,11 +1028,6 @@ function startShop() {
       sessionStorage.removeItem(COUPON_KEY);
       sessionStorage.removeItem("atelie-cep");
     } catch {}
-  }
-  const couponCodeValue = couponCode();
-  {
-    const savedCouponOnLoad = readSavedCoupon();
-    appliedCoupon = savedCouponOnLoad === couponCodeValue ? savedCouponOnLoad : "";
   }
   function prefersReduce() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1232,6 +1088,41 @@ function startShop() {
   function cartTotal() {
     return cart.reduce((sum, item) => sum + item.quantity, 0);
   }
+  function shippingProductsForCart() {
+    const cartProducts = cart.flatMap((item) => {
+      const productId = productIdFromCartItem(item);
+      if (!productId) {
+        return [];
+      }
+      return [
+        {
+          productId,
+          quantity: packOf(item) * item.quantity,
+        },
+      ];
+    });
+    if (cartProducts.length > 0) {
+      return cartProducts;
+    }
+    const productForm = document.querySelector(".product-personal");
+    const routeSlug =
+      location.pathname
+        .split("/")
+        .at(-1)
+        ?.replace(/\.html$/u, "") || "";
+    const productId = productIdForRouteSlug(routeSlug);
+    if (!productForm || !productId) {
+      return [];
+    }
+    return [
+      {
+        productId,
+        quantity: Number(
+          productForm.querySelector("[name=person-units]:checked")?.value || SMALL_PACK_QUANTITY,
+        ),
+      },
+    ];
+  }
   let _freightNote = "";
   let freightTimer = 0;
   function formatEventDate(value) {
@@ -1254,29 +1145,31 @@ function startShop() {
     const whole = Math.floor(Math.abs(cents) / CENTS_PER_REAL);
     const frac = Math.abs(cents) % CENTS_PER_REAL;
     if (frac === 0) {
-      return copy.text.currencyPrefix + whole;
+      return formatCopyText(copy.text.currencyAmountTemplate, { amount: whole });
     }
-    return `${copy.text.currencyPrefix + whole},${String(frac).padStart(CENT_DIGIT_COUNT, "0")}`;
+    return formatCopyText(copy.text.currencyAmountTemplate, {
+      amount: `${whole},${String(frac).padStart(CENT_DIGIT_COUNT, "0")}`,
+    });
   }
   const KIT_PAGES = {
-    Caixinhas: "/produtos/caixinhas.html",
-    Tubete: "/produtos/tubete.html",
-    [copy.text.luxuryPartyKitTitle]: "/produtos/kit-festa-luxo-meninas.html",
-    [copy.text.partyBagsKitTitle]: "/produtos/kit-sacolinhas-meninas.html",
-    [copy.text.adventurePartyKitTitle]: "/produtos/kit-festa-aventura-meninos.html",
-    [copy.text.cakeTableComboTitle]: "/produtos/combo-mesa-meninos.html",
-    [copy.text.baptismKeepsakesTitle]: "/produtos/kit-lembrancinhas-batizado.html",
-    [copy.text.godparentInvitationBoxTitle]: "/produtos/caixa-padrinhos-batizado.html",
-    [copy.text.genderRevealBearsKitTitle]: "/produtos/kit-cha-revelacao.html",
-    [copy.text.easyAssemblyKitTitle]: "/produtos/kit-montagem-facil.html",
-    [copy.text.superPartyKitTitle]: "/produtos/super-kit-festa.html",
-    [copy.text.movieNightKitTitle]: "/produtos/kit-cineminha.html",
-    [copy.text.ziplockBagTitle]: "/produtos/saquinho-ziplock.html",
-    [copy.text.magicSlateTitle]: "/produtos/lousa-magica.html",
-    [copy.text.bucketFunKitTitle]: "/produtos/kit-diversao-balde.html",
-    [copy.text.instagramFiltersTitle]: "/produtos/filtros-instagram.html",
-    [copy.text.piggyBankHeading]: "/produtos/cofrinho.html",
-    [copy.text.coloringKitHeading]: "/produtos/kit-de-colorir.html",
+    Caixinhas: "/produtos/caixinhas",
+    Tubete: "/produtos/tubete",
+    [copy.text.luxuryPartyKitTitle]: "/produtos/kit-festa-luxo-meninas",
+    [copy.text.partyBagsKitTitle]: "/produtos/kit-sacolinhas-meninas",
+    [copy.text.adventurePartyKitTitle]: "/produtos/kit-festa-aventura-meninos",
+    [copy.text.cakeTableComboTitle]: "/produtos/combo-mesa-meninos",
+    [copy.text.baptismKeepsakesTitle]: "/produtos/kit-lembrancinhas-batizado",
+    [copy.text.godparentInvitationBoxTitle]: "/produtos/caixa-padrinhos-batizado",
+    [copy.text.genderRevealBearsKitTitle]: "/produtos/kit-cha-revelacao",
+    [copy.text.easyAssemblyKitTitle]: "/produtos/kit-montagem-facil",
+    [copy.text.superPartyKitTitle]: "/produtos/super-kit-festa",
+    [copy.text.movieNightKitTitle]: "/produtos/kit-cineminha",
+    [copy.text.ziplockBagTitle]: "/produtos/saquinho-ziplock",
+    [copy.text.magicSlateTitle]: "/produtos/lousa-magica",
+    [copy.text.bucketFunKitTitle]: "/produtos/kit-diversao-balde",
+    [copy.text.instagramFiltersTitle]: "/produtos/filtros-instagram",
+    [copy.text.piggyBankHeading]: "/produtos/cofrinho",
+    [copy.text.coloringKitHeading]: "/produtos/kit-de-colorir",
   };
   function productIdFromCartItem(item) {
     const href = item.page || KIT_PAGES[item.name] || "";
@@ -1371,7 +1264,9 @@ function startShop() {
         if (!promoActive) {
           const unitText = offer.querySelector(".price-unit-line");
           if (unitText) {
-            unitText.textContent = formatReais(piecePrice) + copy.text.perPieceAriaSuffix;
+            unitText.textContent = formatCopyText(copy.text.perPiecePriceTemplate, {
+              price: formatReais(piecePrice),
+            });
           }
         }
       }
@@ -1380,16 +1275,25 @@ function startShop() {
         return;
       }
       const total = formatReais(piecePrice * pieces);
-      if (variant === "catalog") {
-        totalElement.textContent = `${copy.text.totalForQuantityLabelPrefix}${pieces}${copy.text.piecePluralSuffix}: ${total}`;
+      const labelElement = totalElement.querySelector(".price-total-label");
+      const amountElement = totalElement.querySelector(".price-total-amount");
+      if (!labelElement || !amountElement) {
         return;
       }
-      totalElement.textContent =
-        copy.text.totalPricePrefix +
-        total +
-        copy.text.totalForQuantityPrefix +
-        pieces +
-        pieceWord(pieces);
+      if (variant === "catalog") {
+        labelElement.textContent = formatCopyText(copy.text.totalForQuantityLabelTemplate, {
+          pieces,
+          total: "",
+        });
+        amountElement.textContent = total;
+        return;
+      }
+      labelElement.textContent = formatCopyText(copy.text.totalPriceForQuantityTemplate, {
+        pieceWord: pieceWord(pieces),
+        pieces,
+        total: "",
+      });
+      amountElement.textContent = total;
     });
   }
   function mixBreakdownLine(item) {
@@ -1405,13 +1309,20 @@ function startShop() {
     return `${pieces}${pieceWord(pieces)}: ${division}`;
   }
   function couponActive() {
-    return appliedCoupon === couponCode();
+    return appliedCoupon.length > 0 && appliedCouponDiscountPercentage > 0;
+  }
+  function couponDiscountLabel() {
+    return formatCopyText(copy.text.couponDiscountPercentageTemplate, {
+      percentage: appliedCouponDiscountPercentage,
+    });
   }
   function payReais(value) {
     if (!value || !couponActive()) {
       return value;
     }
-    return Math.round(value * DISCOUNT_RATE_IN_PERCENT) / CENTS_PER_REAL;
+    return (
+      Math.round(value * (PERCENTAGE_BASE - appliedCouponDiscountPercentage)) / PERCENTAGE_BASE
+    );
   }
   function syncSheetDeal() {
     document.querySelectorAll(".product-price-slot").forEach((slot) => {
@@ -1421,49 +1332,56 @@ function startShop() {
       const base = piecePrice
         ? piecePrice * selectedCatalogPieces(form)
         : parseReais(offer?.querySelector(".price-value")?.textContent);
-      if (!offer) {
+      const deal = slot.querySelector(".coupon-deal");
+      if (!offer || !deal) {
         return;
       }
-      let deal = slot.querySelector(".coupon-deal");
       if (!couponActive() || !base) {
-        deal?.remove();
+        deal.hidden = true;
         return;
       }
-      if (!deal) {
-        deal = document.createElement("p");
-        deal.className = "coupon-deal";
-        deal.innerHTML = copy.text.couponAppliedPriceHtml;
-        slot.appendChild(deal);
-      }
+      deal.hidden = false;
       deal.querySelector(".price-strike").textContent = formatReais(base);
       deal.querySelector(".coupon-now").textContent = formatReais(payReais(base));
+      deal.querySelector(".coupon-off").textContent = formatCopyText(
+        copy.text.couponDiscountOfferTemplate,
+        { discount: couponDiscountLabel() },
+      );
     });
   }
   function cartMessage() {
     const lines = [copy.text.cartCheckoutWhatsAppGreeting];
     cart.forEach((item, index) => {
-      lines.push(`${index + 1}. ${item.name}`);
+      lines.push(
+        formatCopyText(copy.text.cartMessageItemTemplate, { index: index + 1, name: item.name }),
+      );
       if (item.personName) {
-        lines.push(copy.text.cartSummaryNamePrefix + item.personName);
+        lines.push(formatCopyText(copy.text.cartSummaryNameTemplate, { value: item.personName }));
       }
       if (item.personAge) {
-        lines.push(copy.text.cartSummaryAgePrefix + item.personAge);
+        lines.push(formatCopyText(copy.text.cartSummaryAgeTemplate, { value: item.personAge }));
       }
       if (item.units) {
-        lines.push(copy.text.cartSummaryPieceCountPrefix + item.units);
+        lines.push(formatCopyText(copy.text.cartSummaryPieceCountTemplate, { value: item.units }));
       }
       const breakdown = mixBreakdownLine(item);
       if (breakdown) {
         lines.push(breakdown);
       }
       if (item.gender) {
-        lines.push(copy.text.cartMessageGenderPrefix + item.gender);
+        lines.push(formatCopyText(copy.text.cartMessageGenderTemplate, { value: item.gender }));
       }
       if (item.color) {
-        lines.push(copy.text.cartMessagePrimaryColorPrefix + item.color);
+        lines.push(
+          formatCopyText(copy.text.cartMessagePrimaryColorTemplate, { value: item.color }),
+        );
       }
       if (item.eventDate) {
-        lines.push(copy.text.cartMessageEventDatePrefix + formatEventDate(item.eventDate));
+        lines.push(
+          formatCopyText(copy.text.cartMessageEventDateTemplate, {
+            value: formatEventDate(item.eventDate),
+          }),
+        );
       }
       if (item.notes) {
         lines.push(copy.text.cartMessageWithObservations);
@@ -1471,25 +1389,36 @@ function startShop() {
       const unit = parseReais(item.price);
       const money = lineReais(item);
       if (unit) {
-        lines.push(copy.text.cartMessageUnitPricePrefix + formatReais(unit));
+        lines.push(
+          formatCopyText(copy.text.cartMessageUnitPriceTemplate, { value: formatReais(unit) }),
+        );
       }
       if (money) {
-        lines.push(copy.text.cartMessageLineTotalPrefix + formatReais(money));
+        lines.push(
+          formatCopyText(copy.text.cartMessageLineTotalTemplate, { value: formatReais(money) }),
+        );
       }
-      lines.push(copy.text.cartMessageKitsInCartPrefix + item.quantity);
+      lines.push(formatCopyText(copy.text.cartMessageKitsInCartTemplate, { value: item.quantity }));
     });
     const kitsTotal = cart.reduce((sum, item) => sum + lineReais(item), 0);
     if (kitsTotal) {
       if (couponActive()) {
         lines.push(
-          copy.text.cartSummaryCouponPrefix + couponCode() + copy.text.couponDiscountPercentSuffix,
+          formatCopyText(copy.text.cartMessageCouponTemplate, {
+            code: appliedCoupon,
+            discount: couponDiscountLabel(),
+          }),
         );
       }
-      lines.push(copy.text.cartMessageCartTotalPrefix + formatReais(payReais(kitsTotal)));
+      lines.push(
+        formatCopyText(copy.text.cartMessageCartTotalTemplate, {
+          value: formatReais(payReais(kitsTotal)),
+        }),
+      );
     }
-    const cep = readSavedCep();
-    if (cep.replace(/\D/g, "").length === POSTAL_CODE_DIGIT_COUNT) {
-      lines.push(copy.text.cartSummaryZipPrefix + cep);
+    const postalCode = readSavedPostalCode();
+    if (postalCode.replace(/\D/g, "").length === POSTAL_CODE_DIGIT_COUNT) {
+      lines.push(formatCopyText(copy.text.cartSummaryPostalCodeTemplate, { value: postalCode }));
     }
     return lines.join("\n");
   }
@@ -1532,12 +1461,11 @@ function startShop() {
     let pay = prices.querySelector(".cart-pay");
     if (couponApplies) {
       if (!pay) {
-        const template = document.querySelector(
-          '[data-part="cart-pay-template"]',
-        );
-        pay = template instanceof HTMLTemplateElement
-          ? template.content.firstElementChild.cloneNode(true)
-          : null;
+        const template = document.querySelector('[data-part="cart-pay-template"]');
+        pay =
+          template instanceof HTMLTemplateElement
+            ? template.content.firstElementChild.cloneNode(true)
+            : null;
       }
       if (pay) {
         prices.append(pay);
@@ -1553,9 +1481,7 @@ function startShop() {
   function paintCartTotalValues(box, kitsTotal) {
     const showStrike = couponActive() && kitsTotal;
     if (showStrike) {
-      const template = document.querySelector(
-        '[data-part="cart-total-price-template"]',
-      );
+      const template = document.querySelector('[data-part="cart-total-price-template"]');
       if (template instanceof HTMLTemplateElement) {
         box.replaceChildren(template.content.cloneNode(true));
       }
@@ -1602,7 +1528,10 @@ function startShop() {
     cartToggle.setAttribute(
       "aria-label",
       total
-        ? `${copy.text.openCartWithCountAriaPrefix + total} ${total === 1 ? copy.text.cartKitSingular : copy.text.cartKitPlural}`
+        ? formatCopyText(copy.text.openCartWithCountAriaLabelTemplate, {
+            count: total,
+            kitWord: total === 1 ? copy.text.cartKitSingular : copy.text.cartKitPlural,
+          })
         : copy.text.openCartAriaLabel,
     );
     cartList.replaceChildren();
@@ -1657,7 +1586,9 @@ function startShop() {
         prices.hidden = false;
         const unitElement = prices.querySelector(".cart-unit");
         if (unitElement) {
-          unitElement.textContent = formatReais(unit) + copy.text.perPieceSuffix;
+          unitElement.textContent = formatCopyText(copy.text.perPiecePriceTemplate, {
+            price: formatReais(unit),
+          });
         }
         applyCartLinePricing(prices, money);
       }
@@ -2030,6 +1961,7 @@ function startShop() {
     cartPanel.hidden = true;
     cartPanel.removeAttribute("data-open");
     cartPanel.removeAttribute("data-closing");
+    syncCheckoutFieldMirrors();
     cartEdge.dataset.tip = copy.text.cartLabel;
     cartEdge.setAttribute("aria-label", copy.text.cartLabel);
     setPageScroll(false);
@@ -2452,8 +2384,34 @@ function startShop() {
     radio.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
   }
+  function syncGenderQuery(form) {
+    const selectedGender = form.querySelector("[name=person-gender]:checked");
+    if (!selectedGender) {
+      return;
+    }
+    let genderQueryValue = "";
+    switch (selectedGender.value) {
+      case copy.text.genderBoy: {
+        genderQueryValue = "menino";
+        break;
+      }
+      case copy.text.genderGirl: {
+        genderQueryValue = "menina";
+        break;
+      }
+    }
+    if (!genderQueryValue) {
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set("genero", genderQueryValue);
+    window.history.replaceState(window.history.state, "", url.href);
+  }
   document.querySelectorAll(".product-personal").forEach((form) => {
     applyCatalogGender(form);
+    form.querySelectorAll("[name=person-gender]").forEach((radio) => {
+      radio.addEventListener("change", () => syncGenderQuery(form));
+    });
     form
       .querySelector("[name=person-name]")
       ?.addEventListener("input", () => syncProductCaption(form));
@@ -2490,7 +2448,7 @@ function startShop() {
       const person = {
         age: form?.querySelector("[name=person-age]")?.value.trim() || "",
         color: form?.querySelector("[name=person-color]")?.value.trim() || "",
-        date: form?.querySelector("[name=person-date]")?.value.trim() || "",
+        date: form?.querySelector("[name=event-date]")?.value.trim() || "",
         gender: form?.querySelector("[name=person-gender]:checked")?.value.trim() || "",
         name: form?.querySelector("[name=person-name]")?.value.trim() || "",
         notes: form?.querySelector("[name=person-notes]")?.value.trim() || "",
@@ -2619,8 +2577,51 @@ function startShop() {
     note.hidden = false;
     return note;
   }
-  function showCouponStatus(state, text, onlyRow) {
+  function checkoutTargets(selector) {
+    const elements = [...document.querySelectorAll(selector)];
+    if (cartPanel && !cartPanel.hidden) {
+      return elements.filter((element) => cartPanel.contains(element));
+    }
+    return elements;
+  }
+  function syncCheckoutFieldMirrors() {
+    document.querySelectorAll(".coupon-input").forEach((input) => {
+      input.value = appliedCoupon;
+    });
     document.querySelectorAll('.field-action-row[data-field-action="coupon"]').forEach((row) => {
+      const note = couponNote(row);
+      note.textContent = couponStatusText;
+      if (couponStatusState) {
+        note.dataset.state = couponStatusState;
+      } else {
+        note.removeAttribute("data-state");
+      }
+    });
+    document.querySelectorAll(".freight input").forEach((input) => {
+      input.value = readSavedPostalCode();
+    });
+    document.querySelectorAll(".freight-result").forEach((result) => {
+      result.textContent = freightStatusText;
+      if (freightStatusState) {
+        result.dataset.state = freightStatusState;
+      } else {
+        result.removeAttribute("data-state");
+      }
+    });
+    document.querySelectorAll(".freight").forEach((form) => {
+      form.removeAttribute("data-calculating");
+    });
+    document.querySelectorAll(".coupon-input, .freight input").forEach((input) => {
+      input.removeAttribute("data-shake");
+      input.removeAttribute("data-touched");
+    });
+    syncCouponButtons();
+    syncFreightButtons();
+  }
+  function showCouponStatus(state, text, onlyRow) {
+    couponStatusState = state;
+    couponStatusText = text;
+    checkoutTargets('.field-action-row[data-field-action="coupon"]').forEach((row) => {
       if (onlyRow && row !== onlyRow) {
         return;
       }
@@ -2629,31 +2630,44 @@ function startShop() {
       note.textContent = text;
     });
   }
-  function applyCoupon(raw, source) {
+  async function applyCoupon(raw, source) {
     const value = normalizeCoupon(raw);
     if (source) {
       source.value = value;
     }
-    const accepted = value === couponCodeValue;
-    if (accepted) {
-      appliedCoupon = couponCodeValue;
-      document.querySelectorAll(".coupon-input").forEach((input) => {
-        input.value = couponCodeValue;
+    const lookupToken = ++couponLookupToken;
+    appliedCoupon = "";
+    appliedCouponDiscountPercentage = 0;
+    writeSavedCoupon();
+    syncSheetDeal();
+    if (typeof renderCart === "function") {
+      renderCart();
+    }
+    const row = source?.closest('.field-action-row[data-field-action="coupon"]') || null;
+    showCouponStatus("loading", copy.text.applyingCouponMessage, row);
+    const coupon = value ? await getCoupon(value) : null;
+    if (lookupToken !== couponLookupToken) {
+      return;
+    }
+    if (coupon) {
+      appliedCoupon = coupon.code;
+      appliedCouponDiscountPercentage = coupon.discountPercentage;
+      checkoutTargets(".coupon-input").forEach((input) => {
+        input.value = coupon.code;
         input.removeAttribute("data-shake");
       });
       writeSavedCoupon();
-      showCouponStatus("ok", copy.text.couponAppliedMessage);
+      showCouponStatus(
+        "ok",
+        formatCopyText(copy.text.couponAppliedMessageTemplate, {
+          discount: couponDiscountLabel(),
+        }),
+      );
       syncSheetDeal();
       if (typeof renderCart === "function") {
         renderCart();
       }
       return;
-    }
-    appliedCoupon = "";
-    writeSavedCoupon();
-    syncSheetDeal();
-    if (typeof renderCart === "function") {
-      renderCart();
     }
     if (source) {
       source.dataset.touched = "1";
@@ -2661,9 +2675,33 @@ function startShop() {
       void source.offsetWidth;
       source.setAttribute("data-shake", "");
     }
-    const row = source?.closest('.field-action-row[data-field-action="coupon"]') || null;
     showCouponStatus("no", copy.text.invalidCouponMessage, row);
     syncSheetDeal();
+  }
+  async function restoreCoupon() {
+    const lookupToken = ++couponLookupToken;
+    const savedCoupon = readSavedCoupon();
+    const coupon = savedCoupon ? await getCoupon(savedCoupon) : null;
+    if (lookupToken !== couponLookupToken) {
+      return;
+    }
+    if (!coupon || savedCoupon !== coupon.code) {
+      writeSavedCoupon();
+      return;
+    }
+    appliedCoupon = coupon.code;
+    appliedCouponDiscountPercentage = coupon.discountPercentage;
+    checkoutTargets(".coupon-input").forEach((input) => {
+      input.value = coupon.code;
+    });
+    showCouponStatus(
+      "ok",
+      formatCopyText(copy.text.couponAppliedMessageTemplate, {
+        discount: couponDiscountLabel(),
+      }),
+    );
+    syncSheetDeal();
+    renderCart();
   }
   try {
     localStorage.removeItem(COUPON_KEY);
@@ -2672,6 +2710,15 @@ function startShop() {
   document.querySelectorAll(".coupon-input").forEach((input) => {
     input.value = appliedCoupon;
     input.addEventListener("input", () => {
+      couponLookupToken += 1;
+      const row = input.closest('.field-action-row[data-field-action="coupon"]');
+      const status = row?.nextElementSibling;
+      couponStatusState = "";
+      couponStatusText = "";
+      if (status instanceof HTMLElement && status.classList.contains("coupon-status")) {
+        status.textContent = "";
+        status.removeAttribute("data-state");
+      }
       const next = normalizeCoupon(input.value);
       if (input.value === next) {
         return;
@@ -2690,9 +2737,7 @@ function startShop() {
       applyCoupon(input.value, input);
     });
   });
-  if (appliedCoupon) {
-    showCouponStatus("ok", copy.text.couponAppliedMessage);
-  }
+  void restoreCoupon();
   document.querySelectorAll(".coupon-input").forEach((input) => {
     input.addEventListener("input", () => {
       syncCouponButtons();
@@ -2813,121 +2858,77 @@ function startShop() {
   renderCart();
   window.__atelieOrdersReady = true;
   refreshOrderLinks();
-  const FREIGHT_BANDS = [
-    {
-      high: SAO_PAULO_HIGH_FREIGHT,
-      low: SAO_PAULO_LOW_FREIGHT,
-      max: SAO_PAULO_POSTAL_MAXIMUM,
-      min: SAO_PAULO_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionSaoPaulo,
-    },
-    {
-      high: RIO_HIGH_FREIGHT,
-      low: RIO_LOW_FREIGHT,
-      max: RIO_POSTAL_MAXIMUM,
-      min: RIO_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionRioEspiritoSanto,
-    },
-    {
-      high: MINAS_HIGH_FREIGHT,
-      low: MINAS_LOW_FREIGHT,
-      max: MINAS_POSTAL_MAXIMUM,
-      min: MINAS_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionMinasGerais,
-    },
-    {
-      high: BAHIA_HIGH_FREIGHT,
-      low: BAHIA_LOW_FREIGHT,
-      max: BAHIA_POSTAL_MAXIMUM,
-      min: BAHIA_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionBahia,
-    },
-    {
-      high: SERGIPE_HIGH_FREIGHT,
-      low: SERGIPE_LOW_FREIGHT,
-      max: SERGIPE_POSTAL_MAXIMUM,
-      min: SERGIPE_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionSergipe,
-    },
-    {
-      high: NORTHEAST_HIGH_FREIGHT,
-      low: NORTHEAST_LOW_FREIGHT,
-      max: NORTHEAST_POSTAL_MAXIMUM,
-      min: NORTHEAST_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionNordesteCoastal,
-    },
-    {
-      high: CEARA_HIGH_FREIGHT,
-      low: CEARA_LOW_FREIGHT,
-      max: CEARA_POSTAL_MAXIMUM,
-      min: CEARA_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionNorthNortheast,
-    },
-    {
-      high: CENTRAL_HIGH_FREIGHT,
-      low: CENTRAL_LOW_FREIGHT,
-      max: CENTRAL_POSTAL_MAXIMUM,
-      min: CENTRAL_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionCenterWest,
-    },
-    {
-      high: SOUTH_HIGH_FREIGHT,
-      low: SOUTH_LOW_FREIGHT,
-      max: SOUTH_POSTAL_MAXIMUM,
-      min: SOUTH_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionParanaSantaCatarina,
-    },
-    {
-      high: RIO_GRANDE_HIGH_FREIGHT,
-      low: RIO_GRANDE_LOW_FREIGHT,
-      max: RIO_GRANDE_POSTAL_MAXIMUM,
-      min: RIO_GRANDE_POSTAL_MINIMUM,
-      place: copy.text.shippingRegionRioGrandeDoSul,
-    },
-  ];
-  function freightSentence(digits) {
-    const cep = Number(digits);
-    const band = FREIGHT_BANDS.find((item) => cep >= item.min && cep <= item.max);
-    if (!band) {
-      return "";
+  function shippingRegionName(region) {
+    switch (region) {
+      case ShippingRegion.BAHIA: {
+        return copy.text.shippingRegionBahia;
+      }
+      case ShippingRegion.CENTRAL_WEST: {
+        return copy.text.shippingRegionCenterWest;
+      }
+      case ShippingRegion.MINAS_GERAIS: {
+        return copy.text.shippingRegionMinasGerais;
+      }
+      case ShippingRegion.NORTHEAST_COAST: {
+        return copy.text.shippingRegionNordesteCoastal;
+      }
+      case ShippingRegion.NORTH_NORTHEAST: {
+        return copy.text.shippingRegionNorthNortheast;
+      }
+      case ShippingRegion.PARANA_SANTA_CATARINA: {
+        return copy.text.shippingRegionParanaSantaCatarina;
+      }
+      case ShippingRegion.RIO_ESPIRITO_SANTO: {
+        return copy.text.shippingRegionRioEspiritoSanto;
+      }
+      case ShippingRegion.RIO_GRANDE_DO_SUL: {
+        return copy.text.shippingRegionRioGrandeDoSul;
+      }
+      case ShippingRegion.SAO_PAULO: {
+        return copy.text.shippingRegionSaoPaulo;
+      }
+      case ShippingRegion.SERGIPE: {
+        return copy.text.shippingRegionSergipe;
+      }
     }
-    return (
-      copy.text.shippingEstimateForPrefix +
-      band.place +
-      copy.text.shippingEstimateBetweenPrefix +
-      band.low +
-      copy.text.shippingEstimateAndPrefix +
-      band.high +
-      copy.text.shippingEstimateDisclaimerSuffix
-    );
   }
-  const CEP_KEY = "atelie-cep";
-  function readSavedCep() {
+  function freightSentence(estimate) {
+    return formatCopyText(copy.text.shippingEstimateTemplate, {
+      high: formatReais(estimate.highInReais),
+      low: formatReais(estimate.lowInReais),
+      place: shippingRegionName(estimate.region),
+    });
+  }
+  const POSTAL_CODE_STORAGE_KEY = "atelie-cep";
+  function readSavedPostalCode() {
     try {
-      return sessionStorage.getItem(CEP_KEY) || "";
+      return sessionStorage.getItem(POSTAL_CODE_STORAGE_KEY) || "";
     } catch {
       return "";
     }
   }
-  function writeSavedCep(value) {
+  function writeSavedPostalCode(value) {
     try {
       if (value) {
-        sessionStorage.setItem(CEP_KEY, value);
+        sessionStorage.setItem(POSTAL_CODE_STORAGE_KEY, value);
       } else {
-        sessionStorage.removeItem(CEP_KEY);
+        sessionStorage.removeItem(POSTAL_CODE_STORAGE_KEY);
       }
     } catch {}
   }
   function showFreight(text, state) {
     _freightNote = "";
     const mark = state || "";
-    const sameText = [...document.querySelectorAll(".freight-result")].every(
+    const results = checkoutTargets(".freight-result");
+    const sameText = results.every(
       (result) => result.textContent === text && result.dataset.state === mark,
     );
     if (sameText) {
       return;
     }
-    document.querySelectorAll(".freight-result").forEach((result) => {
+    freightStatusText = text;
+    freightStatusState = mark;
+    results.forEach((result) => {
       result.textContent = text;
       if (mark) {
         result.dataset.state = mark;
@@ -2937,9 +2938,9 @@ function startShop() {
     });
     renderCart();
   }
-  function applyCep(raw, source, announce) {
-    const value = maskCep(raw || "");
-    document.querySelectorAll(".freight input").forEach((input) => {
+  function applyPostalCode(raw, source, announce) {
+    const value = maskPostalCode(raw || "");
+    checkoutTargets(".freight input").forEach((input) => {
       if (input !== source) {
         input.value = value;
       }
@@ -2947,7 +2948,7 @@ function startShop() {
     if (source) {
       source.value = value;
     }
-    writeSavedCep(value);
+    writeSavedPostalCode(value);
     const digits = value.replace(/\D/g, "");
     window.clearTimeout(freightTimer);
     if (!announce) {
@@ -2957,35 +2958,37 @@ function startShop() {
       if (source) {
         source.dataset.touched = "1";
       }
-      showFreight(copy.text.enterEightDigitZipMessage, "no");
+      showFreight(copy.text.enterEightDigitPostalCodeMessage, "no");
       shakeFreight(source);
       syncFreightButtons();
       return;
     }
-    document
-      .querySelectorAll(".freight")
-      .forEach((form) => form.setAttribute("data-calculating", ""));
-    document.querySelectorAll(".freight-result").forEach((result) => {
+    checkoutTargets(".freight").forEach((form) => form.setAttribute("data-calculating", ""));
+    freightStatusState = "loading";
+    freightStatusText = copy.text.calculatingShippingMessage;
+    checkoutTargets(".freight-result").forEach((result) => {
       result.textContent = copy.text.calculatingShippingMessage;
       result.dataset.state = "loading";
     });
-    document.querySelectorAll(".freight .button").forEach((button) => {
+    checkoutTargets(".freight .button").forEach((button) => {
       setControlDisabled(button, true, copy.text.shippingStillCalculatingToast);
     });
     const started = Date.now();
+    const estimateRequest = getShippingEstimate({
+      destinationPostalCode: digits,
+      products: shippingProductsForCart(),
+    });
     freightTimer = window.setTimeout(
-      () => {
-        document
-          .querySelectorAll(".freight")
-          .forEach((form) => form.removeAttribute("data-calculating"));
-        const text = freightSentence(digits);
-        if (text) {
-          showFreight(text, "ok");
+      async () => {
+        checkoutTargets(".freight").forEach((form) => form.removeAttribute("data-calculating"));
+        const estimate = await estimateRequest;
+        if (estimate) {
+          showFreight(freightSentence(estimate), "ok");
         } else {
           if (source) {
             source.dataset.touched = "1";
           }
-          showFreight(copy.text.unrecognizedZipCodeMessage, "no");
+          showFreight(copy.text.unrecognizedPostalCodeMessage, "no");
           shakeFreight(source);
         }
         syncFreightButtons();
@@ -2997,7 +3000,7 @@ function startShop() {
     );
   }
   function shakeFreight(source) {
-    document.querySelectorAll(".freight input").forEach((input) => {
+    checkoutTargets(".freight input").forEach((input) => {
       if (source && input !== source) {
         return;
       }
@@ -3007,7 +3010,7 @@ function startShop() {
     });
   }
   function syncCouponButtons() {
-    document.querySelectorAll('.field-action-row[data-field-action="coupon"]').forEach((row) => {
+    checkoutTargets('.field-action-row[data-field-action="coupon"]').forEach((row) => {
       const input = row.querySelector(".coupon-input");
       const typed = (input?.value || "").trim();
       setControlDisabled(
@@ -3018,22 +3021,22 @@ function startShop() {
     });
   }
   function syncFreightButtons() {
-    document.querySelectorAll(".freight").forEach((form) => {
+    checkoutTargets(".freight").forEach((form) => {
       const input = form.querySelector("input");
       const digits = (input?.value || "").replace(/\D/g, "");
       setControlDisabled(
         form.querySelector("button[type=submit]"),
         true,
         digits.length === POSTAL_CODE_DIGIT_COUNT
-          ? copy.text.zipNotRecognizedToast
-          : copy.text.enterZipToCalculateToast,
+          ? copy.text.postalCodeNotRecognizedToast
+          : copy.text.enterPostalCodeToCalculateToast,
       );
     });
   }
   document.querySelectorAll(".freight").forEach((form) => {
     const input = form.querySelector("input");
     input?.addEventListener("input", () => {
-      applyCep(input.value, input, false);
+      applyPostalCode(input.value, input, false);
       syncFreightButtons();
     });
     form.addEventListener("submit", (event) => {
@@ -3042,10 +3045,10 @@ function startShop() {
       if (button instanceof HTMLButtonElement && button.disabled) {
         return;
       }
-      applyCep(input?.value || "", input, true);
+      applyPostalCode(input?.value || "", input, true);
     });
   });
-  applyCep(readSavedCep(), null, false);
+  applyPostalCode(readSavedPostalCode(), null, false);
   syncFreightButtons();
   const siteMain = document.querySelector("main");
   const siteFooter = document.querySelector(".footer");
@@ -3147,8 +3150,10 @@ function startShop() {
   window.addEventListener("resize", placeFloats);
   toTop?.addEventListener("click", (event) => {
     event.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.querySelector("main")?.scrollTo({ behavior: reduce ? "auto" : "smooth", top: 0 });
+    const scroller = document.querySelector("main");
+    if (scroller) {
+      scroller.scrollTop = 0;
+    }
   });
   syncToTop();
   document.querySelectorAll("[data-order='whatsapp']").forEach((link) => {
@@ -3157,15 +3162,15 @@ function startShop() {
     }
   });
   document.addEventListener("input", (event) => {
-    const input = event.target.closest?.("[name=person-date]");
+    const input = event.target.closest?.("[name=event-date]");
     if (!input) {
       return;
     }
-    const digits = input.value.replace(/\D/g, "").slice(0, PARTY_DATE_DIGIT_COUNT);
+    const digits = input.value.replace(/\D/g, "").slice(0, EVENT_DATE_DIGIT_COUNT);
     const parts = [
       digits.slice(0, DATE_PART_DIGIT_COUNT),
       digits.slice(DATE_PART_DIGIT_COUNT, MONTH_SLICE_END),
-      digits.slice(MONTH_SLICE_END, PARTY_DATE_DIGIT_COUNT),
+      digits.slice(MONTH_SLICE_END, EVENT_DATE_DIGIT_COUNT),
     ].filter((part) => part);
     input.value = parts.join("/");
   });

@@ -10,6 +10,10 @@ const globalEscapes: readonly GlobalEscape[] = [
   { prefix: ".cart-", reason: "cart controls are rendered by the cart runtime" },
   { prefix: ".fixed-tip", reason: "the tooltip is created by runtime code" },
   { prefix: ".float-field", reason: "the input is rendered through a component slot" },
+  {
+    prefix: ".theme-icon",
+    reason: "theme icons are shared between the toggle and runtime animation",
+  },
   { prefix: ":root", reason: "the selector targets document-level runtime state" },
   { prefix: "[data-", reason: "the selector targets runtime-generated state" },
 ];

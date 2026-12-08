@@ -21,6 +21,7 @@ import { copy } from "#source/copy.ts";
     font-weight: 800;
     gap: 0.5rem;
     justify-content: center;
+    margin-top: 1rem;
     overflow: hidden;
     padding: 0.8125rem 1rem;
     position: relative;
@@ -53,5 +54,11 @@ import { copy } from "#source/copy.ts";
 
   .button-buy-whatsapp:hover::after {
     animation: shimmerSweep 0.75s ease;
+  }
+
+  @media (max-width: 50rem) {
+    .button-buy-whatsapp {
+      order: 11;
+    }
   }
 </style>

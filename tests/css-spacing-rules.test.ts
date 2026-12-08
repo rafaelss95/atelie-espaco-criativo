@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssSpacingProblems } from "#source/checks/css-spacing-rules.ts";
 
-describe("CSS spacing rules", () => {
+describe("cSS spacing rules", () => {
   test("requires a blank line between Astro style rules", () => {
     const source = [
       ".header .wrap {",

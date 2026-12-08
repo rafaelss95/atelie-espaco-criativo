@@ -369,17 +369,6 @@ function catalogCardTitleClearsHeader(tolerance) {
   return titleTop >= headerBottom - tolerance;
 }
 
-function composerWhatsappFillsCell(widthTolerance) {
-  const link = document.querySelector('[data-part="composer-send"]');
-  const host = link?.closest(".disabled-tooltip");
-  if (!link || !host) {
-    return false;
-  }
-  const hostRect = host.getBoundingClientRect();
-  const linkRect = link.getBoundingClientRect();
-  return Math.abs(hostRect.width - linkRect.width) <= widthTolerance;
-}
-
 function footerHasDataIn() {
   const footerNode = document.querySelector(".footer");
   if (!footerNode?.hasAttribute("data-in")) {
@@ -673,37 +662,37 @@ function cartDrawerLayoutMetrics(options) {
   const closeButton = dialog.querySelector("[data-part='cart-close']");
   const footBody = dialog.querySelector(".cart-foot-body");
   const couponRow = footBody?.querySelector('[data-field-action="coupon"]');
-  const cepRow = footBody?.querySelector('[data-field-action="cep"]');
+  const postalCodeRow = footBody?.querySelector('[data-field-action="postal-code"]');
   const totalRow = footBody?.querySelector(".cart-total");
   const sendButton = dialog.querySelector("[data-part='cart-send']");
-  if (!title || !closeButton || !footBody || !couponRow || !cepRow || !sendButton) {
+  if (!title || !closeButton || !footBody || !couponRow || !postalCodeRow || !sendButton) {
     return { ok: false };
   }
   const titleRect = title.getBoundingClientRect();
   const closeRect = closeButton.getBoundingClientRect();
   const couponInput = couponRow.querySelector("input");
-  const cepInput = cepRow.querySelector("input");
+  const postalCodeInput = postalCodeRow.querySelector("input");
   const couponButton = couponRow.querySelector(".button");
-  const cepButton = cepRow.querySelector(".button");
-  if (!couponInput || !cepInput || !couponButton || !cepButton) {
+  const postalCodeButton = postalCodeRow.querySelector(".button");
+  if (!couponInput || !postalCodeInput || !couponButton || !postalCodeButton) {
     return { ok: false };
   }
   const couponInputRect = couponInput.getBoundingClientRect();
-  const cepInputRect = cepInput.getBoundingClientRect();
+  const postalCodeInputRect = postalCodeInput.getBoundingClientRect();
   const couponButtonRect = couponButton.getBoundingClientRect();
-  const cepButtonRect = cepButton.getBoundingClientRect();
+  const postalCodeButtonRect = postalCodeButton.getBoundingClientRect();
   const footBodyRect = footBody.getBoundingClientRect();
   const footBodyStyle = getComputedStyle(footBody);
   const footContentRight = footBodyRect.right - Number.parseFloat(footBodyStyle.paddingRight);
   const contentLeft = dialogRect.left + paddingInlineInPixels;
   const inputsMatch = cartFieldControlGeometryMatches(
     couponInputRect,
-    cepInputRect,
+    postalCodeInputRect,
     toleranceInPixels,
   );
   const buttonsMatch = cartFieldControlGeometryMatches(
     couponButtonRect,
-    cepButtonRect,
+    postalCodeButtonRect,
     toleranceInPixels,
   );
   const rowLeftAligned =
@@ -752,15 +741,6 @@ function cartDrawerLayoutMetrics(options) {
     rowRightAligned,
     withinHorizontalBounds: overflowInPixels <= toleranceInPixels,
   };
-}
-
-function themeChoiceCardContained() {
-  const card = document.querySelector(".theme-choices label.sticker");
-  if (!card) {
-    return false;
-  }
-  const style = getComputedStyle(card);
-  return style.overflow === "hidden" && style.isolation === "isolate";
 }
 
 function mainHorizontalOverflow() {
@@ -1288,67 +1268,16 @@ function catalogFilterChrome() {
 
 async function ensureDarkTheme(page) {
   const toggle = page.getByRole("switch", { name: /Modo/ });
-  if ((await toggle.getAttribute("aria-label")) === "Modo claro") {
+  if ((await toggle.getAttribute("aria-label")) === "Mudar para modo escuro") {
     await toggle.click();
   }
 }
 
 async function ensureLightTheme(page) {
   const toggle = page.getByRole("switch", { name: /Modo/ });
-  if ((await toggle.getAttribute("aria-label")) === "Modo escuro") {
+  if ((await toggle.getAttribute("aria-label")) === "Mudar para modo claro") {
     await toggle.click();
   }
-}
-
-async function readStickerTone10(page, locator) {
-  return locator.evaluate((button) => {
-    const graphic = button.querySelector(".sticker-graphic");
-    if (!graphic) {
-      return "";
-    }
-    return getComputedStyle(graphic).getPropertyValue("--sticker-tone-10").trim();
-  });
-}
-
-async function paletteGraphicIncludesFill(page, locator, hex) {
-  return locator.evaluate((button, expected) => {
-    const markup = button.querySelector(".sticker-graphic")?.innerHTML.toLowerCase() || "";
-    return markup.includes(String(expected).toLowerCase());
-  }, hex);
-}
-
-const AZUL_STICKER_TILE_BAKED_FILL = "#4d92d6";
-const DOURADO_STICKER_TILE_BAKED_FILL = "#d6b44d";
-const LILAS_STICKER_TILE_BAKED_FILL = "#9d4dd6";
-
-async function readStageStickerTone10(page, index) {
-  return page
-    .locator("[data-part='composer-stage'] [role='group'] .sticker-graphic")
-    .nth(index)
-    .evaluate((graphic) => getComputedStyle(graphic).getPropertyValue("--sticker-tone-10").trim());
-}
-
-async function composerStickerLabelContrasts(page) {
-  return page.evaluate(() => {
-    const read = (selector) => {
-      const node = document.querySelector(selector);
-      if (!node) {
-        return null;
-      }
-      const textNode = node.matches("[data-kind='text']") ? node : node.querySelector("span");
-      if (!textNode) {
-        return null;
-      }
-      return {
-        background: getComputedStyle(node).backgroundColor,
-        color: getComputedStyle(textNode).color,
-      };
-    };
-    return {
-      label: read('[data-block="stickers"] .sticker:not([data-kind="text"])'),
-      text: read('[data-block="stickers"] .sticker[data-kind="text"]'),
-    };
-  });
 }
 
 async function personalizationPreviewStageScreenshot(page, filePath) {
@@ -1533,7 +1462,7 @@ test.describe("@visual-fixes", () => {
     }
   });
   test("product spec labels keep a space after the colon", async ({ page }) => {
-    await page.goto("/produtos/cofrinho.html");
+    await page.goto("/produtos/cofrinho");
     const labelsSpaced = await page.evaluate(productSpecLabelsSpaced, MIN_PRODUCT_SPEC_ITEMS);
     expect(labelsSpaced).toBe(true);
   });
@@ -1545,7 +1474,7 @@ test.describe("@visual-fixes", () => {
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo.html");
+    await page.goto("/catalogo");
     await page.waitForLoadState("networkidle");
     const catalogProduct = page.getByRole("heading", { name: /Kit Festa Luxo 3D/i }).first();
     await catalogProduct.scrollIntoViewIfNeeded();
@@ -1598,7 +1527,7 @@ test.describe("@visual-fixes", () => {
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo.html");
+    await page.goto("/catalogo");
     await page.waitForLoadState("networkidle");
     const title = page.getByRole("heading", { name: /Kit Festa Luxo 3D/i }).first();
     await title.scrollIntoViewIfNeeded();
@@ -1609,24 +1538,8 @@ test.describe("@visual-fixes", () => {
     );
     expect(clearsHeader).toBe(true);
   });
-  test("composer WhatsApp tool shows icon and label in the toolbar grid", async ({ page }) => {
-    await page.setViewportSize({
-      height: DESKTOP_HEIGHT_IN_PIXELS,
-      width: DESKTOP_WIDTH_IN_PIXELS,
-    });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    const tool = page.getByRole("link", { name: /Pedir no WhatsApp/i }).first();
-    await expect(tool).toBeVisible();
-    await expect(tool).toContainText("Pedir no WhatsApp");
-    const fillsCell = await page.evaluate(
-      composerWhatsappFillsCell,
-      HEADER_CLEARANCE_TOLERANCE_IN_PIXELS,
-    );
-    expect(fillsCell).toBe(true);
-  });
   test("the footer reveals after scrolling main on home and catalog", async ({ page }) => {
-    for (const url of ["/", "/catalogo.html"]) {
+    for (const url of ["/", "/catalogo"]) {
       await page.setViewportSize({
         height: PHONE_HEIGHT_IN_PIXELS,
         width: PHONE_WIDTH_IN_PIXELS,
@@ -1745,7 +1658,7 @@ test.describe("@visual-fixes", () => {
       height: PHONE_HEIGHT_IN_PIXELS,
       width: PHONE_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo.html");
+    await page.goto("/catalogo");
     await page.waitForLoadState("networkidle");
     const aligned = await page.evaluate(catalogFilterIconsAligned, {
       columnCount: FILTER_COLUMN_COUNT,
@@ -1764,8 +1677,7 @@ test.describe("@visual-fixes", () => {
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
     const selectorMap = {
-      "/": [".process-card h2", ".composer-tools .tool"],
-      "/produtos/cofrinho.html": [".theme-choices .sticker span"],
+      "/": [".process-card h2"],
     };
     for (const [url, selectors] of Object.entries(selectorMap)) {
       await page.goto(url);
@@ -1794,16 +1706,6 @@ test.describe("@visual-fixes", () => {
     expect(sample).not.toBeNull();
     const ratio = contrastRatio(sample.color, sample.background);
     expect(ratio).toBeGreaterThanOrEqual(CONTRAST_RATIO_MINIMUM);
-  });
-  test("theme choice cards clip shimmer inside their bounds", async ({ page }) => {
-    await page.setViewportSize({
-      height: DESKTOP_HEIGHT_IN_PIXELS,
-      width: DESKTOP_WIDTH_IN_PIXELS,
-    });
-    await page.goto("/produtos/cofrinho.html");
-    await page.waitForLoadState("networkidle");
-    const contained = await page.evaluate(themeChoiceCardContained);
-    expect(contained).toBe(true);
   });
   test("the home main does not overflow horizontally at desktop width", async ({ page }) => {
     await page.setViewportSize({
@@ -1963,14 +1865,14 @@ test.describe("@visual-fixes", () => {
   test("header and footer brand links return home from catalog and product @brand-home", async ({
     page,
   }) => {
-    await page.goto("/catalogo.html");
+    await page.goto("/catalogo");
     await page.waitForLoadState("networkidle");
     await page
       .getByRole("banner")
       .getByRole("link", { name: "Ateliê Espaço Criativo, início" })
       .click();
     await expect(page).toHaveURL(/\/(\?.*)?$/);
-    await page.goto("/produtos/cofrinho.html");
+    await page.goto("/produtos/cofrinho");
     await page.waitForLoadState("networkidle");
     await scrollMainToBottom(page);
     const footerBrand = page
@@ -2046,11 +1948,11 @@ test.describe("@visual-fixes", () => {
       },
       {
         routeKind: "catalog",
-        url: "/catalogo.html",
+        url: "/catalogo",
       },
       {
         routeKind: "product",
-        url: "/produtos/cofrinho.html",
+        url: "/produtos/cofrinho",
       },
     ];
     for (const route of routes) {
@@ -2127,7 +2029,7 @@ test.describe("@visual-fixes", () => {
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo.html");
+    await page.goto("/catalogo");
     await page.waitForLoadState("networkidle");
     await waitForCatalogGridArt(page, CATALOG_PRODUCT_ART_COUNT);
     const layout = await page.evaluate(catalogGridCardsLayOutFlat, VISIBLE_BOX_MINIMUM_IN_PIXELS);
@@ -2158,7 +2060,7 @@ test.describe("@visual-fixes", () => {
       height: PHONE_HEIGHT_IN_PIXELS,
       width: PHONE_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo.html");
+    await page.goto("/catalogo");
     await page.waitForLoadState("networkidle");
     await waitForCatalogGridArt(page, CATALOG_PRODUCT_ART_COUNT);
     const metrics = await page.evaluate(catalogProductArtMetrics, CATALOG_PRODUCT_ART_COUNT);
@@ -2196,7 +2098,7 @@ test.describe("@visual-fixes", () => {
         consoleErrors.push(message.text());
       }
     });
-    await page.goto("/produtos/cofrinho.html");
+    await page.goto("/produtos/cofrinho");
     await page.waitForSelector("svg.product-art-live");
     const metrics = await page.evaluate(personalizationSvgPathMetrics);
     expect(metrics.plateHidden).toBe(true);
@@ -2242,7 +2144,7 @@ test.describe("@visual-fixes", () => {
         height: viewport.height,
         width: viewport.width,
       });
-      await page.goto("/produtos/cofrinho.html");
+      await page.goto("/produtos/cofrinho");
       await page.waitForSelector("svg.product-art-live");
       await (viewport.theme === "dark" ? ensureDarkTheme(page) : ensureLightTheme(page));
       await personalizationPreviewStageScreenshot(
@@ -2266,7 +2168,7 @@ test.describe("@visual-fixes", () => {
       localStorage.removeItem("atelie-cart");
       sessionStorage.removeItem("atelie-cart-opened");
     });
-    await page.goto("/produtos/cofrinho.html");
+    await page.goto("/produtos/cofrinho");
     await page.waitForLoadState("networkidle");
     const buyButton = page
       .getByRole("main")
@@ -2280,73 +2182,6 @@ test.describe("@visual-fixes", () => {
     const send = cartDialog.getByRole("link", { name: /Pedir no WhatsApp/i });
     await expect(send).toHaveAttribute("href", /wa\.me/);
     await expect(send).toHaveAttribute("aria-disabled", "false");
-  });
-  test("composer primary color dots recolor sticker previews @visual-fixes", async ({ page }) => {
-    await page.goto("/");
-    const colorRow = page.getByRole("group", { name: /Cor principal/i });
-    const pyramidStickerButton = page.getByRole("button", { name: /^Pirâmide$/i }).first();
-    const presets = [
-      ["Azul", "azul", AZUL_STICKER_TILE_BAKED_FILL],
-      ["Dourado", "dourado", DOURADO_STICKER_TILE_BAKED_FILL],
-      ["Lilás", "lilas", LILAS_STICKER_TILE_BAKED_FILL],
-    ];
-    for (const [label, tone, expectedFill] of presets) {
-      await colorRow.getByRole("button", { exact: true, name: label }).click();
-      const dot = colorRow.getByRole("button", { exact: true, name: label });
-      await expect(dot).toHaveAttribute("aria-pressed", "true");
-      await expect(pyramidStickerButton).toHaveAttribute("data-sticker-tone", tone);
-      await expect
-        .poll(async () => paletteGraphicIncludesFill(page, pyramidStickerButton, expectedFill))
-        .toBe(true);
-    }
-    const customGreen = "#2f9d6a";
-    await page.waitForFunction(() => typeof window.__ateliePaintComposer === "function");
-    await page.evaluate((hex) => {
-      const picker = document.querySelector("[data-composer-color]");
-      window.__ateliePaintComposer(picker, hex);
-    }, customGreen);
-    await expect
-      .poll(async () => paletteGraphicIncludesFill(page, pyramidStickerButton, "#4dd692"))
-      .toBe(true);
-  });
-  test("composer stickers and stage follow preset and custom primary colors @visual-fixes", async ({
-    page,
-  }) => {
-    const defaultPinkTone = "#e2588a";
-    const customGreen = "#316845";
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    await page.waitForFunction(() => typeof window.__ateliePaintComposer === "function");
-    await ensureDarkTheme(page);
-    const colorRow = page.getByRole("group", { name: /Cor principal/i });
-    await colorRow.scrollIntoViewIfNeeded();
-    const pyramidPalette = page.getByRole("button", { name: /^Pirâmide$/i }).first();
-    const balloonPalette = page.getByRole("button", { name: /^Balão$/i }).first();
-    const contrasts = await composerStickerLabelContrasts(page);
-    expect(contrastRatio(contrasts.label.color, contrasts.label.background)).toBeGreaterThanOrEqual(
-      CONTRAST_RATIO_MINIMUM,
-    );
-    expect(contrastRatio(contrasts.text.color, contrasts.text.background)).toBeGreaterThanOrEqual(
-      CONTRAST_RATIO_MINIMUM,
-    );
-    await colorRow.getByRole("button", { exact: true, name: "Azul" }).click();
-    const blueTone = await readStickerTone10(page, pyramidPalette);
-    expect(blueTone.toLowerCase()).not.toBe(defaultPinkTone);
-    await page.evaluate((hex) => {
-      const picker = document.querySelector("[data-composer-color]");
-      window.__ateliePaintComposer(picker, hex);
-    }, customGreen);
-    await expect
-      .poll(async () => pyramidPalette.getAttribute("data-sticker-tone"))
-      .toBe(customGreen);
-    const customTone = await readStickerTone10(page, pyramidPalette);
-    expect(customTone.toLowerCase()).toBe(customGreen);
-    await pyramidPalette.click();
-    await balloonPalette.click();
-    const stageBalloonTone = await readStageStickerTone10(page, 1);
-    expect(stageBalloonTone.toLowerCase()).not.toBe(defaultPinkTone);
-    const stagePyramidTone = await readStageStickerTone10(page, 0);
-    expect(stagePyramidTone.toLowerCase()).toBe(customGreen);
   });
   test("visual batch screenshots for header, home, and catalog @visual-fixes", async ({ page }) => {
     const viewports = [
@@ -2386,7 +2221,7 @@ test.describe("@visual-fixes", () => {
       await page.screenshot({
         path: `${VISUAL_BATCH_ARTIFACT_DIR}/visual-batch-home-after-${viewport.label}-${viewport.theme}.png`,
       });
-      await page.goto("/catalogo.html");
+      await page.goto("/catalogo");
       await page.waitForLoadState("networkidle");
       await waitForCatalogGridArt(page, CATALOG_PRODUCT_ART_COUNT);
       await page
@@ -2422,7 +2257,7 @@ test.describe("@visual-fixes", () => {
       height: DESKTOP_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo.html");
+    await page.goto("/catalogo");
     await ensureLightTheme(page);
     let match = await page.evaluate(catalogFilterBarSurfaceMatch);
     expect(match.ok).toBe(true);
@@ -2437,7 +2272,7 @@ test.describe("@visual-fixes", () => {
       NARROW_WIDTH_IN_PIXELS,
     ]) {
       await page.setViewportSize({ height: PHONE_HEIGHT_IN_PIXELS, width });
-      await page.goto("/catalogo.html");
+      await page.goto("/catalogo");
       await page.waitForLoadState("networkidle");
       const chrome = await page.evaluate(catalogFilterChrome);
       expect(chrome.ok).toBe(true);

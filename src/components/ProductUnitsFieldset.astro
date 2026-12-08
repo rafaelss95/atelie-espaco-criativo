@@ -1,9 +1,18 @@
 ---
 import ChoiceFieldset from "#components/ChoiceFieldset.astro";
-import { copy } from "#source/copy.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
+import { catalogDefaultPieces } from "#source/product-pricing.ts";
 
-const options = [10, 25, 50, 100].map((quantity) => ({
-  ariaLabel: String(quantity) + copy.text.piecePluralSuffix,
+const options = [
+  { quantity: 10 },
+  { quantity: 25 },
+  { quantity: 50 },
+  { quantity: 100 },
+].map(({ quantity }) => ({
+  ariaLabel: formatCopyText(copy.text.pieceQuantityOptionLabelTemplate, {
+    quantity,
+  }),
+  isSelected: quantity === catalogDefaultPieces,
   value: String(quantity),
 }));
 ---

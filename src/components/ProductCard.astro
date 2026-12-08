@@ -28,7 +28,7 @@ const { class: className = "", ...attributes } = Astro.props as Props;
       border-color 0.3s ease,
       color 0.48s ease,
       box-shadow 0.35s var(--ease-spring),
-      transform 0.35s var(--ease-spring);
+      transform 0.95s var(--ease-out-soft);
     will-change: transform;
   }
 
@@ -53,10 +53,6 @@ const { class: className = "", ...attributes } = Astro.props as Props;
     top: 0;
     transform: translateX(-150%) skewX(-20deg);
     width: 45%;
-  }
-
-  .product-card:hover {
-    transform: translateY(-0.1875rem);
   }
 
   .product-card:hover::after {

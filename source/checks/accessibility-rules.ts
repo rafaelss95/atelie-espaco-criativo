@@ -27,7 +27,7 @@ const requiredBrowserTests = [
   "axe reports no violations on pages and open states",
   "every disabled button computes cursor not-allowed",
   "every disabled control has a description in each page state",
-  "toast undo text contrasts with the toast background",
+  "cart toast action contrasts with the toast background",
 ];
 
 type PageDocument = {
@@ -76,11 +76,12 @@ function browserGateProblems(root: string): readonly string[] {
   const problems: string[] = [];
   const specPath = join(root, "site/tests/accessibility.spec.js");
   const stylePath = join(root, "src/styles/main.css");
+  const disabledTooltipPath = join(root, "src/components/DisabledTooltip.astro");
   const shopPath = join(root, "src/scripts/shop.ts");
   const workflowPath = join(root, ".github/workflows/ci.yml");
   const packagePath = join(root, "package.json");
   const spec = readOptional(specPath);
-  const style = readOptional(stylePath);
+  const style = `${readOptional(stylePath)}\n${readOptional(disabledTooltipPath)}`;
   const shop = readOptional(shopPath);
   const workflow = readOptional(workflowPath);
   const manifest = readOptional(packagePath);
@@ -310,6 +311,7 @@ async function markupValidationProblems(
       "attribute-boolean-style": "off",
       "attribute-empty-style": "off",
       "long-title": "off",
+      "prefer-native-element": "off",
       "void-style": "off",
       "wcag/h32": "off",
     },

@@ -1,5 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isAstroFile, isCssFile } from "#source/checks/file-kinds.ts";
+import { listFiles } from "#source/checks/files.ts";
+import { styleContents } from "#source/checks/markup-rules.ts";
 
 const viewportNames = [
   "1024x768",
@@ -14,21 +17,29 @@ const viewportNames = [
 
 export function layoutProblems(root: string): readonly string[] {
   const suitePath = join(root, "site/tests/responsive.spec.js");
-  if (!existsSync(suitePath)) {
+  const sourceDirectory = join(root, "src");
+  if (!existsSync(suitePath) || !existsSync(sourceDirectory)) {
     return [];
   }
-  const stylePath = join(root, "src/styles/main.css");
-  const style = existsSync(stylePath) ? readFileSync(stylePath, "utf8") : "";
+  const style = listFiles(sourceDirectory)
+    .flatMap((filePath) => {
+      const text = readFileSync(filePath, "utf8");
+      if (isCssFile(filePath)) {
+        return [text];
+      }
+      return isAstroFile(filePath) ? styleContents(text) : [];
+    })
+    .join("\n");
   const suite = readFileSync(suitePath, "utf8");
   const problems: string[] = [];
   if (!style.includes("--float-band")) {
-    problems.push("src/styles/main.css lacks a float band");
+    problems.push("site styles lack a float band");
   }
   if (!style.includes("@media (hover: hover) and (pointer: fine)")) {
-    problems.push("src/styles/main.css opens a floating label for every pointer");
+    problems.push("site styles open a floating label for every pointer");
   }
   if (!style.includes("max-height: 5rem")) {
-    problems.push("src/styles/main.css lets the phone header grow past 5rem");
+    problems.push("site styles let the phone header grow past 5rem");
   }
   if (!suite.includes("hasTouch")) {
     problems.push("site/tests/responsive.spec.js lacks a touch pointer");
@@ -46,7 +57,7 @@ export function layoutProblems(root: string): readonly string[] {
     problems.push("site/tests/responsive.spec.js lets the handle meet the header edge");
   }
   if (/faq-list\s*\{[^}]*padding-right/u.test(style)) {
-    problems.push("src/styles/main.css narrows the frequent questions");
+    problems.push("site styles narrow the frequent questions");
   }
   for (const viewport of viewportNames) {
     if (!suite.includes(viewport)) {

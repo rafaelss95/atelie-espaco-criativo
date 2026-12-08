@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-import { copy } from "#source/copy.ts";
 import {
   applyStoreCopyTokens,
   store,
@@ -15,7 +14,9 @@ test("builds WhatsApp links from the store number", () => {
 
 test("interpolates WhatsApp copy tokens", () => {
   expect(applyStoreCopyTokens("📲 {whatsapp}")).toBe(`📲 ${store.whatsapp.display}`);
-  expect(copy.text.whatsappPlaceOrderLine).toBe(`${store.whatsapp.display} • Fazer Pedido`);
+  expect(applyStoreCopyTokens("{whatsapp} • Fazer Pedido")).toBe(
+    `${store.whatsapp.display} • Fazer Pedido`,
+  );
 });
 
 test("emits Store JSON-LD without ratings", () => {

@@ -100,28 +100,31 @@ import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
 
   @media (max-width: 42.5rem) {
     .footer {
-      padding: 0.3125rem var(--main-gutter);
+      padding: 0.3125rem 0.75rem;
     }
 
     [data-region="footer"] {
-      align-items: start;
-      flex-direction: column;
-      gap: 0.1875rem 0.3125rem;
+      align-items: center;
+      display: grid;
+      gap: 0.1875rem;
+      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
     }
 
     .footer .footer-message {
-      margin-left: auto;
+      margin-left: 0;
       text-align: right;
-      width: 100%;
+      width: auto;
     }
 
     .footer-tagline-line {
+      font-size: clamp(0.5625rem, 2vw, 0.6875rem);
       overflow: visible;
       text-overflow: clip;
-      white-space: nowrap;
+      white-space: normal;
     }
 
     .footer-legal-line {
+      font-size: clamp(0.5rem, 1.8vw, 0.5625rem);
       overflow: visible;
       text-overflow: clip;
     }

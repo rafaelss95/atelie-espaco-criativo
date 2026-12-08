@@ -19,10 +19,10 @@ const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
 <form class="freight" data-part={partId}>
   <FieldActionRow
     actionDescribedBy={scopeLabel + "-freight-reason"}
-    actionDisabledReason={copy.text.enterZipToCalculateToast}
+    actionDisabledReason={copy.text.enterPostalCodeToCalculateToast}
     actionLabel={copy.text.calculateShippingButton}
     actionType={FieldActionRowActionType.SUBMIT}
-    field={FieldActionRowField.CEP}
+    field={FieldActionRowField.POSTAL_CODE}
     scope={scope}
   />
   <p class="freight-result" id={resultId} role="status"></p>

@@ -52,8 +52,8 @@ const headerAccessibleName = copy.text.whatsappWord;
   </HeaderIconButton>
 ) : (
   <Button
-    ariaDescribedBy={ariaDescribedBy}
     aria-label={ariaLabel}
+    ariaDescribedBy={ariaDescribedBy}
     class={anchorClass.replace("button ", "")}
     dataKind="whatsapp"
     dataLayout={floatingLayout ? "floating" : undefined}
@@ -64,7 +64,12 @@ const headerAccessibleName = copy.text.whatsappWord;
     rel={href == null ? undefined : "noopener"}
     target={href == null ? undefined : "_blank"}
   >
-      <span class:list={["icon-label-link__icon", { "floating-icon": floatingLayout }]}>
+    <span
+      class:list={[
+        "icon-label-link__icon",
+        { "floating-icon": floatingLayout },
+      ]}
+    >
       <WhatsAppIcon size={IconSize.MEDIUM} />
     </span>
     <span class="whatsapp-order-label">{copy.text.orderOnWhatsAppLabel}</span>
@@ -83,7 +88,7 @@ const headerAccessibleName = copy.text.whatsappWord;
   }
 
   .floating-icon {
-    left: 1.0625rem;
+    left: 1rem;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);

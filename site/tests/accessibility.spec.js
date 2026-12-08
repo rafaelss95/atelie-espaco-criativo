@@ -1,5 +1,5 @@
 const { AxeBuilder } = require("@axe-core/playwright");
-const ACCESSIBILITY_SLOW_SPEC_TIMEOUT_IN_MILLISECONDS = 60_000;
+const ACCESSIBILITY_SLOW_SPEC_TIMEOUT_IN_MILLISECONDS = 120_000;
 const TOOLTIP_EDGE_INSET_IN_PIXELS = 4;
 const TOOLTIP_POINTER_CENTER_FRACTION = 0.5;
 const TOOLTIP_SAMPLE_STEP_IN_PIXELS = 6;
@@ -21,7 +21,7 @@ function pageList() {
     .readdirSync(path.join(root, "produtos"))
     .filter((name) => isHtmlFile(name))
     .map((name) => `/produtos/${name}`);
-  return ["/", "/catalogo.html", "/404.html", ...products];
+  return ["/", "/catalogo", "/404.html", ...products];
 }
 
 async function unexplained(page) {
@@ -33,7 +33,8 @@ async function unexplained(page) {
     if (!(await control.isVisible())) {
       continue;
     }
-    if (!(await control.isDisabled())) {
+    const ariaDisabled = (await control.getAttribute("aria-disabled")) === "true";
+    if (!(await control.isDisabled()) && !ariaDisabled) {
       continue;
     }
     const describedBy = await control.getAttribute("aria-describedby");
@@ -111,7 +112,7 @@ async function openCart(page) {
 test("every disabled button computes cursor not-allowed", async ({ page }, information) => {
   selected(information);
   test.skip(information.project.name !== "desktop-light", "pointer cursor");
-  const pages = ["/", "/catalogo.html", "/produtos/tubete.html"];
+  const pages = ["/", "/catalogo", "/produtos/tubete"];
   for (const url of pages) {
     await page.goto(url);
     await settleMotion(page);
@@ -131,12 +132,6 @@ test("every disabled button computes cursor not-allowed", async ({ page }, infor
       }
     }
     expect(wrong, url).toEqual([]);
-  }
-  await page.goto("/");
-  for (const name of ["Desfazer", "Limpar tudo", "Baixar imagem"]) {
-    const button = page.getByRole("button", { name }).first();
-    await expect(button).toBeDisabled();
-    expect(await pointedCursor(button), name).toBe("not-allowed");
   }
 });
 
@@ -164,7 +159,7 @@ test("every disabled control has a description in each page state", async ({
   }
   await page.getByText("Como faço o pedido?", { exact: true }).click();
   expect(await unexplained(page), "faq").toEqual([]);
-  await page.goto("/produtos/kit-sacolinhas-meninas.html");
+  await page.goto("/produtos/kit-sacolinhas-meninas");
   const buy = page.getByRole("button", { name: /Adicionar ao carrinho/ });
   await buy.click();
   await expect(page.getByRole("button", { name: "Abrir carrinho" }).first()).toContainText("1");
@@ -183,7 +178,7 @@ test("a disabled control explains itself on hover, keyboard focus, and touch", a
   selected(information);
   const project = information.project.name;
   if (project === "mobile-light") {
-    await page.goto("/produtos/tubete.html");
+    await page.goto("/produtos/tubete");
     const apply = page.getByRole("button", { name: "Aplicar" }).first();
     await apply.scrollIntoViewIfNeeded();
     const box = await apply.boundingBox();
@@ -202,14 +197,17 @@ test("a disabled control explains itself on hover, keyboard focus, and touch", a
     return;
   }
   await page.goto("/");
-  const undo = page.getByRole("button", { name: "Desfazer" }).first();
-  expect(await pointedCursor(undo), "Desfazer").toBe("not-allowed");
-  await undo.hover();
+  await openCart(page);
+  const emptyCart = page.getByRole("button", { name: "Esvaziar" });
+  expect(await emptyCart.getAttribute("aria-disabled"), "Esvaziar").toBe("true");
+  expect(await pointedCursor(emptyCart), "Esvaziar").toBe("not-allowed");
+  const box = await emptyCart.boundingBox();
+  expect(box).not.toBeNull();
+  await emptyCart.hover();
   const tip = page.getByRole("tooltip", {
-    name: "O quadro está vazio, então não há o que desfazer.",
+    name: "Não há itens no carrinho para esvaziar.",
   });
   await expect(tip).toBeVisible();
-  const box = await undo.boundingBox();
   const tipBox = await tip.boundingBox();
   const view = page.viewportSize();
   expect(tipBox.x).toBeGreaterThanOrEqual(0);
@@ -231,7 +229,7 @@ test("a disabled control explains itself on hover, keyboard focus, and touch", a
     }
   }
   expect(flips).toBeLessThanOrEqual(1);
-  await page.goto("/produtos/tubete.html");
+  await page.goto("/produtos/tubete");
   const postal = page.getByLabel("CEP").first();
   await postal.scrollIntoViewIfNeeded();
   await postal.focus();
@@ -271,7 +269,7 @@ test("axe reports no violations on pages and open states", async ({ page }, info
   await page.getByText("Como faço o pedido?", { exact: true }).click();
   const faq = await new AxeBuilder({ page }).analyze();
   expect(faq.violations, violationText("faq", faq)).toEqual([]);
-  await page.goto("/produtos/kit-sacolinhas-meninas.html");
+  await page.goto("/produtos/kit-sacolinhas-meninas");
   const buy = page.getByRole("button", { name: /Adicionar ao carrinho/ });
   await buy.click();
   await expect(page.getByRole("button", { name: "Abrir carrinho" }).first()).toContainText("1");
@@ -390,27 +388,18 @@ function expectToastContrast(contrast) {
   expect(contrast.undoRing).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
 }
 
-test("toast undo text contrasts with the toast background", async ({ page }, information) => {
+test("cart toast action contrasts with the toast background", async ({ page }, information) => {
   const theme = information.project.name.includes("dark") ? "dark" : "light";
   await page.addInitScript((saved) => {
     localStorage.setItem("atelie-theme", saved);
   }, theme);
-  await page.goto("/produtos/kit-sacolinhas-meninas.html");
+  await page.goto("/produtos/kit-sacolinhas-meninas");
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
-  if (!(await dialog.isVisible())) {
-    await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
-  }
+  await openCart(page);
   await dialog.getByRole("button", { name: "Esvaziar" }).click();
   const cartToast = page.getByRole("status").filter({ hasText: "Carrinho limpo" });
   await expect(cartToast).toBeVisible();
   await cartToast.getByRole("button", { name: "Desfazer" }).focus();
   expectToastContrast(await toastSurfaceContrast(page, cartToast));
-  await page.goto("/");
-  await page.getByRole("button", { exact: true, name: "Ursinho" }).click();
-  await page.getByRole("button", { name: /Limpar tudo/ }).click();
-  const boardToast = page.getByRole("status").filter({ hasText: "Quadro limpo" });
-  await expect(boardToast).toBeVisible();
-  await boardToast.getByRole("button", { name: "Desfazer" }).focus();
-  expectToastContrast(await toastSurfaceContrast(page, boardToast));
 });

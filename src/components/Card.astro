@@ -50,15 +50,21 @@ const {
 <style>
   .card {
     cursor: default;
-    transition: transform 0.2s var(--ease-spring);
+    transition: transform 0.95s var(--ease-out-soft);
   }
 
   .card[href] {
     cursor: pointer;
   }
 
-  .card:hover {
-    transform: translateY(-0.1875rem);
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-0.5rem);
+  }
+
+  :global([data-animate] [data-reveal-item][data-in]).card:hover,
+  :global([data-animate] [data-reveal-item][data-in]).card:focus-within {
+    transform: translateY(-0.5rem);
   }
 
   .card[data-variant="feedback"] {
@@ -78,7 +84,7 @@ const {
       color 0.48s ease,
       border-color 0.48s ease,
       box-shadow 0.48s ease,
-      transform 0.2s var(--ease-spring);
+      transform 0.95s var(--ease-out-soft);
     width: 20rem;
   }
 
@@ -86,14 +92,12 @@ const {
     transition:
       border-color 0.24s ease,
       box-shadow 0.24s ease,
-      transform 0.36s var(--ease-spring);
+      transform 0.95s var(--ease-out-soft);
   }
 
   .card[data-variant="process"]:hover,
   .card[data-variant="process"]:focus-within {
     border-color: var(--color-border-accent-soft);
-    box-shadow: var(--shadow-medium);
-    transform: translateY(-0.5rem);
   }
 
   @media (max-width: 47.5rem) {

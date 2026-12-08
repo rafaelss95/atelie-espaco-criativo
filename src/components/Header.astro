@@ -21,27 +21,31 @@ const { catalogIsCurrent = false } = Astro.props;
     <span aria-controls="site-navigation" hidden></span>
     <SiteNavigation catalogIsCurrent={catalogIsCurrent} />
     <div class="header-actions">
-        <MenuHeaderIconButton />
-        <button
-          aria-checked="false"
-          aria-label={copy.text.switchToDarkModeLabel}
-          class="theme-toggle"
-          data-part="theme-toggle"
-          data-tip={copy.text.switchToDarkModeLabel}
-          data-tip-position="bottom"
-          role="switch"
-          type="button"
-        >
-          <span aria-hidden="true" class="theme-icon theme-icon-sun"><SunIcon /></span>
-          <span aria-hidden="true" class="theme-icon theme-icon-moon"><MoonIcon /></span>
-        </button>
-        <CartHeaderIconButton />
-        <ShopeeSealLink />
-        <WhatsAppButton
-          ariaLabel={copy.text.orderOnWhatsAppNavButton}
-          href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayoutType.COMPACT}
-        />
+      <MenuHeaderIconButton />
+      <button
+        aria-checked="false"
+        aria-label={copy.text.switchToDarkModeLabel}
+        class="theme-toggle"
+        data-part="theme-toggle"
+        data-tip={copy.text.switchToDarkModeLabel}
+        data-tip-position="bottom"
+        role="switch"
+        type="button"
+      >
+        <span aria-hidden="true" class="theme-icon theme-icon-sun">
+          <SunIcon />
+        </span>
+        <span aria-hidden="true" class="theme-icon theme-icon-moon">
+          <MoonIcon />
+        </span>
+      </button>
+      <CartHeaderIconButton />
+      <ShopeeSealLink />
+      <WhatsAppButton
+        ariaLabel={copy.text.orderOnWhatsAppNavButton}
+        href={whatsappSiteOrderHref()}
+        layout={WhatsAppButtonLayoutType.COMPACT}
+      />
     </div>
   </div>
 </header>
@@ -93,7 +97,6 @@ const { catalogIsCurrent = false } = Astro.props;
       flex-wrap: nowrap;
       gap: 0.875rem;
     }
-
   }
 
   @media (min-width: 95rem) {
@@ -121,7 +124,7 @@ const { catalogIsCurrent = false } = Astro.props;
       padding-block: 0;
     }
 
-    .header-actions > * {
+    .header-actions > :is(button, a) {
       align-self: center;
       flex: 0 0 2.75rem;
       height: 2.75rem;
@@ -154,14 +157,14 @@ const { catalogIsCurrent = false } = Astro.props;
 
   @media (max-width: 20rem) {
     .header .wrap {
-      padding-inline: 1.75rem;
+      padding-inline: 0.75rem;
     }
 
     [data-region="navigation"] {
       gap: 0.125rem;
     }
 
-    .header-actions > * {
+    .header-actions > :is(button, a) {
       flex: 0 0 2.5rem;
       height: 2.5rem;
       min-height: 2.5rem;
@@ -172,7 +175,7 @@ const { catalogIsCurrent = false } = Astro.props;
 
   @media (max-width: 42.5rem) {
     .header .wrap {
-      padding-inline: 1.75rem;
+      padding-inline: 0.75rem;
     }
 
     .header-actions > .theme-toggle {
@@ -180,9 +183,9 @@ const { catalogIsCurrent = false } = Astro.props;
     }
   }
 
-  @media (--small-screen) {
+  @media (max-width: 45rem) {
     .header .wrap {
-      padding-inline: var(--page-gutter);
+      padding-inline: 0.75rem;
     }
   }
 
@@ -273,5 +276,4 @@ const { catalogIsCurrent = false } = Astro.props;
     grid-area: 1 / 1;
     white-space: nowrap;
   }
-
 </style>

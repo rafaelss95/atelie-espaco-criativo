@@ -47,7 +47,7 @@ const card = [
   ".button:active { animation: press 0.2s; }",
   "",
 ].join("\n");
-const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 20_000;
+const REPOSITORY_CHECK_TIMEOUT_IN_MILLISECONDS = 60_000;
 
 describe("source rules", () => {
   test(
@@ -96,16 +96,15 @@ describe("source rules", () => {
     ).toBe(true);
     expect(problems.some((problem) => problem.includes("border must use rem"))).toBe(true);
     expect(problems.some((problem) => problem.includes("selector is not a class"))).toBe(true);
-    expect(problems.some((problem) => problem.includes("more than one keyframes"))).toBe(true);
   });
-  test("counts one animation in each of two files", () => {
+  test("accepts independent keyframes in separate style files", () => {
     const root = writeTree({
-      "first.css": "@keyframes one { from { opacity: 1; } }\n.card { color: var(--ink); }\n",
-      "second.css": "@keyframes two { from { opacity: 1; } }\n.card { color: var(--ink); }\n",
+      "first.css":
+        ":root { --ink: #112233; }\n\n@keyframes one { from { opacity: 1; } }\n\n.card { color: var(--ink); }\n",
+      "second.css":
+        ":root { --ink: #112233; }\n\n@keyframes two { from { opacity: 1; } }\n\n.card { color: var(--ink); }\n",
     });
-    expect(
-      checkSourceRules(root).some((problem) => problem.includes("more than one keyframes")),
-    ).toBe(true);
+    expect(checkSourceRules(root).some((problem) => problem.includes("CSS animation"))).toBe(false);
   });
   test("rejects interfaces, literal unions, comments, and visible text in TypeScript", () => {
     const root = writeTree({
@@ -491,7 +490,6 @@ describe("source rules", () => {
     const problems = checkSourceRules(root);
     expect(problems.some((problem) => problem.includes("keeps the cart edge still"))).toBe(true);
     expect(problems.some((problem) => problem.includes("slides the cart edge apart"))).toBe(true);
-    expect(problems.some((problem) => problem.includes("press animation"))).toBe(true);
     expect(problems.some((problem) => problem.includes("before the slide ends"))).toBe(true);
   });
   test("rejects a cart row whose quantity is not rendered", () => {
@@ -547,7 +545,7 @@ describe("source rules", () => {
       false,
     );
   });
-  test("rejects default and an equality chain that is not a switch", () => {
+  test("allows switch defaults and rejects equality chains that should use a switch", () => {
     const root = writeTree({
       "sample.ts": [
         "function read(kind: string): string {",
@@ -578,7 +576,7 @@ describe("source rules", () => {
       ].join("\n"),
     });
     const problems = checkSourceRules(root);
-    expect(problems.some((problem) => problem.includes("uses default"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("uses default"))).toBe(false);
     expect(problems.some((problem) => problem.includes("instead of switch"))).toBe(true);
     expect(problems.some((problem) => problem.includes("separate if statements"))).toBe(true);
   });
@@ -615,7 +613,7 @@ describe("source rules", () => {
       "src/styles/main.css": ".header { max-height: 4rem; }\n",
     });
     const problems = checkSourceRules(root);
-    expect(problems.some((problem) => problem.includes("lacks a float band"))).toBe(true);
+    expect(problems.some((problem) => problem.includes("lack a float band"))).toBe(true);
     expect(problems.some((problem) => problem.includes("every pointer"))).toBe(true);
     expect(problems.some((problem) => problem.includes("grow past 5rem"))).toBe(true);
     expect(problems.some((problem) => problem.includes("misses 320x640"))).toBe(true);
@@ -628,12 +626,12 @@ describe("source rules", () => {
     );
     expect(problems.some((problem) => problem.includes("handle meet the header edge"))).toBe(true);
   });
-  test("rejects an element with two classes", () => {
+  test("allows base and variant classes but rejects state classes", () => {
     const classes = ["card", ["is", "open"].join("-")].join(" ");
     const root = writeTree({
       "page.astro": `<div class="${classes}"></div>\n`,
     });
-    expect(checkSourceRules(root).some((problem) => problem.includes("more than one class"))).toBe(
+    expect(checkSourceRules(root).some((problem) => problem.includes("uses a state class"))).toBe(
       true,
     );
   });

@@ -1,11 +1,17 @@
 ---
-import { copy } from "#source/copy.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
 import { applyStoreCopyTokens, store } from "#source/store.ts";
 
 const instagramHandleLabel = applyStoreCopyTokens(
   copy.text.instagramHandleTemplate,
 );
-const instagramLinkAriaLabel = `${instagramHandleLabel}, ${copy.text.instagramLabel}`;
+const instagramLinkAriaLabel = formatCopyText(
+  copy.text.instagramHandleAriaLabelTemplate,
+  {
+    handle: instagramHandleLabel,
+    instagramLabel: copy.text.instagramLabel,
+  },
+);
 ---
 <a
   aria-label={instagramLinkAriaLabel}
@@ -18,7 +24,7 @@ const instagramLinkAriaLabel = `${instagramHandleLabel}, ${copy.text.instagramLa
 </a>
 <style>
   .brand-handle {
-    color: var(--color-accent);
+    color: var(--color-text-accent-strong);
     display: inline-flex;
     font-size: var(--brand-handle-font-size, 0.6875rem);
     font-weight: 800;
@@ -37,9 +43,8 @@ const instagramLinkAriaLabel = `${instagramHandleLabel}, ${copy.text.instagramLa
 
   @media (max-width: 42.5rem) {
     .brand-handle {
-      align-items: center;
       max-width: calc(100% - 2.75rem);
-      min-height: 2.75rem;
+      min-height: 0;
     }
   }
 </style>

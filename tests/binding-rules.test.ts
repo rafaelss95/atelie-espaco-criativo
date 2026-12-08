@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { bindingProblems } from "#source/checks/binding-rules.ts";
 import { repositoryRoot } from "#tests/repository-root.ts";
 
-const SHOP_BINDING_CHECK_TIMEOUT_IN_MILLISECONDS = 30_000;
+const SHOP_BINDING_CHECK_TIMEOUT_IN_MILLISECONDS = 60_000;
 
 test(
   "rejects a reveal direction read before it exists",

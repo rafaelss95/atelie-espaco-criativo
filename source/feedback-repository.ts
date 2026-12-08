@@ -2,11 +2,11 @@ import { simulateApiRequest } from "#source/api.ts";
 
 export type FeedbackRecord = {
   city: string;
+  countryDivision: string;
   name: string;
   productName: string;
   quantity: number;
   rating: number;
-  countryDivision: string;
   text: string;
 };
 

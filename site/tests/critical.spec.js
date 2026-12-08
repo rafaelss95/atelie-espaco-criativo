@@ -71,7 +71,7 @@ test("the cart still opens after a real catalog navigation", async ({ page }) =>
 });
 
 test("the cart badge stays visible while the count updates", async ({ page }) => {
-  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  await page.goto("/produtos/kit-festa-luxo-meninas");
   await page.getByLabel("Nome").fill("Helena");
   await page.getByText("Menina", { exact: true }).click();
   await page.getByText("25", { exact: true }).click();
@@ -204,7 +204,7 @@ test("the cart close button stays flat, large, and readable", async ({ page }, i
 });
 
 test("adding a kit from the product fills the cart drawer", async ({ page }) => {
-  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  await page.goto("/produtos/kit-festa-luxo-meninas");
   await page.getByLabel("Nome").fill("Helena");
   await page.getByText("Menina", { exact: true }).click();
   await page.getByText("25", { exact: true }).click();
@@ -230,7 +230,7 @@ test("adding a kit from the product fills the cart drawer", async ({ page }) => 
 });
 
 test("undoing a cleared cart restores the badge and leaves the order visible", async ({ page }) => {
-  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  await page.goto("/produtos/kit-festa-luxo-meninas");
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   const opener = page.getByRole("button", { name: "Abrir carrinho" }).first();
   await expect(opener).toContainText("1");
@@ -258,7 +258,7 @@ test("the first add click counts right after the product loads", async ({ page }
   const loaded = page.waitForFunction(() => window.__atelieOrdersReady === true);
   await Promise.all([
     loaded,
-    page.goto("/produtos/kit-festa-luxo-meninas.html", { waitUntil: "commit" }),
+    page.goto("/produtos/kit-festa-luxo-meninas", { waitUntil: "commit" }),
   ]);
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   await expect(page.getByRole("button", { name: /Abrir carrinho/ }).first()).toContainText("1");
@@ -271,7 +271,7 @@ test("the first add click still counts with reduced motion", async ({ page }, in
   const loaded = page.waitForFunction(() => window.__atelieOrdersReady === true);
   await Promise.all([
     loaded,
-    page.goto("/produtos/kit-festa-luxo-meninas.html", { waitUntil: "commit" }),
+    page.goto("/produtos/kit-festa-luxo-meninas", { waitUntil: "commit" }),
   ]);
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   await expect(page.getByRole("button", { name: /Abrir carrinho/ }).first()).toContainText("1");
@@ -280,7 +280,7 @@ test("the first add click still counts with reduced motion", async ({ page }, in
 test("removing a cart row shows the same undo toast", async ({ page }, information) => {
   const width = information.project.use.viewport?.width ?? 0;
   test.skip(!cartViewport(width), "390 or 1280");
-  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  await page.goto("/produtos/kit-festa-luxo-meninas");
   const buy = page.getByRole("button", { name: /Adicionar ao carrinho/ });
   await buy.click();
   const autoCart = page.getByRole("dialog", { name: "Carrinho" });
@@ -307,7 +307,7 @@ test("removing a cart row shows the same undo toast", async ({ page }, informati
 });
 
 test("the cart opens from a direct product visit", async ({ page }) => {
-  await page.goto("/produtos/kit-sacolinhas-meninas.html");
+  await page.goto("/produtos/kit-sacolinhas-meninas");
   await page.getByRole("button", { name: "Abrir carrinho" }).first().click();
   await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeVisible();
 });

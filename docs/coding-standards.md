@@ -57,11 +57,9 @@ Each new exception must identify the runtime or component boundary that prevents
 
 Use `rem` for lengths, including borders. Do not use `px` or `em`.
 
-One font. One button animation.
+Use one font family throughout the site. Choose animation behavior by interaction and respect reduced-motion preferences.
 
-Define `@keyframes` for every animation name. The four process steps keep their keyframes.
-
-A chosen color uses a selection animation that `prefers-reduced-motion` turns off.
+Define `@keyframes` for every animation name. Keep the named sequences that animate the illustrated actions in the process steps.
 
 Use `cursor: not-allowed` on `button:disabled` and `[aria-disabled="true"]`.
 
@@ -89,29 +87,21 @@ Image file names do not contain `atelie`. The share image is `open-graph.png`.
 
 The side button opens the cart and stays centered on the right edge. It does not cover the top button, WhatsApp, or the catalog button. Its icon lifts on hover and focus, using only transform and opacity for 0.2s. Adding an item bumps the icon and the counter. The click box stays still.
 
-The slate text is a palette item under the other pieces, with a gray background and a dotted border. It reaches the board only when it is dragged there.
+Keep the cart, theme, catalog filters, product customization, and page scripts working across route navigation. Avoid a theme flash.
 
-Show the light and dark label on a wide screen.
+Controls that expose a tooltip use `pointer-events: none` on the tooltip layer. Keep the hover target under the pointer while the tooltip is visible.
 
-A destructive action shows a toast with undo.
+An FAQ item reacts to hover and keyboard focus. `prefers-reduced-motion` disables nonessential motion.
 
-Reveal each element once. Do not hide it again when it leaves the screen.
+The catalog filter is stored in the Portuguese `filtro` query parameter and restored on page load.
 
-A frequent question reacts to hover and keyboard focus, and `prefers-reduced-motion` turns that motion off.
-
-Tooltip layers use `pointer-events: none`, and the hover target does not move out from under the pointer.
-
-Navigate between pages with Astro view transitions. Prefetch links. Keep the cart, the theme, and the page scripts working, and do not flash the theme.
-
-A chosen color plays a visible animation on every click.
-
-A catalog choice or `?genero=` preselects that gender on the kit. Without a choice, keep the current default.
-
-Place the name and age fields on one row. The name is wider than the age.
+Product and feedback data come through their repository APIs. The current repositories return inline data to simulate those APIs.
 
 ## Checks
 
 `npm run check` runs oxlint, oxfmt, the TypeScript compiler, the sort check, the source rules, the tests, and the commit subject check.
+
+Run `npm run verify` before handing off a change. It runs the full project checks and the Playwright browser suite. For a reported UI regression, add a Playwright test that reproduces the behavior and keep it in the browser suite. After changing visible layout or interaction, inspect the affected page in a browser at the relevant viewport and theme. Check both themes when the changed styles are shared. Review the browser console and the final diff. Do not ask the user to verify routine fixes. If a browser check cannot run, report the blocker and do not claim visual verification.
 
 CI runs the Playwright suite with `npm run test:browser`.
 
@@ -129,7 +119,7 @@ Name variables, functions, methods, properties, and classes in the positive. Inv
 
 Playwright tests use `getByRole`, `getByLabel`, and `getByText`. Drive the page with clicks, keys, dragging, and hover. A test may read `getAnimations()`, `getComputedStyle()`, `scrollWidth`, `clientWidth`, or `getBoundingClientRect()` to check motion or layout. It may not use that read to click, dispatch an event, or change state.
 
-On a narrow screen the header is one row, at most 5rem tall. The logo and the studio name sit on the left. The menu, Shopee, the cart, the theme switch, and WhatsApp sit on the right in that order, on the same vertical center. The @ handle hides when the row needs the room. Those controls stay visible, do not wrap, and do not overlap. The theme switch has no background, border, or extra box around the track. The label stays available on a wide screen, and the accessible name stays on every screen. The hero stays inside the viewport. The side cart, the WhatsApp button, and the catalog button do not cover that hero. A floating control sits above the footer. Its label opens only for a fine pointer that can hover, and a tap keeps the control the same width.
+On a narrow screen the header is one row, at most 5rem tall. The logo and studio name sit on the left. The menu, theme switch, cart, Shopee, and WhatsApp sit on the right in that order, centered vertically. The @ handle hides when the row needs the room. Those controls stay visible, do not wrap, and do not overlap. The theme switch has no extra box around its track. Its accessible name stays available on every screen. The hero stays inside the viewport. The side cart, the WhatsApp button, and the catalog button do not cover that hero. A floating control sits above the footer. Its label opens only for a fine pointer that can hover, and a tap keeps the control the same width.
 
 The cart edge rides the left side of the cart panel. Opening and closing share `--cart-slide-duration` and `--cart-slide-easing` on the same transform. The closing state stays until that transform transition ends.
 
@@ -149,7 +139,7 @@ An internal `href` starts with `/`. External links stay absolute. A `href` has n
 
 An element has an `id` only when it is the skip link target `content`, or when a `for`, `aria-controls`, `aria-labelledby`, `aria-describedby`, or `aria-errormessage` attribute points at it. Every other hook is `data-part`. Scripts find it with `querySelector`.
 
-An element has one class. A state or a variant is a data attribute, such as `data-open` or `data-tone`, not a second class and not an `is-` or `has-` class.
+Represent interactive state with data attributes, such as `data-open` or `data-tone`, not an `is-` or `has-` class. Base and variant classes may be combined when that improves component styling.
 
 ## Automated conventions
 
@@ -168,35 +158,38 @@ These checks complement the prose rules above. They run in `npm run check:source
 
 ## Guardrails
 
-| Rule                                                                                                                | Check                                  |
-| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| A disabled control has a reason, and pages pass markup, link, metadata, and size checks                             | `source/checks/accessibility-rules.ts` |
-| Astro `:global` escapes are limited to approved component and runtime boundaries                                    | `source/checks/global-rules.ts`        |
-| Every disabled button computes cursor not-allowed, including the element under the pointer                          | `site/tests/accessibility.spec.js`     |
-| Custom properties in each style rule are alphabetical                                                               | `source/checks/css-order-rules.ts`     |
-| Properties are alphabetical only where the order does not change the computed style                                 | `source/checks/css-order-rules.ts`     |
-| Equality on one value is a switch without default, and exclusive tests use else if                                  | `source/checks/control-flow-rules.ts`  |
-| A numeric constant names its concept and, for a duration or size, its unit                                          | `source/checks/quantity-rules.ts`      |
-| A function body has no blank line inside it, and the formatter does not put one back                                | `source/checks/blank-line-rules.ts`    |
-| Recommended oxlint categories and plugins stay on, and a rule set to off has a written reason                       | `source/checks/oxlint-rules.ts`        |
-| A number other than 0, 1, -1, an array index, an enum value, or a named const initializer is a named constant       | `.oxlintrc.json`                       |
-| Accessible Playwright actions                                                                                       | `source/checks/playwright-rules.ts`    |
-| Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js`     |
-| A phone header is one row of at most 5rem, with five controls on one vertical center                                | `site/tests/mobile-layout.spec.js`     |
-| Floating controls stay above the footer and do not grow on a tap                                                    | `site/tests/mobile-layout.spec.js`     |
-| CSS keeps one blank line between sibling rules and at-rules, and Oxfmt does not format those files                  | `source/checks/css-spacing-rules.ts`   |
-| Astro files are formatted and `format:check` fails when one is not                                                  | `scripts/format-astro.ts`              |
-| Absent values are `null`, object types are named, and consecutive `const` declarations stay together                | `source/checks/value-rules.ts`         |
-| Internal hrefs are root-relative and only the skip link uses `#content`                                             | `source/checks/href-rules.ts`          |
-| An id is the skip link target or the target of a label or aria reference, and scripts use querySelector             | `source/checks/identifier-rules.ts`    |
-| An element has one class, and a state is a data attribute instead of an is- or has- class                           | `source/checks/class-rules.ts`         |
-| The cart edge shares the panel slide and keeps the closing state until the transition ends                          | `source/checks/cart-motion-rules.ts`   |
-| Opening and closing keep the cart edge a constant distance from the panel                                           | `site/tests/cart-motion.spec.js`       |
-| The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`     |
-| Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`     |
-| Every page keeps one phone header row, clear floats, and 2.75rem targets across the listed viewports                | `site/tests/responsive.spec.js`        |
-| The float band, the fine-pointer label, and the responsive viewports stay in the source                             | `source/checks/layout-rules.ts`        |
-| Floats stay clear of content, questions match their section, and the bow and handle stay inside                     | `source/checks/layout-rules.ts`        |
+| Rule                                                                                                                | Check                                     |
+| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| A disabled control has a reason, and pages pass markup, link, metadata, and size checks                             | `source/checks/accessibility-rules.ts`    |
+| Astro `:global` escapes are limited to approved component and runtime boundaries                                    | `source/checks/global-rules.ts`           |
+| Literal visible markup text and text-bearing attributes use `source/copy.ts`                                        | `source/checks/markup-rules.ts`           |
+| Copy text is not concatenated or interpolated, and uses a parameterized `source/copy.ts` key                        | `source/checks/copy-composition-rules.ts` |
+| Every `source/copy.ts` text key has a source reference, including static key maps                                   | `source/checks/copy-reference-rules.ts`   |
+| Every disabled button computes cursor not-allowed, including the element under the pointer                          | `site/tests/accessibility.spec.js`        |
+| Custom properties in each style rule are alphabetical                                                               | `source/checks/css-order-rules.ts`        |
+| Properties are alphabetical only where the order does not change the computed style                                 | `source/checks/css-order-rules.ts`        |
+| Equality on one value is a switch without default, and exclusive tests use else if                                  | `source/checks/control-flow-rules.ts`     |
+| A numeric constant names its concept and, for a duration or size, its unit                                          | `source/checks/quantity-rules.ts`         |
+| A function body has no blank line inside it, and the formatter does not put one back                                | `source/checks/blank-line-rules.ts`       |
+| Recommended oxlint categories and plugins stay on, and a rule set to off has a written reason                       | `source/checks/oxlint-rules.ts`           |
+| A number other than 0, 1, -1, an array index, an enum value, or a named const initializer is a named constant       | `.oxlintrc.json`                          |
+| Accessible Playwright actions                                                                                       | `source/checks/playwright-rules.ts`       |
+| Phone layout has no horizontal overflow, no header overlap, no empty control, and touch targets of at least 2.75rem | `site/tests/mobile-layout.spec.js`        |
+| A phone header is one row of at most 5rem, with five controls on one vertical center                                | `site/tests/mobile-layout.spec.js`        |
+| Floating controls stay above the footer and do not grow on a tap                                                    | `site/tests/mobile-layout.spec.js`        |
+| CSS keeps one blank line between sibling rules and at-rules, and Oxfmt does not format those files                  | `source/checks/css-spacing-rules.ts`      |
+| Astro files are formatted and `format:check` fails when one is not                                                  | `scripts/format-astro.ts`                 |
+| Absent values are `null`, object types are named, and consecutive `const` declarations stay together                | `source/checks/value-rules.ts`            |
+| Internal hrefs are root-relative and only the skip link uses `#content`                                             | `source/checks/href-rules.ts`             |
+| An id is the skip link target or the target of a label or aria reference, and scripts use querySelector             | `source/checks/identifier-rules.ts`       |
+| A state is a data attribute instead of an is- or has- class                                                         | `source/checks/class-rules.ts`            |
+| The cart edge shares the panel slide and keeps the closing state until the transition ends                          | `source/checks/cart-motion-rules.ts`      |
+| Opening and closing keep the cart edge a constant distance from the panel                                           | `site/tests/cart-motion.spec.js`          |
+| The theme switch paints only its track                                                                              | `site/tests/mobile-layout.spec.js`        |
+| Saved pictures of the home, the catalog, and a product                                                              | `site/tests/mobile-layout.spec.js`        |
+| Every page keeps one phone header row, clear floats, and 2.75rem targets across the listed viewports                | `site/tests/responsive.spec.js`           |
+| The float band, the fine-pointer label, and the responsive viewports stay in the source                             | `source/checks/layout-rules.ts`           |
+| Floats stay clear of content, questions match their section, and the bow and handle stay inside                     | `source/checks/layout-rules.ts`           |
 
 ## Dependencies and commits
 

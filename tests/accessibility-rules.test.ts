@@ -126,6 +126,34 @@ test("rejects weak metadata, invented linked data, broken links, and a large pag
   expect(problems.some((problem) => problem.includes("sitemap"))).toBe(true);
 });
 
+test("handles noindex pages with missing metadata without adding them to the sitemap", async () => {
+  const root = writeTree({
+    "campaign.html": [
+      "<!doctype html>",
+      '<html lang="en">',
+      "<head>",
+      '<meta name="robots" content="noindex">',
+      "<title></title>",
+      '<meta name="description" content="Short">',
+      `<link rel="canonical" href="${origin}/different">`,
+      '<meta property="og:image">',
+      "</head>",
+      '<body><img src="/missing.png"><a href="/missing">Missing</a></body>',
+      "</html>",
+    ].join(""),
+    "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,
+    "sitemap.xml": `<urlset><loc>${origin}/campaign</loc></urlset>`,
+  });
+  const problems = await documentProblems(root, readStatus);
+  expect(problems.some((problem) => problem.includes("needs a title"))).toBe(true);
+  expect(problems.some((problem) => problem.includes("needs a description"))).toBe(true);
+  expect(problems.some((problem) => problem.includes("must have one h1"))).toBe(true);
+  expect(problems.some((problem) => problem.includes("needs an absolute og:image"))).toBe(true);
+  expect(problems.some((problem) => problem.includes("without alt"))).toBe(true);
+  expect(problems.some((problem) => problem.includes("canonical does not match"))).toBe(false);
+  expect(problems.some((problem) => problem.includes("sitemap is missing"))).toBe(false);
+});
+
 function pageHtml(page: PageFields): string {
   const links = page.links.map((href) => `<a href="${href}">Open</a>`).join("");
   const heading = page.heading.length === 0 ? "" : `<h1>${page.heading}</h1>`;

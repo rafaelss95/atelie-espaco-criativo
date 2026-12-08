@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import Button from "#components/Button.astro";
 import Header from "#components/Header.astro";
 import MobileFloatChrome from "#components/MobileFloatChrome.astro";
 import CartPanel from "#components/CartPanel.astro";
@@ -8,40 +7,32 @@ import Footer from "#components/Footer.astro";
 import ProductCard from "#components/ProductCard.astro";
 import CatalogFilterIcon from "#components/CatalogFilterIcon.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
-import ProductCatalogPriceOffer from "#components/ProductCatalogPriceOffer.astro";
+import ProductPriceOffer from "#components/ProductPriceOffer.astro";
+import ProductSpecList from "#components/ProductSpecList.astro";
+import { ProductPriceOfferVariant } from "#source/product-price-offer-variant.ts";
 import { CatalogCategoryId } from "#source/catalog-categories.ts";
 import { catalogProductCardCount } from "#source/catalog.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
 import ProductSpecListItem from "#components/ProductSpecListItem.astro";
 import ProductTag from "#components/ProductTag.astro";
-import { copy } from "#source/copy.ts";
+import { copy, formatCopyText } from "#source/copy.ts";
 import { HeadingLevel } from "#source/heading-level.ts";
-import { whatsappMeHref } from "#source/store.ts";
 import Pill from "#components/Pill.astro";
 import SparkleIcon from "#components/SparkleIcon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import Section from "#components/Section.astro";
 import CatalogFilterBar from "#components/CatalogFilterBar.astro";
 import ToTopButton from "#components/ToTopButton.astro";
+import StarIcon from "#components/StarIcon.astro";
+import WhatsAppShareLink from "#components/WhatsAppShareLink.astro";
+import BackLink from "#components/BackLink.astro";
+import { whatsappMeHref } from "#source/store.ts";
 
-function filterChipParts(label: string) {
-  const spaceIndex = label.indexOf(" ");
-  if (spaceIndex === -1) {
-    return { icon: "", text: label };
-  }
-  return {
-    icon: label.slice(0, spaceIndex),
-    text: label.slice(spaceIndex + 1),
-  };
-}
-
-const birthdayFilter = filterChipParts(copy.text.birthdayCategoryFilter);
-const baptismFilter = filterChipParts(copy.text.baptismCategoryFilter);
-const genderRevealFilter = filterChipParts(
-  copy.text.genderRevealCategoryFilter,
-);
-const assemblyFilter = filterChipParts(copy.text.assemblyKitCategoryFilter);
-const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
+const birthdayFilter = copy.text.birthdayCategoryFilter;
+const baptismFilter = copy.text.baptismCategoryFilter;
+const genderRevealFilter = copy.text.genderRevealCategoryFilter;
+const assemblyFilter = copy.text.assemblyKitCategoryFilter;
+const keepsakesFilter = copy.text.keepsakesCategoryFilter;
 ---
 <ShopLayout
   canonical={copy.pages.catalog.canonical}
@@ -57,6 +48,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
   <Header catalogIsCurrent />
   <main class="wrap" id="content">
     <Section class="products-section" data-animate="" data-part="products">
+      <BackLink href="/" label={copy.text.homeLinkLabel} />
       <SectionHeading
         heading={copy.text.catalogNavLabel}
         headingLevel={HeadingLevel.H1}
@@ -71,54 +63,51 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           dataFilter="todos"
           icon={CatalogFilterIcon}
           interactive
-          label={
-            copy.text.filterAllProductsShort +
-            " (" +
-            catalogProductCardCount +
-            ")"
-          }
+          label={formatCopyText(copy.text.allFilterLabelWithCount, {
+            count: catalogProductCardCount,
+          })}
           selected
         />
         <Pill
           dataFilter="aniversario"
           icon={CatalogFilterIcon}
           interactive
-          label={birthdayFilter.text}
+          label={birthdayFilter}
         />
         <Pill
           dataFilter="batizado"
           icon={CatalogFilterIcon}
           interactive
-          label={baptismFilter.text}
+          label={baptismFilter}
         />
         <Pill
           dataFilter="cha-revelacao"
           icon={CatalogFilterIcon}
           interactive
-          label={genderRevealFilter.text}
+          label={genderRevealFilter}
         />
         <Pill
           dataFilter="kit-montagem"
           icon={CatalogFilterIcon}
           interactive
-          label={assemblyFilter.text}
+          label={assemblyFilter}
         />
         <Pill
           dataFilter={CatalogCategoryId.KEEPSAKES}
           icon={CatalogFilterIcon}
           interactive
-          label={keepsakesFilter.text}
+          label={keepsakesFilter}
         />
       </CatalogFilterBar>
       <div class="products-grid">
         <ProductCard
           class="product-card"
           data-category="aniversario"
-          data-page="produtos/kit-festa-luxo-meninas.html?genero=meninas"
+          data-page="produtos/kit-festa-luxo-meninas?genero=menina"
           data-part="girls-luxury-kit"
         >
           <div class="product-thumb" data-theme="girls">
-            <ProductTag label={copy.text.mostOrderedBadge} />
+            <ProductTag icon={StarIcon} label={copy.text.mostOrderedBadge} />
             <Image
               alt={copy.text.luxuryBoxIllustrationAlt}
               class="product-art"
@@ -132,24 +121,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-festa-luxo-meninas.html?genero=meninas">
+                <a href="/produtos/kit-festa-luxo-meninas?genero=menina">
                   {copy.text.luxuryPartyKitTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/kit-festa-luxo-meninas.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/kit-festa-luxo-meninas" />
               </p>
               <p class="product-description">
                 {copy.pages["kit-festa-luxo-meninas"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.luxuryPartyKitIncludesDetail}
                   label={copy.text.includesLabel}
@@ -162,16 +144,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.luxuryPartyKitFinishingDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.girlsLuxuryKit}
                 productId="girlsLuxuryKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/kit-festa-luxo-meninas.html?genero=meninas"
+                href="/produtos/kit-festa-luxo-meninas?genero=menina"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -181,7 +164,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category="aniversario"
-          data-page="produtos/kit-sacolinhas-meninas.html?genero=meninas"
+          data-page="produtos/kit-sacolinhas-meninas?genero=menina"
           data-part="girls-bags-kit"
         >
           <div class="product-thumb" data-theme="girls">
@@ -198,24 +181,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-sacolinhas-meninas.html?genero=meninas">
+                <a href="/produtos/kit-sacolinhas-meninas?genero=menina">
                   {copy.text.partyBagsKitTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/kit-sacolinhas-meninas.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/kit-sacolinhas-meninas" />
               </p>
               <p class="product-description">
                 {copy.pages["kit-sacolinhas-meninas"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.partyBagsIncludesDetail}
                   label={copy.text.includesLabel}
@@ -228,16 +204,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.partyBagsDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.girlsBagsKit}
                 productId="girlsBagsKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/kit-sacolinhas-meninas.html?genero=meninas"
+                href="/produtos/kit-sacolinhas-meninas?genero=menina"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -247,11 +224,11 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category="aniversario"
-          data-page="produtos/kit-festa-aventura-meninos.html?genero=meninos"
+          data-page="produtos/kit-festa-aventura-meninos?genero=menino"
           data-part="boys-adventure-kit"
         >
           <div class="product-thumb" data-theme="boys">
-            <ProductTag label={copy.text.featuredBadge} />
+            <ProductTag icon={StarIcon} label={copy.text.featuredBadge} />
             <Image
               alt={copy.text.superPartyKitImageAlt}
               class="product-art"
@@ -265,24 +242,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-festa-aventura-meninos.html?genero=meninos">
+                <a href="/produtos/kit-festa-aventura-meninos?genero=menino">
                   {copy.text.adventurePartyKitTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/kit-festa-aventura-meninos.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/kit-festa-aventura-meninos" />
               </p>
               <p class="product-description">
                 {copy.pages["kit-festa-aventura-meninos"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.adventurePartyKitIncludesDetail}
                   label={copy.text.includesLabel}
@@ -295,16 +265,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.adventurePartyKitDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.boysAdventureKit}
                 productId="boysAdventureKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/kit-festa-aventura-meninos.html?genero=meninos"
+                href="/produtos/kit-festa-aventura-meninos?genero=menino"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -314,7 +285,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category="aniversario"
-          data-page="produtos/combo-mesa-meninos.html?genero=meninos"
+          data-page="produtos/combo-mesa-meninos?genero=menino"
           data-part="boys-table-combo"
         >
           <div class="product-thumb" data-theme="boys">
@@ -331,24 +302,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/combo-mesa-meninos.html?genero=meninos">
+                <a href="/produtos/combo-mesa-meninos?genero=menino">
                   {copy.text.cakeTableComboTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/combo-mesa-meninos.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/combo-mesa-meninos" />
               </p>
               <p class="product-description">
                 {copy.pages["combo-mesa-meninos"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.cakeTableComboFinishingDetail}
                   label={copy.text.includesLabel}
@@ -361,16 +325,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.cakeTableComboDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.boysTableCombo}
                 productId="boysTableCombo"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/combo-mesa-meninos.html?genero=meninos"
+                href="/produtos/combo-mesa-meninos?genero=menino"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -380,7 +345,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category="batizado"
-          data-page="produtos/kit-lembrancinhas-batizado.html"
+          data-page="produtos/kit-lembrancinhas-batizado"
           data-part="baptism-favors-kit"
         >
           <div class="product-thumb" data-theme="baptism">
@@ -397,24 +362,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-lembrancinhas-batizado.html">
+                <a href="/produtos/kit-lembrancinhas-batizado">
                   {copy.text.baptismKeepsakesTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/kit-lembrancinhas-batizado.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/kit-lembrancinhas-batizado" />
               </p>
               <p class="product-description">
                 {copy.pages["kit-lembrancinhas-batizado"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.baptismKeepsakesFinishingDetail}
                   label={copy.text.includesLabel}
@@ -427,16 +385,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.baptismKeepsakesDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.baptismFavorsKit}
                 productId="baptismFavorsKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/kit-lembrancinhas-batizado.html"
+                href="/produtos/kit-lembrancinhas-batizado"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -446,7 +405,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category="batizado"
-          data-page="produtos/caixa-padrinhos-batizado.html"
+          data-page="produtos/caixa-padrinhos-batizado"
           data-part="baptism-godparents-box"
         >
           <div class="product-thumb" data-theme="baptism">
@@ -463,24 +422,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/caixa-padrinhos-batizado.html">
+                <a href="/produtos/caixa-padrinhos-batizado">
                   {copy.text.godparentInvitationBoxTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/caixa-padrinhos-batizado.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/caixa-padrinhos-batizado" />
               </p>
               <p class="product-description">
                 {copy.pages["caixa-padrinhos-batizado"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.godparentBoxIncludesDetail}
                   label={copy.text.includesLabel}
@@ -493,16 +445,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.godparentBoxDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.baptismGodparentsBox}
                 productId="baptismGodparentsBox"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/caixa-padrinhos-batizado.html"
+                href="/produtos/caixa-padrinhos-batizado"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -512,7 +465,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category="cha-revelacao"
-          data-page="produtos/kit-cha-revelacao.html"
+          data-page="produtos/kit-cha-revelacao"
           data-part="gender-reveal-kit"
         >
           <div class="product-thumb" data-theme="gender-reveal">
@@ -529,24 +482,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-cha-revelacao.html">
+                <a href="/produtos/kit-cha-revelacao">
                   {copy.text.genderRevealBearsKitTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/kit-cha-revelacao.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/kit-cha-revelacao" />
               </p>
               <p class="product-description">
                 {copy.pages["kit-cha-revelacao"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.genderRevealBearsFinishingDetail}
                   label={copy.text.includesLabel}
@@ -559,17 +505,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.genderRevealBearsDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.genderRevealKit}
                 productId="genderRevealKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/kit-cha-revelacao.html"
-              >
+              <a class="button-buy-whatsapp" href="/produtos/kit-cha-revelacao">
                 {copy.text.chooseKitButton}
               </a>
             </div>
@@ -578,7 +522,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category="kit-montagem"
-          data-page="produtos/kit-montagem-facil.html"
+          data-page="produtos/kit-montagem-facil"
           data-part="easy-assembly-kit"
         >
           <div class="product-thumb" data-theme="kit">
@@ -595,24 +539,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-montagem-facil.html">
+                <a href="/produtos/kit-montagem-facil">
                   {copy.text.easyAssemblyKitTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/kit-montagem-facil.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/kit-montagem-facil" />
               </p>
               <p class="product-description">
                 {copy.pages["kit-montagem-facil"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.easyAssemblyKitIncludesDetail}
                   label={copy.text.includesLabel}
@@ -625,16 +562,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.easyAssemblyKitDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.easyAssemblyKit}
                 productId="easyAssemblyKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/kit-montagem-facil.html"
+                href="/produtos/kit-montagem-facil"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -644,7 +582,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category="kit-montagem"
-          data-page="produtos/super-kit-festa.html"
+          data-page="produtos/super-kit-festa"
           data-part="super-party-kit"
         >
           <div class="product-thumb" data-theme="kit">
@@ -661,24 +599,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/super-kit-festa.html">
+                <a href="/produtos/super-kit-festa">
                   {copy.text.superPartyKitTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/super-kit-festa.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/super-kit-festa" />
               </p>
               <p class="product-description">
                 {copy.text.superPartyKitDescription}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.superPartyKitPiecesAverage}
                   label={copy.text.includesLabel}
@@ -699,17 +630,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                     {copy.text.whatsappWord}
                   </a>
                 </li>
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.superPartyKit}
                 productId="superPartyKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/super-kit-festa.html"
-              >
+              <a class="button-buy-whatsapp" href="/produtos/super-kit-festa">
                 {copy.text.chooseKitButton}
               </a>
             </div>
@@ -718,7 +647,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
-          data-page="produtos/kit-cineminha.html"
+          data-page="produtos/kit-cineminha"
           data-part="mini-cinema-kit"
         >
           <div class="product-thumb" data-theme="kit">
@@ -735,24 +664,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-cineminha.html">
+                <a href="/produtos/kit-cineminha">
                   {copy.text.movieNightKitTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/kit-cineminha.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/kit-cineminha" />
               </p>
               <p class="product-description">
                 {copy.pages["kit-cineminha"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.movieNightKitIncludesDetail}
                   label={copy.text.includesLabel}
@@ -765,17 +687,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.movieNightKitDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.miniCinemaKit}
                 productId="miniCinemaKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/kit-cineminha.html"
-              >
+              <a class="button-buy-whatsapp" href="/produtos/kit-cineminha">
                 {copy.text.chooseKitButton}
               </a>
             </div>
@@ -784,7 +704,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
-          data-page="produtos/saquinho-ziplock.html?genero=meninas"
+          data-page="produtos/saquinho-ziplock?genero=menina"
           data-part="ziplock-bag"
         >
           <div class="product-thumb" data-theme="girls">
@@ -801,24 +721,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/saquinho-ziplock.html?genero=meninas">
+                <a href="/produtos/saquinho-ziplock?genero=menina">
                   {copy.text.ziplockBagLabel}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/saquinho-ziplock.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/saquinho-ziplock" />
               </p>
               <p class="product-description">
                 {copy.text.ziplockBagDescription}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.ziplockBagIncludesDetail}
                   label={copy.text.includesLabel}
@@ -831,16 +744,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.ziplockBagDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.ziplockBag}
                 productId="ziplockBag"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/saquinho-ziplock.html?genero=meninas"
+                href="/produtos/saquinho-ziplock?genero=menina"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -850,7 +764,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
-          data-page="produtos/lousa-magica.html?genero=meninos"
+          data-page="produtos/lousa-magica?genero=menino"
           data-part="magic-slate"
         >
           <div class="product-thumb" data-theme="boys">
@@ -867,24 +781,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/lousa-magica.html?genero=meninos">
+                <a href="/produtos/lousa-magica?genero=menino">
                   {copy.text.magicSlateTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/lousa-magica.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/lousa-magica" />
               </p>
               <p class="product-description">
                 {copy.text.magicSlateDescription}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.magicSlateIncludesDetail}
                   label={copy.text.includesLabel}
@@ -897,16 +804,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.magicSlateDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.magicSlate}
                 productId="magicSlate"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/lousa-magica.html?genero=meninos"
+                href="/produtos/lousa-magica?genero=menino"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -916,7 +824,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
-          data-page="produtos/tubete.html"
+          data-page="produtos/tubete"
           data-part="party-tube"
         >
           <div class="product-thumb" data-theme="kit">
@@ -933,20 +841,13 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/tubete.html">{copy.text.tubeProductName}</a>
+                <a href="/produtos/tubete">{copy.text.tubeProductName}</a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/tubete.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/tubete" />
               </p>
               <p class="product-description">{copy.text.tubeDescription}</p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.tubeIncludesDetail}
                   label={copy.text.includesLabel}
@@ -959,14 +860,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.tubeDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.partyTube}
                 productId="partyTube"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
-              <a class="button-buy-whatsapp" href="/produtos/tubete.html">
+              <a class="button-buy-whatsapp" href="/produtos/tubete">
                 {copy.text.chooseKitButton}
               </a>
             </div>
@@ -975,7 +877,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
-          data-page="produtos/cofrinho.html"
+          data-page="produtos/cofrinho"
           data-part="piggy-bank"
         >
           <div class="product-thumb" data-theme="kit">
@@ -992,24 +894,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/cofrinho.html">
-                  {copy.text.piggyBankHeading}
-                </a>
+                <a href="/produtos/cofrinho">{copy.text.piggyBankHeading}</a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/cofrinho.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/cofrinho" />
               </p>
               <p class="product-description">
                 {copy.pages["cofrinho"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.piggyBankIncludesDetail}
                   label={copy.text.includesLabel}
@@ -1022,14 +915,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.piggyBankDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.piggyBank}
                 productId="piggyBank"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
-              <a class="button-buy-whatsapp" href="/produtos/cofrinho.html">
+              <a class="button-buy-whatsapp" href="/produtos/cofrinho">
                 {copy.text.chooseKitButton}
               </a>
             </div>
@@ -1038,7 +932,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
-          data-page="produtos/kit-de-colorir.html"
+          data-page="produtos/kit-de-colorir"
           data-part="coloring-kit"
         >
           <div class="product-thumb" data-theme="kit">
@@ -1055,24 +949,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-de-colorir.html">
+                <a href="/produtos/kit-de-colorir">
                   {copy.text.coloringKitHeading}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/kit-de-colorir.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/kit-de-colorir" />
               </p>
               <p class="product-description">
                 {copy.pages["kit-de-colorir"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.coloringKitIncludesDetail}
                   label={copy.text.includesLabel}
@@ -1085,17 +972,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.coloringKitPartyBagFillDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.coloringKit}
                 productId="coloringKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/kit-de-colorir.html"
-              >
+              <a class="button-buy-whatsapp" href="/produtos/kit-de-colorir">
                 {copy.text.chooseKitButton}
               </a>
             </div>
@@ -1104,7 +989,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
-          data-page="produtos/kit-diversao-balde.html?genero=meninos"
+          data-page="produtos/kit-diversao-balde?genero=menino"
           data-part="bucket-kit"
         >
           <div class="product-thumb" data-theme="boys">
@@ -1121,24 +1006,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/kit-diversao-balde.html?genero=meninos">
+                <a href="/produtos/kit-diversao-balde?genero=menino">
                   {copy.text.bucketFunKitTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/kit-diversao-balde.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/kit-diversao-balde" />
               </p>
               <p class="product-description">
                 {copy.text.bucketFunKitDescription}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.bucketFunKitIncludesDetail}
                   label={copy.text.includesLabel}
@@ -1151,16 +1029,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.bucketFunKitDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.bucketKit}
                 productId="bucketKit"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/kit-diversao-balde.html?genero=meninos"
+                href="/produtos/kit-diversao-balde?genero=menino"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -1170,7 +1049,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
-          data-page="produtos/caixinhas.html?genero=meninas"
+          data-page="produtos/caixinhas?genero=menina"
           data-part="small-boxes"
         >
           <div class="product-thumb" data-theme="girls">
@@ -1187,24 +1066,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/caixinhas.html?genero=meninas">
+                <a href="/produtos/caixinhas?genero=menina">
                   {copy.text.littleBoxesProductName}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/caixinhas.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/caixinhas" />
               </p>
               <p class="product-description">
                 {copy.text.littleBoxesDescription}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.littleBoxesIncludesDetail}
                   label={copy.text.includesLabel}
@@ -1217,16 +1089,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.littleBoxesDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.smallBoxes}
                 productId="smallBoxes"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
               <a
                 class="button-buy-whatsapp"
-                href="/produtos/caixinhas.html?genero=meninas"
+                href="/produtos/caixinhas?genero=menina"
               >
                 {copy.text.chooseKitButton}
               </a>
@@ -1236,7 +1109,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
         <ProductCard
           class="product-card"
           data-category={CatalogCategoryId.KEEPSAKES}
-          data-page="produtos/filtros-instagram.html"
+          data-page="produtos/filtros-instagram"
           data-part="instagram-filters"
         >
           <div class="product-thumb" data-theme="kit">
@@ -1253,24 +1126,17 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
           <div class="product-body">
             <div>
               <h2>
-                <a href="/produtos/filtros-instagram.html">
+                <a href="/produtos/filtros-instagram">
                   {copy.text.instagramFiltersTitle}
                 </a>
               </h2>
               <p class="product-link">
-                <Button
-                  dataKind="whatsapp"
-                  dataShare="/produtos/filtros-instagram.html"
-                  dataSlot="share"
-                  href={whatsappMeHref()}
-                >
-                  {copy.text.shareButton}
-                </Button>
+                <WhatsAppShareLink shareUrl="/produtos/filtros-instagram" />
               </p>
               <p class="product-description">
                 {copy.pages["filtros-instagram"].description}
               </p>
-              <ul class="product-specs">
+              <ProductSpecList>
                 <ProductSpecListItem
                   detail={copy.text.instagramFilterIncludesDetail}
                   label={copy.text.includesLabel}
@@ -1283,17 +1149,15 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
                   detail={copy.text.instagramFilterDifferentialDetail}
                   label={copy.text.differentialLabel}
                 />
-              </ul>
+              </ProductSpecList>
             </div>
             <div class="product-footer">
-              <ProductCatalogPriceOffer
+              <ProductPriceOffer
                 piecePriceInReais={piecePriceByProductId.instagramFilters}
                 productId="instagramFilters"
+                variant={ProductPriceOfferVariant.CATALOG}
               />
-              <a
-                class="button-buy-whatsapp"
-                href="/produtos/filtros-instagram.html"
-              >
+              <a class="button-buy-whatsapp" href="/produtos/filtros-instagram">
                 {copy.text.chooseKitButton}
               </a>
             </div>
@@ -1363,26 +1227,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
     font-weight: 600;
     line-height: 1.45;
     text-decoration: none;
-  }
-
-  .products-grid .product-specs {
-    align-content: start;
-    background: var(--color-surface-rose);
-    border: 0.0625rem solid var(--product-specs-border);
-    border-radius: 0.9375rem;
-    color: var(--color-text);
-    display: grid;
-    flex-shrink: 0;
-    font-size: 0.8125rem;
-    gap: 0.5rem;
-    line-height: 1.45;
-    list-style: none;
-    margin: 0;
-    padding: 0.625rem 0.75rem;
-  }
-
-  .products-grid .product-specs strong {
-    color: var(--product-specs-strong-color);
   }
 
   .products-section .product-card {
@@ -1513,8 +1357,7 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
     margin-bottom: 0;
   }
 
-  .products-grid .product-body h2,
-  .products-grid .product-specs {
+  .products-grid .product-body h2 {
     align-self: stretch;
   }
 
@@ -1527,7 +1370,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
   }
 
   .products-grid .product-description,
-  .products-grid .product-specs,
   .products-grid .price-offer {
     grid-column: 1 / -1;
   }
@@ -1637,12 +1479,6 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
     width: auto;
   }
 
-  @media (max-width: 50rem) {
-    .button[data-slot="share"] {
-      min-height: 3rem;
-    }
-  }
-
   @media (max-width: 60rem) {
     .products-grid {
       grid-template-columns: 1fr;
@@ -1651,14 +1487,20 @@ const keepsakesFilter = filterChipParts(copy.text.keepsakesCategoryFilter);
 
   @media (max-width: 50rem) {
     .products-grid .product-body > div:first-child {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
       grid-template-rows: auto;
     }
 
-    .products-grid .product-body h2,
-    .products-grid .product-link {
+    .products-grid .product-body h2 {
       grid-column: 1;
-      grid-row: auto;
+      grid-row: 1;
+      height: auto;
+    }
+
+    .products-grid .product-link {
+      align-self: start;
+      grid-column: 2;
+      grid-row: 1;
       height: auto;
       width: 100%;
     }

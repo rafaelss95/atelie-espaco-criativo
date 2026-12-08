@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const FOLLOWING_FUNCTION_SKIP = 10;
@@ -8,18 +8,31 @@ const sharedSlide = "transition: transform var(--cart-slide-duration) var(--cart
 export function cartMotionProblems(filePath: string, text: string): readonly string[] {
   if (filePath.endsWith(join("src", "styles", "main.css"))) {
     const componentPath = join(dirname(filePath), "..", "components", "CartPanel.astro");
-    const componentStyle = readFileSync(componentPath, "utf8");
-    return cssCartProblems(filePath, `${text}\n${componentStyle}`);
+    const edgePath = join(dirname(filePath), "..", "components", "CartEdge.astro");
+    const componentStyle = readOptional(componentPath);
+    const edgeStyle = readOptional(edgePath);
+    return cssCartProblems(filePath, `${text}\n${componentStyle}\n${edgeStyle}`);
   }
   if (filePath.endsWith(join("src", "components", "CartPanel.astro"))) {
     const mainPath = join(dirname(filePath), "..", "styles", "main.css");
-    const globalStyle = readFileSync(mainPath, "utf8");
-    return cssCartProblems(filePath, `${globalStyle}\n${text}`);
+    const edgePath = join(dirname(filePath), "CartEdge.astro");
+    const globalStyle = readOptional(mainPath);
+    const edgeStyle = readOptional(edgePath);
+    return cssCartProblems(filePath, `${globalStyle}\n${text}\n${edgeStyle}`);
+  }
+  if (filePath.endsWith(join("src", "components", "CartEdge.astro"))) {
+    const panelPath = join(dirname(filePath), "CartPanel.astro");
+    const panelStyle = readOptional(panelPath);
+    return cssCartProblems(filePath, `${text}\n${panelStyle}`);
   }
   if (filePath.endsWith(join("src", "scripts", "shop.ts"))) {
     return scriptCartProblems(filePath, text);
   }
   return [];
+}
+
+function readOptional(filePath: string): string {
+  return existsSync(filePath) ? readFileSync(filePath, "utf8") : "";
 }
 
 function cssCartProblems(filePath: string, text: string): readonly string[] {
@@ -35,7 +48,7 @@ function cssCartProblems(filePath: string, text: string): readonly string[] {
   ) {
     problems.push(`${filePath} slides the cart edge apart from the panel`);
   }
-  if (!text.includes("button:active:not(.cart-edge)")) {
+  if (/\.cart-edge(?::active|\[data-active\])\s*\{[^}]*transform:/u.test(text)) {
     problems.push(`${filePath} lets the press animation pull the cart edge off the panel`);
   }
   for (const rule of text.split("}")) {

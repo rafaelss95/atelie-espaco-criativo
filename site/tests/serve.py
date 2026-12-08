@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -43,13 +44,10 @@ class Handler(SimpleHTTPRequestHandler):
         if clean == "/":
             self._send_html((ROOT / "index.html").read_bytes(), 200)
             return
-        if clean.endswith("/") and clean != "/":
-            html_name = clean.strip("/").split("/")[-1] + ".html"
-            html_target = ROOT / html_name
-            if html_target.is_file():
-                self._send_html(html_target.read_bytes(), 200)
-                return
-        target = (ROOT / clean.lstrip("/")).resolve()
+        route_path = clean.rstrip("/")
+        target = (ROOT / route_path.lstrip("/")).resolve()
+        if not target.is_file() and not Path(route_path).suffix:
+            target = (ROOT / f"{route_path.lstrip('/')}.html").resolve()
         if not self._inside(target):
             self._send_html(NOT_FOUND, 404)
             return
@@ -60,6 +58,29 @@ class Handler(SimpleHTTPRequestHandler):
             self._send_html(NOT_FOUND, 404)
             return
         return super().do_GET()
+
+    def do_POST(self):
+        if self.path != "/api/coupons":
+            self.send_error(404)
+            return
+        request_size = int(self.headers.get("Content-Length", "0"))
+        try:
+            request_body = json.loads(self.rfile.read(request_size))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            self.send_error(400)
+            return
+        if not isinstance(request_body, dict) or not isinstance(request_body.get("code"), str):
+            self.send_error(400)
+            return
+        code = "".join(character for character in request_body["code"].upper() if character.isalnum())
+        coupon = {"code": "BEMVINDO", "discountPercentage": 5} if code == "BEMVINDO" else None
+        body = json.dumps({"coupon": coupon}).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
 
 
 if __name__ == "__main__":

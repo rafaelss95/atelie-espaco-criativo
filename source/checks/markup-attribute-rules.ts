@@ -14,6 +14,9 @@ export function markupAttributeOrderProblems(filePath: string, text: string): re
   const problems: string[] = [];
   const tagPattern = /<([A-Za-z][\w.-]*)\b([^<>]*?)(\/?)>/gu;
   for (const match of body.matchAll(tagPattern)) {
+    if (/^[A-Z]/u.test(match[1] ?? "")) {
+      continue;
+    }
     const attrs = match[2] ?? "";
     if (attrs.includes("{...") || attrs.trim().length === 0) {
       continue;

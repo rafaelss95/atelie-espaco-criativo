@@ -1,21 +1,17 @@
 ---
 import CartEdge from "#components/CartEdge.astro";
 import DisabledTooltip from "#components/DisabledTooltip.astro";
-import FreightForm from "#components/FreightForm.astro";
-import FieldActionRow from "#components/FieldActionRow.astro";
+import CouponFreightFields from "#components/CouponFreightFields.astro";
 import IconButton from "#components/IconButton.astro";
 import Price from "#components/Price.astro";
 import WhatsAppButton from "#components/WhatsAppButton.astro";
 import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
 import {
-  FieldActionRowActionType,
   DisabledTooltipLayout,
-  FieldActionRowField,
   FieldActionRowScope,
 } from "#source/field-action-row.ts";
 import { copy } from "#source/copy.ts";
 ---
-
 <span aria-controls="cart-dialog" hidden=""></span>
 <span aria-describedby="freight-result" hidden=""></span>
 <div class="cart-panel" data-part="cart-panel" hidden="">
@@ -96,20 +92,7 @@ import { copy } from "#source/copy.ts";
     </div>
     <div class="cart-foot">
       <div class="cart-foot-body">
-        <FieldActionRow
-          actionDescribedBy="cart-coupon-reason"
-          actionDisabledReason={copy.text.enterCouponToApplyToast}
-          actionLabel={copy.text.applyCouponButton}
-          actionSlot="coupon"
-          actionType={FieldActionRowActionType.BUTTON}
-          field={FieldActionRowField.COUPON}
-          scope={FieldActionRowScope.CART}
-        />
-        <FreightForm
-          partId="freight-form"
-          resultId="freight-result"
-          scope={FieldActionRowScope.CART}
-        />
+        <CouponFreightFields scope={FieldActionRowScope.CART} />
         <p class="cart-total" hidden>
           <span>{copy.text.cartTotalLabel}</span>
           <span class="cart-total-values">
@@ -306,6 +289,7 @@ import { copy } from "#source/copy.ts";
   }
 
   .cart-foot-action {
+    background: var(--color-whatsapp);
     flex: none;
     width: 100%;
   }

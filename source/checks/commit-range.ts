@@ -8,7 +8,7 @@ export type CommandOutput = {
 
 export type CommandRunner = (command: readonly string[]) => CommandOutput;
 
-export const COMMIT_RANGE_BASE_SHA = "8b0d6803e208fa20c8ecf3be11d406b649723662";
+export const COMMIT_RANGE_BASE_SHA = "d7a249ab9928ae734438df745c83a651fe472467";
 const commitLogCommand = [
   "git",
   "log",

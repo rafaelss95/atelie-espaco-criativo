@@ -1,7 +1,11 @@
 ---
+import type { ChoiceTone } from "#source/choice-tone.ts";
+
 type ChoiceOption = {
   ariaLabel?: string;
   icon?: any;
+  isSelected?: boolean;
+  tone?: ChoiceTone;
   value: string;
 };
 
@@ -20,9 +24,10 @@ const { dataChoice, label, name, options } = Astro.props as Properties;
     {options.map((option) => {
       const Icon = option.icon;
       return (
-        <label>
+        <label data-tone={option.tone}>
           <input
             aria-label={option.ariaLabel}
+            checked={option.isSelected}
             name={name}
             type="radio"
             value={option.value}
@@ -116,5 +121,12 @@ const { dataChoice, label, name, options } = Astro.props as Properties;
     border-color: var(--color-accent);
     box-shadow: inset 0 0 0 0.0625rem var(--color-accent);
     color: var(--color-text-accent-strong);
+  }
+
+  .choice-toggle label[data-tone="boys"] input:checked + span {
+    background: var(--color-choice-boys-background);
+    border-color: var(--color-accent-boys);
+    box-shadow: inset 0 0 0 0.0625rem var(--color-accent-boys);
+    color: var(--color-choice-boys-text);
   }
 </style>

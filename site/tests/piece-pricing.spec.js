@@ -9,7 +9,7 @@ const { test, expect } = require("@playwright/test");
 
 test.describe("per-piece pricing", () => {
   test("Cofrinho totals twenty-five pieces at catalog and cart", async ({ page }) => {
-    await page.goto("/produtos/cofrinho.html");
+    await page.goto("/produtos/cofrinho");
     await page
       .getByRole("group", { name: "Quantidade de peças" })
       .getByText("25", { exact: true })
@@ -30,7 +30,7 @@ test.describe("per-piece pricing", () => {
     test(`Cofrinho photo loads at ${size.width}x${size.height}`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: size });
       const page = await context.newPage();
-      await page.goto("/produtos/cofrinho.html");
+      await page.goto("/produtos/cofrinho");
       const image = page.getByRole("img", { name: COFRINHO_IMAGE_LABEL });
       await expect(image).toBeVisible();
       const box = await image.boundingBox();

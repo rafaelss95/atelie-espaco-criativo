@@ -1,6 +1,6 @@
 const { AxeBuilder } = require("@axe-core/playwright");
 const { test, expect } = require("@playwright/test");
-const PAGE_PATHS = ["/", "/catalogo", "/produtos/lousa-magica.html"];
+const PAGE_PATHS = ["/", "/catalogo", "/produtos/lousa-magica"];
 const THEME_MODES = ["dark", "light"];
 const WHATSAPP_BUTTON_SELECTOR =
   '[data-kind="whatsapp"], a.button[data-slot="share"], .whatsapp-float';

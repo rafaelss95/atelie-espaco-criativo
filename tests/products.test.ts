@@ -10,5 +10,5 @@ test("returns null for unknown route slugs", () => {
 });
 
 test("builds stable product page paths from product ids", () => {
-  expect(productPagePath("piggyBank")).toBe("/produtos/cofrinho.html");
+  expect(productPagePath("piggyBank")).toBe("/produtos/cofrinho");
 });

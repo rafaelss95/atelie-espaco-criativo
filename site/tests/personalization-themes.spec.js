@@ -11,7 +11,7 @@ const EXPECTED_THEME_COUNT = 6;
 const DESKTOP_ROW_COUNT = 2;
 const DESKTOP_THEMES_PER_ROW = 3;
 const REMOVED_THEME_LABEL = "Jardim";
-const PRODUCT_PAGE_PATH = "/produtos/lousa-magica.html";
+const PRODUCT_PAGE_PATH = "/produtos/lousa-magica";
 const ROW_TOP_TOLERANCE_IN_PIXELS = 2;
 const ROSE_TOKEN = "--color-rose-460";
 

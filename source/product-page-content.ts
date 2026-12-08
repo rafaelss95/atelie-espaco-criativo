@@ -1,11 +1,16 @@
 import type { CopyTextKey } from "#source/copy.ts";
 import type { ProductId, ProductRouteSlug } from "#source/products.ts";
 
+export type ProductPageImage = {
+  alt: string;
+  src: string;
+};
+
 export type ProductPageContent = {
   differentialDetailKey: CopyTextKey;
   finishingDetailKey: CopyTextKey;
   imageAltKey: CopyTextKey;
-  images: readonly { alt: string; src: string }[];
+  images: readonly ProductPageImage[];
   includesDetailKey: CopyTextKey;
   titleKey: CopyTextKey;
 };

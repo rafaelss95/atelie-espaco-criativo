@@ -19,6 +19,7 @@
   "include": [
     "astro.config.ts",
     "scripts/**/*.ts",
+    "src/worker.ts",
     "source/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts"

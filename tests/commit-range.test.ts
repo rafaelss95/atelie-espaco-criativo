@@ -10,6 +10,7 @@ import {
 const FAILED_PROCESS_STATUS = 2;
 const IGNORED_STDOUT = 4;
 const PARENT_PROCESS_STATUS = 3;
+const REPOSITORY_GIT_CHECK_TIMEOUT_IN_MILLISECONDS = 30_000;
 
 describe("commit range", () => {
   test("accepts an empty log and reports invalid subjects", () => {
@@ -44,21 +45,25 @@ describe("commit range", () => {
     const child: object = Object.create(parent);
     expect(commandOutputFromError(child)).toEqual({ status: 1, stdout: "" });
   });
-  test("starts the range after the fixed base commit", () => {
-    const calls: (readonly string[])[] = [];
-    const recording: CommandRunner = (command) => {
-      calls.push(command);
-      return { status: 0, stdout: "" };
-    };
-    expect(commitRangeProblems(recording)).toEqual([]);
-    expect(calls).toEqual([
-      ["git", "log", "--no-merges", "--format=%s", `${COMMIT_RANGE_BASE_SHA}..HEAD`],
-    ]);
-    expect(
-      gitCommandRunner(["git", "merge-base", "--is-ancestor", COMMIT_RANGE_BASE_SHA, "HEAD"])
-        .status,
-    ).toBe(0);
-  });
+  test(
+    "starts the range after the fixed base commit",
+    () => {
+      const calls: (readonly string[])[] = [];
+      const recording: CommandRunner = (command) => {
+        calls.push(command);
+        return { status: 0, stdout: "" };
+      };
+      expect(commitRangeProblems(recording)).toEqual([]);
+      expect(calls).toEqual([
+        ["git", "log", "--no-merges", "--format=%s", `${COMMIT_RANGE_BASE_SHA}..HEAD`],
+      ]);
+      expect(
+        gitCommandRunner(["git", "merge-base", "--is-ancestor", COMMIT_RANGE_BASE_SHA, "HEAD"])
+          .status,
+      ).toBe(0);
+    },
+    REPOSITORY_GIT_CHECK_TIMEOUT_IN_MILLISECONDS,
+  );
   test("runs git", () => {
     expect(gitCommandRunner([]).status).toBe(1);
     expect(gitCommandRunner(["git", "--version"]).status).toBe(0);

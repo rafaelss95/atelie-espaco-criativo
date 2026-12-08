@@ -1,24 +1,27 @@
 ---
 import ProductAddToCartButton from "#components/ProductAddToCartButton.astro";
-import Button from "#components/Button.astro";
+import BackLink from "#components/BackLink.astro";
+import WhatsAppShareLink from "#components/WhatsAppShareLink.astro";
 import FloatField from "#components/FloatField.astro";
 import ChoiceFieldset from "#components/ChoiceFieldset.astro";
 import BoyIcon from "#components/BoyIcon.astro";
 import GirlIcon from "#components/GirlIcon.astro";
 import ProductCouponFreightFields from "#components/ProductCouponFreightFields.astro";
 import PersonalizationPreview from "#components/PersonalizationPreview.astro";
-import ProductPagePriceOffer from "#components/ProductPagePriceOffer.astro";
+import ProductPriceOffer from "#components/ProductPriceOffer.astro";
+import ProductSpecList from "#components/ProductSpecList.astro";
 import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
 import ProductSpecListItem from "#components/ProductSpecListItem.astro";
 import ProductSpecListItemWithWhatsapp from "#components/ProductSpecListItemWithWhatsapp.astro";
 import { copy } from "#source/copy.ts";
+import { ChoiceTone } from "#source/choice-tone.ts";
 import { piecePriceByProductId } from "#source/product-pricing.ts";
+import { ProductPriceOfferVariant } from "#source/product-price-offer-variant.ts";
 import {
   productPageContentById,
   productPageRouteSlugById,
 } from "#source/product-page-content.ts";
 import type { ProductId } from "#source/products.ts";
-import { whatsappMeHref } from "#source/store.ts";
 
 type ProductDetailSectionProperties = {
   productId: ProductId;
@@ -35,30 +38,27 @@ const DifferentialSpecListItem =
     : ProductSpecListItem;
 ---
 <section class="product-detail">
-  <a class="product-back" href="/catalogo.html">
-    {copy.text.backToCatalog}
-  </a>
+  <BackLink href="/catalogo" label={copy.text.backToCatalog} />
   <PersonalizationPreview
     imageAlt={pageText[content.imageAltKey]}
     imageSrc={content.images[0].src}
   />
-  <div>
+  <div class="product-content">
     <div class="product-heading">
       <h1 class="product-title">{pageText[content.titleKey]}</h1>
-      <Button dataKind="whatsapp" dataSlot="share" href={whatsappMeHref()}>
-        {copy.text.shareButton}
-      </Button>
+      <WhatsAppShareLink />
     </div>
     <p class="product-description">{productDescription}</p>
     <form class="product-personal">
       <div class="product-price-slot">
         <ProductUnitsFieldset />
-        <ProductPagePriceOffer
+        <ProductPriceOffer
           piecePriceInReais={piecePriceByProductId[productId]}
           productId={productId}
+          variant={ProductPriceOfferVariant.PRODUCT}
         />
       </div>
-      <ul class="product-specs">
+      <ProductSpecList>
         <ProductSpecListItem
           detail={pageText[content.includesDetailKey]}
           label={copy.text.includesLabel}
@@ -71,16 +71,7 @@ const DifferentialSpecListItem =
           detail={pageText[content.differentialDetailKey]}
           label={copy.text.differentialLabel}
         />
-      </ul>
-      <ChoiceFieldset
-        dataChoice="gender"
-        label={copy.text.genderLabel}
-        name="person-gender"
-        options={[
-          { icon: BoyIcon, value: copy.text.genderBoy },
-          { icon: GirlIcon, value: copy.text.genderGirl },
-        ]}
-      />
+      </ProductSpecList>
       <div class="person-identity">
         <FloatField label={copy.text.nameLabel}>
           <input
@@ -100,25 +91,44 @@ const DifferentialSpecListItem =
           />
         </FloatField>
       </div>
-      <FloatField label={copy.text.eventDateLabel}>
-        <input
-          autocomplete="off"
-          data-part="party-date"
-          inputmode="numeric"
-          maxlength="10"
-          name="person-date"
-          placeholder={copy.text.eventDatePlaceholder}
-          type="text"
+      <div class="gender-field">
+        <ChoiceFieldset
+          dataChoice="gender"
+          label={copy.text.genderLabel}
+          name="person-gender"
+          options={[
+            {
+              icon: BoyIcon,
+              tone: ChoiceTone.BOYS,
+              value: copy.text.genderBoy,
+            },
+            { icon: GirlIcon, value: copy.text.genderGirl },
+          ]}
         />
-      </FloatField>
-      <FloatField label={copy.text.observationsLabel}>
-        <textarea
-          maxlength="280"
-          name="person-notes"
-          placeholder={copy.text.observationsPlaceholder}
-          rows="3"
-        ></textarea>
-      </FloatField>
+      </div>
+      <div class="event-date-field">
+        <FloatField label={copy.text.eventDateLabel}>
+          <input
+            autocomplete="off"
+            data-part="event-date"
+            inputmode="numeric"
+            maxlength="10"
+            name="event-date"
+            placeholder={copy.text.eventDatePlaceholder}
+            type="text"
+          />
+        </FloatField>
+      </div>
+      <div class="observations-field">
+        <FloatField label={copy.text.observationsLabel}>
+          <textarea
+            maxlength="280"
+            name="person-notes"
+            placeholder={copy.text.observationsPlaceholder}
+            rows="3"
+          ></textarea>
+        </FloatField>
+      </div>
     </form>
     <ProductCouponFreightFields />
     <ProductAddToCartButton />
@@ -128,11 +138,13 @@ const DifferentialSpecListItem =
   .product-detail {
     align-items: start;
     display: grid;
-    gap: 1.75rem;
+    column-gap: 1.75rem;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     margin: 0 auto;
+    max-width: 72rem;
     padding: 3rem 0;
-    width: min(73.75rem, calc(100% - 2.5rem));
+    row-gap: 1rem;
+    width: 100%;
     --field-surface: var(--color-background);
   }
 
@@ -142,14 +154,23 @@ const DifferentialSpecListItem =
     gap: 0.75rem;
     justify-content: space-between;
     margin-bottom: 0.625rem;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .product-content {
+    min-width: 0;
+    width: 100%;
   }
 
   .product-title {
+    flex: 1 1 auto;
     font-family: var(--font-text);
     font-size: 2.125rem;
     font-weight: 900;
     line-height: 1.15;
     margin: 0;
+    min-width: 0;
     text-decoration: none;
   }
 
@@ -178,6 +199,11 @@ const DifferentialSpecListItem =
     min-width: 0;
   }
 
+  .gender-field,
+  .observations-field {
+    grid-column: 1 / -1;
+  }
+
   @media (max-width: 20rem) {
     .person-identity {
       grid-template-columns: 1fr;
@@ -196,34 +222,6 @@ const DifferentialSpecListItem =
     grid-column: auto;
   }
 
-  .product-personal label {
-    color: var(--color-text);
-    display: grid;
-    font-size: 0.8125rem;
-    font-weight: 800;
-    gap: 0.25rem;
-  }
-
-  .product-personal
-    input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
-  .product-personal select,
-  .product-personal textarea {
-    background: var(--color-control-background);
-    border: 0.0625rem solid var(--color-control-border);
-    border-radius: 0.75rem;
-    color: var(--color-control-text);
-    font: inherit;
-    padding: 0.625rem 0.75rem;
-    width: 100%;
-    font-weight: 700;
-  }
-
-  .product-personal
-    input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
-  .product-personal select {
-    height: 2.625rem;
-  }
-
   .product-detail .price-row {
     align-items: center;
     background: var(--color-surface-rose);
@@ -235,18 +233,6 @@ const DifferentialSpecListItem =
     max-width: 100%;
     padding: 0.625rem 0.875rem;
     width: fit-content;
-  }
-
-  .product-detail .freight {
-    margin-top: 1rem;
-  }
-
-  .product-detail .button-buy-whatsapp {
-    margin-top: 0;
-  }
-
-  .product-detail .field-action-row[data-field-action="coupon"] {
-    margin-top: 0.875rem;
   }
 
   @media (max-width: 50rem) {
@@ -265,60 +251,12 @@ const DifferentialSpecListItem =
     .product-personal {
       order: 7;
     }
-
-    .product-detail .field-action-row[data-field-action="coupon"] {
-      order: 8;
-    }
-
-    .product-detail .freight {
-      order: 9;
-    }
-
-    .product-detail .button-buy-whatsapp {
-      order: 10;
-    }
   }
 
   @media (max-width: 60rem) {
     .product-personal {
       grid-template-columns: 1fr;
     }
-  }
-
-  .product-heading .button[data-slot="share"] {
-    flex: none;
-    margin-top: 0.125rem;
-  }
-
-  .product-detail .button[data-slot="share"] {
-    margin-top: 0.625rem;
-  }
-
-  .product-back {
-    align-items: center;
-    color: var(--color-text-accent-strong);
-    display: inline-flex;
-    font-weight: 800;
-    gap: 0.5rem;
-    grid-column: 1 / -1;
-    margin-bottom: 0;
-    min-height: 3rem;
-    width: fit-content;
-  }
-
-  .product-back::before {
-    content: "←";
-    font-size: 1.125rem;
-    line-height: 1;
-    transition: transform 0.28s var(--ease-spring);
-  }
-
-  .product-back:hover {
-    color: var(--color-accent);
-  }
-
-  .product-back:hover::before {
-    transform: translateX(-0.25rem);
   }
 
   @media (max-width: 50rem) {
@@ -330,18 +268,15 @@ const DifferentialSpecListItem =
     .product-detail {
       display: flex;
       flex-direction: column;
+      gap: 1rem;
     }
 
     .product-detail > div {
       display: contents;
     }
 
-    .product-back {
-      order: 1;
-    }
-
     .product-heading {
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       order: 2;
     }
 

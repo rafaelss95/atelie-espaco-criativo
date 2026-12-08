@@ -1,6 +1,6 @@
 ---
-import CepFieldActionRow from "#components/CepFieldActionRow.astro";
 import CouponFieldActionRow from "#components/CouponFieldActionRow.astro";
+import PostalCodeFieldActionRow from "#components/PostalCodeFieldActionRow.astro";
 import {
   FieldActionRowActionType,
   FieldActionRowField,
@@ -19,8 +19,8 @@ type FieldActionRowProperties = {
 
 const properties = Astro.props as FieldActionRowProperties;
 const Row =
-  properties.field === FieldActionRowField.COUPON
-    ? CouponFieldActionRow
-    : CepFieldActionRow;
+  properties.field === FieldActionRowField.POSTAL_CODE
+    ? PostalCodeFieldActionRow
+    : CouponFieldActionRow;
 ---
 <Row {...properties} />

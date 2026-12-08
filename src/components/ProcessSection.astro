@@ -22,7 +22,7 @@ import { whatsappMeHref } from "#source/store.ts";
     variant={SectionHeadingVariant.PROCESS}
   />
   <div class="process-columns">
-      <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+    <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
       <span aria-hidden="true" class="process-icon" data-step="pick">
         <span></span>
         <span></span>
@@ -42,7 +42,7 @@ import { whatsappMeHref } from "#source/store.ts";
         .
       </p>
     </Card>
-      <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+    <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
       <span aria-hidden="true" class="process-icon" data-step="pen">
         <span class="pen-sheet"></span>
         <span class="pen-line"></span>
@@ -51,7 +51,7 @@ import { whatsappMeHref } from "#source/store.ts";
       <h2 class="process-title">{copy.text.processStepPersonalization}</h2>
       <p>{copy.text.processStepPersonalizationDetail}</p>
     </Card>
-      <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+    <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
       <span aria-hidden="true" class="process-icon" data-step="make">
         <span></span>
         <span></span>
@@ -60,7 +60,7 @@ import { whatsappMeHref } from "#source/store.ts";
       <h2 class="process-title">{copy.text.processStepProduction}</h2>
       <p>{copy.text.processStepProductionDetail}</p>
     </Card>
-      <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+    <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
       <span aria-hidden="true" class="process-icon" data-step="pack">
         <span class="pack-item"></span>
         <span class="pack-box"></span>
@@ -95,7 +95,7 @@ import { whatsappMeHref } from "#source/store.ts";
     padding: 0 1.25rem 1.25rem;
     position: relative;
     transition:
-      transform 0.36s var(--ease-spring),
+      transform 0.95s var(--ease-out-soft),
       box-shadow 0.24s ease,
       border-color 0.24s ease;
   }
@@ -103,8 +103,6 @@ import { whatsappMeHref } from "#source/store.ts";
   .process-card:hover,
   .process-card:focus-within {
     border-color: var(--color-border-accent-soft);
-    box-shadow: var(--shadow-medium);
-    transform: translateY(-0.5rem);
   }
 
   .process-card:hover .process-icon,
@@ -176,7 +174,7 @@ import { whatsappMeHref } from "#source/store.ts";
 
   .javascript [data-animate] [data-reveal-item].process-card {
     transition:
-      transform 0.36s var(--ease-spring),
+      transform 0.95s var(--ease-out-soft),
       box-shadow 0.24s ease,
       border-color 0.24s ease;
   }
@@ -310,7 +308,7 @@ import { whatsappMeHref } from "#source/store.ts";
 
   [data-step="pack"] .pack-lid {
     animation: lidDown 3.2s ease-in-out infinite 1.8s;
-    background: var(--lid, #fff);
+    background: var(--lid, var(--color-fixed-white));
     border: 0.125rem solid currentColor;
     border-radius: 0.125rem;
     height: 0.5rem;

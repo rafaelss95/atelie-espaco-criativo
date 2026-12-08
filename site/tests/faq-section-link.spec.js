@@ -4,7 +4,7 @@ const FAQ_LINK_SELECTOR = '.site-navigation a[data-scroll="duvidas-frequentes"]'
 const FAQ_LINK_LABEL = "Dúvidas frequentes";
 const HEADER_CLEARANCE_TOLERANCE_IN_PIXELS = 1;
 const PHONE_WIDTH_IN_PIXELS = 390;
-const SOURCE_PATHS = ["/catalogo.html", "/produtos/tubete.html"];
+const SOURCE_PATHS = ["/catalogo", "/produtos/tubete"];
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 
 async function readFaqPosition(page) {

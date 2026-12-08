@@ -12,7 +12,7 @@ function cartViewport(width) {
 }
 
 async function openCartWithItem(page) {
-  await page.goto("/produtos/kit-festa-luxo-meninas.html");
+  await page.goto("/produtos/kit-festa-luxo-meninas");
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   if (await dialog.isVisible()) {

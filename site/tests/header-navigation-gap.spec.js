@@ -21,7 +21,7 @@ const OVERLAP_WIDTHS_IN_PIXELS = [
   DESKTOP_NAVIGATION_WIDTH_IN_PIXELS,
   PICTURED_DESKTOP_WIDTH_IN_PIXELS,
 ];
-const PAGE_PATHS = ["/", "/catalogo.html"];
+const PAGE_PATHS = ["/", "/catalogo"];
 const THEME_MODES = ["dark", "light"];
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const CENTER_DIVISOR = 2;

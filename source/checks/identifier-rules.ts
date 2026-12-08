@@ -43,8 +43,18 @@ function referencedIdentifiers(texts: readonly SourceText[]): Set<string> {
   const pattern = new RegExp(String.raw`\b(?:${referenceAttributes.join("|")})="([^"]*)"`, "gu");
   texts.forEach((file) => {
     addReferences(file.text, pattern, allowed);
+    addSvgReferences(file.text, allowed);
   });
   return allowed;
+}
+
+function addSvgReferences(text: string, allowed: Set<string>): void {
+  for (const match of text.matchAll(/(?:url\(#|href="#)([A-Za-z_][\w-]*)/gu)) {
+    const name = match[1];
+    if (name != null) {
+      allowed.add(name);
+    }
+  }
 }
 
 function addReferences(text: string, pattern: RegExp, allowed: Set<string>): void {

@@ -13,13 +13,18 @@ import { catalogProblems } from "#source/checks/catalog-rules.ts";
 import { classProblems } from "#source/checks/class-rules.ts";
 import { colorTokenProblems } from "#source/checks/color-token-rules.ts";
 import { controlFlowProblems } from "#source/checks/control-flow-rules.ts";
+import { copyCompositionProblems } from "#source/checks/copy-composition-rules.ts";
 import { copyKeyProblems } from "#source/checks/copy-key-rules.ts";
-import { copyReferenceProblems } from "#source/checks/copy-reference-rules.ts";
+import {
+  copyIconProblems,
+  copyReferenceProblems,
+  unreferencedCopyTextKeyProblems,
+} from "#source/checks/copy-reference-rules.ts";
 import {
   customPropertyOrderProblems,
   propertyOrderProblems,
 } from "#source/checks/css-order-rules.ts";
-import { cssProblems, keyframeCount, missingKeyframeNames } from "#source/checks/css-rules.ts";
+import { cssProblems, missingKeyframeNames } from "#source/checks/css-rules.ts";
 import { cssSpacingProblems, formatterCssProblems } from "#source/checks/css-spacing-rules.ts";
 import { cssVariableProblems } from "#source/checks/css-variable-rules.ts";
 import { cssDepthProblems, folderDepthProblems } from "#source/checks/depth-rules.ts";
@@ -76,7 +81,6 @@ import { workflowProblems } from "#source/checks/workflow-rules.ts";
 export function checkSourceRules(root: string): readonly string[] {
   const problems: string[] = [];
   let css = "";
-  let keyframes = 0;
   problems.push(...accessibilitySourceProblems(root));
   problems.push(...importCycleProblems(root));
   problems.push(...nullComparisonProblems(root));
@@ -87,6 +91,9 @@ export function checkSourceRules(root: string): readonly string[] {
   problems.push(...filenameProblems(root));
   problems.push(...storeProblems(root));
   problems.push(...copyReferenceProblems(root));
+  problems.push(...copyIconProblems(root));
+  problems.push(...unreferencedCopyTextKeyProblems(root));
+  problems.push(...copyCompositionProblems(root));
   problems.push(...colorTokenProblems(root));
   problems.push(...cssVariableProblems(root));
   problems.push(...siteStylesheetConventionProblems(root));
@@ -145,7 +152,6 @@ export function checkSourceRules(root: string): readonly string[] {
       problems.push(...customPropertyOrderProblems(filePath, text));
       problems.push(...propertyOrderProblems(filePath, text));
       css += text;
-      keyframes += keyframeCount(text);
       continue;
     }
     if (isHtmlFile(filePath)) {
@@ -163,12 +169,8 @@ export function checkSourceRules(root: string): readonly string[] {
         problems.push(...cssProblems(filePath, style));
         problems.push(...cssSpacingProblems(filePath, style));
         css += style;
-        keyframes += keyframeCount(style);
       }
     }
-  }
-  if (keyframes > 1) {
-    problems.push("CSS uses more than one keyframes animation");
   }
   for (const name of missingKeyframeNames(css)) {
     problems.push(`CSS animation ${name} has no keyframes`);

@@ -7,11 +7,11 @@ import {
 
 const expectedKeepsakesProductCount = 9;
 
-test("keepsakes category exposes the bow emoji filter label", () => {
+test("keepsakes category exposes a plain text filter label", () => {
   const keepsakes = catalogCategories.find(
     (category) => category.filterId === CatalogCategoryId.KEEPSAKES,
   );
-  expect(keepsakes?.label).toBe("🎀 Lembrancinhas");
+  expect(keepsakes?.label).toBe("Lembrancinhas");
 });
 
 test("keepsakes catalog cards map to the keepsakes filter id", () => {
