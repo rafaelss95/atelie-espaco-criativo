@@ -13,7 +13,6 @@ const POINTER_EDGE_IN_PIXELS = 8;
 const SCROLL_WHEEL_DELTA_IN_PIXELS = 4000;
 const SCROLL_WHEEL_REVERSE_IN_PIXELS = -4000;
 const SUCCESS_STATUS = 200;
-const TOAST_WAIT_IN_MILLISECONDS = 11_000;
 const VERTICAL_CENTER_TOLERANCE_IN_PIXELS = 8;
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
@@ -497,29 +496,22 @@ test("observations and coupon fields keep the regular vertical gap", async ({ pa
   );
 });
 
-test("clearing the cart shows a toast with undo", async ({ page }, information) => {
+test("clearing the cart removes items without a toast", async ({ page }, information) => {
   once(information);
   await page.goto("/produtos/kit-sacolinhas-meninas");
   const buy = page.getByRole("button", { name: /Adicionar ao carrinho/ });
   await buy.click();
-  await buy.click();
   const opener = page.getByRole("button", { name: "Abrir carrinho" }).first();
-  await expect(opener).toContainText("2");
+  await expect(opener).toContainText("1");
   const dialog = page.getByRole("dialog", { name: "Carrinho" });
   if (!(await dialog.isVisible())) {
     await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
   }
   const clear = dialog.getByRole("button", { name: "Esvaziar" });
   await clear.click();
-  const toast = page.getByRole("status").filter({ hasText: "Carrinho limpo" });
-  await expect(toast).toBeVisible();
   await expect(clear).toHaveText("Esvaziar");
-  await toast.getByRole("button", { name: "Desfazer" }).click();
-  await expect(opener).toContainText("2");
-  await clear.click();
-  await expect(toast).toBeVisible();
-  await expect(toast).toBeHidden({ timeout: TOAST_WAIT_IN_MILLISECONDS });
   await expect(opener).toContainText("0");
+  await expect(dialog.locator("[data-part='cart-toast']")).toHaveCount(0);
 });
 
 const MOBILE_SCROLL_OFFSET_IN_PIXELS = 900;
@@ -675,7 +667,7 @@ test("hash navigation highlights the matching menu item in each theme", async ({
   }
 });
 
-test("removing the second personalized kit keeps the first and undo restores order", async ({
+test("removing the second personalized item keeps the first without an undo toast", async ({
   page,
 }, information) => {
   const width = information.project.use.viewport?.width ?? 0;
@@ -701,11 +693,10 @@ test("removing the second personalized kit keeps the first and undo restores ord
   await rows.nth(SECOND_CART_LINE_INDEX).getByRole("button", { name: "Remover" }).click();
   await expect(dialog.getByText("Maria", { exact: true })).toHaveCount(0);
   await expect(dialog.getByText("Helena")).toBeVisible();
-  const toast = page.getByRole("status").filter({ hasText: "Item removido" });
-  await toast.getByRole("button", { name: "Desfazer" }).click();
-  await expect(rows).toHaveCount(CART_LINE_COUNT_AFTER_TWO_ADDS);
+  await expect(rows).toHaveCount(1);
+  await expect(page.locator("[data-part='cart-toast']")).toHaveCount(0);
   await expect(dialog.getByText("Helena")).toBeVisible();
-  await expect(dialog.getByText("Maria")).toBeVisible();
+  await expect(dialog.getByText("Maria", { exact: true })).toHaveCount(0);
 });
 
 test("decrementing the second personalized kit at the minimum pack removes the right row", async ({
@@ -733,9 +724,8 @@ test("decrementing the second personalized kit at the minimum pack removes the r
   await rows.nth(SECOND_CART_LINE_INDEX).getByRole("button", { name: "−" }).click();
   await expect(dialog.getByText("Maria", { exact: true })).toHaveCount(0);
   await expect(dialog.getByText("Helena")).toBeVisible();
-  const toast = page.getByRole("status").filter({ hasText: "Item removido" });
-  await toast.getByRole("button", { name: "Desfazer" }).click();
-  await expect(rows).toHaveCount(CART_LINE_COUNT_AFTER_TWO_ADDS);
+  await expect(rows).toHaveCount(1);
+  await expect(page.locator("[data-part='cart-toast']")).toHaveCount(0);
 });
 
 test("a catalog add button stays tappable as soon as it scrolls into view", async ({

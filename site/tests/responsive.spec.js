@@ -154,7 +154,7 @@ test("open panels stay inside the screen @responsive", async ({ page }, informat
     await openQuestion(page);
     await openTip(page, size);
     await page.goto("/produtos/tubete");
-    await openToast(page);
+    await clearCartWithoutToast(page);
   }
 });
 
@@ -357,7 +357,7 @@ async function openTip(page, size) {
   await expect(page.getByText("Menu", { exact: true })).toBeVisible();
 }
 
-async function openToast(page) {
+async function clearCartWithoutToast(page) {
   const buy = page.getByRole("button", { name: /Adicionar ao carrinho/ });
   await buy.click();
   await buy.click();
@@ -366,10 +366,7 @@ async function openToast(page) {
     await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
   }
   await dialog.getByRole("button", { name: "Esvaziar" }).click();
-  const toast = page.getByRole("status").filter({ hasText: "Carrinho limpo" });
-  await expect(toast).toBeVisible();
-  await expectInside(page, toast);
-  await toast.getByRole("button", { name: "Desfazer" }).click();
+  await expect(page.locator("[data-part='cart-toast']")).toHaveCount(0);
 }
 
 async function expectInside(page, locator) {

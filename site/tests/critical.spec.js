@@ -229,7 +229,7 @@ test("adding a kit from the product fills the cart drawer", async ({ page }) => 
   );
 });
 
-test("undoing a cleared cart restores the badge and leaves the order visible", async ({ page }) => {
+test("clearing the cart removes its items without showing an undo toast", async ({ page }) => {
   await page.goto("/produtos/kit-festa-luxo-meninas");
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
   const opener = page.getByRole("button", { name: "Abrir carrinho" }).first();
@@ -239,17 +239,9 @@ test("undoing a cleared cart restores the badge and leaves the order visible", a
     await opener.click();
   }
   await dialog.getByRole("button", { name: "Esvaziar" }).click();
-  const toast = page.getByRole("status").filter({ hasText: "Carrinho limpo" });
-  await expect(toast).toBeVisible();
   await expect(opener).toContainText("0");
-  const toastBox = await toast.boundingBox();
-  const totalBox = await dialog.getByText("Total", { exact: true }).boundingBox();
-  const orderBox = await dialog.getByRole("link", { name: /Pedir no WhatsApp/ }).boundingBox();
-  expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(totalBox.y);
-  expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(orderBox.y);
-  await toast.getByRole("button", { name: "Desfazer" }).click();
-  await expect(opener).toContainText("1");
-  await expect(dialog.getByText("Kit Festa Luxo 3D")).toBeVisible();
+  await expect(dialog.locator("[data-part='cart-toast']")).toHaveCount(0);
+  await expect(dialog.locator("[data-part='cart-list'] li")).toHaveCount(0);
 });
 
 test("the first add click counts right after the product loads", async ({ page }, information) => {
@@ -277,7 +269,7 @@ test("the first add click still counts with reduced motion", async ({ page }, in
   await expect(page.getByRole("button", { name: /Abrir carrinho/ }).first()).toContainText("1");
 });
 
-test("removing a cart row shows the same undo toast", async ({ page }, information) => {
+test("removing a cart row does not show an undo toast", async ({ page }, information) => {
   const width = information.project.use.viewport?.width ?? 0;
   test.skip(!cartViewport(width), "390 or 1280");
   await page.goto("/produtos/kit-festa-luxo-meninas");
@@ -298,12 +290,9 @@ test("removing a cart row shows the same undo toast", async ({ page }, informati
   }
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Remover" }).click();
-  const toast = page.getByRole("status").filter({ hasText: "Item removido" });
-  await expect(toast).toBeVisible();
-  await expect(opener).toContainText("0");
-  await toast.getByRole("button", { name: "Desfazer" }).click();
-  await expect(opener).toContainText("2");
-  await expect(dialog.getByText("Kit Festa Luxo 3D")).toBeVisible();
+  await expect(opener).toContainText("1");
+  await expect(dialog.locator("[data-part='cart-toast']")).toHaveCount(0);
+  await expect(dialog.getByRole("listitem")).toHaveCount(1);
 });
 
 test("the cart opens from a direct product visit", async ({ page }) => {

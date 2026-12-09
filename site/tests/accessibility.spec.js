@@ -109,6 +109,12 @@ async function openCart(page) {
   }
 }
 
+function violationText(label, results) {
+  return results.violations
+    .map((violation) => `${label} ${violation.id} ${violation.help}`)
+    .join("\n");
+}
+
 test("every disabled button computes cursor not-allowed", async ({ page }, information) => {
   selected(information);
   test.skip(information.project.name !== "desktop-light", "pointer cursor");
@@ -168,8 +174,8 @@ test("every disabled control has a description in each page state", async ({
     .getByRole("dialog", { name: "Carrinho" })
     .getByRole("button", { name: "Esvaziar" })
     .click();
-  await expect(page.getByRole("status").filter({ hasText: "Carrinho limpo" })).toBeVisible();
-  expect(await unexplained(page), "toast").toEqual([]);
+  await expect(page.locator("[data-part='cart-toast']")).toHaveCount(0);
+  expect(await unexplained(page), "cart after clearing").toEqual([]);
 });
 
 test("a disabled control explains itself on hover, keyboard focus, and touch", async ({
@@ -278,128 +284,17 @@ test("axe reports no violations on pages and open states", async ({ page }, info
     .getByRole("dialog", { name: "Carrinho" })
     .getByRole("button", { name: "Esvaziar" })
     .click();
-  await expect(page.getByRole("status").filter({ hasText: "Carrinho limpo" })).toBeVisible();
-  const toast = await new AxeBuilder({ page }).analyze();
-  expect(toast.violations, violationText("toast", toast)).toEqual([]);
+  await expect(page.locator("[data-part='cart-toast']")).toHaveCount(0);
 });
 
-const MINIMUM_UNDO_TEXT_CONTRAST = 4.5;
-const MINIMUM_UNDO_EDGE_CONTRAST = 3;
-const WCAG_BLUE_WEIGHT = 0.0722;
-const WCAG_CHANNEL_CUTOFF = 0.03928;
-const WCAG_CHANNEL_DIVISOR = 12.92;
-const WCAG_CONTRAST_LUMINANCE_PAD_PERCENT = 0.05;
-const WCAG_GREEN_WEIGHT = 0.7152;
-const WCAG_SRGB_CHANNEL_LINEAR_BIAS = 0.055;
-const WCAG_LINEAR_SCALE = 1.055;
-const WCAG_RED_WEIGHT = 0.2126;
-const WCAG_RGB_CHANNEL_COUNT = 3;
-const WCAG_RGB_MAX = 255;
-const WCAG_SRGB_EXPONENT = 2.4;
-const WCAG_LUMINANCE = {
-  BLUE_WEIGHT: WCAG_BLUE_WEIGHT,
-  CHANNEL_CUTOFF: WCAG_CHANNEL_CUTOFF,
-  CHANNEL_DIVISOR: WCAG_CHANNEL_DIVISOR,
-  CONTRAST_OFFSET: WCAG_CONTRAST_LUMINANCE_PAD_PERCENT,
-  GREEN_WEIGHT: WCAG_GREEN_WEIGHT,
-  LINEAR_OFFSET: WCAG_SRGB_CHANNEL_LINEAR_BIAS,
-  LINEAR_SCALE: WCAG_LINEAR_SCALE,
-  RED_WEIGHT: WCAG_RED_WEIGHT,
-  RGB_CHANNEL_COUNT: WCAG_RGB_CHANNEL_COUNT,
-  RGB_MAX: WCAG_RGB_MAX,
-  SRGB_EXPONENT: WCAG_SRGB_EXPONENT,
-};
-
-function violationText(label, results) {
-  return results.violations
-    .map((violation) => `${label} ${violation.id} ${violation.help}`)
-    .join("\n");
-}
-
-async function toastSurfaceContrast(page, toast) {
-  await toast.scrollIntoViewIfNeeded();
-  return toast.evaluate((node, wcag) => {
-    const message = node.querySelector("p");
-    const undo = node.querySelector("button");
-    if (message == null || undo == null) {
-      return { messageText: 0, undoBorder: 0, undoRing: 0, undoText: 0 };
-    }
-    const toastStyles = getComputedStyle(node);
-    const messageStyles = getComputedStyle(message);
-    const undoStyles = getComputedStyle(undo);
-    const parseRgb = (color) => {
-      const parts = color.match(/\d+/gu);
-      if (parts == null || parts.length < wcag.RGB_CHANNEL_COUNT) {
-        return null;
-      }
-      return [Number(parts[0]), Number(parts[1]), Number(parts[2])];
-    };
-    const channel = (value) => {
-      const unit = value / wcag.RGB_MAX;
-      if (unit <= wcag.CHANNEL_CUTOFF) {
-        return unit / wcag.CHANNEL_DIVISOR;
-      }
-      return ((unit + wcag.LINEAR_OFFSET) / wcag.LINEAR_SCALE) ** wcag.SRGB_EXPONENT;
-    };
-    const luminance = (rgb) =>
-      wcag.RED_WEIGHT * channel(rgb[0]) +
-      wcag.GREEN_WEIGHT * channel(rgb[1]) +
-      wcag.BLUE_WEIGHT * channel(rgb[2]);
-    const ratio = (foreground, background) => {
-      const first = luminance(foreground);
-      const second = luminance(background);
-      const lighter = Math.max(first, second);
-      const darker = Math.min(first, second);
-      return (lighter + wcag.CONTRAST_OFFSET) / (darker + wcag.CONTRAST_OFFSET);
-    };
-    const toastRgb = parseRgb(toastStyles.backgroundColor);
-    const messageRgb = parseRgb(messageStyles.color);
-    const undoTextRgb = parseRgb(undoStyles.color);
-    const undoSurfaceRgb = parseRgb(undoStyles.backgroundColor);
-    const undoIsTransparent =
-      undoStyles.backgroundColor === "transparent" ||
-      /^rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*0\s*\)/u.test(undoStyles.backgroundColor);
-    const undoContrastBase = undoIsTransparent ? toastRgb : undoSurfaceRgb;
-    const borderRgb = parseRgb(undoStyles.borderTopColor);
-    const ringRgb = parseRgb(undoStyles.outlineColor);
-    if (
-      toastRgb == null ||
-      messageRgb == null ||
-      undoTextRgb == null ||
-      undoContrastBase == null ||
-      borderRgb == null ||
-      ringRgb == null
-    ) {
-      return { messageText: 0, undoBorder: 0, undoRing: 0, undoText: 0 };
-    }
-    return {
-      messageText: ratio(messageRgb, toastRgb),
-      undoBorder: ratio(borderRgb, undoContrastBase),
-      undoRing: ratio(ringRgb, undoContrastBase),
-      undoText: ratio(undoTextRgb, undoContrastBase),
-    };
-  }, WCAG_LUMINANCE);
-}
-
-function expectToastContrast(contrast) {
-  expect(contrast.messageText).toBeGreaterThanOrEqual(MINIMUM_UNDO_TEXT_CONTRAST);
-  expect(contrast.undoText).toBeGreaterThanOrEqual(MINIMUM_UNDO_TEXT_CONTRAST);
-  expect(contrast.undoBorder).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
-  expect(contrast.undoRing).toBeGreaterThanOrEqual(MINIMUM_UNDO_EDGE_CONTRAST);
-}
-
-test("cart toast action contrasts with the toast background", async ({ page }, information) => {
-  const theme = information.project.name.includes("dark") ? "dark" : "light";
-  await page.addInitScript((saved) => {
-    localStorage.setItem("atelie-theme", saved);
-  }, theme);
+test("clearing the cart does not show an undo toast", async ({ page }, information) => {
+  selected(information);
   await page.goto("/produtos/kit-sacolinhas-meninas");
   await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
-  const dialog = page.getByRole("dialog", { name: "Carrinho" });
   await openCart(page);
-  await dialog.getByRole("button", { name: "Esvaziar" }).click();
-  const cartToast = page.getByRole("status").filter({ hasText: "Carrinho limpo" });
-  await expect(cartToast).toBeVisible();
-  await cartToast.getByRole("button", { name: "Desfazer" }).focus();
-  expectToastContrast(await toastSurfaceContrast(page, cartToast));
+  await page
+    .getByRole("dialog", { name: "Carrinho" })
+    .getByRole("button", { name: "Esvaziar" })
+    .click();
+  await expect(page.locator("[data-part='cart-toast']")).toHaveCount(0);
 });

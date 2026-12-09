@@ -48,3 +48,53 @@ test("home, catalog, product form, cart, coupon, freight, and WhatsApp", async (
   const phoneMatch = storeBody.match(/whatsapp:\s*\{[^}]*number: "(\d+)"/su);
   await expect(order).toHaveAttribute("href", new RegExp(phoneMatch[1]));
 });
+
+test("birthday and baptism filter icons stay visible in the light theme", async ({ page }) => {
+  await page.goto("/catalogo");
+  const birthdayTab = page.getByRole("tab", { name: "Aniversário" });
+  const baptismTab = page.getByRole("tab", { name: "Batizado" });
+  await expect(birthdayTab.locator("svg path").nth(1)).toHaveCSS("fill", "rgb(226, 88, 138)");
+  await expect(baptismTab.locator("svg path").nth(0)).toHaveCSS("stroke", "rgb(36, 114, 158)");
+});
+
+test("the product preview name placeholder is concise", async ({ page }) => {
+  await page.goto("/produtos/kit-festa-luxo-meninas");
+  const preview = page.getByRole("group", { name: "Prévia do kit" });
+  await expect(preview.getByText("Nome", { exact: true }).last()).toBeVisible();
+});
+
+test("cart coupon and postal code drafts stay local until applied", async ({ page }) => {
+  await page.goto("/produtos/lousa-magica");
+  const pageFields = page.locator('[data-scope="page"]');
+  await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
+  const cart = page.getByRole("dialog", { name: "Carrinho" });
+  const cartFields = cart.locator('[data-scope="cart"]');
+  await cartFields.getByLabel("Cupom").fill("bemvindo");
+  await cartFields.getByLabel("CEP").fill("49010000");
+  await expect(pageFields.getByLabel("Cupom")).toHaveValue("");
+  await expect(pageFields.getByLabel("CEP")).toHaveValue("");
+  await cart.getByRole("button", { name: "Fechar carrinho" }).click();
+  await expect(pageFields.getByLabel("Cupom")).toHaveValue("");
+  await expect(pageFields.getByLabel("CEP")).toHaveValue("");
+});
+
+test("applied cart coupon and postal code sync outside after closing the cart", async ({
+  page,
+}) => {
+  await page.goto("/produtos/lousa-magica");
+  const pageFields = page.locator('[data-scope="page"]');
+  await page.getByRole("button", { name: /Adicionar ao carrinho/ }).click();
+  const cart = page.getByRole("dialog", { name: "Carrinho" });
+  const cartFields = cart.locator('[data-scope="cart"]');
+  await cartFields.getByLabel("Cupom").fill("bemvindo");
+  await cartFields.getByRole("button", { name: "Aplicar" }).click();
+  await expect(cart.getByText(/Cupom aplicado/)).toBeVisible();
+  await expect(pageFields.getByLabel("Cupom")).toHaveValue("");
+  await cart.getByLabel("CEP").fill("49010000");
+  await cart.getByRole("button", { name: "Calcular frete" }).click();
+  await expect(cart.getByText(/Estimativa para Sergipe/)).toBeVisible();
+  await expect(pageFields.getByLabel("CEP")).toHaveValue("");
+  await cart.getByRole("button", { name: "Fechar carrinho" }).click();
+  await expect(pageFields.getByLabel("Cupom")).toHaveValue("BEMVINDO");
+  await expect(pageFields.getByLabel("CEP")).toHaveValue("49010-000");
+});

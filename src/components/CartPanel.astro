@@ -74,23 +74,6 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
         <Fragment set:html={copy.text.cartRemoveItemButtonHtml} />
       </li>
     </template>
-    <div
-      aria-live="polite"
-      class="cart-toast"
-      data-part="cart-toast"
-      hidden=""
-      role="status"
-    >
-      <p class="cart-toast-message">{copy.text.cartClearedToast}</p>
-      <button class="cart-toast-undo" data-part="cart-toast-undo" type="button">
-        {copy.text.undoActionLabel}
-      </button>
-      <IconButton
-        ariaLabel={copy.text.closeButton}
-        class="cart-toast-close"
-        dataPart="cart-toast-close"
-      />
-    </div>
     <div class="cart-foot">
       <div class="cart-foot-body">
         <CouponFreightFields scope={FieldActionRowScope.CART} />
@@ -349,65 +332,6 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     display: none;
   }
 
-  .cart-toast {
-    align-items: center;
-    background: var(--color-surface);
-    border: 0.0625rem solid var(--color-border);
-    border-radius: 0.875rem;
-    box-shadow: var(--shadow-medium);
-    color: var(--color-text);
-    display: flex;
-    flex: none;
-    gap: 0.75rem;
-    margin: 0 0 0.75rem;
-    opacity: 0;
-    padding: 0.75rem 0.875rem;
-    transform: translateY(0.5rem);
-    transition:
-      opacity 0.28s ease,
-      transform 0.28s var(--ease-spring);
-  }
-
-  .cart-toast[hidden] {
-    display: none;
-  }
-
-  .cart-toast[data-open] {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .cart-toast-message {
-    flex: 1;
-    font-weight: 800;
-    margin: 0;
-  }
-
-  .cart-toast-undo,
-  .cart-toast-close {
-    border: 0;
-    cursor: pointer;
-    font: inherit;
-    font-weight: 800;
-  }
-
-  .cart-toast-undo {
-    background: var(--toast-undo-surface);
-    border: 0.125rem solid var(--toast-undo-border);
-    border-radius: 62.4375rem;
-    color: var(--toast-undo-ink);
-    padding: 0.5rem 0.875rem;
-  }
-
-  .cart-toast-undo:focus-visible {
-    outline: 0.125rem solid var(--toast-undo-ring);
-    outline-offset: 0.125rem;
-  }
-
-  .cart-toast-close {
-    flex: none;
-  }
-
   .cart-close {
     flex: none;
   }
@@ -636,11 +560,6 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
 
   .cart-clear:hover::after {
     animation: shimmerSweep 0.75s ease;
-  }
-
-  .cart-clear[data-undo] {
-    background: var(--color-surface-rose);
-    border-color: var(--color-border-accent-soft);
   }
 
   .cart-scroll:has(.cart-empty:not(.cart-empty[hidden])) {

@@ -181,9 +181,6 @@ function shopProblems(root: string): readonly string[] {
   if (script.includes("bump(cartCount)") || script.includes("bump(dockCount)")) {
     problems.push("the cart badge must not shrink away while the count updates");
   }
-  if (/\.cart-toast\s*\{[^}]*position:\s*absolute/u.test(cartPanelSource)) {
-    problems.push("the cart toast covers the order controls");
-  }
   const disabledTooltipPath = join(root, "src/components/DisabledTooltip.astro");
   const disabledTooltip = existsSync(disabledTooltipPath)
     ? readFileSync(disabledTooltipPath, "utf8")

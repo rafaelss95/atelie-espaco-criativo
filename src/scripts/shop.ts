@@ -3,7 +3,6 @@ import {
   startDisabledTooltips,
   setControlDisabled,
 } from "#scripts/disabled-reason.ts";
-import { wireUndoToast } from "#scripts/undo-toast.ts";
 import { catalogCategoryByProductId } from "#source/catalog-categories.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { getCoupon } from "#source/coupon-repository.ts";
@@ -43,7 +42,6 @@ const BULK_PACK_QUANTITY = 100;
 const CART_CLOSE_FALLBACK_IN_MILLISECONDS = 700;
 const CART_ROW_STAGGER_IN_MILLISECONDS = 45;
 const CART_ROW_STAGGER_LIMIT = 6;
-const CART_TOAST_HIDE_DELAY_IN_MILLISECONDS = 280;
 const CENTER_DIVISOR = 2;
 const CENTS_PER_REAL = 100;
 const CENT_DIGIT_COUNT = 2;
@@ -69,7 +67,6 @@ const FREIGHT_LOOKUP_FLOOR_IN_MILLISECONDS = 900;
 const FULL_CIRCLE_IN_DEGREES = 360;
 const GREEN_HUE_MAXIMUM_IN_DEGREES = 165;
 const GREEN_HUE_MINIMUM_IN_DEGREES = 70;
-const HERO_VIDEO_OPENING_FRAME_IN_SECONDS = 1;
 const HEX_COLOR_LENGTH = 6;
 const HEX_PAIR_LENGTH = 2;
 const HEX_RADIX = 16;
@@ -201,7 +198,9 @@ function decorateTree(root: ParentNode): void {
 decorateTree(document.documentElement);
 
 function startShop() {
+  document.querySelector('link[data-part="font-stylesheet"]')?.setAttribute("media", "all");
   const cartPanels = [...document.querySelectorAll("[data-part='cart-panel']")];
+  let isHeaderNavigationScrolling = false;
   const persistedPanel = cartPanels.find(
     (panel) => panel.parentElement === document.documentElement,
   );
@@ -281,7 +280,6 @@ function startShop() {
   });
   const heroMotion = document.querySelector(".hero-motion video");
   if (heroMotion instanceof HTMLVideoElement) {
-    heroMotion.loop = false;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       heroMotion.removeAttribute("autoplay");
       heroMotion.pause();
@@ -295,33 +293,10 @@ function startShop() {
           pending.catch(() => {});
         }
       };
-      const startHeroPlayback = () => {
-        heroMotion.setAttribute("data-opening-frame-ready", "");
-        playHero();
-      };
-      const playFromOpeningFrame = () => {
-        if (heroMotion.hasAttribute("data-opening-frame-ready")) {
-          playHero();
-          return;
-        }
-        heroMotion.addEventListener("seeked", startHeroPlayback, { once: true });
-        if (heroMotion.seeking) {
-          return;
-        }
-        if (heroMotion.currentTime < HERO_VIDEO_OPENING_FRAME_IN_SECONDS) {
-          heroMotion.currentTime = HERO_VIDEO_OPENING_FRAME_IN_SECONDS;
-          return;
-        }
-        startHeroPlayback();
-      };
-      heroMotion.addEventListener("ended", () => {
-        heroMotion.removeAttribute("data-opening-frame-ready");
-        playFromOpeningFrame();
-      });
       if (heroMotion.readyState >= MEDIA_HAVE_METADATA) {
-        playFromOpeningFrame();
+        playHero();
       } else {
-        heroMotion.addEventListener("loadedmetadata", playFromOpeningFrame, { once: true });
+        heroMotion.addEventListener("loadedmetadata", playHero, { once: true });
       }
     }
   }
@@ -470,6 +445,7 @@ function startShop() {
     }
     event.preventDefault();
     const scrollToLink = () => {
+      isHeaderNavigationScrolling = true;
       scrollMainToPart(id, "smooth");
       window.requestAnimationFrame(updateScrollSpy);
     };
@@ -1650,105 +1626,16 @@ function startShop() {
       link.removeAttribute("aria-disabled");
     });
   }
-  let undoSnapshot = null;
-  let undoRemove = null;
-  let cartToastApi = null;
-  function cartToast() {
-    return document.querySelector("[data-part='cart-toast']");
-  }
   function syncClearTip() {
     setControlDisabled(cartClear, cart.length > 0, copy.text.nothingToEmptyCartToast);
-  }
-  function cartHasUndo() {
-    return undoSnapshot != null || undoRemove != null;
-  }
-  function finishUndoWindow() {
-    undoSnapshot = null;
-    undoRemove = null;
-    cartToastApi?.hide();
-    syncClearTip();
-  }
-  function clearUndoState() {
-    finishUndoWindow();
-  }
-  function initializeCartToast() {
-    const toast = cartToast();
-    if (!toast || cartToastApi) {
-      return;
-    }
-    cartToastApi = wireUndoToast(toast, {
-      closeSelector: "[data-part='cart-toast-close']",
-      hasUndo: cartHasUndo,
-      hideVisual: () => {
-        toast.removeAttribute("data-open");
-        if (prefersReduce()) {
-          toast.hidden = true;
-          return;
-        }
-        window.setTimeout(() => {
-          if (!toast.hasAttribute("data-open")) {
-            toast.hidden = true;
-          }
-        }, CART_TOAST_HIDE_DELAY_IN_MILLISECONDS);
-      },
-      onClose: () => {
-        undoSnapshot = null;
-        undoRemove = null;
-        syncClearTip();
-      },
-      onUndo: restoreCartUndo,
-      showVisual: () => {
-        toast.hidden = false;
-        toast.setAttribute("data-open", "");
-      },
-      undoSelector: "[data-part='cart-toast-undo']",
-    });
-  }
-  function showCartToast(messageText) {
-    const toast = cartToast();
-    if (!toast) {
-      return;
-    }
-    initializeCartToast();
-    const message = toast.querySelector(".cart-toast-message");
-    if (message) {
-      message.textContent = messageText;
-    }
-    cartToastApi.show();
-  }
-  function restoreCartUndo() {
-    if (undoSnapshot) {
-      cart = undoSnapshot;
-      undoSnapshot = null;
-      undoRemove = null;
-      saveCart();
-      return;
-    }
-    if (!undoRemove) {
-      return;
-    }
-    const entry = undoRemove;
-    undoRemove = null;
-    undoSnapshot = null;
-    cart.splice(entry.index, 0, entry.item);
-    saveCart({ enterIndex: entry.index });
-  }
-  function rememberRemovedItem(index, item) {
-    undoSnapshot = null;
-    undoRemove = { index, item: { ...item } };
-    showCartToast(copy.text.itemRemovedToast);
   }
   cartClear?.addEventListener("click", () => {
     if (!cart.length) {
       return;
     }
-    undoRemove = null;
-    undoSnapshot = cart.map((item) => ({ ...item }));
     cart = [];
     saveCart();
-    showCartToast(copy.text.cartClearedToast);
   });
-  initializeCartToast();
   function samePersonal(item, person) {
     return (
       (item.personName || "") === (person.name || "") &&
@@ -1774,9 +1661,6 @@ function startShop() {
     return file ? `/produtos/${file}` : "";
   }
   function addKit(name, price, image, imageAlt, person = {}) {
-    if (undoSnapshot || undoRemove) {
-      clearUndoState();
-    }
     const found = cart.find((item) => item.name === name && samePersonal(item, person));
     if (found) {
       found.quantity = Math.min(MAXIMUM_ITEM_QUANTITY, found.quantity + 1);
@@ -1986,11 +1870,27 @@ function startShop() {
     if (!src) {
       return "";
     }
+    if (src.startsWith("data:")) {
+      return src;
+    }
     try {
       return new URL(src, location.href).pathname;
     } catch {
       return src;
     }
+  }
+  function cartImageSource(image) {
+    if (!(image instanceof SVGSVGElement)) {
+      return assetPath(image?.currentSrc || image?.src || image?.getAttribute("src") || "");
+    }
+    const clone = image.cloneNode(true) as SVGSVGElement;
+    const computedStyle = window.getComputedStyle(image);
+    for (const property of computedStyle) {
+      if (property.startsWith("--")) {
+        clone.style.setProperty(property, computedStyle.getPropertyValue(property));
+      }
+    }
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(clone.outerHTML)}`;
   }
   const GOLD_HEX = new Set([
     "var(--personalization-accent-princess)",
@@ -2306,6 +2206,7 @@ function startShop() {
     paintSvgBackground(svg, fresh.background);
     svg.querySelectorAll("script").forEach((node) => node.remove());
     svg.setAttribute("class", "product-photo product-art-live");
+    svg.setAttribute("data-part", "product-art-live");
     svg.setAttribute("role", "image");
     const artAlt =
       stage.querySelector("img.product-photo")?.getAttribute("alt") ||
@@ -2427,7 +2328,9 @@ function startShop() {
       const price = piecePrice
         ? formatReais(piecePrice)
         : root?.querySelector(".price-value")?.textContent.trim();
-      const image = root?.querySelector(".product-art, .product-photo");
+      const image =
+        root?.querySelector(".product-art-live") ||
+        root?.querySelector(".product-art, .product-photo");
       const form = root?.querySelector(".product-personal");
       const person = {
         age: form?.querySelector("[name=person-age]")?.value.trim() || "",
@@ -2441,13 +2344,7 @@ function startShop() {
       if (!name) {
         return;
       }
-      addKit(
-        name,
-        price,
-        assetPath(image?.currentSrc || image?.src || image?.getAttribute("src") || ""),
-        image?.alt || name,
-        person,
-      );
+      addKit(name, price, cartImageSource(image), image?.alt || name, person);
       flyProductToCart(image || root);
       if (sessionStorage.getItem("atelie-cart-opened") === "1") {
         return;
@@ -2755,16 +2652,6 @@ function startShop() {
     if (event.key !== "Escape") {
       return;
     }
-    const toast = cartToast();
-    if (toast && !toast.hidden && toast.hasAttribute("data-open")) {
-      const undo = toast.querySelector("[data-part='cart-toast-undo']");
-      if (undo && document.activeElement === undo) {
-        return;
-      }
-      finishUndoWindow();
-      event.preventDefault();
-      return;
-    }
     if (cartPanel && !cartPanel.hidden) {
       closeCart();
     }
@@ -2794,11 +2681,8 @@ function startShop() {
       item.units = String(packs[packAt - 1]);
       saveCart({ tickDirection: "down", tickIndex: index });
     } else if (button.dataset.action === "remove" || button.dataset.action === "dec") {
-      const removedItem = { ...item };
-      const removeIndex = index;
-      cart.splice(removeIndex, 1);
+      cart.splice(index, 1);
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
-      rememberRemovedItem(removeIndex, removedItem);
       if (prefersReduce()) {
         saveCart();
         return;
@@ -3067,7 +2951,7 @@ function startShop() {
   document.querySelectorAll(".freight").forEach((form) => {
     const input = form.querySelector("input");
     input?.addEventListener("input", () => {
-      applyPostalCode(input.value, input, false);
+      input.value = maskPostalCode(input.value);
       syncFreightButtons();
     });
     form.addEventListener("submit", (event) => {
@@ -3161,7 +3045,7 @@ function startShop() {
     document.documentElement.style.setProperty("--float-lift", lengthInRemFromPixels(lift));
     maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
     distance = maxScroll - main.scrollTop;
-    if (distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS) {
+    if (distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS && !isHeaderNavigationScrolling) {
       if (main.scrollTop < maxScroll) {
         main.scrollTop = maxScroll;
       }
@@ -3183,6 +3067,13 @@ function startShop() {
     placeFloats();
   }
   document.querySelector("main")?.addEventListener("scroll", syncToTop, { passive: true });
+  document.querySelector("main")?.addEventListener(
+    "scrollend",
+    () => {
+      isHeaderNavigationScrolling = false;
+    },
+    { passive: true },
+  );
   window.addEventListener("resize", placeFloats);
   toTop?.addEventListener("click", (event) => {
     event.preventDefault();

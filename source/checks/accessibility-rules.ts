@@ -27,7 +27,7 @@ const requiredBrowserTests = [
   "axe reports no violations on pages and open states",
   "every disabled button computes cursor not-allowed",
   "every disabled control has a description in each page state",
-  "cart toast action contrasts with the toast background",
+  "clearing the cart does not show an undo toast",
 ];
 
 type PageDocument = {

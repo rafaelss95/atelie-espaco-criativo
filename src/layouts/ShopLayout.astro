@@ -37,6 +37,12 @@ const linkedData = JSON.stringify(storeJsonLd());
     <meta content="#fffaf5" name="theme-color" />
     <meta content={description} name="description" />
     <title>{title}</title>
+    <link
+      data-part="font-stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap"
+      media="print"
+      rel="stylesheet"
+    />
     <link href={canonicalHref} rel="canonical" />
     <meta content="website" property="og:type" />
     <meta content={store.name} property="og:site_name" />
