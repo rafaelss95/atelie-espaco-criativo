@@ -3,39 +3,76 @@ import { copy } from "#source/copy.ts";
 import { Image } from "astro:assets";
 
 type Props = {
-  imageAlt: string;
-  imageSrc: string;
+  productRouteSlug: string;
 };
-const { imageAlt, imageSrc } = Astro.props;
+const { productRouteSlug } = Astro.props;
+const firstImage = {
+  alt: copy.text.productImagePlaceholderAlt,
+  src: "/assets/favicon.svg",
+};
 ---
 <figure
   aria-label={copy.text.kitPreviewLabel}
   class="product-stage"
+  data-images="[]"
   data-part="personalization-preview"
+  data-product-route-slug={productRouteSlug}
   role="group"
 >
   <Image
-    alt={imageAlt}
+    alt={firstImage.alt}
     class="product-photo"
+    data-part="active-product-image"
     height="400"
+    hidden
     loading="eager"
-    src={imageSrc}
+    src={firstImage.src}
     width="560"
   />
+  <Image
+    alt={firstImage.alt}
+    aria-hidden="true"
+    class="product-image-next"
+    data-part="product-image-next"
+    height="400"
+    hidden
+    loading="lazy"
+    src={firstImage.src}
+    width="560"
+  />
+  <div class="product-art-container" data-part="product-art-container"></div>
   <div
-    aria-live="polite"
-    class="product-caption"
-    data-empty=""
-    data-placeholder-age={copy.text.personalizationPreviewPlaceholderAge}
-    data-placeholder-name={copy.text.personalizationPreviewPlaceholderName}
+    class="product-gallery-art-container"
+    data-part="product-gallery-art"
+    hidden
+  ></div>
+  <div
+    aria-label={copy.text.productImageNavigationLabel}
+    class="product-image-controls"
+    data-part="product-image-controls"
+    hidden
+    role="group"
   >
-    <p class="caption-name" data-caption="name" data-muted="">
-      {copy.text.personalizationPreviewPlaceholderName}
-    </p>
-    <p class="caption-age" data-caption="age" data-muted="">
-      {copy.text.personalizationPreviewPlaceholderAge}
-    </p>
-    <p class="caption-theme" data-caption="theme"></p>
+    <button
+      aria-label={copy.text.previousProductImageLabel}
+      class="product-image-button"
+      data-part="previous-product-image"
+      type="button"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+    <button
+      aria-label={copy.text.nextProductImageLabel}
+      class="product-image-button"
+      data-part="next-product-image"
+      type="button"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
   </div>
 </figure>
 <style>
@@ -64,50 +101,128 @@ const { imageAlt, imageSrc } = Astro.props;
     width: 100%;
   }
 
+  .product-stage [data-part="active-product-image"],
+  .product-stage [data-part="product-image-next"] {
+    opacity: 1;
+    transition: opacity 0.24s ease;
+  }
+
+  .product-stage [data-part="product-image-next"] {
+    opacity: 0;
+    z-index: 1;
+  }
+
+  .product-stage [data-part="active-product-image"] {
+    z-index: 2;
+  }
+
+  .product-image-controls {
+    align-items: center;
+    display: flex;
+    inset: 0;
+    justify-content: space-between;
+    padding: 0 0.75rem;
+    pointer-events: none;
+    position: absolute;
+    z-index: 5;
+  }
+
+  .product-image-controls[hidden] {
+    display: none;
+  }
+
+  .product-gallery-art-container[hidden] {
+    display: none;
+  }
+
+  .product-gallery-art-container {
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 3;
+  }
+
+  .product-gallery-art-container svg {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+
+  .product-image-button {
+    align-items: center;
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-control-border);
+    border-radius: 50%;
+    color: var(--color-text);
+    cursor: pointer;
+    display: flex;
+    height: 2.75rem;
+    justify-content: center;
+    padding: 0;
+    pointer-events: auto;
+    width: 2.75rem;
+  }
+
+  .product-image-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .product-image-button svg {
+    fill: none;
+    height: 1.25rem;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    width: 1.25rem;
+  }
+
   .product-stage .product-photo,
-  .product-stage .product-art-live {
-    background: var(--color-neutral-110);
+  .product-stage .product-image-next {
+    aspect-ratio: 560 / 400;
+    background: transparent;
     grid-area: 1 / 1;
+    height: auto;
+    object-fit: contain;
+    width: 100%;
+  }
+
+  .product-art-container {
+    border-radius: var(--radius-card);
+    display: none;
+    grid-area: 1 / 1;
+    min-width: 0;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .product-stage:has(.product-art-live) .product-art-container {
+    display: grid;
+  }
+
+  .product-art-container svg {
+    aspect-ratio: 560 / 400;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    display: block;
     height: auto;
     max-height: 22rem;
     object-fit: contain;
     width: 100%;
   }
 
-  :global(.art-pencil),
-  :global(.art-write) {
-    font-family: var(--font-text);
-    position: absolute;
-    z-index: 4;
+  .product-image-next {
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    pointer-events: none;
   }
 
-  :global(.art-pencil) {
-    background: var(--color-accent-mint);
-    border: 0;
-    border-radius: 50%;
-    bottom: 0.75rem;
-    color: var(--color-fixed-white);
-    cursor: pointer;
-    font-size: 1.125rem;
-    height: 2.5rem;
-    right: 0.75rem;
-    width: 2.5rem;
-  }
-
-  :global(.art-write) {
-    background: var(--color-fixed-white);
-    border: 0.09375rem solid var(--color-accent);
-    border-radius: 0.875rem;
-    bottom: 0.75rem;
-    left: 0.75rem;
-    min-height: 2.5rem;
-    padding: 0.5rem 0.75rem;
-    right: 4rem;
-  }
-
-  svg.product-art-live {
-    aspect-ratio: 560 / 400;
-    height: auto;
+  @media (prefers-reduced-motion: reduce) {
+    .product-stage [data-part="active-product-image"],
+    .product-stage [data-part="product-image-next"] {
+      transition: none;
+    }
   }
 
   .product-art-live .art-quantity {
@@ -116,58 +231,8 @@ const { imageAlt, imageSrc } = Astro.props;
     transform-origin: center;
   }
 
-  .product-stage:has(.product-art-live) img.product-photo,
-  .product-stage:has(.product-art-live) .product-caption {
+  .product-stage:has(.product-art-live) img.product-photo {
     display: none;
-  }
-
-  .product-caption {
-    align-self: end;
-    background: var(--color-product-caption);
-    border: 0.09375rem solid var(--color-border);
-    border-radius: 1.125rem;
-    box-shadow: var(--shadow-small);
-    grid-area: 1 / 1;
-    justify-self: center;
-    margin: 0 0 1.375rem;
-    padding: 0.75rem 1rem;
-    pointer-events: none;
-    text-align: center;
-    width: min(17.5rem, calc(100% - 2.25rem));
-    z-index: 1;
-  }
-
-  .product-caption[data-empty] {
-    display: none;
-  }
-
-  .product-caption p {
-    color: var(--color-text);
-    font-weight: 900;
-    line-height: 1.25;
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .product-caption p:empty {
-    display: none;
-  }
-
-  .product-caption .caption-name {
-    font-size: 1.375rem;
-  }
-
-  .product-caption .caption-age,
-  .product-caption .caption-theme {
-    color: var(--color-text-accent-strong);
-    font-size: 0.875rem;
-    font-weight: 800;
-    margin-top: 0.125rem;
-  }
-
-  .product-caption [data-muted] {
-    color: var(--color-text-muted);
-    opacity: 0.82;
   }
 
   .product-art-live .art-on-piece--pulse {
@@ -179,12 +244,13 @@ const { imageAlt, imageSrc } = Astro.props;
       align-self: stretch;
       background: transparent;
       padding-bottom: 0;
-      position: static;
+      position: relative;
       width: 100%;
     }
 
     .product-stage .product-photo,
-    .product-stage .product-art-live {
+    .product-stage .product-image-next,
+    .product-art-container svg {
       max-height: none;
     }
   }

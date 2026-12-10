@@ -1,7 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { catalogProductCardDataParts } from "#source/catalog-listing-order.ts";
-import { catalogProductCardCount } from "#source/catalog.ts";
 
 const catalogPagePath = "src/pages/catalogo.astro";
 
@@ -12,38 +10,21 @@ export function catalogProblems(root: string): readonly string[] {
   }
   const text = readFileSync(path, "utf8");
   const problems: string[] = [];
-  const cardMatches = text.match(/class="product-card"/gu);
-  const cardCount = cardMatches?.length ?? 0;
-  if (cardCount !== catalogProductCardCount) {
-    problems.push(
-      `${catalogPagePath} lists ${cardCount} product cards but catalogProductCardCount is ${catalogProductCardCount}`,
-    );
+  if (!text.includes('data-part="products-grid"')) {
+    problems.push(`${catalogPagePath} must render the API-backed product grid`);
   }
-  if (
-    !text.includes("allFilterLabelWithCount") ||
-    !text.includes("count: catalogProductCardCount")
-  ) {
-    problems.push(`${catalogPagePath} must show the dynamic catalog filter product count`);
-  }
-  if (!text.includes("catalogProductCardCount")) {
-    problems.push(`${catalogPagePath} must import catalogProductCardCount from source/catalog.ts`);
+  if (!text.includes('data-part="product-card-template"')) {
+    problems.push(`${catalogPagePath} must provide a product card template for API records`);
   }
   if (text.includes("copy.text.allProductsFilterCount")) {
     problems.push(
       `${catalogPagePath} must not use the static filter label copy.text.allProductsFilterCount`,
     );
   }
-  const cardParts = [
-    ...text.matchAll(/<article\s+class="product-card"[\s\S]*?data-part="([^"]+)"/gu),
-  ].map((match) => match[1]);
-  if (cardParts.length > 0) {
-    const orderKey = cardParts.join(",");
-    const expectedKey = catalogProductCardDataParts.join(",");
-    if (orderKey !== expectedKey) {
-      problems.push(
-        `${catalogPagePath} product card order must match catalogProductCardDataParts (instagram-filters last)`,
-      );
-    }
+  const shopPath = join(root, "src", "scripts", "shop.ts");
+  const shop = existsSync(shopPath) ? readFileSync(shopPath, "utf8") : "";
+  if (!shop.includes("getProductsFromApi") || !shop.includes("product.images")) {
+    problems.push(`${catalogPagePath} products and images must come from the product API`);
   }
   return problems;
 }

@@ -4,8 +4,6 @@ import {
   formatReaisDigits,
   lineTotalInReais,
   parsePiecePriceAttribute,
-  piecePriceForRouteSlug,
-  piecePriceByProductId,
 } from "#source/product-pricing.ts";
 
 const TEN_PIECES = 10;
@@ -36,9 +34,4 @@ test("parses piece price attributes safely", () => {
   expect(parsePiecePriceAttribute(null)).toBeNull();
   expect(parsePiecePriceAttribute("not-a-number")).toBeNull();
   expect(parsePiecePriceAttribute("5.5")).toBe(FIVE_AND_HALF_IN_REAIS);
-});
-
-test("resolves catalog piece prices by public route slug", () => {
-  expect(piecePriceForRouteSlug("unknown-product")).toBeNull();
-  expect(piecePriceForRouteSlug("cofrinho")).toBe(piecePriceByProductId.piggyBank);
 });

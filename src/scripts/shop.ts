@@ -1,40 +1,46 @@
+import type { ProductRecord } from "#source/product-repository.ts";
+import type { PromotionRule } from "#source/promotions.ts";
 import {
   clearMovedTooltips,
   startDisabledTooltips,
   setControlDisabled,
 } from "#scripts/disabled-reason.ts";
-import { catalogCategoryByProductId } from "#source/catalog-categories.ts";
+import { getCategoriesFromApi } from "#source/category-api-client.ts";
 import { copy, formatCopyText } from "#source/copy.ts";
 import { getCoupon } from "#source/coupon-repository.ts";
-import {
-  easyAssemblyDivision,
-  formatMixDivision,
-  kitMixByProductName,
-} from "#source/kit-piece-mix.ts";
+import { getFeedbacks } from "#source/feedback-repository.ts";
+import { easyAssemblyDivision, formatMixDivision } from "#source/kit-piece-mix.ts";
 import {
   mountPersonalizationLabelPlate,
   syncPersonalizationArtCopy,
 } from "#source/personalization-preview-art.ts";
-import { formatPersonalizationAgeLabel } from "#source/personalization-preview.ts";
+import { getProductFromApi, getProductsFromApi } from "#source/product-api-client.ts";
 import {
   productPreviewImageSource,
   readProductAccentHex,
   readProductBackgroundHex,
   syncProductPreviewColorVariables,
 } from "#source/product-preview-colors.ts";
-import { parsePiecePriceAttribute, piecePriceByProductId } from "#source/product-pricing.ts";
-import { productIdForRouteSlug } from "#source/products.ts";
-import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
-import { getShippingEstimate, ShippingRegion } from "#source/shipping-repository.ts";
+import { parsePiecePriceAttribute } from "#source/product-pricing.ts";
+import { getPromotionRulesFromApi, resolveProductPrice } from "#source/promotions.ts";
+import { getShippingEstimate } from "#source/shipping-repository.ts";
 import { store } from "#source/store.ts";
 
 const ART_LABEL_VERTICAL_RATIO = 0.82;
+const PRODUCT_GALLERY_MINIMUM_IMAGE_COUNT = 3;
+const PRODUCT_GALLERY_TRANSITION_DURATION_IN_MILLISECONDS = 240;
+const FEEDBACK_PREVIEW_MAX_LENGTH_IN_CHARACTERS = 60;
+const FEEDBACK_CAROUSEL_MINIMUM_SET_COUNT = 2;
+const INITIAL_FEEDBACK_COUNT = 3;
+const ART_GALLERY_LABEL_X_IN_PIXELS = 280;
+const ART_GALLERY_LABEL_Y_IN_PIXELS = 344;
 const ART_FALLBACK_X_IN_PIXELS = 72;
 const ART_FALLBACK_Y_IN_PIXELS = 120;
 const ART_FONT_MINIMUM_IN_PIXELS = 8;
 const ART_FONT_START_IN_PIXELS = 14;
 const ART_NOTE_WIDTH_IN_PIXELS = 140;
 const ART_VIEWBOX_FALLBACK_IN_PIXELS = 560;
+const ART_VIEWBOX_HEIGHT_IN_PIXELS = 400;
 const ART_LABEL_RECT_MAX_VIEWBOX_FRACTION = 0.75;
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
 const BLUE_CHANNEL_START = 4;
@@ -46,6 +52,7 @@ const CENTER_DIVISOR = 2;
 const CENTS_PER_REAL = 100;
 const CENT_DIGIT_COUNT = 2;
 const CHROMA_HALF_DIVISOR = 2;
+const COLOR_CHANNEL_COUNT = 3;
 const COLOR_CHANNEL_MAXIMUM = 255;
 const COUPON_CODE_LENGTH = 24;
 const COUPON_FEEDBACK_DELAY_IN_MILLISECONDS = 420;
@@ -200,6 +207,8 @@ decorateTree(document.documentElement);
 function startShop() {
   document.querySelector('link[data-part="font-stylesheet"]')?.setAttribute("media", "all");
   const cartPanels = [...document.querySelectorAll("[data-part='cart-panel']")];
+  let appliedCoupon = "";
+  let appliedCouponDiscountPercentage = 0;
   let isHeaderNavigationScrolling = false;
   const persistedPanel = cartPanels.find(
     (panel) => panel.parentElement === document.documentElement,
@@ -218,17 +227,67 @@ function startShop() {
   clearMovedTooltips();
   startDisabledTooltips();
   let isCartReady = false;
-  const emptyOrder = copy.text.quickOrderWhatsAppGreeting;
+  const currentCatalogCategoryByProductId = {};
+  const currentPiecePriceByProductId = {};
+  let currentPromotionRules: readonly PromotionRule[] = [];
+  const currentProductIdByRouteSlug = new Map();
+  const currentProductPieceMixById = new Map();
   document.documentElement.style.setProperty(
     "--slate-placeholder",
     JSON.stringify(copy.text.writeOnBoardPrompt),
   );
   const WHATSAPP_NUMBER = store.whatsapp.number;
+  const EMPTY_ORDER_TEXT = copy.text.quickOrderWhatsAppGreeting;
   const THEME_KEY = "atelie-theme";
   const themeToggle = document.querySelector("[data-part='theme-toggle']");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   function preferredTheme() {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  async function hydrateFeedbacks() {
+    const carousel = document.querySelector<HTMLElement>("[data-carousel='feedback']");
+    const sets = carousel?.querySelectorAll<HTMLElement>(".carousel-set");
+    const feedbacks = await getFeedbacks();
+    if (
+      !carousel ||
+      !sets ||
+      sets.length < FEEDBACK_CAROUSEL_MINIMUM_SET_COUNT ||
+      feedbacks.length === 0
+    ) {
+      return;
+    }
+    const preview = feedbacks
+      .filter((feedback) => feedback.text.length <= FEEDBACK_PREVIEW_MAX_LENGTH_IN_CHARACTERS)
+      .slice(0, INITIAL_FEEDBACK_COUNT);
+    const cards = preview.map((feedback) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.variant = "feedback";
+      const stars = document.createElement("div");
+      stars.className = "stars";
+      stars.setAttribute(
+        "aria-label",
+        formatCopyText(copy.text.feedbackRatingAriaLabel, { rating: feedback.rating }),
+      );
+      stars.setAttribute("role", "img");
+      stars.textContent = "★★★★★";
+      const text = document.createElement("p");
+      text.textContent = feedback.text;
+      const meta = document.createElement("div");
+      meta.className = "client-meta";
+      meta.append(document.createTextNode(feedback.name));
+      const detail = document.createElement("span");
+      detail.textContent = formatCopyText(copy.text.feedbackDetailsTemplate, {
+        place: `${feedback.city}/${feedback.countryDivision}`,
+        product: feedback.productName,
+        quantity: feedback.quantity,
+      });
+      meta.append(detail);
+      card.append(stars, text, meta);
+      return card;
+    });
+    sets[0]?.replaceChildren(...cards);
+    sets[1]?.replaceChildren(...cards.map((card) => card.cloneNode(true)));
   }
   function savedTheme() {
     try {
@@ -545,10 +604,9 @@ function startShop() {
       .querySelectorAll("[data-reveal-item]")
       .forEach((element) => revealObserver.observe(element));
   }
-  const filterChips = document.querySelectorAll("[data-filter]");
-  const productCards = document.querySelectorAll(".product-card");
   const filterQueryParameter = "filtro";
   function applyFilter(category) {
+    const filterChips = document.querySelectorAll("[data-filter]");
     filterChips.forEach((chip) => {
       const isMatch = chip.getAttribute("data-filter") === category;
       chip.toggleAttribute("data-active", isMatch);
@@ -562,7 +620,7 @@ function startShop() {
     }
     window.history.replaceState({}, "", url);
     let visibleIndex = 0;
-    productCards.forEach((card) => {
+    document.querySelectorAll(".product-card").forEach((card) => {
       const cardCat = card.getAttribute("data-category");
       const shouldShow = category === "todos" || cardCat === category;
       if (shouldShow) {
@@ -578,12 +636,42 @@ function startShop() {
       }
     });
   }
-  filterChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const category = chip.getAttribute("data-filter") || "todos";
-      applyFilter(category);
-    });
-  });
+  document
+    .querySelector("[data-filter='todos']")
+    ?.addEventListener("click", () => applyFilter("todos"));
+  async function hydrateCategories() {
+    const categories = await getCategoriesFromApi();
+    const template = document.querySelector<HTMLTemplateElement>(
+      "[data-part='category-filter-template']",
+    );
+    const allFilter = document.querySelector<HTMLElement>("[data-filter='todos']");
+    if (!template || !allFilter) {
+      return;
+    }
+    document
+      .querySelectorAll("[data-filter]:not([data-filter='todos'])")
+      .forEach((filter) => filter.remove());
+    const categoryFilters = document.createDocumentFragment();
+    for (const category of categories) {
+      const fragment = template.content.cloneNode(true) as DocumentFragment;
+      const filter = fragment.querySelector<HTMLElement>("[data-filter]");
+      const label = fragment.querySelector<HTMLElement>(".pill-label");
+      if (!filter || !label) {
+        continue;
+      }
+      filter.dataset.filter = category.id;
+      filter.setAttribute("aria-label", category.label);
+      label.textContent = category.label;
+      filter.addEventListener("click", () => applyFilter(category.id));
+      categoryFilters.append(fragment);
+    }
+    allFilter.after(categoryFilters);
+    template.remove();
+    const requested = new URL(window.location.href).searchParams.get(filterQueryParameter);
+    applyFilter(
+      requested && categories.some((category) => category.id === requested) ? requested : "todos",
+    );
+  }
   function openProductFromHash() {
     const id = decodeURIComponent(location.hash.replace(/^#/, ""));
     const card = id ? document.querySelector(`[data-part="${id}"]`) : null;
@@ -595,7 +683,7 @@ function startShop() {
   }
   window.addEventListener("hashchange", openProductFromHash);
   window.addEventListener("pageshow", () => {
-    if (!productCards.length) {
+    if (!document.querySelector(".products-grid")) {
       return;
     }
     const requested = new URL(window.location.href).searchParams.get(filterQueryParameter);
@@ -607,8 +695,24 @@ function startShop() {
     const target = link.dataset.share
       ? new URL(link.dataset.share, location.href).href
       : location.href;
-    const text = formatCopyText(copy.text.shareKitGreetingTemplate, { url: target });
+    const text = formatCopyText(copy.text.shareKitGreetingTemplate, {
+      url: target,
+    });
     link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  });
+  document.querySelectorAll("[data-slot='product-order']").forEach((link) => {
+    const root = link.closest<HTMLElement>(".product-detail");
+    if (!root) {
+      return;
+    }
+    const updateOrderMessage = () => {
+      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(productOrderText(root))}`;
+      refreshOrderLinks();
+    };
+    root.addEventListener("input", updateOrderMessage);
+    root.addEventListener("change", updateOrderMessage);
+    link.addEventListener("click", updateOrderMessage);
+    updateOrderMessage();
   });
   const faqItems = [...document.querySelectorAll(".faq-item")];
   const closeFaq = new Map();
@@ -1003,8 +1107,6 @@ function startShop() {
       return "";
     }
   }
-  let appliedCoupon = "";
-  let appliedCouponDiscountPercentage = 0;
   let couponLookupToken = 0;
   let couponStatusState = "";
   let couponStatusText = "";
@@ -1100,7 +1202,7 @@ function startShop() {
         .split("/")
         .at(-1)
         ?.replace(/\.html$/u, "") || "";
-    const productId = productIdForRouteSlug(routeSlug);
+    const productId = currentProductIdByRouteSlug.get(routeSlug);
     if (!productForm || !productId) {
       return [];
     }
@@ -1138,33 +1240,16 @@ function startShop() {
       amount: `${whole},${String(frac).padStart(CENT_DIGIT_COUNT, "0")}`,
     });
   }
-  const KIT_PAGES = {
-    Caixinhas: "/produtos/caixinhas",
-    Tubete: "/produtos/tubete",
-    [copy.text.luxuryPartyKitTitle]: "/produtos/kit-festa-luxo-meninas",
-    [copy.text.partyBagsKitTitle]: "/produtos/kit-sacolinhas-meninas",
-    [copy.text.adventurePartyKitTitle]: "/produtos/kit-festa-aventura-meninos",
-    [copy.text.cakeTableComboTitle]: "/produtos/combo-mesa-meninos",
-    [copy.text.baptismKeepsakesTitle]: "/produtos/kit-lembrancinhas-batizado",
-    [copy.text.godparentInvitationBoxTitle]: "/produtos/caixa-padrinhos-batizado",
-    [copy.text.genderRevealBearsKitTitle]: "/produtos/kit-cha-revelacao",
-    [copy.text.easyAssemblyKitTitle]: "/produtos/kit-montagem-facil",
-    [copy.text.superPartyKitTitle]: "/produtos/super-kit-festa",
-    [copy.text.movieNightKitTitle]: "/produtos/kit-cineminha",
-    [copy.text.ziplockBagTitle]: "/produtos/saquinho-ziplock",
-    [copy.text.magicSlateTitle]: "/produtos/lousa-magica",
-    [copy.text.bucketFunKitTitle]: "/produtos/kit-diversao-balde",
-    [copy.text.instagramFiltersTitle]: "/produtos/filtros-instagram",
-    [copy.text.piggyBankHeading]: "/produtos/cofrinho",
-    [copy.text.coloringKitHeading]: "/produtos/kit-de-colorir",
-  };
   function productIdFromCartItem(item) {
-    const href = item.page || KIT_PAGES[item.name] || "";
+    if (typeof item.productId === "string" && item.productId.length > 0) {
+      return item.productId;
+    }
+    const href = item.page || "";
     const slugMatch = href.match(/\/produtos\/([^./]+)/u);
     if (!slugMatch) {
       return null;
     }
-    return productIdForRouteSlug(slugMatch[1]);
+    return currentProductIdByRouteSlug.get(slugMatch[1]) || null;
   }
   function resolvedUnitForCartItem(item, at = new Date()) {
     if (!item.price || item.price === copy.text.madeToOrder) {
@@ -1175,15 +1260,15 @@ function startShop() {
       const parsed = parseReais(item.price);
       return { base: parsed, final: parsed, rule: null };
     }
-    const baseFromCatalog = piecePriceByProductId[productId];
+    const baseFromCatalog = currentPiecePriceByProductId[productId];
     const base = baseFromCatalog ?? parseReais(item.price);
     const resolved = resolveProductPrice(
       {
         basePriceInReais: base,
-        categoryId: catalogCategoryByProductId[productId],
+        categoryId: currentCatalogCategoryByProductId[productId],
         productId,
       },
-      promotionRules,
+      currentPromotionRules,
       at,
     );
     return {
@@ -1237,8 +1322,8 @@ function startShop() {
       const promoActive = Boolean(promoLine && basePiecePrice && basePiecePrice !== piecePrice);
       if (promoLine) {
         promoLine.hidden = !promoActive;
-        const wasElement = promoLine.querySelector(".price-was");
-        const valueElement = promoLine.querySelector(".price-value");
+        const wasElement = promoLine.querySelector("[data-strike]");
+        const valueElement = promoLine.querySelector("[data-part='price']:not([data-strike])");
         if (wasElement) {
           wasElement.textContent = formatReais(basePiecePrice);
         }
@@ -1284,14 +1369,14 @@ function startShop() {
     });
   }
   function mixBreakdownLine(item) {
-    const definition = kitMixByProductName[item.name];
+    const definition = currentProductPieceMixById.get(productIdFromCartItem(item));
     if (!definition) {
       return null;
     }
     const pieces = packOf(item);
     const division =
       "kind" in definition && definition.kind === "easy-assembly"
-        ? easyAssemblyDivision(pieces)
+        ? easyAssemblyDivision(pieces, definition)
         : formatMixDivision(pieces, definition, copy.text.listJoinerComma, copy.text.listJoinerAnd);
     return `${pieces}${pieceWord(pieces)}: ${division}`;
   }
@@ -1341,23 +1426,42 @@ function startShop() {
     cart.forEach((item, index) => {
       lines.push("");
       lines.push(
-        formatCopyText(copy.text.cartMessageItemTemplate, { index: index + 1, name: item.name }),
+        formatCopyText(copy.text.cartMessageItemTemplate, {
+          index: index + 1,
+          name: item.name,
+        }),
       );
       if (item.personName) {
-        lines.push(formatCopyText(copy.text.cartSummaryNameTemplate, { value: item.personName }));
+        lines.push(
+          formatCopyText(copy.text.cartSummaryNameTemplate, {
+            value: item.personName,
+          }),
+        );
       }
       if (item.personAge) {
-        lines.push(formatCopyText(copy.text.cartSummaryAgeTemplate, { value: item.personAge }));
+        lines.push(
+          formatCopyText(copy.text.cartSummaryAgeTemplate, {
+            value: item.personAge,
+          }),
+        );
       }
       if (item.units) {
-        lines.push(formatCopyText(copy.text.cartSummaryPieceCountTemplate, { value: item.units }));
+        lines.push(
+          formatCopyText(copy.text.cartSummaryPieceCountTemplate, {
+            value: item.units,
+          }),
+        );
       }
       const breakdown = mixBreakdownLine(item);
       if (breakdown) {
         lines.push(breakdown);
       }
       if (item.gender) {
-        lines.push(formatCopyText(copy.text.cartMessageGenderTemplate, { value: item.gender }));
+        lines.push(
+          formatCopyText(copy.text.cartMessageGenderTemplate, {
+            value: item.gender,
+          }),
+        );
       }
       if (item.eventDate) {
         lines.push(
@@ -1370,17 +1474,97 @@ function startShop() {
         lines.push(copy.text.cartMessageWithObservations);
       }
       lines.push(
-        formatCopyText(copy.text.cartMessageProductQuantityTemplate, { value: item.quantity }),
+        formatCopyText(copy.text.cartMessageProductQuantityTemplate, {
+          value: item.quantity,
+        }),
       );
     });
-    if (couponActive()) {
+    const couponCode = couponActive() ? appliedCoupon : readSavedCoupon();
+    if (couponCode) {
       lines.push("");
-      lines.push(formatCopyText(copy.text.cartMessageCouponTemplate, { code: appliedCoupon }));
+      lines.push(
+        formatCopyText(copy.text.cartMessageCouponTemplate, {
+          code: couponCode,
+        }),
+      );
     }
     const postalCode = readSavedPostalCode();
     if (postalCode.replace(/\D/g, "").length === POSTAL_CODE_DIGIT_COUNT) {
-      lines.push(formatCopyText(copy.text.cartSummaryPostalCodeTemplate, { value: postalCode }));
+      lines.push(
+        formatCopyText(copy.text.cartSummaryPostalCodeTemplate, {
+          value: postalCode,
+        }),
+      );
     }
+    return lines.join("\n");
+  }
+  function productOrderText(root: HTMLElement) {
+    const product = root.querySelector(".product-title")?.textContent.trim();
+    const form = root.querySelector<HTMLFormElement>(".product-personal");
+    if (!product || !form) {
+      return copy.text.quickOrderWhatsAppGreeting;
+    }
+    const lines = [formatCopyText(copy.text.productOrderWhatsAppTemplate, { product })];
+    const details: [string, string | undefined][] = [
+      [
+        copy.text.cartSummaryNameTemplate,
+        form.querySelector<HTMLInputElement>("[name=person-name]")?.value.trim(),
+      ],
+      [
+        copy.text.cartSummaryAgeTemplate,
+        form.querySelector<HTMLInputElement>("[name=person-age]")?.value.trim(),
+      ],
+      [
+        copy.text.cartMessageGenderTemplate,
+        form.querySelector<HTMLInputElement>("[name=person-gender]:checked")?.value.trim(),
+      ],
+      [
+        copy.text.cartMessageEventDateTemplate,
+        form.querySelector<HTMLInputElement>("[name=event-date]")?.value.trim(),
+      ],
+      [
+        copy.text.cartSummaryPieceCountTemplate,
+        form.querySelector<HTMLInputElement>("[name=person-units]:checked")?.value.trim(),
+      ],
+    ];
+    for (const [template, value] of details) {
+      if (value) {
+        lines.push(formatCopyText(template, { value }));
+      }
+    }
+    const notes = form.querySelector<HTMLTextAreaElement>("[name=person-notes]")?.value.trim();
+    if (notes) {
+      lines.push(formatCopyText(copy.text.productOrderNotesTemplate, { value: notes }));
+    }
+    let couponCode = appliedCoupon || readSavedCoupon();
+    if (!couponCode && root.querySelector('.coupon-status[data-state="ok"]')) {
+      couponCode = root.querySelector<HTMLInputElement>(".coupon-input")?.value || "";
+    }
+    if (couponCode) {
+      lines.push("");
+      lines.push(
+        formatCopyText(copy.text.cartMessageCouponTemplate, {
+          code: couponCode,
+        }),
+      );
+    }
+    const freightResult = root.querySelector('.freight-result[data-state="ok"]');
+    const postalCode =
+      readSavedPostalCode() ||
+      (freightResult ? root.querySelector<HTMLInputElement>(".freight input")?.value || "" : "");
+    if (postalCode.replace(/\D/g, "").length === POSTAL_CODE_DIGIT_COUNT) {
+      lines.push(
+        formatCopyText(copy.text.cartSummaryPostalCodeTemplate, {
+          value: postalCode,
+        }),
+      );
+    }
+    lines.push("");
+    lines.push(
+      formatCopyText(copy.text.productOrderLinkTemplate, {
+        url: location.href,
+      }),
+    );
     return lines.join("\n");
   }
   function updateCartSendControl() {
@@ -1521,7 +1705,7 @@ function startShop() {
         title.textContent = item.name;
       }
       const openPage = () => {
-        const href = item.page || KIT_PAGES[item.name];
+        const href = item.page;
         if (href) {
           location.href = href;
         }
@@ -1616,13 +1800,24 @@ function startShop() {
     const bits = [];
     if (isCartReady && cart.length) {
       bits.push(cartMessage());
+    } else {
+      const productDetail = document.querySelector<HTMLElement>(".product-detail");
+      if (productDetail) {
+        bits.push(productOrderText(productDetail));
+      }
     }
     return bits.join("\n\n");
   }
   function refreshOrderLinks() {
     const text = orderText();
+    document.querySelectorAll("[data-slot='product-order']").forEach((link) => {
+      const root = link.closest<HTMLElement>(".product-detail");
+      if (root) {
+        link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(productOrderText(root))}`;
+      }
+    });
     document.querySelectorAll("[data-order='whatsapp']").forEach((link) => {
-      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || emptyOrder)}`;
+      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || EMPTY_ORDER_TEXT)}`;
       link.removeAttribute("aria-disabled");
     });
   }
@@ -1680,10 +1875,11 @@ function startShop() {
         imageAlt: imageAlt || "",
         name,
         notes: person.notes || "",
-        page: currentProductPath() || KIT_PAGES[name] || "",
+        page: currentProductPath(),
         personAge: person.age || "",
         personName: person.name || "",
         price: price && price !== copy.text.madeToOrder ? price : "",
+        productId: document.querySelector(".product-detail")?.dataset.productId || "",
         quantity: 1,
         units: person.units || "",
       });
@@ -2024,8 +2220,25 @@ function startShop() {
     });
   }
   function recolorSvgText(svgText, color) {
-    const target = hexHue(color || "var(--color-rose-460)");
+    const target = hexHue(resolveProductColor(color || "var(--color-rose-460)"));
     return svgText.replace(/#([0-9a-fA-F]{6})\b/g, (hex) => shiftKitColor(hex, target));
+  }
+  function resolveProductColor(color) {
+    if (/^#[\da-f]{6}$/iu.test(color)) {
+      return color;
+    }
+    const probe = document.createElement("span");
+    probe.style.color = color;
+    document.body.append(probe);
+    const channels = getComputedStyle(probe).color.match(/\d+/gu);
+    probe.remove();
+    if (!channels || channels.length < COLOR_CHANNEL_COUNT) {
+      return color;
+    }
+    return `#${channels
+      .slice(0, COLOR_CHANNEL_COUNT)
+      .map((channel) => Number(channel).toString(HEX_RADIX).padStart(HEX_PAIR_LENGTH, "0"))
+      .join("")}`;
   }
   function productArtState() {
     const form = document.querySelector(".product-personal");
@@ -2056,6 +2269,13 @@ function startShop() {
   }
   function writeArtCopy(svg, state) {
     syncPersonalizationArtCopy(svg, state, personalizationPlaceholders());
+    const quantity = svg.querySelector<SVGTextElement>('[data-part="product-art-quantity"]');
+    if (quantity) {
+      quantity.textContent = state.units;
+      quantity.setAttribute("fill", state.color || "var(--color-rose-460)");
+    }
+    const quantityCircle = svg.querySelector<SVGCircleElement>(".art-quantity circle");
+    quantityCircle?.setAttribute("stroke", state.color || "var(--color-rose-460)");
     const note = svg.querySelector(".art-note");
     if (note) {
       note.textContent = state.notes || "";
@@ -2091,6 +2311,7 @@ function startShop() {
     circle.setAttribute("stroke-width", "3");
     const text = svgNode(svg, "text");
     text.setAttribute("class", "art-units");
+    text.setAttribute("data-part", "product-art-quantity");
     text.setAttribute("text-anchor", "middle");
     text.setAttribute("dominant-baseline", "middle");
     text.setAttribute("y", "1");
@@ -2102,6 +2323,67 @@ function startShop() {
     bubble.append(circle, text);
     anchor.appendChild(bubble);
     svg.appendChild(anchor);
+  }
+  function addGalleryPersonalization(svg, state, labelTransform) {
+    const group = svgNode(svg, "g");
+    group.setAttribute("class", "art-on-product");
+    group.setAttribute("data-part", "product-art-label");
+    group.setAttribute("transform", labelTransform);
+    const plate = svgNode(svg, "g") as SVGGElement;
+    mountPersonalizationLabelPlate(
+      {
+        create: (name) => svgNode(svg, name),
+        root: svg,
+      },
+      plate,
+      state,
+      personalizationPlaceholders(),
+    );
+    group.appendChild(plate);
+    svg.appendChild(group);
+    addQuantityBubble(svg, state);
+    writeArtCopy(svg, state);
+  }
+  function svgMatrixTransform(element) {
+    const rootMatrix = element.ownerSVGElement?.getScreenCTM();
+    const elementMatrix = element.getScreenCTM();
+    if (!rootMatrix || !elementMatrix) {
+      return null;
+    }
+    const matrix = rootMatrix.inverse().multiply(elementMatrix);
+    return `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})`;
+  }
+  function productArtLabelTransform(stage) {
+    const productArtLabel = stage.querySelector<SVGGElement>(
+      '.product-art-live [data-part="product-art-label"]',
+    );
+    return (
+      productArtLabel?.getAttribute("data-art-transform") ||
+      `translate(${ART_GALLERY_LABEL_X_IN_PIXELS} ${ART_GALLERY_LABEL_Y_IN_PIXELS})`
+    );
+  }
+  function syncProductGalleryArt(stage) {
+    const state = productArtState();
+    const container = stage.querySelector<HTMLElement>('[data-part="product-gallery-art"]');
+    if (!state || !container) {
+      return;
+    }
+    let svg = container.querySelector<SVGSVGElement>("svg");
+    if (!svg) {
+      svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("data-part", "product-gallery-personalization");
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svg.setAttribute(
+        "viewBox",
+        `0 0 ${ART_VIEWBOX_FALLBACK_IN_PIXELS} ${ART_VIEWBOX_HEIGHT_IN_PIXELS}`,
+      );
+      addGalleryPersonalization(svg, state, productArtLabelTransform(stage));
+      container.appendChild(svg);
+    } else {
+      writeArtCopy(svg, state);
+    }
+    container.hidden = stage.dataset.galleryActive !== "true";
   }
   function addArtCopy(svg, state) {
     const piece =
@@ -2132,6 +2414,7 @@ function startShop() {
       : ART_FALLBACK_Y_IN_PIXELS;
     const group = svgNode(svg, "g");
     group.setAttribute("class", "art-on-product");
+    group.setAttribute("data-part", "product-art-label");
     group.setAttribute("transform", `translate(${cx} ${cy})`);
     const plate = svgNode(svg, "g") as SVGGElement;
     mountPersonalizationLabelPlate(
@@ -2156,10 +2439,19 @@ function startShop() {
     note.setAttribute("display", state.notes ? "" : "none");
     group.appendChild(note);
     (local ? face.parentNode : svg).appendChild(group);
+    const labelTransform = svgMatrixTransform(group);
+    if (labelTransform) {
+      group.setAttribute("data-art-transform", labelTransform);
+    }
     addQuantityBubble(svg, state);
     writeArtCopy(svg, state);
   }
   function scheduleProductArt() {
+    const stage = document.querySelector<HTMLElement>(".product-stage");
+    if (stage?.dataset.galleryActive === "true") {
+      syncProductGalleryArt(stage);
+      return;
+    }
     const state = productArtState();
     if (!state) {
       return;
@@ -2176,13 +2468,372 @@ function startShop() {
       PRODUCT_ART_DELAY_IN_MILLISECONDS,
     );
   }
+  function initializeProductImageGallery(stage: HTMLElement) {
+    const image = stage.querySelector<HTMLImageElement>("img.product-photo");
+    const controls = stage.querySelector<HTMLElement>('[data-part="product-image-controls"]');
+    const previousButton = stage.querySelector<HTMLButtonElement>(
+      '[data-part="previous-product-image"]',
+    );
+    const nextButton = stage.querySelector<HTMLButtonElement>('[data-part="next-product-image"]');
+    if (!image || !controls || !previousButton || !nextButton) {
+      return;
+    }
+    const images = readProductGalleryImages(stage);
+    if (!images) {
+      return;
+    }
+    controls.hidden = images.length < PRODUCT_GALLERY_MINIMUM_IMAGE_COUNT;
+    bindProductGalleryEvents();
+    stage.dataset.imageIndex ||= "0";
+  }
+  function bindProductGalleryEvents() {
+    if (document.documentElement.dataset.productGalleryEventsBound === "true") {
+      return;
+    }
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) {
+        return;
+      }
+      const button = target.closest<HTMLButtonElement>(
+        '[data-part="previous-product-image"], [data-part="next-product-image"]',
+      );
+      const stage = button?.closest<HTMLElement>(".product-stage");
+      if (!button || !stage) {
+        return;
+      }
+      moveProductGallery(stage, button.dataset.part === "next-product-image" ? 1 : -1);
+    });
+    document.documentElement.dataset.productGalleryEventsBound = "true";
+  }
+  function readProductGalleryImages(stage: HTMLElement): ProductRecord["images"] | null {
+    try {
+      const images: unknown = JSON.parse(stage.dataset.images || "[]");
+      if (
+        Array.isArray(images) &&
+        images.length > 0 &&
+        images.every(
+          (image) =>
+            typeof image === "object" &&
+            image !== null &&
+            typeof image.alt === "string" &&
+            typeof image.src === "string",
+        )
+      ) {
+        return images as ProductRecord["images"];
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+  async function showProductGalleryImage(stage: HTMLElement, index: number) {
+    const images = readProductGalleryImages(stage);
+    const activeImage = stage.querySelector<HTMLImageElement>('[data-part="active-product-image"]');
+    const nextImage = stage.querySelector<HTMLImageElement>('[data-part="product-image-next"]');
+    const previousButton = stage.querySelector<HTMLButtonElement>(
+      '[data-part="previous-product-image"]',
+    );
+    const nextButton = stage.querySelector<HTMLButtonElement>('[data-part="next-product-image"]');
+    if (!images || !activeImage || !nextImage || !previousButton || !nextButton) {
+      return;
+    }
+    const currentIndex = ((index % images.length) + images.length) % images.length;
+    if (stage.dataset.imageChanging === "true") {
+      stage.dataset.pendingImageIndex = String(currentIndex);
+      return;
+    }
+    if (currentIndex === Number(stage.dataset.imageIndex)) {
+      return;
+    }
+    const selectedImage = images[currentIndex];
+    stage.dataset.galleryActive = "true";
+    syncProductGalleryArt(stage);
+    window.clearTimeout(productArtTimer);
+    stage.querySelector(".product-art-live")?.remove();
+    productArtKey = "";
+    stage.dataset.imageChanging = "true";
+    const selectedSource = assetPath(selectedImage.src);
+    const preloadImage = new window.Image();
+    preloadImage.loading = "eager";
+    preloadImage.src = selectedSource;
+    await preloadImage.decode().catch(() => null);
+    if (preloadImage.naturalWidth === 0) {
+      delete stage.dataset.galleryActive;
+      delete stage.dataset.imageChanging;
+      delete stage.dataset.pendingImageIndex;
+      const galleryArt = stage.querySelector<HTMLElement>('[data-part="product-gallery-art"]');
+      if (galleryArt) {
+        galleryArt.hidden = true;
+      }
+      scheduleProductArt();
+      return;
+    }
+    nextImage.removeAttribute("sizes");
+    nextImage.removeAttribute("srcset");
+    nextImage.src = selectedSource;
+    nextImage.alt = selectedImage.alt;
+    await nextImage.decode().catch(() => null);
+    if (nextImage.naturalWidth === 0) {
+      delete stage.dataset.imageChanging;
+      delete stage.dataset.pendingImageIndex;
+      return;
+    }
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    activeImage.dataset.part = "product-image-next";
+    nextImage.dataset.part = "active-product-image";
+    activeImage.setAttribute("aria-hidden", "true");
+    nextImage.removeAttribute("aria-hidden");
+    stage.dataset.imageIndex = String(currentIndex);
+    await new Promise<void>((resolve) => {
+      let transitionTimer = 0;
+      const finishTransition = () => {
+        window.clearTimeout(transitionTimer);
+        activeImage.removeEventListener("transitionend", finishTransition);
+        resolve();
+      };
+      transitionTimer = window.setTimeout(
+        finishTransition,
+        prefersReducedMotion ? 0 : PRODUCT_GALLERY_TRANSITION_DURATION_IN_MILLISECONDS,
+      );
+      activeImage.addEventListener("transitionend", finishTransition, {
+        once: true,
+      });
+    });
+    delete stage.dataset.imageChanging;
+    syncProductGalleryArt(stage);
+    const pendingImageIndex = Number(stage.dataset.pendingImageIndex);
+    delete stage.dataset.pendingImageIndex;
+    if (Number.isInteger(pendingImageIndex) && pendingImageIndex !== currentIndex) {
+      void showProductGalleryImage(stage, pendingImageIndex);
+    }
+  }
+  function moveProductGallery(stage: HTMLElement, direction: number) {
+    const pendingImageIndex = Number(stage.dataset.pendingImageIndex);
+    const currentIndex = Number.isInteger(pendingImageIndex)
+      ? pendingImageIndex
+      : Number(stage.dataset.imageIndex) || 0;
+    showProductGalleryImage(stage, currentIndex + direction);
+  }
+  async function hydrateProductGallery(stage: HTMLElement) {
+    const routeSlug =
+      stage.dataset.productRouteSlug ||
+      location.pathname
+        .split("/")
+        .at(-1)
+        ?.replace(/\.html$/u, "");
+    if (!routeSlug) {
+      return;
+    }
+    const [product, promotionRules] = await Promise.all([
+      getProductFromApi(routeSlug),
+      getPromotionRulesFromApi(),
+    ]);
+    currentPromotionRules = promotionRules;
+    if (!product) {
+      return;
+    }
+    const root = stage.closest<HTMLElement>(".product-detail");
+    const title = root?.querySelector(".product-title");
+    const description = root?.querySelector(".product-description");
+    if (title) {
+      title.textContent = product.title;
+    }
+    if (description) {
+      description.textContent = product.description;
+    }
+    if (root) {
+      root.dataset.productCategory = product.categoryId;
+      root.dataset.productId = product.id;
+      currentProductIdByRouteSlug.set(product.routeSlug, product.id);
+      currentProductPieceMixById.set(product.id, product.pieceMix);
+      const details = [product.includes, product.finishing, product.differential];
+      root.querySelectorAll(".product-specs li").forEach((item, index) => {
+        const detail = details[index];
+        const strong = item.querySelector("strong");
+        if (detail && strong?.nextSibling?.nodeType === Node.TEXT_NODE) {
+          strong.nextSibling.textContent = ` ${detail}`;
+        }
+      });
+      const offer = root.querySelector<HTMLElement>(".price-offer");
+      if (offer) {
+        offer.dataset.productId = product.id;
+        offer.dataset.basePiecePrice = String(product.piecePriceInReais);
+        const resolved = resolveProductPrice(
+          {
+            basePriceInReais: product.piecePriceInReais,
+            categoryId: product.categoryId,
+            productId: product.id,
+          },
+          currentPromotionRules,
+        );
+        offer.dataset.piecePrice = String(resolved.finalPriceInReais);
+        currentCatalogCategoryByProductId[product.id] = product.categoryId;
+        currentPiecePriceByProductId[product.id] = product.piecePriceInReais;
+      }
+      syncProductPiecePrices();
+    }
+    stage.dataset.images = JSON.stringify(product.images);
+    stage.dataset.imageIndex = "0";
+    const firstImage = product.images[0];
+    const image = stage.querySelector<HTMLImageElement>("img.product-photo");
+    if (firstImage && image) {
+      image.src = assetPath(firstImage.src);
+      image.alt = firstImage.alt;
+      image.hidden = false;
+    }
+    initializeProductImageGallery(stage);
+  }
+  async function hydrateCatalogProducts() {
+    const [products, promotionRules] = await Promise.all([
+      getProductsFromApi(),
+      getPromotionRulesFromApi(),
+    ]);
+    currentPromotionRules = promotionRules;
+    if (!products) {
+      return;
+    }
+    products.forEach((product) => {
+      currentProductIdByRouteSlug.set(product.routeSlug, product.id);
+      currentProductPieceMixById.set(product.id, product.pieceMix);
+      currentCatalogCategoryByProductId[product.id] = product.categoryId;
+      currentPiecePriceByProductId[product.id] = product.piecePriceInReais;
+    });
+    const highlights = [
+      ...document.querySelectorAll<HTMLAnchorElement>("[data-product-highlight]"),
+    ];
+    const featuredProducts = products.filter((product) => product.isFeatured);
+    highlights.forEach((highlight, index) => {
+      const product = featuredProducts[index];
+      const image = product?.images[0];
+      const element = highlight.querySelector("img");
+      const title = highlight.querySelector("b");
+      if (!product || !image || !element || !title) {
+        highlight.hidden = true;
+        return;
+      }
+      highlight.href = product.pagePath;
+      highlight.hidden = false;
+      element.src = assetPath(image.src);
+      element.alt = image.alt;
+      title.textContent = product.title;
+      highlight.dataset.category = product.categoryId;
+    });
+    highlights.slice(featuredProducts.length).forEach((highlight) => {
+      highlight.hidden = true;
+    });
+    const grid = document.querySelector<HTMLElement>("[data-part='products-grid']");
+    const template = document.querySelector<HTMLTemplateElement>(
+      "[data-part='product-card-template']",
+    );
+    if (!grid || !template?.content.firstElementChild) {
+      return;
+    }
+    grid.replaceChildren();
+    for (const product of products) {
+      const card = template.content.firstElementChild.cloneNode(true) as HTMLElement;
+      const firstImage = product.images[0];
+      if (!firstImage) {
+        continue;
+      }
+      card.dataset.category = product.categoryId;
+      card.dataset.page = product.pagePath;
+      card.dataset.part = product.id.replace(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
+      let theme = "kit";
+      switch (product.categoryId) {
+        case "aniversario": {
+          break;
+        }
+        case "batizado": {
+          theme = "baptism";
+          break;
+        }
+        case "cha-revelacao": {
+          theme = "gender-reveal";
+          break;
+        }
+        case "kit-montagem":
+        case "lembrancinhas": {
+          break;
+        }
+      }
+      const thumb = card.querySelector<HTMLElement>("[data-part='product-thumb']");
+      if (thumb) {
+        thumb.dataset.theme = theme;
+      }
+      const image = card.querySelector<HTMLImageElement>(".product-art");
+      if (image) {
+        image.src = assetPath(firstImage.src);
+        image.alt = firstImage.alt;
+        image.hidden = false;
+      }
+      const link = card.querySelector<HTMLAnchorElement>("[data-part='product-link']");
+      if (link) {
+        link.href = product.pagePath;
+        link.textContent = product.title;
+      }
+      const orderLink = card.querySelector<HTMLAnchorElement>("[data-part='product-order']");
+      if (orderLink) {
+        orderLink.href = product.pagePath;
+        orderLink.textContent = copy.text.chooseKitButton;
+      }
+      card.querySelector<HTMLElement>("[data-part='product-description']")!.textContent =
+        product.description;
+      card.querySelector<HTMLElement>("[data-part='product-includes']")!.textContent =
+        product.includes;
+      card.querySelector<HTMLElement>("[data-part='product-finishing']")!.textContent =
+        product.finishing;
+      card.querySelector<HTMLElement>("[data-part='product-differential']")!.textContent =
+        product.differential;
+      const offer = card.querySelector<HTMLElement>(".price-offer");
+      if (offer) {
+        offer.dataset.productId = product.id;
+        offer.dataset.basePiecePrice = String(product.piecePriceInReais);
+        currentCatalogCategoryByProductId[product.id] = product.categoryId;
+        currentPiecePriceByProductId[product.id] = product.piecePriceInReais;
+        const resolved = resolveProductPrice(
+          {
+            basePriceInReais: product.piecePriceInReais,
+            categoryId: product.categoryId,
+            productId: product.id,
+          },
+          currentPromotionRules,
+        );
+        offer.dataset.piecePrice = String(resolved.finalPriceInReais);
+        const price = card.querySelector<HTMLElement>("[data-part='product-price']");
+        const totalLabel = card.querySelector<HTMLElement>("[data-part='product-total-label']");
+        const total = card.querySelector<HTMLElement>("[data-part='product-total']");
+        if (price && totalLabel && total) {
+          price.textContent = formatCopyText(copy.text.perPiecePriceTemplate, {
+            price: formatReais(resolved.finalPriceInReais),
+          });
+          totalLabel.textContent = formatCopyText(copy.text.totalForQuantityLabelTemplate, {
+            pieces: SMALL_PACK_QUANTITY,
+            total: "",
+          });
+          total.textContent = formatReais(resolved.finalPriceInReais * SMALL_PACK_QUANTITY);
+        }
+      }
+      grid.append(card);
+    }
+    const allFilterLabel = document.querySelector<HTMLElement>("[data-filter='todos'] .pill-label");
+    if (allFilterLabel) {
+      allFilterLabel.textContent = formatCopyText(copy.text.allFilterLabelWithCount, {
+        count: products.length,
+      });
+    }
+    syncProductPiecePrices();
+    const requested = new URL(window.location.href).searchParams.get(filterQueryParameter);
+    const active = document.querySelector(`[data-filter="${requested || "todos"}"]`);
+    applyFilter(active?.getAttribute("data-filter") || "todos");
+  }
   async function buildProductArt(state, key) {
     const fresh = productArtState();
     if (!fresh || artKey(fresh) !== key) {
       return;
     }
     const stage = document.querySelector(".product-stage");
-    if (!stage || !fresh.src) {
+    if (!stage || stage.dataset.galleryActive === "true" || !fresh.src) {
       return;
     }
     let raw = productSvgCache.get(fresh.src);
@@ -2195,7 +2846,7 @@ function startShop() {
       productSvgCache.set(fresh.src, raw);
     }
     const current = productArtState();
-    if (current && artKey(current) !== key) {
+    if (stage.dataset.galleryActive === "true" || (current && artKey(current) !== key)) {
       return;
     }
     const doc = new DOMParser().parseFromString(recolorSvgText(raw, fresh.color), "image/svg+xml");
@@ -2218,95 +2869,14 @@ function startShop() {
     svg.prepend(artTitle);
     svg.setAttribute("overflow", "hidden");
     stage.querySelector(".product-art-live")?.remove();
-    stage.appendChild(svg);
+    stage.querySelector('[data-part="product-art-container"]')?.appendChild(svg);
     addArtCopy(svg, fresh);
     productArtKey = key;
   }
-  function syncProductCaption(form) {
-    const stage = document.querySelector(".product-stage");
-    if (!stage || !form) {
-      return;
-    }
-    const name = form.querySelector("[name=person-name]")?.value.trim() || "";
-    const age = form.querySelector("[name=person-age]")?.value.trim() || "";
-    const nameElement = stage.querySelector("[data-caption=name]");
-    const ageElement = stage.querySelector("[data-caption=age]");
-    const placeholders = personalizationPlaceholders();
-    const caption = stage.querySelector(".product-caption");
-    const captionName = name || placeholders.name;
-    const captionAge = age ? formatPersonalizationAgeLabel(age) : placeholders.age;
-    if (nameElement) {
-      nameElement.textContent = captionName;
-      nameElement.toggleAttribute("data-muted", !name);
-    }
-    if (ageElement) {
-      ageElement.textContent = captionAge;
-      ageElement.toggleAttribute("data-muted", !age);
-    }
-    caption?.toggleAttribute("data-empty", !(name || age));
-    scheduleProductArt();
-  }
-  function catalogGender() {
-    const value = (new URLSearchParams(location.search).get("genero") || "").trim().toLowerCase();
-    if (value === "menina" || value === "meninas") {
-      return copy.text.genderGirl;
-    }
-    if (value === "menino" || value === "meninos") {
-      return copy.text.genderBoy;
-    }
-    return "";
-  }
-  function applyCatalogGender(form) {
-    const gender = catalogGender();
-    if (!gender) {
-      return false;
-    }
-    const radio = form.querySelector(`[name=person-gender][value="${gender}"]`);
-    if (!radio) {
-      return false;
-    }
-    radio.checked = true;
-    radio.dispatchEvent(new Event("change", { bubbles: true }));
-    return true;
-  }
-  function syncGenderQuery(form) {
-    const selectedGender = form.querySelector("[name=person-gender]:checked");
-    if (!selectedGender) {
-      return;
-    }
-    let genderQueryValue = "";
-    switch (selectedGender.value) {
-      case copy.text.genderBoy: {
-        genderQueryValue = "menino";
-        break;
-      }
-      case copy.text.genderGirl: {
-        genderQueryValue = "menina";
-        break;
-      }
-    }
-    if (!genderQueryValue) {
-      return;
-    }
-    const url = new URL(window.location.href);
-    url.searchParams.set("genero", genderQueryValue);
-    window.history.replaceState(window.history.state, "", url.href);
-  }
   document.querySelectorAll(".product-personal").forEach((form) => {
-    applyCatalogGender(form);
-    form.querySelectorAll("[name=person-gender]").forEach((radio) => {
-      radio.addEventListener("change", () => syncGenderQuery(form));
-    });
-    form
-      .querySelector("[name=person-name]")
-      ?.addEventListener("input", () => syncProductCaption(form));
-    form
-      .querySelector("[name=person-age]")
-      ?.addEventListener("input", () => syncProductCaption(form));
-    form.querySelector("[name=person-notes]")?.addEventListener("input", () => {
-      syncProductCaption(form);
-      scheduleProductArt();
-    });
+    form.querySelector("[name=person-name]")?.addEventListener("input", scheduleProductArt);
+    form.querySelector("[name=person-age]")?.addEventListener("input", scheduleProductArt);
+    form.querySelector("[name=person-notes]")?.addEventListener("input", scheduleProductArt);
     form.querySelectorAll("[name=person-units]").forEach((radio) => {
       radio.addEventListener("change", () => {
         syncProductPiecePrices();
@@ -2314,9 +2884,15 @@ function startShop() {
         scheduleProductArt();
       });
     });
-    syncProductCaption(form);
     scheduleProductArt();
   });
+  document.querySelectorAll(".product-stage").forEach(initializeProductImageGallery);
+  document.querySelectorAll<HTMLElement>(".product-stage").forEach((stage) => {
+    void hydrateProductGallery(stage);
+  });
+  void hydrateCatalogProducts();
+  void hydrateCategories();
+  void hydrateFeedbacks();
   document.querySelectorAll("button.button-buy-whatsapp").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.preventDefault();
@@ -2523,6 +3099,7 @@ function startShop() {
       note.dataset.state = state;
       note.textContent = text;
     });
+    refreshOrderLinks();
   }
   async function applyCoupon(raw, source) {
     const value = normalizeCoupon(raw);
@@ -2533,6 +3110,7 @@ function startShop() {
     appliedCoupon = "";
     appliedCouponDiscountPercentage = 0;
     writeSavedCoupon();
+    refreshOrderLinks();
     syncSheetDeal();
     if (typeof renderCart === "function") {
       renderCart();
@@ -2561,6 +3139,7 @@ function startShop() {
       if (typeof renderCart === "function") {
         renderCart();
       }
+      refreshOrderLinks();
       return;
     }
     if (source) {
@@ -2596,6 +3175,7 @@ function startShop() {
     );
     syncSheetDeal();
     renderCart();
+    refreshOrderLinks();
   }
   try {
     localStorage.removeItem(COUPON_KEY);
@@ -2739,45 +3319,11 @@ function startShop() {
   renderCart();
   window.__atelieOrdersReady = true;
   refreshOrderLinks();
-  function shippingRegionName(region) {
-    switch (region) {
-      case ShippingRegion.BAHIA: {
-        return copy.text.shippingRegionBahia;
-      }
-      case ShippingRegion.CENTRAL_WEST: {
-        return copy.text.shippingRegionCenterWest;
-      }
-      case ShippingRegion.MINAS_GERAIS: {
-        return copy.text.shippingRegionMinasGerais;
-      }
-      case ShippingRegion.NORTHEAST_COAST: {
-        return copy.text.shippingRegionNordesteCoastal;
-      }
-      case ShippingRegion.NORTH_NORTHEAST: {
-        return copy.text.shippingRegionNorthNortheast;
-      }
-      case ShippingRegion.PARANA_SANTA_CATARINA: {
-        return copy.text.shippingRegionParanaSantaCatarina;
-      }
-      case ShippingRegion.RIO_ESPIRITO_SANTO: {
-        return copy.text.shippingRegionRioEspiritoSanto;
-      }
-      case ShippingRegion.RIO_GRANDE_DO_SUL: {
-        return copy.text.shippingRegionRioGrandeDoSul;
-      }
-      case ShippingRegion.SAO_PAULO: {
-        return copy.text.shippingRegionSaoPaulo;
-      }
-      case ShippingRegion.SERGIPE: {
-        return copy.text.shippingRegionSergipe;
-      }
-    }
-  }
   function freightSentence(estimate) {
     return formatCopyText(copy.text.shippingEstimateTemplate, {
       high: formatReais(estimate.highInReais),
       low: formatReais(estimate.lowInReais),
-      place: shippingRegionName(estimate.region),
+      place: estimate.region,
     });
   }
   const POSTAL_CODE_STORAGE_KEY = "atelie-cep";
@@ -2842,6 +3388,7 @@ function startShop() {
         result.removeAttribute("data-state");
       }
     });
+    refreshOrderLinks();
     renderCart();
   }
   function applyPostalCode(raw, source, announce) {
@@ -2861,6 +3408,7 @@ function startShop() {
       source.value = value;
     }
     writeSavedPostalCode(value);
+    refreshOrderLinks();
     const digits = value.replace(/\D/g, "");
     window.clearTimeout(freightTimer);
     if (!announce) {
@@ -3085,7 +3633,7 @@ function startShop() {
   syncToTop();
   document.querySelectorAll("[data-order='whatsapp']").forEach((link) => {
     if (!link.getAttribute("href") || link.getAttribute("href") === "#") {
-      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(emptyOrder)}`;
+      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(EMPTY_ORDER_TEXT)}`;
     }
   });
   document.addEventListener("input", (event) => {
@@ -3315,39 +3863,6 @@ function startShop() {
       if (typeof scheduleProductArt === "function") {
         scheduleProductArt();
       }
-    });
-  });
-  document.querySelectorAll(".product-stage").forEach((stage) => {
-    const pencil = document.createElement("button");
-    pencil.type = "button";
-    pencil.className = "art-pencil";
-    pencil.hidden = true;
-    pencil.setAttribute("aria-label", copy.text.writeOnArtLabel);
-    pencil.textContent = "✎";
-    const field = document.createElement("input");
-    field.className = "art-write";
-    field.hidden = true;
-    field.maxLength = 80;
-    field.setAttribute("aria-label", copy.text.artTextLabel);
-    stage.append(pencil, field);
-    stage.addEventListener("click", (event) => {
-      if (event.target.closest(copy.text.interactiveElementsSelector)) {
-        return;
-      }
-      pencil.hidden = false;
-    });
-    pencil.addEventListener("click", (event) => {
-      event.stopPropagation();
-      field.hidden = false;
-      field.focus();
-    });
-    field.addEventListener("input", () => {
-      const notes = stage.closest(".product-detail")?.querySelector("[name=person-notes]");
-      if (!notes) {
-        return;
-      }
-      notes.value = field.value;
-      notes.dispatchEvent(new Event("input", { bubbles: true }));
     });
   });
   document.querySelectorAll("video").forEach((video) => {

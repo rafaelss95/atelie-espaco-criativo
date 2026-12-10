@@ -1,41 +1,27 @@
 import { expect, test } from "vitest";
-import { catalogProductCardCount } from "#source/catalog.ts";
 import { catalogProblems } from "#source/checks/catalog-rules.ts";
 import { writeTree } from "#tests/temporary-files.ts";
 
-test("flags catalog pages without the dynamic product count", () => {
-  const cards = Array.from(
-    { length: catalogProductCardCount },
-    () => '<article class="product-card"></article>',
-  ).join("\n");
+test("flags catalog pages without an API grid or template", () => {
   const root = writeTree({
-    "src/pages/catalogo.astro": `${cards}\ncopy.text.allProductsFilterCount\n`,
+    "src/pages/catalogo.astro": "<main></main>\n",
+    "src/scripts/shop.ts": "export {};\n",
   });
   const problems = catalogProblems(root);
+  expect(problems).toContain("src/pages/catalogo.astro must render the API-backed product grid");
   expect(problems).toContain(
-    "src/pages/catalogo.astro must show the dynamic catalog filter product count",
-  );
-  expect(problems).toContain(
-    "src/pages/catalogo.astro must import catalogProductCardCount from source/catalog.ts",
+    "src/pages/catalogo.astro must provide a product card template for API records",
   );
 });
 
-test("detects incorrect product card totals and order", () => {
+test("requires products and images to come from the API", () => {
   const root = writeTree({
-    "src/pages/catalogo.astro": [
-      '<article class="product-card" data-part="instagram-filters"></article>',
-      '<article class="product-card" data-part="party-favors"></article>',
-      "allFilterLabelWithCount count: catalogProductCardCount catalogProductCardCount",
-      "",
-    ].join("\n"),
+    "src/pages/catalogo.astro":
+      '<div data-part="products-grid"></div>\n<template data-part="product-card-template"></template>\n',
+    "src/scripts/shop.ts": "getProductsFromApi(); product.images;\n",
   });
   const problems = catalogProblems(root);
-  expect(problems).toContain(
-    `src/pages/catalogo.astro lists 2 product cards but catalogProductCardCount is ${catalogProductCardCount}`,
-  );
-  expect(problems).toContain(
-    "src/pages/catalogo.astro product card order must match catalogProductCardDataParts (instagram-filters last)",
-  );
+  expect(problems).toEqual([]);
 });
 
 test("accepts this repository", () => {

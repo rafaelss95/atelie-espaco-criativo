@@ -49,6 +49,10 @@ export type PromotionRule = {
   value: number;
 };
 
+type PromotionApiPayload = {
+  promotions?: unknown;
+};
+
 export type PromotionProduct = {
   basePriceInReais: number;
   categoryId: string;
@@ -67,14 +71,52 @@ export type ResolvedProductPrice = {
   finalPriceInReais: number;
 };
 
-export const promotionRules: readonly PromotionRule[] = [
-  {
-    id: "site-wide-5",
-    scope: { kind: PromotionScopeKind.ALL },
-    type: PromotionRuleType.PERCENTAGE,
-    value: 5,
-  },
-];
+export async function getPromotionRulesFromApi(): Promise<readonly PromotionRule[]> {
+  try {
+    const response = await fetch("/api/promotions", { headers: { Accept: "application/json" } });
+    if (!response.ok) {
+      return [];
+    }
+    const payload = (await response.json()) as PromotionApiPayload;
+    if (!Array.isArray(payload.promotions)) {
+      return [];
+    }
+    return payload.promotions.filter(isPromotionRule);
+  } catch {
+    return [];
+  }
+}
+
+function isPromotionRule(value: unknown): value is PromotionRule {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  const rule = value as Partial<PromotionRule>;
+  if (
+    typeof rule.id !== "string" ||
+    typeof rule.value !== "number" ||
+    !Object.values(PromotionRuleType).includes(rule.type as PromotionRuleType) ||
+    typeof rule.scope !== "object" ||
+    rule.scope === null ||
+    !Object.values(PromotionScopeKind).includes(rule.scope.kind)
+  ) {
+    return false;
+  }
+  switch (rule.scope.kind) {
+    case PromotionScopeKind.ALL: {
+      return true;
+    }
+    case PromotionScopeKind.ALL_EXCEPT: {
+      return "productIds" in rule.scope && Array.isArray(rule.scope.productIds);
+    }
+    case PromotionScopeKind.CATEGORIES: {
+      return "categoryIds" in rule.scope && Array.isArray(rule.scope.categoryIds);
+    }
+    case PromotionScopeKind.ONLY: {
+      return "productIds" in rule.scope && Array.isArray(rule.scope.productIds);
+    }
+  }
+}
 
 export function resolveProductPrice(
   product: PromotionProduct,

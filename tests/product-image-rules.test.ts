@@ -1,22 +1,18 @@
 import { expect, test } from "vitest";
-import { productImageBuildProblems } from "#source/checks/product-image-rules.ts";
-import { productImageAssetById } from "#source/product-images.ts";
+import { productImageSourceProblems } from "#source/checks/product-image-rules.ts";
 import { writeTree } from "#tests/temporary-files.ts";
 
-test("reports missing built product images", () => {
-  const root = writeTree({});
-  const assetPath = Object.values(productImageAssetById)[0];
-  if (assetPath == null) {
-    return;
-  }
-  expect(productImageBuildProblems(root).some((problem) => problem.includes(assetPath))).toBe(true);
+test("requires product images to be represented in the D1 migration", () => {
+  const root = writeTree({
+    "migrations/0002_create_products.sql": "CREATE TABLE products (id TEXT PRIMARY KEY);",
+    "source/product-repository.ts": "export type ProductRecord = {};",
+    "src/pages/catalogo.astro": '<img class="product-art" />',
+  });
+  expect(productImageSourceProblems(root)).toContain(
+    "product database migration must store product images",
+  );
 });
 
-test("accepts a dist tree that contains product artwork", () => {
-  const files: Record<string, string> = {};
-  for (const assetPath of Object.values(productImageAssetById)) {
-    files[assetPath.replace(/^\//, "")] = "image";
-  }
-  const root = writeTree(files);
-  expect(productImageBuildProblems(root)).toEqual([]);
+test("accepts API-provided product artwork", () => {
+  expect(productImageSourceProblems(process.cwd())).toEqual([]);
 });

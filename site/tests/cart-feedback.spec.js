@@ -23,6 +23,7 @@ test("empty cart copy refers to items rather than kits", async ({ page }) => {
 test("live product art displays the personalization only once", async ({ page }) => {
   await page.goto("/produtos/kit-festa-luxo-meninas");
   const preview = page.locator('[data-part="personalization-preview"]');
-  await expect(preview.locator("svg")).toBeVisible();
-  await expect(preview.locator('[data-caption="name"]')).toBeHidden();
+  await expect(preview.locator('[data-part="product-art-live"]')).toBeVisible();
+  await expect(preview.locator('[data-part="personalization-art-name"]')).toHaveCount(1);
+  await expect(preview.locator("[data-caption=name]")).toHaveCount(0);
 });

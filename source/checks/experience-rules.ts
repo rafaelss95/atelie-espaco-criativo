@@ -29,14 +29,19 @@ export function experienceProblems(root: string): readonly string[] {
   if (copy.includes("A Milene, de Aracaju")) {
     problems.push("feedback copy must not expose an awkward personal location aside");
   }
-  const feedbackMetaLines = feedbackRepository.match(/quantity:\s*\d+/g) ?? [];
+  const feedbackMigrationPath = join(root, "migrations/0003_create_store_data.sql");
+  const feedbackMigration = existsSync(feedbackMigrationPath)
+    ? readFileSync(feedbackMigrationPath, "utf8")
+    : "";
+  const feedbackMetaLines = feedbackMigration.match(/\('[^']+', '[A-Z]{2}', '[^']+'/gu) ?? [];
   if (/(?:testimonial|testimonials)/u.test(copy)) {
     problems.push("feedback naming must not use testimonial terminology");
   }
   if (
     feedbackMetaLines.length < EXPECTED_FEEDBACK_COUNT ||
-    !feedbackRepository.includes("city:") ||
-    !feedbackRepository.includes("countryDivision:")
+    !feedbackMigration.includes("city TEXT NOT NULL") ||
+    !feedbackMigration.includes("country_division TEXT NOT NULL") ||
+    !feedbackRepository.includes("/api/feedbacks")
   ) {
     problems.push("feedback metadata must include the order quantity");
   }

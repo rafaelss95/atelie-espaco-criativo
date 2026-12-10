@@ -1,9 +1,36 @@
-export function readProductBackgroundHex(_form: ParentNode): string {
+function selectedProductAccent(form: ParentNode): string {
+  const category =
+    typeof Element !== "undefined" && form instanceof Element
+      ? form.closest(".product-detail")?.getAttribute("data-product-category")
+      : null;
+  if (category === "batizado") {
+    return "var(--color-accent-baptism)";
+  }
+  if (form.querySelector('[data-tone="boys"] input:checked')) {
+    return "var(--color-accent-boys)";
+  }
+  if (form.querySelector('[data-choice="gender"] input:checked')) {
+    return "var(--color-accent-girls)";
+  }
+  const defaultTone =
+    typeof Element !== "undefined" && form instanceof Element
+      ? form.closest(".product-detail")?.getAttribute("data-product-tone")
+      : null;
+  if (defaultTone === "boys") {
+    return "var(--color-accent-boys)";
+  }
+  if (defaultTone === "girls") {
+    return "var(--color-accent-girls)";
+  }
   return "var(--color-accent)";
 }
 
-export function readProductAccentHex(_form: ParentNode): string {
-  return "var(--color-accent)";
+export function readProductBackgroundHex(form: ParentNode): string {
+  return selectedProductAccent(form);
+}
+
+export function readProductAccentHex(form: ParentNode): string {
+  return selectedProductAccent(form);
 }
 
 export function syncProductPreviewColorVariables(form: ParentNode): void {

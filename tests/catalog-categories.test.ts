@@ -1,22 +1,19 @@
-import { expect, test } from "vitest";
-import {
-  CatalogCategoryId,
-  catalogCategories,
-  catalogCategoryByProductId,
-} from "#source/catalog-categories.ts";
+import { afterEach, expect, test, vi } from "vitest";
+import { getCategoriesFromApi } from "#source/category-api-client.ts";
 
-const expectedKeepsakesProductCount = 9;
-
-test("keepsakes category exposes a plain text filter label", () => {
-  const keepsakes = catalogCategories.find(
-    (category) => category.filterId === CatalogCategoryId.KEEPSAKES,
-  );
-  expect(keepsakes?.label).toBe("Lembrancinhas");
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
-test("keepsakes catalog cards map to the keepsakes filter id", () => {
-  const keepsakesProductCount = Object.values(catalogCategoryByProductId).filter(
-    (categoryId) => categoryId === CatalogCategoryId.KEEPSAKES,
-  ).length;
-  expect(keepsakesProductCount).toBe(expectedKeepsakesProductCount);
+test("loads category records from the API and rejects malformed records", async () => {
+  const categories = [{ id: "aniversario", label: "Aniversário" }];
+  const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ categories }));
+  vi.stubGlobal("fetch", fetchMock);
+  await expect(getCategoriesFromApi()).resolves.toEqual(categories);
+  expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/categories");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn<typeof fetch>().mockResolvedValue(Response.json({ categories: [{}] })),
+  );
+  await expect(getCategoriesFromApi()).resolves.toEqual([]);
 });

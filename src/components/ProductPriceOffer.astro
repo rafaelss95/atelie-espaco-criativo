@@ -12,14 +12,19 @@ import {
 
 type ProductPriceOfferProperties = {
   piecePriceInReais: number;
-  productId: ProductId;
+  categoryId: string;
+  productId: string;
   variant: ProductPriceOfferVariant;
 };
 
-const { piecePriceInReais, productId, variant } =
+const { categoryId, piecePriceInReais, productId, variant } =
   Astro.props as ProductPriceOfferProperties;
 const isCatalogVariant = variant === ProductPriceOfferVariant.CATALOG;
-const resolved = resolvedOfferForProductId(productId, piecePriceInReais);
+const resolved = resolvedOfferForProductId(
+  productId,
+  piecePriceInReais,
+  categoryId,
+);
 const isPromoActive = resolved.appliedRule != null;
 const piecePriceForDisplay = isPromoActive
   ? resolved.finalPriceInReais

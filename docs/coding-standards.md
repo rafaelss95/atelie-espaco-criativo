@@ -12,7 +12,7 @@ Do not abbreviate names. Write `configuration`, not `config`. The allowed abbrev
 
 Do not use an em dash in prose. Do not use a semicolon in prose. Use a period or a comma and start a new sentence when you need a break.
 
-Shopper-facing copy is the exception. It lives in `source/copy.ts` and may be Portuguese. Public route files in `src/pages` and public URL parameters such as `?genero=` stay Portuguese. No other file holds visible text. Identifiers, comments, test titles, and docs stay in American English.
+Interface copy lives in `source/copy.ts` and may be Portuguese. Store-managed content such as catalog labels, feedback, prices, coupon terms, and promotion rules comes from the D1 API. Public route files in `src/pages` and public URL parameters such as `?genero=` stay Portuguese. Identifiers, comments, test titles, and docs stay in American English.
 
 ## Imports
 
@@ -49,7 +49,7 @@ Do not use Astro `:global` escapes by default. The source lint allows only docum
 The remaining approved escapes have these boundaries:
 
 - `.cart-*` and `[data-cart-fly]`: cart rows, price fragments, edge controls, and the fly animation are created or filled by `shop.ts`.
-- `.fixed-tip`, `.art-pencil`, and `.art-write`: these elements are created by runtime code after Astro has rendered the page.
+- `.fixed-tip`: this element is created by runtime code after Astro has rendered the page.
 - `.float-field`: the input is rendered through a component slot.
 - `:root` and `[data-*]`: these selectors represent document-level state or runtime state rather than component-owned markup.
 
@@ -95,7 +95,7 @@ An FAQ item reacts to hover and keyboard focus. `prefers-reduced-motion` disable
 
 The catalog filter is stored in the Portuguese `filtro` query parameter and restored on page load.
 
-Product and feedback data come through their repository APIs. The current repositories return inline data to simulate those APIs.
+Product data, category records, feedback, coupons, promotion rules, and shipping postal regions come from the D1-backed Worker API. Their records do not live in application source.
 
 ## Checks
 

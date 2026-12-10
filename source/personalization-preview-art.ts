@@ -150,6 +150,7 @@ export function mountPersonalizationLabelPlate(
   plate.setAttribute("class", "art-on-piece");
   const card = svgNode(factory, "rect") as SVGRectElement;
   card.setAttribute("class", "art-label-card");
+  card.setAttribute("data-part", "personalization-label-card");
   card.setAttribute("x", String(-labelCardWidthInPixels / centerDivisor));
   card.setAttribute("y", String(-labelCardHeightInPixels / centerDivisor));
   card.setAttribute("width", String(labelCardWidthInPixels));
@@ -162,6 +163,7 @@ export function mountPersonalizationLabelPlate(
   plate.appendChild(card);
   const name = svgNode(factory, "text") as SVGTextElement;
   name.setAttribute("class", "art-name");
+  name.setAttribute("data-part", "personalization-art-name");
   name.setAttribute("text-anchor", "middle");
   name.setAttribute("y", "-6");
   name.setAttribute("font-family", personalizationDisplayFontFamily);
@@ -176,6 +178,7 @@ export function mountPersonalizationLabelPlate(
   badge.appendChild(badgeBackground);
   const ageText = svgNode(factory, "text") as SVGTextElement;
   ageText.setAttribute("class", "art-age");
+  ageText.setAttribute("data-part", "personalization-art-age");
   ageText.setAttribute("text-anchor", "middle");
   ageText.setAttribute("dominant-baseline", "middle");
   ageText.setAttribute("y", "1");

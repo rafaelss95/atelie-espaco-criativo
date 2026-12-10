@@ -1,3 +1,5 @@
+const BOYS_ARTWORK_ACCENT_COLOR = "rgb(36, 114, 158)";
+const BAPTISM_ARTWORK_ACCENT_COLOR = "rgb(210, 153, 47)";
 const CENTER_DIVISOR = 2;
 const EDGE_ALIGNMENT_TOLERANCE_IN_PIXELS = 2;
 const FIELD_ALIGNMENT_TOLERANCE_IN_PIXELS = 4;
@@ -167,7 +169,7 @@ test("coupon records stay on the backend and a wrong code is rejected", async ({
     expect(fs.readFileSync(path.join(root, file), "utf8"), file).not.toContain("BEMVINDO");
   }
   expect(fs.readFileSync(path.join(sourceRoot, "src/worker.ts"), "utf8")).toContain(
-    'code: "BEMVINDO"',
+    "FROM coupons WHERE code = ? AND is_active = 1",
   );
   await page.goto("/produtos/kit-sacolinhas-meninas");
   const coupon = page.getByLabel("Cupom").first();
@@ -456,24 +458,60 @@ test("navigation between pages keeps the cart and the theme", async ({ page, con
   await expect(page.getByRole("button", { name: "Abrir carrinho" }).first()).toContainText("1");
 });
 
-test("the catalog opens the kit with the chosen gender", async ({ page }) => {
+test("the catalog opens the product without adding gender to the URL", async ({ page }) => {
   await page.goto("/catalogo");
   await page.getByRole("link", { name: "Kit Festa Luxo 3D" }).click();
-  await expect(page).toHaveURL(/genero=menina/);
-  await expect(page.getByRole("radio", { name: "Menina" })).toBeChecked();
+  await expect(page).toHaveURL(/kit-festa-luxo-meninas$/u);
+  await expect(page).not.toHaveURL(/genero=/u);
+  await expect(page.getByRole("radio", { name: "Menina" })).not.toBeChecked();
+});
+
+test("the home adventure card carries its blue color selection to the product", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /Aventura 3D/u }).click();
+  await expect(page).toHaveURL(/kit-festa-aventura-meninos$/u);
+  await expect(page).not.toHaveURL(/genero=/u);
+  const quantity = page.locator(
+    '[data-part="product-art-live"] [data-part="product-art-quantity"]',
+  );
+  await expect(quantity).toBeVisible();
+  const artworkColor = await quantity.evaluate((element) => getComputedStyle(element).fill);
+  expect(artworkColor).toBe(BOYS_ARTWORK_ACCENT_COLOR);
+});
+
+test("the home baptism card keeps its gold accent on the product page", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /Batizado & Anjinho/u }).click();
+  await expect(page).toHaveURL(/kit-lembrancinhas-batizado$/u);
+  const quantity = page.locator(
+    '[data-part="product-art-live"] [data-part="product-art-quantity"]',
+  );
+  await expect(quantity).toBeVisible();
+  const artworkColor = await quantity.evaluate((element) => getComputedStyle(element).fill);
+  expect(artworkColor).toBe(BAPTISM_ARTWORK_ACCENT_COLOR);
 });
 
 test("a kit without a gender query keeps the art default", async ({ page }) => {
   await page.goto("/produtos/kit-festa-aventura-meninos");
-  await expect(page).not.toHaveURL(/genero=/);
+  await expect(page).not.toHaveURL(/genero=/u);
   await expect(page.getByRole("radio", { name: "Menina" })).not.toBeChecked();
   await page.getByRole("radio", { name: "Menina" }).click();
   await expect(page.getByRole("radio", { name: "Menina" })).toBeChecked();
 });
 
-test("a direct link with genero preselects the gender", async ({ page }) => {
-  await page.goto("/produtos/kit-festa-aventura-meninos?genero=menina");
-  await expect(page.getByRole("radio", { name: "Menina" })).toBeChecked();
+test("product artwork matches the gender selected before opening the page", async ({ page }) => {
+  const quantity = page.locator(
+    '[data-part="product-art-live"] [data-part="product-art-quantity"]',
+  );
+  await page.goto("/produtos/kit-festa-aventura-meninos");
+  await expect(quantity).toBeVisible();
+  const boysColor = await quantity.evaluate((element) => getComputedStyle(element).fill);
+  await page.getByRole("radio", { name: "Menina" }).click();
+  await expect(quantity).toBeVisible();
+  const girlsColor = await quantity.evaluate((element) => getComputedStyle(element).fill);
+  expect(girlsColor).not.toBe(boysColor);
 });
 
 test("the name and the age stay on one line", async ({ page }) => {

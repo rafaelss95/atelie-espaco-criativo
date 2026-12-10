@@ -22,7 +22,7 @@ type CouponStatementResult = {
 
 const workerEnvironment = {} as WorkerEnvironment;
 
-test("serves valid and unknown coupons through the backend route", async () => {
+test("does not return coupons when the database binding is missing", async () => {
   const validResponse = await worker.fetch(
     new Request("https://atelie.test/api/coupons", {
       body: JSON.stringify({ code: " bem-vindo " }),
@@ -31,18 +31,7 @@ test("serves valid and unknown coupons through the backend route", async () => {
     workerEnvironment,
   );
   expect(validResponse.status).toBe(HttpStatusCode.OK);
-  await expect(validResponse.json()).resolves.toEqual({
-    coupon: { code: "BEMVINDO", discountPercentage: 5 },
-  });
-  const unknownResponse = await worker.fetch(
-    new Request("https://atelie.test/api/coupons", {
-      body: JSON.stringify({ code: "NOTFOUND" }),
-      method: "POST",
-    }),
-    workerEnvironment,
-  );
-  expect(unknownResponse.status).toBe(HttpStatusCode.OK);
-  await expect(unknownResponse.json()).resolves.toEqual({ coupon: null });
+  await expect(validResponse.json()).resolves.toEqual({ coupon: null });
 });
 
 test("looks up coupon records in D1 when the database binding is present", async () => {

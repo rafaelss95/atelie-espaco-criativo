@@ -5,7 +5,7 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": ["/api/*", "/produtos/*"],
   },
   "compatibility_date": "2026-12-03",
   "durable_objects": {
@@ -16,6 +16,23 @@
       },
     ],
   },
+  "d1_databases": [
+    {
+      "binding": "COUPON_DATABASE",
+      "database_id": "93a7e601-8a80-452c-a191-c1eee4a35525",
+      "database_name": "atelie-espaco-criativo",
+    },
+    {
+      "binding": "STORE_DATA_DATABASE",
+      "database_id": "93a7e601-8a80-452c-a191-c1eee4a35525",
+      "database_name": "atelie-espaco-criativo",
+    },
+    {
+      "binding": "PRODUCT_DATABASE",
+      "database_id": "93a7e601-8a80-452c-a191-c1eee4a35525",
+      "database_name": "atelie-espaco-criativo",
+    },
+  ],
   "main": "./src/worker.ts",
   "migrations": [
     {

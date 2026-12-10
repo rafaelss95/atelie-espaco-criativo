@@ -33,11 +33,10 @@ const slotAttr = slotName ?? desktopOrderSlot;
 const anchorClass = floatingLayout
   ? "whatsapp-float"
   : "button icon-label-link whatsapp-order";
-const headerAccessibleName = copy.text.whatsappWord;
 ---
 {compactLayout ? (
   <HeaderIconButton
-    ariaLabel={headerAccessibleName}
+    ariaLabel={copy.text.whatsappWord}
     class="whatsapp-order-icon"
     dataOrder={orderAttr}
     dataPart={partId}

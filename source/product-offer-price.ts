@@ -1,19 +1,18 @@
-import type { ProductId } from "#source/products.ts";
-import { catalogCategoryByProductId } from "#source/catalog-categories.ts";
-import { promotionRules, resolveProductPrice } from "#source/promotions.ts";
+import { resolveProductPrice } from "#source/promotions.ts";
 
 export function resolvedOfferForProductId(
-  productId: ProductId,
+  productId: string,
   basePriceInReais: number,
+  categoryId: string,
   at: Date = new Date(),
 ) {
   return resolveProductPrice(
     {
       basePriceInReais,
-      categoryId: catalogCategoryByProductId[productId],
+      categoryId,
       productId,
     },
-    promotionRules,
+    [],
     at,
   );
 }

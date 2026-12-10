@@ -1,39 +1,7 @@
-# Promotion price rules
+# Promotion data
 
-Store-wide discounts live in `source/promotions.ts` as a list of `PromotionRule` values exported from `promotionRules`.
+Promotion rules are stored in the `promotion_rules` table in Cloudflare D1. The storefront reads active rules from `GET /api/promotions`, and applies the same rules to catalog prices, product pages, and cart totals.
 
-The list ships empty, so every product uses its base price from `piecePriceByProductId` until you add a rule.
+Migration `0003_create_store_data.sql` creates the initial five percent store-wide rule. Edit promotion records in D1 after the migration has run. The API is read-only and does not expose a public editing endpoint.
 
-## Rule shape
-
-Each rule includes:
-
-- `id`: stable identifier
-- `type`: `percentage` or `fixedAmount`
-- `value`: percent off (for example `10`) or reais to subtract
-- `scope`: `all`, `only` with product ids, `allExcept` with product ids, or `categories` with catalog category ids from `catalogCategoryByProductId`
-- optional `startsAt` and `endsAt` ISO timestamps
-- optional `badgeLabel` for a shelf badge
-
-## Turning a promotion on
-
-1. Open `source/promotions.ts`.
-2. Append one or more rules to `promotionRules`.
-3. Run `npm run check` and the tests in `tests/promotions.test.ts`.
-
-Example ten percent off every product:
-
-```typescript
-export const promotionRules: readonly PromotionRule[] = [
-  {
-    id: "launch-ten",
-    scope: { kind: PromotionScopeKind.All },
-    type: PromotionRuleType.Percentage,
-    value: 10,
-  },
-];
-```
-
-`resolveProductPrice` picks the single best active rule per product. Rules do not stack. Final prices never drop below zero and round to centavos.
-
-Catalog cards, product pages, piece totals, and cart lines all read the same resolver through `resolvedOfferForProductId` and the cart helpers in `shop.ts`.
+Rules support percentage and fixed amount discounts. Their scope can include every product, selected products, excluded products, or selected catalog categories. Optional start and end timestamps control when a rule applies. Rules do not stack, and final prices never fall below zero.

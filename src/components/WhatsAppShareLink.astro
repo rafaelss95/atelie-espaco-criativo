@@ -5,17 +5,22 @@ import { IconSize } from "#source/icon-size.ts";
 import { whatsappMeHref } from "#source/store.ts";
 
 type WhatsAppShareLinkProperties = {
+  isProductOrder?: boolean;
   shareUrl?: string;
 };
 
-const { shareUrl } = Astro.props as WhatsAppShareLinkProperties;
+const { isProductOrder = false, shareUrl } =
+  Astro.props as WhatsAppShareLinkProperties;
+const label = isProductOrder
+  ? copy.text.orderOnWhatsAppLabel
+  : copy.text.shareButton;
 ---
 <a
-  aria-label={copy.text.shareButton}
+  aria-label={label}
   class="whatsapp-share-link"
   data-share={shareUrl}
-  data-slot="share"
-  data-tip={copy.text.shareButton}
+  data-slot={isProductOrder ? "product-order" : "share"}
+  data-tip={label}
   data-tip-position="top"
   href={whatsappMeHref()}
   rel="noopener"

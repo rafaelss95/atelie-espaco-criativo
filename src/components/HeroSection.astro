@@ -77,40 +77,34 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
       </div>
     </div>
     <div class="best-grid">
-      <Card
-        as="a"
-        class="best-item"
-        href="/produtos/kit-festa-aventura-meninos"
-      >
+      <a class="best-item" data-product-highlight href="/catalogo" hidden>
         <Image
-          alt={copy.text.superPartyKitImageAlt}
+          alt={copy.text.productNamePlaceholder}
           height="400"
+          hidden
           loading="eager"
-          src="/assets/products/03-boys-adventure.svg"
+          src="/assets/favicon.svg"
           width="560"
         />
         <span class="best-information">
-          <b>{copy.text.adventureKitCarouselTitle}</b>
-          <small>{copy.text.adventureKitCarouselThemes}</small>
+          <b></b>
+          <small></small>
         </span>
-      </Card>
-      <Card
-        as="a"
-        class="best-item"
-        href="/produtos/kit-lembrancinhas-batizado"
-      >
+      </a>
+      <a class="best-item" data-product-highlight href="/catalogo" hidden>
         <Image
-          alt={copy.text.baptismKitCarouselImageAlt}
+          alt={copy.text.productNamePlaceholder}
           height="400"
-          loading="eager"
-          src="/assets/products/05-baptism-kit.svg"
+          hidden
+          loading="lazy"
+          src="/assets/favicon.svg"
           width="560"
         />
         <span class="best-information">
-          <b>{copy.text.baptismKitCarouselTitle}</b>
-          <small>{copy.text.baptismKitCarouselSubtitle}</small>
+          <b></b>
+          <small></small>
         </span>
-      </Card>
+      </a>
     </div>
     <Button dataKind="secondary" href="/catalogo">
       {copy.text.viewCatalogLinkWithSpace}
@@ -249,6 +243,10 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     transition:
       transform 0.95s var(--ease-out-soft),
       box-shadow 0.45s ease;
+  }
+
+  .best-item[hidden] {
+    display: none;
   }
 
   .best-item::after {

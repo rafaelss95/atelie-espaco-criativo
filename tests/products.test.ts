@@ -1,14 +1,7 @@
 import { expect, test } from "vitest";
-import { productIdForRouteSlug, productPagePath } from "#source/products.ts";
+import { productCanonicalPagePath, productPagePath } from "#source/products.ts";
 
-test("maps a known route slug back to its product id", () => {
-  expect(productIdForRouteSlug("cofrinho")).toBe("piggyBank");
-});
-
-test("returns null for unknown route slugs", () => {
-  expect(productIdForRouteSlug("produto-inexistente")).toBeNull();
-});
-
-test("builds stable product page paths from product ids", () => {
-  expect(productPagePath("piggyBank")).toBe("/produtos/cofrinho");
+test("builds product routes from API-provided slugs", () => {
+  expect(productPagePath("item-dinamico")).toBe("/produtos/item-dinamico");
+  expect(productCanonicalPagePath("novo-item")).toBe("/produtos/novo-item");
 });

@@ -1,107 +1,16 @@
-export type MixPart = {
-  pluralName: string;
-  singularName: string;
-  weight: number;
-};
+import type { ProductPieceMix } from "#source/product-repository.ts";
 
-export type KitPieceMix = {
-  parts: MixPart[];
-  referenceTotal: number;
-};
+export type MixPart = ProductPieceMix["parts"] extends readonly (infer Part)[] | undefined
+  ? Part
+  : never;
 
-export type EasyAssemblyMixLine = {
-  kind: "easy-assembly";
-};
-
-export type KitMixDefinition = KitPieceMix | EasyAssemblyMixLine;
-
-const LUXURY_MIX: KitPieceMix = {
-  parts: [
-    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: 5 },
-    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: 5 },
-    { pluralName: "Sushi", singularName: "Sushi", weight: 5 },
-    {
-      pluralName: "Porta‑Bis Duplo",
-      singularName: "Porta‑Bis Duplo",
-      weight: 5,
-    },
-  ],
-  referenceTotal: 20,
-};
-
-const ADVENTURE_MIX: KitPieceMix = {
-  parts: [
-    { pluralName: "Caixas Milk", singularName: "Caixa Milk", weight: 5 },
-    { pluralName: "Cone/Pirâmide", singularName: "Cone/Pirâmide", weight: 5 },
-    { pluralName: "Maletinhas", singularName: "Maletinha", weight: 5 },
-    { pluralName: "Cubos 3D", singularName: "Cubo 3D", weight: 5 },
-  ],
-  referenceTotal: 20,
-};
-
-const TABLE_COMBO_MIX: KitPieceMix = {
-  parts: [
-    { pluralName: "Milk", singularName: "Milk", weight: 6 },
-    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: 6 },
-    { pluralName: "Hexagonais", singularName: "Hexagonal", weight: 6 },
-    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: 6 },
-    { pluralName: "Porta‑Tubete", singularName: "Porta‑Tubete", weight: 6 },
-  ],
-  referenceTotal: 30,
-};
-
-const BAPTISM_MIX: KitPieceMix = {
-  parts: [
-    { pluralName: "Caixas Anjinho", singularName: "Caixa Anjinho", weight: 5 },
-    { pluralName: "Caixas Capela", singularName: "Caixa Capela", weight: 5 },
-    {
-      pluralName: "Porta‑Amêndoas/Bem‑Casado",
-      singularName: "Porta‑Amêndoas/Bem‑Casado",
-      weight: 5,
-    },
-  ],
-  referenceTotal: 15,
-};
-
-const GENDER_REVEAL_MIX: KitPieceMix = {
-  parts: [
-    {
-      pluralName: "caixas temáticas Menina",
-      singularName: "caixa temática Menina",
-      weight: 10,
-    },
-    {
-      pluralName: "caixas temáticas Menino",
-      singularName: "caixa temática Menino",
-      weight: 10,
-    },
-  ],
-  referenceTotal: 20,
-};
-
-const SUPER_PARTY_MIX: KitPieceMix = {
-  parts: [
-    { pluralName: "Milk", singularName: "Milk", weight: 10 },
-    { pluralName: "Pirâmides", singularName: "Pirâmide", weight: 10 },
-    { pluralName: "Sushi", singularName: "Sushi", weight: 10 },
-    { pluralName: "Sacolinhas", singularName: "Sacolinha", weight: 10 },
-    { pluralName: "Porta‑Bis", singularName: "Porta‑Bis", weight: 10 },
-  ],
-  referenceTotal: 50,
-};
-
-export const kitMixByProductName: Record<string, KitMixDefinition> = {
-  "Combo Mesa Completa": TABLE_COMBO_MIX,
-  "Kit Chá Revelação Ursinhos Pastel": GENDER_REVEAL_MIX,
-  "Kit Festa Aventura 3D": ADVENTURE_MIX,
-  "Kit Festa Luxo 3D": LUXURY_MIX,
-  "Kit Lembrancinhas Batizado & Anjinho": BAPTISM_MIX,
-  "Kit Montagem Fácil: Monte em Casa": { kind: "easy-assembly" },
-  "Super Kit Festa Personalizada": SUPER_PARTY_MIX,
-};
-
-export function splitLargestRemainder(quantity: number, mix: KitPieceMix): number[] {
-  const ideals = mix.parts.map((part) => (quantity * part.weight) / mix.referenceTotal);
+export function splitLargestRemainder(quantity: number, mix: ProductPieceMix): number[] {
+  const parts = mix.parts ?? [];
+  const referenceTotal = mix.referenceTotal ?? 0;
+  if (parts.length === 0 || referenceTotal <= 0) {
+    return [];
+  }
+  const ideals = parts.map((part) => (quantity * part.weight) / referenceTotal);
   const floors = ideals.map((value) => Math.floor(value));
   const remainder = quantity - floors.reduce((sum, value) => sum + value, 0);
   const order = ideals
@@ -122,17 +31,17 @@ export function splitLargestRemainder(quantity: number, mix: KitPieceMix): numbe
 
 export function formatMixDivision(
   quantity: number,
-  mix: KitPieceMix,
+  mix: ProductPieceMix,
   comma: string,
   lastJoin: string,
 ): string {
+  const parts = mix.parts ?? [];
   const counts = splitLargestRemainder(quantity, mix);
-  const segments: string[] = [];
-  for (const [index, part] of mix.parts.entries()) {
+  const segments = parts.map((part, index) => {
     const count = counts[index] ?? 0;
     const label = count === 1 ? part.singularName : part.pluralName;
-    segments.push(`${count} ${label}`);
-  }
+    return `${count} ${label}`;
+  });
   if (segments.length === 1) {
     return segments[0] ?? "";
   }
@@ -141,9 +50,10 @@ export function formatMixDivision(
   return `${head}${lastJoin}${last}`;
 }
 
-export function easyAssemblyDivision(quantity: number): string {
-  if (quantity === 1) {
-    return "1 caixa pré‑cortada e vincada, com apliques 3D e laço";
+export function easyAssemblyDivision(quantity: number, mix: ProductPieceMix): string {
+  const text = mix.assemblyText;
+  if (!text) {
+    return "";
   }
-  return `${quantity} caixas pré‑cortadas e vincadas, cada uma com apliques 3D e laço`;
+  return text.replace("{quantity}", String(quantity));
 }

@@ -12,67 +12,41 @@ import ProductPriceOffer from "#components/ProductPriceOffer.astro";
 import ProductSpecList from "#components/ProductSpecList.astro";
 import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
 import ProductSpecListItem from "#components/ProductSpecListItem.astro";
-import ProductSpecListItemWithWhatsapp from "#components/ProductSpecListItemWithWhatsapp.astro";
 import { copy } from "#source/copy.ts";
 import { ChoiceTone } from "#source/choice-tone.ts";
-import { piecePriceByProductId } from "#source/product-pricing.ts";
 import { ProductPriceOfferVariant } from "#source/product-price-offer-variant.ts";
-import {
-  productPageContentById,
-  productPageRouteSlugById,
-} from "#source/product-page-content.ts";
-import type { ProductId } from "#source/products.ts";
 
 type ProductDetailSectionProperties = {
-  productId: ProductId;
+  routeSlug?: string;
 };
 
-const { productId } = Astro.props as ProductDetailSectionProperties;
-const content = productPageContentById[productId];
-const pageText = copy.text;
-const productDescription =
-  copy.pages[productPageRouteSlugById[productId]].description;
-const DifferentialSpecListItem =
-  productId === "superPartyKit"
-    ? ProductSpecListItemWithWhatsapp
-    : ProductSpecListItem;
+const { routeSlug = "" } = Astro.props as ProductDetailSectionProperties;
 ---
 <section class="product-detail">
   <div class="product-back-link">
     <BackLink href="/catalogo" label={copy.text.backToCatalog} />
   </div>
-  <PersonalizationPreview
-    imageAlt={pageText[content.imageAltKey]}
-    imageSrc={content.images[0].src}
-  />
+  <PersonalizationPreview productRouteSlug={routeSlug} />
   <div class="product-content">
     <div class="product-heading">
-      <h1 class="product-title">{pageText[content.titleKey]}</h1>
-      <WhatsAppShareLink />
+      <h1 class="product-title">{copy.text.productNamePlaceholder}</h1>
+      <WhatsAppShareLink isProductOrder />
     </div>
-    <p class="product-description">{productDescription}</p>
+    <p class="product-description"></p>
     <form class="product-personal">
       <div class="product-price-slot">
         <ProductUnitsFieldset />
         <ProductPriceOffer
-          piecePriceInReais={piecePriceByProductId[productId]}
-          productId={productId}
+          categoryId=""
+          piecePriceInReais={0}
+          productId=""
           variant={ProductPriceOfferVariant.PRODUCT}
         />
       </div>
       <ProductSpecList>
-        <ProductSpecListItem
-          detail={pageText[content.includesDetailKey]}
-          label={copy.text.includesLabel}
-        />
-        <ProductSpecListItem
-          detail={pageText[content.finishingDetailKey]}
-          label={copy.text.finishingLabel}
-        />
-        <DifferentialSpecListItem
-          detail={pageText[content.differentialDetailKey]}
-          label={copy.text.differentialLabel}
-        />
+        <ProductSpecListItem detail="" label={copy.text.includesLabel} />
+        <ProductSpecListItem detail="" label={copy.text.finishingLabel} />
+        <ProductSpecListItem detail="" label={copy.text.differentialLabel} />
       </ProductSpecList>
       <div class="person-identity">
         <FloatField label={copy.text.nameLabel}>
@@ -204,7 +178,7 @@ const DifferentialSpecListItem =
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
-    margin: 0.25rem 0 1.125rem;
+    margin: 0;
   }
 
   .person-identity {

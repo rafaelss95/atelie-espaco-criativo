@@ -1,13 +1,17 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { API_REQUEST_DELAY_IN_MILLISECONDS } from "#source/api.ts";
 import { getCoupon } from "#source/coupon-repository.ts";
 import { getFeedbacks } from "#source/feedback-repository.ts";
-import { getProducts, ProductIdValue } from "#source/product-repository.ts";
-import { getShippingEstimate, ShippingRegion } from "#source/shipping-repository.ts";
+import { getShippingEstimate } from "#source/shipping-repository.ts";
 
 const FIRST_SERGIPE_POSTAL_CODE = "49025620";
 const FIRST_SAO_PAULO_POSTAL_CODE = "01000000";
-const VALID_SHIPPING_PRODUCT = { productId: ProductIdValue.GIRLS_BAGS_KIT, quantity: 2 };
+const VALID_SHIPPING_PRODUCT = { productId: "product-from-d1", quantity: 2 };
+const SAO_PAULO_REGION = {
+  id: "SAO_PAULO",
+  label: "São Paulo",
+  maximumPostalCode: 19_999_999,
+  minimumPostalCode: 1_000_000,
+};
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -44,38 +48,25 @@ test("handles blank coupon codes, invalid API responses, and request failures", 
   await expect(getCoupon("FAILED")).resolves.toBeNull();
 });
 
-test("returns products with image, price, and shipping information", async () => {
-  vi.useFakeTimers();
-  const productsRequest = getProducts();
-  await vi.advanceTimersByTimeAsync(API_REQUEST_DELAY_IN_MILLISECONDS);
-  const products = await productsRequest;
-  const product = products.find((entry) => entry.id === ProductIdValue.GIRLS_BAGS_KIT);
-  expect(product).toMatchObject({
-    dimensionsInCentimeters: { height: 18, length: 12, width: 1 },
-    images: [{ alt: expect.any(String), src: expect.stringContaining("/assets/products/") }],
-    piecePriceInReais: 7.5,
-    weightInGramsPerPiece: 30,
-  });
+test("loads feedback records from the API", async () => {
+  const feedbacks = [
+    {
+      city: "Aracaju",
+      countryDivision: "SE",
+      name: "Customer",
+      productName: "Box",
+      quantity: 12,
+      rating: 5,
+      text: "Excellent experience.",
+    },
+  ];
+  const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ feedbacks }));
+  vi.stubGlobal("fetch", fetchMock);
+  await expect(getFeedbacks()).resolves.toEqual(feedbacks);
+  expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/feedbacks");
 });
 
-test("returns feedback records from the feedback repository", async () => {
-  vi.useFakeTimers();
-  const feedbackRequest = getFeedbacks();
-  await vi.advanceTimersByTimeAsync(API_REQUEST_DELAY_IN_MILLISECONDS);
-  const feedbacks = await feedbackRequest;
-  expect(feedbacks.length).toBeGreaterThan(0);
-  expect(feedbacks[0]).toMatchObject({
-    city: expect.any(String),
-    countryDivision: expect.any(String),
-    name: expect.any(String),
-    productName: expect.any(String),
-    quantity: expect.any(Number),
-    rating: expect.any(Number),
-    text: expect.any(String),
-  });
-});
-
-test("uses an inline shipping estimate when the API route is unavailable", async () => {
+test("returns no shipping estimate when the API route is unavailable", async () => {
   vi.useFakeTimers();
   vi.stubGlobal(
     "fetch",
@@ -85,12 +76,7 @@ test("uses an inline shipping estimate when the API route is unavailable", async
     destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
     products: [VALID_SHIPPING_PRODUCT],
   });
-  await vi.advanceTimersByTimeAsync(API_REQUEST_DELAY_IN_MILLISECONDS);
-  await expect(estimateRequest).resolves.toEqual({
-    highInReais: 36,
-    lowInReais: 20,
-    region: ShippingRegion.SERGIPE,
-  });
+  await expect(estimateRequest).resolves.toBeNull();
 });
 
 test("rejects invalid product, quantity, postal code, and empty shipping requests", async () => {
@@ -113,7 +99,6 @@ test("rejects invalid product, quantity, postal code, and empty shipping request
   ] as const;
   for (const request of invalidRequests) {
     const estimateRequest = getShippingEstimate(request);
-    await vi.advanceTimersByTimeAsync(API_REQUEST_DELAY_IN_MILLISECONDS);
     await expect(estimateRequest).resolves.toBeNull();
   }
 });
@@ -123,7 +108,7 @@ test("uses valid provider quotes and ignores malformed or zero prices", async ()
     "fetch",
     vi
       .fn<typeof fetch>()
-      .mockResolvedValue(
+      .mockResolvedValueOnce(
         Response.json([
           null,
           { custom_price: "18.5", price: "90" },
@@ -131,7 +116,8 @@ test("uses valid provider quotes and ignores malformed or zero prices", async ()
           { price: 0 },
           { price: "invalid" },
         ]),
-      ),
+      )
+      .mockResolvedValueOnce(Response.json({ regions: [SAO_PAULO_REGION] })),
   );
   await expect(
     getShippingEstimate({
@@ -141,12 +127,18 @@ test("uses valid provider quotes and ignores malformed or zero prices", async ()
   ).resolves.toEqual({
     highInReais: 26,
     lowInReais: 18.5,
-    region: ShippingRegion.SAO_PAULO,
+    region: "São Paulo",
   });
 });
 
 test("rejects provider quotes when the destination has no supported region", async () => {
-  vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(Response.json([{ price: 26 }])));
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json([{ price: 26 }]))
+      .mockResolvedValueOnce(Response.json({ regions: [SAO_PAULO_REGION] })),
+  );
   await expect(
     getShippingEstimate({
       destinationPostalCode: "00000000",
@@ -158,7 +150,10 @@ test("rejects provider quotes when the destination has no supported region", asy
 test("keeps a provider estimate for a valid region with nonnumeric quotes filtered out", async () => {
   vi.stubGlobal(
     "fetch",
-    vi.fn<typeof fetch>().mockResolvedValue(Response.json([{ custom_price: "invalid", price: 0 }])),
+    vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json([{ custom_price: "invalid", price: 0 }]))
+      .mockResolvedValueOnce(Response.json({ regions: [SAO_PAULO_REGION] })),
   );
   await expect(
     getShippingEstimate({
@@ -168,11 +163,11 @@ test("keeps a provider estimate for a valid region with nonnumeric quotes filter
   ).resolves.toBeNull();
 });
 
-test("returns null for unusable provider results and falls back when provider is unconfigured", async () => {
-  vi.useFakeTimers();
+test("returns null for unusable provider results and an unconfigured provider", async () => {
   const fetchMock = vi
     .fn<typeof fetch>()
     .mockResolvedValueOnce(Response.json([]))
+    .mockResolvedValueOnce(Response.json({ regions: [SAO_PAULO_REGION] }))
     .mockResolvedValueOnce(Response.json([{ price: 10 }], { status: 502 }))
     .mockResolvedValueOnce(Response.json({ error: "shipping_not_configured" }, { status: 503 }));
   vi.stubGlobal("fetch", fetchMock);
@@ -188,15 +183,14 @@ test("returns null for unusable provider results and falls back when provider is
       products: [VALID_SHIPPING_PRODUCT],
     }),
   ).resolves.toBeNull();
-  const fallbackRequest = getShippingEstimate({
+  const unconfiguredRequest = getShippingEstimate({
     destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
     products: [VALID_SHIPPING_PRODUCT],
   });
-  await vi.advanceTimersByTimeAsync(API_REQUEST_DELAY_IN_MILLISECONDS);
-  await expect(fallbackRequest).resolves.toMatchObject({ region: ShippingRegion.SERGIPE });
+  await expect(unconfiguredRequest).resolves.toBeNull();
 });
 
-test("rejects a non-array quote payload and falls back when the request throws", async () => {
+test("rejects a non-array quote payload and network failures", async () => {
   vi.useFakeTimers();
   const fetchMock = vi
     .fn<typeof fetch>()
@@ -209,10 +203,9 @@ test("rejects a non-array quote payload and falls back when the request throws",
       products: [VALID_SHIPPING_PRODUCT],
     }),
   ).resolves.toBeNull();
-  const fallbackRequest = getShippingEstimate({
+  const failedRequest = getShippingEstimate({
     destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
     products: [VALID_SHIPPING_PRODUCT],
   });
-  await vi.advanceTimersByTimeAsync(API_REQUEST_DELAY_IN_MILLISECONDS);
-  await expect(fallbackRequest).resolves.toMatchObject({ region: ShippingRegion.SERGIPE });
+  await expect(failedRequest).resolves.toBeNull();
 });

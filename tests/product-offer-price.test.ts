@@ -1,14 +1,14 @@
 import { expect, test } from "vitest";
 import { resolvedOfferForProductId } from "#source/product-offer-price.ts";
-import { ProductIdValue } from "#source/product-repository.ts";
 
 const SAMPLE_PRODUCT_PRICE_IN_REAIS = 7.5;
 
 test("resolves a product price at a supplied date", () => {
   expect(
     resolvedOfferForProductId(
-      ProductIdValue.GIRLS_BAGS_KIT,
+      "product-created-in-d1",
       SAMPLE_PRODUCT_PRICE_IN_REAIS,
+      "aniversario",
       new Date("2026-12-07"),
     ),
   ).toMatchObject({
@@ -18,7 +18,11 @@ test("resolves a product price at a supplied date", () => {
 
 test("resolves product pricing using the current date by default", () => {
   expect(
-    resolvedOfferForProductId(ProductIdValue.GIRLS_BAGS_KIT, SAMPLE_PRODUCT_PRICE_IN_REAIS),
+    resolvedOfferForProductId(
+      "product-created-in-d1",
+      SAMPLE_PRODUCT_PRICE_IN_REAIS,
+      "aniversario",
+    ),
   ).toMatchObject({
     finalPriceInReais: expect.any(Number),
   });

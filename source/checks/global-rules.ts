@@ -6,7 +6,6 @@ type GlobalEscape = {
 };
 
 const globalEscapes: readonly GlobalEscape[] = [
-  { prefix: ".art-", reason: "the preview artwork is rendered by a slot" },
   { prefix: ".cart-", reason: "cart controls are rendered by the cart runtime" },
   { prefix: ".fixed-tip", reason: "the tooltip is created by runtime code" },
   { prefix: ".float-field", reason: "the input is rendered through a component slot" },

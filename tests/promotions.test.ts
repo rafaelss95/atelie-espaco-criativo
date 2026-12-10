@@ -1,10 +1,10 @@
-import { expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import type { PromotionProduct, PromotionRule } from "#source/promotions.ts";
 import {
   PromotionRuleType,
   PromotionScopeKind,
   cartTotalInReais,
-  promotionRules,
+  getPromotionRulesFromApi,
   resolveProductPrice,
 } from "#source/promotions.ts";
 
@@ -38,14 +38,41 @@ const cinema: PromotionProduct = {
   productId: "miniCinemaKit",
 };
 
-const SITE_WIDE_DISCOUNT_PERCENT = 5;
 const PIGGY_DISCOUNTED_PRICE_IN_REAIS = 5.23;
 
-test("applies the site-wide five percent promotion", () => {
-  expect(promotionRules).toHaveLength(1);
-  const resolved = resolveProductPrice(piggy, promotionRules, SAMPLE_DATE);
-  expect(resolved.appliedRule?.id).toBe("site-wide-5");
-  expect(resolved.appliedRule?.value).toBe(SITE_WIDE_DISCOUNT_PERCENT);
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+test("loads promotion rules from the API and rejects invalid records", async () => {
+  const rule: PromotionRule = {
+    id: "database-rule",
+    scope: { kind: PromotionScopeKind.ALL },
+    type: PromotionRuleType.PERCENTAGE,
+    value: 5,
+  };
+  const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ promotions: [rule] }));
+  vi.stubGlobal("fetch", fetchMock);
+  await expect(getPromotionRulesFromApi()).resolves.toEqual([rule]);
+  expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/promotions");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn<typeof fetch>().mockResolvedValue(Response.json({ promotions: [{}] })),
+  );
+  await expect(getPromotionRulesFromApi()).resolves.toEqual([]);
+});
+
+test("applies a promotion record supplied by the data source", () => {
+  const rules: PromotionRule[] = [
+    {
+      id: "database-rule",
+      scope: { kind: PromotionScopeKind.ALL },
+      type: PromotionRuleType.PERCENTAGE,
+      value: 5,
+    },
+  ];
+  const resolved = resolveProductPrice(piggy, rules, SAMPLE_DATE);
+  expect(resolved.appliedRule?.id).toBe("database-rule");
   expect(resolved.finalPriceInReais).toBe(PIGGY_DISCOUNTED_PRICE_IN_REAIS);
 });
 

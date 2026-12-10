@@ -12,9 +12,6 @@ import FaqSection from "#components/FaqSection.astro";
 import ToTopButton from "#components/ToTopButton.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
-import { getFeedbacks } from "#source/feedback-repository.ts";
-
-const feedbacks = await getFeedbacks();
 ---
 <ShopLayout
   canonical={copy.pages.home.canonical}
@@ -32,7 +29,7 @@ const feedbacks = await getFeedbacks();
     <HeroSection />
     <ProcessSection />
     <FeedbackSection
-      feedbacks={feedbacks}
+      feedbacks={[]}
       heading={copy.text.feedbacksSectionHeading}
       icon={FeedbackIcon}
       label={copy.text.feedbacksLabel}
