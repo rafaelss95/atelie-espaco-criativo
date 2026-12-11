@@ -30,15 +30,18 @@ export function pricingProblems(root: string): string[] {
   }
   const shopPath = join(root, "src", "scripts", "shop.ts");
   if (existsSync(shopPath)) {
-    const shop = readFileSync(shopPath, "utf8");
-    if (!shop.includes("syncProductPiecePrices")) {
-      problems.push("shop.ts must sync per-piece totals on product pages and catalog cards");
+    const productsPath = join(root, "src", "scripts", "shop-products.ts");
+    const pricingPath = join(root, "src", "scripts", "shop-pricing.ts");
+    const products = existsSync(productsPath) ? readFileSync(productsPath, "utf8") : "";
+    const pricing = existsSync(pricingPath) ? readFileSync(pricingPath, "utf8") : "";
+    if (!pricing.includes("syncProductPiecePrices")) {
+      problems.push("shop pricing must sync per-piece totals on product pages and catalog cards");
     }
-    if (!shop.includes("product.piecePriceInReais")) {
-      problems.push("shop.ts must hydrate catalog prices from the product API");
+    if (!products.includes("product.piecePriceInReais")) {
+      problems.push("shop products must hydrate catalog prices from the product API");
     }
-    if (!shop.includes("unit * pieces * (item.quantity")) {
-      problems.push("shop.ts line totals must multiply per-piece price by piece count");
+    if (!pricing.includes("unit * pieces * (item.quantity")) {
+      problems.push("shop pricing must multiply per-piece price by piece count");
     }
   }
   return problems;

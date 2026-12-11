@@ -9,6 +9,7 @@ import { repositoryRoot } from "#tests/repository-root.ts";
 
 const magic =
   '"no-magic-numbers": ["error", { "detectObjects": false, "ignore": [-1, 0, 1], "ignoreArrayIndexes": true, "ignoreEnums": true, "ignoreDefaultValues": true, "ignoreClassFieldInitialValues": true, "ignoreNumericLiteralTypes": true, "ignoreReadonlyClassProperties": true, "ignoreTypeIndexes": true }]';
+const maximumLines = '"max-lines": ["error", { "max": 1000 }]';
 
 function config(
   rules: string,
@@ -27,7 +28,7 @@ function config(
 }
 
 const valid = config(
-  `${magic},\n    "one-var": "off" // because each const stays its own declaration`,
+  `${magic},\n    ${maximumLines},\n    "one-var": "off" // because each const stays its own declaration`,
 );
 
 test("the repository oxlint config keeps the recommended rules", () => {
@@ -74,11 +75,11 @@ test("a rule set to off without a justification fails", () => {
 test("a justified off rule is accepted", () => {
   expect(oxlintConfigProblems("sample.oxlintrc.json", valid)).toEqual([]);
   const block = config(
-    `${magic},\n    /* because each const stays its own declaration */\n    "one-var": "off"`,
+    `${magic},\n    ${maximumLines},\n    /* because each const stays its own declaration */\n    "one-var": "off"`,
   );
   expect(oxlintConfigProblems("sample.oxlintrc.json", block)).toEqual([]);
   const listed = config(
-    `${magic},\n    // because each const stays its own declaration\n    "one-var": ["off"]`,
+    `${magic},\n    ${maximumLines},\n    // because each const stays its own declaration\n    "one-var": ["off"]`,
   );
   expect(oxlintConfigProblems("sample.oxlintrc.json", listed)).toEqual([]);
 });
@@ -122,6 +123,15 @@ test("turning no-magic-numbers off fails", () => {
     "no-magic-numbers is missing its options",
   );
   expect(joined(config(""))).toContain("no-magic-numbers is not an error");
+});
+
+test("the maximum file length is exactly 1000 lines", () => {
+  expect(joined(valid.replace(maximumLines, '"max-lines": "off"'))).toContain(
+    "max-lines must limit files to 1000 lines",
+  );
+  expect(joined(valid.replace('"max": 1000', '"max": 1001'))).toContain(
+    "max-lines must limit files to 1000 lines",
+  );
 });
 
 function joined(text: string): string {

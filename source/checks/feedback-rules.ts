@@ -167,7 +167,7 @@ function shopProblems(root: string): readonly string[] {
   if (!existsSync(homePath)) {
     return ["the home page is missing"];
   }
-  const scriptPath = join(root, "src/scripts/shop.ts");
+  const scriptPath = join(root, "src/scripts/shop-cart-view.ts");
   const cartPanelPath = join(root, "src/components/CartPanel.astro");
   const cartPanelSource = existsSync(cartPanelPath) ? readFileSync(cartPanelPath, "utf8") : "";
   const globalStyle = readFileSync(join(root, "src/styles/main.css"), "utf8");

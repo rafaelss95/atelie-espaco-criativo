@@ -87,9 +87,8 @@
     // because Vitest is the runner and this Jest copy would wrap every file in describe
     "jest/require-top-level-describe": "off",
     "max-depth": ["error", 3],
-    // because the shop script stays one module until the typed split
-    "max-lines": "off",
-    // because the shop script stays one module until the typed split
+    "max-lines": ["error", { "max": 1000 }],
+    // because shop behavior is split into typed modules with a 1000-line ceiling
     "max-lines-per-function": "off",
     "max-nested-callbacks": ["error", 3],
     // because the product helpers take the fields the page already passes

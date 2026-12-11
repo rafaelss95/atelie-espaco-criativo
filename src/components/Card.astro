@@ -67,7 +67,7 @@ const {
     transform: translateY(-0.5rem);
   }
 
-  .card[data-variant="feedback"] {
+  :global(.card[data-variant="feedback"]) {
     background: var(--feedback-card-background);
     border: 0.0625rem solid var(--color-border);
     border-radius: var(--radius-card);
@@ -101,7 +101,7 @@ const {
   }
 
   @media (max-width: 47.5rem) {
-    .card[data-variant="feedback"] {
+    :global(.card[data-variant="feedback"]) {
       flex-basis: 16.25rem;
       height: 23rem;
       width: 16.25rem;

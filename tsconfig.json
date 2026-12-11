@@ -11,6 +11,9 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true,
+    "paths": {
+      "#site/*": ["./site/*"]
+    },
     "skipLibCheck": true,
     "strict": true,
     "target": "es2024",

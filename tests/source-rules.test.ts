@@ -473,7 +473,7 @@ describe("source rules", () => {
   });
   test("rejects a cart edge that stays put while the panel closes", () => {
     const root = writeTree({
-      "src/scripts/shop.ts": [
+      "src/scripts/shop-cart-panel.ts": [
         "function closeCart() {",
         '  cartPanel.removeAttribute("data-open");',
         "}",

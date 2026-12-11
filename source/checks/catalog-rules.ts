@@ -21,7 +21,7 @@ export function catalogProblems(root: string): readonly string[] {
       `${catalogPagePath} must not use the static filter label copy.text.allProductsFilterCount`,
     );
   }
-  const shopPath = join(root, "src", "scripts", "shop.ts");
+  const shopPath = join(root, "src", "scripts", "shop-products.ts");
   const shop = existsSync(shopPath) ? readFileSync(shopPath, "utf8") : "";
   if (!shop.includes("getProductsFromApi") || !shop.includes("product.images")) {
     problems.push(`${catalogPagePath} products and images must come from the product API`);

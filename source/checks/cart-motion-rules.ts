@@ -25,7 +25,7 @@ export function cartMotionProblems(filePath: string, text: string): readonly str
     const panelStyle = readOptional(panelPath);
     return cssCartProblems(filePath, `${text}\n${panelStyle}`);
   }
-  if (filePath.endsWith(join("src", "scripts", "shop.ts"))) {
+  if (filePath.endsWith(join("src", "scripts", "shop-cart-panel.ts"))) {
     return scriptCartProblems(filePath, text);
   }
   return [];

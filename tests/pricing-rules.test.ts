@@ -21,15 +21,18 @@ test("flags incomplete product pricing pages in a scratch tree", () => {
     "<!-- missing pricing blocks -->\n",
   );
   writeFileSync(join(root, "src", "pages", "catalogo.astro"), "copy.text.priceFromWord\n");
-  writeFileSync(join(scriptFolder, "shop.ts"), "// missing pricing hooks\n");
+  writeFileSync(join(scriptFolder, "shop.ts"), "export {};\n");
+  writeFileSync(join(scriptFolder, "shop-products.ts"), "export {};\n");
+  writeFileSync(join(scriptFolder, "shop-pricing.ts"), "export {};\n");
   const problems = pricingProblems(root);
   expect(problems).toEqual(
     expect.arrayContaining([
       "ProductDetailSection.astro must render ProductPriceOffer for per-piece pricing",
       "ProductDetailSection.astro must render ProductUnitsFieldset for piece packs",
       "catalogo.astro must not keep de/por price markup",
-      "shop.ts must sync per-piece totals on product pages and catalog cards",
-      "shop.ts line totals must multiply per-piece price by piece count",
+      "shop pricing must sync per-piece totals on product pages and catalog cards",
+      "shop products must hydrate catalog prices from the product API",
+      "shop pricing must multiply per-piece price by piece count",
     ]),
   );
 });

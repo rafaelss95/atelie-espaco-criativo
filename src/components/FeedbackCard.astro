@@ -30,14 +30,14 @@ const { feedback } = Astro.props as Properties;
   </div>
 </Card>
 <style>
-  .stars {
+  :global(.stars) {
     color: var(--feedback-stars-color);
     font-size: 1.0625rem;
     letter-spacing: 0.125rem;
     margin-bottom: 0.625rem;
   }
 
-  p {
+  :global(.card[data-variant="feedback"] p) {
     color: var(--color-text);
     flex: 0 0 auto;
     font-size: 0.90625rem;
@@ -45,14 +45,14 @@ const { feedback } = Astro.props as Properties;
     margin: 0 0 1rem;
   }
 
-  .client-meta {
+  :global(.client-meta) {
     color: var(--color-accent);
     font-size: 0.8125rem;
     font-weight: 800;
     margin-top: auto;
   }
 
-  .client-meta span {
+  :global(.client-meta span) {
     color: var(--color-text-muted);
     display: block;
     font-size: 0.75rem;

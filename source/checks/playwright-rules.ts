@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { isPlaywrightTestFile } from "#source/checks/file-kinds.ts";
 
 const EVALUATE_SOURCE_WINDOW = 4000;
@@ -15,7 +17,7 @@ export function playwrightProblems(filePath: string, text: string): readonly str
   if (/locator\(\s*['"`]\./u.test(text) || /locator\(\s*['"`]#/u.test(text)) {
     problems.push(`${filePath} uses a class or id locator`);
   }
-  if (actionEvaluate(text)) {
+  if (actionEvaluate(text, filePath)) {
     problems.push(`${filePath} uses evaluate for an action`);
   }
   return problems;
@@ -41,10 +43,10 @@ type BraceStep = {
   index: number;
 };
 
-function actionEvaluate(text: string): boolean {
+function actionEvaluate(text: string, filePath: string): boolean {
   for (const match of text.matchAll(/\.evaluate(?:All)?\s*\(/gu)) {
     const slice = evaluateSlice(text, match.index ?? 0);
-    const named = namedEvaluateBody(text, slice);
+    const named = namedEvaluateBody(text, slice, filePath);
     const body = named.length > 0 ? named : slice;
     if (!isLayoutRead(body)) {
       return true;
@@ -53,12 +55,28 @@ function actionEvaluate(text: string): boolean {
   return false;
 }
 
-function namedEvaluateBody(text: string, slice: string): string {
-  const match = /\.evaluate(?:All)?\s*\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*[,)]/u.exec(slice);
+function namedEvaluateBody(text: string, slice: string, filePath: string): string {
+  const match =
+    /\.evaluate(?:All)?\s*\(\s*(?:[A-Za-z_][A-Za-z0-9_]*\.)?([A-Za-z_][A-Za-z0-9_]*)\s*[,)]/u.exec(
+      slice,
+    );
   const name = match?.[1];
   if (name == null) {
     return "";
   }
+  const local = functionBody(text, name);
+  if (local.length > 0) {
+    return local;
+  }
+  const helperPath = importedHelperPath(text, name, filePath);
+  if (helperPath == null) {
+    return "";
+  }
+  const helperText = readFileSync(helperPath, "utf8");
+  return functionBody(helperText, name);
+}
+
+function functionBody(text: string, name: string): string {
   const marker = `function ${name}`;
   const start = text.indexOf(marker);
   if (start < 0) {
@@ -69,6 +87,29 @@ function namedEvaluateBody(text: string, slice: string): string {
     return "";
   }
   return braceSlice(text, open);
+}
+
+function importedHelperPath(text: string, name: string, filePath: string): string | null {
+  const importedPaths = [...text.matchAll(/require\(["']#site\/([^"']+)["']\)/gu)];
+  for (const importedPath of importedPaths) {
+    const specifier = importedPath[1];
+    if (specifier == null) {
+      continue;
+    }
+    const helperDirectory = dirname(filePath);
+    const resolvedPaths = [
+      join(helperDirectory, specifier),
+      join(helperDirectory, "..", specifier),
+      join(process.cwd(), specifier),
+      join(process.cwd(), "site", specifier),
+    ];
+    for (const resolvedPath of resolvedPaths) {
+      if (existsSync(resolvedPath) && functionBody(readFileSync(resolvedPath, "utf8"), name)) {
+        return resolvedPath;
+      }
+    }
+  }
+  return null;
 }
 
 function braceSlice(text: string, open: number): string {

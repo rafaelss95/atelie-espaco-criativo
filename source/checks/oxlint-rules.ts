@@ -5,6 +5,7 @@ const commentMarkerLength = 2;
 const recommendedCategories = ["correctness", "pedantic", "perf", "style", "suspicious"];
 const requiredPlugins = ["import", "jest", "oxc", "typescript", "unicorn", "vitest"];
 export const OXLINT_IGNORED_MAGIC_NUMBERS = [-1, 0, 1] as const;
+const maximumFileLineCount = 1000;
 
 export function oxlintIgnoredMagicNumberListMessage(): string {
   const labels = OXLINT_IGNORED_MAGIC_NUMBERS.map((value) => String(value));
@@ -25,9 +26,27 @@ export function oxlintConfigProblems(filePath: string, text: string): readonly s
     ...categoryProblems(config["categories"]),
     ...pluginProblems(config["plugins"]),
     ...magicNumberProblems(config["rules"]),
+    ...maximumFileLineCountProblems(config["rules"]),
     ...disabledRuleProblems(text, config["rules"]),
   ];
   return problems.map((problem) => `${filePath} ${problem}`);
+}
+
+function maximumFileLineCountProblems(rules: unknown): readonly string[] {
+  if (!isRecord(rules)) {
+    return ["max-lines must limit files to 1000 lines"];
+  }
+  const rule = rules["max-lines"];
+  const options = Array.isArray(rule) ? rule[1] : null;
+  if (
+    !Array.isArray(rule) ||
+    rule[0] !== "error" ||
+    !isRecord(options) ||
+    options["max"] !== maximumFileLineCount
+  ) {
+    return ["max-lines must limit files to 1000 lines"];
+  }
+  return [];
 }
 
 export function stripJsonComments(text: string): string {

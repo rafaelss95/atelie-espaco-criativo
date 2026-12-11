@@ -36,4 +36,8 @@ test("renders database categories and feedback on the storefront", async ({ page
   await expect(page.getByRole("tab", { name: "Batizado" })).toBeVisible();
   await page.goto("/");
   await expect(page.getByText("Ficou do jeito que a gente pediu.").first()).toBeVisible();
+  const feedbackCard = page.locator("[data-variant='feedback']").first();
+  const feedbackStars = feedbackCard.locator(".stars");
+  await expect(feedbackCard).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(feedbackStars).toHaveCSS("color", "rgb(255, 171, 0)");
 });
