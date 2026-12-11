@@ -1,0 +1,118 @@
+<style>
+  :global(.fixed-tip) {
+    background: var(--tooltip-background);
+    border-radius: 0.375rem;
+    box-shadow:
+      0 0.25rem 0.375rem -0.0625rem rgba(0, 0, 0, 0.1),
+      0 0.125rem 0.25rem -0.125rem rgba(0, 0, 0, 0.1);
+    color: var(--tooltip-color);
+    font-family: var(--font-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    left: 0;
+    letter-spacing: 0;
+    line-height: 1rem;
+    opacity: 0;
+    padding: 0.375rem 0.75rem;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    transform: translate(-50%, calc(-100% - 0.25rem));
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+    white-space: nowrap;
+    z-index: 520;
+  }
+
+  :global(.fixed-tip)::after {
+    background: var(--tooltip-background);
+    border-radius: 0.125rem;
+    bottom: 0;
+    content: "";
+    height: 0.625rem;
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%, 50%) rotate(45deg);
+    width: 0.625rem;
+  }
+
+  :global(.fixed-tip[data-in]) {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+
+  :global(.fixed-tip[data-position="bottom"]) {
+    transform: translate(-50%, 0.25rem);
+  }
+
+  :global(.fixed-tip[data-position="bottom"])::after {
+    bottom: auto;
+    top: 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  :global(.fixed-tip[data-position="bottom"][data-in]) {
+    transform: translate(-50%, 0);
+  }
+
+  :global(.fixed-tip[data-position="left"]) {
+    transform: translate(calc(-100% - 0.25rem), -50%);
+  }
+
+  :global(.fixed-tip[data-position="left"])::after {
+    bottom: auto;
+    left: auto;
+    right: 0;
+    top: 50%;
+    transform: translate(50%, -50%) rotate(45deg);
+  }
+
+  :global(.fixed-tip[data-position="left"][data-in]) {
+    transform: translate(-100%, -50%);
+  }
+
+  :global(.fixed-tip[data-position="right"]) {
+    transform: translate(0.25rem, -50%);
+  }
+
+  :global(.fixed-tip[data-position="right"])::after {
+    bottom: auto;
+    left: 0;
+    right: auto;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  :global(.fixed-tip[data-position="right"][data-in]) {
+    transform: translate(0, -50%);
+  }
+
+  :global(.fixed-tip[hidden]) {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.fixed-tip),
+    :global(.fixed-tip[data-in]) {
+      opacity: 1;
+      transform: translate(-50%, -100%);
+      transition: none;
+    }
+
+    :global(.fixed-tip[data-position="bottom"]),
+    :global(.fixed-tip[data-position="bottom"][data-in]) {
+      transform: translate(-50%, 0);
+    }
+
+    :global(.fixed-tip[data-position="left"]),
+    :global(.fixed-tip[data-position="left"][data-in]) {
+      transform: translate(-100%, -50%);
+    }
+
+    :global(.fixed-tip[data-position="right"]),
+    :global(.fixed-tip[data-position="right"][data-in]) {
+      transform: translate(0, -50%);
+    }
+  }
+</style>

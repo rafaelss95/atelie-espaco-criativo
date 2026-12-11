@@ -1,0 +1,51 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/produtos/*"],
+  },
+  "compatibility_date": "2026-12-03",
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "ShippingTokenStore",
+        "name": "SHIPPING_TOKEN_STORE",
+      },
+    ],
+  },
+  "d1_databases": [
+    {
+      "binding": "COUPON_DATABASE",
+      "database_id": "93a7e601-8a80-452c-a191-c1eee4a35525",
+      "database_name": "atelie-espaco-criativo",
+    },
+    {
+      "binding": "STORE_DATA_DATABASE",
+      "database_id": "93a7e601-8a80-452c-a191-c1eee4a35525",
+      "database_name": "atelie-espaco-criativo",
+    },
+    {
+      "binding": "PRODUCT_DATABASE",
+      "database_id": "93a7e601-8a80-452c-a191-c1eee4a35525",
+      "database_name": "atelie-espaco-criativo",
+    },
+  ],
+  "main": "./src/worker.ts",
+  "migrations": [
+    {
+      "new_sqlite_classes": ["ShippingTokenStore"],
+      "tag": "v1",
+    },
+  ],
+  "name": "atelie",
+  "vars": {
+    "MELHOR_ENVIO_BASE_URL": "https://melhorenvio.com.br",
+    "MELHOR_ENVIO_REDIRECT_URI": "https://atelie.espacocriativo.workers.dev/api/shipping/callback",
+    "OWNER_EMAIL": "milenefontes2001@icloud.com",
+    "SHIPPING_MEASURES_CONFIRMED": "false",
+    "STORE_ORIGIN_POSTAL_CODE": "49025620",
+  },
+}

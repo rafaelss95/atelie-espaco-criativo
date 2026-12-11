@@ -1,0 +1,19 @@
+---
+import Header from "#components/Header.astro";
+import CartPanel from "#components/CartPanel.astro";
+import MobileFloatChrome from "#components/MobileFloatChrome.astro";
+import ToTopButton from "#components/ToTopButton.astro";
+import Footer from "#components/Footer.astro";
+import { copy } from "#source/copy.ts";
+---
+<a class="skip-link" href="#content">
+  {copy.text.skipToMainContent}
+</a>
+<Header catalogIsCurrent />
+<main class="wrap" id="content">
+  <slot />
+</main>
+<Footer />
+<CartPanel />
+<MobileFloatChrome />
+<ToTopButton />

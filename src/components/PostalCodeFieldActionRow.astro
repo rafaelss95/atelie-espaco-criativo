@@ -1,0 +1,75 @@
+---
+import DisabledTooltip from "#components/DisabledTooltip.astro";
+import Button from "#components/Button.astro";
+import FloatField from "#components/FloatField.astro";
+import {
+  FieldActionRowActionType,
+  DisabledTooltipLayout,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
+import { copy } from "#source/copy.ts";
+
+type PostalCodeFieldActionRowProperties = {
+  actionDescribedBy: string;
+  actionDisabledReason: string;
+  actionLabel: string;
+  actionType: FieldActionRowActionType;
+  scope: FieldActionRowScope;
+};
+
+const {
+  actionDescribedBy,
+  actionDisabledReason,
+  actionLabel,
+  actionType,
+  scope,
+} = Astro.props as PostalCodeFieldActionRowProperties;
+const isCart = scope === FieldActionRowScope.CART;
+---
+<div class="field-action-row" data-field-action="postal-code">
+  <FloatField action field="postal-code" label={copy.text.postalCodeLabel}>
+    <input
+      aria-describedby={isCart ? "freight-result" : "freight-page-result"}
+      aria-label={copy.text.postalCodeLabel}
+      autocomplete="postal-code"
+      data-part={isCart ? "freight-postal-code" : "freight-page-postal-code"}
+      inputmode="numeric"
+      maxlength={9}
+      name={isCart ? "freight-postal-code" : "freight-page-postal-code"}
+      placeholder={copy.text.postalCodeInputPlaceholder}
+      type="text"
+    />
+  </FloatField>
+  <DisabledTooltip
+    describedBy={actionDescribedBy}
+    layout={DisabledTooltipLayout.FIELD_ACTION}
+    reason={actionDisabledReason}
+  >
+    <Button
+      ariaDescribedBy={actionDescribedBy}
+      class="field-action-button"
+      dataKind="secondary"
+      type={actionType}
+    >
+      {actionLabel}
+    </Button>
+  </DisabledTooltip>
+</div>
+<style>
+  .field-action-row {
+    align-items: stretch;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.625rem;
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .field-action-row [data-field="postal-code"] {
+    flex: 1 1 0;
+    margin: 0;
+    min-width: 0;
+    width: auto;
+  }
+</style>

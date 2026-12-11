@@ -1,0 +1,99 @@
+---
+import { copy } from "#source/copy.ts";
+---
+<svg
+  aria-label={copy.text.notFoundIllustrationAlt}
+  class="page-search-illustration"
+  fill="none"
+  role="img"
+  viewBox="0 0 240 180"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <circle class="page-search-halo" cx="120" cy="90" r="78" />
+  <path
+    class="page-search-paper"
+    d="M74 35a9 9 0 0 1 9-9h49l34 34v78a9 9 0 0 1-9 9H83a9 9 0 0 1-9-9V35Z"
+  />
+  <path class="page-search-fold" d="M132 26v27a8 8 0 0 0 8 8h26" />
+  <path class="page-search-line" d="M94 78h47M94 94h36" />
+  <circle class="page-search-face" cx="111" cy="119" r="4" />
+  <circle class="page-search-face" cx="131" cy="119" r="4" />
+  <path class="page-search-face" d="M111 132c5-5 15-5 20 0" />
+  <g class="page-search-lens">
+    <circle cx="158" cy="111" r="25" />
+    <path d="m176 129 17 17" />
+  </g>
+</svg>
+<style>
+  .page-search-illustration {
+    display: block;
+    height: auto;
+    max-width: 14rem;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .page-search-halo {
+    fill: var(--color-surface-rose);
+  }
+
+  .page-search-paper {
+    animation: pageSearchPaperFloat 3.6s ease-in-out infinite;
+    fill: var(--color-surface);
+    stroke: var(--color-control-border);
+    stroke-width: 3;
+  }
+
+  .page-search-face,
+  .page-search-fold,
+  .page-search-lens,
+  .page-search-line {
+    stroke: var(--color-text-accent-strong);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+  }
+
+  .page-search-fold,
+  .page-search-line {
+    opacity: 0.45;
+  }
+
+  .page-search-face {
+    fill: var(--color-accent);
+  }
+
+  .page-search-lens {
+    animation: pageSearchLensFloat 3.6s ease-in-out infinite;
+    fill: var(--color-surface-rose);
+  }
+
+  @keyframes pageSearchPaperFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-0.375rem);
+    }
+  }
+
+  @keyframes pageSearchLensFloat {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    50% {
+      transform: translate(0.1875rem, -0.25rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-search-lens,
+    .page-search-paper {
+      animation: none;
+    }
+  }
+</style>

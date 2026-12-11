@@ -1,0 +1,141 @@
+---
+type Properties = { kind: string };
+const { kind } = Astro.props as Properties;
+---
+<svg aria-hidden="true" class="catalog-filter-icon" viewBox="0 0 18 18">
+  {kind === "todos" && (
+    <>
+      <rect
+        fill="var(--color-catalog-pink)"
+        height="6.5"
+        rx="1.8"
+        width="6.5"
+        x="1.75"
+        y="1.75"
+      />
+      <rect
+        fill="var(--color-catalog-blue)"
+        height="6.5"
+        rx="1.8"
+        width="6.5"
+        x="9.75"
+        y="1.75"
+      />
+      <rect
+        fill="var(--color-catalog-yellow)"
+        height="6.5"
+        rx="1.8"
+        width="6.5"
+        x="1.75"
+        y="9.75"
+      />
+      <rect
+        fill="var(--color-catalog-green)"
+        height="6.5"
+        rx="1.8"
+        width="6.5"
+        x="9.75"
+        y="9.75"
+      />
+    </>
+  )}
+  {kind === "aniversario" && (
+    <>
+      <path
+        d="M2.75 10.6Q2.75 9.6 3.75 9.6h10.5q1 0 1 1v5.65H2.75Z"
+        fill="var(--color-catalog-cream)"
+      />
+      <path
+        d="M2.75 12.4v-1.8q0-1 1-1h10.5q1 0 1 1v1.8a1.56 1.56 0 0 1-3.12 0 1.56 1.56 0 0 1-3.13 0 1.56 1.56 0 0 1-3.12 0 1.56 1.56 0 0 1-3.13 0Z"
+        fill="var(--color-rose-460)"
+      />
+      <path
+        d="M9 1.3c1.4 1.5 1.5 2.9 0 3.2-1.5-.3-1.4-1.7 0-3.2Z"
+        fill="var(--color-gold-290)"
+      />
+    </>
+  )}
+  {kind === "batizado" && (
+    <>
+      <path
+        d="M1.6 9.4 4.6 9.9c1-.9 2.8-1.3 4.8-1 1.6.2 2.9-.3 3.6-1.5.6-1 2-1.2 2.7-.3l1 .5-.9.5c-.2 2.5-2 4.9-5.4 5.3-2.4.3-4.8-.6-6-2L1.6 12.3l1.2-1.5Z"
+        fill="var(--color-sky-180)"
+        stroke="var(--color-sky-250)"
+        stroke-linejoin="round"
+        stroke-width=".75"
+      />
+      <path
+        d="M9.8 10C9.6 6.6 7.2 3.6 3.4 2.6c.4 1.2.8 2 1.4 2.5-.3.6-.2 1.3.5 1.9-.2.8.3 1.8 1.3 2.6Z"
+        fill="var(--color-sky-220)"
+      />
+    </>
+  )}
+  {kind === "cha-revelacao" && (
+    <>
+      <ellipse
+        cx="6.3"
+        cy="6.6"
+        fill="var(--color-catalog-pink)"
+        rx="3.9"
+        ry="4.6"
+      />
+      <ellipse
+        cx="11.8"
+        cy="7.6"
+        fill="var(--color-catalog-blue)"
+        rx="3.9"
+        ry="4.6"
+      />
+      <path
+        d="M6.4 12.3c.2 1.7 2 2.5 2.6 4.3m2.8-3.5c-.4 1.5-2.2 2.1-2.8 3.5"
+        fill="none"
+        stroke="var(--color-catalog-neutral)"
+        stroke-width=".9"
+      />
+    </>
+  )}
+  {kind === "kit-montagem" && (
+    <>
+      <path
+        d="M9 8.59C8.29 7.96 5.7 6.27 5.7 4.4c0-1.07.71-1.79 1.69-1.79.72 0 1.25.45 1.61 1.16.36-.71.89-1.16 1.61-1.16.98 0 1.69.72 1.69 1.79 0 1.87-2.59 3.56-3.3 4.19Z"
+        fill="var(--color-catalog-pink)"
+      />
+      <path
+        d="m2.6 8.6-1.4-2.7h5l1 2.7Zm12.8 0 1.4-2.7h-5l-1 2.7Z"
+        fill="var(--color-catalog-kraft)"
+      />
+      <rect
+        fill="var(--color-catalog-kraft)"
+        height="7.65"
+        rx="1"
+        width="12.8"
+        x="2.6"
+        y="8.6"
+      />
+    </>
+  )}
+  {kind === "lembrancinhas" && (
+    <>
+      <path
+        d="M9 8.3C7.4 6.5 3.4 3.8 2.4 5.5c-1.1 2 2.8 4.3 6.6 4.4-3.8.1-7.7 2.4-6.6 4.4 1 1.7 5-1 6.6-2.8 1.6 1.8 5.6 4.5 6.6 2.8 1.1-2-2.8-4.3-6.6-4.4 3.8-.1 7.7-2.4 6.6-4.4-1-1.7-5 1-6.6 2.8Z"
+        fill="var(--color-catalog-pink)"
+      />
+      <circle cx="9" cy="9.9" fill="var(--color-catalog-yellow)" r="1.15" />
+      <path
+        d="M8.3 11c-1.1 1.5-1.7 3.2-1.7 5m3.1-5c1.1 1.5 1.7 3.2 1.7 5"
+        fill="none"
+        stroke="var(--color-catalog-pink)"
+        stroke-linecap="round"
+        stroke-width=".8"
+      />
+    </>
+  )}
+</svg>
+<style>
+  .catalog-filter-icon {
+    display: block;
+    flex: none;
+    height: 1.125rem;
+    width: 1.125rem;
+  }
+</style>

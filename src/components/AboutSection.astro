@@ -1,0 +1,181 @@
+---
+import { Image } from "astro:assets";
+import Card from "#components/Card.astro";
+import InstagramProfileLink from "#components/InstagramProfileLink.astro";
+import StoryBookIcon from "#components/StoryBookIcon.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import { copy } from "#source/copy.ts";
+import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
+import { applyStoreCopyTokens } from "#source/store.ts";
+---
+<section
+  class="about-section"
+  data-animate
+  data-part="nossa-historia"
+  id="nossa-historia"
+>
+  <Card class="about-card">
+    <figure class="about-photo">
+      <Image
+        alt={copy.text.aboutMileneImageAlt}
+        height="1651"
+        loading="lazy"
+        src="/assets/owner.png"
+        width="1440"
+      />
+    </figure>
+    <div class="about-copy">
+      <SectionHeading
+        heading={copy.text.aboutUsStoryHeading}
+        icon={StoryBookIcon}
+        label={copy.text.aboutUsHeading}
+      />
+      <p>
+        {copy.text.aboutUsStoryLeadPrefix}
+        <strong>{copy.text.storeName}</strong>
+        {copy.text.aboutUsStoryLeadBody}
+      </p>
+      <p>
+        {copy.text.aboutUsInstagramLeadPrefix}
+        <InstagramProfileLink surface={InstagramProfileLinkSurface.INLINE}>
+          <strong>
+            {applyStoreCopyTokens(copy.text.instagramHandleTemplate)}
+          </strong>
+        </InstagramProfileLink>
+        {copy.text.aboutUsInstagramBody}
+      </p>
+      <p>{copy.text.aboutUsCraftsmanshipParagraph}</p>
+    </div>
+  </Card>
+</section>
+<style>
+  .about-section {
+    padding: 3rem 0;
+  }
+
+  .about-card {
+    align-items: stretch;
+    background: var(--about-card-background);
+    border: 0.125rem solid var(--about-card-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-medium);
+    color: var(--about-card-color);
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.5rem;
+    position: relative;
+    transition:
+      background-color 0.48s ease,
+      color 0.48s ease,
+      border-color 0.48s ease,
+      box-shadow 0.48s ease,
+      transform 0.95s var(--ease-out-soft);
+  }
+
+  .about-photo {
+    align-self: center;
+    aspect-ratio: 1440 / 1651;
+    background: var(--about-card-background);
+    border-radius: var(--radius-about-photo);
+    height: auto;
+    justify-self: end;
+    margin: 0;
+    max-height: 100%;
+    max-width: 100%;
+    min-height: 0;
+    min-width: 0;
+    order: 2;
+    overflow: hidden;
+    position: relative;
+    width: min(20rem, 100%);
+  }
+
+  .about-photo img {
+    border-radius: var(--radius-about-photo);
+    display: block;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    position: relative;
+    width: 100%;
+  }
+
+  .about-copy {
+    background: transparent;
+    border-radius: var(--radius-card);
+    box-shadow: none;
+    margin: 0;
+    order: 1;
+    padding: 0 0.25rem;
+    position: relative;
+    width: auto;
+    z-index: 1;
+  }
+
+  .about-copy p {
+    color: var(--color-text-muted);
+    font-size: 0.96875rem;
+    margin: 0 0 1rem;
+  }
+
+  .about-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 60rem) {
+    .about-card {
+      background: var(--color-surface);
+      gap: 0;
+      grid-template-columns: 1fr;
+      padding: 0;
+    }
+
+    .about-card::before {
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-surface) 24%, transparent) 0%,
+        color-mix(in srgb, var(--color-surface) 54%, transparent) 54%,
+        color-mix(in srgb, var(--color-surface) 92%, transparent) 82%,
+        var(--color-surface) 100%
+      );
+      content: "";
+      inset: 0;
+      pointer-events: none;
+      position: absolute;
+      z-index: 1;
+    }
+
+    .about-photo {
+      align-self: auto;
+      aspect-ratio: auto;
+      height: 100%;
+      inset: 0;
+      margin: 0;
+      max-height: none;
+      order: 0;
+      position: absolute;
+      width: 100%;
+      z-index: 0;
+    }
+
+    .about-photo img {
+      border-radius: 0;
+      height: 100%;
+      object-fit: contain;
+      object-position: right center;
+      opacity: 0.55;
+      width: 100%;
+    }
+
+    .about-copy {
+      margin: 0;
+      order: 0;
+      padding: 1.25rem var(--main-gutter);
+      width: 100%;
+      z-index: 2;
+    }
+  }
+</style>

@@ -1,14 +1,14 @@
 export enum CommitType {
-  Build = "build",
-  ContinuousIntegration = "ci",
-  Documentation = "docs",
-  Feature = "feat",
-  Fix = "fix",
-  Performance = "perf",
-  Refactor = "refactor",
-  Revert = "revert",
-  Style = "style",
-  Test = "test",
+  BUILD = "build",
+  CONTINUOUS_INTEGRATION = "ci",
+  DOCUMENTATION = "docs",
+  FEATURE = "feat",
+  FIX = "fix",
+  PERFORMANCE = "perf",
+  REFACTOR = "refactor",
+  REVERT = "revert",
+  STYLE = "style",
+  TEST = "test",
 }
 
 export function commitTypeTokens(): readonly string[] {

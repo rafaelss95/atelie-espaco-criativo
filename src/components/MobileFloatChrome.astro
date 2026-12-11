@@ -1,0 +1,33 @@
+---
+import WhatsAppButton from "#components/WhatsAppButton.astro";
+import { copy } from "#source/copy.ts";
+import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
+import { whatsappSiteOrderHref } from "#source/store.ts";
+---
+<nav aria-label={copy.text.shortcutsHeading} class="float-navigation">
+  <div data-part="float-navigation-start">
+    <WhatsAppButton
+      ariaLabel={copy.text.contactUsOnWhatsAppAriaLabel}
+      href={whatsappSiteOrderHref()}
+      layout={WhatsAppButtonLayoutType.FLOATING}
+    />
+  </div>
+  <a
+    aria-label={copy.text.viewCatalogFooter}
+    class="float-catalog-call-to-action"
+    href="/catalogo"
+  >
+    {copy.text.viewCatalogLink}
+  </a>
+</nav>
+<style>
+  .float-catalog-call-to-action {
+    display: none;
+  }
+
+  @media (min-width: 45.0625rem) {
+    .float-navigation {
+      display: contents;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import Header from "#components/Header.astro";
+import CartPanel from "#components/CartPanel.astro";
+import Footer from "#components/Footer.astro";
+import MobileFloatChrome from "#components/MobileFloatChrome.astro";
+import FeedbackIcon from "#components/FeedbackIcon.astro";
+import FeedbackSection from "#components/FeedbackSection.astro";
+import ProcessSection from "#components/ProcessSection.astro";
+import AboutSection from "#components/AboutSection.astro";
+import HeroSection from "#components/HeroSection.astro";
+import FaqSection from "#components/FaqSection.astro";
+import ToTopButton from "#components/ToTopButton.astro";
+import ShopLayout from "#layouts/ShopLayout.astro";
+import { copy } from "#source/copy.ts";
+---
+<ShopLayout
+  canonical={copy.pages.home.canonical}
+  clientScript={true}
+  description={copy.pages.home.description}
+  image={copy.pages.home.image}
+  robots={copy.pages.home.robots}
+  title={copy.pages.home.title}
+>
+  <a class="skip-link" href="#content">
+    {copy.text.skipToMainContent}
+  </a>
+  <Header />
+  <main class="wrap" id="content">
+    <HeroSection />
+    <ProcessSection />
+    <FeedbackSection
+      feedbacks={[]}
+      heading={copy.text.feedbacksSectionHeading}
+      icon={FeedbackIcon}
+      label={copy.text.feedbacksLabel}
+    />
+    <AboutSection />
+    <FaqSection />
+  </main>
+  <Footer />
+  <CartPanel />
+  <MobileFloatChrome />
+  <ToTopButton />
+</ShopLayout>

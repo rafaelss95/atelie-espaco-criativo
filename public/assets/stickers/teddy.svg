@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--sticker-tone-19)"/><stop offset=".58" stop-color="var(--sticker-tone-18)"/><stop offset="1" stop-color="var(--sticker-tone-13)"/>
+    </linearGradient>
+    <linearGradient id="pinkDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--sticker-tone-11)"/><stop offset="1" stop-color="var(--sticker-tone-02)"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--sticker-ribbon-07)"/><stop offset=".58" stop-color="var(--sticker-ribbon-04)"/><stop offset="1" stop-color="var(--sticker-ribbon-02)"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--sticker-ribbon-11)"/><stop offset=".45" stop-color="var(--sticker-ribbon-05)"/><stop offset="1" stop-color="var(--sticker-ribbon-03)"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--sticker-ribbon-13)"/><stop offset="1" stop-color="var(--sticker-ribbon-06)"/>
+    </linearGradient>
+    <filter id="sh" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" fill="var(--sticker-tone-01)" flood-opacity=".26"/>
+    </filter>
+  </defs>
+  <g filter="url(#sh)">
+    <circle cx="46" cy="54" r="20" fill="var(--sticker-tone-10)"/><circle cx="46" cy="54" r="11" fill="var(--sticker-tone-17)"/>
+    <circle cx="114" cy="54" r="20" fill="var(--sticker-tone-10)"/><circle cx="114" cy="54" r="11" fill="var(--sticker-tone-17)"/>
+    <circle cx="80" cy="88" r="44" fill="var(--sticker-tone-10)"/>
+    <ellipse cx="80" cy="102" rx="23" ry="17" fill="var(--sticker-tone-17)"/>
+    <ellipse cx="64" cy="80" rx="4.6" ry="5.6" fill="var(--sticker-ribbon-01)"/>
+    <ellipse cx="96" cy="80" rx="4.6" ry="5.6" fill="var(--sticker-ribbon-01)"/>
+    <circle cx="65.6" cy="78" r="1.7" fill="var(--sticker-ribbon-10)"/><circle cx="97.6" cy="78" r="1.7" fill="var(--sticker-ribbon-10)"/>
+    <ellipse cx="80" cy="98" rx="5.6" ry="4.2" fill="var(--sticker-tone-03)"/>
+    <path d="M80 102 v5 M80 107 q-5 5 -9 1 M80 107 q5 5 9 1" fill="none" stroke="var(--sticker-tone-03)" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="58" cy="94" r="6" fill="var(--sticker-tone-14)" opacity=".7"/><circle cx="102" cy="94" r="6" fill="var(--sticker-tone-14)" opacity=".7"/>
+    <path d="M80 128 C64 118 58 136 76 132 Z" fill="var(--sticker-tone-03)"/>
+    <path d="M80 128 C96 118 102 136 84 132 Z" fill="var(--sticker-tone-03)"/>
+    <circle cx="80" cy="129" r="5" fill="var(--sticker-tone-17)"/>
+  </g>
+</svg>

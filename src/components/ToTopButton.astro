@@ -1,0 +1,100 @@
+---
+import ChevronUpIcon from "#components/ChevronUpIcon.astro";
+import { copy } from "#source/copy.ts";
+---
+<button
+  aria-label={copy.text.backToTopAriaLabel}
+  class="to-top"
+  data-part="to-top"
+  hidden=""
+  type="button"
+>
+  <ChevronUpIcon />
+  <span class="to-label">{copy.text.backToTopLabel}</span>
+</button>
+<style>
+  .to-top {
+    align-items: center;
+    background: var(--color-surface-rose);
+    border: 0.0625rem solid var(--color-border-accent-soft);
+    border-radius: 62.4375rem;
+    bottom: calc(1.25rem + var(--float-lift, 0rem));
+    box-shadow: var(--shadow-medium);
+    color: var(--color-text-accent-strong);
+    display: inline-flex;
+    font-size: 0.875rem;
+    font-weight: 900;
+    height: 3.25rem;
+    justify-content: flex-start;
+    left: auto;
+    overflow: hidden;
+    padding: 0 0 0 0.9375rem;
+    position: fixed;
+    right: var(--page-gutter);
+    text-decoration: none;
+    transition:
+      width 0.28s var(--ease-spring),
+      padding 0.28s var(--ease-spring),
+      transform 0.2s var(--ease-spring);
+    width: 3.25rem;
+    z-index: 60;
+  }
+
+  .to-label {
+    display: inline-block;
+    margin-left: 0;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-width 0.28s var(--ease-spring),
+      opacity 0.18s ease,
+      margin 0.28s var(--ease-spring);
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .to-top:hover,
+    .to-top:focus-visible {
+      gap: 0;
+      min-width: 3.25rem;
+      padding-right: 1rem;
+      transform: translateY(-0.1875rem);
+      width: 6rem;
+    }
+
+    .to-top:hover .to-label,
+    .to-top:focus-visible .to-label {
+      margin-left: 0.5rem;
+      max-width: 3rem;
+      opacity: 1;
+    }
+  }
+
+  .to-top[hidden] {
+    display: none !important;
+  }
+
+  .to-top:active {
+    transform: translateY(0.0625rem) scale(0.98);
+  }
+
+  @media (max-width: 42.5rem) {
+    .to-top {
+      bottom: calc(1.125rem + var(--float-lift, 0rem));
+      height: 2.75rem;
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+      padding-left: 0.75rem;
+      right: var(--page-gutter);
+      width: 2.75rem;
+      z-index: 62;
+    }
+
+    .to-top-icon {
+      height: 1.125rem;
+      opacity: 1;
+      width: 1.125rem;
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import { copy, formatCopyText } from "#source/copy.ts";
+import { applyStoreCopyTokens, store } from "#source/store.ts";
+
+const instagramHandleLabel = applyStoreCopyTokens(
+  copy.text.instagramHandleTemplate,
+);
+const instagramLinkAriaLabel = formatCopyText(
+  copy.text.instagramHandleAriaLabelTemplate,
+  {
+    handle: instagramHandleLabel,
+    instagramLabel: copy.text.instagramLabel,
+  },
+);
+---
+<a
+  aria-label={instagramLinkAriaLabel}
+  class="brand-handle"
+  href={store.instagram.url}
+  rel="noopener"
+  target="_blank"
+>
+  {instagramHandleLabel}
+</a>
+<style>
+  .brand-handle {
+    color: var(--color-text-accent-strong);
+    display: inline-flex;
+    font-size: var(--brand-handle-font-size, 0.6875rem);
+    font-weight: 800;
+    grid-column: 2;
+    grid-row: 2;
+    letter-spacing: 0;
+    line-height: 1.2;
+    margin: 0;
+    max-width: 100%;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 42.5rem) {
+    .brand-handle {
+      max-width: calc(100% - 2.75rem);
+      min-height: 0;
+    }
+  }
+</style>

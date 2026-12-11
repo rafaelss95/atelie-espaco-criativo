@@ -1,0 +1,59 @@
+---
+import CartIcon from "#components/CartIcon.astro";
+import { copy } from "#source/copy.ts";
+---
+<button class="button-buy-whatsapp" type="button">
+  <CartIcon />
+  {copy.text.addToCartButton}
+</button>
+<style>
+  .button-buy-whatsapp {
+    align-items: center;
+    background: var(--product-whatsapp-background);
+    border: 0;
+    border-radius: 0.9375rem;
+    box-shadow: 0 0.625rem 1.25rem rgba(214, 77, 121, 0.24);
+    color: var(--color-fixed-white);
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 800;
+    gap: 0.5rem;
+    grid-area: add;
+    justify-content: center;
+    margin-top: 1rem;
+    overflow: hidden;
+    padding: 0.8125rem 1rem;
+    position: relative;
+    transition:
+      transform 0.24s var(--ease-spring),
+      box-shadow 0.24s var(--ease-spring);
+    width: 100%;
+  }
+
+  .button-buy-whatsapp::after {
+    background: var(--color-shine);
+    content: "";
+    height: 100%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: translateX(-150%) skewX(-20deg);
+    width: 45%;
+  }
+
+  .button-buy-whatsapp:hover {
+    box-shadow: 0 0.875rem 1.625rem rgba(214, 77, 121, 0.34);
+    transform: translateY(-0.1875rem);
+  }
+
+  .button-buy-whatsapp:active {
+    transform: translateY(0.0625rem) scale(0.98);
+  }
+
+  .button-buy-whatsapp:hover::after {
+    animation: shimmerSweep 0.75s ease;
+  }
+</style>

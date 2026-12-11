@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#f6e8cc"/>
+      <stop offset="52%" stop-color="#efd9b0"/>
+      <stop offset="100%" stop-color="#e4c898"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4cd"/><stop offset="32%" stop-color="#e6b559"/>
+      <stop offset="64%" stop-color="#a9761b"/><stop offset="100%" stop-color="#f0cd7f"/>
+    </linearGradient>
+    <linearGradient id="pinkFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdeaf2"/><stop offset="58%" stop-color="#f9c3d6"/><stop offset="100%" stop-color="#f0a1bd"/>
+    </linearGradient>
+    <linearGradient id="blueFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff9ff"/><stop offset="58%" stop-color="#bfe3f8"/><stop offset="100%" stop-color="#95cbec"/>
+    </linearGradient>
+    <linearGradient id="creamFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffefb"/><stop offset="60%" stop-color="#fbf3e2"/><stop offset="100%" stop-color="#efdfc2"/>
+    </linearGradient>
+    <linearGradient id="pinkDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2588a"/><stop offset="100%" stop-color="#ad2a58"/>
+    </linearGradient>
+    <linearGradient id="tray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8e8"/><stop offset="100%" stop-color="#e9d3ac"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="#ffffff" opacity="0.6"/>
+    </pattern>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#8a6a2e" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <style>
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+    @keyframes twinkle { 0%,100% { opacity:.3; transform: scale(.78) } 50% { opacity:1; transform: scale(1.16) } }
+    .a1 { animation: bob 5.8s ease-in-out infinite; transform-origin: center; }
+    .a2 { animation: bob 6.8s ease-in-out infinite .9s; transform-origin: center; }
+    .a3 { animation: bob 6.2s ease-in-out infinite 1.5s; transform-origin: center; }
+    .sp { animation: twinkle 3.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) { .a1,.a2,.a3,.sp { animation: none } }
+  </style>
+  <rect width="560" height="400" fill="url(#bg)"/>
+  <rect width="560" height="400" fill="url(#dots)"/>
+  <circle cx="80" cy="78" r="56" fill="#fff" opacity="0.46"/>
+  <circle cx="486" cy="92" r="66" fill="#fff" opacity="0.3"/>
+  <ellipse cx="280" cy="358" rx="220" ry="26" fill="#9c7a37" opacity="0.2"/>
+  <g filter="url(#soft)">
+    <ellipse cx="280" cy="318" rx="196" ry="34" fill="url(#tray)" stroke="#d9b066" stroke-width="2"/>
+    <ellipse cx="280" cy="312" rx="176" ry="26" fill="#fffdf6" stroke="#e8d3ae" stroke-width="1.4"/>
+  </g>
+  <g class="a3"><g filter="url(#soft)" transform="translate(96 132)">
+    <polygon points="56,4 6,186 106,186" fill="url(#pinkFront)" stroke="#cf4472" stroke-width="2"/>
+    <polygon points="56,4 106,186 82,186" fill="#e78da9" opacity="0.45"/>
+    <path d="M56 42 C38 20 24 50 50 48 Z" fill="url(#pinkDeep)"/>
+    <path d="M56 42 C74 20 88 50 62 48 Z" fill="url(#pinkDeep)"/>
+    <circle cx="56" cy="43" r="5" fill="url(#gold)"/>
+    <circle cx="56" cy="112" r="24" fill="#fffdfe" stroke="url(#gold)" stroke-width="2.4"/>
+    <path d="M56 100 L59 107 L67 108 L61 113 L63 121 L56 116 L49 121 L51 113 L45 108 L53 107 Z" fill="#e6b559"/>
+  </g></g>
+  <g class="a2"><g filter="url(#soft)" transform="translate(396 138)">
+    <path d="M24 26 C24 0 76 0 76 26" fill="none" stroke="#24729e" stroke-width="4" stroke-linecap="round"/>
+    <rect x="0" y="26" width="100" height="130" rx="9" fill="url(#blueFront)" stroke="#2f78a4" stroke-width="2"/>
+    <rect x="0" y="112" width="100" height="44" rx="9" fill="#6ba6c9" opacity="0.25"/>
+    <path d="M0 42 q8.3 9 16.6 0 q8.3 9 16.6 0 q8.3 9 16.6 0 q8.3 9 16.6 0 q8.3 9 16.6 0 q8.3 9 16.6 0" fill="#fff" opacity="0.9"/>
+    <rect x="42" y="18" width="14" height="138" fill="#fff" opacity="0.75"/>
+    <circle cx="50" cy="86" r="23" fill="#fffdfe" stroke="url(#gold)" stroke-width="2.4"/>
+    <path d="M50 76 L53 83 L61 84 L55 89 L57 97 L50 92 L43 97 L45 89 L39 84 L47 83 Z" fill="#3d8ec4"/>
+  </g></g>
+  <g class="a1"><g filter="url(#soft)" transform="translate(196 96)">
+    <polygon points="0,34 84,-8 168,34" fill="#fdeef4" stroke="#cf4472" stroke-width="2"/>
+    <rect x="0" y="34" width="168" height="196" rx="8" fill="url(#pinkFront)" stroke="#cf4472" stroke-width="2.2"/>
+    <rect x="168" y="34" width="14" height="196" rx="4" fill="#e78da9"/>
+    <rect x="0" y="196" width="168" height="34" rx="8" fill="#dd829d" opacity="0.28"/>
+    <path d="M0 62 q10.5 12 21 0 q10.5 12 21 0 q10.5 12 21 0 q10.5 12 21 0 q10.5 12 21 0 q10.5 12 21 0 q10.5 12 21 0 q10.5 12 21 0" fill="#fff" opacity="0.9"/>
+    <rect x="74" y="-8" width="20" height="238" fill="#fff" opacity="0.85"/>
+    <path d="M84 44 C44 14 26 58 74 54 Z" fill="url(#pinkDeep)"/>
+    <path d="M84 44 C124 14 142 58 94 54 Z" fill="url(#pinkDeep)"/>
+    <path d="M78 50 L58 92 L74 88 L84 58 Z" fill="#c23a68"/>
+    <path d="M90 50 L110 92 L94 88 L84 58 Z" fill="#c23a68"/>
+    <circle cx="84" cy="46" r="8.5" fill="url(#gold)"/>
+    <circle cx="84" cy="140" r="48" fill="#fffdfe" stroke="url(#gold)" stroke-width="4"/>
+    <circle cx="84" cy="140" r="39" fill="#fdf4f7" stroke="#f0c9d8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="84" y="150" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="40" font-weight="800" fill="#d64d79">50</text>
+    <text x="84" y="166" text-anchor="middle" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800" fill="#322328" letter-spacing="1">PEÇAS 3D</text>
+    <rect x="30" y="196" width="108" height="24" rx="12" fill="url(#gold)"/>
+    <text x="84" y="212" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" fill="#fffdf4" letter-spacing="0.8">MESA COMPLETA</text>
+  </g></g>
+  <g class="a3"><g filter="url(#soft)" transform="translate(78 226)">
+    <polygon points="18,0 66,0 82,24 66,104 18,104 2,24" fill="url(#creamFront)" stroke="#c9a55a" stroke-width="2"/>
+    <polygon points="66,0 82,24 66,104 66,0" fill="#dcc091" opacity="0.4"/>
+    <rect x="16" y="34" width="52" height="34" rx="7" fill="#fff" stroke="url(#gold)" stroke-width="2"/>
+    <text x="42" y="55" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="800" fill="#8a6620">HEX</text>
+  </g></g>
+  <g class="a2"><g filter="url(#soft)" transform="translate(394 236)">
+    <polygon points="0,16 18,0 84,0 66,16" fill="#eefaff" stroke="#2f78a4" stroke-width="2"/>
+    <polygon points="84,0 102,12 102,96 84,110 84,0" fill="#7fb5da"/>
+    <rect x="0" y="16" width="84" height="94" rx="8" fill="url(#blueFront)" stroke="#2f78a4" stroke-width="2"/>
+    <path d="M0 30 q7 8 14 0 q7 8 14 0 q7 8 14 0 q7 8 14 0 q7 8 14 0 q7 8 14 0" fill="#fff" opacity="0.9"/>
+    <rect x="36" y="8" width="13" height="102" fill="#fff" opacity="0.75"/>
+    <circle cx="42" cy="62" r="21" fill="#fffdfe" stroke="url(#gold)" stroke-width="2.4"/>
+    <path d="M42 52 L45 59 L52 60 L46 65 L48 72 L42 67 L36 72 L38 65 L32 60 L39 59 Z" fill="#3d8ec4"/>
+  </g></g>
+  <g>
+    <rect x="140" y="70" width="8" height="4.5" rx="2" fill="#e2588a" transform="rotate(26 140 70)"/>
+    <rect x="382" y="60" width="8" height="4.5" rx="2" fill="#3d8ec4" transform="rotate(-24 382 60)"/>
+    <rect x="446" y="196" width="8" height="4.5" rx="2" fill="#e6b559" transform="rotate(14 446 196)"/>
+    <circle cx="228" cy="66" r="3" fill="#e6b559"/>
+    <circle cx="316" cy="52" r="2.6" fill="#e2588a"/>
+    <circle cx="196" cy="352" r="3" fill="#fff" stroke="#dcc091" stroke-width="0.9"/>
+    <circle cx="210" cy="358" r="2.4" fill="#fff" stroke="#dcc091" stroke-width="0.9"/>
+    <circle cx="356" cy="352" r="2.8" fill="#fff" stroke="#dcc091" stroke-width="0.9"/>
+  </g>
+  <g fill="#c9a55a">
+    <path class="sp" d="M164 108 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
+    <path class="sp" d="M462 150 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" style="animation-delay:1.2s"/>
+  </g>
+</svg>

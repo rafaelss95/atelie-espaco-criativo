@@ -1,0 +1,128 @@
+---
+import { copy } from "#source/copy.ts";
+
+type SiteNavigationProperties = {
+  catalogIsCurrent?: boolean;
+};
+
+const { catalogIsCurrent = false } = Astro.props as SiteNavigationProperties;
+const catalogCurrent = catalogIsCurrent ? "page" : undefined;
+const catalogActive = catalogIsCurrent ? "" : undefined;
+---
+<nav
+  aria-label={copy.text.mainNavigationAriaLabel}
+  class="site-navigation"
+  id="site-navigation"
+>
+  <a aria-current={catalogCurrent} data-active={catalogActive} href="/catalogo">
+    {copy.text.catalogNavLabel}
+  </a>
+  <a data-scroll="como-funciona" href="/#como-funciona">
+    {copy.text.processNavLabel}
+  </a>
+  <a data-scroll="feedbacks" href="/#feedbacks">
+    {copy.text.feedbacksNavLabel}
+  </a>
+  <a data-scroll="nossa-historia" href="/#nossa-historia">
+    {copy.text.aboutUsNavLabel}
+  </a>
+  <a data-scroll="duvidas-frequentes" href="/#duvidas-frequentes">
+    {copy.text.faqNavLabel}
+  </a>
+</nav>
+<style>
+  .site-navigation {
+    align-items: center;
+    color: var(--color-text-muted);
+    display: flex;
+    flex-wrap: nowrap;
+    font-size: 0.875rem;
+    font-weight: 800;
+    gap: 2rem;
+    white-space: nowrap;
+  }
+
+  .site-navigation a {
+    font-size: 0.8125rem;
+    height: 2rem;
+    letter-spacing: 0.08rem;
+    min-height: 2rem;
+    padding: 0.25rem 0;
+    position: relative;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+
+  .site-navigation a::after {
+    background: var(--color-accent);
+    border-radius: 6.1875rem;
+    bottom: 0;
+    content: "";
+    height: 0.15625rem;
+    left: 0;
+    position: absolute;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.28s var(--ease-spring);
+    width: 100%;
+  }
+
+  .site-navigation a:hover,
+  .site-navigation a[data-active] {
+    color: var(--color-accent);
+  }
+
+  .site-navigation a:hover::after,
+  .site-navigation a[data-active]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .site-navigation a:focus-visible {
+    outline-offset: -0.125rem;
+  }
+
+  @media (max-width: 79.9375rem) {
+    .site-navigation {
+      align-items: stretch;
+      background: var(--color-surface);
+      border: 0.0625rem solid var(--color-border);
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow-medium);
+      flex-direction: column;
+      gap: 0.75rem;
+      left: 1rem;
+      opacity: 0;
+      padding: 1rem;
+      pointer-events: none;
+      position: absolute;
+      right: 1rem;
+      top: 100%;
+      transform: translateY(-0.625rem);
+      transition:
+        opacity 0.24s ease,
+        transform 0.28s var(--ease-spring),
+        visibility 0.28s;
+      visibility: hidden;
+      white-space: normal;
+    }
+
+    .site-navigation[data-open] {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+      visibility: visible;
+    }
+
+    .site-navigation a {
+      align-items: center;
+      border-bottom: 0.0625rem solid var(--color-border);
+      display: flex;
+      min-height: 2rem;
+    }
+
+    .site-navigation a:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>

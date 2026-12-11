@@ -1,0 +1,26 @@
+---
+import CouponFieldActionRow from "#components/CouponFieldActionRow.astro";
+import PostalCodeFieldActionRow from "#components/PostalCodeFieldActionRow.astro";
+import {
+  FieldActionRowActionType,
+  FieldActionRowField,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
+
+type FieldActionRowProperties = {
+  actionDescribedBy: string;
+  actionDisabledReason: string;
+  actionLabel: string;
+  actionSlot?: string;
+  actionType: FieldActionRowActionType;
+  field: FieldActionRowField;
+  scope: FieldActionRowScope;
+};
+
+const properties = Astro.props as FieldActionRowProperties;
+const Row =
+  properties.field === FieldActionRowField.POSTAL_CODE
+    ? PostalCodeFieldActionRow
+    : CouponFieldActionRow;
+---
+<Row {...properties} />

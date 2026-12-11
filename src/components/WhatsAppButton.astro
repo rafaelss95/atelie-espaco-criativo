@@ -1,0 +1,95 @@
+---
+import WhatsAppIcon from "#components/WhatsAppIcon.astro";
+import Button from "#components/Button.astro";
+import HeaderIconButton from "#components/HeaderIconButton.astro";
+import { copy } from "#source/copy.ts";
+import { IconSize } from "#source/icon-size.ts";
+import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
+
+type WhatsAppButtonProperties = {
+  ariaDescribedBy?: string;
+  ariaLabel?: string;
+  href?: string;
+  layout: WhatsAppButtonLayoutType;
+  partId?: string;
+  slotName?: string;
+  shouldTrackOrder?: boolean;
+};
+
+const {
+  ariaDescribedBy,
+  ariaLabel,
+  href,
+  layout,
+  partId,
+  slotName,
+  shouldTrackOrder = true,
+} = Astro.props as WhatsAppButtonProperties;
+const orderAttr = shouldTrackOrder ? "whatsapp" : undefined;
+const compactLayout = layout === WhatsAppButtonLayoutType.COMPACT;
+const floatingLayout = layout === WhatsAppButtonLayoutType.FLOATING;
+const desktopOrderSlot = compactLayout ? "desktop-order" : undefined;
+const slotAttr = slotName ?? desktopOrderSlot;
+const anchorClass = floatingLayout
+  ? "whatsapp-float"
+  : "button icon-label-link whatsapp-order";
+---
+{compactLayout ? (
+  <HeaderIconButton
+    ariaLabel={copy.text.whatsappWord}
+    class="whatsapp-order-icon"
+    dataOrder={orderAttr}
+    dataPart={partId}
+    dataSlot={slotAttr}
+    dataTip={copy.text.whatsappWord}
+    dataTipPosition="bottom"
+    href={href}
+    rel="noopener"
+    target="_blank"
+  >
+    <WhatsAppIcon size={IconSize.MEDIUM} />
+  </HeaderIconButton>
+) : (
+  <Button
+    aria-label={ariaLabel}
+    ariaDescribedBy={ariaDescribedBy}
+    class={anchorClass.replace("button ", "")}
+    dataKind="whatsapp"
+    dataLayout={floatingLayout ? "floating" : undefined}
+    dataOrder={orderAttr}
+    dataPart={partId}
+    dataSlot={slotAttr}
+    href={href}
+    rel={href == null ? undefined : "noopener"}
+    target={href == null ? undefined : "_blank"}
+  >
+    <span
+      class:list={[
+        "icon-label-link__icon",
+        { "floating-icon": floatingLayout },
+      ]}
+    >
+      <WhatsAppIcon size={IconSize.MEDIUM} />
+    </span>
+    <span class="whatsapp-order-label">{copy.text.orderOnWhatsAppLabel}</span>
+  </Button>
+)}
+<style>
+  .whatsapp-order-label {
+    margin-left: var(--whatsapp-label-margin-left, 0);
+    max-width: var(--whatsapp-label-max-width, none);
+    opacity: var(--whatsapp-label-opacity, 1);
+    overflow: hidden;
+    transition:
+      max-width 0.28s var(--ease-spring),
+      opacity 0.2s ease,
+      margin 0.28s var(--ease-spring);
+  }
+
+  .floating-icon {
+    left: var(--floating-icon-left, 50%);
+    position: absolute;
+    top: 50%;
+    transform: var(--floating-icon-transform, translate(-50%, -50%));
+  }
+</style>

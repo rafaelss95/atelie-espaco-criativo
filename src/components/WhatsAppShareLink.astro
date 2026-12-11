@@ -1,0 +1,64 @@
+---
+import WhatsAppIcon from "#components/WhatsAppIcon.astro";
+import { copy } from "#source/copy.ts";
+import { IconSize } from "#source/icon-size.ts";
+import { whatsappMeHref } from "#source/store.ts";
+
+type WhatsAppShareLinkProperties = {
+  isProductOrder?: boolean;
+  shareUrl?: string;
+};
+
+const { isProductOrder = false, shareUrl } =
+  Astro.props as WhatsAppShareLinkProperties;
+const label = isProductOrder
+  ? copy.text.orderOnWhatsAppLabel
+  : copy.text.shareButton;
+---
+<a
+  aria-label={label}
+  class="whatsapp-share-link"
+  data-share={shareUrl}
+  data-slot={isProductOrder ? "product-order" : "share"}
+  data-tip={label}
+  data-tip-position="top"
+  href={whatsappMeHref()}
+  rel="noopener"
+  target="_blank"
+>
+  <WhatsAppIcon size={IconSize.MEDIUM} />
+</a>
+<style>
+  .whatsapp-share-link {
+    align-items: center;
+    background: var(--color-whatsapp);
+    border-radius: 50%;
+    color: var(--color-whatsapp-on-whatsapp);
+    display: inline-flex;
+    flex: none;
+    height: 2.75rem;
+    justify-content: center;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s var(--ease-spring);
+    width: 2.75rem;
+  }
+
+  .whatsapp-share-link:hover,
+  .whatsapp-share-link:focus-visible {
+    opacity: 0.86;
+    transform: translateY(-0.1875rem);
+  }
+
+  .whatsapp-share-link:focus-visible {
+    outline: 0.1875rem solid var(--color-accent);
+    outline-offset: 0.1875rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whatsapp-share-link:hover,
+    .whatsapp-share-link:focus-visible {
+      transform: none;
+    }
+  }
+</style>

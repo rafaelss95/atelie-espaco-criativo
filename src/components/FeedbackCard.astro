@@ -1,0 +1,60 @@
+---
+import Card from "#components/Card.astro";
+import { formatCopyText, copy } from "#source/copy.ts";
+import type { FeedbackRecord } from "#source/feedback-repository.ts";
+import { CardVariant } from "#source/card.ts";
+
+type Properties = {
+  feedback: FeedbackRecord;
+};
+
+const { feedback } = Astro.props as Properties;
+---
+<Card as="article" variant={CardVariant.FEEDBACK}>
+  <div
+    aria-label={formatCopyText(copy.text.feedbackRatingAriaLabel, {
+      rating: feedback.rating,
+    })}
+    class="stars"
+    role="img"
+  >
+    ★★★★★
+  </div>
+  <p>{feedback.text}</p>
+  <div class="client-meta">
+    {feedback.name}
+    <span>
+      {feedback.productName} • {feedback.quantity}
+      {copy.text.piecePluralSuffix} • {feedback.city}/{feedback.countryDivision}
+    </span>
+  </div>
+</Card>
+<style>
+  :global(.stars) {
+    color: var(--feedback-stars-color);
+    font-size: 1.0625rem;
+    letter-spacing: 0.125rem;
+    margin-bottom: 0.625rem;
+  }
+
+  :global(.card[data-variant="feedback"] p) {
+    color: var(--color-text);
+    flex: 0 0 auto;
+    font-size: 0.90625rem;
+    font-style: italic;
+    margin: 0 0 1rem;
+  }
+
+  :global(.client-meta) {
+    color: var(--color-accent);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    margin-top: auto;
+  }
+
+  :global(.client-meta span) {
+    color: var(--color-text-muted);
+    display: block;
+    font-size: 0.75rem;
+  }
+</style>

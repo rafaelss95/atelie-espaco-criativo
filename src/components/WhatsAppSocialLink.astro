@@ -1,0 +1,14 @@
+---
+import SocialTooltipLink from "#components/SocialTooltipLink.astro";
+import WhatsAppIcon from "#components/WhatsAppIcon.astro";
+import { copy } from "#source/copy.ts";
+import { whatsappMeHref } from "#source/store.ts";
+---
+<SocialTooltipLink
+  ariaLabel={copy.text.whatsappWord}
+  href={whatsappMeHref()}
+  tip={copy.text.whatsappWord}
+  tipPosition="bottom"
+>
+  <WhatsAppIcon />
+</SocialTooltipLink>

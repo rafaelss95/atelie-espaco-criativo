@@ -1,0 +1,27 @@
+---
+import HeaderIconButton from "#components/HeaderIconButton.astro";
+import ShopeeIcon from "#components/ShopeeIcon.astro";
+import { copy } from "#source/copy.ts";
+import { store } from "#source/store.ts";
+---
+<HeaderIconButton
+  ariaLabel={copy.text.shopeeLabel}
+  class="shopee-seal"
+  dataTip={copy.text.shopeeLabel}
+  dataTipPosition="bottom"
+  href={store.shopee.url}
+  rel="noopener"
+  target="_blank"
+>
+  <ShopeeIcon />
+</HeaderIconButton>
+<style>
+  .header-icon-button.shopee-seal {
+    color: var(--color-shopee);
+  }
+
+  .header-icon-button.shopee-seal:hover,
+  .header-icon-button.shopee-seal:focus-visible {
+    color: var(--color-shopee-hover);
+  }
+</style>

@@ -1,0 +1,70 @@
+<svg
+  aria-hidden="true"
+  class="pill-icon pill-icon-keepsake"
+  viewBox="0 15 100 70"
+>
+  <defs>
+    <path
+      d="M45 35C37 29 27 20 19 21c-6 1-8.5 6-7 11 1.5 3.5.5 6-.5 9-1.5 6 1 12.5 7 14 9 1.5 19-4.5 27-12Z"
+      id="bow-loop"
+    />
+    <path d="M17.5 54.5C19 47.5 30 43.5 44 41.5" id="bow-fold" />
+    <path d="m42 35.5-10.5-4" id="bow-crease" />
+    <path
+      d="M45 40C38 52 31 65 25 77.5l9-5 5.5 8C41.5 68 44.5 55 50 43Z"
+      id="bow-tail"
+    />
+    <path
+      d="M50 51.5c-3.5-3.5-10.4-7.5-10.4-14.4 0-4 2.9-6.9 6-6.9 2.3 0 3.7 1.5 4.4 3.1.7-1.6 2.1-3.1 4.4-3.1 3.1 0 6 2.9 6 6.9 0 6.9-6.9 10.9-10.4 14.4Z"
+      id="bow-heart"
+    />
+    <mask id="bow-behind-heart" maskUnits="userSpaceOnUse">
+      <rect fill="var(--color-fixed-white)" height="100" width="100" />
+      <use fill="var(--color-neutral-440)" href="#bow-heart" />
+    </mask>
+    <mask id="bow-behind-tails" maskUnits="userSpaceOnUse">
+      <rect fill="var(--color-fixed-white)" height="100" width="100" />
+      <use fill="var(--color-neutral-440)" href="#bow-tail" />
+      <use
+        fill="var(--color-neutral-440)"
+        href="#bow-tail"
+        transform="matrix(-1 0 0 1 100 0)"
+      />
+      <use fill="var(--color-neutral-440)" href="#bow-heart" />
+    </mask>
+  </defs>
+  <g
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="3.2"
+  >
+    <g mask="url(#bow-behind-tails)">
+      <use href="#bow-loop" />
+      <use href="#bow-fold" />
+      <use href="#bow-crease" />
+      <g transform="matrix(-1 0 0 1 100 0)">
+        <use href="#bow-loop" />
+        <use href="#bow-fold" />
+        <use href="#bow-crease" />
+      </g>
+    </g>
+    <g mask="url(#bow-behind-heart)">
+      <use href="#bow-tail" />
+      <use href="#bow-tail" transform="matrix(-1 0 0 1 100 0)" />
+    </g>
+    <use href="#bow-heart" />
+  </g>
+</svg>
+<style>
+  svg {
+    fill: none;
+    height: 1.125rem;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.35;
+    width: 1.125rem;
+  }
+</style>

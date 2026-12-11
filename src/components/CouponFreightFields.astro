@@ -1,0 +1,51 @@
+---
+import FieldActionRow from "#components/FieldActionRow.astro";
+import FreightForm from "#components/FreightForm.astro";
+import {
+  FieldActionRowActionType,
+  FieldActionRowField,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
+import { copy } from "#source/copy.ts";
+
+type Properties = {
+  scope: FieldActionRowScope;
+};
+
+const { scope } = Astro.props as Properties;
+const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
+const freightResultId =
+  scope === FieldActionRowScope.CART ? "freight-result" : "freight-page-result";
+---
+<div class="coupon-freight-fields" data-scope={scopeLabel}>
+  <span aria-describedby={freightResultId} hidden=""></span>
+  <FieldActionRow
+    actionDescribedBy={`${scopeLabel}-coupon-reason`}
+    actionDisabledReason={copy.text.enterCouponToApplyToast}
+    actionLabel={copy.text.applyCouponButton}
+    actionSlot="coupon"
+    actionType={FieldActionRowActionType.BUTTON}
+    field={FieldActionRowField.COUPON}
+    scope={scope}
+  />
+  <FreightForm
+    partId={
+      scope === FieldActionRowScope.CART ? "freight-form" : "freight-page"
+    }
+    resultId={freightResultId}
+    scope={scope}
+  />
+</div>
+<style>
+  .coupon-freight-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+
+  .coupon-freight-fields[data-scope="page"] {
+    grid-area: coupon;
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"section">;
+
+const { class: className = "", ...attributes } = Astro.props as Props;
+---
+<section {...attributes} class={className}>
+  <slot />
+</section>
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+</style>

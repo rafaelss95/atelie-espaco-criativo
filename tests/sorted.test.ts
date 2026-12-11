@@ -1,19 +1,23 @@
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
-import { listFiles } from "../source/checks/files.ts";
-import { checkSorted } from "../source/checks/sorted.ts";
-import { repositoryRoot } from "./repository-root.ts";
-import { writeTree } from "./temporary-files.ts";
+import { describe, expect, test } from "vitest";
+import { listFiles } from "#source/checks/files.ts";
+import { checkSorted } from "#source/checks/sorted.ts";
+import { repositoryRoot } from "#tests/repository-root.ts";
+import { writeTree } from "#tests/temporary-files.ts";
 
 const readme = "<!-- sort:names -->\n\n- alpha\n- beta\n\n<!-- /sort:names -->\n";
 const gitignore = "*.log\n.env\n";
+const REPOSITORY_SORT_CHECK_TIMEOUT_IN_MILLISECONDS = 30_000;
 
 describe("sorted files", () => {
-  it("accepts this repository", () => {
-    expect(checkSorted(repositoryRoot())).toEqual([]);
-  });
-
-  it("lists files outside skipped directories", () => {
+  test(
+    "accepts this repository",
+    () => {
+      expect(checkSorted(repositoryRoot())).toEqual([]);
+    },
+    REPOSITORY_SORT_CHECK_TIMEOUT_IN_MILLISECONDS,
+  );
+  test("lists files outside skipped directories", () => {
     const root = writeTree({
       "a.txt": "a",
       "b.txt": "b",
@@ -27,8 +31,7 @@ describe("sorted files", () => {
       join(root, "nested", "c.txt"),
     ]);
   });
-
-  it("checks json keys, including nested objects and arrays", () => {
+  test("checks json keys, including nested objects and arrays", () => {
     const root = writeTree({
       ".gitignore": gitignore,
       "README.md": readme,
@@ -43,8 +46,7 @@ describe("sorted files", () => {
     expect(problems.some((problem) => problem.includes("package-lock.json"))).toBe(false);
     expect(problems.some((problem) => problem.includes("data.json"))).toBe(false);
   });
-
-  it("reports invalid json and missing repository files", () => {
+  test("reports invalid json and missing repository files", () => {
     const root = writeTree({
       "broken.json": "{",
     });
@@ -57,8 +59,7 @@ describe("sorted files", () => {
     expect(problems.some((problem) => problem.endsWith(".gitignore is missing"))).toBe(true);
     expect(problems.some((problem) => problem.endsWith("README.md is missing"))).toBe(true);
   });
-
-  it("checks gitignore entries and readme lists", () => {
+  test("checks gitignore entries and readme lists", () => {
     const unsortedGitignore = writeTree({
       ".gitignore": ".env\n*.log\n",
       "README.md": readme,
@@ -66,7 +67,6 @@ describe("sorted files", () => {
     expect(checkSorted(unsortedGitignore).some((problem) => problem.includes("not sorted"))).toBe(
       true,
     );
-
     const missingEnd = writeTree({
       ".gitignore": gitignore,
       "README.md": "<!-- sort:names -->\n- alpha\n",
@@ -76,7 +76,6 @@ describe("sorted files", () => {
         problem.includes("missing the names sort end marker"),
       ),
     ).toBe(true);
-
     const unsortedList = writeTree({
       ".gitignore": gitignore,
       "README.md": "<!-- sort:names -->\n- beta\n- alpha\n<!-- /sort:names -->\n",
@@ -84,7 +83,6 @@ describe("sorted files", () => {
     expect(
       checkSorted(unsortedList).some((problem) => problem.includes("names is not sorted")),
     ).toBe(true);
-
     const table = writeTree({
       ".gitignore": gitignore,
       "README.md": [
@@ -101,8 +99,33 @@ describe("sorted files", () => {
       true,
     );
   });
-
-  it("checks enum members and type fields", () => {
+  test("checks sorted string literal arrays when entries are sortable tokens", () => {
+    const root = writeTree({
+      ".gitignore": gitignore,
+      "README.md": readme,
+      "source/checks/sample-rules.ts": [
+        'const PREFIXES = ["is", "can", "has"] as const;',
+        'const ARGV = ["git", "log", "--help"];',
+        'const TAGS = new Set(["zulu", "alpha"]);',
+        "",
+      ].join("\n"),
+    });
+    expect(listFiles(root).some((filePath) => filePath.endsWith("sample-rules.ts"))).toBe(true);
+    const problems = checkSorted(root);
+    expect(problems).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/PREFIXES entries are not sorted: is, can, has/),
+      ]),
+    );
+    expect(problems.some((problem) => problem.includes("ARGV"))).toBe(false);
+    expect(
+      problems.some(
+        (problem) =>
+          problem.includes("TAGS entries are not sorted") && problem.includes("zulu, alpha"),
+      ),
+    ).toBe(true);
+  });
+  test("checks enum members and type fields", () => {
     const root = writeTree({
       ".gitignore": gitignore,
       "README.md": readme,

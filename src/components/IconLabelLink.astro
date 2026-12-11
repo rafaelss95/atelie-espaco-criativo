@@ -1,0 +1,47 @@
+---
+type IconLabelLinkProperties = {
+  ariaLabel: string;
+  href: string;
+  linkClass?: string;
+  rel?: string;
+  target?: string;
+  tip?: string;
+  tipPosition?: string;
+};
+
+const { ariaLabel, href, linkClass, rel, target, tip, tipPosition } =
+  Astro.props as IconLabelLinkProperties;
+---
+<a
+  aria-label={ariaLabel}
+  class:list={["icon-label-link", linkClass]}
+  data-tip={tip}
+  data-tip-position={tipPosition}
+  href={href}
+  rel={rel}
+  target={target}
+>
+  <span class="icon-label-link__icon">
+    <slot name="icon" />
+  </span>
+  <span class="icon-label-link__label">
+    <slot />
+  </span>
+</a>
+<style>
+  .icon-label-link {
+    align-items: flex-end;
+    display: inline-flex;
+    text-decoration: none;
+  }
+
+  .icon-label-link__icon {
+    display: block;
+    flex: none;
+    line-height: 0;
+  }
+
+  .icon-label-link__label {
+    line-height: 1;
+  }
+</style>

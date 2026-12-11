@@ -1,0 +1,26 @@
+---
+import ProductDetailSection from "#components/ProductDetailSection.astro";
+import ProductShell from "#components/ProductShell.astro";
+import ShopLayout from "#layouts/ShopLayout.astro";
+import { copy } from "#source/copy.ts";
+import { productCanonicalPagePath } from "#source/products.ts";
+
+export async function getStaticPaths() {
+  return [{ params: { slug: "_modelo" } }];
+}
+
+const canonical = productCanonicalPagePath(Astro.params.slug ?? "_modelo");
+const routeSlug = Astro.url.searchParams.get("product-slug") ?? "";
+---
+<ShopLayout
+  canonical={`https://atelie.espacocriativo.workers.dev${canonical}`}
+  clientScript={true}
+  description={copy.text.productTemplateDescription}
+  image={copy.pages.home.image}
+  robots="noindex"
+  title={copy.text.productTemplateTitle}
+>
+  <ProductShell>
+    <ProductDetailSection routeSlug={routeSlug} />
+  </ProductShell>
+</ShopLayout>

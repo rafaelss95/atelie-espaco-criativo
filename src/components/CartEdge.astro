@@ -1,0 +1,111 @@
+---
+import CartIcon from "#components/CartIcon.astro";
+import { copy } from "#source/copy.ts";
+import { IconSize } from "#source/icon-size.ts";
+---
+<button
+  aria-label={copy.text.cartLabel}
+  class="cart-edge"
+  data-part="cart-edge"
+  data-tip={copy.text.cartLabel}
+  data-tip-position="left"
+  hidden=""
+  type="button"
+>
+  <span class="cart-edge-icon">
+    <CartIcon size={IconSize.MEDIUM} />
+    <span class="cart-count" data-part="cart-count" hidden="">
+      0
+    </span>
+  </span>
+</button>
+<style>
+  .cart-edge {
+    align-items: center;
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 1rem 0 0 1rem;
+    border-right: 0;
+    box-shadow: var(--shadow-medium);
+    color: var(--color-text-accent-strong);
+    cursor: pointer;
+    display: flex;
+    height: 4rem;
+    justify-content: center;
+    padding: 0;
+    position: fixed;
+    right: var(--cart-panel-width);
+    top: 50%;
+    transform: translate3d(var(--cart-panel-width), -50%, 0);
+    transition: transform var(--cart-slide-duration) var(--cart-slide-easing);
+    width: 3.25rem;
+    z-index: 450;
+  }
+
+  .cart-edge svg {
+    display: block;
+    height: 1.125rem;
+    margin: 0 auto;
+    pointer-events: none;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+    width: 1.125rem;
+  }
+
+  .cart-edge-icon {
+    display: inline-flex;
+    position: relative;
+  }
+
+  .cart-edge .cart-count {
+    background: var(--color-accent-pinned);
+    border-radius: 62.4375rem;
+    color: var(--color-fixed-white);
+    font-size: 0.6875rem;
+    font-weight: 900;
+    height: 1.125rem;
+    line-height: 1.125rem;
+    min-width: 1.125rem;
+    padding: 0 0.25rem;
+    position: absolute;
+    right: -0.625rem;
+    text-align: center;
+    top: -0.625rem;
+    transform-origin: center;
+  }
+
+  .cart-edge .cart-count[data-bump] {
+    animation: cartBadge 0.28s var(--ease-spring);
+  }
+
+  .cart-edge:hover svg,
+  .cart-edge:focus-visible svg {
+    opacity: 1;
+    transform: translateY(-0.125rem);
+  }
+
+  .cart-edge[data-bump] svg {
+    animation: cartIcon 0.28s var(--ease-spring);
+  }
+
+  .cart-edge[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cart-edge[data-bump] svg,
+    .cart-edge:hover svg,
+    .cart-edge:focus-visible svg {
+      animation: none;
+      transform: none;
+    }
+  }
+
+  @media (min-width: 45.0625rem) {
+    .cart-edge {
+      bottom: auto;
+      top: calc(50% - (var(--float-lift, 0rem) / 2));
+    }
+  }
+</style>

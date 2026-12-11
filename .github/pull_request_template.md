@@ -13,5 +13,5 @@ One or two sentences. The title should be a Conventional Commit.
 
 ## Notes
 
-- The shop pages are not in this repository yet.
-- Nothing in this repository publishes to Cloudflare.
+- The shop pages are an Astro app in this repository.
+- A merge to main publishes the site via Cloudflare Workers Builds.

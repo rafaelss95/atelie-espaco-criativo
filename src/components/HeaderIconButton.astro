@@ -1,0 +1,158 @@
+---
+type HeaderIconButtonProperties = {
+  ariaControls?: string;
+  ariaExpanded?: boolean | string;
+  ariaHaspopup?: string;
+  ariaLabel: string;
+  class?: string;
+  dataOrder?: string;
+  dataPart?: string;
+  dataSlot?: string;
+  dataTip?: string;
+  dataTipPosition?: string;
+  href?: string;
+  isMenu?: boolean;
+  rel?: string;
+  target?: string;
+  type?: "button";
+};
+
+const {
+  ariaControls,
+  ariaExpanded,
+  ariaHaspopup,
+  ariaLabel,
+  class: className,
+  dataOrder,
+  dataPart,
+  dataSlot,
+  dataTip,
+  dataTipPosition,
+  href,
+  isMenu = false,
+  rel,
+  target,
+  type = "button",
+} = Astro.props as HeaderIconButtonProperties;
+const Tag = href == null ? "button" : "a";
+---
+<Tag
+  aria-controls={ariaControls}
+  aria-expanded={ariaExpanded}
+  aria-haspopup={ariaHaspopup}
+  aria-label={ariaLabel}
+  class:list={["header-icon-button", className]}
+  data-header-action="true"
+  data-order={dataOrder}
+  data-part={dataPart}
+  data-slot={dataSlot}
+  data-tip={dataTip}
+  data-tip-position={dataTipPosition}
+  href={href}
+  rel={href == null ? undefined : rel}
+  target={href == null ? undefined : target}
+  type={href == null ? type : undefined}
+>
+  {isMenu ? null : <slot />}
+</Tag>
+<style>
+  .header-icon-button {
+    align-items: center;
+    background: var(--color-fixed-white);
+    border: 0.0625rem solid var(--color-control-border);
+    border-radius: 0.75rem;
+    color: var(--color-text);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font: inherit;
+    height: 2.75rem;
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0;
+    position: relative;
+    width: 2.75rem;
+    z-index: 5;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: none;
+    color: var(--header-icon-color, var(--color-accent));
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s var(--ease-spring);
+  }
+
+  .header-icon-button:hover,
+  .header-icon-button:focus-visible {
+    opacity: 0.82;
+    transform: translateY(-0.1875rem);
+  }
+
+  .header-icon-button.whatsapp-order-icon {
+    background: transparent;
+    color: var(--color-whatsapp-icon);
+  }
+
+  .header-icon-button.shopee-seal {
+    color: var(--color-shopee);
+  }
+
+  .header-icon-button.whatsapp-order-icon .whatsapp-icon {
+    display: block;
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+
+  .header-icon-button:active {
+    transform: translateY(0.0625rem) scale(0.98);
+  }
+
+  .header-icon-button:hover,
+  .header-icon-button:focus-visible {
+    background: transparent;
+  }
+
+  .header-icon-button.menu-toggle {
+    display: none;
+    flex-direction: column;
+  }
+
+  @media (max-width: 79.9375rem) {
+    .header-icon-button.menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  .header-icon-button.menu-toggle::before,
+  .header-icon-button.menu-toggle::after {
+    background: currentColor;
+    border-radius: 0.125rem;
+    content: "";
+    height: 0.15625rem;
+    left: 0.75rem;
+    position: absolute;
+    transform-origin: center;
+    transition: transform 0.28s var(--ease-spring);
+    width: 1.25rem;
+  }
+
+  .header-icon-button.menu-toggle::before {
+    box-shadow: 0 0.4375rem currentColor;
+    transform: translateY(-0.4375rem);
+  }
+
+  .header-icon-button.menu-toggle::after {
+    transform: translateY(0.4375rem);
+  }
+
+  .header-icon-button.menu-toggle[aria-expanded="true"]::before {
+    box-shadow: none;
+    transform: rotate(45deg);
+  }
+
+  .header-icon-button.menu-toggle[aria-expanded="true"]::after {
+    transform: rotate(-45deg);
+  }
+</style>

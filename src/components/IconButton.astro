@@ -1,0 +1,68 @@
+---
+import { copy } from "#source/copy.ts";
+import { IconButtonType } from "#source/icon-button.ts";
+
+type IconButtonProperties = {
+  ariaLabel: string;
+  class?: string;
+  dataPart?: string;
+  dataTip?: string;
+  dataTipPosition?: string;
+  type?: IconButtonType;
+};
+
+const {
+  ariaLabel,
+  class: className,
+  dataPart,
+  dataTip,
+  dataTipPosition,
+  type = IconButtonType.BUTTON,
+} = Astro.props as IconButtonProperties;
+---
+<button
+  aria-label={ariaLabel}
+  class:list={["icon-button", className]}
+  data-part={dataPart}
+  data-tip={dataTip}
+  data-tip-position={dataTipPosition}
+  type={type}
+>
+  <span aria-hidden="true" class="icon-button-mark">
+    {copy.text.closeMark}
+  </span>
+</button>
+<style>
+  .icon-button {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: var(--color-text);
+    cursor: pointer;
+    display: inline-flex;
+    flex: none;
+    height: 2.75rem;
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0;
+    transition: color 0.2s ease;
+    width: 2.75rem;
+  }
+
+  .icon-button-mark {
+    font-size: 1.375rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .icon-button:hover,
+  .icon-button:active {
+    color: var(--color-accent);
+  }
+
+  .icon-button:focus-visible {
+    outline: 0.1875rem solid var(--color-accent);
+    outline-offset: 0.1875rem;
+  }
+</style>

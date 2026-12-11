@@ -1,0 +1,33 @@
+---
+import type { Component } from "astro";
+import { IconSize } from "#source/icon-size.ts";
+
+type Props = { icon: Component; label: string };
+const { icon: Icon, label } = Astro.props as Props;
+---
+<span class="product-tag">
+  <Icon size={IconSize.SMALL} />
+  <span>{label}</span>
+</span>
+<style>
+  .product-tag {
+    align-items: center;
+    background: linear-gradient(
+      135deg,
+      var(--color-neutral-330),
+      var(--color-neutral-400)
+    );
+    border-radius: 62.4375rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+    color: var(--color-gold-210);
+    display: inline-flex;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    gap: 0.25rem;
+    padding: 0.3125rem 0.75rem;
+    position: absolute;
+    right: 0.875rem;
+    top: 0.875rem;
+    z-index: 2;
+  }
+</style>

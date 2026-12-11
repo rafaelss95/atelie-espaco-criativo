@@ -1,0 +1,155 @@
+---
+import DisabledTooltip from "#components/DisabledTooltip.astro";
+import Button from "#components/Button.astro";
+import FloatField from "#components/FloatField.astro";
+import {
+  FieldActionRowActionType,
+  DisabledTooltipLayout,
+  FieldActionRowScope,
+} from "#source/field-action-row.ts";
+import { copy } from "#source/copy.ts";
+
+type CouponFieldActionRowProperties = {
+  actionDescribedBy: string;
+  actionDisabledReason: string;
+  actionLabel: string;
+  actionSlot?: string;
+  actionType: FieldActionRowActionType;
+  scope: FieldActionRowScope;
+};
+
+const {
+  actionDescribedBy,
+  actionDisabledReason,
+  actionLabel,
+  actionSlot,
+  actionType,
+  scope,
+} = Astro.props as CouponFieldActionRowProperties;
+const isCart = scope === FieldActionRowScope.CART;
+const inputDataPart = isCart ? "cart-coupon" : undefined;
+---
+<div class="field-action-row" data-field-action="coupon">
+  <FloatField action field="coupon" label={copy.text.couponLabel}>
+    <input
+      aria-label={copy.text.couponLabel}
+      autocomplete="off"
+      class="coupon-input"
+      data-part={inputDataPart}
+      maxlength={24}
+      placeholder={copy.text.couponFloatingPlaceholder}
+      type="text"
+    />
+  </FloatField>
+  <DisabledTooltip
+    describedBy={actionDescribedBy}
+    layout={DisabledTooltipLayout.FIELD_ACTION}
+    reason={actionDisabledReason}
+  >
+    <Button
+      ariaDescribedBy={actionDescribedBy}
+      class="field-action-button"
+      dataKind="secondary"
+      dataSlot={actionSlot}
+      type={actionType}
+    >
+      {actionLabel}
+    </Button>
+  </DisabledTooltip>
+</div>
+<p class="coupon-status" role="status"></p>
+<style>
+  .field-action-row {
+    align-items: stretch;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.625rem;
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .field-action-row [data-field="coupon"] {
+    flex: 1 1 0;
+    margin: 0;
+    min-width: 0;
+    width: auto;
+  }
+
+  .coupon-input {
+    text-transform: uppercase;
+  }
+
+  .button[data-slot="coupon"]:disabled,
+  .button[data-slot="coupon"][aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .coupon-status[data-state="ok"] {
+    animation: couponStatusFade 0.28s ease;
+    color: var(--color-mint-210);
+  }
+
+  .coupon-status[data-state="loading"] {
+    animation: couponStatusFade 0.28s ease;
+    color: var(--color-text-accent-strong);
+    visibility: visible;
+  }
+
+  .coupon-status[data-state="loading"]::before {
+    animation: freightBow 0.9s ease-in-out infinite;
+    background:
+      radial-gradient(
+        circle at 0.25rem 0.25rem,
+        var(--color-neutral-100) 0.125rem,
+        transparent 0.15rem
+      ),
+      radial-gradient(
+        circle at 0.75rem 0.25rem,
+        var(--color-neutral-100) 0.125rem,
+        transparent 0.15rem
+      ),
+      linear-gradient(var(--color-rose-500), var(--color-rose-500)) 0 0.375rem /
+        1rem 0.5rem no-repeat;
+    border-radius: 0.1875rem;
+    content: "";
+    display: inline-block;
+    height: 0.875rem;
+    margin-right: 0.5rem;
+    vertical-align: -0.125rem;
+    width: 1rem;
+  }
+
+  .coupon-status {
+    color: var(--color-text-accent-strong);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    margin: 0;
+    min-height: 1.25rem;
+    visibility: hidden;
+  }
+
+  .coupon-status[data-state="no"] {
+    animation: fieldShake 0.28s ease;
+    visibility: visible;
+  }
+
+  .coupon-status[data-state="ok"] {
+    visibility: visible;
+  }
+
+  .coupon-status[data-state="no"] {
+    color: var(--color-text-error);
+  }
+
+  @keyframes couponStatusFade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+</style>

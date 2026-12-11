@@ -1,0 +1,320 @@
+{
+  "bases": [
+    "balloon",
+    "bow",
+    "cake",
+    "candle",
+    "cloud",
+    "crown",
+    "dove",
+    "flag",
+    "flower",
+    "gift",
+    "heart",
+    "milk-box",
+    "pyramid-box",
+    "small-bag",
+    "star",
+    "teddy"
+  ],
+  "constantTuples": [
+    {
+      "count": 2,
+      "name": "--sticker-ribbon-01",
+      "value": "#3a2a1e"
+    },
+    {
+      "count": 11,
+      "name": "--sticker-ribbon-02",
+      "value": "#95cbec"
+    },
+    {
+      "count": 16,
+      "name": "--sticker-ribbon-03",
+      "value": "#a9761b"
+    },
+    {
+      "count": 11,
+      "name": "--sticker-ribbon-04",
+      "value": "#bfe3f8"
+    },
+    {
+      "count": 19,
+      "name": "--sticker-ribbon-05",
+      "value": "#e6b559"
+    },
+    {
+      "count": 11,
+      "name": "--sticker-ribbon-06",
+      "value": "#efdfc2"
+    },
+    {
+      "count": 11,
+      "name": "--sticker-ribbon-07",
+      "value": "#eff9ff"
+    },
+    {
+      "count": 2,
+      "name": "--sticker-ribbon-08",
+      "value": "#ffb15a"
+    },
+    {
+      "count": 2,
+      "name": "--sticker-ribbon-09",
+      "value": "#ffe7a8"
+    },
+    {
+      "count": 11,
+      "name": "--sticker-ribbon-10",
+      "value": "#fff"
+    },
+    {
+      "count": 16,
+      "name": "--sticker-ribbon-11",
+      "value": "#fff4cd"
+    },
+    {
+      "count": 1,
+      "name": "--sticker-ribbon-12",
+      "value": "#fff8dc"
+    },
+    {
+      "count": 11,
+      "name": "--sticker-ribbon-13",
+      "value": "#fffefb"
+    }
+  ],
+  "varyingTuples": [
+    {
+      "count": 17,
+      "name": "--sticker-tone-01",
+      "values": {
+        "azul": "#4a6a8a",
+        "dourado": "#8a7a4a",
+        "lilas": "#6f4a8a",
+        "rosa": "#8a4a62",
+        "verde": "#4a8a6a"
+      }
+    },
+    {
+      "count": 16,
+      "name": "--sticker-tone-02",
+      "values": {
+        "azul": "#2a6cad",
+        "dourado": "#ad8c2a",
+        "lilas": "#762aad",
+        "rosa": "#ad2a58",
+        "verde": "#2aad6c"
+      }
+    },
+    {
+      "count": 15,
+      "name": "--sticker-tone-03",
+      "values": {
+        "azul": "#2a6cad",
+        "dourado": "#8a6620",
+        "lilas": "#6a3fa0",
+        "rosa": "#c23a68",
+        "verde": "#2a7a50"
+      }
+    },
+    {
+      "count": 2,
+      "name": "--sticker-tone-04",
+      "values": {
+        "azul": "#3a7ec2",
+        "dourado": "#c2a03a",
+        "lilas": "#893ac2",
+        "rosa": "#c23a68",
+        "verde": "#3ac27e"
+      }
+    },
+    {
+      "count": 6,
+      "name": "--sticker-tone-05",
+      "values": {
+        "azul": "#3a7ec2",
+        "dourado": "#c2a03a",
+        "lilas": "#8a3ac2",
+        "rosa": "#c23a68",
+        "verde": "#3ac27e"
+      }
+    },
+    {
+      "count": 5,
+      "name": "--sticker-tone-06",
+      "values": {
+        "azul": "#448acf",
+        "dourado": "#cfac44",
+        "lilas": "#9544cf",
+        "rosa": "#cf4472",
+        "verde": "#44cf8a"
+      }
+    },
+    {
+      "count": 1,
+      "name": "--sticker-tone-07",
+      "values": {
+        "azul": "#75a5d4",
+        "dourado": "#d4bc75",
+        "lilas": "#ac75d4",
+        "rosa": "#d4758f",
+        "verde": "#75d4a5"
+      }
+    },
+    {
+      "count": 4,
+      "name": "--sticker-tone-08",
+      "values": {
+        "azul": "#4d92d6",
+        "dourado": "#d6b44d",
+        "lilas": "#9d4dd6",
+        "rosa": "#d64d79",
+        "verde": "#4dd692"
+      }
+    },
+    {
+      "count": 1,
+      "name": "--sticker-tone-09",
+      "values": {
+        "azul": "#82b0dd",
+        "dourado": "#ddc682",
+        "lilas": "#b782dd",
+        "rosa": "#dd829d",
+        "verde": "#82ddb0"
+      }
+    },
+    {
+      "count": 16,
+      "name": "--sticker-tone-10",
+      "values": {
+        "azul": "#3d8ec4",
+        "dourado": "#c99a3a",
+        "lilas": "#9a6fd0",
+        "rosa": "#e2588a",
+        "verde": "#3d9a68"
+      }
+    },
+    {
+      "count": 16,
+      "name": "--sticker-tone-11",
+      "values": {
+        "azul": "#589de2",
+        "dourado": "#e2c058",
+        "lilas": "#a858e2",
+        "rosa": "#e2588a",
+        "verde": "#58e29d"
+      }
+    },
+    {
+      "count": 1,
+      "name": "--sticker-tone-12",
+      "values": {
+        "azul": "#8dbae7",
+        "dourado": "#e7d18d",
+        "lilas": "#c28de7",
+        "rosa": "#e78da9",
+        "verde": "#8de7ba"
+      }
+    },
+    {
+      "count": 17,
+      "name": "--sticker-tone-13",
+      "values": {
+        "azul": "#a1c9f0",
+        "dourado": "#f0dca1",
+        "lilas": "#cfa1f0",
+        "rosa": "#f0a1bd",
+        "verde": "#a1f0c9"
+      }
+    },
+    {
+      "count": 6,
+      "name": "--sticker-tone-14",
+      "values": {
+        "azul": "#a8cff6",
+        "dourado": "#f0d7a0",
+        "lilas": "#d5b8f0",
+        "rosa": "#f6a8c0",
+        "verde": "#a8e8c4"
+      }
+    },
+    {
+      "count": 2,
+      "name": "--sticker-tone-15",
+      "values": {
+        "azul": "#a3cdf7",
+        "dourado": "#f7e2a3",
+        "lilas": "#d4a3f7",
+        "rosa": "#f7a3bf",
+        "verde": "#a3f7cd"
+      }
+    },
+    {
+      "count": 6,
+      "name": "--sticker-tone-16",
+      "values": {
+        "azul": "#a3cdf7",
+        "dourado": "#f7e3a3",
+        "lilas": "#d4a3f7",
+        "rosa": "#f7a3bf",
+        "verde": "#a3f7cd"
+      }
+    },
+    {
+      "count": 11,
+      "name": "--sticker-tone-17",
+      "values": {
+        "azul": "#d5e7f8",
+        "dourado": "#f8ecd0",
+        "lilas": "#ead5f8",
+        "rosa": "#f8d5e3",
+        "verde": "#d5f3e4"
+      }
+    },
+    {
+      "count": 16,
+      "name": "--sticker-tone-18",
+      "values": {
+        "azul": "#c3def9",
+        "dourado": "#f9ebc3",
+        "lilas": "#e3c3f9",
+        "rosa": "#f9c3d6",
+        "verde": "#c3f9de"
+      }
+    },
+    {
+      "count": 16,
+      "name": "--sticker-tone-19",
+      "values": {
+        "azul": "#eaf3fd",
+        "dourado": "#fdf8ea",
+        "lilas": "#f5eafd",
+        "rosa": "#fdeaf2",
+        "verde": "#eafdf3"
+      }
+    },
+    {
+      "count": 1,
+      "name": "--sticker-tone-20",
+      "values": {
+        "azul": "#eef6fd",
+        "dourado": "#fdf9ee",
+        "lilas": "#f7eefd",
+        "rosa": "#fdeef4",
+        "verde": "#eefdf6"
+      }
+    },
+    {
+      "count": 3,
+      "name": "--sticker-tone-21",
+      "values": {
+        "azul": "#fdfeff",
+        "dourado": "#fffffd",
+        "lilas": "#fefdff",
+        "rosa": "#fffdfe",
+        "verde": "#fdfffe"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1120 @@
+@custom-media --small-screen (max-width: 45rem);
+
+@custom-media --medium-screen (max-width: 79.9375rem);
+
+@custom-media --large-screen (min-width: 80rem);
+
+:root {
+  --color-catalog-black: #000000;
+  --color-catalog-blue: #a8d4f5;
+  --color-catalog-cream: #fff3e2;
+  --color-catalog-green: #a6e0c8;
+  --color-catalog-kraft: #e9c49b;
+  --color-catalog-neutral: #ebdde2;
+  --color-catalog-pink: #f7a8c0;
+  --color-catalog-yellow: #ffd36b;
+  --color-coral-100: #ffb0a8;
+  --color-coral-200: #c23312;
+  --color-coral-300: #9f1d1d;
+  --color-gold-100: #fffdf8;
+  --color-gold-110: #fffdf7;
+  --color-gold-120: #fff8e2;
+  --color-gold-130: #fff8df;
+  --color-gold-140: #fff5dc;
+  --color-gold-150: #faf1de;
+  --color-gold-160: #fff4d4;
+  --color-gold-170: #fef1c9;
+  --color-gold-180: #efe6d4;
+  --color-gold-190: #f4e6c8;
+  --color-gold-200: #efdfc4;
+  --color-gold-210: #fde7a9;
+  --color-gold-230: #d9c7a4;
+  --color-gold-240: #efd089;
+  --color-gold-250: #e2c98a;
+  --color-gold-260: #e6c56a;
+  --color-gold-280: #f9ce34;
+  --color-gold-290: #f3b32b;
+  --color-gold-300: #c99a3a;
+  --color-gold-310: #d2992f;
+  --color-gold-320: #9a6b12;
+  --color-gold-330: #8a6620;
+  --color-gold-335: #7c5b1d;
+  --color-gold-350: #3a3224;
+  --color-gold-360: #3a311c;
+  --color-gold-370: #3a3118;
+  --color-gold-380: #322c1a;
+  --color-gold-390: #2c2618;
+  --color-gold-400: #2a2418;
+  --color-gold-410: #1e1a14;
+  --color-lilac-100: #fdfaff;
+  --color-lilac-150: #fbf6ff;
+  --color-lilac-250: #f0e6fb;
+  --color-lilac-300: #d8c2f2;
+  --color-lilac-350: #9a6fd0;
+  --color-lilac-400: #7a5ea7;
+  --color-lilac-450: #6228d7;
+  --color-lilac-500: #6a3fa0;
+  --color-lilac-550: #34283f;
+  --color-lilac-580: #2d2438;
+  --color-lilac-650: #261e30;
+  --color-lilac-700: #1b1624;
+  --color-mint-100: #f9fffb;
+  --color-mint-110: #f5fdf8;
+  --color-mint-130: #e3f7ec;
+  --color-mint-140: #b7e6cc;
+  --color-mint-150: #4fa87a;
+  --color-mint-160: #2f9d6a;
+  --color-mint-180: #2f7a54;
+  --color-mint-190: #168740;
+  --color-mint-200: #1b7348;
+  --color-mint-200-alpha-30: rgba(27, 115, 72, 0.3);
+  --color-mint-210: #11753a;
+  --color-mint-220: #0d6e36;
+  --color-mint-230: #0f5a36;
+  --color-mint-240: #1e3a2c;
+  --color-mint-260: #172c22;
+  --color-mint-270: #121f18;
+  --color-neutral-100: #ffffff;
+  --color-neutral-100-alpha-18: rgba(255, 255, 255, 0.18);
+  --color-neutral-100-alpha-35: rgba(255, 255, 255, 0.35);
+  --color-neutral-100-alpha-92: rgba(255, 255, 255, 0.92);
+  --color-neutral-100-alpha-94: rgba(255, 255, 255, 0.94);
+  --color-neutral-100-alpha-95: rgba(255, 255, 255, 0.95);
+  --color-neutral-110: #fffdfb;
+  --color-neutral-120: #fffaf5;
+  --color-neutral-120-alpha-88: rgba(255, 250, 245, 0.88);
+  --color-neutral-120-alpha-92: rgba(255, 250, 245, 0.92);
+  --color-neutral-120-alpha-94: rgba(255, 250, 245, 0.94);
+  --color-neutral-130: #fafafa;
+  --color-neutral-140: #fff6f2;
+  --color-neutral-150: #d8c6cd;
+  --color-neutral-160: #d8c2cb;
+  --color-neutral-170: #8a6270;
+  --color-neutral-176: #8a7880;
+  --color-neutral-180: #7d656d;
+  --color-neutral-190: #6c575e;
+  --color-neutral-200: #6a4e58;
+  --color-neutral-210: #6a4554;
+  --color-neutral-220: #5c3d48;
+  --color-neutral-225: #8f7f86;
+  --color-neutral-230: #534048;
+  --color-neutral-240: #5a3544;
+  --color-neutral-250: #5a3342;
+  --color-neutral-260: #4d3640;
+  --color-neutral-270: #4a3038;
+  --color-neutral-280: #462f37;
+  --color-neutral-290: #432f37;
+  --color-neutral-300: #3d2832;
+  --color-neutral-310: #3a2a31;
+  --color-neutral-320: #3a2830;
+  --color-neutral-330: #3a272d;
+  --color-neutral-340: #3a2430;
+  --color-neutral-350: #3a2230;
+  --color-neutral-360: #34262c;
+  --color-neutral-370: #322328;
+  --color-neutral-380: #2b2126;
+  --color-neutral-380-alpha-94: rgba(43, 33, 38, 0.94);
+  --color-neutral-390: #2a1e23;
+  --color-neutral-400: #201518;
+  --color-neutral-410: #18181b;
+  --color-neutral-420: #1a1216;
+  --color-neutral-420-alpha-92: rgba(26, 18, 22, 0.92);
+  --color-neutral-430: #140e12;
+  --color-neutral-440-alpha-32: rgba(0, 0, 0, 0.32);
+  --color-neutral-440-alpha-42: rgba(0, 0, 0, 0.42);
+  --color-neutral-440-alpha-50: rgba(0, 0, 0, 0.5);
+  --color-rose-100: #fffafc;
+  --color-rose-110: #fff7fa;
+  --color-rose-120: #fff6f8;
+  --color-rose-130: #fff5f9;
+  --color-rose-140: #fff4f8;
+  --color-rose-150: #fff1f5;
+  --color-rose-160: #fff1f6;
+  --color-rose-170: #fdebf1;
+  --color-rose-180: #ffe6f0;
+  --color-rose-190: #f7eef2;
+  --color-rose-200: #fce3ec;
+  --color-rose-210: #fde0ea;
+  --color-rose-220: #f6e7ee;
+  --color-rose-230: #f8e4ec;
+  --color-rose-240: #ffd6e2;
+  --color-rose-250: #ffd5e2;
+  --color-rose-260: #ffd0de;
+  --color-rose-270: #ffd0e0;
+  --color-rose-280: #f9d5e0;
+  --color-rose-290: #f6d8ea;
+  --color-rose-300: #f0dce2;
+  --color-rose-310: #f7d0e0;
+  --color-rose-320: #f3d0dc;
+  --color-rose-330: #ffc2d4;
+  --color-rose-340: #ead7df;
+  --color-rose-350: #f9c3d6;
+  --color-rose-360: #f3c6d4;
+  --color-rose-370: #ffb7cc;
+  --color-rose-380: #e4cfd6;
+  --color-rose-390: #f3bfd0;
+  --color-rose-400: #f6b6c8;
+  --color-rose-410: #f3a8c0;
+  --color-rose-420: #f0a0b8;
+  --color-rose-420-alpha-38: rgba(240, 160, 184, 0.38);
+  --color-rose-430: #e7a8c8;
+  --color-rose-440: #e7a3b8;
+  --color-rose-440-alpha-28: rgba(231, 163, 184, 0.28);
+  --color-rose-450: #e7a3bc;
+  --color-rose-460: #e2588a;
+  --color-rose-470: #d64d79;
+  --color-rose-470-alpha-16: rgba(214, 77, 121, 0.16);
+  --color-rose-470-alpha-18: rgba(214, 77, 121, 0.18);
+  --color-rose-470-alpha-28: rgba(214, 77, 121, 0.28);
+  --color-rose-480: #ee2a7b;
+  --color-rose-490: #c93b6b;
+  --color-rose-500: #c43b68;
+  --color-rose-510: #c23a68;
+  --color-rose-520: #b53b64;
+  --color-rose-530: #a83359;
+  --color-rose-540: #8d2d4d;
+  --color-rose-550: #8e2348;
+  --color-rose-560: #7a1e3d;
+  --color-rose-570: #6e2a44;
+  --color-rose-580: #4a2834;
+  --color-rose-590: #26151e;
+  --color-rose-600-alpha-78: rgba(28, 12, 20, 0.78);
+  --color-rose-610-alpha-62: rgba(8, 4, 6, 0.62);
+  --color-rose-620-alpha-42: rgba(32, 18, 24, 0.42);
+  --color-rose-630-alpha-12: rgba(71, 37, 49, 0.12);
+  --color-rose-630-alpha-6: rgba(71, 37, 49, 0.06);
+  --color-rose-640-alpha-42: rgba(255, 220, 228, 0.42);
+  --color-sky-100: #f8fdff;
+  --color-sky-110: #f4fbff;
+  --color-sky-120: #eef8ff;
+  --color-sky-130: #eaf6fd;
+  --color-sky-140: #e8f6fd;
+  --color-sky-150: #e2f3fd;
+  --color-sky-160: #dff1fc;
+  --color-sky-170: #d7eefb;
+  --color-sky-180: #d3eaf7;
+  --color-sky-190: #bfe3f8;
+  --color-sky-220: #9fd0e8;
+  --color-sky-230: #8ec4e4;
+  --color-sky-240: #3d8ec4;
+  --color-sky-250: #24729e;
+  --color-sky-260: #1f6f9e;
+  --color-sky-265: #1c6691;
+  --color-sky-270: #243846;
+  --color-sky-280: #1c3342;
+  --color-sky-290: #1c2e38;
+  --color-sky-300: #1b2c36;
+  --color-sky-310: #1a2a36;
+  --color-sky-320: #141e28;
+  --color-whatsapp: var(--color-mint-210);
+  --color-whatsapp-halo: var(--color-mint-130);
+  --color-whatsapp-hover: var(--color-mint-230);
+  --color-whatsapp-icon: var(--color-mint-210);
+  --color-whatsapp-on-whatsapp: var(--color-fixed-white);
+  --color-whatsapp-shadow: var(--color-mint-200-alpha-30);
+  --font-text: "Nunito", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-about-photo: calc(var(--radius-card) - 0.25rem);
+}
+
+@media (--large-screen) and (max-width: 94.9375rem) {
+  .site-navigation {
+    gap: var(--header-navigation-gap);
+  }
+
+  .site-navigation a {
+    letter-spacing: 0;
+  }
+}
+
+@media (min-width: 95rem) {
+  .site-navigation {
+    gap: 1.25rem;
+  }
+
+  .site-navigation a {
+    letter-spacing: 0.08rem;
+  }
+}
+
+:root {
+  --about-card-background: var(--color-rose-220);
+  --about-card-border: var(--color-rose-300);
+  --about-card-color: var(--color-text);
+  --button-secondary-background: var(--color-fixed-white);
+  --cart-clear-background: var(--color-surface);
+  --cart-clear-border: var(--color-border);
+  --cart-clear-color: var(--color-text-accent-strong);
+  --cart-empty-color: var(--color-text-muted);
+  --cart-footer-background: var(--color-background);
+  --cart-panel-width: min(27.5rem, calc(100vw - 3.25rem));
+  --cart-slide-duration: 0.46s;
+  --cart-slide-easing: var(--ease-spring);
+  --cart-thumb-filter: none;
+  --color-about-copy: transparent;
+  --color-accent: var(--color-rose-500);
+  --color-accent-baptism: var(--color-gold-310);
+  --color-accent-boys: var(--color-sky-250);
+  --color-accent-girls: var(--color-rose-460);
+  --color-accent-kit: var(--color-rose-510);
+  --color-accent-mint: var(--color-mint-210);
+  --color-accent-pinned: var(--color-rose-500);
+  --color-accent-strong-pinned: var(--color-rose-530);
+  --color-background: var(--color-neutral-120);
+  --color-background-wash: radial-gradient(circle at 10% 6%, var(--color-rose-170) 0%, transparent 28%), radial-gradient(circle at 90% 10%, var(--color-sky-140) 0%, transparent 30%), radial-gradient(circle at 50% 65%, var(--color-gold-140) 0%, transparent 36%), var(--color-neutral-120);
+  --color-border: var(--color-rose-300);
+  --color-border-accent-soft: var(--color-rose-400);
+  --color-border-card: var(--color-neutral-100);
+  --color-border-hero-media: transparent;
+  --color-border-hover-pink: var(--color-rose-390);
+  --color-border-pill: var(--color-rose-300);
+  --color-border-process-card: var(--color-rose-300);
+  --color-border-process-icon: var(--color-rose-360);
+  --color-border-slate: var(--color-neutral-230);
+  --color-border-specs: var(--color-rose-320);
+  --color-border-stage: var(--color-rose-470-alpha-28);
+  --color-brand-badge: linear-gradient(135deg, var(--color-rose-400), var(--color-gold-210));
+  --color-button-add-to-cart: linear-gradient(135deg, var(--color-rose-500), var(--color-rose-530));
+  --color-button-whatsapp: var(--color-whatsapp);
+  --color-cart-backdrop: var(--color-rose-620-alpha-42);
+  --color-cart-dialog: radial-gradient(circle at 0 0, var(--color-rose-170) 0%, transparent 46%), var(--color-neutral-120);
+  --color-cart-item-hover: var(--color-rose-150);
+  --color-choice-boys-background: var(--color-sky-130);
+  --color-choice-boys-text: var(--color-sky-250);
+  --color-control-background: var(--color-neutral-120);
+  --color-control-border: var(--color-rose-300);
+  --color-control-focus-halo: var(--color-rose-470-alpha-16);
+  --color-control-placeholder: var(--color-neutral-180);
+  --color-control-text: var(--color-neutral-370);
+  --color-feedback-star: #ffab00;
+  --color-fixed-white: var(--color-neutral-100);
+  --color-gold-330: #8a6620;
+  --color-hero-accent: var(--color-rose-500);
+  --color-hero-mark: linear-gradient(180deg, transparent 62%, var(--color-rose-210) 62%);
+  --color-hero-underline: transparent;
+  --color-lilac-400: #7a5ea7;
+  --color-mint-180: #2f7a54;
+  --color-mint-220: #0d6e36;
+  --color-pill: var(--color-neutral-100);
+  --color-process-card: var(--color-neutral-100);
+  --color-process-lid: var(--color-neutral-100);
+  --color-process-mark: var(--color-rose-170);
+  --color-product-badge: var(--color-neutral-100-alpha-95);
+  --color-product-caption: var(--color-neutral-120-alpha-94);
+  --color-product-specs: var(--color-rose-170);
+  --color-select-option-active: var(--color-rose-170);
+  --color-select-option-text: var(--color-rose-530);
+  --color-shine: linear-gradient(90deg, transparent, var(--color-neutral-100-alpha-35), transparent);
+  --color-shopee: #ee4d2d;
+  --color-shopee-hover: #d63f21;
+  --color-shopee-seal: var(--color-shopee);
+  --color-skip-link: var(--color-rose-500);
+  --color-sky-250: #24729e;
+  --color-slate-text-fill: var(--color-rose-340);
+  --color-spec-label: var(--color-rose-530);
+  --color-stage-azul: radial-gradient(var(--color-sky-100), var(--color-sky-150), var(--color-sky-190));
+  --color-stage-dourado: radial-gradient(var(--color-gold-140), var(--color-gold-210), var(--color-gold-240));
+  --color-stage-lilas: radial-gradient(var(--color-lilac-100), var(--color-lilac-250), var(--color-lilac-300));
+  --color-stage-rosa: radial-gradient(var(--color-rose-100), var(--color-rose-180), var(--color-rose-350));
+  --color-stage-verde: radial-gradient(var(--color-mint-100), var(--color-mint-130), var(--color-mint-140));
+  --color-star: var(--color-gold-320);
+  --color-surface: var(--color-neutral-100);
+  --color-surface-rose: var(--color-rose-170);
+  --color-text: var(--color-neutral-370);
+  --color-text-accent-strong: var(--color-rose-530);
+  --color-text-chip-footer: var(--color-neutral-190);
+  --color-text-error: var(--color-coral-300);
+  --color-text-hint: var(--color-rose-560);
+  --color-text-item-azul: var(--color-sky-265);
+  --color-text-item-dourado: var(--color-gold-335);
+  --color-text-item-lilas: var(--color-lilac-500);
+  --color-text-item-verde: var(--color-mint-220);
+  --color-text-muted: var(--color-neutral-190);
+  --color-text-on-light: var(--color-neutral-370);
+  --color-text-process-body: var(--color-neutral-190);
+  --color-text-process-icon: var(--color-rose-500);
+  --color-text-process-step: var(--color-rose-500);
+  --color-text-slate: var(--color-neutral-190);
+  --color-theme-track: var(--color-rose-340);
+  --color-theme-track-border: var(--color-neutral-160);
+  --color-toast-on-rose: var(--color-neutral-100);
+  --color-toast-on-rose-ring: var(--color-neutral-100);
+  --color-tooltip-background: var(--color-neutral-410);
+  --color-tooltip-text: var(--color-neutral-130);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --faq-item-background: var(--color-fixed-white);
+  --faq-item-hover-background: var(--color-surface-rose);
+  --faq-item-open-background: var(--color-rose-220);
+  --faq-item-open-border: var(--color-rose-500);
+  --faq-item-open-color: var(--color-text);
+  --feedback-card-background: var(--color-fixed-white);
+  --feedback-card-color: var(--color-text);
+  --feedback-stars-color: var(--color-feedback-star);
+  --float-band: 5.5rem;
+  --float-lift: 0rem;
+  --footer-height: 4.75rem;
+  --header-cart-color: var(--color-rose-500);
+  --header-height: 4.75rem;
+  --header-whatsapp-color: var(--color-whatsapp);
+  --hero-best-background: var(--color-surface-rose);
+  --hero-card-background: var(--color-fixed-white);
+  --hero-card-border: var(--color-fixed-white);
+  --hero-card-color: var(--color-text);
+  --hero-media-background: var(--color-rose-230);
+  --hero-media-border: transparent;
+  --hero-media-filter: none;
+  --hero-media-shadow: none;
+  --personalization-accent-ballerina: #c9b8ef;
+  --personalization-accent-butterfly: #f4a0bb;
+  --personalization-accent-default: var(--color-accent);
+  --personalization-accent-dinosaur: #7da35a;
+  --personalization-accent-hero: #24729e;
+  --personalization-accent-princess: #e6b559;
+  --personalization-accent-safari: #c9843a;
+  --personalization-accent-unicorn: #d7c4ef;
+  --personalization-age-badge-placeholder: #f0e4eb;
+  --personalization-art-gold-deep: #a9761b;
+  --personalization-art-gold-mid: #e6b559;
+  --personalization-art-gold-pale: #fff4cd;
+  --personalization-art-gold-soft: #f0cd7f;
+  --personalization-art-gold-warm: #e9cf9a;
+  --personalization-art-gold-yellow: #fff8dc;
+  --personalization-art-green-dark: #6d9450;
+  --personalization-art-green-light: #8fb56a;
+  --personalization-art-green-mid: #7da35a;
+  --personalization-art-hero-shadow: #24161c;
+  --personalization-art-pink-deep: #c43d6e;
+  --personalization-art-pink-light: #ffe3ef;
+  --personalization-art-pink-mid: #e7b3c6;
+  --personalization-art-pink-soft: #f6c0d4;
+  --personalization-art-safari-deep: #8d5a24;
+  --personalization-label-card: var(--color-neutral-110);
+  --personalization-label-on-accent: var(--color-neutral-110);
+  --personalization-name-ink: var(--color-neutral-340);
+  --personalization-name-placeholder: #c4a3b4;
+  --personalization-placeholder-muted: #b48da0;
+  --pill-background: var(--color-fixed-white);
+  --pill-border: var(--color-border);
+  --pill-color: var(--color-accent);
+  --process-icon-background: var(--color-surface-rose);
+  --process-icon-border: var(--color-rose-360);
+  --process-icon-color: var(--color-rose-500);
+  --process-icon-lid: #fff;
+  --process-icon-mark: var(--color-surface-rose);
+  --product-specs-border: var(--color-rose-320);
+  --product-specs-strong-color: var(--color-text);
+  --product-whatsapp-background: linear-gradient(135deg, var(--color-rose-500), var(--color-rose-530));
+  --radius-card: 1.5rem;
+  --radius-hero-media: 1.125rem;
+  --scroll-tail-adjust: 0rem;
+  --shadow-large: 0 1.75rem 3.75rem rgba(214, 77, 121, 0.18);
+  --shadow-medium: 0 1.25rem 2.875rem rgba(71, 37, 49, 0.12);
+  --shadow-small: 0 0.625rem 1.5rem rgba(71, 37, 49, 0.06);
+  --theme-track-background: var(--color-rose-340);
+  --toast-on-rose-border: var(--color-fixed-white);
+  --toast-on-rose-ink: var(--color-fixed-white);
+  --toast-on-rose-ring: var(--color-fixed-white);
+  --tooltip-background: var(--color-neutral-410);
+  --tooltip-color: var(--color-neutral-130);
+  --whatsapp-order-background: var(--color-button-whatsapp);
+  --whatsapp-order-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
+}
+
+html {
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+:root {
+  --main-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2));
+  --page-gutter: 1.75rem;
+}
+
+:root {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-background-wash);
+  color: var(--color-text);
+  font: 1rem/1.6 var(--font-text);
+  font-synthesis: none;
+  height: 100dvh;
+  margin: 0;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select,
+summary {
+  font-family: var(--font-text);
+}
+
+.javascript [data-animate] {
+  opacity: 1;
+  transform: translate3d(-4.5rem, 0, 0);
+  transition: transform 1s var(--ease-out-soft);
+}
+
+.javascript main > section[data-animate]:nth-child(even) {
+  transform: translate3d(4.5rem, 0, 0);
+}
+
+.javascript [data-animate][data-visible],
+.javascript main > section[data-animate][data-visible] {
+  transform: none;
+}
+
+.javascript [data-animate] [data-reveal-item] {
+  filter: none;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 2.125rem, 0) scale(0.975);
+  transition: transform 0.95s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform;
+}
+
+.javascript [data-animate] [data-reveal-item][data-animate=left] {
+  transform: translate3d(-2.75rem, 0.75rem, 0);
+}
+
+.javascript [data-animate] [data-reveal-item][data-animate=right] {
+  transform: translate3d(2.75rem, 0.75rem, 0);
+}
+
+.javascript [data-animate] [data-reveal-item][data-animate=zoom] {
+  transform: scale(0.92);
+}
+
+.javascript [data-animate] [data-reveal-item][data-animate=pop] {
+  transform: translate3d(0, 1.5rem, 0) scale(0.94);
+}
+
+.javascript [data-animate] [data-reveal-item][data-animate=stack]:not([data-in]) {
+  transform: translate3d(0, 1.25rem, 0) scale(0.97);
+}
+
+.javascript [data-animate] [data-reveal-item][data-animate=stack]:nth-child(2):not([data-in]) {
+  transform: translate3d(-1rem, 1.875rem, 0) scale(0.95);
+}
+
+.javascript [data-animate] [data-reveal-item][data-animate=stack]:nth-child(3):not([data-in]) {
+  transform: translate3d(-1.875rem, 2.5rem, 0) scale(0.93);
+}
+
+.javascript [data-animate] [data-reveal-item][data-animate=stack]:nth-child(4):not([data-in]) {
+  transform: translate3d(-2.75rem, 3.125rem, 0) scale(0.91);
+}
+
+.javascript [data-animate] [data-reveal-item][data-in] {
+  transform: none;
+}
+
+.javascript [data-animate] a,
+.javascript [data-animate] button,
+.javascript [data-animate] [data-reveal-item] a,
+.javascript [data-animate] [data-reveal-item] button {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 0.1875rem solid var(--color-accent);
+  outline-offset: 0.1875rem;
+}
+
+button:not(:disabled),
+[role="button"],
+a[href],
+label[for],
+select,
+summary {
+  cursor: pointer;
+}
+
+.skip-link {
+  background: var(--color-accent);
+  border-radius: 62.4375rem;
+  color: var(--color-fixed-white);
+  font-weight: 800;
+  left: 0.75rem;
+  padding: 0.625rem 1rem;
+  position: fixed;
+  top: 0.75rem;
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.wrap {
+  margin: 0 auto;
+  width: min(73.75rem, calc(100% - 2.5rem));
+}
+
+a.inline-link {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.125rem;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main {
+  bottom: 0;
+  box-sizing: border-box;
+  left: 0;
+  max-width: 100vw;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  padding-bottom: max(
+    1rem,
+    calc(var(--scroll-tail-adjust, 0rem) + 0.875rem)
+  );
+  padding-top: 0;
+  position: fixed;
+  right: 0;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height, 5.5rem) + 0.75rem);
+  scrollbar-gutter: auto;
+  top: var(--header-height, 5.5rem);
+  transition: bottom 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main.wrap {
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+  padding-left: var(--main-gutter);
+  padding-right: var(--main-gutter);
+  width: 100%;
+}
+
+@media (min-width: 60.0625rem) {
+  main.wrap > section {
+    margin-inline: auto;
+    max-width: 72rem;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .javascript [data-animate],
+  .javascript main > section[data-animate]:nth-child(even),
+  .javascript [data-animate] [data-reveal-item],
+  .javascript [data-animate] [data-reveal-item][data-animate=left],
+  .javascript [data-animate] [data-reveal-item][data-animate=right],
+  .javascript [data-animate] [data-reveal-item][data-animate=stack]:not([data-in]) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  body :where(a, article, button, div, figure, footer, form, h1, h2, h3, img, input, label, li, main, nav, p, section, span, svg, ul),
+  body :where(a, button, div, span)::before,
+  body :where(a, button, div, span)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .javascript [data-animate],
+  .javascript main > section[data-animate]:nth-child(even),
+  .javascript [data-animate] [data-reveal-item] {
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .theme-toggle:hover,
+  .theme-toggle:active {
+    transform: none;
+  }
+
+}
+
+:root[data-theme=dark] {
+  --about-card-background: var(--color-surface);
+  --about-card-border: var(--color-surface);
+  --about-card-color: var(--color-text);
+  --button-secondary-background: var(--color-surface);
+  --cart-clear-background: var(--color-control-background);
+  --cart-clear-border: var(--color-control-border);
+  --cart-clear-color: var(--color-text);
+  --cart-empty-color: var(--color-text-muted);
+  --cart-footer-background: var(--color-background);
+  --cart-thumb-filter: none;
+  --color-accent: var(--color-rose-370);
+  --color-background: var(--color-neutral-420);
+  --color-background-wash: radial-gradient(circle at 10% 6%, var(--color-neutral-340) 0%, transparent 28%), radial-gradient(circle at 90% 10%, var(--color-sky-300) 0%, transparent 30%), radial-gradient(circle at 50% 65%, var(--color-gold-390) 0%, transparent 36%), var(--color-neutral-420);
+  --color-border: var(--color-neutral-230);
+  --color-border-accent-soft: var(--color-rose-440);
+  --color-button-whatsapp: var(--color-whatsapp);
+  --color-cart-backdrop: var(--color-neutral-440-alpha-50);
+  --color-cart-dialog: radial-gradient(circle at 0 0, var(--color-neutral-340) 0%, transparent 46%), var(--color-neutral-380);
+  --color-cart-item-hover: var(--color-neutral-300);
+  --color-choice-boys-background: var(--color-sky-290);
+  --color-choice-boys-text: var(--color-sky-150);
+  --color-control-background: var(--color-neutral-390);
+  --color-control-border: var(--color-neutral-200);
+  --color-control-focus-halo: var(--color-rose-440-alpha-28);
+  --color-control-placeholder: var(--color-rose-380);
+  --color-control-text: var(--color-rose-120);
+  --color-hero-mark: linear-gradient(180deg, transparent 62%, var(--color-rose-580) 62%);
+  --color-pill: var(--color-surface-rose);
+  --color-rose-530: var(--color-rose-420);
+  --color-surface: var(--color-neutral-380);
+  --color-surface-rose: var(--color-neutral-300);
+  --color-text: var(--color-rose-190);
+  --color-text-accent-strong: var(--color-rose-250);
+  --color-text-muted: var(--color-neutral-150);
+  --color-whatsapp-icon: var(--color-mint-150);
+  --faq-item-background: var(--color-surface);
+  --faq-item-hover-background: var(--color-neutral-240);
+  --faq-item-open-background: var(--color-neutral-300);
+  --faq-item-open-border: var(--color-rose-370);
+  --faq-item-open-color: var(--color-fixed-white);
+  --feedback-card-background: var(--color-surface);
+  --feedback-card-color: var(--color-text);
+  --hero-best-background: var(--color-neutral-430);
+  --hero-card-background: var(--color-surface);
+  --hero-card-border: var(--color-surface);
+  --hero-card-color: var(--color-text);
+  --hero-media-background: var(--color-neutral-430);
+  --hero-media-border: var(--color-border-hero-media);
+  --hero-media-filter: none;
+  --hero-media-shadow: 0 0.625rem 1.375rem rgba(0, 0, 0, 0.38);
+  --pill-background: var(--color-pill);
+  --pill-border: var(--color-border-accent-soft);
+  --pill-color: var(--color-rose-370);
+  --process-icon-background: var(--color-process-mark);
+  --process-icon-border: var(--color-neutral-170);
+  --process-icon-color: var(--color-rose-500);
+  --process-icon-lid: #5c3d48;
+  --process-icon-mark: #4a3038;
+  --product-specs-border: var(--color-border);
+  --product-specs-strong-color: var(--color-text-accent-strong);
+  --product-whatsapp-background: var(--color-button-add-to-cart);
+  --radius-hero-media: 0;
+  --shadow-large: 0 1.75rem 3.75rem var(--color-neutral-440-alpha-50);
+  --shadow-medium: 0 1.25rem 2.875rem var(--color-neutral-440-alpha-42);
+  --shadow-small: 0 0.625rem 1.5rem var(--color-neutral-440-alpha-32);
+  --theme-track-background: var(--color-accent);
+  --toast-on-rose-border: var(--color-rose-560);
+  --toast-on-rose-ink: var(--color-rose-560);
+  --toast-on-rose-ring: var(--color-rose-530);
+  --tooltip-background: var(--color-neutral-130);
+  --tooltip-color: var(--color-neutral-410);
+  --whatsapp-order-background: var(--color-button-whatsapp);
+  --whatsapp-order-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
+  color-scheme: dark;
+}
+
+:root[data-theme=dark] body {
+  background: var(--color-background-wash);
+}
+
+:root[data-theme=dark] main,
+:root[data-theme=dark] .wrap {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+:root[data-theme=dark] .skip-link {
+  background: var(--color-skip-link);
+  color: var(--color-fixed-white);
+}
+
+input,
+textarea,
+select {
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    outline-color 0.16s ease,
+    outline-offset 0.16s ease;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+
+  50% { transform: translateY(-0.5rem) rotate(0.6deg); }
+}
+
+@keyframes floatDelayed {
+  0%, 100% { transform: translateY(0); }
+
+  50% { transform: translateY(-0.625rem); }
+}
+
+@keyframes sparklePulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.85) rotate(0deg); }
+
+  50% { opacity: 1; transform: scale(1.18) rotate(12deg); }
+}
+
+@keyframes swayRibbon {
+  0%, 100% { transform: rotate(-2deg); }
+
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 var(--color-whatsapp-shadow); }
+
+  70% { box-shadow: 0 0 0 0.875rem transparent; }
+
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes filterPop {
+  0% { opacity: 0; transform: translateY(1rem) scale(0.96); }
+
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes processTravel {
+  0% { left: 0; }
+
+  100% { left: calc(100% - 0.625rem); }
+}
+
+@keyframes processChooseCursor {
+  0%, 18%, 100% { transform: translate(0, 0); }
+
+  38%, 52% { transform: translate(0.125rem, 0.125rem); }
+
+  44% { transform: translate(0.125rem, 0.125rem) scale(0.86); }
+
+  70% { transform: translate(0, 0); }
+}
+
+@keyframes processChooseMark {
+  0%, 38%, 100% { opacity: 0.45; transform: scale(0.82); }
+
+  50%, 78% { opacity: 1; transform: scale(1.14); }
+}
+
+@keyframes processPersonalizeWrite {
+  0%, 15%, 100% { stroke-dashoffset: 34; }
+
+  55%, 78% { stroke-dashoffset: 0; }
+}
+
+@keyframes processPersonalizePen {
+  0%, 15%, 100% { transform: rotate(-8deg); }
+
+  55%, 78% { transform: rotate(4deg); }
+}
+
+@keyframes processPrintFeed {
+  0%, 18%, 100% { transform: translateY(-0.375rem); }
+
+  44%, 76% { transform: translateY(0.25rem); }
+}
+
+@keyframes processPrintMark {
+  0%, 42%, 100% { stroke-dashoffset: 24; }
+
+  70%, 82% { stroke-dashoffset: 0; }
+}
+
+@keyframes processShippingVehicle {
+  0%, 12%, 100% { transform: translateX(-0.25rem); }
+
+  50%, 78% { transform: translateX(0.5rem); }
+}
+
+@keyframes processShippingWheels {
+  0% { transform: rotate(0); }
+
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes processShippingTrail {
+  0%, 12%, 100% { stroke-dashoffset: 22; }
+
+  50%, 78% { stroke-dashoffset: 0; }
+}
+
+@keyframes itemDrop {
+  from { opacity: 0; scale: 0.92; }
+
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes clearSwap {
+  0% { opacity: 1; transform: translateY(0); }
+
+  40% { opacity: 0; transform: translateY(-0.5rem); }
+
+  60% { opacity: 0; transform: translateY(0.5rem); }
+
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cartIn {
+  from { transform: translateX(104%); }
+
+  to { transform: translateX(0); }
+}
+
+@keyframes cartOut {
+  from { transform: translateX(0); }
+
+  to { transform: translateX(104%); }
+}
+
+@keyframes cartFade {
+  from { opacity: 0; }
+
+  to { opacity: 1; }
+}
+
+@keyframes cartFadeOut {
+  from { opacity: 1; }
+
+  to { opacity: 0; }
+}
+
+@keyframes cartItemIn {
+  from { opacity: 0; transform: translateY(0.75rem); }
+
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cartTick {
+  from { background-color: var(--color-surface-rose); }
+
+  to { background-color: transparent; }
+}
+
+@keyframes cartQuantityUp {
+  0% { opacity: 0.25; transform: translateY(0.4375rem); }
+
+  58% { opacity: 1; transform: translateY(-0.1875rem); }
+
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cartQuantityDown {
+  0% { opacity: 0.25; transform: translateY(-0.4375rem); }
+
+  58% { opacity: 1; transform: translateY(0.1875rem); }
+
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cartBadge {
+  0% { transform: scale(0.35); }
+
+  62% { transform: scale(1.22); }
+
+  100% { transform: scale(1); }
+}
+
+@keyframes cartIcon {
+  0% { transform: rotate(0) scale(1); }
+
+  35% { transform: rotate(-14deg) scale(1.12); }
+
+  70% { transform: rotate(8deg) scale(1.04); }
+
+  100% { transform: rotate(0) scale(1); }
+}
+
+@keyframes freightBow {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+
+  50% { transform: translateY(-0.25rem) rotate(8deg); }
+}
+
+@keyframes themeFade {
+  from { opacity: 0.25; }
+
+  to { opacity: 1; }
+}
+
+@keyframes quantityPop {
+  0% { opacity: 0; transform: scale(0.2); }
+
+  55% { opacity: 1; transform: scale(1.16); }
+
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes stageGlow {
+  0%, 100% { box-shadow: inset 0 0 0 0 rgba(214, 77, 121, 0); }
+
+  40% { box-shadow: inset 0 0 0 0.1875rem rgba(214, 77, 121, 0.55), inset 0 0 2rem rgba(255, 206, 220, 0.9); }
+}
+
+@keyframes feedbackMarquee {
+  from { transform: translateX(0); }
+
+  to { transform: translateX(-50%); }
+}
+
+@keyframes choicePop {
+  0% { transform: scale(0.9); }
+
+  55% { transform: scale(1.06); }
+
+  100% { transform: scale(1); }
+}
+
+@keyframes emptyBow {
+  0%, 100% { transform: rotate(0deg); }
+
+  50% { transform: rotate(-6deg); }
+}
+
+@keyframes emptySpark {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes emptyFloat {
+  0%, 100% { transform: translateY(0); }
+
+  50% { transform: translateY(-0.625rem); }
+}
+
+@keyframes fieldShake {
+  0%, 100% { transform: translateX(0); }
+
+  25% { transform: translateX(-0.3rem); }
+
+  75% { transform: translateX(0.3rem); }
+}
+
+@keyframes colorSelect {
+  0% { transform: scale(1); }
+
+  40% { transform: scale(1.08); }
+
+  100% { transform: scale(1); }
+}
+
+@keyframes press {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(0.98);
+  }
+}
+
+button:disabled,
+a[aria-disabled="true"],
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+@media (min-width: 45.0625rem) {
+  .javascript [data-animate],
+  .javascript main > section[data-animate]:nth-child(even) {
+    transform: none;
+  }
+
+  main {
+    bottom: var(--float-lift, 0rem);
+    padding-bottom: max(
+      1rem,
+      calc(var(--scroll-tail-adjust, 0rem) + 0.875rem)
+    );
+  }
+
+  main,
+  main.wrap {
+    padding-right: max(var(--main-gutter, 1.25rem), 4.25rem);
+  }
+
+}
+
+@media (--small-screen) {
+  main {
+    bottom: var(--float-lift, 0rem);
+    padding-bottom: max(
+      1rem,
+      calc(var(--scroll-tail-adjust, 0rem) + 0.875rem)
+    );
+  }
+
+}
+
+summary {
+  min-height: 2.75rem;
+}
+
+input:not([type="checkbox"]):not([type="color"]):not([type="radio"]),
+select,
+textarea {
+  min-height: 2.75rem;
+}
+
+@media (--medium-screen) {
+  :root {
+    --header-height: 4.25rem;
+  }
+}
+
+a[aria-disabled="true"]:active,
+a[aria-disabled="true"]:hover {
+  animation: none;
+  transform: none;
+}
+
+button:disabled,
+button:disabled:active,
+button:disabled:hover,
+button[aria-disabled="true"],
+button[aria-disabled="true"]:active,
+button[aria-disabled="true"]:hover,
+a[aria-disabled="true"],
+a[aria-disabled="true"]:active,
+a[aria-disabled="true"]:hover {
+  cursor: not-allowed;
+  pointer-events: auto;
+}

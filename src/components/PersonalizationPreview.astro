@@ -1,0 +1,257 @@
+---
+import { copy } from "#source/copy.ts";
+import { Image } from "astro:assets";
+
+type Props = {
+  productRouteSlug: string;
+};
+const { productRouteSlug } = Astro.props;
+const firstImage = {
+  alt: copy.text.productImagePlaceholderAlt,
+  src: "/assets/favicon.svg",
+};
+---
+<figure
+  aria-label={copy.text.kitPreviewLabel}
+  class="product-stage"
+  data-images="[]"
+  data-part="personalization-preview"
+  data-product-route-slug={productRouteSlug}
+  role="group"
+>
+  <Image
+    alt={firstImage.alt}
+    class="product-photo"
+    data-part="active-product-image"
+    height="400"
+    hidden
+    loading="eager"
+    src={firstImage.src}
+    width="560"
+  />
+  <Image
+    alt={firstImage.alt}
+    aria-hidden="true"
+    class="product-image-next"
+    data-part="product-image-next"
+    height="400"
+    hidden
+    loading="lazy"
+    src={firstImage.src}
+    width="560"
+  />
+  <div class="product-art-container" data-part="product-art-container"></div>
+  <div
+    class="product-gallery-art-container"
+    data-part="product-gallery-art"
+    hidden
+  ></div>
+  <div
+    aria-label={copy.text.productImageNavigationLabel}
+    class="product-image-controls"
+    data-part="product-image-controls"
+    hidden
+    role="group"
+  >
+    <button
+      aria-label={copy.text.previousProductImageLabel}
+      class="product-image-button"
+      data-part="previous-product-image"
+      type="button"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+    <button
+      aria-label={copy.text.nextProductImageLabel}
+      class="product-image-button"
+      data-part="next-product-image"
+      type="button"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+</figure>
+<style>
+  .product-stage {
+    align-self: start;
+    display: grid;
+    grid-area: preview;
+    height: fit-content;
+    margin: 0;
+    min-width: 0;
+    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .product-photo {
+    background: var(--color-surface);
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    display: block;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .product-stage [data-part="active-product-image"],
+  .product-stage [data-part="product-image-next"] {
+    opacity: 1;
+    transition: opacity 0.24s ease;
+  }
+
+  .product-stage [data-part="product-image-next"] {
+    opacity: 0;
+    z-index: 1;
+  }
+
+  .product-stage [data-part="active-product-image"] {
+    z-index: 2;
+  }
+
+  .product-image-controls {
+    align-items: center;
+    display: flex;
+    inset: 0;
+    justify-content: space-between;
+    padding: 0 0.75rem;
+    pointer-events: none;
+    position: absolute;
+    z-index: 5;
+  }
+
+  .product-image-controls[hidden] {
+    display: none;
+  }
+
+  .product-gallery-art-container[hidden] {
+    display: none;
+  }
+
+  .product-gallery-art-container {
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 3;
+  }
+
+  .product-gallery-art-container svg {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+
+  .product-image-button {
+    align-items: center;
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-control-border);
+    border-radius: 50%;
+    color: var(--color-text);
+    cursor: pointer;
+    display: flex;
+    height: 2.75rem;
+    justify-content: center;
+    padding: 0;
+    pointer-events: auto;
+    width: 2.75rem;
+  }
+
+  .product-image-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .product-image-button svg {
+    fill: none;
+    height: 1.25rem;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    width: 1.25rem;
+  }
+
+  .product-stage .product-photo,
+  .product-stage .product-image-next {
+    aspect-ratio: 560 / 400;
+    background: transparent;
+    grid-area: 1 / 1;
+    height: auto;
+    object-fit: contain;
+    width: 100%;
+  }
+
+  .product-art-container {
+    border-radius: var(--radius-card);
+    display: none;
+    grid-area: 1 / 1;
+    min-width: 0;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .product-stage:has(.product-art-live) .product-art-container {
+    display: grid;
+  }
+
+  .product-art-container svg {
+    aspect-ratio: 560 / 400;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    display: block;
+    height: auto;
+    max-height: 22rem;
+    object-fit: contain;
+    width: 100%;
+  }
+
+  .product-image-next {
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-stage [data-part="active-product-image"],
+    .product-stage [data-part="product-image-next"] {
+      transition: none;
+    }
+  }
+
+  .product-art-live .art-quantity {
+    animation: quantityPop 0.55s var(--ease-spring);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .product-stage:has(.product-art-live) img.product-photo {
+    display: none;
+  }
+
+  .product-art-live .art-on-piece--pulse {
+    animation: themeFade 0.34s ease;
+  }
+
+  @media (max-width: 50rem) {
+    .product-stage {
+      align-self: stretch;
+      background: transparent;
+      padding-bottom: 0;
+      position: relative;
+      width: 100%;
+    }
+
+    .product-stage .product-photo,
+    .product-stage .product-image-next,
+    .product-art-container svg {
+      max-height: none;
+    }
+  }
+</style>

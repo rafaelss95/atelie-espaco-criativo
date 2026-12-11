@@ -1,0 +1,382 @@
+---
+import Card from "#components/Card.astro";
+import { CardVariant } from "#source/card.ts";
+import Section from "#components/Section.astro";
+import SewingMachineIcon from "#components/SewingMachineIcon.astro";
+import SectionHeading from "#components/SectionHeading.astro";
+import { copy } from "#source/copy.ts";
+import { SectionHeadingVariant } from "#source/section-heading-variant.ts";
+import { whatsappMeHref } from "#source/store.ts";
+---
+<Section
+  aria-label={copy.text.howWeFulfillOrdersHeading}
+  class="process-board"
+  data-animate
+  data-part="como-funciona"
+  id="como-funciona"
+>
+  <SectionHeading
+    heading={copy.text.processIntro}
+    icon={SewingMachineIcon}
+    label={copy.text.howWeFulfillOrdersHeading}
+    variant={SectionHeadingVariant.PROCESS}
+  />
+  <div class="process-columns">
+    <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+      <span aria-hidden="true" class="process-icon" data-step="pick">
+        <svg data-icon="selection" fill="none" viewBox="0 0 64 64">
+          <rect
+            height="38"
+            rx="5"
+            stroke="currentColor"
+            stroke-width="3"
+            width="42"
+            x="10"
+            y="12"
+          />
+          <path
+            d="M18 23h18M18 30h13M18 37h11"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3"
+          />
+          <circle
+            cx="43"
+            cy="29"
+            data-part="selection-mark"
+            r="7"
+            stroke="currentColor"
+            stroke-width="3"
+          />
+          <path
+            d="m40 29 2 2 4-5"
+            data-part="selection-check"
+            stroke="var(--mark)"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+          />
+          <path
+            d="M43 29l5 17-5-4-3 7-4-2 3-7-5-1z"
+            data-part="selection-cursor"
+            fill="var(--color-fixed-white)"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+          />
+        </svg>
+      </span>
+      <h2 class="process-title">{copy.text.processStepChoose}</h2>
+      <p>
+        {copy.text.processStepChooseDetailPrefix}{" "}
+        <a
+          class="inline-link"
+          href={whatsappMeHref()}
+          rel="noopener"
+          target="_blank"
+        >
+          {copy.text.whatsappWord}
+        </a>
+        .
+      </p>
+    </Card>
+    <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+      <span aria-hidden="true" class="process-icon" data-step="pen">
+        <svg data-icon="personalization" fill="none" viewBox="0 0 64 64">
+          <rect
+            height="40"
+            rx="5"
+            stroke="currentColor"
+            stroke-width="3"
+            width="34"
+            x="12"
+            y="12"
+          />
+          <circle cx="22" cy="25" fill="var(--mark)" r="4" />
+          <path
+            d="M31 23h8M19 36h20M19 43h14"
+            data-part="personalize-writing"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3"
+          />
+          <path
+            d="m39 42 13-13 4 4-13 13-6 2z"
+            data-part="personalize-pen"
+            fill="var(--process-icon-lid)"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+          />
+        </svg>
+      </span>
+      <h2 class="process-title">{copy.text.processStepPersonalization}</h2>
+      <p>{copy.text.processStepPersonalizationDetail}</p>
+    </Card>
+    <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+      <span aria-hidden="true" class="process-icon" data-step="make">
+        <svg data-icon="production" fill="none" viewBox="0 0 64 64">
+          <path
+            d="M19 23V13h26v10M18 42h-5V27a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v15h-5"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-width="3"
+          />
+          <path
+            d="M19 36h26v15H19z"
+            data-part="production-paper"
+            fill="var(--color-fixed-white)"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-width="3"
+          />
+          <circle cx="44" cy="29" fill="var(--mark)" r="2" />
+          <path
+            d="M25 42h14M25 47h10"
+            data-part="production-print"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="2.5"
+          />
+        </svg>
+      </span>
+      <h2 class="process-title">{copy.text.processStepProduction}</h2>
+      <p>{copy.text.processStepProductionDetail}</p>
+    </Card>
+    <Card as="article" class="process-card" variant={CardVariant.PROCESS}>
+      <span aria-hidden="true" class="process-icon" data-step="pack">
+        <svg data-icon="shipping" fill="none" viewBox="0 0 64 64">
+          <path
+            d="M8 45h48"
+            data-part="shipping-trail"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3"
+          />
+          <g data-part="shipping-vehicle">
+            <path
+              d="M10 29h28v16H10zM38 34h10l7 7v4H38z"
+              fill="var(--color-fixed-white)"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-width="3"
+            />
+            <path
+              d="M42 35v6h9"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+            />
+            <circle
+              cx="20"
+              cy="47"
+              data-part="shipping-wheel"
+              fill="var(--process-icon-background)"
+              r="4"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <circle
+              cx="46"
+              cy="47"
+              data-part="shipping-wheel"
+              fill="var(--process-icon-background)"
+              r="4"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <path
+              d="M20 29v-6h10v6"
+              stroke="var(--mark)"
+              stroke-linejoin="round"
+              stroke-width="3"
+            />
+          </g>
+        </svg>
+      </span>
+      <h2 class="process-title">{copy.text.processStepShipping}</h2>
+      <p>{copy.text.processStepShippingDetail}</p>
+    </Card>
+  </div>
+</Section>
+<style>
+  .process-board {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+  }
+
+  .process-columns {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .process-card {
+    align-self: start;
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    min-height: 12.5rem;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 1.25rem 1.25rem;
+    position: relative;
+    transition:
+      transform 0.95s var(--ease-out-soft),
+      box-shadow 0.24s ease,
+      border-color 0.24s ease;
+  }
+
+  .process-card:hover,
+  .process-card:focus-within {
+    border-color: var(--color-border-accent-soft);
+  }
+
+  .process-card:hover .process-icon,
+  .process-card:focus-within .process-icon {
+    transform: translateY(-0.125rem);
+  }
+
+  .process-card::before {
+    background: var(--color-rose-500);
+    border-radius: inherit;
+    content: "";
+    height: 0.25rem;
+    inset: 0 0 auto;
+    position: absolute;
+    z-index: 1;
+  }
+
+  .process-icon {
+    --mark: var(--process-icon-mark);
+    background: var(--process-icon-background);
+    border: 0.0625rem solid var(--process-icon-border);
+    color: var(--process-icon-color);
+    display: block;
+    height: 4.5rem;
+    margin: 0 -1.25rem 1rem;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.36s var(--ease-spring);
+    width: calc(100% + 2.5rem);
+  }
+
+  .process-card > span:not(.process-icon) {
+    align-items: center;
+    background: var(--color-surface-rose);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-accent);
+    display: flex;
+    font-size: 0.75rem;
+    font-weight: 900;
+    height: 2rem;
+    justify-content: center;
+    letter-spacing: 0.06rem;
+    margin-bottom: 0.75rem;
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    right: auto;
+    z-index: 2;
+    width: 2rem;
+  }
+
+  .process-title {
+    color: var(--color-rose-500);
+    font-size: 1.125rem;
+    font-weight: 900;
+    margin: 0 0 0.375rem;
+  }
+
+  .process-card p {
+    color: var(--color-text-muted);
+    font-size: 0.90625rem;
+    height: auto;
+    line-height: 1.35;
+    margin: 0;
+    max-width: 30ch;
+  }
+
+  .javascript [data-animate] [data-reveal-item].process-card {
+    transition:
+      transform 0.95s var(--ease-out-soft),
+      box-shadow 0.24s ease,
+      border-color 0.24s ease;
+  }
+
+  [data-step] svg {
+    display: block;
+    height: 3.125rem;
+    left: 50%;
+    overflow: visible;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 3.125rem;
+  }
+
+  [data-part="selection-cursor"] {
+    animation: processChooseCursor 2.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  [data-part="selection-mark"] {
+    animation: processChooseMark 2.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  [data-part="personalize-writing"] {
+    animation: processPersonalizeWrite 3.2s ease-in-out infinite;
+    stroke-dasharray: 34;
+    stroke-dashoffset: 34;
+  }
+
+  [data-part="personalize-pen"] {
+    animation: processPersonalizePen 3.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 10% 90%;
+  }
+
+  [data-part="production-paper"] {
+    animation: processPrintFeed 3.6s ease-in-out infinite;
+  }
+
+  [data-part="production-print"] {
+    animation: processPrintMark 3.6s ease-in-out infinite;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+  }
+
+  [data-part="shipping-vehicle"] {
+    animation: processShippingVehicle 3.8s ease-in-out infinite;
+  }
+
+  [data-part="shipping-wheel"] {
+    animation: processShippingWheels 3.8s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  [data-part="shipping-trail"] {
+    animation: processShippingTrail 3.8s ease-in-out infinite;
+    stroke-dasharray: 4 7;
+    stroke-dashoffset: 22;
+  }
+
+  @media (max-width: 47.5rem) {
+    [data-step] svg {
+      height: 4rem;
+      width: 4rem;
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .process-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
