@@ -32,39 +32,34 @@ test('renders catalog products from the product API', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Database Product' })).toBeVisible();
   await expect(page.locator("[data-part='products-grid']").getByRole('article')).toHaveCount(1);
   await expect(page.getByText('A product managed in the database.')).toBeVisible();
-  await expect(page.locator("[data-part='product-price']")).toContainText('R$ 5,23 por peça');
+  await expect(page.locator("[data-part='price-unit-line']")).toContainText('R$ 5,23 por peça');
 });
 
 test('hydrates product page copy and price from the product API', async ({ page }) => {
-  await page.route('**/api/products', (route) =>
+  await page.route('**/api/products/kit-festa-luxo-meninas', (route) =>
     route.fulfill({
       json: {
-        products: [
-          {
-            categoryId: 'aniversario',
-            description: 'Description provided by the product database.',
-            differential: 'Differential provided by the product database.',
-            dimensionsInCentimeters: { height: 15, length: 10, width: 2 },
-            finishing: 'Finish provided by the product database.',
-            id: 'girlsLuxuryKit',
-            images: [
-              { alt: 'Database product image', src: '/assets/products/01-girls-luxury-kit.svg' },
-              {
-                alt: 'Database product alternate image',
-                src: '/assets/products/02-girls-bags.svg',
-              },
-              { alt: 'Database product detail image', src: '/assets/products/05-baptism-kit.svg' },
-            ],
-            includes: 'Contents provided by the product database.',
-            isFeatured: false,
-            pagePath: '/produtos/kit-festa-luxo-meninas',
-            pieceMix: null,
-            piecePriceInReais: 12,
-            routeSlug: 'kit-festa-luxo-meninas',
-            title: 'Database managed product title',
-            weightInGramsPerPiece: 55,
-          },
-        ],
+        product: {
+          categoryId: 'aniversario',
+          description: 'Description provided by the product database.',
+          differential: 'Differential provided by the product database.',
+          dimensionsInCentimeters: { height: 15, length: 10, width: 2 },
+          finishing: 'Finish provided by the product database.',
+          id: 'girlsLuxuryKit',
+          images: [
+            { alt: 'Database product image', src: '/assets/products/01-girls-luxury-kit.svg' },
+            { alt: 'Database product alternate image', src: '/assets/products/02-girls-bags.svg' },
+            { alt: 'Database product detail image', src: '/assets/products/05-baptism-kit.svg' },
+          ],
+          includes: 'Contents provided by the product database.',
+          isFeatured: false,
+          pagePath: '/produtos/kit-festa-luxo-meninas',
+          pieceMix: null,
+          piecePriceInReais: 12,
+          routeSlug: 'kit-festa-luxo-meninas',
+          title: 'Database managed product title',
+          weightInGramsPerPiece: 55,
+        },
       },
     }),
   );
@@ -73,7 +68,7 @@ test('hydrates product page copy and price from the product API', async ({ page 
     'Database managed product title',
   );
   await expect(page.getByText('Description provided by the product database.')).toBeVisible();
-  await expect(page.locator("[data-part='price'][data-strike]")).toHaveText('R$ 12,00');
-  await expect(page.locator("[data-part='price']").nth(1)).toHaveText('R$ 11,40');
+  await expect(page.locator("[data-part='price-promotion-was']")).toHaveText('R$ 12,00');
+  await expect(page.locator("[data-part='price-promotion-now']")).toHaveText('R$ 11,40');
   await expect(page.getByText('Contents provided by the product database.')).toBeVisible();
 });

@@ -7,7 +7,7 @@ import { copy } from '#source/copy.ts';
 const HASH_RETRY_DELAYS_IN_MILLISECONDS = [0, 50, 150] as const;
 const SCROLL_ANCHOR_GAP_IN_PIXELS = 16;
 const SCROLL_END_SLACK_IN_PIXELS = 8;
-const SCROLL_SPY_MARKER_IN_PIXELS = 110;
+const SCROLL_SPY_SLACK_IN_PIXELS = 4;
 const SCROLL_TARGET_STORAGE_KEY = 'scroll-target';
 const START_PART = 'start';
 
@@ -122,13 +122,17 @@ function spyLinks(): Array<HTMLAnchorElement> {
 }
 
 function updateScrollSpy(): void {
+  const header = findPart('header', HTMLElement);
+  const marker =
+    (header?.offsetHeight ?? 0) + SCROLL_ANCHOR_GAP_IN_PIXELS + SCROLL_SPY_SLACK_IN_PIXELS;
   const links = spyLinks();
   const sections = links.flatMap((link) => {
     const section = document.querySelector<HTMLElement>(partSelector(link.dataset.scroll ?? ''));
     return section == null ? [] : [section];
   });
   let current = sections
-    .filter((section) => section.getBoundingClientRect().top <= SCROLL_SPY_MARKER_IN_PIXELS)
+    .filter((section) => section.getBoundingClientRect().top <= marker)
+    .toSorted((one, other) => one.getBoundingClientRect().top - other.getBoundingClientRect().top)
     .at(-1);
   const main = document.querySelector('main');
   const isNearEnd =
@@ -144,7 +148,6 @@ function updateScrollSpy(): void {
       link.removeAttribute('aria-current');
     }
   }
-  const header = findPart('header', HTMLElement);
   const brand = header == null ? null : findPart('brand', HTMLAnchorElement, header);
   brand?.toggleAttribute('data-active', current?.dataset.part === START_PART);
 }

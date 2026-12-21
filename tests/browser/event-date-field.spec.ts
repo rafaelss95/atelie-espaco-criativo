@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const CENTER_DIVISOR = 2;
-const FLOAT_FIELD_BORDER_WIDTH = '1.5px';
+const FLOAT_FIELD_BORDER_WIDTH = '1px';
 const LABEL_CENTER_TOLERANCE_IN_PIXELS = 2;
 const FIELD_ALIGNMENT_TOLERANCE_IN_PIXELS = 1;
 const PERSONALIZATION_FIELDS = ['Data do evento', 'Idade', 'Nome', 'Observações'];

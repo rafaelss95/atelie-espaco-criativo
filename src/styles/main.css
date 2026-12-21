@@ -461,6 +461,10 @@ summary {
   font-family: var(--font-text);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .javascript [data-animate] {
   opacity: 1;
   transform: translate3d(-4.5rem, 0, 0);

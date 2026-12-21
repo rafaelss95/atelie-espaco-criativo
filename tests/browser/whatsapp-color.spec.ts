@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 const PAGE_PATHS = ['/', '/catalogo', '/produtos/lousa-magica'];
 const THEME_MODES = ['dark', 'light'];
 const WHATSAPP_BUTTON_SELECTOR =
-  '[data-kind="whatsapp"], a.button[data-slot="share"], .whatsapp-float';
+  '[data-kind="whatsapp"], a.button[data-part="share-link"], .whatsapp-float';
 const WHATSAPP_ICON_TOKEN = '--color-whatsapp-icon';
 const WHATSAPP_TOKEN = '--color-whatsapp';
 

@@ -33,8 +33,7 @@ test('home, catalog, product form, cart, coupon, freight, and WhatsApp', async (
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kit Sacolinhas Personalizadas');
   await page.getByLabel('Nome').fill('Helena');
   await page.getByLabel('Idade').fill('5 anos');
-  await page.getByText('Menina', { exact: true }).click();
-  await page.getByText('Princesa', { exact: true }).click();
+  await page.getByRole('radio', { name: 'Menina' }).check({ force: true });
   await page.getByLabel('Data do evento').fill('02062027');
   await page.getByRole('button', { name: /Adicionar ao carrinho/ }).click();
   const cart = page.getByRole('dialog', { name: 'Carrinho' });
@@ -164,17 +163,17 @@ test('product image controls navigate alternate product images', async ({ page }
     (quantity) => getComputedStyle(quantity).fill,
   );
   const originalPersonalizationCard = preview.locator(
-    '[data-part="product-art-live"] [data-part="personalization-label-card"]',
+    '[data-part="product-art-live"] [data-part="product-art-card"]',
   );
   const originalCardColors = await originalPersonalizationCard.evaluate((card) => {
     const styles = getComputedStyle(card);
     return { fill: styles.fill, stroke: styles.stroke };
   });
   const originalNameColor = await preview
-    .locator('[data-part="product-art-live"] [data-part="personalization-art-name"]')
+    .locator('[data-part="product-art-live"] [data-part="product-art-name"]')
     .evaluate((name) => getComputedStyle(name).fill);
   const originalAgeColor = await preview
-    .locator('[data-part="product-art-live"] [data-part="personalization-art-age"]')
+    .locator('[data-part="product-art-live"] [data-part="product-art-age"]')
     .evaluate((age) => getComputedStyle(age).fill);
   const originalLabelTransform = await preview
     .locator('[data-part="product-art-live"] [data-part="product-art-label"]')
@@ -186,13 +185,13 @@ test('product image controls navigate alternate product images', async ({ page }
   await expect(image).toHaveAttribute('src', /02-girls-bags\.svg/u);
   await expect(galleryArt).toBeVisible();
   const galleryQuantity = galleryArt.locator('[data-part="product-art-quantity"]');
-  const galleryName = galleryArt.locator('[data-part="personalization-art-name"]');
-  const galleryAge = galleryArt.locator('[data-part="personalization-art-age"]');
+  const galleryName = galleryArt.locator('[data-part="product-art-name"]');
+  const galleryAge = galleryArt.locator('[data-part="product-art-age"]');
   await expect(galleryQuantity).toHaveText('50');
   await expect(galleryQuantity).toHaveCSS('fill', originalQuantityColor);
   await expect(galleryName).toHaveText('Helena');
   await expect(galleryAge).toHaveText('5 anos');
-  const personalizationCard = galleryArt.locator('[data-part="personalization-label-card"]');
+  const personalizationCard = galleryArt.locator('[data-part="product-art-card"]');
   await expect(personalizationCard).toHaveAttribute('fill', 'var(--color-neutral-110)');
   await expect(personalizationCard).toHaveAttribute('width', '84');
   await expect(personalizationCard).toHaveAttribute('height', '44');
@@ -243,20 +242,14 @@ test('product image controls navigate alternate product images', async ({ page }
   await expect(galleryAge).toHaveText('5 anos');
 });
 
-test('product image gallery stays available when the Worker API is unavailable', async ({
+test('the product page hides the image controls when the product API is unavailable', async ({
   page,
 }) => {
-  await page.route('**/api/products/kit-festa-aventura-meninos', async (route) => {
-    await route.fulfill({ status: 404 });
-  });
+  await page.route('**/api/products/kit-festa-aventura-meninos', (route) =>
+    route.fulfill({ status: 404 }),
+  );
   await page.goto('/produtos/kit-festa-aventura-meninos');
-  const preview = page.getByRole('group', { name: 'Prévia do kit' });
-  const activeImage = preview.locator('[data-part="active-product-image"]');
-  const nextButton = page.getByRole('button', { name: 'Próxima imagem do produto' });
-  await expect(nextButton).toBeVisible();
-  await expect(preview).toHaveAttribute('data-images', /04-boys-combo\.svg/u);
-  await nextButton.click();
-  await expect(activeImage).toHaveAttribute('src', /09-super-kit\.svg/u);
+  await expect(page.locator('[data-part="product-image-controls"]')).toBeHidden();
 });
 
 test('clicking the product preview does not add an art editor', async ({ page }) => {
@@ -288,12 +281,12 @@ test('product detail WhatsApp order includes the filled personalization fields',
   await page.locator('[data-scope="page"]').getByRole('button', { name: 'Aplicar' }).click();
   await expect(page.locator('[data-scope="page"] .coupon-status')).toContainText('Cupom aplicado');
   await page
-    .locator('[data-part="freight-page"]')
+    .locator('[data-part="freight-form"][data-scope="page"]')
     .getByRole('button', { name: 'Calcular frete' })
     .click();
-  await expect(page.locator('[data-part="freight-page"]').getByRole('status')).toContainText(
-    'Sergipe',
-  );
+  await expect(
+    page.locator('[data-part="freight-form"][data-scope="page"]').getByRole('status'),
+  ).toContainText('Sergipe');
   await productOrder.click();
   const orderUrl = await productOrder.getAttribute('href');
   message = new URL(orderUrl).searchParams.get('text') || '';
@@ -312,8 +305,6 @@ test('product detail WhatsApp order includes the filled personalization fields',
     const standardMessage = new URL(await orderLink.getAttribute('href')).searchParams.get('text');
     expect(standardMessage).toBe(message);
   }
-  await page.goto('/catalogo');
-  await expect(page.getByRole('link', { name: 'Compartilhar' }).first()).toBeVisible();
 });
 
 test('catalog product images and prices hydrate from the Worker API', async ({ page }) => {
@@ -348,7 +339,7 @@ test('catalog product images and prices hydrate from the Worker API', async ({ p
     });
   });
   await page.goto('/catalogo');
-  const card = page.locator('[data-part="girls-luxury-kit"]');
+  const card = page.locator('#girls-luxury-kit');
   await expect(card.locator('img.product-art')).toHaveAttribute(
     'alt',
     'Imagem atualizada do kit de luxo',

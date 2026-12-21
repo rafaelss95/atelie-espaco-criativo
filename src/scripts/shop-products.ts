@@ -119,6 +119,7 @@ function showHighlights(products: ReadonlyArray<ProductApiRecord>): void {
     highlight.dataset.category = product.categoryId;
     image.src = assetPath(firstImage.src);
     image.alt = firstImage.alt;
+    image.hidden = false;
     title.textContent = product.title;
   }
 }

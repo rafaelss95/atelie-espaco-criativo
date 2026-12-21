@@ -1,0 +1,31 @@
+:root:has(.cart-panel[data-open]) .cart-edge {
+  transform: translate3d(0, -50%, 0);
+}
+
+:root:has(.cart-panel[data-closing]) .cart-edge {
+  transform: translate3d(var(--cart-panel-width), -50%, 0);
+}
+
+:root:has(.cart-panel[data-open]) .footer,
+:root:has(.cart-panel[data-closing]) .footer {
+  transform: translateY(100%);
+}
+
+:root[data-cart-lock] .float-navigation,
+:root[data-cart-lock] .whatsapp-float,
+:root[data-cart-lock] .float-catalog-call-to-action,
+:root[data-cart-lock] .to-top {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+[data-cart-fly] {
+  border-radius: 1.125rem;
+  box-shadow: var(--shadow-medium);
+  margin: 0;
+  object-fit: cover;
+  pointer-events: none;
+  position: fixed;
+  z-index: 80;
+}

@@ -15,6 +15,14 @@ import Section from "#components/Section.astro";
 import CatalogFilterBar from "#components/CatalogFilterBar.astro";
 import ToTopButton from "#components/ToTopButton.astro";
 import BackLink from "#components/BackLink.astro";
+
+const categoryIconKinds = [
+  "aniversario",
+  "batizado",
+  "cha-revelacao",
+  "kit-montagem",
+  "lembrancinhas",
+] as const;
 ---
 <ShopLayout
   canonical={copy.pages.catalog.canonical}
@@ -56,6 +64,11 @@ import BackLink from "#components/BackLink.astro";
             label={allFilterLabelWithCount(0)}
           />
         </template>
+        {categoryIconKinds.map((kind) => (
+          <template data-kind={kind} data-part="category-icon-template">
+            <CatalogFilterIcon kind={kind} />
+          </template>
+        ))}
       </CatalogFilterBar>
       <div class="products-grid" data-part="products-grid"></div>
       <template data-part="product-card-template">

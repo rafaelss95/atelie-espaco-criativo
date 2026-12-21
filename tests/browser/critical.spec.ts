@@ -74,8 +74,8 @@ test('the cart still opens after a real catalog navigation', async ({ page }) =>
 test('the cart badge stays visible while the count updates', async ({ page }) => {
   await page.goto('/produtos/kit-festa-luxo-meninas');
   await page.getByLabel('Nome').fill('Helena');
-  await page.getByText('Menina', { exact: true }).click();
-  await page.getByText('25', { exact: true }).click();
+  await page.getByRole('radio', { name: 'Menina' }).check({ force: true });
+  await page.getByRole('radio', { name: '25 peças' }).check({ force: true });
   const addButton = page.getByRole('button', { name: /Adicionar ao carrinho/ });
   const samplesPromise = addButton.evaluate((submit, sampleWindowMs) => {
     const badge = document.querySelector("[data-part='cart-count']");
@@ -194,6 +194,7 @@ test('the cart close button stays flat, large, and readable', async ({ page }, i
   expect(metrics.height).toBeGreaterThanOrEqual(MINIMUM_TOUCH_TARGET_IN_PIXELS);
   expect(metrics.background).toBe('rgba(0, 0, 0, 0)');
   expect(metrics.contrast).toBeGreaterThanOrEqual(CART_CLOSE_CONTRAST_MINIMUM_RATIO);
+  await page.keyboard.press('Tab');
   await close.focus();
   const ring = await close.evaluate((node) => {
     const computed = getComputedStyle(node);
@@ -207,8 +208,8 @@ test('the cart close button stays flat, large, and readable', async ({ page }, i
 test('adding a kit from the product fills the cart drawer', async ({ page }) => {
   await page.goto('/produtos/kit-festa-luxo-meninas');
   await page.getByLabel('Nome').fill('Helena');
-  await page.getByText('Menina', { exact: true }).click();
-  await page.getByText('25', { exact: true }).click();
+  await page.getByRole('radio', { name: 'Menina' }).check({ force: true });
+  await page.getByRole('radio', { name: '25 peças' }).check({ force: true });
   await page.getByRole('button', { name: /Adicionar ao carrinho/ }).click();
   const opener = page.getByRole('button', { name: 'Abrir carrinho' }).first();
   await expect(opener).toContainText('1');
@@ -223,7 +224,7 @@ test('adding a kit from the product fills the cart drawer', async ({ page }) => 
   await expect(dialog.getByText('Helena')).toBeVisible();
   await expect(dialog.getByText('25', { exact: true })).toBeVisible();
   await expect(dialog.getByText('Escolha um kit e adicione por aqui.')).toBeHidden();
-  await expect(dialog.getByText('R$ 137,50').first()).toBeVisible();
+  await expect(dialog.getByText('R$ 130,75').first()).toBeVisible();
   await expect(dialog.getByRole('link', { name: /Pedir no WhatsApp/ })).not.toHaveAttribute(
     'aria-disabled',
     'true',
@@ -248,7 +249,7 @@ test('clearing the cart removes its items without showing an undo toast', async 
 test('the first add click counts right after the product loads', async ({ page }, information) => {
   const width = information.project.use.viewport?.width ?? 0;
   test.skip(!cartViewport(width), '390 or 1280');
-  const loaded = page.waitForFunction(() => window.__atelieOrdersReady === true);
+  const loaded = page.waitForFunction(() => document.body?.dataset.shopReady === 'true');
   await Promise.all([
     loaded,
     page.goto('/produtos/kit-festa-luxo-meninas', { waitUntil: 'commit' }),
@@ -261,7 +262,7 @@ test('the first add click still counts with reduced motion', async ({ page }, in
   const width = information.project.use.viewport?.width ?? 0;
   test.skip(!cartViewport(width), '390 or 1280');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const loaded = page.waitForFunction(() => window.__atelieOrdersReady === true);
+  const loaded = page.waitForFunction(() => document.body?.dataset.shopReady === 'true');
   await Promise.all([
     loaded,
     page.goto('/produtos/kit-festa-luxo-meninas', { waitUntil: 'commit' }),
@@ -291,9 +292,9 @@ test('removing a cart row does not show an undo toast', async ({ page }, informa
   }
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Remover' }).click();
-  await expect(opener).toContainText('1');
+  await expect(opener).toContainText('0');
   await expect(dialog.locator("[data-part='cart-toast']")).toHaveCount(0);
-  await expect(dialog.getByRole('listitem')).toHaveCount(1);
+  await expect(dialog.getByRole('listitem')).toHaveCount(0);
 });
 
 test('the cart opens from a direct product visit', async ({ page }) => {

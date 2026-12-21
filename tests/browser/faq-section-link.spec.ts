@@ -50,8 +50,7 @@ for (const width of [PHONE_WIDTH_IN_PIXELS, DESKTOP_WIDTH_IN_PIXELS]) {
           );
         })
         .toBe(true);
-      const position = await readFaqPosition(page);
-      expect(position.active).toContain(FAQ_LINK_LABEL);
+      await expect.poll(async () => (await readFaqPosition(page)).active).toContain(FAQ_LINK_LABEL);
     });
   }
 }

@@ -3,7 +3,13 @@ import type { Shop } from '#shop/shop-state.ts';
 import { openCart } from '#shop/shop-cart-panel.ts';
 import { addKit } from '#shop/shop-cart-store.ts';
 import { assetPath, bump } from '#shop/shop-cart-view.ts';
-import { fieldValue, findPart, findParts, prefersReducedMotion } from '#shop/shop-elements.ts';
+import {
+  fieldValue,
+  findPart,
+  findParts,
+  prefersReducedMotion,
+  closestPart,
+} from '#shop/shop-elements.ts';
 import { piecePrice, syncCouponDeals, syncPriceOffers } from '#shop/shop-price-offers.ts';
 import { formatReais } from '#shop/shop-prices.ts';
 import { scheduleProductArt } from '#shop/shop-product-art.ts';
@@ -49,19 +55,18 @@ export function startBuyButtons(shop: Shop): void {
       { signal },
     );
   }
-  for (const card of findParts('product-card', HTMLElement)) {
-    card.addEventListener(
-      'click',
-      (event) => {
-        const isControl =
-          event.target instanceof Element && event.target.closest('button, a') != null;
-        if (!isControl && card.dataset.page != null) {
-          location.href = card.dataset.page;
-        }
-      },
-      { signal },
-    );
-  }
+  findPart('products-grid', HTMLElement)?.addEventListener(
+    'click',
+    (event) => {
+      const card = closestPart(event.target, 'product-card', HTMLElement);
+      const isControl =
+        event.target instanceof Element && event.target.closest('button, a') != null;
+      if (!isControl && card?.dataset.page != null) {
+        location.href = card.dataset.page;
+      }
+    },
+    { signal },
+  );
   scheduleProductArt(shop);
 }
 

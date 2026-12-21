@@ -17,9 +17,9 @@ export async function hydrateProductPage(shop: Shop): Promise<void> {
   if (stage == null) {
     return;
   }
-  const routeSlug =
-    stage.dataset.productRouteSlug ??
-    (location.pathname.split('/').at(-1) ?? '').replace(HTML_SUFFIX_PATTERN, '');
+  const savedSlug = stage.dataset.productRouteSlug ?? '';
+  const pathSlug = (location.pathname.split('/').at(-1) ?? '').replace(HTML_SUFFIX_PATTERN, '');
+  const routeSlug = savedSlug.length > 0 ? savedSlug : pathSlug;
   const [product, promotionRules] = await Promise.all([
     getProductFromApi(routeSlug),
     getPromotionRulesFromApi(),
@@ -163,6 +163,8 @@ async function swapImages(
   if (active == null || next == null) {
     return false;
   }
+  next.hidden = false;
+  next.loading = 'eager';
   next.removeAttribute('sizes');
   next.removeAttribute('srcset');
   next.src = assetPath(selected.src);
@@ -175,7 +177,6 @@ async function swapImages(
   next.dataset.part = 'active-product-image';
   active.setAttribute('aria-hidden', 'true');
   next.removeAttribute('aria-hidden');
-  next.hidden = false;
   stage.dataset.imageIndex = String(index);
   await new Promise<void>((resolve) => {
     const finish = (): void => {

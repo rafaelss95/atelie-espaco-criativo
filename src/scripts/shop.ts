@@ -90,6 +90,7 @@ function startPage(signal: AbortSignal): void {
   renderCart(shop);
   refreshOrderLinks(shop);
   enableCheckoutButtons(shop);
+  document.body.dataset.shopReady = 'true';
   void restoreCoupon(shop);
   void hydrateCatalogProducts(shop);
   void hydrateProductPage(shop);

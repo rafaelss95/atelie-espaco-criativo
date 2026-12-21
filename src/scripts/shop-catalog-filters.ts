@@ -57,6 +57,14 @@ export async function hydrateCategories(): Promise<void> {
     if (label != null) {
       label.textContent = category.label;
     }
+    const icon = document
+      .querySelector<HTMLTemplateElement>(
+        `template[data-part="category-icon-template"][data-kind="${CSS.escape(category.id)}"]`,
+      )
+      ?.content.firstElementChild?.cloneNode(true);
+    if (icon != null) {
+      findPart('pill-icon', HTMLElement, filter)?.replaceWith(icon);
+    }
     return [filter];
   });
   for (const filter of document.querySelectorAll(

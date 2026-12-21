@@ -162,6 +162,10 @@ class Handler(SimpleHTTPRequestHandler):
         self._send_html(body, 200)
 
     def do_POST(self):
+        if self.path == "/api/shipping-quotes":
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            self._send_json([{"price": "18.90"}, {"price": "27.50"}], 200)
+            return
         if self.path != "/api/coupons":
             self.send_error(404)
             return
