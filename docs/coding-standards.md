@@ -10,13 +10,11 @@ Text shown to shoppers is Brazilian Portuguese and lives in `source/copy.ts`. Ev
 
 ## Style sheets
 
-The site uses one font, read from a CSS variable.
-
-Every button presses with the same animation.
+The whole site uses one font family.
 
 ## Verification
 
-Run `pnpm run check` before handing off a change.
+Run `pnpm run check` before handing off a change. It runs `toolkit check`.
 
 ## Dependencies
 
