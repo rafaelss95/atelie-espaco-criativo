@@ -7,7 +7,6 @@
       "#pages/*": ["./src/pages/*"],
       "#scripts/*": ["./scripts/*"],
       "#shop/*": ["./src/scripts/*"],
-      "#site/*": ["./site/*"],
       "#source/*": ["./source/*"],
       "#styles/*": ["./src/styles/*"],
       "#tests/*": ["./tests/*"],

@@ -23,7 +23,6 @@
     "#pages/*": "./src/pages/*",
     "#scripts/*": "./scripts/*",
     "#shop/*": "./src/scripts/*",
-    "#site/*": "./site/*",
     "#source/*": "./source/*",
     "#styles/*": "./src/styles/*",
     "#tests/*": "./tests/*",
@@ -46,7 +45,7 @@
     "prepare": "toolkit hooks",
     "preview": "astro preview",
     "test": "vitest run --coverage",
-    "test:browser": "playwright test --config site/playwright.config.js"
+    "test:browser": "playwright test"
   },
   "type": "module",
   "version": "0.1.0"

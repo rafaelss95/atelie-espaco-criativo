@@ -6,4 +6,5 @@
 coverage/
 dist/
 node_modules/
-site/tests/artifacts/videos/
+playwright-report/
+test-results/
