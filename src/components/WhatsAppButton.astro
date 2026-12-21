@@ -16,6 +16,7 @@ type WhatsAppButtonProperties = {
 
 const { href, layout, partId, slotName } =
   Astro.props as WhatsAppButtonProperties;
+const isFloating = layout === WhatsAppButtonLayoutType.FLOATING;
 const buttonLayouts = {
   [WhatsAppButtonLayoutType.COMPACT]: null,
   [WhatsAppButtonLayoutType.DOCK]: ButtonLayout.DOCK,
@@ -46,23 +47,23 @@ const buttonLayouts = {
     rel="noopener"
     target="_blank"
   >
-    <span class="whats-app-button-icon" data-layout={layout}>
+    <span class="whats-app-button-icon" data-floating={isFloating}>
       <WhatsAppIcon />
     </span>
-    <span class="whats-app-button-label" data-layout={layout}>
+    <span class="whats-app-button-label" data-floating={isFloating}>
       {copy.text.orderOnWhatsAppLabel}
     </span>
   </Button>
 )}
 <style>
-  .whats-app-button-icon[data-layout='floating'] {
+  .whats-app-button-icon[data-floating='true'] {
     left: var(--floating-icon-left);
     position: absolute;
     top: 50%;
     transform: translate(var(--floating-icon-shift), -50%);
   }
 
-  .whats-app-button-label[data-layout='floating'] {
+  .whats-app-button-label[data-floating='true'] {
     opacity: var(--floating-label-opacity);
     transition: opacity var(--duration-200) ease;
   }

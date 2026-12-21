@@ -21,7 +21,6 @@
   --color-control-text: var(--color-neutral-370);
   --color-hero-mark: linear-gradient(180deg, transparent 62%, var(--color-rose-210) 62%);
   --color-pill: var(--color-neutral-100);
-  --color-rose-530: #a83359;
   --color-surface: var(--color-neutral-100);
   --color-surface-rose: var(--color-rose-170);
   --color-text: var(--color-neutral-370);
@@ -136,6 +135,7 @@
   --color-rose-470: #d64d79;
   --color-rose-500: #c43b68;
   --color-rose-510: #c23a68;
+  --color-rose-530: #a83359;
   --color-rose-580: #4a2834;
   --color-rose-600-alpha-78: rgb(28 12 20 / 78%);
   --color-rose-620-alpha-42: rgb(32 18 24 / 42%);
@@ -217,7 +217,6 @@
   --color-control-text: var(--color-rose-120);
   --color-hero-mark: linear-gradient(180deg, transparent 62%, var(--color-rose-580) 62%);
   --color-pill: var(--color-surface-rose);
-  --color-rose-530: var(--color-rose-420);
   --color-surface: var(--color-neutral-380);
   --color-surface-rose: var(--color-neutral-300);
   --color-text: var(--color-rose-190);
