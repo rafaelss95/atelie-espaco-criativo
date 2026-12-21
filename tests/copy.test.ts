@@ -15,3 +15,8 @@ test("formats copy templates with named parameters", () => {
   expect(formatCopyText("{count} {unit}: {count}", { count: 5, unit: "peças" })).toBe("5 peças: 5");
   expect(formatCopyText("No parameters", {})).toBe("No parameters");
 });
+
+test("keeps a placeholder that has no parameter", () => {
+  const template: string = "Olá, {name}";
+  expect(formatCopyText(template, {})).toBe("Olá, {name}");
+});

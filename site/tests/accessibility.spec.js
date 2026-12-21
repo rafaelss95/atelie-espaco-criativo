@@ -8,7 +8,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 require("tsx/cjs/api").register();
 const sourceRoot = path.join(__dirname, "..", "..");
-const { isHtmlFile } = require(path.join(sourceRoot, "source/checks/file-kinds.ts"));
 const root = path.join(sourceRoot, "dist");
 
 function selected(information) {
@@ -19,7 +18,7 @@ function selected(information) {
 function pageList() {
   const products = fs
     .readdirSync(path.join(root, "produtos"))
-    .filter((name) => isHtmlFile(name))
+    .filter((name) => name.endsWith(".html"))
     .map((name) => `/produtos/${name}`);
   return ["/", "/catalogo", "/404.html", ...products];
 }

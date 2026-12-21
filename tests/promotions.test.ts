@@ -62,6 +62,49 @@ test("loads promotion rules from the API and rejects invalid records", async () 
   await expect(getPromotionRulesFromApi()).resolves.toEqual([]);
 });
 
+test("ignores an answer of the API that is not a list of valid rules", async () => {
+  const scopes = [
+    { kind: PromotionScopeKind.ALL_EXCEPT },
+    { kind: PromotionScopeKind.CATEGORIES },
+    { kind: PromotionScopeKind.ONLY },
+    { kind: "everything" },
+    null,
+  ];
+  const records = [
+    null,
+    "rule",
+    ...scopes.map((scope) => ({ id: "rule", scope, type: PromotionRuleType.PERCENTAGE, value: 5 })),
+  ];
+  vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(Response.json({ promotions: records })));
+  await expect(getPromotionRulesFromApi()).resolves.toEqual([]);
+  vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(Response.json({ promotions: {} })));
+  await expect(getPromotionRulesFromApi()).resolves.toEqual([]);
+  vi.stubGlobal(
+    "fetch",
+    vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 500 })),
+  );
+  await expect(getPromotionRulesFromApi()).resolves.toEqual([]);
+  vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockRejectedValue(new TypeError("Offline.")));
+  await expect(getPromotionRulesFromApi()).resolves.toEqual([]);
+});
+
+test("keeps a rule whose window dates cannot be read", () => {
+  const rule: PromotionRule = {
+    endsAt: "someday",
+    id: "unreadable-window",
+    scope: { kind: PromotionScopeKind.ALL },
+    startsAt: "soon",
+    type: PromotionRuleType.PERCENTAGE,
+    value: TEN_PERCENT,
+  };
+  expect(resolveProductPrice(piggy, [rule], SAMPLE_DATE).appliedRule).toBe(rule);
+});
+
+test("skips a cart line without its product", () => {
+  const line = { baseUnitPriceInReais: FIVE_AND_HALF_IN_REAIS, lineQuantity: ONE_LINE_QUANTITY, pieces: 1 };
+  expect(cartTotalInReais([line, line], [], [piggy], SAMPLE_DATE)).toBe(FIVE_AND_HALF_IN_REAIS);
+});
+
 test("applies a promotion record supplied by the data source", () => {
   const rules: PromotionRule[] = [
     {

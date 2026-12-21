@@ -1,17 +1,17 @@
 ## What changed
 
-One or two sentences. The title should be a Conventional Commit.
+One or two sentences. The title is a Conventional Commit.
+
+## Screenshots or videos
+
+Required when the change affects the interface. Show before and after, on the phone and on the desktop, in each theme the change touches. Use a video or a GIF for motion, a tap, or a flow across screens. Link the committed screenshots, or drag the files into this box. Write "No visible change" when nothing on screen changes.
+
+| Before | After |
+| ------ | ----- |
+|        |       |
 
 ## Checks
 
-- [ ] `npm run lint`
-- [ ] `npm run format:check`
-- [ ] `npm run typecheck`
-- [ ] `npm run test`
-- [ ] `npm run check:sorted`
-- [ ] `npm run check:source`
-
-## Notes
-
-- The shop pages are an Astro app in this repository.
-- A merge to main publishes the site via Cloudflare Workers Builds.
+- [ ] The check of the project passes
+- [ ] Browser check of the changed pages, when the change is visible
+- [ ] Screenshots or a video above, when the change is visible

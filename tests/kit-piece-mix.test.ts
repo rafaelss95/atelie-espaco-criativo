@@ -29,6 +29,9 @@ const TIE_BREAK_MIX: ProductPieceMix = {
   ],
   referenceTotal: 2,
 };
+const UNWEIGHTED_MIX: ProductPieceMix = {
+  parts: [{ pluralName: "Peças", singularName: "Peça", weight: 1 }],
+};
 const BAPTISM_QUANTITY = 10;
 const EXPECTED_BAPTISM_FIRST_PART = 4;
 const EXPECTED_BAPTISM_OTHER_PART = 3;
@@ -62,4 +65,13 @@ test("breaks largest-remainder ties by part order", () => {
     TIE_BREAK_FIRST_PART,
     TIE_BREAK_SECOND_PART,
   ]);
+});
+
+test("a mix without parts or reference total splits nothing", () => {
+  expect(splitLargestRemainder(BAPTISM_QUANTITY, EASY_ASSEMBLY_MIX)).toEqual([]);
+  expect(splitLargestRemainder(BAPTISM_QUANTITY, UNWEIGHTED_MIX)).toEqual([]);
+});
+
+test("a mix without assembly text has no assembly division", () => {
+  expect(easyAssemblyDivision(EASY_ASSEMBLY_QUANTITY, BAPTISM_MIX)).toBe("");
 });

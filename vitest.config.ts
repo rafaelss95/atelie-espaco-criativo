@@ -11,6 +11,7 @@ export default defineConfig({
         "source/button-layout.ts",
         "source/button.ts",
         "source/card.ts",
+        "source/choice-tone.ts",
         "source/field-action-row.ts",
         "source/heading-level.ts",
         "source/icon-button.ts",

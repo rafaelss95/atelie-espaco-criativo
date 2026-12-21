@@ -3,16 +3,11 @@
     "@astrojs/compiler-rs": "0.5.3",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.49.1",
+    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#18c2f9efc7693e71a2a0b5b458395639e64ca470",
     "@types/node": "22.20.7",
     "@vitest/coverage-v8": "5.1.2",
     "astro": "7.4.14",
-    "html-validate": "11.25.0",
-    "knip": "6.52.0",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
     "postcss-custom-media": "12.0.4",
-    "prettier": "3.10.2",
-    "prettier-plugin-astro": "1.1.2",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.1.2",
@@ -36,26 +31,22 @@
     "#worker/*": "./src/worker/*"
   },
   "name": "atelie-espaco-criativo",
+  "packageManager": "pnpm@10.28.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
   "private": true,
   "scripts": {
     "build": "astro build",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm run check:sorted && npm run check:line-endings && npm run check:source && npm run check:documents && npm run test && npm run check:commits",
-    "check:commit-title": "tsx scripts/check-commit-message.ts",
-    "check:commits": "tsx scripts/check-commit-range.ts",
-    "check:dead-code": "knip --reporter compact",
-    "check:documents": "npm run build && tsx scripts/check-documents.ts",
-    "check:line-endings": "tsx scripts/check-line-endings.ts",
-    "check:sorted": "tsx scripts/check-sorted.ts",
-    "check:source": "tsx scripts/check-source-rules.ts",
+    "check": "pnpm run test && toolkit check",
     "dev": "astro dev",
-    "format": "oxfmt && tsx scripts/format-astro.ts && tsx scripts/strip-function-blank-lines.ts",
-    "format:check": "oxfmt --check && tsx scripts/format-astro.ts --check && tsx scripts/strip-function-blank-lines.ts --check",
-    "lint": "oxlint",
+    "format": "toolkit format",
+    "prepare": "toolkit hooks",
     "preview": "astro preview",
     "test": "vitest run --coverage",
-    "test:browser": "playwright test --config site/playwright.config.js",
-    "typecheck": "tsc --noEmit && tsx scripts/check-src-types.ts && tsx scripts/check-shop-copy-keys.ts",
-    "verify": "npm run check && npm run test:browser"
+    "test:browser": "playwright test --config site/playwright.config.js"
   },
   "type": "module",
   "version": "0.1.0"
