@@ -23,7 +23,7 @@ test('the missing page centers its content and keeps the site chrome', async ({ 
     return { bottom: rect.bottom, top: rect.top };
   });
   const illustrationTop = await page
-    .getByRole('img', { name: 'Ilustração de uma folha com lupa e estrelas' })
+    .getByRole('img', { name: 'Ilustração de uma folha com lupa' })
     .evaluate((illustration) => illustration.getBoundingClientRect().top);
   const actionsBottom = await page
     .getByRole('link', { name: 'Ver catálogo completo' })

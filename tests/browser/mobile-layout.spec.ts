@@ -173,7 +173,7 @@ async function floatingBoxes(page) {
 
 async function expectFloatingCart(page) {
   const boxes = await floatingBoxes(page);
-  const cart = boxes.find((box) => box.name === OPEN_CART_LABEL);
+  const cart = boxes.find((box) => box.name === 'Carrinho');
   const view = page.viewportSize();
   expect(cart).toBeTruthy();
   expect(
@@ -301,6 +301,10 @@ test('the floating WhatsApp icon stays centered on phone widths @mobile-layout',
   await page.goto('/');
   const whatsapp = page.getByRole('link', { name: 'Pedir no WhatsApp' }).last();
   const buttonBox = await whatsapp.boundingBox();
+  await expect(whatsapp.getByText('Pedir no WhatsApp', { exact: true })).toHaveCSS('opacity', '1');
+  await whatsapp.evaluate((link) =>
+    Promise.all(link.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+  );
   const iconBox = await whatsapp.locator('svg').boundingBox();
   const buttonCenter = buttonBox.x + buttonBox.width / CENTER_DIVISOR;
   const iconCenter = iconBox.x + iconBox.width / CENTER_DIVISOR;
@@ -317,6 +321,10 @@ test('the floating WhatsApp icon stays beside its label on hover @mobile-layout'
   const whatsapp = page.getByRole('link', { name: 'Pedir no WhatsApp' }).last();
   await whatsapp.hover();
   const buttonBox = await whatsapp.boundingBox();
+  await expect(whatsapp.getByText('Pedir no WhatsApp', { exact: true })).toHaveCSS('opacity', '1');
+  await whatsapp.evaluate((link) =>
+    Promise.all(link.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+  );
   const iconBox = await whatsapp.locator('svg').boundingBox();
   const labelBox = await whatsapp.getByText('Pedir no WhatsApp', { exact: true }).boundingBox();
   expect(iconBox.x).toBeGreaterThanOrEqual(buttonBox.x);

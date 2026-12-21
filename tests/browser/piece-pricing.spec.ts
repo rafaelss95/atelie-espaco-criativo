@@ -9,8 +9,8 @@ test.describe('per-piece pricing', () => {
     await page.goto('/produtos/cofrinho');
     await page
       .getByRole('group', { name: 'Quantidade de peças' })
-      .getByText('25', { exact: true })
-      .click();
+      .getByRole('radio', { name: '25 peças' })
+      .press('Space');
     await expect(
       page.getByText(`Total: ${COFRINHO_TOTAL_AT_TWENTY_FIVE} para 25 peças`),
     ).toBeVisible();
