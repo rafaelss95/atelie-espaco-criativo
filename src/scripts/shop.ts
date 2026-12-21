@@ -35,6 +35,7 @@ function bootShop(): void {
   bootedBody = document.body;
   session?.abort();
   session = new AbortController();
+  showWebFont();
   keepOneCartPanel();
   startPage(session.signal);
 }
@@ -52,6 +53,10 @@ function keepOneCartPanel(): void {
   if (kept != null && kept.parentElement !== document.documentElement) {
     document.documentElement.append(kept);
   }
+}
+
+function showWebFont(): void {
+  findPart('font-stylesheet', HTMLLinkElement)?.setAttribute('media', 'all');
 }
 
 function startPage(signal: AbortSignal): void {
