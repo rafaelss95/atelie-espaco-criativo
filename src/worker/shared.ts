@@ -1,3 +1,5 @@
+import { HttpStatusCode } from '#source/http-status-code.ts';
+
 export function decodedPath(path: string): string | null {
   try {
     return decodeURIComponent(path);
@@ -8,6 +10,23 @@ export function decodedPath(path: string): string | null {
 
 export function jsonResponse(body: unknown, status: number): Response {
   return Response.json(body, { headers: { 'Cache-Control': 'no-store' }, status });
+}
+
+export async function postedPayload<T>(
+  request: Request,
+  isExpected: (value: unknown) => value is T,
+  error: string,
+): Promise<Response | T> {
+  if (request.method !== 'POST') {
+    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
+  }
+  let payload: unknown = null;
+  try {
+    payload = await request.json();
+  } catch {
+    return jsonResponse({ error: 'invalid_json' }, HttpStatusCode.BAD_REQUEST);
+  }
+  return isExpected(payload) ? payload : jsonResponse({ error }, HttpStatusCode.BAD_REQUEST);
 }
 
 export function productJsonResponse(body: unknown, status: number): Response {

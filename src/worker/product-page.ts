@@ -6,7 +6,6 @@ import { findProductRow } from '#worker/products.ts';
 import { decodedPath, jsonResponse } from '#worker/shared.ts';
 
 export const PRODUCT_PAGES_PATH = '/produtos/';
-
 const htmlEntityByCharacter: ReadonlyMap<string, string> = new Map([
   ['"', '&quot;'],
   ['&', '&amp;'],

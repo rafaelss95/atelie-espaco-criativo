@@ -4,7 +4,6 @@ import { productDatabaseRecord } from '#worker/product-row.ts';
 import { decodedPath, productJsonResponse } from '#worker/shared.ts';
 
 export const PRODUCTS_API_PATH = '/api/products';
-
 const PRODUCT_COLUMNS =
   'id, route_slug, category_id, page_path, title, description, includes, finishing, differential, piece_price_in_reais, weight_in_grams_per_piece, dimensions_json, images_json, piece_mix_json, is_featured';
 

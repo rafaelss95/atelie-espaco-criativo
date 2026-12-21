@@ -5,7 +5,7 @@ import { isListOf, isPayload } from '#source/api-payload.ts';
 import { HttpStatusCode } from '#source/http-status-code.ts';
 import { MELHOR_ENVIO_USER_AGENT, melhorEnvioUrl, tokenStore } from '#worker/melhor-envio.ts';
 import { productDimensions } from '#worker/product-row.ts';
-import { jsonResponse } from '#worker/shared.ts';
+import { jsonResponse, postedPayload } from '#worker/shared.ts';
 import { isMelhorEnvioToken } from '#worker/shipping-token.ts';
 
 const GRAMS_PER_KILOGRAM = 1000;
@@ -18,17 +18,9 @@ export async function calculateShipping(
   request: Request,
   environment: WorkerEnvironment,
 ): Promise<Response> {
-  if (request.method !== 'POST') {
-    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
-  }
-  let payload: unknown = null;
-  try {
-    payload = await request.json();
-  } catch {
-    return jsonResponse({ error: 'invalid_json' }, HttpStatusCode.BAD_REQUEST);
-  }
-  if (!isShippingQuoteRequest(payload)) {
-    return jsonResponse({ error: 'invalid_shipping_request' }, HttpStatusCode.BAD_REQUEST);
+  const payload = await postedPayload(request, isShippingQuoteRequest, 'invalid_shipping_request');
+  if (payload instanceof Response) {
+    return payload;
   }
   const { PRODUCT_DATABASE: database, STORE_ORIGIN_POSTAL_CODE: origin } = environment;
   if (environment.SHIPPING_MEASURES_CONFIRMED !== 'true' || !isPostalCode(origin)) {

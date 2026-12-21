@@ -2,27 +2,18 @@ import type { DatabaseRow, WorkerEnvironment } from '#worker/shared.ts';
 import { isPayload } from '#source/api-payload.ts';
 import { normalizedCouponCode } from '#source/coupon.ts';
 import { HttpStatusCode } from '#source/http-status-code.ts';
-import { jsonResponse } from '#worker/shared.ts';
+import { jsonResponse, postedPayload } from '#worker/shared.ts';
 
 export const COUPON_LOOKUP_PATH = '/api/coupons';
-
 const MAXIMUM_COUPON_CODE_LENGTH = 64;
 
 export async function lookupCoupon(
   request: Request,
   environment: WorkerEnvironment,
 ): Promise<Response> {
-  if (request.method !== 'POST') {
-    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
-  }
-  let payload: unknown = null;
-  try {
-    payload = await request.json();
-  } catch {
-    return jsonResponse({ error: 'invalid_json' }, HttpStatusCode.BAD_REQUEST);
-  }
-  if (!isCouponLookupRequest(payload)) {
-    return jsonResponse({ error: 'invalid_coupon_request' }, HttpStatusCode.BAD_REQUEST);
+  const payload = await postedPayload(request, isCouponLookupRequest, 'invalid_coupon_request');
+  if (payload instanceof Response) {
+    return payload;
   }
   const coupon = await couponByCode(normalizedCouponCode(payload.code), environment);
   return jsonResponse({ coupon }, HttpStatusCode.OK);
