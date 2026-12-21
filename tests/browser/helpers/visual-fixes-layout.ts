@@ -122,20 +122,9 @@ export function cartDrawerLayoutMetrics(options) {
   };
 }
 
-export function mainHorizontalOverflow() {
+export function mainHorizontalOverflow(): number {
   const main = document.querySelector('main');
-  if (!main) {
-    return 0;
-  }
-  const bounds = main.getBoundingClientRect();
-  let maxRight = bounds.left;
-  for (const node of main.querySelectorAll('*')) {
-    const box = node.getBoundingClientRect();
-    if (box.width > 0) {
-      maxRight = Math.max(maxRight, box.right);
-    }
-  }
-  return maxRight - bounds.right;
+  return main == null ? 0 : main.scrollWidth - main.clientWidth;
 }
 
 export function headerStoreNameLayout1280(options) {

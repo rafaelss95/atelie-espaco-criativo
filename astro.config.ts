@@ -1,5 +1,13 @@
 import { defineConfig } from 'astro/config';
 import postcssCustomMedia from 'postcss-custom-media';
+import { HttpStatusCode } from './source/http-status-code.ts';
+
+const PRODUCT_PAGES_PATH = '/produtos/';
+const TEMPLATE_PATH = '/produtos/_modelo';
+const errorByApiPath = new Map([
+  ['/api/coupons', 'coupon_database_unavailable'],
+  ['/api/shipping-quotes', 'shipping_not_configured'],
+]);
 
 export default defineConfig({
   build: { format: 'file' },
@@ -12,48 +20,38 @@ export default defineConfig({
       {
         configureServer(server) {
           server.middlewares.use((request, _response, next) => {
-            const requestUrl = new URL(request.url ?? '/', 'http://localhost');
-            if (
-              requestUrl.pathname.startsWith('/produtos/') &&
-              requestUrl.pathname !== '/produtos/_modelo'
-            ) {
-              const routeSlug = requestUrl.pathname
-                .slice('/produtos/'.length)
-                .replace(/\.html$/u, '');
-              requestUrl.pathname = '/produtos/_modelo';
-              requestUrl.searchParams.set('product-slug', routeSlug);
-              request.url = `${requestUrl.pathname}${requestUrl.search}`;
-            }
+            Object.assign(request, { url: templateAddress(request.url ?? '/') });
             next();
           });
-          server.middlewares.use('/api/coupons', (request, response) => {
-            if (request.method !== 'POST') {
-              response.statusCode = 405;
-              response.setHeader('Allow', 'POST');
-              response.setHeader('Content-Type', 'application/json; charset=utf-8');
-              response.end(JSON.stringify({ error: 'method_not_allowed' }));
-              return;
-            }
-            response.statusCode = 503;
-            response.setHeader('Cache-Control', 'no-store');
-            response.setHeader('Content-Type', 'application/json; charset=utf-8');
-            response.end(JSON.stringify({ error: 'coupon_database_unavailable' }));
-          });
-          server.middlewares.use('/api/shipping-quotes', (request, response) => {
-            response.setHeader('Cache-Control', 'no-store');
-            response.setHeader('Content-Type', 'application/json; charset=utf-8');
-            if (request.method !== 'POST') {
-              response.statusCode = 405;
-              response.setHeader('Allow', 'POST');
-              response.end(JSON.stringify({ error: 'method_not_allowed' }));
-              return;
-            }
-            response.statusCode = 503;
-            response.end(JSON.stringify({ error: 'shipping_not_configured' }));
-          });
+          for (const [path, error] of errorByApiPath) {
+            server.middlewares.use(path, (request, response) => {
+              const isPost = request.method === 'POST';
+              response.writeHead(
+                isPost ? HttpStatusCode.SERVICE_UNAVAILABLE : HttpStatusCode.METHOD_NOT_ALLOWED,
+                {
+                  'Cache-Control': 'no-store',
+                  'Content-Type': 'application/json; charset=utf-8',
+                  ...(isPost ? {} : { Allow: 'POST' }),
+                },
+              );
+              response.end(JSON.stringify({ error: isPost ? error : 'method_not_allowed' }));
+            });
+          }
         },
-        name: 'local-coupon-api',
+        name: 'local-api',
       },
     ],
   },
 });
+
+function templateAddress(address: string): string {
+  const url = new URL(address, 'http://localhost');
+  if (!url.pathname.startsWith(PRODUCT_PAGES_PATH) || url.pathname === TEMPLATE_PATH) {
+    return address;
+  }
+  url.searchParams.set(
+    'product-slug',
+    url.pathname.slice(PRODUCT_PAGES_PATH.length).replace(/\.html$/u, ''),
+  );
+  return `${TEMPLATE_PATH}${url.search}`;
+}

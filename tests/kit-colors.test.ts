@@ -9,13 +9,19 @@ import {
 
 const BLUE_HUE_IN_DEGREES = 210;
 const HUE_TOLERANCE_IN_DEGREES = 1;
+const HIGHEST_CHANNEL = 255;
+const MIDDLE_GRAY_CHANNEL = 128;
 const PINK_SHIFTED_HUE_IN_DEGREES = 212;
 
 test('converts a color to hue, saturation and lightness and back', () => {
   for (const hex of ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#00ffff', '#ff00ff', '#336699']) {
     expect(hexFromHsl(hslFromHex(hex))).toBe(hex);
   }
-  expect(hslFromHex('#808080')).toStrictEqual({ hue: 0, lightness: 128 / 255, saturation: 0 });
+  expect(hslFromHex('#808080')).toStrictEqual({
+    hue: 0,
+    lightness: MIDDLE_GRAY_CHANNEL / HIGHEST_CHANNEL,
+    saturation: 0,
+  });
   expect(hslFromHex('var(--color)')).toStrictEqual({ hue: 0, lightness: 0, saturation: 0 });
 });
 
@@ -38,7 +44,8 @@ test('washes a background stop with the hue of the chosen background', () => {
   expect(hueDistance(washedStopColor('#ffccdd', background), background.hue)).toBeLessThan(
     HUE_TOLERANCE_IN_DEGREES,
   );
-  expect(hslFromHex(washedStopColor('#ffccdd', hslFromHex('#808080'))).saturation).toBeCloseTo(1);
+  const grayWash = washedStopColor('#ffccdd', hslFromHex('#808080'));
+  expect(hslFromHex(grayWash).saturation).toBeCloseTo(1);
 });
 
 function hueDistance(hex: string, hue: number): number {

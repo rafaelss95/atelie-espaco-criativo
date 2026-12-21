@@ -1,10 +1,16 @@
 import { expect, test } from 'vitest';
-import type { ProductApiRecord } from '#source/product-repository.ts';
-import type { ProductDatabase, WorkerEnvironment } from '#worker';
+import type { WorkerEnvironment } from '#worker';
 import { HttpStatusCode } from '#source/http-status-code.ts';
+import {
+  API_ORIGIN,
+  fakeDatabase,
+  fakeEnvironment,
+  getRequest,
+} from '#tests/worker-environment.ts';
 import worker from '#worker';
 
-const API_ORIGIN = 'https://atelie.test';
+const PAGE_TEMPLATE =
+  '<!doctype html><html><head><title>Product</title><meta content="Product" name="description"/><link href="/template" rel="canonical"/><meta content="noindex" name="robots"/></head><body><figure data-product-route-slug=""></figure></body></html>';
 const PRODUCT_ROW = {
   category_id: 'aniversario',
   description: 'A personalized party product.',
@@ -26,89 +32,69 @@ const PRODUCT_ROW = {
   title: 'Luxury Party Kit',
   weight_in_grams_per_piece: 55,
 };
-const MINIMUM_GALLERY_IMAGE_COUNT = 3;
-const MAXIMUM_GALLERY_IMAGE_COUNT = 6;
-
-type ProductDetailResponse = { product: ProductApiRecord };
-type ProductListResponse = Record<'products', ProductApiRecord[]>;
+const PRODUCT = {
+  categoryId: 'aniversario',
+  description: 'A personalized party product.',
+  differential: 'Personalized with a name and theme.',
+  dimensionsInCentimeters: { height: 15, length: 10, width: 2 },
+  finishing: 'Satin bow.',
+  id: 'girlsLuxuryKit',
+  images: [
+    { alt: 'Front view', src: '/assets/products/01-girls-luxury-kit.svg' },
+    { alt: 'Side view', src: '/assets/products/02-girls-bags.svg' },
+    { alt: 'Detail view', src: '/assets/products/05-baptism-kit.svg' },
+  ],
+  includes: 'Personalized boxes.',
+  isFeatured: true,
+  pagePath: '/produtos/kit-festa-luxo-meninas',
+  pieceMix: null,
+  piecePriceInReais: 5.5,
+  routeSlug: 'kit-festa-luxo-meninas',
+  title: 'Luxury Party Kit',
+  weightInGramsPerPiece: 55,
+};
 
 function databaseEnvironment(): WorkerEnvironment {
-  const database = {
-    prepare: () => ({
-      all: <Value>() => ({ results: [PRODUCT_ROW as Value] }),
-      bind: (...values: (number | string)[]) => ({
-        first: <Value>() => (values[0] === PRODUCT_ROW.route_slug ? PRODUCT_ROW : null) as Value,
-      }),
-      first: <Value>() => PRODUCT_ROW as Value,
-    }),
-  };
-  return {
-    ...({} as WorkerEnvironment),
+  return fakeEnvironment({
     ASSETS: {
-      fetch: async (request: Request) => {
-        const url = new URL(request.url);
+      fetch: (request) => {
+        const isMissingPage = new URL(request.url).pathname === '/404.html';
         return Promise.resolve(
-          new Response(
-            url.pathname === '/404.html'
-              ? 'not found'
-              : '<!doctype html><html><head><title>Product</title><meta content="Product" name="description"/><link href="/template" rel="canonical"/></head><body><figure data-product-route-slug=""></figure></body></html>',
-            { headers: { 'Content-Type': 'text/html' }, status: 200 },
-          ),
+          new Response(isMissingPage ? 'not found' : PAGE_TEMPLATE, {
+            headers: { 'Content-Type': 'text/html' },
+          }),
         );
       },
     },
-    PRODUCT_DATABASE: database as unknown as ProductDatabase,
-  };
+    PRODUCT_DATABASE: fakeDatabase((_query, [slug]) =>
+      slug == null || slug === PRODUCT_ROW.route_slug ? [PRODUCT_ROW] : [],
+    ),
+  });
 }
 
 test('serves the product catalog from the Worker API', async () => {
-  const response = await worker.fetch(
-    new Request(`${API_ORIGIN}/api/products`),
-    databaseEnvironment(),
-  );
-  const payload = (await response.json()) as ProductListResponse;
+  const response = await worker.fetch(getRequest('/api/products'), databaseEnvironment());
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(response.headers.get('Cache-Control')).toContain('s-maxage=300');
-  expect(payload.products).toHaveLength(1);
-  expect(payload.products[0]).toMatchObject({
-    categoryId: expect.any(String),
-    description: expect.any(String),
-    differential: expect.any(String),
-    dimensionsInCentimeters: expect.any(Object),
-    finishing: expect.any(String),
-    id: expect.any(String),
-    images: expect.arrayContaining([
-      { alt: expect.any(String), src: expect.stringContaining('/assets/products/') },
-    ]),
-    includes: expect.any(String),
-    isFeatured: true,
-    pagePath: expect.stringContaining('/produtos/'),
-    pieceMix: null,
-    piecePriceInReais: expect.any(Number),
-    routeSlug: expect.any(String),
-    title: expect.any(String),
-    weightInGramsPerPiece: expect.any(Number),
-  });
-  for (const product of payload.products) {
-    expect(product.images.length).toBeGreaterThanOrEqual(MINIMUM_GALLERY_IMAGE_COUNT);
-    expect(product.images.length).toBeLessThanOrEqual(MAXIMUM_GALLERY_IMAGE_COUNT);
-  }
+  await expect(response.json()).resolves.toStrictEqual({ products: [PRODUCT] });
 });
 
 test('serves a product by its route slug and rejects missing products', async () => {
-  const productResponse = await worker.fetch(
-    new Request(`${API_ORIGIN}/api/products/kit-festa-luxo-meninas`),
-    databaseEnvironment(),
-  );
-  const productPayload = (await productResponse.json()) as ProductDetailResponse;
-  expect(productResponse.status).toBe(HttpStatusCode.OK);
-  expect(productPayload.product.routeSlug).toBe('kit-festa-luxo-meninas');
-  expect(productPayload.product.images).toHaveLength(MINIMUM_GALLERY_IMAGE_COUNT);
-  const missingResponse = await worker.fetch(
-    new Request(`${API_ORIGIN}/api/products/unknown-product`),
-    databaseEnvironment(),
-  );
-  expect(missingResponse.status).toBe(HttpStatusCode.NOT_FOUND);
+  const environment = databaseEnvironment();
+  const found = await worker.fetch(getRequest('/api/products/kit-festa-luxo-meninas'), environment);
+  const missing = await worker.fetch(getRequest('/api/products/unknown-product'), environment);
+  const broken = await worker.fetch(getRequest('/api/products/%E0%A4%A'), environment);
+  expect(found.status).toBe(HttpStatusCode.OK);
+  await expect(found.json()).resolves.toStrictEqual({ product: PRODUCT });
+  expect(missing.status).toBe(HttpStatusCode.NOT_FOUND);
+  expect(broken.status).toBe(HttpStatusCode.BAD_REQUEST);
+});
+
+test('leaves out a product whose saved data is broken', async () => {
+  const row = { ...PRODUCT_ROW, images_json: '[' };
+  const environment = fakeEnvironment({ PRODUCT_DATABASE: fakeDatabase(() => [row]) });
+  const response = await worker.fetch(getRequest('/api/products'), environment);
+  await expect(response.json()).resolves.toStrictEqual({ products: [] });
 });
 
 test('allows only GET for product API routes', async () => {
@@ -126,7 +112,7 @@ test('allows only GET for product API routes', async () => {
 
 test('serves arbitrary product slugs from the D1-backed generic page', async () => {
   const response = await worker.fetch(
-    new Request(`${API_ORIGIN}/produtos/kit-festa-luxo-meninas`),
+    getRequest('/produtos/kit-festa-luxo-meninas'),
     databaseEnvironment(),
   );
   const html = await response.text();
@@ -139,7 +125,7 @@ test('serves arbitrary product slugs from the D1-backed generic page', async () 
 
 test('returns a not-found page for a slug that is absent from D1', async () => {
   const response = await worker.fetch(
-    new Request(`${API_ORIGIN}/produtos/unknown-product`),
+    getRequest('/produtos/unknown-product'),
     databaseEnvironment(),
   );
   expect(response.status).toBe(HttpStatusCode.NOT_FOUND);
@@ -147,10 +133,7 @@ test('returns a not-found page for a slug that is absent from D1', async () => {
 });
 
 test('builds the product sitemap from active D1 records', async () => {
-  const response = await worker.fetch(
-    new Request(`${API_ORIGIN}/sitemap.xml`),
-    databaseEnvironment(),
-  );
+  const response = await worker.fetch(getRequest('/sitemap.xml'), databaseEnvironment());
   const sitemap = await response.text();
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(response.headers.get('Content-Type')).toContain('application/xml');

@@ -1,0 +1,42 @@
+import type { WorkerEnvironment } from '#worker/shared.ts';
+import { HttpStatusCode } from '#source/http-status-code.ts';
+
+export const SITEMAP_PATH = '/sitemap.xml';
+
+export async function productSitemap(
+  request: Request,
+  environment: WorkerEnvironment,
+): Promise<Response> {
+  if (request.method !== 'GET') {
+    return new Response(null, { status: HttpStatusCode.METHOD_NOT_ALLOWED });
+  }
+  if (environment.PRODUCT_DATABASE == null) {
+    return new Response('Product database unavailable', {
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      status: HttpStatusCode.SERVICE_UNAVAILABLE,
+    });
+  }
+  const { results } = await environment.PRODUCT_DATABASE.prepare(
+    'SELECT route_slug FROM products WHERE is_active = 1 ORDER BY sort_order, title',
+  ).all();
+  const { origin } = new URL(request.url);
+  const productPaths = results.map(
+    (row) => `/produtos/${encodeURIComponent(String(row.route_slug))}`,
+  );
+  const locations = ['/', '/catalogo', ...productPaths].map(
+    (path) => `<url><loc>${origin}${path}</loc></url>`,
+  );
+  const body = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...locations,
+    '</urlset>',
+  ].join('');
+  return new Response(body, {
+    headers: {
+      'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600',
+      'Content-Type': 'application/xml; charset=utf-8',
+    },
+    status: HttpStatusCode.OK,
+  });
+}

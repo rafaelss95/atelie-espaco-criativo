@@ -7,6 +7,7 @@ import {
   parseReaisAmount,
 } from '#source/product-pricing.ts';
 
+const THOUSANDS_IN_REAIS = 1234.5;
 const TEN_PIECES = 10;
 const TWO_LINES = 2;
 const FIVE_AND_HALF_IN_REAIS = 5.5;
@@ -38,6 +39,6 @@ test('parses piece price attributes safely', () => {
 });
 
 test('reads a shown price in reais', () => {
-  expect(parseReaisAmount('R$ 1.234,50')).toBe(1234.5);
+  expect(parseReaisAmount('R$ 1.234,50')).toBe(THOUSANDS_IN_REAIS);
   expect(parseReaisAmount('Sob encomenda')).toBe(0);
 });

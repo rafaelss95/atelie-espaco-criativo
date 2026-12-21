@@ -5,7 +5,7 @@ import ShopLayout from "#layouts/ShopLayout.astro";
 import { copy } from "#source/copy.ts";
 import { productCanonicalPagePath } from "#source/products.ts";
 
-export async function getStaticPaths() {
+export function getStaticPaths() {
   return [{ params: { slug: "_modelo" } }];
 }
 

@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest';
-import type { WorkerEnvironment } from '#worker';
+import type { DatabaseRow } from '#worker/shared.ts';
+import { HttpStatusCode } from '#source/http-status-code.ts';
+import { fakeDatabase, fakeEnvironment, getRequest } from '#tests/worker-environment.ts';
 import worker from '#worker';
 
-const API_ORIGIN = 'https://atelie.test';
-const HTTP_OK = 200;
-const STORE_DATA_ERROR_STATUS = 503;
+const CATEGORY_ROWS = [{ id: 'aniversario', label: 'Birthday' }];
 const FEEDBACK_ROWS = [
   {
     city: 'Aracaju',
@@ -16,75 +16,53 @@ const FEEDBACK_ROWS = [
     text: 'Great.',
   },
 ];
-const CATEGORY_ROWS = [{ id: 'aniversario', label: 'Birthday' }];
+const PROMOTION = { endsAt: null, startsAt: null, type: 'percentage', value: 5 };
 const PROMOTION_ROWS = [
-  {
-    endsAt: null,
-    id: 'promo',
-    scopeKind: 'all',
-    scopeValuesJson: '[]',
-    startsAt: null,
-    type: 'percentage',
-    value: 5,
-  },
+  { ...PROMOTION, id: 'all', scopeKind: 'all', scopeValuesJson: '[]' },
+  { ...PROMOTION, id: 'only', scopeKind: 'only', scopeValuesJson: '["kit"]' },
+  { ...PROMOTION, id: 'party', scopeKind: 'categories', scopeValuesJson: '["aniversario"]' },
+  { ...PROMOTION, id: 'broken', scopeKind: 'allExcept', scopeValuesJson: '[' },
+];
+const PROMOTIONS = [
+  { ...PROMOTION, id: 'all', scope: { kind: 'all' } },
+  { ...PROMOTION, id: 'only', scope: { kind: 'only', productIds: ['kit'] } },
+  { ...PROMOTION, id: 'party', scope: { categoryIds: ['aniversario'], kind: 'categories' } },
+  { ...PROMOTION, id: 'broken', scope: { kind: 'allExcept', productIds: [] } },
 ];
 const SHIPPING_REGION_ROWS = [
   { id: 'SP', label: 'São Paulo', maximumPostalCode: 19_999_999, minimumPostalCode: 1_000_000 },
 ];
+const rowsByTable: ReadonlyMap<string, ReadonlyArray<DatabaseRow>> = new Map<
+  string,
+  ReadonlyArray<DatabaseRow>
+>([
+  ['categories', CATEGORY_ROWS],
+  ['feedbacks', FEEDBACK_ROWS],
+  ['promotion_rules', PROMOTION_ROWS],
+  ['shipping_regions', SHIPPING_REGION_ROWS],
+]);
 
-function workerEnvironment(): WorkerEnvironment {
-  return {
-    ASSETS: { fetch: () => new Response() },
-    SHIPPING_TOKEN_STORE: {
-      get: () => ({ fetch: () => new Response() }),
-      idFromName: (name: string) => name,
-    },
-    STORE_DATA_DATABASE: {
-      prepare(query: string) {
-        let results: ReadonlyArray<unknown> = PROMOTION_ROWS;
-        if (query.includes('FROM categories')) {
-          results = CATEGORY_ROWS;
-        } else if (query.includes('FROM feedbacks')) {
-          results = FEEDBACK_ROWS;
-        } else if (query.includes('FROM shipping_regions')) {
-          results = SHIPPING_REGION_ROWS;
-        }
-        return { all: <Value>() => ({ results: results as Value[] }) };
-      },
-    },
-  } as unknown as WorkerEnvironment;
-}
-
-test('returns feedback, categories, and promotion records from D1', async () => {
-  const responses: [string, string, unknown][] = [
-    ['/api/feedbacks', 'feedbacks', FEEDBACK_ROWS],
-    ['/api/categories', 'categories', CATEGORY_ROWS],
-    [
-      '/api/promotions',
-      'promotions',
-      [
-        {
-          endsAt: null,
-          id: 'promo',
-          scope: { kind: 'all' },
-          startsAt: null,
-          type: 'percentage',
-          value: 5,
-        },
-      ],
-    ],
-    ['/api/shipping-regions', 'regions', SHIPPING_REGION_ROWS],
-  ];
-  for (const [path, property, expected] of responses) {
-    const response = await worker.fetch(new Request(`${API_ORIGIN}${path}`), workerEnvironment());
-    expect(response.status).toBe(HTTP_OK);
-    await expect(response.json()).resolves.toHaveProperty(property, expected);
-  }
+test.each([
+  { expected: CATEGORY_ROWS, path: '/api/categories', property: 'categories' },
+  { expected: FEEDBACK_ROWS, path: '/api/feedbacks', property: 'feedbacks' },
+  { expected: PROMOTIONS, path: '/api/promotions', property: 'promotions' },
+  { expected: SHIPPING_REGION_ROWS, path: '/api/shipping-regions', property: 'regions' },
+])('returns the records of $path from D1', async ({ expected, path, property }) => {
+  const database = fakeDatabase((query) => rowsOf(query));
+  const response = await worker.fetch(
+    getRequest(path),
+    fakeEnvironment({ STORE_DATA_DATABASE: database }),
+  );
+  expect(response.status).toBe(HttpStatusCode.OK);
+  await expect(response.json()).resolves.toStrictEqual({ [property]: expected });
 });
 
 test('returns a service error when the store data database is unavailable', async () => {
-  const environment = workerEnvironment();
-  Reflect.deleteProperty(environment, 'STORE_DATA_DATABASE');
-  const response = await worker.fetch(new Request(`${API_ORIGIN}/api/feedbacks`), environment);
-  expect(response.status).toBe(STORE_DATA_ERROR_STATUS);
+  const response = await worker.fetch(getRequest('/api/feedbacks'), fakeEnvironment());
+  expect(response.status).toBe(HttpStatusCode.SERVICE_UNAVAILABLE);
 });
+
+function rowsOf(query: string): ReadonlyArray<DatabaseRow> {
+  const table = /FROM (?<table>\w+)/u.exec(query)?.groups?.table ?? '';
+  return rowsByTable.get(table) ?? [];
+}

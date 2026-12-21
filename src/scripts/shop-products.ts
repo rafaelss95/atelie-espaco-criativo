@@ -113,7 +113,7 @@ function showHighlight(highlight: HTMLAnchorElement, product: ProductApiRecord |
     return;
   }
   highlight.setAttribute('href', product.pagePath);
-  highlight.setAttribute('data-category', product.categoryId);
+  Object.assign(highlight.dataset, { category: product.categoryId });
   Object.assign(image, { alt: firstImage.alt, hidden: false, src: assetPath(firstImage.src) });
   findPart('product-highlight-title', HTMLElement, highlight)?.replaceChildren(product.title);
   highlight.toggleAttribute('hidden', false);

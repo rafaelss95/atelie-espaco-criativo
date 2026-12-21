@@ -27,7 +27,7 @@ export async function getProductFromApi(routeSlug: string): Promise<ProductApiRe
   return isProductRecord(product) ? product : null;
 }
 
-export async function getProductsFromApi(): Promise<ReadonlyArray<ProductApiRecord> | null> {
+export function getProductsFromApi(): Promise<ReadonlyArray<ProductApiRecord> | null> {
   return getApiList('/api/products', 'products', isProductRecord);
 }
 

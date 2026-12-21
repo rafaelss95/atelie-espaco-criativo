@@ -7,8 +7,7 @@ type ProductSpecListItemProperties = {
 const { detail, label } = Astro.props as ProductSpecListItemProperties;
 ---
 <li>
-  <strong>{label}</strong>
-  <span data-part="product-spec-detail">{detail}</span>
+  <strong>{label}</strong> <span data-part="product-spec-detail">{detail}</span>
 </li>
 <style>
   li {
