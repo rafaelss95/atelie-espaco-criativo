@@ -27,7 +27,7 @@ import { initializeShopPage } from '#shop/shop-page.ts';
 import { createShopPricing } from '#shop/shop-pricing.ts';
 import { createShopProductGallery } from '#shop/shop-product-gallery.ts';
 import { initializeShopProducts } from '#shop/shop-products.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
+import { copy, couponAppliedMessage, shippingEstimate } from '#source/copy.ts';
 import { getCoupon } from '#source/coupon-repository.ts';
 import { getShippingEstimate } from '#source/shipping-repository.ts';
 import { store } from '#source/store.ts';
@@ -536,10 +536,7 @@ function startShop() {
         input.removeAttribute('data-shake');
       });
       writeSavedCoupon();
-      showCouponStatus(
-        'ok',
-        formatCopyText(copy.text.couponAppliedMessageTemplate, { discount: couponDiscountLabel() }),
-      );
+      showCouponStatus('ok', couponAppliedMessage(couponDiscountLabel()));
       syncSheetDeal();
       if (typeof renderCart === 'function') {
         renderCart();
@@ -572,10 +569,7 @@ function startShop() {
     checkoutTargets('.coupon-input').forEach((input) => {
       input.value = coupon.code;
     });
-    showCouponStatus(
-      'ok',
-      formatCopyText(copy.text.couponAppliedMessageTemplate, { discount: couponDiscountLabel() }),
-    );
+    showCouponStatus('ok', couponAppliedMessage(couponDiscountLabel()));
     syncSheetDeal();
     renderCart();
     refreshOrderLinks();
@@ -723,11 +717,11 @@ function startShop() {
   window.__atelieOrdersReady = true;
   refreshOrderLinks();
   function freightSentence(estimate) {
-    return formatCopyText(copy.text.shippingEstimateTemplate, {
-      high: formatReais(estimate.highInReais),
-      low: formatReais(estimate.lowInReais),
-      place: estimate.region,
-    });
+    return shippingEstimate(
+      estimate.region,
+      formatReais(estimate.lowInReais),
+      formatReais(estimate.highInReais),
+    );
   }
   const POSTAL_CODE_STORAGE_KEY = 'atelie-cep';
   const FREIGHT_ESTIMATE_STORAGE_KEY = 'atelie-freight-estimate';

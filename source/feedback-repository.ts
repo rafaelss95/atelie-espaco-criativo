@@ -1,3 +1,5 @@
+export const MAXIMUM_RATING = 5;
+
 export type FeedbackRecord = {
   city: string;
   countryDivision: string;

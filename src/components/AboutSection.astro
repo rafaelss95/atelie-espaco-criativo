@@ -6,7 +6,6 @@ import StoryBookIcon from "#components/StoryBookIcon.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import { copy } from "#source/copy.ts";
 import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
-import { applyStoreCopyTokens } from "#source/store.ts";
 ---
 <section
   class="about-section"
@@ -38,9 +37,7 @@ import { applyStoreCopyTokens } from "#source/store.ts";
       <p>
         {copy.text.aboutUsInstagramLeadPrefix}
         <InstagramProfileLink surface={InstagramProfileLinkSurface.INLINE}>
-          <strong>
-            {applyStoreCopyTokens(copy.text.instagramHandleTemplate)}
-          </strong>
+          <strong>{copy.text.instagramHandle}</strong>
         </InstagramProfileLink>
         {copy.text.aboutUsInstagramBody}
       </p>

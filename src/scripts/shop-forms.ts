@@ -8,7 +8,7 @@ import {
   POSTAL_CODE_PREFIX_LENGTH,
   YEAR_SLICE_END,
 } from '#shop/shop-constants.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
+import { copy, whatsappFormLine } from '#source/copy.ts';
 
 type ShopFormDependencies = { whatsappNumber: string };
 
@@ -197,11 +197,7 @@ export function initializeShopForms(dependencies: ShopFormDependencies) {
     }
     const formData = new FormData(orderForm);
     const value = (name) => (formData.get(name) || '').toString().trim();
-    const line = (label, text) =>
-      formatCopyText(copy.text.whatsappFormLineTemplate, {
-        label,
-        value: text || copy.text.notProvidedLabel,
-      });
+    const line = (label, text) => whatsappFormLine(label, text || copy.text.notProvidedLabel);
     const lines = [
       copy.text.siteOrderWhatsAppGreeting,
       line(copy.text.nameLabel, value('nome')),

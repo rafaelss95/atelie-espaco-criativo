@@ -1,6 +1,12 @@
 ---
 import Price from "#components/Price.astro";
-import { copy, formatCopyText } from "#source/copy.ts";
+import {
+  copy,
+  currencyAmount,
+  perPiecePrice,
+  totalForQuantityLabel,
+  totalPriceForQuantity,
+} from "#source/copy.ts";
 import { ProductPriceOfferVariant } from "#source/product-price-offer-variant.ts";
 import { resolvedOfferForProductId } from "#source/product-offer-price.ts";
 import type { ProductId } from "#source/products.ts";
@@ -29,25 +35,14 @@ const isPromoActive = resolved.appliedRule != null;
 const piecePriceForDisplay = isPromoActive
   ? resolved.finalPriceInReais
   : resolved.basePriceInReais;
-const unitAmount = formatCopyText(copy.text.currencyAmountTemplate, {
-  amount: formatReaisDigits(piecePriceForDisplay),
-});
+const unitAmount = currencyAmount(formatReaisDigits(piecePriceForDisplay));
 const totalLabel = isCatalogVariant
-  ? formatCopyText(copy.text.totalForQuantityLabelTemplate, {
-      pieces: catalogDefaultPieces,
-      total: "",
-    })
-  : formatCopyText(copy.text.totalPriceForQuantityTemplate, {
-      pieceWord: copy.text.piecePluralSuffix,
-      pieces: catalogDefaultPieces,
-      total: "",
-    });
-const defaultTotal = formatCopyText(copy.text.currencyAmountTemplate, {
-  amount: formatReaisDigits(piecePriceForDisplay * catalogDefaultPieces),
-});
-const unitLine = formatCopyText(copy.text.perPiecePriceTemplate, {
-  price: unitAmount,
-});
+  ? totalForQuantityLabel(catalogDefaultPieces)
+  : totalPriceForQuantity(catalogDefaultPieces);
+const defaultTotal = currencyAmount(
+  formatReaisDigits(piecePriceForDisplay * catalogDefaultPieces),
+);
+const unitLine = perPiecePrice(unitAmount);
 const promoWasLabel = isPromoActive
   ? formatReaisAmount(resolved.basePriceInReais)
   : "";

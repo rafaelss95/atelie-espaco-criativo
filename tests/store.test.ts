@@ -1,22 +1,9 @@
 import { expect, test } from 'vitest';
-import {
-  applyStoreCopyTokens,
-  store,
-  storeJsonLd,
-  whatsappSiteOrderHref,
-  whatsappMeHref,
-} from '#source/store.ts';
+import { store, storeJsonLd, whatsappSiteOrderHref, whatsappMeHref } from '#source/store.ts';
 
 test('builds WhatsApp links from the store number', () => {
   expect(whatsappMeHref()).toBe(`https://wa.me/${store.whatsapp.number}`);
   expect(whatsappSiteOrderHref()).toContain(`https://wa.me/${store.whatsapp.number}?text=`);
-});
-
-test('interpolates WhatsApp copy tokens', () => {
-  expect(applyStoreCopyTokens('📲 {whatsapp}')).toBe(`📲 ${store.whatsapp.display}`);
-  expect(applyStoreCopyTokens('{whatsapp} • Fazer Pedido')).toBe(
-    `${store.whatsapp.display} • Fazer Pedido`,
-  );
 });
 
 test('emits Store JSON-LD without ratings', () => {

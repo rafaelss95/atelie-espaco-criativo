@@ -1,4 +1,4 @@
-import { applyStoreCopyTokens } from '#source/store.ts';
+import { pickupSentence, store } from '#source/store.ts';
 
 type CopyPage = {
   canonical: string;
@@ -9,26 +9,6 @@ type CopyPage = {
 };
 
 type CopySource = { pages: Record<string, CopyPage>; text: Record<string, string> };
-
-type CopyWithTokensResult<T extends CopySource> = {
-  pages: T['pages'];
-  text: { readonly [Key in keyof T['text']]: T['text'][Key] };
-};
-
-function copyWithTokens<T extends CopySource>(source: T): CopyWithTokensResult<T> {
-  const pages = Object.fromEntries(
-    Object.entries(source.pages).map(([key, page]) => [
-      key,
-      Object.fromEntries(
-        Object.entries(page).map(([field, text]) => [field, applyStoreCopyTokens(text)]),
-      ),
-    ]),
-  ) as T['pages'];
-  const text = Object.fromEntries(
-    Object.entries(source.text).map(([key, value]) => [key, applyStoreCopyTokens(value)]),
-  ) as CopyWithTokensResult<T>['text'];
-  return { pages, text };
-}
 
 const copySource = {
   pages: {
@@ -42,11 +22,10 @@ const copySource = {
     },
     home: {
       canonical: 'https://atelie.espacocriativo.workers.dev/',
-      description:
-        '{storeName} (@{instagram}): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.',
+      description: `${store.name} (@${store.instagram.handle}): Lembrancinhas personalizadas, kits festa, batizado, chá revelação e kit montagem. Transformamos festas em memórias inesquecíveis. Envio para todo o Brasil.`,
       image: 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png',
       robots: '',
-      title: '{storeName} | Lembrancinhas Personalizadas • Envio para todo o Brasil',
+      title: `${store.name} | Lembrancinhas Personalizadas • Envio para todo o Brasil`,
     },
     missing: {
       canonical: 'https://atelie.espacocriativo.workers.dev/404',
@@ -76,7 +55,6 @@ const copySource = {
     addressReferenceFieldLabel: 'Ponto de referência',
     ageLabel: 'Idade',
     agePlaceholderExample: 'Ex.: 5 anos',
-    allFilterLabelWithCount: 'Todos ({count})',
     applyCouponButton: 'Aplicar',
     applyingCouponMessage: 'Verificando cupom',
     backToCatalog: 'Catálogo',
@@ -97,19 +75,10 @@ const copySource = {
     cartKitPlural: 'kits',
     cartKitSingular: 'kit',
     cartLabel: 'Carrinho',
-    cartMessageCouponTemplate: 'Cupom: {code}',
-    cartMessageEventDateTemplate: 'Data do evento: {value}',
-    cartMessageGenderTemplate: 'Gênero: {value}',
-    cartMessageItemTemplate: '{index}. {name}',
-    cartMessageProductQuantityTemplate: 'Quantidade do produto: {value}',
     cartMessageWithObservations: 'Com observações',
     cartRemoveItemButtonHtml:
       '<button type="button" class="cart-remove" data-action="remove">Remover</button>',
     cartScopeFirstSpanSelector: ':scope > span:first-child',
-    cartSummaryAgeTemplate: 'Idade: {value}',
-    cartSummaryNameTemplate: 'Nome: {value}',
-    cartSummaryPieceCountTemplate: 'Quantidade de peças: {value}',
-    cartSummaryPostalCodeTemplate: 'CEP: {value}',
     cartTotalLabel: 'Total',
     catalogNavLabel: 'Catálogo',
     childNameFieldLabel: 'Nome da criança',
@@ -121,14 +90,10 @@ const copySource = {
     closeMark: '✕',
     closeMenuAriaLabel: 'Fechar menu',
     contactUsOnWhatsAppAriaLabel: 'Falar conosco no WhatsApp',
-    couponAppliedMessageTemplate: 'Cupom aplicado · {discount} de desconto',
-    couponDiscountOfferTemplate: '{discount} de desconto',
-    couponDiscountPercentageTemplate: '{percentage}%',
     couponDoesNotMatchToast: 'O cupom digitado não confere.',
     couponFloatingPlaceholder: ' ',
     couponLabel: 'Cupom',
     cssSummarySelector: 'summary ~ *',
-    currencyAmountTemplate: 'R$ {amount}',
     detailsTransitionCss:
       'height 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), padding 0.32s ease, margin 0.32s ease',
     differentialLabel: 'Diferencial:',
@@ -166,11 +131,8 @@ const copySource = {
     faqShippingBrazilAnswer:
       'Sim. Valor e prazo do frete seguem o CEP. Pedido enviado pelos Correios é pago 100% antes. Depois que a caixa sai, atraso dos Correios não fica com a gente. Algumas caixas vão desmontadas, com fundo de encaixe e fáceis de montar.',
     faqShippingBrazilQuestion: 'Vocês enviam para todo o Brasil?',
-    faqStudioLocationAnswer:
-      'No Condomínio Eucaliptos, Avenida Tancredo Neves, 131, Ponto Novo, Aracaju, SE. {pickupSentence}',
+    faqStudioLocationAnswer: `No Condomínio Eucaliptos, Avenida Tancredo Neves, 131, Ponto Novo, Aracaju, SE. ${pickupSentence()}`,
     faqStudioLocationQuestion: 'Onde fica o ateliê?',
-    feedbackDetailsTemplate: '{product} • {quantity} peças • {place}',
-    feedbackRatingAriaLabel: '{rating} de 5 estrelas',
     feedbacksLabel: 'Feedbacks',
     feedbacksNavLabel: 'Feedbacks',
     feedbacksSectionHeading: 'O que dizem as famílias que já encomendaram',
@@ -192,8 +154,7 @@ const copySource = {
     homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
     includesLabel: 'Inclui:',
-    instagramHandleAriaLabelTemplate: '{handle}, {instagramLabel}',
-    instagramHandleTemplate: '@{instagram}',
+    instagramHandle: `@${store.instagram.handle}`,
     instagramLabel: 'Instagram',
     invalidCouponMessage: 'Cupom inválido',
     kitPreviewLabel: 'Prévia do kit',
@@ -217,17 +178,14 @@ const copySource = {
     observationsLabel: 'Observações',
     observationsPlaceholder: 'Cores, recados e o que não pode faltar',
     openCartAriaLabel: 'Abrir carrinho',
-    openCartWithCountAriaLabelTemplate: 'Abrir carrinho, {count} {kitWord}',
     openMenuAriaLabel: 'Abrir menu',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
     orderOnWhatsAppNavButton: 'Pedir no WhatsApp',
     partyFavoritesHeading: 'Os favoritos das festas',
-    perPiecePriceTemplate: '{price} por peça',
     personalizationPreviewPlaceholderAge: 'Idade',
     personalizationPreviewPlaceholderName: 'Nome',
     piecePluralSuffix: ' peças',
     pieceQuantityLabel: 'Quantidade de peças',
-    pieceQuantityOptionLabelTemplate: '{quantity} peças',
     pieceSingularSuffix: ' peça',
     postalCodeInputPlaceholder: '00000-000',
     postalCodeLabel: 'CEP',
@@ -250,19 +208,12 @@ const copySource = {
     productImageNavigationLabel: 'Imagens do produto',
     productImagePlaceholderAlt: 'Imagem do produto',
     productNamePlaceholder: 'Produto',
-    productOrderLinkTemplate: 'Página do produto: {url}',
-    productOrderNotesTemplate: 'Observações: {value}',
-    productOrderWhatsAppTemplate:
-      'Olá! Tenho interesse em {product} e gostaria de fazer um pedido.',
     productTemplateDescription:
       'Peças personalizadas para festas, com diferentes temas e acabamentos. Consulte o catálogo e fale com o Ateliê Espaço Criativo para encontrar uma opção para seu evento.',
     productTemplateTitle: 'Produtos personalizados para festas | Ateliê Espaço Criativo',
     quickOrderWhatsAppGreeting:
       'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.',
     shareButton: 'Compartilhar',
-    shareKitGreetingTemplate: 'Olá! Olha este kit: {url}',
-    shippingEstimateTemplate:
-      'Estimativa para {place}: entre {low} e {high}. É uma faixa por região do CEP, não o valor fechado do frete. Nós confirmamos no WhatsApp.',
     shippingNationwideSuffix: ' • Envio para todo o Brasil',
     shippingStillCalculatingToast: 'O frete está sendo calculado.',
     shopeeLabel: 'Shopee',
@@ -281,43 +232,128 @@ const copySource = {
     themeIntroScaleRotate: 'scale(1) rotate(0deg)',
     themeLabel: 'Tema',
     themeRevealEaseBezier: 'cubic-bezier(0.33, 0.04, 0.18, 1)',
-    totalForQuantityLabelTemplate: 'Total para {pieces} peças: {total}',
-    totalPriceForQuantityTemplate: 'Total: {total} para {pieces}{pieceWord}',
     unrecognizedPostalCodeMessage: 'Não reconheci esse CEP.',
     viewCatalogFooter: 'Ver catálogo completo',
     viewCatalogLink: 'Ver catálogo completo',
     viewCatalogLinkWithSpace: 'Ver catálogo completo',
-    whatsappFormLineTemplate: '• *{label}:* {value}',
     whatsappWord: 'WhatsApp',
     writeOnBoardPrompt: 'Texto',
   },
-} satisfies CopySource;
+} as const satisfies CopySource;
 
-export const copy = copyWithTokens(copySource);
-export type CopyTextKey = keyof typeof copySource.text;
+export const copy = copySource;
 
-type CopyParameter = number | string;
-type CopyParameterNames<Template extends string> =
-  Template extends `${string}{${infer Name}}${infer Remaining}`
-    ? Name | CopyParameterNames<Remaining>
-    : never;
-type CopyParameters<Template extends string> = Readonly<
-  Record<CopyParameterNames<Template>, CopyParameter>
->;
-type ExactCopyParameters<
-  Template extends string,
-  Parameters extends CopyParameters<Template>,
-> = Parameters & Readonly<Record<Exclude<keyof Parameters, CopyParameterNames<Template>>, never>>;
-
-export function formatCopyText<
-  const Template extends string,
-  const Parameters extends CopyParameters<Template>,
->(template: Template, parameters: ExactCopyParameters<Template, Parameters>): string {
-  const parameterValues = parameters as Readonly<Record<string, CopyParameter>>;
-  return template.replace(/\{([a-zA-Z][a-zA-Z0-9]*)\}/gu, (placeholder, key: string) => {
-    if (!Object.hasOwn(parameterValues, key)) {
-      return placeholder;
-    }
-    return String(parameterValues[key]);
-  });
+export function allFilterLabelWithCount(count: number): string {
+  return `Todos (${String(count)})`;
 }
+
+export function cartMessageCoupon(code: string): string {
+  return `Cupom: ${code}`;
+}
+
+export function cartMessageEventDate(value: string): string {
+  return `Data do evento: ${value}`;
+}
+
+export function cartMessageGender(value: string): string {
+  return `Gênero: ${value}`;
+}
+
+export function cartMessageItem(index: number, name: string): string {
+  return `${String(index)}. ${name}`;
+}
+
+export function cartMessageProductQuantity(value: string): string {
+  return `Quantidade do produto: ${value}`;
+}
+
+export function cartSummaryAge(value: string): string {
+  return `Idade: ${value}`;
+}
+
+export function cartSummaryName(value: string): string {
+  return `Nome: ${value}`;
+}
+
+export function cartSummaryPieceCount(value: string): string {
+  return `Quantidade de peças: ${value}`;
+}
+
+export function cartSummaryPostalCode(value: string): string {
+  return `CEP: ${value}`;
+}
+
+export function couponAppliedMessage(discount: string): string {
+  return `Cupom aplicado · ${discount} de desconto`;
+}
+
+export function couponDiscountOffer(discount: string): string {
+  return `${discount} de desconto`;
+}
+
+export function couponDiscountPercentage(percentage: number): string {
+  return `${String(percentage)}%`;
+}
+
+export function currencyAmount(amount: string): string {
+  return `R$ ${amount}`;
+}
+
+export function feedbackDetails(product: string, quantity: number, place: string): string {
+  return `${product} • ${pieceCount(quantity)} • ${place}`;
+}
+
+export function feedbackRatingAriaLabel(rating: number, maximumRating: number): string {
+  return `${String(rating)} de ${String(maximumRating)} estrelas`;
+}
+
+export function instagramHandleAriaLabel(handle: string, instagramLabel: string): string {
+  return `${handle}, ${instagramLabel}`;
+}
+
+export function openCartWithCountAriaLabel(count: number): string {
+  const kitWord = count === 1 ? copy.text.cartKitSingular : copy.text.cartKitPlural;
+  return `Abrir carrinho, ${String(count)} ${kitWord}`;
+}
+
+export function perPiecePrice(price: string): string {
+  return `${price} por peça`;
+}
+
+export function pieceCount(count: number): string {
+  const suffix = count === 1 ? copy.text.pieceSingularSuffix : copy.text.piecePluralSuffix;
+  return `${String(count)}${suffix}`;
+}
+
+export function productOrderLink(url: string): string {
+  return `Página do produto: ${url}`;
+}
+
+export function productOrderNotes(value: string): string {
+  return `Observações: ${value}`;
+}
+
+export function productOrderWhatsApp(product: string): string {
+  return `Olá! Tenho interesse em ${product} e gostaria de fazer um pedido.`;
+}
+
+export function shareKitGreeting(url: string): string {
+  return `Olá! Olha este kit: ${url}`;
+}
+
+export function shippingEstimate(place: string, low: string, high: string): string {
+  return `Estimativa para ${place}: entre ${low} e ${high}. É uma faixa por região do CEP, não o valor fechado do frete. Nós confirmamos no WhatsApp.`;
+}
+
+export function totalForQuantityLabel(pieces: number): string {
+  return `Total para ${pieceCount(pieces)}:`;
+}
+
+export function totalPriceForQuantity(pieces: number): string {
+  return `Total: para ${pieceCount(pieces)}`;
+}
+
+export function whatsappFormLine(label: string, value: string): string {
+  return `• *${label}:* ${value}`;
+}
+export type CopyTextKey = keyof typeof copySource.text;

@@ -91,12 +91,3 @@ export function pickupSentence(): string {
   const { closes, days, opens } = store.pickup;
   return `A retirada é de ${days}, das ${formatPickupClock(opens)} às ${formatPickupClock(closes)}, com hora marcada, combinada na confirmação do pedido.`;
 }
-
-export function applyStoreCopyTokens(value: string): string {
-  return value
-    .replaceAll('{pickupNote}', pickupNote())
-    .replaceAll('{pickupSentence}', pickupSentence())
-    .replaceAll('{storeName}', store.name)
-    .replaceAll('{whatsapp}', store.whatsapp.display)
-    .replaceAll('{instagram}', store.instagram.handle);
-}

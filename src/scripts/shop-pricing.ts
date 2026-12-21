@@ -9,7 +9,16 @@ import {
   PERCENTAGE_BASE,
   SMALL_PACK_QUANTITY,
 } from '#shop/shop-constants.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
+import {
+  copy,
+  couponDiscountOffer,
+  couponDiscountPercentage,
+  currencyAmount,
+  perPiecePrice,
+  pieceCount,
+  totalForQuantityLabel,
+  totalPriceForQuantity,
+} from '#source/copy.ts';
 import { easyAssemblyDivision, formatMixDivision } from '#source/kit-piece-mix.ts';
 import { parsePiecePriceAttribute } from '#source/product-pricing.ts';
 import { resolveProductPrice } from '#source/promotions.ts';
@@ -63,9 +72,7 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
     const cents = Math.round(value * CENTS_PER_REAL);
     const whole = Math.floor(Math.abs(cents) / CENTS_PER_REAL);
     const frac = Math.abs(cents) % CENTS_PER_REAL;
-    return formatCopyText(copy.text.currencyAmountTemplate, {
-      amount: `${whole},${String(frac).padStart(CENT_DIGIT_COUNT, '0')}`,
-    });
+    return currencyAmount(`${whole},${String(frac).padStart(CENT_DIGIT_COUNT, '0')}`);
   }
   function productIdFromCartItem(item) {
     if (typeof item.productId === 'string' && item.productId.length > 0) {
@@ -112,9 +119,6 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
     const unit = priced ? priced.final : parseReais(item.price);
     const pieces = packOf(item);
     return unit * pieces * (item.quantity || 1);
-  }
-  function pieceWord(pieces) {
-    return pieces === 1 ? copy.text.pieceSingularSuffix : copy.text.piecePluralSuffix;
   }
   function selectedCatalogPieces(form) {
     const value = Number(form?.querySelector('[name=person-units]:checked')?.value);
@@ -163,9 +167,7 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
         if (!promoActive) {
           const unitText = offer.querySelector('.price-unit-line');
           if (unitText) {
-            unitText.textContent = formatCopyText(copy.text.perPiecePriceTemplate, {
-              price: formatReais(piecePrice),
-            });
+            unitText.textContent = perPiecePrice(formatReais(piecePrice));
           }
         }
       }
@@ -180,18 +182,11 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
         return;
       }
       if (variant === 'catalog') {
-        labelElement.textContent = formatCopyText(copy.text.totalForQuantityLabelTemplate, {
-          pieces,
-          total: '',
-        });
+        labelElement.textContent = totalForQuantityLabel(pieces);
         amountElement.textContent = total;
         return;
       }
-      labelElement.textContent = formatCopyText(copy.text.totalPriceForQuantityTemplate, {
-        pieceWord: pieceWord(pieces),
-        pieces,
-        total: '',
-      });
+      labelElement.textContent = totalPriceForQuantity(pieces);
       amountElement.textContent = total;
     });
   }
@@ -205,15 +200,13 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
       'kind' in definition && definition.kind === 'easy-assembly'
         ? easyAssemblyDivision(pieces, definition)
         : formatMixDivision(pieces, definition, copy.text.listJoinerComma, copy.text.listJoinerAnd);
-    return `${pieces}${pieceWord(pieces)}: ${division}`;
+    return `${pieceCount(pieces)}: ${division}`;
   }
   function couponActive() {
     return appliedCoupon.length > 0 && appliedCouponDiscountPercentage > 0;
   }
   function couponDiscountLabel() {
-    return formatCopyText(copy.text.couponDiscountPercentageTemplate, {
-      percentage: appliedCouponDiscountPercentage,
-    });
+    return couponDiscountPercentage(appliedCouponDiscountPercentage);
   }
   function payReais(value) {
     if (!value || !couponActive()) {
@@ -242,10 +235,7 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
       deal.hidden = false;
       deal.querySelector('.price-strike').textContent = formatReais(base);
       deal.querySelector('.coupon-now').textContent = formatReais(payReais(base));
-      deal.querySelector('.coupon-off').textContent = formatCopyText(
-        copy.text.couponDiscountOfferTemplate,
-        { discount: couponDiscountLabel() },
-      );
+      deal.querySelector('.coupon-off').textContent = couponDiscountOffer(couponDiscountLabel());
     });
   }
   return {

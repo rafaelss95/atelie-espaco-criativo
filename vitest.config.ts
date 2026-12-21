@@ -36,6 +36,7 @@ export default defineConfig({
         statements: COVERAGE_MINIMUM_IN_PERCENT,
       },
     },
-    exclude: ['**/dist/**', '**/node_modules/**', 'site/**'],
+    exclude: ['**/dist/**', '**/node_modules/**'],
+    include: ['tests/**/*.test.ts'],
   },
 });

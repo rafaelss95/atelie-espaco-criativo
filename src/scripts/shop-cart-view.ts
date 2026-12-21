@@ -1,6 +1,20 @@
 import type { setControlDisabled } from '#scripts/disabled-reason.ts';
 import { POSTAL_CODE_DIGIT_COUNT } from '#shop/shop-constants.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
+import {
+  cartMessageCoupon,
+  cartMessageEventDate,
+  cartMessageGender,
+  cartSummaryAge,
+  cartSummaryName,
+  cartSummaryPieceCount,
+  cartSummaryPostalCode,
+  copy,
+  openCartWithCountAriaLabel,
+  perPiecePrice,
+  productOrderLink,
+  productOrderNotes,
+  productOrderWhatsApp,
+} from '#source/copy.ts';
 
 type CartItem = {
   eventDate?: string;
@@ -88,37 +102,32 @@ export function createShopCartView(dependencies: ShopCartViewDependencies) {
     if (!product || !form) {
       return copy.text.quickOrderWhatsAppGreeting;
     }
-    const lines = [formatCopyText(copy.text.productOrderWhatsAppTemplate, { product })];
-    const details: [string, string | undefined][] = [
+    const lines = [productOrderWhatsApp(product)];
+    const details: Array<[(value: string) => string, string | undefined]> = [
+      [cartSummaryName, form.querySelector<HTMLInputElement>('[name=person-name]')?.value.trim()],
+      [cartSummaryAge, form.querySelector<HTMLInputElement>('[name=person-age]')?.value.trim()],
       [
-        copy.text.cartSummaryNameTemplate,
-        form.querySelector<HTMLInputElement>('[name=person-name]')?.value.trim(),
-      ],
-      [
-        copy.text.cartSummaryAgeTemplate,
-        form.querySelector<HTMLInputElement>('[name=person-age]')?.value.trim(),
-      ],
-      [
-        copy.text.cartMessageGenderTemplate,
+        cartMessageGender,
         form.querySelector<HTMLInputElement>('[name=person-gender]:checked')?.value.trim(),
       ],
       [
-        copy.text.cartMessageEventDateTemplate,
+        cartMessageEventDate,
         form.querySelector<HTMLInputElement>('[name=event-date]')?.value.trim(),
       ],
       [
-        copy.text.cartSummaryPieceCountTemplate,
+        cartSummaryPieceCount,
         form.querySelector<HTMLInputElement>('[name=person-units]:checked')?.value.trim(),
       ],
     ];
-    for (const [template, value] of details) {
-      if (value) {
-        lines.push(formatCopyText(template, { value }));
+    for (const [line, value] of details) {
+      if (value == null || value.length === 0) {
+        continue;
       }
+      lines.push(line(value));
     }
     const notes = form.querySelector<HTMLTextAreaElement>('[name=person-notes]')?.value.trim();
     if (notes) {
-      lines.push(formatCopyText(copy.text.productOrderNotesTemplate, { value: notes }));
+      lines.push(productOrderNotes(notes));
     }
     let couponCode = appliedCoupon || readSavedCoupon();
     if (!couponCode && root.querySelector('.coupon-status[data-state="ok"]')) {
@@ -126,17 +135,17 @@ export function createShopCartView(dependencies: ShopCartViewDependencies) {
     }
     if (couponCode) {
       lines.push('');
-      lines.push(formatCopyText(copy.text.cartMessageCouponTemplate, { code: couponCode }));
+      lines.push(cartMessageCoupon(couponCode));
     }
     const freightResult = root.querySelector('.freight-result[data-state="ok"]');
     const postalCode =
       readSavedPostalCode() ||
       (freightResult ? root.querySelector<HTMLInputElement>('.freight input')?.value || '' : '');
     if (postalCode.replace(/\D/g, '').length === POSTAL_CODE_DIGIT_COUNT) {
-      lines.push(formatCopyText(copy.text.cartSummaryPostalCodeTemplate, { value: postalCode }));
+      lines.push(cartSummaryPostalCode(postalCode));
     }
     lines.push('');
-    lines.push(formatCopyText(copy.text.productOrderLinkTemplate, { url: location.href }));
+    lines.push(productOrderLink(location.href));
     return lines.join('\n');
   }
   function updateCartSendControl() {
@@ -240,12 +249,7 @@ export function createShopCartView(dependencies: ShopCartViewDependencies) {
     lastCartTotal = total;
     cartToggle.setAttribute(
       'aria-label',
-      total
-        ? formatCopyText(copy.text.openCartWithCountAriaLabelTemplate, {
-            count: total,
-            kitWord: total === 1 ? copy.text.cartKitSingular : copy.text.cartKitPlural,
-          })
-        : copy.text.openCartAriaLabel,
+      total ? openCartWithCountAriaLabel(total) : copy.text.openCartAriaLabel,
     );
     cartList.replaceChildren();
     cart.forEach((item, index) => {
@@ -299,9 +303,7 @@ export function createShopCartView(dependencies: ShopCartViewDependencies) {
         prices.hidden = false;
         const unitElement = prices.querySelector('.cart-unit');
         if (unitElement) {
-          unitElement.textContent = formatCopyText(copy.text.perPiecePriceTemplate, {
-            price: formatReais(unit),
-          });
+          unitElement.textContent = perPiecePrice(formatReais(unit));
         }
         applyCartLinePricing(prices, money);
       }

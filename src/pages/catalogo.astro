@@ -6,7 +6,7 @@ import CartPanel from "#components/CartPanel.astro";
 import Footer from "#components/Footer.astro";
 import CatalogFilterIcon from "#components/CatalogFilterIcon.astro";
 import ShopLayout from "#layouts/ShopLayout.astro";
-import { copy, formatCopyText } from "#source/copy.ts";
+import { allFilterLabelWithCount, copy } from "#source/copy.ts";
 import { HeadingLevel } from "#source/heading-level.ts";
 import Pill from "#components/Pill.astro";
 import PartyPopperIcon from "#components/PartyPopperIcon.astro";
@@ -45,9 +45,7 @@ import BackLink from "#components/BackLink.astro";
           dataFilter="todos"
           icon={CatalogFilterIcon}
           interactive
-          label={formatCopyText(copy.text.allFilterLabelWithCount, {
-            count: 0,
-          })}
+          label={allFilterLabelWithCount(0)}
           selected
         />
         <template data-part="category-filter-template">
@@ -55,9 +53,7 @@ import BackLink from "#components/BackLink.astro";
             dataFilter=""
             icon="✦"
             interactive
-            label={formatCopyText(copy.text.allFilterLabelWithCount, {
-              count: 0,
-            })}
+            label={allFilterLabelWithCount(0)}
           />
         </template>
       </CatalogFilterBar>

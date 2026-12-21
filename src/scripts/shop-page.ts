@@ -19,7 +19,8 @@ import {
   THEME_TRANSITION_DELAY_IN_MILLISECONDS,
 } from '#shop/shop-constants.ts';
 import { getCategoriesFromApi } from '#source/category-api-client.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
+import { copy, feedbackDetails, feedbackRatingAriaLabel, shareKitGreeting } from '#source/copy.ts';
+import { MAXIMUM_RATING } from '#source/feedback-repository.ts';
 import { getFeedbacks } from '#source/feedback-repository.ts';
 
 type NavigationState = { isHeaderNavigationScrolling: boolean };
@@ -69,10 +70,7 @@ export function initializeShopPage(dependencies: ShopPageDependencies) {
       card.dataset.variant = 'feedback';
       const stars = document.createElement('div');
       stars.className = 'stars';
-      stars.setAttribute(
-        'aria-label',
-        formatCopyText(copy.text.feedbackRatingAriaLabel, { rating: feedback.rating }),
-      );
+      stars.setAttribute('aria-label', feedbackRatingAriaLabel(feedback.rating, MAXIMUM_RATING));
       stars.setAttribute('role', 'img');
       stars.textContent = '★★★★★';
       const text = document.createElement('p');
@@ -81,11 +79,11 @@ export function initializeShopPage(dependencies: ShopPageDependencies) {
       meta.className = 'client-meta';
       meta.append(document.createTextNode(feedback.name));
       const detail = document.createElement('span');
-      detail.textContent = formatCopyText(copy.text.feedbackDetailsTemplate, {
-        place: `${feedback.city}/${feedback.countryDivision}`,
-        product: feedback.productName,
-        quantity: feedback.quantity,
-      });
+      detail.textContent = feedbackDetails(
+        feedback.productName,
+        feedback.quantity,
+        `${feedback.city}/${feedback.countryDivision}`,
+      );
       meta.append(detail);
       card.append(stars, text, meta);
       return card;
@@ -492,7 +490,7 @@ export function initializeShopPage(dependencies: ShopPageDependencies) {
     const target = link.dataset.share
       ? new URL(link.dataset.share, location.href).href
       : location.href;
-    const text = formatCopyText(copy.text.shareKitGreetingTemplate, { url: target });
+    const text = shareKitGreeting(target);
     link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
   });
   document.querySelectorAll("[data-slot='product-order']").forEach((link) => {

@@ -1,8 +1,8 @@
-import { readScrollEndSettled } from '#tests/browser/helpers/visual-fixes-metrics';
 import {
   FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS,
   SCROLL_SETTLE_MS,
 } from '#tests/browser/helpers/visual-fixes-constants';
+import { readScrollEndSettled } from '#tests/browser/helpers/visual-fixes-metrics';
 
 const MAXIMUM_SCROLL_SETTLE_ATTEMPTS = 10;
 

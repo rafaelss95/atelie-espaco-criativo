@@ -10,7 +10,12 @@ import {
   FILTER_QUERY_PARAMETER,
   SMALL_PACK_QUANTITY,
 } from '#shop/shop-constants.ts';
-import { copy, formatCopyText } from '#source/copy.ts';
+import {
+  allFilterLabelWithCount,
+  copy,
+  perPiecePrice,
+  totalForQuantityLabel,
+} from '#source/copy.ts';
 import { getProductsFromApi } from '#source/product-api-client.ts';
 import { getPromotionRulesFromApi, resolveProductPrice } from '#source/promotions.ts';
 
@@ -195,13 +200,8 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
         const totalLabel = card.querySelector<HTMLElement>("[data-part='product-total-label']");
         const total = card.querySelector<HTMLElement>("[data-part='product-total']");
         if (price && totalLabel && total) {
-          price.textContent = formatCopyText(copy.text.perPiecePriceTemplate, {
-            price: formatReais(resolved.finalPriceInReais),
-          });
-          totalLabel.textContent = formatCopyText(copy.text.totalForQuantityLabelTemplate, {
-            pieces: SMALL_PACK_QUANTITY,
-            total: '',
-          });
+          price.textContent = perPiecePrice(formatReais(resolved.finalPriceInReais));
+          totalLabel.textContent = totalForQuantityLabel(SMALL_PACK_QUANTITY);
           total.textContent = formatReais(resolved.finalPriceInReais * SMALL_PACK_QUANTITY);
         }
       }
@@ -209,9 +209,7 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
     }
     const allFilterLabel = document.querySelector<HTMLElement>("[data-filter='todos'] .pill-label");
     if (allFilterLabel) {
-      allFilterLabel.textContent = formatCopyText(copy.text.allFilterLabelWithCount, {
-        count: products.length,
-      });
+      allFilterLabel.textContent = allFilterLabelWithCount(products.length);
     }
     syncProductPiecePrices();
     const requested = new URL(window.location.href).searchParams.get(FILTER_QUERY_PARAMETER);

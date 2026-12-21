@@ -1,16 +1,11 @@
 ---
-import { copy, formatCopyText } from "#source/copy.ts";
-import { applyStoreCopyTokens, store } from "#source/store.ts";
+import { copy, instagramHandleAriaLabel } from "#source/copy.ts";
+import { store } from "#source/store.ts";
 
-const instagramHandleLabel = applyStoreCopyTokens(
-  copy.text.instagramHandleTemplate,
-);
-const instagramLinkAriaLabel = formatCopyText(
-  copy.text.instagramHandleAriaLabelTemplate,
-  {
-    handle: instagramHandleLabel,
-    instagramLabel: copy.text.instagramLabel,
-  },
+const instagramHandleLabel = copy.text.instagramHandle;
+const instagramLinkAriaLabel = instagramHandleAriaLabel(
+  instagramHandleLabel,
+  copy.text.instagramLabel,
 );
 ---
 <a

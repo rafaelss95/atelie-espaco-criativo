@@ -1,9 +1,9 @@
-import { cartFieldControlGeometryMatches } from '#tests/browser/helpers/visual-fixes-metrics';
 import {
   CENTER_DIVISOR,
   HEADER_CLEARANCE_TOLERANCE_IN_PIXELS,
   VISIBLE_BOX_MINIMUM_IN_PIXELS,
 } from '#tests/browser/helpers/visual-fixes-constants';
+import { cartFieldControlGeometryMatches } from '#tests/browser/helpers/visual-fixes-metrics';
 
 export function headerCartMatchesMenuMetrics(toleranceInPixels) {
   const menu = document.querySelector('.header .menu-toggle');
