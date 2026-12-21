@@ -1,6 +1,7 @@
 import type { Shop } from '#shop/shop-state.ts';
-import { prefersReducedMotion } from '#shop/shop-elements.ts';
+import { prefersReducedMotion, isHidden } from '#shop/shop-elements.ts';
 
+const HALF = 0.5;
 const FALLBACK_TOOLTIP_SIZE_IN_PIXELS = { height: 28, width: 120 };
 const TOOLTIP_CLEARANCE_IN_PIXELS = 16;
 const TOOLTIP_GAP_IN_PIXELS = 10;
@@ -17,39 +18,42 @@ enum TooltipPosition {
 }
 
 export function hidePageTooltip(shop: Shop): void {
-  shop.state.tooltipHost = null;
+  const { state } = shop;
+  state.tooltipHost = null;
   hideTooltipElement(shop.elements.pageTooltip);
 }
 
 export function hideTooltipElement(element: HTMLElement): void {
-  if (element.hidden) {
+  const { dataset } = element;
+  if (isHidden(element)) {
     return;
   }
   globalThis.clearTimeout(hideTimers.get(element));
   showNumbers.set(element, (showNumbers.get(element) ?? 0) + 1);
-  element.removeAttribute('data-in');
+  delete dataset.in;
   if (prefersReducedMotion()) {
-    element.hidden = true;
+    element.toggleAttribute('hidden', true);
     return;
   }
   hideTimers.set(
     element,
     globalThis.setTimeout(() => {
-      element.hidden = !element.hasAttribute('data-in');
+      element.toggleAttribute('hidden', !Object.hasOwn(dataset, 'in'));
     }, TOOLTIP_HIDE_DELAY_IN_MILLISECONDS),
   );
 }
 
 export function showTooltipElement(element: HTMLElement): void {
+  const { dataset } = element;
   globalThis.clearTimeout(hideTimers.get(element));
   const showNumber = (showNumbers.get(element) ?? 0) + 1;
   showNumbers.set(element, showNumber);
-  element.hidden = false;
+  element.toggleAttribute('hidden', false);
   if (prefersReducedMotion()) {
     element.toggleAttribute('data-in', true);
     return;
   }
-  element.removeAttribute('data-in');
+  delete dataset.in;
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       element.toggleAttribute('data-in', showNumbers.get(element) === showNumber);
@@ -59,8 +63,20 @@ export function showTooltipElement(element: HTMLElement): void {
 
 export function startPageTooltip(shop: Shop): void {
   const { signal } = shop;
-  document.addEventListener('pointerover', (event) => enterHost(shop, event), { signal });
-  document.addEventListener('pointerout', (event) => leaveHost(shop, event), { signal });
+  document.addEventListener(
+    'pointerover',
+    (event) => {
+      enterHost(shop, event);
+    },
+    { signal },
+  );
+  document.addEventListener(
+    'pointerout',
+    (event) => {
+      leaveHost(shop, event);
+    },
+    { signal },
+  );
   document.addEventListener(
     'focusout',
     (event) => {
@@ -82,19 +98,22 @@ export function startPageTooltip(shop: Shop): void {
     },
     { signal },
   );
-  globalThis.addEventListener('scroll', () => placePageTooltip(shop), {
-    capture: true,
-    passive: true,
-    signal,
-  });
+  globalThis.addEventListener(
+    'scroll',
+    () => {
+      placePageTooltip(shop);
+    },
+    { capture: true, passive: true, signal },
+  );
 }
 
 function enterHost(shop: Shop, event: PointerEvent): void {
+  const { state } = shop;
   const host = tooltipHost(event.target);
   if (host == null) {
     return;
   }
-  host.removeAttribute('data-tooltip-dismissed');
+  delete host.dataset.tooltipDismissed;
   if (event.relatedTarget instanceof Node && host.contains(event.relatedTarget)) {
     return;
   }
@@ -103,14 +122,14 @@ function enterHost(shop: Shop, event: PointerEvent): void {
   if (text.length === 0) {
     return;
   }
-  if (shop.state.tooltipHost === host) {
+  if (state.tooltipHost === host) {
     globalThis.clearTimeout(hideTimers.get(pageTooltip));
     pageTooltip.hidden = false;
     pageTooltip.toggleAttribute('data-in', true);
     placePageTooltip(shop);
     return;
   }
-  shop.state.tooltipHost = host;
+  state.tooltipHost = host;
   pageTooltip.textContent = text;
   pageTooltip.hidden = false;
   placePageTooltip(shop);
@@ -131,7 +150,7 @@ function leaveHost(shop: Shop, event: PointerEvent): void {
 function placePageTooltip(shop: Shop): void {
   const { pageTooltip } = shop.elements;
   const host = shop.state.tooltipHost;
-  if (host == null || pageTooltip.hidden) {
+  if (host == null || isHidden(pageTooltip)) {
     return;
   }
   const box = host.getBoundingClientRect();
@@ -155,7 +174,7 @@ function tooltipHost(target: EventTarget | null): HTMLElement | null {
 }
 
 function tooltipPoint(box: DOMRect, size: TooltipSize, position: TooltipPosition): TooltipPoint {
-  const middle = box.top + box.height / 2;
+  const middle = box.top + box.height * HALF;
   switch (position) {
     case TooltipPosition.BOTTOM:
       return { left: centeredLeft(box, size), top: box.bottom + TOOLTIP_GAP_IN_PIXELS };
@@ -169,16 +188,16 @@ function tooltipPoint(box: DOMRect, size: TooltipSize, position: TooltipPosition
 }
 
 function centeredLeft(box: DOMRect, size: TooltipSize): number {
-  const half = size.width / 2;
+  const half = size.width * HALF;
   return Math.min(
-    Math.max(box.left + box.width / 2, half + TOOLTIP_CLEARANCE_IN_PIXELS),
+    Math.max(box.left + box.width * HALF, half + TOOLTIP_CLEARANCE_IN_PIXELS),
     innerWidth - half - TOOLTIP_CLEARANCE_IN_PIXELS,
   );
 }
 
 function tooltipPosition(box: DOMRect, size: TooltipSize): TooltipPosition {
   const fitsLeft = box.left >= size.width + TOOLTIP_CLEARANCE_IN_PIXELS;
-  if (fitsLeft && box.right + size.width / 2 > innerWidth) {
+  if (fitsLeft && box.right + size.width * HALF > innerWidth) {
     return TooltipPosition.LEFT;
   }
   if (box.top >= size.height + TOOLTIP_CLEARANCE_IN_PIXELS) {

@@ -1,5 +1,13 @@
-const PACK_QUANTITIES = [10, 25, 50, 100] as const;
-const [SMALLEST_PACK_QUANTITY] = PACK_QUANTITIES;
+const SMALLEST_PACK_QUANTITY = 10;
+const MEDIUM_PACK_QUANTITY = 25;
+const LARGE_PACK_QUANTITY = 50;
+const BULK_PACK_QUANTITY = 100;
+const packs: ReadonlyArray<number> = [
+  SMALLEST_PACK_QUANTITY,
+  MEDIUM_PACK_QUANTITY,
+  LARGE_PACK_QUANTITY,
+  BULK_PACK_QUANTITY,
+];
 
 export enum PackStep {
   DOWN = 'down',
@@ -7,17 +15,17 @@ export enum PackStep {
 }
 
 export function packQuantities(): ReadonlyArray<number> {
-  return PACK_QUANTITIES;
+  return packs;
 }
 
 export function packQuantity(units: string): number {
   const value = Number(units);
-  return PACK_QUANTITIES.find((quantity) => quantity === value) ?? SMALLEST_PACK_QUANTITY;
+  return packs.includes(value) ? value : SMALLEST_PACK_QUANTITY;
 }
 
 export function steppedPackQuantity(units: string, step: PackStep): number | null {
-  const index = PACK_QUANTITIES.indexOf(packQuantity(units) as (typeof PACK_QUANTITIES)[number]);
-  const next = PACK_QUANTITIES[step === PackStep.UP ? index + 1 : index - 1];
+  const index = packs.indexOf(packQuantity(units));
+  const next = packs[step === PackStep.UP ? index + 1 : index - 1];
   return next ?? null;
 }
 

@@ -14,23 +14,18 @@ export const PRODUCT_PAGE_TEMPLATE_PATH = '/produtos/_modelo.html';
 export const SITEMAP_PATH = '/sitemap.xml';
 
 export function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/gu, (character) => {
+  return value.replaceAll(/[&<>"']/gu, (character) => {
     switch (character) {
-      case '&': {
+      case '&':
         return '&amp;';
-      }
-      case '<': {
+      case '<':
         return '&lt;';
-      }
-      case '>': {
+      case '>':
         return '&gt;';
-      }
-      case '"': {
+      case '"':
         return '&quot;';
-      }
-      default: {
+      default:
         return '&#39;';
-      }
     }
   });
 }
@@ -57,7 +52,7 @@ export function productDatabaseRecord(row: Record<string, unknown>): ProductApiR
       differential: String(row.differential),
       dimensionsInCentimeters: dimensions,
       finishing: String(row.finishing),
-      id: row.id as ProductRecord['id'],
+      id: row.id,
       images,
       includes: String(row.includes),
       isFeatured: Number(row.is_featured) === 1,
@@ -203,7 +198,7 @@ export async function productBySlug(
   if (request.method !== 'GET') {
     return productJsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
   }
-  let routeSlug: string;
+  let routeSlug = '';
   try {
     routeSlug = decodeURIComponent(pathname.slice(PRODUCTS_API_PATH.length + 1));
   } catch {
@@ -235,7 +230,7 @@ export async function productPage(
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return environment.ASSETS.fetch(request);
   }
-  let routeSlug: string;
+  let routeSlug = '';
   try {
     routeSlug = decodeURIComponent(pathname.slice('/produtos/'.length));
   } catch {
@@ -272,7 +267,7 @@ export async function productPage(
   const safeDescription = escapeHtml(product.description);
   const safeCanonical = escapeHtml(new URL(product.pagePath, request.url).href);
   const safeImage = escapeHtml(
-    new URL(product.images[0]?.src || '/assets/open-graph.png', request.url).href,
+    new URL(product.images[0]?.src ?? '/assets/open-graph.png', request.url).href,
   );
   const renderedHtml = html
     .replace('data-product-route-slug=""', `data-product-route-slug="${escapeHtml(routeSlug)}"`)

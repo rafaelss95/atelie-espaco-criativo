@@ -1,5 +1,6 @@
 import type { CouponRecord } from '#source/coupon.ts';
 import type { WorkerEnvironment } from '#worker/shared.ts';
+import { normalizedCouponCode } from '#source/coupon.ts';
 import { HttpStatusCode } from '#source/http-status-code.ts';
 import { jsonResponse } from '#worker/shared.ts';
 
@@ -43,7 +44,7 @@ export async function lookupCoupon(
   if (request.method !== 'POST') {
     return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
   }
-  let payload: unknown;
+  let payload: unknown = null;
   try {
     payload = await request.json();
   } catch {
@@ -52,7 +53,7 @@ export async function lookupCoupon(
   if (!isCouponLookupRequest(payload)) {
     return jsonResponse({ error: 'invalid_coupon_request' }, HttpStatusCode.BAD_REQUEST);
   }
-  const normalizedCode = payload.code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const normalizedCode = normalizedCouponCode(payload.code);
   const coupon = await couponByCode(normalizedCode, environment);
   return jsonResponse({ coupon }, HttpStatusCode.OK);
 }

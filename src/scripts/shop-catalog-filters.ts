@@ -23,7 +23,7 @@ export function applyFilter(category: string): void {
   for (const card of findParts('product-card', HTMLElement)) {
     const isShown = category === ALL_FILTER || card.dataset.category === category;
     card.hidden = !isShown;
-    card.removeAttribute('data-filtering');
+    delete card.dataset.filtering;
     if (!isShown) {
       continue;
     }
@@ -103,7 +103,11 @@ export function startCatalogFilters(shop: Shop): void {
 }
 
 function showProductFromHash(): void {
-  const card = document.getElementById(decodeURIComponent(location.hash.replace(/^#/u, '')));
+  const identifier = decodeURIComponent(location.hash.replace(/^#/u, ''));
+  const card =
+    identifier.length === 0
+      ? null
+      : document.querySelector<HTMLElement>(`#${CSS.escape(identifier)}`);
   if (card?.dataset.part !== 'product-card') {
     return;
   }

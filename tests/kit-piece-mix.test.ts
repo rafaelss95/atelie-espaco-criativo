@@ -43,19 +43,23 @@ test('splits quantities from product mix data', () => {
     EXPECTED_BAPTISM_OTHER_PART,
   ]);
 });
+
 test('formats product mix using singular and plural names', () => {
   expect(mixDivision(BAPTISM_QUANTITY, BAPTISM_MIX)).toBe(
     '4 Caixas Anjinho, 3 Caixas Capela e 3 Porta-amêndoas',
   );
 });
+
 test('formats a single-part mix without a joiner', () => {
   expect(mixDivision(1, SINGLE_PART_MIX)).toBe('1 Peça');
 });
+
 test('formats assembly text supplied by the product record', () => {
   expect(mixDivision(EASY_ASSEMBLY_QUANTITY, EASY_ASSEMBLY_MIX)).toBe(
     '3 caixas pré-cortadas e vincadas',
   );
 });
+
 test('breaks largest-remainder ties by part order', () => {
   expect(splitLargestRemainder(MULTIPLE_PART_QUANTITY, TIE_BREAK_MIX)).toEqual([
     TIE_BREAK_FIRST_PART,

@@ -34,14 +34,14 @@ const SHIPPING_REGION_ROWS = [
 
 function workerEnvironment(): WorkerEnvironment {
   return {
-    ASSETS: { fetch: async () => new Response() },
+    ASSETS: { fetch: () => new Response() },
     SHIPPING_TOKEN_STORE: {
-      get: () => ({ fetch: async () => new Response() }),
+      get: () => ({ fetch: () => new Response() }),
       idFromName: (name: string) => name,
     },
     STORE_DATA_DATABASE: {
       prepare(query: string) {
-        let results: readonly unknown[] = PROMOTION_ROWS;
+        let results: ReadonlyArray<unknown> = PROMOTION_ROWS;
         if (query.includes('FROM categories')) {
           results = CATEGORY_ROWS;
         } else if (query.includes('FROM feedbacks')) {
@@ -49,7 +49,7 @@ function workerEnvironment(): WorkerEnvironment {
         } else if (query.includes('FROM shipping_regions')) {
           results = SHIPPING_REGION_ROWS;
         }
-        return { all: async <Value>() => ({ results: results as Value[] }) };
+        return { all: <Value>() => ({ results: results as Value[] }) };
       },
     },
   } as unknown as WorkerEnvironment;

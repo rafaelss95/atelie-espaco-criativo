@@ -19,10 +19,10 @@ export function startFaq(shop: Shop): void {
       'click',
       (event) => {
         event.preventDefault();
-        const isOpening = !item.hasAttribute('data-expanded');
+        const isOpening = !Object.hasOwn(item.dataset, 'expanded');
         if (isOpening) {
           for (const other of items) {
-            if (other !== item && other.hasAttribute('data-expanded')) {
+            if (other !== item && Object.hasOwn(other.dataset, 'expanded')) {
               toggleItem(other, false);
             }
           }
@@ -44,10 +44,12 @@ function closedHeight(item: HTMLDetailsElement): number {
     style.paddingBottom,
     style.borderTopWidth,
     style.borderBottomWidth,
-  ].reduce<number>((accumulator, value) => accumulator + Number.parseFloat(String(value)), 0);
+  ].reduce<number>((accumulator, value) => accumulator + Number(String(value)), 0);
 }
 
 function toggleItem(item: HTMLDetailsElement, isOpening: boolean): void {
+  const { dataset } = item;
+  const { style } = item;
   const answer = findPart('faq-answer', HTMLElement, item);
   if (answer == null) {
     return;
@@ -59,19 +61,19 @@ function toggleItem(item: HTMLDetailsElement, isOpening: boolean): void {
   item.toggleAttribute('data-expanded', isOpening);
   item.toggleAttribute('data-closing', !isOpening);
   if (isOpening) {
-    item.open = true;
+    item.toggleAttribute('open', true);
   }
   const finish = (): void => {
-    item.style.overflow = '';
-    item.removeAttribute('data-closing');
-    item.open = item.hasAttribute('data-expanded');
+    style.overflow = '';
+    delete dataset.closing;
+    item.toggleAttribute('open', Object.hasOwn(dataset, 'expanded'));
   };
   if (prefersReducedMotion()) {
     finish();
     return;
   }
   const endHeight = isOpening ? item.offsetHeight : closedHeight(item);
-  item.style.overflow = 'hidden';
+  style.overflow = 'hidden';
   const resize = item.animate(
     { height: [`${String(startHeight)}px`, `${String(endHeight)}px`] },
     { duration: isOpening ? OPEN_IN_MILLISECONDS : CLOSE_IN_MILLISECONDS, easing: EASE_OUT_SOFT },

@@ -12,7 +12,7 @@ export default defineConfig({
       {
         configureServer(server) {
           server.middlewares.use((request, _response, next) => {
-            const requestUrl = new URL(request.url || '/', 'http://localhost');
+            const requestUrl = new URL(request.url ?? '/', 'http://localhost');
             if (
               requestUrl.pathname.startsWith('/produtos/') &&
               requestUrl.pathname !== '/produtos/_modelo'

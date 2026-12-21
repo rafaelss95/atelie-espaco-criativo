@@ -29,7 +29,7 @@ export function lineTotalInReais(piecePrice: number, pieces: number, lineQuantit
 }
 
 export function parsePiecePriceAttribute(value: string | null): number | null {
-  if (!value) {
+  if (value == null || value.length === 0) {
     return null;
   }
   const parsed = Number(value);

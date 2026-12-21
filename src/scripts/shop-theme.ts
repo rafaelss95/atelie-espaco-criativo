@@ -25,7 +25,7 @@ export function startTheme(shop: Shop): void {
       toggle.toggleAttribute('data-switching', isAnimated);
       applyTheme(next);
       globalThis.setTimeout(() => {
-        toggle.removeAttribute('data-switching');
+        delete toggle.dataset.switching;
       }, THEME_TRANSITION_IN_MILLISECONDS);
     },
     { signal: shop.signal },

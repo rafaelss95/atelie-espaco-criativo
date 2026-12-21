@@ -1,4 +1,6 @@
+import type { Payload } from '#source/api-payload.ts';
 import type { ProductId } from '#source/products.ts';
+import { getApiValue, isPayload } from '#source/api-payload.ts';
 
 const CENTS_PER_REAL = 100;
 
@@ -14,21 +16,29 @@ export enum PromotionScopeKind {
   ONLY = 'only',
 }
 
+const listNameByScope: ReadonlyMap<unknown, string | null> = new Map([
+  [PromotionScopeKind.ALL, null],
+  [PromotionScopeKind.ALL_EXCEPT, 'productIds'],
+  [PromotionScopeKind.CATEGORIES, 'categoryIds'],
+  [PromotionScopeKind.ONLY, 'productIds'],
+]);
+const ruleTypes: ReadonlySet<unknown> = new Set(Object.values(PromotionRuleType));
+
 export type PromotionScopeAll = { kind: PromotionScopeKind.ALL };
 
 export type PromotionScopeAllExcept = {
   kind: PromotionScopeKind.ALL_EXCEPT;
-  productIds: readonly ProductId[];
+  productIds: ReadonlyArray<ProductId>;
 };
 
 export type PromotionScopeCategories = {
-  categoryIds: readonly string[];
+  categoryIds: ReadonlyArray<string>;
   kind: PromotionScopeKind.CATEGORIES;
 };
 
 export type PromotionScopeOnly = {
   kind: PromotionScopeKind.ONLY;
-  productIds: readonly ProductId[];
+  productIds: ReadonlyArray<ProductId>;
 };
 
 export type PromotionScope =
@@ -46,8 +56,6 @@ export type PromotionRule = {
   type: PromotionRuleType;
   value: number;
 };
-
-type PromotionApiPayload = { promotions?: unknown };
 
 export type PromotionProduct = {
   basePriceInReais: number;
@@ -67,56 +75,36 @@ export type ResolvedProductPrice = {
   finalPriceInReais: number;
 };
 
-export async function getPromotionRulesFromApi(): Promise<readonly PromotionRule[]> {
-  try {
-    const response = await fetch('/api/promotions', { headers: { Accept: 'application/json' } });
-    if (!response.ok) {
-      return [];
-    }
-    const payload = (await response.json()) as PromotionApiPayload;
-    if (!Array.isArray(payload.promotions)) {
-      return [];
-    }
-    return payload.promotions.filter(isPromotionRule);
-  } catch {
-    return [];
-  }
+export async function getPromotionRulesFromApi(): Promise<ReadonlyArray<PromotionRule>> {
+  const promotions = await getApiValue('/api/promotions', 'promotions');
+  return Array.isArray(promotions) ? promotions.filter((rule) => isPromotionRule(rule)) : [];
 }
 
 function isPromotionRule(value: unknown): value is PromotionRule {
-  if (typeof value !== 'object' || value === null) {
+  return (
+    isPayload(value) &&
+    typeof value.id === 'string' &&
+    typeof value.value === 'number' &&
+    ruleTypes.has(value.type) &&
+    isPromotionScope(value.scope)
+  );
+}
+
+function isPromotionScope(scope: unknown): boolean {
+  if (!isPayload(scope)) {
     return false;
   }
-  const rule = value as Partial<PromotionRule>;
-  if (
-    typeof rule.id !== 'string' ||
-    typeof rule.value !== 'number' ||
-    !Object.values(PromotionRuleType).includes(rule.type as PromotionRuleType) ||
-    typeof rule.scope !== 'object' ||
-    rule.scope === null ||
-    !Object.values(PromotionScopeKind).includes(rule.scope.kind)
-  ) {
-    return false;
-  }
-  switch (rule.scope.kind) {
-    case PromotionScopeKind.ALL: {
-      return true;
-    }
-    case PromotionScopeKind.ALL_EXCEPT: {
-      return 'productIds' in rule.scope && Array.isArray(rule.scope.productIds);
-    }
-    case PromotionScopeKind.CATEGORIES: {
-      return 'categoryIds' in rule.scope && Array.isArray(rule.scope.categoryIds);
-    }
-    case PromotionScopeKind.ONLY: {
-      return 'productIds' in rule.scope && Array.isArray(rule.scope.productIds);
-    }
-  }
+  const listName = listNameByScope.get(scope.kind);
+  return listName !== undefined && hasScopeList(scope, listName);
+}
+
+function hasScopeList(scope: Payload, listName: string | null): boolean {
+  return listName == null || Array.isArray(scope[listName]);
 }
 
 export function resolveProductPrice(
   product: PromotionProduct,
-  rules: readonly PromotionRule[],
+  rules: ReadonlyArray<PromotionRule>,
   at: Date,
 ): ResolvedProductPrice {
   const basePriceInReais = product.basePriceInReais;
@@ -139,9 +127,9 @@ export function resolveProductPrice(
 }
 
 export function cartTotalInReais(
-  lines: readonly PromotionCartLine[],
-  rules: readonly PromotionRule[],
-  products: readonly PromotionProduct[],
+  lines: ReadonlyArray<PromotionCartLine>,
+  rules: ReadonlyArray<PromotionRule>,
+  products: ReadonlyArray<PromotionProduct>,
   at: Date,
 ): number {
   let sum = 0;
@@ -165,13 +153,13 @@ function ruleMatchesProduct(rule: PromotionRule, product: PromotionProduct, at: 
 }
 
 function ruleIsActive(rule: PromotionRule, at: Date): boolean {
-  if (rule.startsAt) {
+  if (rule.startsAt != null) {
     const starts = Date.parse(rule.startsAt);
     if (Number.isFinite(starts) && at.getTime() < starts) {
       return false;
     }
   }
-  if (rule.endsAt) {
+  if (rule.endsAt != null) {
     const ends = Date.parse(rule.endsAt);
     if (Number.isFinite(ends) && at.getTime() > ends) {
       return false;
@@ -182,18 +170,14 @@ function ruleIsActive(rule: PromotionRule, at: Date): boolean {
 
 function scopeMatches(scope: PromotionScope, product: PromotionProduct): boolean {
   switch (scope.kind) {
-    case PromotionScopeKind.ALL: {
+    case PromotionScopeKind.ALL:
       return true;
-    }
-    case PromotionScopeKind.ALL_EXCEPT: {
+    case PromotionScopeKind.ALL_EXCEPT:
       return !scope.productIds.includes(product.productId);
-    }
-    case PromotionScopeKind.CATEGORIES: {
+    case PromotionScopeKind.CATEGORIES:
       return scope.categoryIds.includes(product.categoryId);
-    }
-    case PromotionScopeKind.ONLY: {
+    case PromotionScopeKind.ONLY:
       return scope.productIds.includes(product.productId);
-    }
   }
 }
 

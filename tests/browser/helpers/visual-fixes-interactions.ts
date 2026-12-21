@@ -13,14 +13,14 @@ import {
 } from '#tests/browser/helpers/visual-fixes-metrics';
 
 export async function ensureDarkTheme(page) {
-  const toggle = page.getByRole('switch', { name: /Modo/ });
+  const toggle = page.getByRole('switch', { name: /modo/iu });
   if ((await toggle.getAttribute('aria-label')) === 'Mudar para modo escuro') {
     await toggle.click();
   }
 }
 
 export async function ensureLightTheme(page) {
-  const toggle = page.getByRole('switch', { name: /Modo/ });
+  const toggle = page.getByRole('switch', { name: /modo/iu });
   if ((await toggle.getAttribute('aria-label')) === 'Mudar para modo claro') {
     await toggle.click();
   }

@@ -28,8 +28,8 @@ export function createShopState(): ShopState {
     coupon: null,
     couponLookupNumber: 0,
     couponNote: { state: null, text: '' },
-    freightNote: { state: null, text: '' },
     freightLookupNumber: 0,
+    freightNote: { state: null, text: '' },
     isHeaderNavigationScrolling: false,
     isReady: false,
     lastCartPieceCount: null,
@@ -57,7 +57,7 @@ export function cartElements(): CartElements {
 export type CartElements = {
   cartClear: HTMLButtonElement;
   cartClose: HTMLButtonElement;
-  cartCounts: Array<HTMLElement>;
+  cartCounts: HTMLElement[];
   cartEdge: HTMLButtonElement;
   cartEmpty: HTMLElement;
   cartList: HTMLUListElement;
@@ -99,7 +99,7 @@ export type CheckoutNote = { state: NoteState | null; text: string };
 export type Shop = { elements: CartElements; signal: AbortSignal; state: ShopState };
 
 export type ShopState = {
-  cart: Array<CartItem>;
+  cart: CartItem[];
   cartCloseNumber: number;
   catalog: Catalog;
   coupon: { code: string; discountPercentage: number } | null;

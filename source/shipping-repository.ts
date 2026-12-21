@@ -1,3 +1,5 @@
+import { getApiList, hasNumbers, hasTexts, isPayload } from '#source/api-payload.ts';
+
 export type ShippingEstimate = { highInReais: number; lowInReais: number; region: string };
 
 export type ShippingProduct = { productId: string; quantity: number };
@@ -9,22 +11,17 @@ type PostalRegionBand = {
   minimumPostalCode: number;
 };
 
-type PostalRegionApiPayload = { regions?: unknown };
-
-type PostalRegionApiRecords = { regions: unknown[] };
-
 export type ShippingRequest = {
   destinationPostalCode: string;
-  products: readonly ShippingProduct[];
+  products: ReadonlyArray<ShippingProduct>;
 };
 
-type MelhorEnvioQuote = { custom_price?: number | string; price?: number | string };
-
 const MINIMUM_SHIPPING_PRICE_IN_REAIS = 0;
+
 function estimateFromProviderQuotes(
   request: ShippingRequest,
   payload: unknown,
-  regions: readonly PostalRegionBand[],
+  regions: ReadonlyArray<PostalRegionBand>,
 ): ShippingEstimate | null {
   if (!Array.isArray(payload)) {
     return null;
@@ -33,11 +30,11 @@ function estimateFromProviderQuotes(
   const band = regions.find(
     (entry) => postalCode >= entry.minimumPostalCode && postalCode <= entry.maximumPostalCode,
   );
-  if (!band) {
+  if (band == null) {
     return null;
   }
   const prices = payload
-    .filter((quote): quote is MelhorEnvioQuote => typeof quote === 'object' && quote !== null)
+    .filter((quote) => isPayload(quote))
     .map((quote) => Number(quote.custom_price ?? quote.price))
     .filter((price) => Number.isFinite(price) && price > MINIMUM_SHIPPING_PRICE_IN_REAIS);
   if (prices.length === 0) {
@@ -49,49 +46,30 @@ function estimateFromProviderQuotes(
 export async function getShippingEstimate(
   request: ShippingRequest,
 ): Promise<ShippingEstimate | null> {
+  const [quotes, regions] = await Promise.all([
+    getProviderQuotes(request),
+    getApiList('/api/shipping-regions', 'regions', isPostalRegionBand),
+  ]);
+  return regions == null ? null : estimateFromProviderQuotes(request, quotes, regions);
+}
+
+async function getProviderQuotes(request: ShippingRequest): Promise<unknown> {
   try {
-    const [quoteResponse, regionResponse] = await Promise.all([
-      fetch('/api/shipping-quotes', {
-        body: JSON.stringify(request),
-        headers: { 'Content-Type': 'application/json' },
-        method: 'POST',
-      }),
-      fetch('/api/shipping-regions', { headers: { Accept: 'application/json' } }),
-    ]);
-    if (!quoteResponse.ok || !regionResponse.ok) {
-      return null;
-    }
-    const [payload, regionPayload] = await Promise.all([
-      quoteResponse.json(),
-      regionResponse.json(),
-    ]);
-    if (
-      typeof regionPayload !== 'object' ||
-      regionPayload === null ||
-      !('regions' in regionPayload) ||
-      !Array.isArray(regionPayload.regions)
-    ) {
-      return null;
-    }
-    const regionPayloadRecord = regionPayload as PostalRegionApiPayload;
-    if (!Array.isArray(regionPayloadRecord.regions)) {
-      return null;
-    }
-    const regionRecords = (regionPayloadRecord as PostalRegionApiRecords).regions;
-    const regions = regionRecords.filter((region): region is PostalRegionBand => {
-      if (typeof region !== 'object' || region === null) {
-        return false;
-      }
-      const band = region as Partial<PostalRegionBand>;
-      return (
-        typeof band.id === 'string' &&
-        typeof band.label === 'string' &&
-        typeof band.minimumPostalCode === 'number' &&
-        typeof band.maximumPostalCode === 'number'
-      );
+    const response = await fetch('/api/shipping-quotes', {
+      body: JSON.stringify(request),
+      headers: { 'Content-Type': 'application/json' },
+      method: 'POST',
     });
-    return estimateFromProviderQuotes(request, payload, regions);
+    return response.ok ? await response.json() : null;
   } catch {
     return null;
   }
+}
+
+function isPostalRegionBand(value: unknown): value is PostalRegionBand {
+  return (
+    isPayload(value) &&
+    hasTexts(value, ['id', 'label']) &&
+    hasNumbers(value, ['maximumPostalCode', 'minimumPostalCode'])
+  );
 }

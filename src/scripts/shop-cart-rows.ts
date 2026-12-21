@@ -26,7 +26,13 @@ enum CartRowAction {
 export function startCartRows(shop: Shop): void {
   const { cartClear, cartList } = shop.elements;
   const { signal } = shop;
-  cartList.addEventListener('click', (event) => clickCartList(shop, event), { signal });
+  cartList.addEventListener(
+    'click',
+    (event) => {
+      clickCartList(shop, event);
+    },
+    { signal },
+  );
   cartClear.addEventListener(
     'click',
     () => {
@@ -53,20 +59,23 @@ function clickCartList(shop: Shop, event: MouseEvent): void {
     }
     return;
   }
-  switch (button.dataset.action) {
-    case CartRowAction.DECREASE:
-      stepPack(shop, row, item, PackStep.DOWN);
-      break;
-    case CartRowAction.INCREASE:
-      stepPack(shop, row, item, PackStep.UP);
-      break;
-    case CartRowAction.REMOVE:
-      removeRow(shop, row);
-      break;
+  runRowAction(shop, row, button.dataset.action);
+}
+
+function runRowAction(shop: Shop, row: HTMLLIElement, action: string | undefined): void {
+  const item = shop.state.cart[Number(row.dataset.index)];
+  if (item == null) {
+    return;
   }
+  if (action === CartRowAction.REMOVE) {
+    removeRow(shop, row);
+    return;
+  }
+  stepPack(shop, row, item, action === CartRowAction.DECREASE ? PackStep.DOWN : PackStep.UP);
 }
 
 function removeRow(shop: Shop, row: HTMLLIElement): void {
+  const { style } = row;
   const { cartList } = shop.elements;
   shop.state.cart.splice(Number(row.dataset.index), 1);
   storeCart(shop);
@@ -74,10 +83,10 @@ function removeRow(shop: Shop, row: HTMLLIElement): void {
     saveCart(shop);
     return;
   }
-  row.style.boxSizing = 'border-box';
-  row.style.height = `${String(row.offsetHeight)}px`;
-  row.style.overflow = 'hidden';
-  row.style.transition = ROW_LEAVE_TRANSITION;
+  style.boxSizing = 'border-box';
+  style.height = `${String(row.offsetHeight)}px`;
+  style.overflow = 'hidden';
+  style.transition = ROW_LEAVE_TRANSITION;
   cartList.style.pointerEvents = 'none';
   let hasSettled = false;
   const settle = (): void => {
@@ -90,7 +99,7 @@ function removeRow(shop: Shop, row: HTMLLIElement): void {
   };
   requestAnimationFrame(() => {
     row.toggleAttribute('data-leaving', true);
-    Object.assign(row.style, ROW_LEAVE_STYLE);
+    Object.assign(style, ROW_LEAVE_STYLE);
   });
   row.addEventListener('transitionend', (event) => {
     if (event.target === row && event.propertyName === 'height') {
@@ -109,6 +118,6 @@ function stepPack(shop: Shop, row: HTMLLIElement, item: CartItem, step: PackStep
     }
     return;
   }
-  item.units = String(quantity);
+  Object.assign(item, { units: String(quantity) });
   saveCart(shop, { index, kind: step === PackStep.UP ? CartChangeKind.UP : CartChangeKind.DOWN });
 }

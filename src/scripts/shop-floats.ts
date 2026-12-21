@@ -1,6 +1,6 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { syncCartEdgeVisibility } from '#shop/shop-cart-panel.ts';
-import { findPart, findParts } from '#shop/shop-elements.ts';
+import { findPart, findParts, isHidden } from '#shop/shop-elements.ts';
 
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
 const FALLBACK_FLOAT_HEIGHT_IN_PIXELS = 72;
@@ -11,6 +11,7 @@ const SCROLL_END_TOLERANCE_IN_PIXELS = 1;
 const SCROLL_TAIL_GAP_IN_PIXELS = 8;
 
 export function startFloats(shop: Shop): void {
+  const { state } = shop;
   const { signal } = shop;
   const main = document.querySelector('main');
   const toTop = findPart('to-top', HTMLElement);
@@ -28,7 +29,7 @@ export function startFloats(shop: Shop): void {
   main?.addEventListener(
     'scrollend',
     () => {
-      shop.state.isHeaderNavigationScrolling = false;
+      state.isHeaderNavigationScrolling = false;
     },
     { passive: true, signal },
   );
@@ -92,7 +93,7 @@ function footerShown(main: HTMLElement, wasShown: boolean, footerHeight: number)
 }
 
 function remLength(pixels: number): string {
-  const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const rootFontSize = Number(getComputedStyle(document.documentElement).fontSize);
   const size = rootFontSize > 0 ? rootFontSize : FALLBACK_ROOT_FONT_SIZE_IN_PIXELS;
   return `${String(pixels / size)}rem`;
 }
@@ -104,7 +105,7 @@ function syncFloatHeight(): void {
     findParts('to-top', HTMLElement),
   ].flat()) {
     const style = getComputedStyle(float);
-    const isShown = !float.hidden && style.display !== 'none' && style.visibility !== 'hidden';
+    const isShown = !isHidden(float) && style.display !== 'none' && style.visibility !== 'hidden';
     const box = float.getBoundingClientRect();
     if (isShown && box.width > 0 && box.height > 0) {
       floatHeight = Math.max(floatHeight, box.height);

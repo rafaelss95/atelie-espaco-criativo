@@ -68,15 +68,15 @@ const linkedData = JSON.stringify(storeJsonLd());
           if (saved === "dark" || saved === "light") {
             theme = saved;
           } else if (
-            window.matchMedia("(prefers-color-scheme: dark)").matches
+            globalThis.matchMedia("(prefers-color-scheme: dark)").matches
           ) {
             theme = "dark";
           }
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (error) {
-          document.documentElement.setAttribute("data-theme", "light");
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = "light";
         }
-        document.documentElement.setAttribute("data-season", "natal");
+        document.documentElement.dataset.season = "natal";
       })();
     </script>
   </head>

@@ -14,6 +14,7 @@ export function writeOfferPrices(
   offer: HTMLElement,
   product: ProductRecord,
 ): number {
+  const { dataset } = offer;
   const resolved = resolveProductPrice(
     {
       basePriceInReais: product.piecePriceInReais,
@@ -23,8 +24,8 @@ export function writeOfferPrices(
     catalog.promotionRules,
     new Date(),
   );
-  offer.dataset.productId = product.id;
-  offer.dataset.basePiecePrice = String(product.piecePriceInReais);
-  offer.dataset.piecePrice = String(resolved.finalPriceInReais);
+  dataset.productId = product.id;
+  dataset.basePiecePrice = String(product.piecePriceInReais);
+  dataset.piecePrice = String(resolved.finalPriceInReais);
   return resolved.finalPriceInReais;
 }

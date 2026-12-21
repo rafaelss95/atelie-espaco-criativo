@@ -1,4 +1,5 @@
-import { defineConfig, type PlaywrightTestProject } from '@playwright/test';
+import type { PlaywrightTestProject } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
 const BROWSER_NAMES = ['chromium', 'webkit'] as const;
 const COLOR_SCHEMES = ['dark', 'light'] as const;
@@ -114,8 +115,8 @@ function deviceOptions(device: Device): DeviceOptions {
   };
 }
 
-function phoneProjects(): Array<PlaywrightTestProject> {
-  const projects: Array<PlaywrightTestProject> = [];
+function phoneProjects(): PlaywrightTestProject[] {
+  const projects: PlaywrightTestProject[] = [];
   for (const browserName of BROWSER_NAMES) {
     for (const colorScheme of COLOR_SCHEMES) {
       for (const viewport of PHONE_SIZES) {
@@ -130,8 +131,8 @@ function phoneProjects(): Array<PlaywrightTestProject> {
   return projects;
 }
 
-function responsiveProjects(): Array<PlaywrightTestProject> {
-  const projects: Array<PlaywrightTestProject> = [];
+function responsiveProjects(): PlaywrightTestProject[] {
+  const projects: PlaywrightTestProject[] = [];
   for (const browserName of BROWSER_NAMES) {
     for (const colorScheme of COLOR_SCHEMES) {
       for (const isPhone of [false, true]) {

@@ -37,10 +37,10 @@ export function addKit(shop: Shop, kit: NewCartKit): void {
   saveCart(shop, { index: cart.length - 1, kind: CartChangeKind.ENTER });
 }
 
-export function loadCart(): Array<CartItem> {
+export function loadCart(): CartItem[] {
   try {
     const saved: unknown = JSON.parse(readStored(StorageKind.LOCAL, CART_STORAGE_KEY) ?? '[]');
-    return Array.isArray(saved) ? saved.flatMap(savedCartItem) : [];
+    return Array.isArray(saved) ? saved.flatMap((item) => savedCartItem(item)) : [];
   } catch {
     return [];
   }
@@ -77,7 +77,7 @@ function isSamePerson(item: CartItem, person: CartPerson): boolean {
   return pairs.every(([saved, chosen]) => saved === chosen);
 }
 
-function savedCartItem(value: unknown): Array<CartItem> {
+function savedCartItem(value: unknown): CartItem[] {
   if (typeof value !== 'object' || value == null) {
     return [];
   }

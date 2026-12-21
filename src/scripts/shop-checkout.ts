@@ -1,23 +1,23 @@
 import type { CheckoutNote, Shop } from '#shop/shop-state.ts';
 import { syncControlReason } from '#shop/shop-disabled-reasons.ts';
-import { findParts, toggleState } from '#shop/shop-elements.ts';
+import { findParts, toggleState, isHidden } from '#shop/shop-elements.ts';
 import { readSavedPostalCode } from '#shop/shop-order-text.ts';
 
 export function checkoutParts<T extends Element>(
   shop: Shop,
   name: string,
   kind: abstract new () => T,
-): Array<T> {
+): T[] {
   const { cartPanel } = shop.elements;
   const parts = findParts(name, kind);
-  if (cartPanel.hidden) {
+  if (isHidden(cartPanel)) {
     return parts;
   }
   return parts.filter((part) => cartPanel.contains(part));
 }
 
 export function showNote(element: HTMLElement, note: CheckoutNote): void {
-  element.textContent = note.text;
+  element.replaceChildren(note.text);
   toggleState(element, note.state);
 }
 
@@ -36,13 +36,13 @@ export function syncCheckoutFields(shop: Shop): void {
     showNote(result, state.freightNote);
   }
   for (const form of findParts('freight-form', HTMLFormElement)) {
-    form.removeAttribute('data-calculating');
+    delete form.dataset.calculating;
   }
   for (const input of [
     findParts('coupon-input', HTMLInputElement),
     findParts('postal-code-input', HTMLInputElement),
   ].flat()) {
-    input.removeAttribute('data-shake');
+    delete input.dataset.shake;
     delete input.dataset.touched;
   }
   enableCheckoutButtons(shop);

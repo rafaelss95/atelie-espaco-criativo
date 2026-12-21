@@ -4,7 +4,8 @@ import { findPart, partSelector, prefersReducedMotion } from '#shop/shop-element
 import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
 import { copy } from '#source/copy.ts';
 
-const HASH_RETRY_DELAYS_IN_MILLISECONDS = [0, 50, 150] as const;
+const LONG_HASH_RETRY_IN_MILLISECONDS = 150;
+const SHORT_HASH_RETRY_IN_MILLISECONDS = 50;
 const SCROLL_ANCHOR_GAP_IN_PIXELS = 16;
 const SCROLL_END_SLACK_IN_PIXELS = 8;
 const SCROLL_SPY_SLACK_IN_PIXELS = 4;
@@ -14,9 +15,13 @@ const START_PART = 'start';
 export function startNavigation(shop: Shop): void {
   const { signal } = shop;
   const menuToggle = findPart('menu-toggle', HTMLButtonElement);
-  menuToggle?.addEventListener('click', () => setMenu(menuToggle.ariaExpanded !== 'true'), {
-    signal,
-  });
+  menuToggle?.addEventListener(
+    'click',
+    () => {
+      setMenu(menuToggle.ariaExpanded !== 'true');
+    },
+    { signal },
+  );
   document.addEventListener(
     'click',
     (event) => {
@@ -34,7 +39,9 @@ export function startNavigation(shop: Shop): void {
   }
   updateScrollSpy();
   requestAnimationFrame(() => {
-    requestAnimationFrame(() => scrollToHash());
+    requestAnimationFrame(() => {
+      scrollToHash();
+    });
   });
   globalThis.addEventListener('hashchange', scrollToHash, { signal });
   document
@@ -65,7 +72,7 @@ function scrollToHash(): void {
   if (name.length === 0 || !isLinked) {
     return;
   }
-  for (const delay of HASH_RETRY_DELAYS_IN_MILLISECONDS) {
+  for (const delay of [0, SHORT_HASH_RETRY_IN_MILLISECONDS, LONG_HASH_RETRY_IN_MILLISECONDS]) {
     globalThis.setTimeout(() => {
       scrollMainToPart(name, 'auto');
       updateScrollSpy();
@@ -74,6 +81,7 @@ function scrollToHash(): void {
 }
 
 function scrollToLinkedPart(shop: Shop, event: MouseEvent): void {
+  const { state } = shop;
   const link =
     event.target instanceof Element ? event.target.closest<HTMLElement>('[data-scroll]') : null;
   const name = link?.dataset.scroll ?? '';
@@ -87,7 +95,7 @@ function scrollToLinkedPart(shop: Shop, event: MouseEvent): void {
   }
   event.preventDefault();
   closeCart(shop, () => {
-    shop.state.isHeaderNavigationScrolling = true;
+    state.isHeaderNavigationScrolling = true;
     scrollMainToPart(name, 'smooth');
     requestAnimationFrame(updateScrollSpy);
   });
@@ -116,31 +124,39 @@ function shouldCloseMenu(target: EventTarget | null): boolean {
   );
 }
 
-function spyLinks(): Array<HTMLAnchorElement> {
+function spyLinks(): HTMLAnchorElement[] {
   const navigation = findPart('site-navigation', HTMLElement);
   return [...(navigation?.querySelectorAll<HTMLAnchorElement>('a[data-scroll]') ?? [])];
 }
 
-function updateScrollSpy(): void {
-  const header = findPart('header', HTMLElement);
+function currentSection(header: HTMLElement | null): HTMLElement | null {
   const marker =
     (header?.offsetHeight ?? 0) + SCROLL_ANCHOR_GAP_IN_PIXELS + SCROLL_SPY_SLACK_IN_PIXELS;
-  const links = spyLinks();
-  const sections = links.flatMap((link) => {
+  const sections = spyLinks().flatMap((link) => {
     const section = document.querySelector<HTMLElement>(partSelector(link.dataset.scroll ?? ''));
     return section == null ? [] : [section];
   });
-  let current = sections
+  const reached = sections
     .filter((section) => section.getBoundingClientRect().top <= marker)
     .toSorted((one, other) => one.getBoundingClientRect().top - other.getBoundingClientRect().top)
     .at(-1);
+  const fallback = isNearEnd() ? sections.at(-1) : findPart(START_PART, HTMLElement);
+  return reached ?? fallback ?? null;
+}
+
+function isNearEnd(): boolean {
   const main = document.querySelector('main');
-  const isNearEnd =
+  return (
     main != null &&
-    main.scrollTop + main.clientHeight >= main.scrollHeight - SCROLL_END_SLACK_IN_PIXELS;
-  current ??= isNearEnd ? sections.at(-1) : (findPart(START_PART, HTMLElement) ?? undefined);
-  for (const link of links) {
-    const isActive = current != null && link.dataset.scroll === current.dataset.part;
+    main.scrollTop + main.clientHeight >= main.scrollHeight - SCROLL_END_SLACK_IN_PIXELS
+  );
+}
+
+function updateScrollSpy(): void {
+  const header = findPart('header', HTMLElement);
+  const currentPart = currentSection(header)?.dataset.part;
+  for (const link of spyLinks()) {
+    const isActive = currentPart != null && link.dataset.scroll === currentPart;
     link.toggleAttribute('data-active', isActive);
     if (isActive) {
       link.setAttribute('aria-current', 'true');
@@ -149,5 +165,5 @@ function updateScrollSpy(): void {
     }
   }
   const brand = header == null ? null : findPart('brand', HTMLAnchorElement, header);
-  brand?.toggleAttribute('data-active', current?.dataset.part === START_PART);
+  brand?.toggleAttribute('data-active', currentPart === START_PART);
 }

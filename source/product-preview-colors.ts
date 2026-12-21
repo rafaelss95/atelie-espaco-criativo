@@ -7,6 +7,11 @@ enum PreviewAccent {
 
 const BAPTISM_CATEGORY = 'batizado';
 
+const accentByTone = new Map([
+  ['boys', PreviewAccent.BOYS],
+  ['girls', PreviewAccent.GIRLS],
+]);
+
 export function previewAccent(choice: PreviewChoice): string {
   if (choice.categoryId === BAPTISM_CATEGORY) {
     return PreviewAccent.BAPTISM;
@@ -19,11 +24,6 @@ export function previewAccent(choice: PreviewChoice): string {
   }
   return accentByTone.get(choice.tone ?? '') ?? PreviewAccent.DEFAULT;
 }
-
-const accentByTone = new Map([
-  ['boys', PreviewAccent.BOYS],
-  ['girls', PreviewAccent.GIRLS],
-]);
 
 export type PreviewChoice = {
   categoryId: string | null;

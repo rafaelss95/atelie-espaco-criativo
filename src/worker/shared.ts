@@ -1,7 +1,7 @@
 type DurableStorage = {
   delete: (key: string) => Promise<boolean>;
   get: <Value>(key: string) => Promise<Value | undefined>;
-  put: <Value>(key: string, value: Value) => Promise<void>;
+  put: (key: string, value: unknown) => Promise<void>;
 };
 
 export type DurableObjectState = { storage: DurableStorage };

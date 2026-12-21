@@ -7,8 +7,11 @@ const HEX_COLOR_PATTERN = /#[\da-f]{6}\b/giu;
 const HEX_DIGIT_PATTERN = /^#?(?<red>[\da-f]{2})(?<green>[\da-f]{2})(?<blue>[\da-f]{2})/iu;
 const HEX_PAIR_LENGTH = 2;
 const HEX_RADIX = 16;
+const HALF = 0.5;
+const HUE_PAIR = 2;
 const HUE_SECTOR_COUNT = 6;
 const HUE_SECTOR_IN_DEGREES = 60;
+const LIGHTNESS_RANGE = 2;
 const LIGHTNESS_MIDDLE = 0.5;
 const PALE_LIGHTNESS = 0.96;
 const PALE_SATURATION = 0.12;
@@ -17,9 +20,9 @@ const ROSE_HUE_IN_DEGREES = 338;
 const WASH_SATURATION = { floor: 0.08, maximum: 0.7, minimum: 0.2 };
 
 export function hexFromHsl({ hue, lightness, saturation }: HslColor): string {
-  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+  const chroma = (1 - Math.abs(lightness / HALF - 1)) * saturation;
   const sector = wrappedHue(hue) / HUE_SECTOR_IN_DEGREES;
-  const second = chroma * (1 - Math.abs((sector % 2) - 1));
+  const second = chroma * (1 - Math.abs((sector % HUE_PAIR) - 1));
   const sectorChannels = [
     [chroma, second, 0],
     [second, chroma, 0],
@@ -30,7 +33,7 @@ export function hexFromHsl({ hue, lightness, saturation }: HslColor): string {
   ] as const;
   const [red = 0, green = 0, blue = 0] =
     sectorChannels[Math.min(HUE_SECTOR_COUNT - 1, Math.floor(sector))] ?? [];
-  const match = lightness - chroma / 2;
+  const match = lightness - chroma * HALF;
   return `#${[red, green, blue].map((channel) => hexPair(channel + match)).join('')}`;
 }
 
@@ -46,13 +49,15 @@ export function hslFromHex(hex: string): HslColor {
   };
   const highest = Math.max(channels.red, channels.green, channels.blue);
   const lowest = Math.min(channels.red, channels.green, channels.blue);
-  const lightness = (highest + lowest) / 2;
+  const lightness = (highest + lowest) * HALF;
   const spread = highest - lowest;
   if (spread === 0) {
     return { hue: 0, lightness, saturation: 0 };
   }
   const saturation =
-    lightness > LIGHTNESS_MIDDLE ? spread / (2 - highest - lowest) : spread / (highest + lowest);
+    lightness > LIGHTNESS_MIDDLE
+      ? spread / (LIGHTNESS_RANGE - highest - lowest)
+      : spread / (highest + lowest);
   return { hue: channelHue(channels, highest, spread), lightness, saturation };
 }
 

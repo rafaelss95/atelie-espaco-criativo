@@ -37,8 +37,8 @@ export function findParts<T extends Element>(
   name: string,
   kind: ElementKind<T>,
   root: ParentNode = document,
-): Array<T> {
-  const found: Array<T> = [];
+): T[] {
+  const found: T[] = [];
   for (const element of root.querySelectorAll(partSelector(name))) {
     if (!(element instanceof kind)) {
       continue;
@@ -61,6 +61,10 @@ export function partSelector(name: string): string {
   return `[data-part="${name}"]`;
 }
 
+export function isHidden(element: HTMLElement): boolean {
+  return element.hidden !== false;
+}
+
 export function prefersReducedMotion(): boolean {
   return globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -80,11 +84,12 @@ export function restartAnimation(element: Element, attribute: string): void {
 }
 
 export function toggleState(element: HTMLElement, state: string | null): void {
+  const { dataset } = element;
   if (state == null) {
-    delete element.dataset.state;
+    delete dataset.state;
     return;
   }
-  element.dataset.state = state;
+  dataset.state = state;
 }
 
 export type ElementKind<T extends Element> = abstract new () => T;

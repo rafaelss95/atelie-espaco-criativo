@@ -9,6 +9,7 @@ import {
   resolvePersonalizationNameDisplay,
 } from '#source/personalization-preview.ts';
 
+const HALF = 0.5;
 const AGE_BADGE_FONT_SIZE_IN_PIXELS = 10;
 const AGE_BADGE_HEIGHT_IN_PIXELS = 18;
 const AGE_BADGE_MINIMUM_WIDTH_IN_PIXELS = 44;
@@ -65,7 +66,7 @@ function layoutName(text: SVGTextElement, name: string): void {
     return;
   }
   const words = name.trim().split(WORD_SEPARATOR_PATTERN);
-  const middle = Math.ceil(words.length / 2);
+  const middle = Math.ceil(words.length * HALF);
   const isTwoLines = words.length > 1;
   first.textContent = isTwoLines ? words.slice(0, middle).join(' ') : name.trim();
   second.textContent = isTwoLines ? words.slice(middle).join(' ') : '';
@@ -73,7 +74,7 @@ function layoutName(text: SVGTextElement, name: string): void {
   const place = (): number => {
     text.setAttribute('font-size', String(fontSize));
     const gap = isTwoLines ? NAME_LINE_SPACING * fontSize : 0;
-    first.setAttribute('dy', String(-gap / 2));
+    first.setAttribute('dy', String(-gap * HALF));
     second.setAttribute('dy', String(gap));
     return Math.max(first.getComputedTextLength(), second.getComputedTextLength());
   };
@@ -104,11 +105,11 @@ function syncAgeBadge(plate: SVGGElement, badge: AgeBadge): void {
     start: AGE_BADGE_FONT_SIZE_IN_PIXELS,
   });
   const width = Math.max(
-    text.getComputedTextLength() + AGE_BADGE_PADDING_IN_PIXELS * 2,
+    text.getComputedTextLength() + AGE_BADGE_PADDING_IN_PIXELS / HALF,
     AGE_BADGE_MINIMUM_WIDTH_IN_PIXELS,
   );
-  background.setAttribute('x', String(-width / 2));
-  background.setAttribute('y', String(-AGE_BADGE_HEIGHT_IN_PIXELS / 2));
+  background.setAttribute('x', String(-width * HALF));
+  background.setAttribute('y', String(-AGE_BADGE_HEIGHT_IN_PIXELS * HALF));
   background.setAttribute('width', String(width));
   background.setAttribute('height', String(AGE_BADGE_HEIGHT_IN_PIXELS));
   background.setAttribute(

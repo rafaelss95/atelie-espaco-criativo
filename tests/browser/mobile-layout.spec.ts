@@ -85,7 +85,7 @@ async function emptyHeaderBoxes(page) {
 }
 
 async function themePaint(page) {
-  return page.getByRole('switch', { name: /Modo/ }).evaluate((node) => {
+  return page.getByRole('switch', { name: /modo/iu }).evaluate((node) => {
     const style = getComputedStyle(node);
     return {
       background: style.backgroundColor,

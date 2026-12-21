@@ -23,7 +23,7 @@ export async function hydrateFeedbacks(): Promise<void> {
       'aria-label',
       feedbackRatingAriaLabel(feedback.rating, MAXIMUM_RATING),
     );
-    const texts: Array<[string, string]> = [
+    const texts: [string, string][] = [
       ['feedback-text', feedback.text],
       ['feedback-name', feedback.name],
       [

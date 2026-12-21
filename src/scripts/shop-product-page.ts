@@ -79,7 +79,7 @@ export function startProductGallery(shop: Shop): void {
 function galleryImages(stage: HTMLElement): ReadonlyArray<ProductImage> {
   try {
     const images: unknown = JSON.parse(stage.dataset.images ?? '[]');
-    return Array.isArray(images) ? images.filter(isProductImage) : [];
+    return Array.isArray(images) ? images.filter((image) => isProductImage(image)) : [];
   } catch {
     return [];
   }
@@ -101,15 +101,16 @@ function setText(root: ParentNode, name: string, text: string): void {
 }
 
 function showFirstImage(shop: Shop, stage: HTMLElement, images: ReadonlyArray<ProductImage>): void {
-  stage.dataset.images = JSON.stringify(images);
-  stage.dataset.imageIndex = '0';
+  const { dataset } = stage;
+  dataset.images = JSON.stringify(images);
+  dataset.imageIndex = '0';
   const [firstImage] = images;
   const image = findPart('active-product-image', HTMLImageElement, stage);
   if (firstImage != null && image != null) {
     image.src = assetPath(firstImage.src);
     image.alt = firstImage.alt;
     image.hidden = false;
-    stage.dataset.artSource = image.getAttribute('src') ?? '';
+    dataset.artSource = image.getAttribute('src') ?? '';
   }
   const controls = findPart('product-image-controls', HTMLElement, stage);
   if (controls != null) {
@@ -119,25 +120,26 @@ function showFirstImage(shop: Shop, stage: HTMLElement, images: ReadonlyArray<Pr
 }
 
 async function showProductImage(shop: Shop, stage: HTMLElement, index: number): Promise<void> {
+  const { dataset } = stage;
   const images = galleryImages(stage);
   const wrappedIndex = ((index % images.length) + images.length) % images.length;
   const selected = images[wrappedIndex];
-  if (selected == null || wrappedIndex === Number(stage.dataset.imageIndex)) {
+  if (selected == null || wrappedIndex === Number(dataset.imageIndex)) {
     return;
   }
-  if (stage.dataset.imageChanging === 'true') {
-    stage.dataset.pendingImageIndex = String(wrappedIndex);
+  if (dataset.imageChanging === 'true') {
+    dataset.pendingImageIndex = String(wrappedIndex);
     return;
   }
-  stage.dataset.galleryActive = 'true';
+  dataset.galleryActive = 'true';
   syncGalleryArt(stage);
   stopProductArt(shop, stage);
-  stage.dataset.imageChanging = 'true';
+  dataset.imageChanging = 'true';
   const isShown = await swapImages(stage, selected, wrappedIndex);
-  delete stage.dataset.imageChanging;
+  delete dataset.imageChanging;
   if (!isShown) {
-    delete stage.dataset.pendingImageIndex;
-    delete stage.dataset.galleryActive;
+    delete dataset.pendingImageIndex;
+    delete dataset.galleryActive;
     const galleryArt = findPart('product-gallery-art', HTMLElement, stage);
     if (galleryArt != null) {
       galleryArt.hidden = true;
@@ -146,8 +148,8 @@ async function showProductImage(shop: Shop, stage: HTMLElement, index: number): 
     return;
   }
   syncGalleryArt(stage);
-  const pending = Number(stage.dataset.pendingImageIndex);
-  delete stage.dataset.pendingImageIndex;
+  const pending = Number(dataset.pendingImageIndex);
+  delete dataset.pendingImageIndex;
   if (Number.isInteger(pending) && pending !== wrappedIndex) {
     void showProductImage(shop, stage, pending);
   }
@@ -158,6 +160,7 @@ async function swapImages(
   selected: ProductImage,
   index: number,
 ): Promise<boolean> {
+  const { dataset } = stage;
   const active = findPart('active-product-image', HTMLImageElement, stage);
   const next = findPart('product-image-next', HTMLImageElement, stage);
   if (active == null || next == null) {
@@ -177,7 +180,7 @@ async function swapImages(
   next.dataset.part = 'active-product-image';
   active.setAttribute('aria-hidden', 'true');
   next.removeAttribute('aria-hidden');
-  stage.dataset.imageIndex = String(index);
+  dataset.imageIndex = String(index);
   await new Promise<void>((resolve) => {
     const finish = (): void => {
       active.removeEventListener('transitionend', finish);

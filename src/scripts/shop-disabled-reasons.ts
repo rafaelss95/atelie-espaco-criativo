@@ -1,5 +1,6 @@
 import { findPart, findParts } from '#shop/shop-elements.ts';
 
+const HALF = 0.5;
 const BUBBLE_SELECTOR = '[data-part="disabled-tooltip-bubble"]';
 const HOST_SELECTOR = '[data-part="disabled-tooltip"]';
 const VIEWPORT_MARGIN_IN_PIXELS = 12;
@@ -12,52 +13,28 @@ export function clearMovedBubbles(): void {
 }
 
 export function startDisabledReasons(signal: AbortSignal): void {
-  const options = { signal };
+  const capturing = { capture: true, signal };
+  document.addEventListener('pointerover', handlePointer, { signal });
+  document.addEventListener('pointerout', handlePointer, { signal });
+  document.addEventListener('pointerup', handlePointer, { signal });
+  document.addEventListener('pointerdown', handlePointer, capturing);
   document.addEventListener(
-    'pointerover',
+    'focusin',
     (event) => {
-      if (event.pointerType !== 'touch') {
-        showBubble(disabledHost(event.target));
-      }
+      showBubble(disabledHost(event.target));
     },
-    options,
+    { signal },
   );
-  document.addEventListener(
-    'pointerout',
-    (event) => {
-      if (event.pointerType !== 'touch') {
-        leaveHost(event.target, event.relatedTarget);
-      }
-    },
-    options,
-  );
-  document.addEventListener('focusin', (event) => showBubble(disabledHost(event.target)), options);
   document.addEventListener(
     'focusout',
-    (event) => leaveHost(event.target, event.relatedTarget),
-    options,
-  );
-  document.addEventListener(
-    'pointerup',
     (event) => {
-      if (event.pointerType === 'touch') {
-        showBubble(disabledHost(event.target));
-      }
+      leaveHost(event.target, event.relatedTarget);
     },
-    options,
+    { signal },
   );
-  document.addEventListener(
-    'pointerdown',
-    (event) => {
-      if (event.pointerType === 'touch') {
-        hideBubblesExcept(disabledHost(event.target));
-      }
-    },
-    { capture: true, signal },
-  );
-  document.addEventListener('click', blockDisabledClick, { capture: true, signal });
-  globalThis.addEventListener('resize', placeShownBubbles, options);
-  globalThis.addEventListener('scroll', placeShownBubbles, { capture: true, signal });
+  document.addEventListener('click', blockDisabledClick, capturing);
+  globalThis.addEventListener('resize', placeShownBubbles, { signal });
+  globalThis.addEventListener('scroll', placeShownBubbles, capturing);
 }
 
 export function syncControlReason(control: HTMLElement, reason: string | null): void {
@@ -69,7 +46,7 @@ export function syncControlReason(control: HTMLElement, reason: string | null): 
     }
     control.removeAttribute('aria-describedby');
     control.removeAttribute('aria-disabled');
-    bubble?.removeAttribute('data-shown');
+    delete bubble?.dataset.shown;
     return;
   }
   if (control instanceof HTMLAnchorElement) {
@@ -95,12 +72,16 @@ function blockDisabledClick(event: MouseEvent): void {
 }
 
 function bubbleOf(host: HTMLElement): HTMLElement | null {
-  const saved = host.dataset.reason == null ? null : document.getElementById(host.dataset.reason);
+  const { dataset } = host;
+  const saved =
+    dataset.reason == null
+      ? null
+      : document.querySelector<HTMLElement>(`#${CSS.escape(dataset.reason)}`);
   const bubble = saved ?? findPart('disabled-tooltip-bubble', HTMLElement, host);
   if (bubble == null) {
     return null;
   }
-  host.dataset.reason = bubble.id;
+  dataset.reason = bubble.id;
   hostByBubble.set(bubble, host);
   return bubble;
 }
@@ -111,10 +92,25 @@ function disabledHost(target: EventTarget | null): HTMLElement | null {
   return isDisabled ? host : null;
 }
 
+function handlePointer(event: PointerEvent): void {
+  const isTouch = event.pointerType === 'touch';
+  if (isTouch && event.type === 'pointerdown') {
+    hideBubblesExcept(disabledHost(event.target));
+    return;
+  }
+  if (event.type === (isTouch ? 'pointerup' : 'pointerover')) {
+    showBubble(disabledHost(event.target));
+    return;
+  }
+  if (!isTouch && event.type === 'pointerout') {
+    leaveHost(event.target, event.relatedTarget);
+  }
+}
+
 function hideBubblesExcept(host: HTMLElement | null): void {
   for (const bubble of findParts('disabled-tooltip-bubble', HTMLElement)) {
     if (host == null || hostByBubble.get(bubble) !== host) {
-      bubble.removeAttribute('data-shown');
+      delete bubble.dataset.shown;
     }
   }
 }
@@ -124,13 +120,14 @@ function leaveHost(target: EventTarget | null, next: EventTarget | null): void {
   if (host == null || (next instanceof Node && host.contains(next))) {
     return;
   }
-  bubbleOf(host)?.removeAttribute('data-shown');
+  delete bubbleOf(host)?.dataset.shown;
 }
 
 function placeBubble(bubble: HTMLElement, host: HTMLElement): void {
+  const { style } = bubble;
   const box = host.getBoundingClientRect();
   const left = Math.min(
-    Math.max(box.left + box.width / 2 - bubble.offsetWidth / 2, VIEWPORT_MARGIN_IN_PIXELS),
+    Math.max(box.left + box.width * HALF - bubble.offsetWidth * HALF, VIEWPORT_MARGIN_IN_PIXELS),
     Math.max(
       VIEWPORT_MARGIN_IN_PIXELS,
       innerWidth - bubble.offsetWidth - VIEWPORT_MARGIN_IN_PIXELS,
@@ -139,15 +136,15 @@ function placeBubble(bubble: HTMLElement, host: HTMLElement): void {
   const below = box.bottom + VIEWPORT_MARGIN_IN_PIXELS;
   const fitsBelow = below <= innerHeight - VIEWPORT_MARGIN_IN_PIXELS - bubble.offsetHeight;
   const top = fitsBelow ? below : box.top - VIEWPORT_MARGIN_IN_PIXELS - bubble.offsetHeight;
-  bubble.style.left = `${String(left)}px`;
-  bubble.style.top = `${String(Math.max(top, VIEWPORT_MARGIN_IN_PIXELS))}px`;
+  style.left = `${String(left)}px`;
+  style.top = `${String(Math.max(top, VIEWPORT_MARGIN_IN_PIXELS))}px`;
 }
 
 function placeShownBubbles(): void {
   for (const bubble of document.querySelectorAll<HTMLElement>(`${BUBBLE_SELECTOR}[data-shown]`)) {
     const host = hostByBubble.get(bubble);
     if (host == null) {
-      bubble.removeAttribute('data-shown');
+      delete bubble.dataset.shown;
       continue;
     }
     placeBubble(bubble, host);

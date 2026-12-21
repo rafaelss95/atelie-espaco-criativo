@@ -76,7 +76,7 @@ function isShippingQuoteRequest(value: unknown): value is ShippingQuoteRequest {
 }
 
 function melhorEnvioUrl(path: string, environment: WorkerEnvironment): URL {
-  return new URL(path, environment.MELHOR_ENVIO_BASE_URL || PRODUCTION_BASE_URL);
+  return new URL(path, environment.MELHOR_ENVIO_BASE_URL ?? PRODUCTION_BASE_URL);
 }
 
 function tokenStore(environment: WorkerEnvironment) {
@@ -239,7 +239,7 @@ export async function calculateShipping(
   if (request.method !== 'POST') {
     return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
   }
-  let payload: unknown;
+  let payload: unknown = null;
   try {
     payload = await request.json();
   } catch {
@@ -311,7 +311,7 @@ export async function calculateShipping(
   return new Response(response.body, {
     headers: {
       'Cache-Control': 'no-store',
-      'Content-Type': response.headers.get('Content-Type') || 'application/json',
+      'Content-Type': response.headers.get('Content-Type') ?? 'application/json',
     },
     status: response.status,
   });
@@ -358,9 +358,7 @@ export class ShippingTokenStore {
     if (token.expiresAt > Date.now() + TOKEN_REFRESH_EARLY_IN_MILLISECONDS) {
       return jsonResponse(token, HttpStatusCode.OK);
     }
-    if (!this.refreshPromise) {
-      this.refreshPromise = this.performTokenRefresh();
-    }
+    this.refreshPromise ??= this.performTokenRefresh();
     const refreshedToken = await this.refreshPromise;
     this.refreshPromise = null;
     return refreshedToken

@@ -6,6 +6,7 @@ import { hslFromHex, recolorSvgText, washedStopColor } from '#source/kit-colors.
 import { smallestPackQuantity } from '#source/packs.ts';
 import { previewAccent } from '#source/product-preview-colors.ts';
 
+const HALF = 0.5;
 const ART_DELAY_IN_MILLISECONDS = 30;
 const ART_LABEL_HEIGHT_RATIO = 0.82;
 const ART_LABEL_WIDTH_SHARE = 0.75;
@@ -20,6 +21,7 @@ const VARIABLE_PATTERN = /^var\((?<name>--[\w-]+)\)$/u;
 const svgTexts = new Map<string, string>();
 
 export function scheduleProductArt(shop: Shop): void {
+  const { productArt } = shop.state;
   const stage = findPart('personalization-preview', HTMLElement);
   const state = artState(stage);
   if (stage == null || state == null) {
@@ -31,20 +33,21 @@ export function scheduleProductArt(shop: Shop): void {
   }
   const live = findPart('product-art-live', SVGSVGElement, stage);
   const key = artKey(state);
-  if (live != null && shop.state.productArt.key === key) {
+  if (live != null && productArt.key === key) {
     writeArtCopy(live, state);
     return;
   }
-  globalThis.clearTimeout(shop.state.productArt.timer ?? undefined);
-  shop.state.productArt.timer = globalThis.setTimeout(() => {
+  globalThis.clearTimeout(productArt.timer ?? undefined);
+  productArt.timer = globalThis.setTimeout(() => {
     void buildProductArt(shop, key);
   }, ART_DELAY_IN_MILLISECONDS);
 }
 
 export function stopProductArt(shop: Shop, stage: HTMLElement): void {
-  globalThis.clearTimeout(shop.state.productArt.timer ?? undefined);
+  const { state } = shop;
+  globalThis.clearTimeout(state.productArt.timer ?? undefined);
   findPart('product-art-live', SVGSVGElement, stage)?.remove();
-  shop.state.productArt.key = '';
+  state.productArt.key = '';
 }
 
 export function syncGalleryArt(stage: HTMLElement, state: ArtState | null = artState(stage)): void {
@@ -78,7 +81,7 @@ function addArtCopy(svg: SVGSVGElement, state: ArtState): void {
     slot == null
       ? FALLBACK_LABEL_POINT
       : {
-          left: slot.x.baseVal.value + slot.width.baseVal.value / 2,
+          left: slot.x.baseVal.value + slot.width.baseVal.value * HALF,
           top: slot.y.baseVal.value + slot.height.baseVal.value * ART_LABEL_HEIGHT_RATIO,
         };
   label.setAttribute('transform', `translate(${String(point.left)} ${String(point.top)})`);
@@ -133,50 +136,57 @@ function chosenAccent(form: HTMLFormElement): string {
 }
 
 async function buildProductArt(shop: Shop, key: string): Promise<void> {
+  const { productArt } = shop.state;
   const stage = findPart('personalization-preview', HTMLElement);
-  const state = artState(stage);
-  if (
-    stage == null ||
-    state == null ||
-    artKey(state) !== key ||
-    stage.dataset.galleryActive === 'true'
-  ) {
+  const state = wantedArtState(stage, key);
+  if (stage == null || state == null) {
     return;
   }
   const svgText = await productSvgText(state.source);
-  const current = artState(stage);
-  if (
-    svgText == null ||
-    current == null ||
-    artKey(current) !== key ||
-    stage.dataset.galleryActive === 'true'
-  ) {
+  if (svgText == null || wantedArtState(stage, key) == null) {
     return;
   }
-  const parsed = new DOMParser().parseFromString(
-    recolorSvgText(svgText, hslFromHex(resolvedColor(state.color)).hue),
+  const art = parsedArt(svgText, state);
+  if (art == null) {
+    return;
+  }
+  art.setAttribute('aria-label', artLabel(stage, state));
+  findPart('product-art-live', SVGSVGElement, stage)?.remove();
+  findPart('product-art-container', HTMLElement, stage)?.append(art);
+  addArtCopy(art, state);
+  productArt.key = key;
+}
+
+function artLabel(stage: HTMLElement, state: ArtState): string {
+  const name = state.name.length > 0 ? state.name : copy.text.kitPreviewLabel;
+  return findPart('active-product-image', HTMLImageElement, stage)?.alt ?? name;
+}
+
+function parsedArt(svgText: string, state: ArtState): SVGSVGElement | null {
+  const { hue } = hslFromHex(resolvedColor(state.color));
+  const art = new DOMParser().parseFromString(
+    recolorSvgText(svgText, hue),
     'image/svg+xml',
   ).documentElement;
-  if (!(parsed instanceof SVGSVGElement)) {
-    return;
+  if (!(art instanceof SVGSVGElement)) {
+    return null;
   }
-  paintBackground(parsed, state.background);
-  for (const script of parsed.querySelectorAll('script')) {
+  paintBackground(art, state.background);
+  for (const script of art.querySelectorAll('script')) {
     script.remove();
   }
-  parsed.setAttribute('class', 'product-photo product-art-live');
-  parsed.dataset.part = 'product-art-live';
-  parsed.setAttribute('role', 'img');
-  parsed.setAttribute('overflow', 'hidden');
-  const photo = findPart('active-product-image', HTMLImageElement, stage);
-  parsed.setAttribute(
-    'aria-label',
-    photo?.alt ?? (state.name.length > 0 ? state.name : copy.text.kitPreviewLabel),
-  );
-  findPart('product-art-live', SVGSVGElement, stage)?.remove();
-  findPart('product-art-container', HTMLElement, stage)?.append(parsed);
-  addArtCopy(parsed, state);
-  shop.state.productArt.key = key;
+  art.setAttribute('class', 'product-photo product-art-live');
+  art.dataset.part = 'product-art-live';
+  art.setAttribute('role', 'img');
+  art.setAttribute('overflow', 'hidden');
+  return art;
+}
+
+function wantedArtState(stage: HTMLElement | null, key: string): ArtState | null {
+  const state = artState(stage);
+  const isWanted =
+    state != null && artKey(state) === key && stage?.dataset.galleryActive !== 'true';
+  return isWanted ? state : null;
 }
 
 function fitNote(note: SVGTextElement): void {
@@ -193,7 +203,7 @@ function fitNote(note: SVGTextElement): void {
 function labelSlot(svg: SVGSVGElement): SVGRectElement | null {
   const piece = svg.querySelector('.a1') ?? svg.querySelector('g[class]') ?? svg.querySelector('g');
   const rectangles = [...(piece?.querySelectorAll('rect') ?? [])];
-  const marked = rectangles.find((rectangle) => rectangle.hasAttribute('data-label-slot'));
+  const marked = rectangles.find((rectangle) => Object.hasOwn(rectangle.dataset, 'labelSlot'));
   if (marked != null) {
     return marked;
   }

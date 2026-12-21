@@ -125,7 +125,7 @@ function syncCartCount({ elements, state }: Shop): void {
     bump(elements.cartToggle);
     bump(elements.cartEdge);
   }
-  state.lastCartPieceCount = pieceCount;
+  Object.assign(state, { lastCartPieceCount: pieceCount });
   elements.cartToggle.setAttribute(
     'aria-label',
     pieceCount === 0 ? copy.text.openCartAriaLabel : openCartWithCountAriaLabel(pieceCount),

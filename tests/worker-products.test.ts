@@ -35,12 +35,11 @@ type ProductListResponse = Record<'products', ProductApiRecord[]>;
 function databaseEnvironment(): WorkerEnvironment {
   const database = {
     prepare: () => ({
-      all: async <Value>() => ({ results: [PRODUCT_ROW as Value] }),
+      all: <Value>() => ({ results: [PRODUCT_ROW as Value] }),
       bind: (...values: (number | string)[]) => ({
-        first: async <Value>() =>
-          (values[0] === PRODUCT_ROW.route_slug ? PRODUCT_ROW : null) as Value,
+        first: <Value>() => (values[0] === PRODUCT_ROW.route_slug ? PRODUCT_ROW : null) as Value,
       }),
-      first: async <Value>() => PRODUCT_ROW as Value,
+      first: <Value>() => PRODUCT_ROW as Value,
     }),
   };
   return {
@@ -48,11 +47,13 @@ function databaseEnvironment(): WorkerEnvironment {
     ASSETS: {
       fetch: async (request: Request) => {
         const url = new URL(request.url);
-        return new Response(
-          url.pathname === '/404.html'
-            ? 'not found'
-            : '<!doctype html><html><head><title>Product</title><meta content="Product" name="description"/><link href="/template" rel="canonical"/></head><body><figure data-product-route-slug=""></figure></body></html>',
-          { headers: { 'Content-Type': 'text/html' }, status: 200 },
+        return Promise.resolve(
+          new Response(
+            url.pathname === '/404.html'
+              ? 'not found'
+              : '<!doctype html><html><head><title>Product</title><meta content="Product" name="description"/><link href="/template" rel="canonical"/></head><body><figure data-product-route-slug=""></figure></body></html>',
+            { headers: { 'Content-Type': 'text/html' }, status: 200 },
+          ),
         );
       },
     },

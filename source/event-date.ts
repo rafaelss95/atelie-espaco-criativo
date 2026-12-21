@@ -19,13 +19,9 @@ export function eventDateProblem(text: string): string | null {
   if (day.length === 0) {
     return copy.text.eventDateFormatHint;
   }
-  const monthNumber = Number(month);
-  const dayNumber = Number(day);
-  const isMonth = monthNumber >= 1 && monthNumber <= LAST_MONTH_NUMBER;
-  if (!isMonth || dayNumber < 1 || dayNumber > lastDayOfMonth(Number(year), monthNumber)) {
-    return copy.text.eventDateDayMonthHint;
-  }
-  return null;
+  return isCalendarDay(Number(year), Number(month), Number(day))
+    ? null
+    : copy.text.eventDateDayMonthHint;
 }
 
 export function formatEventDate(text: string): string {
@@ -67,6 +63,10 @@ function clampedDatePart(part: string, lastNumber: number): string {
     return '01';
   }
   return value > lastNumber ? String(lastNumber) : part;
+}
+
+function isCalendarDay(year: number, month: number, day: number): boolean {
+  return month >= 1 && month <= LAST_MONTH_NUMBER && day >= 1 && day <= lastDayOfMonth(year, month);
 }
 
 function lastDayOfMonth(year: number, month: number): number {

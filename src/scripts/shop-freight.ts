@@ -74,7 +74,7 @@ async function estimateFreight(shop: Shop, source: HTMLInputElement): Promise<vo
     return;
   }
   for (const form of forms) {
-    form.removeAttribute('data-calculating');
+    delete form.dataset.calculating;
   }
   if (estimate == null) {
     writeStored(StorageKind.SESSION, ESTIMATE_STORAGE_KEY, null);
@@ -102,7 +102,7 @@ function readSavedEstimate(postalCode: string): string | null {
     if (typeof saved !== 'object' || saved == null) {
       return null;
     }
-    const estimate = new Map(Object.entries(saved));
+    const estimate = new Map<string, unknown>(Object.entries(saved));
     const text = estimate.get('text');
     return estimate.get('postalCode') === postalCode && typeof text === 'string' ? text : null;
   } catch {
@@ -111,7 +111,8 @@ function readSavedEstimate(postalCode: string): string | null {
 }
 
 function rejectPostalCode(shop: Shop, source: HTMLInputElement, message: string): void {
-  source.dataset.touched = '1';
+  const { dataset } = source;
+  dataset.touched = '1';
   showFreight(shop, { state: NoteState.NO, text: message });
   for (const input of checkoutParts(shop, 'postal-code-input', HTMLInputElement)) {
     if (input !== source) {
@@ -139,6 +140,7 @@ function shippingProducts(shop: Shop): ReadonlyArray<ShippingProduct> {
 }
 
 function showFreight(shop: Shop, note: CheckoutNote): void {
+  const { state } = shop;
   const results = checkoutParts(shop, 'freight-result', HTMLElement);
   const isShown = results.every(
     (result) => result.textContent === note.text && (result.dataset.state ?? null) === note.state,
@@ -146,7 +148,7 @@ function showFreight(shop: Shop, note: CheckoutNote): void {
   if (isShown) {
     return;
   }
-  shop.state.freightNote = note;
+  state.freightNote = note;
   for (const result of results) {
     showNote(result, note);
   }
@@ -155,6 +157,7 @@ function showFreight(shop: Shop, note: CheckoutNote): void {
 }
 
 function usePostalCode(shop: Shop, text: string, source: HTMLInputElement | null): number {
+  const { state } = shop;
   const postalCode = maskPostalCode(text);
   if (postalCode !== readSavedPostalCode()) {
     writeStored(StorageKind.SESSION, ESTIMATE_STORAGE_KEY, null);
@@ -164,10 +167,10 @@ function usePostalCode(shop: Shop, text: string, source: HTMLInputElement | null
     input.value = postalCode;
   }
   if (source != null) {
-    source.value = postalCode;
+    Object.assign(source, { value: postalCode });
   }
   writeSavedPostalCode(postalCode);
   refreshOrderLinks(shop);
-  shop.state.freightLookupNumber += 1;
-  return shop.state.freightLookupNumber;
+  state.freightLookupNumber += 1;
+  return state.freightLookupNumber;
 }

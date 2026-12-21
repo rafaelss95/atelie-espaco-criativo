@@ -99,6 +99,7 @@ import {
   productSpecLabelsSpaced,
   readMainBottomGap,
   toTopLowAfterWheel,
+  waitForCatalogGridArt,
 } from '#tests/browser/helpers/visual-fixes-metrics';
 import { scrollMainToBottom } from '#tests/browser/helpers/visual-fixes-scroll';
 

@@ -6,11 +6,11 @@ import type { IconComponent } from "#source/icon-component.ts";
 import {
   EMPTY_FEEDBACK,
   previewFeedbacks,
-  type FeedbackRecord,
 } from "#source/feedback-repository.ts";
+import type { FeedbackRecord } from "#source/feedback-repository.ts";
 
 type Properties = {
-  feedbacks: readonly FeedbackRecord[];
+  feedbacks: ReadonlyArray<FeedbackRecord>;
   heading: string;
   icon: IconComponent;
   label: string;

@@ -34,7 +34,13 @@ export function startCouponFields(shop: Shop): void {
       continue;
     }
     input.value = shop.state.coupon?.code ?? '';
-    input.addEventListener('input', () => typeCoupon(shop, input), { signal });
+    input.addEventListener(
+      'input',
+      () => {
+        typeCoupon(shop, input);
+      },
+      { signal },
+    );
     input.addEventListener(
       'keydown',
       (event) => {
@@ -55,25 +61,27 @@ export function startCouponFields(shop: Shop): void {
 }
 
 function acceptCoupon(shop: Shop, coupon: { code: string; discountPercentage: number }): void {
-  shop.state.coupon = coupon;
+  const { state } = shop;
+  state.coupon = coupon;
   for (const input of checkoutParts(shop, 'coupon-input', HTMLInputElement)) {
     input.value = coupon.code;
-    input.removeAttribute('data-shake');
+    delete input.dataset.shake;
   }
   writeSavedCoupon(coupon.code);
   showCouponNote(shop, {
     state: NoteState.OK,
-    text: couponAppliedMessage(couponDiscountLabel(shop.state)),
+    text: couponAppliedMessage(couponDiscountLabel(state)),
   });
-  syncCouponDeals(shop.state);
+  syncCouponDeals(state);
   renderCart(shop);
   refreshOrderLinks(shop);
 }
 
 async function applyCoupon(shop: Shop, input: HTMLInputElement): Promise<void> {
+  const { dataset } = input;
   const { state } = shop;
   const code = normalizedCouponCode(input.value);
-  input.value = code;
+  Object.assign(input, { value: code });
   state.couponLookupNumber += 1;
   const lookupNumber = state.couponLookupNumber;
   state.coupon = null;
@@ -90,14 +98,15 @@ async function applyCoupon(shop: Shop, input: HTMLInputElement): Promise<void> {
     acceptCoupon(shop, coupon);
     return;
   }
-  input.dataset.touched = '1';
+  dataset.touched = '1';
   restartAnimation(input, 'data-shake');
   showCouponNote(shop, { state: NoteState.NO, text: copy.text.invalidCouponMessage }, fields);
   syncCouponDeals(state);
 }
 
 function showCouponNote(shop: Shop, note: CheckoutNote, onlyFields: Element | null = null): void {
-  shop.state.couponNote = note;
+  const { state } = shop;
+  state.couponNote = note;
   for (const fields of checkoutParts(shop, 'checkout-fields', HTMLElement)) {
     const status = findPart('coupon-status', HTMLElement, fields);
     if (status == null || (onlyFields != null && fields !== onlyFields)) {
@@ -109,19 +118,20 @@ function showCouponNote(shop: Shop, note: CheckoutNote, onlyFields: Element | nu
 }
 
 function typeCoupon(shop: Shop, input: HTMLInputElement): void {
-  shop.state.couponLookupNumber += 1;
-  shop.state.couponNote = { state: null, text: '' };
+  const { state } = shop;
+  state.couponLookupNumber += 1;
+  state.couponNote = { state: null, text: '' };
   const fields = input.closest('[data-part="checkout-fields"]');
   const status = fields == null ? null : findPart('coupon-status', HTMLElement, fields);
   if (status != null) {
-    showNote(status, shop.state.couponNote);
+    showNote(status, state.couponNote);
   }
   const code = normalizedCouponCode(input.value);
   if (input.value === code) {
     return;
   }
   const caret = input.selectionStart;
-  input.value = code;
+  Object.assign(input, { value: code });
   if (caret != null) {
     input.setSelectionRange(caret, caret);
   }

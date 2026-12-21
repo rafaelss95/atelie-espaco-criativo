@@ -6,6 +6,7 @@ import {
   findParts,
   prefersReducedMotion,
   restartAnimation,
+  isHidden,
 } from '#shop/shop-elements.ts';
 import { hidePageTooltip } from '#shop/shop-tooltips.ts';
 import { copy } from '#source/copy.ts';
@@ -15,16 +16,17 @@ const CART_ROW_STAGGER_IN_MILLISECONDS = 45;
 const CART_ROW_STAGGER_ROW_COUNT = 6;
 const NARROW_SCREEN_QUERY = '(max-width: 45rem)';
 
-export function closeCart(shop: Shop, afterClose: () => void = () => undefined): void {
+export function closeCart(shop: Shop, afterClose: () => void = () => {}): void {
+  const { state } = shop;
   const { cartPanel } = shop.elements;
-  if (cartPanel.hidden) {
+  if (isHidden(cartPanel)) {
     afterClose();
     return;
   }
-  shop.state.cartCloseNumber += 1;
-  const closeNumber = shop.state.cartCloseNumber;
+  state.cartCloseNumber += 1;
+  const closeNumber = state.cartCloseNumber;
   const finish = (): void => {
-    if (closeNumber !== shop.state.cartCloseNumber || cartPanel.hidden) {
+    if (closeNumber !== state.cartCloseNumber || isHidden(cartPanel)) {
       return;
     }
     finishClose(shop);
@@ -34,7 +36,7 @@ export function closeCart(shop: Shop, afterClose: () => void = () => undefined):
     finish();
     return;
   }
-  cartPanel.removeAttribute('data-open');
+  delete cartPanel.dataset.open;
   cartPanel.toggleAttribute('data-closing', true);
   const dialog = findPart('cart-dialog', HTMLElement, cartPanel);
   dialog?.addEventListener(
@@ -50,14 +52,15 @@ export function closeCart(shop: Shop, afterClose: () => void = () => undefined):
 }
 
 export function openCart(shop: Shop): void {
+  const { state } = shop;
   const { cartClose, cartEdge, cartPanel } = shop.elements;
   const header = findPart('header', HTMLElement);
   const offset = Math.round(header?.getBoundingClientRect().height ?? 0);
   document.documentElement.style.setProperty('--header-offset', `${String(offset)}px`);
-  shop.state.cartCloseNumber += 1;
+  state.cartCloseNumber += 1;
   lockPageScroll(shop, true);
   cartPanel.hidden = false;
-  cartPanel.removeAttribute('data-closing');
+  delete cartPanel.dataset.closing;
   cartEdge.dataset.tooltip = copy.text.closeButton;
   cartEdge.setAttribute('aria-label', copy.text.closeCartAriaLabel);
   if (prefersReducedMotion()) {
@@ -69,7 +72,7 @@ export function openCart(shop: Shop): void {
   if (document.activeElement === cartClose) {
     cartClose.blur();
   }
-  if (shop.state.tooltipHost === cartClose) {
+  if (state.tooltipHost === cartClose) {
     hidePageTooltip(shop);
   }
 }
@@ -79,7 +82,7 @@ export function startCartPanel(shop: Shop): void {
   const { signal } = shop;
   const toggleCart = (): void => {
     hidePageTooltip(shop);
-    if (cartPanel.hidden) {
+    if (isHidden(cartPanel)) {
       openCart(shop);
       return;
     }
@@ -96,22 +99,27 @@ export function startCartPanel(shop: Shop): void {
   );
   cartToggle.addEventListener('click', toggleCart, { signal });
   cartClose.addEventListener('click', toggleCart, { signal });
-  findPart('cart-backdrop', HTMLButtonElement)?.addEventListener('click', () => closeCart(shop), {
-    signal,
-  });
+  findPart('cart-backdrop', HTMLButtonElement)?.addEventListener(
+    'click',
+    () => {
+      closeCart(shop);
+    },
+    { signal },
+  );
   startCartDismissal(shop);
   syncCartEdgeVisibility(shop);
 }
 
 export function syncCartEdgeVisibility(shop: Shop): void {
-  shop.elements.cartEdge.hidden = globalThis.matchMedia(NARROW_SCREEN_QUERY).matches;
+  const { elements } = shop;
+  elements.cartEdge.hidden = globalThis.matchMedia(NARROW_SCREEN_QUERY).matches;
 }
 
 function finishClose(shop: Shop): void {
   const { cartEdge, cartPanel, cartToggle } = shop.elements;
   cartPanel.hidden = true;
-  cartPanel.removeAttribute('data-open');
-  cartPanel.removeAttribute('data-closing');
+  delete cartPanel.dataset.open;
+  delete cartPanel.dataset.closing;
   syncCheckoutFields(shop);
   cartEdge.dataset.tooltip = copy.text.cartLabel;
   cartEdge.setAttribute('aria-label', copy.text.cartLabel);
@@ -120,8 +128,9 @@ function finishClose(shop: Shop): void {
 }
 
 function lockPageScroll(shop: Shop, isLocked: boolean): void {
+  const { state } = shop;
   const root = document.documentElement;
-  if (root.hasAttribute('data-cart-lock') === isLocked) {
+  if (Object.hasOwn(root.dataset, 'cartLock') === isLocked) {
     return;
   }
   root.toggleAttribute('data-cart-lock', isLocked);
@@ -130,12 +139,12 @@ function lockPageScroll(shop: Shop, isLocked: boolean): void {
     return;
   }
   if (isLocked) {
-    shop.state.lockedScrollTop = main.scrollTop;
+    state.lockedScrollTop = main.scrollTop;
     main.style.overflow = 'hidden';
     return;
   }
   main.style.overflow = '';
-  main.scrollTop = shop.state.lockedScrollTop;
+  main.scrollTop = state.lockedScrollTop;
 }
 
 function staggerCartRows(shop: Shop): void {
@@ -147,7 +156,13 @@ function staggerCartRows(shop: Shop): void {
     row.style.animationDelay = `${String(
       Math.min(index, CART_ROW_STAGGER_ROW_COUNT) * CART_ROW_STAGGER_IN_MILLISECONDS,
     )}ms`;
-    row.addEventListener('animationend', () => row.removeAttribute('data-in'), { once: true });
+    row.addEventListener(
+      'animationend',
+      () => {
+        delete row.dataset.in;
+      },
+      { once: true },
+    );
     restartAnimation(row, 'data-in');
   }
 }
@@ -182,7 +197,7 @@ function startCartDismissal(shop: Shop): void {
   document.addEventListener(
     'wheel',
     (event) => {
-      const isLocked = document.documentElement.hasAttribute('data-cart-lock');
+      const isLocked = Object.hasOwn(document.documentElement.dataset, 'cartLock');
       if (isLocked && closestPart(event.target, 'cart-scroll', HTMLElement) == null) {
         event.preventDefault();
       }

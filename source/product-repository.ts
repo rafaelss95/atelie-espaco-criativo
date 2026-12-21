@@ -9,7 +9,7 @@ export type ProductDimensions = { height: number; length: number; width: number 
 export type ProductPieceMix = {
   assemblyText?: string;
   kind?: 'easy-assembly';
-  parts?: readonly ProductPieceMixPart[];
+  parts?: ReadonlyArray<ProductPieceMixPart>;
   referenceTotal?: number;
 };
 
@@ -19,7 +19,7 @@ export type ProductRecord = {
   categoryId: string;
   dimensionsInCentimeters: ProductDimensions;
   id: ProductId;
-  images: readonly ProductImage[];
+  images: ReadonlyArray<ProductImage>;
   isFeatured: boolean;
   pagePath: string;
   pieceMix: ProductPieceMix | null;

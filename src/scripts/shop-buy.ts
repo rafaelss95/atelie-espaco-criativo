@@ -9,12 +9,14 @@ import {
   findParts,
   prefersReducedMotion,
   closestPart,
+  isHidden,
 } from '#shop/shop-elements.ts';
 import { piecePrice, syncCouponDeals, syncPriceOffers } from '#shop/shop-price-offers.ts';
 import { formatReais } from '#shop/shop-prices.ts';
 import { scheduleProductArt } from '#shop/shop-product-art.ts';
 import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
 
+const HALF = 0.5;
 const CART_OPENED_STORAGE_KEY = 'atelie-cart-opened';
 const FLIGHT = {
   arcHeightInPixels: 160,
@@ -41,7 +43,13 @@ export function startBuyButtons(shop: Shop): void {
     );
   }
   for (const form of findParts('product-form', HTMLFormElement)) {
-    form.addEventListener('input', () => scheduleProductArt(shop), { signal });
+    form.addEventListener(
+      'input',
+      () => {
+        scheduleProductArt(shop);
+      },
+      { signal },
+    );
     form.addEventListener(
       'change',
       (event) => {
@@ -74,31 +82,39 @@ function buyKit(shop: Shop, button: HTMLButtonElement): void {
   const root = button.closest<HTMLElement>(
     '[data-part="product-detail"], [data-part="product-card"]',
   );
-  const name =
-    root == null ? '' : (findPart('product-title', HTMLElement, root)?.textContent.trim() ?? '');
-  if (root == null || name.length === 0) {
+  const name = root == null ? null : findPart('product-title', HTMLElement, root)?.textContent;
+  if (root == null || name == null || name.trim().length === 0) {
     return;
   }
+  const image = kitImage(root);
+  addKit(shop, kitFrom(root, name.trim(), image));
+  flyToCart(shop, image ?? root);
+  if (readStored(StorageKind.SESSION, CART_OPENED_STORAGE_KEY) === '1') {
+    return;
+  }
+  writeStored(StorageKind.SESSION, CART_OPENED_STORAGE_KEY, '1');
+  if (isHidden(shop.elements.cartPanel)) {
+    openCart(shop);
+  }
+}
+
+function kitFrom(root: HTMLElement, name: string, image: KitImage | null): NewKit {
   const price = piecePrice(findPart('price-offer', HTMLElement, root));
-  const image =
-    findPart('product-art-live', SVGSVGElement, root) ??
-    findPart('active-product-image', HTMLImageElement, root);
-  addKit(shop, {
+  return {
     image: cartImageSource(image),
     imageAlt: image instanceof HTMLImageElement && image.alt.length > 0 ? image.alt : name,
     name,
     person: cartPerson(findPart('product-form', HTMLFormElement, root)),
     price: price == null ? '' : formatReais(price),
     productId: root.dataset.productId ?? '',
-  });
-  flyToCart(shop, image ?? root);
-  if (readStored(StorageKind.SESSION, CART_OPENED_STORAGE_KEY) === '1') {
-    return;
-  }
-  writeStored(StorageKind.SESSION, CART_OPENED_STORAGE_KEY, '1');
-  if (shop.elements.cartPanel.hidden) {
-    openCart(shop);
-  }
+  };
+}
+
+function kitImage(root: HTMLElement): KitImage | null {
+  return (
+    findPart('product-art-live', SVGSVGElement, root) ??
+    findPart('active-product-image', HTMLImageElement, root)
+  );
 }
 
 function cartImageSource(image: Element | null): string {
@@ -134,8 +150,8 @@ function cartPerson(form: HTMLFormElement | null): CartPerson {
 }
 
 function flightPath(start: DOMRect, end: DOMRect): string {
-  const from = { left: start.left + start.width / 2, top: start.top + start.height / 2 };
-  const to = { left: end.left + end.width / 2, top: end.top + end.height / 2 };
+  const from = { left: start.left + start.width * HALF, top: start.top + start.height * HALF };
+  const to = { left: end.left + end.width * HALF, top: end.top + end.height * HALF };
   const controlLeft = from.left + (to.left - from.left) * FLIGHT.curveRatio;
   const arc = Math.min(
     FLIGHT.arcHeightInPixels,
@@ -185,3 +201,7 @@ function flyToCart(shop: Shop, from: Element): void {
     bump(cartEdge);
   });
 }
+
+type KitImage = HTMLImageElement | SVGSVGElement;
+
+type NewKit = Parameters<typeof addKit>[1];

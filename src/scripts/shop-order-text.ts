@@ -25,7 +25,7 @@ const COUPON_STORAGE_KEY = 'atelie-coupon';
 const POSTAL_CODE_STORAGE_KEY = 'atelie-cep';
 
 export function cartMessage(state: ShopState): string {
-  const lines: Array<string> = [copy.text.cartCheckoutWhatsAppGreeting];
+  const lines: string[] = [copy.text.cartCheckoutWhatsAppGreeting];
   for (const [index, item] of state.cart.entries()) {
     lines.push('', cartMessageItem(index + 1, item.name), ...cartItemLines(state, item));
   }
@@ -38,7 +38,7 @@ export function productOrderText(state: ShopState, detail: ParentNode): string {
   if (product.length === 0 || form == null) {
     return copy.text.quickOrderWhatsAppGreeting;
   }
-  const details: Array<[(value: string) => string, string]> = [
+  const details: [(value: string) => string, string][] = [
     [cartSummaryName, fieldValue(form, '[name=person-name]')],
     [cartSummaryAge, fieldValue(form, '[name=person-age]')],
     [cartMessageGender, fieldValue(form, '[name=person-gender]:checked')],
@@ -88,7 +88,7 @@ export function writeSavedPostalCode(postalCode: string | null): void {
   writeStoredText(POSTAL_CODE_STORAGE_KEY, postalCode);
 }
 
-function cartItemLines(state: ShopState, item: CartItem): Array<string> {
+function cartItemLines(state: ShopState, item: CartItem): string[] {
   const lines = [
     item.personName.length > 0 ? cartSummaryName(item.personName) : null,
     item.personAge.length > 0 ? cartSummaryAge(item.personAge) : null,
@@ -102,8 +102,8 @@ function cartItemLines(state: ShopState, item: CartItem): Array<string> {
   return lines.filter((line) => line != null);
 }
 
-function checkoutLines(state: ShopState): Array<string> {
-  const lines: Array<string> = [];
+function checkoutLines(state: ShopState): string[] {
+  const lines: string[] = [];
   const couponCode = isCouponActive(state) ? (state.coupon?.code ?? '') : readSavedCoupon();
   if (couponCode.length > 0) {
     lines.push('', cartMessageCoupon(couponCode));

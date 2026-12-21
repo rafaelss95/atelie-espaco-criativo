@@ -50,7 +50,7 @@ export async function hydrateCatalogProducts(shop: Shop): Promise<void> {
   applyRequestedFilter();
 }
 
-function productCard(shop: Shop, product: ProductApiRecord): Array<HTMLElement> {
+function productCard(shop: Shop, product: ProductApiRecord): HTMLElement[] {
   const card = cloneTemplate('product-card-template', HTMLElement);
   const [firstImage] = product.images;
   if (card == null || firstImage == null) {
@@ -69,7 +69,7 @@ function productCard(shop: Shop, product: ProductApiRecord): Array<HTMLElement> 
     image.alt = firstImage.alt;
     image.hidden = false;
   }
-  const links: Array<[string, string]> = [
+  const links: [string, string][] = [
     ['product-link', product.title],
     ['product-order', copy.text.chooseKitButton],
   ];
@@ -81,7 +81,7 @@ function productCard(shop: Shop, product: ProductApiRecord): Array<HTMLElement> 
     link.href = product.pagePath;
     link.textContent = text;
   }
-  const texts: Array<[string, string]> = [
+  const texts: [string, string][] = [
     ['product-description', product.description],
     ['product-includes', product.includes],
     ['product-finishing', product.finishing],
@@ -105,21 +105,22 @@ function productTheme(categoryId: string): ProductTheme {
   return themeByCategory.get(categoryId) ?? ProductTheme.KIT;
 }
 
+function showHighlight(highlight: HTMLAnchorElement, product: ProductApiRecord | null): void {
+  const image = findPart('product-highlight-image', HTMLImageElement, highlight);
+  const firstImage = product?.images[0];
+  if (product == null || firstImage == null || image == null) {
+    highlight.toggleAttribute('hidden', true);
+    return;
+  }
+  highlight.setAttribute('href', product.pagePath);
+  highlight.setAttribute('data-category', product.categoryId);
+  Object.assign(image, { alt: firstImage.alt, hidden: false, src: assetPath(firstImage.src) });
+  findPart('product-highlight-title', HTMLElement, highlight)?.replaceChildren(product.title);
+  highlight.toggleAttribute('hidden', false);
+}
+
 function showHighlights(products: ReadonlyArray<ProductApiRecord>): void {
   for (const [index, highlight] of findParts('product-highlight', HTMLAnchorElement).entries()) {
-    const product = products[index];
-    const image = findPart('product-highlight-image', HTMLImageElement, highlight);
-    const title = findPart('product-highlight-title', HTMLElement, highlight);
-    const [firstImage] = product?.images ?? [];
-    highlight.hidden = product == null || firstImage == null || image == null || title == null;
-    if (product == null || firstImage == null || image == null || title == null) {
-      continue;
-    }
-    highlight.href = product.pagePath;
-    highlight.dataset.category = product.categoryId;
-    image.src = assetPath(firstImage.src);
-    image.alt = firstImage.alt;
-    image.hidden = false;
-    title.textContent = product.title;
+    showHighlight(highlight, products[index] ?? null);
   }
 }

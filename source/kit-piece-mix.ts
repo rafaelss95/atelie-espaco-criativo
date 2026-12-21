@@ -9,7 +9,7 @@ export function mixDivision(quantity: number, mix: ProductPieceMix): string | nu
   }
   const parts = mix.parts ?? [];
   const counts = splitLargestRemainder(quantity, mix);
-  const segments: Array<string> = [];
+  const segments: string[] = [];
   for (const [index, part] of parts.entries()) {
     const count = counts[index];
     if (count == null) {

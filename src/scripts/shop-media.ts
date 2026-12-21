@@ -10,6 +10,14 @@ export function startVideos(): void {
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
-    video.play().catch(() => null);
+    void playVideo(video);
+  }
+}
+
+async function playVideo(video: HTMLVideoElement): Promise<void> {
+  try {
+    await video.play();
+  } catch {
+    video.pause();
   }
 }

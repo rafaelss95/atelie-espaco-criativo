@@ -15,7 +15,7 @@ export function formatPersonalizationAgeLabel(age: string): string {
   if (!trimmed) {
     return '';
   }
-  const yearMatch = trimmed.match(/^ano\s*(\d+)$/i);
+  const yearMatch = /^ano\s*(\d+)$/iu.exec(trimmed);
   if (yearMatch) {
     const years = Number(yearMatch[1]);
     if (years === 1) {
@@ -23,10 +23,10 @@ export function formatPersonalizationAgeLabel(age: string): string {
     }
     return `Ano ${years}`;
   }
-  if (/ano/i.test(trimmed)) {
+  if (/ano/iu.test(trimmed)) {
     return trimmed;
   }
-  const digits = trimmed.match(/\d+/);
+  const digits = /\d+/u.exec(trimmed);
   if (!digits) {
     return trimmed;
   }
