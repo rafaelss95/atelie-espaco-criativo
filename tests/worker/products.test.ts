@@ -139,3 +139,26 @@ test('builds the product sitemap from active D1 records', async () => {
   expect(response.headers.get('Content-Type')).toContain('application/xml');
   expect(sitemap).toContain('/produtos/kit-festa-luxo-meninas');
 });
+
+test.each(['/api/products', '/api/products/tubete', '/produtos/tubete', '/sitemap.xml'])(
+  'says that the product database is missing on %s',
+  async (path) => {
+    const response = await worker.fetch(getRequest(path), fakeEnvironment());
+    expect(response.status).toBe(HttpStatusCode.SERVICE_DOWN);
+  },
+);
+
+test('refuses a product address that cannot be read', async () => {
+  const api = await worker.fetch(getRequest('/api/products/%E0%A4%A'), databaseEnvironment());
+  expect(api.status).toBe(HttpStatusCode.BAD_REQUEST);
+  const page = await worker.fetch(getRequest('/produtos/%E0%A4%A'), databaseEnvironment());
+  expect(page.status).toBe(HttpStatusCode.NOT_FOUND);
+});
+
+test('serves the sitemap only to a GET request', async () => {
+  const response = await worker.fetch(
+    new Request(`${API_ORIGIN}/sitemap.xml`, { method: 'POST' }),
+    databaseEnvironment(),
+  );
+  expect(response.status).toBe(HttpStatusCode.WRONG_METHOD);
+});
