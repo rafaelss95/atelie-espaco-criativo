@@ -597,7 +597,7 @@ function layoutReport(limits) {
     if (bar.height > limits.phoneHeaderMaximumHeightInPixels) {
       found.push(`header height ${Math.round(bar.height)}`);
     }
-    const names = ['Abrir menu', 'Abrir carrinho', 'Modo', 'Pedir no WhatsApp'];
+    const names = ['Abrir menu', 'Abrir carrinho', 'Mudar para modo', 'Pedir no WhatsApp'];
     const controls = [];
     for (const name of names) {
       controls.push(findControl(header, name));
@@ -618,14 +618,14 @@ function layoutReport(limits) {
   }
   function labelMatches(node, name) {
     const label = (node.ariaLabel || node.innerText || '').trim();
-    if (name === 'Modo') {
-      return label.startsWith('Modo');
+    if (name === 'Mudar para modo') {
+      return label.startsWith('Mudar para modo');
     }
     return label === name;
   }
   function controlProblem(controls, index, bar) {
     const control = controls[index];
-    const names = ['Abrir menu', 'Abrir carrinho', 'Modo', 'Pedir no WhatsApp'];
+    const names = ['Abrir menu', 'Abrir carrinho', 'Mudar para modo', 'Pedir no WhatsApp'];
     if (!control) {
       return `missing ${names[index]}`;
     }

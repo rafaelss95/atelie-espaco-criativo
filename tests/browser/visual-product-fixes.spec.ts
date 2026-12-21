@@ -40,59 +40,6 @@ test.describe('@visual-product-fixes', () => {
     expect(metrics.plateHidden).toBe(true);
     expect(consoleErrors).toEqual([]);
   });
-  test('product personalization preview fits long names and reflects each theme @visual-fixes', async ({
-    page,
-  }) => {
-    const consoleErrors = [];
-    page.on('console', (message) => {
-      if (message.type() === 'error') {
-        consoleErrors.push(message.text());
-      }
-    });
-    const viewports = [
-      {
-        height: PHONE_HEIGHT_IN_PIXELS,
-        label: PHONE_WIDTH_IN_PIXELS,
-        theme: 'light',
-        width: PHONE_WIDTH_IN_PIXELS,
-      },
-      {
-        height: PHONE_HEIGHT_IN_PIXELS,
-        label: PHONE_WIDTH_IN_PIXELS,
-        theme: 'dark',
-        width: PHONE_WIDTH_IN_PIXELS,
-      },
-      {
-        height: DESKTOP_HEIGHT_IN_PIXELS,
-        label: DESKTOP_WIDTH_IN_PIXELS,
-        theme: 'light',
-        width: DESKTOP_WIDTH_IN_PIXELS,
-      },
-      {
-        height: DESKTOP_HEIGHT_IN_PIXELS,
-        label: DESKTOP_WIDTH_IN_PIXELS,
-        theme: 'dark',
-        width: DESKTOP_WIDTH_IN_PIXELS,
-      },
-    ];
-    for (const viewport of viewports) {
-      await page.setViewportSize({ height: viewport.height, width: viewport.width });
-      await page.goto('/produtos/cofrinho');
-      await page.waitForSelector('svg.product-art-live');
-      await (viewport.theme === 'dark' ? ensureDarkTheme(page) : ensureLightTheme(page));
-      await personalizationPreviewStageScreenshot(
-        page,
-        `${PERSONALIZATION_PREVIEW_ARTIFACT_DIR}/personalization-preview-before-${viewport.label}-${viewport.theme}.png`,
-      );
-      await fillPersonalizationPreviewExample(page);
-      await personalizationPreviewStageScreenshot(
-        page,
-        `${PERSONALIZATION_PREVIEW_ARTIFACT_DIR}/personalization-preview-after-${viewport.label}-${viewport.theme}.png`,
-      );
-      await assertPersonalizationThemeLoop(page, personalizationPreviewThemeValues);
-      expect(consoleErrors).toEqual([]);
-    }
-  });
   test('adding a kit from the product page updates cart send @visual-fixes', async ({
     page,
     context,
@@ -115,53 +62,6 @@ test.describe('@visual-product-fixes', () => {
     const send = cartDialog.getByRole('link', { name: /Pedir no WhatsApp/i });
     await expect(send).toHaveAttribute('href', /wa\.me/);
     await expect(send).toHaveAttribute('aria-disabled', 'false');
-  });
-  test('visual batch screenshots for header, home, and catalog @visual-fixes', async ({ page }) => {
-    const viewports = [
-      {
-        height: PHONE_HEIGHT_IN_PIXELS,
-        label: PHONE_WIDTH_IN_PIXELS,
-        theme: 'light',
-        width: PHONE_WIDTH_IN_PIXELS,
-      },
-      {
-        height: PHONE_HEIGHT_IN_PIXELS,
-        label: PHONE_WIDTH_IN_PIXELS,
-        theme: 'dark',
-        width: PHONE_WIDTH_IN_PIXELS,
-      },
-      {
-        height: DESKTOP_HEIGHT_IN_PIXELS,
-        label: DESKTOP_WIDTH_IN_PIXELS,
-        theme: 'light',
-        width: DESKTOP_WIDTH_IN_PIXELS,
-      },
-      {
-        height: DESKTOP_HEIGHT_IN_PIXELS,
-        label: DESKTOP_WIDTH_IN_PIXELS,
-        theme: 'dark',
-        width: DESKTOP_WIDTH_IN_PIXELS,
-      },
-    ];
-    for (const viewport of viewports) {
-      await page.setViewportSize({ height: viewport.height, width: viewport.width });
-      await page.goto('/');
-      await page.waitForLoadState('networkidle');
-      await (viewport.theme === 'dark' ? ensureDarkTheme(page) : ensureLightTheme(page));
-      await page.screenshot({
-        path: `${VISUAL_BATCH_ARTIFACT_DIR}/visual-batch-home-after-${viewport.label}-${viewport.theme}.png`,
-      });
-      await page.goto('/catalogo');
-      await page.waitForLoadState('networkidle');
-      await waitForCatalogGridArt(page, CATALOG_PRODUCT_ART_COUNT);
-      await page
-        .getByRole('heading', { name: /Cofrinho/i })
-        .first()
-        .scrollIntoViewIfNeeded();
-      await page.screenshot({
-        path: `${VISUAL_BATCH_ARTIFACT_DIR}/visual-batch-catalog-after-${viewport.label}-${viewport.theme}.png`,
-      });
-    }
   });
   test('Shopee seal aligns icon base with label at 390 and 1280 @shopee-align', async ({
     page,

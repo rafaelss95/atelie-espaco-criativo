@@ -1,0 +1,9 @@
+{
+  "browserStorageFile": "src/scripts/shop-storage.ts",
+  "pages": [
+    { "name": "home", "path": "/" },
+    { "name": "catalog", "path": "/catalogo" },
+    { "name": "not-found", "path": "/404" }
+  ],
+  "screenshotTime": "2026-12-10T15:00:00Z"
+}

@@ -1,6 +1,6 @@
 # Melhor Envio integration
 
-The Cloudflare Worker serves the static Astro site and the `/api/shipping-quotes` endpoint. The endpoint reads product weight, dimensions, and insurance value from `source/product-repository.ts`. The browser sends only product IDs, quantities, and the destination postal code.
+The Cloudflare Worker serves the static Astro site and the `/api/shipping-quotes` endpoint. The endpoint reads product weight, dimensions, and insurance value from the `products` table in Cloudflare D1. The browser sends only product IDs, quantities, and the destination postal code.
 
 ## Application setup
 
@@ -25,6 +25,6 @@ The Worker stores OAuth tokens in its Durable Object and refreshes them before e
 
 ## Shipping measurements
 
-The inline product records currently contain provisional shipping measurements. Replace them with measured product weights and dimensions before enabling live quotes. After that, set `SHIPPING_MEASURES_CONFIRMED` to `true` in the Worker environment.
+The product records in D1 currently contain provisional shipping measurements. Replace them with measured product weights and dimensions before enabling live quotes. After that, set `SHIPPING_MEASURES_CONFIRMED` to `true` in the Worker environment.
 
-The origin postal code is stored as `STORE_ORIGIN_POSTAL_CODE`. The local fallback remains a regional estimate until OAuth credentials and confirmed measurements are available.
+The origin postal code is stored as `STORE_ORIGIN_POSTAL_CODE`. Until the credentials and the confirmed measurements exist, the quote endpoint answers that the shipping is not configured, and the shop asks the buyer to confirm it on WhatsApp.

@@ -38,7 +38,7 @@ test('home, catalog, product form, cart, coupon, freight, and WhatsApp', async (
   await page.getByRole('button', { name: /Adicionar ao carrinho/ }).click();
   const cart = page.getByRole('dialog', { name: 'Carrinho' });
   await expect(cart).toBeVisible();
-  await expect(cart.getByRole('listitem').getByText('R$ 75', { exact: true })).toBeVisible();
+  await expect(cart.getByRole('listitem').getByText('R$ 71,30').first()).toBeVisible();
   await cart.getByLabel('Cupom').fill('bemvindo');
   await cart.getByRole('button', { name: 'Aplicar' }).click();
   await expect(cart.getByText('Cupom aplicado')).toBeVisible();

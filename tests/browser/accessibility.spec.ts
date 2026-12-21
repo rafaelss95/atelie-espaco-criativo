@@ -270,6 +270,7 @@ test('axe reports no violations on pages and open states', async ({ page }, info
     expect(opened.violations, violationText('menu', opened)).toEqual([]);
   }
   await page.getByText('Como faço o pedido?', { exact: true }).click();
+  await settleMotion(page);
   const faq = await new AxeBuilder({ page }).analyze();
   expect(faq.violations, violationText('faq', faq)).toEqual([]);
   await page.goto('/produtos/kit-sacolinhas-meninas');

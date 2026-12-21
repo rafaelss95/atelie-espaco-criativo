@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const COFRINHO_TOTAL_AT_TWENTY_FIVE = 'R$ 130,75';
-const COFRINHO_CART_LINE_AT_TWENTY_FIVE = 'R$ 137,50';
+const COFRINHO_CART_LINE_AT_TWENTY_FIVE = 'R$ 130,75';
 const COFRINHO_IMAGE_LABEL = 'Cofrinho personalizado com etiqueta no tema da festa';
 
 test.describe('per-piece pricing', () => {

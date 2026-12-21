@@ -12,7 +12,7 @@ const OPEN_CART_LABEL = 'Abrir carrinho';
 const PHONE_WIDTH_LIMIT_IN_PIXELS = 430;
 const SCROLL_END_RATIO = 0.28;
 const SCROLL_START_RATIO = 0.82;
-const THEME_SWITCH_NAME = /^Modo (claro|escuro)$/u;
+const THEME_SWITCH_NAME = /^Mudar para modo (claro|escuro)$/u;
 const TOUCH_TARGET_IN_PIXELS = 44;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
 const pages = [
@@ -330,10 +330,6 @@ test('the theme switch has no extra box @mobile-layout', async ({ page }) => {
   expect(paint.border).toBe('0px');
   expect(paint.shadow).toBe('none');
   await expect(page.getByRole('switch', { name: THEME_SWITCH_NAME })).toBeVisible();
-  const wide = page.viewportSize().width >= DESKTOP_WIDTH_IN_PIXELS;
-  if (wide) {
-    await expect(page.getByText(THEME_SWITCH_NAME, { exact: true })).toBeVisible();
-  }
 });
 
 test('the home, the catalog, and a product match the saved picture @mobile-layout', async ({

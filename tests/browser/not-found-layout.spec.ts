@@ -9,7 +9,7 @@ test('the missing page centers its content and keeps the site chrome', async ({ 
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeAttached();
   await expect(page.getByRole('navigation', { name: 'Atalhos' })).toBeAttached();
-  await expect(page.getByRole('button', { name: 'Carrinho' })).toBeVisible();
+  await expect(page.getByRole('button', { exact: true, name: 'Abrir carrinho' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Ir para o início' })).toHaveCSS(
     'border-top-width',
     '2px',

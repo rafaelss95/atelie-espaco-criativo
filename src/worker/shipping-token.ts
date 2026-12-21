@@ -21,18 +21,23 @@ export class ShippingTokenStore {
   }
 
   async fetch(request: Request): Promise<Response> {
+    const response = await this.answer(request);
+    return response ?? jsonResponse({ error: 'not_found' }, HttpStatusCode.NOT_FOUND);
+  }
+
+  private answer(request: Request): Promise<Response> | null {
     const url = new URL(request.url);
     switch (`${request.method} ${url.pathname}`) {
       case 'DELETE /oauth-state':
         return this.consumeOAuthState(url.searchParams.get('state'));
       case 'POST /token/valid':
-        return await this.readValidToken();
+        return this.readValidToken();
       case 'PUT /oauth-state':
         return this.storeValue(OAUTH_STATE_STORAGE_KEY, request);
       case 'PUT /token':
         return this.storeValue(TOKEN_STORAGE_KEY, request);
     }
-    return jsonResponse({ error: 'not_found' }, HttpStatusCode.NOT_FOUND);
+    return null;
   }
 
   private async consumeOAuthState(state: string | null): Promise<Response> {
