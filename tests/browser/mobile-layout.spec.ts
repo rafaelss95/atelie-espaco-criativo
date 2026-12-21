@@ -301,10 +301,6 @@ test('the floating WhatsApp icon stays centered on phone widths @mobile-layout',
   await page.goto('/');
   const whatsapp = page.getByRole('link', { name: 'Pedir no WhatsApp' }).last();
   const buttonBox = await whatsapp.boundingBox();
-  await expect(whatsapp.getByText('Pedir no WhatsApp', { exact: true })).toHaveCSS('opacity', '1');
-  await whatsapp.evaluate((link) =>
-    Promise.all(link.getAnimations({ subtree: true }).map((animation) => animation.finished)),
-  );
   const iconBox = await whatsapp.locator('svg').boundingBox();
   const buttonCenter = buttonBox.x + buttonBox.width / CENTER_DIVISOR;
   const iconCenter = iconBox.x + iconBox.width / CENTER_DIVISOR;

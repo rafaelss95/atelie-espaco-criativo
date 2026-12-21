@@ -1,12 +1,7 @@
 import type { ShopState } from '#shop/shop-state.ts';
 import { findPart, findParts } from '#shop/shop-elements.ts';
 import { couponDiscountLabel, formatReais, isCouponActive, payReais } from '#shop/shop-prices.ts';
-import {
-  couponDiscountOffer,
-  perPiecePrice,
-  totalForQuantityLabel,
-  totalPriceForQuantity,
-} from '#source/copy.ts';
+import { couponDiscountOffer, perPiecePrice, totalForQuantityLabel } from '#source/copy.ts';
 import { packQuantity, smallestPackQuantity } from '#source/packs.ts';
 import { ProductPriceOfferVariant } from '#source/product-price-offer-variant.ts';
 import { parsePiecePriceAttribute } from '#source/product-pricing.ts';
@@ -89,12 +84,7 @@ function syncPromotionLine(offer: HTMLElement, prices: OfferPrices): void {
 }
 
 function syncTotalLine(offer: HTMLElement, price: number, pieces: number): void {
-  const isCatalog = offer.dataset.priceVariant === ProductPriceOfferVariant.CATALOG;
-  setPartText(
-    offer,
-    'price-total-label',
-    isCatalog ? totalForQuantityLabel(pieces) : totalPriceForQuantity(pieces),
-  );
+  setPartText(offer, 'price-total-label', totalForQuantityLabel(pieces));
   setPartText(offer, 'price-total-amount', formatReais(price * pieces));
 }
 

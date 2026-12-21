@@ -5,7 +5,6 @@ import {
   currencyAmount,
   perPiecePrice,
   totalForQuantityLabel,
-  totalPriceForQuantity,
 } from "#source/copy.ts";
 import { ProductPriceOfferVariant } from "#source/product-price-offer-variant.ts";
 import { resolvedOfferForProductId } from "#source/product-offer-price.ts";
@@ -35,9 +34,7 @@ const piecePriceForDisplay = isPromoActive
   ? resolved.finalPriceInReais
   : resolved.basePriceInReais;
 const unitAmount = currencyAmount(formatReaisDigits(piecePriceForDisplay));
-const totalLabel = isCatalogVariant
-  ? totalForQuantityLabel(CATALOG_DEFAULT_PIECE_COUNT)
-  : totalPriceForQuantity(CATALOG_DEFAULT_PIECE_COUNT);
+const totalLabel = totalForQuantityLabel(CATALOG_DEFAULT_PIECE_COUNT);
 const defaultTotal = currencyAmount(
   formatReaisDigits(piecePriceForDisplay * CATALOG_DEFAULT_PIECE_COUNT),
 );
@@ -63,9 +60,9 @@ const promoNowLabel = isPromoActive
     data-part="price-promotion-line"
     hidden={!isPromoActive}
   >
-    {copy.text.priceFromWord}
+    {copy.text.priceFromWord}{" "}
     <Price amount={promoWasLabel} isStruck part="price-promotion-was" />{" "}
-    {copy.text.pricePerWord}
+    {copy.text.pricePerWord}{" "}
     <Price amount={promoNowLabel} part="price-promotion-now" />
   </span>
   <span
@@ -78,7 +75,7 @@ const promoNowLabel = isPromoActive
   <span class="price-total-line">
     <span class="price-total-label" data-part="price-total-label">
       {totalLabel}
-    </span>
+    </span>{" "}
     <Price amount={defaultTotal} part="price-total-amount" />
   </span>
   <span class="coupon-deal" data-part="coupon-deal" hidden>

@@ -297,10 +297,6 @@ export function totalForQuantityLabel(pieces: number): string {
   return `Total para ${pieceCount(pieces)}:`;
 }
 
-export function totalPriceForQuantity(pieces: number): string {
-  return `Total: para ${pieceCount(pieces)}`;
-}
-
 export function whatsappFormLine(label: string, value: string): string {
   return `• *${label}:* ${value}`;
 }

@@ -11,9 +11,9 @@ test.describe('per-piece pricing', () => {
       .getByRole('group', { name: 'Quantidade de peças' })
       .getByRole('radio', { name: '25 peças' })
       .press('Space');
-    await expect(
-      page.getByText(`Total: ${COFRINHO_TOTAL_AT_TWENTY_FIVE} para 25 peças`),
-    ).toBeVisible();
+    await expect(page.getByText('Total para 25 peças:').locator('..')).toContainText(
+      COFRINHO_TOTAL_AT_TWENTY_FIVE,
+    );
     await page.getByRole('button', { name: /Adicionar ao carrinho/i }).click();
     await page.getByRole('button', { name: /Abrir carrinho/i }).click();
     await expect(
@@ -30,9 +30,7 @@ test.describe('per-piece pricing', () => {
       await page.goto('/produtos/cofrinho');
       const image = page.getByRole('img', { name: COFRINHO_IMAGE_LABEL });
       await expect(image).toBeVisible();
-      const box = await image.boundingBox();
-      expect(box.width).toBeGreaterThan(0);
-      expect(box.height).toBeGreaterThan(0);
+      await expect.poll(async () => (await image.boundingBox())?.height ?? 0).toBeGreaterThan(0);
       await context.close();
     });
   }

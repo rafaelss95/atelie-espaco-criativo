@@ -27,7 +27,6 @@ import {
   shareKitGreeting,
   shippingEstimate,
   totalForQuantityLabel,
-  totalPriceForQuantity,
   whatsappFormLine,
 } from '#source/copy.ts';
 
@@ -50,7 +49,6 @@ test('writes one piece in the singular and more pieces in the plural', () => {
   expect(pieceCount(1)).toBe('1 peça');
   expect(pieceCount(SEVERAL)).toBe('5 peças');
   expect(totalForQuantityLabel(1)).toBe('Total para 1 peça:');
-  expect(totalPriceForQuantity(SEVERAL)).toBe('Total: para 5 peças');
   expect(feedbackDetails('Kit Safari', FEEDBACK_PIECE_COUNT, 'Aracaju/SE')).toBe(
     'Kit Safari • 30 peças • Aracaju/SE',
   );
