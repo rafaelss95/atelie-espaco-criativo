@@ -17,10 +17,12 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
     data-scroll="start"
     href="/"
   >
-    <span aria-hidden="true" class="brand-badge">
+    <span aria-hidden="true" class="brand-badge" data-part="brand-badge">
       🎀
     </span>
-    <span class="brand-name">{copy.text.storeName}</span>
+    <span class="brand-name" data-part="brand-name">
+      {copy.text.storeName}
+    </span>
   </a>
   <InstagramProfileLink
     surface={
@@ -216,6 +218,16 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
     .brand-lockup[data-surface='header'] {
       flex: 1 1 0;
       max-width: calc(100% - 10.25rem);
+    }
+  }
+
+  @media (max-width: 42.5rem) {
+    .brand-lockup[data-surface='header'] {
+      --brand-handle-display: none;
+    }
+
+    .brand-lockup[data-surface='header'] .brand-name {
+      grid-row: 1 / span 2;
     }
   }
 

@@ -20,7 +20,7 @@ const instagramLinkAriaLabel = instagramHandleAriaLabel(
 <style>
   .brand-handle {
     color: var(--color-text-accent-strong);
-    display: inline-flex;
+    display: var(--brand-handle-display, inline-flex);
     font-size: var(--brand-handle-font-size, 0.6875rem);
     font-weight: 800;
     grid-column: 2;
@@ -34,12 +34,5 @@ const instagramLinkAriaLabel = instagramHandleAriaLabel(
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  @media (max-width: 42.5rem) {
-    .brand-handle {
-      max-width: calc(100% - 2.75rem);
-      min-height: 0;
-    }
   }
 </style>

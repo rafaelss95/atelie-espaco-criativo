@@ -8,7 +8,6 @@ import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts
 
 type WhatsAppButtonProperties = {
   ariaDescribedBy?: string;
-  ariaLabel?: string;
   href?: string;
   layout: WhatsAppButtonLayoutType;
   partId?: string;
@@ -18,7 +17,6 @@ type WhatsAppButtonProperties = {
 
 const {
   ariaDescribedBy,
-  ariaLabel,
   href,
   layout,
   partId,
@@ -51,7 +49,6 @@ const anchorClass = floatingLayout
   </HeaderIconButton>
 ) : (
   <Button
-    aria-label={ariaLabel}
     ariaDescribedBy={ariaDescribedBy}
     class={anchorClass.replace('button ', '')}
     dataKind="whatsapp"

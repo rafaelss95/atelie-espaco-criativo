@@ -7,8 +7,10 @@ import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
   <div class="wrap" data-region="footer">
     <BrandLockup surface={BrandLockupSurface.FOOTER} />
     <div class="footer-message">
-      <p class="footer-tagline-line">{copy.text.memorablePartiesTagline}</p>
-      <p class="footer-legal-line">
+      <p class="footer-tagline-line" data-part="footer-tagline">
+        {copy.text.memorablePartiesTagline}
+      </p>
+      <p class="footer-legal-line" data-part="footer-legal">
         © <span data-part="year"></span>{' '}
         <span class="footer-store-name">{copy.text.footerStoreName}</span>
         {copy.text.shippingNationwideSuffix}
@@ -107,12 +109,13 @@ import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
       align-items: center;
       display: grid;
       gap: 0.1875rem;
-      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .footer .footer-message {
+      align-self: start;
       margin-left: 0;
-      text-align: right;
+      text-align: left;
       width: auto;
     }
 
