@@ -5,6 +5,7 @@ import InstagramProfileLink from '#components/InstagramProfileLink.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import StoryBookIcon from '#components/StoryBookIcon.astro';
+import owner from '#assets/owner.png';
 import { CardVariant } from '#source/card.ts';
 import { aboutUsCraftsmanshipParagraph, copy } from '#source/copy.ts';
 import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surface.ts';
@@ -18,10 +19,9 @@ const APPLIQUE_DIMENSION_COUNT = 3;
         <Image
           alt={copy.text.aboutMileneImageAlt}
           class="about-section-picture"
-          height="1651"
           loading="lazy"
-          src="/assets/owner.png"
-          width="1440"
+          src={owner}
+          width={720}
         />
       </figure>
       <div class="about-section-copy" data-animate="left" data-reveal-item>
@@ -54,6 +54,7 @@ const APPLIQUE_DIMENSION_COUNT = 3;
     flex-direction: column;
     font-size: var(--font-size-16);
     gap: var(--space-16);
+    overflow-wrap: anywhere;
     position: relative;
     z-index: var(--layer-above);
 
@@ -88,8 +89,8 @@ const APPLIQUE_DIMENSION_COUNT = 3;
     @media (--screen-up-to-60) {
       background: linear-gradient(
         180deg,
-        color-mix(in srgb, var(--color-surface) 24%, transparent) 0%,
-        color-mix(in srgb, var(--color-surface) 54%, transparent) 54%,
+        color-mix(in srgb, var(--color-surface) 72%, transparent) 0%,
+        color-mix(in srgb, var(--color-surface) 82%, transparent) 54%,
         color-mix(in srgb, var(--color-surface) 92%, transparent) 82%,
         var(--color-surface) 100%
       );

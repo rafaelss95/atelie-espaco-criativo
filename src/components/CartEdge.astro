@@ -4,6 +4,8 @@ import CartIcon from '#components/CartIcon.astro';
 import { copy } from '#source/copy.ts';
 ---
 <button
+  aria-controls="cart-dialog"
+  aria-haspopup="dialog"
   aria-label={copy.text.cartLabel}
   class="cart-edge"
   data-part="cart-edge"
@@ -24,7 +26,6 @@ import { copy } from '#source/copy.ts';
     border-radius: var(--radius-16) 0 0 var(--radius-16);
     border-right-width: 0;
     box-shadow: var(--shadow-medium);
-    color: var(--color-text-accent-strong);
     height: 4rem;
     justify-content: center;
     padding: 0;
@@ -38,6 +39,7 @@ import { copy } from '#source/copy.ts';
     @media (prefers-reduced-motion: no-preference) {
       transition:
         background-color var(--duration-200) ease,
+        color var(--duration-200) ease,
         transform var(--duration-450) var(--ease-spring);
     }
   }
@@ -45,6 +47,10 @@ import { copy } from '#source/copy.ts';
   .cart-edge-mark {
     display: inline-flex;
     position: relative;
+  }
+
+  .cart-edge:active {
+    color: var(--color-accent);
   }
 
   .cart-edge:active:hover {
@@ -67,6 +73,10 @@ import { copy } from '#source/copy.ts';
     @media (hover: none) {
       background: var(--color-surface);
     }
+  }
+
+  .cart-edge:not(:active) {
+    color: var(--color-text-accent-strong);
   }
 
   .cart-edge:not(:active, :hover) {

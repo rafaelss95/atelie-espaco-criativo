@@ -95,15 +95,18 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
     line-height: var(--line-height-snug);
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
 
     @media (--screen-from-45) {
       font-size: var(--font-size-14);
     }
 
     @media (--small-screen) {
-      font-size: var(--font-size-11);
+      font-size: var(--font-size-12);
     }
+  }
+
+  .brand-lockup:not([data-surface='header']) .brand-lockup-name {
+    white-space: nowrap;
   }
 
   .brand-lockup[data-surface='header'] {
@@ -113,8 +116,13 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
   }
 
   .brand-lockup[data-surface='header'] .brand-lockup-name {
+    @media (--screen-from-45) {
+      white-space: nowrap;
+    }
+
     @media (--small-screen) {
       grid-row: 1 / span 2;
+      white-space: normal;
     }
   }
 </style>

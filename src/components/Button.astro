@@ -49,11 +49,9 @@ const Tag = href == null ? 'button' : 'a';
     align-items: center;
     border: 0.125rem solid transparent;
     display: inline-flex;
-    flex: none;
     font-weight: 800;
     gap: var(--space-8);
     line-height: var(--line-height-snug);
-    white-space: nowrap;
   }
 
   .button:not(
@@ -150,20 +148,35 @@ const Tag = href == null ? 'button' : 'a';
   }
 
   .button[data-layout='floating']:hover {
+    @media (--screen-from-45) and (hover: hover) and (prefers-reduced-motion: reduce) {
+      width: 3.25rem;
+    }
+
     @media (--screen-from-45) and (hover: none) {
       width: 3.25rem;
+    }
+
+    @media (--small-screen) and (hover: hover) and (prefers-reduced-motion: reduce) {
+      width: 2.75rem;
     }
 
     @media (--small-screen) and (hover: none) {
       width: 2.75rem;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       --floating-icon-left: 1.0625rem;
       --floating-icon-shift: 0%;
       --floating-label-opacity: 1;
       padding: 0 var(--space-18) 0 0;
       width: 13.125rem;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: reduce) {
+      --floating-icon-left: 50%;
+      --floating-icon-shift: -50%;
+      --floating-label-opacity: 0;
+      padding: 0;
     }
 
     @media (hover: none) {

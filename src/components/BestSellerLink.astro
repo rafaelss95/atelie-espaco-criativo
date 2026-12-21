@@ -1,10 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { copy } from '#source/copy.ts';
-
-type BestSellerLinkProperties = { isEager?: boolean };
-
-const { isEager = false } = Astro.props as BestSellerLinkProperties;
 ---
 <a
   class="best-seller-link lift shine"
@@ -18,7 +14,7 @@ const { isEager = false } = Astro.props as BestSellerLinkProperties;
     data-part="product-highlight-image"
     height="400"
     hidden
-    loading={isEager ? 'eager' : 'lazy'}
+    loading="lazy"
     src="/assets/favicon.svg"
     width="560"
   />
@@ -39,6 +35,7 @@ const { isEager = false } = Astro.props as BestSellerLinkProperties;
   }
 
   .best-seller-link-picture {
+    grid-area: 1 / 1;
     height: 100%;
     object-fit: cover;
     width: 100%;
@@ -52,8 +49,7 @@ const { isEager = false } = Astro.props as BestSellerLinkProperties;
     }
   }
 
-  .best-seller-link-picture:not([hidden]),
-  .best-seller-link:not([hidden]) {
+  .best-seller-link-picture:not([hidden]) {
     display: block;
   }
 
@@ -63,12 +59,13 @@ const { isEager = false } = Astro.props as BestSellerLinkProperties;
   }
 
   .best-seller-link-title {
-    bottom: 0.625rem;
+    align-self: end;
     font-weight: 900;
-    left: 0.75rem;
+    grid-area: 1 / 1;
     line-height: var(--line-height-cozy);
-    position: absolute;
-    right: 0.75rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: var(--space-10) var(--space-12);
     text-shadow: 0 0.0625rem 0.375rem rgb(0 0 0 / 35%);
     z-index: var(--layer-above);
 
@@ -84,13 +81,17 @@ const { isEager = false } = Astro.props as BestSellerLinkProperties;
   .best-seller-link::before {
     background: linear-gradient(
       180deg,
-      transparent 34%,
-      var(--color-rose-600-alpha-78) 100%
+      transparent 10%,
+      var(--color-rose-600-alpha-78) 60%
     );
     content: '';
     inset: 0;
     pointer-events: none;
     position: absolute;
     z-index: var(--layer-raised);
+  }
+
+  .best-seller-link:not([hidden]) {
+    display: grid;
   }
 </style>

@@ -16,6 +16,7 @@
     "node": ">=22.23.5 <23"
   },
   "imports": {
+    "#assets/*": "./src/assets/*",
     "#components/*": "./src/components/*",
     "#layouts/*": "./src/layouts/*",
     "#shop/*": "./src/scripts/*",

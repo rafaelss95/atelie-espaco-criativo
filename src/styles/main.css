@@ -3,6 +3,11 @@
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 0.125rem;
+  transition: opacity var(--duration-200) ease;
+}
+
+.inline-link:active {
+  opacity: 0.7;
 }
 
 .skip-link {

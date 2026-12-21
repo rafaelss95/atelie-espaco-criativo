@@ -26,7 +26,7 @@ import { whatsappMeHref } from '#source/store.ts';
         rel="noopener"
         target="_blank"
       >
-        {`${copy.text.whatsappWord}.`}
+        {copy.text.processStepChooseDetailLink}
       </a>
     </ProcessStep>
     <ProcessStep title={copy.text.processStepPersonalization}>
@@ -53,7 +53,7 @@ import { whatsappMeHref } from '#source/store.ts';
     }
 
     @media (--screen-up-to-60) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
     }
   }
 </style>

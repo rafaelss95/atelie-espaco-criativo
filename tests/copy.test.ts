@@ -69,8 +69,8 @@ test('writes one piece in the singular and more pieces in the plural', () => {
 });
 
 test('writes one kit in the singular and more kits in the plural', () => {
-  expect(openCartWithCountAriaLabel(1)).toBe('Abrir carrinho, 1 kit');
-  expect(openCartWithCountAriaLabel(PAIR)).toBe('Abrir carrinho, 2 kits');
+  expect(openCartWithCountAriaLabel(1)).toBe('Carrinho, 1 kit');
+  expect(openCartWithCountAriaLabel(PAIR)).toBe('Carrinho, 2 kits');
 });
 
 test('writes the values into the cart and order messages', () => {

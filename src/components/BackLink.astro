@@ -22,38 +22,54 @@ const { href, label } = Astro.props as BackLinkProperties;
     @media (prefers-reduced-motion: no-preference) {
       transition:
         color var(--duration-200) ease,
-        gap var(--duration-200) var(--ease-spring);
+        gap var(--duration-200) var(--ease-spring),
+        opacity var(--duration-200) ease;
     }
+  }
+
+  .back-link:active {
+    opacity: 0.7;
   }
 
   .back-link:focus-visible:hover {
     @media (hover: none) {
       color: var(--color-accent);
-      gap: var(--space-8);
     }
   }
 
   .back-link:focus-visible:not(:hover) {
     color: var(--color-accent);
-    gap: var(--space-8);
   }
 
   .back-link:hover {
     @media (hover: hover) {
       color: var(--color-accent);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       gap: var(--space-8);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: reduce) {
+      gap: var(--space-6);
+    }
+
+    @media (hover: none) {
+      gap: var(--space-6);
     }
   }
 
   .back-link:hover:not(:focus-visible) {
     @media (hover: none) {
       color: var(--color-text-accent-strong);
-      gap: var(--space-6);
     }
   }
 
   .back-link:not(:focus-visible, :hover) {
     color: var(--color-text-accent-strong);
+  }
+
+  .back-link:not(:hover) {
     gap: var(--space-6);
   }
 </style>

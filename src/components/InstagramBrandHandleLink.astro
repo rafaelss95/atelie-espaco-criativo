@@ -25,8 +25,20 @@ const instagramLinkAriaLabel = instagramHandleAriaLabel(
     font-weight: 800;
     grid-column: 2;
     line-height: var(--line-height-snug);
-    overflow: hidden;
-    text-overflow: ellipsis;
+    position: relative;
+    transition: opacity var(--duration-200) ease;
     white-space: nowrap;
+  }
+
+  .instagram-brand-handle-link::after {
+    @media (--small-screen) {
+      content: '';
+      inset: -0.25rem 0 -1.75rem;
+      position: absolute;
+    }
+  }
+
+  .instagram-brand-handle-link:active {
+    opacity: 0.7;
   }
 </style>

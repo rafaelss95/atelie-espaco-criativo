@@ -1,15 +1,20 @@
+import type { IncomingMessage } from 'node:http';
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
-import { HttpStatusCode } from '#source/http-status-code.ts';
+import { answerWithLocalApi } from '#source/local-api.ts';
 
 const CUSTOM_MEDIA_PATTERN = /@custom-media (?<params>[^;]+);/gu;
+const LOCAL_ADDRESS = 'http://localhost';
 const PRODUCT_PAGES_PATH = '/produtos/';
 const TEMPLATE_PATH = '/produtos/_modelo';
-const errorByApiPath = new Map([
-  ['/api/coupons', 'coupon_database_unavailable'],
-  ['/api/shipping-quotes', 'shipping_not_configured'],
-]);
+const localAnswers = {
+  '/api': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
+  [PRODUCT_PAGES_PATH]: {
+    bypass: ({ url = '/' }: IncomingMessage) => templateAddress(url),
+    target: LOCAL_ADDRESS,
+  },
+};
 const screens = readFileSync(new URL('src/styles/screens.css', import.meta.url), 'utf8');
 
 export default defineConfig({
@@ -33,36 +38,13 @@ export default defineConfig({
         ],
       },
     },
-    plugins: [
-      {
-        configureServer(server) {
-          server.middlewares.use((request, _response, next) => {
-            Object.assign(request, { url: templateAddress(request.url ?? '/') });
-            next();
-          });
-          for (const [path, error] of errorByApiPath) {
-            server.middlewares.use(path, (request, response) => {
-              const isPost = request.method === 'POST';
-              response.writeHead(
-                isPost ? HttpStatusCode.SERVICE_DOWN : HttpStatusCode.WRONG_METHOD,
-                {
-                  'Cache-Control': 'no-store',
-                  'Content-Type': 'application/json; charset=utf-8',
-                  ...(isPost ? {} : { Allow: 'POST' }),
-                },
-              );
-              response.end(JSON.stringify({ error: isPost ? error : 'method_not_allowed' }));
-            });
-          }
-        },
-        name: 'local-api',
-      },
-    ],
+    preview: { proxy: localAnswers },
+    server: { proxy: localAnswers },
   },
 });
 
 function templateAddress(address: string): string {
-  const url = new URL(address, 'http://localhost');
+  const url = new URL(address, LOCAL_ADDRESS);
   if (!url.pathname.startsWith(PRODUCT_PAGES_PATH) || url.pathname === TEMPLATE_PATH) {
     return address;
   }

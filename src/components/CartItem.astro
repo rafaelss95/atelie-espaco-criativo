@@ -45,10 +45,8 @@ import { PriceSize } from '#source/price-size.ts';
     box-shadow: var(--shadow-small);
     display: grid;
     gap: var(--space-8) var(--space-12);
-    grid-template: 'picture copy quantity' 'picture copy remove' / 4.75rem minmax(
-        0,
-        1fr
-      ) auto;
+    grid-template-areas: 'picture copy quantity' 'picture copy remove';
+    grid-template-columns: 4.75rem minmax(0, 1fr) auto;
     padding: var(--space-12);
     transition:
       background-color var(--duration-250) ease,

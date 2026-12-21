@@ -50,6 +50,8 @@ const { title } = Astro.props as ProcessStepProperties;
   .process-step-title {
     color: var(--color-accent);
     font-weight: 900;
+    hyphens: auto;
+    overflow-wrap: anywhere;
 
     @media (--screen-from-45) {
       font-size: var(--font-size-18);

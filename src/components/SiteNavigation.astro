@@ -56,8 +56,10 @@ const catalogActive = catalogIsCurrent ? '' : undefined;
 
     @media (--large-screen) {
       align-items: center;
-      gap: var(--space-24);
-      white-space: nowrap;
+      flex-wrap: wrap;
+      gap: 0 var(--space-24);
+      justify-content: center;
+      min-width: 0;
     }
 
     @media (--medium-screen) {
@@ -85,7 +87,9 @@ const catalogActive = catalogIsCurrent ? '' : undefined;
   .site-navigation-link {
     letter-spacing: var(--letter-spacing-widest);
     position: relative;
-    transition: color var(--duration-200) ease;
+    transition:
+      color var(--duration-200) ease,
+      opacity var(--duration-200) ease;
 
     @media (--large-screen) {
       padding: var(--space-6) 0;
@@ -113,6 +117,10 @@ const catalogActive = catalogIsCurrent ? '' : undefined;
     @media (prefers-reduced-motion: no-preference) {
       transition: transform var(--duration-300) var(--ease-spring);
     }
+  }
+
+  .site-navigation-link:active {
+    opacity: 0.7;
   }
 
   .site-navigation-link:hover:not([data-active]) {

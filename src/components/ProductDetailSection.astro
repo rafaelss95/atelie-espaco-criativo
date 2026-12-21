@@ -41,17 +41,15 @@ const { routeSlug = '' } = Astro.props as ProductDetailSectionProperties;
     padding: var(--space-48) 0;
 
     @media (--screen-from-50) {
-      grid-template: 'back back' auto 'preview intro' auto 'preview order' 1fr / minmax(
-          0,
-          0.9fr
-        ) minmax(0, 1.1fr);
+      grid-auto-rows: auto auto 1fr;
+      grid-template-areas: 'back back' 'preview intro' 'preview order';
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     }
 
     @media (--screen-up-to-50) {
-      grid-template: 'back' auto 'intro' auto 'preview' auto 'order' auto / minmax(
-          0,
-          1fr
-        );
+      grid-auto-rows: auto;
+      grid-template-areas: 'back' 'intro' 'preview' 'order';
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

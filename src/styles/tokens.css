@@ -33,6 +33,7 @@
   --faq-item-open-background: var(--color-rose-220);
   --faq-item-open-border: var(--color-rose-500);
   --feedback-card-background: var(--color-fixed-white);
+  --feedback-stars-color: var(--color-gold-350);
   --hero-best-background: var(--color-surface-rose);
   --hero-card-background: var(--color-fixed-white);
   --hero-card-border: var(--color-fixed-white);
@@ -80,13 +81,13 @@
   --color-catalog-pink: #f7a8c0;
   --color-catalog-yellow: #ffd36b;
   --color-coral-300: #9f1d1d;
-  --color-feedback-star: #ffab00;
   --color-fixed-white: var(--color-neutral-100);
   --color-gold-140: #fff5dc;
   --color-gold-210: #fde7a9;
   --color-gold-240: #efd089;
   --color-gold-290: #f3b32b;
   --color-gold-310: #d2992f;
+  --color-gold-350: #8f6100;
   --color-gold-390: #2c2618;
   --color-mint-150: #4fa87a;
   --color-mint-200-alpha-30: rgb(27 115 72 / 30%);
@@ -129,7 +130,6 @@
   --color-rose-380: #e4cfd6;
   --color-rose-390: #f3bfd0;
   --color-rose-400: #f6b6c8;
-  --color-rose-420: #f0a0b8;
   --color-rose-440: #e7a3b8;
   --color-rose-460: #e2588a;
   --color-rose-470: #d64d79;
@@ -157,7 +157,6 @@
   --control-cursor: pointer;
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --feedback-stars-color: var(--color-feedback-star);
   --field-surface: var(--color-background);
   --float-lift: 0rem;
   --font-text: 'Nunito', 'Trebuchet MS', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -229,6 +228,7 @@
   --faq-item-open-background: var(--color-neutral-300);
   --faq-item-open-border: var(--color-rose-370);
   --feedback-card-background: var(--color-surface);
+  --feedback-stars-color: var(--color-gold-290);
   --hero-best-background: var(--color-neutral-430);
   --hero-card-background: var(--color-surface);
   --hero-card-border: var(--color-surface);

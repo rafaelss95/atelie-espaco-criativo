@@ -126,7 +126,7 @@ export const copy = {
     nothingToEmptyCartToast: 'Não há itens no carrinho para esvaziar.',
     observationsLabel: 'Observações',
     observationsPlaceholder: 'Cores, recados e o que não pode faltar',
-    openCartAriaLabel: 'Abrir carrinho',
+    openCartAriaLabel: 'Carrinho',
     openMenuAriaLabel: 'Abrir menu',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
     partyFavoritesHeading: 'Os favoritos das festas',
@@ -140,6 +140,7 @@ export const copy = {
     processIntro: 'Da ideia à entrega, cuidamos de tudo.',
     processNavigationLabel: 'Como funciona',
     processStepChoose: 'Escolha',
+    processStepChooseDetailLink: 'WhatsApp.',
     processStepChooseDetailPrefix: 'Você escolhe o kit no site e manda a ideia no ',
     processStepPersonalization: 'Personalização',
     processStepPersonalizationDetail: 'Colocamos o nome, a idade e as cores combinadas da festa.',
@@ -290,7 +291,7 @@ export function instagramHandleAriaLabel(handle: string, instagramLabel: string)
 }
 
 export function openCartWithCountAriaLabel(count: number): string {
-  return `Abrir carrinho, ${countedText(count, 'kit', 'kits')}`;
+  return `Carrinho, ${countedText(count, 'kit', 'kits')}`;
 }
 
 export function perPiecePrice(price: string): string {
