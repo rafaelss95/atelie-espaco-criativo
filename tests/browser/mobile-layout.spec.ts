@@ -3,7 +3,6 @@ import { test, expect } from '@playwright/test';
 const CART_CENTER_TOLERANCE_IN_PIXELS = 4;
 const CENTER_DIVISOR = 2;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
-const DRAG_STEP_COUNT = 8;
 const FOOTER_TAGLINE = 'Transformamos festas em memórias inesquecíveis';
 const FOOTER_VISIBLE_RATIO = 0.45;
 const HEADER_CENTER_TOLERANCE_IN_PIXELS = 2;
@@ -11,7 +10,6 @@ const HEADER_HEIGHT_LIMIT_IN_PIXELS = 80;
 const IGNORED_BOX_IN_PIXELS = 24;
 const OPEN_CART_LABEL = 'Abrir carrinho';
 const PHONE_WIDTH_LIMIT_IN_PIXELS = 430;
-const POPUP_WAIT_IN_MILLISECONDS = 4000;
 const SCROLL_END_RATIO = 0.28;
 const SCROLL_START_RATIO = 0.82;
 const THEME_SWITCH_NAME = /^Modo (claro|escuro)$/u;
@@ -250,9 +248,7 @@ test('floating controls stay clear of the footer @mobile-layout', async ({ page 
   const view = page.viewportSize();
   await page.mouse.move(view.width / CENTER_DIVISOR, view.height * SCROLL_START_RATIO);
   await page.mouse.down();
-  await page.mouse.move(view.width / CENTER_DIVISOR, view.height * SCROLL_END_RATIO, {
-    steps: DRAG_STEP_COUNT,
-  });
+  await page.mouse.move(view.width / CENTER_DIVISOR, view.height * SCROLL_END_RATIO, { steps: 8 });
   await page.mouse.up();
   const footer = page.getByRole('contentinfo');
   const slogan = footer.getByText(FOOTER_TAGLINE, { exact: true });
@@ -277,9 +273,7 @@ test('a tap keeps a floating control the same width @mobile-layout', async ({ pa
   await page.goto('/');
   const whatsapp = page.getByRole('link', { name: 'Falar conosco no WhatsApp' });
   const before = await whatsapp.boundingBox();
-  const popupPromise = page
-    .waitForEvent('popup', { timeout: POPUP_WAIT_IN_MILLISECONDS })
-    .catch(() => null);
+  const popupPromise = page.waitForEvent('popup', { timeout: 4000 }).catch(() => null);
   await whatsapp.tap();
   const popup = await popupPromise;
   if (popup) {

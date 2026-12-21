@@ -5,7 +5,7 @@ const FAQ_LINK_SELECTOR = '.site-navigation a[data-scroll="duvidas-frequentes"]'
 const FAQ_LINK_LABEL = 'Dúvidas frequentes';
 const HEADER_CLEARANCE_TOLERANCE_IN_PIXELS = 1;
 const PHONE_WIDTH_IN_PIXELS = 390;
-const SOURCE_PATHS = ['/catalogo', '/produtos/tubete'];
+const sourcePaths = ['/catalogo', '/produtos/tubete'];
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 
 async function readFaqPosition(page) {
@@ -27,7 +27,7 @@ async function readFaqPosition(page) {
 }
 
 for (const width of [PHONE_WIDTH_IN_PIXELS, DESKTOP_WIDTH_IN_PIXELS]) {
-  for (const source of SOURCE_PATHS) {
+  for (const source of sourcePaths) {
     test(`the FAQ navigation link from ${source} reaches the FAQ section at ${width}`, async ({
       page,
     }) => {

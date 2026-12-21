@@ -1,21 +1,19 @@
 import { test, expect } from '@playwright/test';
 
 const BOX_TOLERANCE_IN_PIXELS = 1;
-const CENTER_DIVISOR = 2;
 const HOVER_SETTLE_IN_MILLISECONDS = 400;
 const POINTER_RESET_SETTLE_IN_MILLISECONDS = 300;
 const CENTER_TOLERANCE_IN_PIXELS = 1;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const EXPECTED_HEADER_ICON_COUNT = 3;
-const PAGE_PATHS = ['/', '/catalogo'];
+const pagePaths = ['/', '/catalogo'];
 const PHONE_WIDTH_IN_PIXELS = 390;
 const SHOPEE_TOKEN = '--color-shopee';
-const THEME_MODES = ['dark', 'light'];
-const VIEWPORT_HEIGHT_IN_PIXELS = 800;
+const themeModes = ['dark', 'light'];
 const WHATSAPP_ICON_TOKEN = '--color-whatsapp-icon';
 
 async function openPage(page, path, mode, width) {
-  await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
+  await page.setViewportSize({ height: 800, width });
   await page.addInitScript((theme) => {
     localStorage.setItem('atelie-theme', theme);
   }, mode);
@@ -66,11 +64,7 @@ async function readHeaderIcons(page) {
       probe.remove();
       return result;
     },
-    {
-      centerDivisor: CENTER_DIVISOR,
-      shopeeToken: SHOPEE_TOKEN,
-      whatsappIconToken: WHATSAPP_ICON_TOKEN,
-    },
+    { centerDivisor: 2, shopeeToken: SHOPEE_TOKEN, whatsappIconToken: WHATSAPP_ICON_TOKEN },
   );
 }
 
@@ -101,8 +95,8 @@ async function readHoverStyle(page, kind) {
   return style;
 }
 
-for (const path of PAGE_PATHS) {
-  for (const mode of THEME_MODES) {
+for (const path of pagePaths) {
+  for (const mode of themeModes) {
     test(`header cart, Shopee and WhatsApp share the outline icon style on ${path} in ${mode} mode`, async ({
       page,
     }, information) => {
@@ -170,7 +164,7 @@ test('the mobile header keeps the outline Shopee and cart icons the same size', 
   page,
 }, information) => {
   test.skip(!information.project.name.startsWith('mobile'), 'mobile header only');
-  for (const mode of THEME_MODES) {
+  for (const mode of themeModes) {
     await openPage(page, '/', mode, PHONE_WIDTH_IN_PIXELS);
     const data = await readHeaderIcons(page);
     const cart = data.icons.find((icon) => icon.kind === 'cart');

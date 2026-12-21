@@ -1,21 +1,5 @@
 import { getApiList, hasNumbers, hasTexts, isPayload } from '#source/api-payload.ts';
 
-export type ShippingEstimate = { highInReais: number; lowInReais: number; region: string };
-
-export type ShippingProduct = { productId: string; quantity: number };
-
-type PostalRegionBand = {
-  id: string;
-  label: string;
-  maximumPostalCode: number;
-  minimumPostalCode: number;
-};
-
-export type ShippingRequest = {
-  destinationPostalCode: string;
-  products: ReadonlyArray<ShippingProduct>;
-};
-
 const MINIMUM_SHIPPING_PRICE_IN_REAIS = 0;
 
 function estimateFromProviderQuotes(
@@ -34,8 +18,7 @@ function estimateFromProviderQuotes(
     return null;
   }
   const prices = payload
-    .filter((quote) => isPayload(quote))
-    .map((quote) => Number(quote.custom_price ?? quote.price))
+    .flatMap((quote) => (isPayload(quote) ? [Number(quote.custom_price ?? quote.price)] : []))
     .filter((price) => Number.isFinite(price) && price > MINIMUM_SHIPPING_PRICE_IN_REAIS);
   if (prices.length === 0) {
     return null;
@@ -73,3 +56,19 @@ function isPostalRegionBand(value: unknown): value is PostalRegionBand {
     hasNumbers(value, ['maximumPostalCode', 'minimumPostalCode'])
   );
 }
+
+type PostalRegionBand = {
+  id: string;
+  label: string;
+  maximumPostalCode: number;
+  minimumPostalCode: number;
+};
+
+export type ShippingEstimate = { highInReais: number; lowInReais: number; region: string };
+
+export type ShippingProduct = { productId: string; quantity: number };
+
+export type ShippingRequest = {
+  destinationPostalCode: string;
+  products: ReadonlyArray<ShippingProduct>;
+};

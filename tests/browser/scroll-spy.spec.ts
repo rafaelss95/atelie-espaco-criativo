@@ -4,7 +4,6 @@ const ACTIVE_UNDERLINE_TRANSFORM = 'matrix(1, 0, 0, 1, 0, 0)';
 const DESKTOP_HEIGHT_IN_PIXELS = 900;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const END_SCROLL_DISTANCE_IN_PIXELS = 15_000;
-const MENU_VIEWPORT_WIDTH_IN_PIXELS = 1270;
 const POINTER_CENTER_DIVISOR = 2;
 const SCROLL_DISTANCE_IN_PIXELS = 1500;
 
@@ -110,10 +109,7 @@ test('header navigation closes the cart and reaches feedbacks from the page end'
 });
 
 test('collapsed header navigation reaches our story from the page end', async ({ page }) => {
-  await page.setViewportSize({
-    height: DESKTOP_HEIGHT_IN_PIXELS,
-    width: MENU_VIEWPORT_WIDTH_IN_PIXELS,
-  });
+  await page.setViewportSize({ height: DESKTOP_HEIGHT_IN_PIXELS, width: 1270 });
   await page.goto('/');
   const main = page.locator('main');
   const navigation = page.getByRole('navigation', { name: 'Navegação principal' });

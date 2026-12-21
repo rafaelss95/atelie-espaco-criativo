@@ -5,7 +5,7 @@ import {
   DESKTOP_NARROW_WIDTH_IN_PIXELS,
   DESKTOP_WIDTH_IN_PIXELS,
   NARROW_WIDTH_IN_PIXELS,
-  PERSONALIZATION_PREVIEW_THEME_VALUES,
+  personalizationPreviewThemeValues,
   PHONE_HEIGHT_IN_PIXELS,
   PHONE_WIDTH_IN_PIXELS,
   SHOPEE_BASELINE_TOLERANCE_IN_PIXELS,
@@ -89,7 +89,7 @@ test.describe('@visual-product-fixes', () => {
         page,
         `${PERSONALIZATION_PREVIEW_ARTIFACT_DIR}/personalization-preview-after-${viewport.label}-${viewport.theme}.png`,
       );
-      await assertPersonalizationThemeLoop(page, PERSONALIZATION_PREVIEW_THEME_VALUES);
+      await assertPersonalizationThemeLoop(page, personalizationPreviewThemeValues);
       expect(consoleErrors).toEqual([]);
     }
   });

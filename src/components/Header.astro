@@ -239,25 +239,18 @@ const { catalogIsCurrent = false } = Astro.props;
     transform: translateY(0.0625rem) scale(0.98);
   }
 
-  .theme-toggle[data-switching] :global(.theme-icon) {
+  .theme-toggle[data-switching] .theme-icon {
     animation: themeIconSwitch 0.36s var(--ease-spring);
   }
 
   .theme-icon-moon {
     color: var(--color-gold-240);
-    display: none;
+    display: var(--theme-icon-moon-display);
   }
 
   .theme-icon-sun {
     color: var(--color-shopee);
-  }
-
-  :global(:root[data-theme="dark"]) .theme-icon-sun {
-    display: none;
-  }
-
-  :global(:root[data-theme="dark"]) .theme-icon-moon {
-    display: block;
+    display: var(--theme-icon-sun-display);
   }
 
   @keyframes themeIconSwitch {

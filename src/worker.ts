@@ -23,7 +23,7 @@ const worker = {
   fetch(request: Request, environment: WorkerEnvironment): Promise<Response> {
     const { pathname } = new URL(request.url);
     const handler = handlerByPath.get(pathname);
-    if (handler !== undefined) {
+    if (handler != null) {
       return handler(request, environment);
     }
     const storeRecords = storeRecordsAt(pathname);

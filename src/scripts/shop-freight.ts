@@ -113,7 +113,7 @@ function readSavedEstimate(postalCode: string): string | null {
 function rejectPostalCode(shop: Shop, source: HTMLInputElement, message: string): void {
   const { dataset } = source;
   dataset.touched = '1';
-  showFreight(shop, { state: NoteState.NO, text: message });
+  showFreight(shop, { state: NoteState.PROBLEM, text: message });
   for (const input of checkoutParts(shop, 'postal-code-input', HTMLInputElement)) {
     if (input !== source) {
       continue;

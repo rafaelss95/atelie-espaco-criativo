@@ -107,7 +107,7 @@ function productTheme(categoryId: string): ProductTheme {
 
 function showHighlight(highlight: HTMLAnchorElement, product: ProductApiRecord | null): void {
   const image = findPart('product-highlight-image', HTMLImageElement, highlight);
-  const firstImage = product?.images[0];
+  const [firstImage] = product?.images ?? [];
   if (product == null || firstImage == null || image == null) {
     highlight.toggleAttribute('hidden', true);
     return;

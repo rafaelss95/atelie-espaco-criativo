@@ -1,10 +1,26 @@
-export type ProductId = string;
+export function productCanonicalPagePath(routeSlug: ProductRouteSlug): string {
+  return `/produtos/${routeSlug}`;
+}
 
-export type ProductRouteSlug = string;
+export function productPagePath(routeSlug: ProductRouteSlug): string {
+  return productCanonicalPagePath(routeSlug);
+}
 
-export type ProductImage = { alt: string; src: string };
+type ProductApiFields = {
+  description: string;
+  differential: string;
+  finishing: string;
+  includes: string;
+  title: string;
+};
+
+export type ProductApiRecord = ProductRecord & ProductApiFields;
 
 export type ProductDimensions = { height: number; length: number; width: number };
+
+export type ProductId = string;
+
+export type ProductImage = { alt: string; src: string };
 
 export type ProductPieceMix = {
   assemblyText?: string;
@@ -13,7 +29,7 @@ export type ProductPieceMix = {
   referenceTotal?: number;
 };
 
-export type ProductPieceMixPart = { pluralName: string; singularName: string; weight: number };
+type ProductPieceMixPart = { pluralName: string; singularName: string; weight: number };
 
 export type ProductRecord = {
   categoryId: string;
@@ -28,26 +44,10 @@ export type ProductRecord = {
   weightInGramsPerPiece: number;
 };
 
-export type ProductApiFields = {
-  description: string;
-  differential: string;
-  finishing: string;
-  includes: string;
-  title: string;
-};
-
-export type ProductApiRecord = ProductRecord & ProductApiFields;
+export type ProductRouteSlug = string;
 
 export type ProductShippingData = {
   dimensionsInCentimeters: ProductDimensions;
   insuranceValueInReais: number;
   weightInGrams: number;
 };
-
-export function productCanonicalPagePath(routeSlug: ProductRouteSlug): string {
-  return `/produtos/${routeSlug}`;
-}
-
-export function productPagePath(routeSlug: ProductRouteSlug): string {
-  return productCanonicalPagePath(routeSlug);
-}

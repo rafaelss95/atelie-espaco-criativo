@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PROCESS_ANIMATIONS = [
+const processAnimations = [
   ['pick', 'selection', 'selection-cursor', 'processChooseCursor'],
   ['pen', 'personalization', 'personalize-writing', 'processPersonalizeWrite'],
   ['make', 'production', 'production-paper', 'processPrintFeed'],
@@ -15,7 +15,7 @@ async function animationIsRunning(locator) {
 
 test('each process icon runs its step animation without hover', async ({ page }) => {
   await page.goto('/');
-  for (const [step, iconName, animatedPart, animationName] of PROCESS_ANIMATIONS) {
+  for (const [step, iconName, animatedPart, animationName] of processAnimations) {
     const icon = page.locator(`[data-step="${step}"] svg`);
     const animatedElement = icon.locator(`[data-part="${animatedPart}"]`);
     await expect(icon).toHaveAttribute('data-icon', iconName);

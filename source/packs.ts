@@ -25,8 +25,12 @@ export function packQuantity(units: string): number {
 
 export function steppedPackQuantity(units: string, step: PackStep): number | null {
   const index = packs.indexOf(packQuantity(units));
-  const next = packs[step === PackStep.UP ? index + 1 : index - 1];
-  return next ?? null;
+  switch (step) {
+    case PackStep.DOWN:
+      return packs[index - 1] ?? null;
+    case PackStep.UP:
+      return packs[index + 1] ?? null;
+  }
 }
 
 export function smallestPackQuantity(): number {

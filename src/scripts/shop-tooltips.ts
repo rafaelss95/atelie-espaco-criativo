@@ -2,7 +2,7 @@ import type { Shop } from '#shop/shop-state.ts';
 import { prefersReducedMotion, isHidden } from '#shop/shop-elements.ts';
 
 const HALF = 0.5;
-const FALLBACK_TOOLTIP_SIZE_IN_PIXELS = { height: 28, width: 120 };
+const fallbackTooltipSizeInPixels = { height: 28, width: 120 };
 const TOOLTIP_CLEARANCE_IN_PIXELS = 16;
 const TOOLTIP_GAP_IN_PIXELS = 10;
 const TOOLTIP_HIDE_DELAY_IN_MILLISECONDS = 160;
@@ -23,7 +23,7 @@ export function hidePageTooltip(shop: Shop): void {
   hideTooltipElement(shop.elements.pageTooltip);
 }
 
-export function hideTooltipElement(element: HTMLElement): void {
+function hideTooltipElement(element: HTMLElement): void {
   const { dataset } = element;
   if (isHidden(element)) {
     return;
@@ -43,7 +43,7 @@ export function hideTooltipElement(element: HTMLElement): void {
   );
 }
 
-export function showTooltipElement(element: HTMLElement): void {
+function showTooltipElement(element: HTMLElement): void {
   const { dataset } = element;
   globalThis.clearTimeout(hideTimers.get(element));
   const showNumber = (showNumbers.get(element) ?? 0) + 1;
@@ -93,7 +93,7 @@ export function startPageTooltip(shop: Shop): void {
       if (host == null) {
         return;
       }
-      host.toggleAttribute('data-tooltip-dismissed', true);
+      host.toggleAttribute('data-tooltip-quiet', true);
       hidePageTooltip(shop);
     },
     { signal },
@@ -113,7 +113,7 @@ function enterHost(shop: Shop, event: PointerEvent): void {
   if (host == null) {
     return;
   }
-  delete host.dataset.tooltipDismissed;
+  delete host.dataset.tooltipQuiet;
   if (event.relatedTarget instanceof Node && host.contains(event.relatedTarget)) {
     return;
   }
@@ -159,8 +159,8 @@ function placePageTooltip(shop: Shop): void {
     return;
   }
   const size = {
-    height: pageTooltip.offsetHeight || FALLBACK_TOOLTIP_SIZE_IN_PIXELS.height,
-    width: pageTooltip.offsetWidth || FALLBACK_TOOLTIP_SIZE_IN_PIXELS.width,
+    height: pageTooltip.offsetHeight || fallbackTooltipSizeInPixels.height,
+    width: pageTooltip.offsetWidth || fallbackTooltipSizeInPixels.width,
   };
   const position = tooltipPosition(box, size);
   const point = tooltipPoint(box, size, position);

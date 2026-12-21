@@ -4,8 +4,8 @@ import { HttpStatusCode } from '#source/http-status-code.ts';
 import { fakeDatabase, fakeEnvironment, getRequest } from '#tests/worker-environment.ts';
 import worker from '#worker';
 
-const CATEGORY_ROWS = [{ id: 'aniversario', label: 'Birthday' }];
-const FEEDBACK_ROWS = [
+const categoryRows = [{ id: 'aniversario', label: 'Birthday' }];
+const feedbackRows = [
   {
     city: 'Aracaju',
     countryDivision: 'SE',
@@ -16,37 +16,37 @@ const FEEDBACK_ROWS = [
     text: 'Great.',
   },
 ];
-const PROMOTION = { endsAt: null, startsAt: null, type: 'percentage', value: 5 };
-const PROMOTION_ROWS = [
-  { ...PROMOTION, id: 'all', scopeKind: 'all', scopeValuesJson: '[]' },
-  { ...PROMOTION, id: 'only', scopeKind: 'only', scopeValuesJson: '["kit"]' },
-  { ...PROMOTION, id: 'party', scopeKind: 'categories', scopeValuesJson: '["aniversario"]' },
-  { ...PROMOTION, id: 'broken', scopeKind: 'allExcept', scopeValuesJson: '[' },
+const promotion = { endsAt: null, startsAt: null, type: 'percentage', value: 5 };
+const promotionRows = [
+  { ...promotion, id: 'all', scopeKind: 'all', scopeValuesJson: '[]' },
+  { ...promotion, id: 'only', scopeKind: 'only', scopeValuesJson: '["kit"]' },
+  { ...promotion, id: 'party', scopeKind: 'categories', scopeValuesJson: '["aniversario"]' },
+  { ...promotion, id: 'broken', scopeKind: 'allExcept', scopeValuesJson: '[' },
 ];
 const PROMOTIONS = [
-  { ...PROMOTION, id: 'all', scope: { kind: 'all' } },
-  { ...PROMOTION, id: 'only', scope: { kind: 'only', productIds: ['kit'] } },
-  { ...PROMOTION, id: 'party', scope: { categoryIds: ['aniversario'], kind: 'categories' } },
-  { ...PROMOTION, id: 'broken', scope: { kind: 'allExcept', productIds: [] } },
+  { ...promotion, id: 'all', scope: { kind: 'all' } },
+  { ...promotion, id: 'only', scope: { kind: 'only', productIds: ['kit'] } },
+  { ...promotion, id: 'party', scope: { categoryIds: ['aniversario'], kind: 'categories' } },
+  { ...promotion, id: 'broken', scope: { kind: 'allExcept', productIds: [] } },
 ];
-const SHIPPING_REGION_ROWS = [
+const shippingRegionRows = [
   { id: 'SP', label: 'São Paulo', maximumPostalCode: 19_999_999, minimumPostalCode: 1_000_000 },
 ];
 const rowsByTable: ReadonlyMap<string, ReadonlyArray<DatabaseRow>> = new Map<
   string,
   ReadonlyArray<DatabaseRow>
 >([
-  ['categories', CATEGORY_ROWS],
-  ['feedbacks', FEEDBACK_ROWS],
-  ['promotion_rules', PROMOTION_ROWS],
-  ['shipping_regions', SHIPPING_REGION_ROWS],
+  ['categories', categoryRows],
+  ['feedbacks', feedbackRows],
+  ['promotion_rules', promotionRows],
+  ['shipping_regions', shippingRegionRows],
 ]);
 
 test.each([
-  { expected: CATEGORY_ROWS, path: '/api/categories', property: 'categories' },
-  { expected: FEEDBACK_ROWS, path: '/api/feedbacks', property: 'feedbacks' },
+  { expected: categoryRows, path: '/api/categories', property: 'categories' },
+  { expected: feedbackRows, path: '/api/feedbacks', property: 'feedbacks' },
   { expected: PROMOTIONS, path: '/api/promotions', property: 'promotions' },
-  { expected: SHIPPING_REGION_ROWS, path: '/api/shipping-regions', property: 'regions' },
+  { expected: shippingRegionRows, path: '/api/shipping-regions', property: 'regions' },
 ])('returns the records of $path from D1', async ({ expected, path, property }) => {
   const database = fakeDatabase((query) => rowsOf(query));
   const response = await worker.fetch(
@@ -59,7 +59,7 @@ test.each([
 
 test('returns a service error when the store data database is unavailable', async () => {
   const response = await worker.fetch(getRequest('/api/feedbacks'), fakeEnvironment());
-  expect(response.status).toBe(HttpStatusCode.SERVICE_UNAVAILABLE);
+  expect(response.status).toBe(HttpStatusCode.SERVICE_DOWN);
 });
 
 function rowsOf(query: string): ReadonlyArray<DatabaseRow> {

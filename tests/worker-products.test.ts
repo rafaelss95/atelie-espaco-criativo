@@ -11,7 +11,7 @@ import worker from '#worker';
 
 const PAGE_TEMPLATE =
   '<!doctype html><html><head><title>Product</title><meta content="Product" name="description"/><link href="/template" rel="canonical"/><meta content="noindex" name="robots"/></head><body><figure data-product-route-slug=""></figure></body></html>';
-const PRODUCT_ROW = {
+const productRow = {
   category_id: 'aniversario',
   description: 'A personalized party product.',
   differential: 'Personalized with a name and theme.',
@@ -67,7 +67,7 @@ function databaseEnvironment(): WorkerEnvironment {
       },
     },
     PRODUCT_DATABASE: fakeDatabase((_query, [slug]) =>
-      slug == null || slug === PRODUCT_ROW.route_slug ? [PRODUCT_ROW] : [],
+      slug == null || slug === productRow.route_slug ? [productRow] : [],
     ),
   });
 }
@@ -91,7 +91,7 @@ test('serves a product by its route slug and rejects missing products', async ()
 });
 
 test('leaves out a product whose saved data is broken', async () => {
-  const row = { ...PRODUCT_ROW, images_json: '[' };
+  const row = { ...productRow, images_json: '[' };
   const environment = fakeEnvironment({ PRODUCT_DATABASE: fakeDatabase(() => [row]) });
   const response = await worker.fetch(getRequest('/api/products'), environment);
   await expect(response.json()).resolves.toStrictEqual({ products: [] });
@@ -106,8 +106,8 @@ test('allows only GET for product API routes', async () => {
     new Request(`${API_ORIGIN}/api/products/kit-festa-luxo-meninas`, { method: 'POST' }),
     databaseEnvironment(),
   );
-  expect(listResponse.status).toBe(HttpStatusCode.METHOD_NOT_ALLOWED);
-  expect(detailResponse.status).toBe(HttpStatusCode.METHOD_NOT_ALLOWED);
+  expect(listResponse.status).toBe(HttpStatusCode.WRONG_METHOD);
+  expect(detailResponse.status).toBe(HttpStatusCode.WRONG_METHOD);
 });
 
 test('serves arbitrary product slugs from the D1-backed generic page', async () => {

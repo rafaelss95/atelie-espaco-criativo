@@ -11,7 +11,7 @@ import { packQuantity, smallestPackQuantity } from '#source/packs.ts';
 import { ProductPriceOfferVariant } from '#source/product-price-offer-variant.ts';
 import { parsePiecePriceAttribute } from '#source/product-pricing.ts';
 
-export function basePiecePrice(offer: HTMLElement): number | null {
+function basePiecePrice(offer: HTMLElement): number | null {
   return parsePiecePriceAttribute(offer.dataset.basePiecePrice ?? null) ?? piecePrice(offer);
 }
 

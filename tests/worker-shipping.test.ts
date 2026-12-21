@@ -11,17 +11,17 @@ import {
 import worker from '#worker';
 
 const OWNER_EMAIL = 'owner@atelie.test';
-const PRODUCT_ROW = {
+const productRow = {
   dimensions_json: '{"height":15,"length":10,"width":2}',
   piece_price_in_reais: 5.5,
   weight_in_grams_per_piece: 55,
 };
-const QUOTE_REQUEST = {
+const quoteRequest = {
   destinationPostalCode: '49010000',
   products: [{ productId: 'kit', quantity: 10 }],
 };
 const QUOTES = [{ price: '20.00' }];
-const TOKEN_PAYLOAD = { access_token: 'access', expires_in: 3600, refresh_token: 'refresh' };
+const tokenPayload = { access_token: 'access', expires_in: 3600, refresh_token: 'refresh' };
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -32,7 +32,7 @@ test('connects the store account and then quotes the shipping', async () => {
   const provider = stubProvider();
   await connect(environment);
   const response = await worker.fetch(
-    postRequest('/api/shipping-quotes', QUOTE_REQUEST),
+    postRequest('/api/shipping-quotes', quoteRequest),
     environment,
   );
   expect(response.status).toBe(HttpStatusCode.OK);
@@ -70,16 +70,16 @@ test('refuses a connection whose state was not created by the store', async () =
 
 test('says that the shipping is not configured before the account is connected', async () => {
   const response = await worker.fetch(
-    postRequest('/api/shipping-quotes', QUOTE_REQUEST),
+    postRequest('/api/shipping-quotes', quoteRequest),
     shippingEnvironment(),
   );
-  expect(response.status).toBe(HttpStatusCode.SERVICE_UNAVAILABLE);
+  expect(response.status).toBe(HttpStatusCode.SERVICE_DOWN);
 });
 
 test('refuses a quote for an unknown product or without a postal code', async () => {
   const environment = shippingEnvironment({ PRODUCT_DATABASE: fakeDatabase(() => []) });
   const unknown = await worker.fetch(
-    postRequest('/api/shipping-quotes', QUOTE_REQUEST),
+    postRequest('/api/shipping-quotes', quoteRequest),
     environment,
   );
   const invalid = await worker.fetch(postRequest('/api/shipping-quotes', {}), environment);
@@ -111,7 +111,7 @@ function shippingEnvironment(bindings: Partial<WorkerEnvironment> = {}): WorkerE
     MELHOR_ENVIO_CLIENT_SECRET: 'test-value',
     MELHOR_ENVIO_REDIRECT_URI: `${API_ORIGIN}/api/shipping/callback`,
     OWNER_EMAIL,
-    PRODUCT_DATABASE: fakeDatabase(() => [PRODUCT_ROW]),
+    PRODUCT_DATABASE: fakeDatabase(() => [productRow]),
     SHIPPING_MEASURES_CONFIRMED: 'true',
     STORE_ORIGIN_POSTAL_CODE: '49000000',
     ...bindings,
@@ -121,7 +121,7 @@ function shippingEnvironment(bindings: Partial<WorkerEnvironment> = {}): WorkerE
 function stubProvider(): ReturnType<typeof vi.fn<Provider>> {
   const provider = vi.fn<Provider>((address) => {
     const isToken = address.pathname === '/oauth/token';
-    return Promise.resolve(Response.json(isToken ? TOKEN_PAYLOAD : QUOTES));
+    return Promise.resolve(Response.json(isToken ? tokenPayload : QUOTES));
   });
   vi.stubGlobal('fetch', provider);
   return provider;

@@ -13,7 +13,7 @@ export async function lookupCoupon(
   environment: WorkerEnvironment,
 ): Promise<Response> {
   if (request.method !== 'POST') {
-    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
+    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
   }
   let payload: unknown = null;
   try {
@@ -28,15 +28,19 @@ export async function lookupCoupon(
   return jsonResponse({ coupon }, HttpStatusCode.OK);
 }
 
-function couponByCode(code: string, environment: WorkerEnvironment): Promise<DatabaseRow | null> {
+async function couponByCode(
+  code: string,
+  environment: WorkerEnvironment,
+): Promise<DatabaseRow | null> {
   if (environment.COUPON_DATABASE == null) {
     return null;
   }
-  return environment.COUPON_DATABASE.prepare(
+  const coupon = await environment.COUPON_DATABASE.prepare(
     'SELECT code, discount_percentage AS discountPercentage FROM coupons WHERE code = ? AND is_active = 1',
   )
     .bind(code)
     .first();
+  return coupon;
 }
 
 function isCouponLookupRequest(value: unknown): value is CouponLookupRequest {

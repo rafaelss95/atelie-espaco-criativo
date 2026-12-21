@@ -1,6 +1,6 @@
 import {
   RGB_CHANNEL_COUNT,
-  RGB_CHANNEL_MAX,
+  RGB_CHANNEL_MAXIMUM,
   VISIBLE_BOX_MINIMUM_IN_PIXELS,
   WCAG_CONTRAST_BIAS,
   WCAG_GAMMA_BASE,
@@ -13,7 +13,7 @@ import {
   WCAG_LUMINANCE_RED,
 } from '#tests/browser/helpers/visual-fixes-constants';
 
-export function catalogGridArtReady(expectedCount) {
+function catalogGridArtReady(expectedCount) {
   const images = [...document.querySelectorAll('.products-grid img.product-art')];
   return (
     images.length === expectedCount &&
@@ -85,7 +85,7 @@ export function personalizationLabelBoundsMetrics(toleranceInPixels) {
   };
 }
 
-export function parseRgbTriplet(value) {
+function parseRgbTriplet(value) {
   const parts = value.match(/\d+/g)?.map(Number);
   if (!parts || parts.length < RGB_CHANNEL_COUNT) {
     return null;
@@ -93,8 +93,8 @@ export function parseRgbTriplet(value) {
   return { b: parts[2], g: parts[1], r: parts[0] };
 }
 
-export function luminance(channel) {
-  const normalized = channel / RGB_CHANNEL_MAX;
+function luminance(channel) {
+  const normalized = channel / RGB_CHANNEL_MAXIMUM;
   return normalized <= WCAG_LINEAR_THRESHOLD
     ? normalized / WCAG_LINEAR_DIVISOR
     : ((normalized + WCAG_GAMMA_BIAS) / WCAG_GAMMA_BASE) ** WCAG_GAMMA_EXPONENT;
@@ -131,8 +131,8 @@ export function readScrollEndSettled(tolerance) {
   if (!main || !footer?.hasAttribute('data-in')) {
     return '';
   }
-  const maxScroll = main.scrollHeight - main.clientHeight;
-  if (main.scrollTop < maxScroll - 1) {
+  const maximumScroll = main.scrollHeight - main.clientHeight;
+  if (main.scrollTop < maximumScroll - 1) {
     return '';
   }
   const footerRect = footer.getBoundingClientRect();
@@ -185,9 +185,9 @@ export function brandLockupTextMetrics(textWidthToleranceInPixels) {
   };
 }
 
-export function productSpecLabelsSpaced(minProductSpecItems) {
+export function productSpecLabelsSpaced(minimumProductSpecItems) {
   const items = [...document.querySelectorAll('.product-specs li')];
-  if (items.length < minProductSpecItems) {
+  if (items.length < minimumProductSpecItems) {
     return false;
   }
   const colonGluePattern = /\p{L}:[^\s]/u;
@@ -312,7 +312,7 @@ export function desktopFloatsProbe(options) {
   const floatLowRatio = options.floatLowRatio;
   const centerDivisor = options.centerDivisor;
   const floatVisibleMinimumInPixels = options.floatVisibleMinimumInPixels;
-  const whatsappLeftMaxViewportRatio = options.whatsappLeftMaxViewportRatio;
+  const whatsappLeftMaximumViewportRatio = options.whatsappLeftMaximumViewportRatio;
   const brand = document.querySelector('.header .brand');
   const floats = [...document.querySelectorAll('.whatsapp-float, .to-top, .float-navigation')];
   if (!brand) {
@@ -336,7 +336,7 @@ export function desktopFloatsProbe(options) {
   );
   const whatsappRect = whatsapp?.getBoundingClientRect();
   const whatsappLeft = Boolean(
-    whatsappRect && whatsappRect.left < window.innerWidth * whatsappLeftMaxViewportRatio,
+    whatsappRect && whatsappRect.left < window.innerWidth * whatsappLeftMaximumViewportRatio,
   );
   return { anchorsLow, ok: onBrand && anchorsLow && whatsappLeft, onBrand, whatsappLeft };
 }
@@ -382,7 +382,7 @@ export function floatControlPointerCursors() {
 
 export function toTopLowAfterWheel(options) {
   const floatLowRatio = options.floatLowRatio;
-  const toTopMinRightRatio = options.toTopMinRightRatio;
+  const toTopMinimumRightRatio = options.toTopMinimumRightRatio;
   const toTop = document.querySelector('.to-top');
   if (!toTop || toTop.hidden) {
     return true;
@@ -390,7 +390,7 @@ export function toTopLowAfterWheel(options) {
   const rect = toTop.getBoundingClientRect();
   return (
     rect.top > window.innerHeight * floatLowRatio &&
-    rect.right > window.innerWidth * toTopMinRightRatio
+    rect.right > window.innerWidth * toTopMinimumRightRatio
   );
 }
 
@@ -443,11 +443,11 @@ export function mobileFloatHitBrand(centerDivisor) {
 
 export function catalogFilterIconsAligned(options) {
   const columnCount = options.columnCount;
-  const minFilterIconCount = options.minFilterIconCount;
+  const minimumFilterIconCount = options.minimumFilterIconCount;
   const filterIconAlignToleranceInPixels = options.filterIconAlignToleranceInPixels;
   const chips = [...document.querySelectorAll('.filter-bar .filter-chip')];
   const icons = chips.map((chip) => chip.querySelector('.filter-chip-icon')).filter(Boolean);
-  if (icons.length < minFilterIconCount) {
+  if (icons.length < minimumFilterIconCount) {
     return { ok: false, reason: 'not enough icons' };
   }
   const columnBuckets = Array.from({ length: columnCount }, () => []);
@@ -457,7 +457,7 @@ export function catalogFilterIconsAligned(options) {
     columnBuckets[column].push(icon.getBoundingClientRect().left);
   }
   const columnsOk = columnBuckets.every((values) => {
-    if (values.length < minFilterIconCount) {
+    if (values.length < minimumFilterIconCount) {
       return true;
     }
     const first = values[0];
@@ -529,7 +529,7 @@ export function catalogGridCardsLayOutFlat(visibleMinimumInPixels) {
   return { count: cards.length, ok: true };
 }
 
-export function visibleIconMetrics(node) {
+function visibleIconMetrics(node) {
   const style = getComputedStyle(node);
   const box = node.getBoundingClientRect();
   return style.opacity !== '0' && style.visibility !== 'hidden' && box.width > 0 && box.height > 0;

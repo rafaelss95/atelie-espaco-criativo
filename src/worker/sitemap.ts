@@ -8,12 +8,12 @@ export async function productSitemap(
   environment: WorkerEnvironment,
 ): Promise<Response> {
   if (request.method !== 'GET') {
-    return new Response(null, { status: HttpStatusCode.METHOD_NOT_ALLOWED });
+    return new Response(null, { status: HttpStatusCode.WRONG_METHOD });
   }
   if (environment.PRODUCT_DATABASE == null) {
     return new Response('Product database unavailable', {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-      status: HttpStatusCode.SERVICE_UNAVAILABLE,
+      status: HttpStatusCode.SERVICE_DOWN,
     });
   }
   const { results } = await environment.PRODUCT_DATABASE.prepare(

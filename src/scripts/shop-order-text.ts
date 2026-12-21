@@ -29,7 +29,7 @@ export function cartMessage(state: ShopState): string {
   for (const [index, item] of state.cart.entries()) {
     lines.push('', cartMessageItem(index + 1, item.name), ...cartItemLines(state, item));
   }
-  return [...lines, ...checkoutLines(state)].join('\n');
+  return [lines, checkoutLines(state)].flat().join('\n');
 }
 
 export function productOrderText(state: ShopState, detail: ParentNode): string {
@@ -53,7 +53,7 @@ export function productOrderText(state: ShopState, detail: ParentNode): string {
     }
     lines.push(line(value));
   }
-  return [...lines, ...checkoutLines(state), '', productOrderLink(location.href)].join('\n');
+  return [lines, checkoutLines(state), '', productOrderLink(location.href)].flat().join('\n');
 }
 
 export function readSavedCoupon(): string {

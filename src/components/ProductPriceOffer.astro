@@ -10,7 +10,7 @@ import {
 import { ProductPriceOfferVariant } from "#source/product-price-offer-variant.ts";
 import { resolvedOfferForProductId } from "#source/product-offer-price.ts";
 import {
-  catalogDefaultPieces,
+  CATALOG_DEFAULT_PIECE_COUNT,
   formatReaisAmount,
   formatReaisDigits,
 } from "#source/product-pricing.ts";
@@ -36,10 +36,10 @@ const piecePriceForDisplay = isPromoActive
   : resolved.basePriceInReais;
 const unitAmount = currencyAmount(formatReaisDigits(piecePriceForDisplay));
 const totalLabel = isCatalogVariant
-  ? totalForQuantityLabel(catalogDefaultPieces)
-  : totalPriceForQuantity(catalogDefaultPieces);
+  ? totalForQuantityLabel(CATALOG_DEFAULT_PIECE_COUNT)
+  : totalPriceForQuantity(CATALOG_DEFAULT_PIECE_COUNT);
 const defaultTotal = currencyAmount(
-  formatReaisDigits(piecePriceForDisplay * catalogDefaultPieces),
+  formatReaisDigits(piecePriceForDisplay * CATALOG_DEFAULT_PIECE_COUNT),
 );
 const unitLine = perPiecePrice(unitAmount);
 const promoWasLabel = isPromoActive

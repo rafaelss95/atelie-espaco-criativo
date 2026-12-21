@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const FIRST_LOAD_COUNT = 1;
-const SAVED_CART_KIT = [
+const savedCartKit = [
   {
     color: '',
     eventDate: '',
@@ -71,7 +71,7 @@ test('a restored cart renders on the first load without script errors', async ({
   await page.addInitScript((cart) => {
     localStorage.setItem('atelie-cart', JSON.stringify(cart));
     localStorage.setItem('atelie-theme', 'light');
-  }, SAVED_CART_KIT);
+  }, savedCartKit);
   await disableCache(page);
   await page.goto('/');
   await expect(page.getByRole('button', { name: /Abrir carrinho/ }).first()).toContainText('1');
@@ -85,7 +85,7 @@ test('saved state survives a cold load and client-router navigation', async ({ p
   await context.addInitScript((cart) => {
     localStorage.setItem('atelie-cart', JSON.stringify(cart));
     localStorage.setItem('atelie-theme', 'dark');
-  }, SAVED_CART_KIT);
+  }, savedCartKit);
   await disableCache(page);
   let loads = 0;
   page.on('load', () => {

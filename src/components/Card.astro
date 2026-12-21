@@ -64,12 +64,7 @@ const {
     transform: translateY(-0.5rem);
   }
 
-  :global([data-animate] [data-reveal-item][data-in]).card:hover,
-  :global([data-animate] [data-reveal-item][data-in]).card:focus-within {
-    transform: translateY(-0.5rem);
-  }
-
-  :global(.card[data-variant="feedback"]) {
+  .card[data-variant="feedback"] {
     background: var(--feedback-card-background);
     border: 0.0625rem solid var(--color-border);
     border-radius: var(--radius-card);
@@ -103,7 +98,7 @@ const {
   }
 
   @media (max-width: 47.5rem) {
-    :global(.card[data-variant="feedback"]) {
+    .card[data-variant="feedback"] {
       flex-basis: 16.25rem;
       height: 23rem;
       width: 16.25rem;

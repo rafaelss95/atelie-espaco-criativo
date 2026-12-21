@@ -8,27 +8,25 @@ const MEDIUM_LAPTOP_WIDTH_IN_PIXELS = 1180;
 const PICTURED_DESKTOP_WIDTH_IN_PIXELS = 1440;
 const WIDE_DESKTOP_WIDTH_IN_PIXELS = 1680;
 const EXTRA_WIDE_DESKTOP_WIDTH_IN_PIXELS = 1920;
-const NAVIGATION_GAP_WIDTHS_IN_PIXELS = [
+const navigationGapWidthsInPixels = [
   DESKTOP_NAVIGATION_WIDTH_IN_PIXELS,
   PICTURED_DESKTOP_WIDTH_IN_PIXELS,
   WIDE_DESKTOP_WIDTH_IN_PIXELS,
   EXTRA_WIDE_DESKTOP_WIDTH_IN_PIXELS,
 ];
-const OVERLAP_TOLERANCE_IN_PIXELS = 0.5;
-const OVERLAP_WIDTHS_IN_PIXELS = [
+const overlapWidthsInPixels = [
   LAPTOP_WIDTH_IN_PIXELS,
   MEDIUM_LAPTOP_WIDTH_IN_PIXELS,
   DESKTOP_NAVIGATION_WIDTH_IN_PIXELS,
   PICTURED_DESKTOP_WIDTH_IN_PIXELS,
 ];
-const PAGE_PATHS = ['/', '/catalogo'];
-const THEME_MODES = ['dark', 'light'];
-const VIEWPORT_HEIGHT_IN_PIXELS = 800;
+const pagePaths = ['/', '/catalogo'];
+const themeModes = ['dark', 'light'];
 const HORIZONTAL_OVERFLOW_TOLERANCE_IN_PIXELS = 1;
 const UNDERLINE_WIDTH_TOLERANCE_IN_PIXELS = 1;
 
 async function openPage(page, path, mode, width) {
-  await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
+  await page.setViewportSize({ height: 800, width });
   await page.addInitScript((theme) => {
     localStorage.setItem('atelie-theme', theme);
   }, mode);
@@ -116,16 +114,16 @@ async function readHeaderLayout(page) {
         visibleNavigationLinkCount: links.length,
       };
     },
-    { overlapTolerance: OVERLAP_TOLERANCE_IN_PIXELS },
+    { overlapTolerance: 0.5 },
   );
 }
 
-for (const path of PAGE_PATHS) {
-  for (const mode of THEME_MODES) {
+for (const path of pagePaths) {
+  for (const mode of themeModes) {
     test(`desktop header keeps catalog link visible and avoids navigation overlap on ${path} in ${mode} mode`, async ({
       page,
     }) => {
-      for (const width of NAVIGATION_GAP_WIDTHS_IN_PIXELS) {
+      for (const width of navigationGapWidthsInPixels) {
         await openPage(page, path, mode, width);
         const layout = await readHeaderLayout(page);
         const label = `${path} ${mode} ${width}`;
@@ -142,7 +140,7 @@ for (const path of PAGE_PATHS) {
     test(`header navigation does not overlap the lockup or controls on ${path} in ${mode} mode`, async ({
       page,
     }) => {
-      for (const width of OVERLAP_WIDTHS_IN_PIXELS) {
+      for (const width of overlapWidthsInPixels) {
         await openPage(page, path, mode, width);
         const layout = await readHeaderLayout(page);
         const label = `${path} ${mode} ${width}`;

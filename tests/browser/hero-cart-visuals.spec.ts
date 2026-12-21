@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const MEDIA_WIDTH_TOLERANCE_IN_PIXELS = 2;
-const HERO_MEDIA_MAX_HEIGHT_IN_PERCENT = 52;
+const HERO_MEDIA_MAXIMUM_HEIGHT_IN_PERCENT = 52;
 const PERCENT_SCALE = 100;
 const POSTER_ASPECT_RATIO_TOLERANCE = 0.01;
 const HERO_WIDTH_TOLERANCE_IN_PIXELS = 2;
@@ -28,7 +28,7 @@ test('the home video fills a compact frame before its media loads', async ({ pag
     POSTER_ASPECT_RATIO_TOLERANCE,
   );
   expect((frame.height / featureCard.height) * PERCENT_SCALE).toBeLessThan(
-    HERO_MEDIA_MAX_HEIGHT_IN_PERCENT,
+    HERO_MEDIA_MAXIMUM_HEIGHT_IN_PERCENT,
   );
 });
 

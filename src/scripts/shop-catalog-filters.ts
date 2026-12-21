@@ -6,7 +6,7 @@ const ALL_FILTER = 'todos';
 const FILTER_CARD_STAGGER_IN_MILLISECONDS = 55;
 const FILTER_QUERY_PARAMETER = 'filtro';
 
-export function applyFilter(category: string): void {
+function applyFilter(category: string): void {
   for (const chip of document.querySelectorAll<HTMLElement>('[data-filter]')) {
     const isMatch = chip.dataset.filter === category;
     chip.toggleAttribute('data-active', isMatch);

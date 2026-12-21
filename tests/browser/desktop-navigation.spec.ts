@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
-const NAVIGATION_LABELS = [
+const navigationLabels = [
   'Catálogo',
   'Como funciona',
   'Dúvidas frequentes',
@@ -16,7 +16,7 @@ test('desktop navigation keeps all links visible @desktop-navigation', async ({
   test.skip(width < DESKTOP_WIDTH_IN_PIXELS, 'desktop navigation');
   await page.goto('/');
   const navigation = page.getByRole('navigation', { name: 'Navegação principal' });
-  for (const label of NAVIGATION_LABELS) {
+  for (const label of navigationLabels) {
     await expect(navigation.getByRole('link', { name: label })).toBeVisible();
   }
   await expect(page.getByRole('button', { name: /menu/i })).toBeHidden();

@@ -1,16 +1,15 @@
 import { findPart, prefersReducedMotion, restartAnimation } from '#shop/shop-elements.ts';
 import { copy } from '#source/copy.ts';
 import {
-  personalizationLabelAgeBadgeMaxWidthInPixels,
-  personalizationLabelNameMaxWidthInPixels,
-  personalizationLabelNameMinimumFontSizeInPixels,
-  personalizationLabelNameStartFontSizeInPixels,
+  PERSONALIZATION_LABEL_AGE_BADGE_MAXIMUM_WIDTH_IN_PIXELS,
+  PERSONALIZATION_LABEL_NAME_MAXIMUM_WIDTH_IN_PIXELS,
+  PERSONALIZATION_LABEL_NAME_MINIMUM_FONT_SIZE_IN_PIXELS,
+  PERSONALIZATION_LABEL_NAME_START_FONT_SIZE_IN_PIXELS,
   resolvePersonalizationAgeDisplay,
   resolvePersonalizationNameDisplay,
 } from '#source/personalization-preview.ts';
 
 const HALF = 0.5;
-const AGE_BADGE_FONT_SIZE_IN_PIXELS = 10;
 const AGE_BADGE_HEIGHT_IN_PIXELS = 18;
 const AGE_BADGE_MINIMUM_WIDTH_IN_PIXELS = 44;
 const AGE_BADGE_PADDING_IN_PIXELS = 10;
@@ -70,7 +69,7 @@ function layoutName(text: SVGTextElement, name: string): void {
   const isTwoLines = words.length > 1;
   first.textContent = isTwoLines ? words.slice(0, middle).join(' ') : name.trim();
   second.textContent = isTwoLines ? words.slice(middle).join(' ') : '';
-  let fontSize = personalizationLabelNameStartFontSizeInPixels;
+  let fontSize = PERSONALIZATION_LABEL_NAME_START_FONT_SIZE_IN_PIXELS;
   const place = (): number => {
     text.setAttribute('font-size', String(fontSize));
     const gap = isTwoLines ? NAME_LINE_SPACING * fontSize : 0;
@@ -79,8 +78,8 @@ function layoutName(text: SVGTextElement, name: string): void {
     return Math.max(first.getComputedTextLength(), second.getComputedTextLength());
   };
   while (
-    fontSize > personalizationLabelNameMinimumFontSizeInPixels &&
-    place() > personalizationLabelNameMaxWidthInPixels
+    fontSize > PERSONALIZATION_LABEL_NAME_MINIMUM_FONT_SIZE_IN_PIXELS &&
+    place() > PERSONALIZATION_LABEL_NAME_MAXIMUM_WIDTH_IN_PIXELS
   ) {
     fontSize -= 1;
   }
@@ -100,9 +99,9 @@ function syncAgeBadge(plate: SVGGElement, badge: AgeBadge): void {
       : 'var(--personalization-label-on-accent)',
   );
   fitText(text, {
-    maximumWidth: personalizationLabelAgeBadgeMaxWidthInPixels,
-    minimum: personalizationLabelNameMinimumFontSizeInPixels,
-    start: AGE_BADGE_FONT_SIZE_IN_PIXELS,
+    maximumWidth: PERSONALIZATION_LABEL_AGE_BADGE_MAXIMUM_WIDTH_IN_PIXELS,
+    minimum: PERSONALIZATION_LABEL_NAME_MINIMUM_FONT_SIZE_IN_PIXELS,
+    start: 10,
   });
   const width = Math.max(
     text.getComputedTextLength() + AGE_BADGE_PADDING_IN_PIXELS / HALF,

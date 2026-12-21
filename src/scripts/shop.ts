@@ -44,9 +44,10 @@ function keepOneCartPanel(): void {
   const kept =
     panels.find((panel) => panel.parentElement === document.documentElement) ?? panels.at(0);
   for (const panel of panels) {
-    if (panel !== kept) {
-      panel.remove();
+    if (panel === kept) {
+      continue;
     }
+    panel.remove();
   }
   if (kept != null && kept.parentElement !== document.documentElement) {
     document.documentElement.append(kept);

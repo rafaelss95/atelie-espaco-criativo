@@ -1,11 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const HEADER_CLEARANCE_TOLERANCE_IN_PIXELS = 2;
-const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 
 test('header navigation reaches its section after closing the cart', async ({ page }) => {
-  await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS });
+  await page.setViewportSize({ height: 800, width: 1280 });
   await page.goto('/');
   const dialog = page.getByRole('dialog', { name: 'Carrinho' });
   await page.getByRole('button', { exact: true, name: 'Carrinho' }).click();

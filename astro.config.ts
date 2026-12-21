@@ -27,7 +27,7 @@ export default defineConfig({
             server.middlewares.use(path, (request, response) => {
               const isPost = request.method === 'POST';
               response.writeHead(
-                isPost ? HttpStatusCode.SERVICE_UNAVAILABLE : HttpStatusCode.METHOD_NOT_ALLOWED,
+                isPost ? HttpStatusCode.SERVICE_DOWN : HttpStatusCode.WRONG_METHOD,
                 {
                   'Cache-Control': 'no-store',
                   'Content-Type': 'application/json; charset=utf-8',

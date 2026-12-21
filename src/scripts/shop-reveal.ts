@@ -5,7 +5,6 @@ const PROCESS_STEP_STAGGER_IN_MILLISECONDS = 140;
 const REVEAL_ROOT_MARGIN = '0px 0px -8% 0px';
 const REVEAL_STEP_IN_MILLISECONDS = 90;
 const REVEAL_STEP_LIMIT_IN_MILLISECONDS = 450;
-const REVEAL_VISIBLE_RATIO = 0.12;
 const STACK_DIRECTION = 'stack';
 
 export function startReveal(shop: Shop): void {
@@ -29,7 +28,7 @@ export function startReveal(shop: Shop): void {
       }
       stackOrder += revealElements(elements, stackOrder);
     },
-    { rootMargin: REVEAL_ROOT_MARGIN, threshold: REVEAL_VISIBLE_RATIO },
+    { rootMargin: REVEAL_ROOT_MARGIN, threshold: 0.12 },
   );
   for (const element of [sections, items].flat()) {
     observer.observe(element);

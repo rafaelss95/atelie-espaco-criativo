@@ -5,8 +5,8 @@ import { getShippingEstimate } from '#source/shipping-repository.ts';
 
 const FIRST_SERGIPE_POSTAL_CODE = '49025620';
 const FIRST_SAO_PAULO_POSTAL_CODE = '01000000';
-const VALID_SHIPPING_PRODUCT = { productId: 'product-from-d1', quantity: 2 };
-const SAO_PAULO_REGION = {
+const validShippingProduct = { productId: 'product-from-d1', quantity: 2 };
+const saoPauloRegion = {
   id: 'SAO_PAULO',
   label: 'São Paulo',
   maximumPostalCode: 19_999_999,
@@ -74,7 +74,7 @@ test('returns no shipping estimate when the API route is unavailable', async () 
   );
   const estimateRequest = getShippingEstimate({
     destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
-    products: [VALID_SHIPPING_PRODUCT],
+    products: [validShippingProduct],
   });
   await expect(estimateRequest).resolves.toBeNull();
 });
@@ -93,9 +93,9 @@ test('rejects invalid product, quantity, postal code, and empty shipping request
     },
     {
       destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
-      products: [{ ...VALID_SHIPPING_PRODUCT, quantity: 0 }],
+      products: [{ ...validShippingProduct, quantity: 0 }],
     },
-    { destinationPostalCode: '00000000', products: [VALID_SHIPPING_PRODUCT] },
+    { destinationPostalCode: '00000000', products: [validShippingProduct] },
   ] as const;
   for (const request of invalidRequests) {
     const estimateRequest = getShippingEstimate(request);
@@ -117,12 +117,12 @@ test('uses valid provider quotes and ignores malformed or zero prices', async ()
           { price: 'invalid' },
         ]),
       )
-      .mockResolvedValueOnce(Response.json({ regions: [SAO_PAULO_REGION] })),
+      .mockResolvedValueOnce(Response.json({ regions: [saoPauloRegion] })),
   );
   await expect(
     getShippingEstimate({
       destinationPostalCode: FIRST_SAO_PAULO_POSTAL_CODE,
-      products: [VALID_SHIPPING_PRODUCT],
+      products: [validShippingProduct],
     }),
   ).resolves.toEqual({ highInReais: 26, lowInReais: 18.5, region: 'São Paulo' });
 });
@@ -133,10 +133,10 @@ test('rejects provider quotes when the destination has no supported region', asy
     vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(Response.json([{ price: 26 }]))
-      .mockResolvedValueOnce(Response.json({ regions: [SAO_PAULO_REGION] })),
+      .mockResolvedValueOnce(Response.json({ regions: [saoPauloRegion] })),
   );
   await expect(
-    getShippingEstimate({ destinationPostalCode: '00000000', products: [VALID_SHIPPING_PRODUCT] }),
+    getShippingEstimate({ destinationPostalCode: '00000000', products: [validShippingProduct] }),
   ).resolves.toBeNull();
 });
 
@@ -146,12 +146,12 @@ test('keeps a provider estimate for a valid region with nonnumeric quotes filter
     vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(Response.json([{ custom_price: 'invalid', price: 0 }]))
-      .mockResolvedValueOnce(Response.json({ regions: [SAO_PAULO_REGION] })),
+      .mockResolvedValueOnce(Response.json({ regions: [saoPauloRegion] })),
   );
   await expect(
     getShippingEstimate({
       destinationPostalCode: FIRST_SAO_PAULO_POSTAL_CODE,
-      products: [VALID_SHIPPING_PRODUCT],
+      products: [validShippingProduct],
     }),
   ).resolves.toBeNull();
 });
@@ -160,25 +160,25 @@ test('returns null for unusable provider results and an unconfigured provider', 
   const fetchMock = vi
     .fn<typeof fetch>()
     .mockResolvedValueOnce(Response.json([]))
-    .mockResolvedValueOnce(Response.json({ regions: [SAO_PAULO_REGION] }))
+    .mockResolvedValueOnce(Response.json({ regions: [saoPauloRegion] }))
     .mockResolvedValueOnce(Response.json([{ price: 10 }], { status: 502 }))
     .mockResolvedValueOnce(Response.json({ error: 'shipping_not_configured' }, { status: 503 }));
   vi.stubGlobal('fetch', fetchMock);
   await expect(
     getShippingEstimate({
       destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
-      products: [VALID_SHIPPING_PRODUCT],
+      products: [validShippingProduct],
     }),
   ).resolves.toBeNull();
   await expect(
     getShippingEstimate({
       destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
-      products: [VALID_SHIPPING_PRODUCT],
+      products: [validShippingProduct],
     }),
   ).resolves.toBeNull();
   const unconfiguredRequest = getShippingEstimate({
     destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
-    products: [VALID_SHIPPING_PRODUCT],
+    products: [validShippingProduct],
   });
   await expect(unconfiguredRequest).resolves.toBeNull();
 });
@@ -193,12 +193,12 @@ test('rejects a non-array quote payload and network failures', async () => {
   await expect(
     getShippingEstimate({
       destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
-      products: [VALID_SHIPPING_PRODUCT],
+      products: [validShippingProduct],
     }),
   ).resolves.toBeNull();
   const failedRequest = getShippingEstimate({
     destinationPostalCode: FIRST_SERGIPE_POSTAL_CODE,
-    products: [VALID_SHIPPING_PRODUCT],
+    products: [validShippingProduct],
   });
   await expect(failedRequest).resolves.toBeNull();
 });

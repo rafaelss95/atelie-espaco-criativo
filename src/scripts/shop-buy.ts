@@ -101,7 +101,7 @@ function buyKit(shop: Shop, button: HTMLButtonElement): void {
 function kitFrom(root: HTMLElement, name: string, image: KitImage | null): NewKit {
   const price = piecePrice(findPart('price-offer', HTMLElement, root));
   return {
-    image: cartImageSource(image),
+    image: cartImageSource(image) ?? '',
     imageAlt: image instanceof HTMLImageElement && image.alt.length > 0 ? image.alt : name,
     name,
     person: cartPerson(findPart('product-form', HTMLFormElement, root)),
@@ -117,22 +117,23 @@ function kitImage(root: HTMLElement): KitImage | null {
   );
 }
 
-function cartImageSource(image: Element | null): string {
+function cartImageSource(image: Element | null): string | null {
   if (image instanceof HTMLImageElement) {
     return assetPath(image.currentSrc.length > 0 ? image.currentSrc : image.src);
   }
   if (!(image instanceof SVGSVGElement)) {
-    return '';
+    return null;
   }
   const clone = image.cloneNode(true);
   if (!(clone instanceof SVGSVGElement)) {
-    return '';
+    return null;
   }
   const style = getComputedStyle(image);
   for (const property of style) {
-    if (property.startsWith('--')) {
-      clone.style.setProperty(property, style.getPropertyValue(property));
+    if (!property.startsWith('--')) {
+      continue;
     }
+    clone.style.setProperty(property, style.getPropertyValue(property));
   }
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(clone.outerHTML)}`;
 }

@@ -20,13 +20,13 @@ export class ShippingTokenStore {
     this.environment = environment;
   }
 
-  fetch(request: Request): Promise<Response> {
+  async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     switch (`${request.method} ${url.pathname}`) {
       case 'DELETE /oauth-state':
         return this.consumeOAuthState(url.searchParams.get('state'));
       case 'POST /token/valid':
-        return this.readValidToken();
+        return await this.readValidToken();
       case 'PUT /oauth-state':
         return this.storeValue(OAUTH_STATE_STORAGE_KEY, request);
       case 'PUT /token':

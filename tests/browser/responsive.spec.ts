@@ -1,55 +1,33 @@
 import { test, expect } from '@playwright/test';
 
-const CENTER_ALIGNMENT_TOLERANCE_IN_PIXELS = 2;
-const CENTER_DIVISOR = 2;
-const CLIPPED_TEXT_SAMPLE_LENGTH = 42;
-const CLIPPED_TEXT_TOLERANCE_IN_PIXELS = 1;
-const CONTROL_SIZE_TOLERANCE_IN_PIXELS = 1;
 const END_SCROLL_ATTEMPT_COUNT = 8;
 const END_SCROLL_PAUSE_IN_MILLISECONDS = 150;
 const END_SCROLL_WHEEL_DISTANCE_IN_PIXELS = 6000;
 const FINE_POINTER_DESKTOP_HEIGHT_IN_PIXELS = 800;
 const FINE_POINTER_DESKTOP_WIDTH_IN_PIXELS = 1280;
-const FINE_POINTER_PHONE_HEIGHT_IN_PIXELS = 844;
-const FINE_POINTER_PHONE_WIDTH_IN_PIXELS = 390;
 const FLOATING_LABEL_GROWTH_IN_PIXELS = 8;
 const FLOATING_LABEL_TIMEOUT_IN_MILLISECONDS = 120_000;
-const HANDLE_BOTTOM_CLEARANCE_IN_PIXELS = 8;
-const HANDLE_ROW_TOLERANCE_IN_PIXELS = 4;
-const HEADER_EDGE_TOLERANCE_IN_PIXELS = 1;
-const HORIZONTAL_OVERFLOW_TOLERANCE_IN_PIXELS = 1;
-const IMAGE_ESCAPE_TOLERANCE_IN_PIXELS = 2;
-const IMAGE_MINIMUM_SIZE_IN_PIXELS = 2;
-const MINIMUM_TARGET_SIZE_IN_PIXELS = 44;
-const NARROW_SECTION_MAX_WIDTH_IN_PIXELS = 720;
+const NARROW_SECTION_MAXIMUM_WIDTH_IN_PIXELS = 720;
 const OPEN_PANEL_TIMEOUT_IN_MILLISECONDS = 240_000;
-const OVERLAP_LABEL_LENGTH = 28;
-const OVERLAP_TOLERANCE_IN_PIXELS = 2;
 const PAGE_INVARIANT_TIMEOUT_IN_MILLISECONDS = 240_000;
-const PHONE_HEADER_MAX_HEIGHT_IN_PIXELS = 80;
 const PICTURED_DESKTOP_WIDTH_IN_PIXELS = 1440;
 const PICTURED_PHONE_WIDTH_IN_PIXELS = 390;
 const PICTURE_TIMEOUT_IN_MILLISECONDS = 240_000;
 const POINTER_SAMPLE_X_IN_PIXELS = 30;
 const POINTER_SAMPLE_Y_IN_PIXELS = 220;
-const POPUP_WAIT_IN_MILLISECONDS = 4000;
 const SCREEN_EDGE_TOLERANCE_IN_PIXELS = 1;
 const SCROLL_SAMPLE_COUNT = 4;
 const SCROLL_SAMPLE_DISTANCE_IN_PIXELS = 1400;
 const SCROLL_SAMPLE_PAUSE_IN_MILLISECONDS = 80;
 const SECTION_WIDTH_TOLERANCE_IN_PIXELS = 8;
 const TAP_WIDTH_TOLERANCE_IN_PIXELS = 1;
-const TARGET_LABEL_LENGTH = 32;
-const TARGET_MINIMUM_BOX_IN_PIXELS = 2;
 const TOP_REVEAL_ATTEMPT_COUNT = 4;
 const TOP_REVEAL_PAUSE_IN_MILLISECONDS = 100;
 const TOP_REVEAL_WHEEL_DISTANCE_IN_PIXELS = 900;
-const TOUCH_LAYOUT_MAX_WIDTH_IN_PIXELS = 768;
+const TOUCH_LAYOUT_MAXIMUM_WIDTH_IN_PIXELS = 768;
 const VIEWPORT_TOP_IN_PIXELS = 0;
-const VISIBLE_BOX_MINIMUM_SIZE_IN_PIXELS = 2;
 const WHEEL_CROSS_AXIS_DISTANCE_IN_PIXELS = 0;
-const DESKTOP_HANDLE_BESIDE_NAME_MIN_WIDTH_IN_PIXELS = 1024;
-const WIDE_LAYOUT_MIN_WIDTH_IN_PIXELS = 1280;
+const WIDE_LAYOUT_MINIMUM_WIDTH_IN_PIXELS = 1280;
 const pages = [
   ['/', 'home'],
   ['/404.html', 'missing'],
@@ -85,27 +63,27 @@ const viewportNames = [
 
 const picturedWidths = [PICTURED_PHONE_WIDTH_IN_PIXELS, PICTURED_DESKTOP_WIDTH_IN_PIXELS];
 const layoutLimits = {
-  centerAlignmentToleranceInPixels: CENTER_ALIGNMENT_TOLERANCE_IN_PIXELS,
-  centerDivisor: CENTER_DIVISOR,
-  clippedTextSampleLength: CLIPPED_TEXT_SAMPLE_LENGTH,
-  clippedTextToleranceInPixels: CLIPPED_TEXT_TOLERANCE_IN_PIXELS,
-  controlSizeToleranceInPixels: CONTROL_SIZE_TOLERANCE_IN_PIXELS,
-  handleBesideNameMinWidthInPixels: DESKTOP_HANDLE_BESIDE_NAME_MIN_WIDTH_IN_PIXELS,
-  handleClearanceInPixels: HANDLE_BOTTOM_CLEARANCE_IN_PIXELS,
-  handleRowToleranceInPixels: HANDLE_ROW_TOLERANCE_IN_PIXELS,
-  headerEdgeToleranceInPixels: HEADER_EDGE_TOLERANCE_IN_PIXELS,
-  horizontalOverflowToleranceInPixels: HORIZONTAL_OVERFLOW_TOLERANCE_IN_PIXELS,
-  imageEscapeToleranceInPixels: IMAGE_ESCAPE_TOLERANCE_IN_PIXELS,
-  imageMinimumSizeInPixels: IMAGE_MINIMUM_SIZE_IN_PIXELS,
-  minimumTargetSizeInPixels: MINIMUM_TARGET_SIZE_IN_PIXELS,
-  overlapLabelLength: OVERLAP_LABEL_LENGTH,
-  overlapToleranceInPixels: OVERLAP_TOLERANCE_IN_PIXELS,
-  phoneHeaderMaxHeightInPixels: PHONE_HEADER_MAX_HEIGHT_IN_PIXELS,
-  targetLabelLength: TARGET_LABEL_LENGTH,
-  targetMinimumBoxInPixels: TARGET_MINIMUM_BOX_IN_PIXELS,
+  centerAlignmentToleranceInPixels: 2,
+  centerDivisor: 2,
+  clippedTextSampleLength: 42,
+  clippedTextToleranceInPixels: 1,
+  controlSizeToleranceInPixels: 1,
+  handleBesideNameMinimumWidthInPixels: 1024,
+  handleClearanceInPixels: 8,
+  handleRowToleranceInPixels: 4,
+  headerEdgeToleranceInPixels: 1,
+  horizontalOverflowToleranceInPixels: 1,
+  imageEscapeToleranceInPixels: 2,
+  imageMinimumSizeInPixels: 2,
+  minimumTargetSizeInPixels: 44,
+  overlapLabelLength: 28,
+  overlapToleranceInPixels: 2,
+  phoneHeaderMaximumHeightInPixels: 80,
+  targetLabelLength: 32,
+  targetMinimumBoxInPixels: 2,
   viewportTopInPixels: VIEWPORT_TOP_IN_PIXELS,
-  visibleBoxMinimumSizeInPixels: VISIBLE_BOX_MINIMUM_SIZE_IN_PIXELS,
-  wideLayoutMinWidthInPixels: WIDE_LAYOUT_MIN_WIDTH_IN_PIXELS,
+  visibleBoxMinimumSizeInPixels: 2,
+  wideLayoutMinimumWidthInPixels: WIDE_LAYOUT_MINIMUM_WIDTH_IN_PIXELS,
 };
 
 test.beforeEach(async ({ page }) => {
@@ -118,7 +96,7 @@ test('every page keeps the responsive invariants @responsive', async ({ page }, 
   const touch = Boolean(information.project.use.hasTouch);
   for (const name of viewportNames) {
     const size = readViewport(name);
-    if (touch !== size.width <= TOUCH_LAYOUT_MAX_WIDTH_IN_PIXELS) {
+    if (touch !== size.width <= TOUCH_LAYOUT_MAXIMUM_WIDTH_IN_PIXELS) {
       continue;
     }
     await page.setViewportSize(size);
@@ -145,7 +123,7 @@ test('open panels stay inside the screen @responsive', async ({ page }, informat
   const touch = Boolean(information.project.use.hasTouch);
   for (const name of viewportNames) {
     const size = readViewport(name);
-    if (touch !== size.width <= TOUCH_LAYOUT_MAX_WIDTH_IN_PIXELS) {
+    if (touch !== size.width <= TOUCH_LAYOUT_MAXIMUM_WIDTH_IN_PIXELS) {
       continue;
     }
     await page.setViewportSize(size);
@@ -165,7 +143,7 @@ test('a floating label opens only for a fine pointer @responsive', async ({
   test.setTimeout(FLOATING_LABEL_TIMEOUT_IN_MILLISECONDS);
   const touch = Boolean(information.project.use.hasTouch);
   const size = touch
-    ? { height: FINE_POINTER_PHONE_HEIGHT_IN_PIXELS, width: FINE_POINTER_PHONE_WIDTH_IN_PIXELS }
+    ? { height: 844, width: 390 }
     : {
         height: FINE_POINTER_DESKTOP_HEIGHT_IN_PIXELS,
         width: FINE_POINTER_DESKTOP_WIDTH_IN_PIXELS,
@@ -207,7 +185,7 @@ test('saved pictures of every page @responsive', async ({ page }, information) =
   for (const name of viewportNames) {
     const size = readViewport(name);
     if (
-      touch !== size.width <= TOUCH_LAYOUT_MAX_WIDTH_IN_PIXELS ||
+      touch !== size.width <= TOUCH_LAYOUT_MAXIMUM_WIDTH_IN_PIXELS ||
       !picturedWidths.includes(size.width)
     ) {
       continue;
@@ -233,7 +211,7 @@ async function checkPage(page, url, label, name) {
     return;
   }
   const view = page.viewportSize();
-  if (view.width <= NARROW_SECTION_MAX_WIDTH_IN_PIXELS) {
+  if (view.width <= NARROW_SECTION_MAXIMUM_WIDTH_IN_PIXELS) {
     await expectQuestionWidth(page);
   }
   await scrollToEnd(page);
@@ -305,9 +283,7 @@ async function revealTop(page) {
 }
 
 async function tapWithoutGrowth(page, locator, before) {
-  const popupPromise = page
-    .waitForEvent('popup', { timeout: POPUP_WAIT_IN_MILLISECONDS })
-    .catch(() => null);
+  const popupPromise = page.waitForEvent('popup', { timeout: 4000 }).catch(() => null);
   await locator.tap();
   const popup = await popupPromise;
   if (popup) {
@@ -348,7 +324,7 @@ async function openQuestion(page) {
 }
 
 async function openTip(page, size) {
-  if (size.width >= WIDE_LAYOUT_MIN_WIDTH_IN_PIXELS) {
+  if (size.width >= WIDE_LAYOUT_MINIMUM_WIDTH_IN_PIXELS) {
     await scrollToEnd(page);
     await page.getByRole('link', { name: 'Instagram' }).last().hover();
     await expect(page.getByText('Instagram', { exact: true })).toBeVisible();
@@ -595,7 +571,7 @@ function layoutReport(limits) {
     const header = document.querySelector('header');
     const badge = document.querySelector('.brand-badge');
     const handle = document.querySelector('.brand-handle');
-    if (!header || !badge || !handle || pageWidth < limits.wideLayoutMinWidthInPixels) {
+    if (!header || !badge || !handle || pageWidth < limits.wideLayoutMinimumWidthInPixels) {
       return found;
     }
     const headerBox = header.getBoundingClientRect();
@@ -614,11 +590,11 @@ function layoutReport(limits) {
   function headerProblems(pageWidth) {
     const found = [];
     const header = document.querySelector('header');
-    if (!header || pageWidth >= limits.wideLayoutMinWidthInPixels) {
+    if (!header || pageWidth >= limits.wideLayoutMinimumWidthInPixels) {
       return found;
     }
     const bar = header.getBoundingClientRect();
-    if (bar.height > limits.phoneHeaderMaxHeightInPixels) {
+    if (bar.height > limits.phoneHeaderMaximumHeightInPixels) {
       found.push(`header height ${Math.round(bar.height)}`);
     }
     const names = ['Abrir menu', 'Abrir carrinho', 'Modo', 'Pedir no WhatsApp'];
@@ -686,7 +662,7 @@ function layoutReport(limits) {
     const handleBox = handle.getBoundingClientRect();
     const nameBox = name.getBoundingClientRect();
     const pageWidth = window.innerWidth;
-    const besideNameLayout = pageWidth >= limits.handleBesideNameMinWidthInPixels;
+    const besideNameLayout = pageWidth >= limits.handleBesideNameMinimumWidthInPixels;
     if (!besideNameLayout) {
       if (handleBox.top < nameBox.bottom - limits.handleRowToleranceInPixels) {
         return 'the handle should sit below the store name';

@@ -1,14 +1,5 @@
+import { countedText } from '@rafaelss95/toolkit/counted-text';
 import { pickupSentence, store } from '#source/store.ts';
-
-type CopyPage = {
-  canonical: string;
-  description: string;
-  image: string;
-  robots: string;
-  title: string;
-};
-
-type CopySource = { pages: Record<string, CopyPage>; text: Record<string, string> };
 
 const copySource = {
   pages: {
@@ -50,9 +41,6 @@ const copySource = {
       ' nasceu da paixão por celebrar a vida nos detalhes. Acreditamos que uma festa de aniversário, um batizado ou um chá revelação não é apenas um evento no calendário: é um capítulo inesquecível na história de uma família.\n          ',
     aboutUsStoryLeadPrefix: '\n            O ',
     addToCartButton: ' Adicionar ao carrinho',
-    addressComplementFieldLabel: 'Complemento',
-    addressNumberFieldLabel: 'Número',
-    addressReferenceFieldLabel: 'Ponto de referência',
     ageLabel: 'Idade',
     agePlaceholderExample: 'Ex.: 5 anos',
     applyCouponButton: 'Aplicar',
@@ -69,22 +57,17 @@ const copySource = {
     cartDecreasePiecesTooltip: 'Diminuir',
     cartIncreasePiecesLabel: 'Aumentar quantidade de peças',
     cartIncreasePiecesTooltip: 'Aumentar',
-    cartKitPlural: 'kits',
-    cartKitSingular: 'kit',
     cartLabel: 'Carrinho',
     cartMessageWithObservations: 'Com observações',
     cartRemoveItemButton: 'Remover',
     cartTotalLabel: 'Total',
     catalogNavLabel: 'Catálogo',
-    childNameFieldLabel: 'Nome da criança',
     chooseKitButton: 'Escolher',
-    cityFieldLabel: 'Cidade',
     closeButton: 'Fechar',
     closeCartAriaLabel: 'Fechar carrinho',
     closeMark: '✕',
     closeMenuAriaLabel: 'Fechar menu',
     contactUsOnWhatsAppAriaLabel: 'Falar conosco no WhatsApp',
-    couponDoesNotMatchToast: 'O cupom digitado não confere.',
     couponFloatingPlaceholder: ' ',
     couponLabel: 'Cupom',
     differentialLabel: 'Diferencial:',
@@ -94,7 +77,6 @@ const copySource = {
     enterEightDigitPostalCodeMessage: 'Digite o CEP com 8 números.',
     enterPostalCodeToCalculateToast: 'Digite o CEP com 8 números para calcular.',
     eventDateDayMonthHint: 'Confira o dia e o mês.',
-    eventDateFieldLabel: 'Data do evento',
     eventDateFormatHint: 'Use o formato dd/mm/aaaa.',
     eventDateLabel: 'Data do evento',
     eventDatePlaceholder: 'dd/mm/aaaa',
@@ -148,20 +130,16 @@ const copySource = {
     invalidCouponMessage: 'Cupom inválido',
     kitPreviewLabel: 'Prévia do kit',
     kitsInMotionSectionLabel: 'Kits em movimento',
-    listJoinerAnd: ' e ',
-    listJoinerComma: ', ',
     madeToOrder: 'Sob encomenda',
     mainNavigationAriaLabel: 'Navegação principal',
     memorablePartiesTagline: 'Transformamos festas em memórias inesquecíveis',
     menuTooltip: 'Menu',
     nameLabel: 'Nome',
     namePlaceholderExample: 'Ex.: Helena',
-    neighborhoodFieldLabel: 'Bairro',
     nextProductImageLabel: 'Próxima imagem do produto',
     notFoundDescription: 'O endereço não existe. Volte para o início ou abra o catálogo.',
     notFoundHeading: 'Não encontramos essa página',
     notFoundIllustrationAlt: 'Ilustração de uma folha com lupa',
-    notProvidedLabel: 'Não informado',
     nothingInCartToSendToast: 'Não há itens no carrinho para enviar.',
     nothingToEmptyCartToast: 'Não há itens no carrinho para esvaziar.',
     observationsLabel: 'Observações',
@@ -173,16 +151,12 @@ const copySource = {
     partyFavoritesHeading: 'Os favoritos das festas',
     personalizationPreviewPlaceholderAge: 'Idade',
     personalizationPreviewPlaceholderName: 'Nome',
-    piecePluralSuffix: ' peças',
     pieceQuantityLabel: 'Quantidade de peças',
-    pieceSingularSuffix: ' peça',
     postalCodeInputPlaceholder: '00000-000',
     postalCodeLabel: 'CEP',
-    postalCodeNotRecognizedToast: 'Esse CEP não foi reconhecido.',
     previousProductImageLabel: 'Imagem anterior do produto',
     priceFromWord: 'de',
     pricePerWord: 'por',
-    primaryColorLabel: 'Cor principal',
     processIntro: 'Da ideia à entrega, cuidamos de tudo.',
     processNavLabel: 'Como funciona',
     processStepChoose: 'Escolha',
@@ -193,7 +167,6 @@ const copySource = {
     processStepProductionDetail: 'Imprimimos, recortamos e montamos cada peça com cuidado.',
     processStepShipping: 'Envio',
     processStepShippingDetail: 'A caixa sai protegida e com rastreio para todo o Brasil.',
-    productFieldLabel: 'Produto',
     productImageNavigationLabel: 'Imagens do produto',
     productImagePlaceholderAlt: 'Imagem do produto',
     productNamePlaceholder: 'Produto',
@@ -204,18 +177,12 @@ const copySource = {
       'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.',
     shareButton: 'Compartilhar',
     shippingNationwideSuffix: ' • Envio para todo o Brasil',
-    shippingStillCalculatingToast: 'O frete está sendo calculado.',
     shopeeLabel: 'Shopee',
     shortcutsHeading: 'Atalhos',
-    siteOrderWhatsAppGreeting:
-      'Olá, Ateliê Espaço Criativo! Vim pelo site e gostaria de fazer um pedido/orçamento:',
     skipToMainContent: 'Pular para o conteúdo principal',
-    stateFieldLabel: 'Estado',
     storeName: 'Ateliê Espaço Criativo',
-    streetAddressFieldLabel: 'Logradouro',
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
-    themeLabel: 'Tema',
     unrecognizedPostalCodeMessage: 'Não reconheci esse CEP.',
     viewCatalogFooter: 'Ver catálogo completo',
     viewCatalogLink: 'Ver catálogo completo',
@@ -295,8 +262,7 @@ export function instagramHandleAriaLabel(handle: string, instagramLabel: string)
 }
 
 export function openCartWithCountAriaLabel(count: number): string {
-  const kitWord = count === 1 ? copy.text.cartKitSingular : copy.text.cartKitPlural;
-  return `Abrir carrinho, ${String(count)} ${kitWord}`;
+  return `Abrir carrinho, ${countedText(count, 'kit', 'kits')}`;
 }
 
 export function perPiecePrice(price: string): string {
@@ -304,8 +270,7 @@ export function perPiecePrice(price: string): string {
 }
 
 export function pieceCount(count: number): string {
-  const suffix = count === 1 ? copy.text.pieceSingularSuffix : copy.text.piecePluralSuffix;
-  return `${String(count)}${suffix}`;
+  return countedText(count, 'peça', 'peças');
 }
 
 export function productOrderLink(url: string): string {
@@ -339,4 +304,13 @@ export function totalPriceForQuantity(pieces: number): string {
 export function whatsappFormLine(label: string, value: string): string {
   return `• *${label}:* ${value}`;
 }
-export type CopyTextKey = keyof typeof copySource.text;
+
+type CopyPage = {
+  canonical: string;
+  description: string;
+  image: string;
+  robots: string;
+  title: string;
+};
+
+type CopySource = { pages: Record<string, CopyPage>; text: Record<string, string> };

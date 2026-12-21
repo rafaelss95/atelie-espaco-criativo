@@ -65,6 +65,10 @@ export function isHidden(element: HTMLElement): boolean {
   return element.hidden !== false;
 }
 
+export function pixelLength(text: string): number {
+  return Number(text.replace('px', ''));
+}
+
 export function prefersReducedMotion(): boolean {
   return globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

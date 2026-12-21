@@ -7,7 +7,7 @@ import { decodedPath, jsonResponse } from '#worker/shared.ts';
 
 export const PRODUCT_PAGES_PATH = '/produtos/';
 
-const HTML_ENTITY_BY_CHARACTER: ReadonlyMap<string, string> = new Map([
+const htmlEntityByCharacter: ReadonlyMap<string, string> = new Map([
   ['"', '&quot;'],
   ['&', '&amp;'],
   ["'", '&#39;'],
@@ -31,10 +31,7 @@ export async function productPage(
     return environment.ASSETS.fetch(request);
   }
   if (environment.PRODUCT_DATABASE == null) {
-    return jsonResponse(
-      { error: 'product_database_unavailable' },
-      HttpStatusCode.SERVICE_UNAVAILABLE,
-    );
+    return jsonResponse({ error: 'product_database_unavailable' }, HttpStatusCode.SERVICE_DOWN);
   }
   const row = await findProductRow(environment.PRODUCT_DATABASE, routeSlug);
   const product = row == null ? null : productDatabaseRecord(row);
@@ -46,7 +43,7 @@ export async function productPage(
 function escapeHtml(value: string): string {
   return value.replaceAll(
     /[&<>"']/gu,
-    (character) => HTML_ENTITY_BY_CHARACTER.get(character) ?? character,
+    (character) => htmlEntityByCharacter.get(character) ?? character,
   );
 }
 

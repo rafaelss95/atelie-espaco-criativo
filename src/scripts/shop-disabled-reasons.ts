@@ -109,9 +109,10 @@ function handlePointer(event: PointerEvent): void {
 
 function hideBubblesExcept(host: HTMLElement | null): void {
   for (const bubble of findParts('disabled-tooltip-bubble', HTMLElement)) {
-    if (host == null || hostByBubble.get(bubble) !== host) {
-      delete bubble.dataset.shown;
+    if (host != null && hostByBubble.get(bubble) === host) {
+      continue;
     }
+    delete bubble.dataset.shown;
   }
 }
 

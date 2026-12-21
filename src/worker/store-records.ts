@@ -48,12 +48,12 @@ export async function listStoreRecords(
   records: StoreRecords,
 ): Promise<Response> {
   if (request.method !== 'GET') {
-    return productJsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
+    return productJsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
   }
   if (environment.STORE_DATA_DATABASE == null) {
     return productJsonResponse(
       { error: 'store_data_database_unavailable' },
-      HttpStatusCode.SERVICE_UNAVAILABLE,
+      HttpStatusCode.SERVICE_DOWN,
     );
   }
   const { results } = await environment.STORE_DATA_DATABASE.prepare(records.statement).all();
@@ -74,10 +74,11 @@ function promotionScope(kind: unknown, valuesJson: unknown): DatabaseRow {
   const values: ReadonlyArray<unknown> = Array.isArray(parsed) ? parsed : [];
   switch (kind) {
     case PromotionScopeKind.ALL_EXCEPT:
-    case PromotionScopeKind.ONLY:
       return { kind, productIds: values };
     case PromotionScopeKind.CATEGORIES:
       return { categoryIds: values, kind };
+    case PromotionScopeKind.ONLY:
+      return { kind, productIds: values };
   }
   return { kind };
 }

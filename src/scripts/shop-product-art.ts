@@ -14,9 +14,9 @@ const ART_NOTE_WIDTH_IN_PIXELS = 140;
 const ART_VIEWBOX_WIDTH_IN_PIXELS = 560;
 const BACKGROUND_GRADIENT_PATTERN = /(?:^|-)background$/iu;
 const DEFAULT_ART_COLOR = 'var(--color-rose-460)';
-const FALLBACK_LABEL_POINT = { left: 72, top: 120 };
+const fallbackLabelPoint = { left: 72, top: 120 };
 const GALLERY_LABEL_TRANSFORM = 'translate(280 344)';
-const NOTE_FONT_SIZE = { minimum: 8, start: 14 };
+const noteFontSize = { minimum: 8, start: 14 };
 const QUANTITY_BUBBLE_INSET_IN_PIXELS = 58;
 const VARIABLE_PATTERN = /^var\((?<name>--[\w-]+)\)$/u;
 const svgTexts = new Map<string, string>();
@@ -72,7 +72,7 @@ function addArtCopy(svg: SVGSVGElement, state: ArtState): void {
   const slot = labelSlot(svg);
   const point =
     slot == null
-      ? FALLBACK_LABEL_POINT
+      ? fallbackLabelPoint
       : {
           left: slot.x.baseVal.value + slot.width.baseVal.value * HALF,
           top: slot.y.baseVal.value + slot.height.baseVal.value * ART_LABEL_HEIGHT_RATIO,
@@ -183,9 +183,9 @@ function wantedArtState(stage: HTMLElement | null, key: string): ArtState | null
 }
 
 function fitNote(note: SVGTextElement): void {
-  let fontSize = Number(note.getAttribute('font-size')) || NOTE_FONT_SIZE.start;
+  let fontSize = Number(note.getAttribute('font-size')) || noteFontSize.start;
   while (
-    fontSize > NOTE_FONT_SIZE.minimum &&
+    fontSize > noteFontSize.minimum &&
     note.getComputedTextLength() > ART_NOTE_WIDTH_IN_PIXELS
   ) {
     fontSize -= 1;

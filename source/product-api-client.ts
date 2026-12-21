@@ -8,9 +8,9 @@ import {
   isPayload,
 } from '#source/api-payload.ts';
 
-const DIMENSION_NAMES = ['height', 'length', 'width'];
-const PRODUCT_NUMBER_NAMES = ['piecePriceInReais', 'weightInGramsPerPiece'];
-const PRODUCT_TEXT_NAMES = [
+const dimensionNames = ['height', 'length', 'width'];
+const productNumberNames = ['piecePriceInReais', 'weightInGramsPerPiece'];
+const productTextNames = [
   'categoryId',
   'description',
   'differential',
@@ -48,9 +48,9 @@ function isProductRecord(value: unknown): value is ProductApiRecord {
     return false;
   }
   return (
-    hasTexts(value, PRODUCT_TEXT_NAMES) &&
-    hasPositiveNumbers(value, PRODUCT_NUMBER_NAMES) &&
-    hasPositiveNumbers(value.dimensionsInCentimeters, DIMENSION_NAMES) &&
+    hasTexts(value, productTextNames) &&
+    hasPositiveNumbers(value, productNumberNames) &&
+    hasPositiveNumbers(value.dimensionsInCentimeters, dimensionNames) &&
     hasProductShape(value)
   );
 }

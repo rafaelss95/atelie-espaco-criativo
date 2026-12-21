@@ -1,8 +1,9 @@
 import type { Payload } from '#source/api-payload.ts';
 import type { ProductId } from '#source/products.ts';
-import { getApiValue, isPayload } from '#source/api-payload.ts';
+import { getApiValue, hasNumbers, hasTexts, isPayload } from '#source/api-payload.ts';
 
 const CENTS_PER_REAL = 100;
+const PERCENTAGE_DIVISOR = 100;
 
 export enum PromotionRuleType {
   FIXED_AMOUNT = 'fixedAmount',
@@ -24,69 +25,21 @@ const listNameByScope: ReadonlyMap<unknown, string | null> = new Map([
 ]);
 const ruleTypes: ReadonlySet<unknown> = new Set(Object.values(PromotionRuleType));
 
-export type PromotionScopeAll = { kind: PromotionScopeKind.ALL };
-
-export type PromotionScopeAllExcept = {
-  kind: PromotionScopeKind.ALL_EXCEPT;
-  productIds: ReadonlyArray<ProductId>;
-};
-
-export type PromotionScopeCategories = {
-  categoryIds: ReadonlyArray<string>;
-  kind: PromotionScopeKind.CATEGORIES;
-};
-
-export type PromotionScopeOnly = {
-  kind: PromotionScopeKind.ONLY;
-  productIds: ReadonlyArray<ProductId>;
-};
-
-export type PromotionScope =
-  | PromotionScopeAll
-  | PromotionScopeAllExcept
-  | PromotionScopeCategories
-  | PromotionScopeOnly;
-
-export type PromotionRule = {
-  badgeLabel?: string;
-  endsAt?: string;
-  id: string;
-  scope: PromotionScope;
-  startsAt?: string;
-  type: PromotionRuleType;
-  value: number;
-};
-
-export type PromotionProduct = {
-  basePriceInReais: number;
-  categoryId: string;
-  productId: ProductId;
-};
-
-export type PromotionCartLine = {
-  baseUnitPriceInReais: number;
-  lineQuantity: number;
-  pieces: number;
-};
-
-export type ResolvedProductPrice = {
-  appliedRule: PromotionRule | null;
-  basePriceInReais: number;
-  finalPriceInReais: number;
-};
-
 export async function getPromotionRulesFromApi(): Promise<ReadonlyArray<PromotionRule>> {
   const promotions = await getApiValue('/api/promotions', 'promotions');
   return Array.isArray(promotions) ? promotions.filter((rule) => isPromotionRule(rule)) : [];
 }
 
+function hasKnownTerms(rule: Payload): boolean {
+  return ruleTypes.has(rule.type) && isPromotionScope(rule.scope);
+}
+
 function isPromotionRule(value: unknown): value is PromotionRule {
   return (
     isPayload(value) &&
-    typeof value.id === 'string' &&
-    typeof value.value === 'number' &&
-    ruleTypes.has(value.type) &&
-    isPromotionScope(value.scope)
+    hasTexts(value, ['id']) &&
+    hasNumbers(value, ['value']) &&
+    hasKnownTerms(value)
   );
 }
 
@@ -95,7 +48,7 @@ function isPromotionScope(scope: unknown): boolean {
     return false;
   }
   const listName = listNameByScope.get(scope.kind);
-  return listName !== undefined && hasScopeList(scope, listName);
+  return listNameByScope.has(scope.kind) && hasScopeList(scope, listName ?? null);
 }
 
 function hasScopeList(scope: Payload, listName: string | null): boolean {
@@ -181,16 +134,63 @@ function scopeMatches(scope: PromotionScope, product: PromotionProduct): boolean
   }
 }
 
-const PERCENTAGE_DIVISOR = 100;
-
 function priceAfterRule(basePriceInReais: number, rule: PromotionRule): number {
-  const next =
-    rule.type === PromotionRuleType.PERCENTAGE
-      ? basePriceInReais * (1 - rule.value / PERCENTAGE_DIVISOR)
-      : basePriceInReais - rule.value;
-  return roundReais(Math.max(0, next));
+  switch (rule.type) {
+    case PromotionRuleType.FIXED_AMOUNT:
+      return roundReais(Math.max(0, basePriceInReais - rule.value));
+    case PromotionRuleType.PERCENTAGE:
+      return roundReais(Math.max(0, basePriceInReais * (1 - rule.value / PERCENTAGE_DIVISOR)));
+  }
 }
 
 function roundReais(value: number): number {
   return Math.round(value * CENTS_PER_REAL) / CENTS_PER_REAL;
 }
+
+export type PromotionCartLine = {
+  baseUnitPriceInReais: number;
+  lineQuantity: number;
+  pieces: number;
+};
+
+export type PromotionProduct = {
+  basePriceInReais: number;
+  categoryId: string;
+  productId: ProductId;
+};
+
+export type PromotionRule = {
+  badgeLabel?: string;
+  endsAt?: string;
+  id: string;
+  scope: PromotionScope;
+  startsAt?: string;
+  type: PromotionRuleType;
+  value: number;
+};
+
+type PromotionScope =
+  | PromotionScopeAll
+  | PromotionScopeAllExcept
+  | PromotionScopeCategories
+  | PromotionScopeOnly;
+
+type PromotionScopeAll = { kind: PromotionScopeKind.ALL };
+
+type PromotionScopeAllExcept = {
+  kind: PromotionScopeKind.ALL_EXCEPT;
+  productIds: ReadonlyArray<ProductId>;
+};
+
+type PromotionScopeCategories = {
+  categoryIds: ReadonlyArray<string>;
+  kind: PromotionScopeKind.CATEGORIES;
+};
+
+type PromotionScopeOnly = { kind: PromotionScopeKind.ONLY; productIds: ReadonlyArray<ProductId> };
+
+export type ResolvedProductPrice = {
+  appliedRule: PromotionRule | null;
+  basePriceInReais: number;
+  finalPriceInReais: number;
+};

@@ -1,10 +1,8 @@
 {
   "compilerOptions": {
     "paths": {
-      "#assets/*": ["./public/assets/*"],
       "#components/*": ["./src/components/*"],
       "#layouts/*": ["./src/layouts/*"],
-      "#pages/*": ["./src/pages/*"],
       "#shop/*": ["./src/scripts/*"],
       "#source/*": ["./source/*"],
       "#styles/*": ["./src/styles/*"],

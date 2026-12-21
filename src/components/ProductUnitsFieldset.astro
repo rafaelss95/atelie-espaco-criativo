@@ -1,7 +1,7 @@
 ---
 import ChoiceFieldset from "#components/ChoiceFieldset.astro";
 import { copy, pieceCount } from "#source/copy.ts";
-import { catalogDefaultPieces } from "#source/product-pricing.ts";
+import { CATALOG_DEFAULT_PIECE_COUNT } from "#source/product-pricing.ts";
 
 const options = [
   { quantity: 10 },
@@ -10,7 +10,7 @@ const options = [
   { quantity: 100 },
 ].map(({ quantity }) => ({
   ariaLabel: pieceCount(quantity),
-  isSelected: quantity === catalogDefaultPieces,
+  isSelected: quantity === CATALOG_DEFAULT_PIECE_COUNT,
   value: String(quantity),
 }));
 ---

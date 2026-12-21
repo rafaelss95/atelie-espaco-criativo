@@ -4,7 +4,7 @@ import Section from "#components/Section.astro";
 import SectionHeading from "#components/SectionHeading.astro";
 import type { IconComponent } from "#source/icon-component.ts";
 import {
-  EMPTY_FEEDBACK,
+  emptyFeedback,
   previewFeedbacks,
 } from "#source/feedback-repository.ts";
 import type { FeedbackRecord } from "#source/feedback-repository.ts";
@@ -47,7 +47,7 @@ const shownFeedbacks = previewFeedbacks(feedbacks);
       </div>
     </div>
     <template data-part="feedback-card-template">
-      <FeedbackCard feedback={EMPTY_FEEDBACK} />
+      <FeedbackCard feedback={emptyFeedback} />
     </template>
   </div>
 </Section>

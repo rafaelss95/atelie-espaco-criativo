@@ -1,4 +1,5 @@
 import type { CheckoutNote, Shop } from '#shop/shop-state.ts';
+import type { CouponRecord } from '#source/coupon.ts';
 import { renderCart } from '#shop/shop-cart-view.ts';
 import { checkoutParts, showNote } from '#shop/shop-checkout.ts';
 import { findPart, findParts, restartAnimation } from '#shop/shop-elements.ts';
@@ -60,7 +61,7 @@ export function startCouponFields(shop: Shop): void {
   }
 }
 
-function acceptCoupon(shop: Shop, coupon: { code: string; discountPercentage: number }): void {
+function acceptCoupon(shop: Shop, coupon: CouponRecord): void {
   const { state } = shop;
   state.coupon = coupon;
   for (const input of checkoutParts(shop, 'coupon-input', HTMLInputElement)) {
@@ -100,7 +101,7 @@ async function applyCoupon(shop: Shop, input: HTMLInputElement): Promise<void> {
   }
   dataset.touched = '1';
   restartAnimation(input, 'data-shake');
-  showCouponNote(shop, { state: NoteState.NO, text: copy.text.invalidCouponMessage }, fields);
+  showCouponNote(shop, { state: NoteState.PROBLEM, text: copy.text.invalidCouponMessage }, fields);
   syncCouponDeals(state);
 }
 

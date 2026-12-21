@@ -1,6 +1,6 @@
 ---
 import { copy } from "#source/copy.ts";
-import { personalizationDisplayFontFamily } from "#source/personalization-preview.ts";
+import { PERSONALIZATION_DISPLAY_FONT_FAMILY } from "#source/personalization-preview.ts";
 import { Image } from "astro:assets";
 
 type Props = {
@@ -73,7 +73,7 @@ const firstImage = {
           <text
             class="art-name"
             data-part="product-art-name"
-            font-family={personalizationDisplayFontFamily}
+            font-family={PERSONALIZATION_DISPLAY_FONT_FAMILY}
             font-weight="900"
             letter-spacing="0.02em"
             text-anchor="middle"
@@ -92,7 +92,7 @@ const firstImage = {
               class="art-age"
               data-part="product-art-age"
               dominant-baseline="middle"
-              font-family={personalizationDisplayFontFamily}
+              font-family={PERSONALIZATION_DISPLAY_FONT_FAMILY}
               font-weight="800"
               text-anchor="middle"
               y="1"
@@ -104,7 +104,7 @@ const firstImage = {
           data-part="product-art-note"
           display="none"
           fill="var(--color-rose-530)"
-          font-family={personalizationDisplayFontFamily}
+          font-family={PERSONALIZATION_DISPLAY_FONT_FAMILY}
           font-size="11"
           font-weight="800"
           text-anchor="middle"
@@ -127,7 +127,7 @@ const firstImage = {
             class="art-units"
             data-part="product-art-quantity"
             dominant-baseline="middle"
-            font-family={personalizationDisplayFontFamily}
+            font-family={PERSONALIZATION_DISPLAY_FONT_FAMILY}
             font-size="18"
             font-weight="800"
             text-anchor="middle"

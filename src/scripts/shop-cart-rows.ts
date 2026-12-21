@@ -5,7 +5,7 @@ import { CartChangeKind } from '#shop/shop-state.ts';
 import { PackStep, steppedPackQuantity } from '#source/packs.ts';
 
 const ROW_LEAVE_FALLBACK_IN_MILLISECONDS = 420;
-const ROW_LEAVE_STYLE = {
+const rowLeaveStyle = {
   borderColor: 'transparent',
   height: '0px',
   marginBottom: '-0.75rem',
@@ -16,6 +16,8 @@ const ROW_LEAVE_STYLE = {
 };
 const ROW_LEAVE_TRANSITION =
   'height 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), padding 0.32s ease, margin 0.32s ease';
+
+const changeKindByStep = { [PackStep.DOWN]: CartChangeKind.DOWN, [PackStep.UP]: CartChangeKind.UP };
 
 enum CartRowAction {
   DECREASE = 'decrease',
@@ -59,19 +61,28 @@ function clickCartList(shop: Shop, event: MouseEvent): void {
     }
     return;
   }
-  runRowAction(shop, row, button.dataset.action);
+  const action = Object.values(CartRowAction).find((name) => name === button.dataset.action);
+  if (action != null) {
+    runRowAction(shop, row, action);
+  }
 }
 
-function runRowAction(shop: Shop, row: HTMLLIElement, action: string | undefined): void {
+function runRowAction(shop: Shop, row: HTMLLIElement, action: CartRowAction): void {
   const item = shop.state.cart[Number(row.dataset.index)];
   if (item == null) {
     return;
   }
-  if (action === CartRowAction.REMOVE) {
-    removeRow(shop, row);
-    return;
+  switch (action) {
+    case CartRowAction.DECREASE:
+      stepPack(shop, row, item, PackStep.DOWN);
+      break;
+    case CartRowAction.INCREASE:
+      stepPack(shop, row, item, PackStep.UP);
+      break;
+    case CartRowAction.REMOVE:
+      removeRow(shop, row);
+      break;
   }
-  stepPack(shop, row, item, action === CartRowAction.DECREASE ? PackStep.DOWN : PackStep.UP);
 }
 
 function removeRow(shop: Shop, row: HTMLLIElement): void {
@@ -99,7 +110,7 @@ function removeRow(shop: Shop, row: HTMLLIElement): void {
   };
   requestAnimationFrame(() => {
     row.toggleAttribute('data-leaving', true);
-    Object.assign(style, ROW_LEAVE_STYLE);
+    Object.assign(style, rowLeaveStyle);
   });
   row.addEventListener('transitionend', (event) => {
     if (event.target === row && event.propertyName === 'height') {
@@ -119,5 +130,5 @@ function stepPack(shop: Shop, row: HTMLLIElement, item: CartItem, step: PackStep
     return;
   }
   Object.assign(item, { units: String(quantity) });
-  saveCart(shop, { index, kind: step === PackStep.UP ? CartChangeKind.UP : CartChangeKind.DOWN });
+  saveCart(shop, { index, kind: changeKindByStep[step] });
 }

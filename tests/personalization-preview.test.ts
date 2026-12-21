@@ -8,8 +8,8 @@ import {
 const placeholders = { age: 'Idade', name: 'Nome' };
 
 test.each([
-  ['', ''],
-  ['   ', ''],
+  ['', null],
+  ['   ', null],
   ['ano 1', '1 ano'],
   ['ANO 2', 'Ano 2'],
   ['2 anos', '2 anos'],

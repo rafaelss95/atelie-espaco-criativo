@@ -13,7 +13,7 @@ export async function beginAuthorization(
   environment: WorkerEnvironment,
 ): Promise<Response> {
   if (request.method !== 'GET') {
-    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
+    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
   }
   const {
     MELHOR_ENVIO_CLIENT_ID: clientId = '',
@@ -25,7 +25,7 @@ export async function beginAuthorization(
     return jsonResponse({ error: 'forbidden' }, HttpStatusCode.FORBIDDEN);
   }
   if (clientId.length === 0 || redirectUri.length === 0) {
-    return jsonResponse({ error: 'oauth_not_configured' }, HttpStatusCode.SERVICE_UNAVAILABLE);
+    return jsonResponse({ error: 'oauth_not_configured' }, HttpStatusCode.SERVICE_DOWN);
   }
   const state = crypto.randomUUID();
   await storeInTokenStore(environment, 'oauth-state', {
@@ -48,7 +48,7 @@ export async function completeAuthorization(
   environment: WorkerEnvironment,
 ): Promise<Response> {
   if (request.method !== 'GET') {
-    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
+    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
   }
   const { searchParams } = new URL(request.url);
   const code = searchParams.get('code') ?? '';

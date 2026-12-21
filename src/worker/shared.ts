@@ -21,8 +21,10 @@ type AssetFetcher = { fetch: (request: Request) => Promise<Response> };
 
 export type DatabaseRow = Record<string, unknown>;
 
+type DatabaseRows = { results: ReadonlyArray<DatabaseRow> };
+
 type DatabaseStatement = {
-  all: () => Promise<{ results: ReadonlyArray<DatabaseRow> }>;
+  all: () => Promise<DatabaseRows>;
   bind: (...values: ReadonlyArray<number | string>) => DatabaseStatement;
   first: () => Promise<DatabaseRow | null>;
 };

@@ -23,7 +23,7 @@ export async function listProducts(
   environment: WorkerEnvironment,
 ): Promise<Response> {
   if (request.method !== 'GET') {
-    return productJsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
+    return productJsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
   }
   if (environment.PRODUCT_DATABASE == null) {
     return missingDatabaseResponse();
@@ -31,9 +31,7 @@ export async function listProducts(
   const { results } = await environment.PRODUCT_DATABASE.prepare(
     `SELECT ${PRODUCT_COLUMNS} FROM products WHERE is_active = 1 ORDER BY sort_order, title`,
   ).all();
-  const products = results
-    .map((row) => productDatabaseRecord(row))
-    .filter((product) => product != null);
+  const products = results.flatMap((row) => productDatabaseRecord(row) ?? []);
   return productJsonResponse({ products }, HttpStatusCode.OK);
 }
 
@@ -43,7 +41,7 @@ export async function productBySlug(
   environment: WorkerEnvironment,
 ): Promise<Response> {
   if (request.method !== 'GET') {
-    return productJsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
+    return productJsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
   }
   const routeSlug = decodedPath(pathname.slice(PRODUCTS_API_PATH.length + 1));
   if (routeSlug == null) {
@@ -62,6 +60,6 @@ export async function productBySlug(
 function missingDatabaseResponse(): Response {
   return productJsonResponse(
     { error: 'product_database_unavailable' },
-    HttpStatusCode.SERVICE_UNAVAILABLE,
+    HttpStatusCode.SERVICE_DOWN,
   );
 }

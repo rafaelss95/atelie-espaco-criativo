@@ -6,7 +6,6 @@ enum PreviewAccent {
 }
 
 const BAPTISM_CATEGORY = 'batizado';
-
 const accentByTone = new Map([
   ['boys', PreviewAccent.BOYS],
   ['girls', PreviewAccent.GIRLS],

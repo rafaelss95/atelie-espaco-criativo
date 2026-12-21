@@ -1,3 +1,4 @@
+import type { CouponRecord } from '#source/coupon.ts';
 import type { ProductPieceMix } from '#source/product-repository.ts';
 import type { PromotionRule } from '#source/promotions.ts';
 import { findParts, requiredPart } from '#shop/shop-elements.ts';
@@ -10,8 +11,8 @@ export enum CartChangeKind {
 
 export enum NoteState {
   LOADING = 'loading',
-  NO = 'no',
   OK = 'ok',
+  PROBLEM = 'no',
 }
 
 export function createShopState(): ShopState {
@@ -54,6 +55,8 @@ export function cartElements(): CartElements {
   };
 }
 
+export type CartChange = { index: number; kind: CartChangeKind };
+
 export type CartElements = {
   cartClear: HTMLButtonElement;
   cartClose: HTMLButtonElement;
@@ -66,8 +69,6 @@ export type CartElements = {
   cartToggle: HTMLButtonElement;
   pageTooltip: HTMLElement;
 };
-
-export type CartChange = { index: number; kind: CartChangeKind };
 
 export type CartItem = {
   color: string;
@@ -96,21 +97,23 @@ export type Catalog = {
 
 export type CheckoutNote = { state: NoteState | null; text: string };
 
+type ProductArtTask = { key: string; timer: ReturnType<typeof setTimeout> | null };
+
 export type Shop = { elements: CartElements; signal: AbortSignal; state: ShopState };
 
 export type ShopState = {
   cart: CartItem[];
   cartCloseNumber: number;
   catalog: Catalog;
-  coupon: { code: string; discountPercentage: number } | null;
+  coupon: CouponRecord | null;
   couponLookupNumber: number;
   couponNote: CheckoutNote;
-  freightNote: CheckoutNote;
   freightLookupNumber: number;
+  freightNote: CheckoutNote;
   isHeaderNavigationScrolling: boolean;
   isReady: boolean;
   lastCartPieceCount: number | null;
   lockedScrollTop: number;
-  productArt: { key: string; timer: ReturnType<typeof setTimeout> | null };
+  productArt: ProductArtTask;
   tooltipHost: HTMLElement | null;
 };

@@ -1,8 +1,8 @@
 import type { PlaywrightTestProject } from '@playwright/test';
 import { defineConfig } from '@playwright/test';
 
-const BROWSER_NAMES = ['chromium', 'webkit'] as const;
-const COLOR_SCHEMES = ['dark', 'light'] as const;
+const browserNames = ['chromium', 'webkit'] as const;
+const colorSchemes = ['dark', 'light'] as const;
 const DESKTOP_HEIGHT_IN_PIXELS = 800;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const LOCALE = 'pt-BR';
@@ -16,9 +16,9 @@ const TALL_PHONE_HEIGHT_IN_PIXELS = 932;
 const TEST_TIMEOUT_IN_MILLISECONDS = 90_000;
 const TIME_ZONE = 'America/Maceio';
 const WIDE_PHONE_WIDTH_IN_PIXELS = 430;
-const DESKTOP_VIEWPORT = { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS };
-const PHONE_VIEWPORT = { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS };
-const PHONE_SIZES = [
+const desktopViewport = { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS };
+const phoneViewport = { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS };
+const phoneSizes = [
   { height: DESKTOP_HEIGHT_IN_PIXELS, width: NARROW_PHONE_WIDTH_IN_PIXELS },
   { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
   { height: TALL_PHONE_HEIGHT_IN_PIXELS, width: WIDE_PHONE_WIDTH_IN_PIXELS },
@@ -111,15 +111,15 @@ function deviceOptions(device: Device): DeviceOptions {
     isMobile: device.isPhone,
     locale: LOCALE,
     timezoneId: TIME_ZONE,
-    viewport: device.isPhone ? PHONE_VIEWPORT : DESKTOP_VIEWPORT,
+    viewport: device.isPhone ? phoneViewport : desktopViewport,
   };
 }
 
 function phoneProjects(): PlaywrightTestProject[] {
   const projects: PlaywrightTestProject[] = [];
-  for (const browserName of BROWSER_NAMES) {
-    for (const colorScheme of COLOR_SCHEMES) {
-      for (const viewport of PHONE_SIZES) {
+  for (const browserName of browserNames) {
+    for (const colorScheme of colorSchemes) {
+      for (const viewport of phoneSizes) {
         projects.push({
           grep: /@mobile-layout|@cart-motion|@scroll-bounds/u,
           name: `phone-${browserName}-${String(viewport.width)}-${colorScheme}`,
@@ -133,8 +133,8 @@ function phoneProjects(): PlaywrightTestProject[] {
 
 function responsiveProjects(): PlaywrightTestProject[] {
   const projects: PlaywrightTestProject[] = [];
-  for (const browserName of BROWSER_NAMES) {
-    for (const colorScheme of COLOR_SCHEMES) {
+  for (const browserName of browserNames) {
+    for (const colorScheme of colorSchemes) {
       for (const isPhone of [false, true]) {
         projects.push({
           grep: /@responsive/u,
@@ -152,8 +152,8 @@ function screenProject(screen: Screen): PlaywrightTestProject {
 }
 
 type Device = {
-  browserName: (typeof BROWSER_NAMES)[number];
-  colorScheme: (typeof COLOR_SCHEMES)[number];
+  browserName: (typeof browserNames)[number];
+  colorScheme: (typeof colorSchemes)[number];
   isPhone: boolean;
 };
 

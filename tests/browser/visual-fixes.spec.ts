@@ -4,9 +4,9 @@ import {
   BRAND_BADGE_RIBBON_PROBE_INSET_IN_PIXELS,
   BRAND_BADGE_RIBBON_TOP_OFFSET_IN_REM,
   CART_EDGE_CENTER_TOLERANCE_IN_PIXELS,
-  CART_ICON_BUTTON_MIN_HIT_IN_PIXELS,
+  CART_ICON_BUTTON_MINIMUM_HIT_IN_PIXELS,
   CART_LAYOUT_TOLERANCE_IN_PIXELS,
-  CART_SEND_BORDER_RADIUS_MAX_IN_PIXELS,
+  CART_SEND_BORDER_RADIUS_MAXIMUM_IN_PIXELS,
   CATALOG_PRODUCT_ART_COUNT,
   CENTER_DIVISOR,
   CONTRAST_RATIO_MINIMUM,
@@ -17,7 +17,7 @@ import {
   DESKTOP_WIDTH_IN_PIXELS,
   FILTER_COLUMN_COUNT,
   FILTER_ICON_ALIGN_TOLERANCE_IN_PIXELS,
-  FLOAT_VISIBLE_MIN_IN_PIXELS,
+  FLOAT_VISIBLE_MINIMUM_IN_PIXELS,
   FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS,
   FOOTER_BRAND_NAME_LINE_HEIGHT_IN_PIXELS,
   FOOTER_BRAND_NAME_LINE_HEIGHT_TOLERANCE_IN_PIXELS,
@@ -28,17 +28,17 @@ import {
   FOOTER_VIEWPORT_WIDTH_TOLERANCE_IN_PIXELS,
   FOOTER_VISIBLE_RATIO,
   HANDLE_GAP_NEGATIVE_TOLERANCE_IN_PIXELS,
-  HANDLE_NAME_GAP_MAX_IN_PIXELS,
+  HANDLE_NAME_GAP_MAXIMUM_IN_PIXELS,
   HANDLE_PLACEHOLDER_SUFFIX,
   HANDLE_RIGHT_OF_NAME_TOLERANCE_IN_PIXELS,
   HANDLE_SAME_LINE_TOLERANCE_IN_PIXELS,
   HEADER_CLEARANCE_TOLERANCE_IN_PIXELS,
   HEADER_CONTROL_ORDER_TOLERANCE_IN_PIXELS,
-  HEADER_HANDLE_MIN_HIT_IN_PIXELS,
+  HEADER_HANDLE_MINIMUM_HIT_IN_PIXELS,
   HEADER_ICON_BUTTON_MATCH_TOLERANCE_IN_PIXELS,
   HTTP_OK_STATUS,
-  MIN_FILTER_ICON_COUNT,
-  MIN_PRODUCT_SPEC_ITEMS,
+  MINIMUM_FILTER_ICON_COUNT,
+  MINIMUM_PRODUCT_SPEC_ITEMS,
   NARROW_VIEWPORT_BASELINE_FOOTER_HEIGHT_IN_PIXELS,
   NARROW_WIDTH_IN_PIXELS,
   OVERFLOW_CLIP_TOLERANCE_IN_PIXELS,
@@ -47,17 +47,17 @@ import {
   PHONE_WIDTH_IN_PIXELS,
   ROOT_FONT_SIZE_FALLBACK_IN_PIXELS,
   SCROLL_END_CLEARANCE_IN_PIXELS,
-  SCROLL_END_FLOAT_GAP_MAX_IN_PIXELS,
-  SCROLL_END_FLOAT_GAP_MIN_IN_PIXELS,
-  SCROLL_PROBE_MAX_IN_PIXELS,
+  SCROLL_END_FLOAT_GAP_MAXIMUM_IN_PIXELS,
+  SCROLL_END_FLOAT_GAP_MINIMUM_IN_PIXELS,
+  SCROLL_PROBE_MAXIMUM_IN_PIXELS,
   SCROLL_SETTLE_MS,
-  SHORTCUT_BAND_MIN_TOP_RATIO,
+  SHORTCUT_BAND_MINIMUM_TOP_RATIO,
   SINGLE_LINE_RECT_COUNT,
   TEXT_WIDTH_TOLERANCE_IN_PIXELS,
-  TO_TOP_MIN_RIGHT_RATIO,
+  TO_TOP_MINIMUM_RIGHT_RATIO,
   VIEWPORT_EDGE_SLACK_IN_PIXELS,
   VISIBLE_BOX_MINIMUM_IN_PIXELS,
-  WHATSAPP_LEFT_MAX_VIEWPORT_RATIO,
+  WHATSAPP_LEFT_MAXIMUM_VIEWPORT_RATIO,
 } from '#tests/browser/helpers/visual-fixes-constants';
 import { ensureDarkTheme } from '#tests/browser/helpers/visual-fixes-interactions';
 import {
@@ -216,7 +216,7 @@ test.describe('@visual-fixes', () => {
   });
   test('product spec labels keep a space after the colon', async ({ page }) => {
     await page.goto('/produtos/cofrinho');
-    const labelsSpaced = await page.evaluate(productSpecLabelsSpaced, MIN_PRODUCT_SPEC_ITEMS);
+    const labelsSpaced = await page.evaluate(productSpecLabelsSpaced, MINIMUM_PRODUCT_SPEC_ITEMS);
     expect(labelsSpaced).toBe(true);
   });
   test('catalog art and sticky filters stay below the fixed header when scrolled', async ({
@@ -314,7 +314,7 @@ test.describe('@visual-fixes', () => {
     expect(shortcutBand.y + shortcutBand.height).toBeLessThanOrEqual(
       viewport.height + VIEWPORT_EDGE_SLACK_IN_PIXELS,
     );
-    expect(shortcutBand.y).toBeGreaterThan(viewport.height * SHORTCUT_BAND_MIN_TOP_RATIO);
+    expect(shortcutBand.y).toBeGreaterThan(viewport.height * SHORTCUT_BAND_MINIMUM_TOP_RATIO);
     const mainBottomGap = await page.evaluate(readMainBottomGap);
     expect(mainBottomGap).toBeGreaterThan(0);
     const catalogLink = page.getByRole('link', { name: 'Ver catálogo' }).first();
@@ -335,14 +335,14 @@ test.describe('@visual-fixes', () => {
     const probe = await page.evaluate(desktopFloatsProbe, {
       centerDivisor: CENTER_DIVISOR,
       floatLowRatio: FOOTER_VISIBLE_RATIO,
-      floatVisibleMinimumInPixels: FLOAT_VISIBLE_MIN_IN_PIXELS,
-      whatsappLeftMaxViewportRatio: WHATSAPP_LEFT_MAX_VIEWPORT_RATIO,
+      floatVisibleMinimumInPixels: FLOAT_VISIBLE_MINIMUM_IN_PIXELS,
+      whatsappLeftMaximumViewportRatio: WHATSAPP_LEFT_MAXIMUM_VIEWPORT_RATIO,
     });
     await page.mouse.wheel(0, DESKTOP_PROBE_WHEEL_IN_PIXELS);
     await page.waitForTimeout(SCROLL_SETTLE_MS);
     const toTopLow = await page.evaluate(toTopLowAfterWheel, {
       floatLowRatio: FOOTER_VISIBLE_RATIO,
-      toTopMinRightRatio: TO_TOP_MIN_RIGHT_RATIO,
+      toTopMinimumRightRatio: TO_TOP_MINIMUM_RIGHT_RATIO,
     });
     expect(probe.ok).toBe(true);
     expect(probe.onBrand).toBe(true);
@@ -404,7 +404,7 @@ test.describe('@visual-fixes', () => {
     const aligned = await page.evaluate(catalogFilterIconsAligned, {
       columnCount: FILTER_COLUMN_COUNT,
       filterIconAlignToleranceInPixels: FILTER_ICON_ALIGN_TOLERANCE_IN_PIXELS,
-      minFilterIconCount: MIN_FILTER_ICON_COUNT,
+      minimumFilterIconCount: MINIMUM_FILTER_ICON_COUNT,
     });
     expect(aligned.ok).toBe(true);
     expect(aligned.columnsOk).toBe(true);
@@ -522,7 +522,7 @@ test.describe('@visual-fixes', () => {
     expect(layout.ok).toBe(true);
     expect(layout.sameLine).toBe(true);
     expect(layout.handleRightOfName).toBe(true);
-    expect(layout.gap).toBeLessThanOrEqual(HANDLE_NAME_GAP_MAX_IN_PIXELS);
+    expect(layout.gap).toBeLessThanOrEqual(HANDLE_NAME_GAP_MAXIMUM_IN_PIXELS);
     expect(layout.gap).toBeGreaterThanOrEqual(HANDLE_GAP_NEGATIVE_TOLERANCE_IN_PIXELS);
   });
   test('at 320 and 390 the Instagram handle sits below the store name with a full tap target', async ({
@@ -533,7 +533,7 @@ test.describe('@visual-fixes', () => {
       await page.goto('/');
       await page.waitForLoadState('networkidle');
       const layout = await page.evaluate(headerMobileHandleLayout, {
-        minHitInPixels: HEADER_HANDLE_MIN_HIT_IN_PIXELS,
+        minimumHitInPixels: HEADER_HANDLE_MINIMUM_HIT_IN_PIXELS,
         toleranceInPixels: TEXT_WIDTH_TOLERANCE_IN_PIXELS,
       });
       expect(layout.ok).toBe(true);
@@ -549,7 +549,7 @@ test.describe('@visual-fixes', () => {
     await page.waitForLoadState('networkidle');
     await expect(page.getByRole('link', { name: /Shopee/i })).toBeVisible();
     const nameLines = await page.evaluate(mobileHeaderNameLineCount, {
-      multilineRectCount: MIN_FILTER_ICON_COUNT,
+      multilineRectCount: MINIMUM_FILTER_ICON_COUNT,
       singleLineRectCount: SINGLE_LINE_RECT_COUNT,
       textWidthToleranceInPixels: TEXT_WIDTH_TOLERANCE_IN_PIXELS,
     });
@@ -631,7 +631,7 @@ test.describe('@visual-fixes', () => {
     });
     await page.goto('/');
     await page.locator('main').click();
-    await page.mouse.wheel(0, SCROLL_PROBE_MAX_IN_PIXELS);
+    await page.mouse.wheel(0, SCROLL_PROBE_MAXIMUM_IN_PIXELS);
     const toTop = page.getByRole('button', { name: 'Voltar ao topo' });
     await expect(toTop).toBeVisible();
     const icon = toTop.locator('svg');
@@ -654,7 +654,7 @@ test.describe('@visual-fixes', () => {
       await page.goto('/');
       await scrollMainToBottom(page);
       const metrics = await page.evaluate(pageEndFloatMetrics, {
-        floatVisibleMinimumInPixels: FLOAT_VISIBLE_MIN_IN_PIXELS,
+        floatVisibleMinimumInPixels: FLOAT_VISIBLE_MINIMUM_IN_PIXELS,
         tolerance: FOOTER_BOTTOM_VIEWPORT_TOLERANCE_IN_PIXELS,
         visibleMinimum: VISIBLE_BOX_MINIMUM_IN_PIXELS,
       });
@@ -696,8 +696,8 @@ test.describe('@visual-fixes', () => {
         await scrollMainToBottom(page);
         const metrics = await page.evaluate(endScrollContentMetrics, {
           clearance: SCROLL_END_CLEARANCE_IN_PIXELS,
-          floatGapMaximum: SCROLL_END_FLOAT_GAP_MAX_IN_PIXELS,
-          floatGapMinimum: SCROLL_END_FLOAT_GAP_MIN_IN_PIXELS,
+          floatGapMaximum: SCROLL_END_FLOAT_GAP_MAXIMUM_IN_PIXELS,
+          floatGapMinimum: SCROLL_END_FLOAT_GAP_MINIMUM_IN_PIXELS,
           routeKind: route.routeKind,
           visibleMinimum: VISIBLE_BOX_MINIMUM_IN_PIXELS,
         });
@@ -720,8 +720,8 @@ test.describe('@visual-fixes', () => {
       await page.getByRole('button', { exact: true, name: 'Carrinho' }).click();
       await expect(page.getByRole('dialog', { name: 'Carrinho' })).toBeVisible();
       const layout = await page.evaluate(cartDrawerLayoutMetrics, {
-        minIconHitInPixels: CART_ICON_BUTTON_MIN_HIT_IN_PIXELS,
-        sendRadiusMaxInPixels: CART_SEND_BORDER_RADIUS_MAX_IN_PIXELS,
+        minimumIconHitInPixels: CART_ICON_BUTTON_MINIMUM_HIT_IN_PIXELS,
+        sendRadiusMaximumInPixels: CART_SEND_BORDER_RADIUS_MAXIMUM_IN_PIXELS,
         toleranceInPixels: CART_LAYOUT_TOLERANCE_IN_PIXELS,
       });
       expect(layout.ok).toBe(true);

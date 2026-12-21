@@ -1,5 +1,3 @@
-export type Payload = Readonly<Record<string, unknown>>;
-
 export async function getApiList<Item>(
   path: string,
   property: string,
@@ -47,3 +45,5 @@ export function isListOf<Item>(
 export function isPayload(value: unknown): value is Payload {
   return typeof value === 'object' && value != null;
 }
+
+export type Payload = Readonly<Record<string, unknown>>;

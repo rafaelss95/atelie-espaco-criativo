@@ -26,7 +26,7 @@ export function addKit(shop: Shop, kit: NewCartKit): void {
     imageAlt: kit.imageAlt,
     name: kit.name,
     notes: kit.person.notes,
-    page: currentProductPath(),
+    page: currentProductPath() ?? '',
     personAge: kit.person.age,
     personName: kit.person.name,
     price: kit.price === copy.text.madeToOrder ? '' : kit.price,
@@ -55,13 +55,13 @@ export function storeCart(shop: Shop): void {
   writeStored(StorageKind.LOCAL, CART_STORAGE_KEY, JSON.stringify(shop.state.cart));
 }
 
-function currentProductPath(): string {
+function currentProductPath(): string | null {
   const { pathname } = location;
   if (!pathname.includes(PRODUCT_PATH_PREFIX)) {
-    return '';
+    return null;
   }
   const file = pathname.split('/').findLast((part) => part.length > 0) ?? '';
-  return file.length === 0 ? '' : `${PRODUCT_PATH_PREFIX}${file}`;
+  return file.length === 0 ? null : `${PRODUCT_PATH_PREFIX}${file}`;
 }
 
 function isSamePerson(item: CartItem, person: CartPerson): boolean {

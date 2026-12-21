@@ -12,20 +12,14 @@ const SAMPLE_DATE = new Date('2026-06-15T12:00:00.000Z');
 const BEFORE_WINDOW = new Date('2026-05-01T12:00:00.000Z');
 const AFTER_WINDOW = new Date('2026-07-01T12:00:00.000Z');
 const TEN_PERCENT = 10;
-const TWENTY_REAIS = 20;
 const FIVE_AND_HALF_IN_REAIS = 5.5;
 const FIVE_IN_REAIS = 5;
-const NINE_AND_HALF_IN_REAIS = 9.5;
 const CINEMA_BASE_PRICE_IN_REAIS = 19.9;
 const PIGGY_AFTER_TEN_PERCENT_IN_REAIS = 4.95;
 const PIGGY_AFTER_ONE_REAL_OFF_IN_REAIS = 4.5;
-const HALF_REAL_OFF_IN_REAIS = 0.5;
-const SMALL_SITE_PERCENT = 5;
-const THIRD_OFF_PERCENT = 33.33;
 const COLORING_KIT_DISCOUNTED_IN_REAIS = 6.33;
 const CART_PROMO_TOTAL_IN_REAIS = 144;
 const ONE_LINE_QUANTITY = 1;
-const TWO_LINES = 2;
 const TEN_PIECES = 10;
 const piggy: PromotionProduct = {
   basePriceInReais: FIVE_AND_HALF_IN_REAIS,
@@ -166,7 +160,7 @@ test('applies an allExcept-scope rule', () => {
       id: 'except-cinema',
       scope: { kind: PromotionScopeKind.ALL_EXCEPT, productIds: ['miniCinemaKit'] },
       type: PromotionRuleType.FIXED_AMOUNT,
-      value: HALF_REAL_OFF_IN_REAIS,
+      value: 0.5,
     },
   ];
   expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(FIVE_IN_REAIS);
@@ -222,7 +216,7 @@ test('picks the best rule without stacking', () => {
       id: 'small-percent',
       scope: { kind: PromotionScopeKind.ALL },
       type: PromotionRuleType.PERCENTAGE,
-      value: SMALL_SITE_PERCENT,
+      value: 5,
     },
     {
       id: 'better-fixed',
@@ -243,12 +237,12 @@ test('never prices below zero and rounds to cents', () => {
       id: 'huge-fixed',
       scope: { kind: PromotionScopeKind.ALL },
       type: PromotionRuleType.FIXED_AMOUNT,
-      value: TWENTY_REAIS,
+      value: 20,
     },
   ];
   expect(resolveProductPrice(piggy, rules, SAMPLE_DATE).finalPriceInReais).toBe(0);
   const fractional: PromotionProduct = {
-    basePriceInReais: NINE_AND_HALF_IN_REAIS,
+    basePriceInReais: 9.5,
     categoryId: 'keepsakes',
     productId: 'coloringKit',
   };
@@ -257,7 +251,7 @@ test('never prices below zero and rounds to cents', () => {
       id: 'third-off',
       scope: { kind: PromotionScopeKind.ALL },
       type: PromotionRuleType.PERCENTAGE,
-      value: THIRD_OFF_PERCENT,
+      value: 33.33,
     },
   ];
   expect(resolveProductPrice(fractional, percentRules, SAMPLE_DATE).finalPriceInReais).toBe(
@@ -277,7 +271,7 @@ test('sums cart totals with promotion per line', () => {
   const total = cartTotalInReais(
     [
       { baseUnitPriceInReais: FIVE_IN_REAIS, lineQuantity: ONE_LINE_QUANTITY, pieces: TEN_PIECES },
-      { baseUnitPriceInReais: FIVE_AND_HALF_IN_REAIS, lineQuantity: TWO_LINES, pieces: TEN_PIECES },
+      { baseUnitPriceInReais: FIVE_AND_HALF_IN_REAIS, lineQuantity: 2, pieces: TEN_PIECES },
     ],
     rules,
     [{ basePriceInReais: FIVE_IN_REAIS, categoryId: 'keepsakes', productId: 'partyTube' }, piggy],

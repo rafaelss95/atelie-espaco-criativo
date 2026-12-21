@@ -8,17 +8,6 @@ const CART_CLOSE_CONTRAST_MINIMUM_RATIO = 3;
 const MINIMUM_TOUCH_TARGET_IN_PIXELS = 44;
 const PHONE_VIEWPORT_WIDTH_IN_PIXELS = 390;
 const WIDE_VIEWPORT_WIDTH_IN_PIXELS = 1280;
-const WCAG_BLUE_WEIGHT = 0.0722;
-const WCAG_CHANNEL_CUTOFF = 0.03928;
-const WCAG_CHANNEL_DIVISOR = 12.92;
-const WCAG_CONTRAST_LUMINANCE_PAD_PERCENT = 0.05;
-const WCAG_GREEN_WEIGHT = 0.7152;
-const WCAG_SRGB_CHANNEL_LINEAR_BIAS = 0.055;
-const WCAG_LINEAR_SCALE = 1.055;
-const WCAG_RED_WEIGHT = 0.2126;
-const WCAG_RGB_CHANNEL_COUNT = 3;
-const WCAG_RGB_MAX = 255;
-const WCAG_SRGB_EXPONENT = 2.4;
 
 function cartViewport(width) {
   return width === PHONE_VIEWPORT_WIDTH_IN_PIXELS || width === WIDE_VIEWPORT_WIDTH_IN_PIXELS;
@@ -149,7 +138,7 @@ test('the cart close button stays flat, large, and readable', async ({ page }, i
         return [Number(parts[0]), Number(parts[1]), Number(parts[2])];
       };
       const channel = (value) => {
-        const unit = value / wcag.RGB_MAX;
+        const unit = value / wcag.RGB_MAXIMUM;
         if (unit <= wcag.CHANNEL_CUTOFF) {
           return unit / wcag.CHANNEL_DIVISOR;
         }
@@ -177,17 +166,17 @@ test('the cart close button stays flat, large, and readable', async ({ page }, i
       };
     },
     {
-      BLUE_WEIGHT: WCAG_BLUE_WEIGHT,
-      CHANNEL_CUTOFF: WCAG_CHANNEL_CUTOFF,
-      CHANNEL_DIVISOR: WCAG_CHANNEL_DIVISOR,
-      CONTRAST_OFFSET: WCAG_CONTRAST_LUMINANCE_PAD_PERCENT,
-      GREEN_WEIGHT: WCAG_GREEN_WEIGHT,
-      LINEAR_OFFSET: WCAG_SRGB_CHANNEL_LINEAR_BIAS,
-      LINEAR_SCALE: WCAG_LINEAR_SCALE,
-      RED_WEIGHT: WCAG_RED_WEIGHT,
-      RGB_CHANNEL_COUNT: WCAG_RGB_CHANNEL_COUNT,
-      RGB_MAX: WCAG_RGB_MAX,
-      SRGB_EXPONENT: WCAG_SRGB_EXPONENT,
+      BLUE_WEIGHT: 0.0722,
+      CHANNEL_CUTOFF: 0.03928,
+      CHANNEL_DIVISOR: 12.92,
+      CONTRAST_OFFSET: 0.05,
+      GREEN_WEIGHT: 0.7152,
+      LINEAR_OFFSET: 0.055,
+      LINEAR_SCALE: 1.055,
+      RED_WEIGHT: 0.2126,
+      RGB_CHANNEL_COUNT: 3,
+      RGB_MAXIMUM: 255,
+      SRGB_EXPONENT: 2.4,
     },
   );
   expect(metrics.width).toBeGreaterThanOrEqual(MINIMUM_TOUCH_TARGET_IN_PIXELS);

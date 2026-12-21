@@ -1,40 +1,25 @@
-export const personalizationDisplayFontFamily = 'Nunito, Trebuchet MS, sans-serif';
-export const personalizationLabelAgeBadgeMaxWidthInPixels = 88;
-export const personalizationLabelNameMaxWidthInPixels = 96;
-export const personalizationLabelNameMinimumFontSizeInPixels = 9;
-export const personalizationLabelNameStartFontSizeInPixels = 16;
+import { countedText } from '@rafaelss95/toolkit/counted-text';
 
-export type PersonalizationDisplayValue = { isPlaceholder: boolean; text: string };
+export const PERSONALIZATION_DISPLAY_FONT_FAMILY = 'Nunito, Trebuchet MS, sans-serif';
+export const PERSONALIZATION_LABEL_AGE_BADGE_MAXIMUM_WIDTH_IN_PIXELS = 88;
+export const PERSONALIZATION_LABEL_NAME_MAXIMUM_WIDTH_IN_PIXELS = 96;
+export const PERSONALIZATION_LABEL_NAME_MINIMUM_FONT_SIZE_IN_PIXELS = 9;
+export const PERSONALIZATION_LABEL_NAME_START_FONT_SIZE_IN_PIXELS = 16;
 
-export type PersonalizationPreviewPlaceholders = { age: string; name: string };
-
-export type PersonalizationArtSlice = { age: string; color: string; name: string };
-
-export function formatPersonalizationAgeLabel(age: string): string {
+export function formatPersonalizationAgeLabel(age: string): string | null {
   const trimmed = age.trim();
-  if (!trimmed) {
-    return '';
+  if (trimmed.length === 0) {
+    return null;
   }
-  const yearMatch = /^ano\s*(\d+)$/iu.exec(trimmed);
-  if (yearMatch) {
-    const years = Number(yearMatch[1]);
-    if (years === 1) {
-      return '1 ano';
-    }
-    return `Ano ${years}`;
+  const { schoolYear } = /^ano\s*(?<schoolYear>\d+)$/iu.exec(trimmed)?.groups ?? {};
+  if (schoolYear != null) {
+    return Number(schoolYear) === 1 ? '1 ano' : `Ano ${String(Number(schoolYear))}`;
   }
   if (/ano/iu.test(trimmed)) {
     return trimmed;
   }
-  const digits = /\d+/u.exec(trimmed);
-  if (!digits) {
-    return trimmed;
-  }
-  const value = Number(digits[0]);
-  if (value === 1) {
-    return '1 ano';
-  }
-  return `${value} anos`;
+  const [digits = null] = /\d+/u.exec(trimmed) ?? [];
+  return digits == null ? trimmed : countedText(Number(digits), 'ano', 'anos');
 }
 
 export function resolvePersonalizationNameDisplay(
@@ -42,7 +27,7 @@ export function resolvePersonalizationNameDisplay(
   placeholders: PersonalizationPreviewPlaceholders,
 ): PersonalizationDisplayValue {
   const trimmed = name.trim();
-  if (trimmed) {
+  if (trimmed.length > 0) {
     return { isPlaceholder: false, text: trimmed };
   }
   return { isPlaceholder: true, text: placeholders.name };
@@ -53,8 +38,12 @@ export function resolvePersonalizationAgeDisplay(
   placeholders: PersonalizationPreviewPlaceholders,
 ): PersonalizationDisplayValue {
   const formatted = formatPersonalizationAgeLabel(age);
-  if (formatted) {
+  if (formatted != null) {
     return { isPlaceholder: false, text: formatted };
   }
   return { isPlaceholder: true, text: placeholders.age };
 }
+
+export type PersonalizationDisplayValue = { isPlaceholder: boolean; text: string };
+
+export type PersonalizationPreviewPlaceholders = { age: string; name: string };

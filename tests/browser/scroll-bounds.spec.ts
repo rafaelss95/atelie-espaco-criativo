@@ -1,9 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-const PHONE_HEIGHT_IN_PIXELS = 844;
-const PHONE_WIDTH_IN_PIXELS = 390;
-const DESKTOP_HEIGHT_IN_PIXELS = 800;
-const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const pages = [
   ['/', 'home'],
   ['/catalogo', 'catalog'],
@@ -12,8 +8,8 @@ const pages = [
 ];
 
 const viewports = [
-  { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
-  { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
+  { height: 844, width: 390 },
+  { height: 800, width: 1280 },
 ];
 
 test.beforeEach(async ({ page }, testInformation) => {

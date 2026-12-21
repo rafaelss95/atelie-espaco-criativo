@@ -1,15 +1,3 @@
-export type StoreAddress = {
-  city: string;
-  condominium: string;
-  neighborhood: string;
-  number: string;
-  postalCode: string;
-  state: string;
-  street: string;
-};
-
-export type StorePickup = { closes: string; days: string; opens: string };
-
 export const store = {
   address: {
     city: 'Aracaju',
@@ -73,18 +61,13 @@ export function storeJsonLd(): Record<string, unknown> {
   };
 }
 
-export function formatPickupClock(value: string): string {
+function formatPickupClock(value: string): string {
   const [hours = '', minutes = ''] = value.split(':');
   const hour = String(Number(hours));
   if (minutes === '00' || minutes.length === 0) {
     return `${hour}h`;
   }
   return `${hour}h${minutes}`;
-}
-
-export function pickupNote(): string {
-  const { closes, days, opens } = store.pickup;
-  return `Retirada: ${days}, ${formatPickupClock(opens)}–${formatPickupClock(closes)}, com hora marcada.`;
 }
 
 export function pickupSentence(): string {

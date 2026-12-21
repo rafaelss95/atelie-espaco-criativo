@@ -1,6 +1,6 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { syncCartEdgeVisibility } from '#shop/shop-cart-panel.ts';
-import { findPart, findParts, isHidden } from '#shop/shop-elements.ts';
+import { findPart, findParts, isHidden, pixelLength } from '#shop/shop-elements.ts';
 
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
 const FALLBACK_FLOAT_HEIGHT_IN_PIXELS = 72;
@@ -45,7 +45,7 @@ export function startFloats(shop: Shop): void {
   syncToTop();
 }
 
-function placeFloats(shop: Shop, wasFooterShown: boolean): boolean {
+function placeFloats(shop: Shop, isFooterAlreadyShown: boolean): boolean {
   const root = document.documentElement;
   const header = findPart('header', HTMLElement);
   const footer = findPart('footer', HTMLElement);
@@ -55,14 +55,14 @@ function placeFloats(shop: Shop, wasFooterShown: boolean): boolean {
   syncCartEdgeVisibility(shop);
   if (footer == null || main == null) {
     root.style.setProperty('--float-lift', '0rem');
-    return wasFooterShown;
+    return isFooterAlreadyShown;
   }
   const footerHeight = footer.offsetHeight;
   root.style.setProperty(
     '--scroll-tail-adjust',
     remLength(footerHeight + FOOTER_SCROLL_GAP_IN_PIXELS),
   );
-  let isShown = footerShown(main, wasFooterShown, footerHeight);
+  let isShown = footerShown(main, isFooterAlreadyShown, footerHeight);
   footer.toggleAttribute('data-in', isShown);
   root.style.setProperty('--float-lift', remLength(isShown ? footerHeight : 0));
   const maximumScroll = Math.max(0, main.scrollHeight - main.clientHeight);
@@ -80,7 +80,7 @@ function placeFloats(shop: Shop, wasFooterShown: boolean): boolean {
   return isShown;
 }
 
-function footerShown(main: HTMLElement, wasShown: boolean, footerHeight: number): boolean {
+function footerShown(main: HTMLElement, isAlreadyShown: boolean, footerHeight: number): boolean {
   const maximumScroll = Math.max(0, main.scrollHeight - main.clientHeight);
   const distance = maximumScroll - main.scrollTop;
   if (
@@ -89,11 +89,11 @@ function footerShown(main: HTMLElement, wasShown: boolean, footerHeight: number)
   ) {
     return true;
   }
-  return wasShown && distance <= footerHeight;
+  return isAlreadyShown && distance <= footerHeight;
 }
 
 function remLength(pixels: number): string {
-  const rootFontSize = Number(getComputedStyle(document.documentElement).fontSize);
+  const rootFontSize = pixelLength(getComputedStyle(document.documentElement).fontSize);
   const size = rootFontSize > 0 ? rootFontSize : FALLBACK_ROOT_FONT_SIZE_IN_PIXELS;
   return `${String(pixels / size)}rem`;
 }

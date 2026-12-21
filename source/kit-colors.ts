@@ -2,7 +2,7 @@ const BLUE_HUE_OFFSET = 4;
 const CHANNEL_MAXIMUM = 255;
 const FULL_CIRCLE_IN_DEGREES = 360;
 const GREEN_HUE_OFFSET = 2;
-const GREEN_HUE_RANGE_IN_DEGREES = { end: 165, start: 70 };
+const greenHueRangeInDegrees = { end: 165, start: 70 };
 const HEX_COLOR_PATTERN = /#[\da-f]{6}\b/giu;
 const HEX_DIGIT_PATTERN = /^#?(?<red>[\da-f]{2})(?<green>[\da-f]{2})(?<blue>[\da-f]{2})/iu;
 const HEX_PAIR_LENGTH = 2;
@@ -15,9 +15,9 @@ const LIGHTNESS_RANGE = 2;
 const LIGHTNESS_MIDDLE = 0.5;
 const PALE_LIGHTNESS = 0.96;
 const PALE_SATURATION = 0.12;
-const PINK_HUE_RANGE_IN_DEGREES = { end: 22, start: 300 };
+const pinkHueRangeInDegrees = { end: 22, start: 300 };
 const ROSE_HUE_IN_DEGREES = 338;
-const WASH_SATURATION = { floor: 0.08, maximum: 0.7, minimum: 0.2 };
+const washSaturation = { floor: 0.08, maximum: 0.7, minimum: 0.2 };
 
 export function hexFromHsl({ hue, lightness, saturation }: HslColor): string {
   const chroma = (1 - Math.abs(lightness / HALF - 1)) * saturation;
@@ -69,12 +69,11 @@ export function shiftKitColor(hex: string, targetHue: number): string {
   const color = hslFromHex(hex);
   const isPale = color.saturation < PALE_SATURATION || color.lightness > PALE_LIGHTNESS;
   const isGreen =
-    color.hue >= GREEN_HUE_RANGE_IN_DEGREES.start && color.hue <= GREEN_HUE_RANGE_IN_DEGREES.end;
+    color.hue >= greenHueRangeInDegrees.start && color.hue <= greenHueRangeInDegrees.end;
   if (isPale || isGreen) {
     return hex;
   }
-  const isPink =
-    color.hue >= PINK_HUE_RANGE_IN_DEGREES.start || color.hue <= PINK_HUE_RANGE_IN_DEGREES.end;
+  const isPink = color.hue >= pinkHueRangeInDegrees.start || color.hue <= pinkHueRangeInDegrees.end;
   const hue = isPink ? wrappedHue(color.hue + targetHue - ROSE_HUE_IN_DEGREES) : targetHue;
   return hexFromHsl({ ...color, hue });
 }
@@ -82,9 +81,9 @@ export function shiftKitColor(hex: string, targetHue: number): string {
 export function washedStopColor(stopColor: string, background: HslColor): string {
   const stop = hslFromHex(stopColor);
   const saturation =
-    background.saturation < WASH_SATURATION.floor
+    background.saturation < washSaturation.floor
       ? stop.saturation
-      : Math.max(WASH_SATURATION.minimum, Math.min(WASH_SATURATION.maximum, stop.saturation));
+      : Math.max(washSaturation.minimum, Math.min(washSaturation.maximum, stop.saturation));
   return hexFromHsl({ hue: background.hue, lightness: stop.lightness, saturation });
 }
 

@@ -28,8 +28,8 @@ export function headerCartMatchesMenuMetrics(toleranceInPixels) {
 
 export function cartDrawerLayoutMetrics(options) {
   const toleranceInPixels = options.toleranceInPixels;
-  const minIconHitInPixels = options.minIconHitInPixels;
-  const sendRadiusMaxInPixels = options.sendRadiusMaxInPixels;
+  const minimumIconHitInPixels = options.minimumIconHitInPixels;
+  const sendRadiusMaximumInPixels = options.sendRadiusMaximumInPixels;
   const dialog = document.querySelector('[role="dialog"].cart-dialog');
   if (!dialog) {
     return { ok: false };
@@ -91,23 +91,24 @@ export function cartDrawerLayoutMetrics(options) {
     Math.abs(sendRect.width - dialogRect.width) <= toleranceInPixels &&
     Math.abs(sendRect.left - dialogRect.left) <= toleranceInPixels;
   const isSendFlat =
-    Number.parseFloat(sendStyle.borderBottomLeftRadius) <= sendRadiusMaxInPixels &&
-    Number.parseFloat(sendStyle.borderBottomRightRadius) <= sendRadiusMaxInPixels &&
-    Number.parseFloat(sendStyle.borderTopLeftRadius) <= sendRadiusMaxInPixels &&
-    Number.parseFloat(sendStyle.borderTopRightRadius) <= sendRadiusMaxInPixels;
-  let maxRight = dialogRect.left;
+    Number.parseFloat(sendStyle.borderBottomLeftRadius) <= sendRadiusMaximumInPixels &&
+    Number.parseFloat(sendStyle.borderBottomRightRadius) <= sendRadiusMaximumInPixels &&
+    Number.parseFloat(sendStyle.borderTopLeftRadius) <= sendRadiusMaximumInPixels &&
+    Number.parseFloat(sendStyle.borderTopRightRadius) <= sendRadiusMaximumInPixels;
+  let maximumRight = dialogRect.left;
   for (const node of dialog.querySelectorAll('*')) {
     const box = node.getBoundingClientRect();
     if (box.width > 0) {
-      maxRight = Math.max(maxRight, box.right);
+      maximumRight = Math.max(maximumRight, box.right);
     }
   }
-  const overflowInPixels = maxRight - dialogRect.right;
+  const overflowInPixels = maximumRight - dialogRect.right;
   const headCenter = titleRect.top + titleRect.height / CENTER_DIVISOR;
   const closeCenter = closeRect.top + closeRect.height / CENTER_DIVISOR;
   return {
     buttonsMatch,
-    closeHitOk: closeRect.width >= minIconHitInPixels && closeRect.height >= minIconHitInPixels,
+    closeHitOk:
+      closeRect.width >= minimumIconHitInPixels && closeRect.height >= minimumIconHitInPixels,
     closeVerticallyAligned:
       Math.abs(headCenter - closeCenter) <=
       toleranceInPixels + HEADER_CLEARANCE_TOLERANCE_IN_PIXELS,
@@ -220,7 +221,7 @@ export function headerControlsBaselineLayout(options) {
 }
 
 export function headerMobileHandleLayout(options) {
-  const minHitInPixels = options.minHitInPixels;
+  const minimumHitInPixels = options.minimumHitInPixels;
   const toleranceInPixels = options.toleranceInPixels;
   const handle = document.querySelector('.header .brand-handle');
   const name = document.querySelector('.header .brand-name');
@@ -239,8 +240,8 @@ export function headerMobileHandleLayout(options) {
   ) {
     return { ok: false, visible: false };
   }
-  const hitHeightOk = handleRect.height >= minHitInPixels;
-  const hitWidthOk = handleRect.width >= minHitInPixels;
+  const hitHeightOk = handleRect.height >= minimumHitInPixels;
+  const hitWidthOk = handleRect.width >= minimumHitInPixels;
   return {
     belowName: handleRect.top >= nameRect.bottom - toleranceInPixels,
     hitOk: hitHeightOk && hitWidthOk,
@@ -516,14 +517,14 @@ export function footerSingleRowMetrics(options) {
     legalRect.height > 0;
   const messageBesideLockup = messageRect.left >= lockupRect.right - layoutToleranceInPixels;
   const footerRect = footer.getBoundingClientRect();
-  let maxRight = footerRect.left;
+  let maximumRight = footerRect.left;
   for (const node of footer.querySelectorAll('*')) {
     const box = node.getBoundingClientRect();
     if (box.width > 0) {
-      maxRight = Math.max(maxRight, box.right);
+      maximumRight = Math.max(maximumRight, box.right);
     }
   }
-  const overflowInPixels = maxRight - footerRect.right;
+  const overflowInPixels = maximumRight - footerRect.right;
   const regionRect = region.getBoundingClientRect();
   const singleHorizontalRow =
     regionRect.height <= Math.max(lockupRect.height, messageRect.height) + layoutToleranceInPixels;

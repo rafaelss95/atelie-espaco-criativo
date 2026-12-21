@@ -19,7 +19,7 @@ export async function calculateShipping(
   environment: WorkerEnvironment,
 ): Promise<Response> {
   if (request.method !== 'POST') {
-    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
+    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.WRONG_METHOD);
   }
   let payload: unknown = null;
   try {
@@ -32,13 +32,10 @@ export async function calculateShipping(
   }
   const { PRODUCT_DATABASE: database, STORE_ORIGIN_POSTAL_CODE: origin } = environment;
   if (environment.SHIPPING_MEASURES_CONFIRMED !== 'true' || !isPostalCode(origin)) {
-    return jsonResponse({ error: 'shipping_not_configured' }, HttpStatusCode.SERVICE_UNAVAILABLE);
+    return jsonResponse({ error: 'shipping_not_configured' }, HttpStatusCode.SERVICE_DOWN);
   }
   if (database == null) {
-    return jsonResponse(
-      { error: 'product_database_unavailable' },
-      HttpStatusCode.SERVICE_UNAVAILABLE,
-    );
+    return jsonResponse({ error: 'product_database_unavailable' }, HttpStatusCode.SERVICE_DOWN);
   }
   const products = await quotedProducts(database, payload.products);
   if (products == null) {
@@ -55,7 +52,7 @@ export async function calculateShipping(
 async function quoteResponse(environment: WorkerEnvironment, quote: unknown): Promise<Response> {
   const token = await validToken(environment);
   if (token == null) {
-    return jsonResponse({ error: 'shipping_not_configured' }, HttpStatusCode.SERVICE_UNAVAILABLE);
+    return jsonResponse({ error: 'shipping_not_configured' }, HttpStatusCode.SERVICE_DOWN);
   }
   const response = await requestQuote(environment, token, quote);
   const unauthorized: number = HttpStatusCode.UNAUTHORIZED;
@@ -83,9 +80,7 @@ function isShippingProduct(value: unknown): value is ShippingQuoteProduct {
     typeof productId === 'string' &&
     productId.length > 0 &&
     typeof quantity === 'number' &&
-    Number.isInteger(quantity) &&
-    quantity > 0 &&
-    quantity <= MAXIMUM_PRODUCT_QUANTITY
+    isWithin(quantity, MAXIMUM_PRODUCT_QUANTITY)
   );
 }
 
@@ -94,9 +89,12 @@ function isShippingQuoteRequest(value: unknown): value is ShippingQuoteRequest {
     isPayload(value) &&
     isPostalCode(value.destinationPostalCode) &&
     isListOf(value.products, isShippingProduct) &&
-    value.products.length > 0 &&
-    value.products.length <= MAXIMUM_PRODUCTS_PER_QUOTE
+    isWithin(value.products.length, MAXIMUM_PRODUCTS_PER_QUOTE)
   );
+}
+
+function isWithin(count: number, maximum: number): boolean {
+  return Number.isInteger(count) && count > 0 && count <= maximum;
 }
 
 function melhorEnvioProduct(product: ShippingQuoteProduct, data: ProductShippingData): unknown {

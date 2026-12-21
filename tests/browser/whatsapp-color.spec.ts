@@ -1,8 +1,8 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 
-const PAGE_PATHS = ['/', '/catalogo', '/produtos/lousa-magica'];
-const THEME_MODES = ['dark', 'light'];
+const pagePaths = ['/', '/catalogo', '/produtos/lousa-magica'];
+const themeModes = ['dark', 'light'];
 const WHATSAPP_BUTTON_SELECTOR =
   '[data-kind="whatsapp"], a.button[data-part="share-link"], .whatsapp-float';
 const WHATSAPP_ICON_TOKEN = '--color-whatsapp-icon';
@@ -69,8 +69,8 @@ async function readWhatsAppButtons(page) {
   );
 }
 
-for (const mode of THEME_MODES) {
-  for (const path of PAGE_PATHS) {
+for (const mode of themeModes) {
+  for (const path of pagePaths) {
     test(`every WhatsApp button is WhatsApp green and never rose on ${path} in ${mode} mode`, async ({
       page,
     }) => {

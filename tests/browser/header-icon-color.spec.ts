@@ -8,7 +8,7 @@ const SHOPEE_TOKEN = '--color-shopee';
 const WHATSAPP_ICON_TOKEN = '--color-whatsapp-icon';
 const WHATSAPP_TOKEN = '--color-whatsapp';
 const WHITE_TOKEN = '--color-fixed-white';
-const THEME_MODES = ['dark', 'light'];
+const themeModes = ['dark', 'light'];
 
 async function openHomeInTheme(page, mode) {
   await page.addInitScript((theme) => {
@@ -63,7 +63,7 @@ async function readIconColors(page) {
   );
 }
 
-for (const mode of THEME_MODES) {
+for (const mode of themeModes) {
   test(`header cart icon uses the accent token, the Shopee icon uses the Shopee orange token and the WhatsApp icon uses the WhatsApp green token in ${mode} mode`, async ({
     page,
   }) => {
