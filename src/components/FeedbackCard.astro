@@ -1,13 +1,11 @@
 ---
-import Card from "#components/Card.astro";
-import { CardContentType, CardVariant } from "#source/card.ts";
-import { feedbackDetails, feedbackRatingAriaLabel } from "#source/copy.ts";
-import { MAXIMUM_RATING } from "#source/feedback-repository.ts";
-import type { FeedbackRecord } from "#source/feedback-repository.ts";
+import Card from '#components/Card.astro';
+import { CardContentType, CardVariant } from '#source/card.ts';
+import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy.ts';
+import { MAXIMUM_RATING } from '#source/feedback-repository.ts';
+import type { FeedbackRecord } from '#source/feedback-repository.ts';
 
-type Properties = {
-  feedback: FeedbackRecord;
-};
+type Properties = { feedback: FeedbackRecord };
 
 const { feedback } = Astro.props as Properties;
 ---

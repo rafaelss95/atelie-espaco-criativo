@@ -1,18 +1,18 @@
 ---
-import { CardContentType } from "#source/card.ts";
-import { Image } from "astro:assets";
-import Card from "#components/Card.astro";
-import Button from "#components/Button.astro";
-import Pill from "#components/Pill.astro";
-import PartyFavorIcon from "#components/PartyFavorIcon.astro";
-import StarIcon from "#components/StarIcon.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import WhatsAppButton from "#components/WhatsAppButton.astro";
-import { copy } from "#source/copy.ts";
-import { ButtonLayout } from "#source/button.ts";
-import { SectionHeadingVariant } from "#source/section-heading-variant.ts";
-import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
-import { whatsappSiteOrderHref } from "#source/store.ts";
+import { CardContentType } from '#source/card.ts';
+import { Image } from 'astro:assets';
+import Card from '#components/Card.astro';
+import Button from '#components/Button.astro';
+import Pill from '#components/Pill.astro';
+import PartyFavorIcon from '#components/PartyFavorIcon.astro';
+import StarIcon from '#components/StarIcon.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import WhatsAppButton from '#components/WhatsAppButton.astro';
+import { copy } from '#source/copy.ts';
+import { ButtonLayout } from '#source/button.ts';
+import { SectionHeadingVariant } from '#source/section-heading-variant.ts';
+import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
+import { whatsappSiteOrderHref } from '#source/store.ts';
 ---
 <section class="hero" data-animate data-part="start">
   <div class="hero-copy">
@@ -199,7 +199,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
       transform 0.95s var(--ease-out-soft);
   }
 
-  .hero-card[data-feature="best"] {
+  .hero-card[data-feature='best'] {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -208,7 +208,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     justify-self: end;
   }
 
-  .hero-card[data-feature="best"] > .button {
+  .hero-card[data-feature='best'] > .button {
     align-self: stretch;
     margin-top: auto;
     width: 100%;
@@ -264,7 +264,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
 
   .best-item::after {
     background: var(--color-shine);
-    content: "";
+    content: '';
     height: 100%;
     left: 0;
     pointer-events: none;
@@ -307,7 +307,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
       transparent 34%,
       var(--color-rose-600-alpha-78) 100%
     );
-    content: "";
+    content: '';
     inset: 0;
     pointer-events: none;
     position: absolute;
@@ -345,7 +345,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
       min-height: 0;
     }
 
-    .hero-card[data-feature="best"] {
+    .hero-card[data-feature='best'] {
       height: auto;
       justify-self: stretch;
       width: 100%;

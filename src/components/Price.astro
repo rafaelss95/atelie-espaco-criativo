@@ -1,5 +1,5 @@
 ---
-import type { PriceSize } from "#source/price-size.ts";
+import type { PriceSize } from '#source/price-size.ts';
 
 type Properties = {
   amount: string;
@@ -21,10 +21,10 @@ const {
 ---
 <span
   class="price"
-  data-emphasis={isEmphasized ? "" : undefined}
+  data-emphasis={isEmphasized ? '' : undefined}
   data-part={part}
   data-size={size}
-  data-strike={isStruck ? "" : undefined}
+  data-strike={isStruck ? '' : undefined}
   hidden={isHidden}
 >
   {amount}
@@ -51,15 +51,15 @@ const {
     font-size: 1.125rem;
   }
 
-  .price[data-size="large"] {
+  .price[data-size='large'] {
     font-size: 1rem;
   }
 
-  .price[data-size="medium"] {
+  .price[data-size='medium'] {
     font-size: 0.9375rem;
   }
 
-  .price[data-size="small"] {
+  .price[data-size='small'] {
     font-size: 0.75rem;
   }
 
@@ -72,7 +72,7 @@ const {
   .price[data-strike]::after {
     background: currentColor;
     border-radius: 6.1875rem;
-    content: "";
+    content: '';
     height: 0.125rem;
     left: 0;
     position: absolute;

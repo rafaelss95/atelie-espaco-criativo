@@ -1,27 +1,27 @@
 ---
-import { Image } from "astro:assets";
-import Header from "#components/Header.astro";
-import MobileFloatChrome from "#components/MobileFloatChrome.astro";
-import CartPanel from "#components/CartPanel.astro";
-import Footer from "#components/Footer.astro";
-import CatalogFilterIcon from "#components/CatalogFilterIcon.astro";
-import ShopLayout from "#layouts/ShopLayout.astro";
-import { allFilterLabelWithCount, copy } from "#source/copy.ts";
-import { HeadingLevel } from "#source/heading-level.ts";
-import Pill from "#components/Pill.astro";
-import PartyPopperIcon from "#components/PartyPopperIcon.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import Section from "#components/Section.astro";
-import CatalogFilterBar from "#components/CatalogFilterBar.astro";
-import ToTopButton from "#components/ToTopButton.astro";
-import BackLink from "#components/BackLink.astro";
+import { Image } from 'astro:assets';
+import Header from '#components/Header.astro';
+import MobileFloatChrome from '#components/MobileFloatChrome.astro';
+import CartPanel from '#components/CartPanel.astro';
+import Footer from '#components/Footer.astro';
+import CatalogFilterIcon from '#components/CatalogFilterIcon.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
+import { allFilterLabelWithCount, copy } from '#source/copy.ts';
+import { HeadingLevel } from '#source/heading-level.ts';
+import Pill from '#components/Pill.astro';
+import PartyPopperIcon from '#components/PartyPopperIcon.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import Section from '#components/Section.astro';
+import CatalogFilterBar from '#components/CatalogFilterBar.astro';
+import ToTopButton from '#components/ToTopButton.astro';
+import BackLink from '#components/BackLink.astro';
 
 const categoryIconKinds = [
-  "aniversario",
-  "batizado",
-  "cha-revelacao",
-  "kit-montagem",
-  "lembrancinhas",
+  'aniversario',
+  'batizado',
+  'cha-revelacao',
+  'kit-montagem',
+  'lembrancinhas',
 ] as const;
 ---
 <ShopLayout
@@ -99,15 +99,15 @@ const categoryIconKinds = [
               ></p>
               <ul class="product-specs">
                 <li>
-                  <strong>{copy.text.includesLabel}</strong>{" "}
+                  <strong>{copy.text.includesLabel}</strong>{' '}
                   <span data-part="product-includes"></span>
                 </li>
                 <li>
-                  <strong>{copy.text.finishingLabel}</strong>{" "}
+                  <strong>{copy.text.finishingLabel}</strong>{' '}
                   <span data-part="product-finishing"></span>
                 </li>
                 <li>
-                  <strong>{copy.text.differentialLabel}</strong>{" "}
+                  <strong>{copy.text.differentialLabel}</strong>{' '}
                   <span data-part="product-differential"></span>
                 </li>
               </ul>
@@ -174,7 +174,7 @@ const categoryIconKinds = [
 
   .button-buy-whatsapp::after {
     background: var(--color-shine);
-    content: "";
+    content: '';
     height: 100%;
     left: 0;
     pointer-events: none;
@@ -243,29 +243,29 @@ const categoryIconKinds = [
       var(--color-neutral-100-alpha-18) 0%,
       transparent 30%
     );
-    content: "";
+    content: '';
     inset: 0;
     pointer-events: none;
     position: absolute;
   }
 
-  .product-thumb[data-theme="baptism"] {
+  .product-thumb[data-theme='baptism'] {
     background: var(--color-gold-190);
   }
 
-  .product-thumb[data-theme="boys"] {
+  .product-thumb[data-theme='boys'] {
     background: var(--color-sky-180);
   }
 
-  .product-thumb[data-theme="gender-reveal"] {
+  .product-thumb[data-theme='gender-reveal'] {
     background: var(--color-rose-290);
   }
 
-  .product-thumb[data-theme="girls"] {
+  .product-thumb[data-theme='girls'] {
     background: var(--color-rose-310);
   }
 
-  .product-thumb[data-theme="kit"] {
+  .product-thumb[data-theme='kit'] {
     background: var(--color-gold-180);
   }
 

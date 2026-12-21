@@ -1,13 +1,13 @@
 ---
-import FeedbackCard from "#components/FeedbackCard.astro";
-import Section from "#components/Section.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import type { IconComponent } from "#source/icon-component.ts";
+import FeedbackCard from '#components/FeedbackCard.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import type { IconComponent } from '#source/icon-component.ts';
 import {
   emptyFeedback,
   previewFeedbacks,
-} from "#source/feedback-repository.ts";
-import type { FeedbackRecord } from "#source/feedback-repository.ts";
+} from '#source/feedback-repository.ts';
+import type { FeedbackRecord } from '#source/feedback-repository.ts';
 
 type Properties = {
   feedbacks: ReadonlyArray<FeedbackRecord>;
@@ -93,13 +93,13 @@ const shownFeedbacks = previewFeedbacks(feedbacks);
     padding-right: 1rem;
   }
 
-  .javascript .carousel-track [data-variant="feedback"] {
+  .javascript .carousel-track [data-variant='feedback'] {
     filter: none;
     opacity: 1;
     transform: none;
   }
 
-  .javascript .carousel-track [data-variant="feedback"]:hover {
+  .javascript .carousel-track [data-variant='feedback']:hover {
     transform: translateY(-0.1875rem);
   }
 

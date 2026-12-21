@@ -1,9 +1,9 @@
 ---
-import type { HTMLAttributes } from "astro/types";
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<"section">;
+type Props = HTMLAttributes<'section'>;
 
-const { class: className = "", ...attributes } = Astro.props as Props;
+const { class: className = '', ...attributes } = Astro.props as Props;
 ---
 <section {...attributes} class={className}>
   <slot />

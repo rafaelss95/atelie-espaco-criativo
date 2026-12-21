@@ -1,18 +1,18 @@
 ---
-import Price from "#components/Price.astro";
+import Price from '#components/Price.astro';
 import {
   copy,
   currencyAmount,
   perPiecePrice,
   totalForQuantityLabel,
-} from "#source/copy.ts";
-import { ProductPriceOfferVariant } from "#source/product-price-offer-variant.ts";
-import { resolvedOfferForProductId } from "#source/product-offer-price.ts";
+} from '#source/copy.ts';
+import { ProductPriceOfferVariant } from '#source/product-price-offer-variant.ts';
+import { resolvedOfferForProductId } from '#source/product-offer-price.ts';
 import {
   CATALOG_DEFAULT_PIECE_COUNT,
   formatReaisAmount,
   formatReaisDigits,
-} from "#source/product-pricing.ts";
+} from '#source/product-pricing.ts';
 
 type ProductPriceOfferProperties = {
   piecePriceInReais: number;
@@ -41,13 +41,13 @@ const defaultTotal = currencyAmount(
 const unitLine = perPiecePrice(unitAmount);
 const promoWasLabel = isPromoActive
   ? formatReaisAmount(resolved.basePriceInReais)
-  : "";
+  : '';
 const promoNowLabel = isPromoActive
   ? formatReaisAmount(resolved.finalPriceInReais)
-  : "";
+  : '';
 ---
 <p
-  aria-live={isCatalogVariant ? undefined : "polite"}
+  aria-live={isCatalogVariant ? undefined : 'polite'}
   class="price-offer"
   data-part="price-offer"
   data-base-piece-price={String(resolved.basePriceInReais)}
@@ -60,9 +60,9 @@ const promoNowLabel = isPromoActive
     data-part="price-promotion-line"
     hidden={!isPromoActive}
   >
-    {copy.text.priceFromWord}{" "}
-    <Price amount={promoWasLabel} isStruck part="price-promotion-was" />{" "}
-    {copy.text.pricePerWord}{" "}
+    {copy.text.priceFromWord}{' '}
+    <Price amount={promoWasLabel} isStruck part="price-promotion-was" />{' '}
+    {copy.text.pricePerWord}{' '}
     <Price amount={promoNowLabel} part="price-promotion-now" />
   </span>
   <span
@@ -75,7 +75,7 @@ const promoNowLabel = isPromoActive
   <span class="price-total-line">
     <span class="price-total-label" data-part="price-total-label">
       {totalLabel}
-    </span>{" "}
+    </span>{' '}
     <Price amount={defaultTotal} part="price-total-amount" />
   </span>
   <span class="coupon-deal" data-part="coupon-deal" hidden>

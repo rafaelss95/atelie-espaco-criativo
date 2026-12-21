@@ -1,13 +1,13 @@
 ---
-import DisabledTooltip from "#components/DisabledTooltip.astro";
-import Button from "#components/Button.astro";
-import FloatField from "#components/FloatField.astro";
+import DisabledTooltip from '#components/DisabledTooltip.astro';
+import Button from '#components/Button.astro';
+import FloatField from '#components/FloatField.astro';
 import {
   FieldActionRowActionType,
   DisabledTooltipLayout,
   FieldActionRowScope,
-} from "#source/field-action-row.ts";
-import { copy } from "#source/copy.ts";
+} from '#source/field-action-row.ts';
+import { copy } from '#source/copy.ts';
 
 type CouponFieldActionRowProperties = {
   actionDescribedBy: string;
@@ -60,7 +60,7 @@ const { actionDescribedBy, actionDisabledReason, actionLabel, actionType } =
     width: 100%;
   }
 
-  .field-action-row [data-field="coupon"] {
+  .field-action-row [data-field='coupon'] {
     flex: 1 1 0;
     margin: 0;
     min-width: 0;
@@ -71,24 +71,24 @@ const { actionDescribedBy, actionDisabledReason, actionLabel, actionType } =
     text-transform: uppercase;
   }
 
-  .button[data-slot="coupon"]:disabled,
-  .button[data-slot="coupon"][aria-disabled="true"] {
+  .button[data-slot='coupon']:disabled,
+  .button[data-slot='coupon'][aria-disabled='true'] {
     cursor: not-allowed;
     opacity: 0.45;
   }
 
-  .coupon-status[data-state="ok"] {
+  .coupon-status[data-state='ok'] {
     animation: couponStatusFade 0.28s ease;
     color: var(--color-mint-210);
   }
 
-  .coupon-status[data-state="loading"] {
+  .coupon-status[data-state='loading'] {
     animation: couponStatusFade 0.28s ease;
     color: var(--color-text-accent-strong);
     visibility: visible;
   }
 
-  .coupon-status[data-state="loading"]::before {
+  .coupon-status[data-state='loading']::before {
     animation: freightBow 0.9s ease-in-out infinite;
     background:
       radial-gradient(
@@ -104,7 +104,7 @@ const { actionDescribedBy, actionDisabledReason, actionLabel, actionType } =
       linear-gradient(var(--color-rose-500), var(--color-rose-500)) 0 0.375rem /
         1rem 0.5rem no-repeat;
     border-radius: 0.1875rem;
-    content: "";
+    content: '';
     display: inline-block;
     height: 0.875rem;
     margin-right: 0.5rem;
@@ -121,16 +121,16 @@ const { actionDescribedBy, actionDisabledReason, actionLabel, actionType } =
     visibility: hidden;
   }
 
-  .coupon-status[data-state="no"] {
+  .coupon-status[data-state='no'] {
     animation: fieldShake 0.28s ease;
     visibility: visible;
   }
 
-  .coupon-status[data-state="ok"] {
+  .coupon-status[data-state='ok'] {
     visibility: visible;
   }
 
-  .coupon-status[data-state="no"] {
+  .coupon-status[data-state='no'] {
     color: var(--color-text-error);
   }
 

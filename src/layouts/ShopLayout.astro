@@ -1,11 +1,11 @@
 ---
-import { ClientRouter } from "astro:transitions";
-import PageTooltip from "#components/PageTooltip.astro";
-import { store, storeJsonLd } from "#source/store.ts";
-import "#styles/main.css";
-import "#styles/card.css";
-import "#styles/cart-open.css";
-import "#styles/float-field.css";
+import { ClientRouter } from 'astro:transitions';
+import PageTooltip from '#components/PageTooltip.astro';
+import { store, storeJsonLd } from '#source/store.ts';
+import '#styles/main.css';
+import '#styles/card.css';
+import '#styles/cart-open.css';
+import '#styles/float-field.css';
 
 type ShopDocumentProperties = {
   canonical: string;
@@ -21,14 +21,14 @@ const { canonical, clientScript, description, image, robots, title } =
 const canonicalHref =
   canonical.length > 0
     ? canonical
-    : "https://atelie.espacocriativo.workers.dev/";
+    : 'https://atelie.espacocriativo.workers.dev/';
 const imageHref =
   image.length > 0
     ? image
-    : "https://atelie.espacocriativo.workers.dev/assets/open-graph.png";
+    : 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png';
 const robotsMarkup =
-  robots.length > 0 ? `<meta content="${robots}" name="robots"/>` : "";
-const shopScript = clientScript ? "true" : "false";
+  robots.length > 0 ? `<meta content="${robots}" name="robots"/>` : '';
+const shopScript = clientScript ? 'true' : 'false';
 const linkedData = JSON.stringify(storeJsonLd());
 ---
 <!doctype html>
@@ -62,21 +62,21 @@ const linkedData = JSON.stringify(storeJsonLd());
     <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml" />
     <script is:inline set:html={linkedData} type="application/ld+json"></script>
     <script is:inline>
-      document.documentElement.classList.replace("before-script", "javascript");
+      document.documentElement.classList.replace('before-script', 'javascript');
       {
         const { dataset } = document.documentElement;
         const isSystemDark = globalThis.matchMedia(
-          "(prefers-color-scheme: dark)",
+          '(prefers-color-scheme: dark)',
         ).matches;
-        dataset.season = "natal";
-        dataset.theme = isSystemDark ? "dark" : "light";
+        dataset.season = 'natal';
+        dataset.theme = isSystemDark ? 'dark' : 'light';
         try {
-          const saved = localStorage.getItem("atelie-theme");
-          if (saved === "dark" || saved === "light") {
+          const saved = localStorage.getItem('atelie-theme');
+          if (saved === 'dark' || saved === 'light') {
             dataset.theme = saved;
           }
         } catch {
-          dataset.theme = "light";
+          dataset.theme = 'light';
         }
       }
     </script>

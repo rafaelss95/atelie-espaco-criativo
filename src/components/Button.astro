@@ -1,5 +1,5 @@
 ---
-import { ButtonKind, ButtonLayout, ButtonType } from "#source/button.ts";
+import { ButtonKind, ButtonLayout, ButtonType } from '#source/button.ts';
 
 type ButtonProperties = {
   ariaDescribedBy?: string;
@@ -32,12 +32,12 @@ const {
   target,
   type = ButtonType.BUTTON,
 } = Astro.props as ButtonProperties;
-const Tag = href == null ? "button" : "a";
+const Tag = href == null ? 'button' : 'a';
 ---
 <Tag
   aria-describedby={ariaDescribedBy}
   aria-label={ariaLabel}
-  class:list={["button", className]}
+  class:list={['button', className]}
   data-kind={dataKind}
   data-layout={dataLayout}
   data-order={dataOrder}
@@ -76,7 +76,7 @@ const Tag = href == null ? "button" : "a";
 
   .button::after {
     background: var(--color-shine);
-    content: "";
+    content: '';
     height: 100%;
     left: 0;
     position: absolute;
@@ -93,8 +93,8 @@ const Tag = href == null ? "button" : "a";
     transform: translateY(0.0625rem) scale(0.98);
   }
 
-  .button[aria-disabled="true"]:active,
-  .button[aria-disabled="true"]:hover {
+  .button[aria-disabled='true']:active,
+  .button[aria-disabled='true']:hover {
     animation: none;
     transform: none;
   }
@@ -103,7 +103,7 @@ const Tag = href == null ? "button" : "a";
     animation: shimmerSweep 0.75s ease;
   }
 
-  .button[data-kind="primary"] {
+  .button[data-kind='primary'] {
     background: linear-gradient(
       135deg,
       var(--color-rose-500),
@@ -113,42 +113,42 @@ const Tag = href == null ? "button" : "a";
     color: var(--color-fixed-white);
   }
 
-  .button[data-kind="secondary"] {
+  .button[data-kind='secondary'] {
     background: var(--button-secondary-background);
     border: 0.125rem solid var(--color-control-border);
     color: var(--color-text);
   }
 
-  .button[data-layout="expanded"] {
+  .button[data-layout='expanded'] {
     height: 3.25rem;
     padding-bottom: 0;
     padding-top: 0;
     white-space: nowrap;
   }
 
-  .button[data-kind="whatsapp"] {
+  .button[data-kind='whatsapp'] {
     background: var(--color-whatsapp);
     border-color: transparent;
     box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
     color: var(--color-fixed-white);
   }
 
-  .button[data-part="hero-whatsapp"] {
+  .button[data-part='hero-whatsapp'] {
     box-shadow: none;
   }
 
-  .button[data-kind="whatsapp"]:not([data-layout="floating"]) {
+  .button[data-kind='whatsapp']:not([data-layout='floating']) {
     height: 3.25rem;
     padding-bottom: 0;
     padding-top: 0;
     white-space: nowrap;
   }
 
-  .button[data-kind="whatsapp"]:hover {
+  .button[data-kind='whatsapp']:hover {
     background: var(--color-whatsapp);
   }
 
-  .button[data-layout="floating"] .whatsapp-order-label {
+  .button[data-layout='floating'] .whatsapp-order-label {
     margin-left: var(--whatsapp-label-margin-left, 0);
     max-width: var(--whatsapp-label-max-width, 0);
     opacity: var(--whatsapp-label-opacity, 0);
@@ -159,14 +159,14 @@ const Tag = href == null ? "button" : "a";
       margin 0.28s var(--ease-spring);
   }
 
-  .button[data-part="cart-send"] {
+  .button[data-part='cart-send'] {
     border-radius: 0 0 0 1.75rem;
     justify-content: center;
     min-height: 3.5rem;
     width: 100%;
   }
 
-  .button[data-layout="floating"] {
+  .button[data-layout='floating'] {
     align-items: center;
     background: var(--color-whatsapp);
     border-radius: 62.4375rem;
@@ -196,7 +196,7 @@ const Tag = href == null ? "button" : "a";
     --whatsapp-label-opacity: 0;
   }
 
-  .button[data-layout="floating"] .whatsapp-icon {
+  .button[data-layout='floating'] .whatsapp-icon {
     flex: none;
     height: 1.375rem;
     margin-left: 0;
@@ -204,7 +204,7 @@ const Tag = href == null ? "button" : "a";
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .button[data-layout="floating"]:hover {
+    .button[data-layout='floating']:hover {
       --floating-icon-left: 1.0625rem;
       --floating-icon-transform: translateY(-50%);
       --whatsapp-label-margin-left: 1.875rem;
@@ -217,21 +217,21 @@ const Tag = href == null ? "button" : "a";
     }
   }
 
-  .button[data-layout="floating"]:active {
+  .button[data-layout='floating']:active {
     transform: translateY(0.0625rem) scale(0.98);
   }
 
   @media (max-width: 45rem) {
-    .button[data-layout="floating"] {
+    .button[data-layout='floating'] {
       height: 2.75rem;
       width: 2.75rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .button[data-layout="floating"]:hover,
-    .button[data-layout="floating"]:focus-visible,
-    .button[data-layout="floating"]:active {
+    .button[data-layout='floating']:hover,
+    .button[data-layout='floating']:focus-visible,
+    .button[data-layout='floating']:active {
       transform: none;
     }
   }

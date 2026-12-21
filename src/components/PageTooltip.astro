@@ -35,7 +35,7 @@
     background: var(--tooltip-background);
     border-radius: 0.125rem;
     bottom: 0;
-    content: "";
+    content: '';
     height: 0.625rem;
     left: 50%;
     position: absolute;
@@ -48,25 +48,25 @@
     transform: translate(-50%, -100%);
   }
 
-  .page-tooltip[data-position="bottom"] {
+  .page-tooltip[data-position='bottom'] {
     transform: translate(-50%, 0.25rem);
   }
 
-  .page-tooltip[data-position="bottom"]::after {
+  .page-tooltip[data-position='bottom']::after {
     bottom: auto;
     top: 0;
     transform: translate(-50%, -50%) rotate(45deg);
   }
 
-  .page-tooltip[data-position="bottom"][data-in] {
+  .page-tooltip[data-position='bottom'][data-in] {
     transform: translate(-50%, 0);
   }
 
-  .page-tooltip[data-position="left"] {
+  .page-tooltip[data-position='left'] {
     transform: translate(calc(-100% - 0.25rem), -50%);
   }
 
-  .page-tooltip[data-position="left"]::after {
+  .page-tooltip[data-position='left']::after {
     bottom: auto;
     left: auto;
     right: 0;
@@ -74,15 +74,15 @@
     transform: translate(50%, -50%) rotate(45deg);
   }
 
-  .page-tooltip[data-position="left"][data-in] {
+  .page-tooltip[data-position='left'][data-in] {
     transform: translate(-100%, -50%);
   }
 
-  .page-tooltip[data-position="right"] {
+  .page-tooltip[data-position='right'] {
     transform: translate(0.25rem, -50%);
   }
 
-  .page-tooltip[data-position="right"]::after {
+  .page-tooltip[data-position='right']::after {
     bottom: auto;
     left: 0;
     right: auto;
@@ -90,7 +90,7 @@
     transform: translate(-50%, -50%) rotate(45deg);
   }
 
-  .page-tooltip[data-position="right"][data-in] {
+  .page-tooltip[data-position='right'][data-in] {
     transform: translate(0, -50%);
   }
 
@@ -106,18 +106,18 @@
       transition: none;
     }
 
-    .page-tooltip[data-position="bottom"],
-    .page-tooltip[data-position="bottom"][data-in] {
+    .page-tooltip[data-position='bottom'],
+    .page-tooltip[data-position='bottom'][data-in] {
       transform: translate(-50%, 0);
     }
 
-    .page-tooltip[data-position="left"],
-    .page-tooltip[data-position="left"][data-in] {
+    .page-tooltip[data-position='left'],
+    .page-tooltip[data-position='left'][data-in] {
       transform: translate(-100%, -50%);
     }
 
-    .page-tooltip[data-position="right"],
-    .page-tooltip[data-position="right"][data-in] {
+    .page-tooltip[data-position='right'],
+    .page-tooltip[data-position='right'][data-in] {
       transform: translate(0, -50%);
     }
   }

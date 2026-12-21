@@ -1,12 +1,12 @@
 ---
-import Card from "#components/Card.astro";
-import { CardContentType, CardVariant } from "#source/card.ts";
-import Section from "#components/Section.astro";
-import SewingMachineIcon from "#components/SewingMachineIcon.astro";
-import SectionHeading from "#components/SectionHeading.astro";
-import { copy } from "#source/copy.ts";
-import { SectionHeadingVariant } from "#source/section-heading-variant.ts";
-import { whatsappMeHref } from "#source/store.ts";
+import Card from '#components/Card.astro';
+import { CardContentType, CardVariant } from '#source/card.ts';
+import Section from '#components/Section.astro';
+import SewingMachineIcon from '#components/SewingMachineIcon.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { copy } from '#source/copy.ts';
+import { SectionHeadingVariant } from '#source/section-heading-variant.ts';
+import { whatsappMeHref } from '#source/store.ts';
 ---
 <Section
   aria-label={copy.text.howWeFulfillOrdersHeading}
@@ -74,7 +74,7 @@ import { whatsappMeHref } from "#source/store.ts";
       </span>
       <h2 class="process-title">{copy.text.processStepChoose}</h2>
       <p>
-        {copy.text.processStepChooseDetailPrefix}{" "}
+        {copy.text.processStepChooseDetailPrefix}{' '}
         <a
           class="inline-link"
           href={whatsappMeHref()}
@@ -265,7 +265,7 @@ import { whatsappMeHref } from "#source/store.ts";
   .process-card::before {
     background: var(--color-rose-500);
     border-radius: inherit;
-    content: "";
+    content: '';
     height: 0.25rem;
     inset: 0 0 auto;
     position: absolute;
@@ -341,51 +341,51 @@ import { whatsappMeHref } from "#source/store.ts";
     width: 3.125rem;
   }
 
-  [data-part="selection-cursor"] {
+  [data-part='selection-cursor'] {
     animation: processChooseCursor 2.8s ease-in-out infinite;
     transform-box: fill-box;
     transform-origin: center;
   }
 
-  [data-part="selection-mark"] {
+  [data-part='selection-mark'] {
     animation: processChooseMark 2.8s ease-in-out infinite;
     transform-box: fill-box;
     transform-origin: center;
   }
 
-  [data-part="personalize-writing"] {
+  [data-part='personalize-writing'] {
     animation: processPersonalizeWrite 3.2s ease-in-out infinite;
     stroke-dasharray: 34;
     stroke-dashoffset: 34;
   }
 
-  [data-part="personalize-pen"] {
+  [data-part='personalize-pen'] {
     animation: processPersonalizePen 3.2s ease-in-out infinite;
     transform-box: fill-box;
     transform-origin: 10% 90%;
   }
 
-  [data-part="production-paper"] {
+  [data-part='production-paper'] {
     animation: processPrintFeed 3.6s ease-in-out infinite;
   }
 
-  [data-part="production-print"] {
+  [data-part='production-print'] {
     animation: processPrintMark 3.6s ease-in-out infinite;
     stroke-dasharray: 24;
     stroke-dashoffset: 24;
   }
 
-  [data-part="shipping-vehicle"] {
+  [data-part='shipping-vehicle'] {
     animation: processShippingVehicle 3.8s ease-in-out infinite;
   }
 
-  [data-part="shipping-wheel"] {
+  [data-part='shipping-wheel'] {
     animation: processShippingWheels 3.8s linear infinite;
     transform-box: fill-box;
     transform-origin: center;
   }
 
-  [data-part="shipping-trail"] {
+  [data-part='shipping-trail'] {
     animation: processShippingTrail 3.8s ease-in-out infinite;
     stroke-dasharray: 4 7;
     stroke-dashoffset: 22;

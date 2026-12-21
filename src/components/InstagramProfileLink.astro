@@ -1,11 +1,9 @@
 ---
-import InstagramBrandHandleLink from "#components/InstagramBrandHandleLink.astro";
-import InstagramInlineProfileLink from "#components/InstagramInlineProfileLink.astro";
-import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
+import InstagramBrandHandleLink from '#components/InstagramBrandHandleLink.astro';
+import InstagramInlineProfileLink from '#components/InstagramInlineProfileLink.astro';
+import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surface.ts';
 
-type InstagramProfileLinkProperties = {
-  surface: InstagramProfileLinkSurface;
-};
+type InstagramProfileLinkProperties = { surface: InstagramProfileLinkSurface };
 
 const { surface } = Astro.props as InstagramProfileLinkProperties;
 const brandHandleSurface = surface === InstagramProfileLinkSurface.BRAND_HANDLE;

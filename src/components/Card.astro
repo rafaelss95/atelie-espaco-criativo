@@ -1,19 +1,19 @@
 ---
-import { CardContentType, CardVariant } from "#source/card.ts";
+import { CardContentType, CardVariant } from '#source/card.ts';
 
 type Props = {
   as?: CardContentType;
   class?: string;
-  "data-animate"?: string;
-  "data-reveal-item"?: boolean;
-  "data-tone"?: string;
+  'data-animate'?: string;
+  'data-reveal-item'?: boolean;
+  'data-tone'?: string;
   href?: string;
   variant?: CardVariant;
 };
 
 const {
   as = CardContentType.DIV,
-  class: className = "",
+  class: className = '',
   href,
   variant,
   ...attributes
@@ -23,7 +23,7 @@ const {
   <article
     data-variant={variant}
     {...attributes}
-    class:list={["card", className]}
+    class:list={['card', className]}
   >
     <slot />
   </article>
@@ -31,7 +31,7 @@ const {
   <section
     data-variant={variant}
     {...attributes}
-    class:list={["card", className]}
+    class:list={['card', className]}
   >
     <slot />
   </section>
@@ -39,13 +39,13 @@ const {
   <a
     data-variant={variant}
     {...attributes}
-    class:list={["card", className]}
+    class:list={['card', className]}
     href={href}
   >
     <slot />
   </a>
 ) : (
-  <div data-variant={variant} {...attributes} class:list={["card", className]}>
+  <div data-variant={variant} {...attributes} class:list={['card', className]}>
     <slot />
   </div>
 )}
@@ -64,7 +64,7 @@ const {
     transform: translateY(-0.5rem);
   }
 
-  .card[data-variant="feedback"] {
+  .card[data-variant='feedback'] {
     background: var(--feedback-card-background);
     border: 0.0625rem solid var(--color-border);
     border-radius: var(--radius-card);
@@ -85,20 +85,20 @@ const {
     width: 20rem;
   }
 
-  .card[data-variant="process"] {
+  .card[data-variant='process'] {
     transition:
       border-color 0.24s ease,
       box-shadow 0.24s ease,
       transform 0.95s var(--ease-out-soft);
   }
 
-  .card[data-variant="process"]:hover,
-  .card[data-variant="process"]:focus-within {
+  .card[data-variant='process']:hover,
+  .card[data-variant='process']:focus-within {
     border-color: var(--color-border-accent-soft);
   }
 
   @media (max-width: 47.5rem) {
-    .card[data-variant="feedback"] {
+    .card[data-variant='feedback'] {
       flex-basis: 16.25rem;
       height: 23rem;
       width: 16.25rem;

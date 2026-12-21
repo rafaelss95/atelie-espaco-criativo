@@ -1,13 +1,11 @@
 ---
-import { copy } from "#source/copy.ts";
+import { copy } from '#source/copy.ts';
 
-type SiteNavigationProperties = {
-  catalogIsCurrent?: boolean;
-};
+type SiteNavigationProperties = { catalogIsCurrent?: boolean };
 
 const { catalogIsCurrent = false } = Astro.props as SiteNavigationProperties;
-const catalogCurrent = catalogIsCurrent ? "page" : undefined;
-const catalogActive = catalogIsCurrent ? "" : undefined;
+const catalogCurrent = catalogIsCurrent ? 'page' : undefined;
+const catalogActive = catalogIsCurrent ? '' : undefined;
 ---
 <nav
   aria-label={copy.text.mainNavigationAriaLabel}
@@ -58,7 +56,7 @@ const catalogActive = catalogIsCurrent ? "" : undefined;
     background: var(--color-accent);
     border-radius: 6.1875rem;
     bottom: 0;
-    content: "";
+    content: '';
     height: 0.15625rem;
     left: 0;
     position: absolute;

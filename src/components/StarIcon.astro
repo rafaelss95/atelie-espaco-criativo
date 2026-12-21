@@ -1,5 +1,5 @@
 ---
-import { IconSize } from "#source/icon-size.ts";
+import { IconSize } from '#source/icon-size.ts';
 
 type Properties = { size?: IconSize };
 const { size = IconSize.MEDIUM } = Astro.props as Properties;
@@ -23,11 +23,11 @@ const { size = IconSize.MEDIUM } = Astro.props as Properties;
     width: var(--icon-star-size, 1.125rem);
   }
 
-  svg[data-size="large"] {
+  svg[data-size='large'] {
     --icon-star-size: 1.5rem;
   }
 
-  svg[data-size="small"] {
+  svg[data-size='small'] {
     --icon-star-size: 0.875rem;
   }
 </style>

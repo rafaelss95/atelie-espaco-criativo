@@ -1,23 +1,20 @@
 ---
-import FieldActionRow from "#components/FieldActionRow.astro";
+import FieldActionRow from '#components/FieldActionRow.astro';
 import {
   FieldActionRowActionType,
   FieldActionRowField,
   FieldActionRowScope,
-} from "#source/field-action-row.ts";
-import { copy } from "#source/copy.ts";
+} from '#source/field-action-row.ts';
+import { copy } from '#source/copy.ts';
 
-type Properties = {
-  resultId: string;
-  scope: FieldActionRowScope;
-};
+type Properties = { resultId: string; scope: FieldActionRowScope };
 
 const { resultId, scope } = Astro.props as Properties;
-const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
+const scopeLabel = scope === FieldActionRowScope.CART ? 'cart' : 'page';
 ---
 <form class="freight" data-part="freight-form" data-scope={scopeLabel}>
   <FieldActionRow
-    actionDescribedBy={scopeLabel + "-freight-reason"}
+    actionDescribedBy={scopeLabel + '-freight-reason'}
     actionDisabledReason={copy.text.enterPostalCodeToCalculateToast}
     actionLabel={copy.text.calculateShippingButton}
     actionType={FieldActionRowActionType.SUBMIT}
@@ -55,12 +52,12 @@ const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
     visibility: visible;
   }
 
-  .freight-result[data-state="loading"],
-  .freight-result[data-state="ok"] {
+  .freight-result[data-state='loading'],
+  .freight-result[data-state='ok'] {
     animation: freightResultFade 0.28s ease;
   }
 
-  .freight-result[data-state="no"] {
+  .freight-result[data-state='no'] {
     animation: fieldShake 0.28s ease;
     color: var(--color-text-error);
   }
@@ -70,7 +67,7 @@ const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
   }
 
   .freight .button:disabled,
-  .freight .button[aria-disabled="true"] {
+  .freight .button[aria-disabled='true'] {
     cursor: not-allowed;
     opacity: 0.45;
   }
@@ -101,7 +98,7 @@ const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
       linear-gradient(var(--color-rose-500), var(--color-rose-500)) 0 0.375rem /
         1rem 0.5rem no-repeat;
     border-radius: 0.1875rem;
-    content: "";
+    content: '';
     display: inline-block;
     height: 0.875rem;
     margin-right: 0.5rem;

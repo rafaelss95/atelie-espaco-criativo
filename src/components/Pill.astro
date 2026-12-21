@@ -1,6 +1,6 @@
 ---
-import type { IconComponent } from "#source/icon-component.ts";
-import { IconSize } from "#source/icon-size.ts";
+import type { IconComponent } from '#source/icon-component.ts';
+import { IconSize } from '#source/icon-size.ts';
 
 type Props = {
   dataFilter?: string;
@@ -19,23 +19,23 @@ const {
   selected = false,
   size = IconSize.MEDIUM,
 } = Astro.props;
-const Element = interactive ? "button" : "span";
+const Element = interactive ? 'button' : 'span';
 const Icon = icon;
 ---
 <Element
   aria-selected={interactive ? selected : undefined}
   class="pill"
-  data-active={selected ? "" : undefined}
+  data-active={selected ? '' : undefined}
   data-filter={dataFilter}
-  role={interactive ? "tab" : undefined}
-  type={interactive ? "button" : undefined}
+  role={interactive ? 'tab' : undefined}
+  type={interactive ? 'button' : undefined}
 >
-  {typeof icon === "string" ? (
+  {typeof icon === 'string' ? (
     <span aria-hidden="true" data-part="pill-icon">
       {icon}
     </span>
   ) : (
-    <Icon kind={dataFilter || ""} size={size} />
+    <Icon kind={dataFilter || ''} size={size} />
   )}
   <span class="pill-label" data-part="pill-label">
     {label}
@@ -69,7 +69,7 @@ const Icon = icon;
     line-height: 1.2;
   }
 
-  .pill[aria-selected="true"] {
+  .pill[aria-selected='true'] {
     background: var(--color-rose-530);
     border-color: var(--color-rose-530);
     color: var(--color-fixed-white);

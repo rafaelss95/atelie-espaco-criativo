@@ -1,12 +1,10 @@
 ---
-import InstagramProfileLink from "#components/InstagramProfileLink.astro";
-import { copy } from "#source/copy.ts";
-import { BrandLockupSurface } from "#source/brand-lockup-surface.ts";
-import { InstagramProfileLinkSurface } from "#source/instagram-profile-link-surface.ts";
+import InstagramProfileLink from '#components/InstagramProfileLink.astro';
+import { copy } from '#source/copy.ts';
+import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
+import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surface.ts';
 
-type BrandLockupProperties = {
-  surface: BrandLockupSurface;
-};
+type BrandLockupProperties = { surface: BrandLockupSurface };
 
 const { surface } = Astro.props as BrandLockupProperties;
 const headerSurface = surface === BrandLockupSurface.HEADER;
@@ -45,7 +43,7 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
     --brand-handle-font-size: 0.6875rem;
   }
 
-  :root[data-season="natal"] .brand-badge img {
+  :root[data-season='natal'] .brand-badge img {
     display: block;
     height: 100%;
     object-fit: contain;
@@ -83,44 +81,44 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
       --brand-handle-font-size: 0.5625rem;
     }
 
-    .brand-lockup[data-surface="header"] .brand-name {
+    .brand-lockup[data-surface='header'] .brand-name {
       font-size: 0.9375rem;
       line-height: 1.1;
       max-width: 100%;
       min-width: 0;
     }
 
-    .brand-lockup[data-surface="footer"] {
+    .brand-lockup[data-surface='footer'] {
       column-gap: 0.25rem;
       grid-template-columns: 2rem minmax(0, 1fr);
       max-width: 100%;
       row-gap: 0.0625rem;
     }
 
-    .brand-lockup[data-surface="footer"] .brand {
+    .brand-lockup[data-surface='footer'] .brand {
       gap: 0.25rem;
     }
 
-    .brand-lockup[data-surface="footer"] .brand-badge {
+    .brand-lockup[data-surface='footer'] .brand-badge {
       font-size: 0.95rem;
       height: 2rem;
       line-height: 2rem;
       width: 2rem;
     }
 
-    .brand-lockup[data-surface="footer"] .brand-name {
+    .brand-lockup[data-surface='footer'] .brand-name {
       font-size: 0.8125rem;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .brand-lockup[data-surface="footer"] .brand-handle {
+    .brand-lockup[data-surface='footer'] .brand-handle {
       font-size: 0.5625rem;
     }
   }
 
   @media (--medium-screen) {
-    .brand-lockup[data-surface="header"] {
+    .brand-lockup[data-surface='header'] {
       align-items: start;
       column-gap: 0.25rem;
       display: grid;
@@ -134,14 +132,14 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
       row-gap: 0.0625rem;
     }
 
-    .brand-lockup[data-surface="header"] .brand-badge {
+    .brand-lockup[data-surface='header'] .brand-badge {
       align-self: start;
       font-size: 0.95rem;
       height: 2rem;
       width: 2rem;
     }
 
-    .brand-lockup[data-surface="header"] .brand-name {
+    .brand-lockup[data-surface='header'] .brand-name {
       font-size: 0.6875rem;
       grid-column: 2;
       grid-row: 1;
@@ -151,7 +149,7 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
       white-space: nowrap;
     }
 
-    .brand-lockup[data-surface="header"] .brand-handle {
+    .brand-lockup[data-surface='header'] .brand-handle {
       align-items: center;
       align-self: center;
       display: inline-flex;
@@ -171,24 +169,24 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
   }
 
   @media (--large-screen) {
-    .brand-lockup[data-surface="header"] {
+    .brand-lockup[data-surface='header'] {
       order: 1;
     }
   }
 
   @media (--medium-screen) and (max-width: 63.9375rem) {
-    .brand-lockup[data-surface="header"] {
+    .brand-lockup[data-surface='header'] {
       grid-template-columns: 2rem minmax(0, 1fr);
       max-width: min(100%, calc(100% - 9.5rem));
     }
 
-    .brand-lockup[data-surface="header"] .brand {
+    .brand-lockup[data-surface='header'] .brand {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .brand-lockup[data-surface="header"] .brand-handle {
+    .brand-lockup[data-surface='header'] .brand-handle {
       align-self: start;
       justify-self: start;
       margin: 0;
@@ -196,7 +194,7 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
       padding-inline: 0;
     }
 
-    .brand-lockup[data-surface="header"] .brand-name {
+    .brand-lockup[data-surface='header'] .brand-name {
       display: block;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -204,18 +202,18 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
   }
 
   @media (max-width: 30rem) {
-    .brand-lockup[data-surface="header"] .brand {
+    .brand-lockup[data-surface='header'] .brand {
       flex: 1 1 0;
       min-width: 0;
     }
 
-    .brand-lockup[data-surface="header"] .brand-badge {
+    .brand-lockup[data-surface='header'] .brand-badge {
       flex-shrink: 0;
     }
   }
 
   @media (max-width: 20rem) {
-    .brand-lockup[data-surface="header"] {
+    .brand-lockup[data-surface='header'] {
       flex: 1 1 0;
       max-width: calc(100% - 10.25rem);
     }
@@ -280,7 +278,7 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
         0.5625rem / 1.125rem 0.3125rem no-repeat,
       linear-gradient(var(--color-rose-470), var(--color-rose-510)) 0.25rem 0 /
         0.75rem 0.6875rem no-repeat;
-    content: "";
+    content: '';
     height: 0.875rem;
     left: 0.625rem;
     pointer-events: none;

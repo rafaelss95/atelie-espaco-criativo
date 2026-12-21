@@ -1,15 +1,13 @@
 ---
-import { copy } from "#source/copy.ts";
-import { PERSONALIZATION_DISPLAY_FONT_FAMILY } from "#source/personalization-preview.ts";
-import { Image } from "astro:assets";
+import { copy } from '#source/copy.ts';
+import { PERSONALIZATION_DISPLAY_FONT_FAMILY } from '#source/personalization-preview.ts';
+import { Image } from 'astro:assets';
 
-type Props = {
-  productRouteSlug: string;
-};
+type Props = { productRouteSlug: string };
 const { productRouteSlug } = Astro.props;
 const firstImage = {
   alt: copy.text.productImagePlaceholderAlt,
-  src: "/assets/favicon.svg",
+  src: '/assets/favicon.svg',
 };
 ---
 <figure
@@ -192,18 +190,18 @@ const firstImage = {
     width: 100%;
   }
 
-  .product-stage [data-part="active-product-image"],
-  .product-stage [data-part="product-image-next"] {
+  .product-stage [data-part='active-product-image'],
+  .product-stage [data-part='product-image-next'] {
     opacity: 1;
     transition: opacity 0.24s ease;
   }
 
-  .product-stage [data-part="product-image-next"] {
+  .product-stage [data-part='product-image-next'] {
     opacity: 0;
     z-index: 1;
   }
 
-  .product-stage [data-part="active-product-image"] {
+  .product-stage [data-part='active-product-image'] {
     z-index: 2;
   }
 
@@ -310,8 +308,8 @@ const firstImage = {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .product-stage [data-part="active-product-image"],
-    .product-stage [data-part="product-image-next"] {
+    .product-stage [data-part='active-product-image'],
+    .product-stage [data-part='product-image-next'] {
       transition: none;
     }
   }

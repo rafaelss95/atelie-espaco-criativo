@@ -1,26 +1,24 @@
 ---
-import ProductAddToCartButton from "#components/ProductAddToCartButton.astro";
-import BackLink from "#components/BackLink.astro";
-import WhatsAppShareLink from "#components/WhatsAppShareLink.astro";
-import FloatField from "#components/FloatField.astro";
-import ChoiceFieldset from "#components/ChoiceFieldset.astro";
-import BoyIcon from "#components/BoyIcon.astro";
-import GirlIcon from "#components/GirlIcon.astro";
-import ProductCouponFreightFields from "#components/ProductCouponFreightFields.astro";
-import PersonalizationPreview from "#components/PersonalizationPreview.astro";
-import ProductPriceOffer from "#components/ProductPriceOffer.astro";
-import ProductSpecList from "#components/ProductSpecList.astro";
-import ProductUnitsFieldset from "#components/ProductUnitsFieldset.astro";
-import ProductSpecListItem from "#components/ProductSpecListItem.astro";
-import { copy } from "#source/copy.ts";
-import { ChoiceTone } from "#source/choice-tone.ts";
-import { ProductPriceOfferVariant } from "#source/product-price-offer-variant.ts";
+import ProductAddToCartButton from '#components/ProductAddToCartButton.astro';
+import BackLink from '#components/BackLink.astro';
+import WhatsAppShareLink from '#components/WhatsAppShareLink.astro';
+import FloatField from '#components/FloatField.astro';
+import ChoiceFieldset from '#components/ChoiceFieldset.astro';
+import BoyIcon from '#components/BoyIcon.astro';
+import GirlIcon from '#components/GirlIcon.astro';
+import ProductCouponFreightFields from '#components/ProductCouponFreightFields.astro';
+import PersonalizationPreview from '#components/PersonalizationPreview.astro';
+import ProductPriceOffer from '#components/ProductPriceOffer.astro';
+import ProductSpecList from '#components/ProductSpecList.astro';
+import ProductUnitsFieldset from '#components/ProductUnitsFieldset.astro';
+import ProductSpecListItem from '#components/ProductSpecListItem.astro';
+import { copy } from '#source/copy.ts';
+import { ChoiceTone } from '#source/choice-tone.ts';
+import { ProductPriceOfferVariant } from '#source/product-price-offer-variant.ts';
 
-type ProductDetailSectionProperties = {
-  routeSlug?: string;
-};
+type ProductDetailSectionProperties = { routeSlug?: string };
 
-const { routeSlug = "" } = Astro.props as ProductDetailSectionProperties;
+const { routeSlug = '' } = Astro.props as ProductDetailSectionProperties;
 ---
 <section class="product-detail" data-part="product-detail">
   <div class="product-back-link">
@@ -118,12 +116,12 @@ const { routeSlug = "" } = Astro.props as ProductDetailSectionProperties;
     display: grid;
     column-gap: 1.75rem;
     grid-template-areas:
-      "back back"
-      "preview heading"
-      "preview description"
-      "preview personal"
-      "preview coupon"
-      "preview add";
+      'back back'
+      'preview heading'
+      'preview description'
+      'preview personal'
+      'preview coupon'
+      'preview add';
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     grid-template-rows: auto auto auto auto auto auto;
     margin: 0 auto;
@@ -212,8 +210,8 @@ const { routeSlug = "" } = Astro.props as ProductDetailSectionProperties;
     grid-column: 1 / -1;
   }
 
-  .product-personal > label:has(label[name="person-name"]),
-  .product-personal > label:has(label[name="person-age"]) {
+  .product-personal > label:has(label[name='person-name']),
+  .product-personal > label:has(label[name='person-age']) {
     grid-column: auto;
   }
 
@@ -247,13 +245,13 @@ const { routeSlug = "" } = Astro.props as ProductDetailSectionProperties;
       display: grid;
       gap: 1rem;
       grid-template-areas:
-        "back"
-        "heading"
-        "description"
-        "preview"
-        "personal"
-        "coupon"
-        "add";
+        'back'
+        'heading'
+        'description'
+        'preview'
+        'personal'
+        'coupon'
+        'add';
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto auto auto auto auto auto auto;
     }

@@ -1,10 +1,10 @@
 ---
-import WhatsAppIcon from "#components/WhatsAppIcon.astro";
-import Button from "#components/Button.astro";
-import HeaderIconButton from "#components/HeaderIconButton.astro";
-import { copy } from "#source/copy.ts";
-import { IconSize } from "#source/icon-size.ts";
-import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import Button from '#components/Button.astro';
+import HeaderIconButton from '#components/HeaderIconButton.astro';
+import { copy } from '#source/copy.ts';
+import { IconSize } from '#source/icon-size.ts';
+import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
 
 type WhatsAppButtonProperties = {
   ariaDescribedBy?: string;
@@ -25,14 +25,14 @@ const {
   slotName,
   shouldTrackOrder = true,
 } = Astro.props as WhatsAppButtonProperties;
-const orderAttr = shouldTrackOrder ? "whatsapp" : undefined;
+const orderAttr = shouldTrackOrder ? 'whatsapp' : undefined;
 const compactLayout = layout === WhatsAppButtonLayoutType.COMPACT;
 const floatingLayout = layout === WhatsAppButtonLayoutType.FLOATING;
-const desktopOrderSlot = compactLayout ? "desktop-order" : undefined;
+const desktopOrderSlot = compactLayout ? 'desktop-order' : undefined;
 const slotAttr = slotName ?? desktopOrderSlot;
 const anchorClass = floatingLayout
-  ? "whatsapp-float"
-  : "button icon-label-link whatsapp-order";
+  ? 'whatsapp-float'
+  : 'button icon-label-link whatsapp-order';
 ---
 {compactLayout ? (
   <HeaderIconButton
@@ -53,20 +53,20 @@ const anchorClass = floatingLayout
   <Button
     aria-label={ariaLabel}
     ariaDescribedBy={ariaDescribedBy}
-    class={anchorClass.replace("button ", "")}
+    class={anchorClass.replace('button ', '')}
     dataKind="whatsapp"
-    dataLayout={floatingLayout ? "floating" : undefined}
+    dataLayout={floatingLayout ? 'floating' : undefined}
     dataOrder={orderAttr}
     dataPart={partId}
     dataSlot={slotAttr}
     href={href}
-    rel={href == null ? undefined : "noopener"}
-    target={href == null ? undefined : "_blank"}
+    rel={href == null ? undefined : 'noopener'}
+    target={href == null ? undefined : '_blank'}
   >
     <span
       class:list={[
-        "icon-label-link__icon",
-        { "floating-icon": floatingLayout },
+        'icon-label-link__icon',
+        { 'floating-icon': floatingLayout },
       ]}
     >
       <WhatsAppIcon size={IconSize.MEDIUM} />

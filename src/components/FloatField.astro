@@ -1,15 +1,11 @@
 ---
-type Properties = {
-  action?: boolean;
-  field?: string;
-  label: string;
-};
+type Properties = { action?: boolean; field?: string; label: string };
 
 const { action = false, field, label } = Astro.props as Properties;
 ---
 <label
   class="float-field"
-  data-action={action ? "" : undefined}
+  data-action={action ? '' : undefined}
   data-field={field}
 >
   <slot />

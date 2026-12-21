@@ -1,21 +1,19 @@
 ---
-import FieldActionRow from "#components/FieldActionRow.astro";
-import FreightForm from "#components/FreightForm.astro";
+import FieldActionRow from '#components/FieldActionRow.astro';
+import FreightForm from '#components/FreightForm.astro';
 import {
   FieldActionRowActionType,
   FieldActionRowField,
   FieldActionRowScope,
-} from "#source/field-action-row.ts";
-import { copy } from "#source/copy.ts";
+} from '#source/field-action-row.ts';
+import { copy } from '#source/copy.ts';
 
-type Properties = {
-  scope: FieldActionRowScope;
-};
+type Properties = { scope: FieldActionRowScope };
 
 const { scope } = Astro.props as Properties;
-const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
+const scopeLabel = scope === FieldActionRowScope.CART ? 'cart' : 'page';
 const freightResultId =
-  scope === FieldActionRowScope.CART ? "freight-result" : "freight-page-result";
+  scope === FieldActionRowScope.CART ? 'freight-result' : 'freight-page-result';
 ---
 <div
   class="coupon-freight-fields"
@@ -42,7 +40,7 @@ const freightResultId =
     min-width: 0;
   }
 
-  .coupon-freight-fields[data-scope="page"] {
+  .coupon-freight-fields[data-scope='page'] {
     grid-area: coupon;
     width: 100%;
   }

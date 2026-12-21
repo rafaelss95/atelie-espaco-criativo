@@ -1,8 +1,8 @@
 ---
-import WhatsAppIcon from "#components/WhatsAppIcon.astro";
-import { copy } from "#source/copy.ts";
-import { IconSize } from "#source/icon-size.ts";
-import { whatsappMeHref } from "#source/store.ts";
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import { copy } from '#source/copy.ts';
+import { IconSize } from '#source/icon-size.ts';
+import { whatsappMeHref } from '#source/store.ts';
 
 type WhatsAppShareLinkProperties = {
   isProductOrder?: boolean;
@@ -19,7 +19,7 @@ const label = isProductOrder
   aria-label={label}
   class="whatsapp-share-link"
   data-share={shareUrl}
-  data-part={isProductOrder ? "product-order-link" : "share-link"}
+  data-part={isProductOrder ? 'product-order-link' : 'share-link'}
   data-tooltip={label}
   data-tooltip-position="top"
   href={whatsappMeHref()}

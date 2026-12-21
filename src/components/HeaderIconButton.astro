@@ -2,7 +2,7 @@
 type HeaderIconButtonProperties = {
   ariaControls?: string;
   ariaExpanded?: boolean;
-  ariaHaspopup?: "dialog";
+  ariaHaspopup?: 'dialog';
   ariaLabel: string;
   class?: string;
   dataOrder?: string;
@@ -14,7 +14,7 @@ type HeaderIconButtonProperties = {
   isMenu?: boolean;
   rel?: string;
   target?: string;
-  type?: "button";
+  type?: 'button';
 };
 
 const {
@@ -32,16 +32,16 @@ const {
   isMenu = false,
   rel,
   target,
-  type = "button",
+  type = 'button',
 } = Astro.props as HeaderIconButtonProperties;
-const Tag = href == null ? "button" : "a";
+const Tag = href == null ? 'button' : 'a';
 ---
 <Tag
   aria-controls={ariaControls}
   aria-expanded={ariaExpanded}
   aria-haspopup={ariaHaspopup}
   aria-label={ariaLabel}
-  class:list={["header-icon-button", className]}
+  class:list={['header-icon-button', className]}
   data-header-action="true"
   data-order={dataOrder}
   data-part={dataPart}
@@ -129,7 +129,7 @@ const Tag = href == null ? "button" : "a";
   .header-icon-button.menu-toggle::after {
     background: currentColor;
     border-radius: 0.125rem;
-    content: "";
+    content: '';
     height: 0.15625rem;
     left: 0.75rem;
     position: absolute;
@@ -147,12 +147,12 @@ const Tag = href == null ? "button" : "a";
     transform: translateY(0.4375rem);
   }
 
-  .header-icon-button.menu-toggle[aria-expanded="true"]::before {
+  .header-icon-button.menu-toggle[aria-expanded='true']::before {
     box-shadow: none;
     transform: rotate(45deg);
   }
 
-  .header-icon-button.menu-toggle[aria-expanded="true"]::after {
+  .header-icon-button.menu-toggle[aria-expanded='true']::after {
     transform: rotate(-45deg);
   }
 </style>

@@ -1,9 +1,7 @@
 ---
-import { IconSize } from "#source/icon-size.ts";
+import { IconSize } from '#source/icon-size.ts';
 
-type Properties = {
-  size?: IconSize;
-};
+type Properties = { size?: IconSize };
 
 const { size = IconSize.MEDIUM } = Astro.props as Properties;
 ---
@@ -27,12 +25,12 @@ const { size = IconSize.MEDIUM } = Astro.props as Properties;
     width: 1.25rem;
   }
 
-  .whatsapp-icon[data-size="large"] {
+  .whatsapp-icon[data-size='large'] {
     height: 1.625rem;
     width: 1.625rem;
   }
 
-  .whatsapp-icon[data-size="small"] {
+  .whatsapp-icon[data-size='small'] {
     height: 1rem;
     width: 1rem;
   }

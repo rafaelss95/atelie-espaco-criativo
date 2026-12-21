@@ -35,10 +35,7 @@ export function hasTexts(payload: Payload, names: ReadonlyArray<string>): boolea
   return names.every((name) => typeof payload[name] === 'string');
 }
 
-export function isListOf<T>(
-  value: unknown,
-  isItem: (item: unknown) => item is T,
-): value is T[] {
+export function isListOf<T>(value: unknown, isItem: (item: unknown) => item is T): value is T[] {
   return Array.isArray(value) && value.every((item) => isItem(item));
 }
 
