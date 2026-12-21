@@ -127,6 +127,7 @@ function phoneProjects(): PlaywrightTestProject[] {
       for (const viewport of phoneSizes) {
         projects.push({
           grep: /@mobile-layout|@cart-motion|@scroll-bounds/u,
+          grepInvert: /@mouse/u,
           name: `phone-${browserName}-${String(viewport.width)}-${colorScheme}`,
           use: { ...deviceOptions({ browserName, colorScheme, isPhone: true }), viewport },
         });
@@ -142,7 +143,8 @@ function responsiveProjects(): PlaywrightTestProject[] {
     for (const colorScheme of colorSchemes) {
       for (const isPhone of [false, true]) {
         projects.push({
-          grep: /@responsive/u,
+          grep: browserName === 'chromium' ? /@pictures|@responsive/u : /@responsive/u,
+          grepInvert: isPhone ? /@mouse/u : /@touch/u,
           name: `responsive-${browserName}-${colorScheme}-${isPhone ? 'touch' : 'wide'}`,
           use: deviceOptions({ browserName, colorScheme, isPhone }),
         });
@@ -153,7 +155,11 @@ function responsiveProjects(): PlaywrightTestProject[] {
 }
 
 function screenProject(screen: Screen): PlaywrightTestProject {
-  return { grepInvert: /@responsive/u, name: screen.name, use: deviceOptions(screen) };
+  return {
+    grepInvert: screen.isPhone ? /@mouse|@pictures|@responsive/u : /@pictures|@responsive|@touch/u,
+    name: screen.name,
+    use: deviceOptions(screen),
+  };
 }
 
 type Device = {

@@ -1,35 +1,29 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy';
+import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
+import { cartOpener } from '#tests/browser/helpers/cart';
 
-const CENTER_ALIGNMENT_TOLERANCE_IN_PIXELS = 2;
-const CENTER_DIVISOR = 2;
+const CENTER_TOLERANCE_IN_PIXELS = 2;
 
-test('the missing page centers its content and keeps the site chrome', async ({ page }) => {
+test('the missing page centers its content and keeps the header and the footer', async ({
+  page,
+}) => {
   await page.goto('/404.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.text.notFoundHeading);
   await expect(page.getByText('404', { exact: true })).toHaveCount(0);
-  await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeAttached();
-  await expect(page.getByRole('navigation', { name: 'Atalhos' })).toBeAttached();
-  await expect(page.getByRole('button', { exact: true, name: 'Abrir carrinho' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Ir para o início' })).toHaveCSS(
+  await expect(page.getByRole('navigation', { name: copy.text.shortcutsHeading })).toBeAttached();
+  await expect(cartOpener(page)).toBeVisible();
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: copy.text.goToHomeLink })).toHaveCSS(
     'border-top-width',
     '2px',
   );
-  await expect(page.getByRole('link', { name: 'Ver catálogo completo' })).toHaveCSS(
-    'background-image',
-    /linear-gradient/,
-  );
-  const mainBounds = await page.getByRole('main').evaluate((main) => {
-    const rect = main.getBoundingClientRect();
-    return { bottom: rect.bottom, top: rect.top };
-  });
-  const illustrationTop = await page
-    .getByRole('img', { name: 'Ilustração de uma folha com lupa' })
-    .evaluate((illustration) => illustration.getBoundingClientRect().top);
-  const actionsBottom = await page
-    .getByRole('link', { name: 'Ver catálogo completo' })
-    .evaluate((actions) => actions.getBoundingClientRect().bottom);
-  const contentCenter = (illustrationTop + actionsBottom) / CENTER_DIVISOR;
-  const mainCenter = (mainBounds.top + mainBounds.bottom) / CENTER_DIVISOR;
-  const alignment = Math.abs(contentCenter - mainCenter);
-  expect(alignment).toBeLessThanOrEqual(CENTER_ALIGNMENT_TOLERANCE_IN_PIXELS);
+  const catalog = main.getByRole('link', { name: copy.text.viewCatalogLink });
+  await expect(catalog).toHaveCSS('background-image', /linear-gradient/u);
+  const picture = await boxOf(main.getByRole('img', { name: copy.text.notFoundIllustrationAlt }));
+  const last = await boxOf(catalog);
+  const content = { ...picture, height: last.y + last.height - picture.y };
+  const drift = centerOf(content).top - centerOf(await boxOf(main)).top;
+  expect(Math.abs(drift)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
 });

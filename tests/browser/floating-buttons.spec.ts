@@ -1,0 +1,128 @@
+import type { Locator, Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import type { NamedBox } from '#tests/browser/helpers/boxes';
+import { copy } from '#source/copy';
+import {
+  boxOf,
+  screenOf,
+  cursorAt,
+  centerOf,
+  expectInsideScreen,
+  overlappingPairs,
+} from '#tests/browser/helpers/boxes';
+import { sideCartButton } from '#tests/browser/helpers/cart';
+import { settle } from '#tests/browser/helpers/motion';
+import { isPhone } from '#tests/browser/helpers/viewports';
+
+const CENTER_TOLERANCE_IN_PIXELS = 4;
+const HOVER_GROWTH_IN_PIXELS = 8;
+const LOW_AREA_RATIO = 0.5;
+const TARGET_SIZE_IN_PIXELS = 44;
+const TAP_TOLERANCE_IN_PIXELS = 1;
+
+test.beforeEach(async ({ page }) => {
+  await page.route('https://wa.me/**', (route) => route.fulfill({ body: '' }));
+  await page.goto('/');
+});
+
+test('the floating buttons stay apart, low, and large enough to tap @mobile-layout', async ({
+  page,
+}) => {
+  await showTopButton(page);
+  const boxes = await floatingBoxes(page);
+  const { height } = await screenOf(page);
+  for (const { box, name } of boxes) {
+    expect(box.width, name).toBeGreaterThanOrEqual(TARGET_SIZE_IN_PIXELS);
+    expect(box.height, name).toBeGreaterThanOrEqual(TARGET_SIZE_IN_PIXELS);
+    expect(centerOf(box).top, name).toBeGreaterThanOrEqual(
+      height * LOW_AREA_RATIO - CENTER_TOLERANCE_IN_PIXELS,
+    );
+  }
+  expect(overlappingPairs(boxes)).toEqual([]);
+  for (const { box, name } of boxes) {
+    expect(await cursorAt(page, centerOf(box)), name).toBe('pointer');
+  }
+});
+
+test('the side button stays centered on the right edge', async ({ page }, information) => {
+  const button = sideCartButton(page);
+  if (isPhone(information)) {
+    await expect(button).toBeHidden();
+    return;
+  }
+  const box = await boxOf(button);
+  const screen = await screenOf(page);
+  const header = await boxOf(page.getByRole('banner'));
+  const drift = centerOf(box).top - screen.height * LOW_AREA_RATIO;
+  expect(Math.abs(drift)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS + centerOf(header).top);
+  expect(box.x + box.width).toBe(screen.width);
+});
+
+test('a floating label opens only for a mouse', async ({ page }, information) => {
+  const chat = floatingChat(page);
+  const before = await boxOf(chat);
+  if (isPhone(information)) {
+    await chat.tap();
+    const after = await boxOf(chat);
+    expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(TAP_TOLERANCE_IN_PIXELS);
+    return;
+  }
+  await chat.hover();
+  await settle(chat);
+  const label = chat.getByText(copy.text.orderOnWhatsAppLabel);
+  await expect(label).toHaveCSS('opacity', '1');
+  const after = await boxOf(chat);
+  expect(after.width).toBeGreaterThan(before.width + HOVER_GROWTH_IN_PIXELS);
+  const icon = await boxOf(chat.locator('svg'));
+  const labelBox = await boxOf(label);
+  expect(icon.x).toBeGreaterThanOrEqual(after.x);
+  expect(icon.x + icon.width).toBeLessThan(labelBox.x);
+});
+
+test('the WhatsApp icon stays in the middle of its button at rest', async ({ page }) => {
+  const chat = floatingChat(page);
+  const button = centerOf(await boxOf(chat));
+  const icon = centerOf(await boxOf(chat.locator('svg')));
+  expect(Math.abs(icon.left - button.left)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
+  expect(Math.abs(icon.top - button.top)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
+});
+
+test('the top button goes back to the start of the page', async ({ page }, information) => {
+  await showTopButton(page);
+  const top = page.getByRole('button', { name: copy.text.backToTopAriaLabel });
+  await expect(top.locator('svg')).toBeVisible();
+  const before = await boxOf(top);
+  if (isPhone(information)) {
+    await top.tap();
+  } else {
+    await top.hover();
+    await expect(top.getByText(copy.text.backToTopLabel, { exact: true })).toBeVisible();
+    await settle(top);
+    const after = await boxOf(top);
+    expect(after.width).toBeGreaterThan(before.width + HOVER_GROWTH_IN_PIXELS);
+    await expectInsideScreen(top);
+    await top.click();
+  }
+  await expect(top).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+});
+
+function floatingChat(page: Page): Locator {
+  return page.locator('[data-kind="whatsapp"][data-layout="floating"]');
+}
+
+async function floatingBoxes(page: Page): Promise<NamedBox[]> {
+  const boxes: NamedBox[] = [];
+  const floating = floatingChat(page)
+    .or(page.getByRole('button', { name: copy.text.backToTopAriaLabel }))
+    .or(sideCartButton(page));
+  for (const locator of await floating.filter({ visible: true }).all()) {
+    boxes.push({ box: await boxOf(locator), name: String(locator) });
+  }
+  return boxes;
+}
+
+async function showTopButton(page: Page): Promise<void> {
+  await page.getByRole('heading', { name: copy.text.faqSectionHeading }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole('button', { name: copy.text.backToTopAriaLabel })).toBeVisible();
+}

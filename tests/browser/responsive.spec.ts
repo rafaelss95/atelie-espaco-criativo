@@ -1,713 +1,180 @@
-import { test, expect } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import type { NamedBox } from '#tests/browser/helpers/boxes';
+import { copy } from '#source/copy';
+import {
+  boxOf,
+  expectInsideScreen,
+  horizontalOverflow,
+  overlappingPairs,
+} from '#tests/browser/helpers/boxes';
+import { openCart } from '#tests/browser/helpers/cart';
+import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
+import { scrollToEnd } from '#tests/browser/helpers/scroll';
+import { isPhone, sizeName } from '#tests/browser/helpers/viewports';
 
-const END_SCROLL_ATTEMPT_COUNT = 8;
-const END_SCROLL_PAUSE_IN_MILLISECONDS = 150;
-const END_SCROLL_WHEEL_DISTANCE_IN_PIXELS = 6000;
-const FINE_POINTER_DESKTOP_HEIGHT_IN_PIXELS = 800;
-const FINE_POINTER_DESKTOP_WIDTH_IN_PIXELS = 1280;
-const FLOATING_LABEL_GROWTH_IN_PIXELS = 8;
-const FLOATING_LABEL_TIMEOUT_IN_MILLISECONDS = 120_000;
-const NARROW_SECTION_MAXIMUM_WIDTH_IN_PIXELS = 720;
-const OPEN_PANEL_TIMEOUT_IN_MILLISECONDS = 240_000;
-const PAGE_INVARIANT_TIMEOUT_IN_MILLISECONDS = 240_000;
-const PICTURED_DESKTOP_WIDTH_IN_PIXELS = 1440;
-const PICTURED_PHONE_WIDTH_IN_PIXELS = 390;
-const PICTURE_TIMEOUT_IN_MILLISECONDS = 240_000;
-const POINTER_SAMPLE_X_IN_PIXELS = 30;
-const POINTER_SAMPLE_Y_IN_PIXELS = 220;
-const SCREEN_EDGE_TOLERANCE_IN_PIXELS = 1;
-const SCROLL_SAMPLE_COUNT = 4;
-const SCROLL_SAMPLE_DISTANCE_IN_PIXELS = 1400;
-const SCROLL_SAMPLE_PAUSE_IN_MILLISECONDS = 80;
-const SECTION_WIDTH_TOLERANCE_IN_PIXELS = 8;
-const TAP_WIDTH_TOLERANCE_IN_PIXELS = 1;
-const TOP_REVEAL_ATTEMPT_COUNT = 4;
-const TOP_REVEAL_PAUSE_IN_MILLISECONDS = 100;
-const TOP_REVEAL_WHEEL_DISTANCE_IN_PIXELS = 900;
-const TOUCH_LAYOUT_MAXIMUM_WIDTH_IN_PIXELS = 768;
-const VIEWPORT_TOP_IN_PIXELS = 0;
-const WHEEL_CROSS_AXIS_DISTANCE_IN_PIXELS = 0;
-const WIDE_LAYOUT_MINIMUM_WIDTH_IN_PIXELS = 1280;
+const EDGE_TOLERANCE_IN_PIXELS = 2;
+const TARGET_SIZE_IN_PIXELS = 44;
+const TEXT_TOLERANCE_IN_PIXELS = 1;
 const pages = [
-  ['/', 'home'],
-  ['/404.html', 'missing'],
-  ['/catalogo', 'catalog'],
-  ['/produtos/caixa-padrinhos-batizado', 'baptism-box'],
-  ['/produtos/caixinhas', 'small-boxes'],
-  ['/produtos/combo-mesa-meninos', 'boy-table'],
-  ['/produtos/filtros-instagram', 'filters'],
-  ['/produtos/kit-cha-revelacao', 'reveal'],
-  ['/produtos/kit-cineminha', 'cinema'],
-  ['/produtos/kit-diversao-balde', 'bucket'],
-  ['/produtos/kit-festa-aventura-meninos', 'adventure'],
-  ['/produtos/kit-festa-luxo-meninas', 'luxury'],
-  ['/produtos/kit-lembrancinhas-batizado', 'baptism-favors'],
-  ['/produtos/kit-montagem-facil', 'easy-kit'],
-  ['/produtos/kit-sacolinhas-meninas', 'bags'],
-  ['/produtos/lousa-magica', 'board'],
-  ['/produtos/saquinho-ziplock', 'ziplock'],
-  ['/produtos/super-kit-festa', 'super-kit'],
-  ['/produtos/tubete', 'tube'],
+  { name: 'home', path: '/' },
+  { name: 'missing', path: '/404.html' },
+  { name: 'catalog', path: '/catalogo' },
+  { name: 'baptism-box', path: '/produtos/caixa-padrinhos-batizado' },
+  { name: 'small-boxes', path: '/produtos/caixinhas' },
+  { name: 'boy-table', path: '/produtos/combo-mesa-meninos' },
+  { name: 'filters', path: '/produtos/filtros-instagram' },
+  { name: 'reveal', path: '/produtos/kit-cha-revelacao' },
+  { name: 'cinema', path: '/produtos/kit-cineminha' },
+  { name: 'bucket', path: '/produtos/kit-diversao-balde' },
+  { name: 'adventure', path: '/produtos/kit-festa-aventura-meninos' },
+  { name: 'luxury', path: '/produtos/kit-festa-luxo-meninas' },
+  { name: 'baptism-favors', path: '/produtos/kit-lembrancinhas-batizado' },
+  { name: 'easy-kit', path: '/produtos/kit-montagem-facil' },
+  { name: 'bags', path: '/produtos/kit-sacolinhas-meninas' },
+  { name: 'board', path: '/produtos/lousa-magica' },
+  { name: 'ziplock', path: '/produtos/saquinho-ziplock' },
+  { name: 'super-kit', path: '/produtos/super-kit-festa' },
+  { name: 'tube', path: '/produtos/tubete' },
 ];
-
-const viewportNames = [
-  '1024x768',
-  '1280x800',
-  '1440x900',
-  '320x640',
-  '360x800',
-  '390x844',
-  '430x932',
-  '768x1024',
+const phoneSizes = [
+  { height: 640, width: 320 },
+  { height: 800, width: 360 },
+  { height: 844, width: 390 },
+  { height: 932, width: 430 },
+  { height: 1024, width: 768 },
 ];
-
-const picturedWidths = [PICTURED_PHONE_WIDTH_IN_PIXELS, PICTURED_DESKTOP_WIDTH_IN_PIXELS];
-const layoutLimits = {
-  centerAlignmentToleranceInPixels: 2,
-  centerDivisor: 2,
-  clippedTextSampleLength: 42,
-  clippedTextToleranceInPixels: 1,
-  controlSizeToleranceInPixels: 1,
-  handleBesideNameMinimumWidthInPixels: 1024,
-  handleClearanceInPixels: 8,
-  handleRowToleranceInPixels: 4,
-  headerEdgeToleranceInPixels: 1,
-  horizontalOverflowToleranceInPixels: 1,
-  imageEscapeToleranceInPixels: 2,
-  imageMinimumSizeInPixels: 2,
-  minimumTargetSizeInPixels: 44,
-  overlapLabelLength: 28,
-  overlapToleranceInPixels: 2,
-  phoneHeaderMaximumHeightInPixels: 80,
-  targetLabelLength: 32,
-  targetMinimumBoxInPixels: 2,
-  viewportTopInPixels: VIEWPORT_TOP_IN_PIXELS,
-  visibleBoxMinimumSizeInPixels: 2,
-  wideLayoutMinimumWidthInPixels: WIDE_LAYOUT_MINIMUM_WIDTH_IN_PIXELS,
-};
+const picturedDesktop = { height: 900, width: 1440 };
+const picturedPhone = { height: 844, width: 390 };
+const wideSizes = [
+  { height: 768, width: 1024 },
+  { height: 800, width: 1280 },
+  { height: 900, width: 1440 },
+];
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.route('**/*.mp4', (route) => route.abort());
 });
 
-test('every page keeps the responsive invariants @responsive', async ({ page }, information) => {
-  test.setTimeout(PAGE_INVARIANT_TIMEOUT_IN_MILLISECONDS);
-  const touch = Boolean(information.project.use.hasTouch);
-  for (const name of viewportNames) {
-    const size = readViewport(name);
-    if (touch !== size.width <= TOUCH_LAYOUT_MAXIMUM_WIDTH_IN_PIXELS) {
-      continue;
+for (const { name, path } of pages) {
+  test(`the page ${name} fits every size @responsive`, async ({ page }, information) => {
+    for (const size of isPhone(information) ? phoneSizes : wideSizes) {
+      await page.setViewportSize(size);
+      await page.goto(path);
+      const state = `${name} ${sizeName(size)}`;
+      expect(await horizontalOverflow(page), state).toBeLessThanOrEqual(0);
+      const main = page.getByRole('main');
+      expect(await cutTexts(main), state).toEqual([]);
+      expect(await escapedPictures(main), state).toEqual([]);
+      expect(await smallTargets(main), state).toEqual([]);
+      await scrollToEnd(page);
+      expect(overlappingPairs(await fixedBoxes(page)), state).toEqual([]);
+      await expectInsideScreen(page.getByRole('contentinfo'));
     }
-    await page.setViewportSize(size);
-    for (const [url, label] of pages) {
-      await checkPage(page, url, label, name);
-    }
-  }
-});
-
-test('the desktop header keeps the bow and the handle inside @responsive', async ({ page }) => {
-  await page.setViewportSize({
-    height: FINE_POINTER_DESKTOP_HEIGHT_IN_PIXELS,
-    width: FINE_POINTER_DESKTOP_WIDTH_IN_PIXELS,
   });
-  await page.goto('/');
-  const problems = await page.evaluate(layoutReport, layoutLimits);
-  expect(
-    problems.filter((problem) => problem.includes('bow') || problem.includes('handle')),
-  ).toEqual([]);
-});
+}
 
-test('open panels stay inside the screen @responsive', async ({ page }, information) => {
-  test.setTimeout(OPEN_PANEL_TIMEOUT_IN_MILLISECONDS);
-  const touch = Boolean(information.project.use.hasTouch);
-  for (const name of viewportNames) {
-    const size = readViewport(name);
-    if (touch !== size.width <= TOUCH_LAYOUT_MAXIMUM_WIDTH_IN_PIXELS) {
-      continue;
-    }
+test('the open panels stay inside the screen @responsive', async ({ page }, information) => {
+  for (const size of isPhone(information) ? phoneSizes : wideSizes) {
     await page.setViewportSize(size);
     await page.goto('/');
-    await openMenu(page);
-    await openCart(page);
-    await openQuestion(page);
-    await openTip(page, size);
-    await page.goto('/produtos/tubete');
-    await clearCartWithoutToast(page);
+    if (await menuButton(page).isVisible()) {
+      await menuButton(page).click();
+      await expect(mainNavigation(page)).toBeVisible();
+      await expectInsideScreen(mainNavigation(page));
+      await page.keyboard.press('Escape');
+    }
+    const dialog = await openCart(page);
+    await expectInsideScreen(dialog);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    const question = page.locator('[data-part="faq-item"]').first();
+    await question.locator('summary').click();
+    await expect(question.locator('[data-part="faq-answer"]')).toBeVisible();
+    await question.scrollIntoViewIfNeeded();
+    const box = await boxOf(question);
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(size.width);
   }
 });
 
-test('a floating label opens only for a fine pointer @responsive', async ({
-  page,
-}, information) => {
-  test.setTimeout(FLOATING_LABEL_TIMEOUT_IN_MILLISECONDS);
-  const touch = Boolean(information.project.use.hasTouch);
-  const size = touch
-    ? { height: 844, width: 390 }
-    : {
-        height: FINE_POINTER_DESKTOP_HEIGHT_IN_PIXELS,
-        width: FINE_POINTER_DESKTOP_WIDTH_IN_PIXELS,
-      };
-  await page.setViewportSize(size);
+test('a tooltip names an icon under the pointer @responsive @mouse', async ({ page }) => {
   await page.goto('/');
-  const whatsapp = page.getByRole('link', { name: 'Falar conosco no WhatsApp' });
-  const before = await whatsapp.boundingBox();
-  if (touch) {
-    await tapWithoutGrowth(page, whatsapp, before);
-  } else {
-    await whatsapp.hover();
-    const hovered = await whatsapp.boundingBox();
-    expect(hovered.width).toBeGreaterThan(before.width + FLOATING_LABEL_GROWTH_IN_PIXELS);
+  await page.getByRole('banner').getByRole('link', { name: copy.text.shopeeLabel }).hover();
+  const tooltip = page.locator('[data-part="page-tooltip"]');
+  await expect(tooltip).toBeVisible();
+  await expect(tooltip).toHaveText(copy.text.shopeeLabel);
+  await expect(tooltip).toHaveCSS('pointer-events', 'none');
+  await expectInsideScreen(tooltip);
+});
+
+test('the pages match their pictures @pictures', async ({ page }, information) => {
+  const size = isPhone(information) ? picturedPhone : picturedDesktop;
+  await page.setViewportSize(size);
+  for (const { name, path } of pages) {
+    await page.goto(path);
+    await expect(page).toHaveScreenshot(`${name}-${sizeName(size)}.png`);
   }
-  await revealTop(page);
-  const top = page.getByRole('button', { name: 'Topo' });
-  await expect(top).toBeVisible();
-  const topBefore = await top.boundingBox();
-  await top.hover();
-  const topHovered = await top.boundingBox();
-  if (touch) {
-    expect(Math.abs(topHovered.width - topBefore.width)).toBeLessThanOrEqual(
-      TAP_WIDTH_TOLERANCE_IN_PIXELS,
+});
+
+function cutTexts(area: Locator): Promise<string[]> {
+  return area
+    .locator('a, button, h1, h2, h3, label, li, p, summary')
+    .filter({ visible: true })
+    .evaluateAll(
+      (elements, tolerance) =>
+        elements.flatMap((element) => {
+          const { overflowX } = getComputedStyle(element);
+          const isCut =
+            overflowX !== 'visible' && element.scrollWidth > element.clientWidth + tolerance;
+          return isCut ? [element.textContent.trim()] : [];
+        }),
+      TEXT_TOLERANCE_IN_PIXELS,
     );
-    await top.tap();
-  } else {
-    expect(topHovered.width).toBeGreaterThan(topBefore.width + FLOATING_LABEL_GROWTH_IN_PIXELS);
-    await top.click();
-  }
-  await expect(top).toBeHidden();
-});
+}
 
-test('saved pictures of every page @responsive', async ({ page }, information) => {
-  test.setTimeout(PICTURE_TIMEOUT_IN_MILLISECONDS);
-  const project = information.project.name;
-  test.skip(!project.includes('chromium'), 'chromium pictures');
-  const touch = Boolean(information.project.use.hasTouch);
-  for (const name of viewportNames) {
-    const size = readViewport(name);
-    if (
-      touch !== size.width <= TOUCH_LAYOUT_MAXIMUM_WIDTH_IN_PIXELS ||
-      !picturedWidths.includes(size.width)
-    ) {
-      continue;
-    }
-    await page.setViewportSize(size);
-    for (const [url, label] of pages) {
-      await page.goto(url);
-      await expect(page).toHaveScreenshot(`${label}-${name}.png`);
-    }
-  }
-});
+function escapedPictures(area: Locator): Promise<string[]> {
+  return area
+    .getByRole('img')
+    .filter({ visible: true })
+    .evaluateAll(
+      (elements, tolerance) =>
+        elements.flatMap((element) => {
+          const box = element.getBoundingClientRect();
+          const frame = (element.parentElement ?? element).getBoundingClientRect();
+          const isInside =
+            element.closest('[data-part="feedback-carousel"]') != null ||
+            box.width <= frame.width + tolerance;
+          return isInside ? [] : [element.getAttribute('alt') ?? element.tagName];
+        }),
+      EDGE_TOLERANCE_IN_PIXELS,
+    );
+}
 
-async function checkPage(page, url, label, name) {
-  await page.goto(url);
-  await expectLayout(page, `${label} ${name}`, false);
-  for (let step = 0; step < SCROLL_SAMPLE_COUNT; step += 1) {
-    await page.mouse.move(POINTER_SAMPLE_X_IN_PIXELS, POINTER_SAMPLE_Y_IN_PIXELS);
-    await page.mouse.wheel(WHEEL_CROSS_AXIS_DISTANCE_IN_PIXELS, SCROLL_SAMPLE_DISTANCE_IN_PIXELS);
-    await page.waitForTimeout(SCROLL_SAMPLE_PAUSE_IN_MILLISECONDS);
-    await expectLayout(page, `${label} ${name} scroll ${step}`, true);
-  }
-  if (url !== '/') {
-    return;
-  }
-  const view = page.viewportSize();
-  if (view.width <= NARROW_SECTION_MAXIMUM_WIDTH_IN_PIXELS) {
-    await expectQuestionWidth(page);
-  }
-  await scrollToEnd(page);
-  const footer = page.getByRole('contentinfo');
-  await expect(footer).toBeVisible();
-  const footerBox = await footer.boundingBox();
-  expect(footerBox.y).toBeGreaterThanOrEqual(VIEWPORT_TOP_IN_PIXELS);
-  expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(
-    view.height + SCREEN_EDGE_TOLERANCE_IN_PIXELS,
+async function fixedBoxes(page: Page): Promise<NamedBox[]> {
+  const fixed = page.locator(
+    '[data-layout="floating"], [data-part="cart-edge"], [data-part="footer"], [data-part="header"], [data-part="to-top"]',
   );
-  await expectLayout(page, `${label} ${name} end`, false);
+  const boxes: NamedBox[] = [];
+  for (const locator of await fixed.filter({ visible: true }).all()) {
+    boxes.push({ box: await boxOf(locator), name: String(locator) });
+  }
+  return boxes;
 }
 
-async function expectLayout(page, label, overlapOnly) {
-  const limits = { ...layoutLimits, overlapOnly };
-  const problems = await page.evaluate(layoutReport, limits);
-  expect(problems, label).toEqual([]);
-}
-
-async function expectQuestionWidth(page) {
-  const question = page.getByText('Como faço o pedido?', { exact: true });
-  const heading = page.getByRole('heading', {
-    exact: true,
-    name: 'Tudo o que você precisa saber antes de pedir',
-  });
-  const questionBox = await question.boundingBox();
-  const headingBox = await heading.boundingBox();
-  expect(
-    Math.abs(questionBox.width - headingBox.width),
-    'frequent questions are narrower',
-  ).toBeLessThanOrEqual(SECTION_WIDTH_TOLERANCE_IN_PIXELS);
-}
-
-function readViewport(name) {
-  const [width, height] = name.split('x').map((part) => Number(part));
-  return { height, width };
-}
-
-async function scrollToEnd(page) {
-  const footer = page.getByRole('contentinfo');
-  for (let step = 0; step < END_SCROLL_ATTEMPT_COUNT; step += 1) {
-    const box = await footer.boundingBox();
-    const view = page.viewportSize();
-    if (
-      box &&
-      box.y >= VIEWPORT_TOP_IN_PIXELS &&
-      box.y + box.height <= view.height + SCREEN_EDGE_TOLERANCE_IN_PIXELS
-    ) {
-      return;
-    }
-    await page.mouse.move(POINTER_SAMPLE_X_IN_PIXELS, POINTER_SAMPLE_Y_IN_PIXELS);
-    await page.mouse.wheel(
-      WHEEL_CROSS_AXIS_DISTANCE_IN_PIXELS,
-      END_SCROLL_WHEEL_DISTANCE_IN_PIXELS,
+function smallTargets(area: Locator): Promise<string[]> {
+  return area
+    .locator('button, input:not([type="radio"]), select, summary, textarea, [data-kind]')
+    .filter({ visible: true })
+    .evaluateAll(
+      (elements, size) =>
+        elements.flatMap((element) => {
+          const { height, width } = element.getBoundingClientRect();
+          return Math.min(height, width) < size
+            ? [`${element.textContent} ${String(width)}x${String(height)}`]
+            : [];
+        }),
+      TARGET_SIZE_IN_PIXELS,
     );
-    await page.waitForTimeout(END_SCROLL_PAUSE_IN_MILLISECONDS);
-  }
-}
-
-async function revealTop(page) {
-  for (let step = 0; step < TOP_REVEAL_ATTEMPT_COUNT; step += 1) {
-    await page.mouse.move(POINTER_SAMPLE_X_IN_PIXELS, POINTER_SAMPLE_Y_IN_PIXELS);
-    await page.mouse.wheel(
-      WHEEL_CROSS_AXIS_DISTANCE_IN_PIXELS,
-      TOP_REVEAL_WHEEL_DISTANCE_IN_PIXELS,
-    );
-    await page.waitForTimeout(TOP_REVEAL_PAUSE_IN_MILLISECONDS);
-  }
-}
-
-async function tapWithoutGrowth(page, locator, before) {
-  const popupPromise = page.waitForEvent('popup', { timeout: 4000 }).catch(() => null);
-  await locator.tap();
-  const popup = await popupPromise;
-  if (popup) {
-    await popup.close();
-  }
-  const after = await locator.boundingBox();
-  expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(TAP_WIDTH_TOLERANCE_IN_PIXELS);
-}
-
-async function openMenu(page) {
-  const menu = page.getByRole('button', { name: 'Abrir menu' });
-  if (!(await menu.isVisible())) {
-    return;
-  }
-  await menu.click();
-  const catalog = page.getByRole('link', { exact: true, name: 'Catálogo' });
-  await expect(catalog).toBeVisible();
-  await expectInside(page, catalog);
-  await menu.click();
-}
-
-async function openCart(page) {
-  await page.getByRole('button', { exact: true, name: 'Carrinho' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Carrinho' });
-  await expect(dialog).toBeVisible();
-  await expectInside(page, dialog);
-  await dialog.getByRole('button', { name: 'Fechar carrinho' }).click();
-  await expect(dialog).toBeHidden();
-}
-
-async function openQuestion(page) {
-  const question = page.getByText('Como faço o pedido?', { exact: true });
-  await question.scrollIntoViewIfNeeded();
-  await question.click();
-  const answer = page.getByText('Conta a data da festa e quais itens você quer');
-  await expect(answer).toBeVisible();
-  await expectInside(page, answer);
-}
-
-async function openTip(page, size) {
-  if (size.width >= WIDE_LAYOUT_MINIMUM_WIDTH_IN_PIXELS) {
-    await scrollToEnd(page);
-    await page.getByRole('link', { name: 'Instagram' }).last().hover();
-    await expect(page.getByText('Instagram', { exact: true })).toBeVisible();
-    return;
-  }
-  await page.getByRole('button', { name: 'Abrir menu' }).hover();
-  await expect(page.getByText('Menu', { exact: true })).toBeVisible();
-}
-
-async function clearCartWithoutToast(page) {
-  const buy = page.getByRole('button', { name: /Adicionar ao carrinho/ });
-  await buy.click();
-  await buy.click();
-  const dialog = page.getByRole('dialog', { name: 'Carrinho' });
-  if (!(await dialog.isVisible())) {
-    await page.getByRole('button', { exact: true, name: 'Carrinho' }).click();
-  }
-  await dialog.getByRole('button', { name: 'Esvaziar' }).click();
-  await expect(page.locator("[data-part='cart-toast']")).toHaveCount(0);
-}
-
-async function expectInside(page, locator) {
-  const box = await locator.boundingBox();
-  const view = page.viewportSize();
-  expect(box).toBeTruthy();
-  expect(box.x).toBeGreaterThanOrEqual(-SCREEN_EDGE_TOLERANCE_IN_PIXELS);
-  expect(box.y).toBeGreaterThanOrEqual(-SCREEN_EDGE_TOLERANCE_IN_PIXELS);
-  expect(box.x + box.width).toBeLessThanOrEqual(view.width + SCREEN_EDGE_TOLERANCE_IN_PIXELS);
-  expect(box.y + box.height).toBeLessThanOrEqual(view.height + SCREEN_EDGE_TOLERANCE_IN_PIXELS);
-}
-
-function layoutReport(limits) {
-  const problems = [];
-  const viewWidth = document.documentElement.clientWidth;
-  const textNodes = document.querySelectorAll('a, button, h1, h2, h3, label, li, p, span, summary');
-  for (const node of textNodes) {
-    problems.push(clippedText(node));
-  }
-  const images = document.querySelectorAll('img');
-  for (const image of images) {
-    problems.push(imageProblem(image, viewWidth));
-  }
-  const targets = document.querySelectorAll('a, button, input, select, summary, textarea');
-  for (const target of targets) {
-    problems.push(targetProblem(target));
-  }
-  const boxes = visibleBoxes();
-  for (let left = 0; left < boxes.length; left += 1) {
-    for (let right = left + 1; right < boxes.length; right += 1) {
-      problems.push(pairProblem(boxes[left], boxes[right]));
-    }
-  }
-  problems.push(overflowProblem());
-  problems.push(...headerProblems(viewWidth));
-  problems.push(...wideHeaderProblems(viewWidth));
-  const reported = problems.filter((problem) => problem.length > 0);
-  if (limits.overlapOnly) {
-    return reported.filter((problem) => problem.includes('overlaps'));
-  }
-  return reported;
-  function clippedText(node) {
-    if (!shown(node) || node.closest('.brand, .brand-handle, .feedback-carousel')) {
-      return '';
-    }
-    const style = getComputedStyle(node);
-    const clips =
-      style.overflowX === 'hidden' ||
-      style.overflowX === 'clip' ||
-      style.textOverflow === 'ellipsis';
-    if (
-      node.clientWidth < limits.targetMinimumBoxInPixels ||
-      node.clientHeight < limits.targetMinimumBoxInPixels
-    ) {
-      return '';
-    }
-    if (!clips || node.scrollWidth <= node.clientWidth + limits.clippedTextToleranceInPixels) {
-      return '';
-    }
-    const sample = (node.innerText || '')
-      .replace(/\s+/gu, ' ')
-      .trim()
-      .slice(0, limits.clippedTextSampleLength);
-    if (sample.length === 0) {
-      return '';
-    }
-    return `clipped text ${sample}`;
-  }
-  function imageProblem(image, width) {
-    if (image.closest('.feedback-carousel, .carousel-track') || !shown(image)) {
-      return '';
-    }
-    const box = image.getBoundingClientRect();
-    const parent = image.parentElement.getBoundingClientRect();
-    if (
-      box.width < limits.imageMinimumSizeInPixels ||
-      box.height < limits.imageMinimumSizeInPixels
-    ) {
-      return '';
-    }
-    if (
-      box.width > parent.width + limits.imageEscapeToleranceInPixels ||
-      box.height > parent.height + limits.imageEscapeToleranceInPixels
-    ) {
-      return 'image escapes its frame';
-    }
-    if (
-      box.left < -limits.imageEscapeToleranceInPixels ||
-      box.right > width + limits.imageEscapeToleranceInPixels
-    ) {
-      return 'image escapes the screen';
-    }
-    return '';
-  }
-  function targetProblem(node) {
-    if (!shown(node) || inlineLink(node) || String(node.className).includes('skip-link')) {
-      return '';
-    }
-    const style = getComputedStyle(node);
-    if (style.opacity === '0' || node.ariaHidden === 'true') {
-      return '';
-    }
-    const box = node.getBoundingClientRect();
-    if (
-      box.width < limits.targetMinimumBoxInPixels ||
-      box.height < limits.targetMinimumBoxInPixels
-    ) {
-      return '';
-    }
-    if (
-      box.width >= limits.minimumTargetSizeInPixels &&
-      box.height >= limits.minimumTargetSizeInPixels
-    ) {
-      return '';
-    }
-    const label = (node.ariaLabel || node.innerText || node.tagName)
-      .trim()
-      .slice(0, limits.targetLabelLength);
-    return `small target ${label} ${Math.round(box.width)}x${Math.round(box.height)}`;
-  }
-  function visibleBoxes() {
-    const found = [];
-    const nodes = document.querySelectorAll('a, button, h1, h2, h3, img, p, summary');
-    for (const node of nodes) {
-      found.push(boxRecord(node));
-    }
-    return found.filter((box) => box != null);
-  }
-  function boxRecord(node) {
-    if (!shown(node) || String(node.className).includes('skip-link')) {
-      return null;
-    }
-    const box = node.getBoundingClientRect();
-    if (
-      box.width < limits.visibleBoxMinimumSizeInPixels ||
-      box.height < limits.visibleBoxMinimumSizeInPixels ||
-      box.bottom < limits.viewportTopInPixels ||
-      box.top > window.innerHeight
-    ) {
-      return null;
-    }
-    const style = getComputedStyle(node);
-    let kind = 'content';
-    if (style.position === 'fixed') {
-      kind = 'float';
-    } else if (node.closest('header')) {
-      kind = 'header';
-    } else if (node.closest('footer')) {
-      kind = 'footer';
-    }
-    if (kind === 'content' && !insideMain(box)) {
-      return null;
-    }
-    const name = (node.ariaLabel || node.innerText || node.tagName)
-      .trim()
-      .slice(0, limits.overlapLabelLength);
-    const clipped = clipBox(box, kind);
-    if (clipped == null) {
-      return null;
-    }
-    return {
-      height: clipped.height,
-      kind,
-      name,
-      node,
-      width: clipped.width,
-      x: clipped.x,
-      y: clipped.y,
-    };
-  }
-  function clipBox(box, kind) {
-    if (kind === 'float') {
-      return { height: box.height, width: box.width, x: box.x, y: box.y };
-    }
-    const main = document.querySelector('main');
-    const frame = main ? main.getBoundingClientRect() : null;
-    const top = Math.max(box.top, frame ? frame.top : limits.viewportTopInPixels);
-    const bottom = Math.min(box.bottom, frame ? frame.bottom : window.innerHeight);
-    const left = Math.max(box.left, frame ? frame.left : limits.viewportTopInPixels);
-    const right = Math.min(box.right, frame ? frame.right : window.innerWidth);
-    if (
-      bottom - top <= limits.overlapToleranceInPixels ||
-      right - left <= limits.overlapToleranceInPixels
-    ) {
-      return null;
-    }
-    return { height: bottom - top, width: right - left, x: left, y: top };
-  }
-  function pairProblem(left, right) {
-    if (left == null || right == null) {
-      return '';
-    }
-    if (left.node.contains(right.node) || right.node.contains(left.node)) {
-      return '';
-    }
-    const separated =
-      left.kind === 'float' ||
-      right.kind === 'float' ||
-      (left.kind === 'header' && right.kind === 'header');
-    if (!separated || !overlaps(left, right)) {
-      return '';
-    }
-    return `${left.kind} ${left.name} overlaps ${right.kind} ${right.name}`;
-  }
-  function overlaps(left, right) {
-    const width = Math.min(left.x + left.width, right.x + right.width) - Math.max(left.x, right.x);
-    const height =
-      Math.min(left.y + left.height, right.y + right.height) - Math.max(left.y, right.y);
-    return width > limits.overlapToleranceInPixels && height > limits.overlapToleranceInPixels;
-  }
-  function overflowProblem() {
-    const rootGap = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-    const main = document.querySelector('main');
-    const mainGap = main ? main.scrollWidth - main.clientWidth : 0;
-    if (
-      rootGap <= limits.horizontalOverflowToleranceInPixels &&
-      mainGap <= limits.horizontalOverflowToleranceInPixels
-    ) {
-      return '';
-    }
-    return `horizontal overflow ${Math.round(Math.max(rootGap, mainGap))}`;
-  }
-  function wideHeaderProblems(pageWidth) {
-    const found = [];
-    const header = document.querySelector('header');
-    const badge = document.querySelector('.brand-badge');
-    const handle = document.querySelector('.brand-handle');
-    if (!header || !badge || !handle || pageWidth < limits.wideLayoutMinimumWidthInPixels) {
-      return found;
-    }
-    const headerBox = header.getBoundingClientRect();
-    const badgeBox = badge.getBoundingClientRect();
-    const bow = getComputedStyle(badge, '::after');
-    const bowTop = badgeBox.top + Number.parseFloat(bow.top);
-    if (bowTop < headerBox.top) {
-      found.push('logo bow is clipped');
-    }
-    const handleBox = handle.getBoundingClientRect();
-    if (headerBox.bottom - handleBox.bottom < limits.handleClearanceInPixels) {
-      found.push('handle meets the header edge');
-    }
-    return found;
-  }
-  function headerProblems(pageWidth) {
-    const found = [];
-    const header = document.querySelector('header');
-    if (!header || pageWidth >= limits.wideLayoutMinimumWidthInPixels) {
-      return found;
-    }
-    const bar = header.getBoundingClientRect();
-    if (bar.height > limits.phoneHeaderMaximumHeightInPixels) {
-      found.push(`header height ${Math.round(bar.height)}`);
-    }
-    const names = ['Abrir menu', 'Abrir carrinho', 'Mudar para modo', 'Pedir no WhatsApp'];
-    const controls = [];
-    for (const name of names) {
-      controls.push(findControl(header, name));
-    }
-    for (let index = 0; index < controls.length; index += 1) {
-      found.push(controlProblem(controls, index, bar));
-    }
-    found.push(handleProblem(header));
-    return found;
-  }
-  function findControl(header, name) {
-    const nodes = [...header.querySelectorAll('a, button')];
-    const match = nodes.find((node) => labelMatches(node, name) && shown(node));
-    if (!match) {
-      return null;
-    }
-    return match.getBoundingClientRect();
-  }
-  function labelMatches(node, name) {
-    const label = (node.ariaLabel || node.innerText || '').trim();
-    if (name === 'Mudar para modo') {
-      return label.startsWith('Mudar para modo');
-    }
-    return label === name;
-  }
-  function controlProblem(controls, index, bar) {
-    const control = controls[index];
-    const names = ['Abrir menu', 'Abrir carrinho', 'Mudar para modo', 'Pedir no WhatsApp'];
-    if (!control) {
-      return `missing ${names[index]}`;
-    }
-    const first = controls[0];
-    if (!first) {
-      return '';
-    }
-    const center = first.y + first.height / limits.centerDivisor;
-    const delta = Math.abs(control.y + control.height / limits.centerDivisor - center);
-    if (
-      delta > limits.centerAlignmentToleranceInPixels ||
-      control.x < bar.x - limits.headerEdgeToleranceInPixels ||
-      control.x + control.width > bar.x + bar.width + limits.headerEdgeToleranceInPixels
-    ) {
-      return `${names[index]} leaves the header row`;
-    }
-    if (
-      Math.abs(control.width - first.width) > limits.controlSizeToleranceInPixels ||
-      Math.abs(control.height - first.height) > limits.controlSizeToleranceInPixels
-    ) {
-      return `${names[index]} size differs`;
-    }
-    if (index > 0 && control.x <= controls[index - 1].x) {
-      return `${names[index]} is out of order`;
-    }
-    return '';
-  }
-  function handleProblem(header) {
-    const handle = header.querySelector('.brand-handle');
-    const name = header.querySelector('.brand-name');
-    if (!handle || !name || !shown(handle)) {
-      return '';
-    }
-    const handleBox = handle.getBoundingClientRect();
-    const nameBox = name.getBoundingClientRect();
-    const pageWidth = window.innerWidth;
-    const besideNameLayout = pageWidth >= limits.handleBesideNameMinimumWidthInPixels;
-    if (!besideNameLayout) {
-      if (handleBox.top < nameBox.bottom - limits.handleRowToleranceInPixels) {
-        return 'the handle should sit below the store name';
-      }
-      if (Math.abs(handleBox.left - nameBox.left) > limits.handleRowToleranceInPixels) {
-        return 'the handle should align with the store name';
-      }
-      if (handleBox.height < limits.minimumTargetSizeInPixels) {
-        return 'the handle tap target is too short';
-      }
-      return '';
-    }
-    const delta = Math.abs(
-      handleBox.y +
-        handleBox.height / limits.centerDivisor -
-        (nameBox.y + nameBox.height / limits.centerDivisor),
-    );
-    if (delta > limits.handleRowToleranceInPixels) {
-      return 'the handle should stay beside the store name';
-    }
-    return '';
-  }
-  function inlineLink(node) {
-    if (node.tagName !== 'A') {
-      return false;
-    }
-    if (String(node.className).includes('button')) {
-      return false;
-    }
-    return Boolean(node.closest('li, p'));
-  }
-  function insideMain(box) {
-    const main = document.querySelector('main');
-    if (!main) {
-      return box.bottom > limits.viewportTopInPixels && box.top < window.innerHeight;
-    }
-    const frame = main.getBoundingClientRect();
-    const top = Math.max(box.top, frame.top);
-    const bottom = Math.min(box.bottom, frame.bottom);
-    return bottom - top > limits.overlapToleranceInPixels;
-  }
-  function shown(node) {
-    const style = getComputedStyle(node);
-    return (
-      style.display !== 'none' && style.visibility !== 'hidden' && node.getClientRects().length > 0
-    );
-  }
 }

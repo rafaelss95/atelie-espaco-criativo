@@ -1,0 +1,20 @@
+import type { ViewportSize } from '@playwright/test';
+
+const DESKTOP_HEIGHT_IN_PIXELS = 800;
+const PHONE_HEIGHT_IN_PIXELS = 844;
+export const desktopViewport = { height: DESKTOP_HEIGHT_IN_PIXELS, width: 1280 };
+export const laptopViewport = { height: DESKTOP_HEIGHT_IN_PIXELS, width: 1024 };
+export const narrowPhoneViewport = { height: PHONE_HEIGHT_IN_PIXELS, width: 320 };
+export const phoneViewport = { height: PHONE_HEIGHT_IN_PIXELS, width: 390 };
+
+export function isPhone(run: TestRun): boolean {
+  return run.project.use.hasTouch === true;
+}
+
+export function sizeName(size: ViewportSize): string {
+  return `${String(size.width)}x${String(size.height)}`;
+}
+
+type TestProject = { use: TouchSettings };
+type TestRun = { project: TestProject };
+type TouchSettings = { hasTouch?: boolean | undefined };
