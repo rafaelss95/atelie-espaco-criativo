@@ -1,7 +1,7 @@
 enum PreviewAccent {
   BAPTISM = 'var(--color-accent-baptism)',
   BOYS = 'var(--color-accent-boys)',
-  DEFAULT = 'var(--color-accent)',
+  DEFAULT = 'var(--color-accent-pinned)',
   GIRLS = 'var(--color-accent-girls)',
 }
 

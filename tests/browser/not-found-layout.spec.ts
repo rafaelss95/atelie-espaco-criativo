@@ -21,9 +21,13 @@ test('the missing page centers its content and keeps the header and the footer',
   );
   const catalog = main.getByRole('link', { name: copy.text.viewCatalogLink });
   await expect(catalog).toHaveCSS('background-image', /linear-gradient/u);
-  const picture = await boxOf(main.getByRole('img', { name: copy.text.notFoundIllustrationAlt }));
-  const last = await boxOf(catalog);
-  const content = { ...picture, height: last.y + last.height - picture.y };
-  const drift = centerOf(content).top - centerOf(await boxOf(main)).top;
-  expect(Math.abs(drift)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
+  const picture = main.getByRole('img', { name: copy.text.notFoundIllustrationAlt });
+  await expect
+    .poll(async () => {
+      const top = await boxOf(picture);
+      const last = await boxOf(catalog);
+      const content = { ...top, height: last.y + last.height - top.y };
+      return Math.abs(centerOf(content).top - centerOf(await boxOf(main)).top);
+    })
+    .toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
 });
