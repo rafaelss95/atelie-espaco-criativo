@@ -1,0 +1,119 @@
+<svg
+  aria-hidden="true"
+  class="process-step-icon"
+  data-icon="shipping"
+  fill="none"
+  viewBox="0 0 64 64"
+>
+  <path
+    class="ship-step-icon-trail"
+    d="M8 45h48"
+    data-part="shipping-trail"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-width="3"
+  />
+  <g class="ship-step-icon-vehicle" data-part="shipping-vehicle">
+    <path
+      d="M10 29h28v16H10zM38 34h10l7 7v4H38z"
+      fill="var(--color-fixed-white)"
+      stroke="currentColor"
+      stroke-linejoin="round"
+      stroke-width="3"
+    />
+    <path
+      d="M42 35v6h9"
+      stroke="currentColor"
+      stroke-linejoin="round"
+      stroke-width="2.5"
+    />
+    <circle
+      class="ship-step-icon-wheel"
+      cx="20"
+      cy="47"
+      data-part="shipping-wheel"
+      fill="var(--process-icon-background)"
+      r="4"
+      stroke="currentColor"
+      stroke-width="3"
+    />
+    <circle
+      class="ship-step-icon-wheel"
+      cx="46"
+      cy="47"
+      data-part="shipping-wheel"
+      fill="var(--process-icon-background)"
+      r="4"
+      stroke="currentColor"
+      stroke-width="3"
+    />
+    <path
+      d="M20 29v-6h10v6"
+      stroke="var(--process-icon-mark)"
+      stroke-linejoin="round"
+      stroke-width="3"
+    />
+  </g>
+</svg>
+<style>
+  .ship-step-icon-trail {
+    stroke-dasharray: 4 7;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: process-shipping-trail var(--duration-3800) ease-in-out
+        infinite;
+    }
+  }
+
+  .ship-step-icon-vehicle {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: process-shipping-vehicle var(--duration-3800) ease-in-out
+        infinite;
+    }
+  }
+
+  .ship-step-icon-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: process-shipping-wheels var(--duration-3800) linear infinite;
+    }
+  }
+
+  @keyframes process-shipping-trail {
+    0%,
+    12%,
+    100% {
+      stroke-dashoffset: 22;
+    }
+
+    50%,
+    78% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes process-shipping-vehicle {
+    0%,
+    12%,
+    100% {
+      transform: translateX(-0.25rem);
+    }
+
+    50%,
+    78% {
+      transform: translateX(0.5rem);
+    }
+  }
+
+  @keyframes process-shipping-wheels {
+    from {
+      transform: rotate(0);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

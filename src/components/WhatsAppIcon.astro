@@ -7,7 +7,7 @@ const { size = IconSize.MEDIUM } = Astro.props as Properties;
 ---
 <svg
   aria-hidden="true"
-  class="whatsapp-icon"
+  class="icon"
   data-size={size}
   focusable="false"
   viewBox="0 0 24 24"
@@ -17,21 +17,3 @@ const { size = IconSize.MEDIUM } = Astro.props as Properties;
     fill="currentColor"
   ></path>
 </svg>
-<style>
-  .whatsapp-icon {
-    display: block;
-    flex: none;
-    height: 1.25rem;
-    width: 1.25rem;
-  }
-
-  .whatsapp-icon[data-size='large'] {
-    height: 1.625rem;
-    width: 1.625rem;
-  }
-
-  .whatsapp-icon[data-size='small'] {
-    height: 1rem;
-    width: 1rem;
-  }
-</style>

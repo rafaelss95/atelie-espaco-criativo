@@ -1,0 +1,101 @@
+---
+import { copy } from '#source/copy.ts';
+---
+<div class="cart-quantity">
+  <button
+    aria-label={copy.text.cartDecreasePiecesLabel}
+    class="cart-quantity-button lift"
+    data-action="decrease"
+    data-tooltip={copy.text.cartDecreasePiecesTooltip}
+    type="button"
+  >
+    −
+  </button>
+  <span class="cart-quantity-value" data-part="cart-quantity-value"></span>
+  <button
+    aria-label={copy.text.cartIncreasePiecesLabel}
+    class="cart-quantity-button lift"
+    data-action="increase"
+    data-tooltip={copy.text.cartIncreasePiecesTooltip}
+    type="button"
+  >
+    +
+  </button>
+</div>
+<style>
+  .cart-quantity {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--space-6);
+    grid-area: quantity;
+  }
+
+  .cart-quantity-button {
+    background: var(--color-surface-rose);
+    border: 0.0625rem solid var(--color-control-border);
+    border-radius: 50%;
+    color: var(--color-text-accent-strong);
+    font-size: var(--font-size-16);
+    font-weight: 900;
+    height: 2rem;
+    padding: 0;
+    width: 2rem;
+  }
+
+  .cart-quantity-button:disabled {
+    opacity: 0.4;
+  }
+
+  .cart-quantity-value {
+    display: inline-block;
+    font-weight: 900;
+    min-width: 1.4rem;
+    text-align: center;
+  }
+
+  .cart-quantity-value[data-down] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cart-quantity-down var(--duration-350) var(--ease-spring);
+    }
+  }
+
+  .cart-quantity-value[data-up] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cart-quantity-up var(--duration-350) var(--ease-spring);
+    }
+  }
+
+  @keyframes cart-quantity-down {
+    0% {
+      opacity: 0.25;
+      transform: translateY(-0.4375rem);
+    }
+
+    58% {
+      opacity: 1;
+      transform: translateY(0.1875rem);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes cart-quantity-up {
+    0% {
+      opacity: 0.25;
+      transform: translateY(0.4375rem);
+    }
+
+    58% {
+      opacity: 1;
+      transform: translateY(-0.1875rem);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

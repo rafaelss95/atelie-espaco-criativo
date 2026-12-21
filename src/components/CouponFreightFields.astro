@@ -1,47 +1,50 @@
 ---
 import FieldActionRow from '#components/FieldActionRow.astro';
 import FreightForm from '#components/FreightForm.astro';
-import {
-  FieldActionRowActionType,
-  FieldActionRowField,
-  FieldActionRowScope,
-} from '#source/field-action-row.ts';
+import StatusMessage from '#components/StatusMessage.astro';
+import { ButtonType } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
+import type { FieldActionRowScope } from '#source/field-action-row.ts';
 
-type Properties = { scope: FieldActionRowScope };
+type CouponFreightFieldsProperties = { scope: FieldActionRowScope };
 
-const { scope } = Astro.props as Properties;
-const scopeLabel = scope === FieldActionRowScope.CART ? 'cart' : 'page';
-const freightResultId =
-  scope === FieldActionRowScope.CART ? 'freight-result' : 'freight-page-result';
+const { scope } = Astro.props as CouponFreightFieldsProperties;
 ---
 <div
   class="coupon-freight-fields"
   data-part="checkout-fields"
-  data-scope={scopeLabel}
+  data-scope={scope}
 >
-  <span aria-describedby={freightResultId} hidden=""></span>
   <FieldActionRow
-    actionDescribedBy={`${scopeLabel}-coupon-reason`}
-    actionDisabledReason={copy.text.enterCouponToApplyToast}
-    actionLabel={copy.text.applyCouponButton}
-    actionType={FieldActionRowActionType.BUTTON}
-    field={FieldActionRowField.COUPON}
-    scope={scope}
-  />
-  <FreightForm resultId={freightResultId} scope={scope} />
-  <slot />
+    actionPart="coupon-button"
+    actionType={ButtonType.BUTTON}
+    disabledReason={copy.text.enterCouponToApplyToast}
+    label={copy.text.couponLabel}
+    part="coupon-row"
+    reasonId={`${scope}-coupon-reason`}
+  >
+    <input
+      aria-label={copy.text.couponLabel}
+      autocomplete="off"
+      class="coupon-freight-fields-code"
+      data-part="coupon-input"
+      maxlength={24}
+      placeholder={copy.text.couponFloatingPlaceholder}
+      type="text"
+    />
+    <Fragment slot="action">{copy.text.applyCouponButton}</Fragment>
+  </FieldActionRow>
+  <StatusMessage part="coupon-status" />
+  <FreightForm scope={scope} />
 </div>
 <style>
   .coupon-freight-fields {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
-    min-width: 0;
+    gap: var(--space-6);
   }
 
-  .coupon-freight-fields[data-scope='page'] {
-    grid-area: coupon;
-    width: 100%;
+  .coupon-freight-fields-code {
+    text-transform: uppercase;
   }
 </style>

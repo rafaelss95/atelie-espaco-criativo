@@ -2,7 +2,7 @@
 type Properties = { kind: string };
 const { kind } = Astro.props as Properties;
 ---
-<svg aria-hidden="true" class="catalog-filter-icon" viewBox="0 0 18 18">
+<svg aria-hidden="true" class="icon" viewBox="0 0 18 18">
   {kind === 'todos' && (
     <>
       <rect
@@ -131,11 +131,3 @@ const { kind } = Astro.props as Properties;
     </>
   )}
 </svg>
-<style>
-  .catalog-filter-icon {
-    display: block;
-    flex: none;
-    height: 1.125rem;
-    width: 1.125rem;
-  }
-</style>

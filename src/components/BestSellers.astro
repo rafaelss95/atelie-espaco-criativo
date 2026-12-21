@@ -1,0 +1,73 @@
+---
+import BestSellerLink from '#components/BestSellerLink.astro';
+import Button from '#components/Button.astro';
+import Card from '#components/Card.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import StarIcon from '#components/StarIcon.astro';
+import { ButtonKind, ButtonLayout } from '#source/button.ts';
+import { CardVariant } from '#source/card.ts';
+import { copy } from '#source/copy.ts';
+import { SectionHeadingVariant } from '#source/section-heading-variant.ts';
+---
+<Card
+  ariaLabel={copy.text.bestSellingProductsHeading}
+  variant={CardVariant.HERO}
+>
+  <figure
+    aria-label={copy.text.kitsInMotionSectionLabel}
+    class="best-sellers-motion"
+    data-part="hero-motion"
+  >
+    <video
+      class="best-sellers-video"
+      height="480"
+      loop=""
+      muted=""
+      playsinline=""
+      poster="/assets/hero-kits-poster.svg"
+      preload="auto"
+      width="960"
+    >
+      <source src="/assets/hero-kits.mp4" type="video/mp4" />
+    </video>
+  </figure>
+  <SectionHeading
+    heading={copy.text.partyFavoritesHeading}
+    icon={StarIcon}
+    label={copy.text.bestSellersBadge}
+    variant={SectionHeadingVariant.BEST}
+  />
+  <div class="best-sellers-links">
+    <BestSellerLink isEager />
+    <BestSellerLink />
+  </div>
+  <Button
+    dataKind={ButtonKind.SECONDARY}
+    dataLayout={ButtonLayout.FULL}
+    href="/catalogo"
+  >
+    {copy.text.viewCatalogLinkWithSpace}
+  </Button>
+</Card>
+<style>
+  .best-sellers-links {
+    display: grid;
+    gap: var(--space-10);
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .best-sellers-motion {
+    aspect-ratio: 2 / 1;
+    border: 0.0625rem solid var(--hero-media-border);
+    border-radius: var(--radius-18);
+    box-shadow: var(--hero-media-shadow);
+    overflow: hidden;
+  }
+
+  .best-sellers-video {
+    display: block;
+    height: 100%;
+    object-fit: fill;
+    width: 100%;
+  }
+</style>

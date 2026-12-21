@@ -1,13 +1,16 @@
 import { defineConfig } from 'astro/config';
+import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
 import { HttpStatusCode } from '#source/http-status-code.ts';
 
+const CUSTOM_MEDIA_PATTERN = /@custom-media (?<params>[^;]+);/gu;
 const PRODUCT_PAGES_PATH = '/produtos/';
 const TEMPLATE_PATH = '/produtos/_modelo';
 const errorByApiPath = new Map([
   ['/api/coupons', 'coupon_database_unavailable'],
   ['/api/shipping-quotes', 'shipping_not_configured'],
 ]);
+const screens = readFileSync(new URL('src/styles/screens.css', import.meta.url), 'utf8');
 
 export default defineConfig({
   build: { format: 'file' },
@@ -15,7 +18,21 @@ export default defineConfig({
   site: 'https://atelie.espacocriativo.workers.dev',
   trailingSlash: 'never',
   vite: {
-    css: { postcss: { plugins: [postcssCustomMedia()] } },
+    css: {
+      postcss: {
+        plugins: [
+          {
+            Once(root, { AtRule }) {
+              for (const { groups } of screens.matchAll(CUSTOM_MEDIA_PATTERN)) {
+                root.prepend(new AtRule({ name: 'custom-media', params: groups?.params ?? '' }));
+              }
+            },
+            postcssPlugin: 'shared-screens',
+          },
+          postcssCustomMedia(),
+        ],
+      },
+    },
     plugins: [
       {
         configureServer(server) {

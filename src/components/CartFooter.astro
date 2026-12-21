@@ -1,0 +1,86 @@
+---
+import CouponFreightFields from '#components/CouponFreightFields.astro';
+import DisabledTooltip from '#components/DisabledTooltip.astro';
+import Price from '#components/Price.astro';
+import WhatsAppButton from '#components/WhatsAppButton.astro';
+import { copy } from '#source/copy.ts';
+import {
+  DisabledTooltipLayout,
+  FieldActionRowScope,
+} from '#source/field-action-row.ts';
+import { PriceSize } from '#source/price-size.ts';
+import { whatsappSiteOrderHref } from '#source/store.ts';
+import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
+---
+<div class="cart-footer">
+  <div class="cart-footer-fields">
+    <CouponFreightFields scope={FieldActionRowScope.CART} />
+    <p class="cart-footer-total" data-part="cart-total" hidden>
+      <span>{copy.text.cartTotalLabel}</span>
+      <span class="cart-footer-prices">
+        <Price
+          amount=""
+          isHidden
+          isStruck
+          part="cart-total-line"
+          size={PriceSize.SMALL}
+        />
+        <Price
+          amount=""
+          isEmphasized
+          part="cart-total-pay"
+          size={PriceSize.LARGE}
+        />
+      </span>
+    </p>
+  </div>
+  <DisabledTooltip
+    describedBy="cart-send-reason"
+    layout={DisabledTooltipLayout.FULL}
+    reason={copy.text.nothingInCartToSendToast}
+  >
+    <WhatsAppButton
+      href={whatsappSiteOrderHref()}
+      layout={WhatsAppButtonLayoutType.DOCK}
+      partId="cart-send"
+      slotName="send"
+    />
+  </DisabledTooltip>
+</div>
+<style>
+  .cart-footer {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+  }
+
+  .cart-footer-fields {
+    background: var(--cart-footer-background);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding: var(--space-16) var(--space-18);
+  }
+
+  .cart-footer-prices {
+    align-items: baseline;
+    display: inline-flex;
+    gap: var(--space-10);
+  }
+
+  .cart-footer-total {
+    align-items: baseline;
+    font-size: var(--font-size-16);
+    font-weight: 800;
+    justify-content: space-between;
+    padding: var(--space-6) 0;
+  }
+
+  .cart-footer-total:not([hidden]) {
+    display: flex;
+  }
+
+  .cart-footer-total[hidden] {
+    display: none;
+  }
+</style>

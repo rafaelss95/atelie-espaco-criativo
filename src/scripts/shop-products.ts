@@ -11,17 +11,6 @@ import { getPromotionRulesFromApi } from '#source/promotions.ts';
 
 const CAPITAL_LETTER_PATTERN = /[A-Z]/gu;
 
-enum ProductTheme {
-  BAPTISM = 'baptism',
-  GENDER_REVEAL = 'gender-reveal',
-  KIT = 'kit',
-}
-
-const themeByCategory = new Map([
-  ['batizado', ProductTheme.BAPTISM],
-  ['cha-revelacao', ProductTheme.GENDER_REVEAL],
-]);
-
 export async function hydrateCatalogProducts(shop: Shop): Promise<void> {
   const [products, promotionRules] = await Promise.all([
     getProductsFromApi(),
@@ -59,10 +48,6 @@ function productCard(shop: Shop, product: ProductApiRecord): HTMLElement[] {
   card.id = product.id.replaceAll(CAPITAL_LETTER_PATTERN, (letter) => `-${letter.toLowerCase()}`);
   card.dataset.category = product.categoryId;
   card.dataset.page = product.pagePath;
-  const thumbnail = findPart('product-thumbnail', HTMLElement, card);
-  if (thumbnail != null) {
-    thumbnail.dataset.theme = productTheme(product.categoryId);
-  }
   const image = findPart('product-image', HTMLImageElement, card);
   if (image != null) {
     image.src = assetPath(firstImage.src);
@@ -99,10 +84,6 @@ function productCard(shop: Shop, product: ProductApiRecord): HTMLElement[] {
     writeOfferPrices(shop.state.catalog, offer, product);
   }
   return [card];
-}
-
-function productTheme(categoryId: string): ProductTheme {
-  return themeByCategory.get(categoryId) ?? ProductTheme.KIT;
 }
 
 function showHighlight(highlight: HTMLAnchorElement, product: ProductApiRecord | null): void {

@@ -1,17 +1,22 @@
 ---
-import type { HTMLAttributes } from 'astro/types';
+type SectionProperties = { ariaLabel?: string; id: string; part?: string };
 
-type Props = HTMLAttributes<'section'>;
-
-const { class: className = '', ...attributes } = Astro.props as Props;
+const { ariaLabel, id, part = id } = Astro.props as SectionProperties;
 ---
-<section {...attributes} class={className}>
+<section
+  aria-label={ariaLabel}
+  class="section"
+  data-animate
+  data-part={part}
+  id={id}
+>
   <slot />
 </section>
 <style>
-  section {
+  .section {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-16);
+    padding: var(--space-48) 0;
   }
 </style>

@@ -1,0 +1,62 @@
+---
+import Card from '#components/Card.astro';
+import { CardVariant } from '#source/card.ts';
+
+type ProcessStepProperties = { title: string };
+
+const { title } = Astro.props as ProcessStepProperties;
+---
+<Card isStacked variant={CardVariant.PROCESS}>
+  <span aria-hidden="true" class="process-step-banner">
+    <slot name="icon" />
+  </span>
+  <div class="process-step-copy">
+    <h2 class="process-step-title">{title}</h2>
+    <p>
+      <slot />
+    </p>
+  </div>
+</Card>
+<style>
+  .process-step-banner {
+    align-items: center;
+    background: var(--process-icon-background);
+    border-bottom: 0.0625rem solid var(--process-icon-border);
+    border-top: 0.25rem solid var(--color-rose-500);
+    color: var(--process-icon-color);
+    display: flex;
+    height: 4.75rem;
+    justify-content: center;
+  }
+
+  .process-step-copy {
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    line-height: var(--line-height-cozy);
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-15);
+      padding: var(--space-16) var(--space-20) var(--space-20);
+    }
+
+    @media (--small-screen) {
+      font-size: var(--font-size-14);
+      padding: var(--space-14) var(--space-14) var(--space-16);
+    }
+  }
+
+  .process-step-title {
+    color: var(--color-accent);
+    font-weight: 900;
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-18);
+    }
+
+    @media (--small-screen) {
+      font-size: var(--font-size-16);
+    }
+  }
+</style>

@@ -1,56 +1,51 @@
 ---
 import type { IconComponent } from '#source/icon-component.ts';
 import Pill from '#components/Pill.astro';
-import { HeadingLevel } from '#source/heading-level.ts';
 import { SectionHeadingVariant } from '#source/section-heading-variant.ts';
 
-type Props = {
+type SectionHeadingProperties = {
   heading: string;
-  headingLevel?: HeadingLevel;
-  icon: IconComponent | string;
+  icon: IconComponent;
+  isPageTitle?: boolean;
   label: string;
   variant?: SectionHeadingVariant;
 };
 
 const {
   heading,
-  headingLevel = HeadingLevel.H2,
   icon,
+  isPageTitle = false,
   label,
   variant = SectionHeadingVariant.DEFAULT,
-} = Astro.props;
-const Heading = headingLevel;
+} = Astro.props as SectionHeadingProperties;
 ---
-<div class="section-head" data-reveal-item data-variant={variant}>
+<div class="section-heading" data-reveal-item data-variant={variant}>
   <Pill icon={icon} label={label} />
-  <Heading class="section-title">{heading}</Heading>
+  {isPageTitle ? (
+    <h1 class="section-heading-title">{heading}</h1>
+  ) : (
+    <h2 class="section-heading-title">{heading}</h2>
+  )}
 </div>
 <style>
-  .section-head {
+  .section-heading {
     align-items: flex-start;
     display: flex;
     flex-direction: column;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: flex-start;
-    margin-bottom: 0;
+    gap: var(--space-16);
   }
 
-  .section-title {
-    font-size: clamp(1.625rem, 3.4vw, 2.375rem);
+  .section-heading-title {
+    color: var(--color-text);
     font-weight: 900;
-    line-height: 1.1;
-    margin: 0;
+    line-height: var(--line-height-tight);
   }
 
-  .section-head[data-variant='best'] .section-title {
-    font-size: 1.375rem;
-    line-height: 1.15;
+  .section-heading[data-variant='best'] .section-heading-title {
+    font-size: var(--font-size-22);
   }
 
-  .section-head[data-variant='best'] {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1rem;
+  .section-heading[data-variant='default'] .section-heading-title {
+    font-size: clamp(var(--font-size-26), 3.4vw, var(--font-size-38));
   }
 </style>

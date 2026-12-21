@@ -48,15 +48,15 @@ const promoNowLabel = isPromoActive
 ---
 <p
   aria-live={isCatalogVariant ? undefined : 'polite'}
-  class="price-offer"
-  data-part="price-offer"
+  class="product-price-offer"
   data-base-piece-price={String(resolved.basePriceInReais)}
+  data-part="price-offer"
   data-piece-price={String(piecePriceForDisplay)}
   data-price-variant={variant}
   data-product-id={productId}
 >
   <span
-    class="price-promo-line"
+    class="product-price-offer-promotion"
     data-part="price-promotion-line"
     hidden={!isPromoActive}
   >
@@ -66,78 +66,84 @@ const promoNowLabel = isPromoActive
     <Price amount={promoNowLabel} part="price-promotion-now" />
   </span>
   <span
-    class="price-unit-line"
+    class="product-price-offer-unit"
     data-part="price-unit-line"
     hidden={isPromoActive}
   >
     {unitLine}
   </span>
-  <span class="price-total-line">
-    <span class="price-total-label" data-part="price-total-label">
-      {totalLabel}
-    </span>{' '}
+  <span class="product-price-offer-total">
+    <span data-part="price-total-label">{totalLabel}</span>{' '}
     <Price amount={defaultTotal} part="price-total-amount" />
   </span>
-  <span class="coupon-deal" data-part="coupon-deal" hidden>
+  <span class="product-price-offer-coupon" data-part="coupon-deal" hidden>
     <Price amount="" isStruck part="coupon-deal-was" />
     <Price amount="" isEmphasized part="coupon-deal-now" />
-    <span class="coupon-off" data-part="coupon-deal-discount"></span>
+    <span
+      class="product-price-offer-discount"
+      data-part="coupon-deal-discount"
+    ></span>
   </span>
 </p>
 <style>
-  .coupon-deal {
-    align-items: baseline;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
-    margin: 0.5rem 0 0;
-  }
-
-  .coupon-deal[hidden] {
-    display: none;
-  }
-
-  .coupon-off {
-    color: var(--color-mint-210);
-    font-size: 0.75rem;
-    font-weight: 900;
-  }
-
-  .price-offer {
-    align-items: flex-start;
-    color: var(--color-text);
+  .product-price-offer {
     display: flex;
     flex-direction: column;
-    font-size: 1rem;
     font-weight: 800;
-    gap: 0.125rem;
-    margin: 0;
+    gap: var(--space-2);
+    line-height: var(--line-height-cozy);
     min-width: 0;
   }
 
-  .price-promo-line {
+  .product-price-offer-coupon {
     align-items: baseline;
-    display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: var(--space-12) var(--space-16);
+    padding: var(--space-8) 0 0;
   }
 
-  .price-unit-line {
-    color: var(--color-text);
-    font-size: 1rem;
-    font-weight: 800;
-    line-height: 1.3;
+  .product-price-offer-coupon:not([hidden]),
+  .product-price-offer-promotion:not([hidden]) {
+    display: flex;
   }
 
-  .price-total-line {
+  .product-price-offer-coupon[hidden],
+  .product-price-offer-promotion[hidden] {
+    display: none;
+  }
+
+  .product-price-offer-discount {
+    color: var(--color-text-success);
+    font-size: var(--font-size-12);
+    font-weight: 900;
+  }
+
+  .product-price-offer-promotion {
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .product-price-offer-total {
     align-items: baseline;
     color: var(--color-text-muted);
     display: flex;
     flex-wrap: wrap;
-    font-size: 0.875rem;
-    font-weight: 800;
-    gap: 0.375rem;
-    line-height: 1.3;
-    min-width: 0;
+    gap: var(--space-6);
+  }
+
+  .product-price-offer:not([data-price-variant='catalog']) {
+    font-size: var(--font-size-16);
+  }
+
+  .product-price-offer:not([data-price-variant='catalog'])
+    .product-price-offer-total,
+  .product-price-offer[data-price-variant='catalog'] {
+    font-size: var(--font-size-14);
+  }
+
+  .product-price-offer[data-price-variant='catalog']
+    .product-price-offer-total {
+    font-size: var(--font-size-12);
   }
 </style>

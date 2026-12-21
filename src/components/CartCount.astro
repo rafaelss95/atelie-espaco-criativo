@@ -1,0 +1,35 @@
+<span class="cart-count" data-part="cart-count" hidden>
+  0
+</span>
+<style>
+  .cart-count {
+    align-items: center;
+    background: var(--color-accent-pinned);
+    border-radius: var(--radius-pill);
+    color: var(--color-fixed-white);
+    font-size: var(--font-size-11);
+    font-weight: 900;
+    height: 1.125rem;
+    justify-content: center;
+    line-height: var(--line-height-flat);
+    min-width: 1.125rem;
+    padding: 0 var(--space-4);
+    position: absolute;
+    right: -0.5rem;
+    top: -0.625rem;
+  }
+
+  .cart-count:not([hidden]) {
+    display: flex;
+  }
+
+  .cart-count[data-bump] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cart-badge var(--duration-300) var(--ease-spring);
+    }
+  }
+
+  .cart-count[hidden] {
+    display: none;
+  }
+</style>

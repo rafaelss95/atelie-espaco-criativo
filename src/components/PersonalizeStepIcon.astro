@@ -1,0 +1,81 @@
+<svg
+  aria-hidden="true"
+  class="process-step-icon"
+  data-icon="personalization"
+  fill="none"
+  viewBox="0 0 64 64"
+>
+  <rect
+    height="40"
+    rx="5"
+    stroke="currentColor"
+    stroke-width="3"
+    width="34"
+    x="12"
+    y="12"
+  />
+  <circle cx="22" cy="25" fill="var(--process-icon-mark)" r="4" />
+  <path
+    class="personalize-step-icon-writing"
+    d="M31 23h8M19 36h20M19 43h14"
+    data-part="personalize-writing"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-width="3"
+  />
+  <path
+    class="personalize-step-icon-pen"
+    d="m39 42 13-13 4 4-13 13-6 2z"
+    data-part="personalize-pen"
+    fill="var(--process-icon-lid)"
+    stroke="currentColor"
+    stroke-linejoin="round"
+    stroke-width="2.5"
+  />
+</svg>
+<style>
+  .personalize-step-icon-pen {
+    transform-box: fill-box;
+    transform-origin: 10% 90%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: process-personalize-pen var(--duration-3200) ease-in-out
+        infinite;
+    }
+  }
+
+  .personalize-step-icon-writing {
+    stroke-dasharray: 34;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: process-personalize-write var(--duration-3200) ease-in-out
+        infinite;
+    }
+  }
+
+  @keyframes process-personalize-pen {
+    0%,
+    15%,
+    100% {
+      transform: rotate(-8deg);
+    }
+
+    55%,
+    78% {
+      transform: rotate(4deg);
+    }
+  }
+
+  @keyframes process-personalize-write {
+    0%,
+    15%,
+    100% {
+      stroke-dashoffset: 34;
+    }
+
+    55%,
+    78% {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

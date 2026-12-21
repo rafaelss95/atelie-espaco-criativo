@@ -3,10 +3,14 @@ import { ClientRouter } from 'astro:transitions';
 import PageTooltip from '#components/PageTooltip.astro';
 import { firstPaintScript } from '#shop/shop-storage.ts';
 import { store, storeJsonLd } from '#source/store.ts';
+import '#styles/reset.css';
+import '#styles/scale.css';
+import '#styles/tokens.css';
 import '#styles/main.css';
-import '#styles/card.css';
-import '#styles/cart-open.css';
+import '#styles/icon.css';
+import '#styles/motion.css';
 import '#styles/float-field.css';
+import '#styles/cart-open.css';
 
 type ShopDocumentProperties = {
   canonical: string;

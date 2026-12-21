@@ -2,137 +2,90 @@
 import { Image } from 'astro:assets';
 import Card from '#components/Card.astro';
 import InstagramProfileLink from '#components/InstagramProfileLink.astro';
-import StoryBookIcon from '#components/StoryBookIcon.astro';
+import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import StoryBookIcon from '#components/StoryBookIcon.astro';
+import { CardVariant } from '#source/card.ts';
 import { aboutUsCraftsmanshipParagraph, copy } from '#source/copy.ts';
 import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surface.ts';
 
 const APPLIQUE_DIMENSION_COUNT = 3;
 ---
-<section
-  class="about-section"
-  data-animate
-  data-part="nossa-historia"
-  id="nossa-historia"
->
-  <Card class="about-card">
-    <figure class="about-photo">
-      <Image
-        alt={copy.text.aboutMileneImageAlt}
-        height="1651"
-        loading="lazy"
-        src="/assets/owner.png"
-        width="1440"
-      />
-    </figure>
-    <div class="about-copy" data-animate="left" data-reveal-item>
-      <SectionHeading
-        heading={copy.text.aboutUsStoryHeading}
-        icon={StoryBookIcon}
-        label={copy.text.aboutUsHeading}
-      />
-      <p>
-        {copy.text.aboutUsStoryLeadPrefix}
-        <strong>{copy.text.storeName}</strong>
-        {copy.text.aboutUsStoryLeadBody}
-      </p>
-      <p>
-        {copy.text.aboutUsInstagramLeadPrefix}
-        <InstagramProfileLink surface={InstagramProfileLinkSurface.INLINE}>
-          <strong>{copy.text.instagramHandle}</strong>
-        </InstagramProfileLink>
-        {copy.text.aboutUsInstagramBody}
-      </p>
-      <p>{aboutUsCraftsmanshipParagraph(APPLIQUE_DIMENSION_COUNT)}</p>
+<Section id="nossa-historia">
+  <Card variant={CardVariant.ABOUT}>
+    <div class="about-section-layout">
+      <figure class="about-section-photo">
+        <Image
+          alt={copy.text.aboutMileneImageAlt}
+          class="about-section-picture"
+          height="1651"
+          loading="lazy"
+          src="/assets/owner.png"
+          width="1440"
+        />
+      </figure>
+      <div class="about-section-copy" data-animate="left" data-reveal-item>
+        <SectionHeading
+          heading={copy.text.aboutUsStoryHeading}
+          icon={StoryBookIcon}
+          label={copy.text.aboutUsHeading}
+        />
+        <p>
+          {copy.text.aboutUsStoryLeadPrefix}
+          <strong>{copy.text.storeName}</strong>
+          {copy.text.aboutUsStoryLeadBody}
+        </p>
+        <p>
+          {copy.text.aboutUsInstagramLeadPrefix}
+          <InstagramProfileLink surface={InstagramProfileLinkSurface.INLINE}>
+            <strong>{copy.text.instagramHandle}</strong>
+          </InstagramProfileLink>
+          {copy.text.aboutUsInstagramBody}
+        </p>
+        <p>{aboutUsCraftsmanshipParagraph(APPLIQUE_DIMENSION_COUNT)}</p>
+      </div>
     </div>
   </Card>
-</section>
+</Section>
 <style>
-  .about-section {
-    padding: 3rem 0;
-  }
-
-  .about-card {
-    align-items: stretch;
-    background: var(--about-card-background);
-    border: 0.125rem solid var(--about-card-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-medium);
-    color: var(--about-card-color);
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: minmax(0, 1fr) 20rem;
-    isolation: isolate;
-    overflow: hidden;
-    padding: 1.5rem;
-    position: relative;
-    transition:
-      background-color 0.48s ease,
-      color 0.48s ease,
-      border-color 0.48s ease,
-      box-shadow 0.48s ease,
-      transform 0.95s var(--ease-out-soft);
-  }
-
-  .about-photo {
-    align-self: center;
-    aspect-ratio: 1440 / 1651;
-    background: var(--about-card-background);
-    border-radius: var(--radius-about-photo);
-    height: auto;
-    justify-self: end;
-    margin: 0;
-    max-height: 100%;
-    max-width: 100%;
-    min-height: 0;
-    min-width: 0;
-    order: 2;
-    overflow: hidden;
-    position: relative;
-    width: min(20rem, 100%);
-  }
-
-  .about-photo img {
-    border-radius: var(--radius-about-photo);
-    display: block;
-    height: 100%;
-    object-fit: contain;
-    object-position: center center;
-    position: relative;
-    width: 100%;
-  }
-
-  .about-copy {
-    background: transparent;
-    border-radius: var(--radius-card);
-    box-shadow: none;
-    margin: 0;
-    order: 1;
-    padding: 0 0.25rem;
-    position: relative;
-    width: auto;
-    z-index: 1;
-  }
-
-  .about-copy p {
+  .about-section-copy {
     color: var(--color-text-muted);
-    font-size: 0.96875rem;
-    margin: 0 0 1rem;
+    display: flex;
+    flex-direction: column;
+    font-size: var(--font-size-16);
+    gap: var(--space-16);
+    position: relative;
+    z-index: var(--layer-above);
+
+    @media (--screen-from-60) {
+      padding: 0 var(--space-4);
+    }
+
+    @media (--screen-up-to-60) {
+      padding: var(--space-20);
+    }
   }
 
-  .about-copy p:last-child {
-    margin-bottom: 0;
-  }
+  .about-section-layout {
+    align-items: stretch;
+    display: grid;
+    gap: var(--space-24);
+    isolation: isolate;
+    position: relative;
 
-  @media (max-width: 60rem) {
-    .about-card {
-      background: var(--color-surface);
-      gap: 0;
+    @media (--screen-from-60) {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      padding: var(--space-24);
+    }
+
+    @media (--screen-up-to-60) {
       grid-template-columns: 1fr;
       padding: 0;
     }
+  }
 
-    .about-card::before {
+  .about-section-layout::before {
+    @media (--screen-up-to-60) {
       background: linear-gradient(
         180deg,
         color-mix(in srgb, var(--color-surface) 24%, transparent) 0%,
@@ -144,37 +97,46 @@ const APPLIQUE_DIMENSION_COUNT = 3;
       inset: 0;
       pointer-events: none;
       position: absolute;
-      z-index: 1;
+      z-index: var(--layer-raised);
+    }
+  }
+
+  .about-section-photo {
+    overflow: hidden;
+
+    @media (--screen-from-60) {
+      aspect-ratio: 1440 / 1651;
+      border-radius: var(--radius-about-photo);
+      order: 2;
+      place-self: center end;
+      width: min(20rem, 100%);
     }
 
-    .about-photo {
-      align-self: auto;
+    @media (--screen-up-to-60) {
       aspect-ratio: auto;
-      height: 100%;
-      inset: 0;
-      margin: 0;
-      max-height: none;
-      order: 0;
-      position: absolute;
-      width: 100%;
-      z-index: 0;
-    }
-
-    .about-photo img {
       border-radius: 0;
       height: 100%;
-      object-fit: contain;
-      object-position: right center;
-      opacity: 0.55;
+      inset: 0;
+      order: 0;
+      place-self: stretch;
+      position: absolute;
       width: 100%;
     }
+  }
 
-    .about-copy {
-      margin: 0;
-      order: 0;
-      padding: 1.25rem var(--main-gutter);
-      width: 100%;
-      z-index: 2;
+  .about-section-picture {
+    display: block;
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+
+    @media (--screen-from-60) {
+      object-position: center;
+    }
+
+    @media (--screen-up-to-60) {
+      object-position: right center;
+      opacity: 0.55;
     }
   }
 </style>

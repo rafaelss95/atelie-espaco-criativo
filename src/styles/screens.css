@@ -1,0 +1,10 @@
+@custom-media --large-screen (width >= 80rem);
+@custom-media --medium-screen (width < 80rem);
+@custom-media --screen-from-20 (width > 20rem);
+@custom-media --screen-from-45 (width > 45rem);
+@custom-media --screen-from-50 (width > 50rem);
+@custom-media --screen-from-60 (width > 60rem);
+@custom-media --screen-up-to-20 (width <= 20rem);
+@custom-media --screen-up-to-50 (width <= 50rem);
+@custom-media --screen-up-to-60 (width <= 60rem);
+@custom-media --small-screen (width <= 45rem);

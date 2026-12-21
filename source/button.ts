@@ -5,8 +5,12 @@ export enum ButtonKind {
 }
 
 export enum ButtonLayout {
+  CATALOG = 'catalog',
+  DOCK = 'dock',
   EXPANDED = 'expanded',
+  FIELD_ACTION = 'field-action',
   FLOATING = 'floating',
+  FULL = 'full',
 }
 
 export enum ButtonType {

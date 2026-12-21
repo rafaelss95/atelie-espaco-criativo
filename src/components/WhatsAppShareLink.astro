@@ -1,64 +1,46 @@
 ---
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { copy } from '#source/copy.ts';
-import { IconSize } from '#source/icon-size.ts';
 import { whatsappMeHref } from '#source/store.ts';
-
-type WhatsAppShareLinkProperties = {
-  isProductOrder?: boolean;
-  shareUrl?: string;
-};
-
-const { isProductOrder = false, shareUrl } =
-  Astro.props as WhatsAppShareLinkProperties;
-const label = isProductOrder
-  ? copy.text.orderOnWhatsAppLabel
-  : copy.text.shareButton;
 ---
 <a
-  aria-label={label}
-  class="whatsapp-share-link"
-  data-share={shareUrl}
-  data-part={isProductOrder ? 'product-order-link' : 'share-link'}
-  data-tooltip={label}
+  aria-label={copy.text.orderOnWhatsAppLabel}
+  class="lift whats-app-share-link"
+  data-part="product-order-link"
+  data-tooltip={copy.text.orderOnWhatsAppLabel}
   data-tooltip-position="top"
   href={whatsappMeHref()}
   rel="noopener"
   target="_blank"
 >
-  <WhatsAppIcon size={IconSize.MEDIUM} />
+  <WhatsAppIcon />
 </a>
 <style>
-  .whatsapp-share-link {
+  .whats-app-share-link {
     align-items: center;
     background: var(--color-whatsapp);
     border-radius: 50%;
-    color: var(--color-whatsapp-on-whatsapp);
+    color: var(--color-fixed-white);
     display: inline-flex;
     flex: none;
     height: 2.75rem;
     justify-content: center;
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s var(--ease-spring);
     width: 2.75rem;
   }
 
-  .whatsapp-share-link:hover,
-  .whatsapp-share-link:focus-visible {
+  .whats-app-share-link:focus-visible:hover {
+    @media (hover: none) {
+      opacity: 0.86;
+    }
+  }
+
+  .whats-app-share-link:focus-visible:not(:hover) {
     opacity: 0.86;
-    transform: translateY(-0.1875rem);
   }
 
-  .whatsapp-share-link:focus-visible {
-    outline: 0.1875rem solid var(--color-accent);
-    outline-offset: 0.1875rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .whatsapp-share-link:hover,
-    .whatsapp-share-link:focus-visible {
-      transform: none;
+  .whats-app-share-link:hover {
+    @media (hover: hover) {
+      opacity: 0.86;
     }
   }
 </style>

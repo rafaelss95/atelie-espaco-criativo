@@ -1,0 +1,79 @@
+---
+import DisabledTooltip from '#components/DisabledTooltip.astro';
+import IconButton from '#components/IconButton.astro';
+import { copy } from '#source/copy.ts';
+---
+<div class="cart-head">
+  <h2 class="cart-head-title" id="cart-title">
+    {copy.text.cartLabel}
+  </h2>
+  <DisabledTooltip
+    describedBy="cart-clear-reason"
+    reason={copy.text.nothingToEmptyCartToast}
+  >
+    <button class="cart-head-clear lift" data-part="cart-clear" type="button">
+      {copy.text.emptyCartButton}
+    </button>
+  </DisabledTooltip>
+  <IconButton
+    ariaLabel={copy.text.closeCartAriaLabel}
+    dataPart="cart-close"
+    tooltip={copy.text.closeButton}
+  />
+</div>
+<style>
+  .cart-head {
+    align-items: center;
+    display: flex;
+    gap: var(--space-12);
+    padding: 0 var(--space-18);
+  }
+
+  .cart-head-clear {
+    background: var(--cart-clear-background);
+    border: 0.0625rem solid var(--cart-clear-border);
+    border-radius: var(--radius-pill);
+    color: var(--cart-clear-color);
+    font-size: var(--font-size-13);
+    font-weight: 800;
+    padding: var(--space-8) var(--space-14);
+  }
+
+  .cart-head-clear[aria-disabled='true'] {
+    opacity: 0.45;
+  }
+
+  .cart-head-clear[data-swap] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cart-head-swap var(--duration-300) ease;
+    }
+  }
+
+  .cart-head-title {
+    flex: 1;
+    font-size: var(--font-size-22);
+    font-weight: 900;
+  }
+
+  @keyframes cart-head-swap {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    40% {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+
+    60% {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

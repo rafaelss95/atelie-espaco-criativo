@@ -1,25 +1,47 @@
 ---
-import CouponFieldActionRow from '#components/CouponFieldActionRow.astro';
-import PostalCodeFieldActionRow from '#components/PostalCodeFieldActionRow.astro';
-import {
-  FieldActionRowActionType,
-  FieldActionRowField,
-  FieldActionRowScope,
-} from '#source/field-action-row.ts';
+import Button from '#components/Button.astro';
+import DisabledTooltip from '#components/DisabledTooltip.astro';
+import FloatField from '#components/FloatField.astro';
+import { ButtonKind, ButtonLayout } from '#source/button.ts';
+import type { ButtonType } from '#source/button.ts';
+import { DisabledTooltipLayout } from '#source/field-action-row.ts';
 
 type FieldActionRowProperties = {
-  actionDescribedBy: string;
-  actionDisabledReason: string;
-  actionLabel: string;
-  actionType: FieldActionRowActionType;
-  field: FieldActionRowField;
-  scope: FieldActionRowScope;
+  actionPart: string;
+  actionType: ButtonType;
+  disabledReason: string;
+  label: string;
+  part?: string;
+  reasonId: string;
 };
 
-const properties = Astro.props as FieldActionRowProperties;
-const Row =
-  properties.field === FieldActionRowField.POSTAL_CODE
-    ? PostalCodeFieldActionRow
-    : CouponFieldActionRow;
+const { actionPart, actionType, disabledReason, label, part, reasonId } =
+  Astro.props as FieldActionRowProperties;
 ---
-<Row {...properties} />
+<div class="field-action-row" data-part={part}>
+  <FloatField label={label}>
+    <slot />
+  </FloatField>
+  <DisabledTooltip
+    describedBy={reasonId}
+    layout={DisabledTooltipLayout.FIELD_ACTION}
+    reason={disabledReason}
+  >
+    <Button
+      ariaDescribedBy={reasonId}
+      dataKind={ButtonKind.SECONDARY}
+      dataLayout={ButtonLayout.FIELD_ACTION}
+      dataPart={actionPart}
+      type={actionType}
+    >
+      <slot name="action" />
+    </Button>
+  </DisabledTooltip>
+</div>
+<style>
+  .field-action-row {
+    display: grid;
+    gap: var(--space-10);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+</style>

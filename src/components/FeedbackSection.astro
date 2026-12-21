@@ -19,28 +19,27 @@ type Properties = {
 const { feedbacks, heading, icon, label } = Astro.props as Properties;
 const shownFeedbacks = previewFeedbacks(feedbacks);
 ---
-<Section
-  class="feedback-section"
-  data-animate
-  data-part="feedbacks"
-  id="feedbacks"
->
+<Section id="feedbacks">
   <SectionHeading heading={heading} icon={icon} label={label} />
   <div
     aria-label={heading}
-    class="feedback-carousel"
+    class="feedback-section-carousel"
     data-carousel="feedback"
     data-part="feedback-carousel"
     role="region"
     tabindex="0"
   >
-    <div class="carousel-track" data-looped="1">
-      <div class="carousel-set" data-part="feedback-set">
+    <div class="feedback-section-track" data-looped="1">
+      <div class="feedback-section-set" data-part="feedback-set">
         {shownFeedbacks.map((feedback) => (
           <FeedbackCard feedback={feedback} />
         ))}
       </div>
-      <div aria-hidden="true" class="carousel-set" data-part="feedback-set">
+      <div
+        aria-hidden="true"
+        class="feedback-section-set"
+        data-part="feedback-set"
+      >
         {shownFeedbacks.map((feedback) => (
           <FeedbackCard feedback={feedback} />
         ))}
@@ -52,59 +51,63 @@ const shownFeedbacks = previewFeedbacks(feedbacks);
   </div>
 </Section>
 <style>
-  .feedback-section {
-    max-width: 100%;
-    overflow-x: clip;
-    padding: 3rem 0;
-  }
-
-  .javascript .feedback-section [data-reveal-item] {
-    opacity: 0;
-    transform: translate3d(0, 2.75rem, 0) scale(0.96);
-    transition:
-      opacity 0.7s var(--ease-out-soft),
-      transform 0.7s var(--ease-out-soft),
-      box-shadow 0.35s var(--ease-spring);
-  }
-
-  .javascript .feedback-section [data-reveal-item][data-in] {
-    opacity: 1;
-    transform: none;
-  }
-
-  .feedback-carousel {
-    max-width: 100%;
+  .feedback-section-carousel {
     min-width: 0;
     overflow: hidden;
-    padding-block: 0.5rem 1rem;
+    padding: var(--space-8) 0 var(--space-16);
   }
 
-  .carousel-track {
+  .feedback-section-carousel:focus-within:hover {
+    @media (hover: none) {
+      --feedback-slide-state: paused;
+    }
+  }
+
+  .feedback-section-carousel:focus-within:not(:hover) {
+    --feedback-slide-state: paused;
+  }
+
+  .feedback-section-carousel:hover {
+    @media (hover: hover) {
+      --feedback-slide-state: paused;
+    }
+  }
+
+  .feedback-section-carousel:hover:not(:focus-within) {
+    @media (hover: none) {
+      --feedback-slide-state: running;
+    }
+  }
+
+  .feedback-section-carousel:not(:focus-within, :hover) {
+    --feedback-slide-state: running;
+  }
+
+  .feedback-section-set {
+    display: flex;
+    gap: var(--space-16);
+    padding: 0 var(--space-16) 0 0;
+  }
+
+  .feedback-section-track {
     align-items: flex-start;
-    animation: feedbackMarquee 35.9s linear infinite;
     display: flex;
     min-height: 21rem;
     width: max-content;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: feedback-section-slide var(--duration-35900) linear infinite
+        var(--feedback-slide-state);
+    }
   }
 
-  .carousel-set {
-    display: flex;
-    gap: 1rem;
-    padding-right: 1rem;
-  }
+  @keyframes feedback-section-slide {
+    from {
+      transform: translateX(0);
+    }
 
-  .javascript .carousel-track [data-variant='feedback'] {
-    filter: none;
-    opacity: 1;
-    transform: none;
-  }
-
-  .javascript .carousel-track [data-variant='feedback']:hover {
-    transform: translateY(-0.1875rem);
-  }
-
-  .feedback-carousel:hover .carousel-track,
-  .feedback-carousel:focus-within .carousel-track {
-    animation-play-state: paused;
+    to {
+      transform: translateX(-50%);
+    }
   }
 </style>

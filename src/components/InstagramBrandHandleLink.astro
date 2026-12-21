@@ -10,7 +10,7 @@ const instagramLinkAriaLabel = instagramHandleAriaLabel(
 ---
 <a
   aria-label={instagramLinkAriaLabel}
-  class="brand-handle"
+  class="instagram-brand-handle-link"
   href={store.instagram.url}
   rel="noopener"
   target="_blank"
@@ -18,19 +18,13 @@ const instagramLinkAriaLabel = instagramHandleAriaLabel(
   {instagramHandleLabel}
 </a>
 <style>
-  .brand-handle {
+  .instagram-brand-handle-link {
     color: var(--color-text-accent-strong);
-    display: var(--brand-handle-display, inline-flex);
-    font-size: var(--brand-handle-font-size, 0.6875rem);
+    display: var(--brand-handle-display);
+    font-size: var(--font-size-11);
     font-weight: 800;
     grid-column: 2;
-    grid-row: 2;
-    letter-spacing: 0;
-    line-height: 1.2;
-    margin: 0;
-    max-width: 100%;
-    min-height: 0;
-    min-width: 0;
+    line-height: var(--line-height-snug);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

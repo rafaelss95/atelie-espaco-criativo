@@ -9,20 +9,10 @@ const HOVER_LIFT_IN_PIXELS = 2;
 const POSTER_RATIO_TOLERANCE = 0.01;
 const SIZE_TOLERANCE_IN_PIXELS = 2;
 const processSteps = [
-  { animation: 'process-choose-cursor', icon: 'selection', part: 'selection-cursor', step: 'pick' },
-  {
-    animation: 'process-personalize-write',
-    icon: 'personalization',
-    part: 'personalize-writing',
-    step: 'pen',
-  },
-  { animation: 'process-print-feed', icon: 'production', part: 'production-paper', step: 'make' },
-  {
-    animation: 'process-shipping-vehicle',
-    icon: 'shipping',
-    part: 'shipping-vehicle',
-    step: 'pack',
-  },
+  { animation: 'process-choose-cursor', icon: 'selection', part: 'selection-cursor' },
+  { animation: 'process-personalize-write', icon: 'personalization', part: 'personalize-writing' },
+  { animation: 'process-print-feed', icon: 'production', part: 'production-paper' },
+  { animation: 'process-shipping-vehicle', icon: 'shipping', part: 'shipping-vehicle' },
 ];
 
 test.beforeEach(async ({ page }) => {
@@ -90,9 +80,8 @@ test('the cards share one lift under the pointer @mouse', async ({ page }) => {
 
 test('each step of the process moves on its own', async ({ page }) => {
   await page.goto('/');
-  for (const { animation, icon, part, step } of processSteps) {
-    const picture = page.locator(`[data-step="${step}"] svg`);
-    await expect(picture).toHaveAttribute('data-icon', icon);
+  for (const { animation, icon, part } of processSteps) {
+    const picture = page.locator(`[data-icon="${icon}"]`);
     const moving = picture.locator(`[data-part="${part}"]`);
     await expect(moving).toHaveCSS('animation-name', animation);
     await expect(moving).toHaveCSS('animation-play-state', 'running');

@@ -1,4 +1,0 @@
-[data-animate] [data-reveal-item][data-in].card:hover,
-[data-animate] [data-reveal-item][data-in].card:focus-within {
-  transform: translateY(-0.5rem);
-}

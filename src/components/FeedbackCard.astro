@@ -1,6 +1,6 @@
 ---
 import Card from '#components/Card.astro';
-import { CardContentType, CardVariant } from '#source/card.ts';
+import { CardVariant } from '#source/card.ts';
 import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy.ts';
 import { MAXIMUM_RATING } from '#source/feedback-repository.ts';
 import type { FeedbackRecord } from '#source/feedback-repository.ts';
@@ -9,21 +9,21 @@ type Properties = { feedback: FeedbackRecord };
 
 const { feedback } = Astro.props as Properties;
 ---
-<Card as={CardContentType.ARTICLE} variant={CardVariant.FEEDBACK}>
+<Card variant={CardVariant.FEEDBACK}>
   <div
     aria-label={feedbackRatingAriaLabel(feedback.rating, MAXIMUM_RATING)}
-    class="stars"
+    class="feedback-card-stars"
     data-part="feedback-stars"
     role="img"
   >
     ★★★★★
   </div>
-  <p class="feedback-text" data-part="feedback-text">
+  <p class="feedback-card-text" data-part="feedback-text">
     {feedback.text}
   </p>
-  <div class="client-meta">
+  <div class="feedback-card-client">
     <span data-part="feedback-name">{feedback.name}</span>
-    <span class="client-details" data-part="feedback-details">
+    <span class="feedback-card-details" data-part="feedback-details">
       {feedbackDetails(
         feedback.productName,
         feedback.quantity,
@@ -33,31 +33,27 @@ const { feedback } = Astro.props as Properties;
   </div>
 </Card>
 <style>
-  .client-details {
+  .feedback-card-client {
+    color: var(--color-accent);
+    font-size: var(--font-size-13);
+    font-weight: 800;
+  }
+
+  .feedback-card-details {
     color: var(--color-text-muted);
     display: block;
-    font-size: 0.75rem;
+    font-size: var(--font-size-12);
   }
 
-  .client-meta {
-    color: var(--color-accent);
-    font-size: 0.8125rem;
-    font-weight: 800;
-    margin-top: auto;
-  }
-
-  .feedback-text {
-    color: var(--color-text);
-    flex: 0 0 auto;
-    font-size: 0.90625rem;
-    font-style: italic;
-    margin: 0 0 1rem;
-  }
-
-  .stars {
+  .feedback-card-stars {
     color: var(--feedback-stars-color);
-    font-size: 1.0625rem;
-    letter-spacing: 0.125rem;
-    margin-bottom: 0.625rem;
+    font-size: var(--font-size-17);
+    letter-spacing: var(--letter-spacing-widest);
+  }
+
+  .feedback-card-text {
+    flex: 1;
+    font-size: var(--font-size-15);
+    font-style: italic;
   }
 </style>

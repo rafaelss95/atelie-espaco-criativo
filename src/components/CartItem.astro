@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import CartQuantity from '#components/CartQuantity.astro';
+import Price from '#components/Price.astro';
+import { copy } from '#source/copy.ts';
+import { PriceSize } from '#source/price-size.ts';
+---
+<li class="cart-item" data-part="cart-item">
+  <Image
+    alt=""
+    class="cart-item-picture"
+    data-part="cart-thumbnail"
+    height="76"
+    src="/assets/favicon.svg"
+    width="76"
+  />
+  <div class="cart-item-copy">
+    <strong class="cart-item-title" data-part="cart-item-title"></strong>
+    <span class="cart-item-prices" data-part="cart-prices">
+      <span class="cart-item-unit" data-part="cart-unit"></span>
+      <Price amount="" part="cart-line" size={PriceSize.SMALL} />
+      <Price
+        amount=""
+        isEmphasized
+        isHidden
+        part="cart-pay"
+        size={PriceSize.MEDIUM}
+      />
+    </span>
+    <span data-part="cart-person"></span>
+    <span data-part="cart-notes" hidden>
+      {copy.text.cartMessageWithObservations}
+    </span>
+  </div>
+  <CartQuantity />
+  <button class="cart-item-remove lift" data-action="remove" type="button">
+    {copy.text.cartRemoveItemButton}
+  </button>
+</li>
+<style>
+  .cart-item {
+    align-items: center;
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    display: grid;
+    gap: var(--space-8) var(--space-12);
+    grid-template: 'picture copy quantity' 'picture copy remove' / 4.75rem minmax(
+        0,
+        1fr
+      ) auto;
+    padding: var(--space-12);
+    transition:
+      background-color var(--duration-250) ease,
+      border-color var(--duration-250) ease;
+  }
+
+  .cart-item-copy {
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    font-size: var(--font-size-13);
+    font-weight: 800;
+    gap: var(--space-2);
+    grid-area: copy;
+    min-width: 0;
+  }
+
+  .cart-item-picture {
+    background: var(--color-surface-rose);
+    border-radius: var(--radius-16);
+    display: block;
+    grid-area: picture;
+    height: 4.75rem;
+    object-fit: cover;
+    width: 4.75rem;
+  }
+
+  .cart-item-prices {
+    --price-color: var(--color-text-muted);
+    align-items: baseline;
+    display: grid;
+    gap: var(--space-4) var(--space-12);
+    grid-template-columns: max-content max-content;
+  }
+
+  .cart-item-remove {
+    background: var(--color-surface-rose);
+    border: 0.0625rem solid var(--color-control-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-accent-strong);
+    font-size: var(--font-size-13);
+    font-weight: 900;
+    grid-area: remove;
+    justify-self: end;
+    padding: var(--space-6) var(--space-12);
+  }
+
+  .cart-item-title {
+    color: var(--color-text);
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-snug);
+  }
+
+  .cart-item-unit {
+    grid-column: 1 / -1;
+  }
+
+  .cart-item:hover {
+    @media (hover: hover) {
+      background: var(--color-cart-item-hover);
+      border-color: var(--color-border-hover-pink);
+    }
+
+    @media (hover: none) {
+      background: var(--color-surface);
+    }
+  }
+
+  .cart-item:not(:hover) {
+    background: var(--color-surface);
+  }
+
+  .cart-item[data-in] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cart-item-in var(--duration-450) var(--ease-spring) both;
+    }
+  }
+
+  .cart-item[data-leaving] {
+    pointer-events: none;
+  }
+
+  .cart-item[data-tick] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cart-item-tick var(--duration-450) ease;
+    }
+  }
+
+  @keyframes cart-item-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes cart-item-tick {
+    from {
+      background-color: var(--color-surface-rose);
+    }
+
+    to {
+      background-color: transparent;
+    }
+  }
+</style>

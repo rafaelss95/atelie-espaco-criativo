@@ -1,107 +1,102 @@
 ---
-import { CardContentType, CardVariant } from '#source/card.ts';
+import type { CardVariant } from '#source/card.ts';
 
-type Props = {
-  as?: CardContentType;
-  class?: string;
-  'data-animate'?: string;
-  'data-reveal-item'?: boolean;
-  'data-tone'?: string;
-  href?: string;
-  variant?: CardVariant;
+type CardProperties = {
+  ariaLabel?: string;
+  isStacked?: boolean;
+  variant: CardVariant;
 };
 
-const {
-  as = CardContentType.DIV,
-  class: className = '',
-  href,
-  variant,
-  ...attributes
-} = Astro.props as Props;
+const { ariaLabel, isStacked = false, variant } = Astro.props as CardProperties;
+const Tag = ariaLabel == null ? 'article' : 'section';
 ---
-{as === CardContentType.ARTICLE ? (
-  <article
-    data-variant={variant}
-    {...attributes}
-    class:list={['card', className]}
-  >
-    <slot />
-  </article>
-) : as === CardContentType.SECTION ? (
-  <section
-    data-variant={variant}
-    {...attributes}
-    class:list={['card', className]}
-  >
-    <slot />
-  </section>
-) : as === CardContentType.ANCHOR ? (
-  <a
-    data-variant={variant}
-    {...attributes}
-    class:list={['card', className]}
-    href={href}
-  >
-    <slot />
-  </a>
-) : (
-  <div data-variant={variant} {...attributes} class:list={['card', className]}>
-    <slot />
-  </div>
-)}
+<Tag
+  aria-label={ariaLabel}
+  class="card lift"
+  data-animate={isStacked ? 'stack' : undefined}
+  data-reveal-item={isStacked ? '' : undefined}
+  data-variant={variant}
+>
+  <slot />
+</Tag>
 <style>
   .card {
-    cursor: default;
-    transition: transform 0.95s var(--ease-out-soft);
+    --lift-distance: -0.5rem;
+    border-radius: var(--radius-card);
+    min-width: 0;
+    position: relative;
   }
 
-  .card[href] {
-    cursor: pointer;
-  }
+  .card[data-variant='about'] {
+    border: 0.125rem solid var(--about-card-border);
+    box-shadow: var(--shadow-medium);
+    color: var(--about-card-color);
+    overflow: hidden;
 
-  .card:hover,
-  .card:focus-within {
-    transform: translateY(-0.5rem);
+    @media (--screen-from-60) {
+      background: var(--about-card-background);
+    }
+
+    @media (--screen-up-to-60) {
+      background: var(--color-surface);
+    }
   }
 
   .card[data-variant='feedback'] {
     background: var(--feedback-card-background);
     border: 0.0625rem solid var(--color-border);
-    border-radius: var(--radius-card);
     box-shadow: var(--shadow-small);
-    box-sizing: border-box;
     display: flex;
-    flex: 0 0 20rem;
+    flex: none;
     flex-direction: column;
-    height: 21rem;
-    overflow: visible;
-    padding: 1.625rem;
-    transition:
-      background-color 0.48s ease,
-      color 0.48s ease,
-      border-color 0.48s ease,
-      box-shadow 0.48s ease,
-      transform 0.95s var(--ease-out-soft);
-    width: 20rem;
+    gap: var(--space-12);
+    padding: var(--space-26);
+
+    @media (--screen-from-45) {
+      height: 21rem;
+      width: 20rem;
+    }
+
+    @media (--small-screen) {
+      height: 23rem;
+      width: 16.25rem;
+    }
+  }
+
+  .card[data-variant='hero'] {
+    background: var(--hero-card-background);
+    border: 0.125rem solid var(--hero-card-border);
+    box-shadow: var(--shadow-medium);
+    color: var(--hero-card-color);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    overflow: hidden;
+    padding: var(--space-12);
   }
 
   .card[data-variant='process'] {
-    transition:
-      border-color 0.24s ease,
-      box-shadow 0.24s ease,
-      transform 0.95s var(--ease-out-soft);
+    align-self: start;
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-border);
+    box-shadow: var(--shadow-small);
+    min-height: 12.5rem;
+    overflow: hidden;
   }
 
-  .card[data-variant='process']:hover,
-  .card[data-variant='process']:focus-within {
+  .card[data-variant='process']:focus-within:hover {
+    @media (hover: none) {
+      border-color: var(--color-border-accent-soft);
+    }
+  }
+
+  .card[data-variant='process']:focus-within:not(:hover) {
     border-color: var(--color-border-accent-soft);
   }
 
-  @media (max-width: 47.5rem) {
-    .card[data-variant='feedback'] {
-      flex-basis: 16.25rem;
-      height: 23rem;
-      width: 16.25rem;
+  .card[data-variant='process']:hover {
+    @media (hover: hover) {
+      border-color: var(--color-border-accent-soft);
     }
   }
 </style>

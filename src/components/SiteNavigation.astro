@@ -13,115 +13,134 @@ const catalogActive = catalogIsCurrent ? '' : undefined;
   data-part="site-navigation"
   id="site-navigation"
 >
-  <a aria-current={catalogCurrent} data-active={catalogActive} href="/catalogo">
+  <a
+    aria-current={catalogCurrent}
+    class="site-navigation-link"
+    data-active={catalogActive}
+    href="/catalogo"
+  >
     {copy.text.catalogNavigationLabel}
   </a>
-  <a data-scroll="como-funciona" href="/#como-funciona">
+  <a
+    class="site-navigation-link"
+    data-scroll="como-funciona"
+    href="/#como-funciona"
+  >
     {copy.text.processNavigationLabel}
   </a>
-  <a data-scroll="feedbacks" href="/#feedbacks">
+  <a class="site-navigation-link" data-scroll="feedbacks" href="/#feedbacks">
     {copy.text.feedbacksNavigationLabel}
   </a>
-  <a data-scroll="nossa-historia" href="/#nossa-historia">
+  <a
+    class="site-navigation-link"
+    data-scroll="nossa-historia"
+    href="/#nossa-historia"
+  >
     {copy.text.aboutUsNavigationLabel}
   </a>
-  <a data-scroll="duvidas-frequentes" href="/#duvidas-frequentes">
+  <a
+    class="site-navigation-link"
+    data-scroll="duvidas-frequentes"
+    href="/#duvidas-frequentes"
+  >
     {copy.text.faqNavigationLabel}
   </a>
 </nav>
 <style>
   .site-navigation {
-    align-items: center;
     color: var(--color-text-muted);
     display: flex;
-    flex-wrap: nowrap;
-    font-size: 0.875rem;
+    font-size: var(--font-size-13);
     font-weight: 800;
-    gap: 2rem;
-    white-space: nowrap;
-  }
-
-  .site-navigation a {
-    font-size: 0.8125rem;
-    height: 2rem;
-    letter-spacing: 0.08rem;
-    min-height: 2rem;
-    padding: 0.25rem 0;
-    position: relative;
     text-transform: uppercase;
-    transition: color 0.2s ease;
+
+    @media (--large-screen) {
+      align-items: center;
+      gap: var(--space-24);
+      white-space: nowrap;
+    }
+
+    @media (--medium-screen) {
+      background: var(--color-surface);
+      border: 0.0625rem solid var(--color-border);
+      border-radius: var(--radius-20);
+      box-shadow: var(--shadow-medium);
+      flex-direction: column;
+      gap: var(--space-4);
+      left: 1rem;
+      padding: var(--space-12) var(--space-16);
+      position: absolute;
+      right: 1rem;
+      top: 100%;
+    }
+
+    @media (--medium-screen) and (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--duration-250) ease,
+        transform var(--duration-300) var(--ease-spring),
+        visibility var(--duration-300);
+    }
   }
 
-  .site-navigation a::after {
+  .site-navigation-link {
+    letter-spacing: var(--letter-spacing-widest);
+    position: relative;
+    transition: color var(--duration-200) ease;
+
+    @media (--large-screen) {
+      padding: var(--space-6) 0;
+    }
+
+    @media (--medium-screen) {
+      align-items: center;
+      display: flex;
+      min-height: 2.75rem;
+    }
+  }
+
+  .site-navigation-link::after {
     background: var(--color-accent);
-    border-radius: 6.1875rem;
+    border-radius: var(--radius-pill);
     bottom: 0;
     content: '';
     height: 0.15625rem;
     left: 0;
     position: absolute;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.28s var(--ease-spring);
+    transform: scaleX(var(--link-line-scale));
+    transform-origin: left;
     width: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-300) var(--ease-spring);
+    }
   }
 
-  .site-navigation a:hover,
-  .site-navigation a[data-active] {
+  .site-navigation-link:hover:not([data-active]) {
+    @media (hover: hover) {
+      --link-line-scale: 1;
+      color: var(--color-accent);
+    }
+
+    @media (hover: none) {
+      --link-line-scale: 0;
+    }
+  }
+
+  .site-navigation-link:not(:hover, [data-active]) {
+    --link-line-scale: 0;
+  }
+
+  .site-navigation-link[data-active] {
+    --link-line-scale: 1;
     color: var(--color-accent);
   }
 
-  .site-navigation a:hover::after,
-  .site-navigation a[data-active]::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
-  .site-navigation a:focus-visible {
-    outline-offset: -0.125rem;
-  }
-
-  @media (max-width: 79.9375rem) {
-    .site-navigation {
-      align-items: stretch;
-      background: var(--color-surface);
-      border: 0.0625rem solid var(--color-border);
-      border-radius: 1.25rem;
-      box-shadow: var(--shadow-medium);
-      flex-direction: column;
-      gap: 0.75rem;
-      left: 1rem;
+  .site-navigation:not([data-open]) {
+    @media (--medium-screen) {
       opacity: 0;
-      padding: 1rem;
       pointer-events: none;
-      position: absolute;
-      right: 1rem;
-      top: 100%;
       transform: translateY(-0.625rem);
-      transition:
-        opacity 0.24s ease,
-        transform 0.28s var(--ease-spring),
-        visibility 0.28s;
       visibility: hidden;
-      white-space: normal;
-    }
-
-    .site-navigation[data-open] {
-      opacity: 1;
-      pointer-events: auto;
-      transform: none;
-      visibility: visible;
-    }
-
-    .site-navigation a {
-      align-items: center;
-      border-bottom: 0.0625rem solid var(--color-border);
-      display: flex;
-      min-height: 2rem;
-    }
-
-    .site-navigation a:last-child {
-      border-bottom: 0;
     }
   }
 </style>

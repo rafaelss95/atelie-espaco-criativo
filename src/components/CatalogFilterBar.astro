@@ -1,30 +1,29 @@
 <div
   aria-label={Astro.props['aria-label']}
-  class="filter-bar"
+  class="catalog-filter-bar"
   data-part="filter-bar"
   role="tablist"
 >
   <slot />
 </div>
 <style>
-  .filter-bar {
+  .catalog-filter-bar {
     background: var(--color-surface);
     border: 0.0625rem solid var(--color-border);
-    border-radius: 0.5rem;
-    display: flex;
+    border-radius: var(--radius-8);
     flex-wrap: wrap;
-    gap: 0.625rem;
-    margin-bottom: 1.25rem;
-    padding: 0.75rem 1rem;
+    gap: var(--space-10);
+    padding: var(--space-12) var(--space-16);
     position: sticky;
     top: 0;
-    z-index: 35;
-  }
+    z-index: var(--layer-sticky);
 
-  @media (max-width: 37.4375rem) {
-    .filter-bar {
+    @media (--screen-from-45) {
+      display: flex;
+    }
+
+    @media (--small-screen) {
       display: grid;
-      gap: 0.625rem;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

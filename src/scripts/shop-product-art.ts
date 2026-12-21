@@ -169,7 +169,6 @@ function parsedArt(svgText: string, state: ArtState): SVGSVGElement | null {
   for (const script of art.querySelectorAll('script')) {
     script.remove();
   }
-  art.setAttribute('class', 'product-photo product-art-live');
   art.dataset.part = 'product-art-live';
   art.setAttribute('role', 'img');
   art.setAttribute('overflow', 'hidden');

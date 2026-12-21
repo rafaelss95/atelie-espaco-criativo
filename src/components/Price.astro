@@ -31,47 +31,49 @@ const {
 </span>
 <style>
   .price {
-    color: var(--price-color, var(--color-text));
-    display: inline-block;
-    font: inherit;
     justify-self: start;
-    letter-spacing: 0;
     position: relative;
     white-space: nowrap;
-    width: fit-content;
+  }
+
+  .price:not([data-emphasis], [data-strike]) {
+    color: var(--price-color);
+  }
+
+  .price:not([hidden]) {
+    display: inline-block;
   }
 
   .price[data-emphasis] {
     color: var(--color-text);
     font-weight: 900;
-    line-height: 1;
+    line-height: var(--line-height-flat);
   }
 
   .price[data-emphasis]:not([data-size]) {
-    font-size: 1.125rem;
+    font-size: var(--font-size-18);
   }
 
   .price[data-size='large'] {
-    font-size: 1rem;
+    font-size: var(--font-size-16);
   }
 
   .price[data-size='medium'] {
-    font-size: 0.9375rem;
+    font-size: var(--font-size-15);
   }
 
   .price[data-size='small'] {
-    font-size: 0.75rem;
+    font-size: var(--font-size-12);
   }
 
   .price[data-strike] {
     color: var(--color-accent);
-    line-height: 1;
-    text-decoration: none;
+    line-height: var(--line-height-flat);
   }
 
   .price[data-strike]::after {
-    background: currentColor;
-    border-radius: 6.1875rem;
+    background: currentcolor;
+    border-radius: var(--radius-pill);
     content: '';
     height: 0.125rem;
     left: 0;
@@ -82,6 +84,10 @@ const {
   }
 
   .price[data-strike]:not([data-size]) {
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
+  }
+
+  .price[hidden] {
+    display: none;
   }
 </style>

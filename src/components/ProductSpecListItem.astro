@@ -1,23 +1,16 @@
 ---
-type ProductSpecListItemProperties = { detail: string; label: string };
+type ProductSpecListItemProperties = { label: string; part?: string };
 
-const { detail, label } = Astro.props as ProductSpecListItemProperties;
+const { label, part = 'product-spec-detail' } =
+  Astro.props as ProductSpecListItemProperties;
 ---
 <li>
-  <strong>{label}</strong> <span data-part="product-spec-detail">{detail}</span>
+  <strong class="product-spec-list-item-label">{label}</strong>{' '}
+  <span data-part={part}></span>
 </li>
 <style>
-  li {
-    -webkit-hyphens: none;
-    hyphens: none;
-    line-height: 1.45;
-    margin: 0;
-    overflow-wrap: normal;
-    word-break: normal;
-  }
-
-  strong {
-    color: var(--spec-label, var(--color-text-accent-strong));
+  .product-spec-list-item-label {
+    color: var(--product-specs-strong-color);
     font-weight: 800;
   }
 </style>

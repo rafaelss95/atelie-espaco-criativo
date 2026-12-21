@@ -1,0 +1,73 @@
+<svg
+  aria-hidden="true"
+  class="process-step-icon"
+  data-icon="production"
+  fill="none"
+  viewBox="0 0 64 64"
+>
+  <path
+    d="M19 23V13h26v10M18 42h-5V27a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v15h-5"
+    stroke="currentColor"
+    stroke-linejoin="round"
+    stroke-width="3"
+  />
+  <path
+    class="print-step-icon-paper"
+    d="M19 36h26v15H19z"
+    data-part="production-paper"
+    fill="var(--color-fixed-white)"
+    stroke="currentColor"
+    stroke-linejoin="round"
+    stroke-width="3"
+  />
+  <circle cx="44" cy="29" fill="var(--process-icon-mark)" r="2" />
+  <path
+    class="print-step-icon-lines"
+    d="M25 42h14M25 47h10"
+    data-part="production-print"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-width="2.5"
+  />
+</svg>
+<style>
+  .print-step-icon-lines {
+    stroke-dasharray: 24;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: process-print-mark var(--duration-3600) ease-in-out infinite;
+    }
+  }
+
+  .print-step-icon-paper {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: process-print-feed var(--duration-3600) ease-in-out infinite;
+    }
+  }
+
+  @keyframes process-print-feed {
+    0%,
+    18%,
+    100% {
+      transform: translateY(-0.375rem);
+    }
+
+    44%,
+    76% {
+      transform: translateY(0.25rem);
+    }
+  }
+
+  @keyframes process-print-mark {
+    0%,
+    42%,
+    100% {
+      stroke-dashoffset: 24;
+    }
+
+    70%,
+    82% {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

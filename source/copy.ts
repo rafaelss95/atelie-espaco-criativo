@@ -155,7 +155,6 @@ export const copy = {
     productTemplateTitle: 'Produtos personalizados para festas | Ateliê Espaço Criativo',
     quickOrderWhatsAppGreeting:
       'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.',
-    shareButton: 'Compartilhar',
     shippingNationwideSuffix: ' • Envio para todo o Brasil',
     shopeeLabel: 'Shopee',
     shortcutsHeading: 'Atalhos',
@@ -164,7 +163,6 @@ export const copy = {
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
     unrecognizedPostalCodeMessage: 'Não reconheci esse CEP.',
-    viewCatalogFooter: 'Ver catálogo completo',
     viewCatalogLink: 'Ver catálogo completo',
     viewCatalogLinkWithSpace: 'Ver catálogo completo',
     whatsappWord: 'WhatsApp',
