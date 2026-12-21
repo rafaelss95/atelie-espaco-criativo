@@ -21,7 +21,7 @@ Element.prototype.insertAdjacentHTML = function insertAdjacentHtml(position, htm
 const writeAttribute = Element.prototype.setAttribute;
 Element.prototype.setAttribute = function setElementAttribute(name, value) {
   writeAttribute.call(this, name, value);
-  if (name === "data-tip" || name === "data-tip-position") {
+  if (name === 'data-tip' || name === 'data-tip-position') {
     markTip(this);
   }
 };
@@ -29,24 +29,24 @@ Element.prototype.setAttribute = function setElementAttribute(name, value) {
 const dropAttribute = Element.prototype.removeAttribute;
 Element.prototype.removeAttribute = function removeElementAttribute(name) {
   dropAttribute.call(this, name);
-  if (name === "data-tip" || name === "data-tip-position") {
+  if (name === 'data-tip' || name === 'data-tip-position') {
     markTip(this);
   }
 };
 
 function markTip(element: Element): void {
-  element.toggleAttribute("data-tip-mark", element.hasAttribute("data-tip"));
+  element.toggleAttribute('data-tip-mark', element.hasAttribute('data-tip'));
   element.toggleAttribute(
-    "data-tip-mark-bottom",
-    element.getAttribute("data-tip-position") === "bottom",
+    'data-tip-mark-bottom',
+    element.getAttribute('data-tip-position') === 'bottom',
   );
 }
 
-const innerHtml = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+const innerHtml = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
 if (innerHtml?.set && innerHtml.get) {
   const readInnerHtml = innerHtml.get;
   const writeInnerHtml = innerHtml.set;
-  Object.defineProperty(Element.prototype, "innerHTML", {
+  Object.defineProperty(Element.prototype, 'innerHTML', {
     configurable: true,
     get() {
       return readInnerHtml.call(this);
@@ -64,7 +64,7 @@ function decorateTree(root: ParentNode): void {
   if (root instanceof Element) {
     elements.push(root);
   }
-  elements.push(...root.querySelectorAll("*"));
+  elements.push(...root.querySelectorAll('*'));
   for (const element of elements) {
     markTip(element);
   }

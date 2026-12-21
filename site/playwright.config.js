@@ -1,7 +1,7 @@
-const path = require("node:path");
+const path = require('node:path');
 
-process.chdir(path.join(__dirname, ".."));
-require("tsx/cjs/api").register();
+process.chdir(path.join(__dirname, '..'));
+require('tsx/cjs/api').register();
 
 const DESKTOP_HEIGHT_IN_PIXELS = 800;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
@@ -13,31 +13,31 @@ const SERVER_TIMEOUT_IN_MILLISECONDS = 15_000;
 const TALL_PHONE_HEIGHT_IN_PIXELS = 932;
 const TEST_TIMEOUT_IN_MILLISECONDS = 90_000;
 const WIDE_PHONE_WIDTH_IN_PIXELS = 430;
-const { defineConfig } = require("@playwright/test");
+const { defineConfig } = require('@playwright/test');
 const chromium = {
-  browserName: "chromium",
+  browserName: 'chromium',
   deviceScaleFactor: 1,
-  locale: "pt-BR",
-  timezoneId: "America/Maceio",
+  locale: 'pt-BR',
+  timezoneId: 'America/Maceio',
 };
 
 module.exports = defineConfig({
   expect: {
     toHaveScreenshot: {
-      animations: "disabled",
-      caret: "hide",
+      animations: 'disabled',
+      caret: 'hide',
       maxDiffPixelRatio: SCREENSHOT_DIFF_RATIO,
     },
   },
   fullyParallel: false,
-  outputDir: "./tests/artifacts/videos",
+  outputDir: './tests/artifacts/videos',
   projects: [
     {
       grepInvert: /@responsive/,
-      name: "desktop-light",
+      name: 'desktop-light',
       use: {
         ...chromium,
-        colorScheme: "light",
+        colorScheme: 'light',
         hasTouch: false,
         isMobile: false,
         viewport: { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
@@ -45,10 +45,10 @@ module.exports = defineConfig({
     },
     {
       grepInvert: /@responsive/,
-      name: "desktop-dark",
+      name: 'desktop-dark',
       use: {
         ...chromium,
-        colorScheme: "dark",
+        colorScheme: 'dark',
         hasTouch: false,
         isMobile: false,
         viewport: { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
@@ -56,10 +56,10 @@ module.exports = defineConfig({
     },
     {
       grepInvert: /@responsive/,
-      name: "mobile-light",
+      name: 'mobile-light',
       use: {
         ...chromium,
-        colorScheme: "light",
+        colorScheme: 'light',
         hasTouch: true,
         isMobile: true,
         viewport: { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
@@ -67,10 +67,10 @@ module.exports = defineConfig({
     },
     {
       grepInvert: /@responsive/,
-      name: "mobile-dark",
+      name: 'mobile-dark',
       use: {
         ...chromium,
-        colorScheme: "dark",
+        colorScheme: 'dark',
         hasTouch: true,
         isMobile: true,
         viewport: { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
@@ -80,80 +80,76 @@ module.exports = defineConfig({
     ...responsiveProjects(),
     {
       grep: /@catalog-images/,
-      name: "mobile-webkit-catalog",
+      name: 'mobile-webkit-catalog',
       use: {
-        browserName: "webkit",
-        colorScheme: "dark",
+        browserName: 'webkit',
+        colorScheme: 'dark',
         deviceScaleFactor: 1,
         hasTouch: true,
         isMobile: true,
-        locale: "pt-BR",
-        timezoneId: "America/Maceio",
-        video: "off",
+        locale: 'pt-BR',
+        timezoneId: 'America/Maceio',
+        video: 'off',
         viewport: { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
       },
     },
     {
       grep: /@built-quiet/,
-      name: "built-quiet-desktop-webkit",
+      name: 'built-quiet-desktop-webkit',
       use: {
-        browserName: "webkit",
-        colorScheme: "light",
+        browserName: 'webkit',
+        colorScheme: 'light',
         deviceScaleFactor: 1,
         hasTouch: false,
         isMobile: false,
-        locale: "pt-BR",
-        timezoneId: "America/Maceio",
-        video: "off",
+        locale: 'pt-BR',
+        timezoneId: 'America/Maceio',
+        video: 'off',
         viewport: { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
       },
     },
     {
       grep: /@built-quiet/,
-      name: "built-quiet-mobile-webkit",
+      name: 'built-quiet-mobile-webkit',
       use: {
-        browserName: "webkit",
-        colorScheme: "light",
+        browserName: 'webkit',
+        colorScheme: 'light',
         deviceScaleFactor: 1,
         hasTouch: true,
         isMobile: true,
-        locale: "pt-BR",
-        timezoneId: "America/Maceio",
-        video: "off",
+        locale: 'pt-BR',
+        timezoneId: 'America/Maceio',
+        video: 'off',
         viewport: { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS },
       },
     },
     {
       grep: /@cart-motion|@cart-webkit/,
-      name: "desktop-webkit",
+      name: 'desktop-webkit',
       use: {
-        browserName: "webkit",
-        colorScheme: "light",
+        browserName: 'webkit',
+        colorScheme: 'light',
         deviceScaleFactor: 1,
         hasTouch: false,
         isMobile: false,
-        locale: "pt-BR",
-        timezoneId: "America/Maceio",
-        video: "off",
+        locale: 'pt-BR',
+        timezoneId: 'America/Maceio',
+        video: 'off',
         viewport: { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },
       },
     },
   ],
-  reporter: "list",
+  reporter: 'list',
   retries: 0,
-  snapshotPathTemplate: "{testDir}/artifacts/screenshots/{projectName}/{arg}{ext}",
-  testDir: "./tests",
+  snapshotPathTemplate: '{testDir}/artifacts/screenshots/{projectName}/{arg}{ext}',
+  testDir: './tests',
   timeout: TEST_TIMEOUT_IN_MILLISECONDS,
-  use: {
-    baseURL: "http://127.0.0.1:4173",
-    video: "on",
-    ...chromium,
-  },
+  use: { baseURL: 'http://127.0.0.1:4173', video: 'on', ...chromium },
   webServer: {
-    command: "python3 tests/serve.py",
+    command: 'python3 tests/serve.py',
     reuseExistingServer: false,
     timeout: SERVER_TIMEOUT_IN_MILLISECONDS,
-    url: "http://127.0.0.1:4173",
+    url: 'http://127.0.0.1:4173',
   },
   workers: 1,
 });
@@ -164,8 +160,8 @@ function phoneProjects() {
     [PHONE_WIDTH_IN_PIXELS, PHONE_HEIGHT_IN_PIXELS],
     [WIDE_PHONE_WIDTH_IN_PIXELS, TALL_PHONE_HEIGHT_IN_PIXELS],
   ];
-  const browsers = ["chromium", "webkit"];
-  const colorSchemes = ["dark", "light"];
+  const browsers = ['chromium', 'webkit'];
+  const colorSchemes = ['dark', 'light'];
   const projects = [];
   for (const browserName of browsers) {
     for (const colorScheme of colorSchemes) {
@@ -179,9 +175,9 @@ function phoneProjects() {
             deviceScaleFactor: 1,
             hasTouch: true,
             isMobile: true,
-            locale: "pt-BR",
-            timezoneId: "America/Maceio",
-            video: "off",
+            locale: 'pt-BR',
+            timezoneId: 'America/Maceio',
+            video: 'off',
             viewport: { height, width },
           },
         });
@@ -192,9 +188,9 @@ function phoneProjects() {
 }
 
 function responsiveProjects() {
-  const browsers = ["chromium", "webkit"];
+  const browsers = ['chromium', 'webkit'];
   const projects = [];
-  const themes = ["dark", "light"];
+  const themes = ['dark', 'light'];
   for (const browserName of browsers) {
     for (const colorScheme of themes) {
       projects.push(responsiveProject(browserName, colorScheme, false));
@@ -205,7 +201,7 @@ function responsiveProjects() {
 }
 
 function responsiveProject(browserName, colorScheme, touch) {
-  const kind = touch ? "touch" : "wide";
+  const kind = touch ? 'touch' : 'wide';
   return {
     grep: /@responsive/,
     name: `responsive-${browserName}-${colorScheme}-${kind}`,
@@ -215,9 +211,9 @@ function responsiveProject(browserName, colorScheme, touch) {
       deviceScaleFactor: 1,
       hasTouch: touch,
       isMobile: touch,
-      locale: "pt-BR",
-      timezoneId: "America/Maceio",
-      video: "off",
+      locale: 'pt-BR',
+      timezoneId: 'America/Maceio',
+      video: 'off',
       viewport: touch
         ? { height: PHONE_HEIGHT_IN_PIXELS, width: PHONE_WIDTH_IN_PIXELS }
         : { height: DESKTOP_HEIGHT_IN_PIXELS, width: DESKTOP_WIDTH_IN_PIXELS },

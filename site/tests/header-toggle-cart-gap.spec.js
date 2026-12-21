@@ -1,10 +1,10 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require('@playwright/test');
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const EXTRA_WIDE_DESKTOP_WIDTH_IN_PIXELS = 1920;
 const MINIMUM_EXTRA_GAP_IN_PIXELS = 2;
-const PAGE_PATHS = ["/", "/catalogo"];
+const PAGE_PATHS = ['/', '/catalogo'];
 const PICTURED_DESKTOP_WIDTH_IN_PIXELS = 1440;
-const THEME_MODES = ["dark", "light"];
+const THEME_MODES = ['dark', 'light'];
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const WIDE_DESKTOP_WIDTH_IN_PIXELS = 1680;
 const WIDTHS_IN_PIXELS = [
@@ -17,7 +17,7 @@ const WIDTHS_IN_PIXELS = [
 async function openPage(page, path, mode, width) {
   await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
   await page.addInitScript((theme) => {
-    localStorage.setItem("atelie-theme", theme);
+    localStorage.setItem('atelie-theme', theme);
   }, mode);
   await page.goto(path);
 }
@@ -25,7 +25,7 @@ async function openPage(page, path, mode, width) {
 async function readActionGaps(page) {
   return page.evaluate(() => {
     const visibleRight = (element) => {
-      const label = element.querySelector(".theme-switch-label");
+      const label = element.querySelector('.theme-switch-label');
       if (label != null && label.getClientRects().length > 0) {
         const range = document.createRange();
         range.selectNodeContents(label);
@@ -33,7 +33,7 @@ async function readActionGaps(page) {
       }
       return element.getBoundingClientRect().right;
     };
-    const items = [...document.querySelectorAll(".header .header-actions > *")]
+    const items = [...document.querySelectorAll('.header .header-actions > *')]
       .filter((element) => element.getBoundingClientRect().width > 0)
       .map((element) => ({
         left: element.getBoundingClientRect().left,
@@ -51,7 +51,7 @@ for (const path of PAGE_PATHS) {
     test(`the theme toggle sits further from the cart than the header icons sit from each other on ${path} in ${mode} mode`, async ({
       page,
     }, information) => {
-      test.skip(information.project.name.includes("mobile"), "desktop header only");
+      test.skip(information.project.name.includes('mobile'), 'desktop header only');
       for (const width of WIDTHS_IN_PIXELS) {
         await openPage(page, path, mode, width);
         const gaps = await readActionGaps(page);

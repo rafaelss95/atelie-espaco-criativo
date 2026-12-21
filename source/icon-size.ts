@@ -1,5 +1,5 @@
 export enum IconSize {
-  LARGE = "large",
-  MEDIUM = "medium",
-  SMALL = "small",
+  LARGE = 'large',
+  MEDIUM = 'medium',
+  SMALL = 'small',
 }

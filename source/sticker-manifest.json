@@ -18,71 +18,19 @@
     "teddy"
   ],
   "constantTuples": [
-    {
-      "count": 2,
-      "name": "--sticker-ribbon-01",
-      "value": "#3a2a1e"
-    },
-    {
-      "count": 11,
-      "name": "--sticker-ribbon-02",
-      "value": "#95cbec"
-    },
-    {
-      "count": 16,
-      "name": "--sticker-ribbon-03",
-      "value": "#a9761b"
-    },
-    {
-      "count": 11,
-      "name": "--sticker-ribbon-04",
-      "value": "#bfe3f8"
-    },
-    {
-      "count": 19,
-      "name": "--sticker-ribbon-05",
-      "value": "#e6b559"
-    },
-    {
-      "count": 11,
-      "name": "--sticker-ribbon-06",
-      "value": "#efdfc2"
-    },
-    {
-      "count": 11,
-      "name": "--sticker-ribbon-07",
-      "value": "#eff9ff"
-    },
-    {
-      "count": 2,
-      "name": "--sticker-ribbon-08",
-      "value": "#ffb15a"
-    },
-    {
-      "count": 2,
-      "name": "--sticker-ribbon-09",
-      "value": "#ffe7a8"
-    },
-    {
-      "count": 11,
-      "name": "--sticker-ribbon-10",
-      "value": "#fff"
-    },
-    {
-      "count": 16,
-      "name": "--sticker-ribbon-11",
-      "value": "#fff4cd"
-    },
-    {
-      "count": 1,
-      "name": "--sticker-ribbon-12",
-      "value": "#fff8dc"
-    },
-    {
-      "count": 11,
-      "name": "--sticker-ribbon-13",
-      "value": "#fffefb"
-    }
+    { "count": 2, "name": "--sticker-ribbon-01", "value": "#3a2a1e" },
+    { "count": 11, "name": "--sticker-ribbon-02", "value": "#95cbec" },
+    { "count": 16, "name": "--sticker-ribbon-03", "value": "#a9761b" },
+    { "count": 11, "name": "--sticker-ribbon-04", "value": "#bfe3f8" },
+    { "count": 19, "name": "--sticker-ribbon-05", "value": "#e6b559" },
+    { "count": 11, "name": "--sticker-ribbon-06", "value": "#efdfc2" },
+    { "count": 11, "name": "--sticker-ribbon-07", "value": "#eff9ff" },
+    { "count": 2, "name": "--sticker-ribbon-08", "value": "#ffb15a" },
+    { "count": 2, "name": "--sticker-ribbon-09", "value": "#ffe7a8" },
+    { "count": 11, "name": "--sticker-ribbon-10", "value": "#fff" },
+    { "count": 16, "name": "--sticker-ribbon-11", "value": "#fff4cd" },
+    { "count": 1, "name": "--sticker-ribbon-12", "value": "#fff8dc" },
+    { "count": 11, "name": "--sticker-ribbon-13", "value": "#fffefb" }
   ],
   "varyingTuples": [
     {

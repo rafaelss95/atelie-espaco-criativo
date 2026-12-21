@@ -1,3 +1,3 @@
 export enum ChoiceTone {
-  BOYS = "boys",
+  BOYS = 'boys',
 }

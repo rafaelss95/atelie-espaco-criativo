@@ -1,4 +1,4 @@
-import { resolveProductPrice } from "#source/promotions.ts";
+import { resolveProductPrice } from '#source/promotions.ts';
 
 export function resolvedOfferForProductId(
   productId: string,
@@ -6,13 +6,5 @@ export function resolvedOfferForProductId(
   categoryId: string,
   at: Date = new Date(),
 ) {
-  return resolveProductPrice(
-    {
-      basePriceInReais,
-      categoryId,
-      productId,
-    },
-    [],
-    at,
-  );
+  return resolveProductPrice({ basePriceInReais, categoryId, productId }, [], at);
 }

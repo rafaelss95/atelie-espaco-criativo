@@ -1,23 +1,18 @@
-export type CategoryRecord = {
-  id: string;
-  label: string;
-};
+export type CategoryRecord = { id: string; label: string };
 
-type CategoryApiPayload = {
-  categories?: unknown;
-};
+type CategoryApiPayload = { categories?: unknown };
 
 function isCategoryRecord(value: unknown): value is CategoryRecord {
-  if (typeof value !== "object" || value === null) {
+  if (typeof value !== 'object' || value === null) {
     return false;
   }
   const category = value as Partial<CategoryRecord>;
-  return typeof category.id === "string" && typeof category.label === "string";
+  return typeof category.id === 'string' && typeof category.label === 'string';
 }
 
 export async function getCategoriesFromApi(): Promise<readonly CategoryRecord[]> {
   try {
-    const response = await fetch("/api/categories", { headers: { Accept: "application/json" } });
+    const response = await fetch('/api/categories', { headers: { Accept: 'application/json' } });
     if (!response.ok) {
       return [];
     }

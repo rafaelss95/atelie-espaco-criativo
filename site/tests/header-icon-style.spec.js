@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require('@playwright/test');
 const BOX_TOLERANCE_IN_PIXELS = 1;
 const CENTER_DIVISOR = 2;
 const HOVER_SETTLE_IN_MILLISECONDS = 400;
@@ -6,17 +6,17 @@ const POINTER_RESET_SETTLE_IN_MILLISECONDS = 300;
 const CENTER_TOLERANCE_IN_PIXELS = 1;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const EXPECTED_HEADER_ICON_COUNT = 3;
-const PAGE_PATHS = ["/", "/catalogo"];
+const PAGE_PATHS = ['/', '/catalogo'];
 const PHONE_WIDTH_IN_PIXELS = 390;
-const SHOPEE_TOKEN = "--color-shopee";
-const THEME_MODES = ["dark", "light"];
+const SHOPEE_TOKEN = '--color-shopee';
+const THEME_MODES = ['dark', 'light'];
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
-const WHATSAPP_ICON_TOKEN = "--color-whatsapp-icon";
+const WHATSAPP_ICON_TOKEN = '--color-whatsapp-icon';
 
 async function openPage(page, path, mode, width) {
   await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
   await page.addInitScript((theme) => {
-    localStorage.setItem("atelie-theme", theme);
+    localStorage.setItem('atelie-theme', theme);
   }, mode);
   await page.goto(path);
 }
@@ -24,25 +24,25 @@ async function openPage(page, path, mode, width) {
 async function readHeaderIcons(page) {
   return page.evaluate(
     ({ centerDivisor, shopeeToken, whatsappIconToken }) => {
-      const probe = document.createElement("span");
+      const probe = document.createElement('span');
       document.body.append(probe);
       const tokenColor = (token) => {
         probe.style.color = `var(${token})`;
         return getComputedStyle(probe).color;
       };
-      const icons = [...document.querySelectorAll(".header .header-actions .header-icon-button")]
+      const icons = [...document.querySelectorAll('.header .header-actions .header-icon-button')]
         .filter((element) => element.getBoundingClientRect().width > 0)
         .map((element) => {
           const rect = element.getBoundingClientRect();
           const style = getComputedStyle(element);
-          const svg = element.querySelector("svg");
+          const svg = element.querySelector('svg');
           const svgRect = svg.getBoundingClientRect();
-          const shapes = [...svg.querySelectorAll("circle, path")];
-          let kind = "cart";
-          if (element.matches(".shopee-seal")) {
-            kind = "shopee";
-          } else if (element.matches(".whatsapp-order-icon")) {
-            kind = "whatsapp";
+          const shapes = [...svg.querySelectorAll('circle, path')];
+          let kind = 'cart';
+          if (element.matches('.shopee-seal')) {
+            kind = 'shopee';
+          } else if (element.matches('.whatsapp-order-icon')) {
+            kind = 'whatsapp';
           }
           return {
             background: style.backgroundColor,
@@ -75,16 +75,16 @@ async function readHeaderIcons(page) {
 
 async function readHoverStyle(page, kind) {
   const selector = {
-    cart: ".header .header-actions .cart-toggle",
-    shopee: ".header .header-actions .shopee-seal",
-    whatsapp: ".header .header-actions .whatsapp-order-icon",
+    cart: '.header .header-actions .cart-toggle',
+    shopee: '.header .header-actions .shopee-seal',
+    whatsapp: '.header .header-actions .whatsapp-order-icon',
   }[kind];
   await page.hover(selector);
   await page.waitForTimeout(HOVER_SETTLE_IN_MILLISECONDS);
   const style = await page.evaluate((target) => {
     const element = document.querySelector(target);
     const computed = getComputedStyle(element);
-    const glyph = getComputedStyle(element.querySelector("svg"));
+    const glyph = getComputedStyle(element.querySelector('svg'));
     return {
       background: computed.backgroundColor,
       border: `${computed.borderTopWidth} ${computed.borderTopStyle}`,
@@ -105,7 +105,7 @@ for (const path of PAGE_PATHS) {
     test(`header cart, Shopee and WhatsApp share the outline icon style on ${path} in ${mode} mode`, async ({
       page,
     }, information) => {
-      test.skip(information.project.name.startsWith("mobile"), "desktop header shows WhatsApp");
+      test.skip(information.project.name.startsWith('mobile'), 'desktop header shows WhatsApp');
       await openPage(page, path, mode, DESKTOP_WIDTH_IN_PIXELS);
       const data = await readHeaderIcons(page);
       expect(data.icons).toHaveLength(EXPECTED_HEADER_ICON_COUNT);
@@ -128,18 +128,18 @@ for (const path of PAGE_PATHS) {
           CENTER_TOLERANCE_IN_PIXELS,
         );
         expect(icon.radius, label).toBe(reference.radius);
-        expect(icon.background, label).toBe("rgba(0, 0, 0, 0)");
-        expect(icon.shadow, label).toBe("none");
+        expect(icon.background, label).toBe('rgba(0, 0, 0, 0)');
+        expect(icon.shadow, label).toBe('none');
         expect(icon.strokeWidths.length, label).toBeGreaterThan(0);
         for (const strokeWidth of icon.strokeWidths) {
           expect(strokeWidth, label).toBe(reference.strokeWidths[0]);
         }
         for (const fill of icon.fills) {
-          expect(fill, label).toBe("none");
+          expect(fill, label).toBe('none');
         }
       }
-      const shopee = data.icons.find((icon) => icon.kind === "shopee");
-      const whatsapp = data.icons.find((icon) => icon.kind === "whatsapp");
+      const shopee = data.icons.find((icon) => icon.kind === 'shopee');
+      const whatsapp = data.icons.find((icon) => icon.kind === 'whatsapp');
       for (const stroke of shopee.strokeColors) {
         expect(stroke, `${path} ${mode} shopee stroke`).toBe(data.shopee);
       }
@@ -151,29 +151,29 @@ for (const path of PAGE_PATHS) {
     test(`header cart, Shopee and WhatsApp share the hover style on ${path} in ${mode} mode`, async ({
       page,
     }, information) => {
-      test.skip(information.project.name.startsWith("mobile"), "desktop header shows WhatsApp");
+      test.skip(information.project.name.startsWith('mobile'), 'desktop header shows WhatsApp');
       await openPage(page, path, mode, DESKTOP_WIDTH_IN_PIXELS);
-      const cart = await readHoverStyle(page, "cart");
-      const shopee = await readHoverStyle(page, "shopee");
-      const whatsapp = await readHoverStyle(page, "whatsapp");
+      const cart = await readHoverStyle(page, 'cart');
+      const shopee = await readHoverStyle(page, 'shopee');
+      const whatsapp = await readHoverStyle(page, 'whatsapp');
       expect(shopee, `${path} ${mode} shopee hover`).toEqual(cart);
       expect(whatsapp, `${path} ${mode} whatsapp hover`).toEqual(cart);
-      expect(cart.background, `${path} ${mode} hover background`).not.toBe("rgba(0, 0, 0, 0)");
-      expect(cart.svgOpacity, `${path} ${mode} hover glyph opacity`).toBe("1");
-      expect(cart.svgTransform, `${path} ${mode} hover glyph transform`).toBe("none");
+      expect(cart.background, `${path} ${mode} hover background`).not.toBe('rgba(0, 0, 0, 0)');
+      expect(cart.svgOpacity, `${path} ${mode} hover glyph opacity`).toBe('1');
+      expect(cart.svgTransform, `${path} ${mode} hover glyph transform`).toBe('none');
     });
   }
 }
 
-test("the mobile header keeps the outline Shopee and cart icons the same size", async ({
+test('the mobile header keeps the outline Shopee and cart icons the same size', async ({
   page,
 }, information) => {
-  test.skip(!information.project.name.startsWith("mobile"), "mobile header only");
+  test.skip(!information.project.name.startsWith('mobile'), 'mobile header only');
   for (const mode of THEME_MODES) {
-    await openPage(page, "/", mode, PHONE_WIDTH_IN_PIXELS);
+    await openPage(page, '/', mode, PHONE_WIDTH_IN_PIXELS);
     const data = await readHeaderIcons(page);
-    const cart = data.icons.find((icon) => icon.kind === "cart");
-    const shopee = data.icons.find((icon) => icon.kind === "shopee");
+    const cart = data.icons.find((icon) => icon.kind === 'cart');
+    const shopee = data.icons.find((icon) => icon.kind === 'shopee');
     expect(Math.abs(cart.box.width - shopee.box.width), mode).toBeLessThanOrEqual(
       BOX_TOLERANCE_IN_PIXELS,
     );
@@ -181,7 +181,7 @@ test("the mobile header keeps the outline Shopee and cart icons the same size", 
       BOX_TOLERANCE_IN_PIXELS,
     );
     for (const fill of shopee.fills) {
-      expect(fill, mode).toBe("none");
+      expect(fill, mode).toBe('none');
     }
   }
 });

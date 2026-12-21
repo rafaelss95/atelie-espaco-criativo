@@ -1,23 +1,13 @@
-import type { ProductShippingData } from "#source/product-repository.ts";
-import type { DurableObjectState, WorkerEnvironment } from "#worker/shared.ts";
-import { HttpStatusCode } from "#source/http-status-code.ts";
-import { jsonResponse } from "#worker/shared.ts";
+import type { ProductShippingData } from '#source/product-repository.ts';
+import type { DurableObjectState, WorkerEnvironment } from '#worker/shared.ts';
+import { HttpStatusCode } from '#source/http-status-code.ts';
+import { jsonResponse } from '#worker/shared.ts';
 
-type ShippingQuoteProduct = {
-  productId: string;
-  quantity: number;
-};
+type ShippingQuoteProduct = { productId: string; quantity: number };
 
-type ShippingQuoteRequest = {
-  destinationPostalCode: string;
-  products: ShippingQuoteProduct[];
-};
+type ShippingQuoteRequest = { destinationPostalCode: string; products: ShippingQuoteProduct[] };
 
-type MelhorEnvioToken = {
-  accessToken: string;
-  expiresAt: number;
-  refreshToken: string;
-};
+type MelhorEnvioToken = { accessToken: string; expiresAt: number; refreshToken: string };
 
 type MelhorEnvioTokenPayload = {
   access_token?: string;
@@ -25,19 +15,11 @@ type MelhorEnvioTokenPayload = {
   refresh_token?: string;
 };
 
-type MelhorEnvioAddress = {
-  postal_code: string;
-};
+type MelhorEnvioAddress = { postal_code: string };
 
-type MelhorEnvioOptions = {
-  own_hand: boolean;
-  receipt: boolean;
-};
+type MelhorEnvioOptions = { own_hand: boolean; receipt: boolean };
 
-type OAuthState = {
-  expiresAt: number;
-  state: string;
-};
+type OAuthState = { expiresAt: number; state: string };
 
 export const MAXIMUM_PRODUCTS_PER_QUOTE = 100;
 export const MAXIMUM_PRODUCT_QUANTITY = 10_000;
@@ -46,33 +28,33 @@ export const GRAMS_PER_KILOGRAM = 1000;
 export const MILLISECONDS_PER_SECOND = 1000;
 export const TOKEN_REFRESH_EARLY_IN_MILLISECONDS = 300_000;
 export const OAUTH_STATE_TTL_IN_MILLISECONDS = 600_000;
-export const SHIPPING_QUOTE_PATH = "/api/shipping-quotes";
-export const SHIPPING_CONNECT_PATH = "/api/shipping/connect";
-export const SHIPPING_CALLBACK_PATH = "/api/shipping/callback";
-export const TOKEN_STORE_NAME = "melhor-envio";
-export const SHIPPING_QUOTE_ENDPOINT = "/api/v2/me/shipment/calculate";
-export const OAUTH_AUTHORIZE_ENDPOINT = "/oauth/authorize";
-export const OAUTH_TOKEN_ENDPOINT = "/oauth/token";
-export const SHIPPING_SCOPE = "shipping-calculate";
-export const SUPPORT_EMAIL = "milenefontes2001@icloud.com";
-export const APPLICATION_NAME = "Atelie Espaco Criativo";
-export const PRODUCTION_BASE_URL = "https://melhorenvio.com.br";
-export const TOKEN_STORAGE_KEY = "oauth-token";
-export const OAUTH_STATE_STORAGE_KEY = "oauth-state";
+export const SHIPPING_QUOTE_PATH = '/api/shipping-quotes';
+export const SHIPPING_CONNECT_PATH = '/api/shipping/connect';
+export const SHIPPING_CALLBACK_PATH = '/api/shipping/callback';
+export const TOKEN_STORE_NAME = 'melhor-envio';
+export const SHIPPING_QUOTE_ENDPOINT = '/api/v2/me/shipment/calculate';
+export const OAUTH_AUTHORIZE_ENDPOINT = '/oauth/authorize';
+export const OAUTH_TOKEN_ENDPOINT = '/oauth/token';
+export const SHIPPING_SCOPE = 'shipping-calculate';
+export const SUPPORT_EMAIL = 'milenefontes2001@icloud.com';
+export const APPLICATION_NAME = 'Atelie Espaco Criativo';
+export const PRODUCTION_BASE_URL = 'https://melhorenvio.com.br';
+export const TOKEN_STORAGE_KEY = 'oauth-token';
+export const OAUTH_STATE_STORAGE_KEY = 'oauth-state';
 
 function isPostalCode(value: unknown): value is string {
-  return typeof value === "string" && /^\d{8}$/u.test(value);
+  return typeof value === 'string' && /^\d{8}$/u.test(value);
 }
 
 function isShippingProduct(value: unknown): value is ShippingQuoteProduct {
-  if (typeof value !== "object" || value === null) {
+  if (typeof value !== 'object' || value === null) {
     return false;
   }
   const product = value as Partial<ShippingQuoteProduct>;
   return (
-    typeof product.productId === "string" &&
+    typeof product.productId === 'string' &&
     product.productId.length > MINIMUM_POSITIVE_NUMBER &&
-    typeof product.quantity === "number" &&
+    typeof product.quantity === 'number' &&
     Number.isInteger(product.quantity) &&
     product.quantity > MINIMUM_POSITIVE_NUMBER &&
     product.quantity <= MAXIMUM_PRODUCT_QUANTITY
@@ -80,7 +62,7 @@ function isShippingProduct(value: unknown): value is ShippingQuoteProduct {
 }
 
 function isShippingQuoteRequest(value: unknown): value is ShippingQuoteRequest {
-  if (typeof value !== "object" || value === null) {
+  if (typeof value !== 'object' || value === null) {
     return false;
   }
   const request = value as Partial<ShippingQuoteRequest>;
@@ -105,7 +87,7 @@ function tokenStore(environment: WorkerEnvironment) {
 
 async function refreshToken(environment: WorkerEnvironment): Promise<MelhorEnvioToken | null> {
   const response = await tokenStore(environment).fetch(
-    new Request("https://token-store/token/valid", { method: "POST" }),
+    new Request('https://token-store/token/valid', { method: 'POST' }),
   );
   if (!response.ok) {
     return null;
@@ -129,15 +111,15 @@ async function exchangeAuthorizationCode(
       client_id: environment.MELHOR_ENVIO_CLIENT_ID,
       client_secret: environment.MELHOR_ENVIO_CLIENT_SECRET,
       code,
-      grant_type: "authorization_code",
+      grant_type: 'authorization_code',
       redirect_uri: environment.MELHOR_ENVIO_REDIRECT_URI,
     }),
     headers: {
-      Accept: "application/json",
-      "Content-Type": "application/x-www-form-urlencoded",
-      "User-Agent": `${APPLICATION_NAME} (${SUPPORT_EMAIL})`,
+      Accept: 'application/json',
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'User-Agent': `${APPLICATION_NAME} (${SUPPORT_EMAIL})`,
     },
-    method: "POST",
+    method: 'POST',
   });
   if (!response.ok) {
     return null;
@@ -155,10 +137,10 @@ async function exchangeAuthorizationCode(
 
 async function writeToken(token: MelhorEnvioToken, environment: WorkerEnvironment): Promise<void> {
   await tokenStore(environment).fetch(
-    new Request("https://token-store/token", {
+    new Request('https://token-store/token', {
       body: JSON.stringify(token),
-      headers: { "Content-Type": "application/json" },
-      method: "PUT",
+      headers: { 'Content-Type': 'application/json' },
+      method: 'PUT',
     }),
   );
 }
@@ -174,7 +156,7 @@ function melhorEnvioPayload(
     products: request.products.map((product) => {
       const productData = productDataById[product.productId];
       if (!productData) {
-        throw new Error("Shipping product data was not loaded");
+        throw new Error('Shipping product data was not loaded');
       }
       return {
         height: productData.dimensionsInCentimeters.height,
@@ -194,33 +176,30 @@ export async function beginAuthorization(
   request: Request,
   environment: WorkerEnvironment,
 ): Promise<Response> {
-  if (request.method !== "GET") {
-    return jsonResponse({ error: "method_not_allowed" }, HttpStatusCode.METHOD_NOT_ALLOWED);
+  if (request.method !== 'GET') {
+    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
   }
-  const ownerEmail = request.headers.get("cf-access-authenticated-user-email");
+  const ownerEmail = request.headers.get('cf-access-authenticated-user-email');
   if (!environment.OWNER_EMAIL || ownerEmail !== environment.OWNER_EMAIL) {
-    return jsonResponse({ error: "forbidden" }, HttpStatusCode.FORBIDDEN);
+    return jsonResponse({ error: 'forbidden' }, HttpStatusCode.FORBIDDEN);
   }
   if (!environment.MELHOR_ENVIO_CLIENT_ID || !environment.MELHOR_ENVIO_REDIRECT_URI) {
-    return jsonResponse({ error: "oauth_not_configured" }, HttpStatusCode.SERVICE_UNAVAILABLE);
+    return jsonResponse({ error: 'oauth_not_configured' }, HttpStatusCode.SERVICE_UNAVAILABLE);
   }
   const state = crypto.randomUUID();
   await tokenStore(environment).fetch(
-    new Request("https://token-store/oauth-state", {
-      body: JSON.stringify({
-        expiresAt: Date.now() + OAUTH_STATE_TTL_IN_MILLISECONDS,
-        state,
-      }),
-      headers: { "Content-Type": "application/json" },
-      method: "PUT",
+    new Request('https://token-store/oauth-state', {
+      body: JSON.stringify({ expiresAt: Date.now() + OAUTH_STATE_TTL_IN_MILLISECONDS, state }),
+      headers: { 'Content-Type': 'application/json' },
+      method: 'PUT',
     }),
   );
   const authorizationUrl = melhorEnvioUrl(OAUTH_AUTHORIZE_ENDPOINT, environment);
-  authorizationUrl.searchParams.set("client_id", environment.MELHOR_ENVIO_CLIENT_ID);
-  authorizationUrl.searchParams.set("redirect_uri", environment.MELHOR_ENVIO_REDIRECT_URI);
-  authorizationUrl.searchParams.set("response_type", "code");
-  authorizationUrl.searchParams.set("scope", SHIPPING_SCOPE);
-  authorizationUrl.searchParams.set("state", state);
+  authorizationUrl.searchParams.set('client_id', environment.MELHOR_ENVIO_CLIENT_ID);
+  authorizationUrl.searchParams.set('redirect_uri', environment.MELHOR_ENVIO_REDIRECT_URI);
+  authorizationUrl.searchParams.set('response_type', 'code');
+  authorizationUrl.searchParams.set('scope', SHIPPING_SCOPE);
+  authorizationUrl.searchParams.set('state', state);
   return Response.redirect(authorizationUrl, HttpStatusCode.TEMPORARY_REDIRECT);
 }
 
@@ -228,73 +207,73 @@ export async function completeAuthorization(
   request: Request,
   environment: WorkerEnvironment,
 ): Promise<Response> {
-  if (request.method !== "GET") {
-    return jsonResponse({ error: "method_not_allowed" }, HttpStatusCode.METHOD_NOT_ALLOWED);
+  if (request.method !== 'GET') {
+    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
   }
   const url = new URL(request.url);
-  const code = url.searchParams.get("code");
-  const state = url.searchParams.get("state");
+  const code = url.searchParams.get('code');
+  const state = url.searchParams.get('state');
   if (!code || !state) {
-    return jsonResponse({ error: "authorization_code_missing" }, HttpStatusCode.BAD_REQUEST);
+    return jsonResponse({ error: 'authorization_code_missing' }, HttpStatusCode.BAD_REQUEST);
   }
   const stateResponse = await tokenStore(environment).fetch(
     new Request(`https://token-store/oauth-state?state=${encodeURIComponent(state)}`, {
-      method: "DELETE",
+      method: 'DELETE',
     }),
   );
   if (!stateResponse.ok) {
-    return jsonResponse({ error: "invalid_oauth_state" }, HttpStatusCode.BAD_REQUEST);
+    return jsonResponse({ error: 'invalid_oauth_state' }, HttpStatusCode.BAD_REQUEST);
   }
   const token = await exchangeAuthorizationCode(code, environment);
   if (!token) {
-    return jsonResponse({ error: "oauth_token_exchange_failed" }, HttpStatusCode.BAD_GATEWAY);
+    return jsonResponse({ error: 'oauth_token_exchange_failed' }, HttpStatusCode.BAD_GATEWAY);
   }
   await writeToken(token, environment);
-  return Response.redirect(new URL("/", request.url), HttpStatusCode.TEMPORARY_REDIRECT);
+  return Response.redirect(new URL('/', request.url), HttpStatusCode.TEMPORARY_REDIRECT);
 }
 
 export async function calculateShipping(
   request: Request,
   environment: WorkerEnvironment,
 ): Promise<Response> {
-  if (request.method !== "POST") {
-    return jsonResponse({ error: "method_not_allowed" }, HttpStatusCode.METHOD_NOT_ALLOWED);
+  if (request.method !== 'POST') {
+    return jsonResponse({ error: 'method_not_allowed' }, HttpStatusCode.METHOD_NOT_ALLOWED);
   }
   let payload: unknown;
   try {
     payload = await request.json();
   } catch {
-    return jsonResponse({ error: "invalid_json" }, HttpStatusCode.BAD_REQUEST);
+    return jsonResponse({ error: 'invalid_json' }, HttpStatusCode.BAD_REQUEST);
   }
   if (!isShippingQuoteRequest(payload)) {
-    return jsonResponse({ error: "invalid_shipping_request" }, HttpStatusCode.BAD_REQUEST);
+    return jsonResponse({ error: 'invalid_shipping_request' }, HttpStatusCode.BAD_REQUEST);
   }
   if (
-    environment.SHIPPING_MEASURES_CONFIRMED !== "true" ||
+    environment.SHIPPING_MEASURES_CONFIRMED !== 'true' ||
     !isPostalCode(environment.STORE_ORIGIN_POSTAL_CODE)
   ) {
-    return jsonResponse({ error: "shipping_not_configured" }, HttpStatusCode.SERVICE_UNAVAILABLE);
+    return jsonResponse({ error: 'shipping_not_configured' }, HttpStatusCode.SERVICE_UNAVAILABLE);
   }
   if (!environment.PRODUCT_DATABASE) {
     return jsonResponse(
-      { error: "product_database_unavailable" },
+      { error: 'product_database_unavailable' },
       HttpStatusCode.SERVICE_UNAVAILABLE,
     );
   }
   const productDataById: Record<string, ProductShippingData> = {};
   for (const product of payload.products) {
     const row = await environment.PRODUCT_DATABASE.prepare(
-      "SELECT dimensions_json, piece_price_in_reais, weight_in_grams_per_piece FROM products WHERE id = ? AND is_active = 1",
+      'SELECT dimensions_json, piece_price_in_reais, weight_in_grams_per_piece FROM products WHERE id = ? AND is_active = 1',
     )
       .bind(product.productId)
       .first<Record<string, unknown>>();
     if (!row) {
-      return jsonResponse({ error: "product_not_found" }, HttpStatusCode.BAD_REQUEST);
+      return jsonResponse({ error: 'product_not_found' }, HttpStatusCode.BAD_REQUEST);
     }
     productDataById[product.productId] = {
       dimensionsInCentimeters: JSON.parse(
         String(row.dimensions_json),
-      ) as ProductShippingData["dimensionsInCentimeters"],
+      ) as ProductShippingData['dimensionsInCentimeters'],
       insuranceValueInReais: Number(row.piece_price_in_reais),
       weightInGrams: Number(row.weight_in_grams_per_piece),
     };
@@ -302,17 +281,17 @@ export async function calculateShipping(
   const originPostalCode = environment.STORE_ORIGIN_POSTAL_CODE;
   let token = await refreshToken(environment);
   if (!token) {
-    return jsonResponse({ error: "shipping_not_configured" }, HttpStatusCode.SERVICE_UNAVAILABLE);
+    return jsonResponse({ error: 'shipping_not_configured' }, HttpStatusCode.SERVICE_UNAVAILABLE);
   }
   let response = await fetch(melhorEnvioUrl(SHIPPING_QUOTE_ENDPOINT, environment), {
     body: JSON.stringify(melhorEnvioPayload(payload, productDataById, originPostalCode)),
     headers: {
-      Accept: "application/json",
+      Accept: 'application/json',
       Authorization: `Bearer ${token.accessToken}`,
-      "Content-Type": "application/json",
-      "User-Agent": `${APPLICATION_NAME} (${SUPPORT_EMAIL})`,
+      'Content-Type': 'application/json',
+      'User-Agent': `${APPLICATION_NAME} (${SUPPORT_EMAIL})`,
     },
-    method: "POST",
+    method: 'POST',
   });
   if (response.status === HttpStatusCode.UNAUTHORIZED) {
     token = await refreshToken(environment);
@@ -320,19 +299,19 @@ export async function calculateShipping(
       response = await fetch(melhorEnvioUrl(SHIPPING_QUOTE_ENDPOINT, environment), {
         body: JSON.stringify(melhorEnvioPayload(payload, productDataById, originPostalCode)),
         headers: {
-          Accept: "application/json",
+          Accept: 'application/json',
           Authorization: `Bearer ${token.accessToken}`,
-          "Content-Type": "application/json",
-          "User-Agent": `${APPLICATION_NAME} (${SUPPORT_EMAIL})`,
+          'Content-Type': 'application/json',
+          'User-Agent': `${APPLICATION_NAME} (${SUPPORT_EMAIL})`,
         },
-        method: "POST",
+        method: 'POST',
       });
     }
   }
   return new Response(response.body, {
     headers: {
-      "Cache-Control": "no-store",
-      "Content-Type": response.headers.get("Content-Type") || "application/json",
+      'Cache-Control': 'no-store',
+      'Content-Type': response.headers.get('Content-Type') || 'application/json',
     },
     status: response.status,
   });
@@ -350,19 +329,19 @@ export class ShippingTokenStore {
 
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname === "/token" && request.method === "PUT") {
+    if (url.pathname === '/token' && request.method === 'PUT') {
       return this.storeToken(request);
     }
-    if (url.pathname === "/token/valid" && request.method === "POST") {
+    if (url.pathname === '/token/valid' && request.method === 'POST') {
       return this.readValidToken();
     }
-    if (url.pathname === "/oauth-state" && request.method === "PUT") {
+    if (url.pathname === '/oauth-state' && request.method === 'PUT') {
       return this.storeOAuthState(request);
     }
-    if (url.pathname === "/oauth-state" && request.method === "DELETE") {
-      return this.consumeOAuthState(url.searchParams.get("state"));
+    if (url.pathname === '/oauth-state' && request.method === 'DELETE') {
+      return this.consumeOAuthState(url.searchParams.get('state'));
     }
-    return jsonResponse({ error: "not_found" }, HttpStatusCode.NOT_FOUND);
+    return jsonResponse({ error: 'not_found' }, HttpStatusCode.NOT_FOUND);
   }
 
   private async storeToken(request: Request): Promise<Response> {
@@ -374,7 +353,7 @@ export class ShippingTokenStore {
   private async readValidToken(): Promise<Response> {
     const token = await this.state.storage.get<MelhorEnvioToken>(TOKEN_STORAGE_KEY);
     if (!token) {
-      return jsonResponse({ error: "token_missing" }, HttpStatusCode.NOT_FOUND);
+      return jsonResponse({ error: 'token_missing' }, HttpStatusCode.NOT_FOUND);
     }
     if (token.expiresAt > Date.now() + TOKEN_REFRESH_EARLY_IN_MILLISECONDS) {
       return jsonResponse(token, HttpStatusCode.OK);
@@ -386,7 +365,7 @@ export class ShippingTokenStore {
     this.refreshPromise = null;
     return refreshedToken
       ? jsonResponse(refreshedToken, HttpStatusCode.OK)
-      : jsonResponse({ error: "token_refresh_failed" }, HttpStatusCode.UNAUTHORIZED);
+      : jsonResponse({ error: 'token_refresh_failed' }, HttpStatusCode.UNAUTHORIZED);
   }
 
   private async performTokenRefresh(): Promise<MelhorEnvioToken | null> {
@@ -403,16 +382,16 @@ export class ShippingTokenStore {
       body: new URLSearchParams({
         client_id: this.environment.MELHOR_ENVIO_CLIENT_ID,
         client_secret: this.environment.MELHOR_ENVIO_CLIENT_SECRET,
-        grant_type: "refresh_token",
+        grant_type: 'refresh_token',
         redirect_uri: this.environment.MELHOR_ENVIO_REDIRECT_URI,
         refresh_token: token.refreshToken,
       }),
       headers: {
-        Accept: "application/json",
-        "Content-Type": "application/x-www-form-urlencoded",
-        "User-Agent": `${APPLICATION_NAME} (${SUPPORT_EMAIL})`,
+        Accept: 'application/json',
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': `${APPLICATION_NAME} (${SUPPORT_EMAIL})`,
       },
-      method: "POST",
+      method: 'POST',
     });
     if (!response.ok) {
       return null;
@@ -441,6 +420,6 @@ export class ShippingTokenStore {
     await this.state.storage.delete(OAUTH_STATE_STORAGE_KEY);
     return storedState && storedState.state === state && storedState.expiresAt > Date.now()
       ? jsonResponse({ valid: true }, HttpStatusCode.OK)
-      : jsonResponse({ error: "invalid_oauth_state" }, HttpStatusCode.BAD_REQUEST);
+      : jsonResponse({ error: 'invalid_oauth_state' }, HttpStatusCode.BAD_REQUEST);
   }
 }

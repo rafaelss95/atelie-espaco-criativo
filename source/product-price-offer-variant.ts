@@ -1,4 +1,4 @@
 export enum ProductPriceOfferVariant {
-  CATALOG = "catalog",
-  PRODUCT = "product",
+  CATALOG = 'catalog',
+  PRODUCT = 'product',
 }

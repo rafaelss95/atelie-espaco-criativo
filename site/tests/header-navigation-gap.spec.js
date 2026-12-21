@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require('@playwright/test');
 const DESKTOP_NAVIGATION_WIDTH_IN_PIXELS = 1280;
 const MINIMUM_NAVIGATION_SIDE_GAP_IN_PIXELS = 16;
 const NAVIGATION_LINK_COUNT = 5;
@@ -20,8 +20,8 @@ const OVERLAP_WIDTHS_IN_PIXELS = [
   DESKTOP_NAVIGATION_WIDTH_IN_PIXELS,
   PICTURED_DESKTOP_WIDTH_IN_PIXELS,
 ];
-const PAGE_PATHS = ["/", "/catalogo"];
-const THEME_MODES = ["dark", "light"];
+const PAGE_PATHS = ['/', '/catalogo'];
+const THEME_MODES = ['dark', 'light'];
 const VIEWPORT_HEIGHT_IN_PIXELS = 800;
 const HORIZONTAL_OVERFLOW_TOLERANCE_IN_PIXELS = 1;
 const UNDERLINE_WIDTH_TOLERANCE_IN_PIXELS = 1;
@@ -29,7 +29,7 @@ const UNDERLINE_WIDTH_TOLERANCE_IN_PIXELS = 1;
 async function openPage(page, path, mode, width) {
   await page.setViewportSize({ height: VIEWPORT_HEIGHT_IN_PIXELS, width });
   await page.addInitScript((theme) => {
-    localStorage.setItem("atelie-theme", theme);
+    localStorage.setItem('atelie-theme', theme);
   }, mode);
   await page.goto(path);
 }
@@ -41,38 +41,33 @@ async function readHeaderLayout(page) {
         const style = getComputedStyle(element);
         const rect = element.getBoundingClientRect();
         return (
-          style.display !== "none" &&
-          style.visibility !== "hidden" &&
+          style.display !== 'none' &&
+          style.visibility !== 'hidden' &&
           rect.width > 0 &&
           rect.height > 0
         );
       };
       const toBox = (element) => {
         const rect = element.getBoundingClientRect();
-        return {
-          bottom: rect.bottom,
-          left: rect.left,
-          right: rect.right,
-          top: rect.top,
-        };
+        return { bottom: rect.bottom, left: rect.left, right: rect.right, top: rect.top };
       };
-      const navigation = document.querySelector(".header .site-navigation");
+      const navigation = document.querySelector('.header .site-navigation');
       const navigationInline =
-        isVisible(navigation) && getComputedStyle(navigation).position !== "absolute";
-      const links = [...navigation.querySelectorAll("a")].filter(isVisible);
+        isVisible(navigation) && getComputedStyle(navigation).position !== 'absolute';
+      const links = [...navigation.querySelectorAll('a')].filter(isVisible);
       const linkBoxes = links.map(toBox);
       const itemGaps = linkBoxes.slice(1).map((box, index) => box.left - linkBoxes[index].right);
       const linkTops = new Set(linkBoxes.map((box) => Math.round(box.top)));
-      const lockup = document.querySelector(".header .brand-lockup");
+      const lockup = document.querySelector('.header .brand-lockup');
       const rightControls = [
-        ...document.querySelectorAll(".header .menu-toggle, .header .header-actions > *"),
+        ...document.querySelectorAll('.header .menu-toggle, .header .header-actions > *'),
       ].filter(isVisible);
       const navigationBox = toBox(navigation);
       const boxes = [
-        { box: toBox(lockup), name: "lockup" },
+        { box: toBox(lockup), name: 'lockup' },
         ...rightControls.map((element) => ({
           box: toBox(element),
-          name: element.getAttribute("aria-label") ?? element.className,
+          name: element.getAttribute('aria-label') ?? element.className,
         })),
       ];
       if (navigationInline) {
@@ -93,9 +88,9 @@ async function readHeaderLayout(page) {
         }
       }
       const underlineOffsets = links
-        .filter((link) => link.hasAttribute("data-active"))
+        .filter((link) => link.hasAttribute('data-active'))
         .map((link) => {
-          const after = getComputedStyle(link, "::after");
+          const after = getComputedStyle(link, '::after');
           return {
             left: Number.parseFloat(after.left),
             widthDelta: Math.abs(

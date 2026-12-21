@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require('@playwright/test');
 const HTTP_OK_STATUS = 200;
 const HIGHLIGHT_COUNT = 4;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
@@ -17,7 +17,7 @@ async function readHighlightCards(page) {
     (elements, artEdgeTolerance) =>
       elements.map((element) => {
         const rect = element.getBoundingClientRect();
-        const image = element.querySelector("img");
+        const image = element.querySelector('img');
         const imageRect = image.getBoundingClientRect();
         const style = getComputedStyle(element);
         const contentWidth =
@@ -30,12 +30,12 @@ async function readHighlightCards(page) {
           artFitsContentWidth: Math.abs(imageRect.width - contentWidth) <= artEdgeTolerance,
           artNaturalRatio: image.naturalWidth / image.naturalHeight,
           artRatio: imageRect.width / imageRect.height,
-          href: element.getAttribute("href"),
-          interactiveDescendants: element.querySelectorAll("a, button, input, select, textarea")
+          href: element.getAttribute('href'),
+          interactiveDescendants: element.querySelectorAll('a, button, input, select, textarea')
             .length,
           objectFit: getComputedStyle(image).objectFit,
           tag: element.tagName,
-          title: element.querySelector("b").textContent.trim(),
+          title: element.querySelector('b').textContent.trim(),
           top: Math.round(rect.top),
         };
       }),
@@ -53,8 +53,8 @@ function countRows(cards) {
   return rows.length;
 }
 
-test.describe("home highlighted catalog section", () => {
-  test("home shows exactly 4 highlighted product cards, each one link to its product page", async ({
+test.describe('home highlighted catalog section', () => {
+  test('home shows exactly 4 highlighted product cards, each one link to its product page', async ({
     page,
     request,
   }) => {
@@ -62,30 +62,30 @@ test.describe("home highlighted catalog section", () => {
       height: VIEWPORT_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
+    await page.goto('/');
     const cards = await readHighlightCards(page);
     expect(cards).toHaveLength(HIGHLIGHT_COUNT);
     for (const card of cards) {
-      expect(card.tag).toBe("A");
+      expect(card.tag).toBe('A');
       expect(card.interactiveDescendants).toBe(0);
       expect(card.href).toMatch(/^\/produtos\/[a-z0-9-]+$/);
       const response = await request.get(card.href);
       expect(response.status()).toBe(HTTP_OK_STATUS);
       const body = await response.text();
       const titleMatch = /<title>([^<|]+)/.exec(body);
-      const pageTitle = titleMatch[1].replaceAll("&amp;", "&").trim();
+      const pageTitle = titleMatch[1].replaceAll('&amp;', '&').trim();
       expect(pageTitle).toBe(card.title);
     }
     expect(new Set(cards.map((card) => card.href)).size).toBe(HIGHLIGHT_COUNT);
   });
-  test("home highlights form one row on desktop and 2x2 on mobile without overflow", async ({
+  test('home highlights form one row on desktop and 2x2 on mobile without overflow', async ({
     page,
   }) => {
     await page.setViewportSize({
       height: VIEWPORT_HEIGHT_IN_PIXELS,
       width: DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
+    await page.goto('/');
     const desktopCards = await readHighlightCards(page);
     expect(desktopCards).toHaveLength(HIGHLIGHT_COUNT);
     expect(countRows(desktopCards)).toBe(SINGLE_ROW_COUNT);
@@ -98,12 +98,12 @@ test.describe("home highlighted catalog section", () => {
       expect(scrollWidth).toBeLessThanOrEqual(width);
     }
   });
-  test("home catalog link goes to the full catalog", async ({ page, request }) => {
-    await page.goto("/");
+  test('home catalog link goes to the full catalog', async ({ page, request }) => {
+    await page.goto('/');
     const link = page.locator('[data-part="home-catalog-link"]');
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute("href", "/catalogo");
-    const response = await request.get("/catalogo");
+    await expect(link).toHaveAttribute('href', '/catalogo');
+    const response = await request.get('/catalogo');
     expect(response.status()).toBe(HTTP_OK_STATUS);
     const cardBottom = await page
       .locator('[data-part="home-highlights"] .home-kit')
@@ -114,21 +114,21 @@ test.describe("home highlighted catalog section", () => {
     );
     expect(linkTop).toBeGreaterThan(cardBottom);
   });
-  test("highlight card art fills its frame", async ({ page }) => {
-    await page.goto("/");
+  test('highlight card art fills its frame', async ({ page }) => {
+    await page.goto('/');
     const cards = await readHighlightCards(page);
     for (const card of cards) {
-      expect(card.objectFit).toBe("cover");
+      expect(card.objectFit).toBe('cover');
       expect(card.artFitsContentWidth).toBe(true);
       expect(Math.abs(card.artRatio - card.artNaturalRatio)).toBeLessThan(ART_RATIO_TOLERANCE);
     }
   });
-  test("highlight cards show a visible focus outline from the keyboard", async ({ page }) => {
-    await page.goto("/");
+  test('highlight cards show a visible focus outline from the keyboard', async ({ page }) => {
+    await page.goto('/');
     const first = page.locator('[data-part="home-highlights"] .home-kit').first();
     await first.focus();
-    await page.keyboard.press("Shift+Tab");
-    await page.keyboard.press("Tab");
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
     const outline = await page.evaluate(() => {
       const element = document.activeElement;
       const style = getComputedStyle(element);
@@ -139,7 +139,7 @@ test.describe("home highlighted catalog section", () => {
       };
     });
     expect(outline.isHighlight).toBe(true);
-    expect(outline.style).not.toBe("none");
+    expect(outline.style).not.toBe('none');
     expect(outline.width).toBeGreaterThan(0);
   });
 });

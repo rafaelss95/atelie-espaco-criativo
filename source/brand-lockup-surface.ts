@@ -1,4 +1,4 @@
 export enum BrandLockupSurface {
-  FOOTER = "footer",
-  HEADER = "header",
+  FOOTER = 'footer',
+  HEADER = 'header',
 }

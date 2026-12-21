@@ -1,11 +1,11 @@
-const { test, expect } = require("@playwright/test");
-const visualConstants = require("#site/tests/helpers/visual-fixes-constants.cjs");
-const visualMetrics = require("#site/tests/helpers/visual-fixes-metrics.cjs");
-const visualLayout = require("#site/tests/helpers/visual-fixes-layout.cjs");
-const visualInteractions = require("#site/tests/helpers/visual-fixes-interactions.cjs");
-const visualScroll = require("#site/tests/helpers/visual-fixes-scroll.cjs");
-test.describe("@visual-fixes", () => {
-  test("footer keeps lockup left and message right without Instagram icon at 320, 390 and 1280", async ({
+const { test, expect } = require('@playwright/test');
+const visualConstants = require('#site/tests/helpers/visual-fixes-constants.cjs');
+const visualMetrics = require('#site/tests/helpers/visual-fixes-metrics.cjs');
+const visualLayout = require('#site/tests/helpers/visual-fixes-layout.cjs');
+const visualInteractions = require('#site/tests/helpers/visual-fixes-interactions.cjs');
+const visualScroll = require('#site/tests/helpers/visual-fixes-scroll.cjs');
+test.describe('@visual-fixes', () => {
+  test('footer keeps lockup left and message right without Instagram icon at 320, 390 and 1280', async ({
     page,
   }) => {
     for (const width of [
@@ -14,7 +14,7 @@ test.describe("@visual-fixes", () => {
       visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     ]) {
       await page.setViewportSize({ height: visualConstants.PHONE_HEIGHT_IN_PIXELS, width });
-      await page.goto("/");
+      await page.goto('/');
       await visualScroll.scrollMainToBottom(page);
       const layout = await page.evaluate(visualLayout.footerSingleRowMetrics, {
         layoutToleranceInPixels: visualConstants.FOOTER_VIEWPORT_EDGE_TOLERANCE_IN_PIXELS,
@@ -39,7 +39,7 @@ test.describe("@visual-fixes", () => {
       }
     }
   });
-  test("footer brand name keeps line-height 1.1 and baseline footer height at 320, 390 and 1280", async ({
+  test('footer brand name keeps line-height 1.1 and baseline footer height at 320, 390 and 1280', async ({
     page,
   }) => {
     const cases = [
@@ -63,12 +63,9 @@ test.describe("@visual-fixes", () => {
       },
     ];
     for (const viewport of cases) {
-      await page.setViewportSize({
-        height: viewport.height,
-        width: viewport.width,
-      });
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
+      await page.setViewportSize({ height: viewport.height, width: viewport.width });
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
       await visualScroll.scrollMainToBottom(page);
       const layout = await page.evaluate(visualLayout.footerBrandNameLayoutMetrics, {
         expectedHeightInPixels: viewport.expectedHeightInPixels,
@@ -83,28 +80,28 @@ test.describe("@visual-fixes", () => {
       expect(layout.isEllipsisOff).toBe(true);
     }
   });
-  test("footer store name stays on one line at 390px", async ({ page }) => {
+  test('footer store name stays on one line at 390px', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
       width: visualConstants.PHONE_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
+    await page.goto('/');
     const singleLine = await page.evaluate(
       visualMetrics.footerStoreNameSingleLine,
       visualConstants.TEXT_WIDTH_TOLERANCE_IN_PIXELS,
     );
     expect(singleLine).toBe(true);
   });
-  test("footer social Instagram link has no tooltip host @visual-fixes", async ({ page }) => {
-    await page.goto("/");
+  test('footer social Instagram link has no tooltip host @visual-fixes', async ({ page }) => {
+    await page.goto('/');
     await visualScroll.scrollMainToBottom(page);
     const instagramLink = page
-      .getByRole("navigation", { name: /Redes/i })
-      .getByRole("link")
+      .getByRole('navigation', { name: /Redes/i })
+      .getByRole('link')
       .first();
-    await expect(instagramLink).not.toHaveAttribute("data-tip");
+    await expect(instagramLink).not.toHaveAttribute('data-tip');
   });
-  test("header and footer brand lines stay unclipped at 390 and 1280 @visual-fixes", async ({
+  test('header and footer brand lines stay unclipped at 390 and 1280 @visual-fixes', async ({
     page,
   }) => {
     for (const width of [
@@ -116,8 +113,8 @@ test.describe("@visual-fixes", () => {
           ? visualConstants.PHONE_HEIGHT_IN_PIXELS
           : visualConstants.DESKTOP_HEIGHT_IN_PIXELS;
       await page.setViewportSize({ height, width });
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
       if (width === visualConstants.DESKTOP_WIDTH_IN_PIXELS) {
         await visualScroll.scrollMainToBottom(page);
       }
@@ -128,7 +125,7 @@ test.describe("@visual-fixes", () => {
       expect(metrics.ok).toBe(true);
       expect(metrics.headerNameFits).toBe(true);
       expect(metrics.headerHandleFits).toBe(true);
-      expect(metrics.headerNameText).toBe("Ateliê Espaço Criativo");
+      expect(metrics.headerNameText).toBe('Ateliê Espaço Criativo');
       expect(metrics.footerNameFits).toBe(true);
       expect(metrics.footerHandleFits).toBe(true);
       expect(metrics.footerHandleWidth).toBeGreaterThan(
@@ -136,25 +133,25 @@ test.describe("@visual-fixes", () => {
       );
     }
   });
-  test("product spec labels keep a space after the colon", async ({ page }) => {
-    await page.goto("/produtos/cofrinho");
+  test('product spec labels keep a space after the colon', async ({ page }) => {
+    await page.goto('/produtos/cofrinho');
     const labelsSpaced = await page.evaluate(
       visualMetrics.productSpecLabelsSpaced,
       visualConstants.MIN_PRODUCT_SPEC_ITEMS,
     );
     expect(labelsSpaced).toBe(true);
   });
-  test("catalog art and sticky filters stay below the fixed header when scrolled", async ({
+  test('catalog art and sticky filters stay below the fixed header when scrolled', async ({
     page,
   }, testCaseMetadata) => {
-    test.skip(!testCaseMetadata.project.name.startsWith("desktop"), "desktop layout");
+    test.skip(!testCaseMetadata.project.name.startsWith('desktop'), 'desktop layout');
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo");
-    await page.waitForLoadState("networkidle");
-    const catalogProduct = page.getByRole("heading", { name: /Kit Festa Luxo 3D/i }).first();
+    await page.goto('/catalogo');
+    await page.waitForLoadState('networkidle');
+    const catalogProduct = page.getByRole('heading', { name: /Kit Festa Luxo 3D/i }).first();
     await catalogProduct.scrollIntoViewIfNeeded();
     await page.waitForTimeout(visualConstants.SCROLL_SETTLE_MS);
     const clearsHeader = await page.evaluate(
@@ -163,22 +160,22 @@ test.describe("@visual-fixes", () => {
     );
     expect(clearsHeader).toBe(true);
   });
-  test("dark theme header toggle capsule keeps readable contrast", async ({
+  test('dark theme header toggle capsule keeps readable contrast', async ({
     page,
   }, testCaseMetadata) => {
-    test.skip(!testCaseMetadata.project.name.endsWith("-dark"), "dark theme");
+    test.skip(!testCaseMetadata.project.name.endsWith('-dark'), 'dark theme');
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
+    await page.goto('/');
     await visualInteractions.ensureDarkTheme(page);
     const sample = await page.evaluate(visualMetrics.darkThemeToggleSample);
     expect(sample).not.toBeNull();
     const ratio = visualMetrics.contrastRatio(sample.color, sample.background);
     expect(ratio).toBeGreaterThanOrEqual(visualConstants.CONTRAST_RATIO_MINIMUM);
   });
-  test("the footer spans the viewport with slogan and shipping line visible", async ({ page }) => {
+  test('the footer spans the viewport with slogan and shipping line visible', async ({ page }) => {
     for (const size of [
       {
         height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
@@ -190,7 +187,7 @@ test.describe("@visual-fixes", () => {
       },
     ]) {
       await page.setViewportSize(size);
-      await page.goto("/");
+      await page.goto('/');
       await visualScroll.scrollMainToBottom(page);
       const metrics = await page.evaluate(visualMetrics.footerViewportMetrics);
       expect(metrics).not.toBeNull();
@@ -204,16 +201,16 @@ test.describe("@visual-fixes", () => {
       expect(metrics.copyrightVisible).toBe(true);
     }
   });
-  test("catalog card titles stay below the fixed header when scrolled into view", async ({
+  test('catalog card titles stay below the fixed header when scrolled into view', async ({
     page,
   }) => {
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo");
-    await page.waitForLoadState("networkidle");
-    const title = page.getByRole("heading", { name: /Kit Festa Luxo 3D/i }).first();
+    await page.goto('/catalogo');
+    await page.waitForLoadState('networkidle');
+    const title = page.getByRole('heading', { name: /Kit Festa Luxo 3D/i }).first();
     await title.scrollIntoViewIfNeeded();
     await page.waitForTimeout(visualConstants.SCROLL_SETTLE_MS);
     const clearsHeader = await page.evaluate(
@@ -222,8 +219,8 @@ test.describe("@visual-fixes", () => {
     );
     expect(clearsHeader).toBe(true);
   });
-  test("the footer reveals after scrolling main on home and catalog", async ({ page }) => {
-    for (const url of ["/", "/catalogo"]) {
+  test('the footer reveals after scrolling main on home and catalog', async ({ page }) => {
+    for (const url of ['/', '/catalogo']) {
       await page.setViewportSize({
         height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
         width: visualConstants.PHONE_WIDTH_IN_PIXELS,
@@ -236,15 +233,15 @@ test.describe("@visual-fixes", () => {
       expect(revealed).toBe(true);
     }
   });
-  test("the mobile float band leaves scrollable space above it on home", async ({ page }) => {
+  test('the mobile float band leaves scrollable space above it on home', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
       width: visualConstants.PHONE_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    const mainRegion = page.getByRole("main");
+    await page.goto('/');
+    const mainRegion = page.getByRole('main');
     const mainBox = await mainRegion.boundingBox();
-    const shortcutBand = await page.getByRole("navigation", { name: "Atalhos" }).boundingBox();
+    const shortcutBand = await page.getByRole('navigation', { name: 'Atalhos' }).boundingBox();
     expect(mainBox).toBeTruthy();
     expect(shortcutBand).toBeTruthy();
     const viewport = page.viewportSize();
@@ -256,21 +253,21 @@ test.describe("@visual-fixes", () => {
     );
     const mainBottomGap = await page.evaluate(visualMetrics.readMainBottomGap);
     expect(mainBottomGap).toBeGreaterThan(0);
-    const catalogLink = page.getByRole("link", { name: "Ver catálogo" }).first();
+    const catalogLink = page.getByRole('link', { name: 'Ver catálogo' }).first();
     await catalogLink.scrollIntoViewIfNeeded();
     const catalogBox = await catalogLink.boundingBox();
     expect(visualMetrics.overlaps(shortcutBand, catalogBox)).toBe(false);
   });
-  test("fixed floats stay low and leave the header brand clear on desktop home", async ({
+  test('fixed floats stay low and leave the header brand clear on desktop home', async ({
     page,
   }, testCaseMetadata) => {
-    test.skip(!testCaseMetadata.project.name.startsWith("desktop"), "desktop layout");
+    test.skip(!testCaseMetadata.project.name.startsWith('desktop'), 'desktop layout');
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
     const probe = await page.evaluate(visualMetrics.desktopFloatsProbe, {
       centerDivisor: visualConstants.CENTER_DIVISOR,
       floatLowRatio: visualConstants.FOOTER_VISIBLE_RATIO,
@@ -287,7 +284,7 @@ test.describe("@visual-fixes", () => {
     expect(probe.onBrand).toBe(true);
     expect(toTopLow).toBe(true);
   });
-  test("floating controls use a pointer cursor at 390 and 1280 @visual-fixes", async ({ page }) => {
+  test('floating controls use a pointer cursor at 390 and 1280 @visual-fixes', async ({ page }) => {
     const cases = [
       {
         height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
@@ -300,21 +297,21 @@ test.describe("@visual-fixes", () => {
     ];
     for (const viewport of cases) {
       await page.setViewportSize(viewport);
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
       await page
-        .getByRole("heading", { name: "Tudo o que você precisa saber antes de pedir" })
+        .getByRole('heading', { name: 'Tudo o que você precisa saber antes de pedir' })
         .scrollIntoViewIfNeeded();
-      await expect(page.getByRole("button", { name: "Voltar ao topo" })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Voltar ao topo' })).toBeVisible();
       const metrics = await page.evaluate(visualMetrics.floatControlPointerCursors);
       expect(metrics.ok).toBe(true);
       expect(metrics.checked).toBeGreaterThan(0);
     }
   });
-  test("cart-edge sits on the right center on desktop and stays hidden on mobile", async ({
+  test('cart-edge sits on the right center on desktop and stays hidden on mobile', async ({
     page,
   }, testCaseMetadata) => {
-    const desktop = testCaseMetadata.project.name.startsWith("desktop");
+    const desktop = testCaseMetadata.project.name.startsWith('desktop');
     const width = desktop
       ? visualConstants.DESKTOP_WIDTH_IN_PIXELS
       : visualConstants.PHONE_WIDTH_IN_PIXELS;
@@ -322,8 +319,8 @@ test.describe("@visual-fixes", () => {
       ? visualConstants.DESKTOP_HEIGHT_IN_PIXELS
       : visualConstants.PHONE_HEIGHT_IN_PIXELS;
     await page.setViewportSize({ height, width });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
     const placement = await page.evaluate(visualMetrics.cartEdgePlacement, {
       centerDivisor: visualConstants.CENTER_DIVISOR,
       toleranceInPixels: visualConstants.CART_EDGE_CENTER_TOLERANCE_IN_PIXELS,
@@ -337,13 +334,13 @@ test.describe("@visual-fixes", () => {
       expect(placement.hidden).toBe(true);
     }
   });
-  test("fixed floats do not cover the header brand on mobile home", async ({ page }) => {
+  test('fixed floats do not cover the header brand on mobile home', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
       width: visualConstants.PHONE_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
     const hitBrand = await page.evaluate(
       visualMetrics.mobileFloatHitBrand,
       visualConstants.CENTER_DIVISOR,
@@ -352,13 +349,13 @@ test.describe("@visual-fixes", () => {
     expect(hitBrand.onBrand).toBe(true);
     expect(hitBrand.floatAnchoredLow).toBe(true);
   });
-  test("catalog filter icons align in each mobile column", async ({ page }) => {
+  test('catalog filter icons align in each mobile column', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
       width: visualConstants.PHONE_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/catalogo');
+    await page.waitForLoadState('networkidle');
     const aligned = await page.evaluate(visualMetrics.catalogFilterIconsAligned, {
       columnCount: visualConstants.FILTER_COLUMN_COUNT,
       filterIconAlignToleranceInPixels: visualConstants.FILTER_ICON_ALIGN_TOLERANCE_IN_PIXELS,
@@ -367,17 +364,15 @@ test.describe("@visual-fixes", () => {
     expect(aligned.ok).toBe(true);
     expect(aligned.columnsOk).toBe(true);
   });
-  test("dark theme cards keep readable contrast on home and cofrinho", async ({
+  test('dark theme cards keep readable contrast on home and cofrinho', async ({
     page,
   }, testCaseMetadata) => {
-    test.skip(!testCaseMetadata.project.name.endsWith("-dark"), "dark theme");
+    test.skip(!testCaseMetadata.project.name.endsWith('-dark'), 'dark theme');
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    const selectorMap = {
-      "/": [".process-card h2"],
-    };
+    const selectorMap = { '/': ['.process-card h2'] };
     for (const [url, selectors] of Object.entries(selectorMap)) {
       await page.goto(url);
       await visualInteractions.ensureDarkTheme(page);
@@ -392,59 +387,59 @@ test.describe("@visual-fixes", () => {
       expect(ratio).toBeGreaterThanOrEqual(visualConstants.CONTRAST_RATIO_MINIMUM);
     }
   });
-  test("dark theme cart panel keeps readable contrast", async ({ page }, testCaseMetadata) => {
-    test.skip(!testCaseMetadata.project.name.endsWith("-dark"), "dark theme");
+  test('dark theme cart panel keeps readable contrast', async ({ page }, testCaseMetadata) => {
+    test.skip(!testCaseMetadata.project.name.endsWith('-dark'), 'dark theme');
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
+    await page.goto('/');
     await visualInteractions.ensureDarkTheme(page);
     await page
-      .getByRole("button", { name: /Carrinho/ })
+      .getByRole('button', { name: /Carrinho/ })
       .first()
       .click();
-    await page.getByRole("dialog").waitFor({ state: "visible" });
+    await page.getByRole('dialog').waitFor({ state: 'visible' });
     const sample = await page.evaluate(visualMetrics.cartPanelContrastSample);
     expect(sample).not.toBeNull();
     const ratio = visualMetrics.contrastRatio(sample.color, sample.background);
     expect(ratio).toBeGreaterThanOrEqual(visualConstants.CONTRAST_RATIO_MINIMUM);
   });
-  test("the home main does not overflow horizontally at desktop width", async ({ page }) => {
+  test('the home main does not overflow horizontally at desktop width', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
+    await page.goto('/');
     const overflow = await page.evaluate(visualLayout.mainHorizontalOverflow);
     expect(overflow).toBeLessThanOrEqual(0);
   });
-  test("at 1280 the header shows the full store name with the handle beneath", async ({ page }) => {
+  test('at 1280 the header shows the full store name with the handle beneath', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
     const layout = await page.evaluate(visualLayout.headerStoreNameLayout1280, {
       handleBelowTolerance: visualConstants.TEXT_WIDTH_TOLERANCE_IN_PIXELS,
       textWidthTolerance: visualConstants.TEXT_WIDTH_TOLERANCE_IN_PIXELS,
     });
     expect(layout.ok).toBe(true);
     expect(layout.oneLine).toBe(true);
-    expect(layout.fullText).toBe("Ateliê Espaço Criativo");
+    expect(layout.fullText).toBe('Ateliê Espaço Criativo');
     expect(layout.isFullTextVisible).toBe(true);
     expect(layout.handleBelow).toBe(true);
   });
-  test("at 1024, 390 and 320 header controls follow baseline left-to-right order with Shopee after the theme switch", async ({
+  test('at 1024, 390 and 320 header controls follow baseline left-to-right order with Shopee after the theme switch', async ({
     page,
   }) => {
     const selectorList = [
-      ".header .brand-badge",
-      ".header .menu-toggle",
-      ".header .theme-toggle",
-      ".header .cart-toggle",
-      ".header .shopee-seal",
+      '.header .brand-badge',
+      '.header .menu-toggle',
+      '.header .theme-toggle',
+      '.header .cart-toggle',
+      '.header .shopee-seal',
       ".header [data-slot='desktop-order']",
     ];
     for (const width of [
@@ -457,8 +452,8 @@ test.describe("@visual-fixes", () => {
           ? visualConstants.PHONE_HEIGHT_IN_PIXELS
           : visualConstants.DESKTOP_HEIGHT_IN_PIXELS;
       await page.setViewportSize({ height, width });
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
       const layout = await page.evaluate(visualLayout.headerControlsBaselineLayout, {
         centerDivisor: visualConstants.CENTER_DIVISOR,
         controls: selectorList,
@@ -474,13 +469,13 @@ test.describe("@visual-fixes", () => {
       expect(layout.isHandleOk).toBe(true);
     }
   });
-  test("at 1024 the Instagram handle sits beside the store name within 16px", async ({ page }) => {
+  test('at 1024 the Instagram handle sits beside the store name within 16px', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_NARROW_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
     const layout = await page.evaluate(visualLayout.headerHandleBesideName, {
       edgeTolerance: visualConstants.HANDLE_RIGHT_OF_NAME_TOLERANCE_IN_PIXELS,
       lineTolerance: visualConstants.HANDLE_SAME_LINE_TOLERANCE_IN_PIXELS,
@@ -493,7 +488,7 @@ test.describe("@visual-fixes", () => {
       visualConstants.HANDLE_GAP_NEGATIVE_TOLERANCE_IN_PIXELS,
     );
   });
-  test("at 320 and 390 the Instagram handle sits below the store name with a full tap target", async ({
+  test('at 320 and 390 the Instagram handle sits below the store name with a full tap target', async ({
     page,
   }) => {
     for (const width of [
@@ -501,8 +496,8 @@ test.describe("@visual-fixes", () => {
       visualConstants.PHONE_WIDTH_IN_PIXELS,
     ]) {
       await page.setViewportSize({ height: visualConstants.PHONE_HEIGHT_IN_PIXELS, width });
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
       const layout = await page.evaluate(visualLayout.headerMobileHandleLayout, {
         minHitInPixels: visualConstants.HEADER_HANDLE_MIN_HIT_IN_PIXELS,
         toleranceInPixels: visualConstants.TEXT_WIDTH_TOLERANCE_IN_PIXELS,
@@ -514,14 +509,14 @@ test.describe("@visual-fixes", () => {
       expect(layout.hitOk).toBe(true);
     }
   });
-  test("the mobile header shows shopee and a single-line store name", async ({ page }) => {
+  test('the mobile header shows shopee and a single-line store name', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
       width: visualConstants.PHONE_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    await expect(page.getByRole("link", { name: /Shopee/i })).toBeVisible();
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByRole('link', { name: /Shopee/i })).toBeVisible();
     const nameLines = await page.evaluate(visualLayout.mobileHeaderNameLineCount, {
       multilineRectCount: visualConstants.MIN_FILTER_ICON_COUNT,
       singleLineRectCount: visualConstants.SINGLE_LINE_RECT_COUNT,
@@ -529,20 +524,20 @@ test.describe("@visual-fixes", () => {
     });
     expect(nameLines).toBe(visualConstants.SINGLE_LINE_RECT_COUNT);
   });
-  test("at 320 the truncated store name keeps an Ateli prefix", async ({ page }) => {
+  test('at 320 the truncated store name keeps an Ateli prefix', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
       width: visualConstants.NARROW_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
     const startsWithAteli = await page.evaluate(
       visualLayout.narrowHeaderStartsWithAteli,
       visualConstants.TEXT_WIDTH_TOLERANCE_IN_PIXELS,
     );
     expect(startsWithAteli).toBe(true);
   });
-  test("the header logo badge shows the full ribbon at 320, 390, 1024 and 1280", async ({
+  test('the header logo badge shows the full ribbon at 320, 390, 1024 and 1280', async ({
     page,
   }) => {
     for (const size of [
@@ -564,8 +559,8 @@ test.describe("@visual-fixes", () => {
       },
     ]) {
       await page.setViewportSize(size);
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
       const badge = await page.evaluate(visualLayout.headerBrandBadgeRibbonVisible, {
         centerDivisor: visualConstants.CENTER_DIVISOR,
         overflowClipToleranceInPixels: visualConstants.OVERFLOW_CLIP_TOLERANCE_IN_PIXELS,
@@ -579,15 +574,15 @@ test.describe("@visual-fixes", () => {
       expect(badge.badgeLeftOnScreen).toBe(true);
     }
   });
-  test("at 320 the logo stays on-screen and the menu leaves the store name clear", async ({
+  test('at 320 the logo stays on-screen and the menu leaves the store name clear', async ({
     page,
   }) => {
     await page.setViewportSize({
       height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
       width: visualConstants.NARROW_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
     const layout = await page.evaluate(
       visualLayout.narrowHeaderBadgeAndMenu,
       visualConstants.VISIBLE_BOX_MINIMUM_IN_PIXELS,
@@ -596,49 +591,49 @@ test.describe("@visual-fixes", () => {
     expect(layout.badgeOnScreen).toBe(true);
     expect(layout.menuClearOfName).toBe(true);
   });
-  test("header and footer brand links return home from catalog and product @brand-home", async ({
+  test('header and footer brand links return home from catalog and product @brand-home', async ({
     page,
   }) => {
-    await page.goto("/catalogo");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/catalogo');
+    await page.waitForLoadState('networkidle');
     await page
-      .getByRole("banner")
-      .getByRole("link", { name: "Ateliê Espaço Criativo, início" })
+      .getByRole('banner')
+      .getByRole('link', { name: 'Ateliê Espaço Criativo, início' })
       .click();
     await expect(page).toHaveURL(/\/(\?.*)?$/);
-    await page.goto("/produtos/cofrinho");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/produtos/cofrinho');
+    await page.waitForLoadState('networkidle');
     await visualScroll.scrollMainToBottom(page);
     const footerBrand = page
       .locator("[data-region='footer']")
-      .getByRole("link", { name: "Ateliê Espaço Criativo, início" });
+      .getByRole('link', { name: 'Ateliê Espaço Criativo, início' });
     await expect(footerBrand).toBeVisible();
     await footerBrand.click();
     await expect(page).toHaveURL(/\/(\?.*)?$/);
   });
-  test("desktop back-to-top keeps the arrow and reveals Topo on hover and click @to-top-desktop", async ({
+  test('desktop back-to-top keeps the arrow and reveals Topo on hover and click @to-top-desktop', async ({
     page,
   }, testCase) => {
-    test.skip(testCase.project.name !== "desktop-light", "desktop viewport");
+    test.skip(testCase.project.name !== 'desktop-light', 'desktop viewport');
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    await page.locator("main").click();
+    await page.goto('/');
+    await page.locator('main').click();
     await page.mouse.wheel(0, visualConstants.SCROLL_PROBE_MAX_IN_PIXELS);
-    const toTop = page.getByRole("button", { name: "Voltar ao topo" });
+    const toTop = page.getByRole('button', { name: 'Voltar ao topo' });
     await expect(toTop).toBeVisible();
-    const icon = toTop.locator("svg");
+    const icon = toTop.locator('svg');
     await expect(icon).toBeVisible();
     await toTop.hover();
-    await expect(toTop.getByText("Topo", { exact: true })).toBeVisible();
+    await expect(toTop.getByText('Topo', { exact: true })).toBeVisible();
     await expect(icon).toBeVisible();
     await toTop.click();
-    await expect(toTop.getByText("Topo", { exact: true })).toBeVisible();
+    await expect(toTop.getByText('Topo', { exact: true })).toBeVisible();
     await expect(icon).toBeVisible();
   });
-  test("at page end floats stay above the footer without overlap at 1280 and 390", async ({
+  test('at page end floats stay above the footer without overlap at 1280 and 390', async ({
     page,
   }) => {
     for (const size of [
@@ -652,7 +647,7 @@ test.describe("@visual-fixes", () => {
       },
     ]) {
       await page.setViewportSize(size);
-      await page.goto("/");
+      await page.goto('/');
       await visualScroll.scrollMainToBottom(page);
       const metrics = await page.evaluate(visualLayout.pageEndFloatMetrics, {
         floatVisibleMinimumInPixels: visualConstants.FLOAT_VISIBLE_MIN_IN_PIXELS,
@@ -664,22 +659,13 @@ test.describe("@visual-fixes", () => {
       expect(metrics.intersectsFooter).toBe(false);
     }
   });
-  test("end scroll leaves last content clear of floats with a flush footer on key pages", async ({
+  test('end scroll leaves last content clear of floats with a flush footer on key pages', async ({
     page,
   }) => {
     const routes = [
-      {
-        routeKind: "faq",
-        url: "/",
-      },
-      {
-        routeKind: "catalog",
-        url: "/catalogo",
-      },
-      {
-        routeKind: "product",
-        url: "/produtos/cofrinho",
-      },
+      { routeKind: 'faq', url: '/' },
+      { routeKind: 'catalog', url: '/catalogo' },
+      { routeKind: 'product', url: '/produtos/cofrinho' },
     ];
     for (const route of routes) {
       for (const size of [
@@ -694,18 +680,18 @@ test.describe("@visual-fixes", () => {
       ]) {
         await page.setViewportSize(size);
         await page.goto(route.url);
-        await page.waitForLoadState("networkidle");
+        await page.waitForLoadState('networkidle');
         switch (route.routeKind) {
-          case "faq": {
+          case 'faq': {
             await page
-              .locator("summary", { hasText: "E se a festa for cancelada?" })
+              .locator('summary', { hasText: 'E se a festa for cancelada?' })
               .scrollIntoViewIfNeeded();
             break;
           }
-          case "catalog": {
+          case 'catalog': {
             break;
           }
-          case "product": {
+          case 'product': {
             break;
           }
         }
@@ -723,7 +709,7 @@ test.describe("@visual-fixes", () => {
       }
     }
   });
-  test("cart drawer aligns field rows, close control, and full-bleed WhatsApp send at 390 and 1280", async ({
+  test('cart drawer aligns field rows, close control, and full-bleed WhatsApp send at 390 and 1280', async ({
     page,
   }) => {
     for (const viewport of [
@@ -737,10 +723,10 @@ test.describe("@visual-fixes", () => {
       },
     ]) {
       await page.setViewportSize(viewport);
-      await page.goto("/");
-      await page.waitForLoadState("networkidle");
-      await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
-      await expect(page.getByRole("dialog", { name: "Carrinho" })).toBeVisible();
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
+      await page.getByRole('button', { exact: true, name: 'Carrinho' }).click();
+      await expect(page.getByRole('dialog', { name: 'Carrinho' })).toBeVisible();
       const layout = await page.evaluate(visualLayout.cartDrawerLayoutMetrics, {
         minIconHitInPixels: visualConstants.CART_ICON_BUTTON_MIN_HIT_IN_PIXELS,
         sendRadiusMaxInPixels: visualConstants.CART_SEND_BORDER_RADIUS_MAX_IN_PIXELS,
@@ -757,18 +743,18 @@ test.describe("@visual-fixes", () => {
       expect(layout.isSendFullBleed).toBe(true);
       expect(layout.isSendFlat).toBe(true);
       expect(layout.withinHorizontalBounds).toBe(true);
-      await page.getByRole("button", { name: "Fechar carrinho" }).click();
+      await page.getByRole('button', { name: 'Fechar carrinho' }).click();
     }
   });
-  test("catalog product cards do not overlap in the grid @catalog-images @visual-fixes", async ({
+  test('catalog product cards do not overlap in the grid @catalog-images @visual-fixes', async ({
     page,
   }) => {
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/catalogo');
+    await page.waitForLoadState('networkidle');
     await waitForCatalogGridArt(page, visualConstants.CATALOG_PRODUCT_ART_COUNT);
     const layout = await page.evaluate(
       visualMetrics.catalogGridCardsLayOutFlat,
@@ -777,32 +763,32 @@ test.describe("@visual-fixes", () => {
     expect(layout.ok).toBe(true);
     expect(layout.count).toBe(visualConstants.CATALOG_PRODUCT_ART_COUNT);
   });
-  test("cart-edge opens the cart drawer after hover and click @visual-fixes", async ({ page }) => {
+  test('cart-edge opens the cart drawer after hover and click @visual-fixes', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.DESKTOP_HEIGHT_IN_PIXELS,
       width: visualConstants.DESKTOP_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
     await page.waitForFunction(
       () => document.querySelector("button[data-part='cart-edge']") != null,
     );
     const cartEdge = page.locator("button[data-part='cart-edge']");
     await cartEdge.hover();
     await cartEdge.click();
-    const dialog = page.getByRole("dialog", { name: /Carrinho/i });
+    const dialog = page.getByRole('dialog', { name: /Carrinho/i });
     await expect(dialog).toBeVisible();
-    await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
+    await dialog.getByRole('button', { name: 'Fechar carrinho' }).click();
   });
-  test("catalog product art loads for every card @catalog-images @visual-fixes", async ({
+  test('catalog product art loads for every card @catalog-images @visual-fixes', async ({
     page,
   }) => {
     await page.setViewportSize({
       height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
       width: visualConstants.PHONE_WIDTH_IN_PIXELS,
     });
-    await page.goto("/catalogo");
-    await page.waitForLoadState("networkidle");
+    await page.goto('/catalogo');
+    await page.waitForLoadState('networkidle');
     await waitForCatalogGridArt(page, visualConstants.CATALOG_PRODUCT_ART_COUNT);
     const metrics = await page.evaluate(
       visualMetrics.catalogProductArtMetrics,
@@ -811,19 +797,19 @@ test.describe("@visual-fixes", () => {
     expect(metrics.ok).toBe(true);
     expect(metrics.allLoaded).toBe(true);
   });
-  test("catalog product art resolves from a trailing-slash catalog URL @catalog-images @visual-fixes", async ({
+  test('catalog product art resolves from a trailing-slash catalog URL @catalog-images @visual-fixes', async ({
     page,
   }) => {
-    const response = await page.goto("/catalogo/");
+    const response = await page.goto('/catalogo/');
     expect(response?.status()).toBe(visualConstants.HTTP_OK_STATUS);
     await waitForCatalogGridArt(page, visualConstants.CATALOG_PRODUCT_ART_COUNT);
   });
-  test("header cart button matches the menu icon button at 390 @visual-fixes", async ({ page }) => {
+  test('header cart button matches the menu icon button at 390 @visual-fixes', async ({ page }) => {
     await page.setViewportSize({
       height: visualConstants.PHONE_HEIGHT_IN_PIXELS,
       width: visualConstants.PHONE_WIDTH_IN_PIXELS,
     });
-    await page.goto("/");
+    await page.goto('/');
     await visualInteractions.ensureDarkTheme(page);
     const metrics = await page.evaluate(
       visualLayout.headerCartMatchesMenuMetrics,

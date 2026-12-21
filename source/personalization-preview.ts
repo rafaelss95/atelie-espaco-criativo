@@ -1,35 +1,25 @@
-export const personalizationDisplayFontFamily = "Nunito, Trebuchet MS, sans-serif";
+export const personalizationDisplayFontFamily = 'Nunito, Trebuchet MS, sans-serif';
 export const personalizationLabelAgeBadgeMaxWidthInPixels = 88;
 export const personalizationLabelNameMaxWidthInPixels = 96;
 export const personalizationLabelNameMinimumFontSizeInPixels = 9;
 export const personalizationLabelNameStartFontSizeInPixels = 16;
 
-export type PersonalizationDisplayValue = {
-  isPlaceholder: boolean;
-  text: string;
-};
+export type PersonalizationDisplayValue = { isPlaceholder: boolean; text: string };
 
-export type PersonalizationPreviewPlaceholders = {
-  age: string;
-  name: string;
-};
+export type PersonalizationPreviewPlaceholders = { age: string; name: string };
 
-export type PersonalizationArtSlice = {
-  age: string;
-  color: string;
-  name: string;
-};
+export type PersonalizationArtSlice = { age: string; color: string; name: string };
 
 export function formatPersonalizationAgeLabel(age: string): string {
   const trimmed = age.trim();
   if (!trimmed) {
-    return "";
+    return '';
   }
   const yearMatch = trimmed.match(/^ano\s*(\d+)$/i);
   if (yearMatch) {
     const years = Number(yearMatch[1]);
     if (years === 1) {
-      return "1 ano";
+      return '1 ano';
     }
     return `Ano ${years}`;
   }
@@ -42,7 +32,7 @@ export function formatPersonalizationAgeLabel(age: string): string {
   }
   const value = Number(digits[0]);
   if (value === 1) {
-    return "1 ano";
+    return '1 ano';
   }
   return `${value} anos`;
 }

@@ -9,10 +9,10 @@ import {
   FLY_TO_CART_DURATION_IN_MILLISECONDS,
   FILTER_QUERY_PARAMETER,
   SMALL_PACK_QUANTITY,
-} from "#shop/shop-constants.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { getProductsFromApi } from "#source/product-api-client.ts";
-import { getPromotionRulesFromApi, resolveProductPrice } from "#source/promotions.ts";
+} from '#shop/shop-constants.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { getProductsFromApi } from '#source/product-api-client.ts';
+import { getPromotionRulesFromApi, resolveProductPrice } from '#source/promotions.ts';
 
 type ShopProductsDependencies = {
   addKit: (...args: never[]) => void;
@@ -91,14 +91,14 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
       currentPiecePriceByProductId[product.id] = product.piecePriceInReais;
     });
     const highlights = [
-      ...document.querySelectorAll<HTMLAnchorElement>("[data-product-highlight]"),
+      ...document.querySelectorAll<HTMLAnchorElement>('[data-product-highlight]'),
     ];
     const featuredProducts = products.filter((product) => product.isFeatured);
     highlights.forEach((highlight, index) => {
       const product = featuredProducts[index];
       const image = product?.images[0];
-      const element = highlight.querySelector("img");
-      const title = highlight.querySelector("b");
+      const element = highlight.querySelector('img');
+      const title = highlight.querySelector('b');
       if (!product || !image || !element || !title) {
         highlight.hidden = true;
         return;
@@ -130,21 +130,21 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
       card.dataset.category = product.categoryId;
       card.dataset.page = product.pagePath;
       card.dataset.part = product.id.replace(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
-      let theme = "kit";
+      let theme = 'kit';
       switch (product.categoryId) {
-        case "aniversario": {
+        case 'aniversario': {
           break;
         }
-        case "batizado": {
-          theme = "baptism";
+        case 'batizado': {
+          theme = 'baptism';
           break;
         }
-        case "cha-revelacao": {
-          theme = "gender-reveal";
+        case 'cha-revelacao': {
+          theme = 'gender-reveal';
           break;
         }
-        case "kit-montagem":
-        case "lembrancinhas": {
+        case 'kit-montagem':
+        case 'lembrancinhas': {
           break;
         }
       }
@@ -152,7 +152,7 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
       if (thumb) {
         thumb.dataset.theme = theme;
       }
-      const image = card.querySelector<HTMLImageElement>(".product-art");
+      const image = card.querySelector<HTMLImageElement>('.product-art');
       if (image) {
         image.src = assetPath(firstImage.src);
         image.alt = firstImage.alt;
@@ -176,7 +176,7 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
         product.finishing;
       card.querySelector<HTMLElement>("[data-part='product-differential']")!.textContent =
         product.differential;
-      const offer = card.querySelector<HTMLElement>(".price-offer");
+      const offer = card.querySelector<HTMLElement>('.price-offer');
       if (offer) {
         offer.dataset.productId = product.id;
         offer.dataset.basePiecePrice = String(product.piecePriceInReais);
@@ -200,7 +200,7 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
           });
           totalLabel.textContent = formatCopyText(copy.text.totalForQuantityLabelTemplate, {
             pieces: SMALL_PACK_QUANTITY,
-            total: "",
+            total: '',
           });
           total.textContent = formatReais(resolved.finalPriceInReais * SMALL_PACK_QUANTITY);
         }
@@ -215,15 +215,15 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
     }
     syncProductPiecePrices();
     const requested = new URL(window.location.href).searchParams.get(FILTER_QUERY_PARAMETER);
-    const active = document.querySelector(`[data-filter="${requested || "todos"}"]`);
-    applyFilter(active?.getAttribute("data-filter") || "todos");
+    const active = document.querySelector(`[data-filter="${requested || 'todos'}"]`);
+    applyFilter(active?.getAttribute('data-filter') || 'todos');
   }
-  document.querySelectorAll(".product-personal").forEach((form) => {
-    form.querySelector("[name=person-name]")?.addEventListener("input", scheduleProductArt);
-    form.querySelector("[name=person-age]")?.addEventListener("input", scheduleProductArt);
-    form.querySelector("[name=person-notes]")?.addEventListener("input", scheduleProductArt);
-    form.querySelectorAll("[name=person-units]").forEach((radio) => {
-      radio.addEventListener("change", () => {
+  document.querySelectorAll('.product-personal').forEach((form) => {
+    form.querySelector('[name=person-name]')?.addEventListener('input', scheduleProductArt);
+    form.querySelector('[name=person-age]')?.addEventListener('input', scheduleProductArt);
+    form.querySelector('[name=person-notes]')?.addEventListener('input', scheduleProductArt);
+    form.querySelectorAll('[name=person-units]').forEach((radio) => {
+      radio.addEventListener('change', () => {
         syncProductPiecePrices();
         syncSheetDeal();
         scheduleProductArt();
@@ -231,46 +231,46 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
     });
     scheduleProductArt();
   });
-  document.querySelectorAll(".product-stage").forEach(initializeProductImageGallery);
-  document.querySelectorAll<HTMLElement>(".product-stage").forEach((stage) => {
+  document.querySelectorAll('.product-stage').forEach(initializeProductImageGallery);
+  document.querySelectorAll<HTMLElement>('.product-stage').forEach((stage) => {
     void hydrateProductGallery(stage);
   });
   void hydrateCatalogProducts();
   void hydrateCategories();
   void hydrateFeedbacks();
-  document.querySelectorAll("button.button-buy-whatsapp").forEach((button) => {
-    button.addEventListener("click", (event) => {
+  document.querySelectorAll('button.button-buy-whatsapp').forEach((button) => {
+    button.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      const root = button.closest(".product-card, .product-detail");
+      const root = button.closest('.product-card, .product-detail');
       const name = root?.querySelector(copy.text.headingSelectorsForAnimation)?.textContent.trim();
-      const offer = root?.querySelector(".price-offer[data-piece-price]");
+      const offer = root?.querySelector('.price-offer[data-piece-price]');
       const piecePrice = piecePriceFromOffer(offer);
       const price = piecePrice
         ? formatReais(piecePrice)
-        : root?.querySelector(".price-value")?.textContent.trim();
+        : root?.querySelector('.price-value')?.textContent.trim();
       const image =
-        root?.querySelector(".product-art-live") ||
-        root?.querySelector(".product-art, .product-photo");
-      const form = root?.querySelector(".product-personal");
+        root?.querySelector('.product-art-live') ||
+        root?.querySelector('.product-art, .product-photo');
+      const form = root?.querySelector('.product-personal');
       const person = {
-        age: form?.querySelector("[name=person-age]")?.value.trim() || "",
-        color: form?.querySelector("[name=person-color]")?.value.trim() || "",
-        date: form?.querySelector("[name=event-date]")?.value.trim() || "",
-        gender: form?.querySelector("[name=person-gender]:checked")?.value.trim() || "",
-        name: form?.querySelector("[name=person-name]")?.value.trim() || "",
-        notes: form?.querySelector("[name=person-notes]")?.value.trim() || "",
-        units: form?.querySelector("[name=person-units]:checked")?.value.trim() || "",
+        age: form?.querySelector('[name=person-age]')?.value.trim() || '',
+        color: form?.querySelector('[name=person-color]')?.value.trim() || '',
+        date: form?.querySelector('[name=event-date]')?.value.trim() || '',
+        gender: form?.querySelector('[name=person-gender]:checked')?.value.trim() || '',
+        name: form?.querySelector('[name=person-name]')?.value.trim() || '',
+        notes: form?.querySelector('[name=person-notes]')?.value.trim() || '',
+        units: form?.querySelector('[name=person-units]:checked')?.value.trim() || '',
       };
       if (!name) {
         return;
       }
       addKit(name, price, findCartImageSource(image), image?.alt || name, person);
       flyProductToCart(image || root);
-      if (sessionStorage.getItem("atelie-cart-opened") === "1") {
+      if (sessionStorage.getItem('atelie-cart-opened') === '1') {
         return;
       }
-      sessionStorage.setItem("atelie-cart-opened", "1");
+      sessionStorage.setItem('atelie-cart-opened', '1');
       if (cartPanel?.hidden) {
         openCart();
       }
@@ -286,9 +286,9 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
       return;
     }
     const ghost = fromElement.cloneNode(true);
-    ghost.setAttribute("data-cart-fly", "");
-    ghost.setAttribute("aria-hidden", "true");
-    ghost.removeAttribute("id");
+    ghost.setAttribute('data-cart-fly', '');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.removeAttribute('id');
     const sx = start.left + start.width / CENTER_DIVISOR;
     const sy = start.top + start.height / CENTER_DIVISOR;
     const ex = end.left + end.width / CENTER_DIVISOR;
@@ -300,28 +300,20 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
         FLY_ARC_HEIGHT_IN_PIXELS,
         Math.max(FLY_ARC_MINIMUM_IN_PIXELS, Math.abs(ex - sx) * FLY_ARC_SPAN_RATIO),
       );
-    ghost.style.left = "0px";
-    ghost.style.top = "0px";
+    ghost.style.left = '0px';
+    ghost.style.top = '0px';
     ghost.style.width = `${start.width}px`;
     ghost.style.height = `${start.height}px`;
     ghost.style.offsetPath = `path("M ${sx} ${sy} Q ${cx} ${cy} ${ex} ${ey}")`;
-    ghost.style.offsetRotate = "0deg";
-    ghost.style.offsetAnchor = "center";
+    ghost.style.offsetRotate = '0deg';
+    ghost.style.offsetAnchor = 'center';
     document.body.appendChild(ghost);
     const flight = ghost.animate(
       [
+        { offsetDistance: '0%', opacity: 1, transform: copy.text.themeIntroScaleRotate },
+        { offsetDistance: '55%', opacity: 1, transform: copy.text.themeIdleScaleRotate },
         {
-          offsetDistance: "0%",
-          opacity: 1,
-          transform: copy.text.themeIntroScaleRotate,
-        },
-        {
-          offsetDistance: "55%",
-          opacity: 1,
-          transform: copy.text.themeIdleScaleRotate,
-        },
-        {
-          offsetDistance: "100%",
+          offsetDistance: '100%',
           opacity: FLY_END_OPACITY,
           transform: copy.text.themeExitScaleRotate,
         },
@@ -329,7 +321,7 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
       {
         duration: FLY_TO_CART_DURATION_IN_MILLISECONDS,
         easing: copy.text.themeRevealEaseBezier,
-        fill: "forwards",
+        fill: 'forwards',
       },
     );
     flight.onfinish = () => {
@@ -338,8 +330,8 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
       bump(document.querySelector("[data-part='cart-edge']"));
     };
   }
-  document.querySelectorAll(".product-card").forEach((card) => {
-    card.addEventListener("click", (event) => {
+  document.querySelectorAll('.product-card').forEach((card) => {
+    card.addEventListener('click', (event) => {
       if (event.target.closest(copy.text.buttonLinkEaseBezier)) {
         return;
       }
@@ -349,7 +341,7 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
       }
     });
   });
-  cartToggle?.addEventListener("click", () => {
+  cartToggle?.addEventListener('click', () => {
     hidePageTip();
     if (cartPanel?.hidden) {
       openCart();
@@ -357,19 +349,19 @@ export function initializeShopProducts(dependencies: ShopProductsDependencies) {
       closeCart();
     }
   });
-  cartClose?.addEventListener("click", () => {
+  cartClose?.addEventListener('click', () => {
     hidePageTip();
     closeCart();
   });
   document
     .querySelector("[data-part='cart-backdrop']")
-    ?.addEventListener("click", () => closeCart());
-  document.querySelector(".header")?.addEventListener("click", (event) => {
+    ?.addEventListener('click', () => closeCart());
+  document.querySelector('.header')?.addEventListener('click', (event) => {
     const target = event.target;
     if (
       !(target instanceof Element) ||
       cartToggle?.contains(target) ||
-      target.closest("[data-scroll]")
+      target.closest('[data-scroll]')
     ) {
       return;
     }

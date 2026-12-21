@@ -1,9 +1,9 @@
 {
   "devDependencies": {
-    "@astrojs/compiler-rs": "0.5.3",
+    "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.49.1",
-    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#18c2f9efc7693e71a2a0b5b458395639e64ca470",
+    "@playwright/test": "1.66.0",
+    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#24e123fd2798971e9c5894c79fb919726e80eef3",
     "@types/node": "22.20.7",
     "@vitest/coverage-v8": "5.1.2",
     "astro": "7.4.14",

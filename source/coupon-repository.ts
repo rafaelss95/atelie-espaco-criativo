@@ -1,19 +1,14 @@
-import type { CouponRecord } from "#source/coupon.ts";
+import type { CouponRecord } from '#source/coupon.ts';
 
-type CouponPayload = {
-  code?: unknown;
-  discountPercentage?: unknown;
-};
+type CouponPayload = { code?: unknown; discountPercentage?: unknown };
 
-type CouponLookupResponse = {
-  coupon?: CouponPayload | null;
-};
+type CouponLookupResponse = { coupon?: CouponPayload | null };
 
 const MINIMUM_COUPON_DISCOUNT_PERCENTAGE = 0;
 const MAXIMUM_COUPON_DISCOUNT_PERCENTAGE = 100;
 
 function couponRecordFromPayload(payload: unknown): CouponRecord | null {
-  if (typeof payload !== "object" || payload === null || !("coupon" in payload)) {
+  if (typeof payload !== 'object' || payload === null || !('coupon' in payload)) {
     return null;
   }
   const response = payload as CouponLookupResponse;
@@ -22,8 +17,8 @@ function couponRecordFromPayload(payload: unknown): CouponRecord | null {
     return null;
   }
   if (
-    typeof coupon.code !== "string" ||
-    typeof coupon.discountPercentage !== "number" ||
+    typeof coupon.code !== 'string' ||
+    typeof coupon.discountPercentage !== 'number' ||
     coupon.discountPercentage <= MINIMUM_COUPON_DISCOUNT_PERCENTAGE ||
     coupon.discountPercentage > MAXIMUM_COUPON_DISCOUNT_PERCENTAGE
   ) {
@@ -33,15 +28,15 @@ function couponRecordFromPayload(payload: unknown): CouponRecord | null {
 }
 
 export async function getCoupon(code: string): Promise<CouponRecord | null> {
-  const normalizedCode = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const normalizedCode = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!normalizedCode) {
     return null;
   }
   try {
-    const response = await fetch("/api/coupons", {
+    const response = await fetch('/api/coupons', {
       body: JSON.stringify({ code: normalizedCode }),
-      headers: { "Content-Type": "application/json" },
-      method: "POST",
+      headers: { 'Content-Type': 'application/json' },
+      method: 'POST',
     });
     if (!response.ok) {
       return null;

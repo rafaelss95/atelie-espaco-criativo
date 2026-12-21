@@ -1,5 +1,5 @@
-import type { WorkerEnvironment } from "#worker/shared.ts";
-import { lookupCoupon, COUPON_LOOKUP_PATH } from "#worker/coupon.ts";
+import type { WorkerEnvironment } from '#worker/shared.ts';
+import { lookupCoupon, COUPON_LOOKUP_PATH } from '#worker/coupon.ts';
 import {
   CATEGORIES_API_PATH,
   FEEDBACKS_API_PATH,
@@ -12,7 +12,7 @@ import {
   PROMOTIONS_API_PATH,
   SHIPPING_REGIONS_API_PATH,
   SITEMAP_PATH,
-} from "#worker/products.ts";
+} from '#worker/products.ts';
 import {
   beginAuthorization,
   calculateShipping,
@@ -20,10 +20,10 @@ import {
   SHIPPING_CALLBACK_PATH,
   SHIPPING_CONNECT_PATH,
   SHIPPING_QUOTE_PATH,
-} from "#worker/shipping.ts";
+} from '#worker/shipping.ts';
 
-export type { ProductDatabase, WorkerEnvironment } from "#worker/shared.ts";
-export { ShippingTokenStore } from "#worker/shipping.ts";
+export type { ProductDatabase, WorkerEnvironment } from '#worker/shared.ts';
+export { ShippingTokenStore } from '#worker/shipping.ts';
 
 const worker = {
   async fetch(request: Request, environment: WorkerEnvironment): Promise<Response> {
@@ -59,7 +59,7 @@ const worker = {
     if (url.pathname.startsWith(`${PRODUCTS_API_PATH}/`)) {
       return productBySlug(request, url.pathname, environment);
     }
-    if (url.pathname.startsWith("/produtos/")) {
+    if (url.pathname.startsWith('/produtos/')) {
       return productPage(request, url.pathname, environment);
     }
     return environment.ASSETS.fetch(request);

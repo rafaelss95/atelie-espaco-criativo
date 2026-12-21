@@ -2,29 +2,18 @@ export type ProductId = string;
 
 export type ProductRouteSlug = string;
 
-export type ProductImage = {
-  alt: string;
-  src: string;
-};
+export type ProductImage = { alt: string; src: string };
 
-export type ProductDimensions = {
-  height: number;
-  length: number;
-  width: number;
-};
+export type ProductDimensions = { height: number; length: number; width: number };
 
 export type ProductPieceMix = {
   assemblyText?: string;
-  kind?: "easy-assembly";
+  kind?: 'easy-assembly';
   parts?: readonly ProductPieceMixPart[];
   referenceTotal?: number;
 };
 
-export type ProductPieceMixPart = {
-  pluralName: string;
-  singularName: string;
-  weight: number;
-};
+export type ProductPieceMixPart = { pluralName: string; singularName: string; weight: number };
 
 export type ProductRecord = {
   categoryId: string;

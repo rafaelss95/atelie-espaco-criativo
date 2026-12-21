@@ -1,14 +1,14 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require('@playwright/test');
 const CART_CENTER_TOLERANCE_IN_PIXELS = 4;
 const CENTER_DIVISOR = 2;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const DRAG_STEP_COUNT = 8;
-const FOOTER_TAGLINE = "Transformamos festas em memórias inesquecíveis";
+const FOOTER_TAGLINE = 'Transformamos festas em memórias inesquecíveis';
 const FOOTER_VISIBLE_RATIO = 0.45;
 const HEADER_CENTER_TOLERANCE_IN_PIXELS = 2;
 const HEADER_HEIGHT_LIMIT_IN_PIXELS = 80;
 const IGNORED_BOX_IN_PIXELS = 24;
-const OPEN_CART_LABEL = "Abrir carrinho";
+const OPEN_CART_LABEL = 'Abrir carrinho';
 const PHONE_WIDTH_LIMIT_IN_PIXELS = 430;
 const POPUP_WAIT_IN_MILLISECONDS = 4000;
 const SCROLL_END_RATIO = 0.28;
@@ -17,14 +17,14 @@ const THEME_SWITCH_NAME = /^Modo (claro|escuro)$/u;
 const TOUCH_TARGET_IN_PIXELS = 44;
 const VISIBLE_BOX_MINIMUM_IN_PIXELS = 2;
 const pages = [
-  ["/", "home"],
-  ["/catalogo", "catalog"],
-  ["/produtos/kit-sacolinhas-meninas", "product"],
+  ['/', 'home'],
+  ['/catalogo', 'catalog'],
+  ['/produtos/kit-sacolinhas-meninas', 'product'],
 ];
 
 test.beforeEach(async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.route("**/*.mp4", (route) => route.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('**/*.mp4', (route) => route.abort());
 });
 
 function overlaps(left, right) {
@@ -55,26 +55,26 @@ async function horizontalOverflow(page) {
 
 async function emptyHeaderBoxes(page) {
   return page.evaluate((ignoredBoxInPixels) => {
-    const header = document.querySelector("header");
+    const header = document.querySelector('header');
     if (!header) {
-      return ["missing header"];
+      return ['missing header'];
     }
     const problems = [];
-    for (const element of header.querySelectorAll("*")) {
+    for (const element of header.querySelectorAll('*')) {
       const style = getComputedStyle(element);
-      if (style.display === "none" || style.visibility === "hidden" || style.opacity === "0") {
+      if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {
         continue;
       }
       const box = element.getBoundingClientRect();
       if (box.width < ignoredBoxInPixels || box.height < ignoredBoxInPixels) {
         continue;
       }
-      if (element.getAttribute("aria-hidden") === "true") {
+      if (element.getAttribute('aria-hidden') === 'true') {
         continue;
       }
-      const text = (element.innerText || "").trim();
-      const name = element.getAttribute("aria-label") || "";
-      const media = element.matches("svg, img") || Boolean(element.querySelector("svg, img"));
+      const text = (element.innerText || '').trim();
+      const name = element.getAttribute('aria-label') || '';
+      const media = element.matches('svg, img') || Boolean(element.querySelector('svg, img'));
       if (!text && !name && !media && element.children.length === 0) {
         problems.push(element.tagName);
       }
@@ -84,7 +84,7 @@ async function emptyHeaderBoxes(page) {
 }
 
 async function themePaint(page) {
-  return page.getByRole("switch", { name: /Modo/ }).evaluate((node) => {
+  return page.getByRole('switch', { name: /Modo/ }).evaluate((node) => {
     const style = getComputedStyle(node);
     return {
       background: style.backgroundColor,
@@ -94,40 +94,40 @@ async function themePaint(page) {
   });
 }
 
-test("a narrow page stays inside the screen @mobile-layout", async ({ page }) => {
+test('a narrow page stays inside the screen @mobile-layout', async ({ page }) => {
   for (const [url] of pages) {
     await page.goto(url);
     expect(await horizontalOverflow(page), url).toBeLessThanOrEqual(1);
   }
-  await page.goto("/404.html");
+  await page.goto('/404.html');
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
 });
 
-test("the header controls stay apart and large enough to tap @mobile-layout", async ({ page }) => {
+test('the header controls stay apart and large enough to tap @mobile-layout', async ({ page }) => {
   const narrow = page.viewportSize().width <= PHONE_WIDTH_LIMIT_IN_PIXELS;
   for (const [url] of pages) {
     await page.goto(url);
-    const header = page.getByRole("banner");
+    const header = page.getByRole('banner');
     const boxes = [
-      ...(await visibleBoxes(header.getByRole("link"))),
-      ...(await visibleBoxes(header.getByRole("button"))),
-      ...(await visibleBoxes(header.getByRole("switch"))),
+      ...(await visibleBoxes(header.getByRole('link'))),
+      ...(await visibleBoxes(header.getByRole('button'))),
+      ...(await visibleBoxes(header.getByRole('switch'))),
     ];
     for (let left = 0; left < boxes.length; left += 1) {
       for (let right = left + 1; right < boxes.length; right += 1) {
         expect(overlaps(boxes[left], boxes[right]), url).toBe(false);
       }
     }
-    await expect(header.getByRole("link", { name: /Ateliê Espaço Criativo/ })).toBeVisible();
+    await expect(header.getByRole('link', { name: /Ateliê Espaço Criativo/ })).toBeVisible();
     expect(await emptyHeaderBoxes(page), url).toEqual([]);
     if (!narrow) {
       continue;
     }
     const targets = [
       ...boxes,
-      ...(await visibleBoxes(page.getByRole("link", { name: "Ver catálogo" }))),
-      ...(await visibleBoxes(page.getByRole("link", { name: "Falar conosco no WhatsApp" }))),
-      ...(await visibleBoxes(page.getByRole("button", { exact: true, name: "Carrinho" }))),
+      ...(await visibleBoxes(page.getByRole('link', { name: 'Ver catálogo' }))),
+      ...(await visibleBoxes(page.getByRole('link', { name: 'Falar conosco no WhatsApp' }))),
+      ...(await visibleBoxes(page.getByRole('button', { exact: true, name: 'Carrinho' }))),
     ];
     for (const box of targets) {
       expect(box.width, url).toBeGreaterThanOrEqual(TOUCH_TARGET_IN_PIXELS);
@@ -139,13 +139,13 @@ test("the header controls stay apart and large enough to tap @mobile-layout", as
 async function floatingBoxes(page) {
   return page.evaluate((visibleMinimumInPixels) => {
     const boxes = [];
-    for (const node of document.querySelectorAll("a, button")) {
+    for (const node of document.querySelectorAll('a, button')) {
       const style = getComputedStyle(node);
       const fixed =
-        style.position === "fixed" ||
-        (node.closest(".float-navigation") != null &&
-          getComputedStyle(node.closest(".float-navigation")).position === "fixed");
-      if (!fixed || style.display === "none" || style.visibility === "hidden") {
+        style.position === 'fixed' ||
+        (node.closest('.float-navigation') != null &&
+          getComputedStyle(node.closest('.float-navigation')).position === 'fixed');
+      if (!fixed || style.display === 'none' || style.visibility === 'hidden') {
         continue;
       }
       if (node.hidden) {
@@ -162,7 +162,7 @@ async function floatingBoxes(page) {
       }
       boxes.push({
         height: box.height,
-        name: node.getAttribute("aria-label") || "",
+        name: node.getAttribute('aria-label') || '',
         width: box.width,
         x: box.x,
         y: box.y,
@@ -187,29 +187,29 @@ async function expectFloatingCart(page) {
   }
 }
 
-test("the floating cart stays centered and clear of the other controls @mobile-layout", async ({
+test('the floating cart stays centered and clear of the other controls @mobile-layout', async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto('/');
   await expectFloatingCart(page);
   await page
-    .getByRole("heading", { name: "Tudo o que você precisa saber antes de pedir" })
+    .getByRole('heading', { name: 'Tudo o que você precisa saber antes de pedir' })
     .scrollIntoViewIfNeeded();
-  await expect(page.getByRole("button", { name: "Voltar ao topo" })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Voltar ao topo' })).toBeVisible();
   await expectFloatingCart(page);
 });
 
-test("the phone header keeps four controls on one line @mobile-layout", async ({ page }) => {
-  test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, "phone widths");
+test('the phone header keeps four controls on one line @mobile-layout', async ({ page }) => {
+  test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, 'phone widths');
   const names = [
-    ["button", "Abrir menu"],
-    ["button", "Abrir carrinho"],
-    ["switch", THEME_SWITCH_NAME],
-    ["link", "Shopee"],
+    ['button', 'Abrir menu'],
+    ['button', 'Abrir carrinho'],
+    ['switch', THEME_SWITCH_NAME],
+    ['link', 'Shopee'],
   ];
   for (const [url] of pages) {
     await page.goto(url);
-    const header = page.getByRole("banner");
+    const header = page.getByRole('banner');
     const bar = await header.boundingBox();
     expect(bar.height, url).toBeLessThanOrEqual(HEADER_HEIGHT_LIMIT_IN_PIXELS);
     const controls = [];
@@ -231,7 +231,7 @@ test("the phone header keeps four controls on one line @mobile-layout", async ({
       expect(controls[index].x, url).toBeGreaterThan(controls[index - 1].x);
       expect(overlaps(controls[index - 1], controls[index]), url).toBe(false);
     }
-    const brand = await header.getByRole("link", { name: "Ateliê Espaço Criativo" }).boundingBox();
+    const brand = await header.getByRole('link', { name: 'Ateliê Espaço Criativo' }).boundingBox();
     for (const control of controls) {
       expect(overlaps(brand, control), url).toBe(false);
     }
@@ -239,13 +239,13 @@ test("the phone header keeps four controls on one line @mobile-layout", async ({
   }
 });
 
-test("floating controls stay clear of the footer @mobile-layout", async ({ page }) => {
-  test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, "phone widths");
-  await page.goto("/");
-  const lastQuestion = page.locator("summary", { hasText: "E se a festa for cancelada?" });
+test('floating controls stay clear of the footer @mobile-layout', async ({ page }) => {
+  test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, 'phone widths');
+  await page.goto('/');
+  const lastQuestion = page.locator('summary', { hasText: 'E se a festa for cancelada?' });
   await lastQuestion.scrollIntoViewIfNeeded();
   await lastQuestion.focus();
-  await page.keyboard.press("End");
+  await page.keyboard.press('End');
   const view = page.viewportSize();
   await page.mouse.move(view.width / CENTER_DIVISOR, view.height * SCROLL_START_RATIO);
   await page.mouse.down();
@@ -253,16 +253,14 @@ test("floating controls stay clear of the footer @mobile-layout", async ({ page 
     steps: DRAG_STEP_COUNT,
   });
   await page.mouse.up();
-  const footer = page.getByRole("contentinfo");
-  const slogan = footer.getByText(FOOTER_TAGLINE, {
-    exact: true,
-  });
+  const footer = page.getByRole('contentinfo');
+  const slogan = footer.getByText(FOOTER_TAGLINE, { exact: true });
   const sloganBox = await slogan.boundingBox();
   expect(sloganBox.y).toBeLessThan(view.height);
   expect(sloganBox.y + sloganBox.height).toBeGreaterThan(view.height * FOOTER_VISIBLE_RATIO);
   const content = [
-    ...(await visibleBoxes(footer.getByRole("link"))),
-    ...(await visibleBoxes(footer.getByRole("paragraph"))),
+    ...(await visibleBoxes(footer.getByRole('link'))),
+    ...(await visibleBoxes(footer.getByRole('paragraph'))),
   ];
   const floats = await floatingBoxes(page);
   expect(floats.length).toBeGreaterThan(0);
@@ -273,13 +271,13 @@ test("floating controls stay clear of the footer @mobile-layout", async ({ page 
   }
 });
 
-test("a tap keeps a floating control the same width @mobile-layout", async ({ page }) => {
-  test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, "phone widths");
-  await page.goto("/");
-  const whatsapp = page.getByRole("link", { name: "Falar conosco no WhatsApp" });
+test('a tap keeps a floating control the same width @mobile-layout', async ({ page }) => {
+  test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, 'phone widths');
+  await page.goto('/');
+  const whatsapp = page.getByRole('link', { name: 'Falar conosco no WhatsApp' });
   const before = await whatsapp.boundingBox();
   const popupPromise = page
-    .waitForEvent("popup", { timeout: POPUP_WAIT_IN_MILLISECONDS })
+    .waitForEvent('popup', { timeout: POPUP_WAIT_IN_MILLISECONDS })
     .catch(() => null);
   await whatsapp.tap();
   const popup = await popupPromise;
@@ -289,9 +287,9 @@ test("a tap keeps a floating control the same width @mobile-layout", async ({ pa
   const after = await whatsapp.boundingBox();
   expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(1);
   await page
-    .getByRole("heading", { name: "Tudo o que você precisa saber antes de pedir" })
+    .getByRole('heading', { name: 'Tudo o que você precisa saber antes de pedir' })
     .scrollIntoViewIfNeeded();
-  const top = page.getByRole("button", { name: "Voltar ao topo" });
+  const top = page.getByRole('button', { name: 'Voltar ao topo' });
   await expect(top).toBeVisible();
   const topBefore = await top.boundingBox();
   await top.hover();
@@ -301,14 +299,14 @@ test("a tap keeps a floating control the same width @mobile-layout", async ({ pa
   await expect(top).toBeHidden();
 });
 
-test("the floating WhatsApp icon stays centered on phone widths @mobile-layout", async ({
+test('the floating WhatsApp icon stays centered on phone widths @mobile-layout', async ({
   page,
 }) => {
-  test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, "phone widths");
-  await page.goto("/");
-  const whatsapp = page.getByRole("link", { name: "Pedir no WhatsApp" }).last();
+  test.skip(page.viewportSize().width > PHONE_WIDTH_LIMIT_IN_PIXELS, 'phone widths');
+  await page.goto('/');
+  const whatsapp = page.getByRole('link', { name: 'Pedir no WhatsApp' }).last();
   const buttonBox = await whatsapp.boundingBox();
-  const iconBox = await whatsapp.locator("svg").boundingBox();
+  const iconBox = await whatsapp.locator('svg').boundingBox();
   const buttonCenter = buttonBox.x + buttonBox.width / CENTER_DIVISOR;
   const iconCenter = iconBox.x + iconBox.width / CENTER_DIVISOR;
   expect(Math.abs(iconCenter - buttonCenter)).toBeLessThanOrEqual(
@@ -316,38 +314,38 @@ test("the floating WhatsApp icon stays centered on phone widths @mobile-layout",
   );
 });
 
-test("the floating WhatsApp icon stays beside its label on hover @mobile-layout", async ({
+test('the floating WhatsApp icon stays beside its label on hover @mobile-layout', async ({
   page,
 }) => {
-  test.skip(page.viewportSize().width <= PHONE_WIDTH_LIMIT_IN_PIXELS, "fine pointers");
-  await page.goto("/");
-  const whatsapp = page.getByRole("link", { name: "Pedir no WhatsApp" }).last();
+  test.skip(page.viewportSize().width <= PHONE_WIDTH_LIMIT_IN_PIXELS, 'fine pointers');
+  await page.goto('/');
+  const whatsapp = page.getByRole('link', { name: 'Pedir no WhatsApp' }).last();
   await whatsapp.hover();
   const buttonBox = await whatsapp.boundingBox();
-  const iconBox = await whatsapp.locator("svg").boundingBox();
-  const labelBox = await whatsapp.getByText("Pedir no WhatsApp", { exact: true }).boundingBox();
+  const iconBox = await whatsapp.locator('svg').boundingBox();
+  const labelBox = await whatsapp.getByText('Pedir no WhatsApp', { exact: true }).boundingBox();
   expect(iconBox.x).toBeGreaterThanOrEqual(buttonBox.x);
   expect(iconBox.x + iconBox.width).toBeLessThan(labelBox.x);
 });
 
-test("the theme switch has no extra box @mobile-layout", async ({ page }) => {
-  await page.goto("/");
+test('the theme switch has no extra box @mobile-layout', async ({ page }) => {
+  await page.goto('/');
   const paint = await themePaint(page);
-  expect(paint.background).toBe("rgba(0, 0, 0, 0)");
-  expect(paint.border).toBe("0px");
-  expect(paint.shadow).toBe("none");
-  await expect(page.getByRole("switch", { name: THEME_SWITCH_NAME })).toBeVisible();
+  expect(paint.background).toBe('rgba(0, 0, 0, 0)');
+  expect(paint.border).toBe('0px');
+  expect(paint.shadow).toBe('none');
+  await expect(page.getByRole('switch', { name: THEME_SWITCH_NAME })).toBeVisible();
   const wide = page.viewportSize().width >= DESKTOP_WIDTH_IN_PIXELS;
   if (wide) {
     await expect(page.getByText(THEME_SWITCH_NAME, { exact: true })).toBeVisible();
   }
 });
 
-test("the home, the catalog, and a product match the saved picture @mobile-layout", async ({
+test('the home, the catalog, and a product match the saved picture @mobile-layout', async ({
   page,
 }, information) => {
   const project = information.project.name;
-  test.skip(project !== "desktop-light" && project !== "phone-webkit-430", "one picture per size");
+  test.skip(project !== 'desktop-light' && project !== 'phone-webkit-430', 'one picture per size');
   for (const [url, name] of pages) {
     await page.goto(url);
     await expect(page).toHaveScreenshot(`${name}.png`);

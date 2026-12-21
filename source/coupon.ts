@@ -1,4 +1,1 @@
-export type CouponRecord = {
-  code: string;
-  discountPercentage: number;
-};
+export type CouponRecord = { code: string; discountPercentage: number };

@@ -1,13 +1,13 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require('@playwright/test');
 const PHONE_HEIGHT_IN_PIXELS = 844;
 const PHONE_WIDTH_IN_PIXELS = 390;
 const DESKTOP_HEIGHT_IN_PIXELS = 800;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
 const pages = [
-  ["/", "home"],
-  ["/catalogo", "catalog"],
-  ["/produtos/kit-sacolinhas-meninas", "product"],
-  ["/404.html", "not-found"],
+  ['/', 'home'],
+  ['/catalogo', 'catalog'],
+  ['/produtos/kit-sacolinhas-meninas', 'product'],
+  ['/404.html', 'not-found'],
 ];
 
 const viewports = [
@@ -16,26 +16,23 @@ const viewports = [
 ];
 
 test.beforeEach(async ({ page }, testInformation) => {
-  const theme = testInformation.project.name.includes("dark") ? "dark" : "light";
-  await page.emulateMedia({
-    colorScheme: theme,
-    reducedMotion: "reduce",
-  });
+  const theme = testInformation.project.name.includes('dark') ? 'dark' : 'light';
+  await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
   await page.addInitScript((chosen) => {
-    localStorage.setItem("atelie-theme", chosen);
+    localStorage.setItem('atelie-theme', chosen);
   }, theme);
-  await page.route("**/*.mp4", (route) => route.abort());
+  await page.route('**/*.mp4', (route) => route.abort());
 });
 
-test("the document width stays within the viewport @scroll-bounds", async ({
+test('the document width stays within the viewport @scroll-bounds', async ({
   page,
 }, testInformation) => {
-  const theme = testInformation.project.name.includes("dark") ? "dark" : "light";
+  const theme = testInformation.project.name.includes('dark') ? 'dark' : 'light';
   for (const [url, label] of pages) {
     for (const viewport of viewports) {
       await page.setViewportSize(viewport);
       await page.goto(url);
-      await page.waitForLoadState("networkidle");
+      await page.waitForLoadState('networkidle');
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );

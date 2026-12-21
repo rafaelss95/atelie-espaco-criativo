@@ -2,14 +2,14 @@ const {
   CENTER_DIVISOR,
   HEADER_CLEARANCE_TOLERANCE_IN_PIXELS,
   VISIBLE_BOX_MINIMUM_IN_PIXELS,
-} = require("#site/tests/helpers/visual-fixes-constants.cjs");
-const { cartFieldControlGeometryMatches } = require("#site/tests/helpers/visual-fixes-metrics.cjs");
+} = require('#site/tests/helpers/visual-fixes-constants.cjs');
+const { cartFieldControlGeometryMatches } = require('#site/tests/helpers/visual-fixes-metrics.cjs');
 
 function headerCartMatchesMenuMetrics(toleranceInPixels) {
-  const menu = document.querySelector(".header .menu-toggle");
-  const cart = document.querySelector(".header .cart-toggle");
-  const menuBar = menu?.querySelector("span");
-  const cartIcon = cart?.querySelector(".cart-icon svg");
+  const menu = document.querySelector('.header .menu-toggle');
+  const cart = document.querySelector('.header .cart-toggle');
+  const menuBar = menu?.querySelector('span');
+  const cartIcon = cart?.querySelector('.cart-icon svg');
   if (!menu || !cart || !menuBar || !cartIcon) {
     return { ok: false };
   }
@@ -37,22 +37,22 @@ function cartDrawerLayoutMetrics(options) {
   const dialogRect = dialog.getBoundingClientRect();
   const dialogStyle = getComputedStyle(dialog);
   const paddingInlineInPixels = Number.parseFloat(dialogStyle.paddingLeft);
-  const title = dialog.querySelector(".cart-head h2");
+  const title = dialog.querySelector('.cart-head h2');
   const closeButton = dialog.querySelector("[data-part='cart-close']");
-  const footBody = dialog.querySelector(".cart-foot-body");
+  const footBody = dialog.querySelector('.cart-foot-body');
   const couponRow = footBody?.querySelector('[data-field-action="coupon"]');
   const postalCodeRow = footBody?.querySelector('[data-field-action="postal-code"]');
-  const totalRow = footBody?.querySelector(".cart-total");
+  const totalRow = footBody?.querySelector('.cart-total');
   const sendButton = dialog.querySelector("[data-part='cart-send']");
   if (!title || !closeButton || !footBody || !couponRow || !postalCodeRow || !sendButton) {
     return { ok: false };
   }
   const titleRect = title.getBoundingClientRect();
   const closeRect = closeButton.getBoundingClientRect();
-  const couponInput = couponRow.querySelector("input");
-  const postalCodeInput = postalCodeRow.querySelector("input");
-  const couponButton = couponRow.querySelector(".button");
-  const postalCodeButton = postalCodeRow.querySelector(".button");
+  const couponInput = couponRow.querySelector('input');
+  const postalCodeInput = postalCodeRow.querySelector('input');
+  const couponButton = couponRow.querySelector('.button');
+  const postalCodeButton = postalCodeRow.querySelector('.button');
   if (!couponInput || !postalCodeInput || !couponButton || !postalCodeButton) {
     return { ok: false };
   }
@@ -96,7 +96,7 @@ function cartDrawerLayoutMetrics(options) {
     Number.parseFloat(sendStyle.borderTopLeftRadius) <= sendRadiusMaxInPixels &&
     Number.parseFloat(sendStyle.borderTopRightRadius) <= sendRadiusMaxInPixels;
   let maxRight = dialogRect.left;
-  for (const node of dialog.querySelectorAll("*")) {
+  for (const node of dialog.querySelectorAll('*')) {
     const box = node.getBoundingClientRect();
     if (box.width > 0) {
       maxRight = Math.max(maxRight, box.right);
@@ -123,13 +123,13 @@ function cartDrawerLayoutMetrics(options) {
 }
 
 function mainHorizontalOverflow() {
-  const main = document.querySelector("main");
+  const main = document.querySelector('main');
   if (!main) {
     return 0;
   }
   const bounds = main.getBoundingClientRect();
   let maxRight = bounds.left;
-  for (const node of main.querySelectorAll("*")) {
+  for (const node of main.querySelectorAll('*')) {
     const box = node.getBoundingClientRect();
     if (box.width > 0) {
       maxRight = Math.max(maxRight, box.right);
@@ -141,20 +141,20 @@ function mainHorizontalOverflow() {
 function headerStoreNameLayout1280(options) {
   const handleBelowTolerance = options.handleBelowTolerance;
   const textWidthTolerance = options.textWidthTolerance;
-  const label = document.querySelector(".header .brand-name");
-  const handle = document.querySelector(".header .brand-handle");
+  const label = document.querySelector('.header .brand-name');
+  const handle = document.querySelector('.header .brand-handle');
   if (!label || !handle) {
     return { ok: false };
   }
   const nameRect = label.getBoundingClientRect();
   const handleRect = handle.getBoundingClientRect();
   const style = getComputedStyle(label);
-  const fullText = (label.textContent || "").trim();
+  const fullText = (label.textContent || '').trim();
   return {
     fullText,
     handleBelow: handleRect.top >= nameRect.bottom - handleBelowTolerance,
     isFullTextVisible:
-      style.textOverflow !== "ellipsis" &&
+      style.textOverflow !== 'ellipsis' &&
       label.scrollWidth <= label.clientWidth + textWidthTolerance,
     ok: true,
     oneLine:
@@ -176,7 +176,7 @@ function headerControlsBaselineLayout(options) {
       return null;
     }
     const style = getComputedStyle(node);
-    if (style.display === "none" || style.visibility === "hidden" || node.hidden) {
+    if (style.display === 'none' || style.visibility === 'hidden' || node.hidden) {
       return null;
     }
     const rect = node.getBoundingClientRect();
@@ -191,16 +191,16 @@ function headerControlsBaselineLayout(options) {
       top: rect.top,
     };
   }
-  const brandBadge = measure(".header .brand-badge");
-  const brand = measure(".header .brand");
-  const lockupBox = measure(".header .brand-lockup");
-  const handleBox = measure(".header .brand-handle");
+  const brandBadge = measure('.header .brand-badge');
+  const brand = measure('.header .brand');
+  const lockupBox = measure('.header .brand-lockup');
+  const handleBox = measure('.header .brand-handle');
   const controlBoxes = controls.slice(1).map(measure);
   if (!brandBadge || !brand || controlBoxes.some((box) => !box)) {
-    return { ok: false, reason: "missing control" };
+    return { ok: false, reason: 'missing control' };
   }
   if (!lockupBox) {
-    return { ok: false, reason: "missing lockup" };
+    return { ok: false, reason: 'missing lockup' };
   }
   const anchors = [brandBadge, ...controlBoxes].map((box) => box.centerX);
   const orderOk = anchors.every(
@@ -212,40 +212,34 @@ function headerControlsBaselineLayout(options) {
     handleBox ? Math.min(handleBox.right, lockupBox.right) : lockupBox.right,
   );
   const controlsClearLogo = controlBoxes.every((box) => box.left >= contentRight - orderTolerance);
-  const nameBox = measure(".header .brand-name");
+  const nameBox = measure('.header .brand-name');
   const nameRight = nameBox ? Math.min(nameBox.right, lockupBox.right) : lockupBox.right;
   const nameClear = controlBoxes.every((box) => box.left >= nameRight - orderTolerance);
-  const handle = document.querySelector(".header .brand-handle");
+  const handle = document.querySelector('.header .brand-handle');
   let isHandleOk = true;
   if (handle) {
     const handleStyle = getComputedStyle(handle);
-    if (handleStyle.display !== "none" && !handle.hidden) {
-      const handleText = (handle.textContent || "").trim();
+    if (handleStyle.display !== 'none' && !handle.hidden) {
+      const handleText = (handle.textContent || '').trim();
       const isHandleUnclipped =
         handle.scrollWidth <= handle.clientWidth + textWidthToleranceInPixels ||
         handleText.endsWith(handlePlaceholderSuffix);
       isHandleOk = isHandleUnclipped;
     }
   }
-  return {
-    controlsClearLogo,
-    isHandleOk,
-    nameClear,
-    ok: true,
-    orderOk,
-  };
+  return { controlsClearLogo, isHandleOk, nameClear, ok: true, orderOk };
 }
 
 function headerMobileHandleLayout(options) {
   const minHitInPixels = options.minHitInPixels;
   const toleranceInPixels = options.toleranceInPixels;
-  const handle = document.querySelector(".header .brand-handle");
-  const name = document.querySelector(".header .brand-name");
+  const handle = document.querySelector('.header .brand-handle');
+  const name = document.querySelector('.header .brand-name');
   if (!handle || !name) {
     return { ok: false };
   }
   const handleStyle = getComputedStyle(handle);
-  if (handleStyle.display === "none" || handleStyle.visibility === "hidden" || handle.hidden) {
+  if (handleStyle.display === 'none' || handleStyle.visibility === 'hidden' || handle.hidden) {
     return { ok: false, visible: false };
   }
   const handleRect = handle.getBoundingClientRect();
@@ -270,8 +264,8 @@ function headerMobileHandleLayout(options) {
 function headerHandleBesideName(options) {
   const edgeTolerance = options.edgeTolerance;
   const lineTolerance = options.lineTolerance;
-  const name = document.querySelector(".header .brand-name");
-  const handle = document.querySelector(".header .brand-handle");
+  const name = document.querySelector('.header .brand-name');
+  const handle = document.querySelector('.header .brand-handle');
   if (!name || !handle) {
     return { ok: false };
   }
@@ -289,7 +283,7 @@ function mobileHeaderNameLineCount(options) {
   const textWidthToleranceInPixels = options.textWidthToleranceInPixels;
   const singleLineRectCount = options.singleLineRectCount;
   const multilineRectCount = options.multilineRectCount;
-  const label = document.querySelector(".header .brand-name");
+  const label = document.querySelector('.header .brand-name');
   if (!label) {
     return 0;
   }
@@ -302,22 +296,22 @@ function mobileHeaderNameLineCount(options) {
 }
 
 function narrowHeaderStartsWithAteli(textWidthTolerance) {
-  const brand = document.querySelector(".header .brand");
-  const label = brand?.querySelector(".brand-name");
+  const brand = document.querySelector('.header .brand');
+  const label = brand?.querySelector('.brand-name');
   if (!brand || !label) {
     return false;
   }
-  const fullText = (label.textContent || "").trim();
+  const fullText = (label.textContent || '').trim();
   const truncated =
-    getComputedStyle(label).textOverflow === "ellipsis" &&
+    getComputedStyle(label).textOverflow === 'ellipsis' &&
     label.scrollWidth > label.clientWidth + textWidthTolerance;
-  return fullText.startsWith("Ateli") && (truncated || fullText.length > 0);
+  return fullText.startsWith('Ateli') && (truncated || fullText.length > 0);
 }
 
 function narrowHeaderBadgeAndMenu(visibleMinimum) {
-  const badge = document.querySelector(".header .brand-badge");
-  const name = document.querySelector(".header .brand-name");
-  const menu = document.querySelector(".header .menu-toggle");
+  const badge = document.querySelector('.header .brand-badge');
+  const name = document.querySelector('.header .brand-name');
+  const menu = document.querySelector('.header .menu-toggle');
   if (!badge || !name || !menu) {
     return { ok: false };
   }
@@ -339,22 +333,22 @@ function pageEndFloatMetrics(options) {
   const tolerance = options.tolerance;
   const visibleMinimum = options.visibleMinimum;
   const floatVisibleMinimumInPixels = options.floatVisibleMinimumInPixels;
-  const footer = document.querySelector(".footer");
+  const footer = document.querySelector('.footer');
   if (!footer) {
     return { ok: false };
   }
   const footerRect = footer.getBoundingClientRect();
   const bottomGap = Math.abs(footerRect.bottom - window.innerHeight);
   const floatSelectors =
-    ".whatsapp-float, .to-top, .float-catalog-call-to-action, .float-navigation";
+    '.whatsapp-float, .to-top, .float-catalog-call-to-action, .float-navigation';
   const floats = [...document.querySelectorAll(floatSelectors)].filter((node) => {
     const rect = node.getBoundingClientRect();
     const style = getComputedStyle(node);
     return (
       rect.width > floatVisibleMinimumInPixels &&
       rect.height > floatVisibleMinimumInPixels &&
-      style.visibility !== "hidden" &&
-      style.display !== "none" &&
+      style.visibility !== 'hidden' &&
+      style.display !== 'none' &&
       !node.hidden
     );
   });
@@ -364,11 +358,7 @@ function pageEndFloatMetrics(options) {
     const height = Math.min(footerRect.bottom, rect.bottom) - Math.max(footerRect.top, rect.top);
     return width > visibleMinimum && height > visibleMinimum;
   });
-  return {
-    bottomFlush: bottomGap <= tolerance,
-    intersectsFooter,
-    ok: true,
-  };
+  return { bottomFlush: bottomGap <= tolerance, intersectsFooter, ok: true };
 }
 
 function endScrollContentMetrics(options) {
@@ -377,27 +367,27 @@ function endScrollContentMetrics(options) {
   const floatGapMinimum = options.floatGapMinimum;
   const routeKind = options.routeKind;
   const visibleMinimum = options.visibleMinimum;
-  const main = document.querySelector("main");
-  const footer = document.querySelector(".footer");
+  const main = document.querySelector('main');
+  const footer = document.querySelector('.footer');
   if (!main || !footer) {
     return { ok: false };
   }
   let contentRoot = main;
   switch (routeKind) {
-    case "faq": {
-      const summaries = [...main.querySelectorAll("summary")];
+    case 'faq': {
+      const summaries = [...main.querySelectorAll('summary')];
       const targetSummary = summaries.find((node) =>
-        node.textContent?.includes("E se a festa for cancelada?"),
+        node.textContent?.includes('E se a festa for cancelada?'),
       );
-      contentRoot = targetSummary?.closest("section") ?? targetSummary ?? main;
+      contentRoot = targetSummary?.closest('section') ?? targetSummary ?? main;
       break;
     }
-    case "catalog": {
-      contentRoot = main.querySelector(".products-section") ?? main;
+    case 'catalog': {
+      contentRoot = main.querySelector('.products-section') ?? main;
       break;
     }
-    case "product": {
-      contentRoot = main.querySelector(".product-detail") ?? main;
+    case 'product': {
+      contentRoot = main.querySelector('.product-detail') ?? main;
       break;
     }
   }
@@ -405,7 +395,7 @@ function endScrollContentMetrics(options) {
     return { ok: false };
   }
   const floatSelectors =
-    ".whatsapp-float, .to-top, .float-catalog-call-to-action, .float-navigation";
+    '.whatsapp-float, .to-top, .float-catalog-call-to-action, .float-navigation';
   const floatNodes = [...document.querySelectorAll(floatSelectors)].filter((node) => {
     if (node.matches(".cart-edge, [data-part='cart-edge']")) {
       return false;
@@ -415,16 +405,16 @@ function endScrollContentMetrics(options) {
     return (
       rect.width > visibleMinimum &&
       rect.height > visibleMinimum &&
-      style.display !== "none" &&
-      style.display !== "contents" &&
-      style.visibility !== "hidden" &&
+      style.display !== 'none' &&
+      style.display !== 'contents' &&
+      style.visibility !== 'hidden' &&
       !node.hidden
     );
   });
   const floatTops = floatNodes.map((node) => node.getBoundingClientRect().top);
   const highestFloat = floatTops.length ? Math.min(...floatTops) : window.innerHeight;
   const contentSelector =
-    "img, picture, video, p, h1, h2, h3, h4, summary, li, blockquote, figcaption, .product-card, .home-kit, button, a";
+    'img, picture, video, p, h1, h2, h3, h4, summary, li, blockquote, figcaption, .product-card, .home-kit, button, a';
   const contentNodes = [...contentRoot.querySelectorAll(contentSelector)].filter((node) => {
     const rect = node.getBoundingClientRect();
     const style = getComputedStyle(node);
@@ -433,8 +423,8 @@ function endScrollContentMetrics(options) {
       rect.height > visibleMinimum &&
       rect.bottom <= highestFloat + visibleMinimum &&
       rect.top < highestFloat &&
-      style.display !== "none" &&
-      style.visibility !== "hidden" &&
+      style.display !== 'none' &&
+      style.visibility !== 'hidden' &&
       !node.hidden
     );
   });
@@ -462,8 +452,8 @@ function headerBrandBadgeRibbonVisible(options) {
   const ribbonHeightInRem = options.ribbonHeightInRem;
   const ribbonTopOffsetInRem = options.ribbonTopOffsetInRem;
   const rootFontFallbackInPixels = options.rootFontFallbackInPixels;
-  const badge = document.querySelector(".header .brand-badge");
-  const lockup = document.querySelector(".header .brand-lockup");
+  const badge = document.querySelector('.header .brand-badge');
+  const lockup = document.querySelector('.header .brand-lockup');
   if (!badge || !lockup) {
     return { ok: false };
   }
@@ -479,7 +469,7 @@ function headerBrandBadgeRibbonVisible(options) {
   let isRibbonUnclipped = true;
   while (clipAncestor && clipAncestor !== document.body) {
     const overflow = getComputedStyle(clipAncestor).overflow;
-    if (overflow === "hidden" || overflow === "clip") {
+    if (overflow === 'hidden' || overflow === 'clip') {
       const clipRect = clipAncestor.getBoundingClientRect();
       const ribbonBottom = ribbonTop + ribbonHeightInRem * rootFont;
       if (
@@ -492,34 +482,30 @@ function headerBrandBadgeRibbonVisible(options) {
         break;
       }
     }
-    if (clipAncestor.matches(".header")) {
+    if (clipAncestor.matches('.header')) {
       break;
     }
     clipAncestor = clipAncestor.parentElement;
   }
   const lockupOverflow = getComputedStyle(lockup).overflow;
-  const isLockupOverflowSafe = lockupOverflow !== "hidden" && lockupOverflow !== "clip";
+  const isLockupOverflowSafe = lockupOverflow !== 'hidden' && lockupOverflow !== 'clip';
   const isRibbonFullyVisible =
     isLockupOverflowSafe && isRibbonUnclipped && (isRibbonOnBadge || isRibbonUnclipped);
-  return {
-    badgeLeftOnScreen: rect.left >= 0,
-    isRibbonFullyVisible,
-    ok: true,
-  };
+  return { badgeLeftOnScreen: rect.left >= 0, isRibbonFullyVisible, ok: true };
 }
 
 function footerSingleRowMetrics(options) {
   const rowCenterToleranceInPixels = options.rowCenterToleranceInPixels;
   const layoutToleranceInPixels = options.layoutToleranceInPixels;
   const rowCenterDivisor = options.rowCenterDivisor;
-  const footer = document.querySelector(".footer");
+  const footer = document.querySelector('.footer');
   const region = document.querySelector("[data-region='footer']");
-  const message = document.querySelector(".footer .footer-message");
-  const tagline = document.querySelector(".footer-tagline-line");
-  const legalLine = document.querySelector(".footer-legal-line");
-  const lockup = document.querySelector(".footer .brand-lockup");
+  const message = document.querySelector('.footer .footer-message');
+  const tagline = document.querySelector('.footer-tagline-line');
+  const legalLine = document.querySelector('.footer-legal-line');
+  const lockup = document.querySelector('.footer .brand-lockup');
   if (
-    !footer?.hasAttribute("data-in") ||
+    !footer?.hasAttribute('data-in') ||
     !region ||
     !message ||
     !tagline ||
@@ -542,7 +528,7 @@ function footerSingleRowMetrics(options) {
   const messageBesideLockup = messageRect.left >= lockupRect.right - layoutToleranceInPixels;
   const footerRect = footer.getBoundingClientRect();
   let maxRight = footerRect.left;
-  for (const node of footer.querySelectorAll("*")) {
+  for (const node of footer.querySelectorAll('*')) {
     const box = node.getBoundingClientRect();
     if (box.width > 0) {
       maxRight = Math.max(maxRight, box.right);
@@ -556,7 +542,7 @@ function footerSingleRowMetrics(options) {
     messageRect.top >= lockupRect.bottom - layoutToleranceInPixels &&
     messageRect.left <= lockupRect.left + layoutToleranceInPixels;
   const messageTextRightAligned =
-    getComputedStyle(message).textAlign === "right" &&
+    getComputedStyle(message).textAlign === 'right' &&
     Math.abs(taglineRect.right - messageRect.right) <= layoutToleranceInPixels &&
     Math.abs(legalRect.right - messageRect.right) <= layoutToleranceInPixels;
   const messageAtRegionRightEdge =
@@ -567,11 +553,11 @@ function footerSingleRowMetrics(options) {
   const onlyInstagramLinkIsLockupHandle =
     instagramLinks.length === 1 &&
     lockup.contains(instagramLinks[0]) &&
-    instagramLinks[0].textContent.trim().startsWith("@");
+    instagramLinks[0].textContent.trim().startsWith('@');
   const footerSocialIconButtonsAbsent =
-    footer.querySelectorAll(".footer-social, .footer-social a, a.instagram-social-link").length ===
+    footer.querySelectorAll('.footer-social, .footer-social a, a.instagram-social-link').length ===
     0;
-  const storeName = document.querySelector(".footer-store-name");
+  const storeName = document.querySelector('.footer-store-name');
   let isStoreNameIntact = false;
   if (storeName) {
     const storeRect = storeName.getBoundingClientRect();
@@ -601,9 +587,9 @@ function footerBrandNameLayoutMetrics(options) {
   const expectedLineHeightInPixels = options.expectedLineHeightInPixels;
   const footerHeightToleranceInPixels = options.footerHeightToleranceInPixels;
   const lineHeightToleranceInPixels = options.lineHeightToleranceInPixels;
-  const footer = document.querySelector(".footer");
-  const name = document.querySelector(".footer .brand-name");
-  if (!footer?.hasAttribute("data-in") || !name) {
+  const footer = document.querySelector('.footer');
+  const name = document.querySelector('.footer .brand-name');
+  if (!footer?.hasAttribute('data-in') || !name) {
     return { ok: false };
   }
   const nameStyle = getComputedStyle(name);
@@ -613,35 +599,28 @@ function footerBrandNameLayoutMetrics(options) {
     Math.abs(lineHeight - expectedLineHeightInPixels) <= lineHeightToleranceInPixels;
   const isFooterHeightOk =
     Math.abs(footerHeight - expectedHeightInPixels) <= footerHeightToleranceInPixels;
-  const isEllipsisOff = nameStyle.textOverflow !== "ellipsis";
-  return {
-    footerHeight,
-    isEllipsisOff,
-    isFooterHeightOk,
-    isLineHeightOk,
-    lineHeight,
-    ok: true,
-  };
+  const isEllipsisOff = nameStyle.textOverflow !== 'ellipsis';
+  return { footerHeight, isEllipsisOff, isFooterHeightOk, isLineHeightOk, lineHeight, ok: true };
 }
 
 function catalogFilterChrome() {
-  const filterBar = document.querySelector(".products-section .filter-bar");
+  const filterBar = document.querySelector('.products-section .filter-bar');
   if (!filterBar) {
     return { ok: false };
   }
   const style = getComputedStyle(filterBar);
   const background = style.backgroundColor;
   const transparent =
-    background === "transparent" ||
-    background === "rgba(0, 0, 0, 0)" ||
-    background.endsWith(", 0)");
+    background === 'transparent' ||
+    background === 'rgba(0, 0, 0, 0)' ||
+    background.endsWith(', 0)');
   return {
     borderWidth: parseFloat(style.borderBottomWidth),
     boxShadow: style.boxShadow,
     ok: true,
     opaque: !transparent,
     position: style.position,
-    sticky: style.position === "sticky",
+    sticky: style.position === 'sticky',
   };
 }
 

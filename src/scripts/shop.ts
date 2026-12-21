@@ -1,13 +1,13 @@
-import type { PromotionRule } from "#source/promotions.ts";
+import type { PromotionRule } from '#source/promotions.ts';
 import {
   clearMovedTooltips,
   startDisabledTooltips,
   setControlDisabled,
-} from "#scripts/disabled-reason.ts";
-import { createShopCartActions } from "#shop/shop-cart-actions.ts";
-import { createShopCartMessages } from "#shop/shop-cart-messages.ts";
-import { initializeShopCartPanel } from "#shop/shop-cart-panel.ts";
-import { createShopCartView } from "#shop/shop-cart-view.ts";
+} from '#scripts/disabled-reason.ts';
+import { createShopCartActions } from '#shop/shop-cart-actions.ts';
+import { createShopCartMessages } from '#shop/shop-cart-messages.ts';
+import { initializeShopCartPanel } from '#shop/shop-cart-panel.ts';
+import { createShopCartView } from '#shop/shop-cart-view.ts';
 import {
   BULK_PACK_QUANTITY,
   COUPON_CODE_LENGTH,
@@ -19,24 +19,24 @@ import {
   POSTAL_CODE_DIGIT_COUNT,
   SMALL_PACK_QUANTITY,
   TIP_HIDE_DELAY_IN_MILLISECONDS,
-} from "#shop/shop-constants.ts";
-import { initializeShopDom } from "#shop/shop-dom.ts";
-import { initializeShopFloats } from "#shop/shop-floats.ts";
-import { initializeShopForms } from "#shop/shop-forms.ts";
-import { initializeShopPage } from "#shop/shop-page.ts";
-import { createShopPricing } from "#shop/shop-pricing.ts";
-import { createShopProductGallery } from "#shop/shop-product-gallery.ts";
-import { initializeShopProducts } from "#shop/shop-products.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { getCoupon } from "#source/coupon-repository.ts";
-import { getShippingEstimate } from "#source/shipping-repository.ts";
-import { store } from "#source/store.ts";
+} from '#shop/shop-constants.ts';
+import { initializeShopDom } from '#shop/shop-dom.ts';
+import { initializeShopFloats } from '#shop/shop-floats.ts';
+import { initializeShopForms } from '#shop/shop-forms.ts';
+import { initializeShopPage } from '#shop/shop-page.ts';
+import { createShopPricing } from '#shop/shop-pricing.ts';
+import { createShopProductGallery } from '#shop/shop-product-gallery.ts';
+import { initializeShopProducts } from '#shop/shop-products.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { getCoupon } from '#source/coupon-repository.ts';
+import { getShippingEstimate } from '#source/shipping-repository.ts';
+import { store } from '#source/store.ts';
 
 function startShop() {
   initializeShopDom();
-  document.querySelector('link[data-part="font-stylesheet"]')?.setAttribute("media", "all");
+  document.querySelector('link[data-part="font-stylesheet"]')?.setAttribute('media', 'all');
   const cartPanels = [...document.querySelectorAll("[data-part='cart-panel']")];
-  let appliedCoupon = "";
+  let appliedCoupon = '';
   let appliedCouponDiscountPercentage = 0;
   const navigationState = { isHeaderNavigationScrolling: false };
   const persistedPanel = cartPanels.find(
@@ -48,7 +48,7 @@ function startShop() {
       panel.remove();
     }
   }
-  if (document.body.dataset.shop !== "true") {
+  if (document.body.dataset.shop !== 'true') {
     return;
   }
   const cartPanel = document.querySelector("[data-part='cart-panel']");
@@ -105,7 +105,7 @@ function startShop() {
     scheduleProductArt,
   } = productGallery;
   document.documentElement.style.setProperty(
-    "--slate-placeholder",
+    '--slate-placeholder',
     JSON.stringify(copy.text.writeOnBoardPrompt),
   );
   const WHATSAPP_NUMBER = store.whatsapp.number;
@@ -120,7 +120,7 @@ function startShop() {
   const cartList = document.querySelector("[data-part='cart-list']");
   const cartItemTemplate = document.querySelector("template[data-part='cart-item-template']");
   const cartEmpty = document.querySelector("[data-part='cart-empty']");
-  document.querySelectorAll(".cart-empty-art").forEach((art) => {
+  document.querySelectorAll('.cart-empty-art').forEach((art) => {
     if (art.childElementCount) {
       return;
     }
@@ -143,7 +143,7 @@ function startShop() {
   const cartSend = document.querySelector("[data-part='cart-send']");
   const cartClear = document.querySelector("[data-part='cart-clear']");
   const cartClose = document.querySelector("[data-part='cart-close']");
-  const CART_KEY = "atelie-cart";
+  const CART_KEY = 'atelie-cart';
   function packOf(item) {
     const packs = [
       SMALL_PACK_QUANTITY,
@@ -156,26 +156,26 @@ function startShop() {
   }
   let cart = [];
   try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
     if (Array.isArray(saved)) {
       cart = saved
         .filter((item) => item && item.name && item.quantity > 0)
         .map((item) => {
-          const page = typeof item.page === "string" ? item.page : "";
+          const page = typeof item.page === 'string' ? item.page : '';
           return {
-            color: typeof item.color === "string" ? item.color : "",
-            eventDate: typeof item.eventDate === "string" ? item.eventDate : "",
-            gender: typeof item.gender === "string" ? item.gender : "",
-            image: typeof item.image === "string" ? item.image : "",
-            imageAlt: typeof item.imageAlt === "string" ? item.imageAlt : "",
+            color: typeof item.color === 'string' ? item.color : '',
+            eventDate: typeof item.eventDate === 'string' ? item.eventDate : '',
+            gender: typeof item.gender === 'string' ? item.gender : '',
+            image: typeof item.image === 'string' ? item.image : '',
+            imageAlt: typeof item.imageAlt === 'string' ? item.imageAlt : '',
             name: String(item.name),
-            notes: typeof item.notes === "string" ? item.notes : "",
+            notes: typeof item.notes === 'string' ? item.notes : '',
             page,
-            personAge: typeof item.personAge === "string" ? item.personAge : "",
-            personName: typeof item.personName === "string" ? item.personName : "",
-            price: item.price && item.price !== copy.text.madeToOrder ? String(item.price) : "",
+            personAge: typeof item.personAge === 'string' ? item.personAge : '',
+            personName: typeof item.personName === 'string' ? item.personName : '',
+            price: item.price && item.price !== copy.text.madeToOrder ? String(item.price) : '',
             quantity: Math.min(MAXIMUM_ITEM_QUANTITY, Math.max(1, Number(item.quantity) || 1)),
-            units: typeof item.units === "string" ? item.units : "",
+            units: typeof item.units === 'string' ? item.units : '',
           };
         });
     }
@@ -183,19 +183,19 @@ function startShop() {
     cart = [];
   }
   isCartReady = true;
-  const COUPON_KEY = "atelie-coupon";
+  const COUPON_KEY = 'atelie-coupon';
   function readSavedCoupon() {
     try {
-      return sessionStorage.getItem(COUPON_KEY) || "";
+      return sessionStorage.getItem(COUPON_KEY) || '';
     } catch {
-      return "";
+      return '';
     }
   }
   let couponLookupToken = 0;
-  let couponStatusState = "";
-  let couponStatusText = "";
-  let freightStatusState = "";
-  let freightStatusText = "";
+  let couponStatusState = '';
+  let couponStatusText = '';
+  let freightStatusState = '';
+  let freightStatusText = '';
   function writeSavedCoupon() {
     try {
       if (appliedCoupon) {
@@ -206,7 +206,7 @@ function startShop() {
     } catch {}
   }
   function prefersReduce() {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   function showTipElement(element) {
     if (!element) {
@@ -217,16 +217,16 @@ function startShop() {
     element._tipToken = token;
     element.hidden = false;
     if (prefersReduce()) {
-      element.setAttribute("data-in", "");
+      element.setAttribute('data-in', '');
       return;
     }
-    element.removeAttribute("data-in");
+    element.removeAttribute('data-in');
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         if (element._tipToken !== token) {
           return;
         }
-        element.setAttribute("data-in", "");
+        element.setAttribute('data-in', '');
       });
     });
   }
@@ -236,20 +236,20 @@ function startShop() {
     }
     window.clearTimeout(element._tipTimer);
     element._tipToken = (element._tipToken || 0) + 1;
-    element.removeAttribute("data-in");
+    element.removeAttribute('data-in');
     if (prefersReduce()) {
       element.hidden = true;
       return;
     }
     element._tipTimer = window.setTimeout(() => {
-      if (!element.hasAttribute("data-in")) {
+      if (!element.hasAttribute('data-in')) {
         element.hidden = true;
       }
     }, TIP_HIDE_DELAY_IN_MILLISECONDS);
   }
   let cartView: ReturnType<typeof createShopCartView> | null = null;
   function productOrderText(root: HTMLElement) {
-    return cartView?.productOrderText(root) || "";
+    return cartView?.productOrderText(root) || '';
   }
   function renderCart(flags) {
     cartView?.renderCart(flags);
@@ -261,9 +261,9 @@ function startShop() {
     if (!element || prefersReduce()) {
       return;
     }
-    element.removeAttribute("data-bump");
+    element.removeAttribute('data-bump');
     void element.offsetWidth;
-    element.setAttribute("data-bump", "");
+    element.setAttribute('data-bump', '');
   }
   function saveCart(flags) {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -278,22 +278,17 @@ function startShop() {
       if (!productId) {
         return [];
       }
-      return [
-        {
-          productId,
-          quantity: packOf(item) * item.quantity,
-        },
-      ];
+      return [{ productId, quantity: packOf(item) * item.quantity }];
     });
     if (cartProducts.length > 0) {
       return cartProducts;
     }
-    const productForm = document.querySelector(".product-personal");
+    const productForm = document.querySelector('.product-personal');
     const routeSlug =
       location.pathname
-        .split("/")
+        .split('/')
         .at(-1)
-        ?.replace(/\.html$/u, "") || "";
+        ?.replace(/\.html$/u, '') || '';
     const productId = currentProductIdByRouteSlug.get(routeSlug);
     if (!productForm || !productId) {
       return [];
@@ -302,12 +297,12 @@ function startShop() {
       {
         productId,
         quantity: Number(
-          productForm.querySelector("[name=person-units]:checked")?.value || SMALL_PACK_QUANTITY,
+          productForm.querySelector('[name=person-units]:checked')?.value || SMALL_PACK_QUANTITY,
         ),
       },
     ];
   }
-  let _freightNote = "";
+  let _freightNote = '';
   let freightTimer = 0;
   const shopCartMessages = createShopCartMessages({
     cart,
@@ -356,30 +351,30 @@ function startShop() {
     if (isCartReady && cart.length) {
       bits.push(cartMessage());
     } else {
-      const productDetail = document.querySelector<HTMLElement>(".product-detail");
+      const productDetail = document.querySelector<HTMLElement>('.product-detail');
       if (productDetail) {
         bits.push(productOrderText(productDetail));
       }
     }
-    return bits.join("\n\n");
+    return bits.join('\n\n');
   }
   function refreshOrderLinks() {
     const text = orderText();
     document.querySelectorAll("[data-slot='product-order']").forEach((link) => {
-      const root = link.closest<HTMLElement>(".product-detail");
+      const root = link.closest<HTMLElement>('.product-detail');
       if (root) {
         link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(productOrderText(root))}`;
       }
     });
     document.querySelectorAll("[data-order='whatsapp']").forEach((link) => {
       link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text || EMPTY_ORDER_TEXT)}`;
-      link.removeAttribute("aria-disabled");
+      link.removeAttribute('aria-disabled');
     });
   }
   function syncClearTip() {
     setControlDisabled(cartClear, cart.length > 0, copy.text.nothingToEmptyCartToast);
   }
-  cartClear?.addEventListener("click", () => {
+  cartClear?.addEventListener('click', () => {
     if (!cart.length) {
       return;
     }
@@ -443,17 +438,17 @@ function startShop() {
     syncSheetDeal,
   });
   function normalizeCoupon(raw) {
-    return (raw || "")
+    return (raw || '')
       .toUpperCase()
-      .replace(/[^A-Z0-9]/g, "")
+      .replace(/[^A-Z0-9]/g, '')
       .slice(0, COUPON_CODE_LENGTH);
   }
   function couponNote(row) {
     let note = row.nextElementSibling;
-    if (!note || !note.classList.contains("coupon-status")) {
-      note = document.createElement("p");
-      note.className = "coupon-status";
-      note.setAttribute("role", "status");
+    if (!note || !note.classList.contains('coupon-status')) {
+      note = document.createElement('p');
+      note.className = 'coupon-status';
+      note.setAttribute('role', 'status');
       row.after(note);
     }
     note.hidden = false;
@@ -467,7 +462,7 @@ function startShop() {
     return elements;
   }
   function syncCheckoutFieldMirrors() {
-    document.querySelectorAll(".coupon-input").forEach((input) => {
+    document.querySelectorAll('.coupon-input').forEach((input) => {
       input.value = appliedCoupon;
     });
     document.querySelectorAll('.field-action-row[data-field-action="coupon"]').forEach((row) => {
@@ -476,26 +471,26 @@ function startShop() {
       if (couponStatusState) {
         note.dataset.state = couponStatusState;
       } else {
-        note.removeAttribute("data-state");
+        note.removeAttribute('data-state');
       }
     });
-    document.querySelectorAll(".freight input").forEach((input) => {
+    document.querySelectorAll('.freight input').forEach((input) => {
       input.value = readSavedPostalCode();
     });
-    document.querySelectorAll(".freight-result").forEach((result) => {
+    document.querySelectorAll('.freight-result').forEach((result) => {
       result.textContent = freightStatusText;
       if (freightStatusState) {
         result.dataset.state = freightStatusState;
       } else {
-        result.removeAttribute("data-state");
+        result.removeAttribute('data-state');
       }
     });
-    document.querySelectorAll(".freight").forEach((form) => {
-      form.removeAttribute("data-calculating");
+    document.querySelectorAll('.freight').forEach((form) => {
+      form.removeAttribute('data-calculating');
     });
-    document.querySelectorAll(".coupon-input, .freight input").forEach((input) => {
-      input.removeAttribute("data-shake");
-      input.removeAttribute("data-touched");
+    document.querySelectorAll('.coupon-input, .freight input').forEach((input) => {
+      input.removeAttribute('data-shake');
+      input.removeAttribute('data-touched');
     });
     syncCouponButtons();
     syncFreightButtons();
@@ -519,16 +514,16 @@ function startShop() {
       source.value = value;
     }
     const lookupToken = ++couponLookupToken;
-    appliedCoupon = "";
+    appliedCoupon = '';
     appliedCouponDiscountPercentage = 0;
     writeSavedCoupon();
     refreshOrderLinks();
     syncSheetDeal();
-    if (typeof renderCart === "function") {
+    if (typeof renderCart === 'function') {
       renderCart();
     }
     const row = source?.closest('.field-action-row[data-field-action="coupon"]') || null;
-    showCouponStatus("loading", copy.text.applyingCouponMessage, row);
+    showCouponStatus('loading', copy.text.applyingCouponMessage, row);
     const coupon = value ? await getCoupon(value) : null;
     if (lookupToken !== couponLookupToken) {
       return;
@@ -536,31 +531,29 @@ function startShop() {
     if (coupon) {
       appliedCoupon = coupon.code;
       appliedCouponDiscountPercentage = coupon.discountPercentage;
-      checkoutTargets(".coupon-input").forEach((input) => {
+      checkoutTargets('.coupon-input').forEach((input) => {
         input.value = coupon.code;
-        input.removeAttribute("data-shake");
+        input.removeAttribute('data-shake');
       });
       writeSavedCoupon();
       showCouponStatus(
-        "ok",
-        formatCopyText(copy.text.couponAppliedMessageTemplate, {
-          discount: couponDiscountLabel(),
-        }),
+        'ok',
+        formatCopyText(copy.text.couponAppliedMessageTemplate, { discount: couponDiscountLabel() }),
       );
       syncSheetDeal();
-      if (typeof renderCart === "function") {
+      if (typeof renderCart === 'function') {
         renderCart();
       }
       refreshOrderLinks();
       return;
     }
     if (source) {
-      source.dataset.touched = "1";
-      source.removeAttribute("data-shake");
+      source.dataset.touched = '1';
+      source.removeAttribute('data-shake');
       void source.offsetWidth;
-      source.setAttribute("data-shake", "");
+      source.setAttribute('data-shake', '');
     }
-    showCouponStatus("no", copy.text.invalidCouponMessage, row);
+    showCouponStatus('no', copy.text.invalidCouponMessage, row);
     syncSheetDeal();
   }
   async function restoreCoupon() {
@@ -576,14 +569,12 @@ function startShop() {
     }
     appliedCoupon = coupon.code;
     appliedCouponDiscountPercentage = coupon.discountPercentage;
-    checkoutTargets(".coupon-input").forEach((input) => {
+    checkoutTargets('.coupon-input').forEach((input) => {
       input.value = coupon.code;
     });
     showCouponStatus(
-      "ok",
-      formatCopyText(copy.text.couponAppliedMessageTemplate, {
-        discount: couponDiscountLabel(),
-      }),
+      'ok',
+      formatCopyText(copy.text.couponAppliedMessageTemplate, { discount: couponDiscountLabel() }),
     );
     syncSheetDeal();
     renderCart();
@@ -591,19 +582,19 @@ function startShop() {
   }
   try {
     localStorage.removeItem(COUPON_KEY);
-    localStorage.removeItem("atelie-cep");
+    localStorage.removeItem('atelie-cep');
   } catch {}
-  document.querySelectorAll(".coupon-input").forEach((input) => {
+  document.querySelectorAll('.coupon-input').forEach((input) => {
     input.value = appliedCoupon;
-    input.addEventListener("input", () => {
+    input.addEventListener('input', () => {
       couponLookupToken += 1;
       const row = input.closest('.field-action-row[data-field-action="coupon"]');
       const status = row?.nextElementSibling;
-      couponStatusState = "";
-      couponStatusText = "";
-      if (status instanceof HTMLElement && status.classList.contains("coupon-status")) {
-        status.textContent = "";
-        status.removeAttribute("data-state");
+      couponStatusState = '';
+      couponStatusText = '';
+      if (status instanceof HTMLElement && status.classList.contains('coupon-status')) {
+        status.textContent = '';
+        status.removeAttribute('data-state');
       }
       const next = normalizeCoupon(input.value);
       if (input.value === next) {
@@ -615,8 +606,8 @@ function startShop() {
         input.setSelectionRange(position, position);
       }
     });
-    input.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter") {
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') {
         return;
       }
       event.preventDefault();
@@ -624,33 +615,33 @@ function startShop() {
     });
   });
   void restoreCoupon();
-  document.querySelectorAll(".coupon-input").forEach((input) => {
-    input.addEventListener("input", () => {
+  document.querySelectorAll('.coupon-input').forEach((input) => {
+    input.addEventListener('input', () => {
       syncCouponButtons();
     });
   });
   document.querySelectorAll(".button[data-slot='coupon']").forEach((button) => {
-    button.addEventListener("click", () => {
+    button.addEventListener('click', () => {
       const field =
-        button.parentElement?.querySelector(".coupon-input") ||
+        button.parentElement?.querySelector('.coupon-input') ||
         button
           .closest('.field-action-row[data-field-action="coupon"]')
-          ?.querySelector(".coupon-input");
-      applyCoupon(field?.value || "", field);
+          ?.querySelector('.coupon-input');
+      applyCoupon(field?.value || '', field);
     });
   });
   syncCouponButtons();
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") {
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') {
       return;
     }
     if (cartPanel && !cartPanel.hidden) {
       closeCart();
     }
   });
-  cartList?.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-action]");
-    const row = button?.closest(".cart-item");
+  cartList?.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-action]');
+    const row = button?.closest('.cart-item');
     if (!button || !row) {
       return;
     }
@@ -666,13 +657,13 @@ function startShop() {
       BULK_PACK_QUANTITY,
     ];
     const packAt = packs.indexOf(packOf(item));
-    if (button.dataset.action === "inc" && packAt < packs.length - 1) {
+    if (button.dataset.action === 'inc' && packAt < packs.length - 1) {
       item.units = String(packs[packAt + 1]);
-      saveCart({ tickDirection: "up", tickIndex: index });
-    } else if (button.dataset.action === "dec" && packAt > 0) {
+      saveCart({ tickDirection: 'up', tickIndex: index });
+    } else if (button.dataset.action === 'dec' && packAt > 0) {
       item.units = String(packs[packAt - 1]);
-      saveCart({ tickDirection: "down", tickIndex: index });
-    } else if (button.dataset.action === "remove" || button.dataset.action === "dec") {
+      saveCart({ tickDirection: 'down', tickIndex: index });
+    } else if (button.dataset.action === 'remove' || button.dataset.action === 'dec') {
       cart.splice(index, 1);
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
       if (prefersReduce()) {
@@ -680,16 +671,16 @@ function startShop() {
         return;
       }
       const height = row.offsetHeight;
-      row.style.boxSizing = "border-box";
+      row.style.boxSizing = 'border-box';
       row.style.height = `${height}px`;
-      row.style.overflow = "hidden";
+      row.style.overflow = 'hidden';
       row.style.transition = copy.text.detailsTransitionCss;
-      cartList.style.pointerEvents = "none";
+      cartList.style.pointerEvents = 'none';
       let hasSettled = false;
       const done = (transitionEvent) => {
         if (
           transitionEvent &&
-          (transitionEvent.target !== row || transitionEvent.propertyName !== "height")
+          (transitionEvent.target !== row || transitionEvent.propertyName !== 'height')
         ) {
           return;
         }
@@ -697,32 +688,32 @@ function startShop() {
           return;
         }
         hasSettled = true;
-        cartList.style.pointerEvents = "";
+        cartList.style.pointerEvents = '';
         saveCart();
       };
       window.requestAnimationFrame(() => {
-        row.setAttribute("data-leaving", "");
-        row.style.height = "0px";
-        row.style.marginBottom = "-12px";
-        row.style.paddingTop = "0px";
-        row.style.paddingBottom = "0px";
-        row.style.opacity = "0";
-        row.style.transform = "translateX(18px)";
-        row.style.borderColor = "transparent";
+        row.setAttribute('data-leaving', '');
+        row.style.height = '0px';
+        row.style.marginBottom = '-12px';
+        row.style.paddingTop = '0px';
+        row.style.paddingBottom = '0px';
+        row.style.opacity = '0';
+        row.style.transform = 'translateX(18px)';
+        row.style.borderColor = 'transparent';
       });
-      row.addEventListener("transitionend", done);
+      row.addEventListener('transitionend', done);
       window.setTimeout(() => done(), COUPON_FEEDBACK_DELAY_IN_MILLISECONDS);
     }
   });
-  cartSend?.addEventListener("click", (event) => {
-    if (cartSend.getAttribute("aria-disabled") === "true") {
+  cartSend?.addEventListener('click', (event) => {
+    if (cartSend.getAttribute('aria-disabled') === 'true') {
       event.preventDefault();
     }
   });
-  if (cartClear && !cartClear.closest(".cart-clear-wrap")) {
-    const host = cartClear.closest(".disabled-tooltip") ?? cartClear;
-    const wrap = document.createElement("span");
-    wrap.className = "cart-clear-wrap";
+  if (cartClear && !cartClear.closest('.cart-clear-wrap')) {
+    const host = cartClear.closest('.disabled-tooltip') ?? cartClear;
+    const wrap = document.createElement('span');
+    wrap.className = 'cart-clear-wrap';
     host.before(wrap);
     wrap.appendChild(host);
   }
@@ -738,13 +729,13 @@ function startShop() {
       place: estimate.region,
     });
   }
-  const POSTAL_CODE_STORAGE_KEY = "atelie-cep";
-  const FREIGHT_ESTIMATE_STORAGE_KEY = "atelie-freight-estimate";
+  const POSTAL_CODE_STORAGE_KEY = 'atelie-cep';
+  const FREIGHT_ESTIMATE_STORAGE_KEY = 'atelie-freight-estimate';
   function readSavedPostalCode() {
     try {
-      return sessionStorage.getItem(POSTAL_CODE_STORAGE_KEY) || "";
+      return sessionStorage.getItem(POSTAL_CODE_STORAGE_KEY) || '';
     } catch {
-      return "";
+      return '';
     }
   }
   function writeSavedPostalCode(value) {
@@ -758,17 +749,17 @@ function startShop() {
   }
   function readSavedFreightEstimate(postalCode) {
     try {
-      const saved = JSON.parse(sessionStorage.getItem(FREIGHT_ESTIMATE_STORAGE_KEY) || "null");
+      const saved = JSON.parse(sessionStorage.getItem(FREIGHT_ESTIMATE_STORAGE_KEY) || 'null');
       if (
         saved &&
-        typeof saved.postalCode === "string" &&
+        typeof saved.postalCode === 'string' &&
         saved.postalCode === postalCode &&
-        typeof saved.text === "string"
+        typeof saved.text === 'string'
       ) {
         return saved.text;
       }
     } catch {}
-    return "";
+    return '';
   }
   function writeSavedFreightEstimate(postalCode, text) {
     try {
@@ -781,9 +772,9 @@ function startShop() {
     } catch {}
   }
   function showFreight(text, state) {
-    _freightNote = "";
-    const mark = state || "";
-    const results = checkoutTargets(".freight-result");
+    _freightNote = '';
+    const mark = state || '';
+    const results = checkoutTargets('.freight-result');
     const sameText = results.every(
       (result) => result.textContent === text && result.dataset.state === mark,
     );
@@ -797,21 +788,21 @@ function startShop() {
       if (mark) {
         result.dataset.state = mark;
       } else {
-        result.removeAttribute("data-state");
+        result.removeAttribute('data-state');
       }
     });
     refreshOrderLinks();
     renderCart();
   }
   function applyPostalCode(raw, source, announce) {
-    const value = maskPostalCode(raw || "");
+    const value = maskPostalCode(raw || '');
     if (value !== readSavedPostalCode()) {
       clearSavedFreightEstimate();
-      freightStatusState = "";
-      freightStatusText = "";
-      showFreight("", "");
+      freightStatusState = '';
+      freightStatusText = '';
+      showFreight('', '');
     }
-    checkoutTargets(".freight input").forEach((input) => {
+    checkoutTargets('.freight input').forEach((input) => {
       if (input !== source) {
         input.value = value;
       }
@@ -821,28 +812,28 @@ function startShop() {
     }
     writeSavedPostalCode(value);
     refreshOrderLinks();
-    const digits = value.replace(/\D/g, "");
+    const digits = value.replace(/\D/g, '');
     window.clearTimeout(freightTimer);
     if (!announce) {
       return;
     }
     if (digits.length !== POSTAL_CODE_DIGIT_COUNT) {
       if (source) {
-        source.dataset.touched = "1";
+        source.dataset.touched = '1';
       }
-      showFreight(copy.text.enterEightDigitPostalCodeMessage, "no");
+      showFreight(copy.text.enterEightDigitPostalCodeMessage, 'no');
       shakeFreight(source);
       syncFreightButtons();
       return;
     }
-    checkoutTargets(".freight").forEach((form) => form.setAttribute("data-calculating", ""));
-    freightStatusState = "loading";
+    checkoutTargets('.freight').forEach((form) => form.setAttribute('data-calculating', ''));
+    freightStatusState = 'loading';
     freightStatusText = copy.text.calculatingShippingMessage;
-    checkoutTargets(".freight-result").forEach((result) => {
+    checkoutTargets('.freight-result').forEach((result) => {
       result.textContent = copy.text.calculatingShippingMessage;
-      result.dataset.state = "loading";
+      result.dataset.state = 'loading';
     });
-    checkoutTargets(".freight .button").forEach((button) => {
+    checkoutTargets('.freight .button').forEach((button) => {
       setControlDisabled(button, true, copy.text.shippingStillCalculatingToast);
     });
     const started = Date.now();
@@ -852,18 +843,18 @@ function startShop() {
     });
     freightTimer = window.setTimeout(
       async () => {
-        checkoutTargets(".freight").forEach((form) => form.removeAttribute("data-calculating"));
+        checkoutTargets('.freight').forEach((form) => form.removeAttribute('data-calculating'));
         const estimate = await estimateRequest;
         if (estimate) {
           const result = freightSentence(estimate);
           writeSavedFreightEstimate(digits, result);
-          showFreight(result, "ok");
+          showFreight(result, 'ok');
         } else {
           clearSavedFreightEstimate();
           if (source) {
-            source.dataset.touched = "1";
+            source.dataset.touched = '1';
           }
-          showFreight(copy.text.unrecognizedPostalCodeMessage, "no");
+          showFreight(copy.text.unrecognizedPostalCodeMessage, 'no');
           shakeFreight(source);
         }
         syncFreightButtons();
@@ -875,19 +866,19 @@ function startShop() {
     );
   }
   function shakeFreight(source) {
-    checkoutTargets(".freight input").forEach((input) => {
+    checkoutTargets('.freight input').forEach((input) => {
       if (source && input !== source) {
         return;
       }
-      input.removeAttribute("data-shake");
+      input.removeAttribute('data-shake');
       void input.offsetWidth;
-      input.setAttribute("data-shake", "");
+      input.setAttribute('data-shake', '');
     });
   }
   function syncCouponButtons() {
     checkoutTargets('.field-action-row[data-field-action="coupon"]').forEach((row) => {
-      const input = row.querySelector(".coupon-input");
-      const typed = (input?.value || "").trim();
+      const input = row.querySelector('.coupon-input');
+      const typed = (input?.value || '').trim();
       setControlDisabled(
         row.querySelector(".button[data-slot='coupon']"),
         true,
@@ -896,11 +887,11 @@ function startShop() {
     });
   }
   function syncFreightButtons() {
-    checkoutTargets(".freight").forEach((form) => {
-      const input = form.querySelector("input");
-      const digits = (input?.value || "").replace(/\D/g, "");
+    checkoutTargets('.freight').forEach((form) => {
+      const input = form.querySelector('input');
+      const digits = (input?.value || '').replace(/\D/g, '');
       setControlDisabled(
-        form.querySelector("button[type=submit]"),
+        form.querySelector('button[type=submit]'),
         true,
         digits.length === POSTAL_CODE_DIGIT_COUNT
           ? copy.text.postalCodeNotRecognizedToast
@@ -908,26 +899,26 @@ function startShop() {
       );
     });
   }
-  document.querySelectorAll(".freight").forEach((form) => {
-    const input = form.querySelector("input");
-    input?.addEventListener("input", () => {
+  document.querySelectorAll('.freight').forEach((form) => {
+    const input = form.querySelector('input');
+    input?.addEventListener('input', () => {
       input.value = maskPostalCode(input.value);
       syncFreightButtons();
     });
-    form.addEventListener("submit", (event) => {
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
-      const button = form.querySelector("button[type=submit]");
+      const button = form.querySelector('button[type=submit]');
       if (button instanceof HTMLButtonElement && button.disabled) {
         return;
       }
-      applyPostalCode(input?.value || "", input, true);
+      applyPostalCode(input?.value || '', input, true);
     });
   });
   applyPostalCode(readSavedPostalCode(), null, false);
-  const savedPostalCode = readSavedPostalCode().replace(/\D/g, "");
+  const savedPostalCode = readSavedPostalCode().replace(/\D/g, '');
   const savedFreightEstimate = readSavedFreightEstimate(savedPostalCode);
   if (savedPostalCode.length === POSTAL_CODE_DIGIT_COUNT && savedFreightEstimate) {
-    showFreight(savedFreightEstimate, "ok");
+    showFreight(savedFreightEstimate, 'ok');
   }
   syncFreightButtons();
   initializeShopFloats({
@@ -952,7 +943,7 @@ function bootShop() {
   const signal = shopNavigation.signal;
   const nativeAdd = EventTarget.prototype.addEventListener;
   EventTarget.prototype.addEventListener = function addShopListener(type, listener, options) {
-    const extra = typeof options === "boolean" ? { capture: options } : { ...options };
+    const extra = typeof options === 'boolean' ? { capture: options } : { ...options };
     if (!extra.signal) {
       extra.signal = signal;
     }
@@ -965,10 +956,10 @@ function bootShop() {
   }
 }
 
-document.addEventListener("astro:before-swap", () => {
+document.addEventListener('astro:before-swap', () => {
   window.__atelieOrdersReady = false;
 });
-document.addEventListener("astro:page-load", () => {
+document.addEventListener('astro:page-load', () => {
   if (!window.__atelieOrdersReady) {
     bootShop();
   }

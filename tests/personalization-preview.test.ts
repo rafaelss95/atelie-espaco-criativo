@@ -1,40 +1,40 @@
-import { expect, test } from "vitest";
+import { expect, test } from 'vitest';
 import {
   formatPersonalizationAgeLabel,
   resolvePersonalizationAgeDisplay,
   resolvePersonalizationNameDisplay,
-} from "#source/personalization-preview.ts";
+} from '#source/personalization-preview.ts';
 
-const placeholders = { age: "Idade", name: "Nome" };
+const placeholders = { age: 'Idade', name: 'Nome' };
 
 test.each([
-  ["", ""],
-  ["   ", ""],
-  ["ano 1", "1 ano"],
-  ["ANO 2", "Ano 2"],
-  ["2 anos", "2 anos"],
-  ["11", "11 anos"],
-  ["texto 3", "3 anos"],
-  ["texto", "texto"],
-])("formats personalization age %j", (age, expected) => {
+  ['', ''],
+  ['   ', ''],
+  ['ano 1', '1 ano'],
+  ['ANO 2', 'Ano 2'],
+  ['2 anos', '2 anos'],
+  ['11', '11 anos'],
+  ['texto 3', '3 anos'],
+  ['texto', 'texto'],
+])('formats personalization age %j', (age, expected) => {
   expect(formatPersonalizationAgeLabel(age)).toBe(expected);
 });
 
-test("uses entered personalization values and placeholders when fields are empty", () => {
-  expect(resolvePersonalizationNameDisplay(" Olivia ", placeholders)).toEqual({
+test('uses entered personalization values and placeholders when fields are empty', () => {
+  expect(resolvePersonalizationNameDisplay(' Olivia ', placeholders)).toEqual({
     isPlaceholder: false,
-    text: "Olivia",
+    text: 'Olivia',
   });
-  expect(resolvePersonalizationNameDisplay("  ", placeholders)).toEqual({
+  expect(resolvePersonalizationNameDisplay('  ', placeholders)).toEqual({
     isPlaceholder: true,
-    text: "Nome",
+    text: 'Nome',
   });
-  expect(resolvePersonalizationAgeDisplay("  ", placeholders)).toEqual({
+  expect(resolvePersonalizationAgeDisplay('  ', placeholders)).toEqual({
     isPlaceholder: true,
-    text: "Idade",
+    text: 'Idade',
   });
-  expect(resolvePersonalizationAgeDisplay("1", placeholders)).toEqual({
+  expect(resolvePersonalizationAgeDisplay('1', placeholders)).toEqual({
     isPlaceholder: false,
-    text: "1 ano",
+    text: '1 ano',
   });
 });

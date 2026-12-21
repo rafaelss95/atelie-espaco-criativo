@@ -1,22 +1,20 @@
-import type { ProductId } from "#source/products.ts";
+import type { ProductId } from '#source/products.ts';
 
 const CENTS_PER_REAL = 100;
 
 export enum PromotionRuleType {
-  FIXED_AMOUNT = "fixedAmount",
-  PERCENTAGE = "percentage",
+  FIXED_AMOUNT = 'fixedAmount',
+  PERCENTAGE = 'percentage',
 }
 
 export enum PromotionScopeKind {
-  ALL = "all",
-  ALL_EXCEPT = "allExcept",
-  CATEGORIES = "categories",
-  ONLY = "only",
+  ALL = 'all',
+  ALL_EXCEPT = 'allExcept',
+  CATEGORIES = 'categories',
+  ONLY = 'only',
 }
 
-export type PromotionScopeAll = {
-  kind: PromotionScopeKind.ALL;
-};
+export type PromotionScopeAll = { kind: PromotionScopeKind.ALL };
 
 export type PromotionScopeAllExcept = {
   kind: PromotionScopeKind.ALL_EXCEPT;
@@ -49,9 +47,7 @@ export type PromotionRule = {
   value: number;
 };
 
-type PromotionApiPayload = {
-  promotions?: unknown;
-};
+type PromotionApiPayload = { promotions?: unknown };
 
 export type PromotionProduct = {
   basePriceInReais: number;
@@ -73,7 +69,7 @@ export type ResolvedProductPrice = {
 
 export async function getPromotionRulesFromApi(): Promise<readonly PromotionRule[]> {
   try {
-    const response = await fetch("/api/promotions", { headers: { Accept: "application/json" } });
+    const response = await fetch('/api/promotions', { headers: { Accept: 'application/json' } });
     if (!response.ok) {
       return [];
     }
@@ -88,15 +84,15 @@ export async function getPromotionRulesFromApi(): Promise<readonly PromotionRule
 }
 
 function isPromotionRule(value: unknown): value is PromotionRule {
-  if (typeof value !== "object" || value === null) {
+  if (typeof value !== 'object' || value === null) {
     return false;
   }
   const rule = value as Partial<PromotionRule>;
   if (
-    typeof rule.id !== "string" ||
-    typeof rule.value !== "number" ||
+    typeof rule.id !== 'string' ||
+    typeof rule.value !== 'number' ||
     !Object.values(PromotionRuleType).includes(rule.type as PromotionRuleType) ||
-    typeof rule.scope !== "object" ||
+    typeof rule.scope !== 'object' ||
     rule.scope === null ||
     !Object.values(PromotionScopeKind).includes(rule.scope.kind)
   ) {
@@ -107,13 +103,13 @@ function isPromotionRule(value: unknown): value is PromotionRule {
       return true;
     }
     case PromotionScopeKind.ALL_EXCEPT: {
-      return "productIds" in rule.scope && Array.isArray(rule.scope.productIds);
+      return 'productIds' in rule.scope && Array.isArray(rule.scope.productIds);
     }
     case PromotionScopeKind.CATEGORIES: {
-      return "categoryIds" in rule.scope && Array.isArray(rule.scope.categoryIds);
+      return 'categoryIds' in rule.scope && Array.isArray(rule.scope.categoryIds);
     }
     case PromotionScopeKind.ONLY: {
-      return "productIds" in rule.scope && Array.isArray(rule.scope.productIds);
+      return 'productIds' in rule.scope && Array.isArray(rule.scope.productIds);
     }
   }
 }
@@ -137,11 +133,7 @@ export function resolveProductPrice(
     if (finalPriceInReais >= best.finalPriceInReais) {
       continue;
     }
-    best = {
-      appliedRule: rule,
-      basePriceInReais,
-      finalPriceInReais,
-    };
+    best = { appliedRule: rule, basePriceInReais, finalPriceInReais };
   }
   return best;
 }

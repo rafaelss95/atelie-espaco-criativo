@@ -1,29 +1,30 @@
 {
   "compilerOptions": {
-    "allowImportingTsExtensions": true,
-    "esModuleInterop": true,
-    "exactOptionalPropertyTypes": true,
-    "forceConsistentCasingInFileNames": true,
-    "lib": ["dom", "dom.iterable", "es2024"],
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "noEmit": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitOverride": true,
-    "noUncheckedIndexedAccess": true,
     "paths": {
-      "#site/*": ["./site/*"]
-    },
-    "skipLibCheck": true,
-    "strict": true,
-    "target": "es2024",
-    "verbatimModuleSyntax": true
+      "#assets/*": ["./public/assets/*"],
+      "#components/*": ["./src/components/*"],
+      "#layouts/*": ["./src/layouts/*"],
+      "#pages/*": ["./src/pages/*"],
+      "#scripts/*": ["./scripts/*"],
+      "#shop/*": ["./src/scripts/*"],
+      "#site/*": ["./site/*"],
+      "#source/*": ["./source/*"],
+      "#styles/*": ["./src/styles/*"],
+      "#tests/*": ["./tests/*"],
+      "#worker": ["./src/worker.ts"],
+      "#worker/*": ["./src/worker/*"]
+    }
   },
+  "exclude": ["dist", "node_modules"],
+  "extends": ["astro/tsconfigs/strict", "@rafaelss95/toolkit/tsconfig.json"],
   "include": [
+    ".astro/types.d.ts",
     "astro.config.ts",
+    "playwright.config.ts",
     "scripts/**/*.ts",
-    "src/worker.ts",
     "source/**/*.ts",
+    "src/**/*.astro",
+    "src/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts"
   ]

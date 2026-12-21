@@ -1,5 +1,5 @@
 export enum WhatsAppButtonLayoutType {
-  COMPACT = "compact",
-  EXPANDED = "expanded",
-  FLOATING = "floating",
+  COMPACT = 'compact',
+  EXPANDED = 'expanded',
+  FLOATING = 'floating',
 }

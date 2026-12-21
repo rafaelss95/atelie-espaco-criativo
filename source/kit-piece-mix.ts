@@ -1,6 +1,6 @@
-import type { ProductPieceMix } from "#source/product-repository.ts";
+import type { ProductPieceMix } from '#source/product-repository.ts';
 
-export type MixPart = ProductPieceMix["parts"] extends readonly (infer Part)[] | undefined
+export type MixPart = ProductPieceMix['parts'] extends readonly (infer Part)[] | undefined
   ? Part
   : never;
 
@@ -43,17 +43,17 @@ export function formatMixDivision(
     return `${count} ${label}`;
   });
   if (segments.length === 1) {
-    return segments[0] ?? "";
+    return segments[0] ?? '';
   }
   const head = segments.slice(0, -1).join(comma);
-  const last = segments[segments.length - 1] ?? "";
+  const last = segments[segments.length - 1] ?? '';
   return `${head}${lastJoin}${last}`;
 }
 
 export function easyAssemblyDivision(quantity: number, mix: ProductPieceMix): string {
   const text = mix.assemblyText;
   if (!text) {
-    return "";
+    return '';
   }
-  return text.replace("{quantity}", String(quantity));
+  return text.replace('{quantity}', String(quantity));
 }

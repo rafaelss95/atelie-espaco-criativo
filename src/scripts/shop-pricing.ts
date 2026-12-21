@@ -1,5 +1,5 @@
-import type { ProductPieceMix } from "#source/product-repository.ts";
-import type { PromotionRule } from "#source/promotions.ts";
+import type { ProductPieceMix } from '#source/product-repository.ts';
+import type { PromotionRule } from '#source/promotions.ts';
 import {
   BULK_PACK_QUANTITY,
   CENTS_PER_REAL,
@@ -8,11 +8,11 @@ import {
   MEDIUM_PACK_QUANTITY,
   PERCENTAGE_BASE,
   SMALL_PACK_QUANTITY,
-} from "#shop/shop-constants.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
-import { easyAssemblyDivision, formatMixDivision } from "#source/kit-piece-mix.ts";
-import { parsePiecePriceAttribute } from "#source/product-pricing.ts";
-import { resolveProductPrice } from "#source/promotions.ts";
+} from '#shop/shop-constants.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
+import { easyAssemblyDivision, formatMixDivision } from '#source/kit-piece-mix.ts';
+import { parsePiecePriceAttribute } from '#source/product-pricing.ts';
+import { resolveProductPrice } from '#source/promotions.ts';
 
 type ShopPricingDependencies = {
   appliedCoupon: () => string;
@@ -45,17 +45,17 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
     packOf,
   } = dependencies;
   function formatEventDate(value) {
-    if (/^\d{2}\/\d{2}\/\d{4}$/.test(value || "")) {
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(value || '')) {
       return value;
     }
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
-    return match ? `${match[3]}/${match[2]}/${match[1]}` : value || "";
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    return match ? `${match[3]}/${match[2]}/${match[1]}` : value || '';
   }
   function parseReais(text) {
-    const raw = String(text || "")
-      .replace(/[^\d,.-]/g, "")
-      .replace(/\./g, "")
-      .replace(",", ".");
+    const raw = String(text || '')
+      .replace(/[^\d,.-]/g, '')
+      .replace(/\./g, '')
+      .replace(',', '.');
     const value = Number(raw);
     return Number.isFinite(value) ? value : 0;
   }
@@ -64,14 +64,14 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
     const whole = Math.floor(Math.abs(cents) / CENTS_PER_REAL);
     const frac = Math.abs(cents) % CENTS_PER_REAL;
     return formatCopyText(copy.text.currencyAmountTemplate, {
-      amount: `${whole},${String(frac).padStart(CENT_DIGIT_COUNT, "0")}`,
+      amount: `${whole},${String(frac).padStart(CENT_DIGIT_COUNT, '0')}`,
     });
   }
   function productIdFromCartItem(item) {
-    if (typeof item.productId === "string" && item.productId.length > 0) {
+    if (typeof item.productId === 'string' && item.productId.length > 0) {
       return item.productId;
     }
-    const href = item.page || "";
+    const href = item.page || '';
     const slugMatch = href.match(/\/produtos\/([^./]+)/u);
     if (!slugMatch) {
       return null;
@@ -117,7 +117,7 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
     return pieces === 1 ? copy.text.pieceSingularSuffix : copy.text.piecePluralSuffix;
   }
   function selectedCatalogPieces(form) {
-    const value = Number(form?.querySelector("[name=person-units]:checked")?.value);
+    const value = Number(form?.querySelector('[name=person-units]:checked')?.value);
     const packs = [
       SMALL_PACK_QUANTITY,
       MEDIUM_PACK_QUANTITY,
@@ -127,29 +127,29 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
     return packs.includes(value) ? value : SMALL_PACK_QUANTITY;
   }
   function piecePriceFromOffer(offer) {
-    return parsePiecePriceAttribute(offer?.getAttribute("data-piece-price"));
+    return parsePiecePriceAttribute(offer?.getAttribute('data-piece-price'));
   }
   function basePiecePriceFromOffer(offer) {
-    const base = parsePiecePriceAttribute(offer?.getAttribute("data-base-piece-price"));
+    const base = parsePiecePriceAttribute(offer?.getAttribute('data-base-piece-price'));
     return base ?? piecePriceFromOffer(offer);
   }
   function syncProductPiecePrices() {
-    document.querySelectorAll(".price-offer[data-piece-price]").forEach((offer) => {
+    document.querySelectorAll('.price-offer[data-piece-price]').forEach((offer) => {
       const piecePrice = piecePriceFromOffer(offer);
       const basePiecePrice = basePiecePriceFromOffer(offer);
       if (!piecePrice) {
         return;
       }
-      const slot = offer.closest(".product-price-slot, .product-footer");
-      const form = slot?.closest("form") || offer.closest(".product-card")?.querySelector("form");
-      const variant = offer.getAttribute("data-price-variant");
-      const pieces = variant === "catalog" ? SMALL_PACK_QUANTITY : selectedCatalogPieces(form);
-      const promoLine = offer.querySelector(".price-promo-line");
-      const unitLine = offer.querySelector(".price-unit-line");
+      const slot = offer.closest('.product-price-slot, .product-footer');
+      const form = slot?.closest('form') || offer.closest('.product-card')?.querySelector('form');
+      const variant = offer.getAttribute('data-price-variant');
+      const pieces = variant === 'catalog' ? SMALL_PACK_QUANTITY : selectedCatalogPieces(form);
+      const promoLine = offer.querySelector('.price-promo-line');
+      const unitLine = offer.querySelector('.price-unit-line');
       const promoActive = Boolean(promoLine && basePiecePrice && basePiecePrice !== piecePrice);
       if (promoLine) {
         promoLine.hidden = !promoActive;
-        const wasElement = promoLine.querySelector("[data-strike]");
+        const wasElement = promoLine.querySelector('[data-strike]');
         const valueElement = promoLine.querySelector("[data-part='price']:not([data-strike])");
         if (wasElement) {
           wasElement.textContent = formatReais(basePiecePrice);
@@ -161,7 +161,7 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
       if (unitLine) {
         unitLine.hidden = promoActive;
         if (!promoActive) {
-          const unitText = offer.querySelector(".price-unit-line");
+          const unitText = offer.querySelector('.price-unit-line');
           if (unitText) {
             unitText.textContent = formatCopyText(copy.text.perPiecePriceTemplate, {
               price: formatReais(piecePrice),
@@ -169,20 +169,20 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
           }
         }
       }
-      const totalElement = offer.querySelector(".price-total-line");
+      const totalElement = offer.querySelector('.price-total-line');
       if (!totalElement) {
         return;
       }
       const total = formatReais(piecePrice * pieces);
-      const labelElement = totalElement.querySelector(".price-total-label");
-      const amountElement = totalElement.querySelector(".price-total-amount");
+      const labelElement = totalElement.querySelector('.price-total-label');
+      const amountElement = totalElement.querySelector('.price-total-amount');
       if (!labelElement || !amountElement) {
         return;
       }
-      if (variant === "catalog") {
+      if (variant === 'catalog') {
         labelElement.textContent = formatCopyText(copy.text.totalForQuantityLabelTemplate, {
           pieces,
-          total: "",
+          total: '',
         });
         amountElement.textContent = total;
         return;
@@ -190,7 +190,7 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
       labelElement.textContent = formatCopyText(copy.text.totalPriceForQuantityTemplate, {
         pieceWord: pieceWord(pieces),
         pieces,
-        total: "",
+        total: '',
       });
       amountElement.textContent = total;
     });
@@ -202,7 +202,7 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
     }
     const pieces = packOf(item);
     const division =
-      "kind" in definition && definition.kind === "easy-assembly"
+      'kind' in definition && definition.kind === 'easy-assembly'
         ? easyAssemblyDivision(pieces, definition)
         : formatMixDivision(pieces, definition, copy.text.listJoinerComma, copy.text.listJoinerAnd);
     return `${pieces}${pieceWord(pieces)}: ${division}`;
@@ -224,14 +224,14 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
     );
   }
   function syncSheetDeal() {
-    document.querySelectorAll(".product-price-slot").forEach((slot) => {
-      const offer = slot.querySelector(".price-offer[data-piece-price]");
+    document.querySelectorAll('.product-price-slot').forEach((slot) => {
+      const offer = slot.querySelector('.price-offer[data-piece-price]');
       const piecePrice = piecePriceFromOffer(offer);
-      const form = slot.closest("form");
+      const form = slot.closest('form');
       const base = piecePrice
         ? piecePrice * selectedCatalogPieces(form)
-        : parseReais(offer?.querySelector(".price-value")?.textContent);
-      const deal = slot.querySelector(".coupon-deal");
+        : parseReais(offer?.querySelector('.price-value')?.textContent);
+      const deal = slot.querySelector('.coupon-deal');
       if (!offer || !deal) {
         return;
       }
@@ -240,9 +240,9 @@ export function createShopPricing(dependencies: ShopPricingDependencies) {
         return;
       }
       deal.hidden = false;
-      deal.querySelector(".price-strike").textContent = formatReais(base);
-      deal.querySelector(".coupon-now").textContent = formatReais(payReais(base));
-      deal.querySelector(".coupon-off").textContent = formatCopyText(
+      deal.querySelector('.price-strike').textContent = formatReais(base);
+      deal.querySelector('.coupon-now').textContent = formatReais(payReais(base));
+      deal.querySelector('.coupon-off').textContent = formatCopyText(
         copy.text.couponDiscountOfferTemplate,
         { discount: couponDiscountLabel() },
       );

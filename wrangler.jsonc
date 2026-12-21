@@ -9,12 +9,7 @@
   },
   "compatibility_date": "2026-12-03",
   "durable_objects": {
-    "bindings": [
-      {
-        "class_name": "ShippingTokenStore",
-        "name": "SHIPPING_TOKEN_STORE",
-      },
-    ],
+    "bindings": [{ "class_name": "ShippingTokenStore", "name": "SHIPPING_TOKEN_STORE" }],
   },
   "d1_databases": [
     {
@@ -34,12 +29,7 @@
     },
   ],
   "main": "./src/worker.ts",
-  "migrations": [
-    {
-      "new_sqlite_classes": ["ShippingTokenStore"],
-      "tag": "v1",
-    },
-  ],
+  "migrations": [{ "new_sqlite_classes": ["ShippingTokenStore"], "tag": "v1" }],
   "name": "atelie",
   "vars": {
     "MELHOR_ENVIO_BASE_URL": "https://melhorenvio.com.br",

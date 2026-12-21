@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require('@playwright/test');
 const CENTER_ALIGNMENT_TOLERANCE_IN_PIXELS = 2;
 const CENTER_DIVISOR = 2;
 const CLIPPED_TEXT_SAMPLE_LENGTH = 42;
@@ -50,36 +50,36 @@ const WHEEL_CROSS_AXIS_DISTANCE_IN_PIXELS = 0;
 const DESKTOP_HANDLE_BESIDE_NAME_MIN_WIDTH_IN_PIXELS = 1024;
 const WIDE_LAYOUT_MIN_WIDTH_IN_PIXELS = 1280;
 const pages = [
-  ["/", "home"],
-  ["/404.html", "missing"],
-  ["/catalogo", "catalog"],
-  ["/produtos/caixa-padrinhos-batizado", "baptism-box"],
-  ["/produtos/caixinhas", "small-boxes"],
-  ["/produtos/combo-mesa-meninos", "boy-table"],
-  ["/produtos/filtros-instagram", "filters"],
-  ["/produtos/kit-cha-revelacao", "reveal"],
-  ["/produtos/kit-cineminha", "cinema"],
-  ["/produtos/kit-diversao-balde", "bucket"],
-  ["/produtos/kit-festa-aventura-meninos", "adventure"],
-  ["/produtos/kit-festa-luxo-meninas", "luxury"],
-  ["/produtos/kit-lembrancinhas-batizado", "baptism-favors"],
-  ["/produtos/kit-montagem-facil", "easy-kit"],
-  ["/produtos/kit-sacolinhas-meninas", "bags"],
-  ["/produtos/lousa-magica", "board"],
-  ["/produtos/saquinho-ziplock", "ziplock"],
-  ["/produtos/super-kit-festa", "super-kit"],
-  ["/produtos/tubete", "tube"],
+  ['/', 'home'],
+  ['/404.html', 'missing'],
+  ['/catalogo', 'catalog'],
+  ['/produtos/caixa-padrinhos-batizado', 'baptism-box'],
+  ['/produtos/caixinhas', 'small-boxes'],
+  ['/produtos/combo-mesa-meninos', 'boy-table'],
+  ['/produtos/filtros-instagram', 'filters'],
+  ['/produtos/kit-cha-revelacao', 'reveal'],
+  ['/produtos/kit-cineminha', 'cinema'],
+  ['/produtos/kit-diversao-balde', 'bucket'],
+  ['/produtos/kit-festa-aventura-meninos', 'adventure'],
+  ['/produtos/kit-festa-luxo-meninas', 'luxury'],
+  ['/produtos/kit-lembrancinhas-batizado', 'baptism-favors'],
+  ['/produtos/kit-montagem-facil', 'easy-kit'],
+  ['/produtos/kit-sacolinhas-meninas', 'bags'],
+  ['/produtos/lousa-magica', 'board'],
+  ['/produtos/saquinho-ziplock', 'ziplock'],
+  ['/produtos/super-kit-festa', 'super-kit'],
+  ['/produtos/tubete', 'tube'],
 ];
 
 const viewportNames = [
-  "1024x768",
-  "1280x800",
-  "1440x900",
-  "320x640",
-  "360x800",
-  "390x844",
-  "430x932",
-  "768x1024",
+  '1024x768',
+  '1280x800',
+  '1440x900',
+  '320x640',
+  '360x800',
+  '390x844',
+  '430x932',
+  '768x1024',
 ];
 
 const picturedWidths = [PICTURED_PHONE_WIDTH_IN_PIXELS, PICTURED_DESKTOP_WIDTH_IN_PIXELS];
@@ -108,11 +108,11 @@ const layoutLimits = {
 };
 
 test.beforeEach(async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.route("**/*.mp4", (route) => route.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('**/*.mp4', (route) => route.abort());
 });
 
-test("every page keeps the responsive invariants @responsive", async ({ page }, information) => {
+test('every page keeps the responsive invariants @responsive', async ({ page }, information) => {
   test.setTimeout(PAGE_INVARIANT_TIMEOUT_IN_MILLISECONDS);
   const touch = Boolean(information.project.use.hasTouch);
   for (const name of viewportNames) {
@@ -127,19 +127,19 @@ test("every page keeps the responsive invariants @responsive", async ({ page }, 
   }
 });
 
-test("the desktop header keeps the bow and the handle inside @responsive", async ({ page }) => {
+test('the desktop header keeps the bow and the handle inside @responsive', async ({ page }) => {
   await page.setViewportSize({
     height: FINE_POINTER_DESKTOP_HEIGHT_IN_PIXELS,
     width: FINE_POINTER_DESKTOP_WIDTH_IN_PIXELS,
   });
-  await page.goto("/");
+  await page.goto('/');
   const problems = await page.evaluate(layoutReport, layoutLimits);
   expect(
-    problems.filter((problem) => problem.includes("bow") || problem.includes("handle")),
+    problems.filter((problem) => problem.includes('bow') || problem.includes('handle')),
   ).toEqual([]);
 });
 
-test("open panels stay inside the screen @responsive", async ({ page }, information) => {
+test('open panels stay inside the screen @responsive', async ({ page }, information) => {
   test.setTimeout(OPEN_PANEL_TIMEOUT_IN_MILLISECONDS);
   const touch = Boolean(information.project.use.hasTouch);
   for (const name of viewportNames) {
@@ -148,17 +148,17 @@ test("open panels stay inside the screen @responsive", async ({ page }, informat
       continue;
     }
     await page.setViewportSize(size);
-    await page.goto("/");
+    await page.goto('/');
     await openMenu(page);
     await openCart(page);
     await openQuestion(page);
     await openTip(page, size);
-    await page.goto("/produtos/tubete");
+    await page.goto('/produtos/tubete');
     await clearCartWithoutToast(page);
   }
 });
 
-test("a floating label opens only for a fine pointer @responsive", async ({
+test('a floating label opens only for a fine pointer @responsive', async ({
   page,
 }, information) => {
   test.setTimeout(FLOATING_LABEL_TIMEOUT_IN_MILLISECONDS);
@@ -170,8 +170,8 @@ test("a floating label opens only for a fine pointer @responsive", async ({
         width: FINE_POINTER_DESKTOP_WIDTH_IN_PIXELS,
       };
   await page.setViewportSize(size);
-  await page.goto("/");
-  const whatsapp = page.getByRole("link", { name: "Falar conosco no WhatsApp" });
+  await page.goto('/');
+  const whatsapp = page.getByRole('link', { name: 'Falar conosco no WhatsApp' });
   const before = await whatsapp.boundingBox();
   if (touch) {
     await tapWithoutGrowth(page, whatsapp, before);
@@ -181,7 +181,7 @@ test("a floating label opens only for a fine pointer @responsive", async ({
     expect(hovered.width).toBeGreaterThan(before.width + FLOATING_LABEL_GROWTH_IN_PIXELS);
   }
   await revealTop(page);
-  const top = page.getByRole("button", { name: "Topo" });
+  const top = page.getByRole('button', { name: 'Topo' });
   await expect(top).toBeVisible();
   const topBefore = await top.boundingBox();
   await top.hover();
@@ -198,10 +198,10 @@ test("a floating label opens only for a fine pointer @responsive", async ({
   await expect(top).toBeHidden();
 });
 
-test("saved pictures of every page @responsive", async ({ page }, information) => {
+test('saved pictures of every page @responsive', async ({ page }, information) => {
   test.setTimeout(PICTURE_TIMEOUT_IN_MILLISECONDS);
   const project = information.project.name;
-  test.skip(!project.includes("chromium"), "chromium pictures");
+  test.skip(!project.includes('chromium'), 'chromium pictures');
   const touch = Boolean(information.project.use.hasTouch);
   for (const name of viewportNames) {
     const size = readViewport(name);
@@ -228,7 +228,7 @@ async function checkPage(page, url, label, name) {
     await page.waitForTimeout(SCROLL_SAMPLE_PAUSE_IN_MILLISECONDS);
     await expectLayout(page, `${label} ${name} scroll ${step}`, true);
   }
-  if (url !== "/") {
+  if (url !== '/') {
     return;
   }
   const view = page.viewportSize();
@@ -236,7 +236,7 @@ async function checkPage(page, url, label, name) {
     await expectQuestionWidth(page);
   }
   await scrollToEnd(page);
-  const footer = page.getByRole("contentinfo");
+  const footer = page.getByRole('contentinfo');
   await expect(footer).toBeVisible();
   const footerBox = await footer.boundingBox();
   expect(footerBox.y).toBeGreaterThanOrEqual(VIEWPORT_TOP_IN_PIXELS);
@@ -253,26 +253,26 @@ async function expectLayout(page, label, overlapOnly) {
 }
 
 async function expectQuestionWidth(page) {
-  const question = page.getByText("Como faço o pedido?", { exact: true });
-  const heading = page.getByRole("heading", {
+  const question = page.getByText('Como faço o pedido?', { exact: true });
+  const heading = page.getByRole('heading', {
     exact: true,
-    name: "Tudo o que você precisa saber antes de pedir",
+    name: 'Tudo o que você precisa saber antes de pedir',
   });
   const questionBox = await question.boundingBox();
   const headingBox = await heading.boundingBox();
   expect(
     Math.abs(questionBox.width - headingBox.width),
-    "frequent questions are narrower",
+    'frequent questions are narrower',
   ).toBeLessThanOrEqual(SECTION_WIDTH_TOLERANCE_IN_PIXELS);
 }
 
 function readViewport(name) {
-  const [width, height] = name.split("x").map((part) => Number(part));
+  const [width, height] = name.split('x').map((part) => Number(part));
   return { height, width };
 }
 
 async function scrollToEnd(page) {
-  const footer = page.getByRole("contentinfo");
+  const footer = page.getByRole('contentinfo');
   for (let step = 0; step < END_SCROLL_ATTEMPT_COUNT; step += 1) {
     const box = await footer.boundingBox();
     const view = page.viewportSize();
@@ -305,7 +305,7 @@ async function revealTop(page) {
 
 async function tapWithoutGrowth(page, locator, before) {
   const popupPromise = page
-    .waitForEvent("popup", { timeout: POPUP_WAIT_IN_MILLISECONDS })
+    .waitForEvent('popup', { timeout: POPUP_WAIT_IN_MILLISECONDS })
     .catch(() => null);
   await locator.tap();
   const popup = await popupPromise;
@@ -317,31 +317,31 @@ async function tapWithoutGrowth(page, locator, before) {
 }
 
 async function openMenu(page) {
-  const menu = page.getByRole("button", { name: "Abrir menu" });
+  const menu = page.getByRole('button', { name: 'Abrir menu' });
   if (!(await menu.isVisible())) {
     return;
   }
   await menu.click();
-  const catalog = page.getByRole("link", { exact: true, name: "Catálogo" });
+  const catalog = page.getByRole('link', { exact: true, name: 'Catálogo' });
   await expect(catalog).toBeVisible();
   await expectInside(page, catalog);
   await menu.click();
 }
 
 async function openCart(page) {
-  await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
-  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  await page.getByRole('button', { exact: true, name: 'Carrinho' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Carrinho' });
   await expect(dialog).toBeVisible();
   await expectInside(page, dialog);
-  await dialog.getByRole("button", { name: "Fechar carrinho" }).click();
+  await dialog.getByRole('button', { name: 'Fechar carrinho' }).click();
   await expect(dialog).toBeHidden();
 }
 
 async function openQuestion(page) {
-  const question = page.getByText("Como faço o pedido?", { exact: true });
+  const question = page.getByText('Como faço o pedido?', { exact: true });
   await question.scrollIntoViewIfNeeded();
   await question.click();
-  const answer = page.getByText("Conta a data da festa e quais itens você quer");
+  const answer = page.getByText('Conta a data da festa e quais itens você quer');
   await expect(answer).toBeVisible();
   await expectInside(page, answer);
 }
@@ -349,23 +349,23 @@ async function openQuestion(page) {
 async function openTip(page, size) {
   if (size.width >= WIDE_LAYOUT_MIN_WIDTH_IN_PIXELS) {
     await scrollToEnd(page);
-    await page.getByRole("link", { name: "Instagram" }).last().hover();
-    await expect(page.getByText("Instagram", { exact: true })).toBeVisible();
+    await page.getByRole('link', { name: 'Instagram' }).last().hover();
+    await expect(page.getByText('Instagram', { exact: true })).toBeVisible();
     return;
   }
-  await page.getByRole("button", { name: "Abrir menu" }).hover();
-  await expect(page.getByText("Menu", { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Abrir menu' }).hover();
+  await expect(page.getByText('Menu', { exact: true })).toBeVisible();
 }
 
 async function clearCartWithoutToast(page) {
-  const buy = page.getByRole("button", { name: /Adicionar ao carrinho/ });
+  const buy = page.getByRole('button', { name: /Adicionar ao carrinho/ });
   await buy.click();
   await buy.click();
-  const dialog = page.getByRole("dialog", { name: "Carrinho" });
+  const dialog = page.getByRole('dialog', { name: 'Carrinho' });
   if (!(await dialog.isVisible())) {
-    await page.getByRole("button", { exact: true, name: "Carrinho" }).click();
+    await page.getByRole('button', { exact: true, name: 'Carrinho' }).click();
   }
-  await dialog.getByRole("button", { name: "Esvaziar" }).click();
+  await dialog.getByRole('button', { name: 'Esvaziar' }).click();
   await expect(page.locator("[data-part='cart-toast']")).toHaveCount(0);
 }
 
@@ -382,15 +382,15 @@ async function expectInside(page, locator) {
 function layoutReport(limits) {
   const problems = [];
   const viewWidth = document.documentElement.clientWidth;
-  const textNodes = document.querySelectorAll("a, button, h1, h2, h3, label, li, p, span, summary");
+  const textNodes = document.querySelectorAll('a, button, h1, h2, h3, label, li, p, span, summary');
   for (const node of textNodes) {
     problems.push(clippedText(node));
   }
-  const images = document.querySelectorAll("img");
+  const images = document.querySelectorAll('img');
   for (const image of images) {
     problems.push(imageProblem(image, viewWidth));
   }
-  const targets = document.querySelectorAll("a, button, input, select, summary, textarea");
+  const targets = document.querySelectorAll('a, button, input, select, summary, textarea');
   for (const target of targets) {
     problems.push(targetProblem(target));
   }
@@ -405,39 +405,39 @@ function layoutReport(limits) {
   problems.push(...wideHeaderProblems(viewWidth));
   const reported = problems.filter((problem) => problem.length > 0);
   if (limits.overlapOnly) {
-    return reported.filter((problem) => problem.includes("overlaps"));
+    return reported.filter((problem) => problem.includes('overlaps'));
   }
   return reported;
   function clippedText(node) {
-    if (!shown(node) || node.closest(".brand, .brand-handle, .feedback-carousel")) {
-      return "";
+    if (!shown(node) || node.closest('.brand, .brand-handle, .feedback-carousel')) {
+      return '';
     }
     const style = getComputedStyle(node);
     const clips =
-      style.overflowX === "hidden" ||
-      style.overflowX === "clip" ||
-      style.textOverflow === "ellipsis";
+      style.overflowX === 'hidden' ||
+      style.overflowX === 'clip' ||
+      style.textOverflow === 'ellipsis';
     if (
       node.clientWidth < limits.targetMinimumBoxInPixels ||
       node.clientHeight < limits.targetMinimumBoxInPixels
     ) {
-      return "";
+      return '';
     }
     if (!clips || node.scrollWidth <= node.clientWidth + limits.clippedTextToleranceInPixels) {
-      return "";
+      return '';
     }
-    const sample = (node.innerText || "")
-      .replace(/\s+/gu, " ")
+    const sample = (node.innerText || '')
+      .replace(/\s+/gu, ' ')
       .trim()
       .slice(0, limits.clippedTextSampleLength);
     if (sample.length === 0) {
-      return "";
+      return '';
     }
     return `clipped text ${sample}`;
   }
   function imageProblem(image, width) {
-    if (image.closest(".feedback-carousel, .carousel-track") || !shown(image)) {
-      return "";
+    if (image.closest('.feedback-carousel, .carousel-track') || !shown(image)) {
+      return '';
     }
     const box = image.getBoundingClientRect();
     const parent = image.parentElement.getBoundingClientRect();
@@ -445,42 +445,42 @@ function layoutReport(limits) {
       box.width < limits.imageMinimumSizeInPixels ||
       box.height < limits.imageMinimumSizeInPixels
     ) {
-      return "";
+      return '';
     }
     if (
       box.width > parent.width + limits.imageEscapeToleranceInPixels ||
       box.height > parent.height + limits.imageEscapeToleranceInPixels
     ) {
-      return "image escapes its frame";
+      return 'image escapes its frame';
     }
     if (
       box.left < -limits.imageEscapeToleranceInPixels ||
       box.right > width + limits.imageEscapeToleranceInPixels
     ) {
-      return "image escapes the screen";
+      return 'image escapes the screen';
     }
-    return "";
+    return '';
   }
   function targetProblem(node) {
-    if (!shown(node) || inlineLink(node) || String(node.className).includes("skip-link")) {
-      return "";
+    if (!shown(node) || inlineLink(node) || String(node.className).includes('skip-link')) {
+      return '';
     }
     const style = getComputedStyle(node);
-    if (style.opacity === "0" || node.ariaHidden === "true") {
-      return "";
+    if (style.opacity === '0' || node.ariaHidden === 'true') {
+      return '';
     }
     const box = node.getBoundingClientRect();
     if (
       box.width < limits.targetMinimumBoxInPixels ||
       box.height < limits.targetMinimumBoxInPixels
     ) {
-      return "";
+      return '';
     }
     if (
       box.width >= limits.minimumTargetSizeInPixels &&
       box.height >= limits.minimumTargetSizeInPixels
     ) {
-      return "";
+      return '';
     }
     const label = (node.ariaLabel || node.innerText || node.tagName)
       .trim()
@@ -489,14 +489,14 @@ function layoutReport(limits) {
   }
   function visibleBoxes() {
     const found = [];
-    const nodes = document.querySelectorAll("a, button, h1, h2, h3, img, p, summary");
+    const nodes = document.querySelectorAll('a, button, h1, h2, h3, img, p, summary');
     for (const node of nodes) {
       found.push(boxRecord(node));
     }
     return found.filter((box) => box != null);
   }
   function boxRecord(node) {
-    if (!shown(node) || String(node.className).includes("skip-link")) {
+    if (!shown(node) || String(node.className).includes('skip-link')) {
       return null;
     }
     const box = node.getBoundingClientRect();
@@ -509,15 +509,15 @@ function layoutReport(limits) {
       return null;
     }
     const style = getComputedStyle(node);
-    let kind = "content";
-    if (style.position === "fixed") {
-      kind = "float";
-    } else if (node.closest("header")) {
-      kind = "header";
-    } else if (node.closest("footer")) {
-      kind = "footer";
+    let kind = 'content';
+    if (style.position === 'fixed') {
+      kind = 'float';
+    } else if (node.closest('header')) {
+      kind = 'header';
+    } else if (node.closest('footer')) {
+      kind = 'footer';
     }
-    if (kind === "content" && !insideMain(box)) {
+    if (kind === 'content' && !insideMain(box)) {
       return null;
     }
     const name = (node.ariaLabel || node.innerText || node.tagName)
@@ -538,10 +538,10 @@ function layoutReport(limits) {
     };
   }
   function clipBox(box, kind) {
-    if (kind === "float") {
+    if (kind === 'float') {
       return { height: box.height, width: box.width, x: box.x, y: box.y };
     }
-    const main = document.querySelector("main");
+    const main = document.querySelector('main');
     const frame = main ? main.getBoundingClientRect() : null;
     const top = Math.max(box.top, frame ? frame.top : limits.viewportTopInPixels);
     const bottom = Math.min(box.bottom, frame ? frame.bottom : window.innerHeight);
@@ -557,17 +557,17 @@ function layoutReport(limits) {
   }
   function pairProblem(left, right) {
     if (left == null || right == null) {
-      return "";
+      return '';
     }
     if (left.node.contains(right.node) || right.node.contains(left.node)) {
-      return "";
+      return '';
     }
     const separated =
-      left.kind === "float" ||
-      right.kind === "float" ||
-      (left.kind === "header" && right.kind === "header");
+      left.kind === 'float' ||
+      right.kind === 'float' ||
+      (left.kind === 'header' && right.kind === 'header');
     if (!separated || !overlaps(left, right)) {
-      return "";
+      return '';
     }
     return `${left.kind} ${left.name} overlaps ${right.kind} ${right.name}`;
   }
@@ -579,40 +579,40 @@ function layoutReport(limits) {
   }
   function overflowProblem() {
     const rootGap = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-    const main = document.querySelector("main");
+    const main = document.querySelector('main');
     const mainGap = main ? main.scrollWidth - main.clientWidth : 0;
     if (
       rootGap <= limits.horizontalOverflowToleranceInPixels &&
       mainGap <= limits.horizontalOverflowToleranceInPixels
     ) {
-      return "";
+      return '';
     }
     return `horizontal overflow ${Math.round(Math.max(rootGap, mainGap))}`;
   }
   function wideHeaderProblems(pageWidth) {
     const found = [];
-    const header = document.querySelector("header");
-    const badge = document.querySelector(".brand-badge");
-    const handle = document.querySelector(".brand-handle");
+    const header = document.querySelector('header');
+    const badge = document.querySelector('.brand-badge');
+    const handle = document.querySelector('.brand-handle');
     if (!header || !badge || !handle || pageWidth < limits.wideLayoutMinWidthInPixels) {
       return found;
     }
     const headerBox = header.getBoundingClientRect();
     const badgeBox = badge.getBoundingClientRect();
-    const bow = getComputedStyle(badge, "::after");
+    const bow = getComputedStyle(badge, '::after');
     const bowTop = badgeBox.top + Number.parseFloat(bow.top);
     if (bowTop < headerBox.top) {
-      found.push("logo bow is clipped");
+      found.push('logo bow is clipped');
     }
     const handleBox = handle.getBoundingClientRect();
     if (headerBox.bottom - handleBox.bottom < limits.handleClearanceInPixels) {
-      found.push("handle meets the header edge");
+      found.push('handle meets the header edge');
     }
     return found;
   }
   function headerProblems(pageWidth) {
     const found = [];
-    const header = document.querySelector("header");
+    const header = document.querySelector('header');
     if (!header || pageWidth >= limits.wideLayoutMinWidthInPixels) {
       return found;
     }
@@ -620,7 +620,7 @@ function layoutReport(limits) {
     if (bar.height > limits.phoneHeaderMaxHeightInPixels) {
       found.push(`header height ${Math.round(bar.height)}`);
     }
-    const names = ["Abrir menu", "Abrir carrinho", "Modo", "Pedir no WhatsApp"];
+    const names = ['Abrir menu', 'Abrir carrinho', 'Modo', 'Pedir no WhatsApp'];
     const controls = [];
     for (const name of names) {
       controls.push(findControl(header, name));
@@ -632,7 +632,7 @@ function layoutReport(limits) {
     return found;
   }
   function findControl(header, name) {
-    const nodes = [...header.querySelectorAll("a, button")];
+    const nodes = [...header.querySelectorAll('a, button')];
     const match = nodes.find((node) => labelMatches(node, name) && shown(node));
     if (!match) {
       return null;
@@ -640,21 +640,21 @@ function layoutReport(limits) {
     return match.getBoundingClientRect();
   }
   function labelMatches(node, name) {
-    const label = (node.ariaLabel || node.innerText || "").trim();
-    if (name === "Modo") {
-      return label.startsWith("Modo");
+    const label = (node.ariaLabel || node.innerText || '').trim();
+    if (name === 'Modo') {
+      return label.startsWith('Modo');
     }
     return label === name;
   }
   function controlProblem(controls, index, bar) {
     const control = controls[index];
-    const names = ["Abrir menu", "Abrir carrinho", "Modo", "Pedir no WhatsApp"];
+    const names = ['Abrir menu', 'Abrir carrinho', 'Modo', 'Pedir no WhatsApp'];
     if (!control) {
       return `missing ${names[index]}`;
     }
     const first = controls[0];
     if (!first) {
-      return "";
+      return '';
     }
     const center = first.y + first.height / limits.centerDivisor;
     const delta = Math.abs(control.y + control.height / limits.centerDivisor - center);
@@ -674,13 +674,13 @@ function layoutReport(limits) {
     if (index > 0 && control.x <= controls[index - 1].x) {
       return `${names[index]} is out of order`;
     }
-    return "";
+    return '';
   }
   function handleProblem(header) {
-    const handle = header.querySelector(".brand-handle");
-    const name = header.querySelector(".brand-name");
+    const handle = header.querySelector('.brand-handle');
+    const name = header.querySelector('.brand-name');
     if (!handle || !name || !shown(handle)) {
-      return "";
+      return '';
     }
     const handleBox = handle.getBoundingClientRect();
     const nameBox = name.getBoundingClientRect();
@@ -688,15 +688,15 @@ function layoutReport(limits) {
     const besideNameLayout = pageWidth >= limits.handleBesideNameMinWidthInPixels;
     if (!besideNameLayout) {
       if (handleBox.top < nameBox.bottom - limits.handleRowToleranceInPixels) {
-        return "the handle should sit below the store name";
+        return 'the handle should sit below the store name';
       }
       if (Math.abs(handleBox.left - nameBox.left) > limits.handleRowToleranceInPixels) {
-        return "the handle should align with the store name";
+        return 'the handle should align with the store name';
       }
       if (handleBox.height < limits.minimumTargetSizeInPixels) {
-        return "the handle tap target is too short";
+        return 'the handle tap target is too short';
       }
-      return "";
+      return '';
     }
     const delta = Math.abs(
       handleBox.y +
@@ -704,21 +704,21 @@ function layoutReport(limits) {
         (nameBox.y + nameBox.height / limits.centerDivisor),
     );
     if (delta > limits.handleRowToleranceInPixels) {
-      return "the handle should stay beside the store name";
+      return 'the handle should stay beside the store name';
     }
-    return "";
+    return '';
   }
   function inlineLink(node) {
-    if (node.tagName !== "A") {
+    if (node.tagName !== 'A') {
       return false;
     }
-    if (String(node.className).includes("button")) {
+    if (String(node.className).includes('button')) {
       return false;
     }
-    return Boolean(node.closest("li, p"));
+    return Boolean(node.closest('li, p'));
   }
   function insideMain(box) {
-    const main = document.querySelector("main");
+    const main = document.querySelector('main');
     if (!main) {
       return box.bottom > limits.viewportTopInPixels && box.top < window.innerHeight;
     }
@@ -730,7 +730,7 @@ function layoutReport(limits) {
   function shown(node) {
     const style = getComputedStyle(node);
     return (
-      style.display !== "none" && style.visibility !== "hidden" && node.getClientRects().length > 0
+      style.display !== 'none' && style.visibility !== 'hidden' && node.getClientRects().length > 0
     );
   }
 }

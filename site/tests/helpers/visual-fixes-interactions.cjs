@@ -5,29 +5,29 @@ const {
   PERSONALIZATION_PREVIEW_LONG_NAME,
   PERSONALIZATION_PREVIEW_MAX_NAME_LINES,
   PERSONALIZATION_PREVIEW_THEME_PRINCESS_VALUE,
-} = require("#site/tests/helpers/visual-fixes-constants.cjs");
+} = require('#site/tests/helpers/visual-fixes-constants.cjs');
 const {
   personalizationLabelBoundsMetrics,
   personalizationSvgPathMetrics,
-} = require("#site/tests/helpers/visual-fixes-metrics.cjs");
-const { expect } = require("@playwright/test");
+} = require('#site/tests/helpers/visual-fixes-metrics.cjs');
+const { expect } = require('@playwright/test');
 
 async function ensureDarkTheme(page) {
-  const toggle = page.getByRole("switch", { name: /Modo/ });
-  if ((await toggle.getAttribute("aria-label")) === "Mudar para modo escuro") {
+  const toggle = page.getByRole('switch', { name: /Modo/ });
+  if ((await toggle.getAttribute('aria-label')) === 'Mudar para modo escuro') {
     await toggle.click();
   }
 }
 
 async function ensureLightTheme(page) {
-  const toggle = page.getByRole("switch", { name: /Modo/ });
-  if ((await toggle.getAttribute("aria-label")) === "Mudar para modo claro") {
+  const toggle = page.getByRole('switch', { name: /Modo/ });
+  if ((await toggle.getAttribute('aria-label')) === 'Mudar para modo claro') {
     await toggle.click();
   }
 }
 
 async function personalizationPreviewStageScreenshot(page, filePath) {
-  const stage = page.getByRole("group", { name: /Prévia do kit/i });
+  const stage = page.getByRole('group', { name: /Prévia do kit/i });
   await stage.scrollIntoViewIfNeeded();
   await stage.screenshot({ path: filePath });
 }
@@ -36,17 +36,17 @@ const copyNameLabelPattern = /Nome/i;
 
 async function fillPersonalizationPreviewExample(page) {
   await page
-    .getByRole("textbox", { name: copyNameLabelPattern })
+    .getByRole('textbox', { name: copyNameLabelPattern })
     .fill(PERSONALIZATION_PREVIEW_LONG_NAME);
   await page.getByLabel(/Idade/i).fill(PERSONALIZATION_PREVIEW_AGE_VALUE);
-  await page.getByRole("radio", { name: PERSONALIZATION_PREVIEW_THEME_PRINCESS_VALUE }).click();
+  await page.getByRole('radio', { name: PERSONALIZATION_PREVIEW_THEME_PRINCESS_VALUE }).click();
   await page.waitForTimeout(PERSONALIZATION_ART_WAIT_MS);
 }
 
 async function assertPersonalizationThemeLoop(page, themeValues) {
-  let previousTheme = "";
+  let previousTheme = '';
   for (const themeValue of themeValues) {
-    await page.getByRole("radio", { name: themeValue }).click();
+    await page.getByRole('radio', { name: themeValue }).click();
     await page.waitForTimeout(PERSONALIZATION_ART_WAIT_MS);
     const pathMetrics = await page.evaluate(personalizationSvgPathMetrics);
     expect(pathMetrics.ok).toBe(true);

@@ -1,5 +1,5 @@
-import { POSTAL_CODE_DIGIT_COUNT } from "#shop/shop-constants.ts";
-import { copy, formatCopyText } from "#source/copy.ts";
+import { POSTAL_CODE_DIGIT_COUNT } from '#shop/shop-constants.ts';
+import { copy, formatCopyText } from '#source/copy.ts';
 
 type CartItem = {
   eventDate?: string;
@@ -35,44 +35,25 @@ export function createShopCartMessages(dependencies: ShopCartMessagesDependencie
   function cartMessage() {
     const lines = [copy.text.cartCheckoutWhatsAppGreeting];
     cart.forEach((item, index) => {
-      lines.push("");
+      lines.push('');
       lines.push(
-        formatCopyText(copy.text.cartMessageItemTemplate, {
-          index: index + 1,
-          name: item.name,
-        }),
+        formatCopyText(copy.text.cartMessageItemTemplate, { index: index + 1, name: item.name }),
       );
       if (item.personName) {
-        lines.push(
-          formatCopyText(copy.text.cartSummaryNameTemplate, {
-            value: item.personName,
-          }),
-        );
+        lines.push(formatCopyText(copy.text.cartSummaryNameTemplate, { value: item.personName }));
       }
       if (item.personAge) {
-        lines.push(
-          formatCopyText(copy.text.cartSummaryAgeTemplate, {
-            value: item.personAge,
-          }),
-        );
+        lines.push(formatCopyText(copy.text.cartSummaryAgeTemplate, { value: item.personAge }));
       }
       if (item.units) {
-        lines.push(
-          formatCopyText(copy.text.cartSummaryPieceCountTemplate, {
-            value: item.units,
-          }),
-        );
+        lines.push(formatCopyText(copy.text.cartSummaryPieceCountTemplate, { value: item.units }));
       }
       const breakdown = mixBreakdownLine(item);
       if (breakdown) {
         lines.push(breakdown);
       }
       if (item.gender) {
-        lines.push(
-          formatCopyText(copy.text.cartMessageGenderTemplate, {
-            value: item.gender,
-          }),
-        );
+        lines.push(formatCopyText(copy.text.cartMessageGenderTemplate, { value: item.gender }));
       }
       if (item.eventDate) {
         lines.push(
@@ -85,29 +66,19 @@ export function createShopCartMessages(dependencies: ShopCartMessagesDependencie
         lines.push(copy.text.cartMessageWithObservations);
       }
       lines.push(
-        formatCopyText(copy.text.cartMessageProductQuantityTemplate, {
-          value: item.quantity,
-        }),
+        formatCopyText(copy.text.cartMessageProductQuantityTemplate, { value: item.quantity }),
       );
     });
     const couponCode = couponActive() ? getAppliedCoupon() : readSavedCoupon();
     if (couponCode) {
-      lines.push("");
-      lines.push(
-        formatCopyText(copy.text.cartMessageCouponTemplate, {
-          code: couponCode,
-        }),
-      );
+      lines.push('');
+      lines.push(formatCopyText(copy.text.cartMessageCouponTemplate, { code: couponCode }));
     }
     const postalCode = readSavedPostalCode();
-    if (postalCode.replace(/\D/g, "").length === POSTAL_CODE_DIGIT_COUNT) {
-      lines.push(
-        formatCopyText(copy.text.cartSummaryPostalCodeTemplate, {
-          value: postalCode,
-        }),
-      );
+    if (postalCode.replace(/\D/g, '').length === POSTAL_CODE_DIGIT_COUNT) {
+      lines.push(formatCopyText(copy.text.cartSummaryPostalCodeTemplate, { value: postalCode }));
     }
-    return lines.join("\n");
+    return lines.join('\n');
   }
   return { cartMessage };
 }
