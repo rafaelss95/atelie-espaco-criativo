@@ -1,35 +1,15 @@
-# Ateliê Espaço Criativo
+# Atelie Espaco Criativo
 
-Tooling foundation for the shop site. The pages are not in this repository yet, and nothing here publishes the site.
+The home of the shop site of the atelier. The pages are not in this repository yet, and nothing here publishes the site.
 
-## Checks
+## Start
 
-`npm run check` runs every command below.
+Node comes from `.node-version`. `pnpm install` installs the pinned tools and writes the Git hooks of the [toolkit](https://github.com/rafaelss95/toolkit), which run the checks before each commit and drop the lines that credit a coding tool.
 
-- `npm run lint` runs oxlint with the recommended correctness rules
-- `npm run format:check` runs oxfmt
-- `npm run typecheck` runs the TypeScript compiler
-- `npm run check:sorted` checks JSON keys, enum members, type fields, `.gitignore`, and the marked lists in this file
-- `npm run check:source` checks types, visible text, and CSS
-- `npm test` runs Vitest and fails under 90% coverage of `source`
-- `npm run check:commits` checks commit subjects since `origin/main`
+- `pnpm run check` runs every check of the toolkit
+- `pnpm run format` formats the files
 
-## Commit subjects
-
-<!-- sort:commit-types -->
-
-- build
-- ci
-- docs
-- feat
-- fix
-- perf
-- refactor
-- revert
-- style
-- test
-
-<!-- /sort:commit-types -->
+CI runs the same checks on each pull request, checks that its title is a Conventional Commit, and scans the Git history for secrets.
 
 ## Standards
 

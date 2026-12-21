@@ -1,59 +1,35 @@
 # Coding standards
 
-These rules apply to every change in this repository.
+These rules apply to every change in this repository. They are the rules no tool checks, so a reviewer looks for them by hand. The rules that tools enforce are linked under [Automatic rules](#automatic-rules).
 
-## Language
+The [coding standards of the toolkit](https://github.com/rafaelss95/toolkit/blob/main/docs/coding-standards.md) apply here as well. This file adds the rules of the shop.
 
-Write code, docs, commits, and logs in English.
+## Copy
 
-Do not abbreviate names. Write `configuration`, not `config`.
-
-Do not use an em dash in prose. Do not use a semicolon in prose. Use a period or a comma and start a new sentence when you need a break.
-
-Shopper-facing copy is the exception. It lives in `source/copy.ts` and may be Portuguese. No other file holds visible text.
-
-## Comments
-
-Do not write comments in code, style sheets, or markup.
-
-## Types
-
-Use `type`, not `interface`.
-
-Use an `enum` for a fixed set of values. Do not use a union of literals.
-
-Sort enum members and the fields of a `type` alias.
-
-The TypeScript package is 5.9. The checks walk `createSourceFile` from that compiler.
+Text shown to shoppers is Brazilian Portuguese and lives in `source/copy.ts`. Everything else is American English.
 
 ## Style sheets
 
-Style elements with classes. Do not style an element selector, an id selector, or an inline style.
+The whole site uses one font family.
 
-Use CSS variables for colors and the font.
+## Verification
 
-Use `rem` for lengths, including borders. Do not use `px` or `em`.
+Run `pnpm run check` before handing off a change. It runs `toolkit check`.
 
-One font. One button animation.
+## Dependencies
 
-## Sorting
+Install with pnpm and commit `pnpm-lock.yaml`.
 
-Sort JSON keys, enum members, `type` fields, `.gitignore` entries, and the marked lists in `README.md`.
+## Automatic rules
 
-`package-lock.json` is generated and is not sorted by hand.
+Tools enforce every other rule. The [toolkit](https://github.com/rafaelss95/toolkit) holds them, and these files bring them into the repository.
 
-`npm run check:sorted` enforces that order. Oxfmt sorts imports.
+<!-- sort:automatic-rules -->
 
-## Checks
+- [Testing in the toolkit](https://github.com/rafaelss95/toolkit/blob/main/docs/testing.md) lists every check and the rule it enforces
+- [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs the checks of the toolkit on each pull request, with the title check and the secret scan
+- [`.oxlintrc.json`](../.oxlintrc.json) extends the lint of the toolkit and turns no rule off
+- [`.stylelintrc.json`](../.stylelintrc.json) extends the style rules of the toolkit
+- [`package.json`](../package.json) runs `toolkit check` and writes the Git hooks with `toolkit hooks`
 
-`npm run check` runs oxlint, oxfmt, the TypeScript compiler, the sort check, the source rules, the tests, and the commit subject check.
-
-Oxlint enables the recommended correctness rules and `typescript/consistent-type-definitions` set to `type`.
-
-Vitest fails when coverage of `source` is under 90%.
-
-## Dependencies and commits
-
-Pin every direct dependency to an exact version in `package.json`. Commit `package-lock.json`.
-
-Commit subjects follow Conventional Commits. Allowed types are listed in the README.
+<!-- /sort:automatic-rules -->
