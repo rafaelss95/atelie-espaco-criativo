@@ -95,13 +95,22 @@ function markChange(row: HTMLLIElement, change: CartChange | null, index: number
   if (change?.index !== index || prefersReducedMotion()) {
     return;
   }
-  if (change.kind === CartChangeKind.ENTER) {
-    row.toggleAttribute('data-in', true);
-    return;
+  switch (change.kind) {
+    case CartChangeKind.DOWN:
+      markQuantity(row, 'data-down');
+      break;
+    case CartChangeKind.ENTER:
+      row.toggleAttribute('data-in', true);
+      break;
+    case CartChangeKind.UP:
+      markQuantity(row, 'data-up');
+      break;
   }
+}
+
+function markQuantity(row: HTMLLIElement, attribute: string): void {
   row.toggleAttribute('data-tick', true);
-  const quantity = findPart('cart-quantity-value', HTMLElement, row);
-  quantity?.toggleAttribute(change.kind === CartChangeKind.DOWN ? 'data-down' : 'data-up', true);
+  findPart('cart-quantity-value', HTMLElement, row)?.toggleAttribute(attribute, true);
 }
 
 function productCardArt(name: string): ProductArt {

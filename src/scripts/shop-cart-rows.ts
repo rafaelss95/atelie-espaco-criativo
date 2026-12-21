@@ -17,7 +17,10 @@ const rowLeaveStyle = {
 const ROW_LEAVE_TRANSITION =
   'height 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), padding 0.32s ease, margin 0.32s ease';
 
-const changeKindByStep = { [PackStep.DOWN]: CartChangeKind.DOWN, [PackStep.UP]: CartChangeKind.UP };
+const changeKindByStep = {
+  [PackStep.DOWN]: CartChangeKind.DOWN,
+  [PackStep.UP]: CartChangeKind.UP,
+} satisfies Record<PackStep, CartChangeKind>;
 
 enum CartRowAction {
   DECREASE = 'decrease',
@@ -124,8 +127,12 @@ function stepPack(shop: Shop, row: HTMLLIElement, item: CartItem, step: PackStep
   const index = Number(row.dataset.index);
   const quantity = steppedPackQuantity(item.units, step);
   if (quantity == null) {
-    if (step === PackStep.DOWN) {
-      removeRow(shop, row);
+    switch (step) {
+      case PackStep.DOWN:
+        removeRow(shop, row);
+        break;
+      case PackStep.UP:
+        break;
     }
     return;
   }

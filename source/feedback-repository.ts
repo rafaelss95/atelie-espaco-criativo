@@ -1,10 +1,8 @@
 import { getApiList, hasNumbers, hasTexts, isPayload } from '#source/api-payload.ts';
 
 export const MAXIMUM_RATING = 5;
-
 const PREVIEW_FEEDBACK_COUNT = 3;
 const PREVIEW_TEXT_LENGTH_LIMIT = 60;
-
 export const emptyFeedback: FeedbackRecord = {
   city: '',
   countryDivision: '',

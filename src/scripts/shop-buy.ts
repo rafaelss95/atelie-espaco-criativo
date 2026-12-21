@@ -18,7 +18,7 @@ import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
 
 const HALF = 0.5;
 const CART_OPENED_STORAGE_KEY = 'atelie-cart-opened';
-const FLIGHT = {
+const flight = {
   arcHeightInPixels: 160,
   arcMinimumInPixels: 80,
   arcSpanRatio: 0.22,
@@ -153,10 +153,10 @@ function cartPerson(form: HTMLFormElement | null): CartPerson {
 function flightPath(start: DOMRect, end: DOMRect): string {
   const from = { left: start.left + start.width * HALF, top: start.top + start.height * HALF };
   const to = { left: end.left + end.width * HALF, top: end.top + end.height * HALF };
-  const controlLeft = from.left + (to.left - from.left) * FLIGHT.curveRatio;
+  const controlLeft = from.left + (to.left - from.left) * flight.curveRatio;
   const arc = Math.min(
-    FLIGHT.arcHeightInPixels,
-    Math.max(FLIGHT.arcMinimumInPixels, Math.abs(to.left - from.left) * FLIGHT.arcSpanRatio),
+    flight.arcHeightInPixels,
+    Math.max(flight.arcMinimumInPixels, Math.abs(to.left - from.left) * flight.arcSpanRatio),
   );
   const controlTop = Math.min(from.top, to.top) - arc;
   return `path("M ${String(from.left)} ${String(from.top)} Q ${String(controlLeft)} ${String(controlTop)} ${String(to.left)} ${String(to.top)}")`;
@@ -166,7 +166,7 @@ function flyToCart(shop: Shop, from: Element): void {
   const { cartEdge, cartToggle } = shop.elements;
   const start = from.getBoundingClientRect();
   const isTooSmall =
-    start.width < FLIGHT.minimumSizeInPixels || start.height < FLIGHT.minimumSizeInPixels;
+    start.width < flight.minimumSizeInPixels || start.height < flight.minimumSizeInPixels;
   const ghost = from.cloneNode(true);
   if (
     prefersReducedMotion() ||
@@ -188,15 +188,15 @@ function flyToCart(shop: Shop, from: Element): void {
     width: `${String(start.width)}px`,
   });
   document.body.append(ghost);
-  const flight = ghost.animate(
+  const animation = ghost.animate(
     [
       { offsetDistance: '0%', opacity: 1, transform: 'scale(1) rotate(0deg)' },
       { offsetDistance: '55%', opacity: 1, transform: 'scale(0.55) rotate(-6deg)' },
-      { offsetDistance: '100%', opacity: FLIGHT.endOpacity, transform: 'scale(0.1) rotate(4deg)' },
+      { offsetDistance: '100%', opacity: flight.endOpacity, transform: 'scale(0.1) rotate(4deg)' },
     ],
-    { duration: FLIGHT.durationInMilliseconds, easing: FLIGHT.easing, fill: 'forwards' },
+    { duration: flight.durationInMilliseconds, easing: flight.easing, fill: 'forwards' },
   );
-  flight.addEventListener('finish', () => {
+  animation.addEventListener('finish', () => {
     ghost.remove();
     bump(cartToggle);
     bump(cartEdge);

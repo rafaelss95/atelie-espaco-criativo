@@ -1,7 +1,7 @@
-const BLUE_HUE_OFFSET = 4;
+const BLUE_SECTOR_NUMBER = 4;
 const CHANNEL_MAXIMUM = 255;
 const FULL_CIRCLE_IN_DEGREES = 360;
-const GREEN_HUE_OFFSET = 2;
+const GREEN_SECTOR_NUMBER = 2;
 const greenHueRangeInDegrees = { end: 165, start: 70 };
 const HEX_COLOR_PATTERN = /#[\da-f]{6}\b/giu;
 const HEX_DIGIT_PATTERN = /^#?(?<red>[\da-f]{2})(?<green>[\da-f]{2})(?<blue>[\da-f]{2})/iu;
@@ -89,11 +89,11 @@ export function washedStopColor(stopColor: string, background: HslColor): string
 
 function channelHue(channels: RgbChannels, highest: number, spread: number): number {
   const { blue, green, red } = channels;
-  let sector = (red - green) / spread + BLUE_HUE_OFFSET;
+  let sector = (red - green) / spread + BLUE_SECTOR_NUMBER;
   if (highest === red) {
     sector = ((green - blue) / spread) % HUE_SECTOR_COUNT;
   } else if (highest === green) {
-    sector = (blue - red) / spread + GREEN_HUE_OFFSET;
+    sector = (blue - red) / spread + GREEN_SECTOR_NUMBER;
   }
   return wrappedHue(sector * HUE_SECTOR_IN_DEGREES);
 }

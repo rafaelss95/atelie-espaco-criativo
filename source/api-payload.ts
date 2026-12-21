@@ -1,8 +1,8 @@
-export async function getApiList<Item>(
+export async function getApiList<T>(
   path: string,
   property: string,
-  isItem: (value: unknown) => value is Item,
-): Promise<ReadonlyArray<Item> | null> {
+  isItem: (value: unknown) => value is T,
+): Promise<ReadonlyArray<T> | null> {
   const items = await getApiValue(path, property);
   return isListOf(items, isItem) ? items : null;
 }
@@ -35,10 +35,10 @@ export function hasTexts(payload: Payload, names: ReadonlyArray<string>): boolea
   return names.every((name) => typeof payload[name] === 'string');
 }
 
-export function isListOf<Item>(
+export function isListOf<T>(
   value: unknown,
-  isItem: (item: unknown) => item is Item,
-): value is Item[] {
+  isItem: (item: unknown) => item is T,
+): value is T[] {
   return Array.isArray(value) && value.every((item) => isItem(item));
 }
 

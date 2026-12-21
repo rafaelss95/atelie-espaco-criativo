@@ -19,7 +19,7 @@ export function startTheme(shop: Shop): void {
   toggle?.addEventListener(
     'click',
     () => {
-      const next = document.documentElement.dataset.theme === Theme.DARK ? Theme.LIGHT : Theme.DARK;
+      const next = oppositeTheme(document.documentElement.dataset.theme);
       writeStored(StorageKind.LOCAL, THEME_STORAGE_KEY, next);
       const isAnimated = !prefersReducedMotion();
       toggle.toggleAttribute('data-switching', isAnimated);
@@ -59,6 +59,14 @@ function applyTheme(theme: Theme): void {
   toggle.setAttribute('aria-checked', String(isDark));
   toggle.setAttribute('aria-label', label);
   toggle.dataset.tooltip = label;
+}
+
+function oppositeTheme(theme: string | undefined): Theme {
+  switch (theme) {
+    case Theme.DARK:
+      return Theme.LIGHT;
+  }
+  return Theme.DARK;
 }
 
 function preferredTheme(): Theme {

@@ -13,7 +13,7 @@ import { copy } from '#source/copy.ts';
 
 const CART_CLOSE_FALLBACK_IN_MILLISECONDS = 700;
 const CART_ROW_STAGGER_IN_MILLISECONDS = 45;
-const CART_ROW_STAGGER_ROW_COUNT = 6;
+const DELAYED_ROW_MAXIMUM_COUNT = 6;
 const NARROW_SCREEN_QUERY = '(max-width: 45rem)';
 
 export function closeCart(shop: Shop, afterClose: () => void = () => {}): void {
@@ -154,7 +154,7 @@ function staggerCartRows(shop: Shop): void {
     shop.elements.cartList,
   ).entries()) {
     row.style.animationDelay = `${String(
-      Math.min(index, CART_ROW_STAGGER_ROW_COUNT) * CART_ROW_STAGGER_IN_MILLISECONDS,
+      Math.min(index, DELAYED_ROW_MAXIMUM_COUNT) * CART_ROW_STAGGER_IN_MILLISECONDS,
     )}ms`;
     row.addEventListener(
       'animationend',

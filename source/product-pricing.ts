@@ -1,5 +1,4 @@
 export const CATALOG_DEFAULT_PIECE_COUNT = 10;
-
 const CENTS_PER_REAL = 100;
 const CENT_DIGIT_COUNT = 2;
 const REAL_PREFIX = 'R$ ';

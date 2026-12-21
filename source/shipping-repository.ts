@@ -17,9 +17,7 @@ function estimateFromProviderQuotes(
   if (band == null) {
     return null;
   }
-  const prices = payload
-    .flatMap((quote) => (isPayload(quote) ? [Number(quote.custom_price ?? quote.price)] : []))
-    .filter((price) => Number.isFinite(price) && price > MINIMUM_SHIPPING_PRICE_IN_REAIS);
+  const prices = quotedPrices(payload);
   if (prices.length === 0) {
     return null;
   }
@@ -55,6 +53,17 @@ function isPostalRegionBand(value: unknown): value is PostalRegionBand {
     hasTexts(value, ['id', 'label']) &&
     hasNumbers(value, ['maximumPostalCode', 'minimumPostalCode'])
   );
+}
+
+function quotedPrices(quotes: ReadonlyArray<unknown>): ReadonlyArray<number> {
+  const prices: number[] = [];
+  for (const quote of quotes) {
+    const price = isPayload(quote) ? Number(quote.custom_price ?? quote.price) : Number.NaN;
+    if (Number.isFinite(price) && price > MINIMUM_SHIPPING_PRICE_IN_REAIS) {
+      prices.push(price);
+    }
+  }
+  return prices;
 }
 
 type PostalRegionBand = {
