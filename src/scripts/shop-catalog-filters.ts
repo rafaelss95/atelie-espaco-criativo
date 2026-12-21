@@ -12,13 +12,6 @@ function applyFilter(category: string): void {
     chip.toggleAttribute('data-active', isMatch);
     chip.setAttribute('aria-selected', String(isMatch));
   }
-  const url = new URL(location.href);
-  if (category === ALL_FILTER) {
-    url.searchParams.delete(FILTER_QUERY_PARAMETER);
-  } else {
-    url.searchParams.set(FILTER_QUERY_PARAMETER, category);
-  }
-  history.replaceState({}, '', url);
   let visibleIndex = 0;
   for (const card of findParts('product-card', HTMLElement)) {
     const isShown = category === ALL_FILTER || card.dataset.category === category;
@@ -76,6 +69,16 @@ export async function hydrateCategories(): Promise<void> {
   applyRequestedFilter();
 }
 
+function saveFilter(category: string): void {
+  const url = new URL(location.href);
+  if (category === ALL_FILTER) {
+    url.searchParams.delete(FILTER_QUERY_PARAMETER);
+  } else {
+    url.searchParams.set(FILTER_QUERY_PARAMETER, category);
+  }
+  history.replaceState({}, '', url);
+}
+
 export function startCatalogFilters(shop: Shop): void {
   const { signal } = shop;
   findPart('filter-bar', HTMLElement)?.addEventListener(
@@ -85,6 +88,7 @@ export function startCatalogFilters(shop: Shop): void {
         event.target instanceof Element ? event.target.closest<HTMLElement>('[data-filter]') : null;
       if (chip?.dataset.filter != null) {
         applyFilter(chip.dataset.filter);
+        saveFilter(chip.dataset.filter);
       }
     },
     { signal },
@@ -112,5 +116,6 @@ function showProductFromHash(): void {
     return;
   }
   applyFilter(ALL_FILTER);
+  saveFilter(ALL_FILTER);
   card.scrollIntoView({ block: 'center' });
 }
