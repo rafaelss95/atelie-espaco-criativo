@@ -100,7 +100,7 @@
     <rect x="36" y="136" width="68" height="18" rx="9" fill="url(#gold)"/>
     <text x="70" y="149" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="800" fill="#fffdf4">MENINO?</text>
   </g></g>
-  <g class="a1"><g filter="url(#soft)" transform="translate(246 148)">
+  <g class="a1" data-part="art-label-group"><g filter="url(#soft)" transform="translate(246 148)">
     <circle cx="22" cy="26" r="17" fill="url(#fur)"/>
     <circle cx="22" cy="26" r="9" fill="url(#furLight)"/>
     <circle cx="90" cy="26" r="17" fill="url(#fur)"/>

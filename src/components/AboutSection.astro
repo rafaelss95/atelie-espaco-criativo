@@ -4,8 +4,10 @@ import Card from '#components/Card.astro';
 import InstagramProfileLink from '#components/InstagramProfileLink.astro';
 import StoryBookIcon from '#components/StoryBookIcon.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { copy } from '#source/copy.ts';
+import { aboutUsCraftsmanshipParagraph, copy } from '#source/copy.ts';
 import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surface.ts';
+
+const APPLIQUE_DIMENSION_COUNT = 3;
 ---
 <section
   class="about-section"
@@ -41,7 +43,7 @@ import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surf
         </InstagramProfileLink>
         {copy.text.aboutUsInstagramBody}
       </p>
-      <p>{copy.text.aboutUsCraftsmanshipParagraph}</p>
+      <p>{aboutUsCraftsmanshipParagraph(APPLIQUE_DIMENSION_COUNT)}</p>
     </div>
   </Card>
 </section>

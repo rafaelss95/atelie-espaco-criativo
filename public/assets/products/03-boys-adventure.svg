@@ -64,7 +64,7 @@
     <circle cx="62" cy="96" r="26" fill="#fff" stroke="url(#gold)" stroke-width="2.6"/>
     <path d="M62 82 L66 91 L76 92 L68 99 L70 109 L62 103 L54 109 L56 99 L48 92 L58 91 Z" fill="#e6b559"/>
   </g></g>
-  <g class="a1"><g filter="url(#soft)" transform="translate(196 122)">
+  <g class="a1" data-part="art-label-group"><g filter="url(#soft)" transform="translate(196 122)">
     <path d="M52 34 V14 C52 4 108 4 108 14 V34" fill="none" stroke="#2f78a4" stroke-width="7" stroke-linecap="round"/>
     <path d="M52 34 V14 C52 8 108 8 108 14 V34" fill="none" stroke="#8fc6e9" stroke-width="2.4" stroke-linecap="round"/>
     <rect x="8" y="32" width="144" height="168" rx="16" fill="url(#blueFront)" stroke="#2f78a4" stroke-width="2.4"/>

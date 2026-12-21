@@ -12,9 +12,14 @@ import { selectedPieces } from '#shop/shop-price-offers.ts';
 import { formatReais, productIdOf } from '#shop/shop-prices.ts';
 import { NoteState } from '#shop/shop-state.ts';
 import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
-import { copy, shippingEstimate } from '#source/copy.ts';
+import { copy, incompletePostalCodeMessage, shippingEstimate } from '#source/copy.ts';
 import { packQuantity } from '#source/packs.ts';
-import { isCompletePostalCode, maskPostalCode, postalCodeDigits } from '#source/postal-code.ts';
+import {
+  POSTAL_CODE_DIGIT_COUNT,
+  isCompletePostalCode,
+  maskPostalCode,
+  postalCodeDigits,
+} from '#source/postal-code.ts';
 import { getShippingEstimate } from '#source/shipping-repository.ts';
 
 const ESTIMATE_STORAGE_KEY = 'atelie-freight-estimate';
@@ -56,7 +61,7 @@ async function estimateFreight(shop: Shop, source: HTMLInputElement): Promise<vo
   const lookupNumber = usePostalCode(shop, source.value, source);
   const digits = postalCodeDigits(source.value);
   if (!isCompletePostalCode(digits)) {
-    rejectPostalCode(shop, source, copy.text.enterEightDigitPostalCodeMessage);
+    rejectPostalCode(shop, source, incompletePostalCodeMessage(POSTAL_CODE_DIGIT_COUNT));
     return;
   }
   const forms = checkoutParts(shop, 'freight-form', HTMLFormElement);

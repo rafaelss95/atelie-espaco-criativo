@@ -1,7 +1,8 @@
-import { countedText } from '@rafaelss95/toolkit/counted-text';
+import { countedText, groupedNumber } from '@rafaelss95/toolkit/counted-text';
+import { HttpStatusCode } from '#source/http-status-code.ts';
 import { pickupSentence, store } from '#source/store.ts';
 
-const copySource = {
+export const copy = {
   pages: {
     catalog: {
       canonical: 'https://atelie.espacocriativo.workers.dev/catalogo',
@@ -19,7 +20,7 @@ const copySource = {
       title: `${store.name} | Lembrancinhas Personalizadas • Envio para todo o Brasil`,
     },
     missing: {
-      canonical: 'https://atelie.espacocriativo.workers.dev/404',
+      canonical: `https://atelie.espacocriativo.workers.dev/${String(HttpStatusCode.NOT_FOUND)}`,
       description:
         'Não encontramos essa página. Volte para o início ou abra o catálogo do Ateliê Espaço Criativo.',
       image: '',
@@ -29,20 +30,17 @@ const copySource = {
   },
   text: {
     aboutMileneImageAlt: 'Milene, do Ateliê Espaço Criativo, segurando uma lembrança com flores',
-    aboutUsCraftsmanshipParagraph:
-      '\n            Cada laço amarrado à mão, cada aplique 3D em camadas e cada escolha de papel são pensados para encantar os olhos das crianças e emocionar quem você ama.\n          ',
     aboutUsHeading: 'Nossa história',
     aboutUsInstagramBody:
       ', você acompanha os bastidores, a montagem cuidadosa de cada kit e as caixas que viajam para famílias em todos os estados do Brasil.\n          ',
     aboutUsInstagramLeadPrefix: '\n            No nosso perfil ',
-    aboutUsNavLabel: 'Nossa história',
+    aboutUsNavigationLabel: 'Nossa história',
     aboutUsStoryHeading: 'A história por trás do Ateliê',
     aboutUsStoryLeadBody:
       ' nasceu da paixão por celebrar a vida nos detalhes. Acreditamos que uma festa de aniversário, um batizado ou um chá revelação não é apenas um evento no calendário: é um capítulo inesquecível na história de uma família.\n          ',
     aboutUsStoryLeadPrefix: '\n            O ',
     addToCartButton: ' Adicionar ao carrinho',
     ageLabel: 'Idade',
-    agePlaceholderExample: 'Ex.: 5 anos',
     applyCouponButton: 'Aplicar',
     applyingCouponMessage: 'Verificando cupom',
     backToCatalog: 'Catálogo',
@@ -61,7 +59,7 @@ const copySource = {
     cartMessageWithObservations: 'Com observações',
     cartRemoveItemButton: 'Remover',
     cartTotalLabel: 'Total',
-    catalogNavLabel: 'Catálogo',
+    catalogNavigationLabel: 'Catálogo',
     chooseKitButton: 'Escolher',
     closeButton: 'Fechar',
     closeCartAriaLabel: 'Fechar carrinho',
@@ -74,39 +72,24 @@ const copySource = {
     emptyCartButton: 'Esvaziar',
     emptyCartHint: 'Adicione um item para começar seu pedido.',
     enterCouponToApplyToast: 'Digite o cupom para aplicar.',
-    enterEightDigitPostalCodeMessage: 'Digite o CEP com 8 números.',
-    enterPostalCodeToCalculateToast: 'Digite o CEP com 8 números para calcular.',
     eventDateDayMonthHint: 'Confira o dia e o mês.',
     eventDateFormatHint: 'Use o formato dd/mm/aaaa.',
     eventDateLabel: 'Data do evento',
     eventDatePlaceholder: 'dd/mm/aaaa',
-    faqAnyThemeAnswer:
-      'Pode. A arte é exclusiva para o seu tema, em papel offset 180g. A gente não copia arte pronta. No formulário, você conta o tema, a paleta, os elementos, e manda foto da decoração e das referências.',
     faqAnyThemeQuestion: 'Posso escolher qualquer tema?',
-    faqArtApprovalAnswer:
-      'Sim. A arte só é feita depois da entrada, e a gente envia 5 dias após os 50%. Confere nomes e detalhes antes de aprovar. A produção só começa com o seu ok. Se a resposta atrasar, o prazo de produção também atrasa.',
     faqArtApprovalQuestion: 'Eu aprovo a arte antes da produção?',
-    faqCancellationAnswer:
-      'Até 10 dias antes da entrega combinada, dá para cancelar e pedir a devolução. A gente devolve 30% da entrada. Se a arte já foi feita e aprovada, a entrada não volta.',
     faqCancellationQuestion: 'E se a festa for cancelada?',
-    faqNavLabel: 'Dúvidas frequentes',
+    faqNavigationLabel: 'Dúvidas frequentes',
     faqOrderAnswer:
       'Conta a data da festa e quais itens você quer. A gente manda o orçamento. O pedido só fica confirmado quando chega o comprovante do pagamento: orçamento não reserva a data. Depois desse pagamento, a gente envia um formulário com os dados para criar a arte.',
     faqOrderQuestion: 'Como faço o pedido?',
-    faqPaymentAnswer:
-      'A entrada é 50%, e os outros 50% ficam para depois da aprovação da arte. Pedido abaixo de R$ 150 é pago inteiro antes. Pagamento total antecipado tem 4% de desconto. Aceitamos Pix e Mercado Pago; no cartão entra a taxa da operadora. A gente só entrega com o pagamento completo.',
     faqPaymentQuestion: 'Como funciona o pagamento?',
-    faqProductionTimeAnswer:
-      'A encomenda precisa ser feita com no mínimo 20 dias antes da data de entrega ou envio, e a vaga depende da agenda. O prazo começa no dia em que a entrada é confirmada. A arte sai 5 dias depois do pagamento dos 50%. A produção só começa quando você aprova a arte.',
     faqProductionTimeQuestion: 'Quanto tempo leva para produzir?',
     faqSectionHeading: 'Tudo o que você precisa saber antes de pedir',
-    faqShippingBrazilAnswer:
-      'Sim. Valor e prazo do frete seguem o CEP. Pedido enviado pelos Correios é pago 100% antes. Depois que a caixa sai, atraso dos Correios não fica com a gente. Algumas caixas vão desmontadas, com fundo de encaixe e fáceis de montar.',
     faqShippingBrazilQuestion: 'Vocês enviam para todo o Brasil?',
-    faqStudioLocationAnswer: `No Condomínio Eucaliptos, Avenida Tancredo Neves, 131, Ponto Novo, Aracaju, SE. ${pickupSentence()}`,
     faqStudioLocationQuestion: 'Onde fica o ateliê?',
     feedbacksLabel: 'Feedbacks',
-    feedbacksNavLabel: 'Feedbacks',
+    feedbacksNavigationLabel: 'Feedbacks',
     feedbacksSectionHeading: 'O que dizem as famílias que já encomendaram',
     filterProductsByCategoryAriaLabel: 'Filtrar produtos por categoria',
     finishingLabel: 'Acabamento:',
@@ -147,18 +130,17 @@ const copySource = {
     openCartAriaLabel: 'Abrir carrinho',
     openMenuAriaLabel: 'Abrir menu',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
-    orderOnWhatsAppNavButton: 'Pedir no WhatsApp',
+    orderOnWhatsAppNavigationButton: 'Pedir no WhatsApp',
     partyFavoritesHeading: 'Os favoritos das festas',
     personalizationPreviewPlaceholderAge: 'Idade',
     personalizationPreviewPlaceholderName: 'Nome',
     pieceQuantityLabel: 'Quantidade de peças',
-    postalCodeInputPlaceholder: '00000-000',
     postalCodeLabel: 'CEP',
     previousProductImageLabel: 'Imagem anterior do produto',
     priceFromWord: 'de',
     pricePerWord: 'por',
     processIntro: 'Da ideia à entrega, cuidamos de tudo.',
-    processNavLabel: 'Como funciona',
+    processNavigationLabel: 'Como funciona',
     processStepChoose: 'Escolha',
     processStepChooseDetailPrefix: 'Você escolhe o kit no site e manda a ideia no ',
     processStepPersonalization: 'Personalização',
@@ -191,10 +173,16 @@ const copySource = {
   },
 } as const satisfies CopySource;
 
-export const copy = copySource;
+export function aboutUsCraftsmanshipParagraph(appliqueDimension: number): string {
+  return `Cada laço amarrado à mão, cada aplique ${String(appliqueDimension)}D em camadas e cada escolha de papel são pensados para encantar os olhos das crianças e emocionar quem você ama.`;
+}
+
+export function agePlaceholderExample(ageInYears: number): string {
+  return `Ex.: ${countedText(ageInYears, 'ano', 'anos')}`;
+}
 
 export function allFilterLabelWithCount(count: number): string {
-  return `Todos (${String(count)})`;
+  return `Todos (${groupedNumber(count)})`;
 }
 
 export function cartMessageCoupon(code: string): string {
@@ -249,12 +237,56 @@ export function currencyAmount(amount: string): string {
   return `R$ ${amount}`;
 }
 
+export function faqAnyThemeAnswer(paperWeightInGrams: number): string {
+  return `Pode. A arte é exclusiva para o seu tema, em papel offset ${String(paperWeightInGrams)}g. A gente não copia arte pronta. No formulário, você conta o tema, a paleta, os elementos, e manda foto da decoração e das referências.`;
+}
+
+export function faqArtApprovalAnswer(artDeliveryInDays: number, depositInPercent: number): string {
+  return `Sim. A arte só é feita depois da entrada, e a gente envia ${countedText(artDeliveryInDays, 'dia', 'dias')} após os ${String(depositInPercent)}%. Confere nomes e detalhes antes de aprovar. A produção só começa com o seu ok. Se a resposta atrasar, o prazo de produção também atrasa.`;
+}
+
+export function faqCancellationAnswer(noticeInDays: number, refundInPercent: number): string {
+  return `Até ${countedText(noticeInDays, 'dia', 'dias')} antes da entrega combinada, dá para cancelar e pedir a devolução. A gente devolve ${String(refundInPercent)}% da entrada. Se a arte já foi feita e aprovada, a entrada não volta.`;
+}
+
+export function faqPaymentAnswer(
+  depositInPercent: number,
+  prepaidOrderLimitInReais: number,
+  fullPaymentDiscountInPercent: number,
+): string {
+  return `A entrada é ${String(depositInPercent)}%, e os outros ${String(depositInPercent)}% ficam para depois da aprovação da arte. Pedido abaixo de R$ ${groupedNumber(prepaidOrderLimitInReais)} é pago inteiro antes. Pagamento total antecipado tem ${String(fullPaymentDiscountInPercent)}% de desconto. Aceitamos Pix e Mercado Pago; no cartão entra a taxa da operadora. A gente só entrega com o pagamento completo.`;
+}
+
+export function faqProductionTimeAnswer(
+  orderNoticeInDays: number,
+  artDeliveryInDays: number,
+  depositInPercent: number,
+): string {
+  return `A encomenda precisa ser feita com no mínimo ${countedText(orderNoticeInDays, 'dia', 'dias')} antes da data de entrega ou envio, e a vaga depende da agenda. O prazo começa no dia em que a entrada é confirmada. A arte sai ${countedText(artDeliveryInDays, 'dia', 'dias')} depois do pagamento dos ${String(depositInPercent)}%. A produção só começa quando você aprova a arte.`;
+}
+
+export function faqShippingBrazilAnswer(prepaymentInPercent: number): string {
+  return `Sim. Valor e prazo do frete seguem o CEP. Pedido enviado pelos Correios é pago ${String(prepaymentInPercent)}% antes. Depois que a caixa sai, atraso dos Correios não fica com a gente. Algumas caixas vão desmontadas, com fundo de encaixe e fáceis de montar.`;
+}
+
+export function faqStudioLocationAnswer(streetNumber: string): string {
+  return `No Condomínio Eucaliptos, Avenida Tancredo Neves, ${streetNumber}, Ponto Novo, Aracaju, SE. ${pickupSentence()}`;
+}
+
 export function feedbackDetails(product: string, quantity: number, place: string): string {
   return `${product} • ${pieceCount(quantity)} • ${place}`;
 }
 
 export function feedbackRatingAriaLabel(rating: number, maximumRating: number): string {
   return `${String(rating)} de ${String(maximumRating)} estrelas`;
+}
+
+export function incompletePostalCodeMessage(digitCount: number): string {
+  return `Digite o CEP com ${countedText(digitCount, 'número', 'números')}.`;
+}
+
+export function incompletePostalCodeTooltip(digitCount: number): string {
+  return `Digite o CEP com ${countedText(digitCount, 'número', 'números')} para calcular.`;
 }
 
 export function instagramHandleAriaLabel(handle: string, instagramLabel: string): string {
@@ -293,8 +325,8 @@ export function shippingEstimate(place: string, low: string, high: string): stri
   return `Estimativa para ${place}: entre ${low} e ${high}. É uma faixa por região do CEP, não o valor fechado do frete. Nós confirmamos no WhatsApp.`;
 }
 
-export function totalForQuantityLabel(pieces: number): string {
-  return `Total para ${pieceCount(pieces)}:`;
+export function totalForQuantityLabel(quantity: number): string {
+  return `Total para ${pieceCount(quantity)}:`;
 }
 
 export function whatsappFormLine(label: string, value: string): string {

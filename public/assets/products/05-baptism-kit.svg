@@ -78,7 +78,7 @@
     <path d="M56 78 V110 M40 94 H72" stroke="#fff8dd" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
     <circle cx="56" cy="94" r="5" fill="url(#gold)"/>
   </g></g>
-  <g class="a1"><g filter="url(#soft)" transform="translate(180 62)">
+  <g class="a1" data-part="art-label-group"><g filter="url(#soft)" transform="translate(180 62)">
     <rect x="88" y="0" width="7" height="30" rx="2.5" fill="url(#gold)"/>
     <rect x="80" y="7" width="23" height="7" rx="2.5" fill="url(#gold)"/>
     <circle cx="91.5" cy="15" r="4" fill="#fff6d6" opacity="0.75"/>

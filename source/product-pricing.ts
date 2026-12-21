@@ -24,8 +24,12 @@ export function parseReaisAmount(text: string): number {
   return Number.isFinite(value) ? value : 0;
 }
 
-export function lineTotalInReais(piecePrice: number, pieces: number, lineQuantity: number): number {
-  return piecePrice * pieces * lineQuantity;
+export function lineTotalInReais(
+  piecePrice: number,
+  pieceCount: number,
+  lineQuantity: number,
+): number {
+  return piecePrice * pieceCount * lineQuantity;
 }
 
 export function parsePiecePriceAttribute(value: string | null): number | null {

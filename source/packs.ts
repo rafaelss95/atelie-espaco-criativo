@@ -18,14 +18,13 @@ export function packQuantities(): ReadonlyArray<number> {
   return packs;
 }
 
-export function packQuantity(units: string): number {
+export function packQuantity(units: string): PackQuantity {
   const value = Number(units);
   return packs.find((pack) => pack === value) ?? SMALLEST_PACK_QUANTITY;
 }
 
 export function steppedPackQuantity(units: string, step: PackStep): number | null {
-  const quantity = packQuantity(units);
-  const index = packs.findIndex((pack) => pack === quantity);
+  const index = packs.indexOf(packQuantity(units));
   switch (step) {
     case PackStep.DOWN:
       return packs[index - 1] ?? null;
@@ -37,3 +36,5 @@ export function steppedPackQuantity(units: string, step: PackStep): number | nul
 export function smallestPackQuantity(): number {
   return SMALLEST_PACK_QUANTITY;
 }
+
+type PackQuantity = (typeof packs)[number];

@@ -200,10 +200,10 @@ function tooltipPosition(box: DOMRect, size: TooltipSize): TooltipPosition {
   if (fitsLeft && box.right + size.width * HALF > innerWidth) {
     return TooltipPosition.LEFT;
   }
-  if (box.top >= size.height + TOOLTIP_CLEARANCE_IN_PIXELS) {
+  const neededHeight = size.height + TOOLTIP_CLEARANCE_IN_PIXELS;
+  if (box.top >= neededHeight) {
     return TooltipPosition.TOP;
-  }
-  if (innerHeight - box.bottom >= size.height + TOOLTIP_CLEARANCE_IN_PIXELS) {
+  } else if (innerHeight - box.bottom >= neededHeight) {
     return TooltipPosition.BOTTOM;
   }
   if (fitsLeft) {

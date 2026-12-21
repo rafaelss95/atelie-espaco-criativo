@@ -1,5 +1,6 @@
-const POSTAL_CODE_DIGIT_COUNT = 8;
+export const POSTAL_CODE_DIGIT_COUNT = 8;
 const POSTAL_CODE_PREFIX_LENGTH = 5;
+export const postalCodePlaceholder = maskPostalCode('0'.repeat(POSTAL_CODE_DIGIT_COUNT));
 
 export function isCompletePostalCode(text: string): boolean {
   return postalCodeDigits(text).length === POSTAL_CODE_DIGIT_COUNT;

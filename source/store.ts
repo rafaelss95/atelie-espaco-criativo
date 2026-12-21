@@ -16,7 +16,7 @@ export const store = {
   name: 'Ateliê Espaço Criativo',
   pickup: { closes: '18:30', days: 'segunda a sexta', opens: '09:00' },
   shopee: { url: 'https://shopee.com.br/atelieespacocriativo' },
-  whatsapp: { display: '+55 79 99992-1250', number: '5579999211250' },
+  whatsapp: { number: '5579999211250' },
 } as const;
 
 const SITE_ORDER_TEXT = 'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.';

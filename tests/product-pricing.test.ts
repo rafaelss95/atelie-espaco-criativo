@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { copy } from '#source/copy.ts';
 import {
   formatReaisAmount,
   formatReaisDigits,
@@ -40,5 +41,5 @@ test('parses piece price attributes safely', () => {
 
 test('reads a shown price in reais', () => {
   expect(parseReaisAmount('R$ 1.234,50')).toBe(THOUSANDS_IN_REAIS);
-  expect(parseReaisAmount('Sob encomenda')).toBe(0);
+  expect(parseReaisAmount(copy.text.madeToOrder)).toBe(0);
 });

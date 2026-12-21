@@ -23,7 +23,7 @@ const promotionRows = [
   { ...promotion, id: 'party', scopeKind: 'categories', scopeValuesJson: '["aniversario"]' },
   { ...promotion, id: 'broken', scopeKind: 'allExcept', scopeValuesJson: '[' },
 ];
-const PROMOTIONS = [
+const promotions = [
   { ...promotion, id: 'all', scope: { kind: 'all' } },
   { ...promotion, id: 'only', scope: { kind: 'only', productIds: ['kit'] } },
   { ...promotion, id: 'party', scope: { categoryIds: ['aniversario'], kind: 'categories' } },
@@ -45,7 +45,7 @@ const rowsByTable: ReadonlyMap<string, ReadonlyArray<DatabaseRow>> = new Map<
 test.each([
   { expected: categoryRows, path: '/api/categories', property: 'categories' },
   { expected: feedbackRows, path: '/api/feedbacks', property: 'feedbacks' },
-  { expected: PROMOTIONS, path: '/api/promotions', property: 'promotions' },
+  { expected: promotions, path: '/api/promotions', property: 'promotions' },
   { expected: shippingRegionRows, path: '/api/shipping-regions', property: 'regions' },
 ])('returns the records of $path from D1', async ({ expected, path, property }) => {
   const database = fakeDatabase((query) => rowsOf(query));

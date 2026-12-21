@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import postcssCustomMedia from 'postcss-custom-media';
-import { HttpStatusCode } from './source/http-status-code.ts';
+import { HttpStatusCode } from '#source/http-status-code.ts';
 
 const PRODUCT_PAGES_PATH = '/produtos/';
 const TEMPLATE_PATH = '/produtos/_modelo';

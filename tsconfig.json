@@ -8,7 +8,7 @@
       "#styles/*": ["./src/styles/*"],
       "#tests/*": ["./tests/*"],
       "#worker": ["./src/worker.ts"],
-      "#worker/*": ["./src/worker/*"]
+      "#worker/*": ["./source/worker/*"]
     }
   },
   "exclude": ["dist", "node_modules"],

@@ -84,7 +84,7 @@
     <path d="M52 100 C40 88 34 104 48 108 C36 112 42 124 52 112 C62 124 68 112 56 108 C70 104 64 88 52 100 Z" fill="#e2588a"/>
     <path d="M22 150 h60" stroke="#fff" stroke-width="2" opacity="0.6" stroke-dasharray="4 4"/>
   </g></g>
-  <g class="a1"><g filter="url(#soft)" transform="translate(176 96)">
+  <g class="a1" data-part="art-label-group"><g filter="url(#soft)" transform="translate(176 96)">
     <polygon points="0,34 84,-8 168,34" fill="#fdeef4" stroke="#cf4472" stroke-width="2"/>
     <polygon points="168,34 84,-8 100,4 180,44" fill="#e9a2ba" opacity="0.85"/>
     <rect x="70" y="-16" width="28" height="14" rx="4" fill="#fff" stroke="#cf4472" stroke-width="1.6"/>

@@ -5,7 +5,8 @@ import {
   FieldActionRowField,
   FieldActionRowScope,
 } from '#source/field-action-row.ts';
-import { copy } from '#source/copy.ts';
+import { copy, incompletePostalCodeTooltip } from '#source/copy.ts';
+import { POSTAL_CODE_DIGIT_COUNT } from '#source/postal-code.ts';
 
 type Properties = { resultId: string; scope: FieldActionRowScope };
 
@@ -15,7 +16,7 @@ const scopeLabel = scope === FieldActionRowScope.CART ? 'cart' : 'page';
 <form class="freight" data-part="freight-form" data-scope={scopeLabel}>
   <FieldActionRow
     actionDescribedBy={scopeLabel + '-freight-reason'}
-    actionDisabledReason={copy.text.enterPostalCodeToCalculateToast}
+    actionDisabledReason={incompletePostalCodeTooltip(POSTAL_CODE_DIGIT_COUNT)}
     actionLabel={copy.text.calculateShippingButton}
     actionType={FieldActionRowActionType.SUBMIT}
     field={FieldActionRowField.POSTAL_CODE}

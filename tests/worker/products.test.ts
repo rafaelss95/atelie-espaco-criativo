@@ -32,7 +32,7 @@ const productRow = {
   title: 'Luxury Party Kit',
   weight_in_grams_per_piece: 55,
 };
-const PRODUCT = {
+const product = {
   categoryId: 'aniversario',
   description: 'A personalized party product.',
   differential: 'Personalized with a name and theme.',
@@ -76,7 +76,7 @@ test('serves the product catalog from the Worker API', async () => {
   const response = await worker.fetch(getRequest('/api/products'), databaseEnvironment());
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(response.headers.get('Cache-Control')).toContain('s-maxage=300');
-  await expect(response.json()).resolves.toStrictEqual({ products: [PRODUCT] });
+  await expect(response.json()).resolves.toStrictEqual({ products: [product] });
 });
 
 test('serves a product by its route slug and rejects missing products', async () => {
@@ -85,7 +85,7 @@ test('serves a product by its route slug and rejects missing products', async ()
   const missing = await worker.fetch(getRequest('/api/products/unknown-product'), environment);
   const broken = await worker.fetch(getRequest('/api/products/%E0%A4%A'), environment);
   expect(found.status).toBe(HttpStatusCode.OK);
-  await expect(found.json()).resolves.toStrictEqual({ product: PRODUCT });
+  await expect(found.json()).resolves.toStrictEqual({ product });
   expect(missing.status).toBe(HttpStatusCode.NOT_FOUND);
   expect(broken.status).toBe(HttpStatusCode.BAD_REQUEST);
 });

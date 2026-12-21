@@ -19,7 +19,7 @@ export function startTheme(shop: Shop): void {
   toggle?.addEventListener(
     'click',
     () => {
-      const next = oppositeTheme(document.documentElement.dataset.theme);
+      const next = oppositeTheme(knownTheme(document.documentElement.dataset.theme) ?? Theme.LIGHT);
       writeStored(StorageKind.LOCAL, THEME_STORAGE_KEY, next);
       const isAnimated = !prefersReducedMotion();
       toggle.toggleAttribute('data-switching', isAnimated);
@@ -61,12 +61,17 @@ function applyTheme(theme: Theme): void {
   toggle.dataset.tooltip = label;
 }
 
-function oppositeTheme(theme: string | undefined): Theme {
+function knownTheme(value: string | null | undefined): Theme | null {
+  return Object.values(Theme).find((theme) => theme === value) ?? null;
+}
+
+function oppositeTheme(theme: Theme): Theme {
   switch (theme) {
     case Theme.DARK:
       return Theme.LIGHT;
+    case Theme.LIGHT:
+      return Theme.DARK;
   }
-  return Theme.DARK;
 }
 
 function preferredTheme(): Theme {
@@ -74,6 +79,5 @@ function preferredTheme(): Theme {
 }
 
 function savedTheme(): Theme | null {
-  const saved = readStored(StorageKind.LOCAL, THEME_STORAGE_KEY);
-  return Object.values(Theme).find((theme) => theme === saved) ?? null;
+  return knownTheme(readStored(StorageKind.LOCAL, THEME_STORAGE_KEY));
 }

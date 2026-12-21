@@ -20,7 +20,7 @@ const quoteRequest = {
   destinationPostalCode: '49010000',
   products: [{ productId: 'kit', quantity: 10 }],
 };
-const QUOTES = [{ price: '20.00' }];
+const quotes = [{ price: '20.00' }];
 const tokenPayload = { access_token: 'access', expires_in: 3600, refresh_token: 'refresh' };
 
 afterEach(() => {
@@ -36,7 +36,7 @@ test('connects the store account and then quotes the shipping', async () => {
     environment,
   );
   expect(response.status).toBe(HttpStatusCode.OK);
-  await expect(response.json()).resolves.toStrictEqual(QUOTES);
+  await expect(response.json()).resolves.toStrictEqual(quotes);
   expect(sentQuote(provider)).toStrictEqual({
     from: { postal_code: '49000000' },
     options: { own_hand: false, receipt: false },
@@ -101,7 +101,8 @@ async function connect(environment: WorkerEnvironment): Promise<void> {
 }
 
 function sentQuote(provider: ReturnType<typeof stubProvider>): unknown {
-  const body = provider.mock.lastCall?.[1].body;
+  const [, options] = provider.mock.lastCall ?? [];
+  const body = options?.body;
   return typeof body === 'string' ? JSON.parse(body) : null;
 }
 
@@ -121,7 +122,7 @@ function shippingEnvironment(bindings: Partial<WorkerEnvironment> = {}): WorkerE
 function stubProvider(): ReturnType<typeof vi.fn<Provider>> {
   const provider = vi.fn<Provider>((address) => {
     const isToken = address.pathname === '/oauth/token';
-    return Promise.resolve(Response.json(isToken ? tokenPayload : QUOTES));
+    return Promise.resolve(Response.json(isToken ? tokenPayload : quotes));
   });
   vi.stubGlobal('fetch', provider);
   return provider;

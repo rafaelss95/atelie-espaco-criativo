@@ -80,7 +80,7 @@
     <circle cx="22" cy="17" r="2.6" fill="#8a9aa6"/>
     <path d="M0 0 L-8 -4 M0 34 L-8 38" stroke="#8a9aa6" stroke-width="3" stroke-linecap="round"/>
   </g></g>
-  <g class="a1"><g filter="url(#soft)" transform="translate(300 122)">
+  <g class="a1" data-part="art-label-group"><g filter="url(#soft)" transform="translate(300 122)">
     <polygon points="0,34 74,-8 148,34" fill="#fdeef4" stroke="#cf4472" stroke-width="2"/>
     <rect x="0" y="34" width="148" height="170" rx="8" fill="url(#pinkFront)" stroke="#cf4472" stroke-width="2.2"/>
     <rect x="148" y="34" width="12" height="170" rx="4" fill="url(#pinkSide)"/>

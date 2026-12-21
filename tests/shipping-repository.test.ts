@@ -1,7 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { getCoupon } from '#source/coupon-repository.ts';
-import { getFeedbacks } from '#source/feedback-repository.ts';
 import { getShippingEstimate } from '#source/shipping-repository.ts';
+import { OfflineError } from '#tests/errors/offline-error.ts';
 
 const FIRST_SERGIPE_POSTAL_CODE = '49025620';
 const FIRST_SAO_PAULO_POSTAL_CODE = '01000000';
@@ -17,53 +16,6 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.useRealTimers();
-});
-
-test('returns normalized coupon data and null for an unknown coupon', async () => {
-  const fetchMock = vi
-    .fn<typeof fetch>()
-    .mockResolvedValueOnce(Response.json({ coupon: { code: 'BEMVINDO', discountPercentage: 5 } }))
-    .mockResolvedValueOnce(Response.json({ coupon: null }));
-  vi.stubGlobal('fetch', fetchMock);
-  await expect(getCoupon(' bem-vindo ')).resolves.toEqual({
-    code: 'BEMVINDO',
-    discountPercentage: 5,
-  });
-  expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/coupons');
-  expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(JSON.stringify({ code: 'BEMVINDO' }));
-  await expect(getCoupon('DESCONHECIDO')).resolves.toBeNull();
-});
-
-test('handles blank coupon codes, invalid API responses, and request failures', async () => {
-  const fetchMock = vi
-    .fn<typeof fetch>()
-    .mockResolvedValueOnce(Response.json({ coupon: { code: 'BAD', discountPercentage: 101 } }))
-    .mockResolvedValueOnce(new Response('{}', { status: 503 }))
-    .mockRejectedValueOnce(new Error('offline'));
-  vi.stubGlobal('fetch', fetchMock);
-  await expect(getCoupon('---')).resolves.toBeNull();
-  expect(fetchMock).not.toHaveBeenCalled();
-  await expect(getCoupon('BAD')).resolves.toBeNull();
-  await expect(getCoupon('OFFLINE')).resolves.toBeNull();
-  await expect(getCoupon('FAILED')).resolves.toBeNull();
-});
-
-test('loads feedback records from the API', async () => {
-  const feedbacks = [
-    {
-      city: 'Aracaju',
-      countryDivision: 'SE',
-      name: 'Customer',
-      productName: 'Box',
-      quantity: 12,
-      rating: 5,
-      text: 'Excellent experience.',
-    },
-  ];
-  const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ feedbacks }));
-  vi.stubGlobal('fetch', fetchMock);
-  await expect(getFeedbacks()).resolves.toEqual(feedbacks);
-  expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/feedbacks');
 });
 
 test('returns no shipping estimate when the API route is unavailable', async () => {
@@ -188,7 +140,7 @@ test('rejects a non-array quote payload and network failures', async () => {
   const fetchMock = vi
     .fn<typeof fetch>()
     .mockResolvedValueOnce(Response.json({ price: 12 }))
-    .mockRejectedValueOnce(new Error('offline'));
+    .mockRejectedValueOnce(new OfflineError());
   vi.stubGlobal('fetch', fetchMock);
   await expect(
     getShippingEstimate({

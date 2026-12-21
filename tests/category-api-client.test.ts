@@ -10,7 +10,8 @@ test('loads category records from the API and rejects malformed records', async 
   const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ categories }));
   vi.stubGlobal('fetch', fetchMock);
   await expect(getCategoriesFromApi()).resolves.toEqual(categories);
-  expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/categories');
+  const [[address] = []] = fetchMock.mock.calls;
+  expect(address).toBe('/api/categories');
   vi.stubGlobal(
     'fetch',
     vi.fn<typeof fetch>().mockResolvedValue(Response.json({ categories: [{}] })),

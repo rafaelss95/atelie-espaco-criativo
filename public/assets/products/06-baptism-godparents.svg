@@ -59,7 +59,7 @@
     <path d="M74 96 h160" stroke="url(#gold)" stroke-width="1.2"/>
     <text x="154" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="8" font-style="italic" fill="#a98a4d">com todo o nosso amor</text>
   </g></g>
-  <g class="a1"><g filter="url(#soft)" transform="translate(96 168)">
+  <g class="a1" data-part="art-label-group"><g filter="url(#soft)" transform="translate(96 168)">
     <polygon points="0,14 368,14 388,52 388,150 368,176 20,176 0,150" fill="url(#baseFace)" stroke="#c9a55a" stroke-width="2.6"/>
     <rect x="20" y="34" width="160" height="112" rx="10" fill="url(#velvet)" stroke="#dcc091" stroke-width="1.6"/>
     <rect x="192" y="34" width="160" height="112" rx="10" fill="url(#velvet)" stroke="#dcc091" stroke-width="1.6"/>

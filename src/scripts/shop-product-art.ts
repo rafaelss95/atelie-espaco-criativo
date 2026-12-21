@@ -8,8 +8,8 @@ import { previewAccent } from '#source/product-preview-colors.ts';
 
 const HALF = 0.5;
 const ART_DELAY_IN_MILLISECONDS = 30;
-const ART_LABEL_HEIGHT_RATIO = 0.82;
-const ART_LABEL_WIDTH_SHARE = 0.75;
+const ART_LABEL_TOP_RATIO = 0.82;
+const ART_LABEL_SPAN_RATIO = 0.75;
 const ART_NOTE_WIDTH_IN_PIXELS = 140;
 const ART_VIEWBOX_WIDTH_IN_PIXELS = 560;
 const BACKGROUND_GRADIENT_PATTERN = /(?:^|-)background$/iu;
@@ -19,6 +19,7 @@ const GALLERY_LABEL_TRANSFORM = 'translate(280 344)';
 const noteFontSize = { minimum: 8, start: 14 };
 const QUANTITY_BUBBLE_INSET_IN_PIXELS = 58;
 const VARIABLE_PATTERN = /^var\((?<name>--[\w-]+)\)$/u;
+const VIEWBOX_PATTERN = /^\S+ \S+ (?<width>\S+) \S+$/u;
 const svgTexts = new Map<string, string>();
 
 export function scheduleProductArt(shop: Shop): void {
@@ -74,8 +75,8 @@ function addArtCopy(svg: SVGSVGElement, state: ArtState): void {
     slot == null
       ? fallbackLabelPoint
       : {
-          left: slot.x.baseVal.value + slot.width.baseVal.value * HALF,
-          top: slot.y.baseVal.value + slot.height.baseVal.value * ART_LABEL_HEIGHT_RATIO,
+          left: sizeAttribute(slot, 'x') + sizeAttribute(slot, 'width') * HALF,
+          top: sizeAttribute(slot, 'y') + sizeAttribute(slot, 'height') * ART_LABEL_TOP_RATIO,
         };
   label.setAttribute('transform', `translate(${String(point.left)} ${String(point.top)})`);
   (slot?.parentElement ?? svg).append(label);
@@ -202,16 +203,19 @@ function galleryArtParts(stage: HTMLElement, svg: SVGSVGElement): ReadonlyArray<
 }
 
 function labelSlot(svg: SVGSVGElement): SVGRectElement | null {
-  const piece = svg.querySelector('.a1') ?? svg.querySelector('g[class]') ?? svg.querySelector('g');
+  const piece =
+    findPart('art-label-group', SVGGElement, svg) ??
+    svg.querySelector('g[class]') ??
+    svg.querySelector('g');
   const rectangles = [...(piece?.querySelectorAll('rect') ?? [])];
   const marked = rectangles.find((rectangle) => Object.hasOwn(rectangle.dataset, 'labelSlot'));
   if (marked != null) {
     return marked;
   }
-  const viewWidth = svg.viewBox.baseVal.width || ART_VIEWBOX_WIDTH_IN_PIXELS;
+  const viewWidth = viewBoxWidth(svg);
   return (
     rectangles
-      .filter((rectangle) => rectangle.width.baseVal.value < viewWidth * ART_LABEL_WIDTH_SHARE)
+      .filter((rectangle) => sizeAttribute(rectangle, 'width') < viewWidth * ART_LABEL_SPAN_RATIO)
       .toSorted((one, other) => rectangleArea(other) - rectangleArea(one))
       .at(0) ?? null
   );
@@ -253,7 +257,7 @@ async function productSvgText(source: string): Promise<string | null> {
 
 function quantityBubble(svg: SVGSVGElement): SVGGElement | null {
   const bubble = cloneSvgTemplate('product-art-quantity-template', SVGGElement);
-  const width = svg.viewBox.baseVal.width || ART_VIEWBOX_WIDTH_IN_PIXELS;
+  const width = viewBoxWidth(svg);
   bubble?.setAttribute(
     'transform',
     `translate(${String(width - QUANTITY_BUBBLE_INSET_IN_PIXELS)} ${String(QUANTITY_BUBBLE_INSET_IN_PIXELS)})`,
@@ -262,7 +266,7 @@ function quantityBubble(svg: SVGSVGElement): SVGGElement | null {
 }
 
 function rectangleArea(rectangle: SVGRectElement): number {
-  return rectangle.width.baseVal.value * rectangle.height.baseVal.value;
+  return sizeAttribute(rectangle, 'width') * sizeAttribute(rectangle, 'height');
 }
 
 function resolvedColor(color: string): string {
@@ -271,6 +275,15 @@ function resolvedColor(color: string): string {
     return color.length > 0 ? color : resolvedColor(DEFAULT_ART_COLOR);
   }
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function sizeAttribute(rectangle: SVGRectElement, name: string): number {
+  return Number(rectangle.getAttribute(name));
+}
+
+function viewBoxWidth(svg: SVGSVGElement): number {
+  const { width = '' } = VIEWBOX_PATTERN.exec(svg.getAttribute('viewBox') ?? '')?.groups ?? {};
+  return Number(width) || ART_VIEWBOX_WIDTH_IN_PIXELS;
 }
 
 function writeArtCopy(svg: SVGSVGElement, state: ArtState): void {

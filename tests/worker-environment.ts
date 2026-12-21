@@ -8,7 +8,10 @@ export function fakeDatabase(rowsFor: RowsFor): StoreDatabase {
   const statementFor = (query: string, values: ReadonlyArray<number | string>): Statement => ({
     all: () => Promise.resolve({ results: rowsFor(query, values) }),
     bind: (...bound) => statementFor(query, bound),
-    first: () => Promise.resolve(rowsFor(query, values)[0] ?? null),
+    first: () => {
+      const [row = null] = rowsFor(query, values);
+      return Promise.resolve(row);
+    },
   });
   return { prepare: (query) => statementFor(query, []) };
 }

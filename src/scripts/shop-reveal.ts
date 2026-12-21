@@ -22,19 +22,22 @@ export function startReveal(shop: Shop): void {
   let stackOrder = 0;
   const observer = new IntersectionObserver(
     (entries) => {
-      const elements = shownElements(entries);
-      for (const element of elements) {
+      const shown = shownElements(entries);
+      for (const element of shown) {
         observer.unobserve(element);
       }
-      stackOrder += revealElements(elements, stackOrder);
+      stackOrder += revealElements(shown, stackOrder);
     },
     { rootMargin: REVEAL_ROOT_MARGIN, threshold: 0.12 },
   );
-  for (const element of [sections, items].flat()) {
+  const elements = [sections, items].flat();
+  for (const element of elements) {
     observer.observe(element);
   }
   shop.signal.addEventListener('abort', () => {
-    observer.disconnect();
+    for (const element of elements) {
+      observer.unobserve(element);
+    }
   });
 }
 

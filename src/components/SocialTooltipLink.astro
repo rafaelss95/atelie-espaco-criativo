@@ -3,23 +3,23 @@ type SocialTooltipLinkProperties = {
   ariaLabel: string;
   href: string;
   linkClass?: string;
-  tip: string;
-  tipPosition?: string;
+  tooltip: string;
+  tooltipPosition?: string;
 };
 
 const {
   ariaLabel,
   href,
   linkClass,
-  tip,
-  tipPosition = 'top',
+  tooltip,
+  tooltipPosition = 'top',
 } = Astro.props as SocialTooltipLinkProperties;
 ---
 <a
   aria-label={ariaLabel}
   class={linkClass}
-  data-tooltip={tip}
-  data-tooltip-position={tipPosition}
+  data-tooltip={tooltip}
+  data-tooltip-position={tooltipPosition}
   href={href}
   rel="noopener"
   target="_blank"

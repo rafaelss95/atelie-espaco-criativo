@@ -52,12 +52,25 @@ export function syncPriceOffers(): void {
 }
 
 function offerPieces(offer: HTMLElement): number {
-  if (offer.dataset.priceVariant === ProductPriceOfferVariant.CATALOG) {
-    return smallestPackQuantity();
+  switch (offerVariant(offer)) {
+    case ProductPriceOfferVariant.CATALOG:
+      return smallestPackQuantity();
+    case ProductPriceOfferVariant.PRODUCT:
+      return selectedPieces(offerForm(offer));
   }
+}
+
+function offerForm(offer: HTMLElement): HTMLFormElement | null {
   const card = offer.closest('[data-part="product-card"]');
-  const form = offer.closest('form') ?? card?.querySelector('form') ?? null;
-  return selectedPieces(form);
+  return offer.closest('form') ?? card?.querySelector('form') ?? null;
+}
+
+function offerVariant(offer: HTMLElement): ProductPriceOfferVariant {
+  return (
+    Object.values(ProductPriceOfferVariant).find(
+      (variant) => variant === offer.dataset.priceVariant,
+    ) ?? ProductPriceOfferVariant.PRODUCT
+  );
 }
 
 function setPartText(root: ParentNode, name: string, text: string): void {
@@ -83,9 +96,9 @@ function syncPromotionLine(offer: HTMLElement, prices: OfferPrices): void {
   unitLine.textContent = perPiecePrice(formatReais(prices.price));
 }
 
-function syncTotalLine(offer: HTMLElement, price: number, pieces: number): void {
-  setPartText(offer, 'price-total-label', totalForQuantityLabel(pieces));
-  setPartText(offer, 'price-total-amount', formatReais(price * pieces));
+function syncTotalLine(offer: HTMLElement, price: number, pieceCount: number): void {
+  setPartText(offer, 'price-total-label', totalForQuantityLabel(pieceCount));
+  setPartText(offer, 'price-total-amount', formatReais(price * pieceCount));
 }
 
 type OfferPrices = { base: number | null; isPromotion: boolean; price: number };

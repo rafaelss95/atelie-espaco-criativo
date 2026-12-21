@@ -71,7 +71,7 @@
     <circle cx="46" cy="68" r="23" fill="#fff" stroke="url(#gold)" stroke-width="2.4"/>
     <path d="M46 55 L49 63 L57 64 L51 69 L53 77 L46 72 L39 77 L41 69 L35 64 L43 63 Z" fill="#e6b559"/>
   </g></g>
-  <g class="a1"><g filter="url(#soft)" transform="translate(184 70)">
+  <g class="a1" data-part="art-label-group"><g filter="url(#soft)" transform="translate(184 70)">
     <polygon points="96,20 10,262 182,262" fill="url(#blueFront)" stroke="#2f78a4" stroke-width="2.4"/>
     <polygon points="96,20 182,262 132,262" fill="url(#blueSide)" opacity="0.42"/>
     <path d="M40 200 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0" fill="#fff" opacity="0.8"/>

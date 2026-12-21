@@ -3,6 +3,8 @@ export enum StorageKind {
   SESSION = 'session',
 }
 
+export const firstPaintScript = `(${String(paintSavedTheme).replaceAll(/\s*\n\s*/gu, ' ')})();`;
+
 export function readStored(kind: StorageKind, key: string): string | null {
   try {
     return storageOf(kind).getItem(key);
@@ -20,6 +22,19 @@ export function writeStored(kind: StorageKind, key: string, value: string | null
     storageOf(kind).setItem(key, value);
   } catch {
     // The browser blocks storage in private windows, and the shop works without it.
+  }
+}
+
+function paintSavedTheme(): void {
+  const { classList, dataset } = document.documentElement;
+  classList.replace('before-script', 'javascript');
+  dataset.season = 'natal';
+  dataset.theme = globalThis.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try {
+    const saved = localStorage.getItem('atelie-theme');
+    dataset.theme = ['dark', 'light'].find((theme) => theme === saved) ?? dataset.theme;
+  } catch {
+    dataset.theme = 'light';
   }
 }
 

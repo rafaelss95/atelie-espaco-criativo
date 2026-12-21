@@ -12,9 +12,11 @@ import ProductPriceOffer from '#components/ProductPriceOffer.astro';
 import ProductSpecList from '#components/ProductSpecList.astro';
 import ProductUnitsFieldset from '#components/ProductUnitsFieldset.astro';
 import ProductSpecListItem from '#components/ProductSpecListItem.astro';
-import { copy } from '#source/copy.ts';
+import { agePlaceholderExample, copy } from '#source/copy.ts';
 import { ChoiceTone } from '#source/choice-tone.ts';
 import { ProductPriceOfferVariant } from '#source/product-price-offer-variant.ts';
+
+const EXAMPLE_AGE_IN_YEARS = 5;
 
 type ProductDetailSectionProperties = { routeSlug?: string };
 
@@ -62,7 +64,7 @@ const { routeSlug = '' } = Astro.props as ProductDetailSectionProperties;
           <input
             maxlength="20"
             name="person-age"
-            placeholder={copy.text.agePlaceholderExample}
+            placeholder={agePlaceholderExample(EXAMPLE_AGE_IN_YEARS)}
             type="text"
           />
         </FloatField>

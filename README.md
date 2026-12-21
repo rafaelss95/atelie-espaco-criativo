@@ -1,6 +1,6 @@
-# Ateliê Espaço Criativo
+# Shop site
 
-The shop site is an Astro app in this repository.
+The shop site of `Ateliê Espaço Criativo` is an Astro app in this repository.
 
 ## Deploy
 

@@ -48,7 +48,8 @@ test('loads promotion rules from the API and rejects invalid records', async () 
   const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ promotions: [rule] }));
   vi.stubGlobal('fetch', fetchMock);
   await expect(getPromotionRulesFromApi()).resolves.toEqual([rule]);
-  expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/promotions');
+  const [[address] = []] = fetchMock.mock.calls;
+  expect(address).toBe('/api/promotions');
   vi.stubGlobal(
     'fetch',
     vi.fn<typeof fetch>().mockResolvedValue(Response.json({ promotions: [{}] })),
@@ -104,7 +105,7 @@ test('skips a cart line without its product', () => {
   const line = {
     baseUnitPriceInReais: FIVE_AND_HALF_IN_REAIS,
     lineQuantity: ONE_LINE_QUANTITY,
-    pieces: 1,
+    pieceCount: 1,
   };
   expect(cartTotalInReais([line, line], [], [piggy], SAMPLE_DATE)).toBe(FIVE_AND_HALF_IN_REAIS);
 });
@@ -270,8 +271,12 @@ test('sums cart totals with promotion per line', () => {
   ];
   const total = cartTotalInReais(
     [
-      { baseUnitPriceInReais: FIVE_IN_REAIS, lineQuantity: ONE_LINE_QUANTITY, pieces: TEN_PIECES },
-      { baseUnitPriceInReais: FIVE_AND_HALF_IN_REAIS, lineQuantity: 2, pieces: TEN_PIECES },
+      {
+        baseUnitPriceInReais: FIVE_IN_REAIS,
+        lineQuantity: ONE_LINE_QUANTITY,
+        pieceCount: TEN_PIECES,
+      },
+      { baseUnitPriceInReais: FIVE_AND_HALF_IN_REAIS, lineQuantity: 2, pieceCount: TEN_PIECES },
     ],
     rules,
     [{ basePriceInReais: FIVE_IN_REAIS, categoryId: 'keepsakes', productId: 'partyTube' }, piggy],

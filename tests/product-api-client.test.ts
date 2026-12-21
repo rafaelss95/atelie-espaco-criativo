@@ -1,8 +1,9 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import type { ProductApiRecord } from '#source/product-repository.ts';
 import { getProductFromApi, getProductsFromApi } from '#source/product-api-client.ts';
+import { OfflineError } from '#tests/errors/offline-error.ts';
 
-const PRODUCT: ProductApiRecord = {
+const product: ProductApiRecord = {
   categoryId: 'aniversario',
   description: 'Product description',
   differential: 'Product differential',
@@ -25,14 +26,15 @@ afterEach(() => {
 });
 
 test('loads one product from the Worker API by its route slug', async () => {
-  const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ product: PRODUCT }));
+  const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ product }));
   vi.stubGlobal('fetch', fetchMock);
-  await expect(getProductFromApi('kit-festa-luxo-meninas')).resolves.toEqual(PRODUCT);
-  expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/products/kit-festa-luxo-meninas');
+  await expect(getProductFromApi('kit-festa-luxo-meninas')).resolves.toEqual(product);
+  const [[address] = []] = fetchMock.mock.calls;
+  expect(address).toBe('/api/products/kit-festa-luxo-meninas');
 });
 
 test('loads the catalog and rejects malformed product API data', async () => {
-  const products = [PRODUCT];
+  const products = [product];
   vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValue(Response.json({ products })));
   await expect(getProductsFromApi()).resolves.toEqual(products);
   vi.stubGlobal(
@@ -47,7 +49,7 @@ test('returns null when a product endpoint fails or returns an invalid record', 
     .fn<typeof fetch>()
     .mockResolvedValueOnce(new Response('{}', { status: 503 }))
     .mockResolvedValueOnce(Response.json({ product: null }))
-    .mockRejectedValueOnce(new Error('offline'));
+    .mockRejectedValueOnce(new OfflineError());
   vi.stubGlobal('fetch', fetchMock);
   await expect(getProductFromApi('unavailable')).resolves.toBeNull();
   await expect(getProductFromApi('invalid')).resolves.toBeNull();

@@ -93,7 +93,7 @@ export function cartTotalInReais(
       continue;
     }
     const resolved = resolveProductPrice(product, rules, at);
-    sum += resolved.finalPriceInReais * line.pieces * line.lineQuantity;
+    sum += resolved.finalPriceInReais * line.pieceCount * line.lineQuantity;
   }
   return roundReais(sum);
 }
@@ -150,7 +150,7 @@ function roundReais(value: number): number {
 export type PromotionCartLine = {
   baseUnitPriceInReais: number;
   lineQuantity: number;
-  pieces: number;
+  pieceCount: number;
 };
 
 export type PromotionProduct = {

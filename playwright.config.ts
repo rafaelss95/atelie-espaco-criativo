@@ -1,4 +1,8 @@
-import type { PlaywrightTestProject } from '@playwright/test';
+import type {
+  PlaywrightTestOptions,
+  PlaywrightTestProject,
+  PlaywrightWorkerOptions,
+} from '@playwright/test';
 import { defineConfig } from '@playwright/test';
 
 const browserNames = ['chromium', 'webkit'] as const;
@@ -32,9 +36,12 @@ export default defineConfig({
       maxDiffPixelRatio: SCREENSHOT_DIFFERENCE_RATIO,
     },
   },
+  failOnFlakyTests: true,
   forbidOnly: true,
   fullyParallel: false,
   projects: [
+    phoneProjects(),
+    responsiveProjects(),
     screenProject({
       browserName: 'chromium',
       colorScheme: 'dark',
@@ -59,8 +66,6 @@ export default defineConfig({
       isPhone: true,
       name: 'mobile-light',
     }),
-    ...phoneProjects(),
-    ...responsiveProjects(),
     {
       grep: /@catalog-images/u,
       name: 'mobile-webkit-catalog',
@@ -81,7 +86,7 @@ export default defineConfig({
       name: 'desktop-webkit',
       use: deviceOptions({ browserName: 'webkit', colorScheme: 'light', isPhone: false }),
     },
-  ],
+  ].flat(),
   reporter: 'list',
   snapshotPathTemplate: 'tests/browser/screenshots/{projectName}/{arg}{ext}',
   testDir: 'tests/browser',
@@ -157,6 +162,8 @@ type Device = {
   isPhone: boolean;
 };
 
-type DeviceOptions = NonNullable<PlaywrightTestProject['use']>;
+type DeviceOptions = Partial<PlaywrightTestOptions & PlaywrightWorkerOptions>;
 
-type Screen = Device & { name: string };
+type NamedScreen = { name: string };
+
+type Screen = Device & NamedScreen;

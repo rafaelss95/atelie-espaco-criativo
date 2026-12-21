@@ -2,17 +2,67 @@
 import QuestionIcon from '#components/QuestionIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { copy } from '#source/copy.ts';
+import {
+  copy,
+  faqAnyThemeAnswer,
+  faqArtApprovalAnswer,
+  faqCancellationAnswer,
+  faqPaymentAnswer,
+  faqProductionTimeAnswer,
+  faqShippingBrazilAnswer,
+  faqStudioLocationAnswer,
+} from '#source/copy.ts';
+import {
+  ART_DELIVERY_IN_DAYS,
+  CANCELLATION_NOTICE_IN_DAYS,
+  CANCELLATION_REFUND_IN_PERCENT,
+  DEPOSIT_IN_PERCENT,
+  FULL_PAYMENT_DISCOUNT_IN_PERCENT,
+  FULL_PAYMENT_IN_PERCENT,
+  ORDER_NOTICE_IN_DAYS,
+  PAPER_WEIGHT_IN_GRAMS,
+  PREPAID_ORDER_LIMIT_IN_REAIS,
+} from '#source/order-terms.ts';
+import { store } from '#source/store.ts';
 
 const questions = [
   [copy.text.faqOrderQuestion, copy.text.faqOrderAnswer],
-  [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeAnswer],
-  [copy.text.faqShippingBrazilQuestion, copy.text.faqShippingBrazilAnswer],
-  [copy.text.faqStudioLocationQuestion, copy.text.faqStudioLocationAnswer],
-  [copy.text.faqAnyThemeQuestion, copy.text.faqAnyThemeAnswer],
-  [copy.text.faqArtApprovalQuestion, copy.text.faqArtApprovalAnswer],
-  [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
-  [copy.text.faqCancellationQuestion, copy.text.faqCancellationAnswer],
+  [
+    copy.text.faqProductionTimeQuestion,
+    faqProductionTimeAnswer(
+      ORDER_NOTICE_IN_DAYS,
+      ART_DELIVERY_IN_DAYS,
+      DEPOSIT_IN_PERCENT,
+    ),
+  ],
+  [
+    copy.text.faqShippingBrazilQuestion,
+    faqShippingBrazilAnswer(FULL_PAYMENT_IN_PERCENT),
+  ],
+  [
+    copy.text.faqStudioLocationQuestion,
+    faqStudioLocationAnswer(store.address.number),
+  ],
+  [copy.text.faqAnyThemeQuestion, faqAnyThemeAnswer(PAPER_WEIGHT_IN_GRAMS)],
+  [
+    copy.text.faqArtApprovalQuestion,
+    faqArtApprovalAnswer(ART_DELIVERY_IN_DAYS, DEPOSIT_IN_PERCENT),
+  ],
+  [
+    copy.text.faqPaymentQuestion,
+    faqPaymentAnswer(
+      DEPOSIT_IN_PERCENT,
+      PREPAID_ORDER_LIMIT_IN_REAIS,
+      FULL_PAYMENT_DISCOUNT_IN_PERCENT,
+    ),
+  ],
+  [
+    copy.text.faqCancellationQuestion,
+    faqCancellationAnswer(
+      CANCELLATION_NOTICE_IN_DAYS,
+      CANCELLATION_REFUND_IN_PERCENT,
+    ),
+  ],
 ];
 ---
 <Section
@@ -24,7 +74,7 @@ const questions = [
   <SectionHeading
     heading={copy.text.faqSectionHeading}
     icon={QuestionIcon}
-    label={copy.text.faqNavLabel}
+    label={copy.text.faqNavigationLabel}
   />
   <div class="faq-list">
     {questions.map(([question, answer]) => (

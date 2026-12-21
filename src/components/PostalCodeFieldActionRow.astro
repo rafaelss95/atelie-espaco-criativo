@@ -8,6 +8,7 @@ import {
   FieldActionRowScope,
 } from '#source/field-action-row.ts';
 import { copy } from '#source/copy.ts';
+import { postalCodePlaceholder } from '#source/postal-code.ts';
 
 type PostalCodeFieldActionRowProperties = {
   actionDescribedBy: string;
@@ -36,7 +37,7 @@ const isCart = scope === FieldActionRowScope.CART;
       inputmode="numeric"
       maxlength={9}
       name={isCart ? 'freight-postal-code' : 'freight-page-postal-code'}
-      placeholder={copy.text.postalCodeInputPlaceholder}
+      placeholder={postalCodePlaceholder}
       type="text"
     />
   </FloatField>

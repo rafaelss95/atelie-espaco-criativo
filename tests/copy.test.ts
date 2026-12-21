@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest';
 import {
+  aboutUsCraftsmanshipParagraph,
+  agePlaceholderExample,
   allFilterLabelWithCount,
   cartMessageCoupon,
   cartMessageEventDate,
@@ -15,8 +17,17 @@ import {
   couponDiscountOffer,
   couponDiscountPercentage,
   currencyAmount,
+  faqAnyThemeAnswer,
+  faqArtApprovalAnswer,
+  faqCancellationAnswer,
+  faqPaymentAnswer,
+  faqProductionTimeAnswer,
+  faqShippingBrazilAnswer,
+  faqStudioLocationAnswer,
   feedbackDetails,
   feedbackRatingAriaLabel,
+  incompletePostalCodeMessage,
+  incompletePostalCodeTooltip,
   instagramHandleAriaLabel,
   openCartWithCountAriaLabel,
   perPiecePrice,
@@ -32,8 +43,11 @@ import {
 
 const DISCOUNT_PERCENTAGE = 10;
 const FEEDBACK_PIECE_COUNT = 30;
+const FULL_PAYMENT_IN_PERCENT = 100;
+const HALF_PAYMENT_IN_PERCENT = 50;
 const MINIMUM_COPY_KEY_COUNT = 20;
 const MINIMUM_TITLE_LENGTH = 10;
+const ORDER_LIMIT_IN_REAIS = 150;
 const PAIR = 2;
 const RATING = 4;
 const SEVERAL = 5;
@@ -86,4 +100,26 @@ test('writes the values into the prices, coupons and labels', () => {
   expect(instagramHandleAriaLabel('@loja', 'Instagram')).toBe('@loja, Instagram');
   expect(perPiecePrice('R$ 2,50')).toBe('R$ 2,50 por peça');
   expect(shippingEstimate('Aracaju', 'R$ 10', 'R$ 20')).toContain('entre R$ 10 e R$ 20');
+});
+
+test('writes the terms of an order into the answers', () => {
+  expect(faqAnyThemeAnswer(FULL_PAYMENT_IN_PERCENT)).toContain('offset 100g');
+  expect(faqArtApprovalAnswer(SEVERAL, HALF_PAYMENT_IN_PERCENT)).toContain('5 dias após os 50%');
+  expect(faqCancellationAnswer(1, DISCOUNT_PERCENTAGE)).toContain('Até 1 dia antes');
+  expect(faqCancellationAnswer(1, DISCOUNT_PERCENTAGE)).toContain('devolve 10% da entrada');
+  expect(faqPaymentAnswer(HALF_PAYMENT_IN_PERCENT, ORDER_LIMIT_IN_REAIS, RATING)).toContain(
+    'Pedido abaixo de R$ 150 é pago inteiro antes. Pagamento total antecipado tem 4% de desconto.',
+  );
+  expect(faqProductionTimeAnswer(FEEDBACK_PIECE_COUNT, SEVERAL, HALF_PAYMENT_IN_PERCENT)).toContain(
+    'no mínimo 30 dias antes',
+  );
+  expect(faqShippingBrazilAnswer(FULL_PAYMENT_IN_PERCENT)).toContain('é pago 100% antes');
+  expect(faqStudioLocationAnswer('10')).toContain('Avenida Tancredo Neves, 10, Ponto Novo');
+});
+
+test('writes the values into the examples and hints of the forms', () => {
+  expect(aboutUsCraftsmanshipParagraph(PAIR)).toContain('cada aplique 2D em camadas');
+  expect(agePlaceholderExample(1)).toBe('Ex.: 1 ano');
+  expect(incompletePostalCodeMessage(SEVERAL)).toBe('Digite o CEP com 5 números.');
+  expect(incompletePostalCodeTooltip(SEVERAL)).toBe('Digite o CEP com 5 números para calcular.');
 });

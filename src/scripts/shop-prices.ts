@@ -31,9 +31,9 @@ export function mixBreakdownLine(state: ShopState, item: CartItem): string | nul
   if (mix == null) {
     return null;
   }
-  const pieces = packQuantity(item.units);
-  const division = mixDivision(pieces, mix);
-  return division == null ? null : `${pieceCount(pieces)}: ${division}`;
+  const quantity = packQuantity(item.units);
+  const division = mixDivision(quantity, mix);
+  return division == null ? null : `${pieceCount(quantity)}: ${division}`;
 }
 
 export function payReais(state: ShopState, value: number): number {
