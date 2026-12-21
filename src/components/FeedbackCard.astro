@@ -1,11 +1,11 @@
 ---
 import Card from "#components/Card.astro";
+import { CardContentType, CardVariant } from "#source/card.ts";
 import { feedbackDetails, feedbackRatingAriaLabel } from "#source/copy.ts";
 import {
   MAXIMUM_RATING,
   type FeedbackRecord,
 } from "#source/feedback-repository.ts";
-import { CardVariant } from "#source/card.ts";
 
 type Properties = {
   feedback: FeedbackRecord;
@@ -13,18 +13,21 @@ type Properties = {
 
 const { feedback } = Astro.props as Properties;
 ---
-<Card as="article" variant={CardVariant.FEEDBACK}>
+<Card as={CardContentType.ARTICLE} variant={CardVariant.FEEDBACK}>
   <div
     aria-label={feedbackRatingAriaLabel(feedback.rating, MAXIMUM_RATING)}
     class="stars"
+    data-part="feedback-stars"
     role="img"
   >
     ★★★★★
   </div>
-  <p>{feedback.text}</p>
+  <p class="feedback-text" data-part="feedback-text">
+    {feedback.text}
+  </p>
   <div class="client-meta">
-    {feedback.name}
-    <span>
+    <span data-part="feedback-name">{feedback.name}</span>
+    <span class="client-details" data-part="feedback-details">
       {feedbackDetails(
         feedback.productName,
         feedback.quantity,
@@ -34,14 +37,20 @@ const { feedback } = Astro.props as Properties;
   </div>
 </Card>
 <style>
-  :global(.stars) {
-    color: var(--feedback-stars-color);
-    font-size: 1.0625rem;
-    letter-spacing: 0.125rem;
-    margin-bottom: 0.625rem;
+  .client-details {
+    color: var(--color-text-muted);
+    display: block;
+    font-size: 0.75rem;
   }
 
-  :global(.card[data-variant="feedback"] p) {
+  .client-meta {
+    color: var(--color-accent);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    margin-top: auto;
+  }
+
+  .feedback-text {
     color: var(--color-text);
     flex: 0 0 auto;
     font-size: 0.90625rem;
@@ -49,16 +58,10 @@ const { feedback } = Astro.props as Properties;
     margin: 0 0 1rem;
   }
 
-  :global(.client-meta) {
-    color: var(--color-accent);
-    font-size: 0.8125rem;
-    font-weight: 800;
-    margin-top: auto;
-  }
-
-  :global(.client-meta span) {
-    color: var(--color-text-muted);
-    display: block;
-    font-size: 0.75rem;
+  .stars {
+    color: var(--feedback-stars-color);
+    font-size: 1.0625rem;
+    letter-spacing: 0.125rem;
+    margin-bottom: 0.625rem;
   }
 </style>

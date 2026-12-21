@@ -1,0 +1,15 @@
+import { prefersReducedMotion } from '#shop/shop-elements.ts';
+
+export function startVideos(): void {
+  for (const video of document.querySelectorAll('video')) {
+    if (prefersReducedMotion()) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      continue;
+    }
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.play().catch(() => null);
+  }
+}

@@ -15,7 +15,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
 type Props = { catalogIsCurrent?: boolean };
 const { catalogIsCurrent = false } = Astro.props;
 ---
-<header class="header">
+<header class="header" data-part="header">
   <div class="wrap" data-region="navigation">
     <BrandLockup surface={BrandLockupSurface.HEADER} />
     <span aria-controls="site-navigation" hidden></span>
@@ -27,8 +27,8 @@ const { catalogIsCurrent = false } = Astro.props;
         aria-label={copy.text.switchToDarkModeLabel}
         class="theme-toggle"
         data-part="theme-toggle"
-        data-tip={copy.text.switchToDarkModeLabel}
-        data-tip-position="bottom"
+        data-tooltip={copy.text.switchToDarkModeLabel}
+        data-tooltip-position="bottom"
         role="switch"
         type="button"
       >

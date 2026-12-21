@@ -32,7 +32,7 @@ const isCart = scope === FieldActionRowScope.CART;
       aria-describedby={isCart ? "freight-result" : "freight-page-result"}
       aria-label={copy.text.postalCodeLabel}
       autocomplete="postal-code"
-      data-part={isCart ? "freight-postal-code" : "freight-page-postal-code"}
+      data-part="postal-code-input"
       inputmode="numeric"
       maxlength={9}
       name={isCart ? "freight-postal-code" : "freight-page-postal-code"}
@@ -49,6 +49,7 @@ const isCart = scope === FieldActionRowScope.CART;
       ariaDescribedBy={actionDescribedBy}
       class="field-action-button"
       dataKind="secondary"
+      dataPart="freight-button"
       type={actionType}
     >
       {actionLabel}

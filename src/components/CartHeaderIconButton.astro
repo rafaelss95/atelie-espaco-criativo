@@ -11,8 +11,8 @@ import { IconSize } from "#source/icon-size.ts";
   ariaLabel={copy.text.openCartAriaLabel}
   class="cart-toggle"
   dataPart="cart-toggle"
-  dataTip={copy.text.cartLabel}
-  dataTipPosition="bottom"
+  tooltip={copy.text.cartLabel}
+  tooltipPosition="bottom"
 >
   <span class="cart-icon">
     <CartIcon size={IconSize.MEDIUM} />
@@ -81,8 +81,8 @@ import { IconSize } from "#source/icon-size.ts";
     }
   }
 
-  .cart-toggle[data-tip]::before,
-  .cart-toggle[data-tip]::after {
+  .cart-toggle[data-tooltip]::before,
+  .cart-toggle[data-tooltip]::after {
     display: none;
   }
 </style>

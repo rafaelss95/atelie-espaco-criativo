@@ -59,11 +59,12 @@ import BackLink from "#components/BackLink.astro";
       </CatalogFilterBar>
       <div class="products-grid" data-part="products-grid"></div>
       <template data-part="product-card-template">
-        <article class="product-card">
-          <div class="product-thumb" data-part="product-thumb">
+        <article class="product-card" data-part="product-card">
+          <div class="product-thumb" data-part="product-thumbnail">
             <Image
               alt={copy.text.productImagePlaceholderAlt}
               class="product-art"
+              data-part="product-image"
               height="400"
               hidden
               loading="lazy"
@@ -101,20 +102,24 @@ import BackLink from "#components/BackLink.astro";
             <div class="product-footer">
               <p
                 class="price-offer"
+                data-part="price-offer"
                 data-base-piece-price="0"
                 data-piece-price="0"
                 data-price-variant="catalog"
                 data-product-id=""
               >
-                <span class="price-unit-line" data-part="product-price"></span>
+                <span
+                  class="price-unit-line"
+                  data-part="price-unit-line"
+                ></span>
                 <span class="price-total-line">
                   <span
                     class="price-total-label"
-                    data-part="product-total-label"
+                    data-part="price-total-label"
                   ></span>
                   <span
                     class="price-total-amount"
-                    data-part="product-total"
+                    data-part="price-total-amount"
                   ></span>
                 </span>
               </p>

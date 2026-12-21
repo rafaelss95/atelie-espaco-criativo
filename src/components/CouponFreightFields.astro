@@ -17,24 +17,22 @@ const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
 const freightResultId =
   scope === FieldActionRowScope.CART ? "freight-result" : "freight-page-result";
 ---
-<div class="coupon-freight-fields" data-scope={scopeLabel}>
+<div
+  class="coupon-freight-fields"
+  data-part="checkout-fields"
+  data-scope={scopeLabel}
+>
   <span aria-describedby={freightResultId} hidden=""></span>
   <FieldActionRow
     actionDescribedBy={`${scopeLabel}-coupon-reason`}
     actionDisabledReason={copy.text.enterCouponToApplyToast}
     actionLabel={copy.text.applyCouponButton}
-    actionSlot="coupon"
     actionType={FieldActionRowActionType.BUTTON}
     field={FieldActionRowField.COUPON}
     scope={scope}
   />
-  <FreightForm
-    partId={
-      scope === FieldActionRowScope.CART ? "freight-form" : "freight-page"
-    }
-    resultId={freightResultId}
-    scope={scope}
-  />
+  <FreightForm resultId={freightResultId} scope={scope} />
+  <slot />
 </div>
 <style>
   .coupon-freight-fields {

@@ -1,29 +1,37 @@
 ---
-type Props = {
+import type { PriceSize } from "#source/price-size.ts";
+
+type Properties = {
   amount: string;
-  className?: string;
   isEmphasized?: boolean;
+  isHidden?: boolean;
   isStruck?: boolean;
+  part?: string;
+  size?: PriceSize;
 };
 
 const {
   amount,
-  className,
   isEmphasized = false,
+  isHidden = false,
   isStruck = false,
-} = Astro.props;
+  part,
+  size,
+} = Astro.props as Properties;
 ---
 <span
-  class={className}
-  data-emphasis={isEmphasized ? "" : null}
-  data-part="price"
-  data-strike={isStruck ? "" : null}
+  class="price"
+  data-emphasis={isEmphasized ? "" : undefined}
+  data-part={part}
+  data-size={size}
+  data-strike={isStruck ? "" : undefined}
+  hidden={isHidden}
 >
   {amount}
 </span>
 <style>
-  :global([data-part="price"]) {
-    color: var(--color-text);
+  .price {
+    color: var(--price-color, var(--color-text));
     display: inline-block;
     font: inherit;
     justify-self: start;
@@ -33,14 +41,35 @@ const {
     width: fit-content;
   }
 
-  :global([data-part="price"][data-strike]) {
+  .price[data-emphasis] {
+    color: var(--color-text);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .price[data-emphasis]:not([data-size]) {
+    font-size: 1.125rem;
+  }
+
+  .price[data-size="large"] {
+    font-size: 1rem;
+  }
+
+  .price[data-size="medium"] {
+    font-size: 0.9375rem;
+  }
+
+  .price[data-size="small"] {
+    font-size: 0.75rem;
+  }
+
+  .price[data-strike] {
     color: var(--color-accent);
-    font-size: 0.875rem;
     line-height: 1;
     text-decoration: none;
   }
 
-  :global([data-part="price"][data-strike])::after {
+  .price[data-strike]::after {
     background: currentColor;
     border-radius: 6.1875rem;
     content: "";
@@ -52,10 +81,7 @@ const {
     transform: rotate(-8deg);
   }
 
-  :global([data-part="price"][data-emphasis]) {
-    color: var(--color-text);
-    font-size: 1.125rem;
-    font-weight: 900;
-    line-height: 1;
+  .price[data-strike]:not([data-size]) {
+    font-size: 0.875rem;
   }
 </style>

@@ -1,0 +1,125 @@
+import { findPart, prefersReducedMotion, restartAnimation } from '#shop/shop-elements.ts';
+import { copy } from '#source/copy.ts';
+import {
+  personalizationLabelAgeBadgeMaxWidthInPixels,
+  personalizationLabelNameMaxWidthInPixels,
+  personalizationLabelNameMinimumFontSizeInPixels,
+  personalizationLabelNameStartFontSizeInPixels,
+  resolvePersonalizationAgeDisplay,
+  resolvePersonalizationNameDisplay,
+} from '#source/personalization-preview.ts';
+
+const AGE_BADGE_FONT_SIZE_IN_PIXELS = 10;
+const AGE_BADGE_HEIGHT_IN_PIXELS = 18;
+const AGE_BADGE_MINIMUM_WIDTH_IN_PIXELS = 44;
+const AGE_BADGE_PADDING_IN_PIXELS = 10;
+const DEFAULT_ACCENT = 'var(--personalization-accent-default)';
+const NAME_LINE_SPACING = 1.15;
+const PLACEHOLDER_BADGE_OPACITY = '0.82';
+const WORD_SEPARATOR_PATTERN = /\s+/u;
+
+export function syncLabelPlate(root: ParentNode, label: LabelCopy): void {
+  const plate = findPart('product-art-plate', SVGGElement, root);
+  if (plate == null) {
+    return;
+  }
+  const placeholders = {
+    age: copy.text.personalizationPreviewPlaceholderAge,
+    name: copy.text.personalizationPreviewPlaceholderName,
+  };
+  const accent = label.color.length > 0 ? label.color : DEFAULT_ACCENT;
+  const name = resolvePersonalizationNameDisplay(label.name, placeholders);
+  const age = resolvePersonalizationAgeDisplay(label.age, placeholders);
+  findPart('product-art-card', SVGRectElement, plate)?.setAttribute('stroke', accent);
+  const nameText = findPart('product-art-name', SVGTextElement, plate);
+  if (nameText != null) {
+    layoutName(nameText, name.text);
+    nameText.setAttribute(
+      'fill',
+      name.isPlaceholder
+        ? 'var(--personalization-name-placeholder)'
+        : 'var(--personalization-name-ink)',
+    );
+    nameText.toggleAttribute('data-placeholder', name.isPlaceholder);
+  }
+  syncAgeBadge(plate, { accent, isPlaceholder: age.isPlaceholder, text: age.text });
+  plate.toggleAttribute('hidden', name.isPlaceholder && age.isPlaceholder);
+  if (!prefersReducedMotion()) {
+    restartAnimation(plate, 'data-pulse');
+  }
+}
+
+function fitText(text: SVGTextElement, size: TextFit): void {
+  let fontSize = size.start;
+  text.setAttribute('font-size', String(fontSize));
+  while (fontSize > size.minimum && text.getComputedTextLength() > size.maximumWidth) {
+    fontSize -= 1;
+    text.setAttribute('font-size', String(fontSize));
+  }
+}
+
+function layoutName(text: SVGTextElement, name: string): void {
+  const first = findPart('product-art-name-first', SVGTSpanElement, text);
+  const second = findPart('product-art-name-second', SVGTSpanElement, text);
+  if (first == null || second == null) {
+    return;
+  }
+  const words = name.trim().split(WORD_SEPARATOR_PATTERN);
+  const middle = Math.ceil(words.length / 2);
+  const isTwoLines = words.length > 1;
+  first.textContent = isTwoLines ? words.slice(0, middle).join(' ') : name.trim();
+  second.textContent = isTwoLines ? words.slice(middle).join(' ') : '';
+  let fontSize = personalizationLabelNameStartFontSizeInPixels;
+  const place = (): number => {
+    text.setAttribute('font-size', String(fontSize));
+    const gap = isTwoLines ? NAME_LINE_SPACING * fontSize : 0;
+    first.setAttribute('dy', String(-gap / 2));
+    second.setAttribute('dy', String(gap));
+    return Math.max(first.getComputedTextLength(), second.getComputedTextLength());
+  };
+  while (
+    fontSize > personalizationLabelNameMinimumFontSizeInPixels &&
+    place() > personalizationLabelNameMaxWidthInPixels
+  ) {
+    fontSize -= 1;
+  }
+}
+
+function syncAgeBadge(plate: SVGGElement, badge: AgeBadge): void {
+  const background = findPart('product-art-age-background', SVGRectElement, plate);
+  const text = findPart('product-art-age', SVGTextElement, plate);
+  if (background == null || text == null) {
+    return;
+  }
+  text.textContent = badge.text;
+  text.setAttribute(
+    'fill',
+    badge.isPlaceholder
+      ? 'var(--personalization-placeholder-muted)'
+      : 'var(--personalization-label-on-accent)',
+  );
+  fitText(text, {
+    maximumWidth: personalizationLabelAgeBadgeMaxWidthInPixels,
+    minimum: personalizationLabelNameMinimumFontSizeInPixels,
+    start: AGE_BADGE_FONT_SIZE_IN_PIXELS,
+  });
+  const width = Math.max(
+    text.getComputedTextLength() + AGE_BADGE_PADDING_IN_PIXELS * 2,
+    AGE_BADGE_MINIMUM_WIDTH_IN_PIXELS,
+  );
+  background.setAttribute('x', String(-width / 2));
+  background.setAttribute('y', String(-AGE_BADGE_HEIGHT_IN_PIXELS / 2));
+  background.setAttribute('width', String(width));
+  background.setAttribute('height', String(AGE_BADGE_HEIGHT_IN_PIXELS));
+  background.setAttribute(
+    'fill',
+    badge.isPlaceholder ? 'var(--personalization-age-badge-placeholder)' : badge.accent,
+  );
+  background.setAttribute('opacity', badge.isPlaceholder ? PLACEHOLDER_BADGE_OPACITY : '1');
+}
+
+type AgeBadge = { accent: string; isPlaceholder: boolean; text: string };
+
+export type LabelCopy = { age: string; color: string; name: string };
+
+type TextFit = { maximumWidth: number; minimum: number; start: number };

@@ -1,5 +1,26 @@
 export const MAXIMUM_RATING = 5;
 
+const PREVIEW_FEEDBACK_COUNT = 3;
+const PREVIEW_TEXT_LENGTH_LIMIT = 60;
+
+export const EMPTY_FEEDBACK: FeedbackRecord = {
+  city: '',
+  countryDivision: '',
+  name: '',
+  productName: '',
+  quantity: 0,
+  rating: 0,
+  text: '',
+};
+
+export function previewFeedbacks(
+  feedbacks: ReadonlyArray<FeedbackRecord>,
+): ReadonlyArray<FeedbackRecord> {
+  return feedbacks
+    .filter((feedback) => feedback.text.length <= PREVIEW_TEXT_LENGTH_LIMIT)
+    .slice(0, PREVIEW_FEEDBACK_COUNT);
+}
+
 export type FeedbackRecord = {
   city: string;
   countryDivision: string;

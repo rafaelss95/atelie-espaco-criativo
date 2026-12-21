@@ -1,4 +1,5 @@
 import type { CouponRecord } from '#source/coupon.ts';
+import { normalizedCouponCode } from '#source/coupon.ts';
 
 type CouponPayload = { code?: unknown; discountPercentage?: unknown };
 
@@ -28,8 +29,8 @@ function couponRecordFromPayload(payload: unknown): CouponRecord | null {
 }
 
 export async function getCoupon(code: string): Promise<CouponRecord | null> {
-  const normalizedCode = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (!normalizedCode) {
+  const normalizedCode = normalizedCouponCode(code);
+  if (normalizedCode.length === 0) {
     return null;
   }
   try {

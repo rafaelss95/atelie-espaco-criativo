@@ -1,5 +1,6 @@
 ---
 import { copy } from "#source/copy.ts";
+import { personalizationDisplayFontFamily } from "#source/personalization-preview.ts";
 import { Image } from "astro:assets";
 
 type Props = {
@@ -45,7 +46,97 @@ const firstImage = {
     class="product-gallery-art-container"
     data-part="product-gallery-art"
     hidden
-  ></div>
+  >
+    <svg
+      aria-hidden="true"
+      data-part="product-gallery-personalization"
+      preserveAspectRatio="xMidYMid meet"
+      viewBox="0 0 560 400"
+    ></svg>
+  </div>
+  <template data-part="product-art-label-template">
+    <svg>
+      <g class="art-on-product" data-part="product-art-label">
+        <g class="art-on-piece" data-part="product-art-plate">
+          <rect
+            class="art-label-card"
+            data-part="product-art-card"
+            fill="var(--color-neutral-110)"
+            height="44"
+            opacity="0.96"
+            rx="14"
+            stroke-width="2.2"
+            width="84"
+            x="-42"
+            y="-22"
+          ></rect>
+          <text
+            class="art-name"
+            data-part="product-art-name"
+            font-family={personalizationDisplayFontFamily}
+            font-weight="900"
+            letter-spacing="0.02em"
+            text-anchor="middle"
+            y="-6"
+          >
+            <tspan data-part="product-art-name-first" x="0"></tspan>
+            <tspan data-part="product-art-name-second" x="0"></tspan>
+          </text>
+          <g class="art-age-badge" transform="translate(0 12)">
+            <rect
+              class="art-age-badge-background"
+              data-part="product-art-age-background"
+              rx="9"
+            ></rect>
+            <text
+              class="art-age"
+              data-part="product-art-age"
+              dominant-baseline="middle"
+              font-family={personalizationDisplayFontFamily}
+              font-weight="800"
+              text-anchor="middle"
+              y="1"
+            ></text>
+          </g>
+        </g>
+        <text
+          class="art-note"
+          data-part="product-art-note"
+          display="none"
+          fill="var(--color-rose-530)"
+          font-family={personalizationDisplayFontFamily}
+          font-size="11"
+          font-weight="800"
+          text-anchor="middle"
+          y="42"
+        ></text>
+      </g>
+    </svg>
+  </template>
+  <template data-part="product-art-quantity-template">
+    <svg>
+      <g class="art-quantity-anchor">
+        <g class="art-quantity">
+          <circle
+            data-part="product-art-quantity-circle"
+            fill="var(--color-neutral-110)"
+            r="26"
+            stroke-width="3"
+          ></circle>
+          <text
+            class="art-units"
+            data-part="product-art-quantity"
+            dominant-baseline="middle"
+            font-family={personalizationDisplayFontFamily}
+            font-size="18"
+            font-weight="800"
+            text-anchor="middle"
+            y="1"
+          ></text>
+        </g>
+      </g>
+    </svg>
+  </template>
   <div
     aria-label={copy.text.productImageNavigationLabel}
     class="product-image-controls"
@@ -235,7 +326,7 @@ const firstImage = {
     display: none;
   }
 
-  .product-art-live .art-on-piece--pulse {
+  .art-on-piece[data-pulse] {
     animation: themeFade 0.34s ease;
   }
 

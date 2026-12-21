@@ -1,52 +1,33 @@
-function selectedProductAccent(form: ParentNode): string {
-  const category =
-    typeof Element !== 'undefined' && form instanceof Element
-      ? form.closest('.product-detail')?.getAttribute('data-product-category')
-      : null;
-  if (category === 'batizado') {
-    return 'var(--color-accent-baptism)';
-  }
-  if (form.querySelector('[data-tone="boys"] input:checked')) {
-    return 'var(--color-accent-boys)';
-  }
-  if (form.querySelector('[data-choice="gender"] input:checked')) {
-    return 'var(--color-accent-girls)';
-  }
-  const defaultTone =
-    typeof Element !== 'undefined' && form instanceof Element
-      ? form.closest('.product-detail')?.getAttribute('data-product-tone')
-      : null;
-  if (defaultTone === 'boys') {
-    return 'var(--color-accent-boys)';
-  }
-  if (defaultTone === 'girls') {
-    return 'var(--color-accent-girls)';
-  }
-  return 'var(--color-accent)';
+enum PreviewAccent {
+  BAPTISM = 'var(--color-accent-baptism)',
+  BOYS = 'var(--color-accent-boys)',
+  DEFAULT = 'var(--color-accent)',
+  GIRLS = 'var(--color-accent-girls)',
 }
 
-export function readProductBackgroundHex(form: ParentNode): string {
-  return selectedProductAccent(form);
-}
+const BAPTISM_CATEGORY = 'batizado';
 
-export function readProductAccentHex(form: ParentNode): string {
-  return selectedProductAccent(form);
-}
-
-export function syncProductPreviewColorVariables(form: ParentNode): void {
-  const detail = form instanceof Element ? form.closest('.product-detail') : null;
-  const stage = detail?.querySelector<HTMLElement>('.product-stage');
-  if (!stage) {
-    return;
+export function previewAccent(choice: PreviewChoice): string {
+  if (choice.categoryId === BAPTISM_CATEGORY) {
+    return PreviewAccent.BAPTISM;
   }
-  stage.style.setProperty('--product-preview-background', readProductBackgroundHex(form));
-  stage.style.setProperty('--product-preview-accent', readProductAccentHex(form));
+  if (choice.isBoyChosen) {
+    return PreviewAccent.BOYS;
+  }
+  if (choice.isGenderChosen) {
+    return PreviewAccent.GIRLS;
+  }
+  return accentByTone.get(choice.tone ?? '') ?? PreviewAccent.DEFAULT;
 }
 
-export function productPreviewImageSource(stage: ParentNode | null): string | null {
-  if (!stage) {
-    return null;
-  }
-  const image = stage.querySelector<HTMLImageElement>('img.product-photo');
-  return image?.getAttribute('src') ?? null;
-}
+const accentByTone = new Map([
+  ['boys', PreviewAccent.BOYS],
+  ['girls', PreviewAccent.GIRLS],
+]);
+
+export type PreviewChoice = {
+  categoryId: string | null;
+  isBoyChosen: boolean;
+  isGenderChosen: boolean;
+  tone: string | null;
+};

@@ -1,10 +1,6 @@
 import { expect, test } from 'vitest';
 import type { ProductPieceMix } from '#source/product-repository.ts';
-import {
-  easyAssemblyDivision,
-  formatMixDivision,
-  splitLargestRemainder,
-} from '#source/kit-piece-mix.ts';
+import { mixDivision, splitLargestRemainder } from '#source/kit-piece-mix.ts';
 
 const BAPTISM_MIX: ProductPieceMix = {
   parts: [
@@ -48,15 +44,15 @@ test('splits quantities from product mix data', () => {
   ]);
 });
 test('formats product mix using singular and plural names', () => {
-  expect(formatMixDivision(BAPTISM_QUANTITY, BAPTISM_MIX, ', ', ' e ')).toBe(
+  expect(mixDivision(BAPTISM_QUANTITY, BAPTISM_MIX)).toBe(
     '4 Caixas Anjinho, 3 Caixas Capela e 3 Porta-amêndoas',
   );
 });
 test('formats a single-part mix without a joiner', () => {
-  expect(formatMixDivision(1, SINGLE_PART_MIX, ', ', ' e ')).toBe('1 Peça');
+  expect(mixDivision(1, SINGLE_PART_MIX)).toBe('1 Peça');
 });
 test('formats assembly text supplied by the product record', () => {
-  expect(easyAssemblyDivision(EASY_ASSEMBLY_QUANTITY, EASY_ASSEMBLY_MIX)).toBe(
+  expect(mixDivision(EASY_ASSEMBLY_QUANTITY, EASY_ASSEMBLY_MIX)).toBe(
     '3 caixas pré-cortadas e vincadas',
   );
 });
@@ -72,6 +68,8 @@ test('a mix without parts or reference total splits nothing', () => {
   expect(splitLargestRemainder(BAPTISM_QUANTITY, UNWEIGHTED_MIX)).toEqual([]);
 });
 
-test('a mix without assembly text has no assembly division', () => {
-  expect(easyAssemblyDivision(EASY_ASSEMBLY_QUANTITY, BAPTISM_MIX)).toBe('');
+test('a mix without parts or assembly text has no division', () => {
+  expect(mixDivision(EASY_ASSEMBLY_QUANTITY, { kind: 'easy-assembly' })).toBeNull();
+  expect(mixDivision(EASY_ASSEMBLY_QUANTITY, {})).toBeNull();
+  expect(mixDivision(EASY_ASSEMBLY_QUANTITY, UNWEIGHTED_MIX)).toBeNull();
 });

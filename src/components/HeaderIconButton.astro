@@ -1,15 +1,15 @@
 ---
 type HeaderIconButtonProperties = {
   ariaControls?: string;
-  ariaExpanded?: boolean | string;
-  ariaHaspopup?: string;
+  ariaExpanded?: boolean;
+  ariaHaspopup?: "dialog";
   ariaLabel: string;
   class?: string;
   dataOrder?: string;
   dataPart?: string;
   dataSlot?: string;
-  dataTip?: string;
-  dataTipPosition?: string;
+  tooltip?: string;
+  tooltipPosition?: string;
   href?: string;
   isMenu?: boolean;
   rel?: string;
@@ -26,8 +26,8 @@ const {
   dataOrder,
   dataPart,
   dataSlot,
-  dataTip,
-  dataTipPosition,
+  tooltip,
+  tooltipPosition,
   href,
   isMenu = false,
   rel,
@@ -46,8 +46,8 @@ const Tag = href == null ? "button" : "a";
   data-order={dataOrder}
   data-part={dataPart}
   data-slot={dataSlot}
-  data-tip={dataTip}
-  data-tip-position={dataTipPosition}
+  data-tooltip={tooltip}
+  data-tooltip-position={tooltipPosition}
   href={href}
   rel={href == null ? undefined : rel}
   target={href == null ? undefined : target}

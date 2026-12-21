@@ -1,6 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import RuntimeTooltipStyles from "#components/RuntimeTooltipStyles.astro";
+import PageTooltip from "#components/PageTooltip.astro";
 import { store, storeJsonLd } from "#source/store.ts";
 import "#styles/main.css";
 
@@ -80,8 +80,8 @@ const linkedData = JSON.stringify(storeJsonLd());
     </script>
   </head>
   <body data-shop={shopScript}>
-    <RuntimeTooltipStyles />
     <slot />
+    <PageTooltip />
     <script src="../scripts/shop.ts"></script>
   </body>
 </html>

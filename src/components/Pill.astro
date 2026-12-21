@@ -1,10 +1,10 @@
 ---
-import type { Component } from "astro";
+import type { IconComponent } from "#source/icon-component.ts";
 import { IconSize } from "#source/icon-size.ts";
 
 type Props = {
   dataFilter?: string;
-  icon: Component | string;
+  icon: IconComponent | string;
   interactive?: boolean;
   label: string;
   selected?: boolean;
@@ -35,7 +35,9 @@ const Icon = icon;
   ) : (
     <Icon kind={dataFilter || ""} size={size} />
   )}
-  <span class="pill-label">{label}</span>
+  <span class="pill-label" data-part="pill-label">
+    {label}
+  </span>
 </Element>
 <style>
   .pill {

@@ -9,7 +9,6 @@ import {
 } from "#source/copy.ts";
 import { ProductPriceOfferVariant } from "#source/product-price-offer-variant.ts";
 import { resolvedOfferForProductId } from "#source/product-offer-price.ts";
-import type { ProductId } from "#source/products.ts";
 import {
   catalogDefaultPieces,
   formatReaisAmount,
@@ -53,26 +52,39 @@ const promoNowLabel = isPromoActive
 <p
   aria-live={isCatalogVariant ? undefined : "polite"}
   class="price-offer"
+  data-part="price-offer"
   data-base-piece-price={String(resolved.basePriceInReais)}
   data-piece-price={String(piecePriceForDisplay)}
   data-price-variant={variant}
   data-product-id={productId}
 >
-  <span class="price-promo-line" hidden={!isPromoActive}>
-    {copy.text.priceFromWord} <Price amount={promoWasLabel} isStruck />{" "}
-    {copy.text.pricePerWord} <Price amount={promoNowLabel} />
+  <span
+    class="price-promo-line"
+    data-part="price-promotion-line"
+    hidden={!isPromoActive}
+  >
+    {copy.text.priceFromWord}
+    <Price amount={promoWasLabel} isStruck part="price-promotion-was" />{" "}
+    {copy.text.pricePerWord}
+    <Price amount={promoNowLabel} part="price-promotion-now" />
   </span>
-  <span class="price-unit-line" hidden={isPromoActive}>
+  <span
+    class="price-unit-line"
+    data-part="price-unit-line"
+    hidden={isPromoActive}
+  >
     {unitLine}
   </span>
   <span class="price-total-line">
-    <span class="price-total-label">{totalLabel}</span>
-    <Price amount={defaultTotal} className="price-total-amount" />
+    <span class="price-total-label" data-part="price-total-label">
+      {totalLabel}
+    </span>
+    <Price amount={defaultTotal} part="price-total-amount" />
   </span>
-  <span class="coupon-deal" hidden>
-    <Price amount="" className="price-strike" isStruck />
-    <Price amount="" className="coupon-now" isEmphasized />
-    <span class="coupon-off"></span>
+  <span class="coupon-deal" data-part="coupon-deal" hidden>
+    <Price amount="" isStruck part="coupon-deal-was" />
+    <Price amount="" isEmphasized part="coupon-deal-now" />
+    <span class="coupon-off" data-part="coupon-deal-discount"></span>
   </span>
 </p>
 <style>

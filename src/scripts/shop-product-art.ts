@@ -1,0 +1,289 @@
+import type { Shop } from '#shop/shop-state.ts';
+import { cloneSvgTemplate, fieldValue, findPart } from '#shop/shop-elements.ts';
+import { syncLabelPlate } from '#shop/shop-label-plate.ts';
+import { copy } from '#source/copy.ts';
+import { hslFromHex, recolorSvgText, washedStopColor } from '#source/kit-colors.ts';
+import { smallestPackQuantity } from '#source/packs.ts';
+import { previewAccent } from '#source/product-preview-colors.ts';
+
+const ART_DELAY_IN_MILLISECONDS = 30;
+const ART_LABEL_HEIGHT_RATIO = 0.82;
+const ART_LABEL_WIDTH_SHARE = 0.75;
+const ART_NOTE_WIDTH_IN_PIXELS = 140;
+const ART_VIEWBOX_WIDTH_IN_PIXELS = 560;
+const BACKGROUND_GRADIENT_PATTERN = /(?:^|-)background$/iu;
+const DEFAULT_ART_COLOR = 'var(--color-rose-460)';
+const FALLBACK_LABEL_POINT = { left: 72, top: 120 };
+const NOTE_FONT_SIZE = { minimum: 8, start: 14 };
+const QUANTITY_BUBBLE_INSET_IN_PIXELS = 58;
+const VARIABLE_PATTERN = /^var\((?<name>--[\w-]+)\)$/u;
+const svgTexts = new Map<string, string>();
+
+export function scheduleProductArt(shop: Shop): void {
+  const stage = findPart('personalization-preview', HTMLElement);
+  const state = artState(stage);
+  if (stage == null || state == null) {
+    return;
+  }
+  if (stage.dataset.galleryActive === 'true') {
+    syncGalleryArt(stage, state);
+    return;
+  }
+  const live = findPart('product-art-live', SVGSVGElement, stage);
+  const key = artKey(state);
+  if (live != null && shop.state.productArt.key === key) {
+    writeArtCopy(live, state);
+    return;
+  }
+  globalThis.clearTimeout(shop.state.productArt.timer ?? undefined);
+  shop.state.productArt.timer = globalThis.setTimeout(() => {
+    void buildProductArt(shop, key);
+  }, ART_DELAY_IN_MILLISECONDS);
+}
+
+export function stopProductArt(shop: Shop, stage: HTMLElement): void {
+  globalThis.clearTimeout(shop.state.productArt.timer ?? undefined);
+  findPart('product-art-live', SVGSVGElement, stage)?.remove();
+  shop.state.productArt.key = '';
+}
+
+export function syncGalleryArt(stage: HTMLElement, state: ArtState | null = artState(stage)): void {
+  const container = findPart('product-gallery-art', HTMLElement, stage);
+  const svg =
+    container == null
+      ? null
+      : findPart('product-gallery-personalization', SVGSVGElement, container);
+  if (state == null || container == null || svg == null) {
+    return;
+  }
+  if (findPart('product-art-label', SVGGElement, svg) == null) {
+    const label = cloneSvgTemplate('product-art-label-template', SVGGElement);
+    const live = findPart('product-art-live', SVGSVGElement, stage);
+    const transform = findPart('product-art-label', SVGGElement, live ?? stage)?.dataset
+      .artTransform;
+    label?.setAttribute('transform', transform ?? 'translate(280 344)');
+    svg.append(...[label, quantityBubble(svg)].filter((part) => part != null));
+  }
+  writeArtCopy(svg, state);
+  container.hidden = stage.dataset.galleryActive !== 'true';
+}
+
+function addArtCopy(svg: SVGSVGElement, state: ArtState): void {
+  const label = cloneSvgTemplate('product-art-label-template', SVGGElement);
+  if (label == null) {
+    return;
+  }
+  const slot = labelSlot(svg);
+  const point =
+    slot == null
+      ? FALLBACK_LABEL_POINT
+      : {
+          left: slot.x.baseVal.value + slot.width.baseVal.value / 2,
+          top: slot.y.baseVal.value + slot.height.baseVal.value * ART_LABEL_HEIGHT_RATIO,
+        };
+  label.setAttribute('transform', `translate(${String(point.left)} ${String(point.top)})`);
+  (slot?.parentElement ?? svg).append(label);
+  const matrix = svg
+    .getScreenCTM()
+    ?.inverse()
+    .multiply(label.getScreenCTM() ?? new DOMMatrix());
+  if (matrix != null) {
+    label.dataset.artTransform = `matrix(${[matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f].join(' ')})`;
+  }
+  const bubble = quantityBubble(svg);
+  if (bubble != null) {
+    svg.append(bubble);
+  }
+  writeArtCopy(svg, state);
+}
+
+function artKey(state: ArtState): string {
+  return [state.source, state.color, state.background, state.units].join('|');
+}
+
+function artState(stage: HTMLElement | null): ArtState | null {
+  const form = findPart('product-form', HTMLFormElement);
+  const source = stage?.dataset.artSource ?? '';
+  if (form == null || source.length === 0) {
+    return null;
+  }
+  const accent = chosenAccent(form);
+  stage?.style.setProperty('--product-preview-background', accent);
+  stage?.style.setProperty('--product-preview-accent', accent);
+  const units = fieldValue(form, '[name=person-units]:checked');
+  return {
+    age: fieldValue(form, '[name=person-age]'),
+    background: accent,
+    color: accent,
+    name: fieldValue(form, '[name=person-name]'),
+    notes: fieldValue(form, '[name=person-notes]'),
+    source,
+    units: units.length > 0 ? units : String(smallestPackQuantity()),
+  };
+}
+
+function chosenAccent(form: HTMLFormElement): string {
+  const detail = form.closest<HTMLElement>('[data-part="product-detail"]');
+  return previewAccent({
+    categoryId: detail?.dataset.productCategory ?? null,
+    isBoyChosen: form.querySelector('[data-tone="boys"] input:checked') != null,
+    isGenderChosen: form.querySelector('[data-choice="gender"] input:checked') != null,
+    tone: detail?.dataset.productTone ?? null,
+  });
+}
+
+async function buildProductArt(shop: Shop, key: string): Promise<void> {
+  const stage = findPart('personalization-preview', HTMLElement);
+  const state = artState(stage);
+  if (
+    stage == null ||
+    state == null ||
+    artKey(state) !== key ||
+    stage.dataset.galleryActive === 'true'
+  ) {
+    return;
+  }
+  const svgText = await productSvgText(state.source);
+  const current = artState(stage);
+  if (
+    svgText == null ||
+    current == null ||
+    artKey(current) !== key ||
+    stage.dataset.galleryActive === 'true'
+  ) {
+    return;
+  }
+  const parsed = new DOMParser().parseFromString(
+    recolorSvgText(svgText, hslFromHex(resolvedColor(state.color)).hue),
+    'image/svg+xml',
+  ).documentElement;
+  if (!(parsed instanceof SVGSVGElement)) {
+    return;
+  }
+  paintBackground(parsed, state.background);
+  for (const script of parsed.querySelectorAll('script')) {
+    script.remove();
+  }
+  parsed.setAttribute('class', 'product-photo product-art-live');
+  parsed.dataset.part = 'product-art-live';
+  parsed.setAttribute('role', 'img');
+  parsed.setAttribute('overflow', 'hidden');
+  const photo = findPart('active-product-image', HTMLImageElement, stage);
+  parsed.setAttribute(
+    'aria-label',
+    photo?.alt ?? (state.name.length > 0 ? state.name : copy.text.kitPreviewLabel),
+  );
+  findPart('product-art-live', SVGSVGElement, stage)?.remove();
+  findPart('product-art-container', HTMLElement, stage)?.append(parsed);
+  addArtCopy(parsed, state);
+  shop.state.productArt.key = key;
+}
+
+function fitNote(note: SVGTextElement): void {
+  let fontSize = Number(note.getAttribute('font-size')) || NOTE_FONT_SIZE.start;
+  while (
+    fontSize > NOTE_FONT_SIZE.minimum &&
+    note.getComputedTextLength() > ART_NOTE_WIDTH_IN_PIXELS
+  ) {
+    fontSize -= 1;
+    note.setAttribute('font-size', String(fontSize));
+  }
+}
+
+function labelSlot(svg: SVGSVGElement): SVGRectElement | null {
+  const piece = svg.querySelector('.a1') ?? svg.querySelector('g[class]') ?? svg.querySelector('g');
+  const rectangles = [...(piece?.querySelectorAll('rect') ?? [])];
+  const marked = rectangles.find((rectangle) => rectangle.hasAttribute('data-label-slot'));
+  if (marked != null) {
+    return marked;
+  }
+  const viewWidth = svg.viewBox.baseVal.width || ART_VIEWBOX_WIDTH_IN_PIXELS;
+  const area = (rectangle: SVGRectElement): number =>
+    rectangle.width.baseVal.value * rectangle.height.baseVal.value;
+  return (
+    rectangles
+      .filter((rectangle) => rectangle.width.baseVal.value < viewWidth * ART_LABEL_WIDTH_SHARE)
+      .toSorted((one, other) => area(other) - area(one))
+      .at(0) ?? null
+  );
+}
+
+function paintBackground(svg: SVGSVGElement, color: string): void {
+  if (color.length === 0) {
+    return;
+  }
+  const background = hslFromHex(resolvedColor(color));
+  for (const gradient of svg.querySelectorAll('linearGradient, radialGradient')) {
+    if (!BACKGROUND_GRADIENT_PATTERN.test(gradient.id)) {
+      continue;
+    }
+    for (const stop of gradient.querySelectorAll('stop')) {
+      const stopColor = stop.getAttribute('stop-color') ?? '';
+      stop.setAttribute('stop-color', washedStopColor(resolvedColor(stopColor), background));
+    }
+  }
+}
+
+async function productSvgText(source: string): Promise<string | null> {
+  const saved = svgTexts.get(source);
+  if (saved != null) {
+    return saved;
+  }
+  try {
+    const response = await fetch(source);
+    if (!response.ok) {
+      return null;
+    }
+    const text = await response.text();
+    svgTexts.set(source, text);
+    return text;
+  } catch {
+    return null;
+  }
+}
+
+function quantityBubble(svg: SVGSVGElement): SVGGElement | null {
+  const bubble = cloneSvgTemplate('product-art-quantity-template', SVGGElement);
+  const width = svg.viewBox.baseVal.width || ART_VIEWBOX_WIDTH_IN_PIXELS;
+  bubble?.setAttribute(
+    'transform',
+    `translate(${String(width - QUANTITY_BUBBLE_INSET_IN_PIXELS)} ${String(QUANTITY_BUBBLE_INSET_IN_PIXELS)})`,
+  );
+  return bubble;
+}
+
+function resolvedColor(color: string): string {
+  const name = VARIABLE_PATTERN.exec(color.trim())?.groups?.name;
+  if (name == null) {
+    return color.length > 0 ? color : resolvedColor(DEFAULT_ART_COLOR);
+  }
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function writeArtCopy(svg: SVGSVGElement, state: ArtState): void {
+  const color = state.color.length > 0 ? state.color : DEFAULT_ART_COLOR;
+  syncLabelPlate(svg, state);
+  const quantity = findPart('product-art-quantity', SVGTextElement, svg);
+  if (quantity != null) {
+    quantity.textContent = state.units;
+    quantity.setAttribute('fill', color);
+  }
+  findPart('product-art-quantity-circle', SVGCircleElement, svg)?.setAttribute('stroke', color);
+  const note = findPart('product-art-note', SVGTextElement, svg);
+  if (note == null) {
+    return;
+  }
+  note.textContent = state.notes;
+  note.setAttribute('display', state.notes.length > 0 ? 'inline' : 'none');
+  fitNote(note);
+}
+
+export type ArtState = {
+  age: string;
+  background: string;
+  color: string;
+  name: string;
+  notes: string;
+  source: string;
+  units: string;
+};

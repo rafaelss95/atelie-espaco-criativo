@@ -2,11 +2,13 @@
 import { CardContentType, CardVariant } from "#source/card.ts";
 
 type Props = {
-  class?: string;
-  href?: string;
   as?: CardContentType;
-  variant?: CardVariant;
+  class?: string;
+  "data-animate"?: string;
+  "data-reveal-item"?: boolean;
   "data-tone"?: string;
+  href?: string;
+  variant?: CardVariant;
 };
 
 const {

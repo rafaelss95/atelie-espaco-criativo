@@ -20,7 +20,6 @@ export default defineConfig({
         'source/paper-action-row.ts',
         'source/paper-letter-choices.ts',
         'source/paper-link-surface.ts',
-        'source/personalization-preview-art.ts',
         'source/section-heading-variant.ts',
         'source/shop-offer-price.ts',
         'source/theme-preview-colors.ts',

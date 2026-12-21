@@ -1,204 +1,192 @@
+import type { Shop } from '#shop/shop-state.ts';
+import { syncCheckoutFields } from '#shop/shop-checkout.ts';
 import {
-  CART_CLOSE_FALLBACK_IN_MILLISECONDS,
-  CART_ROW_STAGGER_IN_MILLISECONDS,
-  CART_ROW_STAGGER_LIMIT,
-} from '#shop/shop-constants.ts';
+  closestPart,
+  findPart,
+  findParts,
+  prefersReducedMotion,
+  restartAnimation,
+} from '#shop/shop-elements.ts';
+import { hidePageTooltip } from '#shop/shop-tooltips.ts';
 import { copy } from '#source/copy.ts';
 
-type ShopCartPanelDependencies = {
-  cartClose: Element | null;
-  cartEdge: HTMLButtonElement;
-  cartList: HTMLElement | null;
-  cartPanel: HTMLElement | null;
-  cartToggle: HTMLElement | null;
-  hideTipElement: (element: HTMLElement) => void;
-  prefersReduce: () => boolean;
-  syncCheckoutFieldMirrors: () => void;
-};
+const CART_CLOSE_FALLBACK_IN_MILLISECONDS = 700;
+const CART_ROW_STAGGER_IN_MILLISECONDS = 45;
+const CART_ROW_STAGGER_ROW_COUNT = 6;
+const NARROW_SCREEN_QUERY = '(max-width: 45rem)';
 
-export function initializeShopCartPanel(dependencies: ShopCartPanelDependencies) {
-  const {
-    cartClose,
-    cartEdge,
-    cartList,
-    cartPanel,
-    cartToggle,
-    hideTipElement,
-    prefersReduce,
-    syncCheckoutFieldMirrors,
-  } = dependencies;
-  const state = { cartCloseToken: 0 };
-  let lockedScrollY = 0;
-  function _blockCartScroll(event) {
-    if (!document.documentElement.hasAttribute('data-cart-lock')) {
-      return;
-    }
-    if (event.target.closest?.('.cart-scroll')) {
-      return;
-    }
-    event.preventDefault();
+export function closeCart(shop: Shop, afterClose: () => void = () => undefined): void {
+  const { cartPanel } = shop.elements;
+  if (cartPanel.hidden) {
+    afterClose();
+    return;
   }
-  function _blockCartKeys(event) {
-    if (!document.documentElement.hasAttribute('data-cart-lock')) {
+  shop.state.cartCloseNumber += 1;
+  const closeNumber = shop.state.cartCloseNumber;
+  const finish = (): void => {
+    if (closeNumber !== shop.state.cartCloseNumber || cartPanel.hidden) {
       return;
     }
-    const keys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
-    if (!keys.includes(event.key)) {
-      return;
-    }
-    if (event.target.closest?.('.cart-dialog')) {
-      return;
-    }
-    event.preventDefault();
+    finishClose(shop);
+    afterClose();
+  };
+  if (prefersReducedMotion()) {
+    finish();
+    return;
   }
-  function _holdCartScroll() {
-    const main = document.querySelector('main');
-    if (!document.documentElement.hasAttribute('data-cart-lock') || !main) {
-      return;
-    }
-    if (main.scrollTop !== lockedScrollY) {
-      main.scrollTop = lockedScrollY;
-    }
+  cartPanel.removeAttribute('data-open');
+  cartPanel.toggleAttribute('data-closing', true);
+  const dialog = findPart('cart-dialog', HTMLElement, cartPanel);
+  dialog?.addEventListener(
+    'transitionend',
+    (event) => {
+      if (event.target === dialog && event.propertyName === 'transform') {
+        finish();
+      }
+    },
+    { signal: shop.signal },
+  );
+  globalThis.setTimeout(finish, CART_CLOSE_FALLBACK_IN_MILLISECONDS);
+}
+
+export function openCart(shop: Shop): void {
+  const { cartClose, cartEdge, cartPanel } = shop.elements;
+  const header = findPart('header', HTMLElement);
+  const offset = Math.round(header?.getBoundingClientRect().height ?? 0);
+  document.documentElement.style.setProperty('--header-offset', `${String(offset)}px`);
+  shop.state.cartCloseNumber += 1;
+  lockPageScroll(shop, true);
+  cartPanel.hidden = false;
+  cartPanel.removeAttribute('data-closing');
+  cartEdge.dataset.tooltip = copy.text.closeButton;
+  cartEdge.setAttribute('aria-label', copy.text.closeCartAriaLabel);
+  if (prefersReducedMotion()) {
+    cartPanel.toggleAttribute('data-open', true);
+  } else {
+    restartAnimation(cartPanel, 'data-open');
+    staggerCartRows(shop);
   }
-  function setPageScroll(locked) {
-    const root = document.documentElement;
-    const main = document.querySelector('main');
-    const on = root.hasAttribute('data-cart-lock');
-    if (locked === on) {
-      return;
-    }
-    root.toggleAttribute('data-cart-lock', locked);
-    if (!main) {
-      return;
-    }
-    if (locked) {
-      lockedScrollY = main.scrollTop;
-      main.style.overflow = 'hidden';
-      return;
-    }
-    main.style.overflow = '';
-    if (main.scrollTop !== lockedScrollY) {
-      main.scrollTop = lockedScrollY;
-    }
+  if (document.activeElement === cartClose) {
+    cartClose.blur();
   }
+  if (shop.state.tooltipHost === cartClose) {
+    hidePageTooltip(shop);
+  }
+}
+
+export function startCartPanel(shop: Shop): void {
+  const { cartClose, cartEdge, cartPanel, cartToggle } = shop.elements;
+  const { signal } = shop;
+  const toggleCart = (): void => {
+    hidePageTooltip(shop);
+    if (cartPanel.hidden) {
+      openCart(shop);
+      return;
+    }
+    closeCart(shop);
+  };
+  cartEdge.addEventListener(
+    'click',
+    (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleCart();
+    },
+    { signal },
+  );
+  cartToggle.addEventListener('click', toggleCart, { signal });
+  cartClose.addEventListener('click', toggleCart, { signal });
+  findPart('cart-backdrop', HTMLButtonElement)?.addEventListener('click', () => closeCart(shop), {
+    signal,
+  });
+  startCartDismissal(shop);
+  syncCartEdgeVisibility(shop);
+}
+
+export function syncCartEdgeVisibility(shop: Shop): void {
+  shop.elements.cartEdge.hidden = globalThis.matchMedia(NARROW_SCREEN_QUERY).matches;
+}
+
+function finishClose(shop: Shop): void {
+  const { cartEdge, cartPanel, cartToggle } = shop.elements;
+  cartPanel.hidden = true;
+  cartPanel.removeAttribute('data-open');
+  cartPanel.removeAttribute('data-closing');
+  syncCheckoutFields(shop);
+  cartEdge.dataset.tooltip = copy.text.cartLabel;
+  cartEdge.setAttribute('aria-label', copy.text.cartLabel);
+  lockPageScroll(shop, false);
+  cartToggle.focus({ preventScroll: true });
+}
+
+function lockPageScroll(shop: Shop, isLocked: boolean): void {
+  const root = document.documentElement;
+  if (root.hasAttribute('data-cart-lock') === isLocked) {
+    return;
+  }
+  root.toggleAttribute('data-cart-lock', isLocked);
+  const main = document.querySelector('main');
+  if (main == null) {
+    return;
+  }
+  if (isLocked) {
+    shop.state.lockedScrollTop = main.scrollTop;
+    main.style.overflow = 'hidden';
+    return;
+  }
+  main.style.overflow = '';
+  main.scrollTop = shop.state.lockedScrollTop;
+}
+
+function staggerCartRows(shop: Shop): void {
+  for (const [index, row] of findParts(
+    'cart-item',
+    HTMLElement,
+    shop.elements.cartList,
+  ).entries()) {
+    row.style.animationDelay = `${String(
+      Math.min(index, CART_ROW_STAGGER_ROW_COUNT) * CART_ROW_STAGGER_IN_MILLISECONDS,
+    )}ms`;
+    row.addEventListener('animationend', () => row.removeAttribute('data-in'), { once: true });
+    restartAnimation(row, 'data-in');
+  }
+}
+
+function startCartDismissal(shop: Shop): void {
+  const { cartToggle } = shop.elements;
+  const { signal } = shop;
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key === 'Escape') {
+        closeCart(shop);
+      }
+    },
+    { signal },
+  );
+  findPart('header', HTMLElement)?.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target;
+      if (
+        !(target instanceof Element) ||
+        cartToggle.contains(target) ||
+        target.closest('[data-scroll]') != null
+      ) {
+        return;
+      }
+      closeCart(shop);
+    },
+    { signal },
+  );
   document.addEventListener(
     'wheel',
     (event) => {
-      if (!document.documentElement.hasAttribute('data-cart-lock')) {
-        return;
+      const isLocked = document.documentElement.hasAttribute('data-cart-lock');
+      if (isLocked && closestPart(event.target, 'cart-scroll', HTMLElement) == null) {
+        event.preventDefault();
       }
-      if (event.target.closest('.cart-scroll')) {
-        return;
-      }
-      event.preventDefault();
     },
-    { passive: false },
+    { passive: false, signal },
   );
-  cartEdge.addEventListener('click', (event) => {
-    hidePageTip();
-    event.preventDefault();
-    event.stopPropagation();
-    if (cartPanel && !cartPanel.hidden && cartPanel.hasAttribute('data-open')) {
-      closeCart();
-    } else {
-      openCart();
-    }
-  });
-  function syncCartEdgeVisibility() {
-    const narrow = window.matchMedia('(max-width: 45rem)').matches;
-    cartEdge.hidden = narrow;
-  }
-  const pageTip = document.createElement('div');
-  pageTip.className = 'fixed-tip';
-  pageTip.setAttribute('aria-hidden', 'true');
-  pageTip.hidden = true;
-  document.body.appendChild(pageTip);
-  const pageTipState = { host: null };
-  function hidePageTip() {
-    pageTipState.host = null;
-    hideTipElement(pageTip);
-  }
-  function openCart() {
-    if (!cartPanel) {
-      return;
-    }
-    const header = document.querySelector('.header');
-    const offset = header ? Math.round(header.getBoundingClientRect().height) : 0;
-    document.documentElement.style.setProperty('--header-offset', `${offset}px`);
-    state.cartCloseToken += 1;
-    setPageScroll(true);
-    cartPanel.hidden = false;
-    cartPanel.removeAttribute('data-closing');
-    cartEdge.dataset.tip = copy.text.closeButton;
-    cartEdge.setAttribute('aria-label', copy.text.closeCartAriaLabel);
-    if (prefersReduce()) {
-      cartPanel.setAttribute('data-open', '');
-    } else {
-      cartPanel.removeAttribute('data-open');
-      void cartPanel.offsetWidth;
-      cartPanel.setAttribute('data-open', '');
-      cartList?.querySelectorAll('.cart-item').forEach((row, index) => {
-        row.removeAttribute('data-in');
-        row.style.animationDelay = `${Math.min(index, CART_ROW_STAGGER_LIMIT) * CART_ROW_STAGGER_IN_MILLISECONDS}ms`;
-        row.addEventListener('animationend', () => row.removeAttribute('data-in'), { once: true });
-        void row.offsetWidth;
-        row.setAttribute('data-in', '');
-      });
-    }
-    if (cartClose && document.activeElement === cartClose) {
-      cartClose.blur();
-    }
-    if (pageTipState.host === cartClose) {
-      pageTipState.host = null;
-      hideTipElement(pageTip);
-    }
-  }
-  function finishClose() {
-    if (!cartPanel || cartPanel.hidden) {
-      return;
-    }
-    cartPanel.hidden = true;
-    cartPanel.removeAttribute('data-open');
-    cartPanel.removeAttribute('data-closing');
-    syncCheckoutFieldMirrors();
-    cartEdge.dataset.tip = copy.text.cartLabel;
-    cartEdge.setAttribute('aria-label', copy.text.cartLabel);
-    setPageScroll(false);
-    cartToggle?.focus({ preventScroll: true });
-  }
-  function closeCart(afterClose = () => {}) {
-    if (!cartPanel || cartPanel.hidden) {
-      afterClose();
-      return;
-    }
-    const token = state.cartCloseToken + 1;
-    state.cartCloseToken = token;
-    if (prefersReduce()) {
-      finishClose();
-      afterClose();
-      return;
-    }
-    cartPanel.removeAttribute('data-open');
-    cartPanel.setAttribute('data-closing', '');
-    const dialog = cartPanel.querySelector('.cart-dialog');
-    let hasSettled = false;
-    const done = () => {
-      if (hasSettled || token !== state.cartCloseToken) {
-        return;
-      }
-      hasSettled = true;
-      finishClose();
-      afterClose();
-    };
-    const onEnd = (event) => {
-      if (event.target !== dialog || event.propertyName !== 'transform') {
-        return;
-      }
-      dialog.removeEventListener('transitionend', onEnd);
-      done();
-    };
-    dialog?.addEventListener('transitionend', onEnd);
-    window.setTimeout(done, CART_CLOSE_FALLBACK_IN_MILLISECONDS);
-  }
-  return { closeCart, hidePageTip, openCart, pageTip, pageTipState, syncCartEdgeVisibility };
 }

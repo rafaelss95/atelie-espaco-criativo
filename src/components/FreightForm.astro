@@ -8,15 +8,14 @@ import {
 import { copy } from "#source/copy.ts";
 
 type Properties = {
-  partId: string;
   resultId: string;
   scope: FieldActionRowScope;
 };
 
-const { partId, resultId, scope } = Astro.props as Properties;
+const { resultId, scope } = Astro.props as Properties;
 const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
 ---
-<form class="freight" data-part={partId}>
+<form class="freight" data-part="freight-form" data-scope={scopeLabel}>
   <FieldActionRow
     actionDescribedBy={scopeLabel + "-freight-reason"}
     actionDisabledReason={copy.text.enterPostalCodeToCalculateToast}
@@ -25,7 +24,12 @@ const scopeLabel = scope === FieldActionRowScope.CART ? "cart" : "page";
     field={FieldActionRowField.POSTAL_CODE}
     scope={scope}
   />
-  <p class="freight-result" id={resultId} role="status"></p>
+  <p
+    class="freight-result"
+    data-part="freight-result"
+    id={resultId}
+    role="status"
+  ></p>
 </form>
 <style>
   .freight {

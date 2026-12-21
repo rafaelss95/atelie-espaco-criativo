@@ -4,7 +4,11 @@ import { copy } from "#source/copy.ts";
 import { WhatsAppButtonLayoutType } from "#source/whatsapp-button-layout-type.ts";
 import { whatsappSiteOrderHref } from "#source/store.ts";
 ---
-<nav aria-label={copy.text.shortcutsHeading} class="float-navigation">
+<nav
+  aria-label={copy.text.shortcutsHeading}
+  class="float-navigation"
+  data-part="float-navigation"
+>
   <div data-part="float-navigation-start">
     <WhatsAppButton
       ariaLabel={copy.text.contactUsOnWhatsAppAriaLabel}

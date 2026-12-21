@@ -189,7 +189,7 @@ test.describe('@visual-fixes', () => {
       .getByRole('navigation', { name: /Redes/i })
       .getByRole('link')
       .first();
-    await expect(instagramLink).not.toHaveAttribute('data-tip');
+    await expect(instagramLink).not.toHaveAttribute('data-tooltip');
   });
   test('header and footer brand lines stay unclipped at 390 and 1280 @visual-fixes', async ({
     page,

@@ -1,59 +1,49 @@
 import type { ProductPieceMix } from '#source/product-repository.ts';
 
-export type MixPart = ProductPieceMix['parts'] extends readonly (infer Part)[] | undefined
-  ? Part
-  : never;
+const QUANTITY_PLACEHOLDER = '{quantity}';
+const listFormat = new Intl.ListFormat('pt-BR', { style: 'long', type: 'conjunction' });
 
-export function splitLargestRemainder(quantity: number, mix: ProductPieceMix): number[] {
+export function mixDivision(quantity: number, mix: ProductPieceMix): string | null {
+  if (mix.kind === 'easy-assembly') {
+    return assemblyDivision(quantity, mix);
+  }
+  const parts = mix.parts ?? [];
+  const counts = splitLargestRemainder(quantity, mix);
+  const segments: Array<string> = [];
+  for (const [index, part] of parts.entries()) {
+    const count = counts[index];
+    if (count == null) {
+      continue;
+    }
+    segments.push(`${String(count)} ${count === 1 ? part.singularName : part.pluralName}`);
+  }
+  return segments.length === 0 ? null : listFormat.format(segments);
+}
+
+export function splitLargestRemainder(
+  quantity: number,
+  mix: ProductPieceMix,
+): ReadonlyArray<number> {
   const parts = mix.parts ?? [];
   const referenceTotal = mix.referenceTotal ?? 0;
   if (parts.length === 0 || referenceTotal <= 0) {
     return [];
   }
-  const ideals = parts.map((part) => (quantity * part.weight) / referenceTotal);
-  const floors = ideals.map((value) => Math.floor(value));
-  const remainder = quantity - floors.reduce((sum, value) => sum + value, 0);
-  const order = ideals
-    .map((value, index) => ({ fraction: value - (floors[index] ?? 0), index }))
-    .sort((left, right) => {
-      if (right.fraction !== left.fraction) {
-        return right.fraction - left.fraction;
-      }
-      return left.index - right.index;
-    });
-  const counts = [...floors];
-  for (const winner of order.slice(0, remainder)) {
-    const bucket = counts[winner.index] ?? 0;
-    counts[winner.index] = bucket + 1;
-  }
-  return counts;
-}
-
-export function formatMixDivision(
-  quantity: number,
-  mix: ProductPieceMix,
-  comma: string,
-  lastJoin: string,
-): string {
-  const parts = mix.parts ?? [];
-  const counts = splitLargestRemainder(quantity, mix);
-  const segments = parts.map((part, index) => {
-    const count = counts[index] ?? 0;
-    const label = count === 1 ? part.singularName : part.pluralName;
-    return `${count} ${label}`;
+  const shares = parts.map((part, index) => {
+    const ideal = (quantity * part.weight) / referenceTotal;
+    return { count: Math.floor(ideal), fraction: ideal - Math.floor(ideal), index };
   });
-  if (segments.length === 1) {
-    return segments[0] ?? '';
+  const remainder = quantity - shares.reduce((accumulator, share) => accumulator + share.count, 0);
+  const winners = shares
+    .toSorted((one, other) => other.fraction - one.fraction || one.index - other.index)
+    .slice(0, remainder);
+  for (const winner of winners) {
+    winner.count += 1;
   }
-  const head = segments.slice(0, -1).join(comma);
-  const last = segments[segments.length - 1] ?? '';
-  return `${head}${lastJoin}${last}`;
+  return shares.map((share) => share.count);
 }
 
-export function easyAssemblyDivision(quantity: number, mix: ProductPieceMix): string {
-  const text = mix.assemblyText;
-  if (!text) {
-    return '';
-  }
-  return text.replace('{quantity}', String(quantity));
+function assemblyDivision(quantity: number, mix: ProductPieceMix): string | null {
+  const text = mix.assemblyText ?? '';
+  return text.length === 0 ? null : text.replace(QUANTITY_PLACEHOLDER, String(quantity));
 }

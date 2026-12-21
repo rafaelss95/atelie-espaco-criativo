@@ -1,371 +1,215 @@
-import type { setControlDisabled } from '#scripts/disabled-reason.ts';
-import { POSTAL_CODE_DIGIT_COUNT } from '#shop/shop-constants.ts';
+import type { CartChange, CartItem, Shop, ShopState } from '#shop/shop-state.ts';
+import { syncControlReason } from '#shop/shop-disabled-reasons.ts';
 import {
-  cartMessageCoupon,
-  cartMessageEventDate,
-  cartMessageGender,
-  cartSummaryAge,
-  cartSummaryName,
-  cartSummaryPieceCount,
-  cartSummaryPostalCode,
-  copy,
-  openCartWithCountAriaLabel,
-  perPiecePrice,
-  productOrderLink,
-  productOrderNotes,
-  productOrderWhatsApp,
-} from '#source/copy.ts';
+  cloneTemplate,
+  findPart,
+  findParts,
+  prefersReducedMotion,
+  restartAnimation,
+} from '#shop/shop-elements.ts';
+import { cartMessage, refreshOrderLinks } from '#shop/shop-order-text.ts';
+import { syncCouponDeals } from '#shop/shop-price-offers.ts';
+import { formatReais, isCouponActive, lineReais, payReais, unitPrice } from '#shop/shop-prices.ts';
+import { CartChangeKind } from '#shop/shop-state.ts';
+import { copy, openCartWithCountAriaLabel, perPiecePrice } from '#source/copy.ts';
+import { packQuantity } from '#source/packs.ts';
+import { whatsappMeHref } from '#source/store.ts';
 
-type CartItem = {
-  eventDate?: string;
-  gender?: string;
-  image?: string;
-  imageAlt?: string;
-  name: string;
-  notes?: string;
-  page?: string;
-  personAge?: string;
-  personName?: string;
-  price?: string;
-  quantity?: number;
-  units?: string;
-};
+const PERSON_SEPARATOR = ' · ';
 
-type ResolvedCartUnitPrice = { final: number };
-
-type ShopCartViewDependencies = {
-  appliedCoupon: string;
-  assetPath: (path: string) => string;
-  bump: (element: Element | null) => void;
-  cart: CartItem[];
-  cartClear: Element | null;
-  cartCounts: Element[];
-  cartEmpty: HTMLElement | null;
-  cartItemTemplate: HTMLTemplateElement | null;
-  cartList: HTMLElement | null;
-  cartMessage: () => string;
-  cartSend: HTMLAnchorElement | null;
-  cartToggle: HTMLElement | null;
-  cartTotal: () => number;
-  couponActive: () => boolean;
-  formatReais: (value: number) => string;
-  lineReais: (item: CartItem) => number;
-  packOf: (item: CartItem) => number;
-  parseReais: (value: string) => number;
-  payReais: (value: number) => number;
-  prefersReduce: () => boolean;
-  readSavedCoupon: () => string;
-  readSavedPostalCode: () => string;
-  refreshOrderLinks: () => void;
-  resolvedUnitForCartItem: (item: CartItem) => ResolvedCartUnitPrice | null;
-  setControlDisabled: typeof setControlDisabled;
-  syncClearTip: () => void;
-  syncSheetDeal: () => void;
-  whatsappNumber: string;
-};
-
-export function createShopCartView(dependencies: ShopCartViewDependencies) {
-  const {
-    appliedCoupon,
-    whatsappNumber,
-    bump,
-    cartTotal,
-    assetPath,
-    cart,
-    cartClear,
-    cartCounts,
-    cartEmpty,
-    cartItemTemplate,
-    cartList,
-    cartMessage,
-    cartSend,
-    cartToggle,
-    couponActive,
-    formatReais,
-    lineReais,
-    packOf,
-    parseReais,
-    payReais,
-    prefersReduce,
-    readSavedCoupon,
-    readSavedPostalCode,
-    refreshOrderLinks,
-    resolvedUnitForCartItem,
-    setControlDisabled: disableControl,
-    syncClearTip,
-    syncSheetDeal,
-  } = dependencies;
-  let lastCartTotal: number | null = null;
-  function productOrderText(root: HTMLElement) {
-    const product = root.querySelector('.product-title')?.textContent.trim();
-    const form = root.querySelector<HTMLFormElement>('.product-personal');
-    if (!product || !form) {
-      return copy.text.quickOrderWhatsAppGreeting;
-    }
-    const lines = [productOrderWhatsApp(product)];
-    const details: Array<[(value: string) => string, string | undefined]> = [
-      [cartSummaryName, form.querySelector<HTMLInputElement>('[name=person-name]')?.value.trim()],
-      [cartSummaryAge, form.querySelector<HTMLInputElement>('[name=person-age]')?.value.trim()],
-      [
-        cartMessageGender,
-        form.querySelector<HTMLInputElement>('[name=person-gender]:checked')?.value.trim(),
-      ],
-      [
-        cartMessageEventDate,
-        form.querySelector<HTMLInputElement>('[name=event-date]')?.value.trim(),
-      ],
-      [
-        cartSummaryPieceCount,
-        form.querySelector<HTMLInputElement>('[name=person-units]:checked')?.value.trim(),
-      ],
-    ];
-    for (const [line, value] of details) {
-      if (value == null || value.length === 0) {
-        continue;
-      }
-      lines.push(line(value));
-    }
-    const notes = form.querySelector<HTMLTextAreaElement>('[name=person-notes]')?.value.trim();
-    if (notes) {
-      lines.push(productOrderNotes(notes));
-    }
-    let couponCode = appliedCoupon || readSavedCoupon();
-    if (!couponCode && root.querySelector('.coupon-status[data-state="ok"]')) {
-      couponCode = root.querySelector<HTMLInputElement>('.coupon-input')?.value || '';
-    }
-    if (couponCode) {
-      lines.push('');
-      lines.push(cartMessageCoupon(couponCode));
-    }
-    const freightResult = root.querySelector('.freight-result[data-state="ok"]');
-    const postalCode =
-      readSavedPostalCode() ||
-      (freightResult ? root.querySelector<HTMLInputElement>('.freight input')?.value || '' : '');
-    if (postalCode.replace(/\D/g, '').length === POSTAL_CODE_DIGIT_COUNT) {
-      lines.push(cartSummaryPostalCode(postalCode));
-    }
-    lines.push('');
-    lines.push(productOrderLink(location.href));
-    return lines.join('\n');
+export function assetPath(source: string): string {
+  if (source.length === 0 || source.startsWith('data:')) {
+    return source;
   }
-  function updateCartSendControl() {
-    if (!cartSend) {
-      return;
-    }
-    const total = cartTotal();
-    if (total === 0) {
-      cartSend.removeAttribute('href');
-      cartSend.removeAttribute('rel');
-      cartSend.removeAttribute('target');
-      disableControl(cartSend, false, copy.text.nothingInCartToSendToast);
-      return;
-    }
-    cartSend.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(cartMessage())}`;
-    cartSend.rel = 'noopener';
-    cartSend.target = '_blank';
-    disableControl(cartSend, true, '');
+  try {
+    return new URL(source, location.href).pathname;
+  } catch {
+    return source;
   }
-  function kitArt(name) {
-    const card = [...document.querySelectorAll('.product-card')].find(
-      (node) => node.querySelector('h3')?.textContent.trim() === name,
-    );
-    const image = card?.querySelector('.product-art');
-    return { alt: image?.getAttribute('alt') || '', src: image?.getAttribute('src') || '' };
-  }
-  function applyCartLinePricing(prices, money) {
-    const line = prices.querySelector('.cart-line');
-    if (!line) {
-      return;
-    }
-    const couponApplies = couponActive();
-    line.textContent = formatReais(money);
-    line.toggleAttribute('data-strike', couponApplies);
-    let pay = prices.querySelector('.cart-pay');
-    if (couponApplies) {
-      if (!pay) {
-        const template = document.querySelector('[data-part="cart-pay-template"]');
-        pay =
-          template instanceof HTMLTemplateElement
-            ? template.content.firstElementChild.cloneNode(true)
-            : null;
-      }
-      if (pay) {
-        prices.append(pay);
-      }
-      if (pay) {
-        pay.textContent = formatReais(payReais(money));
-      }
-      return;
-    }
-    pay?.remove();
-    line.textContent = formatReais(money);
-  }
-  function paintCartTotalValues(box, kitsTotal) {
-    const showStrike = couponActive() && kitsTotal;
-    if (showStrike) {
-      const template = document.querySelector('[data-part="cart-total-price-template"]');
-      if (template instanceof HTMLTemplateElement) {
-        box.replaceChildren(template.content.cloneNode(true));
-      }
-      const strike = box.querySelector('.cart-line');
-      const totalValue = box.querySelector('.cart-pay');
-      if (strike) {
-        strike.setAttribute('data-strike', '');
-        strike.textContent = formatReais(kitsTotal);
-      }
-      if (totalValue) {
-        totalValue.textContent = formatReais(couponActive() ? payReais(kitsTotal) : kitsTotal);
-      }
-      return;
-    }
-    const template = document.querySelector('[data-part="cart-pay-template"]');
-    if (template instanceof HTMLTemplateElement) {
-      box.replaceChildren(template.content.cloneNode(true));
-    }
-    const totalValue = box.querySelector('.cart-pay');
-    if (totalValue) {
-      totalValue.textContent = formatReais(kitsTotal);
-    }
-  }
-  function renderCart(flags) {
-    if (!cartToggle || !cartList || cartCounts.length === 0 || !cartSend) {
-      return;
-    }
-    const total = cartTotal();
-    const changed = lastCartTotal != null && lastCartTotal !== total;
-    cartCounts.forEach((count) => {
-      count.textContent = String(total);
-      count.hidden = total === 0;
-    });
-    if (changed) {
-      if (prefersReduce()) {
-        cartToggle.removeAttribute('data-bump');
-        cartCounts.forEach((count) => count.removeAttribute('data-bump'));
-      } else {
-        bump(cartToggle);
-        bump(document.querySelector("[data-part='cart-edge']"));
-      }
-    }
-    lastCartTotal = total;
-    cartToggle.setAttribute(
-      'aria-label',
-      total ? openCartWithCountAriaLabel(total) : copy.text.openCartAriaLabel,
-    );
-    cartList.replaceChildren();
-    cart.forEach((item, index) => {
-      const templateItem = cartItemTemplate?.content.firstElementChild?.cloneNode(true);
-      if (!(templateItem instanceof HTMLLIElement)) {
-        return;
-      }
-      const row = templateItem;
-      if (flags && flags.enterIndex === index && !prefersReduce()) {
-        row.setAttribute('data-in', '');
-      }
-      if (flags && flags.tickIndex === index && !prefersReduce()) {
-        row.setAttribute('data-tick', '');
-      }
-      const art = kitArt(item.name);
-      const thumb = row.querySelector('.cart-thumb');
-      if (thumb instanceof HTMLImageElement) {
-        thumb.src = item.image ? assetPath(item.image) : art.src;
-        thumb.alt = item.imageAlt || art.alt || item.name;
-        if (!thumb.src) {
-          thumb.hidden = true;
-        }
-      }
-      const title = row.querySelector('strong');
-      if (title) {
-        title.textContent = item.name;
-      }
-      const openPage = () => {
-        const href = item.page;
-        if (href) {
-          location.href = href;
-        }
-      };
-      thumb?.addEventListener('click', openPage);
-      title?.addEventListener('click', openPage);
-      row.addEventListener('click', (event) => {
-        if (event.target.closest('button')) {
-          return;
-        }
-        openPage();
-      });
-      const prices = row.querySelector('.cart-prices');
-      const priced = resolvedUnitForCartItem(item);
-      const unit = priced ? priced.final : parseReais(item.price);
-      const money = lineReais(item);
-      if (!unit || !(prices instanceof HTMLElement)) {
-        if (prices instanceof HTMLElement) {
-          prices.hidden = true;
-        }
-      } else {
-        prices.hidden = false;
-        const unitElement = prices.querySelector('.cart-unit');
-        if (unitElement) {
-          unitElement.textContent = perPiecePrice(formatReais(unit));
-        }
-        applyCartLinePricing(prices, money);
-      }
-      const person = [item.personName, item.personAge, item.gender]
-        .map((part) => (part || '').trim())
-        .filter(Boolean)
-        .join(' · ');
-      const personElement = row.querySelector('.cart-person');
-      if (personElement) {
-        personElement.textContent = person;
-        personElement.hidden = !person;
-      }
-      if ((item.notes || '').trim()) {
-        const note = document.createElement('span');
-        note.className = 'cart-notes';
-        note.textContent = copy.text.cartMessageWithObservations;
-        personElement?.after(note);
-      }
-      const quantity = row.querySelector('.cart-quantity span');
-      if (quantity) {
-        quantity.textContent = String(packOf(item));
-      }
-      if (quantity && flags && flags.tickIndex === index && !prefersReduce()) {
-        quantity.setAttribute(flags.tickDirection === 'down' ? 'data-down' : 'data-up', '');
-      }
-      row.dataset.index = String(index);
-      cartList.appendChild(row);
-    });
-    const kitsTotal = cart.reduce((sum, item) => sum + lineReais(item), 0);
-    const foot = document.querySelector('.cart-foot');
-    if (foot) {
-      const totalElement = foot.querySelector('.cart-total');
-      if (!(totalElement instanceof HTMLElement)) {
-        return;
-      }
-      const totalLabel = totalElement.querySelector(copy.text.cartScopeFirstSpanSelector);
-      if (totalLabel) {
-        totalLabel.textContent = copy.text.cartTotalLabel;
-      }
-      const freight = foot.querySelector('.freight');
-      if (freight) {
-        freight.after(totalElement);
-      } else {
-        foot.append(totalElement);
-      }
-      const box = totalElement.querySelector('.cart-total-values');
-      if (box) {
-        paintCartTotalValues(box, kitsTotal);
-      }
-      totalElement.hidden = kitsTotal === 0;
-    }
-    syncSheetDeal();
-    if (cartEmpty) {
-      cartEmpty.hidden = cart.length > 0;
-    }
-    if (cartClear) {
-      syncClearTip();
-    }
-    updateCartSendControl();
-    if (window.__atelieOrdersReady) {
-      refreshOrderLinks();
-    }
-  }
-  return { productOrderText, renderCart, updateCartSendControl };
 }
+
+export function bump(element: Element | null): void {
+  if (element == null || prefersReducedMotion()) {
+    return;
+  }
+  restartAnimation(element, 'data-bump');
+}
+
+export function renderCart(shop: Shop, change: CartChange | null = null): void {
+  const { elements, state } = shop;
+  syncCartCount(shop);
+  const rows = state.cart.flatMap((item, index) => {
+    const row = cartRow(state, item, index);
+    if (row == null) {
+      return [];
+    }
+    markChange(row, change, index);
+    return [row];
+  });
+  elements.cartList.replaceChildren(...rows);
+  syncCartTotal(state);
+  syncCouponDeals(state);
+  elements.cartEmpty.hidden = state.cart.length > 0;
+  syncControlReason(
+    elements.cartClear,
+    state.cart.length > 0 ? null : copy.text.nothingToEmptyCartToast,
+  );
+  syncSendControl(shop);
+  if (state.isReady) {
+    refreshOrderLinks(shop);
+  }
+}
+
+function cartRow(state: ShopState, item: CartItem, index: number): HTMLLIElement | null {
+  const row = cloneTemplate('cart-item-template', HTMLLIElement);
+  if (row == null) {
+    return null;
+  }
+  row.dataset.index = String(index);
+  syncThumbnail(row, item);
+  const title = findPart('cart-item-title', HTMLElement, row);
+  if (title != null) {
+    title.textContent = item.name;
+  }
+  syncRowPrices(state, row, item);
+  const person = [item.personName, item.personAge, item.gender]
+    .filter((part) => part.trim().length > 0)
+    .join(PERSON_SEPARATOR);
+  const personElement = findPart('cart-person', HTMLElement, row);
+  if (personElement != null) {
+    personElement.textContent = person;
+    personElement.hidden = person.length === 0;
+  }
+  const notes = findPart('cart-notes', HTMLElement, row);
+  if (notes != null) {
+    notes.hidden = item.notes.trim().length === 0;
+  }
+  const quantity = findPart('cart-quantity-value', HTMLElement, row);
+  if (quantity != null) {
+    quantity.textContent = String(packQuantity(item.units));
+  }
+  return row;
+}
+
+function markChange(row: HTMLLIElement, change: CartChange | null, index: number): void {
+  if (change?.index !== index || prefersReducedMotion()) {
+    return;
+  }
+  if (change.kind === CartChangeKind.ENTER) {
+    row.toggleAttribute('data-in', true);
+    return;
+  }
+  row.toggleAttribute('data-tick', true);
+  const quantity = findPart('cart-quantity-value', HTMLElement, row);
+  quantity?.toggleAttribute(change.kind === CartChangeKind.DOWN ? 'data-down' : 'data-up', true);
+}
+
+function productCardArt(name: string): ProductArt {
+  for (const card of findParts('product-card', HTMLElement)) {
+    if (findPart('product-link', HTMLElement, card)?.textContent.trim() !== name) {
+      continue;
+    }
+    const image = findPart('product-image', HTMLImageElement, card);
+    return { alt: image?.alt ?? '', source: image?.getAttribute('src') ?? '' };
+  }
+  return { alt: '', source: '' };
+}
+
+function syncCartCount({ elements, state }: Shop): void {
+  const pieceCount = state.cart.reduce((accumulator, item) => accumulator + item.quantity, 0);
+  for (const count of elements.cartCounts) {
+    count.textContent = String(pieceCount);
+    count.hidden = pieceCount === 0;
+  }
+  if (state.lastCartPieceCount != null && state.lastCartPieceCount !== pieceCount) {
+    bump(elements.cartToggle);
+    bump(elements.cartEdge);
+  }
+  state.lastCartPieceCount = pieceCount;
+  elements.cartToggle.setAttribute(
+    'aria-label',
+    pieceCount === 0 ? copy.text.openCartAriaLabel : openCartWithCountAriaLabel(pieceCount),
+  );
+}
+
+function syncCartTotal(state: ShopState): void {
+  const total = findPart('cart-total', HTMLElement);
+  if (total == null) {
+    return;
+  }
+  const kitsTotal = state.cart.reduce(
+    (accumulator, item) => accumulator + lineReais(state, item),
+    0,
+  );
+  total.hidden = kitsTotal === 0;
+  const isDiscounted = isCouponActive(state) && kitsTotal > 0;
+  const line = findPart('cart-total-line', HTMLElement, total);
+  const pay = findPart('cart-total-pay', HTMLElement, total);
+  if (line != null) {
+    line.hidden = !isDiscounted;
+    line.textContent = formatReais(kitsTotal);
+  }
+  if (pay != null) {
+    pay.textContent = formatReais(isDiscounted ? payReais(state, kitsTotal) : kitsTotal);
+  }
+}
+
+function syncRowPay(state: ShopState, prices: HTMLElement, amount: number): void {
+  const line = findPart('cart-line', HTMLElement, prices);
+  const pay = findPart('cart-pay', HTMLElement, prices);
+  const isDiscounted = isCouponActive(state) && amount > 0;
+  if (line != null) {
+    line.textContent = formatReais(amount);
+    line.toggleAttribute('data-strike', isDiscounted);
+  }
+  if (pay != null) {
+    pay.hidden = !isDiscounted;
+    pay.textContent = formatReais(payReais(state, amount));
+  }
+}
+
+function syncRowPrices(state: ShopState, row: HTMLLIElement, item: CartItem): void {
+  const prices = findPart('cart-prices', HTMLElement, row);
+  const unit = unitPrice(state, item);
+  if (prices == null) {
+    return;
+  }
+  prices.hidden = unit == null || unit.final === 0;
+  if (unit == null) {
+    return;
+  }
+  const unitElement = findPart('cart-unit', HTMLElement, prices);
+  if (unitElement != null) {
+    unitElement.textContent = perPiecePrice(formatReais(unit.final));
+  }
+  syncRowPay(state, prices, lineReais(state, item));
+}
+
+function syncSendControl({ elements, state }: Shop): void {
+  const { cartSend } = elements;
+  if (state.cart.length === 0) {
+    cartSend.removeAttribute('href');
+    cartSend.removeAttribute('rel');
+    cartSend.removeAttribute('target');
+    syncControlReason(cartSend, copy.text.nothingInCartToSendToast);
+    return;
+  }
+  cartSend.href = whatsappMeHref(cartMessage(state));
+  cartSend.rel = 'noopener';
+  cartSend.target = '_blank';
+  syncControlReason(cartSend, null);
+}
+
+function syncThumbnail(row: HTMLLIElement, item: CartItem): void {
+  const thumbnail = findPart('cart-thumbnail', HTMLImageElement, row);
+  if (thumbnail == null) {
+    return;
+  }
+  const art = productCardArt(item.name);
+  const source = item.image.length > 0 ? assetPath(item.image) : art.source;
+  thumbnail.hidden = source.length === 0;
+  thumbnail.src = source;
+  thumbnail.alt = [item.imageAlt, art.alt, item.name].find((text) => text.length > 0) ?? '';
+}
+
+type ProductArt = { alt: string; source: string };

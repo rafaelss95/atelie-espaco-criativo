@@ -2,26 +2,22 @@
 import FeedbackCard from "#components/FeedbackCard.astro";
 import Section from "#components/Section.astro";
 import SectionHeading from "#components/SectionHeading.astro";
-import type { Component } from "astro";
-import type { FeedbackRecord } from "#source/feedback-repository.ts";
-
-const FEEDBACK_PREVIEW_MAX_LENGTH_IN_CHARACTERS = 60;
-const INITIAL_FEEDBACK_COUNT = 3;
+import type { IconComponent } from "#source/icon-component.ts";
+import {
+  EMPTY_FEEDBACK,
+  previewFeedbacks,
+  type FeedbackRecord,
+} from "#source/feedback-repository.ts";
 
 type Properties = {
   feedbacks: readonly FeedbackRecord[];
   heading: string;
-  icon: Component;
+  icon: IconComponent;
   label: string;
 };
 
 const { feedbacks, heading, icon, label } = Astro.props as Properties;
-const previewFeedbacks = feedbacks
-  .filter(
-    (feedback) =>
-      feedback.text.length <= FEEDBACK_PREVIEW_MAX_LENGTH_IN_CHARACTERS,
-  )
-  .slice(0, INITIAL_FEEDBACK_COUNT);
+const shownFeedbacks = previewFeedbacks(feedbacks);
 ---
 <Section
   class="feedback-section"
@@ -34,21 +30,25 @@ const previewFeedbacks = feedbacks
     aria-label={heading}
     class="feedback-carousel"
     data-carousel="feedback"
+    data-part="feedback-carousel"
     role="region"
     tabindex="0"
   >
     <div class="carousel-track" data-looped="1">
-      <div class="carousel-set">
-        {previewFeedbacks.map((feedback) => (
+      <div class="carousel-set" data-part="feedback-set">
+        {shownFeedbacks.map((feedback) => (
           <FeedbackCard feedback={feedback} />
         ))}
       </div>
-      <div aria-hidden="true" class="carousel-set">
-        {previewFeedbacks.map((feedback) => (
+      <div aria-hidden="true" class="carousel-set" data-part="feedback-set">
+        {shownFeedbacks.map((feedback) => (
           <FeedbackCard feedback={feedback} />
         ))}
       </div>
     </div>
+    <template data-part="feedback-card-template">
+      <FeedbackCard feedback={EMPTY_FEEDBACK} />
+    </template>
   </div>
 </Section>
 <style>

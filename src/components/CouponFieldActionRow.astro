@@ -13,29 +13,20 @@ type CouponFieldActionRowProperties = {
   actionDescribedBy: string;
   actionDisabledReason: string;
   actionLabel: string;
-  actionSlot?: string;
   actionType: FieldActionRowActionType;
   scope: FieldActionRowScope;
 };
 
-const {
-  actionDescribedBy,
-  actionDisabledReason,
-  actionLabel,
-  actionSlot,
-  actionType,
-  scope,
-} = Astro.props as CouponFieldActionRowProperties;
-const isCart = scope === FieldActionRowScope.CART;
-const inputDataPart = isCart ? "cart-coupon" : undefined;
+const { actionDescribedBy, actionDisabledReason, actionLabel, actionType } =
+  Astro.props as CouponFieldActionRowProperties;
 ---
-<div class="field-action-row" data-field-action="coupon">
+<div class="field-action-row" data-field-action="coupon" data-part="coupon-row">
   <FloatField action field="coupon" label={copy.text.couponLabel}>
     <input
       aria-label={copy.text.couponLabel}
       autocomplete="off"
       class="coupon-input"
-      data-part={inputDataPart}
+      data-part="coupon-input"
       maxlength={24}
       placeholder={copy.text.couponFloatingPlaceholder}
       type="text"
@@ -50,14 +41,14 @@ const inputDataPart = isCart ? "cart-coupon" : undefined;
       ariaDescribedBy={actionDescribedBy}
       class="field-action-button"
       dataKind="secondary"
-      dataSlot={actionSlot}
+      dataPart="coupon-button"
       type={actionType}
     >
       {actionLabel}
     </Button>
   </DisabledTooltip>
 </div>
-<p class="coupon-status" role="status"></p>
+<p class="coupon-status" data-part="coupon-status" role="status"></p>
 <style>
   .field-action-row {
     align-items: stretch;

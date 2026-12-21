@@ -22,19 +22,21 @@ type ProductDetailSectionProperties = {
 
 const { routeSlug = "" } = Astro.props as ProductDetailSectionProperties;
 ---
-<section class="product-detail">
+<section class="product-detail" data-part="product-detail">
   <div class="product-back-link">
     <BackLink href="/catalogo" label={copy.text.backToCatalog} />
   </div>
   <PersonalizationPreview productRouteSlug={routeSlug} />
   <div class="product-content">
     <div class="product-heading">
-      <h1 class="product-title">{copy.text.productNamePlaceholder}</h1>
+      <h1 class="product-title" data-part="product-title">
+        {copy.text.productNamePlaceholder}
+      </h1>
       <WhatsAppShareLink isProductOrder />
     </div>
-    <p class="product-description"></p>
-    <form class="product-personal">
-      <div class="product-price-slot">
+    <p class="product-description" data-part="product-description"></p>
+    <form class="product-personal" data-part="product-form">
+      <div class="product-price-slot" data-part="product-price-slot">
         <ProductUnitsFieldset />
         <ProductPriceOffer
           categoryId=""

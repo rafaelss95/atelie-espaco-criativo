@@ -6,8 +6,8 @@ type IconButtonProperties = {
   ariaLabel: string;
   class?: string;
   dataPart?: string;
-  dataTip?: string;
-  dataTipPosition?: string;
+  tooltip?: string;
+  tooltipPosition?: string;
   type?: IconButtonType;
 };
 
@@ -15,8 +15,8 @@ const {
   ariaLabel,
   class: className,
   dataPart,
-  dataTip,
-  dataTipPosition,
+  tooltip,
+  tooltipPosition,
   type = IconButtonType.BUTTON,
 } = Astro.props as IconButtonProperties;
 ---
@@ -24,8 +24,8 @@ const {
   aria-label={ariaLabel}
   class:list={["icon-button", className]}
   data-part={dataPart}
-  data-tip={dataTip}
-  data-tip-position={dataTipPosition}
+  data-tooltip={tooltip}
+  data-tooltip-position={tooltipPosition}
   type={type}
 >
   <span aria-hidden="true" class="icon-button-mark">

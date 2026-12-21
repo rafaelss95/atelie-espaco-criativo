@@ -11,6 +11,7 @@ import {
   FieldActionRowScope,
 } from "#source/field-action-row.ts";
 import { copy } from "#source/copy.ts";
+import { PriceSize } from "#source/price-size.ts";
 import { whatsappSiteOrderHref } from "#source/store.ts";
 ---
 <span aria-controls="cart-dialog" hidden=""></span>
@@ -26,70 +27,177 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     aria-labelledby="cart-title"
     aria-modal="true"
     class="cart-dialog"
+    data-part="cart-dialog"
     id="cart-dialog"
     role="dialog"
   >
     <div class="cart-head">
       <h2 id="cart-title">{copy.text.cartLabel}</h2>
-      <DisabledTooltip
-        describedBy="cart-clear-reason"
-        layout={DisabledTooltipLayout.CART_HEADER}
-        reason={copy.text.nothingToEmptyCartToast}
-      >
-        <button class="cart-clear" data-part="cart-clear" type="button">
-          {copy.text.emptyCartButton}
-        </button>
-      </DisabledTooltip>
+      <span class="cart-clear-wrap">
+        <DisabledTooltip
+          describedBy="cart-clear-reason"
+          layout={DisabledTooltipLayout.CART_HEADER}
+          reason={copy.text.nothingToEmptyCartToast}
+        >
+          <button class="cart-clear" data-part="cart-clear" type="button">
+            {copy.text.emptyCartButton}
+          </button>
+        </DisabledTooltip>
+      </span>
       <IconButton
         ariaLabel={copy.text.closeCartAriaLabel}
         class="cart-close"
         dataPart="cart-close"
-        dataTip={copy.text.closeButton}
-        dataTipPosition="bottom"
+        tooltip={copy.text.closeButton}
+        tooltipPosition="bottom"
       />
     </div>
-    <div class="cart-scroll">
+    <div class="cart-scroll" data-part="cart-scroll">
       <div class="cart-empty" data-part="cart-empty">
-        <span aria-hidden="true" class="cart-empty-art"></span>
+        <span aria-hidden="true" class="cart-empty-art">
+          <svg aria-hidden="true" viewBox="0 0 168 140">
+            <ellipse
+              cx="84"
+              cy="128"
+              fill="var(--personalization-art-pink-mid)"
+              opacity="0.45"
+              rx="46"
+              ry="8"
+            ></ellipse>
+            <path
+              class="gift-spark"
+              d="M28 34 l3 7 7 2-7 3-2 7-3-7-7-2 7-3z"
+              fill="var(--personalization-accent-princess)"
+            ></path>
+            <path
+              class="gift-spark"
+              d="M136 28 l2.4 5.2 5.4 1.4-5.4 2-1.6 5.4-2-5.2-5.4-1.6 5.2-2z"
+              fill="var(--personalization-accent-butterfly)"
+            ></path>
+            <rect
+              fill="var(--color-rose-460)"
+              height="58"
+              rx="14"
+              width="108"
+              x="30"
+              y="62"
+            ></rect>
+            <rect
+              fill="var(--personalization-art-pink-deep)"
+              height="24"
+              rx="12"
+              width="108"
+              x="30"
+              y="96"
+            ></rect>
+            <rect
+              fill="var(--personalization-accent-butterfly)"
+              height="20"
+              rx="8"
+              width="124"
+              x="22"
+              y="50"
+            ></rect>
+            <path
+              d="M84 50 v70"
+              stroke="var(--personalization-art-gold-pale)"
+              stroke-linecap="round"
+              stroke-width="8"
+            ></path>
+            <g class="gift-bow">
+              <path
+                d="M84 54 c-14-24-40-10-28 6 8 10 28 6 28-6z"
+                fill="var(--personalization-accent-princess)"
+              ></path>
+              <path
+                d="M84 54 c14-24 40-10 28 6-8 10-28 6-28-6z"
+                fill="var(--personalization-art-gold-soft)"
+              ></path>
+              <circle
+                cx="84"
+                cy="55"
+                fill="var(--personalization-art-gold-pale)"
+                r="6"
+              ></circle>
+            </g>
+          </svg>
+        </span>
         <p>{copy.text.emptyCartHint}</p>
       </div>
       <ul class="cart-list" data-part="cart-list"></ul>
     </div>
     <template data-part="cart-item-template">
-      <li class="cart-item">
-        <Fragment set:html={copy.text.cartItemThumbnailHtml} />
+      <li class="cart-item" data-part="cart-item">
+        <img
+          alt=""
+          class="cart-thumb"
+          data-part="cart-thumbnail"
+          src="/assets/favicon.svg"
+        />
         <div class="cart-item-copy">
-          <strong></strong>
-          <span class="cart-prices">
-            <span class="cart-unit"></span>
-            <Price amount="" className="cart-line" />
+          <strong data-part="cart-item-title"></strong>
+          <span class="cart-prices" data-part="cart-prices">
+            <span class="cart-unit" data-part="cart-unit"></span>
+            <Price amount="" part="cart-line" size={PriceSize.SMALL} />
+            <Price
+              amount=""
+              isEmphasized
+              isHidden
+              part="cart-pay"
+              size={PriceSize.MEDIUM}
+            />
           </span>
-          <span class="cart-person"></span>
+          <span class="cart-person" data-part="cart-person"></span>
+          <span class="cart-notes" data-part="cart-notes" hidden>
+            {copy.text.cartMessageWithObservations}
+          </span>
         </div>
         <div class="cart-quantity">
-          <Fragment set:html={copy.text.cartDecreaseQuantityButtonHtml} />
-          <span></span>
-          <Fragment set:html={copy.text.cartIncreaseQuantityButtonHtml} />
+          <button
+            aria-label={copy.text.cartDecreasePiecesLabel}
+            data-action="decrease"
+            data-tooltip={copy.text.cartDecreasePiecesTooltip}
+            type="button"
+          >
+            −
+          </button>
+          <span data-part="cart-quantity-value"></span>
+          <button
+            aria-label={copy.text.cartIncreasePiecesLabel}
+            data-action="increase"
+            data-tooltip={copy.text.cartIncreasePiecesTooltip}
+            type="button"
+          >
+            +
+          </button>
         </div>
-        <Fragment set:html={copy.text.cartRemoveItemButtonHtml} />
+        <button class="cart-remove" data-action="remove" type="button">
+          {copy.text.cartRemoveItemButton}
+        </button>
       </li>
     </template>
     <div class="cart-foot">
       <div class="cart-foot-body">
-        <CouponFreightFields scope={FieldActionRowScope.CART} />
-        <p class="cart-total" hidden>
-          <span>{copy.text.cartTotalLabel}</span>
-          <span class="cart-total-values">
-            <Price amount="" className="cart-pay" isEmphasized />
-          </span>
-        </p>
-        <template data-part="cart-total-price-template">
-          <Price amount="" className="cart-line" />
-          <Price amount="" className="cart-pay" isEmphasized />
-        </template>
-        <template data-part="cart-pay-template">
-          <Price amount="" className="cart-pay" isEmphasized />
-        </template>
+        <CouponFreightFields scope={FieldActionRowScope.CART}>
+          <p class="cart-total" data-part="cart-total" hidden>
+            <span>{copy.text.cartTotalLabel}</span>
+            <span class="cart-total-values">
+              <Price
+                amount=""
+                isHidden
+                isStruck
+                part="cart-total-line"
+                size={PriceSize.SMALL}
+              />
+              <Price
+                amount=""
+                isEmphasized
+                part="cart-total-pay"
+                size={PriceSize.LARGE}
+              />
+            </span>
+          </p>
+        </CouponFreightFields>
       </div>
       <div class="cart-foot-action">
         <DisabledTooltip
@@ -209,8 +317,8 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     position: relative;
   }
 
-  .cart-clear-wrap[data-tip-on]:hover::after,
-  .cart-clear-wrap[data-tip-on]:focus-within::after {
+  .cart-clear-wrap[data-tooltip-on]:hover::after,
+  .cart-clear-wrap[data-tooltip-on]:focus-within::after {
     background: var(--color-text);
     border-radius: 0.5rem;
     color: var(--color-fixed-white);
@@ -365,13 +473,13 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
       transform 0.2s var(--ease-spring);
   }
 
-  :global(.cart-item-copy strong),
-  :global(.cart-thumb) {
+  .cart-item-copy strong,
+  .cart-thumb {
     cursor: pointer;
   }
 
-  :global(.cart-quantity),
-  :global(.cart-remove) {
+  .cart-quantity,
+  .cart-remove {
     background-color: transparent;
   }
 
@@ -379,23 +487,23 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     background: var(--color-surface-rose);
   }
 
-  :global(.cart-item:hover),
-  :global(.cart-item[data-in]:hover) {
+  .cart-item:hover,
+  .cart-item[data-in]:hover {
     background: var(--color-cart-item-hover);
     border-color: var(--color-border-hover-pink);
     transform: translateY(-0.1875rem);
   }
 
-  :global(.cart-item:hover .cart-thumb),
-  :global(.cart-item:hover .cart-quantity) {
+  .cart-item:hover .cart-thumb,
+  .cart-item:hover .cart-quantity {
     background-color: transparent;
   }
 
-  :global(.cart-item:hover .cart-remove) {
+  .cart-item:hover .cart-remove {
     background: var(--color-surface-rose);
   }
 
-  :global(.cart-thumb) {
+  .cart-thumb {
     background: var(--color-surface-rose);
     border-radius: 1rem;
     display: block;
@@ -418,7 +526,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     pointer-events: none;
   }
 
-  :global(.cart-item-copy) {
+  .cart-item-copy {
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
@@ -426,18 +534,18 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     min-width: 0;
   }
 
-  :global(.cart-item-copy strong) {
+  .cart-item-copy strong {
     font-size: 0.9375rem;
     line-height: 1.25;
   }
 
-  :global(.cart-item-copy span) {
+  .cart-item-copy span {
     color: var(--color-text-muted);
     font-size: 0.8125rem;
     font-weight: 800;
   }
 
-  :global(.cart-notes) {
+  .cart-notes {
     color: var(--color-text-muted);
     display: block;
     font-size: 0.8125rem;
@@ -445,47 +553,31 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     margin-top: 0.25rem;
   }
 
-  :global(.cart-prices) {
+  .cart-prices {
+    --price-color: var(--color-text-muted);
     align-items: baseline;
     display: grid;
     gap: 0.25rem 0.75rem;
     grid-template-columns: max-content max-content;
   }
 
-  :global(.cart-prices .cart-unit) {
+  .cart-prices .cart-unit {
     grid-column: 1 / -1;
   }
 
-  :global(.cart-prices .cart-line) {
-    font-size: 0.75rem;
-  }
-
-  :global(.cart-prices .cart-line[data-strike]),
-  :global(.cart-total-values .cart-line[data-strike]) {
-    font-size: 0.75rem;
-  }
-
-  :global(.cart-prices .cart-pay) {
-    font-size: 0.9375rem;
-  }
-
-  :global(.cart-total-values .cart-pay) {
-    font-size: 1rem;
-  }
-
-  :global(.cart-person) {
+  .cart-person {
     font-weight: 700;
   }
 
-  :global(.cart-quantity) {
+  .cart-quantity {
     align-items: center;
     display: inline-flex;
     gap: 0.375rem;
     grid-area: quantity;
   }
 
-  :global(.cart-quantity button),
-  :global(.cart-remove) {
+  .cart-quantity button,
+  .cart-remove {
     background: var(--color-surface);
     border: 0.0625rem solid var(--color-control-border);
     color: var(--color-text);
@@ -494,7 +586,7 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     font-weight: 900;
   }
 
-  :global(.cart-quantity button) {
+  .cart-quantity button {
     background: var(--color-surface-rose);
     border-color: var(--color-control-border);
     border-radius: 50%;
@@ -506,41 +598,41 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     width: 2rem;
   }
 
-  :global(.cart-quantity button:hover),
-  :global(.cart-remove:hover) {
+  .cart-quantity button:hover,
+  .cart-remove:hover {
     transform: translateY(-0.125rem);
   }
 
-  :global(.cart-quantity button:active),
-  :global(.cart-remove:active) {
+  .cart-quantity button:active,
+  .cart-remove:active {
     transform: translateY(0.0625rem) scale(0.98);
   }
 
-  :global(.cart-quantity button:disabled) {
+  .cart-quantity button:disabled {
     opacity: 0.4;
   }
 
-  :global(.cart-quantity button:disabled:hover),
-  :global(.cart-quantity button:disabled:active) {
+  .cart-quantity button:disabled:hover,
+  .cart-quantity button:disabled:active {
     transform: none;
   }
 
-  :global(.cart-quantity span) {
+  .cart-quantity span {
     display: inline-block;
     font-weight: 900;
     min-width: 1.4rem;
     text-align: center;
   }
 
-  :global(.cart-quantity span[data-up]) {
+  .cart-quantity span[data-up] {
     animation: cartQuantityUp 0.36s var(--ease-spring);
   }
 
-  :global(.cart-quantity span[data-down]) {
+  .cart-quantity span[data-down] {
     animation: cartQuantityDown 0.36s var(--ease-spring);
   }
 
-  :global(.cart-remove) {
+  .cart-remove {
     background: var(--color-surface-rose);
     border-color: var(--color-control-border);
     border-radius: 62.4375rem;
@@ -603,29 +695,29 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
     animation-delay: 0.4s;
   }
 
-  :global(:root:has(.cart-panel[data-open]) .cart-edge) {
+  :root:has(.cart-panel[data-open]) .cart-edge {
     transform: translate3d(0, -50%, 0);
   }
 
-  :global(:root:has(.cart-panel[data-closing]) .cart-edge) {
+  :root:has(.cart-panel[data-closing]) .cart-edge {
     transform: translate3d(var(--cart-panel-width), -50%, 0);
   }
 
-  :global(:root:has(.cart-panel[data-open]) .footer),
-  :global(:root:has(.cart-panel[data-closing]) .footer) {
+  :root:has(.cart-panel[data-open]) .footer,
+  :root:has(.cart-panel[data-closing]) .footer {
     transform: translateY(100%);
   }
 
-  :global(:root[data-cart-lock] .float-navigation),
-  :global(:root[data-cart-lock] .whatsapp-float),
-  :global(:root[data-cart-lock] .float-catalog-call-to-action),
-  :global(:root[data-cart-lock] .to-top) {
+  :root[data-cart-lock] .float-navigation,
+  :root[data-cart-lock] .whatsapp-float,
+  :root[data-cart-lock] .float-catalog-call-to-action,
+  :root[data-cart-lock] .to-top {
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
   }
 
-  :global([data-cart-fly]) {
+  [data-cart-fly] {
     border-radius: 1.125rem;
     box-shadow: var(--shadow-medium);
     margin: 0;
@@ -636,38 +728,38 @@ import { whatsappSiteOrderHref } from "#source/store.ts";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global(.cart-quantity button:hover),
-    :global(.cart-quantity button:active),
-    :global(.cart-remove:hover),
-    :global(.cart-remove:active) {
+    .cart-quantity button:hover,
+    .cart-quantity button:active,
+    .cart-remove:hover,
+    .cart-remove:active {
       transform: none;
     }
 
-    :global(.cart-dialog),
-    :global(.cart-backdrop),
-    :global(.cart-item),
-    :global(.cart-item:hover),
-    :global(.cart-item[data-in]:hover),
-    :global(.cart-empty),
-    :global(.cart-quantity span) {
+    .cart-dialog,
+    .cart-backdrop,
+    .cart-item,
+    .cart-item:hover,
+    .cart-item[data-in]:hover,
+    .cart-empty,
+    .cart-quantity span {
       animation: none !important;
     }
 
-    :global(.cart-item:hover),
-    :global(.cart-item[data-in]:hover) {
+    .cart-item:hover,
+    .cart-item[data-in]:hover {
       transform: none;
       transition: none;
     }
 
-    :global(.cart-panel:not([data-open]):not([data-closing]) .cart-dialog),
-    :global(.cart-panel[data-closing] .cart-dialog),
-    :global(.cart-item[data-leaving]) {
+    .cart-panel:not([data-open]):not([data-closing]) .cart-dialog,
+    .cart-panel[data-closing] .cart-dialog,
+    .cart-item[data-leaving] {
       transform: none;
       transition: none;
     }
 
-    :global(.cart-panel:not([data-open]):not([data-closing]) .cart-backdrop),
-    :global(.cart-panel[data-closing] .cart-backdrop) {
+    .cart-panel:not([data-open]):not([data-closing]) .cart-backdrop,
+    .cart-panel[data-closing] .cart-backdrop {
       opacity: 1;
     }
   }

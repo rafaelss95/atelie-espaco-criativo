@@ -28,9 +28,9 @@ const questions = [
   />
   <div class="faq-list">
     {questions.map(([question, answer]) => (
-      <details class="faq-item" name="faq">
+      <details class="faq-item" data-part="faq-item" name="faq">
         <summary>{question}</summary>
-        <p>{answer}</p>
+        <p data-part="faq-answer">{answer}</p>
       </details>
     ))}
   </div>

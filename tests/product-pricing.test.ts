@@ -4,6 +4,7 @@ import {
   formatReaisDigits,
   lineTotalInReais,
   parsePiecePriceAttribute,
+  parseReaisAmount,
 } from '#source/product-pricing.ts';
 
 const TEN_PIECES = 10;
@@ -34,4 +35,9 @@ test('parses piece price attributes safely', () => {
   expect(parsePiecePriceAttribute(null)).toBeNull();
   expect(parsePiecePriceAttribute('not-a-number')).toBeNull();
   expect(parsePiecePriceAttribute('5.5')).toBe(FIVE_AND_HALF_IN_REAIS);
+});
+
+test('reads a shown price in reais', () => {
+  expect(parseReaisAmount('R$ 1.234,50')).toBe(1234.5);
+  expect(parseReaisAmount('Sob encomenda')).toBe(0);
 });

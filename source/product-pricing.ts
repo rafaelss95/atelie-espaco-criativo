@@ -14,6 +14,16 @@ export function formatReaisAmount(value: number): string {
   return REAL_PREFIX + formatReaisDigits(value);
 }
 
+export function parseReaisAmount(text: string): number {
+  const value = Number(
+    text
+      .replaceAll(/[^\d,.-]/gu, '')
+      .replaceAll('.', '')
+      .replace(',', '.'),
+  );
+  return Number.isFinite(value) ? value : 0;
+}
+
 export function lineTotalInReais(piecePrice: number, pieces: number, lineQuantity: number): number {
   return piecePrice * pieces * lineQuantity;
 }

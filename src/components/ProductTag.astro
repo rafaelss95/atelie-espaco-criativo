@@ -1,8 +1,8 @@
 ---
-import type { Component } from "astro";
+import type { IconComponent } from "#source/icon-component.ts";
 import { IconSize } from "#source/icon-size.ts";
 
-type Props = { icon: Component; label: string };
+type Props = { icon: IconComponent; label: string };
 const { icon: Icon, label } = Astro.props as Props;
 ---
 <span class="product-tag">
