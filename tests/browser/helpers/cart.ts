@@ -39,5 +39,7 @@ export async function openCart(page: Page): Promise<Locator> {
 }
 
 export function sideCartButton(page: Page): Locator {
-  return page.getByRole('button', { exact: true, name: copy.text.cartLabel });
+  return page
+    .getByRole('button', { exact: true, name: copy.text.cartLabel })
+    .and(page.locator('[data-part="cart-edge"]'));
 }

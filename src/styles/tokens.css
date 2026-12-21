@@ -85,9 +85,8 @@
   --color-gold-140: #fff5dc;
   --color-gold-210: #fde7a9;
   --color-gold-240: #efd089;
-  --color-gold-290: #f3b32b;
   --color-gold-310: #d2992f;
-  --color-gold-350: #8f6100;
+  --color-gold-350: #b45309;
   --color-gold-390: #2c2618;
   --color-mint-150: #4fa87a;
   --color-mint-200-alpha-30: rgb(27 115 72 / 30%);
@@ -228,7 +227,7 @@
   --faq-item-open-background: var(--color-neutral-300);
   --faq-item-open-border: var(--color-rose-370);
   --feedback-card-background: var(--color-surface);
-  --feedback-stars-color: var(--color-gold-290);
+  --feedback-stars-color: #ffab00;
   --hero-best-background: var(--color-neutral-430);
   --hero-card-background: var(--color-surface);
   --hero-card-border: var(--color-surface);

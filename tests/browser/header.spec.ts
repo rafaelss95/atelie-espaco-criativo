@@ -119,7 +119,8 @@ for (const size of [narrowPhoneViewport, phoneViewport]) {
     await page.goto('/');
     await expect(headerHandle(page)).toBeHidden();
     await expect(brandName(page)).toBeVisible();
-    await expect(brandName(page)).toHaveCSS('white-space', 'nowrap');
+    await expect(brandName(page)).toHaveText(copy.text.storeName);
+    expect(await hiddenTextWidth(brandName(page))).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
   });
 }
 

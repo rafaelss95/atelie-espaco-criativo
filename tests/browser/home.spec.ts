@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import { settle } from '#tests/browser/helpers/motion';
+import { projectTheme, ThemeName } from '#tests/browser/helpers/themes';
 
 const HERO_FRAME_MAXIMUM_RATIO = 0.52;
 const HOVER_LIFT_IN_PIXELS = 2;
@@ -14,6 +15,10 @@ const processSteps = [
   { animation: 'process-print-feed', icon: 'production', part: 'production-paper' },
   { animation: 'process-shipping-vehicle', icon: 'shipping', part: 'shipping-vehicle' },
 ];
+const starColorByTheme = {
+  [ThemeName.DARK]: 'rgb(255, 171, 0)',
+  [ThemeName.LIGHT]: 'rgb(180, 83, 9)',
+} as const satisfies Record<ThemeName, string>;
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/assets/hero-kits.mp4', (route) => route.abort());
@@ -33,12 +38,15 @@ test('the highlights lead to products that exist', async ({ page, request }) => 
   }
 });
 
-test('the feedbacks of the store show on the home page', async ({ page }) => {
+test('the feedbacks of the store show on the home page', async ({ page }, information) => {
   await page.goto('/');
   const card = page.locator('[data-variant="feedback"]').first();
   await expect(card.locator('[data-part="feedback-text"]')).not.toBeEmpty();
   await expect(card.locator('[data-part="feedback-name"]')).not.toBeEmpty();
-  await expect(card.locator('[data-part="feedback-stars"]')).toHaveCSS('color', 'rgb(255, 171, 0)');
+  await expect(card.locator('[data-part="feedback-stars"]')).toHaveCSS(
+    'color',
+    starColorByTheme[projectTheme(information)],
+  );
 });
 
 test('the video keeps its frame before it loads and without the web font', async ({ page }) => {

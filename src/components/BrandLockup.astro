@@ -35,10 +35,17 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
 <style>
   .brand-lockup {
     align-items: center;
-    column-gap: var(--space-8);
     display: grid;
     grid-template-columns: auto minmax(0, max-content);
     min-width: 0;
+
+    @media (--screen-from-20) {
+      column-gap: var(--space-8);
+    }
+
+    @media (--screen-up-to-20) {
+      column-gap: var(--space-6);
+    }
   }
 
   .brand-lockup-badge {
@@ -58,10 +65,16 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
       width: 2.75rem;
     }
 
-    @media (--medium-screen) {
+    @media (--screen-20-to-80) {
       font-size: var(--font-size-16);
       height: 2.25rem;
       width: 2.25rem;
+    }
+
+    @media (--screen-up-to-20) {
+      font-size: var(--font-size-14);
+      height: 1.75rem;
+      width: 1.75rem;
     }
   }
 
