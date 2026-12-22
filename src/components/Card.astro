@@ -12,7 +12,7 @@ const Tag = ariaLabel == null ? 'article' : 'section';
 ---
 <Tag
   aria-label={ariaLabel}
-  class="card lift"
+  class="card float"
   data-animate={isStacked ? 'stack' : undefined}
   data-reveal-item={isStacked ? '' : undefined}
   data-variant={variant}
@@ -21,7 +21,6 @@ const Tag = ariaLabel == null ? 'article' : 'section';
 </Tag>
 <style>
   .card {
-    --lift-distance: -0.5rem;
     border-radius: var(--radius-card);
     min-width: 0;
     position: relative;

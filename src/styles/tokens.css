@@ -138,7 +138,7 @@
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --field-surface: var(--color-background);
   --float-lift: 0rem;
-  --font-display: 'Sniglet', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+  --font-display: 'DynaPuff', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
   --font-text: 'Nunito', 'Trebuchet MS', -apple-system, BlinkMacSystemFont, sans-serif;
   --header-offset: 0rem;
   --label-picture-ratio: 1 / 1.05;

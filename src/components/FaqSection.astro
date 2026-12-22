@@ -28,7 +28,7 @@ const questions = [
   />
   <div class="faq-section-list">
     {questions.map(([question, answer]) => (
-      <details class="faq-section-item lift" data-part="faq-item" name="faq">
+      <details class="faq-section-item float" data-part="faq-item" name="faq">
         <summary class="faq-section-question">{question}</summary>
         <div class="faq-section-answer" data-part="faq-answer">
           {answer.split('\n').map((paragraph) => (

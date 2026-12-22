@@ -129,7 +129,7 @@ export const copy = {
     instagramLabel: 'Instagram',
     invalidCouponMessage: 'Cupom inválido',
     kitPreviewLabel: 'Prévia do kit',
-    labelCollectionHeading: 'A cara da criança',
+    labelCollectionHeading: 'Inspirado no seu pequeno',
     labelCollectionPill: 'Mascotinho',
     labelFactGift:
       'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila ou estojo do seu filho(a).',
@@ -142,7 +142,7 @@ export const copy = {
     labelFactsPill: 'Material e temas',
     labelKeychainsHeading: 'Para a mochila',
     labelKeychainsPill: 'Chaveiro',
-    labelKitsHeading: 'Etiqueta e chaveiro',
+    labelKitsHeading: 'Prontos para a escola',
     labelKitsPill: 'Kits',
     labelSheetsHeading: 'Papel ou vinil',
     labelSheetsPill: 'Cartelas avulsas',

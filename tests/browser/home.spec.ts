@@ -34,15 +34,24 @@ for (const theme of Object.values(ThemeName)) {
   });
 }
 
-test('the cards share one lift under the pointer @mouse', async ({ page }) => {
+test('a card that opens a page lifts under the pointer @mouse', async ({ page }) => {
   await page.goto('/');
-  const steps = page.getByRole('region', { name: copy.text.howWeFulfillOrdersHeading });
   const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
   await expectLift(kits.getByRole('link').first());
+});
+
+test('what is only for reading does not react to a press @mouse', async ({ page }) => {
+  await page.goto('/');
+  const steps = page.getByRole('region', { name: copy.text.howWeFulfillOrdersHeading });
   await expect(steps.getByRole('article')).toHaveCount(processSteps.length);
-  for (const card of await steps.getByRole('article').all()) {
-    await expectLift(card);
-  }
+  const step = steps.getByRole('article').first();
+  await step.scrollIntoViewIfNeeded();
+  await settle(step.page().locator('html'));
+  await step.hover();
+  await page.mouse.down();
+  await expect(step).toHaveCSS('scale', 'none');
+  await expect(step).not.toHaveCSS('cursor', 'pointer');
+  await page.mouse.up();
 });
 
 test('each step of the process moves on its own', async ({ page }) => {

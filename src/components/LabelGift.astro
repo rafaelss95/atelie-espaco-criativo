@@ -22,6 +22,7 @@ import { copy } from '#source/copy.ts';
     align-items: center;
     display: flex;
     gap: var(--space-14);
+    max-width: 42.5rem;
   }
 
   .label-gift-arrow {
@@ -42,17 +43,27 @@ import { copy } from '#source/copy.ts';
     height: 6.5rem;
     transform-origin: 50% 8%;
     width: auto;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: label-gift-swing var(--duration-1500) ease-in-out infinite
-        alternate;
-    }
   }
 
   .label-gift-text {
     font-weight: 800;
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+
+  .label-gift:hover .label-gift-keychain {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      animation:
+        label-gift-swing var(--duration-1500) ease-in-out infinite alternate,
+        label-gift-shake var(--duration-450) ease-in-out infinite;
+    }
+  }
+
+  .label-gift:not(:hover) .label-gift-keychain {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: label-gift-swing var(--duration-1500) ease-in-out infinite
+        alternate;
+    }
   }
 
   @keyframes label-gift-point {
@@ -62,6 +73,21 @@ import { copy } from '#source/copy.ts';
 
     to {
       transform: translateX(-0.25rem);
+    }
+  }
+
+  @keyframes label-gift-shake {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+
+    25% {
+      rotate: -8deg;
+    }
+
+    75% {
+      rotate: 8deg;
     }
   }
 

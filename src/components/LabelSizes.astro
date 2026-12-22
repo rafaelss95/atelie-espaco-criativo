@@ -30,7 +30,7 @@ const sizes = [
   <div class="label-sizes-layout">
     <div class="label-sizes-pile">
       {sizes.map(({ mark, picture }) => (
-        <div class="label-sizes-sticker lift" data-mark={mark}>
+        <div class="float label-sizes-sticker" data-mark={mark}>
           <Image
             alt={copy.text.sampleLabelImageAlt}
             class="label-sizes-picture"
@@ -94,7 +94,7 @@ const sizes = [
     display: flex;
     font-family: var(--font-display);
     font-size: var(--font-size-18);
-    font-weight: 800;
+    font-weight: var(--font-weight-display);
     height: 2.375rem;
     justify-content: center;
     line-height: var(--line-height-flat);
@@ -127,7 +127,6 @@ const sizes = [
   }
 
   .label-sizes-sticker {
-    --lift-distance: -0.5rem;
     border: 0.1875rem solid var(--color-fixed-white);
     border-radius: var(--radius-12);
     box-shadow: var(--shadow-small);

@@ -26,7 +26,7 @@ const pricedChoices = listedOptions.flatMap(({ choices }) =>
 const sizes = label.items.filter((item) => isStickerSize(item));
 ---
 <div
-  class="lift school-label-facts"
+  class="float school-label-facts"
   data-part="school-label-facts"
   data-tone={label.tone}
 >
@@ -82,7 +82,6 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 </div>
 <style>
   .school-label-facts {
-    --lift-distance: -0.5rem;
     background: var(--color-surface);
     border: 0.125rem solid var(--label-tone);
     border-radius: var(--radius-18);
@@ -98,7 +97,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     display: block;
     font-family: var(--font-display);
     font-size: var(--font-size-34);
-    font-weight: 800;
+    font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
   }
 
@@ -133,7 +132,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     display: block;
     font-family: var(--font-display);
     font-size: min(4.8vw, var(--font-size-26));
-    font-weight: 800;
+    font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
     padding: var(--space-10) var(--space-12);
     text-align: center;

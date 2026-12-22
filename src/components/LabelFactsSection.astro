@@ -2,17 +2,33 @@
 import LabelGift from '#components/LabelGift.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import LabelSizes from '#components/LabelSizes.astro';
+import NameTagIcon from '#components/NameTagIcon.astro';
+import PaletteIcon from '#components/PaletteIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import SingleHeartIcon from '#components/SingleHeartIcon.astro';
 import { copy } from '#source/copy.ts';
+import { SchoolLabelTone } from '#source/school-label-tone.ts';
 
 type Properties = { sizesId?: string };
 
 const { sizesId } = Astro.props as Properties;
 const facts = [
-  copy.text.labelFactPersonalized,
-  copy.text.labelFactThemes,
-  copy.text.labelFactOneName,
+  {
+    icon: NameTagIcon,
+    text: copy.text.labelFactPersonalized,
+    tone: SchoolLabelTone.PINK,
+  },
+  {
+    icon: PaletteIcon,
+    text: copy.text.labelFactThemes,
+    tone: SchoolLabelTone.TEAL,
+  },
+  {
+    icon: SingleHeartIcon,
+    text: copy.text.labelFactOneName,
+    tone: SchoolLabelTone.YELLOW,
+  },
 ];
 ---
 <Section ariaLabel={copy.text.labelFactsHeading}>
@@ -22,11 +38,20 @@ const facts = [
     label={copy.text.labelFactsPill}
   />
   <div class="label-facts-section-body">
-    <div class="label-facts-section-card lift">
+    <div class="label-facts-section-summary" data-part="label-facts">
       <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
       <ul class="label-facts-section-list">
-        {facts.map((fact) => (
-          <li>{fact}</li>
+        {facts.map(({ icon: Icon, text, tone }) => (
+          <li class="float label-facts-section-fact">
+            <span
+              aria-hidden="true"
+              class="label-facts-section-icon tilt"
+              data-tone={tone}
+            >
+              <Icon />
+            </span>
+            <span class="label-facts-section-text">{text}</span>
+          </li>
         ))}
       </ul>
       <LabelGift />
@@ -46,26 +71,74 @@ const facts = [
     gap: var(--space-28);
   }
 
-  .label-facts-section-card {
-    --lift-distance: -0.5rem;
-    background: var(--color-surface);
-    border: 0.0625rem solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-small);
+  .label-facts-section-fact {
+    align-items: center;
     display: grid;
-    gap: var(--space-16);
-    padding: var(--space-20);
+    gap: var(--space-14);
+
+    @media (--screen-from-45) {
+      align-content: start;
+      justify-items: center;
+      text-align: center;
+    }
+
+    @media (--small-screen) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+
+  .label-facts-section-icon {
+    border-radius: 50%;
+    color: var(--label-tone-ink);
+    display: block;
+
+    @media (--screen-from-45) {
+      height: 6rem;
+      padding: var(--space-22);
+      width: 6rem;
+    }
+
+    @media (--small-screen) {
+      height: 4rem;
+      padding: var(--space-14);
+      width: 4rem;
+    }
+  }
+
+  .label-facts-section-icon[data-tone='pink'] {
+    background: var(--label-tone-pink);
+  }
+
+  .label-facts-section-icon[data-tone='teal'] {
+    background: var(--label-tone-teal);
+  }
+
+  .label-facts-section-icon[data-tone='yellow'] {
+    background: var(--label-tone-yellow);
   }
 
   .label-facts-section-lead {
+    color: var(--color-heading);
+    font-size: clamp(1.25rem, 2.2vw, 1.625rem);
     font-weight: 800;
+    line-height: var(--line-height-normal);
+    max-width: 50rem;
+
+    @media (--screen-from-45) {
+      text-align: center;
+    }
   }
 
   .label-facts-section-list {
     display: grid;
-    gap: var(--space-8);
-    list-style: disc;
-    padding: 0 0 0 var(--space-20);
+    gap: var(--space-14);
+    list-style: none;
+    padding: 0;
+    width: 100%;
+
+    @media (--screen-from-45) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .label-facts-section-sizes {
@@ -77,7 +150,23 @@ const facts = [
     color: var(--color-heading);
     font-family: var(--font-display);
     font-size: var(--font-size-22);
-    font-weight: 800;
+    font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
+  }
+
+  .label-facts-section-summary {
+    display: grid;
+    gap: var(--space-22);
+
+    @media (--screen-from-45) {
+      justify-items: center;
+    }
+  }
+
+  .label-facts-section-text {
+    font-size: var(--font-size-17);
+    font-weight: 600;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 </style>
