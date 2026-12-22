@@ -41,17 +41,20 @@ test('lists only the school labels in the sitemap while the party products are c
 test('answers the sitemap before the database has the school labels', async () => {
   const response = await worker.fetch(
     getRequest('/sitemap.xml'),
-    fakeEnvironment({
-      PRODUCT_DATABASE: fakeDatabase(() => {
-        throw new MissingTableError('no such table: school_labels');
-      }),
-    }),
+    fakeEnvironment({ PRODUCT_DATABASE: fakeDatabase(rowsWithoutLabelsTable) }),
   );
   const sitemap = await response.text();
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(sitemap).toContain(`${API_ORIGIN}/etiquetas</loc>`);
   expect(sitemap).not.toContain('/etiquetas/');
 });
+
+function rowsWithoutLabelsTable(query: string): ReadonlyArray<Record<string, unknown>> {
+  if (query.includes('sqlite_master')) {
+    return [];
+  }
+  throw new MissingTableError('no such table: school_labels');
+}
 
 class MissingTableError extends Error {
   public override readonly name = 'MissingTableError';
