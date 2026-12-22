@@ -233,6 +233,18 @@ test('the mixed sheet offers both materials in the order', async ({ page }) => {
   );
 });
 
+test('the gift of the kits points at a keychain that swings', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const gift = page.locator('[data-part="label-gift"]');
+  await expect(gift).toHaveText(copy.text.labelFactGift);
+  for (const part of ['gift-arrow', 'gift-keychain']) {
+    const moving = gift.locator(`[data-part="${part}"]`);
+    await expect(moving).toHaveCSS('animation-play-state', 'running');
+    await expect(moving).not.toHaveCSS('animation-name', 'none');
+  }
+});
+
 for (const path of ['/', '/etiquetas']) {
   test(`every section title of ${path} takes a single line`, async ({ page }) => {
     await page.setViewportSize(narrowPhoneViewport);

@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import ArrowLeftIcon from '#components/ArrowLeftIcon.astro';
+import giftKeychain from '#assets/gift-keychain.webp';
+import { copy } from '#source/copy.ts';
+---
+<div class="label-gift lift" data-part="label-gift">
+  <p class="label-gift-text">{copy.text.labelFactGift}</p>
+  <span aria-hidden="true" class="label-gift-arrow" data-part="gift-arrow">
+    <ArrowLeftIcon />
+  </span>
+  <Image
+    alt=""
+    class="label-gift-keychain"
+    data-part="gift-keychain"
+    height={160}
+    src={giftKeychain}
+  />
+</div>
+<style>
+  .label-gift {
+    align-items: center;
+    background: var(--label-tone-soft-purple);
+    border: 0.125rem solid var(--label-tone-purple);
+    border-radius: var(--radius-card);
+    color: var(--label-tone-ink);
+    display: flex;
+    gap: var(--space-12);
+    padding: var(--space-14) var(--space-20);
+
+    @media (--screen-from-60) {
+      grid-column: span 2;
+    }
+
+    @media (--screen-up-to-60) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .label-gift-arrow {
+    flex: none;
+    rotate: 180deg;
+    scale: 1.6;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: label-gift-point var(--duration-1200) ease-in-out infinite
+        alternate;
+    }
+  }
+
+  .label-gift-keychain {
+    display: block;
+    flex: none;
+    height: 6.5rem;
+    transform-origin: 50% 8%;
+    width: auto;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: label-gift-swing var(--duration-1500) ease-in-out infinite
+        alternate;
+    }
+  }
+
+  .label-gift-text {
+    flex: 1;
+    font-weight: 800;
+    line-height: var(--line-height-snug);
+    min-width: 0;
+  }
+
+  @keyframes label-gift-point {
+    from {
+      transform: translateX(0.25rem);
+    }
+
+    to {
+      transform: translateX(-0.25rem);
+    }
+  }
+
+  @keyframes label-gift-swing {
+    from {
+      transform: rotate(-10deg);
+    }
+
+    to {
+      transform: rotate(10deg);
+    }
+  }
+</style>

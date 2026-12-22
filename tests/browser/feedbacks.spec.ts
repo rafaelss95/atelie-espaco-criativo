@@ -4,7 +4,6 @@ import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 
 const DRAG_IN_PIXELS = 120;
 const EDGE_TOLERANCE_IN_PIXELS = 2;
-const FRAME_COUNT = 40;
 const NEARLY_ONE_ROUND = 0.999;
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
@@ -96,16 +95,20 @@ function playStateOf(carousel: Locator): Promise<string | undefined> {
 }
 
 function stepsOf(carousel: Locator): Promise<number[]> {
-  return trackOf(carousel).evaluate(async (track, count) => {
-    const places: number[] = [];
-    while (places.length < count) {
-      await new Promise((resolve) => {
-        requestAnimationFrame(resolve);
-      });
-      places.push(track.getBoundingClientRect().left);
-    }
-    return places.slice(1).map((place, index) => (places[index] ?? 0) - place);
-  }, FRAME_COUNT);
+  return trackOf(carousel).evaluate(
+    async (track, { frames, steps }) => {
+      const places: number[] = [];
+      for (let frame = 0; frame <= frames * steps; frame += 1) {
+        await new Promise((resolve) => {
+          requestAnimationFrame(resolve);
+        });
+        places.push(track.getBoundingClientRect().left);
+      }
+      const stops = places.filter((_place, index) => index % frames === 0);
+      return stops.slice(1).map((stop, index) => (stops[index] ?? 0) - stop);
+    },
+    { frames: 10, steps: 5 },
+  );
 }
 
 function trackOf(carousel: Locator): Locator {

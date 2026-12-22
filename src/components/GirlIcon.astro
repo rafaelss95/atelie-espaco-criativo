@@ -1,4 +1,11 @@
-<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+---
+import type { IconSize } from '#source/icon-size.ts';
+
+type Properties = { size?: IconSize };
+
+const { size } = Astro.props as Properties;
+---
+<svg aria-hidden="true" class="icon" data-size={size} viewBox="0 0 24 24">
   <circle
     cx="12"
     cy="8"

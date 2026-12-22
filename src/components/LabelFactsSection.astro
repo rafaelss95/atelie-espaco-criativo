@@ -1,13 +1,12 @@
 ---
-import KeychainIcon from '#components/KeychainIcon.astro';
+import GirlIcon from '#components/GirlIcon.astro';
+import LabelGift from '#components/LabelGift.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import LabelSizes from '#components/LabelSizes.astro';
-import PersonalizeStepIcon from '#components/PersonalizeStepIcon.astro';
 import ProcessStep from '#components/ProcessStep.astro';
 import ProcessSteps from '#components/ProcessSteps.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import StoryBookIcon from '#components/StoryBookIcon.astro';
 import { copy } from '#source/copy.ts';
 import { IconSize } from '#source/icon-size.ts';
 import { SchoolLabelTone } from '#source/school-label-tone.ts';
@@ -35,23 +34,10 @@ const { sizesId } = Astro.props as Properties;
         title={copy.text.labelFactPersonalization}
         tone={SchoolLabelTone.TEAL}
       >
-        <PersonalizeStepIcon slot="icon" />
+        <GirlIcon size={IconSize.EXTRA} slot="icon" />
         {copy.text.labelFactPersonalizationDetail}
       </ProcessStep>
-      <ProcessStep
-        title={copy.text.labelFactTheme}
-        tone={SchoolLabelTone.YELLOW}
-      >
-        <StoryBookIcon size={IconSize.EXTRA} slot="icon" />
-        {copy.text.labelFactThemeDetail}
-      </ProcessStep>
-      <ProcessStep
-        title={copy.text.labelFactGift}
-        tone={SchoolLabelTone.PURPLE}
-      >
-        <KeychainIcon size={IconSize.EXTRA} slot="icon" />
-        {copy.text.labelFactGiftDetail}
-      </ProcessStep>
+      <LabelGift />
     </ProcessSteps>
     <div class="label-facts-section-sizes" id={sizesId}>
       <h3 class="label-facts-section-subheading">
@@ -76,7 +62,7 @@ const { sizesId } = Astro.props as Properties;
   .label-facts-section-subheading {
     color: var(--color-heading);
     font-family: var(--font-display);
-    font-size: var(--font-size-26);
+    font-size: var(--font-size-22);
     font-weight: 400;
     line-height: var(--line-height-flat);
     text-transform: uppercase;
