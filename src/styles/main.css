@@ -50,7 +50,7 @@ a {
 }
 
 body {
-  background: var(--color-background-wash);
+  background: linear-gradient(var(--paper-line) 0.09375rem, transparent 0.09375rem) 0 0 / 2.75rem 2.75rem, linear-gradient(90deg, var(--paper-line) 0.09375rem, transparent 0.09375rem) 0 0 / 2.75rem 2.75rem, var(--color-background);
   height: 100dvh;
   overflow: hidden;
 }

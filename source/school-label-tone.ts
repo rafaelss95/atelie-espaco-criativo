@@ -1,6 +1,6 @@
 export enum SchoolLabelTone {
+  GREEN = 'green',
   PINK = 'pink',
-  PURPLE = 'purple',
   TEAL = 'teal',
   YELLOW = 'yellow',
 }
