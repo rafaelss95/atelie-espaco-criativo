@@ -130,10 +130,15 @@ function enterHost(shop: Shop, event: PointerEvent): void {
     return;
   }
   state.tooltipHost = host;
+  layerOf(host).append(pageTooltip);
   pageTooltip.textContent = text;
   pageTooltip.hidden = false;
   placePageTooltip(shop);
   showTooltipElement(pageTooltip);
+}
+
+function layerOf(host: HTMLElement): HTMLElement {
+  return host.closest('dialog') ?? document.body;
 }
 
 function leaveHost(shop: Shop, event: PointerEvent): void {

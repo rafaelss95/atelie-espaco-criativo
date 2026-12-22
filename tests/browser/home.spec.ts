@@ -37,7 +37,7 @@ for (const theme of Object.values(ThemeName)) {
 test('the cards share one lift under the pointer @mouse', async ({ page }) => {
   await page.goto('/');
   const steps = page.getByRole('region', { name: copy.text.howWeFulfillOrdersHeading });
-  const kits = page.getByRole('region', { name: copy.text.labelKitsHeading });
+  const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
   await expectLift(kits.getByRole('link').first());
   await expect(steps.getByRole('article')).toHaveCount(processSteps.length);
   for (const card of await steps.getByRole('article').all()) {

@@ -11,9 +11,9 @@ import {
   schoolLabelPrice,
 } from '#source/school-label-price.ts';
 
-type Properties = { label: SchoolLabel };
+type Properties = { isFirst?: boolean; label: SchoolLabel };
 
-const { label } = Astro.props as Properties;
+const { isFirst = false, label } = Astro.props as Properties;
 const originalPrice = schoolLabelOriginalPrice(label);
 const total = stickerCount(label);
 ---
@@ -26,7 +26,7 @@ const total = stickerCount(label);
   <strong class="school-label-link-name">{shortLabelName(label.name)}</strong>
   <span class="school-label-link-picture">
     <SchoolLabelPicture
-      isFirst={false}
+      isFirst={isFirst}
       label={label}
       sizes="(width > 45rem) 18rem, 50vw"
     />
@@ -89,7 +89,7 @@ const total = stickerCount(label);
 
   .school-label-link-picture {
     align-items: center;
-    aspect-ratio: 1 / 1.05;
+    aspect-ratio: var(--label-picture-ratio);
     background: var(--label-tone-soft);
     display: flex;
     overflow: hidden;
@@ -106,9 +106,26 @@ const total = stickerCount(label);
     font-weight: 800;
   }
 
+  .school-label-link:active {
+    @media (hover: none) and (prefers-reduced-motion: no-preference) {
+      --label-picture-scale: 1.08;
+    }
+  }
+
+  .school-label-link:hover {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      --label-picture-scale: 1.08;
+    }
+  }
+
   .school-label-link[data-tone='pink'] {
     --label-tone: var(--label-tone-pink);
     --label-tone-soft: var(--label-tone-soft-pink);
+  }
+
+  .school-label-link[data-tone='purple'] {
+    --label-tone: var(--label-tone-purple);
+    --label-tone-soft: var(--label-tone-soft-purple);
   }
 
   .school-label-link[data-tone='teal'] {

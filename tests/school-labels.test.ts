@@ -3,7 +3,6 @@ import { itemTitle, stickerCount, stickerSizeCount } from '#source/school-label-
 import {
   choicePrices,
   choiceText,
-  kitPriceFrom,
   schoolLabelOriginalPrice,
   schoolLabelPrice,
 } from '#source/school-label-price.ts';
@@ -23,6 +22,12 @@ test('the school labels keep the prices of the catalog', async () => {
     'kit-ideal': 'R$ 43,90',
     'kit-maternal': 'R$ 34,90',
   });
+});
+
+test('labels in the same category never share a color', async () => {
+  const labels = await activeSchoolLabels();
+  const colors = labels.map(({ category, tone }) => `${category} ${tone}`);
+  expect(new Set(colors).size).toBe(colors.length);
 });
 
 test('every label crosses out the price it had before', async () => {
@@ -68,10 +73,6 @@ test('a kit lists the three sizes and a keychain lists none', async () => {
   const labels = await activeSchoolLabels();
   const sizeCounts = labels.map((label) => [label.slug, stickerSizeCount(label)]);
   expect(Object.fromEntries(sizeCounts)).toMatchObject({ chaveiro: 0, 'kit-ideal': 3 });
-});
-
-test('the home page starts at the price of the cheapest kit', async () => {
-  expect(kitPriceFrom(await activeSchoolLabels())).toBe('A partir de R$ 32,90');
 });
 
 test('only a kit adds up its labels, without the keychain', async () => {

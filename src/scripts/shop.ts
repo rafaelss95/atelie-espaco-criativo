@@ -12,9 +12,11 @@ import { startEventDates } from '#shop/shop-event-dates.ts';
 import { startFaq } from '#shop/shop-faq.ts';
 import { hydrateFeedbacks } from '#shop/shop-feedbacks.ts';
 import { startFloats } from '#shop/shop-floats.ts';
+import { startKitCarousel } from '#shop/shop-kit-carousel.ts';
 import { startWhatsAppLinks } from '#shop/shop-links.ts';
 import { startNavigation } from '#shop/shop-navigation.ts';
 import { refreshOrderLinks } from '#shop/shop-order-text.ts';
+import { startOverlays } from '#shop/shop-overlays.ts';
 import { syncPriceOffers } from '#shop/shop-price-offers.ts';
 import { hydrateProductPage, startProductGallery } from '#shop/shop-product-page.ts';
 import { hydrateCatalogProducts } from '#shop/shop-products.ts';
@@ -85,6 +87,8 @@ function startPage(signal: AbortSignal): void {
     startProductGallery,
     startFloats,
     startFaq,
+    startKitCarousel,
+    startOverlays,
   ]) {
     start(shop);
   }

@@ -1,0 +1,152 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { SchoolChildSide } from '#source/school-child-side.ts';
+
+type Properties = { picture: ImageMetadata; side: SchoolChildSide };
+
+const { picture, side } = Astro.props as Properties;
+---
+<div class="school-child" data-side={side}>
+  <div class="school-child-peek">
+    <Image alt="" class="school-child-picture" loading="eager" src={picture} />
+  </div>
+</div>
+<style>
+  .school-child {
+    pointer-events: none;
+    position: absolute;
+    transform-origin: 50% 100%;
+
+    @media (--screen-from-45) {
+      bottom: -7rem;
+      height: 19.375rem;
+    }
+
+    @media (--small-screen) {
+      bottom: -4.125rem;
+      height: 12rem;
+    }
+  }
+
+  .school-child-peek {
+    height: 100%;
+    transform-origin: 50% 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: school-child-peek var(--duration-6000) var(--child-delay)
+        ease-in-out infinite;
+    }
+  }
+
+  .school-child-picture {
+    display: block;
+    height: 100%;
+    transform-origin: 50% 100%;
+    width: auto;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--child-hop-name) var(--duration-500) ease-out;
+    }
+  }
+
+  .school-child[data-side='left'] {
+    --child-delay: var(--duration-2100);
+    --child-direction: 1;
+    rotate: 20deg;
+
+    @media (--screen-from-45) {
+      left: min(-1.625rem, 40vw - 25.25rem);
+    }
+
+    @media (--small-screen) {
+      left: min(-3.625rem, 40vw - 13.375rem);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: school-child-enter var(--duration-1500) var(--duration-300)
+        ease-out both;
+    }
+  }
+
+  .school-child[data-side='right'] {
+    --child-delay: var(--duration-3300);
+    --child-direction: -1;
+    rotate: -20deg;
+
+    @media (--screen-from-45) {
+      right: min(-0.625rem, 40vw - 23.75rem);
+    }
+
+    @media (--small-screen) {
+      right: min(-2.625rem, 40vw - 12.375rem);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: school-child-enter var(--duration-1500) var(--duration-550)
+        ease-out both;
+    }
+  }
+
+  @keyframes school-child-enter {
+    0% {
+      transform: translateX(calc(var(--child-direction) * -130%));
+    }
+
+    40% {
+      transform: translateX(calc(var(--child-direction) * -40%));
+    }
+
+    58% {
+      transform: translateX(calc(var(--child-direction) * -52%));
+    }
+
+    85% {
+      transform: translateX(calc(var(--child-direction) * 5%));
+    }
+
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes school-child-hop {
+    40% {
+      transform: translateY(-1rem) rotate(3deg);
+    }
+  }
+
+  @keyframes school-child-peek {
+    0%,
+    50%,
+    100% {
+      transform: none;
+    }
+
+    10%,
+    30% {
+      transform: translateX(calc(var(--child-direction) * 0.375rem))
+        rotate(calc(var(--child-direction) * 7deg));
+    }
+
+    20%,
+    40% {
+      transform: rotate(calc(var(--child-direction) * -4deg));
+    }
+
+    64%,
+    70% {
+      transform: translateX(calc(var(--child-direction) * -46%))
+        rotate(calc(var(--child-direction) * -8deg));
+    }
+
+    82% {
+      transform: translateX(calc(var(--child-direction) * 7%))
+        rotate(calc(var(--child-direction) * 6deg));
+    }
+
+    90% {
+      transform: rotate(calc(var(--child-direction) * -2deg));
+    }
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import Price from '#components/Price.astro';
+import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro';
+import type { SchoolLabel } from '#source/school-labels.ts';
+import { schoolLabelTotal } from '#source/copy.ts';
+import { stickerCount } from '#source/school-label-count.ts';
+import { schoolLabelPrice } from '#source/school-label-price.ts';
+
+type Properties = { label: SchoolLabel };
+
+const { label } = Astro.props as Properties;
+const total = stickerCount(label);
+---
+<div class="school-label-summary" data-part="school-label-summary">
+  <p class="school-label-summary-price">
+    <SchoolLabelOriginalPrice label={label} />
+    {label.priceLabel}
+    <strong class="school-label-summary-amount">
+      <Price amount={schoolLabelPrice(label)} />
+    </strong>
+  </p>
+  {total > 0 && (
+    <strong class="school-label-summary-total">
+      {schoolLabelTotal(total)}
+    </strong>
+  )}
+</div>
+<style>
+  .school-label-summary {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-10) var(--space-16);
+    justify-content: space-between;
+
+    @media (--screen-from-60) {
+      border-bottom: 0.0625rem solid var(--color-border);
+      padding: 0 0 var(--space-14);
+    }
+
+    @media (--screen-up-to-60) {
+      background: var(--color-surface);
+      border: 0.125rem solid var(--color-border);
+      border-radius: var(--radius-18);
+      order: 2;
+      padding: var(--space-14) var(--space-16);
+    }
+  }
+
+  .school-label-summary-amount {
+    --price-color: var(--color-accent);
+    font-size: var(--font-size-34);
+    font-weight: 900;
+    line-height: var(--line-height-flat);
+  }
+
+  .school-label-summary-price {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-8);
+  }
+
+  .school-label-summary-total {
+    font-size: var(--font-size-18);
+    font-weight: 900;
+  }
+</style>

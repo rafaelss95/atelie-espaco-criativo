@@ -1,71 +1,64 @@
 ---
 import type { SchoolLabel } from '#source/school-labels.ts';
 import ChoicePrice from '#components/ChoicePrice.astro';
-import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
-import { schoolLabelTotal } from '#source/copy.ts';
+import KeychainIcon from '#components/KeychainIcon.astro';
+import ShowLabelSizes from '#components/ShowLabelSizes.astro';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
+import { isStickerSize } from '#source/school-label-count.ts';
 import { choicePrices } from '#source/school-label-price.ts';
-import {
-  isStickerSize,
-  itemTitle,
-  stickerCount,
-} from '#source/school-label-count.ts';
 
-type Properties = {
-  heading: string;
-  isFirst?: boolean;
-  label: SchoolLabel;
-  pictureSizes: string;
-};
+type Properties = { label: SchoolLabel };
 
-const {
-  heading,
-  isFirst = false,
-  label,
-  pictureSizes,
-} = Astro.props as Properties;
+const { label } = Astro.props as Properties;
+const isKit = label.category === SchoolLabelCategory.KIT;
+const details = label.items.filter((item) => !isStickerSize(item));
 const pricedChoices = label.options.flatMap(({ choices }) =>
   choices.flatMap((choice) => {
     const prices = choicePrices(choice);
     return prices == null ? [] : [{ label: choice.label, prices }];
   }),
 );
-const total = stickerCount(label);
+const sizes = label.items.filter((item) => isStickerSize(item));
 ---
 <div
   class="school-label-facts"
   data-part="school-label-facts"
   data-tone={label.tone}
 >
-  <strong class="school-label-facts-heading">{heading}</strong>
-  <div class="school-label-facts-picture">
-    <SchoolLabelPicture isFirst={isFirst} label={label} sizes={pictureSizes} />
-  </div>
-  {label.material != null && (
-    <p class="school-label-facts-material" data-part="school-label-material">
-      <strong>{label.material}</strong>
-      {label.materialUse != null && <span>{label.materialUse}</span>}
-    </p>
+  <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
+  {sizes.length > 0 && (
+    <ul class="school-label-facts-sizes">
+      {sizes.map(({ count, title }) => (
+        <li class="school-label-facts-size">
+          <strong class="school-label-facts-count">{count}</strong> {title}
+        </li>
+      ))}
+    </ul>
   )}
-  {total > 0 && (
-    <strong class="school-label-facts-total">{schoolLabelTotal(total)}</strong>
-  )}
-  <ul class="school-label-facts-list">
-    {label.items.map((item) => (
-      <li class="school-label-facts-item">
-        {item.mark != null && !isStickerSize(item) && (
-          <span aria-hidden="true" class="school-label-facts-mark">
-            {item.mark}
-          </span>
-        )}
-        <span class="school-label-facts-copy">
-          <span class="school-label-facts-title">{itemTitle(item)}</span>
-          {item.size != null && (
-            <span class="school-label-facts-size">{item.size}</span>
+  {details.length > 0 && (
+    <ul class="school-label-facts-details">
+      {details.map(({ mark, size, title }) => (
+        <li class="school-label-facts-detail">
+          {isKit && (
+            <span aria-hidden="true" class="school-label-facts-gift">
+              <KeychainIcon />
+            </span>
           )}
-        </span>
-      </li>
-    ))}
-  </ul>
+          {mark != null && (
+            <span aria-hidden="true" class="school-label-facts-mark">
+              {mark}
+            </span>
+          )}
+          <span>
+            <strong>{title}</strong>{' '}
+            {size != null && (
+              <span class="school-label-facts-note">{size}</span>
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )}
   {pricedChoices.length > 0 && (
     <ul class="school-label-facts-prices">
       {pricedChoices.map(({ label: text, prices }) => (
@@ -75,27 +68,62 @@ const total = stickerCount(label);
       ))}
     </ul>
   )}
+  {sizes.length > 0 && (
+    <div class="school-label-facts-link">
+      <ShowLabelSizes />
+    </div>
+  )}
 </div>
 <style>
   .school-label-facts {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
+    background: var(--color-surface);
+    border: 0.125rem solid var(--label-tone);
+    border-radius: var(--radius-18);
     min-width: 0;
-    text-align: start;
+    overflow: hidden;
+
+    @media (--screen-up-to-60) {
+      order: 3;
+    }
   }
 
-  .school-label-facts-copy {
-    align-items: baseline;
+  .school-label-facts-count {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--font-size-34);
+    font-weight: 400;
+    line-height: var(--line-height-flat);
+  }
+
+  .school-label-facts-detail {
+    align-items: center;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-8);
-    min-width: 0;
+    gap: var(--space-12);
+    line-height: var(--line-height-snug);
+  }
+
+  .school-label-facts-details {
+    display: grid;
+    gap: var(--space-10);
+    padding: var(--space-12);
+  }
+
+  .school-label-facts-gift {
+    align-items: center;
+    background: var(--label-tone);
+    border-radius: 50%;
+    color: var(--label-tone-ink);
+    display: inline-flex;
+    flex: none;
+    height: 2.75rem;
+    justify-content: center;
+    width: 2.75rem;
   }
 
   .school-label-facts-heading {
     background: var(--label-tone);
     color: var(--label-tone-ink);
+    display: block;
     font-family: var(--font-display);
     font-size: var(--font-size-26);
     font-weight: 400;
@@ -105,18 +133,9 @@ const total = stickerCount(label);
     text-transform: uppercase;
   }
 
-  .school-label-facts-item {
-    align-items: center;
-    display: flex;
-    gap: var(--space-10);
-  }
-
-  .school-label-facts-list {
-    align-content: start;
-    display: grid;
-    flex: 1;
-    gap: var(--space-8);
-    padding: var(--space-10) var(--space-12);
+  .school-label-facts-link {
+    padding: 0 var(--space-12) var(--space-4);
+    text-align: center;
   }
 
   .school-label-facts-mark {
@@ -133,19 +152,9 @@ const total = stickerCount(label);
     width: 1.75rem;
   }
 
-  .school-label-facts-material {
-    background: var(--color-surface-rose);
-    display: grid;
+  .school-label-facts-note {
+    color: var(--color-text-muted);
     font-size: var(--font-size-14);
-    line-height: var(--line-height-snug);
-    padding: var(--space-8) var(--space-12);
-    text-align: center;
-  }
-
-  .school-label-facts-picture {
-    margin-inline: auto;
-    max-width: 44rem;
-    width: 100%;
   }
 
   .school-label-facts-prices {
@@ -158,32 +167,42 @@ const total = stickerCount(label);
   }
 
   .school-label-facts-size {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-13);
+    background: var(--label-tone-soft);
+    border-radius: var(--radius-12);
+    color: var(--label-tone-ink);
+    display: grid;
+    font-size: var(--font-size-14);
     font-weight: 700;
-  }
-
-  .school-label-facts-title {
-    font-weight: 800;
+    gap: var(--space-4);
     line-height: var(--line-height-snug);
+    padding: var(--space-12) var(--space-6);
+    text-align: center;
   }
 
-  .school-label-facts-total {
-    color: var(--color-text);
-    font-size: var(--font-size-18);
-    font-weight: 900;
+  .school-label-facts-sizes {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding: var(--space-12) var(--space-12) 0;
   }
 
   .school-label-facts[data-tone='pink'] {
     --label-tone: var(--label-tone-pink);
+    --label-tone-soft: var(--label-tone-soft-pink);
+  }
+
+  .school-label-facts[data-tone='purple'] {
+    --label-tone: var(--label-tone-purple);
+    --label-tone-soft: var(--label-tone-soft-purple);
   }
 
   .school-label-facts[data-tone='teal'] {
     --label-tone: var(--label-tone-teal);
+    --label-tone-soft: var(--label-tone-soft-teal);
   }
 
   .school-label-facts[data-tone='yellow'] {
     --label-tone: var(--label-tone-yellow);
+    --label-tone-soft: var(--label-tone-soft-yellow);
   }
 </style>

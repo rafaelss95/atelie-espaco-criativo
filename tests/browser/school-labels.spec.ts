@@ -12,9 +12,11 @@ import { pickupSentence } from '#source/store';
 import { boxOf, screenOf } from '#tests/browser/helpers/boxes';
 import { addToCart, cartOpener, closeCart, openCart } from '#tests/browser/helpers/cart';
 import { reachableLink } from '#tests/browser/helpers/navigation';
+import { desktopViewport } from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';
+const EDGE_IN_PIXELS = 2;
 const KIT_CARD_NAME = 'Kit Básico';
 const KIT_NAME = 'Kit 1 - Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
@@ -81,8 +83,11 @@ test('a card says little and the page of the label says it all', async ({ page }
     await expect(card).not.toContainText(text);
   }
   await card.click();
+  await expect(page.locator('[data-part="school-label-summary"]')).toContainText(
+    '53 etiquetas no total',
+  );
   const facts = page.locator('[data-part="school-label-facts"]');
-  for (const text of ['53 etiquetas no total', ...details]) {
+  for (const text of details) {
     await expect(facts).toContainText(text);
   }
 });
@@ -176,14 +181,50 @@ test('the questions tell the payment and the delivery and a label does not ask',
   await expect(page.locator('[data-part="product-form"]').getByRole('radio')).toHaveCount(0);
 });
 
-test('a label leads to the sizes instead of repeating them', async ({ page }) => {
+test('a label opens the sizes without leaving the page @safari', async ({ page }) => {
   await page.goto(KIT_PATH);
   const main = page.getByRole('main');
-  await expect(main).not.toContainText('6x8 cm');
-  await main.getByRole('link', { name: copy.text.labelSizesLink }).click();
-  await expect(
-    page.getByRole('heading', { exact: true, name: copy.text.labelSizesNavigationLabel }),
-  ).toBeInViewport();
+  const opener = main.getByRole('button', { name: copy.text.labelSizesLink });
+  const dialog = page.getByRole('dialog', { name: copy.text.labelSizesDialogTitle });
+  await expect(dialog).toBeHidden();
+  await opener.click();
+  await expect(dialog).toContainText('6x8 cm');
+  await expect(page).toHaveURL(KIT_PATH);
+  await dialog.getByRole('button', { name: copy.text.closeButton }).click();
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test('the sizes close with the keyboard and with a click outside', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const opener = page.getByRole('button', { name: copy.text.labelSizesLink });
+  const dialog = page.getByRole('dialog', { name: copy.text.labelSizesDialogTitle });
+  await opener.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await opener.click();
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(EDGE_IN_PIXELS, EDGE_IN_PIXELS);
+  await expect(dialog).toBeHidden();
+});
+
+test('the picture of a label opens in full', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
+  const overlay = page.getByRole('dialog', { name: KIT_NAME });
+  await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press('Escape');
+  await expect(overlay).toBeHidden();
+});
+
+test('the price of a label comes at the top of the order card', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(KIT_PATH);
+  const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
+  const form = await boxOf(page.locator('[data-part="product-form"]'));
+  expect(summary.x).toBe(form.x);
+  expect(summary.y).toBeLessThan(form.y);
 });
 
 test('the navigation marks the page of the school labels', async ({ page }) => {

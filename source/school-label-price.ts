@@ -1,7 +1,6 @@
 import type { SchoolLabel, SchoolLabelChoice } from '#source/school-labels.ts';
 import { currencyAmount, startingPrice } from '#source/copy.ts';
 import { formatReaisDigits } from '#source/product-pricing.ts';
-import { SchoolLabelCategory } from '#source/school-label-category.ts';
 
 export function choicePrices({
   originalPriceInReais,
@@ -23,12 +22,6 @@ export function choiceText(choice: SchoolLabelChoice): string {
 
 export function hasPricedChoice(options: SchoolLabel['options']): boolean {
   return options.some(({ choices }) => choices.some((choice) => choice.priceInReais != null));
-}
-
-export function kitPriceFrom(labels: ReadonlyArray<SchoolLabel>): string {
-  const kits = labels.filter(({ category }) => category === SchoolLabelCategory.KIT);
-  const cheapestPrice = Math.min(...kits.map(({ priceInReais }) => priceInReais));
-  return startingPrice(priceText(cheapestPrice));
 }
 
 export function schoolLabelOriginalPrice({ originalPriceInReais }: SchoolLabel): string | null {

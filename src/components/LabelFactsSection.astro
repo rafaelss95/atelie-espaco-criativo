@@ -3,9 +3,7 @@ import LabelIcon from '#components/LabelIcon.astro';
 import LabelSizes from '#components/LabelSizes.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import StitchedWave from '#components/StitchedWave.astro';
 import { copy } from '#source/copy.ts';
-import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
 
 type Properties = { sizesId?: string };
 
@@ -18,20 +16,26 @@ const facts = [
 ];
 ---
 <Section ariaLabel={copy.text.labelFactsHeading}>
-  <StitchedWave tone={StitchedWaveTone.TEAL} />
   <SectionHeading
     heading={copy.text.labelFactsHeading}
     icon={LabelIcon}
     label={copy.text.labelFactsPill}
   />
   <div class="label-facts-section-body">
-    <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
-    <ul class="label-facts-section-list">
-      {facts.map((fact) => (
-        <li>{fact}</li>
-      ))}
-    </ul>
-    <LabelSizes id={sizesId} />
+    <div class="label-facts-section-card">
+      <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
+      <ul class="label-facts-section-list">
+        {facts.map((fact) => (
+          <li>{fact}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="label-facts-section-sizes" id={sizesId}>
+      <h3 class="label-facts-section-subheading">
+        {copy.text.labelSizesNavigationLabel}
+      </h3>
+      <LabelSizes />
+    </div>
   </div>
 </Section>
 <style>
@@ -39,7 +43,16 @@ const facts = [
     display: flex;
     flex-direction: column;
     gap: var(--space-20);
-    padding: 0 0 var(--space-68);
+  }
+
+  .label-facts-section-card {
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    display: grid;
+    gap: var(--space-16);
+    padding: var(--space-20);
   }
 
   .label-facts-section-lead {
@@ -51,5 +64,19 @@ const facts = [
     gap: var(--space-8);
     list-style: disc;
     padding: 0 0 0 var(--space-20);
+  }
+
+  .label-facts-section-sizes {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .label-facts-section-subheading {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: var(--font-size-26);
+    font-weight: 400;
+    line-height: var(--line-height-flat);
+    text-transform: uppercase;
   }
 </style>

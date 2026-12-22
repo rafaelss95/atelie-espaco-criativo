@@ -6,12 +6,12 @@ const EDGE_TOLERANCE_IN_PIXELS = 2;
 const FADE_IN_MILLISECONDS = 400;
 const FIRST_REST_IN_MILLISECONDS = 1000;
 const POINTER_QUERY = '(hover: hover)';
-const REST_IN_MILLISECONDS = 3000;
+const REST_IN_MILLISECONDS = 2200;
 
-export function startCarousel(shop: Shop, carousel: HTMLElement): void {
+export function startCarousel(shop: Shop, carousel: HTMLElement, onPass?: () => void): void {
   const { signal } = shop;
   let isPassing = false;
-  let nextAt = 0;
+  let nextAt = Date.now() + REST_IN_MILLISECONDS;
   const rest = (): void => {
     nextAt = Date.now() + REST_IN_MILLISECONDS;
   };
@@ -21,6 +21,7 @@ export function startCarousel(shop: Shop, carousel: HTMLElement): void {
   const pass = async (): Promise<void> => {
     isPassing = true;
     await showNext(carousel);
+    onPass?.();
     isPassing = false;
     rest();
   };
@@ -53,7 +54,7 @@ async function animateCards(
 
 function isHeld(carousel: HTMLElement): boolean {
   const isPointed = globalThis.matchMedia(POINTER_QUERY).matches && carousel.matches(':hover');
-  return isPointed || carousel.matches(':focus-visible');
+  return isPointed || carousel.matches(':focus-visible, :has(:focus-visible)');
 }
 
 function isOnScreen(carousel: HTMLElement): boolean {
@@ -94,7 +95,7 @@ async function showNext(carousel: HTMLElement): Promise<void> {
     : animateCards(
         carousel,
         { transform: ['translateX(0)', `translateX(${String(extra - width)}px)`] },
-        { duration: 1100, easing: 'ease-in-out' },
+        { duration: 800, easing: 'ease-in-out' },
       ));
   moveFirstToEnd(carousel);
   if (extra > 0) {

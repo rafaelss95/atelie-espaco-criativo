@@ -1,18 +1,35 @@
 :root {
+  --duration-60: 60ms;
+  --duration-110: 110ms;
   --duration-150: 150ms;
   --duration-200: 200ms;
   --duration-250: 250ms;
   --duration-300: 300ms;
   --duration-350: 350ms;
+  --duration-400: 400ms;
   --duration-450: 450ms;
+  --duration-500: 500ms;
+  --duration-550: 550ms;
   --duration-700: 700ms;
   --duration-900: 900ms;
   --duration-950: 950ms;
+  --duration-1200: 1.2s;
+  --duration-1300: 1.3s;
+  --duration-1500: 1.5s;
+  --duration-1800: 1.8s;
+  --duration-2100: 2.1s;
   --duration-2200: 2.2s;
+  --duration-2400: 2.4s;
+  --duration-2600: 2.6s;
   --duration-2800: 2.8s;
   --duration-3200: 3.2s;
+  --duration-3300: 3.3s;
+  --duration-3400: 3.4s;
   --duration-3600: 3.6s;
   --duration-3800: 3.8s;
+  --duration-4500: 4.5s;
+  --duration-6000: 6s;
+  --duration-9000: 9s;
   --font-size-11: 0.6875rem;
   --font-size-12: 0.75rem;
   --font-size-13: 0.8125rem;
@@ -27,7 +44,6 @@
   --font-size-34: 2.125rem;
   --font-size-40: 2.5rem;
   --layer-above: 2;
-  --layer-behind: -1;
   --layer-control: 5;
   --layer-dialog: 400;
   --layer-edge: 450;
@@ -75,5 +91,4 @@
   --space-28: 1.75rem;
   --space-48: 3rem;
   --space-68: 4.25rem;
-  --space-120: 7.5rem;
 }

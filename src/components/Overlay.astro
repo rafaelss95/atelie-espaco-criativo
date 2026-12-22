@@ -1,0 +1,81 @@
+---
+import IconButton from '#components/IconButton.astro';
+import { copy } from '#source/copy.ts';
+
+type Properties = { id: string; title: string };
+
+const { id, title } = Astro.props as Properties;
+const titleId = `${id}-title`;
+---
+<dialog aria-labelledby={titleId} class="overlay" data-part="overlay" id={id}>
+  <div class="overlay-body" data-part="overlay-body">
+    <div class="overlay-head">
+      <h2 class="overlay-title" id={titleId}>
+        {title}
+      </h2>
+      <IconButton
+        ariaLabel={copy.text.closeButton}
+        dataPart="overlay-close"
+        tooltip={copy.text.closeButton}
+      />
+    </div>
+    <slot />
+  </div>
+</dialog>
+<style>
+  .overlay {
+    background: var(--color-background);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-28);
+    box-shadow: var(--shadow-large);
+    color: var(--color-text);
+    inset: 0;
+    margin-inline: auto;
+    max-height: calc(100dvh - 2rem);
+    max-width: none;
+    overflow: auto;
+    padding: 0;
+    text-align: start;
+    width: min(56rem, 100vw - 2rem);
+  }
+
+  .overlay-body {
+    display: grid;
+    gap: var(--space-16);
+    padding: var(--space-20);
+  }
+
+  .overlay-head {
+    align-items: center;
+    display: flex;
+    gap: var(--space-12);
+    justify-content: space-between;
+  }
+
+  .overlay-title {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: var(--font-size-26);
+    font-weight: 400;
+    line-height: var(--line-height-flat);
+    text-transform: uppercase;
+  }
+
+  .overlay::backdrop {
+    background: var(--color-cart-backdrop);
+  }
+
+  .overlay[data-closing],
+  .overlay[data-closing]::backdrop {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-out var(--duration-200) ease both;
+    }
+  }
+
+  .overlay[open]:not([data-closing]),
+  .overlay[open]:not([data-closing])::backdrop {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-in var(--duration-300) ease;
+    }
+  }
+</style>

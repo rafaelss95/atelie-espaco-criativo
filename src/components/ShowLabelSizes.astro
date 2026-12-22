@@ -1,0 +1,29 @@
+---
+import LabelSizes from '#components/LabelSizes.astro';
+import Overlay from '#components/Overlay.astro';
+import { copy } from '#source/copy.ts';
+
+const OVERLAY_ID = 'label-sizes';
+---
+<button
+  aria-haspopup="dialog"
+  class="inline-link show-label-sizes"
+  data-overlay={OVERLAY_ID}
+  data-part="overlay-open"
+  type="button"
+>
+  {copy.text.labelSizesLink}
+</button>
+<Overlay id={OVERLAY_ID} title={copy.text.labelSizesDialogTitle}>
+  <LabelSizes />
+</Overlay>
+<style>
+  .show-label-sizes {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    display: inline-flex;
+    min-height: 2.75rem;
+    padding: 0;
+  }
+</style>

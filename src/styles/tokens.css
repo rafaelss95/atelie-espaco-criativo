@@ -36,6 +36,11 @@
   --faq-item-open-border: var(--color-rose-500);
   --feedback-card-background: var(--color-fixed-white);
   --feedback-stars-color: var(--color-gold-350);
+  --hero-field: var(--label-tone-pink);
+  --hero-grid: #f7dfe6;
+  --hero-seal: #16245c;
+  --hero-seal-ink: var(--color-neutral-100);
+  --hero-title: #16245c;
   --pill-background: var(--color-fixed-white);
   --pill-border: var(--color-border);
   --pill-color: var(--color-accent);
@@ -47,12 +52,6 @@
   --theme-color: var(--color-neutral-120);
   --theme-icon-moon-display: none;
   --theme-icon-sun-display: block;
-  --title-letter-blue: #1579a5;
-  --title-letter-green: #068052;
-  --title-letter-orange: #d64a0b;
-  --title-letter-pink: #d6246f;
-  --title-letter-purple: #9345a5;
-  --title-letter-yellow: #a86a00;
   --tooltip-background: var(--color-neutral-410);
   --tooltip-color: var(--color-neutral-130);
 }
@@ -64,6 +63,7 @@
   --cart-empty-color: var(--color-text-muted);
   --cart-footer-background: var(--color-background);
   --cart-panel-width: min(27.5rem, calc(100vw - 3.25rem));
+  --child-hop-name: none;
   --color-accent-baptism: var(--color-gold-310);
   --color-accent-boys: var(--color-sky-250);
   --color-accent-girls: var(--color-rose-460);
@@ -148,9 +148,13 @@
   --font-display: 'Modak', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
   --font-text: 'Nunito', 'Trebuchet MS', -apple-system, BlinkMacSystemFont, sans-serif;
   --header-offset: 0rem;
+  --label-picture-ratio: 1 / 1.05;
+  --label-picture-scale: 1;
   --label-tone-ink: var(--color-neutral-370);
   --label-tone-pink: #ff6fae;
+  --label-tone-purple: #c998cc;
   --label-tone-soft-pink: #ffe1eb;
+  --label-tone-soft-purple: #f4e4f5;
   --label-tone-soft-teal: #d3f6f1;
   --label-tone-soft-yellow: #fff0bc;
   --label-tone-teal: #2fdccf;
@@ -175,13 +179,19 @@
   --radius-card: 1.5rem;
   --reveal-delay: 0ms;
   --scroll-tail-adjust: 0rem;
+  --title-letter-blue: #7cc8de;
+  --title-letter-green: #089161;
+  --title-letter-orange: #fb6722;
+  --title-letter-pink: #fa69a2;
+  --title-letter-purple: var(--label-tone-purple);
+  --title-letter-yellow: #fcc40a;
 
   @media (--large-screen) {
-    --header-height: 4.75rem;
+    --header-height: 4.25rem;
   }
 
   @media (--medium-screen) {
-    --header-height: 4.25rem;
+    --header-height: 3.75rem;
   }
 }
 
@@ -223,6 +233,11 @@
   --faq-item-open-border: var(--color-rose-370);
   --feedback-card-background: var(--color-surface);
   --feedback-stars-color: #ffab00;
+  --hero-field: #b03a72;
+  --hero-grid: #2e2027;
+  --hero-seal: #fff;
+  --hero-seal-ink: #16245c;
+  --hero-title: #fff;
   --pill-background: var(--color-pill);
   --pill-border: var(--color-border-accent-soft);
   --pill-color: var(--color-rose-370);
@@ -234,12 +249,6 @@
   --theme-color: #24161c;
   --theme-icon-moon-display: block;
   --theme-icon-sun-display: none;
-  --title-letter-blue: #7cc9de;
-  --title-letter-green: #3ccf95;
-  --title-letter-orange: #ff8a4a;
-  --title-letter-pink: #ff7ab0;
-  --title-letter-purple: #d5a5dc;
-  --title-letter-yellow: #fbc40b;
   --tooltip-background: var(--color-neutral-130);
   --tooltip-color: var(--color-neutral-410);
   color-scheme: dark;

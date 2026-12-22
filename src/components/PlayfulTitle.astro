@@ -1,56 +1,207 @@
 ---
+import { backToSchoolWords } from '#source/back-to-school-letters.ts';
+
 type Properties = { text: string };
 
 const { text } = Astro.props as Properties;
-const words = text.split(' ');
+const [, link] = text.split(' ');
 ---
-<h1 aria-label={text} class="playful-title">
-  {words.map((word) => (
-    <>
-      <span aria-hidden="true" class="playful-title-word">
-        {[...word].map((letter) => (
-          <span class="playful-title-letter">{letter}</span>
-        ))}
-      </span>{' '}
-    </>
+<div aria-label={text} class="playful-title" role="img">
+  {backToSchoolWords.map(({ height, paths, width }, wordIndex) => (
+    <svg
+      aria-hidden="true"
+      class="playful-title-word"
+      viewBox={`0 0 ${String(width)} ${String(height)}`}
+    >
+      {paths.map((path, index) => (
+        <path
+          class="playful-title-letter"
+          d={path}
+          data-letter={wordIndex * paths.length + index}
+        />
+      ))}
+    </svg>
   ))}
-</h1>
+  <span aria-hidden="true" class="playful-title-seal">
+    {link}
+  </span>
+</div>
 <style>
   .playful-title {
-    font-family: var(--font-display);
-    font-size: clamp(min(3rem, 11.75vw), 5.4vw, 4.75rem);
-    font-weight: 400;
+    display: flex;
+    justify-content: center;
+    padding: var(--space-8) 0 0;
+    position: relative;
+    z-index: var(--layer-above);
+
+    @media (--screen-from-45) {
+      gap: min(6vw, 4.5rem);
+    }
+
+    @media (--small-screen) {
+      align-items: center;
+      flex-direction: column;
+      gap: min(5vw, 2rem);
+    }
+  }
+
+  .playful-title-letter {
+    --letter-jump-delay: calc(
+      var(--duration-1800) + var(--letter-index) * var(--duration-110)
+    );
+    --letter-pop-delay: calc(var(--letter-index) * var(--duration-60));
+    transform-box: fill-box;
+    transform-origin: center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation:
+        playful-title-pop var(--duration-450) var(--letter-pop-delay) both,
+        playful-title-jump var(--duration-4500) var(--letter-jump-delay)
+          ease-in-out infinite;
+    }
+  }
+
+  .playful-title-letter[data-letter='0'] {
+    --letter-index: 0;
+    fill: var(--title-letter-purple);
+  }
+
+  .playful-title-letter[data-letter='1'] {
+    --letter-index: 1;
+    fill: var(--title-letter-yellow);
+  }
+
+  .playful-title-letter[data-letter='2'] {
+    --letter-index: 2;
+    fill: var(--title-letter-orange);
+  }
+
+  .playful-title-letter[data-letter='3'] {
+    --letter-index: 3;
+    fill: var(--title-letter-pink);
+  }
+
+  .playful-title-letter[data-letter='4'] {
+    --letter-index: 4;
+    fill: var(--title-letter-green);
+  }
+
+  .playful-title-letter[data-letter='5'] {
+    --letter-index: 5;
+    fill: var(--title-letter-pink);
+  }
+
+  .playful-title-letter[data-letter='6'] {
+    --letter-index: 6;
+    fill: var(--title-letter-green);
+  }
+
+  .playful-title-letter[data-letter='7'] {
+    --letter-index: 7;
+    fill: var(--title-letter-blue);
+  }
+
+  .playful-title-letter[data-letter='8'] {
+    --letter-index: 8;
+    fill: var(--title-letter-purple);
+  }
+
+  .playful-title-letter[data-letter='9'] {
+    --letter-index: 9;
+    fill: var(--title-letter-yellow);
+  }
+
+  .playful-title-seal {
+    background: var(--hero-seal);
+    border-radius: 48% 52% 50% 50%;
+    color: var(--hero-seal-ink);
+    font-family: var(--font-text);
+    font-weight: 800;
+    left: 50%;
     line-height: var(--line-height-flat);
-    text-transform: uppercase;
-  }
+    padding: var(--space-10) var(--space-14) var(--space-12);
+    position: absolute;
+    rotate: -8deg;
+    top: 50%;
+    z-index: var(--layer-raised);
 
-  .playful-title-letter:nth-child(6n + 1) {
-    color: var(--title-letter-purple);
-  }
+    @media (--screen-from-45) {
+      font-size: min(3.1vw, 2.3rem);
+      translate: -50% -50%;
+    }
 
-  .playful-title-letter:nth-child(6n + 2) {
-    color: var(--title-letter-yellow);
-  }
+    @media (--small-screen) {
+      font-size: min(6.6vw, 2.5rem);
+      translate: -58% -50%;
+    }
 
-  .playful-title-letter:nth-child(6n + 3) {
-    color: var(--title-letter-orange);
-  }
-
-  .playful-title-letter:nth-child(6n + 4) {
-    color: var(--title-letter-pink);
-  }
-
-  .playful-title-letter:nth-child(6n + 5) {
-    color: var(--title-letter-green);
-  }
-
-  .playful-title-letter:nth-child(6n) {
-    color: var(--title-letter-blue);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: playful-title-wiggle var(--duration-4500) var(--duration-1200)
+        ease-in-out infinite;
+    }
   }
 
   .playful-title-word {
-    display: inline-block;
-    max-width: 100%;
-    overflow-wrap: anywhere;
+    display: block;
+    overflow: visible;
+    width: auto;
+
+    @media (--screen-from-45) {
+      height: min(7.5vw, 5.625rem);
+    }
+
+    @media (--small-screen) {
+      height: min(16.2vw, 6.25rem);
+    }
+  }
+
+  @keyframes playful-title-jump {
+    0%,
+    14%,
+    100% {
+      transform: none;
+    }
+
+    5% {
+      transform: translateY(-0.9375rem) rotate(-5deg) scale(1.05);
+    }
+
+    10% {
+      transform: translateY(0.1875rem) scaleY(0.94);
+    }
+  }
+
+  @keyframes playful-title-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+
+    70% {
+      transform: scale(1.1);
+    }
+
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes playful-title-wiggle {
+    0%,
+    60%,
+    100% {
+      transform: none;
+    }
+
+    66%,
+    78% {
+      transform: rotate(18deg) scale(1.12);
+    }
+
+    72%,
+    84% {
+      transform: rotate(-10deg) scale(1.12);
+    }
   }
 </style>
