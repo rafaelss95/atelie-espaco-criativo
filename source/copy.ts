@@ -150,7 +150,7 @@ export const copy = {
     labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
     labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
     labelSizesLink: 'Tamanho das etiquetas',
-    labelSizesNavigationLabel: 'Tamanhos',
+    labelSizesTitle: 'Tamanhos',
     madeToOrder: 'Sob encomenda',
     mainNavigationAriaLabel: 'Navegação principal',
     menuTooltip: 'Menu',

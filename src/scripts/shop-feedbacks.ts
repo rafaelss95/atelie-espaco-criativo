@@ -1,12 +1,13 @@
 import type { Shop } from '#shop/shop-state.ts';
-import { startCarousel } from '#shop/shop-carousel.ts';
 import { cloneTemplate, findPart } from '#shop/shop-elements.ts';
+import { startMarquee } from '#shop/shop-marquee.ts';
 import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy.ts';
 import { getFeedbacks, MAXIMUM_RATING } from '#source/feedback-repository.ts';
 
 export async function hydrateFeedbacks(shop: Shop): Promise<void> {
   const carousel = findPart('feedback-carousel', HTMLElement);
-  if (carousel == null) {
+  const track = findPart('feedback-track', HTMLElement);
+  if (carousel == null || track == null) {
     return;
   }
   const feedbacks = await getFeedbacks();
@@ -43,6 +44,5 @@ export async function hydrateFeedbacks(shop: Shop): Promise<void> {
     }
     return [card];
   });
-  carousel.replaceChildren(...cards);
-  startCarousel(shop, carousel);
+  startMarquee(shop, { cards, frame: carousel, track });
 }

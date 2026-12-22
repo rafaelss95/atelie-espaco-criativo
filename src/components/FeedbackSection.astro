@@ -17,19 +17,36 @@ const { heading, icon, label } = Astro.props as Properties;
     data-part="feedback-carousel"
     role="region"
     tabindex="0"
-  ></div>
+  >
+    <div class="feedback-section-track" data-part="feedback-track"></div>
+  </div>
   <template data-part="feedback-card-template">
     <FeedbackCard feedback={emptyFeedback} />
   </template>
 </Section>
 <style>
   .feedback-section-carousel {
-    display: flex;
-    gap: var(--space-16);
+    -webkit-user-select: none;
     min-height: 24rem;
     min-width: 0;
-    overflow: auto hidden;
+    overflow: hidden;
     padding: var(--space-8) 0 var(--space-16);
-    scrollbar-width: none;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .feedback-section-carousel:active {
+    cursor: grabbing;
+  }
+
+  .feedback-section-carousel:not(:active) {
+    cursor: grab;
+  }
+
+  .feedback-section-track {
+    display: flex;
+    gap: var(--space-16);
+    padding: 0 var(--space-16) 0 0;
+    width: max-content;
   }
 </style>
