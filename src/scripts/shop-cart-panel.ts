@@ -38,6 +38,7 @@ export function closeCart(shop: Shop, afterClose: () => void = () => {}): void {
   }
   delete cartPanel.dataset.open;
   cartPanel.toggleAttribute('data-closing', true);
+  alignSlides(shop);
   const dialog = findPart('cart-dialog', HTMLElement, cartPanel);
   dialog?.addEventListener(
     'transitionend',
@@ -67,6 +68,7 @@ export function openCart(shop: Shop): void {
     cartPanel.toggleAttribute('data-open', true);
   } else {
     restartAnimation(cartPanel, 'data-open');
+    alignSlides(shop);
     staggerCartRows(shop);
   }
   if (document.activeElement === cartClose) {
@@ -108,6 +110,20 @@ export function startCartPanel(shop: Shop): void {
   );
   startCartDismissal(shop);
   syncCartOpeners(shop);
+}
+
+function alignSlides({ elements }: Shop): void {
+  const { cartEdge, cartPanel } = elements;
+  const startTime = document.timeline.currentTime;
+  const animations = [cartEdge, findPart('cart-dialog', HTMLElement, cartPanel)].flatMap(
+    (element) => element?.getAnimations() ?? [],
+  );
+  for (const animation of animations) {
+    if (!(animation instanceof CSSTransition) || animation.transitionProperty !== 'transform') {
+      continue;
+    }
+    animation.startTime = startTime;
+  }
 }
 
 function finishClose(shop: Shop): void {
