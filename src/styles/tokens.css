@@ -25,6 +25,7 @@
   --color-surface-rose: var(--color-rose-170);
   --color-text: var(--color-neutral-370);
   --color-text-accent-strong: var(--color-rose-530);
+  --color-text-error: var(--color-coral-300);
   --color-text-muted: var(--color-neutral-190);
   --color-text-success: var(--color-mint-210);
   --color-whatsapp-icon: var(--color-mint-210);
@@ -153,7 +154,6 @@
   --color-sky-250: #24729e;
   --color-sky-290: #1c2e38;
   --color-sky-300: #1b2c36;
-  --color-text-error: var(--color-coral-300);
   --color-whatsapp: var(--color-mint-210);
   --color-whatsapp-shadow: var(--color-mint-200-alpha-30);
   --control-cursor: pointer;

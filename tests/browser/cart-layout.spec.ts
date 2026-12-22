@@ -64,7 +64,7 @@ test('nothing covers the texts of an item in the cart', async ({ page }) => {
   const dialog = await openCart(page);
   const item = dialog.locator('[data-part="cart-item"]');
   const texts = item.locator('[data-part="cart-item-title"], [data-part="cart-unit"]');
-  const boxes = [...(await boxesOf(texts)), ...(await boxesOf(item.getByRole('button')))];
+  const boxes = await boxesOf(texts.or(item.getByRole('button')));
   expect(overlappingPairs(boxes.map((box, index) => ({ box, name: String(index) })))).toEqual([]);
 });
 
