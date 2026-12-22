@@ -30,7 +30,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: rafaelss95/toolkit/.github/workflows/project-checks.yml@main
+    uses: rafaelss95/toolkit/.github/workflows/project-checks.yml@perf/faster-checks-trial
     with:
       has-site: true
       playwright-projects: '["desktop", "iphone", "phone", "tablet"]'
