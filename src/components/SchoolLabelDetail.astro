@@ -48,12 +48,14 @@ const { label } = Astro.props as Properties;
         pictureSizes="(width > 60rem) 36rem, 100vw"
       />
       {stickerSizeCount(label) > 0 && (
-        <a
-          class="inline-link school-label-detail-sizes"
-          href={`/#${LABEL_SIZES_ID}`}
-        >
-          {copy.text.labelSizesLink}
-        </a>
+        <p class="school-label-detail-sizes">
+          <a
+            class="inline-link school-label-detail-sizes-link"
+            href={`/#${LABEL_SIZES_ID}`}
+          >
+            {copy.text.labelSizesLink}
+          </a>
+        </p>
       )}
     </div>
     <SchoolLabelForm label={label} />
@@ -103,8 +105,14 @@ const { label } = Astro.props as Properties;
   }
 
   .school-label-detail-sizes {
-    align-self: center;
-    padding: var(--space-8) var(--space-12) var(--space-16);
+    padding: 0 var(--space-12) var(--space-8);
+    text-align: center;
+  }
+
+  .school-label-detail-sizes-link {
+    align-items: center;
+    display: inline-flex;
+    min-height: 2.75rem;
   }
 
   .school-label-detail-title {
