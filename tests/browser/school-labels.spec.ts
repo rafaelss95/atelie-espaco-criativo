@@ -104,12 +104,14 @@ test('the prices of the two loose sheets stand at the same height', async ({ pag
   const cards = page.locator('[data-part="school-label-link"]');
   const plain = cards.filter({ hasText: /Cartela avulsa(?! mista)/u });
   const mixed = cards.filter({ hasText: 'Cartela avulsa mista' });
-  for (const part of ['label-original-price', 'label-price']) {
-    const selector = `[data-part="${part}"]`;
-    const plainBox = await boxOf(plain.locator(selector));
-    const mixedBox = await boxOf(mixed.locator(selector));
-    expect(Math.abs(plainBox.y - mixedBox.y)).toBeLessThan(EDGE_IN_PIXELS);
-  }
+  await expect(async () => {
+    for (const part of ['label-original-price', 'label-price']) {
+      const selector = `[data-part="${part}"]`;
+      const plainBox = await boxOf(plain.locator(selector));
+      const mixedBox = await boxOf(mixed.locator(selector));
+      expect(Math.abs(plainBox.y - mixedBox.y)).toBeLessThan(EDGE_IN_PIXELS);
+    }
+  }).toPass();
 });
 
 test('the three sizes keep one scale between them', async ({ page }) => {

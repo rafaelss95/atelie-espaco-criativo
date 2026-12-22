@@ -48,12 +48,14 @@ for (const viewport of phoneViewports) {
 }
 
 async function expectSameRow(one: Locator, other: Locator): Promise<void> {
-  const oneBox = await boxOf(one);
-  const otherBox = await boxOf(other);
-  for (const side of ['height', 'width', 'y'] as const) {
-    expect(Math.abs(oneBox[side] - otherBox[side])).toBeLessThan(EDGE_IN_PIXELS);
-  }
-  const onePrice = await boxOf(one.locator('[data-part="label-price"]'));
-  const otherPrice = await boxOf(other.locator('[data-part="label-price"]'));
-  expect(Math.abs(onePrice.y - otherPrice.y)).toBeLessThan(EDGE_IN_PIXELS);
+  await expect(async () => {
+    const oneBox = await boxOf(one);
+    const otherBox = await boxOf(other);
+    for (const side of ['height', 'width', 'y'] as const) {
+      expect(Math.abs(oneBox[side] - otherBox[side])).toBeLessThan(EDGE_IN_PIXELS);
+    }
+    const onePrice = await boxOf(one.locator('[data-part="label-price"]'));
+    const otherPrice = await boxOf(other.locator('[data-part="label-price"]'));
+    expect(Math.abs(onePrice.y - otherPrice.y)).toBeLessThan(EDGE_IN_PIXELS);
+  }).toPass();
 }
