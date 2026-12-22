@@ -87,8 +87,8 @@ export const copy = {
       'Pode. Fazemos em todos os temas: basta escrever o seu no campo Tema quando fizer o pedido. Cada kit leva um nome e um tema.',
     faqAnyThemeQuestion: 'Posso escolher qualquer tema?',
     faqArtApprovalAnswer:
-      'Vai. Montamos a arte com o nome, a turma e o tema que você pediu e mostramos para você. A produção só começa depois da sua aprovação.',
-    faqArtApprovalQuestion: 'Vou ver a arte antes?',
+      'Sim. Montamos a arte com o nome, a turma e o tema que você pediu e mostramos para você. A produção só começa depois da sua aprovação.',
+    faqArtApprovalQuestion: 'Posso ver a arte antes?',
     faqDeliveryAnswer:
       'Realizamos entregas em todos os bairros de Aracaju e regiões próximas, com o motoboy da nossa empresa, mediante uma pequena taxa de entrega.\nCaso a mamãe prefira solicitar a entrega por aplicativo, também é possível! Basta nos enviar o link da corrida e o código de confirmação para liberarmos o pedido.',
     faqDeliveryHeading: 'Entrega',

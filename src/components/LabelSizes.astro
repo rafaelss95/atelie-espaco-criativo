@@ -3,6 +3,9 @@ import { Image } from 'astro:assets';
 import largeLabel from '#assets/label-size-large.webp';
 import mediumLabel from '#assets/label-size-medium.webp';
 import smallLabel from '#assets/label-size-small.webp';
+import largeSupplies from '#assets/supplies-large.svg';
+import mediumSupplies from '#assets/supplies-medium.svg';
+import smallSupplies from '#assets/supplies-small.svg';
 import { copy } from '#source/copy.ts';
 
 const sizes = [
@@ -10,18 +13,21 @@ const sizes = [
     mark: 'P',
     picture: smallLabel,
     size: '2x5 cm',
+    supplies: smallSupplies,
     use: copy.text.labelSizeSmallUse,
   },
   {
     mark: 'M',
     picture: mediumLabel,
     size: '3x5 cm',
+    supplies: mediumSupplies,
     use: copy.text.labelSizeMediumUse,
   },
   {
     mark: 'G',
     picture: largeLabel,
     size: '6x8 cm',
+    supplies: largeSupplies,
     use: copy.text.labelSizeLargeUse,
   },
 ];
@@ -46,11 +52,18 @@ const sizes = [
       ))}
     </div>
     <ul class="label-sizes-list">
-      {sizes.map(({ mark, size, use }) => (
+      {sizes.map(({ mark, size, supplies, use }) => (
         <li>
           <strong class="label-sizes-measure" data-part="label-size-measure">
             {mark} · {size}
           </strong>
+          <Image
+            alt=""
+            class="label-sizes-supplies"
+            data-part="label-size-supplies"
+            loading="lazy"
+            src={supplies}
+          />
           {use}
         </li>
       ))}
@@ -158,5 +171,17 @@ const sizes = [
     rotate: -2deg;
     top: calc(6.9 * var(--label-centimeter));
     width: calc(5 * var(--label-centimeter) + 0.375rem);
+  }
+
+  .label-sizes-supplies {
+    display: block;
+    height: auto;
+    max-width: 13rem;
+    padding: var(--space-6) 0;
+    width: 100%;
+
+    @container (width < 50rem) {
+      margin-inline: auto;
+    }
   }
 </style>
