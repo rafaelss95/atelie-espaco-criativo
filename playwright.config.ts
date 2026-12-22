@@ -27,6 +27,7 @@ export default defineConfig({
     },
     {
       grep: /@responsive|@safari/u,
+      grepInvert: /@mouse/u,
       name: 'iphone',
       use: { ...phone, browserName: 'webkit', colorScheme: 'dark' },
     },
