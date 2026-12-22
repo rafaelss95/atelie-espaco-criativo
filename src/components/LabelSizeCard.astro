@@ -14,7 +14,7 @@ type Properties = {
 
 const { mark, picture, size, tone, use } = Astro.props as Properties;
 ---
-<li class="label-size-card" data-tone={tone}>
+<li class="label-size-card lift" data-tone={tone}>
   <strong class="label-size-card-mark">{mark}</strong>
   <span class="label-size-card-frame">
     <Image
@@ -34,6 +34,7 @@ const { mark, picture, size, tone, use } = Astro.props as Properties;
 </li>
 <style>
   .label-size-card {
+    --lift-distance: -0.5rem;
     background: var(--color-surface);
     border: 0.1875rem solid var(--label-tone);
     border-radius: var(--radius-card);

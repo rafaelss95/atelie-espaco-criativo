@@ -17,10 +17,6 @@ const { label } = Astro.props as Properties;
     href={SCHOOL_LABELS_PATH}
     label={copy.text.schoolLabelsNavigationLabel}
   />
-  <h1 class="school-label-detail-title" data-part="product-title">
-    {label.name}
-  </h1>
-  <p class="school-label-detail-description">{label.description}</p>
   <div class="school-label-detail-layout">
     <div class="school-label-detail-contents">
       <div class="school-label-detail-showcase">
@@ -63,11 +59,6 @@ const { label } = Astro.props as Properties;
     @media (--screen-up-to-60) {
       display: contents;
     }
-  }
-
-  .school-label-detail-description {
-    color: var(--color-text-muted);
-    max-width: 36.25rem;
   }
 
   .school-label-detail-layout {
@@ -133,15 +124,5 @@ const { label } = Astro.props as Properties;
     @media (--screen-up-to-60) {
       order: 1;
     }
-  }
-
-  .school-label-detail-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-size: clamp(var(--font-size-34), 4.4vw, 3.25rem);
-    font-weight: 400;
-    line-height: var(--line-height-flat);
-    overflow-wrap: anywhere;
-    text-transform: uppercase;
   }
 </style>

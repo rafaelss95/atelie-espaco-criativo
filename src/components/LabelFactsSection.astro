@@ -22,7 +22,7 @@ const facts = [
     label={copy.text.labelFactsPill}
   />
   <div class="label-facts-section-body">
-    <div class="label-facts-section-card">
+    <div class="label-facts-section-card lift">
       <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
       <ul class="label-facts-section-list">
         {facts.map((fact) => (
@@ -46,6 +46,7 @@ const facts = [
   }
 
   .label-facts-section-card {
+    --lift-distance: -0.5rem;
     background: var(--color-surface);
     border: 0.0625rem solid var(--color-border);
     border-radius: var(--radius-card);

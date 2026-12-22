@@ -209,6 +209,15 @@ test('the sizes close with the keyboard and with a click outside', async ({ page
   await expect(dialog).toBeHidden();
 });
 
+test('only a sheet warns that its amounts are fixed', async ({ page }) => {
+  await page.goto('/etiquetas/cartela-classica');
+  const notice = page.locator('[data-part="sheet-notice"]');
+  await expect(notice).toContainText('Não realizamos alterações no layout');
+  await page.goto(KIT_PATH);
+  await expect(page.locator('[data-part="product-form"]')).toBeVisible();
+  await expect(notice).toHaveCount(0);
+});
+
 test('the picture of a label opens in full', async ({ page }) => {
   await page.goto(KIT_PATH);
   await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();

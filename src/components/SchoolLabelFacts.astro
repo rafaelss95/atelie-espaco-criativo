@@ -21,7 +21,7 @@ const pricedChoices = label.options.flatMap(({ choices }) =>
 const sizes = label.items.filter((item) => isStickerSize(item));
 ---
 <div
-  class="school-label-facts"
+  class="lift school-label-facts"
   data-part="school-label-facts"
   data-tone={label.tone}
 >
@@ -76,6 +76,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 </div>
 <style>
   .school-label-facts {
+    --lift-distance: -0.5rem;
     background: var(--color-surface);
     border: 0.125rem solid var(--label-tone);
     border-radius: var(--radius-18);

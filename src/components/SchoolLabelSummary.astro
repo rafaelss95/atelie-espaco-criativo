@@ -12,6 +12,10 @@ const { label } = Astro.props as Properties;
 const total = stickerCount(label);
 ---
 <div class="school-label-summary" data-part="school-label-summary">
+  <h1 class="school-label-summary-title" data-part="product-title">
+    {label.name}
+  </h1>
+  <p class="school-label-summary-description">{label.description}</p>
   <p class="school-label-summary-price">
     <SchoolLabelOriginalPrice label={label} />
     {label.priceLabel}
@@ -54,11 +58,27 @@ const total = stickerCount(label);
     line-height: var(--line-height-flat);
   }
 
+  .school-label-summary-description {
+    color: var(--color-text-muted);
+    width: 100%;
+  }
+
   .school-label-summary-price {
     align-items: baseline;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4) var(--space-8);
+  }
+
+  .school-label-summary-title {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: var(--font-size-heading);
+    font-weight: 400;
+    line-height: var(--line-height-flat);
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+    width: 100%;
   }
 
   .school-label-summary-total {
