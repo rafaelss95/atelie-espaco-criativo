@@ -3,7 +3,6 @@ import SiteNavigation from '#components/SiteNavigation.astro';
 import CartHeaderIconButton from '#components/CartHeaderIconButton.astro';
 import MenuHeaderIconButton from '#components/MenuHeaderIconButton.astro';
 import BrandLockup from '#components/BrandLockup.astro';
-import ShopeeSealLink from '#components/ShopeeSealLink.astro';
 import MoonIcon from '#components/MoonIcon.astro';
 import SunIcon from '#components/SunIcon.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
@@ -40,7 +39,6 @@ const { cartIsOffered = false, labelsAreCurrent = false } = Astro.props;
       </button>
       <div class="header-orders">
         <CartHeaderIconButton isOffered={cartIsOffered} />
-        <ShopeeSealLink />
         <WhatsAppButton
           href={whatsappSiteOrderHref()}
           layout={WhatsAppButtonLayoutType.COMPACT}
@@ -122,7 +120,7 @@ const { cartIsOffered = false, labelsAreCurrent = false } = Astro.props;
   }
 
   .header-sun {
-    color: var(--color-shopee);
+    color: var(--color-theme-sun);
     display: var(--theme-icon-sun-display);
   }
 

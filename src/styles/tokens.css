@@ -1,6 +1,7 @@
 :not([data-theme='dark']):root {
   --about-card-background: var(--color-rose-220);
   --about-card-border: var(--color-rose-300);
+  --brand-logo-outline: none;
   --button-secondary-background: var(--color-fixed-white);
   --cart-clear-background: var(--color-surface);
   --cart-clear-border: var(--color-border);
@@ -46,6 +47,12 @@
   --theme-color: var(--color-neutral-120);
   --theme-icon-moon-display: none;
   --theme-icon-sun-display: block;
+  --title-letter-blue: #1579a5;
+  --title-letter-green: #068052;
+  --title-letter-orange: #d64a0b;
+  --title-letter-pink: #d6246f;
+  --title-letter-purple: #9345a5;
+  --title-letter-yellow: #a86a00;
   --tooltip-background: var(--color-neutral-410);
   --tooltip-color: var(--color-neutral-130);
 }
@@ -62,7 +69,6 @@
   --color-accent-girls: var(--color-rose-460);
   --color-accent-pinned: var(--color-rose-500);
   --color-border-hover-pink: var(--color-rose-390);
-  --color-brand-badge: linear-gradient(135deg, var(--color-rose-400), var(--color-gold-210));
   --color-button-primary: linear-gradient(135deg, var(--color-rose-500), var(--color-rose-530));
   --color-catalog-blue: #a8d4f5;
   --color-catalog-cream: #fff3e2;
@@ -75,7 +81,6 @@
   --color-coral-300: #9f1d1d;
   --color-fixed-white: var(--color-neutral-100);
   --color-gold-140: #fff5dc;
-  --color-gold-210: #fde7a9;
   --color-gold-240: #efd089;
   --color-gold-290: #f3b32b;
   --color-gold-310: #d2992f;
@@ -119,14 +124,10 @@
   --color-rose-400: #f6b6c8;
   --color-rose-440: #e7a3b8;
   --color-rose-460: #e2588a;
-  --color-rose-470: #d64d79;
   --color-rose-500: #d0126b;
-  --color-rose-510: #c7116a;
   --color-rose-530: #ab0e57;
   --color-rose-620-alpha-42: rgb(32 18 24 / 42%);
   --color-shine: linear-gradient(90deg, transparent, var(--color-neutral-100-alpha-35), transparent);
-  --color-shopee: #ee4d2d;
-  --color-shopee-hover: #d63f21;
   --color-skip-link: var(--color-rose-500);
   --color-sky-130: #eaf6fd;
   --color-sky-140: #e8f6fd;
@@ -136,6 +137,7 @@
   --color-sky-250: #24729e;
   --color-sky-290: #1c2e38;
   --color-sky-300: #1b2c36;
+  --color-theme-sun: #ee4d2d;
   --color-whatsapp: var(--color-mint-210);
   --color-whatsapp-shadow: var(--color-mint-200-alpha-30);
   --control-cursor: pointer;
@@ -143,7 +145,7 @@
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --field-surface: var(--color-background);
   --float-lift: 0rem;
-  --font-display: 'Londrina Solid', 'Arial Narrow', Impact, sans-serif;
+  --font-display: 'Modak', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
   --font-text: 'Nunito', 'Trebuchet MS', -apple-system, BlinkMacSystemFont, sans-serif;
   --header-offset: 0rem;
   --label-tone-ink: var(--color-neutral-370);
@@ -183,6 +185,7 @@
 [data-theme='dark']:root {
   --about-card-background: var(--color-surface);
   --about-card-border: var(--color-surface);
+  --brand-logo-outline: drop-shadow(0 0 0.03125rem var(--color-fixed-white));
   --button-secondary-background: var(--color-surface);
   --cart-clear-background: var(--color-control-background);
   --cart-clear-border: var(--color-control-border);
@@ -228,6 +231,12 @@
   --theme-color: #24161c;
   --theme-icon-moon-display: block;
   --theme-icon-sun-display: none;
+  --title-letter-blue: #7cc9de;
+  --title-letter-green: #3ccf95;
+  --title-letter-orange: #ff8a4a;
+  --title-letter-pink: #ff7ab0;
+  --title-letter-purple: #d5a5dc;
+  --title-letter-yellow: #fbc40b;
   --tooltip-background: var(--color-neutral-130);
   --tooltip-color: var(--color-neutral-410);
   color-scheme: dark;

@@ -31,6 +31,7 @@ import {
   schoolLabelQuantity,
   schoolLabelSize,
   schoolLabelStickerCount,
+  schoolLabelTotal,
   schoolLabelTheme,
   shareKitGreeting,
   totalForQuantityLabel,
@@ -104,6 +105,7 @@ test('writes the values into the examples and hints of the forms', () => {
 test('names the details of a school label', () => {
   expect(schoolLabelStickerCount(1)).toBe('1 etiqueta');
   expect(schoolLabelStickerCount(PAIR)).toBe('2 etiquetas');
+  expect(schoolLabelTotal(PAIR)).toBe('2 etiquetas no total');
   expect(schoolLabelClass('Jardim')).toBe('Turma: Jardim');
   expect(schoolLabelPageTitle('Kit')).toContain('Kit | ');
   expect(schoolLabelPrice('R$ 8,00')).toBe('Valor: R$ 8,00');

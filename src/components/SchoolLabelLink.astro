@@ -1,49 +1,46 @@
 ---
-import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro';
+import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
-import { SchoolLabelCategory } from '#source/school-label-category.ts';
+import { copy, schoolLabelStickerCount } from '#source/copy.ts';
+import { stickerCount } from '#source/school-label-count.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
 import { schoolLabelPrice } from '#source/school-label-price.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const pictureSizes = {
-  [SchoolLabelCategory.COLLECTION]: '(width > 60rem) 44rem, 100vw',
-  [SchoolLabelCategory.KIT]: '(width > 60rem) 18rem, 100vw',
-  [SchoolLabelCategory.SHEET]: '(width > 60rem) 36rem, 100vw',
-  [SchoolLabelCategory.SINGLE]: '(width > 60rem) 36rem, 100vw',
-} as const satisfies Record<SchoolLabelCategory, string>;
+const total = stickerCount(label);
+const summary = total > 0 ? schoolLabelStickerCount(total) : label.material;
 ---
 <a
   class="lift school-label-link"
   data-part="school-label-link"
   href={schoolLabelPath(label.slug)}
 >
-  <SchoolLabelFacts
-    heading={label.name}
+  <SchoolLabelPicture
+    isFirst={false}
     label={label}
-    pictureSizes={pictureSizes[label.category]}
-  >
-    <span class="school-label-link-description">{label.description}</span>
-    {label.category === SchoolLabelCategory.COLLECTION && (
-      <strong class="school-label-link-steps">{label.itemsHeading}</strong>
-    )}
-  </SchoolLabelFacts>
-  <span class="school-label-link-prices">
-    <SchoolLabelOriginalPrice label={label} />
-    {label.priceLabel}
-    <strong class="school-label-link-price">{schoolLabelPrice(label)}</strong>
+    sizes="(width > 45rem) 18rem, 50vw"
+  />
+  <span class="school-label-link-copy">
+    <strong class="school-label-link-name">{label.name}</strong>
+    {summary != null && <span>{summary}</span>}
+    <span class="school-label-link-prices">
+      <SchoolLabelOriginalPrice label={label} />
+      <strong>{schoolLabelPrice(label)}</strong>
+    </span>
+    <span class="school-label-link-details">{copy.text.labelDetailsLink}</span>
   </span>
 </a>
 <style>
   .school-label-link {
     --lift-distance: -0.5rem;
     background: var(--color-surface);
-    border: 0.1875rem solid var(--color-border);
-    border-radius: var(--radius-18);
-    color: var(--color-text);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    color: var(--color-text-muted);
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -51,35 +48,50 @@ const pictureSizes = {
     overflow: hidden;
   }
 
-  .school-label-link-description {
+  .school-label-link-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     font-size: var(--font-size-14);
-    line-height: var(--line-height-snug);
-    padding: var(--space-8) var(--space-12);
-    text-align: center;
+    gap: var(--space-4);
+    line-height: var(--line-height-cozy);
+
+    @media (--screen-from-45) {
+      padding: var(--space-16) var(--space-20) var(--space-20);
+    }
+
+    @media (--small-screen) {
+      padding: var(--space-12) var(--space-14) var(--space-14);
+    }
   }
 
-  .school-label-link-price {
+  .school-label-link-details {
     color: var(--color-accent);
-    font-size: var(--font-size-22);
+    font-weight: 800;
+    text-decoration: underline;
+  }
+
+  .school-label-link-name {
+    color: var(--color-accent);
     font-weight: 900;
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-18);
+    }
+
+    @media (--small-screen) {
+      font-size: var(--font-size-16);
+    }
   }
 
   .school-label-link-prices {
-    align-items: baseline;
-    color: var(--color-text-muted);
-    column-gap: var(--space-8);
-    display: flex;
-    flex-wrap: wrap;
-    font-size: var(--font-size-14);
-    font-weight: 700;
-    justify-content: center;
-    padding: 0 var(--space-8) var(--space-8);
-    text-align: center;
-  }
-
-  .school-label-link-steps {
-    padding: var(--space-4) var(--space-12) 0;
-    text-align: center;
+    align-content: end;
+    color: var(--color-text);
+    display: grid;
+    flex: 1;
+    font-size: var(--font-size-18);
+    font-weight: 900;
+    justify-items: start;
   }
 
   .school-label-link:hover {

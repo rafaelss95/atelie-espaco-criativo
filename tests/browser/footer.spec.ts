@@ -15,7 +15,7 @@ const EDGE_TOLERANCE_IN_PIXELS = 2;
 const FLOATING_GAP_IN_PIXELS = 1;
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const footerTexts = [
-  '[data-part="brand-name"]',
+  '[data-part="brand-logo"]',
   '[data-part="footer-legal"]',
   '[data-part="footer-tagline"]',
 ];

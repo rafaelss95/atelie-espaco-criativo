@@ -84,8 +84,8 @@ test('only a kit adds up its labels, without the keychain', async () => {
     chaveiro: 0,
     'colecao-aluninhos': 0,
     'kit-basico': 53,
-    'kit-completo': 126,
-    'kit-ideal': 78,
+    'kit-completo': 112,
+    'kit-ideal': 74,
     'kit-maternal': 34,
   });
   expect(itemTitle({ count: 2, title: 'chaveirinhos' })).toBe('2 chaveirinhos');

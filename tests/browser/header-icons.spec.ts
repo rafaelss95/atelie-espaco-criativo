@@ -41,9 +41,9 @@ for (const path of pagePaths) {
     await expect(themeSwitch).toHaveCSS('background-color', TRANSPARENT);
     await expect(themeSwitch).toHaveCSS('border-top-width', '0px');
     await expect(themeSwitch).toHaveCSS('box-shadow', 'none');
-    const [cart, shopee] = headerIcons(page);
+    const [cart, whatsApp] = headerIcons(page);
     expect(await gapBetween(themeSwitch, cart)).toBeGreaterThanOrEqual(
-      (await gapBetween(cart, shopee)) + EXTRA_GAP_IN_PIXELS,
+      (await gapBetween(cart, whatsApp)) + EXTRA_GAP_IN_PIXELS,
     );
   });
 }
@@ -56,7 +56,7 @@ for (const theme of Object.values(ThemeName)) {
       test(`the header icons share one look on ${path}`, async ({ page }) => {
         await page.goto(path);
         const reference = await boxOf(cartOpener(page));
-        const tokens = ['--color-accent', '--color-shopee', '--color-whatsapp-icon'];
+        const tokens = ['--color-accent', '--color-whatsapp-icon'];
         for (const [index, icon] of headerIcons(page).entries()) {
           const box = await boxOf(icon);
           expect(box.width).toBe(reference.width);
@@ -101,11 +101,7 @@ async function gapBetween(one: Locator, other: Locator): Promise<number> {
   return second.x - first.x - first.width;
 }
 
-function headerIcons(page: Page): [Locator, Locator, Locator] {
+function headerIcons(page: Page): [Locator, Locator] {
   const header = page.getByRole('banner');
-  return [
-    cartOpener(page),
-    header.getByRole('link', { name: copy.text.shopeeLabel }),
-    header.getByRole('link', { name: copy.text.whatsappWord }),
-  ];
+  return [cartOpener(page), header.getByRole('link', { name: copy.text.whatsappWord })];
 }

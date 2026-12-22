@@ -85,9 +85,9 @@ for (const size of wideViewports) {
       expect(new Set(boxes.map(({ box }) => box.y)).size).toBe(1);
       const navigation = await boxOf(mainNavigation(page));
       const [firstControl] = headerControls(page, path);
-      const nameBox = await boxOf(brandName(page));
+      const logoBox = await boxOf(brandLogo(page));
       const controlBox = await boxOf(firstControl);
-      expect(navigation.x - nameBox.x - nameBox.width).toBeGreaterThanOrEqual(
+      expect(navigation.x - logoBox.x - logoBox.width).toBeGreaterThanOrEqual(
         NAVIGATION_GAP_IN_PIXELS,
       );
       expect(controlBox.x - navigation.x - navigation.width).toBeGreaterThanOrEqual(
@@ -99,18 +99,16 @@ for (const size of wideViewports) {
 }
 
 for (const size of [laptopViewport, desktopViewport]) {
-  test(`the name and the handle show in full at ${sizeName(size)}`, async ({ page }) => {
+  test(`the logo and the handle show in full at ${sizeName(size)}`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    await expect(brandName(page)).toHaveText(copy.text.storeName);
+    await expect(brandLogo(page)).toBeVisible();
     const handle = headerHandle(page);
     await expect(handle).toBeVisible();
-    expect(await hiddenTextWidth(brandName(page))).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
     expect(await hiddenTextWidth(handle)).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
-    const nameBox = await boxOf(brandName(page));
+    const logoBox = await boxOf(brandLogo(page));
     const handleBox = await boxOf(handle);
-    expect(handleBox.y).toBeGreaterThanOrEqual(nameBox.y + nameBox.height);
-    expect(handleBox.x).toBe(nameBox.x);
+    expect(handleBox.x).toBeGreaterThanOrEqual(logoBox.x + logoBox.width);
   });
 }
 
@@ -119,49 +117,44 @@ for (const size of [narrowPhoneViewport, phoneViewport]) {
     await page.setViewportSize(size);
     await page.goto('/');
     await expect(headerHandle(page)).toBeHidden();
-    await expect(brandName(page)).toBeVisible();
-    await expect(brandName(page)).toHaveText(copy.text.storeName);
-    expect(await hiddenTextWidth(brandName(page))).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
+    await expect(brandLogo(page)).toBeVisible();
   });
 }
 
 for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport, desktopViewport]) {
-  test(`the bow of the logo shows whole at ${sizeName(size)}`, async ({ page }) => {
+  test(`the logo shows whole at ${sizeName(size)}`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    const badge = page.getByRole('banner').locator('[data-part="brand-badge"]');
-    const badgeBox = await boxOf(badge);
-    const bowTop = await badge.evaluate((element) =>
-      Number(getComputedStyle(element, '::after').top.replace('px', '')),
-    );
+    const logo = await boxOf(brandLogo(page));
     const header = await boxOf(page.getByRole('banner'));
-    expect(badgeBox.y + bowTop).toBeGreaterThanOrEqual(header.y);
-    expect(badgeBox.x).toBeGreaterThanOrEqual(0);
+    expect(logo.y).toBeGreaterThanOrEqual(header.y);
+    expect(logo.y + logo.height).toBeLessThanOrEqual(header.y + header.height);
+    expect(logo.x).toBeGreaterThanOrEqual(0);
   });
 }
 
 test('the logo of the header and of the footer leads home', async ({ page }) => {
   await page.goto('/catalogo');
-  await page.getByRole('banner').locator('[data-part="brand-name"]').click();
+  await page.getByRole('banner').locator('[data-part="brand-logo"]').click();
   await expect(page).toHaveURL(/\/$/u);
   await page.goto('/produtos/cofrinho');
   const main = page.getByRole('main');
   await main.press('End');
-  const footerLink = page.getByRole('contentinfo').locator('[data-part="brand-name"]');
+  const footerLink = page.getByRole('contentinfo').locator('[data-part="brand-logo"]');
   await expect(footerLink).toBeInViewport();
   await footerLink.click();
   await expect(page).toHaveURL(/\/$/u);
 });
 
-function brandName(page: Page): Locator {
-  return page.getByRole('banner').locator('[data-part="brand-name"]');
+function brandLogo(page: Page): Locator {
+  return page.getByRole('banner').locator('[data-part="brand-logo"]');
 }
 
 async function expectClearHeader(page: Page, boxes: ReadonlyArray<NamedBox>): Promise<void> {
   const header = await boxOf(page.getByRole('banner'));
   expect(header.height).toBeLessThanOrEqual(HEADER_HEIGHT_LIMIT_IN_PIXELS);
-  const name = { box: await boxOf(brandName(page)), name: copy.text.storeName };
-  expect(overlappingPairs([name, ...boxes])).toEqual([]);
+  const logo = { box: await boxOf(brandLogo(page)), name: 'logo' };
+  expect(overlappingPairs([logo, ...boxes])).toEqual([]);
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 }
 
@@ -170,7 +163,6 @@ function headerControls(page: Page, path: string): [Locator, ...Locator[]] {
   return [
     header.getByRole('switch'),
     ...(path === HOME_PATH ? [] : [cartOpener(page)]),
-    header.getByRole('link', { name: copy.text.shopeeLabel }),
     header.getByRole('link', { name: copy.text.whatsappWord }),
   ];
 }

@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import Button from '#components/Button.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import Pill from '#components/Pill.astro';
+import PlayfulTitle from '#components/PlayfulTitle.astro';
+import SchoolDoodles from '#components/SchoolDoodles.astro';
 import StitchedWave from '#components/StitchedWave.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import schoolScene from '#assets/school-scene.webp';
@@ -19,12 +21,10 @@ const schoolLabels = await activeSchoolLabels();
 ---
 <section class="hero-section" data-animate data-part="start">
   <StitchedWave tone={StitchedWaveTone.PINK} />
+  <SchoolDoodles />
   <div class="hero-section-heading">
     <Pill icon={LabelIcon} label={copy.text.schoolLabelsPill} />
-    <h1 class="hero-section-title">
-      {copy.text.homeHeroLeadPrefix}
-      <span class="hero-section-mark">{copy.text.homeHeroChildName}</span>.
-    </h1>
+    <PlayfulTitle text={copy.text.homeHeroHeading} />
   </div>
   <div class="hero-section-art">
     <Image
@@ -140,10 +140,6 @@ const schoolLabels = await activeSchoolLabels();
     justify-items: start;
   }
 
-  .hero-section-mark {
-    color: var(--color-accent);
-  }
-
   .hero-section-price {
     background: var(--color-fixed-white);
     border-radius: var(--radius-pill);
@@ -163,15 +159,5 @@ const schoolLabels = await activeSchoolLabels();
     height: auto;
     max-width: 40rem;
     width: 100%;
-  }
-
-  .hero-section-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-size: clamp(2.75rem, 5vw, 4.25rem);
-    font-weight: 900;
-    line-height: var(--line-height-flat);
-    overflow-wrap: anywhere;
-    text-transform: uppercase;
   }
 </style>

@@ -2,14 +2,12 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import {
   copy,
-  faqDeliveryAnswer,
   productOrderWhatsApp,
   schoolLabelClass,
   schoolLabelPrice,
   schoolLabelSize,
   schoolLabelTheme,
 } from '#source/copy';
-import { deliveryMethods } from '#source/delivery-methods';
 import { pickupSentence } from '#source/store';
 import { boxOf, screenOf } from '#tests/browser/helpers/boxes';
 import { addToCart, cartOpener, closeCart, openCart } from '#tests/browser/helpers/cart';
@@ -68,13 +66,23 @@ test('the order of a sheet carries the chosen size and the price', async ({ page
   expect(message).toContain(schoolLabelSize('40 etiquetas P'));
 });
 
-test('each label shows what comes in it, in the list and on its page', async ({ page }) => {
-  for (const path of ['/etiquetas', KIT_PATH]) {
-    await page.goto(path);
-    const facts = page.locator('[data-part="school-label-facts"]', { hasText: '53 etiquetas' });
-    for (const text of ['11 etiquetas G', '12 etiquetas M', '30 etiquetas P', '1 chaveirinho']) {
-      await expect(facts).toContainText(text);
-    }
+test('a card says little and the page of the label says it all', async ({ page }) => {
+  await page.goto('/etiquetas');
+  const card = page.getByRole('main').getByRole('link', { name: KIT_NAME });
+  const details = [
+    '11 unidades da etiqueta G',
+    '12 unidades da etiqueta M',
+    '30 unidades da etiqueta P',
+    'Na compra deste kit, você ganha um chaveirinho de brinde.',
+  ];
+  await expect(card).toContainText('53 etiquetas');
+  for (const text of details) {
+    await expect(card).not.toContainText(text);
+  }
+  await card.click();
+  const facts = page.locator('[data-part="school-label-facts"]');
+  for (const text of ['53 etiquetas no total', ...details]) {
+    await expect(facts).toContainText(text);
   }
 });
 
@@ -99,18 +107,19 @@ test('the kits pass to the side on a phone, with a piece of the next one in sigh
 });
 
 test('each kit shows an example picture and its material', async ({ page }) => {
-  await page.goto('/etiquetas');
   for (const [name, material] of [
     ['Kit Maternal', 'Todo em vinil lavável'],
     [KIT_NAME, 'Papel fotográfico gloss'],
   ] as const) {
+    await page.goto('/etiquetas');
     const kit = page.getByRole('main').getByRole('link', { name });
     const picture = kit.locator('[data-part="school-label-picture"]');
     await picture.scrollIntoViewIfNeeded();
     await expect
       .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
       .toBeGreaterThan(0);
-    await expect(kit.locator('[data-part="school-label-material"]')).toContainText(material);
+    await kit.click();
+    await expect(page.locator('[data-part="school-label-material"]')).toContainText(material);
   }
 });
 
@@ -126,14 +135,16 @@ test('a label shows its price before and after the reduction', async ({ page }) 
 });
 
 test('every former price is crossed out', async ({ page }) => {
-  for (const path of ['/etiquetas', '/etiquetas/adesivo-de-vinil']) {
-    await page.goto(path);
-    const choices = page.getByRole('main').locator('[data-part="choice-price"]');
-    const formerPrices = choices.locator('[data-strike]');
-    await expect(choices.first()).toBeVisible();
-    await expect(formerPrices).toHaveCount(await choices.count());
-    await expect(formerPrices.first()).toHaveText('R$ 7,90');
-  }
+  await page.goto('/etiquetas');
+  const cards = page.locator('[data-part="school-label-link"]');
+  await expect(cards.first()).toBeVisible();
+  await expect(cards.locator('[data-strike]')).toHaveCount(await cards.count());
+  await page.goto('/etiquetas/adesivo-de-vinil');
+  const choices = page.getByRole('main').locator('[data-part="choice-price"]');
+  const formerPrices = choices.locator('[data-strike]');
+  await expect(choices.first()).toBeVisible();
+  await expect(formerPrices).toHaveCount(await choices.count());
+  await expect(formerPrices.first()).toHaveText('R$ 7,90');
 });
 
 test('the pages offer delivery in Aracaju and not in the whole country', async ({ page }) => {
@@ -151,13 +162,13 @@ test('the questions tell the payment and the delivery and a label does not ask',
   await page.goto('/');
   for (const [question, answer] of [
     [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
-    [copy.text.faqDeliveryQuestion, faqDeliveryAnswer(deliveryMethods)],
+    [copy.text.faqDeliveryQuestion, copy.text.faqDeliveryAnswer],
     [copy.text.faqPickupQuestion, pickupSentence()],
     [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeDetail],
   ] as const) {
     const item = page.locator('[data-part="faq-item"]', { hasText: question });
     await item.locator('summary').click();
-    await expect(item.locator('[data-part="faq-answer"]')).toHaveText(answer);
+    await expect(item.locator('[data-part="faq-answer"] p')).toHaveText(answer.split('\n'));
     await expect(item.locator('[data-part="faq-answer"]')).toBeVisible();
   }
   await page.goto(KIT_PATH);
@@ -169,7 +180,9 @@ test('a label leads to the sizes instead of repeating them', async ({ page }) =>
   const main = page.getByRole('main');
   await expect(main).not.toContainText('6x8 cm');
   await main.getByRole('link', { name: copy.text.labelSizesLink }).click();
-  await expect(page.getByRole('heading', { name: copy.text.labelSizesHeading })).toBeInViewport();
+  await expect(
+    page.getByRole('heading', { exact: true, name: copy.text.labelSizesNavigationLabel }),
+  ).toBeInViewport();
 });
 
 test('the navigation marks the page of the school labels', async ({ page }) => {

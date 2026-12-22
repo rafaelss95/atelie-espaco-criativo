@@ -46,7 +46,7 @@ The catalog filter is stored in the Portuguese `filtro` query parameter and rest
 
 Product data, category records, feedback, coupons, promotion rules, and shipping postal regions come from the D1-backed Worker API. Their records do not live in application source.
 
-On a narrow screen the header is one row. The logo and studio name sit on the left. The menu, theme switch, cart, Shopee, and WhatsApp sit on the right in that order, centered vertically. The @ handle hides when the row needs the room. Those controls stay visible, do not wrap, and do not overlap.
+On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, cart, and WhatsApp sit on the right in that order, centered vertically. The @ handle hides when the row needs the room. Those controls stay visible, do not wrap, and do not overlap.
 
 The cart edge rides the left side of the cart panel. Opening and closing share the same transform, and the closing state stays until that transition ends.
 

@@ -2,12 +2,7 @@
 import QuestionIcon from '#components/QuestionIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import {
-  copy,
-  faqDeliveryAnswer,
-  faqStudioLocationAnswer,
-} from '#source/copy.ts';
-import { deliveryMethods } from '#source/delivery-methods.ts';
+import { copy, faqStudioLocationAnswer } from '#source/copy.ts';
 import { pickupSentence, store } from '#source/store.ts';
 
 const questions = [
@@ -16,14 +11,14 @@ const questions = [
   [copy.text.faqAnyThemeQuestion, copy.text.faqAnyThemeAnswer],
   [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
   [copy.text.faqArtApprovalQuestion, copy.text.faqArtApprovalAnswer],
-  [copy.text.faqDeliveryQuestion, faqDeliveryAnswer(deliveryMethods)],
+  [copy.text.faqDeliveryQuestion, copy.text.faqDeliveryAnswer],
   [copy.text.faqPickupQuestion, pickupSentence()],
   [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeDetail],
   [
     copy.text.faqStudioLocationQuestion,
     faqStudioLocationAnswer(store.address.number),
   ],
-];
+] as const;
 ---
 <Section id="duvidas-frequentes">
   <SectionHeading
@@ -35,9 +30,11 @@ const questions = [
     {questions.map(([question, answer]) => (
       <details class="faq-section-item lift" data-part="faq-item" name="faq">
         <summary class="faq-section-question">{question}</summary>
-        <p class="faq-section-answer" data-part="faq-answer">
-          {answer}
-        </p>
+        <div class="faq-section-answer" data-part="faq-answer">
+          {answer.split('\n').map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
       </details>
     ))}
   </div>
@@ -45,8 +42,10 @@ const questions = [
 <style>
   .faq-section-answer {
     color: var(--color-text-muted);
+    display: grid;
     font-size: var(--font-size-14);
     font-weight: 600;
+    gap: var(--space-10);
     line-height: var(--line-height-normal);
     overflow: hidden;
     padding: 0 var(--space-18) var(--space-16);

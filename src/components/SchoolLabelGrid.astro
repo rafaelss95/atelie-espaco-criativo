@@ -15,20 +15,10 @@ const { schoolLabels } = Astro.props as Properties;
 </ul>
 <style>
   .school-label-grid {
-    display: grid;
-    gap: var(--space-16);
-
-    @media (--screen-45-to-60) {
-      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    }
-
-    @media (--screen-from-60) {
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    }
+    display: flex;
+    gap: var(--space-12);
 
     @media (--small-screen) {
-      grid-auto-columns: minmax(84%, 1fr);
-      grid-auto-flow: column;
       overflow: auto hidden;
       padding: var(--space-10) 0 var(--space-16);
       scroll-snap-type: x mandatory;
@@ -39,5 +29,13 @@ const { schoolLabels } = Astro.props as Properties;
   .school-label-grid-item {
     min-width: 0;
     scroll-snap-align: start;
+
+    @media (--screen-from-45) {
+      flex: 0 1 17rem;
+    }
+
+    @media (--small-screen) {
+      flex: 0 0 44%;
+    }
   }
 </style>

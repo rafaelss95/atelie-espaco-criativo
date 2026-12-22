@@ -16,7 +16,6 @@ export const store = {
   name: 'Ateliê Espaço Criativo',
   pickup: { closes: '18:30', days: 'segunda a sexta', opens: '09:00' },
   productionTime: '3 dias úteis',
-  shopee: { url: 'https://shopee.com.br/atelieespacocriativo' },
   whatsapp: { number: '5579999211250' },
 } as const;
 
@@ -57,7 +56,7 @@ export function storeJsonLd(): Record<string, unknown> {
         opens: store.pickup.opens,
       },
     ],
-    sameAs: [store.instagram.url, store.shopee.url],
+    sameAs: [store.instagram.url],
     telephone: `+${store.whatsapp.number}`,
   };
 }

@@ -11,7 +11,7 @@ test('emits Store JSON-LD without ratings', () => {
   const raw = JSON.stringify(jsonLd);
   expect(jsonLd['@type']).toBe('Store');
   expect(jsonLd.name).toBe(store.name);
-  expect(jsonLd.sameAs).toEqual([store.instagram.url, store.shopee.url]);
+  expect(jsonLd.sameAs).toEqual([store.instagram.url]);
   expect(raw).not.toContain('review');
   expect(raw).not.toContain('aggregateRating');
   expect(jsonLd).not.toHaveProperty('url');

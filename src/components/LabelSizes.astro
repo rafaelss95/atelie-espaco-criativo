@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import sampleLabelSmall from '#assets/sample-label-small.webp';
+import sampleLabel from '#assets/sample-label.webp';
+import { copy } from '#source/copy.ts';
+
+type Properties = { id?: string };
+
+const { id } = Astro.props as Properties;
+const sizes = [
+  {
+    mark: 'P',
+    picture: sampleLabelSmall,
+    size: '2x5 cm',
+    use: copy.text.labelSizeSmallUse,
+  },
+  {
+    mark: 'M',
+    picture: sampleLabel,
+    size: '3x5 cm',
+    use: copy.text.labelSizeMediumUse,
+  },
+  {
+    mark: 'G',
+    picture: sampleLabel,
+    size: '6x8 cm',
+    use: copy.text.labelSizeLargeUse,
+  },
+];
+---
+<div class="label-sizes" id={id}>
+  <h3 class="label-sizes-heading">{copy.text.labelSizesNavigationLabel}</h3>
+  <ul class="label-sizes-list">
+    {sizes.map(({ mark, picture, size, use }) => (
+      <li class="label-sizes-item">
+        <span class="label-sizes-frame">
+          <Image
+            alt={copy.text.sampleLabelImageAlt}
+            class="label-sizes-sample"
+            data-mark={mark}
+            loading="lazy"
+            sizes="8rem"
+            src={picture}
+            widths={[256]}
+          />
+        </span>
+        <span>
+          <strong class="label-sizes-size">
+            {mark} ({size})
+          </strong>
+          {use}
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .label-sizes {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .label-sizes-frame {
+    display: flex;
+    justify-content: center;
+  }
+
+  .label-sizes-heading {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: var(--font-size-26);
+    font-weight: 400;
+    line-height: var(--line-height-flat);
+    text-transform: uppercase;
+  }
+
+  .label-sizes-item {
+    align-items: center;
+    display: grid;
+    gap: var(--space-16);
+    grid-template-columns: minmax(0, 8rem) minmax(min-content, 1fr);
+  }
+
+  .label-sizes-list {
+    display: grid;
+    gap: var(--space-16);
+
+    @media (--screen-from-60) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .label-sizes-sample {
+    border-radius: var(--radius-6);
+    display: block;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .label-sizes-sample[data-mark='G'] {
+    width: 8rem;
+  }
+
+  .label-sizes-sample[data-mark='M'] {
+    width: 5rem;
+  }
+
+  .label-sizes-sample[data-mark='P'] {
+    width: 5rem;
+  }
+
+  .label-sizes-size {
+    color: var(--color-accent);
+    display: block;
+    font-weight: 900;
+  }
+</style>

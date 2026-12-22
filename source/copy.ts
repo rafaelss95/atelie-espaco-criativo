@@ -14,7 +14,7 @@ export const copy = {
     },
     home: {
       canonical: 'https://atelie.espacocriativo.workers.dev/',
-      description: `${store.name} (@${store.instagram.handle}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em todos os bairros de Aracaju.`,
+      description: `${store.name} (@${store.instagram.handle}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
       image: 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png',
       robots: '',
       title: `${store.name} | Etiquetas Escolares Personalizadas`,
@@ -73,7 +73,7 @@ export const copy = {
     closeMenuAriaLabel: 'Fechar menu',
     couponFloatingPlaceholder: ' ',
     couponLabel: 'Cupom',
-    deliverySuffix: ' • Entrega em todos os bairros de Aracaju',
+    deliverySuffix: ' • Entrega em Aracaju e regiões próximas',
     differentialLabel: 'Diferencial:',
     emptyCartButton: 'Esvaziar',
     emptyCartHint: 'Adicione um item para começar seu pedido.',
@@ -88,6 +88,8 @@ export const copy = {
     faqArtApprovalAnswer:
       'Vai. Montamos a arte com o nome, a turma e o tema que você pediu e mostramos para você. A produção só começa depois da sua aprovação.',
     faqArtApprovalQuestion: 'Vou ver a arte antes?',
+    faqDeliveryAnswer:
+      'Realizamos entregas em todos os bairros de Aracaju e regiões próximas, com o motoboy da nossa empresa, mediante uma pequena taxa de entrega.\nCaso a mamãe prefira solicitar a entrega por aplicativo, também é possível! Basta nos enviar o link da corrida e o código de confirmação para liberarmos o pedido.',
     faqDeliveryQuestion: 'Onde vocês entregam?',
     faqMaterialAnswer:
       'Depende do material. O Kit Maternal, a cartela em vinil e o adesivo vinil são laváveis. Os outros kits e a cartela clássica são em papel fotográfico gloss, que tem alta durabilidade e resistência, mas é para itens que não são laváveis.',
@@ -119,8 +121,7 @@ export const copy = {
     genderLabel: 'Gênero',
     goToHomeLink: 'Ir para o início',
     homeBrandAriaLabel: 'Ateliê Espaço Criativo, início',
-    homeHeroChildName: 'nome da criança',
-    homeHeroLeadPrefix: 'Etiquetas escolares com o ',
+    homeHeroHeading: 'Etiquetas escolares com o nome da criança',
     homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
     includesLabel: 'Inclui:',
@@ -131,6 +132,7 @@ export const copy = {
     kitsPriceSubject: 'Kits escolares',
     labelCollectionHeading: 'Um bonequinho da sua criança',
     labelCollectionPill: 'Mascotinho',
+    labelDetailsLink: 'Ver detalhes',
     labelFactKeychain:
       'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila do seu filho(a).',
     labelFactMaterial:
@@ -149,7 +151,6 @@ export const copy = {
     labelSizeLargeUse: 'Ideal para caderno, livro, pasta plástica.',
     labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
     labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
-    labelSizesHeading: 'Do lápis ao caderno',
     labelSizesLink: 'Ver o tamanho das etiquetas',
     labelSizesNavigationLabel: 'Tamanhos',
     madeToOrder: 'Sob encomenda',
@@ -180,7 +181,7 @@ export const copy = {
     processStepChooseDetailLink: 'WhatsApp.',
     processStepChooseDetailPrefix: 'Escolha o kit e mande os dados pelo ',
     processStepDelivery: 'Entrega',
-    processStepDeliveryDetail: 'Entregamos em Aracaju, ou você busca no ateliê.',
+    processStepDeliveryDetail: 'Entregamos em Aracaju e regiões próximas.',
     processStepPersonalization: 'Personalização',
     processStepPersonalizationDetail: 'Criamos a arte com nome e tema, e você aprova.',
     processStepProduction: 'Produção',
@@ -210,7 +211,6 @@ export const copy = {
     schoolLabelsPill: 'Volta às aulas',
     schoolSceneImageAlt:
       'Etiquetas com os nomes Helena, Laila Maria e Enzo Ferreira, um chaveiro e o desenho de duas crianças de uniforme e mochila',
-    shopeeLabel: 'Shopee',
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
     storeName: 'Ateliê Espaço Criativo',
@@ -277,11 +277,6 @@ export function currencyAmount(amount: string): string {
   return `R$ ${amount}`;
 }
 
-export function faqDeliveryAnswer(methods: ReadonlyArray<string>): string {
-  const options = new Intl.ListFormat('pt-BR', { type: 'disjunction' }).format(methods);
-  return `Entregamos em todos os bairros de Aracaju por ${options}. A taxa depende do bairro. Consulte pelo WhatsApp.`;
-}
-
 export function faqStudioLocationAnswer(streetNumber: string): string {
   return `No Condomínio Eucaliptos, Avenida Tancredo Neves, ${streetNumber}, Ponto Novo, Aracaju, SE. Para retirar o pedido, marque a hora pelo WhatsApp.`;
 }
@@ -344,6 +339,10 @@ export function schoolLabelSize(value: string): string {
 
 export function schoolLabelStickerCount(count: number): string {
   return countedText(count, 'etiqueta', 'etiquetas');
+}
+
+export function schoolLabelTotal(count: number): string {
+  return `${schoolLabelStickerCount(count)} no total`;
 }
 
 export function schoolLabelTheme(value: string): string {

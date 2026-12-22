@@ -2,9 +2,13 @@
 import type { SchoolLabel } from '#source/school-labels.ts';
 import ChoicePrice from '#components/ChoicePrice.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
-import { schoolLabelStickerCount } from '#source/copy.ts';
+import { schoolLabelTotal } from '#source/copy.ts';
 import { choicePrices } from '#source/school-label-price.ts';
-import { itemTitle, stickerCount } from '#source/school-label-count.ts';
+import {
+  isStickerSize,
+  itemTitle,
+  stickerCount,
+} from '#source/school-label-count.ts';
 
 type Properties = {
   heading: string;
@@ -36,21 +40,21 @@ const total = stickerCount(label);
   <div class="school-label-facts-picture">
     <SchoolLabelPicture isFirst={isFirst} label={label} sizes={pictureSizes} />
   </div>
-  <slot />
   {label.material != null && (
     <p class="school-label-facts-material" data-part="school-label-material">
       <strong>{label.material}</strong>
       {label.materialUse != null && <span>{label.materialUse}</span>}
     </p>
   )}
+  {total > 0 && (
+    <strong class="school-label-facts-total">{schoolLabelTotal(total)}</strong>
+  )}
   <ul class="school-label-facts-list">
     {label.items.map((item) => (
       <li class="school-label-facts-item">
-        {item.mark != null && (
-          <span aria-hidden="true" class="school-label-facts-frame">
-            <span class="school-label-facts-mark" data-mark={item.mark}>
-              {item.mark}
-            </span>
+        {item.mark != null && !isStickerSize(item) && (
+          <span aria-hidden="true" class="school-label-facts-mark">
+            {item.mark}
           </span>
         )}
         <span class="school-label-facts-copy">
@@ -71,11 +75,6 @@ const total = stickerCount(label);
       ))}
     </ul>
   )}
-  {total > 0 && (
-    <span class="school-label-facts-total">
-      {schoolLabelStickerCount(total)}
-    </span>
-  )}
 </div>
 <style>
   .school-label-facts {
@@ -94,19 +93,12 @@ const total = stickerCount(label);
     min-width: 0;
   }
 
-  .school-label-facts-frame {
-    display: flex;
-    flex: none;
-    justify-content: center;
-    width: 2.75rem;
-  }
-
   .school-label-facts-heading {
     background: var(--label-tone);
     color: var(--label-tone-ink);
     font-family: var(--font-display);
     font-size: var(--font-size-26);
-    font-weight: 900;
+    font-weight: 400;
     line-height: var(--line-height-flat);
     padding: var(--space-10) var(--space-12);
     text-align: center;
@@ -135,32 +127,10 @@ const total = stickerCount(label);
     display: inline-flex;
     flex: none;
     font-weight: 900;
+    height: 1.75rem;
     justify-content: center;
     line-height: var(--line-height-flat);
-  }
-
-  .school-label-facts-mark:not(
-    [data-mark='G'],
-    [data-mark='M'],
-    [data-mark='P']
-  ) {
-    height: 1.75rem;
     width: 1.75rem;
-  }
-
-  .school-label-facts-mark[data-mark='G'] {
-    height: 2.0625rem;
-    width: 2.75rem;
-  }
-
-  .school-label-facts-mark[data-mark='M'] {
-    height: 1.5rem;
-    width: 2rem;
-  }
-
-  .school-label-facts-mark[data-mark='P'] {
-    height: 1.125rem;
-    width: 2rem;
   }
 
   .school-label-facts-material {
@@ -200,9 +170,9 @@ const total = stickerCount(label);
 
   .school-label-facts-total {
     color: var(--color-text);
+    font-size: var(--font-size-18);
     font-weight: 900;
-    padding: 0 var(--space-12) var(--space-4);
-    text-align: center;
+    padding: var(--space-12) var(--space-12) 0;
   }
 
   .school-label-facts[data-tone='pink'] {

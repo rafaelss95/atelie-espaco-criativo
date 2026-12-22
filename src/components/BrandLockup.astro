@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import brandLogo from '#assets/brand-logo.webp';
 import InstagramProfileLink from '#components/InstagramProfileLink.astro';
 import { copy } from '#source/copy.ts';
 import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
@@ -17,12 +19,15 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
     data-scroll="start"
     href="/"
   >
-    <span aria-hidden="true" class="brand-lockup-badge" data-part="brand-badge">
-      🎀
-    </span>
-    <span class="brand-lockup-name" data-part="brand-name">
-      {copy.text.storeName}
-    </span>
+    <Image
+      alt=""
+      class="brand-lockup-logo"
+      data-part="brand-logo"
+      loading="eager"
+      sizes="6rem"
+      src={brandLogo}
+      widths={[120, 240, 480]}
+    />
   </a>
   <InstagramProfileLink
     surface={
@@ -48,78 +53,20 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
     }
   }
 
-  .brand-lockup-badge {
-    background: var(--color-brand-badge);
-    border: 0.125rem solid var(--color-fixed-white);
-    border-radius: 50%;
-    box-shadow: 0 0.375rem 0.875rem rgb(214 77 121 / 22%);
-    display: grid;
-    grid-row: 1 / span 2;
-    line-height: var(--line-height-flat);
-    place-items: center;
-    position: relative;
-
-    @media (--large-screen) {
-      font-size: var(--font-size-20);
-      height: 2.75rem;
-      width: 2.75rem;
-    }
-
-    @media (--screen-20-to-80) {
-      font-size: var(--font-size-16);
-      height: 2.25rem;
-      width: 2.25rem;
-    }
-
-    @media (--screen-up-to-20) {
-      font-size: var(--font-size-14);
-      height: 1.75rem;
-      width: 1.75rem;
-    }
-  }
-
-  .brand-lockup-badge::after {
-    background:
-      radial-gradient(
-        circle at 1rem 0.125rem,
-        var(--color-neutral-100) 0.1875rem,
-        transparent 0.2125rem
-      ),
-      linear-gradient(var(--color-neutral-100), var(--color-neutral-100)) 0
-        0.5625rem / 1.125rem 0.3125rem no-repeat,
-      linear-gradient(var(--color-rose-470), var(--color-rose-510)) 0.25rem 0 /
-        0.75rem 0.6875rem no-repeat;
-    content: '';
-    height: 0.875rem;
-    left: 0.5rem;
-    pointer-events: none;
-    position: absolute;
-    top: -0.4375rem;
-    transform: rotate(-16deg);
-    width: 1.125rem;
-  }
-
   .brand-lockup-home {
-    display: contents;
+    border-radius: var(--radius-18);
+    display: block;
+    flex: none;
   }
 
-  .brand-lockup-name {
-    font-weight: 900;
-    line-height: var(--line-height-snug);
-    overflow: hidden;
-    text-overflow: ellipsis;
-
-    @media (--screen-from-45) {
-      font-size: var(--font-size-14);
-    }
-
-    @media (--small-screen) {
-      font-size: var(--font-size-12);
-    }
+  .brand-lockup-logo {
+    display: block;
+    filter: var(--brand-logo-outline);
+    width: auto;
   }
 
-  .brand-lockup:not([data-surface='header']) .brand-lockup-name {
-    white-space: nowrap;
+  .brand-lockup:not([data-surface='header']) .brand-lockup-logo {
+    height: 3rem;
   }
 
   .brand-lockup[data-surface='header'] {
@@ -128,14 +75,13 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
     }
   }
 
-  .brand-lockup[data-surface='header'] .brand-lockup-name {
-    @media (--screen-from-45) {
-      white-space: nowrap;
+  .brand-lockup[data-surface='header'] .brand-lockup-logo {
+    @media (--large-screen) {
+      height: 4.25rem;
     }
 
-    @media (--small-screen) {
-      grid-row: 1 / span 2;
-      white-space: normal;
+    @media (--medium-screen) {
+      height: 3.75rem;
     }
   }
 </style>

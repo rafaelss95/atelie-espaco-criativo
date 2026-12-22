@@ -1,0 +1,54 @@
+---
+type Properties = { text: string };
+
+const { text } = Astro.props as Properties;
+const words = text.split(' ');
+---
+<h1 aria-label={text} class="playful-title">
+  {words.map((word) => (
+    <>
+      <span aria-hidden="true" class="playful-title-word">
+        {[...word].map((letter) => (
+          <span class="playful-title-letter">{letter}</span>
+        ))}
+      </span>{' '}
+    </>
+  ))}
+</h1>
+<style>
+  .playful-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5.4vw, 4.75rem);
+    font-weight: 400;
+    line-height: var(--line-height-flat);
+    text-transform: uppercase;
+  }
+
+  .playful-title-letter:nth-child(6n + 1) {
+    color: var(--title-letter-purple);
+  }
+
+  .playful-title-letter:nth-child(6n + 2) {
+    color: var(--title-letter-yellow);
+  }
+
+  .playful-title-letter:nth-child(6n + 3) {
+    color: var(--title-letter-orange);
+  }
+
+  .playful-title-letter:nth-child(6n + 4) {
+    color: var(--title-letter-pink);
+  }
+
+  .playful-title-letter:nth-child(6n + 5) {
+    color: var(--title-letter-green);
+  }
+
+  .playful-title-letter:nth-child(6n) {
+    color: var(--title-letter-blue);
+  }
+
+  .playful-title-word {
+    display: inline-block;
+  }
+</style>
