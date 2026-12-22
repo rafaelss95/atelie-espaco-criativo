@@ -195,6 +195,7 @@ export const copy = {
     sampleLabelImageAlt: 'Exemplo de etiqueta com o nome Helena, 3ª série A, e desenho de capivara',
     schoolClassLabel: 'Turma',
     schoolClassPlaceholder: 'Ex.: Jardim',
+    schoolLabelMaterialLabel: 'Material',
     schoolLabelQuantityLabel: 'Quantidade',
     schoolLabelQuoteButton: 'Pedir etiquetas no WhatsApp',
     schoolLabelSizeLabel: 'Tamanho',
@@ -317,6 +318,10 @@ export function productOrderWhatsApp(product: string): string {
 
 export function schoolLabelClass(value: string): string {
   return `Turma: ${value}`;
+}
+
+export function schoolLabelMaterial(value: string): string {
+  return `Material: ${value}`;
 }
 
 export function schoolLabelPageTitle(name: string): string {

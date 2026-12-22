@@ -21,8 +21,9 @@ const {
   label,
   sizes,
 } = Astro.props as Properties;
-const photographed = new Set([SchoolLabelCategory.KIT]);
-const ownFit = photographed.has(label.category) ? 'cover' : 'contain';
+const isPhotograph =
+  label.category === SchoolLabelCategory.KIT || label.pictureNote != null;
+const ownFit = isPhotograph ? 'cover' : 'contain';
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
 

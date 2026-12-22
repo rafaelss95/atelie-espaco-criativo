@@ -28,6 +28,7 @@ import {
   schoolLabelClass,
   schoolLabelPageTitle,
   schoolLabelPrice,
+  schoolLabelMaterial,
   schoolLabelQuantity,
   schoolLabelSize,
   schoolLabelStickerCount,
@@ -109,6 +110,7 @@ test('names the details of a school label', () => {
   expect(schoolLabelClass('Jardim')).toBe('Turma: Jardim');
   expect(schoolLabelPageTitle('Kit')).toContain('Kit | ');
   expect(schoolLabelPrice('R$ 8,00')).toBe('Valor: R$ 8,00');
+  expect(schoolLabelMaterial('Vinil lavável')).toBe('Material: Vinil lavável');
   expect(schoolLabelQuantity('2 unidades')).toBe('Quantidade: 2 unidades');
   expect(schoolLabelSize('G')).toBe('Tamanho: G');
   expect(schoolLabelTheme('Coala')).toBe('Tema: Coala');

@@ -9,6 +9,7 @@ type Properties = { options: SchoolLabel['options'] };
 
 const { options } = Astro.props as Properties;
 const legendByKind = {
+  [SchoolLabelOptionKind.MATERIAL]: copy.text.schoolLabelMaterialLabel,
   [SchoolLabelOptionKind.QUANTITY]: copy.text.schoolLabelQuantityLabel,
   [SchoolLabelOptionKind.SIZE]: copy.text.schoolLabelSizeLabel,
 } as const satisfies Record<SchoolLabelOptionKind, string>;

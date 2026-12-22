@@ -1,5 +1,4 @@
 ---
-import MagnifierIcon from '#components/MagnifierIcon.astro';
 import Overlay from '#components/Overlay.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
@@ -24,9 +23,6 @@ const { label } = Astro.props as Properties;
     label={label}
     sizes="(width > 60rem) 36rem, 100vw"
   />
-  <span aria-hidden="true" class="enlarge-label-picture-mark">
-    <MagnifierIcon />
-  </span>
 </button>
 <Overlay id={OVERLAY_ID} title={copy.text.enlargePictureLabel}>
   <SchoolLabelPicture
@@ -34,6 +30,9 @@ const { label } = Astro.props as Properties;
     label={label}
     sizes="(width > 60rem) 54rem, 100vw"
   />
+  {label.pictureNote != null && (
+    <p class="enlarge-label-picture-note">{label.pictureNote}</p>
+  )}
 </Overlay>
 <style>
   .enlarge-label-picture {
@@ -49,19 +48,10 @@ const { label } = Astro.props as Properties;
     width: 100%;
   }
 
-  .enlarge-label-picture-mark {
-    align-items: center;
-    background: var(--color-surface);
-    border-radius: 50%;
-    bottom: 0.75rem;
-    box-shadow: var(--shadow-small);
-    color: var(--color-accent);
-    display: flex;
-    height: 2.75rem;
-    justify-content: center;
-    position: absolute;
-    right: 0.75rem;
-    width: 2.75rem;
+  .enlarge-label-picture-note {
+    color: var(--color-text-muted);
+    padding: var(--space-8) 0 0;
+    text-align: center;
   }
 
   .enlarge-label-picture:active {

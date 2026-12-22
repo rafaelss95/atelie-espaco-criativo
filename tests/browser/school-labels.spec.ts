@@ -5,6 +5,7 @@ import {
   productOrderWhatsApp,
   schoolLabelClass,
   schoolLabelPrice,
+  schoolLabelMaterial,
   schoolLabelSize,
   schoolLabelTheme,
 } from '#source/copy';
@@ -216,6 +217,20 @@ test('only a sheet warns that its amounts are fixed', async ({ page }) => {
   await page.goto(KIT_PATH);
   await expect(page.locator('[data-part="product-form"]')).toBeVisible();
   await expect(notice).toHaveCount(0);
+});
+
+test('the mixed sheet offers both materials in the order', async ({ page }) => {
+  await page.goto('/etiquetas/cartela-avulsa-mista');
+  await expect(page.locator('[data-part="school-label-summary"]')).toContainText(
+    '18 etiquetas no total',
+  );
+  const main = page.getByRole('main');
+  await main.getByRole('radio', { name: 'Vinil lavável' }).check();
+  const message = await quoteMessage(page);
+  expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 23,50'));
+  await expect(page.locator('[data-part="school-label-material"]')).toContainText(
+    'Foto ilustrativa',
+  );
 });
 
 test('the picture of a label opens in full', async ({ page }) => {

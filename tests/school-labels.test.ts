@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { itemTitle, stickerCount, stickerSizeCount } from '#source/school-label-count.ts';
+import { isStickerSize, stickerCount } from '#source/school-label-count.ts';
 import {
   choicePrices,
   choiceText,
@@ -13,6 +13,7 @@ test('the school labels keep the prices of the catalog', async () => {
   const prices = labels.map((label) => [label.slug, schoolLabelPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
     'adesivo-de-vinil': 'A partir de R$ 7,00',
+    'cartela-avulsa-mista': 'A partir de R$ 13,50',
     'cartela-classica': 'R$ 13,50',
     'cartela-em-vinil': 'R$ 23,50',
     chaveiro: 'R$ 8,00',
@@ -35,6 +36,7 @@ test('every label crosses out the price it had before', async () => {
   const prices = labels.map((label) => [label.slug, schoolLabelOriginalPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
     'adesivo-de-vinil': 'R$ 7,90',
+    'cartela-avulsa-mista': 'R$ 14,90',
     'cartela-classica': 'R$ 14,90',
     'cartela-em-vinil': 'R$ 25,90',
     chaveiro: 'R$ 8,90',
@@ -71,15 +73,19 @@ test('a choice shows its price only when it has one', async () => {
 
 test('a kit lists the three sizes and a keychain lists none', async () => {
   const labels = await activeSchoolLabels();
-  const sizeCounts = labels.map((label) => [label.slug, stickerSizeCount(label)]);
+  const sizeCounts = labels.map((label) => [
+    label.slug,
+    label.items.filter((item) => isStickerSize(item)).length,
+  ]);
   expect(Object.fromEntries(sizeCounts)).toMatchObject({ chaveiro: 0, 'kit-ideal': 3 });
 });
 
-test('only a kit adds up its labels, without the keychain', async () => {
+test('a label adds up its sizes only when they come together', async () => {
   const labels = await activeSchoolLabels();
   const counts = labels.map((label) => [label.slug, stickerCount(label)]);
   expect(Object.fromEntries(counts)).toEqual({
     'adesivo-de-vinil': 0,
+    'cartela-avulsa-mista': 18,
     'cartela-classica': 0,
     'cartela-em-vinil': 0,
     chaveiro: 0,
@@ -89,8 +95,6 @@ test('only a kit adds up its labels, without the keychain', async () => {
     'kit-ideal': 74,
     'kit-maternal': 34,
   });
-  expect(itemTitle({ count: 2, title: 'chaveirinhos' })).toBe('2 chaveirinhos');
-  expect(itemTitle({ title: 'Chaveiro quadrado' })).toBe('Chaveiro quadrado');
 });
 
 test('a label without a known material leaves it out', async () => {
@@ -98,6 +102,7 @@ test('a label without a known material leaves it out', async () => {
   const materials = labels.map((label) => [label.slug, label.material]);
   expect(Object.fromEntries(materials)).toEqual({
     'adesivo-de-vinil': 'Vinil lavável',
+    'cartela-avulsa-mista': 'Papel fotográfico gloss ou vinil lavável',
     'cartela-classica': 'Papel fotográfico gloss',
     'cartela-em-vinil': 'Vinil lavável',
     chaveiro: 'Acrílico',

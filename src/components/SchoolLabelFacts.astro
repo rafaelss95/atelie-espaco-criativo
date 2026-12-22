@@ -4,6 +4,7 @@ import ChoicePrice from '#components/ChoicePrice.astro';
 import KeychainIcon from '#components/KeychainIcon.astro';
 import ShowLabelSizes from '#components/ShowLabelSizes.astro';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
+import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
 import { isStickerSize } from '#source/school-label-count.ts';
 import { choicePrices } from '#source/school-label-price.ts';
 
@@ -12,7 +13,10 @@ type Properties = { label: SchoolLabel };
 const { label } = Astro.props as Properties;
 const isKit = label.category === SchoolLabelCategory.KIT;
 const details = label.items.filter((item) => !isStickerSize(item));
-const pricedChoices = label.options.flatMap(({ choices }) =>
+const listedOptions = label.options.filter(
+  ({ kind }) => kind !== SchoolLabelOptionKind.MATERIAL,
+);
+const pricedChoices = listedOptions.flatMap(({ choices }) =>
   choices.flatMap((choice) => {
     const prices = choicePrices(choice);
     return prices == null ? [] : [{ label: choice.label, prices }];

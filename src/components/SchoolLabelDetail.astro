@@ -30,6 +30,7 @@ const { label } = Astro.props as Properties;
           >
             <strong>{label.material}</strong>
             {label.materialUse != null && <span>{label.materialUse}</span>}
+            {label.pictureNote != null && <span>{label.pictureNote}</span>}
           </p>
         )}
       </div>

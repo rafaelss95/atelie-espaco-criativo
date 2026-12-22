@@ -1,19 +1,17 @@
 import type { SchoolLabel, SchoolLabelItem } from '#source/school-labels.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
+import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
 
-const categoriesWithTotal = new Set([SchoolLabelCategory.KIT]);
+const categoriesWithTotal = new Set([SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]);
 const stickerMarks = new Set(['G', 'M', 'P']);
 
 export function isStickerSize({ mark = '' }: SchoolLabelItem): boolean {
   return stickerMarks.has(mark);
 }
 
-export function itemTitle({ count, title }: SchoolLabelItem): string {
-  return count == null ? title : `${count} ${title}`;
-}
-
-export function stickerCount({ category, items }: SchoolLabel): number {
-  if (!categoriesWithTotal.has(category)) {
+export function stickerCount({ category, items, options }: SchoolLabel): number {
+  const comesInOneSize = options.some(({ kind }) => kind === SchoolLabelOptionKind.SIZE);
+  if (comesInOneSize || !categoriesWithTotal.has(category)) {
     return 0;
   }
   let total = 0;
@@ -21,8 +19,4 @@ export function stickerCount({ category, items }: SchoolLabel): number {
     total += isStickerSize(item) ? (item.count ?? 0) : 0;
   }
   return total;
-}
-
-export function stickerSizeCount({ items }: SchoolLabel): number {
-  return items.filter((item) => isStickerSize(item)).length;
 }
