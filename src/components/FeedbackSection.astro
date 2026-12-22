@@ -53,40 +53,52 @@ const shownFeedbacks = previewFeedbacks(feedbacks);
 <style>
   .feedback-section-carousel {
     min-width: 0;
-    overflow: hidden;
     padding: var(--space-8) 0 var(--space-16);
-  }
 
-  .feedback-section-carousel:focus-within:hover {
-    @media (hover: none) {
-      --feedback-slide-state: paused;
+    @media (prefers-reduced-motion: no-preference) {
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      overflow: auto hidden;
     }
   }
 
-  .feedback-section-carousel:focus-within:not(:hover) {
+  .feedback-section-carousel:focus-visible {
     --feedback-slide-state: paused;
   }
 
-  .feedback-section-carousel:hover {
+  .feedback-section-carousel:hover:not(:focus-visible) {
     @media (hover: hover) {
       --feedback-slide-state: paused;
     }
-  }
 
-  .feedback-section-carousel:hover:not(:focus-within) {
     @media (hover: none) {
       --feedback-slide-state: running;
     }
   }
 
-  .feedback-section-carousel:not(:focus-within, :hover) {
+  .feedback-section-carousel:not(:focus-visible, :hover) {
     --feedback-slide-state: running;
   }
 
   .feedback-section-set {
-    display: flex;
     gap: var(--space-16);
     padding: 0 var(--space-16) 0 0;
+  }
+
+  .feedback-section-set:not([aria-hidden='true']) {
+    display: flex;
+  }
+
+  .feedback-section-set[aria-hidden='true'] {
+    @media (prefers-reduced-motion: no-preference) {
+      display: flex;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
   }
 
   .feedback-section-track {

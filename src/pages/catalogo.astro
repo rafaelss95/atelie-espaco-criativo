@@ -9,6 +9,7 @@ import { allFilterLabelWithCount, copy } from '#source/copy.ts';
 import Pill from '#components/Pill.astro';
 import PartyPopperIcon from '#components/PartyPopperIcon.astro';
 import ProductCard from '#components/ProductCard.astro';
+import StatusMessage from '#components/StatusMessage.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import Section from '#components/Section.astro';
 import CatalogFilterBar from '#components/CatalogFilterBar.astro';
@@ -63,6 +64,9 @@ const categoryIconKinds = [
           </template>
         ))}
       </CatalogFilterBar>
+      <template data-part="catalog-unavailable-template">
+        <StatusMessage part="catalog-status" />
+      </template>
       <div class="catalogo-products" data-part="products-grid"></div>
       <template data-part="product-card-template">
         <ProductCard />

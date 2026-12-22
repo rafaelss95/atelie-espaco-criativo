@@ -85,6 +85,7 @@
   --color-gold-140: #fff5dc;
   --color-gold-210: #fde7a9;
   --color-gold-240: #efd089;
+  --color-gold-290: #f3b32b;
   --color-gold-310: #d2992f;
   --color-gold-350: #b45309;
   --color-gold-390: #2c2618;
@@ -111,6 +112,7 @@
   --color-neutral-410: #18181b;
   --color-neutral-420: #1a1216;
   --color-neutral-430: #140e12;
+  --color-neutral-440: #000;
   --color-neutral-440-alpha-32: rgb(0 0 0 / 32%);
   --color-neutral-440-alpha-42: rgb(0 0 0 / 42%);
   --color-neutral-440-alpha-50: rgb(0 0 0 / 50%);

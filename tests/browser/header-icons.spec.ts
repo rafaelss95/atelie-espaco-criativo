@@ -74,10 +74,7 @@ test('axe finds enough contrast in the header', async ({ page }) => {
 for (const path of [...pagePaths, '/produtos/lousa-magica']) {
   test(`every WhatsApp button is WhatsApp green on ${path}`, async ({ page }) => {
     await page.goto(path);
-    const buttons = await page
-      .locator('[data-kind="whatsapp"], [data-part="share-link"]')
-      .filter({ visible: true })
-      .all();
+    const buttons = await page.locator('[data-kind="whatsapp"], [data-part="share-link"]').all();
     expect(buttons.length).toBeGreaterThan(0);
     const green = await tokenColor(page, '--color-whatsapp');
     for (const button of buttons) {

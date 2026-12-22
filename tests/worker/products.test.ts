@@ -58,7 +58,12 @@ function databaseEnvironment(): WorkerEnvironment {
   return fakeEnvironment({
     ASSETS: {
       fetch: (request) => {
-        const isMissingPage = new URL(request.url).pathname === '/404.html';
+        const { origin, pathname } = new URL(request.url);
+        if (pathname.endsWith('.html')) {
+          const location = `${origin}${pathname.slice(0, -'.html'.length)}`;
+          return Promise.resolve(Response.redirect(location, HttpStatusCode.TEMPORARY_REDIRECT));
+        }
+        const isMissingPage = pathname === '/404';
         return Promise.resolve(
           new Response(isMissingPage ? 'not found' : PAGE_TEMPLATE, {
             headers: { 'Content-Type': 'text/html' },

@@ -34,18 +34,17 @@
   top: 0;
 }
 
-.float-field [placeholder]:not(.float-field, :placeholder-shown) + span,
+.float-field [placeholder]:not(:focus)::placeholder {
+  color: transparent;
+  opacity: 0;
+}
+
 .float-field [placeholder]:not(:focus):placeholder-shown + span {
   color: var(--color-text-muted);
   font-size: var(--font-size-14);
   left: 0.75rem;
   padding: 0 var(--space-4);
   top: var(--float-label-top);
-}
-
-.float-field [placeholder]:not(:focus)::placeholder {
-  color: transparent;
-  opacity: 0;
 }
 
 .float-field input {

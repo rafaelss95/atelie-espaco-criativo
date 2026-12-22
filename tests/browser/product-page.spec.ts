@@ -40,6 +40,19 @@ test('the details of a product keep a space after their label', async ({ page })
   }
 });
 
+test('the label of a filled field stays above its value', async ({ page }) => {
+  await page.goto('/produtos/cofrinho');
+  const main = page.getByRole('main');
+  await main.getByLabel(copy.text.nameLabel).fill('Helena');
+  await main.getByLabel(copy.text.eventDateLabel).fill('02062027');
+  await main.getByLabel(copy.text.ageLabel).focus();
+  for (const label of [copy.text.eventDateLabel, copy.text.nameLabel]) {
+    await expect
+      .poll(() => captionDrift(main.getByText(label, { exact: true })), { message: label })
+      .toBeLessThanOrEqual(LABEL_TOLERANCE_IN_PIXELS);
+  }
+});
+
 test('the total follows the number of pieces', async ({ page }) => {
   await page.goto('/produtos/cofrinho');
   await page
@@ -138,4 +151,13 @@ function nextImage(page: Page): Locator {
 
 function previousImage(page: Page): Locator {
   return page.getByRole('button', { name: copy.text.previousProductImageLabel });
+}
+
+function captionDrift(caption: Locator): Promise<number> {
+  return caption.evaluate((element) => {
+    const { height, top } = element.getBoundingClientRect();
+    const fieldTop = element.previousElementSibling?.getBoundingClientRect().top ?? 0;
+    const half = 0.5;
+    return Math.abs(top + height * half - fieldTop);
+  });
 }

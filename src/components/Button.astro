@@ -48,7 +48,6 @@ const Tag = href == null ? 'button' : 'a';
     --lift-distance: -0.1875rem;
     align-items: center;
     border: 0.125rem solid transparent;
-    display: inline-flex;
     font-weight: 800;
     gap: var(--space-8);
     line-height: var(--line-height-snug);
@@ -83,6 +82,7 @@ const Tag = href == null ? 'button' : 'a';
   }
 
   .button:not([data-layout='floating']) {
+    display: inline-flex;
     justify-content: center;
   }
 
@@ -133,37 +133,22 @@ const Tag = href == null ? 'button' : 'a';
   .button[data-layout='floating'] {
     bottom: calc(1.25rem + var(--float-lift));
     box-shadow: var(--shadow-medium);
+    height: 3.25rem;
     justify-content: flex-end;
     left: var(--page-gutter);
     position: fixed;
     z-index: var(--layer-float);
 
     @media (--screen-from-45) {
-      height: 3.25rem;
+      display: inline-flex;
     }
 
     @media (--small-screen) {
-      height: 2.75rem;
+      display: none;
     }
   }
 
   .button[data-layout='floating']:hover {
-    @media (--screen-from-45) and (hover: hover) and (prefers-reduced-motion: reduce) {
-      width: 3.25rem;
-    }
-
-    @media (--screen-from-45) and (hover: none) {
-      width: 3.25rem;
-    }
-
-    @media (--small-screen) and (hover: hover) and (prefers-reduced-motion: reduce) {
-      width: 2.75rem;
-    }
-
-    @media (--small-screen) and (hover: none) {
-      width: 2.75rem;
-    }
-
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       --floating-icon-left: 1.0625rem;
       --floating-icon-shift: 0%;
@@ -177,6 +162,7 @@ const Tag = href == null ? 'button' : 'a';
       --floating-icon-shift: -50%;
       --floating-label-opacity: 0;
       padding: 0;
+      width: 3.25rem;
     }
 
     @media (hover: none) {
@@ -184,6 +170,7 @@ const Tag = href == null ? 'button' : 'a';
       --floating-icon-shift: -50%;
       --floating-label-opacity: 0;
       padding: 0;
+      width: 3.25rem;
     }
   }
 
@@ -192,14 +179,7 @@ const Tag = href == null ? 'button' : 'a';
     --floating-icon-shift: -50%;
     --floating-label-opacity: 0;
     padding: 0;
-
-    @media (--screen-from-45) {
-      width: 3.25rem;
-    }
-
-    @media (--small-screen) {
-      width: 2.75rem;
-    }
+    width: 3.25rem;
   }
 
   .button[data-layout='full'] {

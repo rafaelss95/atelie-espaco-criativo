@@ -83,7 +83,7 @@ async function estimateFreight(shop: Shop, source: HTMLInputElement): Promise<vo
   }
   if (estimate == null) {
     writeStored(StorageKind.SESSION, ESTIMATE_STORAGE_KEY, null);
-    rejectPostalCode(shop, source, copy.text.unrecognizedPostalCodeMessage);
+    rejectPostalCode(shop, source, copy.text.shippingUnavailableMessage);
     return;
   }
   const text = shippingEstimate(

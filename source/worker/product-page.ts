@@ -5,6 +5,7 @@ import { productDatabaseRecord } from '#worker/product-row.ts';
 import { findProductRow } from '#worker/products.ts';
 import { decodedPath, jsonResponse } from '#worker/shared.ts';
 
+const MISSING_PAGE_PATH = '/404';
 export const PRODUCT_PAGES_PATH = '/produtos/';
 const htmlEntityByCharacter: ReadonlyMap<string, string> = new Map([
   ['"', '&quot;'],
@@ -13,7 +14,7 @@ const htmlEntityByCharacter: ReadonlyMap<string, string> = new Map([
   ['<', '&lt;'],
   ['>', '&gt;'],
 ]);
-const TEMPLATE_PATH = '/produtos/_modelo.html';
+const TEMPLATE_PATH = '/produtos/_modelo';
 const TEMPLATE_SLUG = '_modelo';
 
 export async function productPage(
@@ -70,7 +71,7 @@ async function missingProductPage(
   request: Request,
   environment: WorkerEnvironment,
 ): Promise<Response> {
-  const page = await environment.ASSETS.fetch(new Request(new URL('/404.html', request.url)));
+  const page = await environment.ASSETS.fetch(new Request(new URL(MISSING_PAGE_PATH, request.url)));
   return new Response(page.body, { headers: page.headers, status: HttpStatusCode.NOT_FOUND });
 }
 

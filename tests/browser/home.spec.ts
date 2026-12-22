@@ -35,6 +35,7 @@ test('the highlights lead to products that exist', async ({ page, request }) => 
     expect(address).toMatch(/^\/produtos\/[a-z\d-]+$/u);
     const response = await request.get(address);
     expect(response.ok()).toBe(true);
+    expect(new URL(response.url()).pathname).toBe(address);
   }
 });
 
@@ -122,3 +123,22 @@ async function expectLift(card: Locator): Promise<void> {
     })
     .toBeGreaterThan(HOVER_LIFT_IN_PIXELS);
 }
+
+test('the feedback slides again after a tap or a click', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const track = page.locator('[data-part="feedback-carousel"] > [data-looped]');
+  const carousel = page.locator('[data-part="feedback-carousel"]');
+  await carousel.click();
+  await page.mouse.move(0, 0);
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+});
+
+test('the feedback scrolls by hand with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const carousel = page.locator('[data-part="feedback-carousel"]');
+  await expect(carousel.getByRole('article').first()).toBeAttached();
+  await expect(carousel).toHaveCSS('overflow-x', 'auto');
+  await expect(carousel).toHaveCSS('overflow-y', 'hidden');
+});

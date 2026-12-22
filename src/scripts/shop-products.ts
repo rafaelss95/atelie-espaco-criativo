@@ -19,6 +19,7 @@ export async function hydrateCatalogProducts(shop: Shop): Promise<void> {
   const { catalog } = shop.state;
   catalog.promotionRules = promotionRules;
   if (products == null) {
+    showCatalogFailure();
     return;
   }
   for (const product of products) {
@@ -84,6 +85,16 @@ function productCard(shop: Shop, product: ProductApiRecord): HTMLElement[] {
     writeOfferPrices(shop.state.catalog, offer, product);
   }
   return [card];
+}
+
+function showCatalogFailure(): void {
+  const status = cloneTemplate('catalog-unavailable-template', HTMLElement);
+  if (status == null) {
+    return;
+  }
+  status.dataset.state = 'no';
+  status.textContent = copy.text.catalogUnavailableMessage;
+  findPart('filter-bar', HTMLElement)?.replaceWith(status);
 }
 
 function showHighlight(highlight: HTMLAnchorElement, product: ProductApiRecord | null): void {

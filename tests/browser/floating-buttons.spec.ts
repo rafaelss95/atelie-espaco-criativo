@@ -18,7 +18,6 @@ const CENTER_TOLERANCE_IN_PIXELS = 4;
 const HOVER_GROWTH_IN_PIXELS = 8;
 const LOW_AREA_RATIO = 0.5;
 const TARGET_SIZE_IN_PIXELS = 44;
-const TAP_TOLERANCE_IN_PIXELS = 1;
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://wa.me/**', (route) => route.fulfill({ body: '' }));
@@ -58,15 +57,17 @@ test('the side button stays centered on the right edge', async ({ page }, inform
   expect(box.x + box.width).toBe(screen.width);
 });
 
-test('a floating label opens only for a mouse', async ({ page }, information) => {
+test('WhatsApp floats with a label on wide screens and stays in the header on phones', async ({
+  page,
+}, information) => {
   const chat = floatingChat(page);
-  const before = await boxOf(chat);
   if (isPhone(information)) {
-    await chat.tap();
-    const after = await boxOf(chat);
-    expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(TAP_TOLERANCE_IN_PIXELS);
+    await expect(chat).toBeHidden();
+    const header = page.getByRole('banner');
+    await expect(header.locator('[data-order="whatsapp"]')).toBeInViewport();
     return;
   }
+  const before = await boxOf(chat);
   await chat.hover();
   await settle(chat);
   const label = chat.getByText(copy.text.orderOnWhatsAppLabel);
@@ -79,8 +80,14 @@ test('a floating label opens only for a mouse', async ({ page }, information) =>
   expect(icon.x + icon.width).toBeLessThan(labelBox.x);
 });
 
-test('the WhatsApp icon stays in the middle of its button at rest', async ({ page }) => {
+test('the WhatsApp icon stays in the middle of its button at rest', async ({
+  page,
+}, information) => {
   const chat = floatingChat(page);
+  if (isPhone(information)) {
+    await expect(chat).toBeHidden();
+    return;
+  }
   const button = centerOf(await boxOf(chat));
   const icon = centerOf(await boxOf(chat.locator('svg')));
   expect(Math.abs(icon.left - button.left)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);

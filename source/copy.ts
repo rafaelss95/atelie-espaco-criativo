@@ -60,6 +60,8 @@ export const copy = {
     cartRemoveItemButton: 'Remover',
     cartTotalLabel: 'Total',
     catalogNavigationLabel: 'Catálogo',
+    catalogUnavailableMessage:
+      'Não foi possível carregar os produtos. Atualize a página ou fale com a gente pelo WhatsApp.',
     chooseKitButton: 'Escolher',
     closeButton: 'Fechar',
     closeCartAriaLabel: 'Fechar carrinho',
@@ -157,13 +159,14 @@ export const copy = {
     quickOrderWhatsAppGreeting:
       'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.',
     shippingNationwideSuffix: ' • Envio para todo o Brasil',
+    shippingUnavailableMessage:
+      'Não foi possível calcular o frete. Confira o CEP ou confirme o valor com a gente pelo WhatsApp.',
     shopeeLabel: 'Shopee',
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
     storeName: 'Ateliê Espaço Criativo',
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
-    unrecognizedPostalCodeMessage: 'Não reconheci esse CEP.',
     viewCatalogLink: 'Ver catálogo completo',
     viewCatalogLinkWithSpace: 'Ver catálogo completo',
     whatsappWord: 'WhatsApp',

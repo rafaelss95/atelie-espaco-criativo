@@ -12,6 +12,7 @@ export async function hydrateFeedbacks(): Promise<void> {
   }
   const feedbacks = previewFeedbacks(await getFeedbacks());
   if (feedbacks.length === 0) {
+    carousel?.closest('section')?.remove();
     return;
   }
   const cards = feedbacks.flatMap((feedback) => {
