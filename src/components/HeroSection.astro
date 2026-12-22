@@ -104,7 +104,7 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-dot {
-    background: var(--color-fixed-white);
+    background: var(--color-accent);
     border-radius: var(--radius-pill);
     height: 0.6875rem;
 
@@ -116,7 +116,7 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-dot:not([data-current]) {
-    opacity: 0.65;
+    opacity: 0.35;
     width: 0.6875rem;
   }
 
@@ -140,7 +140,6 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-field {
-    background: var(--hero-field);
     padding: var(--space-8) 0 0;
     position: relative;
     z-index: var(--layer-raised);
@@ -148,7 +147,6 @@ const kits = schoolLabels.filter(
 
   .hero-section-kit {
     border-radius: var(--radius-card);
-    box-shadow: 0 0 0 0.1875rem var(--color-fixed-white);
     flex: none;
 
     @media (--screen-from-45) {

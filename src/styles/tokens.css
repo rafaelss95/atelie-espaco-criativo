@@ -36,7 +36,6 @@
   --faq-item-open-border: var(--color-rose-500);
   --feedback-card-background: var(--color-fixed-white);
   --feedback-stars-color: var(--color-gold-350);
-  --hero-field: var(--label-tone-pink);
   --hero-grid: #f7dfe6;
   --hero-seal: #16245c;
   --hero-seal-ink: var(--color-neutral-100);
@@ -233,7 +232,6 @@
   --faq-item-open-border: var(--color-rose-370);
   --feedback-card-background: var(--color-surface);
   --feedback-stars-color: #ffab00;
-  --hero-field: #b03a72;
   --hero-grid: #2e2027;
   --hero-seal: #fff;
   --hero-seal-ink: #16245c;
