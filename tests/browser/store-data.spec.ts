@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { contrastRatio, styleOf } from '#tests/browser/helpers/colors';
+
+const TEXT_CONTRAST_RATIO = 4.5;
 
 test('the local server answers with the records of the migrations', async ({ request }) => {
   const records = [
@@ -49,5 +52,10 @@ test('a shipping quote that fails points to WhatsApp', async ({ page }) => {
   const main = page.getByRole('main');
   await main.getByLabel(copy.text.postalCodeLabel).fill('49010000');
   await main.getByRole('button', { name: copy.text.calculateShippingButton }).click();
-  await expect(main).toContainText(copy.text.shippingUnavailableMessage);
+  const message = main.getByText(copy.text.shippingUnavailableMessage);
+  await expect(message).toBeVisible();
+  const background = await styleOf(page.locator('body'), 'background-color');
+  expect(contrastRatio(await styleOf(message, 'color'), background)).toBeGreaterThanOrEqual(
+    TEXT_CONTRAST_RATIO,
+  );
 });

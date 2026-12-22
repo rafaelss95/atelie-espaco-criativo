@@ -80,6 +80,7 @@
   --color-catalog-neutral: #ebdde2;
   --color-catalog-pink: #f7a8c0;
   --color-catalog-yellow: #ffd36b;
+  --color-coral-200: #ffa8a0;
   --color-coral-300: #9f1d1d;
   --color-fixed-white: var(--color-neutral-100);
   --color-gold-140: #fff5dc;
@@ -221,6 +222,7 @@
   --color-surface-rose: var(--color-neutral-300);
   --color-text: var(--color-rose-190);
   --color-text-accent-strong: var(--color-rose-250);
+  --color-text-error: var(--color-coral-200);
   --color-text-muted: var(--color-neutral-150);
   --color-text-success: var(--color-mint-150);
   --color-whatsapp-icon: var(--color-mint-150);

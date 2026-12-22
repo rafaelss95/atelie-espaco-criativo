@@ -1,8 +1,8 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
-import { closeCart, openCart } from '#tests/browser/helpers/cart';
+import { boxesOf, boxOf, centerOf, overlappingPairs } from '#tests/browser/helpers/boxes';
+import { addToCart, closeCart, openCart } from '#tests/browser/helpers/cart';
 import { contrastRatio, styleOf, TRANSPARENT } from '#tests/browser/helpers/colors';
 
 const ALIGNMENT_TOLERANCE_IN_PIXELS = 1;
@@ -56,6 +56,16 @@ test('the order button fills the foot of the cart', async ({ page }) => {
   const frame = await boxOf(dialog);
   expect(Math.abs(box.x - frame.x)).toBeLessThanOrEqual(ALIGNMENT_TOLERANCE_IN_PIXELS);
   expect(Math.abs(box.width - frame.width)).toBeLessThanOrEqual(ALIGNMENT_TOLERANCE_IN_PIXELS);
+});
+
+test('nothing covers the texts of an item in the cart', async ({ page }) => {
+  await page.goto('/produtos/tubete');
+  await addToCart(page);
+  const dialog = await openCart(page);
+  const item = dialog.locator('[data-part="cart-item"]');
+  const texts = item.locator('[data-part="cart-item-title"], [data-part="cart-unit"]');
+  const boxes = [...(await boxesOf(texts)), ...(await boxesOf(item.getByRole('button')))];
+  expect(overlappingPairs(boxes.map((box, index) => ({ box, name: String(index) })))).toEqual([]);
 });
 
 async function expectSameColumn(one: Locator, other: Locator): Promise<void> {
