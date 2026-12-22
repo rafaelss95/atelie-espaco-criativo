@@ -30,7 +30,10 @@ const { heading, icon, label } = Astro.props as Properties;
     min-width: 0;
     overflow: auto hidden;
     padding: var(--space-8) 0 var(--space-16);
-    scroll-snap-type: x mandatory;
     scrollbar-width: none;
+  }
+
+  .feedback-section-carousel:not([data-sliding]) {
+    scroll-snap-type: x mandatory;
   }
 </style>
