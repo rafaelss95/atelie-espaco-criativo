@@ -1,12 +1,8 @@
 ---
-import ChevronLeftIcon from '#components/ChevronLeftIcon.astro';
-import ChevronRightIcon from '#components/ChevronRightIcon.astro';
 import FeedbackCard from '#components/FeedbackCard.astro';
-import IconButton from '#components/IconButton.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import type { IconComponent } from '#source/icon-component.ts';
-import { copy } from '#source/copy.ts';
 import { emptyFeedback } from '#source/feedback-repository.ts';
 
 type Properties = { heading: string; icon: IconComponent; label: string };
@@ -25,22 +21,6 @@ const { heading, icon, label } = Astro.props as Properties;
   <template data-part="feedback-card-template">
     <FeedbackCard feedback={emptyFeedback} />
   </template>
-  <div class="feedback-section-controls">
-    <IconButton
-      ariaLabel={copy.text.previousFeedbackLabel}
-      dataPart="previous-feedback"
-      tooltip={copy.text.previousFeedbackLabel}
-    >
-      <ChevronLeftIcon />
-    </IconButton>
-    <IconButton
-      ariaLabel={copy.text.nextFeedbackLabel}
-      dataPart="next-feedback"
-      tooltip={copy.text.nextFeedbackLabel}
-    >
-      <ChevronRightIcon />
-    </IconButton>
-  </div>
 </Section>
 <style>
   .feedback-section-carousel {
@@ -52,11 +32,5 @@ const { heading, icon, label } = Astro.props as Properties;
     padding: var(--space-8) 0 var(--space-16);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-  }
-
-  .feedback-section-controls {
-    display: flex;
-    gap: var(--space-8);
-    justify-content: center;
   }
 </style>
