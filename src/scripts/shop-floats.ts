@@ -35,12 +35,20 @@ export function startFloats(shop: Shop): void {
   );
   globalThis.addEventListener('resize', place, { signal });
   const contentObserver = new ResizeObserver(() => {
-    if (!signal.aborted) {
+    const isCartOpen = Object.hasOwn(document.documentElement.dataset, 'cartLock');
+    if (!isCartOpen) {
       place();
     }
   });
   for (const section of main?.children ?? []) {
     contentObserver.observe(section);
+    signal.addEventListener(
+      'abort',
+      () => {
+        contentObserver.unobserve(section);
+      },
+      { once: true },
+    );
   }
   toTop?.addEventListener(
     'click',
