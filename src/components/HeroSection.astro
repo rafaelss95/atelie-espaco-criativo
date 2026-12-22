@@ -16,6 +16,7 @@ import { activeSchoolLabels } from '#source/school-labels.ts';
 import { whatsappSiteOrderHref } from '#source/store.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
 
+const EAGER_KIT_COUNT = 2;
 const schoolLabels = await activeSchoolLabels();
 const kits = schoolLabels.filter(
   ({ category }) => category === SchoolLabelCategory.KIT,
@@ -40,7 +41,7 @@ const kits = schoolLabels.filter(
       >
         {kits.map((kit, index) => (
           <div class="hero-section-kit" data-position={index}>
-            <SchoolLabelLink isFirst label={kit} />
+            <SchoolLabelLink isFirst={index < EAGER_KIT_COUNT} label={kit} />
           </div>
         ))}
       </div>

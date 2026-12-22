@@ -185,7 +185,7 @@ test('a label opens the sizes without leaving the page @safari', async ({ page }
   await page.goto(KIT_PATH);
   const main = page.getByRole('main');
   const opener = main.getByRole('button', { name: copy.text.labelSizesLink });
-  const dialog = page.getByRole('dialog', { name: copy.text.labelSizesDialogTitle });
+  const dialog = page.getByRole('dialog', { name: copy.text.labelSizesLink });
   await expect(dialog).toBeHidden();
   await opener.click();
   await expect(dialog).toContainText('6x8 cm');
@@ -198,7 +198,7 @@ test('a label opens the sizes without leaving the page @safari', async ({ page }
 test('the sizes close with the keyboard and with a click outside', async ({ page }) => {
   await page.goto(KIT_PATH);
   const opener = page.getByRole('button', { name: copy.text.labelSizesLink });
-  const dialog = page.getByRole('dialog', { name: copy.text.labelSizesDialogTitle });
+  const dialog = page.getByRole('dialog', { name: copy.text.labelSizesLink });
   await opener.click();
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
@@ -212,7 +212,7 @@ test('the sizes close with the keyboard and with a click outside', async ({ page
 test('the picture of a label opens in full', async ({ page }) => {
   await page.goto(KIT_PATH);
   await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
-  const overlay = page.getByRole('dialog', { name: KIT_NAME });
+  const overlay = page.getByRole('dialog', { name: copy.text.enlargePictureLabel });
   await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
   await expect(overlay).toBeHidden();

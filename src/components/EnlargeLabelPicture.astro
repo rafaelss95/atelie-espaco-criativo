@@ -28,7 +28,7 @@ const { label } = Astro.props as Properties;
     <MagnifierIcon />
   </span>
 </button>
-<Overlay id={OVERLAY_ID} title={label.name}>
+<Overlay id={OVERLAY_ID} title={copy.text.enlargePictureLabel}>
   <SchoolLabelPicture
     isWhole
     label={label}
@@ -45,6 +45,7 @@ const { label } = Astro.props as Properties;
     overflow: hidden;
     padding: 0;
     position: absolute;
+    transition: opacity var(--duration-200) ease;
     width: 100%;
   }
 
@@ -64,9 +65,15 @@ const { label } = Astro.props as Properties;
   }
 
   .enlarge-label-picture:active {
+    opacity: 0.85;
+
     @media (hover: none) and (prefers-reduced-motion: no-preference) {
       --label-picture-scale: 1.08;
     }
+  }
+
+  .enlarge-label-picture:focus-visible {
+    outline-offset: -0.25rem;
   }
 
   .enlarge-label-picture:hover {
