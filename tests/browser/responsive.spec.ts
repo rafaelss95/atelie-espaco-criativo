@@ -20,6 +20,7 @@ const pages = [
   { name: 'home', path: '/' },
   { name: 'missing', path: '/404.html' },
   { name: 'catalog', path: '/catalogo' },
+  { name: 'school-labels', path: '/etiquetas' },
   { name: 'baptism-box', path: '/produtos/caixa-padrinhos-batizado' },
   { name: 'small-boxes', path: '/produtos/caixinhas' },
   { name: 'boy-table', path: '/produtos/combo-mesa-meninos' },

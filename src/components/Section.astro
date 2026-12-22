@@ -1,5 +1,5 @@
 ---
-type SectionProperties = { ariaLabel?: string; id: string; part?: string };
+type SectionProperties = { ariaLabel?: string; id?: string; part?: string };
 
 const { ariaLabel, id, part = id } = Astro.props as SectionProperties;
 ---

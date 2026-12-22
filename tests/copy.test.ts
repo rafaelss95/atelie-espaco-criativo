@@ -35,6 +35,10 @@ import {
   productOrderLink,
   productOrderNotes,
   productOrderWhatsApp,
+  schoolLabelClass,
+  schoolLabelPictureAlt,
+  schoolLabelSchool,
+  schoolLabelTheme,
   shareKitGreeting,
   shippingEstimate,
   totalForQuantityLabel,
@@ -122,4 +126,13 @@ test('writes the values into the examples and hints of the forms', () => {
   expect(agePlaceholderExample(1)).toBe('Ex.: 1 ano');
   expect(incompletePostalCodeMessage(SEVERAL)).toBe('Digite o CEP com 5 números.');
   expect(incompletePostalCodeTooltip(SEVERAL)).toBe('Digite o CEP com 5 números para calcular.');
+});
+
+test('names the details of a school label', () => {
+  expect(schoolLabelClass('Jardim')).toBe('Turma: Jardim');
+  expect(schoolLabelPictureAlt('Coala')).toBe(
+    'Cartelas de etiquetas escolares e chaveiro com o tema Coala',
+  );
+  expect(schoolLabelSchool('Escola Azul')).toBe('Escola: Escola Azul');
+  expect(schoolLabelTheme('Coala')).toBe('Tema: Coala');
 });

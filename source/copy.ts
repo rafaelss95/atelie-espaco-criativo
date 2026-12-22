@@ -27,6 +27,14 @@ export const copy = {
       robots: 'noindex',
       title: 'Página não encontrada | Ateliê Espaço Criativo',
     },
+    schoolLabels: {
+      canonical: 'https://atelie.espacocriativo.workers.dev/etiquetas',
+      description:
+        'Etiquetas escolares personalizadas com nome, turma, escola e tema. Escolha o tema, preencha os dados e peça o orçamento pelo WhatsApp do Ateliê Espaço Criativo.',
+      image: 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png',
+      robots: '',
+      title: 'Etiquetas escolares | Ateliê Espaço Criativo',
+    },
   },
   text: {
     aboutMileneImageAlt: 'Milene, do Ateliê Espaço Criativo, segurando uma lembrança com flores',
@@ -158,6 +166,33 @@ export const copy = {
     productTemplateTitle: 'Produtos personalizados para festas | Ateliê Espaço Criativo',
     quickOrderWhatsAppGreeting:
       'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.',
+    schoolClassLabel: 'Turma',
+    schoolClassPlaceholder: 'Ex.: Jardim',
+    schoolLabel: 'Escola',
+    schoolLabelBlueHedgehog: 'Ouriço azul',
+    schoolLabelBluePuppy: 'Cachorrinho azul',
+    schoolLabelBoyWithBackpack: 'Menino de mochila',
+    schoolLabelCapybara: 'Capivara',
+    schoolLabelDinosaur: 'Dinossauro',
+    schoolLabelGirlWithBackpack: 'Menina de mochila',
+    schoolLabelGirlWithUniform: 'Menina de uniforme',
+    schoolLabelKoala: 'Coala',
+    schoolLabelPinkPuppies: 'Cachorrinhas rosa',
+    schoolLabelPrincesses: 'Princesas',
+    schoolLabelQuoteButton: 'Pedir orçamento no WhatsApp',
+    schoolLabelSingers: 'Trio de cantoras',
+    schoolLabelSpider: 'Aranha',
+    schoolLabelThemeHint: 'Quer outro tema? Conte nas observações.',
+    schoolLabelThemeLabel: 'Tema',
+    schoolLabelTrainer: 'Treinador',
+    schoolLabelUnicorn: 'Unicórnio',
+    schoolLabelsDescription:
+      'Etiquetas com o nome, a turma, a escola e o tema da criança, em cartelas de tamanhos diferentes, e chaveiro no mesmo tema.',
+    schoolLabelsHeading: 'Etiquetas escolares',
+    schoolLabelsLink: 'Ver etiquetas',
+    schoolLabelsNavigationLabel: 'Etiquetas',
+    schoolLabelsPill: 'Volta às aulas',
+    schoolPlaceholder: 'Ex.: nome da escola',
     shippingNationwideSuffix: ' • Envio para todo o Brasil',
     shippingUnavailableMessage:
       'Não foi possível calcular o frete. Confira o CEP ou confirme o valor com a gente pelo WhatsApp.',
@@ -315,6 +350,22 @@ export function productOrderNotes(value: string): string {
 
 export function productOrderWhatsApp(product: string): string {
   return `Olá! Tenho interesse em ${product} e gostaria de fazer um pedido.`;
+}
+
+export function schoolLabelClass(value: string): string {
+  return `Turma: ${value}`;
+}
+
+export function schoolLabelPictureAlt(theme: string): string {
+  return `Cartelas de etiquetas escolares e chaveiro com o tema ${theme}`;
+}
+
+export function schoolLabelSchool(value: string): string {
+  return `Escola: ${value}`;
+}
+
+export function schoolLabelTheme(value: string): string {
+  return `Tema: ${value}`;
 }
 
 export function shareKitGreeting(url: string): string {

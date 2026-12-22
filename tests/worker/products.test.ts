@@ -142,6 +142,7 @@ test('builds the product sitemap from active D1 records', async () => {
   const sitemap = await response.text();
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(response.headers.get('Content-Type')).toContain('application/xml');
+  expect(sitemap).toContain('/etiquetas</loc>');
   expect(sitemap).toContain('/produtos/kit-festa-luxo-meninas');
 });
 

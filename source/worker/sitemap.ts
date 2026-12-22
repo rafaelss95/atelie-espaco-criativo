@@ -23,7 +23,7 @@ export async function productSitemap(
   const productPaths = results.map(
     (row) => `/produtos/${encodeURIComponent(String(row.route_slug))}`,
   );
-  const locations = ['/', '/catalogo', ...productPaths].map(
+  const locations = ['/', '/catalogo', '/etiquetas', ...productPaths].map(
     (path) => `<url><loc>${origin}${path}</loc></url>`,
   );
   const body = [

@@ -1,0 +1,62 @@
+---
+import BackLink from '#components/BackLink.astro';
+import CartPanel from '#components/CartPanel.astro';
+import Footer from '#components/Footer.astro';
+import Header from '#components/Header.astro';
+import MobileFloatChrome from '#components/MobileFloatChrome.astro';
+import LabelIcon from '#components/LabelIcon.astro';
+import Pill from '#components/Pill.astro';
+import SchoolLabelForm from '#components/SchoolLabelForm.astro';
+import ToTopButton from '#components/ToTopButton.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
+import { copy } from '#source/copy.ts';
+---
+<ShopLayout
+  canonical={copy.pages.schoolLabels.canonical}
+  clientScript={true}
+  description={copy.pages.schoolLabels.description}
+  image={copy.pages.schoolLabels.image}
+  robots={copy.pages.schoolLabels.robots}
+  title={copy.pages.schoolLabels.title}
+>
+  <a class="skip-link" href="#content">
+    {copy.text.skipToMainContent}
+  </a>
+  <Header labelsAreCurrent />
+  <main id="content" tabindex="-1">
+    <section class="etiquetas-section" data-part="product-detail">
+      <BackLink href="/" label={copy.text.homeLinkLabel} />
+      <div>
+        <Pill icon={LabelIcon} label={copy.text.schoolLabelsPill} />
+      </div>
+      <h1 class="etiquetas-title" data-part="product-title">
+        {copy.text.schoolLabelsHeading}
+      </h1>
+      <p class="etiquetas-description">{copy.text.schoolLabelsDescription}</p>
+      <SchoolLabelForm />
+    </section>
+  </main>
+  <Footer />
+  <CartPanel />
+  <MobileFloatChrome />
+  <ToTopButton />
+</ShopLayout>
+<style>
+  .etiquetas-description {
+    color: var(--color-text-muted);
+    max-width: 36.25rem;
+  }
+
+  .etiquetas-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: var(--space-48) 0;
+  }
+
+  .etiquetas-title {
+    font-size: clamp(var(--font-size-26), 3.4vw, var(--font-size-38));
+    font-weight: 900;
+    line-height: var(--line-height-tight);
+  }
+</style>

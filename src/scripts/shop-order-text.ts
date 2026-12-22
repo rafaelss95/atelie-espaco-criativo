@@ -16,6 +16,9 @@ import {
   productOrderLink,
   productOrderNotes,
   productOrderWhatsApp,
+  schoolLabelClass,
+  schoolLabelSchool,
+  schoolLabelTheme,
 } from '#source/copy.ts';
 import { formatEventDate } from '#source/event-date.ts';
 import { isCompletePostalCode } from '#source/postal-code.ts';
@@ -41,6 +44,9 @@ export function productOrderText(state: ShopState, detail: ParentNode): string {
   const details: [(value: string) => string, string][] = [
     [cartSummaryName, fieldValue(form, '[name=person-name]')],
     [cartSummaryAge, fieldValue(form, '[name=person-age]')],
+    [schoolLabelClass, fieldValue(form, '[name=person-class]')],
+    [schoolLabelSchool, fieldValue(form, '[name=person-school]')],
+    [schoolLabelTheme, fieldValue(form, '[name=label-theme]:checked')],
     [cartMessageGender, fieldValue(form, '[name=person-gender]:checked')],
     [cartMessageEventDate, fieldValue(form, '[name=event-date]')],
     [cartSummaryPieceCount, fieldValue(form, '[name=person-units]:checked')],

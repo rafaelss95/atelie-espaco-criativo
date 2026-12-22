@@ -30,6 +30,7 @@ const navigationLabels = [
   copy.text.faqNavigationLabel,
   copy.text.feedbacksNavigationLabel,
   copy.text.processNavigationLabel,
+  copy.text.schoolLabelsNavigationLabel,
 ];
 const pagePaths = ['/', '/catalogo', '/produtos/kit-sacolinhas-meninas'];
 const wideViewports = [

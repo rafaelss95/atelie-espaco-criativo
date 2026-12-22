@@ -1,0 +1,166 @@
+---
+import { Image } from 'astro:assets';
+import blueHedgehog from '#assets/school-labels/blue-hedgehog.webp';
+import bluePuppy from '#assets/school-labels/blue-puppy.webp';
+import boyWithBackpack from '#assets/school-labels/boy-with-backpack.webp';
+import capybara from '#assets/school-labels/capybara.webp';
+import dinosaur from '#assets/school-labels/dinosaur.webp';
+import girlWithBackpack from '#assets/school-labels/girl-with-backpack.webp';
+import girlWithUniform from '#assets/school-labels/girl-with-uniform.webp';
+import koala from '#assets/school-labels/koala.webp';
+import pinkPuppies from '#assets/school-labels/pink-puppies.webp';
+import princesses from '#assets/school-labels/princesses.webp';
+import singers from '#assets/school-labels/singers.webp';
+import spider from '#assets/school-labels/spider.webp';
+import trainer from '#assets/school-labels/trainer.webp';
+import unicorn from '#assets/school-labels/unicorn.webp';
+import { copy, schoolLabelPictureAlt } from '#source/copy.ts';
+
+const themes = [
+  { name: copy.text.schoolLabelSpider, picture: spider },
+  { name: copy.text.schoolLabelBluePuppy, picture: bluePuppy },
+  { name: copy.text.schoolLabelPinkPuppies, picture: pinkPuppies },
+  { name: copy.text.schoolLabelCapybara, picture: capybara },
+  { name: copy.text.schoolLabelKoala, picture: koala },
+  { name: copy.text.schoolLabelDinosaur, picture: dinosaur },
+  { name: copy.text.schoolLabelGirlWithBackpack, picture: girlWithBackpack },
+  { name: copy.text.schoolLabelGirlWithUniform, picture: girlWithUniform },
+  { name: copy.text.schoolLabelBoyWithBackpack, picture: boyWithBackpack },
+  { name: copy.text.schoolLabelBlueHedgehog, picture: blueHedgehog },
+  { name: copy.text.schoolLabelPrincesses, picture: princesses },
+  { name: copy.text.schoolLabelTrainer, picture: trainer },
+  { name: copy.text.schoolLabelSingers, picture: singers },
+  { name: copy.text.schoolLabelUnicorn, picture: unicorn },
+];
+---
+<fieldset class="school-label-theme-fieldset">
+  <legend class="school-label-theme-fieldset-legend">
+    {copy.text.schoolLabelThemeLabel}
+  </legend>
+  <div class="school-label-theme-fieldset-options">
+    {themes.map(({ name, picture }) => (
+      <label class="school-label-theme-fieldset-option">
+        <input
+          class="school-label-theme-fieldset-input"
+          name="label-theme"
+          type="radio"
+          value={name}
+        />
+        <span class="school-label-theme-fieldset-face">
+          <Image
+            alt={schoolLabelPictureAlt(name)}
+            class="school-label-theme-fieldset-picture"
+            loading="lazy"
+            sizes="(width > 60rem) 14rem, 46vw"
+            src={picture}
+            widths={[240, 480]}
+          />
+          <span class="school-label-theme-fieldset-name">{name}</span>
+        </span>
+      </label>
+    ))}
+  </div>
+</fieldset>
+<style>
+  .school-label-theme-fieldset {
+    border: 0;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .school-label-theme-fieldset-face {
+    border: 0.125rem solid var(--color-border);
+    border-radius: var(--radius-18);
+    display: block;
+    font-size: var(--font-size-13);
+    font-weight: 800;
+    overflow: hidden;
+    text-align: center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--duration-200) ease,
+        border-color var(--duration-200) ease,
+        color var(--duration-200) ease,
+        scale var(--duration-200) var(--ease-spring);
+    }
+  }
+
+  .school-label-theme-fieldset-input {
+    appearance: none;
+    height: 100%;
+    inset: 0;
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+    z-index: var(--layer-raised);
+  }
+
+  .school-label-theme-fieldset-input:active
+    + .school-label-theme-fieldset-face {
+    scale: 0.98;
+  }
+
+  .school-label-theme-fieldset-input:checked
+    + .school-label-theme-fieldset-face {
+    background: var(--color-rose-530);
+    border-color: var(--color-rose-530);
+    color: var(--color-fixed-white);
+  }
+
+  .school-label-theme-fieldset-input:focus-visible
+    + .school-label-theme-fieldset-face {
+    outline: 0.1875rem solid var(--color-accent);
+    outline-offset: 0.1875rem;
+  }
+
+  .school-label-theme-fieldset-input:hover:not(:checked)
+    + .school-label-theme-fieldset-face {
+    @media (hover: hover) {
+      border-color: var(--color-border-accent-soft);
+    }
+  }
+
+  .school-label-theme-fieldset-input:not(:checked)
+    + .school-label-theme-fieldset-face {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .school-label-theme-fieldset-legend {
+    font-size: var(--font-size-13);
+    font-weight: 800;
+    padding: 0 0 var(--space-6);
+  }
+
+  .school-label-theme-fieldset-name {
+    display: block;
+    padding: var(--space-8);
+  }
+
+  .school-label-theme-fieldset-option {
+    min-width: 0;
+    position: relative;
+  }
+
+  .school-label-theme-fieldset-options {
+    display: grid;
+    gap: var(--space-12);
+
+    @media (--screen-from-60) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .school-label-theme-fieldset-picture {
+    aspect-ratio: 1;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+</style>

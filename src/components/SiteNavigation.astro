@@ -1,11 +1,17 @@
 ---
 import { copy } from '#source/copy.ts';
 
-type SiteNavigationProperties = { catalogIsCurrent?: boolean };
+type SiteNavigationProperties = {
+  catalogIsCurrent?: boolean;
+  labelsAreCurrent?: boolean;
+};
 
-const { catalogIsCurrent = false } = Astro.props as SiteNavigationProperties;
+const { catalogIsCurrent = false, labelsAreCurrent = false } =
+  Astro.props as SiteNavigationProperties;
 const catalogCurrent = catalogIsCurrent ? 'page' : undefined;
 const catalogActive = catalogIsCurrent ? '' : undefined;
+const labelsCurrent = labelsAreCurrent ? 'page' : undefined;
+const labelsActive = labelsAreCurrent ? '' : undefined;
 ---
 <nav
   aria-label={copy.text.mainNavigationAriaLabel}
@@ -20,6 +26,14 @@ const catalogActive = catalogIsCurrent ? '' : undefined;
     href="/catalogo"
   >
     {copy.text.catalogNavigationLabel}
+  </a>
+  <a
+    aria-current={labelsCurrent}
+    class="site-navigation-link"
+    data-active={labelsActive}
+    href="/etiquetas"
+  >
+    {copy.text.schoolLabelsNavigationLabel}
   </a>
   <a
     class="site-navigation-link"
@@ -57,7 +71,7 @@ const catalogActive = catalogIsCurrent ? '' : undefined;
     @media (--large-screen) {
       align-items: center;
       flex-wrap: wrap;
-      gap: 0 var(--space-24);
+      gap: 0 var(--space-20);
       justify-content: center;
       min-width: 0;
     }

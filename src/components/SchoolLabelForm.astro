@@ -1,0 +1,98 @@
+---
+import Button from '#components/Button.astro';
+import FloatField from '#components/FloatField.astro';
+import SchoolLabelThemeFieldset from '#components/SchoolLabelThemeFieldset.astro';
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import { ButtonKind, ButtonLayout } from '#source/button.ts';
+import { copy } from '#source/copy.ts';
+import { whatsappSiteOrderHref } from '#source/store.ts';
+---
+<form class="school-label-form" data-part="product-form">
+  <SchoolLabelThemeFieldset />
+  <div class="school-label-form-fields">
+    <p class="school-label-form-hint">{copy.text.schoolLabelThemeHint}</p>
+    <div class="school-label-form-names">
+      <FloatField label={copy.text.nameLabel}>
+        <input
+          aria-label={copy.text.nameLabel}
+          autocomplete="off"
+          maxlength="40"
+          name="person-name"
+          placeholder={copy.text.namePlaceholderExample}
+          type="text"
+        />
+      </FloatField>
+      <FloatField label={copy.text.schoolClassLabel}>
+        <input
+          aria-label={copy.text.schoolClassLabel}
+          autocomplete="off"
+          maxlength="40"
+          name="person-class"
+          placeholder={copy.text.schoolClassPlaceholder}
+          type="text"
+        />
+      </FloatField>
+      <FloatField label={copy.text.schoolLabel}>
+        <input
+          aria-label={copy.text.schoolLabel}
+          autocomplete="off"
+          maxlength="60"
+          name="person-school"
+          placeholder={copy.text.schoolPlaceholder}
+          type="text"
+        />
+      </FloatField>
+    </div>
+    <FloatField label={copy.text.observationsLabel}>
+      <textarea
+        aria-label={copy.text.observationsLabel}
+        maxlength="280"
+        name="person-notes"
+        placeholder={copy.text.observationsPlaceholder}
+        rows="3"
+      ></textarea>
+    </FloatField>
+    <Button
+      dataKind={ButtonKind.WHATSAPP}
+      dataLayout={ButtonLayout.EXPANDED}
+      dataPart="product-order-link"
+      href={whatsappSiteOrderHref()}
+      rel="noopener"
+      target="_blank"
+    >
+      <WhatsAppIcon />
+      {copy.text.schoolLabelQuoteButton}
+    </Button>
+  </div>
+</form>
+<style>
+  .school-label-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .school-label-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .school-label-form-hint {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+  }
+
+  .school-label-form-names {
+    display: grid;
+    gap: var(--space-16);
+
+    @media (--screen-from-60) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
