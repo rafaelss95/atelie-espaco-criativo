@@ -14,7 +14,6 @@ import { hydrateFeedbacks } from '#shop/shop-feedbacks.ts';
 import { startFloats } from '#shop/shop-floats.ts';
 import { startFreightFields } from '#shop/shop-freight.ts';
 import { startWhatsAppLinks } from '#shop/shop-links.ts';
-import { startVideos } from '#shop/shop-media.ts';
 import { startNavigation } from '#shop/shop-navigation.ts';
 import { refreshOrderLinks } from '#shop/shop-order-text.ts';
 import { syncPriceOffers } from '#shop/shop-price-offers.ts';
@@ -24,6 +23,7 @@ import { startReveal } from '#shop/shop-reveal.ts';
 import { cartElements, createShopState } from '#shop/shop-state.ts';
 import { startTheme } from '#shop/shop-theme.ts';
 import { startPageTooltip } from '#shop/shop-tooltips.ts';
+import { startZoom } from '#shop/shop-zoom.ts';
 
 let bootedBody: HTMLElement | null = null;
 let session: AbortController | null = null;
@@ -88,10 +88,10 @@ function startPage(signal: AbortSignal): void {
     startProductGallery,
     startFloats,
     startFaq,
+    startZoom,
   ]) {
     start(shop);
   }
-  startVideos();
   syncPriceOffers();
   renderCart(shop);
   refreshOrderLinks(shop);
@@ -101,7 +101,7 @@ function startPage(signal: AbortSignal): void {
   void hydrateCatalogProducts(shop);
   void hydrateProductPage(shop);
   void hydrateCategories();
-  void hydrateFeedbacks();
+  void hydrateFeedbacks(shop);
 }
 
 document.addEventListener('astro:page-load', bootShop);

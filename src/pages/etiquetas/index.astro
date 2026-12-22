@@ -1,0 +1,30 @@
+---
+import CartPanel from '#components/CartPanel.astro';
+import Footer from '#components/Footer.astro';
+import Header from '#components/Header.astro';
+import MobileFloatChrome from '#components/MobileFloatChrome.astro';
+import SchoolLabelGallery from '#components/SchoolLabelGallery.astro';
+import ToTopButton from '#components/ToTopButton.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
+import { copy } from '#source/copy.ts';
+---
+<ShopLayout
+  canonical={copy.pages.schoolLabels.canonical}
+  clientScript={true}
+  description={copy.pages.schoolLabels.description}
+  image={copy.pages.schoolLabels.image}
+  robots={copy.pages.schoolLabels.robots}
+  title={copy.pages.schoolLabels.title}
+>
+  <a class="skip-link" href="#content">
+    {copy.text.skipToMainContent}
+  </a>
+  <Header labelsAreCurrent />
+  <main id="content" tabindex="-1">
+    <SchoolLabelGallery />
+  </main>
+  <Footer />
+  <CartPanel />
+  <MobileFloatChrome />
+  <ToTopButton />
+</ShopLayout>

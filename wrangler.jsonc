@@ -5,7 +5,7 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/produtos/*"],
+    "run_worker_first": ["/api/*", "/catalogo", "/produtos/*", "/sitemap.xml"],
   },
   "compatibility_date": "2026-12-03",
   "durable_objects": {
@@ -35,6 +35,7 @@
     "MELHOR_ENVIO_BASE_URL": "https://melhorenvio.com.br",
     "MELHOR_ENVIO_REDIRECT_URI": "https://atelie.espacocriativo.workers.dev/api/shipping/callback",
     "OWNER_EMAIL": "milenefontes2001@icloud.com",
+    "PARTY_PRODUCTS_OPEN": "false",
     "SHIPPING_MEASURES_CONFIRMED": "false",
     "STORE_ORIGIN_POSTAL_CODE": "49025620",
   },

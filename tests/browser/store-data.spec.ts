@@ -38,7 +38,7 @@ test('the catalog explains a store API that does not answer', async ({ page }) =
 test('the home page leaves out the feedback section without feedback', async ({ page }) => {
   await page.route('**/api/feedbacks', (route) => route.fulfill({ json: { feedbacks: [] } }));
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: copy.text.partyFavoritesHeading })).toBeVisible();
+  await expect(page.getByRole('heading', { name: copy.text.processIntro })).toBeVisible();
   await expect(page.getByRole('heading', { name: copy.text.feedbacksSectionHeading })).toHaveCount(
     0,
   );

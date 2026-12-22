@@ -13,7 +13,6 @@ import {
 } from '#source/copy';
 import { store } from '#source/store';
 import { addToCart, closeCart, openCart } from '#tests/browser/helpers/cart';
-import { reachableLink } from '#tests/browser/helpers/navigation';
 import { LUXURY_KIT_PATH } from '#tests/browser/helpers/products';
 
 const BAGS_TITLE = 'Kit Sacolinhas Personalizadas';
@@ -21,13 +20,8 @@ const PERSON_AGE = '5 anos';
 const PERSON_NAME = 'Helena';
 const PERSON_NOTES = 'Borboletas e laço rosa';
 
-test('an order goes from the home page to WhatsApp', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    copy.text.homeHeroMemorableMemories,
-  );
-  const catalogLink = await reachableLink(page, copy.text.catalogNavigationLabel);
-  await catalogLink.click();
+test('an order goes from the catalog to WhatsApp', async ({ page }) => {
+  await page.goto('/catalogo');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     copy.text.catalogNavigationLabel,
   );

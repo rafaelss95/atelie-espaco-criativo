@@ -20,19 +20,19 @@ import {
 
 const CENTER_TOLERANCE_IN_PIXELS = 2;
 const HEADER_HEIGHT_LIMIT_IN_PIXELS = 80;
+const HOME_PATH = '/';
 const NAVIGATION_GAP_IN_PIXELS = 16;
 const NARROW_TARGET_SIZE_IN_PIXELS = 40;
 const TARGET_SIZE_IN_PIXELS = 44;
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const navigationLabels = [
   copy.text.aboutUsNavigationLabel,
-  copy.text.catalogNavigationLabel,
   copy.text.faqNavigationLabel,
   copy.text.feedbacksNavigationLabel,
   copy.text.processNavigationLabel,
   copy.text.schoolLabelsNavigationLabel,
 ];
-const pagePaths = ['/', '/catalogo', '/produtos/kit-sacolinhas-meninas'];
+const pagePaths = [HOME_PATH, '/catalogo', '/produtos/kit-sacolinhas-meninas'];
 const wideViewports = [
   desktopViewport,
   { height: 900, width: 1440 },
@@ -47,7 +47,7 @@ for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport]) {
     const targetSize = isNarrow ? NARROW_TARGET_SIZE_IN_PIXELS : TARGET_SIZE_IN_PIXELS;
     for (const path of pagePaths) {
       await page.goto(path);
-      const controls = headerControls(page);
+      const controls = headerControls(page, path);
       const boxes: NamedBox[] = [];
       for (const control of [menuButton(page), ...controls]) {
         boxes.push({ box: await boxOf(control), name: String(control) });
@@ -73,7 +73,7 @@ for (const size of wideViewports) {
     page,
   }) => {
     await page.setViewportSize(size);
-    for (const path of ['/', '/catalogo']) {
+    for (const path of [HOME_PATH, '/catalogo']) {
       await page.goto(path);
       await expect(menuButton(page)).toBeHidden();
       const boxes: NamedBox[] = [];
@@ -84,7 +84,7 @@ for (const size of wideViewports) {
       }
       expect(new Set(boxes.map(({ box }) => box.y)).size).toBe(1);
       const navigation = await boxOf(mainNavigation(page));
-      const [firstControl] = headerControls(page);
+      const [firstControl] = headerControls(page, path);
       const nameBox = await boxOf(brandName(page));
       const controlBox = await boxOf(firstControl);
       expect(navigation.x - nameBox.x - nameBox.width).toBeGreaterThanOrEqual(
@@ -165,11 +165,11 @@ async function expectClearHeader(page: Page, boxes: ReadonlyArray<NamedBox>): Pr
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 }
 
-function headerControls(page: Page): [Locator, ...Locator[]] {
+function headerControls(page: Page, path: string): [Locator, ...Locator[]] {
   const header = page.getByRole('banner');
   return [
     header.getByRole('switch'),
-    cartOpener(page),
+    ...(path === HOME_PATH ? [] : [cartOpener(page)]),
     header.getByRole('link', { name: copy.text.shopeeLabel }),
     header.getByRole('link', { name: copy.text.whatsappWord }),
   ];

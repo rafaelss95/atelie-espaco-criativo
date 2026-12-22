@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
-import { cartDialog, openCart } from '#tests/browser/helpers/cart';
+import { cartDialog, openCart, saveKit } from '#tests/browser/helpers/cart';
 import { mainNavigation, menuButton, reachableLink } from '#tests/browser/helpers/navigation';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 
@@ -49,6 +49,7 @@ for (const section of sectionLinks) {
 }
 
 test('a link of the header closes the cart and reaches its section @mouse', async ({ page }) => {
+  await saveKit(page);
   await page.goto('/');
   await openCart(page);
   await mainNavigation(page).getByRole('link', { name: faqLink.label }).click();

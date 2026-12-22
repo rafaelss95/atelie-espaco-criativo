@@ -9,7 +9,6 @@ import ProcessSection from '#components/ProcessSection.astro';
 import AboutSection from '#components/AboutSection.astro';
 import HeroSection from '#components/HeroSection.astro';
 import FaqSection from '#components/FaqSection.astro';
-import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
 import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
 import { copy } from '#source/copy.ts';
@@ -28,10 +27,8 @@ import { copy } from '#source/copy.ts';
   <Header />
   <main id="content" tabindex="-1">
     <HeroSection />
-    <SchoolLabelsSection />
     <ProcessSection />
     <FeedbackSection
-      feedbacks={[]}
       heading={copy.text.feedbacksSectionHeading}
       icon={FeedbackIcon}
       label={copy.text.feedbacksLabel}

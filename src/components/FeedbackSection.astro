@@ -1,125 +1,62 @@
 ---
+import ChevronLeftIcon from '#components/ChevronLeftIcon.astro';
+import ChevronRightIcon from '#components/ChevronRightIcon.astro';
 import FeedbackCard from '#components/FeedbackCard.astro';
+import IconButton from '#components/IconButton.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import type { IconComponent } from '#source/icon-component.ts';
-import {
-  emptyFeedback,
-  previewFeedbacks,
-} from '#source/feedback-repository.ts';
-import type { FeedbackRecord } from '#source/feedback-repository.ts';
+import { copy } from '#source/copy.ts';
+import { emptyFeedback } from '#source/feedback-repository.ts';
 
-type Properties = {
-  feedbacks: ReadonlyArray<FeedbackRecord>;
-  heading: string;
-  icon: IconComponent;
-  label: string;
-};
+type Properties = { heading: string; icon: IconComponent; label: string };
 
-const { feedbacks, heading, icon, label } = Astro.props as Properties;
-const shownFeedbacks = previewFeedbacks(feedbacks);
+const { heading, icon, label } = Astro.props as Properties;
 ---
 <Section id="feedbacks">
   <SectionHeading heading={heading} icon={icon} label={label} />
   <div
     aria-label={heading}
     class="feedback-section-carousel"
-    data-carousel="feedback"
     data-part="feedback-carousel"
     role="region"
     tabindex="0"
-  >
-    <div class="feedback-section-track" data-looped="1">
-      <div class="feedback-section-set" data-part="feedback-set">
-        {shownFeedbacks.map((feedback) => (
-          <FeedbackCard feedback={feedback} />
-        ))}
-      </div>
-      <div
-        aria-hidden="true"
-        class="feedback-section-set"
-        data-part="feedback-set"
-      >
-        {shownFeedbacks.map((feedback) => (
-          <FeedbackCard feedback={feedback} />
-        ))}
-      </div>
-    </div>
-    <template data-part="feedback-card-template">
-      <FeedbackCard feedback={emptyFeedback} />
-    </template>
+  ></div>
+  <template data-part="feedback-card-template">
+    <FeedbackCard feedback={emptyFeedback} />
+  </template>
+  <div class="feedback-section-controls">
+    <IconButton
+      ariaLabel={copy.text.previousFeedbackLabel}
+      dataPart="previous-feedback"
+      tooltip={copy.text.previousFeedbackLabel}
+    >
+      <ChevronLeftIcon />
+    </IconButton>
+    <IconButton
+      ariaLabel={copy.text.nextFeedbackLabel}
+      dataPart="next-feedback"
+      tooltip={copy.text.nextFeedbackLabel}
+    >
+      <ChevronRightIcon />
+    </IconButton>
   </div>
 </Section>
 <style>
   .feedback-section-carousel {
-    min-width: 0;
-    padding: var(--space-8) 0 var(--space-16);
-
-    @media (prefers-reduced-motion: no-preference) {
-      overflow: hidden;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      overflow: auto hidden;
-    }
-  }
-
-  .feedback-section-carousel:focus-visible {
-    --feedback-slide-state: paused;
-  }
-
-  .feedback-section-carousel:hover:not(:focus-visible) {
-    @media (hover: hover) {
-      --feedback-slide-state: paused;
-    }
-
-    @media (hover: none) {
-      --feedback-slide-state: running;
-    }
-  }
-
-  .feedback-section-carousel:not(:focus-visible, :hover) {
-    --feedback-slide-state: running;
-  }
-
-  .feedback-section-set {
+    display: flex;
     gap: var(--space-16);
-    padding: 0 var(--space-16) 0 0;
+    min-height: 24rem;
+    min-width: 0;
+    overflow: auto hidden;
+    padding: var(--space-8) 0 var(--space-16);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
-  .feedback-section-set:not([aria-hidden='true']) {
+  .feedback-section-controls {
     display: flex;
-  }
-
-  .feedback-section-set[aria-hidden='true'] {
-    @media (prefers-reduced-motion: no-preference) {
-      display: flex;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      display: none;
-    }
-  }
-
-  .feedback-section-track {
-    align-items: flex-start;
-    display: flex;
-    min-height: 21rem;
-    width: max-content;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: feedback-section-slide var(--duration-35900) linear infinite
-        var(--feedback-slide-state);
-    }
-  }
-
-  @keyframes feedback-section-slide {
-    from {
-      transform: translateX(0);
-    }
-
-    to {
-      transform: translateX(-50%);
-    }
+    gap: var(--space-8);
+    justify-content: center;
   }
 </style>

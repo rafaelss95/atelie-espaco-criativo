@@ -5,10 +5,7 @@ import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import { settle } from '#tests/browser/helpers/motion';
 import { projectTheme, ThemeName } from '#tests/browser/helpers/themes';
 
-const HERO_FRAME_MAXIMUM_RATIO = 0.52;
 const HOVER_LIFT_IN_PIXELS = 2;
-const POSTER_RATIO_TOLERANCE = 0.01;
-const SIZE_TOLERANCE_IN_PIXELS = 2;
 const processSteps = [
   { animation: 'process-choose-cursor', icon: 'selection', part: 'selection-cursor' },
   { animation: 'process-personalize-write', icon: 'personalization', part: 'personalize-writing' },
@@ -19,25 +16,6 @@ const starColorByTheme = {
   [ThemeName.DARK]: 'rgb(255, 171, 0)',
   [ThemeName.LIGHT]: 'rgb(180, 83, 9)',
 } as const satisfies Record<ThemeName, string>;
-
-test.beforeEach(async ({ page }) => {
-  await page.route('**/assets/hero-kits.mp4', (route) => route.abort());
-});
-
-test('the highlights lead to products that exist', async ({ page, request }) => {
-  await page.goto('/');
-  const highlights = page.locator('[data-part="product-highlight"]').filter({ visible: true });
-  await expect(highlights.first()).toBeVisible();
-  for (const highlight of await highlights.all()) {
-    await expect(highlight.locator('[data-part="product-highlight-title"]')).not.toBeEmpty();
-    await expect(highlight.locator('[data-part="product-highlight-image"]')).toBeVisible();
-    const address = (await highlight.getAttribute('href')) ?? '';
-    expect(address).toMatch(/^\/produtos\/[a-z\d-]+$/u);
-    const response = await request.get(address);
-    expect(response.ok()).toBe(true);
-    expect(new URL(response.url()).pathname).toBe(address);
-  }
-});
 
 test('the feedbacks of the store show on the home page', async ({ page }, information) => {
   await page.goto('/');
@@ -50,37 +28,11 @@ test('the feedbacks of the store show on the home page', async ({ page }, inform
   );
 });
 
-test('the video keeps its frame before it loads and without the web font', async ({ page }) => {
-  await page.route('**/fonts.googleapis.com/**', (route) => route.abort());
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const frame = page.locator('[data-part="hero-motion"]');
-  const video = frame.locator('video');
-  await expect(video).toHaveAttribute('loop');
-  const first = await boxOf(frame);
-  const videoBox = await boxOf(video);
-  expect(Math.abs(videoBox.width - first.width)).toBeLessThanOrEqual(SIZE_TOLERANCE_IN_PIXELS);
-  const posterRatio = await video.evaluate(async (element) => {
-    const poster = new Image();
-    poster.src = element.getAttribute('poster') ?? '';
-    await poster.decode();
-    return poster.naturalWidth / poster.naturalHeight;
-  });
-  expect(Math.abs(posterRatio - first.width / first.height)).toBeLessThan(POSTER_RATIO_TOLERANCE);
-  const card = await boxOf(
-    page.getByRole('region', { name: copy.text.bestSellingProductsHeading }),
-  );
-  expect(first.height).toBeLessThan(card.height * HERO_FRAME_MAXIMUM_RATIO);
-  await page.waitForLoadState('load');
-  await expect(page.locator('[data-part="product-highlight-image"]').first()).toBeVisible();
-  const last = await boxOf(frame);
-  expect(Math.abs(last.width - first.width)).toBeLessThanOrEqual(SIZE_TOLERANCE_IN_PIXELS);
-});
-
 test('the cards share one lift under the pointer @mouse', async ({ page }) => {
   await page.goto('/');
   const steps = page.getByRole('region', { name: copy.text.howWeFulfillOrdersHeading });
-  const videoCard = page.getByRole('region', { name: copy.text.bestSellingProductsHeading });
-  await expectLift(videoCard);
+  const labelsCard = page.getByRole('region', { name: copy.text.schoolLabelsHeading });
+  await expectLift(labelsCard);
   await expect(steps.getByRole('article')).toHaveCount(processSteps.length);
   for (const card of await steps.getByRole('article').all()) {
     await expectLift(card);
@@ -97,7 +49,14 @@ test('each step of the process moves on its own', async ({ page }) => {
   }
 });
 
-for (const path of ['/', '/404.html', '/catalogo', '/produtos/kit-sacolinhas-meninas']) {
+for (const path of [
+  '/',
+  '/404.html',
+  '/catalogo',
+  '/etiquetas',
+  '/etiquetas/kit-basico',
+  '/produtos/kit-sacolinhas-meninas',
+]) {
   test(`the page ${path} stays inside the screen @mobile-layout @scroll-bounds`, async ({
     page,
   }) => {
@@ -123,22 +82,3 @@ async function expectLift(card: Locator): Promise<void> {
     })
     .toBeGreaterThan(HOVER_LIFT_IN_PIXELS);
 }
-
-test('the feedback slides again after a tap or a click', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const track = page.locator('[data-part="feedback-carousel"] > [data-looped]');
-  const carousel = page.locator('[data-part="feedback-carousel"]');
-  await carousel.click();
-  await page.mouse.move(0, 0);
-  await expect(track).toHaveCSS('animation-play-state', 'running');
-});
-
-test('the feedback scrolls by hand with reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  const carousel = page.locator('[data-part="feedback-carousel"]');
-  await expect(carousel.getByRole('article').first()).toBeAttached();
-  await expect(carousel).toHaveCSS('overflow-x', 'auto');
-  await expect(carousel).toHaveCSS('overflow-y', 'hidden');
-});

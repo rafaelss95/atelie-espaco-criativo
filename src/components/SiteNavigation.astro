@@ -1,15 +1,9 @@
 ---
 import { copy } from '#source/copy.ts';
 
-type SiteNavigationProperties = {
-  catalogIsCurrent?: boolean;
-  labelsAreCurrent?: boolean;
-};
+type SiteNavigationProperties = { labelsAreCurrent?: boolean };
 
-const { catalogIsCurrent = false, labelsAreCurrent = false } =
-  Astro.props as SiteNavigationProperties;
-const catalogCurrent = catalogIsCurrent ? 'page' : undefined;
-const catalogActive = catalogIsCurrent ? '' : undefined;
+const { labelsAreCurrent = false } = Astro.props as SiteNavigationProperties;
 const labelsCurrent = labelsAreCurrent ? 'page' : undefined;
 const labelsActive = labelsAreCurrent ? '' : undefined;
 ---
@@ -19,14 +13,6 @@ const labelsActive = labelsAreCurrent ? '' : undefined;
   data-part="site-navigation"
   id="site-navigation"
 >
-  <a
-    aria-current={catalogCurrent}
-    class="site-navigation-link"
-    data-active={catalogActive}
-    href="/catalogo"
-  >
-    {copy.text.catalogNavigationLabel}
-  </a>
   <a
     aria-current={labelsCurrent}
     class="site-navigation-link"

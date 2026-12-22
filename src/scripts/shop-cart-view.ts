@@ -15,6 +15,8 @@ import { copy, openCartWithCountAriaLabel, perPiecePrice } from '#source/copy.ts
 import { packQuantity } from '#source/packs.ts';
 import { whatsappMeHref } from '#source/store.ts';
 
+const NARROW_SCREEN_QUERY = '(max-width: 45rem)';
+const OFFERED_SLOT = 'offered';
 const PERSON_SEPARATOR = ' · ';
 
 export function assetPath(source: string): string {
@@ -38,6 +40,7 @@ export function bump(element: Element | null): void {
 export function renderCart(shop: Shop, change: CartChange | null = null): void {
   const { elements, state } = shop;
   syncCartCount(shop);
+  syncCartOpeners(shop);
   const rows = state.cart.flatMap((item, index) => {
     const row = cartRow(state, item, index);
     if (row == null) {
@@ -58,6 +61,13 @@ export function renderCart(shop: Shop, change: CartChange | null = null): void {
   if (state.isReady) {
     refreshOrderLinks(shop);
   }
+}
+
+export function syncCartOpeners({ elements, state }: Shop): void {
+  const { cartEdge, cartToggle } = elements;
+  const isOffered = cartToggle.dataset.slot === OFFERED_SLOT || state.cart.length > 0;
+  cartToggle.hidden = !isOffered;
+  cartEdge.hidden = !isOffered || globalThis.matchMedia(NARROW_SCREEN_QUERY).matches;
 }
 
 function cartRow(state: ShopState, item: CartItem, index: number): HTMLLIElement | null {

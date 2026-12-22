@@ -1,0 +1,41 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { SchoolLabel } from '#source/school-labels.ts';
+
+type Properties = {
+  isFirst?: boolean;
+  label: SchoolLabel;
+  sizes: string;
+  widths: number[];
+};
+
+const pictures = import.meta.glob<PictureModule>(
+  '/src/assets/school-labels/*.webp',
+  { eager: true },
+);
+const { isFirst = false, label, sizes, widths } = Astro.props as Properties;
+const picture =
+  pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
+
+type PictureModule = { default: ImageMetadata };
+---
+{picture != null && (
+  <Image
+    alt={label.pictureAlt}
+    class="school-label-picture"
+    loading={isFirst ? 'eager' : 'lazy'}
+    sizes={sizes}
+    src={picture}
+    widths={widths}
+  />
+)}
+<style>
+  .school-label-picture {
+    aspect-ratio: var(--school-label-picture-ratio);
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+</style>

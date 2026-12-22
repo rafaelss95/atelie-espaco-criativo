@@ -1,0 +1,49 @@
+---
+import CartPanel from '#components/CartPanel.astro';
+import Footer from '#components/Footer.astro';
+import Header from '#components/Header.astro';
+import MobileFloatChrome from '#components/MobileFloatChrome.astro';
+import SchoolLabelDetail from '#components/SchoolLabelDetail.astro';
+import ToTopButton from '#components/ToTopButton.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
+import type { SchoolLabel } from '#source/school-labels.ts';
+import { copy, schoolLabelPageTitle } from '#source/copy.ts';
+import { schoolLabelPath } from '#source/school-label-path.ts';
+import { activeSchoolLabels } from '#source/school-labels.ts';
+
+export async function getStaticPaths() {
+  const labels = await activeSchoolLabels();
+  return labels.map((label) => ({
+    params: { slug: label.slug },
+    props: { label },
+  }));
+}
+
+type Properties = { label: SchoolLabel };
+
+const { label } = Astro.props as Properties;
+const canonical = new URL(
+  schoolLabelPath(label.slug),
+  copy.pages.schoolLabels.canonical,
+).href;
+---
+<ShopLayout
+  canonical={canonical}
+  clientScript={true}
+  description={label.description}
+  image={copy.pages.schoolLabels.image}
+  robots={copy.pages.schoolLabels.robots}
+  title={schoolLabelPageTitle(label.name)}
+>
+  <a class="skip-link" href="#content">
+    {copy.text.skipToMainContent}
+  </a>
+  <Header labelsAreCurrent />
+  <main id="content" tabindex="-1">
+    <SchoolLabelDetail label={label} />
+  </main>
+  <Footer />
+  <CartPanel />
+  <MobileFloatChrome />
+  <ToTopButton />
+</ShopLayout>

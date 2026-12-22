@@ -11,7 +11,7 @@ const SLIDE_TOLERANCE_IN_PIXELS = 2;
 const outsidePoint = { left: 12, top: 140 };
 
 test('the side button keeps its box under the pointer @cart-motion @mouse', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   const button = sideCartButton(page);
   const before = await boxOf(button);
   await button.hover();
@@ -20,7 +20,7 @@ test('the side button keeps its box under the pointer @cart-motion @mouse', asyn
 });
 
 test('the open cart covers the floating buttons @cart-webkit', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   const dialog = await openCart(page);
   await expect(dialog).not.toHaveCSS('background-color', TRANSPARENT);
   const chat = page.locator('[data-kind="whatsapp"][data-layout="floating"]');
@@ -30,7 +30,7 @@ test('the open cart covers the floating buttons @cart-webkit', async ({ page }) 
 test('the side button rides the panel while it opens and closes @cart-motion @mouse', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   const dialog = cartDialog(page);
   const closings = [
     async () => {

@@ -21,6 +21,7 @@ const pages = [
   { name: 'missing', path: '/404.html' },
   { name: 'catalog', path: '/catalogo' },
   { name: 'school-labels', path: '/etiquetas' },
+  { name: 'basic-kit', path: '/etiquetas/kit-basico' },
   { name: 'baptism-box', path: '/produtos/caixa-padrinhos-batizado' },
   { name: 'small-boxes', path: '/produtos/caixinhas' },
   { name: 'boy-table', path: '/produtos/combo-mesa-meninos' },
@@ -55,7 +56,6 @@ const wideSizes = [
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.route('**/*.mp4', (route) => route.abort());
 });
 
 for (const { name, path } of pages) {
@@ -86,10 +86,12 @@ test('the open panels stay inside the screen @responsive', async ({ page }, info
       await expectInsideScreen(mainNavigation(page));
       await page.keyboard.press('Escape');
     }
+    await page.goto('/catalogo');
     const dialog = await openCart(page);
     await expectInsideScreen(dialog);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+    await page.goto('/');
     const question = page.locator('[data-part="faq-item"]').first();
     await question.locator('summary').click();
     await expect(question.locator('[data-part="faq-answer"]')).toBeVisible();

@@ -1,8 +1,6 @@
 import { getApiList, hasNumbers, hasTexts, isPayload } from '#source/api-payload.ts';
 
 export const MAXIMUM_RATING = 5;
-const PREVIEW_FEEDBACK_COUNT = 3;
-const PREVIEW_TEXT_LENGTH_LIMIT = 60;
 export const emptyFeedback: FeedbackRecord = {
   city: '',
   countryDivision: '',
@@ -15,14 +13,6 @@ export const emptyFeedback: FeedbackRecord = {
 
 export async function getFeedbacks(): Promise<ReadonlyArray<FeedbackRecord>> {
   return (await getApiList('/api/feedbacks', 'feedbacks', isFeedbackRecord)) ?? [];
-}
-
-export function previewFeedbacks(
-  feedbacks: ReadonlyArray<FeedbackRecord>,
-): ReadonlyArray<FeedbackRecord> {
-  return feedbacks
-    .filter((feedback) => feedback.text.length <= PREVIEW_TEXT_LENGTH_LIMIT)
-    .slice(0, PREVIEW_FEEDBACK_COUNT);
 }
 
 function isFeedbackRecord(value: unknown): value is FeedbackRecord {

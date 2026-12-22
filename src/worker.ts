@@ -1,5 +1,10 @@
 import type { WorkerEnvironment } from '#worker/shared.ts';
 import { COUPON_LOOKUP_PATH, lookupCoupon } from '#worker/coupon.ts';
+import {
+  isPartyPage,
+  partyProductsAreOpen,
+  redirectToSchoolLabels,
+} from '#worker/party-products.ts';
 import { PRODUCT_PAGES_PATH, productPage } from '#worker/product-page.ts';
 import { listProducts, productBySlug, PRODUCTS_API_PATH } from '#worker/products.ts';
 import { beginAuthorization, completeAuthorization } from '#worker/shipping-authorization.ts';
@@ -22,6 +27,9 @@ const handlerByPath: ReadonlyMap<string, Handler> = new Map([
 const worker = {
   fetch(request: Request, environment: WorkerEnvironment): Promise<Response> {
     const { pathname } = new URL(request.url);
+    if (isPartyPage(pathname) && !partyProductsAreOpen(environment)) {
+      return Promise.resolve(redirectToSchoolLabels(request));
+    }
     const handler = handlerByPath.get(pathname);
     if (handler != null) {
       return handler(request, environment);

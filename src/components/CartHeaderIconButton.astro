@@ -4,12 +4,18 @@ import CartIcon from '#components/CartIcon.astro';
 import HeaderIconButton from '#components/HeaderIconButton.astro';
 import { copy } from '#source/copy.ts';
 import { HeaderIconTone } from '#source/header-icon-tone.ts';
+
+type CartHeaderIconButtonProperties = { isOffered: boolean };
+
+const { isOffered } = Astro.props as CartHeaderIconButtonProperties;
 ---
 <HeaderIconButton
   aria-controls="cart-dialog"
   ariaHaspopup="dialog"
   ariaLabel={copy.text.openCartAriaLabel}
   dataPart="cart-toggle"
+  dataSlot={isOffered ? 'offered' : undefined}
+  isHidden={!isOffered}
   tone={HeaderIconTone.CART}
   tooltip={copy.text.cartLabel}
 >

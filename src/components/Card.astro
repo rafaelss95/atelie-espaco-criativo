@@ -51,14 +51,15 @@ const Tag = ariaLabel == null ? 'article' : 'section';
     flex-direction: column;
     gap: var(--space-12);
     padding: var(--space-26);
+    scroll-snap-align: start;
 
     @media (--screen-from-45) {
-      height: 21rem;
+      min-height: 21rem;
       width: 20rem;
     }
 
     @media (--small-screen) {
-      height: 23rem;
+      min-height: 23rem;
       width: 16.25rem;
     }
   }

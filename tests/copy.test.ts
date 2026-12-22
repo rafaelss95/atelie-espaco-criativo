@@ -17,12 +17,6 @@ import {
   couponDiscountOffer,
   couponDiscountPercentage,
   currencyAmount,
-  faqAnyThemeAnswer,
-  faqArtApprovalAnswer,
-  faqCancellationAnswer,
-  faqPaymentAnswer,
-  faqProductionTimeAnswer,
-  faqShippingBrazilAnswer,
   faqStudioLocationAnswer,
   feedbackDetails,
   feedbackRatingAriaLabel,
@@ -36,8 +30,11 @@ import {
   productOrderNotes,
   productOrderWhatsApp,
   schoolLabelClass,
-  schoolLabelPictureAlt,
-  schoolLabelSchool,
+  schoolLabelMaterial,
+  schoolLabelPageTitle,
+  schoolLabelPrice,
+  schoolLabelQuantity,
+  schoolLabelSize,
   schoolLabelTheme,
   shareKitGreeting,
   shippingEstimate,
@@ -47,11 +44,8 @@ import {
 
 const DISCOUNT_PERCENTAGE = 10;
 const FEEDBACK_PIECE_COUNT = 30;
-const FULL_PAYMENT_IN_PERCENT = 100;
-const HALF_PAYMENT_IN_PERCENT = 50;
 const MINIMUM_COPY_KEY_COUNT = 20;
 const MINIMUM_TITLE_LENGTH = 10;
-const ORDER_LIMIT_IN_REAIS = 150;
 const PAIR = 2;
 const RATING = 4;
 const SEVERAL = 5;
@@ -106,18 +100,7 @@ test('writes the values into the prices, coupons and labels', () => {
   expect(shippingEstimate('Aracaju', 'R$ 10', 'R$ 20')).toContain('entre R$ 10 e R$ 20');
 });
 
-test('writes the terms of an order into the answers', () => {
-  expect(faqAnyThemeAnswer(FULL_PAYMENT_IN_PERCENT)).toContain('offset 100g');
-  expect(faqArtApprovalAnswer(SEVERAL, HALF_PAYMENT_IN_PERCENT)).toContain('5 dias após os 50%');
-  expect(faqCancellationAnswer(1, DISCOUNT_PERCENTAGE)).toContain('Até 1 dia antes');
-  expect(faqCancellationAnswer(1, DISCOUNT_PERCENTAGE)).toContain('devolve 10% da entrada');
-  expect(faqPaymentAnswer(HALF_PAYMENT_IN_PERCENT, ORDER_LIMIT_IN_REAIS, RATING)).toContain(
-    'Pedido abaixo de R$ 150 é pago inteiro antes. Pagamento total antecipado tem 4% de desconto.',
-  );
-  expect(faqProductionTimeAnswer(FEEDBACK_PIECE_COUNT, SEVERAL, HALF_PAYMENT_IN_PERCENT)).toContain(
-    'no mínimo 30 dias antes',
-  );
-  expect(faqShippingBrazilAnswer(FULL_PAYMENT_IN_PERCENT)).toContain('é pago 100% antes');
+test('writes the address of the studio into its answer', () => {
   expect(faqStudioLocationAnswer('10')).toContain('Avenida Tancredo Neves, 10, Ponto Novo');
 });
 
@@ -130,9 +113,10 @@ test('writes the values into the examples and hints of the forms', () => {
 
 test('names the details of a school label', () => {
   expect(schoolLabelClass('Jardim')).toBe('Turma: Jardim');
-  expect(schoolLabelPictureAlt('Coala')).toBe(
-    'Cartelas de etiquetas escolares e chaveiro com o tema Coala',
-  );
-  expect(schoolLabelSchool('Escola Azul')).toBe('Escola: Escola Azul');
+  expect(schoolLabelMaterial('Vinil')).toBe('Material: Vinil');
+  expect(schoolLabelPageTitle('Kit')).toContain('Kit | ');
+  expect(schoolLabelPrice('R$ 8,00')).toBe('Valor: R$ 8,00');
+  expect(schoolLabelQuantity('2 unidades')).toBe('Quantidade: 2 unidades');
+  expect(schoolLabelSize('G')).toBe('Tamanho: G');
   expect(schoolLabelTheme('Coala')).toBe('Tema: Coala');
 });

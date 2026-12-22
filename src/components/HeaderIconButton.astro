@@ -10,6 +10,7 @@ type HeaderIconButtonProperties = {
   dataPart?: string;
   dataSlot?: string;
   href?: string;
+  isHidden?: boolean;
   tone: HeaderIconTone;
   tooltip: string;
 };
@@ -23,6 +24,7 @@ const {
   dataPart,
   dataSlot,
   href,
+  isHidden = false,
   tone,
   tooltip,
 } = Astro.props as HeaderIconButtonProperties;
@@ -42,6 +44,7 @@ const Tag = isLink ? 'a' : 'button';
   data-tone={tone}
   data-tooltip={tooltip}
   data-tooltip-position="bottom"
+  hidden={isHidden}
   href={href}
   rel={isLink ? 'noopener' : undefined}
   target={isLink ? '_blank' : undefined}
@@ -86,7 +89,7 @@ const Tag = isLink ? 'a' : 'button';
     }
   }
 
-  .header-icon-button:not([data-tone='menu']) {
+  .header-icon-button:not([data-tone='menu'], [hidden]) {
     display: inline-flex;
   }
 
@@ -134,5 +137,9 @@ const Tag = isLink ? 'a' : 'button';
 
   .header-icon-button[data-tone='whatsapp'] {
     color: var(--color-whatsapp-icon);
+  }
+
+  .header-icon-button[hidden] {
+    display: none;
   }
 </style>

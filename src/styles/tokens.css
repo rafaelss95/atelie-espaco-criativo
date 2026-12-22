@@ -35,11 +35,8 @@
   --faq-item-open-border: var(--color-rose-500);
   --feedback-card-background: var(--color-fixed-white);
   --feedback-stars-color: var(--color-gold-350);
-  --hero-best-background: var(--color-surface-rose);
   --hero-card-background: var(--color-fixed-white);
   --hero-card-border: var(--color-fixed-white);
-  --hero-media-border: transparent;
-  --hero-media-shadow: none;
   --pill-background: var(--color-fixed-white);
   --pill-border: var(--color-border);
   --pill-color: var(--color-accent);
@@ -70,7 +67,6 @@
   --color-accent-boys: var(--color-sky-250);
   --color-accent-girls: var(--color-rose-460);
   --color-accent-pinned: var(--color-rose-500);
-  --color-border-hero-media: transparent;
   --color-border-hover-pink: var(--color-rose-390);
   --color-brand-badge: linear-gradient(135deg, var(--color-rose-400), var(--color-gold-210));
   --color-button-primary: linear-gradient(135deg, var(--color-rose-500), var(--color-rose-530));
@@ -113,8 +109,6 @@
   --color-neutral-390: #2a1e23;
   --color-neutral-410: #18181b;
   --color-neutral-420: #1a1216;
-  --color-neutral-430: #140e12;
-  --color-neutral-440: #000;
   --color-neutral-440-alpha-32: rgb(0 0 0 / 32%);
   --color-neutral-440-alpha-42: rgb(0 0 0 / 42%);
   --color-neutral-440-alpha-50: rgb(0 0 0 / 50%);
@@ -140,7 +134,6 @@
   --color-rose-510: #c23a68;
   --color-rose-530: #a83359;
   --color-rose-580: #4a2834;
-  --color-rose-600-alpha-78: rgb(28 12 20 / 78%);
   --color-rose-620-alpha-42: rgb(32 18 24 / 42%);
   --color-shine: linear-gradient(90deg, transparent, var(--color-neutral-100-alpha-35), transparent);
   --color-shopee: #ee4d2d;
@@ -232,11 +225,8 @@
   --faq-item-open-border: var(--color-rose-370);
   --feedback-card-background: var(--color-surface);
   --feedback-stars-color: #ffab00;
-  --hero-best-background: var(--color-neutral-430);
   --hero-card-background: var(--color-surface);
   --hero-card-border: var(--color-surface);
-  --hero-media-border: var(--color-border-hero-media);
-  --hero-media-shadow: 0 0.625rem 1.375rem rgb(0 0 0 / 38%);
   --pill-background: var(--color-pill);
   --pill-border: var(--color-border-accent-soft);
   --pill-color: var(--color-rose-370);

@@ -1,41 +1,56 @@
 ---
-import BestSellers from '#components/BestSellers.astro';
 import Button from '#components/Button.astro';
-import PartyFavorIcon from '#components/PartyFavorIcon.astro';
+import Card from '#components/Card.astro';
+import LabelIcon from '#components/LabelIcon.astro';
 import Pill from '#components/Pill.astro';
+import SchoolLabelLink from '#components/SchoolLabelLink.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import { ButtonKind, ButtonLayout } from '#source/button.ts';
+import { CardVariant } from '#source/card.ts';
 import { copy } from '#source/copy.ts';
+import { SCHOOL_LABELS_PATH } from '#source/school-label-path.ts';
+import { activeSchoolLabels } from '#source/school-labels.ts';
 import { whatsappSiteOrderHref } from '#source/store.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
+
+const HIGHLIGHT_COUNT = 4;
+const schoolLabels = await activeSchoolLabels();
+const highlights = schoolLabels.slice(0, HIGHLIGHT_COUNT);
 ---
 <section class="hero-section" data-animate data-part="start">
   <div class="hero-section-copy">
-    <Pill icon={PartyFavorIcon} label={copy.text.homeHeroEyebrow} />
+    <Pill icon={LabelIcon} label={copy.text.schoolLabelsPill} />
     <h1 class="hero-section-title">
       {copy.text.homeHeroLeadPrefix}
-      <span class="hero-section-mark">
-        {copy.text.homeHeroMemorableMemories}
-      </span>
-      .
+      <span class="hero-section-mark">{copy.text.homeHeroChildName}</span>.
     </h1>
-    <p class="hero-section-description">{copy.text.homeHeroDescription}</p>
+    <p class="hero-section-description">{copy.text.schoolLabelsDescription}</p>
     <div class="hero-section-actions">
-      <Button
-        dataKind={ButtonKind.SECONDARY}
-        dataLayout={ButtonLayout.EXPANDED}
-        href="/catalogo"
-      >
-        {copy.text.viewCatalogLink}
-      </Button>
       <WhatsAppButton
         href={whatsappSiteOrderHref()}
         layout={WhatsAppButtonLayoutType.EXPANDED}
         partId="hero-whatsapp"
       />
+      <Button
+        dataKind={ButtonKind.PRIMARY}
+        dataLayout={ButtonLayout.EXPANDED}
+        href={SCHOOL_LABELS_PATH}
+      >
+        {copy.text.schoolLabelsLink}
+      </Button>
     </div>
   </div>
-  <BestSellers />
+  <Card ariaLabel={copy.text.schoolLabelsHeading} variant={CardVariant.HERO}>
+    <div class="hero-section-labels">
+      {highlights.map((label) => (
+        <SchoolLabelLink
+          isFirst
+          label={label}
+          sizes="(width > 60rem) 18rem, 44vw"
+        />
+      ))}
+    </div>
+  </Card>
 </section>
 <style>
   .hero-section {
@@ -77,6 +92,12 @@ import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts
     color: var(--color-text-muted);
     font-size: var(--font-size-15);
     max-width: 33.75rem;
+  }
+
+  .hero-section-labels {
+    display: grid;
+    gap: var(--space-12);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-section-mark {

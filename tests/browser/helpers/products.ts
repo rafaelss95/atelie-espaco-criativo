@@ -1,6 +1,7 @@
 import type { ProductApiRecord } from '#source/product-repository';
 
 export const LUXURY_KIT_PATH = '/produtos/kit-festa-luxo-meninas';
+export const LUXURY_KIT_TITLE = 'Kit Festa Luxo 3D';
 
 export function productRecord(changes: Partial<ProductApiRecord> = {}): ProductApiRecord {
   return {

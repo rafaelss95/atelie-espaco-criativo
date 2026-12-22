@@ -10,7 +10,7 @@ import {
   expectInsideScreen,
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
-import { sideCartButton } from '#tests/browser/helpers/cart';
+import { saveKit, sideCartButton } from '#tests/browser/helpers/cart';
 import { settle } from '#tests/browser/helpers/motion';
 import { isPhone } from '#tests/browser/helpers/viewports';
 
@@ -21,6 +21,7 @@ const TARGET_SIZE_IN_PIXELS = 44;
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://wa.me/**', (route) => route.fulfill({ body: '' }));
+  await saveKit(page);
   await page.goto('/');
 });
 

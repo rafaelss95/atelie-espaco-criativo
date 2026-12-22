@@ -1,5 +1,5 @@
 import type { Shop } from '#shop/shop-state.ts';
-import { syncCartEdgeVisibility } from '#shop/shop-cart-panel.ts';
+import { syncCartOpeners } from '#shop/shop-cart-view.ts';
 import { findPart, findParts, isHidden, pixelLength } from '#shop/shop-elements.ts';
 
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
@@ -52,7 +52,7 @@ function placeFloats(shop: Shop, isFooterAlreadyShown: boolean): boolean {
   const main = document.querySelector('main');
   root.style.setProperty('--header-height', `${String(header?.offsetHeight ?? 0)}px`);
   syncFloatHeight();
-  syncCartEdgeVisibility(shop);
+  syncCartOpeners(shop);
   if (footer == null || main == null) {
     root.style.setProperty('--float-lift', '0rem');
     return isFooterAlreadyShown;

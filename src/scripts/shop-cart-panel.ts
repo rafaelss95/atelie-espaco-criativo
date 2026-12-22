@@ -1,4 +1,5 @@
 import type { Shop } from '#shop/shop-state.ts';
+import { syncCartOpeners } from '#shop/shop-cart-view.ts';
 import { syncCheckoutFields } from '#shop/shop-checkout.ts';
 import {
   closestPart,
@@ -14,7 +15,6 @@ import { copy } from '#source/copy.ts';
 const CART_CLOSE_FALLBACK_IN_MILLISECONDS = 700;
 const CART_ROW_STAGGER_IN_MILLISECONDS = 45;
 const DELAYED_ROW_MAXIMUM_COUNT = 6;
-const NARROW_SCREEN_QUERY = '(max-width: 45rem)';
 
 export function closeCart(shop: Shop, afterClose: () => void = () => {}): void {
   const { state } = shop;
@@ -107,12 +107,7 @@ export function startCartPanel(shop: Shop): void {
     { signal },
   );
   startCartDismissal(shop);
-  syncCartEdgeVisibility(shop);
-}
-
-export function syncCartEdgeVisibility(shop: Shop): void {
-  const { elements } = shop;
-  elements.cartEdge.hidden = globalThis.matchMedia(NARROW_SCREEN_QUERY).matches;
+  syncCartOpeners(shop);
 }
 
 function finishClose(shop: Shop): void {

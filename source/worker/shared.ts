@@ -73,6 +73,7 @@ export type WorkerEnvironment = {
   MELHOR_ENVIO_CLIENT_SECRET?: string;
   MELHOR_ENVIO_REDIRECT_URI?: string;
   OWNER_EMAIL?: string;
+  PARTY_PRODUCTS_OPEN?: string;
   PRODUCT_DATABASE?: StoreDatabase;
   SHIPPING_MEASURES_CONFIRMED?: string;
   SHIPPING_TOKEN_STORE: DurableObjectNamespace;

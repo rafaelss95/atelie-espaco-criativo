@@ -20,6 +20,8 @@ const pagePaths = [
   '/',
   '/404.html',
   '/catalogo',
+  '/etiquetas',
+  '/etiquetas/kit-basico',
   '/produtos/kit-sacolinhas-meninas',
   '/produtos/tubete',
 ];
@@ -29,6 +31,9 @@ test('every disabled control explains itself in each page state', async ({ page 
     await page.goto(path);
     await settlePage(page);
     await expectReasons(page, path);
+    if (!(await cartOpener(page).isVisible())) {
+      continue;
+    }
     await openCart(page);
     await expectReasons(page, `${path} cart`);
   }
@@ -50,7 +55,7 @@ test('the menu, the questions, and a cleared cart keep their reasons', async ({ 
 });
 
 test('a disabled control explains itself to the pointer @mouse', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   await openCart(page);
   const clear = page.getByRole('button', { name: copy.text.emptyCartButton });
   await expect(clear).toHaveAttribute('aria-disabled', 'true');
@@ -100,11 +105,12 @@ test('axe reports no violations on the pages', async ({ page }) => {
 });
 
 test('axe reports no violations on the open states', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   await openCart(page);
   await expectCleanAudit(page, 'cart');
   await page.keyboard.press('Escape');
   await expect(cartDialog(page)).toBeHidden();
+  await page.goto('/');
   if (await menuButton(page).isVisible()) {
     await menuButton(page).click();
     await expectCleanAudit(page, 'menu');

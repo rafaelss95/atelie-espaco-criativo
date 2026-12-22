@@ -2,6 +2,24 @@ import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { copy } from '#source/copy';
 import { settle } from '#tests/browser/helpers/motion';
+import { LUXURY_KIT_PATH, LUXURY_KIT_TITLE } from '#tests/browser/helpers/products';
+
+const savedKit = {
+  color: '',
+  eventDate: '',
+  gender: 'Menina',
+  image: '/assets/products/01-girls-luxury-kit.svg',
+  imageAlt: LUXURY_KIT_TITLE,
+  name: LUXURY_KIT_TITLE,
+  notes: '',
+  page: LUXURY_KIT_PATH,
+  personAge: '25',
+  personName: 'Helena',
+  personTheme: '',
+  price: 'R$ 5,50',
+  quantity: 1,
+  units: '25',
+};
 
 export async function addToCart(page: Page): Promise<void> {
   await page.getByRole('button', { name: copy.text.addToCartButton.trim() }).click();
@@ -36,6 +54,12 @@ export async function openCart(page: Page): Promise<Locator> {
   await expect(dialog).toBeVisible();
   await settle(dialog);
   return dialog;
+}
+
+export async function saveKit(page: Page): Promise<void> {
+  await page.addInitScript((kit) => {
+    localStorage.setItem('atelie-cart', JSON.stringify([kit]));
+  }, savedKit);
 }
 
 export function sideCartButton(page: Page): Locator {

@@ -9,7 +9,7 @@ test('one question opens at a time and the answer moves in', async ({ page }) =>
   await page.goto('/');
   const items = page.locator('[data-part="faq-item"]');
   const first = items.filter({ hasText: copy.text.faqOrderQuestion });
-  const second = items.filter({ hasText: copy.text.faqProductionTimeQuestion });
+  const second = items.filter({ hasText: copy.text.faqMaterialQuestion });
   await first.locator('summary').click();
   await expect.poll(() => animationCount(first)).toBeGreaterThan(0);
   await expect(first.locator('[data-part="faq-answer"]')).toBeVisible();

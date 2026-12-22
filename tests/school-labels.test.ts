@@ -1,0 +1,26 @@
+import { expect, test } from 'vitest';
+import { choiceText, schoolLabelPrice } from '#source/school-label-price.ts';
+import { activeSchoolLabels } from '#source/school-labels.ts';
+
+test('the school labels keep the prices of the catalog', async () => {
+  const labels = await activeSchoolLabels();
+  const prices = labels.map((label) => [label.slug, schoolLabelPrice(label)]);
+  expect(Object.fromEntries(prices)).toEqual({
+    'adesivo-de-vinil': 'A partir de R$ 7,00',
+    'cartela-avulsa': 'A partir de R$ 18,00',
+    chaveiro: 'R$ 8,00',
+    'colecao-aluninhos': 'R$ 28,00',
+    'kit-basico': 'R$ 32,90',
+    'kit-completo': 'R$ 57,90',
+    'kit-ideal': 'R$ 43,90',
+    'kit-maternal': 'R$ 34,90',
+  });
+});
+
+test('a choice shows its price only when it has one', async () => {
+  expect(choiceText({ label: '5 unidades', priceInReais: 14 })).toBe('5 unidades R$ 14,00');
+  expect(choiceText({ label: '8 etiquetas G' })).toBe('8 etiquetas G');
+  const labels = await activeSchoolLabels();
+  const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
+  expect(sheet?.options.map(({ kind }) => kind)).toEqual(['material', 'size']);
+});

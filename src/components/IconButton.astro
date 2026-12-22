@@ -17,7 +17,9 @@ const { ariaLabel, dataPart, tooltip } = Astro.props as IconButtonProperties;
   data-tooltip-position="bottom"
   type="button"
 >
-  <span aria-hidden="true">{copy.text.closeMark}</span>
+  <slot>
+    <span aria-hidden="true">{copy.text.closeMark}</span>
+  </slot>
 </button>
 <style>
   .icon-button {

@@ -3,7 +3,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
-import { cartOpener } from '#tests/browser/helpers/cart';
+import { cartOpener, saveKit } from '#tests/browser/helpers/cart';
 import { styleOf, TRANSPARENT } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
 import { projectTheme, saveTheme, tokenColor } from '#tests/browser/helpers/themes';
@@ -13,6 +13,7 @@ const HOVER_LIFT_IN_PIXELS = 1;
 const pagePaths = ['/', '/catalogo'];
 
 test.beforeEach(async ({ page }, information) => {
+  await saveKit(page);
   await saveTheme(page, projectTheme(information));
 });
 

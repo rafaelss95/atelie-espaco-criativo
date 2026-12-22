@@ -22,7 +22,13 @@ Do not use a retired Pages host. The WhatsApp number lives in `source/store.ts`.
 
 Do not keep draft experiments in the repository.
 
-Link the missing page to `/catalogo`.
+Link the missing page to `/etiquetas`.
+
+The party products are closed while the store sells only school labels. The Worker sends the catalog and the product pages to `/etiquetas`, and no page links to them. Set `PARTY_PRODUCTS_OPEN` to `true` in `wrangler.jsonc` to open those addresses again, then link them from the navigation and the home page. Their records stay in D1.
+
+The cart buttons show on the catalog and product pages. Elsewhere they show only while the cart holds an item.
+
+Each school label has its own address under `/etiquetas`. Its text, price, and options come from the `school_labels` table. The build reads the migrations, so a change of a label is a new migration and a new publication.
 
 Serve `public/favicon.ico`.
 

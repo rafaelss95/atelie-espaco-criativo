@@ -12,7 +12,7 @@ const TARGET_SIZE_IN_PIXELS = 44;
 const TEXT_CONTRAST_RATIO = 4.5;
 
 test('the close button stays flat, large, and readable', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   const dialog = await openCart(page);
   const close = dialog.getByRole('button', { name: copy.text.closeCartAriaLabel });
   const box = await boxOf(close);
@@ -36,7 +36,7 @@ test('the close button stays flat, large, and readable', async ({ page }) => {
 });
 
 test('the coupon and the postal code share one column', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   const dialog = await openCart(page);
   await expectSameColumn(
     dialog.getByLabel(copy.text.couponLabel),
@@ -49,7 +49,7 @@ test('the coupon and the postal code share one column', async ({ page }) => {
 });
 
 test('the order button fills the foot of the cart', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   const dialog = await openCart(page);
   const send = dialog.locator('[data-part="cart-send"]');
   const box = await boxOf(send);

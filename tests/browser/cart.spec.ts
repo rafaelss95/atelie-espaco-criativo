@@ -11,23 +11,21 @@ import {
   sideCartButton,
 } from '#tests/browser/helpers/cart';
 import { TRANSPARENT } from '#tests/browser/helpers/colors';
-import { reachableLink } from '#tests/browser/helpers/navigation';
-import { LUXURY_KIT_PATH } from '#tests/browser/helpers/products';
+import { LUXURY_KIT_PATH, LUXURY_KIT_TITLE } from '#tests/browser/helpers/products';
 import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
 import { isPhone } from '#tests/browser/helpers/viewports';
 
-const LUXURY_KIT_TITLE = 'Kit Festa Luxo 3D';
 const PERSON_NAME = 'Helena';
 
 test('the cart opens and closes on the home page', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   const dialog = await openCart(page);
   await expect(dialog.getByText(copy.text.emptyCartHint)).toBeVisible();
   await closeCart(page);
 });
 
 test('the side button opens the cart on a wide screen', async ({ page }, information) => {
-  await page.goto('/');
+  await page.goto('/catalogo');
   const button = sideCartButton(page);
   if (isPhone(information)) {
     await expect(button).toBeHidden();
@@ -38,15 +36,14 @@ test('the side button opens the cart on a wide screen', async ({ page }, informa
   await expect(cartDialog(page)).toBeVisible();
 });
 
-test('the cart still opens after a visit to the catalog', async ({ page }) => {
-  await page.goto('/');
+test('the cart still opens after a visit from the catalog', async ({ page }) => {
+  await page.goto('/catalogo');
   let hasReloaded = false;
   page.once('load', () => {
     hasReloaded = true;
   });
-  const catalogLink = await reachableLink(page, copy.text.catalogNavigationLabel);
-  await catalogLink.click();
-  await expect(page).toHaveURL(/\/catalogo$/u);
+  await page.getByRole('link', { exact: true, name: LUXURY_KIT_TITLE }).click();
+  await expect(page).toHaveURL(new RegExp(`${LUXURY_KIT_PATH}$`, 'u'));
   expect(hasReloaded).toBe(false);
   await openCart(page);
   await closeCart(page);

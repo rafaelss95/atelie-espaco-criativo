@@ -1,18 +1,17 @@
-import { cloneTemplate, findPart, findParts } from '#shop/shop-elements.ts';
+import type { Shop } from '#shop/shop-state.ts';
+import { startCarousel } from '#shop/shop-carousel.ts';
+import { cloneTemplate, findPart } from '#shop/shop-elements.ts';
 import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy.ts';
-import { getFeedbacks, MAXIMUM_RATING, previewFeedbacks } from '#source/feedback-repository.ts';
+import { getFeedbacks, MAXIMUM_RATING } from '#source/feedback-repository.ts';
 
-const LOOPED_SET_COUNT = 2;
-
-export async function hydrateFeedbacks(): Promise<void> {
+export async function hydrateFeedbacks(shop: Shop): Promise<void> {
   const carousel = findPart('feedback-carousel', HTMLElement);
-  const sets = carousel == null ? [] : findParts('feedback-set', HTMLElement, carousel);
-  if (sets.length < LOOPED_SET_COUNT) {
+  if (carousel == null) {
     return;
   }
-  const feedbacks = previewFeedbacks(await getFeedbacks());
+  const feedbacks = await getFeedbacks();
   if (feedbacks.length === 0) {
-    carousel?.closest('section')?.remove();
+    carousel.closest('section')?.remove();
     return;
   }
   const cards = feedbacks.flatMap((feedback) => {
@@ -44,7 +43,6 @@ export async function hydrateFeedbacks(): Promise<void> {
     }
     return [card];
   });
-  for (const set of sets) {
-    set.replaceChildren(...cards.map((card) => card.cloneNode(true)));
-  }
+  carousel.replaceChildren(...cards);
+  startCarousel(shop, carousel);
 }

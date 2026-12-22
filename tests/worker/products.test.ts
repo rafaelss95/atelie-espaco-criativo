@@ -71,6 +71,7 @@ function databaseEnvironment(): WorkerEnvironment {
         );
       },
     },
+    PARTY_PRODUCTS_OPEN: 'true',
     PRODUCT_DATABASE: fakeDatabase((_query, [slug]) =>
       slug == null || slug === productRow.route_slug ? [productRow] : [],
     ),
@@ -149,7 +150,10 @@ test('builds the product sitemap from active D1 records', async () => {
 test.each(['/api/products', '/api/products/tubete', '/produtos/tubete', '/sitemap.xml'])(
   'says that the product database is missing on %s',
   async (path) => {
-    const response = await worker.fetch(getRequest(path), fakeEnvironment());
+    const response = await worker.fetch(
+      getRequest(path),
+      fakeEnvironment({ PARTY_PRODUCTS_OPEN: 'true' }),
+    );
     expect(response.status).toBe(HttpStatusCode.SERVICE_DOWN);
   },
 );

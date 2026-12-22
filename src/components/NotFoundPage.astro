@@ -9,6 +9,7 @@ import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
 import { ButtonKind } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
+import { SCHOOL_LABELS_PATH } from '#source/school-label-path.ts';
 ---
 <ShopLayout
   canonical={copy.pages.missing.canonical}
@@ -30,8 +31,8 @@ import { copy } from '#source/copy.ts';
       <Button dataKind={ButtonKind.SECONDARY} href="/">
         {copy.text.goToHomeLink}
       </Button>
-      <Button dataKind={ButtonKind.PRIMARY} href="/catalogo">
-        {copy.text.viewCatalogLink}
+      <Button dataKind={ButtonKind.PRIMARY} href={SCHOOL_LABELS_PATH}>
+        {copy.text.schoolLabelsLink}
       </Button>
     </div>
   </main>

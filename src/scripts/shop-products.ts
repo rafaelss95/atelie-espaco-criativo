@@ -3,7 +3,7 @@ import type { ProductApiRecord } from '#source/product-repository.ts';
 import { assetPath } from '#shop/shop-cart-view.ts';
 import { applyRequestedFilter } from '#shop/shop-catalog-filters.ts';
 import { rememberProduct, writeOfferPrices } from '#shop/shop-catalog.ts';
-import { cloneTemplate, findPart, findParts } from '#shop/shop-elements.ts';
+import { cloneTemplate, findPart } from '#shop/shop-elements.ts';
 import { syncPriceOffers } from '#shop/shop-price-offers.ts';
 import { allFilterLabelWithCount, copy } from '#source/copy.ts';
 import { getProductsFromApi } from '#source/product-api-client.ts';
@@ -25,7 +25,6 @@ export async function hydrateCatalogProducts(shop: Shop): Promise<void> {
   for (const product of products) {
     rememberProduct(catalog, product);
   }
-  showHighlights(products.filter((product) => product.isFeatured));
   const grid = findPart('products-grid', HTMLElement);
   if (grid == null) {
     return;
@@ -95,24 +94,4 @@ function showCatalogFailure(): void {
   status.dataset.state = 'no';
   status.textContent = copy.text.catalogUnavailableMessage;
   findPart('filter-bar', HTMLElement)?.replaceWith(status);
-}
-
-function showHighlight(highlight: HTMLAnchorElement, product: ProductApiRecord | null): void {
-  const image = findPart('product-highlight-image', HTMLImageElement, highlight);
-  const [firstImage] = product?.images ?? [];
-  if (product == null || firstImage == null || image == null) {
-    highlight.toggleAttribute('hidden', true);
-    return;
-  }
-  highlight.setAttribute('href', product.pagePath);
-  Object.assign(highlight.dataset, { category: product.categoryId });
-  Object.assign(image, { alt: firstImage.alt, hidden: false, src: assetPath(firstImage.src) });
-  findPart('product-highlight-title', HTMLElement, highlight)?.replaceChildren(product.title);
-  highlight.toggleAttribute('hidden', false);
-}
-
-function showHighlights(products: ReadonlyArray<ProductApiRecord>): void {
-  for (const [index, highlight] of findParts('product-highlight', HTMLAnchorElement).entries()) {
-    showHighlight(highlight, products[index] ?? null);
-  }
 }
