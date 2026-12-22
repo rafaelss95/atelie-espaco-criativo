@@ -37,3 +37,22 @@ test('lists only the school labels in the sitemap while the party products are c
   expect(sitemap).not.toContain('/catalogo');
   expect(sitemap).not.toContain('/produtos/');
 });
+
+test('answers the sitemap before the database has the school labels', async () => {
+  const response = await worker.fetch(
+    getRequest('/sitemap.xml'),
+    fakeEnvironment({
+      PRODUCT_DATABASE: fakeDatabase(() => {
+        throw new MissingTableError('no such table: school_labels');
+      }),
+    }),
+  );
+  const sitemap = await response.text();
+  expect(response.status).toBe(HttpStatusCode.OK);
+  expect(sitemap).toContain(`${API_ORIGIN}/etiquetas</loc>`);
+  expect(sitemap).not.toContain('/etiquetas/');
+});
+
+class MissingTableError extends Error {
+  public override readonly name = 'MissingTableError';
+}

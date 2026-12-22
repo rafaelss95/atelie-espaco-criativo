@@ -50,8 +50,12 @@ async function partyPagePaths(database: StoreDatabase): Promise<ReadonlyArray<st
 }
 
 async function schoolLabelPaths(database: StoreDatabase): Promise<ReadonlyArray<string>> {
-  const { results } = await database
-    .prepare('SELECT slug FROM school_labels WHERE is_active = 1 ORDER BY sort_order')
-    .all();
-  return results.map((row) => schoolLabelPath(encodeURIComponent(String(row.slug))));
+  try {
+    const { results } = await database
+      .prepare('SELECT slug FROM school_labels WHERE is_active = 1 ORDER BY sort_order')
+      .all();
+    return results.map((row) => schoolLabelPath(encodeURIComponent(String(row.slug))));
+  } catch {
+    return [];
+  }
 }
