@@ -62,8 +62,9 @@ test('a choice shows its price only when it has one', async () => {
   expect(
     choicePrices({ label: '5 unidades', originalPriceInReais: 15.5, priceInReais: 14 }),
   ).toEqual({ originalPrice: 'R$ 15,50', price: 'R$ 14,00' });
-  expect(choicePrices({ label: '8 etiquetas G' })).toBeNull();
-  expect(choiceText({ label: '8 etiquetas G' })).toBe('8 etiquetas G');
+  expect(choicePrices({ label: '8 unidades', mark: 'G' })).toBeNull();
+  expect(choiceText({ label: '8 unidades', mark: 'G' })).toBe('8 unidades, tamanho G');
+  expect(choiceText({ label: '8 unidades' })).toBe('8 unidades');
   const labels = await activeSchoolLabels();
   const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
   expect(sheet?.options.map(({ kind }) => kind)).toEqual(['material', 'size']);

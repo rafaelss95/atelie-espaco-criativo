@@ -7,6 +7,7 @@ type ChoiceOption = {
   ariaLabel?: string;
   icon?: any;
   isSelected?: boolean;
+  note?: string;
   prices?: ChoicePrices | null;
   text?: string;
   tone?: ChoiceTone;
@@ -42,7 +43,15 @@ const { dataChoice, label, name, options } = Astro.props as Properties;
           <span class="choice-fieldset-face">
             {Icon ? <Icon /> : null}
             {option.prices == null ? (
-              option.value
+              <span
+                class="choice-fieldset-text"
+                data-noted={option.note == null ? undefined : ''}
+              >
+                {option.note == null ? option.value : option.text}{' '}
+                {option.note != null && (
+                  <span class="choice-fieldset-note">{option.note}</span>
+                )}
+              </span>
             ) : (
               <ChoicePrice
                 label={option.text ?? option.value}
@@ -69,10 +78,11 @@ const { dataChoice, label, name, options } = Astro.props as Properties;
     display: flex;
     font-weight: 800;
     gap: var(--space-8);
+    height: 100%;
     justify-content: center;
     line-height: var(--line-height-snug);
     min-height: 2.75rem;
-    padding: var(--space-6) var(--space-8);
+    padding: var(--space-6) var(--space-4);
     text-align: center;
     text-wrap: balance;
 
@@ -130,6 +140,11 @@ const { dataChoice, label, name, options } = Astro.props as Properties;
     padding: 0 0 var(--space-6);
   }
 
+  .choice-fieldset-note {
+    display: block;
+    font-weight: 600;
+  }
+
   .choice-fieldset-option {
     flex: 1;
     min-width: min-content;
@@ -152,5 +167,11 @@ const { dataChoice, label, name, options } = Astro.props as Properties;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-8);
+  }
+
+  .choice-fieldset-text[data-noted] {
+    display: block;
+    font-size: var(--font-size-14);
+    white-space: nowrap;
   }
 </style>

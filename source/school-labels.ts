@@ -98,6 +98,7 @@ export type SchoolLabel = {
 
 export type SchoolLabelChoice = {
   label: string;
+  mark?: string;
   originalPriceInReais?: number;
   priceInReais?: number;
 };

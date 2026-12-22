@@ -58,6 +58,7 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
     border-radius: var(--radius-18);
     display: block;
     flex: none;
+    position: relative;
     transition: opacity var(--duration-200) ease;
   }
 
@@ -80,6 +81,12 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
 
   .brand-lockup:not([data-surface='header']) {
     --brand-logo-height: 2.5rem;
+  }
+
+  .brand-lockup:not([data-surface='header']) .brand-lockup-home::after {
+    content: '';
+    inset: -0.25rem 0;
+    position: absolute;
   }
 
   .brand-lockup[data-surface='header'] {

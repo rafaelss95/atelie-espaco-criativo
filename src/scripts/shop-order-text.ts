@@ -19,7 +19,6 @@ import {
   schoolLabelPrice,
   schoolLabelMaterial,
   schoolLabelQuantity,
-  schoolLabelSize,
   schoolLabelTheme,
 } from '#source/copy.ts';
 import { formatEventDate } from '#source/event-date.ts';
@@ -47,7 +46,7 @@ export function productOrderText(state: ShopState, detail: ParentNode): string {
     [schoolLabelClass, fieldValue(form, '[name=person-class]')],
     [schoolLabelTheme, fieldValue(form, '[name=label-theme]')],
     [schoolLabelMaterial, fieldValue(form, '[name=label-material]:checked')],
-    [schoolLabelSize, fieldValue(form, '[name=label-size]:checked')],
+    [schoolLabelQuantity, fieldValue(form, '[name=label-size]:checked')],
     [schoolLabelQuantity, fieldValue(form, '[name=label-quantity]:checked')],
     [schoolLabelPrice, fieldValue(form, '[name=label-price]')],
     [cartMessageGender, fieldValue(form, '[name=person-gender]:checked')],

@@ -1,5 +1,5 @@
 import type { SchoolLabel, SchoolLabelChoice } from '#source/school-labels.ts';
-import { currencyAmount, startingPrice } from '#source/copy.ts';
+import { currencyAmount, schoolLabelSizedUnits, startingPrice } from '#source/copy.ts';
 import { formatReaisDigits } from '#source/product-pricing.ts';
 
 export function choicePrices({
@@ -16,8 +16,10 @@ export function choicePrices({
 }
 
 export function choiceText(choice: SchoolLabelChoice): string {
+  const { label, mark } = choice;
+  const text = mark == null ? label : schoolLabelSizedUnits(label, mark);
   const prices = choicePrices(choice);
-  return prices == null ? choice.label : `${choice.label} ${prices.price}`;
+  return prices == null ? text : `${text} ${prices.price}`;
 }
 
 export function firstPrice({ priceInReais }: SchoolLabel): string {

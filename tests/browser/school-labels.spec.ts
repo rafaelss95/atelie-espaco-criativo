@@ -6,7 +6,7 @@ import {
   schoolLabelClass,
   schoolLabelPrice,
   schoolLabelMaterial,
-  schoolLabelSize,
+  schoolLabelQuantity,
   schoolLabelTheme,
 } from '#source/copy';
 import { pickupSentence } from '#source/store';
@@ -69,11 +69,11 @@ test('the order and the price of a sheet follow the chosen size and material', a
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
   await expect(summary).toContainText('de R$ 25,90');
   await expect(summary).toContainText('R$ 23,50');
-  await main.getByRole('radio', { name: '40 etiquetas P' }).check();
+  await main.getByRole('radio', { name: '40 unidades' }).check();
   await expect(summary).toContainText('R$ 23,50');
   const message = await quoteMessage(page);
   expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 23,50'));
-  expect(message).toContain(schoolLabelSize('40 etiquetas P'));
+  expect(message).toContain(schoolLabelQuantity('40 unidades, tamanho P'));
 });
 
 test('the products follow the order of the store', async ({ page }) => {
@@ -109,9 +109,9 @@ test('a card says little and the page of the label says it all', async ({ page }
   await page.goto('/etiquetas');
   const card = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
   const details = [
-    '11 unidades da etiqueta G',
-    '12 unidades da etiqueta M',
-    '30 unidades da etiqueta P',
+    '11 unidades Tamanho G',
+    '12 unidades Tamanho M',
+    '30 unidades Tamanho P',
     'Na compra deste kit, você ganha um chaveirinho de brinde.',
   ];
   await expect(card).toContainText('53 etiquetas');

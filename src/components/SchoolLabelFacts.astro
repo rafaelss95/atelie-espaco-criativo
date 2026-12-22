@@ -3,6 +3,7 @@ import type { SchoolLabel } from '#source/school-labels.ts';
 import ChoicePrice from '#components/ChoicePrice.astro';
 import KeychainIcon from '#components/KeychainIcon.astro';
 import ShowLabelSizes from '#components/ShowLabelSizes.astro';
+import { schoolLabelSize } from '#source/copy.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
 import { isStickerSize } from '#source/school-label-count.ts';
@@ -32,9 +33,10 @@ const sizes = label.items.filter((item) => isStickerSize(item));
   <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
   {sizes.length > 0 && (
     <ul class="school-label-facts-sizes">
-      {sizes.map(({ count, title }) => (
+      {sizes.map(({ count, mark = '', title }) => (
         <li class="school-label-facts-size">
-          <strong class="school-label-facts-count">{count}</strong> {title}
+          <strong class="school-label-facts-count">{count}</strong> {title}{' '}
+          <strong>{schoolLabelSize(mark)}</strong>
         </li>
       ))}
     </ul>
@@ -130,7 +132,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     color: var(--label-tone-ink);
     display: block;
     font-family: var(--font-display);
-    font-size: min(5.4vw, var(--font-size-26));
+    font-size: min(4.8vw, var(--font-size-26));
     font-weight: 800;
     line-height: var(--line-height-flat);
     padding: var(--space-10) var(--space-12);
@@ -176,8 +178,8 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     color: var(--label-tone-ink);
     display: grid;
     font-size: var(--font-size-14);
-    font-weight: 700;
-    gap: var(--space-4);
+    font-weight: 600;
+    gap: var(--space-2);
     line-height: var(--line-height-snug);
     padding: var(--space-12) var(--space-6);
     text-align: center;
