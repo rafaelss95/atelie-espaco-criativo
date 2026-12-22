@@ -15,9 +15,7 @@ const { feedback } = Astro.props as Properties;
     class="feedback-card-stars"
     data-part="feedback-stars"
     role="img"
-  >
-    ★★★★★
-  </div>
+  ></div>
   <p class="feedback-card-text" data-part="feedback-text">
     {feedback.text}
   </p>
@@ -49,6 +47,10 @@ const { feedback } = Astro.props as Properties;
     color: var(--feedback-stars-color);
     font-size: var(--font-size-17);
     letter-spacing: var(--letter-spacing-widest);
+  }
+
+  .feedback-card-stars::before {
+    content: '★★★★★';
   }
 
   .feedback-card-text {

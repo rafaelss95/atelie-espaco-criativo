@@ -150,6 +150,9 @@
   --header-offset: 0rem;
   --label-tone-ink: var(--color-neutral-370);
   --label-tone-pink: #ff6fae;
+  --label-tone-soft-pink: #ffe1eb;
+  --label-tone-soft-teal: #d3f6f1;
+  --label-tone-soft-yellow: #fff0bc;
   --label-tone-teal: #2fdccf;
   --label-tone-yellow: #fdd02f;
   --lift-distance: -0.1875rem;

@@ -1,102 +1,123 @@
 ---
-import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro';
+import Price from '#components/Price.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
-import { copy, schoolLabelStickerCount } from '#source/copy.ts';
+import { schoolLabelStickerCount } from '#source/copy.ts';
 import { stickerCount } from '#source/school-label-count.ts';
+import { shortLabelName } from '#source/school-label-name.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
-import { schoolLabelPrice } from '#source/school-label-price.ts';
+import {
+  schoolLabelOriginalPrice,
+  schoolLabelPrice,
+} from '#source/school-label-price.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
+const originalPrice = schoolLabelOriginalPrice(label);
 const total = stickerCount(label);
-const summary = total > 0 ? schoolLabelStickerCount(total) : label.material;
 ---
 <a
   class="lift school-label-link"
   data-part="school-label-link"
+  data-tone={label.tone}
   href={schoolLabelPath(label.slug)}
 >
-  <SchoolLabelPicture
-    isFirst={false}
-    label={label}
-    sizes="(width > 45rem) 18rem, 50vw"
-  />
+  <strong class="school-label-link-name">{shortLabelName(label.name)}</strong>
+  <span class="school-label-link-picture">
+    <SchoolLabelPicture
+      isFirst={false}
+      label={label}
+      sizes="(width > 45rem) 18rem, 50vw"
+    />
+  </span>
   <span class="school-label-link-copy">
-    <strong class="school-label-link-name">{label.name}</strong>
-    {summary != null && <span>{summary}</span>}
-    <span class="school-label-link-prices">
-      <SchoolLabelOriginalPrice label={label} />
-      <strong>{schoolLabelPrice(label)}</strong>
-    </span>
-    <span class="school-label-link-details">{copy.text.labelDetailsLink}</span>
+    {total > 0 && (
+      <strong class="school-label-link-total">
+        {schoolLabelStickerCount(total)}
+      </strong>
+    )}
+    {originalPrice != null && (
+      <span>
+        <Price amount={originalPrice} isStruck />
+      </span>
+    )}
+    <strong class="school-label-link-price">{schoolLabelPrice(label)}</strong>
   </span>
 </a>
 <style>
   .school-label-link {
     --lift-distance: -0.5rem;
     background: var(--color-surface);
-    border: 0.0625rem solid var(--color-border);
+    border: 0.1875rem solid var(--label-tone);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-small);
-    color: var(--color-text-muted);
+    color: var(--color-text);
     display: flex;
     flex-direction: column;
     height: 100%;
     min-width: 0;
     overflow: hidden;
+    text-align: center;
   }
 
   .school-label-link-copy {
-    display: flex;
+    align-content: center;
+    display: grid;
     flex: 1;
-    flex-direction: column;
     font-size: var(--font-size-14);
-    gap: var(--space-4);
+    gap: var(--space-2);
+    justify-items: center;
     line-height: var(--line-height-cozy);
-
-    @media (--screen-from-45) {
-      padding: var(--space-16) var(--space-20) var(--space-20);
-    }
-
-    @media (--small-screen) {
-      padding: var(--space-12) var(--space-14) var(--space-14);
-    }
-  }
-
-  .school-label-link-details {
-    color: var(--color-accent);
-    font-weight: 800;
-    text-decoration: underline;
+    padding: var(--space-10) var(--space-8) var(--space-14);
   }
 
   .school-label-link-name {
-    color: var(--color-accent);
-    font-weight: 900;
-
-    @media (--screen-from-45) {
-      font-size: var(--font-size-18);
-    }
-
-    @media (--small-screen) {
-      font-size: var(--font-size-16);
-    }
+    align-items: center;
+    background: var(--label-tone);
+    color: var(--label-tone-ink);
+    display: flex;
+    font-family: var(--font-display);
+    font-size: clamp(0.875rem, 4.2vw, var(--font-size-22));
+    font-weight: 400;
+    justify-content: center;
+    line-height: var(--line-height-flat);
+    min-height: 3.25rem;
+    padding: var(--space-8) var(--space-4);
+    text-transform: uppercase;
   }
 
-  .school-label-link-prices {
-    align-content: end;
-    color: var(--color-text);
-    display: grid;
-    flex: 1;
+  .school-label-link-picture {
+    align-items: center;
+    aspect-ratio: 1 / 1.05;
+    background: var(--label-tone-soft);
+    display: flex;
+    overflow: hidden;
+  }
+
+  .school-label-link-price {
+    color: var(--color-accent);
     font-size: var(--font-size-18);
     font-weight: 900;
-    justify-items: start;
+    text-wrap: balance;
   }
 
-  .school-label-link:hover {
-    @media (hover: hover) {
-      border-color: var(--color-border-accent-soft);
-    }
+  .school-label-link-total {
+    font-weight: 800;
+  }
+
+  .school-label-link[data-tone='pink'] {
+    --label-tone: var(--label-tone-pink);
+    --label-tone-soft: var(--label-tone-soft-pink);
+  }
+
+  .school-label-link[data-tone='teal'] {
+    --label-tone: var(--label-tone-teal);
+    --label-tone-soft: var(--label-tone-soft-teal);
+  }
+
+  .school-label-link[data-tone='yellow'] {
+    --label-tone: var(--label-tone-yellow);
+    --label-tone-soft: var(--label-tone-soft-yellow);
   }
 </style>

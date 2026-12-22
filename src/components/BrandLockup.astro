@@ -24,9 +24,10 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
       class="brand-lockup-logo"
       data-part="brand-logo"
       loading="eager"
+      quality={75}
       sizes="6rem"
       src={brandLogo}
-      widths={[120, 240, 480]}
+      widths={[120, 240, 320]}
     />
   </a>
   <InstagramProfileLink
@@ -57,6 +58,17 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
     border-radius: var(--radius-18);
     display: block;
     flex: none;
+    transition: opacity var(--duration-200) ease;
+  }
+
+  .brand-lockup-home:active {
+    opacity: 0.7;
+  }
+
+  .brand-lockup-home:hover:not(:active) {
+    @media (hover: hover) {
+      opacity: 0.85;
+    }
   }
 
   .brand-lockup-logo {

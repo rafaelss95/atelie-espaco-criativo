@@ -132,7 +132,6 @@ export const copy = {
     kitsPriceSubject: 'Kits escolares',
     labelCollectionHeading: 'Um bonequinho da sua criança',
     labelCollectionPill: 'Mascotinho',
-    labelDetailsLink: 'Ver detalhes',
     labelFactKeychain:
       'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila do seu filho(a).',
     labelFactMaterial:

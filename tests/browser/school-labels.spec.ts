@@ -15,6 +15,7 @@ import { reachableLink } from '#tests/browser/helpers/navigation';
 
 const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';
+const KIT_CARD_NAME = 'Kit Básico';
 const KIT_NAME = 'Kit 1 - Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
 const THEME_NAME = 'Capivara';
@@ -37,7 +38,7 @@ test('no page links to the party products', async ({ page }) => {
 
 test('a tap on a label opens its own address', async ({ page }) => {
   await page.goto('/etiquetas');
-  await page.getByRole('main').getByRole('link', { name: KIT_NAME }).click();
+  await page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME }).click();
   await expect(page).toHaveURL(new RegExp(`${KIT_PATH}$`, 'u'));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(KIT_NAME);
 });
@@ -68,7 +69,7 @@ test('the order of a sheet carries the chosen size and the price', async ({ page
 
 test('a card says little and the page of the label says it all', async ({ page }) => {
   await page.goto('/etiquetas');
-  const card = page.getByRole('main').getByRole('link', { name: KIT_NAME });
+  const card = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
   const details = [
     '11 unidades da etiqueta G',
     '12 unidades da etiqueta M',
@@ -109,7 +110,7 @@ test('the kits pass to the side on a phone, with a piece of the next one in sigh
 test('each kit shows an example picture and its material', async ({ page }) => {
   for (const [name, material] of [
     ['Kit Maternal', 'Todo em vinil lavável'],
-    [KIT_NAME, 'Papel fotográfico gloss'],
+    [KIT_CARD_NAME, 'Papel fotográfico gloss'],
   ] as const) {
     await page.goto('/etiquetas');
     const kit = page.getByRole('main').getByRole('link', { name });
@@ -129,8 +130,8 @@ test('a label shows its price before and after the reduction', async ({ page }) 
   await expect(detail).toContainText('de R$ 36,50');
   await expect(detail).toContainText('R$ 32,90');
   await page.goto('/etiquetas');
-  const kit = page.getByRole('main').getByRole('link', { name: KIT_NAME });
-  await expect(kit).toContainText('de R$ 36,50');
+  const kit = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
+  await expect(kit).toContainText('R$ 36,50');
   await expect(kit).toContainText('R$ 32,90');
 });
 
