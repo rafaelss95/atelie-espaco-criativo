@@ -1,19 +1,19 @@
 ---
-import GirlIcon from '#components/GirlIcon.astro';
 import LabelGift from '#components/LabelGift.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import LabelSizes from '#components/LabelSizes.astro';
-import ProcessStep from '#components/ProcessStep.astro';
-import ProcessSteps from '#components/ProcessSteps.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { copy } from '#source/copy.ts';
-import { IconSize } from '#source/icon-size.ts';
-import { SchoolLabelTone } from '#source/school-label-tone.ts';
 
 type Properties = { sizesId?: string };
 
 const { sizesId } = Astro.props as Properties;
+const facts = [
+  copy.text.labelFactPersonalized,
+  copy.text.labelFactThemes,
+  copy.text.labelFactOneName,
+];
 ---
 <Section ariaLabel={copy.text.labelFactsHeading}>
   <SectionHeading
@@ -22,23 +22,15 @@ const { sizesId } = Astro.props as Properties;
     label={copy.text.labelFactsPill}
   />
   <div class="label-facts-section-body">
-    <ProcessSteps>
-      <ProcessStep
-        title={copy.text.labelFactMaterial}
-        tone={SchoolLabelTone.PINK}
-      >
-        <LabelIcon size={IconSize.EXTRA} slot="icon" />
-        {copy.text.labelFactMaterialDetail}
-      </ProcessStep>
-      <ProcessStep
-        title={copy.text.labelFactPersonalization}
-        tone={SchoolLabelTone.TEAL}
-      >
-        <GirlIcon size={IconSize.EXTRA} slot="icon" />
-        {copy.text.labelFactPersonalizationDetail}
-      </ProcessStep>
+    <div class="label-facts-section-card lift">
+      <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
+      <ul class="label-facts-section-list">
+        {facts.map((fact) => (
+          <li>{fact}</li>
+        ))}
+      </ul>
       <LabelGift />
-    </ProcessSteps>
+    </div>
     <div class="label-facts-section-sizes" id={sizesId}>
       <h3 class="label-facts-section-subheading">
         {copy.text.labelSizesTitle}
@@ -52,6 +44,28 @@ const { sizesId } = Astro.props as Properties;
     display: flex;
     flex-direction: column;
     gap: var(--space-28);
+  }
+
+  .label-facts-section-card {
+    --lift-distance: -0.5rem;
+    background: var(--color-surface);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    display: grid;
+    gap: var(--space-16);
+    padding: var(--space-20);
+  }
+
+  .label-facts-section-lead {
+    font-weight: 800;
+  }
+
+  .label-facts-section-list {
+    display: grid;
+    gap: var(--space-8);
+    list-style: disc;
+    padding: 0 0 0 var(--space-20);
   }
 
   .label-facts-section-sizes {

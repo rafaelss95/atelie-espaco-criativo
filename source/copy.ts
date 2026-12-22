@@ -131,10 +131,11 @@ export const copy = {
     kitPreviewLabel: 'Prévia do kit',
     labelFactGift:
       'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila ou estojo do seu filho(a).',
-    labelFactMaterial: 'Material',
-    labelFactMaterialDetail: 'Papel fotográfico gloss resistente. Para lavar, vinil lavável.',
-    labelFactPersonalization: 'Personalização',
-    labelFactPersonalizationDetail: 'Um nome, com sobrenome e turma, e um tema por kit.',
+    labelFactMaterial:
+      'Adesivos em papel fotográfico gloss, ideal para itens que não são laváveis! Alta durabilidade e resistência.',
+    labelFactOneName: 'Um nome e um tema por kit.',
+    labelFactPersonalized: 'Adesivos personalizados com nome, sobrenome e turma.',
+    labelFactThemes: 'Fazemos em todos os temas.',
     labelFactsHeading: 'Como são as etiquetas',
     labelFactsPill: 'Material e temas',
     labelKeychainsHeading: 'Para a mochila',

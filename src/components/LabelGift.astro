@@ -4,7 +4,7 @@ import ArrowLeftIcon from '#components/ArrowLeftIcon.astro';
 import giftKeychain from '#assets/gift-keychain.webp';
 import { copy } from '#source/copy.ts';
 ---
-<div class="label-gift lift" data-part="label-gift">
+<div class="label-gift" data-part="label-gift">
   <p class="label-gift-text">{copy.text.labelFactGift}</p>
   <span aria-hidden="true" class="label-gift-arrow" data-part="gift-arrow">
     <ArrowLeftIcon />
@@ -20,24 +20,12 @@ import { copy } from '#source/copy.ts';
 <style>
   .label-gift {
     align-items: center;
-    background: var(--label-tone-soft-green);
-    border: 0.125rem solid var(--label-tone-green);
-    border-radius: var(--radius-card);
-    color: var(--label-tone-ink);
     display: flex;
-    gap: var(--space-12);
-    padding: var(--space-14) var(--space-20);
-
-    @media (--screen-from-60) {
-      grid-column: span 2;
-    }
-
-    @media (--screen-up-to-60) {
-      grid-column: 1 / -1;
-    }
+    gap: var(--space-14);
   }
 
   .label-gift-arrow {
+    color: var(--color-accent);
     flex: none;
     rotate: 180deg;
     scale: 1.6;
@@ -62,9 +50,7 @@ import { copy } from '#source/copy.ts';
   }
 
   .label-gift-text {
-    flex: 1;
     font-weight: 800;
-    line-height: var(--line-height-snug);
     min-width: 0;
   }
 
