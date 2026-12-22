@@ -1,0 +1,155 @@
+---
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import StitchedWave from '#components/StitchedWave.astro';
+import RulerIcon from '#components/RulerIcon.astro';
+import { copy } from '#source/copy.ts';
+import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
+
+const facts = [
+  copy.text.labelFactPersonalized,
+  copy.text.labelFactThemes,
+  copy.text.labelFactOneName,
+  copy.text.labelFactKeychain,
+];
+const sizes = [
+  ['P', '2x5 cm', copy.text.labelSizeSmallUse],
+  ['M', '3x5 cm', copy.text.labelSizeMediumUse],
+  ['G', '6x8 cm', copy.text.labelSizeLargeUse],
+];
+---
+<Section id="tamanhos">
+  <StitchedWave tone={StitchedWaveTone.TEAL} />
+  <SectionHeading
+    heading={copy.text.labelSizesHeading}
+    icon={RulerIcon}
+    label={copy.text.labelFactsHeading}
+  />
+  <div class="label-sizes-section-layout">
+    <ul class="label-sizes-section-list">
+      {sizes.map(([mark, size, use]) => (
+        <li class="label-sizes-section-item">
+          <span class="label-sizes-section-frame">
+            <span
+              aria-hidden="true"
+              class="label-sizes-section-swatch"
+              data-mark={mark}
+            >
+              {mark}
+            </span>
+          </span>
+          <span>
+            <strong class="label-sizes-section-size">
+              {mark} ({size})
+            </strong>
+            {use}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <div class="label-sizes-section-facts">
+      <p class="label-sizes-section-lead">{copy.text.faqMaterialAnswer}</p>
+      <ul class="label-sizes-section-fact-list">
+        {facts.map((fact) => (
+          <li>{fact}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>
+<style>
+  .label-sizes-section-fact-list {
+    display: grid;
+    gap: var(--space-8);
+    list-style: disc;
+    padding: 0 0 0 var(--space-20);
+  }
+
+  .label-sizes-section-facts {
+    background: var(--color-surface);
+    border: 0.1875rem solid var(--label-tone-pink);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-20);
+  }
+
+  .label-sizes-section-frame {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    width: 8rem;
+  }
+
+  .label-sizes-section-item {
+    align-items: center;
+    display: flex;
+    gap: var(--space-16);
+  }
+
+  .label-sizes-section-layout {
+    display: grid;
+    gap: var(--space-24);
+    padding: 0 0 var(--space-48);
+
+    @media (--screen-from-60) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .label-sizes-section-lead {
+    font-weight: 800;
+  }
+
+  .label-sizes-section-list {
+    align-content: center;
+    background: var(--color-surface);
+    border: 0.1875rem solid var(--label-tone-teal);
+    border-radius: var(--radius-card);
+    display: grid;
+    gap: var(--space-16);
+    padding: var(--space-20);
+  }
+
+  .label-sizes-section-size {
+    color: var(--color-accent);
+    display: block;
+    font-weight: 900;
+  }
+
+  .label-sizes-section-swatch {
+    align-items: center;
+    border: 0.125rem dashed var(--color-fixed-white);
+    border-radius: var(--radius-8);
+    color: var(--label-tone-ink);
+    display: flex;
+    font-family: var(--font-display);
+    font-size: var(--font-size-22);
+    font-weight: 900;
+    justify-content: center;
+    line-height: var(--line-height-flat);
+  }
+
+  .label-sizes-section-swatch[data-mark='G'] {
+    background: var(--label-tone-pink);
+    height: 6rem;
+    width: 8rem;
+  }
+
+  .label-sizes-section-swatch[data-mark='M'] {
+    background: var(--label-tone-yellow);
+    height: 3rem;
+    width: 5rem;
+  }
+
+  .label-sizes-section-swatch[data-mark='P'] {
+    background: var(--label-tone-teal);
+    height: 2rem;
+    width: 5rem;
+  }
+</style>

@@ -2,14 +2,16 @@
 import BackLink from '#components/BackLink.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import Pill from '#components/Pill.astro';
-import SchoolLabelLink from '#components/SchoolLabelLink.astro';
+import SchoolLabelGrid from '#components/SchoolLabelGrid.astro';
+import StitchedWave from '#components/StitchedWave.astro';
 import { copy } from '#source/copy.ts';
+import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
 import { activeSchoolLabels } from '#source/school-labels.ts';
 
-const FIRST_ROW_COUNT = 2;
 const schoolLabels = await activeSchoolLabels();
 ---
 <section class="school-label-gallery">
+  <StitchedWave tone={StitchedWaveTone.PINK} />
   <BackLink href="/" label={copy.text.homeLinkLabel} />
   <div>
     <Pill icon={LabelIcon} label={copy.text.schoolLabelsPill} />
@@ -21,24 +23,15 @@ const schoolLabels = await activeSchoolLabels();
   <p class="school-label-gallery-description">
     {copy.text.schoolLabelsMaterialHint}
   </p>
-  <ul class="school-label-gallery-list">
-    {schoolLabels.map((label, index) => (
-      <li>
-        <SchoolLabelLink
-          isFirst={index < FIRST_ROW_COUNT}
-          label={label}
-          sizes="(width > 60rem) 18rem, 46vw"
-        />
-      </li>
-    ))}
-  </ul>
+  <SchoolLabelGrid schoolLabels={schoolLabels} />
 </section>
 <style>
   .school-label-gallery {
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
-    padding: var(--space-48) 0;
+    padding: var(--space-120) 0 var(--space-48);
+    position: relative;
   }
 
   .school-label-gallery-description {
@@ -46,22 +39,13 @@ const schoolLabels = await activeSchoolLabels();
     max-width: 36.25rem;
   }
 
-  .school-label-gallery-list {
-    display: grid;
-    gap: var(--space-12);
-
-    @media (--screen-from-60) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    @media (--screen-up-to-60) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   .school-label-gallery-title {
-    font-size: clamp(var(--font-size-26), 3.4vw, var(--font-size-38));
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: clamp(var(--font-size-40), 5vw, 3.75rem);
     font-weight: 900;
-    line-height: var(--line-height-tight);
+    line-height: var(--line-height-flat);
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
   }
 </style>

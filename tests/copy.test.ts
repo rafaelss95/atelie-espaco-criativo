@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest';
 import {
-  aboutUsCraftsmanshipParagraph,
   agePlaceholderExample,
   allFilterLabelWithCount,
   cartMessageCoupon,
@@ -35,6 +34,7 @@ import {
   schoolLabelPrice,
   schoolLabelQuantity,
   schoolLabelSize,
+  schoolLabelStickerCount,
   schoolLabelTheme,
   shareKitGreeting,
   shippingEstimate,
@@ -105,13 +105,14 @@ test('writes the address of the studio into its answer', () => {
 });
 
 test('writes the values into the examples and hints of the forms', () => {
-  expect(aboutUsCraftsmanshipParagraph(PAIR)).toContain('cada aplique 2D em camadas');
   expect(agePlaceholderExample(1)).toBe('Ex.: 1 ano');
   expect(incompletePostalCodeMessage(SEVERAL)).toBe('Digite o CEP com 5 números.');
   expect(incompletePostalCodeTooltip(SEVERAL)).toBe('Digite o CEP com 5 números para calcular.');
 });
 
 test('names the details of a school label', () => {
+  expect(schoolLabelStickerCount(1)).toBe('1 etiqueta');
+  expect(schoolLabelStickerCount(PAIR)).toBe('2 etiquetas');
   expect(schoolLabelClass('Jardim')).toBe('Turma: Jardim');
   expect(schoolLabelMaterial('Vinil')).toBe('Material: Vinil');
   expect(schoolLabelPageTitle('Kit')).toContain('Kit | ');

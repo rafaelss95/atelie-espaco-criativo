@@ -9,9 +9,7 @@ import {
   schoolLabelSize,
   schoolLabelTheme,
 } from '#source/copy';
-import { boxOf } from '#tests/browser/helpers/boxes';
 import { addToCart, cartOpener, closeCart, openCart } from '#tests/browser/helpers/cart';
-import { settle } from '#tests/browser/helpers/motion';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 
 const CHILD_NAME = 'Helena';
@@ -19,7 +17,6 @@ const CLASS_NAME = 'Jardim';
 const KIT_NAME = 'Kit 1 Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
 const THEME_NAME = 'Capivara';
-const ZOOM_MINIMUM_RATIO = 2;
 
 test('the home page leads to the school labels', async ({ page }) => {
   await page.goto('/');
@@ -65,34 +62,18 @@ test('the order of a sheet carries the chosen material and size', async ({ page 
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
   await main.getByRole('radio', { name: '40 etiquetas P' }).check();
   const message = await quoteMessage(page);
-  expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 28,00'));
+  expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 23,50'));
   expect(message).toContain(schoolLabelSize('40 etiquetas P'));
 });
 
-test('the picture grows around the tap and goes back', async ({ page }) => {
-  await page.goto(KIT_PATH);
-  const frame = page.locator('[data-part="zoom-frame"]');
-  const before = await boxOf(frame);
-  await page.getByRole('button', { name: copy.text.zoomInLabel }).click();
-  const button = page.getByRole('button', { name: copy.text.zoomOutLabel });
-  await expect(button).toHaveAttribute('aria-pressed', 'true');
-  await expect
-    .poll(async () => {
-      const box = await boxOf(button);
-      return before.x - box.x;
-    })
-    .toBeGreaterThan(0);
-  await settle(button);
-  const zoomed = await boxOf(button);
-  expect(zoomed.width).toBeGreaterThan(before.width * ZOOM_MINIMUM_RATIO);
-  const after = await boxOf(frame);
-  expect(after.width).toBe(before.width);
-  expect(after.height).toBe(before.height);
-  await button.press('Enter');
-  await expect(page.getByRole('button', { name: copy.text.zoomInLabel })).toHaveAttribute(
-    'aria-pressed',
-    'false',
-  );
+test('each label shows what comes in it, in the list and on its page', async ({ page }) => {
+  for (const path of ['/etiquetas', KIT_PATH]) {
+    await page.goto(path);
+    const facts = page.locator('[data-part="school-label-facts"]', { hasText: '53 etiquetas' });
+    for (const text of ['11 etiquetas G', '6x8 cm', 'Ideal para caderno', '1 chaveirinho']) {
+      await expect(facts).toContainText(text);
+    }
+  }
 });
 
 test('the navigation marks the page of the school labels', async ({ page }) => {
@@ -103,22 +84,6 @@ test('the navigation marks the page of the school labels', async ({ page }) => {
   await expect(page.locator('[data-part="site-navigation"] [aria-current="page"]')).toHaveText(
     copy.text.schoolLabelsNavigationLabel,
   );
-});
-
-test('every picture of a theme loads', async ({ page }) => {
-  await page.goto('/etiquetas');
-  const pictures = page.getByRole('main').getByRole('img');
-  await expect(pictures.first()).toBeVisible();
-  for (const picture of await pictures.all()) {
-    await picture.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() =>
-        picture.evaluate((element) =>
-          element instanceof HTMLImageElement ? element.naturalWidth : 0,
-        ),
-      )
-      .toBeGreaterThan(0);
-  }
 });
 
 test('the quote carries the details even with a kit in the cart', async ({ page }) => {

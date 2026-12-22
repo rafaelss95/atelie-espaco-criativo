@@ -74,9 +74,14 @@ const { label } = Astro.props as Properties;
 </form>
 <style>
   .school-label-form {
+    background: var(--color-surface);
+    border: 0.125rem solid var(--color-border);
+    border-radius: var(--radius-18);
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
+    min-width: 0;
+    padding: var(--space-16);
   }
 
   .school-label-form-hint {

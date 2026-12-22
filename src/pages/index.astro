@@ -11,7 +11,16 @@ import HeroSection from '#components/HeroSection.astro';
 import FaqSection from '#components/FaqSection.astro';
 import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
+import LabelIcon from '#components/LabelIcon.astro';
+import LabelSizesSection from '#components/LabelSizesSection.astro';
+import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
 import { copy } from '#source/copy.ts';
+import { stickerCount } from '#source/school-label-count.ts';
+import { activeSchoolLabels } from '#source/school-labels.ts';
+
+const schoolLabels = await activeSchoolLabels();
+const kits = schoolLabels.filter((label) => stickerCount(label) > 0);
+const singles = schoolLabels.filter((label) => stickerCount(label) === 0);
 ---
 <ShopLayout
   canonical={copy.pages.home.canonical}
@@ -27,6 +36,19 @@ import { copy } from '#source/copy.ts';
   <Header />
   <main id="content" tabindex="-1">
     <HeroSection />
+    <SchoolLabelsSection
+      heading={copy.text.labelKitsHeading}
+      icon={LabelIcon}
+      label={copy.text.labelKitsPill}
+      schoolLabels={kits}
+    />
+    <SchoolLabelsSection
+      heading={copy.text.labelSinglesHeading}
+      icon={LabelIcon}
+      label={copy.text.labelSinglesPill}
+      schoolLabels={singles}
+    />
+    <LabelSizesSection />
     <ProcessSection />
     <FeedbackSection
       heading={copy.text.feedbacksSectionHeading}

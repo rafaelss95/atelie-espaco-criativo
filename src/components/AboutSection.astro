@@ -7,10 +7,8 @@ import SectionHeading from '#components/SectionHeading.astro';
 import StoryBookIcon from '#components/StoryBookIcon.astro';
 import owner from '#assets/owner.png';
 import { CardVariant } from '#source/card.ts';
-import { aboutUsCraftsmanshipParagraph, copy } from '#source/copy.ts';
+import { copy } from '#source/copy.ts';
 import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surface.ts';
-
-const APPLIQUE_DIMENSION_COUNT = 3;
 ---
 <Section id="nossa-historia">
   <Card variant={CardVariant.ABOUT}>
@@ -42,7 +40,6 @@ const APPLIQUE_DIMENSION_COUNT = 3;
           </InstagramProfileLink>
           {copy.text.aboutUsInstagramBody}
         </p>
-        <p>{aboutUsCraftsmanshipParagraph(APPLIQUE_DIMENSION_COUNT)}</p>
       </div>
     </div>
   </Card>

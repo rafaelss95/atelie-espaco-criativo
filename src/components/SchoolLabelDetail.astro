@@ -3,11 +3,12 @@ import BackLink from '#components/BackLink.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import Pill from '#components/Pill.astro';
 import Price from '#components/Price.astro';
-import ProductSpecList from '#components/ProductSpecList.astro';
+import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
-import SchoolLabelZoom from '#components/SchoolLabelZoom.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
+import StitchedWave from '#components/StitchedWave.astro';
 import { copy } from '#source/copy.ts';
+import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
 import { SCHOOL_LABELS_PATH } from '#source/school-label-path.ts';
 import { schoolLabelPrice } from '#source/school-label-price.ts';
 
@@ -16,28 +17,24 @@ type Properties = { label: SchoolLabel };
 const { label } = Astro.props as Properties;
 ---
 <section class="school-label-detail" data-part="product-detail">
+  <StitchedWave tone={StitchedWaveTone.PINK} />
   <BackLink
     href={SCHOOL_LABELS_PATH}
     label={copy.text.schoolLabelsNavigationLabel}
   />
+  <div>
+    <Pill icon={LabelIcon} label={copy.text.schoolLabelsPill} />
+  </div>
+  <h1 class="school-label-detail-title" data-part="product-title">
+    {label.name}
+  </h1>
+  <p class="school-label-detail-description">{label.description}</p>
+  <Price amount={schoolLabelPrice(label)} isEmphasized />
   <div class="school-label-detail-layout">
-    <SchoolLabelZoom label={label} />
-    <div class="school-label-detail-copy">
-      <div>
-        <Pill icon={LabelIcon} label={copy.text.schoolLabelsPill} />
-      </div>
-      <h1 class="school-label-detail-title" data-part="product-title">
-        {label.name}
-      </h1>
-      <p class="school-label-detail-description">{label.description}</p>
-      <Price amount={schoolLabelPrice(label)} isEmphasized />
-      <ProductSpecList>
-        {label.items.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ProductSpecList>
-      <SchoolLabelForm label={label} />
+    <div class="school-label-detail-facts">
+      <SchoolLabelFacts heading={label.itemsHeading} label={label} />
     </div>
+    <SchoolLabelForm label={label} />
   </div>
 </section>
 <style>
@@ -45,22 +42,24 @@ const { label } = Astro.props as Properties;
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
-    padding: var(--space-48) 0;
-  }
-
-  .school-label-detail-copy {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-16);
-    min-width: 0;
+    padding: var(--space-120) 0 var(--space-48);
+    position: relative;
   }
 
   .school-label-detail-description {
     color: var(--color-text-muted);
+    max-width: 36.25rem;
+  }
+
+  .school-label-detail-facts {
+    background: var(--color-surface);
+    border: 0.125rem solid var(--color-border);
+    border-radius: var(--radius-18);
+    display: flex;
+    overflow: hidden;
   }
 
   .school-label-detail-layout {
-    align-items: start;
     display: grid;
     gap: var(--space-24);
 
@@ -74,8 +73,12 @@ const { label } = Astro.props as Properties;
   }
 
   .school-label-detail-title {
-    font-size: clamp(var(--font-size-26), 3.4vw, var(--font-size-38));
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: clamp(var(--font-size-40), 5vw, 3.75rem);
     font-weight: 900;
-    line-height: var(--line-height-tight);
+    line-height: var(--line-height-flat);
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
   }
 </style>

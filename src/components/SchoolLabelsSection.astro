@@ -1,0 +1,20 @@
+---
+import type { SchoolLabel } from '#source/school-labels.ts';
+import type { IconComponent } from '#source/icon-component.ts';
+import SchoolLabelGrid from '#components/SchoolLabelGrid.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+
+type Properties = {
+  heading: string;
+  icon: IconComponent;
+  label: string;
+  schoolLabels: ReadonlyArray<SchoolLabel>;
+};
+
+const { heading, icon, label, schoolLabels } = Astro.props as Properties;
+---
+<Section ariaLabel={heading}>
+  <SectionHeading heading={heading} icon={icon} label={label} />
+  <SchoolLabelGrid schoolLabels={schoolLabels} />
+</Section>

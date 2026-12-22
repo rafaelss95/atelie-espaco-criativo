@@ -26,9 +26,9 @@
   --font-size-26: 1.625rem;
   --font-size-28: 1.75rem;
   --font-size-34: 2.125rem;
-  --font-size-38: 2.375rem;
   --font-size-40: 2.5rem;
   --layer-above: 2;
+  --layer-behind: -1;
   --layer-control: 5;
   --layer-dialog: 400;
   --layer-edge: 450;
@@ -41,7 +41,6 @@
   --layer-sticky: 35;
   --layer-tooltip: 560;
   --layer-top: 3;
-  --letter-spacing-tight: -0.01em;
   --letter-spacing-wide: 0.05em;
   --letter-spacing-widest: 0.1em;
   --line-height-cozy: 1.3;
@@ -77,4 +76,5 @@
   --space-28: 1.75rem;
   --space-48: 3rem;
   --space-68: 4.25rem;
+  --space-120: 7.5rem;
 }

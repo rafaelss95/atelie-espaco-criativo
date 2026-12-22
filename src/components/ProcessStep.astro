@@ -1,13 +1,14 @@
 ---
+import type { SchoolLabelTone } from '#source/school-label-tone.ts';
 import Card from '#components/Card.astro';
 import { CardVariant } from '#source/card.ts';
 
-type ProcessStepProperties = { title: string };
+type ProcessStepProperties = { title: string; tone: SchoolLabelTone };
 
-const { title } = Astro.props as ProcessStepProperties;
+const { title, tone } = Astro.props as ProcessStepProperties;
 ---
 <Card isStacked variant={CardVariant.PROCESS}>
-  <span aria-hidden="true" class="process-step-banner">
+  <span aria-hidden="true" class="process-step-banner" data-tone={tone}>
     <slot name="icon" />
   </span>
   <div class="process-step-copy">
@@ -19,14 +20,26 @@ const { title } = Astro.props as ProcessStepProperties;
 </Card>
 <style>
   .process-step-banner {
+    --process-icon-lid: var(--color-fixed-white);
+    --process-icon-mark: var(--process-icon-background);
     align-items: center;
     background: var(--process-icon-background);
-    border-bottom: 0.0625rem solid var(--process-icon-border);
-    border-top: 0.25rem solid var(--color-rose-500);
-    color: var(--process-icon-color);
+    color: var(--label-tone-ink);
     display: flex;
     height: 4.75rem;
     justify-content: center;
+  }
+
+  .process-step-banner[data-tone='pink'] {
+    --process-icon-background: var(--label-tone-pink);
+  }
+
+  .process-step-banner[data-tone='teal'] {
+    --process-icon-background: var(--label-tone-teal);
+  }
+
+  .process-step-banner[data-tone='yellow'] {
+    --process-icon-background: var(--label-tone-yellow);
   }
 
   .process-step-copy {

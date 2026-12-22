@@ -41,7 +41,7 @@ for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
       );
       expect(hiddenWidth, text).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
     }
-    await expect(footer).toContainText(copy.text.memorablePartiesTagline);
+    await expect(footer).toContainText(copy.text.storeTagline);
     await expect(footer).toContainText(copy.text.shippingNationwideSuffix.trim());
   });
 }

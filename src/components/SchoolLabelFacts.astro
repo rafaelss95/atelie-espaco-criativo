@@ -1,0 +1,183 @@
+---
+import type { SchoolLabel } from '#source/school-labels.ts';
+import { schoolLabelStickerCount } from '#source/copy.ts';
+import { choiceText } from '#source/school-label-price.ts';
+import { itemTitle, stickerCount } from '#source/school-label-count.ts';
+
+type Properties = { heading: string; label: SchoolLabel };
+
+const { heading, label } = Astro.props as Properties;
+const pricedChoices = label.options.flatMap(({ choices }) =>
+  choices.filter(({ priceInReais }) => priceInReais != null),
+);
+const total = stickerCount(label);
+---
+<div
+  class="school-label-facts"
+  data-part="school-label-facts"
+  data-tone={label.tone}
+>
+  <strong class="school-label-facts-heading">{heading}</strong>
+  <ul class="school-label-facts-list">
+    {label.items.map((item) => (
+      <li class="school-label-facts-item">
+        {item.mark != null && (
+          <span aria-hidden="true" class="school-label-facts-frame">
+            <span class="school-label-facts-mark" data-mark={item.mark}>
+              {item.mark}
+            </span>
+          </span>
+        )}
+        <span class="school-label-facts-copy">
+          <span class="school-label-facts-title">{itemTitle(item)}</span>
+          {item.size != null && (
+            <span class="school-label-facts-size">{item.size}</span>
+          )}
+          {item.use != null && (
+            <span class="school-label-facts-use">{item.use}</span>
+          )}
+        </span>
+      </li>
+    ))}
+  </ul>
+  {pricedChoices.length > 0 && (
+    <ul class="school-label-facts-prices">
+      {pricedChoices.map((choice) => (
+        <li>{choiceText(choice)}</li>
+      ))}
+    </ul>
+  )}
+  {total > 0 && (
+    <span class="school-label-facts-total">
+      {schoolLabelStickerCount(total)}
+    </span>
+  )}
+</div>
+<style>
+  .school-label-facts {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    text-align: start;
+  }
+
+  .school-label-facts-copy {
+    display: grid;
+    min-width: 0;
+  }
+
+  .school-label-facts-frame {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    width: 2.75rem;
+  }
+
+  .school-label-facts-heading {
+    background: var(--label-tone);
+    color: var(--label-tone-ink);
+    font-family: var(--font-display);
+    font-size: var(--font-size-26);
+    font-weight: 900;
+    line-height: var(--line-height-flat);
+    padding: var(--space-10) var(--space-12);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .school-label-facts-item {
+    align-items: center;
+    display: flex;
+    gap: var(--space-10);
+  }
+
+  .school-label-facts-list {
+    align-content: start;
+    display: grid;
+    flex: 1;
+    gap: var(--space-12);
+    padding: var(--space-12);
+  }
+
+  .school-label-facts-mark {
+    align-items: center;
+    background: var(--label-tone);
+    border-radius: var(--radius-6);
+    color: var(--label-tone-ink);
+    display: inline-flex;
+    flex: none;
+    font-weight: 900;
+    justify-content: center;
+    line-height: var(--line-height-flat);
+  }
+
+  .school-label-facts-mark:not(
+    [data-mark='G'],
+    [data-mark='M'],
+    [data-mark='P']
+  ) {
+    height: 1.75rem;
+    width: 1.75rem;
+  }
+
+  .school-label-facts-mark[data-mark='G'] {
+    height: 2.0625rem;
+    width: 2.75rem;
+  }
+
+  .school-label-facts-mark[data-mark='M'] {
+    height: 1.5rem;
+    width: 2rem;
+  }
+
+  .school-label-facts-mark[data-mark='P'] {
+    height: 1.125rem;
+    width: 2rem;
+  }
+
+  .school-label-facts-prices {
+    border-top: 0.125rem dashed var(--label-tone);
+    display: grid;
+    font-size: var(--font-size-14);
+    font-weight: 800;
+    gap: var(--space-4);
+    padding: var(--space-10) var(--space-12) var(--space-12);
+  }
+
+  .school-label-facts-size {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 700;
+  }
+
+  .school-label-facts-title {
+    font-weight: 800;
+    line-height: var(--line-height-snug);
+  }
+
+  .school-label-facts-total {
+    color: var(--color-text);
+    font-weight: 900;
+    padding: 0 var(--space-12) var(--space-8);
+    text-align: center;
+  }
+
+  .school-label-facts-use {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 600;
+  }
+
+  .school-label-facts[data-tone='pink'] {
+    --label-tone: var(--label-tone-pink);
+  }
+
+  .school-label-facts[data-tone='teal'] {
+    --label-tone: var(--label-tone-teal);
+  }
+
+  .school-label-facts[data-tone='yellow'] {
+    --label-tone: var(--label-tone-yellow);
+  }
+</style>

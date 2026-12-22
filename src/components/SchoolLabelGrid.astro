@@ -1,0 +1,29 @@
+---
+import type { SchoolLabel } from '#source/school-labels.ts';
+import SchoolLabelLink from '#components/SchoolLabelLink.astro';
+
+type Properties = { schoolLabels: ReadonlyArray<SchoolLabel> };
+
+const { schoolLabels } = Astro.props as Properties;
+---
+<ul class="school-label-grid">
+  {schoolLabels.map((label) => (
+    <li>
+      <SchoolLabelLink label={label} />
+    </li>
+  ))}
+</ul>
+<style>
+  .school-label-grid {
+    display: grid;
+    gap: var(--space-16);
+
+    @media (--screen-from-60) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    }
+  }
+</style>

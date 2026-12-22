@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { itemTitle, stickerCount } from '#source/school-label-count.ts';
 import { choiceText, schoolLabelPrice } from '#source/school-label-price.ts';
 import { activeSchoolLabels } from '#source/school-labels.ts';
 
@@ -7,7 +8,7 @@ test('the school labels keep the prices of the catalog', async () => {
   const prices = labels.map((label) => [label.slug, schoolLabelPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
     'adesivo-de-vinil': 'A partir de R$ 7,00',
-    'cartela-avulsa': 'A partir de R$ 18,00',
+    'cartela-avulsa': 'A partir de R$ 13,50',
     chaveiro: 'R$ 8,00',
     'colecao-aluninhos': 'R$ 28,00',
     'kit-basico': 'R$ 32,90',
@@ -23,4 +24,21 @@ test('a choice shows its price only when it has one', async () => {
   const labels = await activeSchoolLabels();
   const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
   expect(sheet?.options.map(({ kind }) => kind)).toEqual(['material', 'size']);
+});
+
+test('only a kit adds up its labels, without the keychain', async () => {
+  const labels = await activeSchoolLabels();
+  const counts = labels.map((label) => [label.slug, stickerCount(label)]);
+  expect(Object.fromEntries(counts)).toEqual({
+    'adesivo-de-vinil': 0,
+    'cartela-avulsa': 0,
+    chaveiro: 0,
+    'colecao-aluninhos': 0,
+    'kit-basico': 53,
+    'kit-completo': 126,
+    'kit-ideal': 78,
+    'kit-maternal': 34,
+  });
+  expect(itemTitle({ count: 2, title: 'chaveirinhos' })).toBe('2 chaveirinhos');
+  expect(itemTitle({ title: 'Chaveiro quadrado' })).toBe('Chaveiro quadrado');
 });

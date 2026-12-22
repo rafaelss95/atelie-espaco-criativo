@@ -39,13 +39,12 @@ export const copy = {
   text: {
     aboutMileneImageAlt: 'Milene, do Ateliê Espaço Criativo, segurando uma lembrança com flores',
     aboutUsHeading: 'Nossa história',
-    aboutUsInstagramBody:
-      ', você acompanha os bastidores, a montagem cuidadosa de cada kit e as caixas que viajam para famílias em todos os estados do Brasil.\n          ',
+    aboutUsInstagramBody: ', você acompanha os bastidores e as novidades do Ateliê.\n          ',
     aboutUsInstagramLeadPrefix: '\n            No nosso perfil ',
     aboutUsNavigationLabel: 'Nossa história',
     aboutUsStoryHeading: 'A história por trás do Ateliê',
     aboutUsStoryLeadBody:
-      ' nasceu da paixão por celebrar a vida nos detalhes. Acreditamos que uma festa de aniversário, um batizado ou um chá revelação não é apenas um evento no calendário: é um capítulo inesquecível na história de uma família.\n          ',
+      ' nasceu da paixão por celebrar a vida nos detalhes. Esse cuidado também está nas etiquetas escolares: cada uma leva o nome, a turma e o tema da criança.\n          ',
     aboutUsStoryLeadPrefix: '\n            O ',
     addToCartButton: ' Adicionar ao carrinho',
     ageLabel: 'Idade',
@@ -122,9 +121,23 @@ export const copy = {
     instagramLabel: 'Instagram',
     invalidCouponMessage: 'Cupom inválido',
     kitPreviewLabel: 'Prévia do kit',
+    labelFactKeychain:
+      'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila.',
+    labelFactOneName: 'Um nome e um tema por kit.',
+    labelFactPersonalized: 'Adesivos personalizados com nome, sobrenome e turma.',
+    labelFactThemes: 'Fazemos em todos os temas.',
+    labelFactsHeading: 'Mais informações',
+    labelKitsHeading: 'Nossos kits',
+    labelKitsPill: 'Kits',
+    labelSinglesHeading: 'Avulsos e mascotinho',
+    labelSinglesPill: 'Sem kit',
+    labelSizeLargeUse: 'Ideal para caderno, livro, pasta plástica.',
+    labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
+    labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
+    labelSizesHeading: 'Tamanho das etiquetas',
+    labelSizesNavigationLabel: 'Tamanhos',
     madeToOrder: 'Sob encomenda',
     mainNavigationAriaLabel: 'Navegação principal',
-    memorablePartiesTagline: 'Transformamos festas em memórias inesquecíveis',
     menuTooltip: 'Menu',
     nameLabel: 'Nome',
     namePlaceholderExample: 'Ex.: Helena',
@@ -190,19 +203,13 @@ export const copy = {
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
     storeName: 'Ateliê Espaço Criativo',
+    storeTagline: 'Etiquetas escolares personalizadas',
+    studentsImageAlt: 'Desenho de uma menina e um menino de uniforme e mochila',
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
     whatsappWord: 'WhatsApp',
-    zoomInHint: 'Toque na foto para ampliar',
-    zoomInLabel: 'Ampliar foto',
-    zoomOutHint: 'Arraste para ver os detalhes e toque para voltar',
-    zoomOutLabel: 'Reduzir foto',
   },
 } as const satisfies CopySource;
-
-export function aboutUsCraftsmanshipParagraph(appliqueDimension: number): string {
-  return `Cada laço amarrado à mão, cada aplique ${String(appliqueDimension)}D em camadas e cada escolha de papel são pensados para encantar os olhos das crianças e emocionar quem você ama.`;
-}
 
 export function agePlaceholderExample(ageInYears: number): string {
   return `Ex.: ${countedText(ageInYears, 'ano', 'anos')}`;
@@ -334,6 +341,10 @@ export function schoolLabelQuantity(value: string): string {
 
 export function schoolLabelSize(value: string): string {
   return `Tamanho: ${value}`;
+}
+
+export function schoolLabelStickerCount(count: number): string {
+  return countedText(count, 'etiqueta', 'etiquetas');
 }
 
 export function schoolLabelTheme(value: string): string {

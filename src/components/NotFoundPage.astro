@@ -60,16 +60,19 @@ import { SCHOOL_LABELS_PATH } from '#source/school-label-path.ts';
   }
 
   .not-found-page-title {
+    color: var(--color-heading);
+    font-family: var(--font-display);
     font-weight: 900;
-    line-height: var(--line-height-tight);
+    line-height: var(--line-height-flat);
     overflow-wrap: anywhere;
+    text-transform: uppercase;
 
     @media (--screen-from-45) {
       font-size: var(--font-size-40);
     }
 
     @media (--small-screen) {
-      font-size: var(--font-size-28);
+      font-size: var(--font-size-34);
     }
   }
 </style>

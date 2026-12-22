@@ -36,10 +36,12 @@ const {
   }
 
   .section-heading-title {
-    color: var(--color-text);
+    color: var(--color-heading);
+    font-family: var(--font-display);
     font-weight: 900;
-    line-height: var(--line-height-tight);
+    line-height: var(--line-height-flat);
     overflow-wrap: anywhere;
+    text-transform: uppercase;
   }
 
   .section-heading[data-variant='best'] .section-heading-title {
@@ -47,6 +49,6 @@ const {
   }
 
   .section-heading[data-variant='default'] .section-heading-title {
-    font-size: clamp(var(--font-size-26), 3.4vw, var(--font-size-38));
+    font-size: clamp(var(--font-size-34), 4.4vw, 3.25rem);
   }
 </style>

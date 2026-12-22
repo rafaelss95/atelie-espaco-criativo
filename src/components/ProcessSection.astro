@@ -8,6 +8,7 @@ import SectionHeading from '#components/SectionHeading.astro';
 import SewingMachineIcon from '#components/SewingMachineIcon.astro';
 import ShipStepIcon from '#components/ShipStepIcon.astro';
 import { copy } from '#source/copy.ts';
+import { SchoolLabelTone } from '#source/school-label-tone.ts';
 import { whatsappMeHref } from '#source/store.ts';
 ---
 <Section ariaLabel={copy.text.howWeFulfillOrdersHeading} id="como-funciona">
@@ -17,7 +18,10 @@ import { whatsappMeHref } from '#source/store.ts';
     label={copy.text.howWeFulfillOrdersHeading}
   />
   <div class="process-section-steps">
-    <ProcessStep title={copy.text.processStepChoose}>
+    <ProcessStep
+      title={copy.text.processStepChoose}
+      tone={SchoolLabelTone.PINK}
+    >
       <ChooseStepIcon slot="icon" />
       {copy.text.processStepChooseDetailPrefix}{' '}
       <a
@@ -29,15 +33,24 @@ import { whatsappMeHref } from '#source/store.ts';
         {copy.text.processStepChooseDetailLink}
       </a>
     </ProcessStep>
-    <ProcessStep title={copy.text.processStepPersonalization}>
+    <ProcessStep
+      title={copy.text.processStepPersonalization}
+      tone={SchoolLabelTone.TEAL}
+    >
       <PersonalizeStepIcon slot="icon" />
       {copy.text.processStepPersonalizationDetail}
     </ProcessStep>
-    <ProcessStep title={copy.text.processStepProduction}>
+    <ProcessStep
+      title={copy.text.processStepProduction}
+      tone={SchoolLabelTone.YELLOW}
+    >
       <PrintStepIcon slot="icon" />
       {copy.text.processStepProductionDetail}
     </ProcessStep>
-    <ProcessStep title={copy.text.processStepShipping}>
+    <ProcessStep
+      title={copy.text.processStepShipping}
+      tone={SchoolLabelTone.PINK}
+    >
       <ShipStepIcon slot="icon" />
       {copy.text.processStepShippingDetail}
     </ProcessStep>

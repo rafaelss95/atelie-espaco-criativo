@@ -23,7 +23,6 @@ import { startReveal } from '#shop/shop-reveal.ts';
 import { cartElements, createShopState } from '#shop/shop-state.ts';
 import { startTheme } from '#shop/shop-theme.ts';
 import { startPageTooltip } from '#shop/shop-tooltips.ts';
-import { startZoom } from '#shop/shop-zoom.ts';
 
 let bootedBody: HTMLElement | null = null;
 let session: AbortController | null = null;
@@ -88,7 +87,6 @@ function startPage(signal: AbortSignal): void {
     startProductGallery,
     startFloats,
     startFaq,
-    startZoom,
   ]) {
     start(shop);
   }

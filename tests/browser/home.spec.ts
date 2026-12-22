@@ -31,8 +31,8 @@ test('the feedbacks of the store show on the home page', async ({ page }, inform
 test('the cards share one lift under the pointer @mouse', async ({ page }) => {
   await page.goto('/');
   const steps = page.getByRole('region', { name: copy.text.howWeFulfillOrdersHeading });
-  const labelsCard = page.getByRole('region', { name: copy.text.schoolLabelsHeading });
-  await expectLift(labelsCard);
+  const kits = page.getByRole('region', { name: copy.text.labelKitsHeading });
+  await expectLift(kits.getByRole('link').first());
   await expect(steps.getByRole('article')).toHaveCount(processSteps.length);
   for (const card of await steps.getByRole('article').all()) {
     await expectLift(card);
@@ -70,6 +70,7 @@ for (const path of [
 }
 
 async function expectLift(card: Locator): Promise<void> {
+  await card.page().mouse.move(0, 0);
   await card.scrollIntoViewIfNeeded();
   await settle(card.page().locator('html'));
   await card.scrollIntoViewIfNeeded();

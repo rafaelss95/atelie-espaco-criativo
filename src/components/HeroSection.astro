@@ -1,23 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import Button from '#components/Button.astro';
-import Card from '#components/Card.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import Pill from '#components/Pill.astro';
-import SchoolLabelLink from '#components/SchoolLabelLink.astro';
+import StitchedWave from '#components/StitchedWave.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
+import students from '#assets/students.webp';
 import { ButtonKind, ButtonLayout } from '#source/button.ts';
-import { CardVariant } from '#source/card.ts';
 import { copy } from '#source/copy.ts';
 import { SCHOOL_LABELS_PATH } from '#source/school-label-path.ts';
-import { activeSchoolLabels } from '#source/school-labels.ts';
+import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
 import { whatsappSiteOrderHref } from '#source/store.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
-
-const HIGHLIGHT_COUNT = 4;
-const schoolLabels = await activeSchoolLabels();
-const highlights = schoolLabels.slice(0, HIGHLIGHT_COUNT);
 ---
 <section class="hero-section" data-animate data-part="start">
+  <StitchedWave tone={StitchedWaveTone.PINK} />
   <div class="hero-section-copy">
     <Pill icon={LabelIcon} label={copy.text.schoolLabelsPill} />
     <h1 class="hero-section-title">
@@ -40,31 +37,32 @@ const highlights = schoolLabels.slice(0, HIGHLIGHT_COUNT);
       </Button>
     </div>
   </div>
-  <Card ariaLabel={copy.text.schoolLabelsHeading} variant={CardVariant.HERO}>
-    <div class="hero-section-labels">
-      {highlights.map((label) => (
-        <SchoolLabelLink
-          isFirst
-          label={label}
-          sizes="(width > 60rem) 18rem, 44vw"
-        />
-      ))}
-    </div>
-  </Card>
+  <div class="hero-section-art">
+    <Image
+      alt={copy.text.studentsImageAlt}
+      class="hero-section-students"
+      loading="eager"
+      sizes="(width > 60rem) 28rem, 14rem"
+      src={students}
+      widths={[224, 457]}
+    />
+  </div>
 </section>
 <style>
   .hero-section {
     align-items: stretch;
     display: grid;
     gap: var(--space-22);
-    padding: var(--space-48) 0;
+    position: relative;
 
     @media (--screen-from-60) {
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      padding: var(--space-120) 0 var(--space-48);
     }
 
     @media (--screen-up-to-60) {
       grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-120) 0 var(--space-24);
     }
   }
 
@@ -78,6 +76,27 @@ const highlights = schoolLabels.slice(0, HIGHLIGHT_COUNT);
       flex-direction: column;
       width: 100%;
     }
+  }
+
+  .hero-section-art {
+    align-items: flex-end;
+    background:
+      radial-gradient(
+        ellipse 75% 42% at 82% 104%,
+        var(--label-tone-pink) 99%,
+        transparent
+      ),
+      radial-gradient(
+        ellipse 90% 46% at 22% 106%,
+        var(--label-tone-yellow) 99%,
+        transparent
+      ),
+      var(--label-tone-teal);
+    border-radius: var(--radius-28);
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    padding: var(--space-24) var(--space-24) var(--space-12);
   }
 
   .hero-section-copy {
@@ -94,22 +113,30 @@ const highlights = schoolLabels.slice(0, HIGHLIGHT_COUNT);
     max-width: 33.75rem;
   }
 
-  .hero-section-labels {
-    display: grid;
-    gap: var(--space-12);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .hero-section-mark {
-    background: var(--color-hero-mark);
     color: var(--color-accent);
   }
 
+  .hero-section-students {
+    display: block;
+    height: auto;
+
+    @media (--screen-from-60) {
+      width: min(28rem, 82%);
+    }
+
+    @media (--screen-up-to-60) {
+      width: min(14rem, 100%);
+    }
+  }
+
   .hero-section-title {
-    font-size: clamp(var(--font-size-28), 3.2vw, var(--font-size-40));
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
     font-weight: 900;
-    letter-spacing: var(--letter-spacing-tight);
-    line-height: var(--line-height-tight);
+    line-height: var(--line-height-flat);
     overflow-wrap: anywhere;
+    text-transform: uppercase;
   }
 </style>
