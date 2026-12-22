@@ -28,9 +28,7 @@ const sectionLinks = [
 ];
 
 for (const path of ['/catalogo', '/produtos/tubete']) {
-  test(`the questions link of ${path} reaches the questions of the home page @no-tablet`, async ({
-    page,
-  }) => {
+  test(`the questions link of ${path} reaches the questions of the home page`, async ({ page }) => {
     await page.goto(path);
     const link = await reachableLink(page, faqLink.label);
     await expect(link).toHaveAttribute('href', `/#${faqLink.part}`);
@@ -41,9 +39,7 @@ for (const path of ['/catalogo', '/produtos/tubete']) {
 }
 
 for (const section of sectionLinks) {
-  test(`the link to ${section.part} works from the end of the page @no-tablet`, async ({
-    page,
-  }) => {
+  test(`the link to ${section.part} works from the end of the page`, async ({ page }) => {
     await page.goto('/');
     await scrollToEnd(page);
     const link = await reachableLink(page, section.label);
@@ -77,6 +73,13 @@ test('the underline follows the section on the screen @mouse', async ({ page }) 
   await scrollToEnd(page);
   await expect(link).not.toHaveAttribute('data-active', '');
   await expect(mainNavigation(page).locator('[data-active]')).toHaveCount(1);
+});
+
+test('the menu marks the questions at the end of the page', async ({ page }) => {
+  await page.goto('/');
+  await scrollToEnd(page);
+  const link = await reachableLink(page, faqLink.label);
+  await expect(link).toHaveAttribute('data-active', '');
 });
 
 test('the menu of the phone opens over the page and closes after a choice @touch', async ({
