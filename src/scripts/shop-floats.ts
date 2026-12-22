@@ -34,6 +34,14 @@ export function startFloats(shop: Shop): void {
     { passive: true, signal },
   );
   globalThis.addEventListener('resize', place, { signal });
+  const contentSize = new ResizeObserver(() => {
+    if (!signal.aborted) {
+      place();
+    }
+  });
+  for (const content of [findParts('footer', HTMLElement), [...(main?.children ?? [])]].flat()) {
+    contentSize.observe(content);
+  }
   toTop?.addEventListener(
     'click',
     (event) => {

@@ -1,5 +1,6 @@
 ---
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
+import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
@@ -30,6 +31,7 @@ const pictureSizes = {
       <strong class="school-label-link-steps">{label.itemsHeading}</strong>
     )}
   </SchoolLabelFacts>
+  <SchoolLabelOriginalPrice label={label} />
   {label.priceLabel != null && (
     <span class="school-label-link-lead">{label.priceLabel}</span>
   )}

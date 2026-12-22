@@ -5,6 +5,7 @@ import Pill from '#components/Pill.astro';
 import Price from '#components/Price.astro';
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
+import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import StitchedWave from '#components/StitchedWave.astro';
 import { copy } from '#source/copy.ts';
@@ -29,7 +30,8 @@ const { label } = Astro.props as Properties;
     {label.name}
   </h1>
   <p class="school-label-detail-description">{label.description}</p>
-  <p>
+  <p class="school-label-detail-price">
+    <SchoolLabelOriginalPrice label={label} />
     {label.priceLabel}
     <Price amount={schoolLabelPrice(label)} isEmphasized />
   </p>
@@ -78,6 +80,13 @@ const { label } = Astro.props as Properties;
     @media (--screen-up-to-60) {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  .school-label-detail-price {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
   }
 
   .school-label-detail-title {

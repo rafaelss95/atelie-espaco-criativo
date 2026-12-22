@@ -1,11 +1,13 @@
 ---
 import Button from '#components/Button.astro';
+import ChoiceFieldset from '#components/ChoiceFieldset.astro';
 import FloatField from '#components/FloatField.astro';
 import SchoolLabelOptions from '#components/SchoolLabelOptions.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { ButtonKind, ButtonLayout } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
+import { deliveryMethods } from '#source/delivery-methods.ts';
 import {
   hasPricedChoice,
   schoolLabelPrice,
@@ -53,7 +55,22 @@ const { label } = Astro.props as Properties;
         type="text"
       />
     </FloatField>
+    <FloatField label={copy.text.neighborhoodLabel}>
+      <input
+        aria-label={copy.text.neighborhoodLabel}
+        autocomplete="address-level3"
+        maxlength="60"
+        name="person-neighborhood"
+        placeholder={copy.text.neighborhoodPlaceholder}
+        type="text"
+      />
+    </FloatField>
   </div>
+  <ChoiceFieldset
+    label={copy.text.deliveryMethodLabel}
+    name="delivery-method"
+    options={deliveryMethods.map((value) => ({ value }))}
+  />
   <FloatField label={copy.text.observationsLabel}>
     <textarea
       aria-label={copy.text.observationsLabel}
@@ -63,6 +80,9 @@ const { label } = Astro.props as Properties;
       rows="3"
     ></textarea>
   </FloatField>
+  <p class="school-label-form-hint">
+    {copy.text.artApprovalNote} {copy.text.faqProductionTimeAnswer}
+  </p>
   <Button
     dataKind={ButtonKind.WHATSAPP}
     dataLayout={ButtonLayout.EXPANDED}

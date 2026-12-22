@@ -1,6 +1,10 @@
 import { expect, test } from 'vitest';
 import { itemTitle, stickerCount } from '#source/school-label-count.ts';
-import { choiceText, schoolLabelPrice } from '#source/school-label-price.ts';
+import {
+  choiceText,
+  schoolLabelOriginalPrice,
+  schoolLabelPrice,
+} from '#source/school-label-price.ts';
 import { activeSchoolLabels } from '#source/school-labels.ts';
 
 test('the school labels keep the prices of the catalog', async () => {
@@ -19,8 +23,34 @@ test('the school labels keep the prices of the catalog', async () => {
   });
 });
 
+test('every label crosses out the price it had before', async () => {
+  const labels = await activeSchoolLabels();
+  const prices = labels.map((label) => [label.slug, schoolLabelOriginalPrice(label)]);
+  expect(Object.fromEntries(prices)).toEqual({
+    'adesivo-de-vinil': 'R$ 7,90',
+    'cartela-classica': 'R$ 14,90',
+    'cartela-em-vinil': 'R$ 25,90',
+    chaveiro: 'R$ 8,90',
+    'colecao-aluninhos': 'R$ 30,90',
+    'kit-basico': 'R$ 36,50',
+    'kit-completo': 'R$ 63,90',
+    'kit-ideal': 'R$ 48,50',
+    'kit-maternal': 'R$ 38,50',
+  });
+});
+
+test('a label shows an original price only when it has one', async () => {
+  const [label] = await activeSchoolLabels();
+  expect.assert(label != null);
+  expect(schoolLabelOriginalPrice({ ...label, originalPriceInReais: null })).toBeNull();
+  expect(schoolLabelOriginalPrice({ ...label, originalPriceInReais: 40 })).toBe('R$ 40,00');
+});
+
 test('a choice shows its price only when it has one', async () => {
   expect(choiceText({ label: '5 unidades', priceInReais: 14 })).toBe('5 unidades R$ 14,00');
+  expect(choiceText({ label: '5 unidades', originalPriceInReais: 15.5, priceInReais: 14 })).toBe(
+    '5 unidades, de R$ 15,50 por R$ 14,00',
+  );
   expect(choiceText({ label: '8 etiquetas G' })).toBe('8 etiquetas G');
   const labels = await activeSchoolLabels();
   const sheet = labels.find(({ slug }) => slug === 'cartela-classica');
