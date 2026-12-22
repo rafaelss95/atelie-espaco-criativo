@@ -20,6 +20,10 @@ export function choiceText(choice: SchoolLabelChoice): string {
   return prices == null ? choice.label : `${choice.label} ${prices.price}`;
 }
 
+export function firstPrice({ priceInReais }: SchoolLabel): string {
+  return priceText(priceInReais);
+}
+
 export function hasPricedChoice(options: SchoolLabel['options']): boolean {
   return options.some(({ choices }) => choices.some((choice) => choice.priceInReais != null));
 }

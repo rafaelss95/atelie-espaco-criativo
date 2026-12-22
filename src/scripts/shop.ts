@@ -5,6 +5,7 @@ import { loadCart } from '#shop/shop-cart-store.ts';
 import { renderCart } from '#shop/shop-cart-view.ts';
 import { hydrateCategories, startCatalogFilters } from '#shop/shop-catalog-filters.ts';
 import { enableCheckoutButtons } from '#shop/shop-checkout.ts';
+import { startChosenPrice } from '#shop/shop-chosen-price.ts';
 import { restoreCoupon, startCouponFields } from '#shop/shop-coupon.ts';
 import { clearMovedBubbles, startDisabledReasons } from '#shop/shop-disabled-reasons.ts';
 import { findPart, findParts } from '#shop/shop-elements.ts';
@@ -83,6 +84,7 @@ function startPage(signal: AbortSignal): void {
     startWhatsAppLinks,
     startEventDates,
     startCouponFields,
+    startChosenPrice,
     startBuyButtons,
     startProductGallery,
     startFloats,

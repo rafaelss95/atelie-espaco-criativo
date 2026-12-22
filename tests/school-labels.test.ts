@@ -13,9 +13,8 @@ test('the school labels keep the prices of the catalog', async () => {
   const prices = labels.map((label) => [label.slug, schoolLabelPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
     'adesivo-de-vinil': 'A partir de R$ 7,00',
+    'cartela-avulsa': 'A partir de R$ 13,50',
     'cartela-avulsa-mista': 'A partir de R$ 13,50',
-    'cartela-classica': 'R$ 13,50',
-    'cartela-em-vinil': 'R$ 23,50',
     chaveiro: 'R$ 8,00',
     'colecao-aluninhos': 'R$ 28,00',
     'kit-basico': 'R$ 32,90',
@@ -36,9 +35,8 @@ test('every label crosses out the price it had before', async () => {
   const prices = labels.map((label) => [label.slug, schoolLabelOriginalPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
     'adesivo-de-vinil': 'R$ 7,90',
+    'cartela-avulsa': 'R$ 14,90',
     'cartela-avulsa-mista': 'R$ 14,90',
-    'cartela-classica': 'R$ 14,90',
-    'cartela-em-vinil': 'R$ 25,90',
     chaveiro: 'R$ 8,90',
     'colecao-aluninhos': 'R$ 30,90',
     'kit-basico': 'R$ 36,50',
@@ -67,8 +65,8 @@ test('a choice shows its price only when it has one', async () => {
   expect(choicePrices({ label: '8 etiquetas G' })).toBeNull();
   expect(choiceText({ label: '8 etiquetas G' })).toBe('8 etiquetas G');
   const labels = await activeSchoolLabels();
-  const sheet = labels.find(({ slug }) => slug === 'cartela-classica');
-  expect(sheet?.options.map(({ kind }) => kind)).toEqual(['size']);
+  const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
+  expect(sheet?.options.map(({ kind }) => kind)).toEqual(['material', 'size']);
 });
 
 test('a kit lists the three sizes and a keychain lists none', async () => {
@@ -85,9 +83,8 @@ test('a label adds up its sizes only when they come together', async () => {
   const counts = labels.map((label) => [label.slug, stickerCount(label)]);
   expect(Object.fromEntries(counts)).toEqual({
     'adesivo-de-vinil': 0,
+    'cartela-avulsa': 0,
     'cartela-avulsa-mista': 18,
-    'cartela-classica': 0,
-    'cartela-em-vinil': 0,
     chaveiro: 0,
     'colecao-aluninhos': 0,
     'kit-basico': 53,
@@ -102,9 +99,8 @@ test('a label without a known material leaves it out', async () => {
   const materials = labels.map((label) => [label.slug, label.material]);
   expect(Object.fromEntries(materials)).toEqual({
     'adesivo-de-vinil': 'Vinil lavável',
+    'cartela-avulsa': 'Papel fotográfico gloss ou vinil lavável',
     'cartela-avulsa-mista': 'Papel fotográfico gloss ou vinil lavável',
-    'cartela-classica': 'Papel fotográfico gloss',
-    'cartela-em-vinil': 'Vinil lavável',
     chaveiro: 'Acrílico',
     'colecao-aluninhos': null,
     'kit-basico': 'Papel fotográfico gloss',

@@ -4,7 +4,7 @@ import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { schoolLabelTotal } from '#source/copy.ts';
 import { stickerCount } from '#source/school-label-count.ts';
-import { schoolLabelPrice } from '#source/school-label-price.ts';
+import { firstPrice } from '#source/school-label-price.ts';
 
 type Properties = { label: SchoolLabel };
 
@@ -20,7 +20,7 @@ const total = stickerCount(label);
     <SchoolLabelOriginalPrice label={label} />
     {label.priceLabel}
     <strong class="school-label-summary-amount">
-      <Price amount={schoolLabelPrice(label)} />
+      <Price amount={firstPrice(label)} part="chosen-price" />
     </strong>
   </p>
   {total > 0 && (

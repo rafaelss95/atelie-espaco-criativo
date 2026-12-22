@@ -61,13 +61,35 @@ test('every label has a page of its own with its price', async ({ page }) => {
   }
 });
 
-test('the order of a sheet carries the chosen size and the price', async ({ page }) => {
-  await page.goto('/etiquetas/cartela-em-vinil');
+test('the order and the price of a sheet follow the chosen size and material', async ({ page }) => {
+  await page.goto('/etiquetas/cartela-avulsa');
   const main = page.getByRole('main');
+  const summary = page.locator('[data-part="school-label-summary"]');
+  await expect(summary).toContainText('R$ 13,50');
+  await main.getByRole('radio', { name: 'Vinil lavável' }).check();
+  await expect(summary).toContainText('de R$ 25,90');
+  await expect(summary).toContainText('R$ 23,50');
   await main.getByRole('radio', { name: '40 etiquetas P' }).check();
+  await expect(summary).toContainText('R$ 23,50');
   const message = await quoteMessage(page);
-  expect(message).toContain(schoolLabelPrice('R$ 23,50'));
+  expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 23,50'));
   expect(message).toContain(schoolLabelSize('40 etiquetas P'));
+});
+
+test('the products follow the order of the store', async ({ page }) => {
+  await page.goto('/etiquetas');
+  const names = page.locator('[data-part="school-label-link"] > strong');
+  await expect(names).toHaveText([
+    'Kit Maternal',
+    'Kit Básico',
+    'Kit Ideal',
+    'Kit Completo',
+    copy.text.labelStickersPill,
+    copy.text.labelKeychainsPill,
+    'Cartela avulsa',
+    'Cartela avulsa mista',
+    'Coleção Aluninhos',
+  ]);
 });
 
 test('a card says little and the page of the label says it all', async ({ page }) => {
@@ -211,7 +233,7 @@ test('the sizes close with the keyboard and with a click outside', async ({ page
 });
 
 test('only a sheet warns that its amounts are fixed', async ({ page }) => {
-  await page.goto('/etiquetas/cartela-classica');
+  await page.goto('/etiquetas/cartela-avulsa');
   const notice = page.locator('[data-part="sheet-notice"]');
   await expect(notice).toContainText('Não realizamos alterações no layout');
   await page.goto(KIT_PATH);
