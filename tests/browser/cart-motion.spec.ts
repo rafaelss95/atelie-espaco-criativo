@@ -57,13 +57,14 @@ test('the side button rides the panel while it opens and closes @mouse', async (
 
 async function expectSteadySlide(page: Page, start: () => Promise<void>): Promise<void> {
   const edge = page.locator('[data-part="cart-edge"]');
-  const [{ distances, startTimes }] = await Promise.all([
+  const [{ distances, sliders, startTimes }] = await Promise.all([
     edge.evaluate(measureSlide, slideMomentsInMilliseconds),
     start(),
   ]);
-  const [edgeStartTime, panelStartTime] = startTimes;
+  const [buttonStartTime, panelStartTime] = startTimes;
+  expect(sliders).toEqual(['button', 'panel']);
   expect(startTimes).toEqual([expect.any(Number), expect.any(Number)]);
-  expect(edgeStartTime).toBe(panelStartTime);
+  expect(buttonStartTime).toBe(panelStartTime);
   expect(Math.max(...distances) - Math.min(...distances)).toBeLessThanOrEqual(
     SLIDE_TOLERANCE_IN_PIXELS,
   );
@@ -105,7 +106,10 @@ async function measureSlide(edge: Element, moments: ReadonlyArray<number>): Prom
   for (const [index, slide] of slides.entries()) {
     slide.startTime = startTimes[index] ?? null;
   }
-  return { distances, startTimes };
+  const sliders = slides.map(({ effect }) =>
+    effect instanceof KeyframeEffect && effect.target === edge ? 'button' : 'panel',
+  );
+  return { distances, sliders, startTimes };
 }
 
-type SlideMeasure = { distances: number[]; startTimes: (CSSNumberish | null)[] };
+type SlideMeasure = { distances: number[]; sliders: string[]; startTimes: (CSSNumberish | null)[] };

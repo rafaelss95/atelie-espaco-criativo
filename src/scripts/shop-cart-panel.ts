@@ -39,16 +39,8 @@ export function closeCart(shop: Shop, afterClose: () => void = () => {}): void {
   delete cartPanel.dataset.open;
   cartPanel.toggleAttribute('data-closing', true);
   alignSlides(shop);
-  const dialog = findPart('cart-dialog', HTMLElement, cartPanel);
-  dialog?.addEventListener(
-    'transitionend',
-    (event) => {
-      if (event.target === dialog && event.propertyName === 'transform') {
-        finish();
-      }
-    },
-    { signal: shop.signal },
-  );
+  const slide = slideOf(findPart('cart-dialog', HTMLElement, cartPanel));
+  slide?.addEventListener('finish', finish, { signal: shop.signal });
   globalThis.setTimeout(finish, CART_CLOSE_FALLBACK_IN_MILLISECONDS);
 }
 
@@ -115,14 +107,11 @@ export function startCartPanel(shop: Shop): void {
 function alignSlides({ elements }: Shop): void {
   const { cartEdge, cartPanel } = elements;
   const startTime = document.timeline.currentTime;
-  const animations = [cartEdge, findPart('cart-dialog', HTMLElement, cartPanel)].flatMap(
-    (element) => element?.getAnimations() ?? [],
-  );
-  for (const animation of animations) {
-    if (!(animation instanceof CSSTransition) || animation.transitionProperty !== 'transform') {
-      continue;
+  for (const element of [cartEdge, findPart('cart-dialog', HTMLElement, cartPanel)]) {
+    const slide = slideOf(element);
+    if (slide != null) {
+      slide.startTime = startTime;
     }
-    animation.startTime = startTime;
   }
 }
 
@@ -156,6 +145,15 @@ function lockPageScroll(shop: Shop, isLocked: boolean): void {
   }
   main.style.overflow = '';
   main.scrollTop = state.lockedScrollTop;
+}
+
+function slideOf(element: HTMLElement | null): CSSTransition | null {
+  for (const animation of element?.getAnimations() ?? []) {
+    if (animation instanceof CSSTransition && animation.transitionProperty === 'transform') {
+      return animation;
+    }
+  }
+  return null;
 }
 
 function staggerCartRows(shop: Shop): void {
