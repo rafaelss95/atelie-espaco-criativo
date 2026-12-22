@@ -46,19 +46,21 @@ test('the side button rides the panel while it opens and closes @mouse', async (
     },
   ];
   for (const close of closings) {
-    await sideCartButton(page).click();
-    await expectSteadySlide(page);
+    await expectSteadySlide(page, async () => {
+      await sideCartButton(page).click();
+    });
     await settle(dialog);
-    await close();
-    await expectSteadySlide(page);
+    await expectSteadySlide(page, close);
     await expect(dialog).toBeHidden();
   }
 });
 
-async function expectSteadySlide(page: Page): Promise<void> {
-  const { distances, startTimes } = await page
-    .locator('[data-part="cart-edge"]')
-    .evaluate(measureSlide, slideMomentsInMilliseconds);
+async function expectSteadySlide(page: Page, start: () => Promise<void>): Promise<void> {
+  const edge = page.locator('[data-part="cart-edge"]');
+  const [{ distances, startTimes }] = await Promise.all([
+    edge.evaluate(measureSlide, slideMomentsInMilliseconds),
+    start(),
+  ]);
   const [edgeStartTime, panelStartTime] = startTimes;
   expect(startTimes).toEqual([expect.any(Number), expect.any(Number)]);
   expect(edgeStartTime).toBe(panelStartTime);
@@ -67,16 +69,29 @@ async function expectSteadySlide(page: Page): Promise<void> {
   );
 }
 
-function measureSlide(edge: Element, moments: ReadonlyArray<number>): SlideMeasure {
+async function measureSlide(edge: Element, moments: ReadonlyArray<number>): Promise<SlideMeasure> {
   const panel = document.querySelector('[data-part="cart-dialog"]') ?? edge;
-  const slides = [edge, panel].flatMap((element) =>
-    element
-      .getAnimations()
-      .filter(
-        (animation) =>
-          animation instanceof CSSTransition && animation.transitionProperty === 'transform',
-      ),
-  );
+  const currentSlides = (): Animation[] =>
+    [edge, panel].flatMap((element) =>
+      element
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation instanceof CSSTransition && animation.transitionProperty === 'transform',
+        ),
+    );
+  if (currentSlides().length === 0) {
+    await new Promise<void>((resolve) => {
+      const finish = (event: Event): void => {
+        if (event instanceof TransitionEvent && event.propertyName === 'transform') {
+          edge.removeEventListener('transitionrun', finish);
+          resolve();
+        }
+      };
+      edge.addEventListener('transitionrun', finish);
+    });
+  }
+  const slides = currentSlides();
   const startTimes = slides.map((slide) => slide.startTime);
   for (const slide of slides) {
     slide.pause();

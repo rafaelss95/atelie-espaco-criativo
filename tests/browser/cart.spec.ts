@@ -11,6 +11,7 @@ import {
   sideCartButton,
 } from '#tests/browser/helpers/cart';
 import { TRANSPARENT } from '#tests/browser/helpers/colors';
+import { settle } from '#tests/browser/helpers/motion';
 import { LUXURY_KIT_PATH, LUXURY_KIT_TITLE } from '#tests/browser/helpers/products';
 import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
 import { isPhone } from '#tests/browser/helpers/viewports';
@@ -91,6 +92,8 @@ test('the badge keeps its size while the count changes', async ({ page }) => {
   await expect(badge).toHaveText('1');
   await openCart(page);
   await closeCart(page);
+  await expect(page.locator('[data-cart-fly]')).toHaveCount(0);
+  await settle(cartOpener(page));
   const size = await badge.boundingBox();
   await addToCart(page);
   await expect(badge).toHaveText('2');
