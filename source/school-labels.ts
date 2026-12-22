@@ -100,12 +100,6 @@ export type SchoolLabelChoice = {
   priceInReais?: number;
 };
 
-export type SchoolLabelItem = {
-  count?: number;
-  mark?: string;
-  size?: string;
-  title: string;
-  use?: string;
-};
+export type SchoolLabelItem = { count?: number; mark?: string; size?: string; title: string };
 
 type SchoolLabelOption = { choices: ReadonlyArray<SchoolLabelChoice>; kind: SchoolLabelOptionKind };

@@ -54,9 +54,6 @@ const total = stickerCount(label);
           {item.size != null && (
             <span class="school-label-facts-size">{item.size}</span>
           )}
-          {item.use != null && (
-            <span class="school-label-facts-use">{item.use}</span>
-          )}
         </span>
       </li>
     ))}
@@ -200,13 +197,6 @@ const total = stickerCount(label);
     font-weight: 900;
     padding: 0 var(--space-12) var(--space-4);
     text-align: center;
-  }
-
-  .school-label-facts-use {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-13);
-    font-weight: 600;
-    width: 100%;
   }
 
   .school-label-facts[data-tone='pink'] {

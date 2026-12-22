@@ -10,7 +10,11 @@ import type { SchoolLabel } from '#source/school-labels.ts';
 import StitchedWave from '#components/StitchedWave.astro';
 import { copy } from '#source/copy.ts';
 import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
-import { SCHOOL_LABELS_PATH } from '#source/school-label-path.ts';
+import { stickerSizeCount } from '#source/school-label-count.ts';
+import {
+  LABEL_SIZES_ID,
+  SCHOOL_LABELS_PATH,
+} from '#source/school-label-path.ts';
 import { schoolLabelPrice } from '#source/school-label-price.ts';
 
 type Properties = { label: SchoolLabel };
@@ -43,6 +47,14 @@ const { label } = Astro.props as Properties;
         label={label}
         pictureSizes="(width > 60rem) 36rem, 100vw"
       />
+      {stickerSizeCount(label) > 0 && (
+        <a
+          class="inline-link school-label-detail-sizes"
+          href={`/#${LABEL_SIZES_ID}`}
+        >
+          {copy.text.labelSizesLink}
+        </a>
+      )}
     </div>
     <SchoolLabelForm label={label} />
   </div>
@@ -66,6 +78,7 @@ const { label } = Astro.props as Properties;
     border: 0.125rem solid var(--color-border);
     border-radius: var(--radius-18);
     display: flex;
+    flex-direction: column;
     overflow: hidden;
   }
 
@@ -87,6 +100,11 @@ const { label } = Astro.props as Properties;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-8);
+  }
+
+  .school-label-detail-sizes {
+    align-self: center;
+    padding: var(--space-8) var(--space-12) var(--space-16);
   }
 
   .school-label-detail-title {

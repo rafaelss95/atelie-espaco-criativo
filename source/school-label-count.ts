@@ -18,3 +18,7 @@ export function stickerCount({ category, items }: SchoolLabel): number {
   }
   return total;
 }
+
+export function stickerSizeCount({ items }: SchoolLabel): number {
+  return items.filter(({ mark = '' }) => stickerMarks.has(mark)).length;
+}
