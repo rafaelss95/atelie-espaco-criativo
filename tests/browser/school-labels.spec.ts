@@ -92,6 +92,19 @@ test('the products follow the order of the store', async ({ page }) => {
   ]);
 });
 
+test('the prices of the two loose sheets stand at the same height', async ({ page }) => {
+  await page.goto('/etiquetas');
+  const cards = page.locator('[data-part="school-label-link"]');
+  const plain = cards.filter({ hasText: /Cartela avulsa(?! mista)/u });
+  const mixed = cards.filter({ hasText: 'Cartela avulsa mista' });
+  for (const part of ['label-original-price', 'label-price']) {
+    const selector = `[data-part="${part}"]`;
+    const plainBox = await boxOf(plain.locator(selector));
+    const mixedBox = await boxOf(mixed.locator(selector));
+    expect(Math.abs(plainBox.y - mixedBox.y)).toBeLessThan(EDGE_IN_PIXELS);
+  }
+});
+
 test('a card says little and the page of the label says it all', async ({ page }) => {
   await page.goto('/etiquetas');
   const card = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });

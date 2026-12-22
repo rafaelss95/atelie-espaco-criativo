@@ -39,10 +39,12 @@ const total = stickerCount(label);
     )}
     {originalPrice != null && (
       <span>
-        <Price amount={originalPrice} isStruck />
+        <Price amount={originalPrice} isStruck part="label-original-price" />
       </span>
     )}
-    <strong class="school-label-link-price">{schoolLabelPrice(label)}</strong>
+    <strong class="school-label-link-price" data-part="label-price">
+      {schoolLabelPrice(label)}
+    </strong>
   </span>
 </a>
 <style>
@@ -62,7 +64,7 @@ const total = stickerCount(label);
   }
 
   .school-label-link-copy {
-    align-content: center;
+    align-content: end;
     display: grid;
     flex: 1;
     font-size: var(--font-size-14);

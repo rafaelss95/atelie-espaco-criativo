@@ -11,45 +11,51 @@ const { hasKits = true } = Astro.props as Properties;
 const schoolLabels = await activeSchoolLabels();
 const categoryGroups = [
   {
-    categories: [SchoolLabelCategory.KIT],
+    category: SchoolLabelCategory.KIT,
     heading: copy.text.labelKitsHeading,
     isWide: true,
     label: copy.text.labelKitsPill,
   },
   {
-    categories: [SchoolLabelCategory.STICKER],
+    category: SchoolLabelCategory.STICKER,
     heading: copy.text.labelStickersHeading,
     isWide: false,
     label: copy.text.labelStickersPill,
   },
   {
-    categories: [SchoolLabelCategory.KEYCHAIN],
+    category: SchoolLabelCategory.KEYCHAIN,
     heading: copy.text.labelKeychainsHeading,
     isWide: false,
     label: copy.text.labelKeychainsPill,
   },
   {
-    categories: [SchoolLabelCategory.SHEET, SchoolLabelCategory.COLLECTION],
-    heading: copy.text.labelMoreHeading,
+    category: SchoolLabelCategory.SHEET,
+    heading: copy.text.labelSheetsHeading,
     isWide: true,
-    label: copy.text.labelMorePill,
+    label: copy.text.labelSheetsPill,
+  },
+  {
+    category: SchoolLabelCategory.COLLECTION,
+    heading: copy.text.labelCollectionHeading,
+    isWide: true,
+    label: copy.text.labelCollectionPill,
   },
 ];
 const groups = hasKits
   ? categoryGroups
   : categoryGroups.filter(
-      ({ categories }) => !categories.includes(SchoolLabelCategory.KIT),
+      ({ category }) => category !== SchoolLabelCategory.KIT,
     );
 ---
 <div class="school-label-catalog">
-  {groups.map(({ categories, heading, isWide, label }) => (
+  {groups.map(({ category, heading, isWide, label }) => (
     <div class="school-label-catalog-group" data-wide={isWide ? '' : undefined}>
       <SchoolLabelsSection
         heading={heading}
         icon={LabelIcon}
         label={label}
-        schoolLabels={schoolLabels.filter((entry) =>
-          categories.includes(entry.category),
+        schoolLabels={schoolLabels.filter(
+          (entry) => entry.category === category,
         )}
       />
     </div>
