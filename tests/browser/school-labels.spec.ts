@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import {
   copy,
+  faqDeliveryAnswer,
   productOrderWhatsApp,
   schoolLabelClass,
   schoolLabelPrice,
@@ -9,6 +10,7 @@ import {
   schoolLabelTheme,
 } from '#source/copy';
 import { deliveryMethods } from '#source/delivery-methods';
+import { pickupSentence } from '#source/store';
 import { addToCart, cartOpener, closeCart, openCart } from '#tests/browser/helpers/cart';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 
@@ -111,11 +113,20 @@ test('the pages offer delivery in Aracaju and not in the whole country', async (
   }
 });
 
-test('the home page tells how the order arrives and a label does not ask', async ({ page }) => {
+test('the questions tell the payment and the delivery and a label does not ask', async ({
+  page,
+}) => {
   await page.goto('/');
-  const delivery = page.getByRole('region', { name: copy.text.deliveryHeading });
-  for (const text of [...deliveryMethods, copy.text.deliveryFeeNote, copy.text.pickupHeading]) {
-    await expect(delivery).toContainText(text);
+  for (const [question, answer] of [
+    [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
+    [copy.text.faqDeliveryQuestion, faqDeliveryAnswer(deliveryMethods)],
+    [copy.text.faqPickupQuestion, pickupSentence()],
+    [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeAnswer],
+  ] as const) {
+    const item = page.locator('[data-part="faq-item"]', { hasText: question });
+    await item.locator('summary').click();
+    await expect(item.locator('[data-part="faq-answer"]')).toHaveText(answer);
+    await expect(item.locator('[data-part="faq-answer"]')).toBeVisible();
   }
   await page.goto(KIT_PATH);
   await expect(page.locator('[data-part="product-form"]').getByRole('radio')).toHaveCount(0);

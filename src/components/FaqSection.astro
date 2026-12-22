@@ -2,8 +2,13 @@
 import QuestionIcon from '#components/QuestionIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { copy, faqStudioLocationAnswer } from '#source/copy.ts';
-import { store } from '#source/store.ts';
+import {
+  copy,
+  faqDeliveryAnswer,
+  faqStudioLocationAnswer,
+} from '#source/copy.ts';
+import { deliveryMethods } from '#source/delivery-methods.ts';
+import { pickupSentence, store } from '#source/store.ts';
 
 const questions = [
   [copy.text.faqOrderQuestion, copy.text.faqOrderAnswer],
@@ -11,7 +16,8 @@ const questions = [
   [copy.text.faqAnyThemeQuestion, copy.text.faqAnyThemeAnswer],
   [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
   [copy.text.faqArtApprovalQuestion, copy.text.artApprovalNote],
-  [copy.text.faqDeliveryQuestion, copy.text.deliveryNote],
+  [copy.text.faqDeliveryQuestion, faqDeliveryAnswer(deliveryMethods)],
+  [copy.text.faqPickupQuestion, pickupSentence()],
   [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeAnswer],
   [
     copy.text.faqStudioLocationQuestion,

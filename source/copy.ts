@@ -1,6 +1,6 @@
 import { countedText, groupedNumber } from '@rafaelss95/toolkit/counted-text';
 import { HttpStatusCode } from '#source/http-status-code.ts';
-import { pickupSentence, store } from '#source/store.ts';
+import { store } from '#source/store.ts';
 
 export const copy = {
   pages: {
@@ -75,8 +75,6 @@ export const copy = {
     closeMenuAriaLabel: 'Fechar menu',
     couponFloatingPlaceholder: ' ',
     couponLabel: 'Cupom',
-    deliveryFeeNote: 'Taxa a consultar pelo WhatsApp.',
-    deliveryHeading: 'Entrega e retirada',
     deliveryNote: 'Entregamos em todos os bairros de Aracaju. A taxa depende do bairro.',
     deliverySuffix: ' • Entrega em todos os bairros de Aracaju',
     differentialLabel: 'Diferencial:',
@@ -100,6 +98,7 @@ export const copy = {
     faqOrderQuestion: 'Como faço o pedido?',
     faqPaymentAnswer: 'O pagamento das etiquetas é o valor total.',
     faqPaymentQuestion: 'Como funciona o pagamento?',
+    faqPickupQuestion: 'Posso retirar no ateliê?',
     faqProductionTimeAnswer: `O prazo de produção é de ${store.productionTime}.`,
     faqProductionTimeQuestion: 'Qual é o prazo de produção?',
     faqSectionHeading: 'Tudo o que você precisa saber antes de pedir',
@@ -165,10 +164,8 @@ export const copy = {
     openCartAriaLabel: 'Carrinho',
     openMenuAriaLabel: 'Abrir menu',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
-    paymentHeading: 'Pagamento',
     personalizationPreviewPlaceholderAge: 'Idade',
     personalizationPreviewPlaceholderName: 'Nome',
-    pickupHeading: 'Retirada no ateliê',
     pieceQuantityLabel: 'Quantidade de peças',
     postalCodeLabel: 'CEP',
     previousProductImageLabel: 'Imagem anterior do produto',
@@ -282,8 +279,13 @@ export function currencyAmount(amount: string): string {
   return `R$ ${amount}`;
 }
 
+export function faqDeliveryAnswer(methods: ReadonlyArray<string>): string {
+  const options = new Intl.ListFormat('pt-BR', { type: 'disjunction' }).format(methods);
+  return `Entregamos em todos os bairros de Aracaju por ${options}. A taxa depende do bairro. Consulte pelo WhatsApp.`;
+}
+
 export function faqStudioLocationAnswer(streetNumber: string): string {
-  return `No Condomínio Eucaliptos, Avenida Tancredo Neves, ${streetNumber}, Ponto Novo, Aracaju, SE. ${pickupSentence()}`;
+  return `No Condomínio Eucaliptos, Avenida Tancredo Neves, ${streetNumber}, Ponto Novo, Aracaju, SE.`;
 }
 
 export function feedbackDetails(product: string, quantity: number, place: string): string {

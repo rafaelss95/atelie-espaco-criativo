@@ -1,7 +1,6 @@
 ---
 import LabelIcon from '#components/LabelIcon.astro';
 import LabelSizesSection from '#components/LabelSizesSection.astro';
-import PaymentSection from '#components/PaymentSection.astro';
 import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
 import { copy } from '#source/copy.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
@@ -43,4 +42,3 @@ const groups = [
     schoolLabels={schoolLabels.filter((entry) => entry.category === category)}
   />
 ))}
-<PaymentSection />
