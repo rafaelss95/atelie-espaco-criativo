@@ -29,8 +29,6 @@ export function createShopState(): ShopState {
     coupon: null,
     couponLookupNumber: 0,
     couponNote: { state: null, text: '' },
-    freightLookupNumber: 0,
-    freightNote: { state: null, text: '' },
     isHeaderNavigationScrolling: false,
     isReady: false,
     lastCartPieceCount: null,
@@ -108,8 +106,6 @@ export type ShopState = {
   coupon: CouponRecord | null;
   couponLookupNumber: number;
   couponNote: CheckoutNote;
-  freightLookupNumber: number;
-  freightNote: CheckoutNote;
   isHeaderNavigationScrolling: boolean;
   isReady: boolean;
   lastCartPieceCount: number | null;

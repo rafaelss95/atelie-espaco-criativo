@@ -1,8 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { copy, incompletePostalCodeTooltip } from '#source/copy';
-import { POSTAL_CODE_DIGIT_COUNT } from '#source/postal-code';
+import { copy } from '#source/copy';
 import { boxOf, centerOf, cursorAt, expectInsideScreen } from '#tests/browser/helpers/boxes';
 import {
   addToCart,
@@ -75,14 +74,10 @@ test('a disabled control explains itself to the pointer @mouse', async ({ page }
 test('a disabled control explains itself to the keyboard', async ({ page }) => {
   await page.goto('/produtos/tubete');
   const fields = page.getByRole('main');
-  await fields.getByLabel(copy.text.postalCodeLabel).focus();
+  await fields.getByLabel(copy.text.couponLabel).focus();
   await page.keyboard.press('Tab');
-  await expect(
-    fields.getByRole('button', { name: copy.text.calculateShippingButton }),
-  ).toBeFocused();
-  const reason = page.getByRole('tooltip', {
-    name: incompletePostalCodeTooltip(POSTAL_CODE_DIGIT_COUNT),
-  });
+  await expect(fields.getByRole('button', { name: copy.text.applyCouponButton })).toBeFocused();
+  const reason = page.getByRole('tooltip', { name: copy.text.enterCouponToApplyToast });
   await expect(reason).toBeVisible();
   await expectInsideScreen(reason);
 });

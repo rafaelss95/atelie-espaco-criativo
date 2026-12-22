@@ -5,22 +5,42 @@ import LabelIcon from '#components/LabelIcon.astro';
 import Pill from '#components/Pill.astro';
 import StitchedWave from '#components/StitchedWave.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
-import students from '#assets/students.webp';
+import schoolScene from '#assets/school-scene.webp';
 import { ButtonKind, ButtonLayout } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
 import { SCHOOL_LABELS_PATH } from '#source/school-label-path.ts';
+import { kitPriceFrom } from '#source/school-label-price.ts';
+import { activeSchoolLabels } from '#source/school-labels.ts';
 import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
 import { whatsappSiteOrderHref } from '#source/store.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
+
+const schoolLabels = await activeSchoolLabels();
 ---
 <section class="hero-section" data-animate data-part="start">
   <StitchedWave tone={StitchedWaveTone.PINK} />
-  <div class="hero-section-copy">
+  <div class="hero-section-heading">
     <Pill icon={LabelIcon} label={copy.text.schoolLabelsPill} />
     <h1 class="hero-section-title">
       {copy.text.homeHeroLeadPrefix}
       <span class="hero-section-mark">{copy.text.homeHeroChildName}</span>.
     </h1>
+  </div>
+  <div class="hero-section-art">
+    <Image
+      alt={copy.text.schoolSceneImageAlt}
+      class="hero-section-scene"
+      loading="eager"
+      sizes="(width > 60rem) 40rem, 100vw"
+      src={schoolScene}
+      widths={[400, 800, 1200]}
+    />
+    <p class="hero-section-price">
+      {copy.text.kitsPriceSubject}
+      <strong>{kitPriceFrom(schoolLabels)}</strong>
+    </p>
+  </div>
+  <div class="hero-section-details">
     <p class="hero-section-description">{copy.text.schoolLabelsDescription}</p>
     <div class="hero-section-actions">
       <WhatsAppButton
@@ -37,32 +57,29 @@ import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts
       </Button>
     </div>
   </div>
-  <div class="hero-section-art">
-    <Image
-      alt={copy.text.studentsImageAlt}
-      class="hero-section-students"
-      loading="eager"
-      sizes="(width > 60rem) 28rem, 14rem"
-      src={students}
-      widths={[224, 457]}
-    />
-  </div>
 </section>
 <style>
   .hero-section {
     align-items: stretch;
     display: grid;
-    gap: var(--space-22);
+    gap: var(--space-16) var(--space-22);
     position: relative;
 
     @media (--screen-from-60) {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template:
+        'heading art' 1fr
+        'details art' 1fr
+        / minmax(0, 0.9fr) minmax(0, 1.1fr);
       padding: var(--space-120) 0 var(--space-48);
     }
 
     @media (--screen-up-to-60) {
-      grid-template-columns: minmax(0, 1fr);
-      padding: var(--space-120) 0 var(--space-24);
+      grid-template:
+        'heading' auto
+        'art' auto
+        'details' auto
+        / minmax(0, 1fr);
+      padding: calc(var(--space-68) + var(--space-18)) 0 var(--space-24);
     }
   }
 
@@ -79,7 +96,7 @@ import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts
   }
 
   .hero-section-art {
-    align-items: flex-end;
+    align-items: center;
     background:
       radial-gradient(
         ellipse 75% 42% at 82% 104%,
@@ -94,17 +111,12 @@ import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts
       var(--label-tone-teal);
     border-radius: var(--radius-28);
     display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    grid-area: art;
     justify-content: center;
     min-width: 0;
-    padding: var(--space-24) var(--space-24) var(--space-12);
-  }
-
-  .hero-section-copy {
-    align-items: flex-start;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-    justify-content: center;
+    padding: var(--space-16);
   }
 
   .hero-section-description {
@@ -113,21 +125,44 @@ import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts
     max-width: 33.75rem;
   }
 
+  .hero-section-details {
+    align-content: start;
+    display: grid;
+    gap: var(--space-8);
+    grid-area: details;
+  }
+
+  .hero-section-heading {
+    align-content: end;
+    display: grid;
+    gap: var(--space-8);
+    grid-area: heading;
+    justify-items: start;
+  }
+
   .hero-section-mark {
     color: var(--color-accent);
   }
 
-  .hero-section-students {
+  .hero-section-price {
+    background: var(--color-fixed-white);
+    border-radius: var(--radius-pill);
+    color: var(--label-tone-ink);
+    column-gap: var(--space-8);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--font-size-18);
+    justify-content: center;
+    line-height: var(--line-height-snug);
+    padding: var(--space-8) var(--space-20);
+    text-align: center;
+  }
+
+  .hero-section-scene {
     display: block;
     height: auto;
-
-    @media (--screen-from-60) {
-      width: min(28rem, 82%);
-    }
-
-    @media (--screen-up-to-60) {
-      width: min(14rem, 100%);
-    }
+    max-width: 40rem;
+    width: 100%;
   }
 
   .hero-section-title {

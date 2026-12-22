@@ -52,14 +52,14 @@ import { whatsappMeHref } from '#source/store.ts';
       tone={SchoolLabelTone.PINK}
     >
       <ShipStepIcon slot="icon" />
-      {copy.text.deliveryNote}
+      {copy.text.processStepDeliveryDetail}
     </ProcessStep>
   </div>
 </Section>
 <style>
   .process-section-steps {
     display: grid;
-    gap: var(--space-16);
+    gap: var(--space-10);
 
     @media (--screen-from-60) {
       grid-template-columns: repeat(4, minmax(0, 1fr));

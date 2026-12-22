@@ -7,7 +7,6 @@ import {
   cartSummaryAge,
   cartSummaryName,
   cartSummaryPieceCount,
-  cartSummaryPostalCode,
   copy,
   productOrderNotes,
 } from '#source/copy';
@@ -33,8 +32,6 @@ test('an order goes from the catalog to WhatsApp', async ({ page }) => {
   await expect(cart.getByRole('listitem')).toContainText('R$ 71,30');
   await applyCoupon(cart);
   await expect(cart).toContainText('R$ 67,74');
-  await calculateShipping(cart);
-  await expect(cart).toContainText('Sergipe');
   await expect(cart.getByRole('link', { name: copy.text.orderOnWhatsAppLabel })).toHaveAttribute(
     'href',
     new RegExp(store.whatsapp.number, 'u'),
@@ -48,14 +45,11 @@ test('the order of a product carries its choices', async ({ page }) => {
   await page.getByRole('radio', { name: '50 peças' }).press('Space');
   const main = page.getByRole('main');
   await applyCoupon(main);
-  await calculateShipping(main);
-  await expect(main).toContainText('Sergipe');
   const order = main.getByRole('link', { name: copy.text.orderOnWhatsAppLabel });
   await expect(order).toHaveAttribute('target', '_blank');
-  await expect.poll(() => messageOf(order)).toContain(cartSummaryPostalCode('49010-000'));
+  await expect.poll(() => messageOf(order)).toContain(cartMessageCoupon('BEMVINDO'));
   const message = await messageOf(order);
   for (const line of [
-    cartMessageCoupon('BEMVINDO'),
     cartMessageEventDate('02/06/2027'),
     cartMessageGender(copy.text.genderGirl),
     cartSummaryAge(PERSON_AGE),
@@ -71,38 +65,25 @@ test('the order of a product carries its choices', async ({ page }) => {
   }
 });
 
-test('the coupon and the postal code of the cart reach the page after they apply', async ({
-  page,
-}) => {
+test('the coupon of the cart reaches the page after it applies', async ({ page }) => {
   await page.goto('/produtos/lousa-magica');
   const main = page.getByRole('main');
   const coupon = main.getByLabel(copy.text.couponLabel);
-  const postalCode = main.getByLabel(copy.text.postalCodeLabel);
   await addToCart(page);
   const cart = await openCart(page);
   await cart.getByLabel(copy.text.couponLabel).fill('bemvindo');
-  await cart.getByLabel(copy.text.postalCodeLabel).fill('49010000');
   await closeCart(page);
   await expect(coupon).toHaveValue('');
-  await expect(postalCode).toHaveValue('');
   await openCart(page);
   await applyCoupon(cart);
-  await calculateShipping(cart);
-  await expect(cart).toContainText('Sergipe');
   await closeCart(page);
   await expect(coupon).toHaveValue('BEMVINDO');
-  await expect(postalCode).toHaveValue('49010-000');
 });
 
 async function applyCoupon(area: Locator): Promise<void> {
   await area.getByLabel(copy.text.couponLabel).fill('bemvindo');
   await area.getByRole('button', { name: copy.text.applyCouponButton }).click();
   await expect(area).toContainText('Cupom aplicado');
-}
-
-async function calculateShipping(area: Locator): Promise<void> {
-  await area.getByLabel(copy.text.postalCodeLabel).fill('49010000');
-  await area.getByRole('button', { name: copy.text.calculateShippingButton }).click();
 }
 
 async function fillPerson(page: Page): Promise<void> {

@@ -1,23 +1,34 @@
 import type { SchoolLabel, SchoolLabelChoice } from '#source/school-labels.ts';
-import { currencyAmount, reducedPrice, startingPrice } from '#source/copy.ts';
+import { currencyAmount, startingPrice } from '#source/copy.ts';
 import { formatReaisDigits } from '#source/product-pricing.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
 
-export function choiceText({
-  label,
+export function choicePrices({
   originalPriceInReais,
   priceInReais,
-}: SchoolLabelChoice): string {
+}: SchoolLabelChoice): ChoicePrices | null {
   if (priceInReais == null) {
-    return label;
+    return null;
   }
-  const price = priceText(priceInReais);
-  return originalPriceInReais == null
-    ? `${label} ${price}`
-    : `${label}, ${reducedPrice(priceText(originalPriceInReais), price)}`;
+  return {
+    originalPrice: originalPriceInReais == null ? null : priceText(originalPriceInReais),
+    price: priceText(priceInReais),
+  };
+}
+
+export function choiceText(choice: SchoolLabelChoice): string {
+  const prices = choicePrices(choice);
+  return prices == null ? choice.label : `${choice.label} ${prices.price}`;
 }
 
 export function hasPricedChoice(options: SchoolLabel['options']): boolean {
   return options.some(({ choices }) => choices.some((choice) => choice.priceInReais != null));
+}
+
+export function kitPriceFrom(labels: ReadonlyArray<SchoolLabel>): string {
+  const kits = labels.filter(({ category }) => category === SchoolLabelCategory.KIT);
+  const cheapestPrice = Math.min(...kits.map(({ priceInReais }) => priceInReais));
+  return startingPrice(priceText(cheapestPrice));
 }
 
 export function schoolLabelOriginalPrice({ originalPriceInReais }: SchoolLabel): string | null {
@@ -32,3 +43,5 @@ export function schoolLabelPrice({ options, priceInReais }: SchoolLabel): string
 function priceText(value: number): string {
   return currencyAmount(formatReaisDigits(value));
 }
+
+export type ChoicePrices = { originalPrice: string | null; price: string };

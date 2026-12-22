@@ -167,7 +167,7 @@
   }
 }
 
-@keyframes freight-bow {
+@keyframes loading-bow {
   0%, 100% {
     transform: translateY(0) rotate(-8deg);
   }

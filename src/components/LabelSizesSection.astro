@@ -4,20 +4,12 @@ import sampleLabelSmall from '#assets/sample-label-small.webp';
 import sampleLabel from '#assets/sample-label.webp';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import StitchedWave from '#components/StitchedWave.astro';
 import RulerIcon from '#components/RulerIcon.astro';
 import { copy } from '#source/copy.ts';
-import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
 
 type Properties = { id?: string };
 
 const { id } = Astro.props as Properties;
-const facts = [
-  copy.text.labelFactPersonalized,
-  copy.text.labelFactThemes,
-  copy.text.labelFactOneName,
-  copy.text.labelFactKeychain,
-];
 const sizes = [
   {
     mark: 'P',
@@ -39,68 +31,39 @@ const sizes = [
   },
 ];
 ---
-<Section ariaLabel={copy.text.labelFactsHeading} id={id}>
-  <StitchedWave tone={StitchedWaveTone.TEAL} />
+<Section ariaLabel={copy.text.labelSizesHeading} id={id}>
   <SectionHeading
-    heading={copy.text.labelFactsHeading}
+    heading={copy.text.labelSizesHeading}
     icon={RulerIcon}
     label={copy.text.labelSizesNavigationLabel}
   />
-  <div class="label-sizes-section-layout">
-    <div class="label-sizes-section-facts">
-      <p class="label-sizes-section-lead">{copy.text.labelFactMaterial}</p>
-      <ul class="label-sizes-section-fact-list">
-        {facts.map((fact) => (
-          <li>{fact}</li>
-        ))}
-      </ul>
-    </div>
-    <div class="label-sizes-section-panel">
-      <h3 class="label-sizes-section-title">{copy.text.labelSizesHeading}</h3>
-      <ul class="label-sizes-section-list">
-        {sizes.map(({ mark, picture, size, use }) => (
-          <li class="label-sizes-section-item">
-            <span class="label-sizes-section-frame">
-              <Image
-                alt={copy.text.sampleLabelImageAlt}
-                class="label-sizes-section-sample"
-                data-mark={mark}
-                loading="lazy"
-                sizes="8rem"
-                src={picture}
-                widths={[256]}
-              />
-            </span>
-            <span>
-              <strong class="label-sizes-section-size">
-                {mark} ({size})
-              </strong>
-              {use}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+  <div class="label-sizes-section-panel">
+    <ul class="label-sizes-section-list">
+      {sizes.map(({ mark, picture, size, use }) => (
+        <li class="label-sizes-section-item">
+          <span class="label-sizes-section-frame">
+            <Image
+              alt={copy.text.sampleLabelImageAlt}
+              class="label-sizes-section-sample"
+              data-mark={mark}
+              loading="lazy"
+              sizes="8rem"
+              src={picture}
+              widths={[256]}
+            />
+          </span>
+          <span>
+            <strong class="label-sizes-section-size">
+              {mark} ({size})
+            </strong>
+            {use}
+          </span>
+        </li>
+      ))}
+    </ul>
   </div>
 </Section>
 <style>
-  .label-sizes-section-fact-list {
-    display: grid;
-    gap: var(--space-8);
-    list-style: disc;
-    padding: 0 0 0 var(--space-20);
-  }
-
-  .label-sizes-section-facts {
-    background: var(--color-surface);
-    border: 0.1875rem solid var(--label-tone-pink);
-    border-radius: var(--radius-card);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
-    padding: var(--space-20);
-  }
-
   .label-sizes-section-frame {
     display: flex;
     justify-content: center;
@@ -113,27 +76,17 @@ const sizes = [
     grid-template-columns: minmax(0, 8rem) minmax(min-content, 1fr);
   }
 
-  .label-sizes-section-layout {
+  .label-sizes-section-list {
     display: grid;
-    gap: var(--space-24);
-    padding: 0 0 var(--space-48);
+    gap: var(--space-16);
 
     @media (--screen-from-60) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     @media (--screen-up-to-60) {
       grid-template-columns: minmax(0, 1fr);
     }
-  }
-
-  .label-sizes-section-lead {
-    font-weight: 800;
-  }
-
-  .label-sizes-section-list {
-    display: grid;
-    gap: var(--space-16);
   }
 
   .label-sizes-section-panel {
@@ -169,14 +122,5 @@ const sizes = [
     color: var(--color-accent);
     display: block;
     font-weight: 900;
-  }
-
-  .label-sizes-section-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-size: var(--font-size-26);
-    font-weight: 900;
-    line-height: var(--line-height-flat);
-    text-transform: uppercase;
   }
 </style>

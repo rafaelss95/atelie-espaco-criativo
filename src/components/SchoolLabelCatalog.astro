@@ -1,4 +1,5 @@
 ---
+import LabelFactsSection from '#components/LabelFactsSection.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import LabelSizesSection from '#components/LabelSizesSection.astro';
 import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
@@ -33,6 +34,7 @@ const groups = [
   },
 ];
 ---
+<LabelFactsSection />
 <LabelSizesSection id={sizesId} />
 {groups.map(({ category, heading, label }) => (
   <SchoolLabelsSection

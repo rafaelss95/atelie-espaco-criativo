@@ -1,7 +1,9 @@
 import { expect, test } from 'vitest';
-import { itemTitle, stickerCount } from '#source/school-label-count.ts';
+import { itemTitle, stickerCount, stickerSizeCount } from '#source/school-label-count.ts';
 import {
+  choicePrices,
   choiceText,
+  kitPriceFrom,
   schoolLabelOriginalPrice,
   schoolLabelPrice,
 } from '#source/school-label-price.ts';
@@ -48,13 +50,28 @@ test('a label shows an original price only when it has one', async () => {
 
 test('a choice shows its price only when it has one', async () => {
   expect(choiceText({ label: '5 unidades', priceInReais: 14 })).toBe('5 unidades R$ 14,00');
-  expect(choiceText({ label: '5 unidades', originalPriceInReais: 15.5, priceInReais: 14 })).toBe(
-    '5 unidades, de R$ 15,50 por R$ 14,00',
-  );
+  expect(choicePrices({ label: '5 unidades', priceInReais: 14 })).toEqual({
+    originalPrice: null,
+    price: 'R$ 14,00',
+  });
+  expect(
+    choicePrices({ label: '5 unidades', originalPriceInReais: 15.5, priceInReais: 14 }),
+  ).toEqual({ originalPrice: 'R$ 15,50', price: 'R$ 14,00' });
+  expect(choicePrices({ label: '8 etiquetas G' })).toBeNull();
   expect(choiceText({ label: '8 etiquetas G' })).toBe('8 etiquetas G');
   const labels = await activeSchoolLabels();
   const sheet = labels.find(({ slug }) => slug === 'cartela-classica');
   expect(sheet?.options.map(({ kind }) => kind)).toEqual(['size']);
+});
+
+test('a kit lists the three sizes and a keychain lists none', async () => {
+  const labels = await activeSchoolLabels();
+  const sizeCounts = labels.map((label) => [label.slug, stickerSizeCount(label)]);
+  expect(Object.fromEntries(sizeCounts)).toMatchObject({ chaveiro: 0, 'kit-ideal': 3 });
+});
+
+test('the home page starts at the price of the cheapest kit', async () => {
+  expect(kitPriceFrom(await activeSchoolLabels())).toBe('A partir de R$ 32,90');
 });
 
 test('only a kit adds up its labels, without the keychain', async () => {

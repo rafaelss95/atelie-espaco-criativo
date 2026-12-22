@@ -1,4 +1,3 @@
-import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxesOf, boxOf, centerOf, overlappingPairs } from '#tests/browser/helpers/boxes';
@@ -35,19 +34,6 @@ test('the close button stays flat, large, and readable', async ({ page }) => {
   await closeCart(page);
 });
 
-test('the coupon and the postal code share one column', async ({ page }) => {
-  await page.goto('/catalogo');
-  const dialog = await openCart(page);
-  await expectSameColumn(
-    dialog.getByLabel(copy.text.couponLabel),
-    dialog.getByLabel(copy.text.postalCodeLabel),
-  );
-  await expectSameColumn(
-    dialog.getByRole('button', { name: copy.text.applyCouponButton }),
-    dialog.getByRole('button', { name: copy.text.calculateShippingButton }),
-  );
-});
-
 test('the order button fills the foot of the cart', async ({ page }) => {
   await page.goto('/catalogo');
   const dialog = await openCart(page);
@@ -67,13 +53,3 @@ test('nothing covers the texts of an item in the cart', async ({ page }) => {
   const boxes = await boxesOf(texts.or(item.getByRole('button')));
   expect(overlappingPairs(boxes.map((box, index) => ({ box, name: String(index) })))).toEqual([]);
 });
-
-async function expectSameColumn(one: Locator, other: Locator): Promise<void> {
-  const first = await boxOf(one);
-  const second = await boxOf(other);
-  for (const side of ['height', 'width', 'x'] as const) {
-    expect(Math.abs(first[side] - second[side]), side).toBeLessThanOrEqual(
-      ALIGNMENT_TOLERANCE_IN_PIXELS,
-    );
-  }
-}

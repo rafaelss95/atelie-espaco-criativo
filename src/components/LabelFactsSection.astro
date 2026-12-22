@@ -1,0 +1,53 @@
+---
+import LabelIcon from '#components/LabelIcon.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import StitchedWave from '#components/StitchedWave.astro';
+import { copy } from '#source/copy.ts';
+import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
+
+const facts = [
+  copy.text.labelFactPersonalized,
+  copy.text.labelFactThemes,
+  copy.text.labelFactOneName,
+  copy.text.labelFactKeychain,
+];
+---
+<Section ariaLabel={copy.text.labelFactsHeading}>
+  <StitchedWave tone={StitchedWaveTone.TEAL} />
+  <SectionHeading
+    heading={copy.text.labelFactsHeading}
+    icon={LabelIcon}
+    label={copy.text.labelFactsPill}
+  />
+  <div class="label-facts-section-panel">
+    <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
+    <ul class="label-facts-section-list">
+      {facts.map((fact) => (
+        <li>{fact}</li>
+      ))}
+    </ul>
+  </div>
+</Section>
+<style>
+  .label-facts-section-lead {
+    font-weight: 800;
+  }
+
+  .label-facts-section-list {
+    display: grid;
+    gap: var(--space-8);
+    list-style: disc;
+    padding: 0 0 0 var(--space-20);
+  }
+
+  .label-facts-section-panel {
+    background: var(--color-surface);
+    border: 0.1875rem solid var(--label-tone-pink);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-20);
+  }
+</style>

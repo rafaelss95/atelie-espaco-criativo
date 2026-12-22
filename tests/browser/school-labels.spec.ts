@@ -125,6 +125,17 @@ test('a label shows its price before and after the reduction', async ({ page }) 
   await expect(kit).toContainText('R$ 32,90');
 });
 
+test('every former price is crossed out', async ({ page }) => {
+  for (const path of ['/etiquetas', '/etiquetas/adesivo-de-vinil']) {
+    await page.goto(path);
+    const choices = page.getByRole('main').locator('[data-part="choice-price"]');
+    const formerPrices = choices.locator('[data-strike]');
+    await expect(choices.first()).toBeVisible();
+    await expect(formerPrices).toHaveCount(await choices.count());
+    await expect(formerPrices.first()).toHaveText('R$ 7,90');
+  }
+});
+
 test('the pages offer delivery in Aracaju and not in the whole country', async ({ page }) => {
   for (const path of ['/', '/etiquetas', KIT_PATH]) {
     await page.goto(path);
@@ -142,7 +153,7 @@ test('the questions tell the payment and the delivery and a label does not ask',
     [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
     [copy.text.faqDeliveryQuestion, faqDeliveryAnswer(deliveryMethods)],
     [copy.text.faqPickupQuestion, pickupSentence()],
-    [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeAnswer],
+    [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeDetail],
   ] as const) {
     const item = page.locator('[data-part="faq-item"]', { hasText: question });
     await item.locator('summary').click();

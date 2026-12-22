@@ -1,8 +1,9 @@
 ---
 import type { SchoolLabel } from '#source/school-labels.ts';
+import ChoicePrice from '#components/ChoicePrice.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import { schoolLabelStickerCount } from '#source/copy.ts';
-import { choiceText } from '#source/school-label-price.ts';
+import { choicePrices } from '#source/school-label-price.ts';
 import { itemTitle, stickerCount } from '#source/school-label-count.ts';
 
 type Properties = {
@@ -19,7 +20,10 @@ const {
   pictureSizes,
 } = Astro.props as Properties;
 const pricedChoices = label.options.flatMap(({ choices }) =>
-  choices.filter(({ priceInReais }) => priceInReais != null),
+  choices.flatMap((choice) => {
+    const prices = choicePrices(choice);
+    return prices == null ? [] : [{ label: choice.label, prices }];
+  }),
 );
 const total = stickerCount(label);
 ---
@@ -60,8 +64,10 @@ const total = stickerCount(label);
   </ul>
   {pricedChoices.length > 0 && (
     <ul class="school-label-facts-prices">
-      {pricedChoices.map((choice) => (
-        <li>{choiceText(choice)}</li>
+      {pricedChoices.map(({ label: text, prices }) => (
+        <li>
+          <ChoicePrice label={text} prices={prices} />
+        </li>
       ))}
     </ul>
   )}

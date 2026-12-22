@@ -14,7 +14,7 @@ export function piecePrice(offer: HTMLElement | null): number | null {
   return parsePiecePriceAttribute(offer?.dataset.piecePrice ?? null);
 }
 
-export function selectedPieces(form: ParentNode | null): number {
+function selectedPieces(form: ParentNode | null): number {
   const checked = form?.querySelector<HTMLInputElement>('[name=person-units]:checked');
   return packQuantity(checked?.value ?? '');
 }

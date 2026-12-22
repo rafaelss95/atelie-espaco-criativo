@@ -1,23 +1,16 @@
 ---
 import FieldActionRow from '#components/FieldActionRow.astro';
-import FreightForm from '#components/FreightForm.astro';
 import StatusMessage from '#components/StatusMessage.astro';
-import { ButtonType } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
 import type { FieldActionRowScope } from '#source/field-action-row.ts';
 
-type CouponFreightFieldsProperties = { scope: FieldActionRowScope };
+type CouponFieldsProperties = { scope: FieldActionRowScope };
 
-const { scope } = Astro.props as CouponFreightFieldsProperties;
+const { scope } = Astro.props as CouponFieldsProperties;
 ---
-<div
-  class="coupon-freight-fields"
-  data-part="checkout-fields"
-  data-scope={scope}
->
+<div class="coupon-fields" data-part="checkout-fields" data-scope={scope}>
   <FieldActionRow
     actionPart="coupon-button"
-    actionType={ButtonType.BUTTON}
     disabledReason={copy.text.enterCouponToApplyToast}
     label={copy.text.couponLabel}
     part="coupon-row"
@@ -26,7 +19,7 @@ const { scope } = Astro.props as CouponFreightFieldsProperties;
     <input
       aria-label={copy.text.couponLabel}
       autocomplete="off"
-      class="coupon-freight-fields-code"
+      class="coupon-fields-code"
       data-part="coupon-input"
       maxlength={24}
       placeholder={copy.text.couponFloatingPlaceholder}
@@ -35,16 +28,15 @@ const { scope } = Astro.props as CouponFreightFieldsProperties;
     <Fragment slot="action">{copy.text.applyCouponButton}</Fragment>
   </FieldActionRow>
   <StatusMessage part="coupon-status" />
-  <FreightForm scope={scope} />
 </div>
 <style>
-  .coupon-freight-fields {
+  .coupon-fields {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
   }
 
-  .coupon-freight-fields-code {
+  .coupon-fields-code {
     text-transform: uppercase;
   }
 </style>

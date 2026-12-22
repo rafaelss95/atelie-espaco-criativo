@@ -55,6 +55,23 @@ test('connects the store account and then quotes the shipping', async () => {
   });
 });
 
+test('refuses a quote before the database or the origin is ready', async () => {
+  const { PRODUCT_DATABASE: database, ...withoutDatabase } = shippingEnvironment();
+  const { STORE_ORIGIN_POSTAL_CODE: origin, ...withoutOrigin } = shippingEnvironment();
+  expect([database, origin]).not.toContain(undefined);
+  for (const [environment, error] of [
+    [withoutDatabase, 'product_database_unavailable'],
+    [withoutOrigin, 'shipping_not_configured'],
+  ] as const) {
+    const response = await worker.fetch(
+      postRequest('/api/shipping-quotes', quoteRequest),
+      environment,
+    );
+    expect(response.status).toBe(HttpStatusCode.SERVICE_DOWN);
+    await expect(response.json()).resolves.toStrictEqual({ error });
+  }
+});
+
 test('lets only the owner connect the store account', async () => {
   const response = await worker.fetch(getRequest('/api/shipping/connect'), shippingEnvironment());
   expect(response.status).toBe(HttpStatusCode.FORBIDDEN);

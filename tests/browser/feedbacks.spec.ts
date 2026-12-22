@@ -2,19 +2,22 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { boxOf } from '#tests/browser/helpers/boxes';
 
+const EDGE_TOLERANCE_IN_PIXELS = 2;
 const POLL_IN_MILLISECONDS = 50;
 const SEVERAL_SLIDES_IN_MILLISECONDS = 9000;
 const SLIDE_MINIMUM_IN_MILLISECONDS = 700;
 const slideOptions = { intervals: [POLL_IN_MILLISECONDS], timeout: 9000 };
 
-test('the feedback slides on its own, also after a tap', async ({ page }) => {
+test('the feedback slides on its own, also after a tap @safari', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const carousel = await openFeedbacks(page);
-  await expect.poll(() => scrollOf(carousel), slideOptions).toBeGreaterThan(0);
+  const start = await leadingText(carousel);
+  await expect.poll(() => leadingText(carousel), slideOptions).not.toBe(start);
   await carousel.click();
   await page.mouse.move(0, 0);
-  const tapped = await scrollOf(carousel);
-  await expect.poll(() => scrollOf(carousel), slideOptions).not.toBe(tapped);
+  const tapped = await leadingText(carousel);
+  await expect.poll(() => leadingText(carousel), slideOptions).not.toBe(tapped);
+  expect(await scrollOf(carousel)).toBe(0);
 });
 
 test('the feedback slides slowly enough to be seen', async ({ page }) => {
@@ -28,10 +31,11 @@ test('the feedback slides slowly enough to be seen', async ({ page }) => {
   expect(duration).toBeGreaterThan(SLIDE_MINIMUM_IN_MILLISECONDS);
 });
 
-test('the feedback passes on its own with reduced motion', async ({ page }) => {
+test('the feedback passes on its own with reduced motion @safari', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const carousel = await openFeedbacks(page);
-  await expect.poll(() => scrollOf(carousel), slideOptions).toBeGreaterThan(0);
+  const start = await leadingText(carousel);
+  await expect.poll(() => leadingText(carousel), slideOptions).not.toBe(start);
 });
 
 test('the feedback waits while it is off the screen', async ({ page }) => {
@@ -40,8 +44,9 @@ test('the feedback waits while it is off the screen', async ({ page }) => {
   await page.goto('/');
   const carousel = page.locator('[data-part="feedback-carousel"]');
   await expect(carousel.getByRole('article').first()).toBeAttached();
+  const start = await leadingText(carousel);
   await page.clock.runFor(SEVERAL_SLIDES_IN_MILLISECONDS);
-  expect(await scrollOf(carousel)).toBe(0);
+  expect(await leadingText(carousel)).toBe(start);
 });
 
 test('the feedback scrolls by hand', async ({ page }) => {
@@ -53,13 +58,22 @@ test('the feedback scrolls by hand', async ({ page }) => {
   await expect.poll(() => scrollOf(carousel)).toBeGreaterThan(0);
 });
 
-test('the feedback starts again after the last one', async ({ page }) => {
+test('the feedback keeps passing after a hand takes it to the last one', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const carousel = await openFeedbacks(page);
   await carousel.getByRole('article').last().scrollIntoViewIfNeeded();
-  await expect(carousel.getByRole('article').last()).toBeInViewport();
-  await expect.poll(() => scrollOf(carousel), slideOptions).toBe(0);
+  const start = await leadingText(carousel);
+  await expect.poll(() => leadingText(carousel), slideOptions).not.toBe(start);
+  const last = await boxOf(carousel.getByRole('article').last());
+  const frame = await boxOf(carousel);
+  expect(last.x + last.width).toBeGreaterThanOrEqual(
+    frame.x + frame.width - EDGE_TOLERANCE_IN_PIXELS,
+  );
 });
+
+function leadingText(carousel: Locator): Promise<string | null> {
+  return carousel.getByRole('article').first().textContent();
+}
 
 async function openFeedbacks(page: Page): Promise<Locator> {
   await page.goto('/');

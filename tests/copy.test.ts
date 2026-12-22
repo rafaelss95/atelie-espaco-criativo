@@ -10,7 +10,6 @@ import {
   cartSummaryAge,
   cartSummaryName,
   cartSummaryPieceCount,
-  cartSummaryPostalCode,
   copy,
   couponAppliedMessage,
   couponDiscountOffer,
@@ -19,8 +18,6 @@ import {
   faqStudioLocationAnswer,
   feedbackDetails,
   feedbackRatingAriaLabel,
-  incompletePostalCodeMessage,
-  incompletePostalCodeTooltip,
   instagramHandleAriaLabel,
   openCartWithCountAriaLabel,
   perPiecePrice,
@@ -28,7 +25,6 @@ import {
   productOrderLink,
   productOrderNotes,
   productOrderWhatsApp,
-  reducedPrice,
   schoolLabelClass,
   schoolLabelPageTitle,
   schoolLabelPrice,
@@ -37,7 +33,6 @@ import {
   schoolLabelStickerCount,
   schoolLabelTheme,
   shareKitGreeting,
-  shippingEstimate,
   totalForQuantityLabel,
   whatsappFormLine,
 } from '#source/copy.ts';
@@ -81,7 +76,6 @@ test('writes the values into the cart and order messages', () => {
   expect(cartSummaryAge('5')).toBe('Idade: 5');
   expect(cartSummaryName('Ana')).toBe('Nome: Ana');
   expect(cartSummaryPieceCount('20')).toBe('Quantidade de peças: 20');
-  expect(cartSummaryPostalCode('49010000')).toBe('CEP: 49010000');
   expect(productOrderLink('https://loja')).toBe('Página do produto: https://loja');
   expect(productOrderNotes('Azul')).toBe('Observações: Azul');
   expect(productOrderWhatsApp('Kit Safari')).toContain('Kit Safari');
@@ -97,7 +91,6 @@ test('writes the values into the prices, coupons and labels', () => {
   expect(feedbackRatingAriaLabel(RATING, SEVERAL)).toBe('4 de 5 estrelas');
   expect(instagramHandleAriaLabel('@loja', 'Instagram')).toBe('@loja, Instagram');
   expect(perPiecePrice('R$ 2,50')).toBe('R$ 2,50 por peça');
-  expect(shippingEstimate('Aracaju', 'R$ 10', 'R$ 20')).toContain('entre R$ 10 e R$ 20');
 });
 
 test('writes the address of the studio into its answer', () => {
@@ -106,15 +99,12 @@ test('writes the address of the studio into its answer', () => {
 
 test('writes the values into the examples and hints of the forms', () => {
   expect(agePlaceholderExample(1)).toBe('Ex.: 1 ano');
-  expect(incompletePostalCodeMessage(SEVERAL)).toBe('Digite o CEP com 5 números.');
-  expect(incompletePostalCodeTooltip(SEVERAL)).toBe('Digite o CEP com 5 números para calcular.');
 });
 
 test('names the details of a school label', () => {
   expect(schoolLabelStickerCount(1)).toBe('1 etiqueta');
   expect(schoolLabelStickerCount(PAIR)).toBe('2 etiquetas');
   expect(schoolLabelClass('Jardim')).toBe('Turma: Jardim');
-  expect(reducedPrice('R$ 8,90', 'R$ 8,00')).toBe('de R$ 8,90 por R$ 8,00');
   expect(schoolLabelPageTitle('Kit')).toContain('Kit | ');
   expect(schoolLabelPrice('R$ 8,00')).toBe('Valor: R$ 8,00');
   expect(schoolLabelQuantity('2 unidades')).toBe('Quantidade: 2 unidades');

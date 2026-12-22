@@ -1,59 +1,54 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { prefersReducedMotion } from '#shop/shop-elements.ts';
 
-const CHECKS_PER_SLIDE = 4;
+const CHECK_IN_MILLISECONDS = 250;
 const EDGE_TOLERANCE_IN_PIXELS = 2;
 const FADE_IN_MILLISECONDS = 400;
-const HALF = 0.5;
+const FIRST_REST_IN_MILLISECONDS = 1000;
 const POINTER_QUERY = '(hover: hover)';
 const REST_IN_MILLISECONDS = 3000;
-const SLIDE_IN_MILLISECONDS = 1100;
-const touchEvents = ['pointerdown', 'touchstart', 'wheel'];
 
 export function startCarousel(shop: Shop, carousel: HTMLElement): void {
   const { signal } = shop;
-  let restedAt = Date.now();
+  let isPassing = false;
+  let nextAt = 0;
   const rest = (): void => {
-    restedAt = Date.now();
+    nextAt = Date.now() + REST_IN_MILLISECONDS;
   };
-  for (const name of [...touchEvents, 'pointermove', 'scroll', 'touchmove']) {
+  for (const name of ['pointerdown', 'pointermove', 'scroll', 'touchmove', 'touchstart', 'wheel']) {
     carousel.addEventListener(name, rest, { passive: true, signal });
   }
+  const pass = async (): Promise<void> => {
+    isPassing = true;
+    await showNext(carousel);
+    isPassing = false;
+    rest();
+  };
   const timer = globalThis.setInterval(() => {
     if (!isOnScreen(carousel)) {
-      rest();
+      nextAt = Date.now() + FIRST_REST_IN_MILLISECONDS;
       return;
     }
-    const isResting = Date.now() - restedAt < REST_IN_MILLISECONDS;
-    if (isResting || isHeld(carousel)) {
+    if (isPassing || Date.now() < nextAt || isHeld(carousel)) {
       return;
     }
-    rest();
-    showNext(carousel, signal);
-  }, REST_IN_MILLISECONDS / CHECKS_PER_SLIDE);
+    void pass();
+  }, CHECK_IN_MILLISECONDS);
   signal.addEventListener('abort', () => {
     globalThis.clearInterval(timer);
   });
 }
 
-function easedProgress(progress: number): number {
-  return HALF - Math.cos(Math.PI * progress) * HALF;
-}
-
-async function fadeTo(carousel: HTMLElement, left: number): Promise<void> {
-  try {
-    await carousel.animate(
-      { filter: ['opacity(1)', 'opacity(0)'] },
-      { duration: FADE_IN_MILLISECONDS, easing: 'ease-in' },
-    ).finished;
-    carousel.scrollTo({ behavior: 'instant', left });
-    await carousel.animate(
-      { filter: ['opacity(0)', 'opacity(1)'] },
-      { duration: FADE_IN_MILLISECONDS, easing: 'ease-out' },
-    ).finished;
-  } catch {
-    carousel.scrollTo({ behavior: 'instant', left });
-  }
+async function animateCards(
+  carousel: HTMLElement,
+  frames: PropertyIndexedKeyframes,
+  options: KeyframeAnimationOptions,
+): Promise<Animation[]> {
+  const animations = [...carousel.children].map((card) =>
+    card.animate(frames, { ...options, fill: 'forwards' }),
+  );
+  await Promise.allSettled(animations.map(({ finished }) => finished));
+  return animations;
 }
 
 function isHeld(carousel: HTMLElement): boolean {
@@ -66,45 +61,59 @@ function isOnScreen(carousel: HTMLElement): boolean {
   return bottom > 0 && top < globalThis.innerHeight;
 }
 
-function showNext(carousel: HTMLElement, signal: AbortSignal): void {
-  const { clientWidth, scrollLeft, scrollWidth } = carousel;
-  const isAtEnd = scrollLeft + clientWidth >= scrollWidth - EDGE_TOLERANCE_IN_PIXELS;
-  const left = isAtEnd ? 0 : scrollLeft + slideWidth(carousel);
-  if (isAtEnd || prefersReducedMotion()) {
-    void fadeTo(carousel, left);
-    return;
+function makeRoom(carousel: HTMLElement, width: number): void {
+  while (
+    carousel.scrollLeft >= width &&
+    carousel.scrollLeft + carousel.clientWidth + width >
+      carousel.scrollWidth + EDGE_TOLERANCE_IN_PIXELS
+  ) {
+    const { scrollLeft } = carousel;
+    moveFirstToEnd(carousel);
+    carousel.scrollTo({ behavior: 'instant', left: scrollLeft - width });
   }
-  slideTo(carousel, left, signal);
 }
 
-function slideTo(carousel: HTMLElement, left: number, signal: AbortSignal): void {
-  const { scrollLeft: start } = carousel;
-  const startedAt = performance.now();
-  const touch = new AbortController();
-  const stop = (): void => {
-    touch.abort();
-    carousel.toggleAttribute('data-sliding', false);
-  };
-  for (const name of touchEvents) {
-    carousel.addEventListener(name, stop, { passive: true, signal: touch.signal });
+function moveFirstToEnd(carousel: HTMLElement): void {
+  const { firstElementChild } = carousel;
+  if (firstElementChild != null) {
+    carousel.append(firstElementChild);
   }
-  const step = (): void => {
-    if (signal.aborted || touch.signal.aborted) {
-      return;
-    }
-    const progress = Math.min((performance.now() - startedAt) / SLIDE_IN_MILLISECONDS, 1);
-    carousel.scrollTo({
-      behavior: 'instant',
-      left: start + (left - start) * easedProgress(progress),
-    });
-    if (progress === 1) {
-      stop();
-      return;
-    }
-    globalThis.requestAnimationFrame(step);
-  };
+}
+
+async function showNext(carousel: HTMLElement): Promise<void> {
+  const width = slideWidth(carousel);
+  if (width <= 0 || carousel.scrollWidth <= carousel.clientWidth + EDGE_TOLERANCE_IN_PIXELS) {
+    return;
+  }
+  makeRoom(carousel, width);
+  const extra = carousel.scrollLeft % width;
+  const isFading = prefersReducedMotion();
   carousel.toggleAttribute('data-sliding', true);
-  globalThis.requestAnimationFrame(step);
+  const animations = await (isFading
+    ? animateCards(carousel, { opacity: [1, 0] }, { duration: FADE_IN_MILLISECONDS })
+    : animateCards(
+        carousel,
+        { transform: ['translateX(0)', `translateX(${String(extra - width)}px)`] },
+        { duration: 1100, easing: 'ease-in-out' },
+      ));
+  moveFirstToEnd(carousel);
+  if (extra > 0) {
+    carousel.scrollBy({ behavior: 'instant', left: -extra });
+  }
+  for (const animation of animations) {
+    animation.cancel();
+  }
+  if (isFading) {
+    const shown = await animateCards(
+      carousel,
+      { opacity: [0, 1] },
+      { duration: FADE_IN_MILLISECONDS },
+    );
+    for (const animation of shown) {
+      animation.cancel();
+    }
+  }
+  carousel.toggleAttribute('data-sliding', false);
 }
 
 function slideWidth({ children: [first, second] }: HTMLElement): number {

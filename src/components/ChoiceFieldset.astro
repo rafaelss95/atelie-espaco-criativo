@@ -1,10 +1,14 @@
 ---
+import ChoicePrice from '#components/ChoicePrice.astro';
 import type { ChoiceTone } from '#source/choice-tone.ts';
+import type { ChoicePrices } from '#source/school-label-price.ts';
 
 type ChoiceOption = {
   ariaLabel?: string;
   icon?: any;
   isSelected?: boolean;
+  prices?: ChoicePrices | null;
+  text?: string;
   tone?: ChoiceTone;
   value: string;
 };
@@ -35,7 +39,14 @@ const { dataChoice, label, name, options } = Astro.props as Properties;
           />
           <span class="choice-fieldset-face">
             {Icon ? <Icon /> : null}
-            {option.value}
+            {option.prices == null ? (
+              option.value
+            ) : (
+              <ChoicePrice
+                label={option.text ?? option.value}
+                prices={option.prices}
+              />
+            )}
           </span>
         </label>
       );

@@ -44,15 +44,12 @@ test('the home page leaves out the feedback section without feedback', async ({ 
   );
 });
 
-test('a shipping quote that fails points to WhatsApp', async ({ page }) => {
-  await page.route('**/api/shipping-quotes', (route) =>
-    route.fulfill({ json: { error: 'shipping_not_configured' }, status: 503 }),
-  );
+test('a coupon that is not valid explains itself in a readable color', async ({ page }) => {
   await page.goto('/produtos/cofrinho');
   const main = page.getByRole('main');
-  await main.getByLabel(copy.text.postalCodeLabel).fill('49010000');
-  await main.getByRole('button', { name: copy.text.calculateShippingButton }).click();
-  const message = main.getByText(copy.text.shippingUnavailableMessage);
+  await main.getByLabel(copy.text.couponLabel).fill('nada');
+  await main.getByRole('button', { name: copy.text.applyCouponButton }).click();
+  const message = main.getByText(copy.text.invalidCouponMessage);
   await expect(message).toBeVisible();
   const background = await styleOf(page.locator('body'), 'background-color');
   expect(contrastRatio(await styleOf(message, 'color'), background)).toBeGreaterThanOrEqual(

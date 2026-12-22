@@ -42,7 +42,7 @@ export const copy = {
     aboutUsInstagramBody: ', você acompanha os bastidores e as novidades do Ateliê.\n          ',
     aboutUsInstagramLeadPrefix: '\n            No nosso perfil ',
     aboutUsNavigationLabel: 'Nossa história',
-    aboutUsStoryHeading: 'A história por trás do Ateliê',
+    aboutUsStoryHeading: 'Quem faz as suas etiquetas',
     aboutUsStoryLeadBody:
       ' nasceu da paixão por celebrar a vida nos detalhes. Esse cuidado também está nas etiquetas escolares: cada uma leva o nome, a turma e o tema da criança.\n          ',
     aboutUsStoryLeadPrefix: '\n            O ',
@@ -54,8 +54,6 @@ export const copy = {
     backToCatalog: 'Catálogo',
     backToTopAriaLabel: 'Voltar ao topo',
     backToTopLabel: 'Topo',
-    calculateShippingButton: 'Calcular frete',
-    calculatingShippingMessage: 'Calculando frete',
     cartCheckoutWhatsAppGreeting: 'Olá, Ateliê Espaço Criativo! Quero pedir estes kits:',
     cartDecreasePiecesLabel: 'Diminuir quantidade de peças',
     cartDecreasePiecesTooltip: 'Diminuir',
@@ -75,7 +73,6 @@ export const copy = {
     closeMenuAriaLabel: 'Fechar menu',
     couponFloatingPlaceholder: ' ',
     couponLabel: 'Cupom',
-    deliveryNote: 'Entregamos em todos os bairros de Aracaju. A taxa depende do bairro.',
     deliverySuffix: ' • Entrega em todos os bairros de Aracaju',
     differentialLabel: 'Diferencial:',
     emptyCartButton: 'Esvaziar',
@@ -85,21 +82,26 @@ export const copy = {
     eventDateFormatHint: 'Use o formato dd/mm/aaaa.',
     eventDateLabel: 'Data do evento',
     eventDatePlaceholder: 'dd/mm/aaaa',
-    faqAnyThemeAnswer: 'Pode. Fazemos em todos os temas, com um nome e um tema por kit.',
+    faqAnyThemeAnswer:
+      'Pode. Fazemos em todos os temas: basta escrever o seu no campo Tema quando fizer o pedido. Cada kit leva um nome e um tema.',
     faqAnyThemeQuestion: 'Posso escolher qualquer tema?',
+    faqArtApprovalAnswer:
+      'Vai. Montamos a arte com o nome, a turma e o tema que você pediu e mostramos para você. A produção só começa depois da sua aprovação.',
     faqArtApprovalQuestion: 'Vou ver a arte antes?',
     faqDeliveryQuestion: 'Onde vocês entregam?',
     faqMaterialAnswer:
-      'As etiquetas em vinil são laváveis. As de papel fotográfico gloss têm alta durabilidade e resistência, mas são para itens que não são laváveis.',
+      'Depende do material. O Kit Maternal, a cartela em vinil e o adesivo vinil são laváveis. Os outros kits e a cartela clássica são em papel fotográfico gloss, que tem alta durabilidade e resistência, mas é para itens que não são laváveis.',
     faqMaterialQuestion: 'As etiquetas podem molhar?',
     faqNavigationLabel: 'Dúvidas frequentes',
     faqOrderAnswer:
-      'Escolha o kit, preencha os dados da criança e mande pelo WhatsApp. O pedido só fica confirmado quando chega o comprovante do pagamento.',
+      'Escolha o kit ou a etiqueta avulsa, preencha o nome, a turma e o tema da criança e toque em Pedir etiquetas no WhatsApp. A mensagem já vai pronta, com os dados e o preço. O pedido fica confirmado quando chega o comprovante do pagamento.',
     faqOrderQuestion: 'Como faço o pedido?',
-    faqPaymentAnswer: 'O pagamento das etiquetas é o valor total.',
+    faqPaymentAnswer:
+      'O pagamento é do valor total das etiquetas, combinado pelo WhatsApp. O pedido só fica confirmado quando você envia o comprovante.',
     faqPaymentQuestion: 'Como funciona o pagamento?',
     faqPickupQuestion: 'Posso retirar no ateliê?',
     faqProductionTimeAnswer: `O prazo de produção é de ${store.productionTime}.`,
+    faqProductionTimeDetail: `O prazo de produção é de ${store.productionTime}. Depois combinamos pelo WhatsApp a entrega ou a retirada.`,
     faqProductionTimeQuestion: 'Qual é o prazo de produção?',
     faqSectionHeading: 'Tudo o que você precisa saber antes de pedir',
     faqStudioLocationQuestion: 'Onde fica o ateliê?',
@@ -126,7 +128,8 @@ export const copy = {
     instagramLabel: 'Instagram',
     invalidCouponMessage: 'Cupom inválido',
     kitPreviewLabel: 'Prévia do kit',
-    labelCollectionHeading: 'Coleção Aluninhos',
+    kitsPriceSubject: 'Kits escolares',
+    labelCollectionHeading: 'Um bonequinho da sua criança',
     labelCollectionPill: 'Mascotinho',
     labelFactKeychain:
       'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila do seu filho(a).',
@@ -135,17 +138,18 @@ export const copy = {
     labelFactOneName: 'Um nome e um tema por kit.',
     labelFactPersonalized: 'Adesivos personalizados com nome, sobrenome e turma.',
     labelFactThemes: 'Fazemos em todos os temas.',
-    labelFactsHeading: 'Mais informações',
-    labelKitsHeading: 'Nossos kits',
+    labelFactsHeading: 'Como são as etiquetas',
+    labelFactsPill: 'Material e temas',
+    labelKitsHeading: 'Etiquetas e chaveiro juntos',
     labelKitsPill: 'Kits',
-    labelSheetsHeading: 'Cartelas avulsas',
+    labelSheetsHeading: 'Só o tamanho que você precisa',
     labelSheetsPill: 'Cartelas',
-    labelSinglesHeading: 'Adesivo vinil e chaveiros avulsos',
+    labelSinglesHeading: 'Para a garrafa e a mochila',
     labelSinglesPill: 'Avulsos',
     labelSizeLargeUse: 'Ideal para caderno, livro, pasta plástica.',
     labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
     labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
-    labelSizesHeading: 'Tamanho das etiquetas',
+    labelSizesHeading: 'Do lápis ao caderno',
     labelSizesLink: 'Ver o tamanho das etiquetas',
     labelSizesNavigationLabel: 'Tamanhos',
     madeToOrder: 'Sob encomenda',
@@ -167,7 +171,6 @@ export const copy = {
     personalizationPreviewPlaceholderAge: 'Idade',
     personalizationPreviewPlaceholderName: 'Nome',
     pieceQuantityLabel: 'Quantidade de peças',
-    postalCodeLabel: 'CEP',
     previousProductImageLabel: 'Imagem anterior do produto',
     priceFromWord: 'de',
     pricePerWord: 'por',
@@ -175,13 +178,13 @@ export const copy = {
     processNavigationLabel: 'Como funciona',
     processStepChoose: 'Escolha',
     processStepChooseDetailLink: 'WhatsApp.',
-    processStepChooseDetailPrefix: 'Você escolhe o kit no site e manda os dados no ',
+    processStepChooseDetailPrefix: 'Escolha o kit e mande os dados pelo ',
     processStepDelivery: 'Entrega',
+    processStepDeliveryDetail: 'Entregamos em Aracaju, ou você busca no ateliê.',
     processStepPersonalization: 'Personalização',
-    processStepPersonalizationDetail:
-      'Colocamos o nome, o sobrenome e a turma da criança no tema escolhido, e você aprova a arte antes da produção.',
+    processStepPersonalizationDetail: 'Criamos a arte com nome e tema, e você aprova.',
     processStepProduction: 'Produção',
-    processStepProductionDetail: `Imprimimos e recortamos cada etiqueta com cuidado, em ${store.productionTime}.`,
+    processStepProductionDetail: `Produzimos tudo com cuidado em ${store.productionTime}.`,
     productImageNavigationLabel: 'Imagens do produto',
     productImagePlaceholderAlt: 'Imagem do produto',
     productNamePlaceholder: 'Produto',
@@ -205,14 +208,13 @@ export const copy = {
     schoolLabelsLink: 'Ver etiquetas',
     schoolLabelsNavigationLabel: 'Etiquetas',
     schoolLabelsPill: 'Volta às aulas',
-    shippingUnavailableMessage:
-      'Não foi possível calcular o frete. Confira o CEP ou confirme o valor com a gente pelo WhatsApp.',
+    schoolSceneImageAlt:
+      'Etiquetas com os nomes Helena, Laila Maria e Enzo Ferreira, um chaveiro e o desenho de duas crianças de uniforme e mochila',
     shopeeLabel: 'Shopee',
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
     storeName: 'Ateliê Espaço Criativo',
     storeTagline: 'Etiquetas escolares personalizadas',
-    studentsImageAlt: 'Desenho de uma menina e um menino de uniforme e mochila',
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
     whatsappWord: 'WhatsApp',
@@ -259,10 +261,6 @@ export function cartSummaryPieceCount(value: string): string {
   return `Quantidade de peças: ${value}`;
 }
 
-export function cartSummaryPostalCode(value: string): string {
-  return `CEP: ${value}`;
-}
-
 export function couponAppliedMessage(discount: string): string {
   return `Cupom aplicado · ${discount} de desconto`;
 }
@@ -285,7 +283,7 @@ export function faqDeliveryAnswer(methods: ReadonlyArray<string>): string {
 }
 
 export function faqStudioLocationAnswer(streetNumber: string): string {
-  return `No Condomínio Eucaliptos, Avenida Tancredo Neves, ${streetNumber}, Ponto Novo, Aracaju, SE.`;
+  return `No Condomínio Eucaliptos, Avenida Tancredo Neves, ${streetNumber}, Ponto Novo, Aracaju, SE. Para retirar o pedido, marque a hora pelo WhatsApp.`;
 }
 
 export function feedbackDetails(product: string, quantity: number, place: string): string {
@@ -294,14 +292,6 @@ export function feedbackDetails(product: string, quantity: number, place: string
 
 export function feedbackRatingAriaLabel(rating: number, maximumRating: number): string {
   return `${String(rating)} de ${String(maximumRating)} estrelas`;
-}
-
-export function incompletePostalCodeMessage(digitCount: number): string {
-  return `Digite o CEP com ${countedText(digitCount, 'número', 'números')}.`;
-}
-
-export function incompletePostalCodeTooltip(digitCount: number): string {
-  return `Digite o CEP com ${countedText(digitCount, 'número', 'números')} para calcular.`;
 }
 
 export function instagramHandleAriaLabel(handle: string, instagramLabel: string): string {
@@ -330,10 +320,6 @@ export function productOrderNotes(value: string): string {
 
 export function productOrderWhatsApp(product: string): string {
   return `Olá! Tenho interesse em ${product} e gostaria de fazer um pedido.`;
-}
-
-export function reducedPrice(originalPrice: string, price: string): string {
-  return `de ${originalPrice} por ${price}`;
 }
 
 export function schoolLabelClass(value: string): string {
@@ -366,10 +352,6 @@ export function schoolLabelTheme(value: string): string {
 
 export function shareKitGreeting(url: string): string {
   return `Olá! Olha este kit: ${url}`;
-}
-
-export function shippingEstimate(place: string, low: string, high: string): string {
-  return `Estimativa para ${place}: entre ${low} e ${high}. É uma faixa por região do CEP, não o valor fechado do frete. Nós confirmamos no WhatsApp.`;
 }
 
 export function startingPrice(price: string): string {

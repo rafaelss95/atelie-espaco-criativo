@@ -1,5 +1,5 @@
 ---
-import CouponFreightFields from '#components/CouponFreightFields.astro';
+import CouponFields from '#components/CouponFields.astro';
 import DisabledTooltip from '#components/DisabledTooltip.astro';
 import Price from '#components/Price.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
@@ -14,7 +14,7 @@ import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts
 ---
 <div class="cart-footer">
   <div class="cart-footer-fields">
-    <CouponFreightFields scope={FieldActionRowScope.CART} />
+    <CouponFields scope={FieldActionRowScope.CART} />
     <p class="cart-footer-total" data-part="cart-total" hidden>
       <span>{copy.text.cartTotalLabel}</span>
       <span class="cart-footer-prices">

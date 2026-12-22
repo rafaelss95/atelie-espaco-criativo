@@ -1,6 +1,8 @@
 # Melhor Envio integration
 
-The Cloudflare Worker serves the static Astro site and the `/api/shipping-quotes` endpoint. The endpoint reads product weight, dimensions, and insurance value from the `products` table in Cloudflare D1. The browser sends only product IDs, quantities, and the destination postal code.
+The Cloudflare Worker serves the static Astro site and the `/api/shipping-quotes` endpoint. The endpoint reads product weight, dimensions, and insurance value from the `products` table in Cloudflare D1. A request carries only product IDs, quantities, and the destination postal code.
+
+The pages do not offer a shipping quote. The store delivers in Aracaju and agrees on the fee through WhatsApp, so only the Worker keeps the integration.
 
 ## Application setup
 

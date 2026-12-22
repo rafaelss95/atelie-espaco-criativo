@@ -44,7 +44,7 @@ export function payReais(state: ShopState, value: number): number {
   return Math.round(value * (PERCENTAGE_BASE - percentage)) / PERCENTAGE_BASE;
 }
 
-export function productIdOf(state: ShopState, item: CartItem): string | null {
+function productIdOf(state: ShopState, item: CartItem): string | null {
   if (item.productId.length > 0) {
     return item.productId;
   }

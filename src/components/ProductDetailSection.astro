@@ -1,6 +1,6 @@
 ---
 import BackLink from '#components/BackLink.astro';
-import CouponFreightFields from '#components/CouponFreightFields.astro';
+import CouponFields from '#components/CouponFields.astro';
 import PersonalizationPreview from '#components/PersonalizationPreview.astro';
 import ProductAddToCartButton from '#components/ProductAddToCartButton.astro';
 import ProductForm from '#components/ProductForm.astro';
@@ -30,7 +30,7 @@ const { routeSlug = '' } = Astro.props as ProductDetailSectionProperties;
   </div>
   <div class="product-detail-section-order">
     <ProductForm />
-    <CouponFreightFields scope={FieldActionRowScope.PAGE} />
+    <CouponFields scope={FieldActionRowScope.PAGE} />
     <ProductAddToCartButton />
   </div>
 </section>

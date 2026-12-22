@@ -11,7 +11,6 @@ import {
   cartSummaryAge,
   cartSummaryName,
   cartSummaryPieceCount,
-  cartSummaryPostalCode,
   copy,
   productOrderLink,
   productOrderNotes,
@@ -23,11 +22,9 @@ import {
   schoolLabelTheme,
 } from '#source/copy.ts';
 import { formatEventDate } from '#source/event-date.ts';
-import { isCompletePostalCode } from '#source/postal-code.ts';
 import { whatsappMeHref } from '#source/store.ts';
 
 const COUPON_STORAGE_KEY = 'atelie-coupon';
-const POSTAL_CODE_STORAGE_KEY = 'atelie-cep';
 
 export function cartMessage(state: ShopState): string {
   const lines: string[] = [copy.text.cartCheckoutWhatsAppGreeting];
@@ -70,10 +67,6 @@ export function readSavedCoupon(): string {
   return readStored(StorageKind.SESSION, COUPON_STORAGE_KEY) ?? '';
 }
 
-export function readSavedPostalCode(): string {
-  return readStored(StorageKind.SESSION, POSTAL_CODE_STORAGE_KEY) ?? '';
-}
-
 export function refreshOrderLinks(shop: Shop): void {
   const { state } = shop;
   for (const link of findParts('product-order-link', HTMLAnchorElement)) {
@@ -92,10 +85,6 @@ export function refreshOrderLinks(shop: Shop): void {
 
 export function writeSavedCoupon(code: string | null): void {
   writeStoredText(COUPON_STORAGE_KEY, code);
-}
-
-export function writeSavedPostalCode(postalCode: string | null): void {
-  writeStoredText(POSTAL_CODE_STORAGE_KEY, postalCode);
 }
 
 function cartItemLines(state: ShopState, item: CartItem): string[] {
@@ -117,10 +106,6 @@ function checkoutLines(state: ShopState): string[] {
   const couponCode = isCouponActive(state) ? (state.coupon?.code ?? '') : readSavedCoupon();
   if (couponCode.length > 0) {
     lines.push('', cartMessageCoupon(couponCode));
-  }
-  const postalCode = readSavedPostalCode();
-  if (isCompletePostalCode(postalCode)) {
-    lines.push(cartSummaryPostalCode(postalCode));
   }
   return lines;
 }

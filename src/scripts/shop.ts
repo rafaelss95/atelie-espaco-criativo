@@ -12,7 +12,6 @@ import { startEventDates } from '#shop/shop-event-dates.ts';
 import { startFaq } from '#shop/shop-faq.ts';
 import { hydrateFeedbacks } from '#shop/shop-feedbacks.ts';
 import { startFloats } from '#shop/shop-floats.ts';
-import { startFreightFields } from '#shop/shop-freight.ts';
 import { startWhatsAppLinks } from '#shop/shop-links.ts';
 import { startNavigation } from '#shop/shop-navigation.ts';
 import { refreshOrderLinks } from '#shop/shop-order-text.ts';
@@ -82,7 +81,6 @@ function startPage(signal: AbortSignal): void {
     startWhatsAppLinks,
     startEventDates,
     startCouponFields,
-    startFreightFields,
     startBuyButtons,
     startProductGallery,
     startFloats,
