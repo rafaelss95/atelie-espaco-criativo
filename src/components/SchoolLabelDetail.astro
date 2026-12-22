@@ -20,7 +20,7 @@ const { label } = Astro.props as Properties;
   <div class="school-label-detail-layout">
     <div class="school-label-detail-contents">
       <div class="school-label-detail-showcase">
-        <div class="school-label-detail-picture">
+        <div class="school-label-detail-picture" data-category={label.category}>
           <EnlargeLabelPicture label={label} />
         </div>
         {label.material != null && (
@@ -107,9 +107,17 @@ const { label } = Astro.props as Properties;
     @media (--screen-from-60) {
       min-height: 14rem;
     }
+  }
 
+  .school-label-detail-picture:not([data-category='sheet']) {
     @media (--screen-up-to-60) {
       min-height: min(62vw, 22rem);
+    }
+  }
+
+  .school-label-detail-picture[data-category='sheet'] {
+    @media (--screen-up-to-60) {
+      min-height: min(108vw, 40rem);
     }
   }
 

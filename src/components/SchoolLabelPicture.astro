@@ -5,6 +5,7 @@ import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import type { SchoolLabel } from '#source/school-labels.ts';
 
 type Properties = {
+  isCropped?: boolean;
   isFirst?: boolean;
   isWhole?: boolean;
   label: SchoolLabel;
@@ -16,6 +17,7 @@ const pictures = import.meta.glob<PictureModule>(
   { eager: true },
 );
 const {
+  isCropped = true,
   isFirst = false,
   isWhole = false,
   label,
@@ -23,7 +25,7 @@ const {
 } = Astro.props as Properties;
 const isPhotograph =
   label.category === SchoolLabelCategory.KIT || label.pictureNote != null;
-const ownFit = isPhotograph ? 'cover' : 'contain';
+const ownFit = isPhotograph && isCropped ? 'cover' : 'contain';
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
 

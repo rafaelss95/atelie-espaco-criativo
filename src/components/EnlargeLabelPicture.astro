@@ -3,6 +3,7 @@ import Overlay from '#components/Overlay.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy } from '#source/copy.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
 
 type Properties = { label: SchoolLabel };
 
@@ -19,6 +20,7 @@ const { label } = Astro.props as Properties;
   type="button"
 >
   <SchoolLabelPicture
+    isCropped={label.category !== SchoolLabelCategory.SHEET}
     isFirst
     label={label}
     sizes="(width > 60rem) 36rem, 100vw"

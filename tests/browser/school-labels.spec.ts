@@ -105,6 +105,27 @@ test('the prices of the two loose sheets stand at the same height', async ({ pag
   }
 });
 
+test('the three sizes keep one scale between them', async ({ page }) => {
+  await page.goto('/etiquetas');
+  const main = page.getByRole('main');
+  const measures = main.locator('[data-part="label-size-measure"]');
+  const pictures = main.locator('[data-part="label-size-picture"]');
+  await expect(pictures).toHaveCount(await measures.count());
+  const sides = await pictures.evaluateAll((elements) =>
+    elements.flatMap(({ clientHeight, clientWidth }) => [clientHeight, clientWidth]),
+  );
+  const measureTexts = await measures.allTextContents();
+  const centimeters = [...measureTexts.join(' ').matchAll(/\d+/gu)].map(Number);
+  expect(centimeters).toHaveLength(sides.length);
+  const [side = 0] = sides;
+  const [sideInCentimeters = 1] = centimeters;
+  const pixelsPerCentimeter = side / sideInCentimeters;
+  for (const [index, pixels] of sides.entries()) {
+    const expected = (centimeters[index] ?? 0) * pixelsPerCentimeter;
+    expect(Math.abs(pixels - expected)).toBeLessThan(EDGE_IN_PIXELS);
+  }
+});
+
 test('a card says little and the page of the label says it all', async ({ page }) => {
   await page.goto('/etiquetas');
   const card = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
