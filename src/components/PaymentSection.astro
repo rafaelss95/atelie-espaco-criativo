@@ -1,0 +1,15 @@
+---
+import LabelIcon from '#components/LabelIcon.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { copy } from '#source/copy.ts';
+---
+<Section ariaLabel={copy.text.paymentHeading}>
+  <SectionHeading
+    heading={copy.text.paymentHeading}
+    icon={LabelIcon}
+    label={copy.text.labelFactsHeading}
+  />
+  <p>{copy.text.faqPaymentAnswer}</p>
+  <p>{copy.text.paymentShippingNote}</p>
+</Section>

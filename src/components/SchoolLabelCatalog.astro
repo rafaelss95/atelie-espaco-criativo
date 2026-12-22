@@ -1,0 +1,46 @@
+---
+import LabelIcon from '#components/LabelIcon.astro';
+import LabelSizesSection from '#components/LabelSizesSection.astro';
+import PaymentSection from '#components/PaymentSection.astro';
+import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
+import { copy } from '#source/copy.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
+import { activeSchoolLabels } from '#source/school-labels.ts';
+
+type Properties = { sizesId?: string };
+
+const { sizesId } = Astro.props as Properties;
+const schoolLabels = await activeSchoolLabels();
+const groups = [
+  {
+    category: SchoolLabelCategory.KIT,
+    heading: copy.text.labelKitsHeading,
+    label: copy.text.labelKitsPill,
+  },
+  {
+    category: SchoolLabelCategory.SINGLE,
+    heading: copy.text.labelSinglesHeading,
+    label: copy.text.labelSinglesPill,
+  },
+  {
+    category: SchoolLabelCategory.SHEET,
+    heading: copy.text.labelSheetsHeading,
+    label: copy.text.labelSheetsPill,
+  },
+  {
+    category: SchoolLabelCategory.COLLECTION,
+    heading: copy.text.labelCollectionHeading,
+    label: copy.text.labelCollectionPill,
+  },
+];
+---
+<LabelSizesSection id={sizesId} />
+{groups.map(({ category, heading, label }) => (
+  <SchoolLabelsSection
+    heading={heading}
+    icon={LabelIcon}
+    label={label}
+    schoolLabels={schoolLabels.filter((entry) => entry.category === category)}
+  />
+))}
+<PaymentSection />

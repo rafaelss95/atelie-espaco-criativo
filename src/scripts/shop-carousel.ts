@@ -20,6 +20,10 @@ export function startCarousel(shop: Shop, carousel: HTMLElement): void {
     carousel.addEventListener(name, rest, { passive: true, signal });
   }
   const timer = globalThis.setInterval(() => {
+    if (!isOnScreen(carousel)) {
+      rest();
+      return;
+    }
     const isResting = Date.now() - restedAt < REST_IN_MILLISECONDS;
     if (isResting || isHeld(carousel)) {
       return;
@@ -39,12 +43,12 @@ function easedProgress(progress: number): number {
 async function fadeTo(carousel: HTMLElement, left: number): Promise<void> {
   try {
     await carousel.animate(
-      { opacity: [1, 0] },
+      { filter: ['opacity(1)', 'opacity(0)'] },
       { duration: FADE_IN_MILLISECONDS, easing: 'ease-in' },
     ).finished;
     carousel.scrollTo({ behavior: 'instant', left });
     await carousel.animate(
-      { opacity: [0, 1] },
+      { filter: ['opacity(0)', 'opacity(1)'] },
       { duration: FADE_IN_MILLISECONDS, easing: 'ease-out' },
     ).finished;
   } catch {
@@ -55,6 +59,11 @@ async function fadeTo(carousel: HTMLElement, left: number): Promise<void> {
 function isHeld(carousel: HTMLElement): boolean {
   const isPointed = globalThis.matchMedia(POINTER_QUERY).matches && carousel.matches(':hover');
   return isPointed || carousel.matches(':focus-visible');
+}
+
+function isOnScreen(carousel: HTMLElement): boolean {
+  const { bottom, top } = carousel.getBoundingClientRect();
+  return bottom > 0 && top < globalThis.innerHeight;
 }
 
 function showNext(carousel: HTMLElement, signal: AbortSignal): void {

@@ -4,7 +4,6 @@ import {
   copy,
   productOrderWhatsApp,
   schoolLabelClass,
-  schoolLabelMaterial,
   schoolLabelPrice,
   schoolLabelSize,
   schoolLabelTheme,
@@ -14,7 +13,7 @@ import { reachableLink } from '#tests/browser/helpers/navigation';
 
 const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';
-const KIT_NAME = 'Kit 1 Básico';
+const KIT_NAME = 'Kit 1 - Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
 const THEME_NAME = 'Capivara';
 
@@ -56,13 +55,12 @@ test('every label has a page of its own with its price', async ({ page }) => {
   }
 });
 
-test('the order of a sheet carries the chosen material and size', async ({ page }) => {
-  await page.goto('/etiquetas/cartela-avulsa');
+test('the order of a sheet carries the chosen size and the price', async ({ page }) => {
+  await page.goto('/etiquetas/cartela-em-vinil');
   const main = page.getByRole('main');
-  await main.getByRole('radio', { name: 'Vinil lavável' }).check();
   await main.getByRole('radio', { name: '40 etiquetas P' }).check();
   const message = await quoteMessage(page);
-  expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 23,50'));
+  expect(message).toContain(schoolLabelPrice('R$ 23,50'));
   expect(message).toContain(schoolLabelSize('40 etiquetas P'));
 });
 
@@ -73,6 +71,22 @@ test('each label shows what comes in it, in the list and on its page', async ({ 
     for (const text of ['11 etiquetas G', '6x8 cm', 'Ideal para caderno', '1 chaveirinho']) {
       await expect(facts).toContainText(text);
     }
+  }
+});
+
+test('each kit shows an example picture and its material', async ({ page }) => {
+  await page.goto('/etiquetas');
+  for (const [name, material] of [
+    ['Kit Maternal', 'Todo em vinil lavável'],
+    [KIT_NAME, 'Papel fotográfico gloss'],
+  ] as const) {
+    const kit = page.getByRole('main').getByRole('link', { name });
+    const picture = kit.locator('[data-part="school-label-picture"]');
+    await picture.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(kit.locator('[data-part="school-label-material"]')).toContainText(material);
   }
 });
 

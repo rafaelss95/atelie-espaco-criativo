@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { boxOf } from '#tests/browser/helpers/boxes';
 
 const POLL_IN_MILLISECONDS = 50;
+const SEVERAL_SLIDES_IN_MILLISECONDS = 9000;
 const SLIDE_MINIMUM_IN_MILLISECONDS = 700;
 const slideOptions = { intervals: [POLL_IN_MILLISECONDS], timeout: 9000 };
 
@@ -31,6 +32,16 @@ test('the feedback passes on its own with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const carousel = await openFeedbacks(page);
   await expect.poll(() => scrollOf(carousel), slideOptions).toBeGreaterThan(0);
+});
+
+test('the feedback waits while it is off the screen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.clock.install();
+  await page.goto('/');
+  const carousel = page.locator('[data-part="feedback-carousel"]');
+  await expect(carousel.getByRole('article').first()).toBeAttached();
+  await page.clock.runFor(SEVERAL_SLIDES_IN_MILLISECONDS);
+  expect(await scrollOf(carousel)).toBe(0);
 });
 
 test('the feedback scrolls by hand', async ({ page }) => {

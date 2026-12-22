@@ -8,7 +8,8 @@ test('the school labels keep the prices of the catalog', async () => {
   const prices = labels.map((label) => [label.slug, schoolLabelPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
     'adesivo-de-vinil': 'A partir de R$ 7,00',
-    'cartela-avulsa': 'A partir de R$ 13,50',
+    'cartela-classica': 'R$ 13,50',
+    'cartela-em-vinil': 'R$ 23,50',
     chaveiro: 'R$ 8,00',
     'colecao-aluninhos': 'R$ 28,00',
     'kit-basico': 'R$ 32,90',
@@ -22,8 +23,8 @@ test('a choice shows its price only when it has one', async () => {
   expect(choiceText({ label: '5 unidades', priceInReais: 14 })).toBe('5 unidades R$ 14,00');
   expect(choiceText({ label: '8 etiquetas G' })).toBe('8 etiquetas G');
   const labels = await activeSchoolLabels();
-  const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
-  expect(sheet?.options.map(({ kind }) => kind)).toEqual(['material', 'size']);
+  const sheet = labels.find(({ slug }) => slug === 'cartela-classica');
+  expect(sheet?.options.map(({ kind }) => kind)).toEqual(['size']);
 });
 
 test('only a kit adds up its labels, without the keychain', async () => {
@@ -31,7 +32,8 @@ test('only a kit adds up its labels, without the keychain', async () => {
   const counts = labels.map((label) => [label.slug, stickerCount(label)]);
   expect(Object.fromEntries(counts)).toEqual({
     'adesivo-de-vinil': 0,
-    'cartela-avulsa': 0,
+    'cartela-classica': 0,
+    'cartela-em-vinil': 0,
     chaveiro: 0,
     'colecao-aluninhos': 0,
     'kit-basico': 53,
@@ -41,4 +43,20 @@ test('only a kit adds up its labels, without the keychain', async () => {
   });
   expect(itemTitle({ count: 2, title: 'chaveirinhos' })).toBe('2 chaveirinhos');
   expect(itemTitle({ title: 'Chaveiro quadrado' })).toBe('Chaveiro quadrado');
+});
+
+test('a label without a known material leaves it out', async () => {
+  const labels = await activeSchoolLabels();
+  const materials = labels.map((label) => [label.slug, label.material]);
+  expect(Object.fromEntries(materials)).toEqual({
+    'adesivo-de-vinil': 'Vinil lavável',
+    'cartela-classica': 'Papel fotográfico gloss',
+    'cartela-em-vinil': 'Vinil lavável',
+    chaveiro: null,
+    'colecao-aluninhos': null,
+    'kit-basico': 'Papel fotográfico gloss',
+    'kit-completo': 'Papel fotográfico gloss',
+    'kit-ideal': 'Papel fotográfico gloss',
+    'kit-maternal': 'Todo em vinil lavável',
+  });
 });

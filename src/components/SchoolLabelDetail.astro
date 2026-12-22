@@ -29,10 +29,18 @@ const { label } = Astro.props as Properties;
     {label.name}
   </h1>
   <p class="school-label-detail-description">{label.description}</p>
-  <Price amount={schoolLabelPrice(label)} isEmphasized />
+  <p>
+    {label.priceLabel}
+    <Price amount={schoolLabelPrice(label)} isEmphasized />
+  </p>
   <div class="school-label-detail-layout">
     <div class="school-label-detail-facts">
-      <SchoolLabelFacts heading={label.itemsHeading} label={label} />
+      <SchoolLabelFacts
+        heading={label.itemsHeading}
+        isFirst
+        label={label}
+        pictureSizes="(width > 60rem) 36rem, 100vw"
+      />
     </div>
     <SchoolLabelForm label={label} />
   </div>

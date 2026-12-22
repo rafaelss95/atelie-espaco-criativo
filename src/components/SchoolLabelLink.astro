@@ -1,19 +1,38 @@
 ---
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
 import { schoolLabelPrice } from '#source/school-label-price.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
+const pictureSizes = {
+  [SchoolLabelCategory.COLLECTION]: '(width > 60rem) 44rem, 100vw',
+  [SchoolLabelCategory.KIT]: '(width > 60rem) 18rem, 100vw',
+  [SchoolLabelCategory.SHEET]: '(width > 60rem) 36rem, 100vw',
+  [SchoolLabelCategory.SINGLE]: '(width > 60rem) 36rem, 100vw',
+} as const satisfies Record<SchoolLabelCategory, string>;
 ---
 <a
   class="lift school-label-link"
   data-part="school-label-link"
   href={schoolLabelPath(label.slug)}
 >
-  <SchoolLabelFacts heading={label.name} label={label} />
+  <SchoolLabelFacts
+    heading={label.name}
+    label={label}
+    pictureSizes={pictureSizes[label.category]}
+  >
+    <span class="school-label-link-description">{label.description}</span>
+    {label.category === SchoolLabelCategory.COLLECTION && (
+      <strong class="school-label-link-steps">{label.itemsHeading}</strong>
+    )}
+  </SchoolLabelFacts>
+  {label.priceLabel != null && (
+    <span class="school-label-link-lead">{label.priceLabel}</span>
+  )}
   <span class="school-label-link-price">{schoolLabelPrice(label)}</span>
 </a>
 <style>
@@ -30,11 +49,31 @@ const { label } = Astro.props as Properties;
     overflow: hidden;
   }
 
+  .school-label-link-description {
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-snug);
+    padding: var(--space-8) var(--space-12);
+    text-align: center;
+  }
+
+  .school-label-link-lead {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    padding: 0 var(--space-8);
+    text-align: center;
+  }
+
   .school-label-link-price {
     color: var(--color-accent);
     font-size: var(--font-size-22);
     font-weight: 900;
-    padding: 0 var(--space-8) var(--space-12);
+    padding: 0 var(--space-8) var(--space-8);
+    text-align: center;
+  }
+
+  .school-label-link-steps {
+    padding: var(--space-4) var(--space-12) 0;
     text-align: center;
   }
 

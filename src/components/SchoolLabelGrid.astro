@@ -19,7 +19,7 @@ const { schoolLabels } = Astro.props as Properties;
     gap: var(--space-16);
 
     @media (--screen-from-60) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     }
 
     @media (--screen-up-to-60) {

@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import sampleLabelSmall from '#assets/sample-label-small.webp';
+import sampleLabel from '#assets/sample-label.webp';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import StitchedWave from '#components/StitchedWave.astro';
@@ -6,6 +9,9 @@ import RulerIcon from '#components/RulerIcon.astro';
 import { copy } from '#source/copy.ts';
 import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
 
+type Properties = { id?: string };
+
+const { id } = Astro.props as Properties;
 const facts = [
   copy.text.labelFactPersonalized,
   copy.text.labelFactThemes,
@@ -13,45 +19,65 @@ const facts = [
   copy.text.labelFactKeychain,
 ];
 const sizes = [
-  ['P', '2x5 cm', copy.text.labelSizeSmallUse],
-  ['M', '3x5 cm', copy.text.labelSizeMediumUse],
-  ['G', '6x8 cm', copy.text.labelSizeLargeUse],
+  {
+    mark: 'P',
+    picture: sampleLabelSmall,
+    size: '2x5 cm',
+    use: copy.text.labelSizeSmallUse,
+  },
+  {
+    mark: 'M',
+    picture: sampleLabel,
+    size: '3x5 cm',
+    use: copy.text.labelSizeMediumUse,
+  },
+  {
+    mark: 'G',
+    picture: sampleLabel,
+    size: '6x8 cm',
+    use: copy.text.labelSizeLargeUse,
+  },
 ];
 ---
-<Section id="tamanhos">
+<Section ariaLabel={copy.text.labelFactsHeading} id={id}>
   <StitchedWave tone={StitchedWaveTone.TEAL} />
   <SectionHeading
-    heading={copy.text.labelSizesHeading}
+    heading={copy.text.labelFactsHeading}
     icon={RulerIcon}
-    label={copy.text.labelFactsHeading}
+    label={copy.text.labelSizesNavigationLabel}
   />
   <div class="label-sizes-section-layout">
-    <ul class="label-sizes-section-list">
-      {sizes.map(([mark, size, use]) => (
-        <li class="label-sizes-section-item">
-          <span class="label-sizes-section-frame">
-            <span
-              aria-hidden="true"
-              class="label-sizes-section-swatch"
-              data-mark={mark}
-            >
-              {mark}
-            </span>
-          </span>
-          <span>
-            <strong class="label-sizes-section-size">
-              {mark} ({size})
-            </strong>
-            {use}
-          </span>
-        </li>
-      ))}
-    </ul>
     <div class="label-sizes-section-facts">
-      <p class="label-sizes-section-lead">{copy.text.faqMaterialAnswer}</p>
+      <p class="label-sizes-section-lead">{copy.text.labelFactMaterial}</p>
       <ul class="label-sizes-section-fact-list">
         {facts.map((fact) => (
           <li>{fact}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="label-sizes-section-panel">
+      <h3 class="label-sizes-section-title">{copy.text.labelSizesHeading}</h3>
+      <ul class="label-sizes-section-list">
+        {sizes.map(({ mark, picture, size, use }) => (
+          <li class="label-sizes-section-item">
+            <span class="label-sizes-section-frame">
+              <Image
+                alt={copy.text.sampleLabelImageAlt}
+                class="label-sizes-section-sample"
+                data-mark={mark}
+                loading="lazy"
+                sizes="8rem"
+                src={picture}
+                widths={[256]}
+              />
+            </span>
+            <span>
+              <strong class="label-sizes-section-size">
+                {mark} ({size})
+              </strong>
+              {use}
+            </span>
+          </li>
         ))}
       </ul>
     </div>
@@ -107,6 +133,11 @@ const sizes = [
   }
 
   .label-sizes-section-list {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .label-sizes-section-panel {
     align-content: center;
     background: var(--color-surface);
     border: 0.1875rem solid var(--label-tone-teal);
@@ -116,40 +147,36 @@ const sizes = [
     padding: var(--space-20);
   }
 
+  .label-sizes-section-sample {
+    border-radius: var(--radius-6);
+    display: block;
+    height: auto;
+  }
+
+  .label-sizes-section-sample[data-mark='G'] {
+    width: 8rem;
+  }
+
+  .label-sizes-section-sample[data-mark='M'] {
+    width: 5rem;
+  }
+
+  .label-sizes-section-sample[data-mark='P'] {
+    width: 5rem;
+  }
+
   .label-sizes-section-size {
     color: var(--color-accent);
     display: block;
     font-weight: 900;
   }
 
-  .label-sizes-section-swatch {
-    align-items: center;
-    border: 0.125rem dashed var(--color-fixed-white);
-    border-radius: var(--radius-8);
-    color: var(--label-tone-ink);
-    display: flex;
+  .label-sizes-section-title {
+    color: var(--color-heading);
     font-family: var(--font-display);
-    font-size: var(--font-size-22);
+    font-size: var(--font-size-26);
     font-weight: 900;
-    justify-content: center;
     line-height: var(--line-height-flat);
-  }
-
-  .label-sizes-section-swatch[data-mark='G'] {
-    background: var(--label-tone-pink);
-    height: 6rem;
-    width: 8rem;
-  }
-
-  .label-sizes-section-swatch[data-mark='M'] {
-    background: var(--label-tone-yellow);
-    height: 3rem;
-    width: 5rem;
-  }
-
-  .label-sizes-section-swatch[data-mark='P'] {
-    background: var(--label-tone-teal);
-    height: 2rem;
-    width: 5rem;
+    text-transform: uppercase;
   }
 </style>

@@ -2,13 +2,9 @@
 import BackLink from '#components/BackLink.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import Pill from '#components/Pill.astro';
-import SchoolLabelGrid from '#components/SchoolLabelGrid.astro';
 import StitchedWave from '#components/StitchedWave.astro';
 import { copy } from '#source/copy.ts';
 import { StitchedWaveTone } from '#source/stitched-wave-tone.ts';
-import { activeSchoolLabels } from '#source/school-labels.ts';
-
-const schoolLabels = await activeSchoolLabels();
 ---
 <section class="school-label-gallery">
   <StitchedWave tone={StitchedWaveTone.PINK} />
@@ -20,17 +16,13 @@ const schoolLabels = await activeSchoolLabels();
   <p class="school-label-gallery-description">
     {copy.text.schoolLabelsDescription}
   </p>
-  <p class="school-label-gallery-description">
-    {copy.text.schoolLabelsMaterialHint}
-  </p>
-  <SchoolLabelGrid schoolLabels={schoolLabels} />
 </section>
 <style>
   .school-label-gallery {
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
-    padding: var(--space-120) 0 var(--space-48);
+    padding: var(--space-120) 0 var(--space-24);
     position: relative;
   }
 

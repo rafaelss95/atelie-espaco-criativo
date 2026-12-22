@@ -1,13 +1,15 @@
 import type { SchoolLabel, SchoolLabelItem } from '#source/school-labels.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
 
+const categoriesWithTotal = new Set([SchoolLabelCategory.KIT]);
 const stickerMarks = new Set(['G', 'M', 'P']);
 
 export function itemTitle({ count, title }: SchoolLabelItem): string {
   return count == null ? title : `${count} ${title}`;
 }
 
-export function stickerCount({ items, options }: SchoolLabel): number {
-  if (options.length > 0) {
+export function stickerCount({ category, items }: SchoolLabel): number {
+  if (!categoriesWithTotal.has(category)) {
     return 0;
   }
   let total = 0;

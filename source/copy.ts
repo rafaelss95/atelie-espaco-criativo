@@ -121,16 +121,22 @@ export const copy = {
     instagramLabel: 'Instagram',
     invalidCouponMessage: 'Cupom inválido',
     kitPreviewLabel: 'Prévia do kit',
+    labelCollectionHeading: 'Coleção Aluninhos',
+    labelCollectionPill: 'Mascotinho',
     labelFactKeychain:
-      'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila.',
+      'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila do seu filho(a).',
+    labelFactMaterial:
+      'Adesivos em papel fotográfico gloss, ideal para itens que não são laváveis! Alta durabilidade e resistência.',
     labelFactOneName: 'Um nome e um tema por kit.',
     labelFactPersonalized: 'Adesivos personalizados com nome, sobrenome e turma.',
     labelFactThemes: 'Fazemos em todos os temas.',
     labelFactsHeading: 'Mais informações',
     labelKitsHeading: 'Nossos kits',
     labelKitsPill: 'Kits',
-    labelSinglesHeading: 'Avulsos e mascotinho',
-    labelSinglesPill: 'Sem kit',
+    labelSheetsHeading: 'Cartelas avulsas',
+    labelSheetsPill: 'Cartelas',
+    labelSinglesHeading: 'Adesivo vinil e chaveiros avulsos',
+    labelSinglesPill: 'Avulsos',
     labelSizeLargeUse: 'Ideal para caderno, livro, pasta plástica.',
     labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
     labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
@@ -152,6 +158,8 @@ export const copy = {
     openCartAriaLabel: 'Carrinho',
     openMenuAriaLabel: 'Abrir menu',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
+    paymentHeading: 'Pagamento',
+    paymentShippingNote: 'Enviamos para todo o Brasil.',
     personalizationPreviewPlaceholderAge: 'Idade',
     personalizationPreviewPlaceholderName: 'Nome',
     pieceQuantityLabel: 'Quantidade de peças',
@@ -179,9 +187,9 @@ export const copy = {
     productTemplateTitle: 'Produtos personalizados para festas | Ateliê Espaço Criativo',
     quickOrderWhatsAppGreeting:
       'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.',
+    sampleLabelImageAlt: 'Exemplo de etiqueta com o nome Helena, 3ª série A, e desenho de capivara',
     schoolClassLabel: 'Turma',
     schoolClassPlaceholder: 'Ex.: Jardim',
-    schoolLabelMaterialLabel: 'Material',
     schoolLabelQuantityLabel: 'Quantidade',
     schoolLabelQuoteButton: 'Pedir etiquetas no WhatsApp',
     schoolLabelSizeLabel: 'Tamanho',
@@ -192,8 +200,6 @@ export const copy = {
       'Adesivos personalizados com nome, sobrenome e turma. Fazemos em todos os temas, e todo kit vem com chaveiro personalizado.',
     schoolLabelsHeading: 'Etiquetas escolares',
     schoolLabelsLink: 'Ver etiquetas',
-    schoolLabelsMaterialHint:
-      'O papel fotográfico gloss é ideal para itens que não são laváveis. Para itens laváveis, escolha o vinil. Cada kit leva um nome e um tema.',
     schoolLabelsNavigationLabel: 'Etiquetas',
     schoolLabelsPill: 'Volta às aulas',
     shippingNationwideSuffix: ' • Envio para todo o Brasil',
@@ -321,10 +327,6 @@ export function productOrderWhatsApp(product: string): string {
 
 export function schoolLabelClass(value: string): string {
   return `Turma: ${value}`;
-}
-
-export function schoolLabelMaterial(value: string): string {
-  return `Material: ${value}`;
 }
 
 export function schoolLabelPageTitle(name: string): string {

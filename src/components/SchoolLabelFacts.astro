@@ -1,12 +1,23 @@
 ---
 import type { SchoolLabel } from '#source/school-labels.ts';
+import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import { schoolLabelStickerCount } from '#source/copy.ts';
 import { choiceText } from '#source/school-label-price.ts';
 import { itemTitle, stickerCount } from '#source/school-label-count.ts';
 
-type Properties = { heading: string; label: SchoolLabel };
+type Properties = {
+  heading: string;
+  isFirst?: boolean;
+  label: SchoolLabel;
+  pictureSizes: string;
+};
 
-const { heading, label } = Astro.props as Properties;
+const {
+  heading,
+  isFirst = false,
+  label,
+  pictureSizes,
+} = Astro.props as Properties;
 const pricedChoices = label.options.flatMap(({ choices }) =>
   choices.filter(({ priceInReais }) => priceInReais != null),
 );
@@ -18,6 +29,16 @@ const total = stickerCount(label);
   data-tone={label.tone}
 >
   <strong class="school-label-facts-heading">{heading}</strong>
+  <div class="school-label-facts-picture">
+    <SchoolLabelPicture isFirst={isFirst} label={label} sizes={pictureSizes} />
+  </div>
+  <slot />
+  {label.material != null && (
+    <p class="school-label-facts-material" data-part="school-label-material">
+      <strong>{label.material}</strong>
+      {label.materialUse != null && <span>{label.materialUse}</span>}
+    </p>
+  )}
   <ul class="school-label-facts-list">
     {label.items.map((item) => (
       <li class="school-label-facts-item">
@@ -63,7 +84,10 @@ const total = stickerCount(label);
   }
 
   .school-label-facts-copy {
-    display: grid;
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-8);
     min-width: 0;
   }
 
@@ -96,8 +120,8 @@ const total = stickerCount(label);
     align-content: start;
     display: grid;
     flex: 1;
-    gap: var(--space-12);
-    padding: var(--space-12);
+    gap: var(--space-8);
+    padding: var(--space-10) var(--space-12);
   }
 
   .school-label-facts-mark {
@@ -136,6 +160,21 @@ const total = stickerCount(label);
     width: 2rem;
   }
 
+  .school-label-facts-material {
+    background: var(--color-surface-rose);
+    display: grid;
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-snug);
+    padding: var(--space-8) var(--space-12);
+    text-align: center;
+  }
+
+  .school-label-facts-picture {
+    margin-inline: auto;
+    max-width: 44rem;
+    width: 100%;
+  }
+
   .school-label-facts-prices {
     border-top: 0.125rem dashed var(--label-tone);
     display: grid;
@@ -159,7 +198,7 @@ const total = stickerCount(label);
   .school-label-facts-total {
     color: var(--color-text);
     font-weight: 900;
-    padding: 0 var(--space-12) var(--space-8);
+    padding: 0 var(--space-12) var(--space-4);
     text-align: center;
   }
 
@@ -167,6 +206,7 @@ const total = stickerCount(label);
     color: var(--color-text-muted);
     font-size: var(--font-size-13);
     font-weight: 600;
+    width: 100%;
   }
 
   .school-label-facts[data-tone='pink'] {
