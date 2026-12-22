@@ -8,6 +8,7 @@ import { settle } from '#tests/browser/helpers/motion';
 
 const SLIDE_STEP_IN_MILLISECONDS = 30;
 const SLIDE_TOLERANCE_IN_PIXELS = 2;
+const emptyMeasure: SlideMeasure = { distances: [], sliders: [], startTimes: [] };
 const outsidePoint = { left: 12, top: 140 };
 const slideMomentsInMilliseconds = [...Array.from({ length: 15 }).keys()].map(
   (index) => index * SLIDE_STEP_IN_MILLISECONDS,
@@ -56,11 +57,13 @@ test('the side button rides the panel while it opens and closes @mouse', async (
 });
 
 async function expectSteadySlide(page: Page, start: () => Promise<void>): Promise<void> {
-  const edge = page.locator('[data-part="cart-edge"]');
-  const [{ distances, sliders, startTimes }] = await Promise.all([
-    edge.evaluate(measureSlide, slideMomentsInMilliseconds),
-    start(),
-  ]);
+  const watch = await page
+    .locator('[data-part="cart-edge"]')
+    .evaluateHandle(watchSlide, slideMomentsInMilliseconds);
+  await start();
+  await page.waitForFunction(({ measure }) => measure != null, watch);
+  const { measure } = await watch.jsonValue();
+  const { distances, sliders, startTimes } = measure ?? emptyMeasure;
   const [buttonStartTime, panelStartTime] = startTimes;
   expect(sliders).toEqual(['button', 'panel']);
   expect(startTimes).toEqual([expect.any(Number), expect.any(Number)]);
@@ -70,10 +73,15 @@ async function expectSteadySlide(page: Page, start: () => Promise<void>): Promis
   );
 }
 
-async function measureSlide(edge: Element, moments: ReadonlyArray<number>): Promise<SlideMeasure> {
+function watchSlide(edge: Element, moments: ReadonlyArray<number>): SlideWatch {
   const panel = document.querySelector('[data-part="cart-dialog"]') ?? edge;
-  const currentSlides = (): Animation[] =>
-    [edge, panel].flatMap((element) =>
+  const watch: SlideWatch = { measure: null };
+  const measureSlide = (event: Event): void => {
+    if (!(event instanceof TransitionEvent) || event.propertyName !== 'transform') {
+      return;
+    }
+    edge.removeEventListener('transitionrun', measureSlide);
+    const slides = [edge, panel].flatMap((element) =>
       element
         .getAnimations()
         .filter(
@@ -81,35 +89,28 @@ async function measureSlide(edge: Element, moments: ReadonlyArray<number>): Prom
             animation instanceof CSSTransition && animation.transitionProperty === 'transform',
         ),
     );
-  if (currentSlides().length === 0) {
-    await new Promise<void>((resolve) => {
-      const finish = (event: Event): void => {
-        if (event instanceof TransitionEvent && event.propertyName === 'transform') {
-          edge.removeEventListener('transitionrun', finish);
-          resolve();
-        }
-      };
-      edge.addEventListener('transitionrun', finish);
-    });
-  }
-  const slides = currentSlides();
-  const startTimes = slides.map((slide) => slide.startTime);
-  for (const slide of slides) {
-    slide.pause();
-  }
-  const distances = moments.map((moment) => {
+    const startTimes = slides.map((slide) => slide.startTime);
     for (const slide of slides) {
-      slide.currentTime = moment;
+      slide.pause();
     }
-    return panel.getBoundingClientRect().left - edge.getBoundingClientRect().right;
-  });
-  for (const [index, slide] of slides.entries()) {
-    slide.startTime = startTimes[index] ?? null;
-  }
-  const sliders = slides.map(({ effect }) =>
-    effect instanceof KeyframeEffect && effect.target === edge ? 'button' : 'panel',
-  );
-  return { distances, sliders, startTimes };
+    const distances = moments.map((moment) => {
+      for (const slide of slides) {
+        slide.currentTime = moment;
+      }
+      return panel.getBoundingClientRect().left - edge.getBoundingClientRect().right;
+    });
+    for (const [index, slide] of slides.entries()) {
+      slide.startTime = startTimes[index] ?? null;
+    }
+    const sliders = slides.map(({ effect }) =>
+      effect instanceof KeyframeEffect && effect.target === edge ? 'button' : 'panel',
+    );
+    watch.measure = { distances, sliders, startTimes };
+  };
+  edge.addEventListener('transitionrun', measureSlide);
+  return watch;
 }
 
 type SlideMeasure = { distances: number[]; sliders: string[]; startTimes: (CSSNumberish | null)[] };
+
+type SlideWatch = { measure: SlideMeasure | null };
