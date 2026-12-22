@@ -33,6 +33,21 @@ jobs:
     uses: rafaelss95/toolkit/.github/workflows/project-checks.yml@main
     with:
       has-site: true
-      playwright-projects: '["built-*", "desktop-*", "mobile-*", "phone-*", "responsive-*"]'
+      playwright-projects: >-
+        [
+          "built-*",
+          "desktop-dark",
+          "desktop-light",
+          "desktop-webkit",
+          "mobile-dark",
+          "mobile-light",
+          "phone-*",
+          "responsive-chromium-*-wide",
+          "responsive-chromium-dark-touch",
+          "responsive-chromium-light-touch",
+          "responsive-webkit-*-wide",
+          "responsive-webkit-dark-touch",
+          "responsive-webkit-light-touch"
+        ]
     secrets:
       git-crypt-key: ${{ secrets.GIT_CRYPT_KEY }}

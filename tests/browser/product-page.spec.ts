@@ -104,12 +104,14 @@ test('a long name stays inside its label', async ({ page }) => {
   await page.getByLabel(copy.text.ageLabel).fill('3');
   const art = page.locator('[data-part="product-art-live"]');
   await expect(art.locator('[data-part="product-art-name"]')).toContainText('Ana');
-  const label = await boxOf(art.locator('[data-part="product-art-card"]'));
-  const name = await boxOf(art.locator('[data-part="product-art-name"]'));
-  expect(name.x).toBeGreaterThanOrEqual(label.x - ALIGNMENT_TOLERANCE_IN_PIXELS);
-  expect(name.x + name.width).toBeLessThanOrEqual(
-    label.x + label.width + ALIGNMENT_TOLERANCE_IN_PIXELS,
-  );
+  await expect(async () => {
+    const label = await boxOf(art.locator('[data-part="product-art-card"]'));
+    const name = await boxOf(art.locator('[data-part="product-art-name"]'));
+    expect(name.x).toBeGreaterThanOrEqual(label.x - ALIGNMENT_TOLERANCE_IN_PIXELS);
+    expect(name.x + name.width).toBeLessThanOrEqual(
+      label.x + label.width + ALIGNMENT_TOLERANCE_IN_PIXELS,
+    );
+  }).toPass();
 });
 
 test('the arrows of the preview sit at the middle of the picture', async ({ page }) => {

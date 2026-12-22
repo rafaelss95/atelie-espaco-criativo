@@ -13,31 +13,39 @@ import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { isPhone, sizeName } from '#tests/browser/helpers/viewports';
 
+const CATALOG_LANDMARK = 'main:has([data-filter] ~ [data-filter]) [data-part="product-card"]';
 const EDGE_TOLERANCE_IN_PIXELS = 2;
+const PAGE_LANDMARK = 'h1';
+const PRODUCT_LANDMARK = '[data-part="product-art-live"]';
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const TARGET_SIZE_IN_PIXELS = 44;
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const pages = [
-  { name: 'home', path: '/' },
-  { name: 'missing', path: '/404.html' },
-  { name: 'catalog', path: '/catalogo' },
-  { name: 'school-labels', path: '/etiquetas' },
-  { name: 'basic-kit', path: '/etiquetas/kit-basico' },
-  { name: 'baptism-box', path: '/produtos/caixa-padrinhos-batizado' },
-  { name: 'small-boxes', path: '/produtos/caixinhas' },
-  { name: 'boy-table', path: '/produtos/combo-mesa-meninos' },
-  { name: 'filters', path: '/produtos/filtros-instagram' },
-  { name: 'reveal', path: '/produtos/kit-cha-revelacao' },
-  { name: 'cinema', path: '/produtos/kit-cineminha' },
-  { name: 'bucket', path: '/produtos/kit-diversao-balde' },
-  { name: 'adventure', path: '/produtos/kit-festa-aventura-meninos' },
-  { name: 'luxury', path: '/produtos/kit-festa-luxo-meninas' },
-  { name: 'baptism-favors', path: '/produtos/kit-lembrancinhas-batizado' },
-  { name: 'easy-kit', path: '/produtos/kit-montagem-facil' },
-  { name: 'bags', path: '/produtos/kit-sacolinhas-meninas' },
-  { name: 'board', path: '/produtos/lousa-magica' },
-  { name: 'ziplock', path: '/produtos/saquinho-ziplock' },
-  { name: 'super-kit', path: '/produtos/super-kit-festa' },
-  { name: 'tube', path: '/produtos/tubete' },
+  { landmark: PAGE_LANDMARK, name: 'home', path: '/' },
+  { landmark: PAGE_LANDMARK, name: 'missing', path: '/404.html' },
+  { landmark: CATALOG_LANDMARK, name: 'catalog', path: '/catalogo' },
+  { landmark: PAGE_LANDMARK, name: 'school-labels', path: '/etiquetas' },
+  { landmark: PAGE_LANDMARK, name: 'basic-kit', path: '/etiquetas/kit-basico' },
+  { landmark: PRODUCT_LANDMARK, name: 'baptism-box', path: '/produtos/caixa-padrinhos-batizado' },
+  { landmark: PRODUCT_LANDMARK, name: 'small-boxes', path: '/produtos/caixinhas' },
+  { landmark: PRODUCT_LANDMARK, name: 'boy-table', path: '/produtos/combo-mesa-meninos' },
+  { landmark: PRODUCT_LANDMARK, name: 'filters', path: '/produtos/filtros-instagram' },
+  { landmark: PRODUCT_LANDMARK, name: 'reveal', path: '/produtos/kit-cha-revelacao' },
+  { landmark: PRODUCT_LANDMARK, name: 'cinema', path: '/produtos/kit-cineminha' },
+  { landmark: PRODUCT_LANDMARK, name: 'bucket', path: '/produtos/kit-diversao-balde' },
+  { landmark: PRODUCT_LANDMARK, name: 'adventure', path: '/produtos/kit-festa-aventura-meninos' },
+  { landmark: PRODUCT_LANDMARK, name: 'luxury', path: '/produtos/kit-festa-luxo-meninas' },
+  {
+    landmark: PRODUCT_LANDMARK,
+    name: 'baptism-favors',
+    path: '/produtos/kit-lembrancinhas-batizado',
+  },
+  { landmark: PRODUCT_LANDMARK, name: 'easy-kit', path: '/produtos/kit-montagem-facil' },
+  { landmark: PRODUCT_LANDMARK, name: 'bags', path: '/produtos/kit-sacolinhas-meninas' },
+  { landmark: PRODUCT_LANDMARK, name: 'board', path: '/produtos/lousa-magica' },
+  { landmark: PRODUCT_LANDMARK, name: 'ziplock', path: '/produtos/saquinho-ziplock' },
+  { landmark: PRODUCT_LANDMARK, name: 'super-kit', path: '/produtos/super-kit-festa' },
+  { landmark: PRODUCT_LANDMARK, name: 'tube', path: '/produtos/tubete' },
 ];
 const phoneSizes = [
   { height: 640, width: 320 },
@@ -117,8 +125,15 @@ test('a tooltip names an icon under the pointer @responsive @mouse', async ({ pa
 test('the pages match their pictures @pictures', async ({ page }, information) => {
   const size = isPhone(information) ? picturedPhone : picturedDesktop;
   await page.setViewportSize(size);
-  for (const { name, path } of pages) {
+  await page.route('**/assets/products/*.svg', async (route) => {
+    const response = await route.fetch();
+    const drawing = await response.text();
+    await route.fulfill({ body: drawing.replaceAll(REDUCED_MOTION_QUERY, 'all'), response });
+  });
+  for (const { landmark, name, path } of pages) {
     await page.goto(path);
+    await expect(page.locator('body')).toHaveAttribute('data-shop-ready', 'true');
+    await expect(page.locator(landmark).first()).toBeVisible();
     await expect(page).toHaveScreenshot(`${name}-${sizeName(size)}.png`);
   }
 });

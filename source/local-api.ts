@@ -17,13 +17,9 @@ export async function answerWithLocalApi(
     return url;
   }
   const hasBody = method !== 'GET' && method !== 'HEAD';
-  const response = await worker.fetch(
-    new Request(new URL(url, 'http://localhost'), {
-      body: hasBody ? await bodyOf(message) : null,
-      method,
-    }),
-    localEnvironment(),
-  );
+  const address = new URL(url, localOrigin(message));
+  const request = new Request(address, { body: hasBody ? await bodyOf(message) : null, method });
+  const response = await worker.fetch(request, localEnvironment());
   serverResponse.writeHead(response.status, Object.fromEntries(response.headers));
   serverResponse.end(await response.text());
   return url;
@@ -43,6 +39,11 @@ async function bodyOf(message: AsyncIterable<Uint8Array>): Promise<Uint8Array<Ar
     chunks.push(chunk);
   }
   return Buffer.concat(chunks);
+}
+
+function localOrigin(message: IncomingMessage): string {
+  const host = message.headers.host ?? 'localhost';
+  return `http://${host}`;
 }
 
 function localEnvironment(): WorkerEnvironment {

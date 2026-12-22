@@ -34,14 +34,7 @@ export function startFloats(shop: Shop): void {
     { passive: true, signal },
   );
   globalThis.addEventListener('resize', place, { signal });
-  const contentSize = new ResizeObserver(() => {
-    if (!signal.aborted) {
-      place();
-    }
-  });
-  for (const content of [findParts('footer', HTMLElement), [...(main?.children ?? [])]].flat()) {
-    contentSize.observe(content);
-  }
+  watchContentSize(shop, main, place);
   toTop?.addEventListener(
     'click',
     (event) => {
@@ -122,4 +115,32 @@ function syncFloatHeight(): void {
   const tail =
     (floatHeight > 0 ? floatHeight : FALLBACK_FLOAT_HEIGHT_IN_PIXELS) + SCROLL_TAIL_GAP_IN_PIXELS;
   document.documentElement.style.setProperty('--float-chrome-height', remLength(tail));
+}
+
+function watchContentSize(
+  { elements, signal }: Shop,
+  main: HTMLElement | null,
+  place: () => void,
+): void {
+  const contentObserver = new ResizeObserver(() => {
+    const isCartOpen = Object.hasOwn(document.documentElement.dataset, 'cartLock');
+    if (!isCartOpen) {
+      place();
+    }
+  });
+  const sections = [
+    [elements.cartPanel],
+    findParts('footer', HTMLElement),
+    [...(main?.children ?? [])],
+  ].flat();
+  for (const section of sections) {
+    contentObserver.observe(section);
+    signal.addEventListener(
+      'abort',
+      () => {
+        contentObserver.unobserve(section);
+      },
+      { once: true },
+    );
+  }
 }

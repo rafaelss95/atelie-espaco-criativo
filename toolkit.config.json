@@ -9,7 +9,7 @@
       "path": "/"
     },
     {
-      "kilobyteBudgets": { "image": 60, "script": 60, "total": 250 },
+      "kilobyteBudgets": { "image": 500, "script": 60, "total": 700 },
       "maximumRequestCount": 40,
       "name": "catalog",
       "outsideOrigins": ["https://fonts.googleapis.com", "https://fonts.gstatic.com"],

@@ -4,12 +4,15 @@ import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
 import { answerWithLocalApi } from '#source/local-api.ts';
 
+const CATALOG_PATTERN = String.raw`^/catalogo(?:\?.*)?$`;
 const CUSTOM_MEDIA_PATTERN = /@custom-media (?<params>[^;]+);/gu;
 const LOCAL_ADDRESS = 'http://localhost';
 const PRODUCT_PAGES_PATH = '/produtos/';
 const TEMPLATE_PATH = '/produtos/_modelo';
 const localAnswers = {
   '/api': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
+  '/sitemap.xml': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
+  [CATALOG_PATTERN]: { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
   [PRODUCT_PAGES_PATH]: {
     bypass: ({ url = '/' }: IncomingMessage) => templateAddress(url),
     target: LOCAL_ADDRESS,
