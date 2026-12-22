@@ -52,7 +52,7 @@ test('a label without a known material leaves it out', async () => {
     'adesivo-de-vinil': 'Vinil lavável',
     'cartela-classica': 'Papel fotográfico gloss',
     'cartela-em-vinil': 'Vinil lavável',
-    chaveiro: null,
+    chaveiro: 'Acrílico',
     'colecao-aluninhos': null,
     'kit-basico': 'Papel fotográfico gloss',
     'kit-completo': 'Papel fotográfico gloss',
