@@ -28,7 +28,9 @@ const sectionLinks = [
 ];
 
 for (const path of ['/catalogo', '/produtos/tubete']) {
-  test(`the questions link of ${path} reaches the questions of the home page`, async ({ page }) => {
+  test(`the questions link of ${path} reaches the questions of the home page @no-tablet`, async ({
+    page,
+  }) => {
     await page.goto(path);
     const link = await reachableLink(page, faqLink.label);
     await expect(link).toHaveAttribute('href', `/#${faqLink.part}`);
@@ -39,7 +41,9 @@ for (const path of ['/catalogo', '/produtos/tubete']) {
 }
 
 for (const section of sectionLinks) {
-  test(`the link to ${section.part} works from the end of the page`, async ({ page }) => {
+  test(`the link to ${section.part} works from the end of the page @no-tablet`, async ({
+    page,
+  }) => {
     await page.goto('/');
     await scrollToEnd(page);
     const link = await reachableLink(page, section.label);

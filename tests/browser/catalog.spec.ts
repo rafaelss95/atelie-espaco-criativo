@@ -5,7 +5,7 @@ import { boxesOf, boxOf, overlappingPairs } from '#tests/browser/helpers/boxes';
 import { TRANSPARENT } from '#tests/browser/helpers/colors';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { LUXURY_KIT_PATH, productRecord } from '#tests/browser/helpers/products';
-import { projectTheme, saveTheme, tokenColor } from '#tests/browser/helpers/themes';
+import { saveTheme, themeOf, tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
   laptopViewport,
@@ -63,9 +63,10 @@ test('the cards of the catalog stay apart', async ({ page }) => {
 
 for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport, desktopViewport]) {
   test(`the filters stay below the header while the page scrolls at ${sizeName(size)}`, async ({
+    colorScheme,
     page,
-  }, information) => {
-    await saveTheme(page, projectTheme(information));
+  }) => {
+    await saveTheme(page, themeOf(colorScheme));
     await page.setViewportSize(size);
     await page.goto('/catalogo');
     const filters = page.getByRole('tablist');

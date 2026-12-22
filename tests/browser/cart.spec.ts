@@ -25,7 +25,9 @@ test('the cart opens and closes on the home page', async ({ page }) => {
   await closeCart(page);
 });
 
-test('the side button opens the cart on a wide screen', async ({ page }, information) => {
+test('the side button opens the cart on a wide screen @no-tablet', async ({
+  page,
+}, information) => {
   await page.goto('/catalogo');
   const button = sideCartButton(page);
   if (isPhone(information)) {
@@ -90,6 +92,7 @@ test('the badge keeps its size while the count changes', async ({ page }) => {
   await expect(badge).toHaveText('1');
   await openCart(page);
   await closeCart(page);
+  await expect(page.locator('[data-cart-fly]')).toHaveCount(0);
   await settle(cartOpener(page));
   const size = await badge.boundingBox();
   await addToCart(page);

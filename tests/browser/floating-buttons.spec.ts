@@ -25,9 +25,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('the floating buttons stay apart, low, and large enough to tap @mobile-layout', async ({
-  page,
-}) => {
+test('the floating buttons stay apart, low, and large enough to tap @safari', async ({ page }) => {
   await showTopButton(page);
   const boxes = await floatingBoxes(page);
   const { height } = await screenOf(page);
@@ -44,7 +42,9 @@ test('the floating buttons stay apart, low, and large enough to tap @mobile-layo
   }
 });
 
-test('the side button stays centered on the right edge', async ({ page }, information) => {
+test('the side button stays centered on the right edge @no-tablet', async ({
+  page,
+}, information) => {
   const button = sideCartButton(page);
   if (isPhone(information)) {
     await expect(button).toBeHidden();
@@ -58,7 +58,7 @@ test('the side button stays centered on the right edge', async ({ page }, inform
   expect(box.x + box.width).toBe(screen.width);
 });
 
-test('WhatsApp floats with a label on wide screens and stays in the header on phones', async ({
+test('WhatsApp floats with a label on wide screens and stays in the header on phones @no-tablet', async ({
   page,
 }, information) => {
   const chat = floatingChat(page);
@@ -81,7 +81,7 @@ test('WhatsApp floats with a label on wide screens and stays in the header on ph
   expect(icon.x + icon.width).toBeLessThan(labelBox.x);
 });
 
-test('the WhatsApp icon stays in the middle of its button at rest', async ({
+test('the WhatsApp icon stays in the middle of its button at rest @no-tablet', async ({
   page,
 }, information) => {
   const chat = floatingChat(page);

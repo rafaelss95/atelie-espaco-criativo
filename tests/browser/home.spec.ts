@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import { settle } from '#tests/browser/helpers/motion';
-import { projectTheme, ThemeName } from '#tests/browser/helpers/themes';
+import { ThemeName } from '#tests/browser/helpers/themes';
 
 const HOVER_LIFT_IN_PIXELS = 2;
 const processSteps = [
@@ -17,16 +17,22 @@ const starColorByTheme = {
   [ThemeName.LIGHT]: 'rgb(180, 83, 9)',
 } as const satisfies Record<ThemeName, string>;
 
-test('the feedbacks of the store show on the home page', async ({ page }, information) => {
-  await page.goto('/');
-  const card = page.locator('[data-variant="feedback"]').first();
-  await expect(card.locator('[data-part="feedback-text"]')).not.toBeEmpty();
-  await expect(card.locator('[data-part="feedback-name"]')).not.toBeEmpty();
-  await expect(card.locator('[data-part="feedback-stars"]')).toHaveCSS(
-    'color',
-    starColorByTheme[projectTheme(information)],
-  );
-});
+for (const theme of Object.values(ThemeName)) {
+  test.describe(`the ${theme} theme`, () => {
+    test.use({ colorScheme: theme });
+
+    test('the feedbacks of the store show on the home page', async ({ page }) => {
+      await page.goto('/');
+      const card = page.locator('[data-variant="feedback"]').first();
+      await expect(card.locator('[data-part="feedback-text"]')).not.toBeEmpty();
+      await expect(card.locator('[data-part="feedback-name"]')).not.toBeEmpty();
+      await expect(card.locator('[data-part="feedback-stars"]')).toHaveCSS(
+        'color',
+        starColorByTheme[theme],
+      );
+    });
+  });
+}
 
 test('the cards share one lift under the pointer @mouse', async ({ page }) => {
   await page.goto('/');
@@ -57,9 +63,7 @@ for (const path of [
   '/etiquetas/kit-basico',
   '/produtos/kit-sacolinhas-meninas',
 ]) {
-  test(`the page ${path} stays inside the screen @mobile-layout @scroll-bounds`, async ({
-    page,
-  }) => {
+  test(`the page ${path} stays inside the screen @safari`, async ({ page }) => {
     await page.goto(path);
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
     const main = page.getByRole('main');
