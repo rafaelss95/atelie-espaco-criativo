@@ -11,7 +11,7 @@ import { ButtonKind, ButtonLayout } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
 import { SchoolChildSide } from '#source/school-child-side.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
-import { SCHOOL_LABELS_PATH } from '#source/school-label-path.ts';
+import { LABELS_ID } from '#source/school-label-path.ts';
 import { activeSchoolLabels } from '#source/school-labels.ts';
 import { whatsappSiteOrderHref } from '#source/store.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
@@ -31,7 +31,7 @@ const kits = schoolLabels.filter(
       <SchoolChild picture={schoolBoy} side={SchoolChildSide.RIGHT} />
       <h1 class="hero-section-title">{copy.text.schoolLabelsHeading}</h1>
     </div>
-    <div class="hero-section-field">
+    <div class="hero-section-field" data-part="kits" id="kits">
       <div
         aria-label={copy.text.labelKitsPill}
         class="hero-section-kits"
@@ -63,7 +63,8 @@ const kits = schoolLabels.filter(
         <Button
           dataKind={ButtonKind.PRIMARY}
           dataLayout={ButtonLayout.EXPANDED}
-          href={SCHOOL_LABELS_PATH}
+          dataScroll={LABELS_ID}
+          href={`/#${LABELS_ID}`}
         >
           {copy.text.schoolLabelsLink}
         </Button>

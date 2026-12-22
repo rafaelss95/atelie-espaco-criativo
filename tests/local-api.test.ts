@@ -22,7 +22,7 @@ test('the local server answers the sitemap from the migrations', async () => {
 test('the local server keeps the preview host on the catalog redirect', async () => {
   const response = await localAnswer('/catalogo', { redirect: 'manual' });
   expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
-  expect(response.headers.get('Location')).toBe(`${new URL(response.url).origin}/etiquetas`);
+  expect(response.headers.get('Location')).toBe(`${new URL(response.url).origin}/`);
 });
 
 test('the local server reads the body of a request', async () => {

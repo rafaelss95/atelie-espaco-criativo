@@ -11,13 +11,13 @@ import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
 import { whatsappSiteOrderHref } from '#source/store.ts';
 
-type Props = { cartIsOffered?: boolean; labelsAreCurrent?: boolean };
-const { cartIsOffered = false, labelsAreCurrent = false } = Astro.props;
+type Props = { cartIsOffered?: boolean };
+const { cartIsOffered = false } = Astro.props;
 ---
 <header class="header" data-part="header">
   <div class="header-content">
     <BrandLockup surface={BrandLockupSurface.HEADER} />
-    <SiteNavigation labelsAreCurrent={labelsAreCurrent} />
+    <SiteNavigation />
     <div class="header-actions">
       <MenuHeaderIconButton />
       <button

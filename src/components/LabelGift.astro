@@ -13,23 +13,36 @@ import { copy } from '#source/copy.ts';
     alt=""
     class="label-gift-keychain"
     data-part="gift-keychain"
-    height={312}
+    height={320}
     src={giftKeychain}
   />
 </div>
 <style>
   .label-gift {
     align-items: center;
+    background: var(--label-tone-soft-yellow);
+    border-radius: var(--radius-card);
+    color: var(--label-tone-ink);
     display: flex;
-    gap: var(--space-14);
-    max-width: 42.5rem;
+    gap: var(--space-14) var(--space-24);
+    justify-content: center;
+    width: 100%;
+
+    @media (--screen-from-45) {
+      padding: var(--space-18) var(--space-48);
+    }
+
+    @media (--small-screen) {
+      flex-wrap: wrap;
+      padding: var(--space-20);
+    }
   }
 
   .label-gift-arrow {
-    color: var(--color-accent);
+    color: var(--label-tone-ink);
     flex: none;
     rotate: 180deg;
-    scale: 1.6;
+    scale: 2;
 
     @media (prefers-reduced-motion: no-preference) {
       animation: label-gift-point var(--duration-1200) ease-in-out infinite
@@ -40,15 +53,26 @@ import { copy } from '#source/copy.ts';
   .label-gift-keychain {
     display: block;
     flex: none;
-    height: 6.5rem;
+    height: 10rem;
     transform-origin: 50% 8%;
     width: auto;
   }
 
   .label-gift-text {
     font-weight: 800;
+    line-height: var(--line-height-normal);
     min-width: 0;
     overflow-wrap: anywhere;
+
+    @media (--screen-from-45) {
+      flex: 1;
+      font-size: clamp(1.125rem, 2vw, 1.625rem);
+    }
+
+    @media (--small-screen) {
+      flex: 1 1 100%;
+      font-size: var(--font-size-17);
+    }
   }
 
   .label-gift:hover .label-gift-keychain {

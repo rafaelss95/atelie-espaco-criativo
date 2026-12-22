@@ -141,6 +141,12 @@
   --font-display: 'DynaPuff', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
   --font-text: 'Nunito', 'Trebuchet MS', -apple-system, BlinkMacSystemFont, sans-serif;
   --header-offset: 0rem;
+  --label-columns: minmax(0, 1fr);
+  --label-copy-area: auto;
+  --label-copy-position: stretch;
+  --label-description-display: none;
+  --label-name-area: auto;
+  --label-picture-area: auto;
   --label-picture-ratio: 1 / 1.05;
   --label-picture-scale: 1;
   --label-tone-green: #7ed957;
@@ -172,6 +178,7 @@
   --radius-card: 1.5rem;
   --reveal-delay: 0ms;
   --scroll-tail-adjust: 0rem;
+  --section-space: var(--space-48);
   --title-letter-blue: #7cc8de;
   --title-letter-green: #089161;
   --title-letter-orange: #fb6722;

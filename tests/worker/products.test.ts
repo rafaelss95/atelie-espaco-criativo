@@ -73,11 +73,8 @@ function databaseEnvironment(): WorkerEnvironment {
           const location = `${origin}${pathname.slice(0, -'.html'.length)}`;
           return Promise.resolve(Response.redirect(location, HttpStatusCode.TEMPORARY_REDIRECT));
         }
-        const isMissingPage = pathname === '/404';
         return Promise.resolve(
-          new Response(isMissingPage ? 'not found' : PAGE_TEMPLATE, {
-            headers: { 'Content-Type': 'text/html' },
-          }),
+          new Response(PAGE_TEMPLATE, { headers: { 'Content-Type': 'text/html' } }),
         );
       },
     },
@@ -137,13 +134,13 @@ test('serves arbitrary product slugs from the D1-backed generic page', async () 
   expect(html).not.toContain('name="robots"');
 });
 
-test('returns a not-found page for a slug that is absent from D1', async () => {
+test('sends a product that is absent from D1 to the home page', async () => {
   const response = await worker.fetch(
     getRequest('/produtos/unknown-product'),
     databaseEnvironment(),
   );
-  expect(response.status).toBe(HttpStatusCode.NOT_FOUND);
-  await expect(response.text()).resolves.toBe('not found');
+  expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
+  expect(response.headers.get('Location')).toBe(`${API_ORIGIN}/`);
 });
 
 test('builds the product sitemap from active D1 records', async () => {
@@ -151,7 +148,6 @@ test('builds the product sitemap from active D1 records', async () => {
   const sitemap = await response.text();
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(response.headers.get('Content-Type')).toContain('application/xml');
-  expect(sitemap).toContain('/etiquetas</loc>');
   expect(sitemap).toContain('/etiquetas/kit-basico</loc>');
   expect(sitemap).toContain('/produtos/kit-festa-luxo-meninas');
 });
@@ -171,7 +167,7 @@ test('refuses a product address that cannot be read', async () => {
   const api = await worker.fetch(getRequest('/api/products/%E0%A4%A'), databaseEnvironment());
   expect(api.status).toBe(HttpStatusCode.BAD_REQUEST);
   const page = await worker.fetch(getRequest('/produtos/%E0%A4%A'), databaseEnvironment());
-  expect(page.status).toBe(HttpStatusCode.NOT_FOUND);
+  expect(page.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
 });
 
 test('serves the sitemap only to a GET request', async () => {

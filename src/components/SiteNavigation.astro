@@ -1,11 +1,6 @@
 ---
 import { copy } from '#source/copy.ts';
-
-type SiteNavigationProperties = { labelsAreCurrent?: boolean };
-
-const { labelsAreCurrent = false } = Astro.props as SiteNavigationProperties;
-const labelsCurrent = labelsAreCurrent ? 'page' : undefined;
-const labelsActive = labelsAreCurrent ? '' : undefined;
+import { KITS_PATH } from '#source/school-label-path.ts';
 ---
 <nav
   aria-label={copy.text.mainNavigationAriaLabel}
@@ -13,12 +8,7 @@ const labelsActive = labelsAreCurrent ? '' : undefined;
   data-part="site-navigation"
   id="site-navigation"
 >
-  <a
-    aria-current={labelsCurrent}
-    class="site-navigation-link"
-    data-active={labelsActive}
-    href="/etiquetas"
-  >
+  <a class="site-navigation-link" data-scroll="kits" href={KITS_PATH}>
     {copy.text.schoolLabelsNavigationLabel}
   </a>
   <a

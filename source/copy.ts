@@ -1,5 +1,4 @@
 import { countedText, groupedNumber } from '@rafaelss95/toolkit/counted-text';
-import { HttpStatusCode } from '#source/http-status-code.ts';
 import { store } from '#source/store.ts';
 
 export const copy = {
@@ -18,22 +17,6 @@ export const copy = {
       image: 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png',
       robots: '',
       title: `${store.name} | Etiquetas Escolares Personalizadas`,
-    },
-    missing: {
-      canonical: `https://atelie.espacocriativo.workers.dev/${String(HttpStatusCode.NOT_FOUND)}`,
-      description:
-        'Não encontramos essa página. Volte para o início ou veja as etiquetas do Ateliê Espaço Criativo.',
-      image: '',
-      robots: 'noindex',
-      title: 'Página não encontrada | Ateliê Espaço Criativo',
-    },
-    schoolLabels: {
-      canonical: 'https://atelie.espacocriativo.workers.dev/etiquetas',
-      description:
-        'Kits de etiquetas escolares, cartelas, adesivos de vinil e chaveiros com nome, sobrenome, turma e tema. Escolha, preencha os dados e peça pelo WhatsApp.',
-      image: 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png',
-      robots: '',
-      title: 'Etiquetas escolares | Ateliê Espaço Criativo',
     },
   },
   text: {
@@ -120,7 +103,6 @@ export const copy = {
     genderBoy: 'Menino',
     genderGirl: 'Menina',
     genderLabel: 'Gênero',
-    goToHomeLink: 'Ir para o início',
     homeBrandAriaLabel: 'Ateliê Espaço Criativo, início',
     homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
@@ -134,7 +116,7 @@ export const copy = {
     labelFactGift:
       'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila ou estojo do seu filho(a).',
     labelFactMaterial:
-      'Adesivos em papel fotográfico gloss, ideal para itens que não são laváveis! Alta durabilidade e resistência.',
+      'Papel fotográfico para o que não vai à água. Vinil para o que precisa lavar.',
     labelFactOneName: 'Um nome e um tema por kit.',
     labelFactPersonalized: 'Adesivos personalizados com nome, sobrenome e turma.',
     labelFactThemes: 'Fazemos em todos os temas.',
@@ -142,7 +124,6 @@ export const copy = {
     labelFactsPill: 'Material e temas',
     labelKeychainsHeading: 'Para a mochila',
     labelKeychainsPill: 'Chaveiro',
-    labelKitsHeading: 'Prontos para a escola',
     labelKitsPill: 'Kits',
     labelSheetsHeading: 'Papel ou vinil',
     labelSheetsPill: 'Cartelas avulsas',
@@ -159,9 +140,6 @@ export const copy = {
     nameLabel: 'Nome',
     namePlaceholderExample: 'Ex.: Helena',
     nextProductImageLabel: 'Próxima imagem do produto',
-    notFoundDescription: 'O endereço não existe. Volte para o início ou veja as etiquetas.',
-    notFoundHeading: 'Não encontramos essa página',
-    notFoundIllustrationAlt: 'Ilustração de uma folha com lupa',
     nothingInCartToSendToast: 'Não há itens no carrinho para enviar.',
     nothingToEmptyCartToast: 'Não há itens no carrinho para esvaziar.',
     observationsLabel: 'Observações',
@@ -204,7 +182,6 @@ export const copy = {
     schoolLabelThemeHint: 'Fazemos em todos os temas. Conte o seu.',
     schoolLabelThemeLabel: 'Tema',
     schoolLabelThemePlaceholder: 'Ex.: capivara',
-    schoolLabelsDescription: 'Escolha e peça pelo WhatsApp.',
     schoolLabelsHeading: 'Etiquetas escolares',
     schoolLabelsLink: 'Ver etiquetas',
     schoolLabelsNavigationLabel: 'Etiquetas',

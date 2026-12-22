@@ -7,7 +7,7 @@ type ProcessStepProperties = { title: string; tone: SchoolLabelTone };
 
 const { title, tone } = Astro.props as ProcessStepProperties;
 ---
-<Card isStacked variant={CardVariant.PROCESS}>
+<Card isStacked tone={tone} variant={CardVariant.PROCESS}>
   <span aria-hidden="true" class="process-step-banner" data-tone={tone}>
     <slot name="icon" />
   </span>

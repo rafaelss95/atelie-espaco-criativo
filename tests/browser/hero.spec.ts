@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf } from '#tests/browser/helpers/boxes';
+import { boxOf, screenOf } from '#tests/browser/helpers/boxes';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
 const EDGE_TOLERANCE_IN_PIXELS = 1;
@@ -17,6 +17,20 @@ test('the kits pass on their own and the dots follow them @safari', async ({ pag
   await expect(kits.getByRole('link').first()).toContainText('Kit Básico', passOptions);
   await expect(dots.nth(1)).toHaveAttribute('data-current');
   await expect(dots.first()).not.toHaveAttribute('data-current');
+});
+
+test('the kits stay in one row on a phone, with a piece of the next one in sight @safari', async ({
+  page,
+}) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto('/');
+  const cards = kitCarousel(page).getByRole('link');
+  const first = await boxOf(cards.first());
+  const second = await boxOf(cards.nth(1));
+  const screen = await screenOf(page);
+  expect(second.y).toBe(first.y);
+  expect(second.x).toBeGreaterThan(first.x);
+  expect(second.x).toBeLessThan(screen.width);
 });
 
 test('the kits rest side by side on a wide screen', async ({ page }) => {

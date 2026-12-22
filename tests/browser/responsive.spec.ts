@@ -23,9 +23,7 @@ const TARGET_SIZE_IN_PIXELS = 44;
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const pages = [
   { landmark: PAGE_LANDMARK, name: 'home', path: '/' },
-  { landmark: PAGE_LANDMARK, name: 'missing', path: '/404.html' },
   { landmark: CATALOG_LANDMARK, name: 'catalog', path: '/catalogo' },
-  { landmark: PAGE_LANDMARK, name: 'school-labels', path: '/etiquetas' },
   { landmark: PAGE_LANDMARK, name: 'basic-kit', path: '/etiquetas/kit-basico' },
   { landmark: PRODUCT_LANDMARK, name: 'baptism-box', path: '/produtos/caixa-padrinhos-batizado' },
   { landmark: PRODUCT_LANDMARK, name: 'small-boxes', path: '/produtos/caixinhas' },

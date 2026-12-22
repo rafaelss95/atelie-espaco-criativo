@@ -1,6 +1,6 @@
 import type { StoreDatabase, WorkerEnvironment } from '#worker/shared.ts';
 import { HttpStatusCode } from '#source/http-status-code.ts';
-import { SCHOOL_LABELS_PATH, schoolLabelPath } from '#source/school-label-path.ts';
+import { schoolLabelPath } from '#source/school-label-path.ts';
 import { partyProductsAreOpen } from '#worker/party-products.ts';
 
 export const SITEMAP_PATH = '/sitemap.xml';
@@ -21,7 +21,7 @@ export async function productSitemap(
   }
   const { origin } = new URL(request.url);
   const partyPaths = partyProductsAreOpen(environment) ? await partyPagePaths(database) : [];
-  const locations = [['/', SCHOOL_LABELS_PATH], await schoolLabelPaths(database), partyPaths]
+  const locations = [['/'], await schoolLabelPaths(database), partyPaths]
     .flat()
     .map((path) => `<url><loc>${origin}${path}</loc></url>`);
   const body = [

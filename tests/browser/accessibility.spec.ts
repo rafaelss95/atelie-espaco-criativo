@@ -18,9 +18,7 @@ const POINTER_STEP_COUNT = 8;
 const DISABLED_CONTROLS = 'button:disabled, [aria-disabled="true"]';
 const pagePaths = [
   '/',
-  '/404.html',
   '/catalogo',
-  '/etiquetas',
   '/etiquetas/kit-basico',
   '/produtos/kit-sacolinhas-meninas',
   '/produtos/tubete',

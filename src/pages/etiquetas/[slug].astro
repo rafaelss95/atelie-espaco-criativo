@@ -24,21 +24,21 @@ type Properties = { label: SchoolLabel };
 const { label } = Astro.props as Properties;
 const canonical = new URL(
   schoolLabelPath(label.slug),
-  copy.pages.schoolLabels.canonical,
+  copy.pages.home.canonical,
 ).href;
 ---
 <ShopLayout
   canonical={canonical}
   clientScript={true}
   description={label.description}
-  image={copy.pages.schoolLabels.image}
-  robots={copy.pages.schoolLabels.robots}
+  image={copy.pages.home.image}
+  robots={copy.pages.home.robots}
   title={schoolLabelPageTitle(label.name)}
 >
   <a class="skip-link" href="#content">
     {copy.text.skipToMainContent}
   </a>
-  <Header labelsAreCurrent />
+  <Header />
   <main id="content" tabindex="-1">
     <SchoolLabelDetail label={label} />
   </main>

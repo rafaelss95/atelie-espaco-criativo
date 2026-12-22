@@ -1,10 +1,7 @@
 import type { WorkerEnvironment } from '#worker/shared.ts';
 import { COUPON_LOOKUP_PATH, lookupCoupon } from '#worker/coupon.ts';
-import {
-  isPartyPage,
-  partyProductsAreOpen,
-  redirectToSchoolLabels,
-} from '#worker/party-products.ts';
+import { assetOrHome, redirectToHome } from '#worker/home-redirect.ts';
+import { isPartyPage, partyProductsAreOpen } from '#worker/party-products.ts';
 import { PRODUCT_PAGES_PATH, productPage } from '#worker/product-page.ts';
 import { listProducts, productBySlug, PRODUCTS_API_PATH } from '#worker/products.ts';
 import { beginAuthorization, completeAuthorization } from '#worker/shipping-authorization.ts';
@@ -28,7 +25,7 @@ const worker = {
   fetch(request: Request, environment: WorkerEnvironment): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (isPartyPage(pathname) && !partyProductsAreOpen(environment)) {
-      return Promise.resolve(redirectToSchoolLabels(request));
+      return Promise.resolve(redirectToHome(request));
     }
     const handler = handlerByPath.get(pathname);
     if (handler != null) {
@@ -44,7 +41,7 @@ const worker = {
     if (pathname.startsWith(PRODUCT_PAGES_PATH)) {
       return productPage(request, pathname, environment);
     }
-    return environment.ASSETS.fetch(request);
+    return assetOrHome(request, environment);
   },
 };
 

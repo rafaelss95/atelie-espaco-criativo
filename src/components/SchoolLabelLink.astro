@@ -3,17 +3,15 @@ import Price from '#components/Price.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { schoolLabelStickerCount } from '#source/copy.ts';
+import { cardDescription, cardPrice } from '#source/school-label-card.ts';
 import { stickerCount } from '#source/school-label-count.ts';
 import { shortLabelName } from '#source/school-label-name.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
-import {
-  schoolLabelOriginalPrice,
-  schoolLabelPrice,
-} from '#source/school-label-price.ts';
+import { schoolLabelOriginalPrice } from '#source/school-label-price.ts';
 
-type Properties = { isFirst?: boolean; isRoomy?: boolean; label: SchoolLabel };
+type Properties = { isFirst?: boolean; label: SchoolLabel };
 
-const { isFirst = false, isRoomy = false, label } = Astro.props as Properties;
+const { isFirst = false, label } = Astro.props as Properties;
 const originalPrice = schoolLabelOriginalPrice(label);
 const total = stickerCount(label);
 ---
@@ -28,15 +26,13 @@ const total = stickerCount(label);
     <SchoolLabelPicture
       isFirst={isFirst}
       label={label}
-      sizes="(width > 45rem) 24rem, 44vw"
+      sizes="(width > 45rem) 24rem, 50vw"
     />
   </span>
   <span class="school-label-link-copy">
-    {isRoomy && (
-      <span class="school-label-link-description" data-part="label-description">
-        {label.description}
-      </span>
-    )}
+    <span class="school-label-link-description" data-part="label-description">
+      {cardDescription(label)}
+    </span>
     {total > 0 && (
       <strong class="school-label-link-total">
         {schoolLabelStickerCount(total)}
@@ -48,7 +44,7 @@ const total = stickerCount(label);
       </span>
     )}
     <strong class="school-label-link-price" data-part="label-price">
-      {schoolLabelPrice(label)}
+      {cardPrice(label)}
     </strong>
   </span>
 </a>
@@ -61,43 +57,31 @@ const total = stickerCount(label);
     box-shadow: var(--shadow-small);
     color: var(--color-text);
     display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template: auto auto minmax(0, 1fr) / var(--label-columns);
     height: 100%;
     min-width: 0;
     overflow: hidden;
     text-align: center;
-
-    @container (width >= 27.5rem) {
-      --label-picture-ratio: 1.12;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   .school-label-link-copy {
     align-content: end;
+    align-self: var(--label-copy-position);
     display: grid;
     font-size: var(--font-size-14);
     gap: var(--space-2);
+    grid-area: var(--label-copy-area);
     justify-items: center;
     line-height: var(--line-height-cozy);
     padding: var(--space-10) var(--space-8) var(--space-14);
-
-    @container (width >= 27.5rem) {
-      align-self: center;
-      grid-column: 2;
-      grid-row: 2 / -1;
-    }
   }
 
   .school-label-link-description {
     color: var(--color-text-muted);
-    font-size: var(--font-size-16);
-    padding: 0 var(--space-8) var(--space-10);
+    display: var(--label-description-display);
+    font-size: var(--font-size-15);
+    padding: 0 0 var(--space-8);
     text-wrap: balance;
-
-    @container (width < 27.5rem) {
-      display: none;
-    }
   }
 
   .school-label-link-name {
@@ -108,15 +92,12 @@ const total = stickerCount(label);
     font-family: var(--font-display);
     font-size: clamp(0.75rem, 3.55vw, var(--font-size-18));
     font-weight: var(--font-weight-display);
+    grid-area: var(--label-name-area);
     justify-content: center;
     line-height: var(--line-height-flat);
     min-height: 3.25rem;
     padding: var(--space-8) var(--space-4);
     text-align: center;
-
-    @container (width >= 27.5rem) {
-      grid-column: 2;
-    }
   }
 
   .school-label-link-picture {
@@ -124,12 +105,10 @@ const total = stickerCount(label);
     aspect-ratio: var(--label-picture-ratio);
     background: var(--label-tone-soft);
     display: flex;
+    grid-area: var(--label-picture-area);
+    min-height: 100%;
     overflow: hidden;
-
-    @container (width >= 27.5rem) {
-      grid-column: 1;
-      grid-row: 1 / -1;
-    }
+    width: 100%;
   }
 
   .school-label-link-price {

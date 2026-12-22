@@ -6,17 +6,14 @@ import SchoolLabelForm from '#components/SchoolLabelForm.astro';
 import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy } from '#source/copy.ts';
-import { SCHOOL_LABELS_PATH } from '#source/school-label-path.ts';
+import { KITS_PATH } from '#source/school-label-path.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
 ---
 <section class="school-label-detail" data-part="product-detail">
-  <BackLink
-    href={SCHOOL_LABELS_PATH}
-    label={copy.text.schoolLabelsNavigationLabel}
-  />
+  <BackLink href={KITS_PATH} label={copy.text.schoolLabelsNavigationLabel} />
   <div class="school-label-detail-layout">
     <div class="school-label-detail-contents">
       <div class="school-label-detail-showcase">

@@ -10,7 +10,7 @@ import {
   schoolLabelTheme,
 } from '#source/copy';
 import { pickupSentence } from '#source/store';
-import { boxOf, screenOf } from '#tests/browser/helpers/boxes';
+import { boxOf } from '#tests/browser/helpers/boxes';
 import { addToCart, cartOpener, closeCart, openCart } from '#tests/browser/helpers/cart';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
@@ -27,12 +27,19 @@ test('the home page leads to the school labels', async ({ page }) => {
   await page.goto('/');
   const main = page.getByRole('main');
   await main.getByRole('link', { name: copy.text.schoolLabelsLink }).click();
-  await expect(page).toHaveURL(/\/etiquetas$/u);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.text.schoolLabelsHeading);
+  await expect(page.getByRole('heading', { name: copy.text.labelFactsHeading })).toBeInViewport();
+});
+
+test('an address that does not exist opens the home page', async ({ page }) => {
+  for (const path of ['/etiquetas', '/etiquetas/kit-que-nao-existe', '/404']) {
+    await page.goto(path);
+    await expect(page).toHaveURL('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.text.schoolLabelsHeading);
+  }
 });
 
 test('no page links to the party products', async ({ page }) => {
-  for (const path of ['/', '/404.html', '/etiquetas', KIT_PATH]) {
+  for (const path of ['/', KIT_PATH]) {
     await page.goto(path);
     await expect(page.locator('a[href^="/catalogo"], a[href^="/produtos"]')).toHaveCount(0);
     await expect(cartOpener(page)).toBeHidden();
@@ -40,14 +47,14 @@ test('no page links to the party products', async ({ page }) => {
 });
 
 test('a tap on a label opens its own address', async ({ page }) => {
-  await page.goto('/etiquetas');
+  await page.goto('/');
   await page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME }).click();
   await expect(page).toHaveURL(new RegExp(`${KIT_PATH}$`, 'u'));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(KIT_NAME);
 });
 
 test('every label has a page of its own with its price', async ({ page }) => {
-  await page.goto('/etiquetas');
+  await page.goto('/');
   const labels = page.locator('[data-part="school-label-link"]');
   await expect(labels).not.toHaveCount(0);
   const addresses: string[] = [];
@@ -77,7 +84,7 @@ test('the order and the price of a sheet follow the chosen size and material', a
 });
 
 test('the products follow the order of the store', async ({ page }) => {
-  await page.goto('/etiquetas');
+  await page.goto('/');
   const names = page.locator('[data-part="school-label-link"] > strong');
   await expect(names).toHaveText([
     'Kit Maternal',
@@ -93,7 +100,7 @@ test('the products follow the order of the store', async ({ page }) => {
 });
 
 test('the prices of the two loose sheets stand at the same height', async ({ page }) => {
-  await page.goto('/etiquetas');
+  await page.goto('/');
   const cards = page.locator('[data-part="school-label-link"]');
   const plain = cards.filter({ hasText: /Cartela avulsa(?! mista)/u });
   const mixed = cards.filter({ hasText: 'Cartela avulsa mista' });
@@ -106,7 +113,7 @@ test('the prices of the two loose sheets stand at the same height', async ({ pag
 });
 
 test('the three sizes keep one scale between them', async ({ page }) => {
-  await page.goto('/etiquetas');
+  await page.goto('/');
   const main = page.getByRole('main');
   const measures = main.locator('[data-part="label-size-measure"]');
   const pictures = main.locator('[data-part="label-size-picture"]');
@@ -127,7 +134,7 @@ test('the three sizes keep one scale between them', async ({ page }) => {
 });
 
 test('a card says little and the page of the label says it all', async ({ page }) => {
-  await page.goto('/etiquetas');
+  await page.goto('/');
   const card = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
   const details = [
     '11 unidades Tamanho G',
@@ -149,32 +156,12 @@ test('a card says little and the page of the label says it all', async ({ page }
   }
 });
 
-test('the kits pass to the side on a phone, with a piece of the next one in sight @no-tablet @safari @touch', async ({
-  page,
-}) => {
-  await page.goto('/etiquetas');
-  const kits = page.locator('[data-part="school-label-grid"]').first();
-  const cards = kits.getByRole('listitem').filter({ has: page.getByRole('link') });
-  await kits.scrollIntoViewIfNeeded();
-  await expect(cards.first()).toContainText('Kit Maternal');
-  const first = await boxOf(cards.first());
-  const second = await boxOf(cards.nth(1));
-  const screen = await screenOf(page);
-  expect(second.y).toBe(first.y);
-  expect(second.x).toBeLessThan(screen.width);
-  await kits.evaluate((element) => {
-    element.scrollTo({ left: element.scrollWidth });
-  });
-  await expect(cards.last()).toBeInViewport({ ratio: 0.5 });
-  await expect(cards.first()).not.toBeInViewport();
-});
-
 test('each kit shows an example picture and its material', async ({ page }) => {
   for (const [name, material] of [
     ['Kit Maternal', 'Todo em vinil lavável'],
     [KIT_CARD_NAME, 'Papel fotográfico gloss'],
   ] as const) {
-    await page.goto('/etiquetas');
+    await page.goto('/');
     const kit = page.getByRole('main').getByRole('link', { name });
     const picture = kit.locator('[data-part="school-label-picture"]');
     await picture.scrollIntoViewIfNeeded();
@@ -191,14 +178,14 @@ test('a label shows its price before and after the reduction', async ({ page }) 
   const detail = page.locator('[data-part="product-detail"]');
   await expect(detail).toContainText('de R$ 36,50');
   await expect(detail).toContainText('R$ 32,90');
-  await page.goto('/etiquetas');
+  await page.goto('/');
   const kit = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
   await expect(kit).toContainText('R$ 36,50');
   await expect(kit).toContainText('R$ 32,90');
 });
 
 test('every former price is crossed out', async ({ page }) => {
-  await page.goto('/etiquetas');
+  await page.goto('/');
   const cards = page.locator('[data-part="school-label-link"]');
   await expect(cards.first()).toBeVisible();
   await expect(cards.locator('[data-strike]')).toHaveCount(await cards.count());
@@ -211,7 +198,7 @@ test('every former price is crossed out', async ({ page }) => {
 });
 
 test('the pages offer delivery in Aracaju and not in the whole country', async ({ page }) => {
-  for (const path of ['/', '/etiquetas', KIT_PATH]) {
+  for (const path of ['/', KIT_PATH]) {
     await page.goto(path);
     await expect(page).not.toHaveTitle(/envio|brasil/iu);
     await expect(page.locator('body')).not.toContainText(/envio|correios|todo o brasil/iu);
@@ -300,15 +287,13 @@ test('the gift of the kits points at a keychain that swings', async ({ page }) =
   }
 });
 
-for (const path of ['/', '/etiquetas']) {
-  test(`every section title of ${path} takes a single line`, async ({ page }) => {
-    await page.setViewportSize(narrowPhoneViewport);
-    await page.goto(path);
-    const titles = page.locator('[data-part="section-title"]');
-    await expect(titles).not.toHaveCount(0);
-    await expect.poll(() => wrappedTitles(titles)).toEqual([]);
-  });
-}
+test('every section title takes a single line', async ({ page }) => {
+  await page.setViewportSize(narrowPhoneViewport);
+  await page.goto('/');
+  const titles = page.locator('[data-part="section-title"]');
+  await expect(titles).not.toHaveCount(0);
+  await expect.poll(() => wrappedTitles(titles)).toEqual([]);
+});
 
 test('the picture of a label opens in full', async ({ page }) => {
   await page.goto(KIT_PATH);
@@ -328,14 +313,20 @@ test('the price of a label comes at the top of the order card', async ({ page })
   expect(summary.y).toBeLessThan(form.y);
 });
 
-test('the navigation marks the page of the school labels', async ({ page }) => {
-  await page.goto('/');
+test('the label page goes back to the kits of the home page', async ({ page }) => {
+  await page.goto(KIT_PATH);
   const link = await reachableLink(page, copy.text.schoolLabelsNavigationLabel);
   await link.click();
-  await expect(page).toHaveURL(/\/etiquetas$/u);
-  await expect(page.locator('[data-part="site-navigation"] [aria-current="page"]')).toHaveText(
-    copy.text.schoolLabelsNavigationLabel,
-  );
+  await expect(page).toHaveURL('/#kits');
+  const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
+  await expect(kits).toBeInViewport();
+  await kits.getByRole('link', { name: KIT_CARD_NAME }).click();
+  const detail = page.locator('[data-part="product-detail"]');
+  await detail
+    .getByRole('link', { exact: true, name: copy.text.schoolLabelsNavigationLabel })
+    .click();
+  await expect(page).toHaveURL('/#kits');
+  await expect(kits).toBeInViewport();
 });
 
 test('the quote carries the details even with a kit in the cart', async ({ page }) => {

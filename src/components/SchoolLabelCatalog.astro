@@ -2,58 +2,50 @@
 import LabelIcon from '#components/LabelIcon.astro';
 import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
 import { copy } from '#source/copy.ts';
+import { LabelLayout } from '#source/label-layout.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { activeSchoolLabels } from '#source/school-labels.ts';
 
-type Properties = { hasKits?: boolean };
-
-const { hasKits = true } = Astro.props as Properties;
 const schoolLabels = await activeSchoolLabels();
-const categoryGroups = [
-  {
-    category: SchoolLabelCategory.KIT,
-    heading: copy.text.labelKitsHeading,
-    label: copy.text.labelKitsPill,
-    span: 'all',
-  },
+const groups = [
   {
     category: SchoolLabelCategory.STICKER,
     heading: copy.text.labelStickersHeading,
     label: copy.text.labelStickersPill,
+    layout: LabelLayout.RECLINED,
     span: 'half',
   },
   {
     category: SchoolLabelCategory.KEYCHAIN,
     heading: copy.text.labelKeychainsHeading,
     label: copy.text.labelKeychainsPill,
+    layout: LabelLayout.RECLINED,
     span: 'half',
   },
   {
     category: SchoolLabelCategory.SHEET,
     heading: copy.text.labelSheetsHeading,
     label: copy.text.labelSheetsPill,
+    layout: LabelLayout.UPRIGHT,
     span: 'two-thirds',
   },
   {
     category: SchoolLabelCategory.COLLECTION,
     heading: copy.text.labelCollectionHeading,
     label: copy.text.labelCollectionPill,
+    layout: LabelLayout.RECLINED_UNTIL_WIDE,
     span: 'third',
   },
 ];
-const groups = hasKits
-  ? categoryGroups
-  : categoryGroups.filter(
-      ({ category }) => category !== SchoolLabelCategory.KIT,
-    );
 ---
 <div class="school-label-catalog">
-  {groups.map(({ category, heading, label, span }) => (
+  {groups.map(({ category, heading, label, layout, span }) => (
     <div class="school-label-catalog-group" data-span={span}>
       <SchoolLabelsSection
         heading={heading}
         icon={LabelIcon}
         label={label}
+        layout={layout}
         schoolLabels={schoolLabels.filter(
           (entry) => entry.category === category,
         )}
@@ -78,10 +70,10 @@ const groups = hasKits
     }
   }
 
-  .school-label-catalog-group[data-span='all'] {
-    @media (--screen-from-60) {
-      grid-column: 1 / -1;
-    }
+  .school-label-catalog-group {
+    --section-space: var(--space-28);
+    display: grid;
+    min-width: 0;
   }
 
   .school-label-catalog-group[data-span='half'] {

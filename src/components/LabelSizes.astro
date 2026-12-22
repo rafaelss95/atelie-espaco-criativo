@@ -3,9 +3,9 @@ import { Image } from 'astro:assets';
 import largeLabel from '#assets/label-size-large.webp';
 import mediumLabel from '#assets/label-size-medium.webp';
 import smallLabel from '#assets/label-size-small.webp';
-import largeSupplies from '#assets/supplies-large.svg';
-import mediumSupplies from '#assets/supplies-medium.svg';
-import smallSupplies from '#assets/supplies-small.svg';
+import largeSupplies from '#assets/supplies-large.webp';
+import mediumSupplies from '#assets/supplies-medium.webp';
+import smallSupplies from '#assets/supplies-small.webp';
 import { copy } from '#source/copy.ts';
 
 const sizes = [
@@ -62,6 +62,7 @@ const sizes = [
             class="label-sizes-supplies"
             data-part="label-size-supplies"
             loading="lazy"
+            sizes="(width > 45rem) 33rem, 100vw"
             src={supplies}
           />
           {use}
@@ -89,12 +90,20 @@ const sizes = [
 
   .label-sizes-list {
     display: grid;
-    gap: var(--space-20) var(--space-10);
+    gap: var(--space-22) var(--space-24);
     line-height: var(--line-height-snug);
 
-    @container (width < 50rem) {
+    @container (30rem <= width < 50rem) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       text-align: center;
+    }
+
+    @container (width < 50rem) {
+      width: 100%;
+    }
+
+    @container (width >= 50rem) {
+      flex: 0 1 28rem;
     }
   }
 
@@ -176,7 +185,7 @@ const sizes = [
   .label-sizes-supplies {
     display: block;
     height: auto;
-    max-width: 13rem;
+    max-width: 28rem;
     padding: var(--space-6) 0;
     width: 100%;
 

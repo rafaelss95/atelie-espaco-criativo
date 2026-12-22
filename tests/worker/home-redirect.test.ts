@@ -1,0 +1,37 @@
+import { expect, test } from 'vitest';
+import { HttpStatusCode } from '#source/http-status-code.ts';
+import { API_ORIGIN, fakeEnvironment, getRequest, postRequest } from '#tests/worker-environment.ts';
+import worker from '#worker';
+
+const emptySite = fakeEnvironment({
+  ASSETS: {
+    fetch: () => Promise.resolve(new Response(null, { status: HttpStatusCode.NOT_FOUND })),
+  },
+});
+
+test.each(['/404', '/etiquetas', '/etiquetas/kit-que-nao-existe', '/qualquer/pagina.html'])(
+  'sends the missing page %s to the home page',
+  async (path) => {
+    const response = await worker.fetch(getRequest(path), emptySite);
+    expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
+    expect(response.headers.get('Location')).toBe(`${API_ORIGIN}/`);
+  },
+);
+
+test.each(['/api/unknown', '/assets/missing.png', '/_astro/missing.js'])(
+  'keeps %s as missing',
+  async (path) => {
+    const response = await worker.fetch(getRequest(path), emptySite);
+    expect(response.status).toBe(HttpStatusCode.NOT_FOUND);
+  },
+);
+
+test('keeps a missing address of a form as missing', async () => {
+  const response = await worker.fetch(postRequest('/etiquetas', {}), emptySite);
+  expect(response.status).toBe(HttpStatusCode.NOT_FOUND);
+});
+
+test('serves a page that exists', async () => {
+  const response = await worker.fetch(getRequest('/etiquetas/kit-basico'), fakeEnvironment());
+  await expect(response.text()).resolves.toBe('asset');
+});

@@ -8,7 +8,6 @@ from urllib.parse import unquote
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ROOT = PROJECT_ROOT / "dist"
-NOT_FOUND = (ROOT / "404.html").read_bytes()
 REDIRECTS = {
     "/produtos/kit-colorir": "/produtos/kit-de-colorir.html",
     "/produtos/kit-colorir.html": "/produtos/kit-de-colorir.html",
@@ -129,13 +128,13 @@ class Handler(SimpleHTTPRequestHandler):
         if not target.is_file() and not Path(route_path).suffix:
             target = (ROOT / f"{route_path.lstrip('/')}.html").resolve()
         if not self._inside(target):
-            self._send_html(NOT_FOUND, 404)
+            self._send_missing(route_path)
             return
         if target.is_file() and target.suffix.lower() == ".html":
             self._send_html(target.read_bytes(), 200)
             return
         if not target.is_file():
-            self._send_html(NOT_FOUND, 404)
+            self._send_missing(route_path)
             return
         return super().do_GET()
 
@@ -147,6 +146,14 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
+
+    def _send_missing(self, path):
+        if path.startswith("/api/") or Path(path).suffix not in ("", ".html"):
+            self.send_error(404)
+            return
+        self.send_response(302)
+        self.send_header("Location", "/")
+        self.end_headers()
 
     def _send_product_api(self, clean):
         if clean == "/api/products":
@@ -166,7 +173,7 @@ class Handler(SimpleHTTPRequestHandler):
             "SELECT * FROM products WHERE route_slug = ? AND is_active = 1", (route_slug,)
         )
         if not row:
-            self._send_html(NOT_FOUND, 404)
+            self._send_missing(route_slug)
             return
         body = (ROOT / "produtos" / "_modelo.html").read_bytes()
         body = body.replace(b'data-product-route-slug=""', f'data-product-route-slug="{route_slug}"'.encode())

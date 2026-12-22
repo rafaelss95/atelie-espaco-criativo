@@ -1,6 +1,7 @@
+export const KITS_PATH = '/#kits';
 export const LABEL_SIZES_ID = 'tamanhos';
-export const SCHOOL_LABELS_PATH = '/etiquetas';
+export const LABELS_ID = 'etiquetas';
 
 export function schoolLabelPath(slug: string): string {
-  return `${SCHOOL_LABELS_PATH}/${slug}`;
+  return `/etiquetas/${slug}`;
 }

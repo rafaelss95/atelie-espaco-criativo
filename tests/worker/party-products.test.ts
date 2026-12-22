@@ -9,11 +9,11 @@ import {
 import worker from '#worker';
 
 test.each(['/catalogo', '/produtos/tubete', '/produtos/_modelo'])(
-  'sends %s to the school labels while the party products are closed',
+  'sends %s to the home page while the party products are closed',
   async (path) => {
     const response = await worker.fetch(getRequest(path), fakeEnvironment());
     expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
-    expect(response.headers.get('Location')).toBe(`${API_ORIGIN}/etiquetas`);
+    expect(response.headers.get('Location')).toBe(`${API_ORIGIN}/`);
   },
 );
 
@@ -32,7 +32,7 @@ test('lists only the school labels in the sitemap while the party products are c
   );
   const sitemap = await response.text();
   expect(response.status).toBe(HttpStatusCode.OK);
-  expect(sitemap).toContain(`${API_ORIGIN}/etiquetas</loc>`);
+  expect(sitemap).toContain(`${API_ORIGIN}/</loc>`);
   expect(sitemap).toContain(`${API_ORIGIN}/etiquetas/kit-basico</loc>`);
   expect(sitemap).not.toContain('/catalogo');
   expect(sitemap).not.toContain('/produtos/');
@@ -45,7 +45,7 @@ test('answers the sitemap before the database has the school labels', async () =
   );
   const sitemap = await response.text();
   expect(response.status).toBe(HttpStatusCode.OK);
-  expect(sitemap).toContain(`${API_ORIGIN}/etiquetas</loc>`);
+  expect(sitemap).toContain(`${API_ORIGIN}/</loc>`);
   expect(sitemap).not.toContain('/etiquetas/');
 });
 

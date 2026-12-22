@@ -7,6 +7,7 @@ type ButtonProperties = {
   dataLayout?: ButtonLayout | null;
   dataOrder?: string;
   dataPart?: string;
+  dataScroll?: string;
   dataSlot?: string;
   href?: string;
   rel?: string;
@@ -20,6 +21,7 @@ const {
   dataLayout,
   dataOrder,
   dataPart,
+  dataScroll,
   dataSlot,
   href,
   rel,
@@ -35,6 +37,7 @@ const Tag = href == null ? 'button' : 'a';
   data-layout={dataLayout}
   data-order={dataOrder}
   data-part={dataPart}
+  data-scroll={dataScroll}
   data-slot={dataSlot}
   href={href}
   rel={rel}

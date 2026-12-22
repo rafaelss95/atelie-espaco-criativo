@@ -66,9 +66,7 @@ test('each step of the process moves on its own', async ({ page }) => {
 
 for (const path of [
   '/',
-  '/404.html',
   '/catalogo',
-  '/etiquetas',
   '/etiquetas/kit-basico',
   '/produtos/kit-sacolinhas-meninas',
 ]) {

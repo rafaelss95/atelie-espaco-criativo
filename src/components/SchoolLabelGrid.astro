@@ -1,21 +1,30 @@
 ---
 import type { SchoolLabel } from '#source/school-labels.ts';
+import type { LabelLayout } from '#source/label-layout.ts';
 import SchoolLabelLink from '#components/SchoolLabelLink.astro';
 
-type Properties = { schoolLabels: ReadonlyArray<SchoolLabel> };
+type Properties = {
+  layout: LabelLayout;
+  schoolLabels: ReadonlyArray<SchoolLabel>;
+};
 
-const { schoolLabels } = Astro.props as Properties;
+const { layout, schoolLabels } = Astro.props as Properties;
 ---
-<ul class="school-label-grid" data-part="school-label-grid">
+<ul
+  class="school-label-grid"
+  data-layout={layout}
+  data-part="school-label-grid"
+>
   {schoolLabels.map((label) => (
     <li class="school-label-grid-item">
-      <SchoolLabelLink isRoomy label={label} />
+      <SchoolLabelLink label={label} />
     </li>
   ))}
 </ul>
 <style>
   .school-label-grid {
     display: flex;
+    flex: 1;
 
     @media (--screen-from-45) {
       gap: var(--space-24);
@@ -23,24 +32,40 @@ const { schoolLabels } = Astro.props as Properties;
 
     @media (--small-screen) {
       gap: var(--space-12);
-      overflow: auto hidden;
-      padding: var(--space-10) 0 var(--space-16);
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
     }
   }
 
   .school-label-grid-item {
-    container-type: inline-size;
+    flex: 1 1 0;
     min-width: 0;
-    scroll-snap-align: start;
+  }
 
-    @media (--screen-from-45) {
-      flex: 1 1 0;
+  .school-label-grid[data-layout='reclined'] {
+    --label-columns: minmax(0, 5fr) minmax(0, 6fr);
+    --label-copy-area: 2 / 2 / -1;
+    --label-description-display: block;
+    --label-name-area: 1 / 2;
+    --label-picture-area: 1 / 1 / -1;
+    --label-picture-ratio: 1.12;
+
+    @media (--screen-from-60) {
+      --label-copy-position: end;
     }
 
-    @media (--small-screen) {
-      flex: 0 0 44%;
+    @media (--screen-up-to-60) {
+      --label-copy-position: center;
+    }
+  }
+
+  .school-label-grid[data-layout='reclined-until-wide'] {
+    @media (--screen-up-to-60) {
+      --label-columns: minmax(0, 5fr) minmax(0, 6fr);
+      --label-copy-area: 2 / 2 / -1;
+      --label-copy-position: center;
+      --label-description-display: block;
+      --label-name-area: 1 / 2;
+      --label-picture-area: 1 / 1 / -1;
+      --label-picture-ratio: 1.12;
     }
   }
 </style>

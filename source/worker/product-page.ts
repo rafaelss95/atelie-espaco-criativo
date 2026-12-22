@@ -1,11 +1,11 @@
 import type { ProductApiRecord } from '#source/product-repository.ts';
 import type { WorkerEnvironment } from '#worker/shared.ts';
 import { HttpStatusCode } from '#source/http-status-code.ts';
+import { redirectToHome } from '#worker/home-redirect.ts';
 import { productDatabaseRecord } from '#worker/product-row.ts';
 import { findProductRow } from '#worker/products.ts';
 import { decodedPath, jsonResponse } from '#worker/shared.ts';
 
-const MISSING_PAGE_PATH = '/404';
 export const PRODUCT_PAGES_PATH = '/produtos/';
 const htmlEntityByCharacter: ReadonlyMap<string, string> = new Map([
   ['"', '&quot;'],
@@ -24,7 +24,7 @@ export async function productPage(
 ): Promise<Response> {
   const routeSlug = decodedPath(pathname.slice(PRODUCT_PAGES_PATH.length));
   if (routeSlug == null) {
-    return missingProductPage(request, environment);
+    return redirectToHome(request);
   }
   const isPageRequest = ['GET', 'HEAD'].includes(request.method);
   if (!isPageRequest || ['', TEMPLATE_SLUG].includes(routeSlug)) {
@@ -35,9 +35,7 @@ export async function productPage(
   }
   const row = await findProductRow(environment.PRODUCT_DATABASE, routeSlug);
   const product = row == null ? null : productDatabaseRecord(row);
-  return product == null
-    ? missingProductPage(request, environment)
-    : filledTemplate(request, product, environment);
+  return product == null ? redirectToHome(request) : filledTemplate(request, product, environment);
 }
 
 function escapeHtml(value: string): string {
@@ -65,14 +63,6 @@ async function filledTemplate(
   headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
   const html = withProductMetadata(await template.text(), product, request.url);
   return new Response(html, { headers, status: template.status });
-}
-
-async function missingProductPage(
-  request: Request,
-  environment: WorkerEnvironment,
-): Promise<Response> {
-  const page = await environment.ASSETS.fetch(new Request(new URL(MISSING_PAGE_PATH, request.url)));
-  return new Response(page.body, { headers: page.headers, status: HttpStatusCode.NOT_FOUND });
 }
 
 function withMetaContent(html: string, attribute: string, content: string): string {

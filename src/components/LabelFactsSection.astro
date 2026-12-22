@@ -8,11 +8,9 @@ import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SingleHeartIcon from '#components/SingleHeartIcon.astro';
 import { copy } from '#source/copy.ts';
+import { LABEL_SIZES_ID, LABELS_ID } from '#source/school-label-path.ts';
 import { SchoolLabelTone } from '#source/school-label-tone.ts';
 
-type Properties = { sizesId?: string };
-
-const { sizesId } = Astro.props as Properties;
 const facts = [
   {
     icon: NameTagIcon,
@@ -31,7 +29,7 @@ const facts = [
   },
 ];
 ---
-<Section ariaLabel={copy.text.labelFactsHeading}>
+<Section ariaLabel={copy.text.labelFactsHeading} id={LABELS_ID}>
   <SectionHeading
     heading={copy.text.labelFactsHeading}
     icon={LabelIcon}
@@ -56,7 +54,7 @@ const facts = [
       </ul>
       <LabelGift />
     </div>
-    <div class="label-facts-section-sizes" id={sizesId}>
+    <div class="label-facts-section-sizes" id={LABEL_SIZES_ID}>
       <h3 class="label-facts-section-subheading">
         {copy.text.labelSizesTitle}
       </h3>
@@ -123,6 +121,7 @@ const facts = [
     font-weight: 800;
     line-height: var(--line-height-normal);
     max-width: 50rem;
+    text-wrap: balance;
 
     @media (--screen-from-45) {
       text-align: center;
