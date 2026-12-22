@@ -1,0 +1,27 @@
+---
+import Price from '#components/Price.astro';
+import type { SchoolLabel } from '#source/school-labels.ts';
+import { copy } from '#source/copy.ts';
+import { schoolLabelOriginalPrice } from '#source/school-label-price.ts';
+
+type Properties = { label: SchoolLabel };
+
+const { label } = Astro.props as Properties;
+const originalPrice = schoolLabelOriginalPrice(label);
+---
+{originalPrice != null && (
+  <span
+    class="school-label-original-price"
+    data-part="school-label-original-price"
+  >
+    {copy.text.priceFromWord} <Price amount={originalPrice} isStruck />
+  </span>
+)}
+<style>
+  .school-label-original-price {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    text-align: center;
+  }
+</style>

@@ -28,7 +28,10 @@ import {
   productOrderLink,
   productOrderNotes,
   productOrderWhatsApp,
+  reducedPrice,
   schoolLabelClass,
+  schoolLabelDelivery,
+  schoolLabelNeighborhood,
   schoolLabelPageTitle,
   schoolLabelPrice,
   schoolLabelQuantity,
@@ -113,6 +116,9 @@ test('names the details of a school label', () => {
   expect(schoolLabelStickerCount(1)).toBe('1 etiqueta');
   expect(schoolLabelStickerCount(PAIR)).toBe('2 etiquetas');
   expect(schoolLabelClass('Jardim')).toBe('Turma: Jardim');
+  expect(reducedPrice('R$ 8,90', 'R$ 8,00')).toBe('de R$ 8,90 por R$ 8,00');
+  expect(schoolLabelDelivery('Moto')).toBe('Entrega: Moto');
+  expect(schoolLabelNeighborhood('Atalaia')).toBe('Bairro: Atalaia');
   expect(schoolLabelPageTitle('Kit')).toContain('Kit | ');
   expect(schoolLabelPrice('R$ 8,00')).toBe('Valor: R$ 8,00');
   expect(schoolLabelQuantity('2 unidades')).toBe('Quantidade: 2 unidades');

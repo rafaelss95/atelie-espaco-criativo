@@ -7,17 +7,17 @@ export const copy = {
     catalog: {
       canonical: 'https://atelie.espacocriativo.workers.dev/catalogo',
       description:
-        'Catálogo do Ateliê Espaço Criativo: kits de festa, sacolinhas, batizado, chá revelação e montagem. Escolha o kit e peça no WhatsApp. Envio para todo o Brasil.',
+        'Catálogo do Ateliê Espaço Criativo: kits de festa, sacolinhas, batizado, chá revelação e montagem. Escolha o kit e peça no WhatsApp.',
       image: 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png',
       robots: '',
       title: 'Catálogo | Ateliê Espaço Criativo',
     },
     home: {
       canonical: 'https://atelie.espacocriativo.workers.dev/',
-      description: `${store.name} (@${store.instagram.handle}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Envio para todo o Brasil.`,
+      description: `${store.name} (@${store.instagram.handle}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em todos os bairros de Aracaju.`,
       image: 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png',
       robots: '',
-      title: `${store.name} | Etiquetas Escolares Personalizadas • Envio para todo o Brasil`,
+      title: `${store.name} | Etiquetas Escolares Personalizadas`,
     },
     missing: {
       canonical: `https://atelie.espacocriativo.workers.dev/${String(HttpStatusCode.NOT_FOUND)}`,
@@ -50,6 +50,7 @@ export const copy = {
     ageLabel: 'Idade',
     applyCouponButton: 'Aplicar',
     applyingCouponMessage: 'Verificando cupom',
+    artApprovalNote: 'Você aprova a arte antes da produção.',
     backToCatalog: 'Catálogo',
     backToTopAriaLabel: 'Voltar ao topo',
     backToTopLabel: 'Topo',
@@ -74,6 +75,9 @@ export const copy = {
     closeMenuAriaLabel: 'Fechar menu',
     couponFloatingPlaceholder: ' ',
     couponLabel: 'Cupom',
+    deliveryMethodLabel: 'Entrega ou retirada',
+    deliveryNote: 'Entregamos em todos os bairros de Aracaju. A taxa depende do bairro.',
+    deliverySuffix: ' • Entrega em todos os bairros de Aracaju',
     differentialLabel: 'Diferencial:',
     emptyCartButton: 'Esvaziar',
     emptyCartHint: 'Adicione um item para começar seu pedido.',
@@ -84,6 +88,8 @@ export const copy = {
     eventDatePlaceholder: 'dd/mm/aaaa',
     faqAnyThemeAnswer: 'Pode. Fazemos em todos os temas, com um nome e um tema por kit.',
     faqAnyThemeQuestion: 'Posso escolher qualquer tema?',
+    faqArtApprovalQuestion: 'Vou ver a arte antes?',
+    faqDeliveryQuestion: 'Onde vocês entregam?',
     faqMaterialAnswer:
       'As etiquetas em vinil são laváveis. As de papel fotográfico gloss têm alta durabilidade e resistência, mas são para itens que não são laváveis.',
     faqMaterialQuestion: 'As etiquetas podem molhar?',
@@ -93,10 +99,9 @@ export const copy = {
     faqOrderQuestion: 'Como faço o pedido?',
     faqPaymentAnswer: 'O pagamento das etiquetas é o valor total.',
     faqPaymentQuestion: 'Como funciona o pagamento?',
+    faqProductionTimeAnswer: `O prazo de produção é de ${store.productionTime}.`,
+    faqProductionTimeQuestion: 'Qual é o prazo de produção?',
     faqSectionHeading: 'Tudo o que você precisa saber antes de pedir',
-    faqShippingBrazilAnswer:
-      'Sim. Valor e prazo do frete seguem o CEP. Depois que a caixa sai, atraso dos Correios não fica com a gente.',
-    faqShippingBrazilQuestion: 'Vocês enviam para todo o Brasil?',
     faqStudioLocationQuestion: 'Onde fica o ateliê?',
     feedbacksLabel: 'Feedbacks',
     feedbacksNavigationLabel: 'Feedbacks',
@@ -147,6 +152,8 @@ export const copy = {
     menuTooltip: 'Menu',
     nameLabel: 'Nome',
     namePlaceholderExample: 'Ex.: Helena',
+    neighborhoodLabel: 'Bairro em Aracaju',
+    neighborhoodPlaceholder: 'Para consultar a taxa',
     nextProductImageLabel: 'Próxima imagem do produto',
     notFoundDescription: 'O endereço não existe. Volte para o início ou veja as etiquetas.',
     notFoundHeading: 'Não encontramos essa página',
@@ -159,7 +166,6 @@ export const copy = {
     openMenuAriaLabel: 'Abrir menu',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
     paymentHeading: 'Pagamento',
-    paymentShippingNote: 'Enviamos para todo o Brasil.',
     personalizationPreviewPlaceholderAge: 'Idade',
     personalizationPreviewPlaceholderName: 'Nome',
     pieceQuantityLabel: 'Quantidade de peças',
@@ -172,13 +178,12 @@ export const copy = {
     processStepChoose: 'Escolha',
     processStepChooseDetailLink: 'WhatsApp.',
     processStepChooseDetailPrefix: 'Você escolhe o kit no site e manda os dados no ',
+    processStepDelivery: 'Entrega',
     processStepPersonalization: 'Personalização',
     processStepPersonalizationDetail:
-      'Colocamos o nome, o sobrenome e a turma da criança no tema escolhido.',
+      'Colocamos o nome, o sobrenome e a turma da criança no tema escolhido, e você aprova a arte antes da produção.',
     processStepProduction: 'Produção',
-    processStepProductionDetail: 'Imprimimos e recortamos cada etiqueta com cuidado.',
-    processStepShipping: 'Envio',
-    processStepShippingDetail: 'A caixa sai protegida e com rastreio para todo o Brasil.',
+    processStepProductionDetail: `Imprimimos e recortamos cada etiqueta com cuidado, em ${store.productionTime}.`,
     productImageNavigationLabel: 'Imagens do produto',
     productImagePlaceholderAlt: 'Imagem do produto',
     productNamePlaceholder: 'Produto',
@@ -202,7 +207,6 @@ export const copy = {
     schoolLabelsLink: 'Ver etiquetas',
     schoolLabelsNavigationLabel: 'Etiquetas',
     schoolLabelsPill: 'Volta às aulas',
-    shippingNationwideSuffix: ' • Envio para todo o Brasil',
     shippingUnavailableMessage:
       'Não foi possível calcular o frete. Confira o CEP ou confirme o valor com a gente pelo WhatsApp.',
     shopeeLabel: 'Shopee',
@@ -325,8 +329,20 @@ export function productOrderWhatsApp(product: string): string {
   return `Olá! Tenho interesse em ${product} e gostaria de fazer um pedido.`;
 }
 
+export function reducedPrice(originalPrice: string, price: string): string {
+  return `de ${originalPrice} por ${price}`;
+}
+
 export function schoolLabelClass(value: string): string {
   return `Turma: ${value}`;
+}
+
+export function schoolLabelDelivery(method: string): string {
+  return `Entrega: ${method}`;
+}
+
+export function schoolLabelNeighborhood(neighborhood: string): string {
+  return `Bairro: ${neighborhood}`;
 }
 
 export function schoolLabelPageTitle(name: string): string {

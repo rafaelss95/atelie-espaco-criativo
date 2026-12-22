@@ -37,6 +37,10 @@ function isTone(value: unknown): value is SchoolLabelTone {
   return tones.has(value);
 }
 
+function optionalNumber(value: unknown): number | null {
+  return typeof value === 'number' ? value : null;
+}
+
 function optionalText(value: unknown): string | null {
   return typeof value === 'string' ? value : null;
 }
@@ -61,6 +65,7 @@ function schoolLabelOf(row: DatabaseRow): SchoolLabel[] {
       materialUse: optionalText(row.material_use),
       name: String(row.name),
       options,
+      originalPriceInReais: optionalNumber(row.original_price_in_reais),
       pictureAlt: String(row.picture_alt),
       pictureName: String(row.picture_name),
       priceInReais: Number(row.price_in_reais),
@@ -80,6 +85,7 @@ export type SchoolLabel = {
   materialUse: string | null;
   name: string;
   options: ReadonlyArray<SchoolLabelOption>;
+  originalPriceInReais: number | null;
   pictureAlt: string;
   pictureName: string;
   priceInReais: number;
@@ -88,7 +94,11 @@ export type SchoolLabel = {
   tone: SchoolLabelTone;
 };
 
-export type SchoolLabelChoice = { label: string; priceInReais?: number };
+export type SchoolLabelChoice = {
+  label: string;
+  originalPriceInReais?: number;
+  priceInReais?: number;
+};
 
 export type SchoolLabelItem = {
   count?: number;

@@ -4,17 +4,22 @@ import {
   copy,
   productOrderWhatsApp,
   schoolLabelClass,
+  schoolLabelDelivery,
+  schoolLabelNeighborhood,
   schoolLabelPrice,
   schoolLabelSize,
   schoolLabelTheme,
 } from '#source/copy';
+import { deliveryMethods } from '#source/delivery-methods';
 import { addToCart, cartOpener, closeCart, openCart } from '#tests/browser/helpers/cart';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 
 const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';
+const [deliveryMethod] = deliveryMethods;
 const KIT_NAME = 'Kit 1 - Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
+const NEIGHBORHOOD_NAME = 'Atalaia';
 const THEME_NAME = 'Capivara';
 
 test('the home page leads to the school labels', async ({ page }) => {
@@ -90,6 +95,26 @@ test('each kit shows an example picture and its material', async ({ page }) => {
   }
 });
 
+test('a label shows its price before and after the reduction', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const detail = page.locator('[data-part="product-detail"]');
+  await expect(detail).toContainText('de R$ 36,50');
+  await expect(detail).toContainText('R$ 32,90');
+  await page.goto('/etiquetas');
+  const kit = page.getByRole('main').getByRole('link', { name: KIT_NAME });
+  await expect(kit).toContainText('de R$ 36,50');
+  await expect(kit).toContainText('R$ 32,90');
+});
+
+test('the pages offer delivery in Aracaju and not in the whole country', async ({ page }) => {
+  for (const path of ['/', '/etiquetas', KIT_PATH]) {
+    await page.goto(path);
+    await expect(page).not.toHaveTitle(/envio|brasil/iu);
+    await expect(page.locator('body')).not.toContainText(/envio|correios|todo o brasil/iu);
+    await expect(page.getByRole('contentinfo')).toContainText('Aracaju');
+  }
+});
+
 test('the navigation marks the page of the school labels', async ({ page }) => {
   await page.goto('/');
   const link = await reachableLink(page, copy.text.schoolLabelsNavigationLabel);
@@ -111,6 +136,8 @@ test('the quote carries the details even with a kit in the cart', async ({ page 
   for (const line of [
     productOrderWhatsApp(KIT_NAME),
     schoolLabelClass(CLASS_NAME),
+    schoolLabelDelivery(deliveryMethod),
+    schoolLabelNeighborhood(NEIGHBORHOOD_NAME),
     schoolLabelPrice('R$ 32,90'),
     schoolLabelTheme(THEME_NAME),
   ]) {
@@ -124,6 +151,8 @@ async function fillLabel(page: Page): Promise<void> {
   await main.getByLabel(copy.text.fullNameLabel).fill(CHILD_NAME);
   await main.getByLabel(copy.text.schoolClassLabel, { exact: true }).fill(CLASS_NAME);
   await main.getByLabel(copy.text.schoolLabelThemeLabel, { exact: true }).fill(THEME_NAME);
+  await main.getByLabel(copy.text.neighborhoodLabel).fill(NEIGHBORHOOD_NAME);
+  await main.getByRole('radio', { name: deliveryMethod }).check();
 }
 
 async function quoteMessage(page: Page): Promise<string> {

@@ -1,5 +1,6 @@
 ---
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
+import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
@@ -30,10 +31,11 @@ const pictureSizes = {
       <strong class="school-label-link-steps">{label.itemsHeading}</strong>
     )}
   </SchoolLabelFacts>
-  {label.priceLabel != null && (
-    <span class="school-label-link-lead">{label.priceLabel}</span>
-  )}
-  <span class="school-label-link-price">{schoolLabelPrice(label)}</span>
+  <span class="school-label-link-prices">
+    <SchoolLabelOriginalPrice label={label} />
+    {label.priceLabel}
+    <strong class="school-label-link-price">{schoolLabelPrice(label)}</strong>
+  </span>
 </a>
 <style>
   .school-label-link {
@@ -56,18 +58,21 @@ const pictureSizes = {
     text-align: center;
   }
 
-  .school-label-link-lead {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-14);
-    font-weight: 700;
-    padding: 0 var(--space-8);
-    text-align: center;
-  }
-
   .school-label-link-price {
     color: var(--color-accent);
     font-size: var(--font-size-22);
     font-weight: 900;
+  }
+
+  .school-label-link-prices {
+    align-items: baseline;
+    color: var(--color-text-muted);
+    column-gap: var(--space-8);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    justify-content: center;
     padding: 0 var(--space-8) var(--space-8);
     text-align: center;
   }

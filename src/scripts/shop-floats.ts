@@ -40,7 +40,7 @@ export function startFloats(shop: Shop): void {
       place();
     }
   });
-  for (const section of main?.children ?? []) {
+  for (const section of [findParts('footer', HTMLElement), [...(main?.children ?? [])]].flat()) {
     contentObserver.observe(section);
     signal.addEventListener(
       'abort',
