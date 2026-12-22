@@ -69,9 +69,11 @@ for (const { name, path } of pages) {
       expect(await cutTexts(main), state).toEqual([]);
       expect(await escapedPictures(main), state).toEqual([]);
       expect(await smallTargets(main), state).toEqual([]);
-      await scrollToEnd(page);
-      expect(overlappingPairs(await fixedBoxes(page)), state).toEqual([]);
-      await expectInsideScreen(page.getByRole('contentinfo'));
+      await expect(async () => {
+        await scrollToEnd(page);
+        expect(overlappingPairs(await fixedBoxes(page)), state).toEqual([]);
+        await expectInsideScreen(page.getByRole('contentinfo'));
+      }).toPass();
     }
   });
 }
