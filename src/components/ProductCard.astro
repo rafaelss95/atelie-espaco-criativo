@@ -86,7 +86,13 @@ import { ProductPriceOfferVariant } from '#source/product-price-offer-variant.ts
     align-items: center;
     display: inline-flex;
     min-height: 2.75rem;
-    transition: color var(--duration-200) ease;
+    transition:
+      color var(--duration-200) ease,
+      opacity var(--duration-200) ease;
+  }
+
+  .product-card-link:active {
+    opacity: 0.7;
   }
 
   .product-card-link:hover {

@@ -11,6 +11,7 @@
     background: var(--color-surface);
     border: 0.0625rem solid var(--color-border);
     border-radius: var(--radius-8);
+    display: flex;
     flex-wrap: wrap;
     gap: var(--space-10);
     padding: var(--space-12) var(--space-16);
@@ -18,14 +19,8 @@
     top: 0;
     z-index: var(--layer-sticky);
 
-    @media (--screen-from-45) {
-      display: flex;
-    }
-
     @media (--small-screen) {
       align-content: start;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       min-height: 12.75rem;
     }
   }
