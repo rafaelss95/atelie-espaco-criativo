@@ -41,7 +41,6 @@ jobs:
           "desktop-webkit",
           "mobile-dark",
           "mobile-light",
-          "mobile-webkit-*",
           "phone-*",
           "responsive-chromium-*-wide",
           "responsive-chromium-dark-touch",

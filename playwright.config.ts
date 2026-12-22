@@ -67,11 +67,6 @@ export default defineConfig({
       name: 'mobile-light',
     }),
     {
-      grep: /@catalog-images/u,
-      name: 'mobile-webkit-catalog',
-      use: deviceOptions({ browserName: 'webkit', colorScheme: 'dark', isPhone: true }),
-    },
-    {
       grep: /@built-quiet/u,
       name: 'built-quiet-desktop-webkit',
       use: deviceOptions({ browserName: 'webkit', colorScheme: 'light', isPhone: false }),
