@@ -71,6 +71,7 @@ const { label } = Astro.props as Properties;
     name="delivery-method"
     options={deliveryMethods.map((value) => ({ value }))}
   />
+  <p class="school-label-form-hint">{copy.text.deliveryNote}</p>
   <FloatField label={copy.text.observationsLabel}>
     <textarea
       aria-label={copy.text.observationsLabel}

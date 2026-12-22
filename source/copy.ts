@@ -75,7 +75,7 @@ export const copy = {
     closeMenuAriaLabel: 'Fechar menu',
     couponFloatingPlaceholder: ' ',
     couponLabel: 'Cupom',
-    deliveryMethodLabel: 'Entrega (taxa a consultar)',
+    deliveryMethodLabel: 'Entrega ou retirada',
     deliveryNote: 'Entregamos em todos os bairros de Aracaju. A taxa depende do bairro.',
     deliverySuffix: ' • Entrega em todos os bairros de Aracaju',
     differentialLabel: 'Diferencial:',
@@ -338,7 +338,7 @@ export function schoolLabelClass(value: string): string {
 }
 
 export function schoolLabelDelivery(method: string): string {
-  return `Entrega: ${method}, taxa a consultar`;
+  return `Entrega: ${method}`;
 }
 
 export function schoolLabelNeighborhood(neighborhood: string): string {
