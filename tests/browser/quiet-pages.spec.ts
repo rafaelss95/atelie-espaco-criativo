@@ -6,7 +6,7 @@ import { watchProblems } from '#tests/browser/helpers/page-problems';
 import { LUXURY_KIT_PATH, LUXURY_KIT_TITLE } from '#tests/browser/helpers/products';
 import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
 
-test('the pages stay free of errors through the shop @built-quiet', async ({ page }) => {
+test('the pages stay free of errors through the shop @safari', async ({ page }) => {
   const problems = watchProblems(page);
   await page.goto('/');
   await expect(page.getByRole('main')).toBeVisible();

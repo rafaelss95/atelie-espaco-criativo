@@ -7,11 +7,6 @@ export enum ThemeName {
   LIGHT = 'light',
 }
 
-export function projectTheme(run: TestRun): ThemeName {
-  const scheme = run.project.use.colorScheme;
-  return Object.values(ThemeName).find((theme) => theme === scheme) ?? ThemeName.LIGHT;
-}
-
 export async function saveTheme(page: Page, theme: ThemeName): Promise<void> {
   await page.addInitScript(
     ({ key, value }) => {
@@ -19,6 +14,10 @@ export async function saveTheme(page: Page, theme: ThemeName): Promise<void> {
     },
     { key: THEME_STORAGE_KEY, value: theme },
   );
+}
+
+export function themeOf(colorScheme: string | null | undefined): ThemeName {
+  return Object.values(ThemeName).find((theme) => theme === colorScheme) ?? ThemeName.LIGHT;
 }
 
 export function tokenColor(page: Page, token: string): Promise<string> {
@@ -31,7 +30,3 @@ export function tokenColor(page: Page, token: string): Promise<string> {
     return color;
   }, token);
 }
-
-type TestProject = { use: ThemeSettings };
-type TestRun = { project: TestProject };
-type ThemeSettings = { colorScheme?: string | null | undefined };

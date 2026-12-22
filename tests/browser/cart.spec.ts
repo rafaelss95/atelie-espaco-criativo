@@ -24,7 +24,9 @@ test('the cart opens and closes on the home page', async ({ page }) => {
   await closeCart(page);
 });
 
-test('the side button opens the cart on a wide screen', async ({ page }, information) => {
+test('the side button opens the cart on a wide screen @no-tablet', async ({
+  page,
+}, information) => {
   await page.goto('/catalogo');
   const button = sideCartButton(page);
   if (isPhone(information)) {

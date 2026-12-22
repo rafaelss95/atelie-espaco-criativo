@@ -32,7 +32,7 @@ test('a question reacts to the pointer and to the keyboard @mouse', async ({ pag
   await expect(summary).not.toHaveCSS('outline-style', 'none');
 });
 
-test('the questions use the full width of a phone @touch', async ({ page }) => {
+test('the questions use the full width of a phone @no-tablet @touch', async ({ page }) => {
   await page.goto('/');
   const question = await boxOf(page.locator('[data-part="faq-item"]').first());
   const screen = await screenOf(page);

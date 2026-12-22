@@ -13,6 +13,7 @@ import {
 } from '#tests/browser/helpers/cart';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { menuButton } from '#tests/browser/helpers/navigation';
+import { ThemeName } from '#tests/browser/helpers/themes';
 
 const POINTER_STEP_COUNT = 8;
 const DISABLED_CONTROLS = 'button:disabled, [aria-disabled="true"]';
@@ -97,27 +98,33 @@ test('a disabled control explains itself to a finger @touch', async ({ page }) =
   await expectInsideScreen(reason);
 });
 
-test('axe reports no violations on the pages', async ({ page }) => {
-  for (const path of pagePaths) {
-    await page.goto(path);
-    await expectCleanAudit(page, path);
-  }
-});
+for (const theme of Object.values(ThemeName)) {
+  test.describe(`the ${theme} theme`, () => {
+    test.use({ colorScheme: theme });
 
-test('axe reports no violations on the open states', async ({ page }) => {
-  await page.goto('/catalogo');
-  await openCart(page);
-  await expectCleanAudit(page, 'cart');
-  await page.keyboard.press('Escape');
-  await expect(cartDialog(page)).toBeHidden();
-  await page.goto('/');
-  if (await menuButton(page).isVisible()) {
-    await menuButton(page).click();
-    await expectCleanAudit(page, 'menu');
-  }
-  await page.getByText(copy.text.faqOrderQuestion, { exact: true }).click();
-  await expectCleanAudit(page, 'question');
-});
+    test('axe reports no violations on the pages', async ({ page }) => {
+      for (const path of pagePaths) {
+        await page.goto(path);
+        await expectCleanAudit(page, path);
+      }
+    });
+
+    test('axe reports no violations on the open states', async ({ page }) => {
+      await page.goto('/catalogo');
+      await openCart(page);
+      await expectCleanAudit(page, 'cart');
+      await page.keyboard.press('Escape');
+      await expect(cartDialog(page)).toBeHidden();
+      await page.goto('/');
+      if (await menuButton(page).isVisible()) {
+        await menuButton(page).click();
+        await expectCleanAudit(page, 'menu');
+      }
+      await page.getByText(copy.text.faqOrderQuestion, { exact: true }).click();
+      await expectCleanAudit(page, 'question');
+    });
+  });
+}
 
 async function expectCleanAudit(page: Page, state: string): Promise<void> {
   await settlePage(page);

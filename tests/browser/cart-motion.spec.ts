@@ -10,7 +10,7 @@ const MINIMUM_FRAME_COUNT = 3;
 const SLIDE_TOLERANCE_IN_PIXELS = 2;
 const outsidePoint = { left: 12, top: 140 };
 
-test('the side button keeps its box under the pointer @cart-motion @mouse', async ({ page }) => {
+test('the side button keeps its box under the pointer @mouse', async ({ page }) => {
   await page.goto('/catalogo');
   const button = sideCartButton(page);
   const before = await boxOf(button);
@@ -19,7 +19,7 @@ test('the side button keeps its box under the pointer @cart-motion @mouse', asyn
   expect(await boxOf(button)).toEqual(before);
 });
 
-test('the open cart covers the floating buttons @cart-webkit', async ({ page }) => {
+test('the open cart covers the floating buttons @safari', async ({ page }) => {
   await page.goto('/catalogo');
   const dialog = await openCart(page);
   await expect(dialog).not.toHaveCSS('background-color', TRANSPARENT);
@@ -27,9 +27,7 @@ test('the open cart covers the floating buttons @cart-webkit', async ({ page }) 
   await expect(chat).toHaveCSS('visibility', 'hidden');
 });
 
-test('the side button rides the panel while it opens and closes @cart-motion @mouse', async ({
-  page,
-}) => {
+test('the side button rides the panel while it opens and closes @mouse', async ({ page }) => {
   await page.goto('/catalogo');
   const dialog = cartDialog(page);
   const closings = [

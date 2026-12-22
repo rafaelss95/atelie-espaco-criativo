@@ -11,6 +11,7 @@ import {
 import { openCart } from '#tests/browser/helpers/cart';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
+import { ThemeName } from '#tests/browser/helpers/themes';
 import { isPhone, sizeName } from '#tests/browser/helpers/viewports';
 
 const EDGE_TOLERANCE_IN_PIXELS = 2;
@@ -114,14 +115,20 @@ test('a tooltip names an icon under the pointer @responsive @mouse', async ({ pa
   await expectInsideScreen(tooltip);
 });
 
-test('the pages match their pictures @pictures', async ({ page }, information) => {
-  const size = isPhone(information) ? picturedPhone : picturedDesktop;
-  await page.setViewportSize(size);
-  for (const { name, path } of pages) {
-    await page.goto(path);
-    await expect(page).toHaveScreenshot(`${name}-${sizeName(size)}.png`);
-  }
-});
+for (const theme of Object.values(ThemeName)) {
+  test.describe(`the ${theme} theme`, () => {
+    test.use({ colorScheme: theme });
+
+    test('the pages match their pictures @pictures', async ({ page }, information) => {
+      const size = isPhone(information) ? picturedPhone : picturedDesktop;
+      await page.setViewportSize(size);
+      for (const { name, path } of pages) {
+        await page.goto(path);
+        await expect(page).toHaveScreenshot(`${name}-${theme}-${sizeName(size)}.png`);
+      }
+    });
+  });
+}
 
 function cutTexts(area: Locator): Promise<string[]> {
   return area
