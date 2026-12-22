@@ -54,6 +54,16 @@ const product = {
   weightInGramsPerPiece: 55,
 };
 
+function sitemapRows(
+  query: string,
+  slug: number | string | undefined,
+): ReadonlyArray<Record<string, unknown>> {
+  if (query.includes('school_labels')) {
+    return [{ slug: 'kit-basico' }];
+  }
+  return slug == null || slug === productRow.route_slug ? [productRow] : [];
+}
+
 function databaseEnvironment(): WorkerEnvironment {
   return fakeEnvironment({
     ASSETS: {
@@ -72,9 +82,7 @@ function databaseEnvironment(): WorkerEnvironment {
       },
     },
     PARTY_PRODUCTS_OPEN: 'true',
-    PRODUCT_DATABASE: fakeDatabase((_query, [slug]) =>
-      slug == null || slug === productRow.route_slug ? [productRow] : [],
-    ),
+    PRODUCT_DATABASE: fakeDatabase((query, [slug]) => sitemapRows(query, slug)),
   });
 }
 
@@ -144,6 +152,7 @@ test('builds the product sitemap from active D1 records', async () => {
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(response.headers.get('Content-Type')).toContain('application/xml');
   expect(sitemap).toContain('/etiquetas</loc>');
+  expect(sitemap).toContain('/etiquetas/kit-basico</loc>');
   expect(sitemap).toContain('/produtos/kit-festa-luxo-meninas');
 });
 

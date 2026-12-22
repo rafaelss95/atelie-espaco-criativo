@@ -1,5 +1,10 @@
+import type { PlaywrightWorkerOptions } from '@playwright/test';
 import { defineConfig } from '@playwright/test';
 
+const chromium = {
+  browserName: 'chromium',
+  launchOptions: { args: ['--font-render-hinting=none'] },
+} satisfies Partial<PlaywrightWorkerOptions>;
 const LOCALE = 'pt-BR';
 const PREVIEW_ADDRESS = 'http://127.0.0.1:4173';
 const SCREENSHOT_DIFFERENCE_RATIO = 0.01;
@@ -23,7 +28,7 @@ export default defineConfig({
     {
       grepInvert: /@touch/u,
       name: 'desktop',
-      use: { colorScheme: 'dark', viewport: { height: 800, width: 1280 } },
+      use: { ...chromium, colorScheme: 'dark', viewport: { height: 800, width: 1280 } },
     },
     {
       grep: /@responsive|@safari/u,
@@ -31,11 +36,11 @@ export default defineConfig({
       name: 'iphone',
       use: { ...phone, browserName: 'webkit', colorScheme: 'dark' },
     },
-    { grepInvert: /@mouse/u, name: 'phone', use: { ...phone, colorScheme: 'light' } },
+    { grepInvert: /@mouse/u, name: 'phone', use: { ...chromium, ...phone, colorScheme: 'light' } },
     {
       grepInvert: /@mouse|@no-tablet|@pictures|@responsive/u,
       name: 'tablet',
-      use: { ...phone, colorScheme: 'light', viewport: { height: 1180, width: 820 } },
+      use: { ...chromium, ...phone, colorScheme: 'light', viewport: { height: 1180, width: 820 } },
     },
   ],
   reporter: 'list',

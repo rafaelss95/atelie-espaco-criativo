@@ -103,15 +103,14 @@ const sizes = [
 
   .label-sizes-section-frame {
     display: flex;
-    flex: none;
     justify-content: center;
-    width: 8rem;
   }
 
   .label-sizes-section-item {
     align-items: center;
-    display: flex;
+    display: grid;
     gap: var(--space-16);
+    grid-template-columns: minmax(0, 8rem) minmax(min-content, 1fr);
   }
 
   .label-sizes-section-layout {
@@ -151,6 +150,7 @@ const sizes = [
     border-radius: var(--radius-6);
     display: block;
     height: auto;
+    max-width: 100%;
   }
 
   .label-sizes-section-sample[data-mark='G'] {
