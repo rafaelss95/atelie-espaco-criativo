@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import {
   copy,
@@ -13,7 +13,7 @@ import { pickupSentence } from '#source/store';
 import { boxOf, screenOf } from '#tests/browser/helpers/boxes';
 import { addToCart, cartOpener, closeCart, openCart } from '#tests/browser/helpers/cart';
 import { reachableLink } from '#tests/browser/helpers/navigation';
-import { desktopViewport } from '#tests/browser/helpers/viewports';
+import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';
@@ -233,6 +233,16 @@ test('the mixed sheet offers both materials in the order', async ({ page }) => {
   );
 });
 
+for (const path of ['/', '/etiquetas']) {
+  test(`every section title of ${path} takes a single line`, async ({ page }) => {
+    await page.setViewportSize(narrowPhoneViewport);
+    await page.goto(path);
+    const titles = page.locator('[data-part="section-title"]');
+    await expect(titles).not.toHaveCount(0);
+    await expect.poll(() => wrappedTitles(titles)).toEqual([]);
+  });
+}
+
 test('the picture of a label opens in full', async ({ page }) => {
   await page.goto(KIT_PATH);
   await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
@@ -291,4 +301,15 @@ async function quoteMessage(page: Page): Promise<string> {
   const link = page.getByRole('link', { name: copy.text.schoolLabelQuoteButton });
   const address = new URL((await link.getAttribute('href')) ?? '');
   return address.searchParams.get('text') ?? '';
+}
+
+function wrappedTitles(titles: Locator): Promise<(string | null)[]> {
+  return titles.evaluateAll((elements) =>
+    elements.flatMap((element) => {
+      const { lineHeight } = getComputedStyle(element);
+      const { height } = element.getBoundingClientRect();
+      const lineCount = Math.round(height / Number(lineHeight.replace('px', '')));
+      return lineCount === 1 ? [] : [element.textContent];
+    }),
+  );
 }

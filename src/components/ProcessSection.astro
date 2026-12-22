@@ -3,6 +3,7 @@ import ChooseStepIcon from '#components/ChooseStepIcon.astro';
 import PersonalizeStepIcon from '#components/PersonalizeStepIcon.astro';
 import PrintStepIcon from '#components/PrintStepIcon.astro';
 import ProcessStep from '#components/ProcessStep.astro';
+import ProcessSteps from '#components/ProcessSteps.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SewingMachineIcon from '#components/SewingMachineIcon.astro';
@@ -17,7 +18,7 @@ import { whatsappMeHref } from '#source/store.ts';
     icon={SewingMachineIcon}
     label={copy.text.howWeFulfillOrdersHeading}
   />
-  <div class="process-section-steps">
+  <ProcessSteps>
     <ProcessStep
       title={copy.text.processStepChoose}
       tone={SchoolLabelTone.PINK}
@@ -54,19 +55,5 @@ import { whatsappMeHref } from '#source/store.ts';
       <ShipStepIcon slot="icon" />
       {copy.text.processStepDeliveryDetail}
     </ProcessStep>
-  </div>
+  </ProcessSteps>
 </Section>
-<style>
-  .process-section-steps {
-    display: grid;
-    gap: var(--space-10);
-
-    @media (--screen-from-60) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    @media (--screen-up-to-60) {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-    }
-  }
-</style>

@@ -1,0 +1,17 @@
+<div class="process-steps">
+  <slot />
+</div>
+<style>
+  .process-steps {
+    display: grid;
+    gap: var(--space-10);
+
+    @media (--screen-from-60) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    }
+  }
+</style>

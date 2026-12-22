@@ -3,9 +3,14 @@
   flex: none;
 }
 
-.icon:not([data-size='large'], [data-size='medium'], [data-size='small']) {
+.icon:not([data-size='extra'], [data-size='large'], [data-size='medium'], [data-size='small']) {
   height: 1.125rem;
   width: 1.125rem;
+}
+
+.icon[data-size='extra'] {
+  height: 2.75rem;
+  width: 2.75rem;
 }
 
 .icon[data-size='large'] {

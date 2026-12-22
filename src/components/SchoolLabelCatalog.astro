@@ -1,14 +1,13 @@
 ---
-import LabelFactsSection from '#components/LabelFactsSection.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
 import { copy } from '#source/copy.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { activeSchoolLabels } from '#source/school-labels.ts';
 
-type Properties = { hasKits?: boolean; sizesId?: string };
+type Properties = { hasKits?: boolean };
 
-const { hasKits = true, sizesId } = Astro.props as Properties;
+const { hasKits = true } = Astro.props as Properties;
 const schoolLabels = await activeSchoolLabels();
 const categoryGroups = [
   {
@@ -38,7 +37,6 @@ const groups = hasKits
       ({ category }) => category !== SchoolLabelCategory.KIT,
     );
 ---
-<LabelFactsSection sizesId={sizesId} />
 <div class="school-label-catalog">
   {groups.map(({ category, heading, label }) => (
     <div class="school-label-catalog-group" data-category={category}>

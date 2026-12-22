@@ -43,7 +43,7 @@
   --font-size-28: 1.75rem;
   --font-size-34: 2.125rem;
   --font-size-40: 2.5rem;
-  --font-size-heading: clamp(1.875rem, 3.2vw, 2.5rem);
+  --font-size-heading: min(7.5vw, clamp(1.875rem, 3.2vw, 2.5rem));
   --layer-above: 2;
   --layer-control: 5;
   --layer-dialog: 400;

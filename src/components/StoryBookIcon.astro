@@ -1,6 +1,14 @@
+---
+import type { IconSize } from '#source/icon-size.ts';
+
+type Properties = { size?: IconSize };
+
+const { size } = Astro.props as Properties;
+---
 <svg
   aria-hidden="true"
   class="icon"
+  data-size={size}
   fill="none"
   stroke="currentColor"
   stroke-linecap="round"

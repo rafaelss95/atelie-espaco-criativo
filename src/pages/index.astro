@@ -11,6 +11,7 @@ import HeroSection from '#components/HeroSection.astro';
 import FaqSection from '#components/FaqSection.astro';
 import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
+import LabelFactsSection from '#components/LabelFactsSection.astro';
 import SchoolLabelCatalog from '#components/SchoolLabelCatalog.astro';
 import { copy } from '#source/copy.ts';
 import { LABEL_SIZES_ID } from '#source/school-label-path.ts';
@@ -29,7 +30,8 @@ import { LABEL_SIZES_ID } from '#source/school-label-path.ts';
   <Header />
   <main id="content" tabindex="-1">
     <HeroSection />
-    <SchoolLabelCatalog hasKits={false} sizesId={LABEL_SIZES_ID} />
+    <LabelFactsSection sizesId={LABEL_SIZES_ID} />
+    <SchoolLabelCatalog hasKits={false} />
     <ProcessSection />
     <FeedbackSection
       heading={copy.text.feedbacksSectionHeading}

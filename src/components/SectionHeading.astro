@@ -22,9 +22,13 @@ const {
 <div class="section-heading" data-reveal-item data-variant={variant}>
   <Pill icon={icon} label={label} />
   {isPageTitle ? (
-    <h1 class="section-heading-title">{heading}</h1>
+    <h1 class="section-heading-title" data-part="section-title">
+      {heading}
+    </h1>
   ) : (
-    <h2 class="section-heading-title">{heading}</h2>
+    <h2 class="section-heading-title" data-part="section-title">
+      {heading}
+    </h2>
   )}
 </div>
 <style>

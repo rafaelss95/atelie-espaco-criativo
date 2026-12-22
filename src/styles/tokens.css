@@ -20,7 +20,7 @@
   --color-control-border: var(--color-rose-300);
   --color-control-placeholder: var(--color-neutral-180);
   --color-control-text: var(--color-neutral-370);
-  --color-heading: #08746e;
+  --color-heading: #16245c;
   --color-pill: var(--color-neutral-100);
   --color-surface: var(--color-neutral-100);
   --color-surface-rose: var(--color-rose-170);
@@ -39,7 +39,6 @@
   --hero-grid: #f7dfe6;
   --hero-seal: #16245c;
   --hero-seal-ink: var(--color-neutral-100);
-  --hero-title: #16245c;
   --pill-background: var(--color-fixed-white);
   --pill-border: var(--color-border);
   --pill-color: var(--color-accent);
@@ -216,7 +215,7 @@
   --color-control-border: var(--color-neutral-200);
   --color-control-placeholder: var(--color-rose-380);
   --color-control-text: var(--color-rose-120);
-  --color-heading: var(--label-tone-teal);
+  --color-heading: #fff;
   --color-pill: var(--color-surface-rose);
   --color-surface: var(--color-neutral-380);
   --color-surface-rose: var(--color-neutral-300);
@@ -235,7 +234,6 @@
   --hero-grid: #2e2027;
   --hero-seal: #fff;
   --hero-seal-ink: #16245c;
-  --hero-title: #fff;
   --pill-background: var(--color-pill);
   --pill-border: var(--color-border-accent-soft);
   --pill-color: var(--color-rose-370);

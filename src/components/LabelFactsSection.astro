@@ -1,19 +1,20 @@
 ---
+import KeychainIcon from '#components/KeychainIcon.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import LabelSizes from '#components/LabelSizes.astro';
+import PersonalizeStepIcon from '#components/PersonalizeStepIcon.astro';
+import ProcessStep from '#components/ProcessStep.astro';
+import ProcessSteps from '#components/ProcessSteps.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import StoryBookIcon from '#components/StoryBookIcon.astro';
 import { copy } from '#source/copy.ts';
+import { IconSize } from '#source/icon-size.ts';
+import { SchoolLabelTone } from '#source/school-label-tone.ts';
 
 type Properties = { sizesId?: string };
 
 const { sizesId } = Astro.props as Properties;
-const facts = [
-  copy.text.labelFactPersonalized,
-  copy.text.labelFactThemes,
-  copy.text.labelFactOneName,
-  copy.text.labelFactKeychain,
-];
 ---
 <Section ariaLabel={copy.text.labelFactsHeading}>
   <SectionHeading
@@ -22,14 +23,36 @@ const facts = [
     label={copy.text.labelFactsPill}
   />
   <div class="label-facts-section-body">
-    <div class="label-facts-section-card lift">
-      <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
-      <ul class="label-facts-section-list">
-        {facts.map((fact) => (
-          <li>{fact}</li>
-        ))}
-      </ul>
-    </div>
+    <ProcessSteps>
+      <ProcessStep
+        title={copy.text.labelFactMaterial}
+        tone={SchoolLabelTone.PINK}
+      >
+        <LabelIcon size={IconSize.EXTRA} slot="icon" />
+        {copy.text.labelFactMaterialDetail}
+      </ProcessStep>
+      <ProcessStep
+        title={copy.text.labelFactPersonalization}
+        tone={SchoolLabelTone.TEAL}
+      >
+        <PersonalizeStepIcon slot="icon" />
+        {copy.text.labelFactPersonalizationDetail}
+      </ProcessStep>
+      <ProcessStep
+        title={copy.text.labelFactTheme}
+        tone={SchoolLabelTone.YELLOW}
+      >
+        <StoryBookIcon size={IconSize.EXTRA} slot="icon" />
+        {copy.text.labelFactThemeDetail}
+      </ProcessStep>
+      <ProcessStep
+        title={copy.text.labelFactGift}
+        tone={SchoolLabelTone.PURPLE}
+      >
+        <KeychainIcon size={IconSize.EXTRA} slot="icon" />
+        {copy.text.labelFactGiftDetail}
+      </ProcessStep>
+    </ProcessSteps>
     <div class="label-facts-section-sizes" id={sizesId}>
       <h3 class="label-facts-section-subheading">
         {copy.text.labelSizesTitle}
@@ -42,29 +65,7 @@ const facts = [
   .label-facts-section-body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-20);
-  }
-
-  .label-facts-section-card {
-    --lift-distance: -0.5rem;
-    background: var(--color-surface);
-    border: 0.0625rem solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-small);
-    display: grid;
-    gap: var(--space-16);
-    padding: var(--space-20);
-  }
-
-  .label-facts-section-lead {
-    font-weight: 800;
-  }
-
-  .label-facts-section-list {
-    display: grid;
-    gap: var(--space-8);
-    list-style: disc;
-    padding: 0 0 0 var(--space-20);
+    gap: var(--space-28);
   }
 
   .label-facts-section-sizes {
