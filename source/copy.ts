@@ -7,14 +7,14 @@ export const copy = {
       canonical: 'https://atelie.espacocriativo.workers.dev/catalogo',
       description:
         'Catálogo do Ateliê Espaço Criativo: kits de festa, sacolinhas, batizado, chá revelação e montagem. Escolha o kit e peça no WhatsApp.',
-      image: 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png',
+      image: 'https://atelie.espacocriativo.workers.dev/assets/back-to-school-share.jpg',
       robots: '',
       title: 'Catálogo | Ateliê Espaço Criativo',
     },
     home: {
       canonical: 'https://atelie.espacocriativo.workers.dev/',
       description: `${store.name} (@${store.instagram.handle}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
-      image: 'https://atelie.espacocriativo.workers.dev/assets/open-graph.png',
+      image: 'https://atelie.espacocriativo.workers.dev/assets/back-to-school-share.jpg',
       robots: '',
       title: `${store.name} | Etiquetas Escolares Personalizadas`,
     },

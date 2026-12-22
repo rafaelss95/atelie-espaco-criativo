@@ -77,7 +77,9 @@ function withProductMetadata(html: string, product: ProductApiRecord, address: s
   const [image] = product.images;
   const canonical = escapeHtml(new URL(product.pagePath, address).href);
   const description = escapeHtml(product.description);
-  const imageAddress = escapeHtml(new URL(image?.src ?? '/assets/open-graph.png', address).href);
+  const imageAddress = escapeHtml(
+    new URL(image?.src ?? '/assets/back-to-school-share.jpg', address).href,
+  );
   const title = escapeHtml(product.title);
   const contentByAttribute = {
     'name="description"': description,

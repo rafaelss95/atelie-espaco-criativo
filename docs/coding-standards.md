@@ -32,7 +32,7 @@ Each school label has its own address under `/etiquetas`. Its text, price, and o
 
 Serve `public/favicon.ico`.
 
-Image file names do not contain `atelie`. The share image is `open-graph.png`.
+Image file names do not contain `atelie`. The share image is `back-to-school-share.jpg`.
 
 The side button opens the cart and stays centered on the right edge. It does not cover the top button, WhatsApp, or the catalog button. Its icon lifts on hover and focus, using only transform and opacity. Adding an item bumps the icon and the counter. The click box stays still.
 
