@@ -13,6 +13,18 @@ test('the local server answers the store API from the migrations', async () => {
   expect(missing.status).toBe(HttpStatusCode.NOT_FOUND);
 });
 
+test('the local server answers the sitemap from the migrations', async () => {
+  const response = await localAnswer('/sitemap.xml');
+  expect(response.status).toBe(HttpStatusCode.OK);
+  await expect(response.text()).resolves.toContain('/etiquetas/kit-basico</loc>');
+});
+
+test('the local server keeps the preview host on the catalog redirect', async () => {
+  const response = await localAnswer('/catalogo', { redirect: 'manual' });
+  expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
+  expect(response.headers.get('Location')).toBe(`${new URL(response.url).origin}/etiquetas`);
+});
+
 test('the local server reads the body of a request', async () => {
   const response = await localAnswer('/api/coupons', {
     body: JSON.stringify({ code: 'NO SUCH COUPON' }),

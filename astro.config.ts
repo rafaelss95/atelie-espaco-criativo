@@ -10,6 +10,8 @@ const PRODUCT_PAGES_PATH = '/produtos/';
 const TEMPLATE_PATH = '/produtos/_modelo';
 const localAnswers = {
   '/api': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
+  '/catalogo': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
+  '/sitemap.xml': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
   [PRODUCT_PAGES_PATH]: {
     bypass: ({ url = '/' }: IncomingMessage) => templateAddress(url),
     target: LOCAL_ADDRESS,

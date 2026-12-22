@@ -1,6 +1,11 @@
 import { expect, test } from 'vitest';
 import { HttpStatusCode } from '#source/http-status-code.ts';
-import { API_ORIGIN, fakeEnvironment, getRequest } from '#tests/worker-environment.ts';
+import {
+  API_ORIGIN,
+  fakeDatabase,
+  fakeEnvironment,
+  getRequest,
+} from '#tests/worker-environment.ts';
 import worker from '#worker';
 
 test.each(['/catalogo', '/produtos/tubete', '/produtos/_modelo'])(
@@ -21,10 +26,14 @@ test('opens the catalog again with the setting of the Worker', async () => {
 });
 
 test('lists only the school labels in the sitemap while the party products are closed', async () => {
-  const response = await worker.fetch(getRequest('/sitemap.xml'), fakeEnvironment());
+  const response = await worker.fetch(
+    getRequest('/sitemap.xml'),
+    fakeEnvironment({ PRODUCT_DATABASE: fakeDatabase(() => [{ slug: 'kit-basico' }]) }),
+  );
   const sitemap = await response.text();
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(sitemap).toContain(`${API_ORIGIN}/etiquetas</loc>`);
+  expect(sitemap).toContain(`${API_ORIGIN}/etiquetas/kit-basico</loc>`);
   expect(sitemap).not.toContain('/catalogo');
   expect(sitemap).not.toContain('/produtos/');
 });
