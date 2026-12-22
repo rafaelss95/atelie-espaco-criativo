@@ -225,8 +225,7 @@ test('the questions tell the payment and the delivery and a label does not ask',
   await page.goto('/');
   for (const [question, answer] of [
     [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
-    [copy.text.faqDeliveryQuestion, copy.text.faqDeliveryAnswer],
-    [copy.text.faqPickupQuestion, pickupSentence()],
+    [copy.text.faqDeliveryQuestion, `${copy.text.faqDeliveryAnswer}\n${pickupSentence()}`],
     [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeDetail],
   ] as const) {
     const item = page.locator('[data-part="faq-item"]', { hasText: question });

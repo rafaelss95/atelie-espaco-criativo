@@ -13,32 +13,32 @@ const categoryGroups = [
   {
     category: SchoolLabelCategory.KIT,
     heading: copy.text.labelKitsHeading,
-    isWide: true,
     label: copy.text.labelKitsPill,
+    span: 'all',
   },
   {
     category: SchoolLabelCategory.STICKER,
     heading: copy.text.labelStickersHeading,
-    isWide: false,
     label: copy.text.labelStickersPill,
+    span: 'half',
   },
   {
     category: SchoolLabelCategory.KEYCHAIN,
     heading: copy.text.labelKeychainsHeading,
-    isWide: false,
     label: copy.text.labelKeychainsPill,
+    span: 'half',
   },
   {
     category: SchoolLabelCategory.SHEET,
     heading: copy.text.labelSheetsHeading,
-    isWide: true,
     label: copy.text.labelSheetsPill,
+    span: 'two-thirds',
   },
   {
     category: SchoolLabelCategory.COLLECTION,
     heading: copy.text.labelCollectionHeading,
-    isWide: true,
     label: copy.text.labelCollectionPill,
+    span: 'third',
   },
 ];
 const groups = hasKits
@@ -48,8 +48,8 @@ const groups = hasKits
     );
 ---
 <div class="school-label-catalog">
-  {groups.map(({ category, heading, isWide, label }) => (
-    <div class="school-label-catalog-group" data-wide={isWide ? '' : undefined}>
+  {groups.map(({ category, heading, label, span }) => (
+    <div class="school-label-catalog-group" data-span={span}>
       <SchoolLabelsSection
         heading={heading}
         icon={LabelIcon}
@@ -70,7 +70,7 @@ const groups = hasKits
 
     @media (--screen-from-60) {
       column-gap: var(--space-24);
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
     @media (--screen-up-to-60) {
@@ -78,9 +78,27 @@ const groups = hasKits
     }
   }
 
-  .school-label-catalog-group[data-wide] {
+  .school-label-catalog-group[data-span='all'] {
     @media (--screen-from-60) {
       grid-column: 1 / -1;
+    }
+  }
+
+  .school-label-catalog-group[data-span='half'] {
+    @media (--screen-from-60) {
+      grid-column: span 3;
+    }
+  }
+
+  .school-label-catalog-group[data-span='third'] {
+    @media (--screen-from-60) {
+      grid-column: span 2;
+    }
+  }
+
+  .school-label-catalog-group[data-span='two-thirds'] {
+    @media (--screen-from-60) {
+      grid-column: span 4;
     }
   }
 </style>

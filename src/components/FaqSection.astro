@@ -2,22 +2,44 @@
 import QuestionIcon from '#components/QuestionIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { copy, faqStudioLocationAnswer } from '#source/copy.ts';
-import { pickupSentence, store } from '#source/store.ts';
+import { copy } from '#source/copy.ts';
+import { pickupSentence } from '#source/store.ts';
 
 const questions = [
-  [copy.text.faqOrderQuestion, copy.text.faqOrderAnswer],
-  [copy.text.faqMaterialQuestion, copy.text.faqMaterialAnswer],
-  [copy.text.faqAnyThemeQuestion, copy.text.faqAnyThemeAnswer],
-  [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
-  [copy.text.faqArtApprovalQuestion, copy.text.faqArtApprovalAnswer],
-  [copy.text.faqDeliveryQuestion, copy.text.faqDeliveryAnswer],
-  [copy.text.faqPickupQuestion, pickupSentence()],
-  [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeDetail],
-  [
-    copy.text.faqStudioLocationQuestion,
-    faqStudioLocationAnswer(store.address.number),
-  ],
+  {
+    parts: [{ heading: null, text: copy.text.faqOrderAnswer }],
+    question: copy.text.faqOrderQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqMaterialAnswer }],
+    question: copy.text.faqMaterialQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqAnyThemeAnswer }],
+    question: copy.text.faqAnyThemeQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqPaymentAnswer }],
+    question: copy.text.faqPaymentQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqArtApprovalAnswer }],
+    question: copy.text.faqArtApprovalQuestion,
+  },
+  {
+    parts: [
+      {
+        heading: copy.text.faqDeliveryHeading,
+        text: copy.text.faqDeliveryAnswer,
+      },
+      { heading: copy.text.faqPickupHeading, text: pickupSentence() },
+    ],
+    question: copy.text.faqDeliveryQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqProductionTimeDetail }],
+    question: copy.text.faqProductionTimeQuestion,
+  },
 ] as const;
 ---
 <Section id="duvidas-frequentes">
@@ -27,12 +49,19 @@ const questions = [
     label={copy.text.faqNavigationLabel}
   />
   <div class="faq-section-list">
-    {questions.map(([question, answer]) => (
+    {questions.map(({ parts, question }) => (
       <details class="faq-section-item float" data-part="faq-item" name="faq">
         <summary class="faq-section-question">{question}</summary>
         <div class="faq-section-answer" data-part="faq-answer">
-          {answer.split('\n').map((paragraph) => (
-            <p>{paragraph}</p>
+          {parts.map(({ heading, text }) => (
+            <>
+              {heading != null && (
+                <strong class="faq-section-part">{heading}</strong>
+              )}
+              {text.split('\n').map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </>
           ))}
         </div>
       </details>
@@ -94,6 +123,11 @@ const questions = [
     display: flex;
     flex-direction: column;
     gap: var(--space-12);
+  }
+
+  .faq-section-part {
+    color: var(--color-text);
+    font-weight: 900;
   }
 
   .faq-section-question {

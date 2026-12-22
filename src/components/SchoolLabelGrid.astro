@@ -9,16 +9,20 @@ const { schoolLabels } = Astro.props as Properties;
 <ul class="school-label-grid" data-part="school-label-grid">
   {schoolLabels.map((label) => (
     <li class="school-label-grid-item">
-      <SchoolLabelLink label={label} />
+      <SchoolLabelLink isRoomy label={label} />
     </li>
   ))}
 </ul>
 <style>
   .school-label-grid {
     display: flex;
-    gap: var(--space-12);
+
+    @media (--screen-from-45) {
+      gap: var(--space-24);
+    }
 
     @media (--small-screen) {
+      gap: var(--space-12);
       overflow: auto hidden;
       padding: var(--space-10) 0 var(--space-16);
       scroll-snap-type: x mandatory;
@@ -27,11 +31,12 @@ const { schoolLabels } = Astro.props as Properties;
   }
 
   .school-label-grid-item {
+    container-type: inline-size;
     min-width: 0;
     scroll-snap-align: start;
 
     @media (--screen-from-45) {
-      flex: 0 1 17.4375rem;
+      flex: 1 1 0;
     }
 
     @media (--small-screen) {

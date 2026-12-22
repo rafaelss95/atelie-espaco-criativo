@@ -15,7 +15,6 @@ import {
   couponDiscountOffer,
   couponDiscountPercentage,
   currencyAmount,
-  faqStudioLocationAnswer,
   feedbackDetails,
   feedbackRatingAriaLabel,
   instagramHandleAriaLabel,
@@ -94,10 +93,6 @@ test('writes the values into the prices, coupons and labels', () => {
   expect(feedbackRatingAriaLabel(RATING, SEVERAL)).toBe('4 de 5 estrelas');
   expect(instagramHandleAriaLabel('@loja', 'Instagram')).toBe('@loja, Instagram');
   expect(perPiecePrice('R$ 2,50')).toBe('R$ 2,50 por peça');
-});
-
-test('writes the address of the studio into its answer', () => {
-  expect(faqStudioLocationAnswer('10')).toContain('Avenida Tancredo Neves, 10, Ponto Novo');
 });
 
 test('writes the values into the examples and hints of the forms', () => {

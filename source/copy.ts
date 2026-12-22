@@ -91,7 +91,8 @@ export const copy = {
     faqArtApprovalQuestion: 'Vou ver a arte antes?',
     faqDeliveryAnswer:
       'Realizamos entregas em todos os bairros de Aracaju e regiões próximas, com o motoboy da nossa empresa, mediante uma pequena taxa de entrega.\nCaso a mamãe prefira solicitar a entrega por aplicativo, também é possível! Basta nos enviar o link da corrida e o código de confirmação para liberarmos o pedido.',
-    faqDeliveryQuestion: 'Onde vocês entregam?',
+    faqDeliveryHeading: 'Entrega',
+    faqDeliveryQuestion: 'Como funciona a entrega e a retirada?',
     faqMaterialAnswer:
       'Depende do material. O Kit Maternal, a cartela em vinil e o adesivo vinil são laváveis. Os outros kits e a cartela clássica são em papel fotográfico gloss, que tem alta durabilidade e resistência, mas é para itens que não são laváveis.',
     faqMaterialQuestion: 'As etiquetas podem molhar?',
@@ -102,12 +103,11 @@ export const copy = {
     faqPaymentAnswer:
       'O pagamento é do valor total das etiquetas, combinado pelo WhatsApp. O pedido só fica confirmado quando você envia o comprovante.',
     faqPaymentQuestion: 'Como funciona o pagamento?',
-    faqPickupQuestion: 'Posso retirar no ateliê?',
+    faqPickupHeading: 'Retirada no ateliê',
     faqProductionTimeAnswer: `O prazo de produção é de ${store.productionTime}.`,
     faqProductionTimeDetail: `O prazo de produção é de ${store.productionTime}. Depois combinamos pelo WhatsApp a entrega ou a retirada.`,
     faqProductionTimeQuestion: 'Qual é o prazo de produção?',
     faqSectionHeading: 'Antes de pedir',
-    faqStudioLocationQuestion: 'Onde fica o ateliê?',
     feedbacksLabel: 'Feedbacks',
     feedbacksNavigationLabel: 'Feedbacks',
     feedbacksSectionHeading: 'Quem já encomendou',
@@ -129,7 +129,7 @@ export const copy = {
     instagramLabel: 'Instagram',
     invalidCouponMessage: 'Cupom inválido',
     kitPreviewLabel: 'Prévia do kit',
-    labelCollectionHeading: 'Inspirado no seu pequeno',
+    labelCollectionHeading: 'Do seu jeitinho',
     labelCollectionPill: 'Mascotinho',
     labelFactGift:
       'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila ou estojo do seu filho(a).',
@@ -275,10 +275,6 @@ export function couponDiscountPercentage(percentage: number): string {
 
 export function currencyAmount(amount: string): string {
   return `R$ ${amount}`;
-}
-
-export function faqStudioLocationAnswer(streetNumber: string): string {
-  return `No Condomínio Eucaliptos, Avenida Tancredo Neves, ${streetNumber}, Ponto Novo, Aracaju, SE. Para retirar o pedido, marque a hora pelo WhatsApp.`;
 }
 
 export function feedbackDetails(product: string, quantity: number, place: string): string {

@@ -71,6 +71,9 @@ function formatPickupClock(value: string): string {
 }
 
 export function pickupSentence(): string {
+  const { city, condominium, neighborhood, number, state } = store.address;
   const { closes, days, opens } = store.pickup;
-  return `A retirada é de ${days}, das ${formatPickupClock(opens)} às ${formatPickupClock(closes)}, com hora marcada, combinada na confirmação do pedido.`;
+  const place = `${condominium}, Avenida Tancredo Neves, ${number}, ${neighborhood}, ${city}, ${state}`;
+  const hours = `de ${days}, das ${formatPickupClock(opens)} às ${formatPickupClock(closes)}`;
+  return `No ${place}, ${hours}. É com hora marcada, combinada pelo WhatsApp na confirmação do pedido.`;
 }
