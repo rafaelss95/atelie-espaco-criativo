@@ -1,0 +1,81 @@
+---
+import DeliveryIcon from '#components/DeliveryIcon.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { copy } from '#source/copy.ts';
+import { deliveryMethods } from '#source/delivery-methods.ts';
+import { pickupSentence } from '#source/store.ts';
+---
+<Section ariaLabel={copy.text.deliveryHeading}>
+  <SectionHeading
+    heading={copy.text.deliveryHeading}
+    icon={DeliveryIcon}
+    label={copy.text.processStepDelivery}
+  />
+  <div class="delivery-section-layout">
+    <div class="delivery-section-panel" data-tone="pink">
+      <h3 class="delivery-section-title">{copy.text.processStepDelivery}</h3>
+      <p>{copy.text.deliveryNote}</p>
+      <ul class="delivery-section-list">
+        {deliveryMethods.map((method) => (
+          <li>{method}</li>
+        ))}
+      </ul>
+      <p>{copy.text.deliveryFeeNote}</p>
+    </div>
+    <div class="delivery-section-panel" data-tone="teal">
+      <h3 class="delivery-section-title">{copy.text.pickupHeading}</h3>
+      <p>{pickupSentence()}</p>
+    </div>
+  </div>
+</Section>
+<style>
+  .delivery-section-layout {
+    display: grid;
+    gap: var(--space-24);
+    padding: 0 0 var(--space-48);
+
+    @media (--screen-from-60) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .delivery-section-list {
+    display: grid;
+    font-weight: 800;
+    gap: var(--space-8);
+    list-style: disc;
+    padding: 0 0 0 var(--space-20);
+  }
+
+  .delivery-section-panel {
+    align-content: start;
+    background: var(--color-surface);
+    border: 0.1875rem solid var(--delivery-tone);
+    border-radius: var(--radius-card);
+    display: grid;
+    gap: var(--space-12);
+    padding: var(--space-20);
+  }
+
+  .delivery-section-panel[data-tone='pink'] {
+    --delivery-tone: var(--label-tone-pink);
+  }
+
+  .delivery-section-panel[data-tone='teal'] {
+    --delivery-tone: var(--label-tone-teal);
+  }
+
+  .delivery-section-title {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: var(--font-size-26);
+    font-weight: 900;
+    line-height: var(--line-height-flat);
+    text-transform: uppercase;
+  }
+</style>

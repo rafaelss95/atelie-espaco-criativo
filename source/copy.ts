@@ -75,7 +75,8 @@ export const copy = {
     closeMenuAriaLabel: 'Fechar menu',
     couponFloatingPlaceholder: ' ',
     couponLabel: 'Cupom',
-    deliveryMethodLabel: 'Entrega ou retirada',
+    deliveryFeeNote: 'Taxa a consultar pelo WhatsApp.',
+    deliveryHeading: 'Entrega e retirada',
     deliveryNote: 'Entregamos em todos os bairros de Aracaju. A taxa depende do bairro.',
     deliverySuffix: ' • Entrega em todos os bairros de Aracaju',
     differentialLabel: 'Diferencial:',
@@ -146,14 +147,13 @@ export const copy = {
     labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
     labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
     labelSizesHeading: 'Tamanho das etiquetas',
+    labelSizesLink: 'Ver o tamanho das etiquetas',
     labelSizesNavigationLabel: 'Tamanhos',
     madeToOrder: 'Sob encomenda',
     mainNavigationAriaLabel: 'Navegação principal',
     menuTooltip: 'Menu',
     nameLabel: 'Nome',
     namePlaceholderExample: 'Ex.: Helena',
-    neighborhoodLabel: 'Bairro em Aracaju',
-    neighborhoodPlaceholder: 'Para consultar a taxa',
     nextProductImageLabel: 'Próxima imagem do produto',
     notFoundDescription: 'O endereço não existe. Volte para o início ou veja as etiquetas.',
     notFoundHeading: 'Não encontramos essa página',
@@ -168,6 +168,7 @@ export const copy = {
     paymentHeading: 'Pagamento',
     personalizationPreviewPlaceholderAge: 'Idade',
     personalizationPreviewPlaceholderName: 'Nome',
+    pickupHeading: 'Retirada no ateliê',
     pieceQuantityLabel: 'Quantidade de peças',
     postalCodeLabel: 'CEP',
     previousProductImageLabel: 'Imagem anterior do produto',
@@ -335,14 +336,6 @@ export function reducedPrice(originalPrice: string, price: string): string {
 
 export function schoolLabelClass(value: string): string {
   return `Turma: ${value}`;
-}
-
-export function schoolLabelDelivery(method: string): string {
-  return `Entrega: ${method}`;
-}
-
-export function schoolLabelNeighborhood(neighborhood: string): string {
-  return `Bairro: ${neighborhood}`;
 }
 
 export function schoolLabelPageTitle(name: string): string {

@@ -4,8 +4,6 @@ import {
   copy,
   productOrderWhatsApp,
   schoolLabelClass,
-  schoolLabelDelivery,
-  schoolLabelNeighborhood,
   schoolLabelPrice,
   schoolLabelSize,
   schoolLabelTheme,
@@ -16,10 +14,8 @@ import { reachableLink } from '#tests/browser/helpers/navigation';
 
 const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';
-const [deliveryMethod] = deliveryMethods;
 const KIT_NAME = 'Kit 1 - Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
-const NEIGHBORHOOD_NAME = 'Atalaia';
 const THEME_NAME = 'Capivara';
 
 test('the home page leads to the school labels', async ({ page }) => {
@@ -73,7 +69,7 @@ test('each label shows what comes in it, in the list and on its page', async ({ 
   for (const path of ['/etiquetas', KIT_PATH]) {
     await page.goto(path);
     const facts = page.locator('[data-part="school-label-facts"]', { hasText: '53 etiquetas' });
-    for (const text of ['11 etiquetas G', '6x8 cm', 'Ideal para caderno', '1 chaveirinho']) {
+    for (const text of ['11 etiquetas G', '12 etiquetas M', '30 etiquetas P', '1 chaveirinho']) {
       await expect(facts).toContainText(text);
     }
   }
@@ -115,6 +111,24 @@ test('the pages offer delivery in Aracaju and not in the whole country', async (
   }
 });
 
+test('the home page tells how the order arrives and a label does not ask', async ({ page }) => {
+  await page.goto('/');
+  const delivery = page.getByRole('region', { name: copy.text.deliveryHeading });
+  for (const text of [...deliveryMethods, copy.text.deliveryFeeNote, copy.text.pickupHeading]) {
+    await expect(delivery).toContainText(text);
+  }
+  await page.goto(KIT_PATH);
+  await expect(page.locator('[data-part="product-form"]').getByRole('radio')).toHaveCount(0);
+});
+
+test('a label leads to the sizes instead of repeating them', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const main = page.getByRole('main');
+  await expect(main).not.toContainText('6x8 cm');
+  await main.getByRole('link', { name: copy.text.labelSizesLink }).click();
+  await expect(page.getByRole('heading', { name: copy.text.labelSizesHeading })).toBeInViewport();
+});
+
 test('the navigation marks the page of the school labels', async ({ page }) => {
   await page.goto('/');
   const link = await reachableLink(page, copy.text.schoolLabelsNavigationLabel);
@@ -136,8 +150,6 @@ test('the quote carries the details even with a kit in the cart', async ({ page 
   for (const line of [
     productOrderWhatsApp(KIT_NAME),
     schoolLabelClass(CLASS_NAME),
-    schoolLabelDelivery(deliveryMethod),
-    schoolLabelNeighborhood(NEIGHBORHOOD_NAME),
     schoolLabelPrice('R$ 32,90'),
     schoolLabelTheme(THEME_NAME),
   ]) {
@@ -151,8 +163,6 @@ async function fillLabel(page: Page): Promise<void> {
   await main.getByLabel(copy.text.fullNameLabel).fill(CHILD_NAME);
   await main.getByLabel(copy.text.schoolClassLabel, { exact: true }).fill(CLASS_NAME);
   await main.getByLabel(copy.text.schoolLabelThemeLabel, { exact: true }).fill(THEME_NAME);
-  await main.getByLabel(copy.text.neighborhoodLabel).fill(NEIGHBORHOOD_NAME);
-  await main.getByRole('radio', { name: deliveryMethod }).check();
 }
 
 async function quoteMessage(page: Page): Promise<string> {
