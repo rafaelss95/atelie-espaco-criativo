@@ -11,6 +11,7 @@ import {
 } from '#source/copy';
 import { deliveryMethods } from '#source/delivery-methods';
 import { pickupSentence } from '#source/store';
+import { boxOf, screenOf } from '#tests/browser/helpers/boxes';
 import { addToCart, cartOpener, closeCart, openCart } from '#tests/browser/helpers/cart';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 
@@ -75,6 +76,26 @@ test('each label shows what comes in it, in the list and on its page', async ({ 
       await expect(facts).toContainText(text);
     }
   }
+});
+
+test('the kits pass to the side on a phone, with a piece of the next one in sight @no-tablet @safari @touch', async ({
+  page,
+}) => {
+  await page.goto('/etiquetas');
+  const kits = page.locator('[data-part="school-label-grid"]').first();
+  const cards = kits.getByRole('listitem').filter({ has: page.getByRole('link') });
+  await kits.scrollIntoViewIfNeeded();
+  await expect(cards.first()).toContainText('Kit Maternal');
+  const first = await boxOf(cards.first());
+  const second = await boxOf(cards.nth(1));
+  const screen = await screenOf(page);
+  expect(second.y).toBe(first.y);
+  expect(second.x).toBeLessThan(screen.width);
+  await kits.evaluate((element) => {
+    element.scrollTo({ left: element.scrollWidth });
+  });
+  await expect(cards.last()).toBeInViewport({ ratio: 0.5 });
+  await expect(cards.first()).not.toBeInViewport();
 });
 
 test('each kit shows an example picture and its material', async ({ page }) => {

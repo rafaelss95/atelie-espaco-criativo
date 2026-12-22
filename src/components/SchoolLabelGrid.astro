@@ -6,9 +6,9 @@ type Properties = { schoolLabels: ReadonlyArray<SchoolLabel> };
 
 const { schoolLabels } = Astro.props as Properties;
 ---
-<ul class="school-label-grid">
+<ul class="school-label-grid" data-part="school-label-grid">
   {schoolLabels.map((label) => (
-    <li>
+    <li class="school-label-grid-item">
       <SchoolLabelLink label={label} />
     </li>
   ))}
@@ -18,12 +18,26 @@ const { schoolLabels } = Astro.props as Properties;
     display: grid;
     gap: var(--space-16);
 
+    @media (--screen-45-to-60) {
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    }
+
     @media (--screen-from-60) {
       grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     }
 
-    @media (--screen-up-to-60) {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    @media (--small-screen) {
+      grid-auto-columns: minmax(84%, 1fr);
+      grid-auto-flow: column;
+      overflow: auto hidden;
+      padding: var(--space-10) 0 var(--space-16);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
     }
+  }
+
+  .school-label-grid-item {
+    min-width: 0;
+    scroll-snap-align: start;
   }
 </style>
