@@ -14,6 +14,7 @@ import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { isPhone, sizeName } from '#tests/browser/helpers/viewports';
 
 const EDGE_TOLERANCE_IN_PIXELS = 2;
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const TARGET_SIZE_IN_PIXELS = 44;
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const pages = [
@@ -117,8 +118,15 @@ test('a tooltip names an icon under the pointer @responsive @mouse', async ({ pa
 test('the pages match their pictures @pictures', async ({ page }, information) => {
   const size = isPhone(information) ? picturedPhone : picturedDesktop;
   await page.setViewportSize(size);
+  await page.route('**/assets/products/*.svg', async (route) => {
+    const response = await route.fetch();
+    const drawing = await response.text();
+    await route.fulfill({ body: drawing.replaceAll(REDUCED_MOTION_QUERY, 'all'), response });
+  });
   for (const { name, path } of pages) {
     await page.goto(path);
+    await expect(page.locator('body')).toHaveAttribute('data-shop-ready', 'true');
+    await expect(page.getByText(copy.text.productNamePlaceholder, { exact: true })).toHaveCount(0);
     await expect(page).toHaveScreenshot(`${name}-${sizeName(size)}.png`);
   }
 });

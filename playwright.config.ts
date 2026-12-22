@@ -6,6 +6,7 @@ import type {
 import { defineConfig } from '@playwright/test';
 
 const browserNames = ['chromium', 'webkit'] as const;
+const chromiumArguments = ['--font-render-hinting=none'];
 const colorSchemes = ['dark', 'light'] as const;
 const DESKTOP_HEIGHT_IN_PIXELS = 800;
 const DESKTOP_WIDTH_IN_PIXELS = 1280;
@@ -109,6 +110,7 @@ function deviceOptions(device: Device): DeviceOptions {
     deviceScaleFactor: 1,
     hasTouch: device.isPhone,
     isMobile: device.isPhone,
+    launchOptions: device.browserName === 'chromium' ? { args: chromiumArguments } : {},
     locale: LOCALE,
     timezoneId: TIME_ZONE,
     viewport: device.isPhone ? phoneViewport : desktopViewport,
