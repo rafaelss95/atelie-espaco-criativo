@@ -3,7 +3,7 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.0",
-    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#6d05694ffc72cb70a143428424295cedb62f2fb0",
+    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#dbb882d268b5fde90eb2c5dc8e6f59787d446e19",
     "@types/node": "22.20.7",
     "@vitest/coverage-v8": "5.1.2",
     "astro": "7.4.14",
