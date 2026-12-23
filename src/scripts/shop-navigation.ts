@@ -38,10 +38,20 @@ export function startNavigation(shop: Shop): void {
   updateScrollSpy();
   if (!isReturningHome()) {
     requestAnimationFrame(() => {
-      requestAnimationFrame(scrollToHash);
+      requestAnimationFrame(() => {
+        scrollToHash(signal);
+      });
     });
   }
-  globalThis.addEventListener('hashchange', scrollToHash, { signal });
+  globalThis.addEventListener(
+    'hashchange',
+    ({ newURL, oldURL }) => {
+      if (new URL(newURL).pathname === new URL(oldURL).pathname) {
+        scrollToHash(signal);
+      }
+    },
+    { signal },
+  );
   document
     .querySelector('main')
     ?.addEventListener('scroll', updateScrollSpy, { passive: true, signal });
@@ -64,16 +74,18 @@ function scrollMainToPart(name: string, behavior: ScrollBehavior): boolean {
   return true;
 }
 
-function scrollToHash(): void {
+function scrollToHash(signal: AbortSignal): void {
   const name = decodeURIComponent(location.hash.replace(/^#/u, ''));
   const isLinked = spyLinks().some((link) => link.dataset.scroll === name);
-  if (!isLinked || document.querySelector(partSelector(name)) == null) {
+  if (signal.aborted || !isLinked || document.querySelector(partSelector(name)) == null) {
     return;
   }
   for (const delay of [0, SHORT_HASH_RETRY_IN_MILLISECONDS, LONG_HASH_RETRY_IN_MILLISECONDS]) {
     globalThis.setTimeout(() => {
-      scrollMainToPart(name, 'auto');
-      updateScrollSpy();
+      if (!signal.aborted) {
+        scrollMainToPart(name, 'auto');
+        updateScrollSpy();
+      }
     }, delay);
   }
 }
