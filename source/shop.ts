@@ -2,6 +2,7 @@ export const shop = {
   address: {
     city: 'Aracaju',
     condominium: 'Condomínio Eucaliptos',
+    country: 'BR',
     neighborhood: 'Ponto Novo',
     number: '131',
     postalCode: '49025-620',
@@ -12,7 +13,12 @@ export const shop = {
   instagram: 'atelieespacocriativo__',
   name: 'Ateliê Espaço Criativo',
   ownerBirthDate: '2001-02-04',
-  pickup: { closes: '18:30', days: 'segunda a sexta', opens: '09:00' },
+  pickup: {
+    closes: '18:30',
+    days: 'segunda a sexta',
+    daysOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+  },
   productionTime: '3 dias úteis',
   whatsapp: '5579999211250',
 } as const;
@@ -47,7 +53,7 @@ export function shopJsonLd(): Record<string, unknown> {
     '@type': 'Store',
     address: {
       '@type': 'PostalAddress',
-      addressCountry: 'BR',
+      addressCountry: shop.address.country,
       addressLocality: shop.address.city,
       addressRegion: shop.address.state,
       postalCode: shop.address.postalCode,
@@ -59,7 +65,7 @@ export function shopJsonLd(): Record<string, unknown> {
       {
         '@type': 'OpeningHoursSpecification',
         closes: shop.pickup.closes,
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        dayOfWeek: shop.pickup.daysOfWeek,
         opens: shop.pickup.opens,
       },
     ],
