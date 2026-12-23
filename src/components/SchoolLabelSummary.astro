@@ -32,9 +32,12 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
     display: grid;
     gap: var(--space-6) var(--space-16);
 
+    @media (--large-screen) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
     @media (--screen-from-60) {
       border-bottom: 0.0625rem solid var(--color-border);
-      grid-template-columns: minmax(0, 1fr) auto;
       justify-self: center;
       padding: 0 0 var(--space-14);
       width: calc(100% - 2 * var(--space-18));
@@ -60,7 +63,7 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
     font-size: var(--font-size-15);
     line-height: var(--line-height-snug);
 
-    @media (--screen-from-60) {
+    @media (--large-screen) {
       grid-column: 1 / -1;
     }
   }
@@ -69,12 +72,12 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
     display: flex;
     gap: var(--space-4) var(--space-8);
 
-    @media (--screen-from-60) {
+    @media (--large-screen) {
       align-items: flex-end;
       flex-direction: column;
     }
 
-    @media (--screen-up-to-60) {
+    @media (--medium-screen) {
       align-items: baseline;
       flex-wrap: wrap;
     }
