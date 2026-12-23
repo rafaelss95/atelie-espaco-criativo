@@ -58,7 +58,7 @@ export default defineConfig({
         plugins: [
           {
             Once(root, { AtRule }) {
-              for (const { groups } of screens.matchAll(CUSTOM_MEDIA_PATTERN)) {
+              for (const { groups } of SCREENS.matchAll(CUSTOM_MEDIA_PATTERN)) {
                 root.prepend(new AtRule({ name: 'custom-media', params: groups?.params ?? '' }));
               }
             },
