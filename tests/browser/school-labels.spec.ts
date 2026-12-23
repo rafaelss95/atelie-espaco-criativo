@@ -81,7 +81,9 @@ test('the order and the price of a sheet follow the chosen size and material', a
 
 test('the products follow the order of the store', async ({ page }) => {
   await page.goto('/');
-  const names = page.locator('[data-part="school-label-link"] > strong');
+  const names = page.locator(
+    '[data-part="school-label-link"]:not([aria-hidden="true"] > *) > strong',
+  );
   await expect(names).toHaveText([
     'Kit Maternal',
     'Kit Básico',

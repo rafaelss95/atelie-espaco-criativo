@@ -149,6 +149,7 @@ const kits = schoolLabels.filter(
 
     @media (--small-screen) {
       width: calc(50% - var(--space-6));
+      will-change: transform;
     }
   }
 
@@ -179,7 +180,7 @@ const kits = schoolLabels.filter(
       --round-width: calc(200% + 4 * var(--space-6));
       content: '';
       flex: none;
-      width: calc(10 * var(--round-width) - var(--space-12));
+      width: calc(100 * var(--round-width) - var(--space-12));
     }
   }
 

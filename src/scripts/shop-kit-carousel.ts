@@ -5,20 +5,28 @@ const CHECK_IN_MILLISECONDS = 250;
 const FIRST_REST_IN_MILLISECONDS = 1000;
 const POINTER_QUERY = '(hover: hover)';
 const REST_IN_MILLISECONDS = 2200;
-const ROUNDS_ASIDE = 10;
-const ROUNDS_TO_DRIFT = 5;
+const ROUNDS_ASIDE = 100;
+const ROUNDS_TO_DRIFT = 20;
+const SHARE_BEHIND = 0.5;
 const SMALL_SCREEN_QUERY = '(width <= 45rem)';
-const TRAIL_IN_PIXELS = 24;
 
 class KitRing {
+  private readonly cards: ReadonlyArray<HTMLElement>;
   private readonly carousel: HTMLElement;
-  private readonly kits: ReadonlyArray<HTMLElement>;
-  private latestScroll = 0;
+  private readonly copies: ReadonlyArray<HTMLElement>;
+  private readonly dots: ReadonlyArray<HTMLElement>;
+  private readonly kitCount: number;
   private leadingIndex = 0;
+  private step = 0;
+  private readonly turns = new Map<HTMLElement, number>();
 
   public constructor(carousel: HTMLElement) {
+    const kits = [...carousel.querySelectorAll<HTMLElement>('[data-position]')];
     this.carousel = carousel;
-    this.kits = [...carousel.querySelectorAll<HTMLElement>('[data-position]')];
+    this.copies = Array.from({ length: 2 }, () => kits.map((kit) => copyOf(kit))).flat();
+    this.cards = [kits, this.copies].flat();
+    this.dots = findParts('kit-dot', HTMLElement);
+    this.kitCount = kits.length;
   }
 
   public async pass(): Promise<void> {
@@ -35,64 +43,76 @@ class KitRing {
   }
 
   public recenter(): void {
-    const { carousel, kits, leadingIndex, step } = this;
-    const offset = carousel.scrollLeft % step;
-    const left = (ROUNDS_ASIDE * kits.length + leadingIndex) * step + offset;
-    carousel.scrollTo({ behavior: 'instant', left });
-    this.place();
+    const { carousel, step } = this;
+    this.moveToCenter(carousel.scrollLeft % step);
   }
 
   public resize(): void {
-    const { carousel, kits, leadingIndex, step } = this;
+    const { cards, carousel, copies, turns } = this;
     const isRing = globalThis.matchMedia(SMALL_SCREEN_QUERY).matches;
     carousel.toggleAttribute('data-ring', isRing);
     if (isRing) {
-      const left = (ROUNDS_ASIDE * kits.length + leadingIndex) * step;
-      carousel.scrollTo({ behavior: 'instant', left });
-      this.place();
+      carousel.append(...copies);
+      this.step = this.measureStep();
+      this.moveToCenter(0);
       return;
     }
-    for (const kit of kits) {
-      kit.style.removeProperty('transform');
+    for (const copy of copies) {
+      copy.remove();
     }
+    for (const card of cards) {
+      card.style.removeProperty('transform');
+    }
+    turns.clear();
   }
 
   public place(): void {
-    const { carousel, kits, latestScroll, step } = this;
+    const { cards, carousel, kitCount, step, turns } = this;
     if (!Object.hasOwn(carousel.dataset, 'ring')) {
       return;
     }
     const { clientWidth, scrollLeft } = carousel;
-    const round = kits.length * step;
-    const spare = round - clientWidth - step;
-    const behind = scrollLeft < latestScroll ? spare : TRAIL_IN_PIXELS;
-    for (const [index, kit] of kits.entries()) {
-      const start = ROUNDS_ASIDE * round + index * step;
-      const turns = Math.ceil((scrollLeft - behind - step - start) / round);
-      kit.style.setProperty('transform', `translateX(${String(turns * round)}px)`);
+    const ring = cards.length * step;
+    const firstPlace = scrollLeft - (ring - clientWidth) * SHARE_BEHIND;
+    for (const [index, card] of cards.entries()) {
+      const start = (ROUNDS_ASIDE * kitCount + index) * step;
+      const turn = Math.ceil((firstPlace - start) / ring);
+      if (turns.get(card) !== turn) {
+        turns.set(card, turn);
+        card.style.setProperty('transform', `translateX(${String(turn * ring)}px)`);
+      }
     }
-    this.latestScroll = scrollLeft;
-    this.leadingIndex = Math.round(scrollLeft / step) % kits.length;
-    this.mark();
+    this.mark(Math.round(scrollLeft / step) % kitCount);
   }
 
   public get isCentered(): boolean {
-    const { carousel, kits, step } = this;
-    const rounds = carousel.scrollLeft / (kits.length * step);
+    const { carousel, kitCount, step } = this;
+    const rounds = carousel.scrollLeft / (kitCount * step);
     return Math.abs(rounds - ROUNDS_ASIDE) < ROUNDS_TO_DRIFT;
   }
 
-  private get step(): number {
-    const { carousel, kits } = this;
-    const [first] = kits;
+  private mark(leadingIndex: number): void {
+    if (this.leadingIndex === leadingIndex) {
+      return;
+    }
+    this.leadingIndex = leadingIndex;
+    for (const [index, dot] of this.dots.entries()) {
+      dot.toggleAttribute('data-current', index === leadingIndex);
+    }
+  }
+
+  private measureStep(): number {
+    const { cards, carousel } = this;
+    const [first] = cards;
     const gap = pixelLength(getComputedStyle(carousel).columnGap);
     return (first?.getBoundingClientRect().width ?? 0) + gap;
   }
 
-  private mark(): void {
-    for (const [index, dot] of findParts('kit-dot', HTMLElement).entries()) {
-      dot.toggleAttribute('data-current', index === this.leadingIndex);
-    }
+  private moveToCenter(offset: number): void {
+    const { carousel, kitCount, leadingIndex, step } = this;
+    const left = (ROUNDS_ASIDE * kitCount + leadingIndex) * step + offset;
+    carousel.scrollTo({ behavior: 'instant', left });
+    this.place();
   }
 }
 
@@ -120,6 +140,19 @@ export function startKitCarousel(shop: Shop): void {
   passOften(ring, carousel, signal);
 }
 
+function copyOf(kit: HTMLElement): HTMLElement {
+  const copy = document.importNode(kit, true);
+  copy.setAttribute('aria-hidden', 'true');
+  delete copy.dataset.position;
+  for (const link of copy.querySelectorAll('a')) {
+    link.tabIndex = -1;
+  }
+  for (const picture of copy.querySelectorAll('img')) {
+    picture.loading = 'eager';
+  }
+  return copy;
+}
+
 function isHeld(carousel: HTMLElement): boolean {
   const isPointed = globalThis.matchMedia(POINTER_QUERY).matches && carousel.matches(':hover');
   return isPointed || carousel.matches(':focus-visible, :has(:focus-visible)');
@@ -135,15 +168,28 @@ function passOften(ring: KitRing, carousel: HTMLElement, signal: AbortSignal): v
   const rest = (): void => {
     nextAt = Date.now() + REST_IN_MILLISECONDS;
   };
-  for (const name of ['pointerdown', 'pointermove', 'scroll', 'touchmove', 'touchstart', 'wheel']) {
+  let isTouched = false;
+  const touch = ({ type }: Event): void => {
+    isTouched = type === 'touchstart';
+    rest();
+  };
+  for (const name of ['pointerdown', 'pointermove', 'scroll', 'wheel']) {
     carousel.addEventListener(name, rest, { passive: true, signal });
+  }
+  for (const name of ['touchcancel', 'touchend', 'touchstart']) {
+    carousel.addEventListener(name, touch, { passive: true, signal });
   }
   const timer = globalThis.setInterval(() => {
     if (!isOnScreen(carousel)) {
       nextAt = Date.now() + FIRST_REST_IN_MILLISECONDS;
       return;
     }
-    if (Date.now() < nextAt || isHeld(carousel) || !Object.hasOwn(carousel.dataset, 'ring')) {
+    if (
+      isTouched ||
+      Date.now() < nextAt ||
+      isHeld(carousel) ||
+      !Object.hasOwn(carousel.dataset, 'ring')
+    ) {
       return;
     }
     if (!ring.isCentered) {
