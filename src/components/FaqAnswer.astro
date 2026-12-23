@@ -1,0 +1,128 @@
+---
+import type { SchoolChildName } from '#source/school-child-name.ts';
+import FaqChild from '#components/FaqChild.astro';
+
+type FaqAnswerProperties = { child: SchoolChildName };
+
+const { child } = Astro.props as FaqAnswerProperties;
+---
+<div class="faq-answer" data-child={child} data-part="faq-answer">
+  <div class="faq-answer-child">
+    <FaqChild child={child} />
+  </div>
+  <div class="faq-answer-bubble" data-part="faq-answer-bubble">
+    <slot />
+  </div>
+</div>
+<style>
+  .faq-answer {
+    --child-height: 6.5rem;
+    align-items: start;
+    display: grid;
+    gap: var(--space-18);
+    grid-template-columns: 4rem minmax(0, 1fr);
+    overflow: hidden;
+    padding: var(--space-4) var(--space-18) var(--space-18) var(--space-14);
+  }
+
+  .faq-answer-bubble {
+    background: var(--color-surface);
+    border: 0.125rem solid var(--bubble-color);
+    border-radius: var(--radius-18);
+    color: var(--color-text-muted);
+    display: grid;
+    font-size: var(--font-size-14);
+    font-weight: 600;
+    gap: var(--space-10);
+    line-height: var(--line-height-normal);
+    min-height: 4.5rem;
+    padding: var(--space-12) var(--space-14);
+    place-content: center start;
+    position: relative;
+    transform-origin: -1rem 2.375rem;
+  }
+
+  .faq-answer-bubble::before {
+    background: linear-gradient(
+      45deg,
+      var(--color-surface) 50%,
+      transparent 50%
+    );
+    border: solid var(--bubble-color);
+    border-width: 0 0 0.125rem 0.125rem;
+    content: '';
+    height: 0.875rem;
+    left: -0.5625rem;
+    position: absolute;
+    rotate: 45deg;
+    top: 1.9375rem;
+    width: 0.875rem;
+  }
+
+  .faq-answer-child {
+    justify-self: center;
+    transform-origin: 50% 100%;
+  }
+
+  .faq-answer[data-child='boy'] {
+    --bubble-color: var(--label-tone-teal);
+  }
+
+  .faq-answer[data-child='girl'] {
+    --bubble-color: var(--label-tone-pink);
+  }
+
+  [open]:not([data-closing]) .faq-answer-bubble {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-answer-speak var(--duration-500) var(--duration-200)
+        var(--ease-spring) both;
+    }
+  }
+
+  [open]:not([data-closing]) .faq-answer-child {
+    @media (prefers-reduced-motion: no-preference) {
+      animation:
+        faq-answer-arrive var(--duration-500) var(--ease-spring) both,
+        faq-answer-talk var(--duration-500) var(--duration-500) ease-in-out 3;
+    }
+  }
+
+  @keyframes faq-answer-arrive {
+    from {
+      opacity: 0;
+      translate: -1.5rem 0;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes faq-answer-speak {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @keyframes faq-answer-talk {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+
+    30% {
+      rotate: 4deg;
+    }
+
+    70% {
+      rotate: -3deg;
+    }
+  }
+</style>

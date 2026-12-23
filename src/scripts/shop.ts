@@ -1,6 +1,7 @@
 import { startChildren } from '#shop/shop-children.ts';
 import { startChosenPrice } from '#shop/shop-chosen-price.ts';
 import { findPart } from '#shop/shop-elements.ts';
+import { startFaqChildren } from '#shop/shop-faq-children.ts';
 import { startFaq } from '#shop/shop-faq.ts';
 import { hydrateFeedbacks } from '#shop/shop-feedbacks.ts';
 import { startFloatingChat } from '#shop/shop-floating-chat.ts';
@@ -49,6 +50,7 @@ function startPage(signal: AbortSignal): void {
     startFloatingChat,
     startFloats,
     startFaq,
+    startFaqChildren,
     startKitCarousel,
     startOverlays,
   ]) {

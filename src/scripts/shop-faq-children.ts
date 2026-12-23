@@ -1,0 +1,89 @@
+import type { GestureWeights } from '#shop/shop-child-poses.ts';
+import type { SceneManner } from '#shop/shop-child-scene.ts';
+import type { Shop } from '#shop/shop-state.ts';
+import { playScene, whileMotionIsWelcome } from '#shop/shop-child-scene.ts';
+import { findPart, findParts } from '#shop/shop-elements.ts';
+
+const weights: GestureWeights = {
+  brows: 1,
+  hop: 4,
+  lean: 2.5,
+  nod: 2,
+  stretch: 1,
+  tilt: 2.5,
+  wave: 4,
+};
+const answerManner: SceneManner = {
+  gesturePause: { high: 1200, low: 400 },
+  isGreeting: true,
+  leanInRadians: 0,
+  startPause: { high: 500, low: 400 },
+  talkPause: { high: 2600, low: 900 },
+  weights,
+};
+const pairManner: SceneManner = {
+  gesturePause: { high: 1200, low: 300 },
+  isGreeting: true,
+  leanInRadians: 0,
+  startPause: { high: 1200, low: 500 },
+  talkPause: { high: 5200, low: 2400 },
+  weights,
+};
+
+export function startFaqChildren(shop: Shop): void {
+  const pair = findPart('faq-children', HTMLElement);
+  if (pair == null) {
+    return;
+  }
+  whileMotionIsWelcome(shop, (signal) => {
+    enliven(pair, signal);
+    playScene({ manner: pairManner, signal, stage: pair });
+    for (const item of findParts('faq-item', HTMLDetailsElement)) {
+      answerWhileOpen(item, signal);
+    }
+  });
+}
+
+function answerWhileOpen(item: HTMLDetailsElement, signal: AbortSignal): void {
+  let run = new AbortController();
+  const follow = (): void => {
+    run.abort();
+    run = new AbortController();
+    if (item.open) {
+      const turn = AbortSignal.any([run.signal, signal]);
+      enliven(item, turn);
+      playScene({ manner: answerManner, signal: turn, stage: item });
+    }
+  };
+  item.addEventListener('toggle', follow, { signal });
+  follow();
+}
+
+function copyFigure(name: string): HTMLElement | null {
+  const figure = findPart('hero-stage', HTMLElement)?.querySelector<HTMLElement>(
+    `[data-child="${name}"][data-pose="figure"]`,
+  );
+  if (figure == null) {
+    return null;
+  }
+  const copy = document.importNode(figure, true);
+  for (const element of [copy, ...copy.querySelectorAll<HTMLElement>('[data-pose]')]) {
+    element.removeAttribute('style');
+  }
+  return copy;
+}
+
+function enliven(stage: HTMLElement, signal: AbortSignal): void {
+  for (const child of findParts('school-child', HTMLElement, stage)) {
+    const copy = copyFigure(child.dataset.child ?? '');
+    if (copy == null) {
+      continue;
+    }
+    child.append(copy);
+    child.toggleAttribute('data-alive', true);
+    signal.addEventListener('abort', () => {
+      copy.remove();
+      child.toggleAttribute('data-alive', false);
+    });
+  }
+}

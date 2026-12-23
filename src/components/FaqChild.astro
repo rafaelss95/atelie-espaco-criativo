@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import schoolBoy from '#assets/school-boy.webp';
+import schoolGirl from '#assets/school-girl.webp';
+import { SchoolChildName } from '#source/school-child-name.ts';
+import { SchoolChildSide } from '#source/school-child-side.ts';
+
+type FaqChildProperties = { child: SchoolChildName };
+
+const { child } = Astro.props as FaqChildProperties;
+const { picture, side } = {
+  [SchoolChildName.BOY]: { picture: schoolBoy, side: SchoolChildSide.RIGHT },
+  [SchoolChildName.GIRL]: { picture: schoolGirl, side: SchoolChildSide.LEFT },
+}[child];
+---
+<div
+  aria-hidden="true"
+  class="faq-child"
+  data-child={child}
+  data-part="school-child"
+  data-side={side}
+>
+  <Image alt="" class="faq-child-still" src={picture} />
+</div>
+<style>
+  .faq-child {
+    --breath-duration: var(--duration-2400);
+    --child-state: running;
+    height: var(--child-height);
+    position: relative;
+    transform-origin: 50% 100%;
+  }
+
+  .faq-child-still {
+    display: block;
+    filter: var(--child-outline);
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+  }
+
+  .faq-child[data-alive] .faq-child-still {
+    visibility: hidden;
+  }
+
+  .faq-child[data-child='boy'] {
+    aspect-ratio: 185 / 402;
+  }
+
+  .faq-child[data-child='girl'] {
+    aspect-ratio: 238 / 403;
+  }
+</style>

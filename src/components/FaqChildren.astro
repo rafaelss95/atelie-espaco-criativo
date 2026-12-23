@@ -1,18 +1,17 @@
 ---
-import { Image } from 'astro:assets';
-import schoolBoy from '#assets/school-boy.webp';
-import schoolGirl from '#assets/school-girl.webp';
+import FaqChild from '#components/FaqChild.astro';
 import { copy } from '#source/copy.ts';
+import { SchoolChildName } from '#source/school-child-name.ts';
 import { SchoolLabelTone } from '#source/school-label-tone.ts';
 
 const children = [
   {
-    picture: schoolGirl,
+    child: SchoolChildName.GIRL,
     text: copy.text.faqGirlBubble,
     tone: SchoolLabelTone.PINK,
   },
   {
-    picture: schoolBoy,
+    child: SchoolChildName.BOY,
     text: copy.text.faqBoyBubble,
     tone: SchoolLabelTone.TEAL,
   },
@@ -20,13 +19,15 @@ const children = [
 ---
 <div class="faq-children" data-part="faq-children" data-reveal-item>
   <div class="faq-children-pair">
-    {children.map(({ picture, text, tone }) => (
+    {children.map(({ child, text, tone }) => (
       <div class="faq-children-child" data-part="faq-child" data-tone={tone}>
         <p class="faq-children-bubble" data-part="faq-bubble">
           {text}
         </p>
         <div class="faq-children-body">
-          <Image alt="" class="faq-children-picture" src={picture} />
+          <div class="faq-children-picture" data-part="faq-child-picture">
+            <FaqChild child={child} />
+          </div>
         </div>
       </div>
     ))}
@@ -139,11 +140,7 @@ const children = [
   }
 
   .faq-children-picture {
-    display: block;
-    filter: var(--child-outline);
-    height: var(--child-height);
     transform-origin: 50% 100%;
-    width: auto;
   }
 
   .faq-children:not([data-in]) .faq-children-bubble {

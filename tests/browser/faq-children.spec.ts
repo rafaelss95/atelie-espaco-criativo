@@ -23,7 +23,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
     for (const child of await children.all()) {
       await child.scrollIntoViewIfNeeded();
       const bubble = await boxOf(child.locator('[data-part="faq-bubble"]'));
-      const picture = await boxOf(child.locator('img'));
+      const picture = await boxOf(child.locator('[data-part="school-child"]'));
       expect(bubble.y + bubble.height).toBeLessThan(picture.y + picture.height * HEAD_SHARE);
       const spaceBefore = bubble.x - picture.x;
       const spaceAfter = picture.x + picture.width - bubble.x - bubble.width;
@@ -57,7 +57,7 @@ test('the children look at the list when a question opens', async ({ page }) => 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   const children = page.locator('[data-part="faq-children"]');
-  const pictures = children.locator('img');
+  const pictures = children.locator('[data-part="faq-child-picture"]');
   await children.scrollIntoViewIfNeeded();
   await expect(pictures.first()).toHaveCSS('animation-name', 'faq-children-hop');
   await page.locator('[data-part="faq-item"] summary').first().click();
@@ -66,4 +66,45 @@ test('the children look at the list when a question opens', async ({ page }) => 
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(pictures.first()).toHaveCSS('animation-name', 'none');
+});
+
+for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPhoneViewport]) {
+  test(`a child answers inside each question at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    for (const item of await page.locator('[data-part="faq-item"]').all()) {
+      await item.locator('summary').click();
+      const child = await boxOf(item.locator('[data-part="school-child"]'));
+      const bubble = await boxOf(item.locator('[data-part="faq-answer-bubble"]'));
+      const card = await boxOf(item);
+      expect(child.x).toBeGreaterThan(card.x);
+      expect(child.x + child.width).toBeLessThan(bubble.x);
+      expect(child.y + child.height).toBeLessThan(card.y + card.height);
+      expect(bubble.x + bubble.width).toBeLessThan(card.x + card.width);
+    }
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  });
+}
+
+test('the children of the questions blink, talk, and answer while a question is open', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const pair = page.locator('[data-part="faq-children"]');
+  await pair.scrollIntoViewIfNeeded();
+  await expect(pair.locator('[data-alive]')).toHaveCount(CHILD_COUNT);
+  const mouths = pair.locator('[data-pose="mouth"]');
+  await expect(mouths.first()).toHaveAttribute('style', /transform/v);
+  const item = page.locator('[data-part="faq-item"]').first();
+  await item.locator('summary').click();
+  await expect(item.locator('[data-pose="mouth"]').first()).toHaveAttribute('style', /transform/v);
+  await item.locator('summary').click();
+  await expect(item.locator('[data-pose="mouth"]')).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(pair.locator('[data-alive]')).toHaveCount(0);
+  await expect(pair.locator('img').first()).toBeVisible();
 });

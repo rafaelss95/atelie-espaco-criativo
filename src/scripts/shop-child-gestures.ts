@@ -3,7 +3,6 @@ import type { SchoolChild } from '#shop/shop-child.ts';
 import { between, isLucky, randomDirection } from '#shop/shop-child-poses.ts';
 
 const HALF = 0.5;
-const LEAN_IN_RADIANS = 0.8378;
 const energyRange: Range = { high: 1.15, low: 0.8 };
 const easings = {
   leave: 'cubic-bezier(0.5, 0, 0.85, 0.7)',
@@ -67,7 +66,7 @@ export const gestures = {
     const energy = between(energyRange);
     const height = hop.height * energy;
     const duration = between(hop.duration);
-    const across = child.toward * height * Math.sin(LEAN_IN_RADIANS) * child.proportion;
+    const across = child.toward * height * Math.sin(child.leanInRadians) * child.proportion;
     const tailsAt = (direction: number) => [
       { moment: 0.3, turnInDegrees: -hop.tails.early * direction },
       { moment: 0.58, turnInDegrees: hop.tails.high * energy * direction },
@@ -82,7 +81,7 @@ export const gestures = {
           {
             ...hop.rise,
             acrossInPercent: across,
-            downInPercent: height * Math.cos(LEAN_IN_RADIANS),
+            downInPercent: height * Math.cos(child.leanInRadians),
           },
           hop.land,
           {},

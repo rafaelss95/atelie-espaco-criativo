@@ -1,13 +1,5 @@
-import type { GestureName, Pose, Range, Step } from '#shop/shop-child-poses.ts';
-import {
-  between,
-  draw,
-  gestureWeights,
-  isLucky,
-  restPose,
-  SMOOTH,
-  toFrame,
-} from '#shop/shop-child-poses.ts';
+import type { GestureName, GestureWeights, Pose, Range, Step } from '#shop/shop-child-poses.ts';
+import { between, draw, isLucky, restPose, SMOOTH, toFrame } from '#shop/shop-child-poses.ts';
 
 const blink = {
   closed: { height: 0.08 },
@@ -37,9 +29,17 @@ const reach = {
 } as const;
 const pace = { eyes: 0.7, look: 1.5, tails: 1.9 } as const;
 const REPLY_SHARE = 0.5;
+const speech = {
+  beat: { high: 150, low: 100 },
+  beats: { high: 13, low: 7 },
+  height: { high: 1.55, low: 1.15 },
+  hush: { height: 0.6, width: 1.04 },
+  width: { high: 0.98, low: 0.82 },
+} as const;
 const tailSteps = { back: 0.75, backShare: -0.4, out: 0.45 } as const;
 
 export class SchoolChild {
+  public readonly leanInRadians: number;
   public readonly proportion: number;
   public readonly toward: number;
   private gesture: GestureName | null = null;
@@ -51,7 +51,8 @@ export class SchoolChild {
   private readonly signal: AbortSignal;
   private readonly waitForScreen: () => Promise<void>;
 
-  public constructor({ root, signal, waitForScreen }: SchoolChildParts) {
+  public constructor({ leanInRadians, root, signal, waitForScreen }: SchoolChildParts) {
+    this.leanInRadians = leanInRadians;
     this.root = root;
     this.signal = signal;
     this.toward = root.dataset.side === 'left' ? 1 : -1;
@@ -70,10 +71,17 @@ export class SchoolChild {
     }
   }
 
-  public chooseGesture(friend: SchoolChild | undefined): GestureName | null {
-    const name = this.isInvited ? 'wave' : draw(gestureWeights, this.recent);
+  public chooseGesture(
+    friend: SchoolChild | undefined,
+    weights: GestureWeights,
+  ): GestureName | null {
+    const name = this.isInvited ? 'wave' : draw(weights, this.recent);
     this.isInvited = false;
     return name !== 'wave' && friend?.gesture === name ? null : name;
+  }
+
+  public greet(): void {
+    this.isInvited = true;
   }
 
   public invite(): void {
@@ -208,6 +216,17 @@ export class SchoolChild {
     await Promise.all(['left-tail', 'right-tail'].map((tail) => this.move(tail, steps, duration)));
   }
 
+  public async talk(): Promise<void> {
+    const count = Math.floor(between(speech.beats));
+    const steps = Array.from({ length: count }, () => [
+      { height: between(speech.height), width: between(speech.width) },
+      speech.hush,
+    ]).flat();
+    await this.move('mouth', [...steps, {}], steps.length * between(speech.beat), {
+      easing: 'ease-in-out',
+    });
+  }
+
   private async blinkOnce(): Promise<void> {
     if (this.isBlinking) {
       return;
@@ -233,6 +252,7 @@ type GestureMoves = (child: SchoolChild) => Promise<void>;
 type MoveEasing = { easing?: string; startEasing?: string };
 
 type SchoolChildParts = {
+  leanInRadians: number;
   root: HTMLElement;
   signal: AbortSignal;
   waitForScreen: () => Promise<void>;

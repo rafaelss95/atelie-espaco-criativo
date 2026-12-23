@@ -76,6 +76,8 @@ function namesOf<T extends string>(weights: Readonly<Record<T, number>>): T[] {
 
 export type GestureName = keyof typeof gestureWeights;
 
+export type GestureWeights = Readonly<Record<GestureName, number>>;
+
 export type Pose = {
   acrossInPercent: number;
   downInPercent: number;

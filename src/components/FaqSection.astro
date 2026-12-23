@@ -1,10 +1,12 @@
 ---
+import FaqAnswer from '#components/FaqAnswer.astro';
 import FaqChildren from '#components/FaqChildren.astro';
 import QuestionIcon from '#components/QuestionIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import { copy } from '#source/copy.ts';
+import { SchoolChildName } from '#source/school-child-name.ts';
 import { pickupSentence, whatsappSiteQuestionHref } from '#source/store.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
 
@@ -48,6 +50,7 @@ const questions = [
     question: copy.text.faqDeliveryQuestion,
   },
 ] as const;
+const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
 ---
 <Section id="duvidas-frequentes">
   <div class="faq-section-layout" data-part="faq-layout">
@@ -66,10 +69,12 @@ const questions = [
       />
     </div>
     <div class="faq-section-list">
-      {questions.map(({ parts, question }) => (
+      {questions.map(({ parts, question }, index) => (
         <details class="faq-section-item float" data-part="faq-item" name="faq">
           <summary class="faq-section-question">{question}</summary>
-          <div class="faq-section-answer" data-part="faq-answer">
+          <FaqAnswer
+            child={speakers[index % speakers.length] ?? SchoolChildName.GIRL}
+          >
             {parts.map(({ heading, text }) => (
               <>
                 {heading != null && (
@@ -80,24 +85,13 @@ const questions = [
                 ))}
               </>
             ))}
-          </div>
+          </FaqAnswer>
         </details>
       ))}
     </div>
   </div>
 </Section>
 <style>
-  .faq-section-answer {
-    color: var(--color-text-muted);
-    display: grid;
-    font-size: var(--font-size-14);
-    font-weight: 600;
-    gap: var(--space-10);
-    line-height: var(--line-height-normal);
-    overflow: hidden;
-    padding: 0 var(--space-18) var(--space-16);
-  }
-
   .faq-section-item {
     border: 0.0625rem solid var(--color-border);
     border-radius: var(--radius-card);
