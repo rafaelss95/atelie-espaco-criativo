@@ -76,6 +76,7 @@ test('a page opened from a link counts once more', async ({ page }) => {
 test('nothing records the visit before the visitor accepts', async ({ page }) => {
   const visit = await watchMetrics(page);
   await page.goto(KIT_PATH);
+  await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
   await page.locator('[data-part="label-order-link"]').click();
   await expect.poll(() => pixelEvents(visit, 'Contact')).toHaveLength(1);
   expect(visit.hosts.filter((host) => recorderHosts.has(host))).toEqual([]);
