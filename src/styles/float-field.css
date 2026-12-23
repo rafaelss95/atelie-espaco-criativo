@@ -66,6 +66,7 @@
 
 .float-field textarea {
   display: block;
+  height: 100%;
 
   @media (--screen-from-60) {
     min-height: 4.5rem;

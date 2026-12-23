@@ -84,7 +84,6 @@ test('the open panels stay inside the screen @responsive', async ({ page }, info
     await expect(dialog).toBeHidden();
     await page.goto('/');
     const question = page.locator('[data-part="faq-item"]').first();
-    await question.locator('summary').click();
     await expect(question.locator('[data-part="faq-answer"]')).toBeVisible();
     await question.scrollIntoViewIfNeeded();
     const box = await boxOf(question);

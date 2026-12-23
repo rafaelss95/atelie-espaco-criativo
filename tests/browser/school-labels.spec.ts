@@ -70,7 +70,7 @@ test('the order and the price of a sheet follow the chosen size and material', a
   const summary = page.locator('[data-part="school-label-summary"]');
   await expect(summary).toContainText('R$ 15,00');
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
-  await expect(summary).toContainText('de R$ 21,90');
+  await expect(summary).toContainText('De R$ 21,90 por apenas');
   await expect(summary).toContainText('R$ 20,00');
   await main.getByRole('radio', { name: '40 unidades' }).check();
   await expect(summary).toContainText('R$ 20,00');
@@ -155,11 +155,11 @@ test('each kit shows an example picture and its material', async ({ page }) => {
 test('a label shows its price before and after the reduction', async ({ page }) => {
   await page.goto(KIT_PATH);
   const detail = page.locator('[data-part="label-detail"]');
-  await expect(detail).toContainText('de R$ 36,50');
+  await expect(detail).toContainText('De R$ 36,50 por apenas');
   await expect(detail).toContainText('R$ 32,90');
   await page.goto('/');
   const kit = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
-  await expect(kit).toContainText('R$ 36,50');
+  await expect(kit).toContainText('De R$ 36,50 por apenas');
   await expect(kit).toContainText('R$ 32,90');
 });
 
@@ -234,7 +234,9 @@ test('the sizes close with the keyboard and with a click outside', async ({ page
 test('only a sheet warns that its amounts are fixed', async ({ page }) => {
   await page.goto('/etiquetas/cartela-avulsa');
   const notice = page.locator('[data-part="sheet-notice"]');
-  await expect(notice).toContainText('Não realizamos alterações no layout');
+  await expect(notice.filter({ visible: true })).toContainText(
+    'Não realizamos alterações no layout',
+  );
   await page.goto(KIT_PATH);
   await expect(page.locator('[data-part="label-form"]')).toBeVisible();
   await expect(notice).toHaveCount(0);
@@ -249,9 +251,6 @@ test('the mixed sheet offers both materials in the order', async ({ page }) => {
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
   const message = await quoteMessage(page);
   expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 20,00'));
-  await expect(page.locator('[data-part="school-label-material"]')).toContainText(
-    'Foto ilustrativa',
-  );
 });
 
 test('the gift of the kits points at a keychain that swings', async ({ page }) => {
@@ -277,7 +276,7 @@ test('every section title takes a single line', async ({ page }) => {
 test('the picture of a label opens in full', async ({ page }) => {
   await page.goto(KIT_PATH);
   await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
-  const overlay = page.getByRole('dialog', { name: copy.text.enlargePictureLabel });
+  const overlay = page.getByRole('dialog', { name: 'Kit 1 - Básico' });
   await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
   await expect(overlay).toBeHidden();

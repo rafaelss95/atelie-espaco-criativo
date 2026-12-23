@@ -68,20 +68,13 @@ const Tag = href == null ? 'button' : 'a';
   }
 
   .button[data-attached] {
-    border-radius: 0 0 var(--radius-16) var(--radius-16);
+    border-radius: 0 0 var(--radius-18) var(--radius-18);
+    min-height: 3.75rem;
 
     .button-content {
       @media (prefers-reduced-motion: no-preference) {
         transition: scale var(--duration-350) var(--ease-spring);
       }
-    }
-
-    @media (--screen-from-60) {
-      min-height: 4rem;
-    }
-
-    @media (--screen-up-to-60) {
-      min-height: 3.5rem;
     }
 
     @media (prefers-reduced-motion: no-preference) {

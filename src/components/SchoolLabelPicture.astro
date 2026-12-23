@@ -24,7 +24,8 @@ const {
   sizes,
 } = Astro.props as Properties;
 const isPhotograph =
-  label.category === SchoolLabelCategory.KIT || label.pictureNote != null;
+  label.category === SchoolLabelCategory.KIT ||
+  label.category === SchoolLabelCategory.SHEET;
 const ownFit = isPhotograph && isCropped ? 'cover' : 'contain';
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
@@ -35,7 +36,6 @@ type PictureModule = { default: ImageMetadata };
   <Picture
     alt={label.pictureAlt}
     class="school-label-picture"
-    data-category={label.category}
     data-fit={isWhole ? 'whole' : ownFit}
     data-part="school-label-picture"
     fallbackFormat="webp"
@@ -72,15 +72,7 @@ type PictureModule = { default: ImageMetadata };
   }
 
   .school-label-picture[data-fit='whole'] {
-    border-radius: var(--radius-18);
     height: auto;
-    margin-inline: auto;
-    max-height: calc(100dvh - 9rem);
-    max-width: 100%;
-    width: auto;
-  }
-
-  .school-label-picture[data-fit='whole'][data-category='collection'] {
-    background: var(--paper-grid);
+    width: 100%;
   }
 </style>

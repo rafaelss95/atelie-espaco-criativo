@@ -16,7 +16,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 ---
 <div class="school-label-facts" data-part="school-label-facts">
   <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
-  <div class="school-label-facts-body">
+  <div class="school-label-facts-body" data-category={label.category}>
     {sizes.length > 0 && (
       <ul class="school-label-facts-sizes">
         {sizes.map(({ count, mark = '', title }) => (
@@ -31,7 +31,6 @@ const sizes = label.items.filter((item) => isStickerSize(item));
       <p class="school-label-facts-material" data-part="school-label-material">
         <strong>{label.material}</strong>
         {label.materialUse != null && <span>{label.materialUse}</span>}
-        {label.pictureNote != null && <span>{label.pictureNote}</span>}
       </p>
     )}
     {details.length > 0 && (
@@ -89,7 +88,16 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 
   .school-label-facts-body {
     background: var(--color-surface);
+  }
+
+  .school-label-facts-body:not([data-category='sheet']) {
     border-radius: 0 0 var(--radius-16) var(--radius-16);
+  }
+
+  .school-label-facts-body[data-category='sheet'] {
+    @media (--screen-up-to-60) {
+      border-radius: 0 0 var(--radius-16) var(--radius-16);
+    }
   }
 
   .school-label-facts-count {
@@ -141,7 +149,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     text-align: center;
 
     @media (--screen-from-60) {
-      padding: 0 var(--space-12) var(--space-10);
+      padding: 0 var(--space-12) var(--space-6);
     }
 
     @media (--screen-up-to-60) {

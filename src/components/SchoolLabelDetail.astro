@@ -4,8 +4,10 @@ import EnlargeLabelPicture from '#components/EnlargeLabelPicture.astro';
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
 import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
+import SheetNotice from '#components/SheetNotice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy } from '#source/copy.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { comesInOneSize } from '#source/school-label-count.ts';
 
 type Properties = { label: SchoolLabel };
@@ -15,7 +17,7 @@ const hasFacts = !comesInOneSize(label);
 ---
 <section class="school-label-detail" data-part="label-detail">
   <BackLink href="/" label={copy.text.homeLinkLabel} />
-  <div class="school-label-detail-layout">
+  <div class="school-label-detail-layout" data-category={label.category}>
     <div
       class="float school-label-detail-contents"
       data-part="label-contents"
@@ -28,13 +30,16 @@ const hasFacts = !comesInOneSize(label);
         data-pictured={hasFacts ? undefined : ''}
       >
         <EnlargeLabelPicture label={label} />
-        {!hasFacts && label.pictureNote != null && (
-          <p class="school-label-detail-note" data-part="picture-note">
-            {label.pictureNote}
-          </p>
-        )}
+        <p class="school-label-detail-note" data-part="picture-note">
+          {copy.text.illustrativePictureLabel}
+        </p>
       </div>
       {hasFacts && <SchoolLabelFacts label={label} />}
+      {label.category === SchoolLabelCategory.SHEET && (
+        <div class="school-label-detail-notice">
+          <SheetNotice />
+        </div>
+      )}
     </div>
     <div class="school-label-detail-order">
       <SchoolLabelSummary label={label} />
@@ -73,12 +78,6 @@ const hasFacts = !comesInOneSize(label);
     }
   }
 
-  .school-label-detail-contents[data-pictured] {
-    @media (--screen-from-60) {
-      align-self: start;
-    }
-  }
-
   .school-label-detail-contents[data-tone='green'] {
     --label-tone: var(--label-tone-green);
     --label-tone-soft: var(--label-tone-soft-green);
@@ -104,13 +103,20 @@ const hasFacts = !comesInOneSize(label);
 
     @media (--screen-from-60) {
       gap: var(--space-24);
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: var(--label-contents-width, minmax(0, 2fr)) minmax(
+          0,
+          3fr
+        );
     }
 
     @media (--screen-up-to-60) {
       gap: var(--space-14);
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  .school-label-detail-layout[data-category='kit'] {
+    --label-contents-width: clamp(23rem, 100dvh - 36rem, 40%);
   }
 
   .school-label-detail-note {
@@ -126,11 +132,25 @@ const hasFacts = !comesInOneSize(label);
     right: var(--space-8);
   }
 
+  .school-label-detail-notice {
+    @media (--screen-from-60) {
+      background: var(--color-surface);
+      border-radius: 0 0 var(--radius-16) var(--radius-16);
+      display: grid;
+      flex: 1;
+      padding: var(--space-12);
+    }
+
+    @media (--screen-up-to-60) {
+      display: none;
+    }
+  }
+
   .school-label-detail-order {
     @media (--screen-from-60) {
       background: var(--color-surface);
-      border: 0.125rem solid var(--color-border);
       border-radius: var(--radius-18);
+      box-shadow: inset 0 0 0 0.125rem var(--color-border);
       display: grid;
       gap: var(--space-12);
       grid-template-rows: auto 1fr;
@@ -143,12 +163,11 @@ const hasFacts = !comesInOneSize(label);
   }
 
   .school-label-detail-picture {
-    flex: 1;
     overflow: hidden;
     position: relative;
 
     @media (--screen-from-60) {
-      min-height: 14rem;
+      border-radius: var(--radius-16) var(--radius-16) 0 0;
     }
 
     @media (--screen-up-to-60) {
@@ -158,16 +177,17 @@ const hasFacts = !comesInOneSize(label);
     }
   }
 
-  .school-label-detail-picture:not([data-category='sheet']) {
+  .school-label-detail-picture:not(
+    [data-category='kit'],
+    [data-category='sheet']
+  ) {
     @media (--screen-up-to-60) {
       min-height: min(62vw, 22rem);
     }
   }
 
   .school-label-detail-picture:not([data-pictured]) {
-    @media (--screen-from-60) {
-      border-radius: var(--radius-16) var(--radius-16) 0 0;
-    }
+    flex: 1;
   }
 
   .school-label-detail-picture[data-category='sheet'] {
@@ -176,11 +196,13 @@ const hasFacts = !comesInOneSize(label);
     }
   }
 
+  .school-label-detail-picture[data-category]:not([data-category='kit']) {
+    @media (--screen-from-60) {
+      min-height: 20rem;
+    }
+  }
+
   .school-label-detail-picture[data-pictured] {
     aspect-ratio: 1199 / 1312;
-
-    @media (--screen-from-60) {
-      border-radius: var(--radius-16);
-    }
   }
 </style>
