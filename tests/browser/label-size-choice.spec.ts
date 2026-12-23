@@ -11,39 +11,32 @@ import {
 const CHOICE_GROUP_COUNT = 2;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
-const materials = [
-  { name: 'Papel fotográfico', use: 'Ideal para itens não laváveis.' },
-  { name: 'Vinil lavável', use: 'Ideal para itens laváveis.' },
-];
-const sizes = [
-  { text: 'P 40 etiquetas 2x5 cm', use: copy.text.labelSizeSmallUse },
-  { text: 'M 20 etiquetas 3x5 cm', use: copy.text.labelSizeMediumUse },
-  { text: 'G 8 etiquetas 6x8 cm', use: copy.text.labelSizeLargeUse },
+const groups = [
+  {
+    legend: copy.text.schoolLabelSizeLabel,
+    uses: [copy.text.labelSizeSmallUse, copy.text.labelSizeMediumUse, copy.text.labelSizeLargeUse],
+  },
+  {
+    legend: copy.text.schoolLabelMaterialLabel,
+    uses: ['Ideal para itens não laváveis.', 'Ideal para itens laváveis.'],
+  },
 ];
 
 for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`a choice tells its use without moving the page at ${String(viewport.width)} pixels @safari`, async ({
+  test(`each choice tells its use in its card at ${String(viewport.width)} pixels @safari`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(SHEET_PATH);
     await settlePage(page);
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-    const form = page.locator('[data-part="label-form"]');
-    const { height } = await boxOf(form);
-    const groups = [
-      { legend: copy.text.schoolLabelSizeLabel, options: sizes.map(({ use }) => use) },
-      { legend: copy.text.schoolLabelMaterialLabel, options: materials.map(({ use }) => use) },
-    ];
-    for (const { legend, options } of groups) {
-      const group = form.getByRole('group', { exact: true, name: legend });
-      const uses = group.locator('[data-part="choice-use"]').filter({ visible: true });
-      for (const [index, use] of options.entries()) {
-        await group.getByRole('radio').nth(index).check();
-        await expect(uses).toHaveText([use]);
-        const formBox = await boxOf(form);
-        expect(Math.abs(formBox.height - height)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
-      }
+    for (const { legend, uses } of groups) {
+      const group = page.getByRole('group', { exact: true, name: legend });
+      const lines = group.locator('[data-part="choice-use"]');
+      await expect(lines).toHaveText(uses);
+      const firstBox = await boxOf(lines.first());
+      const lastBox = await boxOf(lines.last());
+      expect(Math.abs(firstBox.y - lastBox.y)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
     }
   });
 }
@@ -51,9 +44,11 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
 test('the sizes go from the small one to the large one', async ({ page }) => {
   await page.goto(SHEET_PATH);
   const group = page.getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel });
-  await expect(group.locator('[data-part="choice-face"]')).toHaveText(
-    sizes.map(({ text }) => text),
-  );
+  await expect(group.locator('[data-part="choice-face"]')).toContainText([
+    'P 40 etiquetas 2x5 cm',
+    'M 20 etiquetas 3x5 cm',
+    'G 8 etiquetas 6x8 cm',
+  ]);
   await expect(group.getByRole('radio').first()).toBeChecked();
 });
 

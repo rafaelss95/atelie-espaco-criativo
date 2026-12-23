@@ -23,44 +23,37 @@ const { label, name, options } = Astro.props as Properties;
   </div>
   <div class="choice-fieldset-options" data-count={options.length}>
     {options.map(({ mark, measure, prices, title, use, value }, index) => (
-      <div class="choice-fieldset-option">
-        <label class="choice-fieldset-card">
-          <input
-            aria-describedby={use == null ? undefined : `${name}-use-${index}`}
-            checked={index === 0}
-            class="choice-fieldset-input"
-            data-original-price={prices?.originalPrice}
-            data-price={prices?.price}
-            name={name}
-            type="radio"
-            value={value}
-          />
-          <span class="choice-fieldset-face" data-part="choice-face">
-            {mark != null && <span class="choice-fieldset-mark">{mark}</span>}{' '}
-            <span class="choice-fieldset-title">{title}</span>{' '}
-            {measure != null && (
-              <span class="choice-fieldset-measure">{measure}</span>
-            )}
-            {prices != null && (
-              <span>
-                <Price amount={prices.price} />
-              </span>
-            )}
-          </span>
-          <span aria-hidden="true" class="choice-fieldset-check">
-            <CheckIcon />
-          </span>
-        </label>
-        {use != null && (
-          <p
-            class="choice-fieldset-use"
-            data-part="choice-use"
-            id={`${name}-use-${index}`}
-          >
-            {use}
-          </p>
-        )}
-      </div>
+      <label class="choice-fieldset-card">
+        <input
+          checked={index === 0}
+          class="choice-fieldset-input"
+          data-original-price={prices?.originalPrice}
+          data-price={prices?.price}
+          name={name}
+          type="radio"
+          value={value}
+        />
+        <span class="choice-fieldset-face" data-part="choice-face">
+          {mark != null && <span class="choice-fieldset-mark">{mark}</span>}{' '}
+          <span class="choice-fieldset-title">{title}</span>{' '}
+          {measure != null && (
+            <span class="choice-fieldset-measure">{measure}</span>
+          )}
+          {prices != null && (
+            <span>
+              <Price amount={prices.price} />
+            </span>
+          )}{' '}
+          {use != null && (
+            <span class="choice-fieldset-use" data-part="choice-use">
+              {use}
+            </span>
+          )}
+        </span>
+        <span aria-hidden="true" class="choice-fieldset-check">
+          <CheckIcon />
+        </span>
+      </label>
     ))}
   </div>
 </fieldset>
@@ -72,12 +65,7 @@ const { label, name, options } = Astro.props as Properties;
   }
 
   .choice-fieldset-card {
-    grid-row: 1;
     position: relative;
-  }
-
-  .choice-fieldset-card:not(:has(:checked)) + .choice-fieldset-use {
-    visibility: hidden;
   }
 
   .choice-fieldset-check {
@@ -102,18 +90,18 @@ const { label, name, options } = Astro.props as Properties;
   }
 
   .choice-fieldset-face {
-    align-content: center;
+    align-content: start;
     background: var(--color-surface);
     border: 0.09375rem solid var(--color-border);
     border-radius: var(--radius-12);
     display: grid;
     font-weight: 800;
-    gap: var(--space-2);
+    gap: var(--space-4);
     height: 100%;
     justify-items: center;
     line-height: var(--line-height-snug);
     min-height: 2.75rem;
-    padding: var(--space-10) var(--space-2);
+    padding: var(--space-10) var(--space-4);
     text-align: center;
     text-wrap: balance;
 
@@ -179,10 +167,6 @@ const { label, name, options } = Astro.props as Properties;
     font-weight: 600;
   }
 
-  .choice-fieldset-option {
-    display: contents;
-  }
-
   .choice-fieldset-options {
     display: grid;
     gap: var(--space-8);
@@ -206,10 +190,11 @@ const { label, name, options } = Astro.props as Properties;
   }
 
   .choice-fieldset-use {
+    border-top: 0.0625rem solid var(--color-border);
     color: var(--color-text-muted);
-    font-size: var(--font-size-14);
-    grid-column: 1 / -1;
-    grid-row: 2;
-    line-height: var(--line-height-snug);
+    font-size: min(3.75vw, var(--font-size-13));
+    font-weight: 600;
+    padding: var(--space-6) 0 0;
+    width: 100%;
   }
 </style>
