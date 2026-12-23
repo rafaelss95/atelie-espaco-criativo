@@ -246,7 +246,7 @@ test('the mixed sheet offers both materials in the order', async ({ page }) => {
   const main = page.getByRole('main');
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
   const message = await quoteMessage(page);
-  expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 23,50'));
+  expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 20,00'));
   await expect(page.locator('[data-part="school-label-material"]')).toContainText(
     'Foto ilustrativa',
   );
