@@ -1,7 +1,6 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { findPart, partSelector, prefersReducedMotion } from '#shop/shop-elements.ts';
 import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
-import { copy } from '#source/copy.ts';
 
 const LONG_HASH_RETRY_IN_MILLISECONDS = 150;
 const SHORT_HASH_RETRY_IN_MILLISECONDS = 50;
@@ -99,12 +98,11 @@ function scrollToLinkedPart(shop: Shop, event: MouseEvent): void {
 
 function setMenu(isOpen: boolean): void {
   const menuToggle = findPart('menu-toggle', HTMLButtonElement);
+  const navigation = findPart('site-navigation', HTMLElement);
+  const { closeLabel = '', openLabel = '' } = navigation?.dataset ?? {};
   menuToggle?.setAttribute('aria-expanded', String(isOpen));
-  menuToggle?.setAttribute(
-    'aria-label',
-    isOpen ? copy.text.closeMenuAriaLabel : copy.text.openMenuAriaLabel,
-  );
-  findPart('site-navigation', HTMLElement)?.toggleAttribute('data-open', isOpen);
+  menuToggle?.setAttribute('aria-label', isOpen ? closeLabel : openLabel);
+  navigation?.toggleAttribute('data-open', isOpen);
 }
 
 function shouldCloseMenu(target: EventTarget | null): boolean {

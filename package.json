@@ -2,8 +2,6 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
-    "@fontsource-variable/nunito": "5.3.1",
-    "@fontsource/dynapuff": "5.3.1",
     "@playwright/test": "1.66.0",
     "@rafaelss95/toolkit": "github:rafaelss95/toolkit#096829f18ed7dec6e6aa604ce638efd4ae8cb8ec",
     "@types/node": "22.20.7",

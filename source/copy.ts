@@ -116,8 +116,6 @@ export const copy = {
     processStepPersonalizationDetail: 'Criamos a arte com nome e tema, e você aprova.',
     processStepProduction: 'Produção',
     processStepProductionDetail: `Produzimos tudo com cuidado em ${store.productionTime}.`,
-    quickOrderWhatsAppGreeting:
-      'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.',
     schoolClassLabel: 'Turma',
     schoolClassPlaceholder: 'Ex.: Jardim',
     schoolLabelMaterialLabel: 'Material',

@@ -12,7 +12,7 @@ Store-managed content such as feedback, label texts, and prices comes from the m
 
 ## Style sheets
 
-The whole site uses one font family.
+Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.
 
 ## Shop
 

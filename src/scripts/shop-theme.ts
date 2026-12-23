@@ -1,7 +1,6 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { findPart, prefersReducedMotion } from '#shop/shop-elements.ts';
 import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
-import { copy } from '#source/copy.ts';
 
 const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 const THEME_COLOR_PROPERTY = '--theme-color';
@@ -55,7 +54,7 @@ function applyTheme(theme: Theme): void {
   if (toggle == null) {
     return;
   }
-  const label = isDark ? copy.text.switchToLightModeLabel : copy.text.switchToDarkModeLabel;
+  const label = (isDark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel) ?? '';
   toggle.setAttribute('aria-checked', String(isDark));
   toggle.setAttribute('aria-label', label);
   toggle.dataset.tooltip = label;
