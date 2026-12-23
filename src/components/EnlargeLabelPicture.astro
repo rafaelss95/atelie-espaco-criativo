@@ -11,8 +11,8 @@ type Properties = { label: SchoolLabel };
 
 const overlayId = 'label-picture';
 const { label } = Astro.props as Properties;
-const hasSideRoom =
-  label.category === SchoolLabelCategory.SHEET && !comesInOneSize(label);
+const isCropped =
+  label.category !== SchoolLabelCategory.SHEET || !comesInOneSize(label);
 ---
 <button
   aria-haspopup="dialog"
@@ -24,13 +24,8 @@ const hasSideRoom =
   data-tooltip={copy.text.enlargePictureLabel}
   type="button"
 >
-  {hasSideRoom && (
-    <span class="enlarge-label-picture-backdrop">
-      <SchoolLabelPicture isBackdrop label={label} sizes="15rem" />
-    </span>
-  )}
   <SchoolLabelPicture
-    isCropped={label.category !== SchoolLabelCategory.SHEET}
+    isCropped={isCropped}
     isFirst
     label={label}
     sizes="(width > 60rem) 36rem, 100vw"
@@ -59,12 +54,6 @@ const hasSideRoom =
     padding: 0 0 var(--picture-room, 0);
     transition: opacity var(--duration-200) ease;
     width: 100%;
-  }
-
-  .enlarge-label-picture-backdrop {
-    inset: 0;
-    overflow: hidden;
-    position: absolute;
   }
 
   .enlarge-label-picture-frame {

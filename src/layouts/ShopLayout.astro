@@ -5,7 +5,7 @@ import PageTooltip from '#components/PageTooltip.astro';
 import { FIRST_PAINT_SCRIPT } from '#scripts/storage.ts';
 import { shop } from '#source/shop.ts';
 import { shopJsonLinkedData } from '#source/shop-json-linked-data.ts';
-import { SHARE_IMAGE_URL, siteUrl } from '#source/site-url.ts';
+import { SHARE_IMAGE_URL } from '#source/site-url.ts';
 import '#styles/reset.css';
 import '#styles/scale.css';
 import '#styles/tokens.css';
@@ -18,15 +18,12 @@ type ShopDocumentProperties = {
   canonical: string;
   clientScript: boolean;
   description: string;
-  image: string;
   robots: string;
   title: string;
 };
 
-const { canonical, clientScript, description, image, robots, title } =
+const { canonical, clientScript, description, robots, title } =
   Astro.props as ShopDocumentProperties;
-const canonicalHref = canonical.length > 0 ? canonical : siteUrl('/');
-const imageHref = image.length > 0 ? image : SHARE_IMAGE_URL;
 ---
 <!doctype html>
 <html class="before-script" lang="pt-BR" transition:persist>
@@ -39,17 +36,17 @@ const imageHref = image.length > 0 ? image : SHARE_IMAGE_URL;
     <title>{title}</title>
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-text" preload />
-    <link href={canonicalHref} rel="canonical" />
+    <link href={canonical} rel="canonical" />
     <meta content="website" property="og:type" />
     <meta content={shop.name} property="og:site_name" />
     <meta content={title} property="og:title" />
     <meta content={description} property="og:description" />
-    <meta content={canonicalHref} property="og:url" />
-    <meta content={imageHref} property="og:image" />
+    <meta content={canonical} property="og:url" />
+    <meta content={SHARE_IMAGE_URL} property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
     <meta content={title} name="twitter:title" />
     <meta content={description} name="twitter:description" />
-    <meta content={imageHref} name="twitter:image" />
+    <meta content={SHARE_IMAGE_URL} name="twitter:image" />
     {robots.length > 0 && <meta content={robots} name="robots" />}
     <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
     <link href="/favicon.ico" rel="icon" sizes="32x32" />

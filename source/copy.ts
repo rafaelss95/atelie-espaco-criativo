@@ -1,13 +1,12 @@
 import { countedText } from '@rafaelss95/toolkit/counted-text';
 import { businessHoursText, shop } from '#source/shop.ts';
-import { SHARE_IMAGE_URL, siteUrl } from '#source/site-url.ts';
+import { siteUrl } from '#source/site-url.ts';
 
 export const copy = {
   pages: {
     home: {
       canonical: siteUrl('/'),
       description: `${shop.name} (@${shop.instagram}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
-      image: SHARE_IMAGE_URL,
       robots: '',
       title: `${shop.name} | Etiquetas Escolares Personalizadas`,
     },
@@ -219,12 +218,6 @@ export function startingPrice(price: string): string {
   return `${copy.text.startingPriceLabel} ${price}`;
 }
 
-type CopyPage = {
-  canonical: string;
-  description: string;
-  image: string;
-  robots: string;
-  title: string;
-};
+type CopyPage = { canonical: string; description: string; robots: string; title: string };
 
 type CopySource = { pages: Record<string, CopyPage>; text: Record<string, string> };
