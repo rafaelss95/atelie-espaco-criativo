@@ -20,7 +20,10 @@ export function startFloats(shop: Shop): void {
     if (toTop != null) {
       toTop.hidden = main == null || main.scrollTop <= BACK_TO_TOP_THRESHOLD_IN_PIXELS;
     }
-    place();
+    if (!state.isFaqMoving) {
+      state.isFooterHeld = false;
+      place();
+    }
   };
   main?.addEventListener('scroll', syncToTop, { passive: true, signal });
   main?.addEventListener(
@@ -59,6 +62,9 @@ function placeFloats(shop: Shop, isFooterAlreadyShown: boolean): boolean {
     '--scroll-tail-adjust',
     remLength(footerHeight + FOOTER_SCROLL_GAP_IN_PIXELS),
   );
+  if (shop.state.isFooterHeld) {
+    return isFooterAlreadyShown;
+  }
   let isShown = footerShown(main, isFooterAlreadyShown, footerHeight);
   footer.toggleAttribute('data-in', isShown);
   root.style.setProperty('--float-lift', remLength(isShown ? footerHeight : 0));

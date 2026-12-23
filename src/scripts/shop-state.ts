@@ -1,7 +1,12 @@
 import { requiredPart } from '#shop/shop-elements.ts';
 
 export function createShopState(): ShopState {
-  return { isHeaderNavigationScrolling: false, tooltipHost: null };
+  return {
+    isFaqMoving: false,
+    isFooterHeld: false,
+    isHeaderNavigationScrolling: false,
+    tooltipHost: null,
+  };
 }
 
 export function shopElements(): ShopElements {
@@ -12,4 +17,9 @@ export type Shop = { elements: ShopElements; signal: AbortSignal; state: ShopSta
 
 type ShopElements = { pageTooltip: HTMLElement };
 
-type ShopState = { isHeaderNavigationScrolling: boolean; tooltipHost: HTMLElement | null };
+type ShopState = {
+  isFaqMoving: boolean;
+  isFooterHeld: boolean;
+  isHeaderNavigationScrolling: boolean;
+  tooltipHost: HTMLElement | null;
+};

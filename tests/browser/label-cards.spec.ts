@@ -1,6 +1,5 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { desktopViewport } from '#tests/browser/helpers/viewports';
 
@@ -26,7 +25,7 @@ for (const viewport of computerViewports) {
     await page.goto('/');
     const cards = page.getByRole('main').locator('[data-part="school-label-link"]');
     const mixed = cards.filter({ hasText: 'Cartela avulsa mista' });
-    const sticker = cards.filter({ hasText: copy.text.labelStickersPill });
+    const sticker = cards.filter({ hasText: 'Adesivo vinil' });
     await expectSameRow(mixed, cards.filter({ hasText: 'Coleção Aluninhos' }));
     await expectSameRow(mixed, cards.filter({ hasText: /Cartela avulsa(?! mista)/u }));
     await expectSameRow(sticker, cards.filter({ hasText: /^\s*Chaveiro/u }));
@@ -40,7 +39,7 @@ for (const viewport of phoneViewports) {
     const card = page
       .getByRole('main')
       .locator('[data-part="school-label-link"]')
-      .filter({ hasText: copy.text.labelStickersPill });
+      .filter({ hasText: 'Adesivo vinil' });
     const picture = await boxOf(card.locator('[data-part="school-label-picture"]'));
     const price = await boxOf(card.locator('[data-part="label-price"]'));
     const { width: cardWidth } = await boxOf(card);

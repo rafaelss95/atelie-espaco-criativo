@@ -20,11 +20,13 @@ const children = [
 ---
 <div class="faq-children" data-part="faq-children" data-reveal-item>
   {children.map(({ picture, text, tone }) => (
-    <div class="faq-children-child" data-part="faq-child">
-      <p class="faq-children-bubble" data-part="faq-bubble" data-tone={tone}>
+    <div class="faq-children-child" data-part="faq-child" data-tone={tone}>
+      <p class="faq-children-bubble" data-part="faq-bubble">
         {text}
       </p>
-      <Image alt="" class="faq-children-picture" src={picture} />
+      <div class="faq-children-body">
+        <Image alt="" class="faq-children-picture" src={picture} />
+      </div>
     </div>
   ))}
 </div>
@@ -39,6 +41,11 @@ const children = [
     }
   }
 
+  .faq-children-body {
+    rotate: var(--child-tilt);
+    transform-origin: 50% 100%;
+  }
+
   .faq-children-bubble {
     background: var(--color-fixed-white);
     border: 0.1875rem solid var(--bubble-color);
@@ -50,6 +57,7 @@ const children = [
     line-height: var(--line-height-snug);
     padding: var(--space-8) var(--space-14);
     position: relative;
+    rotate: var(--bubble-tilt);
     text-align: center;
     transform-origin: 50% 120%;
     white-space: pre;
@@ -72,16 +80,6 @@ const children = [
     width: 1rem;
   }
 
-  .faq-children-bubble[data-tone='pink'] {
-    --bubble-color: var(--label-tone-pink);
-    --bubble-delay: var(--duration-300);
-  }
-
-  .faq-children-bubble[data-tone='teal'] {
-    --bubble-color: var(--label-tone-teal);
-    --bubble-delay: var(--duration-950);
-  }
-
   .faq-children-child {
     align-content: end;
     display: grid;
@@ -89,18 +87,33 @@ const children = [
     justify-items: center;
   }
 
+  .faq-children-child[data-tone='pink'] {
+    --bubble-color: var(--label-tone-pink);
+    --bubble-delay: var(--duration-300);
+    --bubble-tilt: -4deg;
+    --child-height: 13.5rem;
+    --child-tilt: 6deg;
+    --look-delay: 0s;
+    --sway-delay: 0s;
+  }
+
+  .faq-children-child[data-tone='teal'] {
+    --bubble-color: var(--label-tone-teal);
+    --bubble-delay: var(--duration-950);
+    --bubble-tilt: 4deg;
+    --child-height: 12.5rem;
+    --child-tilt: -5deg;
+    --look-delay: var(--duration-110);
+    --sway-delay: calc(-1 * var(--duration-2100));
+    padding: 0 0 var(--space-26);
+  }
+
   .faq-children-picture {
     display: block;
     filter: var(--child-outline);
+    height: var(--child-height);
+    transform-origin: 50% 100%;
     width: auto;
-
-    @media (--screen-from-60) {
-      height: 12.5rem;
-    }
-
-    @media (--screen-up-to-60) {
-      height: 11.875rem;
-    }
   }
 
   .faq-children:not([data-in]) .faq-children-bubble {
@@ -109,10 +122,70 @@ const children = [
     }
   }
 
+  .faq-children[data-in] .faq-children-body {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-children-sway var(--duration-2100) var(--sway-delay)
+        ease-in-out infinite alternate;
+    }
+  }
+
   .faq-children[data-in] .faq-children-bubble {
     @media (prefers-reduced-motion: no-preference) {
       animation: faq-children-speak var(--duration-500) var(--bubble-delay)
         var(--ease-spring) both;
+    }
+  }
+
+  .faq-children[data-in]:not([data-looking]) .faq-children-picture {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-children-hop var(--duration-700) var(--bubble-delay)
+        ease-out;
+    }
+  }
+
+  .faq-children[data-looking] .faq-children-picture {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-children-look var(--duration-1500) var(--look-delay)
+        ease-out;
+    }
+  }
+
+  @keyframes faq-children-hop {
+    0%,
+    100% {
+      transform: none;
+    }
+
+    20% {
+      transform: scale(1.05, 0.94);
+    }
+
+    50% {
+      transform: translateY(-7%) scale(0.98, 1.03);
+    }
+
+    80% {
+      transform: scale(1.03, 0.97);
+    }
+  }
+
+  @keyframes faq-children-look {
+    0%,
+    100% {
+      transform: none;
+    }
+
+    10% {
+      transform: scale(1.05, 0.94);
+    }
+
+    25% {
+      transform: translateY(-7%) rotate(5deg);
+    }
+
+    40%,
+    75% {
+      transform: rotate(8deg);
     }
   }
 
@@ -125,6 +198,16 @@ const children = [
     to {
       opacity: 1;
       scale: 1;
+    }
+  }
+
+  @keyframes faq-children-sway {
+    from {
+      transform: rotate(-2deg);
+    }
+
+    to {
+      transform: rotate(2.5deg);
     }
   }
 </style>

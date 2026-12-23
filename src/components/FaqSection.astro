@@ -50,7 +50,7 @@ const questions = [
 ] as const;
 ---
 <Section id="duvidas-frequentes">
-  <div class="faq-section-layout">
+  <div class="faq-section-layout" data-part="faq-layout">
     <div class="faq-section-side" data-part="faq-side">
       <SectionHeading
         heading={copy.text.faqSectionHeading}
@@ -138,6 +138,7 @@ const questions = [
   }
 
   .faq-section-layout {
+    align-content: start;
     display: grid;
 
     @media (--screen-from-60) {
