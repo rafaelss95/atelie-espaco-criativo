@@ -7,13 +7,27 @@ type Properties = { label: string; prices: ChoicePrices };
 
 const { label, prices } = Astro.props as Properties;
 ---
-<span data-part="choice-price">
-  {label}{' '}
-  {prices.originalPrice != null && (
-    <>
-      {copy.text.priceFromWord} <Price amount={prices.originalPrice} isStruck />{' '}
-      {copy.text.pricePerWord}{' '}
-    </>
-  )}
-  <Price amount={prices.price} />
+<span class="choice-price" data-part="choice-price">
+  <span>{label}</span>{' '}
+  <span class="choice-price-amounts" data-part="choice-price-amounts">
+    {prices.originalPrice != null && (
+      <>
+        {copy.text.priceFromWord}{' '}
+        <Price amount={prices.originalPrice} isStruck />{' '}
+        {copy.text.pricePerWord}{' '}
+      </>
+    )}
+    <Price amount={prices.price} />
+  </span>
 </span>
+<style>
+  .choice-price {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .choice-price-amounts {
+    font-size: min(3.5vw, var(--font-size-14));
+    white-space: nowrap;
+  }
+</style>

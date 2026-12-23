@@ -14,8 +14,9 @@ const originalPrice = schoolLabelOriginalPrice(label);
     class="school-label-original-price"
     data-part="school-label-original-price"
   >
-    {copy.text.priceFromWord}{' '}
-    <Price amount={originalPrice} isStruck part="chosen-original-price" />
+    {copy.text.priceFromTitle}{' '}
+    <Price amount={originalPrice} isStruck part="chosen-original-price" />{' '}
+    {copy.text.priceForOnlyWords}
   </span>
 )}
 <style>

@@ -63,9 +63,7 @@ function schoolLabelOf(row: DatabaseRow, tone: SchoolLabelTone): SchoolLabel[] {
       originalPriceInReais: optionalNumber(row.original_price_in_reais),
       pictureAlt: String(row.picture_alt),
       pictureName: String(row.picture_name),
-      pictureNote: optionalText(row.picture_note),
       priceInReais: Number(row.price_in_reais),
-      priceLabel: optionalText(row.price_label),
       slug: String(row.slug),
       tone,
     },
@@ -84,9 +82,7 @@ export type SchoolLabel = {
   originalPriceInReais: number | null;
   pictureAlt: string;
   pictureName: string;
-  pictureNote: string | null;
   priceInReais: number;
-  priceLabel: string | null;
   slug: string;
   tone: SchoolLabelTone;
 };

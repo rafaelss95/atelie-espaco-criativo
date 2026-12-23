@@ -18,9 +18,9 @@ type Properties = { isFirst?: boolean; label: SchoolLabel };
 
 const { isFirst = false, label } = Astro.props as Properties;
 const originalPrice = schoolLabelOriginalPrice(label);
-const startingLabel = hasPricedChoice(label.options)
+const fromLabel = hasPricedChoice(label.options)
   ? copy.text.startingPriceLabel
-  : null;
+  : copy.text.priceFromTitle;
 const total = stickerCount(label);
 const isKit = label.category === SchoolLabelCategory.KIT;
 const wideSize = isKit ? '15rem' : '20rem';
@@ -50,14 +50,13 @@ const wideSize = isKit ? '15rem' : '20rem';
         </strong>
       )}
       {originalPrice != null && (
-        <span>
-          <Price amount={originalPrice} isStruck part="label-original-price" />
+        <span class="school-label-link-original">
+          {fromLabel}{' '}
+          <Price amount={originalPrice} isStruck part="label-original-price" />{' '}
+          {copy.text.priceForOnlyWords}
         </span>
       )}
       <strong class="school-label-link-price" data-part="label-price">
-        {startingLabel != null && (
-          <span class="school-label-link-starting">{startingLabel}</span>
-        )}{' '}
         <Price amount={firstPrice(label)} />
       </strong>
     </span>
@@ -124,6 +123,10 @@ const wideSize = isKit ? '15rem' : '20rem';
     text-align: center;
   }
 
+  .school-label-link-original {
+    text-wrap: balance;
+  }
+
   .school-label-link-picture {
     align-items: center;
     aspect-ratio: var(--label-picture-ratio);
@@ -145,10 +148,6 @@ const wideSize = isKit ? '15rem' : '20rem';
     font-size: min(5.2vw, var(--font-size-18));
     font-weight: 900;
     text-wrap: balance;
-  }
-
-  .school-label-link-starting {
-    white-space: nowrap;
   }
 
   .school-label-link-total {

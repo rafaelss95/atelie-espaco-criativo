@@ -18,7 +18,7 @@ export const copy = {
     aboutUsStoryGreeting: 'Deixe eu me apresentar. Muito prazer, eu me chamo Milene, tenho',
     aboutUsStoryGreetingAfterAge:
       'anos e sou natural de Aracaju/SE. Cidade que cresci e escolhi trilhar minha carreira de artesã e empreendedora. Criei o Ateliê Espaço Criativo com um propósito especial: transformar sonhos em papel e eternizar momentos únicos.',
-    aboutUsStoryHeading: 'Quem sou eu?',
+    aboutUsStoryHeading: 'Por trás das etiquetas',
     aboutUsStorySignature: 'Com amor, Milene',
     aboutUsStoryWelcome:
       'Sou designer de personalizados e apaixonada por criar detalhes que encantam, emocionam e deixam a volta às aulas ainda mais especial. Sejam muito bem-vindos ao meu mundo encantado de etiquetas personalizadas!',
@@ -29,7 +29,7 @@ export const copy = {
     closeMark: '✕',
     closeMenuAriaLabel: 'Fechar menu',
     deliverySuffix: ' • Entrega em Aracaju e regiões próximas',
-    enlargePictureLabel: 'Ver a foto maior',
+    enlargePictureLabel: 'Veja de pertinho',
     faqAnyThemeAnswer:
       'Pode. Fazemos em todos os temas: basta escrever o seu no campo Tema quando fizer o pedido. Cada kit leva um nome e um tema.',
     faqAnyThemeQuestion: 'Posso escolher qualquer tema?',
@@ -70,6 +70,7 @@ export const copy = {
     homeBrandAriaLabel: 'Ateliê Espaço Criativo, início',
     homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
+    illustrativePictureLabel: 'Foto ilustrativa',
     instagramHandle: `@${store.instagram.handle}`,
     instagramLabel: 'Instagram',
     labelCollectionHeading: 'Do seu jeitinho',
@@ -101,6 +102,8 @@ export const copy = {
     observationsPlaceholder: 'Cores, recados e o que não pode faltar',
     openMenuAriaLabel: 'Abrir menu',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
+    priceForOnlyWords: 'por apenas',
+    priceFromTitle: 'De',
     priceFromWord: 'de',
     pricePerWord: 'por',
     processDraftClass: '3ª série A',

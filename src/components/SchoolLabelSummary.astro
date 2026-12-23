@@ -18,7 +18,6 @@ const total = stickerCount(label);
   <p class="school-label-summary-description">{label.description}</p>
   <p class="school-label-summary-price">
     <SchoolLabelOriginalPrice label={label} />
-    {label.priceLabel}
     <strong class="school-label-summary-amount">
       <Price amount={firstPrice(label)} part="chosen-price" />
     </strong>
