@@ -1,6 +1,6 @@
 ---
 import { copy, instagramHandleAriaLabel } from '#source/copy.ts';
-import { instagramUrl } from '#source/shop.ts';
+import { INSTAGRAM_URL } from '#source/shop.ts';
 
 const instagramHandleLabel = copy.text.instagramHandle;
 const instagramLinkAriaLabel = instagramHandleAriaLabel(
@@ -11,7 +11,7 @@ const instagramLinkAriaLabel = instagramHandleAriaLabel(
 <a
   aria-label={instagramLinkAriaLabel}
   class="instagram-brand-handle-link"
-  href={instagramUrl}
+  href={INSTAGRAM_URL}
   rel="noopener"
   target="_blank"
 >

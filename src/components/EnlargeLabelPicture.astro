@@ -9,7 +9,7 @@ import { comesInOneSize } from '#source/school-label-count.ts';
 
 type Properties = { label: SchoolLabel };
 
-const OVERLAY_ID = 'label-picture';
+const overlayId = 'label-picture';
 const { label } = Astro.props as Properties;
 const hasSideRoom =
   label.category === SchoolLabelCategory.SHEET && !comesInOneSize(label);
@@ -19,7 +19,7 @@ const hasSideRoom =
   aria-label={copy.text.enlargePictureLabel}
   class="enlarge-label-picture"
   data-category={label.category}
-  data-overlay={OVERLAY_ID}
+  data-overlay={overlayId}
   data-part="overlay-open"
   data-tooltip={copy.text.enlargePictureLabel}
   type="button"
@@ -36,7 +36,7 @@ const hasSideRoom =
     sizes="(width > 60rem) 36rem, 100vw"
   />
 </button>
-<Overlay id={OVERLAY_ID} title={label.name}>
+<Overlay id={overlayId} title={label.name}>
   <div class="enlarge-label-picture-frame" data-part="picture-frame">
     <span class="enlarge-label-picture-loading">
       <HeartIcon />
@@ -62,7 +62,8 @@ const hasSideRoom =
   }
 
   .enlarge-label-picture-backdrop {
-    inset: -1.5rem;
+    inset: 0;
+    overflow: hidden;
     position: absolute;
   }
 

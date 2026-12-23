@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
 import {
-  instagramUrl,
+  INSTAGRAM_URL,
   ownerAgeInYears,
   pickupSentence,
-  shareImageUrl,
+  SHARE_IMAGE_URL,
   SITE_ADDRESS,
   siteUrl,
   shop,
@@ -32,7 +32,7 @@ test('emits Shop JSON-LD without ratings', () => {
   expect(jsonLd.address).toMatchObject({ addressCountry: 'BR', postalCode: '49025-620' });
   expect(jsonLd.openingHoursSpecification).toMatchObject([{ closes: '18:30', opens: '09:00' }]);
   expect(jsonLd.name).toBe(shop.name);
-  expect(jsonLd.sameAs).toEqual([instagramUrl]);
+  expect(jsonLd.sameAs).toEqual([INSTAGRAM_URL]);
   expect(raw).not.toContain('review');
   expect(raw).not.toContain('aggregateRating');
   expect(jsonLd).not.toHaveProperty('url');
@@ -47,7 +47,7 @@ test('tells where and when a pickup happens', () => {
 
 test('builds every address of the site from the official one', () => {
   expect(siteUrl('/etiquetas/kit-basico')).toBe(`${SITE_ADDRESS}/etiquetas/kit-basico`);
-  expect(shareImageUrl.startsWith(SITE_ADDRESS)).toBe(true);
+  expect(SHARE_IMAGE_URL.startsWith(SITE_ADDRESS)).toBe(true);
 });
 
 test('the age changes at midnight of the birthday in the time zone of the shop', () => {

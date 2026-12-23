@@ -23,9 +23,9 @@ export const shop = {
   productionBusinessDays: 3,
   whatsapp: '5579999211250',
 } as const;
-export const instagramUrl = `https://instagram.com/${shop.instagram}`;
+export const INSTAGRAM_URL = `https://instagram.com/${shop.instagram}`;
 export const SITE_ADDRESS = 'https://atelie.espacocriativo.workers.dev';
-export const shareImageUrl = siteUrl('/assets/back-to-school-share.jpg');
+export const SHARE_IMAGE_URL = siteUrl('/assets/back-to-school-share.jpg');
 const twoDigitFormatter = new Intl.NumberFormat('pt-BR', { minimumIntegerDigits: 2 });
 
 export function siteUrl(path: string): string {
@@ -70,7 +70,7 @@ export function shopJsonLd(): Record<string, unknown> {
         opens: formatClock(shop.pickup.openingTime),
       },
     ],
-    sameAs: [instagramUrl],
+    sameAs: [INSTAGRAM_URL],
     telephone: `+${shop.whatsapp}`,
   };
 }

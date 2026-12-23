@@ -5,16 +5,16 @@ import Overlay from '#components/Overlay.astro';
 import { ButtonKind } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
 
-const OVERLAY_ID = 'label-sizes';
+const overlayId = 'label-sizes';
 ---
 <Button
   dataKind={ButtonKind.OUTLINE}
-  dataOverlay={OVERLAY_ID}
+  dataOverlay={overlayId}
   dataPart="overlay-open"
 >
   {copy.text.labelSizesLink}
 </Button>
-<Overlay id={OVERLAY_ID} title={copy.text.labelSizesLink}>
+<Overlay id={overlayId} title={copy.text.labelSizesLink}>
   <div class="show-label-sizes">
     <LabelSizes />
   </div>

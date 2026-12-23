@@ -10,7 +10,7 @@ const localAnswers = {
   '/api': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
   '/sitemap.xml': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
 };
-const screens = readFileSync(new URL('src/styles/screens.css', import.meta.url), 'utf8');
+const SCREENS = readFileSync(new URL('src/styles/screens.css', import.meta.url), 'utf8');
 
 export default defineConfig({
   build: { format: 'file' },

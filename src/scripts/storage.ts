@@ -3,7 +3,7 @@ export enum StorageKind {
   SESSION = 'session',
 }
 
-export const firstPaintScript = `(${String(paintSavedTheme).replaceAll(/\s*\n\s*/gu, ' ')})();`;
+export const FIRST_PAINT_SCRIPT = `(${String(paintSavedTheme).replaceAll(/\s*\n\s*/gu, ' ')})();`;
 
 export function readStored(kind: StorageKind, key: string): string | null {
   try {

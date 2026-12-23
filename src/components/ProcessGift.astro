@@ -1,13 +1,13 @@
 ---
 import ProcessLabel from '#components/ProcessLabel.astro';
 
-const VIEW_BOX = '0 0 200 180';
+const viewBoxValue = '0 0 200 180';
 ---
 <div class="process-gift" data-part="process-gift">
   <div class="process-gift-content">
     <ProcessLabel />
   </div>
-  <svg class="process-gift-drawing" data-piece="box" viewBox={VIEW_BOX}>
+  <svg class="process-gift-drawing" data-piece="box" viewBox={viewBoxValue}>
     <path
       d="M24 62h152v88q0 10-10 10H34q-10 0-10-10z"
       fill="var(--label-tone-pink)"
@@ -18,7 +18,7 @@ const VIEW_BOX = '0 0 200 180';
       fill="var(--color-fixed-white)"
     />
   </svg>
-  <svg class="process-gift-drawing" data-piece="lid" viewBox={VIEW_BOX}>
+  <svg class="process-gift-drawing" data-piece="lid" viewBox={viewBoxValue}>
     <rect
       fill="color-mix(in srgb, var(--label-tone-pink) 60%, var(--color-fixed-white))"
       height="28"
@@ -29,7 +29,7 @@ const VIEW_BOX = '0 0 200 180';
     />
     <path d="M88 44h24v28H88z" fill="var(--label-tone-teal)" />
   </svg>
-  <svg class="process-gift-drawing" data-piece="bow" viewBox={VIEW_BOX}>
+  <svg class="process-gift-drawing" data-piece="bow" viewBox={viewBoxValue}>
     <path
       d="M100 44c-14-34-50-30-44-10 4 12 28 12 44 10zM100 44c14-34 50-30 44-10-4 12-28 12-44 10z"
       fill="var(--label-tone-teal)"

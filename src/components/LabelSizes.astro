@@ -12,8 +12,8 @@ import ruler from '#assets/supplies/ruler.webp';
 import scissors from '#assets/supplies/scissors.webp';
 import { labelSizes } from '#source/label-sizes.ts';
 
-const NARROW_SUPPLY_HEIGHT_IN_REM = 6;
-const WIDE_SUPPLY_HEIGHT_IN_REM = 8;
+const narrowSupplyHeightInRem = 6;
+const wideSupplyHeightInRem = 8;
 const suppliesByName = {
   large: [notebook, book, folder],
   medium: [glue, ruler, eraser],
@@ -23,10 +23,9 @@ const wideSizeByName = { large: '18rem', medium: '12rem', small: '12rem' };
 
 function supplySizes({ height, width }: ImageMetadata): string {
   const ratio = width / height;
-  const [wide, narrow] = [
-    WIDE_SUPPLY_HEIGHT_IN_REM,
-    NARROW_SUPPLY_HEIGHT_IN_REM,
-  ].map((size) => (size * ratio).toFixed(1));
+  const [wide, narrow] = [wideSupplyHeightInRem, narrowSupplyHeightInRem].map(
+    (size) => (size * ratio).toFixed(1),
+  );
   return `(width > 45rem) ${wide}rem, ${narrow}rem`;
 }
 ---

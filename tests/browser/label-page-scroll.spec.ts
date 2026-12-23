@@ -24,8 +24,10 @@ test('the page of a kit shows its whole picture and fits the screen', async ({ p
     await page.goto(`/etiquetas/${slug}`);
     await expectWhole(page);
     const picture = page.locator('[data-part="school-label-picture"]').first();
-    const shape = await picture.evaluate(naturalAndShownRatio);
-    expect(shape.shown).toBeCloseTo(shape.natural, 1);
+    const { height, width } = await boxOf(picture);
+    const drawnHeight = Number(await picture.getAttribute('height'));
+    const drawnWidth = Number(await picture.getAttribute('width'));
+    expect(width / height).toBeCloseTo(drawnWidth / drawnHeight, 1);
   }
 });
 
@@ -58,10 +60,4 @@ async function expectWhole(page: Page): Promise<void> {
       main.evaluate((element) => element.scrollHeight - element.getBoundingClientRect().height),
     )
     .toBeLessThan(EDGE_IN_PIXELS);
-}
-
-function naturalAndShownRatio(element: Element): { natural: number; shown: number } {
-  const { height, width } = element.getBoundingClientRect();
-  const natural = Number(element.getAttribute('width')) / Number(element.getAttribute('height'));
-  return { natural, shown: width / height };
 }

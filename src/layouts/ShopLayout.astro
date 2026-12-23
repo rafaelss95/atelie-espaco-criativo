@@ -2,8 +2,8 @@
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import PageTooltip from '#components/PageTooltip.astro';
-import { firstPaintScript } from '#scripts/storage.ts';
-import { shareImageUrl, siteUrl, shop, shopJsonLd } from '#source/shop.ts';
+import { FIRST_PAINT_SCRIPT } from '#scripts/storage.ts';
+import { SHARE_IMAGE_URL, siteUrl, shop, shopJsonLd } from '#source/shop.ts';
 import '#styles/reset.css';
 import '#styles/scale.css';
 import '#styles/tokens.css';
@@ -24,7 +24,7 @@ type ShopDocumentProperties = {
 const { canonical, clientScript, description, image, robots, title } =
   Astro.props as ShopDocumentProperties;
 const canonicalHref = canonical.length > 0 ? canonical : siteUrl('/');
-const imageHref = image.length > 0 ? image : shareImageUrl;
+const imageHref = image.length > 0 ? image : SHARE_IMAGE_URL;
 ---
 <!doctype html>
 <html class="before-script" lang="pt-BR" transition:persist>
@@ -57,7 +57,7 @@ const imageHref = image.length > 0 ? image : shareImageUrl;
       set:html={JSON.stringify(shopJsonLd())}
       type="application/ld+json"
     ></script>
-    <script is:inline set:html={firstPaintScript}></script>
+    <script is:inline set:html={FIRST_PAINT_SCRIPT}></script>
   </head>
   <body data-page={clientScript ? 'true' : 'false'}>
     <slot />
