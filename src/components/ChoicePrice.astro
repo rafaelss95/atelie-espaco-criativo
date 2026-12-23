@@ -1,21 +1,14 @@
 ---
-import FormerPrice from '#components/FormerPrice.astro';
 import Price from '#components/Price.astro';
-import type { ChoicePrices } from '#source/school-label-price.ts';
 
-type Properties = { label: string; prices: ChoicePrices };
+type Properties = { amount: string; label: string };
 
-const { label, prices } = Astro.props as Properties;
+const { amount, label } = Astro.props as Properties;
 ---
 <span class="choice-price" data-part="choice-price">
   <span>{label}</span>{' '}
-  <span class="choice-price-amounts" data-part="choice-price-amounts">
-    {prices.originalPrice != null && (
-      <>
-        <FormerPrice amount={prices.originalPrice} />{' '}
-      </>
-    )}
-    <Price amount={prices.price} />
+  <span class="choice-price-amount" data-part="choice-price-amount">
+    <Price {amount} />
   </span>
 </span>
 <style>
@@ -24,7 +17,7 @@ const { label, prices } = Astro.props as Properties;
     gap: var(--space-2);
   }
 
-  .choice-price-amounts {
+  .choice-price-amount {
     font-size: min(3.5vw, var(--font-size-14));
     white-space: nowrap;
   }

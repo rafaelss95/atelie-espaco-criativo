@@ -87,8 +87,8 @@ const isPlain = label.itemsHeading == null;
 
   .school-label-detail-contents {
     @media (--screen-from-60) {
-      background: var(--label-tone);
-      border: 0.125rem solid var(--label-tone);
+      background: var(--color-surface);
+      border: 0.125rem solid var(--color-border);
       border-radius: var(--radius-18);
       display: flex;
       flex-direction: column;
@@ -104,7 +104,7 @@ const isPlain = label.itemsHeading == null;
 
   .school-label-detail-contents[data-plain] {
     @media (--screen-up-to-60) {
-      border: 0.125rem solid var(--label-tone);
+      border: 0.125rem solid var(--color-border);
       border-radius: var(--radius-18);
       order: 1;
       overflow: hidden;
@@ -245,7 +245,7 @@ const isPlain = label.itemsHeading == null;
 
   .school-label-detail-picture:not([data-plain]) {
     @media (--screen-up-to-60) {
-      border: 0.125rem solid var(--label-tone);
+      border: 0.125rem solid var(--color-border);
       border-radius: var(--radius-18);
       order: 1;
     }

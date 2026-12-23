@@ -162,17 +162,18 @@ test('a label shows its price before and after the reduction', async ({ page }) 
   await expect(kit).toContainText('R$ 32,90');
 });
 
-test('every former price is crossed out', async ({ page }) => {
+test('a former price shows once in a page', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('[data-part="school-label-link"]');
   await expect(cards.first()).toBeVisible();
   await expect(cards.locator('[data-amount="former"]')).toHaveCount(await cards.count());
   await page.goto('/etiquetas/adesivo-de-vinil');
-  const choices = page.getByRole('main').locator('[data-part="choice-price"]');
-  const formerPrices = choices.locator('[data-amount="former"]');
-  await expect(choices.first()).toBeVisible();
-  await expect(formerPrices).toHaveCount(await choices.count());
-  await expect(formerPrices.first()).toHaveText('R$ 7,90');
+  const main = page.getByRole('main');
+  await expect(main.locator('[data-amount="former"]')).toHaveText(['R$ 7,90']);
+  await expect(main.locator('[data-part="choice-price"]')).toHaveText([
+    '2 unidades R$ 7,00',
+    '5 unidades R$ 14,00',
+  ]);
 });
 
 test('the pages offer delivery in Aracaju and not in the whole country', async ({ page }) => {

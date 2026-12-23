@@ -19,8 +19,8 @@ for (const theme of Object.values(ThemeName)) {
       const muted = await tokenColor(page, '--color-text-muted');
       const finalPrices = await main.locator('[data-amount="final"]').all();
       const formerPrices = await main.locator('[data-amount="former"]').all();
-      expect(finalPrices).toHaveLength(formerPrices.length);
-      expect(finalPrices.length).toBeGreaterThan(0);
+      expect(formerPrices.length).toBeGreaterThan(0);
+      expect(finalPrices.length).toBeGreaterThanOrEqual(formerPrices.length);
       for (const price of finalPrices) {
         expect(await styleOf(price, 'color')).toBe(accent);
       }
