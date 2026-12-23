@@ -42,20 +42,21 @@ const sizes = [
   <div class="label-sizes-layout">
     <div class="label-sizes-pile">
       {sizes.map(({ mark, picture }) => (
-        <div class="float label-sizes-sticker" data-mark={mark}>
+        <div
+          aria-hidden="true"
+          class="float label-sizes-sticker"
+          data-mark={mark}
+        >
           <Image
-            alt={copy.text.sampleLabelImageAlt}
+            alt=""
             class="label-sizes-picture"
             data-part="label-size-picture"
             loading="lazy"
-            sizes="20rem"
+            sizes="(width > 60rem) 18rem, 12rem"
             src={picture}
+            widths={[300, 600, picture.width]}
           />
-          <strong
-            aria-hidden="true"
-            class="label-sizes-corner label-sizes-mark"
-            data-mark={mark}
-          >
+          <strong class="label-sizes-corner label-sizes-mark" data-mark={mark}>
             {mark}
           </strong>
         </div>
@@ -80,8 +81,9 @@ const sizes = [
                 class="label-sizes-supply"
                 data-part="label-size-supply"
                 loading="lazy"
-                sizes="13rem"
+                sizes="7rem"
                 src={supply}
+                widths={[Math.round(supply.width / 2), supply.width]}
               />
             ))}
           </div>

@@ -33,6 +33,20 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
   });
 }
 
+test('every fact of the labels stays inside a narrow phone with larger letters', async ({
+  page,
+}) => {
+  await page.setViewportSize(narrowPhoneViewport);
+  await page.goto('/');
+  await page.addStyleTag({ content: ':root { font-size: 130%; }' });
+  for (const fact of await page.locator('[data-part="label-fact"]').all()) {
+    await fact.scrollIntoViewIfNeeded();
+    expect(
+      await fact.evaluate((element) => element.scrollWidth - element.clientWidth),
+    ).toBeLessThanOrEqual(0);
+  }
+});
+
 function lineCountOf(text: Locator): Promise<number> {
   return text.evaluate((element) => {
     const lineHeight = Number(getComputedStyle(element).lineHeight.replace('px', ''));

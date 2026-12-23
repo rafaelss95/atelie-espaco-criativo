@@ -113,7 +113,6 @@ export const copy = {
     processStepProductionDetail: `Produzimos tudo com cuidado em ${store.productionTime}.`,
     quickOrderWhatsAppGreeting:
       'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.',
-    sampleLabelImageAlt: 'Exemplo de etiqueta com o nome Helena, 3ª série A, e desenho de capivara',
     schoolClassLabel: 'Turma',
     schoolClassPlaceholder: 'Ex.: Jardim',
     schoolLabelMaterialLabel: 'Material',
