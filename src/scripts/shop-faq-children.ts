@@ -18,7 +18,7 @@ const answerManner: SceneManner = {
   isGreeting: true,
   leanInRadians: 0,
   startPause: { high: 500, low: 400 },
-  talkPause: { high: 2600, low: 900 },
+  talkPause: { high: 8000, low: 4500 },
   weights,
 };
 const pairManner: SceneManner = {
@@ -26,7 +26,7 @@ const pairManner: SceneManner = {
   isGreeting: true,
   leanInRadians: 0,
   startPause: { high: 1200, low: 500 },
-  talkPause: { high: 5200, low: 2400 },
+  talkPause: { high: 14_000, low: 8000 },
   weights,
 };
 

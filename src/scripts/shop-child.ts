@@ -30,11 +30,11 @@ const reach = {
 const pace = { eyes: 0.7, look: 1.5, tails: 1.9 } as const;
 const REPLY_SHARE = 0.5;
 const speech = {
-  beat: { high: 150, low: 100 },
-  beats: { high: 13, low: 7 },
-  height: { high: 1.55, low: 1.15 },
-  hush: { height: 0.6, width: 1.04 },
-  width: { high: 0.98, low: 0.82 },
+  beat: { high: 260, low: 190 },
+  beats: { high: 5, low: 2 },
+  height: { high: 1.2, low: 1.08 },
+  hush: { height: 0.94, width: 1 },
+  width: { high: 1, low: 0.95 },
 } as const;
 const tailSteps = { back: 0.75, backShare: -0.4, out: 0.45 } as const;
 
