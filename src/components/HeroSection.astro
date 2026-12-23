@@ -35,11 +35,13 @@ const kits = schoolLabels.filter(
         role="region"
         tabindex="0"
       >
-        {kits.map((kit, index) => (
-          <div class="hero-section-kit" data-position={index}>
-            <SchoolLabelLink isFirst={index < EAGER_KIT_COUNT} label={kit} />
-          </div>
-        ))}
+        <div class="hero-section-track" data-part="kit-track">
+          {kits.map((kit, index) => (
+            <div class="hero-section-kit" data-position={index}>
+              <SchoolLabelLink isFirst={index < EAGER_KIT_COUNT} label={kit} />
+            </div>
+          ))}
+        </div>
       </div>
       <div aria-hidden="true" class="hero-section-dots">
         {kits.map((_kit, index) => (
@@ -116,6 +118,7 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-dots {
+    contain: content;
     gap: var(--space-14);
     justify-content: center;
     padding: var(--space-12) 0;
@@ -155,33 +158,12 @@ const kits = schoolLabels.filter(
 
   .hero-section-kits {
     --label-picture-ratio: 1 / 0.86;
-    display: flex;
-    overflow: auto hidden;
-    padding: var(--space-14) var(--space-20) var(--space-10);
-    scrollbar-width: none;
-
-    @media (--screen-from-45) {
-      gap: var(--space-18);
-      justify-content: center;
-    }
-
-    @media (--small-screen) {
-      gap: var(--space-12);
-    }
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
   }
 
   .hero-section-kits:focus-visible {
     outline-offset: -0.1875rem;
-  }
-
-  .hero-section-kits[data-ring]::after,
-  .hero-section-kits[data-ring]::before {
-    @media (--small-screen) {
-      --round-width: calc(200% + 4 * var(--space-6));
-      content: '';
-      flex: none;
-      width: calc(100 * var(--round-width) - var(--space-12));
-    }
   }
 
   .hero-section-stage {
@@ -247,6 +229,21 @@ const kits = schoolLabels.filter(
     @media (--small-screen) {
       font-size: min(1.5625rem, 6.4vw);
       top: 2.375rem;
+    }
+  }
+
+  .hero-section-track {
+    display: flex;
+    padding: var(--space-14) var(--space-20) var(--space-10);
+
+    @media (--screen-from-45) {
+      gap: var(--space-18);
+      justify-content: center;
+    }
+
+    @media (--small-screen) {
+      gap: var(--space-12);
+      will-change: transform;
     }
   }
 </style>
