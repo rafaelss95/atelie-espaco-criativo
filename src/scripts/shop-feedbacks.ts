@@ -4,7 +4,7 @@ import { cloneTemplate, findPart } from '#shop/shop-elements.ts';
 import { startMarquee } from '#shop/shop-marquee.ts';
 import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy.ts';
 import { getFeedbacks, MAXIMUM_RATING } from '#source/feedback-repository.ts';
-import { toneAt } from '#source/school-label-tone.ts';
+import { parseSamples, withSamples } from '#source/sample-feedbacks.ts';
 
 export async function hydrateFeedbacks(shop: Shop): Promise<void> {
   const carousel = findPart('feedback-carousel', HTMLElement);
@@ -12,8 +12,8 @@ export async function hydrateFeedbacks(shop: Shop): Promise<void> {
   if (carousel == null || track == null) {
     return;
   }
-  const samples = [...track.children];
-  const cards = samples.length > 0 ? samples : cardsOf(await getFeedbacks());
+  const samples = parseSamples(carousel.dataset.samples ?? '[]');
+  const cards = cardsOf(withSamples(await getFeedbacks(), samples));
   if (cards.length === 0) {
     carousel.closest('section')?.remove();
     return;
@@ -22,12 +22,11 @@ export async function hydrateFeedbacks(shop: Shop): Promise<void> {
 }
 
 function cardsOf(feedbacks: ReadonlyArray<FeedbackRecord>): HTMLElement[] {
-  return feedbacks.flatMap((feedback, position) => {
+  return feedbacks.flatMap((feedback) => {
     const card = cloneTemplate('feedback-card-template', HTMLElement);
     if (card == null) {
       return [];
     }
-    card.dataset.tone = toneAt(position);
     findPart('feedback-stars', HTMLElement, card)?.setAttribute(
       'aria-label',
       feedbackRatingAriaLabel(feedback.rating, MAXIMUM_RATING),
