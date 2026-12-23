@@ -6,8 +6,11 @@ import { whatsappMeHref } from '#source/whatsapp-href.ts';
 const CHILD_NAME = "Helena D'Ávila (Lena)";
 const ORDER_ADDRESS = whatsappMeHref(labelOrderName(CHILD_NAME));
 
-test('an order link loses its message and keeps the rest', () => {
+test('an order link loses its message', () => {
   expect(withoutOrderMessage(ORDER_ADDRESS)).toBe(whatsappMeHref());
+});
+
+test('a text without an order link stays the same', () => {
   expect(withoutOrderMessage('school-label')).toBe('school-label');
 });
 
@@ -30,8 +33,11 @@ test('an event loses the message of the order wherever it is', () => {
   });
 });
 
-test('a recording and a dropped event pass as they are', () => {
+test('a recording passes as it is', () => {
   const recording = { event: '$snapshot', properties: { $snapshot_data: [] }, uuid: 'recording' };
   expect(withoutOrderMessages(recording)).toBe(recording);
+});
+
+test('a dropped event stays dropped', () => {
   expect(withoutOrderMessages(null)).toBeNull();
 });
