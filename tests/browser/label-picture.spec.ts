@@ -6,6 +6,7 @@ import { settlePage } from '#tests/browser/helpers/motion';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 1;
+const TALLEST_NOTES_IN_PIXELS = 130;
 const labels = [
   { name: 'Kit Maternal', slug: 'kit-maternal' },
   { name: 'Adesivo vinil', slug: 'adesivo-de-vinil' },
@@ -68,6 +69,28 @@ test('a heart beats in the place of a picture that is still loading', async ({ p
   allow(true);
   await expect(frame).not.toHaveAttribute('data-loading');
   await expect(frame.locator('svg')).toBeHidden();
+});
+
+test('the notice of a sheet has no card of its own and the notes keep their size', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-maternal']) {
+    await page.goto(`/etiquetas/${slug}`);
+    const notes = await boxOf(page.locator('[name="person-notes"]'));
+    expect(notes.height).toBeLessThanOrEqual(TALLEST_NOTES_IN_PIXELS);
+  }
+  await page.goto('/etiquetas/cartela-avulsa');
+  const notice = page.locator('[data-part="sheet-notice"]').filter({ visible: true });
+  await expect(notice).toHaveCSS('border-style', 'none');
+  await expect(notice).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+});
+
+test('the note never covers the drawing of the students', async ({ page }) => {
+  await page.goto('/etiquetas/colecao-aluninhos');
+  const note = await boxOf(page.locator('[data-part="picture-note"]'));
+  const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
+  expect(note.y).toBeGreaterThanOrEqual(picture.y + picture.height - EDGE_IN_PIXELS);
 });
 
 async function expectHeight(part: Locator, height: number): Promise<void> {

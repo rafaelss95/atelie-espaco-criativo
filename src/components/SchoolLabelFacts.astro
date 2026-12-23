@@ -95,6 +95,8 @@ const sizes = label.items.filter((item) => isStickerSize(item));
   }
 
   .school-label-facts-body[data-category='sheet'] {
+    --link-room: var(--space-12);
+
     @media (--screen-up-to-60) {
       border-radius: 0 0 var(--radius-16) var(--radius-16);
     }
@@ -149,11 +151,11 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     text-align: center;
 
     @media (--screen-from-60) {
-      padding: 0 var(--space-12) var(--space-6);
+      padding: var(--link-room, 0) var(--space-12) var(--space-6);
     }
 
     @media (--screen-up-to-60) {
-      padding: var(--space-4) var(--space-12) var(--space-16);
+      padding: var(--link-room, var(--space-4)) var(--space-12) var(--space-16);
     }
   }
 

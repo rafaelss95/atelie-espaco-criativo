@@ -5,6 +5,7 @@ import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import type { SchoolLabel } from '#source/school-labels.ts';
 
 type Properties = {
+  isBackdrop?: boolean;
   isCropped?: boolean;
   isFirst?: boolean;
   isWhole?: boolean;
@@ -17,6 +18,7 @@ const pictures = import.meta.glob<PictureModule>(
   { eager: true },
 );
 const {
+  isBackdrop = false,
   isCropped = true,
   isFirst = false,
   isWhole = false,
@@ -26,7 +28,8 @@ const {
 const isPhotograph =
   label.category === SchoolLabelCategory.KIT ||
   label.category === SchoolLabelCategory.SHEET;
-const ownFit = isPhotograph && isCropped ? 'cover' : 'contain';
+const croppedFit = isPhotograph && isCropped ? 'cover' : 'contain';
+const ownFit = isBackdrop ? 'backdrop' : croppedFit;
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
 
@@ -34,10 +37,10 @@ type PictureModule = { default: ImageMetadata };
 ---
 {picture != null && (
   <Picture
-    alt={label.pictureAlt}
+    alt={isBackdrop ? '' : label.pictureAlt}
     class="school-label-picture"
     data-fit={isWhole ? 'whole' : ownFit}
-    data-part="school-label-picture"
+    data-part={isBackdrop ? undefined : 'school-label-picture'}
     fallbackFormat="webp"
     formats={['avif']}
     loading={isFirst ? 'eager' : 'lazy'}
@@ -52,7 +55,7 @@ type PictureModule = { default: ImageMetadata };
     display: block;
   }
 
-  .school-label-picture:not([data-fit='whole']) {
+  .school-label-picture:not([data-fit='backdrop'], [data-fit='whole']) {
     filter: var(--photo-filter);
     height: 100%;
     transform: scale(var(--label-picture-scale));
@@ -61,6 +64,14 @@ type PictureModule = { default: ImageMetadata };
     @media (prefers-reduced-motion: no-preference) {
       transition: transform var(--duration-450) var(--ease-spring);
     }
+  }
+
+  .school-label-picture[data-fit='backdrop'] {
+    filter: blur(1rem) brightness(0.75);
+    height: 100%;
+    object-fit: cover;
+    scale: 1.15;
+    width: 100%;
   }
 
   .school-label-picture[data-fit='contain'] {

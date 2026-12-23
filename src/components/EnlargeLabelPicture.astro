@@ -5,11 +5,14 @@ import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy } from '#source/copy.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
+import { comesInOneSize } from '#source/school-label-count.ts';
 
 type Properties = { label: SchoolLabel };
 
 const OVERLAY_ID = 'label-picture';
 const { label } = Astro.props as Properties;
+const hasSideRoom =
+  label.category === SchoolLabelCategory.SHEET && !comesInOneSize(label);
 ---
 <button
   aria-haspopup="dialog"
@@ -21,6 +24,11 @@ const { label } = Astro.props as Properties;
   data-tooltip={copy.text.enlargePictureLabel}
   type="button"
 >
+  {hasSideRoom && (
+    <span class="enlarge-label-picture-backdrop">
+      <SchoolLabelPicture isBackdrop label={label} sizes="15rem" />
+    </span>
+  )}
   <SchoolLabelPicture
     isCropped={label.category !== SchoolLabelCategory.SHEET}
     isFirst
@@ -46,10 +54,16 @@ const { label } = Astro.props as Properties;
     border: 0;
     cursor: zoom-in;
     display: block;
+    isolation: isolate;
     overflow: hidden;
-    padding: 0;
+    padding: 0 0 var(--picture-room, 0);
     transition: opacity var(--duration-200) ease;
     width: 100%;
+  }
+
+  .enlarge-label-picture-backdrop {
+    inset: 0;
+    position: absolute;
   }
 
   .enlarge-label-picture-frame {
@@ -117,6 +131,7 @@ const { label } = Astro.props as Properties;
   }
 
   .enlarge-label-picture[data-category='collection'] {
+    --picture-room: 2rem;
     background: var(--paper-grid);
   }
 

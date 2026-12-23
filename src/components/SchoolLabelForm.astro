@@ -109,6 +109,7 @@ const { label } = Astro.props as Properties;
     display: flex;
     flex: 1;
     flex-direction: column;
+    justify-content: space-between;
 
     @media (--screen-from-60) {
       gap: var(--space-12);
@@ -162,6 +163,7 @@ const { label } = Astro.props as Properties;
 
     @media (--screen-from-60) {
       flex: 1;
+      max-height: 8rem;
     }
   }
 </style>
