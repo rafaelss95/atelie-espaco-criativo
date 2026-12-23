@@ -5,13 +5,17 @@ import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
 const categoriesWithTotal = new Set([SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]);
 const stickerMarks = new Set(['G', 'M', 'P']);
 
+export function comesInOneSize({ options }: SchoolLabel): boolean {
+  return options.some(({ kind }) => kind === SchoolLabelOptionKind.SIZE);
+}
+
 export function isStickerSize({ mark = '' }: SchoolLabelItem): boolean {
   return stickerMarks.has(mark);
 }
 
-export function stickerCount({ category, items, options }: SchoolLabel): number {
-  const comesInOneSize = options.some(({ kind }) => kind === SchoolLabelOptionKind.SIZE);
-  if (comesInOneSize || !categoriesWithTotal.has(category)) {
+export function stickerCount(label: SchoolLabel): number {
+  const { category, items } = label;
+  if (comesInOneSize(label) || !categoriesWithTotal.has(category)) {
     return 0;
   }
   let total = 0;

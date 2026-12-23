@@ -3,16 +3,27 @@ import ChoicePrice from '#components/ChoicePrice.astro';
 import type { ChoicePrices } from '#source/school-label-price.ts';
 
 type ChoiceOption = {
+  description?: string;
   isSelected?: boolean;
-  note?: string;
+  mark?: string;
   prices?: ChoicePrices | null;
   text?: string;
   value: string;
 };
 
-type Properties = { label: string; name: string; options: ChoiceOption[] };
+type Properties = {
+  isOriginalPriceHidden?: boolean;
+  label: string;
+  name: string;
+  options: ChoiceOption[];
+};
 
-const { label, name, options } = Astro.props as Properties;
+const {
+  isOriginalPriceHidden = false,
+  label,
+  name,
+  options,
+} = Astro.props as Properties;
 ---
 <fieldset class="choice-fieldset">
   <legend class="choice-fieldset-legend">{label}</legend>
@@ -20,6 +31,7 @@ const { label, name, options } = Astro.props as Properties;
     {options.map((option) => (
       <label class="choice-fieldset-option">
         <input
+          aria-label={option.description}
           checked={option.isSelected}
           class="choice-fieldset-input"
           data-original-price={option.prices?.originalPrice}
@@ -30,17 +42,12 @@ const { label, name, options } = Astro.props as Properties;
         />
         <span class="choice-fieldset-face">
           {option.prices == null ? (
-            <span
-              class="choice-fieldset-text"
-              data-noted={option.note == null ? undefined : ''}
-            >
-              {option.note == null ? option.value : option.text}{' '}
-              {option.note != null && (
-                <span class="choice-fieldset-note">{option.note}</span>
-              )}
+            <span class:list={{ 'choice-fieldset-mark': option.mark != null }}>
+              {option.mark ?? option.value}
             </span>
           ) : (
             <ChoicePrice
+              isOriginalPriceHidden={isOriginalPriceHidden}
               label={option.text ?? option.value}
               prices={option.prices}
             />
@@ -126,9 +133,11 @@ const { label, name, options } = Astro.props as Properties;
     padding: 0 0 var(--space-6);
   }
 
-  .choice-fieldset-note {
-    display: block;
-    font-weight: 600;
+  .choice-fieldset-mark {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: var(--font-size-22);
+    font-weight: var(--font-weight-display);
   }
 
   .choice-fieldset-option {
@@ -141,11 +150,5 @@ const { label, name, options } = Astro.props as Properties;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-8);
-  }
-
-  .choice-fieldset-text[data-noted] {
-    display: block;
-    font-size: var(--font-size-14);
-    white-space: nowrap;
   }
 </style>

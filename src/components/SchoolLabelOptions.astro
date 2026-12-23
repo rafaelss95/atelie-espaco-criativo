@@ -1,29 +1,42 @@
 ---
 import ChoiceFieldset from '#components/ChoiceFieldset.astro';
+import LabelSizeChoice from '#components/LabelSizeChoice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
-import { copy, schoolLabelSize } from '#source/copy.ts';
+import { copy } from '#source/copy.ts';
+import { comesInOneSize } from '#source/school-label-count.ts';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
 import { choicePrices, choiceText } from '#source/school-label-price.ts';
 
-type Properties = { options: SchoolLabel['options'] };
+type Properties = { label: SchoolLabel };
 
-const { options } = Astro.props as Properties;
+const { label } = Astro.props as Properties;
+const hasSizes = comesInOneSize(label);
 const legendByKind = {
-  [SchoolLabelOptionKind.MATERIAL]: copy.text.schoolLabelMaterialLabel,
+  [SchoolLabelOptionKind.MATERIAL]: hasSizes
+    ? copy.text.schoolLabelMaterialChoiceLabel
+    : copy.text.schoolLabelMaterialLabel,
   [SchoolLabelOptionKind.QUANTITY]: copy.text.schoolLabelQuantityLabel,
   [SchoolLabelOptionKind.SIZE]: copy.text.schoolLabelSizeLabel,
 } as const satisfies Record<SchoolLabelOptionKind, string>;
 ---
-{options.map(({ choices, kind }) => (
-  <ChoiceFieldset
-    label={legendByKind[kind]}
-    name={`label-${kind}`}
-    options={choices.map((choice, index) => ({
-      isSelected: index === 0,
-      note: choice.mark == null ? undefined : schoolLabelSize(choice.mark),
-      prices: choicePrices(choice),
-      text: choice.label,
-      value: choiceText(choice),
-    }))}
-  />
-))}
+{label.options.map(({ choices, kind }) =>
+  kind === SchoolLabelOptionKind.SIZE ? (
+    <LabelSizeChoice
+      choices={choices}
+      items={label.items}
+      legend={legendByKind[kind]}
+    />
+  ) : (
+    <ChoiceFieldset
+      isOriginalPriceHidden={hasSizes}
+      label={legendByKind[kind]}
+      name={`label-${kind}`}
+      options={choices.map((choice, index) => ({
+        isSelected: index === 0,
+        prices: choicePrices(choice),
+        text: choice.label,
+        value: choiceText(choice),
+      }))}
+    />
+  ),
+)}

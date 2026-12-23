@@ -7,6 +7,7 @@ import { hydrateFeedbacks } from '#shop/shop-feedbacks.ts';
 import { startFloatingChat } from '#shop/shop-floating-chat.ts';
 import { startFloats } from '#shop/shop-floats.ts';
 import { startKitCarousel } from '#shop/shop-kit-carousel.ts';
+import { startLabelSize } from '#shop/shop-label-size.ts';
 import { startNavigation } from '#shop/shop-navigation.ts';
 import { startOrderLinks } from '#shop/shop-order-text.ts';
 import { startOverlays } from '#shop/shop-overlays.ts';
@@ -52,6 +53,7 @@ function startPage(signal: AbortSignal): void {
     startFaq,
     startFaqChildren,
     startKitCarousel,
+    startLabelSize,
     startOverlays,
   ]) {
     start(shop);

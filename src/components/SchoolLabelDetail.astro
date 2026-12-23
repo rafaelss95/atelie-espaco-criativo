@@ -6,11 +6,13 @@ import SchoolLabelForm from '#components/SchoolLabelForm.astro';
 import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy } from '#source/copy.ts';
+import { comesInOneSize } from '#source/school-label-count.ts';
 import { KITS_PATH } from '#source/school-label-path.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
+const hasFacts = !comesInOneSize(label);
 ---
 <section class="school-label-detail" data-part="label-detail">
   <BackLink href={KITS_PATH} label={copy.text.schoolLabelsNavigationLabel} />
@@ -18,12 +20,22 @@ const { label } = Astro.props as Properties;
     <div
       class="float school-label-detail-contents"
       data-part="label-contents"
+      data-pictured={hasFacts ? undefined : ''}
       data-tone={label.tone}
     >
-      <div class="school-label-detail-picture" data-category={label.category}>
+      <div
+        class="school-label-detail-picture"
+        data-category={hasFacts ? label.category : undefined}
+        data-pictured={hasFacts ? undefined : ''}
+      >
         <EnlargeLabelPicture label={label} />
+        {!hasFacts && label.pictureNote != null && (
+          <p class="school-label-detail-note" data-part="picture-note">
+            {label.pictureNote}
+          </p>
+        )}
       </div>
-      <SchoolLabelFacts label={label} />
+      {hasFacts && <SchoolLabelFacts label={label} />}
     </div>
     <div class="school-label-detail-order">
       <SchoolLabelSummary label={label} />
@@ -62,6 +74,12 @@ const { label } = Astro.props as Properties;
     }
   }
 
+  .school-label-detail-contents[data-pictured] {
+    @media (--screen-from-60) {
+      align-self: start;
+    }
+  }
+
   .school-label-detail-contents[data-tone='green'] {
     --label-tone: var(--label-tone-green);
     --label-tone-soft: var(--label-tone-soft-green);
@@ -96,6 +114,19 @@ const { label } = Astro.props as Properties;
     }
   }
 
+  .school-label-detail-note {
+    background: var(--label-tone-ink);
+    border-radius: var(--radius-12);
+    bottom: var(--space-8);
+    color: var(--color-fixed-white);
+    font-size: var(--font-size-13);
+    font-weight: 700;
+    padding: var(--space-2) var(--space-10);
+    pointer-events: none;
+    position: absolute;
+    right: var(--space-8);
+  }
+
   .school-label-detail-order {
     @media (--screen-from-60) {
       background: var(--color-surface);
@@ -118,7 +149,6 @@ const { label } = Astro.props as Properties;
     position: relative;
 
     @media (--screen-from-60) {
-      border-radius: var(--radius-16) var(--radius-16) 0 0;
       min-height: 14rem;
     }
 
@@ -135,9 +165,23 @@ const { label } = Astro.props as Properties;
     }
   }
 
+  .school-label-detail-picture:not([data-pictured]) {
+    @media (--screen-from-60) {
+      border-radius: var(--radius-16) var(--radius-16) 0 0;
+    }
+  }
+
   .school-label-detail-picture[data-category='sheet'] {
     @media (--screen-up-to-60) {
       min-height: min(108vw, 40rem);
+    }
+  }
+
+  .school-label-detail-picture[data-pictured] {
+    aspect-ratio: 1199 / 1312;
+
+    @media (--screen-from-60) {
+      border-radius: var(--radius-16);
     }
   }
 </style>
