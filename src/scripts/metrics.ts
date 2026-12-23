@@ -34,7 +34,9 @@ export function startMetrics({ signal }: Page): void {
   const options = metricsOptions(notice);
   const label = shownLabel();
   const applySaved = (): void => {
-    applyChoice(options, savedChoice());
+    const choice = savedChoice();
+    applyChoice(options, choice);
+    notice.hidden = choice != null;
   };
   const choose = (choice: CookieChoice): void => {
     writeStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY, choice);
@@ -42,7 +44,6 @@ export function startMetrics({ signal }: Page): void {
     applyChoice(options, choice);
   };
   applySaved();
-  notice.hidden = savedChoice() != null;
   reportPageToAds(label);
   onPress('cookie-accept', signal, () => {
     choose(CookieChoice.ACCEPTED);
@@ -50,20 +51,10 @@ export function startMetrics({ signal }: Page): void {
   onPress('cookie-refuse', signal, () => {
     choose(CookieChoice.REFUSED);
   });
-  onPress('cookie-review', signal, () => {
+  onPress('cookie-preview', signal, () => {
     notice.hidden = false;
-    findPart('cookie-refuse', HTMLButtonElement)?.focus();
   });
-  globalThis.addEventListener(
-    'storage',
-    ({ key }) => {
-      if (key == null || key === COOKIE_CHOICE_STORAGE_KEY) {
-        applySaved();
-        notice.hidden = savedChoice() != null;
-      }
-    },
-    { signal },
-  );
+  watchAnswer(applySaved, signal);
   watchClicks(options, label, signal);
 }
 
@@ -109,6 +100,27 @@ function startAds(pixel: string | null): void {
   if (pixel != null) {
     startAdPixel(pixel);
   }
+}
+
+function watchAnswer(applySaved: () => void, signal: AbortSignal): void {
+  globalThis.addEventListener(
+    'storage',
+    ({ key }) => {
+      if (key == null || key === COOKIE_CHOICE_STORAGE_KEY) {
+        applySaved();
+      }
+    },
+    { signal },
+  );
+  globalThis.addEventListener(
+    'pageshow',
+    ({ persisted }) => {
+      if (persisted) {
+        applySaved();
+      }
+    },
+    { signal },
+  );
 }
 
 function watchClicks(

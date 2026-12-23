@@ -1,7 +1,7 @@
 import type { FeedbackRecord } from '#source/feedback-repository.ts';
 import { hasTexts, isPayload } from '#source/api-payload.ts';
+import { isPreviewBuild } from '#source/preview-build.ts';
 
-const PUBLISHED_BRANCH = 'main';
 const samples = [
   { productName: 'Kit Básico', text: 'O kit ficou do jeito que a gente pediu.' },
   {
@@ -35,8 +35,7 @@ export function parseSamples(text: string): ReadonlyArray<SampleFeedback> {
 }
 
 export function sampleFeedbacks(branch: string | undefined): ReadonlyArray<SampleFeedback> {
-  const isPreview = branch != null && branch.length > 0 && branch !== PUBLISHED_BRANCH;
-  return isPreview ? samples : [];
+  return isPreviewBuild(branch) ? samples : [];
 }
 
 export function withSamples(

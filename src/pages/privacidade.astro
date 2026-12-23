@@ -6,7 +6,7 @@ import PrivacyPolicy from '#components/PrivacyPolicy.astro';
 import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
 import { copy } from '#source/copy.ts';
-import { metricsFor } from '#source/metrics.ts';
+import { describedMetrics } from '#source/metrics.ts';
 ---
 <ShopLayout
   canonical={copy.pages.privacy.canonical}
@@ -20,7 +20,7 @@ import { metricsFor } from '#source/metrics.ts';
   </a>
   <Header />
   <main id="content" tabindex="-1">
-    <PrivacyPolicy metrics={metricsFor(process.env)} />
+    <PrivacyPolicy metrics={describedMetrics(process.env)} />
   </main>
   <Footer />
   <MobileFloatChrome />
