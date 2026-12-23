@@ -2,6 +2,7 @@ import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
+import { settle } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
   narrowPhoneViewport,
@@ -27,6 +28,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
       await expectInsideScreen(fact);
     }
     const section = page.getByRole('region', { name: copy.text.labelFactsHeading });
+    await settle(section);
     const title = await boxOf(section.locator('[data-part="section-title"]'));
     const summary = await boxOf(section.locator('[data-part="label-facts"]'));
     expect(summary.y - title.y - title.height).toBeGreaterThanOrEqual(TITLE_GAP_IN_PIXELS);
