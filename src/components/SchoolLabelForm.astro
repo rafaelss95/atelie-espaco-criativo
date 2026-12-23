@@ -22,59 +22,62 @@ const { label } = Astro.props as Properties;
   {!hasPricedChoice(label.options) && (
     <input name="label-price" type="hidden" value={schoolLabelPrice(label)} />
   )}
-  <SchoolLabelOptions options={label.options} />
-  <p class="school-label-form-hint">{copy.text.schoolLabelThemeHint}</p>
-  <div class="school-label-form-names">
-    <FloatField label={copy.text.fullNameLabel}>
+  <div class="school-label-form-fields">
+    <SchoolLabelOptions options={label.options} />
+    <p class="school-label-form-hint">{copy.text.schoolLabelThemeHint}</p>
+    <div class="school-label-form-names">
+      <FloatField label={copy.text.fullNameLabel}>
+        <input
+          aria-label={copy.text.fullNameLabel}
+          autocomplete="off"
+          maxlength="40"
+          name="person-name"
+          placeholder={copy.text.fullNamePlaceholder}
+          type="text"
+        />
+      </FloatField>
+      <FloatField label={copy.text.schoolClassLabel}>
+        <input
+          aria-label={copy.text.schoolClassLabel}
+          autocomplete="off"
+          maxlength="40"
+          name="person-class"
+          placeholder={copy.text.schoolClassPlaceholder}
+          type="text"
+        />
+      </FloatField>
+    </div>
+    <FloatField label={copy.text.schoolLabelThemeLabel}>
       <input
-        aria-label={copy.text.fullNameLabel}
+        aria-label={copy.text.schoolLabelThemeLabel}
         autocomplete="off"
-        maxlength="40"
-        name="person-name"
-        placeholder={copy.text.fullNamePlaceholder}
+        maxlength="60"
+        name="label-theme"
+        placeholder={copy.text.schoolLabelThemePlaceholder}
         type="text"
       />
     </FloatField>
-    <FloatField label={copy.text.schoolClassLabel}>
-      <input
-        aria-label={copy.text.schoolClassLabel}
-        autocomplete="off"
-        maxlength="40"
-        name="person-class"
-        placeholder={copy.text.schoolClassPlaceholder}
-        type="text"
-      />
+    <FloatField label={copy.text.observationsLabel}>
+      <textarea
+        aria-label={copy.text.observationsLabel}
+        maxlength="280"
+        name="person-notes"
+        placeholder={copy.text.observationsPlaceholder}
+        rows="2"
+      ></textarea>
     </FloatField>
-  </div>
-  <FloatField label={copy.text.schoolLabelThemeLabel}>
-    <input
-      aria-label={copy.text.schoolLabelThemeLabel}
-      autocomplete="off"
-      maxlength="60"
-      name="label-theme"
-      placeholder={copy.text.schoolLabelThemePlaceholder}
-      type="text"
-    />
-  </FloatField>
-  <FloatField label={copy.text.observationsLabel}>
-    <textarea
-      aria-label={copy.text.observationsLabel}
-      maxlength="280"
-      name="person-notes"
-      placeholder={copy.text.observationsPlaceholder}
-      rows="2"
-    ></textarea>
-  </FloatField>
-  <div class="school-label-form-notes">
-    <p class="school-label-form-hint">
-      {copy.text.artApprovalNote} {copy.text.faqProductionTimeAnswer}
-    </p>
-    {label.category === SchoolLabelCategory.SHEET && <SheetNotice />}
+    <div class="school-label-form-notes">
+      <p class="school-label-form-hint">
+        {copy.text.artApprovalNote} {copy.text.faqProductionTimeAnswer}
+      </p>
+      {label.category === SchoolLabelCategory.SHEET && <SheetNotice />}
+    </div>
   </div>
   <Button
     dataKind={ButtonKind.WHATSAPP}
     dataPart="label-order-link"
     href={whatsappSiteOrderHref()}
+    isAttached
     rel="noopener"
     target="_blank"
   >
@@ -88,16 +91,26 @@ const { label } = Astro.props as Properties;
     flex-direction: column;
     min-width: 0;
 
-    @media (--screen-from-60) {
-      gap: var(--space-12);
-    }
-
     @media (--screen-up-to-60) {
       background: var(--color-surface);
       border: 0.125rem solid var(--color-border);
       border-radius: var(--radius-18);
-      gap: var(--space-16);
       order: 4;
+    }
+  }
+
+  .school-label-form-fields {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    @media (--screen-from-60) {
+      gap: var(--space-12);
+      padding: 0 var(--space-18) var(--space-14);
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-16);
       padding: var(--space-16);
     }
   }

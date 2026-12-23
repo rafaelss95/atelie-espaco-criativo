@@ -6,16 +6,25 @@ type ButtonProperties = {
   dataOrder?: string;
   dataPart?: string;
   href?: string;
+  isAttached?: boolean;
   rel?: string;
   target?: string;
 };
 
-const { dataKind, dataOrder, dataPart, href, rel, target } =
-  Astro.props as ButtonProperties;
+const {
+  dataKind,
+  dataOrder,
+  dataPart,
+  href,
+  isAttached = false,
+  rel,
+  target,
+} = Astro.props as ButtonProperties;
 const Tag = href == null ? 'button' : 'a';
 ---
 <Tag
-  class="button lift shine"
+  class:list={['button', { lift: !isAttached, shine: !isAttached }]}
+  data-attached={isAttached ? '' : undefined}
   data-kind={dataKind}
   data-order={dataOrder}
   data-part={dataPart}
@@ -24,27 +33,79 @@ const Tag = href == null ? 'button' : 'a';
   target={target}
   type={href == null ? 'button' : undefined}
 >
-  <slot />
+  <span class="button-content">
+    <slot />
+  </span>
 </Tag>
 <style>
   .button {
-    --lift-distance: -0.1875rem;
     align-items: center;
-    border: 0.125rem solid transparent;
-    border-radius: var(--radius-pill);
     color: var(--color-fixed-white);
     display: inline-flex;
     font-size: var(--font-size-14);
     font-weight: 800;
-    gap: var(--space-8);
     justify-content: center;
     line-height: var(--line-height-snug);
-    min-height: 3.25rem;
     padding: var(--space-10) var(--space-20);
   }
 
+  .button-content {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--space-8);
+    justify-content: center;
+  }
+
+  .button:not([data-attached]) {
+    --lift-distance: -0.1875rem;
+    border: 0.125rem solid transparent;
+    border-radius: var(--radius-pill);
+    min-height: 3.25rem;
+  }
+
+  .button[data-attached] {
+    border-radius: 0 0 var(--radius-16) var(--radius-16);
+    min-height: 3.5rem;
+
+    .button-content {
+      @media (prefers-reduced-motion: no-preference) {
+        transition: scale var(--duration-350) var(--ease-spring);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color var(--duration-250) ease;
+    }
+  }
+
+  .button[data-attached]:active {
+    @media (hover: none) {
+      --button-background: var(--color-whatsapp-strong);
+    }
+  }
+
+  .button[data-attached]:active .button-content {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.95;
+    }
+  }
+
+  .button[data-attached]:focus-visible {
+    outline: 0.1875rem solid var(--color-fixed-white);
+    outline-offset: -0.4375rem;
+  }
+
+  .button[data-attached]:hover {
+    @media (hover: hover) {
+      --button-background: var(--color-whatsapp-strong);
+    }
+  }
+
   .button[data-kind='whatsapp'] {
-    background: var(--color-whatsapp);
+    background: var(--button-background, var(--color-whatsapp));
+  }
+
+  .button[data-kind='whatsapp']:not([data-attached]) {
     box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
   }
 </style>
