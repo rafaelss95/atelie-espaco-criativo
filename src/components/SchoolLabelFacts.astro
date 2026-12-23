@@ -43,7 +43,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
                 {mark}
               </span>
             )}
-            <span>
+            <span class="school-label-facts-text">
               <strong>{title}</strong>{' '}
               {size != null && (
                 <span class="school-label-facts-note">{size}</span>
@@ -104,7 +104,6 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     align-items: center;
     display: flex;
     gap: var(--space-12);
-    justify-content: space-between;
     line-height: var(--line-height-snug);
   }
 
@@ -196,5 +195,9 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     gap: var(--space-8);
     grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
     padding: var(--space-12) var(--space-12) 0;
+  }
+
+  .school-label-facts-text {
+    flex: 1;
   }
 </style>

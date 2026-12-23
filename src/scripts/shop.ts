@@ -1,3 +1,4 @@
+import type { Shop } from '#shop/shop-state.ts';
 import { startChildren } from '#shop/shop-children.ts';
 import { startChosenPrice } from '#shop/shop-chosen-price.ts';
 import { findPart } from '#shop/shop-elements.ts';
@@ -12,6 +13,7 @@ import { startNavigation } from '#shop/shop-navigation.ts';
 import { startOrderLinks } from '#shop/shop-order-text.ts';
 import { startOverlays } from '#shop/shop-overlays.ts';
 import { startProcess } from '#shop/shop-process.ts';
+import { returnToPlace } from '#shop/shop-return.ts';
 import { startReveal } from '#shop/shop-reveal.ts';
 import { createShopState, shopElements } from '#shop/shop-state.ts';
 import { startTheme } from '#shop/shop-theme.ts';
@@ -28,6 +30,11 @@ function bootShop(): void {
   session?.abort();
   session = new AbortController();
   startPage(session.signal);
+}
+
+async function fillFeedbacks(shop: Shop, settle: () => void): Promise<void> {
+  await hydrateFeedbacks(shop);
+  settle();
 }
 
 function startPage(signal: AbortSignal): void {
@@ -58,8 +65,9 @@ function startPage(signal: AbortSignal): void {
   ]) {
     start(shop);
   }
+  const settle = returnToPlace(shop);
   document.body.dataset.shopReady = 'true';
-  void hydrateFeedbacks(shop);
+  void fillFeedbacks(shop, settle);
 }
 
 document.addEventListener('astro:page-load', bootShop);

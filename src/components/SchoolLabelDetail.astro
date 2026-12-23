@@ -7,7 +7,6 @@ import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy } from '#source/copy.ts';
 import { comesInOneSize } from '#source/school-label-count.ts';
-import { KITS_PATH } from '#source/school-label-path.ts';
 
 type Properties = { label: SchoolLabel };
 
@@ -15,7 +14,7 @@ const { label } = Astro.props as Properties;
 const hasFacts = !comesInOneSize(label);
 ---
 <section class="school-label-detail" data-part="label-detail">
-  <BackLink href={KITS_PATH} label={copy.text.schoolLabelsNavigationLabel} />
+  <BackLink href="/" label={copy.text.homeLinkLabel} />
   <div class="school-label-detail-layout">
     <div
       class="float school-label-detail-contents"

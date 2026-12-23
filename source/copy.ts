@@ -69,6 +69,7 @@ export const copy = {
     fullNameLabel: 'Nome e sobrenome',
     fullNamePlaceholder: 'Ex.: Helena Souza',
     homeBrandAriaLabel: 'Ateliê Espaço Criativo, início',
+    homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
     instagramHandle: `@${store.instagram.handle}`,
     instagramLabel: 'Instagram',
