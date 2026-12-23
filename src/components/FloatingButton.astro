@@ -1,0 +1,191 @@
+---
+import type { ButtonKind } from '#source/button.ts';
+import { ButtonLayout } from '#source/button.ts';
+import type { FloatingSide } from '#source/floating-side.ts';
+
+type FloatingButtonProperties = {
+  ariaLabel?: string;
+  dataKind: ButtonKind;
+  dataOrder?: string;
+  dataPart?: string;
+  hidden?: boolean;
+  href?: string;
+  label: string;
+  side: FloatingSide;
+};
+
+const { ariaLabel, dataKind, dataOrder, dataPart, hidden, href, label, side } =
+  Astro.props as FloatingButtonProperties;
+const isLink = href != null;
+const Tag = isLink ? 'a' : 'button';
+---
+<Tag
+  aria-label={ariaLabel}
+  class="floating-button"
+  data-kind={dataKind}
+  data-layout={ButtonLayout.FLOATING}
+  data-order={dataOrder}
+  data-part={dataPart}
+  data-side={side}
+  hidden={hidden}
+  href={href}
+  rel={isLink ? 'noopener' : undefined}
+  target={isLink ? '_blank' : undefined}
+  type={isLink ? undefined : 'button'}
+>
+  <span class="floating-button-pill" data-part="floating-pill">
+    <span class="floating-button-label">{label}</span>
+  </span>
+  <span class="floating-button-icon">
+    <slot />
+  </span>
+</Tag>
+<style>
+  .floating-button {
+    background: none;
+    border: 0;
+    border-radius: var(--radius-pill);
+    bottom: calc(1.25rem + var(--float-lift));
+    filter: drop-shadow(0 0 0.03125rem var(--color-border-accent-soft))
+      drop-shadow(0 0.5rem 0.75rem rgb(71 37 49 / 18%));
+    font-size: var(--font-size-14);
+    font-weight: 900;
+    height: var(--floating-size);
+    padding: 0;
+    position: fixed;
+    white-space: nowrap;
+    z-index: var(--layer-float);
+
+    @media (--screen-from-45) {
+      --floating-size: 3.25rem;
+    }
+
+    @media (--small-screen) {
+      --floating-size: 2.75rem;
+    }
+  }
+
+  .floating-button-icon {
+    display: grid;
+    height: var(--floating-size);
+    place-items: center;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: var(--floating-size);
+  }
+
+  .floating-button-label {
+    opacity: var(--floating-label-opacity);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity var(--duration-400) var(--ease-spring);
+    }
+  }
+
+  .floating-button-pill {
+    align-items: center;
+    background: var(--floating-background);
+    clip-path: var(--floating-shape);
+    display: flex;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    width: var(--floating-open-width);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: clip-path var(--duration-400) var(--ease-spring);
+    }
+  }
+
+  .floating-button:focus-visible {
+    width: var(--floating-open-width);
+  }
+
+  .floating-button:focus-visible:not(:hover) {
+    --floating-label-opacity: 1;
+    --floating-shape: inset(0 0 0 0 round var(--radius-pill));
+  }
+
+  .floating-button:hover {
+    @media (hover: hover) {
+      --floating-label-opacity: 1;
+      --floating-shape: inset(0 0 0 0 round var(--radius-pill));
+    }
+
+    @media (hover: none) {
+      --floating-label-opacity: 0;
+      --floating-shape: var(--floating-circle);
+    }
+  }
+
+  .floating-button:not(:focus-visible) {
+    width: var(--floating-size);
+  }
+
+  .floating-button:not(:focus-visible, :hover) {
+    --floating-label-opacity: 0;
+    --floating-shape: var(--floating-circle);
+  }
+
+  .floating-button:not([data-kind='whatsapp'], [hidden]) {
+    display: block;
+  }
+
+  .floating-button[data-kind='secondary'] {
+    --floating-background: var(--color-surface-rose);
+    --floating-open-width: 6rem;
+    color: var(--color-text-accent-strong);
+  }
+
+  .floating-button[data-kind='whatsapp'] {
+    --floating-background: var(--color-whatsapp);
+    --floating-open-width: 13.125rem;
+    color: var(--color-fixed-white);
+
+    @media (--screen-from-45) {
+      display: block;
+    }
+
+    @media (--small-screen) {
+      display: none;
+    }
+  }
+
+  .floating-button[data-side='left'] {
+    --floating-circle: inset(
+      0 calc(100% - var(--floating-size)) 0 0 round var(--radius-pill)
+    );
+    left: var(--page-gutter);
+  }
+
+  .floating-button[data-side='left'] .floating-button-icon {
+    left: 0;
+  }
+
+  .floating-button[data-side='left'] .floating-button-pill {
+    left: 0;
+    padding: 0 0 0 var(--floating-size);
+  }
+
+  .floating-button[data-side='right'] {
+    --floating-circle: inset(
+      0 0 0 calc(100% - var(--floating-size)) round var(--radius-pill)
+    );
+    right: var(--page-gutter);
+  }
+
+  .floating-button[data-side='right'] .floating-button-icon {
+    right: 0;
+  }
+
+  .floating-button[data-side='right'] .floating-button-pill {
+    justify-content: flex-end;
+    padding: 0 var(--floating-size) 0 0;
+    right: 0;
+  }
+
+  .floating-button[hidden] {
+    display: none;
+  }
+</style>

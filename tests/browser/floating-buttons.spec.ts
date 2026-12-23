@@ -15,7 +15,7 @@ import { settle } from '#tests/browser/helpers/motion';
 import { isPhone } from '#tests/browser/helpers/viewports';
 
 const CENTER_TOLERANCE_IN_PIXELS = 4;
-const HOVER_GROWTH_IN_PIXELS = 8;
+const HALF = 0.5;
 const LOW_AREA_RATIO = 0.5;
 const TARGET_SIZE_IN_PIXELS = 44;
 
@@ -68,16 +68,14 @@ test('WhatsApp floats with a label on wide screens and stays in the header on ph
     await expect(header.locator('[data-order="whatsapp"]')).toBeInViewport();
     return;
   }
-  const before = await boxOf(chat);
+  const label = chat.getByText(copy.text.orderOnWhatsAppLabel);
+  expect(await isReachable(label)).toBe(false);
   await chat.hover();
   await settle(chat);
-  const label = chat.getByText(copy.text.orderOnWhatsAppLabel);
   await expect(label).toHaveCSS('opacity', '1');
-  const after = await boxOf(chat);
-  expect(after.width).toBeGreaterThan(before.width + HOVER_GROWTH_IN_PIXELS);
+  expect(await isReachable(label)).toBe(true);
   const icon = await boxOf(chat.locator('svg'));
   const labelBox = await boxOf(label);
-  expect(icon.x).toBeGreaterThanOrEqual(after.x);
   expect(icon.x + icon.width).toBeLessThan(labelBox.x);
 });
 
@@ -99,21 +97,35 @@ test('the top button goes back to the start of the page', async ({ page }, infor
   await showTopButton(page);
   const top = page.getByRole('button', { name: copy.text.backToTopAriaLabel });
   await expect(top.locator('svg')).toBeVisible();
-  const before = await boxOf(top);
   if (isPhone(information)) {
     await top.tap();
   } else {
     await top.hover();
     await expect(top.getByText(copy.text.backToTopLabel, { exact: true })).toBeVisible();
     await settle(top);
-    const after = await boxOf(top);
-    expect(after.width).toBeGreaterThan(before.width + HOVER_GROWTH_IN_PIXELS);
-    await expectInsideScreen(top);
+    const label = top.getByText(copy.text.backToTopLabel, { exact: true });
+    expect(await isReachable(label)).toBe(true);
+    await expectInsideScreen(label);
     await top.click();
   }
   await expect(top).toBeHidden();
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
 });
+
+for (const name of [copy.text.orderOnWhatsAppLabel, copy.text.backToTopAriaLabel]) {
+  test(`"${name}" opens without moving its icon or its box @mouse`, async ({ page }) => {
+    await showTopButton(page);
+    const button = page
+      .locator('[data-layout="floating"]')
+      .and(page.getByLabel(name).or(page.getByRole('link', { name })));
+    const icon = button.locator('svg');
+    const before = [await boxOf(button), await boxOf(icon)];
+    await button.hover();
+    expect([await boxOf(button), await boxOf(icon)]).toEqual(before);
+    await settle(button);
+    expect([await boxOf(button), await boxOf(icon)]).toEqual(before);
+  });
+}
 
 function floatingChat(page: Page): Locator {
   return page.locator('[data-kind="whatsapp"][data-layout="floating"]');
@@ -128,6 +140,14 @@ async function floatingBoxes(page: Page): Promise<NamedBox[]> {
     boxes.push({ box: await boxOf(locator), name: String(locator) });
   }
   return boxes;
+}
+
+function isReachable(label: Locator): Promise<boolean> {
+  return label.evaluate((element, half) => {
+    const { height, left, top, width } = element.getBoundingClientRect();
+    const reached = document.elementFromPoint(left + width * half, top + height * half);
+    return reached?.closest('[data-layout="floating"]') != null;
+  }, HALF);
 }
 
 async function showTopButton(page: Page): Promise<void> {

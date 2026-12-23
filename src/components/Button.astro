@@ -51,17 +51,11 @@ const Tag = href == null ? 'button' : 'a';
     --lift-distance: -0.1875rem;
     align-items: center;
     border: 0.125rem solid transparent;
+    display: inline-flex;
     font-weight: 800;
     gap: var(--space-8);
+    justify-content: center;
     line-height: var(--line-height-snug);
-  }
-
-  .button:not(
-    [data-layout='catalog'],
-    [data-layout='field-action'],
-    [data-layout='floating']
-  ) {
-    padding: var(--space-10) var(--space-20);
   }
 
   .button:not(
@@ -80,13 +74,12 @@ const Tag = href == null ? 'button' : 'a';
     font-size: var(--font-size-14);
   }
 
-  .button:not([data-layout='dock']) {
-    border-radius: var(--radius-pill);
+  .button:not([data-layout='catalog'], [data-layout='field-action']) {
+    padding: var(--space-10) var(--space-20);
   }
 
-  .button:not([data-layout='floating']) {
-    display: inline-flex;
-    justify-content: center;
+  .button:not([data-layout='dock']) {
+    border-radius: var(--radius-pill);
   }
 
   .button[aria-disabled='true'] {
@@ -131,58 +124,6 @@ const Tag = href == null ? 'button' : 'a';
     min-height: 3.25rem;
     padding: var(--space-10) var(--space-12);
     width: 100%;
-  }
-
-  .button[data-layout='floating'] {
-    bottom: calc(1.25rem + var(--float-lift));
-    box-shadow: var(--shadow-medium);
-    height: 3.25rem;
-    justify-content: flex-end;
-    left: var(--page-gutter);
-    position: fixed;
-    z-index: var(--layer-float);
-
-    @media (--screen-from-45) {
-      display: inline-flex;
-    }
-
-    @media (--small-screen) {
-      display: none;
-    }
-  }
-
-  .button[data-layout='floating']:hover {
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      --floating-icon-left: 1.0625rem;
-      --floating-icon-shift: 0%;
-      --floating-label-opacity: 1;
-      padding: 0 var(--space-18) 0 0;
-      width: 13.125rem;
-    }
-
-    @media (hover: hover) and (prefers-reduced-motion: reduce) {
-      --floating-icon-left: 50%;
-      --floating-icon-shift: -50%;
-      --floating-label-opacity: 0;
-      padding: 0;
-      width: 3.25rem;
-    }
-
-    @media (hover: none) {
-      --floating-icon-left: 50%;
-      --floating-icon-shift: -50%;
-      --floating-label-opacity: 0;
-      padding: 0;
-      width: 3.25rem;
-    }
-  }
-
-  .button[data-layout='floating']:not(:hover) {
-    --floating-icon-left: 50%;
-    --floating-icon-shift: -50%;
-    --floating-label-opacity: 0;
-    padding: 0;
-    width: 3.25rem;
   }
 
   .button[data-layout='full'] {

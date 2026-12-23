@@ -1,12 +1,19 @@
 ---
-import WhatsAppButton from '#components/WhatsAppButton.astro';
+import FloatingButton from '#components/FloatingButton.astro';
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import { ButtonKind } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
+import { FloatingSide } from '#source/floating-side.ts';
 import { whatsappSiteOrderHref } from '#source/store.ts';
-import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
 ---
 <nav aria-label={copy.text.shortcutsHeading} data-part="float-navigation">
-  <WhatsAppButton
+  <FloatingButton
+    dataKind={ButtonKind.WHATSAPP}
+    dataOrder="whatsapp"
     href={whatsappSiteOrderHref()}
-    layout={WhatsAppButtonLayoutType.FLOATING}
-  />
+    label={copy.text.orderOnWhatsAppLabel}
+    side={FloatingSide.LEFT}
+  >
+    <WhatsAppIcon />
+  </FloatingButton>
 </nav>

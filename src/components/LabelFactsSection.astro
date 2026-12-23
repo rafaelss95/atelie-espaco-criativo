@@ -1,19 +1,21 @@
 ---
+import ChildFaceIcon from '#components/ChildFaceIcon.astro';
 import LabelGift from '#components/LabelGift.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import NameTagIcon from '#components/NameTagIcon.astro';
 import PaletteIcon from '#components/PaletteIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import SingleHeartIcon from '#components/SingleHeartIcon.astro';
+import WaterDropIcon from '#components/WaterDropIcon.astro';
 import { copy } from '#source/copy.ts';
 import { LABELS_ID } from '#source/school-label-path.ts';
 import { toneAt } from '#source/school-label-tone.ts';
 
 const facts = [
+  { icon: WaterDropIcon, text: copy.text.labelFactMaterial },
   { icon: NameTagIcon, text: copy.text.labelFactPersonalized },
   { icon: PaletteIcon, text: copy.text.labelFactThemes },
-  { icon: SingleHeartIcon, text: copy.text.labelFactOneName },
+  { icon: ChildFaceIcon, text: copy.text.labelFactOneName },
 ];
 ---
 <Section ariaLabel={copy.text.labelFactsHeading} id={LABELS_ID}>
@@ -23,7 +25,6 @@ const facts = [
     label={copy.text.labelFactsPill}
   />
   <div class="label-facts-section-summary" data-part="label-facts">
-    <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
     <ul class="label-facts-section-list">
       {facts.map(({ icon: Icon, text }, position) => (
         <li class="float label-facts-section-fact">
@@ -76,6 +77,10 @@ const facts = [
     }
   }
 
+  .label-facts-section-icon[data-tone='green'] {
+    background: var(--label-tone-green);
+  }
+
   .label-facts-section-icon[data-tone='pink'] {
     background: var(--label-tone-pink);
   }
@@ -88,28 +93,19 @@ const facts = [
     background: var(--label-tone-yellow);
   }
 
-  .label-facts-section-lead {
-    color: var(--color-heading);
-    font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-    font-weight: 800;
-    line-height: var(--line-height-normal);
-    max-width: 50rem;
-    text-wrap: balance;
-
-    @media (--screen-from-45) {
-      text-align: center;
-    }
-  }
-
   .label-facts-section-list {
     display: grid;
-    gap: var(--space-14);
+    gap: var(--space-20) var(--space-24);
     list-style: none;
     padding: 0;
     width: 100%;
 
-    @media (--screen-from-45) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    @media (--screen-45-to-60) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--screen-from-60) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
@@ -127,5 +123,6 @@ const facts = [
     font-weight: 600;
     min-width: 0;
     overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 </style>

@@ -63,13 +63,16 @@ const sizes = [
     </div>
     <ul class="label-sizes-list">
       {sizes.map(({ mark, size, supplies, use }) => (
-        <li class="label-sizes-item" data-mark={mark}>
-          <strong class="label-sizes-measure" data-part="label-size-measure">
-            <span class="label-sizes-mark" data-mark={mark}>
-              {mark}
-            </span>
-            {size}
-          </strong>
+        <li class="label-sizes-item">
+          <p class="label-sizes-text">
+            <strong class="label-sizes-measure" data-part="label-size-measure">
+              <span class="label-sizes-mark" data-mark={mark}>
+                {mark}
+              </span>
+              {size}
+            </strong>
+            {use}
+          </p>
           <div class="label-sizes-supplies">
             {supplies.map((supply) => (
               <Image
@@ -82,7 +85,6 @@ const sizes = [
               />
             ))}
           </div>
-          {use}
         </li>
       ))}
     </ul>
@@ -100,13 +102,11 @@ const sizes = [
   }
 
   .label-sizes-item {
-    align-content: start;
+    align-items: center;
     display: grid;
-    gap: var(--space-10);
-  }
-
-  .label-sizes-item[data-mark='G'] {
-    grid-column: 1 / -1;
+    gap: min(1.4cqw, 1rem);
+    grid-template-columns: minmax(7.25rem, 12rem) auto;
+    justify-content: center;
   }
 
   .label-sizes-layout {
@@ -120,13 +120,9 @@ const sizes = [
   }
 
   .label-sizes-list {
-    --supply-centimeter: min((100cqw - 1rem) / 40.4, 0.78rem);
+    --supply-height: min((95.5cqw - 7.4rem) / 2.42, 8rem);
     display: grid;
-    gap: var(--space-20) min(4cqw, 2.5rem);
-    grid-template-columns:
-      minmax(calc(19.05 * var(--supply-centimeter)), auto)
-      minmax(calc(21.3 * var(--supply-centimeter)), auto);
-    justify-content: center;
+    gap: var(--space-20);
     line-height: var(--line-height-snug);
   }
 
@@ -217,14 +213,20 @@ const sizes = [
   }
 
   .label-sizes-supplies {
-    display: flex;
-    gap: calc(0.8 * var(--supply-centimeter));
+    display: grid;
+    gap: min(1.4cqw, 1rem);
+    grid-template-columns: repeat(3, calc(0.805 * var(--supply-height)));
+    justify-items: center;
   }
 
   .label-sizes-supply {
     display: block;
-    flex: none;
-    height: calc(13.7 * var(--supply-centimeter));
+    height: var(--supply-height);
     width: auto;
+  }
+
+  .label-sizes-text {
+    display: grid;
+    gap: var(--space-8);
   }
 </style>

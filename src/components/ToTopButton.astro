@@ -1,101 +1,17 @@
 ---
 import ChevronUpIcon from '#components/ChevronUpIcon.astro';
+import FloatingButton from '#components/FloatingButton.astro';
+import { ButtonKind } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
+import { FloatingSide } from '#source/floating-side.ts';
 ---
-<button
-  aria-label={copy.text.backToTopAriaLabel}
-  class="lift to-top-button"
-  data-part="to-top"
+<FloatingButton
+  ariaLabel={copy.text.backToTopAriaLabel}
+  dataKind={ButtonKind.SECONDARY}
+  dataPart="to-top"
   hidden
-  type="button"
+  label={copy.text.backToTopLabel}
+  side={FloatingSide.RIGHT}
 >
   <ChevronUpIcon />
-  <span class="to-top-button-label">{copy.text.backToTopLabel}</span>
-</button>
-<style>
-  .to-top-button {
-    align-items: center;
-    background: var(--color-surface-rose);
-    border: 0.0625rem solid var(--color-border-accent-soft);
-    border-radius: var(--radius-pill);
-    bottom: calc(1.25rem + var(--float-lift));
-    box-shadow: var(--shadow-medium);
-    color: var(--color-text-accent-strong);
-    font-size: var(--font-size-14);
-    font-weight: 900;
-    gap: var(--space-8);
-    overflow: hidden;
-    position: fixed;
-    right: var(--page-gutter);
-    white-space: nowrap;
-    z-index: var(--layer-float);
-
-    @media (--screen-from-45) {
-      height: 3.25rem;
-      padding: 0 0 0 var(--space-16);
-    }
-
-    @media (--small-screen) {
-      height: 2.75rem;
-      padding: 0 0 0 var(--space-12);
-    }
-  }
-
-  .to-top-button-label {
-    opacity: var(--to-top-label-opacity);
-    transition: opacity var(--duration-200) ease;
-  }
-
-  .to-top-button:focus-visible:hover {
-    @media (hover: none) {
-      --to-top-label-opacity: 1;
-      width: 6rem;
-    }
-  }
-
-  .to-top-button:focus-visible:not(:hover) {
-    --to-top-label-opacity: 1;
-    width: 6rem;
-  }
-
-  .to-top-button:hover {
-    @media (hover: hover) {
-      --to-top-label-opacity: 1;
-      width: 6rem;
-    }
-  }
-
-  .to-top-button:hover:not(:focus-visible) {
-    @media (--screen-from-45) and (hover: none) {
-      width: 3.25rem;
-    }
-
-    @media (--small-screen) and (hover: none) {
-      width: 2.75rem;
-    }
-
-    @media (hover: none) {
-      --to-top-label-opacity: 0;
-    }
-  }
-
-  .to-top-button:not(:focus-visible, :hover) {
-    --to-top-label-opacity: 0;
-
-    @media (--screen-from-45) {
-      width: 3.25rem;
-    }
-
-    @media (--small-screen) {
-      width: 2.75rem;
-    }
-  }
-
-  .to-top-button:not([hidden]) {
-    display: inline-flex;
-  }
-
-  .to-top-button[hidden] {
-    display: none;
-  }
-</style>
+</FloatingButton>
