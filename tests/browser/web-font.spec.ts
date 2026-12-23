@@ -14,7 +14,7 @@ for (const path of ['/', '/etiquetas/kit-basico']) {
     const parts = [
       page.getByRole('navigation').first(),
       page.getByRole('main').getByRole('heading').first(),
-      page.getByRole('main').getByRole('link').last(),
+      page.getByRole('main').getByRole('link').first(),
     ];
     await expect.poll(() => heldFonts.length).toBeGreaterThan(1);
     const before = await placesOf(parts);

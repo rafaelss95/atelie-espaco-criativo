@@ -31,7 +31,11 @@ export default defineConfig({
         variants: [
           {
             display: 'block',
-            src: ['@fontsource/dynapuff/files/dynapuff-latin-600-normal.woff2'],
+            src: [
+              new URL(
+                import.meta.resolve('@fontsource/dynapuff/files/dynapuff-latin-600-normal.woff2'),
+              ),
+            ],
             style: 'normal',
             weight: 600,
           },
@@ -47,7 +51,12 @@ export default defineConfig({
         variants: [
           {
             display: 'block',
-            src: ['@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2'],
+            src: [
+              new URL(
+                import.meta
+                  .resolve('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2'),
+              ),
+            ],
             style: 'normal',
             weight: '200 1000',
           },
