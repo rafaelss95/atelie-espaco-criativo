@@ -5,7 +5,7 @@ export const shop = {
     country: 'BR',
     neighborhood: 'Ponto Novo',
     number: '131',
-    postalCode: '49025-620',
+    postalCode: '49025620',
     state: 'SE',
     street: 'Avenida Tancredo Neves',
   },
@@ -15,14 +15,12 @@ export const shop = {
   ownerBirthDate: '2001-02-04',
   pickup: {
     closes: '18:30',
-    days: 'segunda a sexta',
     daysOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     opens: '09:00',
   },
-  productionTime: '3 dias úteis',
+  productionBusinessDays: 3,
   whatsapp: '5579999211250',
 } as const;
-
 export const instagramUrl = `https://instagram.com/${shop.instagram}`;
 export const SITE_ADDRESS = 'https://atelie.espacocriativo.workers.dev';
 export const shareImageUrl = siteUrl('/assets/back-to-school-share.jpg');
@@ -56,7 +54,7 @@ export function shopJsonLd(): Record<string, unknown> {
       addressCountry: shop.address.country,
       addressLocality: shop.address.city,
       addressRegion: shop.address.state,
-      postalCode: shop.address.postalCode,
+      postalCode: formatPostalCode(shop.address.postalCode),
       streetAddress: `${shop.address.street}, ${shop.address.number}, ${shop.address.condominium}`,
     },
     email: shop.email,
@@ -74,6 +72,10 @@ export function shopJsonLd(): Record<string, unknown> {
   };
 }
 
+function formatPostalCode(value: string): string {
+  return value.replace(/^\d{5}/u, '$&-');
+}
+
 function formatPickupClock(value: string): string {
   const [hours = '', minutes = ''] = value.split(':');
   const hour = String(Number(hours));
@@ -85,6 +87,6 @@ function formatPickupClock(value: string): string {
 
 export function pickupSentence(): string {
   const { city, condominium, neighborhood, number, state, street } = shop.address;
-  const { closes, days, opens } = shop.pickup;
-  return `No ${condominium}, ${street}, ${number}, ${neighborhood}, ${city}, ${state}, de ${days}, das ${formatPickupClock(opens)} às ${formatPickupClock(closes)}. É com hora marcada, combinada pelo WhatsApp na confirmação do pedido.`;
+  const { closes, opens } = shop.pickup;
+  return `No ${condominium}, ${street}, ${number}, ${neighborhood}, ${city}, ${state}, de segunda a sexta, das ${formatPickupClock(opens)} às ${formatPickupClock(closes)}. É com hora marcada, combinada pelo WhatsApp na confirmação do pedido.`;
 }

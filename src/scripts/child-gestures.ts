@@ -55,7 +55,6 @@ const wave = {
   spreadByEnergy: 4,
   tilt: { left: -28, right: -30 },
 } as const;
-
 export const gestures = {
   brows: async (child: SchoolChild): Promise<void> => {
     await child.move('brows', [{ downInPercent: -1 }], times.browsUp);

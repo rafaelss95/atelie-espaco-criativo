@@ -10,7 +10,6 @@ const handlerByPath: ReadonlyMap<string, Handler> = new Map([
   [FEEDBACKS_PATH, listFeedbacks],
   [SITEMAP_PATH, labelSitemap],
 ]);
-
 const worker = {
   fetch(request: Request, environment: WorkerEnvironment): Promise<Response> {
     const { pathname } = new URL(request.url);
