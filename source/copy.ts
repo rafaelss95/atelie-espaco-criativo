@@ -35,7 +35,7 @@ export const copy = {
       'Pode. Fazemos em todos os temas: basta escrever o seu no campo Tema quando fizer o pedido. Cada kit leva um nome e um tema.',
     faqAnyThemeQuestion: 'Posso escolher qualquer tema?',
     faqArtApprovalAnswer:
-      'Sim. Montamos a arte com o nome, a turma e o tema que você pediu e mostramos para você. A produção só começa depois da sua aprovação.',
+      'Sim. Montamos a arte com o nome, a turma e o tema que você pediu e mostramos para você. A produção só começa depois da sua aprovação. Antes da produção, você pode pedir quantas mudanças quiser, sem custo.',
     faqArtApprovalQuestion: 'Posso ver a arte antes?',
     faqDeliveryAnswer:
       'Realizamos entregas em todos os bairros de Aracaju e regiões próximas, com o motoboy da nossa empresa, mediante uma pequena taxa de entrega.\nCaso a mamãe prefira solicitar a entrega por aplicativo, também é possível! Basta nos enviar o link da corrida e o código de confirmação para liberarmos o pedido.',
@@ -44,6 +44,9 @@ export const copy = {
     faqMaterialAnswer:
       'Depende do material. O Kit Maternal, o adesivo e as cartelas em vinil são laváveis. Os outros kits e as cartelas em papel não devem molhar.',
     faqMaterialQuestion: 'As etiquetas podem molhar?',
+    faqNamesPerKitAnswer:
+      'Cada kit é para uma criança, com um nome e um tema. Para irmãos, peça um kit para cada um.',
+    faqNamesPerKitQuestion: 'Posso pôr dois nomes no mesmo kit?',
     faqNavigationLabel: 'Dúvidas frequentes',
     faqOrderAnswer:
       'Escolha o kit ou a cartela avulsa, preencha o nome, a turma e o tema da criança e toque em Pedir no WhatsApp. A mensagem já vai pronta, com os dados e o preço.',
