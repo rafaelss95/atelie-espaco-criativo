@@ -84,7 +84,11 @@ main {
   position: fixed;
   scroll-padding-top: calc(var(--header-height) + var(--space-12));
 
-  @media (--screen-from-45) {
+  @media (--screen-45-to-60) {
+    padding: 0 max(var(--main-gutter), var(--space-68)) calc(var(--scroll-tail-adjust) + var(--space-14)) var(--main-gutter);
+  }
+
+  @media (--screen-from-60) {
     padding: 0 max(var(--main-gutter), var(--space-68)) 0 var(--main-gutter);
   }
 
@@ -98,7 +102,9 @@ main {
   }
 
   @supports (scrollbar-gutter: stable) {
-    scrollbar-gutter: stable;
+    @media (--screen-from-60) {
+      scrollbar-gutter: stable;
+    }
   }
 }
 
