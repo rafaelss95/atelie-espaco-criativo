@@ -69,6 +69,7 @@ async function expectWholeAnswer(page: Page, text: string): Promise<void> {
 }
 
 async function movesOf(page: Page, tapped: Locator): Promise<Move[]> {
+  await tapped.hover();
   await settlePage(page);
   const [moves] = await Promise.all([
     tapped.evaluate(watchMoves, WATCH_IN_MILLISECONDS),
