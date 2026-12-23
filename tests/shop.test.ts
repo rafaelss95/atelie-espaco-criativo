@@ -27,6 +27,7 @@ test('emits Shop JSON-LD without ratings', () => {
   const raw = JSON.stringify(jsonLd);
   expect(jsonLd['@type']).toBe('Store');
   expect(jsonLd.address).toMatchObject({ addressCountry: 'BR', postalCode: '49025-620' });
+  expect(jsonLd.openingHoursSpecification).toMatchObject([{ closes: '18:30', opens: '09:00' }]);
   expect(jsonLd.name).toBe(shop.name);
   expect(jsonLd.sameAs).toEqual([instagramUrl]);
   expect(raw).not.toContain('review');

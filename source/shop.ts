@@ -14,9 +14,9 @@ export const shop = {
   name: 'Ateliê Espaço Criativo',
   ownerBirthDate: '2001-02-04',
   pickup: {
-    closes: '18:30',
+    closingTime: { hour: 18, minute: 30 },
     daysOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    opens: '09:00',
+    openingTime: { hour: 9, minute: 0 },
   },
   productionBusinessDays: 3,
   whatsapp: '5579999211250',
@@ -24,6 +24,7 @@ export const shop = {
 export const instagramUrl = `https://instagram.com/${shop.instagram}`;
 export const SITE_ADDRESS = 'https://atelie.espacocriativo.workers.dev';
 export const shareImageUrl = siteUrl('/assets/back-to-school-share.jpg');
+const twoDigitFormatter = new Intl.NumberFormat('pt-BR', { minimumIntegerDigits: 2 });
 
 export function siteUrl(path: string): string {
   return new URL(path, SITE_ADDRESS).href;
@@ -62,9 +63,9 @@ export function shopJsonLd(): Record<string, unknown> {
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        closes: shop.pickup.closes,
+        closes: formatClock(shop.pickup.closingTime),
         dayOfWeek: shop.pickup.daysOfWeek,
-        opens: shop.pickup.opens,
+        opens: formatClock(shop.pickup.openingTime),
       },
     ],
     sameAs: [instagramUrl],
@@ -76,17 +77,18 @@ function formatPostalCode(value: string): string {
   return value.replace(/^\d{5}/u, '$&-');
 }
 
-function formatPickupClock(value: string): string {
-  const [hours = '', minutes = ''] = value.split(':');
-  const hour = String(Number(hours));
-  if (minutes === '00' || minutes.length === 0) {
-    return `${hour}h`;
-  }
-  return `${hour}h${minutes}`;
+function formatClock({ hour, minute }: ClockTime): string {
+  return `${twoDigitFormatter.format(hour)}:${twoDigitFormatter.format(minute)}`;
+}
+
+function formatSpokenClock({ hour, minute }: ClockTime): string {
+  return minute === 0 ? `${hour}h` : `${hour}h${twoDigitFormatter.format(minute)}`;
 }
 
 export function pickupSentence(): string {
   const { city, condominium, neighborhood, number, state, street } = shop.address;
-  const { closes, opens } = shop.pickup;
-  return `No ${condominium}, ${street}, ${number}, ${neighborhood}, ${city}, ${state}, de segunda a sexta, das ${formatPickupClock(opens)} às ${formatPickupClock(closes)}. É com hora marcada, combinada pelo WhatsApp na confirmação do pedido.`;
+  const { closingTime, openingTime } = shop.pickup;
+  return `No ${condominium}, ${street}, ${number}, ${neighborhood}, ${city}, ${state}, de segunda a sexta, das ${formatSpokenClock(openingTime)} às ${formatSpokenClock(closingTime)}. É com hora marcada, combinada pelo WhatsApp na confirmação do pedido.`;
 }
+
+type ClockTime = { hour: number; minute: number };
