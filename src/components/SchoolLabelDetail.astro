@@ -3,26 +3,32 @@ import BackLink from '#components/BackLink.astro';
 import EnlargeLabelPicture from '#components/EnlargeLabelPicture.astro';
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
+import SchoolLabelItems from '#components/SchoolLabelItems.astro';
 import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
 import SheetNotice from '#components/SheetNotice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy } from '#source/copy.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
-import { comesInOneSize } from '#source/school-label-count.ts';
+import { comesInOneSize, stickerCount } from '#source/school-label-count.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
 const hasFacts = !comesInOneSize(label);
+const isKit = label.category === SchoolLabelCategory.KIT;
+const isListed = stickerCount(label) > 0;
 ---
 <section class="school-label-detail" data-part="label-detail">
   <BackLink href="/" label={copy.text.homeLinkLabel} />
-  <div class="school-label-detail-layout" data-category={label.category}>
+  <div
+    class="school-label-detail-layout"
+    data-listed={isListed ? '' : undefined}
+    data-tone={label.tone}
+  >
     <div
       class="float school-label-detail-contents"
       data-part="label-contents"
       data-pictured={hasFacts ? undefined : ''}
-      data-tone={label.tone}
     >
       <div
         class="school-label-detail-picture"
@@ -34,7 +40,12 @@ const hasFacts = !comesInOneSize(label);
           {copy.text.illustrativePictureLabel}
         </p>
       </div>
-      {hasFacts && <SchoolLabelFacts label={label} />}
+      {hasFacts && !isListed && <SchoolLabelFacts label={label} />}
+      {isKit && (
+        <div class="school-label-detail-gift" data-part="label-gift">
+          <SchoolLabelItems label={label} />
+        </div>
+      )}
       {label.category === SchoolLabelCategory.SHEET && (
         <div class="school-label-detail-notice">
           <SheetNotice />
@@ -43,6 +54,7 @@ const hasFacts = !comesInOneSize(label);
     </div>
     <div class="school-label-detail-order">
       <SchoolLabelSummary label={label} />
+      {isListed && <SchoolLabelFacts label={label} />}
       <SchoolLabelForm label={label} />
     </div>
   </div>
@@ -78,24 +90,24 @@ const hasFacts = !comesInOneSize(label);
     }
   }
 
-  .school-label-detail-contents[data-tone='green'] {
-    --label-tone: var(--label-tone-green);
-    --label-tone-soft: var(--label-tone-soft-green);
-  }
+  .school-label-detail-gift {
+    @media (--screen-60-to-80) {
+      --items-alignment: center;
+      --items-direction: column;
+      --items-keychain-height: 7rem;
+    }
 
-  .school-label-detail-contents[data-tone='pink'] {
-    --label-tone: var(--label-tone-pink);
-    --label-tone-soft: var(--label-tone-soft-pink);
-  }
+    @media (--screen-from-60) {
+      align-items: center;
+      background: var(--color-surface);
+      border-radius: 0 0 var(--radius-16) var(--radius-16);
+      display: grid;
+      flex: 1;
+    }
 
-  .school-label-detail-contents[data-tone='teal'] {
-    --label-tone: var(--label-tone-teal);
-    --label-tone-soft: var(--label-tone-soft-teal);
-  }
-
-  .school-label-detail-contents[data-tone='yellow'] {
-    --label-tone: var(--label-tone-yellow);
-    --label-tone-soft: var(--label-tone-soft-yellow);
+    @media (--screen-up-to-60) {
+      display: none;
+    }
   }
 
   .school-label-detail-layout {
@@ -103,10 +115,9 @@ const hasFacts = !comesInOneSize(label);
 
     @media (--screen-from-60) {
       gap: var(--space-24);
-      grid-template-columns: var(--label-contents-width, minmax(0, 2fr)) minmax(
-          0,
-          3fr
-        );
+      grid-template-columns:
+        var(--label-contents-width, minmax(0, 2fr))
+        var(--label-order-width, minmax(0, 3fr));
     }
 
     @media (--screen-up-to-60) {
@@ -115,8 +126,31 @@ const hasFacts = !comesInOneSize(label);
     }
   }
 
-  .school-label-detail-layout[data-category='kit'] {
-    --label-contents-width: clamp(23rem, 100dvh - 36rem, 40%);
+  .school-label-detail-layout[data-listed] {
+    --label-contents-width: minmax(0, 1fr);
+    --label-notice-growth: 0;
+    --label-order-rows: auto auto 1fr;
+    --label-order-width: minmax(0, 1fr);
+  }
+
+  .school-label-detail-layout[data-tone='green'] {
+    --label-tone: var(--label-tone-green);
+    --label-tone-soft: var(--label-tone-soft-green);
+  }
+
+  .school-label-detail-layout[data-tone='pink'] {
+    --label-tone: var(--label-tone-pink);
+    --label-tone-soft: var(--label-tone-soft-pink);
+  }
+
+  .school-label-detail-layout[data-tone='teal'] {
+    --label-tone: var(--label-tone-teal);
+    --label-tone-soft: var(--label-tone-soft-teal);
+  }
+
+  .school-label-detail-layout[data-tone='yellow'] {
+    --label-tone: var(--label-tone-yellow);
+    --label-tone-soft: var(--label-tone-soft-yellow);
   }
 
   .school-label-detail-note {
@@ -138,7 +172,7 @@ const hasFacts = !comesInOneSize(label);
       background: var(--paper-grid);
       border-radius: 0 0 var(--radius-16) var(--radius-16);
       display: grid;
-      flex: 1;
+      flex-grow: var(--label-notice-growth, 1);
       padding: var(--space-14) var(--space-16);
     }
 
@@ -154,7 +188,7 @@ const hasFacts = !comesInOneSize(label);
       box-shadow: inset 0 0 0 0.125rem var(--color-border);
       display: grid;
       gap: var(--space-12);
-      grid-template-rows: auto 1fr;
+      grid-template-rows: var(--label-order-rows, auto 1fr);
       padding: var(--space-14) 0 0;
     }
 
@@ -187,7 +221,7 @@ const hasFacts = !comesInOneSize(label);
     }
   }
 
-  .school-label-detail-picture:not([data-pictured]) {
+  .school-label-detail-picture:not([data-category='kit'], [data-pictured]) {
     flex: 1;
   }
 

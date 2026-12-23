@@ -1,28 +1,29 @@
 ---
-import { Picture } from 'astro:assets';
-import giftKeychain from '#assets/gift-keychain.webp';
+import SchoolLabelItems from '#components/SchoolLabelItems.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import ShowLabelSizes from '#components/ShowLabelSizes.astro';
 import { schoolLabelSize } from '#source/copy.ts';
-import { SchoolLabelCategory } from '#source/school-label-category.ts';
-import { isStickerSize } from '#source/school-label-count.ts';
+import { isStickerSize, stickerCount } from '#source/school-label-count.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const isKit = label.category === SchoolLabelCategory.KIT;
-const details = label.items.filter((item) => !isStickerSize(item));
+const isListed = stickerCount(label) > 0;
 const sizes = label.items.filter((item) => isStickerSize(item));
 ---
-<div class="school-label-facts" data-part="school-label-facts">
+<div
+  class="school-label-facts"
+  data-listed={isListed ? '' : undefined}
+  data-part="school-label-facts"
+>
   <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
   <div class="school-label-facts-body" data-category={label.category}>
     {sizes.length > 0 && (
       <ul class="school-label-facts-sizes">
         {sizes.map(({ count, mark = '', title }) => (
           <li class="school-label-facts-size">
-            <strong class="school-label-facts-count">{count}</strong> {title}{' '}
-            <strong>{schoolLabelSize(mark)}</strong>
+            <strong class="school-label-facts-count">{count}</strong>{' '}
+            <span>{title}</span> <strong>{schoolLabelSize(mark)}</strong>
           </li>
         ))}
       </ul>
@@ -33,40 +34,9 @@ const sizes = label.items.filter((item) => isStickerSize(item));
         {label.materialUse != null && <span>{label.materialUse}</span>}
       </p>
     )}
-    {details.length > 0 && (
-      <ul class="school-label-facts-details">
-        {details.map(({ count = 1, mark, size, title }) => (
-          <li class="school-label-facts-detail">
-            {mark != null && (
-              <span aria-hidden="true" class="school-label-facts-mark">
-                {mark}
-              </span>
-            )}
-            <span class="school-label-facts-text">
-              <strong>{title}</strong>{' '}
-              {size != null && (
-                <span class="school-label-facts-note">{size}</span>
-              )}
-            </span>
-            {isKit && (
-              <span class="school-label-facts-gift" data-part="label-gifts">
-                {Array.from({ length: count }, () => (
-                  <Picture
-                    alt=""
-                    class="school-label-facts-keychain"
-                    fallbackFormat="webp"
-                    formats={['avif']}
-                    height={160}
-                    quality={65}
-                    src={giftKeychain}
-                  />
-                ))}
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    )}
+    <div class="school-label-facts-details">
+      <SchoolLabelItems label={label} />
+    </div>
     {sizes.length > 0 && (
       <div class="school-label-facts-link">
         <ShowLabelSizes />
@@ -105,53 +75,30 @@ const sizes = label.items.filter((item) => isStickerSize(item));
   .school-label-facts-count {
     display: block;
     font-family: var(--font-display);
-    font-size: var(--font-size-34);
+    font-size: var(--facts-count-size, var(--font-size-34));
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
-  }
-
-  .school-label-facts-detail {
-    align-items: center;
-    display: flex;
-    gap: var(--space-12);
-    line-height: var(--line-height-snug);
-  }
-
-  .school-label-facts-details {
-    display: grid;
-    gap: var(--space-10);
-    padding: var(--space-12);
-  }
-
-  .school-label-facts-gift {
-    display: flex;
-    flex: none;
-    gap: var(--space-4);
   }
 
   .school-label-facts-heading {
-    color: var(--label-tone-ink);
+    color: var(--facts-heading-color, var(--label-tone-ink));
     display: block;
     font-family: var(--font-display);
-    font-size: min(4.8vw, var(--font-size-26));
+    font-size: var(--facts-heading-size, min(4.8vw, var(--font-size-26)));
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
-    padding: var(--space-10) var(--space-12);
-    text-align: center;
-  }
-
-  .school-label-facts-keychain {
-    display: block;
-    filter: var(--cutout-filter);
-    height: 4.5rem;
-    width: auto;
+    padding: var(--facts-heading-padding, var(--space-10) var(--space-12));
+    text-align: var(--facts-alignment, center);
   }
 
   .school-label-facts-link {
     text-align: center;
 
     @media (--screen-from-60) {
-      padding: var(--link-room, 0) var(--space-12) var(--space-6);
+      padding: var(
+        --facts-block-padding,
+        var(--link-room, 0) var(--space-12) var(--space-6)
+      );
     }
 
     @media (--screen-up-to-60) {
@@ -159,31 +106,12 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     }
   }
 
-  .school-label-facts-mark {
-    align-items: center;
-    background: var(--label-tone);
-    border-radius: var(--radius-6);
-    color: var(--label-tone-ink);
-    display: inline-flex;
-    flex: none;
-    font-weight: 900;
-    height: 1.75rem;
-    justify-content: center;
-    line-height: var(--line-height-flat);
-    width: 1.75rem;
-  }
-
   .school-label-facts-material {
     display: grid;
     font-size: var(--font-size-14);
     line-height: var(--line-height-snug);
-    padding: var(--space-12) var(--space-12) 0;
-    text-align: center;
-  }
-
-  .school-label-facts-note {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-14);
+    padding: var(--facts-block-padding, var(--space-12) var(--space-12) 0);
+    text-align: var(--facts-alignment, center);
   }
 
   .school-label-facts-size {
@@ -193,21 +121,69 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     display: grid;
     font-size: var(--font-size-14);
     font-weight: 600;
-    gap: var(--space-2);
+    gap: var(--facts-size-gap, var(--space-2));
     line-height: var(--line-height-snug);
     overflow-wrap: anywhere;
-    padding: var(--space-12) var(--space-6);
-    text-align: center;
+    padding: var(--facts-size-padding, var(--space-12) var(--space-6));
+    text-align: var(--facts-alignment, center);
   }
 
   .school-label-facts-sizes {
     display: grid;
     gap: var(--space-8);
     grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
-    padding: var(--space-12) var(--space-12) 0;
+    padding: var(--facts-block-padding, var(--space-12) var(--space-12) 0);
   }
 
-  .school-label-facts-text {
-    flex: 1;
+  .school-label-facts[data-listed] {
+    @media (--screen-from-60) {
+      --facts-alignment: start;
+      --facts-block-padding: 0;
+      --facts-count-size: var(--font-size-26);
+      --facts-heading-color: var(--color-heading);
+      --facts-heading-padding: 0 0 var(--space-10);
+      --facts-heading-size: var(--font-size-22);
+      --facts-size-gap: 0 var(--space-6);
+      --facts-size-padding: var(--space-8) 0;
+      border-bottom: 0.0625rem solid var(--color-border);
+      justify-self: center;
+      padding: 0 0 var(--space-14);
+      width: calc(100% - 2 * var(--space-18));
+    }
+  }
+
+  .school-label-facts[data-listed] .school-label-facts-body {
+    @media (--screen-from-60) {
+      align-items: center;
+      display: grid;
+      gap: var(--space-10) var(--space-12);
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
+  .school-label-facts[data-listed] .school-label-facts-count {
+    @media (--screen-from-60) {
+      grid-row: span 2;
+    }
+  }
+
+  .school-label-facts[data-listed] .school-label-facts-details {
+    @media (--screen-from-60) {
+      display: none;
+    }
+  }
+
+  .school-label-facts[data-listed] .school-label-facts-size {
+    @media (--screen-from-60) {
+      align-items: center;
+      grid-template-columns: repeat(2, auto);
+      justify-content: center;
+    }
+  }
+
+  .school-label-facts[data-listed] .school-label-facts-sizes {
+    @media (--screen-from-60) {
+      grid-column: 1 / -1;
+    }
   }
 </style>

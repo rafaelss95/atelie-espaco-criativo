@@ -4,6 +4,7 @@
 @custom-media --screen-20-to-80 (width > 20rem) and (width < 80rem);
 @custom-media --screen-45-to-60 (width > 45rem) and (width <= 60rem);
 @custom-media --screen-45-to-80 (width > 45rem) and (width < 80rem);
+@custom-media --screen-60-to-80 (width > 60rem) and (width < 80rem);
 @custom-media --screen-from-20 (width > 20rem);
 @custom-media --screen-from-45 (width > 45rem);
 @custom-media --screen-from-50 (width > 50rem);

@@ -1,0 +1,97 @@
+---
+import { Picture } from 'astro:assets';
+import giftKeychain from '#assets/gift-keychain.webp';
+import type { SchoolLabel } from '#source/school-labels.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
+import { isStickerSize } from '#source/school-label-count.ts';
+
+type Properties = { label: SchoolLabel };
+
+const { label } = Astro.props as Properties;
+const isKit = label.category === SchoolLabelCategory.KIT;
+const items = label.items.filter((item) => !isStickerSize(item));
+---
+{items.length > 0 && (
+  <ul class="school-label-items">
+    {items.map(({ count = 1, mark, size, title }) => (
+      <li class="school-label-items-entry">
+        {mark != null && (
+          <span aria-hidden="true" class="school-label-items-mark">
+            {mark}
+          </span>
+        )}
+        <span class="school-label-items-text">
+          <strong>{title}</strong>{' '}
+          {size != null && <span class="school-label-items-note">{size}</span>}
+        </span>
+        {isKit && (
+          <span class="school-label-items-gift" data-part="label-gifts">
+            {Array.from({ length: count }, () => (
+              <Picture
+                alt=""
+                class="school-label-items-keychain"
+                fallbackFormat="webp"
+                formats={['avif']}
+                height={160}
+                quality={65}
+                src={giftKeychain}
+              />
+            ))}
+          </span>
+        )}
+      </li>
+    ))}
+  </ul>
+)}
+<style>
+  .school-label-items {
+    display: grid;
+    gap: var(--space-10);
+    padding: var(--space-12);
+  }
+
+  .school-label-items-entry {
+    align-items: center;
+    display: flex;
+    flex-direction: var(--items-direction, row);
+    gap: var(--space-12);
+    line-height: var(--line-height-snug);
+  }
+
+  .school-label-items-gift {
+    display: flex;
+    flex: none;
+    gap: var(--space-4);
+  }
+
+  .school-label-items-keychain {
+    display: block;
+    filter: var(--cutout-filter);
+    height: var(--items-keychain-height, 4.5rem);
+    width: auto;
+  }
+
+  .school-label-items-mark {
+    align-items: center;
+    background: var(--label-tone);
+    border-radius: var(--radius-6);
+    color: var(--label-tone-ink);
+    display: inline-flex;
+    flex: none;
+    font-weight: 900;
+    height: 1.75rem;
+    justify-content: center;
+    line-height: var(--line-height-flat);
+    width: 1.75rem;
+  }
+
+  .school-label-items-note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+  }
+
+  .school-label-items-text {
+    flex: 1;
+    text-align: var(--items-alignment, start);
+  }
+</style>
