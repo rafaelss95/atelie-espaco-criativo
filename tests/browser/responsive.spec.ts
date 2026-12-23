@@ -144,7 +144,8 @@ function escapedPictures(area: Locator): Promise<string[]> {
       (elements, tolerance) =>
         elements.flatMap((element) => {
           const box = element.getBoundingClientRect();
-          const frame = (element.parentElement ?? element).getBoundingClientRect();
+          const picture = element.closest('picture') ?? element;
+          const frame = (picture.parentElement ?? element).getBoundingClientRect();
           const isInside =
             element.closest('[data-part="feedback-carousel"]') != null ||
             box.width <= frame.width + tolerance;

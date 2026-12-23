@@ -57,7 +57,7 @@ export default defineConfig({
       provider: fontProviders.local(),
     },
   ],
-  prefetch: { defaultStrategy: 'viewport', prefetchAll: true },
+  prefetch: { defaultStrategy: 'hover', prefetchAll: true },
   site: SITE_ADDRESS,
   trailingSlash: 'never',
   vite: {

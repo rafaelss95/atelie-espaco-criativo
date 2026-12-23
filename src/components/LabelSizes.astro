@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import largeLabel from '#assets/label-size-large.webp';
 import mediumLabel from '#assets/label-size-medium.webp';
 import smallLabel from '#assets/label-size-small.webp';
@@ -47,11 +47,14 @@ const sizes = [
           class="float label-sizes-sticker"
           data-mark={mark}
         >
-          <Image
+          <Picture
             alt=""
             class="label-sizes-picture"
             data-part="label-size-picture"
+            fallbackFormat="webp"
+            formats={['avif']}
             loading="lazy"
+            quality={65}
             sizes="(width > 60rem) 18rem, 12rem"
             src={picture}
             widths={[300, 600, picture.width]}
@@ -76,11 +79,14 @@ const sizes = [
           </p>
           <div class="label-sizes-supplies">
             {supplies.map((supply) => (
-              <Image
+              <Picture
                 alt=""
                 class="label-sizes-supply"
                 data-part="label-size-supply"
+                fallbackFormat="webp"
+                formats={['avif']}
                 loading="lazy"
+                quality={60}
                 sizes="7rem"
                 src={supply}
                 widths={[Math.round(supply.width / 2), supply.width]}

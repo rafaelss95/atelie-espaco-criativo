@@ -22,3 +22,11 @@ ul {
   margin: 0;
   padding: 0;
 }
+
+picture {
+  display: contents;
+}
+
+source {
+  display: none;
+}

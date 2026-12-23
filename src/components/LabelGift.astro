@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import ArrowLeftIcon from '#components/ArrowLeftIcon.astro';
 import giftKeychain from '#assets/gift-keychain.webp';
 import { copy } from '#source/copy.ts';
@@ -9,12 +9,17 @@ import { copy } from '#source/copy.ts';
   <span aria-hidden="true" class="label-gift-arrow" data-part="gift-arrow">
     <ArrowLeftIcon />
   </span>
-  <Image
+  <Picture
     alt=""
     class="label-gift-keychain"
     data-part="gift-keychain"
+    fallbackFormat="webp"
+    formats={['avif']}
     height={320}
+    quality={65}
+    sizes="6rem"
     src={giftKeychain}
+    widths={[96, giftKeychain.width]}
   />
 </div>
 <style>

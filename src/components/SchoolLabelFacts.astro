@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import giftKeychain from '#assets/gift-keychain.webp';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import ShowLabelSizes from '#components/ShowLabelSizes.astro';
@@ -52,10 +52,13 @@ const sizes = label.items.filter((item) => isStickerSize(item));
             {isKit && (
               <span class="school-label-facts-gift" data-part="label-gifts">
                 {Array.from({ length: count }, () => (
-                  <Image
+                  <Picture
                     alt=""
                     class="school-label-facts-keychain"
+                    fallbackFormat="webp"
+                    formats={['avif']}
                     height={160}
+                    quality={65}
                     src={giftKeychain}
                   />
                 ))}
