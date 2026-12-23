@@ -128,6 +128,7 @@ export const copy = {
       'Atenção, mamãe!\nA cartela de adesivos já possui uma quantidade e disposição de etiquetas predefinidas. Não realizamos alterações no layout, na quantidade ou no tamanho das etiquetas.\nOu seja, não é possível retirar etiquetas de um tamanho para acrescentar em outro. A cartela será enviada exatamente como apresentada na imagem, respeitando a quantidade e a distribuição de cada modelo.\nPedimos que confira todos os detalhes antes de finalizar seu pedido.',
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
+    startingPriceLabel: 'A partir de',
     storeName: 'Ateliê Espaço Criativo',
     storeTagline: 'Etiquetas escolares personalizadas',
     switchToDarkModeLabel: 'Mudar para modo escuro',
@@ -213,7 +214,7 @@ export function schoolLabelTheme(value: string): string {
 }
 
 export function startingPrice(price: string): string {
-  return `A partir de ${price}`;
+  return `${copy.text.startingPriceLabel} ${price}`;
 }
 
 type CopyPage = {

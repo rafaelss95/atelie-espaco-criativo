@@ -2,17 +2,24 @@
 import Price from '#components/Price.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
-import { schoolLabelStickerCount } from '#source/copy.ts';
-import { cardDescription, cardPrice } from '#source/school-label-card.ts';
+import { copy, schoolLabelStickerCount } from '#source/copy.ts';
+import { cardDescription } from '#source/school-label-card.ts';
 import { stickerCount } from '#source/school-label-count.ts';
 import { shortLabelName } from '#source/school-label-name.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
-import { schoolLabelOriginalPrice } from '#source/school-label-price.ts';
+import {
+  firstPrice,
+  hasPricedChoice,
+  schoolLabelOriginalPrice,
+} from '#source/school-label-price.ts';
 
 type Properties = { isFirst?: boolean; label: SchoolLabel };
 
 const { isFirst = false, label } = Astro.props as Properties;
 const originalPrice = schoolLabelOriginalPrice(label);
+const startingLabel = hasPricedChoice(label.options)
+  ? copy.text.startingPriceLabel
+  : null;
 const total = stickerCount(label);
 ---
 <a
@@ -44,7 +51,10 @@ const total = stickerCount(label);
       </span>
     )}
     <strong class="school-label-link-price" data-part="label-price">
-      {cardPrice(label)}
+      {startingLabel != null && (
+        <span class="school-label-link-starting">{startingLabel}</span>
+      )}{' '}
+      <Price amount={firstPrice(label)} />
     </strong>
   </span>
 </a>
@@ -115,10 +125,13 @@ const total = stickerCount(label);
   }
 
   .school-label-link-price {
-    color: var(--color-accent);
     font-size: min(5.2vw, var(--font-size-18));
     font-weight: 900;
     text-wrap: balance;
+  }
+
+  .school-label-link-starting {
+    white-space: nowrap;
   }
 
   .school-label-link-total {

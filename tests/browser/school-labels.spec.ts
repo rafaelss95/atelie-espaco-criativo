@@ -165,10 +165,10 @@ test('every former price is crossed out', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('[data-part="school-label-link"]');
   await expect(cards.first()).toBeVisible();
-  await expect(cards.locator('[data-strike]')).toHaveCount(await cards.count());
+  await expect(cards.locator('[data-amount="former"]')).toHaveCount(await cards.count());
   await page.goto('/etiquetas/adesivo-de-vinil');
   const choices = page.getByRole('main').locator('[data-part="choice-price"]');
-  const formerPrices = choices.locator('[data-strike]');
+  const formerPrices = choices.locator('[data-amount="former"]');
   await expect(choices.first()).toBeVisible();
   await expect(formerPrices).toHaveCount(await choices.count());
   await expect(formerPrices.first()).toHaveText('R$ 7,90');

@@ -110,7 +110,6 @@
   --lift-distance: -0.1875rem;
   --main-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2));
   --page-gutter: 1.75rem;
-  --price-color: var(--color-text);
   --radius-about-photo: calc(var(--radius-card) - 0.25rem);
   --radius-card: 1.5rem;
   --reveal-delay: 0ms;

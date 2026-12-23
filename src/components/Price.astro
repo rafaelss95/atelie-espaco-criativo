@@ -3,7 +3,11 @@ type Properties = { amount: string; isStruck?: boolean; part?: string };
 
 const { amount, isStruck = false, part } = Astro.props as Properties;
 ---
-<span class="price" data-part={part} data-strike={isStruck ? '' : undefined}>
+<span
+  class="price"
+  data-amount={isStruck ? 'former' : 'final'}
+  data-part={part}
+>
   {amount}
 </span>
 <style>
@@ -14,17 +18,17 @@ const { amount, isStruck = false, part } = Astro.props as Properties;
     white-space: nowrap;
   }
 
-  .price:not([data-strike]) {
-    color: var(--price-color);
+  .price[data-amount='final'] {
+    color: var(--color-accent);
   }
 
-  .price[data-strike] {
+  .price[data-amount='former'] {
     color: var(--color-text-muted);
     font-size: var(--font-size-14);
     line-height: var(--line-height-flat);
   }
 
-  .price[data-strike]::after {
+  .price[data-amount='former']::after {
     background: currentcolor;
     border-radius: var(--radius-pill);
     content: '';
