@@ -37,8 +37,8 @@ const { label, name, options } = Astro.props as Properties;
             </span>
           ) : (
             <ChoicePrice
+              amount={option.prices.price}
               label={option.text ?? option.value}
-              prices={option.prices}
             />
           )}
         </span>
