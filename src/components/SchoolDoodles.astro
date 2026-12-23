@@ -57,9 +57,9 @@
     stroke: var(--title-letter-pink);
 
     @media (--large-screen) {
-      left: 4%;
-      top: 26rem;
-      width: 3.5rem;
+      left: calc(0.7 * var(--child-height));
+      top: calc(0.56 * var(--child-height));
+      width: calc(0.23 * var(--child-height));
     }
 
     @media (--screen-45-to-80) {
@@ -108,9 +108,9 @@
     }
 
     @media (--screen-from-60) {
-      left: 2%;
-      top: 21.5rem;
-      width: 2.625rem;
+      left: calc(0.77 * var(--child-height));
+      top: calc(0.06 * var(--child-height));
+      width: calc(0.18 * var(--child-height));
     }
 
     @media (--small-screen) {
@@ -126,20 +126,22 @@
 
   .school-doodles-drawing[data-drawing='spark-right'] {
     stroke: var(--title-letter-yellow);
-    top: var(--space-16);
 
-    @media (--large-screen) {
-      right: max(4% + 4.5rem, 50% - 33.75rem);
+    @media (--screen-45-to-60) {
+      right: 4%;
+      top: var(--space-16);
       width: 2.625rem;
     }
 
-    @media (--screen-45-to-80) {
-      right: 4%;
-      width: 2.625rem;
+    @media (--screen-from-60) {
+      bottom: calc(1.12 * var(--child-height));
+      right: calc(0.3 * var(--child-height));
+      width: calc(0.18 * var(--child-height));
     }
 
     @media (--small-screen) {
       right: 3%;
+      top: var(--space-16);
       width: 1.875rem;
     }
 
@@ -153,9 +155,9 @@
     stroke: var(--title-letter-blue);
 
     @media (--large-screen) {
-      right: 4%;
-      top: 17rem;
-      width: 3.125rem;
+      bottom: calc(0.62 * var(--child-height));
+      right: calc(0.6 * var(--child-height));
+      width: calc(0.21 * var(--child-height));
     }
 
     @media (--screen-45-to-80) {

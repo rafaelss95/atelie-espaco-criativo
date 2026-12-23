@@ -19,25 +19,29 @@ const children = [
 ];
 ---
 <div class="faq-children" data-part="faq-children" data-reveal-item>
-  {children.map(({ picture, text, tone }) => (
-    <div class="faq-children-child" data-part="faq-child" data-tone={tone}>
-      <p class="faq-children-bubble" data-part="faq-bubble">
-        {text}
-      </p>
-      <div class="faq-children-body">
-        <Image alt="" class="faq-children-picture" src={picture} />
+  <div class="faq-children-pair">
+    {children.map(({ picture, text, tone }) => (
+      <div class="faq-children-child" data-part="faq-child" data-tone={tone}>
+        <p class="faq-children-bubble" data-part="faq-bubble">
+          {text}
+        </p>
+        <div class="faq-children-body">
+          <Image alt="" class="faq-children-picture" src={picture} />
+        </div>
       </div>
-    </div>
-  ))}
+    ))}
+  </div>
 </div>
 <style>
   .faq-children {
-    display: grid;
-    gap: var(--space-20);
-    grid-template-columns: repeat(2, max-content);
+    width: 100%;
+
+    @media (--screen-from-60) {
+      --faq-share: 0.32vw;
+    }
 
     @media (--screen-up-to-60) {
-      justify-self: center;
+      --faq-share: 0.9vw;
     }
   }
 
@@ -52,15 +56,16 @@ const children = [
     border-radius: var(--radius-18);
     color: var(--label-tone-ink);
     font-family: var(--font-display);
-    font-size: var(--font-size-17);
+    font-size: min(var(--font-size-17), 5.8 * var(--faq-share));
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-snug);
-    padding: var(--space-8) var(--space-14);
+    overflow-wrap: anywhere;
+    padding: var(--space-8) min(var(--space-14), 4.4 * var(--faq-share));
     position: relative;
     rotate: var(--bubble-tilt);
     text-align: center;
     transform-origin: 50% 120%;
-    white-space: pre;
+    white-space: pre-line;
   }
 
   .faq-children-bubble::after {
@@ -91,21 +96,45 @@ const children = [
     --bubble-color: var(--label-tone-pink);
     --bubble-delay: var(--duration-300);
     --bubble-tilt: -4deg;
-    --child-height: 13.5rem;
     --child-tilt: 6deg;
     --look-delay: 0s;
     --sway-delay: 0s;
+
+    @media (--screen-from-60) {
+      --child-height: min(13.5rem, 70 * var(--faq-share));
+    }
+
+    @media (--screen-up-to-60) {
+      --child-height: min(12.5rem, 70 * var(--faq-share));
+    }
   }
 
   .faq-children-child[data-tone='teal'] {
     --bubble-color: var(--label-tone-teal);
     --bubble-delay: var(--duration-950);
     --bubble-tilt: 4deg;
-    --child-height: 12.5rem;
     --child-tilt: -5deg;
     --look-delay: var(--duration-110);
     --sway-delay: calc(-1 * var(--duration-2100));
     padding: 0 0 var(--space-26);
+
+    @media (--screen-from-60) {
+      --child-height: min(12.5rem, 65 * var(--faq-share));
+    }
+
+    @media (--screen-up-to-60) {
+      --child-height: min(11.75rem, 65 * var(--faq-share));
+    }
+  }
+
+  .faq-children-pair {
+    display: grid;
+    gap: min(var(--space-20), 6 * var(--faq-share));
+    grid-template-columns: repeat(2, minmax(0, max-content));
+
+    @media (--screen-up-to-60) {
+      justify-content: center;
+    }
   }
 
   .faq-children-picture {

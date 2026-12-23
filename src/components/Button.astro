@@ -76,11 +76,15 @@ const Tag = href == null ? 'button' : 'a';
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: background-color var(--duration-250) ease;
+      transition:
+        background-color var(--duration-250) ease,
+        opacity var(--duration-200) ease;
     }
   }
 
   .button[data-attached]:active {
+    opacity: 0.85;
+
     @media (hover: none) {
       --button-background: var(--color-whatsapp-strong);
     }
