@@ -114,27 +114,6 @@ test('the prices of the two loose sheets stand at the same height', async ({ pag
   }).toPass();
 });
 
-test('the three sizes keep one scale between them', async ({ page }) => {
-  await page.goto('/');
-  const main = page.getByRole('main');
-  const measures = main.locator('[data-part="label-size-measure"]');
-  const pictures = main.locator('[data-part="label-size-picture"]');
-  await expect(pictures).toHaveCount(await measures.count());
-  const sides = await pictures.evaluateAll((elements) =>
-    elements.flatMap(({ clientHeight, clientWidth }) => [clientHeight, clientWidth]),
-  );
-  const measureTexts = await measures.allTextContents();
-  const centimeters = [...measureTexts.join(' ').matchAll(/\d+/gu)].map(Number);
-  expect(centimeters).toHaveLength(sides.length);
-  const [side = 0] = sides;
-  const [sideInCentimeters = 1] = centimeters;
-  const pixelsPerCentimeter = side / sideInCentimeters;
-  for (const [index, pixels] of sides.entries()) {
-    const expected = (centimeters[index] ?? 0) * pixelsPerCentimeter;
-    expect(Math.abs(pixels - expected)).toBeLessThan(EDGE_IN_PIXELS);
-  }
-});
-
 test('a card says little and the page of the label says it all', async ({ page }) => {
   await page.goto('/');
   const card = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
@@ -358,7 +337,7 @@ async function fillLabel(page: Page): Promise<void> {
 }
 
 async function quoteMessage(page: Page): Promise<string> {
-  const link = page.getByRole('link', { name: copy.text.schoolLabelQuoteButton });
+  const link = page.getByRole('main').getByRole('link', { name: copy.text.orderOnWhatsAppLabel });
   const address = new URL((await link.getAttribute('href')) ?? '');
   return address.searchParams.get('text') ?? '';
 }

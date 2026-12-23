@@ -47,8 +47,8 @@
   --shadow-medium: 0 1.25rem 2.875rem rgb(71 37 49 / 12%);
   --shadow-small: 0 0.625rem 1.5rem rgb(71 37 49 / 6%);
   --theme-color: var(--color-neutral-120);
-  --theme-icon-moon-display: none;
-  --theme-icon-sun-display: block;
+  --theme-icon-moon-display: block;
+  --theme-icon-sun-display: none;
   --tooltip-background: var(--color-neutral-410);
   --tooltip-color: var(--color-neutral-130);
 }
@@ -130,7 +130,6 @@
   --color-sky-220: #9fd0e8;
   --color-sky-250: #24729e;
   --color-sky-290: #1c2e38;
-  --color-theme-sun: #ee4d2d;
   --color-whatsapp: var(--color-mint-210);
   --color-whatsapp-shadow: var(--color-mint-200-alpha-30);
   --control-cursor: pointer;
@@ -244,8 +243,8 @@
   --shadow-medium: 0 1.25rem 2.875rem var(--color-neutral-440-alpha-42);
   --shadow-small: 0 0.625rem 1.5rem var(--color-neutral-440-alpha-32);
   --theme-color: #24161c;
-  --theme-icon-moon-display: block;
-  --theme-icon-sun-display: none;
+  --theme-icon-moon-display: none;
+  --theme-icon-sun-display: block;
   --tooltip-background: var(--color-neutral-130);
   --tooltip-color: var(--color-neutral-410);
   color-scheme: dark;

@@ -31,6 +31,7 @@ const sizes = [
     use: copy.text.labelSizeLargeUse,
   },
 ];
+const supplyPositions = ['left', 'center', 'right'];
 ---
 <div class="label-sizes">
   <div class="label-sizes-layout">
@@ -52,19 +53,31 @@ const sizes = [
       ))}
     </div>
     <ul class="label-sizes-list">
-      {sizes.map(({ mark, size, supplies, use }) => (
+      {sizes.map(({ mark, picture, size, supplies, use }) => (
         <li>
           <strong class="label-sizes-measure" data-part="label-size-measure">
             {mark} · {size}
           </strong>
-          <Image
-            alt=""
-            class="label-sizes-supplies"
-            data-part="label-size-supplies"
-            loading="lazy"
-            sizes="(width > 45rem) 33rem, 100vw"
-            src={supplies}
-          />
+          <div class="label-sizes-supplies" data-mark={mark}>
+            <Image
+              alt=""
+              class="label-sizes-objects"
+              loading="lazy"
+              sizes="(width > 45rem) 34rem, 100vw"
+              src={supplies}
+            />
+            {supplyPositions.map((position) => (
+              <Image
+                alt=""
+                class="label-sizes-tag"
+                data-part="label-size-supply-label"
+                data-position={position}
+                loading="lazy"
+                sizes="20rem"
+                src={picture}
+              />
+            ))}
+          </div>
           {use}
         </li>
       ))}
@@ -83,7 +96,7 @@ const sizes = [
     gap: var(--space-20) var(--space-48);
     justify-content: center;
 
-    @container (width < 50rem) {
+    @container (width < 62rem) {
       flex-direction: column;
     }
   }
@@ -93,17 +106,16 @@ const sizes = [
     gap: var(--space-22) var(--space-24);
     line-height: var(--line-height-snug);
 
-    @container (30rem <= width < 50rem) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    @container (30rem <= width < 62rem) {
       text-align: center;
     }
 
-    @container (width < 50rem) {
+    @container (width < 62rem) {
       width: 100%;
     }
 
-    @container (width >= 50rem) {
-      flex: 0 1 28rem;
+    @container (width >= 62rem) {
+      flex: 0 1 34rem;
     }
   }
 
@@ -131,6 +143,12 @@ const sizes = [
     display: block;
     font-size: var(--font-size-18);
     font-weight: 900;
+  }
+
+  .label-sizes-objects {
+    display: block;
+    height: auto;
+    width: 100%;
   }
 
   .label-sizes-picture {
@@ -183,14 +201,55 @@ const sizes = [
   }
 
   .label-sizes-supplies {
-    display: block;
-    height: auto;
-    max-width: 28rem;
+    container-type: inline-size;
+    max-width: 34rem;
     padding: var(--space-6) 0;
-    width: 100%;
+    position: relative;
 
-    @container (width < 50rem) {
+    @container (width < 62rem) {
       margin-inline: auto;
     }
+  }
+
+  .label-sizes-supplies[data-mark='G'] {
+    --label-height: 6;
+    --label-middle: 5.2;
+    --label-width: 8;
+  }
+
+  .label-sizes-supplies[data-mark='M'] {
+    --label-height: 3;
+    --label-middle: 5;
+    --label-width: 5;
+  }
+
+  .label-sizes-supplies[data-mark='P'] {
+    --label-height: 2;
+    --label-middle: 2.5;
+    --label-width: 5;
+  }
+
+  .label-sizes-tag {
+    --supply-centimeter: calc(100cqw / 36);
+    border-radius: var(--radius-4);
+    box-shadow: 0 0 0 0.09375rem var(--color-fixed-white);
+    height: calc(var(--label-height) * var(--supply-centimeter));
+    object-fit: cover;
+    position: absolute;
+    top: calc(var(--space-6) + var(--label-middle) * var(--supply-centimeter));
+    translate: -50% -50%;
+    width: calc(var(--label-width) * var(--supply-centimeter));
+  }
+
+  .label-sizes-tag[data-position='center'] {
+    left: 50%;
+  }
+
+  .label-sizes-tag[data-position='left'] {
+    left: calc(100% / 6);
+  }
+
+  .label-sizes-tag[data-position='right'] {
+    left: calc(500% / 6);
   }
 </style>

@@ -55,11 +55,6 @@ const kits = schoolLabels.filter(
         ))}
       </div>
       <div class="hero-section-actions">
-        <WhatsAppButton
-          href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayoutType.EXPANDED}
-          partId="hero-whatsapp"
-        />
         <Button
           dataKind={ButtonKind.PRIMARY}
           dataLayout={ButtonLayout.EXPANDED}
@@ -68,6 +63,11 @@ const kits = schoolLabels.filter(
         >
           {copy.text.schoolLabelsLink}
         </Button>
+        <WhatsAppButton
+          href={whatsappSiteOrderHref()}
+          layout={WhatsAppButtonLayoutType.EXPANDED}
+          partId="hero-whatsapp"
+        />
       </div>
     </div>
   </div>

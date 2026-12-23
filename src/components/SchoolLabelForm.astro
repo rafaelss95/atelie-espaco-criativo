@@ -65,10 +65,12 @@ const { label } = Astro.props as Properties;
       rows="2"
     ></textarea>
   </FloatField>
-  <p class="school-label-form-hint">
-    {copy.text.artApprovalNote} {copy.text.faqProductionTimeAnswer}
-  </p>
-  {label.category === SchoolLabelCategory.SHEET && <SheetNotice />}
+  <div class="school-label-form-notes">
+    <p class="school-label-form-hint">
+      {copy.text.artApprovalNote} {copy.text.faqProductionTimeAnswer}
+    </p>
+    {label.category === SchoolLabelCategory.SHEET && <SheetNotice />}
+  </div>
   <Button
     dataKind={ButtonKind.WHATSAPP}
     dataLayout={ButtonLayout.EXPANDED}
@@ -78,7 +80,7 @@ const { label } = Astro.props as Properties;
     target="_blank"
   >
     <WhatsAppIcon />
-    {copy.text.schoolLabelQuoteButton}
+    {copy.text.orderOnWhatsAppLabel}
   </Button>
 </form>
 <style>
@@ -112,6 +114,20 @@ const { label } = Astro.props as Properties;
     @media (--screen-from-60) {
       gap: var(--space-12);
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-16);
+    }
+  }
+
+  .school-label-form-notes {
+    display: grid;
+
+    @media (--screen-from-60) {
+      align-content: start;
+      flex: 1;
+      gap: var(--space-12);
     }
 
     @media (--screen-up-to-60) {

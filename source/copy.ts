@@ -81,7 +81,7 @@ export const copy = {
     faqMaterialQuestion: 'As etiquetas podem molhar?',
     faqNavigationLabel: 'Dúvidas frequentes',
     faqOrderAnswer:
-      'Escolha o kit ou a cartela avulsa, preencha o nome, a turma e o tema da criança e toque em Pedir etiquetas no WhatsApp. A mensagem já vai pronta, com os dados e o preço.',
+      'Escolha o kit ou a cartela avulsa, preencha o nome, a turma e o tema da criança e toque em Pedir no WhatsApp. A mensagem já vai pronta, com os dados e o preço.',
     faqOrderQuestion: 'Como faço o pedido?',
     faqPaymentAnswer:
       'Aceitamos Pix e cartão. No cartão, são somadas as taxas da maquininha. O pagamento é do valor total das etiquetas, combinado pelo WhatsApp, e o pedido só fica confirmado quando você envia o comprovante.',
@@ -177,7 +177,6 @@ export const copy = {
     schoolClassPlaceholder: 'Ex.: Jardim',
     schoolLabelMaterialLabel: 'Material',
     schoolLabelQuantityLabel: 'Quantidade',
-    schoolLabelQuoteButton: 'Pedir etiquetas no WhatsApp',
     schoolLabelSizeLabel: 'Tamanho',
     schoolLabelThemeHint: 'Fazemos em todos os temas. Conte o seu.',
     schoolLabelThemeLabel: 'Tema',

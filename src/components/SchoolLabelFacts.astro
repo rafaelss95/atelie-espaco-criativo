@@ -142,8 +142,15 @@ const sizes = label.items.filter((item) => isStickerSize(item));
   }
 
   .school-label-facts-link {
-    padding: 0 var(--space-12) var(--space-8);
     text-align: center;
+
+    @media (--screen-from-60) {
+      padding: 0 var(--space-12) var(--space-18);
+    }
+
+    @media (--screen-up-to-60) {
+      padding: 0 var(--space-12) var(--space-8);
+    }
   }
 
   .school-label-facts-mark {
