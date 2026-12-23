@@ -15,21 +15,13 @@ const { label } = Astro.props as Properties;
 <section class="school-label-detail" data-part="label-detail">
   <BackLink href={KITS_PATH} label={copy.text.schoolLabelsNavigationLabel} />
   <div class="school-label-detail-layout">
-    <div class="school-label-detail-contents">
-      <div class="school-label-detail-showcase">
-        <div class="school-label-detail-picture" data-category={label.category}>
-          <EnlargeLabelPicture label={label} />
-        </div>
-        {label.material != null && (
-          <p
-            class="school-label-detail-material"
-            data-part="school-label-material"
-          >
-            <strong>{label.material}</strong>
-            {label.materialUse != null && <span>{label.materialUse}</span>}
-            {label.pictureNote != null && <span>{label.pictureNote}</span>}
-          </p>
-        )}
+    <div
+      class="float school-label-detail-contents"
+      data-part="label-contents"
+      data-tone={label.tone}
+    >
+      <div class="school-label-detail-picture" data-category={label.category}>
+        <EnlargeLabelPicture label={label} />
       </div>
       <SchoolLabelFacts label={label} />
     </div>
@@ -57,14 +49,37 @@ const { label } = Astro.props as Properties;
 
   .school-label-detail-contents {
     @media (--screen-from-60) {
+      background: var(--color-surface);
+      border: 0.125rem solid var(--label-tone);
+      border-radius: var(--radius-18);
       display: flex;
       flex-direction: column;
-      gap: var(--space-16);
+      overflow: hidden;
     }
 
     @media (--screen-up-to-60) {
       display: contents;
     }
+  }
+
+  .school-label-detail-contents[data-tone='green'] {
+    --label-tone: var(--label-tone-green);
+    --label-tone-soft: var(--label-tone-soft-green);
+  }
+
+  .school-label-detail-contents[data-tone='pink'] {
+    --label-tone: var(--label-tone-pink);
+    --label-tone-soft: var(--label-tone-soft-pink);
+  }
+
+  .school-label-detail-contents[data-tone='teal'] {
+    --label-tone: var(--label-tone-teal);
+    --label-tone-soft: var(--label-tone-soft-teal);
+  }
+
+  .school-label-detail-contents[data-tone='yellow'] {
+    --label-tone: var(--label-tone-yellow);
+    --label-tone-soft: var(--label-tone-soft-yellow);
   }
 
   .school-label-detail-layout {
@@ -79,14 +94,6 @@ const { label } = Astro.props as Properties;
       gap: var(--space-14);
       grid-template-columns: minmax(0, 1fr);
     }
-  }
-
-  .school-label-detail-material {
-    display: grid;
-    font-size: var(--font-size-14);
-    line-height: var(--line-height-snug);
-    padding: var(--space-8) var(--space-12);
-    text-align: center;
   }
 
   .school-label-detail-order {
@@ -112,6 +119,13 @@ const { label } = Astro.props as Properties;
     @media (--screen-from-60) {
       min-height: 14rem;
     }
+
+    @media (--screen-up-to-60) {
+      border: 0.125rem solid var(--label-tone);
+      border-radius: var(--radius-18);
+      order: 1;
+      overflow: hidden;
+    }
   }
 
   .school-label-detail-picture:not([data-category='sheet']) {
@@ -123,20 +137,6 @@ const { label } = Astro.props as Properties;
   .school-label-detail-picture[data-category='sheet'] {
     @media (--screen-up-to-60) {
       min-height: min(108vw, 40rem);
-    }
-  }
-
-  .school-label-detail-showcase {
-    background: var(--color-surface);
-    border: 0.125rem solid var(--color-border);
-    border-radius: var(--radius-18);
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    overflow: hidden;
-
-    @media (--screen-up-to-60) {
-      order: 1;
     }
   }
 </style>

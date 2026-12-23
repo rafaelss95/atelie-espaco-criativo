@@ -1,7 +1,8 @@
 ---
+import { Image } from 'astro:assets';
+import giftKeychain from '#assets/gift-keychain.webp';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import ChoicePrice from '#components/ChoicePrice.astro';
-import KeychainIcon from '#components/KeychainIcon.astro';
 import ShowLabelSizes from '#components/ShowLabelSizes.astro';
 import { schoolLabelSize } from '#source/copy.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
@@ -25,11 +26,7 @@ const pricedChoices = listedOptions.flatMap(({ choices }) =>
 );
 const sizes = label.items.filter((item) => isStickerSize(item));
 ---
-<div
-  class="float school-label-facts"
-  data-part="school-label-facts"
-  data-tone={label.tone}
->
+<div class="school-label-facts" data-part="school-label-facts">
   <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
   {sizes.length > 0 && (
     <ul class="school-label-facts-sizes">
@@ -41,13 +38,27 @@ const sizes = label.items.filter((item) => isStickerSize(item));
       ))}
     </ul>
   )}
+  {label.material != null && (
+    <p class="school-label-facts-material" data-part="school-label-material">
+      <strong>{label.material}</strong>
+      {label.materialUse != null && <span>{label.materialUse}</span>}
+      {label.pictureNote != null && <span>{label.pictureNote}</span>}
+    </p>
+  )}
   {details.length > 0 && (
     <ul class="school-label-facts-details">
-      {details.map(({ mark, size, title }) => (
+      {details.map(({ count = 1, mark, size, title }) => (
         <li class="school-label-facts-detail">
           {isKit && (
-            <span aria-hidden="true" class="school-label-facts-gift">
-              <KeychainIcon />
+            <span class="school-label-facts-gift" data-part="label-gifts">
+              {Array.from({ length: count }, () => (
+                <Image
+                  alt=""
+                  class="school-label-facts-keychain"
+                  height={160}
+                  src={giftKeychain}
+                />
+              ))}
             </span>
           )}
           {mark != null && (
@@ -82,17 +93,14 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 </div>
 <style>
   .school-label-facts {
-    background: linear-gradient(
-      var(--label-tone) 2rem,
-      var(--color-surface) 2rem
-    );
-    border: 0.125rem solid var(--label-tone);
-    border-radius: var(--radius-18);
+    background: var(--color-surface);
     min-width: 0;
-    overflow: hidden;
 
     @media (--screen-up-to-60) {
+      border: 0.125rem solid var(--label-tone);
+      border-radius: var(--radius-18);
       order: 3;
+      overflow: hidden;
     }
   }
 
@@ -118,15 +126,9 @@ const sizes = label.items.filter((item) => isStickerSize(item));
   }
 
   .school-label-facts-gift {
-    align-items: center;
-    background: var(--label-tone);
-    border-radius: 50%;
-    color: var(--label-tone-ink);
-    display: inline-flex;
+    display: flex;
     flex: none;
-    height: 2.75rem;
-    justify-content: center;
-    width: 2.75rem;
+    gap: var(--space-4);
   }
 
   .school-label-facts-heading {
@@ -139,6 +141,12 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     line-height: var(--line-height-flat);
     padding: var(--space-10) var(--space-12);
     text-align: center;
+  }
+
+  .school-label-facts-keychain {
+    display: block;
+    height: 4.5rem;
+    width: auto;
   }
 
   .school-label-facts-link {
@@ -165,6 +173,14 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     justify-content: center;
     line-height: var(--line-height-flat);
     width: 1.75rem;
+  }
+
+  .school-label-facts-material {
+    display: grid;
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-snug);
+    padding: var(--space-12) var(--space-12) 0;
+    text-align: center;
   }
 
   .school-label-facts-note {
@@ -199,25 +215,5 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     gap: var(--space-8);
     grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
     padding: var(--space-12) var(--space-12) 0;
-  }
-
-  .school-label-facts[data-tone='green'] {
-    --label-tone: var(--label-tone-green);
-    --label-tone-soft: var(--label-tone-soft-green);
-  }
-
-  .school-label-facts[data-tone='pink'] {
-    --label-tone: var(--label-tone-pink);
-    --label-tone-soft: var(--label-tone-soft-pink);
-  }
-
-  .school-label-facts[data-tone='teal'] {
-    --label-tone: var(--label-tone-teal);
-    --label-tone-soft: var(--label-tone-soft-teal);
-  }
-
-  .school-label-facts[data-tone='yellow'] {
-    --label-tone: var(--label-tone-yellow);
-    --label-tone-soft: var(--label-tone-soft-yellow);
   }
 </style>
