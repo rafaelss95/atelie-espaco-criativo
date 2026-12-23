@@ -29,7 +29,6 @@
   --feedback-stars-color: var(--color-gold-350);
   --hero-seal: #16245c;
   --hero-seal-ink: var(--color-neutral-100);
-  --label-picture-paper: #fffdf8;
   --label-tone-green: #7ed957;
   --label-tone-pink: #ff6fae;
   --label-tone-soft-green: #e4f8da;
@@ -114,6 +113,7 @@
   --lift-distance: -0.1875rem;
   --main-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2));
   --page-gutter: 1.75rem;
+  --paper-grid: linear-gradient(var(--paper-line) 0.09375rem, transparent 0.09375rem) 0 0 / 2.75rem 2.75rem, linear-gradient(90deg, var(--paper-line) 0.09375rem, transparent 0.09375rem) 0 0 / 2.75rem 2.75rem, var(--color-background);
   --radius-about-photo: calc(var(--radius-card) - 0.25rem);
   --radius-card: 1.5rem;
   --reveal-delay: 0ms;
@@ -171,7 +171,6 @@
   --feedback-stars-color: #ffab00;
   --hero-seal: #fff;
   --hero-seal-ink: #16245c;
-  --label-picture-paper: #cccac7;
   --label-tone-green: #71c34e;
   --label-tone-pink: #e8649d;
   --label-tone-soft-green: #b7cdaf;

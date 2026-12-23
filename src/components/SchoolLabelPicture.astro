@@ -35,6 +35,7 @@ type PictureModule = { default: ImageMetadata };
   <Picture
     alt={label.pictureAlt}
     class="school-label-picture"
+    data-category={label.category}
     data-fit={isWhole ? 'whole' : ownFit}
     data-part="school-label-picture"
     fallbackFormat="webp"
@@ -77,5 +78,9 @@ type PictureModule = { default: ImageMetadata };
     max-height: calc(100dvh - 9rem);
     max-width: 100%;
     width: auto;
+  }
+
+  .school-label-picture[data-fit='whole'][data-category='collection'] {
+    background: var(--paper-grid);
   }
 </style>
