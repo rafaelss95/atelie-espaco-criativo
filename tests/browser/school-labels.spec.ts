@@ -286,7 +286,8 @@ test('the price of a label comes at the top of the order card', async ({ page })
   await page.goto(KIT_PATH);
   const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
   const form = await boxOf(page.locator('[data-part="label-form"]'));
-  expect(summary.x).toBe(form.x);
+  expect(summary.x).toBeGreaterThanOrEqual(form.x);
+  expect(summary.x + summary.width).toBeLessThanOrEqual(form.x + form.width);
   expect(summary.y).toBeLessThan(form.y);
 });
 

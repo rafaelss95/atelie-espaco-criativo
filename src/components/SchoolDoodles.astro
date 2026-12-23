@@ -58,7 +58,7 @@
 
     @media (--large-screen) {
       left: 4%;
-      top: 1.875rem;
+      top: 34rem;
       width: 3.5rem;
     }
 
@@ -100,15 +100,22 @@
 
   .school-doodles-drawing[data-drawing='spark-left'] {
     stroke: var(--title-letter-blue);
-    top: var(--space-16);
 
-    @media (--screen-from-45) {
-      left: max(4%, calc(50% - 33.75rem));
+    @media (--screen-45-to-60) {
+      left: 4%;
+      top: var(--space-16);
+      width: 2.625rem;
+    }
+
+    @media (--screen-from-60) {
+      left: 2%;
+      top: 30rem;
       width: 2.625rem;
     }
 
     @media (--small-screen) {
       left: 3%;
+      top: var(--space-16);
       width: 1.875rem;
     }
 
@@ -121,8 +128,13 @@
     stroke: var(--title-letter-yellow);
     top: var(--space-16);
 
-    @media (--screen-from-45) {
-      right: max(4%, calc(50% - 33.75rem));
+    @media (--large-screen) {
+      right: max(4% + 4.5rem, 50% - 33.75rem);
+      width: 2.625rem;
+    }
+
+    @media (--screen-45-to-80) {
+      right: 4%;
       width: 2.625rem;
     }
 

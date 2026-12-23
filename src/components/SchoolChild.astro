@@ -18,9 +18,13 @@ const { picture, side } = Astro.props as Properties;
     position: absolute;
     transform-origin: 50% 100%;
 
-    @media (--screen-from-45) {
+    @media (--screen-45-to-60) {
       bottom: -7rem;
       height: 19.375rem;
+    }
+
+    @media (--screen-from-60) {
+      height: var(--child-height);
     }
 
     @media (--small-screen) {
@@ -56,8 +60,13 @@ const { picture, side } = Astro.props as Properties;
     --child-direction: 1;
     rotate: 20deg;
 
-    @media (--screen-from-45) {
+    @media (--screen-45-to-60) {
       left: min(-1.625rem, 40vw - 25.25rem);
+    }
+
+    @media (--screen-from-60) {
+      left: calc(-0.17 * var(--child-height));
+      top: calc(-0.09 * var(--child-height));
     }
 
     @media (--small-screen) {
@@ -75,8 +84,13 @@ const { picture, side } = Astro.props as Properties;
     --child-direction: -1;
     rotate: -20deg;
 
-    @media (--screen-from-45) {
+    @media (--screen-45-to-60) {
       right: min(-0.625rem, 40vw - 23.75rem);
+    }
+
+    @media (--screen-from-60) {
+      bottom: 1.5rem;
+      right: calc(-0.24 * var(--child-height));
     }
 
     @media (--small-screen) {
@@ -127,27 +141,31 @@ const { picture, side } = Astro.props as Properties;
     10%,
     30% {
       transform: translateX(calc(var(--child-direction) * 0.375rem))
-        rotate(calc(var(--child-direction) * 7deg));
+        rotate(calc(var(--child-direction) * var(--child-sway) * 7deg));
     }
 
     20%,
     40% {
-      transform: rotate(calc(var(--child-direction) * -4deg));
+      transform: rotate(
+        calc(var(--child-direction) * var(--child-sway) * -4deg)
+      );
     }
 
     64%,
     70% {
       transform: translateX(calc(var(--child-direction) * -46%))
-        rotate(calc(var(--child-direction) * -8deg));
+        rotate(calc(var(--child-direction) * var(--child-sway) * -8deg));
     }
 
     82% {
       transform: translateX(calc(var(--child-direction) * 7%))
-        rotate(calc(var(--child-direction) * 6deg));
+        rotate(calc(var(--child-direction) * var(--child-sway) * 6deg));
     }
 
     90% {
-      transform: rotate(calc(var(--child-direction) * -2deg));
+      transform: rotate(
+        calc(var(--child-direction) * var(--child-sway) * -2deg)
+      );
     }
   }
 </style>

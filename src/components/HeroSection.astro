@@ -77,10 +77,16 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-children {
-    position: relative;
-
     @media (--screen-from-45) {
       height: 12.5rem;
+    }
+
+    @media (--screen-from-60) {
+      position: static;
+    }
+
+    @media (--screen-up-to-60) {
+      position: relative;
     }
 
     @media (--small-screen) {
@@ -134,8 +140,12 @@ const kits = schoolLabels.filter(
     border-radius: var(--radius-card);
     flex: none;
 
-    @media (--screen-from-45) {
-      width: min(21vw, 12.875rem);
+    @media (--screen-45-to-60) {
+      width: 21vw;
+    }
+
+    @media (--screen-from-60) {
+      width: var(--kit-width);
     }
 
     @media (--small-screen) {
@@ -165,6 +175,10 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-stage {
+    --child-height: min(1.75 * var(--child-room), 27rem);
+    --child-room: calc(50vw - 2 * var(--kit-width) - 1.6875rem);
+    --child-sway: 0.4;
+    --kit-width: min(17.5vw, 12.875rem);
     left: calc(-1 * var(--main-gutter));
     overflow: hidden;
     padding: var(--space-16) 0 0;
@@ -187,7 +201,6 @@ const kits = schoolLabels.filter(
     font-weight: var(--font-weight-display);
     left: 50%;
     line-height: var(--line-height-flat);
-    position: absolute;
     text-align: center;
     translate: -50%;
     width: min-content;
@@ -196,6 +209,14 @@ const kits = schoolLabels.filter(
     @media (--screen-from-45) {
       font-size: min(3.25rem, 6.4vw);
       top: 3rem;
+    }
+
+    @media (--screen-from-60) {
+      position: relative;
+    }
+
+    @media (--screen-up-to-60) {
+      position: absolute;
     }
 
     @media (--small-screen) {
