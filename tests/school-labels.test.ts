@@ -14,7 +14,7 @@ test('the school labels keep their prices', async () => {
   const prices = labels.map((label) => [label.slug, schoolLabelPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
     'adesivo-de-vinil': 'A partir de R$ 7,00',
-    'cartela-avulsa': 'A partir de R$ 13,50',
+    'cartela-avulsa': 'A partir de R$ 15,00',
     'cartela-avulsa-mista': 'A partir de R$ 13,50',
     chaveiro: 'R$ 8,00',
     'colecao-aluninhos': 'R$ 28,00',
@@ -36,7 +36,7 @@ test('every label crosses out the price it had before', async () => {
   const prices = labels.map((label) => [label.slug, schoolLabelOriginalPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
     'adesivo-de-vinil': 'R$ 7,90',
-    'cartela-avulsa': 'R$ 14,90',
+    'cartela-avulsa': 'R$ 16,50',
     'cartela-avulsa-mista': 'R$ 14,90',
     chaveiro: 'R$ 8,90',
     'colecao-aluninhos': 'R$ 30,90',
@@ -116,5 +116,5 @@ test('the page of a label opens with its first price', async () => {
   const labels = await activeSchoolLabels();
   const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
   expect.assert(sheet != null);
-  expect(firstPrice(sheet)).toBe('R$ 13,50');
+  expect(firstPrice(sheet)).toBe('R$ 15,00');
 });

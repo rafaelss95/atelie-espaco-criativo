@@ -1,5 +1,4 @@
 ---
-import Button from '#components/Button.astro';
 import PlayfulTitle from '#components/PlayfulTitle.astro';
 import SchoolChild from '#components/SchoolChild.astro';
 import SchoolDoodles from '#components/SchoolDoodles.astro';
@@ -7,11 +6,9 @@ import SchoolLabelLink from '#components/SchoolLabelLink.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import schoolBoy from '#assets/school-boy.webp';
 import schoolGirl from '#assets/school-girl.webp';
-import { ButtonKind } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
 import { SchoolChildSide } from '#source/school-child-side.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
-import { LABELS_ID } from '#source/school-label-path.ts';
 import { activeSchoolLabels } from '#source/school-labels.ts';
 import { whatsappSiteOrderHref } from '#source/store.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
@@ -54,14 +51,7 @@ const kits = schoolLabels.filter(
           ></span>
         ))}
       </div>
-      <div class="hero-section-actions">
-        <Button
-          dataKind={ButtonKind.PRIMARY}
-          dataScroll={LABELS_ID}
-          href={`/#${LABELS_ID}`}
-        >
-          {copy.text.schoolLabelsLink}
-        </Button>
+      <div class="hero-section-actions" data-part="hero-actions">
         <WhatsAppButton
           href={whatsappSiteOrderHref()}
           layout={WhatsAppButtonLayoutType.EXPANDED}
@@ -78,16 +68,11 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-actions {
-    display: flex;
-    gap: var(--space-12) var(--space-18);
+    display: grid;
     padding: var(--space-8) var(--space-20) var(--space-26);
 
     @media (--screen-from-45) {
       justify-content: center;
-    }
-
-    @media (--small-screen) {
-      flex-direction: column;
     }
   }
 

@@ -122,7 +122,6 @@ export const copy = {
     schoolLabelThemeLabel: 'Tema',
     schoolLabelThemePlaceholder: 'Ex.: capivara',
     schoolLabelsHeading: 'Etiquetas escolares',
-    schoolLabelsLink: 'Ver etiquetas',
     schoolLabelsNavigationLabel: 'Etiquetas',
     schoolLabelsPill: 'Volta às aulas',
     sheetNotice:

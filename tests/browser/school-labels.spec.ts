@@ -22,11 +22,16 @@ const KIT_NAME = 'Kit 1 - Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
 const THEME_NAME = 'Capivara';
 
-test('the home page leads to the school labels', async ({ page }) => {
+test('the top of the home page offers only the order, in the middle', async ({ page }) => {
   await page.goto('/');
-  const main = page.getByRole('main');
-  await main.getByRole('link', { name: copy.text.schoolLabelsLink }).click();
-  await expect(page.getByRole('heading', { name: copy.text.labelFactsHeading })).toBeInViewport();
+  const actions = page.locator('[data-part="hero-actions"]');
+  const order = actions.getByRole('link');
+  await expect(order).toHaveCount(1);
+  const area = await boxOf(actions);
+  const button = await boxOf(order);
+  const spaceBefore = button.x - area.x;
+  const spaceAfter = area.x + area.width - button.x - button.width;
+  expect(Math.abs(spaceBefore - spaceAfter)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
 test('an address that does not exist opens the home page', async ({ page }) => {
@@ -63,14 +68,14 @@ test('the order and the price of a sheet follow the chosen size and material', a
   await page.goto('/etiquetas/cartela-avulsa');
   const main = page.getByRole('main');
   const summary = page.locator('[data-part="school-label-summary"]');
-  await expect(summary).toContainText('R$ 13,50');
+  await expect(summary).toContainText('R$ 15,00');
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
-  await expect(summary).toContainText('de R$ 25,90');
-  await expect(summary).toContainText('R$ 23,50');
+  await expect(summary).toContainText('de R$ 21,90');
+  await expect(summary).toContainText('R$ 20,00');
   await main.getByRole('radio', { name: '40 unidades' }).check();
-  await expect(summary).toContainText('R$ 23,50');
+  await expect(summary).toContainText('R$ 20,00');
   const message = await quoteMessage(page);
-  expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 23,50'));
+  expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 20,00'));
   expect(message).toContain(schoolLabelQuantity('40 unidades, tamanho P'));
 });
 
