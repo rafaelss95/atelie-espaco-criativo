@@ -11,7 +11,7 @@ export const store = {
   email: 'milenefontes2001@icloud.com',
   instagram: { handle: 'atelieespacocriativo__' },
   name: 'Ateliê Espaço Criativo',
-  ownerAgeInYears: 25,
+  ownerBirthDate: '2001-02-04',
   pickup: { closes: '18:30', days: 'segunda a sexta', opens: '09:00' },
   productionTime: '3 dias úteis',
   whatsapp: { number: '5579999211250' },

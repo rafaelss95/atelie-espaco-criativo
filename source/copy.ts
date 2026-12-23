@@ -15,7 +15,9 @@ export const copy = {
     aboutMileneImageAlt: 'Milene, do Ateliê Espaço Criativo, segurando uma lembrança com flores',
     aboutUsHeading: 'Nossa história',
     aboutUsNavigationLabel: 'Nossa história',
-    aboutUsStoryGreeting: `Deixe eu me apresentar. Muito prazer, eu me chamo Milene, tenho ${String(store.ownerAgeInYears)} anos e sou natural de Aracaju/SE. Cidade que cresci e escolhi trilhar minha carreira de artesã e empreendedora. Criei o Ateliê Espaço Criativo com um propósito especial: transformar sonhos em papel e eternizar momentos únicos.`,
+    aboutUsStoryGreeting: 'Deixe eu me apresentar. Muito prazer, eu me chamo Milene, tenho',
+    aboutUsStoryGreetingAfterAge:
+      'anos e sou natural de Aracaju/SE. Cidade que cresci e escolhi trilhar minha carreira de artesã e empreendedora. Criei o Ateliê Espaço Criativo com um propósito especial: transformar sonhos em papel e eternizar momentos únicos.',
     aboutUsStoryHeading: 'Quem sou eu?',
     aboutUsStorySignature: 'Com amor, Milene',
     aboutUsStoryWelcome:

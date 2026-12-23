@@ -8,6 +8,7 @@ import StoryBookIcon from '#components/StoryBookIcon.astro';
 import owner from '#assets/owner.png';
 import { CardVariant } from '#source/card.ts';
 import { copy } from '#source/copy.ts';
+import { ownerAgeInYears } from '#source/owner-age.ts';
 ---
 <Section id="nossa-historia">
   <Card variant={CardVariant.ABOUT}>
@@ -27,7 +28,11 @@ import { copy } from '#source/copy.ts';
           icon={StoryBookIcon}
           label={copy.text.aboutUsHeading}
         />
-        <p>{copy.text.aboutUsStoryGreeting}</p>
+        <p>
+          {copy.text.aboutUsStoryGreeting}{' '}
+          <span data-part="owner-age">{ownerAgeInYears(new Date())}</span>{' '}
+          {copy.text.aboutUsStoryGreetingAfterAge}
+        </p>
         <p>{copy.text.aboutUsStoryWelcome}</p>
         <p class="about-section-signature">
           {copy.text.aboutUsStorySignature}

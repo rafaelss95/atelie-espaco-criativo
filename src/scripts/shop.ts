@@ -18,6 +18,7 @@ import { startReveal } from '#shop/shop-reveal.ts';
 import { createShopState, shopElements } from '#shop/shop-state.ts';
 import { startTheme } from '#shop/shop-theme.ts';
 import { startPageTooltip } from '#shop/shop-tooltips.ts';
+import { ownerAgeInYears } from '#source/owner-age.ts';
 
 let bootedBody: HTMLElement | null = null;
 let session: AbortController | null = null;
@@ -45,6 +46,10 @@ function startPage(signal: AbortSignal): void {
   const year = findPart('year', HTMLElement);
   if (year != null) {
     year.textContent = String(new Date().getFullYear());
+  }
+  const ownerAge = findPart('owner-age', HTMLElement);
+  if (ownerAge != null) {
+    ownerAge.textContent = String(ownerAgeInYears(new Date()));
   }
   for (const start of [
     startPageTooltip,
