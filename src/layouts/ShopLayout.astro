@@ -3,7 +3,12 @@ import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import PageTooltip from '#components/PageTooltip.astro';
 import { FIRST_PAINT_SCRIPT } from '#scripts/storage.ts';
-import { SHARE_IMAGE_URL, siteUrl, shop, shopJsonLd } from '#source/shop.ts';
+import {
+  SHARE_IMAGE_URL,
+  siteUrl,
+  shop,
+  shopJsonLinkedData,
+} from '#source/shop.ts';
 import '#styles/reset.css';
 import '#styles/scale.css';
 import '#styles/tokens.css';
@@ -54,7 +59,7 @@ const imageHref = image.length > 0 ? image : SHARE_IMAGE_URL;
     <link href="/assets/favicon.png" rel="icon" sizes="192x192" />
     <script
       is:inline
-      set:html={JSON.stringify(shopJsonLd())}
+      set:html={JSON.stringify(shopJsonLinkedData())}
       type="application/ld+json"
     ></script>
     <script is:inline set:html={FIRST_PAINT_SCRIPT}></script>

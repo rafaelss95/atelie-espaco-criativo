@@ -7,7 +7,7 @@ import {
   SITE_ADDRESS,
   siteUrl,
   shop,
-  shopJsonLd,
+  shopJsonLinkedData,
   whatsappSiteOrderHref,
   whatsappSiteQuestionHref,
   whatsappMeHref,
@@ -25,17 +25,19 @@ test('leaves out the text of a WhatsApp link without a message', () => {
   expect(whatsappMeHref('')).toBe(whatsappMeHref());
 });
 
-test('emits Shop JSON-LD without ratings', () => {
-  const jsonLd = shopJsonLd();
-  const raw = JSON.stringify(jsonLd);
-  expect(jsonLd['@type']).toBe('Store');
-  expect(jsonLd.address).toMatchObject({ addressCountry: 'BR', postalCode: '49025-620' });
-  expect(jsonLd.openingHoursSpecification).toMatchObject([{ closes: '18:30', opens: '09:00' }]);
-  expect(jsonLd.name).toBe(shop.name);
-  expect(jsonLd.sameAs).toEqual([INSTAGRAM_URL]);
+test('emits shop linked data without ratings', () => {
+  const jsonLinkedData = shopJsonLinkedData();
+  const raw = JSON.stringify(jsonLinkedData);
+  expect(jsonLinkedData['@type']).toBe('Store');
+  expect(jsonLinkedData.address).toMatchObject({ addressCountry: 'BR', postalCode: '49025-620' });
+  expect(jsonLinkedData.openingHoursSpecification).toMatchObject([
+    { closes: '18:30', opens: '09:00' },
+  ]);
+  expect(jsonLinkedData.name).toBe(shop.name);
+  expect(jsonLinkedData.sameAs).toEqual([INSTAGRAM_URL]);
   expect(raw).not.toContain('review');
   expect(raw).not.toContain('aggregateRating');
-  expect(jsonLd).not.toHaveProperty('url');
+  expect(jsonLinkedData).not.toHaveProperty('url');
 });
 
 test('tells where and when a pickup happens', () => {
