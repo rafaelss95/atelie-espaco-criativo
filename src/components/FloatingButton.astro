@@ -74,7 +74,10 @@ const Tag = isLink ? 'a' : 'button';
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: scale var(--duration-110) ease;
+      transition:
+        opacity var(--duration-250) ease,
+        scale var(--duration-110) ease,
+        visibility var(--duration-250) ease;
     }
   }
 
@@ -164,6 +167,11 @@ const Tag = isLink ? 'a' : 'button';
 
   .floating-button:not([data-kind='whatsapp'], [hidden]) {
     display: flex;
+  }
+
+  .floating-button[data-away] {
+    opacity: 0;
+    visibility: hidden;
   }
 
   .floating-button[data-kind='secondary'] {

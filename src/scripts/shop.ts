@@ -3,6 +3,7 @@ import { startChosenPrice } from '#shop/shop-chosen-price.ts';
 import { findPart } from '#shop/shop-elements.ts';
 import { startFaq } from '#shop/shop-faq.ts';
 import { hydrateFeedbacks } from '#shop/shop-feedbacks.ts';
+import { startFloatingChat } from '#shop/shop-floating-chat.ts';
 import { startFloats } from '#shop/shop-floats.ts';
 import { startKitCarousel } from '#shop/shop-kit-carousel.ts';
 import { startNavigation } from '#shop/shop-navigation.ts';
@@ -45,6 +46,7 @@ function startPage(signal: AbortSignal): void {
     startProcess,
     startOrderLinks,
     startChosenPrice,
+    startFloatingChat,
     startFloats,
     startFaq,
     startKitCarousel,

@@ -98,6 +98,17 @@ test('the top button goes back to the start of the page', async ({ page }, infor
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
 });
 
+test('the floating WhatsApp leaves while the questions show their own button @mouse', async ({
+  page,
+}) => {
+  const chat = floatingChat(page);
+  const ask = page.getByRole('link', { name: copy.text.faqAskLabel });
+  await ask.scrollIntoViewIfNeeded();
+  await expect(chat).toBeHidden();
+  await page.getByRole('heading', { level: 1 }).scrollIntoViewIfNeeded();
+  await expect(chat).toBeVisible();
+});
+
 test('WhatsApp opens without moving its icon or its box @mouse', async ({ page }) => {
   const chat = floatingChat(page);
   const icon = chat.locator('svg');
@@ -186,6 +197,8 @@ function topButton(page: Page): Locator {
 }
 
 async function showTopButton(page: Page): Promise<void> {
-  await page.getByRole('heading', { name: copy.text.faqSectionHeading }).scrollIntoViewIfNeeded();
+  await page
+    .getByRole('heading', { name: copy.text.feedbacksSectionHeading })
+    .scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: copy.text.backToTopAriaLabel })).toBeVisible();
 }
