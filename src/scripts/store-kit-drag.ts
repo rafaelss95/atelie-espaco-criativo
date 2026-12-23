@@ -1,4 +1,4 @@
-import type { KitRing } from '#shop/shop-kit-ring.ts';
+import type { KitRing } from '#store/store-kit-ring.ts';
 
 const DRAG_START_IN_PIXELS = 6;
 const SAMPLE_IN_MILLISECONDS = 90;

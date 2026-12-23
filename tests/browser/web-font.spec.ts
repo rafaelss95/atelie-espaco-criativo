@@ -21,7 +21,7 @@ for (const path of ['/', '/etiquetas/kit-basico']) {
     for (const font of heldFonts) {
       await font.continue();
     }
-    await expect.poll(() => hasShopFont(page)).toBe(true);
+    await expect.poll(() => hasStoreFont(page)).toBe(true);
     const after = await placesOf(parts);
     for (const [index, place] of after.entries()) {
       expect(Math.abs(place - (before[index] ?? 0))).toBeLessThan(EDGE_IN_PIXELS);
@@ -29,7 +29,7 @@ for (const path of ['/', '/etiquetas/kit-basico']) {
   });
 }
 
-function hasShopFont(page: Page): Promise<boolean> {
+function hasStoreFont(page: Page): Promise<boolean> {
   return page.evaluate(() => {
     const [family] = getComputedStyle(document.body).fontFamily.split(',');
     return [...document.fonts].some((face) => face.family === family && face.status === 'loaded');

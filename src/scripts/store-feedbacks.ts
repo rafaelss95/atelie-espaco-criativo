@@ -1,12 +1,12 @@
-import type { Shop } from '#shop/shop-state.ts';
 import type { FeedbackRecord } from '#source/feedback-repository.ts';
-import { cloneTemplate, findPart } from '#shop/shop-elements.ts';
-import { startMarquee } from '#shop/shop-marquee.ts';
+import type { Store } from '#store/store-state.ts';
 import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy.ts';
 import { getFeedbacks, MAXIMUM_RATING } from '#source/feedback-repository.ts';
 import { parseSamples, withSamples } from '#source/sample-feedbacks.ts';
+import { cloneTemplate, findPart } from '#store/store-elements.ts';
+import { startMarquee } from '#store/store-marquee.ts';
 
-export async function hydrateFeedbacks(shop: Shop): Promise<void> {
+export async function hydrateFeedbacks(store: Store): Promise<void> {
   const carousel = findPart('feedback-carousel', HTMLElement);
   const track = findPart('feedback-track', HTMLElement);
   if (carousel == null || track == null) {
@@ -18,7 +18,7 @@ export async function hydrateFeedbacks(shop: Shop): Promise<void> {
     carousel.closest('section')?.remove();
     return;
   }
-  startMarquee(shop, { cards, frame: carousel, track });
+  startMarquee(store, { cards, frame: carousel, track });
 }
 
 function cardsOf(feedbacks: ReadonlyArray<FeedbackRecord>): HTMLElement[] {

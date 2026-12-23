@@ -1,8 +1,8 @@
-import type { GestureWeights } from '#shop/shop-child-poses.ts';
-import type { SceneManner } from '#shop/shop-child-scene.ts';
-import type { Shop } from '#shop/shop-state.ts';
-import { playScene, whileMotionIsWelcome } from '#shop/shop-child-scene.ts';
-import { findPart, findParts } from '#shop/shop-elements.ts';
+import type { GestureWeights } from '#store/store-child-poses.ts';
+import type { SceneManner } from '#store/store-child-scene.ts';
+import type { Store } from '#store/store-state.ts';
+import { playScene, whileMotionIsWelcome } from '#store/store-child-scene.ts';
+import { findPart, findParts } from '#store/store-elements.ts';
 
 const weights: GestureWeights = {
   brows: 1,
@@ -30,12 +30,12 @@ const pairManner: SceneManner = {
   weights,
 };
 
-export function startFaqChildren(shop: Shop): void {
+export function startFaqChildren(store: Store): void {
   const pair = findPart('faq-children', HTMLElement);
   if (pair == null) {
     return;
   }
-  whileMotionIsWelcome(shop, (signal) => {
+  whileMotionIsWelcome(store, (signal) => {
     enliven(pair, signal);
     playScene({ manner: pairManner, signal, stage: pair });
     for (const item of findParts('faq-item', HTMLDetailsElement)) {

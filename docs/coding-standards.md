@@ -2,7 +2,7 @@
 
 These rules apply to every change in this repository. They are the rules no tool checks, so a reviewer looks for them by hand. The rules that tools enforce are linked under [Automatic rules](#automatic-rules).
 
-The [coding standards of the toolkit](https://github.com/rafaelss95/toolkit/blob/main/docs/coding-standards.md) apply here as well. This file adds the rules of the shop.
+The [coding standards of the toolkit](https://github.com/rafaelss95/toolkit/blob/main/docs/coding-standards.md) apply here as well. This file adds the rules of the store.
 
 ## Copy
 
@@ -12,13 +12,13 @@ Store-managed content such as feedback, label texts, and prices comes from the m
 
 ## Style sheets
 
-Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.
+Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the store, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.
 
-## Shop
+## Store
 
 Name files, folders, and images in English. Keep the route files in `src/pages` in Portuguese.
 
-Do not use a retired Pages host. The WhatsApp number and every address of the shop live in `source/store.ts`. The official address of the site is `SITE_ADDRESS`, and nothing else repeats it.
+Do not use a retired Pages host. The WhatsApp number and every address of the store live in `source/store.ts`. The official address of the site is `SITE_ADDRESS`, and nothing else repeats it.
 
 Do not keep draft experiments in the repository.
 

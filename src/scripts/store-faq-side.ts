@@ -1,4 +1,4 @@
-import { findPart, pixelLength } from '#shop/shop-elements.ts';
+import { findPart, pixelLength } from '#store/store-elements.ts';
 
 export function findStillSide(): HTMLElement | null {
   const side = findPart('faq-side', HTMLElement);

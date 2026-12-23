@@ -1,11 +1,11 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { prefersReducedMotion } from '#shop/shop-elements.ts';
+import type { Store } from '#store/store-state.ts';
+import { prefersReducedMotion } from '#store/store-elements.ts';
 
 const REVEAL_ROOT_MARGIN = '0px 0px -8% 0px';
 const REVEAL_STEP_IN_MILLISECONDS = 90;
 const REVEAL_STEP_LIMIT_IN_MILLISECONDS = 450;
 
-export function startReveal(shop: Shop): void {
+export function startReveal(store: Store): void {
   const sections = findAll('[data-animate]:not([data-reveal-item])');
   const items = findAll('[data-reveal-item]');
   if (prefersReducedMotion() || !('IntersectionObserver' in globalThis)) {
@@ -31,7 +31,7 @@ export function startReveal(shop: Shop): void {
   for (const element of elements) {
     observer.observe(element);
   }
-  shop.signal.addEventListener('abort', () => {
+  store.signal.addEventListener('abort', () => {
     for (const element of elements) {
       observer.unobserve(element);
     }

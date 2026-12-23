@@ -2,7 +2,7 @@
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import PageTooltip from '#components/PageTooltip.astro';
-import { firstPaintScript } from '#shop/shop-storage.ts';
+import { firstPaintScript } from '#store/store-storage.ts';
 import { shareImageUrl, siteUrl, store, storeJsonLd } from '#source/store.ts';
 import '#styles/reset.css';
 import '#styles/scale.css';
@@ -12,7 +12,7 @@ import '#styles/icon.css';
 import '#styles/motion.css';
 import '#styles/float-field.css';
 
-type ShopDocumentProperties = {
+type StoreDocumentProperties = {
   canonical: string;
   clientScript: boolean;
   description: string;
@@ -22,7 +22,7 @@ type ShopDocumentProperties = {
 };
 
 const { canonical, clientScript, description, image, robots, title } =
-  Astro.props as ShopDocumentProperties;
+  Astro.props as StoreDocumentProperties;
 const canonicalHref = canonical.length > 0 ? canonical : siteUrl('/');
 const imageHref = image.length > 0 ? image : shareImageUrl;
 ---
@@ -59,9 +59,9 @@ const imageHref = image.length > 0 ? image : shareImageUrl;
     ></script>
     <script is:inline set:html={firstPaintScript}></script>
   </head>
-  <body data-shop={clientScript ? 'true' : 'false'}>
+  <body data-store={clientScript ? 'true' : 'false'}>
     <slot />
     <PageTooltip />
-    <script src="../scripts/shop.ts"></script>
+    <script src="../scripts/store.ts"></script>
   </body>
 </html>

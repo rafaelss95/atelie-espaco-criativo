@@ -1,7 +1,7 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { fieldValue, findPart, findParts } from '#shop/shop-elements.ts';
+import type { Store } from '#store/store-state.ts';
+import { fieldValue, findPart, findParts } from '#store/store-elements.ts';
 
-export function startLabelSize({ signal }: Shop): void {
+export function startLabelSize({ signal }: Store): void {
   const choice = findPart('label-size-choice', HTMLElement);
   if (choice == null) {
     return;

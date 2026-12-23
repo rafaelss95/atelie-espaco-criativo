@@ -1,4 +1,4 @@
-import { findPart } from '#shop/shop-elements.ts';
+import { findPart } from '#store/store-elements.ts';
 
 export function startOverlayPicture(overlay: HTMLElement, signal: AbortSignal): void {
   const frame = findPart('picture-frame', HTMLElement, overlay);

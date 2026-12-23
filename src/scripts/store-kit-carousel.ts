@@ -1,9 +1,9 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { findPart } from '#shop/shop-elements.ts';
-import { startKitDrag } from '#shop/shop-kit-drag.ts';
-import { KitRing } from '#shop/shop-kit-ring.ts';
-import { isReturningHome } from '#shop/shop-return.ts';
-import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
+import type { Store } from '#store/store-state.ts';
+import { findPart } from '#store/store-elements.ts';
+import { startKitDrag } from '#store/store-kit-drag.ts';
+import { KitRing } from '#store/store-kit-ring.ts';
+import { isReturningHome } from '#store/store-return.ts';
+import { readStored, StorageKind, writeStored } from '#store/store-storage.ts';
 
 const CHECK_IN_MILLISECONDS = 250;
 const FIRST_REST_IN_MILLISECONDS = 1000;
@@ -11,7 +11,7 @@ const PLACE_STORAGE_KEY = 'home-kit';
 const POINTER_QUERY = '(hover: hover)';
 const REST_IN_MILLISECONDS = 2200;
 
-export function startKitCarousel({ signal }: Shop): void {
+export function startKitCarousel({ signal }: Store): void {
   const carousel = findPart('kit-carousel', HTMLElement);
   const track = findPart('kit-track', HTMLElement);
   if (carousel == null || track == null) {

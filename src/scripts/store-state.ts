@@ -1,6 +1,6 @@
-import { requiredPart } from '#shop/shop-elements.ts';
+import { requiredPart } from '#store/store-elements.ts';
 
-export function createShopState(): ShopState {
+export function createStoreState(): StoreState {
   return {
     isFaqMoving: false,
     isFooterHeld: false,
@@ -9,15 +9,15 @@ export function createShopState(): ShopState {
   };
 }
 
-export function shopElements(): ShopElements {
+export function storeElements(): StoreElements {
   return { pageTooltip: requiredPart('page-tooltip', HTMLElement) };
 }
 
-export type Shop = { elements: ShopElements; signal: AbortSignal; state: ShopState };
+export type Store = { elements: StoreElements; signal: AbortSignal; state: StoreState };
 
-type ShopElements = { pageTooltip: HTMLElement };
+type StoreElements = { pageTooltip: HTMLElement };
 
-type ShopState = {
+type StoreState = {
   isFaqMoving: boolean;
   isFooterHeld: boolean;
   isHeaderNavigationScrolling: boolean;

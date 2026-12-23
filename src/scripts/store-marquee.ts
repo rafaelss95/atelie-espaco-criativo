@@ -1,4 +1,4 @@
-import type { Shop } from '#shop/shop-state.ts';
+import type { Store } from '#store/store-state.ts';
 
 const CARD_IN_MILLISECONDS = 4500;
 const COPIES_PER_CARD = 2;
@@ -61,7 +61,7 @@ class Marquee {
   }
 }
 
-export function startMarquee({ signal }: Shop, parts: MarqueeParts): void {
+export function startMarquee({ signal }: Store, parts: MarqueeParts): void {
   const { frame } = parts;
   const marquee = new Marquee(parts);
   const steps = new Map([

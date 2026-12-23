@@ -1,5 +1,5 @@
-import type { GestureName, GestureWeights, Pose, Range, Step } from '#shop/shop-child-poses.ts';
-import { between, draw, isLucky, restPose, SMOOTH, toFrame } from '#shop/shop-child-poses.ts';
+import type { GestureName, GestureWeights, Pose, Range, Step } from '#store/store-child-poses.ts';
+import { between, draw, isLucky, restPose, SMOOTH, toFrame } from '#store/store-child-poses.ts';
 
 const blink = {
   closed: { height: 0.08 },

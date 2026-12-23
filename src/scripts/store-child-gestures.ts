@@ -1,6 +1,6 @@
-import type { GestureName, Range } from '#shop/shop-child-poses.ts';
-import type { SchoolChild } from '#shop/shop-child.ts';
-import { between, isLucky, randomDirection } from '#shop/shop-child-poses.ts';
+import type { GestureName, Range } from '#store/store-child-poses.ts';
+import type { SchoolChild } from '#store/store-child.ts';
+import { between, isLucky, randomDirection } from '#store/store-child-poses.ts';
 
 const HALF = 0.5;
 const energyRange: Range = { high: 1.15, low: 0.8 };

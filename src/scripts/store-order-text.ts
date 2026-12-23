@@ -1,5 +1,4 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { fieldValue, findPart, findParts } from '#shop/shop-elements.ts';
+import type { Store } from '#store/store-state.ts';
 import {
   labelOrderGreeting,
   labelOrderLink,
@@ -12,8 +11,9 @@ import {
   schoolLabelTheme,
 } from '#source/copy.ts';
 import { whatsappMeHref, whatsappSiteOrderHref } from '#source/store.ts';
+import { fieldValue, findPart, findParts } from '#store/store-elements.ts';
 
-export function startOrderLinks({ signal }: Shop): void {
+export function startOrderLinks({ signal }: Store): void {
   const detail = findPart('label-detail', HTMLElement);
   if (detail == null) {
     return;

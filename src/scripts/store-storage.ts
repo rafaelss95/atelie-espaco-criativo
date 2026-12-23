@@ -21,7 +21,7 @@ export function writeStored(kind: StorageKind, key: string, value: string | null
     }
     storageOf(kind).setItem(key, value);
   } catch {
-    // The browser blocks storage in private windows, and the shop works without it.
+    // The browser blocks storage in private windows, and the store works without it.
   }
 }
 

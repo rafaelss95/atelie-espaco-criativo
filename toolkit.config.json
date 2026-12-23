@@ -1,5 +1,5 @@
 {
-  "browserStorageFile": "src/scripts/shop-storage.ts",
+  "browserStorageFile": "src/scripts/store-storage.ts",
   "pages": [
     {
       "kilobyteBudgets": { "image": 300, "script": 60, "total": 500 },

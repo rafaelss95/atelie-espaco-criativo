@@ -9,13 +9,13 @@ import AboutSection from '#components/AboutSection.astro';
 import HeroSection from '#components/HeroSection.astro';
 import FaqSection from '#components/FaqSection.astro';
 import ToTopButton from '#components/ToTopButton.astro';
-import ShopLayout from '#layouts/ShopLayout.astro';
+import StoreLayout from '#layouts/StoreLayout.astro';
 import LabelFactsSection from '#components/LabelFactsSection.astro';
 import LabelSizesSection from '#components/LabelSizesSection.astro';
 import SchoolLabelGroups from '#components/SchoolLabelGroups.astro';
 import { copy } from '#source/copy.ts';
 ---
-<ShopLayout
+<StoreLayout
   canonical={copy.pages.home.canonical}
   clientScript={true}
   description={copy.pages.home.description}
@@ -44,4 +44,4 @@ import { copy } from '#source/copy.ts';
   <Footer />
   <MobileFloatChrome />
   <ToTopButton />
-</ShopLayout>
+</StoreLayout>

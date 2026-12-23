@@ -7,7 +7,7 @@ import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
 const KIT_CARD_NAME = 'Kit Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
 
-test('the pages stay free of errors through the shop @safari', async ({ page }) => {
+test('the pages stay free of errors through the store @safari', async ({ page }) => {
   const problems = watchProblems(page);
   await page.goto('/');
   await expect(page.getByRole('main')).toBeVisible();
@@ -24,7 +24,7 @@ test('the label page stays free of errors on a direct visit', async ({ page }) =
   expect(problems).toEqual([]);
 });
 
-test('a cart saved by the earlier shop causes no error', async ({ page }) => {
+test('a cart saved by the earlier store causes no error', async ({ page }) => {
   const problems = watchProblems(page);
   await page.addInitScript(() => {
     localStorage.setItem('atelie-cart', '[{"id":"tubete","quantity":20}]');
@@ -32,7 +32,7 @@ test('a cart saved by the earlier shop causes no error', async ({ page }) => {
   });
   for (const path of ['/', KIT_PATH]) {
     await page.goto(path);
-    await expect(page.locator('body')).toHaveAttribute('data-shop-ready', 'true');
+    await expect(page.locator('body')).toHaveAttribute('data-store-ready', 'true');
   }
   expect(problems).toEqual([]);
 });

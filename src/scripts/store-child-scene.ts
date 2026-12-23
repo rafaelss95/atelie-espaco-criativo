@@ -1,8 +1,8 @@
-import type { GestureWeights, Range } from '#shop/shop-child-poses.ts';
-import type { Shop } from '#shop/shop-state.ts';
-import { gestures } from '#shop/shop-child-gestures.ts';
-import { SchoolChild } from '#shop/shop-child.ts';
-import { findParts } from '#shop/shop-elements.ts';
+import type { GestureWeights, Range } from '#store/store-child-poses.ts';
+import type { Store } from '#store/store-state.ts';
+import { gestures } from '#store/store-child-gestures.ts';
+import { SchoolChild } from '#store/store-child.ts';
+import { findParts } from '#store/store-elements.ts';
 
 const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 
@@ -39,17 +39,17 @@ export function playScene(scene: Scene): void {
   }
 }
 
-export function whileMotionIsWelcome(shop: Shop, start: (signal: AbortSignal) => void): void {
+export function whileMotionIsWelcome(store: Store, start: (signal: AbortSignal) => void): void {
   const motion = globalThis.matchMedia(MOTION_QUERY);
   let run = new AbortController();
   const restart = (): void => {
     run.abort();
     run = new AbortController();
     if (motion.matches) {
-      start(AbortSignal.any([run.signal, shop.signal]));
+      start(AbortSignal.any([run.signal, store.signal]));
     }
   };
-  motion.addEventListener('change', restart, { signal: shop.signal });
+  motion.addEventListener('change', restart, { signal: store.signal });
   restart();
 }
 

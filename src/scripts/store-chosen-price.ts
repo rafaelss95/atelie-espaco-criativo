@@ -1,7 +1,7 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { findPart } from '#shop/shop-elements.ts';
+import type { Store } from '#store/store-state.ts';
+import { findPart } from '#store/store-elements.ts';
 
-export function startChosenPrice({ signal }: Shop): void {
+export function startChosenPrice({ signal }: Store): void {
   const form = findPart('label-form', HTMLFormElement);
   form?.addEventListener(
     'change',

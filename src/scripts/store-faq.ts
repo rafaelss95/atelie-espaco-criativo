@@ -1,21 +1,21 @@
-import type { Shop } from '#shop/shop-state.ts';
+import type { Store } from '#store/store-state.ts';
 import {
   findPart,
   findParts,
   pixelLength,
   prefersReducedMotion,
   restartAnimation,
-} from '#shop/shop-elements.ts';
-import { holdPage, releaseSpaceOnScroll } from '#shop/shop-faq-hold.ts';
+} from '#store/store-elements.ts';
+import { holdPage, releaseSpaceOnScroll } from '#store/store-faq-hold.ts';
 
 const CLOSE_IN_MILLISECONDS = 220;
 const EASE_OUT_SOFT = 'cubic-bezier(0.16, 1, 0.3, 1)';
 const OPEN_IN_MILLISECONDS = 280;
 
-export function startFaq(shop: Shop): void {
+export function startFaq(store: Store): void {
   const children = findPart('faq-children', HTMLElement);
   const items = findParts('faq-item', HTMLDetailsElement);
-  releaseSpaceOnScroll(shop);
+  releaseSpaceOnScroll(store);
   for (const item of items) {
     const summary = item.querySelector('summary');
     const answer = findPart('faq-answer', HTMLElement, item);
@@ -27,7 +27,7 @@ export function startFaq(shop: Shop): void {
       (event) => {
         event.preventDefault();
         const isOpening = !Object.hasOwn(item.dataset, 'expanded');
-        const follow = holdPage(shop, summary, items);
+        const follow = holdPage(store, summary, items);
         const openItems = items.filter((other) => Object.hasOwn(other.dataset, 'expanded'));
         for (const other of isOpening ? openItems : []) {
           toggleItem(other, false);
@@ -38,7 +38,7 @@ export function startFaq(shop: Shop): void {
           restartAnimation(children, 'data-looking');
         }
       },
-      { signal: shop.signal },
+      { signal: store.signal },
     );
     item.toggleAttribute('data-expanded', item.open);
   }

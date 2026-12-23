@@ -1,5 +1,5 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { prefersReducedMotion, isHidden } from '#shop/shop-elements.ts';
+import type { Store } from '#store/store-state.ts';
+import { prefersReducedMotion, isHidden } from '#store/store-elements.ts';
 
 const HALF = 0.5;
 const fallbackTooltipSizeInPixels = { height: 28, width: 120 };
@@ -17,10 +17,10 @@ enum TooltipPosition {
   TOP = 'top',
 }
 
-function hidePageTooltip(shop: Shop): void {
-  const { state } = shop;
+function hidePageTooltip(store: Store): void {
+  const { state } = store;
   state.tooltipHost = null;
-  hideTooltipElement(shop.elements.pageTooltip);
+  hideTooltipElement(store.elements.pageTooltip);
 }
 
 function hideTooltipElement(element: HTMLElement): void {
@@ -61,27 +61,27 @@ function showTooltipElement(element: HTMLElement): void {
   });
 }
 
-export function startPageTooltip(shop: Shop): void {
-  const { signal } = shop;
+export function startPageTooltip(store: Store): void {
+  const { signal } = store;
   document.addEventListener(
     'pointerover',
     (event) => {
-      enterHost(shop, event);
+      enterHost(store, event);
     },
     { signal },
   );
   document.addEventListener(
     'pointerout',
     (event) => {
-      leaveHost(shop, event);
+      leaveHost(store, event);
     },
     { signal },
   );
   document.addEventListener(
     'focusout',
     (event) => {
-      if (tooltipHost(event.target) === shop.state.tooltipHost) {
-        hidePageTooltip(shop);
+      if (tooltipHost(event.target) === store.state.tooltipHost) {
+        hidePageTooltip(store);
       }
     },
     { signal },
@@ -94,21 +94,21 @@ export function startPageTooltip(shop: Shop): void {
         return;
       }
       host.toggleAttribute('data-tooltip-quiet', true);
-      hidePageTooltip(shop);
+      hidePageTooltip(store);
     },
     { signal },
   );
   globalThis.addEventListener(
     'scroll',
     () => {
-      placePageTooltip(shop);
+      placePageTooltip(store);
     },
     { capture: true, passive: true, signal },
   );
 }
 
-function enterHost(shop: Shop, event: PointerEvent): void {
-  const { state } = shop;
+function enterHost(store: Store, event: PointerEvent): void {
+  const { state } = store;
   const host = tooltipHost(event.target);
   if (host == null) {
     return;
@@ -118,7 +118,7 @@ function enterHost(shop: Shop, event: PointerEvent): void {
     return;
   }
   const text = host.dataset.tooltip ?? '';
-  const { pageTooltip } = shop.elements;
+  const { pageTooltip } = store.elements;
   if (text.length === 0) {
     return;
   }
@@ -126,14 +126,14 @@ function enterHost(shop: Shop, event: PointerEvent): void {
     globalThis.clearTimeout(hideTimers.get(pageTooltip));
     pageTooltip.hidden = false;
     pageTooltip.toggleAttribute('data-in', true);
-    placePageTooltip(shop);
+    placePageTooltip(store);
     return;
   }
   state.tooltipHost = host;
   layerOf(host).append(pageTooltip);
   pageTooltip.textContent = text;
   pageTooltip.hidden = false;
-  placePageTooltip(shop);
+  placePageTooltip(store);
   showTooltipElement(pageTooltip);
 }
 
@@ -141,20 +141,20 @@ function layerOf(host: HTMLElement): HTMLElement {
   return host.closest('dialog') ?? document.body;
 }
 
-function leaveHost(shop: Shop, event: PointerEvent): void {
+function leaveHost(store: Store, event: PointerEvent): void {
   const host = tooltipHost(event.target);
-  if (host == null || host !== shop.state.tooltipHost) {
+  if (host == null || host !== store.state.tooltipHost) {
     return;
   }
   if (event.relatedTarget instanceof Node && host.contains(event.relatedTarget)) {
     return;
   }
-  hidePageTooltip(shop);
+  hidePageTooltip(store);
 }
 
-function placePageTooltip(shop: Shop): void {
-  const { pageTooltip } = shop.elements;
-  const host = shop.state.tooltipHost;
+function placePageTooltip(store: Store): void {
+  const { pageTooltip } = store.elements;
+  const host = store.state.tooltipHost;
   if (host == null || isHidden(pageTooltip)) {
     return;
   }

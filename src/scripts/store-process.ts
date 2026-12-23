@@ -1,9 +1,9 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { findPart } from '#shop/shop-elements.ts';
+import type { Store } from '#store/store-state.ts';
+import { findPart } from '#store/store-elements.ts';
 
 const START_RATIO = 0.35;
 
-export function startProcess({ signal }: Shop): void {
+export function startProcess({ signal }: Store): void {
   const steps = findPart('process-steps', HTMLElement);
   if (steps == null) {
     return;

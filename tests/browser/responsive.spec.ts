@@ -111,7 +111,7 @@ for (const theme of Object.values(ThemeName)) {
       await page.setViewportSize(size);
       for (const { name, path } of pages) {
         await page.goto(path);
-        await expect(page.locator('body')).toHaveAttribute('data-shop-ready', 'true');
+        await expect(page.locator('body')).toHaveAttribute('data-store-ready', 'true');
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         await expect(page).toHaveScreenshot(`${name}-${theme}-${sizeName(size)}.png`);
       }

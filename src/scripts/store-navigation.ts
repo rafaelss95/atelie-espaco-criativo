@@ -1,7 +1,7 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { findPart, partSelector, prefersReducedMotion } from '#shop/shop-elements.ts';
-import { isReturningHome } from '#shop/shop-return.ts';
-import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
+import type { Store } from '#store/store-state.ts';
+import { findPart, partSelector, prefersReducedMotion } from '#store/store-elements.ts';
+import { isReturningHome } from '#store/store-return.ts';
+import { readStored, StorageKind, writeStored } from '#store/store-storage.ts';
 
 const LONG_HASH_RETRY_IN_MILLISECONDS = 150;
 const SHORT_HASH_RETRY_IN_MILLISECONDS = 50;
@@ -10,8 +10,8 @@ const SCROLL_SPY_SLACK_IN_PIXELS = 4;
 const SCROLL_TARGET_STORAGE_KEY = 'scroll-target';
 const START_PART = 'start';
 
-export function startNavigation(shop: Shop): void {
-  const { signal } = shop;
+export function startNavigation(store: Store): void {
+  const { signal } = store;
   const menuToggle = findPart('menu-toggle', HTMLButtonElement);
   menuToggle?.addEventListener(
     'click',
@@ -26,7 +26,7 @@ export function startNavigation(shop: Shop): void {
       if (shouldCloseMenu(event.target)) {
         setMenu(false);
       }
-      scrollToLinkedPart(shop, event);
+      scrollToLinkedPart(store, event);
     },
     { signal },
   );
@@ -90,8 +90,8 @@ function scrollToHash(signal: AbortSignal): void {
   }
 }
 
-function scrollToLinkedPart(shop: Shop, event: MouseEvent): void {
-  const { state } = shop;
+function scrollToLinkedPart(store: Store, event: MouseEvent): void {
+  const { state } = store;
   const link =
     event.target instanceof Element ? event.target.closest<HTMLElement>('[data-scroll]') : null;
   const name = link?.dataset.scroll ?? '';

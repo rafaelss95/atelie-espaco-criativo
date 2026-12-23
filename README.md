@@ -1,16 +1,16 @@
-# Shop site
+# Store site
 
-The shop site of `Ateliê Espaço Criativo` is an Astro app in this repository.
+The store site of `Ateliê Espaço Criativo` is an Astro app in this repository.
 
 ## Deploy
 
 A push to main deploys the site via Cloudflare Workers Builds.
 
-## Shop
+## Store
 
 `pnpm run dev` starts the local site. `pnpm run build` writes the static pages to `dist`.
 
-See [docs/store-data-api.md](docs/store-data-api.md) for the data of the shop.
+See [docs/store-data-api.md](docs/store-data-api.md) for the data of the store.
 
 ## Start
 

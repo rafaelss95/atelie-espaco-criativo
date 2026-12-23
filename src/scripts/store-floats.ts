@@ -1,5 +1,5 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { findPart, findParts, pixelLength, restartAnimation } from '#shop/shop-elements.ts';
+import type { Store } from '#store/store-state.ts';
+import { findPart, findParts, pixelLength, restartAnimation } from '#store/store-elements.ts';
 
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
 const FALLBACK_ROOT_FONT_SIZE_IN_PIXELS = 16;
@@ -7,14 +7,14 @@ const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 1;
 const FOOTER_SCROLL_GAP_IN_PIXELS = 72;
 const SCROLL_END_TOLERANCE_IN_PIXELS = 1;
 
-export function startFloats(shop: Shop): void {
-  const { state } = shop;
-  const { signal } = shop;
+export function startFloats(store: Store): void {
+  const { state } = store;
+  const { signal } = store;
   const main = document.querySelector('main');
   const toTop = findPart('to-top', HTMLElement);
   let isFooterShown = false;
   const place = (): void => {
-    isFooterShown = placeFloats(shop, isFooterShown);
+    isFooterShown = placeFloats(store, isFooterShown);
   };
   const syncToTop = (): void => {
     if (toTop != null) {
@@ -34,7 +34,7 @@ export function startFloats(shop: Shop): void {
     { passive: true, signal },
   );
   globalThis.addEventListener('resize', place, { signal });
-  watchContentSize(shop, main, place);
+  watchContentSize(store, main, place);
   showPresses(signal);
   toTop?.addEventListener(
     'click',
@@ -47,7 +47,7 @@ export function startFloats(shop: Shop): void {
   syncToTop();
 }
 
-function placeFloats(shop: Shop, isFooterAlreadyShown: boolean): boolean {
+function placeFloats(store: Store, isFooterAlreadyShown: boolean): boolean {
   const root = document.documentElement;
   const header = findPart('header', HTMLElement);
   const footer = findPart('footer', HTMLElement);
@@ -62,7 +62,7 @@ function placeFloats(shop: Shop, isFooterAlreadyShown: boolean): boolean {
     '--scroll-tail-adjust',
     remLength(footerHeight + FOOTER_SCROLL_GAP_IN_PIXELS),
   );
-  if (shop.state.isFooterHeld) {
+  if (store.state.isFooterHeld) {
     return isFooterAlreadyShown;
   }
   let isShown = footerShown(main, isFooterAlreadyShown, footerHeight);
@@ -70,7 +70,7 @@ function placeFloats(shop: Shop, isFooterAlreadyShown: boolean): boolean {
   root.style.setProperty('--float-lift', remLength(isShown ? footerHeight : 0));
   const maximumScroll = Math.max(0, main.scrollHeight - main.clientHeight);
   const isAtEnd = maximumScroll - main.scrollTop <= FOOTER_REVEAL_DISTANCE_IN_PIXELS;
-  if (isAtEnd && !shop.state.isHeaderNavigationScrolling) {
+  if (isAtEnd && !store.state.isHeaderNavigationScrolling) {
     main.scrollTop = Math.max(main.scrollTop, maximumScroll);
     isShown = true;
     footer.toggleAttribute('data-in', true);
@@ -114,7 +114,7 @@ function showPresses(signal: AbortSignal): void {
   }
 }
 
-function watchContentSize({ signal }: Shop, main: HTMLElement | null, place: () => void): void {
+function watchContentSize({ signal }: Store, main: HTMLElement | null, place: () => void): void {
   const contentObserver = new ResizeObserver(place);
   const sections = [findParts('footer', HTMLElement), [...(main?.children ?? [])]];
   for (const section of sections.flat()) {

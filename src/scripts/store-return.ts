@@ -1,6 +1,6 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { closestPart, findPart } from '#shop/shop-elements.ts';
-import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
+import type { Store } from '#store/store-state.ts';
+import { closestPart, findPart } from '#store/store-elements.ts';
+import { readStored, StorageKind, writeStored } from '#store/store-storage.ts';
 
 const PLACE_STORAGE_KEY = 'home-place';
 const RETURN_STORAGE_KEY = 'home-return';
@@ -9,7 +9,7 @@ export function isReturningHome(): boolean {
   return readStored(StorageKind.SESSION, RETURN_STORAGE_KEY) != null;
 }
 
-export function returnToPlace({ signal }: Shop): () => void {
+export function returnToPlace({ signal }: Store): () => void {
   const main = document.querySelector('main');
   const isHome = findPart('start', HTMLElement) != null;
   document.addEventListener(

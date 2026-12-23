@@ -1,18 +1,18 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { findPart } from '#shop/shop-elements.ts';
+import type { Store } from '#store/store-state.ts';
+import { findPart } from '#store/store-elements.ts';
 import {
   findStillSide,
   heightForSide,
   pinSide,
   reserveForSide,
   unpinSide,
-} from '#shop/shop-faq-side.ts';
+} from '#store/store-faq-side.ts';
 
 const ROOM_IN_PIXELS = 12;
-const latestHolds = new WeakMap<Shop, symbol>();
+const latestHolds = new WeakMap<Store, symbol>();
 
 export function holdPage(
-  shop: Shop,
+  store: Store,
   question: HTMLElement,
   items: ReadonlyArray<HTMLElement>,
 ): (() => void) | null {
@@ -21,11 +21,11 @@ export function holdPage(
   if (layout == null || main == null) {
     return null;
   }
-  const { state } = shop;
+  const { state } = store;
   const hold = Symbol('faq');
   const side = findStillSide();
   const startTop = question.getBoundingClientRect().top;
-  latestHolds.set(shop, hold);
+  latestHolds.set(store, hold);
   state.isFaqMoving = true;
   state.isFooterHeld = true;
   layout.style.minHeight = `${String(layout.offsetHeight)}px`;
@@ -33,7 +33,7 @@ export function holdPage(
     pinSide(side, main);
   }
   const follow = (): void => {
-    if (latestHolds.get(shop) !== hold || shop.signal.aborted) {
+    if (latestHolds.get(store) !== hold || store.signal.aborted) {
       return;
     }
     const { top } = question.getBoundingClientRect();
@@ -49,7 +49,7 @@ export function holdPage(
     }
     trimSpace(main, layout);
     afterNextFrame(() => {
-      if (latestHolds.get(shop) === hold) {
+      if (latestHolds.get(store) === hold) {
         state.isFaqMoving = false;
       }
     });
@@ -57,7 +57,7 @@ export function holdPage(
   return follow;
 }
 
-export function releaseSpaceOnScroll({ signal, state }: Shop): void {
+export function releaseSpaceOnScroll({ signal, state }: Store): void {
   const layout = findPart('faq-layout', HTMLElement);
   const main = document.querySelector('main');
   let scrollTop = main?.scrollTop ?? 0;

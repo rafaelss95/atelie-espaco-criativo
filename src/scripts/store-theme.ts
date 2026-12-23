@@ -1,6 +1,6 @@
-import type { Shop } from '#shop/shop-state.ts';
-import { findPart, prefersReducedMotion } from '#shop/shop-elements.ts';
-import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
+import type { Store } from '#store/store-state.ts';
+import { findPart, prefersReducedMotion } from '#store/store-elements.ts';
+import { readStored, StorageKind, writeStored } from '#store/store-storage.ts';
 
 const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 const THEME_COLOR_PROPERTY = '--theme-color';
@@ -12,7 +12,7 @@ enum Theme {
   LIGHT = 'light',
 }
 
-export function startTheme(shop: Shop): void {
+export function startTheme(store: Store): void {
   const toggle = findPart('theme-toggle', HTMLButtonElement);
   applyTheme(savedTheme() ?? preferredTheme());
   toggle?.addEventListener(
@@ -27,7 +27,7 @@ export function startTheme(shop: Shop): void {
         delete toggle.dataset.switching;
       }, THEME_TRANSITION_IN_MILLISECONDS);
     },
-    { signal: shop.signal },
+    { signal: store.signal },
   );
   globalThis.matchMedia(DARK_SCHEME_QUERY).addEventListener(
     'change',
@@ -36,7 +36,7 @@ export function startTheme(shop: Shop): void {
         applyTheme(preferredTheme());
       }
     },
-    { signal: shop.signal },
+    { signal: store.signal },
   );
 }
 
