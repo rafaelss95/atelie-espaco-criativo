@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { formatReaisDigits } from '#source/price-format.ts';
+import { formatReaisDigits } from '#source/format-price.ts';
 
 const FIVE_AND_HALF_IN_REAIS = 5.5;
 const FIVE_IN_REAIS = 5;

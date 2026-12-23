@@ -3,6 +3,7 @@ import { findPart, partSelector, prefersReducedMotion } from '#scripts/elements.
 import { isReturningHome } from '#scripts/return.ts';
 import { readStored, StorageKind, writeStored } from '#scripts/storage.ts';
 
+const HASH_SIGN_PATTERN = /^#/u;
 const LONG_HASH_RETRY_IN_MILLISECONDS = 150;
 const SHORT_HASH_RETRY_IN_MILLISECONDS = 50;
 const SCROLL_ANCHOR_GAP_IN_PIXELS = 16;
@@ -75,7 +76,7 @@ function scrollMainToPart(name: string, behavior: ScrollBehavior): boolean {
 }
 
 function scrollToHash(signal: AbortSignal): void {
-  const name = decodeURIComponent(location.hash.replace(/^#/u, ''));
+  const name = decodeURIComponent(location.hash.replace(HASH_SIGN_PATTERN, ''));
   const isLinked = spyLinks().some((link) => link.dataset.scroll === name);
   if (signal.aborted || !isLinked || document.querySelector(partSelector(name)) == null) {
     return;

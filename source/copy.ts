@@ -1,5 +1,5 @@
 import { countedText } from '@rafaelss95/toolkit/counted-text';
-import { SHARE_IMAGE_URL, siteUrl, shop } from '#source/shop.ts';
+import { businessHoursText, SHARE_IMAGE_URL, siteUrl, shop } from '#source/shop.ts';
 
 export const copy = {
   pages: {
@@ -38,8 +38,7 @@ export const copy = {
     faqArtApprovalQuestion: 'Posso ver a arte antes?',
     faqAskLabel: 'Perguntar no WhatsApp',
     faqBoyBubble: 'Chama no\nWhatsApp!',
-    faqDeliveryAnswer:
-      'Realizamos entregas em todos os bairros de Aracaju e regiões próximas, com o motoboy da nossa empresa, mediante uma pequena taxa de entrega.\nCaso a mamãe prefira solicitar a entrega por aplicativo, também é possível! Basta nos enviar o link da corrida e o código de confirmação para liberarmos o pedido.',
+    faqDeliveryAnswer: `Realizamos entregas em todos os bairros de Aracaju e regiões próximas, com o motoboy da nossa empresa, mediante uma pequena taxa de entrega.\nCaso a mamãe prefira solicitar a entrega por aplicativo, também é possível! Basta nos enviar o link da corrida e o código de confirmação para liberarmos o pedido.\nAs entregas são feitas ${businessHoursText()}.`,
     faqDeliveryHeading: 'Entrega',
     faqDeliveryQuestion: 'Como funciona a entrega e a retirada?',
     faqGirlBubble: 'Ficou com\ndúvida?',

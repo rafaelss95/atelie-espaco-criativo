@@ -18,14 +18,14 @@ const AGE_BEFORE_BIRTHDAY = 25;
 test('builds WhatsApp links from the shop number', () => {
   expect(whatsappMeHref()).toBe(`https://wa.me/${shop.whatsapp}`);
   expect(whatsappSiteOrderHref()).toContain(`https://wa.me/${shop.whatsapp}?text=`);
-  expect(decodeURIComponent(whatsappSiteQuestionHref())).toContain('tenho uma dúvida');
+  expect(messageOf(whatsappSiteQuestionHref())).toContain('tenho uma dúvida');
 });
 
 test('keeps every sign of the message in a WhatsApp link', () => {
   const message = 'Olá! Tema: João & Zoé + capivara (5 un.)\nR$ 34,90 = 100%';
   const href = whatsappMeHref(message);
   expect(href).not.toContain('+');
-  expect(decodeURIComponent(href)).toBe(`${whatsappMeHref()}?text=${message}`);
+  expect(messageOf(href)).toBe(message);
 });
 
 test('leaves out the text of a WhatsApp link without a message', () => {
@@ -65,3 +65,7 @@ test('the age changes at midnight of the birthday in the time zone of the shop',
   expect(ownerAgeInYears(new Date('2027-02-04T00:00:00-03:00'))).toBe(AGE_BEFORE_BIRTHDAY + 1);
   expect(ownerAgeInYears(new Date('2027-12-31T23:59:59-03:00'))).toBe(AGE_BEFORE_BIRTHDAY + 1);
 });
+
+function messageOf(href: string): string | null {
+  return new URL(href).searchParams.get('text');
+}

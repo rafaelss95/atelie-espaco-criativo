@@ -1,6 +1,6 @@
 import type { SchoolLabel, SchoolLabelChoice } from '#source/school-labels.ts';
 import { currencyAmount, schoolLabelSizedUnits, startingPrice } from '#source/copy.ts';
-import { formatReaisDigits } from '#source/price-format.ts';
+import { formatReaisDigits } from '#source/format-price.ts';
 
 export function choicePrices({
   originalPriceInReais,
