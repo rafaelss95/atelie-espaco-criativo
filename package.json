@@ -1,4 +1,7 @@
 {
+  "dependencies": {
+    "posthog-js": "1.458.9"
+  },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",

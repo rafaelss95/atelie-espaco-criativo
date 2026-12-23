@@ -1,8 +1,14 @@
 ---
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
+import CookieNotice from '#components/CookieNotice.astro';
 import PageTooltip from '#components/PageTooltip.astro';
 import { FIRST_PAINT_SCRIPT } from '#scripts/storage.ts';
+import {
+  metricsFor,
+  needsCookieNotice,
+  visitsBeacon,
+} from '#source/metrics.ts';
 import { shop } from '#source/shop.ts';
 import { shopJsonLinkedData } from '#source/shop-json-linked-data.ts';
 import { SHARE_IMAGE_URL } from '#source/site-url.ts';
@@ -24,6 +30,9 @@ type ShopDocumentProperties = {
 
 const { canonical, clientScript, description, robots, title } =
   Astro.props as ShopDocumentProperties;
+const metrics = metricsFor(process.env);
+const beacon = visitsBeacon(metrics);
+const hasCookieNotice = needsCookieNotice(metrics);
 ---
 <!doctype html>
 <html class="before-script" lang="pt-BR" transition:persist>
@@ -61,6 +70,15 @@ const { canonical, clientScript, description, robots, title } =
   <body data-page={clientScript ? 'true' : 'false'}>
     <slot />
     <PageTooltip />
+    {hasCookieNotice && <CookieNotice metrics={metrics} />}
     <script src="../scripts/main.ts"></script>
+    {beacon != null && (
+      <script
+        data-cf-beacon={beacon}
+        is:inline
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        type="module"
+      ></script>
+    )}
   </body>
 </html>

@@ -18,7 +18,12 @@ const hasFacts = !comesInOneSize(label);
 const isKit = label.category === SchoolLabelCategory.KIT;
 const isListed = stickerCount(label) > 0;
 ---
-<section class="school-label-detail" data-part="label-detail">
+<section
+  class="school-label-detail"
+  data-part="label-detail"
+  data-price={label.priceInReais}
+  data-slug={label.slug}
+>
   <BackLink href="/" label={copy.text.homeLinkLabel} />
   <div
     class="school-label-detail-layout"

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 import json
 import sqlite3
+import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ROOT = PROJECT_ROOT / "dist"
+ROOT = PROJECT_ROOT / sys.argv[1]
+PORT = int(sys.argv[2])
 REVIEW = b'<script src="/local/review.js" data-atelie-review="local"></script>'
 SHOP_DATABASE = sqlite3.connect(":memory:", check_same_thread=False)
 SHOP_DATABASE.row_factory = sqlite3.Row
@@ -89,4 +91,4 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    ThreadingHTTPServer(("127.0.0.1", 4173), Handler).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

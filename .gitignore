@@ -4,6 +4,7 @@
 .env
 .wrangler/
 coverage/
+dist-metrics/
 dist/
 node_modules/
 playwright-report/

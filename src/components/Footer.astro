@@ -2,6 +2,10 @@
 import BrandLockup from '#components/BrandLockup.astro';
 import { copy } from '#source/copy.ts';
 import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
+import { metricsFor, needsCookieNotice } from '#source/metrics.ts';
+import { PRIVACY_PATH } from '#source/privacy-topics.ts';
+
+const hasPrivacyLink = needsCookieNotice(metricsFor(process.env));
 ---
 <footer class="footer" data-part="footer">
   <div class="footer-content">
@@ -14,6 +18,15 @@ import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
         © <span data-part="year"></span>{' '}
         <span class="footer-shop">{copy.text.footerShopName}</span>
         {copy.text.deliverySuffix}
+        {hasPrivacyLink && (
+          <>
+            {' '}
+            •{' '}
+            <a class="inline-link" href={PRIVACY_PATH}>
+              {copy.text.privacyLinkLabel}
+            </a>
+          </>
+        )}
       </p>
     </div>
   </div>

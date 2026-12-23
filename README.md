@@ -10,7 +10,7 @@ A push to main deploys the site via Cloudflare Workers Builds.
 
 `pnpm run dev` starts the local site. `pnpm run build` writes the static pages to `dist`.
 
-See [docs/shop-data-api.md](docs/shop-data-api.md) for the data of the shop.
+See [docs/shop-data-api.md](docs/shop-data-api.md) for the data of the shop and [docs/metrics.md](docs/metrics.md) for what the site measures.
 
 ## Start
 

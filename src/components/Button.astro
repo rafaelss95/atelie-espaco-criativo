@@ -126,6 +126,18 @@ const Tag = href == null ? 'button' : 'a';
     }
   }
 
+  .button[data-kind='primary'] {
+    background: var(--button-background, var(--color-accent));
+    color: var(--color-surface);
+    min-height: 2.75rem;
+  }
+
+  .button[data-kind='primary']:hover {
+    @media (hover: hover) {
+      --button-background: var(--color-text-accent-strong);
+    }
+  }
+
   .button[data-kind='whatsapp'] {
     background: var(--button-background, var(--color-whatsapp));
     color: var(--color-fixed-white);

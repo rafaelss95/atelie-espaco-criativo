@@ -1,11 +1,14 @@
 import type { PlaywrightWorkerOptions } from '@playwright/test';
 import { defineConfig } from '@playwright/test';
+import { METRICS_ADDRESS, METRICS_PORT_NUMBER } from '#tests/browser/helpers/metrics-site';
 
 const chromium = {
   browserName: 'chromium',
   launchOptions: { args: ['--font-render-hinting=none'] },
 } satisfies Partial<PlaywrightWorkerOptions>;
 const LOCALE = 'pt-BR';
+const METRICS_BUILD_TIMEOUT_IN_MILLISECONDS = 120_000;
+const METRICS_FOLDER = 'dist-metrics';
 const PREVIEW_ADDRESS = 'http://127.0.0.1:4173';
 const SCREENSHOT_DIFFERENCE_RATIO = 0.01;
 const SERVER_TIMEOUT_IN_MILLISECONDS = 15_000;
@@ -54,11 +57,20 @@ export default defineConfig({
     locale: LOCALE,
     timezoneId: TIME_ZONE,
   },
-  webServer: {
-    command: 'python3 tests/browser/serve.py',
-    reuseExistingServer: false,
-    timeout: SERVER_TIMEOUT_IN_MILLISECONDS,
-    url: PREVIEW_ADDRESS,
-  },
+  webServer: [
+    {
+      command: 'python3 tests/browser/serve.py dist 4173',
+      reuseExistingServer: false,
+      timeout: SERVER_TIMEOUT_IN_MILLISECONDS,
+      url: PREVIEW_ADDRESS,
+    },
+    {
+      command: `pnpm exec astro build --outDir ${METRICS_FOLDER} && python3 tests/browser/serve.py ${METRICS_FOLDER} ${String(METRICS_PORT_NUMBER)}`,
+      env: { SAMPLE_METRICS: 'on' },
+      reuseExistingServer: false,
+      timeout: METRICS_BUILD_TIMEOUT_IN_MILLISECONDS,
+      url: METRICS_ADDRESS,
+    },
+  ],
   workers: '100%',
 });

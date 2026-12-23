@@ -10,6 +10,12 @@ export const copy = {
       robots: '',
       title: `${shop.name} | Etiquetas Escolares Personalizadas`,
     },
+    privacy: {
+      canonical: siteUrl('/privacidade'),
+      description: `Como o ${shop.name} cuida dos seus dados: o que o site mede, o que fica no seu dispositivo e como recusar.`,
+      robots: '',
+      title: `Política de privacidade | ${shop.name}`,
+    },
   },
   text: {
     aboutMileneImageAlt: 'Milene, do Ateliê Espaço Criativo, segurando uma lembrança com flores',
@@ -28,6 +34,14 @@ export const copy = {
     closeButton: 'Fechar',
     closeMark: '✕',
     closeMenuAriaLabel: 'Fechar menu',
+    cookieAcceptLabel: 'Aceitar',
+    cookieNoticeAdsText:
+      'Medimos de qual anúncio você veio. Podemos ver também como você usa o site?',
+    cookieNoticeOrderText: 'O que você escreve no pedido não entra nisso.',
+    cookieNoticeText: 'Podemos ver como você usa o site, para deixar tudo mais fácil?',
+    cookieNoticeTitle: 'Aviso de cookies',
+    cookieRefuseLabel: 'Recusar',
+    cookieReviewLabel: 'Rever minha escolha',
     deliverySuffix: ' • Entrega em Aracaju e regiões próximas',
     enlargePictureLabel: 'Veja de pertinho',
     faqAnyThemeAnswer:
@@ -103,6 +117,27 @@ export const copy = {
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
     priceForOnlyWords: 'por apenas',
     priceFromTitle: 'De',
+    privacyAdsText:
+      'O pixel de anúncios carrega quando você abre o site. Ele registra as páginas abertas, o produto que você viu, se ampliou uma foto e em qual botão do WhatsApp tocou. Serve para medir os anúncios. Se você tocar em Recusar no aviso de cookies, ele para na hora e não carrega nas próximas visitas.',
+    privacyAdsTitle: 'Anúncios',
+    privacyDeviceText:
+      'O navegador guarda o tema que você escolheu, claro ou escuro, a sua resposta ao aviso de cookies e o ponto da página em que você parou.',
+    privacyDeviceTitle: 'O que fica no seu dispositivo',
+    privacyLinkLabel: 'Privacidade',
+    privacyMoreLabel: 'Saiba mais',
+    privacyOrderText:
+      'O nome, a turma, o tema e as observações que você escreve no pedido vão só para a mensagem do WhatsApp, e é você quem envia. O site não guarda esses dados e não os usa em medições nem em anúncios.',
+    privacyOrderTitle: 'Os dados da criança',
+    privacyRecorderText:
+      'Só com o seu aceite, registramos as páginas, os toques, a rolagem e o tamanho da tela, para entender onde o site confunde. O que você digita não aparece na gravação.',
+    privacyRecorderTitle: 'Gravação da navegação',
+    privacyRightsText:
+      'Pela Lei Geral de Proteção de Dados, você pode pedir acesso, correção ou exclusão dos seus dados e mudar de ideia quando quiser. Fale com a gente pelo',
+    privacyRightsTitle: 'Seus direitos',
+    privacyTitle: 'Política de privacidade',
+    privacyVisitsText:
+      'Contamos quantas pessoas visitam o site e quais páginas abrem. Os números vêm somados, sem cookie e sem identificar ninguém.',
+    privacyVisitsTitle: 'Contagem de visitas',
     processDraftClass: '3ª série A',
     processDraftName: 'Helena',
     processIntro: 'Da ideia até a entrega',
