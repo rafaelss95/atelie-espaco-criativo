@@ -1,9 +1,12 @@
 ---
+import FaqChildren from '#components/FaqChildren.astro';
 import QuestionIcon from '#components/QuestionIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import WhatsAppButton from '#components/WhatsAppButton.astro';
 import { copy } from '#source/copy.ts';
-import { pickupSentence } from '#source/store.ts';
+import { pickupSentence, whatsappSiteQuestionHref } from '#source/store.ts';
+import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
 
 const questions = [
   {
@@ -47,29 +50,40 @@ const questions = [
 ] as const;
 ---
 <Section id="duvidas-frequentes">
-  <SectionHeading
-    heading={copy.text.faqSectionHeading}
-    icon={QuestionIcon}
-    label={copy.text.faqNavigationLabel}
-  />
-  <div class="faq-section-list">
-    {questions.map(({ parts, question }) => (
-      <details class="faq-section-item float" data-part="faq-item" name="faq">
-        <summary class="faq-section-question">{question}</summary>
-        <div class="faq-section-answer" data-part="faq-answer">
-          {parts.map(({ heading, text }) => (
-            <>
-              {heading != null && (
-                <strong class="faq-section-part">{heading}</strong>
-              )}
-              {text.split('\n').map((paragraph) => (
-                <p>{paragraph}</p>
-              ))}
-            </>
-          ))}
-        </div>
-      </details>
-    ))}
+  <div class="faq-section-layout">
+    <div class="faq-section-side" data-part="faq-side">
+      <SectionHeading
+        heading={copy.text.faqSectionHeading}
+        icon={QuestionIcon}
+        label={copy.text.faqNavigationLabel}
+      />
+      <FaqChildren />
+      <WhatsAppButton
+        href={whatsappSiteQuestionHref()}
+        label={copy.text.faqAskLabel}
+        layout={WhatsAppButtonLayoutType.EXPANDED}
+        partId="faq-whatsapp"
+      />
+    </div>
+    <div class="faq-section-list">
+      {questions.map(({ parts, question }) => (
+        <details class="faq-section-item float" data-part="faq-item" name="faq">
+          <summary class="faq-section-question">{question}</summary>
+          <div class="faq-section-answer" data-part="faq-answer">
+            {parts.map(({ heading, text }) => (
+              <>
+                {heading != null && (
+                  <strong class="faq-section-part">{heading}</strong>
+                )}
+                {text.split('\n').map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
   </div>
 </Section>
 <style>
@@ -123,6 +137,20 @@ const questions = [
     transform: rotate(45deg) scale(1.15);
   }
 
+  .faq-section-layout {
+    display: grid;
+
+    @media (--screen-from-60) {
+      gap: var(--space-48);
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-24);
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .faq-section-list {
     display: flex;
     flex-direction: column;
@@ -170,5 +198,17 @@ const questions = [
 
   .faq-section-question:focus-visible {
     border-radius: var(--radius-8);
+  }
+
+  .faq-section-side {
+    display: grid;
+    gap: var(--space-24);
+
+    @media (--screen-from-60) {
+      align-self: start;
+      justify-items: start;
+      position: sticky;
+      top: var(--space-24);
+    }
   }
 </style>

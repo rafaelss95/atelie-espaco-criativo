@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import schoolBoy from '#assets/school-boy.webp';
+import schoolGirl from '#assets/school-girl.webp';
+import { copy } from '#source/copy.ts';
+import { SchoolLabelTone } from '#source/school-label-tone.ts';
+
+const children = [
+  {
+    picture: schoolGirl,
+    text: copy.text.faqGirlBubble,
+    tone: SchoolLabelTone.PINK,
+  },
+  {
+    picture: schoolBoy,
+    text: copy.text.faqBoyBubble,
+    tone: SchoolLabelTone.TEAL,
+  },
+];
+---
+<div class="faq-children" data-part="faq-children" data-reveal-item>
+  {children.map(({ picture, text, tone }) => (
+    <div class="faq-children-child" data-part="faq-child">
+      <p class="faq-children-bubble" data-part="faq-bubble" data-tone={tone}>
+        {text}
+      </p>
+      <Image alt="" class="faq-children-picture" src={picture} />
+    </div>
+  ))}
+</div>
+<style>
+  .faq-children {
+    display: grid;
+    gap: var(--space-20);
+    grid-template-columns: repeat(2, max-content);
+
+    @media (--screen-up-to-60) {
+      justify-self: center;
+    }
+  }
+
+  .faq-children-bubble {
+    background: var(--color-fixed-white);
+    border: 0.1875rem solid var(--bubble-color);
+    border-radius: var(--radius-18);
+    color: var(--label-tone-ink);
+    font-family: var(--font-display);
+    font-size: var(--font-size-17);
+    font-weight: var(--font-weight-display);
+    line-height: var(--line-height-snug);
+    padding: var(--space-8) var(--space-14);
+    position: relative;
+    text-align: center;
+    transform-origin: 50% 120%;
+    white-space: pre;
+  }
+
+  .faq-children-bubble::after {
+    background: linear-gradient(
+      135deg,
+      transparent 50%,
+      var(--color-fixed-white) 50%
+    );
+    border: solid var(--bubble-color);
+    border-width: 0 0.1875rem 0.1875rem 0;
+    bottom: -0.625rem;
+    content: '';
+    height: 1rem;
+    left: calc(50% - 0.5rem);
+    position: absolute;
+    rotate: 45deg;
+    width: 1rem;
+  }
+
+  .faq-children-bubble[data-tone='pink'] {
+    --bubble-color: var(--label-tone-pink);
+    --bubble-delay: var(--duration-300);
+  }
+
+  .faq-children-bubble[data-tone='teal'] {
+    --bubble-color: var(--label-tone-teal);
+    --bubble-delay: var(--duration-950);
+  }
+
+  .faq-children-child {
+    align-content: end;
+    display: grid;
+    gap: var(--space-20);
+    justify-items: center;
+  }
+
+  .faq-children-picture {
+    display: block;
+    filter: var(--child-outline);
+    width: auto;
+
+    @media (--screen-from-60) {
+      height: 12.5rem;
+    }
+
+    @media (--screen-up-to-60) {
+      height: 11.875rem;
+    }
+  }
+
+  .faq-children:not([data-in]) .faq-children-bubble {
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+      opacity: 0;
+    }
+  }
+
+  .faq-children[data-in] .faq-children-bubble {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-children-speak var(--duration-500) var(--bubble-delay)
+        var(--ease-spring) both;
+    }
+  }
+
+  @keyframes faq-children-speak {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+</style>

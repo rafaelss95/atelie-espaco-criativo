@@ -37,10 +37,13 @@ export const copy = {
     faqArtApprovalAnswer:
       'Sim. Montamos a arte com o nome, a turma e o tema que você pediu e mostramos para você. A produção só começa depois da sua aprovação. Antes da produção, você pode pedir quantas mudanças quiser, sem custo.',
     faqArtApprovalQuestion: 'Posso ver a arte antes?',
+    faqAskLabel: 'Perguntar no WhatsApp',
+    faqBoyBubble: 'Chama no\nWhatsApp!',
     faqDeliveryAnswer:
       'Realizamos entregas em todos os bairros de Aracaju e regiões próximas, com o motoboy da nossa empresa, mediante uma pequena taxa de entrega.\nCaso a mamãe prefira solicitar a entrega por aplicativo, também é possível! Basta nos enviar o link da corrida e o código de confirmação para liberarmos o pedido.',
     faqDeliveryHeading: 'Entrega',
     faqDeliveryQuestion: 'Como funciona a entrega e a retirada?',
+    faqGirlBubble: 'Ficou com\ndúvida?',
     faqMaterialAnswer:
       'Depende do material. O Kit Maternal, o adesivo e as cartelas em vinil são laváveis. Os outros kits e as cartelas em papel não devem molhar.',
     faqMaterialQuestion: 'As etiquetas podem molhar?',

@@ -20,6 +20,7 @@ export const instagramUrl = `https://instagram.com/${store.instagram.handle}`;
 export const SITE_ADDRESS = 'https://atelie.espacocriativo.workers.dev';
 export const shareImageUrl = siteUrl('/assets/back-to-school-share.jpg');
 const SITE_ORDER_TEXT = 'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.';
+const SITE_QUESTION_TEXT = 'Olá, Ateliê Espaço Criativo! Vim pelo site e tenho uma dúvida.';
 
 export function siteUrl(path: string): string {
   return new URL(path, SITE_ADDRESS).href;
@@ -35,6 +36,10 @@ export function whatsappMeHref(text?: string): string {
 
 export function whatsappSiteOrderHref(): string {
   return whatsappMeHref(SITE_ORDER_TEXT);
+}
+
+export function whatsappSiteQuestionHref(): string {
+  return whatsappMeHref(SITE_QUESTION_TEXT);
 }
 
 export function storeJsonLd(): Record<string, unknown> {

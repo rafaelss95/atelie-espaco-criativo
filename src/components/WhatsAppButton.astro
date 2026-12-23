@@ -9,11 +9,17 @@ import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts
 
 type WhatsAppButtonProperties = {
   href: string;
+  label?: string;
   layout: WhatsAppButtonLayoutType;
   partId?: string;
 };
 
-const { href, layout, partId } = Astro.props as WhatsAppButtonProperties;
+const {
+  href,
+  label = copy.text.orderOnWhatsAppLabel,
+  layout,
+  partId,
+} = Astro.props as WhatsAppButtonProperties;
 ---
 {layout === WhatsAppButtonLayoutType.COMPACT ? (
   <HeaderIconButton
@@ -36,6 +42,6 @@ const { href, layout, partId } = Astro.props as WhatsAppButtonProperties;
     target="_blank"
   >
     <WhatsAppIcon />
-    <span>{copy.text.orderOnWhatsAppLabel}</span>
+    <span>{label}</span>
   </Button>
 )}

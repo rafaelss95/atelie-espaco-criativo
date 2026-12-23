@@ -8,12 +8,14 @@ import {
   store,
   storeJsonLd,
   whatsappSiteOrderHref,
+  whatsappSiteQuestionHref,
   whatsappMeHref,
 } from '#source/store.ts';
 
 test('builds WhatsApp links from the store number', () => {
   expect(whatsappMeHref()).toBe(`https://wa.me/${store.whatsapp.number}`);
   expect(whatsappSiteOrderHref()).toContain(`https://wa.me/${store.whatsapp.number}?text=`);
+  expect(decodeURIComponent(whatsappSiteQuestionHref())).toContain('tenho uma dúvida');
 });
 
 test('leaves out the text of a WhatsApp link without a message', () => {
