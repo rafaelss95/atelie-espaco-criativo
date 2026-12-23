@@ -1,7 +1,6 @@
 ---
-import Price from '#components/Price.astro';
+import FormerPrice from '#components/FormerPrice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
-import { copy } from '#source/copy.ts';
 import { schoolLabelOriginalPrice } from '#source/school-label-price.ts';
 
 type Properties = { label: SchoolLabel };
@@ -14,9 +13,7 @@ const originalPrice = schoolLabelOriginalPrice(label);
     class="school-label-original-price"
     data-part="school-label-original-price"
   >
-    {copy.text.priceFromTitle}{' '}
-    <Price amount={originalPrice} isStruck part="chosen-original-price" />{' '}
-    {copy.text.priceForOnlyWords}
+    <FormerPrice amount={originalPrice} part="chosen-original-price" />
   </span>
 )}
 <style>

@@ -1,6 +1,6 @@
 ---
+import FormerPrice from '#components/FormerPrice.astro';
 import Price from '#components/Price.astro';
-import { copy } from '#source/copy.ts';
 import type { ChoicePrices } from '#source/school-label-price.ts';
 
 type Properties = { label: string; prices: ChoicePrices };
@@ -12,9 +12,7 @@ const { label, prices } = Astro.props as Properties;
   <span class="choice-price-amounts" data-part="choice-price-amounts">
     {prices.originalPrice != null && (
       <>
-        {copy.text.priceFromWord}{' '}
-        <Price amount={prices.originalPrice} isStruck />{' '}
-        {copy.text.pricePerWord}{' '}
+        <FormerPrice amount={prices.originalPrice} />{' '}
       </>
     )}
     <Price amount={prices.price} />

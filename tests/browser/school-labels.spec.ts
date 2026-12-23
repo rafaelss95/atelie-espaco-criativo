@@ -17,8 +17,7 @@ import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/vie
 const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';
 const EDGE_IN_PIXELS = 2;
-const KIT_CARD_NAME = 'Kit Básico';
-const KIT_NAME = 'Kit 1 - Básico';
+const KIT_NAME = 'Kit Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
 const THEME_NAME = 'Capivara';
 
@@ -44,7 +43,7 @@ test('an address that does not exist opens the home page', async ({ page }) => {
 
 test('a tap on a label opens its own address', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME }).click();
+  await page.getByRole('main').getByRole('link', { name: KIT_NAME }).click();
   await expect(page).toHaveURL(new RegExp(`${KIT_PATH}$`, 'u'));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(KIT_NAME);
 });
@@ -114,7 +113,7 @@ test('the prices of the two loose sheets stand at the same height', async ({ pag
 
 test('a card says little and the page of the label says it all', async ({ page }) => {
   await page.goto('/');
-  const card = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
+  const card = page.getByRole('main').getByRole('link', { name: KIT_NAME });
   const details = [
     '11 unidades Tamanho G',
     '12 unidades Tamanho M',
@@ -138,7 +137,7 @@ test('a card says little and the page of the label says it all', async ({ page }
 test('each kit shows an example picture and its material', async ({ page }) => {
   for (const [name, material] of [
     ['Kit Maternal', 'Todo em vinil lavável'],
-    [KIT_CARD_NAME, 'Papel fotográfico gloss'],
+    [KIT_NAME, 'Papel fotográfico gloss'],
   ] as const) {
     await page.goto('/');
     const kit = page.getByRole('main').getByRole('link', { name });
@@ -158,7 +157,7 @@ test('a label shows its price before and after the reduction', async ({ page }) 
   await expect(detail).toContainText('De R$ 36,50 por apenas');
   await expect(detail).toContainText('R$ 32,90');
   await page.goto('/');
-  const kit = page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME });
+  const kit = page.getByRole('main').getByRole('link', { name: KIT_NAME });
   await expect(kit).toContainText('De R$ 36,50 por apenas');
   await expect(kit).toContainText('R$ 32,90');
 });
@@ -276,7 +275,7 @@ test('every section title takes a single line', async ({ page }) => {
 test('the picture of a label opens in full', async ({ page }) => {
   await page.goto(KIT_PATH);
   await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
-  const overlay = page.getByRole('dialog', { name: 'Kit 1 - Básico' });
+  const overlay = page.getByRole('dialog', { name: KIT_NAME });
   await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
   await expect(overlay).toBeHidden();
@@ -299,7 +298,7 @@ test('the label page goes back to the kits of the home page', async ({ page }) =
   await expect(page).toHaveURL('/#kits');
   const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
   await expect(kits).toBeInViewport();
-  await kits.getByRole('link', { name: KIT_CARD_NAME }).click();
+  await kits.getByRole('link', { name: KIT_NAME }).click();
   const detail = page.locator('[data-part="label-detail"]');
   await detail.getByRole('link', { exact: true, name: copy.text.homeLinkLabel }).click();
   await expect(page).toHaveURL('/');

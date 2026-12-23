@@ -3,7 +3,6 @@ import ChoiceFieldset from '#components/ChoiceFieldset.astro';
 import LabelSizeChoice from '#components/LabelSizeChoice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy } from '#source/copy.ts';
-import { comesInOneSize } from '#source/school-label-count.ts';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
 import { choicePrices, choiceText } from '#source/school-label-price.ts';
 
@@ -11,9 +10,7 @@ type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
 const legendByKind = {
-  [SchoolLabelOptionKind.MATERIAL]: comesInOneSize(label)
-    ? copy.text.schoolLabelMaterialChoiceLabel
-    : copy.text.schoolLabelMaterialLabel,
+  [SchoolLabelOptionKind.MATERIAL]: copy.text.schoolLabelMaterialLabel,
   [SchoolLabelOptionKind.QUANTITY]: copy.text.schoolLabelQuantityLabel,
   [SchoolLabelOptionKind.SIZE]: copy.text.schoolLabelSizeLabel,
 } as const satisfies Record<SchoolLabelOptionKind, string>;
