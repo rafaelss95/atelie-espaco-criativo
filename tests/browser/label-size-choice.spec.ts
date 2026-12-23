@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
+import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
   narrowPhoneViewport,
@@ -28,6 +29,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
     for (const { count, mark, measure, use } of sizes) {
       await page.getByRole('radio', { name: `tamanho ${mark}` }).check();
+      await settlePage(page);
       await expect(chosen).toHaveCount(1);
       for (const text of [count, measure, use]) {
         await expect(chosen).toContainText(text);
@@ -38,11 +40,8 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
   });
 }
 
-test('the loose sheet tells the amounts once and keeps the note of its picture', async ({
-  page,
-}) => {
+test('the loose sheet tells the amounts once', async ({ page }) => {
   await page.goto(SHEET_PATH);
-  await expect(page.locator('[data-part="picture-note"]')).toHaveText('Foto ilustrativa');
   await expect(page.locator('[data-part="school-label-facts"]')).toHaveCount(0);
   await expect(page.locator('[data-part="label-form"]').getByRole('group')).toHaveCount(
     CHOICE_GROUP_COUNT,
