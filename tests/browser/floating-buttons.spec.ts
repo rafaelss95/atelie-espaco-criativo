@@ -18,6 +18,8 @@ const CENTER_TOLERANCE_IN_PIXELS = 4;
 const HALF = 0.5;
 const LABEL_GAP_LIMIT_IN_PIXELS = 10;
 const LOW_AREA_RATIO = 0.5;
+const PRESSED_SCALE = '0.94';
+const RELEASE_ANIMATION = 'floating-button-release';
 const SPACING_TOLERANCE_IN_PIXELS = 1;
 const TARGET_SIZE_IN_PIXELS = 44;
 
@@ -153,6 +155,27 @@ test('the open floating buttons share one spacing @mouse', async ({ page }) => {
     expect(Math.abs(start - end)).toBeLessThanOrEqual(SPACING_TOLERANCE_IN_PIXELS);
     expect(label.x - icon.x - icon.width).toBeLessThanOrEqual(LABEL_GAP_LIMIT_IN_PIXELS);
   }
+});
+
+test('the floating buttons sink under a press and spring back @mouse', async ({ page }) => {
+  await showTopButton(page);
+  for (const button of [floatingChat(page), topButton(page)]) {
+    await button.hover();
+    await settle(button);
+    await page.mouse.down();
+    await expect(button).toHaveCSS('scale', PRESSED_SCALE);
+    await page.mouse.up();
+    await expect(button).toHaveCSS('animation-name', RELEASE_ANIMATION);
+    await expect(button).toHaveCSS('scale', 'none');
+  }
+});
+
+test('a quick tap on the top button shows its press @touch', async ({ page }) => {
+  await showTopButton(page);
+  const top = topButton(page);
+  await top.tap();
+  await expect(top).toHaveAttribute('data-pressed');
+  await expect(top).toHaveCSS('animation-name', RELEASE_ANIMATION);
 });
 
 function floatingChat(page: Page): Locator {

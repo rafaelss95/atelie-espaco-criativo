@@ -1,6 +1,12 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { syncCartOpeners } from '#shop/shop-cart-view.ts';
-import { findPart, findParts, isHidden, pixelLength } from '#shop/shop-elements.ts';
+import {
+  findPart,
+  findParts,
+  isHidden,
+  pixelLength,
+  restartAnimation,
+} from '#shop/shop-elements.ts';
 
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
 const FALLBACK_FLOAT_HEIGHT_IN_PIXELS = 72;
@@ -35,6 +41,7 @@ export function startFloats(shop: Shop): void {
   );
   globalThis.addEventListener('resize', place, { signal });
   watchContentSize(shop, main, place);
+  showPresses(signal);
   toTop?.addEventListener(
     'click',
     (event) => {
@@ -99,6 +106,19 @@ function remLength(pixels: number): string {
   return `${String(pixels / size)}rem`;
 }
 
+function showPresses(signal: AbortSignal): void {
+  for (const pill of findParts('floating-pill', HTMLElement)) {
+    const button = pill.parentElement;
+    button?.addEventListener(
+      'click',
+      () => {
+        restartAnimation(button, 'data-pressed');
+      },
+      { signal },
+    );
+  }
+}
+
 function syncFloatHeight(): void {
   let floatHeight = 0;
   for (const float of [
@@ -107,9 +127,8 @@ function syncFloatHeight(): void {
   ].flat()) {
     const style = getComputedStyle(float);
     const isShown = !isHidden(float) && style.display !== 'none' && style.visibility !== 'hidden';
-    const box = float.getBoundingClientRect();
-    if (isShown && box.width > 0 && box.height > 0) {
-      floatHeight = Math.max(floatHeight, box.height);
+    if (isShown) {
+      floatHeight = Math.max(floatHeight, float.offsetHeight);
     }
   }
   const tail =

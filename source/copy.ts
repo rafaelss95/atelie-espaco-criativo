@@ -117,7 +117,7 @@ export const copy = {
     labelCollectionHeading: 'Do seu jeitinho',
     labelCollectionPill: 'Mascotinho',
     labelFactGift:
-      'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila ou estojo do seu filho(a).',
+      'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila ou estojo da criança.',
     labelFactMaterial: 'Vinil pode molhar.\nPapel fotográfico, não.',
     labelFactOneName: 'Cada kit leva um nome\ne um tema.',
     labelFactPersonalized: 'Adesivos com nome,\nsobrenome e turma.',

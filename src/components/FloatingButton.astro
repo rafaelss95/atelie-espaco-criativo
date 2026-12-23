@@ -66,6 +66,10 @@ const Tag = isLink ? 'a' : 'button';
     white-space: nowrap;
     z-index: var(--layer-float);
 
+    @media (prefers-reduced-motion: no-preference) {
+      transition: scale var(--duration-110) ease;
+    }
+
     @media (--screen-from-45) {
       --floating-size: 3.25rem;
     }
@@ -116,6 +120,12 @@ const Tag = isLink ? 'a' : 'button';
 
     @media (prefers-reduced-motion: no-preference) {
       transition: transform var(--duration-400) var(--ease-out-soft);
+    }
+  }
+
+  .floating-button:active {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.94;
     }
   }
 
@@ -196,7 +206,19 @@ const Tag = isLink ? 'a' : 'button';
     right: var(--page-gutter);
   }
 
+  .floating-button[data-pressed]:not(:active) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: floating-button-release var(--duration-350) var(--ease-spring);
+    }
+  }
+
   .floating-button[hidden] {
     display: none;
+  }
+
+  @keyframes floating-button-release {
+    from {
+      scale: 0.94;
+    }
   }
 </style>
