@@ -159,8 +159,8 @@ const sizes = choices.flatMap((choice) => {
 
   .label-size-choice:not([data-size='large'])
     .label-size-choice-panel[data-size='large'] {
-    --panel-shift: -100%;
-    --picture-turn: -20deg;
+    --panel-shift: 100%;
+    --picture-turn: 20deg;
   }
 
   .label-size-choice:not([data-size='large'])
@@ -182,13 +182,13 @@ const sizes = choices.flatMap((choice) => {
 
   .label-size-choice:not([data-size='small'])
     .label-size-choice-panel[data-size='small'] {
-    --panel-shift: 100%;
-    --picture-turn: 20deg;
+    --panel-shift: -100%;
+    --picture-turn: -20deg;
   }
 
   .label-size-choice[data-size='large'] {
-    --balloon-corner: calc(100% / 6 - 0.25rem);
-    --medium-side: 1;
+    --balloon-corner: calc(500% / 6 + 0.25rem);
+    --medium-side: -1;
   }
 
   .label-size-choice[data-size='medium'] {
@@ -196,7 +196,7 @@ const sizes = choices.flatMap((choice) => {
   }
 
   .label-size-choice[data-size='small'] {
-    --balloon-corner: calc(500% / 6 + 0.25rem);
-    --medium-side: -1;
+    --balloon-corner: calc(100% / 6 - 0.25rem);
+    --medium-side: 1;
   }
 </style>

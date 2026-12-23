@@ -3,7 +3,7 @@ import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
 
 const categoriesWithTotal = new Set([SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]);
-const stickerMarks = new Set(['G', 'M', 'P']);
+const stickerMarks = new Set(['P', 'M', 'G']);
 
 export function comesInOneSize({ options }: SchoolLabel): boolean {
   return options.some(({ kind }) => kind === SchoolLabelOptionKind.SIZE);
