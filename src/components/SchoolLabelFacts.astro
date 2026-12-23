@@ -2,23 +2,30 @@
 import SchoolLabelItems from '#components/SchoolLabelItems.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import ShowLabelSizes from '#components/ShowLabelSizes.astro';
-import { schoolLabelSize } from '#source/copy.ts';
+import { schoolLabelSize, schoolLabelTotal } from '#source/copy.ts';
 import { isStickerSize, stickerCount } from '#source/school-label-count.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const isListed = stickerCount(label) > 0;
+const total = stickerCount(label);
 const sizes = label.items.filter((item) => isStickerSize(item));
 ---
 <div
   class="school-label-facts"
-  data-listed={isListed ? '' : undefined}
+  data-listed={total > 0 ? '' : undefined}
   data-part="school-label-facts"
   data-plain={label.itemsHeading == null ? '' : undefined}
 >
   {label.itemsHeading != null && (
-    <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
+    <p class="school-label-facts-top">
+      <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
+      {total > 0 && (
+        <strong class="school-label-facts-total">
+          {schoolLabelTotal(total)}
+        </strong>
+      )}
+    </p>
   )}
   <div class="school-label-facts-body" data-category={label.category}>
     {sizes.length > 0 && (
@@ -78,17 +85,14 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 
   .school-label-facts-heading {
     color: var(--facts-heading-color, var(--label-tone-ink));
-    display: block;
     font-family: var(--font-display);
     font-size: var(--facts-heading-size, min(4.8vw, var(--font-size-26)));
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
-    padding: var(--facts-heading-padding, var(--space-10) var(--space-12));
-    text-align: var(--facts-alignment, center);
   }
 
   .school-label-facts-link {
-    text-align: center;
+    text-align: var(--facts-alignment, center);
 
     @media (--screen-from-60) {
       padding: var(
@@ -131,6 +135,21 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     padding: var(--facts-block-padding, var(--space-12) var(--space-12) 0);
   }
 
+  .school-label-facts-top {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-12);
+    justify-content: var(--facts-top-position, center);
+    padding: var(--facts-heading-padding, var(--space-10) var(--space-12));
+  }
+
+  .school-label-facts-total {
+    color: var(--facts-total-color, var(--label-tone-ink));
+    font-weight: 900;
+    line-height: var(--line-height-snug);
+  }
+
   .school-label-facts:not([data-plain]) {
     @media (--screen-up-to-60) {
       background: var(--label-tone);
@@ -150,6 +169,8 @@ const sizes = label.items.filter((item) => isStickerSize(item));
       --facts-heading-size: var(--font-size-22);
       --facts-size-gap: 0 var(--space-6);
       --facts-size-padding: var(--space-8) 0;
+      --facts-top-position: space-between;
+      --facts-total-color: var(--color-text);
       border-bottom: 0.0625rem solid var(--color-border);
       justify-self: center;
       padding: 0 0 var(--space-14);

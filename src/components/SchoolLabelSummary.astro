@@ -2,14 +2,11 @@
 import Price from '#components/Price.astro';
 import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
-import { schoolLabelTotal } from '#source/copy.ts';
-import { stickerCount } from '#source/school-label-count.ts';
 import { firstPrice } from '#source/school-label-price.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const total = stickerCount(label);
 ---
 <div class="school-label-summary" data-part="school-label-summary">
   <h1 class="school-label-summary-title" data-part="label-title">
@@ -22,11 +19,6 @@ const total = stickerCount(label);
       <Price amount={firstPrice(label)} part="chosen-price" />
     </strong>
   </p>
-  {total > 0 && (
-    <strong class="school-label-summary-total">
-      {schoolLabelTotal(total)}
-    </strong>
-  )}
 </div>
 <style>
   .school-label-summary {
@@ -78,10 +70,5 @@ const total = stickerCount(label);
     line-height: var(--line-height-flat);
     overflow-wrap: anywhere;
     width: 100%;
-  }
-
-  .school-label-summary-total {
-    font-size: var(--font-size-18);
-    font-weight: 900;
   }
 </style>
