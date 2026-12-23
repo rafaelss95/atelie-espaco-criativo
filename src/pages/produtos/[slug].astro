@@ -2,6 +2,7 @@
 import ProductDetailSection from '#components/ProductDetailSection.astro';
 import ProductShell from '#components/ProductShell.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
+import { siteUrl } from '#source/addresses.ts';
 import { copy } from '#source/copy.ts';
 import { productCanonicalPagePath } from '#source/products.ts';
 
@@ -13,7 +14,7 @@ const canonical = productCanonicalPagePath(Astro.params.slug ?? '_modelo');
 const routeSlug = Astro.url.searchParams.get('product-slug') ?? '';
 ---
 <ShopLayout
-  canonical={`https://atelie.espacocriativo.workers.dev${canonical}`}
+  canonical={siteUrl(canonical)}
   clientScript={true}
   description={copy.text.productTemplateDescription}
   image={copy.pages.home.image}

@@ -1,3 +1,5 @@
+import { addresses } from '#source/addresses.ts';
+
 export const store = {
   address: {
     city: 'Aracaju',
@@ -9,20 +11,18 @@ export const store = {
     street: 'Av. Tancredo Neves',
   },
   email: 'milenefontes2001@icloud.com',
-  instagram: {
-    handle: 'atelieespacocriativo__',
-    url: 'https://instagram.com/atelieespacocriativo__',
-  },
+  instagram: { handle: 'atelieespacocriativo__' },
   name: 'Ateliê Espaço Criativo',
   pickup: { closes: '18:30', days: 'segunda a sexta', opens: '09:00' },
   productionTime: '3 dias úteis',
   whatsapp: { number: '5579999211250' },
 } as const;
 
+export const instagramUrl = `${addresses.instagram}/${store.instagram.handle}`;
 const SITE_ORDER_TEXT = 'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.';
 
 export function whatsappMeHref(text?: string): string {
-  const base = `https://wa.me/${store.whatsapp.number}`;
+  const base = `${addresses.whatsapp}/${store.whatsapp.number}`;
   if (text == null || text.length === 0) {
     return base;
   }
@@ -56,7 +56,7 @@ export function storeJsonLd(): Record<string, unknown> {
         opens: store.pickup.opens,
       },
     ],
-    sameAs: [store.instagram.url],
+    sameAs: [instagramUrl],
     telephone: `+${store.whatsapp.number}`,
   };
 }

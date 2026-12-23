@@ -2,6 +2,7 @@ import type { IncomingMessage } from 'node:http';
 import { defineConfig, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
+import { addresses } from '#source/addresses.ts';
 import { answerWithLocalApi } from '#source/local-api.ts';
 
 const CATALOG_PATTERN = String.raw`^/catalogo(?:\?.*)?$`;
@@ -66,7 +67,7 @@ export default defineConfig({
     },
   ],
   prefetch: { defaultStrategy: 'viewport', prefetchAll: true },
-  site: 'https://atelie.espacocriativo.workers.dev',
+  site: addresses.site,
   trailingSlash: 'never',
   vite: {
     css: {

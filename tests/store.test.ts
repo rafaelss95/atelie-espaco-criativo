@@ -1,5 +1,11 @@
 import { expect, test } from 'vitest';
-import { store, storeJsonLd, whatsappSiteOrderHref, whatsappMeHref } from '#source/store.ts';
+import {
+  instagramUrl,
+  store,
+  storeJsonLd,
+  whatsappSiteOrderHref,
+  whatsappMeHref,
+} from '#source/store.ts';
 
 test('builds WhatsApp links from the store number', () => {
   expect(whatsappMeHref()).toBe(`https://wa.me/${store.whatsapp.number}`);
@@ -11,7 +17,7 @@ test('emits Store JSON-LD without ratings', () => {
   const raw = JSON.stringify(jsonLd);
   expect(jsonLd['@type']).toBe('Store');
   expect(jsonLd.name).toBe(store.name);
-  expect(jsonLd.sameAs).toEqual([store.instagram.url]);
+  expect(jsonLd.sameAs).toEqual([instagramUrl]);
   expect(raw).not.toContain('review');
   expect(raw).not.toContain('aggregateRating');
   expect(jsonLd).not.toHaveProperty('url');

@@ -3,6 +3,7 @@ import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import PageTooltip from '#components/PageTooltip.astro';
 import { firstPaintScript } from '#shop/shop-storage.ts';
+import { shareImageUrl, siteUrl } from '#source/addresses.ts';
 import { store, storeJsonLd } from '#source/store.ts';
 import '#styles/reset.css';
 import '#styles/scale.css';
@@ -24,14 +25,8 @@ type ShopDocumentProperties = {
 
 const { canonical, clientScript, description, image, robots, title } =
   Astro.props as ShopDocumentProperties;
-const canonicalHref =
-  canonical.length > 0
-    ? canonical
-    : 'https://atelie.espacocriativo.workers.dev/';
-const imageHref =
-  image.length > 0
-    ? image
-    : 'https://atelie.espacocriativo.workers.dev/assets/back-to-school-share.jpg';
+const canonicalHref = canonical.length > 0 ? canonical : siteUrl('/');
+const imageHref = image.length > 0 ? image : shareImageUrl;
 const robotsMarkup =
   robots.length > 0 ? `<meta content="${robots}" name="robots"/>` : '';
 const shopScript = clientScript ? 'true' : 'false';

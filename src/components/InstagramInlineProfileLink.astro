@@ -1,6 +1,6 @@
 ---
 import { copy, instagramHandleAriaLabel } from '#source/copy.ts';
-import { store } from '#source/store.ts';
+import { instagramUrl } from '#source/store.ts';
 
 const label = instagramHandleAriaLabel(
   copy.text.instagramHandle,
@@ -12,7 +12,7 @@ const label = instagramHandleAriaLabel(
   class="inline-link"
   data-tooltip={copy.text.instagramLabel}
   data-tooltip-position="top"
-  href={store.instagram.url}
+  href={instagramUrl}
   rel="noopener"
   target="_blank"
 >
