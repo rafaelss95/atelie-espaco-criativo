@@ -2,12 +2,18 @@
 import IconButton from '#components/IconButton.astro';
 import { copy } from '#source/copy.ts';
 
-type Properties = { id: string; title: string };
+type Properties = { id: string; isPicture?: boolean; title: string };
 
-const { id, title } = Astro.props as Properties;
+const { id, isPicture = false, title } = Astro.props as Properties;
 const titleId = `${id}-title`;
 ---
-<dialog aria-labelledby={titleId} class="overlay" data-part="overlay" id={id}>
+<dialog
+  aria-labelledby={titleId}
+  class="overlay"
+  data-part="overlay"
+  data-picture={isPicture ? '' : undefined}
+  id={id}
+>
   <div class="overlay-body" data-part="overlay-body">
     <div class="overlay-head">
       <h2 class="overlay-title" id={titleId}>
@@ -31,18 +37,18 @@ const titleId = `${id}-title`;
     color: var(--color-text);
     inset: 0;
     margin-inline: auto;
-    max-height: calc(100dvh - 2rem);
+    max-height: calc(100dvh - var(--overlay-room, 2rem));
     max-width: none;
     overflow: auto;
     padding: 0;
     text-align: start;
-    width: min(36rem, 100vw - 2rem);
+    width: var(--overlay-width, min(36rem, 100vw - 2rem));
   }
 
   .overlay-body {
     display: grid;
-    gap: var(--space-16);
-    padding: var(--space-20);
+    gap: var(--overlay-gap, var(--space-16));
+    padding: var(--overlay-padding, var(--space-20));
   }
 
   .overlay-head {
@@ -50,6 +56,7 @@ const titleId = `${id}-title`;
     display: flex;
     gap: var(--space-12);
     justify-content: space-between;
+    padding: var(--overlay-head-padding, 0);
   }
 
   .overlay-title {
@@ -69,6 +76,19 @@ const titleId = `${id}-title`;
     @media (prefers-reduced-motion: no-preference) {
       animation: fade-out var(--duration-200) ease both;
     }
+  }
+
+  .overlay[data-picture] {
+    --overlay-gap: 0;
+    --overlay-head-padding: var(--space-6) var(--space-6) var(--space-6)
+      var(--space-20);
+    --overlay-padding: 0;
+    --overlay-room: 1rem;
+    --overlay-width: min(
+      100vw - 1rem,
+      var(--picture-width, 36rem),
+      (100dvh - 4.875rem) * var(--picture-ratio, 1)
+    );
   }
 
   .overlay[open]:not([data-closing]),

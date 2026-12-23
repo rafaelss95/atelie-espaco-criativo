@@ -9,8 +9,10 @@ export function startOverlayPicture(overlay: HTMLElement, signal: AbortSignal): 
   const settle = (): void => {
     frame.toggleAttribute('data-loading', false);
   };
-  const ratio = Number(picture.getAttribute('width')) / Number(picture.getAttribute('height'));
-  frame.style.setProperty('--picture-ratio', String(ratio));
+  const width = Number(picture.getAttribute('width'));
+  const ratio = width / Number(picture.getAttribute('height'));
+  overlay.style.setProperty('--picture-ratio', String(ratio));
+  overlay.style.setProperty('--picture-width', `${String(width)}px`);
   frame.toggleAttribute('data-loading', !picture.complete);
   picture.addEventListener('error', settle, { signal });
   picture.addEventListener('load', settle, { signal });

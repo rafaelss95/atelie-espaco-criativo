@@ -45,7 +45,9 @@ type PictureModule = { default: ImageMetadata };
     quality={52}
     sizes={sizes}
     src={picture}
-    widths={isWhole ? [360, 720, 1200] : [240, 360, 450, 540, 720]}
+    widths={
+      isWhole ? [360, 720, 1200, picture.width] : [240, 360, 450, 540, 720]
+    }
   />
 )}
 <style>

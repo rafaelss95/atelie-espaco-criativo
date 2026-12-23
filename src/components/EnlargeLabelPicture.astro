@@ -32,7 +32,7 @@ const isCropped =
     sizes="(width > 60rem) 36rem, 100vw"
   />
 </button>
-<Overlay id={overlayId} title={label.name}>
+<Overlay id={overlayId} isPicture title={label.name}>
   <div class="enlarge-label-picture-frame" data-part="picture-frame">
     <span class="enlarge-label-picture-loading">
       <HeartIcon />
@@ -40,10 +40,12 @@ const isCropped =
     <SchoolLabelPicture
       isWhole
       label={label}
-      sizes="(width > 60rem) 40rem, 100vw"
+      sizes="(width > 60rem) 60rem, 100vw"
     />
+    <p class="enlarge-label-picture-note">
+      {copy.text.illustrativePictureLabel}
+    </p>
   </div>
-  <p class="enlarge-label-picture-note">{copy.text.illustrativePictureLabel}</p>
 </Overlay>
 <style>
   .enlarge-label-picture {
@@ -58,12 +60,8 @@ const isCropped =
   }
 
   .enlarge-label-picture-frame {
-    border-radius: var(--radius-18);
     display: grid;
-    justify-self: center;
-    overflow: hidden;
     position: relative;
-    width: min(100%, (100dvh - 13rem) * var(--picture-ratio, 1));
   }
 
   .enlarge-label-picture-frame:not([data-loading])
@@ -89,9 +87,15 @@ const isCropped =
   }
 
   .enlarge-label-picture-note {
-    color: var(--color-text-muted);
-    padding: var(--space-8) 0 0;
-    text-align: center;
+    background: var(--label-tone-ink);
+    border-radius: var(--radius-12);
+    bottom: var(--space-12);
+    color: var(--color-fixed-white);
+    font-size: var(--font-size-13);
+    font-weight: 700;
+    left: var(--space-12);
+    padding: var(--space-2) var(--space-10);
+    position: absolute;
   }
 
   .enlarge-label-picture:active {
