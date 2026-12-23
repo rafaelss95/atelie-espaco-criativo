@@ -34,6 +34,13 @@ test('the local database holds what the migrations store', async () => {
   ).resolves.toBeNull();
 });
 
+test('the migrations delete the party products and keep the feedbacks', async () => {
+  const database = migratedDatabase();
+  await expect(database.prepare('SELECT id FROM products').first()).resolves.toBeNull();
+  await expect(database.prepare('SELECT id FROM categories').first()).resolves.toBeNull();
+  await expect(database.prepare('SELECT id FROM feedbacks').first()).resolves.not.toBeNull();
+});
+
 async function answer(message: IncomingMessage, response: ServerResponse): Promise<void> {
   try {
     await answerWithLocalApi(message, response);

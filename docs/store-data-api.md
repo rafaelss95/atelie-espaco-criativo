@@ -16,4 +16,6 @@ Apply migrations with this command:
 npx wrangler d1 migrations apply atelie-espaco-criativo --remote
 ```
 
+Apply `0006_delete_party_products.sql` only after the site without the party catalog is live, because the earlier site still reads those products. Export the database first and keep the copy out of the repository.
+
 Manage these records with later D1 migrations.
