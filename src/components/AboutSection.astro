@@ -30,13 +30,11 @@ import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surf
         />
         <p>
           {copy.text.aboutUsStoryLeadPrefix}
-          <strong>{copy.text.storeName}</strong>
+          {copy.text.storeName}
           {copy.text.aboutUsStoryLeadBody}
         </p>
-        <p>{copy.text.aboutUsStoryMaker}</p>
-        <p>{copy.text.aboutUsStoryThemes}</p>
-        <p>{copy.text.aboutUsStoryPickup}</p>
         <p>
+          {copy.text.aboutUsStoryThemes}
           {copy.text.aboutUsInstagramLeadPrefix}
           <InstagramProfileLink surface={InstagramProfileLinkSurface.INLINE}>
             <strong>{copy.text.instagramHandle}</strong>
@@ -52,8 +50,8 @@ import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surf
     color: var(--color-text-muted);
     display: flex;
     flex-direction: column;
-    font-size: var(--font-size-16);
-    gap: var(--space-16);
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    gap: var(--space-20);
     justify-content: center;
     overflow-wrap: anywhere;
     padding: 0 var(--space-4);

@@ -22,16 +22,13 @@ export const copy = {
   text: {
     aboutMileneImageAlt: 'Milene, do Ateliê Espaço Criativo, segurando uma lembrança com flores',
     aboutUsHeading: 'Nossa história',
-    aboutUsInstagramBody: ', você acompanha os bastidores e as novidades do Ateliê.\n          ',
-    aboutUsInstagramLeadPrefix: '\n            No nosso perfil ',
+    aboutUsInstagramBody: ', você acompanha os bastidores e as novidades do Ateliê.',
+    aboutUsInstagramLeadPrefix: ' No nosso perfil ',
     aboutUsNavigationLabel: 'Nossa história',
     aboutUsStoryHeading: 'Quem faz tudo',
-    aboutUsStoryLeadBody: ' nasceu da paixão por celebrar a vida nos detalhes.\n          ',
-    aboutUsStoryLeadPrefix: '\n            O ',
-    aboutUsStoryMaker:
-      'Quem cuida de tudo é a Milene, aqui em Aracaju. Ela cria cada arte com o nome, a turma e o tema da criança, mostra para você e só começa a produzir depois da sua aprovação.',
-    aboutUsStoryPickup:
-      'Quando fica pronto, o pedido vai até você em Aracaju e regiões próximas, ou você retira aqui no ateliê, com hora marcada.',
+    aboutUsStoryLeadBody:
+      ' nasceu da paixão por celebrar a vida nos detalhes. Quem cuida de tudo é a Milene: ela cria cada arte com o nome, a turma e o tema da criança, mostra para você e só começa a produzir depois da sua aprovação.',
+    aboutUsStoryLeadPrefix: 'O ',
     aboutUsStoryThemes:
       'Pode ser o personagem preferido, um bichinho ou uma cor: fazemos em todos os temas. É assim que cada etiqueta sai com a cara de quem vai usar.',
     addToCartButton: ' Adicionar ao carrinho',

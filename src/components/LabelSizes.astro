@@ -3,9 +3,15 @@ import { Image } from 'astro:assets';
 import largeLabel from '#assets/label-size-large.webp';
 import mediumLabel from '#assets/label-size-medium.webp';
 import smallLabel from '#assets/label-size-small.webp';
-import largeSupplies from '#assets/supplies-large.webp';
-import mediumSupplies from '#assets/supplies-medium.webp';
-import smallSupplies from '#assets/supplies-small.webp';
+import book from '#assets/supplies/book.webp';
+import eraser from '#assets/supplies/eraser.webp';
+import folder from '#assets/supplies/folder.webp';
+import glue from '#assets/supplies/glue.webp';
+import marker from '#assets/supplies/marker.webp';
+import notebook from '#assets/supplies/notebook.webp';
+import pencil from '#assets/supplies/pencil.webp';
+import ruler from '#assets/supplies/ruler.webp';
+import scissors from '#assets/supplies/scissors.webp';
 import { copy } from '#source/copy.ts';
 
 const sizes = [
@@ -13,25 +19,24 @@ const sizes = [
     mark: 'P',
     picture: smallLabel,
     size: '2x5 cm',
-    supplies: smallSupplies,
+    supplies: [pencil, marker, scissors],
     use: copy.text.labelSizeSmallUse,
   },
   {
     mark: 'M',
     picture: mediumLabel,
     size: '3x5 cm',
-    supplies: mediumSupplies,
+    supplies: [glue, ruler, eraser],
     use: copy.text.labelSizeMediumUse,
   },
   {
     mark: 'G',
     picture: largeLabel,
     size: '6x8 cm',
-    supplies: largeSupplies,
+    supplies: [notebook, book, folder],
     use: copy.text.labelSizeLargeUse,
   },
 ];
-const supplyPositions = ['left', 'center', 'right'];
 ---
 <div class="label-sizes">
   <div class="label-sizes-layout">
@@ -46,35 +51,34 @@ const supplyPositions = ['left', 'center', 'right'];
             sizes="20rem"
             src={picture}
           />
-          <strong aria-hidden="true" class="label-sizes-mark">
+          <strong
+            aria-hidden="true"
+            class="label-sizes-corner label-sizes-mark"
+            data-mark={mark}
+          >
             {mark}
           </strong>
         </div>
       ))}
     </div>
     <ul class="label-sizes-list">
-      {sizes.map(({ mark, picture, size, supplies, use }) => (
-        <li>
+      {sizes.map(({ mark, size, supplies, use }) => (
+        <li class="label-sizes-item" data-mark={mark}>
           <strong class="label-sizes-measure" data-part="label-size-measure">
-            {mark} · {size}
+            <span class="label-sizes-mark" data-mark={mark}>
+              {mark}
+            </span>
+            {size}
           </strong>
-          <div class="label-sizes-supplies" data-mark={mark}>
-            <Image
-              alt=""
-              class="label-sizes-objects"
-              loading="lazy"
-              sizes="(width > 45rem) 34rem, 100vw"
-              src={supplies}
-            />
-            {supplyPositions.map((position) => (
+          <div class="label-sizes-supplies">
+            {supplies.map((supply) => (
               <Image
                 alt=""
-                class="label-sizes-tag"
-                data-part="label-size-supply-label"
-                data-position={position}
+                class="label-sizes-supply"
+                data-part="label-size-supply"
                 loading="lazy"
-                sizes="20rem"
-                src={picture}
+                sizes="13rem"
+                src={supply}
               />
             ))}
           </div>
@@ -89,34 +93,41 @@ const supplyPositions = ['left', 'center', 'right'];
     container-type: inline-size;
   }
 
-  .label-sizes-layout {
-    --label-centimeter: min(100cqw / 14.6, 2.4375rem);
-    align-items: center;
-    display: flex;
-    gap: var(--space-20) var(--space-48);
-    justify-content: center;
+  .label-sizes-corner {
+    position: absolute;
+    right: -0.7rem;
+    top: -1.1rem;
+  }
 
-    @container (width < 62rem) {
-      flex-direction: column;
+  .label-sizes-item {
+    align-content: start;
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .label-sizes-item[data-mark='G'] {
+    grid-column: 1 / -1;
+  }
+
+  .label-sizes-layout {
+    align-items: center;
+    display: grid;
+    gap: var(--space-20) var(--space-48);
+
+    @container (width >= 62rem) {
+      grid-template-columns: auto 1fr;
     }
   }
 
   .label-sizes-list {
+    --supply-centimeter: min((100cqw - 1rem) / 40.4, 0.78rem);
     display: grid;
-    gap: var(--space-22) var(--space-24);
+    gap: var(--space-20) min(4cqw, 2.5rem);
+    grid-template-columns:
+      minmax(calc(19.05 * var(--supply-centimeter)), auto)
+      minmax(calc(21.3 * var(--supply-centimeter)), auto);
+    justify-content: center;
     line-height: var(--line-height-snug);
-
-    @container (30rem <= width < 62rem) {
-      text-align: center;
-    }
-
-    @container (width < 62rem) {
-      width: 100%;
-    }
-
-    @container (width >= 62rem) {
-      flex: 0 1 34rem;
-    }
   }
 
   .label-sizes-mark {
@@ -124,31 +135,38 @@ const supplyPositions = ['left', 'center', 'right'];
     background: var(--label-tone);
     border: 0.1875rem solid var(--color-fixed-white);
     border-radius: 50%;
+    box-shadow: var(--shadow-small);
     color: var(--label-tone-ink);
     display: flex;
+    flex: none;
     font-family: var(--font-display);
-    font-size: var(--font-size-18);
+    font-size: var(--font-size-16);
     font-weight: var(--font-weight-display);
-    height: 2.375rem;
+    height: 2rem;
     justify-content: center;
     line-height: var(--line-height-flat);
-    position: absolute;
-    right: -0.75rem;
-    top: -1.375rem;
-    width: 2.375rem;
+    width: 2rem;
+  }
+
+  .label-sizes-mark[data-mark='G'] {
+    --label-tone: var(--label-tone-yellow);
+  }
+
+  .label-sizes-mark[data-mark='M'] {
+    --label-tone: var(--label-tone-teal);
+  }
+
+  .label-sizes-mark[data-mark='P'] {
+    --label-tone: var(--label-tone-pink);
   }
 
   .label-sizes-measure {
+    align-items: center;
     color: var(--color-heading);
-    display: block;
+    display: flex;
     font-size: var(--font-size-18);
     font-weight: 900;
-  }
-
-  .label-sizes-objects {
-    display: block;
-    height: auto;
-    width: 100%;
+    gap: var(--space-8);
   }
 
   .label-sizes-picture {
@@ -160,8 +178,9 @@ const supplyPositions = ['left', 'center', 'right'];
   }
 
   .label-sizes-pile {
-    flex: none;
-    height: calc(9.6 * var(--label-centimeter));
+    --label-centimeter: min(100cqw / 15.6, 2.15rem);
+    height: calc(7 * var(--label-centimeter));
+    margin-inline: auto;
     position: relative;
     width: calc(14.6 * var(--label-centimeter));
   }
@@ -174,82 +193,38 @@ const supplyPositions = ['left', 'center', 'right'];
   }
 
   .label-sizes-sticker[data-mark='G'] {
-    --label-tone: var(--label-tone-yellow);
     height: calc(6 * var(--label-centimeter) + 0.375rem);
-    left: calc(0.2 * var(--label-centimeter));
+    left: 0.2rem;
     rotate: -3deg;
-    top: calc(0.6 * var(--label-centimeter));
+    top: calc(0.5 * var(--label-centimeter));
     width: calc(8 * var(--label-centimeter) + 0.375rem);
   }
 
   .label-sizes-sticker[data-mark='M'] {
-    --label-tone: var(--label-tone-teal);
     height: calc(3 * var(--label-centimeter) + 0.375rem);
-    left: calc(8.5 * var(--label-centimeter));
-    rotate: 5deg;
-    top: calc(2.5 * var(--label-centimeter));
+    left: calc(8.8 * var(--label-centimeter));
+    rotate: 4deg;
+    top: calc(0.7 * var(--label-centimeter));
     width: calc(5 * var(--label-centimeter) + 0.375rem);
   }
 
   .label-sizes-sticker[data-mark='P'] {
-    --label-tone: var(--label-tone-pink);
     height: calc(2 * var(--label-centimeter) + 0.375rem);
-    left: calc(5 * var(--label-centimeter));
+    left: calc(9.2 * var(--label-centimeter));
     rotate: -2deg;
-    top: calc(6.9 * var(--label-centimeter));
+    top: calc(4.75 * var(--label-centimeter));
     width: calc(5 * var(--label-centimeter) + 0.375rem);
   }
 
   .label-sizes-supplies {
-    container-type: inline-size;
-    max-width: 34rem;
-    padding: var(--space-6) 0;
-    position: relative;
-
-    @container (width < 62rem) {
-      margin-inline: auto;
-    }
+    display: flex;
+    gap: calc(0.8 * var(--supply-centimeter));
   }
 
-  .label-sizes-supplies[data-mark='G'] {
-    --label-height: 6;
-    --label-middle: 5.2;
-    --label-width: 8;
-  }
-
-  .label-sizes-supplies[data-mark='M'] {
-    --label-height: 3;
-    --label-middle: 5;
-    --label-width: 5;
-  }
-
-  .label-sizes-supplies[data-mark='P'] {
-    --label-height: 2;
-    --label-middle: 2.5;
-    --label-width: 5;
-  }
-
-  .label-sizes-tag {
-    --supply-centimeter: calc(100cqw / 36);
-    border-radius: var(--radius-4);
-    box-shadow: 0 0 0 0.09375rem var(--color-fixed-white);
-    height: calc(var(--label-height) * var(--supply-centimeter));
-    object-fit: cover;
-    position: absolute;
-    top: calc(var(--space-6) + var(--label-middle) * var(--supply-centimeter));
-    translate: -50% -50%;
-    width: calc(var(--label-width) * var(--supply-centimeter));
-  }
-
-  .label-sizes-tag[data-position='center'] {
-    left: 50%;
-  }
-
-  .label-sizes-tag[data-position='left'] {
-    left: calc(100% / 6);
-  }
-
-  .label-sizes-tag[data-position='right'] {
-    left: calc(500% / 6);
+  .label-sizes-supply {
+    display: block;
+    flex: none;
+    height: calc(13.7 * var(--supply-centimeter));
+    width: auto;
   }
 </style>
