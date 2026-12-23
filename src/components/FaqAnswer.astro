@@ -11,6 +11,14 @@ const { child } = Astro.props as FaqAnswerProperties;
     <FaqChild child={child} />
   </div>
   <div class="faq-answer-bubble" data-part="faq-answer-bubble">
+    <svg
+      aria-hidden="true"
+      class="faq-answer-tail"
+      data-part="faq-answer-tail"
+      viewBox="0 0 46 26"
+    >
+      <path d="M46 7C31 8 14 6 2 1c9 11 27 20 44 22" />
+    </svg>
     <slot />
   </div>
 </div>
@@ -39,29 +47,24 @@ const { child } = Astro.props as FaqAnswerProperties;
     padding: var(--space-12) var(--space-14);
     place-content: center start;
     position: relative;
-    transform-origin: -1rem 2.375rem;
-  }
-
-  .faq-answer-bubble::before {
-    background: linear-gradient(
-      45deg,
-      var(--color-surface) 50%,
-      transparent 50%
-    );
-    border: solid var(--bubble-color);
-    border-width: 0 0 0.125rem 0.125rem;
-    content: '';
-    height: 0.875rem;
-    left: -0.5625rem;
-    position: absolute;
-    rotate: 45deg;
-    top: 1.9375rem;
-    width: 0.875rem;
+    transform-origin: -2.75rem 2.3125rem;
   }
 
   .faq-answer-child {
     justify-self: center;
     transform-origin: 50% 100%;
+  }
+
+  .faq-answer-tail {
+    fill: var(--color-surface);
+    height: 1.625rem;
+    left: -2.875rem;
+    position: absolute;
+    stroke: var(--bubble-color);
+    stroke-linejoin: round;
+    stroke-width: 2;
+    top: 2.125rem;
+    width: 2.875rem;
   }
 
   .faq-answer[data-child='boy'] {

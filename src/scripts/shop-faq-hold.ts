@@ -1,6 +1,7 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { findPart } from '#shop/shop-elements.ts';
 
+const ROOM_IN_PIXELS = 12;
 const latestHolds = new WeakMap<Shop, symbol>();
 
 export function holdPage(
@@ -24,7 +25,7 @@ export function holdPage(
     if (latestHolds.get(shop) !== hold || shop.signal.aborted) {
       return;
     }
-    const drift = question.getBoundingClientRect().top - top;
+    const drift = question.getBoundingClientRect().top - restingTop(question, main, top);
     scrollInstantly(main, main.scrollTop + drift);
     if (items.some((item) => isResizing(item))) {
       requestAnimationFrame(follow);
@@ -66,6 +67,23 @@ function isResizing(item: HTMLElement): boolean {
     .some(
       (animation) => !(animation instanceof CSSTransition) && animation.playState === 'running',
     );
+}
+
+function lowestVisiblePlace(main: HTMLElement): number {
+  const { bottom } = main.getBoundingClientRect();
+  const toTop = findPart('to-top', HTMLElement);
+  const buttonTop = toTop?.getBoundingClientRect().top ?? 0;
+  return (buttonTop > 0 ? Math.min(bottom, buttonTop) : bottom) - ROOM_IN_PIXELS;
+}
+
+function restingTop(question: HTMLElement, main: HTMLElement, top: number): number {
+  if (question.closest('[data-expanded]') == null) {
+    return top;
+  }
+  const height = question.closest('details')?.offsetHeight ?? 0;
+  const highest = main.getBoundingClientRect().top + ROOM_IN_PIXELS;
+  const hidden = Math.max(0, top + height - lowestVisiblePlace(main));
+  return Math.max(Math.min(top, highest), top - hidden);
 }
 
 function scrollInstantly(main: HTMLElement, top: number): void {
