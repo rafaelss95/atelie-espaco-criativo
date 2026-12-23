@@ -5,7 +5,7 @@ export const copy = {
   pages: {
     home: {
       canonical: siteUrl('/'),
-      description: `${store.name} (@${store.instagram.handle}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
+      description: `${store.name} (@${store.instagram}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
       image: shareImageUrl,
       robots: '',
       title: `${store.name} | Etiquetas Escolares Personalizadas`,
@@ -71,7 +71,7 @@ export const copy = {
     homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
     illustrativePictureLabel: 'Foto ilustrativa',
-    instagramHandle: `@${store.instagram.handle}`,
+    instagramHandle: `@${store.instagram}`,
     instagramLabel: 'Instagram',
     labelCollectionHeading: 'Do seu jeitinho',
     labelCollectionPill: 'Mascotinhos',

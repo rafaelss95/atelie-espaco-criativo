@@ -25,10 +25,6 @@ const { canonical, clientScript, description, image, robots, title } =
   Astro.props as ShopDocumentProperties;
 const canonicalHref = canonical.length > 0 ? canonical : siteUrl('/');
 const imageHref = image.length > 0 ? image : shareImageUrl;
-const robotsMarkup =
-  robots.length > 0 ? `<meta content="${robots}" name="robots"/>` : '';
-const shopScript = clientScript ? 'true' : 'false';
-const linkedData = JSON.stringify(storeJsonLd());
 ---
 <!doctype html>
 <html class="before-script" lang="pt-BR" transition:persist>
@@ -52,14 +48,18 @@ const linkedData = JSON.stringify(storeJsonLd());
     <meta content={title} name="twitter:title" />
     <meta content={description} name="twitter:description" />
     <meta content={imageHref} name="twitter:image" />
-    <Fragment set:html={robotsMarkup} />
+    {robots.length > 0 && <meta content={robots} name="robots" />}
     <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
     <link href="/favicon.ico" rel="icon" sizes="32x32" />
     <link href="/assets/favicon.png" rel="icon" sizes="192x192" />
-    <script is:inline set:html={linkedData} type="application/ld+json"></script>
+    <script
+      is:inline
+      set:html={JSON.stringify(storeJsonLd())}
+      type="application/ld+json"
+    ></script>
     <script is:inline set:html={firstPaintScript}></script>
   </head>
-  <body data-shop={shopScript}>
+  <body data-shop={clientScript ? 'true' : 'false'}>
     <slot />
     <PageTooltip />
     <script src="../scripts/shop.ts"></script>

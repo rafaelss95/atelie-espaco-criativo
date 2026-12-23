@@ -7,7 +7,7 @@ test('home JSON-LD Store lists Instagram in sameAs', async ({ page }) => {
   expect(JSON.parse(text ?? '{}')).toMatchObject({
     '@type': 'Store',
     sameAs: [instagramUrl],
-    telephone: `+${store.whatsapp.number}`,
+    telephone: `+${store.whatsapp}`,
   });
   expect(text).not.toContain('aggregateRating');
 });

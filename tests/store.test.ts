@@ -13,8 +13,8 @@ import {
 } from '#source/store.ts';
 
 test('builds WhatsApp links from the store number', () => {
-  expect(whatsappMeHref()).toBe(`https://wa.me/${store.whatsapp.number}`);
-  expect(whatsappSiteOrderHref()).toContain(`https://wa.me/${store.whatsapp.number}?text=`);
+  expect(whatsappMeHref()).toBe(`https://wa.me/${store.whatsapp}`);
+  expect(whatsappSiteOrderHref()).toContain(`https://wa.me/${store.whatsapp}?text=`);
   expect(decodeURIComponent(whatsappSiteQuestionHref())).toContain('tenho uma dúvida');
 });
 
