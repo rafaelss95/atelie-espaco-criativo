@@ -1,23 +1,14 @@
-import type { IncomingMessage } from 'node:http';
 import { defineConfig, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
-import { addresses } from '#source/addresses.ts';
 import { answerWithLocalApi } from '#source/local-api.ts';
+import { SITE_ADDRESS } from '#source/store.ts';
 
-const CATALOG_PATTERN = String.raw`^/catalogo(?:\?.*)?$`;
 const CUSTOM_MEDIA_PATTERN = /@custom-media (?<params>[^;]+);/gu;
 const LOCAL_ADDRESS = 'http://localhost';
-const PRODUCT_PAGES_PATH = '/produtos/';
-const TEMPLATE_PATH = '/produtos/_modelo';
 const localAnswers = {
   '/api': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
   '/sitemap.xml': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
-  [CATALOG_PATTERN]: { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
-  [PRODUCT_PAGES_PATH]: {
-    bypass: ({ url = '/' }: IncomingMessage) => templateAddress(url),
-    target: LOCAL_ADDRESS,
-  },
 };
 const screens = readFileSync(new URL('src/styles/screens.css', import.meta.url), 'utf8');
 
@@ -67,7 +58,7 @@ export default defineConfig({
     },
   ],
   prefetch: { defaultStrategy: 'viewport', prefetchAll: true },
-  site: addresses.site,
+  site: SITE_ADDRESS,
   trailingSlash: 'never',
   vite: {
     css: {
@@ -89,15 +80,3 @@ export default defineConfig({
     server: { proxy: localAnswers },
   },
 });
-
-function templateAddress(address: string): string {
-  const url = new URL(address, LOCAL_ADDRESS);
-  if (!url.pathname.startsWith(PRODUCT_PAGES_PATH) || url.pathname === TEMPLATE_PATH) {
-    return address;
-  }
-  url.searchParams.set(
-    'product-slug',
-    url.pathname.slice(PRODUCT_PAGES_PATH.length).replace(/\.html$/u, ''),
-  );
-  return `${TEMPLATE_PATH}${url.search}`;
-}

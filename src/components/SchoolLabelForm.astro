@@ -5,7 +5,7 @@ import SchoolLabelOptions from '#components/SchoolLabelOptions.astro';
 import SheetNotice from '#components/SheetNotice.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
-import { ButtonKind, ButtonLayout } from '#source/button.ts';
+import { ButtonKind } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import {
@@ -18,7 +18,7 @@ type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
 ---
-<form class="school-label-form" data-part="product-form">
+<form class="school-label-form" data-part="label-form">
   {!hasPricedChoice(label.options) && (
     <input name="label-price" type="hidden" value={schoolLabelPrice(label)} />
   )}
@@ -73,8 +73,7 @@ const { label } = Astro.props as Properties;
   </div>
   <Button
     dataKind={ButtonKind.WHATSAPP}
-    dataLayout={ButtonLayout.EXPANDED}
-    dataPart="product-order-link"
+    dataPart="label-order-link"
     href={whatsappSiteOrderHref()}
     rel="noopener"
     target="_blank"

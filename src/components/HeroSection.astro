@@ -7,7 +7,7 @@ import SchoolLabelLink from '#components/SchoolLabelLink.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import schoolBoy from '#assets/school-boy.webp';
 import schoolGirl from '#assets/school-girl.webp';
-import { ButtonKind, ButtonLayout } from '#source/button.ts';
+import { ButtonKind } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
 import { SchoolChildSide } from '#source/school-child-side.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
@@ -57,7 +57,6 @@ const kits = schoolLabels.filter(
       <div class="hero-section-actions">
         <Button
           dataKind={ButtonKind.PRIMARY}
-          dataLayout={ButtonLayout.EXPANDED}
           dataScroll={LABELS_ID}
           href={`/#${LABELS_ID}`}
         >

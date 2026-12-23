@@ -9,16 +9,20 @@ const emptySite = fakeEnvironment({
   },
 });
 
-test.each(['/404', '/etiquetas', '/etiquetas/kit-que-nao-existe', '/qualquer/pagina.html'])(
-  'sends the missing page %s to the home page',
-  async (path) => {
-    const response = await worker.fetch(getRequest(path), emptySite);
-    expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
-    expect(response.headers.get('Location')).toBe(`${API_ORIGIN}/`);
-  },
-);
+test.each([
+  '/404',
+  '/catalogo',
+  '/etiquetas',
+  '/etiquetas/kit-que-nao-existe',
+  '/produtos/tubete',
+  '/qualquer/pagina.html',
+])('sends the missing page %s to the home page', async (path) => {
+  const response = await worker.fetch(getRequest(path), emptySite);
+  expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
+  expect(response.headers.get('Location')).toBe(`${API_ORIGIN}/`);
+});
 
-test.each(['/api/unknown', '/assets/missing.png', '/_astro/missing.js'])(
+test.each(['/api/products', '/api/unknown', '/assets/missing.png', '/_astro/missing.js'])(
   'keeps %s as missing',
   async (path) => {
     const response = await worker.fetch(getRequest(path), emptySite);

@@ -8,7 +8,6 @@ import {
   horizontalOverflow,
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
-import { cartOpener } from '#tests/browser/helpers/cart';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import {
   desktopViewport,
@@ -32,7 +31,7 @@ const navigationLabels = [
   copy.text.processNavigationLabel,
   copy.text.schoolLabelsNavigationLabel,
 ];
-const pagePaths = [HOME_PATH, '/catalogo', '/produtos/kit-sacolinhas-meninas'];
+const pagePaths = [HOME_PATH, '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico'];
 const wideViewports = [
   desktopViewport,
   { height: 900, width: 1440 },
@@ -47,7 +46,7 @@ for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport]) {
     const targetSize = isNarrow ? NARROW_TARGET_SIZE_IN_PIXELS : TARGET_SIZE_IN_PIXELS;
     for (const path of pagePaths) {
       await page.goto(path);
-      const controls = headerControls(page, path);
+      const controls = headerControls(page);
       const boxes: NamedBox[] = [];
       for (const control of [menuButton(page), ...controls]) {
         boxes.push({ box: await boxOf(control), name: String(control) });
@@ -73,7 +72,7 @@ for (const size of wideViewports) {
     page,
   }) => {
     await page.setViewportSize(size);
-    for (const path of [HOME_PATH, '/catalogo']) {
+    for (const path of [HOME_PATH, '/etiquetas/kit-basico']) {
       await page.goto(path);
       await expect(menuButton(page)).toBeHidden();
       const boxes: NamedBox[] = [];
@@ -84,7 +83,7 @@ for (const size of wideViewports) {
       }
       expect(new Set(boxes.map(({ box }) => box.y)).size).toBe(1);
       const navigation = await boxOf(mainNavigation(page));
-      const [firstControl] = headerControls(page, path);
+      const [firstControl] = headerControls(page);
       const logoBox = await boxOf(brandLogo(page));
       const controlBox = await boxOf(firstControl);
       expect(navigation.x - logoBox.x - logoBox.width).toBeGreaterThanOrEqual(
@@ -134,10 +133,10 @@ for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport, desktopV
 }
 
 test('the logo of the header and of the footer leads home', async ({ page }) => {
-  await page.goto('/catalogo');
+  await page.goto('/etiquetas/cartela-avulsa');
   await page.getByRole('banner').locator('[data-part="brand-logo"]').click();
   await expect(page).toHaveURL(/\/$/u);
-  await page.goto('/produtos/cofrinho');
+  await page.goto('/etiquetas/kit-basico');
   const main = page.getByRole('main');
   await main.press('End');
   const footerLink = page.getByRole('contentinfo').locator('[data-part="brand-logo"]');
@@ -158,13 +157,9 @@ async function expectClearHeader(page: Page, boxes: ReadonlyArray<NamedBox>): Pr
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 }
 
-function headerControls(page: Page, path: string): [Locator, ...Locator[]] {
+function headerControls(page: Page): [Locator, ...Locator[]] {
   const header = page.getByRole('banner');
-  return [
-    header.getByRole('switch'),
-    ...(path === HOME_PATH ? [] : [cartOpener(page)]),
-    header.getByRole('link', { name: copy.text.whatsappWord }),
-  ];
+  return [header.getByRole('switch'), header.getByRole('link', { name: copy.text.whatsappWord })];
 }
 
 function headerHandle(page: Page): Locator {

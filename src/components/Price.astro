@@ -1,73 +1,26 @@
 ---
-import type { PriceSize } from '#source/price-size.ts';
+type Properties = { amount: string; isStruck?: boolean; part?: string };
 
-type Properties = {
-  amount: string;
-  isEmphasized?: boolean;
-  isHidden?: boolean;
-  isStruck?: boolean;
-  part?: string;
-  size?: PriceSize;
-};
-
-const {
-  amount,
-  isEmphasized = false,
-  isHidden = false,
-  isStruck = false,
-  part,
-  size,
-} = Astro.props as Properties;
+const { amount, isStruck = false, part } = Astro.props as Properties;
 ---
-<span
-  class="price"
-  data-emphasis={isEmphasized ? '' : undefined}
-  data-part={part}
-  data-size={size}
-  data-strike={isStruck ? '' : undefined}
-  hidden={isHidden}
->
+<span class="price" data-part={part} data-strike={isStruck ? '' : undefined}>
   {amount}
 </span>
 <style>
   .price {
+    display: inline-block;
     justify-self: start;
     position: relative;
     white-space: nowrap;
   }
 
-  .price:not([data-emphasis], [data-strike]) {
+  .price:not([data-strike]) {
     color: var(--price-color);
-  }
-
-  .price:not([hidden]) {
-    display: inline-block;
-  }
-
-  .price[data-emphasis] {
-    color: var(--color-text);
-    font-weight: 900;
-    line-height: var(--line-height-flat);
-  }
-
-  .price[data-emphasis]:not([data-size]) {
-    font-size: var(--font-size-18);
-  }
-
-  .price[data-size='large'] {
-    font-size: var(--font-size-16);
-  }
-
-  .price[data-size='medium'] {
-    font-size: var(--font-size-15);
-  }
-
-  .price[data-size='small'] {
-    font-size: var(--font-size-12);
   }
 
   .price[data-strike] {
     color: var(--color-text-muted);
+    font-size: var(--font-size-14);
     line-height: var(--line-height-flat);
   }
 
@@ -81,13 +34,5 @@ const {
     right: 0;
     top: 55%;
     transform: rotate(-8deg);
-  }
-
-  .price[data-strike]:not([data-size]) {
-    font-size: var(--font-size-14);
-  }
-
-  .price[hidden] {
-    display: none;
   }
 </style>

@@ -1,48 +1,30 @@
 ---
-import { ButtonKind, ButtonLayout, ButtonType } from '#source/button.ts';
+import type { ButtonKind } from '#source/button.ts';
 
 type ButtonProperties = {
-  ariaDescribedBy?: string;
   dataKind: ButtonKind;
-  dataLayout?: ButtonLayout | null;
   dataOrder?: string;
   dataPart?: string;
   dataScroll?: string;
-  dataSlot?: string;
   href?: string;
   rel?: string;
   target?: string;
-  type?: ButtonType;
 };
 
-const {
-  ariaDescribedBy,
-  dataKind,
-  dataLayout,
-  dataOrder,
-  dataPart,
-  dataScroll,
-  dataSlot,
-  href,
-  rel,
-  target,
-  type = ButtonType.BUTTON,
-} = Astro.props as ButtonProperties;
+const { dataKind, dataOrder, dataPart, dataScroll, href, rel, target } =
+  Astro.props as ButtonProperties;
 const Tag = href == null ? 'button' : 'a';
 ---
 <Tag
-  aria-describedby={ariaDescribedBy}
   class="button lift shine"
   data-kind={dataKind}
-  data-layout={dataLayout}
   data-order={dataOrder}
   data-part={dataPart}
   data-scroll={dataScroll}
-  data-slot={dataSlot}
   href={href}
   rel={rel}
   target={target}
-  type={href == null ? type : undefined}
+  type={href == null ? 'button' : undefined}
 >
   <slot />
 </Tag>
@@ -51,39 +33,16 @@ const Tag = href == null ? 'button' : 'a';
     --lift-distance: -0.1875rem;
     align-items: center;
     border: 0.125rem solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--color-fixed-white);
     display: inline-flex;
+    font-size: var(--font-size-14);
     font-weight: 800;
     gap: var(--space-8);
     justify-content: center;
     line-height: var(--line-height-snug);
-  }
-
-  .button:not(
-    [data-layout='dock'],
-    [data-layout='expanded'],
-    [data-layout='field-action']
-  ) {
-    min-height: 2.75rem;
-  }
-
-  .button:not([data-kind='secondary']) {
-    color: var(--color-fixed-white);
-  }
-
-  .button:not([data-layout='catalog']) {
-    font-size: var(--font-size-14);
-  }
-
-  .button:not([data-layout='catalog'], [data-layout='field-action']) {
+    min-height: 3.25rem;
     padding: var(--space-10) var(--space-20);
-  }
-
-  .button:not([data-layout='dock']) {
-    border-radius: var(--radius-pill);
-  }
-
-  .button[aria-disabled='true'] {
-    opacity: 0.45;
   }
 
   .button[data-kind='primary'] {
@@ -91,42 +50,8 @@ const Tag = href == null ? 'button' : 'a';
     box-shadow: 0 0.75rem 1.5rem rgb(214 77 121 / 30%);
   }
 
-  .button[data-kind='secondary'] {
-    background: var(--button-secondary-background);
-    border-color: var(--color-control-border);
-    color: var(--color-text);
-  }
-
   .button[data-kind='whatsapp'] {
     background: var(--color-whatsapp);
-  }
-
-  .button[data-kind='whatsapp'][data-layout='expanded'] {
     box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
-  }
-
-  .button[data-layout='catalog'] {
-    font-size: var(--font-size-13);
-    padding: var(--space-10) var(--space-14);
-  }
-
-  .button[data-layout='dock'] {
-    border-radius: 0;
-    min-height: 3.5rem;
-    width: 100%;
-  }
-
-  .button[data-layout='expanded'] {
-    min-height: 3.25rem;
-  }
-
-  .button[data-layout='field-action'] {
-    min-height: 3.25rem;
-    padding: var(--space-10) var(--space-12);
-    width: 100%;
-  }
-
-  .button[data-layout='full'] {
-    width: 100%;
   }
 </style>

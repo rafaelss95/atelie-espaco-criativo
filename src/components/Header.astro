@@ -1,6 +1,5 @@
 ---
 import SiteNavigation from '#components/SiteNavigation.astro';
-import CartHeaderIconButton from '#components/CartHeaderIconButton.astro';
 import MenuHeaderIconButton from '#components/MenuHeaderIconButton.astro';
 import BrandLockup from '#components/BrandLockup.astro';
 import MoonIcon from '#components/MoonIcon.astro';
@@ -10,9 +9,6 @@ import { copy } from '#source/copy.ts';
 import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
 import { whatsappSiteOrderHref } from '#source/store.ts';
-
-type Props = { cartIsOffered?: boolean };
-const { cartIsOffered = false } = Astro.props;
 ---
 <header class="header" data-part="header">
   <div class="header-content">
@@ -40,7 +36,6 @@ const { cartIsOffered = false } = Astro.props;
         </span>
       </button>
       <div class="header-orders">
-        <CartHeaderIconButton isOffered={cartIsOffered} />
         <WhatsAppButton
           href={whatsappSiteOrderHref()}
           layout={WhatsAppButtonLayoutType.COMPACT}

@@ -6,9 +6,9 @@ import { HttpStatusCode } from '#source/http-status-code.ts';
 import { answerWithLocalApi, migratedDatabase } from '#source/local-api.ts';
 
 test('the local server answers the store API from the migrations', async () => {
-  const response = await localAnswer('/api/products/tubete');
+  const response = await localAnswer('/api/feedbacks');
   expect(response.status).toBe(HttpStatusCode.OK);
-  await expect(response.json()).resolves.toMatchObject({ product: { routeSlug: 'tubete' } });
+  await expect(response.text()).resolves.toContain('"name":"Caio"');
   const missing = await localAnswer('/api/missing');
   expect(missing.status).toBe(HttpStatusCode.NOT_FOUND);
 });
@@ -19,40 +19,19 @@ test('the local server answers the sitemap from the migrations', async () => {
   await expect(response.text()).resolves.toContain('/etiquetas/kit-basico</loc>');
 });
 
-test('the local server keeps the preview host on the catalog redirect', async () => {
-  const response = await localAnswer('/catalogo', { redirect: 'manual' });
+test('the local server keeps the preview host on the way home', async () => {
+  const response = await localAnswer('/etiquetas', { redirect: 'manual' });
   expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
   expect(response.headers.get('Location')).toBe(`${new URL(response.url).origin}/`);
 });
 
-test('the local server reads the body of a request', async () => {
-  const response = await localAnswer('/api/coupons', {
-    body: JSON.stringify({ code: 'NO SUCH COUPON' }),
-    method: 'POST',
-  });
-  expect(response.status).toBe(HttpStatusCode.OK);
-  await expect(response.json()).resolves.toEqual({ coupon: null });
-});
-
 test('the local database holds what the migrations store', async () => {
   const database = migratedDatabase();
-  const { results } = await database.prepare('SELECT id FROM products').all();
+  const { results } = await database.prepare('SELECT slug FROM school_labels').all();
   expect(results.length).toBeGreaterThan(0);
-  const product = await database
-    .prepare('SELECT title FROM products WHERE route_slug = ?')
-    .bind('tubete')
-    .first();
-  expect(product).toEqual({ title: 'Tubete' });
   await expect(
-    database.prepare('SELECT title FROM products WHERE route_slug = ?').bind('missing').first(),
+    database.prepare("SELECT slug FROM school_labels WHERE slug = 'missing'").first(),
   ).resolves.toBeNull();
-});
-
-test('no product text shows an escaped character', async () => {
-  const { results } = await migratedDatabase()
-    .prepare("SELECT id FROM products WHERE description LIKE '%&%;%'")
-    .all();
-  expect(results).toEqual([]);
 });
 
 async function answer(message: IncomingMessage, response: ServerResponse): Promise<void> {

@@ -3,12 +3,13 @@ import { isStickerSize, stickerCount } from '#source/school-label-count.ts';
 import {
   choicePrices,
   choiceText,
+  firstPrice,
   schoolLabelOriginalPrice,
   schoolLabelPrice,
 } from '#source/school-label-price.ts';
 import { activeSchoolLabels } from '#source/school-labels.ts';
 
-test('the school labels keep the prices of the catalog', async () => {
+test('the school labels keep their prices', async () => {
   const labels = await activeSchoolLabels();
   const prices = labels.map((label) => [label.slug, schoolLabelPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
@@ -109,4 +110,11 @@ test('a label without a known material leaves it out', async () => {
     'kit-ideal': 'Papel fotográfico gloss',
     'kit-maternal': 'Todo em vinil lavável',
   });
+});
+
+test('the page of a label opens with its first price', async () => {
+  const labels = await activeSchoolLabels();
+  const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
+  expect.assert(sheet != null);
+  expect(firstPrice(sheet)).toBe('R$ 13,50');
 });

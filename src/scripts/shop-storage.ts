@@ -28,7 +28,6 @@ export function writeStored(kind: StorageKind, key: string, value: string | null
 function paintSavedTheme(): void {
   const { classList, dataset } = document.documentElement;
   classList.replace('before-script', 'javascript');
-  dataset.season = 'natal';
   dataset.theme = globalThis.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   try {
     const saved = localStorage.getItem('atelie-theme');

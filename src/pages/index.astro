@@ -1,6 +1,5 @@
 ---
 import Header from '#components/Header.astro';
-import CartPanel from '#components/CartPanel.astro';
 import Footer from '#components/Footer.astro';
 import MobileFloatChrome from '#components/MobileFloatChrome.astro';
 import FeedbackIcon from '#components/FeedbackIcon.astro';
@@ -13,7 +12,7 @@ import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
 import LabelFactsSection from '#components/LabelFactsSection.astro';
 import LabelSizesSection from '#components/LabelSizesSection.astro';
-import SchoolLabelCatalog from '#components/SchoolLabelCatalog.astro';
+import SchoolLabelGroups from '#components/SchoolLabelGroups.astro';
 import { copy } from '#source/copy.ts';
 ---
 <ShopLayout
@@ -32,7 +31,7 @@ import { copy } from '#source/copy.ts';
     <HeroSection />
     <LabelFactsSection />
     <LabelSizesSection />
-    <SchoolLabelCatalog />
+    <SchoolLabelGroups />
     <ProcessSection />
     <FeedbackSection
       heading={copy.text.feedbacksSectionHeading}
@@ -43,7 +42,6 @@ import { copy } from '#source/copy.ts';
     <FaqSection />
   </main>
   <Footer />
-  <CartPanel />
   <MobileFloatChrome />
   <ToTopButton />
 </ShopLayout>

@@ -1,67 +1,53 @@
 ---
 import ChoicePrice from '#components/ChoicePrice.astro';
-import type { ChoiceTone } from '#source/choice-tone.ts';
 import type { ChoicePrices } from '#source/school-label-price.ts';
 
 type ChoiceOption = {
-  ariaLabel?: string;
-  icon?: any;
   isSelected?: boolean;
   note?: string;
   prices?: ChoicePrices | null;
   text?: string;
-  tone?: ChoiceTone;
   value: string;
 };
 
-type Properties = {
-  dataChoice?: string;
-  label: string;
-  name: string;
-  options: ChoiceOption[];
-};
+type Properties = { label: string; name: string; options: ChoiceOption[] };
 
-const { dataChoice, label, name, options } = Astro.props as Properties;
+const { label, name, options } = Astro.props as Properties;
 ---
 <fieldset class="choice-fieldset">
   <legend class="choice-fieldset-legend">{label}</legend>
-  <div class="choice-fieldset-options" data-choice={dataChoice}>
-    {options.map((option) => {
-      const Icon = option.icon;
-      return (
-        <label class="choice-fieldset-option" data-tone={option.tone}>
-          <input
-            aria-label={option.ariaLabel}
-            checked={option.isSelected}
-            class="choice-fieldset-input"
-            data-original-price={option.prices?.originalPrice}
-            data-price={option.prices?.price}
-            name={name}
-            type="radio"
-            value={option.value}
-          />
-          <span class="choice-fieldset-face">
-            {Icon ? <Icon /> : null}
-            {option.prices == null ? (
-              <span
-                class="choice-fieldset-text"
-                data-noted={option.note == null ? undefined : ''}
-              >
-                {option.note == null ? option.value : option.text}{' '}
-                {option.note != null && (
-                  <span class="choice-fieldset-note">{option.note}</span>
-                )}
-              </span>
-            ) : (
-              <ChoicePrice
-                label={option.text ?? option.value}
-                prices={option.prices}
-              />
-            )}
-          </span>
-        </label>
-      );
-    })}
+  <div class="choice-fieldset-options">
+    {options.map((option) => (
+      <label class="choice-fieldset-option">
+        <input
+          checked={option.isSelected}
+          class="choice-fieldset-input"
+          data-original-price={option.prices?.originalPrice}
+          data-price={option.prices?.price}
+          name={name}
+          type="radio"
+          value={option.value}
+        />
+        <span class="choice-fieldset-face">
+          {option.prices == null ? (
+            <span
+              class="choice-fieldset-text"
+              data-noted={option.note == null ? undefined : ''}
+            >
+              {option.note == null ? option.value : option.text}{' '}
+              {option.note != null && (
+                <span class="choice-fieldset-note">{option.note}</span>
+              )}
+            </span>
+          ) : (
+            <ChoicePrice
+              label={option.text ?? option.value}
+              prices={option.prices}
+            />
+          )}
+        </span>
+      </label>
+    ))}
   </div>
 </fieldset>
 <style>
@@ -112,10 +98,10 @@ const { dataChoice, label, name, options } = Astro.props as Properties;
   }
 
   .choice-fieldset-input:checked + .choice-fieldset-face {
-    background: var(--choice-background);
-    border-color: var(--choice-accent);
-    box-shadow: inset 0 0 0 0.0625rem var(--choice-accent);
-    color: var(--choice-text);
+    background: var(--color-surface-rose);
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 0.0625rem var(--color-accent);
+    color: var(--color-text-accent-strong);
   }
 
   .choice-fieldset-input:focus-visible + .choice-fieldset-face {
@@ -149,18 +135,6 @@ const { dataChoice, label, name, options } = Astro.props as Properties;
     flex: 1;
     min-width: min-content;
     position: relative;
-  }
-
-  .choice-fieldset-option:not([data-tone='boys']) {
-    --choice-accent: var(--color-accent);
-    --choice-background: var(--color-surface-rose);
-    --choice-text: var(--color-text-accent-strong);
-  }
-
-  .choice-fieldset-option[data-tone='boys'] {
-    --choice-accent: var(--color-accent-boys);
-    --choice-background: var(--color-choice-boys-background);
-    --choice-text: var(--color-choice-boys-text);
   }
 
   .choice-fieldset-options {

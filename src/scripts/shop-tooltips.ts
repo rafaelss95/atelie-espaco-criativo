@@ -17,7 +17,7 @@ enum TooltipPosition {
   TOP = 'top',
 }
 
-export function hidePageTooltip(shop: Shop): void {
+function hidePageTooltip(shop: Shop): void {
   const { state } = shop;
   state.tooltipHost = null;
   hideTooltipElement(shop.elements.pageTooltip);

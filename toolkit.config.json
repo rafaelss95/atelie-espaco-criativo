@@ -8,24 +8,6 @@
       "path": "/"
     },
     {
-      "kilobyteBudgets": { "image": 500, "script": 60, "total": 700 },
-      "maximumRequestCount": 40,
-      "name": "catalog",
-      "path": "/catalogo"
-    },
-    {
-      "kilobyteBudgets": { "image": 60, "script": 60, "total": 200 },
-      "maximumRequestCount": 40,
-      "name": "not-found",
-      "path": "/404"
-    },
-    {
-      "kilobyteBudgets": { "image": 500, "script": 60, "total": 700 },
-      "maximumRequestCount": 40,
-      "name": "school-labels",
-      "path": "/etiquetas"
-    },
-    {
       "kilobyteBudgets": { "image": 250, "script": 60, "total": 450 },
       "maximumRequestCount": 40,
       "name": "basic-kit",

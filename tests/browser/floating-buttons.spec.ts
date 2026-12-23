@@ -10,7 +10,6 @@ import {
   expectInsideScreen,
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
-import { saveKit, sideCartButton } from '#tests/browser/helpers/cart';
 import { settle } from '#tests/browser/helpers/motion';
 import { isPhone } from '#tests/browser/helpers/viewports';
 
@@ -25,7 +24,6 @@ const TARGET_SIZE_IN_PIXELS = 44;
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://wa.me/**', (route) => route.fulfill({ body: '' }));
-  await saveKit(page);
   await page.goto('/');
 });
 
@@ -44,22 +42,6 @@ test('the floating buttons stay apart, low, and large enough to tap @safari', as
   for (const { box, name } of boxes) {
     expect(await cursorAt(page, centerOf(box)), name).toBe('pointer');
   }
-});
-
-test('the side button stays centered on the right edge @no-tablet', async ({
-  page,
-}, information) => {
-  const button = sideCartButton(page);
-  if (isPhone(information)) {
-    await expect(button).toBeHidden();
-    return;
-  }
-  const box = await boxOf(button);
-  const screen = await screenOf(page);
-  const header = await boxOf(page.getByRole('banner'));
-  const drift = centerOf(box).top - screen.height * LOW_AREA_RATIO;
-  expect(Math.abs(drift)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS + centerOf(header).top);
-  expect(box.x + box.width).toBe(screen.width);
 });
 
 test('WhatsApp floats with a label on wide screens and stays in the header on phones @no-tablet', async ({
@@ -184,9 +166,7 @@ function floatingChat(page: Page): Locator {
 
 async function floatingBoxes(page: Page): Promise<NamedBox[]> {
   const boxes: NamedBox[] = [];
-  const floating = floatingChat(page)
-    .or(page.getByRole('button', { name: copy.text.backToTopAriaLabel }))
-    .or(sideCartButton(page));
+  const floating = floatingChat(page).or(topButton(page));
   for (const locator of await floating.filter({ visible: true }).all()) {
     boxes.push({ box: await boxOf(locator), name: String(locator) });
   }

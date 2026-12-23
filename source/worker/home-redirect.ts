@@ -14,7 +14,7 @@ export async function assetOrHome(
     : response;
 }
 
-export function redirectToHome(request: Request): Response {
+function redirectToHome(request: Request): Response {
   return Response.redirect(new URL('/', request.url).href, HttpStatusCode.TEMPORARY_REDIRECT);
 }
 

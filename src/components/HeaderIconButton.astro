@@ -4,13 +4,10 @@ import { HeaderIconTone } from '#source/header-icon-tone.ts';
 type HeaderIconButtonProperties = {
   'aria-controls'?: string;
   ariaExpanded?: boolean;
-  ariaHaspopup?: 'dialog';
   ariaLabel: string;
   dataOrder?: string;
   dataPart?: string;
-  dataSlot?: string;
   href?: string;
-  isHidden?: boolean;
   tone: HeaderIconTone;
   tooltip: string;
 };
@@ -18,13 +15,10 @@ type HeaderIconButtonProperties = {
 const {
   'aria-controls': ariaControls,
   ariaExpanded,
-  ariaHaspopup,
   ariaLabel,
   dataOrder,
   dataPart,
-  dataSlot,
   href,
-  isHidden = false,
   tone,
   tooltip,
 } = Astro.props as HeaderIconButtonProperties;
@@ -34,17 +28,13 @@ const Tag = isLink ? 'a' : 'button';
 <Tag
   aria-controls={ariaControls}
   aria-expanded={ariaExpanded}
-  aria-haspopup={ariaHaspopup}
   aria-label={ariaLabel}
   class="header-icon-button lift"
-  data-header-action="true"
   data-order={dataOrder}
   data-part={dataPart}
-  data-slot={dataSlot}
   data-tone={tone}
   data-tooltip={tooltip}
   data-tooltip-position="bottom"
-  hidden={isHidden}
   href={href}
   rel={isLink ? 'noopener' : undefined}
   target={isLink ? '_blank' : undefined}
@@ -89,7 +79,7 @@ const Tag = isLink ? 'a' : 'button';
     }
   }
 
-  .header-icon-button:not([data-tone='menu'], [hidden]) {
+  .header-icon-button:not([data-tone='menu']) {
     display: inline-flex;
   }
 
@@ -103,10 +93,6 @@ const Tag = isLink ? 'a' : 'button';
     --menu-line-shift: 0.4375rem;
     --menu-line-turn: 45deg;
     --menu-middle-line: transparent;
-  }
-
-  .header-icon-button[data-tone='cart'] {
-    color: var(--color-accent);
   }
 
   .header-icon-button[data-tone='menu'] {
@@ -123,9 +109,5 @@ const Tag = isLink ? 'a' : 'button';
 
   .header-icon-button[data-tone='whatsapp'] {
     color: var(--color-whatsapp-icon);
-  }
-
-  .header-icon-button[hidden] {
-    display: none;
   }
 </style>

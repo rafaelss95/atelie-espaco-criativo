@@ -1,20 +1,11 @@
 import type { Shop } from '#shop/shop-state.ts';
-import { syncCartOpeners } from '#shop/shop-cart-view.ts';
-import {
-  findPart,
-  findParts,
-  isHidden,
-  pixelLength,
-  restartAnimation,
-} from '#shop/shop-elements.ts';
+import { findPart, findParts, pixelLength, restartAnimation } from '#shop/shop-elements.ts';
 
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
-const FALLBACK_FLOAT_HEIGHT_IN_PIXELS = 72;
 const FALLBACK_ROOT_FONT_SIZE_IN_PIXELS = 16;
 const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 1;
 const FOOTER_SCROLL_GAP_IN_PIXELS = 72;
 const SCROLL_END_TOLERANCE_IN_PIXELS = 1;
-const SCROLL_TAIL_GAP_IN_PIXELS = 8;
 
 export function startFloats(shop: Shop): void {
   const { state } = shop;
@@ -59,8 +50,6 @@ function placeFloats(shop: Shop, isFooterAlreadyShown: boolean): boolean {
   const footer = findPart('footer', HTMLElement);
   const main = document.querySelector('main');
   root.style.setProperty('--header-height', `${String(header?.offsetHeight ?? 0)}px`);
-  syncFloatHeight();
-  syncCartOpeners(shop);
   if (footer == null || main == null) {
     root.style.setProperty('--float-lift', '0rem');
     return isFooterAlreadyShown;
@@ -119,40 +108,10 @@ function showPresses(signal: AbortSignal): void {
   }
 }
 
-function syncFloatHeight(): void {
-  let floatHeight = 0;
-  for (const float of [
-    findParts('float-navigation', HTMLElement),
-    findParts('to-top', HTMLElement),
-  ].flat()) {
-    const style = getComputedStyle(float);
-    const isShown = !isHidden(float) && style.display !== 'none' && style.visibility !== 'hidden';
-    if (isShown) {
-      floatHeight = Math.max(floatHeight, float.offsetHeight);
-    }
-  }
-  const tail =
-    (floatHeight > 0 ? floatHeight : FALLBACK_FLOAT_HEIGHT_IN_PIXELS) + SCROLL_TAIL_GAP_IN_PIXELS;
-  document.documentElement.style.setProperty('--float-chrome-height', remLength(tail));
-}
-
-function watchContentSize(
-  { elements, signal }: Shop,
-  main: HTMLElement | null,
-  place: () => void,
-): void {
-  const contentObserver = new ResizeObserver(() => {
-    const isCartOpen = Object.hasOwn(document.documentElement.dataset, 'cartLock');
-    if (!isCartOpen) {
-      place();
-    }
-  });
-  const sections = [
-    [elements.cartPanel],
-    findParts('footer', HTMLElement),
-    [...(main?.children ?? [])],
-  ].flat();
-  for (const section of sections) {
+function watchContentSize({ signal }: Shop, main: HTMLElement | null, place: () => void): void {
+  const contentObserver = new ResizeObserver(place);
+  const sections = [findParts('footer', HTMLElement), [...(main?.children ?? [])]];
+  for (const section of sections.flat()) {
     contentObserver.observe(section);
     signal.addEventListener(
       'abort',

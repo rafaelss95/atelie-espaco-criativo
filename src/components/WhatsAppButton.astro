@@ -2,7 +2,7 @@
 import Button from '#components/Button.astro';
 import HeaderIconButton from '#components/HeaderIconButton.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
-import { ButtonKind, ButtonLayout } from '#source/button.ts';
+import { ButtonKind } from '#source/button.ts';
 import { copy } from '#source/copy.ts';
 import { HeaderIconTone } from '#source/header-icon-tone.ts';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type.ts';
@@ -11,23 +11,15 @@ type WhatsAppButtonProperties = {
   href: string;
   layout: WhatsAppButtonLayoutType;
   partId?: string;
-  slotName?: string;
 };
 
-const { href, layout, partId, slotName } =
-  Astro.props as WhatsAppButtonProperties;
-const buttonLayouts = {
-  [WhatsAppButtonLayoutType.COMPACT]: null,
-  [WhatsAppButtonLayoutType.DOCK]: ButtonLayout.DOCK,
-  [WhatsAppButtonLayoutType.EXPANDED]: ButtonLayout.EXPANDED,
-} satisfies Record<WhatsAppButtonLayoutType, ButtonLayout | null>;
+const { href, layout, partId } = Astro.props as WhatsAppButtonProperties;
 ---
 {layout === WhatsAppButtonLayoutType.COMPACT ? (
   <HeaderIconButton
     ariaLabel={copy.text.whatsappWord}
     dataOrder="whatsapp"
     dataPart={partId}
-    dataSlot={slotName ?? 'desktop-order'}
     href={href}
     tone={HeaderIconTone.WHATSAPP}
     tooltip={copy.text.whatsappWord}
@@ -37,10 +29,8 @@ const buttonLayouts = {
 ) : (
   <Button
     dataKind={ButtonKind.WHATSAPP}
-    dataLayout={buttonLayouts[layout]}
     dataOrder="whatsapp"
     dataPart={partId}
-    dataSlot={slotName}
     href={href}
     rel="noopener"
     target="_blank"

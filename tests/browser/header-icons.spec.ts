@@ -3,48 +3,42 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
-import { cartOpener, saveKit } from '#tests/browser/helpers/cart';
 import { styleOf, TRANSPARENT } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
 import { saveTheme, themeOf, ThemeName, tokenColor } from '#tests/browser/helpers/themes';
 
-const EXTRA_GAP_IN_PIXELS = 2;
 const HOVER_LIFT_IN_PIXELS = 1;
-const pagePaths = ['/', '/catalogo'];
+const WHATSAPP_SURFACES =
+  '[data-kind="whatsapp"]:not([data-layout="floating"]), [data-kind="whatsapp"] [data-part="floating-pill"]';
+const pagePaths = ['/', '/etiquetas/kit-basico'];
 
 test.beforeEach(async ({ colorScheme, page }) => {
-  await saveKit(page);
   await saveTheme(page, themeOf(colorScheme));
 });
 
 for (const path of pagePaths) {
-  test(`the header icons share one hover on ${path} @mouse`, async ({ page }) => {
+  test(`the WhatsApp icon of the header lifts on ${path} @mouse`, async ({ page }) => {
     await page.goto(path);
-    for (const icon of headerIcons(page)) {
-      const before = await boxOf(icon);
-      await icon.hover();
-      await expect
-        .poll(async () => {
-          const box = await boxOf(icon);
-          return before.y - box.y;
-        })
-        .toBeGreaterThan(HOVER_LIFT_IN_PIXELS);
-      await settle(icon);
-      await expect(icon).toHaveCSS('background-color', TRANSPARENT);
-      await expect(icon).toHaveCSS('box-shadow', 'none');
-    }
+    const icon = headerWhatsApp(page);
+    const before = await boxOf(icon);
+    await icon.hover();
+    await expect
+      .poll(async () => {
+        const box = await boxOf(icon);
+        return before.y - box.y;
+      })
+      .toBeGreaterThan(HOVER_LIFT_IN_PIXELS);
+    await settle(icon);
+    await expect(icon).toHaveCSS('background-color', TRANSPARENT);
+    await expect(icon).toHaveCSS('box-shadow', 'none');
   });
 
-  test(`the theme switch has no box and sits apart from the cart on ${path}`, async ({ page }) => {
+  test(`the theme switch has no box on ${path}`, async ({ page }) => {
     await page.goto(path);
     const themeSwitch = page.getByRole('switch');
     await expect(themeSwitch).toHaveCSS('background-color', TRANSPARENT);
     await expect(themeSwitch).toHaveCSS('border-top-width', '0px');
     await expect(themeSwitch).toHaveCSS('box-shadow', 'none');
-    const [cart, whatsApp] = headerIcons(page);
-    expect(await gapBetween(themeSwitch, cart)).toBeGreaterThanOrEqual(
-      (await gapBetween(cart, whatsApp)) + EXTRA_GAP_IN_PIXELS,
-    );
   });
 }
 
@@ -53,19 +47,18 @@ for (const theme of Object.values(ThemeName)) {
     test.use({ colorScheme: theme });
 
     for (const path of pagePaths) {
-      test(`the header icons share one look on ${path}`, async ({ page }) => {
+      test(`the WhatsApp icon of the header matches the theme switch on ${path}`, async ({
+        page,
+      }) => {
         await page.goto(path);
-        const reference = await boxOf(cartOpener(page));
-        const tokens = ['--color-accent', '--color-whatsapp-icon'];
-        for (const [index, icon] of headerIcons(page).entries()) {
-          const box = await boxOf(icon);
-          expect(box.width).toBe(reference.width);
-          expect(box.height).toBe(reference.height);
-          expect(box.y).toBe(reference.y);
-          await expect(icon).toHaveCSS('background-color', TRANSPARENT);
-          await expect(icon).toHaveCSS('box-shadow', 'none');
-          await expect(icon).toHaveCSS('color', await tokenColor(page, tokens[index] ?? ''));
-        }
+        const icon = headerWhatsApp(page);
+        const box = await boxOf(icon);
+        const reference = await boxOf(page.getByRole('switch'));
+        expect(box.height).toBe(reference.height);
+        expect(box.y).toBe(reference.y);
+        await expect(icon).toHaveCSS('background-color', TRANSPARENT);
+        await expect(icon).toHaveCSS('box-shadow', 'none');
+        await expect(icon).toHaveCSS('color', await tokenColor(page, '--color-whatsapp-icon'));
       });
     }
 
@@ -78,12 +71,10 @@ for (const theme of Object.values(ThemeName)) {
       expect(violations).toEqual([]);
     });
 
-    for (const path of [...pagePaths, '/produtos/lousa-magica']) {
+    for (const path of [...pagePaths, '/etiquetas/cartela-avulsa']) {
       test(`every WhatsApp button is WhatsApp green on ${path}`, async ({ page }) => {
         await page.goto(path);
-        const buttons = await page
-          .locator('[data-kind="whatsapp"], [data-part="share-link"]')
-          .all();
+        const buttons = await page.locator(WHATSAPP_SURFACES).all();
         expect(buttons.length).toBeGreaterThan(0);
         const green = await tokenColor(page, '--color-whatsapp');
         for (const button of buttons) {
@@ -95,13 +86,6 @@ for (const theme of Object.values(ThemeName)) {
   });
 }
 
-async function gapBetween(one: Locator, other: Locator): Promise<number> {
-  const first = await boxOf(one);
-  const second = await boxOf(other);
-  return second.x - first.x - first.width;
-}
-
-function headerIcons(page: Page): [Locator, Locator] {
-  const header = page.getByRole('banner');
-  return [cartOpener(page), header.getByRole('link', { name: copy.text.whatsappWord })];
+function headerWhatsApp(page: Page): Locator {
+  return page.getByRole('banner').getByRole('link', { name: copy.text.whatsappWord });
 }

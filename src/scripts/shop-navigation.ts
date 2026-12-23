@@ -1,5 +1,4 @@
 import type { Shop } from '#shop/shop-state.ts';
-import { closeCart } from '#shop/shop-cart-panel.ts';
 import { findPart, partSelector, prefersReducedMotion } from '#shop/shop-elements.ts';
 import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
 import { copy } from '#source/copy.ts';
@@ -93,11 +92,9 @@ function scrollToLinkedPart(shop: Shop, event: MouseEvent): void {
     return;
   }
   event.preventDefault();
-  closeCart(shop, () => {
-    state.isHeaderNavigationScrolling = true;
-    scrollMainToPart(name, 'smooth');
-    requestAnimationFrame(updateScrollSpy);
-  });
+  state.isHeaderNavigationScrolling = true;
+  scrollMainToPart(name, 'smooth');
+  requestAnimationFrame(updateScrollSpy);
 }
 
 function setMenu(isOpen: boolean): void {

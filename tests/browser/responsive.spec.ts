@@ -8,43 +8,24 @@ import {
   horizontalOverflow,
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
-import { openCart } from '#tests/browser/helpers/cart';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { ThemeName } from '#tests/browser/helpers/themes';
 import { isPhone, sizeName } from '#tests/browser/helpers/viewports';
 
-const CATALOG_LANDMARK = 'main:has([data-filter] ~ [data-filter]) [data-part="product-card"]';
 const EDGE_TOLERANCE_IN_PIXELS = 2;
-const PAGE_LANDMARK = 'h1';
-const PRODUCT_LANDMARK = '[data-part="product-art-live"]';
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const KIT_PATH = '/etiquetas/kit-basico';
 const TARGET_SIZE_IN_PIXELS = 44;
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const pages = [
-  { landmark: PAGE_LANDMARK, name: 'home', path: '/' },
-  { landmark: CATALOG_LANDMARK, name: 'catalog', path: '/catalogo' },
-  { landmark: PAGE_LANDMARK, name: 'basic-kit', path: '/etiquetas/kit-basico' },
-  { landmark: PRODUCT_LANDMARK, name: 'baptism-box', path: '/produtos/caixa-padrinhos-batizado' },
-  { landmark: PRODUCT_LANDMARK, name: 'small-boxes', path: '/produtos/caixinhas' },
-  { landmark: PRODUCT_LANDMARK, name: 'boy-table', path: '/produtos/combo-mesa-meninos' },
-  { landmark: PRODUCT_LANDMARK, name: 'filters', path: '/produtos/filtros-instagram' },
-  { landmark: PRODUCT_LANDMARK, name: 'reveal', path: '/produtos/kit-cha-revelacao' },
-  { landmark: PRODUCT_LANDMARK, name: 'cinema', path: '/produtos/kit-cineminha' },
-  { landmark: PRODUCT_LANDMARK, name: 'bucket', path: '/produtos/kit-diversao-balde' },
-  { landmark: PRODUCT_LANDMARK, name: 'adventure', path: '/produtos/kit-festa-aventura-meninos' },
-  { landmark: PRODUCT_LANDMARK, name: 'luxury', path: '/produtos/kit-festa-luxo-meninas' },
-  {
-    landmark: PRODUCT_LANDMARK,
-    name: 'baptism-favors',
-    path: '/produtos/kit-lembrancinhas-batizado',
-  },
-  { landmark: PRODUCT_LANDMARK, name: 'easy-kit', path: '/produtos/kit-montagem-facil' },
-  { landmark: PRODUCT_LANDMARK, name: 'bags', path: '/produtos/kit-sacolinhas-meninas' },
-  { landmark: PRODUCT_LANDMARK, name: 'board', path: '/produtos/lousa-magica' },
-  { landmark: PRODUCT_LANDMARK, name: 'ziplock', path: '/produtos/saquinho-ziplock' },
-  { landmark: PRODUCT_LANDMARK, name: 'super-kit', path: '/produtos/super-kit-festa' },
-  { landmark: PRODUCT_LANDMARK, name: 'tube', path: '/produtos/tubete' },
+  { name: 'home', path: '/' },
+  { name: 'basic-kit', path: KIT_PATH },
+];
+const fittingPages = [
+  ...pages,
+  { name: 'keychain', path: '/etiquetas/chaveiro' },
+  { name: 'mixed-sheet', path: '/etiquetas/cartela-avulsa-mista' },
+  { name: 'sheet', path: '/etiquetas/cartela-avulsa' },
 ];
 const phoneSizes = [
   { height: 640, width: 320 },
@@ -65,7 +46,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-for (const { name, path } of pages) {
+for (const { name, path } of fittingPages) {
   test(`the page ${name} fits every size @responsive`, async ({ page }, information) => {
     for (const size of isPhone(information) ? phoneSizes : wideSizes) {
       await page.setViewportSize(size);
@@ -95,8 +76,9 @@ test('the open panels stay inside the screen @responsive', async ({ page }, info
       await expectInsideScreen(mainNavigation(page));
       await page.keyboard.press('Escape');
     }
-    await page.goto('/catalogo');
-    const dialog = await openCart(page);
+    await page.goto(KIT_PATH);
+    await page.getByRole('button', { name: copy.text.labelSizesLink }).click();
+    const dialog = page.getByRole('dialog');
     await expectInsideScreen(dialog);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
@@ -128,15 +110,10 @@ for (const theme of Object.values(ThemeName)) {
     test('the pages match their pictures @pictures', async ({ page }, information) => {
       const size = isPhone(information) ? picturedPhone : picturedDesktop;
       await page.setViewportSize(size);
-      await page.route('**/assets/products/*.svg', async (route) => {
-        const response = await route.fetch();
-        const drawing = await response.text();
-        await route.fulfill({ body: drawing.replaceAll(REDUCED_MOTION_QUERY, 'all'), response });
-      });
-      for (const { landmark, name, path } of pages) {
+      for (const { name, path } of pages) {
         await page.goto(path);
         await expect(page.locator('body')).toHaveAttribute('data-shop-ready', 'true');
-        await expect(page.locator(landmark).first()).toBeVisible();
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         await expect(page).toHaveScreenshot(`${name}-${theme}-${sizeName(size)}.png`);
       }
     });
@@ -179,7 +156,7 @@ function escapedPictures(area: Locator): Promise<string[]> {
 
 async function fixedBoxes(page: Page): Promise<NamedBox[]> {
   const fixed = page.locator(
-    '[data-layout="floating"], [data-part="cart-edge"], [data-part="footer"], [data-part="header"], [data-part="to-top"]',
+    '[data-layout="floating"], [data-part="footer"], [data-part="header"], [data-part="to-top"]',
   );
   const boxes: NamedBox[] = [];
   for (const locator of await fixed.filter({ visible: true }).all()) {

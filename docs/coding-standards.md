@@ -8,7 +8,7 @@ The [coding standards of the toolkit](https://github.com/rafaelss95/toolkit/blob
 
 Text shown to shoppers is Brazilian Portuguese and lives in `source/copy.ts`. Everything else is American English.
 
-Store-managed content such as catalog labels, feedback, prices, coupon terms, and promotion rules comes from the D1 API. Public route files in `src/pages` and public URL parameters such as `?genero=` stay Portuguese.
+Store-managed content such as feedback, label texts, and prices comes from the migrations and the D1 API. Public route files in `src/pages` stay Portuguese.
 
 ## Style sheets
 
@@ -18,15 +18,11 @@ The whole site uses one font family.
 
 Name files, folders, and images in English. Keep the route files in `src/pages` in Portuguese.
 
-Do not use a retired Pages host. The WhatsApp number lives in `source/store.ts`.
+Do not use a retired Pages host. The WhatsApp number and every address of the shop live in `source/store.ts`. The official address of the site is `SITE_ADDRESS`, and nothing else repeats it.
 
 Do not keep draft experiments in the repository.
 
 The Worker sends every page address that does not exist to the home page. The API and the files keep answering `404`.
-
-The party products are closed while the store sells only school labels. The Worker sends the catalog and the product pages to the home page, and no page links to them. Set `PARTY_PRODUCTS_OPEN` to `true` in `wrangler.jsonc` to open those addresses again, then link them from the navigation and the home page. Their records stay in D1.
-
-The cart buttons show on the catalog and product pages. Elsewhere they show only while the cart holds an item.
 
 Each school label has its own address under `/etiquetas`. Its text, price, and options come from the `school_labels` table. The build reads the migrations, so a change of a label is a new migration and a new publication.
 
@@ -34,21 +30,13 @@ Serve `public/favicon.ico`.
 
 Image file names do not contain `atelie`. The share image is `back-to-school-share.jpg`.
 
-The side button opens the cart and stays centered on the right edge. It does not cover the top button, WhatsApp, or the catalog button. Its icon lifts on hover and focus, using only transform and opacity. Adding an item bumps the icon and the counter. The click box stays still.
-
-Keep the cart, theme, catalog filters, product customization, and page scripts working across route navigation. Avoid a theme flash.
+Keep the theme and the page scripts working across route navigation. Avoid a theme flash.
 
 Controls that expose a tooltip use `pointer-events: none` on the tooltip layer. Keep the hover target under the pointer while the tooltip is visible.
 
 An FAQ item reacts to hover and keyboard focus.
 
-The catalog filter is stored in the Portuguese `filtro` query parameter and restored on page load.
-
-Product data, category records, feedback, coupons, promotion rules, and shipping postal regions come from the D1-backed Worker API. Their records do not live in application source.
-
-On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, cart, and WhatsApp sit on the right in that order, centered vertically. The @ handle hides when the row needs the room. Those controls stay visible, do not wrap, and do not overlap.
-
-The cart edge rides the left side of the cart panel. Opening and closing share the same transform, and the closing state stays until that transition ends.
+On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, and WhatsApp sit on the right in that order, centered vertically. The @ handle hides when the row needs the room. Those controls stay visible, do not wrap, and do not overlap.
 
 ## Verification
 

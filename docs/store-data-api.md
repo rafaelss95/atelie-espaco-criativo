@@ -1,15 +1,19 @@
-# Store data API
+# Store data
 
-Cloudflare D1 stores active catalog categories, customer feedback, promotion rules, and shipping postal code regions. The Worker provides read-only same-origin endpoints for these records.
+Cloudflare D1 stores the customer feedback and the school labels.
 
-`GET /api/categories` returns category identifiers and labels in display order. `GET /api/feedbacks` returns the active feedback cards. `GET /api/promotions` returns active pricing rules. `GET /api/shipping-regions` returns postal code ranges and their display labels. The coupon lookup reads the `coupons` table created by migration `0001_create_coupons.sql`.
+`GET /api/feedbacks` returns the active feedback cards in display order. The home page asks for them after it loads. The endpoint is read-only.
 
-Migration `0003_create_store_data.sql` creates and seeds the initial categories, feedback, promotion, and postal regions. The local browser-test server applies the migrations to its temporary SQLite database, so local coupon lookups use the same seeded data shape as D1 instead of an inline coupon mock.
+`GET /sitemap.xml` lists the home page and the address of each active label. While the `school_labels` table does not exist in the database, it lists only the home page.
 
-Apply migrations before deploying the Worker:
+The pages of the labels do not wait for the API. The build reads them from the migrations.
+
+The local browser-test server applies the migrations to its temporary SQLite database, so local answers use the same data shape as D1.
+
+Apply migrations with this command:
 
 ```sh
 npx wrangler d1 migrations apply atelie-espaco-criativo --remote
 ```
 
-The API endpoints are read-only. Manage these records with later D1 migrations or the Cloudflare dashboard.
+Manage these records with later D1 migrations.

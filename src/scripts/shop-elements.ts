@@ -6,12 +6,6 @@ export function cloneTemplate<T extends Element>(name: string, kind: ElementKind
   return element instanceof kind ? element : null;
 }
 
-export function cloneSvgTemplate<T extends Element>(name: string, kind: ElementKind<T>): T | null {
-  const template = findPart(name, HTMLTemplateElement);
-  const element = template?.content.firstElementChild?.firstElementChild?.cloneNode(true);
-  return element instanceof kind ? element : null;
-}
-
 export function closestPart<T extends Element>(
   start: EventTarget | null,
   name: string,
@@ -85,15 +79,6 @@ export function restartAnimation(element: Element, attribute: string): void {
   element.removeAttribute(attribute);
   element.getBoundingClientRect();
   element.setAttribute(attribute, '');
-}
-
-export function toggleState(element: HTMLElement, state: string | null): void {
-  const { dataset } = element;
-  if (state == null) {
-    delete dataset.state;
-    return;
-  }
-  dataset.state = state;
 }
 
 export type ElementKind<T extends Element> = abstract new () => T;

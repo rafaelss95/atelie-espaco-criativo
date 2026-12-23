@@ -1,5 +1,3 @@
-import { addresses } from '#source/addresses.ts';
-
 export const store = {
   address: {
     city: 'Aracaju',
@@ -18,11 +16,17 @@ export const store = {
   whatsapp: { number: '5579999211250' },
 } as const;
 
-export const instagramUrl = `${addresses.instagram}/${store.instagram.handle}`;
+export const instagramUrl = `https://instagram.com/${store.instagram.handle}`;
+export const SITE_ADDRESS = 'https://atelie.espacocriativo.workers.dev';
+export const shareImageUrl = siteUrl('/assets/back-to-school-share.jpg');
 const SITE_ORDER_TEXT = 'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.';
 
+export function siteUrl(path: string): string {
+  return new URL(path, SITE_ADDRESS).href;
+}
+
 export function whatsappMeHref(text?: string): string {
-  const base = `${addresses.whatsapp}/${store.whatsapp.number}`;
+  const base = `https://wa.me/${store.whatsapp.number}`;
   if (text == null || text.length === 0) {
     return base;
   }

@@ -1,6 +1,5 @@
 ---
 import type { ButtonKind } from '#source/button.ts';
-import { ButtonLayout } from '#source/button.ts';
 import type { FloatingSide } from '#source/floating-side.ts';
 
 type FloatingButtonProperties = {
@@ -23,7 +22,7 @@ const Tag = isLink ? 'a' : 'button';
   aria-label={ariaLabel}
   class="floating-button"
   data-kind={dataKind}
-  data-layout={ButtonLayout.FLOATING}
+  data-layout="floating"
   data-order={dataOrder}
   data-part={dataPart}
   data-side={side}
@@ -66,16 +65,16 @@ const Tag = isLink ? 'a' : 'button';
     white-space: nowrap;
     z-index: var(--layer-float);
 
-    @media (prefers-reduced-motion: no-preference) {
-      transition: scale var(--duration-110) ease;
-    }
-
     @media (--screen-from-45) {
       --floating-size: 3.25rem;
     }
 
     @media (--small-screen) {
       --floating-size: 2.75rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: scale var(--duration-110) ease;
     }
   }
 
@@ -187,6 +186,12 @@ const Tag = isLink ? 'a' : 'button';
     }
   }
 
+  .floating-button[data-pressed]:not(:active) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: floating-button-release var(--duration-350) var(--ease-spring);
+    }
+  }
+
   .floating-button[data-side='left'] {
     --floating-circle: inset(
       0 calc(100% - var(--floating-size)) 0 0 round var(--radius-pill)
@@ -204,12 +209,6 @@ const Tag = isLink ? 'a' : 'button';
     --floating-label-rest: inset(0 0 0 calc(100% + var(--floating-gap)));
     justify-content: flex-end;
     right: var(--page-gutter);
-  }
-
-  .floating-button[data-pressed]:not(:active) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: floating-button-release var(--duration-350) var(--ease-spring);
-    }
   }
 
   .floating-button[hidden] {

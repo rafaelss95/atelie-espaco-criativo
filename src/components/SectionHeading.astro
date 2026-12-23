@@ -1,35 +1,20 @@
 ---
 import type { IconComponent } from '#source/icon-component.ts';
 import Pill from '#components/Pill.astro';
-import { SectionHeadingVariant } from '#source/section-heading-variant.ts';
 
 type SectionHeadingProperties = {
   heading: string;
   icon: IconComponent;
-  isPageTitle?: boolean;
   label: string;
-  variant?: SectionHeadingVariant;
 };
 
-const {
-  heading,
-  icon,
-  isPageTitle = false,
-  label,
-  variant = SectionHeadingVariant.DEFAULT,
-} = Astro.props as SectionHeadingProperties;
+const { heading, icon, label } = Astro.props as SectionHeadingProperties;
 ---
-<div class="section-heading" data-reveal-item data-variant={variant}>
+<div class="section-heading" data-reveal-item>
   <Pill icon={icon} label={label} />
-  {isPageTitle ? (
-    <h1 class="section-heading-title" data-part="section-title">
-      {heading}
-    </h1>
-  ) : (
-    <h2 class="section-heading-title" data-part="section-title">
-      {heading}
-    </h2>
-  )}
+  <h2 class="section-heading-title" data-part="section-title">
+    {heading}
+  </h2>
 </div>
 <style>
   .section-heading {
@@ -42,16 +27,9 @@ const {
   .section-heading-title {
     color: var(--color-heading);
     font-family: var(--font-display);
+    font-size: var(--font-size-heading);
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
     overflow-wrap: anywhere;
-  }
-
-  .section-heading[data-variant='best'] .section-heading-title {
-    font-size: var(--font-size-22);
-  }
-
-  .section-heading[data-variant='default'] .section-heading-title {
-    font-size: var(--font-size-heading);
   }
 </style>

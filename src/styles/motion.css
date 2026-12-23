@@ -58,26 +58,26 @@
   }
 }
 
-.lift:active:not(:disabled, [aria-disabled='true']) {
+.lift:active {
   @media (prefers-reduced-motion: no-preference) {
     scale: 0.98;
     translate: 0 0.0625rem;
   }
 }
 
-.lift:focus-visible:hover:not(:active, :disabled, [aria-disabled='true']) {
+.lift:focus-visible:hover:not(:active) {
   @media (hover: none) and (prefers-reduced-motion: no-preference) {
     translate: 0 var(--lift-distance);
   }
 }
 
-.lift:focus-visible:not(:active, :disabled, :hover, [aria-disabled='true']) {
+.lift:focus-visible:not(:active, :hover) {
   @media (prefers-reduced-motion: no-preference) {
     translate: 0 var(--lift-distance);
   }
 }
 
-.lift:hover:not(:active, :disabled, [aria-disabled='true']) {
+.lift:hover:not(:active) {
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     translate: 0 var(--lift-distance);
   }
@@ -101,7 +101,7 @@
   z-index: var(--layer-top);
 }
 
-.shine:hover:not(:disabled, [aria-disabled='true'])::after {
+.shine:hover::after {
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     animation: shimmer-sweep var(--duration-700) ease;
   }
@@ -115,47 +115,9 @@
   }
 }
 
-[data-bump]:not([data-part='cart-count']) > span {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: cart-icon var(--duration-300) var(--ease-spring);
-  }
-}
-
 [data-reveal-item]:not(.float, .lift) {
   @media (prefers-reduced-motion: no-preference) {
     transition: transform var(--duration-950) var(--ease-out-soft) var(--reveal-delay);
-  }
-}
-
-@keyframes cart-badge {
-  0% {
-    transform: scale(0.35);
-  }
-
-  62% {
-    transform: scale(1.22);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes cart-icon {
-  0% {
-    transform: rotate(0) scale(1);
-  }
-
-  35% {
-    transform: rotate(-14deg) scale(1.12);
-  }
-
-  70% {
-    transform: rotate(8deg) scale(1.04);
-  }
-
-  100% {
-    transform: rotate(0) scale(1);
   }
 }
 
@@ -176,30 +138,6 @@
 
   to {
     opacity: 0;
-  }
-}
-
-@keyframes field-shake {
-  0%, 100% {
-    transform: translateX(0);
-  }
-
-  25% {
-    transform: translateX(-0.3rem);
-  }
-
-  75% {
-    transform: translateX(0.3rem);
-  }
-}
-
-@keyframes loading-bow {
-  0%, 100% {
-    transform: translateY(0) rotate(-8deg);
-  }
-
-  50% {
-    transform: translateY(-0.25rem) rotate(8deg);
   }
 }
 

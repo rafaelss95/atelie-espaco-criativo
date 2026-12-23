@@ -1,0 +1,96 @@
+---
+import LabelIcon from '#components/LabelIcon.astro';
+import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
+import { copy } from '#source/copy.ts';
+import { LabelLayout } from '#source/label-layout.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
+import { activeSchoolLabels } from '#source/school-labels.ts';
+
+const schoolLabels = await activeSchoolLabels();
+const groups = [
+  {
+    category: SchoolLabelCategory.STICKER,
+    heading: copy.text.labelStickersHeading,
+    label: copy.text.labelStickersPill,
+    layout: LabelLayout.RECLINED,
+    span: 'half',
+  },
+  {
+    category: SchoolLabelCategory.KEYCHAIN,
+    heading: copy.text.labelKeychainsHeading,
+    label: copy.text.labelKeychainsPill,
+    layout: LabelLayout.RECLINED,
+    span: 'half',
+  },
+  {
+    category: SchoolLabelCategory.SHEET,
+    heading: copy.text.labelSheetsHeading,
+    label: copy.text.labelSheetsPill,
+    layout: LabelLayout.UPRIGHT,
+    span: 'two-thirds',
+  },
+  {
+    category: SchoolLabelCategory.COLLECTION,
+    heading: copy.text.labelCollectionHeading,
+    label: copy.text.labelCollectionPill,
+    layout: LabelLayout.RECLINED_UNTIL_WIDE,
+    span: 'third',
+  },
+];
+---
+<div class="school-label-groups">
+  {groups.map(({ category, heading, label, layout, span }) => (
+    <div class="school-label-groups-item" data-span={span}>
+      <SchoolLabelsSection
+        heading={heading}
+        icon={LabelIcon}
+        label={label}
+        layout={layout}
+        schoolLabels={schoolLabels.filter(
+          (entry) => entry.category === category,
+        )}
+      />
+    </div>
+  ))}
+</div>
+<style>
+  .school-label-groups {
+    display: grid;
+    margin-inline: auto;
+    max-width: 72rem;
+    width: 100%;
+
+    @media (--screen-from-60) {
+      column-gap: var(--space-24);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .school-label-groups-item {
+    --section-space: var(--space-28);
+    display: grid;
+    min-width: 0;
+  }
+
+  .school-label-groups-item[data-span='half'] {
+    @media (--screen-from-60) {
+      grid-column: span 3;
+    }
+  }
+
+  .school-label-groups-item[data-span='third'] {
+    @media (--screen-from-60) {
+      grid-column: span 2;
+    }
+  }
+
+  .school-label-groups-item[data-span='two-thirds'] {
+    @media (--screen-from-60) {
+      grid-column: span 4;
+    }
+  }
+</style>

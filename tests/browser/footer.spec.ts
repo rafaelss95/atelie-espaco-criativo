@@ -70,15 +70,12 @@ test('the only Instagram link of the footer is the handle', async ({ page }) => 
   await expect(link).not.toHaveAttribute('data-tooltip');
 });
 
-for (const path of ['/', '/catalogo', '/produtos/cofrinho']) {
+for (const path of ['/', '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) {
   test(`the floating buttons stay above the footer at the end of ${path}`, async ({ page }) => {
     await page.goto(path);
     await scrollToEnd(page);
     const footer = await boxOf(page.getByRole('contentinfo'));
-    const floats = await boxesOf(
-      page.locator('[data-layout="floating"], [data-part="to-top"], [data-part="cart-edge"]'),
-    );
-    expect(floats.length).toBeGreaterThan(0);
+    const floats = await boxesOf(page.locator('[data-layout="floating"]'));
     for (const float of floats) {
       expect(overlaps(float, footer)).toBe(false);
       expect(footer.y - float.y - float.height).toBeGreaterThanOrEqual(FLOATING_GAP_IN_PIXELS);

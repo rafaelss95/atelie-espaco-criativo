@@ -34,6 +34,15 @@ for (const theme of Object.values(ThemeName)) {
   });
 }
 
+test('the home page leaves out the feedback section without feedback', async ({ page }) => {
+  await page.route('**/api/feedbacks', (route) => route.fulfill({ json: { feedbacks: [] } }));
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: copy.text.processIntro })).toBeVisible();
+  await expect(page.getByRole('heading', { name: copy.text.feedbacksSectionHeading })).toHaveCount(
+    0,
+  );
+});
+
 test('a card that opens a page lifts under the pointer @mouse', async ({ page }) => {
   await page.goto('/');
   const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
@@ -64,12 +73,7 @@ test('each step of the process moves on its own', async ({ page }) => {
   }
 });
 
-for (const path of [
-  '/',
-  '/catalogo',
-  '/etiquetas/kit-basico',
-  '/produtos/kit-sacolinhas-meninas',
-]) {
+for (const path of ['/', '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) {
   test(`the page ${path} stays inside the screen @safari`, async ({ page }) => {
     await page.goto(path);
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);

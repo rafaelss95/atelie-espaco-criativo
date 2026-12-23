@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import {
   copy,
-  productOrderWhatsApp,
+  labelOrderGreeting,
   schoolLabelClass,
   schoolLabelPrice,
   schoolLabelMaterial,
@@ -11,7 +11,6 @@ import {
 } from '#source/copy';
 import { pickupSentence } from '#source/store';
 import { boxOf } from '#tests/browser/helpers/boxes';
-import { addToCart, cartOpener, closeCart, openCart } from '#tests/browser/helpers/cart';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
 
@@ -31,18 +30,10 @@ test('the home page leads to the school labels', async ({ page }) => {
 });
 
 test('an address that does not exist opens the home page', async ({ page }) => {
-  for (const path of ['/etiquetas', '/etiquetas/kit-que-nao-existe', '/404']) {
+  for (const path of ['/404', '/catalogo', '/etiquetas', '/etiquetas/kit-que-nao-existe']) {
     await page.goto(path);
     await expect(page).toHaveURL('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.text.schoolLabelsHeading);
-  }
-});
-
-test('no page links to the party products', async ({ page }) => {
-  for (const path of ['/', KIT_PATH]) {
-    await page.goto(path);
-    await expect(page.locator('a[href^="/catalogo"], a[href^="/produtos"]')).toHaveCount(0);
-    await expect(cartOpener(page)).toBeHidden();
   }
 });
 
@@ -156,7 +147,7 @@ test('each kit shows an example picture and its material', async ({ page }) => {
 
 test('a label shows its price before and after the reduction', async ({ page }) => {
   await page.goto(KIT_PATH);
-  const detail = page.locator('[data-part="product-detail"]');
+  const detail = page.locator('[data-part="label-detail"]');
   await expect(detail).toContainText('de R$ 36,50');
   await expect(detail).toContainText('R$ 32,90');
   await page.goto('/');
@@ -202,7 +193,7 @@ test('the questions tell the payment and the delivery and a label does not ask',
     await expect(item.locator('[data-part="faq-answer"]')).toBeVisible();
   }
   await page.goto(KIT_PATH);
-  await expect(page.locator('[data-part="product-form"]').getByRole('radio')).toHaveCount(0);
+  await expect(page.locator('[data-part="label-form"]').getByRole('radio')).toHaveCount(0);
 });
 
 test('a label opens the sizes without leaving the page @safari', async ({ page }) => {
@@ -238,7 +229,7 @@ test('only a sheet warns that its amounts are fixed', async ({ page }) => {
   const notice = page.locator('[data-part="sheet-notice"]');
   await expect(notice).toContainText('Não realizamos alterações no layout');
   await page.goto(KIT_PATH);
-  await expect(page.locator('[data-part="product-form"]')).toBeVisible();
+  await expect(page.locator('[data-part="label-form"]')).toBeVisible();
   await expect(notice).toHaveCount(0);
 });
 
@@ -289,7 +280,7 @@ test('the price of a label comes at the top of the order card', async ({ page })
   await page.setViewportSize(desktopViewport);
   await page.goto(KIT_PATH);
   const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
-  const form = await boxOf(page.locator('[data-part="product-form"]'));
+  const form = await boxOf(page.locator('[data-part="label-form"]'));
   expect(summary.x).toBe(form.x);
   expect(summary.y).toBeLessThan(form.y);
 });
@@ -302,7 +293,7 @@ test('the label page goes back to the kits of the home page', async ({ page }) =
   const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
   await expect(kits).toBeInViewport();
   await kits.getByRole('link', { name: KIT_CARD_NAME }).click();
-  const detail = page.locator('[data-part="product-detail"]');
+  const detail = page.locator('[data-part="label-detail"]');
   await detail
     .getByRole('link', { exact: true, name: copy.text.schoolLabelsNavigationLabel })
     .click();
@@ -310,16 +301,12 @@ test('the label page goes back to the kits of the home page', async ({ page }) =
   await expect(kits).toBeInViewport();
 });
 
-test('the quote carries the details even with a kit in the cart', async ({ page }) => {
-  await page.goto('/produtos/tubete');
-  await addToCart(page);
-  await openCart(page);
-  await closeCart(page);
+test('the quote carries the details of the form', async ({ page }) => {
   await page.goto(KIT_PATH);
   await fillLabel(page);
   const message = await quoteMessage(page);
   for (const line of [
-    productOrderWhatsApp(KIT_NAME),
+    labelOrderGreeting(KIT_NAME),
     schoolLabelClass(CLASS_NAME),
     schoolLabelPrice('R$ 32,90'),
     schoolLabelTheme(THEME_NAME),
