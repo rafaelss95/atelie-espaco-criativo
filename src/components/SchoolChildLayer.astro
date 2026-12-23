@@ -13,6 +13,7 @@ const layers = import.meta.glob<LayerModule>(
   '/src/assets/school-children/*.webp',
   { eager: true },
 );
+const LARGEST_SHOWN_SHARE = 0.4;
 const paintedLayers = [
   'brows',
   'left-eye',
@@ -52,7 +53,7 @@ type LayerModule = { default: ImageMetadata };
     formats={['avif']}
     loading="eager"
     quality={60}
-    sizes="9rem"
+    sizes={`${Math.round(picture.width * LARGEST_SHOWN_SHARE)}px`}
     src={picture}
     widths={[Math.round(picture.width / 2), picture.width]}
   />

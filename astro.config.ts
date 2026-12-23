@@ -58,6 +58,7 @@ export default defineConfig({
     },
   ],
   prefetch: { defaultStrategy: 'hover', prefetchAll: true },
+  scopedStyleStrategy: 'class',
   site: SITE_ADDRESS,
   trailingSlash: 'never',
   vite: {

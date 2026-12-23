@@ -4,6 +4,7 @@ import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy, schoolLabelStickerCount } from '#source/copy.ts';
 import { cardDescription } from '#source/school-label-card.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { stickerCount } from '#source/school-label-count.ts';
 import { shortLabelName } from '#source/school-label-name.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
@@ -21,6 +22,8 @@ const startingLabel = hasPricedChoice(label.options)
   ? copy.text.startingPriceLabel
   : null;
 const total = stickerCount(label);
+const isKit = label.category === SchoolLabelCategory.KIT;
+const wideSize = isKit ? '15rem' : '20rem';
 ---
 <a
   class="lift school-label-link"
@@ -34,7 +37,7 @@ const total = stickerCount(label);
       <SchoolLabelPicture
         isFirst={isFirst}
         label={label}
-        sizes="(width > 60rem) 20rem, (width > 45rem) 24rem, 44vw"
+        sizes={`(width > 60rem) ${wideSize}, (width > 45rem) 24rem, 44vw`}
       />
     </span>
     <span class="school-label-link-copy">
