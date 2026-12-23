@@ -9,7 +9,8 @@ export function startProcess({ signal }: Shop): void {
     return;
   }
   const observer = new IntersectionObserver(
-    ([entry]) => {
+    (entries) => {
+      const entry = entries.at(-1);
       if (entry == null) {
         return;
       }

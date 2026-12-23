@@ -68,8 +68,8 @@ export function startMarquee({ signal }: Shop, parts: MarqueeParts): void {
     ['ArrowLeft', -CARD_IN_MILLISECONDS],
     ['ArrowRight', CARD_IN_MILLISECONDS],
   ]);
-  const observer = new IntersectionObserver(([entry]) => {
-    marquee.show(entry?.isIntersecting ?? false);
+  const observer = new IntersectionObserver((entries) => {
+    marquee.show(entries.at(-1)?.isIntersecting ?? false);
   });
   observer.observe(frame);
   frame.addEventListener(

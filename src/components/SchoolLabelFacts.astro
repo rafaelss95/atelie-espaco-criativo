@@ -38,6 +38,17 @@ const sizes = label.items.filter((item) => isStickerSize(item));
       <ul class="school-label-facts-details">
         {details.map(({ count = 1, mark, size, title }) => (
           <li class="school-label-facts-detail">
+            {mark != null && (
+              <span aria-hidden="true" class="school-label-facts-mark">
+                {mark}
+              </span>
+            )}
+            <span>
+              <strong>{title}</strong>{' '}
+              {size != null && (
+                <span class="school-label-facts-note">{size}</span>
+              )}
+            </span>
             {isKit && (
               <span class="school-label-facts-gift" data-part="label-gifts">
                 {Array.from({ length: count }, () => (
@@ -50,17 +61,6 @@ const sizes = label.items.filter((item) => isStickerSize(item));
                 ))}
               </span>
             )}
-            {mark != null && (
-              <span aria-hidden="true" class="school-label-facts-mark">
-                {mark}
-              </span>
-            )}
-            <span>
-              <strong>{title}</strong>{' '}
-              {size != null && (
-                <span class="school-label-facts-note">{size}</span>
-              )}
-            </span>
           </li>
         ))}
       </ul>
@@ -101,6 +101,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     align-items: center;
     display: flex;
     gap: var(--space-12);
+    justify-content: space-between;
     line-height: var(--line-height-snug);
   }
 
@@ -138,11 +139,11 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     text-align: center;
 
     @media (--screen-from-60) {
-      padding: 0 var(--space-12) var(--space-6);
+      padding: 0 var(--space-12) var(--space-10);
     }
 
     @media (--screen-up-to-60) {
-      padding: 0 var(--space-12) var(--space-8);
+      padding: var(--space-4) var(--space-12) var(--space-16);
     }
   }
 

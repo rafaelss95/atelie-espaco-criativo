@@ -71,8 +71,8 @@ function startPlay(stage: HTMLElement, signal: AbortSignal): void {
   const children = findParts('school-child', HTMLElement, stage).map(
     (root) => new SchoolChild({ root, signal, waitForScreen }),
   );
-  const observer = new IntersectionObserver(([entry]) => {
-    const isOnScreen = entry?.isIntersecting ?? false;
+  const observer = new IntersectionObserver((entries) => {
+    const isOnScreen = entries.at(-1)?.isIntersecting ?? false;
     stage.toggleAttribute('data-resting', !isOnScreen);
     if (isOnScreen) {
       screen.resolve(null);

@@ -26,7 +26,7 @@ test('no label page scrolls on a screen that shows it whole', async ({ page }) =
 });
 
 for (const slug of ['kit-basico', 'kit-maternal', 'cartela-avulsa-mista']) {
-  test(`the order button of ${slug} lines up with the link of the sizes`, async ({ page }) => {
+  test(`the order button of ${slug} lines up with the button of the sizes`, async ({ page }) => {
     await page.setViewportSize(laptopScreen);
     await page.goto(`/etiquetas/${slug}`);
     const main = page.getByRole('main');
