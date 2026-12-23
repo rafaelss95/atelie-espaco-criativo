@@ -21,6 +21,13 @@ test('builds WhatsApp links from the shop number', () => {
   expect(decodeURIComponent(whatsappSiteQuestionHref())).toContain('tenho uma dúvida');
 });
 
+test('keeps every sign of the message in a WhatsApp link', () => {
+  const message = 'Olá! Tema: João & Zoé + capivara (5 un.)\nR$ 34,90 = 100%';
+  const href = whatsappMeHref(message);
+  expect(href).not.toContain('+');
+  expect(decodeURIComponent(href)).toBe(`${whatsappMeHref()}?text=${message}`);
+});
+
 test('leaves out the text of a WhatsApp link without a message', () => {
   expect(whatsappMeHref('')).toBe(whatsappMeHref());
 });

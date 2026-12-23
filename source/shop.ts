@@ -36,8 +36,10 @@ export function siteUrl(path: string): string {
 
 export function whatsappMeHref(text = ''): string {
   const url = new URL(shop.whatsapp, 'https://wa.me');
-  url.search = text.length > 0 ? `text=${encodeURIComponent(text)}` : '';
-  return url.href;
+  if (text.length > 0) {
+    url.searchParams.set('text', text);
+  }
+  return url.href.replaceAll('+', '%20');
 }
 
 export function whatsappSiteOrderHref(): string {
