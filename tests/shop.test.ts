@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import {
   instagramUrl,
+  ownerAgeInYears,
   pickupSentence,
   shareImageUrl,
   SITE_ADDRESS,
@@ -11,6 +12,8 @@ import {
   whatsappSiteQuestionHref,
   whatsappMeHref,
 } from '#source/shop.ts';
+
+const AGE_BEFORE_BIRTHDAY = 25;
 
 test('builds WhatsApp links from the shop number', () => {
   expect(whatsappMeHref()).toBe(`https://wa.me/${shop.whatsapp}`);
@@ -45,4 +48,11 @@ test('tells where and when a pickup happens', () => {
 test('builds every address of the site from the official one', () => {
   expect(siteUrl('/etiquetas/kit-basico')).toBe(`${SITE_ADDRESS}/etiquetas/kit-basico`);
   expect(shareImageUrl.startsWith(SITE_ADDRESS)).toBe(true);
+});
+
+test('the age changes at midnight of the birthday in the time zone of the shop', () => {
+  expect(ownerAgeInYears(new Date('2026-12-23T12:00:00-03:00'))).toBe(AGE_BEFORE_BIRTHDAY);
+  expect(ownerAgeInYears(new Date('2027-02-03T23:59:59-03:00'))).toBe(AGE_BEFORE_BIRTHDAY);
+  expect(ownerAgeInYears(new Date('2027-02-04T00:00:00-03:00'))).toBe(AGE_BEFORE_BIRTHDAY + 1);
+  expect(ownerAgeInYears(new Date('2027-12-31T23:59:59-03:00'))).toBe(AGE_BEFORE_BIRTHDAY + 1);
 });

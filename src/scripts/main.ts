@@ -18,7 +18,7 @@ import { startReveal } from '#scripts/reveal.ts';
 import { createPageState, pageElements } from '#scripts/state.ts';
 import { startTheme } from '#scripts/theme.ts';
 import { startPageTooltip } from '#scripts/tooltips.ts';
-import { ownerAgeInYears } from '#source/owner-age.ts';
+import { ownerAgeInYears } from '#source/shop.ts';
 
 let bootedBody: HTMLElement | null = null;
 let session: AbortController | null = null;

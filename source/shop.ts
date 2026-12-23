@@ -1,8 +1,10 @@
+import { dateFormatter } from '#source/date-format.ts';
+
 export const shop = {
   address: {
     city: 'Aracaju',
     condominium: 'Condomínio Eucaliptos',
-    country: 'BR',
+    countryCode: 'BR',
     neighborhood: 'Ponto Novo',
     number: '131',
     postalCode: '49025620',
@@ -15,8 +17,8 @@ export const shop = {
   ownerBirthDate: '2001-02-04',
   pickup: {
     closingTime: { hour: 18, minute: 30 },
-    daysOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     openingTime: { hour: 9, minute: 0 },
+    workdays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
   },
   productionBusinessDays: 3,
   whatsapp: '5579999211250',
@@ -52,7 +54,7 @@ export function shopJsonLd(): Record<string, unknown> {
     '@type': 'Store',
     address: {
       '@type': 'PostalAddress',
-      addressCountry: shop.address.country,
+      addressCountry: shop.address.countryCode,
       addressLocality: shop.address.city,
       addressRegion: shop.address.state,
       postalCode: formatPostalCode(shop.address.postalCode),
@@ -64,7 +66,7 @@ export function shopJsonLd(): Record<string, unknown> {
       {
         '@type': 'OpeningHoursSpecification',
         closes: formatClock(shop.pickup.closingTime),
-        dayOfWeek: shop.pickup.daysOfWeek,
+        dayOfWeek: shop.pickup.workdays,
         opens: formatClock(shop.pickup.openingTime),
       },
     ],
@@ -73,8 +75,15 @@ export function shopJsonLd(): Record<string, unknown> {
   };
 }
 
+export function ownerAgeInYears(now: Date): number {
+  const [day = '', month = '', year = ''] = dateFormatter.format(now).split('/');
+  const [birthYear = '', birthMonth = '', birthDay = ''] = shop.ownerBirthDate.split('-');
+  const hadBirthday = `${month}${day}` >= `${birthMonth}${birthDay}`;
+  return Number(year) - Number(birthYear) - (hadBirthday ? 0 : 1);
+}
+
 function formatPostalCode(value: string): string {
-  return value.replace(/^\d{5}/u, '$&-');
+  return value.replace(/^(\d{5})(\d{3})$/u, '$1-$2');
 }
 
 function formatClock({ hour, minute }: ClockTime): string {
