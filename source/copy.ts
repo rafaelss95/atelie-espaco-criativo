@@ -26,9 +26,14 @@ export const copy = {
     aboutUsInstagramLeadPrefix: '\n            No nosso perfil ',
     aboutUsNavigationLabel: 'Nossa história',
     aboutUsStoryHeading: 'Quem faz tudo',
-    aboutUsStoryLeadBody:
-      ' nasceu da paixão por celebrar a vida nos detalhes. Esse cuidado também está nas etiquetas escolares: cada uma leva o nome, a turma e o tema da criança.\n          ',
+    aboutUsStoryLeadBody: ' nasceu da paixão por celebrar a vida nos detalhes.\n          ',
     aboutUsStoryLeadPrefix: '\n            O ',
+    aboutUsStoryMaker:
+      'Quem cuida de tudo é a Milene, aqui em Aracaju. Ela cria cada arte com o nome, a turma e o tema da criança, mostra para você e só começa a produzir depois da sua aprovação.',
+    aboutUsStoryPickup:
+      'Quando fica pronto, o pedido vai até você em Aracaju e regiões próximas, ou você retira aqui no ateliê, com hora marcada.',
+    aboutUsStoryThemes:
+      'Pode ser o personagem preferido, um bichinho ou uma cor: fazemos em todos os temas. É assim que cada etiqueta sai com a cara de quem vai usar.',
     addToCartButton: ' Adicionar ao carrinho',
     ageLabel: 'Idade',
     applyCouponButton: 'Aplicar',
@@ -130,8 +135,9 @@ export const copy = {
     labelSizeLargeUse: 'Ideal para caderno, livro, pasta plástica.',
     labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
     labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
+    labelSizesHeading: 'Pequena, média e grande',
     labelSizesLink: 'Tamanho das etiquetas',
-    labelSizesTitle: 'Tamanhos',
+    labelSizesPill: 'Tamanhos',
     labelStickersHeading: 'Para garrafas',
     labelStickersPill: 'Adesivo vinil',
     madeToOrder: 'Sob encomenda',

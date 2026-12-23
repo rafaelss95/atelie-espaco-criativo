@@ -1,20 +1,20 @@
+import type { SchoolLabelTone } from '#source/school-label-tone.ts';
 import type { DatabaseRow } from '#worker/shared.ts';
 import { hasTexts, isListOf, isPayload } from '#source/api-payload.ts';
 import { migratedDatabase } from '#source/local-api.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
-import { SchoolLabelTone } from '#source/school-label-tone.ts';
+import { toneAt } from '#source/school-label-tone.ts';
 import { parsedJson } from '#worker/product-row.ts';
 
 const categories = new Set<unknown>(Object.values(SchoolLabelCategory));
 const optionKinds = new Set<unknown>(Object.values(SchoolLabelOptionKind));
-const tones = new Set<unknown>(Object.values(SchoolLabelTone));
 
 export async function activeSchoolLabels(): Promise<ReadonlyArray<SchoolLabel>> {
   const { results } = await migratedDatabase()
     .prepare('SELECT * FROM school_labels WHERE is_active = 1 ORDER BY sort_order')
     .all();
-  return results.flatMap((row) => schoolLabelOf(row));
+  return results.flatMap((row, position) => schoolLabelOf(row, toneAt(position)));
 }
 
 function isCategory(value: unknown): value is SchoolLabelCategory {
@@ -33,10 +33,6 @@ function isOption(value: unknown): value is SchoolLabelOption {
   return isPayload(value) && optionKinds.has(value.kind) && isListOf(value.choices, isChoice);
 }
 
-function isTone(value: unknown): value is SchoolLabelTone {
-  return tones.has(value);
-}
-
 function optionalNumber(value: unknown): number | null {
   return typeof value === 'number' ? value : null;
 }
@@ -45,14 +41,14 @@ function optionalText(value: unknown): string | null {
   return typeof value === 'string' ? value : null;
 }
 
-function schoolLabelOf(row: DatabaseRow): SchoolLabel[] {
+function schoolLabelOf(row: DatabaseRow, tone: SchoolLabelTone): SchoolLabel[] {
   const items = parsedJson(row.items_json);
   const options = parsedJson(row.options_json);
-  const { category, tone } = row;
+  const { category } = row;
   if (!isListOf(items, isItem) || !isListOf(options, isOption)) {
     return [];
   }
-  if (!isCategory(category) || !isTone(tone)) {
+  if (!isCategory(category)) {
     return [];
   }
   return [

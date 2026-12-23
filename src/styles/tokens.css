@@ -6,6 +6,7 @@
   --cart-clear-background: var(--color-surface);
   --cart-clear-border: var(--color-border);
   --cart-clear-color: var(--color-text-accent-strong);
+  --child-outline: none;
   --color-accent: var(--color-rose-500);
   --color-background: var(--color-neutral-120);
   --color-border: var(--color-rose-300);
@@ -137,8 +138,6 @@
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --field-surface: var(--color-background);
   --float-lift: 0rem;
-  --font-display: 'DynaPuff', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
-  --font-text: 'Nunito', 'Trebuchet MS', -apple-system, BlinkMacSystemFont, sans-serif;
   --header-offset: 0rem;
   --label-columns: minmax(0, 1fr);
   --label-copy-area: auto;
@@ -194,6 +193,11 @@
   }
 }
 
+:where(:root) {
+  --font-display: sans-serif;
+  --font-text: sans-serif;
+}
+
 [data-theme='dark']:root {
   --about-card-background: var(--color-surface);
   --about-card-border: var(--color-surface);
@@ -202,6 +206,7 @@
   --cart-clear-background: var(--color-control-background);
   --cart-clear-border: var(--color-control-border);
   --cart-clear-color: var(--color-text);
+  --child-outline: drop-shadow(0.09375rem 0 var(--color-fixed-white)) drop-shadow(-0.09375rem 0 var(--color-fixed-white)) drop-shadow(0 0.09375rem var(--color-fixed-white)) drop-shadow(0 -0.09375rem var(--color-fixed-white));
   --color-accent: var(--color-rose-370);
   --color-background: var(--color-neutral-420);
   --color-border: var(--color-neutral-230);

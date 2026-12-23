@@ -14,6 +14,12 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.66.0)
+      '@fontsource-variable/nunito':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/dynapuff':
+        specifier: 5.3.1
+        version: 5.3.1
       '@playwright/test':
         specifier: 1.66.0
         version: 1.66.0
@@ -640,6 +646,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/nunito@5.3.1':
+    resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
+
+  '@fontsource/dynapuff@5.3.1':
+    resolution: {integrity: sha512-22LZCcOwC55pZIwh7oUocp/xrhvo3LI3x2Xt/d6qSX3OCETxMEOfo3rFJcLVvDNYlVsJIwF+Q2UtkOqX31Cd1Q==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -4154,6 +4166,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource-variable/nunito@5.3.1': {}
+
+  '@fontsource/dynapuff@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 

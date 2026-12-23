@@ -1,5 +1,5 @@
 import type { IncomingMessage } from 'node:http';
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
 import { answerWithLocalApi } from '#source/local-api.ts';
@@ -22,6 +22,40 @@ const screens = readFileSync(new URL('src/styles/screens.css', import.meta.url),
 
 export default defineConfig({
   build: { format: 'file' },
+  fonts: [
+    {
+      cssVariable: '--font-display',
+      fallbacks: ['Arial Rounded MT Bold', 'Trebuchet MS', 'sans-serif'],
+      name: 'DynaPuff',
+      options: {
+        variants: [
+          {
+            display: 'block',
+            src: ['@fontsource/dynapuff/files/dynapuff-latin-600-normal.woff2'],
+            style: 'normal',
+            weight: 600,
+          },
+        ],
+      },
+      provider: fontProviders.local(),
+    },
+    {
+      cssVariable: '--font-text',
+      fallbacks: ['Trebuchet MS', 'sans-serif'],
+      name: 'Nunito',
+      options: {
+        variants: [
+          {
+            display: 'block',
+            src: ['@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2'],
+            style: 'normal',
+            weight: '200 1000',
+          },
+        ],
+      },
+      provider: fontProviders.local(),
+    },
+  ],
   prefetch: { defaultStrategy: 'viewport', prefetchAll: true },
   site: 'https://atelie.espacocriativo.workers.dev',
   trailingSlash: 'never',

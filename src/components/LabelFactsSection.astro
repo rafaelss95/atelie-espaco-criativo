@@ -1,32 +1,19 @@
 ---
 import LabelGift from '#components/LabelGift.astro';
 import LabelIcon from '#components/LabelIcon.astro';
-import LabelSizes from '#components/LabelSizes.astro';
 import NameTagIcon from '#components/NameTagIcon.astro';
 import PaletteIcon from '#components/PaletteIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SingleHeartIcon from '#components/SingleHeartIcon.astro';
 import { copy } from '#source/copy.ts';
-import { LABEL_SIZES_ID, LABELS_ID } from '#source/school-label-path.ts';
-import { SchoolLabelTone } from '#source/school-label-tone.ts';
+import { LABELS_ID } from '#source/school-label-path.ts';
+import { toneAt } from '#source/school-label-tone.ts';
 
 const facts = [
-  {
-    icon: NameTagIcon,
-    text: copy.text.labelFactPersonalized,
-    tone: SchoolLabelTone.PINK,
-  },
-  {
-    icon: PaletteIcon,
-    text: copy.text.labelFactThemes,
-    tone: SchoolLabelTone.TEAL,
-  },
-  {
-    icon: SingleHeartIcon,
-    text: copy.text.labelFactOneName,
-    tone: SchoolLabelTone.YELLOW,
-  },
+  { icon: NameTagIcon, text: copy.text.labelFactPersonalized },
+  { icon: PaletteIcon, text: copy.text.labelFactThemes },
+  { icon: SingleHeartIcon, text: copy.text.labelFactOneName },
 ];
 ---
 <Section ariaLabel={copy.text.labelFactsHeading} id={LABELS_ID}>
@@ -35,40 +22,26 @@ const facts = [
     icon={LabelIcon}
     label={copy.text.labelFactsPill}
   />
-  <div class="label-facts-section-body">
-    <div class="label-facts-section-summary" data-part="label-facts">
-      <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
-      <ul class="label-facts-section-list">
-        {facts.map(({ icon: Icon, text, tone }) => (
-          <li class="float label-facts-section-fact">
-            <span
-              aria-hidden="true"
-              class="label-facts-section-icon tilt"
-              data-tone={tone}
-            >
-              <Icon />
-            </span>
-            <span class="label-facts-section-text">{text}</span>
-          </li>
-        ))}
-      </ul>
-      <LabelGift />
-    </div>
-    <div class="label-facts-section-sizes" id={LABEL_SIZES_ID}>
-      <h3 class="label-facts-section-subheading">
-        {copy.text.labelSizesTitle}
-      </h3>
-      <LabelSizes />
-    </div>
+  <div class="label-facts-section-summary" data-part="label-facts">
+    <p class="label-facts-section-lead">{copy.text.labelFactMaterial}</p>
+    <ul class="label-facts-section-list">
+      {facts.map(({ icon: Icon, text }, position) => (
+        <li class="float label-facts-section-fact">
+          <span
+            aria-hidden="true"
+            class="label-facts-section-icon tilt"
+            data-tone={toneAt(position)}
+          >
+            <Icon />
+          </span>
+          <span class="label-facts-section-text">{text}</span>
+        </li>
+      ))}
+    </ul>
+    <LabelGift />
   </div>
 </Section>
 <style>
-  .label-facts-section-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-28);
-  }
-
   .label-facts-section-fact {
     align-items: center;
     display: grid;
@@ -138,19 +111,6 @@ const facts = [
     @media (--screen-from-45) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-  }
-
-  .label-facts-section-sizes {
-    display: grid;
-    gap: var(--space-16);
-  }
-
-  .label-facts-section-subheading {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-size: var(--font-size-22);
-    font-weight: var(--font-weight-display);
-    line-height: var(--line-height-flat);
   }
 
   .label-facts-section-summary {

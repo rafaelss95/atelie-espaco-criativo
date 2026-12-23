@@ -1,0 +1,20 @@
+---
+import type { IconSize } from '#source/icon-size.ts';
+
+type Properties = { size?: IconSize };
+
+const { size } = Astro.props as Properties;
+---
+<svg
+  aria-hidden="true"
+  class="icon"
+  data-size={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="1.5"
+  viewBox="0 0 24 24"
+>
+  <path d="M4 8h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM7 8v3m3.500-3v4m3.500-4v3m3.500-3v4" />
+</svg>

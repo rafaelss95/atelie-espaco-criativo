@@ -33,6 +33,9 @@ import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surf
           <strong>{copy.text.storeName}</strong>
           {copy.text.aboutUsStoryLeadBody}
         </p>
+        <p>{copy.text.aboutUsStoryMaker}</p>
+        <p>{copy.text.aboutUsStoryThemes}</p>
+        <p>{copy.text.aboutUsStoryPickup}</p>
         <p>
           {copy.text.aboutUsInstagramLeadPrefix}
           <InstagramProfileLink surface={InstagramProfileLinkSurface.INLINE}>
@@ -51,6 +54,7 @@ import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surf
     flex-direction: column;
     font-size: var(--font-size-16);
     gap: var(--space-16);
+    justify-content: center;
     overflow-wrap: anywhere;
     padding: 0 var(--space-4);
     position: relative;
