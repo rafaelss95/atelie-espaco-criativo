@@ -6,12 +6,7 @@ import { settle } from '#tests/browser/helpers/motion';
 import { ThemeName } from '#tests/browser/helpers/themes';
 
 const HOVER_LIFT_IN_PIXELS = 2;
-const processSteps = [
-  { animation: 'process-choose-cursor', icon: 'selection', part: 'selection-cursor' },
-  { animation: 'process-personalize-write', icon: 'personalization', part: 'personalize-writing' },
-  { animation: 'process-print-feed', icon: 'production', part: 'production-paper' },
-  { animation: 'process-shipping-vehicle', icon: 'shipping', part: 'shipping-vehicle' },
-];
+const STEP_COUNT = 4;
 const starColorByTheme = {
   [ThemeName.DARK]: 'rgb(255, 171, 0)',
   [ThemeName.LIGHT]: 'rgb(180, 83, 9)',
@@ -52,25 +47,14 @@ test('a card that opens a page lifts under the pointer @mouse', async ({ page })
 test('what is only for reading does not react to a press @mouse', async ({ page }) => {
   await page.goto('/');
   const steps = page.getByRole('region', { name: copy.text.howWeFulfillOrdersHeading });
-  await expect(steps.getByRole('article')).toHaveCount(processSteps.length);
-  const step = steps.getByRole('article').first();
+  await expect(steps.getByRole('listitem')).toHaveCount(STEP_COUNT);
+  const step = steps.getByRole('listitem').first();
   await step.scrollIntoViewIfNeeded();
-  await settle(step.page().locator('html'));
   await step.hover();
   await page.mouse.down();
   await expect(step).toHaveCSS('scale', 'none');
   await expect(step).not.toHaveCSS('cursor', 'pointer');
   await page.mouse.up();
-});
-
-test('each step of the process moves on its own', async ({ page }) => {
-  await page.goto('/');
-  for (const { animation, icon, part } of processSteps) {
-    const picture = page.locator(`[data-icon="${icon}"]`);
-    const moving = picture.locator(`[data-part="${part}"]`);
-    await expect(moving).toHaveCSS('animation-name', animation);
-    await expect(moving).toHaveCSS('animation-play-state', 'running');
-  }
 });
 
 for (const path of ['/', '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) {

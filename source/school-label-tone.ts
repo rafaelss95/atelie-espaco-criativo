@@ -5,7 +5,7 @@ export enum SchoolLabelTone {
   YELLOW = 'yellow',
 }
 
-export const toneSequence = [
+const toneSequence = [
   SchoolLabelTone.PINK,
   SchoolLabelTone.TEAL,
   SchoolLabelTone.YELLOW,

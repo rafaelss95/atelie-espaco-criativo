@@ -1,83 +1,198 @@
 ---
-import type { SchoolLabelTone } from '#source/school-label-tone.ts';
-import Card from '#components/Card.astro';
-import { CardVariant } from '#source/card.ts';
+import { toneAt } from '#source/school-label-tone.ts';
 
-type ProcessStepProperties = { title: string; tone: SchoolLabelTone };
+type ProcessStepProperties = {
+  isMirrored?: boolean;
+  position: number;
+  title: string;
+};
 
-const { title, tone } = Astro.props as ProcessStepProperties;
+const {
+  isMirrored = false,
+  position,
+  title,
+} = Astro.props as ProcessStepProperties;
 ---
-<Card isStacked tone={tone} variant={CardVariant.PROCESS}>
-  <span aria-hidden="true" class="process-step-banner" data-tone={tone}>
-    <slot name="icon" />
+<li
+  class="process-step"
+  data-mirrored={isMirrored ? '' : undefined}
+  data-part="process-step"
+  data-tone={toneAt(position)}
+>
+  <div
+    aria-hidden="true"
+    class="process-step-picture"
+    data-part="process-picture"
+  >
+    <slot name="picture" />
+  </div>
+  <span aria-hidden="true" class="process-step-number">
+    {position + 1}
   </span>
   <div class="process-step-copy">
-    <h2 class="process-step-title">{title}</h2>
+    <h3 class="process-step-title">{title}</h3>
     <p>
       <slot />
     </p>
   </div>
-</Card>
+</li>
 <style>
-  .process-step-banner {
-    --process-icon-lid: var(--color-fixed-white);
-    --process-icon-mark: var(--process-icon-background);
+  .process-step {
     align-items: center;
-    background: var(--process-icon-background);
-    border-radius: calc(var(--radius-card) - 0.125rem)
-      calc(var(--radius-card) - 0.125rem) 0 0;
-    color: var(--label-tone-ink);
-    display: flex;
-    height: 4.75rem;
-    justify-content: center;
-  }
-
-  .process-step-banner[data-tone='green'] {
-    --process-icon-background: var(--label-tone-green);
-  }
-
-  .process-step-banner[data-tone='pink'] {
-    --process-icon-background: var(--label-tone-pink);
-  }
-
-  .process-step-banner[data-tone='teal'] {
-    --process-icon-background: var(--label-tone-teal);
-  }
-
-  .process-step-banner[data-tone='yellow'] {
-    --process-icon-background: var(--label-tone-yellow);
+    column-gap: var(--process-gap);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--process-number) minmax(0, 1fr);
+    min-height: calc(0.75 * var(--process-picture) + var(--space-28));
   }
 
   .process-step-copy {
     color: var(--color-text-muted);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
+    display: grid;
+    gap: var(--space-4);
+    grid-area: copy;
     line-height: var(--line-height-cozy);
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 
     @media (--screen-from-45) {
-      font-size: var(--font-size-15);
-      padding: var(--space-16) var(--space-20) var(--space-20);
+      font-size: var(--font-size-17);
     }
 
     @media (--small-screen) {
       font-size: var(--font-size-14);
-      padding: var(--space-14) var(--space-14) var(--space-16);
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-step-slide var(--duration-450) var(--step-delay)
+        var(--ease-out-soft) var(--scene-state) backwards;
     }
   }
 
-  .process-step-title {
-    color: var(--color-accent);
-    font-weight: 900;
-    hyphens: auto;
-    overflow-wrap: anywhere;
+  .process-step-number {
+    align-items: center;
+    aspect-ratio: 1;
+    background: var(--step-color);
+    border-radius: 50%;
+    color: var(--label-tone-ink);
+    display: flex;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    grid-area: number;
+    justify-content: center;
+    position: relative;
+    z-index: var(--layer-raised);
 
     @media (--screen-from-45) {
-      font-size: var(--font-size-18);
+      font-size: var(--font-size-26);
     }
 
     @media (--small-screen) {
+      font-size: var(--font-size-22);
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-step-pop var(--duration-500) var(--step-delay)
+        var(--ease-bounce) var(--scene-state) backwards;
+    }
+  }
+
+  .process-step-picture {
+    aspect-ratio: 4 / 3;
+    grid-area: picture;
+    position: relative;
+    width: var(--process-picture);
+    z-index: var(--layer-above);
+  }
+
+  .process-step-title {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    line-height: var(--line-height-snug);
+
+    @media (--screen-20-to-45) {
       font-size: var(--font-size-16);
+    }
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-22);
+    }
+
+    @media (--screen-up-to-20) {
+      font-size: var(--font-size-13);
+    }
+  }
+
+  .process-step:is([data-tone='teal'], [data-tone='yellow'])
+    .process-step-picture {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: fade-in var(--duration-60) var(--step-delay) var(--scene-state)
+        backwards;
+    }
+  }
+
+  .process-step:not([data-mirrored]) {
+    grid-template-areas: 'picture number copy';
+  }
+
+  .process-step:not([data-mirrored]) .process-step-copy {
+    --copy-shift: 1.125rem;
+  }
+
+  .process-step:not([data-mirrored]) .process-step-picture {
+    justify-self: end;
+  }
+
+  .process-step[data-mirrored] {
+    grid-template-areas: 'copy number picture';
+  }
+
+  .process-step[data-mirrored] .process-step-copy {
+    --copy-shift: -1.125rem;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .process-step[data-mirrored] .process-step-picture {
+    justify-self: start;
+  }
+
+  .process-step[data-tone='green'] {
+    --step-color: var(--label-tone-green);
+    --step-delay: calc(0.786 * var(--duration-6000));
+  }
+
+  .process-step[data-tone='pink'] {
+    --step-color: var(--label-tone-pink);
+    --step-delay: 0s;
+  }
+
+  .process-step[data-tone='teal'] {
+    --step-color: var(--label-tone-teal);
+    --step-delay: calc(0.371 * var(--duration-6000));
+  }
+
+  .process-step[data-tone='yellow'] {
+    --step-color: var(--label-tone-yellow);
+    --step-delay: calc(0.571 * var(--duration-6000));
+  }
+
+  @keyframes process-step-pop {
+    0% {
+      opacity: 0;
+      scale: 0.3;
+    }
+
+    40% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes process-step-slide {
+    from {
+      opacity: 0;
+      translate: var(--copy-shift);
     }
   }
 </style>

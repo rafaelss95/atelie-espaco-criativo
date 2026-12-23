@@ -103,6 +103,8 @@ export const copy = {
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
     priceFromWord: 'de',
     pricePerWord: 'por',
+    processDraftClass: '3ª série A',
+    processDraftName: 'Helena',
     processIntro: 'Da ideia até a entrega',
     processNavigationLabel: 'Como funciona',
     processStepChoose: 'Escolha',

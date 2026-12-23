@@ -1,0 +1,29 @@
+import type { Shop } from '#shop/shop-state.ts';
+import { findPart } from '#shop/shop-elements.ts';
+
+const START_RATIO = 0.35;
+
+export function startProcess({ signal }: Shop): void {
+  const steps = findPart('process-steps', HTMLElement);
+  if (steps == null) {
+    return;
+  }
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry == null) {
+        return;
+      }
+      if (!entry.isIntersecting) {
+        steps.toggleAttribute('data-playing', false);
+      }
+      if (entry.intersectionRatio >= START_RATIO) {
+        steps.toggleAttribute('data-playing', true);
+      }
+    },
+    { threshold: [0, START_RATIO] },
+  );
+  observer.observe(steps);
+  signal.addEventListener('abort', () => {
+    observer.unobserve(steps);
+  });
+}

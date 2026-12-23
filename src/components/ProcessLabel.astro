@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import label from '#assets/label-size-large.webp';
+---
+<Image
+  alt=""
+  class="process-label"
+  data-part="process-label"
+  loading="lazy"
+  sizes="11rem"
+  src={label}
+  widths={[176, 352, 528]}
+/>
+<style>
+  .process-label {
+    border-radius: 9% / 12%;
+    box-shadow: 0 0.25rem 0.5625rem var(--color-neutral-440-alpha-32);
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+</style>

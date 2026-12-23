@@ -1,17 +1,239 @@
-<div class="process-steps">
-  <slot />
+---
+import ProcessDraft from '#components/ProcessDraft.astro';
+import ProcessLabel from '#components/ProcessLabel.astro';
+---
+<div class="process-steps" data-part="process-steps">
+  <ol class="process-steps-list">
+    <slot />
+  </ol>
+  <span aria-hidden="true" class="process-steps-line"></span>
+  <div
+    aria-hidden="true"
+    class="process-steps-traveler"
+    data-part="process-traveler"
+  >
+    <div class="process-steps-hop">
+      <div class="process-steps-face" data-face="draft">
+        <ProcessDraft />
+      </div>
+      <div class="process-steps-face" data-face="label">
+        <ProcessLabel />
+      </div>
+    </div>
+  </div>
 </div>
 <style>
   .process-steps {
-    display: grid;
-    gap: var(--space-10);
+    margin-inline: auto;
+    max-width: 52rem;
+    position: relative;
+    width: 100%;
 
-    @media (--screen-from-60) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    @media (--screen-20-to-45) {
+      --process-gap: var(--space-10);
+      --process-number: 2.5rem;
+      --process-picture: min(29vw, 8rem);
     }
 
-    @media (--screen-up-to-60) {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    @media (--screen-from-45) {
+      --process-gap: var(--space-24);
+      --process-number: 3.375rem;
+      --process-picture: 11rem;
+    }
+
+    @media (--screen-up-to-20) {
+      --process-gap: var(--space-8);
+      --process-number: 2.25rem;
+      --process-picture: 6rem;
+    }
+  }
+
+  .process-steps-face {
+    inset: 0;
+    position: absolute;
+  }
+
+  .process-steps-face[data-face='draft'] {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-steps-draft-side var(--duration-6000) linear
+        var(--scene-state) both;
+    }
+  }
+
+  .process-steps-face[data-face='label'] {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-steps-label-side var(--duration-6000) linear
+        var(--scene-state) both;
+    }
+  }
+
+  .process-steps-hop {
+    aspect-ratio: 4 / 3;
+    position: relative;
+    width: var(--process-picture);
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-steps-hop var(--duration-6000) linear
+        var(--scene-state) both;
+    }
+  }
+
+  .process-steps-line {
+    border-left: 0.25rem dashed var(--color-text-muted);
+    bottom: 12.5%;
+    left: calc(50% - 0.125rem);
+    position: absolute;
+    top: 12.5%;
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-steps-line var(--duration-6000) linear
+        var(--scene-state) both;
+    }
+  }
+
+  .process-steps-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .process-steps-traveler {
+    --traveler-step: calc(
+      var(--process-number) + 2 * var(--process-gap) + var(--process-picture)
+    );
+    align-items: center;
+    display: flex;
+    height: 25%;
+    justify-content: center;
+    left: calc(50% - var(--traveler-step));
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: var(--traveler-step);
+    z-index: var(--layer-top);
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-steps-travel var(--duration-6000) ease-in-out
+        var(--scene-state) both;
+    }
+  }
+
+  .process-steps:not([data-playing]) {
+    --scene-state: paused;
+  }
+
+  .process-steps[data-playing] {
+    --scene-state: running;
+  }
+
+  @keyframes process-steps-draft-side {
+    0%,
+    31.3% {
+      opacity: 1;
+    }
+
+    31.5%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes process-steps-hop {
+    0%,
+    25.7%,
+    37.1%,
+    42.9%,
+    57.1%,
+    65.7% {
+      animation-timing-function: ease-out;
+      transform: none;
+    }
+
+    31.4% {
+      animation-timing-function: ease-in;
+      transform: translateY(-24%) rotate(12deg) scale(0.04, 1);
+    }
+
+    50% {
+      animation-timing-function: ease-in;
+      transform: translateY(-24%) rotate(-12deg);
+    }
+
+    72.1% {
+      animation-timing-function: ease-in;
+      transform: translateY(-46%) rotate(8deg) scale(0.7);
+    }
+
+    78.6%,
+    100% {
+      transform: translateY(-24.3%) rotate(-6deg) scale(0.386);
+    }
+  }
+
+  @keyframes process-steps-label-side {
+    0%,
+    31.3% {
+      opacity: 0;
+    }
+
+    31.5%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes process-steps-line {
+    0% {
+      clip-path: inset(0 -0.25rem 100%);
+    }
+
+    37.1% {
+      clip-path: inset(0 -0.25rem 66.7%);
+    }
+
+    57.1% {
+      clip-path: inset(0 -0.25rem 33.3%);
+    }
+
+    78.6%,
+    100% {
+      clip-path: inset(0 -0.25rem 0%);
+    }
+  }
+
+  @keyframes process-steps-travel {
+    0%,
+    25.6% {
+      opacity: 0;
+      translate: 0 0;
+    }
+
+    25.7% {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    37.1%,
+    42.9% {
+      opacity: 1;
+      translate: 100% 100%;
+    }
+
+    57.1%,
+    65.7% {
+      opacity: 1;
+      translate: 0 200%;
+    }
+
+    78.6% {
+      opacity: 1;
+      translate: 100% 300%;
+    }
+
+    78.7%,
+    100% {
+      opacity: 0;
+      translate: 100% 300%;
     }
   }
 </style>

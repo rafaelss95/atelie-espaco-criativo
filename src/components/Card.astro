@@ -1,30 +1,12 @@
 ---
 import type { CardVariant } from '#source/card.ts';
-import type { SchoolLabelTone } from '#source/school-label-tone.ts';
 
-type CardProperties = {
-  ariaLabel?: string;
-  isStacked?: boolean;
-  tone?: SchoolLabelTone;
-  variant: CardVariant;
-};
+type CardProperties = { ariaLabel?: string; variant: CardVariant };
 
-const {
-  ariaLabel,
-  isStacked = false,
-  tone,
-  variant,
-} = Astro.props as CardProperties;
+const { ariaLabel, variant } = Astro.props as CardProperties;
 const Tag = ariaLabel == null ? 'article' : 'section';
 ---
-<Tag
-  aria-label={ariaLabel}
-  class="card float"
-  data-animate={isStacked ? 'stack' : undefined}
-  data-reveal-item={isStacked ? '' : undefined}
-  data-tone={tone}
-  data-variant={variant}
->
+<Tag aria-label={ariaLabel} class="card float" data-variant={variant}>
   <slot />
 </Tag>
 <style>
@@ -32,22 +14,6 @@ const Tag = ariaLabel == null ? 'article' : 'section';
     border-radius: var(--radius-card);
     min-width: 0;
     position: relative;
-  }
-
-  .card[data-tone='green'] {
-    --label-tone: var(--label-tone-green);
-  }
-
-  .card[data-tone='pink'] {
-    --label-tone: var(--label-tone-pink);
-  }
-
-  .card[data-tone='teal'] {
-    --label-tone: var(--label-tone-teal);
-  }
-
-  .card[data-tone='yellow'] {
-    --label-tone: var(--label-tone-yellow);
   }
 
   .card[data-variant='about'] {
@@ -82,22 +48,6 @@ const Tag = ariaLabel == null ? 'article' : 'section';
     @media (--small-screen) {
       min-height: 23rem;
       width: 16.25rem;
-    }
-  }
-
-  .card[data-variant='process'] {
-    background: linear-gradient(
-      var(--label-tone) 2rem,
-      var(--color-surface) 2rem
-    );
-    border: 0.125rem solid var(--color-border);
-    box-shadow: var(--shadow-small);
-    min-height: 12.5rem;
-  }
-
-  .card[data-variant='process']:hover {
-    @media (hover: hover) {
-      border-color: var(--label-tone);
     }
   }
 </style>

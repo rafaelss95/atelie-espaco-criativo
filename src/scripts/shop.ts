@@ -7,6 +7,7 @@ import { startKitCarousel } from '#shop/shop-kit-carousel.ts';
 import { startNavigation } from '#shop/shop-navigation.ts';
 import { startOrderLinks } from '#shop/shop-order-text.ts';
 import { startOverlays } from '#shop/shop-overlays.ts';
+import { startProcess } from '#shop/shop-process.ts';
 import { startReveal } from '#shop/shop-reveal.ts';
 import { createShopState, shopElements } from '#shop/shop-state.ts';
 import { startTheme } from '#shop/shop-theme.ts';
@@ -39,6 +40,7 @@ function startPage(signal: AbortSignal): void {
     startTheme,
     startNavigation,
     startReveal,
+    startProcess,
     startOrderLinks,
     startChosenPrice,
     startFloats,

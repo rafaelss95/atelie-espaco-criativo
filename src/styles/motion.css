@@ -33,30 +33,6 @@
   }
 }
 
-.javascript [data-animate='stack']:not(:nth-child(2), :nth-child(3), :nth-child(4), [data-in]) {
-  @media (--screen-from-45) and (prefers-reduced-motion: no-preference) {
-    transform: translate3d(0, 1.25rem, 0) scale(0.97);
-  }
-}
-
-.javascript [data-animate='stack']:not([data-in]):nth-child(2) {
-  @media (--screen-from-45) and (prefers-reduced-motion: no-preference) {
-    transform: translate3d(-1rem, 1.875rem, 0) scale(0.95);
-  }
-}
-
-.javascript [data-animate='stack']:not([data-in]):nth-child(3) {
-  @media (--screen-from-45) and (prefers-reduced-motion: no-preference) {
-    transform: translate3d(-1.875rem, 2.5rem, 0) scale(0.93);
-  }
-}
-
-.javascript [data-animate='stack']:not([data-in]):nth-child(4) {
-  @media (--screen-from-45) and (prefers-reduced-motion: no-preference) {
-    transform: translate3d(-2.75rem, 3.125rem, 0) scale(0.91);
-  }
-}
-
 .javascript [data-reveal-item]:not([data-animate], [data-in]) {
   @media (--screen-from-45) and (prefers-reduced-motion: no-preference) {
     transform: translate3d(0, 2.125rem, 0) scale(0.975);
