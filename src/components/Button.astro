@@ -23,7 +23,7 @@ const {
 const Tag = href == null ? 'button' : 'a';
 ---
 <Tag
-  class:list={['button', { lift: !isAttached, shine: !isAttached }]}
+  class:list={['button', { lift: !isAttached }]}
   data-attached={isAttached ? '' : undefined}
   data-kind={dataKind}
   data-order={dataOrder}
@@ -36,6 +36,7 @@ const Tag = href == null ? 'button' : 'a';
   <span class="button-content">
     <slot />
   </span>
+  {!isAttached && <span aria-hidden="true" class="shine"></span>}
 </Tag>
 <style>
   .button {
@@ -61,6 +62,7 @@ const Tag = href == null ? 'button' : 'a';
     border: 0.125rem solid transparent;
     border-radius: var(--radius-pill);
     min-height: 3.25rem;
+    position: relative;
   }
 
   .button[data-attached] {

@@ -24,6 +24,8 @@ const { title, tone } = Astro.props as ProcessStepProperties;
     --process-icon-mark: var(--process-icon-background);
     align-items: center;
     background: var(--process-icon-background);
+    border-radius: calc(var(--radius-card) - 0.125rem)
+      calc(var(--radius-card) - 0.125rem) 0 0;
     color: var(--label-tone-ink);
     display: flex;
     height: 4.75rem;
