@@ -71,7 +71,15 @@
 }
 
 .float-field textarea {
-  min-height: 6.5rem;
+  display: block;
+
+  @media (--screen-from-60) {
+    min-height: 4.5rem;
+  }
+
+  @media (--screen-up-to-60) {
+    min-height: 6.5rem;
+  }
 }
 
 .float-field:has(textarea) {

@@ -11,20 +11,24 @@ const questions = [
     question: copy.text.faqOrderQuestion,
   },
   {
-    parts: [{ heading: null, text: copy.text.faqMaterialAnswer }],
-    question: copy.text.faqMaterialQuestion,
-  },
-  {
     parts: [{ heading: null, text: copy.text.faqAnyThemeAnswer }],
     question: copy.text.faqAnyThemeQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqArtApprovalAnswer }],
+    question: copy.text.faqArtApprovalQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqMaterialAnswer }],
+    question: copy.text.faqMaterialQuestion,
   },
   {
     parts: [{ heading: null, text: copy.text.faqPaymentAnswer }],
     question: copy.text.faqPaymentQuestion,
   },
   {
-    parts: [{ heading: null, text: copy.text.faqArtApprovalAnswer }],
-    question: copy.text.faqArtApprovalQuestion,
+    parts: [{ heading: null, text: copy.text.faqProductionTimeDetail }],
+    question: copy.text.faqProductionTimeQuestion,
   },
   {
     parts: [
@@ -35,10 +39,6 @@ const questions = [
       { heading: copy.text.faqPickupHeading, text: pickupSentence() },
     ],
     question: copy.text.faqDeliveryQuestion,
-  },
-  {
-    parts: [{ heading: null, text: copy.text.faqProductionTimeDetail }],
-    question: copy.text.faqProductionTimeQuestion,
   },
 ] as const;
 ---

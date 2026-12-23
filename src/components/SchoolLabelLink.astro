@@ -51,7 +51,10 @@ const total = stickerCount(label);
 <style>
   .school-label-link {
     --lift-distance: -0.5rem;
-    background: var(--color-surface);
+    background: linear-gradient(
+      var(--label-tone) 2rem,
+      var(--color-surface) 2rem
+    );
     border: 0.1875rem solid var(--label-tone);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-small);

@@ -43,8 +43,16 @@ const { label } = Astro.props as Properties;
   .school-label-detail {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
-    padding: var(--space-8) 0 var(--space-48);
+
+    @media (--screen-from-60) {
+      gap: var(--space-4);
+      padding: 0 0 var(--space-16);
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-12);
+      padding: var(--space-8) 0 var(--space-48);
+    }
   }
 
   .school-label-detail-contents {
@@ -88,8 +96,8 @@ const { label } = Astro.props as Properties;
       border: 0.125rem solid var(--color-border);
       border-radius: var(--radius-18);
       display: grid;
-      gap: var(--space-16);
-      padding: var(--space-18);
+      gap: var(--space-12);
+      padding: var(--space-14) var(--space-18);
     }
 
     @media (--screen-up-to-60) {

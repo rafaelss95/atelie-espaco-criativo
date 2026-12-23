@@ -20,26 +20,22 @@ import { copy } from '#source/copy.ts';
 <style>
   .label-gift {
     align-items: center;
-    background: var(--label-tone-soft-yellow);
-    border-radius: var(--radius-card);
-    color: var(--label-tone-ink);
+    color: var(--color-heading);
     display: flex;
-    gap: var(--space-14) var(--space-24);
-    justify-content: center;
     width: 100%;
 
     @media (--screen-from-45) {
-      padding: var(--space-18) var(--space-48);
+      gap: var(--space-28);
+      padding: var(--space-10) 0;
     }
 
     @media (--small-screen) {
-      flex-wrap: wrap;
-      padding: var(--space-20);
+      gap: min(4vw, 1.125rem);
+      padding: var(--space-6) var(--space-8) var(--space-6) 0;
     }
   }
 
   .label-gift-arrow {
-    color: var(--label-tone-ink);
     flex: none;
     rotate: 180deg;
     scale: 2;
@@ -65,13 +61,13 @@ import { copy } from '#source/copy.ts';
     overflow-wrap: anywhere;
 
     @media (--screen-from-45) {
-      flex: 1;
       font-size: clamp(1.125rem, 2vw, 1.625rem);
+      max-width: 38rem;
     }
 
     @media (--small-screen) {
-      flex: 1 1 100%;
-      font-size: var(--font-size-17);
+      flex: 1;
+      font-size: clamp(0.8125rem, 4.35vw, 1.0625rem);
     }
   }
 

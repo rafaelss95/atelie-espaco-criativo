@@ -82,7 +82,10 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 </div>
 <style>
   .school-label-facts {
-    background: var(--color-surface);
+    background: linear-gradient(
+      var(--label-tone) 2rem,
+      var(--color-surface) 2rem
+    );
     border: 0.125rem solid var(--label-tone);
     border-radius: var(--radius-18);
     min-width: 0;

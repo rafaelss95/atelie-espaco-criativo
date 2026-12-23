@@ -87,7 +87,10 @@ const Tag = ariaLabel == null ? 'article' : 'section';
   }
 
   .card[data-variant='process'] {
-    background: var(--color-surface);
+    background: linear-gradient(
+      var(--label-tone) 2rem,
+      var(--color-surface) 2rem
+    );
     border: 0.125rem solid var(--color-border);
     box-shadow: var(--shadow-small);
     min-height: 12.5rem;

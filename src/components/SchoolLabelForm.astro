@@ -45,17 +45,17 @@ const { label } = Astro.props as Properties;
         type="text"
       />
     </FloatField>
-    <FloatField label={copy.text.schoolLabelThemeLabel}>
-      <input
-        aria-label={copy.text.schoolLabelThemeLabel}
-        autocomplete="off"
-        maxlength="60"
-        name="label-theme"
-        placeholder={copy.text.schoolLabelThemePlaceholder}
-        type="text"
-      />
-    </FloatField>
   </div>
+  <FloatField label={copy.text.schoolLabelThemeLabel}>
+    <input
+      aria-label={copy.text.schoolLabelThemeLabel}
+      autocomplete="off"
+      maxlength="60"
+      name="label-theme"
+      placeholder={copy.text.schoolLabelThemePlaceholder}
+      type="text"
+    />
+  </FloatField>
   <FloatField label={copy.text.observationsLabel}>
     <textarea
       aria-label={copy.text.observationsLabel}
@@ -85,13 +85,17 @@ const { label } = Astro.props as Properties;
   .school-label-form {
     display: flex;
     flex-direction: column;
-    gap: var(--space-16);
     min-width: 0;
+
+    @media (--screen-from-60) {
+      gap: var(--space-12);
+    }
 
     @media (--screen-up-to-60) {
       background: var(--color-surface);
       border: 0.125rem solid var(--color-border);
       border-radius: var(--radius-18);
+      gap: var(--space-16);
       order: 4;
       padding: var(--space-16);
     }
@@ -104,6 +108,14 @@ const { label } = Astro.props as Properties;
 
   .school-label-form-names {
     display: grid;
-    gap: var(--space-16);
+
+    @media (--screen-from-60) {
+      gap: var(--space-12);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-16);
+    }
   }
 </style>

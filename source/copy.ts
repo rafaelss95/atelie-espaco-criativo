@@ -77,11 +77,11 @@ export const copy = {
     faqDeliveryHeading: 'Entrega',
     faqDeliveryQuestion: 'Como funciona a entrega e a retirada?',
     faqMaterialAnswer:
-      'Depende do material. O Kit Maternal, a cartela em vinil e o adesivo vinil são laváveis. Os outros kits e a cartela clássica são em papel fotográfico gloss, que tem alta durabilidade e resistência, mas é para itens que não são laváveis.',
+      'Depende do material. O Kit Maternal, o adesivo e as cartelas em vinil são laváveis. Os outros kits e as cartelas em papel não devem molhar.',
     faqMaterialQuestion: 'As etiquetas podem molhar?',
     faqNavigationLabel: 'Dúvidas frequentes',
     faqOrderAnswer:
-      'Escolha o kit ou a cartela avulsa, preencha o nome, a turma e o tema da criança e toque em Pedir etiquetas no WhatsApp. A mensagem já vai pronta, com os dados e o preço. O pedido fica confirmado quando chega o comprovante do pagamento.',
+      'Escolha o kit ou a cartela avulsa, preencha o nome, a turma e o tema da criança e toque em Pedir etiquetas no WhatsApp. A mensagem já vai pronta, com os dados e o preço.',
     faqOrderQuestion: 'Como faço o pedido?',
     faqPaymentAnswer:
       'O pagamento é do valor total das etiquetas, combinado pelo WhatsApp. O pedido só fica confirmado quando você envia o comprovante.',
