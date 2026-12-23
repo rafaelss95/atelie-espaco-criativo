@@ -1,5 +1,6 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { findPart, partSelector, prefersReducedMotion } from '#shop/shop-elements.ts';
+import { isReturningHome } from '#shop/shop-return.ts';
 import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
 
 const LONG_HASH_RETRY_IN_MILLISECONDS = 150;
@@ -35,11 +36,11 @@ export function startNavigation(shop: Shop): void {
     document.querySelector(partSelector(pendingPart))?.scrollIntoView();
   }
   updateScrollSpy();
-  requestAnimationFrame(() => {
+  if (!isReturningHome()) {
     requestAnimationFrame(() => {
-      scrollToHash();
+      requestAnimationFrame(scrollToHash);
     });
-  });
+  }
   globalThis.addEventListener('hashchange', scrollToHash, { signal });
   document
     .querySelector('main')
@@ -66,7 +67,7 @@ function scrollMainToPart(name: string, behavior: ScrollBehavior): boolean {
 function scrollToHash(): void {
   const name = decodeURIComponent(location.hash.replace(/^#/u, ''));
   const isLinked = spyLinks().some((link) => link.dataset.scroll === name);
-  if (name.length === 0 || !isLinked) {
+  if (!isLinked || document.querySelector(partSelector(name)) == null) {
     return;
   }
   for (const delay of [0, SHORT_HASH_RETRY_IN_MILLISECONDS, LONG_HASH_RETRY_IN_MILLISECONDS]) {

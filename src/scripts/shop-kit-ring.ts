@@ -13,6 +13,7 @@ export class KitRing {
   public isCoasting = false;
   private readonly copies: ReadonlyArray<HTMLElement>;
   private readonly dots: ReadonlyArray<HTMLElement>;
+  private readonly firstPlace: number;
   private frame = 0;
   private readonly kits: ReadonlyArray<HTMLElement>;
   private leadingIndex = 0;
@@ -20,7 +21,8 @@ export class KitRing {
   private step = 0;
   private readonly track: HTMLElement;
 
-  public constructor(track: HTMLElement) {
+  public constructor(track: HTMLElement, firstPlace: number) {
+    this.firstPlace = firstPlace;
     this.track = track;
     this.kits = [...track.querySelectorAll<HTMLElement>('[data-position]')];
     this.copies = Array.from({ length: 2 }, () => this.kits.map((kit) => copyOf(kit))).flat();
@@ -56,6 +58,7 @@ export class KitRing {
 
   public resize(): void {
     const { copies, kits, track } = this;
+    const { currentPlace } = this;
     const isRing = globalThis.matchMedia(SMALL_SCREEN_QUERY).matches;
     track.toggleAttribute('data-ring', isRing);
     this.stop();
@@ -69,7 +72,7 @@ export class KitRing {
     track.prepend(...copies.slice(0, kits.length));
     track.append(...copies.slice(kits.length));
     this.step = this.measureStep();
-    this.place(this.leadingIndex * this.step);
+    this.place(currentPlace * this.step);
   }
 
   public shift(distance: number): void {
@@ -89,6 +92,10 @@ export class KitRing {
     cancelAnimationFrame(this.frame);
     this.frame = 0;
     this.isCoasting = false;
+  }
+
+  public get currentPlace(): number {
+    return this.step > 0 ? this.offset / this.step : this.firstPlace;
   }
 
   public get isMoving(): boolean {

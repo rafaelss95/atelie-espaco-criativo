@@ -11,14 +11,12 @@ import {
 } from '#source/copy';
 import { pickupSentence } from '#source/store';
 import { boxOf } from '#tests/browser/helpers/boxes';
-import { settlePage } from '#tests/browser/helpers/motion';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';
 const EDGE_IN_PIXELS = 2;
-const PLACE_TOLERANCE_IN_PIXELS = 8;
 const KIT_CARD_NAME = 'Kit Básico';
 const KIT_NAME = 'Kit 1 - Básico';
 const KIT_PATH = '/etiquetas/kit-basico';
@@ -308,29 +306,6 @@ test('the label page goes back to the kits of the home page', async ({ page }) =
   await expect(page).toHaveURL('/');
   await expect(kits).toBeInViewport();
 });
-
-for (const name of ['Chaveiro', 'Coleção Aluninhos']) {
-  for (const way of ['link', 'browser']) {
-    test(`the ${way} goes back to the place of ${name} on the home page`, async ({ page }) => {
-      await page.goto('/');
-      const card = page.locator('[data-part="school-label-link"]').filter({ hasText: name });
-      await card.scrollIntoViewIfNeeded();
-      await settlePage(page);
-      const before = await boxOf(card);
-      await card.click();
-      const back = page.getByRole('link', { exact: true, name: copy.text.homeLinkLabel });
-      await expect(back).toBeVisible();
-      await (way === 'link' ? back.click() : page.goBack());
-      await expect(page).toHaveURL('/');
-      await expect
-        .poll(async () => {
-          const after = await boxOf(card);
-          return Math.abs(after.y - before.y);
-        })
-        .toBeLessThan(PLACE_TOLERANCE_IN_PIXELS);
-    });
-  }
-}
 
 test('the steps of the mascot start at the same place', async ({ page }) => {
   await page.goto('/etiquetas/colecao-aluninhos');

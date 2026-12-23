@@ -5,13 +5,17 @@ import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
 const PLACE_STORAGE_KEY = 'home-place';
 const RETURN_STORAGE_KEY = 'home-return';
 
+export function isReturningHome(): boolean {
+  return readStored(StorageKind.SESSION, RETURN_STORAGE_KEY) != null;
+}
+
 export function returnToPlace({ signal }: Shop): () => void {
   const main = document.querySelector('main');
   const isHome = findPart('start', HTMLElement) != null;
   document.addEventListener(
     'astro:before-preparation',
     ({ navigationType }) => {
-      if (isHome && main != null) {
+      if (isHome && main?.isConnected === true) {
         writeStored(StorageKind.SESSION, PLACE_STORAGE_KEY, placeOf(main));
       } else if (navigationType === 'traverse') {
         writeStored(StorageKind.SESSION, RETURN_STORAGE_KEY, 'true');
@@ -28,7 +32,7 @@ export function returnToPlace({ signal }: Shop): () => void {
     },
     { capture: true, signal },
   );
-  const isReturning = readStored(StorageKind.SESSION, RETURN_STORAGE_KEY) != null;
+  const isReturning = isReturningHome();
   const place = readStored(StorageKind.SESSION, PLACE_STORAGE_KEY);
   if (!isHome || main == null) {
     return () => {};

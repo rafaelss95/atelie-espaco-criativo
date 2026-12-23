@@ -70,5 +70,6 @@ function startPage(signal: AbortSignal): void {
   void fillFeedbacks(shop, settle);
 }
 
+document.addEventListener('astro:after-swap', bootShop);
 document.addEventListener('astro:page-load', bootShop);
 bootShop();

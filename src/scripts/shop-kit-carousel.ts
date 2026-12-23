@@ -2,9 +2,12 @@ import type { Shop } from '#shop/shop-state.ts';
 import { findPart } from '#shop/shop-elements.ts';
 import { startKitDrag } from '#shop/shop-kit-drag.ts';
 import { KitRing } from '#shop/shop-kit-ring.ts';
+import { isReturningHome } from '#shop/shop-return.ts';
+import { readStored, StorageKind, writeStored } from '#shop/shop-storage.ts';
 
 const CHECK_IN_MILLISECONDS = 250;
 const FIRST_REST_IN_MILLISECONDS = 1000;
+const PLACE_STORAGE_KEY = 'home-kit';
 const POINTER_QUERY = '(hover: hover)';
 const REST_IN_MILLISECONDS = 2200;
 
@@ -14,7 +17,18 @@ export function startKitCarousel({ signal }: Shop): void {
   if (carousel == null || track == null) {
     return;
   }
-  const ring = new KitRing(track);
+  const place = isReturningHome() ? readStored(StorageKind.SESSION, PLACE_STORAGE_KEY) : null;
+  const ring = new KitRing(track, Number(place));
+  if (place != null) {
+    ring.resize();
+  }
+  document.addEventListener(
+    'astro:before-preparation',
+    () => {
+      writeStored(StorageKind.SESSION, PLACE_STORAGE_KEY, String(ring.currentPlace));
+    },
+    { signal },
+  );
   const observer = new ResizeObserver(() => {
     ring.resize();
   });
