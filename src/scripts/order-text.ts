@@ -11,7 +11,7 @@ import {
   schoolLabelQuantity,
   schoolLabelTheme,
 } from '#source/copy.ts';
-import { whatsappMeHref, whatsappSiteOrderHref } from '#source/shop.ts';
+import { whatsappMeHref, whatsappSiteOrderHref } from '#source/whatsapp-href.ts';
 
 export function startOrderLinks({ signal }: Page): void {
   const detail = findPart('label-detail', HTMLElement);

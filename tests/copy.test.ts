@@ -20,7 +20,7 @@ import {
   schoolLabelTheme,
   schoolLabelTotal,
 } from '#source/copy.ts';
-import { SITE_ADDRESS } from '#source/shop.ts';
+import { shop } from '#source/shop.ts';
 
 const MINIMUM_COPY_KEY_COUNT = 20;
 const MINIMUM_TITLE_LENGTH = 10;
@@ -30,7 +30,7 @@ const SEVERAL = 5;
 
 test('keeps the shopper facing copy in one module', () => {
   expect(copy.pages.home.title.length).toBeGreaterThan(MINIMUM_TITLE_LENGTH);
-  expect(copy.pages.home.canonical).toBe(`${SITE_ADDRESS}/`);
+  expect(copy.pages.home.canonical).toBe(`${shop.website}/`);
   expect(Object.keys(copy.text).length).toBeGreaterThan(MINIMUM_COPY_KEY_COUNT);
 });
 

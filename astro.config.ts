@@ -2,7 +2,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
 import { answerWithLocalApi } from '#source/local-api.ts';
-import { SITE_ADDRESS } from '#source/shop.ts';
+import { shop } from '#source/shop.ts';
 
 const CUSTOM_MEDIA_PATTERN = /@custom-media (?<params>[^;]+);/gu;
 const LOCAL_ADDRESS = 'http://localhost';
@@ -50,7 +50,7 @@ export default defineConfig({
   ],
   prefetch: { defaultStrategy: 'hover', prefetchAll: true },
   scopedStyleStrategy: 'class',
-  site: SITE_ADDRESS,
+  site: shop.website,
   trailingSlash: 'never',
   vite: {
     css: {

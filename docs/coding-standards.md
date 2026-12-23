@@ -18,7 +18,7 @@ Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold o
 
 Name files, folders, and images in English. Keep the route files in `src/pages` in Portuguese.
 
-Do not use a retired Pages host. The WhatsApp number and every address of the shop live in `source/shop.ts`. The official address of the site is `SITE_ADDRESS`, and nothing else repeats it.
+Do not use a retired Pages host. The WhatsApp number and every address of the shop live in `source/shop.ts`. The official address of the site is `shop.website`, and nothing else repeats it.
 
 Do not keep draft experiments in the repository.
 
