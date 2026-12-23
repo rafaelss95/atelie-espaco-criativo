@@ -173,6 +173,16 @@ const kits = schoolLabels.filter(
     outline-offset: -0.1875rem;
   }
 
+  .hero-section-kits[data-ring]::after,
+  .hero-section-kits[data-ring]::before {
+    @media (--small-screen) {
+      --round-width: calc(200% + 4 * var(--space-6));
+      content: '';
+      flex: none;
+      width: calc(10 * var(--round-width) - var(--space-12));
+    }
+  }
+
   .hero-section-stage {
     --kit-width: min(17.5vw, 12.875rem);
     left: calc(-1 * var(--main-gutter));

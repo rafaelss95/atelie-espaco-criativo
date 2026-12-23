@@ -8,12 +8,19 @@ import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports
 const CHILD_COUNT = 2;
 const CORNER_TOLERANCE_IN_PIXELS = 4;
 const EDGE_TOLERANCE_IN_PIXELS = 1;
+const KITS_IN_SIGHT = 2;
+const SWIPE_COUNT = 12;
+const SWIPE_IN_PIXELS = 300;
 const passOptions = { timeout: 9000 };
 const cornerViewports = [
   { height: 900, width: 1024 },
   { height: 900, width: 1280 },
   { height: 900, width: 1440 },
   { height: 900, width: 1920 },
+];
+const swipes = [
+  { direction: 1, name: 'forward' },
+  { direction: -1, name: 'backward' },
 ];
 const flight = { duration: 4050, startTime: 2400, step: 150 } as const;
 const flightViewports = [
@@ -29,10 +36,15 @@ test('the kits pass on their own and the dots follow them @safari', async ({ pag
   await page.goto('/');
   const kits = kitCarousel(page);
   const dots = page.locator('[data-part="kit-dot"]');
-  await expect(kits.getByRole('link').first()).toContainText('Kit Maternal');
+  const { x: start } = await boxOf(kits.getByRole('link', { name: 'Kit Maternal' }));
   await expect(dots.first()).toHaveAttribute('data-current');
-  await expect(kits.getByRole('link').first()).toContainText('Kit Básico', passOptions);
-  await expect(dots.nth(1)).toHaveAttribute('data-current');
+  await expect(dots.nth(1)).toHaveAttribute('data-current', '', passOptions);
+  await expect
+    .poll(async () => {
+      const kit = await boxOf(kits.getByRole('link', { name: 'Kit Básico' }));
+      return Math.abs(kit.x - start);
+    })
+    .toBeLessThanOrEqual(EDGE_TOLERANCE_IN_PIXELS);
   await expect(dots.first()).not.toHaveAttribute('data-current');
 });
 
@@ -49,6 +61,19 @@ test('the kits stay in one row on a phone, with a piece of the next one in sight
   expect(second.x).toBeGreaterThan(first.x);
   expect(second.x).toBeLessThan(screen.width);
 });
+
+for (const { direction, name } of swipes) {
+  test(`the kits never end when they pass ${name}`, async ({ page }) => {
+    await page.setViewportSize(phoneViewport);
+    await page.goto('/');
+    const kits = kitCarousel(page);
+    await kits.hover();
+    for (let swipe = 0; swipe < SWIPE_COUNT; swipe += 1) {
+      await page.mouse.wheel(direction * SWIPE_IN_PIXELS, 0);
+      await expect.poll(() => kits.evaluate(kitsInSight)).toBeGreaterThanOrEqual(KITS_IN_SIGHT);
+    }
+  });
+}
 
 test('the kits rest side by side on a wide screen', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
@@ -140,6 +165,14 @@ function countAnimations(element: Element): number {
 
 function kitCarousel(page: Page): Locator {
   return page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
+}
+
+function kitsInSight(carousel: Element): number {
+  const { left, right } = carousel.getBoundingClientRect();
+  return [...carousel.querySelectorAll('a')].filter((kit) => {
+    const box = kit.getBoundingClientRect();
+    return box.right > left && box.left < right;
+  }).length;
 }
 
 function planeHeights(plane: Element, path: Flight): PlaneHeights {

@@ -35,8 +35,8 @@ import { copy } from '#source/copy.ts';
     }
 
     @media (--small-screen) {
-      gap: min(8vw, 2rem);
-      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: min(5vw, 1.125rem);
+      grid-template-columns: minmax(0, 1fr) auto 0 auto;
       padding: var(--space-6) var(--space-8) var(--space-6) 0;
     }
   }
@@ -81,6 +81,7 @@ import { copy } from '#source/copy.ts';
     }
 
     @media (--small-screen) {
+      grid-area: 1 / 4;
       height: 9rem;
     }
 

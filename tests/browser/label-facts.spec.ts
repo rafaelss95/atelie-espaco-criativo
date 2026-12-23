@@ -24,7 +24,11 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
     await expect(facts).toHaveCount(FACT_COUNT);
     for (const fact of await facts.all()) {
       await fact.scrollIntoViewIfNeeded();
-      expect(await lineCountOf(fact)).toBe(LINE_COUNT);
+      const lineCount = await lineCountOf(fact);
+      expect(lineCount).toBeLessThanOrEqual(LINE_COUNT);
+      if (viewport.width >= tabletViewport.width) {
+        expect(lineCount).toBe(LINE_COUNT);
+      }
       await expectInsideScreen(fact);
     }
     const section = page.getByRole('region', { name: copy.text.labelFactsHeading });

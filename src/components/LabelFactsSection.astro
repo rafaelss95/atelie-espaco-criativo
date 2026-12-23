@@ -124,10 +124,13 @@ const facts = [
   .label-facts-section-text {
     font-weight: 600;
     min-width: 0;
-    white-space: pre-line;
 
     @media (--screen-45-to-60) {
       font-size: var(--font-size-17);
+    }
+
+    @media (--screen-from-45) {
+      white-space: pre-line;
     }
 
     @media (--screen-from-60) {
