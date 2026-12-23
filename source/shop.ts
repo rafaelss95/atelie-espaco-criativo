@@ -11,6 +11,7 @@ export const shop = {
     state: 'SE',
     street: 'Avenida Tancredo Neves',
   },
+  createdAt: '2022-01-01',
   email: 'milenefontes2001@icloud.com',
   instagram: 'atelieespacocriativo__',
   name: 'Ateliê Espaço Criativo',
