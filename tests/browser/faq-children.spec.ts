@@ -60,7 +60,7 @@ test('the children look at the list when a question opens', async ({ page }) => 
   const pictures = children.locator('[data-part="faq-child-picture"]');
   await children.scrollIntoViewIfNeeded();
   await expect(pictures.first()).toHaveCSS('animation-name', 'faq-children-hop');
-  await page.locator('[data-part="faq-item"] summary').first().click();
+  await page.locator('[data-part="faq-item"] summary').nth(1).click();
   for (const picture of await pictures.all()) {
     await expect(picture).toHaveCSS('animation-name', 'faq-children-look');
   }
@@ -75,6 +75,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
+    await page.locator('[data-part="faq-item"] summary').first().click();
     for (const item of await page.locator('[data-part="faq-item"]').all()) {
       await item.locator('summary').click();
       const child = await boxOf(item.locator('[data-part="school-child"]'));
@@ -99,7 +100,7 @@ test('the children of the questions blink, talk, and answer while a question is 
   await expect(pair.locator('[data-alive]')).toHaveCount(CHILD_COUNT);
   const mouths = pair.locator('[data-pose="mouth"]');
   await expect(mouths.first()).toHaveAttribute('style', /transform/v);
-  const item = page.locator('[data-part="faq-item"]').first();
+  const item = page.locator('[data-part="faq-item"]').nth(1);
   await item.locator('summary').click();
   await expect(item.locator('[data-pose="mouth"]').first()).toHaveAttribute('style', /transform/v);
   await item.locator('summary').click();

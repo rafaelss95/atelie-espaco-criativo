@@ -1,5 +1,12 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { findPart } from '#shop/shop-elements.ts';
+import {
+  findStillSide,
+  heightForSide,
+  pinSide,
+  reserveForSide,
+  unpinSide,
+} from '#shop/shop-faq-side.ts';
 
 const ROOM_IN_PIXELS = 12;
 const latestHolds = new WeakMap<Shop, symbol>();
@@ -16,16 +23,25 @@ export function holdPage(
   }
   const { state } = shop;
   const hold = Symbol('faq');
-  const top = question.getBoundingClientRect().top;
+  const side = findStillSide();
+  const startTop = question.getBoundingClientRect().top;
   latestHolds.set(shop, hold);
   state.isFaqMoving = true;
   state.isFooterHeld = true;
   layout.style.minHeight = `${String(layout.offsetHeight)}px`;
+  if (side != null) {
+    pinSide(side, main);
+  }
   const follow = (): void => {
     if (latestHolds.get(shop) !== hold || shop.signal.aborted) {
       return;
     }
-    const drift = question.getBoundingClientRect().top - restingTop(question, main, top);
+    const { top } = question.getBoundingClientRect();
+    const drift =
+      top - (side == null ? restingTop(question, main, startTop) : shownTop(question, main, top));
+    if (side != null) {
+      reserveForSide(side, layout, main, drift);
+    }
     scrollInstantly(main, main.scrollTop + drift);
     if (items.some((item) => isResizing(item))) {
       requestAnimationFrame(follow);
@@ -44,10 +60,17 @@ export function holdPage(
 export function releaseSpaceOnScroll({ signal, state }: Shop): void {
   const layout = findPart('faq-layout', HTMLElement);
   const main = document.querySelector('main');
+  let scrollTop = main?.scrollTop ?? 0;
   main?.addEventListener(
     'scroll',
     () => {
-      if (layout != null && !state.isFaqMoving && layout.style.minHeight.length > 0) {
+      const distance = main.scrollTop - scrollTop;
+      ({ scrollTop } = main);
+      if (layout == null || state.isFaqMoving) {
+        return;
+      }
+      unpinSide(layout, distance);
+      if (layout.style.minHeight.length > 0) {
         trimSpace(main, layout);
       }
     },
@@ -76,14 +99,20 @@ function lowestVisiblePlace(main: HTMLElement): number {
   return (buttonTop > 0 ? Math.min(bottom, buttonTop) : bottom) - ROOM_IN_PIXELS;
 }
 
+function hiddenHeight(question: HTMLElement, main: HTMLElement, top: number): number {
+  const height = question.closest('details')?.offsetHeight ?? 0;
+  return Math.max(0, top + height - lowestVisiblePlace(main));
+}
+
+function highestPlace(main: HTMLElement): number {
+  return main.getBoundingClientRect().top + ROOM_IN_PIXELS;
+}
+
 function restingTop(question: HTMLElement, main: HTMLElement, top: number): number {
   if (question.closest('[data-expanded]') == null) {
     return top;
   }
-  const height = question.closest('details')?.offsetHeight ?? 0;
-  const highest = main.getBoundingClientRect().top + ROOM_IN_PIXELS;
-  const hidden = Math.max(0, top + height - lowestVisiblePlace(main));
-  return Math.max(Math.min(top, highest), top - hidden);
+  return Math.max(Math.min(top, highestPlace(main)), top - hiddenHeight(question, main, top));
 }
 
 function scrollInstantly(main: HTMLElement, top: number): void {
@@ -92,13 +121,22 @@ function scrollInstantly(main: HTMLElement, top: number): void {
   }
 }
 
+function shownTop(question: HTMLElement, main: HTMLElement, top: number): number {
+  if (question.closest('[data-expanded]') == null) {
+    return top;
+  }
+  return Math.max(highestPlace(main), top - hiddenHeight(question, main, top));
+}
+
 function trimSpace(main: HTMLElement, layout: HTMLElement): void {
   const { scrollTop } = main;
   const { style } = layout;
+  const sideHeight = heightForSide(layout);
   style.minHeight = '';
-  const missing = scrollTop - (main.scrollHeight - main.clientHeight);
-  if (missing > 0) {
-    style.minHeight = `${String(layout.offsetHeight + missing)}px`;
+  const missing = Math.max(0, scrollTop - (main.scrollHeight - main.clientHeight));
+  const height = Math.max(layout.offsetHeight + missing, sideHeight);
+  if (height > layout.offsetHeight) {
+    style.minHeight = `${String(height)}px`;
     scrollInstantly(main, scrollTop);
   }
 }
