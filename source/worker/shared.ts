@@ -16,6 +16,6 @@ type DatabaseStatement = {
   first: () => Promise<DatabaseRow | null>;
 };
 
-export type StoreDatabase = { prepare: (query: string) => DatabaseStatement };
+export type ShopDatabase = { prepare: (query: string) => DatabaseStatement };
 
-export type WorkerEnvironment = { ASSETS: AssetFetcher; STORE_DATA_DATABASE?: StoreDatabase };
+export type WorkerEnvironment = { ASSETS: AssetFetcher; STORE_DATA_DATABASE?: ShopDatabase };

@@ -11,7 +11,7 @@ import { FEEDBACKS_PATH } from '#worker/feedbacks.ts';
 
 const feedback = { city: 'Aracaju', name: 'Ana', rating: 5 };
 
-test('answers the feedbacks of the store and lets the edge keep them', async () => {
+test('answers the feedbacks of the shop and lets the edge keep them', async () => {
   const environment = fakeEnvironment({ STORE_DATA_DATABASE: fakeDatabase(() => [feedback]) });
   const response = await worker.fetch(getRequest(FEEDBACKS_PATH), environment);
   expect(response.status).toBe(HttpStatusCode.OK);

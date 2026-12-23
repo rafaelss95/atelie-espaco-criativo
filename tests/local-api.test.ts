@@ -5,7 +5,7 @@ import { expect, test } from 'vitest';
 import { HttpStatusCode } from '#source/http-status-code.ts';
 import { answerWithLocalApi, migratedDatabase } from '#source/local-api.ts';
 
-test('the local server answers the store API from the migrations', async () => {
+test('the local server answers the shop API from the migrations', async () => {
   const response = await localAnswer('/api/feedbacks');
   expect(response.status).toBe(HttpStatusCode.OK);
   await expect(response.text()).resolves.toContain('"name":"Caio"');
@@ -25,7 +25,7 @@ test('the local server keeps the preview host on the way home', async () => {
   expect(response.headers.get('Location')).toBe(`${new URL(response.url).origin}/`);
 });
 
-test('the local database holds what the migrations store', async () => {
+test('the local database holds what the migrations shop', async () => {
   const database = migratedDatabase();
   const { results } = await database.prepare('SELECT slug FROM school_labels').all();
   expect(results.length).toBeGreaterThan(0);

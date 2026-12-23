@@ -1,9 +1,9 @@
 import type { WorkerEnvironment } from '#worker';
-import type { DatabaseRow, StoreDatabase } from '#worker/shared.ts';
+import type { DatabaseRow, ShopDatabase } from '#worker/shared.ts';
 
 export const API_ORIGIN = 'https://atelie.test';
 
-export function fakeDatabase(rowsFor: RowsFor): StoreDatabase {
+export function fakeDatabase(rowsFor: RowsFor): ShopDatabase {
   return {
     prepare: (query) => ({
       all: () => Promise.resolve({ results: rowsFor(query) }),

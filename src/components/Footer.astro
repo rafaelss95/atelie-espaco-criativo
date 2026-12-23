@@ -8,11 +8,11 @@ import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
     <BrandLockup surface={BrandLockupSurface.FOOTER} />
     <div class="footer-message">
       <p class="footer-tagline" data-part="footer-tagline">
-        {copy.text.storeTagline}
+        {copy.text.shopTagline}
       </p>
       <p class="footer-legal" data-part="footer-legal">
         © <span data-part="year"></span>{' '}
-        <span class="footer-store">{copy.text.footerStoreName}</span>
+        <span class="footer-shop">{copy.text.footerShopName}</span>
         {copy.text.deliverySuffix}
       </p>
     </div>
@@ -84,7 +84,7 @@ import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
     }
   }
 
-  .footer-store {
+  .footer-shop {
     white-space: nowrap;
   }
 

@@ -16,7 +16,7 @@ for (const theme of Object.values(ThemeName)) {
   test.describe(`the ${theme} theme`, () => {
     test.use({ colorScheme: theme });
 
-    test('the feedbacks of the store show on the home page', async ({ page }) => {
+    test('the feedbacks of the shop show on the home page', async ({ page }) => {
       await page.goto('/');
       const card = page.locator('[data-variant="feedback"]').first();
       await expect(card.locator('[data-part="feedback-text"]')).not.toBeEmpty();

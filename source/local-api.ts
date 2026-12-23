@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import type { StoreDatabase, WorkerEnvironment } from '#worker/shared.ts';
+import type { ShopDatabase, WorkerEnvironment } from '#worker/shared.ts';
 import { HttpStatusCode } from '#source/http-status-code.ts';
 import worker from '#worker';
 
@@ -23,7 +23,7 @@ export async function answerWithLocalApi(
   return url;
 }
 
-export function migratedDatabase(): StoreDatabase {
+export function migratedDatabase(): ShopDatabase {
   const database = new DatabaseSync(':memory:');
   for (const fileName of readdirSync(MIGRATIONS_FOLDER).toSorted()) {
     database.exec(readFileSync(`${MIGRATIONS_FOLDER}/${fileName}`, 'utf8'));

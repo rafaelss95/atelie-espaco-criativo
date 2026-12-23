@@ -7,7 +7,7 @@ const STEP_IN_MILLISECONDS = 1000;
 export async function scrollToEnd(page: Page): Promise<void> {
   const footer = page.getByRole('contentinfo');
   const main = page.getByRole('main');
-  await expect(page.locator('body')).toHaveAttribute('data-store-ready', 'true');
+  await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
   await expect(async () => {
     await main.focus();
     await main.press('End');

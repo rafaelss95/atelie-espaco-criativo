@@ -8,16 +8,16 @@ from threading import Lock
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ROOT = PROJECT_ROOT / "dist"
 REVIEW = b'<script src="/local/review.js" data-atelie-review="local"></script>'
-STORE_DATABASE = sqlite3.connect(":memory:", check_same_thread=False)
-STORE_DATABASE.row_factory = sqlite3.Row
+SHOP_DATABASE = sqlite3.connect(":memory:", check_same_thread=False)
+SHOP_DATABASE.row_factory = sqlite3.Row
 DATABASE_LOCK = Lock()
 for migration in sorted((PROJECT_ROOT / "migrations").glob("*.sql")):
-    STORE_DATABASE.executescript(migration.read_text())
+    SHOP_DATABASE.executescript(migration.read_text())
 
 
 def records_of(query, values=()):
     with DATABASE_LOCK:
-        return STORE_DATABASE.execute(query, values).fetchall()
+        return SHOP_DATABASE.execute(query, values).fetchall()
 
 
 class Handler(SimpleHTTPRequestHandler):

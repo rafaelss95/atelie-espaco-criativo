@@ -1,4 +1,4 @@
-import type { StoreDatabase, WorkerEnvironment } from '#worker/shared.ts';
+import type { ShopDatabase, WorkerEnvironment } from '#worker/shared.ts';
 import { HttpStatusCode } from '#source/http-status-code.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
 
@@ -13,7 +13,7 @@ export async function labelSitemap(
   }
   const database = environment.STORE_DATA_DATABASE;
   if (database == null) {
-    return new Response('Store database unavailable', {
+    return new Response('Shop database unavailable', {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },
       status: HttpStatusCode.SERVICE_DOWN,
     });
@@ -37,7 +37,7 @@ export async function labelSitemap(
   });
 }
 
-async function schoolLabelPaths(database: StoreDatabase): Promise<ReadonlyArray<string>> {
+async function schoolLabelPaths(database: ShopDatabase): Promise<ReadonlyArray<string>> {
   const labelsTable = await database
     .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'school_labels'")
     .first();

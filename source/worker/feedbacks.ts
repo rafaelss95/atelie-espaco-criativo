@@ -15,7 +15,7 @@ export async function listFeedbacks(
   }
   if (environment.STORE_DATA_DATABASE == null) {
     return cachedJsonResponse(
-      { error: 'store_data_database_unavailable' },
+      { error: 'shop_data_database_unavailable' },
       HttpStatusCode.SERVICE_DOWN,
     );
   }

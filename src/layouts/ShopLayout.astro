@@ -1,0 +1,67 @@
+---
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import PageTooltip from '#components/PageTooltip.astro';
+import { firstPaintScript } from '#scripts/storage.ts';
+import { shareImageUrl, siteUrl, shop, shopJsonLd } from '#source/shop.ts';
+import '#styles/reset.css';
+import '#styles/scale.css';
+import '#styles/tokens.css';
+import '#styles/main.css';
+import '#styles/icon.css';
+import '#styles/motion.css';
+import '#styles/float-field.css';
+
+type ShopDocumentProperties = {
+  canonical: string;
+  clientScript: boolean;
+  description: string;
+  image: string;
+  robots: string;
+  title: string;
+};
+
+const { canonical, clientScript, description, image, robots, title } =
+  Astro.props as ShopDocumentProperties;
+const canonicalHref = canonical.length > 0 ? canonical : siteUrl('/');
+const imageHref = image.length > 0 ? image : shareImageUrl;
+---
+<!doctype html>
+<html class="before-script" lang="pt-BR" transition:persist>
+  <head>
+    <ClientRouter />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#fffaf5" name="theme-color" />
+    <meta content={description} name="description" />
+    <title>{title}</title>
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-text" preload />
+    <link href={canonicalHref} rel="canonical" />
+    <meta content="website" property="og:type" />
+    <meta content={shop.name} property="og:site_name" />
+    <meta content={title} property="og:title" />
+    <meta content={description} property="og:description" />
+    <meta content={canonicalHref} property="og:url" />
+    <meta content={imageHref} property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={title} name="twitter:title" />
+    <meta content={description} name="twitter:description" />
+    <meta content={imageHref} name="twitter:image" />
+    {robots.length > 0 && <meta content={robots} name="robots" />}
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/assets/favicon.png" rel="icon" sizes="192x192" />
+    <script
+      is:inline
+      set:html={JSON.stringify(shopJsonLd())}
+      type="application/ld+json"
+    ></script>
+    <script is:inline set:html={firstPaintScript}></script>
+  </head>
+  <body data-page={clientScript ? 'true' : 'false'}>
+    <slot />
+    <PageTooltip />
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

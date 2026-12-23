@@ -9,7 +9,7 @@ import {
   schoolLabelQuantity,
   schoolLabelTheme,
 } from '#source/copy';
-import { pickupSentence } from '#source/store';
+import { pickupSentence } from '#source/shop';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
@@ -79,7 +79,7 @@ test('the order and the price of a sheet follow the chosen size and material', a
   expect(message).toContain(schoolLabelQuantity('40 unidades, tamanho P'));
 });
 
-test('the products follow the order of the store', async ({ page }) => {
+test('the products follow the order of the shop', async ({ page }) => {
   await page.goto('/');
   const names = page.locator(
     '[data-part="school-label-link"]:not([aria-hidden="true"] > *) > strong',

@@ -4,7 +4,7 @@ import Header from '#components/Header.astro';
 import MobileFloatChrome from '#components/MobileFloatChrome.astro';
 import SchoolLabelDetail from '#components/SchoolLabelDetail.astro';
 import ToTopButton from '#components/ToTopButton.astro';
-import StoreLayout from '#layouts/StoreLayout.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import { copy, schoolLabelPageTitle } from '#source/copy.ts';
 import { schoolLabelPath } from '#source/school-label-path.ts';
@@ -26,7 +26,7 @@ const canonical = new URL(
   copy.pages.home.canonical,
 ).href;
 ---
-<StoreLayout
+<ShopLayout
   canonical={canonical}
   clientScript={true}
   description={label.description}
@@ -44,4 +44,4 @@ const canonical = new URL(
   <Footer />
   <MobileFloatChrome />
   <ToTopButton />
-</StoreLayout>
+</ShopLayout>

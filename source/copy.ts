@@ -1,14 +1,14 @@
 import { countedText } from '@rafaelss95/toolkit/counted-text';
-import { shareImageUrl, siteUrl, store } from '#source/store.ts';
+import { shareImageUrl, siteUrl, shop } from '#source/shop.ts';
 
 export const copy = {
   pages: {
     home: {
       canonical: siteUrl('/'),
-      description: `${store.name} (@${store.instagram}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
+      description: `${shop.name} (@${shop.instagram}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
       image: shareImageUrl,
       robots: '',
-      title: `${store.name} | Etiquetas Escolares Personalizadas`,
+      title: `${shop.name} | Etiquetas Escolares Personalizadas`,
     },
   },
   text: {
@@ -57,21 +57,21 @@ export const copy = {
       'Aceitamos Pix e cartão. No cartão, são somadas as taxas da maquininha. O pagamento é do valor total das etiquetas, combinado pelo WhatsApp, e o pedido só fica confirmado quando você envia o comprovante.',
     faqPaymentQuestion: 'Como funciona o pagamento?',
     faqPickupHeading: 'Retirada no ateliê',
-    faqProductionTimeAnswer: `O prazo de produção é de ${store.productionTime}, contados a partir do dia seguinte ao pagamento.`,
-    faqProductionTimeDetail: `São ${store.productionTime}, contados a partir do dia seguinte ao pagamento. Depois combinamos pelo WhatsApp a entrega ou a retirada.`,
+    faqProductionTimeAnswer: `O prazo de produção é de ${shop.productionTime}, contados a partir do dia seguinte ao pagamento.`,
+    faqProductionTimeDetail: `São ${shop.productionTime}, contados a partir do dia seguinte ao pagamento. Depois combinamos pelo WhatsApp a entrega ou a retirada.`,
     faqProductionTimeQuestion: 'Qual é o prazo de produção?',
     faqSectionHeading: 'Antes de pedir',
     feedbacksLabel: 'Feedbacks',
     feedbacksNavigationLabel: 'Feedbacks',
     feedbacksSectionHeading: 'Quem já etiquetou',
-    footerStoreName: 'Ateliê Espaço Criativo',
+    footerShopName: 'Ateliê Espaço Criativo',
     fullNameLabel: 'Nome e sobrenome',
     fullNamePlaceholder: 'Ex.: Helena Souza',
     homeBrandAriaLabel: 'Ateliê Espaço Criativo, início',
     homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
     illustrativePictureLabel: 'Foto ilustrativa',
-    instagramHandle: `@${store.instagram}`,
+    instagramHandle: `@${shop.instagram}`,
     instagramLabel: 'Instagram',
     labelCollectionHeading: 'Do seu jeitinho',
     labelCollectionPill: 'Mascotinhos',
@@ -118,7 +118,7 @@ export const copy = {
     processStepPersonalization: 'Personalização',
     processStepPersonalizationDetail: 'Criamos a arte com nome e tema, e você aprova.',
     processStepProduction: 'Produção',
-    processStepProductionDetail: `Produzimos tudo com cuidado em ${store.productionTime}.`,
+    processStepProductionDetail: `Produzimos tudo com cuidado em ${shop.productionTime}.`,
     schoolClassLabel: 'Turma',
     schoolClassPlaceholder: 'Ex.: Jardim',
     schoolLabelMaterialChoiceLabel: 'Escolha o material',
@@ -133,10 +133,10 @@ export const copy = {
     schoolLabelsPill: 'Volta às aulas',
     sheetNotice:
       'Atenção, mamãe!\nA cartela de adesivos já possui uma quantidade e disposição de etiquetas predefinidas. Não realizamos alterações no layout, na quantidade ou no tamanho das etiquetas.\nOu seja, não é possível retirar etiquetas de um tamanho para acrescentar em outro. A cartela será enviada exatamente como apresentada na imagem, respeitando a quantidade e a distribuição de cada modelo.\nPedimos que confira todos os detalhes antes de finalizar seu pedido.',
+    shopTagline: 'Etiquetas escolares personalizadas',
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
     startingPriceLabel: 'A partir de',
-    storeTagline: 'Etiquetas escolares personalizadas',
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
     whatsappWord: 'WhatsApp',
