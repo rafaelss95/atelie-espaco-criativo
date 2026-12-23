@@ -9,6 +9,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const CHOICE_GROUP_COUNT = 2;
+const CLEAR_SPACE_IN_PIXELS = 8;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
 const visitedSizes = ['8 etiquetas', '40 etiquetas', '20 etiquetas'];
@@ -106,3 +107,19 @@ test('only the sheets leave the description out of the top', async ({ page }) =>
   await page.goto('/etiquetas/adesivo-de-vinil');
   await expect(description).toBeVisible();
 });
+
+for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
+  test(`the check stays clear of its neighbors at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(SHEET_PATH);
+    await settlePage(page);
+    const group = page.getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel });
+    const check = await boxOf(group.locator('[data-part="choice-check"]'));
+    const nextFace = await boxOf(group.locator('[data-part="choice-face"]').nth(1));
+    const guide = await boxOf(group.getByText(copy.text.labelSizesLink, { exact: true }).first());
+    expect(nextFace.x - check.x - check.width).toBeGreaterThanOrEqual(CLEAR_SPACE_IN_PIXELS);
+    expect(check.y - guide.y - guide.height).toBeGreaterThanOrEqual(CLEAR_SPACE_IN_PIXELS);
+  });
+}
