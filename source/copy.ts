@@ -118,11 +118,10 @@ export const copy = {
     labelCollectionPill: 'Mascotinho',
     labelFactGift:
       'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila ou estojo do seu filho(a).',
-    labelFactMaterial:
-      'Papel fotográfico para o que não vai à água. Vinil para o que precisa lavar.',
-    labelFactOneName: 'Um nome e um tema por kit.',
-    labelFactPersonalized: 'Adesivos personalizados com nome, sobrenome e turma.',
-    labelFactThemes: 'Fazemos em todos os temas.',
+    labelFactMaterial: 'Vinil pode molhar.\nPapel fotográfico, não.',
+    labelFactOneName: 'Cada kit leva um nome\ne um tema.',
+    labelFactPersonalized: 'Adesivos com nome,\nsobrenome e turma.',
+    labelFactThemes: 'Fazemos em todos os temas.\nÉ só escolher o seu.',
     labelFactsHeading: 'Como são as etiquetas',
     labelFactsPill: 'Material e temas',
     labelKeychainsHeading: 'Para a mochila',

@@ -6,6 +6,7 @@ export const desktopViewport = { height: DESKTOP_HEIGHT_IN_PIXELS, width: 1280 }
 export const laptopViewport = { height: DESKTOP_HEIGHT_IN_PIXELS, width: 1024 };
 export const narrowPhoneViewport = { height: PHONE_HEIGHT_IN_PIXELS, width: 320 };
 export const phoneViewport = { height: PHONE_HEIGHT_IN_PIXELS, width: 390 };
+export const tabletViewport = { height: 1024, width: 768 };
 
 export function isPhone(run: TestRun): boolean {
   return run.project.use.hasTouch === true;

@@ -16,7 +16,9 @@ import { isPhone } from '#tests/browser/helpers/viewports';
 
 const CENTER_TOLERANCE_IN_PIXELS = 4;
 const HALF = 0.5;
+const LABEL_GAP_LIMIT_IN_PIXELS = 10;
 const LOW_AREA_RATIO = 0.5;
+const SPACING_TOLERANCE_IN_PIXELS = 1;
 const TARGET_SIZE_IN_PIXELS = 44;
 
 test.beforeEach(async ({ page }) => {
@@ -112,20 +114,46 @@ test('the top button goes back to the start of the page', async ({ page }, infor
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
 });
 
-for (const name of [copy.text.orderOnWhatsAppLabel, copy.text.backToTopAriaLabel]) {
-  test(`"${name}" opens without moving its icon or its box @mouse`, async ({ page }) => {
-    await showTopButton(page);
-    const button = page
-      .locator('[data-layout="floating"]')
-      .and(page.getByLabel(name).or(page.getByRole('link', { name })));
-    const icon = button.locator('svg');
-    const before = [await boxOf(button), await boxOf(icon)];
+test('WhatsApp opens without moving its icon or its box @mouse', async ({ page }) => {
+  const chat = floatingChat(page);
+  const icon = chat.locator('svg');
+  const before = [await boxOf(chat), await boxOf(icon)];
+  await chat.hover();
+  expect([await boxOf(chat), await boxOf(icon)]).toEqual(before);
+  await settle(chat);
+  expect([await boxOf(chat), await boxOf(icon)]).toEqual(before);
+});
+
+test('the arrow of the top button rides to the left end and the box stays @mouse', async ({
+  page,
+}) => {
+  await showTopButton(page);
+  const top = topButton(page);
+  const rest = await boxOf(top);
+  const drift = centerOf(await boxOf(top.locator('svg'))).left - centerOf(rest).left;
+  expect(Math.abs(drift)).toBeLessThanOrEqual(HALF);
+  await top.hover();
+  await settle(top);
+  expect(await boxOf(top)).toEqual(rest);
+  const icon = await boxOf(top.locator('svg'));
+  const label = await boxOf(top.getByText(copy.text.backToTopLabel, { exact: true }));
+  expect(icon.x + icon.width).toBeLessThan(label.x);
+});
+
+test('the open floating buttons share one spacing @mouse', async ({ page }) => {
+  await showTopButton(page);
+  for (const button of [floatingChat(page), topButton(page)]) {
     await button.hover();
-    expect([await boxOf(button), await boxOf(icon)]).toEqual(before);
     await settle(button);
-    expect([await boxOf(button), await boxOf(icon)]).toEqual(before);
-  });
-}
+    const pill = await boxOf(button.locator('[data-part="floating-pill"]'));
+    const icon = await boxOf(button.locator('svg path').first());
+    const label = await boxOf(button.locator('[data-part="floating-label"]'));
+    const start = icon.x - pill.x;
+    const end = pill.x + pill.width - label.x - label.width;
+    expect(Math.abs(start - end)).toBeLessThanOrEqual(SPACING_TOLERANCE_IN_PIXELS);
+    expect(label.x - icon.x - icon.width).toBeLessThanOrEqual(LABEL_GAP_LIMIT_IN_PIXELS);
+  }
+});
 
 function floatingChat(page: Page): Locator {
   return page.locator('[data-kind="whatsapp"][data-layout="floating"]');
@@ -148,6 +176,10 @@ function isReachable(label: Locator): Promise<boolean> {
     const reached = document.elementFromPoint(left + width * half, top + height * half);
     return reached?.closest('[data-layout="floating"]') != null;
   }, HALF);
+}
+
+function topButton(page: Page): Locator {
+  return page.getByRole('button', { name: copy.text.backToTopAriaLabel });
 }
 
 async function showTopButton(page: Page): Promise<void> {

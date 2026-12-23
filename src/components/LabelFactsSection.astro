@@ -35,7 +35,9 @@ const facts = [
           >
             <Icon />
           </span>
-          <span class="label-facts-section-text">{text}</span>
+          <span class="label-facts-section-text" data-part="label-fact">
+            {text}
+          </span>
         </li>
       ))}
     </ul>
@@ -119,10 +121,20 @@ const facts = [
   }
 
   .label-facts-section-text {
-    font-size: var(--font-size-17);
     font-weight: 600;
     min-width: 0;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
+    white-space: pre;
+
+    @media (--screen-45-to-60) {
+      font-size: var(--font-size-17);
+    }
+
+    @media (--screen-from-60) {
+      font-size: clamp(0.875rem, 1.5vw, 1.0625rem);
+    }
+
+    @media (--small-screen) {
+      font-size: clamp(0.875rem, 4.4vw, 1.0625rem);
+    }
   }
 </style>
