@@ -11,61 +11,59 @@ import {
 const CHOICE_GROUP_COUNT = 2;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
+const materials = [
+  { name: 'Papel fotográfico', use: 'Ideal para itens não laváveis.' },
+  { name: 'Vinil lavável', use: 'Ideal para itens laváveis.' },
+];
 const sizes = [
-  { count: '40 etiquetas', mark: 'P', measure: '2x5 cm', use: copy.text.labelSizeSmallUse },
-  { count: '20 etiquetas', mark: 'M', measure: '3x5 cm', use: copy.text.labelSizeMediumUse },
-  { count: '8 etiquetas', mark: 'G', measure: '6x8 cm', use: copy.text.labelSizeLargeUse },
+  { text: 'P 40 etiquetas 2x5 cm', use: copy.text.labelSizeSmallUse },
+  { text: 'M 20 etiquetas 3x5 cm', use: copy.text.labelSizeMediumUse },
+  { text: 'G 8 etiquetas 6x8 cm', use: copy.text.labelSizeLargeUse },
 ];
 
 for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`only the chosen size tells its amount at ${String(viewport.width)} pixels @safari`, async ({
+  test(`a choice tells its use without moving the page at ${String(viewport.width)} pixels @safari`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(SHEET_PATH);
-    const balloon = page.locator('[data-part="label-size-balloon"]');
-    const chosen = balloon.locator('[data-part="label-size-panel"]').filter({ visible: true });
-    const { height } = await boxOf(balloon);
+    await settlePage(page);
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-    for (const { count, mark, measure, use } of sizes) {
-      await page.getByRole('radio', { name: `tamanho ${mark}` }).check();
-      await settlePage(page);
-      await expect(chosen).toHaveCount(1);
-      for (const text of [count, measure, use]) {
-        await expect(chosen).toContainText(text);
+    const form = page.locator('[data-part="label-form"]');
+    const { height } = await boxOf(form);
+    const groups = [
+      { legend: copy.text.schoolLabelSizeLabel, options: sizes.map(({ use }) => use) },
+      { legend: copy.text.schoolLabelMaterialLabel, options: materials.map(({ use }) => use) },
+    ];
+    for (const { legend, options } of groups) {
+      const group = form.getByRole('group', { exact: true, name: legend });
+      const uses = group.locator('[data-part="choice-use"]').filter({ visible: true });
+      for (const [index, use] of options.entries()) {
+        await group.getByRole('radio').nth(index).check();
+        await expect(uses).toHaveText([use]);
+        const formBox = await boxOf(form);
+        expect(Math.abs(formBox.height - height)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
       }
-      const balloonBox = await boxOf(balloon);
-      expect(Math.abs(balloonBox.height - height)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
     }
   });
 }
 
 test('the sizes go from the small one to the large one', async ({ page }) => {
   await page.goto(SHEET_PATH);
-  const choices = page.getByRole('radio', { name: 'tamanho' });
-  await expect(choices).toHaveCount(sizes.length);
-  await expect(choices.first()).toBeChecked();
-  for (const [index, { mark }] of sizes.entries()) {
-    await expect(choices.nth(index)).toHaveAccessibleName(new RegExp(`tamanho ${mark}`, 'u'));
-  }
+  const group = page.getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel });
+  await expect(group.locator('[data-part="choice-face"]')).toHaveText(
+    sizes.map(({ text }) => text),
+  );
+  await expect(group.getByRole('radio').first()).toBeChecked();
 });
 
-test('a size comes from the side of its button @safari', async ({ page }) => {
+test('the sizes of the loose sheet open their comparison', async ({ page }) => {
   await page.goto(SHEET_PATH);
-  const balloon = page.locator('[data-part="label-size-balloon"]');
-  const choices = page.getByRole('radio', { name: 'tamanho' });
-  const panels = balloon.locator('[data-part="label-size-panel"]');
-  for (const from of sizes.keys()) {
-    await choices.nth(from).check();
-    await settlePage(page);
-    const balloonBox = await boxOf(balloon);
-    for (const to of sizes.keys()) {
-      const panelBox = await boxOf(panels.nth(to));
-      expect(Math.sign(Math.round((panelBox.x - balloonBox.x) / balloonBox.width))).toBe(
-        Math.sign(to - from),
-      );
-    }
-  }
+  await page
+    .getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel })
+    .getByRole('button', { name: copy.text.labelSizesLink })
+    .click();
+  await expect(page.getByRole('dialog', { name: copy.text.labelSizesLink })).toBeVisible();
 });
 
 test('the loose sheet tells the amounts once', async ({ page }) => {

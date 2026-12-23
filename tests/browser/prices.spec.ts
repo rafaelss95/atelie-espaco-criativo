@@ -43,6 +43,6 @@ for (const theme of Object.values(ThemeName)) {
 
 test('the details of a label leave the prices to the choices', async ({ page }) => {
   await page.goto(STICKER_PATH);
-  await expect(page.locator('[data-part="choice-price"]')).toHaveCount(CHOICE_COUNT);
+  await expect(page.locator('[data-part="choice-face"]')).toHaveCount(CHOICE_COUNT);
   await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('R$');
 });
