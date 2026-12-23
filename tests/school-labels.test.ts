@@ -100,10 +100,10 @@ test('a label without a known material leaves it out', async () => {
   const labels = await activeSchoolLabels();
   const materials = labels.map((label) => [label.slug, label.material]);
   expect(Object.fromEntries(materials)).toEqual({
-    'adesivo-de-vinil': 'Vinil lavável',
+    'adesivo-de-vinil': null,
     'cartela-avulsa': 'Papel fotográfico gloss ou vinil lavável',
     'cartela-avulsa-mista': 'Papel fotográfico gloss ou vinil lavável',
-    chaveiro: 'Acrílico',
+    chaveiro: null,
     'colecao-aluninhos': null,
     'kit-basico': 'Papel fotográfico gloss',
     'kit-completo': 'Papel fotográfico gloss',

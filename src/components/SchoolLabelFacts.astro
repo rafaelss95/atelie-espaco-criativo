@@ -15,8 +15,11 @@ const sizes = label.items.filter((item) => isStickerSize(item));
   class="school-label-facts"
   data-listed={isListed ? '' : undefined}
   data-part="school-label-facts"
+  data-plain={label.itemsHeading == null ? '' : undefined}
 >
-  <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
+  {label.itemsHeading != null && (
+    <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
+  )}
   <div class="school-label-facts-body" data-category={label.category}>
     {sizes.length > 0 && (
       <ul class="school-label-facts-sizes">
@@ -47,13 +50,6 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 <style>
   .school-label-facts {
     min-width: 0;
-
-    @media (--screen-up-to-60) {
-      background: var(--label-tone);
-      border: 0.125rem solid var(--label-tone);
-      border-radius: var(--radius-18);
-      order: 3;
-    }
   }
 
   .school-label-facts-body {
@@ -135,6 +131,15 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     padding: var(--facts-block-padding, var(--space-12) var(--space-12) 0);
   }
 
+  .school-label-facts:not([data-plain]) {
+    @media (--screen-up-to-60) {
+      background: var(--label-tone);
+      border: 0.125rem solid var(--label-tone);
+      border-radius: var(--radius-18);
+      order: 3;
+    }
+  }
+
   .school-label-facts[data-listed] {
     @media (--screen-from-60) {
       --facts-alignment: start;
@@ -185,5 +190,9 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     @media (--screen-from-60) {
       grid-column: 1 / -1;
     }
+  }
+
+  .school-label-facts[data-plain] {
+    --items-alignment: center;
   }
 </style>
