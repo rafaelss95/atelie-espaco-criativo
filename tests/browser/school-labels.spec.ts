@@ -125,7 +125,7 @@ test('a card says little and the page of the label says it all', async ({ page }
     await expect(card).not.toContainText(text);
   }
   await card.click();
-  await expect(page.locator('[data-part="school-label-summary"]')).toContainText(
+  await expect(page.locator('[data-part="school-label-facts"]')).toContainText(
     '53 etiquetas no total',
   );
   const facts = page.locator('[data-part="school-label-facts"]');
@@ -243,7 +243,7 @@ test('only a sheet warns that its amounts are fixed', async ({ page }) => {
 
 test('the mixed sheet offers both materials in the order', async ({ page }) => {
   await page.goto('/etiquetas/cartela-avulsa-mista');
-  await expect(page.locator('[data-part="school-label-summary"]')).toContainText(
+  await expect(page.locator('[data-part="school-label-facts"]')).toContainText(
     '18 etiquetas no total',
   );
   const main = page.getByRole('main');

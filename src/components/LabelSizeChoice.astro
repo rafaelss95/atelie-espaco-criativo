@@ -115,8 +115,7 @@ const sizes = choices.flatMap((choice) => {
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        opacity var(--duration-450) ease,
-        transform var(--duration-700) var(--ease-out-soft),
+        transform var(--duration-700) ease-in-out,
         visibility var(--duration-700);
     }
   }
@@ -170,7 +169,6 @@ const sizes = choices.flatMap((choice) => {
   .label-size-choice:not([data-size='small'])
     .label-size-choice-panel[data-size='small'] {
     --picture-scale: 0.5;
-    opacity: 0;
     visibility: hidden;
   }
 

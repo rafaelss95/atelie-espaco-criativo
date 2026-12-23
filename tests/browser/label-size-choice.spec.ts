@@ -50,6 +50,24 @@ test('the sizes go from the small one to the large one', async ({ page }) => {
   }
 });
 
+test('a size comes from the side of its button @safari', async ({ page }) => {
+  await page.goto(SHEET_PATH);
+  const balloon = page.locator('[data-part="label-size-balloon"]');
+  const choices = page.getByRole('radio', { name: 'tamanho' });
+  const panels = balloon.locator('[data-part="label-size-panel"]');
+  for (const from of sizes.keys()) {
+    await choices.nth(from).check();
+    await settlePage(page);
+    const balloonBox = await boxOf(balloon);
+    for (const to of sizes.keys()) {
+      const panelBox = await boxOf(panels.nth(to));
+      expect(Math.sign(Math.round((panelBox.x - balloonBox.x) / balloonBox.width))).toBe(
+        Math.sign(to - from),
+      );
+    }
+  }
+});
+
 test('the loose sheet tells the amounts once', async ({ page }) => {
   await page.goto(SHEET_PATH);
   await expect(page.locator('[data-part="school-label-facts"]')).toHaveCount(0);

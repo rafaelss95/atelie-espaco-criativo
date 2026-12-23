@@ -17,6 +17,8 @@ const { label } = Astro.props as Properties;
 const hasFacts = !comesInOneSize(label);
 const isKit = label.category === SchoolLabelCategory.KIT;
 const isListed = stickerCount(label) > 0;
+const isSheet = label.category === SchoolLabelCategory.SHEET;
+const isPlain = label.itemsHeading == null;
 ---
 <section
   class="school-label-detail"
@@ -27,6 +29,7 @@ const isListed = stickerCount(label) > 0;
   <BackLink href="/" label={copy.text.homeLinkLabel} />
   <div
     class="school-label-detail-layout"
+    data-even={isKit || isSheet ? '' : undefined}
     data-listed={isListed ? '' : undefined}
     data-tone={label.tone}
   >
@@ -34,11 +37,13 @@ const isListed = stickerCount(label) > 0;
       class="float school-label-detail-contents"
       data-part="label-contents"
       data-pictured={hasFacts ? undefined : ''}
+      data-plain={isPlain ? '' : undefined}
     >
       <div
         class="school-label-detail-picture"
         data-category={hasFacts ? label.category : undefined}
         data-pictured={hasFacts ? undefined : ''}
+        data-plain={isPlain ? '' : undefined}
       >
         <EnlargeLabelPicture label={label} />
         <p class="school-label-detail-note" data-part="picture-note">
@@ -51,7 +56,7 @@ const isListed = stickerCount(label) > 0;
           <SchoolLabelItems label={label} />
         </div>
       )}
-      {label.category === SchoolLabelCategory.SHEET && (
+      {isSheet && (
         <div class="school-label-detail-notice">
           <SheetNotice />
         </div>
@@ -76,7 +81,7 @@ const isListed = stickerCount(label) > 0;
 
     @media (--screen-up-to-60) {
       gap: var(--space-12);
-      padding: var(--space-8) 0 var(--space-48);
+      padding: var(--space-8) 0 0;
     }
   }
 
@@ -89,9 +94,20 @@ const isListed = stickerCount(label) > 0;
       flex-direction: column;
       position: relative;
     }
+  }
 
+  .school-label-detail-contents:not([data-plain]) {
     @media (--screen-up-to-60) {
       display: contents;
+    }
+  }
+
+  .school-label-detail-contents[data-plain] {
+    @media (--screen-up-to-60) {
+      border: 0.125rem solid var(--label-tone);
+      border-radius: var(--radius-18);
+      order: 1;
+      overflow: hidden;
     }
   }
 
@@ -131,11 +147,14 @@ const isListed = stickerCount(label) > 0;
     }
   }
 
-  .school-label-detail-layout[data-listed] {
+  .school-label-detail-layout[data-even] {
     --label-contents-width: minmax(0, 1fr);
+    --label-order-width: minmax(0, 1fr);
+  }
+
+  .school-label-detail-layout[data-listed] {
     --label-notice-growth: 0;
     --label-order-rows: auto auto 1fr;
-    --label-order-width: minmax(0, 1fr);
   }
 
   .school-label-detail-layout[data-tone='green'] {
@@ -173,7 +192,7 @@ const isListed = stickerCount(label) > 0;
 
   .school-label-detail-notice {
     @media (--screen-from-60) {
-      align-items: center;
+      align-items: start;
       background: var(--paper-grid);
       border-radius: 0 0 var(--radius-16) var(--radius-16);
       display: grid;
@@ -209,12 +228,6 @@ const isListed = stickerCount(label) > 0;
     @media (--screen-from-60) {
       border-radius: var(--radius-16) var(--radius-16) 0 0;
     }
-
-    @media (--screen-up-to-60) {
-      border: 0.125rem solid var(--label-tone);
-      border-radius: var(--radius-18);
-      order: 1;
-    }
   }
 
   .school-label-detail-picture:not(
@@ -228,6 +241,14 @@ const isListed = stickerCount(label) > 0;
 
   .school-label-detail-picture:not([data-category='kit'], [data-pictured]) {
     flex: 1;
+  }
+
+  .school-label-detail-picture:not([data-plain]) {
+    @media (--screen-up-to-60) {
+      border: 0.125rem solid var(--label-tone);
+      border-radius: var(--radius-18);
+      order: 1;
+    }
   }
 
   .school-label-detail-picture[data-category='sheet'] {

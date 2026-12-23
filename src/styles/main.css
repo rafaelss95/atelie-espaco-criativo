@@ -80,7 +80,7 @@ main {
   scroll-padding-top: calc(var(--header-height) + var(--space-12));
 
   @media (--screen-45-to-60) {
-    padding: 0 max(var(--main-gutter), var(--space-68)) calc(var(--scroll-tail-adjust) + var(--space-14)) var(--main-gutter);
+    padding: 0 max(var(--main-gutter), var(--space-68)) var(--main-tail, calc(var(--scroll-tail-adjust) + var(--space-14))) var(--main-gutter);
   }
 
   @media (--screen-from-60) {
@@ -88,7 +88,7 @@ main {
   }
 
   @media (--small-screen) {
-    padding: 0 var(--main-gutter) calc(var(--scroll-tail-adjust) + var(--space-14));
+    padding: 0 var(--main-gutter) var(--main-tail, calc(var(--scroll-tail-adjust) + var(--space-14)));
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -101,6 +101,10 @@ main > section {
   margin-inline: auto;
   max-width: 72rem;
   width: 100%;
+}
+
+main:has([data-part='label-detail']) {
+  --main-tail: var(--scroll-tail-adjust);
 }
 
 main:not(:has([data-part='start'])) {
