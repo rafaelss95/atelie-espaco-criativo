@@ -1,4 +1,4 @@
-import type { Locator } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
@@ -35,18 +35,14 @@ for (const { name, slug } of labels) {
     }) => {
       await page.setViewportSize(viewport);
       await page.goto(`/etiquetas/${slug}`);
-      const { promise: permission, resolve: allow } = Promise.withResolvers<boolean>();
-      await page.route(/\.(?:avif|webp)$/u, async (route) => {
-        await permission;
-        await route.continue();
-      });
+      const allow = await holdPictures(page);
       await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
       const overlay = page.getByRole('dialog', { exact: true, name });
       const frame = overlay.locator('[data-part="picture-frame"]');
       await settlePage(page);
       const { height: overlayHeight } = await boxOf(overlay);
       const { height: frameHeight } = await boxOf(frame);
-      allow(true);
+      allow();
       await expect(frame).not.toHaveAttribute('data-loading');
       await expectHeight(overlay, overlayHeight);
       await expectHeight(frame, frameHeight);
@@ -56,17 +52,13 @@ for (const { name, slug } of labels) {
 }
 
 test('a heart beats in the place of a picture that is still loading', async ({ page }) => {
-  await page.goto('/etiquetas/kit-maternal');
-  const { promise: permission, resolve: allow } = Promise.withResolvers<boolean>();
-  await page.route(/\.(?:avif|webp)$/u, async (route) => {
-    await permission;
-    await route.continue();
-  });
+  const allow = await holdPictures(page);
+  await page.goto('/etiquetas/kit-maternal', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
   const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
   await expect(frame).toHaveAttribute('data-loading');
   await expect(frame.locator('svg')).toBeVisible();
-  allow(true);
+  allow();
   await expect(frame).not.toHaveAttribute('data-loading');
   await expect(frame.locator('svg')).toBeHidden();
 });
@@ -96,4 +88,15 @@ test('the note never covers the drawing of the students', async ({ page }) => {
 async function expectHeight(part: Locator, height: number): Promise<void> {
   const box = await boxOf(part);
   expect(Math.abs(box.height - height)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+}
+
+async function holdPictures(page: Page): Promise<() => void> {
+  const { promise: permission, resolve } = Promise.withResolvers<boolean>();
+  await page.route(/\.(?:avif|webp)$/u, async (route) => {
+    await permission;
+    await route.continue();
+  });
+  return () => {
+    resolve(true);
+  };
 }
