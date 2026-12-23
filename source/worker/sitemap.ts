@@ -20,7 +20,7 @@ export async function labelSitemap(
   }
   const { origin } = new URL(request.url);
   const locations = ['/', ...(await schoolLabelPaths(database))].map(
-    (path) => `<url><loc>${origin}${path}</loc></url>`,
+    (path) => `<url><loc>${new URL(path, origin).href}</loc></url>`,
   );
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',

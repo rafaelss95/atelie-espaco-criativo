@@ -26,7 +26,7 @@ export const shop = {
   productionBusinessDays: 3,
   whatsapp: '5579999211250',
 } as const;
-export const INSTAGRAM_URL = `https://instagram.com/${shop.instagram}`;
+export const INSTAGRAM_URL = new URL(shop.instagram, 'https://instagram.com').href;
 export const SITE_ADDRESS = 'https://atelie.espacocriativo.workers.dev';
 export const SHARE_IMAGE_URL = siteUrl('/assets/back-to-school-share.jpg');
 
@@ -34,12 +34,10 @@ export function siteUrl(path: string): string {
   return new URL(path, SITE_ADDRESS).href;
 }
 
-export function whatsappMeHref(text?: string): string {
-  const base = `https://wa.me/${shop.whatsapp}`;
-  if (text == null || text.length === 0) {
-    return base;
-  }
-  return `${base}?text=${encodeURIComponent(text)}`;
+export function whatsappMeHref(text = ''): string {
+  const url = new URL(shop.whatsapp, 'https://wa.me');
+  url.search = text.length > 0 ? `text=${encodeURIComponent(text)}` : '';
+  return url.href;
 }
 
 export function whatsappSiteOrderHref(): string {
