@@ -28,16 +28,16 @@ export const shop = {
 } as const;
 export const INSTAGRAM_URL = new URL(shop.instagram, 'https://instagram.com').href;
 
+export function businessHoursText(): string {
+  const { closingTime, openingTime } = shop.businessHours;
+  return `de segunda a sexta, das ${formatSpokenClock(openingTime)} às ${formatSpokenClock(closingTime)}`;
+}
+
 export function ownerAgeInYears(now: Date): number {
   const [day = '', month = '', year = ''] = formatDate(now).split('/');
   const [birthYear = '', birthMonth = '', birthDay = ''] = shop.ownerBirthDate.split('-');
   const hadBirthday = `${month}${day}` >= `${birthMonth}${birthDay}`;
   return Number(year) - Number(birthYear) - (hadBirthday ? 0 : 1);
-}
-
-export function businessHoursText(): string {
-  const { closingTime, openingTime } = shop.businessHours;
-  return `de segunda a sexta, das ${formatSpokenClock(openingTime)} às ${formatSpokenClock(closingTime)}`;
 }
 
 export function pickupSentence(): string {
