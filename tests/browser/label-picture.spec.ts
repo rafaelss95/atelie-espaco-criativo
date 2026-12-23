@@ -1,0 +1,76 @@
+import type { Locator } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy';
+import { boxOf } from '#tests/browser/helpers/boxes';
+import { settlePage } from '#tests/browser/helpers/motion';
+import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
+
+const EDGE_IN_PIXELS = 1;
+const labels = [
+  { name: 'Kit Maternal', slug: 'kit-maternal' },
+  { name: 'Adesivo vinil', slug: 'adesivo-de-vinil' },
+  { name: 'Chaveiro', slug: 'chaveiro' },
+  { name: 'Cartela avulsa', slug: 'cartela-avulsa' },
+  { name: 'Cartela avulsa mista', slug: 'cartela-avulsa-mista' },
+  { name: 'Coleção Aluninhos', slug: 'colecao-aluninhos' },
+];
+
+for (const { name, slug } of labels) {
+  test(`the cards of ${slug} end together and its picture carries the note`, async ({ page }) => {
+    await page.setViewportSize(desktopViewport);
+    await page.goto(`/etiquetas/${slug}`);
+    await expect(page.locator('[data-part="picture-note"]')).toHaveText(
+      copy.text.illustrativePictureLabel,
+    );
+    const contents = await boxOf(page.locator('[data-part="label-contents"]'));
+    const order = await boxOf(page.locator('[data-part="label-order-link"]'));
+    const difference = contents.y + contents.height - order.y - order.height;
+    expect(Math.abs(difference)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  });
+
+  for (const viewport of [desktopViewport, phoneViewport]) {
+    test(`the picture of ${slug} opens at its final size at ${String(viewport.width)} pixels`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(`/etiquetas/${slug}`);
+      const { promise: permission, resolve: allow } = Promise.withResolvers<boolean>();
+      await page.route(/\.(?:avif|webp)$/u, async (route) => {
+        await permission;
+        await route.continue();
+      });
+      await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
+      const overlay = page.getByRole('dialog', { exact: true, name });
+      const frame = overlay.locator('[data-part="picture-frame"]');
+      await settlePage(page);
+      const { height: overlayHeight } = await boxOf(overlay);
+      const { height: frameHeight } = await boxOf(frame);
+      allow(true);
+      await expect(frame).not.toHaveAttribute('data-loading');
+      await expectHeight(overlay, overlayHeight);
+      await expectHeight(frame, frameHeight);
+      await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
+    });
+  }
+}
+
+test('a heart beats in the place of a picture that is still loading', async ({ page }) => {
+  await page.goto('/etiquetas/kit-maternal');
+  const { promise: permission, resolve: allow } = Promise.withResolvers<boolean>();
+  await page.route(/\.(?:avif|webp)$/u, async (route) => {
+    await permission;
+    await route.continue();
+  });
+  await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
+  const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
+  await expect(frame).toHaveAttribute('data-loading');
+  await expect(frame.locator('svg')).toBeVisible();
+  allow(true);
+  await expect(frame).not.toHaveAttribute('data-loading');
+  await expect(frame.locator('svg')).toBeHidden();
+});
+
+async function expectHeight(part: Locator, height: number): Promise<void> {
+  const box = await boxOf(part);
+  expect(Math.abs(box.height - height)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+}

@@ -1,4 +1,5 @@
 ---
+import HeartIcon from '#components/HeartIcon.astro';
 import Overlay from '#components/Overlay.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
@@ -27,27 +28,59 @@ const { label } = Astro.props as Properties;
     sizes="(width > 60rem) 36rem, 100vw"
   />
 </button>
-<Overlay id={OVERLAY_ID} title={copy.text.enlargePictureLabel}>
-  <SchoolLabelPicture
-    isWhole
-    label={label}
-    sizes="(width > 60rem) 54rem, 100vw"
-  />
-  {label.pictureNote != null && (
-    <p class="enlarge-label-picture-note">{label.pictureNote}</p>
-  )}
+<Overlay id={OVERLAY_ID} title={label.name}>
+  <div class="enlarge-label-picture-frame" data-part="picture-frame">
+    <span class="enlarge-label-picture-loading">
+      <HeartIcon />
+    </span>
+    <SchoolLabelPicture
+      isWhole
+      label={label}
+      sizes="(width > 60rem) 40rem, 100vw"
+    />
+  </div>
+  <p class="enlarge-label-picture-note">{copy.text.illustrativePictureLabel}</p>
 </Overlay>
 <style>
   .enlarge-label-picture {
     border: 0;
     cursor: zoom-in;
     display: block;
-    inset: 0;
     overflow: hidden;
     padding: 0;
-    position: absolute;
     transition: opacity var(--duration-200) ease;
     width: 100%;
+  }
+
+  .enlarge-label-picture-frame {
+    border-radius: var(--radius-18);
+    display: grid;
+    justify-self: center;
+    overflow: hidden;
+    position: relative;
+    width: min(100%, (100dvh - 13rem) * var(--picture-ratio, 1));
+  }
+
+  .enlarge-label-picture-frame:not([data-loading])
+    .enlarge-label-picture-loading {
+    display: none;
+  }
+
+  .enlarge-label-picture-frame[data-loading] {
+    background: var(--color-surface-rose);
+  }
+
+  .enlarge-label-picture-loading {
+    inset: 0;
+    margin-inline: auto;
+    place-self: center;
+    position: absolute;
+    width: 3rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: enlarge-label-picture-beat var(--duration-700) ease-in-out
+        infinite alternate;
+    }
   }
 
   .enlarge-label-picture-note {
@@ -78,7 +111,22 @@ const { label } = Astro.props as Properties;
     background: var(--label-tone-soft);
   }
 
+  .enlarge-label-picture:not([data-category='kit']) {
+    inset: 0;
+    position: absolute;
+  }
+
   .enlarge-label-picture[data-category='collection'] {
     background: var(--paper-grid);
+  }
+
+  @keyframes enlarge-label-picture-beat {
+    from {
+      scale: 0.85;
+    }
+
+    to {
+      scale: 1.15;
+    }
   }
 </style>

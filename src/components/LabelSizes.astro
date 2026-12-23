@@ -123,7 +123,7 @@ function supplySizes({ height, width }: ImageMetadata): string {
   }
 
   .label-sizes-list {
-    --supply-height: min((95.5cqw - 7.4rem) / 2.42, 8rem);
+    --supply-height: min((95.5cqw - 7.4rem) / 2.42, var(--supply-limit, 8rem));
     display: grid;
     gap: var(--space-20);
     line-height: var(--line-height-snug);
@@ -178,7 +178,7 @@ function supplySizes({ height, width }: ImageMetadata): string {
   }
 
   .label-sizes-pile {
-    --label-centimeter: min(100cqw / 15.6, 2.15rem);
+    --label-centimeter: min(100cqw / 15.6, var(--centimeter-limit, 2.15rem));
     height: calc(7 * var(--label-centimeter));
     margin-inline: auto;
     position: relative;

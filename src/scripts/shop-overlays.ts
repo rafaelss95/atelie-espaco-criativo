@@ -1,11 +1,13 @@
 import type { Shop } from '#shop/shop-state.ts';
 import { closestPart, findPart, findParts } from '#shop/shop-elements.ts';
+import { startOverlayPicture } from '#shop/shop-overlay-picture.ts';
 
 export function startOverlays({ signal }: Shop): void {
   for (const opener of findParts('overlay-open', HTMLButtonElement)) {
     const overlay = document.querySelector(`#${opener.dataset.overlay ?? ''}`);
     if (overlay instanceof HTMLDialogElement) {
       startOverlay(opener, overlay, signal);
+      startOverlayPicture(overlay, signal);
     }
   }
 }

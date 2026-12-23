@@ -15,5 +15,15 @@ const OVERLAY_ID = 'label-sizes';
   {copy.text.labelSizesLink}
 </Button>
 <Overlay id={OVERLAY_ID} title={copy.text.labelSizesLink}>
-  <LabelSizes />
+  <div class="show-label-sizes">
+    <LabelSizes />
+  </div>
 </Overlay>
+<style>
+  .show-label-sizes {
+    @media (--screen-from-60) {
+      --centimeter-limit: 1.7rem;
+      --supply-limit: 6rem;
+    }
+  }
+</style>
