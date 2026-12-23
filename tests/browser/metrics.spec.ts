@@ -1,7 +1,7 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { CookieChoice } from '#source/cookie-choice';
+import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-choice';
 import { copy } from '#source/copy';
 import { sampleMetrics } from '#source/metrics';
 import { PRIVACY_PATH } from '#source/privacy-topics';
@@ -108,21 +108,30 @@ test('the details of the child reach no metric', async ({ page }) => {
   }
 });
 
-test('the visitor changes the answer on the privacy page', async ({ page }) => {
+test('the answer in another tab stops the recording and starts it again', async ({
+  context,
+  page,
+}) => {
   const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
   await page.goto(PRIVACY_PATH);
   await expect.poll(() => recorderText(visit)).toContain('$pageview');
-  await page.getByRole('button', { name: copy.text.cookieReviewLabel }).click();
-  const refuse = noticeOf(page).getByRole('button', { name: copy.text.cookieRefuseLabel });
-  await expect(refuse).toBeFocused();
-  await refuse.click();
+  await answerInNewTab(context, CookieChoice.REFUSED);
   await expect.poll(() => visit.pixelCalls.at(-1)).toEqual(['consent', 'revoke']);
-  await page.getByRole('main').getByRole('link', { name: copy.text.whatsappWord }).click();
+  const link = page.getByRole('main').getByRole('link', { name: copy.text.whatsappWord });
+  await link.click();
   expect(recorderText(visit)).not.toContain('whatsapp_clicked');
-  await page.getByRole('button', { name: copy.text.cookieReviewLabel }).click();
-  await noticeOf(page).getByRole('button', { name: copy.text.cookieAcceptLabel }).click();
-  await page.getByRole('main').getByRole('link', { name: copy.text.whatsappWord }).click();
+  await answerInNewTab(context, CookieChoice.ACCEPTED);
+  await expect.poll(() => visit.pixelCalls.at(-1)).toEqual(['consent', 'grant']);
+  await link.click();
   await expect.poll(() => recorderText(visit)).toContain('whatsapp_clicked');
+});
+
+test('the notice leads to the privacy policy', async ({ page }) => {
+  await watchMetrics(page);
+  await page.goto('/');
+  await noticeOf(page).getByRole('link', { name: copy.text.cookiePrivacyLinkLabel }).click();
+  await expect(page.getByRole('heading', { level: 1, name: copy.text.privacyTitle })).toBeVisible();
+  await expect(page.locator('[data-part="cookie-preview"]')).toHaveCount(0);
 });
 
 for (const theme of Object.values(ThemeName)) {
@@ -137,6 +146,17 @@ for (const theme of Object.values(ThemeName)) {
       expect(violations, path).toEqual([]);
     }
   });
+}
+
+async function answerInNewTab(context: BrowserContext, choice: CookieChoice): Promise<void> {
+  const tab = await context.newPage();
+  await tab.addInitScript(
+    ([key, value]) => {
+      localStorage.setItem(key, value);
+    },
+    [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
+  );
+  await tab.goto('/apple-touch-icon.png');
 }
 
 function noticeOf(page: Page): Locator {

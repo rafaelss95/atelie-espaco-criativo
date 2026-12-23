@@ -1,6 +1,12 @@
 import { expect, test } from 'vitest';
 import { copy } from '#source/copy.ts';
-import { metricsFor, needsCookieNotice, sampleMetrics, visitsBeacon } from '#source/metrics.ts';
+import {
+  describedMetrics,
+  metricsFor,
+  needsCookieNotice,
+  sampleMetrics,
+  visitsBeacon,
+} from '#source/metrics.ts';
 import { privacyTopics } from '#source/privacy-topics.ts';
 
 test('a preview and a local build measure nothing', () => {
@@ -12,6 +18,13 @@ test('a preview and a local build measure nothing', () => {
     const metrics = metricsFor(environment);
     expect(needsCookieNotice(metrics)).toBe(false);
     expect(visitsBeacon(metrics)).toBeNull();
+  }
+});
+
+test('a preview shows the texts of every metric and the published site only the ones in use', () => {
+  expect(describedMetrics({ WORKERS_CI_BRANCH: 'cursor/new-look' })).toEqual(sampleMetrics);
+  for (const environment of [{}, { WORKERS_CI_BRANCH: 'main' }]) {
+    expect(describedMetrics(environment)).toEqual(metricsFor(environment));
   }
 });
 
@@ -43,10 +56,10 @@ test('the privacy policy names only the metrics in use', () => {
   expect(off).toEqual([copy.text.privacyOrderTitle, copy.text.privacyDeviceTitle]);
   const all = privacyTopics(sampleMetrics).map(({ title }) => title);
   expect(all).toEqual([
-    copy.text.privacyOrderTitle,
     copy.text.privacyVisitsTitle,
     copy.text.privacyRecorderTitle,
     copy.text.privacyAdsTitle,
+    copy.text.privacyOrderTitle,
     copy.text.privacyDeviceTitle,
   ]);
 });

@@ -9,7 +9,6 @@ export function privacyTopics({
   visitsToken,
 }: Metrics): ReadonlyArray<PrivacyTopic> {
   const topics = [
-    { isShown: true, text: copy.text.privacyOrderText, title: copy.text.privacyOrderTitle },
     {
       isShown: visitsToken != null,
       text: copy.text.privacyVisitsText,
@@ -25,6 +24,7 @@ export function privacyTopics({
       text: copy.text.privacyAdsText,
       title: copy.text.privacyAdsTitle,
     },
+    { isShown: true, text: copy.text.privacyOrderText, title: copy.text.privacyOrderTitle },
     { isShown: true, text: copy.text.privacyDeviceText, title: copy.text.privacyDeviceTitle },
   ];
   return topics.flatMap(({ isShown, text, title }) => (isShown ? [{ text, title }] : []));

@@ -16,7 +16,7 @@ Every identifier lives in `publishedMetrics`, in `source/metrics.ts`. While one 
 
 These identifiers are public, since the browser of every visitor reads them. Never reuse the ones of another shop, because the numbers of both would mix.
 
-Only the build of `main` uses them. A preview and a local build measure nothing. The browser tests build the site with `SAMPLE_METRICS=on`, which uses made up identifiers, and answer every outside request themselves.
+Only the build of `main` uses them. A preview and a local build measure nothing. The preview of a branch still shows the notice and the whole privacy policy, so that the shop can review them, and the footer has a Cookies button that opens the notice again. The browser tests build the site with `SAMPLE_METRICS=on`, which uses made up identifiers, and answer every outside request themselves.
 
 ## Settings outside the repository
 
@@ -26,7 +26,7 @@ Only the build of `main` uses them. A preview and a local build measure nothing.
 
 ## Cookie notice
 
-The notice shows only when the recorder or the pixel is on. Its answer stays in the browser, and the privacy policy has a button to change it.
+The notice shows only when the recorder or the pixel is on. Its answer stays in the browser. The look, the texts, and the behavior follow the Natal Colorido shop. The notice stays on the left on a wide screen, because the right side holds the order button.
 
 The recorder waits for the visitor to accept. The pixel starts with the page and stops when the visitor refuses. Web Analytics sets no cookie, so it does not depend on the answer.
 

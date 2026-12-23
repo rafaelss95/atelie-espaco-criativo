@@ -5,6 +5,7 @@ import CookieNotice from '#components/CookieNotice.astro';
 import PageTooltip from '#components/PageTooltip.astro';
 import { FIRST_PAINT_SCRIPT } from '#scripts/storage.ts';
 import {
+  describedMetrics,
   metricsFor,
   needsCookieNotice,
   visitsBeacon,
@@ -32,7 +33,7 @@ const { canonical, clientScript, description, robots, title } =
   Astro.props as ShopDocumentProperties;
 const metrics = metricsFor(process.env);
 const beacon = visitsBeacon(metrics);
-const hasCookieNotice = needsCookieNotice(metrics);
+const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
 ---
 <!doctype html>
 <html class="before-script" lang="pt-BR" transition:persist>
@@ -70,7 +71,7 @@ const hasCookieNotice = needsCookieNotice(metrics);
   <body data-page={clientScript ? 'true' : 'false'}>
     <slot />
     <PageTooltip />
-    {hasCookieNotice && <CookieNotice metrics={metrics} />}
+    {hasCookieNotice && <CookieNotice />}
     <script src="../scripts/main.ts"></script>
     {beacon != null && (
       <script

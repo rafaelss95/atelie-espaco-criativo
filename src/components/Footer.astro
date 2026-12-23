@@ -2,10 +2,12 @@
 import BrandLockup from '#components/BrandLockup.astro';
 import { copy } from '#source/copy.ts';
 import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
-import { metricsFor, needsCookieNotice } from '#source/metrics.ts';
+import { describedMetrics, needsCookieNotice } from '#source/metrics.ts';
+import { isPreviewBuild } from '#source/preview-build.ts';
 import { PRIVACY_PATH } from '#source/privacy-topics.ts';
 
-const hasPrivacyLink = needsCookieNotice(metricsFor(process.env));
+const hasPrivacyLink = needsCookieNotice(describedMetrics(process.env));
+const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
 ---
 <footer class="footer" data-part="footer">
   <div class="footer-content">
@@ -25,6 +27,19 @@ const hasPrivacyLink = needsCookieNotice(metricsFor(process.env));
             <a class="inline-link" href={PRIVACY_PATH}>
               {copy.text.privacyLinkLabel}
             </a>
+          </>
+        )}
+        {isPreview && (
+          <>
+            {' '}
+            •{' '}
+            <button
+              class="footer-preview inline-link"
+              data-part="cookie-preview"
+              type="button"
+            >
+              {copy.text.cookiePreviewLabel}
+            </button>
           </>
         )}
       </p>
@@ -95,6 +110,14 @@ const hasPrivacyLink = needsCookieNotice(metricsFor(process.env));
     @media (--small-screen) {
       text-align: left;
     }
+  }
+
+  .footer-preview {
+    background: none;
+    border: 0;
+    font-size: inherit;
+    padding: 0;
+    text-decoration-style: dashed;
   }
 
   .footer-shop {
