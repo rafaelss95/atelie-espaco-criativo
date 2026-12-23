@@ -24,6 +24,7 @@ const [title, ...paragraphs] = copy.text.sheetNotice.split('\n');
 </div>
 <style>
   .sheet-notice {
+    align-content: start;
     background: var(--color-surface-rose);
     border: 0.0625rem solid var(--color-border-accent-soft);
     border-radius: var(--radius-18);
@@ -35,7 +36,6 @@ const [title, ...paragraphs] = copy.text.sheetNotice.split('\n');
   }
 
   .sheet-notice-heart {
-    color: var(--title-letter-blue);
     display: inline-block;
     height: 1.125rem;
     vertical-align: middle;
