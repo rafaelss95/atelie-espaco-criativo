@@ -93,13 +93,12 @@
   --field-surface: var(--color-background);
   --float-lift: 0rem;
   --label-columns: minmax(0, 1fr);
-  --label-copy-area: auto;
-  --label-copy-position: stretch;
+  --label-copy-position: end;
   --label-description-display: none;
-  --label-name-area: auto;
-  --label-picture-area: auto;
+  --label-picture-paper: #fffdf8;
   --label-picture-ratio: 1 / 1.05;
   --label-picture-scale: 1;
+  --label-rows: auto minmax(0, 1fr);
   --label-tone-green: #7ed957;
   --label-tone-ink: #16245c;
   --label-tone-pink: #ff6fae;

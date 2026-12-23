@@ -14,6 +14,7 @@ const { label } = Astro.props as Properties;
   aria-haspopup="dialog"
   aria-label={copy.text.enlargePictureLabel}
   class="enlarge-label-picture"
+  data-category={label.category}
   data-overlay={OVERLAY_ID}
   data-part="overlay-open"
   data-tooltip={copy.text.enlargePictureLabel}
@@ -38,7 +39,6 @@ const { label } = Astro.props as Properties;
 </Overlay>
 <style>
   .enlarge-label-picture {
-    background: var(--label-tone-soft);
     border: 0;
     cursor: zoom-in;
     display: block;
@@ -72,5 +72,13 @@ const { label } = Astro.props as Properties;
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       --label-picture-scale: 1.08;
     }
+  }
+
+  .enlarge-label-picture:not([data-category='collection']) {
+    background: var(--label-tone-soft);
+  }
+
+  .enlarge-label-picture[data-category='collection'] {
+    background: var(--label-picture-paper);
   }
 </style>

@@ -16,71 +16,77 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 ---
 <div class="school-label-facts" data-part="school-label-facts">
   <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
-  {sizes.length > 0 && (
-    <ul class="school-label-facts-sizes">
-      {sizes.map(({ count, mark = '', title }) => (
-        <li class="school-label-facts-size">
-          <strong class="school-label-facts-count">{count}</strong> {title}{' '}
-          <strong>{schoolLabelSize(mark)}</strong>
-        </li>
-      ))}
-    </ul>
-  )}
-  {label.material != null && (
-    <p class="school-label-facts-material" data-part="school-label-material">
-      <strong>{label.material}</strong>
-      {label.materialUse != null && <span>{label.materialUse}</span>}
-      {label.pictureNote != null && <span>{label.pictureNote}</span>}
-    </p>
-  )}
-  {details.length > 0 && (
-    <ul class="school-label-facts-details">
-      {details.map(({ count = 1, mark, size, title }) => (
-        <li class="school-label-facts-detail">
-          {isKit && (
-            <span class="school-label-facts-gift" data-part="label-gifts">
-              {Array.from({ length: count }, () => (
-                <Image
-                  alt=""
-                  class="school-label-facts-keychain"
-                  height={160}
-                  src={giftKeychain}
-                />
-              ))}
-            </span>
-          )}
-          {mark != null && (
-            <span aria-hidden="true" class="school-label-facts-mark">
-              {mark}
-            </span>
-          )}
-          <span>
-            <strong>{title}</strong>{' '}
-            {size != null && (
-              <span class="school-label-facts-note">{size}</span>
+  <div class="school-label-facts-body">
+    {sizes.length > 0 && (
+      <ul class="school-label-facts-sizes">
+        {sizes.map(({ count, mark = '', title }) => (
+          <li class="school-label-facts-size">
+            <strong class="school-label-facts-count">{count}</strong> {title}{' '}
+            <strong>{schoolLabelSize(mark)}</strong>
+          </li>
+        ))}
+      </ul>
+    )}
+    {label.material != null && (
+      <p class="school-label-facts-material" data-part="school-label-material">
+        <strong>{label.material}</strong>
+        {label.materialUse != null && <span>{label.materialUse}</span>}
+        {label.pictureNote != null && <span>{label.pictureNote}</span>}
+      </p>
+    )}
+    {details.length > 0 && (
+      <ul class="school-label-facts-details">
+        {details.map(({ count = 1, mark, size, title }) => (
+          <li class="school-label-facts-detail">
+            {isKit && (
+              <span class="school-label-facts-gift" data-part="label-gifts">
+                {Array.from({ length: count }, () => (
+                  <Image
+                    alt=""
+                    class="school-label-facts-keychain"
+                    height={160}
+                    src={giftKeychain}
+                  />
+                ))}
+              </span>
             )}
-          </span>
-        </li>
-      ))}
-    </ul>
-  )}
-  {sizes.length > 0 && (
-    <div class="school-label-facts-link">
-      <ShowLabelSizes />
-    </div>
-  )}
+            {mark != null && (
+              <span aria-hidden="true" class="school-label-facts-mark">
+                {mark}
+              </span>
+            )}
+            <span>
+              <strong>{title}</strong>{' '}
+              {size != null && (
+                <span class="school-label-facts-note">{size}</span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+    {sizes.length > 0 && (
+      <div class="school-label-facts-link">
+        <ShowLabelSizes />
+      </div>
+    )}
+  </div>
 </div>
 <style>
   .school-label-facts {
-    background: var(--color-surface);
     min-width: 0;
 
     @media (--screen-up-to-60) {
+      background: var(--label-tone);
       border: 0.125rem solid var(--label-tone);
       border-radius: var(--radius-18);
       order: 3;
-      overflow: hidden;
     }
+  }
+
+  .school-label-facts-body {
+    background: var(--color-surface);
+    border-radius: 0 0 var(--radius-16) var(--radius-16);
   }
 
   .school-label-facts-count {
@@ -111,7 +117,6 @@ const sizes = label.items.filter((item) => isStickerSize(item));
   }
 
   .school-label-facts-heading {
-    background: var(--label-tone);
     color: var(--label-tone-ink);
     display: block;
     font-family: var(--font-display);

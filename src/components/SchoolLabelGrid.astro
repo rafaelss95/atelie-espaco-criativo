@@ -42,30 +42,19 @@ const { layout, schoolLabels } = Astro.props as Properties;
 
   .school-label-grid[data-layout='reclined'] {
     --label-columns: minmax(0, 5fr) minmax(0, 6fr);
-    --label-copy-area: 2 / 2 / -1;
+    --label-copy-position: center;
     --label-description-display: block;
-    --label-name-area: 1 / 2;
-    --label-picture-area: 1 / 1 / -1;
     --label-picture-ratio: 1.12;
-
-    @media (--screen-from-60) {
-      --label-copy-position: end;
-    }
-
-    @media (--screen-up-to-60) {
-      --label-copy-position: center;
-    }
+    --label-rows: minmax(0, 1fr);
   }
 
   .school-label-grid[data-layout='reclined-until-wide'] {
     @media (--screen-up-to-60) {
       --label-columns: minmax(0, 5fr) minmax(0, 6fr);
-      --label-copy-area: 2 / 2 / -1;
       --label-copy-position: center;
       --label-description-display: block;
-      --label-name-area: 1 / 2;
-      --label-picture-area: 1 / 1 / -1;
       --label-picture-ratio: 1.12;
+      --label-rows: minmax(0, 1fr);
     }
   }
 </style>

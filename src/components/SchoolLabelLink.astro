@@ -29,61 +29,66 @@ const total = stickerCount(label);
   href={schoolLabelPath(label.slug)}
 >
   <strong class="school-label-link-name">{shortLabelName(label.name)}</strong>
-  <span class="school-label-link-picture">
-    <SchoolLabelPicture
-      isFirst={isFirst}
-      label={label}
-      sizes="(width > 60rem) 20rem, (width > 45rem) 24rem, 44vw"
-    />
-  </span>
-  <span class="school-label-link-copy">
-    <span class="school-label-link-description" data-part="label-description">
-      {cardDescription(label)}
+  <span class="school-label-link-body">
+    <span class="school-label-link-picture" data-category={label.category}>
+      <SchoolLabelPicture
+        isFirst={isFirst}
+        label={label}
+        sizes="(width > 60rem) 20rem, (width > 45rem) 24rem, 44vw"
+      />
     </span>
-    {total > 0 && (
-      <strong class="school-label-link-total">
-        {schoolLabelStickerCount(total)}
-      </strong>
-    )}
-    {originalPrice != null && (
-      <span>
-        <Price amount={originalPrice} isStruck part="label-original-price" />
+    <span class="school-label-link-copy">
+      <span class="school-label-link-description" data-part="label-description">
+        {cardDescription(label)}
       </span>
-    )}
-    <strong class="school-label-link-price" data-part="label-price">
-      {startingLabel != null && (
-        <span class="school-label-link-starting">{startingLabel}</span>
-      )}{' '}
-      <Price amount={firstPrice(label)} />
-    </strong>
+      {total > 0 && (
+        <strong class="school-label-link-total">
+          {schoolLabelStickerCount(total)}
+        </strong>
+      )}
+      {originalPrice != null && (
+        <span>
+          <Price amount={originalPrice} isStruck part="label-original-price" />
+        </span>
+      )}
+      <strong class="school-label-link-price" data-part="label-price">
+        {startingLabel != null && (
+          <span class="school-label-link-starting">{startingLabel}</span>
+        )}{' '}
+        <Price amount={firstPrice(label)} />
+      </strong>
+    </span>
   </span>
 </a>
 <style>
   .school-label-link {
     --lift-distance: -0.5rem;
-    background: linear-gradient(
-      var(--label-tone) 2rem,
-      var(--color-surface) 2rem
-    );
+    background: var(--label-tone);
     border: 0.1875rem solid var(--label-tone);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-small);
     color: var(--color-text);
     display: grid;
-    grid-template: auto auto minmax(0, 1fr) / var(--label-columns);
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
     height: 100%;
     min-width: 0;
-    overflow: hidden;
     text-align: center;
   }
 
+  .school-label-link-body {
+    border-radius: 0 0 calc(var(--radius-card) - 0.1875rem)
+      calc(var(--radius-card) - 0.1875rem);
+    display: grid;
+    grid-template: var(--label-rows) / var(--label-columns);
+    overflow: hidden;
+  }
+
   .school-label-link-copy {
-    align-content: end;
-    align-self: var(--label-copy-position);
+    align-content: var(--label-copy-position);
+    background: var(--color-surface);
     display: grid;
     font-size: var(--font-size-14);
     gap: var(--space-2);
-    grid-area: var(--label-copy-area);
     justify-items: center;
     line-height: var(--line-height-cozy);
     padding: var(--space-10) var(--space-8) var(--space-14);
@@ -95,17 +100,19 @@ const total = stickerCount(label);
     font-size: var(--font-size-15);
     padding: 0 0 var(--space-8);
     text-wrap: balance;
+
+    @media (--screen-from-60) {
+      min-height: calc(2lh + var(--space-8));
+    }
   }
 
   .school-label-link-name {
     align-items: center;
-    background: var(--label-tone);
     color: var(--label-tone-ink);
     display: flex;
     font-family: var(--font-display);
     font-size: clamp(0.75rem, 3.55vw, var(--font-size-18));
     font-weight: var(--font-weight-display);
-    grid-area: var(--label-name-area);
     justify-content: center;
     line-height: var(--line-height-flat);
     min-height: 3.25rem;
@@ -116,12 +123,18 @@ const total = stickerCount(label);
   .school-label-link-picture {
     align-items: center;
     aspect-ratio: var(--label-picture-ratio);
-    background: var(--label-tone-soft);
     display: flex;
-    grid-area: var(--label-picture-area);
     min-height: 100%;
     overflow: hidden;
     width: 100%;
+  }
+
+  .school-label-link-picture:not([data-category='collection']) {
+    background: var(--label-tone-soft);
+  }
+
+  .school-label-link-picture[data-category='collection'] {
+    background: var(--label-picture-paper);
   }
 
   .school-label-link-price {
