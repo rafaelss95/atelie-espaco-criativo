@@ -1,0 +1,201 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { SchoolChildName } from '#source/school-child-name.ts';
+
+type SchoolChildLayerProperties = {
+  child: SchoolChildName;
+  isOutline?: boolean;
+  layer: string;
+};
+
+const layers = import.meta.glob<LayerModule>(
+  '/src/assets/school-children/*.webp',
+  { eager: true },
+);
+const {
+  child,
+  isOutline = false,
+  layer,
+} = Astro.props as SchoolChildLayerProperties;
+const picture =
+  layers[`/src/assets/school-children/${child}-${layer}.webp`]?.default;
+
+type LayerModule = { default: ImageMetadata };
+---
+{picture != null && (
+  <Image
+    alt=""
+    class="school-child-layer"
+    data-child={child}
+    data-layer={layer}
+    data-outline={isOutline ? '' : undefined}
+    data-pose={layer}
+    loading="eager"
+    src={picture}
+  />
+)}
+<style>
+  .school-child-layer {
+    display: block;
+    height: auto;
+    max-width: none;
+    position: absolute;
+  }
+
+  .school-child-layer:not([data-outline]) {
+    filter: var(--cutout-filter);
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='arm'] {
+    left: 9.19%;
+    top: 53.98%;
+    transform-origin: 25.78% 32.14%;
+    width: 34.59%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='body'] {
+    left: 8.65%;
+    top: 39.05%;
+    width: 82.16%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='brows'] {
+    left: 19.46%;
+    top: 21.89%;
+    width: 60.54%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='head'] {
+    left: 0%;
+    top: 0%;
+    width: 100%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='left-eye'] {
+    left: 22.16%;
+    top: 27.11%;
+    width: 10.81%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='left-glint'] {
+    left: 26.49%;
+    top: 28.11%;
+    width: 4.86%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='mouth'] {
+    left: 42.7%;
+    top: 30.6%;
+    width: 17.3%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='raised-arm'] {
+    left: 8.11%;
+    top: 43.03%;
+    transform-origin: 47.44% 78.77%;
+    width: 21.08%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='right-eye'] {
+    left: 66.49%;
+    top: 27.11%;
+    width: 10.27%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='right-glint'] {
+    left: 70.81%;
+    top: 28.11%;
+    width: 4.86%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='arm'] {
+    left: 53.78%;
+    top: 51.12%;
+    transform-origin: 74.22% 56.58%;
+    width: 26.89%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='body'] {
+    left: 18.49%;
+    top: 37.72%;
+    width: 62.61%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='brows'] {
+    left: 27.31%;
+    top: 21.34%;
+    width: 45.38%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='head'] {
+    left: 6.3%;
+    top: 0%;
+    width: 88.24%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='left-eye'] {
+    left: 29.41%;
+    top: 26.55%;
+    width: 7.98%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='left-glint'] {
+    left: 32.77%;
+    top: 27.3%;
+    width: 3.36%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='left-tail'] {
+    left: 0%;
+    top: 5.46%;
+    width: 24.37%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='mouth'] {
+    left: 44.96%;
+    top: 30.02%;
+    width: 13.45%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='raised-arm'] {
+    left: 65.13%;
+    top: 42.18%;
+    transform-origin: 52.56% 78.77%;
+    width: 16.39%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='right-eye'] {
+    left: 62.61%;
+    top: 26.55%;
+    width: 7.98%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='right-glint'] {
+    left: 65.97%;
+    top: 27.54%;
+    width: 3.36%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='right-tail'] {
+    left: 75.63%;
+    top: 5.46%;
+    width: 24.37%;
+  }
+
+  .school-child-layer[data-layer='left-tail'] {
+    transform-origin: 78% 12%;
+  }
+
+  .school-child-layer[data-layer='raised-arm'] {
+    opacity: 0;
+  }
+
+  .school-child-layer[data-layer='right-tail'] {
+    transform-origin: 22% 12%;
+  }
+
+  .school-child-layer[data-outline] {
+    filter: var(--child-outline);
+  }
+</style>

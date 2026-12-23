@@ -95,18 +95,20 @@ main {
     scroll-behavior: smooth;
     transition: bottom var(--duration-450) var(--ease-spring);
   }
-
-  @supports (scrollbar-gutter: stable) {
-    @media (--screen-from-60) {
-      scrollbar-gutter: stable;
-    }
-  }
 }
 
 main > section {
   margin-inline: auto;
   max-width: 72rem;
   width: 100%;
+}
+
+main:not(:has([data-part='start'])) {
+  @supports (scrollbar-gutter: stable) {
+    @media (--screen-from-60) {
+      scrollbar-gutter: stable;
+    }
+  }
 }
 
 summary {

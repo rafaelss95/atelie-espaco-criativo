@@ -4,9 +4,8 @@ import SchoolChild from '#components/SchoolChild.astro';
 import SchoolDoodles from '#components/SchoolDoodles.astro';
 import SchoolLabelLink from '#components/SchoolLabelLink.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
-import schoolBoy from '#assets/school-boy.webp';
-import schoolGirl from '#assets/school-girl.webp';
 import { copy } from '#source/copy.ts';
+import { SchoolChildName } from '#source/school-child-name.ts';
 import { SchoolChildSide } from '#source/school-child-side.ts';
 import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { activeSchoolLabels } from '#source/school-labels.ts';
@@ -24,8 +23,8 @@ const kits = schoolLabels.filter(
     <SchoolDoodles />
     <PlayfulTitle text={copy.text.schoolLabelsPill} />
     <div class="hero-section-children" data-part="hero-children">
-      <SchoolChild picture={schoolGirl} side={SchoolChildSide.LEFT} />
-      <SchoolChild picture={schoolBoy} side={SchoolChildSide.RIGHT} />
+      <SchoolChild child={SchoolChildName.GIRL} side={SchoolChildSide.LEFT} />
+      <SchoolChild child={SchoolChildName.BOY} side={SchoolChildSide.RIGHT} />
       <h1 class="hero-section-title">{copy.text.schoolLabelsHeading}</h1>
     </div>
     <div class="hero-section-field" data-part="kits" id="kits">
@@ -175,14 +174,15 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-stage {
-    --child-height: min(0.94 * var(--child-room), 14.5rem);
-    --child-room: calc(50vw - 2 * var(--kit-width) - 1.6875rem);
-    --child-sway: 0.4;
     --kit-width: min(17.5vw, 12.875rem);
     left: calc(-1 * var(--main-gutter));
     overflow: hidden;
     padding: var(--space-16) 0 0;
     position: relative;
+
+    @media (--screen-45-to-60) {
+      --child-height: 19.375rem;
+    }
 
     @media (--screen-from-45) {
       width: calc(
@@ -190,9 +190,23 @@ const kits = schoolLabels.filter(
       );
     }
 
+    @media (--screen-from-60) {
+      --child-height: min(0.94 * var(--child-room), 14.5rem);
+      --child-room: calc(50vw - 2 * var(--kit-width) - 1.6875rem);
+    }
+
     @media (--small-screen) {
+      --child-height: 12rem;
       width: calc(100% + 2 * var(--main-gutter));
     }
+  }
+
+  .hero-section-stage:not([data-resting]) {
+    --child-state: running;
+  }
+
+  .hero-section-stage[data-resting] {
+    --child-state: paused;
   }
 
   .hero-section-title {
@@ -223,9 +237,5 @@ const kits = schoolLabels.filter(
       font-size: min(1.5625rem, 6.4vw);
       top: 2.375rem;
     }
-  }
-
-  .hero-section:has([data-sliding]) {
-    --child-hop-name: school-child-hop;
   }
 </style>

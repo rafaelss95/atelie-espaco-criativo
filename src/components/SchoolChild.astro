@@ -1,171 +1,132 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import SchoolChildHead from '#components/SchoolChildHead.astro';
+import SchoolChildLayer from '#components/SchoolChildLayer.astro';
+import type { SchoolChildName } from '#source/school-child-name.ts';
 import type { SchoolChildSide } from '#source/school-child-side.ts';
 
-type Properties = { picture: ImageMetadata; side: SchoolChildSide };
+type Properties = { child: SchoolChildName; side: SchoolChildSide };
 
-const { picture, side } = Astro.props as Properties;
+const { child, side } = Astro.props as Properties;
 ---
-<div class="school-child" data-side={side}>
-  <div class="school-child-peek">
-    <Image alt="" class="school-child-picture" loading="eager" src={picture} />
+<div
+  aria-hidden="true"
+  class="school-child"
+  data-part="school-child"
+  data-side={side}
+>
+  <div class="school-child-figure" data-child={child} data-pose="figure">
+    <div class="school-child-breath">
+      {[true, false].map((isOutline) => (
+        <div
+          class="school-child-drawing"
+          data-outline={isOutline ? '' : undefined}
+        >
+          <SchoolChildLayer child={child} isOutline={isOutline} layer="body" />
+          <SchoolChildHead child={child} isOutline={isOutline} />
+          <SchoolChildLayer child={child} isOutline={isOutline} layer="arm" />
+          <SchoolChildLayer
+            child={child}
+            isOutline={isOutline}
+            layer="raised-arm"
+          />
+        </div>
+      ))}
+    </div>
   </div>
 </div>
 <style>
   .school-child {
+    height: var(--child-height);
     pointer-events: none;
     position: absolute;
     transform-origin: 50% 100%;
 
-    @media (--screen-45-to-60) {
-      bottom: -7rem;
-      height: 19.375rem;
+    @media (--screen-up-to-60) {
+      bottom: calc(-0.1 * var(--child-height));
     }
 
-    @media (--screen-from-60) {
-      height: var(--child-height);
-    }
-
-    @media (--small-screen) {
-      bottom: -4.125rem;
-      height: 12rem;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: school-child-enter var(--duration-1800) var(--child-delay)
+        cubic-bezier(0.2, 1.12, 0.36, 1) var(--child-state) both;
     }
   }
 
-  .school-child-peek {
-    height: 100%;
+  .school-child-breath {
+    inset: 0;
+    position: absolute;
     transform-origin: 50% 100%;
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: school-child-peek var(--duration-6000) var(--child-delay)
-        ease-in-out infinite;
+      animation: school-child-breathe var(--breath-duration) ease-in-out
+        infinite alternate var(--child-state);
     }
   }
 
-  .school-child-picture {
-    display: block;
-    filter: var(--child-outline);
-    height: 100%;
-    transform-origin: 50% 100%;
-    width: auto;
+  .school-child-drawing {
+    inset: 0;
+    position: absolute;
+  }
 
-    @media (prefers-reduced-motion: no-preference) {
-      animation: var(--child-hop-name) var(--duration-500) ease-out;
-    }
+  .school-child-drawing[data-outline] {
+    display: var(--child-outline-display);
+  }
+
+  .school-child-figure {
+    height: 100%;
+    position: relative;
+    transform-origin: 50% 100%;
+  }
+
+  .school-child-figure[data-child='boy'] {
+    aspect-ratio: 185 / 402;
+  }
+
+  .school-child-figure[data-child='girl'] {
+    aspect-ratio: 238 / 403;
   }
 
   .school-child[data-side='left'] {
-    --child-delay: var(--duration-2100);
+    --breath-duration: var(--duration-3400);
+    --child-delay: var(--duration-300);
     --child-direction: 1;
-    rotate: 20deg;
-
-    @media (--screen-45-to-60) {
-      left: min(-1.625rem, 40vw - 25.25rem);
-    }
+    left: calc(-0.625 * var(--child-height));
+    rotate: 48deg;
 
     @media (--screen-from-60) {
-      left: calc(-0.17 * var(--child-height));
-      top: calc(-0.09 * var(--child-height));
-    }
-
-    @media (--small-screen) {
-      left: min(-3.625rem, 40vw - 13.375rem);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: school-child-enter var(--duration-1500) var(--duration-300)
-        ease-out both;
+      top: calc(-0.1 * var(--child-height));
     }
   }
 
   .school-child[data-side='right'] {
-    --child-delay: var(--duration-3300);
+    --breath-duration: var(--duration-4500);
+    --child-delay: var(--duration-700);
     --child-direction: -1;
-    rotate: -20deg;
-
-    @media (--screen-45-to-60) {
-      right: min(-0.625rem, 40vw - 23.75rem);
-    }
+    right: calc(-0.567 * var(--child-height));
+    rotate: -48deg;
 
     @media (--screen-from-60) {
       bottom: 1.5rem;
-      right: calc(-0.24 * var(--child-height));
+    }
+  }
+
+  @keyframes school-child-breathe {
+    from {
+      transform: none;
     }
 
-    @media (--small-screen) {
-      right: min(-2.625rem, 40vw - 12.375rem);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: school-child-enter var(--duration-1500) var(--duration-550)
-        ease-out both;
+    to {
+      transform: scale(0.994, 1.014);
     }
   }
 
   @keyframes school-child-enter {
-    0% {
-      transform: translateX(calc(var(--child-direction) * -130%));
+    from {
+      transform: translateX(calc(var(--child-direction) * -130%))
+        rotate(calc(var(--child-direction) * -10deg));
     }
 
-    40% {
-      transform: translateX(calc(var(--child-direction) * -40%));
-    }
-
-    58% {
-      transform: translateX(calc(var(--child-direction) * -52%));
-    }
-
-    85% {
-      transform: translateX(calc(var(--child-direction) * 5%));
-    }
-
-    100% {
+    to {
       transform: none;
-    }
-  }
-
-  @keyframes school-child-hop {
-    40% {
-      transform: translateY(-1rem) rotate(3deg);
-    }
-  }
-
-  @keyframes school-child-peek {
-    0%,
-    50%,
-    100% {
-      transform: none;
-    }
-
-    10%,
-    30% {
-      transform: translateX(calc(var(--child-direction) * 0.375rem))
-        rotate(calc(var(--child-direction) * var(--child-sway) * 7deg));
-    }
-
-    20%,
-    40% {
-      transform: rotate(
-        calc(var(--child-direction) * var(--child-sway) * -4deg)
-      );
-    }
-
-    64%,
-    70% {
-      transform: translateX(calc(var(--child-direction) * -46%))
-        rotate(calc(var(--child-direction) * var(--child-sway) * -8deg));
-    }
-
-    82% {
-      transform: translateX(calc(var(--child-direction) * 7%))
-        rotate(calc(var(--child-direction) * var(--child-sway) * 6deg));
-    }
-
-    90% {
-      transform: rotate(
-        calc(var(--child-direction) * var(--child-sway) * -2deg)
-      );
     }
   }
 </style>

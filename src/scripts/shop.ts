@@ -1,3 +1,4 @@
+import { startChildren } from '#shop/shop-children.ts';
 import { startChosenPrice } from '#shop/shop-chosen-price.ts';
 import { findPart } from '#shop/shop-elements.ts';
 import { startFaq } from '#shop/shop-faq.ts';
@@ -40,6 +41,7 @@ function startPage(signal: AbortSignal): void {
     startTheme,
     startNavigation,
     startReveal,
+    startChildren,
     startProcess,
     startOrderLinks,
     startChosenPrice,

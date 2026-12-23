@@ -57,8 +57,8 @@
     stroke: var(--title-letter-pink);
 
     @media (--large-screen) {
-      left: calc(0.7 * var(--child-height));
-      top: calc(0.56 * var(--child-height));
+      left: calc(0.6 * var(--child-height));
+      top: calc(0.62 * var(--child-height));
       width: calc(0.23 * var(--child-height));
     }
 
@@ -68,7 +68,7 @@
 
     @media (--small-screen) {
       left: 2.5%;
-      top: 7rem;
+      top: 5.25rem;
       width: 2.375rem;
     }
 
@@ -82,14 +82,19 @@
     opacity: 0;
     stroke: var(--title-letter-blue);
 
-    @media (--screen-from-45) {
-      top: 10.625rem;
-      width: 8.125rem;
+    @media (--screen-45-to-60) {
+      top: 5.75rem;
+      width: 4rem;
+    }
+
+    @media (--screen-from-60) {
+      top: 7.25rem;
+      width: 4rem;
     }
 
     @media (--small-screen) {
-      top: 9.375rem;
-      width: 5.25rem;
+      top: min(1.9375rem + 37vw, 16.4rem);
+      width: 3rem;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -108,8 +113,8 @@
     }
 
     @media (--screen-from-60) {
-      left: calc(0.77 * var(--child-height));
-      top: calc(0.06 * var(--child-height));
+      left: calc(0.6 * var(--child-height));
+      top: calc(0.04 * var(--child-height));
       width: calc(0.18 * var(--child-height));
     }
 
@@ -155,7 +160,7 @@
     stroke: var(--title-letter-blue);
 
     @media (--large-screen) {
-      bottom: calc(0.62 * var(--child-height));
+      bottom: calc(0.55 * var(--child-height));
       right: calc(0.6 * var(--child-height));
       width: calc(0.21 * var(--child-height));
     }
@@ -166,7 +171,7 @@
 
     @media (--small-screen) {
       right: 3%;
-      top: 7.25rem;
+      top: 5.375rem;
       width: 2rem;
     }
 
@@ -186,26 +191,26 @@
   @keyframes school-doodles-fly {
     0% {
       opacity: 1;
-      transform: translate(-6.25rem, 1.25rem) rotate(4deg);
+      transform: translate(-6.25rem) rotate(3deg);
     }
 
-    14% {
-      transform: translate(22vw, -0.375rem) rotate(-6deg);
+    15% {
+      transform: translate(24vw) rotate(-3deg);
     }
 
-    28% {
-      transform: translate(52vw, 1.375rem) rotate(10deg);
+    30% {
+      transform: translate(56vw) rotate(3deg);
     }
 
     45% {
       opacity: 1;
-      transform: translate(108vw, -4.375rem) rotate(-16deg);
+      transform: translate(108vw) rotate(-3deg);
     }
 
     46%,
     100% {
       opacity: 0;
-      transform: translate(108vw, -4.375rem);
+      transform: translate(108vw);
     }
   }
 
