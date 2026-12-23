@@ -1,33 +1,17 @@
 ---
-import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
-import book from '#assets/supplies/book.webp';
-import eraser from '#assets/supplies/eraser.webp';
-import folder from '#assets/supplies/folder.webp';
-import glue from '#assets/supplies/glue.webp';
-import marker from '#assets/supplies/marker.webp';
-import notebook from '#assets/supplies/notebook.webp';
-import pencil from '#assets/supplies/pencil.webp';
-import ruler from '#assets/supplies/ruler.webp';
-import scissors from '#assets/supplies/scissors.webp';
+import largeSupplies from '#assets/supplies/large.webp';
+import mediumSupplies from '#assets/supplies/medium.webp';
+import smallSupplies from '#assets/supplies/small.webp';
 import { labelSizes } from '#source/label-sizes.ts';
 
-const narrowSupplyHeightInRem = 6;
-const wideSupplyHeightInRem = 8;
 const suppliesByName = {
-  large: [notebook, book, folder],
-  medium: [glue, ruler, eraser],
-  small: [pencil, marker, scissors],
+  large: largeSupplies,
+  medium: mediumSupplies,
+  small: smallSupplies,
 };
+const supplyPositions = ['start', 'middle', 'end'];
 const wideSizeByName = { large: '18rem', medium: '12rem', small: '12rem' };
-
-function supplySizes({ height, width }: ImageMetadata): string {
-  const ratio = width / height;
-  const [wide, narrow] = [wideSupplyHeightInRem, narrowSupplyHeightInRem].map(
-    (size) => (size * ratio).toFixed(1),
-  );
-  return `(width > 45rem) ${wide}rem, ${narrow}rem`;
-}
 ---
 <div class="label-sizes">
   <div class="label-sizes-layout">
@@ -69,21 +53,19 @@ function supplySizes({ height, width }: ImageMetadata): string {
             {use}
           </p>
           <div class="label-sizes-supplies">
-            {suppliesByName[name].map((supply) => (
+            {supplyPositions.map((position) => (
               <Picture
                 alt=""
                 class="label-sizes-supply"
                 data-part="label-size-supply"
+                data-position={position}
                 fallbackFormat="webp"
                 formats={['avif']}
                 loading="lazy"
                 quality={60}
-                sizes={supplySizes(supply)}
-                src={supply}
-                widths={[
-                  Math.round(supply.width / 4),
-                  Math.round(supply.width / 2),
-                ]}
+                sizes="(width > 45rem) 20.5rem, 15.4rem"
+                src={suppliesByName[name]}
+                widths={[387, 774]}
               />
             ))}
           </div>
@@ -223,10 +205,20 @@ function supplySizes({ height, width }: ImageMetadata): string {
   }
 
   .label-sizes-supply {
+    aspect-ratio: 516 / 603;
     display: block;
     filter: var(--cutout-filter);
     height: var(--supply-height);
+    object-fit: cover;
     width: auto;
+  }
+
+  .label-sizes-supply[data-position='end'] {
+    object-position: right;
+  }
+
+  .label-sizes-supply[data-position='start'] {
+    object-position: left;
   }
 
   .label-sizes-text {

@@ -15,8 +15,9 @@ const isCropped =
   label.category !== SchoolLabelCategory.SHEET || !comesInOneSize(label);
 ---
 <button
+  aria-description={copy.text.enlargePictureLabel}
   aria-haspopup="dialog"
-  aria-label={copy.text.enlargePictureLabel}
+  aria-label={label.name}
   class="enlarge-label-picture"
   data-category={label.category}
   data-overlay={overlayId}

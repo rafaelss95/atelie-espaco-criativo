@@ -275,7 +275,7 @@ test('every section title takes a single line', async ({ page }) => {
 
 test('the picture of a label opens in full', async ({ page }) => {
   await page.goto(KIT_PATH);
-  await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
+  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
   const overlay = page.getByRole('dialog', { name: KIT_NAME });
   await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');

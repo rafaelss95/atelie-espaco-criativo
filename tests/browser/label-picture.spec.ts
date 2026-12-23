@@ -36,7 +36,7 @@ for (const { name, slug } of labels) {
       await page.setViewportSize(viewport);
       await page.goto(`/etiquetas/${slug}`);
       const allow = await holdPictures(page);
-      await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
+      await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
       const overlay = page.getByRole('dialog', { exact: true, name });
       const frame = overlay.locator('[data-part="picture-frame"]');
       await settlePage(page);
@@ -54,7 +54,7 @@ for (const { name, slug } of labels) {
 test('a heart beats in the place of a picture that is still loading', async ({ page }) => {
   const allow = await holdPictures(page);
   await page.goto('/etiquetas/kit-maternal', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: copy.text.enlargePictureLabel }).click();
+  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
   const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
   await expect(frame).toHaveAttribute('data-loading');
   await expect(frame.locator('svg')).toBeVisible();

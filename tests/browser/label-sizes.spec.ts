@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 1.5;
+const SUPPLIES_PER_PICTURE = 3;
 const SUPPLY_COUNT = 9;
 
 for (const viewport of [desktopViewport, narrowPhoneViewport]) {
@@ -28,13 +29,15 @@ for (const viewport of [desktopViewport, narrowPhoneViewport]) {
     await page.goto('/');
     const supplies = page.getByRole('main').locator('[data-part="label-size-supply"]');
     await expect(supplies).toHaveCount(SUPPLY_COUNT);
-    const stretches = await supplies.evaluateAll((elements) =>
-      elements.map((element) => {
-        const { height, width } = element.getBoundingClientRect();
-        const drawnWidth = Number(element.getAttribute('width'));
-        const drawnHeight = Number(element.getAttribute('height'));
-        return { height, stretch: Math.abs(width - (height * drawnWidth) / drawnHeight) };
-      }),
+    const stretches = await supplies.evaluateAll(
+      (elements, suppliesPerPicture) =>
+        elements.map((element) => {
+          const { height, width } = element.getBoundingClientRect();
+          const drawnWidth = Number(element.getAttribute('width')) / suppliesPerPicture;
+          const drawnHeight = Number(element.getAttribute('height'));
+          return { height, stretch: Math.abs(width - (height * drawnWidth) / drawnHeight) };
+        }),
+      SUPPLIES_PER_PICTURE,
     );
     const [firstSupply] = stretches;
     for (const { height, stretch } of stretches) {
