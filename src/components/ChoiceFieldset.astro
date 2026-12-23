@@ -11,19 +11,9 @@ type ChoiceOption = {
   value: string;
 };
 
-type Properties = {
-  isOriginalPriceHidden?: boolean;
-  label: string;
-  name: string;
-  options: ChoiceOption[];
-};
+type Properties = { label: string; name: string; options: ChoiceOption[] };
 
-const {
-  isOriginalPriceHidden = false,
-  label,
-  name,
-  options,
-} = Astro.props as Properties;
+const { label, name, options } = Astro.props as Properties;
 ---
 <fieldset class="choice-fieldset">
   <legend class="choice-fieldset-legend">{label}</legend>
@@ -47,7 +37,6 @@ const {
             </span>
           ) : (
             <ChoicePrice
-              isOriginalPriceHidden={isOriginalPriceHidden}
               label={option.text ?? option.value}
               prices={option.prices}
             />

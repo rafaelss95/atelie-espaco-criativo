@@ -5,8 +5,7 @@ import { saveTheme, ThemeName, tokenColor } from '#tests/browser/helpers/themes'
 
 const CHOICE_COUNT = 2;
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
-const SHEET_PATH = '/etiquetas/cartela-avulsa';
-const paths = ['/', STICKER_PATH, SHEET_PATH, '/etiquetas/kit-basico'];
+const paths = ['/', STICKER_PATH, '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico'];
 
 for (const theme of Object.values(ThemeName)) {
   for (const path of paths) {
@@ -20,9 +19,8 @@ for (const theme of Object.values(ThemeName)) {
       const muted = await tokenColor(page, '--color-text-muted');
       const finalPrices = await main.locator('[data-amount="final"]').all();
       const formerPrices = await main.locator('[data-amount="former"]').all();
-      const hiddenPriceCount = path === SHEET_PATH ? CHOICE_COUNT : 0;
-      expect(finalPrices).toHaveLength(formerPrices.length + hiddenPriceCount);
-      expect(formerPrices.length).toBeGreaterThan(0);
+      expect(finalPrices).toHaveLength(formerPrices.length);
+      expect(finalPrices.length).toBeGreaterThan(0);
       for (const price of finalPrices) {
         expect(await styleOf(price, 'color')).toBe(accent);
       }

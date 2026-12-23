@@ -28,7 +28,6 @@ const legendByKind = {
     />
   ) : (
     <ChoiceFieldset
-      isOriginalPriceHidden={hasSizes}
       label={legendByKind[kind]}
       name={`label-${kind}`}
       options={choices.map((choice, index) => ({

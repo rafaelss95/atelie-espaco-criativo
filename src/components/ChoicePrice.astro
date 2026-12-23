@@ -3,21 +3,13 @@ import Price from '#components/Price.astro';
 import { copy } from '#source/copy.ts';
 import type { ChoicePrices } from '#source/school-label-price.ts';
 
-type Properties = {
-  isOriginalPriceHidden?: boolean;
-  label: string;
-  prices: ChoicePrices;
-};
+type Properties = { label: string; prices: ChoicePrices };
 
-const {
-  isOriginalPriceHidden = false,
-  label,
-  prices,
-} = Astro.props as Properties;
+const { label, prices } = Astro.props as Properties;
 ---
 <span data-part="choice-price">
   {label}{' '}
-  {prices.originalPrice != null && !isOriginalPriceHidden && (
+  {prices.originalPrice != null && (
     <>
       {copy.text.priceFromWord} <Price amount={prices.originalPrice} isStruck />{' '}
       {copy.text.pricePerWord}{' '}
