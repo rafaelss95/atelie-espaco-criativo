@@ -14,15 +14,13 @@ export const copy = {
   text: {
     aboutMileneImageAlt: 'Milene, do Ateliê Espaço Criativo, segurando uma lembrança com flores',
     aboutUsHeading: 'Nossa história',
-    aboutUsInstagramBody: ', você acompanha os bastidores e as novidades do Ateliê.',
-    aboutUsInstagramLeadPrefix: ' No nosso perfil ',
     aboutUsNavigationLabel: 'Nossa história',
-    aboutUsStoryHeading: 'Quem faz tudo',
-    aboutUsStoryLeadBody:
-      ' nasceu da paixão por celebrar a vida nos detalhes. Quem cuida de tudo é a Milene: ela cria cada arte com o nome, a turma e o tema da criança, mostra para você e só começa a produzir depois da sua aprovação.',
-    aboutUsStoryLeadPrefix: 'O ',
-    aboutUsStoryThemes:
-      'Pode ser o personagem preferido, um bichinho ou uma cor: fazemos em todos os temas. É assim que cada etiqueta sai com a cara de quem vai usar.',
+    aboutUsStoryGreeting:
+      'Deixe eu me apresentar. Muito prazer, eu me chamo Milene, tenho 25 anos e sou natural de Aracaju-SE. Cidade que cresci e escolhi trilhar minha carreira de artesã e empreendedora. Criei o Ateliê Espaço Criativo com um propósito especial: transformar sonhos em papel e eternizar momentos únicos.',
+    aboutUsStoryHeading: 'Quem sou eu?',
+    aboutUsStorySignature: 'Com amor, Milene',
+    aboutUsStoryWelcome:
+      'Sou designer de personalizados e apaixonada por criar detalhes que encantam, emocionam e deixam a volta às aulas ainda mais especial. Sejam muito bem-vindos ao meu mundo encantado de etiquetas personalizadas!',
     artApprovalNote: 'Você aprova a arte antes da produção.',
     backToTopAriaLabel: 'Voltar ao topo',
     backToTopLabel: 'Topo',
@@ -64,7 +62,7 @@ export const copy = {
     faqSectionHeading: 'Antes de pedir',
     feedbacksLabel: 'Feedbacks',
     feedbacksNavigationLabel: 'Feedbacks',
-    feedbacksSectionHeading: 'Quem já encomendou',
+    feedbacksSectionHeading: 'Quem já etiquetou',
     footerStoreName: 'Ateliê Espaço Criativo',
     fullNameLabel: 'Nome e sobrenome',
     fullNamePlaceholder: 'Ex.: Helena Souza',
@@ -134,7 +132,6 @@ export const copy = {
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
     startingPriceLabel: 'A partir de',
-    storeName: 'Ateliê Espaço Criativo',
     storeTagline: 'Etiquetas escolares personalizadas',
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
@@ -150,8 +147,8 @@ export function currencyAmount(amount: string): string {
   return `R$ ${amount}`;
 }
 
-export function feedbackDetails(product: string, quantity: number, place: string): string {
-  return `${product} • ${pieceCount(quantity)} • ${place}`;
+export function feedbackDetails(product: string, place: string): string {
+  return `${product} • ${place}`;
 }
 
 export function feedbackRatingAriaLabel(rating: number, maximumRating: number): string {
@@ -160,10 +157,6 @@ export function feedbackRatingAriaLabel(rating: number, maximumRating: number): 
 
 export function instagramHandleAriaLabel(handle: string, instagramLabel: string): string {
   return `${handle}, ${instagramLabel}`;
-}
-
-function pieceCount(count: number): string {
-  return countedText(count, 'peça', 'peças');
 }
 
 export function labelOrderLink(url: string): string {

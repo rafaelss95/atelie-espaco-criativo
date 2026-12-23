@@ -4,6 +4,8 @@ Cloudflare D1 stores the customer feedback and the school labels.
 
 `GET /api/feedbacks` returns the active feedback cards in display order. The home page asks for them after it loads. The endpoint is read-only.
 
+A preview shows the placeholders of `source/sample-feedbacks.ts` instead, and the build of `main` leaves them out. Delete that file when the feedback of the labels is in a migration.
+
 `GET /sitemap.xml` lists the home page and the address of each active label. While the `school_labels` table does not exist in the database, it lists only the home page.
 
 The pages of the labels do not wait for the API. The build reads them from the migrations.

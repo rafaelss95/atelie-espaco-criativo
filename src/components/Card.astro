@@ -1,12 +1,22 @@
 ---
 import type { CardVariant } from '#source/card.ts';
+import type { SchoolLabelTone } from '#source/school-label-tone.ts';
 
-type CardProperties = { ariaLabel?: string; variant: CardVariant };
+type CardProperties = {
+  ariaLabel?: string;
+  tone?: SchoolLabelTone;
+  variant: CardVariant;
+};
 
-const { ariaLabel, variant } = Astro.props as CardProperties;
+const { ariaLabel, tone, variant } = Astro.props as CardProperties;
 const Tag = ariaLabel == null ? 'article' : 'section';
 ---
-<Tag aria-label={ariaLabel} class="card float" data-variant={variant}>
+<Tag
+  aria-label={ariaLabel}
+  class="card float"
+  data-tone={tone}
+  data-variant={variant}
+>
   <slot />
 </Tag>
 <style>
@@ -14,6 +24,22 @@ const Tag = ariaLabel == null ? 'article' : 'section';
     border-radius: var(--radius-card);
     min-width: 0;
     position: relative;
+  }
+
+  .card[data-tone='green'] {
+    --label-tone: var(--label-tone-green);
+  }
+
+  .card[data-tone='pink'] {
+    --label-tone: var(--label-tone-pink);
+  }
+
+  .card[data-tone='teal'] {
+    --label-tone: var(--label-tone-teal);
+  }
+
+  .card[data-tone='yellow'] {
+    --label-tone: var(--label-tone-yellow);
   }
 
   .card[data-variant='about'] {
@@ -32,7 +58,7 @@ const Tag = ariaLabel == null ? 'article' : 'section';
 
   .card[data-variant='feedback'] {
     background: var(--feedback-card-background);
-    border: 0.0625rem solid var(--color-border);
+    border: 0.125rem solid var(--label-tone);
     box-shadow: var(--shadow-small);
     display: flex;
     flex: none;

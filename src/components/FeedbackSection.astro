@@ -4,10 +4,13 @@ import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import type { IconComponent } from '#source/icon-component.ts';
 import { emptyFeedback } from '#source/feedback-repository.ts';
+import { sampleFeedbacks } from '#source/sample-feedbacks.ts';
+import { toneAt } from '#source/school-label-tone.ts';
 
 type Properties = { heading: string; icon: IconComponent; label: string };
 
 const { heading, icon, label } = Astro.props as Properties;
+const samples = sampleFeedbacks(process.env.WORKERS_CI_BRANCH);
 ---
 <Section id="feedbacks">
   <SectionHeading heading={heading} icon={icon} label={label} />
@@ -18,7 +21,11 @@ const { heading, icon, label } = Astro.props as Properties;
     role="region"
     tabindex="0"
   >
-    <div class="feedback-section-track" data-part="feedback-track"></div>
+    <div class="feedback-section-track" data-part="feedback-track">
+      {samples.map((feedback, position) => (
+        <FeedbackCard feedback={feedback} tone={toneAt(position)} />
+      ))}
+    </div>
   </div>
   <template data-part="feedback-card-template">
     <FeedbackCard feedback={emptyFeedback} />

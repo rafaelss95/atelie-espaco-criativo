@@ -14,7 +14,6 @@ test('loads feedback records from the API', async () => {
       countryDivision: 'SE',
       name: 'Customer',
       productName: 'Box',
-      quantity: 12,
       rating: 5,
       text: 'Excellent experience.',
     },

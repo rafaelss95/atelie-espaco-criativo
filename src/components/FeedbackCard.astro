@@ -4,12 +4,13 @@ import { CardVariant } from '#source/card.ts';
 import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy.ts';
 import { MAXIMUM_RATING } from '#source/feedback-repository.ts';
 import type { FeedbackRecord } from '#source/feedback-repository.ts';
+import { SchoolLabelTone } from '#source/school-label-tone.ts';
 
-type Properties = { feedback: FeedbackRecord };
+type Properties = { feedback: FeedbackRecord; tone?: SchoolLabelTone };
 
-const { feedback } = Astro.props as Properties;
+const { feedback, tone = SchoolLabelTone.PINK } = Astro.props as Properties;
 ---
-<Card variant={CardVariant.FEEDBACK}>
+<Card tone={tone} variant={CardVariant.FEEDBACK}>
   <div
     aria-label={feedbackRatingAriaLabel(feedback.rating, MAXIMUM_RATING)}
     class="feedback-card-stars"
@@ -24,7 +25,6 @@ const { feedback } = Astro.props as Properties;
     <span class="feedback-card-details" data-part="feedback-details">
       {feedbackDetails(
         feedback.productName,
-        feedback.quantity,
         `${feedback.city}/${feedback.countryDivision}`,
       )}
     </span>

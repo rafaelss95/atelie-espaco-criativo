@@ -10,7 +10,6 @@ export default defineConfig({
         'source/button.ts',
         'source/card.ts',
         'source/icon-size.ts',
-        'source/instagram-profile-link-surface.ts',
         'source/whatsapp-button-layout-type.ts',
       ],
       include: ['source/**/*.ts'],

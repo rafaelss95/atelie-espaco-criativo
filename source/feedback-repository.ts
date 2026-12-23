@@ -6,7 +6,6 @@ export const emptyFeedback: FeedbackRecord = {
   countryDivision: '',
   name: '',
   productName: '',
-  quantity: 0,
   rating: 0,
   text: '',
 };
@@ -19,7 +18,7 @@ function isFeedbackRecord(value: unknown): value is FeedbackRecord {
   return (
     isPayload(value) &&
     hasTexts(value, ['city', 'countryDivision', 'name', 'productName', 'text']) &&
-    hasNumbers(value, ['quantity', 'rating'])
+    hasNumbers(value, ['rating'])
   );
 }
 
@@ -28,7 +27,6 @@ export type FeedbackRecord = {
   countryDivision: string;
   name: string;
   productName: string;
-  quantity: number;
   rating: number;
   text: string;
 };

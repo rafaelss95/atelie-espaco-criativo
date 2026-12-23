@@ -22,7 +22,6 @@ import {
 } from '#source/copy.ts';
 import { SITE_ADDRESS } from '#source/store.ts';
 
-const FEEDBACK_PIECE_COUNT = 30;
 const MINIMUM_COPY_KEY_COUNT = 20;
 const MINIMUM_TITLE_LENGTH = 10;
 const PAIR = 2;
@@ -36,9 +35,7 @@ test('keeps the shopper facing copy in one module', () => {
 });
 
 test('writes the values into the feedbacks and the names of the links', () => {
-  expect(feedbackDetails('Kit Safari', FEEDBACK_PIECE_COUNT, 'Aracaju/SE')).toBe(
-    'Kit Safari • 30 peças • Aracaju/SE',
-  );
+  expect(feedbackDetails('Kit Ideal', 'Aracaju/SE')).toBe('Kit Ideal • Aracaju/SE');
   expect(feedbackRatingAriaLabel(RATING, SEVERAL)).toBe('4 de 5 estrelas');
   expect(instagramHandleAriaLabel('@loja', 'Instagram')).toBe('@loja, Instagram');
 });

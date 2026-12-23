@@ -1,15 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import brandLogo from '#assets/brand-logo.webp';
-import InstagramProfileLink from '#components/InstagramProfileLink.astro';
+import InstagramBrandHandleLink from '#components/InstagramBrandHandleLink.astro';
 import { copy } from '#source/copy.ts';
 import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
-import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surface.ts';
 
 type BrandLockupProperties = { surface: BrandLockupSurface };
 
 const { surface } = Astro.props as BrandLockupProperties;
-const headerSurface = surface === BrandLockupSurface.HEADER;
 ---
 <div class="brand-lockup" data-surface={surface}>
   <a
@@ -30,13 +28,7 @@ const headerSurface = surface === BrandLockupSurface.HEADER;
       widths={[120, 240, 320]}
     />
   </a>
-  <InstagramProfileLink
-    surface={
-      headerSurface
-        ? InstagramProfileLinkSurface.BRAND_HANDLE
-        : InstagramProfileLinkSurface.FOOTER_HANDLE
-    }
-  />
+  <InstagramBrandHandleLink />
 </div>
 <style>
   .brand-lockup {

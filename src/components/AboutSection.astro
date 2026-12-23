@@ -1,14 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Card from '#components/Card.astro';
-import InstagramProfileLink from '#components/InstagramProfileLink.astro';
+import HeartIcon from '#components/HeartIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import StoryBookIcon from '#components/StoryBookIcon.astro';
 import owner from '#assets/owner.png';
 import { CardVariant } from '#source/card.ts';
 import { copy } from '#source/copy.ts';
-import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surface.ts';
 ---
 <Section id="nossa-historia">
   <Card variant={CardVariant.ABOUT}>
@@ -28,18 +27,11 @@ import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surf
           icon={StoryBookIcon}
           label={copy.text.aboutUsHeading}
         />
-        <p>
-          {copy.text.aboutUsStoryLeadPrefix}
-          {copy.text.storeName}
-          {copy.text.aboutUsStoryLeadBody}
-        </p>
-        <p>
-          {copy.text.aboutUsStoryThemes}
-          {copy.text.aboutUsInstagramLeadPrefix}
-          <InstagramProfileLink surface={InstagramProfileLinkSurface.INLINE}>
-            <strong>{copy.text.instagramHandle}</strong>
-          </InstagramProfileLink>
-          {copy.text.aboutUsInstagramBody}
+        <p>{copy.text.aboutUsStoryGreeting}</p>
+        <p>{copy.text.aboutUsStoryWelcome}</p>
+        <p class="about-section-signature">
+          {copy.text.aboutUsStorySignature}
+          <HeartIcon />
         </p>
       </div>
     </div>
@@ -100,5 +92,14 @@ import { InstagramProfileLinkSurface } from '#source/instagram-profile-link-surf
     object-fit: contain;
     object-position: center;
     width: 100%;
+  }
+
+  .about-section-signature {
+    align-items: center;
+    color: var(--color-text-accent-strong);
+    display: flex;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    gap: var(--space-8);
   }
 </style>
