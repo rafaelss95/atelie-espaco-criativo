@@ -50,11 +50,17 @@ const { label, name, options } = Astro.props as Properties;
             </span>
           )}
         </span>
-        <span aria-hidden="true" class="choice-fieldset-check">
-          <CheckIcon />
-        </span>
       </label>
     ))}
+    <span
+      aria-hidden="true"
+      class="choice-fieldset-frame"
+      data-part="choice-frame"
+    >
+      <span class="choice-fieldset-check">
+        <CheckIcon />
+      </span>
+    </span>
   </div>
 </fieldset>
 <style>
@@ -76,17 +82,10 @@ const { label, name, options } = Astro.props as Properties;
     display: flex;
     height: 1.5rem;
     justify-content: center;
-    pointer-events: none;
     position: absolute;
-    right: -0.5rem;
-    top: -0.5rem;
+    right: -0.625rem;
+    top: -0.625rem;
     width: 1.5rem;
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        opacity var(--duration-200) ease,
-        scale var(--duration-200) var(--ease-spring);
-    }
   }
 
   .choice-fieldset-face {
@@ -108,8 +107,27 @@ const { label, name, options } = Astro.props as Properties;
     @media (prefers-reduced-motion: no-preference) {
       transition:
         border-color var(--duration-200) ease,
-        box-shadow var(--duration-200) ease,
-        scale var(--duration-200) var(--ease-spring);
+        scale var(--duration-350) var(--ease-out-soft);
+    }
+  }
+
+  .choice-fieldset-frame {
+    border: 0.15625rem solid var(--color-accent);
+    border-radius: var(--radius-12);
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    translate: calc(var(--choice-step, 0) * (100% + var(--space-8)));
+    width: calc(
+      (100% - (var(--choice-columns, 2) - 1) * var(--space-8)) /
+        var(--choice-columns, 2)
+    );
+    z-index: var(--layer-raised);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: translate var(--duration-500) var(--ease-spring);
     }
   }
 
@@ -125,12 +143,7 @@ const { label, name, options } = Astro.props as Properties;
   }
 
   .choice-fieldset-input:active + .choice-fieldset-face {
-    scale: 0.98;
-  }
-
-  .choice-fieldset-input:checked + .choice-fieldset-face {
-    border-color: var(--color-accent);
-    box-shadow: inset 0 0 0 0.0625rem var(--color-accent);
+    scale: 0.97;
   }
 
   .choice-fieldset-input:focus-visible + .choice-fieldset-face {
@@ -142,11 +155,6 @@ const { label, name, options } = Astro.props as Properties;
     @media (hover: hover) {
       border-color: var(--color-border-accent-soft);
     }
-  }
-
-  .choice-fieldset-input:not(:checked) ~ .choice-fieldset-check {
-    opacity: 0;
-    scale: 0.4;
   }
 
   .choice-fieldset-legend {
@@ -171,6 +179,15 @@ const { label, name, options } = Astro.props as Properties;
     display: grid;
     gap: var(--space-8);
     grid-template-columns: repeat(var(--choice-columns, 2), minmax(0, 1fr));
+    position: relative;
+  }
+
+  .choice-fieldset-options:has(:nth-child(2) > :checked) {
+    --choice-step: 1;
+  }
+
+  .choice-fieldset-options:has(:nth-child(3) > :checked) {
+    --choice-step: 2;
   }
 
   .choice-fieldset-options[data-count='3'] {
@@ -186,6 +203,9 @@ const { label, name, options } = Astro.props as Properties;
     display: flex;
     gap: var(--space-12);
     justify-content: space-between;
+  }
+
+  .choice-fieldset-top:not(:has(button)) {
     padding: 0 0 var(--space-10);
   }
 

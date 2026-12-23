@@ -1,19 +1,21 @@
 ---
-import Button from '#components/Button.astro';
 import LabelSizes from '#components/LabelSizes.astro';
 import Overlay from '#components/Overlay.astro';
-import { ButtonKind } from '#source/button.ts';
+import RulerIcon from '#components/RulerIcon.astro';
 import { copy } from '#source/copy.ts';
 
 const overlayId = 'label-sizes';
 ---
-<Button
-  dataKind={ButtonKind.OUTLINE}
-  dataOverlay={overlayId}
-  dataPart="overlay-open"
+<button
+  aria-haspopup="dialog"
+  class="show-label-sizes-button"
+  data-overlay={overlayId}
+  data-part="overlay-open"
+  type="button"
 >
-  {copy.text.labelSizesLink}
-</Button>
+  <RulerIcon />
+  <span class="show-label-sizes-text">{copy.text.labelSizesLink}</span>
+</button>
 <Overlay id={overlayId} title={copy.text.labelSizesLink}>
   <div class="show-label-sizes">
     <LabelSizes />
@@ -24,6 +26,43 @@ const overlayId = 'label-sizes';
     @media (--screen-from-60) {
       --centimeter-limit: 1.7rem;
       --supply-limit: 6rem;
+    }
+  }
+
+  .show-label-sizes-button {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-12);
+    color: var(--color-accent);
+    display: inline-flex;
+    font-size: var(--font-size-14);
+    font-weight: 800;
+    gap: var(--space-6);
+    min-height: 2.75rem;
+    padding: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity var(--duration-200) ease;
+    }
+  }
+
+  .show-label-sizes-button:active {
+    opacity: 0.7;
+  }
+
+  .show-label-sizes-button:hover .show-label-sizes-text {
+    @media (hover: hover) {
+      text-decoration-color: currentcolor;
+    }
+  }
+
+  .show-label-sizes-text {
+    text-decoration: underline 0.125rem var(--color-border-accent-soft);
+    text-underline-offset: 0.25rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: text-decoration-color var(--duration-200) ease;
     }
   }
 </style>

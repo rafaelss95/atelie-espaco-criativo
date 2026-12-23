@@ -11,6 +11,7 @@ import {
 const CHOICE_GROUP_COUNT = 2;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
+const visitedSizes = ['8 etiquetas', '40 etiquetas', '20 etiquetas'];
 const groups = [
   {
     legend: copy.text.schoolLabelSizeLabel,
@@ -67,4 +68,41 @@ test('the loose sheet tells the amounts once', async ({ page }) => {
   await expect(page.locator('[data-part="label-form"]').getByRole('group')).toHaveCount(
     CHOICE_GROUP_COUNT,
   );
+});
+
+test('the frame slides to the chosen card and rests on it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(SHEET_PATH);
+  await settlePage(page);
+  const group = page.getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel });
+  const frame = group.locator('[data-part="choice-frame"]');
+  const faces = group.locator('[data-part="choice-face"]');
+  await expect(frame).not.toHaveCSS('transition-duration', '0s');
+  for (const size of visitedSizes) {
+    await group.getByRole('radio', { name: size }).check();
+    await expect
+      .poll(async () => {
+        const frameBox = await boxOf(frame);
+        const faceBox = await boxOf(faces.filter({ hasText: size }));
+        return Math.abs(frameBox.x - faceBox.x) + Math.abs(frameBox.width - faceBox.width);
+      })
+      .toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  }
+});
+
+test('the frame changes card at once for who asks for less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(SHEET_PATH);
+  await expect(page.locator('[data-part="choice-frame"]').first()).toHaveCSS(
+    'transition-duration',
+    '0s',
+  );
+});
+
+test('only the sheets leave the description out of the top', async ({ page }) => {
+  const description = page.locator('[data-part="label-description"]');
+  await page.goto(SHEET_PATH);
+  await expect(description).toHaveCount(0);
+  await page.goto('/etiquetas/adesivo-de-vinil');
+  await expect(description).toBeVisible();
 });

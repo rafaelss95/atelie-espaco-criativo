@@ -151,6 +151,10 @@ const sizes = label.items.filter((item) => isStickerSize(item));
   }
 
   .school-label-facts:not([data-plain]) {
+    @media (--screen-from-60) {
+      --facts-heading-color: var(--color-heading);
+    }
+
     @media (--screen-up-to-60) {
       background: var(--label-tone);
       border: 0.125rem solid var(--color-border);
@@ -164,7 +168,6 @@ const sizes = label.items.filter((item) => isStickerSize(item));
       --facts-alignment: start;
       --facts-block-padding: 0;
       --facts-count-size: var(--font-size-26);
-      --facts-heading-color: var(--color-heading);
       --facts-heading-padding: 0 0 var(--space-10);
       --facts-heading-size: var(--font-size-22);
       --facts-size-gap: 0 var(--space-6);

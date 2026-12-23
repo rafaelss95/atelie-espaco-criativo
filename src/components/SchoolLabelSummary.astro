@@ -2,34 +2,39 @@
 import Price from '#components/Price.astro';
 import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
+import { SchoolLabelCategory } from '#source/school-label-category.ts';
 import { firstPrice } from '#source/school-label-price.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
+const isDescribed = label.category !== SchoolLabelCategory.SHEET;
 ---
 <div class="school-label-summary" data-part="school-label-summary">
   <h1 class="school-label-summary-title" data-part="label-title">
     {label.name}
   </h1>
-  <p class="school-label-summary-description">{label.description}</p>
   <p class="school-label-summary-price">
     <SchoolLabelOriginalPrice label={label} />
     <strong class="school-label-summary-amount">
       <Price amount={firstPrice(label)} part="chosen-price" />
     </strong>
   </p>
+  {isDescribed && (
+    <p class="school-label-summary-description" data-part="label-description">
+      {label.description}
+    </p>
+  )}
 </div>
 <style>
   .school-label-summary {
     align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-10) var(--space-16);
-    justify-content: space-between;
+    display: grid;
+    gap: var(--space-6) var(--space-16);
 
     @media (--screen-from-60) {
       border-bottom: 0.0625rem solid var(--color-border);
+      grid-template-columns: minmax(0, 1fr) auto;
       justify-self: center;
       padding: 0 0 var(--space-14);
       width: calc(100% - 2 * var(--space-18));
@@ -52,14 +57,27 @@ const { label } = Astro.props as Properties;
 
   .school-label-summary-description {
     color: var(--color-text-muted);
-    width: 100%;
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-snug);
+
+    @media (--screen-from-60) {
+      grid-column: 1 / -1;
+    }
   }
 
   .school-label-summary-price {
-    align-items: baseline;
     display: flex;
-    flex-wrap: wrap;
     gap: var(--space-4) var(--space-8);
+
+    @media (--screen-from-60) {
+      align-items: flex-end;
+      flex-direction: column;
+    }
+
+    @media (--screen-up-to-60) {
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
   }
 
   .school-label-summary-title {
@@ -68,7 +86,6 @@ const { label } = Astro.props as Properties;
     font-size: var(--font-size-label-name);
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
-    overflow-wrap: anywhere;
-    width: 100%;
+    overflow-wrap: break-word;
   }
 </style>

@@ -105,7 +105,7 @@ export const copy = {
     labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
     labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
     labelSizesHeading: 'Pequena, média e grande',
-    labelSizesLink: 'Tamanho das etiquetas',
+    labelSizesLink: 'Guia de medidas',
     labelSizesPill: 'Tamanhos',
     labelStickersHeading: "À prova d'água",
     labelStickersPill: 'Adesivos de vinil',

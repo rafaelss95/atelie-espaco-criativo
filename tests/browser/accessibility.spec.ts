@@ -7,7 +7,7 @@ import { menuButton } from '#tests/browser/helpers/navigation';
 import { ThemeName } from '#tests/browser/helpers/themes';
 
 const KIT_PATH = '/etiquetas/kit-basico';
-const pagePaths = ['/', '/etiquetas/cartela-avulsa', KIT_PATH];
+const pagePaths = ['/', '/etiquetas/cartela-avulsa', '/etiquetas/colecao-aluninhos', KIT_PATH];
 
 for (const theme of Object.values(ThemeName)) {
   test.describe(`the ${theme} theme`, () => {
