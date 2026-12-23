@@ -26,7 +26,7 @@ Only the build of `main` uses them. A preview and a local build measure nothing.
 
 ## Cookie notice
 
-The notice shows only when the recorder or the pixel is on. Its answer stays in the browser. The look, the texts, and the behavior follow the Natal Colorido shop. The notice stays on the left on a wide screen, because the right side holds the order button.
+The notice shows only when the recorder or the pixel is on. Its answer stays in the browser. The look, the texts, and the behavior follow the Natal Colorido shop. On a wide screen the notice stays on the right and may cover part of the order button until the visitor answers. The start of the button stays free.
 
 The recorder waits for the visitor to accept. The pixel starts with the page and stops when the visitor refuses. Web Analytics sets no cookie, so it does not depend on the answer.
 
