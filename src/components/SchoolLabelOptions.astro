@@ -1,8 +1,9 @@
 ---
 import ChoiceFieldset from '#components/ChoiceFieldset.astro';
-import LabelSizeChoice from '#components/LabelSizeChoice.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
-import { copy } from '#source/copy.ts';
+import ShowLabelSizes from '#components/ShowLabelSizes.astro';
+import { copy, schoolLabelStickerCount } from '#source/copy.ts';
+import { labelSizes } from '#source/label-sizes.ts';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
 import { choicePrices, choiceText } from '#source/school-label-price.ts';
 
@@ -14,24 +15,31 @@ const legendByKind = {
   [SchoolLabelOptionKind.QUANTITY]: copy.text.schoolLabelQuantityLabel,
   [SchoolLabelOptionKind.SIZE]: copy.text.schoolLabelSizeLabel,
 } as const satisfies Record<SchoolLabelOptionKind, string>;
+const fieldsets = label.options.map(({ choices, kind }) => ({
+  kind,
+  options: choices.map((choice) => {
+    const size = labelSizes.find(({ mark }) => mark === choice.mark);
+    const count = label.items.find(({ mark }) => mark === choice.mark)?.count;
+    return {
+      mark: choice.mark,
+      measure: size?.measure,
+      prices: choicePrices(choice),
+      title:
+        size == null || count == null
+          ? choice.label
+          : schoolLabelStickerCount(count),
+      use: size?.use ?? choice.use,
+      value: choiceText(choice),
+    };
+  }),
+}));
 ---
-{label.options.map(({ choices, kind }) =>
-  kind === SchoolLabelOptionKind.SIZE ? (
-    <LabelSizeChoice
-      choices={choices}
-      items={label.items}
-      legend={legendByKind[kind]}
-    />
-  ) : (
-    <ChoiceFieldset
-      label={legendByKind[kind]}
-      name={`label-${kind}`}
-      options={choices.map((choice, index) => ({
-        isSelected: index === 0,
-        prices: choicePrices(choice),
-        text: choice.label,
-        value: choiceText(choice),
-      }))}
-    />
-  ),
-)}
+{fieldsets.map(({ kind, options }) => (
+  <ChoiceFieldset
+    label={legendByKind[kind]}
+    name={`label-${kind}`}
+    options={options}
+  >
+    {kind === SchoolLabelOptionKind.SIZE && <ShowLabelSizes />}
+  </ChoiceFieldset>
+))}

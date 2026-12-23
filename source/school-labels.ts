@@ -92,6 +92,7 @@ export type SchoolLabelChoice = {
   mark?: string;
   originalPriceInReais?: number;
   priceInReais?: number;
+  use?: string;
 };
 
 export type SchoolLabelItem = { count?: number; mark?: string; size?: string; title: string };

@@ -71,11 +71,11 @@ test('the order and the price of a sheet follow the chosen size and material', a
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
   await expect(summary).toContainText('De R$ 21,90 por apenas');
   await expect(summary).toContainText('R$ 20,00');
-  await main.getByRole('radio', { name: '40 unidades' }).check();
+  await main.getByRole('radio', { name: '20 etiquetas' }).check();
   await expect(summary).toContainText('R$ 20,00');
   const message = await quoteMessage(page);
   expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 20,00'));
-  expect(message).toContain(schoolLabelQuantity('40 unidades, tamanho P'));
+  expect(message).toContain(schoolLabelQuantity('20 unidades, tamanho M'));
 });
 
 test('the products follow the order of the shop', async ({ page }) => {
@@ -170,7 +170,7 @@ test('a former price shows once in a page', async ({ page }) => {
   await page.goto('/etiquetas/adesivo-de-vinil');
   const main = page.getByRole('main');
   await expect(main.locator('[data-amount="former"]')).toHaveText(['R$ 7,90']);
-  await expect(main.locator('[data-part="choice-price"]')).toHaveText([
+  await expect(main.locator('[data-part="choice-face"]')).toHaveText([
     '2 unidades R$ 7,00',
     '5 unidades R$ 14,00',
   ]);
