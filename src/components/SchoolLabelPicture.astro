@@ -50,6 +50,7 @@ type PictureModule = { default: ImageMetadata };
   }
 
   .school-label-picture:not([data-fit='whole']) {
+    filter: var(--photo-filter);
     height: 100%;
     transform: scale(var(--label-picture-scale));
     width: 100%;

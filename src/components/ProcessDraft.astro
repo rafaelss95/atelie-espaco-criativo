@@ -29,6 +29,7 @@ const lines = [
 </div>
 <style>
   .process-draft {
+    --class-delay: calc(var(--duration-150) + var(--duration-950));
     align-content: center;
     background: var(--color-background);
     border: 0.1875rem dashed var(--label-tone-pink);
@@ -96,9 +97,8 @@ const lines = [
 
   .process-draft[data-written] .process-draft-line[data-line='class'] {
     @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-      animation: process-draft-reveal var(--duration-450)
-        calc(var(--duration-150) + var(--duration-950)) linear
-        var(--scene-state) backwards;
+      animation: process-draft-reveal var(--duration-450) var(--class-delay)
+        linear var(--scene-state) backwards;
     }
   }
 

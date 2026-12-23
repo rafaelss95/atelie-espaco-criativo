@@ -12,6 +12,7 @@ const sides = ['left', 'middle', 'right'];
 </div>
 <style>
   .process-pile {
+    --spread-delay: calc(0.571 * var(--duration-6000));
     height: 100%;
   }
 
@@ -24,9 +25,8 @@ const sides = ['left', 'middle', 'right'];
     width: 80%;
 
     @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-      animation: process-pile-spread var(--duration-550)
-        calc(0.571 * var(--duration-6000)) var(--ease-bounce) var(--scene-state)
-        backwards;
+      animation: process-pile-spread var(--duration-550) var(--spread-delay)
+        var(--ease-bounce) var(--scene-state) backwards;
     }
   }
 

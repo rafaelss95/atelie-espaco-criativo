@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { boxOf } from '#tests/browser/helpers/boxes';
 
 const LANDING_TOLERANCE_IN_PIXELS = 1;
-const landingSteps = [1, 2];
+const landingSteps = { art: 1, pile: 2 };
 
 test.describe('with motion', () => {
   test.beforeEach(async ({ page }) => {
@@ -43,7 +43,10 @@ test('the label lands on the picture of each step', async ({ page }) => {
   await page.goto('/');
   const steps = stepsOf(page);
   await steps.scrollIntoViewIfNeeded();
-  const drifts = await steps.evaluate(watchDrifts, { duration: 6000, positions: landingSteps });
+  const drifts = await steps.evaluate(watchDrifts, {
+    duration: 6000,
+    positions: Object.values(landingSteps),
+  });
   for (const drift of drifts) {
     expect(drift).toBeLessThanOrEqual(LANDING_TOLERANCE_IN_PIXELS);
   }
