@@ -6,13 +6,12 @@ import MoonIcon from '#components/MoonIcon.astro';
 import SunIcon from '#components/SunIcon.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import { copy } from '#source/copy';
-import { BrandLockupSurface } from '#source/brand-lockup-surface';
 import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 ---
 <header class="header" data-part="header">
   <div class="header-content">
-    <BrandLockup surface={BrandLockupSurface.HEADER} />
+    <BrandLockup />
     <SiteNavigation />
     <div class="header-actions">
       <MenuHeaderIconButton />

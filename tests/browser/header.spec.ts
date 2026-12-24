@@ -132,16 +132,9 @@ for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport, desktopV
   });
 }
 
-test('the logo of the header and of the footer leads home', async ({ page }) => {
+test('the logo leads home', async ({ page }) => {
   await page.goto('/etiquetas/cartela-avulsa');
-  await page.getByRole('banner').locator('[data-part="brand-logo"]').click();
-  await expect(page).toHaveURL(/\/$/u);
-  await page.goto('/etiquetas/kit-basico');
-  const main = page.getByRole('main');
-  await main.press('End');
-  const footerLink = page.getByRole('contentinfo').locator('[data-part="brand-logo"]');
-  await expect(footerLink).toBeInViewport();
-  await footerLink.click();
+  await brandLogo(page).click();
   await expect(page).toHaveURL(/\/$/u);
 });
 

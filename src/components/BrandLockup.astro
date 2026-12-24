@@ -3,13 +3,8 @@ import { Image } from 'astro:assets';
 import brandLogo from '#assets/brand-logo.webp';
 import InstagramBrandHandleLink from '#components/InstagramBrandHandleLink.astro';
 import { copy } from '#source/copy';
-import { BrandLockupSurface } from '#source/brand-lockup-surface';
-
-type BrandLockupProperties = { surface: BrandLockupSurface };
-
-const { surface } = Astro.props as BrandLockupProperties;
 ---
-<div class="brand-lockup" data-surface={surface}>
+<div class="brand-lockup">
   <a
     aria-label={copy.text.homeBrandAriaLabel}
     class="brand-lockup-home"
@@ -32,10 +27,19 @@ const { surface } = Astro.props as BrandLockupProperties;
 </div>
 <style>
   .brand-lockup {
+    --brand-handle-rise: calc(var(--brand-logo-height) * 0.13);
     align-items: baseline;
     display: grid;
     grid-template-columns: auto minmax(0, max-content);
     min-width: 0;
+
+    @media (--large-screen) {
+      --brand-logo-height: 3.5rem;
+    }
+
+    @media (--medium-screen) {
+      --brand-logo-height: 3rem;
+    }
 
     @media (--screen-from-20) {
       column-gap: var(--space-8);
@@ -43,6 +47,10 @@ const { surface } = Astro.props as BrandLockupProperties;
 
     @media (--screen-up-to-20) {
       column-gap: var(--space-6);
+    }
+
+    @media (--small-screen) {
+      --brand-handle-display: none;
     }
   }
 
@@ -69,29 +77,5 @@ const { surface } = Astro.props as BrandLockupProperties;
     filter: var(--brand-logo-outline);
     height: var(--brand-logo-height);
     width: auto;
-  }
-
-  .brand-lockup:not([data-surface='header']) {
-    --brand-logo-height: 2.5rem;
-  }
-
-  .brand-lockup:not([data-surface='header']) .brand-lockup-home::after {
-    content: '';
-    inset: -0.25rem 0;
-    position: absolute;
-  }
-
-  .brand-lockup[data-surface='header'] {
-    @media (--large-screen) {
-      --brand-logo-height: 3.5rem;
-    }
-
-    @media (--medium-screen) {
-      --brand-logo-height: 3rem;
-    }
-
-    @media (--small-screen) {
-      --brand-handle-display: none;
-    }
   }
 </style>

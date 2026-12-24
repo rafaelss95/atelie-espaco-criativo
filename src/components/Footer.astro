@@ -1,46 +1,41 @@
 ---
-import BrandLockup from '#components/BrandLockup.astro';
+import InstagramBrandHandleLink from '#components/InstagramBrandHandleLink.astro';
 import { copy } from '#source/copy';
-import { BrandLockupSurface } from '#source/brand-lockup-surface';
 import { describedMetrics, needsCookieNotice } from '#source/metrics';
 import { isPreviewBuild } from '#source/preview-build';
 import { PRIVACY_PATH } from '#source/privacy-topics';
 
 const hasPrivacyLink = needsCookieNotice(describedMetrics(process.env));
 const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
-const hasLinks = hasPrivacyLink || isPreview;
 ---
 <footer class="footer" data-part="footer">
   <div class="footer-content">
-    <BrandLockup surface={BrandLockupSurface.FOOTER} />
-    <div class="footer-message">
+    <div class="footer-texts">
       <p class="footer-tagline" data-part="footer-tagline">
         {copy.text.shopTagline}
       </p>
-      <p class="footer-legal" data-part="footer-legal">
-        © <span data-part="year"></span>{' '}
-        <span class="footer-shop">{copy.text.footerShopName}</span>
-        {copy.text.deliverySuffix}
-        {hasLinks && (
-          <span class="footer-links" data-part="footer-links">
-            <span class="footer-links-start">{' • '}</span>
-            {hasPrivacyLink && (
-              <a class="inline-link" href={PRIVACY_PATH}>
-                {copy.text.privacyLinkLabel}
-              </a>
-            )}
-            {hasPrivacyLink && isPreview && ' • '}
-            {isPreview && (
-              <button
-                class="footer-preview inline-link"
-                data-part="cookie-preview"
-                type="button"
-              >
-                {copy.text.cookiePreviewLabel}
-              </button>
-            )}
-          </span>
+      <p data-part="footer-delivery">{copy.text.deliveryArea}</p>
+    </div>
+    <div class="footer-texts">
+      <div class="footer-links" data-part="footer-links">
+        <InstagramBrandHandleLink />
+        {hasPrivacyLink && (
+          <a class="inline-link" href={PRIVACY_PATH}>
+            {copy.text.privacyLinkLabel}
+          </a>
         )}
+        {isPreview && (
+          <button
+            class="footer-preview inline-link"
+            data-part="cookie-preview"
+            type="button"
+          >
+            {copy.text.cookiePreviewLabel}
+          </button>
+        )}
+      </div>
+      <p class="footer-legal" data-part="footer-legal">
+        © <span data-part="year"></span> {copy.text.footerShopName}
       </p>
     </div>
   </div>
@@ -51,6 +46,7 @@ const hasLinks = hasPrivacyLink || isPreview;
     border-top: 0.0625rem solid var(--color-border);
     bottom: 0;
     color: var(--color-text-muted);
+    font-size: var(--font-size-12);
     left: 0;
     line-height: var(--line-height-snug);
     position: fixed;
@@ -62,8 +58,8 @@ const hasLinks = hasPrivacyLink || isPreview;
     }
 
     @media (--small-screen) {
-      padding: var(--space-6) var(--space-12)
-        calc(var(--space-6) + env(safe-area-inset-bottom));
+      padding: var(--space-8) var(--space-20)
+        calc(var(--space-8) + env(safe-area-inset-bottom));
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -75,7 +71,7 @@ const hasLinks = hasPrivacyLink || isPreview;
 
   .footer-content {
     display: flex;
-    gap: var(--space-6) var(--space-10);
+    gap: var(--space-4) var(--space-24);
     justify-content: space-between;
 
     @media (--screen-from-45) {
@@ -84,46 +80,25 @@ const hasLinks = hasPrivacyLink || isPreview;
     }
 
     @media (--small-screen) {
-      align-items: flex-start;
       flex-direction: column;
     }
   }
 
   .footer-legal {
     @media (--screen-from-45) {
-      font-size: var(--font-size-12);
-    }
-
-    @media (--small-screen) {
-      font-size: clamp(0.625rem, 2.9vw, var(--font-size-11));
+      text-align: right;
     }
   }
 
   .footer-links {
-    white-space: nowrap;
-
-    @media (--small-screen) {
-      display: block;
-    }
-  }
-
-  .footer-links-start {
-    @media (--small-screen) {
-      display: none;
-    }
-  }
-
-  .footer-message {
-    display: grid;
-    gap: var(--space-2);
-    min-width: 0;
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-12);
 
     @media (--screen-from-45) {
-      text-align: right;
-    }
-
-    @media (--small-screen) {
-      text-align: left;
+      --brand-handle-display: none;
+      justify-content: flex-end;
     }
   }
 
@@ -135,20 +110,14 @@ const hasLinks = hasPrivacyLink || isPreview;
     text-decoration-style: dashed;
   }
 
-  .footer-shop {
-    white-space: nowrap;
+  .footer-tagline {
+    font-size: var(--font-size-14);
+    font-weight: 800;
   }
 
-  .footer-tagline {
-    font-weight: 800;
-
-    @media (--screen-from-45) {
-      font-size: var(--font-size-14);
-    }
-
-    @media (--small-screen) {
-      font-size: var(--font-size-12);
-    }
+  .footer-texts {
+    display: grid;
+    gap: var(--space-4);
   }
 
   .footer:not([data-in]) {

@@ -19,12 +19,11 @@ const instagramLinkAriaLabel = instagramHandleAriaLabel(
 </a>
 <style>
   .instagram-brand-handle-link {
-    bottom: calc(var(--brand-logo-height) * 0.13);
+    bottom: var(--brand-handle-rise, 0);
     color: var(--color-text-accent-strong);
     display: var(--brand-handle-display);
     font-size: var(--font-size-11);
     font-weight: 800;
-    grid-column: 2;
     line-height: var(--line-height-snug);
     position: relative;
     transition: opacity var(--duration-200) ease;
@@ -34,7 +33,7 @@ const instagramLinkAriaLabel = instagramHandleAriaLabel(
   .instagram-brand-handle-link::after {
     @media (--small-screen) {
       content: '';
-      inset: -0.25rem 0 -1.75rem;
+      inset: calc(-1 * var(--space-16)) 0;
       position: absolute;
     }
   }

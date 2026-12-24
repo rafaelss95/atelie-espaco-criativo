@@ -27,7 +27,6 @@ const CHILD_THEME = 'ornitorrinco';
 const EDGE_IN_PIXELS = 1;
 const KIT_PATH = '/etiquetas/kit-basico';
 const KIT_SLUG = 'kit-basico';
-const LEGAL_LINE_COUNT = 2;
 const OPENED_PAGE_COUNT = 2;
 const RECORDING_TIMEOUT_IN_MILLISECONDS = 20_000;
 const recorderHosts = new Set(['us-assets.i.posthog.com', 'us.i.posthog.com']);
@@ -180,19 +179,17 @@ for (const viewport of [smallPhoneViewport, phoneViewport, largePhoneViewport]) 
     page,
   }) => {
     await page.setViewportSize(viewport);
-    const { legal, link, shop, tagline } = await footerLines(page);
-    expect(shop.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
-    expect(link.x).toBe(tagline.x);
-    expect(Math.round((link.y - shop.y) / link.height)).toBe(1);
-    expect(Math.round(legal.height / link.height)).toBe(LEGAL_LINE_COUNT);
+    const { delivery, legal, link } = await footerLines(page);
+    expect(link.y).toBeGreaterThanOrEqual(delivery.y + delivery.height);
+    expect(legal.y).toBeGreaterThanOrEqual(link.y + link.height);
   });
 }
 
-test('the privacy policy follows the copyright on a wide screen', async ({ page }) => {
+test('the privacy policy sits above the copyright on a wide screen', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
-  const { link, shop } = await footerLines(page);
-  expect(link.x).toBeGreaterThan(shop.x + shop.width);
-  expect(Math.abs(link.y - shop.y)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  const { delivery, legal, link } = await footerLines(page);
+  expect(link.x).toBeGreaterThan(delivery.x + delivery.width);
+  expect(legal.y).toBeGreaterThanOrEqual(link.y + link.height);
 });
 
 for (const theme of Object.values(ThemeName)) {
@@ -234,10 +231,9 @@ async function footerLines(page: Page): Promise<FooterLines> {
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
   return {
+    delivery: await boxOf(footer.locator('[data-part="footer-delivery"]')),
     legal: await boxOf(footer.locator('[data-part="footer-legal"]')),
     link: await boxOf(footer.getByRole('link', { name: copy.text.privacyLinkLabel })),
-    shop: await boxOf(footer.getByText(copy.text.footerShopName)),
-    tagline: await boxOf(footer.locator('[data-part="footer-tagline"]')),
   };
 }
 
@@ -262,6 +258,6 @@ function recordedPageCount(visit: MetricsVisit): number {
   return recorderText(visit).split('"event":"$pageview"').length - 1;
 }
 
-type FooterLines = { legal: Box; link: Box; shop: Box; tagline: Box };
+type FooterLines = { delivery: Box; legal: Box; link: Box };
 
 type KitOnPhone = { bar: Locator; notice: Locator };

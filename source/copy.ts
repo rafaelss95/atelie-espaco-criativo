@@ -43,7 +43,7 @@ export const copy = {
     cookiePreviewLabel: 'Cookies',
     cookiePrivacyLinkLabel: 'Saiba mais',
     cookieRefuseLabel: 'Recusar',
-    deliverySuffix: ' • Entrega em Aracaju e regiões próximas',
+    deliveryArea: 'Entrega em Aracaju e regiões próximas',
     enlargePictureLabel: 'Veja de pertinho',
     faqAnyThemeAnswer:
       'Pode. Fazemos em todos os temas: basta escrever o seu no campo Tema quando fizer o pedido. Cada kit leva um nome e um tema.',

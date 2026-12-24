@@ -20,7 +20,7 @@ const SMALL_STEP_IN_PIXELS = 8;
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const tallScreen = { height: 1400, width: desktopViewport.width };
 const footerTexts = [
-  '[data-part="brand-logo"]',
+  '[data-part="footer-delivery"]',
   '[data-part="footer-legal"]',
   '[data-part="footer-tagline"]',
 ];
@@ -47,33 +47,48 @@ for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
       expect(hiddenWidth, text).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
     }
     await expect(footer).toContainText(copy.text.shopTagline);
-    await expect(footer).toContainText(copy.text.deliverySuffix.trim());
+    await expect(footer).toContainText(copy.text.deliveryArea);
   });
 }
 
-test('the footer stacks its message on a phone and sets it on the right of a wide screen', async ({
-  page,
-}) => {
+test('the footer stacks its texts on a phone', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
-  await page.goto('/');
-  await scrollToEnd(page);
-  const phone = await footerBoxes(page);
-  expect(phone.message.y).toBeGreaterThanOrEqual(phone.handle.y + phone.handle.height);
-  await page.setViewportSize(desktopViewport);
-  await scrollToEnd(page);
-  const wide = await footerBoxes(page);
-  expect(wide.message.x).toBeGreaterThan(wide.handle.x + wide.handle.width);
-  expect(wide.message.y).toBeLessThan(wide.handle.y);
+  const { delivery, legal, tagline } = await openFooter(page);
+  expect(delivery.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
+  expect(legal.y).toBeGreaterThanOrEqual(delivery.y + delivery.height);
+  expect(legal.x).toBe(tagline.x);
 });
 
-test('the only Instagram link of the footer is the handle', async ({ page }) => {
-  await page.goto('/');
-  await scrollToEnd(page);
-  const link = page.getByRole('contentinfo').getByRole('link', { name: copy.text.instagramLabel });
-  await expect(link).toHaveCount(1);
-  await expect(link).toHaveText(copy.text.instagramHandle);
-  await expect(link).not.toHaveAttribute('data-tooltip');
+test('the footer sets the copyright on the right of a wide screen', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  const { delivery, legal, tagline } = await openFooter(page);
+  expect(delivery.x).toBe(tagline.x);
+  expect(legal.x).toBeGreaterThan(delivery.x + delivery.width);
 });
+
+test('the logo shows only in the header', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-part="brand-logo"]')).toHaveCount(1);
+  await expect(page.getByRole('banner').locator('[data-part="brand-logo"]')).toBeVisible();
+});
+
+for (const { place, size } of [
+  { place: 'contentinfo', size: phoneViewport },
+  { place: 'banner', size: desktopViewport },
+] as const) {
+  test(`the handle of Instagram shows once at ${sizeName(size)}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await scrollToEnd(page);
+    const link = page.getByRole('link', { name: copy.text.instagramLabel });
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveText(copy.text.instagramHandle);
+    await expect(link).not.toHaveAttribute('data-tooltip');
+    await expect(
+      page.getByRole(place).getByRole('link', { name: copy.text.instagramLabel }),
+    ).toBeVisible();
+  });
+}
 
 for (const path of ['/', '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) {
   test(`the floating buttons stay above the footer at the end of ${path}`, async ({ page }) => {
@@ -171,11 +186,14 @@ async function expectOrderInSight(page: Page): Promise<void> {
   expect(overlaps(await boxOf(order), await boxOf(footer))).toBe(false);
 }
 
-async function footerBoxes(page: Page): Promise<FooterBoxes> {
+async function openFooter(page: Page): Promise<FooterBoxes> {
+  await page.goto('/');
+  await scrollToEnd(page);
   const footer = page.getByRole('contentinfo');
   return {
-    handle: await boxOf(footer.getByText(copy.text.instagramHandle)),
-    message: await boxOf(footer.locator('[data-part="footer-tagline"]')),
+    delivery: await boxOf(footer.locator('[data-part="footer-delivery"]')),
+    legal: await boxOf(footer.locator('[data-part="footer-legal"]')),
+    tagline: await boxOf(footer.locator('[data-part="footer-tagline"]')),
   };
 }
 
@@ -199,4 +217,4 @@ function roomToScroll(page: Page): Promise<number> {
     );
 }
 
-type FooterBoxes = { handle: Box; message: Box };
+type FooterBoxes = { delivery: Box; legal: Box; tagline: Box };
