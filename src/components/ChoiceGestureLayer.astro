@@ -1,0 +1,133 @@
+---
+import { ChoiceGesture } from '#source/choice-gesture';
+
+type Properties = { gesture: ChoiceGesture };
+
+const partsByGesture: Partial<Record<ChoiceGesture, ReadonlyArray<string>>> = {
+  [ChoiceGesture.GLOSS]: ['gloss'],
+  [ChoiceGesture.POUR]: ['water', 'drop-1', 'drop-2', 'drop-3', 'drop-4'],
+};
+const { gesture } = Astro.props as Properties;
+const parts = partsByGesture[gesture];
+---
+{parts != null && (
+  <span aria-hidden="true" class="choice-gesture-layer">
+    {parts.map((part) => (
+      <span class="choice-gesture-layer-part" data-layer={part} />
+    ))}
+  </span>
+)}
+<style>
+  .choice-gesture-layer {
+    border-radius: inherit;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: var(--layer-below);
+  }
+
+  .choice-gesture-layer-part {
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--part-motion);
+      will-change: opacity, transform;
+    }
+  }
+
+  .choice-gesture-layer-part[data-layer='drop-1'] {
+    --drop-delay: var(--duration-200);
+    left: 16%;
+  }
+
+  .choice-gesture-layer-part[data-layer='drop-2'] {
+    --drop-delay: var(--duration-300);
+    left: 38%;
+  }
+
+  .choice-gesture-layer-part[data-layer='drop-3'] {
+    --drop-delay: var(--duration-250);
+    left: 63%;
+  }
+
+  .choice-gesture-layer-part[data-layer='drop-4'] {
+    --drop-delay: var(--duration-350);
+    left: 82%;
+  }
+
+  .choice-gesture-layer-part[data-layer='gloss'] {
+    --part-motion: var(--choice-gloss-motion) var(--duration-700)
+      cubic-bezier(0.45, 0.1, 0.4, 1);
+    background: linear-gradient(
+      112deg,
+      transparent 41%,
+      color-mix(in srgb, var(--label-tone-yellow) 55%, transparent) 45%,
+      color-mix(in srgb, var(--label-tone-pink) 50%, transparent) 50%,
+      color-mix(in srgb, var(--label-tone-teal) 50%, transparent) 55%,
+      transparent 60%
+    );
+    height: 100%;
+    left: -220%;
+    top: 0;
+    width: 320%;
+  }
+
+  .choice-gesture-layer-part[data-layer='water'] {
+    --part-motion: var(--choice-water-motion) var(--duration-550)
+      cubic-bezier(0.35, 0.1, 0.5, 1);
+    background: linear-gradient(
+      color-mix(in srgb, var(--label-tone-teal) 25%, transparent),
+      color-mix(in srgb, var(--label-tone-teal) 60%, transparent)
+    );
+    height: 140%;
+    left: 0;
+    mask: url('/src/assets/wave.svg') 0 0 / 3.75rem 100% repeat-x;
+    right: -3.75rem;
+    top: 100%;
+  }
+
+  .choice-gesture-layer-part[data-layer^='drop'] {
+    --part-motion: var(--choice-drop-motion) var(--duration-400)
+      var(--drop-delay) cubic-bezier(0.5, 0, 0.8, 0.6);
+    background: var(--label-tone-teal);
+    border-radius: 0 50% 50%;
+    height: 0.5rem;
+    opacity: 0;
+    top: 0;
+    width: 0.5rem;
+  }
+
+  @keyframes choice-gesture-layer-drip {
+    0% {
+      opacity: 0;
+      transform: translateY(0.75rem) rotate(45deg) scale(0.3);
+    }
+
+    25% {
+      opacity: 1;
+      transform: translateY(0.9rem) rotate(45deg);
+    }
+
+    85% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(5.25rem) rotate(45deg) scale(0.9);
+    }
+  }
+
+  @keyframes choice-gesture-layer-gloss {
+    to {
+      transform: translateX(68.75%);
+    }
+  }
+
+  @keyframes choice-gesture-layer-pour {
+    to {
+      transform: translate(-3.75rem, -172%);
+    }
+  }
+</style>

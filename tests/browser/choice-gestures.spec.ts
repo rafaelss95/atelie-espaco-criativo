@@ -1,0 +1,84 @@
+import type { Locator, Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy';
+import { settle } from '#tests/browser/helpers/motion';
+
+const CHOSEN = 'matrix(1, 0, 0, 1, 0, 0)';
+const MARK = '[data-part="choice-mark"]';
+const SHEET_PATH = '/etiquetas/cartela-avulsa';
+const gestures = [
+  { from: '8 etiquetas', motion: 'choice-face-skip', part: MARK, to: '40 etiquetas' },
+  { from: '8 etiquetas', motion: 'choice-face-jump', part: MARK, to: '20 etiquetas' },
+  { from: '40 etiquetas', motion: 'choice-face-slam', part: MARK, to: '8 etiquetas' },
+  {
+    from: 'Vinil lavável',
+    motion: 'choice-gesture-layer-gloss',
+    part: '[data-layer="gloss"]',
+    to: 'Papel fotográfico',
+  },
+  {
+    from: 'Papel fotográfico',
+    motion: 'choice-gesture-layer-pour',
+    part: '[data-layer="water"]',
+    to: 'Vinil lavável',
+  },
+];
+const sizes = ['8 etiquetas', '40 etiquetas', '20 etiquetas'];
+
+for (const { from, motion, part, to } of gestures) {
+  test(`${to} makes its own gesture when a person picks it @safari`, async ({ page }) => {
+    await page.goto(SHEET_PATH);
+    await cardOf(page, from).click();
+    await expect(cardOf(page, to).locator(part)).toHaveCSS('animation-name', 'none');
+    await cardOf(page, to).click();
+    await expect(cardOf(page, to).locator(part)).toHaveCSS('animation-name', motion);
+    await expect(cardOf(page, from).locator('[data-part="choice-check"]')).not.toHaveCSS(
+      'transform',
+      CHOSEN,
+    );
+  });
+}
+
+test('the cards rest until a person changes a choice', async ({ page }) => {
+  await page.goto(SHEET_PATH);
+  await expect(cardOf(page, 'Papel fotográfico').getByRole('radio')).toBeChecked();
+  await expect(cardOf(page, 'Papel fotográfico')).toHaveCSS('animation-name', 'none');
+  await expect(cardOf(page, '40 etiquetas').locator(MARK)).toHaveCSS('animation-name', 'none');
+});
+
+test('only the chosen card keeps a frame and a check @safari', async ({ page }) => {
+  await page.goto(SHEET_PATH);
+  const group = page.getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel });
+  for (const chosen of sizes) {
+    await cardOf(page, chosen).click();
+    await settle(group);
+    for (const size of sizes) {
+      const card = cardOf(page, size);
+      const isChosen = size === chosen;
+      await expect(card.getByRole('radio')).toBeChecked({ checked: isChosen });
+      await expect(card.locator('[data-part="choice-frame"]')).toHaveCSS(
+        'opacity',
+        isChosen ? '1' : '0',
+      );
+    }
+  }
+});
+
+test('the frame changes card with no gesture for who asks for less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(SHEET_PATH);
+  await cardOf(page, 'Vinil lavável').click();
+  await cardOf(page, '8 etiquetas').click();
+  for (const card of [cardOf(page, 'Vinil lavável'), cardOf(page, '8 etiquetas')]) {
+    await expect(card.locator('[data-part="choice-frame"]')).toHaveCSS('opacity', '1');
+    expect(await card.evaluate(countMotions)).toBe(0);
+  }
+});
+
+function cardOf(page: Page, name: string): Locator {
+  return page.locator('[data-part="choice-cards"] > [data-gesture]').filter({ hasText: name });
+}
+
+function countMotions(card: Element): number {
+  return card.getAnimations({ subtree: true }).length;
+}

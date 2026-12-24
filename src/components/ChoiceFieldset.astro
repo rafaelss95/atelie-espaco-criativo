@@ -1,11 +1,14 @@
 ---
 import ChoiceFace from '#components/ChoiceFace.astro';
 import CheckIcon from '#components/CheckIcon.astro';
+import ChoiceGestureLayer from '#components/ChoiceGestureLayer.astro';
 import ChoiceTop from '#components/ChoiceTop.astro';
 import type { ChoiceDetails } from '#source/choice-details';
+import type { ChoiceGesture } from '#source/choice-gesture';
 
 type ChoiceOption = {
   details: ChoiceDetails;
+  gesture: ChoiceGesture;
   originalPriceInReais?: number;
   priceInReais?: number;
   value: string;
@@ -25,7 +28,7 @@ const { label, name, options } = Astro.props as Properties;
     data-part="choice-cards"
   >
     {options.map((option, index) => (
-      <label class="choice-fieldset-card">
+      <label class="choice-fieldset-card" data-gesture={option.gesture}>
         <input
           checked={index === 0}
           class="choice-fieldset-input"
@@ -35,18 +38,20 @@ const { label, name, options } = Astro.props as Properties;
           type="radio"
           value={option.value}
         />
-        <ChoiceFace details={option.details} />
+        <ChoiceFace details={option.details}>
+          <ChoiceGestureLayer gesture={option.gesture} />
+        </ChoiceFace>
+        <span
+          aria-hidden="true"
+          class="choice-fieldset-frame"
+          data-part="choice-frame"
+        >
+          <span class="choice-fieldset-check" data-part="choice-check">
+            <CheckIcon />
+          </span>
+        </span>
       </label>
     ))}
-    <span
-      aria-hidden="true"
-      class="choice-fieldset-frame"
-      data-part="choice-frame"
-    >
-      <span class="choice-fieldset-check" data-part="choice-check">
-        <CheckIcon />
-      </span>
-    </span>
   </div>
 </fieldset>
 <style>
@@ -58,10 +63,25 @@ const { label, name, options } = Astro.props as Properties;
 
   .choice-fieldset-card {
     position: relative;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--choice-card-motion) var(--duration-550) linear;
+      scale: var(--choice-scale, 1);
+      transition: scale var(--duration-350) var(--ease-out-soft);
+      will-change: scale, transform;
+    }
   }
 
   .choice-fieldset-card:active {
     --choice-scale: 0.97;
+  }
+
+  .choice-fieldset-card:has(:checked) {
+    --choice-check-offset: 0;
+    --choice-check-transition:
+      stroke-dashoffset var(--duration-250) var(--duration-200) ease-out,
+      transform var(--duration-350) var(--duration-60) var(--ease-bounce);
+    --choice-chosen: 1;
   }
 
   .choice-fieldset-card:has(:focus-visible) {
@@ -83,7 +103,10 @@ const { label, name, options } = Astro.props as Properties;
     justify-content: center;
     position: absolute;
     right: -0.5rem;
+    stroke-dasharray: 18.5;
+    stroke-dashoffset: var(--choice-check-offset, 18.5);
     top: -0.5rem;
+    transform: scale(var(--choice-chosen, 0));
 
     @media (--screen-from-60) {
       height: 1.5rem;
@@ -94,25 +117,29 @@ const { label, name, options } = Astro.props as Properties;
       height: 1.375rem;
       width: 1.375rem;
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: var(
+        --choice-check-transition,
+        stroke-dashoffset 0s var(--duration-150),
+        transform var(--duration-150) ease-in
+      );
+      will-change: transform;
+    }
   }
 
   .choice-fieldset-frame {
     border: 0.15625rem solid var(--color-accent);
     border-radius: var(--radius-12);
-    bottom: 0;
-    left: 0;
+    inset: 0;
+    opacity: var(--choice-chosen, 0);
     pointer-events: none;
     position: absolute;
-    top: 0;
-    translate: calc(var(--choice-step, 0) * (100% + var(--choice-gap)));
-    width: calc(
-      (100% - (var(--choice-columns, 2) - 1) * var(--choice-gap)) /
-        var(--choice-columns, 2)
-    );
     z-index: var(--layer-raised);
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: translate var(--duration-500) var(--ease-spring);
+      transition: opacity var(--duration-150) ease;
+      will-change: opacity;
     }
   }
 
@@ -134,19 +161,59 @@ const { label, name, options } = Astro.props as Properties;
     position: relative;
   }
 
-  .choice-fieldset-options:has(:nth-child(2) > :checked) {
-    --choice-step: 1;
-  }
-
-  .choice-fieldset-options:has(:nth-child(3) > :checked) {
-    --choice-step: 2;
-  }
-
   .choice-fieldset-options:not([data-count='3']) {
     --choice-side-room: var(--space-8);
   }
 
   .choice-fieldset-options[data-count='3'] {
     --choice-columns: 3;
+  }
+
+  .choice-fieldset-options[data-live]
+    :has(:checked):not([data-gesture='slam']) {
+    --choice-card-motion: choice-fieldset-pop;
+  }
+
+  .choice-fieldset-options[data-live] [data-gesture='gloss']:has(:checked) {
+    --choice-gloss-motion: choice-gesture-layer-gloss;
+  }
+
+  .choice-fieldset-options[data-live] [data-gesture='jump']:has(:checked) {
+    --choice-mark-motion: choice-face-jump;
+  }
+
+  .choice-fieldset-options[data-live] [data-gesture='pour']:has(:checked) {
+    --choice-drop-motion: choice-gesture-layer-drip;
+    --choice-water-motion: choice-gesture-layer-pour;
+  }
+
+  .choice-fieldset-options[data-live] [data-gesture='skip']:has(:checked) {
+    --choice-mark-motion: choice-face-skip;
+  }
+
+  .choice-fieldset-options[data-live] [data-gesture='slam']:has(:checked) {
+    --choice-card-motion: choice-fieldset-thud;
+    --choice-mark-motion: choice-face-slam;
+  }
+
+  @keyframes choice-fieldset-pop {
+    30% {
+      transform: scale(1.025);
+    }
+  }
+
+  @keyframes choice-fieldset-thud {
+    0%,
+    58% {
+      transform: translateY(0);
+    }
+
+    66% {
+      transform: translateY(0.1875rem);
+    }
+
+    80% {
+      transform: translateY(-0.0625rem);
+    }
   }
 </style>
