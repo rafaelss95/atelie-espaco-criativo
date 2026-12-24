@@ -253,7 +253,7 @@ test('a line separates the warning of a sheet from the approval of the art on a 
   await page.goto('/etiquetas/cartela-avulsa');
   const notice = page.locator('[data-part="form-notice"]');
   await expect(notice).toBeVisible();
-  await expect(notice).toHaveCSS('border-top-style', 'solid');
+  await expect(notice.locator('[data-part="divider"]')).toBeVisible();
 });
 
 test('the mixed sheet offers both materials in the order', async ({ page }) => {

@@ -32,31 +32,20 @@ const fieldsets = label.options.map(({ choices, kind }) => ({
   }),
 }));
 ---
-{fieldsets.length > 0 && (
-  <div class="school-label-options">
-    {fieldsets.map(({ kind, options }) => (
-      <ChoiceFieldset
-        label={legendByKind[kind]}
-        name={`label-${kind}`}
-        options={options}
-      >
-        {kind === SchoolLabelOptionKind.SIZE && <ShowLabelSizes />}
-      </ChoiceFieldset>
-    ))}
-  </div>
-)}
+<div class="school-label-options">
+  {fieldsets.map(({ kind, options }) => (
+    <ChoiceFieldset
+      label={legendByKind[kind]}
+      name={`label-${kind}`}
+      options={options}
+    >
+      {kind === SchoolLabelOptionKind.SIZE && <ShowLabelSizes />}
+    </ChoiceFieldset>
+  ))}
+</div>
 <style>
   .school-label-options {
-    border-bottom: 0.0625rem solid var(--color-border);
     display: grid;
     gap: var(--space-24);
-
-    @media (--screen-from-60) {
-      padding: 0 0 var(--space-14);
-    }
-
-    @media (--screen-up-to-60) {
-      padding: 0 0 var(--space-16);
-    }
   }
 </style>

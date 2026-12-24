@@ -86,12 +86,10 @@ const sizes = label.items.flatMap(
 
   .school-label-facts[data-listed] {
     --facts-top-padding: 0;
+    border-bottom: 0.0625rem solid var(--color-border);
 
     @media (--screen-from-60) {
-      border-bottom: 0.0625rem solid var(--color-border);
-      justify-self: center;
-      padding: 0 0 var(--space-14);
-      width: calc(100% - 2 * var(--space-18));
+      padding: 0 var(--space-18) var(--space-14);
     }
 
     @media (--screen-up-to-60) {
@@ -101,7 +99,7 @@ const sizes = label.items.flatMap(
         inset 0.125rem 0.125rem var(--color-border),
         inset -0.125rem 0 var(--color-border);
       grid-area: facts;
-      padding: var(--space-14) var(--space-16) 0;
+      padding: var(--space-14) var(--space-16) var(--space-16);
     }
   }
 
@@ -113,9 +111,7 @@ const sizes = label.items.flatMap(
     }
 
     @media (--screen-up-to-60) {
-      border-bottom: 0.0625rem solid var(--color-border);
       gap: var(--space-12);
-      padding: 0 0 var(--space-16);
     }
   }
 

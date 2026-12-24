@@ -38,17 +38,17 @@ const { mark, measure, price, title, use } = details;
     outline: var(--choice-outline, none);
     outline-offset: 0.1875rem;
     overflow-wrap: anywhere;
+    padding: var(--space-12) 0 var(--space-10);
     scale: var(--choice-scale, 1);
     text-align: center;
     text-wrap: balance;
 
     @media (--screen-from-60) {
-      padding: var(--space-12) var(--space-4) var(--space-10);
+      --face-room: var(--space-4);
     }
 
     @media (--screen-up-to-60) {
-      padding: var(--space-12) var(--choice-side-room, var(--space-2))
-        var(--space-10);
+      --face-room: var(--choice-side-room, var(--space-2));
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -80,11 +80,15 @@ const { mark, measure, price, title, use } = details;
     color: var(--color-text-muted);
     font-size: min(3.75vw, var(--font-size-13));
     font-weight: 600;
-    padding: var(--space-6) 0 0;
+    padding: var(--space-6) var(--face-room) 0;
     width: 100%;
 
     @media (--small-screen) {
       white-space: pre-line;
     }
+  }
+
+  .choice-face > :not(.choice-face-use) {
+    padding: 0 var(--face-room);
   }
 </style>

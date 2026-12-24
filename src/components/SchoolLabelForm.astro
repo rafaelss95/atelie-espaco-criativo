@@ -1,5 +1,6 @@
 ---
 import Button from '#components/Button.astro';
+import Divider from '#components/Divider.astro';
 import FloatField from '#components/FloatField.astro';
 import SchoolLabelOptions from '#components/SchoolLabelOptions.astro';
 import SheetNotice from '#components/SheetNotice.astro';
@@ -20,7 +21,12 @@ const { label } = Astro.props as Properties;
     <input name="label-price" type="hidden" value={schoolLabelPrice(label)} />
   )}
   <div class="school-label-form-fields">
-    <SchoolLabelOptions label={label} />
+    {label.options.length > 0 && (
+      <>
+        <SchoolLabelOptions label={label} />
+        <Divider />
+      </>
+    )}
     <p class="school-label-form-hint">{copy.text.schoolLabelThemeHint}</p>
     <div class="school-label-form-names">
       <FloatField label={copy.text.fullNameLabel}>
@@ -71,6 +77,7 @@ const { label } = Astro.props as Properties;
       </p>
       {label.category === SchoolLabelCategory.SHEET && (
         <div class="school-label-form-notice" data-part="form-notice">
+          <Divider />
           <SheetNotice />
         </div>
       )}
@@ -109,13 +116,15 @@ const { label } = Astro.props as Properties;
     justify-content: space-between;
 
     @media (--screen-from-60) {
+      --card-room: var(--space-18);
       gap: var(--space-12);
-      padding: 0 var(--space-18) var(--space-14);
+      padding: 0 var(--card-room) var(--space-14);
     }
 
     @media (--screen-up-to-60) {
+      --card-room: var(--space-16);
       gap: var(--space-16);
-      padding: var(--space-16);
+      padding: var(--card-room);
     }
   }
 
@@ -155,8 +164,8 @@ const { label } = Astro.props as Properties;
     }
 
     @media (--screen-up-to-60) {
-      border-top: 0.0625rem solid var(--color-border);
-      padding: var(--space-16) 0 0;
+      display: grid;
+      gap: var(--space-16);
     }
   }
 
