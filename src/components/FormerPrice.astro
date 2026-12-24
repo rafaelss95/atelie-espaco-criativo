@@ -6,5 +6,5 @@ type Properties = { amount: string; isStartingPrice?: boolean; part?: string };
 
 const { amount, isStartingPrice = false, part } = Astro.props as Properties;
 ---
-{isStartingPrice ? copy.text.startingPriceLabel : copy.text.priceFromTitle}{' '}
+{isStartingPrice ? copy.text.startingAtLabel : copy.text.priceFromTitle}{' '}
 <Price amount={amount} isStruck part={part} /> {copy.text.priceForOnlyWords}

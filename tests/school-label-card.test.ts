@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { copy } from '#source/copy';
-import { cardDescription, cardMaterial } from '#source/school-label-card';
+import { cardDescription, cardMaterial, cardQuantity } from '#source/school-label-card';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { activeSchoolLabels } from '#source/school-labels';
 
@@ -15,6 +15,31 @@ test('a card tells only the start of a long description', async () => {
     expect(label.description.startsWith(text.slice(0, -1))).toBe(true);
     expect(text.endsWith('.')).toBe(true);
   }
+});
+
+test('a card tells how many labels come together', async () => {
+  const labels = await activeSchoolLabels();
+  const quantities = labels.map((label) => [label.name, cardQuantity(label)]);
+  expect(Object.fromEntries(quantities)).toMatchObject({
+    'Cartela avulsa mista': '18 etiquetas',
+    'Kit Básico': '53 etiquetas',
+    'Kit Completo': '112 etiquetas',
+    'Kit Ideal': '74 etiquetas',
+    'Kit Maternal': '34 etiquetas',
+  });
+});
+
+test('the card of the loose sheet tells the fewest labels of its sizes', async () => {
+  const labels = await activeSchoolLabels();
+  const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
+  expect.assert(sheet != null);
+  expect(cardQuantity(sheet)).toBe('A partir de 8 etiquetas');
+});
+
+test('a card without labels to count tells no quantity', async () => {
+  const labels = await activeSchoolLabels();
+  const uncounted = labels.filter((label) => cardQuantity(label) == null);
+  expect(uncounted.map(({ name }) => name)).toEqual(['Adesivo vinil', 'Chaveiro']);
 });
 
 test('only the kit in vinyl says that it can get wet', async () => {

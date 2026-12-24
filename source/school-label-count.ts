@@ -13,14 +13,17 @@ export function isStickerSize({ mark = '' }: SchoolLabelItem): boolean {
   return stickerMarks.has(mark);
 }
 
+export function sizeCounts({ items }: SchoolLabel): number[] {
+  return items.flatMap((item) => (isStickerSize(item) ? (item.count ?? []) : []));
+}
+
 export function stickerCount(label: SchoolLabel): number {
-  const { category, items } = label;
-  if (comesInOneSize(label) || !categoriesWithTotal.has(category)) {
+  if (comesInOneSize(label) || !categoriesWithTotal.has(label.category)) {
     return 0;
   }
   let total = 0;
-  for (const item of items) {
-    total += isStickerSize(item) ? (item.count ?? 0) : 0;
+  for (const count of sizeCounts(label)) {
+    total += count;
   }
   return total;
 }
