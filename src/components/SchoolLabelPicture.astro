@@ -23,10 +23,8 @@ const {
   label,
   sizes,
 } = Astro.props as Properties;
-const isPhotograph =
-  label.category === SchoolLabelCategory.KIT ||
-  label.category === SchoolLabelCategory.SHEET;
-const croppedFit = isPhotograph && isCropped ? 'cover' : 'contain';
+const isCutout = label.category === SchoolLabelCategory.COLLECTION;
+const croppedFit = isCropped && !isCutout ? 'cover' : 'contain';
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
 

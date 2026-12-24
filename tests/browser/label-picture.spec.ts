@@ -102,6 +102,14 @@ test('the notice of a sheet has no card of its own and the notes keep their size
   await expect(notice).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
+test('the scenes of the keychain and the sticker fill their cards', async ({ page }) => {
+  await page.goto('/');
+  for (const name of ['keychain', 'vinyl-sticker']) {
+    const picture = page.locator(`[data-picture="${name}"]`);
+    await expect(picture).toHaveCSS('object-fit', 'cover');
+  }
+});
+
 test('the note never covers the drawing of the students', async ({ page }) => {
   await page.goto('/etiquetas/colecao-aluninhos');
   const note = await boxOf(page.locator('[data-part="picture-note"]'));
