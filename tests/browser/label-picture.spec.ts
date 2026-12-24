@@ -26,6 +26,7 @@ const labels = [
   { name: 'Cartela avulsa', slug: 'cartela-avulsa' },
   { name: 'Cartela avulsa mista', slug: 'cartela-avulsa-mista' },
 ];
+const sheetPaths = ['/etiquetas/cartela-avulsa', '/etiquetas/cartela-avulsa-mista'];
 
 for (const { name, slug } of labels) {
   test(`the cards of ${slug} end together and its picture carries the note`, async ({ page }) => {
@@ -106,18 +107,39 @@ test('a heart beats in the place of a picture that is still loading', async ({ p
   await expect(frame.locator('svg')).toBeHidden();
 });
 
-test('the notice of a sheet sits in the middle of the room below its picture', async ({ page }) => {
-  await page.setViewportSize(desktopViewport);
-  await page.goto('/etiquetas/cartela-avulsa');
-  const contents = page.locator('[data-part="label-contents"]');
-  const card = await boxOf(contents);
-  const notice = await boxOf(contents.locator('[data-part="sheet-notice"]'));
-  const picture = await boxOf(contents.locator('[data-part="school-label-picture"]').first());
-  const above = notice.y - picture.y - picture.height;
-  const below = card.y + card.height - notice.y - notice.height;
-  expect(above).toBeGreaterThan(MIDDLE_IN_PIXELS);
-  expect(Math.abs(above - below)).toBeLessThanOrEqual(MIDDLE_IN_PIXELS);
-});
+for (const viewport of [desktopViewport, phoneViewport, tabletViewport]) {
+  test(`the pictures of the two sheets share one size at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    const heights: number[] = [];
+    for (const path of sheetPaths) {
+      await page.goto(path);
+      const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
+      heights.push(picture.height);
+    }
+    const [plainHeight = 0, mixedHeight = 0] = heights;
+    expect(plainHeight).toBeGreaterThan(0);
+    expect(Math.abs(plainHeight - mixedHeight)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  });
+}
+
+for (const path of sheetPaths) {
+  test(`the notice sits in the middle of the room below the picture on ${path}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(desktopViewport);
+    await page.goto(path);
+    const contents = page.locator('[data-part="label-contents"]');
+    const card = await boxOf(contents);
+    const notice = await boxOf(contents.locator('[data-part="sheet-notice"]'));
+    const picture = await boxOf(contents.locator('[data-part="school-label-picture"]').first());
+    const above = notice.y - picture.y - picture.height;
+    const below = card.y + card.height - notice.y - notice.height;
+    expect(above).toBeGreaterThan(MIDDLE_IN_PIXELS);
+    expect(Math.abs(above - below)).toBeLessThanOrEqual(MIDDLE_IN_PIXELS);
+  });
+}
 
 test('the notice of a sheet has no card of its own and the notes keep their size', async ({
   page,

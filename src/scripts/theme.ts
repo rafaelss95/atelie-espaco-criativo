@@ -22,7 +22,7 @@ export function startTheme(page: Page): void {
       writeStored(StorageKind.LOCAL, THEME_STORAGE_KEY, next);
       const isAnimated = !prefersReducedMotion();
       toggle.toggleAttribute('data-switching', isAnimated);
-      applyTheme(next);
+      switchTheme(next);
       globalThis.setTimeout(() => {
         delete toggle.dataset.switching;
       }, THEME_TRANSITION_IN_MILLISECONDS);
@@ -33,7 +33,7 @@ export function startTheme(page: Page): void {
     'change',
     () => {
       if (savedTheme() == null) {
-        applyTheme(preferredTheme());
+        switchTheme(preferredTheme());
       }
     },
     { signal: page.signal },
@@ -79,4 +79,15 @@ function preferredTheme(): Theme {
 
 function savedTheme(): Theme | null {
   return knownTheme(readStored(StorageKind.LOCAL, THEME_STORAGE_KEY));
+}
+
+function switchTheme(theme: Theme): void {
+  const running = new Set(document.getAnimations());
+  applyTheme(theme);
+  const colorChanges = document
+    .getAnimations()
+    .filter((animation) => animation instanceof CSSTransition && !running.has(animation));
+  for (const colorChange of colorChanges) {
+    colorChange.finish();
+  }
 }

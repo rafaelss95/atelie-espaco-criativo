@@ -37,13 +37,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       class="float school-label-detail-contents"
       data-category={label.category}
       data-part="label-contents"
-      data-pictured={hasFacts ? undefined : ''}
     >
-      <div
-        class="school-label-detail-picture"
-        data-category={hasFacts ? label.category : undefined}
-        data-pictured={hasFacts ? undefined : ''}
-      >
+      <div class="school-label-detail-picture" data-category={label.category}>
         <EnlargeLabelPicture label={label} />
         <PictureNote />
       </div>
@@ -157,7 +152,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   }
 
   .school-label-detail-layout[data-listed] {
-    --label-notice-growth: 0;
     --label-order-rows: auto auto 1fr;
 
     @media (--screen-up-to-60) {
@@ -192,7 +186,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     @media (--screen-from-60) {
       align-items: center;
       display: grid;
-      flex-grow: var(--label-notice-growth, 1);
+      flex-grow: 1;
       padding: var(--space-14) var(--space-16);
     }
 
@@ -228,32 +222,21 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
   .school-label-detail-picture:not(
     [data-category='kit'],
-    [data-category='sheet'],
-    [data-pictured]
+    [data-category='sheet']
   ) {
+    flex: 1;
+
+    @media (--screen-from-60) {
+      min-height: 20rem;
+    }
+
     @media (--screen-up-to-60) {
       --picture-strip: var(--space-32);
       min-height: calc(min(62vw, 22rem) + var(--picture-strip));
     }
   }
 
-  .school-label-detail-picture:not([data-category='kit'], [data-pictured]) {
-    flex: 1;
-  }
-
   .school-label-detail-picture[data-category='sheet'] {
-    @media (--screen-up-to-60) {
-      min-height: min(108vw, 40rem);
-    }
-  }
-
-  .school-label-detail-picture[data-category]:not([data-category='kit']) {
-    @media (--screen-from-60) {
-      min-height: 20rem;
-    }
-  }
-
-  .school-label-detail-picture[data-pictured] {
     aspect-ratio: 1199 / 1312;
   }
 </style>
