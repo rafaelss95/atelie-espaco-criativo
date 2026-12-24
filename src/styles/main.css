@@ -67,8 +67,6 @@ html {
 }
 
 main {
-  --main-end: max(var(--main-gutter), var(--space-68));
-  --main-foot: calc(var(--footer-room) - var(--main-lift));
   --main-room: calc(var(--main-tail, calc(var(--scroll-tail-adjust) + var(--space-14))) - var(--main-lift));
   inset: var(--header-height) 0 var(--main-lift);
   overflow: hidden auto;
@@ -77,11 +75,11 @@ main {
   scroll-padding-top: calc(var(--header-height) + var(--space-12));
 
   @media (--screen-45-to-60) {
-    padding: 0 var(--main-end) var(--main-room) var(--main-gutter);
+    padding: 0 max(var(--main-gutter), var(--space-68)) var(--main-room) var(--main-gutter);
   }
 
   @media (--screen-from-60) {
-    padding: 0 var(--main-end) var(--main-foot) var(--main-gutter);
+    padding: 0 max(var(--main-gutter), var(--space-68)) calc(var(--footer-room) - var(--main-lift)) var(--main-gutter);
   }
 
   @media (--small-screen) {
@@ -104,14 +102,6 @@ main > section {
 
 main:has([data-part='label-detail']) {
   --main-tail: var(--scroll-tail-adjust);
-}
-
-main:has([data-part='label-notice']) {
-  @media (--screen-from-60) {
-    --paper-top: 3.25rem;
-    background: var(--paper-rows) 0 var(--paper-top) / var(--paper-tile), var(--color-background);
-    container-type: inline-size;
-  }
 }
 
 main:not(:has([data-part='start'])) {

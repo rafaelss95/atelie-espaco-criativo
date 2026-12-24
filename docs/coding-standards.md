@@ -32,7 +32,7 @@ Every picture of an item says that it is illustrative, on its card, on its page,
 
 An enlarged picture fills a phone held upright. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
 
-The squares behind the pages belong to the body and stay still. On a wide screen the page of a sheet draws its own instead, from the corner of the card on the left, so the same lines run outside and behind the notice and scroll with it. That card measures whole squares plus its border, and its picture ends on a line, so no square is cut. The strip that a fixed scroll bar keeps free cannot scroll, so its lines stay still and start at `--paper-top`, the height of the room above that card.
+The squares behind the pages belong to the body and stay still.
 
 Image file names do not contain `atelie`. The share image is `back-to-school-share.jpg`.
 
@@ -45,6 +45,8 @@ An FAQ item reacts to hover and keyboard focus.
 On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, Instagram, and WhatsApp sit on the right in that order, centered vertically. Those controls stay visible, do not wrap, and do not overlap.
 
 On a wide screen the top of the home page fits the first screen, down to the promises below the order button. On a low screen the title, the gaps, and the pictures of the kits shrink, and the texts of the kits stay whole.
+
+Where the picture and the order of an item stand side by side, they share one card with a line between them. Only that card has an outline, corners, and a background, and neither side moves under the mouse.
 
 On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays beside the name, because the total comes far below. When the picture stands above the order, the extra opens a card of its own with the total and the order button.
 
