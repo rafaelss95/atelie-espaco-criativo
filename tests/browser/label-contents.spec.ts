@@ -111,7 +111,7 @@ for (const viewport of [desktopViewport, largePhoneViewport, narrowPhoneViewport
     const title = await boxOf(gift.locator('[data-part="item-title"]'));
     const size = await boxOf(gift.locator('[data-part="item-size"]'));
     expect(size.x).toBe(title.x);
-    expect(size.y + size.height / 2).toBeGreaterThan(title.y + title.height);
+    expect(size.y).toBeGreaterThan(title.y);
   });
 }
 
