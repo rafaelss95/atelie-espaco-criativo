@@ -14,6 +14,7 @@ import { pickupSentence } from '#source/shop';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { lineCounts } from '#tests/browser/helpers/lines';
 import { reachableLink } from '#tests/browser/helpers/navigation';
+import { orderMessage } from '#tests/browser/helpers/order-message';
 import {
   desktopViewport,
   narrowPhoneViewport,
@@ -48,7 +49,7 @@ test('the order and the total of a sheet follow the chosen size and material', a
   await expect(total).toContainText('R$ 20,00');
   await main.getByRole('radio', { name: '20 etiquetas' }).check();
   await expect(total).toContainText('R$ 20,00');
-  const message = await quoteMessage(page);
+  const message = await orderMessage(page);
   expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 20,00'));
   expect(message).toContain(schoolLabelQuantity('20 unidades, tamanho M'));
 });
@@ -240,7 +241,7 @@ test('the mixed sheet offers both materials in the order', async ({ page }) => {
   );
   const main = page.getByRole('main');
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
-  const message = await quoteMessage(page);
+  const message = await orderMessage(page);
   expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 20,00'));
 });
 
@@ -310,7 +311,7 @@ test('the label page goes back to the kits of the home page', async ({ page }) =
 test('the quote carries the details of the form', async ({ page }) => {
   await page.goto(KIT_PATH);
   await fillLabel(page);
-  const message = await quoteMessage(page);
+  const message = await orderMessage(page);
   for (const line of [
     labelOrderGreeting(KIT_NAME),
     schoolLabelClass(CLASS_NAME),
@@ -327,10 +328,4 @@ async function fillLabel(page: Page): Promise<void> {
   await main.getByLabel(copy.text.childNameLabel, { exact: true }).fill(CHILD_NAME);
   await main.getByLabel(copy.text.schoolClassLabel, { exact: true }).fill(CLASS_NAME);
   await main.getByLabel(copy.text.schoolLabelThemeLabel, { exact: true }).fill(THEME_NAME);
-}
-
-async function quoteMessage(page: Page): Promise<string> {
-  const link = page.locator('[data-part="label-order-link"]');
-  const address = new URL((await link.getAttribute('href')) ?? '');
-  return address.searchParams.get('text') ?? '';
 }
