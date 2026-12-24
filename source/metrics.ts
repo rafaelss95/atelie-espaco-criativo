@@ -2,19 +2,12 @@ import { isPreviewBuild, isPublishedBuild } from '#source/preview-build';
 
 const SAMPLE_SWITCH = 'on';
 const publishedMetrics: Metrics = {
-  adPixelIdentifier: null,
   recorderHost: 'https://us.i.posthog.com',
   recorderKey: null,
   visitsToken: null,
 };
-const previewMetrics: Metrics = {
-  ...publishedMetrics,
-  adPixelIdentifier: null,
-  recorderKey: null,
-  visitsToken: null,
-};
+const previewMetrics: Metrics = { ...publishedMetrics, recorderKey: null, visitsToken: null };
 export const sampleMetrics = {
-  adPixelIdentifier: '123456789012345',
   recorderHost: 'https://us.i.posthog.com',
   recorderKey: 'sample-recorder-key',
   visitsToken: 'sample-visits-token',
@@ -31,8 +24,8 @@ export function metricsFor({ SAMPLE_METRICS, WORKERS_CI_BRANCH }: MetricsEnviron
   return isPublishedBuild(WORKERS_CI_BRANCH) ? publishedMetrics : previewMetrics;
 }
 
-export function needsCookieNotice({ adPixelIdentifier, recorderKey }: Metrics): boolean {
-  return adPixelIdentifier != null || recorderKey != null;
+export function needsCookieNotice({ recorderKey }: Metrics): boolean {
+  return recorderKey != null;
 }
 
 export function visitsBeacon({ visitsToken }: Metrics): string | null {
@@ -40,7 +33,6 @@ export function visitsBeacon({ visitsToken }: Metrics): string | null {
 }
 
 export type Metrics = {
-  adPixelIdentifier: string | null;
   recorderHost: string;
   recorderKey: string | null;
   visitsToken: string | null;

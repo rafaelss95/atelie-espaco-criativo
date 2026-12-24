@@ -2,24 +2,14 @@
 import Button from '#components/Button.astro';
 import { ButtonKind } from '#source/button';
 import { copy } from '#source/copy';
-import { describedMetrics, metricsFor } from '#source/metrics';
+import { metricsFor } from '#source/metrics';
 import { PRIVACY_PATH } from '#source/privacy-topics';
 
-const { adPixelIdentifier, recorderHost, recorderKey } = metricsFor(
-  process.env,
-);
-const hasAds = describedMetrics(process.env).adPixelIdentifier != null;
-const reassurance = hasAds
-  ? copy.text.cookieNoticeAdsReassurance
-  : copy.text.cookieNoticeReassurance;
-const text = hasAds
-  ? copy.text.cookieNoticeAdsText
-  : copy.text.cookieNoticeText;
+const { recorderHost, recorderKey } = metricsFor(process.env);
 ---
 <section
   aria-labelledby="cookie-notice-title"
   class="cookie-notice"
-  data-ad-pixel={adPixelIdentifier}
   data-part="cookie-notice"
   data-recorder-host={recorderHost}
   data-recorder-key={recorderKey}
@@ -33,7 +23,10 @@ const text = hasAds
       {copy.text.cookieNoticeTitle}
     </h2>
     <p class="cookie-notice-text">
-      {text} <span class="cookie-notice-wide-only">{reassurance} </span>
+      {copy.text.cookieNoticeText}{' '}
+      <span class="cookie-notice-wide-only">
+        {copy.text.cookieNoticeReassurance}{' '}
+      </span>
       <span class="cookie-notice-link">
         <a class="inline-link" href={PRIVACY_PATH}>
           {copy.text.cookiePrivacyLinkLabel}

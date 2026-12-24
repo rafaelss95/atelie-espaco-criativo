@@ -1,15 +1,6 @@
-import type { ShownLabel } from '#scripts/shown-label';
 import type { Page } from '#scripts/state';
 import type { RecorderOptions } from '#scripts/visit-recorder';
-import {
-  haltAdPixel,
-  reportPageToAds,
-  reportPictureToAds,
-  reportWhatsAppToAds,
-  startAdPixel,
-} from '#scripts/ad-pixel';
-import { closestPart, findPart } from '#scripts/elements';
-import { shownLabel } from '#scripts/shown-label';
+import { findPart } from '#scripts/elements';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
 import {
   haltVisitRecorder,
@@ -28,7 +19,7 @@ export function startMetrics({ signal }: Page): void {
     return;
   }
   const options = metricsOptions(notice);
-  const label = shownLabel();
+  const label = findPart('label-detail', HTMLElement)?.dataset.slug ?? null;
   const applySaved = (): void => {
     const choice = savedChoice();
     applyChoice(options, choice);
@@ -40,7 +31,6 @@ export function startMetrics({ signal }: Page): void {
     applyChoice(options, choice);
   };
   applySaved();
-  reportPageToAds(label);
   onPress('cookie-accept', signal, () => {
     choose(CookieChoice.ACCEPTED);
   });
@@ -54,20 +44,11 @@ export function startMetrics({ signal }: Page): void {
   watchClicks(options, label, signal);
 }
 
-function applyChoice({ pixel, recorder }: MetricsOptions, choice: CookieChoice | null): void {
-  switch (choice) {
-    case CookieChoice.ACCEPTED:
-      startAds(pixel);
-      if (recorder != null) {
-        startVisitRecorder(recorder);
-      }
-      return;
-    case CookieChoice.REFUSED:
-      haltAdPixel();
-      haltVisitRecorder();
-      return;
-    case null:
-      startAds(pixel);
+function applyChoice({ recorder }: MetricsOptions, choice: CookieChoice | null): void {
+  if (choice === CookieChoice.ACCEPTED && recorder != null) {
+    startVisitRecorder(recorder);
+  } else if (choice === CookieChoice.REFUSED) {
+    haltVisitRecorder();
   }
 }
 
@@ -76,12 +57,9 @@ function clickLocation(link: Element): string {
 }
 
 function metricsOptions({ dataset }: HTMLElement): MetricsOptions {
-  const { adPixel, recorderHost, recorderKey } = dataset;
+  const { recorderHost, recorderKey } = dataset;
   const hasRecorder = recorderHost != null && recorderKey != null;
-  return {
-    pixel: adPixel ?? null,
-    recorder: hasRecorder ? { host: recorderHost, key: recorderKey } : null,
-  };
+  return { recorder: hasRecorder ? { host: recorderHost, key: recorderKey } : null };
 }
 
 function onPress(part: string, signal: AbortSignal, press: () => void): void {
@@ -90,12 +68,6 @@ function onPress(part: string, signal: AbortSignal, press: () => void): void {
 
 function savedChoice(): CookieChoice | null {
   return cookieChoiceFrom(readStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY));
-}
-
-function startAds(pixel: string | null): void {
-  if (pixel != null) {
-    startAdPixel(pixel);
-  }
 }
 
 function watchAnswer(applySaved: () => void, signal: AbortSignal): void {
@@ -121,7 +93,7 @@ function watchAnswer(applySaved: () => void, signal: AbortSignal): void {
 
 function watchClicks(
   { recorder }: MetricsOptions,
-  label: ShownLabel | null,
+  label: string | null,
   signal: AbortSignal,
 ): void {
   const report = ({ detail, target }: MouseEvent): void => {
@@ -129,19 +101,9 @@ function watchClicks(
       return;
     }
     const link = target.closest(WHATSAPP_LINK_SELECTOR);
-    if (link != null) {
+    if (link != null && recorder != null) {
       const location = clickLocation(link);
-      reportWhatsAppToAds(location, label);
-      if (recorder != null) {
-        recordWhatsAppClick(
-          recorder,
-          label == null ? { location } : { label: label.slug, location },
-        );
-      }
-    } else if (
-      closestPart(target, 'overlay-open', HTMLElement)?.dataset.overlay === 'label-picture'
-    ) {
-      reportPictureToAds(label);
+      recordWhatsAppClick(recorder, label == null ? { location } : { label, location });
     }
   };
   document.addEventListener('click', report, { capture: true, signal });
@@ -156,4 +118,4 @@ function watchClicks(
   );
 }
 
-type MetricsOptions = { pixel: string | null; recorder: RecorderOptions | null };
+type MetricsOptions = { recorder: RecorderOptions | null };

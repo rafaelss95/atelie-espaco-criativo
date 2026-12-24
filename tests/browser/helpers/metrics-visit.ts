@@ -8,10 +8,6 @@ const BASE_64_JSON_START = 'eyJ';
 const FORM_START = 'data=';
 const GZIP_MARK = '\u001F\u008B';
 const LOCAL_HOST = '127.0.0.1';
-const PIXEL_LIBRARY = `(() => {
-  window.fbq.callMethod = (...details) => window.recordPixelCall(details);
-  for (const details of window.fbq.queue.splice(0)) window.fbq.callMethod(...details);
-})();`;
 const RECORDER_FILE_PATTERN = /\/static\/(?:[\d.]+\/)?(?<name>[^/]+)$/u;
 const VISITOR_USER_AGENT = devices['Desktop Chrome'].userAgent;
 const recorderSettings = {
@@ -24,10 +20,7 @@ export async function watchMetrics(
   page: Page,
   choice: CookieChoice | null = null,
 ): Promise<MetricsVisit> {
-  const visit: MetricsVisit = { hosts: [], pixelCalls: [], recorderBodies: [] };
-  await page.exposeFunction('recordPixelCall', (details: ReadonlyArray<unknown>) => {
-    visit.pixelCalls.push(details);
-  });
+  const visit: MetricsVisit = { hosts: [], recorderBodies: [] };
   await page.context().route(
     ({ hostname }) => hostname !== LOCAL_HOST,
     (route) => answerOutside(route, visit),
@@ -37,6 +30,9 @@ export async function watchMetrics(
       if (value != null && localStorage.getItem(key) == null) {
         localStorage.setItem(key, value);
       }
+      addEventListener('storage', ({ newValue }) => {
+        document.documentElement.dataset.heardAnswer = newValue ?? '';
+      });
       Object.defineProperty(Navigator.prototype, 'userAgentData', { get: () => null });
       Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
       addEventListener('click', (event) => {
@@ -57,10 +53,6 @@ export async function watchMetrics(
   return visit;
 }
 
-export function pixelEvents({ pixelCalls }: MetricsVisit, name: string): ReadonlyArray<unknown> {
-  return pixelCalls.flatMap(([, event, details]) => (event === name ? [details] : []));
-}
-
 export function recorderText({ recorderBodies }: MetricsVisit): string {
   return recorderBodies.map((body) => openedText(body)).join('\n');
 }
@@ -69,10 +61,6 @@ async function answerOutside(route: Route, visit: MetricsVisit): Promise<void> {
   const request = route.request();
   const { hostname, pathname } = new URL(request.url());
   visit.hosts.push(hostname);
-  if (hostname === 'connect.facebook.net') {
-    await route.fulfill({ body: PIXEL_LIBRARY, contentType: 'text/javascript' });
-    return;
-  }
   if (!hostname.endsWith('.i.posthog.com')) {
     await route.fulfill({ body: '', contentType: 'text/html' });
     return;
@@ -110,8 +98,4 @@ function openedText(body: Buffer): string {
   }
 }
 
-export type MetricsVisit = {
-  hosts: string[];
-  pixelCalls: ReadonlyArray<unknown>[];
-  recorderBodies: Buffer[];
-};
+export type MetricsVisit = { hosts: string[]; recorderBodies: Buffer[] };

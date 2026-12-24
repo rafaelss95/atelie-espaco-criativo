@@ -2,18 +2,13 @@ import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
+import type { MetricsVisit } from '#tests/browser/helpers/metrics-visit';
 import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-choice';
 import { copy } from '#source/copy';
-import { sampleMetrics } from '#source/metrics';
 import { PRIVACY_PATH } from '#source/privacy-topics';
 import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
 import { METRICS_ADDRESS } from '#tests/browser/helpers/metrics-site';
-import {
-  pixelEvents,
-  recorderText,
-  visitorOptions,
-  watchMetrics,
-} from '#tests/browser/helpers/metrics-visit';
+import { recorderText, visitorOptions, watchMetrics } from '#tests/browser/helpers/metrics-visit';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { ThemeName } from '#tests/browser/helpers/themes';
 import {
@@ -31,7 +26,6 @@ const KIT_PATH = '/etiquetas/kit-basico';
 const KIT_SLUG = 'kit-basico';
 const LEGAL_LINE_COUNT = 2;
 const OPENED_PAGE_COUNT = 2;
-const PIXEL_HOST = 'connect.facebook.net';
 const RECORDING_TIMEOUT_IN_MILLISECONDS = 20_000;
 const recorderHosts = new Set(['us-assets.i.posthog.com', 'us.i.posthog.com']);
 
@@ -51,35 +45,24 @@ test('the notice asks once and remembers the answer', async ({ page }) => {
   await expect(notice).toBeHidden();
 });
 
-test('the ads hear about the pages until the visitor refuses', async ({ page }) => {
+test('a refusal keeps the recorder off on the next pages', async ({ page }) => {
   const visit = await watchMetrics(page);
   await page.goto(KIT_PATH);
-  await expect
-    .poll(() => pixelEvents(visit, 'ViewContent'))
-    .toEqual([expect.objectContaining({ content_ids: [KIT_SLUG], currency: 'BRL' })]);
-  expect(pixelEvents(visit, 'PageView')).toHaveLength(1);
-  const [firstCall] = visit.pixelCalls;
-  expect(firstCall).toEqual(['set', 'autoConfig', 'false', sampleMetrics.adPixelIdentifier]);
   await noticeOf(page).getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  await expect.poll(() => visit.pixelCalls.at(-1)).toEqual(['consent', 'revoke']);
-  const callCount = visit.pixelCalls.length;
   await page.locator('[data-part="back-link"]').click();
   await expect(page.locator('[data-part="start"]')).toBeVisible();
-  expect(visit.pixelCalls).toHaveLength(callCount);
-  const { length } = visit.hosts.filter((host) => host === PIXEL_HOST);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
-  expect(visit.hosts.filter((host) => host === PIXEL_HOST)).toHaveLength(length);
+  expect(visit.hosts.filter((host) => recorderHosts.has(host))).toEqual([]);
 });
 
 test('a page opened from a link counts once more', async ({ page }) => {
   const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
   await page.goto(KIT_PATH);
-  await expect.poll(() => pixelEvents(visit, 'PageView')).toHaveLength(1);
+  await expect.poll(() => recordedPageCount(visit)).toBe(1);
   await page.locator('[data-part="back-link"]').click();
   await expect(page.locator('[data-part="start"]')).toBeVisible();
-  await expect.poll(() => pixelEvents(visit, 'PageView')).toHaveLength(OPENED_PAGE_COUNT);
-  expect(pixelEvents(visit, 'ViewContent')).toHaveLength(1);
+  await expect.poll(() => recordedPageCount(visit)).toBe(OPENED_PAGE_COUNT);
 });
 
 test('nothing records the visit before the visitor accepts', async ({ page }) => {
@@ -87,8 +70,10 @@ test('nothing records the visit before the visitor accepts', async ({ page }) =>
   await page.goto(KIT_PATH);
   await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
   await page.locator('[data-part="label-order-link"]').press('Enter');
-  await expect.poll(() => pixelEvents(visit, 'Contact')).toHaveLength(1);
   expect(visit.hosts.filter((host) => recorderHosts.has(host))).toEqual([]);
+  await noticeOf(page).getByRole('button', { name: copy.text.cookieAcceptLabel }).click();
+  await expect.poll(() => recorderText(visit)).toContain('$pageview');
+  expect(recorderText(visit)).not.toContain('whatsapp_clicked');
 });
 
 test('the details of the child reach no metric', async ({ page }) => {
@@ -108,10 +93,8 @@ test('the details of the child reach no metric', async ({ page }) => {
   await expect
     .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
     .toContain('$autocapture');
-  await expect
-    .poll(() => pixelEvents(visit, 'Contact'))
-    .toEqual([expect.objectContaining({ content_ids: [KIT_SLUG], location: 'label-order-link' })]);
-  const sent = `${recorderText(visit)}${JSON.stringify(visit.pixelCalls)}`;
+  const sent = recorderText(visit);
+  expect(sent).toContain(`"label":"${KIT_SLUG}","location":"label-order-link"`);
   for (const detail of ['Zuleica', CHILD_THEME, 'abacaxi']) {
     expect(sent).not.toContain(detail);
   }
@@ -125,12 +108,12 @@ test('the answer in another tab stops the recording and starts it again', async 
   await page.goto(PRIVACY_PATH);
   await expect.poll(() => recorderText(visit)).toContain('$pageview');
   await answerInNewTab(context, CookieChoice.REFUSED);
-  await expect.poll(() => visit.pixelCalls.at(-1)).toEqual(['consent', 'revoke']);
+  await expectHeardAnswer(page, CookieChoice.REFUSED);
   const link = page.getByRole('main').getByRole('link', { name: copy.text.whatsappWord });
   await link.click();
   expect(recorderText(visit)).not.toContain('whatsapp_clicked');
   await answerInNewTab(context, CookieChoice.ACCEPTED);
-  await expect.poll(() => visit.pixelCalls.at(-1)).toEqual(['consent', 'grant']);
+  await expectHeardAnswer(page, CookieChoice.ACCEPTED);
   await link.click();
   await expect.poll(() => recorderText(visit)).toContain('whatsapp_clicked');
 });
@@ -188,6 +171,10 @@ async function answerInNewTab(context: BrowserContext, choice: CookieChoice): Pr
   await tab.goto('/apple-touch-icon.png');
 }
 
+async function expectHeardAnswer(page: Page, choice: CookieChoice): Promise<void> {
+  await expect(page.locator('html')).toHaveAttribute('data-heard-answer', choice);
+}
+
 async function footerLines(page: Page): Promise<FooterLines> {
   await watchMetrics(page, CookieChoice.REFUSED);
   await page.goto('/');
@@ -202,6 +189,10 @@ async function footerLines(page: Page): Promise<FooterLines> {
 
 function noticeOf(page: Page): Locator {
   return page.getByRole('region', { name: copy.text.cookieNoticeTitle });
+}
+
+function recordedPageCount(visit: MetricsVisit): number {
+  return recorderText(visit).split('"event":"$pageview"').length - 1;
 }
 
 type FooterLines = { legal: Box; link: Box; shop: Box; tagline: Box };
