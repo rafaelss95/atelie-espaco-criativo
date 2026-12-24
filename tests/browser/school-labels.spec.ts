@@ -286,11 +286,11 @@ test('every section title takes a single line', async ({ page }) => {
   await expect.poll(() => wrappedTitles(titles)).toEqual([]);
 });
 
-test('the picture of a label opens in full', async ({ page }) => {
+test('the picture of a label opens inside the screen and Escape closes it', async ({ page }) => {
   await page.goto(KIT_PATH);
   await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
   const overlay = page.getByRole('dialog', { name: KIT_NAME });
-  await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
+  await expect(overlay.locator('[data-part="picture-frame"]')).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
   await expect(overlay).toBeHidden();
 });

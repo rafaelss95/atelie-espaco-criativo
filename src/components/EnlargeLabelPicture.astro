@@ -2,6 +2,7 @@
 import HeartIcon from '#components/HeartIcon.astro';
 import Overlay from '#components/Overlay.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
+import WholeLabelPicture from '#components/WholeLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
 import { SchoolLabelCategory } from '#source/school-label-category';
@@ -37,11 +38,7 @@ const isCropped =
     <span class="enlarge-label-picture-loading">
       <HeartIcon />
     </span>
-    <SchoolLabelPicture
-      isWhole
-      label={label}
-      sizes="(width > 60rem) 60rem, 100vw"
-    />
+    <WholeLabelPicture label={label} />
     <p class="enlarge-label-picture-note">
       {copy.text.illustrativePictureLabel}
     </p>
@@ -63,6 +60,15 @@ const isCropped =
   .enlarge-label-picture-frame {
     display: grid;
     position: relative;
+  }
+
+  .enlarge-label-picture-frame:has(:focus-visible)::after {
+    content: '';
+    inset: 0;
+    outline: 0.1875rem solid var(--color-accent);
+    outline-offset: -0.25rem;
+    pointer-events: none;
+    position: absolute;
   }
 
   .enlarge-label-picture-frame:not([data-loading])
@@ -90,12 +96,13 @@ const isCropped =
   .enlarge-label-picture-note {
     background: var(--label-tone-ink);
     border-radius: var(--radius-12);
-    bottom: var(--space-12);
+    bottom: calc(var(--space-12) + env(safe-area-inset-bottom));
     color: var(--color-fixed-white);
     font-size: var(--font-size-13);
     font-weight: 700;
     left: var(--space-12);
     padding: var(--space-2) var(--space-10);
+    pointer-events: none;
     position: absolute;
   }
 
