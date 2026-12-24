@@ -8,12 +8,12 @@ import {
   desktopViewport,
   narrowPhoneViewport,
   phoneViewport,
+  sidewaysPhoneViewport,
 } from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 1;
-const LABEL_COUNT = 9;
 const SMALLEST_GROWTH = 1.1;
-const kitPath = '/etiquetas/kit-basico';
+const KIT_PATH = '/etiquetas/kit-basico';
 const marks = ['P', 'M', 'G'];
 
 for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
@@ -29,7 +29,7 @@ for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
 }
 
 test('the labels wait for the order with the words of its fields', async ({ page }) => {
-  await page.goto(kitPath);
+  await page.goto(KIT_PATH);
   const desk = await openDesk(page);
   await expectLabels(desk, /^NomeTurma$/u);
   await expect(desk.getByText(copy.text.labelDeskNameHint)).toBeVisible();
@@ -38,7 +38,7 @@ test('the labels wait for the order with the words of its fields', async ({ page
 });
 
 test('the desk follows the order each time it opens', async ({ page }) => {
-  await page.goto(kitPath);
+  await page.goto(KIT_PATH);
   await fillOrder(page, { name: 'Ana', schoolClass: '', theme: 'Sereia' });
   const desk = await openDesk(page);
   await expectLabels(desk, /^Ana$/u);
@@ -52,7 +52,7 @@ test('the desk follows the order each time it opens', async ({ page }) => {
 });
 
 test('a name with marks of a page stays a text', async ({ page }) => {
-  await page.goto(kitPath);
+  await page.goto(KIT_PATH);
   await fillOrder(page, { name: '<b>Ana</b>', schoolClass: '' });
   const desk = await openDesk(page);
   await expectLabels(desk, /^<b>Ana<\/b>$/u);
@@ -63,7 +63,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto(kitPath);
+    await page.goto(KIT_PATH);
     await fillOrder(page, {
       name: 'Maria Eduarda Vasconcelos de Albuquerque',
       schoolClass: 'Educação Infantil Integral Tarde Turma B',
@@ -87,7 +87,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto(kitPath);
+    await page.goto(KIT_PATH);
     const desk = await openDesk(page);
     await settlePage(page);
     const frame = await boxOf(desk.locator('[data-part="label-desk-frame"]'));
@@ -119,8 +119,17 @@ for (const viewport of [desktopViewport, phoneViewport]) {
   });
 }
 
+test('a phone on its side keeps the picture beside its sizes', async ({ page }) => {
+  await page.setViewportSize(sidewaysPhoneViewport);
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  await desk.locator('[data-part="label-desk-size"]').last().click();
+  await settlePage(page);
+  await expect(desk.locator('[data-part="label-desk-frame"]')).toBeInViewport({ ratio: 0.6 });
+});
+
 test('a mark on the picture enlarges its size, and a second touch goes back', async ({ page }) => {
-  await page.goto(kitPath);
+  await page.goto(KIT_PATH);
   const desk = await openDesk(page);
   const size = desk.locator('[data-part="label-desk-size"][data-mark="M"]');
   const pin = desk.locator('[data-part="label-desk-pin"][data-mark="M"]');
@@ -132,7 +141,7 @@ test('a mark on the picture enlarges its size, and a second touch goes back', as
 });
 
 test('the desk opens whole again', async ({ page }) => {
-  await page.goto(kitPath);
+  await page.goto(KIT_PATH);
   const desk = await openDesk(page);
   await desk.locator('[data-part="label-desk-size"]').first().click();
   await page.keyboard.press('Escape');
@@ -143,7 +152,7 @@ test('the desk opens whole again', async ({ page }) => {
 });
 
 test('the keyboard keeps its place after the whole desk comes back', async ({ page }) => {
-  await page.goto(kitPath);
+  await page.goto(KIT_PATH);
   const desk = await openDesk(page);
   const size = desk.locator('[data-part="label-desk-size"][data-mark="G"]');
   await size.press('Enter');
@@ -156,7 +165,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto(kitPath);
+    await page.goto(KIT_PATH);
     const desk = await openDesk(page);
     await settlePage(page);
     await expectNoteInCorner(desk.locator('[data-part="picture-note"]'));
@@ -165,7 +174,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
 
 async function expectLabels(desk: Locator, text: RegExp): Promise<void> {
   const labels = desk.locator('[data-part="label-desk-name"]');
-  await expect(labels).toHaveText(Array.from({ length: LABEL_COUNT }, () => text));
+  await expect(labels).toHaveText(Array.from({ length: 9 }, () => text));
 }
 
 async function fillOrder(page: Page, { name, schoolClass, theme = '' }: Order): Promise<void> {
