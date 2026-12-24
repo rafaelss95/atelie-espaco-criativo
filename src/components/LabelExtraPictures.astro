@@ -59,9 +59,10 @@ const children = [
   }
 
   .label-extra-pictures-layer:not([data-layer='labels']) {
-    bottom: 0;
+    bottom: -3%;
     filter: var(--child-outline);
     position: absolute;
+    transform-origin: 50% 100%;
 
     @media (--screen-from-45) {
       width: 27.4%;
@@ -70,13 +71,26 @@ const children = [
     @media (--small-screen) {
       width: 28.4%;
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--extra-child-motion) var(--duration-550)
+        var(--child-delay) ease-out backwards;
+      transform: rotate(calc(var(--child-side) * var(--extra-child-lean, 0deg)))
+        scale(var(--extra-child-scale, 1));
+      transition: transform var(--duration-350) var(--ease-spring);
+      will-change: transform;
+    }
   }
 
   .label-extra-pictures-layer[data-layer='boy'] {
+    --child-delay: var(--duration-110);
+    --child-side: 1;
     left: 48.7%;
   }
 
   .label-extra-pictures-layer[data-layer='girl'] {
+    --child-delay: 0s;
+    --child-side: -1;
     right: 49%;
   }
 
@@ -85,5 +99,19 @@ const children = [
     filter: var(--cutout-filter);
     object-fit: cover;
     width: 100%;
+  }
+
+  @keyframes label-extra-pictures-hop {
+    0% {
+      transform: rotate(0deg) scale(1.05, 0.93);
+    }
+
+    40% {
+      transform: rotate(calc(var(--child-side) * 3deg)) scale(0.97, 1.06);
+    }
+
+    70% {
+      transform: rotate(0deg) scale(1.03, 0.97);
+    }
   }
 </style>

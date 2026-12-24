@@ -48,6 +48,8 @@ On a wide screen the top of the home page fits the first screen, down to the pro
 
 On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays beside the name, because the total comes far below. When the picture stands above the order, the extra opens a card of its own with the total and the order button.
 
+The parts of the extra that move under a finger keep a layer of their own at rest, with `will-change`. Safari repaints the whole card when a layer is born or dies at the tap, and the card flickers.
+
 The strike of a former price runs behind its digits, in a color that keeps them readable in both themes.
 
 The page fills the whole screen of a phone, from the notch to the home bar. A part fixed to an edge adds the safe area of that edge to its own room, and the gutters already add the sides.

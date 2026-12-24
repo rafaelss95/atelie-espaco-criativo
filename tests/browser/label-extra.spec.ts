@@ -11,7 +11,9 @@ import {
 } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxesOf, boxOf, centerOf, cursorAt, overlaps } from '#tests/browser/helpers/boxes';
+import { styleOf } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
+import { orderMessage } from '#tests/browser/helpers/order-message';
 import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
@@ -106,7 +108,7 @@ test('a tap leaves no film of the browser over the extra', async ({ page }) => {
   await expect(extraOf(page)).toHaveCSS('-webkit-tap-highlight-color', 'rgba(0, 0, 0, 0)');
 });
 
-test('a press never lifts a part of the extra to a layer that repaints its picture', async ({
+test('the parts of the extra that move have a layer before the tap, so nothing flickers', async ({
   page,
 }) => {
   await page.goto(STICKER_PATH);
@@ -115,12 +117,60 @@ test('a press never lifts a part of the extra to a layer that repaints its pictu
   await settle(page.getByRole('main'));
   await card.hover();
   await page.mouse.down();
-  expect(await movingProperties(card)).toEqual([]);
+  await expect
+    .poll(() => card.evaluate(movesIn))
+    .toContainEqual({ hasLayer: true, property: 'transform' });
+  expect(await card.evaluate(movesIn)).not.toContainEqual(
+    expect.objectContaining({ hasLayer: false }),
+  );
   await page.mouse.up();
   await expect(extraOf(page)).toBeChecked();
-  const moving = await movingProperties(card);
-  expect(moving.filter((property) => property !== 'stroke-dashoffset')).toEqual([]);
-  await expect(card.getByRole('img')).toHaveAttribute('decoding', 'sync');
+  expect(await card.evaluate(movesIn)).not.toContainEqual(
+    expect.objectContaining({ hasLayer: false }),
+  );
+  for (const picture of await card.locator('img').all()) {
+    await expect(picture).toHaveAttribute('decoding', 'sync');
+  }
+});
+
+test('the children hop and the box pops when the extra is picked @safari', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  await extraOf(page).check();
+  await expect(card.locator('[data-layer="girl"]')).toHaveCSS(
+    'animation-name',
+    'label-extra-pictures-hop',
+  );
+  await expect(card.locator('[data-part="label-extra-box"]')).toHaveCSS(
+    'animation-name',
+    'label-extra-pop',
+  );
+  await settle(card);
+  await extraOf(page).uncheck();
+  await expect(card.locator('[data-layer="girl"]')).toHaveCSS('animation-name', 'none');
+});
+
+test('the children lean and the ring shows under the mouse @mouse', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  await card.scrollIntoViewIfNeeded();
+  await settle(page.getByRole('main'));
+  const child = card.locator('[data-layer="girl"]');
+  const atRest = await styleOf(child, 'transform');
+  expect(await ringOpacity(card)).toBe('0');
+  await card.hover();
+  await settle(card);
+  expect(await styleOf(child, 'transform')).not.toBe(atRest);
+  expect(await ringOpacity(card)).toBe('1');
+});
+
+test('the extra stays still for a person who asks for less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  await extraOf(page).check();
+  expect(await card.evaluate(movesIn)).toEqual([]);
+  await expect(card.locator('[data-layer="girl"]')).toHaveCSS('transform', 'none');
 });
 
 test('the extra says its name, its price, and what it is', async ({ page }) => {
@@ -277,6 +327,20 @@ function extraOf(page: Page): Locator {
   return page.getByRole('checkbox', { name: copy.text.labelExtraAdd });
 }
 
+function movesIn(card: Element): Move[] {
+  return card.getAnimations({ subtree: true }).flatMap(({ effect }) => {
+    if (!(effect instanceof KeyframeEffect) || effect.target == null) {
+      return [];
+    }
+    const { willChange } = getComputedStyle(effect.target, effect.pseudoElement);
+    return ['opacity', 'transform'].flatMap((property) =>
+      effect.getKeyframes().some((frame) => property in frame)
+        ? [{ hasLayer: willChange.includes(property), property }]
+        : [],
+    );
+  });
+}
+
 function movingProperties(part: Locator): Promise<string[]> {
   return part.evaluate((element) =>
     element
@@ -285,6 +349,10 @@ function movingProperties(part: Locator): Promise<string[]> {
         animation instanceof CSSTransition ? [animation.transitionProperty] : [],
       ),
   );
+}
+
+function ringOpacity(card: Locator): Promise<string> {
+  return card.evaluate((element) => getComputedStyle(element, '::after').opacity);
 }
 
 function textBoxes(texts: ReadonlyArray<Element>): Box[] {
@@ -299,8 +367,4 @@ function totalOf(page: Page): Locator {
   return page.locator('[data-part="order-total"] [data-part="chosen-total"]');
 }
 
-async function orderMessage(page: Page): Promise<string> {
-  const link = page.locator('[data-part="label-order-link"]');
-  const address = new URL((await link.getAttribute('href')) ?? '');
-  return address.searchParams.get('text') ?? '';
-}
+type Move = { hasLayer: boolean; property: string };

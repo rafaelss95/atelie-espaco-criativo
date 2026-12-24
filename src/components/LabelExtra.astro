@@ -104,7 +104,12 @@ const extra = await activeLabelExtra();
     width: 1.625rem;
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: stroke-dashoffset var(--duration-250) var(--ease-out-soft);
+      animation: var(--extra-box-motion) var(--duration-350) ease-out;
+      transform: scale(var(--extra-box-scale, 1));
+      transition:
+        stroke-dashoffset var(--duration-250) var(--ease-out-soft),
+        transform var(--duration-250) var(--ease-spring);
+      will-change: transform;
     }
   }
 
@@ -187,12 +192,23 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra::after {
-    border: 0.125rem solid var(--extra-ring, transparent);
+    border: 0.125rem solid var(--extra-ring, var(--color-border-accent-soft));
     border-radius: inherit;
     content: '';
     inset: 0;
+    opacity: var(--extra-ring-opacity, 0);
     pointer-events: none;
     position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity var(--duration-250) var(--ease-out-soft);
+      will-change: opacity;
+    }
+  }
+
+  .label-extra:active {
+    --extra-box-scale: 0.85;
+    --extra-child-scale: 1.05, 0.93;
   }
 
   .label-extra:active:not(:has(:checked)) {
@@ -201,8 +217,11 @@ const extra = await activeLabelExtra();
 
   .label-extra:has(:checked) {
     --extra-box-background: var(--color-accent);
+    --extra-box-motion: label-extra-pop;
     --extra-check-offset: 0;
+    --extra-child-motion: label-extra-pictures-hop;
     --extra-ring: var(--color-accent);
+    --extra-ring-opacity: 1;
   }
 
   .label-extra:has(:focus-visible) {
@@ -210,9 +229,27 @@ const extra = await activeLabelExtra();
     outline-offset: -0.1875rem;
   }
 
+  .label-extra:hover:not(:active) {
+    @media (hover: hover) {
+      --extra-box-scale: 1.08;
+      --extra-child-lean: 6deg;
+      --extra-child-scale: 1.05;
+    }
+  }
+
   .label-extra:hover:not(:has(:checked)) {
     @media (hover: hover) {
-      --extra-ring: var(--color-border-accent-soft);
+      --extra-ring-opacity: 1;
+    }
+  }
+
+  @keyframes label-extra-pop {
+    0% {
+      transform: scale(0.85);
+    }
+
+    45% {
+      transform: scale(1.2);
     }
   }
 </style>
