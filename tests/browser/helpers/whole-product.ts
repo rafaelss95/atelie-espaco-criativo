@@ -8,11 +8,11 @@ const PHOTO_WIDTH_IN_PIXELS = 1122;
 const WHOLE_IN_PERCENT = 100;
 export const products = [
   {
-    area: { bottom: 956, left: 278, right: 880, top: 348 },
+    area: { bottom: 882, left: 333, right: 830, top: 383 },
     name: 'Adesivo vinil',
     slug: 'adesivo-de-vinil',
   },
-  { area: { bottom: 1027, left: 302, right: 814, top: 75 }, name: 'Chaveiro', slug: 'chaveiro' },
+  { area: { bottom: 989, left: 325, right: 791, top: 121 }, name: 'Chaveiro', slug: 'chaveiro' },
 ];
 
 export async function expectWholeProduct(place: Locator, area: ProductArea): Promise<void> {
