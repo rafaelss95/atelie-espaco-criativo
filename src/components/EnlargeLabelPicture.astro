@@ -7,7 +7,6 @@ import WholeLabelPicture from '#components/WholeLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
 import { SchoolLabelCategory } from '#source/school-label-category';
-import { hasCutoutPicture } from '#source/school-label-picture';
 
 type Properties = { label: SchoolLabel };
 
@@ -20,7 +19,6 @@ const { label } = Astro.props as Properties;
   aria-label={label.name}
   class="enlarge-label-picture"
   data-category={label.category}
-  data-cutout={hasCutoutPicture(label) ? '' : undefined}
   data-overlay={overlayId}
   data-part="overlay-open"
   data-tooltip={copy.text.enlargePictureLabel}
@@ -44,12 +42,13 @@ const { label } = Astro.props as Properties;
 </Overlay>
 <style>
   .enlarge-label-picture {
+    background: var(--label-tone-soft);
     border: 0;
     cursor: zoom-in;
     display: block;
     isolation: isolate;
     overflow: hidden;
-    padding: 0 0 var(--picture-strip, 0);
+    padding: 0;
     transition: opacity var(--duration-200) ease;
     width: 100%;
   }
@@ -114,19 +113,11 @@ const { label } = Astro.props as Properties;
     position: absolute;
   }
 
-  .enlarge-label-picture:not([data-cutout]) {
-    background: var(--label-tone-soft);
-  }
-
   .enlarge-label-picture[data-category='kit'] {
     @media (--large-screen) {
       inset: 0;
       position: absolute;
     }
-  }
-
-  .enlarge-label-picture[data-cutout] {
-    background: var(--color-surface);
   }
 
   @keyframes enlarge-label-picture-beat {

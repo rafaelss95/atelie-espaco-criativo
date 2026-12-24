@@ -3,7 +3,6 @@ import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
 import PortraitSource from '#components/PortraitSource.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import { hasCutoutPicture } from '#source/school-label-picture';
 
 type Properties = {
   isFirst?: boolean;
@@ -22,7 +21,6 @@ const {
   label,
   sizes,
 } = Astro.props as Properties;
-const hasCutout = hasCutoutPicture(label);
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
 
@@ -55,7 +53,6 @@ type PictureModule = { default: ImageMetadata };
     <Image
       alt={label.pictureAlt}
       class="school-label-picture"
-      data-cutout={hasCutout ? '' : undefined}
       data-part="school-label-picture"
       data-picture={label.pictureName}
       format="webp"
@@ -70,7 +67,9 @@ type PictureModule = { default: ImageMetadata };
 <style>
   .school-label-picture {
     display: block;
+    filter: var(--photo-filter);
     height: 100%;
+    object-fit: cover;
     transform: scale(var(--label-picture-scale));
     width: 100%;
 
@@ -79,14 +78,8 @@ type PictureModule = { default: ImageMetadata };
     }
   }
 
-  .school-label-picture:not([data-cutout]) {
-    filter: var(--photo-filter);
-    object-fit: cover;
-  }
-
-  .school-label-picture[data-cutout] {
-    filter: var(--cutout-filter);
-    object-fit: contain;
+  .school-label-picture[data-picture='keychain'] {
+    object-position: 50% 25%;
   }
 
   .school-label-picture[data-picture='mixed-sheet'] {

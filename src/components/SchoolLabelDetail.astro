@@ -241,15 +241,15 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     [data-category='kit'],
     [data-category='sheet']
   ) {
-    flex: 1;
-
     @media (--screen-from-60) {
+      flex: 1;
       min-height: 20rem;
     }
+  }
 
+  .school-label-detail-picture:not([data-category='kit']) {
     @media (--screen-up-to-60) {
-      --picture-strip: var(--space-32);
-      min-height: calc(min(62vw, 22rem) + var(--picture-strip));
+      aspect-ratio: 1199 / 1312;
     }
   }
 
@@ -267,10 +267,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
     @media (--screen-60-to-80) {
       padding-bottom: calc(100% + var(--paper-square) + 0.125rem);
-    }
-
-    @media (--screen-up-to-60) {
-      aspect-ratio: 1199 / 1312;
     }
   }
 

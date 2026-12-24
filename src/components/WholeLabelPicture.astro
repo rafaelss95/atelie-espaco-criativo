@@ -3,7 +3,6 @@ import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
 import PortraitSource from '#components/PortraitSource.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import { hasCutoutPicture } from '#source/school-label-picture';
 
 type Properties = { label: SchoolLabel };
 
@@ -18,11 +17,7 @@ const picture =
 
 type PictureModule = { default: ImageMetadata };
 ---
-<div
-  class="whole-label-picture"
-  data-cutout={hasCutoutPicture(label) ? '' : undefined}
-  data-part="picture-view"
->
+<div class="whole-label-picture" data-part="picture-view">
   {picture != null && (
     <picture>
       <PortraitSource
@@ -69,6 +64,7 @@ type PictureModule = { default: ImageMetadata };
 
   .whole-label-picture-photo {
     display: block;
+    filter: var(--photo-filter);
 
     @media (--beyond-upright-phone) {
       height: auto;
@@ -87,19 +83,11 @@ type PictureModule = { default: ImageMetadata };
     object-position: 38% 50%;
   }
 
+  .whole-label-picture-photo[data-picture='vinyl-sticker'] {
+    object-position: 54% 50%;
+  }
+
   .whole-label-picture:focus-visible {
     outline: none;
-  }
-
-  .whole-label-picture:not([data-cutout]) .whole-label-picture-photo {
-    filter: var(--photo-filter);
-  }
-
-  .whole-label-picture[data-cutout] {
-    background: var(--color-surface);
-  }
-
-  .whole-label-picture[data-cutout] .whole-label-picture-photo {
-    filter: var(--cutout-filter);
   }
 </style>

@@ -5,7 +5,6 @@ import { boxOf } from '#tests/browser/helpers/boxes';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
-import { ThemeName, tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
   laptopViewport,
@@ -13,15 +12,12 @@ import {
   phoneViewport,
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
+import { expectWholeProduct, products } from '#tests/browser/helpers/whole-product';
 
 const CARD_BORDERS_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const MIDDLE_IN_PIXELS = 3;
 const TALLEST_NOTES_IN_PIXELS = 130;
-const cutouts = [
-  { pictureName: 'keychain', slug: 'chaveiro' },
-  { pictureName: 'vinyl-sticker', slug: 'adesivo-de-vinil' },
-];
 const labels = [
   { name: 'Kit Maternal', slug: 'kit-maternal' },
   { name: 'Adesivo vinil', slug: 'adesivo-de-vinil' },
@@ -181,43 +177,20 @@ test('the notice of a sheet has no card of its own and the notes keep their size
   await expect(notice).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
-for (const { pictureName, slug } of cutouts) {
-  for (const viewport of [narrowPhoneViewport, phoneViewport, tabletViewport]) {
-    test(`the note of ${slug} stays below its cutout at ${String(viewport.width)} pixels`, async ({
+for (const { area, slug } of products) {
+  for (const viewport of [
+    narrowPhoneViewport,
+    phoneViewport,
+    tabletViewport,
+    laptopViewport,
+    desktopViewport,
+  ]) {
+    test(`the page of ${slug} shows the whole product at ${String(viewport.width)} pixels`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport);
       await page.goto(`/etiquetas/${slug}`);
-      const note = await boxOf(noteOf(page));
-      const picture = await boxOf(page.locator(`[data-picture="${pictureName}"]`).first());
-      expect(picture.y + picture.height - note.y).toBeLessThanOrEqual(EDGE_IN_PIXELS);
-    });
-  }
-
-  test(`the cutout of ${slug} is never cropped`, async ({ page }) => {
-    for (const path of ['/', `/etiquetas/${slug}`]) {
-      await page.goto(path);
-      const picture = page.locator(`[data-picture="${pictureName}"]`).first();
-      await expect(picture, path).toHaveCSS('object-fit', 'contain');
-    }
-  });
-
-  for (const theme of Object.values(ThemeName)) {
-    test(`the color of the card runs behind the cutout of ${slug} in the ${theme} theme`, async ({
-      page,
-    }) => {
-      await page.emulateMedia({ colorScheme: theme });
-      for (const path of ['/', `/etiquetas/${slug}`]) {
-        await page.goto(path);
-        const surface = await tokenColor(page, '--color-surface');
-        const backdrops = page
-          .locator('[data-cutout]')
-          .filter({ has: page.locator(`[data-picture="${pictureName}"]`) });
-        await expect(backdrops).not.toHaveCount(0);
-        for (const backdrop of await backdrops.all()) {
-          await expect(backdrop, path).toHaveCSS('background-color', surface);
-        }
-      }
+      await expectWholeProduct(page.locator('[data-part="label-contents"]'), area);
     });
   }
 }
