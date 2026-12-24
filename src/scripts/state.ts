@@ -1,12 +1,7 @@
 import { requiredPart } from '#scripts/elements';
 
 export function createPageState(): PageState {
-  return {
-    isFaqMoving: false,
-    isFooterHeld: false,
-    isHeaderNavigationScrolling: false,
-    tooltipHost: null,
-  };
+  return { isFaqMoving: false, isFooterHeld: false, tooltipHost: null };
 }
 
 export function pageElements(): PageElements {
@@ -17,9 +12,4 @@ export type Page = { elements: PageElements; signal: AbortSignal; state: PageSta
 
 type PageElements = { pageTooltip: HTMLElement };
 
-type PageState = {
-  isFaqMoving: boolean;
-  isFooterHeld: boolean;
-  isHeaderNavigationScrolling: boolean;
-  tooltipHost: HTMLElement | null;
-};
+type PageState = { isFaqMoving: boolean; isFooterHeld: boolean; tooltipHost: HTMLElement | null };

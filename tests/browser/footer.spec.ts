@@ -16,6 +16,7 @@ const EDGE_TOLERANCE_IN_PIXELS = 2;
 const FLOATING_GAP_IN_PIXELS = 1;
 const HALF = 0.5;
 const KIT_PATH = '/etiquetas/kit-basico';
+const SMALL_STEP_IN_PIXELS = 8;
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const tallScreen = { height: 1400, width: desktopViewport.width };
 const footerTexts = [
@@ -87,6 +88,47 @@ for (const path of ['/', '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) 
   });
 }
 
+for (const path of ['/', KIT_PATH]) {
+  test(`the end of ${path} stays still when the shopper keeps pushing`, async ({ page }) => {
+    await page.goto(path);
+    await scrollToEnd(page);
+    const main = page.getByRole('main');
+    const content = main.locator('> section').last();
+    const { y: top } = await boxOf(content);
+    await main.press('End');
+    await expect.poll(() => roomToScroll(page)).toBeLessThanOrEqual(EDGE_TOLERANCE_IN_PIXELS);
+    const { y: pushedTop } = await boxOf(content);
+    expect(Math.abs(pushedTop - top)).toBeLessThanOrEqual(EDGE_TOLERANCE_IN_PIXELS);
+  });
+}
+
+test('the page does not bounce past its ends @safari', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  for (const scroller of [page.locator('html'), page.getByRole('main')]) {
+    await expect(scroller).toHaveCSS('overscroll-behavior-y', 'none');
+  }
+});
+
+test('the footer stays when the page steps back a little from its end @mouse', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  await scrollToEnd(page);
+  await page.getByRole('main').hover();
+  await page.mouse.wheel(0, -SMALL_STEP_IN_PIXELS);
+  await expect
+    .poll(() => roomToScroll(page))
+    .toBeGreaterThanOrEqual(SMALL_STEP_IN_PIXELS - EDGE_TOLERANCE_IN_PIXELS);
+  await expect(page.getByRole('contentinfo')).toHaveAttribute('data-in');
+});
+
+test('the footer comes after the order button on a page taller than the screen', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(KIT_PATH);
+  await scrollToEnd(page);
+  await expectOrderInSight(page);
+});
+
 test('a page that fits only without the footer opens with its order button in sight', async ({
   page,
 }) => {
@@ -146,6 +188,15 @@ async function openWithoutRoomForFooter(page: Page): Promise<void> {
   await page.setViewportSize({ height, width: tallScreen.width });
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
+}
+
+function roomToScroll(page: Page): Promise<number> {
+  return page
+    .getByRole('main')
+    .evaluate(
+      (element) =>
+        element.scrollHeight - element.getBoundingClientRect().height - element.scrollTop,
+    );
 }
 
 type FooterBoxes = { handle: Box; message: Box };

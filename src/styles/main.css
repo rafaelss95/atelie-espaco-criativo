@@ -62,6 +62,7 @@ html {
   height: 100dvh;
   line-height: var(--line-height-relaxed);
   overflow: hidden;
+  overscroll-behavior: auto none;
 }
 
 input {
@@ -74,26 +75,31 @@ input:not([type='radio']) {
 }
 
 main {
-  inset: var(--header-height) 0 max(0rem, var(--float-lift) - var(--footer-room));
+  --main-room: calc(var(--main-tail, calc(var(--scroll-tail-adjust) + var(--space-14))) - var(--main-lift));
+  inset: var(--header-height) 0 var(--main-lift);
   overflow: hidden auto;
+  overscroll-behavior: auto none;
   position: fixed;
   scroll-padding-top: calc(var(--header-height) + var(--space-12));
 
   @media (--screen-45-to-60) {
-    padding: 0 max(var(--main-gutter), var(--space-68)) var(--main-tail, calc(var(--scroll-tail-adjust) + var(--space-14))) var(--main-gutter);
+    padding: 0 max(var(--main-gutter), var(--space-68)) var(--main-room) var(--main-gutter);
   }
 
   @media (--screen-from-60) {
-    padding: 0 max(var(--main-gutter), var(--space-68)) var(--footer-room) var(--main-gutter);
+    padding: 0 max(var(--main-gutter), var(--space-68)) calc(var(--footer-room) - var(--main-lift)) var(--main-gutter);
   }
 
   @media (--small-screen) {
-    padding: 0 var(--main-gutter) var(--main-tail, calc(var(--scroll-tail-adjust) + var(--space-14)));
+    padding: 0 var(--main-gutter) var(--main-room);
+  }
+
+  @media (hover: hover) {
+    --main-lift: var(--float-lift);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
-    transition: bottom var(--duration-450) var(--ease-spring);
   }
 }
 

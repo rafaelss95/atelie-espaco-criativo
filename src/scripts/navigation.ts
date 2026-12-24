@@ -11,8 +11,7 @@ const SCROLL_SPY_SLACK_IN_PIXELS = 4;
 const SCROLL_TARGET_STORAGE_KEY = 'scroll-target';
 const START_PART = 'start';
 
-export function startNavigation(page: Page): void {
-  const { signal } = page;
+export function startNavigation({ signal }: Page): void {
   const menuToggle = findPart('menu-toggle', HTMLButtonElement);
   menuToggle?.addEventListener(
     'click',
@@ -27,7 +26,7 @@ export function startNavigation(page: Page): void {
       if (shouldCloseMenu(event.target)) {
         setMenu(false);
       }
-      scrollToLinkedPart(page, event);
+      scrollToLinkedPart(event);
     },
     { signal },
   );
@@ -91,8 +90,7 @@ function scrollToHash(signal: AbortSignal): void {
   }
 }
 
-function scrollToLinkedPart(page: Page, event: MouseEvent): void {
-  const { state } = page;
+function scrollToLinkedPart(event: MouseEvent): void {
   const link =
     event.target instanceof Element ? event.target.closest<HTMLElement>('[data-scroll]') : null;
   const name = link?.dataset.scroll ?? '';
@@ -105,7 +103,6 @@ function scrollToLinkedPart(page: Page, event: MouseEvent): void {
     return;
   }
   event.preventDefault();
-  state.isHeaderNavigationScrolling = true;
   scrollMainToPart(name, 'smooth');
   requestAnimationFrame(updateScrollSpy);
 }

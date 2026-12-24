@@ -3,7 +3,7 @@ import { findPart, findParts, pixelLength, restartAnimation } from '#scripts/ele
 
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
 const FALLBACK_ROOT_FONT_SIZE_IN_PIXELS = 16;
-const FOOTER_REVEAL_DISTANCE_IN_PIXELS = 1;
+const FOOTER_LEAVE_DISTANCE_IN_PIXELS = 16;
 const FOOTER_SCROLL_GAP_IN_PIXELS = 72;
 const SCROLL_END_TOLERANCE_IN_PIXELS = 1;
 
@@ -26,13 +26,6 @@ export function startFloats(page: Page): void {
     }
   };
   main?.addEventListener('scroll', syncToTop, { passive: true, signal });
-  main?.addEventListener(
-    'scrollend',
-    () => {
-      state.isHeaderNavigationScrolling = false;
-    },
-    { passive: true, signal },
-  );
   globalThis.addEventListener('resize', place, { signal });
   watchContentSize(page, main, place);
   showPresses(signal);
@@ -58,6 +51,7 @@ function placeFloats(page: Page, isFooterAlreadyShown: boolean): boolean {
     return isFooterAlreadyShown;
   }
   const footerHeight = footer.offsetHeight;
+  root.style.setProperty('--footer-room', remLength(footerHeight));
   root.style.setProperty(
     '--scroll-tail-adjust',
     remLength(footerHeight + FOOTER_SCROLL_GAP_IN_PIXELS),
@@ -65,47 +59,13 @@ function placeFloats(page: Page, isFooterAlreadyShown: boolean): boolean {
   if (page.state.isFooterHeld) {
     return isFooterAlreadyShown;
   }
-  const room = footerRoom(main, footerHeight);
-  root.style.setProperty('--footer-room', remLength(room));
-  let isShown = footerShown(main, isFooterAlreadyShown, footerHeight - room);
+  const distance = main.scrollHeight - main.clientHeight - main.scrollTop;
+  const isAtEnd = distance <= SCROLL_END_TOLERANCE_IN_PIXELS;
+  const isShown = isAtEnd || (isFooterAlreadyShown && distance <= FOOTER_LEAVE_DISTANCE_IN_PIXELS);
   footer.toggleAttribute('data-in', isShown);
   root.style.setProperty('--float-lift', remLength(isShown ? footerHeight : 0));
-  const maximumScroll = Math.max(0, main.scrollHeight - main.clientHeight);
-  const isAtEnd = maximumScroll - main.scrollTop <= FOOTER_REVEAL_DISTANCE_IN_PIXELS;
-  if (room === 0 && isAtEnd && !page.state.isHeaderNavigationScrolling) {
-    main.scrollTop = Math.max(main.scrollTop, maximumScroll);
-    isShown = true;
-    footer.toggleAttribute('data-in', true);
-    root.style.setProperty('--float-lift', remLength(footerHeight));
-  }
-  main.toggleAttribute(
-    'data-scroll-end',
-    main.scrollTop >= maximumScroll - SCROLL_END_TOLERANCE_IN_PIXELS,
-  );
+  main.toggleAttribute('data-scroll-end', isAtEnd);
   return isShown;
-}
-
-function footerRoom(main: HTMLElement, footerHeight: number): number {
-  const content = main.lastElementChild;
-  if (!(content instanceof HTMLElement)) {
-    return 0;
-  }
-  const { innerHeight } = globalThis;
-  const end = main.offsetTop + content.offsetTop + content.offsetHeight;
-  const fitsOnlyWithoutFooter = end <= innerHeight && end + footerHeight > innerHeight;
-  return fitsOnlyWithoutFooter ? footerHeight : 0;
-}
-
-function footerShown(main: HTMLElement, isAlreadyShown: boolean, liftHeight: number): boolean {
-  const maximumScroll = Math.max(0, main.scrollHeight - main.clientHeight);
-  const distance = maximumScroll - main.scrollTop;
-  if (
-    maximumScroll <= FOOTER_REVEAL_DISTANCE_IN_PIXELS ||
-    distance <= FOOTER_REVEAL_DISTANCE_IN_PIXELS
-  ) {
-    return true;
-  }
-  return isAlreadyShown && distance <= liftHeight;
 }
 
 function remLength(pixels: number): string {
