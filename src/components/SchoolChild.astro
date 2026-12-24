@@ -46,7 +46,7 @@ const { child } = Astro.props as Properties;
 
     @media (prefers-reduced-motion: no-preference) {
       animation: school-child-enter var(--duration-1800) var(--child-delay)
-        cubic-bezier(0.2, 1.12, 0.36, 1) var(--child-state) both;
+        cubic-bezier(0.2, 1.12, 0.36, 1) var(--scene-state) both;
     }
   }
 
@@ -57,7 +57,7 @@ const { child } = Astro.props as Properties;
 
     @media (prefers-reduced-motion: no-preference) {
       animation: school-child-breathe var(--breath-duration) ease-in-out
-        infinite alternate var(--child-state);
+        infinite alternate var(--scene-state);
     }
   }
 

@@ -116,6 +116,10 @@
   }
 }
 
+[data-resting] {
+  --scene-state: paused;
+}
+
 [data-reveal-item] {
   @media (prefers-reduced-motion: no-preference) {
     transition: transform var(--duration-950) var(--ease-out-soft) var(--reveal-delay);

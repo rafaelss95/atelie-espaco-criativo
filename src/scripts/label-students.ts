@@ -2,10 +2,9 @@ import type { SchoolChild } from '#scripts/child';
 import type { Range } from '#scripts/child-poses';
 import type { SceneManner } from '#scripts/child-scene';
 import type { Page } from '#scripts/state';
-import { gestures } from '#scripts/child-gestures';
 import { playScene, whileMotionIsWelcome } from '#scripts/child-scene';
 import { findPart } from '#scripts/elements';
-import { cheer, waveHand } from '#scripts/label-student-gestures';
+import { cheer, studentGestures } from '#scripts/label-student-gestures';
 
 const cheerPauses = {
   left: { high: 0, low: 0 },
@@ -13,7 +12,7 @@ const cheerPauses = {
 } as const satisfies Record<string, Range>;
 const manner: SceneManner = {
   gesturePause: { high: 2000, low: 500 },
-  gestures: { ...gestures, wave: waveHand },
+  gestures: studentGestures,
   isGreeting: true,
   leanInRadians: 0,
   startPause: { high: 700, low: 300 },

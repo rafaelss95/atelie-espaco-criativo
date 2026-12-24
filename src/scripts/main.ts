@@ -15,6 +15,7 @@ import { startOrderBar } from '#scripts/order-bar';
 import { startOrderLinks } from '#scripts/order-text';
 import { startOverlays } from '#scripts/overlays';
 import { startProcess } from '#scripts/process';
+import { startRest } from '#scripts/rest';
 import { returnToPlace } from '#scripts/return';
 import { startReveal } from '#scripts/reveal';
 import { startTheme } from '#scripts/theme';
@@ -49,6 +50,7 @@ function startPage(signal: AbortSignal): void {
     startTheme,
     startNavigation,
     startReveal,
+    startRest,
     startChildren,
     startProcess,
     startOrderBar,

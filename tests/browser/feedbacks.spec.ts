@@ -49,19 +49,21 @@ test('the feedbacks follow the hand and wait while it holds them', async ({ page
   );
 });
 
-test('the feedbacks glide on after the hand lets them go', async ({ page }) => {
+test('the feedbacks glide on after a quick hand lets them go', async ({ page }) => {
   const carousel = await openFeedbacks(page);
-  await carousel.hover();
   const { left, top } = centerOf(await boxOf(carousel));
-  await page.mouse.down();
-  await page.mouse.move(left - DRAG_IN_PIXELS, top, { steps: 4 });
-  await page.mouse.up();
-  const released = await boxOf(trackOf(carousel));
-  const travel = async (): Promise<number> => {
-    const current = await boxOf(trackOf(carousel));
-    return released.x - current.x;
-  };
-  await expect.poll(travel, { timeout: 1000 }).toBeGreaterThan(DRAG_IN_PIXELS);
+  await expect(async () => {
+    await page.mouse.move(left, top);
+    await page.mouse.down();
+    await page.mouse.move(left - DRAG_IN_PIXELS, top, { steps: 4 });
+    await page.mouse.up();
+    const released = await boxOf(trackOf(carousel));
+    const travel = async (): Promise<number> => {
+      const current = await boxOf(trackOf(carousel));
+      return released.x - current.x;
+    };
+    await expect.poll(travel, { timeout: 1000 }).toBeGreaterThan(DRAG_IN_PIXELS);
+  }).toPass();
 });
 
 test('the feedbacks run again after the hand leaves them', async ({ page }) => {

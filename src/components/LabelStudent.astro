@@ -6,17 +6,9 @@ import { SchoolChildName } from '#source/school-child-name';
 type LabelStudentProperties = { child: SchoolChildName };
 
 const { child } = Astro.props as LabelStudentProperties;
-const { arms, backLayers, frontLayer } = {
-  [SchoolChildName.BOY]: {
-    arms: ['right-arm'],
-    backLayers: [],
-    frontLayer: 'head',
-  },
-  [SchoolChildName.GIRL]: {
-    arms: ['left-arm', 'right-arm'],
-    backLayers: ['head'],
-    frontLayer: 'face',
-  },
+const { backLayers, frontLayer } = {
+  [SchoolChildName.BOY]: { backLayers: [], frontLayer: 'head' },
+  [SchoolChildName.GIRL]: { backLayers: ['head'], frontLayer: 'face' },
 }[child];
 ---
 <span class="label-student" data-child={child} data-part="school-child">
@@ -35,20 +27,18 @@ const { arms, backLayers, frontLayer } = {
               layer={layer}
             />
           ))}
-          {arms.map((arm) => (
-            <LabelStudentLayer
-              child={child}
-              isOutline={isOutline}
-              layer="arm"
-              pose={arm}
-            />
-          ))}
           <LabelStudentLayer child={child} isOutline={isOutline} layer="body" />
           <LabelStudentHead
             child={child}
             hasEyes={!isOutline}
             isOutline={isOutline}
             layer={frontLayer}
+          />
+          <LabelStudentLayer
+            child={child}
+            isOutline={isOutline}
+            layer="arm"
+            pose="arm"
           />
         </span>
       ))}
@@ -62,11 +52,11 @@ const { arms, backLayers, frontLayer } = {
     transform-origin: 50% 100%;
 
     @media (--screen-from-45) {
-      width: 27.4%;
+      width: calc(26% * var(--child-size));
     }
 
     @media (--small-screen) {
-      width: 28.4%;
+      width: calc(28.4% * var(--child-size));
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -98,13 +88,15 @@ const { arms, backLayers, frontLayer } = {
 
   .label-student[data-child='boy'] {
     --child-side: 1;
-    aspect-ratio: 441 / 575;
-    left: 48.7%;
+    --child-size: 0.92;
+    aspect-ratio: 961 / 1383;
+    left: 49.4%;
   }
 
   .label-student[data-child='girl'] {
     --child-side: -1;
-    aspect-ratio: 443 / 585;
-    right: 49%;
+    --child-size: 1.05;
+    aspect-ratio: 965 / 1230;
+    right: 48%;
   }
 </style>

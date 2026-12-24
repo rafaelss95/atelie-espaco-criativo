@@ -71,7 +71,8 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: school-doodles-twirl var(--duration-3400) ease-in-out infinite;
+      animation: school-doodles-twirl var(--duration-3400) ease-in-out infinite
+        var(--scene-state);
     }
   }
 
@@ -97,7 +98,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       animation: school-doodles-fly var(--duration-9000) var(--duration-2400)
-        linear infinite both;
+        linear infinite both var(--scene-state);
     }
   }
 
@@ -123,7 +124,8 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: school-doodles-blink var(--duration-1300) ease-in-out infinite;
+      animation: school-doodles-blink var(--duration-1300) ease-in-out infinite
+        var(--scene-state);
     }
   }
 
@@ -150,7 +152,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       animation: school-doodles-blink var(--duration-1300) var(--duration-400)
-        ease-in-out infinite;
+        ease-in-out infinite var(--scene-state);
     }
   }
 
@@ -175,7 +177,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       animation: school-doodles-twirl var(--duration-2600) var(--duration-500)
-        ease-in-out infinite;
+        ease-in-out infinite var(--scene-state);
     }
   }
 

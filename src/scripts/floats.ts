@@ -36,16 +36,20 @@ export function startFloats(page: Page): void {
   syncToTop();
 }
 
+function heightOf(name: string): number {
+  return findPart(name, HTMLElement)?.offsetHeight ?? 0;
+}
+
 function placeFloats({ state }: Page): void {
   const root = document.documentElement;
-  const header = findPart('header', HTMLElement);
   const footer = findPart('footer', HTMLElement);
   const main = document.querySelector('main');
-  root.style.setProperty('--header-height', `${String(header?.offsetHeight ?? 0)}px`);
+  const headerHeight = heightOf('header');
+  const footerHeight = heightOf('footer');
+  root.style.setProperty('--header-height', `${String(headerHeight)}px`);
   if (footer == null || main == null) {
     return;
   }
-  const footerHeight = footer.offsetHeight;
   root.style.setProperty('--footer-room', `${String(footerHeight)}px`);
   root.style.setProperty(
     '--scroll-tail-adjust',
@@ -60,7 +64,6 @@ function placeFloats({ state }: Page): void {
   const isShown = isAtEnd || (isNearEnd && Object.hasOwn(footer.dataset, 'in'));
   footer.toggleAttribute('data-in', isShown);
   root.style.setProperty('--float-lift', `${String(isShown ? footerHeight : 0)}px`);
-  main.toggleAttribute('data-scroll-end', isAtEnd);
 }
 
 function watchContentSize({ signal }: Page, main: HTMLElement | null, place: () => void): void {
