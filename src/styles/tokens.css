@@ -125,6 +125,7 @@
   --radius-about-photo: calc(var(--radius-card) - 0.25rem);
   --radius-card: 1.5rem;
   --reveal-delay: 0ms;
+  --scene-state: running;
   --scroll-tail-adjust: 0rem;
   --section-space: var(--space-48);
   --title-letter-blue: #7cc8de;
