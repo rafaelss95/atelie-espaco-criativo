@@ -5,6 +5,7 @@ import { copy } from '#source/copy';
 import { boxesOf, boxOf, expectAsWideAsPage } from '#tests/browser/helpers/boxes';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import { desktopViewport } from '#tests/browser/helpers/viewports';
+import { expectWholeProduct, products } from '#tests/browser/helpers/whole-product';
 
 const BAND_SHARE = 0.95;
 const EDGE_IN_PIXELS = 2;
@@ -57,6 +58,15 @@ for (const viewport of [phoneViewports, computerViewports].flat()) {
     }
     await expectAsWideAsPage(call, call);
   });
+
+  test(`the cards show the whole sticker and the whole keychain at ${String(
+    viewport.width,
+  )} pixels`, async ({ page }) => {
+    const cards = await openCards(page, viewport);
+    for (const { area, name } of products) {
+      await expectWholeProduct(cards.filter({ hasText: name }), area);
+    }
+  });
 }
 
 for (const viewport of phoneViewports) {
@@ -76,25 +86,13 @@ for (const viewport of phoneViewports) {
 }
 
 for (const viewport of [...phoneViewports, desktopViewport]) {
-  test(`the note of a cutout stays below it at ${String(viewport.width)} pixels`, async ({
+  test(`a line in the color of the card splits the photo from the text at ${String(viewport.width)} pixels`, async ({
     page,
   }) => {
     const cards = await openCards(page, viewport);
-    const cutouts = cards.filter({ has: page.locator('[data-cutout]') });
-    await expect(cutouts).not.toHaveCount(0);
-    for (const card of await cutouts.all()) {
-      const { note, picture } = await noteOf(card);
-      expect(picture.y + picture.height).toBeLessThanOrEqual(note.y);
-    }
-  });
-
-  test(`a line in the color of the card splits a cutout from its text at ${String(viewport.width)} pixels`, async ({
-    page,
-  }) => {
-    const cards = await openCards(page, viewport);
-    const cutouts = cards.filter({ has: page.locator('[data-cutout]') });
-    for (const card of await cutouts.all()) {
-      const picture = await boxOf(card.locator('[data-cutout]').first());
+    for (const { name } of products) {
+      const card = cards.filter({ hasText: name });
+      const picture = await boxOf(card.locator('[data-part="school-label-picture"]'));
       const text = await boxOf(card.locator('[data-part="label-copy"]'));
       expect(Math.round(text.x - picture.x - picture.width)).toBe(LINE_IN_PIXELS);
     }

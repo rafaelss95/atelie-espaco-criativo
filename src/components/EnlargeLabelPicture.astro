@@ -8,7 +8,6 @@ import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { comesInOneSize } from '#source/school-label-count';
-import { hasCutoutPicture } from '#source/school-label-picture';
 
 type Properties = { label: SchoolLabel };
 
@@ -23,7 +22,6 @@ const isCropped =
   aria-label={label.name}
   class="enlarge-label-picture"
   data-category={label.category}
-  data-cutout={hasCutoutPicture(label) ? '' : undefined}
   data-overlay={overlayId}
   data-part="overlay-open"
   data-tooltip={copy.text.enlargePictureLabel}
@@ -47,12 +45,13 @@ const isCropped =
 </Overlay>
 <style>
   .enlarge-label-picture {
+    background: var(--label-tone-soft);
     border: 0;
     cursor: zoom-in;
     display: block;
     isolation: isolate;
     overflow: hidden;
-    padding: 0 0 var(--picture-strip, 0);
+    padding: 0;
     transition: opacity var(--duration-200) ease;
     width: 100%;
   }
@@ -115,14 +114,6 @@ const isCropped =
   .enlarge-label-picture:not([data-category='kit']) {
     inset: 0;
     position: absolute;
-  }
-
-  .enlarge-label-picture:not([data-cutout]) {
-    background: var(--label-tone-soft);
-  }
-
-  .enlarge-label-picture[data-cutout] {
-    background: var(--color-surface);
   }
 
   @keyframes enlarge-label-picture-beat {

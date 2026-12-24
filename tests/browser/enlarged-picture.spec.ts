@@ -10,9 +10,11 @@ import {
   phoneViewport,
   sidewaysPhoneViewport,
 } from '#tests/browser/helpers/viewports';
+import { products, shownArea } from '#tests/browser/helpers/whole-product';
 
 const EDGE_IN_PIXELS = 1;
 const HEAD_ROOM_IN_PIXELS = 16;
+const MIDDLE_IN_PIXELS = 6;
 const TALL_RATIO = 1.3;
 const kits = [
   { name: 'Kit Básico', slug: 'kit-basico' },
@@ -56,6 +58,18 @@ for (const label of [...kits, mixedSheet]) {
   test(`a phone on its side shows the whole picture of ${label.slug}`, async ({ page }) => {
     await page.setViewportSize(sidewaysPhoneViewport);
     await expectWholePicture(await openPicture(page, label));
+  });
+}
+
+for (const { area, name, slug } of products) {
+  test(`a phone held upright opens the photo of ${slug} on the product`, async ({ page }) => {
+    await page.setViewportSize(phoneViewport);
+    const overlay = await openPicture(page, { name, slug });
+    const product = await shownArea(overlay.getByRole('img'), area);
+    const right = phoneViewport.width - product.right;
+    expect(product.left).toBeGreaterThan(0);
+    expect(right).toBeGreaterThan(0);
+    expect(Math.abs(product.left - right)).toBeLessThanOrEqual(MIDDLE_IN_PIXELS);
   });
 }
 
