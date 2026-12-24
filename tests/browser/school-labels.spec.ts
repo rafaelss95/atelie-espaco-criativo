@@ -300,6 +300,7 @@ test('the gift of the kits points at a keychain that swings', async ({ page }) =
   await page.goto('/');
   const gift = page.locator('[data-part="label-gift"]');
   await expect(gift).toHaveText(copy.text.labelFactGift);
+  await gift.scrollIntoViewIfNeeded();
   for (const part of ['gift-arrow', 'gift-keychain']) {
     const moving = gift.locator(`[data-part="${part}"]`);
     await expect(moving).toHaveCSS('animation-play-state', 'running');
