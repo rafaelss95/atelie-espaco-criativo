@@ -4,10 +4,12 @@ import PictureNote from '#components/PictureNote.astro';
 import Price from '#components/Price.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import { schoolLabelStickerCount } from '#source/copy';
-import { cardDescription, cardMaterial } from '#source/school-label-card';
+import {
+  cardDescription,
+  cardMaterial,
+  cardQuantity,
+} from '#source/school-label-card';
 import { SchoolLabelCategory } from '#source/school-label-category';
-import { stickerCount } from '#source/school-label-count';
 import { schoolLabelPath } from '#source/school-label-path';
 import { hasCutoutPicture } from '#source/school-label-picture';
 import {
@@ -21,7 +23,7 @@ type Properties = { isFirst?: boolean; label: SchoolLabel };
 const { isFirst = false, label } = Astro.props as Properties;
 const material = cardMaterial(label);
 const originalPrice = schoolLabelOriginalPrice(label);
-const total = stickerCount(label);
+const quantity = cardQuantity(label);
 const isKit = label.category === SchoolLabelCategory.KIT;
 const wideSize = isKit ? '15rem' : '20rem';
 ---
@@ -48,9 +50,9 @@ const wideSize = isKit ? '15rem' : '20rem';
       <span class="school-label-link-description" data-part="label-description">
         {cardDescription(label)}
       </span>
-      {total > 0 && (
-        <strong class="school-label-link-total">
-          {schoolLabelStickerCount(total)}
+      {quantity != null && (
+        <strong class="school-label-link-quantity" data-part="label-quantity">
+          {quantity}
         </strong>
       )}
       {material != null && (
@@ -171,8 +173,9 @@ const wideSize = isKit ? '15rem' : '20rem';
     text-wrap: balance;
   }
 
-  .school-label-link-total {
+  .school-label-link-quantity {
     font-weight: 800;
+    text-wrap: balance;
   }
 
   .school-label-link:active {

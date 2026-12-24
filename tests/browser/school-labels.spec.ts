@@ -114,6 +114,25 @@ test('the prices of the two loose sheets stand at the same height', async ({ pag
   }).toPass();
 });
 
+test('the quantities of the two loose sheets end at the same height', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('[data-part="school-label-link"]');
+  const plain = cards
+    .filter({ hasText: /Cartela avulsa(?! mista)/u })
+    .locator('[data-part="label-quantity"]');
+  const mixed = cards
+    .filter({ hasText: 'Cartela avulsa mista' })
+    .locator('[data-part="label-quantity"]');
+  await expect(plain).toHaveText('A partir de 8 etiquetas');
+  await expect(mixed).toHaveText('18 etiquetas');
+  await expect(async () => {
+    const plainBox = await boxOf(plain);
+    const mixedBox = await boxOf(mixed);
+    const difference = plainBox.y + plainBox.height - mixedBox.y - mixedBox.height;
+    expect(Math.abs(difference)).toBeLessThan(EDGE_IN_PIXELS);
+  }).toPass();
+});
+
 test('a card says little and the page of the label says it all', async ({ page }) => {
   await page.goto('/');
   const card = page.getByRole('main').getByRole('link', { name: KIT_NAME });

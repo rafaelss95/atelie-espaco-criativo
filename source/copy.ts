@@ -181,7 +181,7 @@ export const copy = {
     shopTagline: 'Etiquetas escolares personalizadas',
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
-    startingPriceLabel: 'A partir de',
+    startingAtLabel: 'A partir de',
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
     whatsappWord: 'WhatsApp',
@@ -268,8 +268,8 @@ export function schoolLabelTheme(value: string): string {
   return `Tema: ${value}`;
 }
 
-export function startingPrice(price: string): string {
-  return `${copy.text.startingPriceLabel} ${price}`;
+export function startingAt(value: string): string {
+  return `${copy.text.startingAtLabel} ${value}`;
 }
 
 type CopyPage = { canonical: string; description: string; robots: string; title: string };
