@@ -70,7 +70,7 @@ const { label } = Astro.props as Properties;
         {copy.text.artApprovalNote} {copy.text.faqProductionTimeAnswer}
       </p>
       {label.category === SchoolLabelCategory.SHEET && (
-        <div class="school-label-form-notice">
+        <div class="school-label-form-notice" data-part="form-notice">
           <SheetNotice />
         </div>
       )}
@@ -152,6 +152,11 @@ const { label } = Astro.props as Properties;
   .school-label-form-notice {
     @media (--screen-from-60) {
       display: none;
+    }
+
+    @media (--screen-up-to-60) {
+      border-top: 0.0625rem solid var(--color-border);
+      padding: var(--space-16) 0 0;
     }
   }
 

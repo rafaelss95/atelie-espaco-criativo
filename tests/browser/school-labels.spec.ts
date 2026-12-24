@@ -242,6 +242,16 @@ test('only a sheet warns that its amounts are fixed', async ({ page }) => {
   await expect(notice).toHaveCount(0);
 });
 
+test('a line separates the warning of a sheet from the approval of the art on a phone', async ({
+  page,
+}) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto('/etiquetas/cartela-avulsa');
+  const notice = page.locator('[data-part="form-notice"]');
+  await expect(notice).toBeVisible();
+  await expect(notice).toHaveCSS('border-top-style', 'solid');
+});
+
 test('the mixed sheet offers both materials in the order', async ({ page }) => {
   await page.goto('/etiquetas/cartela-avulsa-mista');
   await expect(page.locator('[data-part="school-label-facts"]')).toContainText(
