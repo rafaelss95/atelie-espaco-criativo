@@ -8,6 +8,7 @@ import { desktopViewport } from '#tests/browser/helpers/viewports';
 
 const BAND_SHARE = 0.95;
 const EDGE_IN_PIXELS = 2;
+const LINE_IN_PIXELS = 2;
 const WIDE_SHARE = 0.85;
 const computerViewports = [
   { height: 900, width: 1000 },
@@ -60,6 +61,18 @@ for (const viewport of [...phoneViewports, desktopViewport]) {
     for (const card of await cutouts.all()) {
       const { note, picture } = await noteOf(card);
       expect(picture.y + picture.height).toBeLessThanOrEqual(note.y);
+    }
+  });
+
+  test(`a line in the color of the card splits a cutout from its text at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    const cards = await openCards(page, viewport);
+    const cutouts = cards.filter({ has: page.locator('[data-cutout]') });
+    for (const card of await cutouts.all()) {
+      const picture = await boxOf(card.locator('[data-cutout]').first());
+      const text = await boxOf(card.locator('[data-part="label-copy"]'));
+      expect(Math.round(text.x - picture.x - picture.width)).toBe(LINE_IN_PIXELS);
     }
   });
 
