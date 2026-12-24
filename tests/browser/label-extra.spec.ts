@@ -1,15 +1,16 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { copy, labelOrderExtra, labelOrderTotal, schoolLabelPrice } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
-import { boxesOf, boxOf } from '#tests/browser/helpers/boxes';
+import { boxesOf, boxOf, centerOf, cursorAt, overlaps } from '#tests/browser/helpers/boxes';
 import { settle } from '#tests/browser/helpers/motion';
 import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
 import { desktopViewport, phoneViewport, tabletViewport } from '#tests/browser/helpers/viewports';
 
 const EXTRA_LINE = labelOrderExtra('Aluninho R$ 28,00');
 const KIT_PATH = '/etiquetas/kit-basico';
+const LEFT_SHARE = 0.25;
 const PICTURE_COUNT = 2;
 const PICTURE_ROOM_IN_PIXELS = 4;
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
@@ -125,10 +126,9 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
   test(`the pictures of the extra stay off its border at ${String(viewport.width)} pixels`, async ({
     page,
   }) => {
-    await page.setViewportSize(viewport);
-    await page.goto(KIT_PATH);
-    const extra = page.locator('[data-part="label-extra"]');
+    const extra = await openExtra(page, viewport);
     const card = await boxOf(extra);
+    const foot = await boxOf(extra.locator('[data-part="label-extra-foot"]'));
     const pictures = await boxesOf(extra.locator('img'));
     expect(pictures).toHaveLength(PICTURE_COUNT);
     for (const picture of pictures) {
@@ -136,9 +136,32 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
       const right = card.x + card.width - picture.x - picture.width;
       const room = Math.min(bottom, right, picture.x - card.x, picture.y - card.y);
       expect(room).toBeGreaterThan(PICTURE_ROOM_IN_PIXELS);
+      expect(overlaps(picture, foot)).toBe(false);
     }
   });
+
+  test(`the box of the extra stays on its left at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    const extra = await openExtra(page, viewport);
+    const card = await boxOf(extra);
+    const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
+    expect(centerOf(box).left).toBeLessThan(card.x + card.width * LEFT_SHARE);
+  });
 }
+
+test('the pointer shows that the whole extra can be clicked', async ({ page }) => {
+  const extra = await openExtra(page, desktopViewport);
+  await extra.scrollIntoViewIfNeeded();
+  for (const part of [
+    extra,
+    extra.getByText(copy.text.labelExtraTitle),
+    extra.locator('[data-part="label-extra-box"]'),
+  ]) {
+    const box = await boxOf(part);
+    expect(await cursorAt(page, centerOf(box))).toBe('pointer');
+  }
+});
 
 test('the home page shows the extra with nothing to click', async ({ page }) => {
   await page.goto('/');
@@ -158,6 +181,12 @@ for (const theme of Object.values(ThemeName)) {
       .analyze();
     expect(violations).toEqual([]);
   });
+}
+
+async function openExtra(page: Page, viewport: ViewportSize): Promise<Locator> {
+  await page.setViewportSize(viewport);
+  await page.goto(KIT_PATH);
+  return page.locator('[data-part="label-extra"]');
 }
 
 function extraOf(page: Page): Locator {

@@ -35,7 +35,7 @@
   outline-offset: 0.1875rem;
 }
 
-:where(a[href], button, label[for], summary, [role='switch'], [type='radio']) {
+:where(a[href], button, label[for], summary, [role='switch'], [type='checkbox'], [type='radio']) {
   cursor: pointer;
 }
 

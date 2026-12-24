@@ -32,7 +32,11 @@ const extra = await activeLabelExtra();
         </span>
       </span>
       <span class="label-extra-foot" data-part="label-extra-foot">
-        <span aria-hidden="true" class="label-extra-box">
+        <span
+          aria-hidden="true"
+          class="label-extra-box"
+          data-part="label-extra-box"
+        >
           <CheckIcon />
         </span>
         <span class="label-extra-name" id="label-extra-name">
@@ -51,7 +55,6 @@ const extra = await activeLabelExtra();
     background: var(--color-surface-rose);
     border-radius: var(--radius-16);
     container-type: inline-size;
-    cursor: pointer;
     display: block;
     overflow: hidden;
     position: relative;
@@ -62,9 +65,9 @@ const extra = await activeLabelExtra();
 
     @media (--screen-from-45) {
       grid-template-columns:
+        clamp(5.625rem, 19cqw, 6.625rem)
         clamp(6.5rem, 27cqw, 9.5rem)
-        minmax(0, 1fr)
-        clamp(5.625rem, 19cqw, 6.625rem);
+        minmax(0, 1fr);
       min-height: 6.75rem;
     }
   }
@@ -120,12 +123,13 @@ const extra = await activeLabelExtra();
     line-height: var(--line-height-snug);
 
     @media (--screen-from-45) {
-      border-left: 0.125rem solid var(--color-accent);
+      border-right: 0.125rem solid var(--color-accent);
       flex-direction: column;
       font-size: var(--font-size-14);
       gap: var(--space-6);
       justify-content: center;
-      padding: var(--space-4) var(--space-8) var(--space-4) var(--space-6);
+      order: -1;
+      padding: var(--space-4) var(--space-6) var(--space-4) var(--space-8);
     }
 
     @media (--small-screen) {
