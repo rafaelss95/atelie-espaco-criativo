@@ -159,7 +159,7 @@ test('the top of the home page goes from edge to edge @no-tablet', async ({ page
 });
 
 test('the children move only for whom accepts motion', async ({ page }) => {
-  const child = page.locator('[data-part="school-child"][data-child="girl"]');
+  const child = page.locator('[data-part="hero-children"] > [data-child="girl"]');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   await expect(child).toHaveCSS('animation-name', 'school-child-enter');
@@ -176,8 +176,8 @@ for (const viewport of cornerViewports) {
     await page.goto('/');
     const stage = await boxOf(page.locator('[data-part="hero-stage"]'));
     const children = page.locator('[data-part="hero-children"]');
-    const girl = await boxOf(children.locator('[data-part="school-child"][data-child="girl"]'));
-    const boy = await boxOf(children.locator('[data-part="school-child"][data-child="boy"]'));
+    const girl = await boxOf(children.locator('> [data-child="girl"]'));
+    const boy = await boxOf(children.locator('> [data-child="boy"]'));
     const lastKit = await boxOf(kitCarousel(page).getByRole('link').last());
     expect(girl.x).toBeLessThan(stage.x);
     expect(girl.y).toBeLessThan(stage.y + CORNER_TOLERANCE_IN_PIXELS);
@@ -206,7 +206,7 @@ for (const viewport of flightViewports) {
 test('the children blink and rest with the stage out of the screen', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const child = page.locator('[data-part="school-child"][data-child="girl"]');
+  const child = page.locator('[data-part="hero-children"] > [data-child="girl"]');
   const lids = child.locator('[data-pose="lids"]');
   await expect(lids.first()).toHaveAttribute('style', /transform/v, { timeout: 15_000 });
   await scrollToEnd(page);
