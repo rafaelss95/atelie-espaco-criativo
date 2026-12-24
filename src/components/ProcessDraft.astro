@@ -1,4 +1,5 @@
 ---
+import PencilDrawing from '#components/PencilDrawing.astro';
 import { copy } from '#source/copy';
 
 type ProcessDraftProperties = { isWritten?: boolean };
@@ -19,11 +20,9 @@ const lines = [
   ))}
   {isWritten && (
     <div class="process-draft-hand">
-      <svg class="process-draft-pencil" viewBox="0 0 34 60">
-        <path d="M8 16h18v28l-9 14-9-14z" fill="var(--label-tone-yellow)" />
-        <path d="M8 44h18l-9 14z" fill="var(--label-tone-soft-yellow)" />
-        <path d="M8 6q0-4 4-4h10q4 0 4 4v10H8z" fill="var(--label-tone-pink)" />
-      </svg>
+      <div class="process-draft-pencil">
+        <PencilDrawing />
+      </div>
     </div>
   )}
 </div>
@@ -66,18 +65,9 @@ const lines = [
   }
 
   .process-draft-pencil {
-    filter: var(--child-outline);
-    height: auto;
     left: 0;
-    overflow: visible;
     position: absolute;
-    stroke: var(--label-tone-ink);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 4;
     top: 0;
-    transform: translate(-50%, -97%) rotate(28deg);
-    transform-origin: 50% 97%;
     width: 21%;
   }
 

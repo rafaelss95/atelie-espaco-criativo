@@ -1,6 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
 import label from '#assets/label-size-large.webp';
+
+type ProcessLabelProperties = { sizes?: string };
+
+const { sizes = '(width > 60rem) 18rem, 12rem' } =
+  Astro.props as ProcessLabelProperties;
 ---
 <Picture
   alt=""
@@ -10,7 +15,7 @@ import label from '#assets/label-size-large.webp';
   formats={['avif']}
   loading="lazy"
   quality={65}
-  sizes="(width > 60rem) 18rem, 12rem"
+  sizes={sizes}
   src={label}
   widths={[200, 300, 600, label.width]}
 />

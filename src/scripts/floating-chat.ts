@@ -1,17 +1,31 @@
 import type { Page } from '#scripts/state';
 import { findPart } from '#scripts/elements';
 
+const pageButtonNames = ['faq-whatsapp', 'final-whatsapp'];
+
 export function startFloatingChat({ signal }: Page): void {
   const chat = findPart('floating-chat', HTMLElement);
-  const ask = findPart('faq-whatsapp', HTMLElement);
-  if (chat == null || ask == null) {
+  if (chat == null) {
     return;
   }
+  const shownButtons = new Set<Element>();
   const observer = new IntersectionObserver((entries) => {
-    chat.toggleAttribute('data-away', entries.at(-1)?.isIntersecting === true);
+    for (const { isIntersecting, target } of entries) {
+      if (isIntersecting) {
+        shownButtons.add(target);
+      } else {
+        shownButtons.delete(target);
+      }
+    }
+    chat.toggleAttribute('data-away', shownButtons.size > 0);
   });
-  observer.observe(ask);
+  const buttons = pageButtonNames.flatMap((name) => findPart(name, HTMLElement) ?? []);
+  for (const button of buttons) {
+    observer.observe(button);
+  }
   signal.addEventListener('abort', () => {
-    observer.unobserve(ask);
+    for (const button of buttons) {
+      observer.unobserve(button);
+    }
   });
 }

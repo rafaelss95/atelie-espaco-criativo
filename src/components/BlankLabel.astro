@@ -1,0 +1,84 @@
+---
+import PencilDrawing from '#components/PencilDrawing.astro';
+import ProcessLabel from '#components/ProcessLabel.astro';
+import { copy } from '#source/copy';
+
+const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
+---
+<div class="blank-label">
+  <ProcessLabel sizes="(width > 60rem) 24rem, 20rem" />
+  <div class="blank-label-plate">
+    {fields.map((field) => (
+      <span class="blank-label-field">{field}</span>
+    ))}
+  </div>
+  <div class="blank-label-pencil">
+    <PencilDrawing />
+  </div>
+</div>
+<style>
+  .blank-label {
+    aspect-ratio: 4 / 3;
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+  }
+
+  .blank-label-field {
+    align-items: end;
+    display: flex;
+    gap: 2cqw;
+  }
+
+  .blank-label-field::after {
+    border-bottom: 0.1875rem dotted var(--label-tone-ink);
+    content: '';
+    flex: 1;
+    translate: 0 -1.2cqw;
+  }
+
+  .blank-label-pencil {
+    left: 60%;
+    position: absolute;
+    top: 51%;
+    width: 14%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: blank-label-tap var(--duration-4500) ease-in-out infinite;
+    }
+  }
+
+  .blank-label-plate {
+    align-content: space-evenly;
+    background: var(--color-fixed-white);
+    border: 0.1875rem solid var(--label-tone-pink);
+    border-radius: 4cqw;
+    color: var(--label-tone-ink);
+    display: grid;
+    filter: var(--photo-filter);
+    font-family: var(--font-display);
+    font-size: 6.5cqw;
+    font-weight: var(--font-weight-display);
+    height: 47%;
+    left: 30%;
+    line-height: var(--line-height-flat);
+    padding: 0 4cqw;
+    position: absolute;
+    top: 35%;
+    width: 66%;
+  }
+
+  @keyframes blank-label-tap {
+    0%,
+    76%,
+    88%,
+    100% {
+      translate: 0;
+    }
+
+    82%,
+    94% {
+      translate: 4% -9%;
+    }
+  }
+</style>
