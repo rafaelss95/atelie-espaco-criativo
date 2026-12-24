@@ -173,18 +173,26 @@ test('the home page shows the extra with nothing to click', async ({ page }) => 
 });
 
 for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`the call for the extra is centered in its card at ${String(viewport.width)} pixels`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(viewport);
-    await page.goto('/');
-    const call = page.locator('[data-part="label-extra-call"]');
-    const middle = centerOf(await boxOf(call)).left;
-    const texts = await call.locator('p').evaluateAll(textBoxes);
-    const picture = await boxOf(call.getByRole('img'));
-    for (const part of [picture, ...texts]) {
-      expect(Math.abs(centerOf(part).left - middle)).toBeLessThan(MIDDLE_IN_PIXELS);
+  test(`the words of the home call sit in the middle of its card at ${String(
+    viewport.width,
+  )} pixels`, async ({ page }) => {
+    const call = await openCall(page, viewport);
+    const { left: middle } = centerOf(await boxOf(call));
+    for (const text of await call.locator('p').evaluateAll(textBoxes)) {
+      expect(Math.abs(centerOf(text).left - middle)).toBeLessThan(MIDDLE_IN_PIXELS);
     }
+  });
+
+  test(`the pictures of the home call keep one distance from its sides at ${String(
+    viewport.width,
+  )} pixels`, async ({ page }) => {
+    const call = await openCall(page, viewport);
+    const card = await boxOf(call);
+    const [first, last] = await boxesOf(call.locator('img'));
+    const left = (first?.x ?? 0) - card.x;
+    const right = card.x + card.width - (last?.x ?? 0) - (last?.width ?? 0);
+    expect(left).toBeGreaterThan(PICTURE_ROOM_IN_PIXELS);
+    expect(Math.abs(left - right)).toBeLessThan(MIDDLE_IN_PIXELS);
   });
 }
 
@@ -199,6 +207,14 @@ for (const theme of Object.values(ThemeName)) {
       .analyze();
     expect(violations).toEqual([]);
   });
+}
+
+async function openCall(page: Page, viewport: ViewportSize): Promise<Locator> {
+  await page.setViewportSize(viewport);
+  await page.goto('/');
+  const call = page.locator('[data-part="label-extra-call"]');
+  await expect(call.locator('img')).toHaveCount(PICTURE_COUNT);
+  return call;
 }
 
 async function openExtra(page: Page, viewport: ViewportSize): Promise<Locator> {

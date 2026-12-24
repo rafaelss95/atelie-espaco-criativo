@@ -40,6 +40,15 @@ const { layout, schoolLabels } = Astro.props as Properties;
     min-width: 0;
   }
 
+  .school-label-grid[data-layout='adaptive'] {
+    @media (--screen-from-60) {
+      --label-columns: minmax(0, 5fr) minmax(0, 6fr);
+      --label-copy-position: center;
+      --label-picture-ratio: 1;
+      --label-rows: minmax(0, 1fr);
+    }
+  }
+
   .school-label-grid[data-layout='reclined'] {
     --label-columns: minmax(0, 5fr) minmax(0, 6fr);
     --label-copy-position: center;

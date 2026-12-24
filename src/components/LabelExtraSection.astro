@@ -1,5 +1,7 @@
 ---
-import LabelExtraPicture from '#components/LabelExtraPicture.astro';
+import { Picture } from 'astro:assets';
+import boyLabel from '#assets/school-labels/boy-student-label.webp';
+import girlLabel from '#assets/school-labels/girl-student-label.webp';
 import LabelIcon from '#components/LabelIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
@@ -8,6 +10,10 @@ import { activeLabelExtra } from '#source/label-extra';
 import { priceText } from '#source/school-label-price';
 
 const extra = await activeLabelExtra();
+const pictures = [
+  { alt: extra?.pictureAlt ?? '', picture: girlLabel, side: 'left' },
+  { alt: '', picture: boyLabel, side: 'right' },
+] as const;
 ---
 {extra != null && (
   <Section ariaLabel={copy.text.labelExtraHeading} part="label-extra-section">
@@ -17,8 +23,21 @@ const extra = await activeLabelExtra();
       label={copy.text.labelExtraPill}
     />
     <div class="label-extra-section-body" data-part="label-extra-call">
-      <div class="label-extra-section-picture">
-        <LabelExtraPicture alt={extra.pictureAlt} sizes="17rem" />
+      <div class="label-extra-section-pictures">
+        {pictures.map(({ alt, picture, side }) => (
+          <Picture
+            alt={alt}
+            class="label-extra-section-picture"
+            data-side={side}
+            decoding="sync"
+            fallbackFormat="webp"
+            formats={['avif']}
+            quality={60}
+            sizes="(width > 60rem) 17rem, 14rem"
+            src={picture}
+            widths={[220, 420, 540]}
+          />
+        ))}
       </div>
       <div class="label-extra-section-copy">
         <p class="label-extra-section-intro">{copy.text.labelExtraIntro}</p>
@@ -35,26 +54,41 @@ const extra = await activeLabelExtra();
 <style>
   .label-extra-section-amount {
     color: var(--color-text-accent-strong);
-    font-size: var(--font-size-18);
     font-weight: 900;
     white-space: nowrap;
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-22);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--font-size-18);
+    }
   }
 
   .label-extra-section-body {
-    align-content: center;
     align-items: center;
     background: var(--color-surface);
     border: 0.1875rem dashed var(--label-tone-pink);
     border-radius: var(--radius-card);
     display: grid;
-    flex: 1;
-    gap: var(--space-20);
-    padding: var(--space-20) var(--space-16);
     text-align: center;
 
     @media (--screen-45-to-60) {
       grid-template-columns: 17rem minmax(0, 20rem);
       justify-content: center;
+    }
+
+    @media (--screen-from-60) {
+      gap: var(--space-24);
+      grid-template-columns: minmax(0, 17rem) minmax(0, 24rem) minmax(0, 17rem);
+      justify-content: space-between;
+      padding: var(--space-28) var(--space-32);
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-20);
+      padding: var(--space-20) var(--space-16);
     }
   }
 
@@ -64,15 +98,68 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra-section-intro {
-    font-size: var(--font-size-16);
     line-height: var(--line-height-normal);
     text-wrap: balance;
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-18);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--font-size-16);
+    }
   }
 
   .label-extra-section-picture {
-    margin-inline: auto;
-    max-width: 17rem;
-    width: 100%;
+    border-radius: 4.5% / 6.5%;
+    box-shadow: 0 0.1875rem 0.375rem rgb(71 37 49 / 26%);
+    display: block;
+    filter: var(--cutout-filter);
+    height: auto;
+
+    @media (--screen-from-60) {
+      width: 100%;
+    }
+
+    @media (--screen-up-to-60) {
+      position: absolute;
+      width: 79%;
+    }
+  }
+
+  .label-extra-section-picture[data-side='left'] {
+    rotate: -4deg;
+
+    @media (--screen-up-to-60) {
+      left: 1.5%;
+      top: 3%;
+    }
+  }
+
+  .label-extra-section-picture[data-side='right'] {
+    rotate: 4deg;
+
+    @media (--screen-from-60) {
+      order: 1;
+    }
+
+    @media (--screen-up-to-60) {
+      bottom: 3%;
+      right: 1.5%;
+    }
+  }
+
+  .label-extra-section-pictures {
+    @media (--screen-from-60) {
+      display: contents;
+    }
+
+    @media (--screen-up-to-60) {
+      aspect-ratio: 742 / 816;
+      justify-self: center;
+      position: relative;
+      width: min(100%, 17rem);
+    }
   }
 
   .label-extra-section-price {
