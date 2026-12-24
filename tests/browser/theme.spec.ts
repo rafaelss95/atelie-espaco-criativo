@@ -22,12 +22,15 @@ for (const path of ['/', '/etiquetas/kit-basico']) {
 function watchLooks(body: Element, duration: number): Promise<Look[]> {
   const { promise, resolve } = Promise.withResolvers<Look[]>();
   const looks = new Map([...body.querySelectorAll('*')].map((part) => [part, new Set<string>()]));
-  const startTime = performance.now();
-  const measure = (): void => {
+  let startTime = 0;
+  const readLooks = (): void => {
     for (const [part, seen] of looks) {
       const { backgroundColor, borderTopColor, color } = getComputedStyle(part);
       seen.add([backgroundColor, borderTopColor, color].join(' '));
     }
+  };
+  const measure = (): void => {
+    readLooks();
     if (performance.now() - startTime < duration) {
       requestAnimationFrame(measure);
       return;
@@ -39,7 +42,15 @@ function watchLooks(body: Element, duration: number): Promise<Look[]> {
       })),
     );
   };
-  requestAnimationFrame(measure);
+  document.addEventListener(
+    'click',
+    () => {
+      readLooks();
+      startTime = performance.now();
+      requestAnimationFrame(measure);
+    },
+    { capture: true, once: true },
+  );
   return promise;
 }
 
