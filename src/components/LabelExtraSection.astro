@@ -16,7 +16,7 @@ const extra = await activeLabelExtra();
       icon={LabelIcon}
       label={copy.text.labelExtraPill}
     />
-    <div class="label-extra-section-body">
+    <div class="label-extra-section-body" data-part="label-extra-call">
       <div class="label-extra-section-picture">
         <LabelExtraPicture alt={extra.pictureAlt} sizes="17rem" />
       </div>
@@ -41,24 +41,32 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra-section-body {
+    align-content: center;
     align-items: center;
+    background: var(--color-surface);
+    border: 0.1875rem dashed var(--label-tone-pink);
+    border-radius: var(--radius-card);
     display: grid;
+    flex: 1;
     gap: var(--space-20);
+    padding: var(--space-20) var(--space-16);
+    text-align: center;
 
     @media (--screen-45-to-60) {
-      grid-template-columns: 17rem minmax(0, 1fr);
+      grid-template-columns: 17rem minmax(0, 20rem);
+      justify-content: center;
     }
   }
 
   .label-extra-section-copy {
     display: grid;
     gap: var(--space-14);
-    justify-items: start;
   }
 
   .label-extra-section-intro {
-    font-size: var(--font-size-17);
+    font-size: var(--font-size-16);
     line-height: var(--line-height-normal);
+    text-wrap: balance;
   }
 
   .label-extra-section-picture {

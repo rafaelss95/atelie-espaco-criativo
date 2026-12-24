@@ -1,6 +1,7 @@
 import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import type { Box } from '#tests/browser/helpers/boxes';
 import { copy, labelOrderExtra, labelOrderTotal, schoolLabelPrice } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxesOf, boxOf, centerOf, cursorAt, overlaps } from '#tests/browser/helpers/boxes';
@@ -11,6 +12,7 @@ import { desktopViewport, phoneViewport, tabletViewport } from '#tests/browser/h
 const EXTRA_LINE = labelOrderExtra('Aluninho R$ 28,00');
 const KIT_PATH = '/etiquetas/kit-basico';
 const LEFT_SHARE = 0.25;
+const MIDDLE_IN_PIXELS = 2;
 const PICTURE_COUNT = 2;
 const PICTURE_ROOM_IN_PIXELS = 4;
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
@@ -170,6 +172,22 @@ test('the home page shows the extra with nothing to click', async ({ page }) => 
   await expect(section.locator('a, button, input, [tabindex]')).toHaveCount(0);
 });
 
+for (const viewport of [desktopViewport, phoneViewport]) {
+  test(`the call for the extra is centered in its card at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const call = page.locator('[data-part="label-extra-call"]');
+    const middle = centerOf(await boxOf(call)).left;
+    const texts = await call.locator('p').evaluateAll(textBoxes);
+    const picture = await boxOf(call.getByRole('img'));
+    for (const part of [picture, ...texts]) {
+      expect(Math.abs(centerOf(part).left - middle)).toBeLessThan(MIDDLE_IN_PIXELS);
+    }
+  });
+}
+
 for (const theme of Object.values(ThemeName)) {
   test(`the chosen extra is readable in the ${theme} theme`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -206,6 +224,14 @@ function movingProperties(part: Locator): Promise<string[]> {
         animation instanceof CSSTransition ? [animation.transitionProperty] : [],
       ),
   );
+}
+
+function textBoxes(texts: ReadonlyArray<Element>): Box[] {
+  return texts.map((text) => {
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    return range.getBoundingClientRect();
+  });
 }
 
 function totalOf(page: Page): Locator {

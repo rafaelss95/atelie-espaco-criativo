@@ -33,6 +33,16 @@ for (const viewport of computerViewports) {
     await expectSameRow(mixed, cards.filter({ hasText: /Cartela avulsa(?! mista)/u }));
     await expectSameRow(sticker, cards.filter({ hasText: /^\s*Chaveiro/u }));
   });
+
+  test(`the call for the extra is as tall as the sheets beside it at ${String(
+    viewport.width,
+  )} pixels`, async ({ page }) => {
+    const cards = await openCards(page, viewport);
+    const call = page.locator('[data-part="label-extra-call"]');
+    await expect(() =>
+      expectSameSize(cards.filter({ hasText: 'Cartela avulsa mista' }), call),
+    ).toPass();
+  });
 }
 
 for (const viewport of phoneViewports) {
@@ -112,15 +122,19 @@ test('the band of a card and its border are one color', async ({ page }) => {
 
 async function expectSameRow(one: Locator, other: Locator): Promise<void> {
   await expect(async () => {
-    const oneBox = await boxOf(one);
-    const otherBox = await boxOf(other);
-    for (const side of ['height', 'width', 'y'] as const) {
-      expect(Math.abs(oneBox[side] - otherBox[side])).toBeLessThan(EDGE_IN_PIXELS);
-    }
+    await expectSameSize(one, other);
     const onePrice = await boxOf(one.locator('[data-part="label-price"]'));
     const otherPrice = await boxOf(other.locator('[data-part="label-price"]'));
     expect(Math.abs(onePrice.y - otherPrice.y)).toBeLessThan(EDGE_IN_PIXELS);
   }).toPass();
+}
+
+async function expectSameSize(one: Locator, other: Locator): Promise<void> {
+  const oneBox = await boxOf(one);
+  const otherBox = await boxOf(other);
+  for (const side of ['height', 'width', 'y'] as const) {
+    expect(Math.abs(oneBox[side] - otherBox[side])).toBeLessThan(EDGE_IN_PIXELS);
+  }
 }
 
 async function noteOf(card: Locator): Promise<CardNote> {
