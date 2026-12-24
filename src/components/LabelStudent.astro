@@ -1,0 +1,116 @@
+---
+import LabelStudentHead from '#components/LabelStudentHead.astro';
+import LabelStudentLayer from '#components/LabelStudentLayer.astro';
+import { SchoolChildName } from '#source/school-child-name';
+import type { SchoolChildSide } from '#source/school-child-side';
+
+type LabelStudentProperties = { child: SchoolChildName; side: SchoolChildSide };
+
+const { child, side } = Astro.props as LabelStudentProperties;
+const { arms, backLayers, frontLayer } = {
+  [SchoolChildName.BOY]: {
+    arms: ['right-arm'],
+    backLayers: [],
+    frontLayer: 'head',
+  },
+  [SchoolChildName.GIRL]: {
+    arms: ['left-arm', 'right-arm'],
+    backLayers: ['head'],
+    frontLayer: 'face',
+  },
+}[child];
+---
+<span
+  class="label-student"
+  data-child={child}
+  data-part="school-child"
+  data-side={side}
+>
+  <span class="label-student-pose" data-pose="jump">
+    <span class="label-student-pose" data-pose="figure">
+      {[true, false].map((isOutline) => (
+        <span
+          class="label-student-drawing"
+          data-outline={isOutline ? '' : undefined}
+        >
+          {backLayers.map((layer) => (
+            <LabelStudentHead
+              child={child}
+              hasEyes={false}
+              isOutline={isOutline}
+              layer={layer}
+            />
+          ))}
+          {arms.map((arm) => (
+            <LabelStudentLayer
+              child={child}
+              isOutline={isOutline}
+              layer="arm"
+              pose={arm}
+            />
+          ))}
+          <LabelStudentLayer child={child} isOutline={isOutline} layer="body" />
+          <LabelStudentHead
+            child={child}
+            hasEyes={!isOutline}
+            isOutline={isOutline}
+            layer={frontLayer}
+          />
+        </span>
+      ))}
+    </span>
+  </span>
+</span>
+<style>
+  .label-student {
+    bottom: -2.4%;
+    position: absolute;
+    transform-origin: 50% 100%;
+
+    @media (--screen-from-45) {
+      width: 27.4%;
+    }
+
+    @media (--small-screen) {
+      width: 28.4%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: rotate(calc(var(--child-side) * var(--extra-child-lean, 0deg)))
+        scale(var(--extra-child-scale, 1));
+      transition: transform var(--duration-350) var(--ease-spring);
+      will-change: transform;
+    }
+  }
+
+  .label-student-drawing {
+    inset: 0;
+    position: absolute;
+  }
+
+  .label-student-drawing[data-outline] {
+    display: var(--child-outline-display);
+  }
+
+  .label-student-pose {
+    inset: 0;
+    position: absolute;
+    transform-origin: 50% 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, transform;
+    }
+  }
+
+  .label-student[data-child='boy'] {
+    --child-side: 1;
+    aspect-ratio: 441 / 575;
+    left: 48.7%;
+  }
+
+  .label-student[data-child='girl'] {
+    --child-side: -1;
+    aspect-ratio: 443 / 585;
+    right: 49%;
+  }
+</style>

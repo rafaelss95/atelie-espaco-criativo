@@ -1,6 +1,7 @@
 import type { GestureWeights } from '#scripts/child-poses';
 import type { SceneManner } from '#scripts/child-scene';
 import type { Page } from '#scripts/state';
+import { gestures } from '#scripts/child-gestures';
 import { playScene, whileMotionIsWelcome } from '#scripts/child-scene';
 import { findPart, findParts } from '#scripts/elements';
 
@@ -15,6 +16,7 @@ const weights: GestureWeights = {
 };
 const answerManner: SceneManner = {
   gesturePause: { high: 1200, low: 400 },
+  gestures,
   isGreeting: true,
   leanInRadians: 0,
   startPause: { high: 500, low: 400 },
@@ -23,6 +25,7 @@ const answerManner: SceneManner = {
 };
 const pairManner: SceneManner = {
   gesturePause: { high: 1200, low: 300 },
+  gestures,
   isGreeting: true,
   leanInRadians: 0,
   startPause: { high: 1200, low: 500 },

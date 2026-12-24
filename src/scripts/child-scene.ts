@@ -1,12 +1,12 @@
+import type { Gestures } from '#scripts/child-gestures';
 import type { GestureWeights, Range } from '#scripts/child-poses';
 import type { Page } from '#scripts/state';
 import { SchoolChild } from '#scripts/child';
-import { gestures } from '#scripts/child-gestures';
 import { findParts } from '#scripts/elements';
 
 const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 
-export function playScene(scene: Scene): void {
+export function playScene(scene: Scene): ReadonlyArray<SchoolChild> {
   const { manner, signal, stage } = scene;
   let screen = Promise.withResolvers<null>();
   screen.resolve(null);
@@ -37,6 +37,7 @@ export function playScene(scene: Scene): void {
     const friend = children.find((other) => other !== child);
     void play(child, friend, scene);
   }
+  return children;
 }
 
 export function whileMotionIsWelcome(page: Page, start: (signal: AbortSignal) => void): void {
@@ -70,7 +71,7 @@ async function gestureOften(
     if (name === 'wave') {
       friend?.invite();
     }
-    await child.perform(name, gestures[name]);
+    await child.perform(name, manner.gestures[name]);
   }
 }
 
@@ -106,6 +107,7 @@ type Scene = { manner: SceneManner; signal: AbortSignal; stage: HTMLElement };
 
 export type SceneManner = {
   gesturePause: Range;
+  gestures: Gestures;
   isGreeting: boolean;
   leanInRadians: number;
   startPause: Range;
