@@ -86,7 +86,6 @@ export const copy = {
     homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
     illustrativePictureLabel: 'Foto ilustrativa',
-    instagramHandle: `@${shop.instagram}`,
     instagramLabel: 'Instagram',
     labelCardPaper: 'Papel, não molhar',
     labelCardVinyl: 'Vinil, pode molhar',
@@ -202,10 +201,6 @@ export function feedbackDetails(product: string, place: string): string {
 
 export function feedbackRatingAriaLabel(rating: number, maximumRating: number): string {
   return `${String(rating)} de ${String(maximumRating)} estrelas`;
-}
-
-export function instagramHandleAriaLabel(handle: string, instagramLabel: string): string {
-  return `${handle}, ${instagramLabel}`;
 }
 
 export function labelExtraPrice(price: string): string {

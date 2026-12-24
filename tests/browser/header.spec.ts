@@ -2,9 +2,11 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import type { NamedBox } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
+import { INSTAGRAM_URL } from '#source/shop';
 import {
   boxOf,
   centerOf,
+  expectAsWideAsPage,
   horizontalOverflow,
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
@@ -12,6 +14,7 @@ import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import {
   desktopViewport,
   laptopViewport,
+  largeDesktopViewports,
   narrowPhoneViewport,
   phoneViewport,
   sizeName,
@@ -23,7 +26,6 @@ const HOME_PATH = '/';
 const NAVIGATION_GAP_IN_PIXELS = 16;
 const NARROW_TARGET_SIZE_IN_PIXELS = 40;
 const TARGET_SIZE_IN_PIXELS = 44;
-const TEXT_TOLERANCE_IN_PIXELS = 1;
 const navigationLabels = [
   copy.text.aboutUsNavigationLabel,
   copy.text.faqNavigationLabel,
@@ -32,12 +34,6 @@ const navigationLabels = [
   copy.text.schoolLabelsNavigationLabel,
 ];
 const pagePaths = [HOME_PATH, '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico'];
-const wideViewports = [
-  desktopViewport,
-  { height: 900, width: 1440 },
-  { height: 900, width: 1680 },
-  { height: 1080, width: 1920 },
-];
 
 for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport]) {
   test(`the header keeps one row of controls in order at ${sizeName(size)}`, async ({ page }) => {
@@ -67,7 +63,7 @@ for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport]) {
   });
 }
 
-for (const size of wideViewports) {
+for (const size of [desktopViewport, ...largeDesktopViewports]) {
   test(`the links stay between the name and the controls at ${sizeName(size)} @mouse`, async ({
     page,
   }) => {
@@ -95,28 +91,35 @@ for (const size of wideViewports) {
       await expectClearHeader(page, boxes);
     }
   });
-}
 
-for (const size of [laptopViewport, desktopViewport]) {
-  test(`the logo and the handle show in full at ${sizeName(size)}`, async ({ page }) => {
+  test(`the links sit in the middle of the header at ${sizeName(size)} @mouse`, async ({
+    page,
+  }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    await expect(brandLogo(page)).toBeVisible();
-    const handle = headerHandle(page);
-    await expect(handle).toBeVisible();
-    expect(await hiddenTextWidth(handle)).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
-    const logoBox = await boxOf(brandLogo(page));
-    const handleBox = await boxOf(handle);
-    expect(handleBox.x).toBeGreaterThanOrEqual(logoBox.x + logoBox.width);
+    const { left: middle } = centerOf(await boxOf(page.getByRole('banner')));
+    const { left: links } = centerOf(await boxOf(mainNavigation(page)));
+    expect(Math.abs(links - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
   });
 }
 
-for (const size of [narrowPhoneViewport, phoneViewport]) {
-  test(`the handle leaves its room to the row at ${sizeName(size)}`, async ({ page }) => {
+for (const size of [narrowPhoneViewport, phoneViewport, ...largeDesktopViewports]) {
+  test(`the header starts and ends with the page at ${sizeName(size)}`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    await expect(headerHandle(page)).toBeHidden();
-    await expect(brandLogo(page)).toBeVisible();
+    const lastIcon = headerLink(page, copy.text.whatsappWord).locator('svg');
+    await expectAsWideAsPage(brandLogo(page), lastIcon);
+  });
+}
+
+for (const size of [phoneViewport, desktopViewport]) {
+  test(`Instagram opens only from its icon in the header at ${sizeName(size)}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await expect(headerLink(page, copy.text.instagramLabel)).toBeVisible();
+    await expect(page.locator(`a[href="${INSTAGRAM_URL}"]`)).toHaveCount(1);
   });
 }
 
@@ -151,14 +154,13 @@ async function expectClearHeader(page: Page, boxes: ReadonlyArray<NamedBox>): Pr
 }
 
 function headerControls(page: Page): [Locator, ...Locator[]] {
-  const header = page.getByRole('banner');
-  return [header.getByRole('switch'), header.getByRole('link', { name: copy.text.whatsappWord })];
+  return [
+    page.getByRole('banner').getByRole('switch'),
+    headerLink(page, copy.text.instagramLabel),
+    headerLink(page, copy.text.whatsappWord),
+  ];
 }
 
-function headerHandle(page: Page): Locator {
-  return page.getByRole('banner').getByText(copy.text.instagramHandle);
-}
-
-function hiddenTextWidth(locator: Locator): Promise<number> {
-  return locator.evaluate((element) => element.scrollWidth - element.clientWidth);
+function headerLink(page: Page, name: string): Locator {
+  return page.getByRole('banner').getByRole('link', { name });
 }

@@ -1,5 +1,4 @@
 ---
-import InstagramBrandHandleLink from '#components/InstagramBrandHandleLink.astro';
 import { copy } from '#source/copy';
 import { describedMetrics, needsCookieNotice } from '#source/metrics';
 import { isPreviewBuild } from '#source/preview-build';
@@ -7,6 +6,7 @@ import { PRIVACY_PATH } from '#source/privacy-topics';
 
 const hasPrivacyLink = needsCookieNotice(describedMetrics(process.env));
 const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
+const hasLinks = hasPrivacyLink || isPreview;
 ---
 <footer class="footer" data-part="footer">
   <div class="footer-content">
@@ -17,23 +17,24 @@ const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
       <p data-part="footer-delivery">{copy.text.deliveryArea}</p>
     </div>
     <div class="footer-texts">
-      <div class="footer-links" data-part="footer-links">
-        <InstagramBrandHandleLink />
-        {hasPrivacyLink && (
-          <a class="inline-link" href={PRIVACY_PATH}>
-            {copy.text.privacyLinkLabel}
-          </a>
-        )}
-        {isPreview && (
-          <button
-            class="footer-preview inline-link"
-            data-part="cookie-preview"
-            type="button"
-          >
-            {copy.text.cookiePreviewLabel}
-          </button>
-        )}
-      </div>
+      {hasLinks && (
+        <div class="footer-links" data-part="footer-links">
+          {hasPrivacyLink && (
+            <a class="inline-link" href={PRIVACY_PATH}>
+              {copy.text.privacyLinkLabel}
+            </a>
+          )}
+          {isPreview && (
+            <button
+              class="footer-preview inline-link"
+              data-part="cookie-preview"
+              type="button"
+            >
+              {copy.text.cookiePreviewLabel}
+            </button>
+          )}
+        </div>
+      )}
       <p class="footer-legal" data-part="footer-legal">
         © <span data-part="year"></span> {copy.text.footerShopName}
       </p>
@@ -54,11 +55,11 @@ const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
     z-index: var(--layer-footer);
 
     @media (--screen-from-45) {
-      padding: 0 var(--page-gutter) env(safe-area-inset-bottom);
+      padding: 0 var(--main-gutter) env(safe-area-inset-bottom);
     }
 
     @media (--small-screen) {
-      padding: var(--space-8) var(--space-20)
+      padding: var(--space-8) var(--main-gutter)
         calc(var(--space-8) + env(safe-area-inset-bottom));
     }
 
@@ -73,6 +74,8 @@ const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
     display: flex;
     gap: var(--space-4) var(--space-24);
     justify-content: space-between;
+    margin-inline: auto;
+    max-width: var(--page-width);
 
     @media (--screen-from-45) {
       align-items: center;
@@ -97,7 +100,6 @@ const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
     gap: var(--space-4) var(--space-12);
 
     @media (--screen-from-45) {
-      --brand-handle-display: none;
       justify-content: flex-end;
     }
   }

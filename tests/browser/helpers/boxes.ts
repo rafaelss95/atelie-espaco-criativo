@@ -30,6 +30,16 @@ export function cursorAt(page: Page, point: Point): Promise<string> {
   }, point);
 }
 
+export async function expectAsWideAsPage(first: Locator, last: Locator): Promise<void> {
+  const content = await boxOf(first.page().locator('[data-part="faq-layout"]'));
+  const start = await boxOf(first);
+  const end = await boxOf(last);
+  expect(Math.abs(start.x - content.x)).toBeLessThanOrEqual(EDGE_TOLERANCE_IN_PIXELS);
+  expect(Math.abs(end.x + end.width - content.x - content.width)).toBeLessThanOrEqual(
+    EDGE_TOLERANCE_IN_PIXELS,
+  );
+}
+
 export async function expectInsideScreen(locator: Locator): Promise<void> {
   const box = await boxOf(locator);
   const screen = await screenOf(locator.page());

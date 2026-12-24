@@ -2,11 +2,18 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
-import { boxesOf, boxOf, expectInsideScreen, overlaps } from '#tests/browser/helpers/boxes';
+import {
+  boxesOf,
+  boxOf,
+  expectAsWideAsPage,
+  expectInsideScreen,
+  overlaps,
+} from '#tests/browser/helpers/boxes';
 import { settle } from '#tests/browser/helpers/motion';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import {
   desktopViewport,
+  largeDesktopViewports,
   narrowPhoneViewport,
   phoneViewport,
   sizeName,
@@ -72,21 +79,16 @@ test('the logo shows only in the header', async ({ page }) => {
   await expect(page.getByRole('banner').locator('[data-part="brand-logo"]')).toBeVisible();
 });
 
-for (const { place, size } of [
-  { place: 'contentinfo', size: phoneViewport },
-  { place: 'banner', size: desktopViewport },
-] as const) {
-  test(`the handle of Instagram shows once at ${sizeName(size)}`, async ({ page }) => {
+for (const size of [phoneViewport, ...largeDesktopViewports]) {
+  test(`the footer starts and ends with the page at ${sizeName(size)}`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
     await scrollToEnd(page);
-    const link = page.getByRole('link', { name: copy.text.instagramLabel });
-    await expect(link).toHaveCount(1);
-    await expect(link).toHaveText(copy.text.instagramHandle);
-    await expect(link).not.toHaveAttribute('data-tooltip');
-    await expect(
-      page.getByRole(place).getByRole('link', { name: copy.text.instagramLabel }),
-    ).toBeVisible();
+    const footer = page.getByRole('contentinfo');
+    await expectAsWideAsPage(
+      footer.locator('[data-part="footer-tagline"]'),
+      footer.locator('[data-part="footer-legal"]'),
+    );
   });
 }
 

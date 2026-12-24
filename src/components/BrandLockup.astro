@@ -1,81 +1,56 @@
 ---
 import { Image } from 'astro:assets';
 import brandLogo from '#assets/brand-logo.webp';
-import InstagramBrandHandleLink from '#components/InstagramBrandHandleLink.astro';
 import { copy } from '#source/copy';
 ---
-<div class="brand-lockup">
-  <a
-    aria-label={copy.text.homeBrandAriaLabel}
-    class="brand-lockup-home"
-    data-part="brand"
-    data-scroll="start"
-    href="/"
-  >
-    <Image
-      alt=""
-      class="brand-lockup-logo"
-      data-part="brand-logo"
-      loading="eager"
-      quality={75}
-      sizes="6rem"
-      src={brandLogo}
-      widths={[120, 240, 320]}
-    />
-  </a>
-  <InstagramBrandHandleLink />
-</div>
+<a
+  aria-label={copy.text.homeBrandAriaLabel}
+  class="brand-lockup"
+  data-part="brand"
+  data-scroll="start"
+  href="/"
+>
+  <Image
+    alt=""
+    class="brand-lockup-logo"
+    data-part="brand-logo"
+    loading="eager"
+    quality={75}
+    sizes="6rem"
+    src={brandLogo}
+    widths={[120, 240, 320]}
+  />
+</a>
 <style>
   .brand-lockup {
-    --brand-handle-rise: calc(var(--brand-logo-height) * 0.13);
-    align-items: baseline;
-    display: grid;
-    grid-template-columns: auto minmax(0, max-content);
-    min-width: 0;
-
-    @media (--large-screen) {
-      --brand-logo-height: 3.5rem;
-    }
-
-    @media (--medium-screen) {
-      --brand-logo-height: 3rem;
-    }
-
-    @media (--screen-from-20) {
-      column-gap: var(--space-8);
-    }
-
-    @media (--screen-up-to-20) {
-      column-gap: var(--space-6);
-    }
-
-    @media (--small-screen) {
-      --brand-handle-display: none;
-    }
-  }
-
-  .brand-lockup-home {
     border-radius: var(--radius-18);
     display: block;
     flex: none;
-    position: relative;
+    justify-self: start;
     transition: opacity var(--duration-200) ease;
-  }
-
-  .brand-lockup-home:active {
-    opacity: 0.7;
-  }
-
-  .brand-lockup-home:hover:not(:active) {
-    @media (hover: hover) {
-      opacity: 0.85;
-    }
   }
 
   .brand-lockup-logo {
     display: block;
     filter: var(--brand-logo-outline);
-    height: var(--brand-logo-height);
     width: auto;
+
+    @media (--large-screen) {
+      height: 3.5rem;
+    }
+
+    @media (--medium-screen) {
+      height: 3rem;
+    }
+  }
+
+  .brand-lockup:active {
+    opacity: 0.7;
+  }
+
+  .brand-lockup:hover:not(:active) {
+    @media (hover: hover) {
+      opacity: 0.85;
+    }
   }
 </style>

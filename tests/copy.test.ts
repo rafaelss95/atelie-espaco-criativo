@@ -4,7 +4,6 @@ import {
   currencyAmount,
   feedbackDetails,
   feedbackRatingAriaLabel,
-  instagramHandleAriaLabel,
   labelExtraPrice,
   labelOrderExtra,
   labelOrderGreeting,
@@ -36,10 +35,9 @@ test('keeps the shopper facing copy in one module', () => {
   expect(Object.keys(copy.text).length).toBeGreaterThan(MINIMUM_COPY_KEY_COUNT);
 });
 
-test('writes the values into the feedbacks and the names of the links', () => {
+test('writes the values into the feedbacks', () => {
   expect(feedbackDetails('Kit Ideal', 'Aracaju/SE')).toBe('Kit Ideal • Aracaju/SE');
   expect(feedbackRatingAriaLabel(RATING, SEVERAL)).toBe('4 de 5 estrelas');
-  expect(instagramHandleAriaLabel('@loja', 'Instagram')).toBe('@loja, Instagram');
 });
 
 test('writes the values into the order', () => {
