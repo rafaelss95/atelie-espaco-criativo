@@ -52,7 +52,11 @@ const kits = schoolLabels.filter(
         ))}
       </div>
       <div class="hero-section-actions" data-part="hero-actions">
-        <WhatsAppButton href={whatsappSiteOrderHref()} partId="hero-whatsapp" />
+        <WhatsAppButton
+          href={whatsappSiteOrderHref()}
+          partId="hero-whatsapp"
+          shouldShineOnArrival
+        />
       </div>
       <HeroPromises />
     </div>

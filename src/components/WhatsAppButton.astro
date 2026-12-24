@@ -8,15 +8,22 @@ type WhatsAppButtonProperties = {
   href: string;
   label?: string;
   partId: string;
+  shouldShineOnArrival?: boolean;
 };
 
 const {
   href,
   label = copy.text.orderOnWhatsAppLabel,
   partId,
+  shouldShineOnArrival = false,
 } = Astro.props as WhatsAppButtonProperties;
 ---
-<Button dataKind={ButtonKind.WHATSAPP} dataPart={partId} href={href}>
+<Button
+  dataKind={ButtonKind.WHATSAPP}
+  dataPart={partId}
+  href={href}
+  shouldShineOnArrival={shouldShineOnArrival}
+>
   <WhatsAppIcon />
   <span>{label}</span>
 </Button>

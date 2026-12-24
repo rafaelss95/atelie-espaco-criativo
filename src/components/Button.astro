@@ -6,6 +6,7 @@ type ButtonProperties = {
   dataPart?: string;
   href?: string;
   isAttached?: boolean;
+  shouldShineOnArrival?: boolean;
 };
 
 const {
@@ -13,6 +14,7 @@ const {
   dataPart,
   href,
   isAttached = false,
+  shouldShineOnArrival = false,
 } = Astro.props as ButtonProperties;
 const isLink = href != null;
 const Tag = isLink ? 'a' : 'button';
@@ -22,6 +24,7 @@ const Tag = isLink ? 'a' : 'button';
   data-attached={isAttached ? '' : undefined}
   data-kind={dataKind}
   data-part={dataPart}
+  data-shine={shouldShineOnArrival ? '' : undefined}
   href={href}
   rel={isLink ? 'noopener' : undefined}
   target={isLink ? '_blank' : undefined}
@@ -30,7 +33,7 @@ const Tag = isLink ? 'a' : 'button';
   <span class="button-content">
     <slot />
   </span>
-  {!isAttached && <span aria-hidden="true" class="shine"></span>}
+  <span aria-hidden="true" class="shine" data-part="shine"></span>
 </Tag>
 <style>
   .button {
@@ -41,6 +44,7 @@ const Tag = isLink ? 'a' : 'button';
     justify-content: center;
     line-height: var(--line-height-snug);
     padding: var(--space-10) var(--button-padding, var(--space-20));
+    position: relative;
   }
 
   .button-content {
@@ -51,9 +55,9 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .button:not([data-attached]) {
+    --shine-inset: -0.125rem;
     border: 0.125rem solid transparent;
     border-radius: var(--radius-pill);
-    position: relative;
   }
 
   .button[data-attached] {
