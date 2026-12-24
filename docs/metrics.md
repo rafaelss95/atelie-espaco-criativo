@@ -28,6 +28,10 @@ The notice shows only when the recorder is on. Its answer stays in the browser. 
 
 The recorder waits for the visitor to accept. It stops when the visitor refuses. Web Analytics sets no cookie, so it does not depend on the answer.
 
+## Parts of PostHog
+
+`src/scripts/recorder-client.ts` loads the small build of PostHog and only the parts that the shop uses, which are the page views, the clicks, the heatmaps, and the session replay. Another feature, such as feature flags, error tracking, or the toolbar, does nothing until its extension enters that file.
+
 ## Events
 
 | Event              | Sent to | When                       |

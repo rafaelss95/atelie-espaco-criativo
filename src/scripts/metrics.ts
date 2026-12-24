@@ -1,5 +1,5 @@
+import type { RecorderOptions } from '#scripts/recorder-client';
 import type { Page } from '#scripts/state';
-import type { RecorderOptions } from '#scripts/visit-recorder';
 import { findPart } from '#scripts/elements';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
 import {

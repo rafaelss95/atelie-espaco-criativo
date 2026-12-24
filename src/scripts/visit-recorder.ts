@@ -1,5 +1,5 @@
-import type { PostHog } from 'posthog-js';
-import { withoutOrderMessage, withoutOrderMessages } from '#source/order-privacy';
+import type { PostHog } from 'posthog-js/dist/module.slim';
+import type { RecorderOptions } from '#scripts/recorder-client';
 
 const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
 let client: PostHog | null = null;
@@ -54,9 +54,10 @@ function load(options: RecorderOptions): void {
 
 async function loadClient(options: RecorderOptions): Promise<void> {
   try {
-    const { default: posthog } = await import('posthog-js');
+    const { openRecorderClient } = await import('#scripts/recorder-client');
     if (isAllowed) {
-      startClient(posthog, options);
+      client = openRecorderClient(options);
+      sendWaitingEvents(client);
     }
   } catch {
     // An ad blocker can refuse the recorder, and the page works without it.
@@ -74,26 +75,6 @@ function sendWaitingEvents(recorder: PostHog): void {
   }
 }
 
-function startClient(posthog: PostHog, { host, key }: RecorderOptions): void {
-  posthog.init(key, {
-    api_host: host,
-    before_send: withoutOrderMessages,
-    defaults: '2026-08-30',
-    disable_surveys: true,
-    persistence: 'memory',
-    person_profiles: 'never',
-    session_recording: {
-      maskAllInputs: true,
-      maskAttributeFn: (_name, value) => withoutOrderMessage(value),
-    },
-  });
-  if (posthog.has_opted_out_capturing()) {
-    posthog.opt_in_capturing({ captureEventName: false });
-  }
-  client = posthog;
-  sendWaitingEvents(posthog);
-}
-
 function whenIdle(start: () => void): void {
   if ('requestIdleCallback' in globalThis) {
     globalThis.requestIdleCallback(start);
@@ -103,7 +84,5 @@ function whenIdle(start: () => void): void {
 }
 
 type ClickProperties = Readonly<Record<string, string>>;
-
-export type RecorderOptions = { host: string; key: string };
 
 type WaitingEvent = { properties: ClickProperties; timestamp: Date };
