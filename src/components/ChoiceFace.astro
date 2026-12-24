@@ -1,0 +1,85 @@
+---
+import Price from '#components/Price.astro';
+import type { ChoiceDetails } from '#source/choice-details.ts';
+
+type Properties = { details: ChoiceDetails };
+
+const { details } = Astro.props as Properties;
+const { mark, measure, price, title, use } = details;
+---
+<span class="choice-face" data-part="choice-face">
+  {mark != null && <span class="choice-face-mark">{mark}</span>}{' '}
+  <span class="choice-face-title">{title}</span>{' '}
+  {measure != null && <span class="choice-face-measure">{measure}</span>}
+  {price != null && (
+    <span>
+      <Price amount={price} />
+    </span>
+  )}{' '}
+  {use != null && (
+    <span class="choice-face-use" data-part="choice-use">
+      {use}
+    </span>
+  )}
+</span>
+<style>
+  .choice-face {
+    align-content: start;
+    background: var(--color-surface);
+    border: 0.09375rem solid var(--choice-border-color, var(--color-border));
+    border-radius: var(--radius-12);
+    display: grid;
+    font-weight: 800;
+    gap: var(--space-4);
+    height: 100%;
+    justify-items: center;
+    line-height: var(--line-height-snug);
+    min-height: 2.75rem;
+    outline: var(--choice-outline, none);
+    outline-offset: 0.1875rem;
+    scale: var(--choice-scale, 1);
+    text-align: center;
+    text-wrap: balance;
+
+    @media (--screen-from-60) {
+      padding: var(--space-12) var(--space-4) var(--space-10);
+    }
+
+    @media (--screen-up-to-60) {
+      padding: var(--space-12) var(--choice-side-room, var(--space-2))
+        var(--space-10);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        border-color var(--duration-200) ease,
+        scale var(--duration-350) var(--ease-out-soft);
+    }
+  }
+
+  .choice-face-mark {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: var(--font-size-22);
+    font-weight: var(--font-weight-display);
+  }
+
+  .choice-face-measure {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 600;
+  }
+
+  .choice-face-title {
+    font-size: min(3.5vw, var(--font-size-15));
+  }
+
+  .choice-face-use {
+    border-top: 0.0625rem solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: min(3.75vw, var(--font-size-13));
+    font-weight: 600;
+    padding: var(--space-6) 0 0;
+    width: 100%;
+  }
+</style>

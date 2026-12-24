@@ -4,6 +4,7 @@ import { activeSchoolLabels } from '#source/school-labels';
 import { boxOf } from '#tests/browser/helpers/boxes';
 
 const EDGE_IN_PIXELS = 1;
+const END_SPACE_IN_PIXELS = 18;
 const kitScreen = { height: 1000, width: 1440 };
 const laptopScreen = { height: 790, width: 1440 };
 const tallScreen = { height: 1400, width: 1440 };
@@ -36,6 +37,23 @@ test('no label page scrolls on a screen that shows it whole', async ({ page }) =
     await page.goto(`/etiquetas/${slug}`);
     await expectWhole(page);
   }
+});
+
+test('the page of a label ends as far from the footer as it starts from the header @mouse', async ({
+  page,
+}) => {
+  await page.setViewportSize(laptopScreen);
+  await page.goto('/etiquetas/cartela-avulsa');
+  const footer = page.locator('[data-part="footer"]');
+  await page.getByRole('main').hover();
+  await expect
+    .poll(async () => {
+      await page.mouse.wheel(0, laptopScreen.height);
+      const order = await boxOf(page.locator('[data-part="label-order-link"]'));
+      const { y: footerTop } = await boxOf(footer);
+      return Math.abs(footerTop - order.y - order.height - END_SPACE_IN_PIXELS);
+    })
+    .toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
 async function expectWhole(page: Page): Promise<void> {

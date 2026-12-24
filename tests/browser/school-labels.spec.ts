@@ -115,9 +115,9 @@ test('a card says little and the page of the label says it all', async ({ page }
   await page.goto('/');
   const card = page.getByRole('main').getByRole('link', { name: KIT_NAME });
   const details = [
-    '11 unidades Tamanho G',
-    '12 unidades Tamanho M',
-    '30 unidades Tamanho P',
+    '11 etiquetas 6x8 cm',
+    '12 etiquetas 3x5 cm',
+    '30 etiquetas 2x5 cm',
     'Na compra deste kit, você ganha um chaveirinho de brinde.',
   ];
   await expect(card).toContainText('53 etiquetas');

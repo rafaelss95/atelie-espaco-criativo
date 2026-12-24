@@ -40,12 +40,19 @@ const overlayId = 'label-sizes';
     font-size: var(--font-size-14);
     font-weight: 800;
     gap: var(--space-6);
-    min-height: 2.75rem;
+    line-height: var(--line-height-flat);
     padding: 0;
+    position: relative;
 
     @media (prefers-reduced-motion: no-preference) {
       transition: opacity var(--duration-200) ease;
     }
+  }
+
+  .show-label-sizes-button::after {
+    content: '';
+    inset: -0.9375rem 0;
+    position: absolute;
   }
 
   .show-label-sizes-button:active {

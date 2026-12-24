@@ -2,8 +2,8 @@
 import ChoiceFieldset from '#components/ChoiceFieldset.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import ShowLabelSizes from '#components/ShowLabelSizes.astro';
-import { copy, schoolLabelStickerCount } from '#source/copy.ts';
-import { labelSizes } from '#source/label-sizes.ts';
+import { sizeDetails } from '#source/choice-details.ts';
+import { copy } from '#source/copy.ts';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
 import { choicePrices, choiceText } from '#source/school-label-price.ts';
 
@@ -18,28 +18,45 @@ const legendByKind = {
 const fieldsets = label.options.map(({ choices, kind }) => ({
   kind,
   options: choices.map((choice) => {
-    const size = labelSizes.find(({ mark }) => mark === choice.mark);
     const count = label.items.find(({ mark }) => mark === choice.mark)?.count;
+    const prices = choicePrices(choice);
     return {
-      mark: choice.mark,
-      measure: size?.measure,
-      prices: choicePrices(choice),
-      title:
-        size == null || count == null
-          ? choice.label
-          : schoolLabelStickerCount(count),
-      use: size?.use ?? choice.use,
+      details: sizeDetails(choice.mark, count) ?? {
+        price: prices?.price,
+        title: choice.label,
+        use: choice.use,
+      },
+      prices,
       value: choiceText(choice),
     };
   }),
 }));
 ---
-{fieldsets.map(({ kind, options }) => (
-  <ChoiceFieldset
-    label={legendByKind[kind]}
-    name={`label-${kind}`}
-    options={options}
-  >
-    {kind === SchoolLabelOptionKind.SIZE && <ShowLabelSizes />}
-  </ChoiceFieldset>
-))}
+{fieldsets.length > 0 && (
+  <div class="school-label-options">
+    {fieldsets.map(({ kind, options }) => (
+      <ChoiceFieldset
+        label={legendByKind[kind]}
+        name={`label-${kind}`}
+        options={options}
+      >
+        {kind === SchoolLabelOptionKind.SIZE && <ShowLabelSizes />}
+      </ChoiceFieldset>
+    ))}
+  </div>
+)}
+<style>
+  .school-label-options {
+    border-bottom: 0.0625rem solid var(--color-border);
+    display: grid;
+    gap: var(--space-24);
+
+    @media (--screen-from-60) {
+      padding: 0 0 var(--space-14);
+    }
+
+    @media (--screen-up-to-60) {
+      padding: 0 0 var(--space-16);
+    }
+  }
+</style>

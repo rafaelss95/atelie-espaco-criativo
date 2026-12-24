@@ -1,14 +1,12 @@
 ---
+import ChoiceFace from '#components/ChoiceFace.astro';
 import CheckIcon from '#components/CheckIcon.astro';
-import Price from '#components/Price.astro';
+import type { ChoiceDetails } from '#source/choice-details.ts';
 import type { ChoicePrices } from '#source/school-label-price.ts';
 
 type ChoiceOption = {
-  mark?: string;
-  measure?: string;
+  details: ChoiceDetails;
   prices?: ChoicePrices | null;
-  title: string;
-  use?: string;
   value: string;
 };
 
@@ -18,11 +16,17 @@ const { label, name, options } = Astro.props as Properties;
 ---
 <fieldset aria-label={label} class="choice-fieldset">
   <div class="choice-fieldset-top">
-    <strong class="choice-fieldset-legend">{label}</strong>
+    <strong class="choice-fieldset-legend" data-part="choice-title">
+      {label}
+    </strong>
     <slot />
   </div>
-  <div class="choice-fieldset-options" data-count={options.length}>
-    {options.map(({ mark, measure, prices, title, use, value }, index) => (
+  <div
+    class="choice-fieldset-options"
+    data-count={options.length}
+    data-part="choice-cards"
+  >
+    {options.map(({ details, prices, value }, index) => (
       <label class="choice-fieldset-card">
         <input
           checked={index === 0}
@@ -33,23 +37,7 @@ const { label, name, options } = Astro.props as Properties;
           type="radio"
           value={value}
         />
-        <span class="choice-fieldset-face" data-part="choice-face">
-          {mark != null && <span class="choice-fieldset-mark">{mark}</span>}{' '}
-          <span class="choice-fieldset-title">{title}</span>{' '}
-          {measure != null && (
-            <span class="choice-fieldset-measure">{measure}</span>
-          )}
-          {prices != null && (
-            <span>
-              <Price amount={prices.price} />
-            </span>
-          )}{' '}
-          {use != null && (
-            <span class="choice-fieldset-use" data-part="choice-use">
-              {use}
-            </span>
-          )}
-        </span>
+        <ChoiceFace details={details} />
       </label>
     ))}
     <span
@@ -74,40 +62,39 @@ const { label, name, options } = Astro.props as Properties;
     position: relative;
   }
 
+  .choice-fieldset-card:active {
+    --choice-scale: 0.97;
+  }
+
+  .choice-fieldset-card:has(:focus-visible) {
+    --choice-outline: 0.1875rem solid var(--color-accent);
+  }
+
+  .choice-fieldset-card:hover {
+    @media (hover: hover) {
+      --choice-border-color: var(--color-border-accent-soft);
+    }
+  }
+
   .choice-fieldset-check {
     align-items: center;
     background: var(--color-accent);
     border-radius: var(--radius-pill);
     color: var(--color-surface);
     display: flex;
-    height: 1.5rem;
     justify-content: center;
     position: absolute;
-    right: 0.25rem;
-    top: -0.75rem;
-    width: 1.5rem;
-  }
+    right: -0.5rem;
+    top: -0.5rem;
 
-  .choice-fieldset-face {
-    align-content: start;
-    background: var(--color-surface);
-    border: 0.09375rem solid var(--color-border);
-    border-radius: var(--radius-12);
-    display: grid;
-    font-weight: 800;
-    gap: var(--space-4);
-    height: 100%;
-    justify-items: center;
-    line-height: var(--line-height-snug);
-    min-height: 2.75rem;
-    padding: var(--space-14) var(--space-4) var(--space-10);
-    text-align: center;
-    text-wrap: balance;
+    @media (--screen-from-60) {
+      height: 1.5rem;
+      width: 1.5rem;
+    }
 
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        border-color var(--duration-200) ease,
-        scale var(--duration-350) var(--ease-out-soft);
+    @media (--screen-up-to-60) {
+      height: 1.375rem;
+      width: 1.375rem;
     }
   }
 
@@ -119,14 +106,9 @@ const { label, name, options } = Astro.props as Properties;
     pointer-events: none;
     position: absolute;
     top: 0;
-    translate: calc(
-      var(--choice-step, 0) * (100% + var(--choice-gap, var(--space-8)))
-    );
+    translate: calc(var(--choice-step, 0) * (100% + var(--choice-gap)));
     width: calc(
-      (
-          100% - (var(--choice-columns, 2) - 1) *
-            var(--choice-gap, var(--space-8))
-        ) /
+      (100% - (var(--choice-columns, 2) - 1) * var(--choice-gap)) /
         var(--choice-columns, 2)
     );
     z-index: var(--layer-raised);
@@ -147,48 +129,17 @@ const { label, name, options } = Astro.props as Properties;
     z-index: var(--layer-raised);
   }
 
-  .choice-fieldset-input:active + .choice-fieldset-face {
-    scale: 0.97;
-  }
-
-  .choice-fieldset-input:focus-visible + .choice-fieldset-face {
-    outline: 0.1875rem solid var(--color-accent);
-    outline-offset: 0.1875rem;
-  }
-
-  .choice-fieldset-input:hover:not(:checked) + .choice-fieldset-face {
-    @media (hover: hover) {
-      border-color: var(--color-border-accent-soft);
-    }
-  }
-
   .choice-fieldset-legend {
     font-size: var(--font-size-13);
     font-weight: 800;
-  }
-
-  .choice-fieldset-mark {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-size: var(--font-size-22);
-    font-weight: var(--font-weight-display);
-  }
-
-  .choice-fieldset-measure {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-13);
-    font-weight: 600;
+    line-height: var(--line-height-snug);
   }
 
   .choice-fieldset-options {
     display: grid;
-    gap: var(--choice-gap, var(--space-8));
+    gap: var(--choice-gap);
     grid-template-columns: repeat(var(--choice-columns, 2), minmax(0, 1fr));
     position: relative;
-
-    @media (--screen-from-60) {
-      --choice-gap: var(--space-12);
-    }
   }
 
   .choice-fieldset-options:has(:nth-child(2) > :checked) {
@@ -199,32 +150,19 @@ const { label, name, options } = Astro.props as Properties;
     --choice-step: 2;
   }
 
+  .choice-fieldset-options:not([data-count='3']) {
+    --choice-side-room: var(--space-8);
+  }
+
   .choice-fieldset-options[data-count='3'] {
     --choice-columns: 3;
   }
 
-  .choice-fieldset-title {
-    font-size: min(3.5vw, var(--font-size-15));
-  }
-
   .choice-fieldset-top {
-    align-items: center;
+    align-items: flex-end;
     display: flex;
     gap: var(--space-12);
     justify-content: space-between;
-    padding: 0 0 var(--choice-label-room, var(--space-8));
-  }
-
-  .choice-fieldset-top:not(:has(button)) {
-    --choice-label-room: var(--space-20);
-  }
-
-  .choice-fieldset-use {
-    border-top: 0.0625rem solid var(--color-border);
-    color: var(--color-text-muted);
-    font-size: min(3.75vw, var(--font-size-13));
-    font-weight: 600;
-    padding: var(--space-6) 0 0;
-    width: 100%;
+    padding: 0 0 var(--choice-label-room);
   }
 </style>

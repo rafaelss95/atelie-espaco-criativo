@@ -59,7 +59,7 @@ const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
     z-index: var(--layer-footer);
 
     @media (--screen-from-45) {
-      padding: var(--space-8) var(--page-gutter) var(--space-14);
+      padding: 0 var(--page-gutter);
     }
 
     @media (--small-screen) {
@@ -80,6 +80,7 @@ const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
 
     @media (--screen-from-45) {
       align-items: center;
+      min-height: var(--header-height);
     }
 
     @media (--small-screen) {

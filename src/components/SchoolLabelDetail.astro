@@ -76,7 +76,7 @@ const isPlain = label.itemsHeading == null;
 
     @media (--screen-from-60) {
       gap: var(--space-4);
-      padding: var(--space-4) 0 var(--space-8);
+      padding: var(--space-4) 0 var(--space-18);
     }
 
     @media (--screen-up-to-60) {
@@ -132,6 +132,8 @@ const isPlain = label.itemsHeading == null;
   }
 
   .school-label-detail-layout {
+    --choice-gap: min(4vw, var(--space-20));
+    --choice-label-room: var(--space-16);
     display: grid;
 
     @media (--screen-from-60) {

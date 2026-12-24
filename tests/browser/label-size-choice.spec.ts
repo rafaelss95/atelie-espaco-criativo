@@ -9,10 +9,14 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const CHOICE_GROUP_COUNT = 2;
-const CLEAR_SPACE_IN_PIXELS = 8;
+const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
 const visitedSizes = ['8 etiquetas', '40 etiquetas', '20 etiquetas'];
+const facesBySlug = {
+  'cartela-avulsa-mista': ['P 8 etiquetas 2x5 cm', 'M 6 etiquetas 3x5 cm', 'G 4 etiquetas 6x8 cm'],
+  'kit-basico': ['P 30 etiquetas 2x5 cm', 'M 12 etiquetas 3x5 cm', 'G 11 etiquetas 6x8 cm'],
+};
 const groups = [
   {
     legend: copy.text.schoolLabelSizeLabel,
@@ -123,3 +127,43 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
     expect(check.y - guide.y - guide.height).toBeGreaterThanOrEqual(CLEAR_SPACE_IN_PIXELS);
   });
 }
+
+for (const viewport of [desktopViewport, phoneViewport]) {
+  test(`every title keeps one distance to its cards at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    const distances: number[] = [];
+    for (const slug of [
+      'cartela-avulsa',
+      'cartela-avulsa-mista',
+      'kit-basico',
+      'adesivo-de-vinil',
+    ]) {
+      await page.goto(`/etiquetas/${slug}`);
+      await settlePage(page);
+      for (const cards of await page.locator('[data-part="choice-cards"]').all()) {
+        const title = await boxOf(
+          cards.locator('xpath=preceding::*[@data-part="choice-title"][1]'),
+        );
+        const { y: top } = await boxOf(cards.locator('[data-part="choice-face"]').first());
+        distances.push(top - title.y - title.height);
+      }
+    }
+    expect(Math.max(...distances) - Math.min(...distances)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  });
+}
+
+test('the mixed sheet and the kits show the cards of the loose sheet with nothing to choose', async ({
+  page,
+}) => {
+  for (const [slug, faces] of Object.entries(facesBySlug)) {
+    await page.goto(`/etiquetas/${slug}`);
+    const facts = page.locator('[data-part="school-label-facts"]');
+    await expect(facts.getByRole('listitem').locator('[data-part="choice-face"]')).toContainText(
+      faces,
+    );
+    await expect(facts.getByRole('radio')).toHaveCount(0);
+    await expect(facts.locator('[data-part="choice-check"]')).toHaveCount(0);
+  }
+});

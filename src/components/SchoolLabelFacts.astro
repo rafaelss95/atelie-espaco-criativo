@@ -1,16 +1,20 @@
 ---
+import ChoiceFace from '#components/ChoiceFace.astro';
 import SchoolLabelItems from '#components/SchoolLabelItems.astro';
 import type { SchoolLabel } from '#source/school-labels.ts';
 import ShowLabelSizes from '#components/ShowLabelSizes.astro';
-import { schoolLabelSize, schoolLabelTotal } from '#source/copy.ts';
-import { isStickerSize, stickerCount } from '#source/school-label-count.ts';
+import { sizeDetails } from '#source/choice-details.ts';
+import { schoolLabelTotal } from '#source/copy.ts';
+import { stickerCount } from '#source/school-label-count.ts';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
 const total = stickerCount(label);
 const isListed = total > 0;
-const sizes = label.items.filter((item) => isStickerSize(item));
+const sizes = label.items.flatMap(
+  ({ count, mark }) => sizeDetails(mark, count) ?? [],
+);
 ---
 <div
   class="school-label-facts"
@@ -20,7 +24,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
 >
   {label.itemsHeading != null && (
     <div class="school-label-facts-top">
-      <p class="school-label-facts-names">
+      <p class="school-label-facts-names" data-part="choice-title">
         <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
         {isListed && (
           <span class="school-label-facts-total">
@@ -33,11 +37,10 @@ const sizes = label.items.filter((item) => isStickerSize(item));
   )}
   <div class="school-label-facts-body">
     {isListed && (
-      <ul class="school-label-facts-sizes">
-        {sizes.map(({ count, mark = '', title }) => (
-          <li class="school-label-facts-size">
-            <strong class="school-label-facts-count">{count}</strong>{' '}
-            <span>{title}</span> <strong>{schoolLabelSize(mark)}</strong>
+      <ul class="school-label-facts-sizes" data-part="choice-cards">
+        {sizes.map((details) => (
+          <li>
+            <ChoiceFace details={details} />
           </li>
         ))}
       </ul>
@@ -63,15 +66,6 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     border-radius: 0 0 var(--radius-16) var(--radius-16);
   }
 
-  .school-label-facts-count {
-    color: var(--color-heading);
-    display: block;
-    font-family: var(--font-display);
-    font-size: var(--facts-count-size, var(--font-size-34));
-    font-weight: var(--font-weight-display);
-    line-height: var(--line-height-flat);
-  }
-
   .school-label-facts-heading {
     color: var(--facts-heading-color, var(--color-heading));
     font-family: var(--font-display);
@@ -86,7 +80,7 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     line-height: var(--line-height-snug);
 
     @media (--screen-up-to-60) {
-      padding: 0 var(--space-12);
+      padding: 0 var(--space-16);
     }
   }
 
@@ -96,38 +90,13 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     text-wrap: balance;
   }
 
-  .school-label-facts-size {
-    background: var(--color-background);
-    border-radius: var(--radius-12);
-    font-size: min(3.75vw, var(--font-size-14));
-    font-weight: 600;
-    line-height: var(--line-height-snug);
-    overflow-wrap: anywhere;
-
-    @media (--screen-from-60) {
-      align-items: center;
-      display: grid;
-      gap: 0 var(--space-6);
-      grid-template-columns: repeat(2, auto);
-      justify-content: center;
-      padding: var(--space-8) 0;
-    }
-
-    @media (--screen-up-to-60) {
-      display: grid;
-      gap: var(--space-2);
-      padding: var(--space-12) var(--space-4);
-      text-align: center;
-    }
-  }
-
   .school-label-facts-sizes {
     display: grid;
-    gap: var(--space-8);
+    gap: var(--choice-gap);
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     @media (--screen-up-to-60) {
-      padding: 0 var(--space-12);
+      padding: 0 var(--space-16);
     }
   }
 
@@ -165,9 +134,8 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     --facts-top-position: space-between;
 
     @media (--screen-from-60) {
-      --facts-count-size: var(--font-size-26);
       --facts-heading-size: var(--font-size-22);
-      --facts-top-padding: 0 0 var(--space-10);
+      --facts-top-padding: 0 0 var(--choice-label-room);
       border-bottom: 0.0625rem solid var(--color-border);
       justify-self: center;
       padding: 0 0 var(--space-14);
@@ -175,7 +143,9 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     }
 
     @media (--screen-up-to-60) {
-      --facts-heading-size: min(4.2vw, var(--font-size-22));
+      --facts-heading-size: min(4vw, var(--font-size-22));
+      --facts-top-padding: var(--space-14) var(--space-16)
+        var(--choice-label-room);
       background: var(--color-surface);
     }
   }
@@ -190,12 +160,6 @@ const sizes = label.items.filter((item) => isStickerSize(item));
     @media (--screen-up-to-60) {
       gap: var(--space-12);
       padding: 0 0 var(--space-4);
-    }
-  }
-
-  .school-label-facts[data-listed] .school-label-facts-count {
-    @media (--screen-from-60) {
-      grid-row: span 2;
     }
   }
 

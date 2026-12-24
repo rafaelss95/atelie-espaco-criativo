@@ -229,10 +229,6 @@ export function schoolLabelQuantity(value: string): string {
   return `Quantidade: ${value}`;
 }
 
-export function schoolLabelSize(mark: string): string {
-  return `Tamanho ${mark}`;
-}
-
 export function schoolLabelSizedUnits(units: string, mark: string): string {
   return `${units}, tamanho ${mark}`;
 }
