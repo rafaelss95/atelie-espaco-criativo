@@ -6,14 +6,14 @@ const REVEAL_STEP_IN_MILLISECONDS = 90;
 const REVEAL_STEP_LIMIT_IN_MILLISECONDS = 450;
 
 export function startReveal(page: Page): void {
-  const sections = findAll('[data-animate]:not([data-reveal-item])');
   const items = findAll('[data-reveal-item]');
+  const shiningButtons = findAll('[data-shine]');
   if (prefersReducedMotion() || !('IntersectionObserver' in globalThis)) {
-    for (const section of sections) {
-      section.toggleAttribute('data-visible', true);
-    }
     for (const item of items) {
       item.toggleAttribute('data-in', true);
+    }
+    for (const button of shiningButtons) {
+      button.toggleAttribute('data-visible', true);
     }
     return;
   }
@@ -27,7 +27,7 @@ export function startReveal(page: Page): void {
     },
     { rootMargin: REVEAL_ROOT_MARGIN, threshold: 0.12 },
   );
-  const elements = [sections, items].flat();
+  const elements = [items, shiningButtons].flat();
   for (const element of elements) {
     observer.observe(element);
   }

@@ -12,6 +12,7 @@ type WhatsAppButtonProperties = {
   label?: string;
   layout: WhatsAppButtonLayoutType;
   partId?: string;
+  shouldShineOnArrival?: boolean;
 };
 
 const {
@@ -19,6 +20,7 @@ const {
   label = copy.text.orderOnWhatsAppLabel,
   layout,
   partId,
+  shouldShineOnArrival = false,
 } = Astro.props as WhatsAppButtonProperties;
 ---
 {layout === WhatsAppButtonLayoutType.COMPACT ? (
@@ -39,6 +41,7 @@ const {
     dataPart={partId}
     href={href}
     rel="noopener"
+    shouldShineOnArrival={shouldShineOnArrival}
     target="_blank"
   >
     <WhatsAppIcon />
