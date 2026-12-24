@@ -2,15 +2,9 @@
 import HeartIcon from '#components/HeartIcon.astro';
 import { copy } from '#source/copy';
 
-const [title, ...paragraphs] = copy.text.sheetNotice.split('\n');
+const paragraphs = copy.text.sheetNotice.split('\n');
 ---
 <div class="sheet-notice" data-part="sheet-notice">
-  <strong>
-    {title}
-    <span class="sheet-notice-heart">
-      <HeartIcon />
-    </span>
-  </strong>
   {paragraphs.map((paragraph, index) => (
     <p>
       {paragraph}

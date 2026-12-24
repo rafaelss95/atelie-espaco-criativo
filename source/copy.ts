@@ -177,7 +177,7 @@ export const copy = {
     schoolLabelsNavigationLabel: 'Etiquetas',
     schoolLabelsPill: 'Volta às aulas',
     sheetNotice:
-      'Atenção, mamãe!\nA cartela de adesivos já possui uma quantidade e disposição de etiquetas predefinidas. Não realizamos alterações no layout, na quantidade ou no tamanho das etiquetas.\nOu seja, não é possível retirar etiquetas de um tamanho para acrescentar em outro. A cartela será enviada exatamente como apresentada na imagem, respeitando a quantidade e a distribuição de cada modelo.\nPedimos que confira todos os detalhes antes de finalizar seu pedido.',
+      'A cartela de adesivos já possui uma quantidade e disposição de etiquetas predefinidas. Não realizamos alterações no layout, na quantidade ou no tamanho das etiquetas.\nOu seja, não é possível retirar etiquetas de um tamanho para acrescentar em outro. A cartela será enviada exatamente como apresentada na imagem, respeitando a quantidade e a distribuição de cada modelo.\nPedimos que confira todos os detalhes antes de finalizar seu pedido.',
     shopTagline: 'Etiquetas escolares personalizadas',
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
