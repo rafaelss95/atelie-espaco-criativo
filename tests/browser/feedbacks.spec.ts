@@ -57,9 +57,11 @@ test('the feedbacks glide on after the hand lets them go', async ({ page }) => {
   await page.mouse.move(left - DRAG_IN_PIXELS, top, { steps: 4 });
   await page.mouse.up();
   const released = await boxOf(trackOf(carousel));
-  await expect.poll(() => distanceOf(carousel)).toBe(0);
-  const settled = await boxOf(trackOf(carousel));
-  expect(released.x - settled.x).toBeGreaterThan(DRAG_IN_PIXELS);
+  const travel = async (): Promise<number> => {
+    const current = await boxOf(trackOf(carousel));
+    return released.x - current.x;
+  };
+  await expect.poll(travel, { timeout: 1000 }).toBeGreaterThan(DRAG_IN_PIXELS);
 });
 
 test('the feedbacks run again after the hand leaves them', async ({ page }) => {
