@@ -1,0 +1,96 @@
+---
+import BlankLabel from '#components/BlankLabel.astro';
+import Card from '#components/Card.astro';
+import LabelIcon from '#components/LabelIcon.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import WhatsAppButton from '#components/WhatsAppButton.astro';
+import { CardVariant } from '#source/card';
+import { copy } from '#source/copy';
+import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type';
+import { whatsappSiteOrderHref } from '#source/whatsapp-href';
+---
+<Section
+  ariaLabel={copy.text.finalCallToActionHeading}
+  part="final-call-to-action"
+>
+  <Card variant={CardVariant.TEAL}>
+    <div class="final-call-to-action-section-layout">
+      <div
+        aria-hidden="true"
+        class="final-call-to-action-section-picture"
+        data-reveal-item
+      >
+        <BlankLabel />
+      </div>
+      <div
+        class="final-call-to-action-section-copy"
+        data-animate="left"
+        data-reveal-item
+      >
+        <SectionHeading
+          heading={copy.text.finalCallToActionHeading}
+          icon={LabelIcon}
+          label={copy.text.schoolLabelsPill}
+        />
+        <div class="final-call-to-action-section-text">
+          {copy.text.finalCallToActionText.split('\n').map((sentence) => (
+            <p>{sentence}</p>
+          ))}
+        </div>
+        <WhatsAppButton
+          href={whatsappSiteOrderHref()}
+          layout={WhatsAppButtonLayoutType.EXPANDED}
+          partId="final-whatsapp"
+        />
+      </div>
+    </div>
+  </Card>
+</Section>
+<style>
+  .final-call-to-action-section-copy {
+    display: grid;
+    gap: var(--space-20);
+
+    @media (--screen-from-45) {
+      justify-items: start;
+    }
+  }
+
+  .final-call-to-action-section-layout {
+    align-items: center;
+    display: grid;
+    gap: var(--space-32);
+
+    @media (--screen-45-to-60) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      padding: var(--space-32);
+    }
+
+    @media (--screen-from-60) {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      padding: var(--space-48);
+    }
+
+    @media (--small-screen) {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-20);
+    }
+  }
+
+  .final-call-to-action-section-picture {
+    justify-self: center;
+    max-width: 24rem;
+    rotate: 3deg;
+    width: 100%;
+
+    @media (--screen-from-45) {
+      order: 1;
+    }
+  }
+
+  .final-call-to-action-section-text {
+    font-size: var(--font-size-17);
+    text-wrap: balance;
+  }
+</style>

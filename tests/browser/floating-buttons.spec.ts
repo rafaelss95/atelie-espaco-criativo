@@ -109,6 +109,17 @@ test('the floating WhatsApp leaves while the questions show their own button @mo
   await expect(chat).toBeVisible();
 });
 
+test('the floating WhatsApp leaves while the last call shows its own button @mouse', async ({
+  page,
+}) => {
+  const chat = floatingChat(page);
+  const call = page.getByRole('region', { name: copy.text.finalCallToActionHeading });
+  await call.getByRole('link').scrollIntoViewIfNeeded();
+  await expect(chat).toBeHidden();
+  await page.getByRole('heading', { level: 1 }).scrollIntoViewIfNeeded();
+  await expect(chat).toBeVisible();
+});
+
 test('WhatsApp opens without moving its icon or its box @mouse', async ({ page }) => {
   const chat = floatingChat(page);
   const icon = chat.locator('svg');

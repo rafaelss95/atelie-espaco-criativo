@@ -78,6 +78,9 @@ export const copy = {
     feedbacksLabel: 'Feedbacks',
     feedbacksNavigationLabel: 'Feedbacks',
     feedbacksSectionHeading: 'Quem já etiquetou',
+    finalCallToActionHeading: 'Falta só o nome',
+    finalCallToActionText:
+      'Escolha as etiquetas e mande o nome, a turma e o tema da criança.\nO resto é com a gente.',
     footerShopName: 'Ateliê Espaço Criativo',
     heroPromiseArt: 'Você aprova a arte antes',
     heroPromiseDelivery: 'Entrega em Aracaju e regiões próximas',
