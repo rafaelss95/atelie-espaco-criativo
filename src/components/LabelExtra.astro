@@ -23,11 +23,13 @@ const extra = await activeLabelExtra();
     />
     <span class="label-extra-body">
       <span class="label-extra-head">
-        <strong class="label-extra-name" id="label-extra-name">
-          {copy.text.labelExtraAdd}
-        </strong>{' '}
-        <span class="label-extra-price" id="label-extra-price">
-          {labelExtraPrice(priceText(extra.priceInReais))}
+        <span class="label-extra-offer">
+          <strong class="label-extra-name" id="label-extra-name">
+            {copy.text.labelExtraAdd}
+          </strong>{' '}
+          <span class="label-extra-price" id="label-extra-price">
+            {labelExtraPrice(priceText(extra.priceInReais))}
+          </span>
         </span>
         <span
           aria-hidden="true"
@@ -159,12 +161,10 @@ const extra = await activeLabelExtra();
 
   .label-extra-name {
     color: var(--color-heading);
-    flex: 1;
     font-family: var(--font-display);
     font-weight: var(--font-weight-display);
     grid-area: name;
     line-height: var(--line-height-snug);
-    white-space: nowrap;
 
     @media (--screen-from-45) {
       font-size: var(--extra-name-size, var(--font-size-16));
@@ -172,6 +172,22 @@ const extra = await activeLabelExtra();
 
     @media (--small-screen) {
       font-size: min(5.2cqw, var(--font-size-20));
+    }
+  }
+
+  .label-extra-offer {
+    align-items: center;
+    column-gap: min(3cqw, var(--space-10));
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    @media (--screen-from-45) {
+      display: var(--extra-head-display, contents);
+    }
+
+    @media (--small-screen) {
+      display: flex;
     }
   }
 
