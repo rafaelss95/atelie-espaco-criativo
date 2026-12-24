@@ -51,7 +51,7 @@ test('WhatsApp floats with a label on wide screens and stays in the header on ph
   if (isPhone(information)) {
     await expect(chat).toBeHidden();
     const header = page.getByRole('banner');
-    await expect(header.locator('[data-order="whatsapp"]')).toBeInViewport();
+    await expect(header.getByRole('link', { name: copy.text.whatsappWord })).toBeInViewport();
     return;
   }
   const label = chat.getByText(copy.text.orderOnWhatsAppLabel);
@@ -65,14 +65,8 @@ test('WhatsApp floats with a label on wide screens and stays in the header on ph
   expect(icon.x + icon.width).toBeLessThan(labelBox.x);
 });
 
-test('the WhatsApp icon stays in the middle of its button at rest @no-tablet', async ({
-  page,
-}, information) => {
+test('the WhatsApp icon stays in the middle of its button at rest @mouse', async ({ page }) => {
   const chat = floatingChat(page);
-  if (isPhone(information)) {
-    await expect(chat).toBeHidden();
-    return;
-  }
   const button = centerOf(await boxOf(chat));
   const icon = centerOf(await boxOf(chat.locator('svg')));
   expect(Math.abs(icon.left - button.left)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);

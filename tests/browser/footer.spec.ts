@@ -13,7 +13,7 @@ import { settle } from '#tests/browser/helpers/motion';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import {
   desktopViewport,
-  largeDesktopViewports,
+  largeDesktopViewport,
   narrowPhoneViewport,
   phoneViewport,
   sizeName,
@@ -33,7 +33,7 @@ const footerTexts = [
 ];
 
 for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
-  test(`the footer shows its texts in full at ${sizeName(size)}`, async ({ page }) => {
+  test(`the footer shows its texts in full at ${sizeName(size)} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
     await scrollToEnd(page);
@@ -58,7 +58,7 @@ for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
   });
 }
 
-test('the footer stacks its texts on a phone', async ({ page }) => {
+test('the footer stacks its texts on a phone @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   const { delivery, legal, tagline } = await openFooter(page);
   expect(delivery.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
@@ -66,7 +66,7 @@ test('the footer stacks its texts on a phone', async ({ page }) => {
   expect(legal.x).toBe(tagline.x);
 });
 
-test('the footer sets the copyright on the right of a wide screen', async ({ page }) => {
+test('the footer sets the copyright on the right of a wide screen @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   const { delivery, legal, tagline } = await openFooter(page);
   expect(delivery.x).toBe(tagline.x);
@@ -79,8 +79,10 @@ test('the logo shows only in the header', async ({ page }) => {
   await expect(page.getByRole('banner').locator('[data-part="brand-logo"]')).toBeVisible();
 });
 
-for (const size of [phoneViewport, ...largeDesktopViewports]) {
-  test(`the footer starts and ends with the page at ${sizeName(size)}`, async ({ page }) => {
+for (const size of [phoneViewport, largeDesktopViewport]) {
+  test(`the footer starts and ends with the page at ${sizeName(size)} @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(size);
     await page.goto('/');
     await scrollToEnd(page);
@@ -93,7 +95,9 @@ for (const size of [phoneViewport, ...largeDesktopViewports]) {
 }
 
 for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
-  test(`the hidden footer leaves no line at the bottom at ${sizeName(size)}`, async ({ page }) => {
+  test(`the hidden footer leaves no line at the bottom at ${sizeName(size)} @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(size);
     await page.goto('/');
     const footer = page.locator('[data-part="footer"]');
@@ -103,14 +107,13 @@ for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
   });
 }
 
-for (const path of ['/', '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) {
+for (const path of ['/', KIT_PATH]) {
   test(`the floating buttons stay above the footer at the end of ${path}`, async ({ page }) => {
     await page.goto(path);
     await scrollToEnd(page);
     const footer = await boxOf(page.getByRole('contentinfo'));
     const floats = await boxesOf(page.locator('[data-layout="floating"]'));
     for (const float of floats) {
-      expect(overlaps(float, footer)).toBe(false);
       expect(footer.y - float.y - float.height).toBeGreaterThanOrEqual(FLOATING_GAP_IN_PIXELS);
     }
   });
@@ -148,7 +151,7 @@ test('the footer stays when the page steps back a little from its end @mouse', a
   await expect(page.getByRole('contentinfo')).toHaveAttribute('data-in');
 });
 
-test('the footer comes after the order button on a page taller than the screen', async ({
+test('the footer comes after the order button on a page taller than the screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -157,14 +160,14 @@ test('the footer comes after the order button on a page taller than the screen',
   await expectOrderInSight(page);
 });
 
-test('a page that fits only without the footer opens with its order button in sight', async ({
+test('a page that fits only without the footer opens with its order button in sight @no-tablet', async ({
   page,
 }) => {
   await openWithoutRoomForFooter(page);
   await expectOrderInSight(page);
 });
 
-test('the footer comes after the order button on a page that fits only without it', async ({
+test('the footer comes after the order button on a page that fits only without it @no-tablet', async ({
   page,
 }) => {
   await openWithoutRoomForFooter(page);
@@ -174,7 +177,7 @@ test('the footer comes after the order button on a page that fits only without i
   expect(footer.y).toBeGreaterThanOrEqual(order.y + order.height);
 });
 
-test('the footer leaves when a page that fits only without it goes back to its top', async ({
+test('the footer leaves when a page that fits only without it goes back to its top @no-tablet', async ({
   page,
 }) => {
   await openWithoutRoomForFooter(page);

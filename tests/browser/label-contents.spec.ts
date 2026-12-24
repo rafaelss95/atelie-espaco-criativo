@@ -7,7 +7,7 @@ import { tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
   laptopViewport,
-  largeDesktopViewports,
+  largeDesktopViewport,
   largePhoneViewport,
   narrowPhoneViewport,
   phoneViewport,
@@ -24,6 +24,13 @@ const giftsBySlug = { chaveiro: 0, 'kit-completo': 2, 'kit-maternal': 1 };
 const kitSlugs = ['kit-maternal', 'kit-basico', 'kit-ideal', 'kit-completo'];
 const measuredSlugs = ['adesivo-de-vinil', 'chaveiro', 'kit-basico', 'kit-completo'];
 const sheetSlugs = ['cartela-avulsa', 'cartela-avulsa-mista'];
+const wideViewports = [
+  laptopViewport,
+  desktopViewport,
+  largeDesktopViewport,
+  { height: 900, width: 1680 },
+  { height: 1080, width: 1920 },
+];
 
 for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
   test(`the page of ${slug} draws every keychain that comes as a gift`, async ({ page }) => {
@@ -35,7 +42,7 @@ for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
 }
 
 for (const slug of kitSlugs) {
-  test(`${slug} lists its sizes, its gift, and the extra beside the fields on a wide screen`, async ({
+  test(`${slug} lists its sizes, its gift, and the extra beside the fields on a wide screen @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
@@ -54,7 +61,9 @@ for (const slug of kitSlugs) {
   });
 }
 
-test('the choices of a sheet stand beside the fields on a wide screen', async ({ page }) => {
+test('the choices of a sheet stand beside the fields on a wide screen @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of sheetSlugs) {
     await page.goto(`/etiquetas/${slug}`);
@@ -66,7 +75,7 @@ test('the choices of a sheet stand beside the fields on a wide screen', async ({
   }
 });
 
-test('the squares of the page run behind the notice of a sheet on a wide screen', async ({
+test('the squares of the page run behind the notice of a sheet on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -82,7 +91,7 @@ test('the squares of the page run behind the notice of a sheet on a wide screen'
   }
 });
 
-test('the squares behind a sheet start at the corner of its card on a wide screen', async ({
+test('the squares behind a sheet start at the corner of its card on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -102,7 +111,9 @@ test('the squares behind a sheet start at the corner of its card on a wide scree
   }
 });
 
-test('a sheet hides the still squares of the page on a wide screen', async ({ page }) => {
+test('a sheet hides the still squares of the page on a wide screen @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of sheetSlugs) {
     await page.goto(`/etiquetas/${slug}`);
@@ -113,8 +124,8 @@ test('a sheet hides the still squares of the page on a wide screen', async ({ pa
   }
 });
 
-for (const viewport of [laptopViewport, desktopViewport, ...largeDesktopViewports]) {
-  test(`no square is cut behind the notice of a sheet at ${String(viewport.width)} pixels`, async ({
+for (const viewport of wideViewports) {
+  test(`no square is cut behind the notice of a sheet at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -126,7 +137,9 @@ for (const viewport of [laptopViewport, desktopViewport, ...largeDesktopViewport
   });
 }
 
-test('the pages of the two sheets are equally tall on a wide screen', async ({ page }) => {
+test('the pages of the two sheets are equally tall on a wide screen @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   const heights: number[] = [];
   for (const slug of sheetSlugs) {
@@ -137,7 +150,9 @@ test('the pages of the two sheets are equally tall on a wide screen', async ({ p
   expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
-test('what comes under the picture shares its card on a wide screen', async ({ page }) => {
+test('what comes under the picture shares its card on a wide screen @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of measuredSlugs) {
     await page.goto(`/etiquetas/${slug}`);
@@ -148,7 +163,7 @@ test('what comes under the picture shares its card on a wide screen', async ({ p
   }
 });
 
-test('the keychain of a kit fills the room between the lines around it on a wide screen', async ({
+test('the keychain of a kit fills the room between the lines around it on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -164,7 +179,7 @@ test('the keychain of a kit fills the room between the lines around it on a wide
   }
 });
 
-test('the gift of a kit stays inside the card of its picture on a small laptop', async ({
+test('the gift of a kit stays inside the card of its picture on a small laptop @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(laptopViewport);
@@ -175,7 +190,7 @@ test('the gift of a kit stays inside the card of its picture on a small laptop',
 });
 
 for (const slug of ['cartela-avulsa', 'chaveiro', 'kit-basico']) {
-  test(`the name and the price of ${slug} share the card of its picture on a phone`, async ({
+  test(`the name and the price of ${slug} share the card of its picture on a phone @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(phoneViewport);
@@ -191,7 +206,7 @@ for (const slug of ['cartela-avulsa', 'chaveiro', 'kit-basico']) {
   });
 }
 
-test('the contents and the order of a kit share a card after the picture on a phone', async ({
+test('the contents and the order of a kit share a card after the picture on a phone @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(phoneViewport);
@@ -206,7 +221,7 @@ test('the contents and the order of a kit share a card after the picture on a ph
 });
 
 for (const viewport of [narrowPhoneViewport, smallPhoneViewport, phoneViewport]) {
-  test(`a measure never leaves its unit on another line at ${String(viewport.width)} pixels`, async ({
+  test(`a measure never leaves its unit on another line at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -220,7 +235,7 @@ for (const viewport of [narrowPhoneViewport, smallPhoneViewport, phoneViewport])
 }
 
 for (const viewport of [desktopViewport, largePhoneViewport, narrowPhoneViewport]) {
-  test(`the size of the gift has its own line at ${String(viewport.width)} pixels`, async ({
+  test(`the size of the gift has its own line at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -237,7 +252,7 @@ for (const { slug, viewport } of [
   { slug: 'adesivo-de-vinil', viewport: desktopViewport },
   { slug: 'cartela-avulsa', viewport: phoneViewport },
 ]) {
-  test(`the lines of ${slug} run from edge to edge at ${String(viewport.width)} pixels`, async ({
+  test(`the lines of ${slug} run from edge to edge at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -254,7 +269,7 @@ for (const { slug, viewport } of [
 }
 
 for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`the line of a choice runs from edge to edge of its card at ${String(viewport.width)} pixels`, async ({
+  test(`the line of a choice runs from edge to edge of its card at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);

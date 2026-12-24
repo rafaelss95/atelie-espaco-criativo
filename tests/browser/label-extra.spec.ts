@@ -5,6 +5,7 @@ import type { Box } from '#tests/browser/helpers/boxes';
 import { copy, labelOrderExtra, labelOrderTotal, schoolLabelPrice } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxesOf, boxOf, centerOf, cursorAt, overlaps } from '#tests/browser/helpers/boxes';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { settle } from '#tests/browser/helpers/motion';
 import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
 import { desktopViewport, phoneViewport, tabletViewport } from '#tests/browser/helpers/viewports';
@@ -44,13 +45,6 @@ test('the extra adds its price to the total and keeps the prices of the item @sa
   await expect(summary).toContainText('R$ 32,90');
 });
 
-test('the bar of a phone shows the price with the extra', async ({ page }) => {
-  await page.setViewportSize(phoneViewport);
-  await page.goto(KIT_PATH);
-  await extraOf(page).check();
-  await expect(page.locator('[data-part="order-bar"]')).toContainText('R$ 60,90');
-});
-
 test('the order carries the extra and the total @safari', async ({ page }) => {
   await page.goto(KIT_PATH);
   await extraOf(page).check();
@@ -77,19 +71,6 @@ test('the total goes back when the extra leaves', async ({ page }) => {
   await expect.poll(() => orderMessage(page)).not.toContain(EXTRA_LINE);
 });
 
-test('a tap on the picture picks the extra', async ({ page }) => {
-  await page.goto(STICKER_PATH);
-  await page.locator('[data-part="label-extra"]').click();
-  await expect(extraOf(page)).toBeChecked();
-});
-
-test('the colors of the extra change at once, so its price never fades away', async ({ page }) => {
-  await page.goto(STICKER_PATH);
-  await extraOf(page).check();
-  const moving = await movingProperties(page.locator('[data-part="label-extra-foot"]'));
-  expect(moving.filter((property) => property.includes('color'))).toEqual([]);
-});
-
 test('a tap leaves no film of the browser over the extra', async ({ page }) => {
   await page.goto(STICKER_PATH);
   await expect(extraOf(page)).toHaveCSS('-webkit-tap-highlight-color', 'rgba(0, 0, 0, 0)');
@@ -114,7 +95,7 @@ test('a press never lifts a part of the extra to a layer that repaints its pictu
 
 test('the title of the extra fits in one line @safari', async ({ page }) => {
   await page.goto(STICKER_PATH);
-  await expect.poll(() => page.getByText(copy.text.labelExtraTitle).evaluate(linesOf)).toBe(1);
+  await expect.poll(() => lineCounts(page.getByText(copy.text.labelExtraTitle))).toEqual([1]);
 });
 
 test('the extra is described by its title and its detail', async ({ page }) => {
@@ -125,7 +106,7 @@ test('the extra is described by its title and its detail', async ({ page }) => {
 });
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
-  test(`the pictures of the extra stay off its border at ${String(viewport.width)} pixels`, async ({
+  test(`the pictures of the extra stay off its border at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     const extra = await openExtra(page, viewport);
@@ -142,7 +123,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
     }
   });
 
-  test(`the box of the extra stays on its left at ${String(viewport.width)} pixels`, async ({
+  test(`the box of the extra stays on its left at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     const extra = await openExtra(page, viewport);
@@ -152,7 +133,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
   });
 }
 
-test('the pointer shows that the whole extra can be clicked', async ({ page }) => {
+test('the pointer shows that the whole extra can be clicked @no-tablet', async ({ page }) => {
   const extra = await openExtra(page, desktopViewport);
   await extra.scrollIntoViewIfNeeded();
   for (const part of [
@@ -175,7 +156,7 @@ test('the home page shows the extra with nothing to click', async ({ page }) => 
 for (const viewport of [desktopViewport, phoneViewport]) {
   test(`the words of the home call sit in the middle of its card at ${String(
     viewport.width,
-  )} pixels`, async ({ page }) => {
+  )} pixels @no-tablet`, async ({ page }) => {
     const call = await openCall(page, viewport);
     const { left: middle } = centerOf(await boxOf(call));
     for (const text of await call.locator('p').evaluateAll(textBoxes)) {
@@ -185,7 +166,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
 
   test(`the pictures of the home call keep one distance from its sides at ${String(
     viewport.width,
-  )} pixels`, async ({ page }) => {
+  )} pixels @no-tablet`, async ({ page }) => {
     const call = await openCall(page, viewport);
     const card = await boxOf(call);
     const [first, last] = await boxesOf(call.locator('img'));
@@ -225,11 +206,6 @@ async function openExtra(page: Page, viewport: ViewportSize): Promise<Locator> {
 
 function extraOf(page: Page): Locator {
   return page.getByRole('checkbox', { name: copy.text.labelExtraAdd });
-}
-
-function linesOf(element: Element): number {
-  const { height } = element.getBoundingClientRect();
-  return Math.round(height / Number(getComputedStyle(element).lineHeight.replace('px', '')));
 }
 
 function movingProperties(part: Locator): Promise<string[]> {

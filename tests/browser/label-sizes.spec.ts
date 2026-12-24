@@ -7,7 +7,7 @@ const SUPPLIES_PER_PICTURE = 3;
 const SUPPLY_COUNT = 9;
 
 for (const viewport of [desktopViewport, narrowPhoneViewport]) {
-  test(`the pile of labels keeps one scale at ${String(viewport.width)} pixels`, async ({
+  test(`the pile of labels keeps one scale at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -24,7 +24,9 @@ for (const viewport of [desktopViewport, narrowPhoneViewport]) {
     }
   });
 
-  test(`the supplies keep one scale at ${String(viewport.width)} pixels`, async ({ page }) => {
+  test(`the supplies keep one scale at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(viewport);
     await page.goto('/');
     const supplies = page.getByRole('main').locator('[data-part="label-size-supply"]');

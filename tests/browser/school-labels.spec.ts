@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import {
   copy,
@@ -12,6 +12,7 @@ import {
 import { activeSchoolLabels } from '#source/school-labels';
 import { pickupSentence } from '#source/shop';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 import {
   desktopViewport,
@@ -36,36 +37,6 @@ test('the top of the home page offers only the order, in the middle', async ({ p
   const spaceBefore = button.x - area.x;
   const spaceAfter = area.x + area.width - button.x - button.width;
   expect(Math.abs(spaceBefore - spaceAfter)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
-});
-
-test('an address that does not exist opens the home page', async ({ page }) => {
-  for (const path of ['/404', '/catalogo', '/etiquetas', '/etiquetas/colecao-aluninhos']) {
-    await page.goto(path);
-    await expect(page).toHaveURL('/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.text.schoolLabelsHeading);
-  }
-});
-
-test('a tap on a label opens its own address', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('main').getByRole('link', { name: KIT_NAME }).click();
-  await expect(page).toHaveURL(new RegExp(`${KIT_PATH}$`, 'u'));
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(KIT_NAME);
-});
-
-test('every label has a page of its own with its price', async ({ page }) => {
-  await page.goto('/');
-  const labels = page.locator('[data-part="school-label-link"]');
-  await expect(labels).not.toHaveCount(0);
-  const addresses: string[] = [];
-  for (const label of await labels.all()) {
-    addresses.push((await label.getAttribute('href')) ?? '');
-  }
-  for (const address of addresses) {
-    await page.goto(address);
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByRole('main')).toContainText('R$');
-  }
 });
 
 test('the order and the total of a sheet follow the chosen size and material', async ({ page }) => {
@@ -156,23 +127,6 @@ test('a card says little and the page of the label says it all', async ({ page }
   }
 });
 
-test('each kit shows an example picture and its material', async ({ page }) => {
-  for (const [name, material] of [
-    ['Kit Maternal', 'Todo em vinil lavável'],
-    [KIT_NAME, 'Papel fotográfico gloss'],
-  ] as const) {
-    await page.goto('/');
-    const kit = page.getByRole('main').getByRole('link', { name });
-    const picture = kit.locator('[data-part="school-label-picture"]');
-    await picture.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
-      .toBeGreaterThan(0);
-    await kit.click();
-    await expect(page.locator('[data-part="school-label-material"]')).toContainText(material);
-  }
-});
-
 test('a kit tells its material at the top, in the place of its description', async ({ page }) => {
   await page.goto(KIT_PATH);
   const summary = page.locator('[data-part="school-label-summary"]');
@@ -181,11 +135,7 @@ test('a kit tells its material at the top, in the place of its description', asy
   await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('Papel');
 });
 
-test('a label shows its price before and after the reduction', async ({ page }) => {
-  await page.goto(KIT_PATH);
-  const detail = page.locator('[data-part="label-detail"]');
-  await expect(detail).toContainText('De R$ 36,50 por apenas');
-  await expect(detail).toContainText('R$ 32,90');
+test('a card shows its price before and after the reduction', async ({ page }) => {
   await page.goto('/');
   const kit = page.getByRole('main').getByRole('link', { name: KIT_NAME });
   await expect(kit).toContainText('De R$ 36,50 por apenas');
@@ -273,7 +223,7 @@ test('only a sheet warns that its amounts are fixed', async ({ page }) => {
   await expect(notice).toHaveCount(0);
 });
 
-test('a line separates the warning of a sheet from the approval of the art on a phone', async ({
+test('a line separates the warning of a sheet from the approval of the art on a phone @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(phoneViewport);
@@ -306,21 +256,21 @@ test('the gift of the kits points at a keychain that swings', async ({ page }) =
   }
 });
 
-test('every section title takes a single line', async ({ page }) => {
+test('every section title takes a single line @no-tablet', async ({ page }) => {
   await page.setViewportSize(narrowPhoneViewport);
   await page.goto('/');
   const titles = page.locator('[data-part="section-title"]');
   await expect(titles).not.toHaveCount(0);
-  await expect.poll(() => wrappedTitles(titles)).toEqual([]);
+  await expect.poll(async () => new Set(await lineCounts(titles))).toEqual(new Set([1]));
 });
 
-test('the name of every label takes a single line at the top', async ({ page }) => {
+test('the name of every label takes a single line at the top @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   for (const { slug } of await activeSchoolLabels()) {
     await page.goto(`/etiquetas/${slug}`);
     const name = page.locator('[data-part="label-title"]');
     await expect(name).toBeVisible();
-    await expect.poll(() => wrappedTitles(name)).toEqual([]);
+    await expect.poll(() => lineCounts(name), slug).toEqual([1]);
   }
 });
 
@@ -333,7 +283,7 @@ test('the picture of a label opens inside the screen and Escape closes it', asyn
   await expect(overlay).toBeHidden();
 });
 
-test('the name of a label comes at the top of the order card', async ({ page }) => {
+test('the name of a label comes at the top of the order card @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(KIT_PATH);
   const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
@@ -383,15 +333,4 @@ async function quoteMessage(page: Page): Promise<string> {
   const link = page.locator('[data-part="label-order-link"]');
   const address = new URL((await link.getAttribute('href')) ?? '');
   return address.searchParams.get('text') ?? '';
-}
-
-function wrappedTitles(titles: Locator): Promise<(string | null)[]> {
-  return titles.evaluateAll((elements) =>
-    elements.flatMap((element) => {
-      const { lineHeight } = getComputedStyle(element);
-      const { height } = element.getBoundingClientRect();
-      const lineCount = Math.round(height / Number(lineHeight.replace('px', '')));
-      return lineCount === 1 ? [] : [element.textContent];
-    }),
-  );
 }

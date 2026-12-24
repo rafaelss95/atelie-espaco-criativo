@@ -29,7 +29,9 @@ const kitSlugs = ['kit-maternal', 'kit-basico', 'kit-ideal', 'kit-completo'];
 const sheetPaths = ['/etiquetas/cartela-avulsa', '/etiquetas/cartela-avulsa-mista'];
 
 for (const { name, slug } of labels) {
-  test(`the cards of ${slug} end together and its picture carries the note`, async ({ page }) => {
+  test(`the cards of ${slug} end together and its picture carries the note @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(desktopViewport);
     await page.goto(`/etiquetas/${slug}`);
     await expect(noteOf(page)).toHaveText(copy.text.illustrativePictureLabel);
@@ -40,7 +42,7 @@ for (const { name, slug } of labels) {
   });
 
   for (const viewport of [desktopViewport, phoneViewport]) {
-    test(`the picture of ${slug} opens at its final size at ${String(viewport.width)} pixels`, async ({
+    test(`the picture of ${slug} opens at its final size at ${String(viewport.width)} pixels @no-tablet`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport);
@@ -67,7 +69,7 @@ for (const { name, slug } of labels) {
 }
 
 for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`the note sits in the corner of the picture of every page at ${String(viewport.width)} pixels`, async ({
+  test(`the note sits in the corner of the picture of every page at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -77,7 +79,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
     }
   });
 
-  test(`the picture opens with no outline and Tab shows a whole one at ${String(viewport.width)} pixels @safari`, async ({
+  test(`the picture opens with no outline and Tab shows a whole one at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -96,7 +98,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
 }
 
 for (const slug of kitSlugs) {
-  test(`the tall photo of ${slug} fills its card on a wide screen`, async ({ page }) => {
+  test(`the tall photo of ${slug} fills its card on a wide screen @no-tablet`, async ({ page }) => {
     await page.setViewportSize(desktopViewport);
     await page.goto(`/etiquetas/${slug}`);
     const card = await boxOf(page.locator('[data-part="label-contents"]'));
@@ -107,7 +109,7 @@ for (const slug of kitSlugs) {
     expect(card.width - width).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
   });
 
-  test(`a small laptop shows the whole photo of ${slug}`, async ({ page }) => {
+  test(`a small laptop shows the whole photo of ${slug} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(laptopViewport);
     await page.goto(`/etiquetas/${slug}`);
     const picture = page.locator('[data-part="school-label-picture"]').first();
@@ -129,7 +131,7 @@ test('a heart beats in the place of a picture that is still loading', async ({ p
 });
 
 for (const viewport of [desktopViewport, phoneViewport, tabletViewport]) {
-  test(`the pictures of the two sheets share one size at ${String(viewport.width)} pixels`, async ({
+  test(`the pictures of the two sheets share one size at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -146,7 +148,7 @@ for (const viewport of [desktopViewport, phoneViewport, tabletViewport]) {
 }
 
 for (const path of sheetPaths) {
-  test(`the notice sits in the middle of the room below the picture on ${path}`, async ({
+  test(`the notice sits in the middle of the room below the picture on ${path} @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
@@ -162,7 +164,7 @@ for (const path of sheetPaths) {
   });
 }
 
-test('the notice of a sheet has no card of its own and the notes keep their size', async ({
+test('the notice of a sheet has no card of its own and the notes keep their size @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -185,7 +187,7 @@ for (const { area, slug } of products) {
     laptopViewport,
     desktopViewport,
   ]) {
-    test(`the page of ${slug} shows the whole product at ${String(viewport.width)} pixels`, async ({
+    test(`the page of ${slug} shows the whole product at ${String(viewport.width)} pixels @no-tablet`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport);
