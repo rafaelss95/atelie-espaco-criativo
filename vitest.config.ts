@@ -6,10 +6,8 @@ export default defineConfig({
   test: {
     coverage: {
       exclude: [
-        'source/brand-lockup-surface.ts',
         'source/button.ts',
         'source/card.ts',
-        'source/icon-size.ts',
         'source/whatsapp-button-layout-type.ts',
       ],
       include: ['source/**/*.ts'],

@@ -12,14 +12,12 @@ const Tag = ariaLabel == null ? 'article' : 'section';
 <style>
   .card {
     border-radius: var(--radius-card);
-    min-width: 0;
     position: relative;
   }
 
   .card[data-variant='about'] {
     border: 0.125rem solid var(--about-card-border);
     box-shadow: var(--shadow-medium);
-    color: var(--about-card-color);
 
     @media (--screen-from-60) {
       background: var(--about-card-background);

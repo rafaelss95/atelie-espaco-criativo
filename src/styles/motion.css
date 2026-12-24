@@ -1,6 +1,6 @@
 .float {
   @media (prefers-reduced-motion: no-preference) {
-    transition: border-color var(--duration-250) ease, transform var(--duration-950) var(--ease-out-soft) var(--reveal-delay), translate var(--duration-550) var(--ease-out-soft);
+    transition: border-color var(--duration-250) ease, translate var(--duration-550) var(--ease-out-soft);
   }
 }
 
@@ -41,7 +41,7 @@
 
 .lift {
   @media (prefers-reduced-motion: no-preference) {
-    transition: background-color var(--duration-250) ease, border-color var(--duration-250) ease, box-shadow var(--duration-250) ease, color var(--duration-250) ease, opacity var(--duration-250) ease, scale var(--duration-350) var(--ease-spring), transform var(--duration-950) var(--ease-out-soft) var(--reveal-delay), translate var(--duration-350) var(--ease-spring);
+    transition: background-color var(--duration-250) ease, border-color var(--duration-250) ease, box-shadow var(--duration-250) ease, color var(--duration-250) ease, opacity var(--duration-250) ease, scale var(--duration-350) var(--ease-spring), translate var(--duration-350) var(--ease-spring);
   }
 }
 
@@ -115,7 +115,7 @@
   }
 }
 
-[data-reveal-item]:not(.float, .lift) {
+[data-reveal-item] {
   @media (prefers-reduced-motion: no-preference) {
     transition: transform var(--duration-950) var(--ease-out-soft) var(--reveal-delay);
   }
@@ -125,17 +125,9 @@
   from {
     opacity: 0;
   }
-
-  to {
-    opacity: 1;
-  }
 }
 
 @keyframes fade-out {
-  from {
-    opacity: 1;
-  }
-
   to {
     opacity: 0;
   }

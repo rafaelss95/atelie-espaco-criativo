@@ -80,11 +80,9 @@ const wideSize = isKit ? '15rem' : '20rem';
     border: 0.1875rem solid var(--label-tone);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-small);
-    color: var(--color-text);
     display: grid;
     grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
     height: 100%;
-    min-width: 0;
     position: relative;
     text-align: center;
   }
@@ -139,7 +137,6 @@ const wideSize = isKit ? '15rem' : '20rem';
     line-height: var(--line-height-flat);
     min-height: var(--label-name-height);
     padding: var(--space-8) var(--space-4);
-    text-align: center;
   }
 
   .school-label-link-original {
@@ -178,25 +175,5 @@ const wideSize = isKit ? '15rem' : '20rem';
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       --label-picture-scale: 1.08;
     }
-  }
-
-  .school-label-link[data-tone='green'] {
-    --label-tone: var(--label-tone-green);
-    --label-tone-soft: var(--label-tone-soft-green);
-  }
-
-  .school-label-link[data-tone='pink'] {
-    --label-tone: var(--label-tone-pink);
-    --label-tone-soft: var(--label-tone-soft-pink);
-  }
-
-  .school-label-link[data-tone='teal'] {
-    --label-tone: var(--label-tone-teal);
-    --label-tone-soft: var(--label-tone-soft-teal);
-  }
-
-  .school-label-link[data-tone='yellow'] {
-    --label-tone: var(--label-tone-yellow);
-    --label-tone-soft: var(--label-tone-soft-yellow);
   }
 </style>

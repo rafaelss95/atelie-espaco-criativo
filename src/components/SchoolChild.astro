@@ -110,10 +110,6 @@ const { child, side } = Astro.props as Properties;
   }
 
   @keyframes school-child-breathe {
-    from {
-      transform: none;
-    }
-
     to {
       transform: scale(0.994, 1.014);
     }
@@ -123,10 +119,6 @@ const { child, side } = Astro.props as Properties;
     from {
       transform: translateX(calc(var(--child-direction) * -130%))
         rotate(calc(var(--child-direction) * -10deg));
-    }
-
-    to {
-      transform: none;
     }
   }
 </style>

@@ -67,7 +67,6 @@ const kits = schoolLabels.filter(
 <style>
   .hero-section {
     max-width: none;
-    padding: 0;
   }
 
   .hero-section-actions {
@@ -89,7 +88,6 @@ const kits = schoolLabels.filter(
       display: grid;
       padding: calc(2.5 * var(--stage-unit)) 0 calc(0.5 * var(--stage-unit));
       place-content: center;
-      position: static;
     }
 
     @media (--screen-up-to-60) {
@@ -119,7 +117,6 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-dot[data-current] {
-    opacity: 1;
     width: 1.625rem;
   }
 
@@ -153,7 +150,6 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-kit {
-    border-radius: var(--radius-card);
     flex: none;
 
     @media (--screen-45-to-60) {
@@ -253,10 +249,6 @@ const kits = schoolLabels.filter(
 
     @media (--screen-from-45) {
       font-size: min(6.4vw, 3.25 * var(--stage-unit));
-    }
-
-    @media (--screen-from-60) {
-      position: relative;
     }
 
     @media (--screen-up-to-60) {

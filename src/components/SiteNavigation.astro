@@ -102,7 +102,7 @@ import { KITS_PATH } from '#source/school-label-path';
     height: 0.15625rem;
     left: 0;
     position: absolute;
-    transform: scaleX(var(--link-line-scale));
+    transform: scaleX(var(--link-line-scale, 0));
     transform-origin: left;
     width: 100%;
 
@@ -120,14 +120,6 @@ import { KITS_PATH } from '#source/school-label-path';
       --link-line-scale: 1;
       color: var(--color-accent);
     }
-
-    @media (hover: none) {
-      --link-line-scale: 0;
-    }
-  }
-
-  .site-navigation-link:not(:hover, [data-active]) {
-    --link-line-scale: 0;
   }
 
   .site-navigation-link[data-active] {

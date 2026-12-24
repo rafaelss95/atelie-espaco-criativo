@@ -1,14 +1,7 @@
----
-import { IconSize } from '#source/icon-size';
-
-type Properties = { size?: IconSize };
-
-const { size = IconSize.MEDIUM } = Astro.props as Properties;
----
 <svg
   aria-hidden="true"
   class="icon"
-  data-size={size}
+  data-size="medium"
   focusable="false"
   viewBox="0 0 24 24"
 >

@@ -11,6 +11,7 @@
   color: var(--color-control-text);
   font-size: var(--font-size-16);
   padding: var(--space-16) var(--space-14) var(--space-10);
+  transition: border-color var(--duration-150) ease;
   width: 100%;
 }
 

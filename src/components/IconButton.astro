@@ -24,6 +24,7 @@ const { ariaLabel, dataPart, tooltip } = Astro.props as IconButtonProperties;
     background: transparent;
     border: 0;
     border-radius: 50%;
+    color: var(--icon-button-color, var(--color-text));
     display: inline-flex;
     flex: none;
     font-size: var(--font-size-22);
@@ -38,12 +39,12 @@ const { ariaLabel, dataPart, tooltip } = Astro.props as IconButtonProperties;
 
   .icon-button:active:hover {
     @media (hover: none) {
-      color: var(--color-accent);
+      --icon-button-color: var(--color-accent);
     }
   }
 
   .icon-button:active:not(:hover) {
-    color: var(--color-accent);
+    --icon-button-color: var(--color-accent);
   }
 
   .icon-button:focus-visible {
@@ -52,17 +53,7 @@ const { ariaLabel, dataPart, tooltip } = Astro.props as IconButtonProperties;
 
   .icon-button:hover {
     @media (hover: hover) {
-      color: var(--color-accent);
+      --icon-button-color: var(--color-accent);
     }
-  }
-
-  .icon-button:hover:not(:active) {
-    @media (hover: none) {
-      color: var(--color-text);
-    }
-  }
-
-  .icon-button:not(:active, :hover) {
-    color: var(--color-text);
   }
 </style>

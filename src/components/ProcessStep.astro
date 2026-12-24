@@ -55,7 +55,6 @@ const {
     gap: var(--space-4);
     grid-area: copy;
     line-height: var(--line-height-cozy);
-    min-width: 0;
     overflow-wrap: anywhere;
     text-wrap: balance;
 
@@ -71,7 +70,7 @@ const {
   .process-step-number {
     align-items: center;
     aspect-ratio: 1;
-    background: var(--step-color);
+    background: var(--label-tone);
     border-radius: 50%;
     color: var(--label-tone-ink);
     display: flex;
@@ -153,22 +152,18 @@ const {
   }
 
   .process-step[data-tone='green'] {
-    --step-color: var(--label-tone-green);
     --step-delay: calc(0.786 * var(--duration-6000));
   }
 
   .process-step[data-tone='pink'] {
-    --step-color: var(--label-tone-pink);
     --step-delay: 0s;
   }
 
   .process-step[data-tone='teal'] {
-    --step-color: var(--label-tone-teal);
     --step-delay: calc(0.371 * var(--duration-6000));
   }
 
   .process-step[data-tone='yellow'] {
-    --step-color: var(--label-tone-yellow);
     --step-delay: calc(0.571 * var(--duration-6000));
   }
 

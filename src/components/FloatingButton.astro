@@ -89,7 +89,7 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .floating-button-label {
-    clip-path: var(--floating-label-shape);
+    clip-path: var(--floating-label-shape, var(--floating-label-rest));
 
     @media (prefers-reduced-motion: no-preference) {
       transition: clip-path var(--duration-400) var(--ease-out-soft);
@@ -99,7 +99,7 @@ const Tag = isLink ? 'a' : 'button';
   .floating-button-pill {
     align-items: center;
     background: var(--floating-background);
-    clip-path: var(--floating-shape);
+    clip-path: var(--floating-shape, var(--floating-circle));
     display: flex;
     flex: none;
     height: 100%;
@@ -117,7 +117,9 @@ const Tag = isLink ? 'a' : 'button';
     pointer-events: none;
     position: absolute;
     top: 0;
-    transform: translateX(var(--floating-icon-shift));
+    transform: translateX(
+      var(--floating-icon-shift, var(--floating-icon-rest))
+    );
     width: 100%;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -147,22 +149,10 @@ const Tag = isLink ? 'a' : 'button';
       --floating-label-shape: inset(0);
       --floating-shape: inset(0 0 0 0 round var(--radius-pill));
     }
-
-    @media (hover: none) {
-      --floating-icon-shift: var(--floating-icon-rest);
-      --floating-label-shape: var(--floating-label-rest);
-      --floating-shape: var(--floating-circle);
-    }
   }
 
   .floating-button:not(:focus-visible) {
     width: var(--floating-size);
-  }
-
-  .floating-button:not(:focus-visible, :hover) {
-    --floating-icon-shift: var(--floating-icon-rest);
-    --floating-label-shape: var(--floating-label-rest);
-    --floating-shape: var(--floating-circle);
   }
 
   .floating-button:not([data-kind='whatsapp'], [hidden]) {
@@ -224,10 +214,6 @@ const Tag = isLink ? 'a' : 'button';
     --floating-label-rest: inset(0 0 0 calc(100% + var(--floating-gap)));
     justify-content: flex-end;
     right: var(--page-gutter);
-  }
-
-  .floating-button[hidden] {
-    display: none;
   }
 
   @keyframes floating-button-release {

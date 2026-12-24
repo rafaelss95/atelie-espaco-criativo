@@ -99,27 +99,19 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
 </Section>
 <style>
   .faq-section-item {
+    background: var(--item-background, var(--faq-item-background));
     border: 0.0625rem solid var(--color-border);
     border-radius: var(--radius-card);
+    box-shadow: var(--item-shadow, var(--shadow-small));
     position: relative;
   }
 
   .faq-section-item:hover:not([open]) {
     @media (hover: hover) {
-      background: var(--faq-item-hover-background);
+      --item-background: var(--faq-item-hover-background);
+      --item-shadow: var(--shadow-medium);
       border-color: var(--color-border-accent-soft);
-      box-shadow: var(--shadow-medium);
     }
-
-    @media (hover: none) {
-      background: var(--faq-item-background);
-      box-shadow: var(--shadow-small);
-    }
-  }
-
-  .faq-section-item:not(:hover, [open]) {
-    background: var(--faq-item-background);
-    box-shadow: var(--shadow-small);
   }
 
   .faq-section-item:not([open]) .faq-section-question:hover {
@@ -129,9 +121,9 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
   }
 
   .faq-section-item[open] {
-    background: var(--faq-item-open-background);
+    --item-background: var(--faq-item-open-background);
+    --item-shadow: var(--shadow-medium);
     border-color: var(--faq-item-open-border);
-    box-shadow: var(--shadow-medium);
   }
 
   .faq-section-item[open]:not([data-closing]) .faq-section-question::after {

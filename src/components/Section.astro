@@ -3,12 +3,7 @@ type SectionProperties = { ariaLabel?: string; id?: string; part?: string };
 
 const { ariaLabel, id, part = id } = Astro.props as SectionProperties;
 ---
-<section
-  aria-label={ariaLabel}
-  class="section"
-  data-part={part}
-  id={id}
->
+<section aria-label={ariaLabel} class="section" data-part={part} id={id}>
   <slot />
 </section>
 <style>
