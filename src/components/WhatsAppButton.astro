@@ -24,29 +24,37 @@ const {
   shouldShineOnArrival = false,
 } = Astro.props as WhatsAppButtonProperties;
 ---
-{layout === WhatsAppButtonLayoutType.COMPACT ? (
-  <HeaderIconButton
-    ariaLabel={copy.text.whatsappWord}
-    dataOrder="whatsapp"
-    dataPart={partId}
-    href={href}
-    tone={HeaderIconTone.WHATSAPP}
-    tooltip={copy.text.whatsappWord}
-  >
-    <WhatsAppIcon />
-  </HeaderIconButton>
-) : (
-  <Button
-    dataKind={ButtonKind.WHATSAPP}
-    dataOrder="whatsapp"
-    dataPart={partId}
-    href={href}
-    isCompact={layout === WhatsAppButtonLayoutType.SMALL}
-    rel="noopener"
-    shouldShineOnArrival={shouldShineOnArrival}
-    target="_blank"
-  >
-    <WhatsAppIcon />
-    {label == null ? <OrderLabel /> : <span>{label}</span>}
-  </Button>
-)}
+{(() => {
+  switch (layout) {
+    case WhatsAppButtonLayoutType.COMPACT:
+      return (
+        <HeaderIconButton
+          ariaLabel={copy.text.whatsappWord}
+          dataOrder="whatsapp"
+          dataPart={partId}
+          href={href}
+          tone={HeaderIconTone.WHATSAPP}
+          tooltip={copy.text.whatsappWord}
+        >
+          <WhatsAppIcon />
+        </HeaderIconButton>
+      );
+    case WhatsAppButtonLayoutType.EXPANDED:
+    case WhatsAppButtonLayoutType.SMALL:
+      return (
+        <Button
+          dataKind={ButtonKind.WHATSAPP}
+          dataOrder="whatsapp"
+          dataPart={partId}
+          href={href}
+          isCompact={layout === WhatsAppButtonLayoutType.SMALL}
+          rel="noopener"
+          shouldShineOnArrival={shouldShineOnArrival}
+          target="_blank"
+        >
+          <WhatsAppIcon />
+          {label == null ? <OrderLabel /> : <span>{label}</span>}
+        </Button>
+      );
+  }
+})()}

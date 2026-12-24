@@ -62,7 +62,7 @@ test('the arrow stays at the right end of the bar @safari', async ({ page }) => 
   const bar = barOf(page);
   await expect(bar).toBeInViewport({ ratio: 1 });
   const label = await boxOf(labelOf(bar));
-  const arrow = await boxOf(bar.locator('svg'));
+  const arrow = await boxOf(bar.locator('svg').last());
   const screen = await screenOf(page);
   const distanceToLabel = arrow.x - (label.x + label.width);
   const distanceToEnd = screen.width - (arrow.x + arrow.width);
@@ -109,5 +109,5 @@ function barOf(page: Page): Locator {
 }
 
 function labelOf(bar: Locator): Locator {
-  return bar.getByText(copy.text.orderLabel);
+  return bar.locator('[data-part="order-bar-title"]');
 }
