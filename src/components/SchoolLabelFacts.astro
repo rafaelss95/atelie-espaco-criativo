@@ -27,34 +27,21 @@ const sizes = label.items.flatMap(
       <ShowLabelSizes />
     </ChoiceTop>
   )}
-  <div class="school-label-facts-body">
-    {isListed && (
-      <ul class="school-label-facts-sizes" data-part="choice-cards">
-        {sizes.map((details) => (
-          <li>
-            <ChoiceFace details={details} />
-          </li>
-        ))}
-      </ul>
-    )}
-    {label.material != null && (
-      <p class="school-label-facts-material" data-part="school-label-material">
-        <strong>{label.material}</strong>
-        {label.materialUse != null && <span>{label.materialUse}</span>}
-      </p>
-    )}
-    {!isListed && <SchoolLabelItems label={label} />}
-  </div>
+  {isListed ? (
+    <ul class="school-label-facts-sizes" data-part="choice-cards">
+      {sizes.map((details) => (
+        <li>
+          <ChoiceFace details={details} />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <SchoolLabelItems label={label} />
+  )}
 </div>
 <style>
   .school-label-facts {
     min-width: 0;
-  }
-
-  .school-label-facts-material {
-    display: grid;
-    font-size: var(--font-size-14);
-    line-height: var(--line-height-snug);
   }
 
   .school-label-facts-sizes {
@@ -82,18 +69,6 @@ const sizes = label.items.flatMap(
         inset -0.125rem 0 var(--color-border);
       grid-area: facts;
       padding: var(--space-14) var(--space-16) var(--space-16);
-    }
-  }
-
-  .school-label-facts[data-listed] .school-label-facts-body {
-    display: grid;
-
-    @media (--screen-from-60) {
-      gap: var(--space-10);
-    }
-
-    @media (--screen-up-to-60) {
-      gap: var(--space-12);
     }
   }
 </style>

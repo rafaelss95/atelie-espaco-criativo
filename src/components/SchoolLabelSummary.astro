@@ -8,13 +8,11 @@ import { firstPrice } from '#source/school-label-price';
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const isDescribed = label.category !== SchoolLabelCategory.SHEET;
+const hasMaterial = label.material != null;
+const isDescribed =
+  !hasMaterial && label.category !== SchoolLabelCategory.SHEET;
 ---
-<div
-  class="school-label-summary"
-  data-described={isDescribed ? '' : undefined}
-  data-part="school-label-summary"
->
+<div class="school-label-summary" data-part="school-label-summary">
   <h1 class="school-label-summary-title" data-part="label-title">
     {label.name}
   </h1>
@@ -24,8 +22,14 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
       <Price amount={firstPrice(label)} part="chosen-price" />
     </strong>
   </p>
+  {hasMaterial && (
+    <p class="school-label-summary-detail" data-part="school-label-material">
+      <strong class="school-label-summary-material">{label.material}</strong>{' '}
+      {label.materialUse}
+    </p>
+  )}
   {isDescribed && (
-    <p class="school-label-summary-description" data-part="label-description">
+    <p class="school-label-summary-detail" data-part="label-description">
       {label.description}
     </p>
   )}
@@ -62,11 +66,16 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
     line-height: var(--line-height-flat);
   }
 
-  .school-label-summary-description {
+  .school-label-summary-detail {
     color: var(--color-text-muted);
     font-size: var(--font-size-15);
     line-height: var(--line-height-snug);
     text-wrap: balance;
+  }
+
+  .school-label-summary-material {
+    color: var(--color-text);
+    display: block;
   }
 
   .school-label-summary-price {
@@ -94,7 +103,8 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
     overflow-wrap: break-word;
   }
 
-  .school-label-summary[data-described] .school-label-summary-price {
+  .school-label-summary:has(.school-label-summary-detail)
+    .school-label-summary-price {
     @media (--large-screen) {
       grid-row: 1 / span 2;
     }

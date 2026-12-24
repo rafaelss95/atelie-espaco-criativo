@@ -154,6 +154,14 @@ test('each kit shows an example picture and its material', async ({ page }) => {
   }
 });
 
+test('a kit tells its material at the top, in the place of its description', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const summary = page.locator('[data-part="school-label-summary"]');
+  await expect(summary).toContainText('Papel fotográfico gloss Ideal para itens não laváveis');
+  await expect(summary.locator('[data-part="label-description"]')).toHaveCount(0);
+  await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('Papel');
+});
+
 test('a label shows its price before and after the reduction', async ({ page }) => {
   await page.goto(KIT_PATH);
   const detail = page.locator('[data-part="label-detail"]');
@@ -336,7 +344,7 @@ test('the quote carries the details of the form', async ({ page }) => {
 
 async function fillLabel(page: Page): Promise<void> {
   const main = page.getByRole('main');
-  await main.getByLabel(copy.text.fullNameLabel).fill(CHILD_NAME);
+  await main.getByLabel(copy.text.childNameLabel, { exact: true }).fill(CHILD_NAME);
   await main.getByLabel(copy.text.schoolClassLabel, { exact: true }).fill(CLASS_NAME);
   await main.getByLabel(copy.text.schoolLabelThemeLabel, { exact: true }).fill(THEME_NAME);
 }

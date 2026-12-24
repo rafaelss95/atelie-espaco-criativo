@@ -60,7 +60,7 @@ test('a choice shows its price only when it has one', async () => {
   expect(choiceText({ label: '8 unidades' })).toBe('8 unidades');
   const labels = await activeSchoolLabels();
   const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
-  expect(sheet?.options.map(({ kind }) => kind)).toEqual(['size', 'material']);
+  expect(sheet?.options.map(({ kind }) => kind)).toEqual(['material', 'size']);
 });
 
 test('a kit lists the three sizes and a keychain lists none', async () => {

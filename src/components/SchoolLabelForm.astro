@@ -40,13 +40,13 @@ const { label } = Astro.props as Properties;
     )}
     <p class="school-label-form-hint">{copy.text.schoolLabelThemeHint}</p>
     <div class="school-label-form-names">
-      <FloatField label={copy.text.fullNameLabel}>
+      <FloatField label={copy.text.childNameLabel}>
         <input
-          aria-label={copy.text.fullNameLabel}
+          aria-label={copy.text.childNameLabel}
           autocomplete="off"
           maxlength="40"
           name="person-name"
-          placeholder={copy.text.fullNamePlaceholder}
+          placeholder={copy.text.childNamePlaceholder}
           type="text"
         />
       </FloatField>

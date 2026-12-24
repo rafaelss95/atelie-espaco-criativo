@@ -10,7 +10,7 @@ const extra = await activeLabelExtra();
 {extra != null && (
   <label class="label-extra" data-part="label-extra">
     <input
-      aria-describedby="label-extra-detail"
+      aria-describedby="label-extra-title label-extra-detail"
       aria-labelledby="label-extra-name"
       class="label-extra-input"
       data-extra-price={extra.priceInReais}
@@ -24,8 +24,8 @@ const extra = await activeLabelExtra();
     <span class="label-extra-body">
       <LabelExtraPictures alt={extra.pictureAlt} />
       <span class="label-extra-copy">
-        <strong class="label-extra-question">
-          {copy.text.labelExtraQuestion}
+        <strong class="label-extra-title" id="label-extra-title">
+          {copy.text.labelExtraTitle}
         </strong>
         <span class="label-extra-detail" id="label-extra-detail">
           {copy.text.labelExtraDetail}
@@ -168,7 +168,7 @@ const extra = await activeLabelExtra();
     white-space: nowrap;
   }
 
-  .label-extra-question {
+  .label-extra-title {
     color: var(--color-heading);
     font-family: var(--font-display);
     font-weight: var(--font-weight-display);

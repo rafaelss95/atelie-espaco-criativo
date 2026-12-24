@@ -109,9 +109,16 @@ test('a press never lifts a part of the extra to a layer that repaints its pictu
   await expect(card.getByRole('img')).toHaveAttribute('decoding', 'sync');
 });
 
-test('the question of the extra fits in one line @safari', async ({ page }) => {
+test('the title of the extra fits in one line @safari', async ({ page }) => {
   await page.goto(STICKER_PATH);
-  await expect.poll(() => page.getByText(copy.text.labelExtraQuestion).evaluate(linesOf)).toBe(1);
+  await expect.poll(() => page.getByText(copy.text.labelExtraTitle).evaluate(linesOf)).toBe(1);
+});
+
+test('the extra is described by its title and its detail', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  await expect(extraOf(page)).toHaveAccessibleDescription(
+    `${copy.text.labelExtraTitle} ${copy.text.labelExtraDetail}`,
+  );
 });
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {

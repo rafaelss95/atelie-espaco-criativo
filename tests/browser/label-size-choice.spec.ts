@@ -91,6 +91,14 @@ test('the sizes of the loose sheet open their comparison', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: copy.text.labelSizesLink })).toBeVisible();
 });
 
+test('the loose sheet asks for its material before its size', async ({ page }) => {
+  await page.goto(SHEET_PATH);
+  await expect(page.locator('[data-part="label-form"] [data-part="choice-title"]')).toHaveText([
+    copy.text.schoolLabelMaterialLabel,
+    copy.text.schoolLabelSizeLabel,
+  ]);
+});
+
 test('the loose sheet tells the amounts once', async ({ page }) => {
   await page.goto(SHEET_PATH);
   await expect(page.locator('[data-part="school-label-facts"]')).toHaveCount(0);
@@ -128,7 +136,7 @@ test('the frame changes card at once for who asks for less motion', async ({ pag
   );
 });
 
-test('only the sheets leave the description out of the top', async ({ page }) => {
+test('the sheets leave the description out of the top', async ({ page }) => {
   const description = page.locator('[data-part="label-description"]');
   await page.goto(SHEET_PATH);
   await expect(description).toHaveCount(0);
