@@ -1,6 +1,6 @@
 import type { Page } from '#scripts/state';
 import { findPart, partSelector, prefersReducedMotion } from '#scripts/elements';
-import { isReturningHome } from '#scripts/return';
+import { isReturning } from '#scripts/return';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
 const HASH_SIGN_PATTERN = /^#/u;
@@ -36,7 +36,7 @@ export function startNavigation({ signal }: Page): void {
     document.querySelector(partSelector(pendingPart))?.scrollIntoView();
   }
   updateScrollSpy();
-  if (!isReturningHome()) {
+  if (!isReturning()) {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         scrollToHash(signal);
