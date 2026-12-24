@@ -39,7 +39,7 @@ test('a press on the order button changes its color and keeps its edges', async 
 test('the focus ring of the order button stays inside the card', async ({ page }) => {
   await page.goto('/etiquetas/kit-basico');
   const order = page.locator(ORDER);
-  await page.locator('[name="person-notes"]').focus();
+  await page.locator('[name="label-extra"]').focus();
   await page.keyboard.press('Tab');
   await expect(order).toBeFocused();
   await expect(order).toHaveCSS('outline-style', 'solid');
