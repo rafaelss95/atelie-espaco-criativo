@@ -9,17 +9,26 @@ export function startOrderBar({ signal }: Page): void {
   if (bar == null || form == null) {
     return;
   }
+  const root = document.documentElement;
   const toTop = findPart('to-top', HTMLElement);
-  const observer = new IntersectionObserver(
+  const keepRoom = (): void => {
+    const heightInPixels = bar.dataset.in == null ? 0 : bar.offsetHeight;
+    root.style.setProperty('--order-bar-height', `${String(heightInPixels)}px`);
+  };
+  const formObserver = new IntersectionObserver(
     (entries) => {
       const isShown = entries.at(-1)?.isIntersecting === false;
       bar.toggleAttribute('data-in', isShown);
       toTop?.toggleAttribute('data-covered', isShown);
+      keepRoom();
     },
     { rootMargin: FORM_REACHED_MARGIN },
   );
-  observer.observe(form);
+  const sizeObserver = new ResizeObserver(keepRoom);
+  formObserver.observe(form);
+  sizeObserver.observe(bar);
   signal.addEventListener('abort', () => {
-    observer.unobserve(form);
+    formObserver.unobserve(form);
+    sizeObserver.unobserve(bar);
   });
 }

@@ -1,4 +1,4 @@
-import type { BrowserContext, Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page, ViewportSize } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
@@ -10,11 +10,13 @@ import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
 import { METRICS_ADDRESS } from '#tests/browser/helpers/metrics-site';
 import { recorderText, visitorOptions, watchMetrics } from '#tests/browser/helpers/metrics-visit';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { ThemeName } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
   largePhoneViewport,
   phoneViewport,
+  sidewaysPhoneViewport,
   smallPhoneViewport,
 } from '#tests/browser/helpers/viewports';
 
@@ -43,6 +45,37 @@ test('the notice asks once and remembers the answer', async ({ page }) => {
   await page.goto(KIT_PATH);
   await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
   await expect(notice).toBeHidden();
+});
+
+test('the notice stands on the order bar of a phone', async ({ page }) => {
+  const { bar, notice } = await openKitOnPhone(page);
+  const barBox = await boxOf(bar);
+  expect(await endOf(notice)).toBe(barBox.y);
+  await bar.click();
+});
+
+test('the notice goes back to the foot when the order bar leaves', async ({ page }) => {
+  const { bar, notice } = await openKitOnPhone(page);
+  await scrollToEnd(page);
+  await expect(bar).toBeHidden();
+  await expect.poll(() => endOf(notice)).toBe(phoneViewport.height);
+});
+
+test('the notice goes back to the foot on a page without the order bar', async ({ page }) => {
+  const { notice } = await openKitOnPhone(page);
+  await page.locator('[data-part="back-link"]').click();
+  await expect(page.locator('[data-part="start"]')).toBeVisible();
+  await expect.poll(() => endOf(notice)).toBe(phoneViewport.height);
+});
+
+test('the open menu stays above the notice on a phone on its side', async ({ page }) => {
+  await openKitOnPhone(page, sidewaysPhoneViewport);
+  await page.locator('[data-part="menu-toggle"]').click();
+  await page
+    .locator('[data-part="site-navigation"]')
+    .getByRole('link', { name: copy.text.faqNavigationLabel })
+    .click();
+  await expect(page.locator('[data-part="start"]')).toBeVisible();
 });
 
 test('a refusal keeps the recorder off on the next pages', async ({ page }) => {
@@ -171,6 +204,11 @@ async function answerInNewTab(context: BrowserContext, choice: CookieChoice): Pr
   await tab.goto('/apple-touch-icon.png');
 }
 
+async function endOf(locator: Locator): Promise<number> {
+  const box = await boxOf(locator);
+  return box.y + box.height;
+}
+
 async function expectHeardAnswer(page: Page, choice: CookieChoice): Promise<void> {
   await expect(page.locator('html')).toHaveAttribute('data-heard-answer', choice);
 }
@@ -191,8 +229,23 @@ function noticeOf(page: Page): Locator {
   return page.getByRole('region', { name: copy.text.cookieNoticeTitle });
 }
 
+async function openKitOnPhone(
+  page: Page,
+  viewport: ViewportSize = phoneViewport,
+): Promise<KitOnPhone> {
+  await page.setViewportSize(viewport);
+  await watchMetrics(page);
+  await page.goto(KIT_PATH);
+  const bar = page.locator('[data-part="order-bar"]');
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await settlePage(page);
+  return { bar, notice: noticeOf(page) };
+}
+
 function recordedPageCount(visit: MetricsVisit): number {
   return recorderText(visit).split('"event":"$pageview"').length - 1;
 }
 
 type FooterLines = { legal: Box; link: Box; shop: Box; tagline: Box };
+
+type KitOnPhone = { bar: Locator; notice: Locator };
