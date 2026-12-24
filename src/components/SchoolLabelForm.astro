@@ -148,6 +148,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     min-width: 0;
 
     @media (--screen-from-60) {
+      --attached-start-radius: 0;
       --card-room: var(--space-18);
     }
 
@@ -198,7 +199,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     @media (--large-screen) {
       border-top: 0.0625rem solid var(--color-border);
       grid-area: extra;
-      padding: 0 0 var(--space-2) var(--space-2);
+      padding-bottom: var(--space-2);
     }
   }
 
@@ -317,16 +318,15 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
   .school-label-form[data-split] {
     @media (--large-screen) {
-      --attached-start-radius: 0;
       --choice-use-breaks: pre-line;
       --divider-display: none;
       --extra-areas: 'head head' auto 'detail pictures' minmax(0, 1fr) /
         minmax(0, 1fr) 15.25rem;
       --extra-detail-place: center;
+      --extra-end-line: 0;
       --extra-end-room: 0;
       --extra-head-display: flex;
       --extra-name-size: var(--font-size-18);
-      --extra-radius: 0 0 0 var(--radius-16);
       --extra-start-room: var(--space-6);
       --form-card-display: contents;
       --form-display: grid;

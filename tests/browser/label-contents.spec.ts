@@ -1,13 +1,13 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxesOf, boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import { TRANSPARENT } from '#tests/browser/helpers/colors';
+import { settle } from '#tests/browser/helpers/motion';
 import { tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
   laptopViewport,
-  largeDesktopViewports,
   largePhoneViewport,
   narrowPhoneViewport,
   phoneViewport,
@@ -15,15 +15,13 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const CARD_BORDERS_IN_PIXELS = 4;
-const CARD_BORDER_IN_PIXELS = 2;
 const EDGE_IN_PIXELS = 2;
-const LINE_IN_PIXELS = 0.5;
-const SQUARE_IN_PIXELS = 44;
 const WIDEST_GIFT_GAP_IN_PIXELS = 48;
 const giftsBySlug = { chaveiro: 0, 'kit-completo': 2, 'kit-maternal': 1 };
 const kitSlugs = ['kit-maternal', 'kit-basico', 'kit-ideal', 'kit-completo'];
 const measuredSlugs = ['adesivo-de-vinil', 'chaveiro', 'kit-basico', 'kit-completo'];
 const sheetSlugs = ['cartela-avulsa', 'cartela-avulsa-mista'];
+const itemSlugs = [kitSlugs, sheetSlugs, ['adesivo-de-vinil', 'chaveiro']].flat();
 
 for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
   test(`the page of ${slug} draws every keychain that comes as a gift`, async ({ page }) => {
@@ -66,94 +64,46 @@ test('the choices of a sheet stand beside the fields on a wide screen', async ({
   }
 });
 
-test('the squares of the page run behind the notice of a sheet on a wide screen', async ({
-  page,
-}) => {
-  await page.setViewportSize(desktopViewport);
-  for (const slug of sheetSlugs) {
-    await page.goto(`/etiquetas/${slug}`);
-    const contents = page.locator('[data-part="label-contents"]');
-    const notice = contents.locator('[data-part="label-notice"]');
-    await expect(notice).toBeVisible();
-    for (const part of [contents, notice]) {
-      await expect(part).toHaveCSS('background-image', 'none');
-      await expect(part).toHaveCSS('background-color', TRANSPARENT);
-    }
-  }
-});
-
-test('the squares behind a sheet start at the corner of its card on a wide screen', async ({
-  page,
-}) => {
-  await page.setViewportSize(desktopViewport);
-  for (const slug of sheetSlugs) {
-    await page.goto(`/etiquetas/${slug}`);
-    const card = await boxOf(page.locator('[data-part="label-contents"]'));
-    const squares = await squaresOf(page);
-    expect(squares.firstRow, slug).toBeCloseTo(card.y, 0);
-    expect(cutLength(card.x - squares.start), slug).toBeLessThanOrEqual(LINE_IN_PIXELS);
-  }
-});
-
-for (const viewport of [laptopViewport, desktopViewport, ...largeDesktopViewports]) {
-  test(`the squares of a sheet fill the page without new scroll at ${String(viewport.width)} pixels`, async ({
+for (const viewport of [laptopViewport, desktopViewport]) {
+  test(`the picture and the order of an item share one card at ${String(viewport.width)} pixels`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
-    for (const slug of sheetSlugs) {
+    for (const slug of itemSlugs) {
       await page.goto(`/etiquetas/${slug}`);
-      const main = page.getByRole('main');
-      const room = await main.evaluate(({ clientWidth, scrollHeight, scrollWidth }) => ({
-        clientWidth,
-        scrollHeight,
-        scrollWidth,
-      }));
-      const squares = await squaresOf(page);
-      const view = await boxOf(main);
-      expect(room.scrollWidth, slug).toBe(room.clientWidth);
-      expect(squares.start, slug).toBeLessThanOrEqual(view.x);
-      expect(squares.end, slug).toBeCloseTo(view.x + room.clientWidth, 0);
-      expect(squares.top, slug).toBeCloseTo(view.y, 0);
-      expect(squares.foot, slug).toBeCloseTo(view.y + room.scrollHeight, 0);
+      const card = page.locator('[data-part="label-card"]');
+      const contents = card.locator('[data-part="label-contents"]');
+      const order = card.locator('[data-part="label-order"]');
+      const surface = await tokenColor(page, '--color-surface');
+      await expect(card, slug).toHaveCSS('background-color', surface);
+      for (const side of [contents, order]) {
+        await expect(side, slug).toHaveCSS('background-color', TRANSPARENT);
+        await expect(side, slug).toHaveCSS('box-shadow', 'none');
+      }
+      const end = await boxOf(order);
+      const start = await boxOf(contents);
+      const whole = await boxOf(card);
+      expect([start.x, start.y, start.height], slug).toEqual([whole.x, whole.y, whole.height]);
+      expect([end.y, end.height], slug).toEqual([whole.y, whole.height]);
+      expect(end.x, slug).toBeCloseTo(start.x + start.width, 0);
+      expect(end.x + end.width, slug).toBeCloseTo(whole.x + whole.width, 0);
     }
   });
 }
 
-test('the strip of a fixed scroll bar goes on with the lines of a sheet', async ({ page }) => {
+test('the two sides of the card of an item stay together under the mouse @mouse', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
-  for (const slug of sheetSlugs) {
-    await page.goto(`/etiquetas/${slug}`);
-    const main = page.getByRole('main');
-    const squares = await squaresOf(page);
-    const view = await boxOf(main);
-    const firstRow = String(squares.firstRow - view.y);
-    await expect(main, slug).toHaveCSS('background-position', `0px ${firstRow}px, 0% 0%`);
-  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/etiquetas/cartela-avulsa');
+  const contents = page.locator('[data-part="label-contents"]');
+  await contents.hover();
+  await settle(contents);
+  const end = await boxOf(page.locator('[data-part="label-order"]'));
+  const start = await boxOf(contents);
+  expect(end.y).toBeCloseTo(start.y, 0);
 });
-
-test('a sheet hides the still squares of the page on a wide screen', async ({ page }) => {
-  await page.setViewportSize(desktopViewport);
-  for (const slug of sheetSlugs) {
-    await page.goto(`/etiquetas/${slug}`);
-    await expect(page.getByRole('main'), slug).toHaveCSS(
-      'background-color',
-      await tokenColor(page, '--color-background'),
-    );
-  }
-});
-
-for (const viewport of [laptopViewport, desktopViewport, ...largeDesktopViewports]) {
-  test(`no square is cut behind the notice of a sheet at ${String(viewport.width)} pixels`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(viewport);
-    for (const slug of sheetSlugs) {
-      await page.goto(`/etiquetas/${slug}`);
-      const cuts = await cutSquares(page.locator('[data-part="label-contents"]'));
-      expect(cuts, slug).toEqual([]);
-    }
-  });
-}
 
 test('the pages of the two sheets are equally tall on a wide screen', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
@@ -164,17 +114,6 @@ test('the pages of the two sheets are equally tall on a wide screen', async ({ p
     heights.push(height);
   }
   expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
-});
-
-test('what comes under the picture shares its card on a wide screen', async ({ page }) => {
-  await page.setViewportSize(desktopViewport);
-  for (const slug of measuredSlugs) {
-    await page.goto(`/etiquetas/${slug}`);
-    await expect(page.locator('[data-part="label-contents"]'), slug).toHaveCSS(
-      'background-color',
-      await tokenColor(page, '--color-surface'),
-    );
-  }
 });
 
 test('the keychain of a kit fills the room between the lines around it on a wide screen', async ({
@@ -307,24 +246,6 @@ for (const slug of ['cartela-avulsa-mista', 'kit-basico']) {
   });
 }
 
-async function cutSquares(contents: Locator): Promise<string[]> {
-  const card = await boxOf(contents);
-  const notice = await boxOf(contents.locator('[data-part="label-notice"]'));
-  const sides = {
-    'height of the card': card.height,
-    'height of the picture': notice.y - card.y,
-    'width of the card': card.width,
-  };
-  return Object.entries(sides).flatMap(([name, side]) => {
-    const inside = side - CARD_BORDER_IN_PIXELS;
-    return cutLength(inside) > LINE_IN_PIXELS ? [`${name}: ${String(inside)} pixels`] : [];
-  });
-}
-
-function cutLength(length: number): number {
-  return Math.abs(length - Math.round(length / SQUARE_IN_PIXELS) * SQUARE_IN_PIXELS);
-}
-
 async function giftGaps(page: Page, slug: string): Promise<GiftGaps> {
   await page.goto(`/etiquetas/${slug}`);
   const contents = page.locator('[data-part="label-contents"]');
@@ -358,20 +279,4 @@ function measureLines(detail: Element): number[] {
   return [...lineCounts];
 }
 
-function squaresOf(page: Page): Promise<Squares> {
-  return page.locator('[data-part="label-layout"]').evaluate((layout) => {
-    const box = layout.getBoundingClientRect();
-    const drawing = getComputedStyle(layout, '::before');
-    const top = box.top + Number(drawing.top.replace('px', ''));
-    return {
-      end: box.right - Number(drawing.right.replace('px', '')),
-      firstRow: top + Number(drawing.paddingTop.replace('px', '')),
-      foot: box.bottom - Number(drawing.bottom.replace('px', '')),
-      start: box.left + Number(drawing.left.replace('px', '')),
-      top,
-    };
-  });
-}
-
 type GiftGaps = { above: number; below: number; beside: number };
-type Squares = { end: number; firstRow: number; foot: number; start: number; top: number };
