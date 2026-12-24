@@ -54,7 +54,7 @@ const Tag = isLink ? 'a' : 'button';
     background: none;
     border: 0;
     border-radius: var(--radius-pill);
-    bottom: calc(1.25rem + var(--float-lift));
+    bottom: calc(1.25rem + max(var(--float-lift), env(safe-area-inset-bottom)));
     filter: drop-shadow(0 0 0.03125rem var(--color-border-accent-soft))
       drop-shadow(0 0.5rem 0.75rem rgb(71 37 49 / 18%));
     font-size: var(--font-size-14);

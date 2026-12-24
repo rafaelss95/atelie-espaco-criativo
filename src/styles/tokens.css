@@ -113,8 +113,8 @@
   --label-rows: auto minmax(0, 1fr);
   --label-tone-ink: #16245c;
   --lift-distance: -0.1875rem;
-  --main-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2));
-  --page-gutter: 1.75rem;
+  --main-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2), env(safe-area-inset-left), env(safe-area-inset-right));
+  --page-gutter: max(1.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
   --paper-grid: linear-gradient(var(--paper-line) 0.09375rem, transparent 0.09375rem) 0 0 / 2.75rem 2.75rem, linear-gradient(90deg, var(--paper-line) 0.09375rem, transparent 0.09375rem) 0 0 / 2.75rem 2.75rem, var(--color-background);
   --radius-about-photo: calc(var(--radius-card) - 0.25rem);
   --radius-card: 1.5rem;

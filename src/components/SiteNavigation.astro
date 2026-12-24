@@ -61,10 +61,10 @@ import { KITS_PATH } from '#source/school-label-path';
       box-shadow: var(--shadow-medium);
       flex-direction: column;
       gap: var(--space-4);
-      left: 1rem;
+      left: max(1rem, env(safe-area-inset-left));
       padding: var(--space-12) var(--space-16);
       position: absolute;
-      right: 1rem;
+      right: max(1rem, env(safe-area-inset-right));
       top: 100%;
     }
 
