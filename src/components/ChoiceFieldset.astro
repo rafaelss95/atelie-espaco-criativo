@@ -3,11 +3,11 @@ import ChoiceFace from '#components/ChoiceFace.astro';
 import CheckIcon from '#components/CheckIcon.astro';
 import ChoiceTop from '#components/ChoiceTop.astro';
 import type { ChoiceDetails } from '#source/choice-details';
-import type { ChoicePrices } from '#source/school-label-price';
 
 type ChoiceOption = {
   details: ChoiceDetails;
-  prices?: ChoicePrices | null;
+  originalPriceInReais?: number;
+  priceInReais?: number;
   value: string;
 };
 
@@ -24,20 +24,22 @@ const { label, name, options } = Astro.props as Properties;
     data-count={options.length}
     data-part="choice-cards"
   >
-    {options.map(({ details, prices, value }, index) => (
-      <label class="choice-fieldset-card">
-        <input
-          checked={index === 0}
-          class="choice-fieldset-input"
-          data-original-price={prices?.originalPrice}
-          data-price={prices?.price}
-          name={name}
-          type="radio"
-          value={value}
-        />
-        <ChoiceFace details={details} />
-      </label>
-    ))}
+    {options.map(
+      ({ details, originalPriceInReais, priceInReais, value }, index) => (
+        <label class="choice-fieldset-card">
+          <input
+            checked={index === 0}
+            class="choice-fieldset-input"
+            data-original-price={originalPriceInReais}
+            data-price={priceInReais}
+            name={name}
+            type="radio"
+            value={value}
+          />
+          <ChoiceFace details={details} />
+        </label>
+      ),
+    )}
     <span
       aria-hidden="true"
       class="choice-fieldset-frame"

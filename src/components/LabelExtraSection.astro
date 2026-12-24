@@ -1,0 +1,71 @@
+---
+import LabelExtraPicture from '#components/LabelExtraPicture.astro';
+import LabelIcon from '#components/LabelIcon.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { copy, labelExtraEverywhere } from '#source/copy';
+import { activeLabelExtra } from '#source/label-extra';
+import { priceText } from '#source/school-label-price';
+
+const extra = await activeLabelExtra();
+---
+{extra != null && (
+  <Section ariaLabel={copy.text.labelExtraHeading} part="label-extra-section">
+    <SectionHeading
+      heading={copy.text.labelExtraHeading}
+      icon={LabelIcon}
+      label={copy.text.labelExtraPill}
+    />
+    <div class="label-extra-section-body">
+      <div class="label-extra-section-picture">
+        <LabelExtraPicture alt={extra.pictureAlt} sizes="17rem" />
+      </div>
+      <div class="label-extra-section-copy">
+        <p class="label-extra-section-intro">{copy.text.labelExtraIntro}</p>
+        <p class="label-extra-section-price">
+          {labelExtraEverywhere(priceText(extra.priceInReais))}
+        </p>
+      </div>
+    </div>
+  </Section>
+)}
+<style>
+  .label-extra-section-body {
+    align-items: center;
+    display: grid;
+    gap: var(--space-20);
+
+    @media (--screen-45-to-60) {
+      grid-template-columns: 17rem minmax(0, 1fr);
+    }
+  }
+
+  .label-extra-section-copy {
+    display: grid;
+    gap: var(--space-14);
+    justify-items: start;
+  }
+
+  .label-extra-section-intro {
+    font-size: var(--font-size-17);
+    line-height: var(--line-height-normal);
+  }
+
+  .label-extra-section-picture {
+    margin-inline: auto;
+    max-width: 17rem;
+    width: 100%;
+  }
+
+  .label-extra-section-price {
+    background: var(--label-tone-yellow);
+    border-radius: var(--radius-12);
+    color: var(--label-tone-ink);
+    font-family: var(--font-display);
+    font-size: min(5vw, var(--font-size-18));
+    font-weight: var(--font-weight-display);
+    line-height: var(--line-height-snug);
+    padding: var(--space-8) var(--space-14);
+    rotate: -2deg;
+  }
+</style>

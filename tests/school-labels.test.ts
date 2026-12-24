@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { isStickerSize, stickerCount } from '#source/school-label-count';
 import {
-  choicePrices,
+  choicePrice,
   choiceText,
   firstPrice,
   schoolLabelOriginalPrice,
@@ -17,7 +17,6 @@ test('the school labels keep their prices', async () => {
     'cartela-avulsa': 'A partir de R$ 15,00',
     'cartela-avulsa-mista': 'A partir de R$ 18,00',
     chaveiro: 'R$ 8,00',
-    'colecao-aluninhos': 'R$ 28,00',
     'kit-basico': 'R$ 32,90',
     'kit-completo': 'R$ 57,90',
     'kit-ideal': 'R$ 43,90',
@@ -39,7 +38,6 @@ test('every label crosses out the price it had before', async () => {
     'cartela-avulsa': 'R$ 16,50',
     'cartela-avulsa-mista': 'R$ 19,90',
     chaveiro: 'R$ 8,90',
-    'colecao-aluninhos': 'R$ 30,90',
     'kit-basico': 'R$ 36,50',
     'kit-completo': 'R$ 63,90',
     'kit-ideal': 'R$ 48,50',
@@ -56,14 +54,8 @@ test('a label shows an original price only when it has one', async () => {
 
 test('a choice shows its price only when it has one', async () => {
   expect(choiceText({ label: '5 unidades', priceInReais: 14 })).toBe('5 unidades R$ 14,00');
-  expect(choicePrices({ label: '5 unidades', priceInReais: 14 })).toEqual({
-    originalPrice: null,
-    price: 'R$ 14,00',
-  });
-  expect(
-    choicePrices({ label: '5 unidades', originalPriceInReais: 15.5, priceInReais: 14 }),
-  ).toEqual({ originalPrice: 'R$ 15,50', price: 'R$ 14,00' });
-  expect(choicePrices({ label: '8 unidades', mark: 'G' })).toBeNull();
+  expect(choicePrice({ label: '5 unidades', priceInReais: 14 })).toBe('R$ 14,00');
+  expect(choicePrice({ label: '8 unidades', mark: 'G' })).toBeNull();
   expect(choiceText({ label: '8 unidades', mark: 'G' })).toBe('8 unidades, tamanho G');
   expect(choiceText({ label: '8 unidades' })).toBe('8 unidades');
   const labels = await activeSchoolLabels();
@@ -88,7 +80,6 @@ test('a label adds up its sizes only when they come together', async () => {
     'cartela-avulsa': 0,
     'cartela-avulsa-mista': 18,
     chaveiro: 0,
-    'colecao-aluninhos': 0,
     'kit-basico': 53,
     'kit-completo': 112,
     'kit-ideal': 74,
@@ -104,7 +95,6 @@ test('a label without a known material leaves it out', async () => {
     'cartela-avulsa': null,
     'cartela-avulsa-mista': null,
     chaveiro: null,
-    'colecao-aluninhos': null,
     'kit-basico': 'Papel fotográfico gloss',
     'kit-completo': 'Papel fotográfico gloss',
     'kit-ideal': 'Papel fotográfico gloss',

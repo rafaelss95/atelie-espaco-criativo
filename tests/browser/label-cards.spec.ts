@@ -26,7 +26,6 @@ for (const viewport of computerViewports) {
     const cards = page.getByRole('main').locator('[data-part="school-label-link"]');
     const mixed = cards.filter({ hasText: 'Cartela avulsa mista' });
     const sticker = cards.filter({ hasText: 'Adesivo vinil' });
-    await expectSameRow(mixed, cards.filter({ hasText: 'Coleção Aluninhos' }));
     await expectSameRow(mixed, cards.filter({ hasText: /Cartela avulsa(?! mista)/u }));
     await expectSameRow(sticker, cards.filter({ hasText: /^\s*Chaveiro/u }));
   });

@@ -5,11 +5,7 @@ import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports
 
 const CARD_BORDERS_IN_PIXELS = 4;
 const giftsBySlug = { chaveiro: 0, 'kit-completo': 2, 'kit-maternal': 1 };
-const partsUnderPicture = {
-  'cartela-avulsa': 'label-notice',
-  'colecao-aluninhos': 'school-label-facts',
-  'kit-basico': 'label-gift',
-};
+const partsUnderPicture = { 'cartela-avulsa': 'label-notice', 'kit-basico': 'label-gift' };
 
 for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
   test(`the page of ${slug} draws every keychain that comes as a gift`, async ({ page }) => {
@@ -55,7 +51,7 @@ test('the squares of the page run behind the text under the picture on a wide sc
   }
 });
 
-for (const slug of ['cartela-avulsa', 'chaveiro', 'colecao-aluninhos', 'kit-basico']) {
+for (const slug of ['cartela-avulsa', 'chaveiro', 'kit-basico']) {
   test(`the name and the price of ${slug} share the card of its picture on a phone`, async ({
     page,
   }) => {

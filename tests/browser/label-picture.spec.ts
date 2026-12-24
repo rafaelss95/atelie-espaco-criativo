@@ -13,7 +13,6 @@ const labels = [
   { name: 'Chaveiro', slug: 'chaveiro' },
   { name: 'Cartela avulsa', slug: 'cartela-avulsa' },
   { name: 'Cartela avulsa mista', slug: 'cartela-avulsa-mista' },
-  { name: 'Coleção Aluninhos', slug: 'colecao-aluninhos' },
 ];
 
 for (const { name, slug } of labels) {
@@ -108,13 +107,6 @@ test('the scenes of the keychain and the sticker fill their cards', async ({ pag
     const picture = page.locator(`[data-picture="${name}"]`);
     await expect(picture).toHaveCSS('object-fit', 'cover');
   }
-});
-
-test('the note never covers the drawing of the students', async ({ page }) => {
-  await page.goto('/etiquetas/colecao-aluninhos');
-  const note = await boxOf(page.locator('[data-part="picture-note"]'));
-  const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
-  expect(note.y).toBeGreaterThanOrEqual(picture.y + picture.height - EDGE_IN_PIXELS);
 });
 
 async function expectHeight(part: Locator, height: number): Promise<void> {

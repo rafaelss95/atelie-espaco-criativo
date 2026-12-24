@@ -1,10 +1,12 @@
 import type { Page } from '#scripts/state';
 import { fieldValue, findPart, findParts } from '#scripts/elements';
 import {
+  labelOrderExtra,
   labelOrderGreeting,
   labelOrderLink,
   labelOrderName,
   labelOrderNotes,
+  labelOrderTotal,
   schoolLabelClass,
   schoolLabelMaterial,
   schoolLabelPrice,
@@ -32,6 +34,8 @@ function labelOrderHref(detail: HTMLElement): string {
   if (label.length === 0 || form == null) {
     return whatsappSiteOrderHref();
   }
+  const extra = fieldValue(form, '[name=label-extra]:checked');
+  const total = findPart('chosen-price', HTMLElement, detail)?.textContent.trim() ?? '';
   const details: [(value: string) => string, string][] = [
     [labelOrderName, fieldValue(form, '[name=person-name]')],
     [schoolLabelClass, fieldValue(form, '[name=person-class]')],
@@ -40,6 +44,8 @@ function labelOrderHref(detail: HTMLElement): string {
     [schoolLabelQuantity, fieldValue(form, '[name=label-size]:checked')],
     [schoolLabelQuantity, fieldValue(form, '[name=label-quantity]:checked')],
     [schoolLabelPrice, fieldValue(form, '[name=label-price]')],
+    [labelOrderExtra, extra],
+    [labelOrderTotal, extra.length === 0 ? '' : total],
     [labelOrderNotes, fieldValue(form, '[name=person-notes]')],
   ];
   const lines = details.flatMap(([line, value]) => (value.length === 0 ? [] : [line(value)]));

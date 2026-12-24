@@ -90,8 +90,13 @@ export const copy = {
     instagramLabel: 'Instagram',
     labelCardPaper: 'Papel, não molhar',
     labelCardVinyl: 'Vinil, pode molhar',
-    labelCollectionHeading: 'Do seu jeitinho',
-    labelCollectionPill: 'Mascotinhos',
+    labelExtraAdd: 'Adicionar aluninho',
+    labelExtraDetail: 'Mascotinho personalizado inspirado na sua criança.',
+    labelExtraHeading: 'Do seu jeitinho',
+    labelExtraIntro:
+      'Você também pode ter um aluninho: um mascotinho personalizado, inspirado na sua criança.',
+    labelExtraPill: 'Aluninhos',
+    labelExtraQuestion: 'Que tal um aluninho?',
     labelFactGift:
       'Na compra de um kit, você ganha um chaveirinho personalizado, ideal para etiquetar a mochila ou estojo da criança.',
     labelFactMaterial: 'Vinil pode molhar.\nPapel fotográfico, não.',
@@ -200,12 +205,28 @@ export function instagramHandleAriaLabel(handle: string, instagramLabel: string)
   return `${handle}, ${instagramLabel}`;
 }
 
+export function labelExtraEverywhere(price: string): string {
+  return `${labelExtraPrice(price)} em qualquer item`;
+}
+
+export function labelExtraPrice(price: string): string {
+  return `+ ${price}`;
+}
+
+export function labelOrderExtra(value: string): string {
+  return `Adicional: ${value}`;
+}
+
 export function labelOrderLink(url: string): string {
   return `Página do produto: ${url}`;
 }
 
 export function labelOrderNotes(value: string): string {
   return `Observações: ${value}`;
+}
+
+export function labelOrderTotal(value: string): string {
+  return `Total: ${value}`;
 }
 
 export function labelOrderGreeting(product: string): string {

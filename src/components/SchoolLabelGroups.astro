@@ -1,4 +1,5 @@
 ---
+import LabelExtraSection from '#components/LabelExtraSection.astro';
 import LabelIcon from '#components/LabelIcon.astro';
 import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
 import { copy } from '#source/copy';
@@ -29,13 +30,6 @@ const groups = [
     layout: LabelLayout.UPRIGHT,
     span: 'two-thirds',
   },
-  {
-    category: SchoolLabelCategory.COLLECTION,
-    heading: copy.text.labelCollectionHeading,
-    label: copy.text.labelCollectionPill,
-    layout: LabelLayout.RECLINED_UNTIL_WIDE,
-    span: 'third',
-  },
 ];
 ---
 <div class="school-label-groups">
@@ -52,6 +46,9 @@ const groups = [
       />
     </div>
   ))}
+  <div class="school-label-groups-item" data-span="third">
+    <LabelExtraSection />
+  </div>
 </div>
 <style>
   .school-label-groups {

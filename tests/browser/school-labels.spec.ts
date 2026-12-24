@@ -38,7 +38,7 @@ test('the top of the home page offers only the order, in the middle', async ({ p
 });
 
 test('an address that does not exist opens the home page', async ({ page }) => {
-  for (const path of ['/404', '/catalogo', '/etiquetas', '/etiquetas/kit-que-nao-existe']) {
+  for (const path of ['/404', '/catalogo', '/etiquetas', '/etiquetas/colecao-aluninhos']) {
     await page.goto(path);
     await expect(page).toHaveURL('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.text.schoolLabelsHeading);
@@ -96,7 +96,6 @@ test('the products follow the order of the shop', async ({ page }) => {
     'Chaveiro',
     'Cartela avulsa',
     'Cartela avulsa mista',
-    'Coleção Aluninhos',
   ]);
 });
 
@@ -318,18 +317,6 @@ test('the label page goes back to the kits of the home page', async ({ page }) =
   await detail.getByRole('link', { exact: true, name: copy.text.homeLinkLabel }).click();
   await expect(page).toHaveURL('/');
   await expect(kits).toBeInViewport();
-});
-
-test('the steps of the mascot start at the same place', async ({ page }) => {
-  await page.goto('/etiquetas/colecao-aluninhos');
-  const items = page.locator('[data-part="school-label-facts"] li > :last-child');
-  const steps = await items.all();
-  const boxes = await Promise.all(steps.map((step) => boxOf(step)));
-  expect(boxes.length).toBeGreaterThan(1);
-  const [first] = boxes;
-  for (const box of boxes) {
-    expect(box.x).toBe(first?.x);
-  }
 });
 
 test('the quote carries the details of the form', async ({ page }) => {

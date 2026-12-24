@@ -25,7 +25,7 @@ const samples = [
   {
     city: 'Lagarto',
     name: 'Ana Clara Mendes',
-    productName: 'Coleção Aluninhos',
+    productName: 'Kit Ideal com aluninho',
     text: 'Eu tinha medo de o mascotinho não parecer com ela. Mandaram a arte antes de produzir e ainda perguntaram do penteado. Ela se reconheceu na hora.',
   },
   {

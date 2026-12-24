@@ -1,6 +1,6 @@
 CREATE TABLE school_labels (
   slug TEXT PRIMARY KEY NOT NULL,
-  category TEXT NOT NULL CHECK (category IN ('collection', 'keychain', 'kit', 'sheet', 'sticker')),
+  category TEXT NOT NULL CHECK (category IN ('keychain', 'kit', 'sheet', 'sticker')),
   description TEXT NOT NULL,
   is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
   items_heading TEXT,
@@ -24,5 +24,15 @@ INSERT INTO school_labels (slug, category, description, items_heading, items_jso
   ('adesivo-de-vinil', 'sticker', 'Ideal para garrafas e vasilhas.', NULL, '[{"title":"Adesivo em vinil lavável, 4x4 cm"}]', NULL, NULL, 'Adesivo vinil', '[{"choices":[{"label":"2 unidades","originalPriceInReais":7.9,"priceInReais":7},{"label":"5 unidades","originalPriceInReais":15.5,"priceInReais":14}],"kind":"quantity"}]', 7.9, 'Exemplo de adesivo redondo com o nome Helena e desenho de capivara', 'vinyl-sticker', 7, 4),
   ('chaveiro', 'keychain', 'Ideal para mochilas e estojos.', NULL, '[{"title":"1 chaveiro quadrado em acrílico, 4x4 cm"}]', NULL, NULL, 'Chaveiro', '[]', 8.9, 'Exemplo de chaveiro quadrado com o nome Helena e desenho de capivara', 'keychain', 8, 5),
   ('cartela-avulsa', 'sheet', 'Escolha o tamanho das etiquetas e o material.', 'Quantidade de cada tamanho', '[{"count":40,"mark":"P","title":"unidades"},{"count":20,"mark":"M","title":"unidades"},{"count":8,"mark":"G","title":"unidades"}]', NULL, NULL, 'Cartela avulsa', '[{"choices":[{"label":"40 unidades","mark":"P"},{"label":"20 unidades","mark":"M"},{"label":"8 unidades","mark":"G"}],"kind":"size"},{"choices":[{"label":"Papel fotográfico","originalPriceInReais":16.5,"priceInReais":15,"use":"Ideal para\nitens não laváveis."},{"label":"Vinil lavável","originalPriceInReais":21.9,"priceInReais":20,"use":"Ideal para\nitens laváveis."}],"kind":"material"}]', 16.5, 'Mão segurando quatro cartelas de etiquetas com temas e nomes diferentes', 'loose-sheet', 15, 6),
-  ('cartela-avulsa-mista', 'sheet', 'Os tamanhos P, M e G juntos na mesma cartela.', 'Conteúdo', '[{"count":8,"mark":"P","title":"unidades"},{"count":6,"mark":"M","title":"unidades"},{"count":4,"mark":"G","title":"unidades"}]', NULL, NULL, 'Cartela avulsa mista', '[{"choices":[{"label":"Papel fotográfico","originalPriceInReais":19.9,"priceInReais":18,"use":"Ideal para\nitens não laváveis."},{"label":"Vinil lavável","originalPriceInReais":21.9,"priceInReais":20,"use":"Ideal para\nitens laváveis."}],"kind":"material"}]', 19.9, 'Mão segurando uma cartela com etiquetas de tamanhos diferentes, com a foto de um menino de mochila', 'mixed-sheet', 18, 7),
-  ('colecao-aluninhos', 'collection', 'Criamos um bonequinho exclusivo, com características que lembram seu pequeno, podendo incluir a fardinha do colégio, penteado e outros detalhes especiais.', 'Como funciona?', '[{"mark":"1","title":"Você escolhe o tema que desejar."},{"mark":"2","title":"Criamos um mascotinho personalizado inspirado na sua criança."},{"mark":"3","title":"O personagem poderá ser utilizado em todos os modelos e tamanhos de etiquetas."},{"mark":"4","title":"Depois de criado, ele poderá fazer parte de toda a coleção de etiquetas do seu pequeno!"}]', NULL, NULL, 'Coleção Aluninhos', '[]', 30.9, 'Exemplo de duas etiquetas com mascotinho: uma menina de cabelo cacheado e um menino de mochila', 'student-collection', 28, 8);
+  ('cartela-avulsa-mista', 'sheet', 'Os tamanhos P, M e G juntos na mesma cartela.', 'Conteúdo', '[{"count":8,"mark":"P","title":"unidades"},{"count":6,"mark":"M","title":"unidades"},{"count":4,"mark":"G","title":"unidades"}]', NULL, NULL, 'Cartela avulsa mista', '[{"choices":[{"label":"Papel fotográfico","originalPriceInReais":19.9,"priceInReais":18,"use":"Ideal para\nitens não laváveis."},{"label":"Vinil lavável","originalPriceInReais":21.9,"priceInReais":20,"use":"Ideal para\nitens laváveis."}],"kind":"material"}]', 19.9, 'Mão segurando uma cartela com etiquetas de tamanhos diferentes, com a foto de um menino de mochila', 'mixed-sheet', 18, 7);
+
+CREATE TABLE school_label_extras (
+  slug TEXT PRIMARY KEY NOT NULL,
+  is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+  name TEXT NOT NULL,
+  picture_alt TEXT NOT NULL,
+  price_in_reais REAL NOT NULL CHECK (price_in_reais > 0)
+);
+
+INSERT INTO school_label_extras (slug, name, picture_alt, price_in_reais) VALUES
+  ('aluninho', 'Aluninho', 'Exemplo de duas etiquetas com mascotinho: uma menina de cabelo cacheado e um menino de mochila', 28);

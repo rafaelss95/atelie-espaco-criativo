@@ -10,13 +10,11 @@ const laptopScreen = { height: 790, width: 1440 };
 const tallScreen = { height: 1400, width: 1440 };
 const labels = await activeSchoolLabels();
 
-for (const slug of ['chaveiro', 'colecao-aluninhos']) {
-  test(`the page of ${slug} fits a laptop without scrolling`, async ({ page }) => {
-    await page.setViewportSize(laptopScreen);
-    await page.goto(`/etiquetas/${slug}`);
-    await expectWhole(page);
-  });
-}
+test('the page of the keychain fits a laptop without scrolling', async ({ page }) => {
+  await page.setViewportSize(laptopScreen);
+  await page.goto('/etiquetas/chaveiro');
+  await expectWhole(page);
+});
 
 test('the page of a kit shows its whole picture and fits the screen', async ({ page }) => {
   await page.setViewportSize(kitScreen);

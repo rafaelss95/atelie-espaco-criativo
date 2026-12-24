@@ -47,14 +47,4 @@ const { layout, schoolLabels } = Astro.props as Properties;
     --label-picture-ratio: 1.12;
     --label-rows: minmax(0, 1fr);
   }
-
-  .school-label-grid[data-layout='reclined-until-wide'] {
-    @media (--screen-up-to-60) {
-      --label-columns: minmax(0, 5fr) minmax(0, 6fr);
-      --label-copy-position: center;
-      --label-description-display: block;
-      --label-picture-ratio: 1.12;
-      --label-rows: minmax(0, 1fr);
-    }
-  }
 </style>
