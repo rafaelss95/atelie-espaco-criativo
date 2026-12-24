@@ -5,10 +5,13 @@ import {
   feedbackDetails,
   feedbackRatingAriaLabel,
   instagramHandleAriaLabel,
+  labelExtraEverywhere,
+  labelOrderExtra,
   labelOrderGreeting,
   labelOrderLink,
   labelOrderName,
   labelOrderNotes,
+  labelOrderTotal,
   schoolLabelClass,
   schoolLabelMaterial,
   schoolLabelPageTitle,
@@ -45,6 +48,12 @@ test('writes the values into the order', () => {
   expect(labelOrderLink('https://loja')).toBe('Página do produto: https://loja');
   expect(labelOrderName('Ana')).toBe('Nome: Ana');
   expect(labelOrderNotes('Azul')).toBe('Observações: Azul');
+});
+
+test('writes the extra into the pages and the order', () => {
+  expect(labelExtraEverywhere('R$ 28,00')).toBe('+ R$ 28,00 em qualquer item');
+  expect(labelOrderExtra('Aluninho')).toBe('Adicional: Aluninho');
+  expect(labelOrderTotal('R$ 43,00')).toBe('Total: R$ 43,00');
 });
 
 test('names the details of a school label', () => {
