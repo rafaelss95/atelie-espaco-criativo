@@ -3,10 +3,15 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { ThemeName, tokenColor } from '#tests/browser/helpers/themes';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 1;
 const TALLEST_NOTES_IN_PIXELS = 130;
+const cutouts = [
+  { pictureName: 'keychain', slug: 'chaveiro' },
+  { pictureName: 'vinyl-sticker', slug: 'adesivo-de-vinil' },
+];
 const labels = [
   { name: 'Kit Maternal', slug: 'kit-maternal' },
   { name: 'Adesivo vinil', slug: 'adesivo-de-vinil' },
@@ -101,13 +106,34 @@ test('the notice of a sheet has no card of its own and the notes keep their size
   await expect(notice).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
-test('the scenes of the keychain and the sticker fill their cards', async ({ page }) => {
-  await page.goto('/');
-  for (const name of ['keychain', 'vinyl-sticker']) {
-    const picture = page.locator(`[data-picture="${name}"]`);
-    await expect(picture).toHaveCSS('object-fit', 'cover');
+for (const { pictureName, slug } of cutouts) {
+  test(`the cutout of ${slug} is never cropped`, async ({ page }) => {
+    for (const path of ['/', `/etiquetas/${slug}`]) {
+      await page.goto(path);
+      const picture = page.locator(`[data-picture="${pictureName}"]`).first();
+      await expect(picture, path).toHaveCSS('object-fit', 'contain');
+    }
+  });
+
+  for (const theme of Object.values(ThemeName)) {
+    test(`the color of the card runs behind the cutout of ${slug} in the ${theme} theme`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      for (const path of ['/', `/etiquetas/${slug}`]) {
+        await page.goto(path);
+        const surface = await tokenColor(page, '--color-surface');
+        const backdrops = page
+          .locator('[data-cutout]')
+          .filter({ has: page.locator(`[data-picture="${pictureName}"]`) });
+        await expect(backdrops).not.toHaveCount(0);
+        for (const backdrop of await backdrops.all()) {
+          await expect(backdrop, path).toHaveCSS('background-color', surface);
+        }
+      }
+    });
   }
-});
+}
 
 async function expectHeight(part: Locator, height: number): Promise<void> {
   const box = await boxOf(part);

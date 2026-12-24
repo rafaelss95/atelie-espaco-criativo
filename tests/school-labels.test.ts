@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { isStickerSize, stickerCount } from '#source/school-label-count';
+import { hasCutoutPicture } from '#source/school-label-picture';
 import {
   choicePrice,
   choiceText,
@@ -22,6 +23,12 @@ test('the school labels keep their prices', async () => {
     'kit-ideal': 'R$ 43,90',
     'kit-maternal': 'R$ 34,90',
   });
+});
+
+test('only the sticker and the keychain have a picture without a background', async () => {
+  const labels = await activeSchoolLabels();
+  const cutouts = labels.filter((label) => hasCutoutPicture(label));
+  expect(cutouts.map(({ slug }) => slug)).toEqual(['adesivo-de-vinil', 'chaveiro']);
 });
 
 test('labels in the same category never share a color', async () => {

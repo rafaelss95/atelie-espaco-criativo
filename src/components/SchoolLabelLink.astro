@@ -8,6 +8,7 @@ import { cardDescription, cardMaterial } from '#source/school-label-card';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { stickerCount } from '#source/school-label-count';
 import { schoolLabelPath } from '#source/school-label-path';
+import { hasCutoutPicture } from '#source/school-label-picture';
 import {
   firstPrice,
   hasPricedChoice,
@@ -31,7 +32,10 @@ const wideSize = isKit ? '15rem' : '20rem';
 >
   <strong class="school-label-link-name">{label.name}</strong>
   <span class="school-label-link-body">
-    <span class="school-label-link-picture">
+    <span
+      class="school-label-link-picture"
+      data-cutout={hasCutoutPicture(label) ? '' : undefined}
+    >
       <SchoolLabelPicture
         isFirst={isFirst}
         label={label}
@@ -142,11 +146,18 @@ const wideSize = isKit ? '15rem' : '20rem';
   .school-label-link-picture {
     align-items: center;
     aspect-ratio: var(--label-picture-ratio);
-    background: var(--label-tone-soft);
     display: flex;
     min-height: 100%;
     overflow: hidden;
     width: 100%;
+  }
+
+  .school-label-link-picture:not([data-cutout]) {
+    background: var(--label-tone-soft);
+  }
+
+  .school-label-link-picture[data-cutout] {
+    background: var(--color-surface);
   }
 
   .school-label-link-price {
