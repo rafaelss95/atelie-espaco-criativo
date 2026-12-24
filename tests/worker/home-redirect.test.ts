@@ -31,7 +31,7 @@ test.each(['/api/products', '/api/unknown', '/assets/missing.png', '/_astro/miss
 );
 
 test('keeps a missing address of a form as missing', async () => {
-  const response = await worker.fetch(postRequest('/etiquetas', {}), emptySite);
+  const response = await worker.fetch(postRequest('/etiquetas'), emptySite);
   expect(response.status).toBe(HttpStatusCode.NOT_FOUND);
 });
 

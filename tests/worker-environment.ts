@@ -1,16 +1,12 @@
-import type { WorkerEnvironment } from '#worker';
-import type { DatabaseRow, ShopDatabase } from '#worker/shared';
+import type { DatabaseRow, ShopDatabase, WorkerEnvironment } from '#worker/shared';
 
 export const API_ORIGIN = 'https://atelie.test';
 
-export function fakeDatabase(rowsFor: RowsFor): ShopDatabase {
+export function fakeDatabase(rows: ReadonlyArray<DatabaseRow>): ShopDatabase {
   return {
-    prepare: (query) => ({
-      all: () => Promise.resolve({ results: rowsFor(query) }),
-      first: () => {
-        const [row = null] = rowsFor(query);
-        return Promise.resolve(row);
-      },
+    prepare: () => ({
+      all: () => Promise.resolve({ results: rows }),
+      first: () => Promise.resolve(rows.at(0) ?? null),
     }),
   };
 }
@@ -23,8 +19,6 @@ export function getRequest(path: string): Request {
   return new Request(`${API_ORIGIN}${path}`);
 }
 
-export function postRequest(path: string, body: unknown): Request {
-  return new Request(`${API_ORIGIN}${path}`, { body: JSON.stringify(body), method: 'POST' });
+export function postRequest(path: string): Request {
+  return new Request(`${API_ORIGIN}${path}`, { method: 'POST' });
 }
-
-type RowsFor = (query: string) => ReadonlyArray<DatabaseRow>;
