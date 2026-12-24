@@ -204,7 +204,7 @@ function isReachable(label: Locator): Promise<boolean> {
 }
 
 function topButton(page: Page): Locator {
-  return page.getByRole('button', { name: copy.text.backToTopAriaLabel });
+  return page.locator('[data-part="to-top"]');
 }
 
 async function showTopButton(page: Page): Promise<void> {
