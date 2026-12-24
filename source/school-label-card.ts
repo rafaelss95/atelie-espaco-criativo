@@ -1,5 +1,5 @@
 import type { SchoolLabel } from '#source/school-labels';
-import { copy, schoolLabelStickerCount, startingAt } from '#source/copy';
+import { copy, schoolLabelStickerCount, schoolLabelStickerRange } from '#source/copy';
 import { comesInOneSize, sizeCounts, stickerCount } from '#source/school-label-count';
 
 const FINAL_PERIOD_PATTERN = /\.?$/u;
@@ -20,8 +20,8 @@ export function cardMaterial({ material }: SchoolLabel): string | null {
 
 export function cardQuantity(label: SchoolLabel): string | null {
   if (comesInOneSize(label)) {
-    const fewest = Math.min(...sizeCounts(label));
-    return startingAt(schoolLabelStickerCount(fewest));
+    const counts = sizeCounts(label);
+    return schoolLabelStickerRange(Math.min(...counts), Math.max(...counts));
   }
   const total = stickerCount(label);
   return total > 0 ? schoolLabelStickerCount(total) : null;

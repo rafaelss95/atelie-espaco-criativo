@@ -114,7 +114,7 @@ test('the prices of the two loose sheets stand at the same height', async ({ pag
   }).toPass();
 });
 
-test('the quantities of the two loose sheets end at the same height', async ({ page }) => {
+test('the quantities of the two loose sheets stand at the same height', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('[data-part="school-label-link"]');
   const plain = cards
@@ -123,13 +123,13 @@ test('the quantities of the two loose sheets end at the same height', async ({ p
   const mixed = cards
     .filter({ hasText: 'Cartela avulsa mista' })
     .locator('[data-part="label-quantity"]');
-  await expect(plain).toHaveText('A partir de 8 etiquetas');
+  await expect(plain).toHaveText('De 8 a 40 etiquetas');
   await expect(mixed).toHaveText('18 etiquetas');
   await expect(async () => {
     const plainBox = await boxOf(plain);
     const mixedBox = await boxOf(mixed);
-    const difference = plainBox.y + plainBox.height - mixedBox.y - mixedBox.height;
-    expect(Math.abs(difference)).toBeLessThan(EDGE_IN_PIXELS);
+    expect(Math.abs(plainBox.height - mixedBox.height)).toBeLessThan(EDGE_IN_PIXELS);
+    expect(Math.abs(plainBox.y - mixedBox.y)).toBeLessThan(EDGE_IN_PIXELS);
   }).toPass();
 });
 
