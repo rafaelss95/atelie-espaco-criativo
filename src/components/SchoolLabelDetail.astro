@@ -23,14 +23,16 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 ---
 <section
   class="school-label-detail"
+  data-category={label.category}
   data-part="label-detail"
   data-slug={label.slug}
 >
   <BackLink href="/" label={copy.text.homeLinkLabel} />
   <div
     class="school-label-detail-layout"
-    data-even={isKit || isSheet ? '' : undefined}
+    data-category={label.category}
     data-listed={isListed ? '' : undefined}
+    data-part="label-layout"
     data-tone={label.tone}
   >
     <div
@@ -102,6 +104,16 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     }
   }
 
+  .school-label-detail-contents[data-category='sheet'] {
+    @media (--large-screen) {
+      min-height: calc(var(--paper-square) * 20 + 0.125rem);
+    }
+
+    @media (--screen-60-to-80) {
+      min-height: calc(var(--paper-square) * 21 + 0.125rem);
+    }
+  }
+
   .school-label-detail-gift {
     @media (--large-screen) {
       --items-keychain-height: clamp(10rem, 75cqh, 15rem);
@@ -146,9 +158,18 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     }
   }
 
-  .school-label-detail-layout[data-even] {
+  .school-label-detail-layout[data-category='kit'] {
     --label-contents-width: minmax(0, 1fr);
     --label-order-width: minmax(0, 1fr);
+  }
+
+  .school-label-detail-layout[data-category='sheet'] {
+    @media (--screen-from-60) {
+      --label-contents-width: calc(
+        round((100% - var(--space-24)) / 2, var(--paper-square)) + 0.125rem
+      );
+      border-image: var(--paper-rows);
+    }
   }
 
   .school-label-detail-layout[data-listed] {
@@ -187,7 +208,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       align-items: center;
       display: grid;
       flex-grow: 1;
-      padding: var(--space-14) var(--space-16);
+      padding: var(--space-14) var(--space-20);
     }
 
     @media (--screen-up-to-60) {
@@ -228,13 +249,23 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       flex: 1;
       min-height: 20rem;
     }
+  }
 
+  .school-label-detail-picture:not([data-category='kit']) {
     @media (--screen-up-to-60) {
       aspect-ratio: 1199 / 1312;
     }
   }
 
   .school-label-detail-picture[data-category='sheet'] {
-    aspect-ratio: 1199 / 1312;
+    @media (--screen-from-60) {
+      padding-bottom: calc(100% + var(--paper-square) + 0.125rem);
+    }
+  }
+
+  .school-label-detail[data-category='sheet'] {
+    @media (--screen-from-60) {
+      border-image: var(--paper-columns);
+    }
   }
 </style>

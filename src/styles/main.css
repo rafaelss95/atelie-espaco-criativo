@@ -113,6 +113,12 @@ main:has([data-part='label-detail']) {
   --main-tail: var(--scroll-tail-adjust);
 }
 
+main:has([data-part='label-notice']) {
+  @media (--screen-from-60) {
+    background: var(--color-background);
+  }
+}
+
 main:not(:has([data-part='start'])) {
   @supports (scrollbar-gutter: stable) {
     @media (--screen-from-60) {
