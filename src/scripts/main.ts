@@ -8,6 +8,7 @@ import { startFaqChildren } from '#scripts/faq-children';
 import { hydrateFeedbacks } from '#scripts/feedbacks';
 import { startFloats } from '#scripts/floats';
 import { startKitCarousel } from '#scripts/kit-carousel';
+import { startLabelDesk } from '#scripts/label-desk';
 import { startLabelStudents } from '#scripts/label-students';
 import { startMetrics } from '#scripts/metrics';
 import { startNavigation } from '#scripts/navigation';
@@ -70,6 +71,7 @@ function startPage(signal: AbortSignal): void {
     startFaq,
     startFaqChildren,
     startKitCarousel,
+    startLabelDesk,
     startLabelStudents,
     startOverlays,
     startMetrics,

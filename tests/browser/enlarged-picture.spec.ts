@@ -133,19 +133,6 @@ test('the keyboard moves a picture wider than the phone and a ring shows it', as
   await expect.poll(() => leftEdge(picture)).toBeLessThan(start);
 });
 
-test('the size guide keeps its height and the page around it on a phone @safari', async ({
-  page,
-}) => {
-  await page.setViewportSize(phoneViewport);
-  await page.goto('/etiquetas/kit-basico');
-  await page.getByRole('button', { name: copy.text.labelSizesLink }).click();
-  const guide = page.getByRole('dialog', { name: copy.text.labelSizesLink });
-  await settlePage(page);
-  const { height, width } = await boxOf(guide);
-  expect(height).toBeGreaterThan(phoneViewport.width);
-  expect(width).toBeLessThan(phoneViewport.width);
-});
-
 async function expectWholePicture(overlay: Locator): Promise<void> {
   await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
   const { width } = await boxOf(overlay);

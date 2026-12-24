@@ -235,11 +235,11 @@ test('the questions tell the payment and the delivery and a label does not ask',
   await expect(page.locator('[data-part="label-form"]').getByRole('radio')).toHaveCount(0);
 });
 
-test('a label opens the sizes without leaving the page @safari', async ({ page }) => {
+test('a label opens the desk without leaving the page @safari', async ({ page }) => {
   await page.goto(KIT_PATH);
   const main = page.getByRole('main');
-  const opener = main.getByRole('button', { name: copy.text.labelSizesLink });
-  const dialog = page.getByRole('dialog', { name: copy.text.labelSizesLink });
+  const opener = main.getByRole('button', { name: copy.text.labelUsesLink });
+  const dialog = page.getByRole('dialog', { name: copy.text.labelUsesLink });
   await expect(dialog).toBeHidden();
   await opener.click();
   await expect(dialog).toContainText('6x8 cm');
@@ -249,10 +249,10 @@ test('a label opens the sizes without leaving the page @safari', async ({ page }
   await expect(opener).toBeFocused();
 });
 
-test('the sizes close with the keyboard and with a click outside', async ({ page }) => {
+test('the desk closes with the keyboard and with a click outside', async ({ page }) => {
   await page.goto(KIT_PATH);
-  const opener = page.getByRole('button', { name: copy.text.labelSizesLink });
-  const dialog = page.getByRole('dialog', { name: copy.text.labelSizesLink });
+  const opener = page.getByRole('button', { name: copy.text.labelUsesLink });
+  const dialog = page.getByRole('dialog', { name: copy.text.labelUsesLink });
   await opener.click();
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
@@ -300,6 +300,7 @@ test('the gift of the kits points at a keychain that swings', async ({ page }) =
   await page.goto('/');
   const gift = page.locator('[data-part="label-gift"]');
   await expect(gift).toHaveText(copy.text.labelFactGift);
+  await gift.scrollIntoViewIfNeeded();
   for (const part of ['gift-arrow', 'gift-keychain']) {
     const moving = gift.locator(`[data-part="${part}"]`);
     await expect(moving).toHaveCSS('animation-play-state', 'running');
