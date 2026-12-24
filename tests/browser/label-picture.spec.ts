@@ -3,8 +3,14 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import { ThemeName, tokenColor } from '#tests/browser/helpers/themes';
-import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
+import {
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+  tabletViewport,
+} from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 1;
 const TALLEST_NOTES_IN_PIXELS = 130;
@@ -24,9 +30,7 @@ for (const { name, slug } of labels) {
   test(`the cards of ${slug} end together and its picture carries the note`, async ({ page }) => {
     await page.setViewportSize(desktopViewport);
     await page.goto(`/etiquetas/${slug}`);
-    await expect(page.locator('[data-part="picture-note"]')).toHaveText(
-      copy.text.illustrativePictureLabel,
-    );
+    await expect(noteOf(page)).toHaveText(copy.text.illustrativePictureLabel);
     const contents = await boxOf(page.locator('[data-part="label-contents"]'));
     const order = await boxOf(page.locator('[data-part="label-order-link"]'));
     const difference = contents.y + contents.height - order.y - order.height;
@@ -61,6 +65,16 @@ for (const { name, slug } of labels) {
 }
 
 for (const viewport of [desktopViewport, phoneViewport]) {
+  test(`the note sits in the corner of the picture of every page at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const { slug } of labels) {
+      await page.goto(`/etiquetas/${slug}`);
+      await expectNoteInCorner(noteOf(page));
+    }
+  });
+
   test(`the picture opens with no outline and Tab shows a whole one at ${String(viewport.width)} pixels @safari`, async ({
     page,
   }) => {
@@ -107,6 +121,18 @@ test('the notice of a sheet has no card of its own and the notes keep their size
 });
 
 for (const { pictureName, slug } of cutouts) {
+  for (const viewport of [narrowPhoneViewport, phoneViewport, tabletViewport]) {
+    test(`the note of ${slug} stays below its cutout at ${String(viewport.width)} pixels`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(`/etiquetas/${slug}`);
+      const note = await boxOf(noteOf(page));
+      const picture = await boxOf(page.locator(`[data-picture="${pictureName}"]`).first());
+      expect(picture.y + picture.height - note.y).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+    });
+  }
+
   test(`the cutout of ${slug} is never cropped`, async ({ page }) => {
     for (const path of ['/', `/etiquetas/${slug}`]) {
       await page.goto(path);
@@ -149,6 +175,10 @@ async function holdPictures(page: Page): Promise<() => void> {
   return () => {
     resolve(true);
   };
+}
+
+function noteOf(page: Page): Locator {
+  return page.locator('[data-part="picture-note"]').filter({ visible: true });
 }
 
 function outlineReach(element: Element): number {

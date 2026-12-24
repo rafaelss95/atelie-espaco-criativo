@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import { desktopViewport } from '#tests/browser/helpers/viewports';
 
 const BAND_SHARE = 0.95;
@@ -62,14 +63,14 @@ for (const viewport of [...phoneViewports, desktopViewport]) {
     }
   });
 
-  test(`the note of a card fits its picture at ${String(viewport.width)} pixels`, async ({
+  test(`the note of a card sits in the corner of its picture at ${String(viewport.width)} pixels`, async ({
     page,
   }) => {
     const cards = await openCards(page, viewport);
     for (const card of await cards.all()) {
       const { note, picture } = await noteOf(card);
       expect(note.x).toBeGreaterThanOrEqual(picture.x);
-      expect(note.x + note.width).toBeLessThanOrEqual(picture.x + picture.width);
+      await expectNoteInCorner(card.locator('[data-part="picture-note"]'));
     }
   });
 }

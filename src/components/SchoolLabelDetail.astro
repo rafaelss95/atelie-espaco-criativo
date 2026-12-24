@@ -45,9 +45,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         data-pictured={hasFacts ? undefined : ''}
       >
         <EnlargeLabelPicture label={label} />
-        <div class="school-label-detail-note" data-part="picture-note">
-          <PictureNote />
-        </div>
+        <PictureNote />
       </div>
       {hasFacts && !isListed && <SchoolLabelFacts label={label} />}
       {isKit && (
@@ -190,14 +188,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     --label-tone-soft: var(--label-tone-soft-yellow);
   }
 
-  .school-label-detail-note {
-    bottom: var(--space-8);
-    font-size: var(--font-size-13);
-    pointer-events: none;
-    position: absolute;
-    right: var(--space-8);
-  }
-
   .school-label-detail-notice {
     @media (--screen-from-60) {
       align-items: start;
@@ -238,10 +228,12 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
   .school-label-detail-picture:not(
     [data-category='kit'],
-    [data-category='sheet']
+    [data-category='sheet'],
+    [data-pictured]
   ) {
     @media (--screen-up-to-60) {
-      min-height: min(62vw, 22rem);
+      --picture-strip: var(--space-32);
+      min-height: calc(min(62vw, 22rem) + var(--picture-strip));
     }
   }
 

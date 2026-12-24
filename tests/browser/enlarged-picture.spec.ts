@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
   desktopViewport,
   narrowPhoneViewport,
@@ -63,6 +64,18 @@ for (const kit of kits) {
     await page.setViewportSize(phoneViewport);
     const overlay = await openPicture(page, kit);
     expect(await overlay.getByRole('img').evaluate(photoRatio)).toBeGreaterThan(TALL_RATIO);
+  });
+}
+
+for (const viewport of [desktopViewport, phoneViewport, sidewaysPhoneViewport]) {
+  test(`the note sits in the corner of an enlarged picture at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const label of labels) {
+      const overlay = await openPicture(page, label);
+      await expectNoteInCorner(overlay.locator('[data-part="picture-note"]'));
+    }
   });
 }
 

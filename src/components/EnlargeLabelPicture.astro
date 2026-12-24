@@ -42,9 +42,7 @@ const isCropped =
       <HeartIcon />
     </span>
     <WholeLabelPicture label={label} />
-    <div class="enlarge-label-picture-note">
-      <PictureNote />
-    </div>
+    <PictureNote />
   </div>
 </Overlay>
 <style>
@@ -54,12 +52,13 @@ const isCropped =
     display: block;
     isolation: isolate;
     overflow: hidden;
-    padding: 0;
+    padding: 0 0 var(--picture-strip, 0);
     transition: opacity var(--duration-200) ease;
     width: 100%;
   }
 
   .enlarge-label-picture-frame {
+    --picture-note-room: env(safe-area-inset-bottom);
     display: grid;
     position: relative;
   }
@@ -93,14 +92,6 @@ const isCropped =
       animation: enlarge-label-picture-beat var(--duration-700) ease-in-out
         infinite alternate;
     }
-  }
-
-  .enlarge-label-picture-note {
-    bottom: calc(var(--space-12) + env(safe-area-inset-bottom));
-    font-size: var(--font-size-13);
-    left: var(--space-12);
-    pointer-events: none;
-    position: absolute;
   }
 
   .enlarge-label-picture:active {

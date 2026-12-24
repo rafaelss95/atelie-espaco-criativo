@@ -2,7 +2,7 @@ import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, screenOf } from '#tests/browser/helpers/boxes';
-import { settle } from '#tests/browser/helpers/motion';
+import { settle, settlePage } from '#tests/browser/helpers/motion';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import { HOME_BAR_IN_PIXELS, keepEdgesFree } from '#tests/browser/helpers/screen-edges';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
@@ -52,6 +52,16 @@ test('the texts of the footer stay above the home bar of an iPhone', async ({ pa
   await page.goto('/');
   await scrollToEnd(page);
   await expectAboveHomeBar(page.locator('[data-part="footer-legal"]'));
+});
+
+test('the note of an enlarged picture stays above the home bar of an iPhone', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  await keepEdgesFree(page, { bottom: HOME_BAR_IN_PIXELS });
+  await page.goto(KIT_PATH);
+  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
+  await settlePage(page);
+  const overlay = page.getByRole('dialog');
+  await expectAboveHomeBar(overlay.getByText(copy.text.illustrativePictureLabel));
 });
 
 test('an iPhone on its side keeps the notch away from the page', async ({ page }) => {
