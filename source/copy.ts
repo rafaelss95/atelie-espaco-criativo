@@ -87,6 +87,8 @@ export const copy = {
     illustrativePictureLabel: 'Foto ilustrativa',
     instagramHandle: `@${shop.instagram}`,
     instagramLabel: 'Instagram',
+    labelCardPaper: 'Papel, não molhar',
+    labelCardVinyl: 'Vinil, pode molhar',
     labelCollectionHeading: 'Do seu jeitinho',
     labelCollectionPill: 'Mascotinhos',
     labelFactGift:
