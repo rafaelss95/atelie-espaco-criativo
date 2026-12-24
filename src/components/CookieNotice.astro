@@ -46,11 +46,11 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
 <style>
   .cookie-notice {
     background: var(--color-surface);
-    border: 0.0625rem solid var(--color-border);
     position: fixed;
     z-index: var(--layer-notice);
 
     @media (--screen-from-45) {
+      border: 0.0625rem solid var(--color-border);
       border-radius: var(--radius-card);
       bottom: 1.5rem;
       box-shadow: var(--shadow-large);
@@ -61,15 +61,18 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
 
     @media (--small-screen) {
       border-radius: var(--radius-18) var(--radius-18) 0 0;
+      border-top: 0.0625rem solid var(--color-border);
       bottom: 0;
       left: 0;
       padding: var(--space-6) var(--space-12)
         calc(var(--space-6) + env(safe-area-inset-bottom));
       right: 0;
+      translate: 0 calc(-1 * var(--order-bar-height, 0rem));
     }
 
     @media (prefers-reduced-motion: no-preference) {
       animation: cookie-notice-in var(--duration-400) var(--ease-spring);
+      transition: translate var(--duration-450) var(--ease-spring);
     }
   }
 
@@ -141,6 +144,19 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
       position: absolute;
       white-space: nowrap;
       width: 0.0625rem;
+    }
+  }
+
+  .cookie-notice::after {
+    @media (--small-screen) {
+      border-radius: var(--radius-20) var(--radius-20) 0 0;
+      box-shadow: 0 0 0 var(--radius-20) var(--color-surface);
+      clip-path: inset(-0.0625rem 0 0);
+      content: '';
+      height: var(--radius-20);
+      inset: 100% 0 auto;
+      pointer-events: none;
+      position: absolute;
     }
   }
 
