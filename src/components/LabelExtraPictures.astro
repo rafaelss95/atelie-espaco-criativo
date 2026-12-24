@@ -1,76 +1,87 @@
 ---
 import { Picture } from 'astro:assets';
-import boyLabel from '#assets/school-labels/boy-student-label.webp';
-import girlLabel from '#assets/school-labels/girl-student-label.webp';
+import boy from '#assets/school-labels/boy-student.webp';
+import girl from '#assets/school-labels/girl-student.webp';
+import labels from '#assets/school-labels/student-labels.webp';
 
 type Properties = { alt: string };
 
 const { alt } = Astro.props as Properties;
-const pictures = [
-  { alt: '', order: 'back', picture: girlLabel },
-  { alt, order: 'front', picture: boyLabel },
-] as const;
+const children = [
+  { layer: 'boy', picture: boy },
+  { layer: 'girl', picture: girl },
+];
 ---
-<span class="label-extra-pictures">
-  {pictures.map(({ alt: pictureAlt, order, picture }) => (
+<span class="label-extra-pictures" data-part="label-extra-pictures">
+  <Picture
+    alt={alt}
+    class="label-extra-pictures-layer"
+    data-layer="labels"
+    decoding="sync"
+    fallbackFormat="webp"
+    formats={['avif']}
+    quality={60}
+    sizes="(width > 45rem) 18rem, 100vw"
+    src={labels}
+    widths={[320, 640, 860, labels.width]}
+  />
+  {children.map(({ layer, picture }) => (
     <Picture
-      alt={pictureAlt}
-      class="label-extra-pictures-item"
-      data-order={order}
+      alt=""
+      class="label-extra-pictures-layer"
+      data-layer={layer}
       decoding="sync"
       fallbackFormat="webp"
       formats={['avif']}
       quality={60}
-      sizes="(width > 45rem) 7rem, min(52vw, 14rem)"
+      sizes="(width > 45rem) 5rem, 28vw"
       src={picture}
-      widths={[120, 220, 420, 540]}
+      widths={[120, 240, 360]}
     />
   ))}
 </span>
 <style>
   .label-extra-pictures {
+    align-self: end;
+    clip-path: inset(-2rem 0 0);
+    display: block;
+    grid-area: pictures;
     position: relative;
 
     @media (--small-screen) {
-      aspect-ratio: 2;
-      justify-self: center;
-      width: min(100%, 22rem);
+      padding-top: var(--space-20);
     }
   }
 
-  .label-extra-pictures-item {
-    border-radius: 4.5% / 6.5%;
-    box-shadow: 0 0.1875rem 0.375rem rgb(71 37 49 / 26%);
-    filter: var(--cutout-filter);
+  .label-extra-pictures-layer {
+    display: block;
     height: auto;
+  }
+
+  .label-extra-pictures-layer:not([data-layer='labels']) {
+    bottom: 0;
+    filter: var(--child-outline);
     position: absolute;
-    width: 63%;
-  }
-
-  .label-extra-pictures-item[data-order='back'] {
-    rotate: -5deg;
 
     @media (--screen-from-45) {
-      left: 7.5%;
-      top: 12.5%;
+      width: 27.4%;
     }
 
     @media (--small-screen) {
-      left: 4%;
-      top: 10%;
+      width: 28.4%;
     }
   }
 
-  .label-extra-pictures-item[data-order='front'] {
-    right: 3.5%;
-    rotate: 3deg;
+  .label-extra-pictures-layer[data-layer='boy'] {
+    left: 48.7%;
+  }
 
-    @media (--screen-from-45) {
-      bottom: 9%;
-    }
+  .label-extra-pictures-layer[data-layer='girl'] {
+    right: 49%;
+  }
 
-    @media (--small-screen) {
-      bottom: 4%;
-    }
+  .label-extra-pictures-layer[data-layer='labels'] {
+    filter: var(--cutout-filter);
+    width: 100%;
   }
 </style>
