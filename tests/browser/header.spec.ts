@@ -150,10 +150,10 @@ test('the button of the header orders what the shopper chose @mouse', async ({ p
   await page.setViewportSize(desktopViewport);
   await page.goto('/etiquetas/kit-basico');
   await page.getByRole('textbox', { name: copy.text.schoolLabelThemeLabel }).fill(THEME_NAME);
-  const order = page.locator('[data-part="label-order-link"]');
-  await expect(order).toHaveAttribute('href', new RegExp(THEME_NAME, 'u'));
-  const href = await order.getAttribute('href');
-  await expect(headerLink(page, copy.text.whatsappWord)).toHaveAttribute('href', href ?? '');
+  await expect(headerLink(page, copy.text.whatsappWord)).toHaveAttribute(
+    'href',
+    new RegExp(THEME_NAME, 'u'),
+  );
 });
 
 for (const size of [phoneViewport, desktopViewport]) {

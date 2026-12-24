@@ -13,7 +13,7 @@ function movingParts(root: Element): string[] {
   return root.getAnimations({ subtree: true }).flatMap(({ effect, playState }) => {
     const target = effect instanceof KeyframeEffect ? effect.target : null;
     const isLasting = effect?.getComputedTiming().iterations === Number.POSITIVE_INFINITY;
-    const isPlayful = target?.closest('[data-part="school-child"]') != null;
+    const isPlayful = target?.closest('[data-part="school-child"], [data-part="shine"]') != null;
     return playState === 'running' && !isLasting && !isPlayful
       ? [target?.getAttribute('class') ?? 'a part']
       : [];
