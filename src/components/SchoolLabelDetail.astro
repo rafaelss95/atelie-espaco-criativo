@@ -34,6 +34,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   >
     <div
       class="float school-label-detail-contents"
+      data-category={label.category}
       data-part="label-contents"
       data-pictured={hasFacts ? undefined : ''}
     >
@@ -102,17 +103,33 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     }
   }
 
+  .school-label-detail-contents:not([data-category='sheet']) {
+    @media (--screen-from-60) {
+      background: var(--color-surface);
+    }
+  }
+
   .school-label-detail-gift {
+    @media (--large-screen) {
+      --items-keychain-height: clamp(10rem, 75cqh, 15rem);
+      min-height: 11.5rem;
+    }
+
     @media (--screen-60-to-80) {
       --items-alignment: center;
       --items-direction: column;
-      --items-keychain-height: 7rem;
+      --items-keychain-height: clamp(7rem, 55cqh, 15rem);
+      min-height: 13rem;
     }
 
     @media (--screen-from-60) {
+      --items-text-size: var(--font-size-18);
+      --items-text-wrap: balance;
       align-items: center;
+      container-type: size;
       display: grid;
       flex: 1;
+      padding: 0 var(--space-6);
     }
   }
 
