@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, centerOf, screenOf } from '#tests/browser/helpers/boxes';
+import { styleOf } from '#tests/browser/helpers/colors';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
@@ -45,6 +46,14 @@ test('the label and the price share the middle of the bar @safari', async ({ pag
   const price = centerOf(await boxOf(bar.locator('[data-part="chosen-total"]'))).left;
   expect(Math.abs(label - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
   expect(Math.abs(price - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
+});
+
+test('the price of the bar stands out from the label by its color @safari', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(KIT_PATH);
+  const bar = barOf(page);
+  const labelColor = await styleOf(labelOf(bar), 'color');
+  await expect(bar.locator('[data-part="chosen-total"]')).not.toHaveCSS('color', labelColor);
 });
 
 test('the arrow stays at the right end of the bar @safari', async ({ page }) => {
