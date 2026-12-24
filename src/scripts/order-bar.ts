@@ -19,14 +19,6 @@ export function startOrderBar({ signal }: Page): void {
     { rootMargin: FORM_REACHED_MARGIN },
   );
   observer.observe(form);
-  bar.addEventListener(
-    'click',
-    () => {
-      form.focus({ preventScroll: true });
-      form.scrollIntoView({ block: 'start' });
-    },
-    { signal },
-  );
   signal.addEventListener('abort', () => {
     observer.unobserve(form);
   });

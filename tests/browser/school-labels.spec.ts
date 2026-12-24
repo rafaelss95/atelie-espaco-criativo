@@ -342,7 +342,7 @@ async function fillLabel(page: Page): Promise<void> {
 }
 
 async function quoteMessage(page: Page): Promise<string> {
-  const link = page.getByRole('main').getByRole('link', { name: copy.text.orderOnWhatsAppLabel });
+  const link = page.locator('[data-part="label-order-link"]');
   const address = new URL((await link.getAttribute('href')) ?? '');
   return address.searchParams.get('text') ?? '';
 }

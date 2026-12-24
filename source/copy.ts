@@ -128,7 +128,6 @@ export const copy = {
     observationsLabel: 'Observações',
     observationsPlaceholder: 'Cores, recados e o que não pode faltar',
     openMenuAriaLabel: 'Abrir menu',
-    orderBarLabel: 'Fazer meu pedido',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
     priceForOnlyWords: 'por apenas',
     priceFromTitle: 'De',

@@ -7,6 +7,7 @@ import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports
 
 const KIT_PATH = '/etiquetas/kit-basico';
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
+const THEME_NAME = 'Capivara';
 
 test('a phone keeps the price and the order in sight @safari', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
@@ -18,28 +19,25 @@ test('a phone keeps the price and the order in sight @safari', async ({ page }) 
 test('the order fills the whole foot of a phone @safari', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
-  const button = page.getByRole('button', { name: copy.text.orderBarLabel });
-  await expect(button).toBeInViewport({ ratio: 1 });
-  const box = await boxOf(button);
+  const bar = barOf(page);
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  const box = await boxOf(bar);
   const screen = await screenOf(page);
   expect(box.x).toBe(0);
   expect(box.width).toBe(screen.width);
   expect(box.y + box.height).toBe(screen.height);
 });
 
-test('the bar takes the shopper to the form and leaves @safari', async ({ page }) => {
+test('the bar orders on WhatsApp what the shopper chose', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
-  await page.goto(KIT_PATH);
-  await barOf(page).click();
-  await expect(barOf(page)).toBeHidden();
-  await expect(page.getByRole('textbox', { name: copy.text.fullNameLabel })).toBeInViewport();
-  await expect
-    .poll(async () => {
-      const form = await boxOf(page.locator('[data-part="label-form"]'));
-      const header = await boxOf(page.getByRole('banner'));
-      return form.y - header.y - header.height;
-    })
-    .toBeGreaterThanOrEqual(0);
+  await page.goto(SHEET_PATH);
+  await page.getByRole('radio', { name: 'Vinil lavável' }).check();
+  await page.getByRole('textbox', { name: copy.text.schoolLabelThemeLabel }).fill(THEME_NAME);
+  const order = page.locator('[data-part="label-order-link"]');
+  await expect(order).toHaveAttribute('href', new RegExp(THEME_NAME, 'u'));
+  const href = await order.getAttribute('href');
+  await expect(barOf(page)).toHaveAttribute('href', href ?? '');
+  await expect(barOf(page)).toContainText(copy.text.orderOnWhatsAppLabel);
 });
 
 test('the bar stays away from the order button at the end of the page', async ({ page }) => {
