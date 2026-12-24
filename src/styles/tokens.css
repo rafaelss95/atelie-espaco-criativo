@@ -104,6 +104,7 @@
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --field-surface: var(--color-background);
   --float-lift: 0rem;
+  --footer-room: 0rem;
   --label-columns: minmax(0, 1fr);
   --label-copy-position: end;
   --label-description-display: none;

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import { boxesOf, boxOf, expectInsideScreen, overlaps } from '#tests/browser/helpers/boxes';
+import { settle } from '#tests/browser/helpers/motion';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import {
   desktopViewport,
@@ -13,7 +14,10 @@ import {
 
 const EDGE_TOLERANCE_IN_PIXELS = 2;
 const FLOATING_GAP_IN_PIXELS = 1;
+const HALF = 0.5;
+const KIT_PATH = '/etiquetas/kit-basico';
 const TEXT_TOLERANCE_IN_PIXELS = 1;
+const tallScreen = { height: 1400, width: desktopViewport.width };
 const footerTexts = [
   '[data-part="brand-logo"]',
   '[data-part="footer-legal"]',
@@ -83,12 +87,65 @@ for (const path of ['/', '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) 
   });
 }
 
+test('a page that fits only without the footer opens with its order button in sight', async ({
+  page,
+}) => {
+  await openWithoutRoomForFooter(page);
+  await expectOrderInSight(page);
+});
+
+test('the footer comes after the order button on a page that fits only without it', async ({
+  page,
+}) => {
+  await openWithoutRoomForFooter(page);
+  await scrollToEnd(page);
+  const footer = await boxOf(page.getByRole('contentinfo'));
+  const order = await boxOf(page.locator('[data-part="label-order-link"]'));
+  expect(footer.y).toBeGreaterThanOrEqual(order.y + order.height);
+});
+
+test('the footer leaves when a page that fits only without it goes back to its top', async ({
+  page,
+}) => {
+  await openWithoutRoomForFooter(page);
+  const detail = page.locator('[data-part="label-detail"]');
+  const { y: top } = await boxOf(detail);
+  await scrollToEnd(page);
+  await page.getByRole('main').press('Home');
+  await expect
+    .poll(async () => {
+      const { y: position } = await boxOf(detail);
+      return position;
+    })
+    .toBe(top);
+  await expectOrderInSight(page);
+});
+
+async function expectOrderInSight(page: Page): Promise<void> {
+  const footer = page.getByRole('contentinfo');
+  const order = page.locator('[data-part="label-order-link"]');
+  await settle(footer);
+  await expect(order).toBeInViewport({ ratio: 1 });
+  expect(overlaps(await boxOf(order), await boxOf(footer))).toBe(false);
+}
+
 async function footerBoxes(page: Page): Promise<FooterBoxes> {
   const footer = page.getByRole('contentinfo');
   return {
     handle: await boxOf(footer.getByText(copy.text.instagramHandle)),
     message: await boxOf(footer.locator('[data-part="footer-tagline"]')),
   };
+}
+
+async function openWithoutRoomForFooter(page: Page): Promise<void> {
+  await page.setViewportSize(tallScreen);
+  await page.goto(KIT_PATH);
+  const detail = await boxOf(page.locator('[data-part="label-detail"]'));
+  const footer = await boxOf(page.getByRole('contentinfo'));
+  const height = Math.round(detail.y + detail.height + footer.height * HALF);
+  await page.setViewportSize({ height, width: tallScreen.width });
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
 }
 
 type FooterBoxes = { handle: Box; message: Box };

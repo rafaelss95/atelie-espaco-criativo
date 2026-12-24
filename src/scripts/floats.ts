@@ -65,12 +65,14 @@ function placeFloats(page: Page, isFooterAlreadyShown: boolean): boolean {
   if (page.state.isFooterHeld) {
     return isFooterAlreadyShown;
   }
-  let isShown = footerShown(main, isFooterAlreadyShown, footerHeight);
+  const room = footerRoom(main, footerHeight);
+  root.style.setProperty('--footer-room', remLength(room));
+  let isShown = footerShown(main, isFooterAlreadyShown, footerHeight - room);
   footer.toggleAttribute('data-in', isShown);
   root.style.setProperty('--float-lift', remLength(isShown ? footerHeight : 0));
   const maximumScroll = Math.max(0, main.scrollHeight - main.clientHeight);
   const isAtEnd = maximumScroll - main.scrollTop <= FOOTER_REVEAL_DISTANCE_IN_PIXELS;
-  if (isAtEnd && !page.state.isHeaderNavigationScrolling) {
+  if (room === 0 && isAtEnd && !page.state.isHeaderNavigationScrolling) {
     main.scrollTop = Math.max(main.scrollTop, maximumScroll);
     isShown = true;
     footer.toggleAttribute('data-in', true);
@@ -83,7 +85,18 @@ function placeFloats(page: Page, isFooterAlreadyShown: boolean): boolean {
   return isShown;
 }
 
-function footerShown(main: HTMLElement, isAlreadyShown: boolean, footerHeight: number): boolean {
+function footerRoom(main: HTMLElement, footerHeight: number): number {
+  const content = main.lastElementChild;
+  if (!(content instanceof HTMLElement)) {
+    return 0;
+  }
+  const { innerHeight } = globalThis;
+  const end = main.offsetTop + content.offsetTop + content.offsetHeight;
+  const fitsOnlyWithoutFooter = end <= innerHeight && end + footerHeight > innerHeight;
+  return fitsOnlyWithoutFooter ? footerHeight : 0;
+}
+
+function footerShown(main: HTMLElement, isAlreadyShown: boolean, liftHeight: number): boolean {
   const maximumScroll = Math.max(0, main.scrollHeight - main.clientHeight);
   const distance = maximumScroll - main.scrollTop;
   if (
@@ -92,7 +105,7 @@ function footerShown(main: HTMLElement, isAlreadyShown: boolean, footerHeight: n
   ) {
     return true;
   }
-  return isAlreadyShown && distance <= footerHeight;
+  return isAlreadyShown && distance <= liftHeight;
 }
 
 function remLength(pixels: number): string {
