@@ -121,7 +121,6 @@ export const copy = {
     privacyAdsText:
       'O pixel de anúncios carrega quando você abre a loja. Se você clicar em Recusar, ele é interrompido na hora e não carrega nas próximas visitas. Quando carrega, registra as páginas que a pessoa abriu, qual etiqueta viu, se ampliou uma foto e em qual botão do WhatsApp clicou. Serve para medir anúncios e achar pessoas parecidas com quem pede. A loja não envia o que você escreve no pedido para o serviço de anúncios.',
     privacyAdsTitle: 'Anúncios com pixel de terceiros',
-    privacyBackLabel: 'Voltar para as etiquetas',
     privacyDeviceText:
       'O navegador guarda o tema que você escolheu, claro ou escuro, a sua resposta ao aviso de cookies e o ponto da página em que você parou. Essas informações não saem do seu dispositivo.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',

@@ -9,23 +9,32 @@ import {
 } from '#source/metrics.ts';
 import { privacyTopics } from '#source/privacy-topics.ts';
 
-test('a preview and a local build measure nothing', () => {
-  for (const environment of [
-    {},
-    { WORKERS_CI_BRANCH: '' },
-    { WORKERS_CI_BRANCH: 'cursor/new-look' },
-  ]) {
-    const metrics = metricsFor(environment);
-    expect(needsCookieNotice(metrics)).toBe(false);
-    expect(visitsBeacon(metrics)).toBeNull();
-  }
+const unmeasuredBuilds = [
+  { environment: {}, name: 'a local build' },
+  { environment: { WORKERS_CI_BRANCH: '' }, name: 'a build with an empty branch' },
+  { environment: { WORKERS_CI_BRANCH: 'cursor/new-look' }, name: 'a preview' },
+] as const;
+const visitsOnly = { ...sampleMetrics, adPixelIdentifier: null, recorderKey: null } as const;
+
+test.each(unmeasuredBuilds)('$name asks nothing', ({ environment }) => {
+  expect(needsCookieNotice(metricsFor(environment))).toBe(false);
 });
 
-test('a preview shows the texts of every metric and the published site only the ones in use', () => {
+test.each(unmeasuredBuilds)('$name counts no visit', ({ environment }) => {
+  expect(visitsBeacon(metricsFor(environment))).toBeNull();
+});
+
+test('a preview shows the texts of every metric', () => {
   expect(describedMetrics({ WORKERS_CI_BRANCH: 'cursor/new-look' })).toEqual(sampleMetrics);
-  for (const environment of [{}, { WORKERS_CI_BRANCH: 'main' }]) {
-    expect(describedMetrics(environment)).toEqual(metricsFor(environment));
-  }
+});
+
+test('a local build shows only the texts of the metrics in use', () => {
+  expect(describedMetrics({})).toEqual(metricsFor({}));
+});
+
+test('the published site shows only the texts of the metrics in use', () => {
+  const environment = { WORKERS_CI_BRANCH: 'main' };
+  expect(describedMetrics(environment)).toEqual(metricsFor(environment));
 });
 
 test('no sample identifier reaches the published site', () => {
@@ -39,23 +48,35 @@ test('no sample identifier reaches the published site', () => {
   }
 });
 
-test('the switch of the browser tests turns every metric on', () => {
-  const metrics = metricsFor({ SAMPLE_METRICS: 'on' });
-  expect(needsCookieNotice(metrics)).toBe(true);
-  expect(visitsBeacon(metrics)).toBe(`{"token":"${sampleMetrics.visitsToken}"}`);
+test('the switch of the browser tests turns the notice on', () => {
+  expect(needsCookieNotice(metricsFor({ SAMPLE_METRICS: 'on' }))).toBe(true);
 });
 
-test('the notice shows only for the metrics that need an answer', () => {
-  const visitsOnly = { ...sampleMetrics, adPixelIdentifier: null, recorderKey: null };
+test('the switch of the browser tests turns the count of visits on', () => {
+  const beacon = visitsBeacon(metricsFor({ SAMPLE_METRICS: 'on' }));
+  expect(beacon).toBe(`{"token":"${sampleMetrics.visitsToken}"}`);
+});
+
+test('the count of visits alone needs no notice', () => {
   expect(needsCookieNotice(visitsOnly)).toBe(false);
+});
+
+test('the recorder needs the notice', () => {
   expect(needsCookieNotice({ ...visitsOnly, recorderKey: 'key' })).toBe(true);
 });
 
-test('the privacy policy names only the metrics in use', () => {
-  const off = privacyTopics(metricsFor({})).map(({ title }) => title);
-  expect(off).toEqual([copy.text.privacyOrderTitle, copy.text.privacyDeviceTitle]);
-  const all = privacyTopics(sampleMetrics).map(({ title }) => title);
-  expect(all).toEqual([
+test('the ad pixel needs the notice', () => {
+  expect(needsCookieNotice({ ...visitsOnly, adPixelIdentifier: '1' })).toBe(true);
+});
+
+test('the privacy policy without metrics speaks of the order and the device', () => {
+  const titles = privacyTopics(metricsFor({})).map(({ title }) => title);
+  expect(titles).toEqual([copy.text.privacyOrderTitle, copy.text.privacyDeviceTitle]);
+});
+
+test('the privacy policy names every metric in use', () => {
+  const titles = privacyTopics(sampleMetrics).map(({ title }) => title);
+  expect(titles).toEqual([
     copy.text.privacyVisitsTitle,
     copy.text.privacyRecorderTitle,
     copy.text.privacyAdsTitle,

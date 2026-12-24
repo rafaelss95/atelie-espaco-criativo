@@ -2,7 +2,7 @@
 import type { Metrics } from '#source/metrics.ts';
 import BackLink from '#components/BackLink.astro';
 import { copy } from '#source/copy.ts';
-import { formatLongDate } from '#source/format-long-date.ts';
+import { DateFormat, formatDate } from '#source/format-date.ts';
 import { privacyTopics } from '#source/privacy-topics.ts';
 import { whatsappMeHref } from '#source/whatsapp-href.ts';
 
@@ -12,7 +12,7 @@ const { metrics } = Astro.props as Properties;
 const policyUpdateDate = new Date('2026-12-23T12:00:00-03:00');
 ---
 <section class="privacy-policy" data-part="privacy-policy">
-  <BackLink href="/" label={copy.text.privacyBackLabel} />
+  <BackLink href="/" label={copy.text.homeLinkLabel} />
   <div class="privacy-policy-heading">
     <h1 class="privacy-policy-title">{copy.text.privacyTitle}</h1>
     <p class="privacy-policy-text">{copy.text.privacyIntro}</p>
@@ -38,9 +38,10 @@ const policyUpdateDate = new Date('2026-12-23T12:00:00-03:00');
     </p>
   </div>
   <p class="privacy-policy-updated">
-    {copy.text.privacyUpdatedLabel} {formatLongDate(policyUpdateDate)}.
+    {copy.text.privacyUpdatedLabel}{' '}
+    {formatDate(policyUpdateDate, DateFormat.LONG)}.
   </p>
-  <BackLink href="/" label={copy.text.privacyBackLabel} />
+  <BackLink href="/" label={copy.text.homeLinkLabel} />
 </section>
 <style>
   .privacy-policy {

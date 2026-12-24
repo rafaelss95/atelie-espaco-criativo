@@ -1,10 +1,10 @@
-const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
-  day: '2-digit',
-  month: '2-digit',
-  timeZone: 'America/Maceio',
-  year: 'numeric',
-});
+export enum DateFormat {
+  LONG = 'long',
+  SHORT = 'short',
+}
 
-export function formatDate(date: Date): string {
-  return dateFormatter.format(date);
+export function formatDate(date: Date, format = DateFormat.SHORT): string {
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: format, timeZone: 'America/Maceio' }).format(
+    date,
+  );
 }
