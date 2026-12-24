@@ -15,6 +15,7 @@ export function openRecorderClient({ host, key }: RecorderOptions): PostHog {
     session_recording: {
       maskAllInputs: true,
       maskAttributeFn: (_name, value) => withoutOrderMessage(value),
+      maskTextSelector: '[data-private]',
     },
   });
   if (posthog.has_opted_out_capturing()) {

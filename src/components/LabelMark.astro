@@ -1,0 +1,39 @@
+---
+type Properties = { mark: string };
+
+const { mark } = Astro.props as Properties;
+---
+<span class="label-mark" data-mark={mark}>
+  {mark}
+</span>
+<style>
+  .label-mark {
+    align-items: center;
+    background: var(--label-tone);
+    border: var(--label-mark-border, 0.1875rem) solid var(--color-fixed-white);
+    border-radius: 50%;
+    box-shadow: var(--shadow-small);
+    color: var(--label-tone-ink);
+    display: flex;
+    flex: none;
+    font-family: var(--font-display);
+    font-size: var(--label-mark-font-size, var(--font-size-16));
+    font-weight: var(--font-weight-display);
+    height: var(--label-mark-size, 2rem);
+    justify-content: center;
+    line-height: var(--line-height-flat);
+    width: var(--label-mark-size, 2rem);
+  }
+
+  .label-mark[data-mark='G'] {
+    --label-tone: var(--label-tone-yellow);
+  }
+
+  .label-mark[data-mark='M'] {
+    --label-tone: var(--label-tone-teal);
+  }
+
+  .label-mark[data-mark='P'] {
+    --label-tone: var(--label-tone-pink);
+  }
+</style>

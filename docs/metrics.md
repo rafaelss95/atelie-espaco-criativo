@@ -45,6 +45,7 @@ The clicks carry the part of the page they came from, which is the `data-part` a
 The name, the class, the theme, and the notes of an order never reach a metric. The WhatsApp links carry them in their address, so the site keeps them out.
 
 - The recorder masks every field and cuts the message out of the links
+- A part of the page that repeats what was typed carries `data-private`, and the recorder masks its text
 - `withoutOrderMessages` cuts the message out of every event of PostHog
 
 `tests/browser/metrics.spec.ts` fills an order with the real recorder and fails if one of these details leaves the page. Keep that test when the form changes.

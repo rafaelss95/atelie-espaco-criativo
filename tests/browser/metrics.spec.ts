@@ -25,6 +25,7 @@ const CHILD_NAME = 'Zuleica Teste';
 const CHILD_NOTES = 'gosta de abacaxi';
 const CHILD_THEME = 'ornitorrinco';
 const EDGE_IN_PIXELS = 1;
+const ENLARGED_DESK_PATTERN = /data-zoom[\\":]+P/u;
 const KIT_PATH = '/etiquetas/kit-basico';
 const KIT_SLUG = 'kit-basico';
 const OPENED_PAGE_COUNT = 2;
@@ -122,6 +123,26 @@ test('nothing records the visit before the visitor accepts', async ({ page }) =>
   await noticeOf(page).getByRole('button', { name: copy.text.cookieAcceptLabel }).click();
   await expect.poll(() => recorderText(visit)).toContain('$pageview');
   expect(recorderText(visit)).not.toContain('whatsapp_clicked');
+});
+
+test('the names on the desk stay out of the recording', async ({ page }) => {
+  const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
+  await page.goto(KIT_PATH);
+  await page.locator('[name="person-name"]').fill(CHILD_NAME);
+  await page.locator('[name="label-theme"]').fill(CHILD_THEME);
+  await expect.poll(() => recorderText(visit)).toContain('$pageview');
+  await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
+  const desk = page.locator('[data-part="label-desk"]');
+  await expect(desk.locator('[data-part="label-desk-names"]')).toContainText('Zuleica');
+  await expect(desk).toContainText(CHILD_THEME);
+  await desk.locator('[data-part="label-desk-size"]').first().click();
+  await expect
+    .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
+    .toMatch(ENLARGED_DESK_PATTERN);
+  const sent = recorderText(visit);
+  expect(sent).toContain(copy.text.labelDeskZoomHint);
+  expect(sent).not.toContain('Zuleica');
+  expect(sent).not.toContain(CHILD_THEME);
 });
 
 test('the details of the child reach no metric', async ({ page }) => {

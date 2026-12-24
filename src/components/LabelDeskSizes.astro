@@ -1,0 +1,119 @@
+---
+import LabelMark from '#components/LabelMark.astro';
+import ZoomIcon from '#components/ZoomIcon.astro';
+import { copy } from '#source/copy';
+import { labelSizes } from '#source/label-sizes';
+---
+<div
+  aria-label={copy.text.labelSizesPill}
+  class="label-desk-sizes"
+  role="group"
+>
+  {labelSizes.map(({ mark, measure, things }) => (
+    <button
+      aria-pressed="false"
+      class="label-desk-sizes-button"
+      data-mark={mark}
+      data-part="label-desk-size"
+      type="button"
+    >
+      <LabelMark mark={mark} />
+      <span class="label-desk-sizes-text">
+        <strong class="label-desk-sizes-measure">{measure}</strong>{' '}
+        <span>{things}</span>
+      </span>
+      <ZoomIcon />
+    </button>
+  ))}
+</div>
+<style>
+  .label-desk-sizes {
+    display: grid;
+
+    @media (--screen-from-60) {
+      gap: var(--space-12);
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-8);
+    }
+  }
+
+  .label-desk-sizes-button {
+    align-items: center;
+    background: var(--desk-size-background, var(--color-surface));
+    border: 0.125rem solid
+      var(
+        --desk-size-chosen-border,
+        var(--desk-size-border, var(--color-border))
+      );
+    border-radius: var(--radius-14);
+    color: var(--color-accent);
+    display: grid;
+    gap: var(--space-10);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    text-align: start;
+
+    @media (--screen-from-60) {
+      min-height: 5rem;
+      padding: var(--space-12) var(--space-16);
+    }
+
+    @media (--screen-up-to-60) {
+      min-height: 3.25rem;
+      padding: var(--space-6) var(--space-12) var(--space-6) var(--space-10);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--duration-200) ease,
+        border-color var(--duration-200) ease,
+        scale var(--duration-200) ease;
+    }
+  }
+
+  .label-desk-sizes-button:active {
+    scale: 0.98;
+  }
+
+  .label-desk-sizes-button:hover {
+    @media (hover: hover) {
+      --desk-size-border: var(--color-border-accent-soft);
+    }
+  }
+
+  .label-desk-sizes-button[aria-pressed='true'] {
+    --desk-size-background: var(--color-surface-rose);
+    --desk-size-chosen-border: var(--color-accent);
+    --zoom-icon-upright: 0;
+  }
+
+  .label-desk-sizes-measure {
+    color: var(--color-heading);
+    font-weight: 900;
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-20);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--font-size-16);
+    }
+  }
+
+  .label-desk-sizes-text {
+    color: var(--color-text);
+    display: grid;
+    font-weight: 600;
+    line-height: var(--line-height-snug);
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-16);
+      gap: var(--space-4);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--font-size-14);
+    }
+  }
+</style>
