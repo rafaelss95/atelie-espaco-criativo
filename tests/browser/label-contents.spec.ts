@@ -3,6 +3,7 @@ import { copy } from '#source/copy';
 import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import {
   desktopViewport,
+  largePhoneViewport,
   narrowPhoneViewport,
   phoneViewport,
   smallPhoneViewport,
@@ -97,6 +98,20 @@ for (const viewport of [narrowPhoneViewport, smallPhoneViewport, phoneViewport])
       expect(await detail.evaluate(measureLines), slug).toEqual([1]);
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
     }
+  });
+}
+
+for (const viewport of [desktopViewport, largePhoneViewport, narrowPhoneViewport]) {
+  test(`the size of the gift has its own line at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/etiquetas/kit-completo');
+    const gift = page.locator('[data-part="label-gift"]');
+    const title = await boxOf(gift.locator('[data-part="item-title"]'));
+    const size = await boxOf(gift.locator('[data-part="item-size"]'));
+    expect(size.x).toBe(title.x);
+    expect(size.y + size.height / 2).toBeGreaterThan(title.y + title.height);
   });
 }
 

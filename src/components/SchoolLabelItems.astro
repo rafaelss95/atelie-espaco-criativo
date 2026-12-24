@@ -17,8 +17,12 @@ const items = label.items.filter((item) => !isStickerSize(item));
     {items.map(({ count = 1, size, title }) => (
       <li class="school-label-items-entry">
         <span class="school-label-items-text">
-          <strong>{wholeMeasures(title)}</strong>{' '}
-          {size != null && <span class="school-label-items-note">{size}</span>}
+          <strong data-part="item-title">{wholeMeasures(title)}</strong>{' '}
+          {size != null && (
+            <span class="school-label-items-note" data-part="item-size">
+              {size}
+            </span>
+          )}
         </span>
         {isKit && (
           <span class="school-label-items-gift" data-part="label-gifts">
@@ -69,7 +73,7 @@ const items = label.items.filter((item) => !isStickerSize(item));
 
   .school-label-items-note {
     color: var(--color-text-muted);
-    display: inline-block;
+    display: block;
     font-size: var(--font-size-14);
     white-space: nowrap;
   }
