@@ -44,7 +44,7 @@ const { layout, schoolLabels } = Astro.props as Properties;
     @media (--screen-from-60) {
       --label-columns: minmax(0, 5fr) minmax(0, 6fr);
       --label-copy-position: center;
-      --label-picture-ratio: 8 / 9;
+      --label-picture-ratio: 1;
       --label-rows: minmax(0, 1fr);
     }
   }
@@ -53,7 +53,14 @@ const { layout, schoolLabels } = Astro.props as Properties;
     --label-columns: minmax(0, 5fr) minmax(0, 6fr);
     --label-copy-position: center;
     --label-description-display: block;
-    --label-picture-ratio: 8 / 9;
     --label-rows: minmax(0, 1fr);
+
+    @media (--screen-from-45) {
+      --label-picture-ratio: 1;
+    }
+
+    @media (--small-screen) {
+      --label-picture-ratio: 8 / 9;
+    }
   }
 </style>
