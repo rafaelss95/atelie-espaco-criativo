@@ -147,19 +147,6 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
     }
   }
 
-  .cookie-notice::after {
-    @media (--small-screen) {
-      border-radius: var(--radius-20) var(--radius-20) 0 0;
-      box-shadow: 0 0 0 var(--radius-20) var(--color-surface);
-      clip-path: inset(-0.0625rem 0 0);
-      content: '';
-      height: var(--radius-20);
-      inset: 100% 0 auto;
-      pointer-events: none;
-      position: absolute;
-    }
-  }
-
   .cookie-notice:not([hidden]) {
     display: flex;
 

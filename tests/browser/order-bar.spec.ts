@@ -29,11 +29,10 @@ test('the order fills the whole foot of a phone @safari', async ({ page }) => {
   expect(box.y + box.height).toBe(screen.height);
 });
 
-test('the bar rounds its corners at the top @safari', async ({ page }) => {
+test('the bar keeps its corners straight @safari', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
-  await expect(barOf(page)).not.toHaveCSS('border-top-left-radius', '0px');
-  await expect(barOf(page)).not.toHaveCSS('border-top-right-radius', '0px');
+  await expect(barOf(page)).toHaveCSS('border-radius', '0px');
 });
 
 test('the label and the price share the middle of the bar @safari', async ({ page }) => {
@@ -48,14 +47,18 @@ test('the label and the price share the middle of the bar @safari', async ({ pag
   expect(Math.abs(price - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
 });
 
-test('the icon of the bar stays on the line of its label @safari', async ({ page }) => {
+test('the arrow stays at the right end of the bar @safari', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
   const bar = barOf(page);
   await expect(bar).toBeInViewport({ ratio: 1 });
-  const icon = centerOf(await boxOf(bar.locator('svg'))).top;
-  const label = centerOf(await boxOf(labelOf(bar))).top;
-  expect(Math.abs(icon - label)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
+  const label = await boxOf(labelOf(bar));
+  const arrow = await boxOf(bar.locator('svg'));
+  const screen = await screenOf(page);
+  const distanceToLabel = arrow.x - (label.x + label.width);
+  const distanceToEnd = screen.width - (arrow.x + arrow.width);
+  expect(distanceToEnd).toBeGreaterThan(0);
+  expect(distanceToEnd).toBeLessThan(distanceToLabel);
 });
 
 test('the bar orders on WhatsApp what the shopper chose', async ({ page }) => {
