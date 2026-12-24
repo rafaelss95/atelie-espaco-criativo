@@ -1,5 +1,3 @@
-import type { KitRing } from '#scripts/kit-ring';
-
 const DRAG_START_IN_PIXELS = 6;
 const SAMPLE_IN_MILLISECONDS = 90;
 const directions = new Map([
@@ -7,11 +5,15 @@ const directions = new Map([
   ['ArrowRight', 1],
 ]);
 
-export function startKitDrag(carousel: HTMLElement, ring: KitRing, signal: AbortSignal): void {
+export function startDrag(carousel: HTMLElement, ring: DraggedRing, signal: AbortSignal): void {
   let drag: Drag | null = null;
   const begin = (event: PointerEvent): void => {
-    if (event.pointerType === 'mouse' || !event.isPrimary || !ring.isRing) {
+    const isMouse = event.pointerType === 'mouse';
+    if ((isMouse && !ring.isMouseDraggable) || !event.isPrimary || !ring.isRing) {
       return;
+    }
+    if (isMouse) {
+      carousel.setPointerCapture(event.pointerId);
     }
     carousel.toggleAttribute('data-dragged', ring.isCoasting);
     ring.stop();
@@ -35,8 +37,8 @@ export function startKitDrag(carousel: HTMLElement, ring: KitRing, signal: Abort
     drag.samples = [...recent, sampleOf(event)];
   };
   const release = (event: PointerEvent): void => {
-    if (drag?.isMoving === true) {
-      ring.coast(speedOf(drag.samples, event.timeStamp));
+    if (drag != null) {
+      ring.coast(drag.isMoving ? speedOf(drag.samples, event.timeStamp) : 0);
     }
     drag = null;
   };
@@ -62,7 +64,7 @@ function ignoreClickAfterDrag(carousel: HTMLElement, signal: AbortSignal): void 
   );
 }
 
-function listenToKeysAndWheel(carousel: HTMLElement, ring: KitRing, signal: AbortSignal): void {
+function listenToKeysAndWheel(carousel: HTMLElement, ring: DraggedRing, signal: AbortSignal): void {
   carousel.addEventListener(
     'keydown',
     (event) => {
@@ -70,15 +72,6 @@ function listenToKeysAndWheel(carousel: HTMLElement, ring: KitRing, signal: Abor
       if (direction != null && ring.isRing) {
         event.preventDefault();
         void ring.pass(direction);
-      }
-    },
-    { signal },
-  );
-  carousel.addEventListener(
-    'focusin',
-    ({ target }) => {
-      if (target instanceof HTMLAnchorElement && target.matches(':focus-visible')) {
-        ring.show(target);
       }
     },
     { signal },
@@ -110,5 +103,15 @@ function speedOf(samples: ReadonlyArray<Sample>, now: number): number {
 }
 
 type Drag = { isMoving: boolean; samples: ReadonlyArray<Sample>; start: PointerEvent };
+
+type DraggedRing = {
+  coast: (speed: number) => void;
+  readonly isCoasting: boolean;
+  readonly isMouseDraggable: boolean;
+  readonly isRing: boolean;
+  pass: (direction: number) => Promise<void> | void;
+  shift: (distance: number) => void;
+  stop: () => void;
+};
 
 type Sample = { across: number; time: number };

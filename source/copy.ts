@@ -101,7 +101,7 @@ export const copy = {
     labelFactPersonalized: 'Adesivos com nome,\nsobrenome e turma.',
     labelFactThemes: 'Fazemos em todos os temas.\nÉ só escolher o seu.',
     labelFactsHeading: 'Como são as etiquetas',
-    labelFactsPill: 'Material e temas',
+    labelFactsPill: 'Personalização',
     labelKeychainsHeading: 'Essa mochila tem dono',
     labelKeychainsPill: 'Chaveiros',
     labelKitsPill: 'Kits',

@@ -1,22 +1,21 @@
 import { findParts, pixelLength, prefersReducedMotion } from '#scripts/elements';
+import { FrameLoop } from '#scripts/frame-loop';
+import { Inertia } from '#scripts/inertia';
 
-const CALM_IN_MILLISECONDS = 420;
-const FASTEST_IN_PIXELS_PER_MILLISECOND = 6;
-const LONGEST_FRAME_IN_MILLISECONDS = 48;
 const NEAR = 0.02;
 const PASS_IN_MILLISECONDS = 650;
 const PASS_POWER = 3;
-const SLOWEST_IN_PIXELS_PER_MILLISECOND = 0.02;
 const SMALL_SCREEN_QUERY = '(width <= 45rem)';
 
 export class KitRing {
   public isCoasting = false;
+  public readonly isMouseDraggable = false;
   private readonly copies: ReadonlyArray<HTMLElement>;
   private readonly dots: ReadonlyArray<HTMLElement>;
   private readonly firstPlace: number;
-  private frame = 0;
   private readonly kits: ReadonlyArray<HTMLElement>;
   private leadingIndex = 0;
+  private readonly loop = new FrameLoop();
   private offset = 0;
   private step = 0;
   private readonly track: HTMLElement;
@@ -30,13 +29,10 @@ export class KitRing {
   }
 
   public coast(speed: number): void {
-    const size = Math.min(FASTEST_IN_PIXELS_PER_MILLISECOND, Math.abs(speed));
-    let pace = Math.sign(speed) * size;
+    const inertia = new Inertia(speed);
     this.run((elapsed) => {
-      const share = Math.exp(-elapsed / CALM_IN_MILLISECONDS);
-      this.offset += pace * CALM_IN_MILLISECONDS * (1 - share);
-      pace *= share;
-      return Math.abs(pace) > SLOWEST_IN_PIXELS_PER_MILLISECOND;
+      this.offset += inertia.advance(elapsed);
+      return !inertia.isOver;
     });
     this.isCoasting = true;
   }
@@ -89,8 +85,7 @@ export class KitRing {
   }
 
   public stop(): void {
-    cancelAnimationFrame(this.frame);
-    this.frame = 0;
+    this.loop.stop();
     this.isCoasting = false;
   }
 
@@ -99,7 +94,7 @@ export class KitRing {
   }
 
   public get isMoving(): boolean {
-    return this.frame !== 0;
+    return this.loop.isRunning;
   }
 
   public get isRing(): boolean {
@@ -144,16 +139,12 @@ export class KitRing {
 
   private run(advance: (elapsed: number) => boolean): void {
     this.stop();
-    let latest = performance.now();
-    const move = (now: number): void => {
-      const elapsed = Math.max(0, Math.min(LONGEST_FRAME_IN_MILLISECONDS, now - latest));
-      latest = now;
+    this.loop.run((elapsed) => {
       const isGoing = advance(elapsed);
       this.place(this.offset);
-      this.frame = isGoing ? requestAnimationFrame(move) : 0;
       this.isCoasting &&= isGoing;
-    };
-    this.frame = requestAnimationFrame(move);
+      return isGoing;
+    });
   }
 }
 

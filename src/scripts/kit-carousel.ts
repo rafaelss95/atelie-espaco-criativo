@@ -1,6 +1,6 @@
 import type { Page } from '#scripts/state';
+import { startDrag } from '#scripts/drag';
 import { findPart } from '#scripts/elements';
-import { startKitDrag } from '#scripts/kit-drag';
 import { KitRing } from '#scripts/kit-ring';
 import { isReturningHome } from '#scripts/return';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
@@ -37,7 +37,16 @@ export function startKitCarousel({ signal }: Page): void {
     observer.unobserve(carousel);
     ring.stop();
   });
-  startKitDrag(carousel, ring, signal);
+  startDrag(carousel, ring, signal);
+  carousel.addEventListener(
+    'focusin',
+    ({ target }) => {
+      if (target instanceof HTMLAnchorElement && target.matches(':focus-visible')) {
+        ring.show(target);
+      }
+    },
+    { signal },
+  );
   passOften(ring, carousel, signal);
 }
 
