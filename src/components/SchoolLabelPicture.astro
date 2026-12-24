@@ -11,6 +11,7 @@ type Properties = {
   sizes: string;
 };
 
+const largeWidthInPixels = 1200;
 const pictures = import.meta.glob<PictureModule>(
   '/src/assets/school-labels/*.webp',
   { eager: true },
@@ -23,6 +24,10 @@ const {
 } = Astro.props as Properties;
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
+const largeWidths =
+  picture != null && picture.width >= largeWidthInPixels
+    ? [largeWidthInPixels]
+    : [];
 
 type PictureModule = { default: ImageMetadata };
 ---
@@ -44,7 +49,7 @@ type PictureModule = { default: ImageMetadata };
             format: 'avif',
             quality: 52,
             src: picture,
-            widths: [240, 270, 360, 450, 560, 720],
+            widths: [240, 270, 360, 450, 560, 720, ...largeWidths],
           })
         ).srcSet.attribute
       }
@@ -60,7 +65,7 @@ type PictureModule = { default: ImageMetadata };
       quality={52}
       sizes={sizes}
       src={picture}
-      widths={[240, 270, 360, 450, 560, 720]}
+      widths={[240, 270, 360, 450, 560, 720, ...largeWidths]}
     />
   </picture>
 )}
