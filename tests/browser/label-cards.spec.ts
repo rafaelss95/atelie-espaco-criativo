@@ -2,7 +2,7 @@ import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
-import { boxOf } from '#tests/browser/helpers/boxes';
+import { boxesOf, boxOf, expectAsWideAsPage } from '#tests/browser/helpers/boxes';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import { desktopViewport } from '#tests/browser/helpers/viewports';
 
@@ -34,14 +34,28 @@ for (const viewport of computerViewports) {
     await expectSameRow(sticker, cards.filter({ hasText: /^\s*Chaveiro/u }));
   });
 
-  test(`the call for the extra is as tall as the sheets beside it at ${String(
+  test(`the sheets are as large as the single labels at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    const cards = await openCards(page, viewport);
+    const sheet = await boxOf(cards.filter({ hasText: 'Cartela avulsa mista' }));
+    const sticker = await boxOf(cards.filter({ hasText: 'Adesivo vinil' }));
+    expect(Math.abs(sheet.width - sticker.width)).toBeLessThan(EDGE_IN_PIXELS);
+    expect(Math.abs(sheet.height - sticker.height)).toBeLessThan(EDGE_IN_PIXELS);
+  });
+}
+
+for (const viewport of [phoneViewports, computerViewports].flat()) {
+  test(`the call for the extra has a row of its own below the products at ${String(
     viewport.width,
   )} pixels`, async ({ page }) => {
     const cards = await openCards(page, viewport);
     const call = page.locator('[data-part="label-extra-call"]');
-    await expect(() =>
-      expectSameSize(cards.filter({ hasText: 'Cartela avulsa mista' }), call),
-    ).toPass();
+    const { y: top } = await boxOf(call);
+    for (const card of await boxesOf(cards)) {
+      expect(top).toBeGreaterThan(card.y + card.height);
+    }
+    await expectAsWideAsPage(call, call);
   });
 }
 
@@ -122,19 +136,15 @@ test('the band of a card and its border are one color', async ({ page }) => {
 
 async function expectSameRow(one: Locator, other: Locator): Promise<void> {
   await expect(async () => {
-    await expectSameSize(one, other);
+    const oneBox = await boxOf(one);
+    const otherBox = await boxOf(other);
+    for (const side of ['height', 'width', 'y'] as const) {
+      expect(Math.abs(oneBox[side] - otherBox[side])).toBeLessThan(EDGE_IN_PIXELS);
+    }
     const onePrice = await boxOf(one.locator('[data-part="label-price"]'));
     const otherPrice = await boxOf(other.locator('[data-part="label-price"]'));
     expect(Math.abs(onePrice.y - otherPrice.y)).toBeLessThan(EDGE_IN_PIXELS);
   }).toPass();
-}
-
-async function expectSameSize(one: Locator, other: Locator): Promise<void> {
-  const oneBox = await boxOf(one);
-  const otherBox = await boxOf(other);
-  for (const side of ['height', 'width', 'y'] as const) {
-    expect(Math.abs(oneBox[side] - otherBox[side])).toBeLessThan(EDGE_IN_PIXELS);
-  }
 }
 
 async function noteOf(card: Locator): Promise<CardNote> {
