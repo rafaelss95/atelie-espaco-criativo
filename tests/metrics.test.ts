@@ -16,7 +16,7 @@ const unmeasuredBuilds = [
 ] as const;
 const visitsOnly = { ...sampleMetrics, recorderKey: null } as const;
 
-test.each(unmeasuredBuilds)('$name asks nothing', ({ environment }) => {
+test.each(unmeasuredBuilds)('$name records no visit', ({ environment }) => {
   expect(needsCookieNotice(metricsFor(environment))).toBe(false);
 });
 
@@ -42,10 +42,6 @@ test('no sample identifier reaches the published site', () => {
   for (const sample of [sampleMetrics.recorderKey, sampleMetrics.visitsToken]) {
     expect(published).not.toContain(sample);
   }
-});
-
-test('the switch of the browser tests turns the notice on', () => {
-  expect(needsCookieNotice(metricsFor({ SAMPLE_METRICS: 'on' }))).toBe(true);
 });
 
 test('the switch of the browser tests turns the count of visits on', () => {

@@ -11,7 +11,11 @@ const suppliesByName = {
   small: smallSupplies,
 };
 const supplyPositions = ['start', 'middle', 'end'];
-const wideSizeByName = { large: '18rem', medium: '12rem', small: '12rem' };
+const stickerSizeByName = {
+  large: 'min(46vw, 17.25rem)',
+  medium: 'min(29vw, 10.875rem)',
+  small: 'min(29vw, 10.875rem)',
+};
 ---
 <div class="label-sizes">
   <div class="label-sizes-layout">
@@ -30,9 +34,9 @@ const wideSizeByName = { large: '18rem', medium: '12rem', small: '12rem' };
             formats={['avif']}
             loading="lazy"
             quality={65}
-            sizes={`(width > 60rem) ${wideSizeByName[name]}, 12rem`}
+            sizes={stickerSizeByName[name]}
             src={picture}
-            widths={[200, 300, 600, picture.width]}
+            widths={[174, 276, 348, 552]}
           />
           <strong class="label-sizes-corner label-sizes-mark" data-mark={mark}>
             {mark}
@@ -63,9 +67,9 @@ const wideSizeByName = { large: '18rem', medium: '12rem', small: '12rem' };
                 formats={['avif']}
                 loading="lazy"
                 quality={60}
-                sizes="(width > 45rem) 20.5rem, 15.4rem"
+                sizes="min(58.5vw, 20.625rem)"
                 src={suppliesByName[name]}
-                widths={[387, 774]}
+                widths={[330, 690, 774]}
               />
             ))}
           </div>

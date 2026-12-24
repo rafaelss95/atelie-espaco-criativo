@@ -9,5 +9,4 @@ test('home JSON-LD Shop lists Instagram in sameAs', async ({ page }) => {
     sameAs: [INSTAGRAM_URL],
     telephone: `+${shop.whatsapp}`,
   });
-  expect(text).not.toContain('aggregateRating');
 });

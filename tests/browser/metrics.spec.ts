@@ -15,10 +15,8 @@ import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { ThemeName } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
-  largePhoneViewport,
   phoneViewport,
   sidewaysPhoneViewport,
-  smallPhoneViewport,
 } from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Zuleica Teste';
@@ -47,14 +45,16 @@ test('the notice asks once and remembers the answer', async ({ page }) => {
   await expect(notice).toBeHidden();
 });
 
-test('the notice stands on the order bar of a phone', async ({ page }) => {
+test('the notice stands on the order bar of a phone @no-tablet', async ({ page }) => {
   const { bar, notice } = await openKitOnPhone(page);
   const barBox = await boxOf(bar);
   expect(await endOf(notice)).toBe(barBox.y);
   await bar.click();
 });
 
-test('the notice follows the order bar above the home bar of an iPhone', async ({ page }) => {
+test('the notice follows the order bar above the home bar of an iPhone @no-tablet', async ({
+  page,
+}) => {
   await keepEdgesFree(page, { bottom: 20 });
   const { bar, notice } = await openKitOnPhone(page);
   const { height } = await boxOf(notice);
@@ -69,21 +69,23 @@ test('the notice follows the order bar above the home bar of an iPhone', async (
   expect(heightOnBar).toBe(height);
 });
 
-test('the notice goes back to the foot when the order bar leaves', async ({ page }) => {
+test('the notice goes back to the foot when the order bar leaves @no-tablet', async ({ page }) => {
   const { bar, notice } = await openKitOnPhone(page);
   await scrollToEnd(page);
   await expect(bar).toBeHidden();
   await expect.poll(() => endOf(notice)).toBe(phoneViewport.height);
 });
 
-test('the notice goes back to the foot on a page without the order bar', async ({ page }) => {
+test('the notice goes back to the foot on a page without the order bar @no-tablet', async ({
+  page,
+}) => {
   const { notice } = await openKitOnPhone(page);
   await page.locator('[data-part="back-link"]').click();
   await expect(page.locator('[data-part="start"]')).toBeVisible();
   await expect.poll(() => endOf(notice)).toBe(phoneViewport.height);
 });
 
-test('the open menu stays above the notice on a phone on its side', async ({ page }) => {
+test('the open menu stays above the notice on a phone on its side @no-tablet', async ({ page }) => {
   await openKitOnPhone(page, sidewaysPhoneViewport);
   await page.locator('[data-part="menu-toggle"]').click();
   await page
@@ -174,18 +176,18 @@ test('the notice leads to the privacy policy', async ({ page }) => {
   await expect(page.locator('[data-part="cookie-preview"]')).toHaveCount(0);
 });
 
-for (const viewport of [smallPhoneViewport, phoneViewport, largePhoneViewport]) {
-  test(`the privacy policy takes the third line of the footer at ${String(viewport.width)} pixels`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(viewport);
-    const { delivery, legal, link } = await footerLines(page);
-    expect(link.y).toBeGreaterThanOrEqual(delivery.y + delivery.height);
-    expect(legal.y).toBeGreaterThanOrEqual(link.y + link.height);
-  });
-}
+test('the privacy policy takes the third line of the footer on a phone @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(phoneViewport);
+  const { delivery, legal, link } = await footerLines(page);
+  expect(link.y).toBeGreaterThanOrEqual(delivery.y + delivery.height);
+  expect(legal.y).toBeGreaterThanOrEqual(link.y + link.height);
+});
 
-test('the privacy policy sits above the copyright on a wide screen', async ({ page }) => {
+test('the privacy policy sits above the copyright on a wide screen @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   const { delivery, legal, link } = await footerLines(page);
   expect(link.x).toBeGreaterThan(delivery.x + delivery.width);

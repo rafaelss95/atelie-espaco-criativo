@@ -17,7 +17,7 @@ const TOTAL = '[data-part="order-total"]';
 const slugs = ['kit-basico', 'cartela-avulsa', 'chaveiro'];
 
 for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`the order button follows the edges of its card at ${String(viewport.width)} pixels`, async ({
+  test(`the order button follows the edges of its card at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -28,7 +28,7 @@ for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {
   });
 }
 
-test('the order button follows the edges of its card below the total on a wide screen', async ({
+test('the order button follows the edges of its card below the total on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -39,7 +39,7 @@ test('the order button follows the edges of its card below the total on a wide s
 });
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
-  test(`the total has its own line above the order button at ${String(viewport.width)} pixels`, async ({
+  test(`the total has its own line above the order button at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);

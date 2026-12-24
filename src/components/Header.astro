@@ -6,11 +6,10 @@ import HeaderIconButton from '#components/HeaderIconButton.astro';
 import InstagramIcon from '#components/InstagramIcon.astro';
 import MoonIcon from '#components/MoonIcon.astro';
 import SunIcon from '#components/SunIcon.astro';
-import WhatsAppButton from '#components/WhatsAppButton.astro';
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { copy } from '#source/copy';
 import { HeaderIconTone } from '#source/header-icon-tone';
 import { INSTAGRAM_URL } from '#source/shop';
-import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 ---
 <header class="header" data-part="header">
@@ -27,7 +26,6 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
         data-light-label={copy.text.switchToLightModeLabel}
         data-part="theme-toggle"
         data-tooltip={copy.text.switchToDarkModeLabel}
-        data-tooltip-position="bottom"
         role="switch"
         type="button"
       >
@@ -49,10 +47,14 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
         >
           <InstagramIcon />
         </HeaderIconButton>
-        <WhatsAppButton
+        <HeaderIconButton
+          ariaLabel={copy.text.whatsappWord}
           href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayoutType.COMPACT}
-        />
+          tone={HeaderIconTone.WHATSAPP}
+          tooltip={copy.text.whatsappWord}
+        >
+          <WhatsAppIcon />
+        </HeaderIconButton>
       </div>
     </div>
   </div>
@@ -123,10 +125,6 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 
     @media (--screen-from-45) {
       gap: var(--space-4);
-    }
-
-    @media (--small-screen) {
-      gap: 0;
     }
   }
 

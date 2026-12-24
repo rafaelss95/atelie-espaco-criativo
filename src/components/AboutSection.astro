@@ -1,11 +1,11 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Card from '#components/Card.astro';
 import HeartIcon from '#components/HeartIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import StoryBookIcon from '#components/StoryBookIcon.astro';
-import owner from '#assets/owner.png';
+import owner from '#assets/owner.webp';
 import { CardVariant } from '#source/card';
 import { copy } from '#source/copy';
 import { ownerAgeInYears } from '#source/shop';
@@ -14,12 +14,16 @@ import { ownerAgeInYears } from '#source/shop';
   <Card variant={CardVariant.ABOUT}>
     <div class="about-section-layout">
       <figure class="about-section-photo">
-        <Image
+        <Picture
           alt={copy.text.aboutMileneImageAlt}
           class="about-section-picture"
+          fallbackFormat="webp"
+          formats={['avif']}
           loading="lazy"
+          quality={65}
+          sizes="min(100vw - 5.25rem, 20rem)"
           src={owner}
-          width={720}
+          widths={[320, 640, 720]}
         />
       </figure>
       <div class="about-section-copy" data-animate="left" data-reveal-item>
@@ -50,8 +54,6 @@ import { ownerAgeInYears } from '#source/shop';
     gap: var(--space-20);
     justify-content: center;
     overflow-wrap: anywhere;
-    position: relative;
-    z-index: var(--layer-above);
 
     @media (--screen-from-60) {
       padding: 0 var(--space-4);
@@ -59,11 +61,8 @@ import { ownerAgeInYears } from '#source/shop';
   }
 
   .about-section-layout {
-    align-items: stretch;
     display: grid;
     gap: var(--space-24);
-    isolation: isolate;
-    position: relative;
 
     @media (--screen-from-60) {
       grid-template-columns: minmax(0, 1fr) 20rem;
@@ -97,7 +96,6 @@ import { ownerAgeInYears } from '#source/shop';
     filter: var(--photo-filter);
     height: 100%;
     object-fit: contain;
-    object-position: center;
     width: 100%;
   }
 

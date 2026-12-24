@@ -1,90 +1,33 @@
 ---
 import type { IconComponent } from '#source/icon-component';
 
-type PillProperties = {
-  dataFilter?: string;
-  icon: IconComponent | string;
-  isSelected?: boolean;
-  label: string;
-};
+type PillProperties = { icon: IconComponent; label: string };
 
-const {
-  dataFilter,
-  icon,
-  isSelected = false,
-  label,
-} = Astro.props as PillProperties;
-const isFilter = dataFilter != null;
-const Tag = isFilter ? 'button' : 'span';
-const Icon = icon;
+const { icon: Icon, label } = Astro.props as PillProperties;
 ---
-<Tag
-  aria-selected={isFilter ? isSelected : undefined}
-  class:list={['pill', { lift: isFilter }]}
-  data-active={isSelected ? '' : undefined}
-  data-filter={dataFilter}
-  role={isFilter ? 'tab' : undefined}
-  type={isFilter ? 'button' : undefined}
->
-  {typeof icon === 'string' ? (
-    <span aria-hidden="true" data-part="pill-icon">
-      {icon}
-    </span>
-  ) : (
-    <Icon kind={dataFilter ?? ''} />
-  )}
-  <span class="pill-label" data-part="pill-label">
-    {label}
-  </span>
-</Tag>
+<span class="pill">
+  <Icon />
+  <span class="pill-label">{label}</span>
+</span>
 <style>
   .pill {
     align-items: center;
+    background: var(--pill-background);
     border: 0.0625rem solid var(--pill-border);
     border-radius: var(--radius-pill);
     box-shadow: 0 0.25rem 0.75rem rgb(214 77 121 / 8%);
+    color: var(--pill-color);
     display: inline-flex;
+    font-size: var(--font-size-12);
     font-weight: 800;
+    gap: var(--space-8);
+    letter-spacing: var(--letter-spacing-wide);
     min-height: 3.25rem;
+    padding: var(--space-8) var(--space-14);
     text-transform: uppercase;
   }
 
   .pill-label {
     line-height: var(--line-height-snug);
-  }
-
-  .pill:not([aria-selected='true']) {
-    background: var(--pill-background);
-    color: var(--pill-color);
-  }
-
-  .pill:not([data-filter]) {
-    font-size: var(--font-size-12);
-    gap: var(--space-8);
-    letter-spacing: var(--letter-spacing-wide);
-    padding: var(--space-8) var(--space-14);
-  }
-
-  .pill[aria-selected='true'] {
-    background: var(--color-rose-530);
-    border-color: var(--color-rose-530);
-    color: var(--color-fixed-white);
-  }
-
-  .pill[data-filter] {
-    @media (--screen-from-45) {
-      font-size: var(--font-size-12);
-      gap: var(--space-8);
-      letter-spacing: var(--letter-spacing-wide);
-      padding: var(--space-8) var(--space-14);
-    }
-
-    @media (--small-screen) {
-      flex: 1 1 40%;
-      font-size: var(--font-size-11);
-      gap: var(--space-6);
-      letter-spacing: 0;
-      padding: var(--space-8) var(--space-10);
-    }
   }
 </style>

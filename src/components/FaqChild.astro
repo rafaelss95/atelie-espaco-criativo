@@ -1,16 +1,15 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import schoolBoy from '#assets/school-boy.webp';
 import schoolGirl from '#assets/school-girl.webp';
 import { SchoolChildName } from '#source/school-child-name';
-import { SchoolChildSide } from '#source/school-child-side';
 
 type FaqChildProperties = { child: SchoolChildName };
 
 const { child } = Astro.props as FaqChildProperties;
-const { picture, side } = {
-  [SchoolChildName.BOY]: { picture: schoolBoy, side: SchoolChildSide.RIGHT },
-  [SchoolChildName.GIRL]: { picture: schoolGirl, side: SchoolChildSide.LEFT },
+const picture = {
+  [SchoolChildName.BOY]: schoolBoy,
+  [SchoolChildName.GIRL]: schoolGirl,
 }[child];
 ---
 <div
@@ -18,9 +17,17 @@ const { picture, side } = {
   class="faq-child"
   data-child={child}
   data-part="school-child"
-  data-side={side}
 >
-  <Image alt="" class="faq-child-still" src={picture} />
+  <Picture
+    alt=""
+    class="faq-child-still"
+    fallbackFormat="webp"
+    formats={['avif']}
+    quality={60}
+    sizes="8rem"
+    src={picture}
+    widths={[128, picture.width]}
+  />
 </div>
 <style>
   .faq-child {
@@ -32,7 +39,6 @@ const { picture, side } = {
   }
 
   .faq-child-still {
-    display: block;
     filter: var(--child-outline);
     height: 100%;
     inset: 0;
@@ -40,8 +46,12 @@ const { picture, side } = {
     width: 100%;
   }
 
+  .faq-child:not([data-alive]) .faq-child-still {
+    display: block;
+  }
+
   .faq-child[data-alive] .faq-child-still {
-    visibility: hidden;
+    display: none;
   }
 
   .faq-child[data-child='boy'] {

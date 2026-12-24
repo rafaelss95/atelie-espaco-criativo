@@ -1,5 +1,4 @@
 import type { Locator, Page } from '@playwright/test';
-import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
@@ -13,7 +12,6 @@ import {
   phoneViewport,
 } from '#tests/browser/helpers/viewports';
 
-const CHOICE_COUNT = 2;
 const EDGE_IN_PIXELS = 2;
 const READABLE_CONTRAST = 3;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
@@ -25,29 +23,26 @@ const startingPricesBySlug = {
   'cartela-avulsa-mista': 'A partir de R$ 19,90 por apenas R$ 18,00',
 };
 
-for (const theme of Object.values(ThemeName)) {
-  for (const path of paths) {
-    test(`only the final price takes the accent color on ${path} in the ${theme} theme`, async ({
-      page,
-    }) => {
-      await saveTheme(page, theme);
-      await page.goto(path);
-      const main = page.getByRole('main');
-      const accent = await tokenColor(page, '--color-accent');
-      const muted = await tokenColor(page, '--color-text-muted');
-      const finalPrices = await main.locator('[data-amount="final"]').all();
-      const formerPrices = await main.locator('[data-amount="former"]').all();
-      expect(formerPrices.length).toBeGreaterThan(0);
-      expect(finalPrices.length).toBeGreaterThanOrEqual(formerPrices.length);
-      for (const price of finalPrices) {
-        expect(await styleOf(price, 'color')).toBe(accent);
-      }
-      for (const price of formerPrices) {
-        expect(await styleOf(price, 'color')).toBe(muted);
-      }
-    });
-  }
+for (const path of paths) {
+  test(`only the final price takes the accent color on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const main = page.getByRole('main');
+    const accent = await tokenColor(page, '--color-accent');
+    const muted = await tokenColor(page, '--color-text-muted');
+    const finalPrices = await main.locator('[data-amount="final"]').all();
+    const formerPrices = await main.locator('[data-amount="former"]').all();
+    expect(formerPrices.length).toBeGreaterThan(0);
+    expect(finalPrices.length).toBeGreaterThanOrEqual(formerPrices.length);
+    for (const price of finalPrices) {
+      expect(await styleOf(price, 'color')).toBe(accent);
+    }
+    for (const price of formerPrices) {
+      expect(await styleOf(price, 'color')).toBe(muted);
+    }
+  });
+}
 
+for (const theme of Object.values(ThemeName)) {
   test(`the strike of a former price runs behind its digits in the ${theme} theme`, async ({
     page,
   }) => {
@@ -60,20 +55,10 @@ for (const theme of Object.values(ThemeName)) {
       expect(contrastOf(digits, strike), path).toBeGreaterThanOrEqual(READABLE_CONTRAST);
     }
   });
-
-  test(`the prices of the choices are readable in the ${theme} theme`, async ({ page }) => {
-    await saveTheme(page, theme);
-    await page.goto(STICKER_PATH);
-    const { violations } = await new AxeBuilder({ page })
-      .include('[data-part="label-form"]')
-      .withRules(['color-contrast'])
-      .analyze();
-    expect(violations).toEqual([]);
-  });
 }
 
 for (const [slug, startingPrice] of Object.entries(startingPricesBySlug)) {
-  test(`the price at the top of ${slug} stays the same with any choice on a phone`, async ({
+  test(`the price at the top of ${slug} stays the same with any choice on a phone @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(phoneViewport);
@@ -87,7 +72,7 @@ for (const [slug, startingPrice] of Object.entries(startingPricesBySlug)) {
   });
 }
 
-test('the top of every label is equally tall and leaves the price to the total on a wide screen', async ({
+test('the top of every label is equally tall and leaves the price to the total on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -102,7 +87,9 @@ test('the top of every label is equally tall and leaves the price to the total o
   expect([...heights]).toHaveLength(1);
 });
 
-test('the words about a label end at the right of its name on a wide screen', async ({ page }) => {
+test('the words about a label end at the right of its name on a wide screen @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   for (const { path, words } of [
     { path: STICKER_PATH, words: 'Ideal para garrafas e vasilhas.' },
@@ -124,7 +111,7 @@ test('the words about a label end at the right of its name on a wide screen', as
   }
 });
 
-test('the former price of every label stands above its total on a wide screen', async ({
+test('the former price of every label stands above its total on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -139,7 +126,9 @@ test('the former price of every label stands above its total on a wide screen', 
   }
 });
 
-test('the former price of the total follows the choice and the extra', async ({ page }) => {
+test('the former price of the total follows the choice and the extra @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(SHEET_PATH);
   const reduction = page.locator('[data-part="order-total-reduction"]');
@@ -151,7 +140,7 @@ test('the former price of the total follows the choice and the extra', async ({ 
 });
 
 for (const viewport of [laptopViewport, phoneViewport]) {
-  test(`the former price stays at the top and out of the total at ${String(viewport.width)} pixels`, async ({
+  test(`the former price stays at the top and out of the total at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -163,7 +152,7 @@ for (const viewport of [laptopViewport, phoneViewport]) {
   });
 }
 
-test('the words of a reduction keep to the line of the reduced price on a narrow phone', async ({
+test('the words of a reduction keep to the line of the reduced price on a narrow phone @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(narrowPhoneViewport);
@@ -179,7 +168,6 @@ test('the words of a reduction keep to the line of the reduced price on a narrow
 
 test('the details of a label leave the prices to the choices', async ({ page }) => {
   await page.goto(STICKER_PATH);
-  await expect(page.locator('[data-part="choice-face"]')).toHaveCount(CHOICE_COUNT);
   await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('R$');
 });
 

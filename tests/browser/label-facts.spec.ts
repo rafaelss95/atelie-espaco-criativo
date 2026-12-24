@@ -1,7 +1,7 @@
-import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { settle } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
@@ -15,7 +15,7 @@ const LINE_COUNT = 2;
 const TITLE_GAP_IN_PIXELS = 24;
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`every fact of the labels takes two lines at ${String(viewport.width)} pixels`, async ({
+  test(`every fact of the labels takes two lines at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -24,7 +24,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
     await expect(facts).toHaveCount(FACT_COUNT);
     for (const fact of await facts.all()) {
       await fact.scrollIntoViewIfNeeded();
-      const lineCount = await lineCountOf(fact);
+      const [lineCount] = await lineCounts(fact);
       expect(lineCount).toBeLessThanOrEqual(LINE_COUNT);
       if (viewport.width >= tabletViewport.width) {
         expect(lineCount).toBe(LINE_COUNT);
@@ -39,7 +39,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
   });
 }
 
-test('every fact of the labels stays inside a narrow phone with larger letters', async ({
+test('every fact of the labels stays inside a narrow phone with larger letters @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(narrowPhoneViewport);
@@ -52,10 +52,3 @@ test('every fact of the labels stays inside a narrow phone with larger letters',
     ).toBeLessThanOrEqual(0);
   }
 });
-
-function lineCountOf(text: Locator): Promise<number> {
-  return text.evaluate((element) => {
-    const lineHeight = Number(getComputedStyle(element).lineHeight.replace('px', ''));
-    return Math.round(element.getBoundingClientRect().height / lineHeight);
-  });
-}

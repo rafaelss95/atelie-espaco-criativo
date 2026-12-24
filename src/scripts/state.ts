@@ -1,15 +1,3 @@
-import { requiredPart } from '#scripts/elements';
+export type Page = { signal: AbortSignal; state: PageState };
 
-export function createPageState(): PageState {
-  return { isFaqMoving: false, isFooterHeld: false, tooltipHost: null };
-}
-
-export function pageElements(): PageElements {
-  return { pageTooltip: requiredPart('page-tooltip', HTMLElement) };
-}
-
-export type Page = { elements: PageElements; signal: AbortSignal; state: PageState };
-
-type PageElements = { pageTooltip: HTMLElement };
-
-type PageState = { isFaqMoving: boolean; isFooterHeld: boolean; tooltipHost: HTMLElement | null };
+type PageState = { isFaqMoving: boolean; isFooterHeld: boolean };

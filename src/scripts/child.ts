@@ -55,7 +55,7 @@ export class SchoolChild {
     this.leanInRadians = leanInRadians;
     this.root = root;
     this.signal = signal;
-    this.toward = root.dataset.side === 'left' ? 1 : -1;
+    this.toward = root.dataset.child === 'girl' ? 1 : -1;
     this.waitForScreen = waitForScreen;
     const { offsetHeight, offsetWidth } = root;
     this.proportion = offsetHeight / offsetWidth;

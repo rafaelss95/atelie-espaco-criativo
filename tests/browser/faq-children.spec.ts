@@ -12,7 +12,7 @@ const HEAD_SHARE = 0.1;
 const TILT_IN_PIXELS = 30;
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`each child of the questions speaks above its own head at ${String(viewport.width)} pixels`, async ({
+  test(`each child of the questions speaks above its own head at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -35,7 +35,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
   });
 }
 
-test('the questions leave room for the children on a wide screen', async ({ page }) => {
+test('the questions leave room for the children on a wide screen @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto('/');
   const side = page.locator('[data-part="faq-side"]');
@@ -69,7 +69,7 @@ test('the children look at the list when a question opens', async ({ page }) => 
 });
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`a child answers inside each question at ${String(viewport.width)} pixels`, async ({
+  test(`a child answers inside each question at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);

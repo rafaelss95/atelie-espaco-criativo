@@ -7,13 +7,11 @@ export const copy = {
     home: {
       canonical: siteUrl('/'),
       description: `${shop.name} (@${shop.instagram}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
-      robots: '',
       title: `${shop.name} | Etiquetas Escolares Personalizadas`,
     },
     privacy: {
       canonical: siteUrl('/privacidade'),
       description: `Como o ${shop.name} cuida dos seus dados: o que o site mede, o que fica no seu dispositivo e como recusar.`,
-      robots: '',
       title: `Política de privacidade | ${shop.name}`,
     },
   },
@@ -93,14 +91,12 @@ export const copy = {
     labelCardPaper: 'Papel, não molhar',
     labelCardVinyl: 'Vinil, pode molhar',
     labelExtraAdd: 'Adicionar aluninho',
-    labelExtraDetail:
-      'O aluninho é um bonequinho com o penteado e a fardinha dela, bem ao lado do nome.',
+    labelExtraDetail: 'Um bonequinho com o penteado e a fardinha da criança, bem ao lado do nome.',
     labelExtraEverywhere: 'em qualquer item',
     labelExtraHeading: 'Do seu jeitinho',
     labelExtraIntro:
       'Você também pode ter um aluninho nas etiquetas: um bonequinho inspirado na criança, com penteado e fardinha do colégio.',
     labelExtraPill: 'Aluninhos',
-    labelExtraTitle: 'A criança na etiqueta',
     labelFactGift:
       'Na compra de um kit, você ganha um chaveirinho personalizado, ideal para etiquetar a mochila ou estojo da criança.',
     labelFactMaterial: 'Vinil pode molhar.\nPapel fotográfico, não.',
@@ -270,10 +266,6 @@ export function schoolLabelTheme(value: string): string {
   return `Tema: ${value}`;
 }
 
-export function startingPrice(price: string): string {
-  return `${copy.text.startingPriceLabel} ${price}`;
-}
-
-type CopyPage = { canonical: string; description: string; robots: string; title: string };
+type CopyPage = { canonical: string; description: string; title: string };
 
 type CopySource = { pages: Record<string, CopyPage>; text: Record<string, string> };

@@ -1,5 +1,5 @@
 import type { Page } from '#scripts/state';
-import { fieldValue, findPart, findParts } from '#scripts/elements';
+import { fieldValue, findPart, WHATSAPP_LINK_SELECTOR } from '#scripts/elements';
 import {
   labelOrderExtra,
   labelOrderGreeting,
@@ -56,8 +56,7 @@ function labelOrderHref(detail: HTMLElement): string {
 
 function refreshOrderLinks(detail: HTMLElement): void {
   const href = labelOrderHref(detail);
-  const siteLinks = document.querySelectorAll<HTMLAnchorElement>('a[data-order="whatsapp"]');
-  for (const link of [findParts('label-order-link', HTMLAnchorElement), [...siteLinks]].flat()) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(WHATSAPP_LINK_SELECTOR)) {
     link.href = href;
   }
 }

@@ -2,19 +2,32 @@ import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
-import { copy, labelOrderExtra, labelOrderTotal, schoolLabelPrice } from '#source/copy';
+import {
+  copy,
+  labelExtraPrice,
+  labelOrderExtra,
+  labelOrderTotal,
+  schoolLabelPrice,
+} from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxesOf, boxOf, centerOf, cursorAt, overlaps } from '#tests/browser/helpers/boxes';
+import { styleOf } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
+import { orderMessage } from '#tests/browser/helpers/order-message';
 import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
-import { desktopViewport, phoneViewport, tabletViewport } from '#tests/browser/helpers/viewports';
+import {
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+  tabletViewport,
+} from '#tests/browser/helpers/viewports';
 
 const EXTRA_LINE = labelOrderExtra('Aluninho R$ 28,00');
 const KIT_PATH = '/etiquetas/kit-basico';
-const LEFT_SHARE = 0.25;
 const MIDDLE_IN_PIXELS = 2;
 const PICTURE_COUNT = 2;
 const PICTURE_ROOM_IN_PIXELS = 4;
+const RIGHT_SHARE = 0.75;
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
 const labels = await activeSchoolLabels();
 
@@ -44,13 +57,6 @@ test('the extra adds its price to the total and keeps the prices of the item @sa
   await expect(summary).toContainText('R$ 32,90');
 });
 
-test('the bar of a phone shows the price with the extra', async ({ page }) => {
-  await page.setViewportSize(phoneViewport);
-  await page.goto(KIT_PATH);
-  await extraOf(page).check();
-  await expect(page.locator('[data-part="order-bar"]')).toContainText('R$ 60,90');
-});
-
 test('the order carries the extra and the total @safari', async ({ page }) => {
   await page.goto(KIT_PATH);
   await extraOf(page).check();
@@ -77,16 +83,10 @@ test('the total goes back when the extra leaves', async ({ page }) => {
   await expect.poll(() => orderMessage(page)).not.toContain(EXTRA_LINE);
 });
 
-test('a tap on the picture picks the extra', async ({ page }) => {
-  await page.goto(STICKER_PATH);
-  await page.locator('[data-part="label-extra"]').click();
-  await expect(extraOf(page)).toBeChecked();
-});
-
 test('the colors of the extra change at once, so its price never fades away', async ({ page }) => {
   await page.goto(STICKER_PATH);
   await extraOf(page).check();
-  const moving = await movingProperties(page.locator('[data-part="label-extra-foot"]'));
+  const moving = await movingProperties(page.locator('[data-part="label-extra"]'));
   expect(moving.filter((property) => property.includes('color'))).toEqual([]);
 });
 
@@ -95,7 +95,7 @@ test('a tap leaves no film of the browser over the extra', async ({ page }) => {
   await expect(extraOf(page)).toHaveCSS('-webkit-tap-highlight-color', 'rgba(0, 0, 0, 0)');
 });
 
-test('a press never lifts a part of the extra to a layer that repaints its picture', async ({
+test('the parts of the extra that move have a layer before the tap, so nothing flickers', async ({
   page,
 }) => {
   await page.goto(STICKER_PATH);
@@ -104,60 +104,147 @@ test('a press never lifts a part of the extra to a layer that repaints its pictu
   await settle(page.getByRole('main'));
   await card.hover();
   await page.mouse.down();
-  expect(await movingProperties(card)).toEqual([]);
+  await expect
+    .poll(() => card.evaluate(movesIn))
+    .toContainEqual({ hasLayer: true, property: 'transform' });
+  expect(await card.evaluate(movesIn)).not.toContainEqual(
+    expect.objectContaining({ hasLayer: false }),
+  );
   await page.mouse.up();
   await expect(extraOf(page)).toBeChecked();
-  const moving = await movingProperties(card);
-  expect(moving.filter((property) => property !== 'stroke-dashoffset')).toEqual([]);
-  await expect(card.getByRole('img')).toHaveAttribute('decoding', 'sync');
-});
-
-test('the title of the extra fits in one line @safari', async ({ page }) => {
-  await page.goto(STICKER_PATH);
-  await expect.poll(() => page.getByText(copy.text.labelExtraTitle).evaluate(linesOf)).toBe(1);
-});
-
-test('the extra is described by its title and its detail', async ({ page }) => {
-  await page.goto(STICKER_PATH);
-  await expect(extraOf(page)).toHaveAccessibleDescription(
-    `${copy.text.labelExtraTitle} ${copy.text.labelExtraDetail}`,
+  expect(await card.evaluate(movesIn)).not.toContainEqual(
+    expect.objectContaining({ hasLayer: false }),
   );
+  for (const picture of await card.locator('img').all()) {
+    await expect(picture).toHaveAttribute('decoding', 'sync');
+  }
+});
+
+test('the children hop and the box pops when the extra is picked @safari', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  await extraOf(page).check();
+  await expect(card.locator('[data-child="girl"]')).toHaveCSS(
+    'animation-name',
+    'label-extra-pictures-hop',
+  );
+  await expect(card.locator('[data-part="label-extra-box"]')).toHaveCSS(
+    'animation-name',
+    'label-extra-pop',
+  );
+  await settle(card);
+  await extraOf(page).uncheck();
+  await expect(card.locator('[data-child="girl"]')).toHaveCSS('animation-name', 'none');
+});
+
+test('the children lean and the ring shows under the mouse @mouse', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  await card.scrollIntoViewIfNeeded();
+  await settle(page.getByRole('main'));
+  const child = card.locator('[data-child="girl"]');
+  const atRest = await styleOf(child, 'transform');
+  expect(await ringOpacity(card)).toBe('0');
+  await card.hover();
+  await settle(card);
+  expect(await styleOf(child, 'transform')).not.toBe(atRest);
+  expect(await ringOpacity(card)).toBe('1');
+});
+
+test('the extra stays still for a person who asks for less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  await extraOf(page).check();
+  expect(await card.evaluate(movesIn)).toEqual([]);
+  await expect(card.locator('[data-child="girl"]')).toHaveCSS('transform', 'none');
+});
+
+test('the extra says its name, its price, and what it is', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  await expect(extraOf(page)).toHaveAccessibleName(
+    `${copy.text.labelExtraAdd} ${labelExtraPrice('R$ 28,00')}`,
+  );
+  await expect(extraOf(page)).toHaveAccessibleDescription(copy.text.labelExtraDetail);
+});
+
+for (const viewport of [phoneViewport, narrowPhoneViewport]) {
+  test(`the name, the price, and the box of the extra share one line at ${String(
+    viewport.width,
+  )} pixels @safari @no-tablet`, async ({ page }) => {
+    const extra = await openExtra(page, viewport);
+    const card = await boxOf(extra);
+    const name = await boxOf(extra.getByText(copy.text.labelExtraAdd));
+    const price = await boxOf(extra.getByText(labelExtraPrice('R$ 28,00')));
+    const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
+    expect(name.x + name.width).toBeLessThan(price.x);
+    expect(price.x + price.width).toBeLessThan(box.x);
+    expect(box.x + box.width).toBeLessThan(card.x + card.width);
+    for (const part of [name, price]) {
+      expect(Math.abs(centerOf(part).top - centerOf(box).top)).toBeLessThan(MIDDLE_IN_PIXELS);
+    }
+  });
+}
+
+for (const viewport of [tabletViewport, phoneViewport]) {
+  test(`the extra opens the card of the total at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    const extra = await boxOf(await openExtra(page, viewport));
+    const data = await boxOf(page.locator('[data-part="label-form-start"]'));
+    const end = await boxOf(page.locator('[data-part="label-form-end"]'));
+    const total = await boxOf(page.locator('[data-part="order-total"]'));
+    expect(end.y).toBeGreaterThan(data.y + data.height);
+    expect([extra.x, extra.y, extra.width]).toEqual([end.x, end.y, end.width]);
+    expect(total.y).toBeCloseTo(extra.y + extra.height, 0);
+  });
+}
+
+test('the labels of the extra run from edge to edge on a phone @no-tablet', async ({ page }) => {
+  const extra = await openExtra(page, phoneViewport);
+  const card = await boxOf(extra);
+  const labelsBox = await boxOf(extra.getByRole('img'));
+  expect([labelsBox.x, labelsBox.width]).toEqual([card.x, card.width]);
+  expect(labelsBox.y + labelsBox.height).toBeCloseTo(card.y + card.height, 0);
 });
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
-  test(`the pictures of the extra stay off its border at ${String(viewport.width)} pixels`, async ({
+  test(`the children of the extra stay off its words at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     const extra = await openExtra(page, viewport);
     const card = await boxOf(extra);
-    const foot = await boxOf(extra.locator('[data-part="label-extra-foot"]'));
-    const pictures = await boxesOf(extra.locator('img'));
-    expect(pictures).toHaveLength(PICTURE_COUNT);
-    for (const picture of pictures) {
-      const bottom = card.y + card.height - picture.y - picture.height;
-      const right = card.x + card.width - picture.x - picture.width;
-      const room = Math.min(bottom, right, picture.x - card.x, picture.y - card.y);
-      expect(room).toBeGreaterThan(PICTURE_ROOM_IN_PIXELS);
-      expect(overlaps(picture, foot)).toBe(false);
+    const children = await boxesOf(extra.locator('img[alt=""]'));
+    expect(children).toHaveLength(PICTURE_COUNT);
+    for (const words of [
+      copy.text.labelExtraAdd,
+      labelExtraPrice('R$ 28,00'),
+      copy.text.labelExtraDetail,
+    ]) {
+      const text = await boxOf(extra.getByText(words));
+      for (const child of children) {
+        expect(overlaps(child, text), words).toBe(false);
+        expect(child.y).toBeGreaterThan(card.y);
+      }
     }
   });
 
-  test(`the box of the extra stays on its left at ${String(viewport.width)} pixels`, async ({
+  test(`the box of the extra stays on its right at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     const extra = await openExtra(page, viewport);
     const card = await boxOf(extra);
     const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
-    expect(centerOf(box).left).toBeLessThan(card.x + card.width * LEFT_SHARE);
+    expect(centerOf(box).left).toBeGreaterThan(card.x + card.width * RIGHT_SHARE);
   });
 }
 
-test('the pointer shows that the whole extra can be clicked', async ({ page }) => {
+test('the pointer shows that the whole extra can be clicked @no-tablet', async ({ page }) => {
   const extra = await openExtra(page, desktopViewport);
   await extra.scrollIntoViewIfNeeded();
   for (const part of [
     extra,
-    extra.getByText(copy.text.labelExtraTitle),
+    extra.getByText(copy.text.labelExtraAdd),
     extra.locator('[data-part="label-extra-box"]'),
   ]) {
     const box = await boxOf(part);
@@ -175,7 +262,7 @@ test('the home page shows the extra with nothing to click', async ({ page }) => 
 for (const viewport of [desktopViewport, phoneViewport]) {
   test(`the words of the home call sit in the middle of its card at ${String(
     viewport.width,
-  )} pixels`, async ({ page }) => {
+  )} pixels @no-tablet`, async ({ page }) => {
     const call = await openCall(page, viewport);
     const { left: middle } = centerOf(await boxOf(call));
     for (const text of await call.locator('p').evaluateAll(textBoxes)) {
@@ -185,7 +272,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
 
   test(`the pictures of the home call keep one distance from its sides at ${String(
     viewport.width,
-  )} pixels`, async ({ page }) => {
+  )} pixels @no-tablet`, async ({ page }) => {
     const call = await openCall(page, viewport);
     const card = await boxOf(call);
     const [first, last] = await boxesOf(call.locator('img'));
@@ -227,9 +314,18 @@ function extraOf(page: Page): Locator {
   return page.getByRole('checkbox', { name: copy.text.labelExtraAdd });
 }
 
-function linesOf(element: Element): number {
-  const { height } = element.getBoundingClientRect();
-  return Math.round(height / Number(getComputedStyle(element).lineHeight.replace('px', '')));
+function movesIn(card: Element): Move[] {
+  return card.getAnimations({ subtree: true }).flatMap(({ effect }) => {
+    if (!(effect instanceof KeyframeEffect) || effect.target == null) {
+      return [];
+    }
+    const { willChange } = getComputedStyle(effect.target, effect.pseudoElement);
+    return ['opacity', 'transform'].flatMap((property) =>
+      effect.getKeyframes().some((frame) => property in frame)
+        ? [{ hasLayer: willChange.includes(property), property }]
+        : [],
+    );
+  });
 }
 
 function movingProperties(part: Locator): Promise<string[]> {
@@ -240,6 +336,10 @@ function movingProperties(part: Locator): Promise<string[]> {
         animation instanceof CSSTransition ? [animation.transitionProperty] : [],
       ),
   );
+}
+
+function ringOpacity(card: Locator): Promise<string> {
+  return card.evaluate((element) => getComputedStyle(element, '::after').opacity);
 }
 
 function textBoxes(texts: ReadonlyArray<Element>): Box[] {
@@ -254,8 +354,4 @@ function totalOf(page: Page): Locator {
   return page.locator('[data-part="order-total"] [data-part="chosen-total"]');
 }
 
-async function orderMessage(page: Page): Promise<string> {
-  const link = page.locator('[data-part="label-order-link"]');
-  const address = new URL((await link.getAttribute('href')) ?? '');
-  return address.searchParams.get('text') ?? '';
-}
+type Move = { hasLayer: boolean; property: string };

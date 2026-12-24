@@ -20,7 +20,7 @@ for (const { screen, shownLabels } of [
   { screen: lowScreen, shownLabels: splitLabels },
   { screen: narrowLaptopScreen, shownLabels: labels },
 ]) {
-  test(`a laptop of ${sizeName(screen)} shows the picture and the whole order of a label`, async ({
+  test(`a laptop of ${sizeName(screen)} shows the picture and the whole order of a label @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(screen);
@@ -34,7 +34,7 @@ for (const { screen, shownLabels } of [
   });
 }
 
-test('the pages of the keychain, of a kit, and of a sheet fit a laptop without scrolling', async ({
+test('the pages of the keychain, of a kit, and of a sheet fit a laptop without scrolling @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(laptopScreen);
@@ -44,7 +44,7 @@ test('the pages of the keychain, of a kit, and of a sheet fit a laptop without s
   }
 });
 
-test('no label page scrolls on a screen that shows it whole', async ({ page }) => {
+test('no label page scrolls on a screen that shows it whole @no-tablet', async ({ page }) => {
   await page.setViewportSize(tallScreen);
   for (const { slug } of labels) {
     await page.goto(`/etiquetas/${slug}`);

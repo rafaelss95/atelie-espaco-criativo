@@ -12,7 +12,7 @@ const { metrics } = Astro.props as Properties;
 const policyUpdateDate = new Date('2026-12-23T12:00:00-03:00');
 ---
 <section class="privacy-policy" data-part="privacy-policy">
-  <BackLink href="/" label={copy.text.homeLinkLabel} />
+  <BackLink />
   <div class="privacy-policy-heading">
     <h1 class="privacy-policy-title">{copy.text.privacyTitle}</h1>
     <p class="privacy-policy-text">{copy.text.privacyIntro}</p>
@@ -41,7 +41,7 @@ const policyUpdateDate = new Date('2026-12-23T12:00:00-03:00');
     {copy.text.privacyUpdatedLabel}{' '}
     {formatDate(policyUpdateDate, DateFormat.LONG)}.
   </p>
-  <BackLink href="/" label={copy.text.homeLinkLabel} />
+  <BackLink />
 </section>
 <style>
   .privacy-policy {

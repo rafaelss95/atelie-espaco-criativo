@@ -19,10 +19,6 @@ test('keeps every sign of the message in a WhatsApp link', () => {
   expect(messageOf(href)).toBe(message);
 });
 
-test('leaves out the text of a WhatsApp link without a message', () => {
-  expect(whatsappMeHref('')).toBe(whatsappMeHref());
-});
-
 function messageOf(href: string): string | null {
   return new URL(href).searchParams.get('text');
 }

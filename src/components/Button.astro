@@ -3,39 +3,29 @@ import type { ButtonKind } from '#source/button';
 
 type ButtonProperties = {
   dataKind: ButtonKind;
-  dataOrder?: string;
-  dataOverlay?: string;
   dataPart?: string;
   href?: string;
   isAttached?: boolean;
-  rel?: string;
-  target?: string;
 };
 
 const {
   dataKind,
-  dataOrder,
-  dataOverlay,
   dataPart,
   href,
   isAttached = false,
-  rel,
-  target,
 } = Astro.props as ButtonProperties;
-const Tag = href == null ? 'button' : 'a';
+const isLink = href != null;
+const Tag = isLink ? 'a' : 'button';
 ---
 <Tag
-  aria-haspopup={dataOverlay == null ? undefined : 'dialog'}
   class:list={['button', { lift: !isAttached }]}
   data-attached={isAttached ? '' : undefined}
   data-kind={dataKind}
-  data-order={dataOrder}
-  data-overlay={dataOverlay}
   data-part={dataPart}
   href={href}
-  rel={rel}
-  target={target}
-  type={href == null ? 'button' : undefined}
+  rel={isLink ? 'noopener' : undefined}
+  target={isLink ? '_blank' : undefined}
+  type={isLink ? undefined : 'button'}
 >
   <span class="button-content">
     <slot />
@@ -61,7 +51,6 @@ const Tag = href == null ? 'button' : 'a';
   }
 
   .button:not([data-attached]) {
-    --lift-distance: -0.1875rem;
     border: 0.125rem solid transparent;
     border-radius: var(--radius-pill);
     position: relative;

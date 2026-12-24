@@ -1,21 +1,20 @@
 ---
 import ArrowLeftIcon from '#components/ArrowLeftIcon.astro';
-
-type BackLinkProperties = { href: string; label: string };
-
-const { href, label } = Astro.props as BackLinkProperties;
+import { copy } from '#source/copy';
 ---
-<a class="back-link" data-part="back-link" href={href}>
+<a class="back-link" data-part="back-link" href="/">
   <ArrowLeftIcon />
-  {label}
+  {copy.text.homeLinkLabel}
 </a>
 <style>
   .back-link {
     align-items: center;
     align-self: flex-start;
+    color: var(--back-link-color, var(--color-text-accent-strong));
     display: inline-flex;
     font-size: var(--font-size-14);
     font-weight: 500;
+    gap: var(--back-link-gap, var(--space-6));
     min-height: 3rem;
     text-transform: uppercase;
 
@@ -37,43 +36,21 @@ const { href, label } = Astro.props as BackLinkProperties;
 
   .back-link:focus-visible:hover {
     @media (hover: none) {
-      color: var(--color-accent);
+      --back-link-color: var(--color-accent);
     }
   }
 
   .back-link:focus-visible:not(:hover) {
-    color: var(--color-accent);
+    --back-link-color: var(--color-accent);
   }
 
   .back-link:hover {
     @media (hover: hover) {
-      color: var(--color-accent);
+      --back-link-color: var(--color-accent);
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      gap: var(--space-8);
+      --back-link-gap: var(--space-8);
     }
-
-    @media (hover: hover) and (prefers-reduced-motion: reduce) {
-      gap: var(--space-6);
-    }
-
-    @media (hover: none) {
-      gap: var(--space-6);
-    }
-  }
-
-  .back-link:hover:not(:focus-visible) {
-    @media (hover: none) {
-      color: var(--color-text-accent-strong);
-    }
-  }
-
-  .back-link:not(:focus-visible, :hover) {
-    color: var(--color-text-accent-strong);
-  }
-
-  .back-link:not(:hover) {
-    gap: var(--space-6);
   }
 </style>

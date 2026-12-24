@@ -24,7 +24,7 @@ test('the home page ends with a call to order on WhatsApp @safari', async ({ pag
 for (const size of [shortPhoneViewport, phoneViewport, tabletViewport, desktopViewport]) {
   test(`the end of the page shows the title and the button of the call at ${sizeName(
     size,
-  )}`, async ({ page }) => {
+  )} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
     await scrollToEnd(page);
@@ -39,14 +39,14 @@ for (const size of [shortPhoneViewport, phoneViewport, tabletViewport, desktopVi
   });
 }
 
-test('the label of the call stands above its words on a phone', async ({ page }) => {
+test('the label of the call stands above its words on a phone @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto('/');
   const { heading, label } = await callBoxes(page);
   expect(label.y + label.height).toBeLessThanOrEqual(heading.y);
 });
 
-test('the label of the call stands on the right of its words on a wide screen', async ({
+test('the label of the call stands on the right of its words on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);

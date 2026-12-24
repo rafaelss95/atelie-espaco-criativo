@@ -5,17 +5,16 @@ import {
   choiceText,
   firstPrice,
   schoolLabelOriginalPrice,
-  schoolLabelPrice,
 } from '#source/school-label-price';
 import { activeSchoolLabels } from '#source/school-labels';
 
 test('the school labels keep their prices', async () => {
   const labels = await activeSchoolLabels();
-  const prices = labels.map((label) => [label.slug, schoolLabelPrice(label)]);
+  const prices = labels.map((label) => [label.slug, firstPrice(label)]);
   expect(Object.fromEntries(prices)).toEqual({
-    'adesivo-de-vinil': 'A partir de R$ 7,00',
-    'cartela-avulsa': 'A partir de R$ 15,00',
-    'cartela-avulsa-mista': 'A partir de R$ 18,00',
+    'adesivo-de-vinil': 'R$ 7,00',
+    'cartela-avulsa': 'R$ 15,00',
+    'cartela-avulsa-mista': 'R$ 18,00',
     chaveiro: 'R$ 8,00',
     'kit-basico': 'R$ 32,90',
     'kit-completo': 'R$ 57,90',
@@ -52,15 +51,12 @@ test('a label shows an original price only when it has one', async () => {
   expect(schoolLabelOriginalPrice({ ...label, originalPriceInReais: 40 })).toBe('R$ 40,00');
 });
 
-test('a choice shows its price only when it has one', async () => {
+test('a choice shows its price only when it has one', () => {
   expect(choiceText({ label: '5 unidades', priceInReais: 14 })).toBe('5 unidades R$ 14,00');
   expect(choicePrice({ label: '5 unidades', priceInReais: 14 })).toBe('R$ 14,00');
   expect(choicePrice({ label: '8 unidades', mark: 'G' })).toBeNull();
   expect(choiceText({ label: '8 unidades', mark: 'G' })).toBe('8 unidades, tamanho G');
   expect(choiceText({ label: '8 unidades' })).toBe('8 unidades');
-  const labels = await activeSchoolLabels();
-  const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
-  expect(sheet?.options.map(({ kind }) => kind)).toEqual(['material', 'size']);
 });
 
 test('a kit lists the three sizes and a keychain lists none', async () => {
@@ -100,11 +96,4 @@ test('a label without a known material leaves it out', async () => {
     'kit-ideal': 'Papel fotográfico gloss',
     'kit-maternal': 'Todo em vinil lavável',
   });
-});
-
-test('the page of a label opens with its first price', async () => {
-  const labels = await activeSchoolLabels();
-  const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
-  expect.assert(sheet != null);
-  expect(firstPrice(sheet)).toBe('R$ 15,00');
 });

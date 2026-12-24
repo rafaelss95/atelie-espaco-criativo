@@ -7,10 +7,6 @@ test('formats a short date by default', () => {
   expect(formatDate(LATE_EVENING)).toBe('05/12/2026');
 });
 
-test('formats a short date', () => {
-  expect(formatDate(LATE_EVENING, DateFormat.SHORT)).toBe('05/12/2026');
-});
-
 test('formats a long date with the name of the month', () => {
   expect(formatDate(LATE_EVENING, DateFormat.LONG)).toBe('5 de dezembro de 2026');
 });

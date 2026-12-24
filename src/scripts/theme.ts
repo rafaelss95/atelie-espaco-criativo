@@ -1,5 +1,5 @@
 import type { Page } from '#scripts/state';
-import { findPart, prefersReducedMotion } from '#scripts/elements';
+import { findPart } from '#scripts/elements';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
 const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
@@ -18,10 +18,10 @@ export function startTheme(page: Page): void {
   toggle?.addEventListener(
     'click',
     () => {
-      const next = oppositeTheme(knownTheme(document.documentElement.dataset.theme) ?? Theme.LIGHT);
+      const isDark = document.documentElement.dataset.theme === Theme.DARK;
+      const next = isDark ? Theme.LIGHT : Theme.DARK;
       writeStored(StorageKind.LOCAL, THEME_STORAGE_KEY, next);
-      const isAnimated = !prefersReducedMotion();
-      toggle.toggleAttribute('data-switching', isAnimated);
+      toggle.toggleAttribute('data-switching', true);
       switchTheme(next);
       globalThis.setTimeout(() => {
         delete toggle.dataset.switching;
@@ -60,25 +60,13 @@ function applyTheme(theme: Theme): void {
   toggle.dataset.tooltip = label;
 }
 
-function knownTheme(value: string | null | undefined): Theme | null {
-  return Object.values(Theme).find((theme) => theme === value) ?? null;
-}
-
-function oppositeTheme(theme: Theme): Theme {
-  switch (theme) {
-    case Theme.DARK:
-      return Theme.LIGHT;
-    case Theme.LIGHT:
-      return Theme.DARK;
-  }
-}
-
 function preferredTheme(): Theme {
   return globalThis.matchMedia(DARK_SCHEME_QUERY).matches ? Theme.DARK : Theme.LIGHT;
 }
 
 function savedTheme(): Theme | null {
-  return knownTheme(readStored(StorageKind.LOCAL, THEME_STORAGE_KEY));
+  const saved = readStored(StorageKind.LOCAL, THEME_STORAGE_KEY);
+  return Object.values(Theme).find((theme) => theme === saved) ?? null;
 }
 
 function switchTheme(theme: Theme): void {

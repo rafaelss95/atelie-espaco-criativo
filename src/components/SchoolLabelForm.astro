@@ -18,7 +18,6 @@ import {
   firstPrice,
   hasPricedChoice,
   schoolLabelOriginalPrice,
-  schoolLabelPrice,
 } from '#source/school-label-price';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 
@@ -38,100 +37,105 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   data-split={isKit || isSheet ? '' : undefined}
 >
   {!hasPricedChoice(label.options) && (
-    <input name="label-price" type="hidden" value={schoolLabelPrice(label)} />
+    <input name="label-price" type="hidden" value={firstPrice(label)} />
   )}
-  {isListed && <SchoolLabelFacts label={label} />}
-  <div class="school-label-form-fields">
-    {label.options.length > 0 && (
-      <div class="school-label-form-choices">
-        <SchoolLabelOptions label={label} />
-        <Divider />
-      </div>
-    )}
-    {isKit && (
-      <div class="school-label-form-gift" data-part="label-gift">
-        <SchoolLabelItems label={label} />
-      </div>
-    )}
-    <div class="school-label-form-data">
-      <p class="school-label-form-hint">{copy.text.schoolLabelThemeHint}</p>
-      <div class="school-label-form-names">
-        <div class="school-label-form-name">
-          <FloatField label={copy.text.childNameLabel}>
+  <div
+    class="school-label-form-card school-label-form-start"
+    data-part="label-form-start"
+  >
+    {isListed && <SchoolLabelFacts label={label} />}
+    <div class="school-label-form-fields">
+      {label.options.length > 0 && (
+        <div class="school-label-form-choices">
+          <SchoolLabelOptions label={label} />
+          <Divider />
+        </div>
+      )}
+      {isKit && (
+        <div class="school-label-form-gift" data-part="label-gift">
+          <SchoolLabelItems label={label} />
+        </div>
+      )}
+      <div class="school-label-form-data">
+        <p class="school-label-form-hint">{copy.text.schoolLabelThemeHint}</p>
+        <div class="school-label-form-names">
+          <div class="school-label-form-name">
+            <FloatField label={copy.text.childNameLabel}>
+              <input
+                aria-label={copy.text.childNameLabel}
+                autocomplete="off"
+                maxlength="40"
+                name="person-name"
+                placeholder={copy.text.childNamePlaceholder}
+                type="text"
+              />
+            </FloatField>
+          </div>
+          <FloatField label={copy.text.schoolClassLabel}>
             <input
-              aria-label={copy.text.childNameLabel}
+              aria-label={copy.text.schoolClassLabel}
               autocomplete="off"
               maxlength="40"
-              name="person-name"
-              placeholder={copy.text.childNamePlaceholder}
+              name="person-class"
+              placeholder={copy.text.schoolClassPlaceholder}
+              type="text"
+            />
+          </FloatField>
+          <FloatField label={copy.text.schoolLabelThemeLabel}>
+            <input
+              aria-label={copy.text.schoolLabelThemeLabel}
+              autocomplete="off"
+              maxlength="60"
+              name="label-theme"
+              placeholder={copy.text.schoolLabelThemePlaceholder}
               type="text"
             />
           </FloatField>
         </div>
-        <FloatField label={copy.text.schoolClassLabel}>
-          <input
-            aria-label={copy.text.schoolClassLabel}
-            autocomplete="off"
-            maxlength="40"
-            name="person-class"
-            placeholder={copy.text.schoolClassPlaceholder}
-            type="text"
-          />
-        </FloatField>
-        <FloatField label={copy.text.schoolLabelThemeLabel}>
-          <input
-            aria-label={copy.text.schoolLabelThemeLabel}
-            autocomplete="off"
-            maxlength="60"
-            name="label-theme"
-            placeholder={copy.text.schoolLabelThemePlaceholder}
-            type="text"
-          />
-        </FloatField>
-      </div>
-      <div class="school-label-form-observations">
-        <FloatField label={copy.text.observationsLabel}>
-          <textarea
-            aria-label={copy.text.observationsLabel}
-            maxlength="280"
-            name="person-notes"
-            placeholder={copy.text.observationsPlaceholder}
-            rows="2"
-          ></textarea>
-        </FloatField>
-      </div>
-      <div class="school-label-form-notes">
-        <p class="school-label-form-hint">
-          {copy.text.artApprovalNote} {copy.text.faqProductionTimeAnswer}
-        </p>
-        {isSheet && (
-          <div class="school-label-form-notice" data-part="form-notice">
-            <Divider />
-            <SheetNotice />
-          </div>
-        )}
+        <div class="school-label-form-observations">
+          <FloatField label={copy.text.observationsLabel}>
+            <textarea
+              aria-label={copy.text.observationsLabel}
+              maxlength="280"
+              name="person-notes"
+              placeholder={copy.text.observationsPlaceholder}
+              rows="2"
+            ></textarea>
+          </FloatField>
+        </div>
+        <div class="school-label-form-notes">
+          <p class="school-label-form-hint">
+            {copy.text.artApprovalNote} {copy.text.faqProductionTimeAnswer}
+          </p>
+          {isSheet && (
+            <div class="school-label-form-notice" data-part="form-notice">
+              <Divider />
+              <SheetNotice />
+            </div>
+          )}
+        </div>
       </div>
     </div>
+  </div>
+  <div class="school-label-form-card" data-part="label-form-end">
     <div class="school-label-form-extra">
       <LabelExtra />
     </div>
-  </div>
-  <div class="school-label-form-payment">
-    <OrderTotal
-      amount={firstPrice(label)}
-      originalAmount={schoolLabelOriginalPrice(label)}
-    />
-    <Button
-      dataKind={ButtonKind.WHATSAPP}
-      dataPart="label-order-link"
-      href={whatsappSiteOrderHref()}
-      isAttached
-      rel="noopener"
-      target="_blank"
-    >
-      <WhatsAppIcon />
-      {copy.text.orderOnWhatsAppLabel}
-    </Button>
+    <div class="school-label-form-payment">
+      <OrderTotal
+        amount={firstPrice(label)}
+        originalAmount={schoolLabelOriginalPrice(label)}
+      />
+      <Button
+        dataKind={ButtonKind.WHATSAPP}
+        dataPart="label-order-link"
+        href={whatsappSiteOrderHref()}
+        isAttached
+      >
+        <WhatsAppIcon />
+        {copy.text.orderOnWhatsAppLabel}
+      </Button>
+    </div>
   </div>
 </form>
 <style>
@@ -141,15 +145,25 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     min-width: 0;
 
     @media (--screen-from-60) {
+      --attached-start-radius: 0;
       --card-room: var(--space-18);
     }
 
     @media (--screen-up-to-60) {
       --card-room: var(--space-16);
+      gap: var(--space-14);
+      grid-area: form;
+    }
+  }
+
+  .school-label-form-card {
+    display: var(--form-card-display, flex);
+    flex-direction: column;
+
+    @media (--screen-up-to-60) {
       background: var(--color-surface);
       border-radius: var(--radius-18);
       box-shadow: inset 0 0 0 0.125rem var(--color-border);
-      grid-area: form;
     }
   }
 
@@ -182,12 +196,12 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     @media (--large-screen) {
       border-top: 0.0625rem solid var(--color-border);
       grid-area: extra;
-      padding: 0 0 var(--space-2) var(--space-2);
+      padding-bottom: var(--space-2);
     }
   }
 
   .school-label-form-fields {
-    display: var(--form-fields-display, flex);
+    display: var(--form-card-display, flex);
     flex: 1;
     flex-direction: column;
     justify-content: space-between;
@@ -289,6 +303,10 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     }
   }
 
+  .school-label-form-start {
+    flex: 1;
+  }
+
   .school-label-form[data-listed] {
     @media (--screen-60-to-80) {
       --form-fields-start: var(--space-10);
@@ -297,16 +315,19 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
   .school-label-form[data-split] {
     @media (--large-screen) {
-      --attached-start-radius: 0;
       --choice-use-breaks: pre-line;
       --divider-display: none;
-      --extra-edge: 0;
-      --extra-line: 0.0625rem solid var(--color-border);
-      --extra-outline-offset: -0.1875rem;
-      --extra-radius: 0 0 0 var(--radius-16);
+      --extra-areas: 'head head' auto 'detail pictures' minmax(0, 1fr) /
+        minmax(0, 1fr) 15.25rem;
+      --extra-detail-place: center;
+      --extra-end-line: 0;
+      --extra-end-room: 0;
+      --extra-head-display: flex;
+      --extra-name-size: var(--font-size-18);
+      --extra-start-room: var(--space-6);
+      --form-card-display: contents;
       --form-display: grid;
       --form-extra-display: grid;
-      --form-fields-display: contents;
       --form-name-column: 1 / -1;
       --form-name-columns: repeat(2, minmax(0, 1fr));
       --form-part-display: flex;

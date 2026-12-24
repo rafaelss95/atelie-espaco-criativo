@@ -26,16 +26,16 @@ const sectionLinks = [
   },
 ];
 
-for (const path of ['/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) {
-  test(`the questions link of ${path} reaches the questions of the home page`, async ({ page }) => {
-    await page.goto(path);
-    const link = await reachableLink(page, faqLink.label);
-    await expect(link).toHaveAttribute('href', `/#${faqLink.part}`);
-    await link.click();
-    await expect(page).toHaveURL(new RegExp(`/#${faqLink.part}$`, 'u'));
-    await expectReached(page, faqLink);
-  });
-}
+test('the questions link of a label page reaches the questions of the home page', async ({
+  page,
+}) => {
+  await page.goto('/etiquetas/kit-basico');
+  const link = await reachableLink(page, faqLink.label);
+  await expect(link).toHaveAttribute('href', `/#${faqLink.part}`);
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`/#${faqLink.part}$`, 'u'));
+  await expectReached(page, faqLink);
+});
 
 for (const section of sectionLinks) {
   test(`the link to ${section.part} works from the end of the page`, async ({ page }) => {

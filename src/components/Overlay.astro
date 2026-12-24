@@ -1,6 +1,5 @@
 ---
 import IconButton from '#components/IconButton.astro';
-import { copy } from '#source/copy';
 
 type Properties = { id: string; isPicture?: boolean; title: string };
 
@@ -10,7 +9,6 @@ const titleId = `${id}-title`;
 <dialog
   aria-labelledby={titleId}
   class="overlay"
-  data-part="overlay"
   data-picture={isPicture ? '' : undefined}
   id={id}
   tabindex="-1"
@@ -20,11 +18,7 @@ const titleId = `${id}-title`;
       <h2 class="overlay-title" id={titleId}>
         {title}
       </h2>
-      <IconButton
-        ariaLabel={copy.text.closeButton}
-        dataPart="overlay-close"
-        tooltip={copy.text.closeButton}
-      />
+      <IconButton />
     </div>
     <slot />
   </div>
@@ -43,7 +37,6 @@ const titleId = `${id}-title`;
     max-width: none;
     overflow: auto;
     padding: 0;
-    text-align: start;
     width: var(--overlay-width, min(36rem, 100vw - 2rem));
   }
 

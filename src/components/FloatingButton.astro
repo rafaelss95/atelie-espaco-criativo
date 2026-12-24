@@ -1,19 +1,16 @@
 ---
 import type { ButtonKind } from '#source/button';
-import type { FloatingSide } from '#source/floating-side';
 
 type FloatingButtonProperties = {
   ariaLabel?: string;
   dataKind: ButtonKind;
-  dataOrder?: string;
   dataPart?: string;
   hidden?: boolean;
   href?: string;
   label: string;
-  side: FloatingSide;
 };
 
-const { ariaLabel, dataKind, dataOrder, dataPart, hidden, href, label, side } =
+const { ariaLabel, dataKind, dataPart, hidden, href, label } =
   Astro.props as FloatingButtonProperties;
 const isLink = href != null;
 const Tag = isLink ? 'a' : 'button';
@@ -23,9 +20,7 @@ const Tag = isLink ? 'a' : 'button';
   class="floating-button"
   data-kind={dataKind}
   data-layout="floating"
-  data-order={dataOrder}
   data-part={dataPart}
-  data-side={side}
   hidden={hidden}
   href={href}
   rel={isLink ? 'noopener' : undefined}
@@ -89,7 +84,7 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .floating-button-label {
-    clip-path: var(--floating-label-shape);
+    clip-path: var(--floating-label-shape, var(--floating-label-rest));
 
     @media (prefers-reduced-motion: no-preference) {
       transition: clip-path var(--duration-400) var(--ease-out-soft);
@@ -99,7 +94,7 @@ const Tag = isLink ? 'a' : 'button';
   .floating-button-pill {
     align-items: center;
     background: var(--floating-background);
-    clip-path: var(--floating-shape);
+    clip-path: var(--floating-shape, var(--floating-circle));
     display: flex;
     flex: none;
     height: 100%;
@@ -117,7 +112,9 @@ const Tag = isLink ? 'a' : 'button';
     pointer-events: none;
     position: absolute;
     top: 0;
-    transform: translateX(var(--floating-icon-shift));
+    transform: translateX(
+      var(--floating-icon-shift, var(--floating-icon-rest))
+    );
     width: 100%;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -147,22 +144,10 @@ const Tag = isLink ? 'a' : 'button';
       --floating-label-shape: inset(0);
       --floating-shape: inset(0 0 0 0 round var(--radius-pill));
     }
-
-    @media (hover: none) {
-      --floating-icon-shift: var(--floating-icon-rest);
-      --floating-label-shape: var(--floating-label-rest);
-      --floating-shape: var(--floating-circle);
-    }
   }
 
   .floating-button:not(:focus-visible) {
     width: var(--floating-size);
-  }
-
-  .floating-button:not(:focus-visible, :hover) {
-    --floating-icon-shift: var(--floating-icon-rest);
-    --floating-label-shape: var(--floating-label-rest);
-    --floating-shape: var(--floating-circle);
   }
 
   .floating-button:not([data-kind='whatsapp'], [hidden]) {
@@ -183,14 +168,27 @@ const Tag = isLink ? 'a' : 'button';
 
   .floating-button[data-kind='secondary'] {
     --floating-background: var(--color-surface-rose);
+    --floating-circle: inset(
+      0 0 0 calc(100% - var(--floating-size)) round var(--radius-pill)
+    );
     --floating-icon: 0.6875rem;
+    --floating-icon-rest: calc(100% - var(--floating-size));
+    --floating-label-rest: inset(0 0 0 calc(100% + var(--floating-gap)));
     color: var(--color-text-accent-strong);
+    justify-content: flex-end;
+    right: var(--page-gutter);
   }
 
   .floating-button[data-kind='whatsapp'] {
     --floating-background: var(--color-whatsapp);
+    --floating-circle: inset(
+      0 calc(100% - var(--floating-size)) 0 0 round var(--radius-pill)
+    );
     --floating-icon: 1.25rem;
+    --floating-icon-rest: var(--floating-icon-start);
+    --floating-label-rest: inset(0 100% 0 0);
     color: var(--color-fixed-white);
+    left: var(--page-gutter);
 
     @media (--screen-from-45) {
       display: flex;
@@ -205,29 +203,6 @@ const Tag = isLink ? 'a' : 'button';
     @media (prefers-reduced-motion: no-preference) {
       animation: floating-button-release var(--duration-350) var(--ease-spring);
     }
-  }
-
-  .floating-button[data-side='left'] {
-    --floating-circle: inset(
-      0 calc(100% - var(--floating-size)) 0 0 round var(--radius-pill)
-    );
-    --floating-icon-rest: var(--floating-icon-start);
-    --floating-label-rest: inset(0 100% 0 0);
-    left: var(--page-gutter);
-  }
-
-  .floating-button[data-side='right'] {
-    --floating-circle: inset(
-      0 0 0 calc(100% - var(--floating-size)) round var(--radius-pill)
-    );
-    --floating-icon-rest: calc(100% - var(--floating-size));
-    --floating-label-rest: inset(0 0 0 calc(100% + var(--floating-gap)));
-    justify-content: flex-end;
-    right: var(--page-gutter);
-  }
-
-  .floating-button[hidden] {
-    display: none;
   }
 
   @keyframes floating-button-release {

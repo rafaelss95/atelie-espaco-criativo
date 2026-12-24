@@ -35,7 +35,7 @@
   outline-offset: 0.1875rem;
 }
 
-:where(a[href], button, label[for], summary, [role='switch'], [type='checkbox'], [type='radio']) {
+:where(a[href], button, summary, [type='checkbox'], [type='radio']) {
   cursor: pointer;
 }
 
@@ -50,28 +50,20 @@ body {
   overflow: hidden;
 }
 
-button {
+button,
+input,
+textarea {
   font-family: var(--font-text);
 }
 
 html {
   color: var(--color-text);
   font-family: var(--font-text);
-  font-size: 100%;
   font-synthesis: none;
   height: 100dvh;
   line-height: var(--line-height-relaxed);
   overflow: hidden;
   overscroll-behavior: auto none;
-}
-
-input {
-  font-family: var(--font-text);
-  transition: border-color var(--duration-150) ease, box-shadow var(--duration-150) ease, outline-color var(--duration-150) ease;
-}
-
-input:not([type='radio']) {
-  min-height: 2.75rem;
 }
 
 main {
@@ -106,17 +98,10 @@ main {
 main > section {
   margin-inline: auto;
   max-width: var(--page-width);
-  width: 100%;
 }
 
 main:has([data-part='label-detail']) {
   --main-tail: var(--scroll-tail-adjust);
-}
-
-main:has([data-part='label-notice']) {
-  @media (--screen-from-60) {
-    background: var(--color-background);
-  }
 }
 
 main:not(:has([data-part='start'])) {
@@ -128,16 +113,5 @@ main:not(:has([data-part='start'])) {
 }
 
 summary {
-  font-family: var(--font-text);
   min-height: 2.75rem;
-}
-
-svg [hidden] {
-  display: none;
-}
-
-textarea {
-  font-family: var(--font-text);
-  min-height: 2.75rem;
-  transition: border-color var(--duration-150) ease, box-shadow var(--duration-150) ease, outline-color var(--duration-150) ease;
 }

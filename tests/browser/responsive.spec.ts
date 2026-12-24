@@ -33,6 +33,7 @@ const phoneSizes = [
   { height: 844, width: 390 },
   { height: 932, width: 430 },
   { height: 1024, width: 768 },
+  { height: 1180, width: 820 },
 ];
 const picturedDesktop = { height: 900, width: 1440 };
 const picturedPhone = { height: 844, width: 390 };

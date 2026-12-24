@@ -1,24 +1,25 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import brandLogo from '#assets/brand-logo.webp';
 import { copy } from '#source/copy';
 ---
 <a
   aria-label={copy.text.homeBrandAriaLabel}
   class="brand-lockup"
-  data-part="brand"
   data-scroll="start"
   href="/"
 >
-  <Image
+  <Picture
     alt=""
     class="brand-lockup-logo"
     data-part="brand-logo"
+    fallbackFormat="webp"
+    formats={['avif']}
     loading="eager"
     quality={75}
-    sizes="6rem"
+    sizes="(width >= 80rem) 4.875rem, 4.16rem"
     src={brandLogo}
-    widths={[120, 240, 320]}
+    widths={[80, 160, 200, 240]}
   />
 </a>
 <style>
