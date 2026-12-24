@@ -6,6 +6,11 @@ import { saveTheme, ThemeName, tokenColor } from '#tests/browser/helpers/themes'
 const CHOICE_COUNT = 2;
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
 const paths = ['/', STICKER_PATH, '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico'];
+const startingPricesBySlug = {
+  'adesivo-de-vinil': 'A partir de R$ 7,90 por apenas R$ 7,00',
+  'cartela-avulsa': 'A partir de R$ 16,50 por apenas R$ 15,00',
+  'cartela-avulsa-mista': 'A partir de R$ 19,90 por apenas R$ 18,00',
+};
 
 for (const theme of Object.values(ThemeName)) {
   for (const path of paths) {
@@ -38,6 +43,18 @@ for (const theme of Object.values(ThemeName)) {
       .withRules(['color-contrast'])
       .analyze();
     expect(violations).toEqual([]);
+  });
+}
+
+for (const [slug, startingPrice] of Object.entries(startingPricesBySlug)) {
+  test(`the price beside the name of ${slug} stays the same with any choice`, async ({ page }) => {
+    await page.goto(`/etiquetas/${slug}`);
+    const summary = page.locator('[data-part="school-label-summary"]');
+    await expect(summary).toContainText(startingPrice);
+    for (const choice of await page.getByRole('main').getByRole('radio').all()) {
+      await choice.check();
+      await expect(summary).toContainText(startingPrice);
+    }
   });
 }
 

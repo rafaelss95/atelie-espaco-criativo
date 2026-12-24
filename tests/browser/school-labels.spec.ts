@@ -9,6 +9,7 @@ import {
   schoolLabelQuantity,
   schoolLabelTheme,
 } from '#source/copy';
+import { activeSchoolLabels } from '#source/school-labels';
 import { pickupSentence } from '#source/shop';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { reachableLink } from '#tests/browser/helpers/navigation';
@@ -67,16 +68,15 @@ test('every label has a page of its own with its price', async ({ page }) => {
   }
 });
 
-test('the order and the price of a sheet follow the chosen size and material', async ({ page }) => {
+test('the order and the total of a sheet follow the chosen size and material', async ({ page }) => {
   await page.goto('/etiquetas/cartela-avulsa');
   const main = page.getByRole('main');
-  const summary = page.locator('[data-part="school-label-summary"]');
-  await expect(summary).toContainText('R$ 15,00');
+  const total = page.locator('[data-part="order-total"]');
+  await expect(total).toContainText('R$ 15,00');
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
-  await expect(summary).toContainText('De R$ 21,90 por apenas');
-  await expect(summary).toContainText('R$ 20,00');
+  await expect(total).toContainText('R$ 20,00');
   await main.getByRole('radio', { name: '20 etiquetas' }).check();
-  await expect(summary).toContainText('R$ 20,00');
+  await expect(total).toContainText('R$ 20,00');
   const message = await quoteMessage(page);
   expect(message).toContain(schoolLabelMaterial('Vinil lavável R$ 20,00'));
   expect(message).toContain(schoolLabelQuantity('20 unidades, tamanho M'));
@@ -311,6 +311,16 @@ test('every section title takes a single line', async ({ page }) => {
   const titles = page.locator('[data-part="section-title"]');
   await expect(titles).not.toHaveCount(0);
   await expect.poll(() => wrappedTitles(titles)).toEqual([]);
+});
+
+test('the name of every label takes a single line beside its price', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  for (const { slug } of await activeSchoolLabels()) {
+    await page.goto(`/etiquetas/${slug}`);
+    const name = page.locator('[data-part="label-title"]');
+    await expect(name).toBeVisible();
+    await expect.poll(() => wrappedTitles(name)).toEqual([]);
+  }
 });
 
 test('the picture of a label opens inside the screen and Escape closes it', async ({ page }) => {
