@@ -24,7 +24,9 @@ const FLOATING_GAP_IN_PIXELS = 1;
 const HALF = 0.5;
 const KIT_PATH = '/etiquetas/kit-basico';
 const SMALL_STEP_IN_PIXELS = 8;
+const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
 const TEXT_TOLERANCE_IN_PIXELS = 1;
+const shortScreen = { height: 600, width: desktopViewport.width };
 const tallScreen = { height: 1400, width: desktopViewport.width };
 const footerTexts = [
   '[data-part="footer-delivery"]',
@@ -119,9 +121,10 @@ for (const path of ['/', KIT_PATH]) {
   });
 }
 
-for (const path of ['/', KIT_PATH]) {
+for (const path of ['/', STICKER_PATH]) {
   test(`the end of ${path} stays still when the shopper keeps pushing`, async ({ page }) => {
     await page.goto(path);
+    expect(await roomToScroll(page)).toBeGreaterThan(EDGE_TOLERANCE_IN_PIXELS);
     await scrollToEnd(page);
     const main = page.getByRole('main');
     const content = main.locator('> section').last();
@@ -141,6 +144,7 @@ test('the page does not bounce past its ends @safari', async ({ page }) => {
 });
 
 test('the footer stays when the page steps back a little from its end @mouse', async ({ page }) => {
+  await page.setViewportSize(shortScreen);
   await page.goto(KIT_PATH);
   await scrollToEnd(page);
   await page.getByRole('main').hover();
@@ -154,8 +158,9 @@ test('the footer stays when the page steps back a little from its end @mouse', a
 test('the footer comes after the order button on a page taller than the screen @no-tablet', async ({
   page,
 }) => {
-  await page.setViewportSize(desktopViewport);
+  await page.setViewportSize(shortScreen);
   await page.goto(KIT_PATH);
+  await expect(page.locator('[data-part="label-order-link"]')).not.toBeInViewport({ ratio: 1 });
   await scrollToEnd(page);
   await expectOrderInSight(page);
 });
