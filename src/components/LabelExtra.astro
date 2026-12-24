@@ -52,6 +52,7 @@ const extra = await activeLabelExtra();
 )}
 <style>
   .label-extra {
+    -webkit-tap-highlight-color: transparent;
     background: var(--color-surface-rose);
     border: 0.125rem solid var(--color-accent);
     border-radius: var(--radius-16);
@@ -75,11 +76,12 @@ const extra = await activeLabelExtra();
     flex: none;
     height: 1.625rem;
     justify-content: center;
-    scale: var(--extra-box-scale, 1);
+    stroke-dasharray: 18;
+    stroke-dashoffset: var(--extra-check-offset, 18);
     width: 1.625rem;
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: scale var(--duration-350) var(--ease-spring);
+      transition: stroke-dashoffset var(--duration-250) var(--ease-out-soft);
     }
   }
 
@@ -199,15 +201,13 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra:active {
-    @media (prefers-reduced-motion: no-preference) {
-      --extra-box-scale: 0.85;
-    }
+    --extra-box-background: var(--color-surface-rose);
   }
 
   .label-extra:has(:checked) {
-    --extra-box-background: var(--color-surface);
     --extra-box-border: var(--color-surface);
     --extra-box-color: var(--color-accent);
+    --extra-check-offset: 0;
     --extra-foot-background: var(--color-accent);
     --extra-foot-color: var(--color-surface);
   }
