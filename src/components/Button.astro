@@ -2,23 +2,27 @@
 import type { ButtonKind } from '#source/button';
 
 type ButtonProperties = {
+  ariaLabel?: string;
   dataKind: ButtonKind;
   dataOrder?: string;
   dataOverlay?: string;
   dataPart?: string;
   href?: string;
   isAttached?: boolean;
+  isCompact?: boolean;
   rel?: string;
   target?: string;
 };
 
 const {
+  ariaLabel,
   dataKind,
   dataOrder,
   dataOverlay,
   dataPart,
   href,
   isAttached = false,
+  isCompact = false,
   rel,
   target,
 } = Astro.props as ButtonProperties;
@@ -26,8 +30,10 @@ const Tag = href == null ? 'button' : 'a';
 ---
 <Tag
   aria-haspopup={dataOverlay == null ? undefined : 'dialog'}
+  aria-label={ariaLabel}
   class:list={['button', { lift: !isAttached }]}
   data-attached={isAttached ? '' : undefined}
+  data-compact={isCompact ? '' : undefined}
   data-kind={dataKind}
   data-order={dataOrder}
   data-overlay={dataOverlay}
@@ -110,6 +116,18 @@ const Tag = href == null ? 'button' : 'a';
     }
   }
 
+  .button[data-compact] {
+    --button-padding: var(--space-16);
+    min-height: 2.75rem;
+    white-space: nowrap;
+  }
+
+  .button[data-compact]:hover {
+    @media (hover: hover) {
+      --button-background: var(--color-whatsapp-strong);
+    }
+  }
+
   .button[data-kind='outline'] {
     background: var(--button-background, transparent);
     border-color: currentcolor;
@@ -144,7 +162,7 @@ const Tag = href == null ? 'button' : 'a';
     color: var(--color-fixed-white);
   }
 
-  .button[data-kind='whatsapp']:not([data-attached]) {
+  .button[data-kind='whatsapp']:not([data-attached], [data-compact]) {
     box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
     min-height: 3.25rem;
   }

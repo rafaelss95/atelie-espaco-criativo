@@ -1,4 +1,5 @@
 ---
+import Button from '#components/Button.astro';
 import SiteNavigation from '#components/SiteNavigation.astro';
 import MenuHeaderIconButton from '#components/MenuHeaderIconButton.astro';
 import BrandLockup from '#components/BrandLockup.astro';
@@ -7,6 +8,8 @@ import InstagramIcon from '#components/InstagramIcon.astro';
 import MoonIcon from '#components/MoonIcon.astro';
 import SunIcon from '#components/SunIcon.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import { ButtonKind } from '#source/button';
 import { copy } from '#source/copy';
 import { HeaderIconTone } from '#source/header-icon-tone';
 import { INSTAGRAM_URL } from '#source/shop';
@@ -49,10 +52,26 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
         >
           <InstagramIcon />
         </HeaderIconButton>
-        <WhatsAppButton
-          href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayoutType.COMPACT}
-        />
+        <div class="header-order-icon">
+          <WhatsAppButton
+            href={whatsappSiteOrderHref()}
+            layout={WhatsAppButtonLayoutType.COMPACT}
+          />
+        </div>
+        <div class="header-order-button">
+          <Button
+            ariaLabel={copy.text.orderInHeaderAriaLabel}
+            dataKind={ButtonKind.WHATSAPP}
+            dataOrder="whatsapp"
+            href={whatsappSiteOrderHref()}
+            isCompact
+            rel="noopener"
+            target="_blank"
+          >
+            <WhatsAppIcon />
+            <span>{copy.text.orderInHeaderLabel}</span>
+          </Button>
+        </div>
       </div>
     </div>
   </div>
@@ -76,7 +95,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     justify-content: flex-end;
     position: relative;
 
-    @media (--screen-from-20) {
+    @media (--screen-20-to-45) {
       right: calc(
         -1 *
           min(var(--space-12), var(--main-gutter) - env(safe-area-inset-right))
@@ -122,7 +141,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     flex: none;
 
     @media (--screen-from-45) {
-      gap: var(--space-4);
+      gap: var(--space-12);
     }
 
     @media (--small-screen) {
@@ -133,6 +152,26 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   .header-moon {
     color: var(--color-heading);
     display: var(--theme-icon-moon-display);
+  }
+
+  .header-order-button {
+    @media (--screen-from-45) {
+      display: flex;
+    }
+
+    @media (--small-screen) {
+      display: none;
+    }
+  }
+
+  .header-order-icon {
+    @media (--screen-from-45) {
+      display: none;
+    }
+
+    @media (--small-screen) {
+      display: flex;
+    }
   }
 
   .header-sun {
