@@ -13,7 +13,7 @@ const localAnswers = {
 const SCREENS = readFileSync(new URL('src/styles/screens.css', import.meta.url), 'utf8');
 
 export default defineConfig({
-  build: { format: 'file' },
+  build: { format: 'file', inlineStylesheets: 'always' },
   fonts: [
     {
       cssVariable: '--font-display',
