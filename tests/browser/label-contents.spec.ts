@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy.ts';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
@@ -64,3 +65,12 @@ test('the name and the price stay between the picture and the contents on a phon
   expect(summary.y).toBeGreaterThan(picture.y + picture.height);
   expect(facts.y).toBeGreaterThan(summary.y + summary.height);
 });
+
+for (const slug of ['cartela-avulsa-mista', 'kit-basico']) {
+  test(`the page of ${slug} names its amounts like the choices`, async ({ page }) => {
+    await page.goto(`/etiquetas/${slug}`);
+    const facts = page.locator('[data-part="school-label-facts"]');
+    await expect(facts.getByText('Conteúdo', { exact: true })).toBeVisible();
+    await expect(facts.getByRole('button', { name: copy.text.labelSizesLink })).toBeVisible();
+  });
+}

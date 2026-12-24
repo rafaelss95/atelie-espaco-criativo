@@ -1,0 +1,39 @@
+---
+type Properties = { label: string; note?: string };
+
+const { label, note } = Astro.props as Properties;
+---
+<div class="choice-top">
+  <p class="choice-top-names" data-part="choice-title">
+    <strong class="choice-top-label">{label}</strong>
+    {note != null && <span class="choice-top-note">{note}</span>}
+  </p>
+  <slot />
+</div>
+<style>
+  .choice-top {
+    align-items: baseline;
+    display: flex;
+    gap: var(--space-12);
+    justify-content: space-between;
+    padding: 0 0 var(--choice-label-room);
+  }
+
+  .choice-top-label {
+    font-weight: 800;
+  }
+
+  .choice-top-names {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--font-size-13);
+    gap: 0 var(--space-8);
+    line-height: var(--line-height-snug);
+  }
+
+  .choice-top-note {
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import ChoiceFace from '#components/ChoiceFace.astro';
 import CheckIcon from '#components/CheckIcon.astro';
+import ChoiceTop from '#components/ChoiceTop.astro';
 import type { ChoiceDetails } from '#source/choice-details.ts';
 import type { ChoicePrices } from '#source/school-label-price.ts';
 
@@ -15,12 +16,9 @@ type Properties = { label: string; name: string; options: ChoiceOption[] };
 const { label, name, options } = Astro.props as Properties;
 ---
 <fieldset aria-label={label} class="choice-fieldset">
-  <div class="choice-fieldset-top">
-    <strong class="choice-fieldset-legend" data-part="choice-title">
-      {label}
-    </strong>
+  <ChoiceTop label={label}>
     <slot />
-  </div>
+  </ChoiceTop>
   <div
     class="choice-fieldset-options"
     data-count={options.length}
@@ -129,12 +127,6 @@ const { label, name, options } = Astro.props as Properties;
     z-index: var(--layer-raised);
   }
 
-  .choice-fieldset-legend {
-    font-size: var(--font-size-13);
-    font-weight: 800;
-    line-height: var(--line-height-snug);
-  }
-
   .choice-fieldset-options {
     display: grid;
     gap: var(--choice-gap);
@@ -156,13 +148,5 @@ const { label, name, options } = Astro.props as Properties;
 
   .choice-fieldset-options[data-count='3'] {
     --choice-columns: 3;
-  }
-
-  .choice-fieldset-top {
-    align-items: flex-end;
-    display: flex;
-    gap: var(--space-12);
-    justify-content: space-between;
-    padding: 0 0 var(--choice-label-room);
   }
 </style>

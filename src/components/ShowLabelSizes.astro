@@ -6,16 +6,18 @@ import { copy } from '#source/copy.ts';
 
 const overlayId = 'label-sizes';
 ---
-<button
-  aria-haspopup="dialog"
-  class="show-label-sizes-button"
-  data-overlay={overlayId}
-  data-part="overlay-open"
-  type="button"
->
-  <RulerIcon />
-  <span class="show-label-sizes-text">{copy.text.labelSizesLink}</span>
-</button>
+<div class="show-label-sizes-row">
+  <button
+    aria-haspopup="dialog"
+    class="show-label-sizes-button"
+    data-overlay={overlayId}
+    data-part="overlay-open"
+    type="button"
+  >
+    <RulerIcon />
+    <span class="show-label-sizes-text">{copy.text.labelSizesLink}</span>
+  </button>
+</div>
 <Overlay id={overlayId} title={copy.text.labelSizesLink}>
   <div class="show-label-sizes">
     <LabelSizes />
@@ -40,19 +42,13 @@ const overlayId = 'label-sizes';
     font-size: var(--font-size-14);
     font-weight: 800;
     gap: var(--space-6);
-    line-height: var(--line-height-flat);
+    line-height: var(--line-height-snug);
+    min-height: 2.75rem;
     padding: 0;
-    position: relative;
 
     @media (prefers-reduced-motion: no-preference) {
       transition: opacity var(--duration-200) ease;
     }
-  }
-
-  .show-label-sizes-button::after {
-    content: '';
-    inset: -0.9375rem 0;
-    position: absolute;
   }
 
   .show-label-sizes-button:active {
@@ -63,6 +59,13 @@ const overlayId = 'label-sizes';
     @media (hover: hover) {
       text-decoration-color: currentcolor;
     }
+  }
+
+  .show-label-sizes-row {
+    align-items: center;
+    display: flex;
+    flex: none;
+    height: 1rem;
   }
 
   .show-label-sizes-text {
