@@ -83,6 +83,13 @@ test('the total goes back when the extra leaves', async ({ page }) => {
   await expect.poll(() => orderMessage(page)).not.toContain(EXTRA_LINE);
 });
 
+test('the colors of the extra change at once, so its price never fades away', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  await extraOf(page).check();
+  const moving = await movingProperties(page.locator('[data-part="label-extra"]'));
+  expect(moving.filter((property) => property.includes('color'))).toEqual([]);
+});
+
 test('a tap leaves no film of the browser over the extra', async ({ page }) => {
   await page.goto(STICKER_PATH);
   await expect(extraOf(page)).toHaveCSS('-webkit-tap-highlight-color', 'rgba(0, 0, 0, 0)');
