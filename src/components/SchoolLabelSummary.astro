@@ -36,9 +36,12 @@ const originalPrice = schoolLabelOriginalPrice(label);
         )}
       </span>
     )}{' '}
-    <strong class="school-label-summary-amount">
-      <Price amount={firstPrice(label)} />
-    </strong>
+    <span class="school-label-summary-final">
+      {originalPrice != null && copy.text.priceForOnlyWords}{' '}
+      <strong class="school-label-summary-amount">
+        <Price amount={firstPrice(label)} />
+      </strong>
+    </span>
   </p>
   {hasMaterial && (
     <p class="school-label-summary-detail" data-part="school-label-material">
@@ -81,8 +84,6 @@ const originalPrice = schoolLabelOriginalPrice(label);
   .school-label-summary-amount {
     font-size: clamp(1.5rem, 7vw, 2.125rem);
     font-weight: 900;
-    grid-column: 2;
-    line-height: var(--line-height-flat);
   }
 
   .school-label-summary-detail {
@@ -92,13 +93,24 @@ const originalPrice = schoolLabelOriginalPrice(label);
     text-wrap: balance;
   }
 
+  .school-label-summary-final {
+    align-items: baseline;
+    display: flex;
+    gap: var(--space-8);
+    line-height: var(--line-height-flat);
+
+    @media (--large-screen) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: end;
+    }
+  }
+
   .school-label-summary-lead {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-14);
-    font-weight: 700;
-    grid-column: 1 / -1;
-    grid-row: 1;
-    justify-self: end;
+    @media (--large-screen) {
+      grid-column: 2;
+      grid-row: 1;
+    }
   }
 
   .school-label-summary-material {
@@ -107,23 +119,27 @@ const originalPrice = schoolLabelOriginalPrice(label);
   }
 
   .school-label-summary-price {
-    gap: var(--space-4) var(--space-8);
+    color: var(--color-text-muted);
+    display: var(--summary-price-display, flex);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    gap: var(--space-4);
 
     @media (--large-screen) {
       align-items: flex-end;
-      display: var(--summary-price-display, flex);
       flex-direction: column;
       grid-column: 2;
+      grid-row: 1 / span 2;
     }
 
     @media (--medium-screen) {
       align-items: baseline;
-      display: flex;
       flex-wrap: wrap;
     }
   }
 
   .school-label-summary-title {
+    align-self: start;
     color: var(--color-heading);
     font-family: var(--font-display);
     font-size: var(--font-size-label-name);
@@ -132,21 +148,15 @@ const originalPrice = schoolLabelOriginalPrice(label);
     overflow-wrap: break-word;
 
     @media (--large-screen) {
-      grid-row: var(--summary-title-row, auto);
-    }
-  }
-
-  .school-label-summary:has(.school-label-summary-detail)
-    .school-label-summary-price {
-    @media (--large-screen) {
-      grid-row: 1 / span 2;
+      grid-column: 1;
+      grid-row: var(--summary-title-rows, 1);
     }
   }
 
   .school-label-summary:not(:has(.school-label-summary-detail)) {
     @media (--large-screen) {
       --summary-price-display: contents;
-      --summary-title-row: 2;
+      --summary-title-rows: 1 / span 2;
     }
   }
 </style>

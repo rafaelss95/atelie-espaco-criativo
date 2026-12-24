@@ -4,6 +4,7 @@ import PictureNote from '#components/PictureNote.astro';
 import Price from '#components/Price.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
+import { copy } from '#source/copy';
 import {
   cardDescription,
   cardMaterial,
@@ -66,7 +67,8 @@ const wideSize = isKit ? '15rem' : '20rem';
             amount={originalPrice}
             isStartingPrice={hasPricedChoice(label.options)}
             part="label-original-price"
-          />
+          />{' '}
+          {copy.text.priceForOnlyWords}
         </span>
       )}
       <strong class="school-label-link-price" data-part="label-price">
