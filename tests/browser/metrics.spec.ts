@@ -30,7 +30,6 @@ const KIT_SLUG = 'kit-basico';
 const LEGAL_LINE_COUNT = 2;
 const OPENED_PAGE_COUNT = 2;
 const RECORDING_TIMEOUT_IN_MILLISECONDS = 20_000;
-const RISING_HOME_BAR_IN_PIXELS = 20;
 const recorderHosts = new Set(['us-assets.i.posthog.com', 'us.i.posthog.com']);
 
 test.use({ ...visitorOptions, baseURL: METRICS_ADDRESS });
@@ -57,7 +56,7 @@ test('the notice stands on the order bar of a phone', async ({ page }) => {
 });
 
 test('the notice follows the order bar above the home bar of an iPhone', async ({ page }) => {
-  await keepEdgesFree(page, { bottom: RISING_HOME_BAR_IN_PIXELS });
+  await keepEdgesFree(page, { bottom: 20 });
   const { bar, notice } = await openKitOnPhone(page);
   const { height } = await boxOf(notice);
   await keepEdgesFree(page, { bottom: HOME_BAR_IN_PIXELS });
