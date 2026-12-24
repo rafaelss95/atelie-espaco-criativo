@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { holdPictures } from '#tests/browser/helpers/hold-pictures';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
@@ -200,17 +201,6 @@ for (const { area, slug } of products) {
 async function expectHeight(part: Locator, height: number): Promise<void> {
   const box = await boxOf(part);
   expect(Math.abs(box.height - height)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
-}
-
-async function holdPictures(page: Page): Promise<() => void> {
-  const { promise: permission, resolve } = Promise.withResolvers<boolean>();
-  await page.route(/\.(?:avif|webp)$/u, async (route) => {
-    await permission;
-    await route.continue();
-  });
-  return () => {
-    resolve(true);
-  };
 }
 
 function noteOf(page: Page): Locator {

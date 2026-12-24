@@ -1,7 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf } from '#tests/browser/helpers/boxes';
+import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
+import { holdPictures } from '#tests/browser/helpers/hold-pictures';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
@@ -139,6 +140,21 @@ test('the keyboard moves a picture wider than the phone and a ring shows it @no-
   expect(await overlay.locator('[data-part="picture-frame"]').evaluate(ringStyle)).toBe('solid');
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => leftEdge(picture)).toBeLessThan(start);
+});
+
+test('a heart waits in the middle of the frame while the picture loads @safari', async ({
+  page,
+}) => {
+  await page.goto('/etiquetas/kit-basico');
+  await holdPictures(page);
+  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
+  const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
+  await expect(frame).toHaveAttribute('data-loading');
+  await settlePage(page);
+  const heart = centerOf(await boxOf(frame.locator('[data-part="picture-heart"] svg')));
+  const middle = centerOf(await boxOf(frame));
+  expect(Math.abs(heart.left - middle.left)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  expect(Math.abs(heart.top - middle.top)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
 async function expectWholePicture(overlay: Locator): Promise<void> {

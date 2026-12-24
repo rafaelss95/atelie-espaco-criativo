@@ -33,7 +33,7 @@ const { label } = Astro.props as Properties;
 </button>
 <Overlay id={overlayId} isPicture title={label.name}>
   <div class="enlarge-label-picture-frame" data-part="picture-frame">
-    <span class="enlarge-label-picture-loading">
+    <span class="enlarge-label-picture-loading" data-part="picture-heart">
       <HeartIcon />
     </span>
     <WholeLabelPicture label={label} />
@@ -82,7 +82,7 @@ const { label } = Astro.props as Properties;
     margin-inline: auto;
     place-self: center;
     position: absolute;
-    width: 3rem;
+    width: fit-content;
 
     @media (prefers-reduced-motion: no-preference) {
       animation: enlarge-label-picture-beat var(--duration-700) ease-in-out
