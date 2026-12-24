@@ -13,6 +13,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 1;
+const MIDDLE_IN_PIXELS = 3;
 const TALLEST_NOTES_IN_PIXELS = 130;
 const cutouts = [
   { pictureName: 'keychain', slug: 'chaveiro' },
@@ -103,6 +104,19 @@ test('a heart beats in the place of a picture that is still loading', async ({ p
   allow();
   await expect(frame).not.toHaveAttribute('data-loading');
   await expect(frame.locator('svg')).toBeHidden();
+});
+
+test('the notice of a sheet sits in the middle of the room below its picture', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto('/etiquetas/cartela-avulsa');
+  const contents = page.locator('[data-part="label-contents"]');
+  const card = await boxOf(contents);
+  const notice = await boxOf(contents.locator('[data-part="sheet-notice"]'));
+  const picture = await boxOf(contents.locator('[data-part="school-label-picture"]').first());
+  const above = notice.y - picture.y - picture.height;
+  const below = card.y + card.height - notice.y - notice.height;
+  expect(above).toBeGreaterThan(MIDDLE_IN_PIXELS);
+  expect(Math.abs(above - below)).toBeLessThanOrEqual(MIDDLE_IN_PIXELS);
 });
 
 test('the notice of a sheet has no card of its own and the notes keep their size', async ({
