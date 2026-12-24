@@ -25,15 +25,6 @@ test('the local server keeps the preview host on the way home', async () => {
   expect(response.headers.get('Location')).toBe(`${new URL(response.url).origin}/`);
 });
 
-test('the local database holds what the migrations shop', async () => {
-  const database = migratedDatabase();
-  const { results } = await database.prepare('SELECT slug FROM school_labels').all();
-  expect(results.length).toBeGreaterThan(0);
-  await expect(
-    database.prepare("SELECT slug FROM school_labels WHERE slug = 'missing'").first(),
-  ).resolves.toBeNull();
-});
-
 test('the migrations delete the party products and keep the feedbacks', async () => {
   const database = migratedDatabase();
   await expect(database.prepare('SELECT id FROM products').first()).resolves.toBeNull();

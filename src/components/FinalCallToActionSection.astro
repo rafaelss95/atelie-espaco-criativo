@@ -7,7 +7,6 @@ import SectionHeading from '#components/SectionHeading.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import { CardVariant } from '#source/card';
 import { copy } from '#source/copy';
-import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 ---
 <Section
@@ -40,7 +39,6 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
         </div>
         <WhatsAppButton
           href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayoutType.EXPANDED}
           partId="final-whatsapp"
           shouldShineOnArrival
         />

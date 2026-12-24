@@ -5,15 +5,8 @@ const COVERAGE_MINIMUM_IN_PERCENT = 90;
 export default defineConfig({
   test: {
     coverage: {
-      exclude: [
-        'source/brand-lockup-surface.ts',
-        'source/button.ts',
-        'source/card.ts',
-        'source/icon-size.ts',
-        'source/whatsapp-button-layout-type.ts',
-      ],
+      exclude: ['source/button.ts', 'source/card.ts'],
       include: ['source/**/*.ts'],
-      provider: 'v8',
       reporter: ['text'],
       thresholds: {
         branches: COVERAGE_MINIMUM_IN_PERCENT,
@@ -22,7 +15,6 @@ export default defineConfig({
         statements: COVERAGE_MINIMUM_IN_PERCENT,
       },
     },
-    exclude: ['**/dist/**', '**/node_modules/**'],
     include: ['tests/**/*.test.ts'],
     sequence: { shuffle: true },
   },

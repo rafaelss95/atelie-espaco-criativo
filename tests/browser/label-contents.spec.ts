@@ -33,7 +33,7 @@ for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
 }
 
 for (const slug of kitSlugs) {
-  test(`${slug} lists its sizes, its gift, and the extra beside the fields on a wide screen`, async ({
+  test(`${slug} lists its sizes, its gift, and the extra beside the fields on a wide screen @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
@@ -52,7 +52,9 @@ for (const slug of kitSlugs) {
   });
 }
 
-test('the choices of a sheet stand beside the fields on a wide screen', async ({ page }) => {
+test('the choices of a sheet stand beside the fields on a wide screen @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of sheetSlugs) {
     await page.goto(`/etiquetas/${slug}`);
@@ -65,7 +67,7 @@ test('the choices of a sheet stand beside the fields on a wide screen', async ({
 });
 
 for (const viewport of [laptopViewport, desktopViewport]) {
-  test(`the picture and the order of an item share one card at ${String(viewport.width)} pixels`, async ({
+  test(`the picture and the order of an item share one card at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -105,7 +107,9 @@ test('the two sides of the card of an item stay together under the mouse @mouse'
   expect(end.y).toBeCloseTo(start.y, 0);
 });
 
-test('the pages of the two sheets are equally tall on a wide screen', async ({ page }) => {
+test('the pages of the two sheets are equally tall on a wide screen @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   const heights: number[] = [];
   for (const slug of sheetSlugs) {
@@ -116,7 +120,7 @@ test('the pages of the two sheets are equally tall on a wide screen', async ({ p
   expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
-test('the keychain of a kit fills the room between the lines around it on a wide screen', async ({
+test('the keychain of a kit fills the room between the lines around it on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -132,7 +136,7 @@ test('the keychain of a kit fills the room between the lines around it on a wide
   }
 });
 
-test('the gift of a kit stays inside the card of its picture on a small laptop', async ({
+test('the gift of a kit stays inside the card of its picture on a small laptop @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(laptopViewport);
@@ -143,7 +147,7 @@ test('the gift of a kit stays inside the card of its picture on a small laptop',
 });
 
 for (const slug of ['cartela-avulsa', 'chaveiro', 'kit-basico']) {
-  test(`the name and the price of ${slug} share the card of its picture on a phone`, async ({
+  test(`the name and the price of ${slug} share the card of its picture on a phone @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(phoneViewport);
@@ -159,7 +163,7 @@ for (const slug of ['cartela-avulsa', 'chaveiro', 'kit-basico']) {
   });
 }
 
-test('the contents and the order of a kit share a card after the picture on a phone', async ({
+test('the contents and the order of a kit share a card after the picture on a phone @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(phoneViewport);
@@ -174,7 +178,7 @@ test('the contents and the order of a kit share a card after the picture on a ph
 });
 
 for (const viewport of [narrowPhoneViewport, smallPhoneViewport, phoneViewport]) {
-  test(`a measure never leaves its unit on another line at ${String(viewport.width)} pixels`, async ({
+  test(`a measure never leaves its unit on another line at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -188,7 +192,7 @@ for (const viewport of [narrowPhoneViewport, smallPhoneViewport, phoneViewport])
 }
 
 for (const viewport of [desktopViewport, largePhoneViewport, narrowPhoneViewport]) {
-  test(`the size of the gift has its own line at ${String(viewport.width)} pixels`, async ({
+  test(`the size of the gift has its own line at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -205,7 +209,7 @@ for (const { slug, viewport } of [
   { slug: 'adesivo-de-vinil', viewport: desktopViewport },
   { slug: 'cartela-avulsa', viewport: phoneViewport },
 ]) {
-  test(`the lines of ${slug} run from edge to edge at ${String(viewport.width)} pixels`, async ({
+  test(`the lines of ${slug} run from edge to edge at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -222,7 +226,7 @@ for (const { slug, viewport } of [
 }
 
 for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`the line of a choice runs from edge to edge of its card at ${String(viewport.width)} pixels`, async ({
+  test(`the line of a choice runs from edge to edge of its card at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);

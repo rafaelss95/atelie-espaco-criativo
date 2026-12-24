@@ -1,24 +1,11 @@
 ---
 import { toneAt } from '#source/school-label-tone';
 
-type ProcessStepProperties = {
-  isMirrored?: boolean;
-  position: number;
-  title: string;
-};
+type ProcessStepProperties = { position: number; title: string };
 
-const {
-  isMirrored = false,
-  position,
-  title,
-} = Astro.props as ProcessStepProperties;
+const { position, title } = Astro.props as ProcessStepProperties;
 ---
-<li
-  class="process-step"
-  data-mirrored={isMirrored ? '' : undefined}
-  data-part="process-step"
-  data-tone={toneAt(position)}
->
+<li class="process-step" data-tone={toneAt(position)}>
   <div
     aria-hidden="true"
     class="process-step-picture"
@@ -55,7 +42,6 @@ const {
     gap: var(--space-4);
     grid-area: copy;
     line-height: var(--line-height-cozy);
-    min-width: 0;
     overflow-wrap: anywhere;
     text-wrap: balance;
 
@@ -71,7 +57,7 @@ const {
   .process-step-number {
     align-items: center;
     aspect-ratio: 1;
-    background: var(--step-color);
+    background: var(--label-tone);
     border-radius: 50%;
     color: var(--label-tone-ink);
     display: flex;
@@ -131,44 +117,40 @@ const {
     }
   }
 
-  .process-step:not([data-mirrored]) {
-    grid-template-areas: 'picture number copy';
-  }
-
-  .process-step:not([data-mirrored]) .process-step-picture {
-    justify-self: end;
-  }
-
-  .process-step[data-mirrored] {
+  .process-step:nth-child(even) {
     grid-template-areas: 'copy number picture';
   }
 
-  .process-step[data-mirrored] .process-step-copy {
+  .process-step:nth-child(even) .process-step-copy {
     justify-self: end;
     text-align: right;
   }
 
-  .process-step[data-mirrored] .process-step-picture {
+  .process-step:nth-child(even) .process-step-picture {
     justify-self: start;
   }
 
+  .process-step:nth-child(odd) {
+    grid-template-areas: 'picture number copy';
+  }
+
+  .process-step:nth-child(odd) .process-step-picture {
+    justify-self: end;
+  }
+
   .process-step[data-tone='green'] {
-    --step-color: var(--label-tone-green);
     --step-delay: calc(0.786 * var(--duration-6000));
   }
 
   .process-step[data-tone='pink'] {
-    --step-color: var(--label-tone-pink);
     --step-delay: 0s;
   }
 
   .process-step[data-tone='teal'] {
-    --step-color: var(--label-tone-teal);
     --step-delay: calc(0.371 * var(--duration-6000));
   }
 
   .process-step[data-tone='yellow'] {
-    --step-color: var(--label-tone-yellow);
     --step-delay: calc(0.571 * var(--duration-6000));
   }
 

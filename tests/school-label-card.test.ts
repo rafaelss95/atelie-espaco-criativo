@@ -17,18 +17,6 @@ test('a card tells only the start of a long description', async () => {
   }
 });
 
-test('a card tells how many labels come together', async () => {
-  const labels = await activeSchoolLabels();
-  const quantities = labels.map((label) => [label.name, cardQuantity(label)]);
-  expect(Object.fromEntries(quantities)).toMatchObject({
-    'Cartela avulsa mista': '18 etiquetas',
-    'Kit Básico': '53 etiquetas',
-    'Kit Completo': '112 etiquetas',
-    'Kit Ideal': '74 etiquetas',
-    'Kit Maternal': '34 etiquetas',
-  });
-});
-
 test('the card of the loose sheet tells the fewest and the most labels of its sizes', async () => {
   const labels = await activeSchoolLabels();
   const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');

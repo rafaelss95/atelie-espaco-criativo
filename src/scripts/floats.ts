@@ -1,20 +1,17 @@
 import type { Page } from '#scripts/state';
-import { findPart, findParts, pixelLength, restartAnimation } from '#scripts/elements';
+import { findPart, findParts, restartAnimation } from '#scripts/elements';
 
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
-const FALLBACK_ROOT_FONT_SIZE_IN_PIXELS = 16;
 const FOOTER_LEAVE_DISTANCE_IN_PIXELS = 16;
 const FOOTER_SCROLL_GAP_IN_PIXELS = 72;
 const SCROLL_END_TOLERANCE_IN_PIXELS = 1;
 
 export function startFloats(page: Page): void {
-  const { state } = page;
-  const { signal } = page;
+  const { signal, state } = page;
   const main = document.querySelector('main');
   const toTop = findPart('to-top', HTMLElement);
-  let isFooterShown = false;
   const place = (): void => {
-    isFooterShown = placeFloats(page, isFooterShown);
+    placeFloats(page);
   };
   const syncToTop = (): void => {
     if (toTop != null) {
@@ -28,11 +25,10 @@ export function startFloats(page: Page): void {
   main?.addEventListener('scroll', syncToTop, { passive: true, signal });
   globalThis.addEventListener('resize', place, { signal });
   watchContentSize(page, main, place);
-  showPresses(signal);
   toTop?.addEventListener(
     'click',
-    (event) => {
-      event.preventDefault();
+    () => {
+      restartAnimation(toTop, 'data-pressed');
       main?.scrollTo({ top: 0 });
     },
     { signal },
@@ -44,51 +40,30 @@ function heightOf(name: string): number {
   return findPart(name, HTMLElement)?.offsetHeight ?? 0;
 }
 
-function placeFloats(page: Page, isFooterAlreadyShown: boolean): boolean {
+function placeFloats({ state }: Page): void {
   const root = document.documentElement;
   const footer = findPart('footer', HTMLElement);
   const main = document.querySelector('main');
   const headerHeight = heightOf('header');
   const footerHeight = heightOf('footer');
-  const rootFontSize = pixelLength(getComputedStyle(root).fontSize);
   root.style.setProperty('--header-height', `${String(headerHeight)}px`);
   if (footer == null || main == null) {
-    root.style.setProperty('--float-lift', '0rem');
-    return isFooterAlreadyShown;
+    return;
   }
-  root.style.setProperty('--footer-room', remLength(footerHeight, rootFontSize));
+  root.style.setProperty('--footer-room', `${String(footerHeight)}px`);
   root.style.setProperty(
     '--scroll-tail-adjust',
-    remLength(footerHeight + FOOTER_SCROLL_GAP_IN_PIXELS, rootFontSize),
+    `${String(footerHeight + FOOTER_SCROLL_GAP_IN_PIXELS)}px`,
   );
-  if (page.state.isFooterHeld) {
-    return isFooterAlreadyShown;
+  if (state.isFooterHeld) {
+    return;
   }
   const distance = main.scrollHeight - main.clientHeight - main.scrollTop;
   const isAtEnd = distance <= SCROLL_END_TOLERANCE_IN_PIXELS;
-  const isShown = isAtEnd || (isFooterAlreadyShown && distance <= FOOTER_LEAVE_DISTANCE_IN_PIXELS);
+  const isNearEnd = distance <= FOOTER_LEAVE_DISTANCE_IN_PIXELS;
+  const isShown = isAtEnd || (isNearEnd && Object.hasOwn(footer.dataset, 'in'));
   footer.toggleAttribute('data-in', isShown);
-  root.style.setProperty('--float-lift', remLength(isShown ? footerHeight : 0, rootFontSize));
-  main.toggleAttribute('data-scroll-end', isAtEnd);
-  return isShown;
-}
-
-function remLength(pixels: number, rootFontSize: number): string {
-  const size = rootFontSize > 0 ? rootFontSize : FALLBACK_ROOT_FONT_SIZE_IN_PIXELS;
-  return `${String(pixels / size)}rem`;
-}
-
-function showPresses(signal: AbortSignal): void {
-  for (const pill of findParts('floating-pill', HTMLElement)) {
-    const button = pill.parentElement;
-    button?.addEventListener(
-      'click',
-      () => {
-        restartAnimation(button, 'data-pressed');
-      },
-      { signal },
-    );
-  }
+  root.style.setProperty('--float-lift', `${String(isShown ? footerHeight : 0)}px`);
 }
 
 function watchContentSize({ signal }: Page, main: HTMLElement | null, place: () => void): void {
@@ -96,12 +71,8 @@ function watchContentSize({ signal }: Page, main: HTMLElement | null, place: () 
   const sections = [findParts('footer', HTMLElement), [...(main?.children ?? [])]];
   for (const section of sections.flat()) {
     contentObserver.observe(section);
-    signal.addEventListener(
-      'abort',
-      () => {
-        contentObserver.unobserve(section);
-      },
-      { once: true },
-    );
+    signal.addEventListener('abort', () => {
+      contentObserver.unobserve(section);
+    });
   }
 }

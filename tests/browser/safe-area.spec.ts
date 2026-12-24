@@ -20,7 +20,7 @@ test('the page reaches every edge of the screen of a phone @safari', async ({ pa
   );
 });
 
-test('the order covers the foot of an iPhone with its text above the home bar', async ({
+test('the order covers the foot of an iPhone with its text above the home bar @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(phoneViewport);
@@ -34,7 +34,7 @@ test('the order covers the foot of an iPhone with its text above the home bar', 
   await expectAboveHomeBar(bar.locator('[data-part="chosen-total"]'));
 });
 
-test('the button to the top stays above the home bar of an iPhone', async ({ page }) => {
+test('the button to the top stays above the home bar of an iPhone @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await keepEdgesFree(page, { bottom: HOME_BAR_IN_PIXELS });
   await page.goto('/');
@@ -46,7 +46,9 @@ test('the button to the top stays above the home bar of an iPhone', async ({ pag
   await expectAboveHomeBar(button);
 });
 
-test('the texts of the footer stay above the home bar of an iPhone', async ({ page }) => {
+test('the texts of the footer stay above the home bar of an iPhone @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(phoneViewport);
   await keepEdgesFree(page, { bottom: HOME_BAR_IN_PIXELS });
   await page.goto('/');
@@ -54,7 +56,9 @@ test('the texts of the footer stay above the home bar of an iPhone', async ({ pa
   await expectAboveHomeBar(page.locator('[data-part="footer-legal"]'));
 });
 
-test('the note of an enlarged picture stays above the home bar of an iPhone', async ({ page }) => {
+test('the note of an enlarged picture stays above the home bar of an iPhone @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(phoneViewport);
   await keepEdgesFree(page, { bottom: HOME_BAR_IN_PIXELS });
   await page.goto(KIT_PATH);
@@ -64,7 +68,7 @@ test('the note of an enlarged picture stays above the home bar of an iPhone', as
   await expectAboveHomeBar(overlay.getByText(copy.text.illustrativePictureLabel));
 });
 
-test('an iPhone on its side keeps the notch away from the page', async ({ page }) => {
+test('an iPhone on its side keeps the notch away from the page @no-tablet', async ({ page }) => {
   await page.setViewportSize(sidewaysViewport);
   await keepEdgesFree(page, { left: NOTCH_IN_PIXELS, right: NOTCH_IN_PIXELS });
   await page.goto(KIT_PATH);

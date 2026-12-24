@@ -3,7 +3,6 @@ import { Picture } from 'astro:assets';
 import labels from '#assets/school-labels/student-labels.webp';
 import LabelStudent from '#components/LabelStudent.astro';
 import { SchoolChildName } from '#source/school-child-name';
-import { SchoolChildSide } from '#source/school-child-side';
 
 type Properties = { alt: string };
 
@@ -22,8 +21,8 @@ const { alt } = Astro.props as Properties;
     widths={[320, 640, 860, labels.width]}
   />
   <span class="label-extra-pictures-children" data-part="label-students">
-    <LabelStudent child={SchoolChildName.BOY} side={SchoolChildSide.RIGHT} />
-    <LabelStudent child={SchoolChildName.GIRL} side={SchoolChildSide.LEFT} />
+    <LabelStudent child={SchoolChildName.BOY} />
+    <LabelStudent child={SchoolChildName.GIRL} />
   </span>
 </span>
 <style>

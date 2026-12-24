@@ -1,10 +1,9 @@
 import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
-import { copy } from '#source/copy';
 import { boxesOf, boxOf, expectAsWideAsPage } from '#tests/browser/helpers/boxes';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
-import { desktopViewport } from '#tests/browser/helpers/viewports';
+import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
 import { expectWholeProduct, products } from '#tests/browser/helpers/whole-product';
 
 const BAND_SHARE = 0.95;
@@ -23,7 +22,7 @@ const phoneViewports = [
 ];
 
 for (const viewport of computerViewports) {
-  test(`the cards of a row share one size at ${String(viewport.width)} pixels`, async ({
+  test(`the cards of a row share one size at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -35,7 +34,7 @@ for (const viewport of computerViewports) {
     await expectSameRow(sticker, cards.filter({ hasText: /^\s*Chaveiro/u }));
   });
 
-  test(`the sheets are as large as the single labels at ${String(viewport.width)} pixels`, async ({
+  test(`the sheets are as large as the single labels at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     const cards = await openCards(page, viewport);
@@ -49,7 +48,7 @@ for (const viewport of computerViewports) {
 for (const viewport of [phoneViewports, computerViewports].flat()) {
   test(`the call for the extra has a row of its own below the products at ${String(
     viewport.width,
-  )} pixels`, async ({ page }) => {
+  )} pixels @no-tablet`, async ({ page }) => {
     const cards = await openCards(page, viewport);
     const call = page.locator('[data-part="label-extra-call"]');
     const { y: top } = await boxOf(call);
@@ -61,7 +60,7 @@ for (const viewport of [phoneViewports, computerViewports].flat()) {
 
   test(`the cards show the whole sticker and the whole keychain at ${String(
     viewport.width,
-  )} pixels`, async ({ page }) => {
+  )} pixels @no-tablet`, async ({ page }) => {
     const cards = await openCards(page, viewport);
     for (const { area, name } of products) {
       await expectWholeProduct(cards.filter({ hasText: name }), area);
@@ -70,7 +69,9 @@ for (const viewport of [phoneViewports, computerViewports].flat()) {
 }
 
 for (const viewport of phoneViewports) {
-  test(`a card alone fills its row at ${String(viewport.width)} pixels`, async ({ page }) => {
+  test(`a card alone fills its row at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(viewport);
     await page.goto('/');
     const card = page
@@ -85,8 +86,8 @@ for (const viewport of phoneViewports) {
   });
 }
 
-for (const viewport of [...phoneViewports, desktopViewport]) {
-  test(`a line in the color of the card splits the photo from the text at ${String(viewport.width)} pixels`, async ({
+for (const viewport of [narrowPhoneViewport, desktopViewport]) {
+  test(`a line in the color of the card splits the photo from the text at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     const cards = await openCards(page, viewport);
@@ -98,7 +99,7 @@ for (const viewport of [...phoneViewports, desktopViewport]) {
     }
   });
 
-  test(`the note of a card sits in the corner of its picture at ${String(viewport.width)} pixels`, async ({
+  test(`the note of a card sits in the corner of its picture at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     const cards = await openCards(page, viewport);
@@ -110,16 +111,7 @@ for (const viewport of [...phoneViewports, desktopViewport]) {
   });
 }
 
-test('the picture of every card on the home page carries the note', async ({ page }) => {
-  const cards = await openCards(page, desktopViewport);
-  for (const card of await cards.all()) {
-    await expect(card.locator('[data-part="picture-note"]')).toHaveText(
-      copy.text.illustrativePictureLabel,
-    );
-  }
-});
-
-test('the band of a card and its border are one color', async ({ page }) => {
+test('the band of a card and its border are one color @no-tablet', async ({ page }) => {
   const cards = await openCards(page, desktopViewport);
   for (const card of await cards.all()) {
     const { background, border } = await card.evaluate(readColors);

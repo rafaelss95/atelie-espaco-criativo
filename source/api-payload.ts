@@ -1,29 +1,3 @@
-export async function getApiList<T>(
-  path: string,
-  property: string,
-  isItem: (value: unknown) => value is T,
-): Promise<ReadonlyArray<T> | null> {
-  const items = await getApiValue(path, property);
-  return isListOf(items, isItem) ? items : null;
-}
-
-async function getApiValue(path: string, property: string): Promise<unknown> {
-  try {
-    const response = await fetch(path, { headers: { Accept: 'application/json' } });
-    if (!response.ok) {
-      return null;
-    }
-    const payload: unknown = await response.json();
-    return isPayload(payload) ? payload[property] : null;
-  } catch {
-    return null;
-  }
-}
-
-export function hasNumbers(payload: Payload, names: ReadonlyArray<string>): boolean {
-  return names.every((name) => Number.isFinite(payload[name]));
-}
-
 export function hasTexts(payload: Payload, names: ReadonlyArray<string>): boolean {
   return names.every((name) => typeof payload[name] === 'string');
 }

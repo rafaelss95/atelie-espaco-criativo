@@ -12,7 +12,9 @@ const WATCH_IN_MILLISECONDS = 700;
 for (const viewport of [desktopViewport, phoneViewport]) {
   const size = `${String(viewport.width)} pixels`;
 
-  test(`an answer moves nothing around it at the end of the page at ${size}`, async ({ page }) => {
+  test(`an answer moves nothing around it at the end of the page at ${size} @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(viewport);
     await page.goto('/');
     await scrollToEnd(page);
@@ -24,7 +26,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
     await expect(answerOf(page, copy.text.faqDeliveryQuestion)).toBeHidden();
   });
 
-  test(`a question shows its whole answer when one above it closes at ${size}`, async ({
+  test(`a question shows its whole answer when one above it closes at ${size} @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);

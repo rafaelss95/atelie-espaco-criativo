@@ -59,13 +59,13 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'python3 tests/browser/serve.py dist 4173',
+      command: 'pnpm exec astro preview --host 127.0.0.1 --ignore-lock --port 4173',
       reuseExistingServer: false,
       timeout: SERVER_TIMEOUT_IN_MILLISECONDS,
       url: PREVIEW_ADDRESS,
     },
     {
-      command: `pnpm exec astro build --outDir ${METRICS_FOLDER} && python3 tests/browser/serve.py ${METRICS_FOLDER} ${String(METRICS_PORT_NUMBER)}`,
+      command: `pnpm exec astro build --outDir ${METRICS_FOLDER} && pnpm exec astro preview --host 127.0.0.1 --ignore-lock --outDir ${METRICS_FOLDER} --port ${String(METRICS_PORT_NUMBER)}`,
       env: { SAMPLE_METRICS: 'on' },
       reuseExistingServer: false,
       timeout: METRICS_BUILD_TIMEOUT_IN_MILLISECONDS,

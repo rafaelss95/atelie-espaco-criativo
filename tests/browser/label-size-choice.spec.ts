@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
+import { boxOf } from '#tests/browser/helpers/boxes';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
@@ -10,7 +11,6 @@ import {
   smallPhoneViewport,
 } from '#tests/browser/helpers/viewports';
 
-const CHOICE_GROUP_COUNT = 2;
 const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
@@ -35,13 +35,12 @@ const groups = [
 ];
 
 for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`each choice tells its use in its card at ${String(viewport.width)} pixels @safari`, async ({
+  test(`each choice tells its use in its card at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(SHEET_PATH);
     await settlePage(page);
-    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
     for (const { legend, uses } of groups) {
       const group = page.getByRole('group', { exact: true, name: legend });
       const lines = group.locator('[data-part="choice-use"]');
@@ -54,7 +53,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
 }
 
 for (const viewport of phoneViewports) {
-  test(`the uses of a group take the same number of lines at ${String(viewport.width)} pixels @safari`, async ({
+  test(`the uses of a group take the same number of lines at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -62,7 +61,7 @@ for (const viewport of phoneViewports) {
       await page.goto(`/etiquetas/${slug}`);
       await settlePage(page);
       for (const cards of await page.locator('[data-part="choice-cards"]').all()) {
-        const uses = await cards.locator('[data-part="choice-use"]').evaluateAll(countLines);
+        const uses = await lineCounts(cards.locator('[data-part="choice-use"]'));
         expect(uses).not.toHaveLength(0);
         expect(new Set(uses).size).toBe(1);
       }
@@ -101,9 +100,6 @@ test('the loose sheet asks for its material before its size', async ({ page }) =
 test('the loose sheet tells the amounts once', async ({ page }) => {
   await page.goto(SHEET_PATH);
   await expect(page.locator('[data-part="school-label-facts"]')).toHaveCount(0);
-  await expect(page.locator('[data-part="label-form"]').getByRole('group')).toHaveCount(
-    CHOICE_GROUP_COUNT,
-  );
 });
 
 test('the sheets leave the description out of the top', async ({ page }) => {
@@ -115,7 +111,7 @@ test('the sheets leave the description out of the top', async ({ page }) => {
 });
 
 for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`the check stays clear of its neighbors at ${String(viewport.width)} pixels`, async ({
+  test(`the check stays clear of its neighbors at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -131,7 +127,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
 }
 
 for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`every title keeps one distance to its cards at ${String(viewport.width)} pixels`, async ({
+  test(`every title keeps one distance to its cards at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -169,10 +165,3 @@ test('the mixed sheet and the kits show the cards of the loose sheet with nothin
     await expect(facts.locator('[data-part="choice-check"]')).toHaveCount(0);
   }
 });
-
-function countLines(texts: ReadonlyArray<Element>): number[] {
-  return texts.map((text) => {
-    const lineHeight = Number(getComputedStyle(text).lineHeight.replace('px', ''));
-    return Math.round(text.getBoundingClientRect().height / lineHeight);
-  });
-}

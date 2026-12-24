@@ -16,7 +16,7 @@ const HALF = 0.5;
 const LABEL_GAP_LIMIT_IN_PIXELS = 10;
 const LOW_AREA_RATIO = 0.5;
 const PRESSED_SCALE = '0.94';
-const RELEASE_ANIMATION = 'floating-button-release';
+const RELEASE_ANIMATION = 'to-top-button-release';
 const SPACING_TOLERANCE_IN_PIXELS = 1;
 const TARGET_SIZE_IN_PIXELS = 44;
 
@@ -38,7 +38,7 @@ test('the top button stays low and large enough to tap @safari', async ({ page }
 
 test('the top button goes back to the start of the page', async ({ page }, information) => {
   await showTopButton(page);
-  const top = page.getByRole('button', { name: copy.text.backToTopAriaLabel });
+  const top = topButton(page);
   await expect(top.locator('svg')).toBeVisible();
   if (isPhone(information)) {
     await top.tap();
@@ -76,9 +76,9 @@ test('the open top button has the same room on both sides @mouse', async ({ page
   const top = topButton(page);
   await top.hover();
   await settle(top);
-  const pill = await boxOf(top.locator('[data-part="floating-pill"]'));
+  const pill = await boxOf(top.locator('[data-part="to-top-pill"]'));
   const icon = await boxOf(top.locator('svg path').first());
-  const label = await boxOf(top.locator('[data-part="floating-label"]'));
+  const label = await boxOf(top.locator('[data-part="to-top-label"]'));
   const start = icon.x - pill.x;
   const end = pill.x + pill.width - label.x - label.width;
   expect(Math.abs(start - end)).toBeLessThanOrEqual(SPACING_TOLERANCE_IN_PIXELS);
@@ -109,7 +109,7 @@ function isReachable(label: Locator): Promise<boolean> {
   return label.evaluate((element, half) => {
     const { height, left, top, width } = element.getBoundingClientRect();
     const reached = document.elementFromPoint(left + width * half, top + height * half);
-    return reached?.closest('[data-layout="floating"]') != null;
+    return reached?.closest('[data-part="to-top"]') != null;
   }, HALF);
 }
 

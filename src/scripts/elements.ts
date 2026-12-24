@@ -1,4 +1,4 @@
-import { MissingElementError } from '#source/errors/missing-element-error';
+export const WHATSAPP_LINK_SELECTOR = 'a[href^="https://wa.me/"]';
 
 export function cloneTemplate<T extends Element>(name: string, kind: ElementKind<T>): T | null {
   const template = findPart(name, HTMLTemplateElement);
@@ -32,31 +32,19 @@ export function findParts<T extends Element>(
   kind: ElementKind<T>,
   root: ParentNode = document,
 ): T[] {
-  const found: T[] = [];
-  for (const element of root.querySelectorAll(partSelector(name))) {
-    if (!(element instanceof kind)) {
-      continue;
-    }
-    found.push(element);
-  }
-  return found;
+  return [...root.querySelectorAll(partSelector(name))].flatMap((element) =>
+    element instanceof kind ? [element] : [],
+  );
 }
 
-export function fieldValue(root: ParentNode | null, selector: string): string {
-  const field = root?.querySelector(selector);
-  const isField =
-    field instanceof HTMLInputElement ||
-    field instanceof HTMLTextAreaElement ||
-    field instanceof HTMLSelectElement;
+export function fieldValue(root: ParentNode, selector: string): string {
+  const field = root.querySelector(selector);
+  const isField = field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement;
   return isField ? field.value.trim() : '';
 }
 
 export function partSelector(name: string): string {
   return `[data-part="${name}"]`;
-}
-
-export function isHidden(element: HTMLElement): boolean {
-  return element.hidden !== false;
 }
 
 export function pixelLength(text: string): number {
@@ -65,14 +53,6 @@ export function pixelLength(text: string): number {
 
 export function prefersReducedMotion(): boolean {
   return globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-export function requiredPart<T extends Element>(name: string, kind: ElementKind<T>): T {
-  const found = findPart(name, kind);
-  if (found == null) {
-    throw new MissingElementError(partSelector(name));
-  }
-  return found;
 }
 
 export function restartAnimation(element: Element, attribute: string): void {

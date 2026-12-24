@@ -3,7 +3,6 @@ import { FEEDBACKS_PATH, listFeedbacks } from '#worker/feedbacks';
 import { assetOrHome } from '#worker/home-redirect';
 import { labelSitemap, SITEMAP_PATH } from '#worker/sitemap';
 
-export type { WorkerEnvironment } from '#worker/shared';
 export { ShippingTokenStore } from '#worker/shipping-token';
 
 const handlerByPath: ReadonlyMap<string, Handler> = new Map([

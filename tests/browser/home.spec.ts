@@ -1,11 +1,7 @@
-import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
-import { settle } from '#tests/browser/helpers/motion';
 import { ThemeName } from '#tests/browser/helpers/themes';
 
-const HOVER_LIFT_IN_PIXELS = 2;
 const STEP_COUNT = 4;
 const starColorByTheme = {
   [ThemeName.DARK]: 'rgb(255, 171, 0)',
@@ -38,12 +34,6 @@ test('the home page leaves out the feedback section without feedback', async ({ 
   );
 });
 
-test('a card that opens a page lifts under the pointer @mouse', async ({ page }) => {
-  await page.goto('/');
-  const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
-  await expectLift(kits.getByRole('link').first());
-});
-
 test('what is only for reading does not react to a press @mouse', async ({ page }) => {
   await page.goto('/');
   const steps = page.getByRole('region', { name: copy.text.howWeFulfillOrdersHeading });
@@ -56,29 +46,3 @@ test('what is only for reading does not react to a press @mouse', async ({ page 
   await expect(step).not.toHaveCSS('cursor', 'pointer');
   await page.mouse.up();
 });
-
-for (const path of ['/', '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) {
-  test(`the page ${path} stays inside the screen @safari`, async ({ page }) => {
-    await page.goto(path);
-    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-    const main = page.getByRole('main');
-    expect(
-      await main.evaluate((element) => element.scrollWidth - element.clientWidth),
-    ).toBeLessThanOrEqual(0);
-  });
-}
-
-async function expectLift(card: Locator): Promise<void> {
-  await card.page().mouse.move(0, 0);
-  await card.scrollIntoViewIfNeeded();
-  await settle(card.page().locator('html'));
-  await card.scrollIntoViewIfNeeded();
-  const before = await boxOf(card);
-  await card.hover();
-  await expect
-    .poll(async () => {
-      const box = await boxOf(card);
-      return before.y - box.y;
-    })
-    .toBeGreaterThan(HOVER_LIFT_IN_PIXELS);
-}

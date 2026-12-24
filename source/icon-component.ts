@@ -1,5 +1,1 @@
-import type { IconSize } from '#source/icon-size';
-
-export type IconComponent = (properties: IconProperties) => unknown;
-
-type IconProperties = { kind?: string; size?: IconSize };
+export type IconComponent = (properties: Record<string, unknown>) => unknown;

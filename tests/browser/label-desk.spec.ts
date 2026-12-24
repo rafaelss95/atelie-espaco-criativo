@@ -59,7 +59,7 @@ test('a name with marks of a page stays a text', async ({ page }) => {
 });
 
 for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`a long order stays on its labels at ${String(viewport.width)} pixels @safari`, async ({
+  test(`a long order stays on its labels at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -83,7 +83,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
 }
 
 for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`each size enlarges its things and goes back at ${String(viewport.width)} pixels @safari`, async ({
+  test(`each size enlarges its things and goes back at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -119,7 +119,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
   });
 }
 
-test('a phone on its side keeps the picture beside its sizes', async ({ page }) => {
+test('a phone on its side keeps the picture beside its sizes @no-tablet', async ({ page }) => {
   await page.setViewportSize(sidewaysPhoneViewport);
   await page.goto(KIT_PATH);
   const desk = await openDesk(page);
@@ -161,7 +161,7 @@ test('the keyboard keeps its place after the whole desk comes back', async ({ pa
 });
 
 for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`the desk says that it is illustrative at ${String(viewport.width)} pixels @safari`, async ({
+  test(`the desk says that it is illustrative at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);

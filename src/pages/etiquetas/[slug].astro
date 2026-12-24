@@ -1,13 +1,11 @@
 ---
-import Footer from '#components/Footer.astro';
-import Header from '#components/Header.astro';
 import SchoolLabelDetail from '#components/SchoolLabelDetail.astro';
-import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import { copy, schoolLabelPageTitle } from '#source/copy';
+import { schoolLabelPageTitle } from '#source/copy';
 import { schoolLabelPath } from '#source/school-label-path';
 import { activeSchoolLabels } from '#source/school-labels';
+import { siteUrl } from '#source/site-url';
 
 export async function getStaticPaths() {
   const labels = await activeSchoolLabels();
@@ -20,25 +18,11 @@ export async function getStaticPaths() {
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const canonical = new URL(
-  schoolLabelPath(label.slug),
-  copy.pages.home.canonical,
-).href;
 ---
 <ShopLayout
-  canonical={canonical}
-  clientScript={true}
+  canonical={siteUrl(schoolLabelPath(label.slug))}
   description={label.description}
-  robots={copy.pages.home.robots}
   title={schoolLabelPageTitle(label.name)}
 >
-  <a class="skip-link" href="#content">
-    {copy.text.skipToMainContent}
-  </a>
-  <Header />
-  <main id="content" tabindex="-1">
-    <SchoolLabelDetail label={label} />
-  </main>
-  <Footer />
-  <ToTopButton />
+  <SchoolLabelDetail label={label} />
 </ShopLayout>

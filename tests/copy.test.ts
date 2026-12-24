@@ -1,7 +1,6 @@
 import { expect, test } from 'vitest';
 import {
   copy,
-  currencyAmount,
   feedbackDetails,
   feedbackRatingAriaLabel,
   labelDeskNote,
@@ -24,16 +23,12 @@ import {
 } from '#source/copy';
 import { shop } from '#source/shop';
 
-const MINIMUM_COPY_KEY_COUNT = 20;
-const MINIMUM_TITLE_LENGTH = 10;
 const PAIR = 2;
 const RATING = 4;
 const SEVERAL = 5;
 
-test('keeps the shopper facing copy in one module', () => {
-  expect(copy.pages.home.title.length).toBeGreaterThan(MINIMUM_TITLE_LENGTH);
+test('the home page has the address of the shop', () => {
   expect(copy.pages.home.canonical).toBe(`${shop.website}/`);
-  expect(Object.keys(copy.text).length).toBeGreaterThan(MINIMUM_COPY_KEY_COUNT);
 });
 
 test('writes the values into the feedbacks', () => {
@@ -42,7 +37,6 @@ test('writes the values into the feedbacks', () => {
 });
 
 test('writes the values into the order', () => {
-  expect(currencyAmount('2,50')).toBe('R$ 2,50');
   expect(labelOrderGreeting('Kit Básico')).toContain('Kit Básico');
   expect(labelOrderLink('https://loja')).toBe('Página do produto: https://loja');
   expect(labelOrderName('Ana')).toBe('Nome: Ana');

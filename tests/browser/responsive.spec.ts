@@ -33,6 +33,7 @@ const phoneSizes = [
   { height: 844, width: 390 },
   { height: 932, width: 430 },
   { height: 1024, width: 768 },
+  { height: 1180, width: 820 },
 ];
 const picturedDesktop = { height: 900, width: 1440 };
 const picturedPhone = { height: 844, width: 390 };
@@ -155,9 +156,7 @@ function escapedPictures(area: Locator): Promise<string[]> {
 }
 
 async function fixedBoxes(page: Page): Promise<NamedBox[]> {
-  const fixed = page.locator(
-    '[data-layout="floating"], [data-part="footer"], [data-part="header"], [data-part="to-top"]',
-  );
+  const fixed = page.locator('[data-part="footer"], [data-part="header"], [data-part="to-top"]');
   const boxes: NamedBox[] = [];
   for (const locator of await fixed.filter({ visible: true }).all()) {
     boxes.push({ box: await boxOf(locator), name: String(locator) });

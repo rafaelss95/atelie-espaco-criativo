@@ -46,7 +46,7 @@ A button that places an order shines when it reaches the screen, on the home pag
 
 An FAQ item reacts to hover and keyboard focus.
 
-On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, and WhatsApp sit on the right in that order, centered vertically. The @ handle hides when the row needs the room. Those controls stay visible, do not wrap, and do not overlap.
+On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, Instagram, and WhatsApp sit on the right in that order, centered vertically. Those controls stay visible, do not wrap, and do not overlap.
 
 On a phone WhatsApp is an icon in the header. On a wider screen it is a button with words, and the links have the same room on both sides. No other WhatsApp button floats over the page.
 

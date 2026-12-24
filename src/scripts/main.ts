@@ -19,19 +19,13 @@ import { startProcess } from '#scripts/process';
 import { startRest } from '#scripts/rest';
 import { returnToPlace } from '#scripts/return';
 import { startReveal } from '#scripts/reveal';
-import { createPageState, pageElements } from '#scripts/state';
 import { startTheme } from '#scripts/theme';
 import { startPageTooltip } from '#scripts/tooltips';
 import { ownerAgeInYears } from '#source/shop';
 
-let bootedBody: HTMLElement | null = null;
 let session: AbortController | null = null;
 
 function bootPage(): void {
-  if (bootedBody === document.body) {
-    return;
-  }
-  bootedBody = document.body;
   session?.abort();
   session = new AbortController();
   startPage(session.signal);
@@ -43,10 +37,7 @@ async function fillFeedbacks(page: Page, settle: () => void): Promise<void> {
 }
 
 function startPage(signal: AbortSignal): void {
-  if (document.body.dataset.page !== 'true') {
-    return;
-  }
-  const page = { elements: pageElements(), signal, state: createPageState() };
+  const page = { signal, state: { isFaqMoving: false, isFooterHeld: false } };
   const year = findPart('year', HTMLElement);
   if (year != null) {
     year.textContent = String(new Date().getFullYear());
@@ -84,5 +75,4 @@ function startPage(signal: AbortSignal): void {
 }
 
 document.addEventListener('astro:after-swap', bootPage);
-document.addEventListener('astro:page-load', bootPage);
 bootPage();
