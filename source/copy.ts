@@ -63,7 +63,7 @@ export const copy = {
     faqNamesPerKitAnswer:
       'Cada kit é para uma criança, com um nome e um tema. Para irmãos, peça um kit para cada um.',
     faqNamesPerKitQuestion: 'Posso pôr dois nomes no mesmo kit?',
-    faqNavigationLabel: 'Dúvidas frequentes',
+    faqNavigationLabel: 'Dúvidas',
     faqOrderAnswer:
       'Escolha o kit ou a cartela avulsa, preencha o nome, a turma e o tema da criança e toque em Pedir no WhatsApp. A mensagem já vai pronta, com os dados e o preço.',
     faqOrderQuestion: 'Como faço o pedido?',
