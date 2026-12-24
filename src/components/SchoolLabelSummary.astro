@@ -17,9 +17,9 @@ const isDescribed =
     {label.name}
   </h1>
   <p class="school-label-summary-price">
-    <SchoolLabelOriginalPrice label={label} />
+    <SchoolLabelOriginalPrice label={label} />{' '}
     <strong class="school-label-summary-amount">
-      <Price amount={firstPrice(label)} part="chosen-price" />
+      <Price amount={firstPrice(label)} />
     </strong>
   </p>
   {hasMaterial && (
@@ -41,7 +41,7 @@ const isDescribed =
     gap: var(--space-6) var(--space-16);
 
     @media (--large-screen) {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, max-content) minmax(min-content, 1fr);
     }
 
     @media (--screen-from-60) {
@@ -86,6 +86,7 @@ const isDescribed =
       align-items: flex-end;
       flex-direction: column;
       grid-column: 2;
+      text-align: right;
     }
 
     @media (--medium-screen) {

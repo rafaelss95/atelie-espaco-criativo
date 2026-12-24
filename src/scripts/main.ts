@@ -1,6 +1,6 @@
 import type { Page } from '#scripts/state';
 import { startChildren } from '#scripts/children';
-import { startChosenPrice } from '#scripts/chosen-price';
+import { startChosenTotal } from '#scripts/chosen-total';
 import { findPart } from '#scripts/elements';
 import { startFaq } from '#scripts/faq';
 import { startFaqChildren } from '#scripts/faq-children';
@@ -60,7 +60,7 @@ function startPage(signal: AbortSignal): void {
     startChildren,
     startProcess,
     startOrderBar,
-    startChosenPrice,
+    startChosenTotal,
     startOrderLinks,
     startFloatingChat,
     startFloats,
