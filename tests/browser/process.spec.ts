@@ -25,6 +25,15 @@ test.describe('with motion', () => {
     expect(after.height).toBe(height);
   });
 
+  test('the texts of the steps show before the drawing starts', async ({ page }) => {
+    const steps = stepsOf(page);
+    await expect(steps).not.toHaveAttribute('data-playing');
+    for (const step of await steps.getByRole('listitem').all()) {
+      await expect(step.locator('[data-part="process-copy"]')).toHaveCSS('opacity', '1');
+      await expect(step.locator('[data-part="process-number"]')).toHaveCSS('opacity', '1');
+    }
+  });
+
   test('the steps pause out of the screen', async ({ page }) => {
     const steps = stepsOf(page);
     await steps.scrollIntoViewIfNeeded();

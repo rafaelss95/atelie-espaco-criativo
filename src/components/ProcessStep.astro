@@ -26,10 +26,14 @@ const {
   >
     <slot name="picture" />
   </div>
-  <span aria-hidden="true" class="process-step-number">
+  <span
+    aria-hidden="true"
+    class="process-step-number"
+    data-part="process-number"
+  >
     {position + 1}
   </span>
-  <div class="process-step-copy">
+  <div class="process-step-copy" data-part="process-copy">
     <h3 class="process-step-title">{title}</h3>
     <p>
       <slot />
@@ -62,11 +66,6 @@ const {
     @media (--small-screen) {
       font-size: var(--font-size-14);
     }
-
-    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-      animation: process-step-slide var(--duration-450) var(--step-delay)
-        var(--ease-out-soft) var(--scene-state) backwards;
-    }
   }
 
   .process-step-number {
@@ -93,7 +92,7 @@ const {
 
     @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
       animation: process-step-pop var(--duration-500) var(--step-delay)
-        var(--ease-bounce) var(--scene-state) backwards;
+        var(--ease-bounce) var(--scene-state);
     }
   }
 
@@ -136,10 +135,6 @@ const {
     grid-template-areas: 'picture number copy';
   }
 
-  .process-step:not([data-mirrored]) .process-step-copy {
-    --copy-shift: 1.125rem;
-  }
-
   .process-step:not([data-mirrored]) .process-step-picture {
     justify-self: end;
   }
@@ -149,7 +144,6 @@ const {
   }
 
   .process-step[data-mirrored] .process-step-copy {
-    --copy-shift: -1.125rem;
     justify-self: end;
     text-align: right;
   }
@@ -179,20 +173,8 @@ const {
   }
 
   @keyframes process-step-pop {
-    0% {
-      opacity: 0;
-      scale: 0.3;
-    }
-
     40% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes process-step-slide {
-    from {
-      opacity: 0;
-      translate: var(--copy-shift);
+      scale: 1.2;
     }
   }
 </style>
