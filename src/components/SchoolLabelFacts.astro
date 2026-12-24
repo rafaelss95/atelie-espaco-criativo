@@ -50,9 +50,7 @@ const sizes = label.items.flatMap(
         {label.materialUse != null && <span>{label.materialUse}</span>}
       </p>
     )}
-    <div class="school-label-facts-details">
-      <SchoolLabelItems label={label} />
-    </div>
+    {!isListed && <SchoolLabelItems label={label} />}
   </div>
 </div>
 <style>
@@ -60,15 +58,8 @@ const sizes = label.items.flatMap(
     min-width: 0;
   }
 
-  .school-label-facts-body {
-    @media (--screen-up-to-60) {
-      background: var(--color-surface);
-      border-radius: 0 0 var(--radius-16) var(--radius-16);
-    }
-  }
-
   .school-label-facts-heading {
-    color: var(--facts-heading-color, var(--color-heading));
+    color: var(--color-heading);
     display: block;
     font-family: var(--font-display);
     font-size: min(4.8vw, var(--font-size-26));
@@ -81,44 +72,22 @@ const sizes = label.items.flatMap(
     display: grid;
     font-size: var(--font-size-14);
     line-height: var(--line-height-snug);
-
-    @media (--screen-up-to-60) {
-      padding: 0 var(--space-16);
-    }
   }
 
   .school-label-facts-sizes {
     display: grid;
     gap: var(--choice-gap);
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    @media (--screen-up-to-60) {
-      padding: 0 var(--space-16);
-    }
   }
 
   .school-label-facts-top {
     padding: var(--facts-top-padding, var(--space-10) var(--space-12));
   }
 
-  .school-label-facts:not([data-plain]) {
-    @media (--screen-up-to-60) {
-      border: 0.125rem solid var(--color-border);
-      border-radius: var(--radius-18);
-      order: 3;
-    }
-  }
-
-  .school-label-facts:not([data-plain], [data-listed]) {
-    @media (--screen-up-to-60) {
-      --facts-heading-color: var(--label-tone-ink);
-      background: var(--label-tone);
-    }
-  }
-
   .school-label-facts[data-listed] {
+    --facts-top-padding: 0;
+
     @media (--screen-from-60) {
-      --facts-top-padding: 0;
       border-bottom: 0.0625rem solid var(--color-border);
       justify-self: center;
       padding: 0 0 var(--space-14);
@@ -126,8 +95,13 @@ const sizes = label.items.flatMap(
     }
 
     @media (--screen-up-to-60) {
-      --facts-top-padding: var(--space-14) var(--space-16) 0;
       background: var(--color-surface);
+      border-radius: var(--radius-18) var(--radius-18) 0 0;
+      box-shadow:
+        inset 0.125rem 0.125rem var(--color-border),
+        inset -0.125rem 0 var(--color-border);
+      grid-area: facts;
+      padding: var(--space-14) var(--space-16) 0;
     }
   }
 
@@ -139,14 +113,9 @@ const sizes = label.items.flatMap(
     }
 
     @media (--screen-up-to-60) {
+      border-bottom: 0.0625rem solid var(--color-border);
       gap: var(--space-12);
-      padding: 0 0 var(--space-4);
-    }
-  }
-
-  .school-label-facts[data-listed] .school-label-facts-details {
-    @media (--screen-from-60) {
-      display: none;
+      padding: 0 0 var(--space-16);
     }
   }
 

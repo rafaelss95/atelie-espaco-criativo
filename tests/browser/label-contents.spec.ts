@@ -13,9 +13,9 @@ const partsUnderPicture = {
 for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
   test(`the page of ${slug} draws every keychain that comes as a gift`, async ({ page }) => {
     await page.goto(`/etiquetas/${slug}`);
-    const facts = page.locator('[data-part="school-label-facts"]');
-    await expect(facts).toBeVisible();
-    await expect(facts.locator('[data-part="label-gifts"] img')).toHaveCount(giftCount);
+    const contents = page.locator('[data-part="label-contents"]');
+    await expect(contents).toBeVisible();
+    await expect(contents.locator('[data-part="label-gifts"] img')).toHaveCount(giftCount);
   });
 }
 
@@ -54,16 +54,28 @@ test('the squares of the page run behind the text under the picture on a wide sc
   }
 });
 
-test('the name and the price stay between the picture and the contents on a phone', async ({
+for (const slug of ['cartela-avulsa', 'chaveiro', 'colecao-aluninhos', 'kit-basico']) {
+  test(`the name and the price of ${slug} come before its picture on a phone`, async ({ page }) => {
+    await page.setViewportSize(phoneViewport);
+    await page.goto(`/etiquetas/${slug}`);
+    const form = await boxOf(page.locator('[data-part="label-form"]'));
+    const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
+    const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
+    expect(picture.y).toBeGreaterThan(summary.y + summary.height);
+    expect(form.y).toBeGreaterThan(picture.y + picture.height);
+  });
+}
+
+test('the contents and the order of a kit share a card after the picture on a phone', async ({
   page,
 }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto('/etiquetas/kit-basico');
+  const contents = await boxOf(page.locator('[data-part="label-contents"]'));
   const facts = await boxOf(page.locator('[data-part="school-label-facts"]'));
-  const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
-  const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
-  expect(summary.y).toBeGreaterThan(picture.y + picture.height);
-  expect(facts.y).toBeGreaterThan(summary.y + summary.height);
+  const form = await boxOf(page.locator('[data-part="label-form"]'));
+  expect(facts.y).toBeGreaterThan(contents.y + contents.height);
+  expect(form.y).toBeCloseTo(facts.y + facts.height, 0);
 });
 
 for (const slug of ['cartela-avulsa-mista', 'kit-basico']) {

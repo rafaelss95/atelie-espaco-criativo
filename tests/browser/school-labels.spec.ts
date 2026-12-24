@@ -12,7 +12,11 @@ import {
 import { pickupSentence } from '#source/shop';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { reachableLink } from '#tests/browser/helpers/navigation';
-import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
+import {
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+} from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';

@@ -96,9 +96,9 @@ const { label } = Astro.props as Properties;
 
     @media (--screen-up-to-60) {
       background: var(--color-surface);
-      border-radius: var(--radius-18);
-      box-shadow: inset 0 0 0 0.125rem var(--color-border);
-      order: 4;
+      border-radius: var(--form-radius, var(--radius-18));
+      box-shadow: var(--form-edges, inset 0 0 0 0.125rem var(--color-border));
+      grid-area: form;
     }
   }
 
