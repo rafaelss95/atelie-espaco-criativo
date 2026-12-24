@@ -1,10 +1,15 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
-import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
-import { phoneViewport } from '#tests/browser/helpers/viewports';
+import { copy, labelExtraPrice } from '#source/copy';
+import { boxesOf, boxOf, overlaps } from '#tests/browser/helpers/boxes';
+import {
+  desktopViewport,
+  largePhoneViewport,
+  phoneViewport,
+  tabletViewport,
+} from '#tests/browser/helpers/viewports';
 
-const HAND_ROOM_IN_PIXELS = 30;
+const JUMP_TIME = 1700;
 const MOVED = /transform/v;
 const PAGE_PATH = '/etiquetas/adesivo-de-vinil';
 const POLL_TIME = 50;
@@ -20,23 +25,16 @@ test('the children look around and blink before a tap @safari', async ({ page })
 
 test('each child waves a hand to greet a person', async ({ page }) => {
   await openExtra(page);
-  await expect(partOf(girlOf(page), 'left-arm')).toHaveAttribute('style', MOVED);
-  await expect(partOf(boyOf(page), 'right-arm')).toHaveAttribute('style', MOVED);
+  for (const child of await childrenOf(page).all()) {
+    await expect(partOf(child, 'arm')).toHaveAttribute('style', MOVED);
+  }
 });
 
-test('the girl throws both hands up when the extra is picked', async ({ page }) => {
+test('each child waves a hand in the air when the extra is picked', async ({ page }) => {
   await pickExtra(page);
-  const eyes = girlOf(page).locator('[data-pose="eyes"] [data-eye="left"]');
-  await Promise.all(
-    ['left-arm', 'right-arm'].map(async (pose) => {
-      const arm = partOf(girlOf(page), pose);
-      await expect
-        .poll(async () => (await middleOf(arm)) - (await middleOf(eyes)), {
-          intervals: [POLL_TIME],
-        })
-        .toBeLessThan(HAND_ROOM_IN_PIXELS);
-    }),
-  );
+  await expect
+    .poll(() => childrenOf(page).evaluateAll(areWavingInTheAir), { intervals: [POLL_TIME] })
+    .toBe(true);
 });
 
 test('the children jump when the extra is picked and land in their places @safari', async ({
@@ -50,6 +48,28 @@ test('the children jump when the extra is picked and land in their places @safar
   }
 });
 
+for (const viewport of [desktopViewport, tabletViewport, largePhoneViewport, phoneViewport]) {
+  test(`a jump keeps the children off the words at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/etiquetas/kit-basico');
+    const extra = page.locator('[data-part="label-extra"]');
+    await extra.scrollIntoViewIfNeeded();
+    await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).press('Space');
+    const rises = await childrenOf(page).evaluateAll(highestRises, JUMP_TIME);
+    const places = await boxesOf(childrenOf(page).locator('[data-pose="jump"]'));
+    for (const words of [labelExtraPrice('R$ 28,00'), copy.text.labelExtraDetail]) {
+      const text = await boxOf(extra.getByText(words));
+      for (const [index, place] of places.entries()) {
+        const rise = rises[index] ?? 0;
+        expect(rise).toBeGreaterThan(0);
+        expect(overlaps(place, { ...text, height: text.height + rise }), words).toBe(false);
+      }
+    }
+  });
+}
+
 test('the children stand still for a person who asks for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await pickExtra(page);
@@ -58,16 +78,18 @@ test('the children stand still for a person who asks for less motion', async ({ 
   }
 });
 
-function boyOf(page: Page): Locator {
-  return page.locator('[data-part="label-students"] > [data-child="boy"]');
+function areWavingInTheAir(children: ReadonlyArray<Element>): boolean {
+  return children.every((child) =>
+    ['arm', 'jump'].every((pose) =>
+      [...child.querySelectorAll(`[data-pose="${pose}"]`)].some(
+        (part) => part.getAnimations().length > 0,
+      ),
+    ),
+  );
 }
 
 function childrenOf(page: Page): Locator {
   return page.locator('[data-part="label-students"] > [data-part="school-child"]');
-}
-
-function girlOf(page: Page): Locator {
-  return page.locator('[data-part="label-students"] > [data-child="girl"]');
 }
 
 function movingPoses(child: Element): string[] {
@@ -88,9 +110,27 @@ async function pickExtra(page: Page): Promise<void> {
   await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).check();
 }
 
-async function middleOf(part: Locator): Promise<number> {
-  const { top } = centerOf(await boxOf(part));
-  return top;
+function highestRises(children: ReadonlyArray<Element>, duration: number): Promise<number[]> {
+  const start = performance.now();
+  const jumps = children.flatMap((child) =>
+    Array.from(child.querySelectorAll('[data-pose="jump"]'), (part) => ({
+      highest: part.getBoundingClientRect().top,
+      part,
+    })),
+  );
+  const { promise, resolve } = Promise.withResolvers<number[]>();
+  const look = (time: number): void => {
+    for (const jump of jumps) {
+      jump.highest = Math.min(jump.highest, jump.part.getBoundingClientRect().top);
+    }
+    if (time - start < duration) {
+      requestAnimationFrame(look);
+    } else {
+      resolve(jumps.map(({ highest, part }) => part.getBoundingClientRect().top - highest));
+    }
+  };
+  requestAnimationFrame(look);
+  return promise;
 }
 
 function partOf(child: Locator, pose: string): Locator {
