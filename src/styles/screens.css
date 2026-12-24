@@ -1,4 +1,5 @@
 @custom-media --beyond-upright-phone (width > 45rem), (orientation: landscape);
+@custom-media --beyond-upright-tablet (width > 60rem), (orientation: landscape);
 @custom-media --large-screen (width >= 80rem);
 @custom-media --medium-screen (width < 80rem);
 @custom-media --screen-20-to-45 (width > 20rem) and (width <= 45rem);
@@ -12,3 +13,4 @@
 @custom-media --screen-up-to-60 (width <= 60rem);
 @custom-media --small-screen (width <= 45rem);
 @custom-media --upright-phone (width <= 45rem) and (orientation: portrait);
+@custom-media --upright-tablet (width <= 60rem) and (orientation: portrait);

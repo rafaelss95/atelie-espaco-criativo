@@ -80,13 +80,13 @@ test('the sizes go from the small one to the large one', async ({ page }) => {
   await expect(group.getByRole('radio').first()).toBeChecked();
 });
 
-test('the sizes of the loose sheet open their comparison', async ({ page }) => {
+test('the sizes of the loose sheet open the desk', async ({ page }) => {
   await page.goto(SHEET_PATH);
   await page
     .getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel })
-    .getByRole('button', { name: copy.text.labelSizesLink })
+    .getByRole('button', { name: copy.text.labelUsesLink })
     .click();
-  await expect(page.getByRole('dialog', { name: copy.text.labelSizesLink })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: copy.text.labelUsesLink })).toBeVisible();
 });
 
 test('the loose sheet asks for its material before its size', async ({ page }) => {
@@ -120,9 +120,9 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
     const group = page.getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel });
     const check = await boxOf(group.locator('[data-part="choice-check"]').first());
     const nextFace = await boxOf(group.locator('[data-part="choice-face"]').nth(1));
-    const guide = await boxOf(group.getByText(copy.text.labelSizesLink, { exact: true }).first());
+    const link = await boxOf(group.getByText(copy.text.labelUsesLink, { exact: true }).first());
     expect(nextFace.x - check.x - check.width).toBeGreaterThanOrEqual(CLEAR_SPACE_IN_PIXELS);
-    expect(check.y - guide.y - guide.height).toBeGreaterThanOrEqual(CLEAR_SPACE_IN_PIXELS);
+    expect(check.y - link.y - link.height).toBeGreaterThanOrEqual(CLEAR_SPACE_IN_PIXELS);
   });
 }
 

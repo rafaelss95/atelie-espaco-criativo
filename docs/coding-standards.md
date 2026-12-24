@@ -30,6 +30,8 @@ Serve `public/favicon.ico`.
 
 Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the text, the look, and the place, so the note sits in the lower right corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.
 
+The desk of a kit or of a sheet shows each size on real supplies, in one drawn picture with no name on its labels. `source/desk-labels.ts` holds the place of each label in the picture, and the page writes the name and the class of the order there. A new picture of the desk needs new places. The words of the empty fields stand in for an order with no name.
+
 An enlarged picture fills a phone held upright. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
 
 The squares behind the pages belong to the body and stay still.

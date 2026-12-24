@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import largeSupplies from '#assets/supplies/large.webp';
 import mediumSupplies from '#assets/supplies/medium.webp';
 import smallSupplies from '#assets/supplies/small.webp';
+import LabelMark from '#components/LabelMark.astro';
 import { labelSizes } from '#source/label-sizes';
 
 const suppliesByName = {
@@ -38,9 +39,9 @@ const stickerSizeByName = {
             src={picture}
             widths={[174, 276, 348, 552]}
           />
-          <strong class="label-sizes-corner label-sizes-mark" data-mark={mark}>
-            {mark}
-          </strong>
+          <div class="label-sizes-corner">
+            <LabelMark mark={mark} />
+          </div>
         </div>
       ))}
     </div>
@@ -49,9 +50,7 @@ const stickerSizeByName = {
         <li class="label-sizes-item">
           <p class="label-sizes-text">
             <strong class="label-sizes-measure" data-part="label-size-measure">
-              <span class="label-sizes-mark" data-mark={mark}>
-                {mark}
-              </span>
+              <LabelMark mark={mark} />
               {measure}
             </strong>
             {use}
@@ -108,40 +107,10 @@ const stickerSizeByName = {
   }
 
   .label-sizes-list {
-    --supply-height: min((95.5cqw - 7.4rem) / 2.42, var(--supply-limit, 8rem));
+    --supply-height: min((95.5cqw - 7.4rem) / 2.42, 8rem);
     display: grid;
     gap: var(--space-20);
     line-height: var(--line-height-snug);
-  }
-
-  .label-sizes-mark {
-    align-items: center;
-    background: var(--label-tone);
-    border: 0.1875rem solid var(--color-fixed-white);
-    border-radius: 50%;
-    box-shadow: var(--shadow-small);
-    color: var(--label-tone-ink);
-    display: flex;
-    flex: none;
-    font-family: var(--font-display);
-    font-size: var(--font-size-16);
-    font-weight: var(--font-weight-display);
-    height: 2rem;
-    justify-content: center;
-    line-height: var(--line-height-flat);
-    width: 2rem;
-  }
-
-  .label-sizes-mark[data-mark='G'] {
-    --label-tone: var(--label-tone-yellow);
-  }
-
-  .label-sizes-mark[data-mark='M'] {
-    --label-tone: var(--label-tone-teal);
-  }
-
-  .label-sizes-mark[data-mark='P'] {
-    --label-tone: var(--label-tone-pink);
   }
 
   .label-sizes-measure {
@@ -164,7 +133,7 @@ const stickerSizeByName = {
   }
 
   .label-sizes-pile {
-    --label-centimeter: min(100cqw / 15.6, var(--centimeter-limit, 2.15rem));
+    --label-centimeter: min(100cqw / 15.6, 2.15rem);
     height: calc(7 * var(--label-centimeter));
     margin-inline: auto;
     position: relative;

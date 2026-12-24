@@ -246,7 +246,7 @@ for (const slug of ['cartela-avulsa-mista', 'kit-basico']) {
     await page.goto(`/etiquetas/${slug}`);
     const facts = page.locator('[data-part="school-label-facts"]');
     await expect(facts.getByText('Conteúdo', { exact: true })).toBeVisible();
-    await expect(facts.getByRole('button', { name: copy.text.labelSizesLink })).toBeVisible();
+    await expect(facts.getByRole('button', { name: copy.text.labelUsesLink })).toBeVisible();
   });
 }
 

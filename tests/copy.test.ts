@@ -3,6 +3,7 @@ import {
   copy,
   feedbackDetails,
   feedbackRatingAriaLabel,
+  labelDeskNote,
   labelExtraPrice,
   labelOrderExtra,
   labelOrderGreeting,
@@ -46,6 +47,13 @@ test('writes the extra into the pages and the order', () => {
   expect(labelExtraPrice('R$ 28,00')).toBe('+ R$ 28,00');
   expect(labelOrderExtra('Aluninho')).toBe('Adicional: Aluninho');
   expect(labelOrderTotal('R$ 43,00')).toBe('Total: R$ 43,00');
+});
+
+test('tells that the art on the desk is an example', () => {
+  expect(labelDeskNote('')).toBe(
+    'Esta arte é só um exemplo. A sua vem com o tema que você pedir, e você aprova antes.',
+  );
+  expect(labelDeskNote('Coala')).toContain('A sua vem com o tema "Coala"');
 });
 
 test('names the details of a school label', () => {
