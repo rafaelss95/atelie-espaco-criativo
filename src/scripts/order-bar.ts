@@ -26,7 +26,7 @@ export function startOrderBar({ signal }: Page): void {
   );
   const sizeObserver = new ResizeObserver(keepRoom);
   formObserver.observe(form);
-  sizeObserver.observe(bar);
+  sizeObserver.observe(bar, { box: 'border-box' });
   signal.addEventListener('abort', () => {
     formObserver.unobserve(form);
     sizeObserver.unobserve(bar);

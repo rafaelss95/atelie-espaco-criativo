@@ -55,7 +55,7 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
       bottom: 1.5rem;
       box-shadow: var(--shadow-large);
       padding: var(--space-16) var(--space-20);
-      right: 1.5rem;
+      right: max(1.5rem, env(safe-area-inset-right));
       width: 22rem;
     }
 
@@ -65,7 +65,13 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
       bottom: 0;
       left: 0;
       padding: var(--space-6) var(--space-12)
-        calc(var(--space-6) + env(safe-area-inset-bottom));
+        calc(
+          var(--space-6) +
+            max(
+              0rem,
+              env(safe-area-inset-bottom) - var(--order-bar-height, 0rem)
+            )
+        );
       right: 0;
       translate: 0 calc(-1 * var(--order-bar-height, 0rem));
     }

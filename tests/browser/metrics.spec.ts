@@ -10,6 +10,7 @@ import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
 import { METRICS_ADDRESS } from '#tests/browser/helpers/metrics-site';
 import { recorderText, visitorOptions, watchMetrics } from '#tests/browser/helpers/metrics-visit';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { HOME_BAR_IN_PIXELS, keepEdgesFree } from '#tests/browser/helpers/screen-edges';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { ThemeName } from '#tests/browser/helpers/themes';
 import {
@@ -29,6 +30,7 @@ const KIT_SLUG = 'kit-basico';
 const LEGAL_LINE_COUNT = 2;
 const OPENED_PAGE_COUNT = 2;
 const RECORDING_TIMEOUT_IN_MILLISECONDS = 20_000;
+const RISING_HOME_BAR_IN_PIXELS = 20;
 const recorderHosts = new Set(['us-assets.i.posthog.com', 'us.i.posthog.com']);
 
 test.use({ ...visitorOptions, baseURL: METRICS_ADDRESS });
@@ -52,6 +54,21 @@ test('the notice stands on the order bar of a phone', async ({ page }) => {
   const barBox = await boxOf(bar);
   expect(await endOf(notice)).toBe(barBox.y);
   await bar.click();
+});
+
+test('the notice follows the order bar above the home bar of an iPhone', async ({ page }) => {
+  await keepEdgesFree(page, { bottom: RISING_HOME_BAR_IN_PIXELS });
+  const { bar, notice } = await openKitOnPhone(page);
+  const { height } = await boxOf(notice);
+  await keepEdgesFree(page, { bottom: HOME_BAR_IN_PIXELS });
+  await expect
+    .poll(async () => {
+      const barBox = await boxOf(bar);
+      return Math.abs((await endOf(notice)) - barBox.y);
+    })
+    .toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  const { height: heightOnBar } = await boxOf(notice);
+  expect(heightOnBar).toBe(height);
 });
 
 test('the notice goes back to the foot when the order bar leaves', async ({ page }) => {

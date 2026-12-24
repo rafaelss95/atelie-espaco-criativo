@@ -58,11 +58,12 @@ const hasLinks = hasPrivacyLink || isPreview;
     z-index: var(--layer-footer);
 
     @media (--screen-from-45) {
-      padding: 0 var(--page-gutter);
+      padding: 0 var(--page-gutter) env(safe-area-inset-bottom);
     }
 
     @media (--small-screen) {
-      padding: var(--space-6) var(--space-12);
+      padding: var(--space-6) var(--space-12)
+        calc(var(--space-6) + env(safe-area-inset-bottom));
     }
 
     @media (prefers-reduced-motion: no-preference) {
