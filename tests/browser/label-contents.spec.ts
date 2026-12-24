@@ -14,6 +14,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const CARD_BORDERS_IN_PIXELS = 4;
+const EDGE_IN_PIXELS = 2;
 const WIDEST_GIFT_GAP_IN_PIXELS = 48;
 const giftsBySlug = { chaveiro: 0, 'kit-completo': 2, 'kit-maternal': 1 };
 const kitSlugs = ['kit-maternal', 'kit-basico', 'kit-ideal', 'kit-completo'];
@@ -61,6 +62,17 @@ test('the squares of the page run behind the notice of a sheet on a wide screen'
       await expect(part).toHaveCSS('background-color', TRANSPARENT);
     }
   }
+});
+
+test('the pages of the two sheets are equally tall on a wide screen', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  const heights: number[] = [];
+  for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista']) {
+    await page.goto(`/etiquetas/${slug}`);
+    const { height } = await boxOf(page.locator('[data-part="label-contents"]'));
+    heights.push(height);
+  }
+  expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
 test('what comes under the picture shares its card on a wide screen', async ({ page }) => {

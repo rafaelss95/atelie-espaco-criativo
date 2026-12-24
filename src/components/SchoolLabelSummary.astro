@@ -1,9 +1,14 @@
 ---
+import FormerPrice from '#components/FormerPrice.astro';
 import Price from '#components/Price.astro';
-import SchoolLabelOriginalPrice from '#components/SchoolLabelOriginalPrice.astro';
 import type { SchoolLabel } from '#source/school-labels';
+import { copy } from '#source/copy';
 import { SchoolLabelCategory } from '#source/school-label-category';
-import { firstPrice } from '#source/school-label-price';
+import {
+  firstPrice,
+  hasPricedChoice,
+  schoolLabelOriginalPrice,
+} from '#source/school-label-price';
 
 type Properties = { label: SchoolLabel };
 
@@ -11,13 +16,26 @@ const { label } = Astro.props as Properties;
 const hasMaterial = label.material != null;
 const isDescribed =
   !hasMaterial && label.category !== SchoolLabelCategory.SHEET;
+const isStartingPrice = hasPricedChoice(label.options);
+const originalPrice = schoolLabelOriginalPrice(label);
 ---
 <div class="school-label-summary" data-part="school-label-summary">
   <h1 class="school-label-summary-title" data-part="label-title">
     {label.name}
   </h1>
   <p class="school-label-summary-price">
-    <SchoolLabelOriginalPrice label={label} />{' '}
+    {(isStartingPrice || originalPrice != null) && (
+      <span class="school-label-summary-lead">
+        {originalPrice == null ? (
+          copy.text.startingPriceLabel
+        ) : (
+          <FormerPrice
+            amount={originalPrice}
+            isStartingPrice={isStartingPrice}
+          />
+        )}
+      </span>
+    )}{' '}
     <strong class="school-label-summary-amount">
       <Price amount={firstPrice(label)} />
     </strong>
@@ -41,7 +59,7 @@ const isDescribed =
     gap: var(--space-6) var(--space-16);
 
     @media (--large-screen) {
-      grid-template-columns: minmax(0, max-content) minmax(min-content, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
     }
 
     @media (--screen-from-60) {
@@ -63,6 +81,7 @@ const isDescribed =
   .school-label-summary-amount {
     font-size: clamp(1.5rem, 7vw, 2.125rem);
     font-weight: 900;
+    grid-column: 2;
     line-height: var(--line-height-flat);
   }
 
@@ -73,24 +92,33 @@ const isDescribed =
     text-wrap: balance;
   }
 
+  .school-label-summary-lead {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: end;
+  }
+
   .school-label-summary-material {
     color: var(--color-text);
     display: block;
   }
 
   .school-label-summary-price {
-    display: flex;
     gap: var(--space-4) var(--space-8);
 
     @media (--large-screen) {
       align-items: flex-end;
+      display: var(--summary-price-display, flex);
       flex-direction: column;
       grid-column: 2;
-      text-align: right;
     }
 
     @media (--medium-screen) {
       align-items: baseline;
+      display: flex;
       flex-wrap: wrap;
     }
   }
@@ -102,12 +130,23 @@ const isDescribed =
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
     overflow-wrap: break-word;
+
+    @media (--large-screen) {
+      grid-row: var(--summary-title-row, auto);
+    }
   }
 
   .school-label-summary:has(.school-label-summary-detail)
     .school-label-summary-price {
     @media (--large-screen) {
       grid-row: 1 / span 2;
+    }
+  }
+
+  .school-label-summary:not(:has(.school-label-summary-detail)) {
+    @media (--large-screen) {
+      --summary-price-display: contents;
+      --summary-title-row: 2;
     }
   }
 </style>
