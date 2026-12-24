@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { PRIVACY_PATH } from '#source/privacy-topics';
+import { PRIVACY_PATH } from '#source/privacy-path';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';

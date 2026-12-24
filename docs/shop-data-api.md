@@ -6,7 +6,7 @@ Cloudflare D1 stores the customer feedback and the school labels.
 
 A preview replaces the product and the text of each card with the samples of `source/sample-feedbacks.ts`, and the build of `main` leaves them out. Delete that file when the feedback of the labels is in a migration.
 
-`GET /sitemap.xml` lists the home page and the address of each active label. While the `school_labels` table does not exist in the database, it lists only the home page.
+`GET /sitemap.xml` lists the home page, the address of each active label, and the privacy policy. While the `school_labels` table does not exist in the database, it lists only the home page and the privacy policy.
 
 The pages of the labels do not wait for the API. The build reads them from the migrations.
 
