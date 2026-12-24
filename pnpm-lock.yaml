@@ -22,8 +22,8 @@ importers:
         specifier: 1.66.0
         version: 1.66.0
       '@rafaelss95/toolkit':
-        specifier: github:rafaelss95/toolkit#8811dd3316f9ced4ff7f6b4167f0b54cb44e4ed9
-        version: https://codeload.github.com/rafaelss95/toolkit/tar.gz/8811dd3316f9ced4ff7f6b4167f0b54cb44e4ed9(@astrojs/check@0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.2))(prettier@3.10.2)(typescript@5.9.3))(@clack/prompts@1.9.0)(@playwright/test@1.66.0)(lighthouse@13.8.0)
+        specifier: github:rafaelss95/toolkit#b4e86298b64e4d129fd22411b75cd8509ba93db1
+        version: https://codeload.github.com/rafaelss95/toolkit/tar.gz/b4e86298b64e4d129fd22411b75cd8509ba93db1(@astrojs/check@0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.2))(prettier@3.10.2)(typescript@5.9.3))(@clack/prompts@1.9.0)(@playwright/test@1.66.0)(lighthouse@13.8.0)
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
@@ -1490,8 +1490,8 @@ packages:
       yauzl:
         optional: true
 
-  '@rafaelss95/toolkit@https://codeload.github.com/rafaelss95/toolkit/tar.gz/8811dd3316f9ced4ff7f6b4167f0b54cb44e4ed9':
-    resolution: {tarball: https://codeload.github.com/rafaelss95/toolkit/tar.gz/8811dd3316f9ced4ff7f6b4167f0b54cb44e4ed9}
+  '@rafaelss95/toolkit@https://codeload.github.com/rafaelss95/toolkit/tar.gz/b4e86298b64e4d129fd22411b75cd8509ba93db1':
+    resolution: {tarball: https://codeload.github.com/rafaelss95/toolkit/tar.gz/b4e86298b64e4d129fd22411b75cd8509ba93db1}
     version: 0.1.0
     engines: {node: '>=22.23.5 <23'}
     hasBin: true
@@ -4775,7 +4775,7 @@ snapshots:
       modern-tar: 0.8.7
       yargs: 18.2.1
 
-  '@rafaelss95/toolkit@https://codeload.github.com/rafaelss95/toolkit/tar.gz/8811dd3316f9ced4ff7f6b4167f0b54cb44e4ed9(@astrojs/check@0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.2))(prettier@3.10.2)(typescript@5.9.3))(@clack/prompts@1.9.0)(@playwright/test@1.66.0)(lighthouse@13.8.0)':
+  '@rafaelss95/toolkit@https://codeload.github.com/rafaelss95/toolkit/tar.gz/b4e86298b64e4d129fd22411b75cd8509ba93db1(@astrojs/check@0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.2))(prettier@3.10.2)(typescript@5.9.3))(@clack/prompts@1.9.0)(@playwright/test@1.66.0)(lighthouse@13.8.0)':
     dependencies:
       '@astrojs/compiler-rs': 0.5.3
       axe-core: 4.14.1
