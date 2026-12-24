@@ -1,20 +1,21 @@
 ---
 import FeedbackCard from '#components/FeedbackCard.astro';
+import FeedbackIcon from '#components/FeedbackIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import type { IconComponent } from '#source/icon-component';
-import { emptyFeedback } from '#source/feedback-repository';
+import { copy } from '#source/copy';
 import { sampleFeedbacks } from '#source/sample-feedbacks';
 
-type Properties = { heading: string; icon: IconComponent; label: string };
-
-const { heading, icon, label } = Astro.props as Properties;
 const samples = sampleFeedbacks(process.env.WORKERS_CI_BRANCH);
 ---
 <Section id="feedbacks">
-  <SectionHeading heading={heading} icon={icon} label={label} />
+  <SectionHeading
+    heading={copy.text.feedbacksSectionHeading}
+    icon={FeedbackIcon}
+    label={copy.text.feedbacksLabel}
+  />
   <div
-    aria-label={heading}
+    aria-label={copy.text.feedbacksSectionHeading}
     class="feedback-section-carousel"
     data-part="feedback-carousel"
     data-samples={samples.length > 0 ? JSON.stringify(samples) : undefined}
@@ -24,7 +25,7 @@ const samples = sampleFeedbacks(process.env.WORKERS_CI_BRANCH);
     <div class="feedback-section-track" data-part="feedback-track"></div>
   </div>
   <template data-part="feedback-card-template">
-    <FeedbackCard feedback={emptyFeedback} />
+    <FeedbackCard />
   </template>
 </Section>
 <style>

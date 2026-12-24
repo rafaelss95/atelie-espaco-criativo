@@ -9,7 +9,6 @@ import { copy } from '#source/copy';
 import { SchoolChildName } from '#source/school-child-name';
 import { pickupSentence } from '#source/shop';
 import { whatsappSiteQuestionHref } from '#source/whatsapp-href';
-import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type';
 
 const questions = [
   {
@@ -65,7 +64,6 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
       <WhatsAppButton
         href={whatsappSiteQuestionHref()}
         label={copy.text.faqAskLabel}
-        layout={WhatsAppButtonLayoutType.EXPANDED}
         partId="faq-whatsapp"
       />
     </div>

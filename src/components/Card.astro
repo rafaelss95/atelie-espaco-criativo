@@ -1,14 +1,13 @@
 ---
 import type { CardVariant } from '#source/card';
 
-type CardProperties = { ariaLabel?: string; variant: CardVariant };
+type CardProperties = { variant: CardVariant };
 
-const { ariaLabel, variant } = Astro.props as CardProperties;
-const Tag = ariaLabel == null ? 'article' : 'section';
+const { variant } = Astro.props as CardProperties;
 ---
-<Tag aria-label={ariaLabel} class="card float" data-variant={variant}>
+<article class="card float" data-variant={variant}>
   <slot />
-</Tag>
+</article>
 <style>
   .card {
     border-radius: var(--radius-card);

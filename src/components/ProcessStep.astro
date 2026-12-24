@@ -1,24 +1,11 @@
 ---
 import { toneAt } from '#source/school-label-tone';
 
-type ProcessStepProperties = {
-  isMirrored?: boolean;
-  position: number;
-  title: string;
-};
+type ProcessStepProperties = { position: number; title: string };
 
-const {
-  isMirrored = false,
-  position,
-  title,
-} = Astro.props as ProcessStepProperties;
+const { position, title } = Astro.props as ProcessStepProperties;
 ---
-<li
-  class="process-step"
-  data-mirrored={isMirrored ? '' : undefined}
-  data-part="process-step"
-  data-tone={toneAt(position)}
->
+<li class="process-step" data-tone={toneAt(position)}>
   <div
     aria-hidden="true"
     class="process-step-picture"
@@ -130,25 +117,25 @@ const {
     }
   }
 
-  .process-step:not([data-mirrored]) {
-    grid-template-areas: 'picture number copy';
-  }
-
-  .process-step:not([data-mirrored]) .process-step-picture {
-    justify-self: end;
-  }
-
-  .process-step[data-mirrored] {
+  .process-step:nth-child(even) {
     grid-template-areas: 'copy number picture';
   }
 
-  .process-step[data-mirrored] .process-step-copy {
+  .process-step:nth-child(even) .process-step-copy {
     justify-self: end;
     text-align: right;
   }
 
-  .process-step[data-mirrored] .process-step-picture {
+  .process-step:nth-child(even) .process-step-picture {
     justify-self: start;
+  }
+
+  .process-step:nth-child(odd) {
+    grid-template-areas: 'picture number copy';
+  }
+
+  .process-step:nth-child(odd) .process-step-picture {
+    justify-self: end;
   }
 
   .process-step[data-tone='green'] {

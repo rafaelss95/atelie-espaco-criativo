@@ -9,7 +9,6 @@ import SchoolLabelItems from '#components/SchoolLabelItems.astro';
 import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
 import SheetNotice from '#components/SheetNotice.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import { copy } from '#source/copy';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { comesInOneSize, stickerCount } from '#source/school-label-count';
 
@@ -26,7 +25,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   data-part="label-detail"
   data-slug={label.slug}
 >
-  <BackLink href="/" label={copy.text.homeLinkLabel} />
+  <BackLink />
   <div
     class="school-label-detail-layout"
     data-category={label.category}

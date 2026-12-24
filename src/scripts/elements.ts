@@ -1,3 +1,5 @@
+export const WHATSAPP_LINK_SELECTOR = 'a[href^="https://wa.me/"]';
+
 export function cloneTemplate<T extends Element>(name: string, kind: ElementKind<T>): T | null {
   const template = findPart(name, HTMLTemplateElement);
   const element = template?.content.firstElementChild?.cloneNode(true);

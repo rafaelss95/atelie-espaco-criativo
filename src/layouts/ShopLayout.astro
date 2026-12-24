@@ -2,8 +2,13 @@
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import CookieNotice from '#components/CookieNotice.astro';
+import Footer from '#components/Footer.astro';
+import Header from '#components/Header.astro';
+import MobileFloatChrome from '#components/MobileFloatChrome.astro';
 import PageTooltip from '#components/PageTooltip.astro';
+import ToTopButton from '#components/ToTopButton.astro';
 import { FIRST_PAINT_SCRIPT } from '#scripts/storage';
+import { copy } from '#source/copy';
 import {
   describedMetrics,
   metricsFor,
@@ -24,12 +29,10 @@ import '#styles/float-field.css';
 type ShopDocumentProperties = {
   canonical: string;
   description: string;
-  robots: string;
   title: string;
 };
 
-const { canonical, description, robots, title } =
-  Astro.props as ShopDocumentProperties;
+const { canonical, description, title } = Astro.props as ShopDocumentProperties;
 const metrics = metricsFor(process.env);
 const beacon = visitsBeacon(metrics);
 const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
@@ -59,7 +62,6 @@ const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
     <meta content={title} name="twitter:title" />
     <meta content={description} name="twitter:description" />
     <meta content={SHARE_IMAGE_URL} name="twitter:image" />
-    {robots.length > 0 && <meta content={robots} name="robots" />}
     <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
     <link href="/favicon.ico" rel="icon" sizes="32x32" />
     <link href="/assets/favicon.png" rel="icon" sizes="192x192" />
@@ -71,7 +73,16 @@ const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
     <script is:inline set:html={FIRST_PAINT_SCRIPT}></script>
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#content">
+      {copy.text.skipToMainContent}
+    </a>
+    <Header />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileFloatChrome />
+    <ToTopButton />
     <PageTooltip />
     {hasCookieNotice && <CookieNotice />}
     <script src="../scripts/main.ts"></script>

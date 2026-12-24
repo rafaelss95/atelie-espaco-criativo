@@ -7,13 +7,11 @@ export const copy = {
     home: {
       canonical: siteUrl('/'),
       description: `${shop.name} (@${shop.instagram}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
-      robots: '',
       title: `${shop.name} | Etiquetas Escolares Personalizadas`,
     },
     privacy: {
       canonical: siteUrl('/privacidade'),
       description: `Como o ${shop.name} cuida dos seus dados: o que o site mede, o que fica no seu dispositivo e como recusar.`,
-      robots: '',
       title: `Política de privacidade | ${shop.name}`,
     },
   },
@@ -270,10 +268,6 @@ export function schoolLabelTheme(value: string): string {
   return `Tema: ${value}`;
 }
 
-export function startingPrice(price: string): string {
-  return `${copy.text.startingPriceLabel} ${price}`;
-}
-
-type CopyPage = { canonical: string; description: string; robots: string; title: string };
+type CopyPage = { canonical: string; description: string; title: string };
 
 type CopySource = { pages: Record<string, CopyPage>; text: Record<string, string> };

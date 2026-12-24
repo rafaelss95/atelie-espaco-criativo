@@ -1,6 +1,5 @@
 ---
 import { copy } from '#source/copy';
-import { KITS_PATH } from '#source/school-label-path';
 ---
 <nav
   aria-label={copy.text.mainNavigationAriaLabel}
@@ -10,7 +9,7 @@ import { KITS_PATH } from '#source/school-label-path';
   data-part="site-navigation"
   id="site-navigation"
 >
-  <a class="site-navigation-link" data-scroll="kits" href={KITS_PATH}>
+  <a class="site-navigation-link" data-scroll="kits" href="/#kits">
     {copy.text.schoolLabelsNavigationLabel}
   </a>
   <a

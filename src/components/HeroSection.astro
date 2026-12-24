@@ -7,11 +7,9 @@ import SchoolLabelLink from '#components/SchoolLabelLink.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import { copy } from '#source/copy';
 import { SchoolChildName } from '#source/school-child-name';
-import { SchoolChildSide } from '#source/school-child-side';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { activeSchoolLabels } from '#source/school-labels';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
-import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type';
 
 const eagerKitCount = 2;
 const schoolLabels = await activeSchoolLabels();
@@ -22,10 +20,10 @@ const kits = schoolLabels.filter(
 <section class="hero-section" data-part="start">
   <div class="hero-section-stage" data-part="hero-stage">
     <SchoolDoodles />
-    <PlayfulTitle text={copy.text.schoolLabelsPill} />
+    <PlayfulTitle />
     <div class="hero-section-children" data-part="hero-children">
-      <SchoolChild child={SchoolChildName.GIRL} side={SchoolChildSide.LEFT} />
-      <SchoolChild child={SchoolChildName.BOY} side={SchoolChildSide.RIGHT} />
+      <SchoolChild child={SchoolChildName.GIRL} />
+      <SchoolChild child={SchoolChildName.BOY} />
       <h1 class="hero-section-title">{copy.text.schoolLabelsHeading}</h1>
     </div>
     <div class="hero-section-field" data-part="kits" id="kits">
@@ -54,11 +52,7 @@ const kits = schoolLabels.filter(
         ))}
       </div>
       <div class="hero-section-actions" data-part="hero-actions">
-        <WhatsAppButton
-          href={whatsappSiteOrderHref()}
-          layout={WhatsAppButtonLayoutType.EXPANDED}
-          partId="hero-whatsapp"
-        />
+        <WhatsAppButton href={whatsappSiteOrderHref()} partId="hero-whatsapp" />
       </div>
       <HeroPromises />
     </div>

@@ -11,12 +11,7 @@ const { child } = Astro.props as FaqAnswerProperties;
     <FaqChild child={child} />
   </div>
   <div class="faq-answer-bubble" data-part="faq-answer-bubble">
-    <svg
-      aria-hidden="true"
-      class="faq-answer-tail"
-      data-part="faq-answer-tail"
-      viewBox="0 0 46 26"
-    >
+    <svg aria-hidden="true" class="faq-answer-tail" viewBox="0 0 46 26">
       <path d="M46 7C31 8 14 6 2 1c9 11 27 20 44 22" />
     </svg>
     <slot />

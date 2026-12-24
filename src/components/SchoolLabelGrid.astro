@@ -1,20 +1,12 @@
 ---
 import type { SchoolLabel } from '#source/school-labels';
-import type { LabelLayout } from '#source/label-layout';
 import SchoolLabelLink from '#components/SchoolLabelLink.astro';
 
-type Properties = {
-  layout: LabelLayout;
-  schoolLabels: ReadonlyArray<SchoolLabel>;
-};
+type Properties = { isWide: boolean; schoolLabels: ReadonlyArray<SchoolLabel> };
 
-const { layout, schoolLabels } = Astro.props as Properties;
+const { isWide, schoolLabels } = Astro.props as Properties;
 ---
-<ul
-  class="school-label-grid"
-  data-layout={layout}
-  data-part="school-label-grid"
->
+<ul class="school-label-grid" data-wide={isWide ? '' : undefined}>
   {schoolLabels.map((label) => (
     <li class="school-label-grid-item">
       <SchoolLabelLink label={label} />
@@ -40,20 +32,20 @@ const { layout, schoolLabels } = Astro.props as Properties;
     min-width: 0;
   }
 
-  .school-label-grid[data-layout='adaptive'] {
+  .school-label-grid:not([data-wide]) {
+    --label-columns: minmax(0, 5fr) minmax(0, 6fr);
+    --label-copy-position: center;
+    --label-description-display: block;
+    --label-picture-ratio: 8 / 9;
+    --label-rows: minmax(0, 1fr);
+  }
+
+  .school-label-grid[data-wide] {
     @media (--screen-from-60) {
       --label-columns: minmax(0, 5fr) minmax(0, 6fr);
       --label-copy-position: center;
       --label-picture-ratio: 8 / 9;
       --label-rows: minmax(0, 1fr);
     }
-  }
-
-  .school-label-grid[data-layout='reclined'] {
-    --label-columns: minmax(0, 5fr) minmax(0, 6fr);
-    --label-copy-position: center;
-    --label-description-display: block;
-    --label-picture-ratio: 8 / 9;
-    --label-rows: minmax(0, 1fr);
   }
 </style>

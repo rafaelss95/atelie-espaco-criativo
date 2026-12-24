@@ -1,19 +1,11 @@
 ---
 import { copy } from '#source/copy';
-
-type IconButtonProperties = {
-  ariaLabel: string;
-  dataPart: string;
-  tooltip: string;
-};
-
-const { ariaLabel, dataPart, tooltip } = Astro.props as IconButtonProperties;
 ---
 <button
-  aria-label={ariaLabel}
+  aria-label={copy.text.closeButton}
   class="icon-button lift"
-  data-part={dataPart}
-  data-tooltip={tooltip}
+  data-part="overlay-close"
+  data-tooltip={copy.text.closeButton}
   type="button"
 >
   <span aria-hidden="true">{copy.text.closeMark}</span>

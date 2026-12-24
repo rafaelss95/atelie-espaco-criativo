@@ -1,9 +1,8 @@
 ---
 import { backToSchoolWords } from '#source/back-to-school-letters';
+import { copy } from '#source/copy';
 
-type Properties = { text: string };
-
-const { text } = Astro.props as Properties;
+const text = copy.text.schoolLabelsPill;
 const [, link] = text.split(' ');
 ---
 <div aria-label={text} class="playful-title" role="img">

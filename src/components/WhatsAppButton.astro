@@ -1,47 +1,22 @@
 ---
 import Button from '#components/Button.astro';
-import HeaderIconButton from '#components/HeaderIconButton.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { ButtonKind } from '#source/button';
 import { copy } from '#source/copy';
-import { HeaderIconTone } from '#source/header-icon-tone';
-import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type';
 
 type WhatsAppButtonProperties = {
   href: string;
   label?: string;
-  layout: WhatsAppButtonLayoutType;
-  partId?: string;
+  partId: string;
 };
 
 const {
   href,
   label = copy.text.orderOnWhatsAppLabel,
-  layout,
   partId,
 } = Astro.props as WhatsAppButtonProperties;
 ---
-{layout === WhatsAppButtonLayoutType.COMPACT ? (
-  <HeaderIconButton
-    ariaLabel={copy.text.whatsappWord}
-    dataOrder="whatsapp"
-    dataPart={partId}
-    href={href}
-    tone={HeaderIconTone.WHATSAPP}
-    tooltip={copy.text.whatsappWord}
-  >
-    <WhatsAppIcon />
-  </HeaderIconButton>
-) : (
-  <Button
-    dataKind={ButtonKind.WHATSAPP}
-    dataOrder="whatsapp"
-    dataPart={partId}
-    href={href}
-    rel="noopener"
-    target="_blank"
-  >
-    <WhatsAppIcon />
-    <span>{label}</span>
-  </Button>
-)}
+<Button dataKind={ButtonKind.WHATSAPP} dataPart={partId} href={href}>
+  <WhatsAppIcon />
+  <span>{label}</span>
+</Button>

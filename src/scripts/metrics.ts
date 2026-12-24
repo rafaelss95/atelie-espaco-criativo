@@ -1,6 +1,6 @@
 import type { Page } from '#scripts/state';
 import type { RecorderOptions } from '#scripts/visit-recorder';
-import { findPart } from '#scripts/elements';
+import { findPart, WHATSAPP_LINK_SELECTOR } from '#scripts/elements';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
 import {
   haltVisitRecorder,
@@ -11,7 +11,6 @@ import { CookieChoice, cookieChoiceFrom, COOKIE_CHOICE_STORAGE_KEY } from '#sour
 
 const MIDDLE_BUTTON_NUMBER = 1;
 const OTHER_LOCATION = 'other';
-const WHATSAPP_LINK_SELECTOR = 'a[href^="https://wa.me/"]';
 
 export function startMetrics({ signal }: Page): void {
   const notice = findPart('cookie-notice', HTMLElement);

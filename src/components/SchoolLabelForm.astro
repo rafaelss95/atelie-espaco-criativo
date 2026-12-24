@@ -18,7 +18,6 @@ import {
   firstPrice,
   hasPricedChoice,
   schoolLabelOriginalPrice,
-  schoolLabelPrice,
 } from '#source/school-label-price';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 
@@ -38,7 +37,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   data-split={isKit || isSheet ? '' : undefined}
 >
   {!hasPricedChoice(label.options) && (
-    <input name="label-price" type="hidden" value={schoolLabelPrice(label)} />
+    <input name="label-price" type="hidden" value={firstPrice(label)} />
   )}
   {isListed && <SchoolLabelFacts label={label} />}
   <div class="school-label-form-fields">
@@ -126,8 +125,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       dataPart="label-order-link"
       href={whatsappSiteOrderHref()}
       isAttached
-      rel="noopener"
-      target="_blank"
     >
       <WhatsAppIcon />
       {copy.text.orderOnWhatsAppLabel}

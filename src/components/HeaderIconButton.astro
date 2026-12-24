@@ -5,7 +5,6 @@ type HeaderIconButtonProperties = {
   'aria-controls'?: string;
   ariaExpanded?: boolean;
   ariaLabel: string;
-  dataOrder?: string;
   dataPart?: string;
   href?: string;
   tone: HeaderIconTone;
@@ -16,7 +15,6 @@ const {
   'aria-controls': ariaControls,
   ariaExpanded,
   ariaLabel,
-  dataOrder,
   dataPart,
   href,
   tone,
@@ -30,7 +28,6 @@ const Tag = isLink ? 'a' : 'button';
   aria-expanded={ariaExpanded}
   aria-label={ariaLabel}
   class="header-icon-button lift"
-  data-order={dataOrder}
   data-part={dataPart}
   data-tone={tone}
   data-tooltip={tooltip}

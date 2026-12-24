@@ -1,15 +1,10 @@
 ---
-import Header from '#components/Header.astro';
-import Footer from '#components/Footer.astro';
-import MobileFloatChrome from '#components/MobileFloatChrome.astro';
-import FeedbackIcon from '#components/FeedbackIcon.astro';
 import FeedbackSection from '#components/FeedbackSection.astro';
 import ProcessSection from '#components/ProcessSection.astro';
 import AboutSection from '#components/AboutSection.astro';
 import HeroSection from '#components/HeroSection.astro';
 import FaqSection from '#components/FaqSection.astro';
 import FinalCallToActionSection from '#components/FinalCallToActionSection.astro';
-import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
 import LabelExtraSection from '#components/LabelExtraSection.astro';
 import LabelFactsSection from '#components/LabelFactsSection.astro';
@@ -20,30 +15,16 @@ import { copy } from '#source/copy';
 <ShopLayout
   canonical={copy.pages.home.canonical}
   description={copy.pages.home.description}
-  robots={copy.pages.home.robots}
   title={copy.pages.home.title}
 >
-  <a class="skip-link" href="#content">
-    {copy.text.skipToMainContent}
-  </a>
-  <Header />
-  <main id="content" tabindex="-1">
-    <HeroSection />
-    <LabelFactsSection />
-    <LabelSizesSection />
-    <SchoolLabelGroups />
-    <LabelExtraSection />
-    <ProcessSection />
-    <FeedbackSection
-      heading={copy.text.feedbacksSectionHeading}
-      icon={FeedbackIcon}
-      label={copy.text.feedbacksLabel}
-    />
-    <AboutSection />
-    <FaqSection />
-    <FinalCallToActionSection />
-  </main>
-  <Footer />
-  <MobileFloatChrome />
-  <ToTopButton />
+  <HeroSection />
+  <LabelFactsSection />
+  <LabelSizesSection />
+  <SchoolLabelGroups />
+  <LabelExtraSection />
+  <ProcessSection />
+  <FeedbackSection />
+  <AboutSection />
+  <FaqSection />
+  <FinalCallToActionSection />
 </ShopLayout>

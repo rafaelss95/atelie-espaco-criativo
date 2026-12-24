@@ -1,8 +1,9 @@
 ---
 import LabelIcon from '#components/LabelIcon.astro';
-import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
+import SchoolLabelGrid from '#components/SchoolLabelGrid.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
 import { copy } from '#source/copy';
-import { LabelLayout } from '#source/label-layout';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { activeSchoolLabels } from '#source/school-labels';
 
@@ -13,36 +14,33 @@ const groups = [
     heading: copy.text.labelStickersHeading,
     isWide: false,
     label: copy.text.labelStickersPill,
-    layout: LabelLayout.RECLINED,
   },
   {
     category: SchoolLabelCategory.KEYCHAIN,
     heading: copy.text.labelKeychainsHeading,
     isWide: false,
     label: copy.text.labelKeychainsPill,
-    layout: LabelLayout.RECLINED,
   },
   {
     category: SchoolLabelCategory.SHEET,
     heading: copy.text.labelSheetsHeading,
     isWide: true,
     label: copy.text.labelSheetsPill,
-    layout: LabelLayout.ADAPTIVE,
   },
 ];
 ---
 <div class="school-label-groups">
-  {groups.map(({ category, heading, isWide, label, layout }) => (
+  {groups.map(({ category, heading, isWide, label }) => (
     <div class="school-label-groups-item" data-wide={isWide ? '' : undefined}>
-      <SchoolLabelsSection
-        heading={heading}
-        icon={LabelIcon}
-        label={label}
-        layout={layout}
-        schoolLabels={schoolLabels.filter(
-          (entry) => entry.category === category,
-        )}
-      />
+      <Section ariaLabel={heading}>
+        <SectionHeading heading={heading} icon={LabelIcon} label={label} />
+        <SchoolLabelGrid
+          isWide={isWide}
+          schoolLabels={schoolLabels.filter(
+            (entry) => entry.category === category,
+          )}
+        />
+      </Section>
     </div>
   ))}
 </div>

@@ -1,13 +1,10 @@
 ---
 import ArrowLeftIcon from '#components/ArrowLeftIcon.astro';
-
-type BackLinkProperties = { href: string; label: string };
-
-const { href, label } = Astro.props as BackLinkProperties;
+import { copy } from '#source/copy';
 ---
-<a class="back-link" data-part="back-link" href={href}>
+<a class="back-link" data-part="back-link" href="/">
   <ArrowLeftIcon />
-  {label}
+  {copy.text.homeLinkLabel}
 </a>
 <style>
   .back-link {
