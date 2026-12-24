@@ -1,16 +1,29 @@
 ---
+import FormerPrice from '#components/FormerPrice.astro';
 import { copy } from '#source/copy';
 
-type Properties = { amount: string };
+type Properties = { amount: string; originalAmount: string | null };
 
-const { amount } = Astro.props as Properties;
+const { amount, originalAmount } = Astro.props as Properties;
 ---
 <p class="order-total" data-part="order-total">
   <strong class="order-total-name">{copy.text.orderTotalLabel}</strong>{' '}
   <span class="order-total-note">{copy.text.orderTotalNote}</span>{' '}
-  <output class="order-total-amount" data-part="chosen-total">
-    {amount}
-  </output>
+  <span class="order-total-price">
+    {originalAmount != null && (
+      <span class="order-total-reduction" data-part="order-total-reduction">
+        <FormerPrice amount={originalAmount} part="former-total" />{' '}
+        {copy.text.priceForOnlyWords}
+      </span>
+    )}{' '}
+    <output
+      class="order-total-amount"
+      data-amount="final"
+      data-part="chosen-total"
+    >
+      {amount}
+    </output>
+  </span>
 </p>
 <style>
   .order-total {
@@ -19,6 +32,7 @@ const { amount } = Astro.props as Properties;
     border-top: 0.0625rem solid var(--color-border);
     column-gap: var(--space-12);
     display: grid;
+    flex-grow: 1;
     grid-template-columns: minmax(0, 1fr) auto;
 
     @media (--screen-from-60) {
@@ -34,10 +48,7 @@ const { amount } = Astro.props as Properties;
     color: var(--color-accent);
     font-size: var(--font-size-26);
     font-weight: 900;
-    grid-column: 2;
-    grid-row: 1 / span 2;
     line-height: var(--line-height-flat);
-    white-space: nowrap;
   }
 
   .order-total-name {
@@ -49,5 +60,25 @@ const { amount } = Astro.props as Properties;
     color: var(--color-text-muted);
     font-size: var(--font-size-13);
     line-height: var(--line-height-snug);
+  }
+
+  .order-total-price {
+    display: grid;
+    gap: var(--space-4);
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-items: end;
+    white-space: nowrap;
+  }
+
+  .order-total-reduction {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-flat);
+
+    @media (--medium-screen) {
+      display: none;
+    }
   }
 </style>

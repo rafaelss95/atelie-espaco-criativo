@@ -48,6 +48,8 @@ On a narrow screen the header is one row. The logo sits on the left. The menu, t
 
 On a wide screen the top of the home page fits the first screen, down to the promises below the order button. On a low screen the title, the gaps, and the pictures of the kits shrink, and the texts of the kits stay whole.
 
+On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays beside the name, because the total comes far below.
+
 The strike of a former price runs behind its digits, in a color that keeps them readable in both themes.
 
 The page fills the whole screen of a phone, from the notch to the home bar. A part fixed to an edge adds the safe area of that edge to its own room, and the gutters already add the sides.

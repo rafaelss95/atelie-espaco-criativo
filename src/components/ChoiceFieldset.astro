@@ -6,6 +6,7 @@ import type { ChoiceDetails } from '#source/choice-details';
 
 type ChoiceOption = {
   details: ChoiceDetails;
+  originalPriceInReais?: number;
   priceInReais?: number;
   value: string;
 };
@@ -23,17 +24,18 @@ const { label, name, options } = Astro.props as Properties;
     data-count={options.length}
     data-part="choice-cards"
   >
-    {options.map(({ details, priceInReais, value }, index) => (
+    {options.map((option, index) => (
       <label class="choice-fieldset-card">
         <input
           checked={index === 0}
           class="choice-fieldset-input"
-          data-price={priceInReais}
+          data-original-price={option.originalPriceInReais}
+          data-price={option.priceInReais}
           name={name}
           type="radio"
-          value={value}
+          value={option.value}
         />
-        <ChoiceFace details={details} />
+        <ChoiceFace details={option.details} />
       </label>
     ))}
     <span

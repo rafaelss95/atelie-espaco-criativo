@@ -3,15 +3,18 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import { ThemeName, tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
+  laptopViewport,
   narrowPhoneViewport,
   phoneViewport,
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
+const CARD_BORDERS_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const MIDDLE_IN_PIXELS = 3;
 const TALLEST_NOTES_IN_PIXELS = 130;
@@ -26,6 +29,7 @@ const labels = [
   { name: 'Cartela avulsa', slug: 'cartela-avulsa' },
   { name: 'Cartela avulsa mista', slug: 'cartela-avulsa-mista' },
 ];
+const kitSlugs = ['kit-maternal', 'kit-basico', 'kit-ideal', 'kit-completo'];
 const sheetPaths = ['/etiquetas/cartela-avulsa', '/etiquetas/cartela-avulsa-mista'];
 
 for (const { name, slug } of labels) {
@@ -92,6 +96,27 @@ for (const viewport of [desktopViewport, phoneViewport]) {
     await close.focus();
     await expect(close).toHaveCSS('outline-style', 'solid');
     expect(await close.evaluate(outlineReach)).toBeLessThanOrEqual(0);
+  });
+}
+
+for (const slug of kitSlugs) {
+  test(`the tall photo of ${slug} fills its card on a wide screen`, async ({ page }) => {
+    await page.setViewportSize(desktopViewport);
+    await page.goto(`/etiquetas/${slug}`);
+    const card = await boxOf(page.locator('[data-part="label-contents"]'));
+    const picture = page.locator('[data-part="school-label-picture"]').first();
+    await expect.poll(() => photoRatio(picture)).toBeGreaterThan(TALL_RATIO);
+    const { height, width } = await boxOf(picture);
+    expect(card.height - height).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
+    expect(card.width - width).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
+  });
+
+  test(`a small laptop shows the whole photo of ${slug}`, async ({ page }) => {
+    await page.setViewportSize(laptopViewport);
+    await page.goto(`/etiquetas/${slug}`);
+    const picture = page.locator('[data-part="school-label-picture"]').first();
+    const { height, width } = await boxOf(picture);
+    await expect.poll(() => photoRatio(picture)).toBeCloseTo(height / width, 1);
   });
 }
 

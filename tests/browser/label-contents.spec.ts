@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
+import { boxesOf, boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import { TRANSPARENT } from '#tests/browser/helpers/colors';
 import { tokenColor } from '#tests/browser/helpers/themes';
 import {
@@ -28,29 +28,42 @@ const sheetSlugs = ['cartela-avulsa', 'cartela-avulsa-mista'];
 for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
   test(`the page of ${slug} draws every keychain that comes as a gift`, async ({ page }) => {
     await page.goto(`/etiquetas/${slug}`);
-    const contents = page.locator('[data-part="label-contents"]');
-    await expect(contents).toBeVisible();
-    await expect(contents.locator('[data-part="label-gifts"] img')).toHaveCount(giftCount);
+    await expect(page.locator('[data-part="label-contents"]')).toBeVisible();
+    const gifts = page.locator('[data-part="label-gifts"]').filter({ visible: true });
+    await expect(gifts.locator('img')).toHaveCount(giftCount);
   });
 }
 
-test('the kit lists its sizes under the price and its gift under the picture on a wide screen', async ({
-  page,
-}) => {
+for (const slug of kitSlugs) {
+  test(`${slug} lists its sizes, its gift, and the extra beside the fields on a wide screen`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(desktopViewport);
+    await page.goto(`/etiquetas/${slug}`);
+    const extra = await boxOf(page.locator('[data-part="label-extra"]'));
+    const facts = await boxOf(page.locator('[data-part="school-label-facts"]'));
+    const gift = await boxOf(page.locator('[data-part="label-gift"]').filter({ visible: true }));
+    const name = await boxOf(page.locator('[name="person-name"]'));
+    const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
+    const total = await boxOf(page.locator('[data-part="order-total"]'));
+    expect(facts.x).toBeGreaterThan(picture.x + picture.width);
+    expect(gift.y).toBeGreaterThanOrEqual(facts.y + facts.height);
+    expect(extra.y).toBeGreaterThanOrEqual(gift.y + gift.height);
+    expect(name.x).toBeGreaterThan(facts.x + facts.width);
+    expect(total.x).toBeGreaterThanOrEqual(extra.x + extra.width);
+  });
+}
+
+test('the choices of a sheet stand beside the fields on a wide screen', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
-  await page.goto('/etiquetas/kit-basico');
-  const facts = await boxOf(page.locator('[data-part="school-label-facts"]'));
-  const form = await boxOf(page.locator('[data-part="label-form"]'));
-  const gift = page.locator('[data-part="label-gifts"]').filter({ visible: true });
-  const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
-  const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
-  expect(facts.x).toBeGreaterThan(picture.x + picture.width);
-  expect(facts.y).toBeGreaterThan(summary.y + summary.height);
-  expect(facts.y + facts.height).toBeLessThan(form.y);
-  await expect(gift).toHaveCount(1);
-  const giftBox = await boxOf(gift);
-  expect(giftBox.y).toBeGreaterThanOrEqual(picture.y + picture.height);
-  expect(giftBox.x + giftBox.width).toBeLessThanOrEqual(picture.x + picture.width);
+  for (const slug of sheetSlugs) {
+    await page.goto(`/etiquetas/${slug}`);
+    const name = await boxOf(page.locator('[name="person-name"]'));
+    const cards = await boxesOf(page.locator('[data-part="choice-face"]'));
+    for (const card of cards) {
+      expect(card.x + card.width, slug).toBeLessThan(name.x);
+    }
+  }
 });
 
 test('the squares of the page run behind the notice of a sheet on a wide screen', async ({
@@ -135,27 +148,31 @@ test('what comes under the picture shares its card on a wide screen', async ({ p
   }
 });
 
-test('the keychain of a kit fills the room under its picture on a wide screen', async ({
+test('the keychain of a kit fills the room between the lines around it on a wide screen', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of kitSlugs) {
-    const { above, below } = await giftGaps(page, slug);
+    await page.goto(`/etiquetas/${slug}`);
+    const gift = page.locator('[data-part="label-gift"]').filter({ visible: true });
+    const card = await boxOf(gift);
+    const keychains = await boxOf(gift.locator('[data-part="label-gifts"]'));
+    const above = keychains.y - card.y;
+    const below = card.y + card.height - keychains.y - keychains.height;
+    expect(Math.min(above, below), slug).toBeGreaterThan(0);
     expect(Math.max(above, below), slug).toBeLessThanOrEqual(WIDEST_GIFT_GAP_IN_PIXELS);
   }
 });
 
-for (const viewport of [desktopViewport, laptopViewport]) {
-  test(`the gift of a kit stays inside its card at ${String(viewport.width)} pixels`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(viewport);
-    for (const slug of kitSlugs) {
-      const { above, below, beside } = await giftGaps(page, slug);
-      expect(Math.min(above, below, beside), slug).toBeGreaterThan(0);
-    }
-  });
-}
+test('the gift of a kit stays inside the card of its picture on a small laptop', async ({
+  page,
+}) => {
+  await page.setViewportSize(laptopViewport);
+  for (const slug of kitSlugs) {
+    const { above, below, beside } = await giftGaps(page, slug);
+    expect(Math.min(above, below, beside), slug).toBeGreaterThan(0);
+  }
+});
 
 for (const slug of ['cartela-avulsa', 'chaveiro', 'kit-basico']) {
   test(`the name and the price of ${slug} share the card of its picture on a phone`, async ({
@@ -180,10 +197,12 @@ test('the contents and the order of a kit share a card after the picture on a ph
   await page.setViewportSize(phoneViewport);
   await page.goto('/etiquetas/kit-basico');
   const contents = await boxOf(page.locator('[data-part="label-contents"]'));
-  const facts = await boxOf(page.locator('[data-part="school-label-facts"]'));
-  const form = await boxOf(page.locator('[data-part="label-form"]'));
-  expect(facts.y).toBeGreaterThan(contents.y + contents.height);
-  expect(form.y).toBeCloseTo(facts.y + facts.height, 0);
+  const form = page.locator('[data-part="label-form"]');
+  const card = await boxOf(form);
+  const facts = await boxOf(form.locator('[data-part="school-label-facts"]'));
+  expect(card.y).toBeGreaterThan(contents.y + contents.height);
+  expect(facts.y).toBeCloseTo(card.y, 0);
+  expect(facts.width).toBeCloseTo(card.width, 0);
 });
 
 for (const viewport of [narrowPhoneViewport, smallPhoneViewport, phoneViewport]) {
@@ -206,7 +225,7 @@ for (const viewport of [desktopViewport, largePhoneViewport, narrowPhoneViewport
   }) => {
     await page.setViewportSize(viewport);
     await page.goto('/etiquetas/kit-completo');
-    const gift = page.locator('[data-part="label-gift"]');
+    const gift = page.locator('[data-part="label-gift"]').filter({ visible: true });
     const title = await boxOf(gift.locator('[data-part="item-title"]'));
     const size = await boxOf(gift.locator('[data-part="item-size"]'));
     expect(size.x).toBe(title.x);
@@ -214,12 +233,15 @@ for (const viewport of [desktopViewport, largePhoneViewport, narrowPhoneViewport
   });
 }
 
-for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`the lines run from edge to edge of their cards at ${String(viewport.width)} pixels`, async ({
+for (const { slug, viewport } of [
+  { slug: 'adesivo-de-vinil', viewport: desktopViewport },
+  { slug: 'cartela-avulsa', viewport: phoneViewport },
+]) {
+  test(`the lines of ${slug} run from edge to edge at ${String(viewport.width)} pixels`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/etiquetas/cartela-avulsa');
+    await page.goto(`/etiquetas/${slug}`);
     const form = await boxOf(page.locator('[data-part="label-form"]'));
     const dividers = page.locator('[data-part="divider"]').filter({ visible: true });
     await expect(dividers).not.toHaveCount(0);
@@ -228,7 +250,18 @@ for (const viewport of [desktopViewport, phoneViewport]) {
       expect(line.x).toBeCloseTo(form.x, 0);
       expect(line.width).toBeCloseTo(form.width, 0);
     }
-    for (const face of await page.locator('[data-part="choice-face"]').all()) {
+  });
+}
+
+for (const viewport of [desktopViewport, phoneViewport]) {
+  test(`the line of a choice runs from edge to edge of its card at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/etiquetas/cartela-avulsa');
+    const faces = page.locator('[data-part="choice-face"]');
+    await expect(faces).not.toHaveCount(0);
+    for (const face of await faces.all()) {
       const card = await boxOf(face);
       const use = await boxOf(face.locator('[data-part="choice-use"]'));
       expect(card.width - use.width).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
@@ -262,10 +295,11 @@ async function cutSquares(contents: Locator): Promise<string[]> {
 
 async function giftGaps(page: Page, slug: string): Promise<GiftGaps> {
   await page.goto(`/etiquetas/${slug}`);
-  const card = await boxOf(page.locator('[data-part="label-contents"]'));
-  const keychains = await boxOf(page.locator('[data-part="label-gifts"]'));
-  const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
-  const title = await boxOf(page.locator('[data-part="label-gift"] [data-part="item-title"]'));
+  const contents = page.locator('[data-part="label-contents"]');
+  const card = await boxOf(contents);
+  const keychains = await boxOf(contents.locator('[data-part="label-gifts"]'));
+  const picture = await boxOf(contents.locator('[data-part="school-label-picture"]').first());
+  const title = await boxOf(contents.locator('[data-part="item-title"]'));
   return {
     above: Math.min(keychains.y, title.y) - picture.y - picture.height,
     below: card.y + card.height - keychains.y - keychains.height,

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
   desktopViewport,
@@ -13,7 +14,6 @@ import {
 
 const EDGE_IN_PIXELS = 1;
 const HEAD_ROOM_IN_PIXELS = 16;
-const TALL_RATIO = 1.3;
 const kits = [
   { name: 'Kit Básico', slug: 'kit-basico' },
   { name: 'Kit Completo', slug: 'kit-completo' },
@@ -63,7 +63,7 @@ for (const kit of kits) {
   test(`a phone held upright shows the tall photo of ${kit.slug}`, async ({ page }) => {
     await page.setViewportSize(phoneViewport);
     const overlay = await openPicture(page, kit);
-    expect(await overlay.getByRole('img').evaluate(photoRatio)).toBeGreaterThan(TALL_RATIO);
+    expect(await photoRatio(overlay.getByRole('img'))).toBeGreaterThan(TALL_RATIO);
   });
 }
 
@@ -150,10 +150,6 @@ async function openPicture(page: Page, { name, slug }: Label): Promise<Locator> 
   await expect(overlay.locator('[data-part="picture-frame"]')).not.toHaveAttribute('data-loading');
   await settlePage(page);
   return overlay;
-}
-
-function photoRatio(picture: Element): number {
-  return picture instanceof HTMLImageElement ? picture.naturalHeight / picture.naturalWidth : 0;
 }
 
 function ringStyle(frame: Element): string {

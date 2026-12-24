@@ -199,7 +199,8 @@ test('a former price shows once in a page', async ({ page }) => {
   await expect(cards.locator('[data-amount="former"]')).toHaveCount(await cards.count());
   await page.goto('/etiquetas/adesivo-de-vinil');
   const main = page.getByRole('main');
-  await expect(main.locator('[data-amount="former"]')).toHaveText(['R$ 7,90']);
+  const formerPrices = main.locator('[data-amount="former"]').filter({ visible: true });
+  await expect(formerPrices).toHaveText(['R$ 7,90']);
   await expect(main.locator('[data-part="choice-face"]')).toHaveText([
     '2 unidades R$ 7,00',
     '5 unidades R$ 14,00',
@@ -313,7 +314,7 @@ test('every section title takes a single line', async ({ page }) => {
   await expect.poll(() => wrappedTitles(titles)).toEqual([]);
 });
 
-test('the name of every label takes a single line beside its price', async ({ page }) => {
+test('the name of every label takes a single line at the top', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   for (const { slug } of await activeSchoolLabels()) {
     await page.goto(`/etiquetas/${slug}`);
@@ -332,7 +333,7 @@ test('the picture of a label opens inside the screen and Escape closes it', asyn
   await expect(overlay).toBeHidden();
 });
 
-test('the price of a label comes at the top of the order card', async ({ page }) => {
+test('the name of a label comes at the top of the order card', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(KIT_PATH);
   const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));

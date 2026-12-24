@@ -25,7 +25,7 @@ const originalPrice = schoolLabelOriginalPrice(label);
   </h1>
   <p class="school-label-summary-price">
     {(isStartingPrice || originalPrice != null) && (
-      <span class="school-label-summary-lead">
+      <span>
         {originalPrice == null ? (
           copy.text.startingPriceLabel
         ) : (
@@ -62,7 +62,7 @@ const originalPrice = schoolLabelOriginalPrice(label);
     gap: var(--space-6) var(--space-16);
 
     @media (--large-screen) {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template: minmax(2.25rem, auto) / auto minmax(0, 1fr);
     }
 
     @media (--screen-from-60) {
@@ -91,6 +91,10 @@ const originalPrice = schoolLabelOriginalPrice(label);
     font-size: var(--font-size-15);
     line-height: var(--line-height-snug);
     text-wrap: balance;
+
+    @media (--large-screen) {
+      text-align: right;
+    }
   }
 
   .school-label-summary-final {
@@ -98,19 +102,6 @@ const originalPrice = schoolLabelOriginalPrice(label);
     display: flex;
     gap: var(--space-8);
     line-height: var(--line-height-flat);
-
-    @media (--large-screen) {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      justify-self: end;
-    }
-  }
-
-  .school-label-summary-lead {
-    @media (--large-screen) {
-      grid-column: 2;
-      grid-row: 1;
-    }
   }
 
   .school-label-summary-material {
@@ -120,43 +111,27 @@ const originalPrice = schoolLabelOriginalPrice(label);
 
   .school-label-summary-price {
     color: var(--color-text-muted);
-    display: var(--summary-price-display, flex);
     font-size: var(--font-size-14);
     font-weight: 700;
-    gap: var(--space-4);
 
     @media (--large-screen) {
-      align-items: flex-end;
-      flex-direction: column;
-      grid-column: 2;
-      grid-row: 1 / span 2;
+      display: none;
     }
 
     @media (--medium-screen) {
       align-items: baseline;
+      display: flex;
       flex-wrap: wrap;
+      gap: var(--space-4);
     }
   }
 
   .school-label-summary-title {
-    align-self: start;
     color: var(--color-heading);
     font-family: var(--font-display);
     font-size: var(--font-size-label-name);
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
     overflow-wrap: break-word;
-
-    @media (--large-screen) {
-      grid-column: 1;
-      grid-row: var(--summary-title-rows, 1);
-    }
-  }
-
-  .school-label-summary:not(:has(.school-label-summary-detail)) {
-    @media (--large-screen) {
-      --summary-price-display: contents;
-      --summary-title-rows: 1 / span 2;
-    }
   }
 </style>

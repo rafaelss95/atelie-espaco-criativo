@@ -13,18 +13,30 @@ import {
 const BORDER_IN_PIXELS = 2.5;
 const FORM = '[data-part="label-form"]';
 const ORDER = '[data-part="label-order-link"]';
+const TOTAL = '[data-part="order-total"]';
+const slugs = ['kit-basico', 'cartela-avulsa', 'chaveiro'];
 
-for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPhoneViewport]) {
+for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {
   test(`the order button follows the edges of its card at ${String(viewport.width)} pixels`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
-    for (const slug of ['kit-basico', 'cartela-avulsa', 'chaveiro']) {
+    for (const slug of slugs) {
       await page.goto(`/etiquetas/${slug}`);
-      await expectAttached(page);
+      await expectAttached(page, FORM);
     }
   });
 }
+
+test('the order button follows the edges of its card below the total on a wide screen', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  for (const slug of slugs) {
+    await page.goto(`/etiquetas/${slug}`);
+    await expectAttached(page, TOTAL);
+  }
+});
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
   test(`the total has its own line above the order button at ${String(viewport.width)} pixels`, async ({
@@ -32,7 +44,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
   }) => {
     await page.setViewportSize(viewport);
     await page.goto('/etiquetas/kit-basico');
-    const total = page.locator('[data-part="order-total"]');
+    const total = page.locator(TOTAL);
     await expect(total).toContainText(copy.text.orderTotalNote);
     const order = await boxOf(page.locator(ORDER));
     const line = await boxOf(total);
@@ -50,7 +62,7 @@ test('a press on the order button changes its color and keeps its edges', async 
   await order.hover();
   await page.mouse.down();
   await expect.poll(() => styleOf(order, 'background-color')).not.toBe(colorAtRest);
-  await expectAttached(page);
+  await expectAttached(page, TOTAL);
 });
 
 test('the focus ring of the order button stays inside the card', async ({ page }) => {
@@ -65,10 +77,13 @@ test('the focus ring of the order button stays inside the card', async ({ page }
   await expectInsideScreen(order);
 });
 
-async function expectAttached(page: Page): Promise<void> {
+async function expectAttached(page: Page, column: string): Promise<void> {
   const form = await boxOf(page.locator(FORM));
   const order = await boxOf(page.locator(ORDER));
-  expect(order.x - form.x).toBeLessThanOrEqual(BORDER_IN_PIXELS);
-  expect(form.width - order.width).toBeLessThanOrEqual(BORDER_IN_PIXELS + BORDER_IN_PIXELS);
-  expect(form.y + form.height - order.y - order.height).toBeLessThanOrEqual(BORDER_IN_PIXELS);
+  const start = await boxOf(page.locator(column));
+  const roomAfter = form.x + form.width - order.x - order.width;
+  const roomBelow = form.y + form.height - order.y - order.height;
+  expect(Math.abs(order.x - start.x)).toBeLessThanOrEqual(BORDER_IN_PIXELS);
+  expect(Math.abs(roomAfter)).toBeLessThanOrEqual(BORDER_IN_PIXELS);
+  expect(Math.abs(roomBelow)).toBeLessThanOrEqual(BORDER_IN_PIXELS);
 }

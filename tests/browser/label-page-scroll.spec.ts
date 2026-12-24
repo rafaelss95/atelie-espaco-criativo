@@ -1,31 +1,46 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { SchoolLabelCategory } from '#source/school-label-category';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { sizeName } from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 1;
 const END_SPACE_IN_PIXELS = 18;
-const kitScreen = { height: 1000, width: 1440 };
 const laptopScreen = { height: 790, width: 1440 };
+const lowScreen = { height: 719, width: 1440 };
+const narrowLaptopScreen = { height: 824, width: 1384 };
+const splitCategories = new Set([SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]);
 const tallScreen = { height: 1400, width: 1440 };
 const labels = await activeSchoolLabels();
+const splitLabels = labels.filter(({ category }) => splitCategories.has(category));
 
-test('the page of the keychain fits a laptop without scrolling', async ({ page }) => {
+for (const { screen, shownLabels } of [
+  { screen: laptopScreen, shownLabels: labels },
+  { screen: lowScreen, shownLabels: splitLabels },
+  { screen: narrowLaptopScreen, shownLabels: labels },
+]) {
+  test(`a laptop of ${sizeName(screen)} shows the picture and the whole order of a label`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(screen);
+    for (const { slug } of shownLabels) {
+      await page.goto(`/etiquetas/${slug}`);
+      for (const part of ['label-contents', 'label-order-link']) {
+        const box = await boxOf(page.locator(`[data-part="${part}"]`));
+        expect(box.y + box.height, `${part} of ${slug}`).toBeLessThanOrEqual(screen.height);
+      }
+    }
+  });
+}
+
+test('the pages of the keychain, of a kit, and of a sheet fit a laptop without scrolling', async ({
+  page,
+}) => {
   await page.setViewportSize(laptopScreen);
-  await page.goto('/etiquetas/chaveiro');
-  await expectWhole(page);
-});
-
-test('the page of a kit shows its whole picture and fits the screen', async ({ page }) => {
-  await page.setViewportSize(kitScreen);
-  for (const slug of ['kit-maternal', 'kit-basico', 'kit-ideal', 'kit-completo']) {
+  for (const slug of ['chaveiro', ...splitLabels.map((label) => label.slug)]) {
     await page.goto(`/etiquetas/${slug}`);
     await expectWhole(page);
-    const picture = page.locator('[data-part="school-label-picture"]').first();
-    const { height, width } = await boxOf(picture);
-    const drawnHeight = Number(await picture.getAttribute('height'));
-    const drawnWidth = Number(await picture.getAttribute('width'));
-    expect(width / height).toBeCloseTo(drawnWidth / drawnHeight, 1);
   }
 });
 
@@ -40,13 +55,13 @@ test('no label page scrolls on a screen that shows it whole', async ({ page }) =
 test('the page of a label ends as far from the footer as it starts from the header @mouse', async ({
   page,
 }) => {
-  await page.setViewportSize(laptopScreen);
+  await page.setViewportSize(lowScreen);
   await page.goto('/etiquetas/cartela-avulsa');
   const footer = page.locator('[data-part="footer"]');
   await page.getByRole('main').hover();
   await expect
     .poll(async () => {
-      await page.mouse.wheel(0, laptopScreen.height);
+      await page.mouse.wheel(0, lowScreen.height);
       const order = await boxOf(page.locator('[data-part="label-order-link"]'));
       const { y: footerTop } = await boxOf(footer);
       return Math.abs(footerTop - order.y - order.height - END_SPACE_IN_PIXELS);

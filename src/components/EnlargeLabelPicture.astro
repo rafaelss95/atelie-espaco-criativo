@@ -6,6 +6,7 @@ import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import WholeLabelPicture from '#components/WholeLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
+import { SchoolLabelCategory } from '#source/school-label-category';
 import { hasCutoutPicture } from '#source/school-label-picture';
 
 type Properties = { label: SchoolLabel };
@@ -27,6 +28,7 @@ const { label } = Astro.props as Properties;
 >
   <SchoolLabelPicture
     isFirst
+    isTallOnLargeScreen={label.category === SchoolLabelCategory.KIT}
     label={label}
     sizes="(width > 60rem) 36rem, 100vw"
   />
@@ -114,6 +116,13 @@ const { label } = Astro.props as Properties;
 
   .enlarge-label-picture:not([data-cutout]) {
     background: var(--label-tone-soft);
+  }
+
+  .enlarge-label-picture[data-category='kit'] {
+    @media (--large-screen) {
+      inset: 0;
+      position: absolute;
+    }
   }
 
   .enlarge-label-picture[data-cutout] {

@@ -8,21 +8,27 @@ export function startChosenTotal({ signal }: Page): void {
     return;
   }
   const update = (): void => {
-    showTotal(form);
+    showTotals(form);
   };
   form.addEventListener('change', update, { signal });
   update();
 }
 
-function showTotal(form: HTMLFormElement): void {
-  const choice = form.querySelector<HTMLInputElement>('[data-price]:checked');
-  const extra = form.querySelector<HTMLInputElement>('[data-extra-price]:checked');
-  const { price } = (choice ?? form).dataset;
-  if (price == null) {
+function showTotal(part: string, priceInReais: string | undefined, extraInReais: number): void {
+  if (priceInReais == null) {
     return;
   }
-  const total = priceText(Number(price) + Number(extra?.dataset.extraPrice ?? 0));
-  for (const element of findParts('chosen-total', HTMLElement)) {
+  const total = priceText(Number(priceInReais) + extraInReais);
+  for (const element of findParts(part, HTMLElement)) {
     element.textContent = total;
   }
+}
+
+function showTotals(form: HTMLFormElement): void {
+  const choice = form.querySelector<HTMLInputElement>('[data-price]:checked');
+  const extra = form.querySelector<HTMLInputElement>('[data-extra-price]:checked');
+  const extraInReais = Number(extra?.dataset.extraPrice ?? 0);
+  const { originalPrice, price } = (choice ?? form).dataset;
+  showTotal('chosen-total', price, extraInReais);
+  showTotal('former-total', originalPrice, extraInReais);
 }

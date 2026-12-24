@@ -86,6 +86,10 @@ const { mark, measure, price, title, use } = details;
     padding: var(--space-6) var(--face-room) 0;
     width: 100%;
 
+    @media (--screen-from-45) {
+      white-space: var(--choice-use-breaks, normal);
+    }
+
     @media (--small-screen) {
       white-space: pre-line;
     }

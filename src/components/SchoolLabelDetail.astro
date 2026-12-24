@@ -16,9 +16,8 @@ import { comesInOneSize, stickerCount } from '#source/school-label-count';
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const hasFacts = !comesInOneSize(label);
+const hasContents = !comesInOneSize(label) && stickerCount(label) === 0;
 const isKit = label.category === SchoolLabelCategory.KIT;
-const isListed = stickerCount(label) > 0;
 const isSheet = label.category === SchoolLabelCategory.SHEET;
 ---
 <section
@@ -31,8 +30,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   <div
     class="school-label-detail-layout"
     data-category={label.category}
-    data-listed={isListed ? '' : undefined}
     data-part="label-layout"
+    data-split={isKit || isSheet ? '' : undefined}
     data-tone={label.tone}
   >
     <div
@@ -44,7 +43,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         <EnlargeLabelPicture label={label} />
         <PictureNote />
       </div>
-      {hasFacts && !isListed && <SchoolLabelFacts label={label} />}
+      {hasContents && <SchoolLabelFacts label={label} />}
       {isKit && (
         <div class="school-label-detail-gift" data-part="label-gift">
           <SchoolLabelItems label={label} />
@@ -58,7 +57,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     </div>
     <div class="school-label-detail-order">
       <SchoolLabelSummary label={label} />
-      {isListed && <SchoolLabelFacts label={label} />}
       <SchoolLabelForm label={label} />
     </div>
   </div>
@@ -106,7 +104,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
   .school-label-detail-contents[data-category='sheet'] {
     @media (--large-screen) {
-      min-height: calc(var(--paper-square) * 20 + 0.125rem);
+      min-height: calc(var(--paper-square) * 13 + 0.125rem);
     }
 
     @media (--screen-60-to-80) {
@@ -116,24 +114,20 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
   .school-label-detail-gift {
     @media (--large-screen) {
-      --items-keychain-height: clamp(10rem, 75cqh, 15rem);
-      min-height: 11.5rem;
+      display: none;
     }
 
     @media (--screen-60-to-80) {
       --items-alignment: center;
       --items-direction: column;
       --items-keychain-height: clamp(7rem, 55cqh, 15rem);
-      min-height: 13rem;
-    }
-
-    @media (--screen-from-60) {
       --items-text-size: var(--font-size-18);
       --items-text-wrap: balance;
       align-items: center;
       container-type: size;
       display: grid;
       flex: 1;
+      min-height: 13rem;
       padding: 0 var(--space-6);
     }
   }
@@ -154,32 +148,33 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       grid-template:
         'summary' auto
         'contents' auto '.' var(--space-14)
-        'facts' auto 'form' auto / minmax(0, 1fr);
+        'form' auto / minmax(0, 1fr);
     }
   }
 
   .school-label-detail-layout[data-category='kit'] {
-    --label-contents-width: minmax(0, 1fr);
-    --label-order-width: minmax(0, 1fr);
+    @media (--screen-60-to-80) {
+      --label-contents-width: minmax(0, 1fr);
+      --label-order-width: minmax(0, 1fr);
+    }
   }
 
   .school-label-detail-layout[data-category='sheet'] {
-    @media (--screen-from-60) {
+    @media (--screen-60-to-80) {
       --label-contents-width: calc(
         round((100% - var(--space-24)) / 2, var(--paper-square)) + 0.125rem
       );
+    }
+
+    @media (--screen-from-60) {
       border-image: var(--paper-rows);
     }
   }
 
-  .school-label-detail-layout[data-listed] {
-    --label-order-rows: auto auto 1fr;
-
-    @media (--screen-up-to-60) {
-      --form-edges:
-        inset 0.125rem 0 var(--color-border),
-        inset -0.125rem -0.125rem var(--color-border);
-      --form-radius: 0 0 var(--radius-18) var(--radius-18);
+  .school-label-detail-layout[data-split] {
+    @media (--large-screen) {
+      --label-contents-width: calc(var(--paper-square) * 8 + 0.125rem);
+      --label-order-gap: 0;
     }
   }
 
@@ -222,8 +217,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       border-radius: var(--radius-18);
       box-shadow: inset 0 0 0 0.125rem var(--color-border);
       display: grid;
-      gap: var(--space-10);
-      grid-template-rows: var(--label-order-rows, auto 1fr);
+      gap: var(--label-order-gap, var(--space-10));
+      grid-template-rows: auto 1fr;
       padding: var(--space-12) 0 0;
     }
 
@@ -237,7 +232,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     position: relative;
 
     @media (--screen-from-60) {
-      border-radius: var(--radius-16) var(--radius-16) 0 0;
+      border-radius: var(--radius-16) var(--radius-16)
+        var(--picture-end-radius, 0 0);
     }
   }
 
@@ -257,8 +253,19 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     }
   }
 
+  .school-label-detail-picture[data-category='kit'] {
+    @media (--large-screen) {
+      --picture-end-radius: var(--radius-16) var(--radius-16);
+      flex: 1;
+    }
+  }
+
   .school-label-detail-picture[data-category='sheet'] {
-    @media (--screen-from-60) {
+    @media (--large-screen) {
+      height: calc(var(--paper-square) * 7);
+    }
+
+    @media (--screen-60-to-80) {
       padding-bottom: calc(100% + var(--paper-square) + 0.125rem);
     }
 
