@@ -1,5 +1,6 @@
 ---
 import FormerPrice from '#components/FormerPrice.astro';
+import PictureNote from '#components/PictureNote.astro';
 import Price from '#components/Price.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
@@ -41,6 +42,9 @@ const wideSize = isKit ? '15rem' : '20rem';
         label={label}
         sizes={`(width > 60rem) ${wideSize}, (width > 45rem) 24rem, 38vw`}
       />
+      <span class="school-label-link-note" data-part="picture-note">
+        <PictureNote />
+      </span>
     </span>
     <span class="school-label-link-copy">
       <span class="school-label-link-description" data-part="label-description">
@@ -139,6 +143,13 @@ const wideSize = isKit ? '15rem' : '20rem';
     text-align: center;
   }
 
+  .school-label-link-note {
+    bottom: var(--space-6);
+    font-size: var(--font-size-11);
+    pointer-events: none;
+    position: absolute;
+  }
+
   .school-label-link-original {
     text-wrap: balance;
   }
@@ -149,6 +160,7 @@ const wideSize = isKit ? '15rem' : '20rem';
     display: flex;
     min-height: 100%;
     overflow: hidden;
+    position: relative;
     width: 100%;
   }
 
@@ -156,8 +168,20 @@ const wideSize = isKit ? '15rem' : '20rem';
     background: var(--label-tone-soft);
   }
 
+  .school-label-link-picture:not([data-cutout]) .school-label-link-note {
+    right: var(--space-6);
+  }
+
   .school-label-link-picture[data-cutout] {
     background: var(--color-surface);
+    padding: 0 0 var(--space-28);
+  }
+
+  .school-label-link-picture[data-cutout] .school-label-link-note {
+    left: 0;
+    margin-inline: auto;
+    right: 0;
+    width: max-content;
   }
 
   .school-label-link-price {

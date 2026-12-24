@@ -1,5 +1,7 @@
-import type { Locator } from '@playwright/test';
+import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import type { Box } from '#tests/browser/helpers/boxes';
+import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { desktopViewport } from '#tests/browser/helpers/viewports';
 
@@ -47,11 +49,42 @@ for (const viewport of phoneViewports) {
   });
 }
 
+for (const viewport of [...phoneViewports, desktopViewport]) {
+  test(`the note of a cutout stays below it at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    const cards = await openCards(page, viewport);
+    const cutouts = cards.filter({ has: page.locator('[data-cutout]') });
+    await expect(cutouts).not.toHaveCount(0);
+    for (const card of await cutouts.all()) {
+      const { note, picture } = await noteOf(card);
+      expect(picture.y + picture.height).toBeLessThanOrEqual(note.y);
+    }
+  });
+
+  test(`the note of a card fits its picture at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    const cards = await openCards(page, viewport);
+    for (const card of await cards.all()) {
+      const { note, picture } = await noteOf(card);
+      expect(note.x).toBeGreaterThanOrEqual(picture.x);
+      expect(note.x + note.width).toBeLessThanOrEqual(picture.x + picture.width);
+    }
+  });
+}
+
+test('the picture of every card on the home page carries the note', async ({ page }) => {
+  const cards = await openCards(page, desktopViewport);
+  for (const card of await cards.all()) {
+    await expect(card.locator('[data-part="picture-note"]')).toHaveText(
+      copy.text.illustrativePictureLabel,
+    );
+  }
+});
+
 test('the band of a card and its border are one color', async ({ page }) => {
-  await page.setViewportSize(desktopViewport);
-  await page.goto('/');
-  const cards = page.getByRole('main').locator('[data-part="school-label-link"]');
-  await expect(cards).not.toHaveCount(0);
+  const cards = await openCards(page, desktopViewport);
   for (const card of await cards.all()) {
     const { background, border } = await card.evaluate(readColors);
     expect(background).toBe(border);
@@ -76,9 +109,26 @@ async function expectSameRow(one: Locator, other: Locator): Promise<void> {
   }).toPass();
 }
 
+async function noteOf(card: Locator): Promise<CardNote> {
+  return {
+    note: await boxOf(card.locator('[data-part="picture-note"]')),
+    picture: await boxOf(card.locator('[data-part="school-label-picture"]')),
+  };
+}
+
+async function openCards(page: Page, viewport: ViewportSize): Promise<Locator> {
+  await page.setViewportSize(viewport);
+  await page.goto('/');
+  const cards = page.getByRole('main').locator('[data-part="school-label-link"]');
+  await expect(cards).not.toHaveCount(0);
+  return cards;
+}
+
 function readColors(element: Element): CardColors {
   const { backgroundColor, borderTopColor } = getComputedStyle(element);
   return { background: backgroundColor, border: borderTopColor };
 }
 
 type CardColors = { background: string; border: string };
+
+type CardNote = { note: Box; picture: Box };

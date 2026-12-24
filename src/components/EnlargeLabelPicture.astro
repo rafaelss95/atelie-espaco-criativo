@@ -1,6 +1,7 @@
 ---
 import HeartIcon from '#components/HeartIcon.astro';
 import Overlay from '#components/Overlay.astro';
+import PictureNote from '#components/PictureNote.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import WholeLabelPicture from '#components/WholeLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
@@ -41,9 +42,9 @@ const isCropped =
       <HeartIcon />
     </span>
     <WholeLabelPicture label={label} />
-    <p class="enlarge-label-picture-note">
-      {copy.text.illustrativePictureLabel}
-    </p>
+    <div class="enlarge-label-picture-note">
+      <PictureNote />
+    </div>
   </div>
 </Overlay>
 <style>
@@ -95,14 +96,9 @@ const isCropped =
   }
 
   .enlarge-label-picture-note {
-    background: var(--label-tone-ink);
-    border-radius: var(--radius-12);
     bottom: calc(var(--space-12) + env(safe-area-inset-bottom));
-    color: var(--color-fixed-white);
     font-size: var(--font-size-13);
-    font-weight: 700;
     left: var(--space-12);
-    padding: var(--space-2) var(--space-10);
     pointer-events: none;
     position: absolute;
   }

@@ -2,6 +2,7 @@
 import BackLink from '#components/BackLink.astro';
 import EnlargeLabelPicture from '#components/EnlargeLabelPicture.astro';
 import OrderBar from '#components/OrderBar.astro';
+import PictureNote from '#components/PictureNote.astro';
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
 import SchoolLabelItems from '#components/SchoolLabelItems.astro';
@@ -44,9 +45,9 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         data-pictured={hasFacts ? undefined : ''}
       >
         <EnlargeLabelPicture label={label} />
-        <p class="school-label-detail-note" data-part="picture-note">
-          {copy.text.illustrativePictureLabel}
-        </p>
+        <div class="school-label-detail-note" data-part="picture-note">
+          <PictureNote />
+        </div>
       </div>
       {hasFacts && !isListed && <SchoolLabelFacts label={label} />}
       {isKit && (
@@ -190,13 +191,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   }
 
   .school-label-detail-note {
-    background: var(--label-tone-ink);
-    border-radius: var(--radius-12);
     bottom: var(--space-8);
-    color: var(--color-fixed-white);
     font-size: var(--font-size-13);
-    font-weight: 700;
-    padding: var(--space-2) var(--space-10);
     pointer-events: none;
     position: absolute;
     right: var(--space-8);
