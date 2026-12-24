@@ -8,6 +8,7 @@ export function startProcess({ signal }: Page): void {
   if (steps == null) {
     return;
   }
+  let animations: ReadonlyArray<Animation> = [];
   const observer = new IntersectionObserver(
     (entries) => {
       const entry = entries.at(-1);
@@ -16,8 +17,11 @@ export function startProcess({ signal }: Page): void {
       }
       if (!entry.isIntersecting) {
         steps.toggleAttribute('data-playing', false);
+        rewind(animations);
+        return;
       }
-      if (entry.intersectionRatio >= START_RATIO) {
+      if (entry.intersectionRatio >= START_RATIO && !Object.hasOwn(steps.dataset, 'playing')) {
+        animations = steps.getAnimations({ subtree: true });
         steps.toggleAttribute('data-playing', true);
       }
     },
@@ -27,4 +31,10 @@ export function startProcess({ signal }: Page): void {
   signal.addEventListener('abort', () => {
     observer.unobserve(steps);
   });
+}
+
+function rewind(animations: ReadonlyArray<Animation>): void {
+  for (const animation of animations) {
+    animation.currentTime = 0;
+  }
 }

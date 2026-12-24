@@ -1,102 +1,116 @@
 import type { Page } from '#scripts/state';
+import { startDrag } from '#scripts/drag';
+import { FrameLoop } from '#scripts/frame-loop';
+import { Inertia } from '#scripts/inertia';
 
 const CARD_IN_MILLISECONDS = 4500;
 const COPIES_PER_CARD = 2;
 const POINTER_QUERY = '(hover: hover)';
 
 class Marquee {
-  private readonly animation: Animation;
-  private draggedFrom: number | null = null;
+  public readonly isMouseDraggable = true;
+  public readonly isRing = true;
+  private readonly cardCount: number;
   private readonly frame: HTMLElement;
+  private inertia = new Inertia(0);
+  private isInHand = false;
   private isOnScreen = false;
-  private readonly round: number;
+  private readonly loop = new FrameLoop();
+  private offset = 0;
+  private round = 0;
   private readonly track: HTMLElement;
 
   public constructor({ cards, frame, track }: MarqueeParts) {
+    this.cardCount = cards.length;
     this.frame = frame;
-    this.round = cards.length * CARD_IN_MILLISECONDS;
     this.track = track;
     track.replaceChildren(...cards, ...cards.map((card) => copyOf(card)));
-    this.animation = track.animate(
-      { transform: ['translateX(0)', 'translateX(-50%)'] },
-      { duration: this.round, iterations: Infinity },
-    );
+    this.resize();
   }
 
-  public dragTo(place: number): void {
-    if (this.draggedFrom == null) {
-      return;
-    }
-    const share = (COPIES_PER_CARD * (this.draggedFrom - place)) / this.track.offsetWidth;
-    this.moveBy(share * this.round);
-    this.draggedFrom = place;
-  }
-
-  public hold(place: number): void {
-    this.draggedFrom = place;
+  public coast(speed: number): void {
+    this.inertia = new Inertia(speed);
+    this.isInHand = false;
     this.refresh();
   }
 
-  public moveBy(elapsed: number): void {
-    const moment = Number(this.animation.currentTime ?? 0) + elapsed;
-    this.animation.currentTime = ((moment % this.round) + this.round) % this.round;
+  public pass(direction: number): void {
+    this.shift(direction * this.step);
   }
 
   public refresh(): void {
-    if (this.isOnScreen && this.draggedFrom == null && !isHeld(this.frame)) {
-      this.animation.play();
+    if (this.isInHand || !this.isOnScreen) {
+      this.loop.stop();
       return;
     }
-    this.animation.pause();
+    if (!this.loop.isRunning) {
+      this.loop.run((elapsed) => this.advance(elapsed));
+    }
   }
 
-  public release(): void {
-    this.draggedFrom = null;
-    this.refresh();
+  public resize(): void {
+    const share = this.round > 0 ? this.offset / this.round : 0;
+    this.round = this.track.offsetWidth / COPIES_PER_CARD;
+    this.place(share * this.round);
+  }
+
+  public shift(distance: number): void {
+    this.place(this.offset + distance);
   }
 
   public show(isOnScreen: boolean): void {
     this.isOnScreen = isOnScreen;
     this.refresh();
   }
+
+  public stop(): void {
+    this.isInHand = true;
+    this.inertia = new Inertia(0);
+    this.refresh();
+  }
+
+  public get isCoasting(): boolean {
+    return !this.inertia.isOver;
+  }
+
+  private advance(elapsed: number): boolean {
+    const isWaiting = isHeld(this.frame);
+    const distance = isWaiting ? 0 : (elapsed * this.step) / CARD_IN_MILLISECONDS;
+    this.shift(distance + this.inertia.advance(elapsed));
+    return !isWaiting || this.isCoasting;
+  }
+
+  private place(offset: number): void {
+    const { round, track } = this;
+    if (round === 0) {
+      return;
+    }
+    this.offset = offset - Math.floor(offset / round) * round;
+    track.style.setProperty('transform', `translateX(${String(-this.offset)}px)`);
+  }
+
+  private get step(): number {
+    return this.round / this.cardCount;
+  }
 }
 
 export function startMarquee({ signal }: Page, parts: MarqueeParts): void {
-  const { frame } = parts;
+  const { frame, track } = parts;
   const marquee = new Marquee(parts);
-  const steps = new Map([
-    ['ArrowLeft', -CARD_IN_MILLISECONDS],
-    ['ArrowRight', CARD_IN_MILLISECONDS],
-  ]);
-  const observer = new IntersectionObserver((entries) => {
+  const visibility = new IntersectionObserver((entries) => {
     marquee.show(entries.at(-1)?.isIntersecting ?? false);
   });
-  observer.observe(frame);
-  frame.addEventListener(
-    'pointerdown',
-    ({ clientX, pointerId }) => {
-      frame.setPointerCapture(pointerId);
-      marquee.hold(clientX);
-    },
-    { signal },
-  );
-  frame.addEventListener(
-    'pointermove',
-    ({ clientX }) => {
-      marquee.dragTo(clientX);
-    },
-    { signal },
-  );
-  frame.addEventListener(
-    'keydown',
-    ({ key }) => {
-      marquee.moveBy(steps.get(key) ?? 0);
-    },
-    { signal },
-  );
-  for (const name of ['pointercancel', 'pointerup']) {
-    frame.addEventListener(name, marquee.release.bind(marquee), { signal });
-  }
+  visibility.observe(frame);
+  const size = new ResizeObserver(() => {
+    marquee.resize();
+  });
+  size.observe(track);
+  signal.addEventListener('abort', () => {
+    visibility.unobserve(frame);
+    size.unobserve(track);
+    marquee.show(false);
+  });
+  startDrag(frame, marquee, signal);
   for (const name of ['blur', 'focus', 'pointerenter', 'pointerleave']) {
     frame.addEventListener(name, marquee.refresh.bind(marquee), { signal });
   }

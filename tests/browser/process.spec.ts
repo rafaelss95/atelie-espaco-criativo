@@ -47,6 +47,22 @@ test.describe('with motion', () => {
   });
 });
 
+test('the steps play from the start each time the visitor comes back to them', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const steps = stepsOf(page);
+  await steps.scrollIntoViewIfNeeded();
+  const first = await pendingAnimations(steps);
+  expect(first).toBeGreaterThan(0);
+  await expect.poll(() => pendingAnimations(steps), { timeout: 15_000 }).toBe(0);
+  await page.locator('[data-part="hero-stage"]').scrollIntoViewIfNeeded();
+  await expect(steps).not.toHaveAttribute('data-playing');
+  await expect.poll(() => pendingAnimations(steps)).toBe(first);
+  await steps.scrollIntoViewIfNeeded();
+  await expect(steps).toHaveAttribute('data-playing', '');
+  await expect.poll(() => pendingAnimations(steps), { timeout: 15_000 }).toBe(0);
+});
+
 test('the label lands on the picture of each step', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
