@@ -132,9 +132,9 @@ test('a card says little and the page of the label says it all', async ({ page }
   await expect(page.locator('[data-part="school-label-facts"]')).toContainText(
     '53 etiquetas no total',
   );
-  const facts = page.locator('[data-part="school-label-facts"]');
+  const detail = page.locator('[data-part="label-detail"]');
   for (const text of details) {
-    await expect(facts).toContainText(text);
+    await expect(detail).toContainText(text);
   }
 });
 

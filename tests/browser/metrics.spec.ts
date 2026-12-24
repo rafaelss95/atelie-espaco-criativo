@@ -151,7 +151,7 @@ for (const viewport of [smallPhoneViewport, phoneViewport, largePhoneViewport]) 
     const { legal, link, shop, tagline } = await footerLines(page);
     expect(shop.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
     expect(link.x).toBe(tagline.x);
-    expect(link.y).toBeGreaterThanOrEqual(shop.y + shop.height - EDGE_IN_PIXELS);
+    expect(Math.round((link.y - shop.y) / link.height)).toBe(1);
     expect(Math.round(legal.height / link.height)).toBe(LEGAL_LINE_COUNT);
   });
 }
