@@ -9,9 +9,17 @@ export async function assetOrHome(
   environment: WorkerEnvironment,
 ): Promise<Response> {
   const response = await environment.ASSETS.fetch(request);
-  return response.status === MISSING_STATUS && isPageRequest(request)
-    ? redirectToHome(request)
-    : response;
+  if (response.status !== MISSING_STATUS) {
+    return response;
+  }
+  return isPageRequest(request) ? redirectToHome(request) : missingFile();
+}
+
+function missingFile(): Response {
+  return new Response(null, {
+    headers: { 'Cache-Control': 'no-store' },
+    status: HttpStatusCode.NOT_FOUND,
+  });
 }
 
 function redirectToHome(request: Request): Response {
