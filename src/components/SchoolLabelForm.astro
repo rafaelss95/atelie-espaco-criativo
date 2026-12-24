@@ -1,6 +1,7 @@
 ---
 import Button from '#components/Button.astro';
 import FloatField from '#components/FloatField.astro';
+import LabelExtra from '#components/LabelExtra.astro';
 import SchoolLabelOptions from '#components/SchoolLabelOptions.astro';
 import SheetNotice from '#components/SheetNotice.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
@@ -15,7 +16,13 @@ type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
 ---
-<form class="school-label-form" data-part="label-form" tabindex="-1">
+<form
+  class="school-label-form"
+  data-original-price={label.originalPriceInReais}
+  data-part="label-form"
+  data-price={label.priceInReais}
+  tabindex="-1"
+>
   {!hasPricedChoice(label.options) && (
     <input name="label-price" type="hidden" value={schoolLabelPrice(label)} />
   )}
@@ -43,17 +50,17 @@ const { label } = Astro.props as Properties;
           type="text"
         />
       </FloatField>
+      <FloatField label={copy.text.schoolLabelThemeLabel}>
+        <input
+          aria-label={copy.text.schoolLabelThemeLabel}
+          autocomplete="off"
+          maxlength="60"
+          name="label-theme"
+          placeholder={copy.text.schoolLabelThemePlaceholder}
+          type="text"
+        />
+      </FloatField>
     </div>
-    <FloatField label={copy.text.schoolLabelThemeLabel}>
-      <input
-        aria-label={copy.text.schoolLabelThemeLabel}
-        autocomplete="off"
-        maxlength="60"
-        name="label-theme"
-        placeholder={copy.text.schoolLabelThemePlaceholder}
-        type="text"
-      />
-    </FloatField>
     <div class="school-label-form-observations">
       <FloatField label={copy.text.observationsLabel}>
         <textarea
@@ -75,6 +82,7 @@ const { label } = Astro.props as Properties;
         </div>
       )}
     </div>
+    <LabelExtra />
   </div>
   <Button
     dataKind={ButtonKind.WHATSAPP}
@@ -129,7 +137,7 @@ const { label } = Astro.props as Properties;
 
     @media (--screen-from-60) {
       gap: var(--space-12);
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
     }
 
     @media (--screen-up-to-60) {

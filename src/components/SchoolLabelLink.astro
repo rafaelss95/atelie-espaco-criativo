@@ -31,7 +31,7 @@ const wideSize = isKit ? '15rem' : '20rem';
 >
   <strong class="school-label-link-name">{label.name}</strong>
   <span class="school-label-link-body">
-    <span class="school-label-link-picture" data-category={label.category}>
+    <span class="school-label-link-picture">
       <SchoolLabelPicture
         isFirst={isFirst}
         label={label}
@@ -142,18 +142,11 @@ const wideSize = isKit ? '15rem' : '20rem';
   .school-label-link-picture {
     align-items: center;
     aspect-ratio: var(--label-picture-ratio);
+    background: var(--label-tone-soft);
     display: flex;
     min-height: 100%;
     overflow: hidden;
     width: 100%;
-  }
-
-  .school-label-link-picture:not([data-category='collection']) {
-    background: var(--label-tone-soft);
-  }
-
-  .school-label-link-picture[data-category='collection'] {
-    background: var(--paper-grid);
   }
 
   .school-label-link-price {

@@ -11,7 +11,7 @@ const PLACE_TOLERANCE_IN_PIXELS = 12;
 
 for (const way of ['link', 'browser']) {
   for (const address of ['/', '/#duvidas-frequentes']) {
-    for (const name of ['Cartela avulsa mista', 'Chaveiro', 'Coleção Aluninhos']) {
+    for (const name of ['Cartela avulsa mista', 'Chaveiro']) {
       test(`the ${way} goes back to ${name} on ${address}`, async ({ page }) => {
         await page.goto(address);
         await settlePage(page);

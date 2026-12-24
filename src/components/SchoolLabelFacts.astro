@@ -21,18 +21,11 @@ const sizes = label.items.flatMap(
   class="school-label-facts"
   data-listed={isListed ? '' : undefined}
   data-part="school-label-facts"
-  data-plain={label.itemsHeading == null ? '' : undefined}
 >
-  {label.itemsHeading != null && (
-    <div class="school-label-facts-top">
-      {isListed ? (
-        <ChoiceTop label={label.itemsHeading} note={schoolLabelTotal(total)}>
-          <ShowLabelSizes />
-        </ChoiceTop>
-      ) : (
-        <strong class="school-label-facts-heading">{label.itemsHeading}</strong>
-      )}
-    </div>
+  {isListed && label.itemsHeading != null && (
+    <ChoiceTop label={label.itemsHeading} note={schoolLabelTotal(total)}>
+      <ShowLabelSizes />
+    </ChoiceTop>
   )}
   <div class="school-label-facts-body">
     {isListed && (
@@ -58,16 +51,6 @@ const sizes = label.items.flatMap(
     min-width: 0;
   }
 
-  .school-label-facts-heading {
-    color: var(--color-heading);
-    display: block;
-    font-family: var(--font-display);
-    font-size: min(4.8vw, var(--font-size-26));
-    font-weight: var(--font-weight-display);
-    line-height: var(--line-height-flat);
-    text-align: center;
-  }
-
   .school-label-facts-material {
     display: grid;
     font-size: var(--font-size-14);
@@ -80,13 +63,11 @@ const sizes = label.items.flatMap(
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .school-label-facts-top {
-    padding: var(--facts-top-padding, var(--space-10) var(--space-12));
+  .school-label-facts:not([data-listed]) {
+    --items-alignment: center;
   }
 
   .school-label-facts[data-listed] {
-    --facts-top-padding: 0;
-
     @media (--screen-from-60) {
       border-bottom: 0.0625rem solid var(--color-border);
       justify-self: center;
@@ -117,9 +98,5 @@ const sizes = label.items.flatMap(
       gap: var(--space-12);
       padding: 0 0 var(--space-16);
     }
-  }
-
-  .school-label-facts[data-plain] {
-    --items-alignment: center;
   }
 </style>

@@ -2,24 +2,15 @@ import type { SchoolLabel, SchoolLabelChoice } from '#source/school-labels';
 import { currencyAmount, schoolLabelSizedUnits, startingPrice } from '#source/copy';
 import { formatReaisDigits } from '#source/format-price';
 
-export function choicePrices({
-  originalPriceInReais,
-  priceInReais,
-}: SchoolLabelChoice): ChoicePrices | null {
-  if (priceInReais == null) {
-    return null;
-  }
-  return {
-    originalPrice: originalPriceInReais == null ? null : priceText(originalPriceInReais),
-    price: priceText(priceInReais),
-  };
+export function choicePrice({ priceInReais }: SchoolLabelChoice): string | null {
+  return priceInReais == null ? null : priceText(priceInReais);
 }
 
 export function choiceText(choice: SchoolLabelChoice): string {
   const { label, mark } = choice;
   const text = mark == null ? label : schoolLabelSizedUnits(label, mark);
-  const prices = choicePrices(choice);
-  return prices == null ? text : `${text} ${prices.price}`;
+  const price = choicePrice(choice);
+  return price == null ? text : `${text} ${price}`;
 }
 
 export function firstPrice({ priceInReais }: SchoolLabel): string {
@@ -39,8 +30,6 @@ export function schoolLabelPrice({ options, priceInReais }: SchoolLabel): string
   return hasPricedChoice(options) ? startingPrice(price) : price;
 }
 
-function priceText(value: number): string {
+export function priceText(value: number): string {
   return currencyAmount(formatReaisDigits(value));
 }
-
-export type ChoicePrices = { originalPrice: string | null; price: string };

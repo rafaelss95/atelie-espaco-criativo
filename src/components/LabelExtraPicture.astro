@@ -1,0 +1,27 @@
+---
+import { Picture } from 'astro:assets';
+import studentCollection from '#assets/school-labels/student-collection.webp';
+
+type Properties = { alt: string; sizes: string };
+
+const { alt, sizes } = Astro.props as Properties;
+---
+<Picture
+  alt={alt}
+  class="label-extra-picture"
+  data-part="label-extra-picture"
+  fallbackFormat="webp"
+  formats={['avif']}
+  quality={60}
+  sizes={sizes}
+  src={studentCollection}
+  widths={[240, 360, 540, 720]}
+/>
+<style>
+  .label-extra-picture {
+    display: block;
+    filter: var(--cutout-filter);
+    height: auto;
+    width: 100%;
+  }
+</style>

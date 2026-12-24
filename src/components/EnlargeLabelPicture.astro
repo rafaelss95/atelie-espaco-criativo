@@ -49,12 +49,13 @@ const isCropped =
 </Overlay>
 <style>
   .enlarge-label-picture {
+    background: var(--label-tone-soft);
     border: 0;
     cursor: zoom-in;
     display: block;
     isolation: isolate;
     overflow: hidden;
-    padding: 0 0 var(--picture-room, 0);
+    padding: 0;
     transition: opacity var(--duration-200) ease;
     width: 100%;
   }
@@ -116,18 +117,9 @@ const isCropped =
     }
   }
 
-  .enlarge-label-picture:not([data-category='collection']) {
-    background: var(--label-tone-soft);
-  }
-
   .enlarge-label-picture:not([data-category='kit']) {
     inset: 0;
     position: absolute;
-  }
-
-  .enlarge-label-picture[data-category='collection'] {
-    --picture-room: 2rem;
-    background: none;
   }
 
   @keyframes enlarge-label-picture-beat {

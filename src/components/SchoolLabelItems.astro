@@ -13,13 +13,8 @@ const items = label.items.filter((item) => !isStickerSize(item));
 ---
 {items.length > 0 && (
   <ul class="school-label-items">
-    {items.map(({ count = 1, mark, size, title }) => (
+    {items.map(({ count = 1, size, title }) => (
       <li class="school-label-items-entry">
-        {mark != null && (
-          <span aria-hidden="true" class="school-label-items-mark">
-            {mark}
-          </span>
-        )}
         <span class="school-label-items-text">
           <strong>{title}</strong>{' '}
           {size != null && <span class="school-label-items-note">{size}</span>}
@@ -69,20 +64,6 @@ const items = label.items.filter((item) => !isStickerSize(item));
     filter: var(--cutout-filter);
     height: var(--items-keychain-height, 4.5rem);
     width: auto;
-  }
-
-  .school-label-items-mark {
-    align-items: center;
-    background: var(--label-tone);
-    border-radius: var(--radius-6);
-    color: var(--label-tone-ink);
-    display: inline-flex;
-    flex: none;
-    font-weight: 900;
-    height: 1.75rem;
-    justify-content: center;
-    line-height: var(--line-height-flat);
-    width: 1.75rem;
   }
 
   .school-label-items-note {
