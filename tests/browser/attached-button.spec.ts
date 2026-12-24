@@ -26,6 +26,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
 }
 
 test('a press on the order button changes its color and keeps its edges', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/etiquetas/kit-basico');
   const order = page.locator(ORDER);
   await order.scrollIntoViewIfNeeded();
