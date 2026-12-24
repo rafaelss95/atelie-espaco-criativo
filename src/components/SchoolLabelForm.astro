@@ -95,20 +95,18 @@ const { label } = Astro.props as Properties;
     </div>
     <LabelExtra />
   </div>
-  <div class="school-label-form-end" data-part="order-end">
-    <OrderTotal amount={firstPrice(label)} />
-    <Button
-      dataKind={ButtonKind.WHATSAPP}
-      dataPart="label-order-link"
-      href={whatsappSiteOrderHref()}
-      isAttached
-      rel="noopener"
-      target="_blank"
-    >
-      <WhatsAppIcon />
-      {copy.text.orderOnWhatsAppLabel}
-    </Button>
-  </div>
+  <OrderTotal amount={firstPrice(label)} />
+  <Button
+    dataKind={ButtonKind.WHATSAPP}
+    dataPart="label-order-link"
+    href={whatsappSiteOrderHref()}
+    isAttached
+    rel="noopener"
+    target="_blank"
+  >
+    <WhatsAppIcon />
+    {copy.text.orderOnWhatsAppLabel}
+  </Button>
 </form>
 <style>
   .school-label-form {
@@ -116,21 +114,16 @@ const { label } = Astro.props as Properties;
     flex-direction: column;
     min-width: 0;
 
+    @media (--screen-from-60) {
+      --card-room: var(--space-18);
+    }
+
     @media (--screen-up-to-60) {
+      --card-room: var(--space-16);
       background: var(--color-surface);
       border-radius: var(--form-radius, var(--radius-18));
       box-shadow: var(--form-edges, inset 0 0 0 0.125rem var(--color-border));
       grid-area: form;
-    }
-  }
-
-  .school-label-form-end {
-    display: grid;
-
-    @media (--screen-from-60) {
-      --button-attached-radius: 0 0 var(--radius-18);
-      --button-padding: var(--space-12);
-      grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr);
     }
   }
 
@@ -141,13 +134,11 @@ const { label } = Astro.props as Properties;
     justify-content: space-between;
 
     @media (--screen-from-60) {
-      --card-room: var(--space-18);
-      gap: var(--space-12);
-      padding: 0 var(--card-room) var(--space-14);
+      gap: var(--space-10);
+      padding: 0 var(--card-room) var(--space-12);
     }
 
     @media (--screen-up-to-60) {
-      --card-room: var(--space-16);
       gap: var(--space-16);
       padding: var(--card-room);
     }
@@ -156,6 +147,10 @@ const { label } = Astro.props as Properties;
   .school-label-form-hint {
     color: var(--color-text-muted);
     font-size: var(--font-size-14);
+
+    @media (--screen-from-60) {
+      line-height: var(--line-height-cozy);
+    }
   }
 
   .school-label-form-names {

@@ -10,7 +10,11 @@ type Properties = { label: SchoolLabel };
 const { label } = Astro.props as Properties;
 const isDescribed = label.category !== SchoolLabelCategory.SHEET;
 ---
-<div class="school-label-summary" data-part="school-label-summary">
+<div
+  class="school-label-summary"
+  data-described={isDescribed ? '' : undefined}
+  data-part="school-label-summary"
+>
   <h1 class="school-label-summary-title" data-part="label-title">
     {label.name}
   </h1>
@@ -38,7 +42,7 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
 
     @media (--screen-from-60) {
       border-bottom: 0.0625rem solid var(--color-border);
-      padding: 0 var(--space-18) var(--space-14);
+      padding: 0 var(--space-18) var(--space-12);
     }
 
     @media (--screen-up-to-60) {
@@ -62,10 +66,7 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
     color: var(--color-text-muted);
     font-size: var(--font-size-15);
     line-height: var(--line-height-snug);
-
-    @media (--large-screen) {
-      grid-column: 1 / -1;
-    }
+    text-wrap: balance;
   }
 
   .school-label-summary-price {
@@ -75,6 +76,7 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
     @media (--large-screen) {
       align-items: flex-end;
       flex-direction: column;
+      grid-column: 2;
     }
 
     @media (--medium-screen) {
@@ -90,5 +92,11 @@ const isDescribed = label.category !== SchoolLabelCategory.SHEET;
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
     overflow-wrap: break-word;
+  }
+
+  .school-label-summary[data-described] .school-label-summary-price {
+    @media (--large-screen) {
+      grid-row: 1 / span 2;
+    }
   }
 </style>
