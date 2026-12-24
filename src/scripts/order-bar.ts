@@ -19,7 +19,7 @@ export function startOrderBar({ signal }: Page): void {
     { rootMargin: FORM_REACHED_MARGIN },
   );
   observer.observe(form);
-  findPart('order-bar-button', HTMLElement, bar)?.addEventListener(
+  bar.addEventListener(
     'click',
     () => {
       form.focus({ preventScroll: true });

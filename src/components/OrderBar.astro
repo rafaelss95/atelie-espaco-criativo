@@ -1,8 +1,6 @@
 ---
-import Button from '#components/Button.astro';
-import Price from '#components/Price.astro';
+import ArrowDownIcon from '#components/ArrowDownIcon.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import { ButtonKind } from '#source/button';
 import { copy } from '#source/copy';
 import { firstPrice } from '#source/school-label-price';
 
@@ -10,31 +8,33 @@ type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
 ---
-<div class="order-bar" data-part="order-bar">
-  <p class="order-bar-copy">
-    <span class="order-bar-name">{label.name}</span>
-    <strong class="order-bar-price">
-      <Price amount={firstPrice(label)} part="chosen-price" />
-    </strong>
-  </p>
-  <Button dataKind={ButtonKind.WHATSAPP} dataPart="order-bar-button">
-    {copy.text.orderBarLabel}
-  </Button>
-</div>
+<button class="order-bar" data-part="order-bar" type="button">
+  <span class="order-bar-copy">
+    <span class="order-bar-title">{copy.text.orderBarLabel}</span>{' '}
+    <span class="order-bar-price" data-part="chosen-price">
+      {firstPrice(label)}
+    </span>
+  </span>
+  <span class="order-bar-arrow">
+    <ArrowDownIcon />
+  </span>
+</button>
 <style>
   .order-bar {
     align-items: center;
-    background: var(--color-surface);
-    border-top: 0.0625rem solid var(--color-border);
+    background: var(--order-bar-background, var(--color-whatsapp));
+    border: 0;
     bottom: 0;
-    box-shadow: 0 -0.375rem 1.125rem rgb(71 37 49 / 8%);
+    box-shadow: 0 -0.5rem 1.5rem -0.75rem rgb(71 37 49 / 25%);
+    color: var(--color-fixed-white);
     gap: var(--space-12);
-    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-columns: 1fr auto 1fr;
     left: 0;
-    padding: var(--space-8) var(--space-16)
-      calc(var(--space-8) + env(safe-area-inset-bottom));
+    min-height: 4rem;
+    padding: var(--space-10) var(--space-20)
+      calc(var(--space-10) + env(safe-area-inset-bottom));
     position: fixed;
-    right: 0;
+    width: 100%;
     z-index: var(--layer-footer);
 
     @media (--screen-from-45) {
@@ -47,28 +47,48 @@ const { label } = Astro.props as Properties;
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
+        background-color var(--duration-250) ease,
         translate var(--duration-450) var(--ease-spring),
         visibility var(--duration-450) ease;
     }
   }
 
-  .order-bar-copy {
+  .order-bar-arrow {
     display: grid;
-    gap: var(--space-2);
-    line-height: var(--line-height-snug);
-    min-width: 0;
+    grid-column: 3;
+    justify-self: end;
   }
 
-  .order-bar-name {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-13);
-    font-weight: 700;
+  .order-bar-copy {
+    display: grid;
+    grid-column: 2;
+    justify-items: center;
+    line-height: var(--line-height-snug);
   }
 
   .order-bar-price {
-    font-size: var(--font-size-22);
-    font-weight: 900;
-    line-height: var(--line-height-flat);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+  }
+
+  .order-bar-title {
+    font-size: var(--font-size-17);
+    font-weight: 800;
+  }
+
+  .order-bar:active {
+    --order-bar-background: var(--color-whatsapp-strong);
+  }
+
+  .order-bar:focus-visible {
+    outline-color: var(--color-fixed-white);
+    outline-offset: -0.4375rem;
+  }
+
+  .order-bar:hover {
+    @media (hover: hover) {
+      --order-bar-background: var(--color-whatsapp-strong);
+    }
   }
 
   .order-bar:not([data-in]) {
