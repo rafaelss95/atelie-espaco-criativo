@@ -3,6 +3,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { copy, labelOrderExtra, labelOrderTotal, schoolLabelPrice } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
+import { settle } from '#tests/browser/helpers/motion';
 import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
 import { phoneViewport } from '#tests/browser/helpers/viewports';
 
@@ -73,7 +74,30 @@ test('a tap on the picture picks the extra', async ({ page }) => {
 test('the colors of the extra change at once, so its price never fades away', async ({ page }) => {
   await page.goto(STICKER_PATH);
   await extraOf(page).check();
-  expect(await movingColors(page.locator('[data-part="label-extra-foot"]'))).toEqual([]);
+  const moving = await movingProperties(page.locator('[data-part="label-extra-foot"]'));
+  expect(moving.filter((property) => property.includes('color'))).toEqual([]);
+});
+
+test('a tap leaves no film of the browser over the extra', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  await expect(extraOf(page)).toHaveCSS('-webkit-tap-highlight-color', 'rgba(0, 0, 0, 0)');
+});
+
+test('a press never lifts a part of the extra to a layer that repaints its picture', async ({
+  page,
+}) => {
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  await card.scrollIntoViewIfNeeded();
+  await settle(page.getByRole('main'));
+  await card.hover();
+  await page.mouse.down();
+  expect(await movingProperties(card)).toEqual([]);
+  await page.mouse.up();
+  await expect(extraOf(page)).toBeChecked();
+  const moving = await movingProperties(card);
+  expect(moving.filter((property) => property !== 'stroke-dashoffset')).toEqual([]);
+  await expect(card.getByRole('img')).toHaveAttribute('decoding', 'sync');
 });
 
 test('the question of the extra fits in one line @safari', async ({ page }) => {
@@ -110,14 +134,12 @@ function linesOf(element: Element): number {
   return Math.round(height / Number(getComputedStyle(element).lineHeight.replace('px', '')));
 }
 
-function movingColors(foot: Locator): Promise<string[]> {
-  return foot.evaluate((element) =>
+function movingProperties(part: Locator): Promise<string[]> {
+  return part.evaluate((element) =>
     element
       .getAnimations({ subtree: true })
       .flatMap((animation) =>
-        animation instanceof CSSTransition && animation.transitionProperty.includes('color')
-          ? [animation.transitionProperty]
-          : [],
+        animation instanceof CSSTransition ? [animation.transitionProperty] : [],
       ),
   );
 }
