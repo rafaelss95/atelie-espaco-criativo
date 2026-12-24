@@ -1,7 +1,6 @@
 ---
 import LabelExtraPicture from '#components/LabelExtraPicture.astro';
 import LabelIcon from '#components/LabelIcon.astro';
-import Price from '#components/Price.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { copy, labelExtraPrice } from '#source/copy';
@@ -25,7 +24,7 @@ const extra = await activeLabelExtra();
         <p class="label-extra-section-intro">{copy.text.labelExtraIntro}</p>
         <p class="label-extra-section-price">
           <strong class="label-extra-section-amount">
-            <Price amount={labelExtraPrice(priceText(extra.priceInReais))} />
+            {labelExtraPrice(priceText(extra.priceInReais))}
           </strong>{' '}
           {copy.text.labelExtraEverywhere}
         </p>
@@ -35,8 +34,10 @@ const extra = await activeLabelExtra();
 )}
 <style>
   .label-extra-section-amount {
+    color: var(--color-text-accent-strong);
     font-size: var(--font-size-18);
     font-weight: 900;
+    white-space: nowrap;
   }
 
   .label-extra-section-body {
