@@ -92,6 +92,17 @@ for (const size of [phoneViewport, ...largeDesktopViewports]) {
   });
 }
 
+for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
+  test(`the hidden footer leaves no line at the bottom at ${sizeName(size)}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const footer = page.locator('[data-part="footer"]');
+    await settle(footer);
+    const box = await boxOf(footer);
+    expect(box.y).toBeGreaterThan(size.height);
+  });
+}
+
 for (const path of ['/', '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico']) {
   test(`the floating buttons stay above the footer at the end of ${path}`, async ({ page }) => {
     await page.goto(path);
