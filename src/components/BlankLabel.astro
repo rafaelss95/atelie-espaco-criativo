@@ -5,7 +5,7 @@ import { copy } from '#source/copy';
 
 const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
 ---
-<div class="blank-label">
+<div class="blank-label" data-part="blank-label">
   <ProcessLabel sizes="(width > 60rem) 24rem, 20rem" />
   <div class="blank-label-plate">
     {fields.map((field) => (
@@ -44,7 +44,8 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     width: 14%;
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: blank-label-tap var(--duration-4500) ease-in-out infinite;
+      animation: blank-label-tap var(--duration-4500) ease-in-out infinite
+        var(--scene-state);
     }
   }
 

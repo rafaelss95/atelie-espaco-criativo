@@ -1,100 +1,92 @@
 import type { SchoolChild } from '#scripts/child';
-import type { Range, Step } from '#scripts/child-poses';
+import type { Gestures } from '#scripts/child-gestures';
+import type { Step } from '#scripts/child-poses';
+import { gestures } from '#scripts/child-gestures';
 import { between } from '#scripts/child-poses';
 
 const CHEER_TIME = 1500;
 const FLIGHT = 'cubic-bezier(0.2, 0.7, 0.5, 1)';
 const LANDING = 'cubic-bezier(0.5, 0, 0.8, 0.5)';
-const cheering = new WeakSet<SchoolChild>();
+const SETTLE_TIME = 150;
+const cheerCounts = new WeakMap<SchoolChild, number>();
+const hops = {
+  duration: { high: 860, low: 720 },
+  steps: [
+    { easing: FLIGHT, height: 0.95, moment: 0.24, width: 1.03 },
+    { downInPercent: -4, easing: LANDING, moment: 0.5 },
+    { height: 0.965, moment: 0.74, width: 1.02 },
+    {},
+  ],
+} as const;
 const jumps = [
-  { easing: FLIGHT, height: 0.9, moment: 0.1, width: 1.06 },
-  { downInPercent: -7, easing: LANDING, height: 1.02, moment: 0.27, width: 0.98 },
-  { easing: FLIGHT, height: 0.93, moment: 0.43, width: 1.04 },
-  { downInPercent: -5, easing: LANDING, height: 1.01, moment: 0.59, width: 0.99 },
+  { easing: FLIGHT, height: 0.88, moment: 0.1, width: 1.07 },
+  { downInPercent: -4.5, easing: LANDING, moment: 0.27, width: 0.98 },
+  { easing: FLIGHT, height: 0.92, moment: 0.43, width: 1.05 },
+  { downInPercent: -3.5, easing: LANDING, moment: 0.59, width: 0.99 },
   { height: 0.96, moment: 0.74, width: 1.02 },
   {},
 ] as const;
-const hands = {
-  left: {
-    arms: ['left-arm', 'right-arm'],
-    cheer: [
-      { moment: 0.1, turnInDegrees: -12 },
-      { moment: 0.27, turnInDegrees: 126 },
-      { moment: 0.41, turnInDegrees: 104 },
-      { moment: 0.55, turnInDegrees: 128 },
-      { moment: 0.67, turnInDegrees: 108 },
-      { moment: 0.78, turnInDegrees: 118 },
-      {},
-    ],
-    lean: 4,
-    lift: { high: 720, low: 600 },
-    raised: 118,
-    spread: 13,
+const swings = [
+  { moment: 0.1, turnInDegrees: 14 },
+  { moment: 0.27, turnInDegrees: -15 },
+  { moment: 0.41, turnInDegrees: 12 },
+  { moment: 0.55, turnInDegrees: -15 },
+  { moment: 0.67, turnInDegrees: 12 },
+  { moment: 0.78, turnInDegrees: -9 },
+  {},
+] as const;
+const wave = {
+  beat: { high: 210, low: 170 },
+  count: { high: 4, low: 2 },
+  lean: 4,
+  lift: { high: 340, low: 260 },
+  spread: 13,
+} as const;
+export const studentGestures: Gestures = {
+  ...gestures,
+  hop: async (child) => {
+    if (cheersOf(child) === 0) {
+      await child.move('figure', hops.steps, between(hops.duration));
+    }
   },
-  right: {
-    arms: ['right-arm'],
-    cheer: [
-      { moment: 0.1, turnInDegrees: 8 },
-      { moment: 0.27, turnInDegrees: -16 },
-      { moment: 0.41, turnInDegrees: 10 },
-      { moment: 0.55, turnInDegrees: -16 },
-      { moment: 0.67, turnInDegrees: 10 },
-      { moment: 0.78, turnInDegrees: -10 },
-      {},
-    ],
-    lean: -4,
-    lift: { high: 340, low: 260 },
-    raised: -4,
-    spread: 11,
+  stretch: async (child) => {
+    if (cheersOf(child) === 0) {
+      await gestures.stretch(child);
+    }
   },
-} as const satisfies Record<string, Hand>;
-const shake = { beat: { high: 210, low: 170 }, count: { high: 4, low: 2 } } as const;
+  wave: waveHand,
+};
 
 export async function cheer(child: SchoolChild): Promise<void> {
-  const { arms, cheer: raises } = handOf(child);
-  cheering.add(child);
+  cheerCounts.set(child, cheersOf(child) + 1);
   await Promise.all([
+    child.move('figure', [{}], SETTLE_TIME),
     child.move('jump', jumps, CHEER_TIME),
-    ...arms.map((arm) => child.move(arm, raises, CHEER_TIME)),
+    child.move('arm', swings, CHEER_TIME),
   ]);
-  cheering.delete(child);
+  cheerCounts.set(child, cheersOf(child) - 1);
 }
 
-export async function waveHand(child: SchoolChild): Promise<void> {
-  const { arms, lean, lift, raised, spread } = handOf(child);
-  const [arm] = arms;
-  const time = between(lift);
-  const count = Math.floor(between(shake.count));
-  const beats = Array.from({ length: count }, () => [raised + spread, raised - spread]).flat();
-  const shakes = [...beats, raised].map((turnInDegrees) => ({ turnInDegrees }));
-  await Promise.all([
-    child.move('tilt', [{ turnInDegrees: lean }], time),
-    moveArm(child, arm, [{ turnInDegrees: raised }], time),
-  ]);
-  await moveArm(child, arm, shakes, shakes.length * between(shake.beat));
-  await Promise.all([child.move('tilt', [{}], time), moveArm(child, arm, [{}], time)]);
-}
-
-function handOf(child: SchoolChild): Hand {
-  return child.toward > 0 ? hands.left : hands.right;
+function cheersOf(child: SchoolChild): number {
+  return cheerCounts.get(child) ?? 0;
 }
 
 async function moveArm(
   child: SchoolChild,
-  arm: string,
   steps: ReadonlyArray<Step>,
   duration: number,
 ): Promise<void> {
-  if (!cheering.has(child)) {
-    await child.move(arm, steps, duration, { easing: 'ease-in-out' });
+  if (cheersOf(child) === 0) {
+    await child.move('arm', steps, duration, { easing: 'ease-in-out' });
   }
 }
 
-type Hand = {
-  arms: readonly [string, ...string[]];
-  cheer: ReadonlyArray<Step>;
-  lean: number;
-  lift: Range;
-  raised: number;
-  spread: number;
-};
+async function waveHand(child: SchoolChild): Promise<void> {
+  const time = between(wave.lift);
+  const count = Math.floor(between(wave.count));
+  const beats = Array.from({ length: count }, () => [wave.spread, -wave.spread]).flat();
+  const shakes = [...beats, 0].map((turnInDegrees) => ({ turnInDegrees }));
+  await child.move('tilt', [{ turnInDegrees: child.toward * wave.lean }], time);
+  await moveArm(child, shakes, shakes.length * between(wave.beat));
+  await child.move('tilt', [{}], time);
+}
