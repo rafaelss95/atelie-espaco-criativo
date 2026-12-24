@@ -1,7 +1,6 @@
 ---
 import ArrowRightIcon from '#components/ArrowRightIcon.astro';
 import OrderLabel from '#components/OrderLabel.astro';
-import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { firstPrice } from '#source/school-label-price';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
@@ -19,8 +18,7 @@ const { label } = Astro.props as Properties;
   target="_blank"
 >
   <span class="order-bar-copy">
-    <span class="order-bar-title" data-part="order-bar-title">
-      <WhatsAppIcon />
+    <span class="order-bar-title">
       <OrderLabel />
     </span>{' '}
     <span class="order-bar-price" data-part="chosen-total">
@@ -85,11 +83,8 @@ const { label } = Astro.props as Properties;
   }
 
   .order-bar-title {
-    align-items: center;
-    display: flex;
     font-size: var(--font-size-17);
     font-weight: 700;
-    gap: var(--space-8);
     line-height: var(--line-height-snug);
   }
 
