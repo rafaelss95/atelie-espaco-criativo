@@ -3,6 +3,11 @@ import { boxOf } from '#tests/browser/helpers/boxes';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
 const giftsBySlug = { chaveiro: 0, 'kit-completo': 2, 'kit-maternal': 1 };
+const partsUnderPicture = {
+  'cartela-avulsa': 'label-notice',
+  'colecao-aluninhos': 'school-label-facts',
+  'kit-basico': 'label-gift',
+};
 
 for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
   test(`the page of ${slug} draws every keychain that comes as a gift`, async ({ page }) => {
@@ -30,6 +35,22 @@ test('the kit lists its sizes under the price and its gift under the picture on 
   const giftBox = await boxOf(gift);
   expect(giftBox.y).toBeGreaterThanOrEqual(picture.y + picture.height);
   expect(giftBox.x + giftBox.width).toBeLessThanOrEqual(picture.x + picture.width);
+});
+
+test('the squares of the page run behind the text under the picture on a wide screen', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  for (const [slug, part] of Object.entries(partsUnderPicture)) {
+    await page.goto(`/etiquetas/${slug}`);
+    const contents = page.locator('[data-part="label-contents"]');
+    await expect(contents).toHaveCSS('background-image', 'none');
+    await expect(contents).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    const text = contents.locator(`[data-part="${part}"]`);
+    await expect(text).toBeVisible();
+    await expect(text).toHaveCSS('background-image', 'none');
+    await expect(text).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  }
 });
 
 test('the name and the price stay between the picture and the contents on a phone', async ({

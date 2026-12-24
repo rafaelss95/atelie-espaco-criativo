@@ -62,8 +62,10 @@ const sizes = label.items.flatMap(
   }
 
   .school-label-facts-body {
-    background: var(--color-surface);
-    border-radius: 0 0 var(--radius-16) var(--radius-16);
+    @media (--screen-up-to-60) {
+      background: var(--color-surface);
+      border-radius: 0 0 var(--radius-16) var(--radius-16);
+    }
   }
 
   .school-label-facts-heading {

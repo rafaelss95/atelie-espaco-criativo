@@ -57,7 +57,7 @@ const isPlain = label.itemsHeading == null;
         </div>
       )}
       {isSheet && (
-        <div class="school-label-detail-notice">
+        <div class="school-label-detail-notice" data-part="label-notice">
           <SheetNotice />
         </div>
       )}
@@ -87,7 +87,6 @@ const isPlain = label.itemsHeading == null;
 
   .school-label-detail-contents {
     @media (--screen-from-60) {
-      background: var(--color-surface);
       border: 0.125rem solid var(--color-border);
       border-radius: var(--radius-18);
       display: flex;
@@ -120,8 +119,6 @@ const isPlain = label.itemsHeading == null;
 
     @media (--screen-from-60) {
       align-items: center;
-      background: var(--color-surface);
-      border-radius: 0 0 var(--radius-16) var(--radius-16);
       display: grid;
       flex: 1;
     }
@@ -195,8 +192,6 @@ const isPlain = label.itemsHeading == null;
   .school-label-detail-notice {
     @media (--screen-from-60) {
       align-items: start;
-      background: var(--paper-grid);
-      border-radius: 0 0 var(--radius-16) var(--radius-16);
       display: grid;
       flex-grow: var(--label-notice-growth, 1);
       padding: var(--space-14) var(--space-16);
