@@ -3,7 +3,7 @@ import ChoiceFace from '#components/ChoiceFace.astro';
 import ChoiceTop from '#components/ChoiceTop.astro';
 import SchoolLabelItems from '#components/SchoolLabelItems.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import ShowLabelSizes from '#components/ShowLabelSizes.astro';
+import ShowLabelUses from '#components/ShowLabelUses.astro';
 import { sizeDetails } from '#source/choice-details';
 import { schoolLabelTotal } from '#source/copy';
 import { stickerCount } from '#source/school-label-count';
@@ -24,7 +24,7 @@ const sizes = label.items.flatMap(
 >
   {isListed && label.itemsHeading != null && (
     <ChoiceTop label={label.itemsHeading} note={schoolLabelTotal(total)}>
-      <ShowLabelSizes />
+      <ShowLabelUses />
     </ChoiceTop>
   )}
   {isListed ? (

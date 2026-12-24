@@ -77,7 +77,7 @@ test('the open panels stay inside the screen @responsive', async ({ page }, info
       await page.keyboard.press('Escape');
     }
     await page.goto(KIT_PATH);
-    await page.getByRole('button', { name: copy.text.labelSizesLink }).click();
+    await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
     const dialog = page.getByRole('dialog');
     await expectInsideScreen(dialog);
     await page.keyboard.press('Escape');

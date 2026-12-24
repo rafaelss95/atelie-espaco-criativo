@@ -1,37 +1,44 @@
 ---
-import LabelSizes from '#components/LabelSizes.astro';
+import LabelDesk from '#components/LabelDesk.astro';
+import LabeledNotebookIcon from '#components/LabeledNotebookIcon.astro';
 import Overlay from '#components/Overlay.astro';
-import RulerIcon from '#components/RulerIcon.astro';
 import { copy } from '#source/copy';
 
-const overlayId = 'label-sizes';
+const overlayId = 'label-uses';
 ---
-<div class="show-label-sizes-row">
+<div class="show-label-uses" data-part="label-uses">
   <button
     aria-haspopup="dialog"
-    class="show-label-sizes-button"
+    class="show-label-uses-button"
     data-overlay={overlayId}
     data-part="overlay-open"
     type="button"
   >
-    <RulerIcon />
-    <span class="show-label-sizes-text">{copy.text.labelSizesLink}</span>
+    <LabeledNotebookIcon />
+    <span class="show-label-uses-text">{copy.text.labelUsesLink}</span>
   </button>
+  <Overlay id={overlayId} title={copy.text.labelUsesLink}>
+    <LabelDesk />
+  </Overlay>
 </div>
-<Overlay id={overlayId} title={copy.text.labelSizesLink}>
-  <div class="show-label-sizes">
-    <LabelSizes />
-  </div>
-</Overlay>
 <style>
-  .show-label-sizes {
+  .show-label-uses {
+    align-items: center;
+    display: flex;
+    flex: none;
+    height: 1rem;
+
     @media (--screen-from-60) {
-      --centimeter-limit: 1.7rem;
-      --supply-limit: 6rem;
+      --overlay-width: min(62rem, 100vw - 2rem);
+    }
+
+    @media (--screen-up-to-60) {
+      --overlay-head-padding: 0 var(--space-20);
+      --overlay-padding: var(--space-20) 0;
     }
   }
 
-  .show-label-sizes-button {
+  .show-label-uses-button {
     align-items: center;
     background: none;
     border: 0;
@@ -51,24 +58,17 @@ const overlayId = 'label-sizes';
     }
   }
 
-  .show-label-sizes-button:active {
+  .show-label-uses-button:active {
     opacity: 0.7;
   }
 
-  .show-label-sizes-button:hover .show-label-sizes-text {
+  .show-label-uses-button:hover .show-label-uses-text {
     @media (hover: hover) {
       text-decoration-color: currentcolor;
     }
   }
 
-  .show-label-sizes-row {
-    align-items: center;
-    display: flex;
-    flex: none;
-    height: 1rem;
-  }
-
-  .show-label-sizes-text {
+  .show-label-uses-text {
     text-decoration: underline 0.125rem var(--color-border-accent-soft);
     text-underline-offset: 0.25rem;
 

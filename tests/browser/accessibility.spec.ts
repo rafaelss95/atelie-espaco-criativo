@@ -22,7 +22,7 @@ for (const theme of Object.values(ThemeName)) {
 
     test('axe reports no violations on the open states', async ({ page }) => {
       await page.goto(KIT_PATH);
-      await page.getByRole('button', { name: copy.text.labelSizesLink }).click();
+      await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
       await expectCleanAudit(page, 'dialog');
       await page.goto('/etiquetas/cartela-avulsa-mista');
