@@ -68,7 +68,10 @@ const Tag = href == null ? 'button' : 'a';
   }
 
   .button[data-attached] {
-    border-radius: 0 0 var(--radius-18) var(--radius-18);
+    border-radius: var(
+      --button-attached-radius,
+      0 0 var(--radius-18) var(--radius-18)
+    );
     min-height: 3.75rem;
 
     .button-content {

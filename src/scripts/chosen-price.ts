@@ -14,7 +14,7 @@ export function startChosenPrice({ signal }: Page): void {
   update();
 }
 
-function showPrice(part: string, amount: string | undefined, extraAmount: number): void {
+function showPrice(part: string, amount: string | undefined, extraAmount = 0): void {
   if (amount == null) {
     return;
   }
@@ -28,6 +28,7 @@ function showPrices(form: HTMLFormElement): void {
   const extra = form.querySelector<HTMLInputElement>('[data-extra-price]:checked');
   const extraAmount = Number(extra?.dataset.extraPrice ?? 0);
   const { originalPrice, price } = (choice ?? form).dataset;
-  showPrice('chosen-original-price', originalPrice, extraAmount);
-  showPrice('chosen-price', price, extraAmount);
+  showPrice('chosen-original-price', originalPrice);
+  showPrice('chosen-price', price);
+  showPrice('chosen-total', price, extraAmount);
 }

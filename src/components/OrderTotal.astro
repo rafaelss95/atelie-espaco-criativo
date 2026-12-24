@@ -1,0 +1,60 @@
+---
+import { copy } from '#source/copy';
+
+type Properties = { amount: string };
+
+const { amount } = Astro.props as Properties;
+---
+<p class="order-total" data-part="order-total">
+  <strong class="order-total-name">{copy.text.orderTotalLabel}</strong>{' '}
+  <span class="order-total-note">{copy.text.orderTotalNote}</span>{' '}
+  <output class="order-total-amount" data-part="chosen-total">
+    {amount}
+  </output>
+</p>
+<style>
+  .order-total {
+    align-content: center;
+    align-items: center;
+    border-top: 0.0625rem solid var(--color-border);
+    column-gap: var(--space-12);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    @media (--screen-from-60) {
+      padding: 0 var(--space-18);
+    }
+
+    @media (--screen-up-to-60) {
+      padding: var(--space-12) var(--space-16);
+    }
+  }
+
+  .order-total-amount {
+    color: var(--color-accent);
+    font-weight: 900;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    line-height: var(--line-height-flat);
+    white-space: nowrap;
+
+    @media (--screen-from-60) {
+      font-size: clamp(1.375rem, 2vw, 1.625rem);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--font-size-26);
+    }
+  }
+
+  .order-total-name {
+    font-weight: 800;
+    line-height: var(--line-height-snug);
+  }
+
+  .order-total-note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    line-height: var(--line-height-snug);
+  }
+</style>

@@ -26,12 +26,16 @@ test('an order without the extra has no line for it', async ({ page }) => {
   expect(await orderMessage(page)).not.toContain('Total');
 });
 
-test('the extra adds its price to both prices of the page @safari', async ({ page }) => {
+test('the extra adds its price to the total and keeps the prices of the item @safari', async ({
+  page,
+}) => {
   await page.goto(KIT_PATH);
+  await expect(totalOf(page)).toHaveText('R$ 32,90');
   await extraOf(page).check();
+  await expect(totalOf(page)).toHaveText('R$ 60,90');
   const summary = page.locator('[data-part="school-label-summary"]');
-  await expect(summary).toContainText('De R$ 64,50 por apenas');
-  await expect(summary).toContainText('R$ 60,90');
+  await expect(summary).toContainText('De R$ 36,50 por apenas');
+  await expect(summary).toContainText('R$ 32,90');
 });
 
 test('the bar of a phone shows the price with the extra', async ({ page }) => {
@@ -54,14 +58,16 @@ test('the total follows another amount with the extra', async ({ page }) => {
   await page.goto(STICKER_PATH);
   await extraOf(page).check();
   await page.getByRole('radio', { name: '5 unidades' }).check();
+  await expect(totalOf(page)).toHaveText('R$ 42,00');
   await expect.poll(() => orderMessage(page)).toContain(labelOrderTotal('R$ 42,00'));
 });
 
-test('the price goes back when the extra leaves', async ({ page }) => {
+test('the total goes back when the extra leaves', async ({ page }) => {
   await page.goto(STICKER_PATH);
   await extraOf(page).check();
+  await expect(totalOf(page)).toHaveText('R$ 35,00');
   await extraOf(page).uncheck();
-  await expect(page.locator('[data-part="school-label-summary"]')).toContainText('R$ 7,00');
+  await expect(totalOf(page)).toHaveText('R$ 7,00');
   await expect.poll(() => orderMessage(page)).not.toContain(EXTRA_LINE);
 });
 
@@ -142,6 +148,10 @@ function movingProperties(part: Locator): Promise<string[]> {
         animation instanceof CSSTransition ? [animation.transitionProperty] : [],
       ),
   );
+}
+
+function totalOf(page: Page): Locator {
+  return page.locator('[data-part="order-total"] [data-part="chosen-total"]');
 }
 
 async function orderMessage(page: Page): Promise<string> {

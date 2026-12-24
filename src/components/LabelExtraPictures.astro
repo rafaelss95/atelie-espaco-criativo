@@ -1,0 +1,68 @@
+---
+import { Picture } from 'astro:assets';
+import boyLabel from '#assets/school-labels/boy-student-label.webp';
+import girlLabel from '#assets/school-labels/girl-student-label.webp';
+
+type Properties = { alt: string };
+
+const { alt } = Astro.props as Properties;
+const pictures = [
+  { alt: '', order: 'back', picture: girlLabel },
+  { alt, order: 'front', picture: boyLabel },
+] as const;
+---
+<span class="label-extra-pictures">
+  {pictures.map(({ alt: pictureAlt, order, picture }) => (
+    <Picture
+      alt={pictureAlt}
+      class="label-extra-pictures-item"
+      data-order={order}
+      decoding="sync"
+      fallbackFormat="webp"
+      formats={['avif']}
+      quality={60}
+      sizes="(width > 45rem) 7rem, min(52vw, 14rem)"
+      src={picture}
+      widths={[120, 220, 420, 540]}
+    />
+  ))}
+</span>
+<style>
+  .label-extra-pictures {
+    position: relative;
+
+    @media (--small-screen) {
+      aspect-ratio: 25 / 12;
+      justify-self: center;
+      width: min(100%, 22rem);
+    }
+  }
+
+  .label-extra-pictures-item {
+    border-radius: 4.5% / 6.5%;
+    box-shadow: 0 0.1875rem 0.375rem rgb(71 37 49 / 26%);
+    filter: var(--cutout-filter);
+    height: auto;
+    position: absolute;
+
+    @media (--screen-from-45) {
+      width: 71%;
+    }
+
+    @media (--small-screen) {
+      width: 62%;
+    }
+  }
+
+  .label-extra-pictures-item[data-order='back'] {
+    left: 3.5%;
+    rotate: -5deg;
+    top: 8%;
+  }
+
+  .label-extra-pictures-item[data-order='front'] {
+    bottom: 4%;
+    right: 3.5%;
+    rotate: 3deg;
+  }
+</style>

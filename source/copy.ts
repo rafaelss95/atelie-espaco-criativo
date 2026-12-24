@@ -91,8 +91,7 @@ export const copy = {
     labelCardPaper: 'Papel, não molhar',
     labelCardVinyl: 'Vinil, pode molhar',
     labelExtraAdd: 'Adicionar aluninho',
-    labelExtraDetail:
-      'As etiquetas vêm com um bonequinho inspirado na criança, com penteado e fardinha do colégio.',
+    labelExtraDetail: 'Um bonequinho nas etiquetas, com o penteado e a fardinha da criança.',
     labelExtraEverywhere: 'em qualquer item',
     labelExtraHeading: 'Do seu jeitinho',
     labelExtraIntro:
@@ -129,6 +128,8 @@ export const copy = {
     observationsPlaceholder: 'Cores, recados e o que não pode faltar',
     openMenuAriaLabel: 'Abrir menu',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
+    orderTotalLabel: 'Total',
+    orderTotalNote: 'Entrega à parte',
     priceForOnlyWords: 'por apenas',
     priceFromTitle: 'De',
     privacyDeviceText:

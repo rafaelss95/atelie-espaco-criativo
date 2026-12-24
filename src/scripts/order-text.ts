@@ -35,7 +35,7 @@ function labelOrderHref(detail: HTMLElement): string {
     return whatsappSiteOrderHref();
   }
   const extra = fieldValue(form, '[name=label-extra]:checked');
-  const total = findPart('chosen-price', HTMLElement, detail)?.textContent.trim() ?? '';
+  const total = findPart('chosen-total', HTMLElement, detail)?.textContent.trim() ?? '';
   const details: [(value: string) => string, string][] = [
     [labelOrderName, fieldValue(form, '[name=person-name]')],
     [schoolLabelClass, fieldValue(form, '[name=person-class]')],

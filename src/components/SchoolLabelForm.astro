@@ -3,6 +3,7 @@ import Button from '#components/Button.astro';
 import Divider from '#components/Divider.astro';
 import FloatField from '#components/FloatField.astro';
 import LabelExtra from '#components/LabelExtra.astro';
+import OrderTotal from '#components/OrderTotal.astro';
 import SchoolLabelOptions from '#components/SchoolLabelOptions.astro';
 import SheetNotice from '#components/SheetNotice.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
@@ -10,7 +11,11 @@ import type { SchoolLabel } from '#source/school-labels';
 import { ButtonKind } from '#source/button';
 import { copy } from '#source/copy';
 import { SchoolLabelCategory } from '#source/school-label-category';
-import { hasPricedChoice, schoolLabelPrice } from '#source/school-label-price';
+import {
+  firstPrice,
+  hasPricedChoice,
+  schoolLabelPrice,
+} from '#source/school-label-price';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 
 type Properties = { label: SchoolLabel };
@@ -90,17 +95,20 @@ const { label } = Astro.props as Properties;
     </div>
     <LabelExtra />
   </div>
-  <Button
-    dataKind={ButtonKind.WHATSAPP}
-    dataPart="label-order-link"
-    href={whatsappSiteOrderHref()}
-    isAttached
-    rel="noopener"
-    target="_blank"
-  >
-    <WhatsAppIcon />
-    {copy.text.orderOnWhatsAppLabel}
-  </Button>
+  <div class="school-label-form-end" data-part="order-end">
+    <OrderTotal amount={firstPrice(label)} />
+    <Button
+      dataKind={ButtonKind.WHATSAPP}
+      dataPart="label-order-link"
+      href={whatsappSiteOrderHref()}
+      isAttached
+      rel="noopener"
+      target="_blank"
+    >
+      <WhatsAppIcon />
+      {copy.text.orderOnWhatsAppLabel}
+    </Button>
+  </div>
 </form>
 <style>
   .school-label-form {
@@ -113,6 +121,16 @@ const { label } = Astro.props as Properties;
       border-radius: var(--form-radius, var(--radius-18));
       box-shadow: var(--form-edges, inset 0 0 0 0.125rem var(--color-border));
       grid-area: form;
+    }
+  }
+
+  .school-label-form-end {
+    display: grid;
+
+    @media (--screen-from-60) {
+      --button-attached-radius: 0 0 var(--radius-18);
+      --button-padding: var(--space-12);
+      grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr);
     }
   }
 

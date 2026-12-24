@@ -1,6 +1,6 @@
 ---
 import CheckIcon from '#components/CheckIcon.astro';
-import LabelExtraPicture from '#components/LabelExtraPicture.astro';
+import LabelExtraPictures from '#components/LabelExtraPictures.astro';
 import { copy, labelExtraPrice } from '#source/copy';
 import { activeLabelExtra } from '#source/label-extra';
 import { choiceText, priceText } from '#source/school-label-price';
@@ -21,13 +21,8 @@ const extra = await activeLabelExtra();
         priceInReais: extra.priceInReais,
       })}
     />
-    <span class="label-extra-show">
-      <span class="label-extra-picture-room">
-        <LabelExtraPicture
-          alt={extra.pictureAlt}
-          sizes="(width > 45rem) 10rem, 45vw"
-        />
-      </span>
+    <span class="label-extra-body">
+      <LabelExtraPictures alt={extra.pictureAlt} />
       <span class="label-extra-copy">
         <strong class="label-extra-question">
           {copy.text.labelExtraQuestion}
@@ -36,15 +31,15 @@ const extra = await activeLabelExtra();
           {copy.text.labelExtraDetail}
         </span>
       </span>
-    </span>
-    <span class="label-extra-foot" data-part="label-extra-foot">
-      <span aria-hidden="true" class="label-extra-box">
-        <CheckIcon />
-      </span>
-      <span class="label-extra-name" id="label-extra-name">
-        <span>{copy.text.labelExtraAdd}</span>{' '}
-        <span class="label-extra-price">
-          {labelExtraPrice(priceText(extra.priceInReais))}
+      <span class="label-extra-foot" data-part="label-extra-foot">
+        <span aria-hidden="true" class="label-extra-box">
+          <CheckIcon />
+        </span>
+        <span class="label-extra-name" id="label-extra-name">
+          <span>{copy.text.labelExtraAdd}</span>{' '}
+          <span class="label-extra-price">
+            {labelExtraPrice(priceText(extra.priceInReais))}
+          </span>
         </span>
       </span>
     </span>
@@ -54,15 +49,23 @@ const extra = await activeLabelExtra();
   .label-extra {
     -webkit-tap-highlight-color: transparent;
     background: var(--color-surface-rose);
-    border: 0.125rem solid var(--color-accent);
     border-radius: var(--radius-16);
+    container-type: inline-size;
     cursor: pointer;
-    display: grid;
+    display: block;
     overflow: hidden;
     position: relative;
+  }
 
-    @media (--screen-from-60) {
-      grid-template-columns: 6.75rem minmax(0, 1fr);
+  .label-extra-body {
+    display: grid;
+
+    @media (--screen-from-45) {
+      grid-template-columns:
+        clamp(6.5rem, 27cqw, 9.5rem)
+        minmax(0, 1fr)
+        clamp(5.625rem, 19cqw, 6.625rem);
+      min-height: 6.75rem;
     }
   }
 
@@ -87,50 +90,49 @@ const extra = await activeLabelExtra();
 
   .label-extra-copy {
     align-content: center;
-
-    @media (--screen-45-to-60) {
-      gap: var(--space-8);
-    }
+    display: grid;
+    gap: var(--space-4);
 
     @media (--screen-from-45) {
-      display: grid;
-    }
-
-    @media (--screen-from-60) {
-      gap: var(--space-2);
-      padding: var(--space-2) var(--space-14) var(--space-2) 0;
+      padding: var(--space-4) min(2.3cqw, var(--space-12));
     }
 
     @media (--small-screen) {
-      display: contents;
+      justify-items: center;
+      padding: var(--space-8) var(--space-12) var(--space-12);
+      text-align: center;
     }
   }
 
   .label-extra-detail {
     color: var(--color-text-muted);
     font-size: var(--font-size-14);
-    line-height: var(--line-height-cozy);
+    line-height: var(--line-height-snug);
+    text-wrap: balance;
   }
 
   .label-extra-foot {
     align-items: center;
     background: var(--extra-foot-background, var(--color-surface));
-    border-top: 0.125rem solid var(--color-accent);
     color: var(--extra-foot-color, var(--color-text));
     display: flex;
-    font-size: min(3.9vw, var(--font-size-16));
     font-weight: 800;
-    gap: var(--space-10);
     line-height: var(--line-height-snug);
 
-    @media (--screen-from-60) {
+    @media (--screen-from-45) {
       border-left: 0.125rem solid var(--color-accent);
-      border-radius: var(--radius-12) 0 0;
-      padding: var(--space-4) var(--space-14) var(--space-4) var(--space-4);
+      flex-direction: column;
+      font-size: var(--font-size-14);
+      gap: var(--space-6);
+      justify-content: center;
+      padding: var(--space-4) var(--space-8) var(--space-4) var(--space-6);
     }
 
-    @media (--screen-up-to-60) {
-      padding: var(--space-10);
+    @media (--small-screen) {
+      border-top: 0.125rem solid var(--color-accent);
+      font-size: min(4.8cqw, var(--font-size-16));
+      gap: var(--space-10);
+      padding: var(--space-10) var(--space-12) var(--space-12);
     }
   }
 
@@ -146,16 +148,17 @@ const extra = await activeLabelExtra();
 
   .label-extra-name {
     display: flex;
-    flex: 1;
-    gap: var(--space-8);
-    justify-content: space-between;
-  }
 
-  .label-extra-picture-room {
-    @media (--screen-from-60) {
-      align-self: center;
-      grid-row: span 2;
-      padding: var(--space-4) var(--space-12);
+    @media (--screen-from-45) {
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    @media (--small-screen) {
+      flex: 1;
+      gap: var(--space-8);
+      justify-content: space-between;
     }
   }
 
@@ -168,36 +171,25 @@ const extra = await activeLabelExtra();
   .label-extra-question {
     color: var(--color-heading);
     font-family: var(--font-display);
-    font-size: min(6vw, var(--font-size-22));
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-snug);
 
+    @media (--screen-from-45) {
+      font-size: min(4.1cqw, var(--font-size-22));
+    }
+
     @media (--small-screen) {
-      grid-column: span 2;
-      grid-row: 1;
+      font-size: min(7.2cqw, var(--font-size-22));
     }
   }
 
-  .label-extra-show {
-    @media (--screen-45-to-60) {
-      --extra-picture-width: 10rem;
-    }
-
-    @media (--screen-from-60) {
-      display: contents;
-    }
-
-    @media (--screen-up-to-60) {
-      align-items: center;
-      display: grid;
-      gap: var(--space-8) var(--space-16);
-      grid-template-columns: var(--extra-picture-width) minmax(0, 1fr);
-      padding: var(--space-10);
-    }
-
-    @media (--small-screen) {
-      --extra-picture-width: minmax(0, 0.8fr);
-    }
+  .label-extra::after {
+    border: 0.125rem solid var(--color-accent);
+    border-radius: inherit;
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
   }
 
   .label-extra:active {
