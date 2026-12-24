@@ -1,0 +1,57 @@
+---
+import CheckIcon from '#components/CheckIcon.astro';
+import { copy } from '#source/copy';
+
+const promises = [
+  copy.text.heroPromiseArt,
+  copy.text.heroPromiseTime,
+  copy.text.heroPromiseDelivery,
+];
+---
+<ul class="hero-promises" data-part="hero-promises">
+  {promises.map((promise) => (
+    <li class="hero-promises-item">
+      <span class="hero-promises-icon">
+        <CheckIcon />
+      </span>
+      {promise}
+    </li>
+  ))}
+</ul>
+<style>
+  .hero-promises {
+    color: var(--color-text);
+    display: flex;
+    font-weight: 700;
+    justify-content: center;
+    list-style: none;
+
+    @media (--screen-from-45) {
+      flex-wrap: wrap;
+      gap: var(--space-10) var(--space-28);
+      padding: 0 var(--space-20) var(--space-26);
+    }
+
+    @media (--small-screen) {
+      flex-direction: column;
+      font-size: var(--font-size-15);
+      gap: var(--space-8);
+      margin-inline: auto;
+      padding: 0 var(--space-20) var(--space-20);
+      width: fit-content;
+    }
+  }
+
+  .hero-promises-icon {
+    color: var(--color-accent);
+    display: grid;
+    flex: none;
+  }
+
+  .hero-promises-item {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    line-height: var(--line-height-snug);
+  }
+</style>

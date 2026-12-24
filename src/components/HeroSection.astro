@@ -1,4 +1,5 @@
 ---
+import HeroPromises from '#components/HeroPromises.astro';
 import PlayfulTitle from '#components/PlayfulTitle.astro';
 import SchoolChild from '#components/SchoolChild.astro';
 import SchoolDoodles from '#components/SchoolDoodles.astro';
@@ -59,6 +60,7 @@ const kits = schoolLabels.filter(
           partId="hero-whatsapp"
         />
       </div>
+      <HeroPromises />
     </div>
   </div>
 </section>
@@ -70,7 +72,7 @@ const kits = schoolLabels.filter(
 
   .hero-section-actions {
     display: grid;
-    padding: var(--space-8) var(--space-20) var(--space-26);
+    padding: var(--space-8) var(--space-20) var(--space-18);
 
     @media (--screen-from-45) {
       justify-content: center;

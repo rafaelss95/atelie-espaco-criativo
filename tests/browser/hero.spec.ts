@@ -106,6 +106,21 @@ for (const { direction, name } of swipes) {
   });
 }
 
+test('the art, the time, and the delivery stand right below the order', async ({ page }) => {
+  await page.goto('/');
+  const promises = page.locator('[data-part="hero-promises"]');
+  await expect(promises.getByRole('listitem')).toHaveText([
+    copy.text.heroPromiseArt,
+    copy.text.heroPromiseTime,
+    copy.text.heroPromiseDelivery,
+  ]);
+  const order = await boxOf(page.locator('[data-part="hero-whatsapp"]'));
+  const facts = await boxOf(page.locator('[data-part="label-facts"]'));
+  const { y: top } = await boxOf(promises);
+  expect(top).toBeGreaterThanOrEqual(order.y + order.height);
+  expect(top).toBeLessThan(facts.y);
+});
+
 test('the kits rest side by side on a wide screen', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto('/');
