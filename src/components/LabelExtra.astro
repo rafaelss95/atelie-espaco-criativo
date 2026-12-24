@@ -55,7 +55,11 @@ const extra = await activeLabelExtra();
     position: relative;
 
     @media (--screen-from-60) {
-      border-right: var(--extra-end-line, 0.125rem) solid var(--color-border);
+      box-shadow: var(
+        --extra-lines,
+        inset 0.0625rem 0 var(--color-border),
+        inset -0.125rem 0 var(--color-border)
+      );
     }
 
     @media (--screen-up-to-60) {
