@@ -137,7 +137,7 @@ test('the children hop and the box pops when the extra is picked @safari', async
   await page.goto(STICKER_PATH);
   const card = page.locator('[data-part="label-extra"]');
   await extraOf(page).check();
-  await expect(card.locator('[data-layer="girl"]')).toHaveCSS(
+  await expect(card.locator('[data-child="girl"]')).toHaveCSS(
     'animation-name',
     'label-extra-pictures-hop',
   );
@@ -147,7 +147,7 @@ test('the children hop and the box pops when the extra is picked @safari', async
   );
   await settle(card);
   await extraOf(page).uncheck();
-  await expect(card.locator('[data-layer="girl"]')).toHaveCSS('animation-name', 'none');
+  await expect(card.locator('[data-child="girl"]')).toHaveCSS('animation-name', 'none');
 });
 
 test('the children lean and the ring shows under the mouse @mouse', async ({ page }) => {
@@ -155,7 +155,7 @@ test('the children lean and the ring shows under the mouse @mouse', async ({ pag
   const card = page.locator('[data-part="label-extra"]');
   await card.scrollIntoViewIfNeeded();
   await settle(page.getByRole('main'));
-  const child = card.locator('[data-layer="girl"]');
+  const child = card.locator('[data-child="girl"]');
   const atRest = await styleOf(child, 'transform');
   expect(await ringOpacity(card)).toBe('0');
   await card.hover();
@@ -170,7 +170,7 @@ test('the extra stays still for a person who asks for less motion', async ({ pag
   const card = page.locator('[data-part="label-extra"]');
   await extraOf(page).check();
   expect(await card.evaluate(movesIn)).toEqual([]);
-  await expect(card.locator('[data-layer="girl"]')).toHaveCSS('transform', 'none');
+  await expect(card.locator('[data-child="girl"]')).toHaveCSS('transform', 'none');
 });
 
 test('the extra says its name, its price, and what it is', async ({ page }) => {
