@@ -104,8 +104,8 @@ test('the squares behind a sheet start at the corner of its card on a wide scree
   }
 });
 
-for (const viewport of [laptopViewport, desktopViewport, ...largeDesktopViewports]) {
-  test(`the squares of a sheet fill the page without new scroll at ${String(viewport.width)} pixels`, async ({
+for (const viewport of wideViewports) {
+  test(`the squares of a sheet fill the page without new scroll at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -128,7 +128,9 @@ for (const viewport of [laptopViewport, desktopViewport, ...largeDesktopViewport
   });
 }
 
-test('the strip of a fixed scroll bar goes on with the lines of a sheet', async ({ page }) => {
+test('the strip of a fixed scroll bar goes on with the lines of a sheet @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of sheetSlugs) {
     await page.goto(`/etiquetas/${slug}`);
