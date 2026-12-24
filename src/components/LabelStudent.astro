@@ -2,11 +2,10 @@
 import LabelStudentHead from '#components/LabelStudentHead.astro';
 import LabelStudentLayer from '#components/LabelStudentLayer.astro';
 import { SchoolChildName } from '#source/school-child-name';
-import type { SchoolChildSide } from '#source/school-child-side';
 
-type LabelStudentProperties = { child: SchoolChildName; side: SchoolChildSide };
+type LabelStudentProperties = { child: SchoolChildName };
 
-const { child, side } = Astro.props as LabelStudentProperties;
+const { child } = Astro.props as LabelStudentProperties;
 const { arms, backLayers, frontLayer } = {
   [SchoolChildName.BOY]: {
     arms: ['right-arm'],
@@ -20,12 +19,7 @@ const { arms, backLayers, frontLayer } = {
   },
 }[child];
 ---
-<span
-  class="label-student"
-  data-child={child}
-  data-part="school-child"
-  data-side={side}
->
+<span class="label-student" data-child={child} data-part="school-child">
   <span class="label-student-pose" data-pose="jump">
     <span class="label-student-pose" data-pose="figure">
       {[true, false].map((isOutline) => (

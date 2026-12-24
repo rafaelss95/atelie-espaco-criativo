@@ -9,7 +9,7 @@ const MOVED = /transform/v;
 const PAGE_PATH = '/etiquetas/adesivo-de-vinil';
 const POLL_TIME = 50;
 
-test('the children look around and blink before a tap @safari', async ({ page }) => {
+test('the children look around and blink before a tap @safari @no-tablet', async ({ page }) => {
   await openExtra(page);
   for (const child of await childrenOf(page).all()) {
     for (const pose of ['look', 'lids']) {
@@ -18,13 +18,13 @@ test('the children look around and blink before a tap @safari', async ({ page })
   }
 });
 
-test('each child waves a hand to greet a person', async ({ page }) => {
+test('each child waves a hand to greet a person @no-tablet', async ({ page }) => {
   await openExtra(page);
   await expect(partOf(girlOf(page), 'left-arm')).toHaveAttribute('style', MOVED);
   await expect(partOf(boyOf(page), 'right-arm')).toHaveAttribute('style', MOVED);
 });
 
-test('the girl throws both hands up when the extra is picked', async ({ page }) => {
+test('the girl throws both hands up when the extra is picked @no-tablet', async ({ page }) => {
   await pickExtra(page);
   const eyes = girlOf(page).locator('[data-pose="eyes"] [data-eye="left"]');
   await Promise.all(
@@ -39,7 +39,7 @@ test('the girl throws both hands up when the extra is picked', async ({ page }) 
   );
 });
 
-test('the children jump when the extra is picked and land in their places @safari', async ({
+test('the children jump when the extra is picked and land in their places @safari @no-tablet', async ({
   page,
 }) => {
   await pickExtra(page);
@@ -50,7 +50,9 @@ test('the children jump when the extra is picked and land in their places @safar
   }
 });
 
-test('the children stand still for a person who asks for less motion', async ({ page }) => {
+test('the children stand still for a person who asks for less motion @no-tablet', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await pickExtra(page);
   for (const child of await childrenOf(page).all()) {

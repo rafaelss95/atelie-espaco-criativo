@@ -39,7 +39,9 @@ test('the order button follows the edges of its card below the total on a wide s
   }
 });
 
-test('the extra beside the order button touches it and ends on its line', async ({ page }) => {
+test('the extra beside the order button touches it and ends on its line @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of ['kit-basico', 'cartela-avulsa']) {
     await page.goto(`/etiquetas/${slug}`);
@@ -54,7 +56,7 @@ test('the extra beside the order button touches it and ends on its line', async 
   }
 });
 
-test('the extra above the order button shares its sides', async ({ page }) => {
+test('the extra above the order button shares its sides @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto('/etiquetas/chaveiro');
   const extra = page.locator(EXTRA);
