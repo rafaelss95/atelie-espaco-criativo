@@ -4,6 +4,7 @@ import giftKeychain from '#assets/gift-keychain.webp';
 import type { SchoolLabel } from '#source/school-labels';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { isStickerSize } from '#source/school-label-count';
+import { wholeMeasures } from '#source/whole-measures';
 
 type Properties = { label: SchoolLabel };
 
@@ -16,7 +17,7 @@ const items = label.items.filter((item) => !isStickerSize(item));
     {items.map(({ count = 1, size, title }) => (
       <li class="school-label-items-entry">
         <span class="school-label-items-text">
-          <strong>{title}</strong>{' '}
+          <strong>{wholeMeasures(title)}</strong>{' '}
           {size != null && <span class="school-label-items-note">{size}</span>}
         </span>
         {isKit && (
@@ -68,7 +69,9 @@ const items = label.items.filter((item) => !isStickerSize(item));
 
   .school-label-items-note {
     color: var(--color-text-muted);
+    display: inline-block;
     font-size: var(--font-size-14);
+    white-space: nowrap;
   }
 
   .school-label-items-text {

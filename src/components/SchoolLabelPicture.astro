@@ -49,10 +49,10 @@ type PictureModule = { default: ImageMetadata };
 <style>
   .school-label-picture {
     display: block;
+    filter: var(--photo-filter);
   }
 
   .school-label-picture:not([data-fit='whole']) {
-    filter: var(--photo-filter);
     height: 100%;
     transform: scale(var(--label-picture-scale));
     width: 100%;

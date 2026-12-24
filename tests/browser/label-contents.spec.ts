@@ -1,10 +1,16 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf } from '#tests/browser/helpers/boxes';
-import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
+import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
+import {
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+  smallPhoneViewport,
+} from '#tests/browser/helpers/viewports';
 
 const CARD_BORDERS_IN_PIXELS = 4;
 const giftsBySlug = { chaveiro: 0, 'kit-completo': 2, 'kit-maternal': 1 };
+const measuredSlugs = ['adesivo-de-vinil', 'chaveiro', 'kit-basico', 'kit-completo'];
 const partsUnderPicture = { 'cartela-avulsa': 'label-notice', 'kit-basico': 'label-gift' };
 
 for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
@@ -80,6 +86,20 @@ test('the contents and the order of a kit share a card after the picture on a ph
   expect(form.y).toBeCloseTo(facts.y + facts.height, 0);
 });
 
+for (const viewport of [narrowPhoneViewport, smallPhoneViewport, phoneViewport]) {
+  test(`a measure never leaves its unit on another line at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const slug of measuredSlugs) {
+      await page.goto(`/etiquetas/${slug}`);
+      const detail = page.locator('[data-part="label-detail"]');
+      expect(await detail.evaluate(measureLines), slug).toEqual([1]);
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
 for (const viewport of [desktopViewport, phoneViewport]) {
   test(`the lines run from edge to edge of their cards at ${String(viewport.width)} pixels`, async ({
     page,
@@ -109,4 +129,23 @@ for (const slug of ['cartela-avulsa-mista', 'kit-basico']) {
     await expect(facts.getByText('Conteúdo', { exact: true })).toBeVisible();
     await expect(facts.getByRole('button', { name: copy.text.labelSizesLink })).toBeVisible();
   });
+}
+
+function measureLines(detail: Element): number[] {
+  const walker = document.createTreeWalker(detail, NodeFilter.SHOW_TEXT);
+  const lineCounts = new Set<number>();
+  for (let node = walker.nextNode(); node != null; node = walker.nextNode()) {
+    const measure = /\d+x\d+\s+cm/u.exec(node.textContent ?? '');
+    const range = document.createRange();
+    if (measure != null) {
+      const { 0: text, index } = measure;
+      range.setStart(node, index);
+      range.setEnd(node, index + text.length);
+    }
+    const { width } = range.getBoundingClientRect();
+    if (width > 0) {
+      lineCounts.add(new Set([...range.getClientRects()].map(({ top }) => top)).size);
+    }
+  }
+  return [...lineCounts];
 }
