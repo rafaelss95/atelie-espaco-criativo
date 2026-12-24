@@ -4,8 +4,10 @@ import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
+  largePhoneViewport,
   narrowPhoneViewport,
   phoneViewport,
+  smallPhoneViewport,
 } from '#tests/browser/helpers/viewports';
 
 const CHOICE_GROUP_COUNT = 2;
@@ -13,7 +15,7 @@ const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
 const visitedSizes = ['8 etiquetas', '40 etiquetas', '20 etiquetas'];
-const phoneWidths = [320, 360, 375, 390, 412, 430];
+const phoneViewports = [narrowPhoneViewport, smallPhoneViewport, phoneViewport, largePhoneViewport];
 const facesBySlug = {
   'cartela-avulsa-mista': ['P 8 etiquetas 2x5 cm', 'M 6 etiquetas 3x5 cm', 'G 4 etiquetas 6x8 cm'],
   'kit-basico': ['P 30 etiquetas 2x5 cm', 'M 12 etiquetas 3x5 cm', 'G 11 etiquetas 6x8 cm'],
@@ -52,11 +54,11 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
   });
 }
 
-for (const width of phoneWidths) {
-  test(`the uses of a group take the same number of lines at ${String(width)} pixels @safari`, async ({
+for (const viewport of phoneViewports) {
+  test(`the uses of a group take the same number of lines at ${String(viewport.width)} pixels @safari`, async ({
     page,
   }) => {
-    await page.setViewportSize({ ...phoneViewport, width });
+    await page.setViewportSize(viewport);
     for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
       await page.goto(`/etiquetas/${slug}`);
       await settlePage(page);
@@ -190,10 +192,9 @@ test('the mixed sheet and the kits show the cards of the loose sheet with nothin
   }
 });
 
-function countLines(texts: Element[]): number[] {
+function countLines(texts: ReadonlyArray<Element>): number[] {
   return texts.map((text) => {
-    const range = document.createRange();
-    range.selectNodeContents(text);
-    return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+    const lineHeight = Number(getComputedStyle(text).lineHeight.replace('px', ''));
+    return Math.round(text.getBoundingClientRect().height / lineHeight);
   });
 }

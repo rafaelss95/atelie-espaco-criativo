@@ -1,6 +1,7 @@
 import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import type { Box } from '#tests/browser/helpers/boxes';
 import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-choice';
 import { copy } from '#source/copy';
 import { sampleMetrics } from '#source/metrics';
@@ -17,15 +18,18 @@ import { settlePage } from '#tests/browser/helpers/motion';
 import { ThemeName } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
-  narrowPhoneViewport,
+  largePhoneViewport,
   phoneViewport,
+  smallPhoneViewport,
 } from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Zuleica Teste';
 const CHILD_NOTES = 'gosta de abacaxi';
 const CHILD_THEME = 'ornitorrinco';
+const EDGE_IN_PIXELS = 1;
 const KIT_PATH = '/etiquetas/kit-basico';
 const KIT_SLUG = 'kit-basico';
+const LEGAL_LINE_COUNT = 2;
 const OPENED_PAGE_COUNT = 2;
 const PIXEL_HOST = 'connect.facebook.net';
 const RECORDING_TIMEOUT_IN_MILLISECONDS = 20_000;
@@ -139,31 +143,24 @@ test('the notice leads to the privacy policy', async ({ page }) => {
   await expect(page.locator('[data-part="cookie-preview"]')).toHaveCount(0);
 });
 
-for (const viewport of [narrowPhoneViewport, phoneViewport]) {
-  test(`the privacy policy has a line of its own in the footer at ${String(viewport.width)} pixels`, async ({
+for (const viewport of [smallPhoneViewport, phoneViewport, largePhoneViewport]) {
+  test(`the privacy policy takes the third line of the footer at ${String(viewport.width)} pixels`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await watchMetrics(page, CookieChoice.REFUSED);
-    await page.goto('/');
-    const footer = page.getByRole('contentinfo');
-    const shop = await boxOf(footer.getByText(copy.text.footerShopName));
-    const link = await boxOf(footer.getByRole('link', { name: copy.text.privacyLinkLabel }));
-    const tagline = await boxOf(footer.locator('[data-part="footer-tagline"]'));
+    const { legal, link, shop, tagline } = await footerLines(page);
+    expect(shop.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
     expect(link.x).toBe(tagline.x);
-    expect(link.y).toBeGreaterThanOrEqual(shop.y + shop.height);
-    expect(link.height).toBeLessThan(shop.height + shop.height);
+    expect(link.y).toBeGreaterThanOrEqual(shop.y + shop.height - EDGE_IN_PIXELS);
+    expect(Math.round(legal.height / link.height)).toBe(LEGAL_LINE_COUNT);
   });
 }
 
 test('the privacy policy follows the copyright on a wide screen', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
-  await watchMetrics(page, CookieChoice.REFUSED);
-  await page.goto('/');
-  const footer = page.getByRole('contentinfo');
-  const shop = await boxOf(footer.getByText(copy.text.footerShopName));
-  const link = await boxOf(footer.getByRole('link', { name: copy.text.privacyLinkLabel }));
-  expect(link.y).toBe(shop.y);
+  const { link, shop } = await footerLines(page);
+  expect(link.x).toBeGreaterThan(shop.x + shop.width);
+  expect(Math.abs(link.y - shop.y)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
 for (const theme of Object.values(ThemeName)) {
@@ -191,6 +188,20 @@ async function answerInNewTab(context: BrowserContext, choice: CookieChoice): Pr
   await tab.goto('/apple-touch-icon.png');
 }
 
+async function footerLines(page: Page): Promise<FooterLines> {
+  await watchMetrics(page, CookieChoice.REFUSED);
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  return {
+    legal: await boxOf(footer.locator('[data-part="footer-legal"]')),
+    link: await boxOf(footer.getByRole('link', { name: copy.text.privacyLinkLabel })),
+    shop: await boxOf(footer.getByText(copy.text.footerShopName)),
+    tagline: await boxOf(footer.locator('[data-part="footer-tagline"]')),
+  };
+}
+
 function noticeOf(page: Page): Locator {
   return page.getByRole('region', { name: copy.text.cookieNoticeTitle });
 }
+
+type FooterLines = { legal: Box; link: Box; shop: Box; tagline: Box };

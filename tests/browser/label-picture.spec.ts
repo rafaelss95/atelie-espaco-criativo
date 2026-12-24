@@ -127,5 +127,5 @@ async function holdPictures(page: Page): Promise<() => void> {
 
 function outlineReach(element: Element): number {
   const { outlineOffset, outlineWidth } = getComputedStyle(element);
-  return Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
+  return Number(outlineOffset.replace('px', '')) + Number(outlineWidth.replace('px', ''));
 }

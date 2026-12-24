@@ -77,7 +77,9 @@ const { label } = Astro.props as Properties;
   }
 
   .order-bar:active {
-    --order-bar-background: var(--color-whatsapp-strong);
+    @media (hover: none) {
+      --order-bar-background: var(--color-whatsapp-strong);
+    }
   }
 
   .order-bar:focus-visible {
