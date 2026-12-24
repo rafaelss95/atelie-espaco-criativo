@@ -166,7 +166,26 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     }
 
     @media (--screen-from-60) {
-      border-image: var(--paper-rows);
+      align-content: start;
+      flex: 1;
+      position: relative;
+    }
+  }
+
+  .school-label-detail-layout[data-category='sheet']::before {
+    @media (--screen-from-60) {
+      background:
+        var(--paper-rows) 0 0 / var(--paper-tile) content-box,
+        var(--paper-columns) 0 0 / var(--paper-tile),
+        var(--color-background);
+      content: '';
+      inset: calc(-1 * var(--paper-top))
+        calc((100% - 100cqw) / 2 - var(--main-end))
+        calc(-1 * (var(--main-foot) + var(--space-18)))
+        calc(var(--paper-square) * -60);
+      padding-top: var(--paper-top);
+      position: absolute;
+      z-index: var(--layer-below);
     }
   }
 
@@ -251,7 +270,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
   .school-label-detail[data-category='sheet'] {
     @media (--screen-from-60) {
-      border-image: var(--paper-columns);
+      min-height: 100%;
     }
   }
 </style>

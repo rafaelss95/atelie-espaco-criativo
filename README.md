@@ -10,6 +10,8 @@ A push to main deploys the site via Cloudflare Workers Builds.
 
 `pnpm run dev` starts the local site. `pnpm run build` writes the static pages to `dist`.
 
+`public/_headers` lets the browser keep the files of `_astro` for a year. The build names each one after its content or its source and size, so a new version has a new address.
+
 See [docs/shop-data-api.md](docs/shop-data-api.md) for the data of the shop and [docs/metrics.md](docs/metrics.md) for what the site measures.
 
 ## Start

@@ -118,11 +118,11 @@
   --main-lift: 0rem;
   --page-gutter: max(1.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
   --page-width: 72rem;
-  --paper-columns: repeating-linear-gradient(90deg, var(--paper-line) 0 var(--paper-line-width), transparent 0 var(--paper-square)) fill 0 / / 0 calc(var(--paper-square) * 60) 100dvh;
-  --paper-grid: linear-gradient(var(--paper-line) var(--paper-line-width), transparent var(--paper-line-width)) 0 0 / var(--paper-square) var(--paper-square), linear-gradient(90deg, var(--paper-line) var(--paper-line-width), transparent var(--paper-line-width)) 0 0 / var(--paper-square) var(--paper-square), var(--color-background);
-  --paper-line-width: 0.09375rem;
-  --paper-rows: repeating-linear-gradient(var(--paper-line) 0 var(--paper-line-width), transparent 0 var(--paper-square)) fill 0 / / 0 calc(var(--paper-square) * 60) 100dvh;
+  --paper-columns: linear-gradient(90deg, var(--paper-line) 0.09375rem, transparent 0.09375rem);
+  --paper-grid: var(--paper-rows) 0 0 / var(--paper-tile), var(--paper-columns) 0 0 / var(--paper-tile), var(--color-background);
+  --paper-rows: linear-gradient(var(--paper-line) 0.09375rem, transparent 0.09375rem);
   --paper-square: 2.75rem;
+  --paper-tile: var(--paper-square) var(--paper-square);
   --radius-about-photo: calc(var(--radius-card) - 0.25rem);
   --radius-card: 1.5rem;
   --reveal-delay: 0ms;

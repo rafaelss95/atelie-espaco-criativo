@@ -32,7 +32,7 @@ Every picture of an item says that it is illustrative, on its card, on its page,
 
 An enlarged picture fills a phone held upright. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
 
-The squares behind the pages belong to the body and stay still. On a wide screen the page of a sheet draws its own instead, from the corner of the card on the left, so the same lines run outside and behind the notice and scroll with it. That card measures whole squares plus its border, and its picture ends on a line, so no square is cut.
+The squares behind the pages belong to the body and stay still. On a wide screen the page of a sheet draws its own instead, from the corner of the card on the left, so the same lines run outside and behind the notice and scroll with it. That card measures whole squares plus its border, and its picture ends on a line, so no square is cut. The strip that a fixed scroll bar keeps free cannot scroll, so its lines stay still and start at `--paper-top`, the height of the room above that card.
 
 Image file names do not contain `atelie`. The share image is `back-to-school-share.jpg`.
 

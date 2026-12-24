@@ -97,17 +97,46 @@ test('the squares behind a sheet start at the corner of its card on a wide scree
   await page.setViewportSize(desktopViewport);
   for (const slug of sheetSlugs) {
     await page.goto(`/etiquetas/${slug}`);
-    const contents = page.locator('[data-part="label-contents"]');
-    const columns = page.locator('[data-part="label-detail"]');
-    const rows = columns.locator('[data-part="label-layout"]');
-    for (const lines of [columns, rows]) {
-      await expect(lines).toHaveCSS('border-image-source', /^repeating-linear-gradient/u);
+    const card = await boxOf(page.locator('[data-part="label-contents"]'));
+    const squares = await squaresOf(page);
+    expect(squares.firstRow, slug).toBeCloseTo(card.y, 0);
+    expect(cutLength(card.x - squares.start), slug).toBeLessThanOrEqual(LINE_IN_PIXELS);
+  }
+});
+
+for (const viewport of [laptopViewport, desktopViewport, ...largeDesktopViewports]) {
+  test(`the squares of a sheet fill the page without new scroll at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const slug of sheetSlugs) {
+      await page.goto(`/etiquetas/${slug}`);
+      const main = page.getByRole('main');
+      const room = await main.evaluate(({ clientWidth, scrollHeight, scrollWidth }) => ({
+        clientWidth,
+        scrollHeight,
+        scrollWidth,
+      }));
+      const squares = await squaresOf(page);
+      const view = await boxOf(main);
+      expect(room.scrollWidth, slug).toBe(room.clientWidth);
+      expect(squares.start, slug).toBeLessThanOrEqual(view.x);
+      expect(squares.end, slug).toBeCloseTo(view.x + room.clientWidth, 0);
+      expect(squares.top, slug).toBeCloseTo(view.y, 0);
+      expect(squares.foot, slug).toBeCloseTo(view.y + room.scrollHeight, 0);
     }
-    const card = await boxOf(contents);
-    const columnsBox = await boxOf(columns);
-    const rowsBox = await boxOf(rows);
-    expect(columnsBox.x, slug).toBe(card.x);
-    expect(rowsBox.y, slug).toBe(card.y);
+  });
+}
+
+test('the strip of a fixed scroll bar goes on with the lines of a sheet', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  for (const slug of sheetSlugs) {
+    await page.goto(`/etiquetas/${slug}`);
+    const main = page.getByRole('main');
+    const squares = await squaresOf(page);
+    const view = await boxOf(main);
+    const firstRow = String(squares.firstRow - view.y);
+    await expect(main, slug).toHaveCSS('background-position', `0px ${firstRow}px, 0% 0%`);
   }
 });
 
@@ -302,10 +331,13 @@ async function cutSquares(contents: Locator): Promise<string[]> {
     'width of the card': card.width,
   };
   return Object.entries(sides).flatMap(([name, side]) => {
-    const squares = (side - CARD_BORDER_IN_PIXELS) / SQUARE_IN_PIXELS;
-    const rest = Math.abs(squares - Math.round(squares)) * SQUARE_IN_PIXELS;
-    return rest > LINE_IN_PIXELS ? [`${name}: ${String(squares)} squares`] : [];
+    const inside = side - CARD_BORDER_IN_PIXELS;
+    return cutLength(inside) > LINE_IN_PIXELS ? [`${name}: ${String(inside)} pixels`] : [];
   });
+}
+
+function cutLength(length: number): number {
+  return Math.abs(length - Math.round(length / SQUARE_IN_PIXELS) * SQUARE_IN_PIXELS);
 }
 
 async function giftGaps(page: Page, slug: string): Promise<GiftGaps> {
@@ -341,4 +373,20 @@ function measureLines(detail: Element): number[] {
   return [...lineCounts];
 }
 
+function squaresOf(page: Page): Promise<Squares> {
+  return page.locator('[data-part="label-layout"]').evaluate((layout) => {
+    const box = layout.getBoundingClientRect();
+    const drawing = getComputedStyle(layout, '::before');
+    const top = box.top + Number(drawing.top.replace('px', ''));
+    return {
+      end: box.right - Number(drawing.right.replace('px', '')),
+      firstRow: top + Number(drawing.paddingTop.replace('px', '')),
+      foot: box.bottom - Number(drawing.bottom.replace('px', '')),
+      start: box.left + Number(drawing.left.replace('px', '')),
+      top,
+    };
+  });
+}
+
 type GiftGaps = { above: number; below: number; beside: number };
+type Squares = { end: number; firstRow: number; foot: number; start: number; top: number };

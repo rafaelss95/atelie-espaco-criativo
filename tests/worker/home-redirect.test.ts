@@ -30,6 +30,19 @@ test.each(['/api/products', '/api/unknown', '/assets/missing.png', '/_astro/miss
   },
 );
 
+test('lets no browser keep the answer of a missing file', async () => {
+  const headers = { 'Cache-Control': 'public, max-age=31536000, immutable' };
+  const site = fakeEnvironment({
+    ASSETS: {
+      fetch: () =>
+        Promise.resolve(new Response(null, { headers, status: HttpStatusCode.NOT_FOUND })),
+    },
+  });
+  const response = await worker.fetch(getRequest('/_astro/missing.js'), site);
+  expect(response.status).toBe(HttpStatusCode.NOT_FOUND);
+  expect(response.headers.get('Cache-Control')).toBe('no-store');
+});
+
 test('keeps a missing address of a form as missing', async () => {
   const response = await worker.fetch(postRequest('/etiquetas'), emptySite);
   expect(response.status).toBe(HttpStatusCode.NOT_FOUND);
