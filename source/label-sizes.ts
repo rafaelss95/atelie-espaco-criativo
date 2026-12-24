@@ -5,6 +5,7 @@ import { copy } from '#source/copy';
 
 export const labelSizes = [
   {
+    cardUse: copy.text.labelSizeSmallCardUse,
     mark: 'P',
     measure: '2x5 cm',
     name: 'small',
@@ -12,6 +13,7 @@ export const labelSizes = [
     use: copy.text.labelSizeSmallUse,
   },
   {
+    cardUse: copy.text.labelSizeMediumCardUse,
     mark: 'M',
     measure: '3x5 cm',
     name: 'medium',
@@ -19,6 +21,7 @@ export const labelSizes = [
     use: copy.text.labelSizeMediumUse,
   },
   {
+    cardUse: copy.text.labelSizeLargeCardUse,
     mark: 'G',
     measure: '6x8 cm',
     name: 'large',

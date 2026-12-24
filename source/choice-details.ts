@@ -10,7 +10,7 @@ export function sizeDetails(mark?: string, count?: number): ChoiceDetails | null
     mark: size.mark,
     measure: size.measure,
     title: schoolLabelStickerCount(count),
-    use: size.use,
+    use: size.cardUse,
   };
 }
 

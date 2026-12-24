@@ -13,6 +13,7 @@ const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
 const visitedSizes = ['8 etiquetas', '40 etiquetas', '20 etiquetas'];
+const phoneWidths = [320, 360, 375, 390, 412, 430];
 const facesBySlug = {
   'cartela-avulsa-mista': ['P 8 etiquetas 2x5 cm', 'M 6 etiquetas 3x5 cm', 'G 4 etiquetas 6x8 cm'],
   'kit-basico': ['P 30 etiquetas 2x5 cm', 'M 12 etiquetas 3x5 cm', 'G 11 etiquetas 6x8 cm'],
@@ -20,7 +21,11 @@ const facesBySlug = {
 const groups = [
   {
     legend: copy.text.schoolLabelSizeLabel,
-    uses: [copy.text.labelSizeSmallUse, copy.text.labelSizeMediumUse, copy.text.labelSizeLargeUse],
+    uses: [
+      copy.text.labelSizeSmallCardUse,
+      copy.text.labelSizeMediumCardUse,
+      copy.text.labelSizeLargeCardUse,
+    ],
   },
   {
     legend: copy.text.schoolLabelMaterialLabel,
@@ -43,6 +48,23 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
       const firstBox = await boxOf(lines.first());
       const lastBox = await boxOf(lines.last());
       expect(Math.abs(firstBox.y - lastBox.y)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+    }
+  });
+}
+
+for (const width of phoneWidths) {
+  test(`the uses of a group take the same number of lines at ${String(width)} pixels @safari`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ ...phoneViewport, width });
+    for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
+      await page.goto(`/etiquetas/${slug}`);
+      await settlePage(page);
+      for (const cards of await page.locator('[data-part="choice-cards"]').all()) {
+        const uses = await cards.locator('[data-part="choice-use"]').evaluateAll(countLines);
+        expect(uses).not.toHaveLength(0);
+        expect(new Set(uses).size).toBe(1);
+      }
     }
   });
 }
@@ -167,3 +189,11 @@ test('the mixed sheet and the kits show the cards of the loose sheet with nothin
     await expect(facts.locator('[data-part="choice-check"]')).toHaveCount(0);
   }
 });
+
+function countLines(texts: Element[]): number[] {
+  return texts.map((text) => {
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+  });
+}
