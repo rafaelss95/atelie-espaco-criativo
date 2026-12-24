@@ -22,29 +22,22 @@ const { amount } = Astro.props as Properties;
     grid-template-columns: minmax(0, 1fr) auto;
 
     @media (--screen-from-60) {
-      padding: 0 var(--space-18);
+      padding: var(--space-8) var(--card-room);
     }
 
     @media (--screen-up-to-60) {
-      padding: var(--space-12) var(--space-16);
+      padding: var(--space-12) var(--card-room);
     }
   }
 
   .order-total-amount {
     color: var(--color-accent);
+    font-size: var(--font-size-26);
     font-weight: 900;
     grid-column: 2;
     grid-row: 1 / span 2;
     line-height: var(--line-height-flat);
     white-space: nowrap;
-
-    @media (--screen-from-60) {
-      font-size: clamp(1.375rem, 2vw, 1.625rem);
-    }
-
-    @media (--screen-up-to-60) {
-      font-size: var(--font-size-26);
-    }
   }
 
   .order-total-name {
