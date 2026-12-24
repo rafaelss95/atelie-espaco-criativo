@@ -19,11 +19,6 @@ const hasLinks = hasPrivacyLink || isPreview;
     <div class="footer-texts">
       {hasLinks && (
         <div class="footer-links" data-part="footer-links">
-          {hasPrivacyLink && (
-            <a class="inline-link" href={PRIVACY_PATH}>
-              {copy.text.privacyLinkLabel}
-            </a>
-          )}
           {isPreview && (
             <button
               class="footer-preview inline-link"
@@ -32,6 +27,11 @@ const hasLinks = hasPrivacyLink || isPreview;
             >
               {copy.text.cookiePreviewLabel}
             </button>
+          )}
+          {hasPrivacyLink && (
+            <a class="inline-link" href={PRIVACY_PATH}>
+              {copy.text.privacyLinkLabel}
+            </a>
           )}
         </div>
       )}
