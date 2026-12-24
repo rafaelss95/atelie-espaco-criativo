@@ -3,6 +3,7 @@ import ChoiceFieldset from '#components/ChoiceFieldset.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import ShowLabelSizes from '#components/ShowLabelSizes.astro';
 import { sizeDetails } from '#source/choice-details';
+import { choiceGesture } from '#source/choice-gesture';
 import { copy } from '#source/copy';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind';
 import { choicePrice, choiceText } from '#source/school-label-price';
@@ -25,6 +26,7 @@ const fieldsets = label.options.map(({ choices, kind }) => ({
         title: choice.label,
         use: choice.use,
       },
+      gesture: choiceGesture(kind, choice),
       originalPriceInReais: choice.originalPriceInReais,
       priceInReais: choice.priceInReais,
       value: choiceText(choice),

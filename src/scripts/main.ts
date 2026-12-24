@@ -1,5 +1,6 @@
 import type { Page } from '#scripts/state';
 import { startChildren } from '#scripts/children';
+import { startChoiceCards } from '#scripts/choice-cards';
 import { startChosenTotal } from '#scripts/chosen-total';
 import { findPart } from '#scripts/elements';
 import { startFaq } from '#scripts/faq';
@@ -60,6 +61,7 @@ function startPage(signal: AbortSignal): void {
     startChildren,
     startProcess,
     startOrderBar,
+    startChoiceCards,
     startChosenTotal,
     startOrderLinks,
     startFloats,

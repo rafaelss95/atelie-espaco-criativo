@@ -88,6 +88,7 @@ export type SchoolLabel = {
 };
 
 export type SchoolLabelChoice = {
+  isWashable?: boolean;
   label: string;
   mark?: string;
   originalPriceInReais?: number;
