@@ -156,6 +156,27 @@ test('the children lean and the ring shows under the mouse @mouse', async ({ pag
   expect(await ringOpacity(card)).toBe('1');
 });
 
+test('the extra keeps its background and shows no ring once it is picked', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  const atRest = await styleOf(card, 'background-color');
+  await page.getByLabel(copy.text.childNameLabel, { exact: true }).pressSequentially('Helena');
+  await card.click();
+  await settle(card);
+  await expect(extraOf(page)).toBeChecked();
+  expect(await ringOpacity(card)).toBe('0');
+  expect(await styleOf(card, 'background-color')).toBe(atRest);
+});
+
+test('the keyboard draws a ring around the extra it picks', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  await extraOf(page).press('Space');
+  await settle(card);
+  await expect(extraOf(page)).toBeChecked();
+  expect(await ringOpacity(card)).toBe('1');
+});
+
 test('the extra stays still for a person who asks for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(STICKER_PATH);
