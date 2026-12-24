@@ -8,7 +8,12 @@ const { details } = Astro.props as Properties;
 const { mark, measure, price, title, use } = details;
 ---
 <span class="choice-face" data-part="choice-face">
-  {mark != null && <span class="choice-face-mark">{mark}</span>}{' '}
+  <slot />
+  {mark != null && (
+    <span class="choice-face-mark" data-part="choice-mark">
+      {mark}
+    </span>
+  )}{' '}
   <span class="choice-face-title">{title}</span>{' '}
   {measure != null && <span class="choice-face-measure">{measure}</span>}
   {price != null && (
@@ -32,6 +37,7 @@ const { mark, measure, price, title, use } = details;
     font-weight: 800;
     gap: var(--space-4);
     height: 100%;
+    isolation: isolate;
     justify-items: center;
     line-height: var(--line-height-snug);
     min-height: 2.75rem;
@@ -39,7 +45,7 @@ const { mark, measure, price, title, use } = details;
     outline-offset: 0.1875rem;
     overflow-wrap: anywhere;
     padding: var(--space-12) 0 var(--space-10);
-    scale: var(--choice-scale, 1);
+    position: relative;
     text-align: center;
     text-wrap: balance;
 
@@ -52,9 +58,7 @@ const { mark, measure, price, title, use } = details;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      transition:
-        border-color var(--duration-200) ease,
-        scale var(--duration-350) var(--ease-out-soft);
+      transition: border-color var(--duration-200) ease;
     }
   }
 
@@ -63,6 +67,12 @@ const { mark, measure, price, title, use } = details;
     font-family: var(--font-display);
     font-size: var(--font-size-22);
     font-weight: var(--font-weight-display);
+    transform-origin: 50% 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--choice-mark-motion) var(--duration-550) linear;
+      will-change: transform;
+    }
   }
 
   .choice-face-measure {
@@ -92,6 +102,77 @@ const { mark, measure, price, title, use } = details;
 
     @media (--small-screen) {
       white-space: pre-line;
+    }
+  }
+
+  @keyframes choice-face-jump {
+    10% {
+      animation-timing-function: ease-out;
+      transform: translateY(0) scale(1.15, 0.8);
+    }
+
+    36% {
+      animation-timing-function: ease-in;
+      transform: translateY(-0.4375rem) scale(0.95, 1.1);
+    }
+
+    64% {
+      transform: translateY(0) scale(1, 1);
+    }
+
+    76% {
+      transform: translateY(0) scale(1.2, 0.8);
+    }
+
+    90% {
+      transform: translateY(0) scale(0.97, 1.04);
+    }
+  }
+
+  @keyframes choice-face-skip {
+    0%,
+    40%,
+    74% {
+      animation-timing-function: ease-out;
+      transform: translate(0, 0) rotate(0deg);
+    }
+
+    20% {
+      animation-timing-function: ease-in;
+      transform: translate(-0.1875rem, -0.4375rem) rotate(-14deg);
+    }
+
+    57% {
+      animation-timing-function: ease-in;
+      transform: translate(0.1875rem, -0.3125rem) rotate(12deg);
+    }
+
+    86% {
+      transform: translate(0, -0.0625rem) rotate(0deg);
+    }
+  }
+
+  @keyframes choice-face-slam {
+    10% {
+      animation-timing-function: ease-out;
+      transform: translateY(0) scale(1.2, 0.75);
+    }
+
+    38% {
+      animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+      transform: translateY(-0.375rem) scale(1.2, 1.2);
+    }
+
+    58% {
+      transform: translateY(0) scale(1.2, 1.2);
+    }
+
+    66% {
+      transform: translateY(0) scale(1.5, 0.62);
+    }
+
+    82% {
+      transform: translateY(0) scale(0.92, 1.1);
     }
   }
 </style>

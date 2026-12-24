@@ -14,7 +14,6 @@ import {
 const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
-const visitedSizes = ['8 etiquetas', '40 etiquetas', '20 etiquetas'];
 const phoneViewports = [narrowPhoneViewport, smallPhoneViewport, phoneViewport, largePhoneViewport];
 const facesBySlug = {
   'cartela-avulsa-mista': ['P 8 etiquetas 2x5 cm', 'M 6 etiquetas 3x5 cm', 'G 4 etiquetas 6x8 cm'],
@@ -103,35 +102,6 @@ test('the loose sheet tells the amounts once', async ({ page }) => {
   await expect(page.locator('[data-part="school-label-facts"]')).toHaveCount(0);
 });
 
-test('the frame slides to the chosen card and rests on it', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto(SHEET_PATH);
-  await settlePage(page);
-  const group = page.getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel });
-  const frame = group.locator('[data-part="choice-frame"]');
-  const faces = group.locator('[data-part="choice-face"]');
-  await expect(frame).not.toHaveCSS('transition-duration', '0s');
-  for (const size of visitedSizes) {
-    await group.getByRole('radio', { name: size }).check();
-    await expect
-      .poll(async () => {
-        const frameBox = await boxOf(frame);
-        const faceBox = await boxOf(faces.filter({ hasText: size }));
-        return Math.abs(frameBox.x - faceBox.x) + Math.abs(frameBox.width - faceBox.width);
-      })
-      .toBeLessThanOrEqual(EDGE_IN_PIXELS);
-  }
-});
-
-test('the frame changes card at once for who asks for less motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(SHEET_PATH);
-  await expect(page.locator('[data-part="choice-frame"]').first()).toHaveCSS(
-    'transition-duration',
-    '0s',
-  );
-});
-
 test('the sheets leave the description out of the top', async ({ page }) => {
   const description = page.locator('[data-part="label-description"]');
   await page.goto(SHEET_PATH);
@@ -148,7 +118,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
     await page.goto(SHEET_PATH);
     await settlePage(page);
     const group = page.getByRole('group', { exact: true, name: copy.text.schoolLabelSizeLabel });
-    const check = await boxOf(group.locator('[data-part="choice-check"]'));
+    const check = await boxOf(group.locator('[data-part="choice-check"]').first());
     const nextFace = await boxOf(group.locator('[data-part="choice-face"]').nth(1));
     const guide = await boxOf(group.getByText(copy.text.labelSizesLink, { exact: true }).first());
     expect(nextFace.x - check.x - check.width).toBeGreaterThanOrEqual(CLEAR_SPACE_IN_PIXELS);
