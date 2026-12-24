@@ -43,7 +43,7 @@ test('the label and the price share the middle of the bar @safari', async ({ pag
   await expect(bar).toBeInViewport({ ratio: 1 });
   const middle = centerOf(await boxOf(bar)).left;
   const label = centerOf(await boxOf(labelOf(bar))).left;
-  const price = centerOf(await boxOf(bar.locator('[data-part="chosen-price"]'))).left;
+  const price = centerOf(await boxOf(bar.locator('[data-part="chosen-total"]'))).left;
   expect(Math.abs(label - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
   expect(Math.abs(price - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
 });
