@@ -5,7 +5,7 @@ import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-choice';
 import { copy } from '#source/copy';
 import { sampleMetrics } from '#source/metrics';
 import { PRIVACY_PATH } from '#source/privacy-topics';
-import { expectInsideScreen } from '#tests/browser/helpers/boxes';
+import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
 import { METRICS_ADDRESS } from '#tests/browser/helpers/metrics-site';
 import {
   pixelEvents,
@@ -15,6 +15,11 @@ import {
 } from '#tests/browser/helpers/metrics-visit';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { ThemeName } from '#tests/browser/helpers/themes';
+import {
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+} from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Zuleica Teste';
 const CHILD_NOTES = 'gosta de abacaxi';
@@ -132,6 +137,33 @@ test('the notice leads to the privacy policy', async ({ page }) => {
   await noticeOf(page).getByRole('link', { name: copy.text.cookiePrivacyLinkLabel }).click();
   await expect(page.getByRole('heading', { level: 1, name: copy.text.privacyTitle })).toBeVisible();
   await expect(page.locator('[data-part="cookie-preview"]')).toHaveCount(0);
+});
+
+for (const viewport of [narrowPhoneViewport, phoneViewport]) {
+  test(`the privacy policy has a line of its own in the footer at ${String(viewport.width)} pixels`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await watchMetrics(page, CookieChoice.REFUSED);
+    await page.goto('/');
+    const footer = page.getByRole('contentinfo');
+    const shop = await boxOf(footer.getByText(copy.text.footerShopName));
+    const link = await boxOf(footer.getByRole('link', { name: copy.text.privacyLinkLabel }));
+    const tagline = await boxOf(footer.locator('[data-part="footer-tagline"]'));
+    expect(link.x).toBe(tagline.x);
+    expect(link.y).toBeGreaterThanOrEqual(shop.y + shop.height);
+    expect(link.height).toBeLessThan(shop.height + shop.height);
+  });
+}
+
+test('the privacy policy follows the copyright on a wide screen', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await watchMetrics(page, CookieChoice.REFUSED);
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  const shop = await boxOf(footer.getByText(copy.text.footerShopName));
+  const link = await boxOf(footer.getByRole('link', { name: copy.text.privacyLinkLabel }));
+  expect(link.y).toBe(shop.y);
 });
 
 for (const theme of Object.values(ThemeName)) {

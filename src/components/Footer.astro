@@ -8,6 +8,7 @@ import { PRIVACY_PATH } from '#source/privacy-topics';
 
 const hasPrivacyLink = needsCookieNotice(describedMetrics(process.env));
 const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
+const hasLinks = hasPrivacyLink || isPreview;
 ---
 <footer class="footer" data-part="footer">
   <div class="footer-content">
@@ -20,27 +21,25 @@ const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
         © <span data-part="year"></span>{' '}
         <span class="footer-shop">{copy.text.footerShopName}</span>
         {copy.text.deliverySuffix}
-        {hasPrivacyLink && (
-          <>
-            {' '}
-            •{' '}
-            <a class="inline-link" href={PRIVACY_PATH}>
-              {copy.text.privacyLinkLabel}
-            </a>
-          </>
-        )}
-        {isPreview && (
-          <>
-            {' '}
-            •{' '}
-            <button
-              class="footer-preview inline-link"
-              data-part="cookie-preview"
-              type="button"
-            >
-              {copy.text.cookiePreviewLabel}
-            </button>
-          </>
+        {hasLinks && (
+          <span class="footer-links" data-part="footer-links">
+            <span class="footer-links-mark">• </span>
+            {hasPrivacyLink && (
+              <a class="inline-link" href={PRIVACY_PATH}>
+                {copy.text.privacyLinkLabel}
+              </a>
+            )}
+            {hasPrivacyLink && isPreview && <span>• </span>}
+            {isPreview && (
+              <button
+                class="footer-preview inline-link"
+                data-part="cookie-preview"
+                type="button"
+              >
+                {copy.text.cookiePreviewLabel}
+              </button>
+            )}
+          </span>
         )}
       </p>
     </div>
@@ -96,6 +95,20 @@ const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
 
     @media (--small-screen) {
       font-size: var(--font-size-11);
+    }
+  }
+
+  .footer-links {
+    white-space: nowrap;
+
+    @media (--small-screen) {
+      display: block;
+    }
+  }
+
+  .footer-links-mark {
+    @media (--small-screen) {
+      display: none;
     }
   }
 
