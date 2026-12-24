@@ -180,7 +180,7 @@ export const copy = {
     shopTagline: 'Etiquetas escolares personalizadas',
     shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
-    startingAtLabel: 'A partir de',
+    startingPriceLabel: 'A partir de',
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
     whatsappWord: 'WhatsApp',
@@ -255,6 +255,10 @@ export function schoolLabelStickerCount(count: number): string {
   return countedText(count, 'etiqueta', 'etiquetas');
 }
 
+export function schoolLabelStickerRange(fewest: number, most: number): string {
+  return `De ${String(fewest)} a ${schoolLabelStickerCount(most)}`;
+}
+
 export function schoolLabelTotal(count: number): string {
   return `${schoolLabelStickerCount(count)} no total`;
 }
@@ -263,8 +267,8 @@ export function schoolLabelTheme(value: string): string {
   return `Tema: ${value}`;
 }
 
-export function startingAt(value: string): string {
-  return `${copy.text.startingAtLabel} ${value}`;
+export function startingPrice(price: string): string {
+  return `${copy.text.startingPriceLabel} ${price}`;
 }
 
 type CopyPage = { canonical: string; description: string; robots: string; title: string };

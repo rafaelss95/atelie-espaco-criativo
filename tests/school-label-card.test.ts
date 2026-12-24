@@ -29,11 +29,11 @@ test('a card tells how many labels come together', async () => {
   });
 });
 
-test('the card of the loose sheet tells the fewest labels of its sizes', async () => {
+test('the card of the loose sheet tells the fewest and the most labels of its sizes', async () => {
   const labels = await activeSchoolLabels();
   const sheet = labels.find(({ slug }) => slug === 'cartela-avulsa');
   expect.assert(sheet != null);
-  expect(cardQuantity(sheet)).toBe('A partir de 8 etiquetas');
+  expect(cardQuantity(sheet)).toBe('De 8 a 40 etiquetas');
 });
 
 test('a card without labels to count tells no quantity', async () => {
