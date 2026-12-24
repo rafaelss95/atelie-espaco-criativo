@@ -77,7 +77,10 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     position: relative;
 
     @media (--screen-from-20) {
-      right: calc(-1 * var(--space-12));
+      right: calc(
+        -1 *
+          min(var(--space-12), var(--main-gutter) - env(safe-area-inset-right))
+      );
     }
 
     @media (--screen-from-45) {
