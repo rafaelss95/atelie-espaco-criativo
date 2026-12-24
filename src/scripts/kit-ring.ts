@@ -1,4 +1,4 @@
-import { findParts, pixelLength, prefersReducedMotion } from '#scripts/elements.ts';
+import { findParts, pixelLength, prefersReducedMotion } from '#scripts/elements';
 
 const CALM_IN_MILLISECONDS = 420;
 const FASTEST_IN_PIXELS_PER_MILLISECOND = 6;

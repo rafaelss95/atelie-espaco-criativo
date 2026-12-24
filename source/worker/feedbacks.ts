@@ -1,6 +1,6 @@
-import type { WorkerEnvironment } from '#worker/shared.ts';
-import { HttpStatusCode } from '#source/http-status-code.ts';
-import { cachedJsonResponse } from '#worker/shared.ts';
+import type { WorkerEnvironment } from '#worker/shared';
+import { HttpStatusCode } from '#source/http-status-code';
+import { cachedJsonResponse } from '#worker/shared';
 
 export const FEEDBACKS_PATH = '/api/feedbacks';
 const FEEDBACKS_QUERY =

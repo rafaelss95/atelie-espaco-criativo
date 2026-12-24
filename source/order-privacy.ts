@@ -1,5 +1,5 @@
 import type { CaptureResult } from 'posthog-js';
-import { isPayload } from '#source/api-payload.ts';
+import { isPayload } from '#source/api-payload';
 
 const ORDER_MESSAGE_PATTERN = /\?text=[^\s"'<>\\]*/gu;
 const RECORDING_EVENT_NAME = '$snapshot';

@@ -1,4 +1,4 @@
-import { shop } from '#source/shop.ts';
+import { shop } from '#source/shop';
 
 export function whatsappMeHref(text = ''): string {
   const url = new URL(shop.whatsapp, 'https://wa.me');

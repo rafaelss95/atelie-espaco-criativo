@@ -1,13 +1,8 @@
 import { expect, test } from 'vitest';
-import { HttpStatusCode } from '#source/http-status-code.ts';
-import {
-  fakeDatabase,
-  fakeEnvironment,
-  getRequest,
-  postRequest,
-} from '#tests/worker-environment.ts';
+import { HttpStatusCode } from '#source/http-status-code';
+import { fakeDatabase, fakeEnvironment, getRequest, postRequest } from '#tests/worker-environment';
 import worker from '#worker';
-import { FEEDBACKS_PATH } from '#worker/feedbacks.ts';
+import { FEEDBACKS_PATH } from '#worker/feedbacks';
 
 const feedback = { city: 'Aracaju', name: 'Ana', rating: 5 };
 

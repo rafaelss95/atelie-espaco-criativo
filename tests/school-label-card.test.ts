@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { cardDescription } from '#source/school-label-card.ts';
-import { activeSchoolLabels } from '#source/school-labels.ts';
+import { cardDescription } from '#source/school-label-card';
+import { activeSchoolLabels } from '#source/school-labels';
 
 const LONGEST_DESCRIPTION = 80;
 

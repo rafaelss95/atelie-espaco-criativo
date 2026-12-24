@@ -1,10 +1,10 @@
-import type { WorkerEnvironment } from '#worker/shared.ts';
-import { FEEDBACKS_PATH, listFeedbacks } from '#worker/feedbacks.ts';
-import { assetOrHome } from '#worker/home-redirect.ts';
-import { labelSitemap, SITEMAP_PATH } from '#worker/sitemap.ts';
+import type { WorkerEnvironment } from '#worker/shared';
+import { FEEDBACKS_PATH, listFeedbacks } from '#worker/feedbacks';
+import { assetOrHome } from '#worker/home-redirect';
+import { labelSitemap, SITEMAP_PATH } from '#worker/sitemap';
 
-export type { WorkerEnvironment } from '#worker/shared.ts';
-export { ShippingTokenStore } from '#worker/shipping-token.ts';
+export type { WorkerEnvironment } from '#worker/shared';
+export { ShippingTokenStore } from '#worker/shipping-token';
 
 const handlerByPath: ReadonlyMap<string, Handler> = new Map([
   [FEEDBACKS_PATH, listFeedbacks],

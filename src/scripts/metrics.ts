@@ -1,26 +1,22 @@
-import type { ShownLabel } from '#scripts/shown-label.ts';
-import type { Page } from '#scripts/state.ts';
-import type { RecorderOptions } from '#scripts/visit-recorder.ts';
+import type { ShownLabel } from '#scripts/shown-label';
+import type { Page } from '#scripts/state';
+import type { RecorderOptions } from '#scripts/visit-recorder';
 import {
   haltAdPixel,
   reportPageToAds,
   reportPictureToAds,
   reportWhatsAppToAds,
   startAdPixel,
-} from '#scripts/ad-pixel.ts';
-import { closestPart, findPart } from '#scripts/elements.ts';
-import { shownLabel } from '#scripts/shown-label.ts';
-import { readStored, StorageKind, writeStored } from '#scripts/storage.ts';
+} from '#scripts/ad-pixel';
+import { closestPart, findPart } from '#scripts/elements';
+import { shownLabel } from '#scripts/shown-label';
+import { readStored, StorageKind, writeStored } from '#scripts/storage';
 import {
   haltVisitRecorder,
   recordWhatsAppClick,
   startVisitRecorder,
-} from '#scripts/visit-recorder.ts';
-import {
-  CookieChoice,
-  cookieChoiceFrom,
-  COOKIE_CHOICE_STORAGE_KEY,
-} from '#source/cookie-choice.ts';
+} from '#scripts/visit-recorder';
+import { CookieChoice, cookieChoiceFrom, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-choice';
 
 const MIDDLE_BUTTON_NUMBER = 1;
 const OTHER_LOCATION = 'other';

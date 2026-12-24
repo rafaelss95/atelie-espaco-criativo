@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { shop } from '#source/shop.ts';
-import { SHARE_IMAGE_URL, siteUrl } from '#source/site-url.ts';
+import { shop } from '#source/shop';
+import { SHARE_IMAGE_URL, siteUrl } from '#source/site-url';
 
 test('builds every address of the site from the official one', () => {
   expect(siteUrl('/etiquetas/kit-basico')).toBe(`${shop.website}/etiquetas/kit-basico`);

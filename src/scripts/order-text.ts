@@ -1,5 +1,5 @@
-import type { Page } from '#scripts/state.ts';
-import { fieldValue, findPart, findParts } from '#scripts/elements.ts';
+import type { Page } from '#scripts/state';
+import { fieldValue, findPart, findParts } from '#scripts/elements';
 import {
   labelOrderGreeting,
   labelOrderLink,
@@ -10,8 +10,8 @@ import {
   schoolLabelPrice,
   schoolLabelQuantity,
   schoolLabelTheme,
-} from '#source/copy.ts';
-import { whatsappMeHref, whatsappSiteOrderHref } from '#source/whatsapp-href.ts';
+} from '#source/copy';
+import { whatsappMeHref, whatsappSiteOrderHref } from '#source/whatsapp-href';
 
 export function startOrderLinks({ signal }: Page): void {
   const detail = findPart('label-detail', HTMLElement);

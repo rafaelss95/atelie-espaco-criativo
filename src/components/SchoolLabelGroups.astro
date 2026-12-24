@@ -1,10 +1,10 @@
 ---
 import LabelIcon from '#components/LabelIcon.astro';
 import SchoolLabelsSection from '#components/SchoolLabelsSection.astro';
-import { copy } from '#source/copy.ts';
-import { LabelLayout } from '#source/label-layout.ts';
-import { SchoolLabelCategory } from '#source/school-label-category.ts';
-import { activeSchoolLabels } from '#source/school-labels.ts';
+import { copy } from '#source/copy';
+import { LabelLayout } from '#source/label-layout';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { activeSchoolLabels } from '#source/school-labels';
 
 const schoolLabels = await activeSchoolLabels();
 const groups = [

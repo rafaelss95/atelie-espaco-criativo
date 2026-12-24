@@ -1,5 +1,5 @@
-import type { Page } from '#scripts/state.ts';
-import { findPart } from '#scripts/elements.ts';
+import type { Page } from '#scripts/state';
+import { findPart } from '#scripts/elements';
 
 export function startFloatingChat({ signal }: Page): void {
   const chat = findPart('floating-chat', HTMLElement);

@@ -1,8 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import type { ShopDatabase, WorkerEnvironment } from '#worker/shared.ts';
-import { HttpStatusCode } from '#source/http-status-code.ts';
+import type { ShopDatabase, WorkerEnvironment } from '#worker/shared';
+import { HttpStatusCode } from '#source/http-status-code';
 import worker from '#worker';
 
 const MIGRATIONS_FOLDER = 'migrations';

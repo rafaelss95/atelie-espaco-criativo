@@ -1,5 +1,5 @@
-import type { Page } from '#scripts/state.ts';
-import { prefersReducedMotion, isHidden } from '#scripts/elements.ts';
+import type { Page } from '#scripts/state';
+import { prefersReducedMotion, isHidden } from '#scripts/elements';
 
 const HALF = 0.5;
 const fallbackTooltipSizeInPixels = { height: 28, width: 120 };

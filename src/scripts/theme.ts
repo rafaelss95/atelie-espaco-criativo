@@ -1,6 +1,6 @@
-import type { Page } from '#scripts/state.ts';
-import { findPart, prefersReducedMotion } from '#scripts/elements.ts';
-import { readStored, StorageKind, writeStored } from '#scripts/storage.ts';
+import type { Page } from '#scripts/state';
+import { findPart, prefersReducedMotion } from '#scripts/elements';
+import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
 const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 const THEME_COLOR_PROPERTY = '--theme-color';

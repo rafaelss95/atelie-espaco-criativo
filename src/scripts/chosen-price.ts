@@ -1,5 +1,5 @@
-import type { Page } from '#scripts/state.ts';
-import { findPart } from '#scripts/elements.ts';
+import type { Page } from '#scripts/state';
+import { findPart } from '#scripts/elements';
 
 export function startChosenPrice({ signal }: Page): void {
   const form = findPart('label-form', HTMLFormElement);

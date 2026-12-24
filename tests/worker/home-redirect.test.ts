@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { HttpStatusCode } from '#source/http-status-code.ts';
-import { API_ORIGIN, fakeEnvironment, getRequest, postRequest } from '#tests/worker-environment.ts';
+import { HttpStatusCode } from '#source/http-status-code';
+import { API_ORIGIN, fakeEnvironment, getRequest, postRequest } from '#tests/worker-environment';
 import worker from '#worker';
 
 const emptySite = fakeEnvironment({

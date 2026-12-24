@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
-import { labelOrderName } from '#source/copy.ts';
-import { withoutOrderMessage, withoutOrderMessages } from '#source/order-privacy.ts';
-import { whatsappMeHref } from '#source/whatsapp-href.ts';
+import { labelOrderName } from '#source/copy';
+import { withoutOrderMessage, withoutOrderMessages } from '#source/order-privacy';
+import { whatsappMeHref } from '#source/whatsapp-href';
 
 const CHILD_NAME = "Helena D'Ávila (Lena)";
 const ORDER_ADDRESS = whatsappMeHref(labelOrderName(CHILD_NAME));

@@ -1,8 +1,8 @@
-import type { GestureWeights, Range } from '#scripts/child-poses.ts';
-import type { Page } from '#scripts/state.ts';
-import { gestures } from '#scripts/child-gestures.ts';
-import { SchoolChild } from '#scripts/child.ts';
-import { findParts } from '#scripts/elements.ts';
+import type { GestureWeights, Range } from '#scripts/child-poses';
+import type { Page } from '#scripts/state';
+import { SchoolChild } from '#scripts/child';
+import { gestures } from '#scripts/child-gestures';
+import { findParts } from '#scripts/elements';
 
 const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 

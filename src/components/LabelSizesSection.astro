@@ -3,8 +3,8 @@ import LabelSizes from '#components/LabelSizes.astro';
 import RulerIcon from '#components/RulerIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { copy } from '#source/copy.ts';
-import { LABEL_SIZES_ID } from '#source/school-label-path.ts';
+import { copy } from '#source/copy';
+import { LABEL_SIZES_ID } from '#source/school-label-path';
 ---
 <Section ariaLabel={copy.text.labelSizesHeading} id={LABEL_SIZES_ID}>
   <SectionHeading

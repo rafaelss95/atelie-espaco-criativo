@@ -1,4 +1,4 @@
-import { findPart } from '#scripts/elements.ts';
+import { findPart } from '#scripts/elements';
 
 export function shownLabel(): ShownLabel | null {
   const detail = findPart('label-detail', HTMLElement);

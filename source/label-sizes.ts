@@ -1,7 +1,7 @@
 import largePicture from '#assets/label-size-large.webp';
 import mediumPicture from '#assets/label-size-medium.webp';
 import smallPicture from '#assets/label-size-small.webp';
-import { copy } from '#source/copy.ts';
+import { copy } from '#source/copy';
 
 export const labelSizes = [
   {

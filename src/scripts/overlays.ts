@@ -1,6 +1,6 @@
-import type { Page } from '#scripts/state.ts';
-import { closestPart, findPart, findParts } from '#scripts/elements.ts';
-import { startOverlayPicture } from '#scripts/overlay-picture.ts';
+import type { Page } from '#scripts/state';
+import { closestPart, findPart, findParts } from '#scripts/elements';
+import { startOverlayPicture } from '#scripts/overlay-picture';
 
 export function startOverlays({ signal }: Page): void {
   for (const opener of findParts('overlay-open', HTMLButtonElement)) {

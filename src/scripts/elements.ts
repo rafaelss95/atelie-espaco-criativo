@@ -1,4 +1,4 @@
-import { MissingElementError } from '#source/errors/missing-element-error.ts';
+import { MissingElementError } from '#source/errors/missing-element-error';
 
 export function cloneTemplate<T extends Element>(name: string, kind: ElementKind<T>): T | null {
   const template = findPart(name, HTMLTemplateElement);

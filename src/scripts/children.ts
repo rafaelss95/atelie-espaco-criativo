@@ -1,8 +1,8 @@
-import type { SceneManner } from '#scripts/child-scene.ts';
-import type { Page } from '#scripts/state.ts';
-import { gestureWeights } from '#scripts/child-poses.ts';
-import { playScene, whileMotionIsWelcome } from '#scripts/child-scene.ts';
-import { findPart } from '#scripts/elements.ts';
+import type { SceneManner } from '#scripts/child-scene';
+import type { Page } from '#scripts/state';
+import { gestureWeights } from '#scripts/child-poses';
+import { playScene, whileMotionIsWelcome } from '#scripts/child-scene';
+import { findPart } from '#scripts/elements';
 
 const manner: SceneManner = {
   gesturePause: { high: 4400, low: 1600 },

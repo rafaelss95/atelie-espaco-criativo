@@ -1,4 +1,4 @@
-import { getApiList, hasNumbers, hasTexts, isPayload } from '#source/api-payload.ts';
+import { getApiList, hasNumbers, hasTexts, isPayload } from '#source/api-payload';
 
 export const MAXIMUM_RATING = 5;
 export const emptyFeedback: FeedbackRecord = {

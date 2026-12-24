@@ -1,5 +1,5 @@
-import { schoolLabelStickerCount } from '#source/copy.ts';
-import { labelSizes } from '#source/label-sizes.ts';
+import { schoolLabelStickerCount } from '#source/copy';
+import { labelSizes } from '#source/label-sizes';
 
 export function sizeDetails(mark?: string, count?: number): ChoiceDetails | null {
   const size = labelSizes.find((labelSize) => labelSize.mark === mark);

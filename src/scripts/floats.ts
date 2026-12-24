@@ -1,5 +1,5 @@
-import type { Page } from '#scripts/state.ts';
-import { findPart, findParts, pixelLength, restartAnimation } from '#scripts/elements.ts';
+import type { Page } from '#scripts/state';
+import { findPart, findParts, pixelLength, restartAnimation } from '#scripts/elements';
 
 const BACK_TO_TOP_THRESHOLD_IN_PIXELS = 480;
 const FALLBACK_ROOT_FONT_SIZE_IN_PIXELS = 16;

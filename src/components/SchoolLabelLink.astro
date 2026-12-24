@@ -2,17 +2,17 @@
 import FormerPrice from '#components/FormerPrice.astro';
 import Price from '#components/Price.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
-import type { SchoolLabel } from '#source/school-labels.ts';
-import { schoolLabelStickerCount } from '#source/copy.ts';
-import { cardDescription } from '#source/school-label-card.ts';
-import { SchoolLabelCategory } from '#source/school-label-category.ts';
-import { stickerCount } from '#source/school-label-count.ts';
-import { schoolLabelPath } from '#source/school-label-path.ts';
+import type { SchoolLabel } from '#source/school-labels';
+import { schoolLabelStickerCount } from '#source/copy';
+import { cardDescription } from '#source/school-label-card';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { stickerCount } from '#source/school-label-count';
+import { schoolLabelPath } from '#source/school-label-path';
 import {
   firstPrice,
   hasPricedChoice,
   schoolLabelOriginalPrice,
-} from '#source/school-label-price.ts';
+} from '#source/school-label-price';
 
 type Properties = { isFirst?: boolean; label: SchoolLabel };
 

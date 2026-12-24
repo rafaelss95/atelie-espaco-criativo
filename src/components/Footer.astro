@@ -1,10 +1,10 @@
 ---
 import BrandLockup from '#components/BrandLockup.astro';
-import { copy } from '#source/copy.ts';
-import { BrandLockupSurface } from '#source/brand-lockup-surface.ts';
-import { describedMetrics, needsCookieNotice } from '#source/metrics.ts';
-import { isPreviewBuild } from '#source/preview-build.ts';
-import { PRIVACY_PATH } from '#source/privacy-topics.ts';
+import { copy } from '#source/copy';
+import { BrandLockupSurface } from '#source/brand-lockup-surface';
+import { describedMetrics, needsCookieNotice } from '#source/metrics';
+import { isPreviewBuild } from '#source/preview-build';
+import { PRIVACY_PATH } from '#source/privacy-topics';
 
 const hasPrivacyLink = needsCookieNotice(describedMetrics(process.env));
 const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);

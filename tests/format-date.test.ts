@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { DateFormat, formatDate } from '#source/format-date.ts';
+import { DateFormat, formatDate } from '#source/format-date';
 
 const LATE_EVENING = new Date('2026-12-05T23:30:00-03:00');
 

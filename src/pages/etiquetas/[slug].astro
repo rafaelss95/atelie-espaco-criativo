@@ -5,10 +5,10 @@ import MobileFloatChrome from '#components/MobileFloatChrome.astro';
 import SchoolLabelDetail from '#components/SchoolLabelDetail.astro';
 import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
-import type { SchoolLabel } from '#source/school-labels.ts';
-import { copy, schoolLabelPageTitle } from '#source/copy.ts';
-import { schoolLabelPath } from '#source/school-label-path.ts';
-import { activeSchoolLabels } from '#source/school-labels.ts';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy, schoolLabelPageTitle } from '#source/copy';
+import { schoolLabelPath } from '#source/school-label-path';
+import { activeSchoolLabels } from '#source/school-labels';
 
 export async function getStaticPaths() {
   const labels = await activeSchoolLabels();

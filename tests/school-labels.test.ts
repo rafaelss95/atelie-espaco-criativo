@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest';
-import { isStickerSize, stickerCount } from '#source/school-label-count.ts';
+import { isStickerSize, stickerCount } from '#source/school-label-count';
 import {
   choicePrices,
   choiceText,
   firstPrice,
   schoolLabelOriginalPrice,
   schoolLabelPrice,
-} from '#source/school-label-price.ts';
-import { activeSchoolLabels } from '#source/school-labels.ts';
+} from '#source/school-label-price';
+import { activeSchoolLabels } from '#source/school-labels';
 
 test('the school labels keep their prices', async () => {
   const labels = await activeSchoolLabels();

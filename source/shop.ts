@@ -1,5 +1,5 @@
-import { formatSpokenClock } from '#source/format-clock.ts';
-import { formatDate } from '#source/format-date.ts';
+import { formatSpokenClock } from '#source/format-clock';
+import { formatDate } from '#source/format-date';
 
 export const shop = {
   address: {

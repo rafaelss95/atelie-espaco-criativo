@@ -1,12 +1,12 @@
-import type { Page } from '#scripts/state.ts';
+import type { Page } from '#scripts/state';
 import {
   findPart,
   findParts,
   pixelLength,
   prefersReducedMotion,
   restartAnimation,
-} from '#scripts/elements.ts';
-import { holdPage, releaseSpaceOnScroll } from '#scripts/faq-hold.ts';
+} from '#scripts/elements';
+import { holdPage, releaseSpaceOnScroll } from '#scripts/faq-hold';
 
 const CLOSE_IN_MILLISECONDS = 220;
 const EASE_OUT_SOFT = 'cubic-bezier(0.16, 1, 0.3, 1)';

@@ -1,12 +1,12 @@
-import type { Page } from '#scripts/state.ts';
-import { findPart } from '#scripts/elements.ts';
+import type { Page } from '#scripts/state';
+import { findPart } from '#scripts/elements';
 import {
   findStillSide,
   heightForSide,
   pinSide,
   reserveForSide,
   unpinSide,
-} from '#scripts/faq-side.ts';
+} from '#scripts/faq-side';
 
 const ROOM_IN_PIXELS = 12;
 const latestHolds = new WeakMap<Page, symbol>();

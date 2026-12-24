@@ -1,4 +1,4 @@
-import type { IconSize } from '#source/icon-size.ts';
+import type { IconSize } from '#source/icon-size';
 
 export type IconComponent = (properties: IconProperties) => unknown;
 

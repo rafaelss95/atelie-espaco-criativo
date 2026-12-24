@@ -1,7 +1,7 @@
-import type { Page } from '#scripts/state.ts';
-import { findPart, partSelector, prefersReducedMotion } from '#scripts/elements.ts';
-import { isReturningHome } from '#scripts/return.ts';
-import { readStored, StorageKind, writeStored } from '#scripts/storage.ts';
+import type { Page } from '#scripts/state';
+import { findPart, partSelector, prefersReducedMotion } from '#scripts/elements';
+import { isReturningHome } from '#scripts/return';
+import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
 const HASH_SIGN_PATTERN = /^#/u;
 const LONG_HASH_RETRY_IN_MILLISECONDS = 150;

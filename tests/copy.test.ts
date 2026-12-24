@@ -18,8 +18,8 @@ import {
   schoolLabelStickerCount,
   schoolLabelTheme,
   schoolLabelTotal,
-} from '#source/copy.ts';
-import { shop } from '#source/shop.ts';
+} from '#source/copy';
+import { shop } from '#source/shop';
 
 const MINIMUM_COPY_KEY_COUNT = 20;
 const MINIMUM_TITLE_LENGTH = 10;

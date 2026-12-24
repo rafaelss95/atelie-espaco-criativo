@@ -1,9 +1,9 @@
-import type { Page } from '#scripts/state.ts';
-import { findPart } from '#scripts/elements.ts';
-import { startKitDrag } from '#scripts/kit-drag.ts';
-import { KitRing } from '#scripts/kit-ring.ts';
-import { isReturningHome } from '#scripts/return.ts';
-import { readStored, StorageKind, writeStored } from '#scripts/storage.ts';
+import type { Page } from '#scripts/state';
+import { findPart } from '#scripts/elements';
+import { startKitDrag } from '#scripts/kit-drag';
+import { KitRing } from '#scripts/kit-ring';
+import { isReturningHome } from '#scripts/return';
+import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
 const CHECK_IN_MILLISECONDS = 250;
 const FIRST_REST_IN_MILLISECONDS = 1000;

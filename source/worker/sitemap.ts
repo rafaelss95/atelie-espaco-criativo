@@ -1,6 +1,6 @@
-import type { ShopDatabase, WorkerEnvironment } from '#worker/shared.ts';
-import { HttpStatusCode } from '#source/http-status-code.ts';
-import { schoolLabelPath } from '#source/school-label-path.ts';
+import type { ShopDatabase, WorkerEnvironment } from '#worker/shared';
+import { HttpStatusCode } from '#source/http-status-code';
+import { schoolLabelPath } from '#source/school-label-path';
 
 export const SITEMAP_PATH = '/sitemap.xml';
 

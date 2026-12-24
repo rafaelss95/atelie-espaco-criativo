@@ -1,5 +1,5 @@
-import type { WorkerEnvironment } from '#worker/shared.ts';
-import { HttpStatusCode } from '#source/http-status-code.ts';
+import type { WorkerEnvironment } from '#worker/shared';
+import { HttpStatusCode } from '#source/http-status-code';
 
 const FILE_NAME_PATTERN = /\.(?!html$)[^./]+$/u;
 const MISSING_STATUS: number = HttpStatusCode.NOT_FOUND;

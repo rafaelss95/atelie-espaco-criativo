@@ -1,4 +1,4 @@
-import type { KitRing } from '#scripts/kit-ring.ts';
+import type { KitRing } from '#scripts/kit-ring';
 
 const DRAG_START_IN_PIXELS = 6;
 const SAMPLE_IN_MILLISECONDS = 90;

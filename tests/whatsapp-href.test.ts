@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest';
-import { shop } from '#source/shop.ts';
+import { shop } from '#source/shop';
 import {
   whatsappMeHref,
   whatsappSiteOrderHref,
   whatsappSiteQuestionHref,
-} from '#source/whatsapp-href.ts';
+} from '#source/whatsapp-href';
 
 test('builds WhatsApp links from the shop number', () => {
   expect(whatsappMeHref()).toBe(`https://wa.me/${shop.whatsapp}`);

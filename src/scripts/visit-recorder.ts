@@ -1,5 +1,5 @@
 import type { PostHog } from 'posthog-js';
-import { withoutOrderMessage, withoutOrderMessages } from '#source/order-privacy.ts';
+import { withoutOrderMessage, withoutOrderMessages } from '#source/order-privacy';
 
 const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
 let client: PostHog | null = null;

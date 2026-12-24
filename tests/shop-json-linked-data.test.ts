@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { shopJsonLinkedData } from '#source/shop-json-linked-data.ts';
-import { INSTAGRAM_URL, shop } from '#source/shop.ts';
+import { INSTAGRAM_URL, shop } from '#source/shop';
+import { shopJsonLinkedData } from '#source/shop-json-linked-data';
 
 test('emits shop linked data without ratings', () => {
   const jsonLinkedData = shopJsonLinkedData();

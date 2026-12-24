@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
-import { labelSizes } from '#source/label-sizes.ts';
-import { comesInOneSize } from '#source/school-label-count.ts';
-import { activeSchoolLabels } from '#source/school-labels.ts';
+import { labelSizes } from '#source/label-sizes';
+import { comesInOneSize } from '#source/school-label-count';
+import { activeSchoolLabels } from '#source/school-labels';
 
 test('only the loose sheet asks for one size, and every size has its measure', async () => {
   const labels = await activeSchoolLabels();

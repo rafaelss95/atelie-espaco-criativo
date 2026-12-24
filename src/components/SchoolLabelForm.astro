@@ -4,15 +4,12 @@ import FloatField from '#components/FloatField.astro';
 import SchoolLabelOptions from '#components/SchoolLabelOptions.astro';
 import SheetNotice from '#components/SheetNotice.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
-import type { SchoolLabel } from '#source/school-labels.ts';
-import { ButtonKind } from '#source/button.ts';
-import { copy } from '#source/copy.ts';
-import { SchoolLabelCategory } from '#source/school-label-category.ts';
-import {
-  hasPricedChoice,
-  schoolLabelPrice,
-} from '#source/school-label-price.ts';
-import { whatsappSiteOrderHref } from '#source/whatsapp-href.ts';
+import type { SchoolLabel } from '#source/school-labels';
+import { ButtonKind } from '#source/button';
+import { copy } from '#source/copy';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { hasPricedChoice, schoolLabelPrice } from '#source/school-label-price';
+import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 
 type Properties = { label: SchoolLabel };
 

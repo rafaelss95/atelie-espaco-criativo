@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { getFeedbacks } from '#source/feedback-repository.ts';
-import { HttpStatusCode } from '#source/http-status-code.ts';
+import { getFeedbacks } from '#source/feedback-repository';
+import { HttpStatusCode } from '#source/http-status-code';
 
 afterEach(() => {
   vi.restoreAllMocks();

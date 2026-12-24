@@ -1,5 +1,5 @@
-import type { Metrics } from '#source/metrics.ts';
-import { copy } from '#source/copy.ts';
+import type { Metrics } from '#source/metrics';
+import { copy } from '#source/copy';
 
 export const PRIVACY_PATH = '/privacidade';
 

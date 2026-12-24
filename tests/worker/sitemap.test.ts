@@ -1,14 +1,14 @@
 import { expect, test } from 'vitest';
-import { HttpStatusCode } from '#source/http-status-code.ts';
+import { HttpStatusCode } from '#source/http-status-code';
 import {
   API_ORIGIN,
   fakeDatabase,
   fakeEnvironment,
   getRequest,
   postRequest,
-} from '#tests/worker-environment.ts';
+} from '#tests/worker-environment';
 import worker from '#worker';
-import { SITEMAP_PATH } from '#worker/sitemap.ts';
+import { SITEMAP_PATH } from '#worker/sitemap';
 
 test('lists the home page and the labels in the sitemap', async () => {
   const database = fakeDatabase(() => [{ name: 'school_labels', slug: 'kit-basico' }]);

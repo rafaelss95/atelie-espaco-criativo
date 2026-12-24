@@ -1,4 +1,4 @@
-import type { SchoolLabel } from '#source/school-labels.ts';
+import type { SchoolLabel } from '#source/school-labels';
 
 const FINAL_PERIOD_PATTERN = /\.?$/u;
 const LEAD_PART_COUNT = 2;

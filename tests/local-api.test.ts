@@ -2,8 +2,8 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { expect, test } from 'vitest';
-import { HttpStatusCode } from '#source/http-status-code.ts';
-import { answerWithLocalApi, migratedDatabase } from '#source/local-api.ts';
+import { HttpStatusCode } from '#source/http-status-code';
+import { answerWithLocalApi, migratedDatabase } from '#source/local-api';
 
 test('the local server answers the shop API from the migrations', async () => {
   const response = await localAnswer('/api/feedbacks');

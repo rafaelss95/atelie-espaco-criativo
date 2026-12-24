@@ -1,8 +1,8 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
-import { answerWithLocalApi } from '#source/local-api.ts';
-import { shop } from '#source/shop.ts';
+import { answerWithLocalApi } from '#source/local-api';
+import { shop } from '#source/shop';
 
 const CUSTOM_MEDIA_PATTERN = /@custom-media (?<params>[^;]+);/gu;
 const LOCAL_ADDRESS = 'http://localhost';

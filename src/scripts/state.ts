@@ -1,4 +1,4 @@
-import { requiredPart } from '#scripts/elements.ts';
+import { requiredPart } from '#scripts/elements';
 
 export function createPageState(): PageState {
   return {

@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest';
-import { copy } from '#source/copy.ts';
+import { copy } from '#source/copy';
 import {
   describedMetrics,
   metricsFor,
   needsCookieNotice,
   sampleMetrics,
   visitsBeacon,
-} from '#source/metrics.ts';
-import { privacyTopics } from '#source/privacy-topics.ts';
+} from '#source/metrics';
+import { privacyTopics } from '#source/privacy-topics';
 
 const unmeasuredBuilds = [
   { environment: {}, name: 'a local build' },

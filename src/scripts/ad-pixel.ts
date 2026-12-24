@@ -1,4 +1,4 @@
-import type { ShownLabel } from '#scripts/shown-label.ts';
+import type { ShownLabel } from '#scripts/shown-label';
 
 const LIBRARY_ADDRESS = 'https://connect.facebook.net/en_US/fbevents.js';
 const PIXEL_VERSION = '2.0';

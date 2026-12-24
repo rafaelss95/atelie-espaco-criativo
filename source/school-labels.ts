@@ -1,10 +1,10 @@
-import type { SchoolLabelTone } from '#source/school-label-tone.ts';
-import type { DatabaseRow } from '#worker/shared.ts';
-import { hasTexts, isListOf, isPayload, parsedJson } from '#source/api-payload.ts';
-import { migratedDatabase } from '#source/local-api.ts';
-import { SchoolLabelCategory } from '#source/school-label-category.ts';
-import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
-import { toneAt } from '#source/school-label-tone.ts';
+import type { SchoolLabelTone } from '#source/school-label-tone';
+import type { DatabaseRow } from '#worker/shared';
+import { hasTexts, isListOf, isPayload, parsedJson } from '#source/api-payload';
+import { migratedDatabase } from '#source/local-api';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { SchoolLabelOptionKind } from '#source/school-label-option-kind';
+import { toneAt } from '#source/school-label-tone';
 
 const categories = new Set<unknown>(Object.values(SchoolLabelCategory));
 const optionKinds = new Set<unknown>(Object.values(SchoolLabelOptionKind));

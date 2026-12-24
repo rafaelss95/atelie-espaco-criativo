@@ -1,6 +1,6 @@
 import { countedText } from '@rafaelss95/toolkit/counted-text';
-import { businessHoursText, shop } from '#source/shop.ts';
-import { siteUrl } from '#source/site-url.ts';
+import { businessHoursText, shop } from '#source/shop';
+import { siteUrl } from '#source/site-url';
 
 export const copy = {
   pages: {

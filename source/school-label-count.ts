@@ -1,6 +1,6 @@
-import type { SchoolLabel, SchoolLabelItem } from '#source/school-labels.ts';
-import { SchoolLabelCategory } from '#source/school-label-category.ts';
-import { SchoolLabelOptionKind } from '#source/school-label-option-kind.ts';
+import type { SchoolLabel, SchoolLabelItem } from '#source/school-labels';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { SchoolLabelOptionKind } from '#source/school-label-option-kind';
 
 const categoriesWithTotal = new Set([SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]);
 const stickerMarks = new Set(['P', 'M', 'G']);

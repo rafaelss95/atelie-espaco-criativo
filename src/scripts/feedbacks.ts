@@ -1,10 +1,10 @@
-import type { Page } from '#scripts/state.ts';
-import type { FeedbackRecord } from '#source/feedback-repository.ts';
-import { cloneTemplate, findPart } from '#scripts/elements.ts';
-import { startMarquee } from '#scripts/marquee.ts';
-import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy.ts';
-import { getFeedbacks, MAXIMUM_RATING } from '#source/feedback-repository.ts';
-import { parseSamples, withSamples } from '#source/sample-feedbacks.ts';
+import type { Page } from '#scripts/state';
+import type { FeedbackRecord } from '#source/feedback-repository';
+import { cloneTemplate, findPart } from '#scripts/elements';
+import { startMarquee } from '#scripts/marquee';
+import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy';
+import { getFeedbacks, MAXIMUM_RATING } from '#source/feedback-repository';
+import { parseSamples, withSamples } from '#source/sample-feedbacks';
 
 export async function hydrateFeedbacks(page: Page): Promise<void> {
   const carousel = findPart('feedback-carousel', HTMLElement);

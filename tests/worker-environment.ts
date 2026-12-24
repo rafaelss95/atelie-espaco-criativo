@@ -1,5 +1,5 @@
 import type { WorkerEnvironment } from '#worker';
-import type { DatabaseRow, ShopDatabase } from '#worker/shared.ts';
+import type { DatabaseRow, ShopDatabase } from '#worker/shared';
 
 export const API_ORIGIN = 'https://atelie.test';
 

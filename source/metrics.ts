@@ -1,4 +1,4 @@
-import { isPreviewBuild, isPublishedBuild } from '#source/preview-build.ts';
+import { isPreviewBuild, isPublishedBuild } from '#source/preview-build';
 
 const SAMPLE_SWITCH = 'on';
 const publishedMetrics: Metrics = {

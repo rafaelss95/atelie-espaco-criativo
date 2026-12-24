@@ -1,5 +1,5 @@
-import type { Page } from '#scripts/state.ts';
-import { prefersReducedMotion } from '#scripts/elements.ts';
+import type { Page } from '#scripts/state';
+import { prefersReducedMotion } from '#scripts/elements';
 
 const REVEAL_ROOT_MARGIN = '0px 0px -8% 0px';
 const REVEAL_STEP_IN_MILLISECONDS = 90;

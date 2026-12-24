@@ -1,4 +1,4 @@
-import { shop } from '#source/shop.ts';
+import { shop } from '#source/shop';
 
 export const SHARE_IMAGE_URL = siteUrl('/assets/back-to-school-share.jpg');
 

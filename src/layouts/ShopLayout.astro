@@ -3,16 +3,16 @@ import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import CookieNotice from '#components/CookieNotice.astro';
 import PageTooltip from '#components/PageTooltip.astro';
-import { FIRST_PAINT_SCRIPT } from '#scripts/storage.ts';
+import { FIRST_PAINT_SCRIPT } from '#scripts/storage';
 import {
   describedMetrics,
   metricsFor,
   needsCookieNotice,
   visitsBeacon,
-} from '#source/metrics.ts';
-import { shop } from '#source/shop.ts';
-import { shopJsonLinkedData } from '#source/shop-json-linked-data.ts';
-import { SHARE_IMAGE_URL } from '#source/site-url.ts';
+} from '#source/metrics';
+import { shop } from '#source/shop';
+import { shopJsonLinkedData } from '#source/shop-json-linked-data';
+import { SHARE_IMAGE_URL } from '#source/site-url';
 import '#styles/reset.css';
 import '#styles/scale.css';
 import '#styles/tokens.css';

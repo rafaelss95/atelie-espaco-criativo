@@ -1,6 +1,6 @@
-import type { FeedbackRecord } from '#source/feedback-repository.ts';
-import { hasTexts, isPayload } from '#source/api-payload.ts';
-import { isPreviewBuild } from '#source/preview-build.ts';
+import type { FeedbackRecord } from '#source/feedback-repository';
+import { hasTexts, isPayload } from '#source/api-payload';
+import { isPreviewBuild } from '#source/preview-build';
 
 const samples = [
   { productName: 'Kit Básico', text: 'O kit ficou do jeito que a gente pediu.' },

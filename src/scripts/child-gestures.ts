@@ -1,6 +1,6 @@
-import type { GestureName, Range } from '#scripts/child-poses.ts';
-import type { SchoolChild } from '#scripts/child.ts';
-import { between, isLucky, randomDirection } from '#scripts/child-poses.ts';
+import type { SchoolChild } from '#scripts/child';
+import type { GestureName, Range } from '#scripts/child-poses';
+import { between, isLucky, randomDirection } from '#scripts/child-poses';
 
 const HALF = 0.5;
 const energyRange: Range = { high: 1.15, low: 0.8 };

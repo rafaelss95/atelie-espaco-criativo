@@ -1,6 +1,6 @@
-import type { Page } from '#scripts/state.ts';
-import { closestPart, findPart } from '#scripts/elements.ts';
-import { readStored, StorageKind, writeStored } from '#scripts/storage.ts';
+import type { Page } from '#scripts/state';
+import { closestPart, findPart } from '#scripts/elements';
+import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
 const PLACE_STORAGE_KEY = 'home-place';
 const RETURN_STORAGE_KEY = 'home-return';

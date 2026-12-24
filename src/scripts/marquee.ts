@@ -1,4 +1,4 @@
-import type { Page } from '#scripts/state.ts';
+import type { Page } from '#scripts/state';
 
 const CARD_IN_MILLISECONDS = 4500;
 const COPIES_PER_CARD = 2;

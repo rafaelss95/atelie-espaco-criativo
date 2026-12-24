@@ -1,8 +1,8 @@
-import type { GestureWeights } from '#scripts/child-poses.ts';
-import type { SceneManner } from '#scripts/child-scene.ts';
-import type { Page } from '#scripts/state.ts';
-import { playScene, whileMotionIsWelcome } from '#scripts/child-scene.ts';
-import { findPart, findParts } from '#scripts/elements.ts';
+import type { GestureWeights } from '#scripts/child-poses';
+import type { SceneManner } from '#scripts/child-scene';
+import type { Page } from '#scripts/state';
+import { playScene, whileMotionIsWelcome } from '#scripts/child-scene';
+import { findPart, findParts } from '#scripts/elements';
 
 const weights: GestureWeights = {
   brows: 1,

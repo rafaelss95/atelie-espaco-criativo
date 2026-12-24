@@ -1,6 +1,6 @@
-import { formatClock } from '#source/format-clock.ts';
-import { formatPostalCode } from '#source/format-postal-code.ts';
-import { INSTAGRAM_URL, shop } from '#source/shop.ts';
+import { formatClock } from '#source/format-clock';
+import { formatPostalCode } from '#source/format-postal-code';
+import { INSTAGRAM_URL, shop } from '#source/shop';
 
 export function shopJsonLinkedData(): Record<string, unknown> {
   return {

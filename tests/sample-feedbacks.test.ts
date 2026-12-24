@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { parseSamples, sampleFeedbacks, withSamples } from '#source/sample-feedbacks.ts';
+import { parseSamples, sampleFeedbacks, withSamples } from '#source/sample-feedbacks';
 
 const feedback = {
   city: 'Aracaju',

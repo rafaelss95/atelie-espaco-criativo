@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { ownerAgeInYears, pickupSentence, shop } from '#source/shop.ts';
+import { ownerAgeInYears, pickupSentence, shop } from '#source/shop';
 
 const AGE_BEFORE_BIRTHDAY = 25;
 

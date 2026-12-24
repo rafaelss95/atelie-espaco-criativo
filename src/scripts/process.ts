@@ -1,5 +1,5 @@
-import type { Page } from '#scripts/state.ts';
-import { findPart } from '#scripts/elements.ts';
+import type { Page } from '#scripts/state';
+import { findPart } from '#scripts/elements';
 
 const START_RATIO = 0.35;
 
