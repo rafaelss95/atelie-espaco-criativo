@@ -86,7 +86,7 @@ export class SchoolChild {
 
   public invite(): void {
     const [latest] = this.recent;
-    this.isInvited = latest !== 'wave' && this.gesture !== 'wave' && isLucky(REPLY_SHARE);
+    this.isInvited ||= latest !== 'wave' && this.gesture !== 'wave' && isLucky(REPLY_SHARE);
   }
 
   public async look(across: number, down: number): Promise<void> {
@@ -247,7 +247,7 @@ type GazeName = keyof typeof gaze.weights;
 
 type GazeSpot = { across: number; down: number };
 
-type GestureMoves = (child: SchoolChild) => Promise<void>;
+export type GestureMoves = (child: SchoolChild) => Promise<void>;
 
 type MoveEasing = { easing?: string; startEasing?: string };
 
