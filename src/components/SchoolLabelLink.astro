@@ -20,12 +20,19 @@ import {
 
 type Properties = { isFirst?: boolean; label: SchoolLabel };
 
+const wideSizeByCategory = {
+  [SchoolLabelCategory.KEYCHAIN]: '16rem',
+  [SchoolLabelCategory.KIT]: '13.125rem',
+  [SchoolLabelCategory.SHEET]: '21rem',
+  [SchoolLabelCategory.STICKER]: '16rem',
+} satisfies Record<SchoolLabelCategory, string>;
 const { isFirst = false, label } = Astro.props as Properties;
 const material = cardMaterial(label);
 const originalPrice = schoolLabelOriginalPrice(label);
 const quantity = cardQuantity(label);
 const isKit = label.category === SchoolLabelCategory.KIT;
-const wideSize = isKit ? '15rem' : '20rem';
+const tabletSize = isKit ? '21vw' : '24rem';
+const wideSize = wideSizeByCategory[label.category];
 ---
 <a
   class="lift school-label-link"
@@ -39,7 +46,7 @@ const wideSize = isKit ? '15rem' : '20rem';
       <SchoolLabelPicture
         isFirst={isFirst}
         label={label}
-        sizes={`(width > 60rem) ${wideSize}, (width > 45rem) 24rem, 38vw`}
+        sizes={`(width > 60rem) ${wideSize}, (width > 45rem) ${tabletSize}, 38vw`}
       />
       <PictureNote />
     </span>

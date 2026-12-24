@@ -9,40 +9,30 @@ type SchoolChildLayerProperties = {
   layer: string;
 };
 
+const fileShares = { large: 0.76, medium: 0.6, small: 0.34, whole: 1 };
 const layers = import.meta.glob<LayerModule>(
   '/src/assets/school-children/*.webp',
   { eager: true },
 );
-const largestShownShare = 0.4;
-const wideShownShare = 0.3;
-const paintedLayers = [
-  'brows',
-  'left-eye',
-  'left-glint',
-  'mouth',
-  'right-eye',
-  'right-glint',
-];
+const shownShares = { computer: 0.29, phone: 0.25, tablet: 0.39 };
 const {
   child,
   isOutline = false,
   layer,
 } = Astro.props as SchoolChildLayerProperties;
-const isPainted = paintedLayers.includes(layer);
 const picture =
   layers[`/src/assets/school-children/${child}-${layer}.webp`]?.default;
 
 type LayerModule = { default: ImageMetadata };
 ---
-{isPainted && (
+{picture == null ? (
   <span
     class="school-child-layer"
     data-child={child}
     data-layer={layer}
     data-pose={layer}
   />
-)}
-{picture != null && !isPainted && (
+) : (
   <Picture
     alt=""
     class="school-child-layer"
@@ -54,13 +44,11 @@ type LayerModule = { default: ImageMetadata };
     formats={['avif']}
     loading="eager"
     quality={60}
-    sizes={`(width > 60rem) ${Math.round(picture.width * wideShownShare)}px, ${Math.round(picture.width * largestShownShare)}px`}
+    sizes={`(width > 60rem) ${Math.floor(picture.width * shownShares.computer)}px, (width > 45rem) ${Math.floor(picture.width * shownShares.tablet)}px, ${Math.floor(picture.width * shownShares.phone)}px`}
     src={picture}
-    widths={[
-      Math.round(picture.width / 3),
-      Math.round(picture.width / 2),
-      picture.width,
-    ]}
+    widths={Object.values(fileShares).map((share) =>
+      Math.round(picture.width * share),
+    )}
   />
 )}
 <style>
@@ -90,8 +78,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='boy'][data-layer='brows'] {
     aspect-ratio: 224 / 22;
-    background: url('/src/assets/school-children/boy-brows.webp') 0 0 / 100%
-      100%;
+    background: url('/src/assets/school-children/face/boy-brows.webp') 0 0 /
+      100% 100%;
     left: 19.46%;
     top: 21.89%;
     width: 60.54%;
@@ -105,8 +93,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='boy'][data-layer='left-eye'] {
     aspect-ratio: 40 / 40;
-    background: url('/src/assets/school-children/boy-left-eye.webp') 0 0 / 100%
-      100%;
+    background: url('/src/assets/school-children/face/boy-left-eye.webp') 0 0 /
+      100% 100%;
     left: 22.16%;
     top: 27.11%;
     width: 10.81%;
@@ -114,8 +102,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='boy'][data-layer='left-glint'] {
     aspect-ratio: 18 / 18;
-    background: url('/src/assets/school-children/boy-left-glint.webp') 0 0 /
-      100% 100%;
+    background: url('/src/assets/school-children/face/boy-left-glint.webp') 0
+      0 / 100% 100%;
     left: 26.49%;
     top: 28.11%;
     width: 4.86%;
@@ -123,8 +111,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='boy'][data-layer='mouth'] {
     aspect-ratio: 64 / 58;
-    background: url('/src/assets/school-children/boy-mouth.webp') 0 0 / 100%
-      100%;
+    background: url('/src/assets/school-children/face/boy-mouth.webp') 0 0 /
+      100% 100%;
     left: 42.7%;
     top: 30.6%;
     width: 17.3%;
@@ -139,8 +127,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='boy'][data-layer='right-eye'] {
     aspect-ratio: 38 / 40;
-    background: url('/src/assets/school-children/boy-right-eye.webp') 0 0 / 100%
-      100%;
+    background: url('/src/assets/school-children/face/boy-right-eye.webp') 0 0 /
+      100% 100%;
     left: 66.49%;
     top: 27.11%;
     width: 10.27%;
@@ -148,8 +136,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='boy'][data-layer='right-glint'] {
     aspect-ratio: 18 / 18;
-    background: url('/src/assets/school-children/boy-right-glint.webp') 0 0 /
-      100% 100%;
+    background: url('/src/assets/school-children/face/boy-right-glint.webp') 0
+      0 / 100% 100%;
     left: 70.81%;
     top: 28.11%;
     width: 4.86%;
@@ -170,8 +158,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='girl'][data-layer='brows'] {
     aspect-ratio: 216 / 24;
-    background: url('/src/assets/school-children/girl-brows.webp') 0 0 / 100%
-      100%;
+    background: url('/src/assets/school-children/face/girl-brows.webp') 0 0 /
+      100% 100%;
     left: 27.31%;
     top: 21.34%;
     width: 45.38%;
@@ -185,8 +173,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='girl'][data-layer='left-eye'] {
     aspect-ratio: 38 / 38;
-    background: url('/src/assets/school-children/girl-left-eye.webp') 0 0 / 100%
-      100%;
+    background: url('/src/assets/school-children/face/girl-left-eye.webp') 0 0 /
+      100% 100%;
     left: 29.41%;
     top: 26.55%;
     width: 7.98%;
@@ -194,8 +182,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='girl'][data-layer='left-glint'] {
     aspect-ratio: 16 / 18;
-    background: url('/src/assets/school-children/girl-left-glint.webp') 0 0 /
-      100% 100%;
+    background: url('/src/assets/school-children/face/girl-left-glint.webp') 0
+      0 / 100% 100%;
     left: 32.77%;
     top: 27.3%;
     width: 3.36%;
@@ -209,8 +197,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='girl'][data-layer='mouth'] {
     aspect-ratio: 64 / 56;
-    background: url('/src/assets/school-children/girl-mouth.webp') 0 0 / 100%
-      100%;
+    background: url('/src/assets/school-children/face/girl-mouth.webp') 0 0 /
+      100% 100%;
     left: 44.96%;
     top: 30.02%;
     width: 13.45%;
@@ -225,8 +213,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='girl'][data-layer='right-eye'] {
     aspect-ratio: 38 / 38;
-    background: url('/src/assets/school-children/girl-right-eye.webp') 0 0 /
-      100% 100%;
+    background: url('/src/assets/school-children/face/girl-right-eye.webp') 0
+      0 / 100% 100%;
     left: 62.61%;
     top: 26.55%;
     width: 7.98%;
@@ -234,8 +222,8 @@ type LayerModule = { default: ImageMetadata };
 
   .school-child-layer[data-child='girl'][data-layer='right-glint'] {
     aspect-ratio: 16 / 18;
-    background: url('/src/assets/school-children/girl-right-glint.webp') 0 0 /
-      100% 100%;
+    background: url('/src/assets/school-children/face/girl-right-glint.webp') 0
+      0 / 100% 100%;
     left: 65.97%;
     top: 27.54%;
     width: 3.36%;
