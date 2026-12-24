@@ -130,7 +130,7 @@ export const copy = {
     openMenuAriaLabel: 'Abrir menu',
     orderOnWhatsAppLabel: 'Pedir no WhatsApp',
     orderTotalLabel: 'Total',
-    orderTotalNote: 'Entrega à parte',
+    orderTotalNote: 'Entrega a combinar',
     priceForOnlyWords: 'por apenas',
     priceFromTitle: 'De',
     privacyDeviceText:
