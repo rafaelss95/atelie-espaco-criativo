@@ -51,5 +51,9 @@ const samples = sampleFeedbacks(process.env.WORKERS_CI_BRANCH);
     gap: var(--space-16);
     padding: 0 var(--space-16) 0 0;
     width: max-content;
+
+    @media (--small-screen) {
+      will-change: transform;
+    }
   }
 </style>
