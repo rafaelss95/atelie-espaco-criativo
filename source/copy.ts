@@ -91,10 +91,12 @@ export const copy = {
     labelCardPaper: 'Papel, não molhar',
     labelCardVinyl: 'Vinil, pode molhar',
     labelExtraAdd: 'Adicionar aluninho',
-    labelExtraDetail: 'Mascotinho personalizado inspirado na sua criança.',
+    labelExtraDetail:
+      'As etiquetas vêm com um bonequinho inspirado na criança, com penteado e fardinha do colégio.',
+    labelExtraEverywhere: 'em qualquer item',
     labelExtraHeading: 'Do seu jeitinho',
     labelExtraIntro:
-      'Você também pode ter um aluninho: um mascotinho personalizado, inspirado na sua criança.',
+      'Você também pode ter um aluninho nas etiquetas: um bonequinho inspirado na criança, com penteado e fardinha do colégio.',
     labelExtraPill: 'Aluninhos',
     labelExtraQuestion: 'Que tal um aluninho?',
     labelFactGift:
@@ -203,10 +205,6 @@ export function feedbackRatingAriaLabel(rating: number, maximumRating: number): 
 
 export function instagramHandleAriaLabel(handle: string, instagramLabel: string): string {
   return `${handle}, ${instagramLabel}`;
-}
-
-export function labelExtraEverywhere(price: string): string {
-  return `${labelExtraPrice(price)} em qualquer item`;
 }
 
 export function labelExtraPrice(price: string): string {

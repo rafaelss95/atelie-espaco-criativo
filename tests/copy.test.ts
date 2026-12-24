@@ -5,7 +5,7 @@ import {
   feedbackDetails,
   feedbackRatingAriaLabel,
   instagramHandleAriaLabel,
-  labelExtraEverywhere,
+  labelExtraPrice,
   labelOrderExtra,
   labelOrderGreeting,
   labelOrderLink,
@@ -51,7 +51,7 @@ test('writes the values into the order', () => {
 });
 
 test('writes the extra into the pages and the order', () => {
-  expect(labelExtraEverywhere('R$ 28,00')).toBe('+ R$ 28,00 em qualquer item');
+  expect(labelExtraPrice('R$ 28,00')).toBe('+ R$ 28,00');
   expect(labelOrderExtra('Aluninho')).toBe('Adicional: Aluninho');
   expect(labelOrderTotal('R$ 43,00')).toBe('Total: R$ 43,00');
 });

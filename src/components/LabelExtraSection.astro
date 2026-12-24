@@ -1,9 +1,10 @@
 ---
 import LabelExtraPicture from '#components/LabelExtraPicture.astro';
 import LabelIcon from '#components/LabelIcon.astro';
+import Price from '#components/Price.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import { copy, labelExtraEverywhere } from '#source/copy';
+import { copy, labelExtraPrice } from '#source/copy';
 import { activeLabelExtra } from '#source/label-extra';
 import { priceText } from '#source/school-label-price';
 
@@ -23,13 +24,21 @@ const extra = await activeLabelExtra();
       <div class="label-extra-section-copy">
         <p class="label-extra-section-intro">{copy.text.labelExtraIntro}</p>
         <p class="label-extra-section-price">
-          {labelExtraEverywhere(priceText(extra.priceInReais))}
+          <strong class="label-extra-section-amount">
+            <Price amount={labelExtraPrice(priceText(extra.priceInReais))} />
+          </strong>{' '}
+          {copy.text.labelExtraEverywhere}
         </p>
       </div>
     </div>
   </Section>
 )}
 <style>
+  .label-extra-section-amount {
+    font-size: var(--font-size-18);
+    font-weight: 900;
+  }
+
   .label-extra-section-body {
     align-items: center;
     display: grid;
@@ -58,14 +67,6 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra-section-price {
-    background: var(--label-tone-yellow);
-    border-radius: var(--radius-12);
-    color: var(--label-tone-ink);
-    font-family: var(--font-display);
-    font-size: min(5vw, var(--font-size-18));
-    font-weight: var(--font-weight-display);
-    line-height: var(--line-height-snug);
-    padding: var(--space-8) var(--space-14);
-    rotate: -2deg;
+    color: var(--color-text-muted);
   }
 </style>

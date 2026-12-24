@@ -70,6 +70,17 @@ test('a tap on the picture picks the extra', async ({ page }) => {
   await expect(extraOf(page)).toBeChecked();
 });
 
+test('the colors of the extra change at once, so its price never fades away', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  await extraOf(page).check();
+  expect(await movingColors(page.locator('[data-part="label-extra-foot"]'))).toEqual([]);
+});
+
+test('the question of the extra fits in one line @safari', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  await expect.poll(() => page.getByText(copy.text.labelExtraQuestion).evaluate(linesOf)).toBe(1);
+});
+
 test('the home page shows the extra with nothing to click', async ({ page }) => {
   await page.goto('/');
   const section = page.getByRole('region', { name: copy.text.labelExtraHeading });
@@ -92,6 +103,23 @@ for (const theme of Object.values(ThemeName)) {
 
 function extraOf(page: Page): Locator {
   return page.getByRole('checkbox', { name: copy.text.labelExtraAdd });
+}
+
+function linesOf(element: Element): number {
+  const { height } = element.getBoundingClientRect();
+  return Math.round(height / Number(getComputedStyle(element).lineHeight.replace('px', '')));
+}
+
+function movingColors(foot: Locator): Promise<string[]> {
+  return foot.evaluate((element) =>
+    element
+      .getAnimations({ subtree: true })
+      .flatMap((animation) =>
+        animation instanceof CSSTransition && animation.transitionProperty.includes('color')
+          ? [animation.transitionProperty]
+          : [],
+      ),
+  );
 }
 
 async function orderMessage(page: Page): Promise<string> {
