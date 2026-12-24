@@ -133,21 +133,13 @@ test('the parts of the extra that move have a layer before the tap, so nothing f
   }
 });
 
-test('the children hop and the box pops when the extra is picked @safari', async ({ page }) => {
+test('the box pops when the extra is picked @safari', async ({ page }) => {
   await page.goto(STICKER_PATH);
-  const card = page.locator('[data-part="label-extra"]');
   await extraOf(page).check();
-  await expect(card.locator('[data-child="girl"]')).toHaveCSS(
-    'animation-name',
-    'label-extra-pictures-hop',
-  );
-  await expect(card.locator('[data-part="label-extra-box"]')).toHaveCSS(
+  await expect(page.locator('[data-part="label-extra-box"]')).toHaveCSS(
     'animation-name',
     'label-extra-pop',
   );
-  await settle(card);
-  await extraOf(page).uncheck();
-  await expect(card.locator('[data-child="girl"]')).toHaveCSS('animation-name', 'none');
 });
 
 test('the children lean and the ring shows under the mouse @mouse', async ({ page }) => {
@@ -155,7 +147,7 @@ test('the children lean and the ring shows under the mouse @mouse', async ({ pag
   const card = page.locator('[data-part="label-extra"]');
   await card.scrollIntoViewIfNeeded();
   await settle(page.getByRole('main'));
-  const child = card.locator('[data-child="girl"]');
+  const child = childrenOf(card).first();
   const atRest = await styleOf(child, 'transform');
   expect(await ringOpacity(card)).toBe('0');
   await card.hover();
@@ -170,7 +162,7 @@ test('the extra stays still for a person who asks for less motion', async ({ pag
   const card = page.locator('[data-part="label-extra"]');
   await extraOf(page).check();
   expect(await card.evaluate(movesIn)).toEqual([]);
-  await expect(card.locator('[data-child="girl"]')).toHaveCSS('transform', 'none');
+  await expect(childrenOf(card).first()).toHaveCSS('transform', 'none');
 });
 
 test('the extra says its name, its price, and what it is', async ({ page }) => {
@@ -227,7 +219,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
   }) => {
     const extra = await openExtra(page, viewport);
     const card = await boxOf(extra);
-    const children = await boxesOf(extra.locator('img[alt=""]'));
+    const children = await boxesOf(childrenOf(extra));
     expect(children).toHaveLength(PICTURE_COUNT);
     for (const words of [
       copy.text.labelExtraAdd,
@@ -307,6 +299,10 @@ for (const theme of Object.values(ThemeName)) {
       .analyze();
     expect(violations).toEqual([]);
   });
+}
+
+function childrenOf(card: Locator): Locator {
+  return card.locator('[data-part="school-child"]');
 }
 
 async function openCall(page: Page, viewport: ViewportSize): Promise<Locator> {

@@ -1,4 +1,4 @@
-import type { SchoolChild } from '#scripts/child';
+import type { GestureMoves, SchoolChild } from '#scripts/child';
 import type { GestureName, Range } from '#scripts/child-poses';
 import { between, isLucky, randomDirection } from '#scripts/child-poses';
 
@@ -179,7 +179,7 @@ export const gestures = {
       ),
     ]);
   },
-} as const satisfies Record<GestureName, (child: SchoolChild) => Promise<void>>;
+} as const satisfies Gestures;
 
 async function shakeHand(child: SchoolChild, energy: number): Promise<void> {
   const spread = wave.spread + wave.spreadByEnergy * energy;
@@ -202,3 +202,5 @@ async function stretchBody(child: SchoolChild, energy: number): Promise<void> {
   await child.rest(pauses.stretch);
   await child.move('figure', [{ height: 0.985, moment: 0.6, width: 1.012 }, {}], times.stretchDown);
 }
+
+export type Gestures = Readonly<Record<GestureName, GestureMoves>>;

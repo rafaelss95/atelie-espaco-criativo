@@ -1,0 +1,112 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { SchoolChildName } from '#source/school-child-name';
+
+type LabelStudentLayerProperties = {
+  child: SchoolChildName;
+  isOutline: boolean;
+  layer: string;
+  pose?: string;
+};
+
+const fileShares = { large: 1, medium: 0.67, small: 0.34 };
+const layers = import.meta.glob<ImageMetadata>(
+  '/src/assets/label-students/*.webp',
+  { eager: true, import: 'default' },
+);
+const shownShares = { computer: 0.18, phone: 0.23 };
+const { child, isOutline, layer, pose } =
+  Astro.props as LabelStudentLayerProperties;
+const picture = layers[`/src/assets/label-students/${child}-${layer}.webp`];
+---
+{picture != null && (
+  <Picture
+    alt=""
+    class="label-student-layer"
+    data-child={child}
+    data-layer={layer}
+    data-outline={isOutline ? '' : undefined}
+    data-pose={pose}
+    decoding="sync"
+    fallbackFormat="webp"
+    formats={['avif']}
+    quality={60}
+    sizes={`(width > 45rem) ${Math.ceil(picture.width * shownShares.computer)}px, ${Math.ceil(picture.width * shownShares.phone)}px`}
+    src={picture}
+    widths={Object.values(fileShares).map((share) =>
+      Math.round(picture.width * share),
+    )}
+  />
+)}
+<style>
+  .label-student-layer {
+    display: block;
+    height: auto;
+    max-width: none;
+    position: absolute;
+  }
+
+  .label-student-layer:not([data-outline]) {
+    filter: var(--cutout-filter);
+  }
+
+  .label-student-layer[data-child='boy'][data-layer='arm'] {
+    left: 65.99%;
+    top: 48.35%;
+    transform-origin: 20.67% 78.77%;
+    width: 34.01%;
+  }
+
+  .label-student-layer[data-child='boy'][data-layer='body'] {
+    left: 0%;
+    top: 49.57%;
+    width: 78.23%;
+  }
+
+  .label-student-layer[data-child='boy'][data-layer='head'] {
+    left: 18.37%;
+    top: 0%;
+    width: 67.57%;
+  }
+
+  .label-student-layer[data-child='girl'][data-layer='arm'] {
+    left: 0%;
+    top: 54.53%;
+    transform-origin: 80.26% 13.82%;
+    width: 34.31%;
+  }
+
+  .label-student-layer[data-child='girl'][data-layer='body'] {
+    left: 15.35%;
+    top: 47.18%;
+    width: 64.79%;
+  }
+
+  .label-student-layer[data-child='girl'][data-layer='face'] {
+    left: 21.44%;
+    top: 25.3%;
+    width: 55.53%;
+  }
+
+  .label-student-layer[data-child='girl'][data-layer='head'] {
+    left: 5.87%;
+    top: 0%;
+    width: 88.04%;
+  }
+
+  .label-student-layer[data-child='girl'][data-pose='right-arm'] {
+    left: 44.02%;
+    scale: -1 1;
+  }
+
+  .label-student-layer[data-outline] {
+    filter: var(--child-outline);
+  }
+
+  .label-student-layer[data-pose] {
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, transform;
+    }
+  }
+</style>

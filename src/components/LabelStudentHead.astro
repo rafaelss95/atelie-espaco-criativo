@@ -1,0 +1,102 @@
+---
+import LabelStudentLayer from '#components/LabelStudentLayer.astro';
+import type { SchoolChildName } from '#source/school-child-name';
+
+type LabelStudentHeadProperties = {
+  child: SchoolChildName;
+  hasEyes: boolean;
+  isOutline: boolean;
+  layer: string;
+};
+
+const { child, hasEyes, isOutline, layer } =
+  Astro.props as LabelStudentHeadProperties;
+---
+<span class="label-student-head" data-pose="tilt">
+  <span class="label-student-head" data-pose="look">
+    <LabelStudentLayer child={child} isOutline={isOutline} layer={layer} />
+    {hasEyes && (
+      <span class="label-student-head" data-pose="eyes">
+        <span
+          class="label-student-head-lids"
+          data-child={child}
+          data-pose="lids"
+        >
+          {['left', 'right'].map((side) => (
+            <span
+              class="label-student-head-eye"
+              data-child={child}
+              data-eye={side}
+            />
+          ))}
+        </span>
+      </span>
+    )}
+  </span>
+</span>
+<style>
+  .label-student-head {
+    inset: 0;
+    position: absolute;
+    transform-origin: 50%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, transform;
+    }
+  }
+
+  .label-student-head-eye {
+    background-position: 0 0;
+    background-size: 100% 100%;
+    filter: var(--cutout-filter);
+    position: absolute;
+  }
+
+  .label-student-head-eye[data-child='boy'] {
+    aspect-ratio: 33 / 34;
+    background-image: url('/src/assets/label-students/eyes/boy.webp');
+    top: 33.91%;
+    width: 7.48%;
+  }
+
+  .label-student-head-eye[data-child='boy'][data-eye='left'] {
+    left: 33.33%;
+  }
+
+  .label-student-head-eye[data-child='boy'][data-eye='right'] {
+    left: 63.1%;
+  }
+
+  .label-student-head-eye[data-child='girl'] {
+    aspect-ratio: 76 / 50;
+    background-image: url('/src/assets/label-students/eyes/girl.webp');
+    top: 28.89%;
+    width: 17.16%;
+  }
+
+  .label-student-head-eye[data-child='girl'][data-eye='left'] {
+    left: 25.96%;
+  }
+
+  .label-student-head-eye[data-child='girl'][data-eye='right'] {
+    left: 55.98%;
+    scale: -1 1;
+  }
+
+  .label-student-head-lids {
+    inset: 0;
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, transform;
+    }
+  }
+
+  .label-student-head-lids[data-child='boy'] {
+    transform-origin: 50% 36.8%;
+  }
+
+  .label-student-head-lids[data-child='girl'] {
+    transform-origin: 50% 33.2%;
+  }
+</style>
