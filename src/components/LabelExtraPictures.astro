@@ -8,15 +8,14 @@ type Properties = { alt: string };
 
 const { alt } = Astro.props as Properties;
 const children = [
-  { layer: 'boy', picture: boy },
-  { layer: 'girl', picture: girl },
+  { name: 'boy', picture: boy },
+  { name: 'girl', picture: girl },
 ];
 ---
-<span class="label-extra-pictures" data-part="label-extra-pictures">
+<span class="label-extra-pictures">
   <Picture
     alt={alt}
-    class="label-extra-pictures-layer"
-    data-layer="labels"
+    class="label-extra-pictures-labels"
     decoding="sync"
     fallbackFormat="webp"
     formats={['avif']}
@@ -25,25 +24,26 @@ const children = [
     src={labels}
     widths={[320, 640, 860, labels.width]}
   />
-  {children.map(({ layer, picture }) => (
-    <Picture
-      alt=""
-      class="label-extra-pictures-layer"
-      data-layer={layer}
-      decoding="sync"
-      fallbackFormat="webp"
-      formats={['avif']}
-      quality={60}
-      sizes="(width > 45rem) 5rem, 28vw"
-      src={picture}
-      widths={[120, 240, 360]}
-    />
-  ))}
+  <span class="label-extra-pictures-children">
+    {children.map(({ name, picture }) => (
+      <Picture
+        alt=""
+        class="label-extra-pictures-child"
+        data-child={name}
+        decoding="sync"
+        fallbackFormat="webp"
+        formats={['avif']}
+        quality={60}
+        sizes="(width > 45rem) 5rem, 28vw"
+        src={picture}
+        widths={[120, 240, 360]}
+      />
+    ))}
+  </span>
 </span>
 <style>
   .label-extra-pictures {
     align-self: end;
-    clip-path: inset(-2rem 0 0);
     display: block;
     grid-area: pictures;
     position: relative;
@@ -53,15 +53,12 @@ const children = [
     }
   }
 
-  .label-extra-pictures-layer {
-    display: block;
-    height: auto;
-  }
-
-  .label-extra-pictures-layer:not([data-layer='labels']) {
-    bottom: 0;
+  .label-extra-pictures-child {
+    bottom: -2.4%;
     filter: var(--child-outline);
+    height: auto;
     position: absolute;
+    transform-origin: 50% 100%;
 
     @media (--screen-from-45) {
       width: 27.4%;
@@ -70,20 +67,55 @@ const children = [
     @media (--small-screen) {
       width: 28.4%;
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--extra-child-motion) var(--duration-550)
+        var(--child-delay) ease-out backwards;
+      transform: rotate(calc(var(--child-side) * var(--extra-child-lean, 0deg)))
+        scale(var(--extra-child-scale, 1));
+      transition: transform var(--duration-350) var(--ease-spring);
+      will-change: transform;
+    }
   }
 
-  .label-extra-pictures-layer[data-layer='boy'] {
+  .label-extra-pictures-child[data-child='boy'] {
+    --child-delay: var(--duration-110);
+    --child-side: 1;
     left: 48.7%;
   }
 
-  .label-extra-pictures-layer[data-layer='girl'] {
+  .label-extra-pictures-child[data-child='girl'] {
+    --child-delay: 0s;
+    --child-side: -1;
     right: 49%;
   }
 
-  .label-extra-pictures-layer[data-layer='labels'] {
+  .label-extra-pictures-children {
+    inset: -2rem 0 0;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .label-extra-pictures-labels {
     aspect-ratio: 37 / 12;
+    display: block;
     filter: var(--cutout-filter);
+    height: auto;
     object-fit: cover;
     width: 100%;
+  }
+
+  @keyframes label-extra-pictures-hop {
+    0% {
+      transform: rotate(0deg) scale(1.05, 0.93);
+    }
+
+    40% {
+      transform: rotate(calc(var(--child-side) * 3deg)) scale(0.97, 1.06);
+    }
+
+    70% {
+      transform: rotate(0deg) scale(1.03, 0.97);
+    }
   }
 </style>
