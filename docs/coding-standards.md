@@ -46,7 +46,7 @@ On a narrow screen the header is one row. The logo sits on the left. The menu, t
 
 On a wide screen the top of the home page fits the first screen, down to the promises below the order button. On a low screen the title, the gaps, and the pictures of the kits shrink, and the texts of the kits stay whole.
 
-Where the picture and the order of an item stand side by side, they share one card with a line between them. Only that card has an outline, corners, and a background, and neither side moves under the mouse.
+Where the picture and the order of an item stand side by side, they share one card with a line between them. Only that card has an outline, corners, and a background, and neither side moves under the mouse. The extra and the order button cover the lines around them, so their edges meet with no line in between.
 
 On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays beside the name, because the total comes far below. When the picture stands above the order, the extra opens a card of its own with the total and the order button.
 

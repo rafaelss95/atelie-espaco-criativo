@@ -11,6 +11,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const BORDER_IN_PIXELS = 2.5;
+const EXTRA = '[data-part="label-extra"]';
 const FORM = '[data-part="label-form"]';
 const ORDER = '[data-part="label-order-link"]';
 const TOTAL = '[data-part="order-total"]';
@@ -36,6 +37,31 @@ test('the order button follows the edges of its card below the total on a wide s
     await page.goto(`/etiquetas/${slug}`);
     await expectAttached(page, TOTAL);
   }
+});
+
+test('the extra beside the order button touches it and ends on its line', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  for (const slug of ['kit-basico', 'cartela-avulsa']) {
+    await page.goto(`/etiquetas/${slug}`);
+    const extra = page.locator(EXTRA);
+    const order = await boxOf(page.locator(ORDER));
+    for (const part of [extra, extra.getByRole('img')]) {
+      const box = await boxOf(part);
+      expect(box.x + box.width, slug).toBeCloseTo(order.x, 1);
+      expect(box.y + box.height, slug).toBeCloseTo(order.y + order.height, 1);
+    }
+    await expect(extra, slug).toHaveCSS('border-width', '0px');
+  }
+});
+
+test('the extra above the order button shares its sides', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto('/etiquetas/chaveiro');
+  const extra = page.locator(EXTRA);
+  const box = await boxOf(extra);
+  const order = await boxOf(page.locator(ORDER));
+  expect([box.x, box.width]).toEqual([order.x, order.width]);
+  await expect(extra).toHaveCSS('border-width', '0px');
 });
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {

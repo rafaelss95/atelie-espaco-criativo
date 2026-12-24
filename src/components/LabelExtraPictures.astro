@@ -1,16 +1,13 @@
 ---
 import { Picture } from 'astro:assets';
-import boy from '#assets/school-labels/boy-student.webp';
-import girl from '#assets/school-labels/girl-student.webp';
 import labels from '#assets/school-labels/student-labels.webp';
+import LabelStudent from '#components/LabelStudent.astro';
+import { SchoolChildName } from '#source/school-child-name';
+import { SchoolChildSide } from '#source/school-child-side';
 
 type Properties = { alt: string };
 
 const { alt } = Astro.props as Properties;
-const children = [
-  { name: 'boy', picture: boy },
-  { name: 'girl', picture: girl },
-];
 ---
 <span class="label-extra-pictures">
   <Picture
@@ -24,21 +21,9 @@ const children = [
     src={labels}
     widths={[320, 640, 860, labels.width]}
   />
-  <span class="label-extra-pictures-children">
-    {children.map(({ name, picture }) => (
-      <Picture
-        alt=""
-        class="label-extra-pictures-child"
-        data-child={name}
-        decoding="sync"
-        fallbackFormat="webp"
-        formats={['avif']}
-        quality={60}
-        sizes="(width > 45rem) 5rem, 28vw"
-        src={picture}
-        widths={[120, 240, 360]}
-      />
-    ))}
+  <span class="label-extra-pictures-children" data-part="label-students">
+    <LabelStudent child={SchoolChildName.BOY} side={SchoolChildSide.RIGHT} />
+    <LabelStudent child={SchoolChildName.GIRL} side={SchoolChildSide.LEFT} />
   </span>
 </span>
 <style>
@@ -51,43 +36,6 @@ const children = [
     @media (--small-screen) {
       padding-top: var(--space-20);
     }
-  }
-
-  .label-extra-pictures-child {
-    bottom: -2.4%;
-    filter: var(--child-outline);
-    height: auto;
-    position: absolute;
-    transform-origin: 50% 100%;
-
-    @media (--screen-from-45) {
-      width: 27.4%;
-    }
-
-    @media (--small-screen) {
-      width: 28.4%;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: var(--extra-child-motion) var(--duration-550)
-        var(--child-delay) ease-out backwards;
-      transform: rotate(calc(var(--child-side) * var(--extra-child-lean, 0deg)))
-        scale(var(--extra-child-scale, 1));
-      transition: transform var(--duration-350) var(--ease-spring);
-      will-change: transform;
-    }
-  }
-
-  .label-extra-pictures-child[data-child='boy'] {
-    --child-delay: var(--duration-110);
-    --child-side: 1;
-    left: 48.7%;
-  }
-
-  .label-extra-pictures-child[data-child='girl'] {
-    --child-delay: 0s;
-    --child-side: -1;
-    right: 49%;
   }
 
   .label-extra-pictures-children {
@@ -103,19 +51,5 @@ const children = [
     height: auto;
     object-fit: cover;
     width: 100%;
-  }
-
-  @keyframes label-extra-pictures-hop {
-    0% {
-      transform: rotate(0deg) scale(1.05, 0.93);
-    }
-
-    40% {
-      transform: rotate(calc(var(--child-side) * 3deg)) scale(0.97, 1.06);
-    }
-
-    70% {
-      transform: rotate(0deg) scale(1.03, 0.97);
-    }
   }
 </style>

@@ -44,7 +44,7 @@ for (const slug of kitSlugs) {
     const name = await boxOf(page.locator('[name="person-name"]'));
     const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
     const total = await boxOf(page.locator('[data-part="order-total"]'));
-    expect(facts.x).toBeGreaterThan(picture.x + picture.width);
+    expect(facts.x).toBeGreaterThanOrEqual(picture.x + picture.width);
     expect(gift.y).toBeGreaterThanOrEqual(facts.y + facts.height);
     expect(extra.y).toBeGreaterThanOrEqual(gift.y + gift.height);
     expect(name.x).toBeGreaterThan(facts.x + facts.width);
@@ -80,7 +80,7 @@ for (const viewport of [laptopViewport, desktopViewport]) {
       await expect(card, slug).toHaveCSS('background-color', surface);
       for (const side of [contents, order]) {
         await expect(side, slug).toHaveCSS('background-color', TRANSPARENT);
-        await expect(side, slug).toHaveCSS('box-shadow', 'none');
+        await expect(side, slug).toHaveCSS('border-radius', '0px');
       }
       const end = await boxOf(order);
       const start = await boxOf(contents);
