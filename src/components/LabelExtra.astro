@@ -252,7 +252,10 @@ const extra = await activeLabelExtra();
     @media (hover: hover) {
       --extra-box-scale: 1.08;
       --extra-child-lean: 6deg;
-      --extra-child-scale: 1.05;
+
+      @media (--screen-from-45) {
+        --extra-child-scale: 1.05;
+      }
     }
   }
 
