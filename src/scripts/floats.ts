@@ -40,21 +40,26 @@ export function startFloats(page: Page): void {
   syncToTop();
 }
 
+function heightOf(name: string): number {
+  return findPart(name, HTMLElement)?.offsetHeight ?? 0;
+}
+
 function placeFloats(page: Page, isFooterAlreadyShown: boolean): boolean {
   const root = document.documentElement;
-  const header = findPart('header', HTMLElement);
   const footer = findPart('footer', HTMLElement);
   const main = document.querySelector('main');
-  root.style.setProperty('--header-height', `${String(header?.offsetHeight ?? 0)}px`);
+  const headerHeight = heightOf('header');
+  const footerHeight = heightOf('footer');
+  const rootFontSize = pixelLength(getComputedStyle(root).fontSize);
+  root.style.setProperty('--header-height', `${String(headerHeight)}px`);
   if (footer == null || main == null) {
     root.style.setProperty('--float-lift', '0rem');
     return isFooterAlreadyShown;
   }
-  const footerHeight = footer.offsetHeight;
-  root.style.setProperty('--footer-room', remLength(footerHeight));
+  root.style.setProperty('--footer-room', remLength(footerHeight, rootFontSize));
   root.style.setProperty(
     '--scroll-tail-adjust',
-    remLength(footerHeight + FOOTER_SCROLL_GAP_IN_PIXELS),
+    remLength(footerHeight + FOOTER_SCROLL_GAP_IN_PIXELS, rootFontSize),
   );
   if (page.state.isFooterHeld) {
     return isFooterAlreadyShown;
@@ -63,13 +68,12 @@ function placeFloats(page: Page, isFooterAlreadyShown: boolean): boolean {
   const isAtEnd = distance <= SCROLL_END_TOLERANCE_IN_PIXELS;
   const isShown = isAtEnd || (isFooterAlreadyShown && distance <= FOOTER_LEAVE_DISTANCE_IN_PIXELS);
   footer.toggleAttribute('data-in', isShown);
-  root.style.setProperty('--float-lift', remLength(isShown ? footerHeight : 0));
+  root.style.setProperty('--float-lift', remLength(isShown ? footerHeight : 0, rootFontSize));
   main.toggleAttribute('data-scroll-end', isAtEnd);
   return isShown;
 }
 
-function remLength(pixels: number): string {
-  const rootFontSize = pixelLength(getComputedStyle(document.documentElement).fontSize);
+function remLength(pixels: number, rootFontSize: number): string {
   const size = rootFontSize > 0 ? rootFontSize : FALLBACK_ROOT_FONT_SIZE_IN_PIXELS;
   return `${String(pixels / size)}rem`;
 }

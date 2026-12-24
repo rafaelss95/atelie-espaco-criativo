@@ -57,7 +57,7 @@ const [, link] = text.split(' ');
       animation:
         playful-title-pop var(--duration-450) var(--letter-pop-delay) both,
         playful-title-jump var(--duration-4500) var(--letter-jump-delay)
-          ease-in-out infinite;
+          ease-in-out infinite var(--scene-state);
     }
   }
 
@@ -137,7 +137,7 @@ const [, link] = text.split(' ');
 
     @media (prefers-reduced-motion: no-preference) {
       animation: playful-title-wiggle var(--duration-4500) var(--duration-1200)
-        ease-in-out infinite;
+        ease-in-out infinite var(--scene-state);
     }
   }
 
