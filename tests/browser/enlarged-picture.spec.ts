@@ -1,0 +1,150 @@
+import type { Locator, Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy';
+import { boxOf } from '#tests/browser/helpers/boxes';
+import { settlePage } from '#tests/browser/helpers/motion';
+import {
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+  sidewaysPhoneViewport,
+} from '#tests/browser/helpers/viewports';
+
+const EDGE_IN_PIXELS = 1;
+const HEAD_ROOM_IN_PIXELS = 16;
+const TALL_RATIO = 1.3;
+const kits = [
+  { name: 'Kit Básico', slug: 'kit-basico' },
+  { name: 'Kit Completo', slug: 'kit-completo' },
+  { name: 'Kit Ideal', slug: 'kit-ideal' },
+  { name: 'Kit Maternal', slug: 'kit-maternal' },
+];
+const mixedSheet = { name: 'Cartela avulsa mista', slug: 'cartela-avulsa-mista' };
+const labels = [
+  ...kits,
+  { name: 'Adesivo vinil', slug: 'adesivo-de-vinil' },
+  { name: 'Cartela avulsa', slug: 'cartela-avulsa' },
+  mixedSheet,
+  { name: 'Chaveiro', slug: 'chaveiro' },
+];
+
+for (const label of labels) {
+  test(`the picture of ${label.slug} fills a phone held upright @safari`, async ({ page }) => {
+    await page.setViewportSize(phoneViewport);
+    const overlay = await openPicture(page, label);
+    const { height, width } = await boxOf(overlay);
+    expect({ height, width }).toEqual(phoneViewport);
+    await expect(overlay).toBeInViewport({ ratio: 1 });
+    const head = await boxOf(overlay.getByRole('heading', { name: label.name }));
+    const picture = await boxOf(overlay.getByRole('img'));
+    const bottom = picture.y + picture.height;
+    const right = picture.x + picture.width;
+    expect(picture.x).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+    expect(right).toBeGreaterThanOrEqual(phoneViewport.width - EDGE_IN_PIXELS);
+    expect(picture.y - head.y - head.height).toBeLessThanOrEqual(HEAD_ROOM_IN_PIXELS);
+    expect(Math.abs(bottom - phoneViewport.height)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  });
+
+  test(`a computer shows the whole picture of ${label.slug}`, async ({ page }) => {
+    await page.setViewportSize(desktopViewport);
+    await expectWholePicture(await openPicture(page, label));
+  });
+}
+
+for (const label of [...kits, mixedSheet]) {
+  test(`a phone on its side shows the whole picture of ${label.slug}`, async ({ page }) => {
+    await page.setViewportSize(sidewaysPhoneViewport);
+    await expectWholePicture(await openPicture(page, label));
+  });
+}
+
+for (const kit of kits) {
+  test(`a phone held upright shows the tall photo of ${kit.slug}`, async ({ page }) => {
+    await page.setViewportSize(phoneViewport);
+    const overlay = await openPicture(page, kit);
+    expect(await overlay.getByRole('img').evaluate(photoRatio)).toBeGreaterThan(TALL_RATIO);
+  });
+}
+
+test('the title, the close button, and the note stay on the screen of a narrow phone', async ({
+  page,
+}) => {
+  await page.setViewportSize(narrowPhoneViewport);
+  const overlay = await openPicture(page, mixedSheet);
+  for (const part of [
+    overlay.getByRole('heading', { name: mixedSheet.name }),
+    overlay.getByRole('button', { name: copy.text.closeButton }),
+    overlay.getByText(copy.text.illustrativePictureLabel),
+  ]) {
+    await expect(part).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('a picture wider than the phone shows both of its ends @mouse', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  const overlay = await openPicture(page, mixedSheet);
+  const picture = overlay.getByRole('img');
+  const { width } = await boxOf(picture);
+  await overlay.locator('[data-part="picture-view"]').hover();
+  await page.mouse.wheel(-width, 0);
+  await expect.poll(() => leftEdge(picture)).toBe(0);
+  await page.mouse.wheel(width, 0);
+  await expect.poll(() => leftEdge(picture)).toBe(Math.round(phoneViewport.width - width));
+});
+
+test('the keyboard moves a picture wider than the phone and a ring shows it', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  const overlay = await openPicture(page, mixedSheet);
+  const picture = overlay.getByRole('img');
+  const start = await leftEdge(picture);
+  await page.keyboard.press('Tab');
+  await expect(overlay.getByRole('button', { name: copy.text.closeButton })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(overlay.locator('[data-part="picture-view"]')).toBeFocused();
+  expect(await overlay.locator('[data-part="picture-frame"]').evaluate(ringStyle)).toBe('solid');
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => leftEdge(picture)).toBeLessThan(start);
+});
+
+test('the size guide keeps its height and the page around it on a phone @safari', async ({
+  page,
+}) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto('/etiquetas/kit-basico');
+  await page.getByRole('button', { name: copy.text.labelSizesLink }).click();
+  const guide = page.getByRole('dialog', { name: copy.text.labelSizesLink });
+  await settlePage(page);
+  const { height, width } = await boxOf(guide);
+  expect(height).toBeGreaterThan(phoneViewport.width);
+  expect(width).toBeLessThan(phoneViewport.width);
+});
+
+async function expectWholePicture(overlay: Locator): Promise<void> {
+  await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
+  const { width } = await boxOf(overlay);
+  expect(width).toBeLessThan(overlay.page().viewportSize()?.width ?? 0);
+}
+
+async function leftEdge(picture: Locator): Promise<number> {
+  const box = await boxOf(picture);
+  return Math.round(box.x);
+}
+
+async function openPicture(page: Page, { name, slug }: Label): Promise<Locator> {
+  await page.goto(`/etiquetas/${slug}`);
+  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
+  const overlay = page.getByRole('dialog', { exact: true, name });
+  await expect(overlay.locator('[data-part="picture-frame"]')).not.toHaveAttribute('data-loading');
+  await settlePage(page);
+  return overlay;
+}
+
+function photoRatio(picture: Element): number {
+  return picture instanceof HTMLImageElement ? picture.naturalHeight / picture.naturalWidth : 0;
+}
+
+function ringStyle(frame: Element): string {
+  return getComputedStyle(frame, '::after').outlineStyle;
+}
+
+type Label = { name: string; slug: string };

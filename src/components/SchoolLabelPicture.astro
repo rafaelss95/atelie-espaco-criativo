@@ -6,7 +6,6 @@ import type { SchoolLabel } from '#source/school-labels';
 type Properties = {
   isCropped?: boolean;
   isFirst?: boolean;
-  isWhole?: boolean;
   label: SchoolLabel;
   sizes: string;
 };
@@ -18,11 +17,9 @@ const pictures = import.meta.glob<PictureModule>(
 const {
   isCropped = true,
   isFirst = false,
-  isWhole = false,
   label,
   sizes,
 } = Astro.props as Properties;
-const croppedFit = isCropped ? 'cover' : 'contain';
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
 
@@ -32,7 +29,7 @@ type PictureModule = { default: ImageMetadata };
   <Picture
     alt={label.pictureAlt}
     class="school-label-picture"
-    data-fit={isWhole ? 'whole' : croppedFit}
+    data-fit={isCropped ? 'cover' : 'contain'}
     data-part="school-label-picture"
     data-picture={label.pictureName}
     fallbackFormat="webp"
@@ -41,18 +38,13 @@ type PictureModule = { default: ImageMetadata };
     quality={52}
     sizes={sizes}
     src={picture}
-    widths={
-      isWhole ? [360, 720, 1200, picture.width] : [240, 360, 450, 540, 720]
-    }
+    widths={[240, 360, 450, 540, 720]}
   />
 )}
 <style>
   .school-label-picture {
     display: block;
     filter: var(--photo-filter);
-  }
-
-  .school-label-picture:not([data-fit='whole']) {
     height: 100%;
     transform: scale(var(--label-picture-scale));
     width: 100%;
@@ -68,11 +60,6 @@ type PictureModule = { default: ImageMetadata };
 
   .school-label-picture[data-fit='cover'] {
     object-fit: cover;
-  }
-
-  .school-label-picture[data-fit='whole'] {
-    height: auto;
-    width: 100%;
   }
 
   .school-label-picture[data-picture='mixed-sheet'] {

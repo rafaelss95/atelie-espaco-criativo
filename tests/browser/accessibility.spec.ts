@@ -25,6 +25,10 @@ for (const theme of Object.values(ThemeName)) {
       await page.getByRole('button', { name: copy.text.labelSizesLink }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
       await expectCleanAudit(page, 'dialog');
+      await page.goto('/etiquetas/cartela-avulsa-mista');
+      await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expectCleanAudit(page, 'picture');
       await page.goto('/');
       if (await menuButton(page).isVisible()) {
         await menuButton(page).click();

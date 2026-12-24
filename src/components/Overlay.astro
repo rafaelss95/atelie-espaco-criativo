@@ -32,13 +32,14 @@ const titleId = `${id}-title`;
 <style>
   .overlay {
     background: var(--paper-grid);
-    border: 0.0625rem solid var(--color-border);
-    border-radius: var(--radius-28);
+    border: var(--overlay-border, 0.0625rem solid var(--color-border));
+    border-radius: var(--overlay-radius, var(--radius-28));
     box-shadow: var(--shadow-large);
     color: var(--color-text);
+    height: var(--overlay-height, fit-content);
     inset: 0;
     margin-inline: auto;
-    max-height: calc(100dvh - var(--overlay-room, 2rem));
+    max-height: var(--overlay-limit, calc(100dvh - 2rem));
     max-width: none;
     overflow: auto;
     padding: 0;
@@ -49,6 +50,8 @@ const titleId = `${id}-title`;
   .overlay-body {
     display: grid;
     gap: var(--overlay-gap, var(--space-16));
+    grid-template-rows: auto 1fr;
+    height: var(--overlay-height, auto);
     padding: var(--overlay-padding, var(--space-20));
   }
 
@@ -88,12 +91,23 @@ const titleId = `${id}-title`;
     --overlay-head-padding: var(--space-6) var(--space-6) var(--space-6)
       var(--space-20);
     --overlay-padding: 0;
-    --overlay-room: 1rem;
-    --overlay-width: min(
-      100vw - 1rem,
-      var(--picture-width, 36rem),
-      (100dvh - 4.875rem) * var(--picture-ratio, 1)
-    );
+
+    @media (--beyond-upright-phone) {
+      --overlay-limit: calc(100dvh - 1rem);
+      --overlay-width: min(
+        100vw - 1rem,
+        var(--picture-width, 36rem),
+        (100dvh - 4.875rem) * var(--picture-ratio, 1)
+      );
+    }
+
+    @media (--upright-phone) {
+      --overlay-border: 0;
+      --overlay-height: 100%;
+      --overlay-limit: none;
+      --overlay-radius: 0;
+      --overlay-width: 100%;
+    }
   }
 
   .overlay[open]:not([data-closing]),

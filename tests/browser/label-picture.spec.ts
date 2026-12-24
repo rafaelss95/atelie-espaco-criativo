@@ -45,7 +45,7 @@ for (const { name, slug } of labels) {
       await expect(frame).not.toHaveAttribute('data-loading');
       await expectHeight(overlay, overlayHeight);
       await expectHeight(frame, frameHeight);
-      await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
+      await expect(frame).toBeInViewport({ ratio: 1 });
       const { width: overlayWidth } = await boxOf(overlay.getByRole('img'));
       const { width: pageWidth } = await boxOf(
         page.locator('[data-part="school-label-picture"]').first(),
