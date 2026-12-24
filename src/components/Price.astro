@@ -25,18 +25,19 @@ const { amount, isStruck = false, part } = Astro.props as Properties;
   .price[data-amount='former'] {
     color: var(--color-text-muted);
     font-size: var(--font-size-14);
+    isolation: isolate;
     line-height: var(--line-height-flat);
   }
 
   .price[data-amount='former']::after {
-    background: currentcolor;
+    background: var(--price-strike);
     border-radius: var(--radius-pill);
     content: '';
     height: 0.125rem;
-    left: 0;
+    inset-inline: -0.125rem;
     position: absolute;
-    right: 0;
-    top: 55%;
-    transform: rotate(-8deg);
+    top: 46%;
+    transform: rotate(-9deg);
+    z-index: var(--layer-below);
   }
 </style>

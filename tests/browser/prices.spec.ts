@@ -5,14 +5,16 @@ import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxOf } from '#tests/browser/helpers/boxes';
-import { styleOf } from '#tests/browser/helpers/colors';
+import { contrastOf, styleOf } from '#tests/browser/helpers/colors';
 import { saveTheme, ThemeName, tokenColor } from '#tests/browser/helpers/themes';
 import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
 
 const CHOICE_COUNT = 2;
 const EDGE_IN_PIXELS = 2;
+const READABLE_CONTRAST = 3;
+const SHEET_PATH = '/etiquetas/cartela-avulsa';
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
-const paths = ['/', STICKER_PATH, '/etiquetas/cartela-avulsa', '/etiquetas/kit-basico'];
+const paths = ['/', STICKER_PATH, SHEET_PATH, '/etiquetas/kit-basico'];
 const startingPricesBySlug = {
   'adesivo-de-vinil': 'A partir de R$ 7,90 por apenas R$ 7,00',
   'cartela-avulsa': 'A partir de R$ 16,50 por apenas R$ 15,00',
@@ -41,6 +43,19 @@ for (const theme of Object.values(ThemeName)) {
       }
     });
   }
+
+  test(`the strike of a former price runs behind its digits in the ${theme} theme`, async ({
+    page,
+  }) => {
+    await saveTheme(page, theme);
+    for (const path of ['/', SHEET_PATH]) {
+      await page.goto(path);
+      const price = page.locator('[data-amount="former"]').filter({ visible: true }).first();
+      const { digits, layer, strike } = await price.evaluate(strikeOf);
+      expect(layer, path).toBe('-1');
+      expect(contrastOf(digits, strike), path).toBeGreaterThanOrEqual(READABLE_CONTRAST);
+    }
+  });
 
   test(`the prices of the choices are readable in the ${theme} theme`, async ({ page }) => {
     await saveTheme(page, theme);
@@ -104,6 +119,15 @@ test('the details of a label leave the prices to the choices', async ({ page }) 
   await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('R$');
 });
 
+function strikeOf(price: Element): Strike {
+  const line = getComputedStyle(price, '::after');
+  return {
+    digits: getComputedStyle(price).color,
+    layer: line.zIndex,
+    strike: line.backgroundColor,
+  };
+}
+
 async function summaryBoxes(page: Page, slug: string): Promise<SummaryBoxes> {
   await page.goto(`/etiquetas/${slug}`);
   const summary = page.locator('[data-part="school-label-summary"]');
@@ -115,5 +139,7 @@ async function summaryBoxes(page: Page, slug: string): Promise<SummaryBoxes> {
     summary: await boxOf(summary),
   };
 }
+
+type Strike = { digits: string; layer: string; strike: string };
 
 type SummaryBoxes = { final: Box; former: Box; name: Box; reduction: Box; summary: Box };

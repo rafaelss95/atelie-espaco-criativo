@@ -38,6 +38,7 @@
   --font-size-label-name: min(6.3vw, clamp(1.625rem, 2.25vw, 2rem));
   --font-weight-display: 600;
   --layer-above: 2;
+  --layer-below: -1;
   --layer-float: 60;
   --layer-footer: 40;
   --layer-header: 80;

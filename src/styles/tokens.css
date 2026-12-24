@@ -43,6 +43,7 @@
   --pill-background: var(--color-fixed-white);
   --pill-border: var(--color-border);
   --pill-color: var(--color-accent);
+  --price-strike: #f29cc0;
   --shadow-large: 0 1.75rem 3.75rem rgb(214 77 121 / 18%);
   --shadow-medium: 0 1.25rem 2.875rem rgb(71 37 49 / 12%);
   --shadow-small: 0 0.625rem 1.5rem rgb(71 37 49 / 6%);
@@ -195,6 +196,7 @@
   --pill-background: var(--color-pill);
   --pill-border: var(--color-border-accent-soft);
   --pill-color: var(--color-rose-370);
+  --price-strike: #a8577a;
   --shadow-large: 0 1.75rem 3.75rem var(--color-neutral-440-alpha-50);
   --shadow-medium: 0 1.25rem 2.875rem var(--color-neutral-440-alpha-42);
   --shadow-small: 0 0.625rem 1.5rem var(--color-neutral-440-alpha-32);
