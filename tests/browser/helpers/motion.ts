@@ -2,11 +2,18 @@ import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
 export async function settle(locator: Locator): Promise<void> {
+  await locator.evaluate(drawFrame);
   await expect.poll(() => locator.evaluate(movingParts)).toEqual([]);
 }
 
 export async function settlePage(page: Page): Promise<void> {
   await settle(page.locator('html'));
+}
+
+function drawFrame(): Promise<number> {
+  return new Promise((resolve) => {
+    requestAnimationFrame(resolve);
+  });
 }
 
 function movingParts(root: Element): string[] {
