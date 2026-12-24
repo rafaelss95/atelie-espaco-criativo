@@ -13,6 +13,7 @@ import { activeSchoolLabels } from '#source/school-labels';
 import { pickupSentence } from '#source/shop';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { lineCounts } from '#tests/browser/helpers/lines';
+import { settle } from '#tests/browser/helpers/motion';
 import { reachableLink } from '#tests/browser/helpers/navigation';
 import { orderMessage } from '#tests/browser/helpers/order-message';
 import {
@@ -180,6 +181,7 @@ test('the questions tell the payment and the delivery and a label does not ask',
     await item.locator('summary').click();
     await expect(item.locator('[data-part="faq-answer"] p')).toHaveText(answer.split('\n'));
     await expect(item.locator('[data-part="faq-answer"]')).toBeVisible();
+    await settle(item);
   }
   await page.goto(KIT_PATH);
   await expect(page.locator('[data-part="label-form"]').getByRole('radio')).toHaveCount(0);
