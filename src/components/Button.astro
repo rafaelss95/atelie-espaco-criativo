@@ -6,6 +6,7 @@ type ButtonProperties = {
   dataPart?: string;
   href?: string;
   isAttached?: boolean;
+  isCompact?: boolean;
   shouldShineOnArrival?: boolean;
 };
 
@@ -14,6 +15,7 @@ const {
   dataPart,
   href,
   isAttached = false,
+  isCompact = false,
   shouldShineOnArrival = false,
 } = Astro.props as ButtonProperties;
 const isLink = href != null;
@@ -22,6 +24,7 @@ const Tag = isLink ? 'a' : 'button';
 <Tag
   class:list={['button', { lift: !isAttached }]}
   data-attached={isAttached ? '' : undefined}
+  data-compact={isCompact ? '' : undefined}
   data-kind={dataKind}
   data-part={dataPart}
   data-shine={shouldShineOnArrival ? '' : undefined}
@@ -103,6 +106,12 @@ const Tag = isLink ? 'a' : 'button';
     }
   }
 
+  .button[data-compact] {
+    --button-padding: var(--space-16);
+    min-height: 2.75rem;
+    white-space: nowrap;
+  }
+
   .button[data-kind='outline'] {
     background: var(--button-background, transparent);
     border-color: currentcolor;
@@ -137,7 +146,7 @@ const Tag = isLink ? 'a' : 'button';
     color: var(--color-fixed-white);
   }
 
-  .button[data-kind='whatsapp']:not([data-attached]) {
+  .button[data-kind='whatsapp']:not([data-attached], [data-compact]) {
     box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
     min-height: 3.25rem;
   }

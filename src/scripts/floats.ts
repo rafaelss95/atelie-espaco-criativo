@@ -25,10 +25,10 @@ export function startFloats(page: Page): void {
   main?.addEventListener('scroll', syncToTop, { passive: true, signal });
   globalThis.addEventListener('resize', place, { signal });
   watchContentSize(page, main, place);
-  showPresses(signal);
   toTop?.addEventListener(
     'click',
     () => {
+      restartAnimation(toTop, 'data-pressed');
       main?.scrollTo({ top: 0 });
     },
     { signal },
@@ -61,19 +61,6 @@ function placeFloats({ state }: Page): void {
   footer.toggleAttribute('data-in', isShown);
   root.style.setProperty('--float-lift', `${String(isShown ? footerHeight : 0)}px`);
   main.toggleAttribute('data-scroll-end', isAtEnd);
-}
-
-function showPresses(signal: AbortSignal): void {
-  for (const pill of findParts('floating-pill', HTMLElement)) {
-    const button = pill.parentElement;
-    button?.addEventListener(
-      'click',
-      () => {
-        restartAnimation(button, 'data-pressed');
-      },
-      { signal },
-    );
-  }
 }
 
 function watchContentSize({ signal }: Page, main: HTMLElement | null, place: () => void): void {

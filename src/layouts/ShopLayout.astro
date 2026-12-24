@@ -4,7 +4,6 @@ import { ClientRouter } from 'astro:transitions';
 import CookieNotice from '#components/CookieNotice.astro';
 import Footer from '#components/Footer.astro';
 import Header from '#components/Header.astro';
-import MobileFloatChrome from '#components/MobileFloatChrome.astro';
 import PageTooltip from '#components/PageTooltip.astro';
 import ToTopButton from '#components/ToTopButton.astro';
 import { FIRST_PAINT_SCRIPT } from '#scripts/storage';
@@ -81,7 +80,6 @@ const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
       <slot />
     </main>
     <Footer />
-    <MobileFloatChrome />
     <ToTopButton />
     <PageTooltip />
     {hasCookieNotice && <CookieNotice />}

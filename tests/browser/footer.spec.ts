@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import {
-  boxesOf,
   boxOf,
   expectAsWideAsPage,
   expectInsideScreen,
@@ -109,17 +108,13 @@ for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
   });
 }
 
-for (const path of ['/', KIT_PATH]) {
-  test(`the floating buttons stay above the footer at the end of ${path}`, async ({ page }) => {
-    await page.goto(path);
-    await scrollToEnd(page);
-    const footer = await boxOf(page.getByRole('contentinfo'));
-    const floats = await boxesOf(page.locator('[data-layout="floating"]'));
-    for (const float of floats) {
-      expect(footer.y - float.y - float.height).toBeGreaterThanOrEqual(FLOATING_GAP_IN_PIXELS);
-    }
-  });
-}
+test('the top button stays above the footer at the end of the page', async ({ page }) => {
+  await page.goto('/');
+  await scrollToEnd(page);
+  const footer = await boxOf(page.getByRole('contentinfo'));
+  const top = await boxOf(page.locator('[data-part="to-top"]'));
+  expect(footer.y - top.y - top.height).toBeGreaterThanOrEqual(FLOATING_GAP_IN_PIXELS);
+});
 
 for (const path of ['/', STICKER_PATH]) {
   test(`the end of ${path} stays still when the shopper keeps pushing`, async ({ page }) => {

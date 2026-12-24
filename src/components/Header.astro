@@ -6,6 +6,7 @@ import HeaderIconButton from '#components/HeaderIconButton.astro';
 import InstagramIcon from '#components/InstagramIcon.astro';
 import MoonIcon from '#components/MoonIcon.astro';
 import SunIcon from '#components/SunIcon.astro';
+import WhatsAppButton from '#components/WhatsAppButton.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { copy } from '#source/copy';
 import { HeaderIconTone } from '#source/header-icon-tone';
@@ -47,14 +48,19 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
         >
           <InstagramIcon />
         </HeaderIconButton>
-        <HeaderIconButton
-          ariaLabel={copy.text.whatsappWord}
-          href={whatsappSiteOrderHref()}
-          tone={HeaderIconTone.WHATSAPP}
-          tooltip={copy.text.whatsappWord}
-        >
-          <WhatsAppIcon />
-        </HeaderIconButton>
+        <div class="header-order-icon">
+          <HeaderIconButton
+            ariaLabel={copy.text.whatsappWord}
+            href={whatsappSiteOrderHref()}
+            tone={HeaderIconTone.WHATSAPP}
+            tooltip={copy.text.whatsappWord}
+          >
+            <WhatsAppIcon />
+          </HeaderIconButton>
+        </div>
+        <div class="header-order-button">
+          <WhatsAppButton href={whatsappSiteOrderHref()} isCompact />
+        </div>
       </div>
     </div>
   </div>
@@ -78,7 +84,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     justify-content: flex-end;
     position: relative;
 
-    @media (--screen-from-20) {
+    @media (--screen-20-to-45) {
       right: calc(
         -1 *
           min(var(--space-12), var(--main-gutter) - env(safe-area-inset-right))
@@ -100,20 +106,18 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 
   .header-content {
     align-items: center;
+    display: flex;
+    justify-content: space-between;
     margin-inline: auto;
     max-width: var(--page-width);
 
     @media (--large-screen) {
-      display: grid;
       gap: var(--space-14);
-      grid-template-columns: 1fr auto 1fr;
       min-height: 4.25rem;
     }
 
     @media (--medium-screen) {
-      display: flex;
       gap: var(--space-4);
-      justify-content: space-between;
       min-height: 3.75rem;
     }
   }
@@ -124,13 +128,33 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     flex: none;
 
     @media (--screen-from-45) {
-      gap: var(--space-4);
+      gap: var(--space-12);
     }
   }
 
   .header-moon {
     color: var(--color-heading);
     display: var(--theme-icon-moon-display);
+  }
+
+  .header-order-button {
+    @media (--screen-from-45) {
+      display: flex;
+    }
+
+    @media (--small-screen) {
+      display: none;
+    }
+  }
+
+  .header-order-icon {
+    @media (--screen-from-45) {
+      display: none;
+    }
+
+    @media (--small-screen) {
+      display: flex;
+    }
   }
 
   .header-sun {

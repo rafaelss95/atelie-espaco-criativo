@@ -5,12 +5,12 @@ import { boxOf } from '#tests/browser/helpers/boxes';
 import { styleOf, TRANSPARENT } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
 import { ThemeName, tokenColor } from '#tests/browser/helpers/themes';
+import { phoneViewport } from '#tests/browser/helpers/viewports';
 
 const HOVER_LIFT_IN_PIXELS = 1;
-const WHATSAPP_SURFACES =
-  '[data-kind="whatsapp"]:not([data-layout="floating"]), [data-kind="whatsapp"] [data-part="floating-pill"]';
 
 test('the WhatsApp icon of the header lifts @mouse', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
   await page.goto('/');
   const icon = headerWhatsApp(page);
   const before = await boxOf(icon);
@@ -38,7 +38,10 @@ for (const theme of Object.values(ThemeName)) {
   test.describe(`the ${theme} theme`, () => {
     test.use({ colorScheme: theme });
 
-    test('the WhatsApp icon of the header matches the theme switch', async ({ page }) => {
+    test('the WhatsApp icon of the header matches the theme switch @no-tablet', async ({
+      page,
+    }) => {
+      await page.setViewportSize(phoneViewport);
       await page.goto('/');
       const icon = headerWhatsApp(page);
       const box = await boxOf(icon);
@@ -53,7 +56,7 @@ for (const theme of Object.values(ThemeName)) {
     for (const path of ['/', '/etiquetas/kit-basico']) {
       test(`every WhatsApp button is WhatsApp green on ${path}`, async ({ page }) => {
         await page.goto(path);
-        const buttons = await page.locator(WHATSAPP_SURFACES).all();
+        const buttons = await page.locator('[data-kind="whatsapp"]').all();
         expect(buttons.length).toBeGreaterThan(0);
         const green = await tokenColor(page, '--color-whatsapp');
         for (const button of buttons) {

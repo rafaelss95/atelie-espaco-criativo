@@ -95,10 +95,10 @@ test('the open panels stay inside the screen @responsive', async ({ page }, info
 
 test('a tooltip names an icon under the pointer @responsive @mouse', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('banner').getByRole('link', { name: copy.text.whatsappWord }).hover();
+  await page.getByRole('banner').getByRole('link', { name: copy.text.instagramLabel }).hover();
   const tooltip = page.locator('[data-part="page-tooltip"]');
   await expect(tooltip).toBeVisible();
-  await expect(tooltip).toHaveText(copy.text.whatsappWord);
+  await expect(tooltip).toHaveText(copy.text.instagramLabel);
   await expect(tooltip).toHaveCSS('pointer-events', 'none');
   await expectInsideScreen(tooltip);
 });
@@ -156,9 +156,7 @@ function escapedPictures(area: Locator): Promise<string[]> {
 }
 
 async function fixedBoxes(page: Page): Promise<NamedBox[]> {
-  const fixed = page.locator(
-    '[data-layout="floating"], [data-part="footer"], [data-part="header"], [data-part="to-top"]',
-  );
+  const fixed = page.locator('[data-part="footer"], [data-part="header"], [data-part="to-top"]');
   const boxes: NamedBox[] = [];
   for (const locator of await fixed.filter({ visible: true }).all()) {
     boxes.push({ box: await boxOf(locator), name: String(locator) });

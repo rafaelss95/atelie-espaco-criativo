@@ -12,7 +12,7 @@ for (const path of ['/', '/etiquetas/kit-basico']) {
     });
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     const parts = [
-      page.getByRole('navigation').first(),
+      ...(await page.getByRole('banner').getByRole('link').all()),
       page.getByRole('main').getByRole('heading').first(),
       page.getByRole('main').getByRole('link').first(),
     ];
