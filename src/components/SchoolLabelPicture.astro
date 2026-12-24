@@ -4,23 +4,13 @@ import { Picture } from 'astro:assets';
 import type { SchoolLabel } from '#source/school-labels';
 import { hasCutoutPicture } from '#source/school-label-picture';
 
-type Properties = {
-  isCropped?: boolean;
-  isFirst?: boolean;
-  label: SchoolLabel;
-  sizes: string;
-};
+type Properties = { isFirst?: boolean; label: SchoolLabel; sizes: string };
 
 const pictures = import.meta.glob<PictureModule>(
   '/src/assets/school-labels/*.webp',
   { eager: true },
 );
-const {
-  isCropped = true,
-  isFirst = false,
-  label,
-  sizes,
-} = Astro.props as Properties;
+const { isFirst = false, label, sizes } = Astro.props as Properties;
 const hasCutout = hasCutoutPicture(label);
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
@@ -32,7 +22,6 @@ type PictureModule = { default: ImageMetadata };
     alt={label.pictureAlt}
     class="school-label-picture"
     data-cutout={hasCutout ? '' : undefined}
-    data-fit={isCropped && !hasCutout ? 'cover' : 'contain'}
     data-part="school-label-picture"
     data-picture={label.pictureName}
     fallbackFormat="webp"
@@ -58,18 +47,12 @@ type PictureModule = { default: ImageMetadata };
 
   .school-label-picture:not([data-cutout]) {
     filter: var(--photo-filter);
+    object-fit: cover;
   }
 
   .school-label-picture[data-cutout] {
     filter: var(--cutout-filter);
-  }
-
-  .school-label-picture[data-fit='contain'] {
     object-fit: contain;
-  }
-
-  .school-label-picture[data-fit='cover'] {
-    object-fit: cover;
   }
 
   .school-label-picture[data-picture='mixed-sheet'] {
@@ -77,7 +60,6 @@ type PictureModule = { default: ImageMetadata };
 
     @media (--small-screen) {
       aspect-ratio: 5 / 6;
-      object-fit: cover;
     }
   }
 </style>

@@ -6,16 +6,12 @@ import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import WholeLabelPicture from '#components/WholeLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
-import { SchoolLabelCategory } from '#source/school-label-category';
-import { comesInOneSize } from '#source/school-label-count';
 import { hasCutoutPicture } from '#source/school-label-picture';
 
 type Properties = { label: SchoolLabel };
 
 const overlayId = 'label-picture';
 const { label } = Astro.props as Properties;
-const isCropped =
-  label.category !== SchoolLabelCategory.SHEET || !comesInOneSize(label);
 ---
 <button
   aria-description={copy.text.enlargePictureLabel}
@@ -30,7 +26,6 @@ const isCropped =
   type="button"
 >
   <SchoolLabelPicture
-    isCropped={isCropped}
     isFirst
     label={label}
     sizes="(width > 60rem) 36rem, 100vw"
