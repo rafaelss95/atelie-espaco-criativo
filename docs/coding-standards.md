@@ -44,6 +44,8 @@ An FAQ item reacts to hover and keyboard focus.
 
 On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, and WhatsApp sit on the right in that order, centered vertically. The @ handle hides when the row needs the room. Those controls stay visible, do not wrap, and do not overlap.
 
+On a wide screen the top of the home page fits the first screen, down to the promises below the order button. On a low screen the title, the gaps, and the pictures of the kits shrink, and the texts of the kits stay whole.
+
 The page fills the whole screen of a phone, from the notch to the home bar. A part fixed to an edge adds the safe area of that edge to its own room, and the gutters already add the sides.
 
 ## Verification

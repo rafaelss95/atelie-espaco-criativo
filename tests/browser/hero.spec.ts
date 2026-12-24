@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, horizontalOverflow, screenOf } from '#tests/browser/helpers/boxes';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
-import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
+import { desktopViewport, phoneViewport, sizeName } from '#tests/browser/helpers/viewports';
 
 const CHILD_COUNT = 2;
 const CORNER_TOLERANCE_IN_PIXELS = 4;
@@ -14,6 +14,14 @@ const QUICK_SWIPE_IN_PIXELS = 700;
 const SWIPE_COUNT = 12;
 const SWIPE_IN_PIXELS = 300;
 const passOptions = { timeout: 9000 };
+const lowComputerScreen = { height: 585, width: 1280 };
+const computerScreens = [
+  { height: 768, width: 1024 },
+  lowComputerScreen,
+  { height: 641, width: 1366 },
+  { height: 824, width: 1384 },
+  { height: 948, width: 1920 },
+];
 const cornerViewports = [
   { height: 900, width: 1024 },
   { height: 900, width: 1280 },
@@ -34,6 +42,7 @@ const flightViewports = [
   { height: 800, width: 390 },
   { height: 800, width: 768 },
   { height: 800, width: 1024 },
+  { height: 641, width: 1366 },
   { height: 800, width: 1440 },
 ];
 
@@ -78,6 +87,27 @@ for (const viewport of shortPhones) {
     await expect(kit.locator('[data-part="label-price"]')).toBeInViewport({ ratio: 1 });
   });
 }
+
+for (const viewport of computerScreens) {
+  test(`the first screen of a computer shows the promises at ${sizeName(viewport)} @mouse`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const promises = page.locator('[data-part="hero-promises"]').getByRole('listitem');
+    await expect(promises.last()).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test('the kits keep their whole texts on a low computer screen @mouse', async ({ page }) => {
+  await page.setViewportSize(lowComputerScreen);
+  await page.goto('/');
+  for (const kit of await kitCarousel(page).getByRole('link').all()) {
+    const card = await boxOf(kit);
+    const price = await boxOf(kit.locator('[data-part="label-price"]'));
+    expect(price.y + price.height).toBeLessThan(card.y + card.height);
+  }
+});
 
 for (const { direction, name } of swipes) {
   test(`the kits never end when they pass ${name}`, async ({ page }) => {

@@ -72,7 +72,8 @@ const kits = schoolLabels.filter(
 
   .hero-section-actions {
     display: grid;
-    padding: var(--space-8) var(--space-20) var(--space-18);
+    padding: calc(0.5 * var(--stage-unit)) var(--space-20)
+      calc(1.125 * var(--stage-unit));
 
     @media (--screen-from-45) {
       justify-content: center;
@@ -80,11 +81,14 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-children {
-    @media (--screen-from-45) {
+    @media (--screen-45-to-60) {
       height: 12.5rem;
     }
 
     @media (--screen-from-60) {
+      display: grid;
+      padding: calc(2.5 * var(--stage-unit)) 0 calc(0.5 * var(--stage-unit));
+      place-content: center;
       position: static;
     }
 
@@ -141,6 +145,11 @@ const kits = schoolLabels.filter(
     @media (--screen-from-45) {
       padding: var(--space-8) 0 0;
     }
+
+    @media (--screen-from-60) {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
+    }
   }
 
   .hero-section-kit {
@@ -169,6 +178,11 @@ const kits = schoolLabels.filter(
       --label-picture-ratio: 1 / 0.86;
     }
 
+    @media (--screen-from-60) {
+      --label-name-height: calc(3.25 * var(--stage-unit));
+      --label-rows: minmax(0, 1fr) auto;
+    }
+
     @media (--small-screen) {
       --label-picture-ratio: 1 / 0.78;
     }
@@ -189,7 +203,8 @@ const kits = schoolLabels.filter(
     }
 
     @media (--screen-from-45) {
-      padding: var(--space-16) 0 0;
+      --letter-height: min(7.5vw, 5.625 * var(--stage-unit));
+      padding: var(--stage-unit) 0 0;
       width: calc(
         100% + var(--main-gutter) + max(var(--main-gutter), var(--space-68))
       );
@@ -198,6 +213,14 @@ const kits = schoolLabels.filter(
     @media (--screen-from-60) {
       --child-height: min(0.94 * var(--child-room), 14.5rem);
       --child-room: calc(50vw - 2 * var(--kit-width) - 1.6875rem);
+      --stage-unit: min(1rem, 2dvh);
+      display: grid;
+      grid-template-rows: auto 1fr minmax(0, max-content);
+      height: clamp(33rem, 100dvh - var(--header-height), 47rem);
+    }
+
+    @media (--screen-up-to-60) {
+      --stage-unit: 1rem;
     }
 
     @media (--small-screen) {
@@ -220,16 +243,16 @@ const kits = schoolLabels.filter(
     color: var(--color-heading);
     font-family: var(--font-display);
     font-weight: var(--font-weight-display);
-    left: 50%;
     line-height: var(--line-height-flat);
     text-align: center;
-    translate: -50%;
-    width: min-content;
     z-index: var(--layer-raised);
 
-    @media (--screen-from-45) {
-      font-size: min(3.25rem, 6.4vw);
+    @media (--screen-45-to-60) {
       top: 3rem;
+    }
+
+    @media (--screen-from-45) {
+      font-size: min(6.4vw, 3.25 * var(--stage-unit));
     }
 
     @media (--screen-from-60) {
@@ -237,7 +260,10 @@ const kits = schoolLabels.filter(
     }
 
     @media (--screen-up-to-60) {
+      left: 50%;
       position: absolute;
+      translate: -50%;
+      width: min-content;
     }
 
     @media (--small-screen) {
@@ -253,6 +279,10 @@ const kits = schoolLabels.filter(
       gap: var(--space-18);
       justify-content: center;
       padding: var(--space-14) var(--space-20) var(--space-10);
+    }
+
+    @media (--screen-from-60) {
+      height: 100%;
     }
 
     @media (--small-screen) {
