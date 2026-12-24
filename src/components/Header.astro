@@ -1,5 +1,4 @@
 ---
-import Button from '#components/Button.astro';
 import SiteNavigation from '#components/SiteNavigation.astro';
 import MenuHeaderIconButton from '#components/MenuHeaderIconButton.astro';
 import BrandLockup from '#components/BrandLockup.astro';
@@ -8,8 +7,6 @@ import InstagramIcon from '#components/InstagramIcon.astro';
 import MoonIcon from '#components/MoonIcon.astro';
 import SunIcon from '#components/SunIcon.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
-import WhatsAppIcon from '#components/WhatsAppIcon.astro';
-import { ButtonKind } from '#source/button';
 import { copy } from '#source/copy';
 import { HeaderIconTone } from '#source/header-icon-tone';
 import { INSTAGRAM_URL } from '#source/shop';
@@ -59,18 +56,10 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
           />
         </div>
         <div class="header-order-button">
-          <Button
-            ariaLabel={copy.text.orderInHeaderAriaLabel}
-            dataKind={ButtonKind.WHATSAPP}
-            dataOrder="whatsapp"
+          <WhatsAppButton
             href={whatsappSiteOrderHref()}
-            isCompact
-            rel="noopener"
-            target="_blank"
-          >
-            <WhatsAppIcon />
-            <span>{copy.text.orderInHeaderLabel}</span>
-          </Button>
+            layout={WhatsAppButtonLayoutType.SMALL}
+          />
         </div>
       </div>
     </div>
@@ -117,20 +106,18 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 
   .header-content {
     align-items: center;
+    display: flex;
+    justify-content: space-between;
     margin-inline: auto;
     max-width: var(--page-width);
 
     @media (--large-screen) {
-      display: grid;
       gap: var(--space-14);
-      grid-template-columns: 1fr auto 1fr;
       min-height: 4.25rem;
     }
 
     @media (--medium-screen) {
-      display: flex;
       gap: var(--space-4);
-      justify-content: space-between;
       min-height: 3.75rem;
     }
   }

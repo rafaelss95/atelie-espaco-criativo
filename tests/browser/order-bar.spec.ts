@@ -79,7 +79,7 @@ test('the bar orders on WhatsApp what the shopper chose', async ({ page }) => {
   await expect(order).toHaveAttribute('href', new RegExp(THEME_NAME, 'u'));
   const href = await order.getAttribute('href');
   await expect(barOf(page)).toHaveAttribute('href', href ?? '');
-  await expect(barOf(page)).toContainText(copy.text.orderOnWhatsAppLabel);
+  await expect(barOf(page)).toContainText(copy.text.orderLabel);
 });
 
 test('the bar stays away from the order button at the end of the page', async ({ page }) => {
@@ -109,5 +109,5 @@ function barOf(page: Page): Locator {
 }
 
 function labelOf(bar: Locator): Locator {
-  return bar.getByText(copy.text.orderOnWhatsAppLabel);
+  return bar.getByText(copy.text.orderLabel);
 }

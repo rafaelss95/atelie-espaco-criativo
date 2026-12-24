@@ -83,7 +83,7 @@ function motionCount(element: Element): number {
 }
 
 function orderButton(call: Locator): Locator {
-  return call.getByRole('link', { name: copy.text.orderOnWhatsAppLabel });
+  return call.getByRole('link', { name: copy.text.orderLabel });
 }
 
 type CallBoxes = { heading: Box; label: Box };

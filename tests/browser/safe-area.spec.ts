@@ -69,7 +69,7 @@ test('an iPhone on its side keeps the notch away from the page', async ({ page }
   await keepEdgesFree(page, { left: NOTCH_IN_PIXELS, right: NOTCH_IN_PIXELS });
   await page.goto(KIT_PATH);
   await expectClearOfNotch(page.getByRole('banner').locator('[data-part="brand-logo"]'));
-  await expectClearOfNotch(page.getByRole('banner').locator('[data-order="whatsapp"]'));
+  await expectClearOfNotch(page.getByRole('banner').getByRole('link', { name: copy.text.whatsappWord }));
   await expectClearOfNotch(page.locator('[data-part="label-contents"]'));
   await menuButton(page).click();
   await settle(mainNavigation(page));

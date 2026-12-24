@@ -2,7 +2,6 @@
 import type { ButtonKind } from '#source/button';
 
 type ButtonProperties = {
-  ariaLabel?: string;
   dataKind: ButtonKind;
   dataOrder?: string;
   dataOverlay?: string;
@@ -15,7 +14,6 @@ type ButtonProperties = {
 };
 
 const {
-  ariaLabel,
   dataKind,
   dataOrder,
   dataOverlay,
@@ -30,7 +28,6 @@ const Tag = href == null ? 'button' : 'a';
 ---
 <Tag
   aria-haspopup={dataOverlay == null ? undefined : 'dialog'}
-  aria-label={ariaLabel}
   class:list={['button', { lift: !isAttached }]}
   data-attached={isAttached ? '' : undefined}
   data-compact={isCompact ? '' : undefined}
@@ -120,12 +117,6 @@ const Tag = href == null ? 'button' : 'a';
     --button-padding: var(--space-16);
     min-height: 2.75rem;
     white-space: nowrap;
-  }
-
-  .button[data-compact]:hover {
-    @media (hover: hover) {
-      --button-background: var(--color-whatsapp-strong);
-    }
   }
 
   .button[data-kind='outline'] {

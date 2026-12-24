@@ -5,7 +5,6 @@ import { findPart } from '#scripts/elements';
 import { startFaq } from '#scripts/faq';
 import { startFaqChildren } from '#scripts/faq-children';
 import { hydrateFeedbacks } from '#scripts/feedbacks';
-import { startFloatingChat } from '#scripts/floating-chat';
 import { startFloats } from '#scripts/floats';
 import { startKitCarousel } from '#scripts/kit-carousel';
 import { startLabelStudents } from '#scripts/label-students';
@@ -63,7 +62,6 @@ function startPage(signal: AbortSignal): void {
     startOrderBar,
     startChosenTotal,
     startOrderLinks,
-    startFloatingChat,
     startFloats,
     startFaq,
     startFaqChildren,

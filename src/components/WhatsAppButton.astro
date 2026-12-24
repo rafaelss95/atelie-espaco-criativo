@@ -1,6 +1,7 @@
 ---
 import Button from '#components/Button.astro';
 import HeaderIconButton from '#components/HeaderIconButton.astro';
+import OrderLabel from '#components/OrderLabel.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { ButtonKind } from '#source/button';
 import { copy } from '#source/copy';
@@ -14,12 +15,7 @@ type WhatsAppButtonProperties = {
   partId?: string;
 };
 
-const {
-  href,
-  label = copy.text.orderOnWhatsAppLabel,
-  layout,
-  partId,
-} = Astro.props as WhatsAppButtonProperties;
+const { href, label, layout, partId } = Astro.props as WhatsAppButtonProperties;
 ---
 {layout === WhatsAppButtonLayoutType.COMPACT ? (
   <HeaderIconButton
@@ -38,10 +34,11 @@ const {
     dataOrder="whatsapp"
     dataPart={partId}
     href={href}
+    isCompact={layout === WhatsAppButtonLayoutType.SMALL}
     rel="noopener"
     target="_blank"
   >
     <WhatsAppIcon />
-    <span>{label}</span>
+    {label == null ? <OrderLabel /> : <span>{label}</span>}
   </Button>
 )}

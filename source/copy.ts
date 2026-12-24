@@ -65,7 +65,7 @@ export const copy = {
     faqNamesPerKitQuestion: 'Posso pôr dois nomes no mesmo kit?',
     faqNavigationLabel: 'Dúvidas',
     faqOrderAnswer:
-      'Escolha o kit ou a cartela avulsa, preencha o nome, a turma e o tema da criança e toque em Pedir no WhatsApp. A mensagem já vai pronta, com os dados e o preço.',
+      'Escolha o kit ou a cartela avulsa, preencha o nome, a turma e o tema da criança e toque em Fazer pedido. O WhatsApp abre com a mensagem pronta, com os dados e o preço.',
     faqOrderQuestion: 'Como faço o pedido?',
     faqPaymentAnswer:
       'Aceitamos Pix e cartão. No cartão, são somadas as taxas da maquininha. O pagamento é do valor total das etiquetas, combinado pelo WhatsApp, e o pedido só fica confirmado quando você envia o comprovante.',
@@ -128,9 +128,8 @@ export const copy = {
     observationsLabel: 'Observações',
     observationsPlaceholder: 'Cores, recados e o que não pode faltar',
     openMenuAriaLabel: 'Abrir menu',
-    orderInHeaderAriaLabel: 'Fazer pedido no WhatsApp',
-    orderInHeaderLabel: 'Fazer pedido',
-    orderOnWhatsAppLabel: 'Pedir no WhatsApp',
+    orderLabel: 'Fazer pedido',
+    orderLabelChannel: 'no WhatsApp',
     orderTotalLabel: 'Total',
     orderTotalNote: 'Entrega a combinar',
     priceForOnlyWords: 'por apenas',
@@ -181,7 +180,6 @@ export const copy = {
     sheetNotice:
       'A cartela de adesivos já possui uma quantidade e disposição de etiquetas predefinidas. Não realizamos alterações no layout, na quantidade ou no tamanho das etiquetas.\nOu seja, não é possível retirar etiquetas de um tamanho para acrescentar em outro. A cartela será enviada exatamente como apresentada na imagem, respeitando a quantidade e a distribuição de cada modelo.\nPedimos que confira todos os detalhes antes de finalizar seu pedido.',
     shopTagline: 'Etiquetas escolares personalizadas',
-    shortcutsHeading: 'Atalhos',
     skipToMainContent: 'Pular para o conteúdo principal',
     startingPriceLabel: 'A partir de',
     switchToDarkModeLabel: 'Mudar para modo escuro',
