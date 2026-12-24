@@ -48,7 +48,6 @@ export default defineConfig({
       provider: fontProviders.local(),
     },
   ],
-  prefetch: { defaultStrategy: 'hover', prefetchAll: true },
   scopedStyleStrategy: 'class',
   site: shop.website,
   trailingSlash: 'never',
