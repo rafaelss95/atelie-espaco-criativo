@@ -10,8 +10,8 @@ const extra = await activeLabelExtra();
 {extra != null && (
   <label class="label-extra" data-part="label-extra">
     <input
-      aria-describedby="label-extra-title label-extra-detail"
-      aria-labelledby="label-extra-name"
+      aria-describedby="label-extra-detail"
+      aria-labelledby="label-extra-name label-extra-price"
       class="label-extra-input"
       data-extra-price={extra.priceInReais}
       name="label-extra"
@@ -22,16 +22,13 @@ const extra = await activeLabelExtra();
       })}
     />
     <span class="label-extra-body">
-      <LabelExtraPictures alt={extra.pictureAlt} />
-      <span class="label-extra-copy">
-        <strong class="label-extra-title" id="label-extra-title">
-          {copy.text.labelExtraTitle}
-        </strong>
-        <span class="label-extra-detail" id="label-extra-detail">
-          {copy.text.labelExtraDetail}
+      <span class="label-extra-head">
+        <strong class="label-extra-name" id="label-extra-name">
+          {copy.text.labelExtraAdd}
+        </strong>{' '}
+        <span class="label-extra-price" id="label-extra-price">
+          {labelExtraPrice(priceText(extra.priceInReais))}
         </span>
-      </span>
-      <span class="label-extra-foot" data-part="label-extra-foot">
         <span
           aria-hidden="true"
           class="label-extra-box"
@@ -39,13 +36,11 @@ const extra = await activeLabelExtra();
         >
           <CheckIcon />
         </span>
-        <span class="label-extra-name" id="label-extra-name">
-          <span>{copy.text.labelExtraAdd}</span>{' '}
-          <span class="label-extra-price">
-            {labelExtraPrice(priceText(extra.priceInReais))}
-          </span>
-        </span>
       </span>
+      <span class="label-extra-detail" id="label-extra-detail">
+        {copy.text.labelExtraDetail}
+      </span>
+      <LabelExtraPictures alt={extra.pictureAlt} />
     </span>
   </label>
 )}
@@ -53,34 +48,55 @@ const extra = await activeLabelExtra();
   .label-extra {
     -webkit-tap-highlight-color: transparent;
     background: var(--color-surface-rose);
-    border-radius: var(--extra-radius, var(--radius-16));
     container-type: inline-size;
     display: block;
-    overflow: hidden;
     position: relative;
+
+    @media (--screen-from-60) {
+      border-radius: var(--extra-radius, 0);
+    }
+
+    @media (--screen-up-to-60) {
+      border-radius: var(--radius-18) var(--radius-18) 0 0;
+      box-shadow: inset 0 0 0 0.125rem var(--color-border);
+    }
   }
 
   .label-extra-body {
     display: grid;
-    height: 100%;
 
     @media (--screen-from-45) {
-      grid-template-columns:
-        clamp(5.625rem, 19cqw, 6.625rem)
-        clamp(6.5rem, 27cqw, 9.5rem)
-        minmax(0, 1fr);
-      min-height: 6.75rem;
+      column-gap: var(--space-14);
+      grid-template: var(
+        --extra-areas,
+        '. pictures box' minmax(var(--space-6), 1fr) 'name pictures box' auto
+          'price pictures box' auto 'detail pictures box' auto '.. pictures box'
+          minmax(var(--space-6), 1fr) / minmax(0, 1fr) min(46cqw, 18rem) auto
+      );
+      height: 100%;
+      min-height: 7.25rem;
+      padding: var(--extra-start-room, 0)
+        var(--extra-end-room, calc(var(--card-room) - 0.5rem)) 0
+        var(--card-room);
+    }
+
+    @media (--small-screen) {
+      grid-template: 'head' auto 'detail' auto 'pictures' auto / minmax(0, 1fr);
+      padding-top: var(--space-12);
+      row-gap: var(--space-4);
     }
   }
 
   .label-extra-box {
     align-items: center;
+    align-self: center;
     background: var(--extra-box-background, var(--color-surface));
-    border: 0.125rem solid var(--extra-box-border, var(--color-accent));
+    border: 0.125rem solid var(--color-accent);
     border-radius: var(--radius-8);
-    color: var(--extra-box-color, transparent);
+    color: var(--color-surface);
     display: flex;
     flex: none;
+    grid-area: box;
     height: 1.625rem;
     justify-content: center;
     stroke-dasharray: 18;
@@ -92,52 +108,37 @@ const extra = await activeLabelExtra();
     }
   }
 
-  .label-extra-copy {
-    align-content: center;
-    display: grid;
-    gap: var(--space-4);
-
-    @media (--screen-from-45) {
-      padding: var(--space-4) min(2.3cqw, var(--space-12));
-    }
-
-    @media (--small-screen) {
-      justify-items: center;
-      padding: var(--space-8) var(--space-12) var(--space-12);
-      text-align: center;
-    }
-  }
-
   .label-extra-detail {
     color: var(--color-text-muted);
-    font-size: var(--font-size-14);
-    line-height: var(--line-height-snug);
+    grid-area: detail;
+    line-height: var(--line-height-cozy);
     text-wrap: balance;
-  }
-
-  .label-extra-foot {
-    align-items: center;
-    background: var(--extra-foot-background, var(--color-surface));
-    color: var(--extra-foot-color, var(--color-text));
-    display: flex;
-    font-weight: 800;
-    line-height: var(--line-height-snug);
 
     @media (--screen-from-45) {
-      border-right: var(--extra-line, 0.125rem solid var(--color-accent));
-      flex-direction: column;
-      font-size: var(--font-size-14);
-      gap: var(--space-6);
-      justify-content: center;
-      order: -1;
-      padding: var(--space-4) var(--space-6) var(--space-4) var(--space-8);
+      align-self: var(--extra-detail-place, start);
+      font-size: var(--font-size-13);
+      padding-top: var(--space-2);
     }
 
     @media (--small-screen) {
-      border-top: 0.125rem solid var(--color-accent);
-      font-size: min(4.8cqw, var(--font-size-16));
-      gap: var(--space-10);
-      padding: var(--space-10) var(--space-12) var(--space-12);
+      font-size: var(--font-size-14);
+      padding-inline: var(--card-room);
+    }
+  }
+
+  .label-extra-head {
+    align-items: center;
+    gap: min(3cqw, var(--space-10));
+    grid-area: head;
+    padding-right: calc(var(--card-room) - 0.5rem);
+
+    @media (--screen-from-45) {
+      display: var(--extra-head-display, contents);
+    }
+
+    @media (--small-screen) {
+      display: flex;
+      padding-left: var(--card-room);
     }
   }
 
@@ -152,44 +153,41 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra-name {
-    display: flex;
+    color: var(--color-heading);
+    flex: 1;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    grid-area: name;
+    line-height: var(--line-height-snug);
+    white-space: nowrap;
 
     @media (--screen-from-45) {
-      align-items: center;
-      flex-direction: column;
-      text-align: center;
+      font-size: var(--extra-name-size, var(--font-size-16));
     }
 
     @media (--small-screen) {
-      flex: 1;
-      gap: var(--space-8);
-      justify-content: space-between;
+      font-size: min(5.2cqw, var(--font-size-20));
     }
   }
 
   .label-extra-price {
-    color: var(--extra-foot-color, var(--color-accent));
+    color: var(--color-accent);
     font-weight: 900;
-    white-space: nowrap;
-  }
-
-  .label-extra-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-display);
+    grid-area: price;
     line-height: var(--line-height-snug);
+    white-space: nowrap;
 
     @media (--screen-from-45) {
-      font-size: min(4.1cqw, var(--font-size-22));
+      font-size: var(--font-size-16);
     }
 
     @media (--small-screen) {
-      font-size: min(7.2cqw, var(--font-size-22));
+      font-size: min(4.8cqw, var(--font-size-18));
     }
   }
 
   .label-extra::after {
-    border: var(--extra-edge, 0.125rem solid var(--color-accent));
+    border: 0.125rem solid var(--extra-ring, transparent);
     border-radius: inherit;
     content: '';
     inset: 0;
@@ -197,26 +195,24 @@ const extra = await activeLabelExtra();
     position: absolute;
   }
 
-  .label-extra:active {
+  .label-extra:active:not(:has(:checked)) {
     --extra-box-background: var(--color-surface-rose);
   }
 
   .label-extra:has(:checked) {
-    --extra-box-border: var(--color-surface);
-    --extra-box-color: var(--color-accent);
+    --extra-box-background: var(--color-accent);
     --extra-check-offset: 0;
-    --extra-foot-background: var(--color-accent);
-    --extra-foot-color: var(--color-surface);
+    --extra-ring: var(--color-accent);
   }
 
   .label-extra:has(:focus-visible) {
     outline: 0.1875rem solid var(--color-accent);
-    outline-offset: var(--extra-outline-offset, 0.1875rem);
+    outline-offset: -0.1875rem;
   }
 
   .label-extra:hover:not(:has(:checked)) {
     @media (hover: hover) {
-      --extra-foot-background: var(--color-surface-rose);
+      --extra-ring: var(--color-border-accent-soft);
     }
   }
 </style>
