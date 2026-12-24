@@ -13,6 +13,7 @@ const titleId = `${id}-title`;
   data-part="overlay"
   data-picture={isPicture ? '' : undefined}
   id={id}
+  tabindex="-1"
 >
   <div class="overlay-body" data-part="overlay-body">
     <div class="overlay-head">
@@ -69,6 +70,10 @@ const titleId = `${id}-title`;
 
   .overlay::backdrop {
     background: var(--color-overlay-backdrop);
+  }
+
+  .overlay:focus {
+    outline: none;
   }
 
   .overlay[data-closing],

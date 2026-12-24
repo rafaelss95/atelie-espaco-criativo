@@ -56,6 +56,25 @@ for (const { name, slug } of labels) {
   }
 }
 
+for (const viewport of [desktopViewport, phoneViewport]) {
+  test(`the picture opens with no outline and Tab shows a whole one at ${String(viewport.width)} pixels @safari`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/etiquetas/kit-basico');
+    await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
+    await page.getByRole('button', { description: copy.text.enlargePictureLabel }).press('Enter');
+    const overlay = page.getByRole('dialog');
+    const close = overlay.getByRole('button', { name: copy.text.closeButton });
+    await expect(overlay).toBeFocused();
+    await expect(overlay).toHaveCSS('outline-style', 'none');
+    await expect(close).toHaveCSS('outline-style', 'none');
+    await close.focus();
+    await expect(close).toHaveCSS('outline-style', 'solid');
+    expect(await close.evaluate(outlineReach)).toBeLessThanOrEqual(0);
+  });
+}
+
 test('a heart beats in the place of a picture that is still loading', async ({ page }) => {
   const allow = await holdPictures(page);
   await page.goto('/etiquetas/kit-maternal', { waitUntil: 'domcontentloaded' });
@@ -104,4 +123,9 @@ async function holdPictures(page: Page): Promise<() => void> {
   return () => {
     resolve(true);
   };
+}
+
+function outlineReach(element: Element): number {
+  const { outlineOffset, outlineWidth } = getComputedStyle(element);
+  return Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
 }

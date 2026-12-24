@@ -38,6 +38,7 @@ function startOverlay(
   };
   const open = (): void => {
     overlay.showModal();
+    overlay.focus();
   };
   overlay.addEventListener('cancel', closeFromKeyboard, { signal });
   overlay.addEventListener('click', closeFromOutside, { signal });

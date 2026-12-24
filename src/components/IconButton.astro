@@ -47,6 +47,10 @@ const { ariaLabel, dataPart, tooltip } = Astro.props as IconButtonProperties;
     color: var(--color-accent);
   }
 
+  .icon-button:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+
   .icon-button:hover {
     @media (hover: hover) {
       color: var(--color-accent);
