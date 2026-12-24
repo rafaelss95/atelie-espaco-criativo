@@ -107,6 +107,7 @@
   --label-columns: minmax(0, 1fr);
   --label-copy-position: end;
   --label-description-display: none;
+  --label-name-height: 3.25rem;
   --label-picture-ratio: 1 / 1.05;
   --label-picture-scale: 1;
   --label-rows: auto minmax(0, 1fr);

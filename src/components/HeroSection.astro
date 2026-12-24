@@ -91,7 +91,7 @@ const kits = schoolLabels.filter(
     }
 
     @media (--small-screen) {
-      height: 8.25rem;
+      height: 5.75rem;
     }
   }
 
@@ -133,9 +133,12 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-field {
-    padding: var(--space-8) 0 0;
     position: relative;
     z-index: var(--layer-raised);
+
+    @media (--screen-from-45) {
+      padding: var(--space-8) 0 0;
+    }
   }
 
   .hero-section-kit {
@@ -157,9 +160,16 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-kits {
-    --label-picture-ratio: 1 / 0.86;
     overflow: clip;
     touch-action: pan-y pinch-zoom;
+
+    @media (--screen-from-45) {
+      --label-picture-ratio: 1 / 0.86;
+    }
+
+    @media (--small-screen) {
+      --label-picture-ratio: 1 / 0.78;
+    }
   }
 
   .hero-section-kits:focus-visible {
@@ -170,7 +180,6 @@ const kits = schoolLabels.filter(
     --kit-width: min(17.5vw, 12.875rem);
     left: calc(-1 * var(--main-gutter));
     overflow: hidden;
-    padding: var(--space-16) 0 0;
     position: relative;
 
     @media (--screen-45-to-60) {
@@ -178,6 +187,7 @@ const kits = schoolLabels.filter(
     }
 
     @media (--screen-from-45) {
+      padding: var(--space-16) 0 0;
       width: calc(
         100% + var(--main-gutter) + max(var(--main-gutter), var(--space-68))
       );
@@ -189,7 +199,9 @@ const kits = schoolLabels.filter(
     }
 
     @media (--small-screen) {
-      --child-height: 12rem;
+      --child-height: 10.5rem;
+      --label-name-height: 2.5rem;
+      padding: var(--space-4) 0 0;
       width: calc(100% + 2 * var(--main-gutter));
     }
   }
@@ -234,15 +246,16 @@ const kits = schoolLabels.filter(
 
   .hero-section-track {
     display: flex;
-    padding: var(--space-14) var(--space-20) var(--space-10);
 
     @media (--screen-from-45) {
       gap: var(--space-18);
       justify-content: center;
+      padding: var(--space-14) var(--space-20) var(--space-10);
     }
 
     @media (--small-screen) {
       gap: var(--space-12);
+      padding: var(--space-6) var(--space-20) var(--space-10);
       will-change: transform;
     }
   }

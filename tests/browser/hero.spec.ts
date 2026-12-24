@@ -20,6 +20,10 @@ const cornerViewports = [
   { height: 900, width: 1440 },
   { height: 900, width: 1920 },
 ];
+const shortPhones = [
+  { height: 664, width: 320 },
+  { height: 664, width: 390 },
+];
 const swipes = [
   { direction: 1, name: 'forward' },
   { direction: -1, name: 'backward' },
@@ -63,6 +67,17 @@ test('the kits stay in one row on a phone, with a piece of the next one in sight
   expect(second.x).toBeGreaterThan(first.x);
   expect(second.x).toBeLessThan(screen.width);
 });
+
+for (const viewport of shortPhones) {
+  test(`the first screen of a short phone shows whole prices at ${String(viewport.width)} pixels @safari`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const kit = kitCarousel(page).getByRole('link', { name: 'Kit Maternal' });
+    await expect(kit.locator('[data-part="label-price"]')).toBeInViewport({ ratio: 1 });
+  });
+}
 
 for (const { direction, name } of swipes) {
   test(`the kits never end when they pass ${name}`, async ({ page }) => {
