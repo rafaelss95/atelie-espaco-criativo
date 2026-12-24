@@ -69,10 +69,12 @@ const { mark, measure, price, title, use } = details;
     color: var(--color-text-muted);
     font-size: var(--font-size-13);
     font-weight: 600;
+    padding: 0 var(--face-room);
   }
 
   .choice-face-title {
     font-size: min(3.5vw, var(--font-size-15));
+    padding: 0 var(--face-room);
   }
 
   .choice-face-use {
@@ -86,9 +88,5 @@ const { mark, measure, price, title, use } = details;
     @media (--small-screen) {
       white-space: pre-line;
     }
-  }
-
-  .choice-face > :not(.choice-face-use) {
-    padding: 0 var(--face-room);
   }
 </style>

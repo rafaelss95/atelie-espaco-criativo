@@ -56,13 +56,18 @@ test('the squares of the page run behind the text under the picture on a wide sc
 });
 
 for (const slug of ['cartela-avulsa', 'chaveiro', 'colecao-aluninhos', 'kit-basico']) {
-  test(`the name and the price of ${slug} come before its picture on a phone`, async ({ page }) => {
+  test(`the name and the price of ${slug} share the card of its picture on a phone`, async ({
+    page,
+  }) => {
     await page.setViewportSize(phoneViewport);
     await page.goto(`/etiquetas/${slug}`);
+    const contents = await boxOf(page.locator('[data-part="label-contents"]'));
     const form = await boxOf(page.locator('[data-part="label-form"]'));
     const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
     const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
-    expect(picture.y).toBeGreaterThan(summary.y + summary.height);
+    expect(contents.y).toBeCloseTo(summary.y + summary.height, 0);
+    expect(contents.width).toBeCloseTo(summary.width, 0);
+    expect(contents.width - picture.width).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
     expect(form.y).toBeGreaterThan(picture.y + picture.height);
   });
 }

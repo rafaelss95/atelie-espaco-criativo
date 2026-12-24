@@ -84,10 +84,9 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   }
 
   .school-label-detail-contents {
-    border: 0.125rem solid var(--color-border);
-    border-radius: var(--radius-18);
-
     @media (--screen-from-60) {
+      border: 0.125rem solid var(--color-border);
+      border-radius: var(--radius-18);
       display: flex;
       flex-direction: column;
       position: relative;
@@ -95,6 +94,9 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
     @media (--screen-up-to-60) {
       background: var(--color-surface);
+      border: solid var(--color-border);
+      border-radius: 0 0 var(--radius-18) var(--radius-18);
+      border-width: 0 0.125rem 0.125rem;
       grid-area: contents;
       overflow: hidden;
     }
@@ -128,7 +130,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
     @media (--screen-up-to-60) {
       grid-template:
-        'summary' auto '.' var(--space-14) 'contents' auto '.' var(--space-14)
+        'summary' auto
+        'contents' auto '.' var(--space-14)
         'facts' auto 'form' auto / minmax(0, 1fr);
     }
   }
