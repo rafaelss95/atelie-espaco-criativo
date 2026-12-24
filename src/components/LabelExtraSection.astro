@@ -25,18 +25,19 @@ const pictures = [
     <div class="label-extra-section-body" data-part="label-extra-call">
       <div class="label-extra-section-pictures">
         {pictures.map(({ alt, picture, side }) => (
-          <Picture
-            alt={alt}
-            class="label-extra-section-picture"
-            data-side={side}
-            decoding="sync"
-            fallbackFormat="webp"
-            formats={['avif']}
-            quality={60}
-            sizes="(width > 60rem) 17rem, 14rem"
-            src={picture}
-            widths={[220, 420, 540]}
-          />
+          <div class="label-extra-section-frame" data-side={side}>
+            <Picture
+              alt={alt}
+              class="label-extra-section-picture"
+              decoding="sync"
+              fallbackFormat="webp"
+              formats={['avif']}
+              quality={60}
+              sizes="(width > 60rem) 17rem, 14rem"
+              src={picture}
+              widths={[220, 420, 540]}
+            />
+          </div>
         ))}
       </div>
       <div class="label-extra-section-copy">
@@ -97,6 +98,35 @@ const pictures = [
     gap: var(--space-14);
   }
 
+  .label-extra-section-frame {
+    @media (--screen-up-to-60) {
+      position: absolute;
+      width: 79%;
+    }
+  }
+
+  .label-extra-section-frame[data-side='left'] {
+    rotate: -4deg;
+
+    @media (--screen-up-to-60) {
+      left: 1.5%;
+      top: 3%;
+    }
+  }
+
+  .label-extra-section-frame[data-side='right'] {
+    rotate: 4deg;
+
+    @media (--screen-from-60) {
+      order: 1;
+    }
+
+    @media (--screen-up-to-60) {
+      bottom: 3%;
+      right: 1.5%;
+    }
+  }
+
   .label-extra-section-intro {
     line-height: var(--line-height-normal);
     text-wrap: balance;
@@ -116,37 +146,7 @@ const pictures = [
     display: block;
     filter: var(--cutout-filter);
     height: auto;
-
-    @media (--screen-from-60) {
-      width: 100%;
-    }
-
-    @media (--screen-up-to-60) {
-      position: absolute;
-      width: 79%;
-    }
-  }
-
-  .label-extra-section-picture[data-side='left'] {
-    rotate: -4deg;
-
-    @media (--screen-up-to-60) {
-      left: 1.5%;
-      top: 3%;
-    }
-  }
-
-  .label-extra-section-picture[data-side='right'] {
-    rotate: 4deg;
-
-    @media (--screen-from-60) {
-      order: 1;
-    }
-
-    @media (--screen-up-to-60) {
-      bottom: 3%;
-      right: 1.5%;
-    }
+    width: 100%;
   }
 
   .label-extra-section-pictures {
