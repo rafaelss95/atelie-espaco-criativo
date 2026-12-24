@@ -1,10 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf, screenOf } from '#tests/browser/helpers/boxes';
+import { boxOf, centerOf, screenOf } from '#tests/browser/helpers/boxes';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
+const CENTER_TOLERANCE_IN_PIXELS = 1;
 const KIT_PATH = '/etiquetas/kit-basico';
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
 const THEME_NAME = 'Capivara';
@@ -26,6 +27,35 @@ test('the order fills the whole foot of a phone @safari', async ({ page }) => {
   expect(box.x).toBe(0);
   expect(box.width).toBe(screen.width);
   expect(box.y + box.height).toBe(screen.height);
+});
+
+test('the bar rounds its corners at the top @safari', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(KIT_PATH);
+  await expect(barOf(page)).not.toHaveCSS('border-top-left-radius', '0px');
+  await expect(barOf(page)).not.toHaveCSS('border-top-right-radius', '0px');
+});
+
+test('the label and the price share the middle of the bar @safari', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(KIT_PATH);
+  const bar = barOf(page);
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  const middle = centerOf(await boxOf(bar)).left;
+  const label = centerOf(await boxOf(labelOf(bar))).left;
+  const price = centerOf(await boxOf(bar.locator('[data-part="chosen-price"]'))).left;
+  expect(Math.abs(label - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
+  expect(Math.abs(price - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
+});
+
+test('the icon of the bar stays on the line of its label @safari', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(KIT_PATH);
+  const bar = barOf(page);
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  const icon = centerOf(await boxOf(bar.locator('svg'))).top;
+  const label = centerOf(await boxOf(labelOf(bar))).top;
+  expect(Math.abs(icon - label)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
 });
 
 test('the bar orders on WhatsApp what the shopper chose', async ({ page }) => {
@@ -64,4 +94,8 @@ test('a wide screen has no bar', async ({ page }) => {
 
 function barOf(page: Page): Locator {
   return page.locator('[data-part="order-bar"]');
+}
+
+function labelOf(bar: Locator): Locator {
+  return bar.getByText(copy.text.orderOnWhatsAppLabel);
 }

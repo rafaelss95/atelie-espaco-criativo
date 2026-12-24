@@ -17,24 +17,26 @@ const { label } = Astro.props as Properties;
   rel="noopener"
   target="_blank"
 >
-  <WhatsAppIcon />
-  <span class="order-bar-copy">
-    <span class="order-bar-title">{copy.text.orderOnWhatsAppLabel}</span>{' '}
-    <span class="order-bar-price" data-part="chosen-price">
-      {firstPrice(label)}
-    </span>
+  <span class="order-bar-title">
+    <WhatsAppIcon />
+    {copy.text.orderOnWhatsAppLabel}
+  </span>{' '}
+  <span class="order-bar-price" data-part="chosen-price">
+    {firstPrice(label)}
   </span>
 </a>
 <style>
   .order-bar {
     align-items: center;
     background: var(--order-bar-background, var(--color-whatsapp));
+    border-radius: var(--radius-20) var(--radius-20) 0 0;
     bottom: 0;
     box-shadow: 0 -0.5rem 1.5rem -0.75rem rgb(71 37 49 / 25%);
     color: var(--color-fixed-white);
-    gap: var(--space-12);
+    flex-direction: column;
     justify-content: center;
     left: 0;
+    line-height: var(--line-height-snug);
     min-height: 4rem;
     padding: var(--space-10) var(--space-20)
       calc(var(--space-10) + env(safe-area-inset-bottom));
@@ -58,20 +60,17 @@ const { label } = Astro.props as Properties;
     }
   }
 
-  .order-bar-copy {
-    display: grid;
-    justify-items: center;
-    line-height: var(--line-height-snug);
-  }
-
   .order-bar-price {
     font-size: var(--font-size-14);
     font-weight: 700;
   }
 
   .order-bar-title {
+    align-items: center;
+    display: flex;
     font-size: var(--font-size-17);
     font-weight: 800;
+    gap: var(--space-8);
   }
 
   .order-bar:active {
