@@ -1,36 +1,25 @@
 ---
 import type { ButtonKind } from '#source/button';
-import type { FloatingSide } from '#source/floating-side';
 
 type FloatingButtonProperties = {
   ariaLabel?: string;
   dataKind: ButtonKind;
-  dataOrder?: string;
   dataPart?: string;
   hidden?: boolean;
-  href?: string;
   label: string;
-  side: FloatingSide;
 };
 
-const { ariaLabel, dataKind, dataOrder, dataPart, hidden, href, label, side } =
+const { ariaLabel, dataKind, dataPart, hidden, label } =
   Astro.props as FloatingButtonProperties;
-const isLink = href != null;
-const Tag = isLink ? 'a' : 'button';
 ---
-<Tag
+<button
   aria-label={ariaLabel}
   class="floating-button"
   data-kind={dataKind}
   data-layout="floating"
-  data-order={dataOrder}
   data-part={dataPart}
-  data-side={side}
   hidden={hidden}
-  href={href}
-  rel={isLink ? 'noopener' : undefined}
-  target={isLink ? '_blank' : undefined}
-  type={isLink ? undefined : 'button'}
+  type="button"
 >
   <span class="floating-button-pill" data-part="floating-pill">
     <span class="floating-button-track">
@@ -42,14 +31,19 @@ const Tag = isLink ? 'a' : 'button';
       {label}
     </span>
   </span>
-</Tag>
+</button>
 <style>
   .floating-button {
+    --floating-circle: inset(
+      0 0 0 calc(100% - var(--floating-size)) round var(--radius-pill)
+    );
     --floating-gap: var(--space-8);
+    --floating-icon-rest: calc(100% - var(--floating-size));
     --floating-icon-start: calc(
       var(--floating-inset) - (var(--floating-size) - var(--floating-icon)) / 2
     );
     --floating-inset: var(--space-16);
+    --floating-label-rest: inset(0 0 0 calc(100% + var(--floating-gap)));
     align-items: center;
     background: none;
     border: 0;
@@ -60,8 +54,10 @@ const Tag = isLink ? 'a' : 'button';
     font-size: var(--font-size-14);
     font-weight: 900;
     height: var(--floating-size);
+    justify-content: flex-end;
     padding: 0;
     position: fixed;
+    right: var(--page-gutter);
     white-space: nowrap;
     z-index: var(--layer-float);
 
@@ -165,13 +161,8 @@ const Tag = isLink ? 'a' : 'button';
     --floating-shape: var(--floating-circle);
   }
 
-  .floating-button:not([data-kind='whatsapp'], [hidden]) {
+  .floating-button:not([hidden]) {
     display: flex;
-  }
-
-  .floating-button[data-away] {
-    opacity: 0;
-    visibility: hidden;
   }
 
   .floating-button[data-covered] {
@@ -187,43 +178,10 @@ const Tag = isLink ? 'a' : 'button';
     color: var(--color-text-accent-strong);
   }
 
-  .floating-button[data-kind='whatsapp'] {
-    --floating-background: var(--color-whatsapp);
-    --floating-icon: 1.25rem;
-    color: var(--color-fixed-white);
-
-    @media (--screen-from-45) {
-      display: flex;
-    }
-
-    @media (--small-screen) {
-      display: none;
-    }
-  }
-
   .floating-button[data-pressed]:not(:active) {
     @media (prefers-reduced-motion: no-preference) {
       animation: floating-button-release var(--duration-350) var(--ease-spring);
     }
-  }
-
-  .floating-button[data-side='left'] {
-    --floating-circle: inset(
-      0 calc(100% - var(--floating-size)) 0 0 round var(--radius-pill)
-    );
-    --floating-icon-rest: var(--floating-icon-start);
-    --floating-label-rest: inset(0 100% 0 0);
-    left: var(--page-gutter);
-  }
-
-  .floating-button[data-side='right'] {
-    --floating-circle: inset(
-      0 0 0 calc(100% - var(--floating-size)) round var(--radius-pill)
-    );
-    --floating-icon-rest: calc(100% - var(--floating-size));
-    --floating-label-rest: inset(0 0 0 calc(100% + var(--floating-gap)));
-    justify-content: flex-end;
-    right: var(--page-gutter);
   }
 
   .floating-button[hidden] {

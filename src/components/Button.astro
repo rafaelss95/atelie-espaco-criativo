@@ -8,6 +8,7 @@ type ButtonProperties = {
   dataPart?: string;
   href?: string;
   isAttached?: boolean;
+  isCompact?: boolean;
   rel?: string;
   shouldShineOnArrival?: boolean;
   target?: string;
@@ -20,6 +21,7 @@ const {
   dataPart,
   href,
   isAttached = false,
+  isCompact = false,
   rel,
   shouldShineOnArrival = false,
   target,
@@ -30,6 +32,7 @@ const Tag = href == null ? 'button' : 'a';
   aria-haspopup={dataOverlay == null ? undefined : 'dialog'}
   class:list={['button', { lift: !isAttached }]}
   data-attached={isAttached ? '' : undefined}
+  data-compact={isCompact ? '' : undefined}
   data-kind={dataKind}
   data-order={dataOrder}
   data-overlay={dataOverlay}
@@ -114,6 +117,12 @@ const Tag = href == null ? 'button' : 'a';
     }
   }
 
+  .button[data-compact] {
+    --button-padding: var(--space-16);
+    min-height: 2.75rem;
+    white-space: nowrap;
+  }
+
   .button[data-kind='outline'] {
     background: var(--button-background, transparent);
     border-color: currentcolor;
@@ -148,7 +157,7 @@ const Tag = href == null ? 'button' : 'a';
     color: var(--color-fixed-white);
   }
 
-  .button[data-kind='whatsapp']:not([data-attached]) {
+  .button[data-kind='whatsapp']:not([data-attached], [data-compact]) {
     box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
     min-height: 3.25rem;
   }

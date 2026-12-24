@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import type { NamedBox } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import { INSTAGRAM_URL } from '#source/shop';
+import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 import {
   boxOf,
   centerOf,
@@ -11,6 +12,7 @@ import {
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
+import { tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
   laptopViewport,
@@ -18,6 +20,7 @@ import {
   narrowPhoneViewport,
   phoneViewport,
   sizeName,
+  tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
 const CENTER_TOLERANCE_IN_PIXELS = 2;
@@ -26,6 +29,7 @@ const HOME_PATH = '/';
 const NAVIGATION_GAP_IN_PIXELS = 16;
 const NARROW_TARGET_SIZE_IN_PIXELS = 40;
 const TARGET_SIZE_IN_PIXELS = 44;
+const THEME_NAME = 'Capivara';
 const navigationLabels = [
   copy.text.aboutUsNavigationLabel,
   copy.text.faqNavigationLabel,
@@ -92,25 +96,65 @@ for (const size of [desktopViewport, ...largeDesktopViewports]) {
     }
   });
 
-  test(`the links sit in the middle of the header at ${sizeName(size)} @mouse`, async ({
+  test(`the links have the same room on both sides at ${sizeName(size)} @mouse`, async ({
     page,
   }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    const { left: middle } = centerOf(await boxOf(page.getByRole('banner')));
-    const { left: links } = centerOf(await boxOf(mainNavigation(page)));
-    expect(Math.abs(links - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
+    const logo = await boxOf(brandLogo(page));
+    const links = await boxOf(mainNavigation(page));
+    const [firstControl] = headerControls(page);
+    const controls = await boxOf(firstControl);
+    const roomBefore = links.x - logo.x - logo.width;
+    const roomAfter = controls.x - links.x - links.width;
+    expect(Math.abs(roomBefore - roomAfter)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
   });
 }
 
-for (const size of [narrowPhoneViewport, phoneViewport, ...largeDesktopViewports]) {
+for (const size of [narrowPhoneViewport, phoneViewport]) {
   test(`the header starts and ends with the page at ${sizeName(size)}`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
     const lastIcon = headerLink(page, copy.text.whatsappWord).locator('svg');
     await expectAsWideAsPage(brandLogo(page), lastIcon);
   });
+
+  test(`the header orders with an icon at ${sizeName(size)}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await expect(headerLink(page, copy.text.whatsappWord)).toHaveText('');
+  });
 }
+
+for (const size of largeDesktopViewports) {
+  test(`the header starts and ends with the page at ${sizeName(size)}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await expectAsWideAsPage(brandLogo(page), headerLink(page, copy.text.whatsappWord));
+  });
+}
+
+for (const size of [tabletViewport, laptopViewport, desktopViewport]) {
+  test(`the header orders with a green button at ${sizeName(size)}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const order = headerLink(page, copy.text.whatsappWord);
+    await expect(order.getByText(copy.text.orderLabel)).toBeVisible();
+    await expect(order.locator('svg')).toBeVisible();
+    await expect(order).toHaveAttribute('href', whatsappSiteOrderHref());
+    await expect(order).toHaveCSS('background-color', await tokenColor(page, '--color-whatsapp'));
+  });
+}
+
+test('the button of the header orders what the shopper chose @mouse', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto('/etiquetas/kit-basico');
+  await page.getByRole('textbox', { name: copy.text.schoolLabelThemeLabel }).fill(THEME_NAME);
+  await expect(headerLink(page, copy.text.whatsappWord)).toHaveAttribute(
+    'href',
+    new RegExp(THEME_NAME, 'u'),
+  );
+});
 
 for (const size of [phoneViewport, desktopViewport]) {
   test(`Instagram opens only from its icon in the header at ${sizeName(size)}`, async ({

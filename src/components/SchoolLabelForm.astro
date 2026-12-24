@@ -3,6 +3,7 @@ import Button from '#components/Button.astro';
 import Divider from '#components/Divider.astro';
 import FloatField from '#components/FloatField.astro';
 import LabelExtra from '#components/LabelExtra.astro';
+import OrderLabel from '#components/OrderLabel.astro';
 import OrderTotal from '#components/OrderTotal.astro';
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelItems from '#components/SchoolLabelItems.astro';
@@ -137,7 +138,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         target="_blank"
       >
         <WhatsAppIcon />
-        {copy.text.orderOnWhatsAppLabel}
+        <OrderLabel />
       </Button>
     </div>
   </div>
