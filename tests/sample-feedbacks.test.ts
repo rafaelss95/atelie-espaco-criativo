@@ -18,21 +18,13 @@ test('the samples stay out of the published site and of a build without a branch
   }
 });
 
-test('a preview keeps the place and the rating of each feedback', () => {
+test('a preview keeps only the rating of each feedback', () => {
   const samples = parseSamples(JSON.stringify(sampleFeedbacks('cursor/new-look')));
   const [sample] = samples;
   expect(sample).toBeDefined();
-  expect(withSamples([feedback], samples)).toEqual([{ ...feedback, ...sample }]);
-});
-
-test('a sample without a name keeps the one of the feedback', () => {
-  const sample = { productName: 'Kit', text: 'Good.' };
-  expect(withSamples([feedback], [sample])).toEqual([{ ...feedback, ...sample }]);
-});
-
-test('a sample with a name replaces the one of the feedback', () => {
-  const sample = { name: 'Visitor', productName: 'Kit', text: 'Good.' };
-  expect(withSamples([feedback], [sample])).toEqual([{ ...feedback, ...sample }]);
+  expect(withSamples([feedback], samples)).toEqual([
+    { countryDivision: 'SE', rating: feedback.rating, ...sample },
+  ]);
 });
 
 test('reads no sample from another shape', () => {
