@@ -23,13 +23,12 @@ import '#styles/float-field.css';
 
 type ShopDocumentProperties = {
   canonical: string;
-  clientScript: boolean;
   description: string;
   robots: string;
   title: string;
 };
 
-const { canonical, clientScript, description, robots, title } =
+const { canonical, description, robots, title } =
   Astro.props as ShopDocumentProperties;
 const metrics = metricsFor(process.env);
 const beacon = visitsBeacon(metrics);
@@ -71,7 +70,7 @@ const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
     ></script>
     <script is:inline set:html={FIRST_PAINT_SCRIPT}></script>
   </head>
-  <body data-page={clientScript ? 'true' : 'false'}>
+  <body>
     <slot />
     <PageTooltip />
     {hasCookieNotice && <CookieNotice />}

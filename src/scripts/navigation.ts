@@ -1,15 +1,12 @@
 import type { Page } from '#scripts/state';
-import { findPart, partSelector, prefersReducedMotion } from '#scripts/elements';
+import { findPart, partSelector } from '#scripts/elements';
 import { isReturningHome } from '#scripts/return';
-import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
 const HASH_SIGN_PATTERN = /^#/u;
 const LONG_HASH_RETRY_IN_MILLISECONDS = 150;
 const SHORT_HASH_RETRY_IN_MILLISECONDS = 50;
 const SCROLL_ANCHOR_GAP_IN_PIXELS = 16;
 const SCROLL_SPY_SLACK_IN_PIXELS = 4;
-const SCROLL_TARGET_STORAGE_KEY = 'scroll-target';
-const START_PART = 'start';
 
 export function startNavigation({ signal }: Page): void {
   const menuToggle = findPart('menu-toggle', HTMLButtonElement);
@@ -30,11 +27,6 @@ export function startNavigation({ signal }: Page): void {
     },
     { signal },
   );
-  const pendingPart = readStored(StorageKind.SESSION, SCROLL_TARGET_STORAGE_KEY);
-  if (pendingPart != null) {
-    writeStored(StorageKind.SESSION, SCROLL_TARGET_STORAGE_KEY, null);
-    document.querySelector(partSelector(pendingPart))?.scrollIntoView();
-  }
   updateScrollSpy();
   if (!isReturningHome()) {
     requestAnimationFrame(() => {
@@ -58,7 +50,7 @@ export function startNavigation({ signal }: Page): void {
   globalThis.addEventListener('resize', updateScrollSpy, { passive: true, signal });
 }
 
-function scrollMainToPart(name: string, behavior: ScrollBehavior): boolean {
+function scrollMainToPart(name: string): boolean {
   const target = document.querySelector(partSelector(name));
   const main = document.querySelector('main');
   if (target == null || main == null || !main.contains(target)) {
@@ -70,7 +62,7 @@ function scrollMainToPart(name: string, behavior: ScrollBehavior): boolean {
     target.getBoundingClientRect().top -
     headerHeight -
     SCROLL_ANCHOR_GAP_IN_PIXELS;
-  main.scrollTo({ behavior: prefersReducedMotion() ? 'auto' : behavior, top: Math.max(0, top) });
+  main.scrollTo({ top: Math.max(0, top) });
   return true;
 }
 
@@ -83,7 +75,7 @@ function scrollToHash(signal: AbortSignal): void {
   for (const delay of [0, SHORT_HASH_RETRY_IN_MILLISECONDS, LONG_HASH_RETRY_IN_MILLISECONDS]) {
     globalThis.setTimeout(() => {
       if (!signal.aborted) {
-        scrollMainToPart(name, 'auto');
+        scrollMainToPart(name);
         updateScrollSpy();
       }
     }, delay);
@@ -93,18 +85,10 @@ function scrollToHash(signal: AbortSignal): void {
 function scrollToLinkedPart(event: MouseEvent): void {
   const link =
     event.target instanceof Element ? event.target.closest<HTMLElement>('[data-scroll]') : null;
-  const name = link?.dataset.scroll ?? '';
-  if (link == null || link.dataset.part === 'to-top' || name.length === 0) {
-    return;
+  if (link != null && scrollMainToPart(link.dataset.scroll ?? '')) {
+    event.preventDefault();
+    requestAnimationFrame(updateScrollSpy);
   }
-  const target = document.querySelector(partSelector(name));
-  if (target == null || document.querySelector('main')?.contains(target) !== true) {
-    writeStored(StorageKind.SESSION, SCROLL_TARGET_STORAGE_KEY, name);
-    return;
-  }
-  event.preventDefault();
-  scrollMainToPart(name, 'smooth');
-  requestAnimationFrame(updateScrollSpy);
 }
 
 function setMenu(isOpen: boolean): void {
@@ -134,22 +118,17 @@ function spyLinks(): HTMLAnchorElement[] {
   return [...(navigation?.querySelectorAll<HTMLAnchorElement>('a[data-scroll]') ?? [])];
 }
 
-function currentSection(header: HTMLElement | null): HTMLElement | null {
-  const marker =
-    (header?.offsetHeight ?? 0) + SCROLL_ANCHOR_GAP_IN_PIXELS + SCROLL_SPY_SLACK_IN_PIXELS;
+function currentSection(): HTMLElement | null {
+  const headerHeight = findPart('header', HTMLElement)?.offsetHeight ?? 0;
+  const marker = headerHeight + SCROLL_ANCHOR_GAP_IN_PIXELS + SCROLL_SPY_SLACK_IN_PIXELS;
   const sections = spyLinks().flatMap((link) => {
     const section = document.querySelector<HTMLElement>(partSelector(link.dataset.scroll ?? ''));
     return section == null ? [] : [section];
   });
-  const lastSection = sections.at(-1);
-  if (lastSection != null && isNearEnd()) {
-    return lastSection;
-  }
-  const reached = sections
-    .filter((section) => section.getBoundingClientRect().top <= marker)
-    .toSorted((one, other) => one.getBoundingClientRect().top - other.getBoundingClientRect().top)
-    .at(-1);
-  return reached ?? findPart(START_PART, HTMLElement);
+  const reached = isNearEnd()
+    ? sections.at(-1)
+    : sections.findLast((section) => section.getBoundingClientRect().top <= marker);
+  return reached ?? null;
 }
 
 function isNearEnd(): boolean {
@@ -159,10 +138,9 @@ function isNearEnd(): boolean {
 }
 
 function updateScrollSpy(): void {
-  const header = findPart('header', HTMLElement);
-  const currentPart = currentSection(header)?.dataset.part;
+  const currentPart = currentSection()?.dataset.part;
   for (const link of spyLinks()) {
-    const isActive = currentPart != null && link.dataset.scroll === currentPart;
+    const isActive = link.dataset.scroll === currentPart;
     link.toggleAttribute('data-active', isActive);
     if (isActive) {
       link.setAttribute('aria-current', 'true');
@@ -170,6 +148,4 @@ function updateScrollSpy(): void {
       link.removeAttribute('aria-current');
     }
   }
-  const brand = header == null ? null : findPart('brand', HTMLAnchorElement, header);
-  brand?.toggleAttribute('data-active', currentPart === START_PART);
 }

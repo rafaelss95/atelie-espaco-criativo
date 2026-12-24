@@ -18,17 +18,17 @@ export function startMetrics({ signal }: Page): void {
   if (notice == null) {
     return;
   }
-  const options = metricsOptions(notice);
+  const recorder = recorderOptions(notice);
   const label = findPart('label-detail', HTMLElement)?.dataset.slug ?? null;
   const applySaved = (): void => {
     const choice = savedChoice();
-    applyChoice(options, choice);
+    applyChoice(recorder, choice);
     notice.hidden = choice != null;
   };
   const choose = (choice: CookieChoice): void => {
     writeStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY, choice);
     notice.hidden = true;
-    applyChoice(options, choice);
+    applyChoice(recorder, choice);
   };
   applySaved();
   onPress('cookie-accept', signal, () => {
@@ -41,10 +41,10 @@ export function startMetrics({ signal }: Page): void {
     notice.hidden = false;
   });
   watchAnswer(applySaved, signal);
-  watchClicks(options, label, signal);
+  watchClicks(recorder, label, signal);
 }
 
-function applyChoice({ recorder }: MetricsOptions, choice: CookieChoice | null): void {
+function applyChoice(recorder: RecorderOptions | null, choice: CookieChoice | null): void {
   if (choice === CookieChoice.ACCEPTED && recorder != null) {
     startVisitRecorder(recorder);
   } else if (choice === CookieChoice.REFUSED) {
@@ -56,10 +56,10 @@ function clickLocation(link: Element): string {
   return link.closest<HTMLElement>('[data-part]')?.dataset.part ?? OTHER_LOCATION;
 }
 
-function metricsOptions({ dataset }: HTMLElement): MetricsOptions {
+function recorderOptions({ dataset }: HTMLElement): RecorderOptions | null {
   const { recorderHost, recorderKey } = dataset;
   const hasRecorder = recorderHost != null && recorderKey != null;
-  return { recorder: hasRecorder ? { host: recorderHost, key: recorderKey } : null };
+  return hasRecorder ? { host: recorderHost, key: recorderKey } : null;
 }
 
 function onPress(part: string, signal: AbortSignal, press: () => void): void {
@@ -92,7 +92,7 @@ function watchAnswer(applySaved: () => void, signal: AbortSignal): void {
 }
 
 function watchClicks(
-  { recorder }: MetricsOptions,
+  recorder: RecorderOptions | null,
   label: string | null,
   signal: AbortSignal,
 ): void {
@@ -117,5 +117,3 @@ function watchClicks(
     { capture: true, signal },
   );
 }
-
-type MetricsOptions = { recorder: RecorderOptions | null };
