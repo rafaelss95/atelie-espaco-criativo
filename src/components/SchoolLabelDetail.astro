@@ -1,6 +1,7 @@
 ---
 import BackLink from '#components/BackLink.astro';
 import EnlargeLabelPicture from '#components/EnlargeLabelPicture.astro';
+import OrderBar from '#components/OrderBar.astro';
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
 import SchoolLabelItems from '#components/SchoolLabelItems.astro';
@@ -68,6 +69,7 @@ const isPlain = label.itemsHeading == null;
       <SchoolLabelForm label={label} />
     </div>
   </div>
+  <OrderBar label={label} />
 </section>
 <style>
   .school-label-detail {

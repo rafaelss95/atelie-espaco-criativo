@@ -1,0 +1,78 @@
+---
+import Button from '#components/Button.astro';
+import Price from '#components/Price.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { ButtonKind } from '#source/button';
+import { copy } from '#source/copy';
+import { firstPrice } from '#source/school-label-price';
+
+type Properties = { label: SchoolLabel };
+
+const { label } = Astro.props as Properties;
+---
+<div class="order-bar" data-part="order-bar">
+  <p class="order-bar-copy">
+    <span class="order-bar-name">{label.name}</span>
+    <strong class="order-bar-price">
+      <Price amount={firstPrice(label)} part="chosen-price" />
+    </strong>
+  </p>
+  <Button dataKind={ButtonKind.WHATSAPP} dataPart="order-bar-button">
+    {copy.text.orderBarLabel}
+  </Button>
+</div>
+<style>
+  .order-bar {
+    align-items: center;
+    background: var(--color-surface);
+    border-top: 0.0625rem solid var(--color-border);
+    bottom: 0;
+    box-shadow: 0 -0.375rem 1.125rem rgb(71 37 49 / 8%);
+    gap: var(--space-12);
+    grid-template-columns: minmax(0, 1fr) max-content;
+    left: 0;
+    padding: var(--space-8) var(--space-16)
+      calc(var(--space-8) + env(safe-area-inset-bottom));
+    position: fixed;
+    right: 0;
+    z-index: var(--layer-footer);
+
+    @media (--screen-from-45) {
+      display: none;
+    }
+
+    @media (--small-screen) {
+      display: grid;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        translate var(--duration-450) var(--ease-spring),
+        visibility var(--duration-450) ease;
+    }
+  }
+
+  .order-bar-copy {
+    display: grid;
+    gap: var(--space-2);
+    line-height: var(--line-height-snug);
+    min-width: 0;
+  }
+
+  .order-bar-name {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 700;
+  }
+
+  .order-bar-price {
+    font-size: var(--font-size-22);
+    font-weight: 900;
+    line-height: var(--line-height-flat);
+  }
+
+  .order-bar:not([data-in]) {
+    translate: 0 110%;
+    visibility: hidden;
+  }
+</style>

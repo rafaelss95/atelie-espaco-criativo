@@ -15,7 +15,7 @@ type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
 ---
-<form class="school-label-form" data-part="label-form">
+<form class="school-label-form" data-part="label-form" tabindex="-1">
   {!hasPricedChoice(label.options) && (
     <input name="label-price" type="hidden" value={schoolLabelPrice(label)} />
   )}
@@ -162,5 +162,9 @@ const { label } = Astro.props as Properties;
       flex: 1;
       max-height: 8rem;
     }
+  }
+
+  .school-label-form:focus {
+    outline: none;
   }
 </style>

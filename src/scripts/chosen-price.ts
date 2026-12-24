@@ -1,5 +1,5 @@
 import type { Page } from '#scripts/state';
-import { findPart } from '#scripts/elements';
+import { findPart, findParts } from '#scripts/elements';
 
 export function startChosenPrice({ signal }: Page): void {
   const form = findPart('label-form', HTMLFormElement);
@@ -18,8 +18,7 @@ export function startChosenPrice({ signal }: Page): void {
 }
 
 function showPrice(part: string, text: string): void {
-  const element = findPart(part, HTMLElement);
-  if (element != null) {
+  for (const element of findParts(part, HTMLElement)) {
     element.textContent = text;
   }
 }

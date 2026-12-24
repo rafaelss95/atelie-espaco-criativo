@@ -10,6 +10,7 @@ import { startFloats } from '#scripts/floats';
 import { startKitCarousel } from '#scripts/kit-carousel';
 import { startMetrics } from '#scripts/metrics';
 import { startNavigation } from '#scripts/navigation';
+import { startOrderBar } from '#scripts/order-bar';
 import { startOrderLinks } from '#scripts/order-text';
 import { startOverlays } from '#scripts/overlays';
 import { startProcess } from '#scripts/process';
@@ -58,6 +59,7 @@ function startPage(signal: AbortSignal): void {
     startReveal,
     startChildren,
     startProcess,
+    startOrderBar,
     startOrderLinks,
     startChosenPrice,
     startFloatingChat,
