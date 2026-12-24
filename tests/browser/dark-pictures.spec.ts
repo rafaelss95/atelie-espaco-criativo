@@ -6,9 +6,7 @@ const looks = [
   { colorScheme: 'light', filter: 'none' },
 ] as const;
 
-test('the pictures rest the eyes in the dark and the enlarged one keeps its colors', async ({
-  page,
-}) => {
+test('the pictures rest the eyes in the dark, on the page and enlarged', async ({ page }) => {
   const zoom = page.getByRole('button', { description: copy.text.enlargePictureLabel });
   const picture = zoom.locator('[data-part="school-label-picture"]');
   const enlarged = page.getByRole('dialog').locator('[data-part="school-label-picture"]');
@@ -18,6 +16,6 @@ test('the pictures rest the eyes in the dark and the enlarged one keeps its colo
     await expect(picture).toHaveCSS('filter', filter);
     await zoom.click();
     await expect(enlarged).toBeVisible();
-    await expect(enlarged).toHaveCSS('filter', 'none');
+    await expect(enlarged).toHaveCSS('filter', filter);
   }
 });
