@@ -3,11 +3,13 @@ import {
   gripOf,
   isAlmostWhole,
   pinchedView,
+  resizedView,
   viewAround,
   viewInside,
   wholeView,
 } from '#source/desk-view';
 
+const GROWTH = 1.5;
 const HALF = 0.5;
 const middleOfTwo = { left: 200, top: 170 };
 const size = { height: 416, shownHeight: 320, width: 400 };
@@ -78,6 +80,14 @@ test('fingers that close stop at the whole picture', () => {
   expect(view.zoom).toBe(1);
   expect(isAlmostWhole(view)).toBe(true);
   expect(isAlmostWhole(near)).toBe(false);
+});
+
+test('a view keeps its place when the picture grows', () => {
+  expect(resizedView({ left: -200, top: -150, zoom: 2 }, GROWTH)).toEqual({
+    left: -300,
+    top: -225,
+    zoom: 2,
+  });
 });
 
 test('a picture shorter than its frame stays at the top', () => {
