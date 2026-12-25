@@ -80,6 +80,8 @@ On a wide screen the page of a kit or of a sheet shows its picture and its whole
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
+On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen the box stands alone at the right or beside the price.
+
 On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
 
 A scene that tells a story starts over each time the visitor comes back to it. That covers the talk of the labels, the children of the questions, the steps of the order, and the capybara that writes. It goes back to the start only when no part of it is on the screen, so nothing changes in sight.
@@ -99,6 +101,8 @@ On the home page, the words that say what a label is for take two lines on every
 On a phone held upright, the title and the photo of the story card stay still while its words slide over them. The arm and the hand of the owner show whole, inside the card and above the words. On any other screen the photo stands apart from the words.
 
 On a card, the words before the new price stand on its line, below the former price.
+
+On a wide screen the words of the delivery stand beside the name of the total. On the line of the price they read as the price of the delivery.
 
 The strike of a former price runs behind its digits, in a color that keeps them readable in both themes.
 

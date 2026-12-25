@@ -89,7 +89,10 @@ const extra = await activeLabelExtra();
     }
 
     @media (--small-screen) {
-      grid-template: 'head' auto 'detail' auto 'pictures' auto / minmax(0, 1fr);
+      grid-template:
+        '. name . box .' auto '. detail . price .' auto
+        'pictures pictures pictures pictures pictures' auto / var(--card-room)
+        minmax(0, 1fr) var(--space-12) auto var(--card-room);
       padding-top: var(--space-12);
       row-gap: var(--space-4);
     }
@@ -97,7 +100,6 @@ const extra = await activeLabelExtra();
 
   .label-extra-box {
     align-items: center;
-    align-self: center;
     background: var(--extra-box-background, var(--color-surface));
     border: 0.125rem solid var(--color-accent);
     border-radius: var(--radius-8);
@@ -107,6 +109,7 @@ const extra = await activeLabelExtra();
     grid-area: box;
     height: 1.625rem;
     justify-content: center;
+    place-self: center end;
     stroke-dasharray: 18;
     stroke-dashoffset: var(--extra-check-offset, 18);
     width: 1.625rem;
@@ -135,24 +138,15 @@ const extra = await activeLabelExtra();
 
     @media (--small-screen) {
       font-size: var(--font-size-14);
-      padding-inline: var(--card-room);
     }
   }
 
   .label-extra-head {
     align-items: center;
+    display: var(--extra-head-display, contents);
     gap: min(3cqw, var(--space-10));
     grid-area: head;
     padding-right: calc(var(--card-room) - 0.5rem);
-
-    @media (--screen-from-45) {
-      display: var(--extra-head-display, contents);
-    }
-
-    @media (--small-screen) {
-      display: flex;
-      padding-left: var(--card-room);
-    }
   }
 
   .label-extra-input {
@@ -177,6 +171,7 @@ const extra = await activeLabelExtra();
     }
 
     @media (--small-screen) {
+      align-self: center;
       font-size: min(5.2cqw, var(--font-size-20));
     }
   }
@@ -184,32 +179,27 @@ const extra = await activeLabelExtra();
   .label-extra-offer {
     align-items: center;
     column-gap: min(3cqw, var(--space-10));
+    display: var(--extra-head-display, contents);
     flex: 1;
     flex-wrap: wrap;
     justify-content: space-between;
-
-    @media (--screen-from-45) {
-      display: var(--extra-head-display, contents);
-    }
-
-    @media (--small-screen) {
-      display: flex;
-    }
   }
 
   .label-extra-price {
     color: var(--extra-price-color, var(--color-accent));
     font-weight: 900;
     grid-area: price;
-    line-height: var(--line-height-snug);
     white-space: nowrap;
 
     @media (--screen-from-45) {
       font-size: var(--font-size-16);
+      line-height: var(--line-height-snug);
     }
 
     @media (--small-screen) {
       font-size: min(4.8cqw, var(--font-size-18));
+      justify-self: end;
+      line-height: var(--line-height-cozy);
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {

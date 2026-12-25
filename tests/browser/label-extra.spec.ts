@@ -189,22 +189,38 @@ test('the extra says its name, its price, and what it is', async ({ page }) => {
 });
 
 for (const viewport of [phoneViewport, narrowPhoneViewport]) {
-  test(`the name, the price, and the box of the extra share one line at ${String(
+  test(`the price of the extra stands below its box, in line with the total, at ${String(
     viewport.width,
   )} pixels @safari @no-tablet`, async ({ page }) => {
     const extra = await openExtra(page, viewport);
-    const card = await boxOf(extra);
     const name = await boxOf(extra.getByText(copy.text.labelExtraAdd));
+    const detail = await boxOf(extra.getByText(copy.text.labelExtraDetail));
     const price = await boxOf(extra.getByText(labelExtraPrice('R$ 28,00')));
     const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
-    expect(name.x + name.width).toBeLessThan(price.x);
-    expect(price.x + price.width).toBeLessThan(box.x);
-    expect(box.x + box.width).toBeLessThan(card.x + card.width);
-    for (const part of [name, price]) {
-      expect(Math.abs(centerOf(part).top - centerOf(box).top)).toBeLessThan(MIDDLE_IN_PIXELS);
+    const total = await boxOf(totalOf(page));
+    expect(price.y).toBeGreaterThanOrEqual(box.y + box.height);
+    expect(Math.abs(centerOf(name).top - centerOf(box).top)).toBeLessThan(MIDDLE_IN_PIXELS);
+    expect(name.x + name.width).toBeLessThan(box.x);
+    expect(detail.x + detail.width).toBeLessThan(price.x);
+    for (const part of [box, price]) {
+      expect(part.x + part.width).toBeCloseTo(total.x + total.width, 0);
     }
   });
 }
+
+test('the name, the price, and the box of the extra share one line on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  const extra = await openExtra(page, desktopViewport);
+  const name = await boxOf(extra.getByText(copy.text.labelExtraAdd));
+  const price = await boxOf(extra.getByText(labelExtraPrice('R$ 28,00')));
+  const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
+  expect(name.x + name.width).toBeLessThan(price.x);
+  expect(price.x + price.width).toBeLessThan(box.x);
+  for (const part of [name, price]) {
+    expect(Math.abs(centerOf(part).top - centerOf(box).top)).toBeLessThan(MIDDLE_IN_PIXELS);
+  }
+});
 
 for (const viewport of [tabletViewport, phoneViewport]) {
   test(`the extra crosses the card of the item above the total at ${String(viewport.width)} pixels @no-tablet`, async ({
