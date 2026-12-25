@@ -12,11 +12,8 @@ export function startCapybara(page: Page): void {
   if (stage == null || capybara == null) {
     return;
   }
+  const arrival = arrive(capybara);
   const figure = new CapybaraFigure(capybara);
-  const pictures = [...capybara.querySelectorAll('img')];
-  const arrival = Promise.allSettled(pictures.map((picture) => picture.decode()));
-  capybara.toggleAttribute('data-waiting', true);
-  void arrival.then(() => capybara.toggleAttribute('data-waiting', false));
   whileMotionIsWelcome(page, (signal) => {
     const names = findParts('written-name', HTMLElement, stage).map(
       (root) => new NameLine({ capybara, root, stage }),
@@ -25,27 +22,16 @@ export function startCapybara(page: Page): void {
     if (first == null) {
       return;
     }
-    const wait = (): void => {
-      for (const name of names) {
-        name.hide();
-      }
-      figure.draw(startPose(first));
-    };
-    wait();
     signal.addEventListener('abort', () => {
-      figure.settle();
-      for (const name of names) {
-        name.settle();
-        name.hide();
-      }
-      first.show();
+      settle(figure, names);
     });
+    wait(figure, names, first);
     playEachVisit({
       cue: stage,
       play: (visit) => {
         visit.addEventListener('abort', () => {
           if (!signal.aborted) {
-            wait();
+            wait(figure, names, first);
           }
         });
         void whileSceneLasts(visit, async () => {
@@ -58,4 +44,30 @@ export function startCapybara(page: Page): void {
       stage,
     });
   });
+}
+
+async function arrive(capybara: HTMLElement): Promise<void> {
+  capybara.toggleAttribute('data-waiting', true);
+  const pictures = [...capybara.querySelectorAll('img')];
+  await Promise.allSettled(pictures.map((picture) => picture.decode()));
+  capybara.toggleAttribute('data-waiting', false);
+}
+
+function settle(figure: CapybaraFigure, names: ReadonlyArray<NameLine>): void {
+  figure.settle();
+  for (const [index, name] of names.entries()) {
+    name.settle();
+    if (index === 0) {
+      name.show();
+    } else {
+      name.hide();
+    }
+  }
+}
+
+function wait(figure: CapybaraFigure, names: ReadonlyArray<NameLine>, first: NameLine): void {
+  figure.draw(startPose(first));
+  for (const name of names) {
+    name.hide();
+  }
 }
