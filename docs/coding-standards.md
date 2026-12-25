@@ -84,9 +84,11 @@ On a wide screen the top of the home page fits the first screen, down to the pro
 
 The picture and the order of an item share one card on every screen, with a line between them. Only that card has an outline, corners, and a background, and neither part moves under the mouse. The extra and the order button cover the lines around them, so their edges meet with no line in between.
 
+The link to the desk stands right below the picture of every item, in the middle, on every screen. The titles of the choices have no link beside them.
+
 On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
 
-Every item has the same top. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only the gift, the notice of the sheets, and the link to the desk.
+Every item has the same top. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only the link to the desk, the gift, and the notice of the sheets.
 
 Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The name of a sheet keeps a line of its own on a narrow screen, so both sheets have the same height.
 
@@ -107,6 +109,8 @@ The labels beside the children are drawn for the sharpest phone, so their words 
 The arms and the lower face of the children travel inside the page, from `src/assets/label-students/small`, because each file apart counts in the first load. Keep each one below the size that the build still puts inside the page.
 
 The parts of the extra that move under a finger keep a layer of their own at rest, with `will-change`. Safari repaints the whole card when a layer is born or dies at the tap, and the card flickers.
+
+Each section of the home page has an icon of its own, a drawing of what the section shows. No other section repeats it.
 
 On the home page, the words that say what a label is for take two lines on every screen.
 

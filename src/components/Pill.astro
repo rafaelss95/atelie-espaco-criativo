@@ -5,7 +5,7 @@ type PillProperties = { icon: IconComponent; label: string };
 
 const { icon: Icon, label } = Astro.props as PillProperties;
 ---
-<span class="pill">
+<span class="pill" data-part="pill">
   <Icon />
   <span class="pill-label">{label}</span>
 </span>

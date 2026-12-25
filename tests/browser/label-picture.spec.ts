@@ -99,14 +99,17 @@ for (const viewport of [desktopViewport, phoneViewport]) {
 }
 
 for (const slug of kitSlugs) {
-  test(`the tall photo of ${slug} fills its card on a wide screen @no-tablet`, async ({ page }) => {
+  test(`the tall photo of ${slug} fills its card down to the link on a wide screen @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(desktopViewport);
     await page.goto(`/catalogo/${slug}`);
     const card = await boxOf(page.locator('[data-part="label-contents"]'));
     const picture = page.locator('[data-part="school-label-picture"]').first();
     await expect.poll(() => photoRatio(picture)).toBeGreaterThan(TALL_RATIO);
     const { height, width } = await boxOf(picture);
-    expect(card.height - height).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
+    const uses = await boxOf(page.locator('[data-part="label-uses"]'));
+    expect(card.height - height - uses.height).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
     expect(card.width - width).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
   });
 
@@ -149,7 +152,7 @@ for (const viewport of [desktopViewport, phoneViewport, tabletViewport]) {
 }
 
 for (const path of sheetPaths) {
-  test(`the notice sits in the middle of the room below the picture on ${path} @no-tablet`, async ({
+  test(`the notice sits in the middle of the room below the link on ${path} @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
@@ -157,8 +160,8 @@ for (const path of sheetPaths) {
     const contents = page.locator('[data-part="label-contents"]');
     const card = await boxOf(contents);
     const notice = await boxOf(contents.locator('[data-part="sheet-notice"]'));
-    const picture = await boxOf(contents.locator('[data-part="school-label-picture"]').first());
-    const above = notice.y - picture.y - picture.height;
+    const uses = await boxOf(contents.locator('[data-part="label-uses"]'));
+    const above = notice.y - uses.y - uses.height;
     const below = card.y + card.height - notice.y - notice.height;
     expect(above).toBeGreaterThan(MIDDLE_IN_PIXELS);
     expect(Math.abs(above - below)).toBeLessThanOrEqual(MIDDLE_IN_PIXELS);

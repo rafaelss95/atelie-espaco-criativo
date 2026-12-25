@@ -1,7 +1,6 @@
 ---
 import ChoiceFieldset from '#components/ChoiceFieldset.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import ShowLabelUses from '#components/ShowLabelUses.astro';
 import { sizeDetails } from '#source/choice-details';
 import { choiceGesture } from '#source/choice-gesture';
 import { copy } from '#source/copy';
@@ -40,11 +39,7 @@ const fieldsets = label.options.map(({ choices, kind }) => ({
       label={legendByKind[kind]}
       name={`label-${kind}`}
       options={options}
-    >
-      {kind === SchoolLabelOptionKind.SIZE && (
-        <ShowLabelUses category={label.category} />
-      )}
-    </ChoiceFieldset>
+    />
   ))}
 </div>
 <style>
