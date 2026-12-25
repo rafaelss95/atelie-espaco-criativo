@@ -6,6 +6,7 @@ import { between } from '#scripts/child-poses';
 import { playScene, whileMotionIsWelcome, whileSceneLasts } from '#scripts/child-scene';
 import { findPart, findParts } from '#scripts/elements';
 import { studentGestures, turnedOutward } from '#scripts/label-student-gestures';
+import { playEachVisit } from '#scripts/visits';
 
 const ask = {
   glance: { duration: 420, pause: { high: 420, low: 420 } },
@@ -53,17 +54,32 @@ export function startLabelTalk(page: Page): void {
   }
   whileMotionIsWelcome(page, (signal) => {
     const balloons = findParts('label-balloon', HTMLElement, stage);
+    const [cue] = balloons;
+    if (cue == null) {
+      return;
+    }
     for (const balloon of balloons) {
       balloon.toggleAttribute('data-waiting', true);
     }
     signal.addEventListener('abort', () => {
       for (const balloon of balloons) {
-        balloon.toggleAttribute('data-said', false);
         balloon.toggleAttribute('data-waiting', false);
       }
     });
-    const children = playScene({ manner, signal, stage });
-    void whileSceneLasts(signal, () => talkOften(children, balloons, signal));
+    playEachVisit({
+      cue,
+      play: (visit) => {
+        visit.addEventListener('abort', () => {
+          for (const balloon of balloons) {
+            balloon.toggleAttribute('data-said', false);
+          }
+        });
+        const children = playScene({ manner, signal: visit, stage });
+        void whileSceneLasts(visit, () => talkOften(children, balloons, visit));
+      },
+      signal,
+      stage,
+    });
   });
 }
 

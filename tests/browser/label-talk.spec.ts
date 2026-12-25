@@ -32,6 +32,37 @@ test('the boy waits for the question of the girl and then answers @safari @no-ta
   await expect(question).toHaveCSS('opacity', SHOWN);
 });
 
+test('the talk starts over each time the visitor comes back to it @safari @no-tablet', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openTalk(page);
+  const question = page.getByText(copy.text.labelExtraGirlWords);
+  const answer = page.getByText(copy.text.labelExtraBoyWords);
+  await expect(answer).toHaveCSS('opacity', SHOWN);
+  await page.locator('[data-part="hero-stage"]').scrollIntoViewIfNeeded();
+  await expect(question).toHaveCSS('opacity', HIDDEN);
+  await expect(answer).toHaveCSS('opacity', HIDDEN);
+  await callOf(page).scrollIntoViewIfNeeded();
+  await expect(question).toHaveCSS('opacity', SHOWN);
+  await expect(answer).toHaveCSS('opacity', HIDDEN);
+  await expect(answer).toHaveCSS('opacity', SHOWN);
+});
+
+test('the talk goes on while a part of its card is on the screen @no-tablet', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openTalk(page);
+  const answer = page.getByText(copy.text.labelExtraBoyWords);
+  await expect(answer).toHaveCSS('opacity', SHOWN);
+  const words = await boxOf(answer);
+  await callOf(page).hover();
+  await page.mouse.wheel(0, words.y + words.height);
+  await expect(answer).not.toBeInViewport();
+  await expect(callOf(page)).toBeInViewport();
+  await expect(callOf(page)).not.toHaveAttribute('data-resting');
+  await expect(answer).toHaveAttribute('data-said', '');
+});
+
 test('each child moves the lips to talk @no-tablet', async ({ page }) => {
   await openTalk(page);
   for (const name of ['girl', 'boy']) {

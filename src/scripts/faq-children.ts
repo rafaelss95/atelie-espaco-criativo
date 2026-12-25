@@ -4,6 +4,7 @@ import type { Page } from '#scripts/state';
 import { gestures } from '#scripts/child-gestures';
 import { playScene, whileMotionIsWelcome } from '#scripts/child-scene';
 import { findPart, findParts } from '#scripts/elements';
+import { playEachVisit } from '#scripts/visits';
 
 const weights: GestureWeights = {
   brows: 1,
@@ -35,12 +36,25 @@ const pairManner: SceneManner = {
 
 export function startFaqChildren(page: Page): void {
   const pair = findPart('faq-children', HTMLElement);
-  if (pair == null) {
+  const cue = findPart('faq-bubble', HTMLElement);
+  if (cue == null || pair == null) {
     return;
   }
   whileMotionIsWelcome(page, (signal) => {
     enliven(pair, signal);
-    playScene({ manner: pairManner, signal, stage: pair });
+    playEachVisit({
+      cue,
+      play: (visit) => {
+        pair.toggleAttribute('data-looking', false);
+        pair.toggleAttribute('data-playing', true);
+        visit.addEventListener('abort', () => {
+          pair.toggleAttribute('data-playing', false);
+        });
+        playScene({ manner: pairManner, signal: visit, stage: pair });
+      },
+      signal,
+      stage: pair,
+    });
     for (const item of findParts('faq-item', HTMLDetailsElement)) {
       answerWhileOpen(item, signal);
     }

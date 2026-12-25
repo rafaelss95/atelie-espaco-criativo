@@ -38,6 +38,8 @@ The label at the end of the home page has live words between two pictures, the p
 
 A touch on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the enlarged picture too. The button of the whole desk stands beside the sizes, never over the picture.
 
+Two fingers count for the desk when one is on the picture or when the picture is between them, because a thumb often rests on a button. When they close, the picture ends in its place before they leave the screen, and the button of the whole desk stays chosen.
+
 The desk keeps one height with any order and never scrolls, with one text at a time below the picture. A low screen hides the foot of the picture, below its labels.
 
 A dialog with a picture keeps its place while the picture loads. `PictureLoading` writes on a label until then.
@@ -77,6 +79,10 @@ On a wide screen the page of a kit or of a sheet shows its picture and its whole
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
 On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
+
+A scene that tells a story starts over each time the visitor comes back to it. That covers the talk of the labels, the children of the questions, and the steps of the order. It goes back to the start only when no part of it is on the screen, so nothing changes in sight.
+
+The entrance of a text or of a card happens once, and an open answer stays as it is, because nobody should wait to read again.
 
 The faces of the children on the labels have no mouth. The smile is a picture of its own in `src/assets/label-students/smiles`, and it hides while the child talks, so a new face comes with a new smile.
 

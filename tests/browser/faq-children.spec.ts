@@ -1,4 +1,4 @@
-import type { Locator } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import {
@@ -52,6 +52,36 @@ test('the bubbles appear one after the other', async ({ page }) => {
   const bubbles = page.locator('[data-part="faq-bubble"]');
   await expect(bubbles.first()).toHaveCSS('opacity', '1');
   await expect(bubbles.last()).toHaveCSS('opacity', '1');
+});
+
+test('the bubbles appear again each time the visitor comes back to the children @safari', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const children = page.locator('[data-part="faq-children"]');
+  const bubbles = page.locator('[data-part="faq-bubble"]');
+  await children.scrollIntoViewIfNeeded();
+  await expect.poll(() => arrivalsOf(bubbles.last())).toEqual(['faq-children-speak finished']);
+  const firstStart = await startOf(bubbles.last());
+  await page.locator('[data-part="hero-stage"]').scrollIntoViewIfNeeded();
+  await expect(bubbles.first()).toHaveCSS('opacity', '0');
+  await expect(bubbles.last()).toHaveCSS('opacity', '0');
+  await children.scrollIntoViewIfNeeded();
+  await expect.poll(() => arrivalsOf(bubbles.last())).toEqual(['faq-children-speak finished']);
+  expect(await startOf(bubbles.last())).toBeGreaterThan(firstStart);
+  await expect(bubbles.first()).toHaveCSS('opacity', '1');
+});
+
+test('an open answer stays as it is when the visitor comes back to it', async ({ page }) => {
+  const { bubble, item } = await openAnswer(page);
+  const firstStart = await startOf(bubble);
+  await page.locator('[data-part="hero-stage"]').scrollIntoViewIfNeeded();
+  await expect(item).not.toBeInViewport();
+  await item.scrollIntoViewIfNeeded();
+  await expect(item).toHaveAttribute('open', '');
+  expect(await startOf(bubble)).toBe(firstStart);
+  await expect(bubble).toHaveCSS('opacity', '1');
 });
 
 test('the children look at the list when a question opens', async ({ page }) => {
@@ -112,14 +142,9 @@ test('the children of the questions blink, talk, and answer while a question is 
 });
 
 test('the child and its bubble arrive each time an answer opens', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const item = page.locator('[data-part="faq-item"]').nth(1);
-  const bubble = item.locator('[data-part="faq-answer-bubble"]');
+  const { bubble, item } = await openAnswer(page);
   const child = item.locator('[data-part="faq-answer-child"]');
   const question = item.locator('summary');
-  await question.click();
-  await expect.poll(() => arrivalsOf(bubble)).toEqual(['faq-answer-speak finished']);
   await expect.poll(() => arrivalsOf(child)).toEqual(['faq-answer-arrive finished']);
   const firstStart = await startOf(bubble);
   await question.click();
@@ -143,9 +168,21 @@ function arrivalsOf(part: Locator): Promise<string[]> {
   );
 }
 
+async function openAnswer(page: Page): Promise<OpenAnswer> {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const item = page.locator('[data-part="faq-item"]').nth(1);
+  const bubble = item.locator('[data-part="faq-answer-bubble"]');
+  await item.locator('summary').click();
+  await expect.poll(() => arrivalsOf(bubble)).toEqual(['faq-answer-speak finished']);
+  return { bubble, item };
+}
+
 function startOf(part: Locator): Promise<number> {
   return part.evaluate((element) => {
     const [animation] = element.getAnimations();
     return Number(animation?.startTime ?? 0);
   });
 }
+
+type OpenAnswer = { bubble: Locator; item: Locator };

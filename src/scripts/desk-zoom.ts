@@ -61,13 +61,17 @@ export class DeskZoom {
   }
 
   public move(hold: Hold, grip: Grip): void {
+    const view = pinchedView(hold, grip, this.deskSize());
+    const { zoom = '' } = this.desk.dataset;
+    const isWhole = view.zoom === 1 || (zoom.length === 0 && isAlmostWhole(view));
     this.near = [];
-    this.name(FREE_ZOOM, '');
+    this.name(isWhole ? '' : FREE_ZOOM, '');
     this.desk.toggleAttribute('data-held', true);
-    this.place(pinchedView(hold, grip, this.deskSize()));
+    this.place(view);
   }
 
   public settle(): void {
+    this.desk.toggleAttribute('data-held', false);
     if (isAlmostWhole(this.view)) {
       this.showWhole();
     }
@@ -184,7 +188,7 @@ export function startDeskZoom(desk: HTMLElement, signal: AbortSignal): DeskZoom 
   startPictureLoading(frame, picture, signal);
   const drag = new DeskDrag(zoom);
   startDeskMouse(frame, drag, signal);
-  startDeskTouch(frame, drag, signal);
+  startDeskTouch({ frame, stage: desk.closest('dialog') ?? desk }, drag, signal);
   startDeskWheel(frame, { drag, zoom }, signal);
   return zoom;
 }

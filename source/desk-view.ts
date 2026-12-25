@@ -3,7 +3,7 @@ const LARGEST_THING_ZOOM = 3;
 const LARGEST_ZOOM = 4;
 const ROOM_AROUND = 1.15;
 const SMALLEST_THING_ZOOM = 1.2;
-const SMALLEST_ZOOM = 1.05;
+const SMALLEST_ZOOM = 1.1;
 export const wholeView: DeskView = { left: 0, top: 0, zoom: 1 };
 
 export function gripOf(points: ReadonlyArray<Point>): Grip {
@@ -19,6 +19,17 @@ export function gripOf(points: ReadonlyArray<Point>): Grip {
 
 export function isAlmostWhole({ zoom }: DeskView): boolean {
   return zoom < SMALLEST_ZOOM;
+}
+
+export function meetsDesk(points: ReadonlyArray<Point>, { height, width }: FrameSize): boolean {
+  const lefts = points.map(({ left }) => left);
+  const tops = points.map(({ top }) => top);
+  return (
+    Math.min(...lefts) <= width &&
+    Math.max(...lefts) >= 0 &&
+    Math.min(...tops) <= height &&
+    Math.max(...tops) >= 0
+  );
 }
 
 export function pinchedView(
@@ -60,9 +71,12 @@ export function viewInside(
   { left, top, zoom }: DeskView,
   { height, shownHeight, width }: DeskSize,
 ): DeskView {
+  const hiddenFoot = Math.max(0, height - shownHeight);
+  const reach = Math.min(1, (zoom - 1) / (SMALLEST_THING_ZOOM - 1));
+  const lowest = shownHeight - height * zoom + hiddenFoot * (1 - reach);
   return {
     left: between(left, width - width * zoom, 0),
-    top: between(top, Math.min(0, shownHeight - height * zoom), 0),
+    top: between(top, Math.min(0, lowest), 0),
     zoom,
   };
 }
@@ -80,6 +94,8 @@ export type Box = { bottom: number; left: number; right: number; top: number };
 export type DeskSize = { height: number; shownHeight: number; width: number };
 
 export type DeskView = { left: number; top: number; zoom: number };
+
+export type FrameSize = { height: number; width: number };
 
 export type Grip = { distance: number; left: number; top: number };
 
