@@ -5,6 +5,7 @@ import PictureLoading from '#components/PictureLoading.astro';
 import ZoomIcon from '#components/ZoomIcon.astro';
 import { copy, labelSizeTitle } from '#source/copy';
 import type { LabelSize } from '#source/label-sizes';
+import { OverlayVariant } from '#source/overlay';
 
 type Properties = { size: LabelSize };
 
@@ -28,7 +29,7 @@ const title = labelSizeTitle(size.mark, size.measure);
     </span>
   </button>
 </span>
-<Overlay id={overlayId} isPicture title={title}>
+<Overlay id={overlayId} title={title} variant={OverlayVariant.PICTURE}>
   <div class="enlarge-label-size-frame" data-part="picture-frame">
     <div
       aria-label={size.things}
