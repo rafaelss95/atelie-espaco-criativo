@@ -141,7 +141,7 @@ const children = [
     transform-origin: 50% 100%;
   }
 
-  .faq-children:not([data-in]) .faq-children-bubble {
+  .faq-children:not([data-playing]) .faq-children-bubble {
     @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
       opacity: 0;
     }
@@ -154,23 +154,23 @@ const children = [
     }
   }
 
-  .faq-children[data-in] .faq-children-bubble {
+  .faq-children[data-looking] .faq-children-picture {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-children-look var(--duration-1500) var(--look-delay)
+        ease-out;
+    }
+  }
+
+  .faq-children[data-playing] .faq-children-bubble {
     @media (prefers-reduced-motion: no-preference) {
       animation: faq-children-speak var(--duration-500) var(--bubble-delay)
         var(--ease-spring) both;
     }
   }
 
-  .faq-children[data-in]:not([data-looking]) .faq-children-picture {
+  .faq-children[data-playing]:not([data-looking]) .faq-children-picture {
     @media (prefers-reduced-motion: no-preference) {
       animation: faq-children-hop var(--duration-700) var(--bubble-delay)
-        ease-out;
-    }
-  }
-
-  .faq-children[data-looking] .faq-children-picture {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: faq-children-look var(--duration-1500) var(--look-delay)
         ease-out;
     }
   }
