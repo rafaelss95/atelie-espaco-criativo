@@ -258,12 +258,12 @@ test('a mouse that barely moves still picks a thing @no-tablet', async ({ page }
   const size = desk.locator('[data-part="label-desk-size"][data-mark="M"]');
   await size.click();
   await settlePage(page);
-  const { left, top } = centerOf(await boxOf(desk.locator('[data-thing="glue"]')));
+  const { left, top } = centerOf(await boxOf(desk.locator('[data-thing="ruler"]')));
   await page.mouse.move(left, top);
   await page.mouse.down();
   await page.mouse.move(left + EDGE_IN_PIXELS, top + EDGE_IN_PIXELS);
   await page.mouse.up();
-  await expect(desk).toHaveAttribute('data-zoom', 'glue');
+  await expect(desk).toHaveAttribute('data-zoom', 'ruler');
 });
 
 test('a wheel moves the enlarged picture, and with control it enlarges the desk @no-tablet', async ({

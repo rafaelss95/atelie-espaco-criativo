@@ -37,7 +37,9 @@ const views = [
         <LabelMark mark={mark} />
       </span>{' '}
       <strong class="label-desk-sizes-measure">{measure}</strong>{' '}
-      <span class="label-desk-sizes-things">{things}</span>
+      <span class="label-desk-sizes-things" data-part="label-desk-things">
+        {things}
+      </span>
       {mark.length > 0 && (
         <span class="label-desk-sizes-icon">
           <ZoomIcon />
@@ -86,8 +88,13 @@ const views = [
       align-content: start;
       gap: var(--space-4) var(--space-8);
       grid-template: 'mark measure' 'things things' / auto minmax(0, 1fr);
-      padding: var(--desk-size-padding, var(--space-8)) var(--space-10);
+      padding: var(--desk-size-padding, var(--space-8))
+        var(--desk-size-side-padding, var(--space-10));
       text-align: start;
+    }
+
+    @media (--narrow-upright) {
+      --desk-size-side-padding: var(--space-6);
     }
 
     @media (--short-upright) {
@@ -175,6 +182,7 @@ const views = [
     color: var(--color-text);
     font-weight: 600;
     line-height: var(--line-height-snug);
+    white-space: pre-line;
 
     @media (--low-narrow), (--short-upright) {
       clip-path: inset(50%);
@@ -190,12 +198,16 @@ const views = [
       grid-area: things;
     }
 
+    @media (--narrow-upright) {
+      --desk-things-size: var(--font-size-13);
+    }
+
     @media (--screen-from-60) {
       font-size: var(--font-size-16);
     }
 
     @media (--screen-up-to-60) {
-      font-size: var(--font-size-14);
+      font-size: var(--desk-things-size, var(--font-size-14));
     }
   }
 </style>

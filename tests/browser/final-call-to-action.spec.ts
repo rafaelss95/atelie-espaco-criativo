@@ -15,7 +15,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const LABEL_SHARE_LIMIT = 0.25;
-const PENCIL_SHARE_LIMIT = 0.2;
+const PENCIL_SHARE_LIMIT = 0.4;
 const shortPhoneViewport = { height: 640, width: 320 };
 
 test('the home page ends with a call to order on WhatsApp @safari', async ({ page }) => {
@@ -101,17 +101,19 @@ test('the label of the call stands on the left of its words on a wide screen @no
 });
 
 for (const size of [phoneViewport, tabletViewport, desktopViewport]) {
-  test(`the pencil of the call is small next to its label at ${sizeName(size)} @no-tablet`, async ({
-    page,
-  }) => {
+  test(`the capybara of the call writes on the line of the name at ${sizeName(
+    size,
+  )} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    const { label, pencil } = await callBoxes(page);
-    expect(pencil.height).toBeLessThan(label.height * PENCIL_SHARE_LIMIT);
+    const label = callOf(page).locator('[data-part="blank-label"]');
+    const pencilShare = await label.evaluate(pencilShareOf);
+    expect(pencilShare).toBeGreaterThan(0);
+    expect(pencilShare).toBeLessThan(PENCIL_SHARE_LIMIT);
   });
 }
 
-test('the pencil of the call rests with reduced motion', async ({ page }) => {
+test('the capybara of the call rests with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const call = callOf(page);
@@ -131,7 +133,6 @@ async function callBoxes(page: Page): Promise<CallBoxes> {
     card: await boxOf(call.getByRole('article')),
     heading: await boxOf(call.getByRole('heading')),
     label: await boxOf(call.locator('[data-part="process-label"]')),
-    pencil: await boxOf(call.locator('[data-part="blank-label-pencil"]')),
   };
 }
 
@@ -147,4 +148,19 @@ function orderButton(call: Locator): Locator {
   return call.getByRole('link', { name: copy.text.orderLabel });
 }
 
-type CallBoxes = { button: Box; card: Box; heading: Box; label: Box; pencil: Box };
+function pencilShareOf(label: Element): number {
+  const capybara = label.querySelector('[data-part="blank-label-capybara"]');
+  const name = label.querySelector('[data-part="blank-label-field"]');
+  if (
+    capybara instanceof HTMLElement &&
+    name instanceof HTMLElement &&
+    name.offsetParent instanceof HTMLElement
+  ) {
+    const { clientTop, offsetTop } = name.offsetParent;
+    const nameFoot = offsetTop + clientTop + name.offsetTop + name.offsetHeight;
+    return (nameFoot - capybara.offsetTop - capybara.offsetHeight) / name.offsetHeight;
+  }
+  return Infinity;
+}
+
+type CallBoxes = { button: Box; card: Box; heading: Box; label: Box };

@@ -1,10 +1,12 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import label from '#assets/label-size-large.webp';
 
-type ProcessLabelProperties = { sizes?: string };
+type ProcessLabelProperties = { picture?: ImageMetadata; sizes?: string };
 
-const { sizes = 'min(46vw, 17.25rem)' } = Astro.props as ProcessLabelProperties;
+const { picture = label, sizes = 'min(46vw, 17.25rem)' } =
+  Astro.props as ProcessLabelProperties;
 ---
 <Picture
   alt=""
@@ -15,8 +17,8 @@ const { sizes = 'min(46vw, 17.25rem)' } = Astro.props as ProcessLabelProperties;
   loading="lazy"
   quality={65}
   sizes={sizes}
-  src={label}
-  widths={[174, 276, 348, 552, label.width]}
+  src={picture}
+  widths={[174, 276, 348, 384, 552, 576, 768, picture.width]}
 />
 <style>
   .process-label {
