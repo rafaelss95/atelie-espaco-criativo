@@ -40,10 +40,11 @@ for (const viewport of [desktopViewport, laptopViewport, tabletViewport]) {
   test(`the box of the extra has the same room around it in every item at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
-    const { above, beside } = await boxRoom(page, viewport, SHEET_PATH);
+    const { above, below, beside } = await boxRoom(page, viewport, SHEET_PATH);
     for (const path of [KIT_PATH, KEYCHAIN_PATH, STICKER_PATH]) {
       const room = await boxRoom(page, viewport, path);
       expect(room.above, path).toBeCloseTo(above, 0);
+      expect(room.below, path).toBeCloseTo(below, 0);
       expect(room.beside, path).toBeCloseTo(beside, 0);
     }
   });
@@ -78,7 +79,12 @@ async function boxRoom(page: Page, viewport: ViewportSize, path: string): Promis
   const extra = await openLabelExtra(page, viewport, path);
   const card = await boxOf(extra);
   const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
-  return { above: box.y - card.y, beside: card.x + card.width - box.x - box.width };
+  const labelsBox = await boxOf(extra.getByRole('img'));
+  return {
+    above: box.y - card.y,
+    below: labelsBox.y - box.y - box.height,
+    beside: card.x + card.width - box.x - box.width,
+  };
 }
 
-type BoxRoom = { above: number; beside: number };
+type BoxRoom = { above: number; below: number; beside: number };
