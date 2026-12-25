@@ -1,32 +1,35 @@
 ---
 import { Picture } from 'astro:assets';
+import giftKeychain from '#assets/gift-keychain.webp';
+import keychain2 from '#assets/proto/keychain-2.webp';
+import keychain3 from '#assets/proto/keychain-3.webp';
+import sticker2 from '#assets/proto/sticker-2.webp';
+import sticker3 from '#assets/proto/sticker-3.webp';
 import ChoiceTop from '#components/ChoiceTop.astro';
 import ZoomIcon from '#components/ZoomIcon.astro';
-import type { SchoolLabelCategory } from '#source/school-label-category';
+import type { SchoolLabel } from '#source/school-labels';
+import { SchoolLabelCategory } from '#source/school-label-category';
 import { copy } from '#source/copy';
 import { labelDesks } from '#source/label-desks';
-import { LABEL_USES_OVERLAY_ID } from '#source/overlay';
 
-type Props = { category: SchoolLabelCategory };
+type Props = { label: SchoolLabel };
 
-const { category } = Astro.props;
+const { label } = Astro.props;
+const { category } = label;
+const isKeychain = category === SchoolLabelCategory.KEYCHAIN;
 const { labels, picture, views } = labelDesks[category];
 const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
+const useByMark: Record<string, string> = { backpack: 'mochilas', bottle: 'garrafas', container: 'vasilhas', 'pencil-case': 'estojos' };
+const photos = isKeychain ? [keychain2, keychain3] : [sticker2, sticker3];
+const material = isKeychain ? 'Quadrado em acrílico' : 'Vinil lavável';
 ---
-<div class="label-places" data-part="label-places">
-  <ChoiceTop label={copy.text.labelUsesLink} note="Imagens ilustrativas" />
+<div class="label-places" data-v="a">
+  <ChoiceTop label="Tamanho" note="4x4 cm, imagens ilustrativas" />
   <div class="label-places-list">
     {views
       .filter(({ mark }) => mark.length > 0)
       .map(({ mark, name }) => (
-        <button
-          aria-haspopup="dialog"
-          class="label-places-card"
-          data-mark={mark}
-          data-overlay={LABEL_USES_OVERLAY_ID}
-          data-part="overlay-open"
-          type="button"
-        >
+        <div class="label-places-card" data-mark={mark}>
           <span class="label-places-frame">
             <span class="label-places-scene">
               <Picture
@@ -57,11 +60,43 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
                 ))}
               </svg>
             </span>
-            <span class="label-places-zoom"><ZoomIcon /></span>
           </span>
-          <span class="label-places-name">{name}</span>
-        </button>
+          <span class="label-places-use">Ideal para<br />{useByMark[mark]}.</span>
+        </div>
       ))}
+  </div>
+</div>
+<div class="label-places" data-v="b">
+  <ChoiceTop label="Tamanho" />
+  <div class="size-card" data-kind={category}>
+    <div class="size-drawing">
+      {isKeychain ? (
+        <Picture alt="" class="size-keychain" fallbackFormat="webp" formats={['avif']} src={giftKeychain} widths={[364]} />
+      ) : (
+        <span class="size-round">
+          <Picture alt="" class="size-desk" fallbackFormat="webp" formats={['avif']} src={picture} widths={[2400]} />
+          <svg class="size-names lettering" data-part="label-desk-names" data-private data-sample-class={copy.text.schoolClassLabel} data-sample-name={copy.text.childNameLabel} viewBox={viewBox}>
+            {labels.map((place) => <g data-part="label-desk-name" data-shape={place.shape ?? place.mark} transform={`matrix(${place.matrix})`} />)}
+          </svg>
+        </span>
+      )}
+      <span class="size-line size-line-side"><b>4 cm</b></span>
+      <span class="size-line size-line-foot"><b>4 cm</b></span>
+    </div>
+    <p class="size-text"><strong class="title">4x4 cm</strong>{material}</p>
+  </div>
+</div>
+<div class="label-places" data-v="c">
+  <ChoiceTop label="Mais fotos" note="Fotos ilustrativas" />
+  <div class="label-places-list">
+    {photos.map((photo) => (
+      <div class="label-places-card">
+        <span class="label-places-frame">
+          <Picture alt="" class="more-photo photo" fallbackFormat="webp" formats={['avif']} src={photo} widths={[720]} />
+          <span class="label-places-zoom"><ZoomIcon /></span>
+        </span>
+      </div>
+    ))}
   </div>
 </div>
 <style>
@@ -69,7 +104,7 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
     display: none;
 
     @media (--large-screen) {
-      display: flex;
+      display: none;
       flex-direction: column;
       grid-area: places;
       padding: var(--places-start, var(--space-12)) var(--card-room)
@@ -189,5 +224,163 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
     right: 0.375rem;
     width: 1.75rem;
     z-index: 1;
+  }
+
+  :global(html[data-v='a']) .label-places[data-v='a'],
+  :global(html[data-v='b']) .label-places[data-v='b'],
+  :global(html[data-v='c']) .label-places[data-v='c'] {
+    display: flex;
+  }
+
+  .label-places-use {
+    border-top: var(--line-thin);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 600;
+    line-height: var(--line-height-snug);
+    padding: var(--space-6) var(--space-4) var(--space-8);
+    text-align: center;
+  }
+
+  .label-places[data-v='c'] .label-places-card {
+    border: 0;
+  }
+
+  .more-photo {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    width: 100%;
+  }
+
+  .size-card {
+    align-items: center;
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-12);
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .size-drawing {
+    padding: 1rem 2.5rem 2.25rem 1.25rem;
+    position: relative;
+  }
+
+  .size-card[data-kind='keychain'] .size-drawing {
+    --foot-bottom: 1.4rem;
+    --foot-left: 1.9375rem;
+    --side-bottom: 2.875rem;
+    --side: 7.25rem;
+    padding: 1rem 2.75rem 2.5rem 1.25rem;
+  }
+
+  .size-card[data-kind='sticker'] .size-drawing {
+    --side: 6.25rem;
+    padding: 0.75rem 2.75rem 2.25rem 1.25rem;
+  }
+
+  .size-keychain {
+    display: block;
+    filter: var(--cutout-filter);
+    height: 13.9rem;
+    margin-top: -0.25rem;
+    rotate: -7.5deg;
+    width: auto;
+  }
+
+  .size-round {
+    border-radius: 50%;
+    display: block;
+    height: var(--side);
+    overflow: hidden;
+    position: relative;
+    width: var(--side);
+  }
+
+  .size-desk,
+  .size-names {
+    height: auto;
+    left: calc(-0.6155 * var(--desk));
+    max-width: none;
+    position: absolute;
+    top: calc(-0.5815 * var(--desk));
+    width: var(--desk);
+  }
+
+  .size-round {
+    --desk: calc(var(--side) / 0.113);
+    filter: var(--cutout-filter);
+  }
+
+  .size-names {
+    fill: var(--desk-ink);
+    text-anchor: middle;
+  }
+
+  .size-line {
+    align-items: center;
+    color: var(--color-accent);
+    display: flex;
+    font-size: var(--font-size-13);
+    justify-content: center;
+    position: absolute;
+  }
+
+  .size-line::before {
+    border: 0.09375rem solid var(--color-accent);
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+
+  .size-line b {
+    background: var(--color-surface);
+    padding: 0 0.3rem;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .size-line-foot {
+    bottom: var(--foot-bottom, 0.85rem);
+    height: 0.5rem;
+    left: var(--foot-left, 1.25rem);
+    width: var(--side);
+  }
+
+  .size-line-foot::before {
+    border-top: 0;
+  }
+
+  .size-line-side {
+    bottom: var(--side-bottom, 2.25rem);
+    height: var(--side);
+    right: 1.5rem;
+    width: 0.5rem;
+  }
+
+  .size-line-side::before {
+    border-left: 0;
+  }
+
+  .size-line-side b {
+    writing-mode: vertical-rl;
+    padding: 0.3rem 0;
+    rotate: 180deg;
+  }
+
+  .size-text {
+    color: var(--color-text-muted);
+    display: grid;
+    font-size: var(--font-size-15);
+    gap: var(--space-4);
+    padding-right: 1rem;
+    text-align: center;
+  }
+
+  .size-text strong {
+    font-size: var(--font-size-22);
   }
 </style>

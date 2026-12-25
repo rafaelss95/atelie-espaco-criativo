@@ -50,7 +50,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         <Divider />
       </div>
     )}
-    {!isKit && !isSheet && <LabelPlaces category={label.category} />}
+    {!isKit && !isSheet && <LabelPlaces label={label} />}
     {isKit && (
       <div class="school-label-form-gift" data-part="label-gift">
         <SchoolLabelItems label={label} />

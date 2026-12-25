@@ -141,12 +141,7 @@ const hasPlaces = !isKit && !isSheet;
   }
 
   .school-label-detail-layout[data-places] {
-    @media (--large-screen) {
-      --uses-height: 0;
-      --uses-link-display: none;
-    }
-
-    @media (--screen-60-to-80) {
+    @media (--screen-from-60) {
       --uses-height: 3.75rem;
     }
   }
@@ -213,11 +208,6 @@ const hasPlaces = !isKit && !isSheet;
     [data-category='kit'],
     [data-category='sheet']
   ) {
-    @media (--large-screen) {
-      border-radius: var(--radius-16) 0 0 var(--radius-16);
-      margin-bottom: var(--space-2);
-    }
-
     @media (--screen-from-60) {
       flex: 1;
       min-height: 20rem;
