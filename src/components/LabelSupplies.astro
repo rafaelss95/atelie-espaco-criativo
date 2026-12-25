@@ -5,7 +5,7 @@ import mediumSupplies from '#assets/supplies/medium.webp';
 import smallSupplies from '#assets/supplies/small.webp';
 import type { LabelSizeName } from '#source/label-sizes';
 
-type Properties = { name: LabelSizeName; sizes: string; widths: number[] };
+type Props = { name: LabelSizeName; sizes: string; widths: number[] };
 
 const suppliesByName = {
   large: largeSupplies,
@@ -13,7 +13,7 @@ const suppliesByName = {
   small: smallSupplies,
 };
 const supplyPositions = ['start', 'middle', 'end'];
-const { name, sizes, widths } = Astro.props as Properties;
+const { name, sizes, widths } = Astro.props;
 ---
 {supplyPositions.map((position) => (
   <Picture
