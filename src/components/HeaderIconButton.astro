@@ -45,17 +45,17 @@ const Tag = isLink ? 'a' : 'button';
     border: 0;
     border-radius: 50%;
     flex: none;
-    height: 2.75rem;
+    height: calc(2.75 * var(--header-unit));
     justify-content: center;
     padding: 0;
     position: relative;
 
     @media (--screen-from-20) {
-      width: 2.75rem;
+      width: calc(2.75 * var(--header-unit));
     }
 
     @media (--screen-up-to-20) {
-      width: 2.5rem;
+      width: calc(2.5 * var(--header-unit));
     }
   }
 
@@ -90,7 +90,7 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .header-icon-button[aria-expanded='true'] {
-    --menu-line-shift: 0.4375rem;
+    --menu-line-shift: calc(0.4375 * var(--header-unit));
     --menu-line-turn: 45deg;
     --menu-middle-line: transparent;
   }
