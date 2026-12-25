@@ -64,6 +64,8 @@ On a phone, a card that ends with a button that places an order has that button 
 
 An FAQ item reacts to hover and keyboard focus.
 
+The address of the shop in an answer is a link that searches for the same words on Google Maps. The page itself has no map.
+
 On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, Instagram, and WhatsApp sit on the right in that order, centered vertically. Those controls stay visible, do not wrap, and do not overlap.
 
 Every link to WhatsApp opens with a message already written, so the shop knows why the visitor came. The text is a required part of `whatsappMeHref`.
@@ -105,6 +107,8 @@ The labels beside the children are drawn for the sharpest phone, so their words 
 The arms and the lower face of the children travel inside the page, from `src/assets/label-students/small`, because each file apart counts in the first load. Keep each one below the size that the build still puts inside the page.
 
 The parts of the extra that move under a finger keep a layer of their own at rest, with `will-change`. Safari repaints the whole card when a layer is born or dies at the tap, and the card flickers.
+
+Each section of the home page has an icon of its own, a drawing of what the section shows. No other section repeats it.
 
 On the home page, the words that say what a label is for take two lines on every screen.
 
