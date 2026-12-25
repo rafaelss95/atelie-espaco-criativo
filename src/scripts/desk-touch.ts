@@ -26,7 +26,10 @@ export function startDeskTouch(
     if (event.cancelable) {
       event.preventDefault();
     }
-    desk.toggleAttribute('data-held', true);
+    if (!Object.hasOwn(desk.dataset, 'held')) {
+      hold = zoom.hold(grip);
+      desk.toggleAttribute('data-held', true);
+    }
     zoom.pinch(hold, grip);
   };
   const release = (event: TouchEvent): void => {

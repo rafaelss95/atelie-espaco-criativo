@@ -115,18 +115,17 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     background: var(--color-surface-rose);
     overflow: hidden;
     position: relative;
+    touch-action: var(--desk-touch, pan-y);
 
     @media (--beyond-upright-tablet) {
       aspect-ratio: 49 / 51;
       border-radius: var(--radius-18);
       height: min(36rem, var(--desk-limit), 52vw);
-      touch-action: var(--desk-touch, pan-y);
     }
 
     @media (--upright-tablet) {
       flex: 0 1 var(--desk-height);
-      min-height: calc(0.78 * var(--desk-height));
-      touch-action: none;
+      min-height: calc(0.76 * var(--desk-height));
     }
   }
 

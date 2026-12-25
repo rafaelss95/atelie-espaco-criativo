@@ -1,5 +1,6 @@
 @custom-media --beyond-upright-phone (width > 45rem), (orientation: landscape);
 @custom-media --beyond-upright-tablet (width > 60rem), (orientation: landscape);
+@custom-media --beyond-short-upright (width > 60rem), (orientation: landscape), (height >= 52rem), (width <= 28rem) and (height >= 44rem), (width <= 25rem) and (height >= 41rem);
 @custom-media --large-screen (width >= 80rem);
 @custom-media --medium-screen (width < 80rem);
 @custom-media --screen-20-to-45 (width > 20rem) and (width <= 45rem);
@@ -11,7 +12,7 @@
 @custom-media --screen-from-60 (width > 60rem);
 @custom-media --screen-up-to-20 (width <= 20rem);
 @custom-media --screen-up-to-60 (width <= 60rem);
-@custom-media --short-phone (width <= 45rem) and (height < 41rem) and (orientation: portrait);
+@custom-media --short-upright (width <= 25rem) and (height < 41rem) and (orientation: portrait), (width > 25rem) and (width <= 28rem) and (height < 44rem) and (orientation: portrait), (width > 28rem) and (width <= 60rem) and (height < 52rem) and (orientation: portrait);
 @custom-media --small-screen (width <= 45rem);
 @custom-media --upright-phone (width <= 45rem) and (orientation: portrait);
 @custom-media --upright-tablet (width <= 60rem) and (orientation: portrait);

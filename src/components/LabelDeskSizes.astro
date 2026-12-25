@@ -20,9 +20,9 @@ import { labelSizes } from '#source/label-sizes';
       <LabelMark mark={mark} />
       <span class="label-desk-sizes-text">
         <strong class="label-desk-sizes-measure">{measure}</strong>{' '}
-        <span class="label-desk-sizes-extra">{things}</span>
+        <span class="label-desk-sizes-things">{things}</span>
       </span>
-      <span class="label-desk-sizes-extra">
+      <span class="label-desk-sizes-icon">
         <ZoomIcon />
       </span>
     </button>
@@ -40,7 +40,7 @@ import { labelSizes } from '#source/label-sizes';
       gap: var(--space-8);
     }
 
-    @media (--short-phone) {
+    @media (--short-upright) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
@@ -56,9 +56,13 @@ import { labelSizes } from '#source/label-sizes';
     border-radius: var(--radius-14);
     color: var(--color-accent);
     display: grid;
-    gap: var(--space-10);
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    position: relative;
     text-align: start;
+
+    @media (--beyond-short-upright) {
+      gap: var(--space-10);
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
 
     @media (--screen-from-60) {
       min-height: 5rem;
@@ -67,7 +71,17 @@ import { labelSizes } from '#source/label-sizes';
 
     @media (--screen-up-to-60) {
       min-height: 3.25rem;
-      padding: var(--space-6) var(--space-12) var(--space-6) var(--space-10);
+      padding: var(
+        --desk-size-padding,
+        var(--space-6) var(--space-12) var(--space-6) var(--space-10)
+      );
+    }
+
+    @media (--short-upright) {
+      --desk-size-padding: var(--space-4);
+      gap: var(--space-4);
+      grid-template-columns: auto auto;
+      justify-content: center;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -94,8 +108,8 @@ import { labelSizes } from '#source/label-sizes';
     --zoom-icon-upright: 0;
   }
 
-  .label-desk-sizes-extra {
-    @media (--short-phone) {
+  .label-desk-sizes-icon {
+    @media (--short-upright) {
       display: none;
     }
   }
@@ -126,6 +140,18 @@ import { labelSizes } from '#source/label-sizes';
 
     @media (--screen-up-to-60) {
       font-size: var(--font-size-14);
+    }
+  }
+
+  .label-desk-sizes-things {
+    @media (--short-upright) {
+      clip-path: inset(50%);
+      height: 0.0625rem;
+      left: 0;
+      overflow: hidden;
+      position: absolute;
+      top: 0;
+      width: 0.0625rem;
     }
   }
 </style>

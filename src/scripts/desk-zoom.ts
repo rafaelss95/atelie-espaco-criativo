@@ -1,18 +1,27 @@
 import type { Box, DeskSize, DeskView, Grip, Hold } from '#source/desk-view';
 import { startDeskTouch } from '#scripts/desk-touch';
 import { findPart, findParts } from '#scripts/elements';
-import { isAlmostWhole, pinchedView, viewAround, viewInside, wholeView } from '#source/desk-view';
+import {
+  isAlmostWhole,
+  pinchedView,
+  resizedView,
+  viewAround,
+  viewInside,
+  wholeView,
+} from '#source/desk-view';
 
-const PINCHED_ZOOM = 'pinch';
+const FREE_ZOOM = 'free';
 
 export class DeskZoom {
   private readonly desk: HTMLElement;
   private readonly frame: HTMLElement;
+  private near: ReadonlyArray<SVGRectElement> = [];
   private readonly scene: HTMLElement;
   private readonly sizes: ReadonlyArray<HTMLButtonElement>;
   private readonly things: ReadonlyArray<SVGRectElement>;
   private view = wholeView;
   private readonly whole: HTMLElement;
+  private width = 0;
 
   public constructor(desk: HTMLElement, { frame, scene, whole }: DeskParts) {
     this.desk = desk;
@@ -24,15 +33,31 @@ export class DeskZoom {
   }
 
   public chosenSize(): HTMLButtonElement | undefined {
-    return this.sizes.find(({ dataset }) => dataset.mark === this.desk.dataset.mark);
+    const [first] = this.sizes;
+    return this.sizes.find(({ dataset }) => dataset.mark === this.desk.dataset.mark) ?? first;
   }
 
   public fit(): void {
-    this.place(viewInside(this.view, this.deskSize()));
+    const size = this.deskSize();
+    if (size.width === 0 || this.width === 0) {
+      return;
+    }
+    this.place(
+      this.near.length > 0
+        ? this.viewOf(this.near)
+        : viewInside(resizedView(this.view, size.width / this.width), size),
+    );
   }
 
   public hold(grip: Grip): Hold {
-    return { grip, view: this.view };
+    const frame = this.frame.getBoundingClientRect();
+    const scene = this.scene.getBoundingClientRect();
+    const view = {
+      left: scene.left - frame.left,
+      top: scene.top - frame.top,
+      zoom: scene.width / frame.width,
+    };
+    return { grip, view };
   }
 
   public isWhole(): boolean {
@@ -40,9 +65,8 @@ export class DeskZoom {
   }
 
   public pinch(hold: Hold, grip: Grip): void {
-    if (grip.distance > 0) {
-      this.name(PINCHED_ZOOM, '');
-    }
+    this.near = [];
+    this.name(FREE_ZOOM, '');
     this.place(pinchedView(hold, grip, this.deskSize()));
   }
 
@@ -53,6 +77,7 @@ export class DeskZoom {
   }
 
   public showWhole(): void {
+    this.near = [];
     this.name('', '');
     this.place(wholeView);
   }
@@ -109,19 +134,21 @@ export class DeskZoom {
 
   private place(view: DeskView): void {
     this.view = view;
+    this.width = this.scene.offsetWidth;
     const { style } = this.desk;
     style.setProperty('--desk-place', `${String(view.left)}px ${String(view.top)}px`);
     style.setProperty('--desk-zoom', String(view.zoom));
   }
 
   private show(zoom: string, mark: string, things: ReadonlyArray<SVGRectElement>): void {
+    this.near = things;
     this.name(zoom, mark);
-    this.place(
-      viewAround(
-        things.map((thing) => this.boxOf(thing)),
-        this.deskSize(),
-      ),
-    );
+    this.place(this.viewOf(things));
+  }
+
+  private viewOf(things: ReadonlyArray<SVGRectElement>): DeskView {
+    const boxes = things.map((thing) => this.boxOf(thing));
+    return viewAround(boxes, this.deskSize());
   }
 }
 

@@ -35,6 +35,10 @@ export function pinchedView(
   return viewInside({ left: left - held.left * zoom, top: top - held.top * zoom, zoom }, size);
 }
 
+export function resizedView({ left, top, zoom }: DeskView, growth: number): DeskView {
+  return { left: left * growth, top: top * growth, zoom };
+}
+
 export function viewAround(boxes: ReadonlyArray<Box>, size: DeskSize): DeskView {
   const left = Math.min(...boxes.map((box) => box.left));
   const right = Math.max(...boxes.map((box) => box.right));
