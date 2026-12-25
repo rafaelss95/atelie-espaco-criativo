@@ -10,6 +10,12 @@ Text shown to shoppers is Brazilian Portuguese and lives in `source/copy.ts`. Ev
 
 Shop-managed content such as feedback, label texts, and prices comes from the migrations and the D1 API. Public route files in `src/pages` stay Portuguese.
 
+## Components
+
+Options that exclude each other are one enum with a default, never a boolean for each. The size of a button is `ButtonSize`, so no button asks to be compact and large at once. A boolean stays for a yes or no that stands on its own, such as `shouldShineOnArrival`.
+
+The type of the props of a component is called `Props`. Astro reads only that name, so with another one a wrong prop passes in silence.
+
 ## Style sheets
 
 Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.
