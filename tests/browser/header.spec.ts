@@ -10,6 +10,7 @@ import {
   expectAsWideAsPage,
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
+import { enlargeText } from '#tests/browser/helpers/letters';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import { tokenColor } from '#tests/browser/helpers/themes';
 import {
@@ -126,6 +127,39 @@ for (const size of [smallPhoneViewport, phoneViewport, largeDesktopViewport]) {
     await expectAsWideAsPage(brandLogo(page), headerLink(page, copy.text.whatsappWord));
   });
 }
+
+for (const { hasIcon, hasWords, width } of [
+  { hasIcon: true, hasWords: false, width: 356 },
+  { hasIcon: false, hasWords: true, width: 357 },
+  { hasIcon: false, hasWords: true, width: 384 },
+  { hasIcon: true, hasWords: true, width: 385 },
+]) {
+  test(`the header orders with what fits at ${String(width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ height: phoneViewport.height, width });
+    await page.goto('/');
+    const order = headerLink(page, copy.text.whatsappWord);
+    const icon = order.locator('svg');
+    await expect(icon).toBeVisible({ visible: hasIcon });
+    await expect(order.getByText(copy.text.orderLabel)).toBeVisible({ visible: hasWords });
+    await expectAsWideAsPage(brandLogo(page), hasWords ? order : icon);
+  });
+}
+
+test('the header order button stays in the page when a phone enlarges the letters @no-tablet @touch', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const order = headerLink(page, copy.text.whatsappWord);
+  const { height } = await boxOf(order);
+  await enlargeText(page);
+  await expect(async () => {
+    const enlarged = await boxOf(order);
+    expect(enlarged.height).toBeGreaterThan(height);
+  }).toPass();
+  await expectAsWideAsPage(brandLogo(page), order);
+});
 
 test('a small phone orders with the words of the button alone @no-tablet', async ({ page }) => {
   await page.setViewportSize(smallPhoneViewport);

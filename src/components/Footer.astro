@@ -11,8 +11,10 @@ const hasLinks = hasPrivacyLink || isPreview;
 <footer class="footer" data-part="footer">
   <div class="footer-content">
     <div class="footer-shop footer-texts">
-      <p class="footer-tagline" data-part="footer-tagline">
-        {copy.text.shopTagline}
+      <p class="footer-tagline">
+        <span class="footer-tagline-words" data-part="footer-tagline">
+          {copy.text.shopTagline}
+        </span>
       </p>
       <p data-part="footer-delivery">{copy.text.deliveryArea}</p>
     </div>
@@ -68,7 +70,7 @@ const hasLinks = hasPrivacyLink || isPreview;
   .footer-content {
     display: flex;
     font-size: var(--font-size-12);
-    gap: var(--space-4);
+    gap: var(--space-4) var(--space-12);
     justify-content: space-between;
     line-height: var(--line-height-snug);
     margin-inline: auto;
@@ -77,6 +79,10 @@ const hasLinks = hasPrivacyLink || isPreview;
 
     @container (width <= 24em) {
       flex-direction: column;
+    }
+
+    @container (width > 24em) {
+      flex-wrap: wrap;
     }
 
     @container (width > 42.5em) {
@@ -101,15 +107,12 @@ const hasLinks = hasPrivacyLink || isPreview;
   }
 
   .footer-shop {
-    flex: none;
     justify-items: start;
   }
 
   .footer-side {
     @container (width > 24em) {
-      grid-template-columns: minmax(0, 1fr);
       justify-items: end;
-      min-width: 0;
     }
 
     @container (width > 24em) and (width <= 42.5em) {
@@ -120,15 +123,21 @@ const hasLinks = hasPrivacyLink || isPreview;
   .footer-tagline {
     font-size: var(--font-size-14);
     font-weight: 800;
+
+    @container (width > 24em) {
+      contain: inline-size;
+    }
+  }
+
+  .footer-tagline-words {
+    display: block;
+    max-width: 100cqw;
+    width: max-content;
   }
 
   .footer-texts {
     display: grid;
     gap: var(--space-4);
-
-    @container (width > 24em) {
-      white-space: nowrap;
-    }
   }
 
   .footer:not([data-in]) {

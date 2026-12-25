@@ -59,6 +59,10 @@ const Tag = isLink ? 'a' : 'button';
     }
   }
 
+  .header-icon-button:focus-visible {
+    z-index: var(--layer-raised);
+  }
+
   .header-icon-button:focus-visible:hover {
     @media (hover: none) {
       opacity: 0.82;
