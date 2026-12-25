@@ -111,11 +111,12 @@ export const copy = {
     labelDeskWholeThingsInSizes: 'A mesa inteira,\ncom P, M e G',
     labelDeskZoomHint: 'Toque em um item para ampliar.',
     labelExtraAdd: 'Adicionar aluninho',
-    labelExtraDetail: 'Um bonequinho com o penteado e a fardinha da criança, bem ao lado do nome.',
+    labelExtraBoyWords: 'Sou eu, ué!\nOlha o topete!',
+    labelExtraDetail: 'A própria criança em desenho, com penteado e fardinha, ao lado do nome.',
     labelExtraEverywhere: 'em qualquer item',
+    labelExtraGirlWords: 'Essa sou eu!\nE esse aí?',
     labelExtraHeading: 'Do seu jeitinho',
-    labelExtraIntro:
-      'Você também pode ter um aluninho nas etiquetas: um bonequinho inspirado na criança, com penteado e fardinha do colégio.',
+    labelExtraIntro: 'O aluninho é a própria criança em desenho, com o penteado e a fardinha dela.',
     labelExtraPill: 'Aluninhos',
     labelFactGift:
       'Na compra de um kit, você ganha um chaveirinho personalizado, ideal para etiquetar a mochila ou estojo da criança.',

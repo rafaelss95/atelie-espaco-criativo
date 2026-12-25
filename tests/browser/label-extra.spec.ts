@@ -1,7 +1,6 @@
 import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import type { Box } from '#tests/browser/helpers/boxes';
 import {
   copy,
   labelExtraPrice,
@@ -26,7 +25,6 @@ const EXTRA_LINE = labelOrderExtra('Aluninho R$ 28,00');
 const KIT_PATH = '/etiquetas/kit-basico';
 const MIDDLE_IN_PIXELS = 2;
 const PICTURE_COUNT = 2;
-const PICTURE_ROOM_IN_PIXELS = 4;
 const READABLE_CONTRAST = 4.5;
 const RIGHT_SHARE = 0.75;
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
@@ -281,30 +279,6 @@ test('the home page shows the extra with nothing to click', async ({ page }) => 
   await expect(section.locator('a, button, input, [tabindex]')).toHaveCount(0);
 });
 
-for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`the words of the home call sit in the middle of its card at ${String(
-    viewport.width,
-  )} pixels @no-tablet`, async ({ page }) => {
-    const call = await openCall(page, viewport);
-    const { left: middle } = centerOf(await boxOf(call));
-    for (const text of await call.locator('p').evaluateAll(textBoxes)) {
-      expect(Math.abs(centerOf(text).left - middle)).toBeLessThan(MIDDLE_IN_PIXELS);
-    }
-  });
-
-  test(`the pictures of the home call keep one distance from its sides at ${String(
-    viewport.width,
-  )} pixels @no-tablet`, async ({ page }) => {
-    const call = await openCall(page, viewport);
-    const card = await boxOf(call);
-    const [first, last] = await boxesOf(call.locator('img'));
-    const left = (first?.x ?? 0) - card.x;
-    const right = card.x + card.width - (last?.x ?? 0) - (last?.width ?? 0);
-    expect(left).toBeGreaterThan(PICTURE_ROOM_IN_PIXELS);
-    expect(Math.abs(left - right)).toBeLessThan(MIDDLE_IN_PIXELS);
-  });
-}
-
 for (const theme of Object.values(ThemeName)) {
   test(`the chosen extra is readable in the ${theme} theme`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -332,14 +306,6 @@ for (const theme of Object.values(ThemeName)) {
 
 function childrenOf(card: Locator): Locator {
   return card.locator('[data-part="school-child"]');
-}
-
-async function openCall(page: Page, viewport: ViewportSize): Promise<Locator> {
-  await page.setViewportSize(viewport);
-  await page.goto('/');
-  const call = page.locator('[data-part="label-extra-call"]');
-  await expect(call.locator('img')).toHaveCount(PICTURE_COUNT);
-  return call;
 }
 
 async function openExtra(page: Page, viewport: ViewportSize): Promise<Locator> {
@@ -382,14 +348,6 @@ function movingProperties(part: Locator): Promise<string[]> {
 
 function strongPinkOf(card: Locator): Promise<string> {
   return card.evaluate((element) => getComputedStyle(element, '::before').opacity);
-}
-
-function textBoxes(texts: ReadonlyArray<Element>): Box[] {
-  return texts.map((text) => {
-    const range = document.createRange();
-    range.selectNodeContents(text);
-    return range.getBoundingClientRect();
-  });
 }
 
 function totalOf(page: Page): Locator {

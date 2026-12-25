@@ -1,19 +1,15 @@
 ---
-import { Picture } from 'astro:assets';
-import boyLabel from '#assets/school-labels/boy-student-label.webp';
-import girlLabel from '#assets/school-labels/girl-student-label.webp';
+import LabelBalloon from '#components/LabelBalloon.astro';
 import LabelIcon from '#components/LabelIcon.astro';
+import LabelWithStudent from '#components/LabelWithStudent.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { copy, labelExtraPrice } from '#source/copy';
 import { activeLabelExtra } from '#source/label-extra';
+import { SchoolChildName } from '#source/school-child-name';
 import { priceText } from '#source/school-label-price';
 
 const extra = await activeLabelExtra();
-const pictures = [
-  { alt: extra?.pictureAlt ?? '', picture: girlLabel, side: 'left' },
-  { alt: '', picture: boyLabel, side: 'right' },
-] as const;
 ---
 {extra != null && (
   <Section ariaLabel={copy.text.labelExtraHeading} part="label-extra-section">
@@ -23,23 +19,16 @@ const pictures = [
       label={copy.text.labelExtraPill}
     />
     <div class="label-extra-section-body" data-part="label-extra-call">
-      <div class="label-extra-section-pictures">
-        {pictures.map(({ alt, picture, side }) => (
-          <div class="label-extra-section-frame" data-side={side}>
-            <Picture
-              alt={alt}
-              class="label-extra-section-picture"
-              decoding="sync"
-              fallbackFormat="webp"
-              formats={['avif']}
-              quality={60}
-              sizes="(width > 60rem) 17rem, 14rem"
-              src={picture}
-              widths={[270, 540, 810]}
-            />
-          </div>
-        ))}
-      </div>
+      <LabelBalloon
+        child={SchoolChildName.GIRL}
+        words={copy.text.labelExtraGirlWords}
+      />
+      <LabelBalloon
+        child={SchoolChildName.BOY}
+        words={copy.text.labelExtraBoyWords}
+      />
+      <LabelWithStudent alt={extra.pictureAlt} child={SchoolChildName.GIRL} />
+      <LabelWithStudent alt="" child={SchoolChildName.BOY} />
       <div class="label-extra-section-copy">
         <p class="label-extra-section-intro">{copy.text.labelExtraIntro}</p>
         <p class="label-extra-section-price">
@@ -68,62 +57,61 @@ const pictures = [
   }
 
   .label-extra-section-body {
-    align-items: center;
     background: var(--color-surface);
     border: 0.1875rem dashed var(--label-tone-pink);
     border-radius: var(--radius-card);
     display: grid;
+    row-gap: var(--space-18);
     text-align: center;
 
     @media (--screen-45-to-60) {
-      grid-template-columns: 17rem minmax(0, 20rem);
-      justify-content: center;
+      column-gap: var(--space-8);
+      grid-template: 'girl-words boy-words copy' auto 'girl boy copy' auto / 11.5rem 11.5rem minmax(
+          0,
+          1fr
+        );
+      padding: var(--space-20) var(--space-16);
     }
 
     @media (--screen-from-60) {
-      gap: var(--space-24);
-      grid-template-columns: minmax(0, 17rem) minmax(0, 24rem) minmax(0, 17rem);
-      justify-content: space-between;
-      padding: var(--space-28) var(--space-32);
+      column-gap: var(--space-12);
+      grid-template: 'girl-words boy-words copy' auto 'girl boy copy' auto / 15rem 15rem minmax(
+          0,
+          1fr
+        );
+      padding: var(--space-24) var(--space-32);
     }
 
-    @media (--screen-up-to-60) {
-      gap: var(--space-20);
+    @media (--small-screen) {
+      column-gap: var(--space-8);
+      grid-template:
+        'girl-words boy-words' auto 'girl boy' auto 'copy copy' auto / minmax(
+          0,
+          12rem
+        )
+        minmax(0, 12rem);
+      justify-content: center;
       padding: var(--space-20) var(--space-16);
     }
   }
 
   .label-extra-section-copy {
+    align-content: center;
     display: grid;
     gap: var(--space-14);
-  }
+    grid-area: copy;
 
-  .label-extra-section-frame {
-    @media (--screen-up-to-60) {
-      position: absolute;
-      width: 79%;
+    @media (--screen-45-to-60) {
+      padding-left: var(--space-16);
     }
-  }
 
-  .label-extra-section-frame[data-side='left'] {
-    rotate: -4deg;
-
-    @media (--screen-up-to-60) {
-      left: 1.5%;
-      top: 3%;
+    @media (--screen-from-45) {
+      justify-self: center;
+      max-width: 27rem;
     }
-  }
-
-  .label-extra-section-frame[data-side='right'] {
-    rotate: 4deg;
 
     @media (--screen-from-60) {
-      order: 1;
-    }
-
-    @media (--screen-up-to-60) {
-      bottom: 3%;
-      right: 1.5%;
+      padding-left: var(--space-28);
     }
   }
 
@@ -137,28 +125,6 @@ const pictures = [
 
     @media (--screen-up-to-60) {
       font-size: var(--font-size-16);
-    }
-  }
-
-  .label-extra-section-picture {
-    border-radius: 4.5% / 6.5%;
-    box-shadow: 0 0.1875rem 0.375rem rgb(71 37 49 / 26%);
-    display: block;
-    filter: var(--cutout-filter);
-    height: auto;
-    width: 100%;
-  }
-
-  .label-extra-section-pictures {
-    @media (--screen-from-60) {
-      display: contents;
-    }
-
-    @media (--screen-up-to-60) {
-      aspect-ratio: 742 / 816;
-      justify-self: center;
-      position: relative;
-      width: min(100%, 17rem);
     }
   }
 

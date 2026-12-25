@@ -54,6 +54,19 @@ export function whileMotionIsWelcome(page: Page, start: (signal: AbortSignal) =>
   restart();
 }
 
+export async function whileSceneLasts(
+  signal: AbortSignal,
+  work: () => Promise<void>,
+): Promise<void> {
+  try {
+    await work();
+  } catch (error) {
+    if (!signal.aborted) {
+      throw error;
+    }
+  }
+}
+
 async function gestureOften(
   child: SchoolChild,
   friend: SchoolChild | undefined,
@@ -81,7 +94,7 @@ async function play(
   scene: Scene,
 ): Promise<void> {
   const { manner, signal } = scene;
-  try {
+  await whileSceneLasts(signal, async () => {
     await child.rest(manner.startPause);
     await Promise.all([
       child.blinkOften(),
@@ -89,11 +102,7 @@ async function play(
       gestureOften(child, friend, scene),
       manner.talkPause == null ? null : talkOften(child, manner.talkPause, signal),
     ]);
-  } catch (error) {
-    if (!signal.aborted) {
-      throw error;
-    }
-  }
+  });
 }
 
 async function talkOften(child: SchoolChild, pause: Range, signal: AbortSignal): Promise<void> {

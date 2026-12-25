@@ -120,6 +120,9 @@
   --label-picture-ratio: 1 / 1.05;
   --label-picture-scale: 1;
   --label-rows: auto minmax(0, 1fr);
+  --label-student-lips: #7d1f33;
+  --label-student-outline: #1b1310;
+  --label-student-tongue: #f4738a;
   --label-tone-ink: #16245c;
   --lift-distance: -0.1875rem;
   --main-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2), env(safe-area-inset-left), env(safe-area-inset-right));
