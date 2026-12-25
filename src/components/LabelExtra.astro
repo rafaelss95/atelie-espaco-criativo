@@ -75,17 +75,12 @@ const extra = await activeLabelExtra();
 
     @media (--screen-from-45) {
       column-gap: var(--space-14);
-      grid-template: var(
-        --extra-areas,
-        '. pictures box' minmax(var(--space-6), 1fr) 'name pictures box' auto
-          'price pictures box' auto 'detail pictures box' auto '.. pictures box'
-          minmax(var(--space-6), 1fr) / minmax(0, 1fr) min(46cqw, 18rem) auto
-      );
+      grid-template:
+        'head head' auto
+        'detail pictures' minmax(0, 1fr) / minmax(0, 1fr) 15.25rem;
       height: 100%;
       min-height: 7.25rem;
-      padding: var(--extra-start-room, 0)
-        var(--extra-end-room, calc(var(--card-room) - 0.5rem)) 0
-        var(--card-room);
+      padding: var(--space-6) 0 0 var(--card-room);
     }
 
     @media (--small-screen) {
@@ -131,7 +126,6 @@ const extra = await activeLabelExtra();
     text-wrap: balance;
 
     @media (--screen-from-45) {
-      align-self: var(--extra-detail-place, start);
       font-size: var(--font-size-13);
       padding-top: var(--space-2);
     }
@@ -142,11 +136,17 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra-head {
-    align-items: center;
-    display: var(--extra-head-display, contents);
-    gap: min(3cqw, var(--space-10));
-    grid-area: head;
-    padding-right: calc(var(--card-room) - 0.5rem);
+    @media (--screen-from-45) {
+      align-items: center;
+      display: flex;
+      gap: var(--space-10);
+      grid-area: head;
+      padding-right: var(--extra-head-end, var(--card-room));
+    }
+
+    @media (--small-screen) {
+      display: contents;
+    }
   }
 
   .label-extra-input {
@@ -167,7 +167,7 @@ const extra = await activeLabelExtra();
     line-height: var(--line-height-snug);
 
     @media (--screen-from-45) {
-      font-size: var(--extra-name-size, var(--font-size-16));
+      font-size: var(--font-size-18);
     }
 
     @media (--small-screen) {
@@ -177,12 +177,18 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra-offer {
-    align-items: center;
-    column-gap: min(3cqw, var(--space-10));
-    display: var(--extra-head-display, contents);
-    flex: 1;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    @media (--screen-from-45) {
+      align-items: center;
+      column-gap: var(--space-10);
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    @media (--small-screen) {
+      display: contents;
+    }
   }
 
   .label-extra-price {

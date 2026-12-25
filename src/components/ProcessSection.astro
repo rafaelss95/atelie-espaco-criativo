@@ -9,7 +9,7 @@ import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SewingMachineIcon from '#components/SewingMachineIcon.astro';
 import { copy } from '#source/copy';
-import { whatsappMeHref } from '#source/whatsapp-href';
+import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 ---
 <Section ariaLabel={copy.text.howWeFulfillOrdersHeading} id="como-funciona">
   <SectionHeading
@@ -23,7 +23,7 @@ import { whatsappMeHref } from '#source/whatsapp-href';
       {copy.text.processStepChooseDetailPrefix}{' '}
       <a
         class="inline-link"
-        href={whatsappMeHref()}
+        href={whatsappSiteOrderHref()}
         rel="noopener"
         target="_blank"
       >

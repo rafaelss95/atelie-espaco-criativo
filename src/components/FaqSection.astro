@@ -4,6 +4,7 @@ import FaqChildren from '#components/FaqChildren.astro';
 import QuestionIcon from '#components/QuestionIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import TextWithAddress from '#components/TextWithAddress.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import { copy } from '#source/copy';
 import { SchoolChildName } from '#source/school-child-name';
@@ -85,7 +86,9 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
                   <strong class="faq-section-part">{heading}</strong>
                 )}
                 {text.split('\n').map((paragraph) => (
-                  <p>{paragraph}</p>
+                  <p>
+                    <TextWithAddress text={paragraph} />
+                  </p>
                 ))}
               </>
             ))}
