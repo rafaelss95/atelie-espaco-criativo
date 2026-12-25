@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxesOf, boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
+import { boxesOf, boxOf, centerOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import { TRANSPARENT } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
 import { tokenColor } from '#tests/browser/helpers/themes';
@@ -269,7 +269,30 @@ for (const slug of ['cartela-avulsa-mista', 'kit-basico']) {
     await page.goto(`/catalogo/${slug}`);
     const facts = page.locator('[data-part="school-label-facts"]');
     await expect(facts.getByText('Conteúdo', { exact: true })).toBeVisible();
-    await expect(facts.getByRole('button', { name: copy.text.labelUsesLink })).toBeVisible();
+  });
+}
+
+for (const viewport of [
+  desktopViewport,
+  laptopViewport,
+  tabletViewport,
+  phoneViewport,
+  narrowPhoneViewport,
+]) {
+  test(`the link to the desk stands right below the picture of every item at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const slug of itemSlugs) {
+      await page.goto(`/catalogo/${slug}`);
+      const picture = await boxOf(page.locator('[data-part="label-picture"]'));
+      const row = await boxOf(page.locator('[data-part="label-uses"]'));
+      const link = await boxOf(page.getByRole('button', { name: copy.text.labelUsesLink }));
+      expect(row.y, slug).toBeCloseTo(picture.y + picture.height, 0);
+      expect(centerOf(link).left, slug).toBeCloseTo(centerOf(picture).left, 0);
+      expect(centerOf(link).top, slug).toBeCloseTo(centerOf(row).top, 0);
+      expect(await horizontalOverflow(page), slug).toBeLessThanOrEqual(0);
+    }
   });
 }
 

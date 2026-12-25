@@ -19,9 +19,7 @@ type Properties = { label: string; name: string; options: ChoiceOption[] };
 const { label, name, options } = Astro.props as Properties;
 ---
 <fieldset aria-label={label} class="choice-fieldset">
-  <ChoiceTop label={label}>
-    <slot />
-  </ChoiceTop>
+  <ChoiceTop label={label} />
   <div
     class="choice-fieldset-options"
     data-count={options.length}

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy, labelDeskKeychain, labelDeskSticker } from '#source/copy';
 import { keychainPlaces, stickerPlaces } from '#source/desk-labels';
-import { boxOf, centerOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
+import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import {
   crowdedOrder,
   deskViewports,
@@ -17,13 +17,11 @@ import { settlePage } from '#tests/browser/helpers/motion';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
   desktopViewport,
-  narrowPhoneViewport,
   phoneViewport,
   sidewaysPhoneViewport,
   sizeName,
 } from '#tests/browser/helpers/viewports';
 
-const EDGE_IN_PIXELS = 1;
 const MEASURE = '4x4 cm';
 const THING_LINES = 2;
 const desks = [
@@ -91,23 +89,6 @@ for (const { names, path, places, things } of desks) {
       }
     }
   });
-
-  for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
-    test(`the link to the desk stands alone below the picture of ${path} at ${String(viewport.width)} pixels @no-tablet`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(viewport);
-      await page.goto(path);
-      const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
-      const uses = page.locator('[data-part="label-uses-row"]');
-      const row = await boxOf(uses);
-      const link = await boxOf(uses.getByRole('button', { name: copy.text.labelUsesLink }));
-      expect(row.y).toBeGreaterThanOrEqual(picture.y + picture.height - EDGE_IN_PIXELS);
-      expect(centerOf(link).left).toBeCloseTo(centerOf(row).left, 0);
-      expect(centerOf(link).top).toBeCloseTo(centerOf(row).top, 0);
-      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-    });
-  }
 
   for (const viewport of [
     desktopViewport,
