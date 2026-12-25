@@ -16,17 +16,20 @@ import { orderMessage } from '#tests/browser/helpers/order-message';
 import { saveTheme, ThemeName, tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
+  laptopViewport,
   narrowPhoneViewport,
   phoneViewport,
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
 const EXTRA_LINE = labelOrderExtra('Aluninho R$ 28,00');
+const KEYCHAIN_PATH = '/catalogo/chaveiro';
 const KIT_PATH = '/catalogo/kit-basico';
 const MIDDLE_IN_PIXELS = 2;
 const PICTURE_COUNT = 2;
 const READABLE_CONTRAST = 4.5;
 const RIGHT_SHARE = 0.75;
+const SHEET_PATH = '/catalogo/cartela-avulsa';
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const labels = await activeSchoolLabels();
 
@@ -208,19 +211,42 @@ for (const viewport of [phoneViewport, narrowPhoneViewport]) {
   });
 }
 
-test('the name, the price, and the box of the extra share one line on a wide screen @no-tablet', async ({
-  page,
-}) => {
-  const extra = await openExtra(page, desktopViewport);
-  const name = await boxOf(extra.getByText(copy.text.labelExtraAdd));
-  const price = await boxOf(extra.getByText(labelExtraPrice('R$ 28,00')));
-  const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
-  expect(name.x + name.width).toBeLessThan(price.x);
-  expect(price.x + price.width).toBeLessThan(box.x);
-  for (const part of [name, price]) {
-    expect(Math.abs(centerOf(part).top - centerOf(box).top)).toBeLessThan(MIDDLE_IN_PIXELS);
-  }
-});
+for (const viewport of [desktopViewport, laptopViewport, tabletViewport]) {
+  test(`the extra looks the same in every item at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const path of [KIT_PATH, SHEET_PATH, KEYCHAIN_PATH, STICKER_PATH]) {
+      const extra = await openExtra(page, viewport, path);
+      const card = await boxOf(extra);
+      const name = await boxOf(extra.getByText(copy.text.labelExtraAdd));
+      const price = await boxOf(extra.getByText(labelExtraPrice('R$ 28,00')));
+      const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
+      const labelsBox = await boxOf(extra.getByRole('img'));
+      expect(name.x + name.width, path).toBeLessThan(price.x);
+      expect(price.x + price.width, path).toBeLessThan(box.x);
+      for (const part of [name, price]) {
+        expect(Math.abs(centerOf(part).top - centerOf(box).top), path).toBeLessThan(
+          MIDDLE_IN_PIXELS,
+        );
+      }
+      expect(box.y + box.height, path).toBeLessThan(labelsBox.y);
+      expect(labelsBox.x + labelsBox.width, path).toBeCloseTo(card.x + card.width, 0);
+      expect(labelsBox.y + labelsBox.height, path).toBeCloseTo(card.y + card.height, 0);
+    }
+  });
+
+  test(`the box of the extra ends in line with the total below it at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    for (const path of [KEYCHAIN_PATH, STICKER_PATH]) {
+      const extra = await openExtra(page, viewport, path);
+      const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
+      const total = await boxOf(totalOf(page));
+      expect(box.x + box.width, path).toBeCloseTo(total.x + total.width, 0);
+    }
+  });
+}
 
 for (const viewport of [tabletViewport, phoneViewport]) {
   test(`the extra crosses the card of the item above the total at ${String(viewport.width)} pixels @no-tablet`, async ({
@@ -324,9 +350,9 @@ function childrenOf(card: Locator): Locator {
   return card.locator('[data-part="school-child"]');
 }
 
-async function openExtra(page: Page, viewport: ViewportSize): Promise<Locator> {
+async function openExtra(page: Page, viewport: ViewportSize, path = KIT_PATH): Promise<Locator> {
   await page.setViewportSize(viewport);
-  await page.goto(KIT_PATH);
+  await page.goto(path);
   return page.locator('[data-part="label-extra"]');
 }
 
