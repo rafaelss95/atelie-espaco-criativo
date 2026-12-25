@@ -3,7 +3,7 @@ import { isPreviewBuild, isPublishedBuild } from '#source/preview-build';
 const SAMPLE_SWITCH = 'on';
 const publishedMetrics: Metrics = {
   recorderHost: 'https://us.i.posthog.com',
-  recorderKey: null,
+  recorderKey: 'phc_nMGsWto9B4ytp6hiiLKtbrTUgFwqMUsvHtH9WS5q5mgK',
   visitsToken: '8fa3f8d1e81e44c0a447b8bcf63b941e',
 };
 const previewMetrics: Metrics = { ...publishedMetrics, recorderKey: null, visitsToken: null };

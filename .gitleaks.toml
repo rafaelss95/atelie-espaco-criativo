@@ -4,5 +4,8 @@ title = "atelie-espaco-criativo"
 useDefault = true
 
 [[allowlists]]
-description = "Public key that every page already sends to the browser: the Cloudflare Web Analytics site token"
-regexes = ['''^8fa3f8d1e81e44c0a447b8bcf63b941e$''']
+description = "Public keys that every page already sends to the browser: the Cloudflare Web Analytics site token and the PostHog project key, which only lets a page send events"
+regexes = [
+  '''^8fa3f8d1e81e44c0a447b8bcf63b941e$''',
+  '''^phc_nMGsWto9B4ytp6hiiLKtbrTUgFwqMUsvHtH9WS5q5mgK$''',
+]

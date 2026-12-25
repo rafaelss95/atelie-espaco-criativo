@@ -173,6 +173,19 @@ test('the details of the child reach no metric', async ({ page }) => {
   }
 });
 
+test('every event and every recording carries the address of the site', async ({ page }) => {
+  const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
+  await page.goto(KIT_PATH);
+  await page.locator('[data-part="label-order-link"]').click();
+  await expect.poll(() => recorderText(visit)).toContain('whatsapp_clicked');
+  await expect
+    .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
+    .toContain(`"$snapshot_data":[{"type":4,"data":{"href":"${METRICS_ADDRESS}${KIT_PATH}"`);
+  const sent = recorderText(visit);
+  const eventCount = countOf(sent, '"event":"') - countOf(sent, '"event":"$snapshot"');
+  expect(countOf(sent, `"$host":"${new URL(METRICS_ADDRESS).host}"`)).toBe(eventCount);
+});
+
 test('the answer in another tab stops the recording and starts it again', async ({
   context,
   page,
@@ -254,6 +267,10 @@ async function answerInNewTab(context: BrowserContext, choice: CookieChoice): Pr
   await tab.goto('/apple-touch-icon.png');
 }
 
+function countOf(text: string, part: string): number {
+  return text.split(part).length - 1;
+}
+
 async function endOf(locator: Locator): Promise<number> {
   const box = await boxOf(locator);
   return box.y + box.height;
@@ -293,7 +310,7 @@ async function openKitOnPhone(
 }
 
 function recordedPageCount(visit: MetricsVisit): number {
-  return recorderText(visit).split('"event":"$pageview"').length - 1;
+  return countOf(recorderText(visit), '"event":"$pageview"');
 }
 
 type FooterLines = { delivery: Box; legal: Box; link: Box; tagline: Box };
