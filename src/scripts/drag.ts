@@ -50,7 +50,7 @@ export function startDrag(carousel: HTMLElement, ring: DraggedRing, signal: Abor
   listenToKeysAndWheel(carousel, ring, signal);
 }
 
-function ignoreClickAfterDrag(carousel: HTMLElement, signal: AbortSignal): void {
+export function ignoreClickAfterDrag(carousel: HTMLElement, signal: AbortSignal): void {
   carousel.addEventListener(
     'click',
     (event) => {

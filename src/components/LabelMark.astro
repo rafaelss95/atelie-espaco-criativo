@@ -25,6 +25,14 @@ const { mark } = Astro.props as Properties;
     width: var(--label-mark-size, 2rem);
   }
 
+  .label-mark[data-mark=''] {
+    --label-tone: conic-gradient(
+      var(--label-tone-pink) 33.3%,
+      var(--label-tone-teal) 33.3% 66.6%,
+      var(--label-tone-yellow) 66.6%
+    );
+  }
+
   .label-mark[data-mark='G'] {
     --label-tone: var(--label-tone-yellow);
   }

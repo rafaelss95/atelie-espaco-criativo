@@ -67,6 +67,7 @@ type PictureModule = { default: ImageMetadata };
     filter: var(--photo-filter);
 
     @media (--beyond-upright-phone) {
+      aspect-ratio: var(--picture-ratio, auto);
       height: auto;
       width: 100%;
     }

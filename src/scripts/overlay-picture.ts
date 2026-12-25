@@ -1,4 +1,5 @@
 import { findPart } from '#scripts/elements';
+import { startPictureLoading } from '#scripts/picture-loading';
 
 const WHOLE_IN_PERCENT = 100;
 
@@ -8,16 +9,11 @@ export function startOverlayPicture(overlay: HTMLElement, signal: AbortSignal): 
   if (frame == null || picture == null) {
     return;
   }
-  const settle = (): void => {
-    frame.toggleAttribute('data-loading', false);
-  };
   const width = Number(picture.getAttribute('width'));
   const ratio = width / Number(picture.getAttribute('height'));
   overlay.style.setProperty('--picture-ratio', String(ratio));
   overlay.style.setProperty('--picture-width', `${String(width)}px`);
-  frame.toggleAttribute('data-loading', !picture.complete);
-  picture.addEventListener('error', settle, { signal });
-  picture.addEventListener('load', settle, { signal });
+  startPictureLoading(frame, picture, signal);
   startPictureView(frame, picture, signal);
 }
 

@@ -1,6 +1,6 @@
 ---
-import HeartIcon from '#components/HeartIcon.astro';
 import Overlay from '#components/Overlay.astro';
+import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import WholeLabelPicture from '#components/WholeLabelPicture.astro';
@@ -33,10 +33,8 @@ const { label } = Astro.props as Properties;
 </button>
 <Overlay id={overlayId} isPicture title={label.name}>
   <div class="enlarge-label-picture-frame" data-part="picture-frame">
-    <span class="enlarge-label-picture-loading" data-part="picture-heart">
-      <HeartIcon />
-    </span>
     <WholeLabelPicture label={label} />
+    <PictureLoading />
     <PictureNote />
   </div>
 </Overlay>
@@ -68,28 +66,6 @@ const { label } = Astro.props as Properties;
     position: absolute;
   }
 
-  .enlarge-label-picture-frame:not([data-loading])
-    .enlarge-label-picture-loading {
-    display: none;
-  }
-
-  .enlarge-label-picture-frame[data-loading] {
-    background: var(--color-surface-rose);
-  }
-
-  .enlarge-label-picture-loading {
-    inset: 0;
-    margin-inline: auto;
-    place-self: center;
-    position: absolute;
-    width: fit-content;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: enlarge-label-picture-beat var(--duration-700) ease-in-out
-        infinite alternate;
-    }
-  }
-
   .enlarge-label-picture:active {
     opacity: 0.85;
 
@@ -117,16 +93,6 @@ const { label } = Astro.props as Properties;
     @media (--large-screen) {
       inset: 0;
       position: absolute;
-    }
-  }
-
-  @keyframes enlarge-label-picture-beat {
-    from {
-      scale: 0.85;
-    }
-
-    to {
-      scale: 1.15;
     }
   }
 </style>

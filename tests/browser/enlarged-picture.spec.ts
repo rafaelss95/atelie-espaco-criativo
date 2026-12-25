@@ -142,7 +142,7 @@ test('the keyboard moves a picture wider than the phone and a ring shows it @no-
   await expect.poll(() => leftEdge(picture)).toBeLessThan(start);
 });
 
-test('a heart waits in the middle of the frame while the picture loads @safari', async ({
+test('a pencil writes in the middle of the frame while the picture loads @safari', async ({
   page,
 }) => {
   await page.goto('/etiquetas/kit-basico');
@@ -151,10 +151,12 @@ test('a heart waits in the middle of the frame while the picture loads @safari',
   const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
   await expect(frame).toHaveAttribute('data-loading');
   await settlePage(page);
-  const heart = centerOf(await boxOf(frame.locator('[data-part="picture-heart"] svg')));
+  const loading = frame.getByRole('status');
+  await expect(loading).toContainText(copy.text.pictureLoading);
+  const words = centerOf(await boxOf(loading));
   const middle = centerOf(await boxOf(frame));
-  expect(Math.abs(heart.left - middle.left)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
-  expect(Math.abs(heart.top - middle.top)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  expect(Math.abs(words.left - middle.left)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  expect(Math.abs(words.top - middle.top)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
 async function expectWholePicture(overlay: Locator): Promise<void> {

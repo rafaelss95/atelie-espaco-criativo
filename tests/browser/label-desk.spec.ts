@@ -2,6 +2,7 @@ import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelDeskNote } from '#source/copy';
 import { boxOf, horizontalOverflow, overlaps } from '#tests/browser/helpers/boxes';
+import { holdPictures } from '#tests/browser/helpers/hold-pictures';
 import { fillOrder, KIT_PATH, openDesk } from '#tests/browser/helpers/label-desk';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
@@ -10,6 +11,7 @@ import {
   isPhone,
   narrowPhoneViewport,
   phoneViewport,
+  sidewaysPhoneViewport,
   sizeName,
 } from '#tests/browser/helpers/viewports';
 
@@ -19,6 +21,8 @@ const crowdedOrder = {
   theme: 'Superheróis e princesas da floresta encantada com coalas',
 };
 const marks = ['P', 'M', 'G'];
+const shortOrder = { name: 'Ana', schoolClass: '2º B', theme: 'Sereia' };
+const widestNoteOrder = { name: 'Ana', schoolClass: '2º B', theme: 'Patrulha Canina' };
 
 for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
   test(`every label on the desk of ${slug} takes the name and the class of the order @safari`, async ({
@@ -57,7 +61,10 @@ test('the desk reads in the order of its sizes', async ({ page }) => {
   await page.goto(KIT_PATH);
   const desk = await openDesk(page);
   const sizes = desk.locator('[data-part="label-desk-size"]');
-  await expect(sizes).toHaveText(marks.map((mark) => new RegExp(`^\\s*${mark}`, 'u')));
+  await expect(sizes).toHaveText(
+    [copy.text.labelDeskWhole, ...marks].map((words) => new RegExp(`^\\s*${words}`, 'u')),
+  );
+  await expect(sizes.first()).toHaveAttribute('aria-pressed', 'true');
   const pins = desk.locator('[data-part="label-desk-pin"]');
   const [small, medium, large] = await Promise.all(
     marks.map((mark) => boxOf(pins.filter({ hasText: mark }))),
@@ -75,22 +82,32 @@ for (const viewport of [
   { height: 553, width: 375 },
   { height: 568, width: 320 },
   { height: 342, width: 750 },
+  { height: 331, width: 667 },
+  { height: 304, width: 640 },
+  { height: 600, width: 712 },
+  { height: 667, width: 640 },
 ]) {
-  test(`the desk fits a screen of ${sizeName(viewport)} with and without a name @safari @no-tablet`, async ({
+  test(`the desk keeps one height without scrolling on a screen of ${sizeName(viewport)} @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
     const desk = await openDesk(page);
     const dialog = page.getByRole('dialog');
-    await expect.poll(() => dialog.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
-    await page.keyboard.press('Escape');
-    await expect(desk).toBeHidden();
-    await fillOrder(page, crowdedOrder);
-    await openDesk(page);
-    await expect(desk.getByText(labelDeskNote(crowdedOrder.theme))).toBeVisible();
-    await expect.poll(() => dialog.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
     await settlePage(page);
+    const { height } = await boxOf(dialog);
+    expect(await dialog.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
+    for (const order of [shortOrder, widestNoteOrder, crowdedOrder]) {
+      await page.keyboard.press('Escape');
+      await expect(desk).toBeHidden();
+      await fillOrder(page, order);
+      await openDesk(page);
+      await expect(desk.getByText(labelDeskNote(order.theme))).toBeVisible();
+      await settlePage(page);
+      const filled = await boxOf(dialog);
+      expect(filled.height).toBeCloseTo(height);
+      expect(await dialog.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
+    }
     const note = await boxOf(desk.locator('[data-part="picture-note"]'));
     for (const label of await desk.locator('[data-part="label-desk-name"]').all()) {
       expect(overlaps(await boxOf(label), note)).toBe(false);
@@ -115,6 +132,26 @@ test('each size says its things on a low screen too @no-tablet', async ({ page }
     await expect(desk.getByRole('button', { name: things })).toBeVisible();
   }
 });
+
+for (const viewport of [desktopViewport, phoneViewport, sidewaysPhoneViewport]) {
+  test(`the desk says that its picture loads and keeps its height at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(KIT_PATH);
+    const allow = await holdPictures(page);
+    const desk = await openDesk(page);
+    const dialog = page.getByRole('dialog');
+    const words = desk.getByText(copy.text.pictureLoading);
+    await expect(words).toBeVisible();
+    await settlePage(page);
+    const waiting = await boxOf(dialog);
+    allow();
+    await expect(words).toBeHidden();
+    await settlePage(page);
+    expect(await boxOf(dialog)).toStrictEqual(waiting);
+  });
+}
 
 test('the desk follows the order each time it opens', async ({ page }) => {
   await page.goto(KIT_PATH);

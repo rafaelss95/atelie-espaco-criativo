@@ -1,0 +1,188 @@
+---
+import PencilDrawing from '#components/PencilDrawing.astro';
+import { copy } from '#source/copy';
+---
+<span class="picture-loading" data-part="picture-loading" role="status">
+  <span aria-hidden="true" class="picture-loading-label">
+    <span class="picture-loading-line">
+      <span class="picture-loading-reveal">
+        <span class="picture-loading-word">{copy.text.childNameLabel}</span>
+      </span>
+    </span>
+    <span class="picture-loading-hand">
+      <span class="picture-loading-pencil">
+        <PencilDrawing />
+      </span>
+    </span>
+  </span>
+  <span class="picture-loading-text">{copy.text.pictureLoading}</span>
+</span>
+<style>
+  .picture-loading {
+    align-content: center;
+    background: var(--color-surface-rose);
+    display: grid;
+    gap: var(--space-16);
+    inset: 0;
+    justify-items: center;
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--duration-300) ease,
+        visibility var(--duration-300) ease;
+    }
+  }
+
+  .picture-loading-hand {
+    left: var(--space-20);
+    position: absolute;
+    right: var(--space-20);
+    top: 72%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: picture-loading-write var(--duration-2400) linear infinite
+        var(--loading-state);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: translateX(100%);
+    }
+  }
+
+  .picture-loading-label {
+    background: var(--color-fixed-white);
+    border: 0.1875rem solid var(--label-tone-pink);
+    border-radius: var(--radius-18);
+    color: var(--label-tone-ink);
+    padding: var(--space-20);
+    position: relative;
+    rotate: -3deg;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: picture-loading-hop var(--duration-2400) ease-in-out infinite
+        var(--loading-state);
+    }
+  }
+
+  .picture-loading-line {
+    border-bottom: 0.1875rem dotted var(--label-tone-ink);
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--font-size-26);
+    font-weight: var(--font-weight-display);
+    line-height: var(--line-height-snug);
+  }
+
+  .picture-loading-pencil {
+    display: block;
+    width: 1.5rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: picture-loading-scribble var(--duration-150) ease-in-out
+        infinite alternate var(--loading-state);
+    }
+  }
+
+  .picture-loading-reveal {
+    display: block;
+    overflow: hidden;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: picture-loading-reveal var(--duration-2400) linear infinite
+        var(--loading-state);
+    }
+  }
+
+  .picture-loading-text {
+    color: var(--color-heading);
+    font-size: var(--font-size-16);
+    font-weight: 800;
+  }
+
+  .picture-loading-word {
+    display: block;
+    padding: 0 var(--space-6);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: picture-loading-word var(--duration-2400) linear infinite
+        var(--loading-state);
+    }
+  }
+
+  .picture-loading:not([data-running]) {
+    --loading-state: paused;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .picture-loading[data-running] {
+    --loading-state: running;
+  }
+
+  @keyframes picture-loading-hop {
+    0%,
+    62%,
+    82%,
+    100% {
+      transform: translateY(0);
+    }
+
+    70% {
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  @keyframes picture-loading-reveal {
+    0% {
+      opacity: 1;
+      transform: translateX(-100%);
+    }
+
+    58%,
+    86% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    96%,
+    100% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes picture-loading-scribble {
+    from {
+      transform: translateY(-0.375rem) rotate(-4deg);
+    }
+
+    to {
+      transform: translateY(0.125rem) rotate(3deg);
+    }
+  }
+
+  @keyframes picture-loading-word {
+    0% {
+      transform: translateX(100%);
+    }
+
+    58%,
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes picture-loading-write {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    58%,
+    84% {
+      transform: translateX(100%);
+    }
+  }
+</style>

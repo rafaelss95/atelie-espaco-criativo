@@ -139,7 +139,7 @@ test('the names on the desk stay out of the recording', async ({ page }) => {
   const desk = page.locator('[data-part="label-desk"]');
   await expect(desk.locator('[data-part="label-desk-names"]')).toContainText('Zuleica');
   await expect(desk).toContainText(CHILD_THEME);
-  await desk.locator('[data-part="label-desk-size"]').first().click();
+  await desk.locator('[data-part="label-desk-size"][data-mark="P"]').click();
   await expect
     .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
     .toMatch(ENLARGED_DESK_PATTERN);

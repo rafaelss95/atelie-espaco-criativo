@@ -2,6 +2,9 @@ import { countedText } from '@rafaelss95/toolkit/counted-text';
 import { businessHoursText, shop } from '#source/shop';
 import { siteUrl } from '#source/site-url';
 
+const CAPITAL_LETTER_EXTRA_ROOM = 0.5;
+const THEME_ROOM_IN_NOTE = 16;
+const CAPITAL_LETTERS = /\p{Lu}/gu;
 export const copy = {
   pages: {
     home: {
@@ -94,7 +97,9 @@ export const copy = {
     labelDeskPicture:
       'Mesa com material escolar etiquetado: lápis, canetinha, tesoura, cola, régua, borracha, caderno, livro e pasta',
     labelDeskTouchHint: 'Toque ou use dois dedos para ampliar.',
-    labelDeskWhole: 'Ver tudo',
+    labelDeskViews: 'O que ver na mesa',
+    labelDeskWhole: 'Tudo',
+    labelDeskWholeThings: 'A mesa inteira',
     labelDeskZoomHint: 'Toque em um item para ampliar.',
     labelExtraAdd: 'Adicionar aluninho',
     labelExtraDetail: 'Um bonequinho com o penteado e a fardinha da criança, bem ao lado do nome.',
@@ -139,6 +144,7 @@ export const copy = {
     orderLabelChannel: 'no WhatsApp',
     orderTotalLabel: 'Total',
     orderTotalNote: 'Entrega a combinar',
+    pictureLoading: 'Carregando a foto',
     priceForOnlyWords: 'por apenas',
     priceFromTitle: 'De',
     privacyDeviceText:
@@ -212,7 +218,10 @@ export function feedbackRatingAriaLabel(rating: number, maximumRating: number): 
 }
 
 export function labelDeskNote(theme: string): string {
-  const chosenTheme = theme.length === 0 ? 'o tema que você pedir' : `o tema "${theme}"`;
+  const capitals = theme.match(CAPITAL_LETTERS) ?? [];
+  const room = theme.length + capitals.length * CAPITAL_LETTER_EXTRA_ROOM;
+  const isShown = room > 0 && room <= THEME_ROOM_IN_NOTE;
+  const chosenTheme = isShown ? `o tema "${theme}"` : 'o tema que você pedir';
   return `Esta arte é só um exemplo. A sua vem com ${chosenTheme}, e você aprova antes.`;
 }
 

@@ -19,6 +19,10 @@ async function fadeAway(overlay: HTMLDialogElement): Promise<void> {
   overlay.toggleAttribute('data-closing', false);
 }
 
+function isOutside(target: EventTarget | null): boolean {
+  return closestPart(target, 'overlay-body', HTMLElement) == null;
+}
+
 function startOverlay(
   opener: HTMLButtonElement,
   overlay: HTMLDialogElement,
@@ -31,10 +35,14 @@ function startOverlay(
     event.preventDefault();
     close();
   };
+  let isPressedOutside = false;
   const closeFromOutside = ({ target }: MouseEvent): void => {
-    if (closestPart(target, 'overlay-body', HTMLElement) == null) {
+    if (isPressedOutside && isOutside(target)) {
       close();
     }
+  };
+  const notePress = ({ target }: PointerEvent): void => {
+    isPressedOutside = isOutside(target);
   };
   const open = (): void => {
     overlay.showModal();
@@ -42,6 +50,7 @@ function startOverlay(
   };
   overlay.addEventListener('cancel', closeFromKeyboard, { signal });
   overlay.addEventListener('click', closeFromOutside, { signal });
+  overlay.addEventListener('pointerdown', notePress, { signal });
   findPart('overlay-close', HTMLButtonElement, overlay)?.addEventListener('click', close, {
     signal,
   });
