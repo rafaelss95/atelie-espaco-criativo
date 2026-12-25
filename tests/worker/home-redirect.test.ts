@@ -44,7 +44,7 @@ test('lets no browser keep the answer of a missing file', async () => {
 });
 
 test('keeps a missing address of a form as missing', async () => {
-  const response = await worker.fetch(postRequest('/etiquetas', {}), emptySite);
+  const response = await worker.fetch(postRequest('/etiquetas'), emptySite);
   expect(response.status).toBe(HttpStatusCode.NOT_FOUND);
 });
 

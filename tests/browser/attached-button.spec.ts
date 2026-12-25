@@ -18,7 +18,7 @@ const TOTAL = '[data-part="order-total"]';
 const slugs = ['kit-basico', 'cartela-avulsa', 'chaveiro'];
 
 for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`the order button follows the edges of its card at ${String(viewport.width)} pixels`, async ({
+  test(`the order button follows the edges of its card at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -29,7 +29,7 @@ for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {
   });
 }
 
-test('the order button follows the edges of its card below the total on a wide screen', async ({
+test('the order button follows the edges of its card below the total on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -39,7 +39,9 @@ test('the order button follows the edges of its card below the total on a wide s
   }
 });
 
-test('the extra beside the order button touches it and ends on its line', async ({ page }) => {
+test('the extra beside the order button touches it and ends on its line @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of ['kit-basico', 'cartela-avulsa']) {
     await page.goto(`/etiquetas/${slug}`);
@@ -54,7 +56,7 @@ test('the extra beside the order button touches it and ends on its line', async 
   }
 });
 
-test('the extra above the order button shares its sides', async ({ page }) => {
+test('the extra above the order button shares its sides @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto('/etiquetas/chaveiro');
   const extra = page.locator(EXTRA);
@@ -65,7 +67,7 @@ test('the extra above the order button shares its sides', async ({ page }) => {
 });
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
-  test(`the total has its own line above the order button at ${String(viewport.width)} pixels`, async ({
+  test(`the total has its own line above the order button at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);

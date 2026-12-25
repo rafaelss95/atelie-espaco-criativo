@@ -1,14 +1,11 @@
 import type { Page } from '#scripts/state';
-import { prefersReducedMotion, isHidden } from '#scripts/elements';
+import { findPart, prefersReducedMotion } from '#scripts/elements';
 
 const HALF = 0.5;
-const fallbackTooltipSizeInPixels = { height: 28, width: 120 };
 const TOOLTIP_CLEARANCE_IN_PIXELS = 16;
 const TOOLTIP_GAP_IN_PIXELS = 10;
 const TOOLTIP_HIDE_DELAY_IN_MILLISECONDS = 160;
 const TOOLTIP_HOST_SELECTOR = '[data-tooltip]';
-const hideTimers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
-const showNumbers = new WeakMap<HTMLElement, number>();
 
 enum TooltipPosition {
   BOTTOM = 'bottom',
@@ -17,161 +14,109 @@ enum TooltipPosition {
   TOP = 'top',
 }
 
-function hidePageTooltip(page: Page): void {
-  const { state } = page;
-  state.tooltipHost = null;
-  hideTooltipElement(page.elements.pageTooltip);
-}
+class PageTooltip {
+  private readonly element: HTMLElement;
+  private hideTimer?: ReturnType<typeof setTimeout>;
+  private host: HTMLElement | null = null;
 
-function hideTooltipElement(element: HTMLElement): void {
-  const { dataset } = element;
-  if (isHidden(element)) {
-    return;
+  public constructor(element: HTMLElement) {
+    this.element = element;
   }
-  globalThis.clearTimeout(hideTimers.get(element));
-  showNumbers.set(element, (showNumbers.get(element) ?? 0) + 1);
-  delete dataset.in;
-  if (prefersReducedMotion()) {
-    element.toggleAttribute('hidden', true);
-    return;
-  }
-  hideTimers.set(
-    element,
-    globalThis.setTimeout(() => {
-      element.toggleAttribute('hidden', !Object.hasOwn(dataset, 'in'));
-    }, TOOLTIP_HIDE_DELAY_IN_MILLISECONDS),
-  );
-}
 
-function showTooltipElement(element: HTMLElement): void {
-  const { dataset } = element;
-  globalThis.clearTimeout(hideTimers.get(element));
-  const showNumber = (showNumbers.get(element) ?? 0) + 1;
-  showNumbers.set(element, showNumber);
-  element.toggleAttribute('hidden', false);
-  if (prefersReducedMotion()) {
-    element.toggleAttribute('data-in', true);
-    return;
+  public blur({ target }: FocusEvent): void {
+    if (tooltipHost(target) === this.host) {
+      this.hide();
+    }
   }
-  delete dataset.in;
-  requestAnimationFrame(() => {
+
+  public enter({ relatedTarget, target }: PointerEvent): void {
+    const host = tooltipHost(target);
+    if (host != null && host !== tooltipHost(relatedTarget)) {
+      this.show(host);
+    }
+  }
+
+  public leave({ relatedTarget, target }: PointerEvent): void {
+    const host = tooltipHost(target);
+    if (host != null && host === this.host && host !== tooltipHost(relatedTarget)) {
+      this.hide();
+    }
+  }
+
+  public place(): void {
+    const { element, host } = this;
+    if (host == null || element.hidden !== false) {
+      return;
+    }
+    const box = host.getBoundingClientRect();
+    if (box.width < 1) {
+      element.hidden = true;
+      return;
+    }
+    const size = { height: element.offsetHeight, width: element.offsetWidth };
+    const position = tooltipPosition(box, size);
+    const point = tooltipPoint(box, size, position);
+    element.dataset.position = position;
+    element.style.left = `${String(point.left)}px`;
+    element.style.top = `${String(point.top)}px`;
+  }
+
+  public press({ target }: MouseEvent): void {
+    if (tooltipHost(target) != null) {
+      this.hide();
+    }
+  }
+
+  private hide(): void {
+    const { element } = this;
+    this.host = null;
+    globalThis.clearTimeout(this.hideTimer);
+    element.toggleAttribute('data-in', false);
+    if (prefersReducedMotion()) {
+      element.hidden = true;
+      return;
+    }
+    this.hideTimer = globalThis.setTimeout(() => {
+      element.hidden = true;
+    }, TOOLTIP_HIDE_DELAY_IN_MILLISECONDS);
+  }
+
+  private show(host: HTMLElement): void {
+    const { element } = this;
+    globalThis.clearTimeout(this.hideTimer);
+    this.host = host;
+    layerOf(host).append(element);
+    element.textContent = host.dataset.tooltip ?? '';
+    element.hidden = false;
+    this.place();
+    element.toggleAttribute('data-in', prefersReducedMotion());
     requestAnimationFrame(() => {
-      element.toggleAttribute('data-in', showNumbers.get(element) === showNumber);
+      requestAnimationFrame(() => {
+        element.toggleAttribute('data-in', this.host === host);
+      });
     });
+  }
+}
+
+export function startPageTooltip({ signal }: Page): void {
+  const element = findPart('page-tooltip', HTMLElement);
+  if (element == null) {
+    return;
+  }
+  const tooltip = new PageTooltip(element);
+  document.addEventListener('click', tooltip.press.bind(tooltip), { signal });
+  document.addEventListener('focusout', tooltip.blur.bind(tooltip), { signal });
+  document.addEventListener('pointerout', tooltip.leave.bind(tooltip), { signal });
+  document.addEventListener('pointerover', tooltip.enter.bind(tooltip), { signal });
+  globalThis.addEventListener('scroll', tooltip.place.bind(tooltip), {
+    capture: true,
+    passive: true,
+    signal,
   });
-}
-
-export function startPageTooltip(page: Page): void {
-  const { signal } = page;
-  document.addEventListener(
-    'pointerover',
-    (event) => {
-      enterHost(page, event);
-    },
-    { signal },
-  );
-  document.addEventListener(
-    'pointerout',
-    (event) => {
-      leaveHost(page, event);
-    },
-    { signal },
-  );
-  document.addEventListener(
-    'focusout',
-    (event) => {
-      if (tooltipHost(event.target) === page.state.tooltipHost) {
-        hidePageTooltip(page);
-      }
-    },
-    { signal },
-  );
-  document.addEventListener(
-    'click',
-    (event) => {
-      const host = tooltipHost(event.target);
-      if (host == null) {
-        return;
-      }
-      host.toggleAttribute('data-tooltip-quiet', true);
-      hidePageTooltip(page);
-    },
-    { signal },
-  );
-  globalThis.addEventListener(
-    'scroll',
-    () => {
-      placePageTooltip(page);
-    },
-    { capture: true, passive: true, signal },
-  );
-}
-
-function enterHost(page: Page, event: PointerEvent): void {
-  const { state } = page;
-  const host = tooltipHost(event.target);
-  if (host == null) {
-    return;
-  }
-  delete host.dataset.tooltipQuiet;
-  if (event.relatedTarget instanceof Node && host.contains(event.relatedTarget)) {
-    return;
-  }
-  const text = host.dataset.tooltip ?? '';
-  const { pageTooltip } = page.elements;
-  if (text.length === 0) {
-    return;
-  }
-  if (state.tooltipHost === host) {
-    globalThis.clearTimeout(hideTimers.get(pageTooltip));
-    pageTooltip.hidden = false;
-    pageTooltip.toggleAttribute('data-in', true);
-    placePageTooltip(page);
-    return;
-  }
-  state.tooltipHost = host;
-  layerOf(host).append(pageTooltip);
-  pageTooltip.textContent = text;
-  pageTooltip.hidden = false;
-  placePageTooltip(page);
-  showTooltipElement(pageTooltip);
 }
 
 function layerOf(host: HTMLElement): HTMLElement {
   return host.closest('dialog') ?? document.body;
-}
-
-function leaveHost(page: Page, event: PointerEvent): void {
-  const host = tooltipHost(event.target);
-  if (host == null || host !== page.state.tooltipHost) {
-    return;
-  }
-  if (event.relatedTarget instanceof Node && host.contains(event.relatedTarget)) {
-    return;
-  }
-  hidePageTooltip(page);
-}
-
-function placePageTooltip(page: Page): void {
-  const { pageTooltip } = page.elements;
-  const host = page.state.tooltipHost;
-  if (host == null || isHidden(pageTooltip)) {
-    return;
-  }
-  const box = host.getBoundingClientRect();
-  if (box.width < 1) {
-    pageTooltip.hidden = true;
-    return;
-  }
-  const size = {
-    height: pageTooltip.offsetHeight || fallbackTooltipSizeInPixels.height,
-    width: pageTooltip.offsetWidth || fallbackTooltipSizeInPixels.width,
-  };
-  const position = tooltipPosition(box, size);
-  const point = tooltipPoint(box, size, position);
-  pageTooltip.dataset.position = position;
-  pageTooltip.style.left = `${String(point.left)}px`;
-  pageTooltip.style.top = `${String(point.top)}px`;
 }
 
 function tooltipHost(target: EventTarget | null): HTMLElement | null {

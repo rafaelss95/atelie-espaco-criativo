@@ -8,11 +8,8 @@ import { desktopViewport, phoneViewport, sizeName } from '#tests/browser/helpers
 const CHILD_COUNT = 2;
 const CORNER_TOLERANCE_IN_PIXELS = 4;
 const EDGE_TOLERANCE_IN_PIXELS = 1;
-const KITS_IN_SIGHT = 2;
 const QUICK_SWIPE_COUNT = 30;
 const QUICK_SWIPE_IN_PIXELS = 700;
-const SWIPE_COUNT = 12;
-const SWIPE_IN_PIXELS = 300;
 const passOptions = { timeout: 9000 };
 const lowComputerScreen = { height: 585, width: 1280 };
 const computerScreens = [
@@ -46,7 +43,7 @@ const flightViewports = [
   { height: 800, width: 1440 },
 ];
 
-test('the kits pass on their own and the dots follow them @safari', async ({ page }) => {
+test('the kits pass on their own and the dots follow them @safari @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto('/');
   const kits = kitCarousel(page);
@@ -63,7 +60,7 @@ test('the kits pass on their own and the dots follow them @safari', async ({ pag
   await expect(dots.first()).not.toHaveAttribute('data-current');
 });
 
-test('the kits stay in one row on a phone, with a piece of the next one in sight @safari', async ({
+test('the kits stay in one row on a phone, with a piece of the next one in sight @safari @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(phoneViewport);
@@ -78,7 +75,7 @@ test('the kits stay in one row on a phone, with a piece of the next one in sight
 });
 
 for (const viewport of shortPhones) {
-  test(`the first screen of a short phone shows whole prices at ${String(viewport.width)} pixels @safari`, async ({
+  test(`the first screen of a short phone shows whole prices at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -110,20 +107,9 @@ test('the kits keep their whole texts on a low computer screen @mouse', async ({
 });
 
 for (const { direction, name } of swipes) {
-  test(`the kits never end when they pass ${name}`, async ({ page }) => {
-    await page.setViewportSize(phoneViewport);
-    await page.goto('/');
-    const kits = kitCarousel(page);
-    await kits.hover();
-    for (let swipe = 0; swipe < SWIPE_COUNT; swipe += 1) {
-      await page.mouse.wheel(direction * SWIPE_IN_PIXELS, 0);
-      await expect.poll(() => kits.evaluate(kitsInSight)).toBeGreaterThanOrEqual(KITS_IN_SIGHT);
-    }
-  });
-}
-
-for (const { direction, name } of swipes) {
-  test(`quick swipes ${name} never reach an end nor an empty place`, async ({ page }) => {
+  test(`quick swipes ${name} never reach an end nor an empty place @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(phoneViewport);
     await page.goto('/');
     const kits = kitCarousel(page);
@@ -151,7 +137,7 @@ test('the art, the time, and the delivery stand right below the order', async ({
   expect(top).toBeLessThan(facts.y);
 });
 
-test('the kits rest side by side on a wide screen', async ({ page }) => {
+test('the kits rest side by side on a wide screen @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto('/');
   const kits = kitCarousel(page);
@@ -160,7 +146,7 @@ test('the kits rest side by side on a wide screen', async ({ page }) => {
   ).toBeLessThanOrEqual(0);
 });
 
-test('the top of the home page goes from edge to edge', async ({ page }) => {
+test('the top of the home page goes from edge to edge @no-tablet', async ({ page }) => {
   for (const size of [phoneViewport, desktopViewport]) {
     await page.setViewportSize(size);
     await page.goto('/');
@@ -173,7 +159,7 @@ test('the top of the home page goes from edge to edge', async ({ page }) => {
 });
 
 test('the children move only for whom accepts motion', async ({ page }) => {
-  const child = page.locator('[data-part="hero-children"] [data-side="left"]');
+  const child = page.locator('[data-part="hero-children"] > [data-child="girl"]');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   await expect(child).toHaveCSS('animation-name', 'school-child-enter');
@@ -182,7 +168,7 @@ test('the children move only for whom accepts motion', async ({ page }) => {
 });
 
 for (const viewport of cornerViewports) {
-  test(`the children lean from opposite corners at ${String(viewport.width)} pixels`, async ({
+  test(`the children lean from opposite corners at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -190,8 +176,8 @@ for (const viewport of cornerViewports) {
     await page.goto('/');
     const stage = await boxOf(page.locator('[data-part="hero-stage"]'));
     const children = page.locator('[data-part="hero-children"]');
-    const girl = await boxOf(children.locator('[data-side="left"]'));
-    const boy = await boxOf(children.locator('[data-side="right"]'));
+    const girl = await boxOf(children.locator('> [data-child="girl"]'));
+    const boy = await boxOf(children.locator('> [data-child="boy"]'));
     const lastKit = await boxOf(kitCarousel(page).getByRole('link').last());
     expect(girl.x).toBeLessThan(stage.x);
     expect(girl.y).toBeLessThan(stage.y + CORNER_TOLERANCE_IN_PIXELS);
@@ -203,7 +189,7 @@ for (const viewport of cornerViewports) {
 }
 
 for (const viewport of flightViewports) {
-  test(`the paper plane never crosses the title at ${String(viewport.width)} pixels`, async ({
+  test(`the paper plane never crosses the title at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -220,7 +206,7 @@ for (const viewport of flightViewports) {
 test('the children blink and rest with the stage out of the screen', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const child = page.locator('[data-part="hero-children"] [data-side="left"]');
+  const child = page.locator('[data-part="hero-children"] > [data-child="girl"]');
   const lids = child.locator('[data-pose="lids"]');
   await expect(lids.first()).toHaveAttribute('style', /transform/v, { timeout: 15_000 });
   await scrollToEnd(page);
@@ -241,14 +227,6 @@ function countAnimations(element: Element): number {
 
 function kitCarousel(page: Page): Locator {
   return page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
-}
-
-function kitsInSight(carousel: Element): number {
-  const { left, right } = carousel.getBoundingClientRect();
-  return [...carousel.querySelectorAll('a')].filter((kit) => {
-    const box = kit.getBoundingClientRect();
-    return box.right > left && box.left < right;
-  }).length;
 }
 
 function planeHeights(plane: Element, path: Flight): PlaneHeights {

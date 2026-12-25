@@ -14,7 +14,7 @@ const MOVED = /transform/v;
 const PAGE_PATH = '/etiquetas/adesivo-de-vinil';
 const POLL_TIME = 50;
 
-test('the children look around and blink before a tap @safari', async ({ page }) => {
+test('the children look around and blink before a tap @safari @no-tablet', async ({ page }) => {
   await openExtra(page);
   for (const child of await childrenOf(page).all()) {
     for (const pose of ['look', 'lids']) {
@@ -23,21 +23,21 @@ test('the children look around and blink before a tap @safari', async ({ page })
   }
 });
 
-test('each child waves a hand to greet a person', async ({ page }) => {
+test('each child waves a hand to greet a person @no-tablet', async ({ page }) => {
   await openExtra(page);
   for (const child of await childrenOf(page).all()) {
     await expect(partOf(child, 'arm')).toHaveAttribute('style', MOVED);
   }
 });
 
-test('each child waves a hand in the air when the extra is picked', async ({ page }) => {
+test('each child waves a hand in the air when the extra is picked @no-tablet', async ({ page }) => {
   await pickExtra(page);
   await expect
     .poll(() => childrenOf(page).evaluateAll(areWavingInTheAir), { intervals: [POLL_TIME] })
     .toBe(true);
 });
 
-test('the children jump when the extra is picked and land in their places @safari', async ({
+test('the children jump when the extra is picked and land in their places @safari @no-tablet', async ({
   page,
 }) => {
   await pickExtra(page);
@@ -49,7 +49,7 @@ test('the children jump when the extra is picked and land in their places @safar
 });
 
 for (const viewport of [desktopViewport, tabletViewport, largePhoneViewport, phoneViewport]) {
-  test(`a jump keeps the children off the words at ${String(viewport.width)} pixels`, async ({
+  test(`a jump keeps the children off the words at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -70,7 +70,9 @@ for (const viewport of [desktopViewport, tabletViewport, largePhoneViewport, pho
   });
 }
 
-test('the children stand still for a person who asks for less motion', async ({ page }) => {
+test('the children stand still for a person who asks for less motion @no-tablet', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await pickExtra(page);
   for (const child of await childrenOf(page).all()) {

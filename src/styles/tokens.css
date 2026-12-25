@@ -13,7 +13,6 @@
   --color-control-text: var(--color-neutral-370);
   --color-heading: #16245c;
   --color-overlay-backdrop: var(--color-rose-620-alpha-42);
-  --color-pill: var(--color-neutral-100);
   --color-surface: var(--color-neutral-100);
   --color-surface-rose: var(--color-rose-170);
   --color-text: var(--color-neutral-370);
@@ -56,7 +55,6 @@
 }
 
 :root {
-  --about-card-color: var(--color-text);
   --color-fixed-white: var(--color-neutral-100);
   --color-gold-200: #ffdd94;
   --color-gold-240: #efd089;
@@ -101,6 +99,8 @@
   --color-whatsapp: var(--color-mint-210);
   --color-whatsapp-shadow: var(--color-mint-200-alpha-30);
   --color-whatsapp-strong: var(--color-mint-220);
+  --desk-ink: #4b2c12;
+  --desk-shade: rgb(50 28 16 / 55%);
   --ease-bounce: cubic-bezier(0.3, 1.6, 0.5, 1);
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -164,7 +164,6 @@
   --color-control-text: var(--color-rose-120);
   --color-heading: #fff;
   --color-overlay-backdrop: var(--color-neutral-440-alpha-50);
-  --color-pill: var(--color-surface-rose);
   --color-surface: var(--color-neutral-380);
   --color-surface-rose: var(--color-neutral-300);
   --color-text: var(--color-rose-190);
@@ -191,7 +190,7 @@
   --label-tone-yellow: #e4bb2a;
   --paper-line: #2e2027;
   --photo-filter: brightness(0.8) saturate(0.92);
-  --pill-background: var(--color-pill);
+  --pill-background: var(--color-surface-rose);
   --pill-border: var(--color-border-accent-soft);
   --pill-color: var(--color-rose-370);
   --price-strike: #a8577a;
@@ -205,4 +204,24 @@
   --tooltip-background: var(--color-neutral-130);
   --tooltip-color: var(--color-neutral-410);
   color-scheme: dark;
+}
+
+[data-tone='green'] {
+  --label-tone: var(--label-tone-green);
+  --label-tone-soft: var(--label-tone-soft-green);
+}
+
+[data-tone='pink'] {
+  --label-tone: var(--label-tone-pink);
+  --label-tone-soft: var(--label-tone-soft-pink);
+}
+
+[data-tone='teal'] {
+  --label-tone: var(--label-tone-teal);
+  --label-tone-soft: var(--label-tone-soft-teal);
+}
+
+[data-tone='yellow'] {
+  --label-tone: var(--label-tone-yellow);
+  --label-tone-soft: var(--label-tone-soft-yellow);
 }

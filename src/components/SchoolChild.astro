@@ -2,17 +2,16 @@
 import SchoolChildHead from '#components/SchoolChildHead.astro';
 import SchoolChildLayer from '#components/SchoolChildLayer.astro';
 import type { SchoolChildName } from '#source/school-child-name';
-import type { SchoolChildSide } from '#source/school-child-side';
 
-type Properties = { child: SchoolChildName; side: SchoolChildSide };
+type Properties = { child: SchoolChildName };
 
-const { child, side } = Astro.props as Properties;
+const { child } = Astro.props as Properties;
 ---
 <div
   aria-hidden="true"
   class="school-child"
+  data-child={child}
   data-part="school-child"
-  data-side={side}
 >
   <div class="school-child-figure" data-child={child} data-pose="figure">
     <div class="school-child-breath">
@@ -85,19 +84,7 @@ const { child, side } = Astro.props as Properties;
     aspect-ratio: 238 / 403;
   }
 
-  .school-child[data-side='left'] {
-    --breath-duration: var(--duration-3400);
-    --child-delay: var(--duration-300);
-    --child-direction: 1;
-    left: calc(-0.625 * var(--child-height));
-    rotate: 48deg;
-
-    @media (--screen-from-60) {
-      top: calc(-0.1 * var(--child-height));
-    }
-  }
-
-  .school-child[data-side='right'] {
+  .school-child[data-child='boy'] {
     --breath-duration: var(--duration-4500);
     --child-delay: var(--duration-700);
     --child-direction: -1;
@@ -109,11 +96,19 @@ const { child, side } = Astro.props as Properties;
     }
   }
 
-  @keyframes school-child-breathe {
-    from {
-      transform: none;
-    }
+  .school-child[data-child='girl'] {
+    --breath-duration: var(--duration-3400);
+    --child-delay: var(--duration-300);
+    --child-direction: 1;
+    left: calc(-0.625 * var(--child-height));
+    rotate: 48deg;
 
+    @media (--screen-from-60) {
+      top: calc(-0.1 * var(--child-height));
+    }
+  }
+
+  @keyframes school-child-breathe {
     to {
       transform: scale(0.994, 1.014);
     }
@@ -123,10 +118,6 @@ const { child, side } = Astro.props as Properties;
     from {
       transform: translateX(calc(var(--child-direction) * -130%))
         rotate(calc(var(--child-direction) * -10deg));
-    }
-
-    to {
-      transform: none;
     }
   }
 </style>

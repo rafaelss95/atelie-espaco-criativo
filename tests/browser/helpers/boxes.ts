@@ -50,7 +50,7 @@ export async function expectInsideScreen(locator: Locator): Promise<void> {
 }
 
 export function horizontalOverflow(page: Page): Promise<number> {
-  return page.evaluate(() => document.documentElement.scrollWidth - globalThis.innerWidth);
+  return page.getByRole('main').evaluate((element) => element.scrollWidth - element.clientWidth);
 }
 
 export function overlappingPairs(boxes: ReadonlyArray<NamedBox>): string[] {

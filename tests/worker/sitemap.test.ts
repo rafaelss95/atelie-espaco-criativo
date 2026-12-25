@@ -11,7 +11,7 @@ import worker from '#worker';
 import { SITEMAP_PATH } from '#worker/sitemap';
 
 test('lists the home page, the labels, and the privacy policy in the sitemap', async () => {
-  const database = fakeDatabase(() => [{ name: 'school_labels', slug: 'kit-basico' }]);
+  const database = fakeDatabase([{ slug: 'kit-basico' }]);
   const response = await worker.fetch(
     getRequest(SITEMAP_PATH),
     fakeEnvironment({ STORE_DATA_DATABASE: database }),
@@ -29,7 +29,7 @@ test('lists the home page, the labels, and the privacy policy in the sitemap', a
 test('answers the sitemap before the table of the labels exists', async () => {
   const response = await worker.fetch(
     getRequest(SITEMAP_PATH),
-    fakeEnvironment({ STORE_DATA_DATABASE: fakeDatabase(() => []) }),
+    fakeEnvironment({ STORE_DATA_DATABASE: fakeDatabase([]) }),
   );
   expect(response.status).toBe(HttpStatusCode.OK);
   await expect(response.text()).resolves.toContain(
@@ -43,6 +43,6 @@ test('explains a missing database', async () => {
 });
 
 test('only answers a request that reads', async () => {
-  const response = await worker.fetch(postRequest(SITEMAP_PATH, {}), fakeEnvironment());
+  const response = await worker.fetch(postRequest(SITEMAP_PATH), fakeEnvironment());
   expect(response.status).toBe(HttpStatusCode.WRONG_METHOD);
 });

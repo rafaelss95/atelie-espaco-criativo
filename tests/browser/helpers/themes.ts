@@ -16,10 +16,6 @@ export async function saveTheme(page: Page, theme: ThemeName): Promise<void> {
   );
 }
 
-export function themeOf(colorScheme: string | null | undefined): ThemeName {
-  return Object.values(ThemeName).find((theme) => theme === colorScheme) ?? ThemeName.LIGHT;
-}
-
 export function tokenColor(page: Page, token: string): Promise<string> {
   return page.evaluate((name) => {
     const probe = document.createElement('span');

@@ -30,11 +30,7 @@ import { whatsappMeHref } from '#source/whatsapp-href';
         {copy.text.processStepChooseDetailLink}
       </a>
     </ProcessStep>
-    <ProcessStep
-      isMirrored
-      position={1}
-      title={copy.text.processStepPersonalization}
-    >
+    <ProcessStep position={1} title={copy.text.processStepPersonalization}>
       <ProcessLabel slot="picture" />
       {copy.text.processStepPersonalizationDetail}
     </ProcessStep>
@@ -42,7 +38,7 @@ import { whatsappMeHref } from '#source/whatsapp-href';
       <ProcessPile slot="picture" />
       {copy.text.processStepProductionDetail}
     </ProcessStep>
-    <ProcessStep isMirrored position={3} title={copy.text.processStepDelivery}>
+    <ProcessStep position={3} title={copy.text.processStepDelivery}>
       <ProcessGift slot="picture" />
       {copy.text.processStepDeliveryDetail}
     </ProcessStep>

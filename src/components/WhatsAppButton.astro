@@ -1,60 +1,32 @@
 ---
 import Button from '#components/Button.astro';
-import HeaderIconButton from '#components/HeaderIconButton.astro';
 import OrderLabel from '#components/OrderLabel.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { ButtonKind } from '#source/button';
-import { copy } from '#source/copy';
-import { HeaderIconTone } from '#source/header-icon-tone';
-import { WhatsAppButtonLayoutType } from '#source/whatsapp-button-layout-type';
 
 type WhatsAppButtonProperties = {
   href: string;
+  isCompact?: boolean;
   label?: string;
-  layout: WhatsAppButtonLayoutType;
   partId?: string;
   shouldShineOnArrival?: boolean;
 };
 
 const {
   href,
+  isCompact = false,
   label,
-  layout,
   partId,
   shouldShineOnArrival = false,
 } = Astro.props as WhatsAppButtonProperties;
 ---
-{(() => {
-  switch (layout) {
-    case WhatsAppButtonLayoutType.COMPACT:
-      return (
-        <HeaderIconButton
-          ariaLabel={copy.text.whatsappWord}
-          dataOrder="whatsapp"
-          dataPart={partId}
-          href={href}
-          tone={HeaderIconTone.WHATSAPP}
-          tooltip={copy.text.whatsappWord}
-        >
-          <WhatsAppIcon />
-        </HeaderIconButton>
-      );
-    case WhatsAppButtonLayoutType.EXPANDED:
-    case WhatsAppButtonLayoutType.SMALL:
-      return (
-        <Button
-          dataKind={ButtonKind.WHATSAPP}
-          dataOrder="whatsapp"
-          dataPart={partId}
-          href={href}
-          isCompact={layout === WhatsAppButtonLayoutType.SMALL}
-          rel="noopener"
-          shouldShineOnArrival={shouldShineOnArrival}
-          target="_blank"
-        >
-          <WhatsAppIcon />
-          {label == null ? <OrderLabel /> : <span>{label}</span>}
-        </Button>
-      );
-  }
-})()}
+<Button
+  dataKind={ButtonKind.WHATSAPP}
+  dataPart={partId}
+  href={href}
+  isCompact={isCompact}
+  shouldShineOnArrival={shouldShineOnArrival}
+>
+  <WhatsAppIcon />
+  {label == null ? <OrderLabel /> : <span>{label}</span>}
+</Button>

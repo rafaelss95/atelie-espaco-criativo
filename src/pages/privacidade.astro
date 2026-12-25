@@ -1,26 +1,13 @@
 ---
-import Footer from '#components/Footer.astro';
-import Header from '#components/Header.astro';
 import PrivacyPolicy from '#components/PrivacyPolicy.astro';
-import ToTopButton from '#components/ToTopButton.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
 import { copy } from '#source/copy';
 import { describedMetrics } from '#source/metrics';
 ---
 <ShopLayout
   canonical={copy.pages.privacy.canonical}
-  clientScript={true}
   description={copy.pages.privacy.description}
-  robots={copy.pages.privacy.robots}
   title={copy.pages.privacy.title}
 >
-  <a class="skip-link" href="#content">
-    {copy.text.skipToMainContent}
-  </a>
-  <Header />
-  <main id="content" tabindex="-1">
-    <PrivacyPolicy metrics={describedMetrics(process.env)} />
-  </main>
-  <Footer />
-  <ToTopButton />
+  <PrivacyPolicy metrics={describedMetrics(process.env)} />
 </ShopLayout>

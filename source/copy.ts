@@ -7,13 +7,11 @@ export const copy = {
     home: {
       canonical: siteUrl('/'),
       description: `${shop.name} (@${shop.instagram}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
-      robots: '',
       title: `${shop.name} | Etiquetas Escolares Personalizadas`,
     },
     privacy: {
       canonical: siteUrl('/privacidade'),
       description: `Como o ${shop.name} cuida dos seus dados: o que o site mede, o que fica no seu dispositivo e como recusar.`,
-      robots: '',
       title: `Política de privacidade | ${shop.name}`,
     },
   },
@@ -92,6 +90,11 @@ export const copy = {
     instagramLabel: 'Instagram',
     labelCardPaper: 'Papel, não molhar',
     labelCardVinyl: 'Vinil, pode molhar',
+    labelDeskNameHint: 'Preencha o nome no pedido para ver aqui no lugar de "Nome".',
+    labelDeskPicture:
+      'Mesa com material escolar etiquetado: lápis, canetinha, tesoura, cola, régua, borracha, caderno, livro e pasta',
+    labelDeskWhole: 'Ver tudo',
+    labelDeskZoomHint: 'Toque em P, M ou G para ampliar.',
     labelExtraAdd: 'Adicionar aluninho',
     labelExtraDetail: 'Um bonequinho com o penteado e a fardinha da criança, bem ao lado do nome.',
     labelExtraEverywhere: 'em qualquer item',
@@ -113,16 +116,19 @@ export const copy = {
     labelSheetsHeading: 'Papel ou vinil',
     labelSheetsPill: 'Cartelas avulsas',
     labelSizeLargeCardUse: 'Ideal para\ncaderno,\nlivro,\npasta.',
+    labelSizeLargeThings: 'Caderno, livro, pasta plástica',
     labelSizeLargeUse: 'Ideal para caderno, livro, pasta plástica.',
     labelSizeMediumCardUse: 'Ideal para\ncola,\nrégua,\nborracha.',
+    labelSizeMediumThings: 'Cola, régua, borracha',
     labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
     labelSizeSmallCardUse: 'Ideal para\nlápis,\ncanetinhas,\ntesoura.',
+    labelSizeSmallThings: 'Lápis, canetinhas, tesoura',
     labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
     labelSizesHeading: 'Pequena, média e grande',
-    labelSizesLink: 'Guia de medidas',
     labelSizesPill: 'Tamanhos',
     labelStickersHeading: "À prova d'água",
     labelStickersPill: 'Adesivos de vinil',
+    labelUsesLink: 'Veja onde usar',
     mainNavigationAriaLabel: 'Navegação principal',
     menuTooltip: 'Menu',
     observationsLabel: 'Observações',
@@ -204,6 +210,11 @@ export function feedbackRatingAriaLabel(rating: number, maximumRating: number): 
   return `${String(rating)} de ${String(maximumRating)} estrelas`;
 }
 
+export function labelDeskNote(theme: string): string {
+  const chosenTheme = theme.length === 0 ? 'o tema que você pedir' : `o tema "${theme}"`;
+  return `Esta arte é só um exemplo. A sua vem com ${chosenTheme}, e você aprova antes.`;
+}
+
 export function labelExtraPrice(price: string): string {
   return `+ ${price}`;
 }
@@ -268,10 +279,6 @@ export function schoolLabelTheme(value: string): string {
   return `Tema: ${value}`;
 }
 
-export function startingPrice(price: string): string {
-  return `${copy.text.startingPriceLabel} ${price}`;
-}
-
-type CopyPage = { canonical: string; description: string; robots: string; title: string };
+type CopyPage = { canonical: string; description: string; title: string };
 
 type CopySource = { pages: Record<string, CopyPage>; text: Record<string, string> };

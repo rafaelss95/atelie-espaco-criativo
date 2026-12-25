@@ -1,0 +1,314 @@
+---
+import { Picture } from 'astro:assets';
+import deskPicture from '#assets/label-desk.webp';
+import LabelDeskSizes from '#components/LabelDeskSizes.astro';
+import LabelMark from '#components/LabelMark.astro';
+import PictureNote from '#components/PictureNote.astro';
+import { copy } from '#source/copy';
+import { deskLabels } from '#source/desk-labels';
+import { labelSizes } from '#source/label-sizes';
+
+const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`;
+---
+<div class="label-desk" data-part="label-desk" data-zoom="">
+  <div class="label-desk-frame" data-part="label-desk-frame">
+    <div class="label-desk-scene" data-part="label-desk-scene">
+      <Picture
+        alt={copy.text.labelDeskPicture}
+        class="label-desk-picture"
+        fallbackFormat="webp"
+        formats={['avif']}
+        loading="lazy"
+        quality={65}
+        sizes="(width > 60rem) 60rem, 200vw"
+        src={deskPicture}
+        widths={[720, 1200, deskPicture.width]}
+      />
+      <svg
+        aria-hidden="true"
+        class="label-desk-names"
+        data-part="label-desk-names"
+        data-private
+        data-sample-class={copy.text.schoolClassLabel}
+        data-sample-name={copy.text.childNameLabel}
+        viewBox={viewBox}
+      >
+        {deskLabels.map(({ mark, matrix }) => (
+          <g
+            data-mark={mark}
+            data-part="label-desk-name"
+            transform={`matrix(${matrix})`}
+          />
+        ))}
+      </svg>
+      {labelSizes.map(({ mark }) => (
+        <span
+          aria-hidden="true"
+          class="label-desk-pin"
+          data-mark={mark}
+          data-part="label-desk-pin"
+        >
+          <LabelMark mark={mark} />
+        </span>
+      ))}
+    </div>
+    <PictureNote />
+    <button
+      class="label-desk-whole"
+      data-part="label-desk-whole"
+      hidden
+      type="button"
+    >
+      {copy.text.labelDeskWhole}
+    </button>
+  </div>
+  <div class="label-desk-side">
+    <div class="label-desk-hints">
+      <p>{copy.text.labelDeskZoomHint}</p>
+      <p data-part="label-desk-name-hint">{copy.text.labelDeskNameHint}</p>
+    </div>
+    <LabelDeskSizes />
+    <p
+      class="label-desk-note"
+      data-part="label-desk-note"
+      data-private
+      hidden
+    ></p>
+  </div>
+</div>
+<style>
+  .label-desk {
+    display: grid;
+
+    @media (--beyond-upright-tablet) {
+      gap: var(--space-24);
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    @media (--upright-tablet) {
+      --desk-height: calc(
+        min(35.875rem, 100vw - 2.125rem) * 51 / 49 - 0.0625rem
+      );
+      --desk-top: calc(var(--desk-height) - var(--shown-height));
+      --shown-height: clamp(
+        0.88 * var(--desk-height),
+        100dvh - 24.5rem,
+        var(--desk-height)
+      );
+      gap: var(--space-14);
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .label-desk-frame {
+    background: var(--color-surface-rose);
+    overflow: hidden;
+    position: relative;
+
+    @media (--beyond-upright-tablet) {
+      aspect-ratio: 49 / 51;
+      border-radius: var(--radius-18);
+      height: min(36rem, 100dvh - 8.5rem, 52vw);
+    }
+
+    @media (--upright-tablet) {
+      height: var(--shown-height);
+    }
+  }
+
+  .label-desk-hints {
+    color: var(--color-text-muted);
+    display: grid;
+    font-weight: 700;
+    gap: var(--space-4);
+    line-height: var(--line-height-cozy);
+    text-wrap: balance;
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-16);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--font-size-14);
+    }
+
+    @media (--upright-tablet) {
+      text-align: center;
+    }
+  }
+
+  .label-desk-names {
+    fill: var(--desk-ink);
+    filter: var(--photo-filter);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    inset: 0;
+    position: absolute;
+    text-anchor: middle;
+    text-rendering: geometricprecision;
+  }
+
+  .label-desk-note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 600;
+    line-height: var(--line-height-cozy);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+
+    @media (--upright-tablet) {
+      text-align: center;
+    }
+  }
+
+  .label-desk-picture {
+    display: block;
+    filter: var(--photo-filter);
+    height: auto;
+    width: 100%;
+  }
+
+  .label-desk-pin {
+    --label-mark-border: 0.125rem;
+    --label-mark-font-size: var(--font-size-13);
+    cursor: pointer;
+    position: absolute;
+    scale: calc(1 / var(--desk-zoom, 1));
+    translate: -50% -50%;
+
+    @media (--screen-from-20) {
+      --label-mark-size: 1.5rem;
+    }
+
+    @media (--screen-up-to-20) {
+      --label-mark-size: 1.25rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--duration-300) ease,
+        scale var(--duration-700) var(--ease-spring);
+    }
+  }
+
+  .label-desk-pin::after {
+    content: '';
+    inset: -0.625rem;
+    position: absolute;
+  }
+
+  .label-desk-pin:active {
+    filter: brightness(0.9);
+  }
+
+  .label-desk-pin[data-mark='G'] {
+    left: 62.8%;
+    top: 19.86%;
+  }
+
+  .label-desk-pin[data-mark='M'] {
+    left: 62.01%;
+    top: 82.87%;
+  }
+
+  .label-desk-pin[data-mark='P'] {
+    left: 31.79%;
+    top: 75.64%;
+  }
+
+  .label-desk-scene {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    scale: var(--desk-zoom, 1);
+    transform-origin: 0 0;
+    translate: var(--desk-place, 0% 0%);
+    width: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        scale var(--duration-700) var(--ease-spring),
+        translate var(--duration-700) var(--ease-spring);
+    }
+  }
+
+  .label-desk-scene::after {
+    background: linear-gradient(transparent 52%, var(--desk-shade) 64%);
+    content: '';
+    inset: 0;
+    opacity: var(--desk-shade-opacity, 0);
+    pointer-events: none;
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity var(--duration-500) ease;
+    }
+  }
+
+  .label-desk-side {
+    align-content: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (--screen-from-60) {
+      gap: var(--space-20);
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-14);
+    }
+
+    @media (--upright-tablet) {
+      padding: 0 var(--space-20);
+    }
+  }
+
+  .label-desk-whole {
+    background: var(--desk-whole-background, var(--color-surface));
+    border: 0;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-small);
+    color: var(--color-accent);
+    font-size: var(--font-size-14);
+    font-weight: 800;
+    min-height: 2.75rem;
+    padding: 0 var(--space-16);
+    position: absolute;
+    right: var(--space-8);
+    top: var(--space-8);
+    transition: background-color var(--duration-200) ease;
+  }
+
+  .label-desk-whole:active {
+    opacity: 0.7;
+  }
+
+  .label-desk-whole:hover {
+    @media (hover: hover) {
+      --desk-whole-background: var(--color-surface-rose);
+    }
+  }
+
+  .label-desk[data-zoom='G'] {
+    --desk-place: -7.5% var(--desk-top, 0%);
+    --desk-shade-opacity: 1;
+    --desk-zoom: 1.15;
+  }
+
+  .label-desk[data-zoom='G'] .label-desk-pin:not([data-mark='G']),
+  .label-desk[data-zoom='M'] .label-desk-pin:not([data-mark='M']),
+  .label-desk[data-zoom='P'] .label-desk-pin:not([data-mark='P']) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .label-desk[data-zoom='M'] {
+    --desk-place: -95.5% -100%;
+    --desk-zoom: 2;
+  }
+
+  .label-desk[data-zoom='P'] {
+    --desk-place: 0% -104%;
+    --desk-zoom: 2.04;
+  }
+</style>

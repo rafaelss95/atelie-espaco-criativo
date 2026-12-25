@@ -12,6 +12,7 @@ const METRICS_FOLDER = 'dist-metrics';
 const PREVIEW_ADDRESS = 'http://127.0.0.1:4173';
 const SCREENSHOT_DIFFERENCE_RATIO = 0.01;
 const SERVER_TIMEOUT_IN_MILLISECONDS = 15_000;
+const STEP_TIMEOUT_IN_MILLISECONDS = 20_000;
 const TEST_TIMEOUT_IN_MILLISECONDS = 90_000;
 const TIME_ZONE = 'America/Maceio';
 const phone = { hasTouch: true, isMobile: true, viewport: { height: 844, width: 390 } } as const;
@@ -23,6 +24,7 @@ export default defineConfig({
       caret: 'hide',
       maxDiffPixelRatio: SCREENSHOT_DIFFERENCE_RATIO,
     },
+    toPass: { timeout: STEP_TIMEOUT_IN_MILLISECONDS },
   },
   failOnFlakyTests: true,
   forbidOnly: true,
@@ -51,6 +53,7 @@ export default defineConfig({
   testDir: 'tests/browser',
   timeout: TEST_TIMEOUT_IN_MILLISECONDS,
   use: {
+    actionTimeout: STEP_TIMEOUT_IN_MILLISECONDS,
     baseURL: PREVIEW_ADDRESS,
     browserName: 'chromium',
     deviceScaleFactor: 1,
@@ -59,13 +62,13 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'python3 tests/browser/serve.py dist 4173',
+      command: 'pnpm exec astro preview --host 127.0.0.1 --ignore-lock --port 4173',
       reuseExistingServer: false,
       timeout: SERVER_TIMEOUT_IN_MILLISECONDS,
       url: PREVIEW_ADDRESS,
     },
     {
-      command: `pnpm exec astro build --outDir ${METRICS_FOLDER} && python3 tests/browser/serve.py ${METRICS_FOLDER} ${String(METRICS_PORT_NUMBER)}`,
+      command: `pnpm exec astro build --outDir ${METRICS_FOLDER} && pnpm exec astro preview --host 127.0.0.1 --ignore-lock --outDir ${METRICS_FOLDER} --port ${String(METRICS_PORT_NUMBER)}`,
       env: { SAMPLE_METRICS: 'on' },
       reuseExistingServer: false,
       timeout: METRICS_BUILD_TIMEOUT_IN_MILLISECONDS,

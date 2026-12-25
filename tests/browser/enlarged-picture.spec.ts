@@ -1,7 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf } from '#tests/browser/helpers/boxes';
+import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
+import { holdPictures } from '#tests/browser/helpers/hold-pictures';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
@@ -32,7 +33,9 @@ const labels = [
 ];
 
 for (const label of labels) {
-  test(`the picture of ${label.slug} fills a phone held upright @safari`, async ({ page }) => {
+  test(`the picture of ${label.slug} fills a phone held upright @safari @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(phoneViewport);
     const overlay = await openPicture(page, label);
     const { height, width } = await boxOf(overlay);
@@ -48,21 +51,25 @@ for (const label of labels) {
     expect(Math.abs(bottom - phoneViewport.height)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
   });
 
-  test(`a computer shows the whole picture of ${label.slug}`, async ({ page }) => {
+  test(`a computer shows the whole picture of ${label.slug} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(desktopViewport);
     await expectWholePicture(await openPicture(page, label));
   });
 }
 
 for (const label of [...kits, mixedSheet]) {
-  test(`a phone on its side shows the whole picture of ${label.slug}`, async ({ page }) => {
+  test(`a phone on its side shows the whole picture of ${label.slug} @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(sidewaysPhoneViewport);
     await expectWholePicture(await openPicture(page, label));
   });
 }
 
 for (const { area, name, slug } of products) {
-  test(`a phone held upright opens the photo of ${slug} on the product`, async ({ page }) => {
+  test(`a phone held upright opens the photo of ${slug} on the product @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(phoneViewport);
     const overlay = await openPicture(page, { name, slug });
     const product = await shownArea(overlay.getByRole('img'), area);
@@ -74,7 +81,7 @@ for (const { area, name, slug } of products) {
 }
 
 for (const kit of kits) {
-  test(`a phone held upright shows the tall photo of ${kit.slug}`, async ({ page }) => {
+  test(`a phone held upright shows the tall photo of ${kit.slug} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(phoneViewport);
     const overlay = await openPicture(page, kit);
     expect(await photoRatio(overlay.getByRole('img'))).toBeGreaterThan(TALL_RATIO);
@@ -82,7 +89,7 @@ for (const kit of kits) {
 }
 
 for (const viewport of [desktopViewport, phoneViewport, sidewaysPhoneViewport]) {
-  test(`the note sits in the corner of an enlarged picture at ${String(viewport.width)} pixels`, async ({
+  test(`the note sits in the corner of an enlarged picture at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -93,7 +100,7 @@ for (const viewport of [desktopViewport, phoneViewport, sidewaysPhoneViewport]) 
   });
 }
 
-test('the title, the close button, and the note stay on the screen of a narrow phone', async ({
+test('the title, the close button, and the note stay on the screen of a narrow phone @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(narrowPhoneViewport);
@@ -119,7 +126,9 @@ test('a picture wider than the phone shows both of its ends @mouse', async ({ pa
   await expect.poll(() => leftEdge(picture)).toBe(Math.round(phoneViewport.width - width));
 });
 
-test('the keyboard moves a picture wider than the phone and a ring shows it', async ({ page }) => {
+test('the keyboard moves a picture wider than the phone and a ring shows it @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(phoneViewport);
   const overlay = await openPicture(page, mixedSheet);
   const picture = overlay.getByRole('img');
@@ -133,17 +142,19 @@ test('the keyboard moves a picture wider than the phone and a ring shows it', as
   await expect.poll(() => leftEdge(picture)).toBeLessThan(start);
 });
 
-test('the size guide keeps its height and the page around it on a phone @safari', async ({
+test('a heart waits in the middle of the frame while the picture loads @safari', async ({
   page,
 }) => {
-  await page.setViewportSize(phoneViewport);
   await page.goto('/etiquetas/kit-basico');
-  await page.getByRole('button', { name: copy.text.labelSizesLink }).click();
-  const guide = page.getByRole('dialog', { name: copy.text.labelSizesLink });
+  await holdPictures(page);
+  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
+  const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
+  await expect(frame).toHaveAttribute('data-loading');
   await settlePage(page);
-  const { height, width } = await boxOf(guide);
-  expect(height).toBeGreaterThan(phoneViewport.width);
-  expect(width).toBeLessThan(phoneViewport.width);
+  const heart = centerOf(await boxOf(frame.locator('[data-part="picture-heart"] svg')));
+  const middle = centerOf(await boxOf(frame));
+  expect(Math.abs(heart.left - middle.left)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  expect(Math.abs(heart.top - middle.top)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
 async function expectWholePicture(overlay: Locator): Promise<void> {

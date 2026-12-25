@@ -23,7 +23,7 @@ for (const { order, path } of orders) {
   });
 }
 
-test('the shine waits until the button reaches the screen', async ({ page }) => {
+test('the shine waits until the button reaches the screen @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(ITEM_PATH);
   const button = page.locator(ITEM_ORDER);

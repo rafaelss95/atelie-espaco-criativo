@@ -212,7 +212,7 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra::after {
-    border: 0.125rem solid var(--extra-ring, var(--color-border-accent-soft));
+    border: var(--extra-ring, 0.125rem solid var(--color-border-accent-soft));
     border-radius: inherit;
     content: '';
     inset: 0;
@@ -239,24 +239,25 @@ const extra = await activeLabelExtra();
     --extra-box-background: var(--color-accent);
     --extra-box-motion: label-extra-pop;
     --extra-check-offset: 0;
-    --extra-ring: var(--color-accent);
-    --extra-ring-opacity: 1;
   }
 
   .label-extra:has(:focus-visible) {
-    outline: 0.1875rem solid var(--color-accent);
-    outline-offset: -0.1875rem;
+    --extra-ring: 0.1875rem solid var(--color-accent);
+    --extra-ring-opacity: 1;
   }
 
   .label-extra:hover:not(:active) {
     @media (hover: hover) {
       --extra-box-scale: 1.08;
       --extra-child-lean: 6deg;
-      --extra-child-scale: 1.05;
+
+      @media (--screen-from-45) {
+        --extra-child-scale: 1.05;
+      }
     }
   }
 
-  .label-extra:hover:not(:has(:checked)) {
+  .label-extra:hover:not(:has(:checked), :has(:focus-visible)) {
     @media (hover: hover) {
       --extra-ring-opacity: 1;
     }

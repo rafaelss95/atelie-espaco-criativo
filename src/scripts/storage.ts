@@ -1,13 +1,13 @@
 export enum StorageKind {
-  LOCAL = 'local',
-  SESSION = 'session',
+  LOCAL = 'localStorage',
+  SESSION = 'sessionStorage',
 }
 
 export const FIRST_PAINT_SCRIPT = `(${String(paintSavedTheme).replaceAll(/\s*\n\s*/gu, ' ')})();`;
 
 export function readStored(kind: StorageKind, key: string): string | null {
   try {
-    return storageOf(kind).getItem(key);
+    return globalThis[kind].getItem(key);
   } catch {
     return null;
   }
@@ -15,11 +15,11 @@ export function readStored(kind: StorageKind, key: string): string | null {
 
 export function writeStored(kind: StorageKind, key: string, value: string | null): void {
   try {
-    if (value == null || value.length === 0) {
-      storageOf(kind).removeItem(key);
+    if (value == null) {
+      globalThis[kind].removeItem(key);
       return;
     }
-    storageOf(kind).setItem(key, value);
+    globalThis[kind].setItem(key, value);
   } catch {
     // The browser blocks storage in private windows, and the page works without it.
   }
@@ -34,14 +34,5 @@ function paintSavedTheme(): void {
     dataset.theme = ['dark', 'light'].find((theme) => theme === saved) ?? dataset.theme;
   } catch {
     dataset.theme = 'light';
-  }
-}
-
-function storageOf(kind: StorageKind): Storage {
-  switch (kind) {
-    case StorageKind.LOCAL:
-      return localStorage;
-    case StorageKind.SESSION:
-      return sessionStorage;
   }
 }

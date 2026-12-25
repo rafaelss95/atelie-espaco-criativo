@@ -39,7 +39,7 @@ const children = [
 
     @media (--screen-from-60) {
       --faq-share: 0.32vw;
-      padding: 0 var(--space-12) 0 0;
+      padding-right: var(--space-24);
     }
 
     @media (--screen-up-to-60) {
@@ -54,7 +54,7 @@ const children = [
 
   .faq-children-bubble {
     background: var(--color-fixed-white);
-    border: 0.1875rem solid var(--bubble-color);
+    border: 0.1875rem solid var(--label-tone);
     border-radius: var(--radius-18);
     color: var(--label-tone-ink);
     font-family: var(--font-display);
@@ -76,7 +76,7 @@ const children = [
       transparent 50%,
       var(--color-fixed-white) 50%
     );
-    border: solid var(--bubble-color);
+    border: solid var(--label-tone);
     border-width: 0 0.1875rem 0.1875rem 0;
     bottom: -0.625rem;
     content: '';
@@ -95,7 +95,6 @@ const children = [
   }
 
   .faq-children-child[data-tone='pink'] {
-    --bubble-color: var(--label-tone-pink);
     --bubble-delay: var(--duration-300);
     --bubble-tilt: -4deg;
     --child-tilt: 6deg;
@@ -112,7 +111,6 @@ const children = [
   }
 
   .faq-children-child[data-tone='teal'] {
-    --bubble-color: var(--label-tone-teal);
     --bubble-delay: var(--duration-950);
     --bubble-tilt: 4deg;
     --child-tilt: -5deg;
@@ -178,11 +176,6 @@ const children = [
   }
 
   @keyframes faq-children-hop {
-    0%,
-    100% {
-      transform: none;
-    }
-
     20% {
       transform: scale(1.05, 0.94);
     }
@@ -197,11 +190,6 @@ const children = [
   }
 
   @keyframes faq-children-look {
-    0%,
-    100% {
-      transform: none;
-    }
-
     10% {
       transform: scale(1.05, 0.94);
     }
@@ -220,11 +208,6 @@ const children = [
     from {
       opacity: 0;
       scale: 0.6;
-    }
-
-    to {
-      opacity: 1;
-      scale: 1;
     }
   }
 

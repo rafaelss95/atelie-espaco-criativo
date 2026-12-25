@@ -63,6 +63,7 @@ const facts = [
   }
 
   .label-facts-section-icon {
+    background: var(--label-tone);
     border-radius: 50%;
     color: var(--label-tone-ink);
     display: block;
@@ -80,27 +81,9 @@ const facts = [
     }
   }
 
-  .label-facts-section-icon[data-tone='green'] {
-    background: var(--label-tone-green);
-  }
-
-  .label-facts-section-icon[data-tone='pink'] {
-    background: var(--label-tone-pink);
-  }
-
-  .label-facts-section-icon[data-tone='teal'] {
-    background: var(--label-tone-teal);
-  }
-
-  .label-facts-section-icon[data-tone='yellow'] {
-    background: var(--label-tone-yellow);
-  }
-
   .label-facts-section-list {
     display: grid;
     gap: var(--space-20) var(--space-24);
-    list-style: none;
-    padding: 0;
     width: 100%;
 
     @media (--screen-45-to-60) {

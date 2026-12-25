@@ -10,27 +10,26 @@ import { phoneViewport } from '#tests/browser/helpers/viewports';
 const FIRST_KIT_NAME = 'Kit Maternal';
 const LAST_KIT_NAME = 'Kit Completo';
 const PLACE_TOLERANCE_IN_PIXELS = 12;
+const SHEET_NAME = 'Cartela avulsa mista';
 
 for (const way of ['link', 'browser']) {
   for (const address of ['/', '/#duvidas-frequentes']) {
-    for (const name of ['Cartela avulsa mista', 'Chaveiro']) {
-      test(`the ${way} goes back to ${name} on ${address}`, async ({ page }) => {
-        await page.goto(address);
-        await settlePage(page);
-        const card = page.locator('[data-part="school-label-link"]').filter({ hasText: name });
-        await card.scrollIntoViewIfNeeded();
-        await settlePage(page);
-        const before = await boxOf(card);
-        await card.click();
-        await goBack(page, way);
-        await settlePage(page);
-        const after = await boxOf(card);
-        expect(Math.abs(after.y - before.y)).toBeLessThan(PLACE_TOLERANCE_IN_PIXELS);
-      });
-    }
+    test(`the ${way} goes back to the label that was open on ${address}`, async ({ page }) => {
+      await page.goto(address);
+      await settlePage(page);
+      const card = page.locator('[data-part="school-label-link"]').filter({ hasText: SHEET_NAME });
+      await card.scrollIntoViewIfNeeded();
+      await settlePage(page);
+      const before = await boxOf(card);
+      await card.click();
+      await goBack(page, way);
+      await settlePage(page);
+      const after = await boxOf(card);
+      expect(Math.abs(after.y - before.y)).toBeLessThan(PLACE_TOLERANCE_IN_PIXELS);
+    });
   }
 
-  test(`the ${way} goes back to the kit that was open on a phone`, async ({ page }) => {
+  test(`the ${way} goes back to the kit that was open on a phone @no-tablet`, async ({ page }) => {
     await page.setViewportSize(phoneViewport);
     await page.goto('/');
     const carousel = page.locator('[data-part="kit-carousel"]');

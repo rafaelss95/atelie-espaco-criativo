@@ -7,7 +7,7 @@ import { FEEDBACKS_PATH } from '#worker/feedbacks';
 const feedback = { city: 'Aracaju', name: 'Ana', rating: 5 };
 
 test('answers the feedbacks of the shop and lets the edge keep them', async () => {
-  const environment = fakeEnvironment({ STORE_DATA_DATABASE: fakeDatabase(() => [feedback]) });
+  const environment = fakeEnvironment({ STORE_DATA_DATABASE: fakeDatabase([feedback]) });
   const response = await worker.fetch(getRequest(FEEDBACKS_PATH), environment);
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(response.headers.get('Cache-Control')).toContain('s-maxage');
@@ -20,6 +20,6 @@ test('explains a missing database', async () => {
 });
 
 test('only answers a request that reads', async () => {
-  const response = await worker.fetch(postRequest(FEEDBACKS_PATH, {}), fakeEnvironment());
+  const response = await worker.fetch(postRequest(FEEDBACKS_PATH), fakeEnvironment());
   expect(response.status).toBe(HttpStatusCode.WRONG_METHOD);
 });

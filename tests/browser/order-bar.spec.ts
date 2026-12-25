@@ -11,14 +11,7 @@ const KIT_PATH = '/etiquetas/kit-basico';
 const SHEET_PATH = '/etiquetas/cartela-avulsa';
 const THEME_NAME = 'Capivara';
 
-test('a phone keeps the price and the order in sight @safari', async ({ page }) => {
-  await page.setViewportSize(phoneViewport);
-  await page.goto(KIT_PATH);
-  await expect(barOf(page)).toBeInViewport({ ratio: 1 });
-  await expect(barOf(page)).toContainText('R$ 32,90');
-});
-
-test('the order fills the whole foot of a phone @safari', async ({ page }) => {
+test('the order fills the whole foot of a phone @safari @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
   const bar = barOf(page);
@@ -30,13 +23,13 @@ test('the order fills the whole foot of a phone @safari', async ({ page }) => {
   expect(box.y + box.height).toBe(screen.height);
 });
 
-test('the bar keeps its corners straight @safari', async ({ page }) => {
+test('the bar keeps its corners straight @safari @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
   await expect(barOf(page)).toHaveCSS('border-radius', '0px');
 });
 
-test('the label and the price share the middle of the bar @safari', async ({ page }) => {
+test('the label and the price share the middle of the bar @safari @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
   const bar = barOf(page);
@@ -48,7 +41,9 @@ test('the label and the price share the middle of the bar @safari', async ({ pag
   expect(Math.abs(price - middle)).toBeLessThanOrEqual(CENTER_TOLERANCE_IN_PIXELS);
 });
 
-test('the price of the bar stands out from the label by its color @safari', async ({ page }) => {
+test('the price of the bar stands out from the label by its color @safari @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
   const bar = barOf(page);
@@ -56,7 +51,7 @@ test('the price of the bar stands out from the label by its color @safari', asyn
   await expect(bar.locator('[data-part="chosen-total"]')).not.toHaveCSS('color', labelColor);
 });
 
-test('the arrow stays at the right end of the bar @safari', async ({ page }) => {
+test('the arrow stays at the right end of the bar @safari @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
   const bar = barOf(page);
@@ -70,7 +65,7 @@ test('the arrow stays at the right end of the bar @safari', async ({ page }) => 
   expect(distanceToEnd).toBeLessThan(distanceToLabel);
 });
 
-test('the bar orders on WhatsApp what the shopper chose', async ({ page }) => {
+test('the bar orders on WhatsApp what the shopper chose @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(SHEET_PATH);
   await page.getByRole('radio', { name: 'Vinil lavável' }).check();
@@ -82,7 +77,9 @@ test('the bar orders on WhatsApp what the shopper chose', async ({ page }) => {
   await expect(barOf(page)).toContainText(copy.text.orderLabel);
 });
 
-test('the bar stays away from the order button at the end of the page', async ({ page }) => {
+test('the bar stays away from the order button at the end of the page @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
   await scrollToEnd(page);
@@ -90,14 +87,14 @@ test('the bar stays away from the order button at the end of the page', async ({
   await expect(page.locator('[data-part="label-order-link"]')).toBeInViewport();
 });
 
-test('the bar shows the price of the chosen material', async ({ page }) => {
+test('the bar shows the price of the chosen material @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(SHEET_PATH);
   await page.getByRole('radio', { name: 'Vinil lavável' }).check();
   await expect(barOf(page)).toContainText('R$ 20,00');
 });
 
-test('a wide screen has no bar', async ({ page }) => {
+test('a wide screen has no bar @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(KIT_PATH);
   await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');

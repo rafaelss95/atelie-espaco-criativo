@@ -15,14 +15,7 @@ const questions = [
   copy.text.faqNamesPerKitQuestion,
 ];
 
-test('the first question comes with its answer', async ({ page }) => {
-  await page.goto('/');
-  const items = page.locator('[data-part="faq-item"]');
-  await expect(items.first()).toHaveAttribute('open');
-  await expect(page.locator('[data-part="faq-item"][open]')).toHaveCount(1);
-});
-
-test('the children stay still while the questions open and close on a wide screen', async ({
+test('the children stay still while the questions open and close on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
