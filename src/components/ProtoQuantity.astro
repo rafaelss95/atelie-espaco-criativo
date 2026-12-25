@@ -1,0 +1,125 @@
+---
+import Price from '#components/Price.astro';
+import stickerBlank from '#assets/proto/sticker-blank.webp';
+import { copy } from '#source/copy';
+import { PriceKind } from '#source/price';
+import { priceText } from '#source/school-label-price';
+
+type Props = { former?: number | undefined; title: string };
+
+const { former, title } = Astro.props;
+const count = Number.parseInt(title, 10);
+---
+<span class="proto-number title">{count}</span>
+<span class="proto-stickers" data-count={count}>
+  {Array.from({ length: count }, () => (
+    <span class="proto-sticker" style={`background-image: url(${stickerBlank.src})`}>
+      <svg class="lettering" data-part="label-desk-names" data-private data-sample-class={copy.text.schoolClassLabel} data-sample-name={copy.text.childNameLabel} viewBox="-196 -196 392 392">
+        <g data-part="label-desk-name" data-shape="round" />
+      </svg>
+    </span>
+  ))}
+</span>
+<span class="proto-unit">unidades</span>
+{former != null && (
+  <span class="proto-former">De <Price amount={priceText(former)} kind={PriceKind.FORMER} /></span>
+)}
+<style is:global>
+  .proto-former, .proto-number, .proto-stickers, .proto-unit, .proto-single { display: none; }
+  @media (width >= 80rem) {
+    html:is([data-v='h'], [data-v='i'], [data-v='j']) {
+      /* Shared: the choice on top, the child filling the rest. */
+      [data-places] .label-extra-body {
+        gap: 0;
+        grid-template: 'head' auto 'detail' auto 'pictures' minmax(0, 1fr) / minmax(0, 1fr);
+        padding: var(--space-12) 0 0;
+      }
+      [data-places] .label-extra-head { padding-left: var(--card-room); }
+      [data-places] .label-extra-detail {
+        font-size: var(--font-size-14);
+        padding: var(--space-6) var(--card-room) 0;
+        text-wrap: balance;
+      }
+      .school-label-form[data-places] {
+        --middle-top: 14.8125rem;
+        grid-template:
+          'choices data' var(--middle-top)
+          'extra data' minmax(6.75rem, 1fr)
+          'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+      }
+      .school-label-form[data-places] .school-label-form-data { min-height: 21.875rem; }
+      .school-label-options, .choice-fieldset { height: 100%; }
+      .school-label-options { flex: 1; }
+      .choice-fieldset { display: flex; flex-direction: column; }
+      .choice-fieldset-options { flex: 1; }
+      .choice-face { align-content: center; }
+      .choice-face-title { font-size: var(--font-size-16); }
+      .choice-face .price { font-size: var(--font-size-20, 1.25rem); font-weight: 900; }
+    }
+
+    html[data-v='h'] {
+      .proto-number { display: block; font-size: 4.25rem; line-height: 0.95; }
+      .proto-unit { display: block; font-size: var(--font-size-16); }
+      .choice-face-title { display: none; }
+      .label-places[data-v='e'] { display: flex !important; grid-area: choices; }
+      .school-label-form:has(.school-label-form-choices) .label-places[data-v='e'] { display: none !important; }
+      .scene-card[data-kind='keychain'] { --focus-x: 0.5; --focus-y: 0.492; --scene-width: 23.75rem; }
+      [data-places] .label-extra-body { grid-template-rows: auto auto minmax(0, 1fr); }
+    }
+
+    html[data-v='i'] {
+      .proto-stickers { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 0.5rem; }
+      .proto-sticker {
+        background-size: cover;
+        border: 0.1875rem solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 0.125rem 0.375rem rgb(40 15 25 / 35%);
+        height: var(--sticker);
+        width: var(--sticker);
+      }
+      .proto-sticker svg { display: block; fill: var(--desk-ink); height: 100%; text-anchor: middle; width: 100%; }
+      .proto-stickers[data-count='2'] { --sticker: 4.75rem; align-items: center; height: 6.25rem; }
+      .proto-stickers[data-count='2'] .proto-sticker:nth-child(1) { rotate: -8deg; translate: 0.25rem -0.375rem; }
+      .proto-stickers[data-count='2'] .proto-sticker:nth-child(2) { rotate: 7deg; translate: -0.25rem 0.375rem; }
+      .proto-stickers[data-count='5'] { --sticker: 3.25rem; align-content: center; height: 6.25rem; width: 10rem; }
+      .proto-stickers[data-count='5'] .proto-sticker:nth-child(odd) { rotate: -7deg; }
+      .proto-stickers[data-count='5'] .proto-sticker:nth-child(even) { rotate: 6deg; }
+      .proto-stickers[data-count='5'] .proto-sticker:nth-child(n + 4) { margin-top: -0.25rem; }
+    }
+
+    html[data-v='j'] {
+      .school-label-form[data-places] { --middle-top: 12rem; }
+      .school-label-form[data-places]:has(.proto-single) { --middle-top: 7.75rem; }
+      .choice-fieldset-options { grid-template-columns: minmax(0, 1fr); }
+      .choice-face {
+        align-items: center;
+        grid-template-columns: 1fr auto auto;
+        justify-items: start;
+        padding: 0 var(--space-18, 1.125rem);
+      }
+      .choice-face-title { font-size: 1.125rem; order: 1; padding: 0; }
+      .proto-former { color: var(--color-text-muted); display: block; font-size: var(--font-size-14); font-weight: 700; margin-right: 0.375rem; order: 2; }
+      .choice-face > span:has(> .price[data-amount='final']) { order: 3; }
+      .proto-former .price { font-size: inherit !important; font-weight: inherit !important; }
+      .proto-single { display: flex; }
+    }
+
+    /* The labels of the child, tilted, in the options without a band. */
+    html:is([data-v='i'], [data-v='j']) [data-places] {
+      .extra-small { display: none; }
+      .extra-big { display: block; grid-area: pictures; position: relative; }
+      .extra-big > [data-child] { position: absolute; width: var(--label-width); }
+      .extra-big > [data-child='girl'] { left: 1.125rem; top: var(--girl-top); }
+      .extra-big > [data-child='boy'] { bottom: var(--boy-bottom); right: 1.125rem; }
+    }
+    html[data-v='i'] [data-places] { --boy-bottom: 0.625rem; --girl-top: 0.75rem; --label-width: 11.5rem; }
+    html[data-v='i'] [data-places]:has(.proto-single) { --boy-bottom: 1.25rem; --girl-top: 1.25rem; --label-width: 16.25rem; }
+    html[data-v='i'] .school-label-form[data-places]:has(.proto-single) {
+      grid-template:
+        'extra data' minmax(21.875rem, 1fr)
+        'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+    html[data-v='j'] [data-places] { --boy-bottom: 1.125rem; --girl-top: 1.25rem; --label-width: 11.5rem; }
+    html[data-v='j'] [data-places]:has(.proto-single) { --boy-bottom: 1.125rem; --girl-top: 1.25rem; --label-width: 13.25rem; }
+  }
+</style>

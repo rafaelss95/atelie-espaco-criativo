@@ -2,6 +2,7 @@
 import Button from '#components/Button.astro';
 import Divider from '#components/Divider.astro';
 import FloatField from '#components/FloatField.astro';
+import ChoiceFieldset from '#components/ChoiceFieldset.astro';
 import LabelPlaces from '#components/LabelPlaces.astro';
 import LabelExtra from '#components/LabelExtra.astro';
 import OrderLabel from '#components/OrderLabel.astro';
@@ -48,6 +49,11 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       <div class="school-label-form-choices">
         <SchoolLabelOptions label={label} />
         <Divider />
+      </div>
+    )}
+    {label.category === SchoolLabelCategory.KEYCHAIN && (
+      <div class="proto-single">
+        <ChoiceFieldset label="Quantidade" name="label-quantity" options={[{ details: { price: 'R$ 8,00', title: '1 unidade' }, gesture: 'pop' as never, originalPriceInReais: 8.9, priceInReais: 8, value: '' }]} />
       </div>
     )}
     {!isKit && !isSheet && <LabelPlaces label={label} />}
@@ -341,6 +347,19 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         'choices data' auto
         'extra data' minmax(var(--form-places-height, 21.875rem), 1fr)
         'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
+
+  .proto-single {
+    display: none;
+    flex-direction: column;
+    grid-area: choices;
+    padding: var(--space-12) var(--card-room) var(--space-14);
+  }
+
+  :global(html[data-v='j']) .proto-single {
+    @media (--large-screen) {
+      display: flex;
     }
   }
 </style>

@@ -2,6 +2,7 @@
 import ChoiceFace from '#components/ChoiceFace.astro';
 import CheckIcon from '#components/CheckIcon.astro';
 import ChoiceGestureLayer from '#components/ChoiceGestureLayer.astro';
+import ProtoQuantity from '#components/ProtoQuantity.astro';
 import ChoiceTop from '#components/ChoiceTop.astro';
 import type { ChoiceDetails } from '#source/choice-details';
 import type { ChoiceGesture } from '#source/choice-gesture';
@@ -38,6 +39,7 @@ const { label, name, options } = Astro.props;
         />
         <ChoiceFace details={option.details}>
           <ChoiceGestureLayer gesture={option.gesture} />
+          {name === 'label-quantity' && <ProtoQuantity former={option.originalPriceInReais} title={option.details.title} />}
         </ChoiceFace>
         <span
           aria-hidden="true"
