@@ -69,6 +69,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   .header {
     background: var(--color-surface);
     border-bottom: 0.0625rem solid var(--color-border);
+    container-type: inline-size;
     left: 0;
     padding: 0 var(--main-gutter);
     position: fixed;
@@ -84,7 +85,11 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     justify-content: flex-end;
     position: relative;
 
-    @media (--screen-20-to-22) {
+    @container (width <= 17.5rem) {
+      right: calc(-1 * var(--space-10));
+    }
+
+    @container (width > 17.5rem) and (width <= 19.5rem) {
       right: calc(
         -1 *
           min(var(--space-12), var(--main-gutter) - env(safe-area-inset-right))
@@ -93,10 +98,6 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 
     @media (--screen-from-45) {
       gap: var(--space-6);
-    }
-
-    @media (--screen-up-to-20) {
-      right: calc(-1 * var(--space-10));
     }
 
     @media (--small-screen) {
@@ -138,22 +139,22 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   }
 
   .header-order-button {
-    @media (--screen-from-22) {
-      display: flex;
+    @container (width <= 19.5rem) {
+      display: none;
     }
 
-    @media (--screen-up-to-22) {
-      display: none;
+    @container (width > 19.5rem) {
+      display: flex;
     }
   }
 
   .header-order-icon {
-    @media (--screen-from-22) {
-      display: none;
+    @container (width <= 19.5rem) {
+      display: flex;
     }
 
-    @media (--screen-up-to-22) {
-      display: flex;
+    @container (width > 19.5rem) {
+      display: none;
     }
   }
 

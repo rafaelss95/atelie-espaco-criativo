@@ -10,7 +10,7 @@ const hasLinks = hasPrivacyLink || isPreview;
 ---
 <footer class="footer" data-part="footer">
   <div class="footer-content">
-    <div class="footer-texts">
+    <div class="footer-texts footer-shop">
       <p class="footer-tagline" data-part="footer-tagline">
         {copy.text.shopTagline}
       </p>
@@ -29,7 +29,11 @@ const hasLinks = hasPrivacyLink || isPreview;
             </button>
           )}
           {hasPrivacyLink && (
-            <a class="inline-link" href={PRIVACY_PATH}>
+            <a
+              aria-label={copy.text.privacyTitle}
+              class="inline-link"
+              href={PRIVACY_PATH}
+            >
               {copy.text.privacyLinkLabel}
             </a>
           )}
@@ -72,23 +76,27 @@ const hasLinks = hasPrivacyLink || isPreview;
 
   .footer-content {
     display: flex;
-    gap: var(--space-4) var(--space-24);
+    gap: var(--space-4);
     justify-content: space-between;
     margin-inline: auto;
     max-width: var(--page-width);
+
+    @media (--screen-26-5-to-45) {
+      align-items: flex-end;
+    }
 
     @media (--screen-from-45) {
       align-items: center;
       min-height: var(--header-height);
     }
 
-    @media (--small-screen) {
+    @media (--screen-up-to-26-5) {
       flex-direction: column;
     }
   }
 
   .footer-legal {
-    @media (--screen-from-45) {
+    @media (--screen-from-26-5) {
       text-align: right;
     }
   }
@@ -99,7 +107,7 @@ const hasLinks = hasPrivacyLink || isPreview;
     flex-wrap: wrap;
     gap: var(--space-4) var(--space-12);
 
-    @media (--screen-from-45) {
+    @media (--screen-from-26-5) {
       justify-content: flex-end;
     }
   }
@@ -112,6 +120,10 @@ const hasLinks = hasPrivacyLink || isPreview;
     text-decoration-style: dashed;
   }
 
+  .footer-shop {
+    min-width: 0;
+  }
+
   .footer-tagline {
     font-size: var(--font-size-14);
     font-weight: 800;
@@ -120,6 +132,7 @@ const hasLinks = hasPrivacyLink || isPreview;
   .footer-texts {
     display: grid;
     gap: var(--space-4);
+    white-space: nowrap;
   }
 
   .footer:not([data-in]) {
