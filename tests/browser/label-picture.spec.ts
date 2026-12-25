@@ -119,16 +119,16 @@ for (const slug of kitSlugs) {
   });
 }
 
-test('a heart beats in the place of a picture that is still loading', async ({ page }) => {
+test('a pencil writes in the place of a picture that is still loading', async ({ page }) => {
   const allow = await holdPictures(page);
   await page.goto('/etiquetas/kit-maternal', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
   const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
   await expect(frame).toHaveAttribute('data-loading');
-  await expect(frame.locator('svg')).toBeVisible();
+  await expect(frame.getByText(copy.text.pictureLoading)).toBeVisible();
   allow();
   await expect(frame).not.toHaveAttribute('data-loading');
-  await expect(frame.locator('svg')).toBeHidden();
+  await expect(frame.getByText(copy.text.pictureLoading)).toBeHidden();
 });
 
 for (const viewport of [desktopViewport, phoneViewport, tabletViewport]) {

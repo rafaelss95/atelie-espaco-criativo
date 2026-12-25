@@ -3,28 +3,46 @@ import LabelMark from '#components/LabelMark.astro';
 import ZoomIcon from '#components/ZoomIcon.astro';
 import { copy } from '#source/copy';
 import { labelSizes } from '#source/label-sizes';
+
+const views = [
+  {
+    isPressed: true,
+    mark: '',
+    measure: copy.text.labelDeskWhole,
+    things: copy.text.labelDeskWholeThings,
+  },
+  ...labelSizes.map(({ mark, measure, things }) => ({
+    isPressed: false,
+    mark,
+    measure,
+    things,
+  })),
+];
 ---
 <div
-  aria-label={copy.text.labelSizesPill}
+  aria-label={copy.text.labelDeskViews}
   class="label-desk-sizes"
+  data-part="label-desk-sizes"
   role="group"
 >
-  {labelSizes.map(({ mark, measure, things }) => (
+  {views.map(({ isPressed, mark, measure, things }) => (
     <button
-      aria-pressed="false"
+      aria-pressed={isPressed ? 'true' : 'false'}
       class="label-desk-sizes-button"
       data-mark={mark}
       data-part="label-desk-size"
       type="button"
     >
-      <LabelMark mark={mark} />
-      <span class="label-desk-sizes-text">
-        <strong class="label-desk-sizes-measure">{measure}</strong>{' '}
-        <span class="label-desk-sizes-things">{things}</span>
-      </span>
-      <span class="label-desk-sizes-icon">
-        <ZoomIcon />
-      </span>
+      <span class="label-desk-sizes-mark">
+        <LabelMark mark={mark} />
+      </span>{' '}
+      <strong class="label-desk-sizes-measure">{measure}</strong>{' '}
+      <span class="label-desk-sizes-things">{things}</span>
+      {mark.length > 0 && (
+        <span class="label-desk-sizes-icon">
+          <ZoomIcon />
+        </span>
+      )}
     </button>
   ))}
 </div>
@@ -32,21 +50,22 @@ import { labelSizes } from '#source/label-sizes';
   .label-desk-sizes {
     display: grid;
 
-    @media (--screen-from-60) {
-      gap: var(--space-12);
-    }
-
-    @media (--screen-up-to-60) {
+    @media (--low-wide), (--tall-upright) {
       gap: var(--space-8);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @media (--short-upright) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (--tall-wide) {
+      gap: var(--space-12);
     }
   }
 
   .label-desk-sizes-button {
-    align-items: center;
     background: var(--desk-size-background, var(--color-surface));
     border: 0.125rem solid
       var(
@@ -57,37 +76,37 @@ import { labelSizes } from '#source/label-sizes';
     color: var(--color-accent);
     display: grid;
     position: relative;
-    text-align: start;
 
-    @media (--beyond-short-upright) {
-      gap: var(--space-10);
-      grid-template-columns: auto minmax(0, 1fr) auto;
+    @media (--low-wide) {
+      --desk-size-padding: var(--space-4);
     }
 
-    @media (--screen-from-60) {
-      min-height: 5rem;
-      padding: var(--space-12) var(--space-16);
-    }
-
-    @media (--screen-up-to-60) {
-      min-height: var(--desk-size-height, 3.25rem);
-      padding: var(
-        --desk-size-padding,
-        var(--space-6) var(--space-12) var(--space-6) var(--space-10)
-      );
+    @media (--low-wide), (--tall-upright) {
+      --label-mark-size: 1.5rem;
+      align-content: start;
+      gap: var(--space-4) var(--space-8);
+      grid-template: 'mark measure' 'things things' / auto minmax(0, 1fr);
+      padding: var(--desk-size-padding, var(--space-8)) var(--space-10);
+      text-align: start;
     }
 
     @media (--short-upright) {
-      --desk-size-padding: var(--space-4);
       --label-mark-size: 1.5rem;
       gap: var(--space-4);
-      grid-template-columns: auto auto;
-      justify-content: center;
+      grid-template: 'mark' 'measure' / minmax(0, 1fr);
+      justify-items: center;
+      padding: var(--space-6) 0;
     }
 
-    @media (--sideways-phone) {
-      --desk-size-height: 2.75rem;
-      --desk-size-padding: 0.125rem var(--space-12) 0.125rem var(--space-10);
+    @media (--tall-wide) {
+      align-content: center;
+      gap: var(--space-4) var(--space-10);
+      grid-template:
+        'mark measure icon' 'mark things icon' / auto minmax(0, 1fr)
+        auto;
+      min-height: 5rem;
+      padding: var(--space-10) var(--space-16);
+      text-align: start;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -104,7 +123,11 @@ import { labelSizes } from '#source/label-sizes';
 
   .label-desk-sizes-button:hover {
     @media (hover: hover) {
-      --desk-size-border: var(--color-border-accent-soft);
+      --desk-size-border: color-mix(
+        in srgb,
+        var(--color-border-accent-soft) 60%,
+        var(--color-border)
+      );
     }
   }
 
@@ -115,42 +138,45 @@ import { labelSizes } from '#source/label-sizes';
   }
 
   .label-desk-sizes-icon {
-    @media (--short-upright) {
+    align-self: center;
+    grid-area: icon;
+
+    @media (--low-wide), (--tall-upright), (--short-upright) {
       display: none;
     }
   }
 
+  .label-desk-sizes-mark {
+    align-self: center;
+    grid-area: mark;
+  }
+
   .label-desk-sizes-measure {
+    align-self: center;
     color: var(--color-heading);
     font-weight: 900;
+    grid-area: measure;
+    line-height: var(--line-height-snug);
 
     @media (--screen-from-60) {
       font-size: var(--font-size-20);
     }
 
     @media (--screen-up-to-60) {
-      font-size: var(--font-size-16);
-    }
-  }
-
-  .label-desk-sizes-text {
-    color: var(--color-text);
-    display: grid;
-    font-weight: 600;
-    line-height: var(--line-height-snug);
-
-    @media (--screen-from-60) {
-      font-size: var(--font-size-16);
-      gap: var(--space-4);
+      font-size: var(--desk-measure-size, var(--font-size-16));
     }
 
-    @media (--screen-up-to-60) {
-      font-size: var(--font-size-14);
+    @media (--short-upright) {
+      --desk-measure-size: var(--font-size-14);
     }
   }
 
   .label-desk-sizes-things {
-    @media (--short-upright) {
+    color: var(--color-text);
+    font-weight: 600;
+    line-height: var(--line-height-snug);
+
+    @media (--low-narrow), (--short-upright) {
       clip-path: inset(50%);
       height: 0.0625rem;
       left: 0;
@@ -158,6 +184,18 @@ import { labelSizes } from '#source/label-sizes';
       position: absolute;
       top: 0;
       width: 0.0625rem;
+    }
+
+    @media (--low-wide), (--tall-upright), (--tall-wide) {
+      grid-area: things;
+    }
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-16);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--font-size-14);
     }
   }
 </style>

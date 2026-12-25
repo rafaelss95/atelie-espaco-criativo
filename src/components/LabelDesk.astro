@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import deskPicture from '#assets/label-desk.webp';
 import LabelDeskSizes from '#components/LabelDeskSizes.astro';
 import LabelMark from '#components/LabelMark.astro';
+import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
 import { copy } from '#source/copy';
 import { deskLabels } from '#source/desk-labels';
@@ -66,15 +67,8 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
         </span>
       ))}
     </div>
+    <PictureLoading />
     <PictureNote />
-    <button
-      class="label-desk-whole"
-      data-part="label-desk-whole"
-      hidden
-      type="button"
-    >
-      {copy.text.labelDeskWhole}
-    </button>
   </div>
   <div class="label-desk-side">
     <p class="label-desk-note" data-part="label-desk-name-hint">
@@ -99,6 +93,10 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
       grid-template-columns: auto minmax(0, 1fr);
     }
 
+    @media (--narrow-desk-note) {
+      --desk-note-lines: 3;
+    }
+
     @media (--upright-tablet) {
       --desk-height: calc(
         min(35.875rem, 100vw - 2.125rem) * 51 / 49 - 0.0625rem
@@ -112,10 +110,13 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
 
   .label-desk-frame {
     -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
     background: var(--color-surface-rose);
+    cursor: var(--desk-cursor, auto);
     overflow: hidden;
     position: relative;
     touch-action: var(--desk-touch, pan-y);
+    user-select: none;
 
     @media (--beyond-upright-tablet) {
       aspect-ratio: 49 / 51;
@@ -144,9 +145,11 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
   }
 
   .label-desk-note {
+    align-content: center;
     color: var(--color-text-muted);
     font-weight: 700;
     line-height: var(--line-height-cozy);
+    min-height: calc(var(--desk-note-lines, 2) * 1lh);
     overflow-wrap: anywhere;
     text-wrap: balance;
 
@@ -186,9 +189,8 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      transition:
-        opacity var(--duration-300) ease,
-        scale var(--desk-transition, var(--duration-700)) var(--ease-spring);
+      transition: scale var(--desk-transition, var(--duration-700))
+        var(--ease-spring);
     }
   }
 
@@ -282,64 +284,18 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     --desk-thing-cursor: zoom-out;
   }
 
-  .label-desk-whole {
-    background: var(--desk-whole-background, var(--color-surface));
-    border: 0;
-    border-radius: var(--radius-pill);
-    box-shadow: var(--shadow-small);
-    color: var(--color-accent);
-    font-weight: 800;
-    position: absolute;
-    transition: background-color var(--duration-200) ease;
-
-    @media (--beyond-sideways-phone) {
-      font-size: var(--font-size-14);
-      min-height: 2.75rem;
-      padding: 0 var(--space-16);
-      right: var(--space-8);
-      top: var(--space-8);
-    }
-
-    @media (--sideways-phone) {
-      font-size: var(--font-size-13);
-      min-height: 1.5rem;
-      padding: 0 var(--space-8);
-      right: var(--space-4);
-      top: var(--space-4);
-    }
-  }
-
-  .label-desk-whole::after {
-    @media (--sideways-phone) {
-      content: '';
-      inset: -0.625rem;
-      position: absolute;
-    }
-  }
-
-  .label-desk-whole:active {
-    opacity: 0.7;
-  }
-
-  .label-desk-whole:hover {
-    @media (hover: hover) {
-      --desk-whole-background: var(--color-surface-rose);
-    }
-  }
-
   .label-desk:not([data-zoom='']) {
+    --desk-cursor: grab;
     --desk-touch: none;
+  }
+
+  .label-desk:not([data-zoom='']) .label-desk-frame:active {
+    --desk-cursor: grabbing;
+    --desk-thing-cursor: grabbing;
   }
 
   .label-desk[data-held] {
     --desk-transition: 0s;
-  }
-
-  .label-desk[data-mark='G'] .label-desk-pin:not([data-mark='G']),
-  .label-desk[data-mark='M'] .label-desk-pin:not([data-mark='M']),
-  .label-desk[data-mark='P'] .label-desk-pin:not([data-mark='P']) {
-    opacity: 0;
-    pointer-events: none;
   }
 
   .label-desk[data-zoom='G'] {

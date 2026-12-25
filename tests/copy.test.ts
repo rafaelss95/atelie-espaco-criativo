@@ -54,6 +54,9 @@ test('tells that the art on the desk is an example', () => {
     'Esta arte é só um exemplo. A sua vem com o tema que você pedir, e você aprova antes.',
   );
   expect(labelDeskNote('Coala')).toContain('A sua vem com o tema "Coala"');
+  expect(labelDeskNote('Patrulha Canina')).toContain('com o tema "Patrulha Canina"');
+  expect(labelDeskNote('PATRULHA CANINA')).toBe(labelDeskNote(''));
+  expect(labelDeskNote('Princesas da floresta')).toBe(labelDeskNote(''));
 });
 
 test('names the details of a school label', () => {

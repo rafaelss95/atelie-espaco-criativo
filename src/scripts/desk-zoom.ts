@@ -1,6 +1,9 @@
 import type { Box, DeskSize, DeskView, Grip, Hold } from '#source/desk-view';
+import { DeskDrag } from '#scripts/desk-drag';
+import { startDeskMouse, startDeskWheel } from '#scripts/desk-mouse';
 import { startDeskTouch } from '#scripts/desk-touch';
 import { findPart, findParts } from '#scripts/elements';
+import { startPictureLoading } from '#scripts/picture-loading';
 import {
   isAlmostWhole,
   pinchedView,
@@ -20,21 +23,14 @@ export class DeskZoom {
   private readonly sizes: ReadonlyArray<HTMLButtonElement>;
   private readonly things: ReadonlyArray<SVGRectElement>;
   private view = wholeView;
-  private readonly whole: HTMLElement;
   private width = 0;
 
-  public constructor(desk: HTMLElement, { frame, scene, whole }: DeskParts) {
+  public constructor(desk: HTMLElement, { frame, scene }: DeskParts) {
     this.desk = desk;
     this.frame = frame;
     this.scene = scene;
-    this.whole = whole;
     this.sizes = findParts('label-desk-size', HTMLButtonElement, desk);
     this.things = findParts('label-desk-thing', SVGRectElement, desk);
-  }
-
-  public chosenSize(): HTMLButtonElement | undefined {
-    const [first] = this.sizes;
-    return this.sizes.find(({ dataset }) => dataset.mark === this.desk.dataset.mark) ?? first;
   }
 
   public fit(): void {
@@ -64,9 +60,10 @@ export class DeskZoom {
     return this.view.zoom === 1;
   }
 
-  public pinch(hold: Hold, grip: Grip): void {
+  public move(hold: Hold, grip: Grip): void {
     this.near = [];
     this.name(FREE_ZOOM, '');
+    this.desk.toggleAttribute('data-held', true);
     this.place(pinchedView(hold, grip, this.deskSize()));
   }
 
@@ -78,12 +75,13 @@ export class DeskZoom {
 
   public showWhole(): void {
     this.near = [];
+    this.desk.toggleAttribute('data-held', false);
     this.name('', '');
     this.place(wholeView);
   }
 
   public toggleMark(mark: string): void {
-    if (this.desk.dataset.mark === mark) {
+    if (mark.length === 0 || this.desk.dataset.mark === mark) {
       this.showWhole();
       return;
     }
@@ -123,13 +121,13 @@ export class DeskZoom {
   private name(zoom: string, mark: string): void {
     this.desk.dataset.mark = mark;
     this.desk.dataset.zoom = zoom;
+    const isFree = zoom.length > 0 && mark.length === 0;
     for (const size of this.sizes) {
-      size.ariaPressed = String(size.dataset.mark === mark);
+      size.ariaPressed = String(!isFree && size.dataset.mark === mark);
     }
     for (const thing of this.things) {
       thing.toggleAttribute('data-near', thing.dataset.thing === zoom);
     }
-    this.whole.toggleAttribute('hidden', zoom.length === 0);
   }
 
   private place(view: DeskView): void {
@@ -142,6 +140,7 @@ export class DeskZoom {
 
   private show(zoom: string, mark: string, things: ReadonlyArray<SVGRectElement>): void {
     this.near = things;
+    this.desk.toggleAttribute('data-held', false);
     this.name(zoom, mark);
     this.place(this.viewOf(things));
   }
@@ -155,17 +154,11 @@ export class DeskZoom {
 export function startDeskZoom(desk: HTMLElement, signal: AbortSignal): DeskZoom | null {
   const frame = findPart('label-desk-frame', HTMLElement, desk);
   const scene = findPart('label-desk-scene', HTMLElement, desk);
-  const whole = findPart('label-desk-whole', HTMLButtonElement, desk);
-  if (frame == null || scene == null || whole == null) {
+  const picture = scene?.querySelector('img');
+  if (frame == null || picture == null || scene == null) {
     return null;
   }
-  const zoom = new DeskZoom(desk, { frame, scene, whole });
-  const showWhole = (): void => {
-    const size = zoom.chosenSize();
-    zoom.showWhole();
-    size?.focus({ preventScroll: true });
-  };
-  whole.addEventListener('click', showWhole, { signal });
+  const zoom = new DeskZoom(desk, { frame, scene });
   for (const place of [
     findParts('label-desk-pin', HTMLElement, desk),
     findParts('label-desk-size', HTMLElement, desk),
@@ -188,8 +181,12 @@ export function startDeskZoom(desk: HTMLElement, signal: AbortSignal): DeskZoom 
   signal.addEventListener('abort', () => {
     observer.unobserve(frame);
   });
-  startDeskTouch(desk, frame, zoom, signal);
+  startPictureLoading(frame, picture, signal);
+  const drag = new DeskDrag(zoom);
+  startDeskMouse(frame, drag, signal);
+  startDeskTouch(frame, drag, signal);
+  startDeskWheel(frame, { drag, zoom }, signal);
   return zoom;
 }
 
-type DeskParts = { frame: HTMLElement; scene: HTMLElement; whole: HTMLElement };
+type DeskParts = { frame: HTMLElement; scene: HTMLElement };
