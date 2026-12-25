@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
-import { boxesOf, boxOf, centerOf, overlaps } from '#tests/browser/helpers/boxes';
+import { boxesOf, boxOf, overlaps } from '#tests/browser/helpers/boxes';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import {
   desktopViewport,
@@ -58,15 +58,27 @@ for (const size of [shortPhoneViewport, phoneViewport, sidewaysPhoneViewport]) {
 }
 
 for (const size of [tabletViewport, desktopViewport]) {
-  test(`the order button of the call stays below its words at ${sizeName(
+  test(`the order button is the foot of the label of the call at ${sizeName(
     size,
   )} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    const { button, heading, label } = await callBoxes(page);
-    expect(button.x).toBeCloseTo(heading.x, 0);
-    expect(button.x).toBeGreaterThan(label.x + label.width);
-    expect(button.y).toBeGreaterThan(heading.y + heading.height);
+    const { button, label } = await callBoxes(page);
+    expect(button.x).toBeCloseTo(label.x, 0);
+    expect(button.width).toBeCloseTo(label.width, 0);
+    expect(button.y).toBeCloseTo(label.y + label.height, 0);
+  });
+
+  test(`the label of the call stands on the right of its words at ${sizeName(
+    size,
+  )} @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const { button, heading, label, words } = await callBoxes(page);
+    expect(words.x).toBeCloseTo(heading.x, 0);
+    expect(words.x + words.width).toBeLessThanOrEqual(label.x);
+    expect(heading.y).toBeGreaterThan(label.y);
+    expect(words.y + words.height).toBeLessThan(button.y + button.height);
   });
 }
 
@@ -93,17 +105,6 @@ for (const size of [shortPhoneViewport, phoneViewport, largePhoneViewport]) {
     expect(label.height).toBeLessThan(card.height * LABEL_SHARE_LIMIT);
   });
 }
-
-test('the label of the call stands on the left of its words on a wide screen @no-tablet', async ({
-  page,
-}) => {
-  await page.setViewportSize(desktopViewport);
-  await page.goto('/');
-  const { heading, label } = await callBoxes(page);
-  expect(label.x + label.width).toBeLessThanOrEqual(heading.x);
-  expect(centerOf(heading).top).toBeGreaterThan(label.y);
-  expect(centerOf(heading).top).toBeLessThan(label.y + label.height);
-});
 
 async function callBoxes(page: Page): Promise<CallBoxes> {
   await page.emulateMedia({ reducedMotion: 'reduce' });

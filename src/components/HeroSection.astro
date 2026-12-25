@@ -54,6 +54,7 @@ const kits = schoolLabels.filter(
       <div class="hero-section-actions" data-part="hero-actions">
         <WhatsAppButton
           href={whatsappSiteOrderHref()}
+          isLarge
           partId="hero-whatsapp"
           shouldShineOnArrival
         />
@@ -68,6 +69,7 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-actions {
+    --large-button-height: max(3.25rem, 3.75 * var(--stage-unit));
     display: grid;
     padding: calc(0.5 * var(--stage-unit)) var(--space-20)
       calc(1.125 * var(--stage-unit));
