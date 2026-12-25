@@ -27,12 +27,12 @@ const jumps = [
   {},
 ] as const;
 const swings = [
-  { moment: 0.1, turnInDegrees: 14 },
-  { moment: 0.27, turnInDegrees: -15 },
-  { moment: 0.41, turnInDegrees: 12 },
-  { moment: 0.55, turnInDegrees: -15 },
-  { moment: 0.67, turnInDegrees: 12 },
-  { moment: 0.78, turnInDegrees: -9 },
+  { moment: 0.1, turnInDegrees: 16 },
+  { moment: 0.27, turnInDegrees: -12 },
+  { moment: 0.41, turnInDegrees: 14 },
+  { moment: 0.55, turnInDegrees: -12 },
+  { moment: 0.67, turnInDegrees: 14 },
+  { moment: 0.78, turnInDegrees: -7 },
   {},
 ] as const;
 const wave = {
@@ -40,7 +40,7 @@ const wave = {
   count: { high: 4, low: 2 },
   lean: 4,
   lift: { high: 340, low: 260 },
-  spread: 13,
+  turns: { inward: -9, outward: 17 },
 } as const;
 export const studentGestures: Gestures = {
   ...gestures,
@@ -62,7 +62,7 @@ export async function cheer(child: SchoolChild): Promise<void> {
   await Promise.all([
     child.move('figure', [{}], SETTLE_TIME),
     child.move('jump', jumps, CHEER_TIME),
-    child.move('arm', swings, CHEER_TIME),
+    child.move('arm', turnedOutward(child, swings), CHEER_TIME),
   ]);
   cheerCounts.set(child, cheersOf(child) - 1);
 }
@@ -77,14 +77,21 @@ async function moveArm(
   duration: number,
 ): Promise<void> {
   if (cheersOf(child) === 0) {
-    await child.move('arm', steps, duration, { easing: 'ease-in-out' });
+    await child.move('arm', turnedOutward(child, steps), duration, { easing: 'ease-in-out' });
   }
+}
+
+function turnedOutward(child: SchoolChild, steps: ReadonlyArray<Step>): Step[] {
+  return steps.map(({ turnInDegrees = 0, ...step }) => ({
+    ...step,
+    turnInDegrees: -child.toward * turnInDegrees,
+  }));
 }
 
 async function waveHand(child: SchoolChild): Promise<void> {
   const time = between(wave.lift);
   const count = Math.floor(between(wave.count));
-  const beats = Array.from({ length: count }, () => [wave.spread, -wave.spread]).flat();
+  const beats = Array.from({ length: count }, () => [wave.turns.outward, wave.turns.inward]).flat();
   const shakes = [...beats, 0].map((turnInDegrees) => ({ turnInDegrees }));
   await child.move('tilt', [{ turnInDegrees: child.toward * wave.lean }], time);
   await moveArm(child, shakes, shakes.length * between(wave.beat));
