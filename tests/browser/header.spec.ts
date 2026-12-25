@@ -19,6 +19,7 @@ import {
   narrowPhoneViewport,
   phoneViewport,
   sizeName,
+  smallPhoneViewport,
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
@@ -36,7 +37,7 @@ const navigationLabels = [
   copy.text.schoolLabelsNavigationLabel,
 ];
 
-for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport]) {
+for (const size of [narrowPhoneViewport, smallPhoneViewport, phoneViewport, laptopViewport]) {
   test(`the header keeps one row of controls in order at ${sizeName(size)} @no-tablet`, async ({
     page,
   }) => {
@@ -106,30 +107,35 @@ for (const size of [desktopViewport, largeDesktopViewport]) {
   });
 }
 
-for (const size of [narrowPhoneViewport, phoneViewport]) {
+test('the narrowest phone orders with an icon that ends with the page @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(narrowPhoneViewport);
+  await page.goto('/');
+  const order = headerLink(page, copy.text.whatsappWord);
+  await expect(order).toHaveText('');
+  await expectAsWideAsPage(brandLogo(page), order.locator('svg'));
+});
+
+for (const size of [smallPhoneViewport, phoneViewport, largeDesktopViewport]) {
   test(`the header starts and ends with the page at ${sizeName(size)} @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    const lastIcon = headerLink(page, copy.text.whatsappWord).locator('svg');
-    await expectAsWideAsPage(brandLogo(page), lastIcon);
-  });
-
-  test(`the header orders with an icon at ${sizeName(size)} @no-tablet`, async ({ page }) => {
-    await page.setViewportSize(size);
-    await page.goto('/');
-    await expect(headerLink(page, copy.text.whatsappWord)).toHaveText('');
+    await expectAsWideAsPage(brandLogo(page), headerLink(page, copy.text.whatsappWord));
   });
 }
 
-test('the header starts and ends with the page on a large screen @no-tablet', async ({ page }) => {
-  await page.setViewportSize(largeDesktopViewport);
+test('a small phone orders with the words of the button alone @no-tablet', async ({ page }) => {
+  await page.setViewportSize(smallPhoneViewport);
   await page.goto('/');
-  await expectAsWideAsPage(brandLogo(page), headerLink(page, copy.text.whatsappWord));
+  const order = headerLink(page, copy.text.whatsappWord);
+  await expect(order.getByText(copy.text.orderLabel)).toBeVisible();
+  await expect(order.locator('svg')).toBeHidden();
 });
 
-for (const size of [tabletViewport, laptopViewport, desktopViewport]) {
+for (const size of [phoneViewport, tabletViewport, laptopViewport, desktopViewport]) {
   test(`the header orders with a green button at ${sizeName(size)} @no-tablet`, async ({
     page,
   }) => {

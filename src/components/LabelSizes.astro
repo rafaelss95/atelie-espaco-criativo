@@ -53,7 +53,7 @@ const stickerSizeByName = {
               <LabelMark mark={mark} />
               {measure}
             </strong>
-            {use}
+            <span data-part="label-size-use">{use}</span>
           </p>
           <div class="label-sizes-supplies">
             {supplyPositions.map((position) => (
@@ -92,7 +92,7 @@ const stickerSizeByName = {
     align-items: center;
     display: grid;
     gap: min(1.4cqw, 1rem);
-    grid-template-columns: minmax(7.25rem, 12rem) auto;
+    grid-template-columns: minmax(var(--label-use-width), 12rem) auto;
     justify-content: center;
   }
 
@@ -107,8 +107,11 @@ const stickerSizeByName = {
   }
 
   .label-sizes-list {
-    --supply-height: min((95.5cqw - 7.4rem) / 2.42, 8rem);
+    --label-use-size: clamp(0.875rem, 4vw, 1rem);
+    --label-use-width: calc(9.25 * var(--label-use-size));
+    --supply-height: min((95.5cqw - var(--label-use-width)) / 2.42, 8rem);
     display: grid;
+    font-size: var(--label-use-size);
     gap: var(--space-20);
     line-height: var(--line-height-snug);
   }
@@ -198,5 +201,6 @@ const stickerSizeByName = {
   .label-sizes-text {
     display: grid;
     gap: var(--space-8);
+    max-width: var(--label-use-width);
   }
 </style>

@@ -2,7 +2,7 @@ import type { Page } from '#scripts/state';
 import { startDrag } from '#scripts/drag';
 import { findPart } from '#scripts/elements';
 import { KitRing } from '#scripts/kit-ring';
-import { isReturningHome } from '#scripts/return';
+import { isReturning } from '#scripts/return';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
 const CHECK_IN_MILLISECONDS = 250;
@@ -17,7 +17,7 @@ export function startKitCarousel({ signal }: Page): void {
   if (carousel == null || track == null) {
     return;
   }
-  const place = isReturningHome() ? readStored(StorageKind.SESSION, PLACE_STORAGE_KEY) : null;
+  const place = isReturning() ? readStored(StorageKind.SESSION, PLACE_STORAGE_KEY) : null;
   const ring = new KitRing(track, Number(place));
   if (place != null) {
     ring.resize();

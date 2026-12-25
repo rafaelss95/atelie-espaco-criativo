@@ -5,6 +5,7 @@ import Price from '#components/Price.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
+import { joinedUses } from '#source/joined-uses';
 import {
   cardDescription,
   cardMaterial,
@@ -52,7 +53,7 @@ const wideSize = wideSizeByCategory[label.category];
     </span>
     <span class="school-label-link-copy" data-part="label-copy">
       <span class="school-label-link-description" data-part="label-description">
-        {cardDescription(label)}
+        {joinedUses(cardDescription(label))}
       </span>
       {quantity != null && (
         <strong class="school-label-link-quantity" data-part="label-quantity">
@@ -68,13 +69,15 @@ const wideSize = wideSizeByCategory[label.category];
             amount={originalPrice}
             isStartingPrice={hasPricedChoice(label.options)}
             part="label-original-price"
-          />{' '}
-          {copy.text.priceForOnlyWords}
+          />
         </span>
-      )}
-      <strong class="school-label-link-price" data-part="label-price">
-        <Price amount={firstPrice(label)} />
-      </strong>
+      )}{' '}
+      <span class="school-label-link-final" data-part="label-final-price">
+        {originalPrice != null && copy.text.priceForOnlyWords}{' '}
+        <strong class="school-label-link-price" data-part="label-price">
+          <Price amount={firstPrice(label)} />
+        </strong>
+      </span>
     </span>
   </span>
 </a>
@@ -104,24 +107,26 @@ const wideSize = wideSizeByCategory[label.category];
   .school-label-link-copy {
     align-content: var(--label-copy-position);
     background: var(--color-surface);
+    container-type: inline-size;
     display: grid;
     font-size: var(--font-size-14);
     gap: var(--space-2);
     justify-items: center;
     line-height: var(--line-height-cozy);
-    padding: var(--space-10) var(--space-8) var(--space-14);
+    padding: var(--space-10) var(--space-4) var(--space-14);
   }
 
   .school-label-link-description {
     color: var(--color-text-muted);
     display: var(--label-description-display);
     font-size: var(--font-size-15);
+    max-width: 10rem;
     padding: 0 0 var(--space-8);
-    text-wrap: balance;
+  }
 
-    @media (--screen-from-60) {
-      min-height: calc(2lh + var(--space-8));
-    }
+  .school-label-link-final,
+  .school-label-link-original {
+    font-size: clamp(0.75rem, 8.8cqw, var(--font-size-14));
   }
 
   .school-label-link-material {
@@ -144,10 +149,6 @@ const wideSize = wideSizeByCategory[label.category];
     padding: var(--space-8) var(--space-4);
   }
 
-  .school-label-link-original {
-    text-wrap: balance;
-  }
-
   .school-label-link-picture {
     --picture-note-size: var(--font-size-11);
     align-items: center;
@@ -161,9 +162,8 @@ const wideSize = wideSizeByCategory[label.category];
   }
 
   .school-label-link-price {
-    font-size: min(5.2vw, var(--font-size-18));
+    font-size: clamp(1rem, 12cqw, var(--font-size-18));
     font-weight: 900;
-    text-wrap: balance;
   }
 
   .school-label-link-quantity {

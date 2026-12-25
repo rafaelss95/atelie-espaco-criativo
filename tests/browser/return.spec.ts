@@ -1,8 +1,10 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { PRIVACY_PATH } from '#source/privacy-path';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { phoneViewport } from '#tests/browser/helpers/viewports';
 
 const FIRST_KIT_NAME = 'Kit Maternal';
@@ -40,6 +42,20 @@ for (const way of ['link', 'browser']) {
     await expect(card).toBeInViewport({ ratio: 1 });
   });
 }
+
+test('the browser goes back to the end of the privacy policy', async ({ page }) => {
+  await page.goto(PRIVACY_PATH);
+  await scrollToEnd(page);
+  const link = page.locator('[data-part="privacy-policy"] [data-part="back-link"]').last();
+  const before = await boxOf(link);
+  await link.click();
+  await expect(page.locator('[data-part="kit-carousel"]')).toBeVisible();
+  await page.goBack();
+  await expect(link).toBeVisible();
+  await settlePage(page);
+  const after = await boxOf(link);
+  expect(Math.abs(after.y - before.y)).toBeLessThan(PLACE_TOLERANCE_IN_PIXELS);
+});
 
 async function goBack(page: Page, way: string): Promise<void> {
   const back = page.getByRole('link', { exact: true, name: copy.text.homeLinkLabel });

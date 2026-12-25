@@ -1,8 +1,6 @@
 import type { Metrics } from '#source/metrics';
 import { copy } from '#source/copy';
 
-export const PRIVACY_PATH = '/privacidade';
-
 export function privacyTopics({ recorderKey, visitsToken }: Metrics): ReadonlyArray<PrivacyTopic> {
   const topics = [
     {

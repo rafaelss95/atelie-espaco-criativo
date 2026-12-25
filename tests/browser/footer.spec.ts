@@ -13,6 +13,7 @@ import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import {
   desktopViewport,
   largeDesktopViewport,
+  largePhoneViewport,
   narrowPhoneViewport,
   phoneViewport,
   sizeName,
@@ -22,6 +23,7 @@ const EDGE_TOLERANCE_IN_PIXELS = 2;
 const FLOATING_GAP_IN_PIXELS = 1;
 const HALF = 0.5;
 const KIT_PATH = '/etiquetas/kit-basico';
+const SIDE_GAP_IN_PIXELS = 12;
 const SMALL_STEP_IN_PIXELS = 8;
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
 const TEXT_TOLERANCE_IN_PIXELS = 1;
@@ -33,7 +35,7 @@ const footerTexts = [
   '[data-part="footer-tagline"]',
 ];
 
-for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
+for (const size of [narrowPhoneViewport, phoneViewport, largePhoneViewport, desktopViewport]) {
   test(`the footer shows its texts in full at ${sizeName(size)} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
@@ -67,6 +69,16 @@ test('the footer stacks its texts on a phone @no-tablet', async ({ page }) => {
   expect(legal.x).toBe(tagline.x);
 });
 
+test('the footer sets the copyright beside the delivery on a wide phone @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(largePhoneViewport);
+  const { delivery, legal, tagline } = await openFooter(page);
+  expect(delivery.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
+  expect(legal.x).toBeGreaterThanOrEqual(delivery.x + delivery.width + SIDE_GAP_IN_PIXELS);
+  expect(Math.abs(legal.y - delivery.y)).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
+});
+
 test('the footer sets the copyright on the right of a wide screen @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   const { delivery, legal, tagline } = await openFooter(page);
@@ -80,7 +92,7 @@ test('the logo shows only in the header', async ({ page }) => {
   await expect(page.getByRole('banner').locator('[data-part="brand-logo"]')).toBeVisible();
 });
 
-for (const size of [phoneViewport, largeDesktopViewport]) {
+for (const size of [phoneViewport, largePhoneViewport, largeDesktopViewport]) {
   test(`the footer starts and ends with the page at ${sizeName(size)} @no-tablet`, async ({
     page,
   }) => {
@@ -95,7 +107,7 @@ for (const size of [phoneViewport, largeDesktopViewport]) {
   });
 }
 
-for (const size of [narrowPhoneViewport, phoneViewport, desktopViewport]) {
+for (const size of [narrowPhoneViewport, phoneViewport, largePhoneViewport, desktopViewport]) {
   test(`the hidden footer leaves no line at the bottom at ${sizeName(size)} @no-tablet`, async ({
     page,
   }) => {
