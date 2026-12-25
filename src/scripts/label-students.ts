@@ -33,7 +33,7 @@ export function startLabelStudents(page: Page): void {
       ({ target }) => {
         if (target instanceof HTMLInputElement && target.checked) {
           for (const child of children) {
-            void whileSceneLasts(signal, () => cheerInTurn(child));
+            whileSceneLasts(signal, () => cheerInTurn(child)).catch(reportError);
           }
         }
       },

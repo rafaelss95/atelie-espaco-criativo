@@ -34,10 +34,10 @@ export function startCapybara(page: Page): void {
             wait(figure, names, first);
           }
         });
-        void whileSceneLasts(visit, async () => {
+        whileSceneLasts(visit, async () => {
           await arrival;
           await new CapybaraWriter(figure, first, visit).writeOften(names);
-        });
+        }).catch(reportError);
       },
       ratio: 0.6,
       signal,

@@ -71,7 +71,7 @@ function listenToKeysAndWheel(carousel: HTMLElement, ring: DraggedRing, signal: 
       const direction = directions.get(event.key);
       if (direction != null && ring.isRing) {
         event.preventDefault();
-        void ring.pass(direction);
+        ring.pass(direction);
       }
     },
     { signal },
@@ -109,7 +109,7 @@ type DraggedRing = {
   readonly isCoasting: boolean;
   readonly isMouseDraggable: boolean;
   readonly isRing: boolean;
-  pass: (direction: number) => Promise<void> | void;
+  pass: (direction: number) => void;
   shift: (distance: number) => void;
   stop: () => void;
 };

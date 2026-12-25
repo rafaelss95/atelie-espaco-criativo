@@ -35,7 +35,7 @@ export function playScene(scene: Scene): ReadonlyArray<SchoolChild> {
   });
   for (const child of children) {
     const friend = children.find((other) => other !== child);
-    void play(child, friend, scene);
+    play(child, friend, scene).catch(reportError);
   }
   return children;
 }

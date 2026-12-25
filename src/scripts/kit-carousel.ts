@@ -86,7 +86,7 @@ function passOften(ring: KitRing, carousel: HTMLElement, signal: AbortSignal): v
       return;
     }
     nextAt = Date.now() + REST_IN_MILLISECONDS;
-    void ring.pass();
+    ring.pass();
   }, CHECK_IN_MILLISECONDS);
   signal.addEventListener('abort', () => {
     globalThis.clearInterval(timer);

@@ -41,10 +41,10 @@ export async function watchMetrics(
         }
       });
       Navigator.prototype.sendBeacon = (address, data = null) => {
-        void (async () => {
+        (async () => {
           const body = await new Response(data).arrayBuffer();
           await fetch(address, { body, method: 'POST', mode: 'no-cors' });
-        })();
+        })().catch(reportError);
         return true;
       };
     },

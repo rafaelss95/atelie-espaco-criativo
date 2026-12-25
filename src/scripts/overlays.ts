@@ -31,7 +31,7 @@ function startOverlay(
   signal: AbortSignal,
 ): void {
   const close = (): void => {
-    void fadeAway(overlay);
+    fadeAway(overlay).catch(reportError);
   };
   const closeFromKeyboard = (event: Event): void => {
     event.preventDefault();

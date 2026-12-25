@@ -75,7 +75,7 @@ export function startLabelTalk(page: Page): void {
           }
         });
         const children = playScene({ manner, signal: visit, stage });
-        void whileSceneLasts(visit, () => talkOften(children, balloons, visit));
+        whileSceneLasts(visit, () => talkOften(children, balloons, visit)).catch(reportError);
       },
       signal,
       stage,
@@ -151,8 +151,8 @@ async function talkOften(
       }
       await child.rest(pauseBefore);
       showWords(balloon);
-      void whileSceneLasts(signal, () => move(child));
-      void whileSceneLasts(signal, () => friend.look(friend.toward, 0));
+      whileSceneLasts(signal, () => move(child)).catch(reportError);
+      whileSceneLasts(signal, () => friend.look(friend.toward, 0)).catch(reportError);
       await moveLips(child, speechTime);
       pauseBefore = pause;
     }
