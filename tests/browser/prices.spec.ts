@@ -111,7 +111,7 @@ test('the words about a label end at the right of its name on a wide screen @no-
   }
 });
 
-test('the former price of every label stands above its total on a wide screen @no-tablet', async ({
+test('the former price of every label stands above its total and the words before it on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -123,6 +123,10 @@ test('the former price of every label stands above its total on a wide screen @n
     expect(reduction.y + reduction.height, slug).toBeLessThanOrEqual(final.y);
     const difference = reduction.x + reduction.width - final.x - final.width;
     expect(Math.abs(difference), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+    const words = await boxOf(total.getByText(copy.text.priceForOnlyWords));
+    expect(words.x + words.width, slug).toBeLessThan(final.x);
+    expect(words.y, slug).toBeGreaterThanOrEqual(final.y);
+    expect(words.y + words.height, slug).toBeLessThanOrEqual(final.y + final.height);
   }
 });
 
@@ -132,11 +136,11 @@ test('the former price of the total follows the choice and the extra @no-tablet'
   await page.setViewportSize(desktopViewport);
   await page.goto(SHEET_PATH);
   const reduction = page.locator('[data-part="order-total-reduction"]');
-  await expect(reduction).toHaveText('De R$ 16,50 por apenas');
+  await expect(reduction).toHaveText('De R$ 16,50');
   await page.getByRole('radio', { name: 'Vinil lavável' }).check();
-  await expect(reduction).toHaveText('De R$ 21,90 por apenas');
+  await expect(reduction).toHaveText('De R$ 21,90');
   await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).check();
-  await expect(reduction).toHaveText('De R$ 49,90 por apenas');
+  await expect(reduction).toHaveText('De R$ 49,90');
 });
 
 for (const viewport of [laptopViewport, phoneViewport]) {
@@ -147,7 +151,9 @@ for (const viewport of [laptopViewport, phoneViewport]) {
     for (const { slug } of await activeSchoolLabels()) {
       await page.goto(`/etiquetas/${slug}`);
       await expect(summaryOf(page).locator('[data-amount="former"]'), slug).toBeVisible();
-      await expect(page.locator('[data-part="order-total-reduction"]'), slug).toBeHidden();
+      const total = page.locator('[data-part="order-total"]');
+      await expect(total.locator('[data-part="order-total-reduction"]'), slug).toBeHidden();
+      await expect(total.getByText(copy.text.priceForOnlyWords), slug).toBeHidden();
     }
   });
 }
