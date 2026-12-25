@@ -70,12 +70,17 @@ for (const size of [tabletViewport, desktopViewport]) {
   });
 }
 
-test('the label of the call stands above its words on a phone @no-tablet', async ({ page }) => {
-  await page.setViewportSize(phoneViewport);
-  await page.goto('/');
-  const { heading, label } = await callBoxes(page);
-  expect(label.y + label.height).toBeLessThanOrEqual(heading.y);
-});
+for (const size of [shortPhoneViewport, phoneViewport]) {
+  test(`the label of the call stands between its title and its words at ${sizeName(
+    size,
+  )} @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const { heading, label, words } = await callBoxes(page);
+    expect(heading.y + heading.height).toBeLessThanOrEqual(label.y);
+    expect(label.y + label.height).toBeLessThanOrEqual(words.y);
+  });
+}
 
 for (const size of [shortPhoneViewport, phoneViewport, largePhoneViewport]) {
   test(`the label of the call is wide and low in its card at ${sizeName(size)} @no-tablet`, async ({
