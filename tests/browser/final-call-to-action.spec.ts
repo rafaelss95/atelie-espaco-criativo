@@ -65,7 +65,7 @@ for (const size of [tabletViewport, desktopViewport]) {
     await page.goto('/');
     const { button, heading, label } = await callBoxes(page);
     expect(button.x).toBeCloseTo(heading.x, 0);
-    expect(button.x + button.width).toBeLessThan(label.x);
+    expect(button.x).toBeGreaterThan(label.x + label.width);
     expect(button.y).toBeGreaterThan(heading.y + heading.height);
   });
 }
@@ -88,13 +88,13 @@ for (const size of [shortPhoneViewport, phoneViewport, largePhoneViewport]) {
   });
 }
 
-test('the label of the call stands on the right of its words on a wide screen @no-tablet', async ({
+test('the label of the call stands on the left of its words on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto('/');
   const { heading, label } = await callBoxes(page);
-  expect(label.x).toBeGreaterThanOrEqual(heading.x + heading.width);
+  expect(label.x + label.width).toBeLessThanOrEqual(heading.x);
   expect(centerOf(heading).top).toBeGreaterThan(label.y);
   expect(centerOf(heading).top).toBeLessThan(label.y + label.height);
 });
