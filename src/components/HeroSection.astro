@@ -75,6 +75,7 @@ const kits = schoolLabels.filter(
       calc(1.125 * var(--stage-unit));
 
     @media (--screen-from-45) {
+      grid-template-columns: calc(2 * var(--kit-width) + var(--space-18));
       justify-content: center;
     }
   }
@@ -152,11 +153,7 @@ const kits = schoolLabels.filter(
   .hero-section-kit {
     flex: none;
 
-    @media (--screen-45-to-60) {
-      width: 21vw;
-    }
-
-    @media (--screen-from-60) {
+    @media (--screen-from-45) {
       width: var(--kit-width);
     }
 
@@ -189,13 +186,13 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-stage {
-    --kit-width: min(17.5vw, 12.875rem);
     left: calc(-1 * var(--main-gutter));
     overflow: hidden;
     position: relative;
 
     @media (--screen-45-to-60) {
       --child-height: 19.375rem;
+      --kit-width: 21vw;
     }
 
     @media (--screen-from-45) {
@@ -209,6 +206,7 @@ const kits = schoolLabels.filter(
     @media (--screen-from-60) {
       --child-height: min(0.94 * var(--child-room), 14.5rem);
       --child-room: calc(50vw - 2 * var(--kit-width) - 1.6875rem);
+      --kit-width: min(17.5vw, 12.875rem);
       --stage-unit: min(1rem, 2dvh);
       display: grid;
       grid-template-rows: auto 1fr minmax(0, max-content);

@@ -3,7 +3,13 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, horizontalOverflow, screenOf } from '#tests/browser/helpers/boxes';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
-import { desktopViewport, phoneViewport, sizeName } from '#tests/browser/helpers/viewports';
+import {
+  desktopViewport,
+  largeDesktopViewport,
+  phoneViewport,
+  sizeName,
+  tabletViewport,
+} from '#tests/browser/helpers/viewports';
 
 const CHILD_COUNT = 2;
 const CORNER_TOLERANCE_IN_PIXELS = 4;
@@ -136,6 +142,21 @@ test('the art, the time, and the delivery stand right below the order', async ({
   expect(top).toBeGreaterThanOrEqual(order.y + order.height);
   expect(top).toBeLessThan(facts.y);
 });
+
+for (const viewport of [tabletViewport, lowComputerScreen, largeDesktopViewport]) {
+  test(`the order button is as wide as the two kits in the middle at ${sizeName(
+    viewport,
+  )} @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const kits = kitCarousel(page);
+    const first = await boxOf(kits.getByRole('link', { name: 'Kit Básico' }));
+    const last = await boxOf(kits.getByRole('link', { name: 'Kit Ideal' }));
+    const order = await boxOf(page.locator('[data-part="hero-whatsapp"]'));
+    expect(order.x).toBeCloseTo(first.x, 0);
+    expect(order.x + order.width).toBeCloseTo(last.x + last.width, 0);
+  });
+}
 
 test('the kits rest side by side on a wide screen @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
