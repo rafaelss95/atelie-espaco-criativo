@@ -184,7 +184,7 @@ const isSplit = isKit || isSheet;
     position: relative;
 
     @media (--screen-from-60) {
-      border-radius: var(--radius-16) 0 0 var(--picture-end-radius, 0);
+      border-radius: var(--radius-16) 0 0;
     }
   }
 
@@ -204,7 +204,6 @@ const isSplit = isKit || isSheet;
 
   .school-label-detail-picture[data-category='kit'] {
     @media (--large-screen) {
-      --picture-end-radius: var(--radius-16);
       flex: 1;
     }
   }

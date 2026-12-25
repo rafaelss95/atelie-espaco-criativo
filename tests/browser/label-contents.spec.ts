@@ -296,6 +296,18 @@ for (const viewport of [
   });
 }
 
+test('the picture of an item keeps square corners above the link to the desk on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  for (const slug of itemSlugs) {
+    await page.goto(`/catalogo/${slug}`);
+    const picture = page.locator('[data-part="label-picture"]');
+    await expect(picture, slug).toHaveCSS('border-bottom-left-radius', '0px');
+    await expect(picture, slug).toHaveCSS('border-bottom-right-radius', '0px');
+  }
+});
+
 async function expectSideBySide(page: Page, slug: string): Promise<void> {
   const card = await boxOf(page.locator('[data-part="label-card"]'));
   const end = await boxOf(page.locator('[data-part="label-order"]'));
