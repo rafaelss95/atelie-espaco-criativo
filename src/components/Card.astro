@@ -49,6 +49,8 @@ const { variant } = Astro.props as CardProperties;
   }
 
   .card[data-variant='teal'] {
+    --attached-end-radius: calc(var(--radius-card) - 0.1875rem);
+    --attached-start-radius: calc(var(--radius-card) - 0.1875rem);
     background: var(--teal-card-background);
     border: 0.1875rem solid var(--label-tone-teal);
     box-shadow: var(--shadow-medium);

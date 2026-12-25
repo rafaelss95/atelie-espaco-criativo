@@ -63,8 +63,9 @@ const extra = await activeLabelExtra();
     }
 
     @media (--screen-up-to-60) {
-      border-radius: var(--radius-18) var(--radius-18) 0 0;
-      box-shadow: inset 0 0 0 0.125rem var(--color-border);
+      box-shadow:
+        inset 0.125rem 0 var(--color-border),
+        inset -0.125rem 0 var(--color-border);
     }
   }
 
