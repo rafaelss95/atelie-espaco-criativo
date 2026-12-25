@@ -3,21 +3,20 @@ import BackLink from '#components/BackLink.astro';
 import EnlargeLabelPicture from '#components/EnlargeLabelPicture.astro';
 import OrderBar from '#components/OrderBar.astro';
 import PictureNote from '#components/PictureNote.astro';
-import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
 import SchoolLabelItems from '#components/SchoolLabelItems.astro';
 import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
 import SheetNotice from '#components/SheetNotice.astro';
+import ShowLabelUses from '#components/ShowLabelUses.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { SchoolLabelCategory } from '#source/school-label-category';
-import { comesInOneSize, stickerCount } from '#source/school-label-count';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const hasContents = !comesInOneSize(label) && stickerCount(label) === 0;
 const isKit = label.category === SchoolLabelCategory.KIT;
 const isSheet = label.category === SchoolLabelCategory.SHEET;
+const isSplit = isKit || isSheet;
 ---
 <section
   class="school-label-detail"
@@ -28,7 +27,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   <div
     class="school-label-detail-layout"
     data-part="label-card"
-    data-split={isKit || isSheet ? '' : undefined}
+    data-split={isSplit ? '' : undefined}
     data-tone={label.tone}
   >
     <div class="school-label-detail-contents" data-part="label-contents">
@@ -36,7 +35,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         <EnlargeLabelPicture label={label} />
         <PictureNote />
       </div>
-      {hasContents && <SchoolLabelFacts label={label} />}
       {isKit && (
         <div class="school-label-detail-gift" data-part="label-gift">
           <SchoolLabelItems label={label} />
@@ -45,6 +43,11 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       {isSheet && (
         <div class="school-label-detail-notice">
           <SheetNotice />
+        </div>
+      )}
+      {!isSplit && (
+        <div class="school-label-detail-uses" data-part="label-uses-row">
+          <ShowLabelUses category={label.category} />
         </div>
       )}
     </div>
@@ -208,5 +211,11 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     @media (--medium-screen) {
       aspect-ratio: 1199 / 1312;
     }
+  }
+
+  .school-label-detail-uses {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-14) var(--space-16);
   }
 </style>

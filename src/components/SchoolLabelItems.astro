@@ -2,14 +2,12 @@
 import { Picture } from 'astro:assets';
 import giftKeychain from '#assets/gift-keychain.webp';
 import type { SchoolLabel } from '#source/school-labels';
-import { SchoolLabelCategory } from '#source/school-label-category';
 import { isStickerSize } from '#source/school-label-count';
 import { wholeMeasures } from '#source/whole-measures';
 
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const isKit = label.category === SchoolLabelCategory.KIT;
 const items = label.items.filter((item) => !isStickerSize(item));
 ---
 {items.length > 0 && (
@@ -24,23 +22,21 @@ const items = label.items.filter((item) => !isStickerSize(item));
             </span>
           )}
         </span>
-        {isKit && (
-          <span class="school-label-items-gift" data-part="label-gifts">
-            {Array.from({ length: count }, () => (
-              <Picture
-                alt=""
-                class="school-label-items-keychain"
-                fallbackFormat="webp"
-                formats={['avif']}
-                height={160}
-                quality={65}
-                sizes="(width >= 80rem) 5.75rem, (width > 60rem) 8.25rem, 2.625rem"
-                src={giftKeychain}
-                widths={[92, 126, 184, 264]}
-              />
-            ))}
-          </span>
-        )}
+        <span class="school-label-items-gift" data-part="label-gifts">
+          {Array.from({ length: count }, () => (
+            <Picture
+              alt=""
+              class="school-label-items-keychain"
+              fallbackFormat="webp"
+              formats={['avif']}
+              height={160}
+              quality={65}
+              sizes="(width >= 80rem) 5.75rem, (width > 60rem) 8.25rem, 2.625rem"
+              src={giftKeychain}
+              widths={[92, 126, 184, 264]}
+            />
+          ))}
+        </span>
       </li>
     ))}
   </ul>

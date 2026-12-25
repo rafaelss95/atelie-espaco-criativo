@@ -1,5 +1,6 @@
 import type { SchoolLabel } from '#source/school-labels';
 import { copy, schoolLabelStickerCount, schoolLabelStickerRange } from '#source/copy';
+import { SchoolLabelCategory } from '#source/school-label-category';
 import { comesInOneSize, sizeCounts, stickerCount } from '#source/school-label-count';
 
 const FINAL_PERIOD_PATTERN = /\.?$/u;
@@ -11,11 +12,16 @@ export function cardDescription({ description }: SchoolLabel): string {
   return lead.replace(FINAL_PERIOD_PATTERN, '.');
 }
 
-export function cardMaterial({ material }: SchoolLabel): string | null {
-  if (material == null) {
-    return null;
+export function cardMaterial({ category, material }: SchoolLabel): string | null {
+  switch (category) {
+    case SchoolLabelCategory.KEYCHAIN:
+      return null;
+    case SchoolLabelCategory.KIT:
+      return VINYL_PATTERN.test(material) ? copy.text.labelCardVinyl : copy.text.labelCardPaper;
+    case SchoolLabelCategory.SHEET:
+    case SchoolLabelCategory.STICKER:
+      return null;
   }
-  return VINYL_PATTERN.test(material) ? copy.text.labelCardVinyl : copy.text.labelCardPaper;
 }
 
 export function cardQuantity(label: SchoolLabel): string | null {

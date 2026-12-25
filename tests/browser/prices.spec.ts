@@ -10,6 +10,7 @@ import {
   laptopViewport,
   narrowPhoneViewport,
   phoneViewport,
+  tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 2;
@@ -92,7 +93,11 @@ test('the words about a label end at the right of its name on a wide screen @no-
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const { path, words } of [
-    { path: STICKER_PATH, words: 'Ideal para garrafas e vasilhas.' },
+    {
+      path: SHEET_PATH,
+      words: 'Papel fotográfico ou vinil lavável Escolha o material e o tamanho',
+    },
+    { path: STICKER_PATH, words: 'Vinil lavável, 4x4 cm Ideal para garrafas e vasilhas' },
     {
       path: '/produtos/kit-basico',
       words: 'Papel fotográfico gloss Ideal para itens não laváveis',
@@ -172,6 +177,26 @@ for (const viewport of [laptopViewport, phoneViewport]) {
   });
 }
 
+for (const viewport of [narrowPhoneViewport, phoneViewport, tabletViewport, laptopViewport]) {
+  test(`the price ends at the right of the top, below the former one, at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const { slug } of await activeSchoolLabels()) {
+      await page.goto(`/produtos/${slug}`);
+      const summary = summaryOf(page);
+      const card = await boxOf(summary);
+      const final = await boxOf(summary.locator('[data-amount="final"]'));
+      const former = await boxOf(summary.locator('[data-amount="former"]'));
+      const name = await boxOf(summary.locator('[data-part="label-title"]'));
+      const end = card.x + card.width - (name.x - card.x);
+      expect(Math.abs(final.x + final.width - end), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+      expect(Math.abs(former.x + former.width - end), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+      expect(former.y + former.height, slug).toBeLessThanOrEqual(final.y);
+    }
+  });
+}
+
 test('the words of a reduction keep to the line of the reduced price on a narrow phone @no-tablet', async ({
   page,
 }) => {
@@ -187,7 +212,7 @@ test('the words of a reduction keep to the line of the reduced price on a narrow
 });
 
 test('the details of a label leave the prices to the choices', async ({ page }) => {
-  await page.goto(STICKER_PATH);
+  await page.goto('/produtos/cartela-avulsa-mista');
   await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('R$');
 });
 

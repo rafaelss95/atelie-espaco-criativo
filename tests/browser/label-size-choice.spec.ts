@@ -102,12 +102,13 @@ test('the loose sheet tells the amounts once', async ({ page }) => {
   await expect(page.locator('[data-part="school-label-facts"]')).toHaveCount(0);
 });
 
-test('the sheets leave the description out of the top', async ({ page }) => {
-  const description = page.locator('[data-part="label-description"]');
-  await page.goto(SHEET_PATH);
-  await expect(description).toHaveCount(0);
-  await page.goto('/produtos/adesivo-de-vinil');
-  await expect(description).toBeVisible();
+test('the top of a sheet names every material of its choices', async ({ page }) => {
+  for (const path of [SHEET_PATH, '/produtos/cartela-avulsa-mista']) {
+    await page.goto(path);
+    await expect(page.locator('[data-part="label-material"]')).toContainText(
+      'Papel fotográfico ou vinil lavável',
+    );
+  }
 });
 
 for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {

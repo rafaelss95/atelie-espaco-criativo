@@ -27,6 +27,7 @@ const CLASS_NAME = 'Jardim';
 const EDGE_IN_PIXELS = 2;
 const KIT_NAME = 'Kit Básico';
 const KIT_PATH = '/produtos/kit-basico';
+const MATERIAL_LINES = 2;
 const THEME_NAME = 'Capivara';
 
 test('the top of the home page offers only the order, in the middle', async ({ page }) => {
@@ -129,12 +130,28 @@ test('a card says little and the page of the label says it all', async ({ page }
   }
 });
 
-test('a kit tells its material at the top, in the place of its description', async ({ page }) => {
+test('a kit tells its material at the top alone', async ({ page }) => {
   await page.goto(KIT_PATH);
-  const summary = page.locator('[data-part="school-label-summary"]');
-  await expect(summary).toContainText('Papel fotográfico gloss Ideal para itens não laváveis');
-  await expect(summary.locator('[data-part="label-description"]')).toHaveCount(0);
+  await expect(page.locator('[data-part="label-material"]')).toHaveText(
+    'Papel fotográfico gloss Ideal para itens não laváveis',
+  );
   await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('Papel');
+});
+
+test('every label tells its material and its use below its name on a phone @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(phoneViewport);
+  for (const { material, materialUse, slug } of await activeSchoolLabels()) {
+    await page.goto(`/produtos/${slug}`);
+    const words = page.locator('[data-part="label-material"]');
+    await expect(words, slug).toHaveText(`${material} ${materialUse}`);
+    await expect.poll(() => lineCounts(words), slug).toEqual([MATERIAL_LINES]);
+    const name = await boxOf(page.locator('[data-part="label-title"]'));
+    const box = await boxOf(words);
+    expect(box.x, slug).toBe(name.x);
+    expect(box.y, slug).toBeGreaterThanOrEqual(name.y + name.height);
+  }
 });
 
 test('a card shows its price before and after the reduction', async ({ page }) => {

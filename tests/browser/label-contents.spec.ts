@@ -108,6 +108,21 @@ test('the two sides of the card of an item stay together under the mouse @mouse'
   expect(end.y).toBeCloseTo(start.y, 0);
 });
 
+for (const viewport of [smallPhoneViewport, phoneViewport, largePhoneViewport, laptopViewport]) {
+  test(`the tops of the two sheets are equally tall at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    const heights = new Set<number>();
+    for (const slug of sheetSlugs) {
+      await page.goto(`/produtos/${slug}`);
+      const { height } = await boxOf(page.locator('[data-part="school-label-summary"]'));
+      heights.add(height);
+    }
+    expect([...heights]).toHaveLength(1);
+  });
+}
+
 test('the pages of the two sheets are equally tall on a wide screen @no-tablet', async ({
   page,
 }) => {
