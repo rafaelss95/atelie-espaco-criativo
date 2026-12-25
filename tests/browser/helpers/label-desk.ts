@@ -27,6 +27,8 @@ export const deskViewports = [
   { height: 304, width: 640 },
   { height: 600, width: 712 },
   { height: 667, width: 640 },
+  { height: 350, width: 640 },
+  { height: 580, width: 600 },
 ];
 const SMALLEST_GROWTH = 1.1;
 const shortOrder = { name: 'Ana', schoolClass: '2º B', theme: 'Sereia' };

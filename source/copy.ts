@@ -236,7 +236,7 @@ export function labelDeskNote(theme: string): string {
   const room = theme.length + capitals.length * CAPITAL_LETTER_EXTRA_ROOM;
   const isShown = room > 0 && room <= THEME_ROOM_IN_NOTE;
   const chosenTheme = isShown ? `o tema "${theme}"` : 'o tema escolhido';
-  return `Esta arte é só um exemplo. A sua vem com ${chosenTheme}, para aprovar antes.`;
+  return `Esta imagem é ilustrativa. A arte do pedido segue ${chosenTheme} e só é produzida depois de sua aprovação.`;
 }
 
 export function labelDeskSticker(measure: string): string {
