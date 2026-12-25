@@ -1,9 +1,9 @@
 ---
 import ChildFaceIcon from '#components/ChildFaceIcon.astro';
 import LabelGift from '#components/LabelGift.astro';
-import LabelIcon from '#components/LabelIcon.astro';
 import NameTagIcon from '#components/NameTagIcon.astro';
 import PaletteIcon from '#components/PaletteIcon.astro';
+import PencilIcon from '#components/PencilIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import WaterDropIcon from '#components/WaterDropIcon.astro';
@@ -21,7 +21,7 @@ const facts = [
 <Section ariaLabel={copy.text.labelFactsHeading} id={LABELS_ID}>
   <SectionHeading
     heading={copy.text.labelFactsHeading}
-    icon={LabelIcon}
+    icon={PencilIcon}
     label={copy.text.labelFactsPill}
   />
   <div class="label-facts-section-summary" data-part="label-facts">

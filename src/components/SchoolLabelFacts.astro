@@ -2,7 +2,6 @@
 import ChoiceFace from '#components/ChoiceFace.astro';
 import ChoiceTop from '#components/ChoiceTop.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import ShowLabelUses from '#components/ShowLabelUses.astro';
 import { sizeDetails } from '#source/choice-details';
 import { schoolLabelTotal } from '#source/copy';
 import { stickerCount } from '#source/school-label-count';
@@ -19,9 +18,7 @@ const sizes = label.items.flatMap(
     <ChoiceTop
       label={label.itemsHeading}
       note={schoolLabelTotal(stickerCount(label))}
-    >
-      <ShowLabelUses category={label.category} />
-    </ChoiceTop>
+    />
   )}
   <ul class="school-label-facts-sizes" data-part="choice-cards">
     {sizes.map((details) => (

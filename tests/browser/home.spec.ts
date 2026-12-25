@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { ThemeName } from '#tests/browser/helpers/themes';
 
+const SECTION_COUNT = 11;
 const STEP_COUNT = 4;
 const starColorByTheme = {
   [ThemeName.DARK]: 'rgb(255, 171, 0)',
@@ -32,6 +33,15 @@ test('the home page leaves out the feedback section without feedback', async ({ 
   await expect(page.getByRole('heading', { name: copy.text.feedbacksSectionHeading })).toHaveCount(
     0,
   );
+});
+
+test('no section of the home page repeats the icon of another', async ({ page }) => {
+  await page.goto('/');
+  const icons = page.locator('[data-part="pill"] svg');
+  await expect(icons).toHaveCount(SECTION_COUNT);
+  const sectionIcons = await icons.all();
+  const drawings = await Promise.all(sectionIcons.map((icon) => icon.innerHTML()));
+  expect(new Set(drawings).size).toBe(SECTION_COUNT);
 });
 
 test('what is only for reading does not react to a press @mouse', async ({ page }) => {

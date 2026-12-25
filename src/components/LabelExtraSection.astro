@@ -1,7 +1,7 @@
 ---
 import LabelBalloon from '#components/LabelBalloon.astro';
-import LabelIcon from '#components/LabelIcon.astro';
 import LabelWithStudent from '#components/LabelWithStudent.astro';
+import SchoolGirlIcon from '#components/SchoolGirlIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { copy, labelExtraPrice } from '#source/copy';
@@ -15,7 +15,7 @@ const extra = await activeLabelExtra();
   <Section ariaLabel={copy.text.labelExtraHeading} part="label-extra-section">
     <SectionHeading
       heading={copy.text.labelExtraHeading}
-      icon={LabelIcon}
+      icon={SchoolGirlIcon}
       label={copy.text.labelExtraPill}
     />
     <div class="label-extra-section-body" data-part="label-extra-call">
