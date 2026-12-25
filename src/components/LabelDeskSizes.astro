@@ -20,9 +20,11 @@ import { labelSizes } from '#source/label-sizes';
       <LabelMark mark={mark} />
       <span class="label-desk-sizes-text">
         <strong class="label-desk-sizes-measure">{measure}</strong>{' '}
-        <span>{things}</span>
+        <span class="label-desk-sizes-extra">{things}</span>
       </span>
-      <ZoomIcon />
+      <span class="label-desk-sizes-extra">
+        <ZoomIcon />
+      </span>
     </button>
   ))}
 </div>
@@ -36,6 +38,10 @@ import { labelSizes } from '#source/label-sizes';
 
     @media (--screen-up-to-60) {
       gap: var(--space-8);
+    }
+
+    @media (--short-phone) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -86,6 +92,12 @@ import { labelSizes } from '#source/label-sizes';
     --desk-size-background: var(--color-surface-rose);
     --desk-size-chosen-border: var(--color-accent);
     --zoom-icon-upright: 0;
+  }
+
+  .label-desk-sizes-extra {
+    @media (--short-phone) {
+      display: none;
+    }
   }
 
   .label-desk-sizes-measure {

@@ -1,7 +1,9 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelDeskNote } from '#source/copy';
-import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
+import { deskLabels } from '#source/desk-labels';
+import { boxOf, centerOf, horizontalOverflow, overlaps } from '#tests/browser/helpers/boxes';
+import { slideFingers } from '#tests/browser/helpers/fingers';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
@@ -9,11 +11,18 @@ import {
   narrowPhoneViewport,
   phoneViewport,
   sidewaysPhoneViewport,
+  sizeName,
 } from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 1;
+const PINCHED_GROWTH = 2;
 const SMALLEST_GROWTH = 1.1;
 const KIT_PATH = '/etiquetas/kit-basico';
+const crowdedOrder = {
+  name: 'Maria Eduarda Vasconcelos de Albuquerque',
+  schoolClass: 'Educação Infantil Integral Tarde Turma B',
+  theme: 'Superheróis e princesas da floresta encantada com coalas',
+};
 const marks = ['P', 'M', 'G'];
 
 for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
@@ -33,9 +42,62 @@ test('the labels wait for the order with the words of its fields', async ({ page
   const desk = await openDesk(page);
   await expectLabels(desk, /^NomeTurma$/u);
   await expect(desk.getByText(copy.text.labelDeskNameHint)).toBeVisible();
-  await expect(desk.getByText(copy.text.labelDeskZoomHint)).toBeVisible();
   await expect(desk.locator('[data-part="label-desk-note"]')).toBeHidden();
 });
+
+test('the title of the desk says how to enlarge', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  await openDesk(page);
+  const dialog = page.getByRole('dialog', { name: copy.text.labelUsesLink });
+  await expect(dialog).toHaveAccessibleDescription(copy.text.labelDeskZoomHint);
+  const hint = await boxOf(dialog.getByText(copy.text.labelDeskZoomHint));
+  const title = await boxOf(dialog.getByRole('heading', { name: copy.text.labelUsesLink }));
+  const frame = await boxOf(dialog.locator('[data-part="label-desk-frame"]'));
+  expect(hint.y).toBeGreaterThanOrEqual(title.y + title.height);
+  expect(hint.y + hint.height).toBeLessThan(frame.y);
+});
+
+test('the desk reads in the order of its sizes', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  const sizes = desk.locator('[data-part="label-desk-size"]');
+  await expect(sizes).toHaveText(marks.map((mark) => new RegExp(`^\\s*${mark}`, 'u')));
+  const pins = desk.locator('[data-part="label-desk-pin"]');
+  const [small, medium, large] = await Promise.all(
+    marks.map((mark) => boxOf(pins.filter({ hasText: mark }))),
+  );
+  expect(Number(small?.y)).toBeLessThan(Number(medium?.y));
+  expect(Number(medium?.y)).toBeLessThan(Number(large?.y));
+});
+
+for (const viewport of [
+  desktopViewport,
+  { height: 771, width: 440 },
+  { height: 664, width: 390 },
+  { height: 640, width: 360 },
+  { height: 553, width: 375 },
+]) {
+  test(`the desk fits a screen of ${sizeName(viewport)} with and without a name @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(KIT_PATH);
+    const desk = await openDesk(page);
+    const dialog = page.getByRole('dialog');
+    await expect.poll(() => dialog.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
+    await page.keyboard.press('Escape');
+    await expect(desk).toBeHidden();
+    await fillOrder(page, crowdedOrder);
+    await openDesk(page);
+    await expect(desk.getByText(labelDeskNote(crowdedOrder.theme))).toBeVisible();
+    await expect.poll(() => dialog.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
+    await settlePage(page);
+    const note = await boxOf(desk.locator('[data-part="picture-note"]'));
+    for (const label of await desk.locator('[data-part="label-desk-name"]').all()) {
+      expect(overlaps(await boxOf(label), note)).toBe(false);
+    }
+  });
+}
 
 test('the desk follows the order each time it opens', async ({ page }) => {
   await page.goto(KIT_PATH);
@@ -48,7 +110,8 @@ test('the desk follows the order each time it opens', async ({ page }) => {
   await fillOrder(page, { name: '', schoolClass: 'Jardim', theme: '' });
   await openDesk(page);
   await expectLabels(desk, /^NomeJardim$/u);
-  await expect(desk.getByText(labelDeskNote(''))).toBeVisible();
+  await expect(desk.getByText(copy.text.labelDeskNameHint)).toBeVisible();
+  await expect(desk.locator('[data-part="label-desk-note"]')).toBeHidden();
 });
 
 test('a name with marks of a page stays a text', async ({ page }) => {
@@ -64,16 +127,12 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
-    await fillOrder(page, {
-      name: 'Maria Eduarda Vasconcelos de Albuquerque',
-      schoolClass: 'Educação Infantil Integral Tarde Turma B',
-      theme: 'Superheróis'.repeat(marks.length),
-    });
+    await fillOrder(page, { ...crowdedOrder, theme: 'Superheróis'.repeat(marks.length) });
     const desk = await openDesk(page);
     await settlePage(page);
     const overlay = page.getByRole('dialog');
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-    expect(await overlay.evaluate(hiddenWidth)).toBeLessThanOrEqual(0);
+    expect(await overlay.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
     const picture = await boxOf(desk.getByRole('img'));
     for (const label of await desk.locator('[data-part="label-desk-name"]').all()) {
       const { width } = await boxOf(label);
@@ -140,6 +199,65 @@ test('a mark on the picture enlarges its size, and a second touch goes back', as
   await expect(size).toHaveAttribute('aria-pressed', 'false');
 });
 
+test('a touch on a thing brings it near, and a second touch goes back', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  await settlePage(page);
+  const frame = await boxOf(desk.locator('[data-part="label-desk-frame"]'));
+  const pressed = desk.locator('[aria-pressed="true"]');
+  for (const [index, { mark, thing: name }] of deskLabels.entries()) {
+    const thing = desk.locator(`[data-thing="${name}"]`);
+    const label = desk.locator('[data-part="label-desk-name"]').nth(index);
+    const { width } = await boxOf(thing);
+    await clickCenter(page, label);
+    await settlePage(page);
+    await expect(pressed).toHaveAttribute('data-mark', mark);
+    const near = await boxOf(thing);
+    expect(near.width).toBeGreaterThan(width * SMALLEST_GROWTH);
+    const { left, top } = centerOf(near);
+    expect(left).toBeGreaterThan(frame.x);
+    expect(left).toBeLessThan(frame.x + frame.width);
+    expect(top).toBeGreaterThan(frame.y);
+    expect(top).toBeLessThan(frame.y + frame.height);
+    await clickCenter(page, label);
+    await settlePage(page);
+    await expect(pressed).toHaveCount(0);
+  }
+});
+
+test('two fingers enlarge the picture, one moves it, and closing them goes back @safari @touch', async ({
+  page,
+}) => {
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  await settlePage(page);
+  const frame = desk.locator('[data-part="label-desk-frame"]');
+  const picture = desk.getByRole('img');
+  const showWhole = desk.getByRole('button', { name: copy.text.labelDeskWhole });
+  const whole = await boxOf(picture);
+  await slideFingers(frame, [
+    { from: { left: 0.4, top: 0.4 }, to: { left: 0.2, top: 0.2 } },
+    { from: { left: 0.6, top: 0.6 }, to: { left: 0.8, top: 0.8 } },
+  ]);
+  await settlePage(page);
+  await expect(showWhole).toBeVisible();
+  const near = await boxOf(picture);
+  expect(near.width).toBeGreaterThan(whole.width * PINCHED_GROWTH);
+  await slideFingers(frame, [{ from: { left: 0.3, top: 0.5 }, to: { left: 0.6, top: 0.5 } }]);
+  await settlePage(page);
+  const moved = await boxOf(picture);
+  expect(moved.x).toBeGreaterThan(near.x);
+  expect(moved.width).toBeCloseTo(near.width);
+  await slideFingers(frame, [
+    { from: { left: 0.1, top: 0.1 }, to: { left: 0.45, top: 0.45 } },
+    { from: { left: 0.9, top: 0.9 }, to: { left: 0.55, top: 0.55 } },
+  ]);
+  await expect(showWhole).toBeHidden();
+  await settlePage(page);
+  const { width } = await boxOf(picture);
+  expect(Math.abs(width - whole.width)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+});
+
 test('the desk opens whole again', async ({ page }) => {
   await page.goto(KIT_PATH);
   const desk = await openDesk(page);
@@ -172,6 +290,11 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
   });
 }
 
+async function clickCenter(page: Page, part: Locator): Promise<void> {
+  const { left, top } = centerOf(await boxOf(part));
+  await page.mouse.click(left, top);
+}
+
 async function expectLabels(desk: Locator, text: RegExp): Promise<void> {
   const labels = desk.locator('[data-part="label-desk-name"]');
   await expect(labels).toHaveText(Array.from({ length: 9 }, () => text));
@@ -183,8 +306,11 @@ async function fillOrder(page: Page, { name, schoolClass, theme = '' }: Order): 
   await page.locator('[name="label-theme"]').fill(theme);
 }
 
-function hiddenWidth(overlay: Element): number {
-  return overlay.scrollWidth - overlay.clientWidth;
+function hiddenRoom(overlay: Element): number {
+  return Math.max(
+    overlay.scrollHeight - overlay.clientHeight,
+    overlay.scrollWidth - overlay.clientWidth,
+  );
 }
 
 async function openDesk(page: Page): Promise<Locator> {
