@@ -1,7 +1,6 @@
 ---
 import ChoiceFace from '#components/ChoiceFace.astro';
 import ChoiceTop from '#components/ChoiceTop.astro';
-import SchoolLabelItems from '#components/SchoolLabelItems.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import ShowLabelUses from '#components/ShowLabelUses.astro';
 import { sizeDetails } from '#source/choice-details';
@@ -11,63 +10,31 @@ import { stickerCount } from '#source/school-label-count';
 type Properties = { label: SchoolLabel };
 
 const { label } = Astro.props as Properties;
-const total = stickerCount(label);
-const isListed = total > 0;
 const sizes = label.items.flatMap(
   ({ count, mark }) => sizeDetails(mark, count) ?? [],
 );
 ---
-<div
-  class="school-label-facts"
-  data-listed={isListed ? '' : undefined}
-  data-part="school-label-facts"
->
-  {isListed && label.itemsHeading != null && (
-    <ChoiceTop label={label.itemsHeading} note={schoolLabelTotal(total)}>
+<div class="school-label-facts" data-part="school-label-facts">
+  {label.itemsHeading != null && (
+    <ChoiceTop
+      label={label.itemsHeading}
+      note={schoolLabelTotal(stickerCount(label))}
+    >
       <ShowLabelUses category={label.category} />
     </ChoiceTop>
   )}
-  {isListed ? (
-    <ul class="school-label-facts-sizes" data-part="choice-cards">
-      {sizes.map((details) => (
-        <li>
-          <ChoiceFace details={details} />
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <>
-      <SchoolLabelItems label={label} />
-      <ShowLabelUses category={label.category} />
-    </>
-  )}
+  <ul class="school-label-facts-sizes" data-part="choice-cards">
+    {sizes.map((details) => (
+      <li>
+        <ChoiceFace details={details} />
+      </li>
+    ))}
+  </ul>
 </div>
 <style>
   .school-label-facts {
     min-width: 0;
-  }
 
-  .school-label-facts-sizes {
-    display: grid;
-    gap: var(--choice-gap);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .school-label-facts:not([data-listed]) {
-    --items-side-room: 0;
-    --items-text-wrap: balance;
-    align-items: center;
-    display: flex;
-    gap: var(--space-12);
-    justify-content: space-between;
-    padding: 0 var(--space-16);
-
-    @media (--narrow-upright) {
-      --items-text-size: var(--font-size-14);
-    }
-  }
-
-  .school-label-facts[data-listed] {
     @media (--large-screen) {
       grid-area: facts;
       padding: var(--space-12) var(--space-18) var(--space-4);
@@ -84,5 +51,11 @@ const sizes = label.items.flatMap(
     @media (--screen-up-to-60) {
       padding: var(--space-14) var(--space-16) var(--space-16);
     }
+  }
+
+  .school-label-facts-sizes {
+    display: grid;
+    gap: var(--choice-gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 </style>

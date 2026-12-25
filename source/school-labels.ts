@@ -56,8 +56,8 @@ function schoolLabelOf(row: DatabaseRow, tone: SchoolLabelTone): SchoolLabel[] {
       description: String(row.description),
       items,
       itemsHeading: optionalText(row.items_heading),
-      material: optionalText(row.material),
-      materialUse: optionalText(row.material_use),
+      material: String(row.material),
+      materialUse: String(row.material_use),
       name: String(row.name),
       options,
       originalPriceInReais: optionalNumber(row.original_price_in_reais),
@@ -75,8 +75,8 @@ export type SchoolLabel = {
   description: string;
   items: ReadonlyArray<SchoolLabelItem>;
   itemsHeading: string | null;
-  material: string | null;
-  materialUse: string | null;
+  material: string;
+  materialUse: string;
   name: string;
   options: ReadonlyArray<SchoolLabelOption>;
   originalPriceInReais: number | null;

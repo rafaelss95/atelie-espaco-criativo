@@ -83,17 +83,20 @@ test('a label adds up its sizes only when they come together', async () => {
   });
 });
 
-test('a label without a known material leaves it out', async () => {
+test('every label tells its material and what it is for', async () => {
   const labels = await activeSchoolLabels();
-  const materials = labels.map((label) => [label.slug, label.material]);
+  const materials = labels.map((label) => [label.slug, [label.material, label.materialUse]]);
   expect(Object.fromEntries(materials)).toEqual({
-    'adesivo-de-vinil': null,
-    'cartela-avulsa': null,
-    'cartela-avulsa-mista': null,
-    chaveiro: null,
-    'kit-basico': 'Papel fotográfico gloss',
-    'kit-completo': 'Papel fotográfico gloss',
-    'kit-ideal': 'Papel fotográfico gloss',
-    'kit-maternal': 'Todo em vinil lavável',
+    'adesivo-de-vinil': ['Vinil lavável, 4x4 cm', 'Ideal para garrafas e vasilhas'],
+    'cartela-avulsa': ['Papel fotográfico ou vinil lavável', 'Escolha o material e o tamanho'],
+    'cartela-avulsa-mista': [
+      'Papel fotográfico ou vinil lavável',
+      'P, M e G juntos na mesma cartela',
+    ],
+    chaveiro: ['Quadrado em acrílico, 4x4 cm', 'Ideal para mochilas e estojos'],
+    'kit-basico': ['Papel fotográfico gloss', 'Ideal para itens não laváveis'],
+    'kit-completo': ['Papel fotográfico gloss', 'Ideal para itens não laváveis'],
+    'kit-ideal': ['Papel fotográfico gloss', 'Ideal para itens não laváveis'],
+    'kit-maternal': ['Todo em vinil lavável', 'Ideal para itens laváveis'],
   });
 });

@@ -78,7 +78,11 @@ On a wide screen the top of the home page fits the first screen, down to the pro
 
 The picture and the order of an item share one card on every screen, with a line between them. Only that card has an outline, corners, and a background, and neither part moves under the mouse. The extra and the order button cover the lines around them, so their edges meet with no line in between.
 
-On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays beside the name, because the total comes far below.
+On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
+
+Every item has the same top. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only the gift, the notice of the sheets, and the link to the desk.
+
+Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The name of a sheet keeps a line of its own on a narrow screen, so both sheets have the same height.
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
