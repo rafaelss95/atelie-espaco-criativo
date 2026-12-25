@@ -8,6 +8,7 @@ import StoryBookIcon from '#components/StoryBookIcon.astro';
 import owner from '#assets/owner.webp';
 import { CardVariant } from '#source/card';
 import { copy } from '#source/copy';
+import { SectionHeadingPlace } from '#source/section-heading';
 import { ownerAgeInYears } from '#source/shop';
 ---
 <Section id="nossa-historia">
@@ -32,8 +33,8 @@ import { ownerAgeInYears } from '#source/shop';
             <SectionHeading
               heading={copy.text.aboutUsStoryHeading}
               icon={StoryBookIcon}
-              isBesidePicture
               label={copy.text.aboutUsHeading}
+              place={SectionHeadingPlace.BESIDE_PICTURE}
             />
           </div>
           <div class="about-section-words" data-part="story-words">

@@ -1,17 +1,19 @@
 ---
 import PencilDrawing from '#components/PencilDrawing.astro';
 import { copy } from '#source/copy';
+import { PictureLoadingSize } from '#source/picture-loading';
 
-type Properties = { isSmall?: boolean };
+type Properties = { size?: PictureLoadingSize };
 
-const { isSmall = false } = Astro.props as Properties;
+const { size = PictureLoadingSize.LARGE } = Astro.props as Properties;
+const isSmall = size === PictureLoadingSize.SMALL;
 ---
 <span
   aria-hidden={isSmall ? 'true' : undefined}
   class="picture-loading"
   data-part="picture-loading"
   data-running
-  data-small={isSmall ? '' : undefined}
+  data-size={size}
   role={isSmall ? undefined : 'status'}
 >
   <span aria-hidden="true" class="picture-loading-label">
@@ -130,11 +132,6 @@ const { isSmall = false } = Astro.props as Properties;
     visibility: hidden;
   }
 
-  .picture-loading:not([data-small]) {
-    --loading-room: var(--space-20);
-    --loading-word-size: var(--font-size-26);
-  }
-
   .picture-loading[data-running] {
     @media (prefers-reduced-motion: no-preference) {
       animation: fade-in var(--duration-300) var(--duration-200) backwards;
@@ -145,7 +142,12 @@ const { isSmall = false } = Astro.props as Properties;
     }
   }
 
-  .picture-loading[data-small] {
+  .picture-loading[data-size='large'] {
+    --loading-room: var(--space-20);
+    --loading-word-size: var(--font-size-26);
+  }
+
+  .picture-loading[data-size='small'] {
     --loading-room: var(--space-12);
     --loading-word-size: var(--font-size-18);
   }

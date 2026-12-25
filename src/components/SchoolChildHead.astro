@@ -1,13 +1,14 @@
 ---
 import SchoolChildLayer from '#components/SchoolChildLayer.astro';
+import { ChildDrawing } from '#source/child-drawing';
 import { SchoolChildName } from '#source/school-child-name';
 
 type SchoolChildHeadProperties = {
   child: SchoolChildName;
-  isOutline?: boolean;
+  drawing: ChildDrawing;
 };
 
-const { child, isOutline = false } = Astro.props as SchoolChildHeadProperties;
+const { child, drawing } = Astro.props as SchoolChildHeadProperties;
 const backLayers = {
   [SchoolChildName.BOY]: ['head'],
   [SchoolChildName.GIRL]: ['left-tail', 'right-tail', 'head'],
@@ -16,9 +17,9 @@ const backLayers = {
 <div class="school-child-head" data-pose="tilt">
   <div class="school-child-head" data-pose="look">
     {backLayers.map((layer) => (
-      <SchoolChildLayer child={child} isOutline={isOutline} layer={layer} />
+      <SchoolChildLayer child={child} drawing={drawing} layer={layer} />
     ))}
-    {!isOutline && (
+    {drawing === ChildDrawing.FILL && (
       <div class="school-child-head-face" data-pose="face">
         <div class="school-child-head-face" data-pose="brows">
           <SchoolChildLayer child={child} layer="brows" />

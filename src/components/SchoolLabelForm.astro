@@ -11,7 +11,7 @@ import SchoolLabelOptions from '#components/SchoolLabelOptions.astro';
 import SheetNotice from '#components/SheetNotice.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import { ButtonKind } from '#source/button';
+import { ButtonKind, ButtonSize } from '#source/button';
 import { copy } from '#source/copy';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { stickerCount } from '#source/school-label-count';
@@ -125,8 +125,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       dataKind={ButtonKind.WHATSAPP}
       dataPart="label-order-link"
       href={whatsappSiteOrderHref()}
-      isAttached
       shouldShineOnArrival
+      size={ButtonSize.FULL}
     >
       <WhatsAppIcon />
       <OrderLabel />
