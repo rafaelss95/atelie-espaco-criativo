@@ -12,9 +12,8 @@ const emptySite = fakeEnvironment({
 test.each([
   '/404',
   '/catalogo',
-  '/produtos',
-  '/produtos/kit-que-nao-existe',
-  '/produtos/tubete',
+  '/catalogo/kit-que-nao-existe',
+  '/catalogo/tubete',
   '/qualquer/pagina.html',
 ])('sends the missing page %s to the home page', async (path) => {
   const response = await worker.fetch(getRequest(path), emptySite);
@@ -44,11 +43,11 @@ test('lets no browser keep the answer of a missing file', async () => {
 });
 
 test('keeps a missing address of a form as missing', async () => {
-  const response = await worker.fetch(postRequest('/produtos'), emptySite);
+  const response = await worker.fetch(postRequest('/catalogo'), emptySite);
   expect(response.status).toBe(HttpStatusCode.NOT_FOUND);
 });
 
 test('serves a page that exists', async () => {
-  const response = await worker.fetch(getRequest('/produtos/kit-basico'), fakeEnvironment());
+  const response = await worker.fetch(getRequest('/catalogo/kit-basico'), fakeEnvironment());
   await expect(response.text()).resolves.toBe('asset');
 });

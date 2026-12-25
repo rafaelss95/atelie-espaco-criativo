@@ -13,7 +13,7 @@ import {
 
 const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
-const SHEET_PATH = '/produtos/cartela-avulsa';
+const SHEET_PATH = '/catalogo/cartela-avulsa';
 const phoneViewports = [narrowPhoneViewport, smallPhoneViewport, phoneViewport, largePhoneViewport];
 const facesBySlug = {
   'cartela-avulsa-mista': ['P 8 etiquetas 2x5 cm', 'M 6 etiquetas 3x5 cm', 'G 4 etiquetas 6x8 cm'],
@@ -58,7 +58,7 @@ for (const viewport of phoneViewports) {
   }) => {
     await page.setViewportSize(viewport);
     for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
-      await page.goto(`/produtos/${slug}`);
+      await page.goto(`/catalogo/${slug}`);
       await settlePage(page);
       for (const cards of await page.locator('[data-part="choice-cards"]').all()) {
         const uses = await lineCounts(cards.locator('[data-part="choice-use"]'));
@@ -103,7 +103,7 @@ test('the loose sheet tells the amounts once', async ({ page }) => {
 });
 
 test('the top of a sheet names every material of its choices', async ({ page }) => {
-  for (const path of [SHEET_PATH, '/produtos/cartela-avulsa-mista']) {
+  for (const path of [SHEET_PATH, '/catalogo/cartela-avulsa-mista']) {
     await page.goto(path);
     await expect(page.locator('[data-part="label-material"]')).toContainText(
       'Papel fotográfico ou vinil lavável',
@@ -139,7 +139,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
       'kit-basico',
       'adesivo-de-vinil',
     ]) {
-      await page.goto(`/produtos/${slug}`);
+      await page.goto(`/catalogo/${slug}`);
       await settlePage(page);
       for (const cards of await page.locator('[data-part="choice-cards"]').all()) {
         const title = await boxOf(
@@ -157,7 +157,7 @@ test('the mixed sheet and the kits show the cards of the loose sheet with nothin
   page,
 }) => {
   for (const [slug, faces] of Object.entries(facesBySlug)) {
-    await page.goto(`/produtos/${slug}`);
+    await page.goto(`/catalogo/${slug}`);
     const facts = page.locator('[data-part="school-label-facts"]');
     await expect(facts.getByRole('listitem').locator('[data-part="choice-face"]')).toContainText(
       faces,

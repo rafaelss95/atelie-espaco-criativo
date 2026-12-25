@@ -21,7 +21,7 @@ test('lists the home page, the labels, and the privacy policy in the sitemap', a
   const locations = [...text.matchAll(/<loc>(?<address>[^<]+)</gu)];
   expect(locations.map(({ groups }) => groups?.address)).toEqual([
     `${API_ORIGIN}/`,
-    `${API_ORIGIN}/produtos/kit-basico`,
+    `${API_ORIGIN}/catalogo/kit-basico`,
     `${API_ORIGIN}/privacidade`,
   ]);
 });

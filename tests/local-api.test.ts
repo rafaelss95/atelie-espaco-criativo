@@ -16,11 +16,11 @@ test('the local server answers the shop API from the migrations', async () => {
 test('the local server answers the sitemap from the migrations', async () => {
   const response = await localAnswer('/sitemap.xml');
   expect(response.status).toBe(HttpStatusCode.OK);
-  await expect(response.text()).resolves.toContain('/produtos/kit-basico</loc>');
+  await expect(response.text()).resolves.toContain('/catalogo/kit-basico</loc>');
 });
 
 test('the local server keeps the preview host on the way home', async () => {
-  const response = await localAnswer('/produtos', { redirect: 'manual' });
+  const response = await localAnswer('/catalogo', { redirect: 'manual' });
   expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
   expect(response.headers.get('Location')).toBe(`${new URL(response.url).origin}/`);
 });

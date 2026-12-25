@@ -5,7 +5,7 @@ import { shareImageUrl, siteUrl } from '#source/site-url';
 const SHARE_IMAGE_PATH = '/assets/back-to-school-share.jpg';
 
 test('builds every address of the site from the official one', () => {
-  expect(siteUrl('/produtos/kit-basico')).toBe(`${shop.website}/produtos/kit-basico`);
+  expect(siteUrl('/catalogo/kit-basico')).toBe(`${shop.website}/catalogo/kit-basico`);
 });
 
 test.each([undefined, 'main'])(

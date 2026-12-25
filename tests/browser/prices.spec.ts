@@ -15,9 +15,9 @@ import {
 
 const EDGE_IN_PIXELS = 2;
 const READABLE_CONTRAST = 3;
-const SHEET_PATH = '/produtos/cartela-avulsa';
-const STICKER_PATH = '/produtos/adesivo-de-vinil';
-const paths = ['/', STICKER_PATH, SHEET_PATH, '/produtos/kit-basico'];
+const SHEET_PATH = '/catalogo/cartela-avulsa';
+const STICKER_PATH = '/catalogo/adesivo-de-vinil';
+const paths = ['/', STICKER_PATH, SHEET_PATH, '/catalogo/kit-basico'];
 const startingPricesBySlug = {
   'adesivo-de-vinil': 'A partir de R$ 7,90 por apenas R$ 7,00',
   'cartela-avulsa': 'A partir de R$ 16,50 por apenas R$ 15,00',
@@ -63,7 +63,7 @@ for (const [slug, startingPrice] of Object.entries(startingPricesBySlug)) {
     page,
   }) => {
     await page.setViewportSize(phoneViewport);
-    await page.goto(`/produtos/${slug}`);
+    await page.goto(`/catalogo/${slug}`);
     const price = summaryOf(page).getByText(startingPrice);
     await expect(price).toBeVisible();
     for (const choice of await page.getByRole('main').getByRole('radio').all()) {
@@ -79,7 +79,7 @@ test('the top of every label is equally tall and leaves the price to the total o
   await page.setViewportSize(desktopViewport);
   const heights = new Set<number>();
   for (const { slug } of await activeSchoolLabels()) {
-    await page.goto(`/produtos/${slug}`);
+    await page.goto(`/catalogo/${slug}`);
     const summary = summaryOf(page);
     await expect(summary.locator('[data-amount]').filter({ visible: true }), slug).toHaveCount(0);
     const { height } = await boxOf(summary);
@@ -99,7 +99,7 @@ test('the words about a label end at the right of its name on a wide screen @no-
     },
     { path: STICKER_PATH, words: 'Vinil lavável, 4x4 cm Ideal para garrafas e vasilhas' },
     {
-      path: '/produtos/kit-basico',
+      path: '/catalogo/kit-basico',
       words: 'Papel fotográfico gloss Ideal para itens não laváveis',
     },
   ]) {
@@ -121,7 +121,7 @@ test('the former price of every label stands above its total and the words befor
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const { slug } of await activeSchoolLabels()) {
-    await page.goto(`/produtos/${slug}`);
+    await page.goto(`/catalogo/${slug}`);
     const total = page.locator('[data-part="order-total"]');
     const final = await boxOf(total.locator('[data-part="chosen-total"]'));
     const reduction = await boxOf(total.locator('[data-part="order-total-reduction"]'));
@@ -168,7 +168,7 @@ for (const viewport of [laptopViewport, phoneViewport]) {
   }) => {
     await page.setViewportSize(viewport);
     for (const { slug } of await activeSchoolLabels()) {
-      await page.goto(`/produtos/${slug}`);
+      await page.goto(`/catalogo/${slug}`);
       await expect(summaryOf(page).locator('[data-amount="former"]'), slug).toBeVisible();
       const total = page.locator('[data-part="order-total"]');
       await expect(total.locator('[data-part="order-total-reduction"]'), slug).toBeHidden();
@@ -183,7 +183,7 @@ for (const viewport of [narrowPhoneViewport, phoneViewport, tabletViewport, lapt
   }) => {
     await page.setViewportSize(viewport);
     for (const { slug } of await activeSchoolLabels()) {
-      await page.goto(`/produtos/${slug}`);
+      await page.goto(`/catalogo/${slug}`);
       const summary = summaryOf(page);
       const card = await boxOf(summary);
       const final = await boxOf(summary.locator('[data-amount="final"]'));
@@ -202,7 +202,7 @@ test('the words of a reduction keep to the line of the reduced price on a narrow
 }) => {
   await page.setViewportSize(narrowPhoneViewport);
   for (const { slug } of await activeSchoolLabels()) {
-    await page.goto(`/produtos/${slug}`);
+    await page.goto(`/catalogo/${slug}`);
     const summary = summaryOf(page);
     const final = await boxOf(summary.locator('[data-amount="final"]'));
     const reduction = await boxOf(summary.getByText(copy.text.priceForOnlyWords));
@@ -212,7 +212,7 @@ test('the words of a reduction keep to the line of the reduced price on a narrow
 });
 
 test('the details of a label leave the prices to the choices', async ({ page }) => {
-  await page.goto('/produtos/cartela-avulsa-mista');
+  await page.goto('/catalogo/cartela-avulsa-mista');
   await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('R$');
 });
 

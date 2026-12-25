@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { largePhoneViewport } from '#tests/browser/helpers/viewports';
 
 const pictures = [
-  { part: '[data-part="label-extra"] .label-extra-pictures-labels', path: '/produtos/kit-basico' },
+  { part: '[data-part="label-extra"] .label-extra-pictures-labels', path: '/catalogo/kit-basico' },
   { part: '[data-part="label-extra-section"] .label-with-student-paper', path: '/' },
 ];
 
