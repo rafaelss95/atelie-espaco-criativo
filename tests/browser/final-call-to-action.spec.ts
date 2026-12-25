@@ -14,7 +14,6 @@ import {
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
-const CARD_BORDER_IN_PIXELS = 3;
 const LABEL_SHARE_LIMIT = 0.25;
 const shortPhoneViewport = { height: 640, width: 320 };
 
@@ -53,7 +52,7 @@ for (const size of [shortPhoneViewport, phoneViewport, sidewaysPhoneViewport]) {
     const roomAfter = card.x + card.width - button.x - button.width;
     const roomBelow = card.y + card.height - button.y - button.height;
     for (const room of [button.x - card.x, roomAfter, roomBelow]) {
-      expect(room).toBeCloseTo(CARD_BORDER_IN_PIXELS, 0);
+      expect(room).toBeCloseTo(0, 0);
     }
   });
 }

@@ -1,6 +1,4 @@
 :not([data-theme='dark']):root {
-  --about-card-background: var(--color-rose-220);
-  --about-card-border: var(--color-rose-300);
   --brand-logo-outline: none;
   --child-outline: none;
   --child-outline-display: none;
@@ -42,11 +40,12 @@
   --pill-background: var(--color-fixed-white);
   --pill-border: var(--color-border);
   --pill-color: var(--color-accent);
+  --plain-card-background: var(--color-rose-220);
+  --plain-card-border: var(--color-rose-300);
   --price-strike: #f29cc0;
   --shadow-large: 0 1.75rem 3.75rem rgb(214 77 121 / 18%);
   --shadow-medium: 0 1.25rem 2.875rem rgb(71 37 49 / 12%);
   --shadow-small: 0 0.625rem 1.5rem rgb(71 37 49 / 6%);
-  --teal-card-background: var(--label-tone-soft-teal);
   --theme-color: var(--color-neutral-120);
   --theme-icon-moon-display: block;
   --theme-icon-sun-display: none;
@@ -150,8 +149,6 @@
 }
 
 [data-theme='dark']:root {
-  --about-card-background: var(--color-surface);
-  --about-card-border: var(--color-surface);
   --brand-logo-outline: drop-shadow(0 0 0.03125rem var(--color-fixed-white));
   --child-outline: brightness(0.9) drop-shadow(0.09375rem 0 var(--color-fixed-white)) drop-shadow(-0.09375rem 0 var(--color-fixed-white)) drop-shadow(0 0.09375rem var(--color-fixed-white)) drop-shadow(0 -0.09375rem var(--color-fixed-white));
   --child-outline-display: block;
@@ -193,11 +190,12 @@
   --pill-background: var(--color-surface-rose);
   --pill-border: var(--color-border-accent-soft);
   --pill-color: var(--color-rose-370);
+  --plain-card-background: var(--color-surface);
+  --plain-card-border: var(--color-surface);
   --price-strike: #a8577a;
   --shadow-large: 0 1.75rem 3.75rem var(--color-neutral-440-alpha-50);
   --shadow-medium: 0 1.25rem 2.875rem var(--color-neutral-440-alpha-42);
   --shadow-small: 0 0.625rem 1.5rem var(--color-neutral-440-alpha-32);
-  --teal-card-background: var(--color-surface);
   --theme-color: #24161c;
   --theme-icon-moon-display: none;
   --theme-icon-sun-display: block;

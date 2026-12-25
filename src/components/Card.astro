@@ -14,19 +14,6 @@ const { variant } = Astro.props as CardProperties;
     position: relative;
   }
 
-  .card[data-variant='about'] {
-    border: 0.125rem solid var(--about-card-border);
-    box-shadow: var(--shadow-medium);
-
-    @media (--screen-from-60) {
-      background: var(--about-card-background);
-    }
-
-    @media (--screen-up-to-60) {
-      background: var(--color-surface);
-    }
-  }
-
   .card[data-variant='feedback'] {
     background: var(--feedback-card-background);
     border: 0.0625rem solid var(--color-border);
@@ -48,11 +35,17 @@ const { variant } = Astro.props as CardProperties;
     }
   }
 
-  .card[data-variant='teal'] {
-    --attached-end-radius: calc(var(--radius-card) - 0.1875rem);
-    --attached-start-radius: calc(var(--radius-card) - 0.1875rem);
-    background: var(--teal-card-background);
-    border: 0.1875rem solid var(--label-tone-teal);
+  .card[data-variant='plain'] {
+    --card-line: 0.125rem;
+    border: var(--card-line) solid var(--plain-card-border);
     box-shadow: var(--shadow-medium);
+
+    @media (--screen-from-60) {
+      background: var(--plain-card-background);
+    }
+
+    @media (--screen-up-to-60) {
+      background: var(--color-surface);
+    }
   }
 </style>
