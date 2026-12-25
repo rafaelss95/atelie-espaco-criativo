@@ -81,15 +81,15 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   .header-actions {
     align-items: center;
     display: flex;
-    flex: none;
     justify-content: flex-end;
     position: relative;
 
-    @container (width <= 19.5em) {
+    @container (width <= 19.75em) {
       right: calc(-1 * var(--header-icon-room));
     }
 
     @media (--screen-from-45) {
+      flex: none;
       gap: var(--space-6);
     }
 
@@ -99,13 +99,15 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   }
 
   .header-content {
+    --header-unit: min(1rem, 6.75cqw);
+    --icon-room: calc(1.25 * var(--header-unit));
     align-items: center;
     display: flex;
     justify-content: space-between;
     margin-inline: auto;
     max-width: var(--page-width);
 
-    @container (width <= 19.5em) {
+    @container (width <= 19.75em) {
       --header-order-button-display: none;
       --header-order-icon-display: flex;
     }
@@ -116,8 +118,11 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     }
 
     @media (--medium-screen) {
-      gap: var(--space-4);
       min-height: 3.75rem;
+    }
+
+    @media (--screen-45-to-80) {
+      gap: var(--space-4);
     }
 
     @media (--screen-from-20) {
@@ -128,16 +133,16 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     }
 
     @media (--screen-up-to-20) {
-      --header-icon-room: var(--space-10);
+      --header-icon-room: calc(0.625 * var(--header-unit));
     }
   }
 
   .header-links {
     align-items: center;
     display: flex;
-    flex: none;
 
     @media (--screen-from-45) {
+      flex: none;
       gap: var(--space-12);
     }
   }
@@ -171,17 +176,17 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     border-radius: 50%;
     display: inline-flex;
     flex: none;
-    height: 2.75rem;
+    height: calc(2.75 * var(--header-unit));
     justify-content: center;
     padding: 0;
     position: relative;
 
     @media (--screen-from-20) {
-      width: 2.75rem;
+      width: calc(2.75 * var(--header-unit));
     }
 
     @media (--screen-up-to-20) {
-      width: 2.5rem;
+      width: calc(2.5 * var(--header-unit));
     }
   }
 

@@ -13,11 +13,13 @@
   --color-overlay-backdrop: var(--color-rose-620-alpha-42);
   --color-surface: var(--color-neutral-100);
   --color-surface-rose: var(--color-rose-170);
+  --color-surface-rose-strong: var(--color-rose-250);
   --color-text: var(--color-neutral-370);
   --color-text-accent-strong: var(--color-rose-530);
   --color-text-muted: var(--color-neutral-190);
   --color-whatsapp-icon: var(--color-mint-210);
   --cutout-filter: none;
+  --desk-dimmer: transparent;
   --faq-item-background: var(--color-fixed-white);
   --faq-item-hover-background: var(--color-surface-rose);
   --faq-item-open-background: var(--color-rose-220);
@@ -163,11 +165,13 @@
   --color-overlay-backdrop: var(--color-neutral-440-alpha-50);
   --color-surface: var(--color-neutral-380);
   --color-surface-rose: var(--color-neutral-300);
+  --color-surface-rose-strong: var(--color-neutral-240);
   --color-text: var(--color-rose-190);
   --color-text-accent-strong: var(--color-rose-250);
   --color-text-muted: var(--color-neutral-150);
   --color-whatsapp-icon: var(--color-mint-150);
   --cutout-filter: brightness(0.9);
+  --desk-dimmer: rgb(0 0 0 / 20%);
   --faq-item-background: var(--color-surface);
   --faq-item-hover-background: var(--color-neutral-240);
   --faq-item-open-background: var(--color-neutral-300);

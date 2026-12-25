@@ -30,7 +30,11 @@ Serve `public/favicon.ico`.
 
 Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the text, the look, and the place, so the note sits in the lower right corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.
 
-The desk of a kit or of a sheet shows each size on real supplies, in one drawn picture with no name on its labels. `source/desk-labels.ts` holds the place of each label in the picture, and the page writes the name and the class of the order there. A new picture of the desk needs new places. The words of the empty fields stand in for an order with no name.
+The desk of a kit or of a sheet shows each size on real supplies, in one drawn picture with no name on its labels. The supplies follow the order of the sizes and of their words, from the small ones at the top to the large ones at the bottom.
+
+`source/desk-labels.ts` holds the place of each label and of its thing in the picture, and the page writes the name and the class of the order there. A new picture of the desk needs new places. The words of the empty fields stand in for an order with no name.
+
+A touch on a thing of the desk brings it near, and so do its size and two fingers on a phone. The desk fits an upright phone without scrolling, with one text at a time below the picture. A low screen hides the foot of the picture, below its labels.
 
 An enlarged picture fills a phone held upright. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
 
@@ -54,7 +58,7 @@ WhatsApp is a button with words in the header. A small phone has room for the wo
 
 The footer has the shop on the left, and the links above the copyright on the right. Where both sides do not fit, the texts sit one below the other. The link to the privacy policy shows a short name, and a screen reader hears the whole one.
 
-The header and the footer change with their own width, measured in `em`, so larger letters change them too.
+The header and the footer change with their own width, measured in `em`, so larger letters change them too. Some browsers enlarge the letters and keep the `em`, so the texts of both also wrap when they do not fit. The logo and the controls of the header use `--header-unit`, which shrinks when a large browser font leaves no room for them.
 
 Every button that orders shows the `OrderLabel` component, so the words are the same everywhere. The WhatsApp icon stands beside them, except in the bar at the foot of a phone and in the header of a small one. A screen reader also hears that the order goes to WhatsApp.
 

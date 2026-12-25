@@ -1,6 +1,7 @@
 .icon {
   display: block;
   flex: none;
+  max-width: var(--icon-room, none);
 }
 
 .icon:not([data-size='medium'], [data-size='small']) {

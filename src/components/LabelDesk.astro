@@ -10,7 +10,7 @@ import { labelSizes } from '#source/label-sizes';
 
 const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`;
 ---
-<div class="label-desk" data-part="label-desk" data-zoom="">
+<div class="label-desk" data-mark="" data-part="label-desk" data-zoom="">
   <div class="label-desk-frame" data-part="label-desk-frame">
     <div class="label-desk-scene" data-part="label-desk-scene">
       <Picture
@@ -33,8 +33,22 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
         data-sample-name={copy.text.childNameLabel}
         viewBox={viewBox}
       >
+        {deskLabels.map(({ mark, place, reach, thing }) => (
+          <rect
+            class="label-desk-thing"
+            data-mark={mark}
+            data-part="label-desk-thing"
+            data-thing={thing}
+            height={reach.height}
+            transform={place}
+            width={reach.width}
+            x={-reach.width / 2}
+            y={-reach.height / 2}
+          />
+        ))}
         {deskLabels.map(({ mark, matrix }) => (
           <g
+            class="label-desk-name"
             data-mark={mark}
             data-part="label-desk-name"
             transform={`matrix(${matrix})`}
@@ -63,24 +77,24 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     </button>
   </div>
   <div class="label-desk-side">
-    <div class="label-desk-hints">
-      <p>{copy.text.labelDeskZoomHint}</p>
-      <p data-part="label-desk-name-hint">{copy.text.labelDeskNameHint}</p>
-    </div>
-    <LabelDeskSizes />
+    <p class="label-desk-note" data-part="label-desk-name-hint">
+      {copy.text.labelDeskNameHint}
+    </p>
     <p
       class="label-desk-note"
       data-part="label-desk-note"
       data-private
       hidden
     ></p>
+    <LabelDeskSizes />
   </div>
 </div>
 <style>
   .label-desk {
-    display: grid;
+    --desk-limit: calc(100dvh - 8.75rem);
 
     @media (--beyond-upright-tablet) {
+      display: grid;
       gap: var(--space-24);
       grid-template-columns: auto minmax(0, 1fr);
     }
@@ -89,39 +103,51 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
       --desk-height: calc(
         min(35.875rem, 100vw - 2.125rem) * 51 / 49 - 0.0625rem
       );
-      --desk-top: calc(var(--desk-height) - var(--shown-height));
-      --shown-height: clamp(
-        0.88 * var(--desk-height),
-        100dvh - 24.5rem,
-        var(--desk-height)
-      );
-      gap: var(--space-14);
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+      max-height: var(--desk-limit);
     }
   }
 
   .label-desk-frame {
+    -webkit-tap-highlight-color: transparent;
     background: var(--color-surface-rose);
     overflow: hidden;
     position: relative;
+    touch-action: var(--desk-touch, pan-y);
 
     @media (--beyond-upright-tablet) {
       aspect-ratio: 49 / 51;
       border-radius: var(--radius-18);
-      height: min(36rem, 100dvh - 8.5rem, 52vw);
+      height: min(36rem, var(--desk-limit), 52vw);
     }
 
     @media (--upright-tablet) {
-      height: var(--shown-height);
+      flex: 0 1 var(--desk-height);
+      min-height: calc(0.76 * var(--desk-height));
     }
   }
 
-  .label-desk-hints {
+  .label-desk-name {
+    pointer-events: none;
+  }
+
+  .label-desk-names {
+    fill: var(--desk-ink);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    inset: 0;
+    position: absolute;
+    text-anchor: middle;
+    text-rendering: geometricprecision;
+  }
+
+  .label-desk-note {
     color: var(--color-text-muted);
-    display: grid;
     font-weight: 700;
-    gap: var(--space-4);
     line-height: var(--line-height-cozy);
+    overflow-wrap: anywhere;
     text-wrap: balance;
 
     @media (--screen-from-60) {
@@ -137,33 +163,8 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     }
   }
 
-  .label-desk-names {
-    fill: var(--desk-ink);
-    filter: var(--photo-filter);
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-display);
-    inset: 0;
-    position: absolute;
-    text-anchor: middle;
-    text-rendering: geometricprecision;
-  }
-
-  .label-desk-note {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-13);
-    font-weight: 600;
-    line-height: var(--line-height-cozy);
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-
-    @media (--upright-tablet) {
-      text-align: center;
-    }
-  }
-
   .label-desk-picture {
     display: block;
-    filter: var(--photo-filter);
     height: auto;
     width: 100%;
   }
@@ -187,13 +188,13 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     @media (prefers-reduced-motion: no-preference) {
       transition:
         opacity var(--duration-300) ease,
-        scale var(--duration-700) var(--ease-spring);
+        scale var(--desk-transition, var(--duration-700)) var(--ease-spring);
     }
   }
 
   .label-desk-pin::after {
     content: '';
-    inset: -0.625rem;
+    inset: -0.25rem;
     position: absolute;
   }
 
@@ -202,38 +203,38 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
   }
 
   .label-desk-pin[data-mark='G'] {
-    left: 62.8%;
-    top: 19.86%;
+    left: 27.88%;
+    top: 59.14%;
   }
 
   .label-desk-pin[data-mark='M'] {
-    left: 62.01%;
-    top: 82.87%;
+    left: 54.64%;
+    top: 21%;
   }
 
   .label-desk-pin[data-mark='P'] {
-    left: 31.79%;
-    top: 75.64%;
+    left: 31.13%;
+    top: 7.5%;
   }
 
   .label-desk-scene {
-    bottom: 0;
     left: 0;
     position: absolute;
     scale: var(--desk-zoom, 1);
+    top: 0;
     transform-origin: 0 0;
-    translate: var(--desk-place, 0% 0%);
+    translate: var(--desk-place, 0 0);
     width: 100%;
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        scale var(--duration-700) var(--ease-spring),
-        translate var(--duration-700) var(--ease-spring);
+        scale var(--desk-transition, var(--duration-700)) var(--ease-spring),
+        translate var(--desk-transition, var(--duration-700)) var(--ease-spring);
     }
   }
 
   .label-desk-scene::after {
-    background: linear-gradient(transparent 52%, var(--desk-shade) 64%);
+    background: linear-gradient(var(--desk-shade) 40%, transparent 48%);
     content: '';
     inset: 0;
     opacity: var(--desk-shade-opacity, 0);
@@ -243,6 +244,14 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     @media (prefers-reduced-motion: no-preference) {
       transition: opacity var(--duration-500) ease;
     }
+  }
+
+  .label-desk-scene::before {
+    background: var(--desk-dimmer);
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
   }
 
   .label-desk-side {
@@ -255,12 +264,22 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     }
 
     @media (--screen-up-to-60) {
-      gap: var(--space-14);
+      gap: var(--space-12);
     }
 
     @media (--upright-tablet) {
+      flex: none;
       padding: 0 var(--space-20);
     }
+  }
+
+  .label-desk-thing {
+    cursor: var(--desk-thing-cursor, zoom-in);
+    fill: transparent;
+  }
+
+  .label-desk-thing[data-near] {
+    --desk-thing-cursor: zoom-out;
   }
 
   .label-desk-whole {
@@ -269,14 +288,33 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     border-radius: var(--radius-pill);
     box-shadow: var(--shadow-small);
     color: var(--color-accent);
-    font-size: var(--font-size-14);
     font-weight: 800;
-    min-height: 2.75rem;
-    padding: 0 var(--space-16);
     position: absolute;
-    right: var(--space-8);
-    top: var(--space-8);
     transition: background-color var(--duration-200) ease;
+
+    @media (--beyond-sideways-phone) {
+      font-size: var(--font-size-14);
+      min-height: 2.75rem;
+      padding: 0 var(--space-16);
+      right: var(--space-8);
+      top: var(--space-8);
+    }
+
+    @media (--sideways-phone) {
+      font-size: var(--font-size-13);
+      min-height: 1.5rem;
+      padding: 0 var(--space-8);
+      right: var(--space-4);
+      top: var(--space-4);
+    }
+  }
+
+  .label-desk-whole::after {
+    @media (--sideways-phone) {
+      content: '';
+      inset: -0.625rem;
+      position: absolute;
+    }
   }
 
   .label-desk-whole:active {
@@ -289,26 +327,22 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     }
   }
 
-  .label-desk[data-zoom='G'] {
-    --desk-place: -7.5% var(--desk-top, 0%);
-    --desk-shade-opacity: 1;
-    --desk-zoom: 1.15;
+  .label-desk:not([data-zoom='']) {
+    --desk-touch: none;
   }
 
-  .label-desk[data-zoom='G'] .label-desk-pin:not([data-mark='G']),
-  .label-desk[data-zoom='M'] .label-desk-pin:not([data-mark='M']),
-  .label-desk[data-zoom='P'] .label-desk-pin:not([data-mark='P']) {
+  .label-desk[data-held] {
+    --desk-transition: 0s;
+  }
+
+  .label-desk[data-mark='G'] .label-desk-pin:not([data-mark='G']),
+  .label-desk[data-mark='M'] .label-desk-pin:not([data-mark='M']),
+  .label-desk[data-mark='P'] .label-desk-pin:not([data-mark='P']) {
     opacity: 0;
     pointer-events: none;
   }
 
-  .label-desk[data-zoom='M'] {
-    --desk-place: -95.5% -100%;
-    --desk-zoom: 2;
-  }
-
-  .label-desk[data-zoom='P'] {
-    --desk-place: 0% -104%;
-    --desk-zoom: 2.04;
+  .label-desk[data-zoom='G'] {
+    --desk-shade-opacity: 1;
   }
 </style>

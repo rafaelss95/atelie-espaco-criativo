@@ -11,10 +11,10 @@ import {
 } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxesOf, boxOf, centerOf, cursorAt, overlaps } from '#tests/browser/helpers/boxes';
-import { styleOf } from '#tests/browser/helpers/colors';
+import { contrastOf, styleOf } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
 import { orderMessage } from '#tests/browser/helpers/order-message';
-import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
+import { saveTheme, ThemeName, tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
   narrowPhoneViewport,
@@ -27,6 +27,7 @@ const KIT_PATH = '/etiquetas/kit-basico';
 const MIDDLE_IN_PIXELS = 2;
 const PICTURE_COUNT = 2;
 const PICTURE_ROOM_IN_PIXELS = 4;
+const READABLE_CONTRAST = 4.5;
 const RIGHT_SHARE = 0.75;
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
 const labels = await activeSchoolLabels();
@@ -129,30 +130,32 @@ test('the box pops when the extra is picked @safari', async ({ page }) => {
   );
 });
 
-test('the children lean and the ring shows under the mouse @mouse', async ({ page }) => {
+test('the children lean and the extra takes half of its strong pink under the mouse @mouse', async ({
+  page,
+}) => {
   await page.goto(STICKER_PATH);
   const card = page.locator('[data-part="label-extra"]');
   await card.scrollIntoViewIfNeeded();
   await settle(page.getByRole('main'));
   const child = childrenOf(card).first();
   const atRest = await styleOf(child, 'transform');
-  expect(await ringOpacity(card)).toBe('0');
+  expect(await strongPinkOf(card)).toBe('0');
   await card.hover();
   await settle(card);
   expect(await styleOf(child, 'transform')).not.toBe(atRest);
-  expect(await ringOpacity(card)).toBe('1');
+  expect(await strongPinkOf(card)).toBe('0.5');
+  expect(await hasRing(card)).toBe(false);
 });
 
-test('the extra keeps its background and shows no ring once it is picked', async ({ page }) => {
+test('the extra takes its whole strong pink with no ring once it is picked', async ({ page }) => {
   await page.goto(STICKER_PATH);
   const card = page.locator('[data-part="label-extra"]');
-  const atRest = await styleOf(card, 'background-color');
   await page.getByLabel(copy.text.childNameLabel, { exact: true }).pressSequentially('Helena');
   await card.click();
   await settle(card);
   await expect(extraOf(page)).toBeChecked();
-  expect(await ringOpacity(card)).toBe('0');
-  expect(await styleOf(card, 'background-color')).toBe(atRest);
+  expect(await strongPinkOf(card)).toBe('1');
+  expect(await hasRing(card)).toBe(false);
 });
 
 test('the keyboard draws a ring around the extra it picks', async ({ page }) => {
@@ -161,7 +164,7 @@ test('the keyboard draws a ring around the extra it picks', async ({ page }) => 
   await extraOf(page).press('Space');
   await settle(card);
   await expect(extraOf(page)).toBeChecked();
-  expect(await ringOpacity(card)).toBe('1');
+  expect(await hasRing(card)).toBe(true);
 });
 
 test('the extra stays still for a person who asks for less motion', async ({ page }) => {
@@ -306,6 +309,18 @@ for (const theme of Object.values(ThemeName)) {
       .include('[data-part="label-extra"]')
       .analyze();
     expect(violations).toEqual([]);
+    const strongPink = await tokenColor(page, '--color-surface-rose-strong');
+    for (const text of [
+      copy.text.labelExtraAdd,
+      copy.text.labelExtraDetail,
+      labelExtraPrice('R$ 28,00'),
+    ]) {
+      const color = await styleOf(
+        page.locator('[data-part="label-extra"]').getByText(text, { exact: true }),
+        'color',
+      );
+      expect(contrastOf(color, strongPink)).toBeGreaterThan(READABLE_CONTRAST);
+    }
   });
 }
 
@@ -329,6 +344,10 @@ async function openExtra(page: Page, viewport: ViewportSize): Promise<Locator> {
 
 function extraOf(page: Page): Locator {
   return page.getByRole('checkbox', { name: copy.text.labelExtraAdd });
+}
+
+function hasRing(card: Locator): Promise<boolean> {
+  return card.evaluate((element) => getComputedStyle(element, '::after').content !== 'none');
 }
 
 function movesIn(card: Element): Move[] {
@@ -355,8 +374,8 @@ function movingProperties(part: Locator): Promise<string[]> {
   );
 }
 
-function ringOpacity(card: Locator): Promise<string> {
-  return card.evaluate((element) => getComputedStyle(element, '::after').opacity);
+function strongPinkOf(card: Locator): Promise<string> {
+  return card.evaluate((element) => getComputedStyle(element, '::before').opacity);
 }
 
 function textBoxes(texts: ReadonlyArray<Element>): Box[] {

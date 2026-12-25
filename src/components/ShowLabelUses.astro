@@ -17,7 +17,12 @@ const overlayId = 'label-uses';
     <LabeledNotebookIcon />
     <span class="show-label-uses-text">{copy.text.labelUsesLink}</span>
   </button>
-  <Overlay id={overlayId} title={copy.text.labelUsesLink}>
+  <Overlay
+    id={overlayId}
+    note={copy.text.labelDeskZoomHint}
+    title={copy.text.labelUsesLink}
+    touchNote={copy.text.labelDeskTouchHint}
+  >
     <LabelDesk />
   </Overlay>
 </div>
@@ -33,7 +38,8 @@ const overlayId = 'label-uses';
     }
 
     @media (--upright-tablet) {
-      --overlay-head-padding: 0 var(--space-20);
+      --overlay-head-gap: 0;
+      --overlay-head-padding: 0 var(--space-8) 0 var(--space-20);
       --overlay-padding: var(--space-20) 0;
     }
   }
