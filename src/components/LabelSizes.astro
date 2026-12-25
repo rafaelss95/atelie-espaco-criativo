@@ -80,7 +80,7 @@ const stickerSizeByName = {
   .label-sizes-item {
     align-items: center;
     display: grid;
-    gap: min(1.4cqw, 1rem);
+    gap: min(1.4cqw, var(--space-16));
     grid-template-columns: minmax(var(--label-use-width), 12rem) auto;
     justify-content: center;
     position: relative;
@@ -173,7 +173,7 @@ const stickerSizeByName = {
 
   .label-sizes-supplies {
     display: grid;
-    gap: min(1.4cqw, 1rem);
+    gap: min(1.4cqw, var(--space-16));
     grid-template-columns: repeat(3, calc(0.805 * var(--supply-height)));
     justify-items: center;
     pointer-events: none;
