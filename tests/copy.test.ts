@@ -51,7 +51,7 @@ test('writes the extra into the pages and the order', () => {
 
 test('tells that the art on the desk is an example', () => {
   expect(labelDeskNote('')).toBe(
-    'Esta arte é só um exemplo. A sua vem com o tema que você pedir, e você aprova antes.',
+    'Esta arte é só um exemplo. A sua vem com o tema escolhido, para aprovar antes.',
   );
   expect(labelDeskNote('Coala')).toContain('A sua vem com o tema "Coala"');
   expect(labelDeskNote('Patrulha Canina')).toContain('com o tema "Patrulha Canina"');
