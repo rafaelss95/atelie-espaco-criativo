@@ -70,6 +70,7 @@ function toggleItem(item: HTMLDetailsElement, isOpening: boolean): void {
   item.toggleAttribute('data-closing', !isOpening);
   if (isOpening) {
     item.toggleAttribute('open', true);
+    restartAnimation(answer, 'data-speaking');
   }
   const finish = (): void => {
     style.overflow = '';

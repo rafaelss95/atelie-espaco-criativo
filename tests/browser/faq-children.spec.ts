@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import {
@@ -109,3 +110,42 @@ test('the children of the questions blink, talk, and answer while a question is 
   await expect(pair.locator('[data-alive]')).toHaveCount(0);
   await expect(pair.locator('img').first()).toBeVisible();
 });
+
+test('the child and its bubble arrive each time an answer opens', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const item = page.locator('[data-part="faq-item"]').nth(1);
+  const bubble = item.locator('[data-part="faq-answer-bubble"]');
+  const child = item.locator('[data-part="faq-answer-child"]');
+  const question = item.locator('summary');
+  await question.click();
+  await expect.poll(() => arrivalsOf(bubble)).toEqual(['faq-answer-speak finished']);
+  await expect.poll(() => arrivalsOf(child)).toEqual(['faq-answer-arrive finished']);
+  const firstStart = await startOf(bubble);
+  await question.click();
+  await expect(item).not.toHaveAttribute('open');
+  await question.click();
+  await expect.poll(() => startOf(bubble)).toBeGreaterThan(firstStart);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => arrivalsOf(bubble)).toEqual([]);
+  await expect.poll(() => arrivalsOf(child)).toEqual([]);
+});
+
+function arrivalsOf(part: Locator): Promise<string[]> {
+  return part.evaluate((element) =>
+    element
+      .getAnimations()
+      .map((animation) =>
+        animation instanceof CSSAnimation
+          ? `${animation.animationName} ${animation.playState}`
+          : animation.playState,
+      ),
+  );
+}
+
+function startOf(part: Locator): Promise<number> {
+  return part.evaluate((element) => {
+    const [animation] = element.getAnimations();
+    return Number(animation?.startTime ?? 0);
+  });
+}

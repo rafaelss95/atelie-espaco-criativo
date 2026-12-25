@@ -7,7 +7,7 @@ type FaqAnswerProperties = { child: SchoolChildName };
 const { child } = Astro.props as FaqAnswerProperties;
 ---
 <div class="faq-answer" data-child={child} data-part="faq-answer">
-  <div class="faq-answer-child">
+  <div class="faq-answer-child" data-part="faq-answer-child">
     <FaqChild child={child} />
   </div>
   <div class="faq-answer-bubble" data-part="faq-answer-bubble">
@@ -70,14 +70,14 @@ const { child } = Astro.props as FaqAnswerProperties;
     --bubble-color: var(--label-tone-pink);
   }
 
-  [open]:not([data-closing]) .faq-answer-bubble {
+  .faq-answer[data-speaking] .faq-answer-bubble {
     @media (prefers-reduced-motion: no-preference) {
       animation: faq-answer-speak var(--duration-500) var(--duration-200)
         var(--ease-spring) both;
     }
   }
 
-  [open]:not([data-closing]) .faq-answer-child {
+  .faq-answer[data-speaking] .faq-answer-child {
     @media (prefers-reduced-motion: no-preference) {
       animation:
         faq-answer-arrive var(--duration-500) var(--ease-spring) both,
