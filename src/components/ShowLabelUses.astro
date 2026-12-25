@@ -33,8 +33,10 @@ const overlayId = 'label-uses';
 </div>
 <style>
   .show-label-uses {
+    align-items: center;
     display: flex;
     justify-content: center;
+    min-height: var(--uses-height, 0);
 
     @media (--beyond-upright-tablet) {
       --overlay-width: min(62rem, 100vw - 2rem);

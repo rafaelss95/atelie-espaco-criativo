@@ -74,12 +74,12 @@ const extra = await activeLabelExtra();
     position: relative;
 
     @media (--screen-from-45) {
-      column-gap: var(--space-14);
+      gap: var(--space-4) var(--space-14);
       grid-template:
         'head head' auto
-        'detail pictures' minmax(0, 1fr) / minmax(0, 1fr) 15.25rem;
+        'detail pictures' minmax(0, 1fr) / minmax(0, 1fr)
+        var(--extra-pictures-width, 20rem);
       height: 100%;
-      min-height: 7.25rem;
       padding: var(--space-6) 0 0 var(--card-room);
     }
 
@@ -126,8 +126,8 @@ const extra = await activeLabelExtra();
     text-wrap: balance;
 
     @media (--screen-from-45) {
+      align-self: center;
       font-size: var(--font-size-13);
-      padding-top: var(--space-2);
     }
 
     @media (--small-screen) {
@@ -141,7 +141,7 @@ const extra = await activeLabelExtra();
       display: flex;
       gap: var(--space-10);
       grid-area: head;
-      padding-right: var(--extra-head-end, var(--card-room));
+      padding-right: var(--space-10);
     }
 
     @media (--small-screen) {

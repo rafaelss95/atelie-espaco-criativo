@@ -1,10 +1,11 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
+import { boxOf, centerOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
 import { styleOf } from '#tests/browser/helpers/colors';
 import {
   desktopViewport,
+  laptopViewport,
   narrowPhoneViewport,
   phoneViewport,
   tabletViewport,
@@ -15,6 +16,7 @@ const EXTRA = '[data-part="label-extra"]';
 const FORM = '[data-part="label-form"]';
 const ORDER = '[data-part="label-order-link"]';
 const TOTAL = '[data-part="order-total"]';
+const USES = '[data-part="label-uses"]';
 const slugs = ['kit-basico', 'cartela-avulsa', 'chaveiro'];
 
 for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {
@@ -55,6 +57,26 @@ test('the extra beside the order button touches it and ends on its line @no-tabl
     await expect(extra, slug).toHaveCSS('border-width', '0px');
   }
 });
+
+for (const { items, viewport } of [
+  { items: ['adesivo-de-vinil', 'chaveiro'], viewport: laptopViewport },
+  { items: ['adesivo-de-vinil', 'chaveiro', 'kit-basico'], viewport: desktopViewport },
+]) {
+  test(`the link to the desk at the foot of the card is as tall as the order button at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const slug of items) {
+      await page.goto(`/catalogo/${slug}`);
+      const link = await boxOf(page.getByRole('button', { name: copy.text.labelUsesLink }));
+      const order = await boxOf(page.locator(ORDER));
+      const uses = await boxOf(page.locator(USES));
+      expect(uses.y, slug).toBeCloseTo(order.y, 1);
+      expect(uses.height, slug).toBeCloseTo(order.height, 1);
+      expect(centerOf(link).top, slug).toBeCloseTo(centerOf(order).top, 1);
+    }
+  });
+}
 
 test('the extra above the order button shares its sides @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);

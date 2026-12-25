@@ -98,7 +98,7 @@ On a wide screen the top of the home page fits the first screen, down to the pro
 
 The picture and the order of an item share one card on every screen, with a line between them. Only that card has an outline, corners, and a background, and neither part moves under the mouse. The extra and the order button cover the lines around them, so their edges meet with no line in between.
 
-The link to the desk stands right below the picture of every item, in the middle, on every screen. The titles of the choices have no link beside them.
+The link to the desk stands right below the picture of every item, in the middle, on every screen. The titles of the choices have no link beside them. On a wide screen, where the link is the foot of the card, its row has the height of the order button beside it.
 
 On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
 
@@ -108,7 +108,7 @@ Where the price is at the top, it ends at the right edge, with the former price 
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
-On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen the extra looks the same in every item. Its name, its price, and its box share one line, above the labels.
+On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen the extra looks the same in every item. Its name, its price, and its box share one line, above the labels, and its words stand in the middle of the height below that line. The labels are wider where the extra has the whole column than where it stands beside the total.
 
 On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
 
