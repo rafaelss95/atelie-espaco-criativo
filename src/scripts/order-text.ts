@@ -1,5 +1,6 @@
 import type { Page } from '#scripts/state';
 import { fieldValue, findPart, WHATSAPP_LINK_SELECTOR } from '#scripts/elements';
+import { orderWords } from '#scripts/order-words';
 import {
   labelOrderExtra,
   labelOrderGreeting,
@@ -35,10 +36,11 @@ function labelOrderHref(detail: HTMLElement): string {
     return whatsappSiteOrderHref();
   }
   const extra = fieldValue(form, '[name=label-extra]:checked');
+  const { name, schoolClass } = orderWords();
   const total = findPart('chosen-total', HTMLElement, detail)?.textContent.trim() ?? '';
   const details: [(value: string) => string, string][] = [
-    [labelOrderName, fieldValue(form, '[name=person-name]')],
-    [schoolLabelClass, fieldValue(form, '[name=person-class]')],
+    [labelOrderName, name],
+    [schoolLabelClass, schoolClass],
     [schoolLabelTheme, fieldValue(form, '[name=label-theme]')],
     [schoolLabelMaterial, fieldValue(form, '[name=label-material]:checked')],
     [schoolLabelQuantity, fieldValue(form, '[name=label-size]:checked')],

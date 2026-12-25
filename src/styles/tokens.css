@@ -98,7 +98,6 @@
   --color-whatsapp: var(--color-mint-210);
   --color-whatsapp-shadow: var(--color-mint-200-alpha-30);
   --color-whatsapp-strong: var(--color-mint-220);
-  --desk-ink: #4b2c12;
   --desk-shade: rgb(50 28 16 / 55%);
   --ease-bounce: cubic-bezier(0.3, 1.6, 0.5, 1);
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
@@ -110,6 +109,7 @@
   --label-columns: minmax(0, 1fr);
   --label-copy-position: end;
   --label-description-display: none;
+  --label-ink: #4b2c12;
   --label-name-height: 3.25rem;
   --label-picture-ratio: 1 / 1.05;
   --label-picture-scale: 1;

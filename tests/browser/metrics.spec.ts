@@ -26,10 +26,12 @@ const CHILD_NOTES = 'gosta de abacaxi';
 const CHILD_THEME = 'ornitorrinco';
 const EDGE_IN_PIXELS = 1;
 const ENLARGED_DESK_PATTERN = /data-zoom[\\":]+P/u;
+const HIDDEN_NAME_PATTERN = /textContent[\\":]+\*{7}/u;
 const KIT_PATH = '/catalogo/kit-basico';
 const KIT_SLUG = 'kit-basico';
 const OPENED_PAGE_COUNT = 2;
 const RECORDING_TIMEOUT_IN_MILLISECONDS = 20_000;
+const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const recorderHosts = new Set(['us-assets.i.posthog.com', 'us.i.posthog.com']);
 
 test.use({ ...visitorOptions, baseURL: METRICS_ADDRESS });
@@ -147,6 +149,19 @@ test('the names on the desk stay out of the recording', async ({ page }) => {
   expect(sent).toContain(copy.text.labelDeskZoomHint);
   expect(sent).not.toContain('Zuleica');
   expect(sent).not.toContain(CHILD_THEME);
+});
+
+test('the names on the stickers stay out of the recording @no-tablet', async ({ page }) => {
+  const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
+  await page.setViewportSize(desktopViewport);
+  await page.goto(STICKER_PATH);
+  await expect.poll(() => recorderText(visit)).toContain('$pageview');
+  await page.locator('[name="person-name"]').fill(CHILD_NAME);
+  await expect(page.locator('[data-part="sticker-pile"]').first()).toContainText('Zuleica');
+  await expect
+    .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
+    .toMatch(HIDDEN_NAME_PATTERN);
+  expect(recorderText(visit)).not.toContain('Zuleica');
 });
 
 test('the details of the child reach no metric', async ({ page }) => {

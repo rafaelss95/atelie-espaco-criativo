@@ -170,10 +170,12 @@ test('a former price shows once in a page', async ({ page }) => {
   const main = page.getByRole('main');
   const formerPrices = main.locator('[data-amount="former"]').filter({ visible: true });
   await expect(formerPrices).toHaveText(['R$ 7,90']);
-  await expect(main.locator('[data-part="choice-face"]')).toHaveText([
-    '2 unidades R$ 7,00',
-    '5 unidades R$ 14,00',
-  ]);
+  const choices = main.getByRole('radio');
+  const names = ['2 unidades R$ 7,00', '5 unidades R$ 14,00'];
+  await expect(choices).toHaveCount(names.length);
+  for (const [index, name] of names.entries()) {
+    await expect(choices.nth(index)).toHaveAccessibleName(name);
+  }
 });
 
 test('the pages offer delivery in Aracaju and not in the whole country', async ({ page }) => {

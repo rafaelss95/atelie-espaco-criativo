@@ -1,5 +1,9 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { boxesOf, boxOf } from '#tests/browser/helpers/boxes';
+import { labelOrderName, schoolLabelClass } from '#source/copy';
+import { boxesOf, boxOf, centerOf } from '#tests/browser/helpers/boxes';
+import { crowdedOrder, fillOrder } from '#tests/browser/helpers/label-desk';
+import { orderMessage } from '#tests/browser/helpers/order-message';
 import { desktopViewport, phoneViewport, tabletViewport } from '#tests/browser/helpers/viewports';
 
 const PAGE_PATH = '/catalogo/adesivo-de-vinil';
@@ -8,6 +12,9 @@ const amounts = [
   { count: 2, name: '2 unidades' },
   { count: 5, name: '5 unidades' },
 ] as const;
+const HALF = 0.5;
+const NAMES = '[data-part="sticker-name"]';
+const STICKER_COUNT = 7;
 
 test('each amount of stickers shows as many stickers in its card on a wide screen @no-tablet', async ({
   page,
@@ -37,7 +44,7 @@ for (const viewport of [tabletViewport, phoneViewport]) {
   }) => {
     const drawings: string[] = [];
     page.on('request', (request) => {
-      if (request.url().includes('sticker-with-words')) {
+      if (request.url().includes('blank-sticker')) {
         drawings.push(request.url());
       }
     });
@@ -48,4 +55,67 @@ for (const viewport of [tabletViewport, phoneViewport]) {
     await expect(page.locator(PILE).filter({ visible: true })).toHaveCount(0);
     expect(drawings).toEqual([]);
   });
+}
+
+test('the stickers follow the name and the class while they are typed @safari @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(PAGE_PATH);
+  await expectNames(page, /^NomeTurma$/u);
+  await page.locator('[name="person-class"]').pressSequentially('a1');
+  await expectNames(page, /^NomeA1$/u);
+  await page.locator('[name="person-name"]').pressSequentially('rafael');
+  await expectNames(page, /^RafaelA1$/u);
+  await fillOrder(page, { name: '', schoolClass: '' });
+  await expectNames(page, /^NomeTurma$/u);
+});
+
+test('a long order stays inside the stickers @safari @no-tablet', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(PAGE_PATH);
+  await fillOrder(page, crowdedOrder);
+  await expectNames(page, /^Maria/u);
+  const places = page.locator('[data-part="sticker-place"]');
+  await expect(places).toHaveCount(STICKER_COUNT);
+  for (const place of await places.all()) {
+    const sticker = await boxOf(place.getByRole('img', { includeHidden: true }));
+    const { left, top } = centerOf(sticker);
+    for (const line of await boxesOf(place.locator('text'))) {
+      const reach = Math.max(left - line.x, line.x + line.width - left);
+      expect(reach).toBeLessThan(sticker.width * HALF);
+      expect(Math.abs(centerOf(line).top - top)).toBeLessThan(sticker.height * HALF * HALF);
+    }
+  }
+});
+
+test('the capital letters reach the message at once and the field after it @safari', async ({
+  page,
+}) => {
+  await page.goto(PAGE_PATH);
+  const name = page.locator('[name="person-name"]');
+  const schoolClass = page.locator('[name="person-class"]');
+  await name.pressSequentially('rafael da silva');
+  await expect(name).toHaveValue('rafael da silva');
+  await expect.poll(() => orderMessage(page)).toContain(labelOrderName('Rafael da Silva'));
+  await schoolClass.pressSequentially('2ª série b');
+  await expect(name).toHaveValue('Rafael da Silva');
+  await expect(schoolClass).toHaveValue('2ª série b');
+  await expect.poll(() => orderMessage(page)).toContain(schoolLabelClass('2ª série B'));
+  await schoolClass.blur();
+  await expect(schoolClass).toHaveValue('2ª série B');
+});
+
+test('a letter typed in the middle of a name keeps the cursor in its place', async ({ page }) => {
+  await page.goto(PAGE_PATH);
+  const name = page.locator('[name="person-name"]');
+  await name.pressSequentially('rafal');
+  await name.press('ArrowLeft');
+  await name.pressSequentially('e');
+  await name.pressSequentially('l');
+  await expect(name).toHaveValue('rafaell');
+});
+
+async function expectNames(page: Page, text: RegExp): Promise<void> {
+  await expect(page.locator(NAMES)).toHaveText(Array.from({ length: STICKER_COUNT }, () => text));
 }

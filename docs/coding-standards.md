@@ -114,7 +114,9 @@ The extra is the child as a drawing, with the hair and the uniform of the child.
 
 On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen its name, its price, and its box share one line in every item, and the box keeps the same room above and beside it. Where the labels are a band, its words stand in the middle of the height below that line. The band is wider where the order is one column than where the extra stands beside the total.
 
-On a wide screen the card of each amount of stickers shows as many stickers. The drawing has the words of the empty fields, and a narrower screen does not bring it.
+On a wide screen the card of each amount of stickers shows as many stickers. They follow the name and the class while the visitor types, with the words of the empty fields until then. A narrower screen does not bring the drawing.
+
+The name and the class of an order start with capital letters on the labels and in the message, whatever the visitor types. `source/order-words.ts` holds the rules. A capital letter that the visitor typed never becomes small, and a class that could be read in two ways stays as typed. The field itself changes only when the visitor leaves it, so the cursor never jumps.
 
 On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
 

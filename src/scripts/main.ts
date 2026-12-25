@@ -16,12 +16,14 @@ import { startMetrics } from '#scripts/metrics';
 import { startNavigation } from '#scripts/navigation';
 import { startOrderBar } from '#scripts/order-bar';
 import { startOrderLinks } from '#scripts/order-text';
+import { startOrderWords } from '#scripts/order-words';
 import { startOverlays } from '#scripts/overlays';
 import { startLabelPictures } from '#scripts/picture-loading';
 import { startProcess } from '#scripts/process';
 import { startRest } from '#scripts/rest';
 import { returnToPlace } from '#scripts/return';
 import { startReveal } from '#scripts/reveal';
+import { startStickerPiles } from '#scripts/sticker-pile';
 import { startTheme } from '#scripts/theme';
 import { startPageTooltip } from '#scripts/tooltips';
 import { ownerAgeInYears } from '#source/shop';
@@ -62,6 +64,8 @@ function startPage(signal: AbortSignal): void {
     startChoiceCards,
     startChosenTotal,
     startOrderLinks,
+    startOrderWords,
+    startStickerPiles,
     startFloats,
     startFaq,
     startFaqChildren,

@@ -1,14 +1,34 @@
 ---
 import { Picture } from 'astro:assets';
-import sticker from '#assets/sticker-with-words.webp';
+import sticker from '#assets/blank-sticker.webp';
+import { copy } from '#source/copy';
+import { labelNameLines } from '#source/label-name-lines';
 
 type Props = { count: number };
 
 const { count } = Astro.props;
+const letterRatio = 0.72;
+const shape = 'round';
+const sample = {
+  name: copy.text.childNameLabel,
+  schoolClass: copy.text.schoolClassLabel,
+};
+const lines = labelNameLines(
+  shape,
+  sample,
+  ({ length }) => length * letterRatio,
+);
 ---
-<span class="sticker-pile" data-count={count} data-part="sticker-pile">
+<span
+  class="sticker-pile"
+  data-count={count}
+  data-part="sticker-pile"
+  data-private
+  data-sample-class={sample.schoolClass}
+  data-sample-name={sample.name}
+>
   {Array.from({ length: count }, () => (
-    <span class="sticker-pile-place">
+    <span class="sticker-pile-place" data-part="sticker-place">
       <Picture
         alt=""
         class="sticker-pile-picture"
@@ -19,6 +39,19 @@ const { count } = Astro.props;
         src={sticker}
         widths={[76, 152, 240]}
       />
+      <svg
+        aria-hidden="true"
+        class="lettering sticker-pile-words"
+        viewBox="-220 -220 440 440"
+      >
+        <g data-part="sticker-name" data-shape={shape}>
+          {lines.map(({ baseline, left, size, text }) => (
+            <text font-size={size} x={left} y={baseline}>
+              {text}
+            </text>
+          ))}
+        </g>
+      </svg>
     </span>
   ))}
 </span>
@@ -48,6 +81,7 @@ const { count } = Astro.props;
   }
 
   .sticker-pile-place {
+    position: relative;
     width: var(--sticker-size, 3.25rem);
   }
 
@@ -57,6 +91,14 @@ const { count } = Astro.props;
 
   .sticker-pile-place:nth-child(odd) {
     rotate: -7deg;
+  }
+
+  .sticker-pile-words {
+    fill: var(--label-ink);
+    inset: 0;
+    position: absolute;
+    text-anchor: middle;
+    text-rendering: geometricprecision;
   }
 
   .sticker-pile[data-count='2'] {
