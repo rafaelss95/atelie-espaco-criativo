@@ -28,11 +28,7 @@ const order = {
       >
         <BlankLabel />
       </div>
-      <div
-        class="final-call-to-action-section-copy"
-        data-animate="left"
-        data-reveal-item
-      >
+      <div class="final-call-to-action-section-copy" data-reveal-item>
         <SectionHeading
           heading={copy.text.finalCallToActionHeading}
           icon={LabelIcon}
@@ -84,16 +80,15 @@ const order = {
     display: grid;
 
     @media (--screen-45-to-60) {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: var(--space-32);
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       padding: var(--space-32);
     }
 
-    @media (--screen-from-45) {
-      gap: var(--space-32);
-    }
-
     @media (--screen-from-60) {
-      grid-template-columns: minmax(0, 1fr) 24rem;
+      gap: var(--space-68);
+      grid-template-columns: 24rem auto;
+      justify-content: center;
       padding: var(--space-48);
     }
 
@@ -116,16 +111,16 @@ const order = {
 
   .final-call-to-action-section-picture {
     justify-self: center;
-    rotate: 3deg;
     width: 100%;
 
     @media (--screen-from-45) {
       max-width: 24rem;
-      order: 1;
+      rotate: -3deg;
     }
 
     @media (--small-screen) {
       max-width: 12rem;
+      rotate: 3deg;
     }
   }
 
