@@ -80,6 +80,8 @@ On the home page, the labels of the extra stand side by side on every screen, be
 
 The faces of the children on the labels have no mouth. The smile is a picture of its own in `src/assets/label-students/smiles`, and it hides while the child talks, so a new face comes with a new smile.
 
+The labels beside the children are drawn for the sharpest phone, so their words and their school things look as sharp as the children. A change of a label is a new drawing, never an enlarged picture.
+
 The arms and the lower face of the children travel inside the page, from `src/assets/label-students/small`, because each file apart counts in the first load. Keep each one below the size that the build still puts inside the page.
 
 The parts of the extra that move under a finger keep a layer of their own at rest, with `will-change`. Safari repaints the whole card when a layer is born or dies at the tap, and the card flickers.
