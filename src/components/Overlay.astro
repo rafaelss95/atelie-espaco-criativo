@@ -6,9 +6,16 @@ type Properties = {
   isPicture?: boolean;
   note?: string;
   title: string;
+  touchNote?: string;
 };
 
-const { id, isPicture = false, note, title } = Astro.props as Properties;
+const {
+  id,
+  isPicture = false,
+  note,
+  title,
+  touchNote = note,
+} = Astro.props as Properties;
 const noteId = `${id}-note`;
 const titleId = `${id}-title`;
 ---
@@ -28,7 +35,8 @@ const titleId = `${id}-title`;
         </h2>
         {note != null && (
           <p class="overlay-note" id={noteId}>
-            {note}
+            <span class="overlay-note-mouse">{note}</span>
+            <span class="overlay-note-touch">{touchNote}</span>
           </p>
         )}
       </div>
@@ -75,6 +83,18 @@ const titleId = `${id}-title`;
     font-size: var(--font-size-14);
     font-weight: 700;
     line-height: var(--line-height-cozy);
+  }
+
+  .overlay-note-mouse {
+    @media (--touch-from-22) {
+      display: none;
+    }
+  }
+
+  .overlay-note-touch {
+    @media (--beyond-touch-from-22) {
+      display: none;
+    }
   }
 
   .overlay-title {

@@ -93,6 +93,7 @@ export const copy = {
     labelDeskNameHint: 'Preencha o nome no pedido para ver aqui no lugar de "Nome".',
     labelDeskPicture:
       'Mesa com material escolar etiquetado: lápis, canetinha, tesoura, cola, régua, borracha, caderno, livro e pasta',
+    labelDeskTouchHint: 'Toque ou use dois dedos para ampliar.',
     labelDeskWhole: 'Ver tudo',
     labelDeskZoomHint: 'Toque em um item para ampliar.',
     labelExtraAdd: 'Adicionar aluninho',

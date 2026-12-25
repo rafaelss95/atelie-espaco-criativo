@@ -7,6 +7,7 @@ import { settlePage } from '#tests/browser/helpers/motion';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
   desktopViewport,
+  isPhone,
   narrowPhoneViewport,
   phoneViewport,
   sizeName,
@@ -39,12 +40,13 @@ test('the labels wait for the order with the words of its fields', async ({ page
   await expect(desk.locator('[data-part="label-desk-note"]')).toBeHidden();
 });
 
-test('the title of the desk says how to enlarge', async ({ page }) => {
+test('the title of the desk says how to enlarge', async ({ page }, information) => {
   await page.goto(KIT_PATH);
   await openDesk(page);
+  const words = isPhone(information) ? copy.text.labelDeskTouchHint : copy.text.labelDeskZoomHint;
   const dialog = page.getByRole('dialog', { name: copy.text.labelUsesLink });
-  await expect(dialog).toHaveAccessibleDescription(copy.text.labelDeskZoomHint);
-  const hint = await boxOf(dialog.getByText(copy.text.labelDeskZoomHint));
+  await expect(dialog).toHaveAccessibleDescription(words);
+  const hint = await boxOf(dialog.getByText(words).filter({ visible: true }));
   const title = await boxOf(dialog.getByRole('heading', { name: copy.text.labelUsesLink }));
   const frame = await boxOf(dialog.locator('[data-part="label-desk-frame"]'));
   expect(hint.y).toBeGreaterThanOrEqual(title.y + title.height);
