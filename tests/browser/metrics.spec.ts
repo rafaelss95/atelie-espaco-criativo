@@ -179,7 +179,9 @@ test('every event and every recording carries the address of the site', async ({
   await page.locator('[data-part="label-order-link"]').click();
   await expect.poll(() => recorderText(visit)).toContain('whatsapp_clicked');
   await expect
-    .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
+    .poll(() => recorderTextAfterTyping(page, visit), {
+      timeout: RECORDING_TIMEOUT_IN_MILLISECONDS,
+    })
     .toContain(`"$snapshot_data":[{"type":4,"data":{"href":"${METRICS_ADDRESS}${KIT_PATH}"`);
   const sent = recorderText(visit);
   const eventCount = countOf(sent, '"event":"') - countOf(sent, '"event":"$snapshot"');
@@ -311,6 +313,11 @@ async function openKitOnPhone(
 
 function recordedPageCount(visit: MetricsVisit): number {
   return countOf(recorderText(visit), '"event":"$pageview"');
+}
+
+async function recorderTextAfterTyping(page: Page, visit: MetricsVisit): Promise<string> {
+  await page.locator('[name="person-name"]').press('a');
+  return recorderText(visit);
 }
 
 type FooterLines = { delivery: Box; legal: Box; link: Box; tagline: Box };

@@ -34,6 +34,8 @@ The recorder waits for the visitor to accept. It stops when the visitor refuses.
 
 `src/scripts/recorder-client.ts` loads the small build of PostHog and only the parts that the shop uses, which are the page views, the clicks, the heatmaps, and the session replay. Another feature, such as feature flags, error tracking, or the toolbar, does nothing until its extension enters that file.
 
+The recorder holds a recording until the visitor does something after it starts. A test that waits for a recording acts on the page while it waits.
+
 ## Events
 
 | Event              | Sent to | When                       |
