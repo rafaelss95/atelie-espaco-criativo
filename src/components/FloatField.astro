@@ -1,7 +1,7 @@
 ---
-type FloatFieldProperties = { label: string };
+type Props = { label: string };
 
-const { label } = Astro.props as FloatFieldProperties;
+const { label } = Astro.props;
 ---
 <label class="float-field">
   <slot />

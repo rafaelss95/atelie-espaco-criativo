@@ -122,7 +122,7 @@ function childrenOf(page: Page): Locator {
 function farthestHands(children: ReadonlyArray<Element>, duration: number): Promise<HandReach[]> {
   const start = performance.now();
   const reaches = children.map((child) => ({
-    arms: [...child.querySelectorAll('[data-pose="arm"]:not([data-outline])')],
+    arms: [...child.querySelectorAll('[data-pose="arm"][data-drawing="fill"]')],
     left: Infinity,
     right: 0,
   }));
@@ -187,7 +187,9 @@ function highestRises(children: ReadonlyArray<Element>, duration: number): Promi
 }
 
 function partOf(child: Locator, pose: string): Locator {
-  return child.locator(`[data-pose="${pose}"]:not([data-outline], [data-outline] *)`).last();
+  return child
+    .locator(`[data-pose="${pose}"]:not([data-drawing="outline"], [data-drawing="outline"] *)`)
+    .last();
 }
 
 async function startJump(page: Page, viewport: ViewportSize): Promise<Locator> {

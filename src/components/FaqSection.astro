@@ -61,12 +61,14 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
         icon={QuestionIcon}
         label={copy.text.faqNavigationLabel}
       />
-      <FaqChildren />
-      <WhatsAppButton
-        href={whatsappSiteQuestionHref()}
-        label={copy.text.faqAskLabel}
-        partId="faq-whatsapp"
-      />
+      <div class="faq-section-ask">
+        <FaqChildren />
+        <WhatsAppButton
+          href={whatsappSiteQuestionHref()}
+          label={copy.text.faqAskLabel}
+          partId="faq-whatsapp"
+        />
+      </div>
     </div>
     <div class="faq-section-list">
       {questions.map(({ parts, question }, index) => (
@@ -99,6 +101,16 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
   </div>
 </Section>
 <style>
+  .faq-section-ask {
+    --button-font-size: var(--font-size-16);
+    display: grid;
+    gap: var(--space-24);
+
+    @media (--screen-45-to-60) {
+      justify-self: center;
+    }
+  }
+
   .faq-section-item {
     background: var(--item-background, var(--faq-item-background));
     border: 0.0625rem solid var(--color-border);

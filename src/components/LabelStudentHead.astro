@@ -2,33 +2,32 @@
 import type { SchoolChildName } from '#source/school-child-name';
 import LabelStudentLayer from '#components/LabelStudentLayer.astro';
 import LabelStudentMouth from '#components/LabelStudentMouth.astro';
-import { LabelStudentPlace } from '#source/label-student-place';
+import { ChildDrawing } from '#source/child-drawing';
+import { labelStudentLayers } from '#source/label-student-layers';
+import type { LabelStudentPlace } from '#source/label-student-place';
 
-type LabelStudentHeadProperties = {
+type Props = {
   child: SchoolChildName;
-  hasFace: boolean;
-  isOutline: boolean;
+  drawing: ChildDrawing;
   layer: string;
   place: LabelStudentPlace;
 };
 
-const { child, hasFace, isOutline, layer, place } =
-  Astro.props as LabelStudentHeadProperties;
+const { child, drawing, layer, place } = Astro.props;
+const hasFace =
+  drawing === ChildDrawing.FILL && layer === labelStudentLayers[child].front;
 ---
 <span class="label-student-head" data-pose="tilt">
   <span class="label-student-head" data-pose="look">
     <LabelStudentLayer
       child={child}
-      isOutline={isOutline}
+      drawing={drawing}
       layer={layer}
       place={place}
     />
     {hasFace && (
       <>
-        <LabelStudentMouth
-          canTalk={place === LabelStudentPlace.HOME}
-          child={child}
-        />
+        <LabelStudentMouth child={child} place={place} />
         <span class="label-student-head" data-pose="eyes">
           <span
             class="label-student-head-lids"

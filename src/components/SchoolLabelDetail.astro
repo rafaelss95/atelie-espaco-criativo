@@ -12,9 +12,9 @@ import ShowLabelUses from '#components/ShowLabelUses.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
-type Properties = { label: SchoolLabel };
+type Props = { label: SchoolLabel };
 
-const { label } = Astro.props as Properties;
+const { label } = Astro.props;
 const isKit = label.category === SchoolLabelCategory.KIT;
 const isSheet = label.category === SchoolLabelCategory.SHEET;
 const isSplit = isKit || isSheet;

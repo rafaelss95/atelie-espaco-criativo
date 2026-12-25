@@ -1,10 +1,11 @@
 ---
 import Price from '#components/Price.astro';
 import { copy } from '#source/copy';
+import { PriceKind } from '#source/price';
 
-type Properties = { amount: string; isStartingPrice?: boolean; part?: string };
+type Props = { amount: string; isStartingPrice?: boolean; part?: string };
 
-const { amount, isStartingPrice = false, part } = Astro.props as Properties;
+const { amount, isStartingPrice = false, part } = Astro.props;
 ---
 {isStartingPrice ? copy.text.startingPriceLabel : copy.text.priceFromTitle}{' '}
-<Price amount={amount} isStruck part={part} />
+<Price amount={amount} kind={PriceKind.FORMER} part={part} />

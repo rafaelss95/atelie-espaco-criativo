@@ -2,16 +2,18 @@
 import Overlay from '#components/Overlay.astro';
 import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
+import PortraitSource from '#components/PortraitSource.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import WholeLabelPicture from '#components/WholeLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
+import { OverlayVariant } from '#source/overlay';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
-type Properties = { label: SchoolLabel };
+type Props = { label: SchoolLabel };
 
 const overlayId = 'label-picture';
-const { label } = Astro.props as Properties;
+const { label } = Astro.props;
 ---
 <button
   aria-description={copy.text.enlargePictureLabel}
@@ -26,12 +28,20 @@ const { label } = Astro.props as Properties;
 >
   <SchoolLabelPicture
     isFirst
-    isTallOnLargeScreen={label.category === SchoolLabelCategory.KIT}
     label={label}
     sizes="(width > 60rem) 36rem, 100vw"
-  />
+  >
+    {label.category === SchoolLabelCategory.KIT && (
+      <PortraitSource
+        media="(width >= 80rem)"
+        pictureName={label.pictureName}
+        sizes="22rem"
+        widths={[360, 540, 720]}
+      />
+    )}
+  </SchoolLabelPicture>
 </button>
-<Overlay id={overlayId} isPicture title={label.name}>
+<Overlay id={overlayId} title={label.name} variant={OverlayVariant.PICTURE}>
   <div class="enlarge-label-picture-frame" data-part="picture-frame">
     <WholeLabelPicture label={label} />
     <PictureLoading />

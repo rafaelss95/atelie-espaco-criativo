@@ -2,36 +2,25 @@
 import Button from '#components/Button.astro';
 import OrderLabel from '#components/OrderLabel.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import type { ButtonSize } from '#source/button';
 import { ButtonKind } from '#source/button';
 
-type WhatsAppButtonProperties = {
+type Props = {
   href: string;
-  isAttached?: boolean;
-  isCompact?: boolean;
-  isLarge?: boolean;
   label?: string;
   partId?: string;
   shouldShineOnArrival?: boolean;
+  size?: ButtonSize;
 };
 
-const {
-  href,
-  isAttached = false,
-  isCompact = false,
-  isLarge = false,
-  label,
-  partId,
-  shouldShineOnArrival = false,
-} = Astro.props as WhatsAppButtonProperties;
+const { href, label, partId, shouldShineOnArrival = false, size } = Astro.props;
 ---
 <Button
   dataKind={ButtonKind.WHATSAPP}
   dataPart={partId}
   href={href}
-  isAttached={isAttached}
-  isCompact={isCompact}
-  isLarge={isLarge}
   shouldShineOnArrival={shouldShineOnArrival}
+  size={size}
 >
   <span class="whats-app-button-icon">
     <WhatsAppIcon />

@@ -7,13 +7,13 @@ import LabelStudent from '#components/LabelStudent.astro';
 import { LabelStudentPlace } from '#source/label-student-place';
 import { SchoolChildName } from '#source/school-child-name';
 
-type LabelWithStudentProperties = { alt: string; child: SchoolChildName };
+type Props = { alt: string; child: SchoolChildName };
 
 const papers: Record<SchoolChildName, ImageMetadata> = {
   [SchoolChildName.BOY]: boyPaper,
   [SchoolChildName.GIRL]: girlPaper,
 };
-const { alt, child } = Astro.props as LabelWithStudentProperties;
+const { alt, child } = Astro.props;
 ---
 <div
   class="label-with-student"
