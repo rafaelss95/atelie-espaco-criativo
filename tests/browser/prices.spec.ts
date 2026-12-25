@@ -14,9 +14,9 @@ import {
 
 const EDGE_IN_PIXELS = 2;
 const READABLE_CONTRAST = 3;
-const SHEET_PATH = '/etiquetas/cartela-avulsa';
-const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
-const paths = ['/', STICKER_PATH, SHEET_PATH, '/etiquetas/kit-basico'];
+const SHEET_PATH = '/produtos/cartela-avulsa';
+const STICKER_PATH = '/produtos/adesivo-de-vinil';
+const paths = ['/', STICKER_PATH, SHEET_PATH, '/produtos/kit-basico'];
 const startingPricesBySlug = {
   'adesivo-de-vinil': 'A partir de R$ 7,90 por apenas R$ 7,00',
   'cartela-avulsa': 'A partir de R$ 16,50 por apenas R$ 15,00',
@@ -62,7 +62,7 @@ for (const [slug, startingPrice] of Object.entries(startingPricesBySlug)) {
     page,
   }) => {
     await page.setViewportSize(phoneViewport);
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     const price = summaryOf(page).getByText(startingPrice);
     await expect(price).toBeVisible();
     for (const choice of await page.getByRole('main').getByRole('radio').all()) {
@@ -78,7 +78,7 @@ test('the top of every label is equally tall and leaves the price to the total o
   await page.setViewportSize(desktopViewport);
   const heights = new Set<number>();
   for (const { slug } of await activeSchoolLabels()) {
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     const summary = summaryOf(page);
     await expect(summary.locator('[data-amount]').filter({ visible: true }), slug).toHaveCount(0);
     const { height } = await boxOf(summary);
@@ -94,7 +94,7 @@ test('the words about a label end at the right of its name on a wide screen @no-
   for (const { path, words } of [
     { path: STICKER_PATH, words: 'Ideal para garrafas e vasilhas.' },
     {
-      path: '/etiquetas/kit-basico',
+      path: '/produtos/kit-basico',
       words: 'Papel fotográfico gloss Ideal para itens não laváveis',
     },
   ]) {
@@ -116,7 +116,7 @@ test('the former price of every label stands above its total and the words befor
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const { slug } of await activeSchoolLabels()) {
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     const total = page.locator('[data-part="order-total"]');
     const final = await boxOf(total.locator('[data-part="chosen-total"]'));
     const reduction = await boxOf(total.locator('[data-part="order-total-reduction"]'));
@@ -149,7 +149,7 @@ for (const viewport of [laptopViewport, phoneViewport]) {
   }) => {
     await page.setViewportSize(viewport);
     for (const { slug } of await activeSchoolLabels()) {
-      await page.goto(`/etiquetas/${slug}`);
+      await page.goto(`/produtos/${slug}`);
       await expect(summaryOf(page).locator('[data-amount="former"]'), slug).toBeVisible();
       const total = page.locator('[data-part="order-total"]');
       await expect(total.locator('[data-part="order-total-reduction"]'), slug).toBeHidden();
@@ -163,7 +163,7 @@ test('the words of a reduction keep to the line of the reduced price on a narrow
 }) => {
   await page.setViewportSize(narrowPhoneViewport);
   for (const { slug } of await activeSchoolLabels()) {
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     const summary = summaryOf(page);
     const final = await boxOf(summary.locator('[data-amount="final"]'));
     const reduction = await boxOf(summary.getByText(copy.text.priceForOnlyWords));

@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import {
   gripOf,
   isAlmostWhole,
+  meetsDesk,
   pinchedView,
   resizedView,
   viewAround,
@@ -80,6 +81,32 @@ test('fingers that close stop at the whole picture', () => {
   expect(view.zoom).toBe(1);
   expect(isAlmostWhole(view)).toBe(true);
   expect(isAlmostWhole(near)).toBe(false);
+});
+
+test('fingers that close at the foot of the picture end at its top', () => {
+  const foot = { left: 0, top: size.shownHeight - size.height * GROWTH, zoom: GROWTH };
+  const grip = gripOf([
+    { left: 0, top: 300 },
+    { left: 400, top: 300 },
+  ]);
+  const closed = gripOf([
+    { left: 150, top: 300 },
+    { left: 250, top: 300 },
+  ]);
+  expect(viewInside(foot, size)).toEqual(foot);
+  expect(pinchedView({ grip, view: foot }, closed, size)).toEqual(wholeView);
+});
+
+test('fingers meet the desk when one is on it or it is between them', () => {
+  const above = { left: 200, top: -40 };
+  const below = { left: 100, top: 500 };
+  const inside = { left: 200, top: 100 };
+  const lower = { left: 300, top: 600 };
+  expect(meetsDesk([inside], size)).toBe(true);
+  expect(meetsDesk([below, inside], size)).toBe(true);
+  expect(meetsDesk([above, below], size)).toBe(true);
+  expect(meetsDesk([below], size)).toBe(false);
+  expect(meetsDesk([below, lower], size)).toBe(false);
 });
 
 test('a view keeps its place when the picture grows', () => {

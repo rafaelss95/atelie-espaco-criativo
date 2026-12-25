@@ -41,7 +41,7 @@ for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
   test(`every label on the desk of ${slug} takes the name and the class of the order @safari`, async ({
     page,
   }) => {
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     await fillOrder(page, { name: 'Ana Clara', schoolClass: '2º B' });
     const desk = await openDesk(page);
     await expectLabels(desk, LABEL_COUNT, /^Ana ?Clara2º B$/u);

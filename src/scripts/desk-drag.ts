@@ -3,8 +3,8 @@ import type { Grip, Hold } from '#source/desk-view';
 const DRAG_START_IN_PIXELS = 6;
 
 export class DeskDrag {
+  private hasMoved = false;
   private hold: Hold | null = null;
-  private isMoving = false;
   private readonly zoom: MovedZoom;
 
   public constructor(zoom: MovedZoom) {
@@ -15,17 +15,24 @@ export class DeskDrag {
     if (this.hold == null || (grip.distance === 0 && this.isResting(this.hold, grip))) {
       return false;
     }
-    if (!this.isMoving) {
-      this.isMoving = true;
+    if (!this.hasMoved) {
+      this.hasMoved = true;
       this.take(grip);
     }
     this.zoom.move(this.hold, grip);
     return true;
   }
 
+  public isMoving(): boolean {
+    return this.hasMoved;
+  }
+
   public release(): void {
+    if (this.hold == null) {
+      return;
+    }
     this.hold = null;
-    this.isMoving = false;
+    this.hasMoved = false;
     this.zoom.settle();
   }
 
@@ -41,7 +48,7 @@ export class DeskDrag {
 
   private isResting({ grip }: Hold, { left, top }: Grip): boolean {
     const distance = Math.hypot(left - grip.left, top - grip.top);
-    return this.zoom.isWhole() || (!this.isMoving && distance < DRAG_START_IN_PIXELS);
+    return this.zoom.isWhole() || (!this.hasMoved && distance < DRAG_START_IN_PIXELS);
   }
 }
 

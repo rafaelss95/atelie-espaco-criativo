@@ -23,7 +23,7 @@ for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {
   }) => {
     await page.setViewportSize(viewport);
     for (const slug of slugs) {
-      await page.goto(`/etiquetas/${slug}`);
+      await page.goto(`/produtos/${slug}`);
       await expectAttached(page, FORM);
     }
   });
@@ -34,7 +34,7 @@ test('the order button follows the edges of its card below the total on a wide s
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of slugs) {
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     await expectAttached(page, TOTAL);
   }
 });
@@ -44,7 +44,7 @@ test('the extra beside the order button touches it and ends on its line @no-tabl
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of ['kit-basico', 'cartela-avulsa']) {
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     const extra = page.locator(EXTRA);
     const order = await boxOf(page.locator(ORDER));
     for (const part of [extra, extra.getByRole('img')]) {
@@ -58,7 +58,7 @@ test('the extra beside the order button touches it and ends on its line @no-tabl
 
 test('the extra above the order button shares its sides @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
-  await page.goto('/etiquetas/chaveiro');
+  await page.goto('/produtos/chaveiro');
   const extra = page.locator(EXTRA);
   const box = await boxOf(extra);
   const order = await boxOf(page.locator(ORDER));
@@ -71,7 +71,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/etiquetas/kit-basico');
+    await page.goto('/produtos/kit-basico');
     const total = page.locator(TOTAL);
     await expect(total).toContainText(copy.text.orderTotalNote);
     const order = await boxOf(page.locator(ORDER));
@@ -83,7 +83,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {
 
 test('a press on the order button changes its color and keeps its edges', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/etiquetas/kit-basico');
+  await page.goto('/produtos/kit-basico');
   const order = page.locator(ORDER);
   await order.scrollIntoViewIfNeeded();
   const colorAtRest = await styleOf(order, 'background-color');
@@ -94,7 +94,7 @@ test('a press on the order button changes its color and keeps its edges', async 
 });
 
 test('the focus ring of the order button stays inside the card', async ({ page }) => {
-  await page.goto('/etiquetas/kit-basico');
+  await page.goto('/produtos/kit-basico');
   const order = page.locator(ORDER);
   await page.locator('[name="label-extra"]').focus();
   await page.keyboard.press('Tab');

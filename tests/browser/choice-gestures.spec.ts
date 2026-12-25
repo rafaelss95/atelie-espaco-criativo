@@ -5,7 +5,7 @@ import { settle } from '#tests/browser/helpers/motion';
 
 const CHOSEN = 'matrix(1, 0, 0, 1, 0, 0)';
 const MARK = '[data-part="choice-mark"]';
-const SHEET_PATH = '/etiquetas/cartela-avulsa';
+const SHEET_PATH = '/produtos/cartela-avulsa';
 const gestures = [
   { from: '8 etiquetas', motion: 'choice-face-skip', part: MARK, to: '40 etiquetas' },
   { from: '8 etiquetas', motion: 'choice-face-jump', part: MARK, to: '20 etiquetas' },

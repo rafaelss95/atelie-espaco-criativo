@@ -13,7 +13,7 @@ import {
 
 const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
-const SHEET_PATH = '/etiquetas/cartela-avulsa';
+const SHEET_PATH = '/produtos/cartela-avulsa';
 const phoneViewports = [narrowPhoneViewport, smallPhoneViewport, phoneViewport, largePhoneViewport];
 const facesBySlug = {
   'cartela-avulsa-mista': ['P 8 etiquetas 2x5 cm', 'M 6 etiquetas 3x5 cm', 'G 4 etiquetas 6x8 cm'],
@@ -58,7 +58,7 @@ for (const viewport of phoneViewports) {
   }) => {
     await page.setViewportSize(viewport);
     for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
-      await page.goto(`/etiquetas/${slug}`);
+      await page.goto(`/produtos/${slug}`);
       await settlePage(page);
       for (const cards of await page.locator('[data-part="choice-cards"]').all()) {
         const uses = await lineCounts(cards.locator('[data-part="choice-use"]'));
@@ -106,7 +106,7 @@ test('the sheets leave the description out of the top', async ({ page }) => {
   const description = page.locator('[data-part="label-description"]');
   await page.goto(SHEET_PATH);
   await expect(description).toHaveCount(0);
-  await page.goto('/etiquetas/adesivo-de-vinil');
+  await page.goto('/produtos/adesivo-de-vinil');
   await expect(description).toBeVisible();
 });
 
@@ -138,7 +138,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
       'kit-basico',
       'adesivo-de-vinil',
     ]) {
-      await page.goto(`/etiquetas/${slug}`);
+      await page.goto(`/produtos/${slug}`);
       await settlePage(page);
       for (const cards of await page.locator('[data-part="choice-cards"]').all()) {
         const title = await boxOf(
@@ -156,7 +156,7 @@ test('the mixed sheet and the kits show the cards of the loose sheet with nothin
   page,
 }) => {
   for (const [slug, faces] of Object.entries(facesBySlug)) {
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     const facts = page.locator('[data-part="school-label-facts"]');
     await expect(facts.getByRole('listitem').locator('[data-part="choice-face"]')).toContainText(
       faces,

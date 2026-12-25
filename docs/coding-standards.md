@@ -24,7 +24,7 @@ Do not keep draft experiments in the repository.
 
 The Worker sends every page address that does not exist to the home page. The API and the files keep answering `404`.
 
-Each school label has its own address under `/etiquetas`. Its text, price, and options come from the `school_labels` table. An extra that adds to the price of any label comes from `school_label_extras`. The build reads the migrations, so a change of a label is a new migration and a new publication.
+Each school label has its own address under `/produtos`. The Worker sends its former address, under `/etiquetas`, to the new one. Its text, price, and options come from the `school_labels` table. An extra that adds to the price of any label comes from `school_label_extras`. The build reads the migrations, so a change of a label is a new migration and a new publication.
 
 Serve `public/favicon.ico`.
 
@@ -39,6 +39,8 @@ The label at the end of the home page has live words on the paper, and the capyb
 The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the place of each joint in the pixels of the drawing. A new drawing of a part needs a new joint there and the same place in the `Capybara` component. The small parts travel inside the page, from `src/assets/capybara/small`. With reduced motion the capybara rests beside a whole name.
 
 A touch on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the enlarged picture too. The button of the whole desk stands beside the sizes, never over the picture.
+
+Two fingers count for the desk when one is on the picture or when the picture is between them, because a thumb often rests on a button. When they close, the picture ends in its place before they leave the screen, and the button of the whole desk stays chosen.
 
 The desk keeps one height with any order and never scrolls, with one text at a time below the picture. A low screen hides the foot of the picture, below its labels.
 
