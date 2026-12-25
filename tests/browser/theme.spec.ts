@@ -4,7 +4,7 @@ import { settlePage } from '#tests/browser/helpers/motion';
 const LOOKS_OF_A_CHANGE = 2;
 const WATCH_IN_MILLISECONDS = 500;
 
-for (const path of ['/', '/produtos/kit-basico']) {
+for (const path of ['/', '/catalogo/kit-basico']) {
   test(`every color changes at once with the theme on ${path}`, async ({ page }) => {
     await page.goto(path);
     const themeSwitch = page.getByRole('switch');

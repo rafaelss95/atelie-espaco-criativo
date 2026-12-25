@@ -11,7 +11,7 @@
       "kilobyteBudgets": { "image": 250, "script": 60, "total": 450 },
       "maximumRequestCount": 40,
       "name": "basic-kit",
-      "path": "/produtos/kit-basico"
+      "path": "/catalogo/kit-basico"
     },
     {
       "kilobyteBudgets": { "image": 60, "script": 60, "total": 200 },

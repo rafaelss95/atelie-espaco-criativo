@@ -28,13 +28,13 @@ const THING_LINES = 2;
 const desks = [
   {
     names: [copy.text.labelDeskWhole, copy.text.labelDeskBottle, copy.text.labelDeskContainers],
-    path: '/produtos/adesivo-de-vinil',
+    path: '/catalogo/adesivo-de-vinil',
     places: stickerPlaces,
     things: labelDeskSticker(MEASURE),
   },
   {
     names: [copy.text.labelDeskWhole, copy.text.labelDeskBackpack, copy.text.labelDeskPencilCase],
-    path: '/produtos/chaveiro',
+    path: '/catalogo/chaveiro',
     places: keychainPlaces,
     things: labelDeskKeychain(MEASURE),
   },
