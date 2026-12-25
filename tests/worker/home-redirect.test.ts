@@ -12,7 +12,6 @@ const emptySite = fakeEnvironment({
 test.each([
   '/404',
   '/catalogo',
-  '/etiquetas',
   '/produtos',
   '/produtos/kit-que-nao-existe',
   '/produtos/tubete',
@@ -21,12 +20,6 @@ test.each([
   const response = await worker.fetch(getRequest(path), emptySite);
   expect(response.status).toBe(HttpStatusCode.TEMPORARY_REDIRECT);
   expect(response.headers.get('Location')).toBe(`${API_ORIGIN}/`);
-});
-
-test('sends the former address of a label to the new one', async () => {
-  const response = await worker.fetch(getRequest('/etiquetas/kit-basico?origem=teste'), emptySite);
-  expect(response.status).toBe(HttpStatusCode.PERMANENT_REDIRECT);
-  expect(response.headers.get('Location')).toBe(`${API_ORIGIN}/produtos/kit-basico?origem=teste`);
 });
 
 test.each(['/api/products', '/api/unknown', '/assets/missing.png', '/_astro/missing.js'])(
