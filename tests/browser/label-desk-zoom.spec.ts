@@ -1,10 +1,10 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { deskLabels } from '#source/desk-labels';
+import { schoolLabelPlaces } from '#source/desk-labels';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import { slideFingers } from '#tests/browser/helpers/fingers';
-import { KIT_PATH, openDesk } from '#tests/browser/helpers/label-desk';
+import { expectNearMarks, KIT_PATH, openDesk } from '#tests/browser/helpers/label-desk';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
@@ -27,27 +27,9 @@ for (const viewport of [desktopViewport, phoneViewport]) {
     await page.goto(KIT_PATH);
     const desk = await openDesk(page);
     await settlePage(page);
-    const frame = await boxOf(desk.locator('[data-part="label-desk-frame"]'));
     const picture = desk.getByRole('img');
     const whole = await boxOf(picture);
-    for (const mark of marks) {
-      const size = desk.locator(`[data-part="label-desk-size"][data-mark="${mark}"]`);
-      await size.click();
-      await settlePage(page);
-      await expect(size).toHaveAttribute('aria-pressed', 'true');
-      await expect(desk.locator('[aria-pressed="true"]')).toHaveCount(1);
-      const { width } = await boxOf(picture);
-      expect(width).toBeGreaterThan(whole.width * SMALLEST_GROWTH);
-      for (const label of await desk
-        .locator(`[data-part="label-desk-name"][data-mark="${mark}"]`)
-        .all()) {
-        const box = await boxOf(label);
-        expect(box.x).toBeGreaterThanOrEqual(frame.x);
-        expect(box.x + box.width).toBeLessThanOrEqual(frame.x + frame.width);
-        expect(box.y).toBeGreaterThanOrEqual(frame.y);
-        expect(box.y + box.height).toBeLessThanOrEqual(frame.y + frame.height);
-      }
-    }
+    await expectNearMarks(page, desk, marks);
     await wholeButton(desk).click();
     await settlePage(page);
     await expectWholeDesk(desk);
@@ -71,7 +53,7 @@ test('the chosen thing stays near when the phone turns @no-tablet', async ({ pag
   const desk = await openDesk(page);
   await settlePage(page);
   const frame = desk.locator('[data-part="label-desk-frame"]');
-  for (const [index, { thing: name }] of deskLabels.entries()) {
+  for (const [index, { thing: name }] of schoolLabelPlaces.entries()) {
     await clickCenter(page, desk.locator('[data-part="label-desk-name"]').nth(index));
     await expect(desk.locator('[data-near]')).toHaveAttribute('data-thing', name);
     for (const viewport of [sidewaysPhoneViewport, phoneViewport]) {
@@ -113,7 +95,7 @@ test('a touch on a thing brings it near, and a second touch goes back', async ({
   await settlePage(page);
   const frame = await boxOf(desk.locator('[data-part="label-desk-frame"]'));
   const pressed = desk.locator('[aria-pressed="true"]');
-  for (const [index, { mark, thing: name }] of deskLabels.entries()) {
+  for (const [index, { mark, thing: name }] of schoolLabelPlaces.entries()) {
     const thing = desk.locator(`[data-thing="${name}"]`);
     const label = desk.locator('[data-part="label-desk-name"]').nth(index);
     const { width } = await boxOf(thing);

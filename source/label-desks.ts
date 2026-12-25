@@ -1,0 +1,73 @@
+import type { ImageMetadata } from 'astro';
+import keychainPicture from '#assets/label-desk-keychain.webp';
+import stickerPicture from '#assets/label-desk-sticker.webp';
+import schoolPicture from '#assets/label-desk.webp';
+import { copy, labelDeskKeychain, labelDeskSticker } from '#source/copy';
+import { keychainPlaces, schoolLabelPlaces, stickerPlaces } from '#source/desk-labels';
+import { labelSizes } from '#source/label-sizes';
+import { SchoolLabelCategory } from '#source/school-label-category';
+
+const MEASURE = '4x4 cm';
+const keychainDesk: LabelDesk = {
+  hasSizes: false,
+  labels: keychainPlaces,
+  picture: keychainPicture,
+  pictureAlt: copy.text.labelDeskKeychainPicture,
+  views: [
+    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThings },
+    { mark: 'backpack', name: copy.text.labelDeskBackpack, things: labelDeskKeychain(MEASURE) },
+    {
+      mark: 'pencil-case',
+      name: copy.text.labelDeskPencilCase,
+      things: labelDeskKeychain(MEASURE),
+    },
+  ],
+};
+const schoolDesk: LabelDesk = {
+  hasSizes: true,
+  labels: schoolLabelPlaces,
+  picture: schoolPicture,
+  pictureAlt: copy.text.labelDeskPicture,
+  views: [
+    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThingsInSizes },
+    ...labelSizes.map(({ mark, measure, things }) => ({ mark, name: measure, things })),
+  ],
+};
+const stickerDesk: LabelDesk = {
+  hasSizes: false,
+  labels: stickerPlaces,
+  picture: stickerPicture,
+  pictureAlt: copy.text.labelDeskStickerPicture,
+  views: [
+    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThings },
+    { mark: 'bottle', name: copy.text.labelDeskBottle, things: labelDeskSticker(MEASURE) },
+    { mark: 'container', name: copy.text.labelDeskContainers, things: labelDeskSticker(MEASURE) },
+  ],
+};
+export const labelDesks: Readonly<Record<SchoolLabelCategory, LabelDesk>> = {
+  [SchoolLabelCategory.KEYCHAIN]: keychainDesk,
+  [SchoolLabelCategory.KIT]: schoolDesk,
+  [SchoolLabelCategory.SHEET]: schoolDesk,
+  [SchoolLabelCategory.STICKER]: stickerDesk,
+};
+
+type DeskLabel = {
+  mark: string;
+  matrix: string;
+  place: string;
+  reach: DeskReach;
+  shape?: string;
+  thing: string;
+};
+
+type DeskReach = { height: number; width: number };
+
+export type LabelDesk = {
+  hasSizes: boolean;
+  labels: ReadonlyArray<DeskLabel>;
+  picture: ImageMetadata;
+  pictureAlt: string;
+  views: ReadonlyArray<LabelDeskView>;
+};
+
+export type LabelDeskView = { mark: string; name: string; things: string };

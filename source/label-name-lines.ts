@@ -6,7 +6,7 @@ const LINE_STEP_RATIO = 1.02;
 const SMALLEST_CLASS_RATIO = 0.6;
 const brokenName = { classDrop: 0.24, classShare: 0.72, freeShare: 0.5, lift: 0.16 };
 const wholeName = { classDrop: 0, classShare: 0.62, freeShare: 0.35, lift: 0 };
-const areaByMark = new Map<string, NameArea>([
+const areaByShape = new Map<string, NameArea>([
   [
     'G',
     {
@@ -54,14 +54,46 @@ const areaByMark = new Map<string, NameArea>([
       room: 320,
     },
   ],
+  [
+    'round',
+    {
+      breaks: [
+        { lineCount: 1, size: 110 },
+        { lineCount: 2, size: 76 },
+        { lineCount: 3, size: 50 },
+      ],
+      classSize: 54,
+      classTop: 22,
+      left: 0,
+      nameSize: 60,
+      nameTop: -56,
+      room: 300,
+    },
+  ],
+  [
+    'square',
+    {
+      breaks: [
+        { lineCount: 1, size: 110 },
+        { lineCount: 2, size: 82 },
+        { lineCount: 3, size: 58 },
+      ],
+      classSize: 54,
+      classTop: 28,
+      left: 0,
+      nameSize: 60,
+      nameTop: -56,
+      room: 350,
+    },
+  ],
 ]);
 
 export function labelNameLines(
-  mark: string,
+  shape: string,
   { name, schoolClass }: LabelText,
   widthOf: WidthOf,
 ): ReadonlyArray<LabelLine> {
-  const area = areaByMark.get(mark);
+  const area = areaByShape.get(shape);
   if (area == null) {
     return [];
   }

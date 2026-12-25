@@ -2,15 +2,17 @@ import { expect, test } from 'vitest';
 import { labelNameLines } from '#source/label-name-lines';
 
 const HALF = 0.5;
+const CAPITAL_RATIO = 0.73;
 const LARGE_ROOM = 470;
 const LARGEST_NAME_LINE_COUNT = 3;
 const SMALL_NAME_LINE_COUNT = 2;
+const ROUND_LABEL_EDGE = 188;
 const LONG_NAME = 'Maria Eduarda Vasconcelos de Albuquerque';
 const marks = ['G', 'M', 'P'];
 
 test('a short name takes one line above its class', () => {
-  for (const mark of marks) {
-    const lines = labelNameLines(mark, { name: 'Ana', schoolClass: '2º B' }, widthOf);
+  for (const shape of [...marks, 'round', 'square']) {
+    const lines = labelNameLines(shape, { name: 'Ana', schoolClass: '2º B' }, widthOf);
     expect(lines.map(({ text }) => text)).toEqual(['Ana', '2º B']);
     const [nameSize, classSize] = lines.map(({ size }) => size);
     expect(nameSize).toBeGreaterThan(Number(classSize));
@@ -39,6 +41,17 @@ test('no line leaves the room of its label', () => {
   }
 });
 
+test('a long name and its class stay inside a round label', () => {
+  const lines = labelNameLines('round', { name: LONG_NAME, schoolClass: LONG_NAME }, widthOf);
+  expect(lines).toHaveLength(LARGEST_NAME_LINE_COUNT + 1);
+  for (const { baseline, size, text } of lines) {
+    const halfWidth = widthOf(text) * size * HALF;
+    for (const edge of [baseline, baseline - size * CAPITAL_RATIO]) {
+      expect(Math.hypot(halfWidth, edge)).toBeLessThan(ROUND_LABEL_EDGE);
+    }
+  }
+});
+
 test('a name with no class goes down to the middle of the label', () => {
   for (const name of ['Ana', LONG_NAME]) {
     const [alone, together] = ['', 'Jardim'].map((schoolClass) => {
@@ -49,7 +62,7 @@ test('a name with no class goes down to the middle of the label', () => {
   }
 });
 
-test('an unknown size has no lines', () => {
+test('an unknown shape has no lines', () => {
   expect(labelNameLines('X', { name: 'Ana', schoolClass: '' }, widthOf)).toEqual([]);
 });
 

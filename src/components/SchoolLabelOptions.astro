@@ -41,7 +41,9 @@ const fieldsets = label.options.map(({ choices, kind }) => ({
       name={`label-${kind}`}
       options={options}
     >
-      {kind === SchoolLabelOptionKind.SIZE && <ShowLabelUses />}
+      {kind === SchoolLabelOptionKind.SIZE && (
+        <ShowLabelUses category={label.category} />
+      )}
     </ChoiceFieldset>
   ))}
 </div>

@@ -1,4 +1,3 @@
-import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelDeskNote } from '#source/copy';
 import {
@@ -8,8 +7,17 @@ import {
   horizontalOverflow,
   overlaps,
 } from '#tests/browser/helpers/boxes';
-import { holdPictures } from '#tests/browser/helpers/hold-pictures';
-import { fillOrder, KIT_PATH, openDesk } from '#tests/browser/helpers/label-desk';
+import {
+  crowdedOrder,
+  deskViewports,
+  expectLabels,
+  expectOneHeight,
+  expectSteadyLoading,
+  fillOrder,
+  hiddenRoom,
+  KIT_PATH,
+  openDesk,
+} from '#tests/browser/helpers/label-desk';
 import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
@@ -23,15 +31,9 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const CENTER_TOLERANCE_IN_PIXELS = 3;
-const crowdedOrder = {
-  name: 'Maria Eduarda Vasconcelos de Albuquerque',
-  schoolClass: 'Educação Infantil Integral Tarde Turma B',
-  theme: 'Superheróis e princesas da floresta encantada com coalas',
-};
+const LABEL_COUNT = 9;
 const marks = ['P', 'M', 'G'];
 const middleThings = ['marker', 'glue', 'book'];
-const shortOrder = { name: 'Ana', schoolClass: '2º B', theme: 'Sereia' };
-const widestNoteOrder = { name: 'Ana', schoolClass: '2º B', theme: 'Patrulha Canina' };
 const SMALLEST_PIN_IN_PIXELS = 25;
 const THING_LINES = 2;
 
@@ -42,7 +44,7 @@ for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
     await page.goto(`/etiquetas/${slug}`);
     await fillOrder(page, { name: 'Ana Clara', schoolClass: '2º B' });
     const desk = await openDesk(page);
-    await expectLabels(desk, /^Ana ?Clara2º B$/u);
+    await expectLabels(desk, LABEL_COUNT, /^Ana ?Clara2º B$/u);
     await expect(desk.locator('[data-part="label-desk-name-hint"]')).toBeHidden();
   });
 }
@@ -50,7 +52,7 @@ for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
 test('the labels wait for the order with the words of its fields', async ({ page }) => {
   await page.goto(KIT_PATH);
   const desk = await openDesk(page);
-  await expectLabels(desk, /^NomeTurma$/u);
+  await expectLabels(desk, LABEL_COUNT, /^NomeTurma$/u);
   await expect(desk.getByText(copy.text.labelDeskNameHint)).toBeVisible();
   await expect(desk.locator('[data-part="label-desk-note"]')).toBeHidden();
 });
@@ -84,52 +86,12 @@ test('the desk reads in the order of its sizes', async ({ page }) => {
   expect(Number(medium?.y)).toBeLessThan(Number(large?.y));
 });
 
-for (const viewport of [
-  desktopViewport,
-  { height: 771, width: 440 },
-  { height: 664, width: 390 },
-  { height: 660, width: 440 },
-  { height: 640, width: 360 },
-  { height: 553, width: 375 },
-  { height: 568, width: 320 },
-  { height: 342, width: 750 },
-  { height: 331, width: 667 },
-  { height: 335, width: 640 },
-  { height: 341, width: 667 },
-  { height: 304, width: 640 },
-  { height: 600, width: 712 },
-  { height: 667, width: 640 },
-]) {
+for (const viewport of deskViewports) {
   test(`the desk keeps one height without scrolling on a screen of ${sizeName(viewport)} @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto(KIT_PATH);
-    const desk = await openDesk(page);
-    const dialog = page.getByRole('dialog');
-    await settlePage(page);
-    const { height } = await boxOf(dialog);
-    expect(await dialog.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
-    for (const order of [shortOrder, widestNoteOrder, crowdedOrder]) {
-      await page.keyboard.press('Escape');
-      await expect(desk).toBeHidden();
-      await fillOrder(page, order);
-      await openDesk(page);
-      await expect(desk.getByText(labelDeskNote(order.theme))).toBeVisible();
-      await settlePage(page);
-      const filled = await boxOf(dialog);
-      expect(filled.height).toBeCloseTo(height);
-      expect(await dialog.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
-    }
-    const note = await boxOf(desk.locator('[data-part="picture-note"]'));
-    for (const label of await desk.locator('[data-part="label-desk-name"]').all()) {
-      expect(overlaps(await boxOf(label), note)).toBe(false);
-    }
-    for (const size of await desk.locator('[data-part="label-desk-size"]').all()) {
-      const button = await boxOf(size);
-      const measure = await boxOf(size.locator('strong'));
-      expect(measure.x + measure.width).toBeLessThan(button.x + button.width);
-    }
+    await expectOneHeight(page, KIT_PATH);
   });
 }
 
@@ -192,18 +154,7 @@ for (const viewport of [desktopViewport, phoneViewport, sidewaysPhoneViewport]) 
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto(KIT_PATH);
-    const allow = await holdPictures(page);
-    const desk = await openDesk(page);
-    const dialog = page.getByRole('dialog');
-    const words = desk.getByText(copy.text.pictureLoading);
-    await expect(words).toBeVisible();
-    await settlePage(page);
-    const waiting = await boxOf(dialog);
-    allow();
-    await expect(words).toBeHidden();
-    await settlePage(page);
-    expect(await boxOf(dialog)).toStrictEqual(waiting);
+    await expectSteadyLoading(page, KIT_PATH);
   });
 }
 
@@ -211,13 +162,13 @@ test('the desk follows the order each time it opens', async ({ page }) => {
   await page.goto(KIT_PATH);
   await fillOrder(page, { name: 'Ana', schoolClass: '', theme: 'Sereia' });
   const desk = await openDesk(page);
-  await expectLabels(desk, /^Ana$/u);
+  await expectLabels(desk, LABEL_COUNT, /^Ana$/u);
   await expect(desk.getByText(labelDeskNote('Sereia'))).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(desk).toBeHidden();
   await fillOrder(page, { name: '', schoolClass: 'Jardim', theme: '' });
   await openDesk(page);
-  await expectLabels(desk, /^NomeJardim$/u);
+  await expectLabels(desk, LABEL_COUNT, /^NomeJardim$/u);
   await expect(desk.getByText(copy.text.labelDeskNameHint)).toBeVisible();
   await expect(desk.locator('[data-part="label-desk-note"]')).toBeHidden();
 });
@@ -226,7 +177,7 @@ test('a name with marks of a page stays a text', async ({ page }) => {
   await page.goto(KIT_PATH);
   await fillOrder(page, { name: '<b>Ana</b>', schoolClass: '' });
   const desk = await openDesk(page);
-  await expectLabels(desk, /^<b>Ana<\/b>$/u);
+  await expectLabels(desk, LABEL_COUNT, /^<b>Ana<\/b>$/u);
 });
 
 for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
@@ -240,7 +191,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
     await settlePage(page);
     const overlay = page.getByRole('dialog');
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-    expect(await overlay.evaluate(hiddenRoom)).toBeLessThanOrEqual(0);
+    expect(await hiddenRoom(overlay)).toBeLessThanOrEqual(0);
     const picture = await boxOf(desk.getByRole('img'));
     for (const label of await desk.locator('[data-part="label-desk-name"]').all()) {
       const { width } = await boxOf(label);
@@ -259,16 +210,4 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
     await settlePage(page);
     await expectNoteInCorner(desk.locator('[data-part="picture-note"]'));
   });
-}
-
-async function expectLabels(desk: Locator, text: RegExp): Promise<void> {
-  const labels = desk.locator('[data-part="label-desk-name"]');
-  await expect(labels).toHaveText(Array.from({ length: 9 }, () => text));
-}
-
-function hiddenRoom(overlay: Element): number {
-  return Math.max(
-    overlay.scrollHeight - overlay.clientHeight,
-    overlay.scrollWidth - overlay.clientWidth,
-  );
 }
