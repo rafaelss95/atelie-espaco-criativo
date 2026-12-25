@@ -130,6 +130,20 @@ test('the former price of every label stands above its total and the words befor
   }
 });
 
+test('the words of the delivery stand beside the name of the total, away from the words of the price @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(SHEET_PATH);
+  const total = page.locator('[data-part="order-total"]');
+  const name = await boxOf(total.getByText(copy.text.orderTotalLabel, { exact: true }));
+  const note = await boxOf(total.getByText(copy.text.orderTotalNote));
+  const words = await boxOf(total.getByText(copy.text.priceForOnlyWords));
+  expect(note.x).toBeGreaterThan(name.x + name.width);
+  expect(note.y).toBeLessThan(name.y + name.height);
+  expect(note.y + note.height).toBeLessThanOrEqual(words.y);
+});
+
 test('the former price of the total follows the choice and the extra @no-tablet', async ({
   page,
 }) => {

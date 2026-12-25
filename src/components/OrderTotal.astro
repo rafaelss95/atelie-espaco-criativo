@@ -39,9 +39,10 @@ const { amount, originalAmount } = Astro.props as Properties;
     column-gap: var(--space-12);
     display: grid;
     flex-grow: 1;
-    grid-template:
-      var(--total-areas, 'name final' auto 'note final' auto)
-      / minmax(0, 1fr) auto;
+    grid-template: var(
+      --total-areas,
+      'name final' auto 'note final' auto / minmax(0, 1fr) auto
+    );
 
     @media (--screen-from-60) {
       padding: var(--space-8) var(--card-room);
@@ -101,7 +102,8 @@ const { amount, originalAmount } = Astro.props as Properties;
   .order-total[data-reduced] {
     @media (--large-screen) {
       --total-alignment: baseline;
-      --total-areas: 'name former' auto 'note final' auto;
+      --total-areas: 'name note former' auto '. final final' auto / auto
+        minmax(0, 1fr) auto;
     }
   }
 </style>
