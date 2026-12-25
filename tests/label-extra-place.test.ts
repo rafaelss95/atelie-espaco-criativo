@@ -5,7 +5,7 @@ import { activeSchoolLabels } from '#source/school-labels';
 test('the extra takes the room that the choices of each item leave', async () => {
   const labels = await activeSchoolLabels();
   const places = Object.fromEntries(labels.map((label) => [label.slug, labelExtraPlace(label)]));
-  expect(places).toEqual({
+  expect(places).toStrictEqual({
     'adesivo-de-vinil': LabelExtraPlace.BELOW_CHOICES,
     'cartela-avulsa': LabelExtraPlace.BESIDE_TOTAL,
     'cartela-avulsa-mista': LabelExtraPlace.BESIDE_TOTAL,

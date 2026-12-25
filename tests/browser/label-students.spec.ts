@@ -162,7 +162,7 @@ function childrenOf(page: Page): Locator {
 }
 
 function edgeAt(share: number, box?: Box): number {
-  return box == null ? NaN : box.x + box.width * share;
+  return box == null ? Number.NaN : box.x + box.width * share;
 }
 
 function farthestHands(children: ReadonlyArray<Element>, duration: number): Promise<HandReach[]> {
