@@ -46,6 +46,8 @@ The desk keeps one height with any order and never scrolls, with one text at a t
 
 A dialog with a picture keeps its place while the picture loads. `PictureLoading` writes on a label until then.
 
+The photo of an item has the same drawing on its page and on its card, where it is small and has no words. The page brings the drawing behind the photo, so it shows before the scripts arrive and a ready photo covers it. It waits a moment to appear, so a photo that is already on the phone never blinks. Off the screen it rests.
+
 An enlarged picture fills a phone held upright. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
 
 The squares behind the pages belong to the body and stay still.

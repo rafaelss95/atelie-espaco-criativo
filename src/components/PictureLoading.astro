@@ -1,8 +1,19 @@
 ---
 import PencilDrawing from '#components/PencilDrawing.astro';
 import { copy } from '#source/copy';
+
+type Properties = { isSmall?: boolean };
+
+const { isSmall = false } = Astro.props as Properties;
 ---
-<span class="picture-loading" data-part="picture-loading" role="status">
+<span
+  aria-hidden={isSmall ? 'true' : undefined}
+  class="picture-loading"
+  data-part="picture-loading"
+  data-running
+  data-small={isSmall ? '' : undefined}
+  role={isSmall ? undefined : 'status'}
+>
   <span aria-hidden="true" class="picture-loading-label">
     <span class="picture-loading-line">
       <span class="picture-loading-reveal">
@@ -15,7 +26,9 @@ import { copy } from '#source/copy';
       </span>
     </span>
   </span>
-  <span class="picture-loading-text">{copy.text.pictureLoading}</span>
+  {!isSmall && (
+    <span class="picture-loading-text">{copy.text.pictureLoading}</span>
+  )}
 </span>
 <style>
   .picture-loading {
@@ -35,14 +48,14 @@ import { copy } from '#source/copy';
   }
 
   .picture-loading-hand {
-    left: var(--space-20);
+    left: var(--loading-room);
     position: absolute;
-    right: var(--space-20);
+    right: var(--loading-room);
     top: 72%;
 
     @media (prefers-reduced-motion: no-preference) {
       animation: picture-loading-write var(--duration-2400) linear infinite
-        var(--loading-state);
+        var(--scene-state);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -55,13 +68,13 @@ import { copy } from '#source/copy';
     border: 0.1875rem solid var(--label-tone-pink);
     border-radius: var(--radius-18);
     color: var(--label-tone-ink);
-    padding: var(--space-20);
+    padding: var(--loading-room);
     position: relative;
     rotate: -3deg;
 
     @media (prefers-reduced-motion: no-preference) {
       animation: picture-loading-hop var(--duration-2400) ease-in-out infinite
-        var(--loading-state);
+        var(--scene-state);
     }
   }
 
@@ -69,7 +82,7 @@ import { copy } from '#source/copy';
     border-bottom: 0.1875rem dotted var(--label-tone-ink);
     display: block;
     font-family: var(--font-display);
-    font-size: var(--font-size-26);
+    font-size: var(--loading-word-size);
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-snug);
   }
@@ -80,7 +93,7 @@ import { copy } from '#source/copy';
 
     @media (prefers-reduced-motion: no-preference) {
       animation: picture-loading-scribble var(--duration-150) ease-in-out
-        infinite alternate var(--loading-state);
+        infinite alternate var(--scene-state);
     }
   }
 
@@ -90,7 +103,7 @@ import { copy } from '#source/copy';
 
     @media (prefers-reduced-motion: no-preference) {
       animation: picture-loading-reveal var(--duration-2400) linear infinite
-        var(--loading-state);
+        var(--scene-state);
     }
   }
 
@@ -106,19 +119,35 @@ import { copy } from '#source/copy';
 
     @media (prefers-reduced-motion: no-preference) {
       animation: picture-loading-word var(--duration-2400) linear infinite
-        var(--loading-state);
+        var(--scene-state);
     }
   }
 
   .picture-loading:not([data-running]) {
-    --loading-state: paused;
+    --scene-state: paused;
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
   }
 
+  .picture-loading:not([data-small]) {
+    --loading-room: var(--space-20);
+    --loading-word-size: var(--font-size-26);
+  }
+
   .picture-loading[data-running] {
-    --loading-state: running;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fade-in var(--duration-300) var(--duration-200) backwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: fade-in var(--duration-200) step-end backwards;
+    }
+  }
+
+  .picture-loading[data-small] {
+    --loading-room: var(--space-12);
+    --loading-word-size: var(--font-size-18);
   }
 
   @keyframes picture-loading-hop {

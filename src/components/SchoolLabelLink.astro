@@ -1,5 +1,6 @@
 ---
 import FormerPrice from '#components/FormerPrice.astro';
+import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
 import Price from '#components/Price.astro';
 import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
@@ -43,7 +44,8 @@ const wideSize = wideSizeByCategory[label.category];
 >
   <strong class="school-label-link-name">{label.name}</strong>
   <span class="school-label-link-body">
-    <span class="school-label-link-picture">
+    <span class="school-label-link-picture" data-part="label-picture">
+      <PictureLoading isSmall />
       <SchoolLabelPicture
         isFirst={isFirst}
         label={label}
@@ -153,7 +155,7 @@ const wideSize = wideSizeByCategory[label.category];
     --picture-note-size: var(--font-size-11);
     align-items: center;
     aspect-ratio: var(--label-picture-ratio);
-    background: var(--label-tone-soft);
+    background: var(--color-surface-rose);
     display: flex;
     height: 100%;
     overflow: hidden;

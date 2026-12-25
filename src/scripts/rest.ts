@@ -1,7 +1,7 @@
 import type { Page } from '#scripts/state';
-import { findPart } from '#scripts/elements';
+import { findParts } from '#scripts/elements';
 
-const sceneNames = ['label-gift'];
+const sceneNames = ['label-gift', 'picture-loading'];
 
 export function startRest({ signal }: Page): void {
   const observer = new IntersectionObserver((entries) => {
@@ -9,7 +9,7 @@ export function startRest({ signal }: Page): void {
       target.toggleAttribute('data-resting', !isIntersecting);
     }
   });
-  const scenes = sceneNames.flatMap((name) => findPart(name, HTMLElement) ?? []);
+  const scenes = sceneNames.flatMap((name) => findParts(name, HTMLElement));
   for (const scene of scenes) {
     observer.observe(scene);
   }

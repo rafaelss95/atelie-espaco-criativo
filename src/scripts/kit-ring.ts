@@ -9,8 +9,8 @@ const SMALL_SCREEN_QUERY = '(width <= 45rem)';
 
 export class KitRing {
   public isCoasting = false;
+  public readonly copies: ReadonlyArray<HTMLElement>;
   public readonly isMouseDraggable = false;
-  private readonly copies: ReadonlyArray<HTMLElement>;
   private readonly dots: ReadonlyArray<HTMLElement>;
   private readonly firstPlace: number;
   private readonly kits: ReadonlyArray<HTMLElement>;

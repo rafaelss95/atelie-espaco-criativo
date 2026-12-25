@@ -17,6 +17,7 @@ import { startNavigation } from '#scripts/navigation';
 import { startOrderBar } from '#scripts/order-bar';
 import { startOrderLinks } from '#scripts/order-text';
 import { startOverlays } from '#scripts/overlays';
+import { startLabelPictures } from '#scripts/picture-loading';
 import { startProcess } from '#scripts/process';
 import { startRest } from '#scripts/rest';
 import { returnToPlace } from '#scripts/return';
@@ -55,6 +56,7 @@ function startPage(signal: AbortSignal): void {
     startReveal,
     startRest,
     startChildren,
+    startLabelPictures,
     startProcess,
     startOrderBar,
     startChoiceCards,

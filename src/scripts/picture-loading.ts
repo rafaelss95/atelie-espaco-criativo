@@ -1,4 +1,9 @@
-import { findPart } from '#scripts/elements';
+import type { Page } from '#scripts/state';
+import { findPart, findParts } from '#scripts/elements';
+
+export function startLabelPictures({ signal }: Page): void {
+  watchLabelPictures(document, signal);
+}
 
 export function startPictureLoading(
   frame: HTMLElement,
@@ -16,4 +21,13 @@ export function startPictureLoading(
   show(!picture.complete);
   picture.addEventListener('error', settle, { signal });
   picture.addEventListener('load', settle, { signal });
+}
+
+export function watchLabelPictures(root: ParentNode, signal: AbortSignal): void {
+  for (const frame of findParts('label-picture', HTMLElement, root)) {
+    const picture = frame.querySelector('img');
+    if (picture != null) {
+      startPictureLoading(frame, picture, signal);
+    }
+  }
 }

@@ -2,6 +2,7 @@
 import BackLink from '#components/BackLink.astro';
 import EnlargeLabelPicture from '#components/EnlargeLabelPicture.astro';
 import OrderBar from '#components/OrderBar.astro';
+import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
 import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
@@ -32,7 +33,12 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     data-tone={label.tone}
   >
     <div class="school-label-detail-contents" data-part="label-contents">
-      <div class="school-label-detail-picture" data-category={label.category}>
+      <div
+        class="school-label-detail-picture"
+        data-category={label.category}
+        data-part="label-picture"
+      >
+        <PictureLoading />
         <EnlargeLabelPicture label={label} />
         <PictureNote />
       </div>
@@ -170,6 +176,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   }
 
   .school-label-detail-picture {
+    background: var(--color-surface-rose);
     overflow: hidden;
     position: relative;
 
