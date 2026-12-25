@@ -19,13 +19,13 @@ const { child, words } = Astro.props as LabelBalloonProperties;
     border-radius: var(--radius-18);
     color: var(--label-tone-ink);
     font-family: var(--font-display);
-    font-size: min(var(--font-size-17), 4.1vw);
+    font-size: min(var(--font-size-17), 4vw);
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-snug);
-    padding: var(--space-8) var(--space-10);
+    padding: var(--space-8) min(var(--space-10), 2.5vw);
     position: relative;
     transform-origin: var(--balloon-tail) 115%;
-    white-space: pre;
+    white-space: pre-line;
 
     @media (prefers-reduced-motion: no-preference) {
       will-change: opacity, scale;
