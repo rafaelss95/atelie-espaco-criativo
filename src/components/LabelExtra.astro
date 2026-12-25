@@ -211,6 +211,10 @@ const extra = await activeLabelExtra();
     @media (--small-screen) {
       font-size: min(4.8cqw, var(--font-size-18));
     }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition: color var(--duration-250) var(--ease-out-soft);
+    }
   }
 
   .label-extra::before {
