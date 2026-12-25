@@ -19,7 +19,7 @@ const order = {
   ariaLabel={copy.text.finalCallToActionHeading}
   part="final-call-to-action"
 >
-  <Card variant={CardVariant.TEAL}>
+  <Card variant={CardVariant.PLAIN}>
     <div class="final-call-to-action-section-layout">
       <div
         aria-hidden="true"
@@ -60,7 +60,13 @@ const order = {
     }
 
     @media (--small-screen) {
+      --attached-end-radius: var(--radius-card);
+      --attached-start-radius: var(--radius-card);
       display: grid;
+      left: calc(-1 * var(--card-line));
+      position: relative;
+      top: var(--card-line);
+      width: calc(100% + 2 * var(--card-line));
     }
   }
 
