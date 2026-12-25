@@ -10,13 +10,13 @@ const hasLinks = hasPrivacyLink || isPreview;
 ---
 <footer class="footer" data-part="footer">
   <div class="footer-content">
-    <div class="footer-texts footer-shop">
+    <div class="footer-shop footer-texts">
       <p class="footer-tagline" data-part="footer-tagline">
         {copy.text.shopTagline}
       </p>
       <p data-part="footer-delivery">{copy.text.deliveryArea}</p>
     </div>
-    <div class="footer-texts">
+    <div class="footer-side footer-texts">
       {hasLinks && (
         <div class="footer-links">
           {isPreview && (
@@ -39,7 +39,7 @@ const hasLinks = hasPrivacyLink || isPreview;
           )}
         </div>
       )}
-      <p class="footer-legal" data-part="footer-legal">
+      <p data-part="footer-legal">
         © <span data-part="year"></span> {copy.text.footerShopName}
       </p>
     </div>
@@ -51,21 +51,12 @@ const hasLinks = hasPrivacyLink || isPreview;
     border-top: 0.0625rem solid var(--color-border);
     bottom: 0;
     color: var(--color-text-muted);
-    font-size: var(--font-size-12);
+    container-type: inline-size;
     left: 0;
-    line-height: var(--line-height-snug);
+    padding: 0 var(--main-gutter) env(safe-area-inset-bottom);
     position: fixed;
     right: 0;
     z-index: var(--layer-footer);
-
-    @media (--screen-from-45) {
-      padding: 0 var(--main-gutter) env(safe-area-inset-bottom);
-    }
-
-    @media (--small-screen) {
-      padding: var(--space-8) var(--main-gutter)
-        calc(var(--space-8) + env(safe-area-inset-bottom));
-    }
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
@@ -76,28 +67,21 @@ const hasLinks = hasPrivacyLink || isPreview;
 
   .footer-content {
     display: flex;
+    font-size: var(--font-size-12);
     gap: var(--space-4);
     justify-content: space-between;
+    line-height: var(--line-height-snug);
     margin-inline: auto;
     max-width: var(--page-width);
+    padding-block: var(--space-8);
 
-    @media (--screen-26-5-to-45) {
-      align-items: flex-end;
-    }
-
-    @media (--screen-from-45) {
-      align-items: center;
-      min-height: var(--header-height);
-    }
-
-    @media (--screen-up-to-26-5) {
+    @container (width <= 24em) {
       flex-direction: column;
     }
-  }
 
-  .footer-legal {
-    @media (--screen-from-26-5) {
-      text-align: right;
+    @container (width > 42.5em) {
+      align-items: center;
+      min-height: var(--header-height);
     }
   }
 
@@ -106,10 +90,6 @@ const hasLinks = hasPrivacyLink || isPreview;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4) var(--space-12);
-
-    @media (--screen-from-26-5) {
-      justify-content: flex-end;
-    }
   }
 
   .footer-preview {
@@ -121,7 +101,20 @@ const hasLinks = hasPrivacyLink || isPreview;
   }
 
   .footer-shop {
-    min-width: 0;
+    flex: none;
+    justify-items: start;
+  }
+
+  .footer-side {
+    @container (width > 24em) {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: end;
+      min-width: 0;
+    }
+
+    @container (width > 24em) and (width <= 42.5em) {
+      align-self: flex-end;
+    }
   }
 
   .footer-tagline {
@@ -132,7 +125,10 @@ const hasLinks = hasPrivacyLink || isPreview;
   .footer-texts {
     display: grid;
     gap: var(--space-4);
-    white-space: nowrap;
+
+    @container (width > 24em) {
+      white-space: nowrap;
+    }
   }
 
   .footer:not([data-in]) {

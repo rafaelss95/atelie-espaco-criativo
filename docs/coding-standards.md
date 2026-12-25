@@ -50,6 +50,10 @@ On a narrow screen the header is one row. The logo sits on the left. The menu, t
 
 WhatsApp is a button with words in the header. A small phone has room for the words alone, and the narrowest one for the icon alone. On a wide screen the links have the same room on both sides. No other WhatsApp button floats over the page.
 
+The footer has the shop on the left, and the links above the copyright on the right. Where both sides do not fit, the texts sit one below the other. The link to the privacy policy shows a short name, and a screen reader hears the whole one.
+
+The header and the footer change with their own width, measured in `em`, so larger letters change them too.
+
 Every button that orders shows the `OrderLabel` component, so the words are the same everywhere. The WhatsApp icon stands beside them, except in the bar at the foot of a phone and in the header of a small one. A screen reader also hears that the order goes to WhatsApp.
 
 On a wide screen the top of the home page fits the first screen, down to the promises below the order button. On a low screen the title, the gaps, and the pictures of the kits shrink, and the texts of the kits stay whole.

@@ -15,8 +15,10 @@ import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { ThemeName } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
+  largePhoneViewport,
   phoneViewport,
   sidewaysPhoneViewport,
+  sizeName,
 } from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Zuleica Teste';
@@ -206,13 +208,25 @@ test('the privacy policy takes the third line of the footer on a phone @no-table
   expect(legal.y).toBeGreaterThanOrEqual(link.y + link.height);
 });
 
-test('the privacy policy sits above the copyright on a wide screen @no-tablet', async ({
-  page,
-}) => {
-  await page.setViewportSize(desktopViewport);
-  const { delivery, legal, link } = await footerLines(page);
-  expect(link.x).toBeGreaterThan(delivery.x + delivery.width);
-  expect(legal.y).toBeGreaterThanOrEqual(link.y + link.height);
+for (const size of [largePhoneViewport, desktopViewport]) {
+  test(`the privacy policy sits above the copyright at ${sizeName(size)} @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    const { delivery, legal, link, tagline } = await footerLines(page);
+    expect(link.x).toBeGreaterThan(tagline.x + tagline.width);
+    expect(legal.x).toBeGreaterThan(delivery.x + delivery.width);
+    expect(legal.y).toBeGreaterThanOrEqual(link.y + link.height);
+    expect(legal.x + legal.width).toBeCloseTo(link.x + link.width);
+  });
+}
+
+test('the footer names the privacy policy in full to a screen reader', async ({ page }) => {
+  await watchMetrics(page, CookieChoice.REFUSED);
+  await page.goto('/');
+  const link = page.locator(`[data-part="footer"] a[href="${PRIVACY_PATH}"]`);
+  await expect(link).toHaveAccessibleName(copy.text.privacyTitle);
+  await expect(link).toHaveText(copy.text.privacyLinkLabel);
 });
 
 for (const theme of Object.values(ThemeName)) {
@@ -256,7 +270,8 @@ async function footerLines(page: Page): Promise<FooterLines> {
   return {
     delivery: await boxOf(footer.locator('[data-part="footer-delivery"]')),
     legal: await boxOf(footer.locator('[data-part="footer-legal"]')),
-    link: await boxOf(footer.getByRole('link', { name: copy.text.privacyLinkLabel })),
+    link: await boxOf(footer.getByRole('link', { name: copy.text.privacyTitle })),
+    tagline: await boxOf(footer.locator('[data-part="footer-tagline"]')),
   };
 }
 
@@ -281,6 +296,6 @@ function recordedPageCount(visit: MetricsVisit): number {
   return recorderText(visit).split('"event":"$pageview"').length - 1;
 }
 
-type FooterLines = { delivery: Box; legal: Box; link: Box };
+type FooterLines = { delivery: Box; legal: Box; link: Box; tagline: Box };
 
 type KitOnPhone = { bar: Locator; notice: Locator };
