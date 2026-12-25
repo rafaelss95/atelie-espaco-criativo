@@ -62,6 +62,8 @@ On a wide screen the page of a kit or of a sheet shows its picture and its whole
 
 The parts of the extra that move under a finger keep a layer of their own at rest, with `will-change`. Safari repaints the whole card when a layer is born or dies at the tap, and the card flickers.
 
+On the home page, the words that say what a label is for take two lines on every screen.
+
 The strike of a former price runs behind its digits, in a color that keeps them readable in both themes.
 
 The page fills the whole screen of a phone, from the notch to the home bar. A part fixed to an edge adds the safe area of that edge to its own room, and the gutters already add the sides.

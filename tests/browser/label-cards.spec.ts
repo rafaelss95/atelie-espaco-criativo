@@ -2,13 +2,21 @@ import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import { boxesOf, boxOf, expectAsWideAsPage } from '#tests/browser/helpers/boxes';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
-import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
+import {
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+  smallPhoneViewport,
+  tabletViewport,
+} from '#tests/browser/helpers/viewports';
 import { expectWholeProduct, products } from '#tests/browser/helpers/whole-product';
 
 const BAND_SHARE = 0.95;
 const EDGE_IN_PIXELS = 2;
 const LINE_IN_PIXELS = 2;
+const USE_LINE_COUNT = 2;
 const WIDE_SHARE = 0.85;
 const computerViewports = [
   { height: 900, width: 1000 },
@@ -107,6 +115,26 @@ for (const viewport of [narrowPhoneViewport, desktopViewport]) {
       const { note, picture } = await noteOf(card);
       expect(note.x).toBeGreaterThanOrEqual(picture.x);
       await expectNoteInCorner(card.locator('[data-part="picture-note"]'));
+    }
+  });
+}
+
+for (const viewport of [
+  narrowPhoneViewport,
+  smallPhoneViewport,
+  phoneViewport,
+  { height: 956, width: 440 },
+  tabletViewport,
+  desktopViewport,
+]) {
+  test(`the use of a single label takes two lines at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+    page,
+  }) => {
+    const cards = await openCards(page, viewport);
+    for (const { name } of products) {
+      const use = cards.filter({ hasText: name }).locator('[data-part="label-description"]');
+      await expect(use).toContainText('Ideal para');
+      await expect.poll(() => lineCounts(use), name).toEqual([USE_LINE_COUNT]);
     }
   });
 }
