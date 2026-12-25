@@ -99,6 +99,8 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   }
 
   .header-content {
+    --header-unit: min(1rem, 6.75cqw);
+    --icon-room: calc(1.25 * var(--header-unit));
     align-items: center;
     display: flex;
     justify-content: space-between;
@@ -131,7 +133,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     }
 
     @media (--screen-up-to-20) {
-      --header-icon-room: var(--space-10);
+      --header-icon-room: calc(0.625 * var(--header-unit));
     }
   }
 
@@ -174,17 +176,17 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     border-radius: 50%;
     display: inline-flex;
     flex: none;
-    height: 2.75rem;
+    height: calc(2.75 * var(--header-unit));
     justify-content: center;
     padding: 0;
     position: relative;
 
     @media (--screen-from-20) {
-      width: 2.75rem;
+      width: calc(2.75 * var(--header-unit));
     }
 
     @media (--screen-up-to-20) {
-      width: 2.5rem;
+      width: calc(2.5 * var(--header-unit));
     }
   }
 

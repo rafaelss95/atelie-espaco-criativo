@@ -8,9 +8,10 @@ import {
   boxOf,
   centerOf,
   expectAsWideAsPage,
+  expectInsideScreen,
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
-import { enlargeText } from '#tests/browser/helpers/letters';
+import { chooseLargeBrowserFont, enlargeText } from '#tests/browser/helpers/letters';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import { tokenColor } from '#tests/browser/helpers/themes';
 import {
@@ -160,6 +161,22 @@ test('the header order button stays in the page when a phone enlarges the letter
   }).toPass();
   await expectAsWideAsPage(brandLogo(page), order);
 });
+
+for (const size of [narrowPhoneViewport, smallPhoneViewport, phoneViewport]) {
+  test(`the header fits the screen with a large browser font at ${sizeName(size)} @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await chooseLargeBrowserFont(page);
+    await page.goto('/');
+    const boxes: NamedBox[] = [{ box: await boxOf(brandLogo(page)), name: 'logo' }];
+    for (const control of [menuButton(page), ...headerControls(page)]) {
+      await expectInsideScreen(control);
+      boxes.push({ box: await boxOf(control), name: String(control) });
+    }
+    expect(overlappingPairs(boxes)).toEqual([]);
+  });
+}
 
 test('a small phone orders with the words of the button alone @no-tablet', async ({ page }) => {
   await page.setViewportSize(smallPhoneViewport);
