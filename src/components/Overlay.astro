@@ -30,7 +30,7 @@ const titleId = `${id}-title`;
   <div class="overlay-body" data-part="overlay-body">
     <div class="overlay-head">
       <div class="overlay-words">
-        <h2 class="overlay-title" id={titleId}>
+        <h2 class="overlay-title title" id={titleId}>
           {title}
         </h2>
         {note != null && (
@@ -48,7 +48,7 @@ const titleId = `${id}-title`;
 <style>
   .overlay {
     background: var(--paper-grid);
-    border: var(--overlay-border, 0.0625rem solid var(--color-border));
+    border: var(--overlay-border, var(--line-thin));
     border-radius: var(--overlay-radius, var(--radius-28));
     box-shadow: var(--shadow-large);
     color: var(--color-text);
@@ -98,10 +98,7 @@ const titleId = `${id}-title`;
   }
 
   .overlay-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
     font-size: var(--font-size-26);
-    font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
   }
 

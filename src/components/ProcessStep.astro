@@ -15,13 +15,13 @@ const { position, title } = Astro.props as ProcessStepProperties;
   </div>
   <span
     aria-hidden="true"
-    class="process-step-number"
+    class="lettering process-step-number"
     data-part="process-number"
   >
     {position + 1}
   </span>
   <div class="process-step-copy" data-part="process-copy">
-    <h3 class="process-step-title">{title}</h3>
+    <h3 class="process-step-title title">{title}</h3>
     <p>
       <slot />
     </p>
@@ -61,8 +61,6 @@ const { position, title } = Astro.props as ProcessStepProperties;
     border-radius: 50%;
     color: var(--label-tone-ink);
     display: flex;
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-display);
     grid-area: number;
     justify-content: center;
     position: relative;
@@ -91,9 +89,6 @@ const { position, title } = Astro.props as ProcessStepProperties;
   }
 
   .process-step-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-display);
     line-height: var(--line-height-snug);
 
     @media (--screen-20-to-45) {

@@ -14,6 +14,8 @@ Shop-managed content such as feedback, label texts, and prices comes from the mi
 
 Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.
 
+A value that repeats is a token in `src/styles/tokens.css`. A look that components share, such as the letters of a title or a balloon, is a class in `src/styles/shared.css`, and the component keeps only what is its own. A shared keyframe lives in `src/styles/motion.css`.
+
 ## Shop
 
 Name files, folders, and images in English. Keep the route files in `src/pages` in Portuguese.

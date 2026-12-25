@@ -71,7 +71,7 @@ const lines = [
 
   .process-draft[data-written] {
     @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-      animation: process-draft-appear var(--duration-400) var(--ease-bounce)
+      animation: appear var(--duration-400) var(--ease-bounce)
         var(--scene-state) backwards;
     }
   }
@@ -101,17 +101,6 @@ const lines = [
     @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
       animation: process-draft-scribble var(--duration-110) var(--duration-150)
         ease-in-out 14 alternate var(--scene-state);
-    }
-  }
-
-  @keyframes process-draft-appear {
-    0% {
-      opacity: 0;
-      scale: 0.3;
-    }
-
-    40% {
-      opacity: 1;
     }
   }
 

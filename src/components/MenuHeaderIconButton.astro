@@ -22,15 +22,19 @@ import { HeaderIconTone } from '#source/header-icon-tone';
   }
 
   .menu-header-icon-button-lines::after {
+    bottom: 0;
+    transform: translateY(calc(-1 * var(--menu-line-shift)))
+      rotate(calc(-1 * var(--menu-line-turn)));
+  }
+
+  .menu-header-icon-button-lines::after,
+  .menu-header-icon-button-lines::before {
     background: currentcolor;
     border-radius: var(--radius-2);
-    bottom: 0;
     content: '';
     height: calc(0.15625 * var(--header-unit));
     left: 0;
     position: absolute;
-    transform: translateY(calc(-1 * var(--menu-line-shift)))
-      rotate(calc(-1 * var(--menu-line-turn)));
     width: 100%;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -39,19 +43,8 @@ import { HeaderIconTone } from '#source/header-icon-tone';
   }
 
   .menu-header-icon-button-lines::before {
-    background: currentcolor;
-    border-radius: var(--radius-2);
     box-shadow: 0 calc(0.4375 * var(--header-unit)) var(--menu-middle-line);
-    content: '';
-    height: calc(0.15625 * var(--header-unit));
-    left: 0;
-    position: absolute;
     top: 0;
     transform: translateY(var(--menu-line-shift)) rotate(var(--menu-line-turn));
-    width: 100%;
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition: transform var(--duration-300) var(--ease-spring);
-    }
   }
 </style>

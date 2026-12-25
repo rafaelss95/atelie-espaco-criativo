@@ -29,7 +29,7 @@ const stickerSizeByName = {
         >
           <Picture
             alt=""
-            class="label-sizes-picture"
+            class="label-sizes-picture photo"
             data-part="label-size-picture"
             fallbackFormat="webp"
             formats={['avif']}
@@ -128,11 +128,6 @@ const stickerSizeByName = {
 
   .label-sizes-picture {
     border-radius: var(--radius-6);
-    display: block;
-    filter: var(--photo-filter);
-    height: 100%;
-    object-fit: cover;
-    width: 100%;
   }
 
   .label-sizes-pile {

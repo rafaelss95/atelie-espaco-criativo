@@ -72,7 +72,7 @@ const { child } = Astro.props as FaqAnswerProperties;
 
   .faq-answer[data-speaking] .faq-answer-bubble {
     @media (prefers-reduced-motion: no-preference) {
-      animation: faq-answer-speak var(--duration-500) var(--duration-200)
+      animation: speak var(--duration-500) var(--duration-200)
         var(--ease-spring) both;
     }
   }
@@ -89,13 +89,6 @@ const { child } = Astro.props as FaqAnswerProperties;
     from {
       opacity: 0;
       translate: -1.5rem 0;
-    }
-  }
-
-  @keyframes faq-answer-speak {
-    from {
-      opacity: 0;
-      scale: 0.6;
     }
   }
 

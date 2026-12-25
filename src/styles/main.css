@@ -7,7 +7,7 @@
 }
 
 .inline-link:active {
-  opacity: 0.7;
+  opacity: var(--opacity-pressed);
 }
 
 .skip-link {
@@ -31,7 +31,7 @@
 }
 
 :focus-visible {
-  outline: 0.1875rem solid var(--color-accent);
+  outline: var(--line-focus);
   outline-offset: 0.1875rem;
 }
 
@@ -113,5 +113,5 @@ main:not(:has([data-part='start'])) {
 }
 
 summary {
-  min-height: 2.75rem;
+  min-height: var(--touch-size);
 }

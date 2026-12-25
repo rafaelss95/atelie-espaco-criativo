@@ -59,7 +59,7 @@ const overlayId = 'label-uses';
     font-weight: 800;
     gap: var(--space-6);
     line-height: var(--line-height-snug);
-    min-height: 2.75rem;
+    min-height: var(--touch-size);
     padding: 0;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -68,7 +68,7 @@ const overlayId = 'label-uses';
   }
 
   .show-label-uses-button:active {
-    opacity: 0.7;
+    opacity: var(--opacity-pressed);
   }
 
   .show-label-uses-button:hover .show-label-uses-text {

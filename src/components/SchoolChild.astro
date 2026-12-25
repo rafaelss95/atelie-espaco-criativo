@@ -77,11 +77,11 @@ const { child } = Astro.props as Properties;
   }
 
   .school-child-figure[data-child='boy'] {
-    aspect-ratio: 185 / 402;
+    aspect-ratio: var(--boy-ratio);
   }
 
   .school-child-figure[data-child='girl'] {
-    aspect-ratio: 238 / 403;
+    aspect-ratio: var(--girl-ratio);
   }
 
   .school-child[data-child='boy'] {

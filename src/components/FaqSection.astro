@@ -100,8 +100,8 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
 </Section>
 <style>
   .faq-section-item {
-    background: var(--item-background, var(--faq-item-background));
-    border: 0.0625rem solid var(--color-border);
+    background: var(--item-background, var(--color-surface));
+    border: var(--line-thin);
     border-radius: var(--radius-card);
     box-shadow: var(--item-shadow, var(--shadow-small));
     position: relative;
@@ -124,7 +124,7 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
   .faq-section-item[open] {
     --item-background: var(--faq-item-open-background);
     --item-shadow: var(--shadow-medium);
-    border-color: var(--faq-item-open-border);
+    border-color: var(--color-accent);
   }
 
   .faq-section-item[open]:not([data-closing]) .faq-section-question::after {
@@ -188,7 +188,7 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
   }
 
   .faq-section-question:active {
-    opacity: 0.7;
+    opacity: var(--opacity-pressed);
   }
 
   .faq-section-question:focus-visible {

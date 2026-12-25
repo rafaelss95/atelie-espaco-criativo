@@ -5,7 +5,7 @@ type LabelBalloonProperties = { child: SchoolChildName; words: string };
 
 const { child, words } = Astro.props as LabelBalloonProperties;
 ---
-<p class="label-balloon" data-child={child} data-part="label-balloon">
+<p class="balloon label-balloon" data-child={child} data-part="label-balloon">
   {words}
   <svg aria-hidden="true" class="label-balloon-tail" viewBox="0 0 24 19">
     <path d="M2 1.5 10 17 22 1.5" />
@@ -14,18 +14,9 @@ const { child, words } = Astro.props as LabelBalloonProperties;
 <style>
   .label-balloon {
     align-self: end;
-    background: var(--color-fixed-white);
-    border: 0.1875rem solid var(--balloon-color);
-    border-radius: var(--radius-18);
-    color: var(--label-tone-ink);
-    font-family: var(--font-display);
     font-size: min(var(--font-size-17), 4vw);
-    font-weight: var(--font-weight-display);
-    line-height: var(--line-height-snug);
     padding: var(--space-8) min(var(--space-10), 2.5vw);
-    position: relative;
     transform-origin: var(--balloon-tail) 115%;
-    white-space: pre-line;
 
     @media (prefers-reduced-motion: no-preference) {
       will-change: opacity, scale;

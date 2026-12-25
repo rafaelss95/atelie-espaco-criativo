@@ -24,7 +24,7 @@ const kits = schoolLabels.filter(
     <div class="hero-section-children" data-part="hero-children">
       <SchoolChild child={SchoolChildName.GIRL} />
       <SchoolChild child={SchoolChildName.BOY} />
-      <h1 class="hero-section-title">{copy.text.schoolLabelsHeading}</h1>
+      <h1 class="hero-section-title title">{copy.text.schoolLabelsHeading}</h1>
     </div>
     <div class="hero-section-field" data-part="kits" id="kits">
       <div
@@ -228,9 +228,6 @@ const kits = schoolLabels.filter(
   }
 
   .hero-section-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
     text-align: center;
     z-index: var(--layer-raised);

@@ -8,7 +8,7 @@ const { sizes = 'min(46vw, 17.25rem)' } = Astro.props as ProcessLabelProperties;
 ---
 <Picture
   alt=""
-  class="process-label"
+  class="photo process-label"
   data-part="process-label"
   fallbackFormat="webp"
   formats={['avif']}
@@ -21,11 +21,6 @@ const { sizes = 'min(46vw, 17.25rem)' } = Astro.props as ProcessLabelProperties;
 <style>
   .process-label {
     border-radius: 9% / 12%;
-    box-shadow: 0 0.25rem 0.5625rem var(--color-neutral-440-alpha-32);
-    display: block;
-    filter: var(--photo-filter);
-    height: 100%;
-    object-fit: cover;
-    width: 100%;
+    box-shadow: var(--shadow-paper);
   }
 </style>

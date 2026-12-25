@@ -9,7 +9,7 @@ import { writtenNames } from '#source/written-names';
 <div class="blank-label" data-part="blank-label">
   <Picture
     alt=""
-    class="blank-label-paper"
+    class="blank-label-paper photo"
     fallbackFormat="webp"
     formats={['avif']}
     loading="lazy"
@@ -18,7 +18,7 @@ import { writtenNames } from '#source/written-names';
     src={paper}
     widths={[480, 720, 960, paper.width]}
   />
-  <div class="blank-label-plate">
+  <div class="blank-label-plate lettering">
     <span class="blank-label-field">
       {copy.text.childNameLabel}
       <span class="blank-label-line">
@@ -66,19 +66,13 @@ import { writtenNames } from '#source/written-names';
   }
 
   .blank-label-paper {
-    display: block;
-    filter: var(--photo-filter);
-    height: 100%;
-    object-fit: cover;
-    width: 100%;
-
     @media (--screen-from-45) {
       border-radius: var(--radius-card) var(--radius-card) 0 0;
     }
 
     @media (--small-screen) {
       border-radius: 9cqw;
-      box-shadow: 0 0.25rem 0.5625rem var(--color-neutral-440-alpha-32);
+      box-shadow: var(--shadow-paper);
     }
   }
 
@@ -91,9 +85,7 @@ import { writtenNames } from '#source/written-names';
     color: var(--label-tone-ink);
     display: grid;
     filter: var(--photo-filter);
-    font-family: var(--font-display);
     font-size: 6.6cqw;
-    font-weight: var(--font-weight-display);
     height: 35.5%;
     left: 18.4%;
     line-height: var(--line-height-flat);

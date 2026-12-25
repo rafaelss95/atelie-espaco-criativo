@@ -107,7 +107,7 @@ const { hasSizes, views } = Astro.props as Properties;
       gap: var(--space-4);
       grid-template: var(--desk-size-areas, 'mark' 'measure' / minmax(0, 1fr));
       justify-items: center;
-      min-height: 2.75rem;
+      min-height: var(--touch-size);
       padding: var(--space-6) 0;
     }
 

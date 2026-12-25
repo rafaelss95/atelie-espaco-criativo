@@ -18,8 +18,14 @@
 
 .float:hover::before {
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    content: '';
     height: 0.5rem;
+  }
+}
+
+.float:hover::before,
+.lift:hover::before {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    content: '';
     left: -0.1875rem;
     position: absolute;
     right: -0.1875rem;
@@ -66,12 +72,7 @@
 
 .lift:hover::before {
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    content: '';
     height: calc(0.25rem - var(--lift-distance));
-    left: -0.1875rem;
-    position: absolute;
-    right: -0.1875rem;
-    top: 100%;
   }
 }
 
@@ -132,6 +133,17 @@
   }
 }
 
+@keyframes appear {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -151,5 +163,12 @@
 
   to {
     transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes speak {
+  from {
+    opacity: 0;
+    scale: 0.6;
   }
 }

@@ -94,8 +94,8 @@ const viewBoxValue = '0 0 200 180';
 
   .process-gift-drawing[data-piece='box'] {
     @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-      animation: process-gift-appear var(--duration-500) var(--box-delay)
-        var(--ease-bounce) var(--scene-state) backwards;
+      animation: appear var(--duration-500) var(--box-delay) var(--ease-bounce)
+        var(--scene-state) backwards;
     }
   }
 
@@ -103,17 +103,6 @@ const viewBoxValue = '0 0 200 180';
     @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
       animation: process-gift-close var(--duration-400) var(--lid-delay) ease-in
         var(--scene-state) backwards;
-    }
-  }
-
-  @keyframes process-gift-appear {
-    0% {
-      opacity: 0;
-      scale: 0.3;
-    }
-
-    40% {
-      opacity: 1;
     }
   }
 
