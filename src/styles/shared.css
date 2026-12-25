@@ -1,5 +1,5 @@
 .balloon {
-  background: var(--color-fixed-white);
+  background-color: var(--color-fixed-white);
   border: 0.1875rem solid var(--balloon-color);
   border-radius: var(--radius-18);
   color: var(--label-tone-ink);
@@ -35,7 +35,7 @@
 
 .round-button {
   align-items: center;
-  background: transparent;
+  background-color: transparent;
   border: 0;
   border-radius: 50%;
   display: var(--round-button-display, inline-flex);

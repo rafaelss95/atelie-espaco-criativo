@@ -13,7 +13,7 @@ test('the pages stay free of errors through the shop @safari', async ({ page }) 
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeAttached();
   await visitKit(page);
-  expect(problems).toEqual([]);
+  expect(problems).toStrictEqual([]);
 });
 
 test('the chosen theme survives a visit without a reload', async ({ page }) => {
@@ -29,7 +29,7 @@ test('the chosen theme survives a visit without a reload', async ({ page }) => {
   await visitKit(page);
   await expect(page.locator('html')).toHaveAttribute('data-theme', ThemeName.LIGHT);
   expect(loadCount).toBe(1);
-  expect(problems).toEqual([]);
+  expect(problems).toStrictEqual([]);
 });
 
 async function visitKit(page: Page): Promise<void> {

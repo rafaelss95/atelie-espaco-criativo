@@ -15,7 +15,7 @@ for (const path of ['/', '/catalogo/kit-basico']) {
       themeSwitch.click(),
     ]);
     expect(looks.some(({ count }) => count === LOOKS_OF_A_CHANGE)).toBe(true);
-    expect(looks.filter(({ count }) => count > LOOKS_OF_A_CHANGE)).toEqual([]);
+    expect(looks.filter(({ count }) => count > LOOKS_OF_A_CHANGE)).toStrictEqual([]);
   });
 }
 

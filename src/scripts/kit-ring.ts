@@ -8,51 +8,54 @@ const PASS_POWER = 3;
 const SMALL_SCREEN_QUERY = '(width <= 45rem)';
 
 export class KitRing {
-  public isCoasting = false;
-  public readonly copies: ReadonlyArray<HTMLElement>;
-  public readonly isMouseDraggable = false;
-  private readonly dots: ReadonlyArray<HTMLElement>;
-  private readonly firstPlace: number;
-  private readonly kits: ReadonlyArray<HTMLElement>;
-  private leadingIndex = 0;
-  private readonly loop = new FrameLoop();
-  private offset = 0;
-  private step = 0;
-  private readonly track: HTMLElement;
+  isCoasting = false;
+  readonly copies: ReadonlyArray<HTMLElement>;
+  readonly isMouseDraggable = false;
+  readonly #dots: ReadonlyArray<HTMLElement>;
+  readonly #firstPlace: number;
+  readonly #kits: ReadonlyArray<HTMLElement>;
+  #leadingIndex = 0;
+  readonly #loop = new FrameLoop();
+  #offset = 0;
+  #step = 0;
+  readonly #track: HTMLElement;
 
-  public constructor(track: HTMLElement, firstPlace: number) {
-    this.firstPlace = firstPlace;
-    this.track = track;
-    this.kits = [...track.querySelectorAll<HTMLElement>('[data-position]')];
-    this.copies = Array.from({ length: 2 }, () => this.kits.map((kit) => copyOf(kit))).flat();
-    this.dots = findParts('kit-dot', HTMLElement);
+  constructor(track: HTMLElement, firstPlace: number) {
+    this.#firstPlace = firstPlace;
+    this.#track = track;
+    this.#kits = [...track.querySelectorAll<HTMLElement>('[data-position]')];
+    this.copies = Array.from({ length: 2 }, () => this.#kits.map((kit) => copyOf(kit))).flat();
+    this.#dots = findParts('kit-dot', HTMLElement);
   }
 
-  public coast(speed: number): void {
+  coast(speed: number): void {
     const inertia = new Inertia(speed);
-    this.run((elapsed) => {
-      this.offset += inertia.advance(elapsed);
+    this.#run((elapsed) => {
+      this.#offset += inertia.advance(elapsed);
       return !inertia.isOver;
     });
     this.isCoasting = true;
   }
 
-  public pass(direction = 1): void {
-    const { offset, step } = this;
+  pass(direction = 1): void {
+    const offset = this.#offset;
+    const step = this.#step;
     const place = offset / step;
     const target =
       step * (direction > 0 ? Math.floor(place + NEAR) + 1 : Math.ceil(place - NEAR) - 1);
     if (prefersReducedMotion()) {
-      this.fade(target).catch(reportError);
+      this.#fade(target).catch(reportError);
       return;
     }
-    this.glide(target);
+    this.#glide(target);
   }
 
-  public resize(): void {
-    const { copies, kits, track } = this;
+  resize(): void {
+    const { copies } = this;
+    const kits = this.#kits;
+    const track = this.#track;
     const { currentPlace } = this;
-    const isRing = globalThis.matchMedia(SMALL_SCREEN_QUERY).matches;
+    const isRing = matchMedia(SMALL_SCREEN_QUERY).matches;
     track.toggleAttribute('data-ring', isRing);
     this.stop();
     if (!isRing) {
@@ -64,89 +67,92 @@ export class KitRing {
     }
     track.prepend(...copies.slice(0, kits.length));
     track.append(...copies.slice(kits.length));
-    this.step = this.measureStep();
-    this.place(currentPlace * this.step);
+    this.#step = this.#measureStep();
+    this.#place(currentPlace * this.#step);
   }
 
-  public shift(distance: number): void {
+  shift(distance: number): void {
     this.stop();
-    this.place(this.offset + distance);
+    this.#place(this.#offset + distance);
   }
 
-  public show(kit: Element): void {
-    const index = this.kits.findIndex((other) => other.contains(kit));
+  show(kit: Element): void {
+    const index = this.#kits.findIndex((other) => other.contains(kit));
     if (index !== -1 && this.isRing) {
       this.stop();
-      this.place(index * this.step);
+      this.#place(index * this.#step);
     }
   }
 
-  public stop(): void {
-    this.loop.stop();
+  stop(): void {
+    this.#loop.stop();
     this.isCoasting = false;
   }
 
-  public get currentPlace(): number {
-    return this.step > 0 ? this.offset / this.step : this.firstPlace;
+  get currentPlace(): number {
+    return this.#step > 0 ? this.#offset / this.#step : this.#firstPlace;
   }
 
-  public get isMoving(): boolean {
-    return this.loop.isRunning;
+  get isMoving(): boolean {
+    return this.#loop.isRunning;
   }
 
-  public get isRing(): boolean {
-    return Object.hasOwn(this.track.dataset, 'ring');
+  get isRing(): boolean {
+    return Object.hasOwn(this.#track.dataset, 'ring');
   }
 
-  private async fade(target: number): Promise<void> {
-    const { track } = this;
+  async #fade(target: number): Promise<void> {
+    const track = this.#track;
     const options = { duration: 400 };
     await track.animate({ opacity: [1, 0] }, options).finished;
-    this.place(target);
+    this.#place(target);
     await track.animate({ opacity: [0, 1] }, options).finished;
   }
 
-  private glide(target: number): void {
-    const start = this.offset;
+  #glide(target: number): void {
+    const start = this.#offset;
     let time = 0;
-    this.run((elapsed) => {
+    this.#run((elapsed) => {
       time += elapsed;
       const share = Math.min(1, time / PASS_IN_MILLISECONDS);
-      this.offset = start + (target - start) * (1 - (1 - share) ** PASS_POWER);
+      this.#offset = start + (target - start) * (1 - (1 - share) ** PASS_POWER);
       return share < 1;
     });
   }
 
-  private mark(leadingIndex: number): void {
-    if (this.leadingIndex === leadingIndex) {
+  #mark(leadingIndex: number): void {
+    if (this.#leadingIndex === leadingIndex) {
       return;
     }
-    this.leadingIndex = leadingIndex;
-    for (const [index, dot] of this.dots.entries()) {
+    this.#leadingIndex = leadingIndex;
+    for (const [index, dot] of this.#dots.entries()) {
       dot.toggleAttribute('data-current', index === leadingIndex);
     }
   }
 
-  private measureStep(): number {
-    const { kits, track } = this;
+  #measureStep(): number {
+    const kits = this.#kits;
+    const track = this.#track;
     const [first] = kits;
     const gap = pixelLength(getComputedStyle(track).columnGap);
     return (first?.getBoundingClientRect().width ?? 0) + gap;
   }
 
-  private place(offset: number): void {
-    const { kits, step, track } = this;
+  #place(offset: number): void {
+    const kits = this.#kits;
+    const step = this.#step;
+    const track = this.#track;
     const round = kits.length * step;
-    this.offset = offset - Math.floor(offset / round) * round;
-    track.style.setProperty('transform', `translateX(${String(-round - this.offset)}px)`);
-    this.mark(Math.round(this.offset / step) % kits.length);
+    this.#offset = offset - Math.floor(offset / round) * round;
+    track.style.setProperty('transform', `translateX(${String(-round - this.#offset)}px)`);
+    this.#mark(Math.round(this.#offset / step) % kits.length);
   }
 
-  private run(advance: (elapsed: number) => boolean): void {
+  #run(advance: (elapsed: number) => boolean): void {
     this.stop();
-    this.loop.run((elapsed) => {
+    this.#loop.run((elapsed) => {
       const isGoing = advance(elapsed);
-      this.place(this.offset);
+      this.#place(this.#offset);
       this.isCoasting &&= isGoing;
       return isGoing;
     });

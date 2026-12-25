@@ -65,7 +65,7 @@ test('the arrow of the top button rides to the left end and the box stays @mouse
   expect(Math.abs(drift)).toBeLessThanOrEqual(HALF);
   await top.hover();
   await settle(top);
-  expect(await boxOf(top)).toEqual(rest);
+  expect(await boxOf(top)).toStrictEqual(rest);
   const icon = await boxOf(top.locator('svg'));
   const label = await boxOf(top.getByText(copy.text.backToTopLabel, { exact: true }));
   expect(icon.x + icon.width).toBeLessThan(label.x);

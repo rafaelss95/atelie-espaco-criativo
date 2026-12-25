@@ -19,7 +19,7 @@ test('lists the home page, the labels, and the privacy policy in the sitemap', a
   expect(response.headers.get('Content-Type')).toContain('application/xml');
   const text = await response.text();
   const locations = [...text.matchAll(/<loc>(?<address>[^<]+)</gu)];
-  expect(locations.map(({ groups }) => groups?.address)).toEqual([
+  expect(locations.map(({ groups }) => groups?.address)).toStrictEqual([
     `${API_ORIGIN}/`,
     `${API_ORIGIN}/catalogo/kit-basico`,
     `${API_ORIGIN}/privacidade`,

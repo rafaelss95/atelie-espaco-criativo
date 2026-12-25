@@ -7,7 +7,7 @@ export const FIRST_PAINT_SCRIPT = `(${String(paintSavedTheme).replaceAll(/\s*\n\
 
 export function readStored(kind: StorageKind, key: string): string | null {
   try {
-    return globalThis[kind].getItem(key);
+    return storageOf(kind).getItem(key);
   } catch {
     return null;
   }
@@ -16,19 +16,28 @@ export function readStored(kind: StorageKind, key: string): string | null {
 export function writeStored(kind: StorageKind, key: string, value: string | null): void {
   try {
     if (value == null) {
-      globalThis[kind].removeItem(key);
+      storageOf(kind).removeItem(key);
       return;
     }
-    globalThis[kind].setItem(key, value);
+    storageOf(kind).setItem(key, value);
   } catch {
     // The browser blocks storage in private windows, and the page works without it.
+  }
+}
+
+function storageOf(kind: StorageKind): Storage {
+  switch (kind) {
+    case StorageKind.LOCAL:
+      return localStorage;
+    case StorageKind.SESSION:
+      return sessionStorage;
   }
 }
 
 function paintSavedTheme(): void {
   const { classList, dataset } = document.documentElement;
   classList.replace('before-script', 'javascript');
-  dataset.theme = globalThis.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   try {
     const saved = localStorage.getItem('atelie-theme');
     dataset.theme = ['dark', 'light'].find((theme) => theme === saved) ?? dataset.theme;

@@ -123,7 +123,7 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
   .label-desk-frame {
     -webkit-tap-highlight-color: transparent;
     -webkit-user-select: none;
-    background: var(--color-surface-rose);
+    background-color: var(--color-surface-rose);
     cursor: var(--desk-cursor, auto);
     overflow: hidden;
     position: relative;
@@ -245,7 +245,7 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
   }
 
   .label-desk-scene::after {
-    background: linear-gradient(var(--desk-shade) 40%, transparent 48%);
+    background-image: linear-gradient(var(--desk-shade) 40%, transparent 48%);
     content: '';
     inset: 0;
     opacity: var(--desk-shade-opacity, 0);
@@ -258,7 +258,7 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
   }
 
   .label-desk-scene::before {
-    background: var(--desk-dimmer);
+    background-color: var(--desk-dimmer);
     content: '';
     inset: 0;
     pointer-events: none;

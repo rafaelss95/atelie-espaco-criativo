@@ -17,7 +17,7 @@ const size = { height: 416, shownHeight: 320, width: 400 };
 
 test('a thing near an edge comes near without showing past the picture', () => {
   const view = viewAround([{ bottom: 60, left: 0, right: 100, top: 20 }], size);
-  expect(view).toEqual({ left: 0, top: 0, zoom: 3 });
+  expect(view).toStrictEqual({ left: 0, top: 0, zoom: 3 });
 });
 
 test('a thing in the middle stays in the middle', () => {
@@ -51,13 +51,13 @@ test('two fingers enlarge what is between them', () => {
     ]),
     size,
   );
-  expect(view).toEqual({ left: -200, top: -150, zoom: 2 });
+  expect(view).toStrictEqual({ left: -200, top: -150, zoom: 2 });
 });
 
 test('one finger moves the picture and keeps its size', () => {
   const view = { left: -200, top: -150, zoom: 2 };
   const hold = { grip: gripOf([{ left: 100, top: 100 }]), view };
-  expect(pinchedView(hold, gripOf([{ left: 130, top: 90 }]), size)).toEqual({
+  expect(pinchedView(hold, gripOf([{ left: 130, top: 90 }]), size)).toStrictEqual({
     left: -170,
     top: -160,
     zoom: 2,
@@ -93,8 +93,8 @@ test('fingers that close at the foot of the picture end at its top', () => {
     { left: 150, top: 300 },
     { left: 250, top: 300 },
   ]);
-  expect(viewInside(foot, size)).toEqual(foot);
-  expect(pinchedView({ grip, view: foot }, closed, size)).toEqual(wholeView);
+  expect(viewInside(foot, size)).toStrictEqual(foot);
+  expect(pinchedView({ grip, view: foot }, closed, size)).toStrictEqual(wholeView);
 });
 
 test('fingers meet the desk when one is on it or it is between them', () => {
@@ -110,7 +110,7 @@ test('fingers meet the desk when one is on it or it is between them', () => {
 });
 
 test('a view keeps its place when the picture grows', () => {
-  expect(resizedView({ left: -200, top: -150, zoom: 2 }, GROWTH)).toEqual({
+  expect(resizedView({ left: -200, top: -150, zoom: 2 }, GROWTH)).toStrictEqual({
     left: -300,
     top: -225,
     zoom: 2,

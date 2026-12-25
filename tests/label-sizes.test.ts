@@ -3,5 +3,5 @@ import { labelSizes } from '#source/label-sizes';
 
 test('the sizes keep their measures, from the smallest to the largest', () => {
   const measures = labelSizes.map(({ mark, measure }) => `${mark} ${measure}`);
-  expect(measures).toEqual(['P 2x5 cm', 'M 3x5 cm', 'G 6x8 cm']);
+  expect(measures).toStrictEqual(['P 2x5 cm', 'M 3x5 cm', 'G 6x8 cm']);
 });

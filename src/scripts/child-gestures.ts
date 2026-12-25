@@ -1,5 +1,5 @@
 import type { GestureMoves, SchoolChild } from '#scripts/child';
-import type { GestureName, Range } from '#scripts/child-poses';
+import type { GestureName, Range, Step } from '#scripts/child-poses';
 import { between, isLucky, randomDirection } from '#scripts/child-poses';
 
 const HALF = 0.5;
@@ -66,7 +66,7 @@ export const gestures = {
     const height = hop.height * energy;
     const duration = between(hop.duration);
     const across = child.toward * height * Math.sin(child.leanInRadians) * child.proportion;
-    const tailsAt = (direction: number) => [
+    const tailsAt = (direction: number): ReadonlyArray<Step> => [
       { moment: 0.3, turnInDegrees: -hop.tails.early * direction },
       { moment: 0.58, turnInDegrees: hop.tails.high * energy * direction },
       { moment: 0.82, turnInDegrees: -hop.tails.back * direction },

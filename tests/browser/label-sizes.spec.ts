@@ -75,7 +75,7 @@ for (const viewport of [
     await expect(uses).toHaveCount(USE_COUNT);
     await expect
       .poll(async () => new Set(await lineCounts(uses)))
-      .toEqual(new Set([USE_LINE_COUNT]));
+      .toStrictEqual(new Set([USE_LINE_COUNT]));
   });
 }
 

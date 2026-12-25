@@ -27,13 +27,13 @@ test('the card of the loose sheet tells the fewest and the most labels of its si
 test('a card without labels to count tells no quantity', async () => {
   const labels = await activeSchoolLabels();
   const uncounted = labels.filter((label) => cardQuantity(label) == null);
-  expect(uncounted.map(({ name }) => name)).toEqual(['Adesivo vinil', 'Chaveiro']);
+  expect(uncounted.map(({ name }) => name)).toStrictEqual(['Adesivo vinil', 'Chaveiro']);
 });
 
 test('only the kit in vinyl says that it can get wet', async () => {
   const labels = await activeSchoolLabels();
   const kits = labels.filter(({ category }) => category === SchoolLabelCategory.KIT);
-  expect(kits.map((kit) => [kit.name, cardMaterial(kit)])).toEqual([
+  expect(kits.map((kit) => [kit.name, cardMaterial(kit)])).toStrictEqual([
     ['Kit Maternal', copy.text.labelCardVinyl],
     ['Kit Básico', copy.text.labelCardPaper],
     ['Kit Ideal', copy.text.labelCardPaper],

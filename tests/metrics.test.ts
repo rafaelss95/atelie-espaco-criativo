@@ -25,16 +25,16 @@ test.each(unmeasuredBuilds)('$name counts no visit', ({ environment }) => {
 });
 
 test('a preview shows the texts of every metric', () => {
-  expect(describedMetrics({ WORKERS_CI_BRANCH: 'cursor/new-look' })).toEqual(sampleMetrics);
+  expect(describedMetrics({ WORKERS_CI_BRANCH: 'cursor/new-look' })).toStrictEqual(sampleMetrics);
 });
 
 test('a local build shows only the texts of the metrics in use', () => {
-  expect(describedMetrics({})).toEqual(metricsFor({}));
+  expect(describedMetrics({})).toStrictEqual(metricsFor({}));
 });
 
 test('the published site shows only the texts of the metrics in use', () => {
   const environment = { WORKERS_CI_BRANCH: 'main' };
-  expect(describedMetrics(environment)).toEqual(metricsFor(environment));
+  expect(describedMetrics(environment)).toStrictEqual(metricsFor(environment));
 });
 
 test('no sample identifier reaches the published site', () => {
@@ -59,12 +59,12 @@ test('the recorder needs the notice', () => {
 
 test('the privacy policy without metrics speaks of the order and the device', () => {
   const titles = privacyTopics(metricsFor({})).map(({ title }) => title);
-  expect(titles).toEqual([copy.text.privacyOrderTitle, copy.text.privacyDeviceTitle]);
+  expect(titles).toStrictEqual([copy.text.privacyOrderTitle, copy.text.privacyDeviceTitle]);
 });
 
 test('the privacy policy names every metric in use', () => {
   const titles = privacyTopics(sampleMetrics).map(({ title }) => title);
-  expect(titles).toEqual([
+  expect(titles).toStrictEqual([
     copy.text.privacyVisitsTitle,
     copy.text.privacyRecorderTitle,
     copy.text.privacyOrderTitle,

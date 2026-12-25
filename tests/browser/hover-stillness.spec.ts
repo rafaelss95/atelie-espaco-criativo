@@ -42,7 +42,7 @@ for (const { name, selector } of movingParts) {
       const falls = tops
         .slice(1)
         .filter((top, index) => top > (tops[index] ?? 0) + TOLERANCE_IN_PIXELS);
-      expect(falls).toEqual([]);
+      expect(falls).toStrictEqual([]);
       expect(tops.at(-1)).toBeLessThan(box.y - INSET_IN_PIXELS);
     }
   });

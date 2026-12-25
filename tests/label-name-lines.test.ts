@@ -13,7 +13,7 @@ const marks = ['G', 'M', 'P'];
 test('a short name takes one line above its class', () => {
   for (const shape of [...marks, 'round', 'square']) {
     const lines = labelNameLines(shape, { name: 'Ana', schoolClass: '2º B' }, widthOf);
-    expect(lines.map(({ text }) => text)).toEqual(['Ana', '2º B']);
+    expect(lines.map(({ text }) => text)).toStrictEqual(['Ana', '2º B']);
     const [nameSize, classSize] = lines.map(({ size }) => size);
     expect(nameSize).toBeGreaterThan(Number(classSize));
     const [nameBaseline, classBaseline] = lines.map(({ baseline }) => baseline);
@@ -26,7 +26,7 @@ test('a long name breaks between words and keeps their order', () => {
     labelNameLines(mark, { name: LONG_NAME, schoolClass: '' }, widthOf).map(({ text }) => text),
   );
   expect(large).toHaveLength(LARGEST_NAME_LINE_COUNT);
-  expect(medium).toEqual(large);
+  expect(medium).toStrictEqual(large);
   expect(small).toHaveLength(SMALL_NAME_LINE_COUNT);
   expect(large?.join(' ')).toBe(LONG_NAME);
   expect(small?.join(' ')).toBe(LONG_NAME);
@@ -63,7 +63,7 @@ test('a name with no class goes down to the middle of the label', () => {
 });
 
 test('an unknown shape has no lines', () => {
-  expect(labelNameLines('X', { name: 'Ana', schoolClass: '' }, widthOf)).toEqual([]);
+  expect(labelNameLines('X', { name: 'Ana', schoolClass: '' }, widthOf)).toStrictEqual([]);
 });
 
 function widthOf({ length }: string): number {

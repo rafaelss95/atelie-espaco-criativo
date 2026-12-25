@@ -35,7 +35,7 @@ export function startNavigation({ signal }: Page): void {
       });
     });
   }
-  globalThis.addEventListener(
+  addEventListener(
     'hashchange',
     ({ newURL, oldURL }) => {
       if (new URL(newURL).pathname === new URL(oldURL).pathname) {
@@ -47,7 +47,7 @@ export function startNavigation({ signal }: Page): void {
   document
     .querySelector('main')
     ?.addEventListener('scroll', updateScrollSpy, { passive: true, signal });
-  globalThis.addEventListener('resize', updateScrollSpy, { passive: true, signal });
+  addEventListener('resize', updateScrollSpy, { passive: true, signal });
 }
 
 function scrollMainToPart(name: string): boolean {
@@ -73,7 +73,7 @@ function scrollToHash(signal: AbortSignal): void {
     return;
   }
   for (const delay of [0, SHORT_HASH_RETRY_IN_MILLISECONDS, LONG_HASH_RETRY_IN_MILLISECONDS]) {
-    globalThis.setTimeout(() => {
+    setTimeout(() => {
       if (!signal.aborted) {
         scrollMainToPart(name);
         updateScrollSpy();

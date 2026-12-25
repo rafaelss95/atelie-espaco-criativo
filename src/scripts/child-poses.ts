@@ -32,7 +32,11 @@ export function draw<T extends string>(
     const weight = weights[name] * (name === previous ? RECENT_SHARE : 1);
     return name === latest ? [] : [{ name, weight }];
   });
-  let ticket = Math.random() * options.reduce((accumulator, { weight }) => accumulator + weight, 0);
+  let totalWeight = 0;
+  for (const { weight } of options) {
+    totalWeight += weight;
+  }
+  let ticket = Math.random() * totalWeight;
   for (const { name, weight } of options) {
     ticket -= weight;
     if (ticket <= 0) {

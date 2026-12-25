@@ -135,7 +135,10 @@ import { ownerAgeInYears } from '#source/shop';
 
     @media (--upright-phone) {
       align-self: start;
-      background: linear-gradient(var(--story-glow), var(--color-surface) 97%);
+      background-image: linear-gradient(
+        var(--story-glow),
+        var(--color-surface) 97%
+      );
       grid-area: 1 / 1 / span 2;
       height: calc(var(--story-photo-top) + 88cqw);
       padding: var(--story-photo-top) 1cqw 0 28cqw;
@@ -174,7 +177,7 @@ import { ownerAgeInYears } from '#source/shop';
     overflow-wrap: anywhere;
 
     @media (--upright-phone) {
-      background: var(--color-surface);
+      background-color: var(--color-surface);
       border-radius: var(--radius-card) var(--radius-card) 0 0;
       box-shadow:
         0 -0.0625rem 0 var(--color-border),

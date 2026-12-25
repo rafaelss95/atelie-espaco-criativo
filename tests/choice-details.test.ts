@@ -5,7 +5,7 @@ import { copy } from '#source/copy';
 const STICKER_COUNT = 8;
 
 test('a size tells its amount, its measure and its use', () => {
-  expect(sizeDetails('G', STICKER_COUNT)).toEqual({
+  expect(sizeDetails('G', STICKER_COUNT)).toStrictEqual({
     mark: 'G',
     measure: '6x8 cm',
     title: '8 etiquetas',

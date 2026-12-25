@@ -5,7 +5,7 @@
 }
 
 .float-field [placeholder] {
-  background: var(--color-background);
+  background-color: var(--color-background);
   border: 0.09375rem solid var(--color-control-border);
   border-radius: var(--radius-14);
   color: var(--color-control-text);
@@ -17,7 +17,7 @@
 
 .float-field [placeholder]:focus {
   border-color: var(--color-accent);
-  outline: none;
+  outline: 0;
 }
 
 .float-field [placeholder]:focus::placeholder {
@@ -27,7 +27,7 @@
 
 .float-field [placeholder]:focus:placeholder-shown + span,
 .float-field [placeholder]:not(:placeholder-shown) + span {
-  background: var(--color-background);
+  background-color: var(--color-background);
   color: var(--color-text-accent-strong);
   font-size: var(--font-size-11);
   left: 0.5rem;

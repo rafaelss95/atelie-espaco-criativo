@@ -68,7 +68,7 @@ export function overlaps(one: Box, other: Box): boolean {
 }
 
 export function screenOf(page: Page): Promise<ScreenSize> {
-  return page.evaluate(() => ({ height: globalThis.innerHeight, width: globalThis.innerWidth }));
+  return page.evaluate(() => ({ height: innerHeight, width: innerWidth }));
 }
 
 export type Box = Extract<Awaited<ReturnType<Locator['boundingBox']>>, object>;

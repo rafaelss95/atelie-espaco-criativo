@@ -34,7 +34,7 @@ import { copy } from '#source/copy';
     --floating-inset: var(--space-16);
     --floating-label-rest: inset(0 0 0 calc(100% + var(--floating-gap)));
     align-items: center;
-    background: none;
+    background-color: transparent;
     border: 0;
     border-radius: var(--radius-pill);
     bottom: calc(1.25rem + max(var(--float-lift), env(safe-area-inset-bottom)));
@@ -44,7 +44,7 @@ import { copy } from '#source/copy';
     font-size: var(--font-size-14);
     font-weight: 900;
     height: var(--floating-size);
-    justify-content: flex-end;
+    justify-content: end;
     padding: 0;
     position: fixed;
     right: var(--page-gutter);
@@ -84,7 +84,7 @@ import { copy } from '#source/copy';
 
   .to-top-button-pill {
     align-items: center;
-    background: var(--color-surface-rose);
+    background-color: var(--color-surface-rose);
     clip-path: var(--floating-shape, var(--floating-circle));
     display: flex;
     flex: none;

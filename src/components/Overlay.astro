@@ -49,7 +49,9 @@ const titleId = `${id}-title`;
 </dialog>
 <style>
   .overlay {
-    background: var(--paper-grid);
+    background-color: var(--color-background);
+    background-image: var(--paper-grid);
+    background-size: 2.75rem 2.75rem;
     border: var(--overlay-border, var(--line-thin));
     border-radius: var(--overlay-radius, var(--radius-28));
     box-shadow: var(--shadow-large);
@@ -111,11 +113,11 @@ const titleId = `${id}-title`;
   }
 
   .overlay::backdrop {
-    background: var(--color-overlay-backdrop);
+    background-color: var(--color-overlay-backdrop);
   }
 
   .overlay:focus {
-    outline: none;
+    outline: 0;
   }
 
   .overlay[data-closing],

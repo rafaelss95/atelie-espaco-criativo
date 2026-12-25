@@ -103,7 +103,7 @@ for (const { names, path, places, things } of desks) {
       await page.goto(path);
       const desk = await openDesk(page);
       const lines = await lineCounts(desk.locator('[data-part="label-desk-things"]'));
-      expect(new Set(lines)).toEqual(new Set([THING_LINES]));
+      expect(new Set(lines)).toStrictEqual(new Set([THING_LINES]));
       await settlePage(page);
       await expectNoteInCorner(desk.locator('[data-part="picture-note"]'));
     });

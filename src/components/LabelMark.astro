@@ -9,7 +9,8 @@ const { mark } = Astro.props;
 <style>
   .label-mark {
     align-items: center;
-    background: var(--label-tone);
+    background-color: var(--label-tone);
+    background-image: var(--label-mark-pattern, none);
     border: var(--label-mark-border, 0.1875rem) solid var(--color-fixed-white);
     border-radius: 50%;
     box-shadow: var(--shadow-small);
@@ -24,11 +25,12 @@ const { mark } = Astro.props;
   }
 
   .label-mark[data-mark=''] {
-    --label-tone: conic-gradient(
+    --label-mark-pattern: conic-gradient(
       var(--label-tone-pink) 33.3%,
       var(--label-tone-teal) 33.3% 66.6%,
       var(--label-tone-yellow) 66.6%
     );
+    --label-tone: transparent;
   }
 
   .label-mark[data-mark='G'] {

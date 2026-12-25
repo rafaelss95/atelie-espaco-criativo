@@ -3,52 +3,52 @@ import type { Grip, Hold } from '#source/desk-view';
 const DRAG_START_IN_PIXELS = 6;
 
 export class DeskDrag {
-  private hasMoved = false;
-  private hold: Hold | null = null;
-  private readonly zoom: MovedZoom;
+  #hasMoved = false;
+  #hold: Hold | null = null;
+  readonly #zoom: MovedZoom;
 
-  public constructor(zoom: MovedZoom) {
-    this.zoom = zoom;
+  constructor(zoom: MovedZoom) {
+    this.#zoom = zoom;
   }
 
-  public follow(grip: Grip): boolean {
-    if (this.hold == null || (grip.distance === 0 && this.isResting(this.hold, grip))) {
+  follow(grip: Grip): boolean {
+    if (this.#hold == null || (grip.distance === 0 && this.#isResting(this.#hold, grip))) {
       return false;
     }
-    if (!this.hasMoved) {
-      this.hasMoved = true;
+    if (!this.#hasMoved) {
+      this.#hasMoved = true;
       this.take(grip);
     }
-    this.zoom.move(this.hold, grip);
+    this.#zoom.move(this.#hold, grip);
     return true;
   }
 
-  public isMoving(): boolean {
-    return this.hasMoved;
+  isMoving(): boolean {
+    return this.#hasMoved;
   }
 
-  public release(): void {
-    if (this.hold == null) {
+  release(): void {
+    if (this.#hold == null) {
       return;
     }
-    this.hold = null;
-    this.hasMoved = false;
-    this.zoom.settle();
+    this.#hold = null;
+    this.#hasMoved = false;
+    this.#zoom.settle();
   }
 
-  public retake(grip: Grip): void {
-    if (this.hold != null) {
+  retake(grip: Grip): void {
+    if (this.#hold != null) {
       this.take(grip);
     }
   }
 
-  public take(grip: Grip): void {
-    this.hold = this.zoom.hold(grip);
+  take(grip: Grip): void {
+    this.#hold = this.#zoom.hold(grip);
   }
 
-  private isResting({ grip }: Hold, { left, top }: Grip): boolean {
+  #isResting({ grip }: Hold, { left, top }: Grip): boolean {
     const distance = Math.hypot(left - grip.left, top - grip.top);
-    return this.zoom.isWhole() || (!this.hasMoved && distance < DRAG_START_IN_PIXELS);
+    return this.#zoom.isWhole() || (!this.#hasMoved && distance < DRAG_START_IN_PIXELS);
   }
 }
 

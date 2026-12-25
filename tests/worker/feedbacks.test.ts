@@ -11,7 +11,7 @@ test('answers the feedbacks of the shop and lets the edge keep them', async () =
   const response = await worker.fetch(getRequest(FEEDBACKS_PATH), environment);
   expect(response.status).toBe(HttpStatusCode.OK);
   expect(response.headers.get('Cache-Control')).toContain('s-maxage');
-  await expect(response.json()).resolves.toEqual({ feedbacks: [feedback] });
+  await expect(response.json()).resolves.toStrictEqual({ feedbacks: [feedback] });
 });
 
 test('explains a missing database', async () => {

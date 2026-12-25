@@ -23,13 +23,13 @@ export function startTheme(page: Page): void {
       writeStored(StorageKind.LOCAL, THEME_STORAGE_KEY, next);
       toggle.toggleAttribute('data-switching', true);
       switchTheme(next);
-      globalThis.setTimeout(() => {
+      setTimeout(() => {
         delete toggle.dataset.switching;
       }, THEME_TRANSITION_IN_MILLISECONDS);
     },
     { signal: page.signal },
   );
-  globalThis.matchMedia(DARK_SCHEME_QUERY).addEventListener(
+  matchMedia(DARK_SCHEME_QUERY).addEventListener(
     'change',
     () => {
       if (savedTheme() == null) {
@@ -61,7 +61,7 @@ function applyTheme(theme: Theme): void {
 }
 
 function preferredTheme(): Theme {
-  return globalThis.matchMedia(DARK_SCHEME_QUERY).matches ? Theme.DARK : Theme.LIGHT;
+  return matchMedia(DARK_SCHEME_QUERY).matches ? Theme.DARK : Theme.LIGHT;
 }
 
 function savedTheme(): Theme | null {

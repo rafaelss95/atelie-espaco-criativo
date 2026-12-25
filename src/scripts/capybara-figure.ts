@@ -20,23 +20,23 @@ export const drawing = { width: 398 } as const;
 export const pencilPoint = pencil.point;
 
 export class CapybaraFigure {
-  public readonly root: HTMLElement;
-  private readonly layers: ReadonlyMap<string, HTMLElement>;
+  readonly root: HTMLElement;
+  readonly #layers: ReadonlyMap<string, HTMLElement>;
 
-  public constructor(root: HTMLElement) {
+  constructor(root: HTMLElement) {
     this.root = root;
     const layers = [...root.querySelectorAll<HTMLElement>('[data-pose]')];
-    this.layers = new Map(layers.map((layer) => [layer.dataset.pose ?? '', layer]));
+    this.#layers = new Map(layers.map((layer) => [layer.dataset.pose ?? '', layer]));
   }
 
-  public draw(pose: CapybaraPose): void {
+  draw(pose: CapybaraPose): void {
     for (const [name, transform] of Object.entries(transformsOf(pose))) {
-      this.layers.get(name)?.style.setProperty('transform', transform);
+      this.#layers.get(name)?.style.setProperty('transform', transform);
     }
   }
 
-  public settle(): void {
-    for (const layer of this.layers.values()) {
+  settle(): void {
+    for (const layer of this.#layers.values()) {
       layer.style.removeProperty('transform');
     }
   }

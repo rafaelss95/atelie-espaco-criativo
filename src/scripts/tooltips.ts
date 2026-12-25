@@ -15,36 +15,37 @@ enum TooltipPosition {
 }
 
 class PageTooltip {
-  private readonly element: HTMLElement;
-  private hideTimer?: ReturnType<typeof setTimeout>;
-  private host: HTMLElement | null = null;
+  readonly #element: HTMLElement;
+  #hideTimer?: ReturnType<typeof setTimeout>;
+  #host: HTMLElement | null = null;
 
-  public constructor(element: HTMLElement) {
-    this.element = element;
+  constructor(element: HTMLElement) {
+    this.#element = element;
   }
 
-  public blur({ target }: FocusEvent): void {
-    if (tooltipHost(target) === this.host) {
-      this.hide();
+  blur({ target }: FocusEvent): void {
+    if (tooltipHost(target) === this.#host) {
+      this.#hide();
     }
   }
 
-  public enter({ relatedTarget, target }: PointerEvent): void {
+  enter({ relatedTarget, target }: PointerEvent): void {
     const host = tooltipHost(target);
     if (host != null && host !== tooltipHost(relatedTarget)) {
-      this.show(host);
+      this.#show(host);
     }
   }
 
-  public leave({ relatedTarget, target }: PointerEvent): void {
+  leave({ relatedTarget, target }: PointerEvent): void {
     const host = tooltipHost(target);
-    if (host != null && host === this.host && host !== tooltipHost(relatedTarget)) {
-      this.hide();
+    if (host != null && host === this.#host && host !== tooltipHost(relatedTarget)) {
+      this.#hide();
     }
   }
 
-  public place(): void {
-    const { element, host } = this;
+  place(): void {
+    const element = this.#element;
+    const host = this.#host;
     if (host == null || element.hidden !== false) {
       return;
     }
@@ -61,30 +62,30 @@ class PageTooltip {
     element.style.top = `${String(point.top)}px`;
   }
 
-  public press({ target }: MouseEvent): void {
+  press({ target }: MouseEvent): void {
     if (tooltipHost(target) != null) {
-      this.hide();
+      this.#hide();
     }
   }
 
-  private hide(): void {
-    const { element } = this;
-    this.host = null;
-    globalThis.clearTimeout(this.hideTimer);
+  #hide(): void {
+    const element = this.#element;
+    this.#host = null;
+    clearTimeout(this.#hideTimer);
     element.toggleAttribute('data-in', false);
     if (prefersReducedMotion()) {
       element.hidden = true;
       return;
     }
-    this.hideTimer = globalThis.setTimeout(() => {
+    this.#hideTimer = setTimeout(() => {
       element.hidden = true;
     }, TOOLTIP_HIDE_DELAY_IN_MILLISECONDS);
   }
 
-  private show(host: HTMLElement): void {
-    const { element } = this;
-    globalThis.clearTimeout(this.hideTimer);
-    this.host = host;
+  #show(host: HTMLElement): void {
+    const element = this.#element;
+    clearTimeout(this.#hideTimer);
+    this.#host = host;
     layerOf(host).append(element);
     element.textContent = host.dataset.tooltip ?? '';
     element.hidden = false;
@@ -92,7 +93,7 @@ class PageTooltip {
     element.toggleAttribute('data-in', prefersReducedMotion());
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        element.toggleAttribute('data-in', this.host === host);
+        element.toggleAttribute('data-in', this.#host === host);
       });
     });
   }
@@ -108,11 +109,7 @@ export function startPageTooltip({ signal }: Page): void {
   document.addEventListener('focusout', tooltip.blur.bind(tooltip), { signal });
   document.addEventListener('pointerout', tooltip.leave.bind(tooltip), { signal });
   document.addEventListener('pointerover', tooltip.enter.bind(tooltip), { signal });
-  globalThis.addEventListener('scroll', tooltip.place.bind(tooltip), {
-    capture: true,
-    passive: true,
-    signal,
-  });
+  addEventListener('scroll', tooltip.place.bind(tooltip), { capture: true, passive: true, signal });
 }
 
 function layerOf(host: HTMLElement): HTMLElement {

@@ -27,7 +27,7 @@ const { amount, kind = PriceKind.FINAL, part } = Astro.props;
   }
 
   .price[data-amount='former']::after {
-    background: var(--price-strike);
+    background-color: var(--price-strike);
     border-radius: var(--radius-pill);
     content: '';
     height: 0.125rem;

@@ -52,41 +52,41 @@ const welcome = { pause: 350 } as const;
 const writing = { pace: 3.1, shortest: 90 } as const;
 
 export class CapybaraWriter {
-  private aim: Gaze = { headTurn: start.headTurn, lean: 0 };
-  private blinkIn: number = blink.pause.low;
-  private bounce = 0;
-  private readonly figure: CapybaraFigure;
-  private readonly pose: CapybaraPose;
-  private readonly signal: AbortSignal;
-  private time = 0;
-  private readonly tweens: Tweens;
+  #aim: Gaze = { headTurn: start.headTurn, lean: 0 };
+  #blinkIn: number = blink.pause.low;
+  #bounce = 0;
+  readonly #figure: CapybaraFigure;
+  readonly #pose: CapybaraPose;
+  readonly #signal: AbortSignal;
+  #time = 0;
+  readonly #tweens: Tweens;
 
-  public constructor(figure: CapybaraFigure, name: NameLine, signal: AbortSignal) {
-    this.figure = figure;
-    this.pose = startPose(name);
-    this.signal = signal;
-    this.tweens = new Tweens(signal, (elapsed) => {
-      this.live(elapsed);
+  constructor(figure: CapybaraFigure, name: NameLine, signal: AbortSignal) {
+    this.#figure = figure;
+    this.#pose = startPose(name);
+    this.#signal = signal;
+    this.#tweens = new Tweens(signal, (elapsed) => {
+      this.#live(elapsed);
     });
   }
 
-  public async writeOften(names: ReadonlyArray<NameLine>): Promise<void> {
-    await this.tweens.rest(welcome.pause);
-    while (!this.signal.aborted) {
+  async writeOften(names: ReadonlyArray<NameLine>): Promise<void> {
+    await this.#tweens.rest(welcome.pause);
+    while (!this.#signal.aborted) {
       for (const name of names) {
         name.clear();
-        await this.write(name);
-        await this.celebrate(name);
-        await this.erase(name);
+        await this.#write(name);
+        await this.#celebrate(name);
+        await this.#erase(name);
         name.hide();
       }
     }
   }
 
-  private async carry(nib: Spot, walk: number, { duration, hop, lift }: Carry): Promise<void> {
-    const { pose } = this;
+  async #carry(nib: Spot, walk: number, { duration, hop, lift }: Carry): Promise<void> {
+    const pose = this.#pose;
     const from = { nib: pose.nib, walk: pose.walk };
-    await this.tweens.play(duration, (share) => {
+    await this.#tweens.play(duration, (share) => {
       const arc = arcOf(share);
       pose.walk = mix(from.walk, walk, share);
       pose.hop = hop * arc;
@@ -94,37 +94,37 @@ export class CapybaraWriter {
         across: mix(from.nib.across, nib.across, share),
         down: mix(from.nib.down, nib.down, share) - lift * arc,
       };
-      this.watch();
+      this.#watch();
     });
   }
 
-  private async celebrate(name: NameLine): Promise<void> {
+  async #celebrate(name: NameLine): Promise<void> {
     const { away, gap, look, pauseAfter, pauseBefore, rise } = ending;
-    const { pose } = this;
+    const pose = this.#pose;
     const walk = name.spotAt(name.width, nameSheet.baseline).across - pencilPoint.across + gap;
     const nib = { across: walk + pencilPoint.across, down: pencilPoint.down - rise };
-    await this.carry(nib, walk, away);
-    this.aim = look;
-    await this.tweens.rest(pauseBefore);
-    this.aim = cheer.gaze;
+    await this.#carry(nib, walk, away);
+    this.#aim = look;
+    await this.#tweens.rest(pauseBefore);
+    this.#aim = cheer.gaze;
     pose.isHappy = true;
     for (let jump = 0; jump < cheer.jumps; jump += 1) {
-      await this.jump();
+      await this.#jump();
     }
-    await this.tweens.rest(cheer.pause);
-    this.aim = straight;
+    await this.#tweens.rest(cheer.pause);
+    this.#aim = straight;
     pose.isHappy = false;
-    await this.tweens.rest(pauseAfter);
+    await this.#tweens.rest(pauseAfter);
   }
 
-  private async erase(name: NameLine): Promise<void> {
+  async #erase(name: NameLine): Promise<void> {
     const { back, duration, edge, hop, middle, reach, stroke, turn } = rubbing;
-    const { pose } = this;
+    const pose = this.#pose;
     const from = name.spotAt(name.width + edge.after, middle);
     const to = name.spotAt(-edge.before, middle);
     const walk = { from: from.across - pencilPoint.across - reach, to: walkTo(name, 0) };
-    await Promise.all([this.spin(1, turn.duration), this.carry(from, walk.from, turn)]);
-    await this.tweens.play(
+    await Promise.all([this.#spin(1, turn.duration), this.#carry(from, walk.from, turn)]);
+    await this.#tweens.play(
       duration,
       (share) => {
         const swing = Math.sin(share * Math.PI * stroke.count);
@@ -136,96 +136,97 @@ export class CapybaraWriter {
           down: from.down - swing * stroke.down,
         };
         name.eraseFrom(across);
-        this.watch();
+        this.#watch();
       },
       steadily,
     );
     const { nib } = startPose(name);
-    await Promise.all([this.spin(0, back.duration), this.carry(nib, walk.to, back)]);
-    this.aim = thinking.gaze;
-    await this.tweens.rest(thinking.pause);
+    await Promise.all([this.#spin(0, back.duration), this.#carry(nib, walk.to, back)]);
+    this.#aim = thinking.gaze;
+    await this.#tweens.rest(thinking.pause);
   }
 
-  private async jump(): Promise<void> {
+  async #jump(): Promise<void> {
     const { crouch, jump, landing } = cheer;
-    const { pose } = this;
+    const pose = this.#pose;
     const { down } = pose.nib;
-    await this.tweens.play(crouch.duration, (share) => {
-      this.bounce = crouch.depth * share;
+    await this.#tweens.play(crouch.duration, (share) => {
+      this.#bounce = crouch.depth * share;
     });
-    await this.tweens.play(
+    await this.#tweens.play(
       jump.duration,
       (share) => {
         const arc = arcOf(share);
         pose.hop = jump.height * arc;
         pose.nib = { ...pose.nib, down: down - pose.hop };
-        this.bounce = mix(crouch.depth, 0, share) + jump.stretch * arc;
+        this.#bounce = mix(crouch.depth, 0, share) + jump.stretch * arc;
       },
       evenly,
     );
-    await this.tweens.play(
+    await this.#tweens.play(
       landing,
       (share) => {
-        this.bounce = crouch.depth * arcOf(share);
+        this.#bounce = crouch.depth * arcOf(share);
       },
       evenly,
     );
   }
 
-  private live(elapsed: number): void {
-    const { aim, pose } = this;
-    this.time += elapsed;
-    this.blinkIn -= elapsed;
-    if (this.blinkIn < -blink.duration) {
-      this.blinkIn = between(blink.pause);
+  #live(elapsed: number): void {
+    const aim = this.#aim;
+    const pose = this.#pose;
+    this.#time += elapsed;
+    this.#blinkIn -= elapsed;
+    if (this.#blinkIn < -blink.duration) {
+      this.#blinkIn = between(blink.pause);
     }
     const share = 1 - Math.exp(-elapsed / GAZE_TIME);
-    pose.blink = this.blinkIn < 0 ? blink.lid * arcOf(-this.blinkIn / blink.duration) : 0;
+    pose.blink = this.#blinkIn < 0 ? blink.lid * arcOf(-this.#blinkIn / blink.duration) : 0;
     pose.headTurn = mix(pose.headTurn, aim.headTurn, share);
     pose.lean = mix(pose.lean, aim.lean, share);
-    pose.squash = this.bounce + breath.depth * Math.sin(this.time / breath.time);
-    pose.tailTurn = pose.isHappy ? cheer.tail.swing * Math.sin(this.time / cheer.tail.time) : 0;
-    this.figure.draw(pose);
+    pose.squash = this.#bounce + breath.depth * Math.sin(this.#time / breath.time);
+    pose.tailTurn = pose.isHappy ? cheer.tail.swing * Math.sin(this.#time / cheer.tail.time) : 0;
+    this.#figure.draw(pose);
   }
 
-  private async spin(spin: number, duration: number): Promise<void> {
-    const { pose } = this;
+  async #spin(spin: number, duration: number): Promise<void> {
+    const pose = this.#pose;
     const from = pose.spin;
-    await this.tweens.play(duration, (share) => {
+    await this.#tweens.play(duration, (share) => {
       pose.spin = mix(from, spin, share);
     });
   }
 
-  private watch(): void {
-    const { nib, walk } = this.pose;
+  #watch(): void {
+    const { nib, walk } = this.#pose;
     const step = nib.across - walk - pencilPoint.across;
     const rise = nib.down - pencilPoint.down;
     const { headTurn, lean } = watching;
-    this.aim = {
+    this.#aim = {
       headTurn: headTurn.base + step * headTurn.perStep + rise * headTurn.perRise,
       lean: lean.base + step * lean.perStep + rise * lean.perRise,
     };
   }
 
-  private async write(name: NameLine): Promise<void> {
+  async #write(name: NameLine): Promise<void> {
     for (const [index, strokes] of name.letters.entries()) {
       const walk = walkTo(name, index);
       const [first] = strokes;
       for (const stroke of strokes) {
         const manner = stroke === first ? carrying.letter : carrying.stroke;
-        await this.carry(name.spotOf(stroke, 0), walk, manner);
-        await this.writeStroke(name, stroke);
+        await this.#carry(name.spotOf(stroke, 0), walk, manner);
+        await this.#writeStroke(name, stroke);
       }
     }
   }
 
-  private async writeStroke(name: NameLine, stroke: Stroke): Promise<void> {
-    await this.tweens.play(
+  async #writeStroke(name: NameLine, stroke: Stroke): Promise<void> {
+    await this.#tweens.play(
       Math.max(stroke.length * writing.pace, writing.shortest),
       (share) => {
-        this.pose.nib = name.spotOf(stroke, share);
+        this.#pose.nib = name.spotOf(stroke, share);
         name.reveal(stroke, share);
-        this.watch();
+        this.#watch();
       },
       steadily,
     );

@@ -43,5 +43,5 @@ for (const theme of Object.values(ThemeName)) {
 async function expectCleanAudit(page: Page, state: string): Promise<void> {
   await settlePage(page);
   const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations, state).toEqual([]);
+  expect(violations, state).toStrictEqual([]);
 }

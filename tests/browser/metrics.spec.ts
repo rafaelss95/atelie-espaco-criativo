@@ -106,7 +106,7 @@ test('a refusal keeps the recorder off on the next pages', async ({ page }) => {
   await expect(page.locator('[data-part="start"]')).toBeVisible();
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
-  expect(visit.hosts.filter((host) => recorderHosts.has(host))).toEqual([]);
+  expect(visit.hosts.filter((host) => recorderHosts.has(host))).toStrictEqual([]);
 });
 
 test('a page opened from a link counts once more', async ({ page }) => {
@@ -123,7 +123,7 @@ test('nothing records the visit before the visitor accepts', async ({ page }) =>
   await page.goto(KIT_PATH);
   await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
   await page.locator('[data-part="label-order-link"]').press('Enter');
-  expect(visit.hosts.filter((host) => recorderHosts.has(host))).toEqual([]);
+  expect(visit.hosts.filter((host) => recorderHosts.has(host))).toStrictEqual([]);
   await noticeOf(page).getByRole('button', { name: copy.text.cookieAcceptLabel }).click();
   await expect.poll(() => recorderText(visit)).toContain('$pageview');
   expect(recorderText(visit)).not.toContain('whatsapp_clicked');
@@ -253,7 +253,7 @@ for (const theme of Object.values(ThemeName)) {
       await expect(noticeOf(page)).toBeVisible();
       await settlePage(page);
       const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(violations, path).toEqual([]);
+      expect(violations, path).toStrictEqual([]);
     }
   });
 }

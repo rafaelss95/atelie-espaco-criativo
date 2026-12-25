@@ -11,7 +11,7 @@ test('emits shop linked data without ratings', () => {
     { closes: '18:30', opens: '09:00' },
   ]);
   expect(jsonLinkedData.name).toBe(shop.name);
-  expect(jsonLinkedData.sameAs).toEqual([INSTAGRAM_URL]);
+  expect(jsonLinkedData.sameAs).toStrictEqual([INSTAGRAM_URL]);
   expect(raw).not.toContain('review');
   expect(raw).not.toContain('aggregateRating');
   expect(jsonLinkedData).not.toHaveProperty('url');

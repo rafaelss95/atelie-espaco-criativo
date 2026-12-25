@@ -4,7 +4,7 @@ import { expect } from '@playwright/test';
 const NOTE_GAP_IN_PIXELS = 8;
 
 export async function expectNoteInCorner(note: Locator): Promise<void> {
-  expect(await note.evaluate(readCornerGaps)).toEqual({
+  expect(await note.evaluate(readCornerGaps)).toStrictEqual({
     bottom: NOTE_GAP_IN_PIXELS,
     right: NOTE_GAP_IN_PIXELS,
   });
