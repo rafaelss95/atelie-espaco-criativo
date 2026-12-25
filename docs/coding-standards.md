@@ -128,7 +128,7 @@ Each section of the home page has an icon of its own, a drawing of what the sect
 
 On the home page, the words that say what a label is for take two lines on every screen.
 
-On a phone held upright, the title and the photo of the story card stay still while its words slide over them. The arm and the hand of the owner show whole, inside the card and above the words. On any other screen the photo stands apart from the words.
+On a phone held upright, the title and the photo of the story card stay still while its words slide over them. The paper of the words is solid, so nothing shows behind the letters. The arm and the hand of the owner show whole, inside the card and above the words. On any other screen the photo stands apart from the words.
 
 On a card, the words before the new price stand on its line, below the former price.
 

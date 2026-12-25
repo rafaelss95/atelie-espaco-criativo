@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { boxOf, overlaps } from '#tests/browser/helpers/boxes';
 import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { saveTheme, ThemeName, tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
   largePhoneViewport,
@@ -53,6 +54,18 @@ test('the words of the story slide over its still title and photo on a phone @no
   const drift = titleAfter.y - pictureAfter.y - (titleBefore.y - pictureBefore.y);
   expect(Math.abs(drift)).toBeLessThan(STILL_IN_PIXELS);
 });
+
+for (const theme of [ThemeName.DARK, ThemeName.LIGHT]) {
+  test(`nothing shows behind the words of the story in the ${theme} theme @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(phoneViewport);
+    await saveTheme(page, theme);
+    const { words } = await openStory(page);
+    await expect(words).toHaveCSS('background-color', await tokenColor(page, '--color-surface'));
+    await expect(words).toHaveCSS('opacity', '1');
+  });
+}
 
 for (const { lines, size } of [
   { lines: 3, size: narrowPhoneViewport },
