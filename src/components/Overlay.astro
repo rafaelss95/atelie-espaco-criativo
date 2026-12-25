@@ -2,7 +2,7 @@
 import IconButton from '#components/IconButton.astro';
 import { OverlayVariant } from '#source/overlay';
 
-type Properties = {
+type Props = {
   id: string;
   note?: string;
   title: string;
@@ -16,7 +16,7 @@ const {
   title,
   touchNote = note,
   variant = OverlayVariant.PLAIN,
-} = Astro.props as Properties;
+} = Astro.props;
 const noteId = `${id}-note`;
 const titleId = `${id}-title`;
 ---

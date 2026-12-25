@@ -4,9 +4,9 @@ import SchoolChildLayer from '#components/SchoolChildLayer.astro';
 import { ChildDrawing } from '#source/child-drawing';
 import type { SchoolChildName } from '#source/school-child-name';
 
-type Properties = { child: SchoolChildName };
+type Props = { child: SchoolChildName };
 
-const { child } = Astro.props as Properties;
+const { child } = Astro.props;
 ---
 <div
   aria-hidden="true"

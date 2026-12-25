@@ -3,12 +3,12 @@ import type { SchoolLabel } from '#source/school-labels';
 import SchoolLabelLink from '#components/SchoolLabelLink.astro';
 import type { SchoolLabelGroupWidth } from '#source/school-label-group';
 
-type Properties = {
+type Props = {
   schoolLabels: ReadonlyArray<SchoolLabel>;
   width: SchoolLabelGroupWidth;
 };
 
-const { schoolLabels, width } = Astro.props as Properties;
+const { schoolLabels, width } = Astro.props;
 ---
 <ul class="school-label-grid" data-width={width}>
   {schoolLabels.map((label) => (

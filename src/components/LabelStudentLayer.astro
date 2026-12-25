@@ -5,7 +5,7 @@ import type { ChildDrawing } from '#source/child-drawing';
 import type { SchoolChildName } from '#source/school-child-name';
 import { LabelStudentPlace } from '#source/label-student-place';
 
-type LabelStudentLayerProperties = {
+type Props = {
   child: SchoolChildName;
   drawing: ChildDrawing;
   layer: string;
@@ -18,8 +18,7 @@ const layers = import.meta.glob<ImageMetadata>(
   '/src/assets/label-students/*.webp',
   { eager: true, import: 'default' },
 );
-const { child, drawing, layer, place, pose } =
-  Astro.props as LabelStudentLayerProperties;
+const { child, drawing, layer, place, pose } = Astro.props;
 const shownShares = {
   [LabelStudentPlace.HOME]: { computer: 0.22, phone: 0.04 },
   [LabelStudentPlace.ORDER]: { computer: 0.15, phone: 0.05 },

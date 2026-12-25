@@ -4,11 +4,7 @@ import type { ImageMetadata } from 'astro';
 import type { SchoolChildName } from '#source/school-child-name';
 import { ChildDrawing } from '#source/child-drawing';
 
-type SchoolChildLayerProperties = {
-  child: SchoolChildName;
-  drawing?: ChildDrawing;
-  layer: string;
-};
+type Props = { child: SchoolChildName; drawing?: ChildDrawing; layer: string };
 
 const fileShares = { large: 0.76, medium: 0.6, small: 0.34, whole: 1 };
 const layers = import.meta.glob<LayerModule>(
@@ -16,11 +12,7 @@ const layers = import.meta.glob<LayerModule>(
   { eager: true },
 );
 const shownShares = { computer: 0.29, phone: 0.25, tablet: 0.39 };
-const {
-  child,
-  drawing = ChildDrawing.FILL,
-  layer,
-} = Astro.props as SchoolChildLayerProperties;
+const { child, drawing = ChildDrawing.FILL, layer } = Astro.props;
 const picture =
   layers[`/src/assets/school-children/${child}-${layer}.webp`]?.default;
 

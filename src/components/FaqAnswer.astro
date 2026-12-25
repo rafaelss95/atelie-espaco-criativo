@@ -2,9 +2,9 @@
 import type { SchoolChildName } from '#source/school-child-name';
 import FaqChild from '#components/FaqChild.astro';
 
-type FaqAnswerProperties = { child: SchoolChildName };
+type Props = { child: SchoolChildName };
 
-const { child } = Astro.props as FaqAnswerProperties;
+const { child } = Astro.props;
 ---
 <div class="faq-answer" data-child={child} data-part="faq-answer">
   <div class="faq-answer-child" data-part="faq-answer-child">

@@ -4,9 +4,9 @@ import schoolBoy from '#assets/school-boy.webp';
 import schoolGirl from '#assets/school-girl.webp';
 import { SchoolChildName } from '#source/school-child-name';
 
-type FaqChildProperties = { child: SchoolChildName };
+type Props = { child: SchoolChildName };
 
-const { child } = Astro.props as FaqChildProperties;
+const { child } = Astro.props;
 const picture = {
   [SchoolChildName.BOY]: schoolBoy,
   [SchoolChildName.GIRL]: schoolGirl,

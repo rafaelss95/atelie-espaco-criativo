@@ -1,9 +1,9 @@
 ---
 import { PriceKind } from '#source/price';
 
-type Properties = { amount: string; kind?: PriceKind; part?: string };
+type Props = { amount: string; kind?: PriceKind; part?: string | undefined };
 
-const { amount, kind = PriceKind.FINAL, part } = Astro.props as Properties;
+const { amount, kind = PriceKind.FINAL, part } = Astro.props;
 ---
 <span class="price" data-amount={kind} data-part={part}>
   {amount}

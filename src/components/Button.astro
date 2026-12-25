@@ -2,12 +2,12 @@
 import type { ButtonKind } from '#source/button';
 import { ButtonSize } from '#source/button';
 
-type ButtonProperties = {
+type Props = {
   dataKind: ButtonKind;
-  dataPart?: string;
+  dataPart?: string | undefined;
   href?: string;
   shouldShineOnArrival?: boolean;
-  size?: ButtonSize;
+  size?: ButtonSize | undefined;
 };
 
 const {
@@ -16,7 +16,7 @@ const {
   href,
   shouldShineOnArrival = false,
   size = ButtonSize.MEDIUM,
-} = Astro.props as ButtonProperties;
+} = Astro.props;
 const isLink = href != null;
 const Tag = isLink ? 'a' : 'button';
 ---

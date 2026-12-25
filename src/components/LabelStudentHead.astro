@@ -6,15 +6,14 @@ import { ChildDrawing } from '#source/child-drawing';
 import { labelStudentLayers } from '#source/label-student-layers';
 import type { LabelStudentPlace } from '#source/label-student-place';
 
-type LabelStudentHeadProperties = {
+type Props = {
   child: SchoolChildName;
   drawing: ChildDrawing;
   layer: string;
   place: LabelStudentPlace;
 };
 
-const { child, drawing, layer, place } =
-  Astro.props as LabelStudentHeadProperties;
+const { child, drawing, layer, place } = Astro.props;
 const hasFace =
   drawing === ChildDrawing.FILL && layer === labelStudentLayers[child].front;
 ---

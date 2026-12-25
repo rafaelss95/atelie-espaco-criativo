@@ -6,12 +6,9 @@ import { labelStudentLayers } from '#source/label-student-layers';
 import { LabelStudentPlace } from '#source/label-student-place';
 import type { SchoolChildName } from '#source/school-child-name';
 
-type LabelStudentProperties = {
-  child: SchoolChildName;
-  place: LabelStudentPlace;
-};
+type Props = { child: SchoolChildName; place: LabelStudentPlace };
 
-const { child, place } = Astro.props as LabelStudentProperties;
+const { child, place } = Astro.props;
 const { back, front } = labelStudentLayers[child];
 const drawings = {
   [LabelStudentPlace.HOME]: [ChildDrawing.FILL],
