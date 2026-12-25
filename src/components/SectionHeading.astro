@@ -1,26 +1,18 @@
 ---
 import type { IconComponent } from '#source/icon-component';
 import Pill from '#components/Pill.astro';
+import { SectionHeadingPlace } from '#source/section-heading';
 
-type SectionHeadingProperties = {
+type Props = {
   heading: string;
   icon: IconComponent;
-  isBesidePicture?: boolean;
   label: string;
+  place?: SectionHeadingPlace;
 };
 
-const {
-  heading,
-  icon,
-  isBesidePicture = false,
-  label,
-} = Astro.props as SectionHeadingProperties;
+const { heading, icon, label, place = SectionHeadingPlace.ALONE } = Astro.props;
 ---
-<div
-  class="section-heading"
-  data-beside-picture={isBesidePicture ? '' : undefined}
-  data-reveal-item
->
+<div class="section-heading" data-place={place} data-reveal-item>
   <Pill icon={icon} label={label} />
   <h2 class="section-heading-title title" data-part="section-title">
     {heading}
@@ -38,12 +30,12 @@ const {
     overflow-wrap: anywhere;
   }
 
-  .section-heading:not([data-beside-picture]) .section-heading-title {
+  .section-heading[data-place='alone'] .section-heading-title {
     font-size: var(--font-size-heading);
     line-height: var(--line-height-flat);
   }
 
-  .section-heading[data-beside-picture] .section-heading-title {
+  .section-heading[data-place='beside-picture'] .section-heading-title {
     @media (--beyond-upright-phone) {
       font-size: var(--font-size-heading);
       line-height: var(--line-height-flat);

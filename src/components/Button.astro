@@ -1,36 +1,31 @@
 ---
 import type { ButtonKind } from '#source/button';
+import { ButtonSize } from '#source/button';
 
-type ButtonProperties = {
+type Props = {
   dataKind: ButtonKind;
-  dataPart?: string;
+  dataPart?: string | undefined;
   href?: string;
-  isAttached?: boolean;
-  isCompact?: boolean;
-  isLarge?: boolean;
   shouldShineOnArrival?: boolean;
+  size?: ButtonSize | undefined;
 };
 
 const {
   dataKind,
   dataPart,
   href,
-  isAttached = false,
-  isCompact = false,
-  isLarge = false,
   shouldShineOnArrival = false,
-} = Astro.props as ButtonProperties;
+  size = ButtonSize.MEDIUM,
+} = Astro.props;
 const isLink = href != null;
 const Tag = isLink ? 'a' : 'button';
 ---
 <Tag
-  class:list={['button', { lift: !isAttached }]}
-  data-attached={isAttached ? '' : undefined}
-  data-compact={isCompact ? '' : undefined}
+  class:list={['button', { lift: size !== ButtonSize.FULL }]}
   data-kind={dataKind}
-  data-large={isLarge ? '' : undefined}
   data-part={dataPart}
   data-shine={shouldShineOnArrival ? '' : undefined}
+  data-size={size}
   href={href}
   rel={isLink ? 'noopener' : undefined}
   target={isLink ? '_blank' : undefined}
@@ -61,69 +56,10 @@ const Tag = isLink ? 'a' : 'button';
     justify-content: center;
   }
 
-  .button:not([data-attached]) {
+  .button:not([data-size='full']) {
     --shine-inset: -0.125rem;
     border: 0.125rem solid transparent;
     border-radius: var(--radius-pill);
-  }
-
-  .button[data-attached] {
-    --button-font-size: var(--font-size-18);
-    --medium-icon-size: 1.5rem;
-    border-radius: 0 0 var(--attached-end-radius, var(--radius-18))
-      var(--attached-start-radius, var(--radius-18));
-    min-height: 3.75rem;
-
-    .button-content {
-      @media (prefers-reduced-motion: no-preference) {
-        transition: scale var(--duration-350) var(--ease-spring);
-      }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        background-color var(--duration-250) ease,
-        opacity var(--duration-200) ease;
-    }
-  }
-
-  .button[data-attached]:active {
-    opacity: 0.85;
-
-    @media (hover: none) {
-      --button-background: var(--color-whatsapp-strong);
-    }
-  }
-
-  .button[data-attached]:active .button-content {
-    @media (prefers-reduced-motion: no-preference) {
-      scale: 0.95;
-    }
-  }
-
-  .button[data-attached]:focus-visible {
-    outline: 0.1875rem solid var(--color-fixed-white);
-    outline-offset: -0.4375rem;
-  }
-
-  .button[data-attached]:hover {
-    @media (hover: hover) {
-      --button-background: var(--color-whatsapp-strong);
-    }
-  }
-
-  .button[data-compact] {
-    --button-room: 0rem;
-    min-height: var(--touch-size);
-    text-align: center;
-
-    @media (--screen-from-45) {
-      --button-padding: var(--space-16);
-    }
-
-    @media (--small-screen) {
-      --button-padding: var(--space-12);
-    }
   }
 
   .button[data-kind='outline'] {
@@ -160,12 +96,71 @@ const Tag = isLink ? 'a' : 'button';
     color: var(--color-fixed-white);
   }
 
-  .button[data-kind='whatsapp']:not([data-attached], [data-compact]) {
+  .button[data-kind='whatsapp']:not([data-size='compact'], [data-size='full']) {
     box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
     min-height: var(--button-height, 3.25rem);
   }
 
-  .button[data-large] {
+  .button[data-size='compact'] {
+    --button-room: 0rem;
+    min-height: var(--touch-size);
+    text-align: center;
+
+    @media (--screen-from-45) {
+      --button-padding: var(--space-16);
+    }
+
+    @media (--small-screen) {
+      --button-padding: var(--space-12);
+    }
+  }
+
+  .button[data-size='full'] {
+    --button-font-size: var(--font-size-18);
+    --medium-icon-size: 1.5rem;
+    border-radius: 0 0 var(--attached-end-radius, var(--radius-18))
+      var(--attached-start-radius, var(--radius-18));
+    min-height: 3.75rem;
+
+    .button-content {
+      @media (prefers-reduced-motion: no-preference) {
+        transition: scale var(--duration-350) var(--ease-spring);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--duration-250) ease,
+        opacity var(--duration-200) ease;
+    }
+  }
+
+  .button[data-size='full']:active {
+    opacity: 0.85;
+
+    @media (hover: none) {
+      --button-background: var(--color-whatsapp-strong);
+    }
+  }
+
+  .button[data-size='full']:active .button-content {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.95;
+    }
+  }
+
+  .button[data-size='full']:focus-visible {
+    outline: 0.1875rem solid var(--color-fixed-white);
+    outline-offset: -0.4375rem;
+  }
+
+  .button[data-size='full']:hover {
+    @media (hover: hover) {
+      --button-background: var(--color-whatsapp-strong);
+    }
+  }
+
+  .button[data-size='large'] {
     --button-font-size: var(--font-size-18);
     --button-height: var(--large-button-height, 3.75rem);
     --button-padding: var(--space-32);

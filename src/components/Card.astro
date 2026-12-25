@@ -1,9 +1,9 @@
 ---
 import type { CardVariant } from '#source/card';
 
-type CardProperties = { variant: CardVariant };
+type Props = { variant: CardVariant };
 
-const { variant } = Astro.props as CardProperties;
+const { variant } = Astro.props;
 ---
 <article class="card float" data-variant={variant}>
   <slot />

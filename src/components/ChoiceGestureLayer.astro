@@ -1,13 +1,13 @@
 ---
 import { ChoiceGesture } from '#source/choice-gesture';
 
-type Properties = { gesture: ChoiceGesture };
+type Props = { gesture: ChoiceGesture };
 
 const partsByGesture: Partial<Record<ChoiceGesture, ReadonlyArray<string>>> = {
   [ChoiceGesture.GLOSS]: ['gloss'],
   [ChoiceGesture.POUR]: ['water', 'drop-1', 'drop-2', 'drop-3', 'drop-4'],
 };
-const { gesture } = Astro.props as Properties;
+const { gesture } = Astro.props;
 const parts = partsByGesture[gesture];
 ---
 {parts != null && (

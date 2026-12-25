@@ -1,13 +1,11 @@
 ---
-type Properties = { amount: string; isStruck?: boolean; part?: string };
+import { PriceKind } from '#source/price';
 
-const { amount, isStruck = false, part } = Astro.props as Properties;
+type Props = { amount: string; kind?: PriceKind; part?: string | undefined };
+
+const { amount, kind = PriceKind.FINAL, part } = Astro.props;
 ---
-<span
-  class="price"
-  data-amount={isStruck ? 'former' : 'final'}
-  data-part={part}
->
+<span class="price" data-amount={kind} data-part={part}>
   {amount}
 </span>
 <style>

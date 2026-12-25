@@ -1,9 +1,9 @@
 ---
 import type { SchoolChildName } from '#source/school-child-name';
 
-type LabelBalloonProperties = { child: SchoolChildName; words: string };
+type Props = { child: SchoolChildName; words: string };
 
-const { child, words } = Astro.props as LabelBalloonProperties;
+const { child, words } = Astro.props;
 ---
 <p class="balloon label-balloon" data-child={child} data-part="label-balloon">
   {words}

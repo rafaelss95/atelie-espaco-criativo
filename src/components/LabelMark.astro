@@ -1,7 +1,7 @@
 ---
-type Properties = { mark: string };
+type Props = { mark: string };
 
-const { mark } = Astro.props as Properties;
+const { mark } = Astro.props;
 ---
 <span class="label-mark lettering" data-mark={mark}>
   {mark}

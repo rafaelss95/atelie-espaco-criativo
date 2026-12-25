@@ -2,9 +2,9 @@
 import { shopMapHref } from '#source/map-href';
 import { addressText } from '#source/shop';
 
-type Properties = { text: string };
+type Props = { text: string };
 
-const { text } = Astro.props as Properties;
+const { text } = Astro.props;
 const address = addressText();
 const [before, after] = text.split(address);
 ---

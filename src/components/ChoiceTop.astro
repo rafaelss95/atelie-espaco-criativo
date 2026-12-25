@@ -1,7 +1,7 @@
 ---
-type Properties = { label: string; note?: string };
+type Props = { label: string; note?: string };
 
-const { label, note } = Astro.props as Properties;
+const { label, note } = Astro.props;
 ---
 <div class="choice-top">
   <p class="choice-top-names" data-part="choice-title">

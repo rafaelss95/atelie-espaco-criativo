@@ -1,9 +1,9 @@
 ---
 import type { IconComponent } from '#source/icon-component';
 
-type PillProperties = { icon: IconComponent; label: string };
+type Props = { icon: IconComponent; label: string };
 
-const { icon: Icon, label } = Astro.props as PillProperties;
+const { icon: Icon, label } = Astro.props;
 ---
 <span class="pill" data-part="pill">
   <Icon />

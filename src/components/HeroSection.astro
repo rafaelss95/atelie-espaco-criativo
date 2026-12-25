@@ -5,6 +5,7 @@ import SchoolChild from '#components/SchoolChild.astro';
 import SchoolDoodles from '#components/SchoolDoodles.astro';
 import SchoolLabelLink from '#components/SchoolLabelLink.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
+import { ButtonSize } from '#source/button';
 import { copy } from '#source/copy';
 import { SchoolChildName } from '#source/school-child-name';
 import { SchoolLabelCategory } from '#source/school-label-category';
@@ -54,9 +55,9 @@ const kits = schoolLabels.filter(
       <div class="hero-section-actions" data-part="hero-actions">
         <WhatsAppButton
           href={whatsappSiteOrderHref()}
-          isLarge
           partId="hero-whatsapp"
           shouldShineOnArrival
+          size={ButtonSize.LARGE}
         />
       </div>
       <HeroPromises />

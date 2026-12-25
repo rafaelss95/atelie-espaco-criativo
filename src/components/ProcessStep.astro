@@ -1,9 +1,9 @@
 ---
 import { toneAt } from '#source/school-label-tone';
 
-type ProcessStepProperties = { position: number; title: string };
+type Props = { position: number; title: string };
 
-const { position, title } = Astro.props as ProcessStepProperties;
+const { position, title } = Astro.props;
 ---
 <li class="process-step" data-tone={toneAt(position)}>
   <div

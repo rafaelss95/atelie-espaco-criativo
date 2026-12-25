@@ -1,11 +1,12 @@
 ---
 import SchoolChildHead from '#components/SchoolChildHead.astro';
 import SchoolChildLayer from '#components/SchoolChildLayer.astro';
+import { ChildDrawing } from '#source/child-drawing';
 import type { SchoolChildName } from '#source/school-child-name';
 
-type Properties = { child: SchoolChildName };
+type Props = { child: SchoolChildName };
 
-const { child } = Astro.props as Properties;
+const { child } = Astro.props;
 ---
 <div
   aria-hidden="true"
@@ -15,17 +16,14 @@ const { child } = Astro.props as Properties;
 >
   <div class="school-child-figure" data-child={child} data-pose="figure">
     <div class="school-child-breath">
-      {[true, false].map((isOutline) => (
-        <div
-          class="school-child-drawing"
-          data-outline={isOutline ? '' : undefined}
-        >
-          <SchoolChildLayer child={child} isOutline={isOutline} layer="body" />
-          <SchoolChildHead child={child} isOutline={isOutline} />
-          <SchoolChildLayer child={child} isOutline={isOutline} layer="arm" />
+      {[ChildDrawing.OUTLINE, ChildDrawing.FILL].map((drawing) => (
+        <div class="school-child-drawing" data-drawing={drawing}>
+          <SchoolChildLayer child={child} drawing={drawing} layer="body" />
+          <SchoolChildHead child={child} drawing={drawing} />
+          <SchoolChildLayer child={child} drawing={drawing} layer="arm" />
           <SchoolChildLayer
             child={child}
-            isOutline={isOutline}
+            drawing={drawing}
             layer="raised-arm"
           />
         </div>
@@ -66,7 +64,7 @@ const { child } = Astro.props as Properties;
     position: absolute;
   }
 
-  .school-child-drawing[data-outline] {
+  .school-child-drawing[data-drawing='outline'] {
     display: var(--child-outline-display);
   }
 

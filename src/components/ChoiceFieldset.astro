@@ -9,14 +9,14 @@ import type { ChoiceGesture } from '#source/choice-gesture';
 type ChoiceOption = {
   details: ChoiceDetails;
   gesture: ChoiceGesture;
-  originalPriceInReais?: number;
-  priceInReais?: number;
+  originalPriceInReais?: number | undefined;
+  priceInReais?: number | undefined;
   value: string;
 };
 
-type Properties = { label: string; name: string; options: ChoiceOption[] };
+type Props = { label: string; name: string; options: ChoiceOption[] };
 
-const { label, name, options } = Astro.props as Properties;
+const { label, name, options } = Astro.props;
 ---
 <fieldset aria-label={label} class="choice-fieldset">
   <ChoiceTop label={label} />

@@ -7,6 +7,7 @@ import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
 import { joinedUses } from '#source/joined-uses';
+import { PictureLoadingSize } from '#source/picture-loading';
 import {
   cardDescription,
   cardMaterial,
@@ -20,7 +21,7 @@ import {
   schoolLabelOriginalPrice,
 } from '#source/school-label-price';
 
-type Properties = { isFirst?: boolean; label: SchoolLabel };
+type Props = { isFirst?: boolean; label: SchoolLabel };
 
 const wideSizeByCategory = {
   [SchoolLabelCategory.KEYCHAIN]: '16rem',
@@ -28,7 +29,7 @@ const wideSizeByCategory = {
   [SchoolLabelCategory.SHEET]: '21rem',
   [SchoolLabelCategory.STICKER]: '16rem',
 } satisfies Record<SchoolLabelCategory, string>;
-const { isFirst = false, label } = Astro.props as Properties;
+const { isFirst = false, label } = Astro.props;
 const material = cardMaterial(label);
 const originalPrice = schoolLabelOriginalPrice(label);
 const quantity = cardQuantity(label);
@@ -45,7 +46,7 @@ const wideSize = wideSizeByCategory[label.category];
   <strong class="lettering school-label-link-name">{label.name}</strong>
   <span class="school-label-link-body">
     <span class="school-label-link-picture" data-part="label-picture">
-      <PictureLoading isSmall />
+      <PictureLoading size={PictureLoadingSize.SMALL} />
       <SchoolLabelPicture
         isFirst={isFirst}
         label={label}

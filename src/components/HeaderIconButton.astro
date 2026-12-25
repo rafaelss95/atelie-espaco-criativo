@@ -1,7 +1,7 @@
 ---
 import { HeaderIconTone } from '#source/header-icon-tone';
 
-type HeaderIconButtonProperties = {
+type Props = {
   'aria-controls'?: string;
   ariaExpanded?: boolean;
   ariaLabel: string;
@@ -19,7 +19,7 @@ const {
   href,
   tone,
   tooltip,
-} = Astro.props as HeaderIconButtonProperties;
+} = Astro.props;
 const isLink = href != null;
 const Tag = isLink ? 'a' : 'button';
 ---

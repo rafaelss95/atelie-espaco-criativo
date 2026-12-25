@@ -2,9 +2,9 @@
 import { Picture } from 'astro:assets';
 import label from '#assets/label-size-large.webp';
 
-type ProcessLabelProperties = { sizes?: string };
+type Props = { sizes?: string };
 
-const { sizes = 'min(46vw, 17.25rem)' } = Astro.props as ProcessLabelProperties;
+const { sizes = 'min(46vw, 17.25rem)' } = Astro.props;
 ---
 <Picture
   alt=""

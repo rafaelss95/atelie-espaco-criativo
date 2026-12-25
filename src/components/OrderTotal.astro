@@ -2,9 +2,9 @@
 import FormerPrice from '#components/FormerPrice.astro';
 import { copy } from '#source/copy';
 
-type Properties = { amount: string; originalAmount: string | null };
+type Props = { amount: string; originalAmount: string | null };
 
-const { amount, originalAmount } = Astro.props as Properties;
+const { amount, originalAmount } = Astro.props;
 ---
 <p
   class="order-total"

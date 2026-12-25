@@ -5,9 +5,9 @@ import LabelStudent from '#components/LabelStudent.astro';
 import { LabelStudentPlace } from '#source/label-student-place';
 import { SchoolChildName } from '#source/school-child-name';
 
-type Properties = { alt: string };
+type Props = { alt: string };
 
-const { alt } = Astro.props as Properties;
+const { alt } = Astro.props;
 ---
 <span class="label-extra-pictures">
   <Picture

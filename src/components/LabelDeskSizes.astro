@@ -4,9 +4,9 @@ import ZoomIcon from '#components/ZoomIcon.astro';
 import { copy } from '#source/copy';
 import type { LabelDeskView } from '#source/label-desks';
 
-type Properties = { hasSizes: boolean; views: ReadonlyArray<LabelDeskView> };
+type Props = { hasSizes: boolean; views: ReadonlyArray<LabelDeskView> };
 
-const { hasSizes, views } = Astro.props as Properties;
+const { hasSizes, views } = Astro.props;
 ---
 <div
   aria-label={copy.text.labelDeskViews}

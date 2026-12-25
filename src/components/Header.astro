@@ -8,6 +8,7 @@ import MoonIcon from '#components/MoonIcon.astro';
 import SunIcon from '#components/SunIcon.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import { ButtonSize } from '#source/button';
 import { copy } from '#source/copy';
 import { HeaderIconTone } from '#source/header-icon-tone';
 import { INSTAGRAM_URL } from '#source/shop';
@@ -59,7 +60,10 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
           </HeaderIconButton>
         </div>
         <div class="header-order-button">
-          <WhatsAppButton href={whatsappSiteOrderHref()} isCompact />
+          <WhatsAppButton
+            href={whatsappSiteOrderHref()}
+            size={ButtonSize.COMPACT}
+          />
         </div>
       </div>
     </div>

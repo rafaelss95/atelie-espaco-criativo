@@ -8,9 +8,9 @@ import { copy } from '#source/copy';
 import type { LabelDesk } from '#source/label-desks';
 import { labelSizes } from '#source/label-sizes';
 
-type Properties = { desk: LabelDesk };
+type Props = { desk: LabelDesk };
 
-const { desk } = Astro.props as Properties;
+const { desk } = Astro.props;
 const { hasSizes, labels, picture, pictureAlt, views } = desk;
 const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
 ---
