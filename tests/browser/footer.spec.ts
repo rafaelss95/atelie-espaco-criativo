@@ -8,6 +8,7 @@ import {
   expectInsideScreen,
   overlaps,
 } from '#tests/browser/helpers/boxes';
+import { enlargeText } from '#tests/browser/helpers/letters';
 import { settle } from '#tests/browser/helpers/motion';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import {
@@ -25,6 +26,7 @@ const HALF = 0.5;
 const KIT_PATH = '/etiquetas/kit-basico';
 const SIDE_GAP_IN_PIXELS = 12;
 const SMALL_STEP_IN_PIXELS = 8;
+const STACKED_LIMIT_IN_PIXELS = 424;
 const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const shortScreen = { height: 600, width: desktopViewport.width };
@@ -61,22 +63,34 @@ for (const size of [narrowPhoneViewport, phoneViewport, largePhoneViewport, desk
   });
 }
 
-test('the footer stacks its texts on a phone @no-tablet', async ({ page }) => {
-  await page.setViewportSize(phoneViewport);
-  const { delivery, legal, tagline } = await openFooter(page);
-  expect(delivery.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
-  expect(legal.y).toBeGreaterThanOrEqual(delivery.y + delivery.height);
-  expect(legal.x).toBe(tagline.x);
-});
+for (const width of [phoneViewport.width, STACKED_LIMIT_IN_PIXELS]) {
+  test(`the footer stacks its texts at ${String(width)} pixels @no-tablet`, async ({ page }) => {
+    await page.setViewportSize({ height: phoneViewport.height, width });
+    expectStacked(await openFooter(page));
+  });
+}
 
-test('the footer sets the copyright beside the delivery on a wide phone @no-tablet', async ({
+for (const width of [STACKED_LIMIT_IN_PIXELS + 1, largePhoneViewport.width]) {
+  test(`the footer sets the copyright beside the delivery at ${String(width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ height: phoneViewport.height, width });
+    const { delivery, legal, tagline } = await openFooter(page);
+    expect(delivery.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
+    expect(legal.x).toBeGreaterThanOrEqual(delivery.x + delivery.width + SIDE_GAP_IN_PIXELS);
+    expect(Math.abs(legal.y - delivery.y)).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
+  });
+}
+
+test('the footer stacks its texts when a wide phone enlarges the letters @no-tablet @touch', async ({
   page,
 }) => {
   await page.setViewportSize(largePhoneViewport);
-  const { delivery, legal, tagline } = await openFooter(page);
-  expect(delivery.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
-  expect(legal.x).toBeGreaterThanOrEqual(delivery.x + delivery.width + SIDE_GAP_IN_PIXELS);
-  expect(Math.abs(legal.y - delivery.y)).toBeLessThanOrEqual(TEXT_TOLERANCE_IN_PIXELS);
+  await openFooter(page);
+  await enlargeText(page);
+  await expect(async () => {
+    expectStacked(await footerBoxes(page));
+  }).toPass();
 });
 
 test('the footer sets the copyright on the right of a wide screen @no-tablet', async ({ page }) => {
@@ -214,15 +228,25 @@ async function expectOrderInSight(page: Page): Promise<void> {
   expect(overlaps(await boxOf(order), await boxOf(footer))).toBe(false);
 }
 
-async function openFooter(page: Page): Promise<FooterBoxes> {
-  await page.goto('/');
-  await scrollToEnd(page);
+function expectStacked({ delivery, legal, tagline }: FooterBoxes): void {
+  expect(delivery.y).toBeGreaterThanOrEqual(tagline.y + tagline.height);
+  expect(legal.y).toBeGreaterThanOrEqual(delivery.y + delivery.height);
+  expect(legal.x).toBe(tagline.x);
+}
+
+async function footerBoxes(page: Page): Promise<FooterBoxes> {
   const footer = page.getByRole('contentinfo');
   return {
     delivery: await boxOf(footer.locator('[data-part="footer-delivery"]')),
     legal: await boxOf(footer.locator('[data-part="footer-legal"]')),
     tagline: await boxOf(footer.locator('[data-part="footer-tagline"]')),
   };
+}
+
+async function openFooter(page: Page): Promise<FooterBoxes> {
+  await page.goto('/');
+  await scrollToEnd(page);
+  return footerBoxes(page);
 }
 
 async function openWithoutRoomForFooter(page: Page): Promise<void> {

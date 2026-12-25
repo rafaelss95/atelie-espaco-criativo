@@ -46,7 +46,8 @@ const Tag = isLink ? 'a' : 'button';
     font-weight: 800;
     justify-content: center;
     line-height: var(--line-height-snug);
-    padding: var(--space-10) var(--button-padding, var(--space-20));
+    padding: var(--button-room, var(--space-10))
+      var(--button-padding, var(--space-20));
     position: relative;
   }
 
@@ -107,8 +108,9 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .button[data-compact] {
+    --button-room: 0rem;
     min-height: 2.75rem;
-    white-space: nowrap;
+    text-align: center;
 
     @media (--screen-from-45) {
       --button-padding: var(--space-16);

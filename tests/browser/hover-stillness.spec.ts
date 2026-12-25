@@ -17,7 +17,7 @@ const edges = [
 const movingParts = [
   { name: 'a kit card', selector: '[data-part="hero-stage"] [data-part="school-label-link"]' },
   { name: 'a product card', selector: '[data-part="school-label-link"]:has-text("Chaveiro")' },
-  { name: 'the story card', selector: '[data-variant="about"]' },
+  { name: 'the story card', selector: '#nossa-historia [data-variant="plain"]' },
   { name: 'the main button', selector: '[data-part="hero-whatsapp"]' },
   { name: 'a question', selector: '[data-part="faq-item"]' },
 ];
