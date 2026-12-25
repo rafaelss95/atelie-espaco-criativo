@@ -14,7 +14,7 @@ const policyUpdateDate = new Date('2026-12-23T12:00:00-03:00');
 <section class="privacy-policy" data-part="privacy-policy">
   <BackLink />
   <div class="privacy-policy-heading">
-    <h1 class="privacy-policy-title">{copy.text.privacyTitle}</h1>
+    <h1 class="privacy-policy-title title">{copy.text.privacyTitle}</h1>
     <p class="privacy-policy-text">{copy.text.privacyIntro}</p>
   </div>
   {privacyTopics(metrics).map(({ text, title }) => (
@@ -63,10 +63,7 @@ const policyUpdateDate = new Date('2026-12-23T12:00:00-03:00');
   }
 
   .privacy-policy-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
     font-size: var(--font-size-heading);
-    font-weight: var(--font-weight-display);
     line-height: var(--line-height-snug);
   }
 

@@ -39,7 +39,7 @@ type PictureModule = { default: ImageMetadata };
     />
     <Image
       alt={label.pictureAlt}
-      class="school-label-picture"
+      class="photo school-label-picture"
       data-part="school-label-picture"
       data-picture={label.pictureName}
       format="webp"
@@ -53,12 +53,7 @@ type PictureModule = { default: ImageMetadata };
 )}
 <style>
   .school-label-picture {
-    display: block;
-    filter: var(--photo-filter);
-    height: 100%;
-    object-fit: cover;
     transform: scale(var(--label-picture-scale));
-    width: 100%;
 
     @media (prefers-reduced-motion: no-preference) {
       transition: transform var(--duration-450) var(--ease-spring);

@@ -70,7 +70,7 @@ const { label } = Astro.props;
   .enlarge-label-picture-frame:has(:focus-visible)::after {
     content: '';
     inset: 0;
-    outline: 0.1875rem solid var(--color-accent);
+    outline: var(--line-focus);
     outline-offset: -0.25rem;
     pointer-events: none;
     position: absolute;

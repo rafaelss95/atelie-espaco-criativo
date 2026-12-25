@@ -10,9 +10,19 @@ Text shown to shoppers is Brazilian Portuguese and lives in `source/copy.ts`. Ev
 
 Shop-managed content such as feedback, label texts, and prices comes from the migrations and the D1 API. Public route files in `src/pages` stay Portuguese.
 
+## Components
+
+Options that exclude each other are one enum with a default, never a boolean for each. The size of a button is `ButtonSize`, so no button asks to be compact and large at once.
+
+A component takes at most one boolean, for a yes or no that stands on its own, such as `shouldShineOnArrival`. The toolkit counts them, and a person tells whether one of them is really a look and belongs in an enum.
+
+The type of the props of a component is called `Props`. Astro and the toolkit read only that name, so with another one both checks pass in silence.
+
 ## Style sheets
 
 Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.
+
+A value that repeats is a token in `src/styles/tokens.css`. A look that components share, such as the letters of a title or a balloon, is a class in `src/styles/shared.css`, and the component keeps only what is its own. A shared keyframe lives in `src/styles/motion.css`.
 
 ## Shop
 
@@ -49,6 +59,8 @@ The desk keeps one height with any order and never scrolls, with one text at a t
 A dialog with a picture keeps its place while the picture loads. `PictureLoading` writes on a label until then.
 
 The photo of an item has the same drawing on its page and on its card, where it is small and has no words. The page brings the drawing behind the photo, so it shows before the scripts arrive and a ready photo covers it. It waits a moment to appear, so a photo that is already on the phone never blinks. Off the screen it rests.
+
+Each label size of the home page has a magnifier beside its measure, and a touch anywhere on its line enlarges its supplies. The supplies show whole with no scroll, one below the other on a phone held upright and side by side on any other screen. The large picture loads only after the touch. `LabelSupplies` cuts the supplies from one picture per size, drawn for sharp screens, and a new picture keeps equal parts.
 
 An enlarged picture fills a phone held upright. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
 

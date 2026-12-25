@@ -3,7 +3,7 @@ import { copy } from '#source/copy';
 ---
 <button
   aria-label={copy.text.closeButton}
-  class="icon-button lift"
+  class="icon-button lift round-button"
   data-part="overlay-close"
   data-tooltip={copy.text.closeButton}
   type="button"
@@ -12,21 +12,12 @@ import { copy } from '#source/copy';
 </button>
 <style>
   .icon-button {
-    align-items: center;
-    background: transparent;
-    border: 0;
-    border-radius: 50%;
     color: var(--icon-button-color, var(--color-text));
-    display: inline-flex;
-    flex: none;
     font-size: var(--font-size-22);
     font-weight: 900;
-    height: 2.75rem;
-    justify-content: center;
+    height: var(--touch-size);
     line-height: var(--line-height-flat);
-    padding: 0;
-    position: relative;
-    width: 2.75rem;
+    width: var(--touch-size);
   }
 
   .icon-button:active:hover {

@@ -14,7 +14,7 @@ const { heading, icon, label, place = SectionHeadingPlace.ALONE } = Astro.props;
 ---
 <div class="section-heading" data-place={place} data-reveal-item>
   <Pill icon={icon} label={label} />
-  <h2 class="section-heading-title" data-part="section-title">
+  <h2 class="section-heading-title title" data-part="section-title">
     {heading}
   </h2>
 </div>
@@ -27,9 +27,6 @@ const { heading, icon, label, place = SectionHeadingPlace.ALONE } = Astro.props;
   }
 
   .section-heading-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-display);
     overflow-wrap: anywhere;
   }
 

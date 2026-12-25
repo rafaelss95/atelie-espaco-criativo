@@ -12,7 +12,7 @@ const extra = await activeLabelExtra();
     <input
       aria-describedby="label-extra-detail"
       aria-labelledby="label-extra-name label-extra-price"
-      class="label-extra-input"
+      class="cover-input"
       data-extra-price={extra.priceInReais}
       name="label-extra"
       type="checkbox"
@@ -24,7 +24,7 @@ const extra = await activeLabelExtra();
     <span class="label-extra-body">
       <span class="label-extra-head">
         <span class="label-extra-offer">
-          <strong class="label-extra-name" id="label-extra-name">
+          <strong class="label-extra-name title" id="label-extra-name">
             {copy.text.labelExtraAdd}
           </strong>{' '}
           <span class="label-extra-price" id="label-extra-price">
@@ -149,20 +149,7 @@ const extra = await activeLabelExtra();
     }
   }
 
-  .label-extra-input {
-    appearance: none;
-    height: 100%;
-    inset: 0;
-    opacity: 0;
-    position: absolute;
-    width: 100%;
-    z-index: var(--layer-raised);
-  }
-
   .label-extra-name {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-display);
     grid-area: name;
     line-height: var(--line-height-snug);
 
@@ -245,7 +232,7 @@ const extra = await activeLabelExtra();
   }
 
   .label-extra:has(:focus-visible)::after {
-    border: 0.1875rem solid var(--color-accent);
+    border: var(--line-focus);
     content: '';
     inset: 0;
     pointer-events: none;

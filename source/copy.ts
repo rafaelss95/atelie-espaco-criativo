@@ -267,6 +267,10 @@ export function labelOrderGreeting(product: string): string {
   return `Olá! Tenho interesse em ${product} e gostaria de fazer um pedido.`;
 }
 
+export function labelSizeTitle(mark: string, measure: string): string {
+  return `Etiqueta ${mark}, ${measure}`;
+}
+
 export function schoolLabelClass(value: string): string {
   return `Turma: ${value}`;
 }

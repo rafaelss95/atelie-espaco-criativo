@@ -17,7 +17,7 @@ const isSmall = size === PictureLoadingSize.SMALL;
   role={isSmall ? undefined : 'status'}
 >
   <span aria-hidden="true" class="picture-loading-label">
-    <span class="picture-loading-line">
+    <span class="lettering picture-loading-line">
       <span class="picture-loading-reveal">
         <span class="picture-loading-word">{copy.text.childNameLabel}</span>
       </span>
@@ -83,9 +83,7 @@ const isSmall = size === PictureLoadingSize.SMALL;
   .picture-loading-line {
     border-bottom: 0.1875rem dotted var(--label-tone-ink);
     display: block;
-    font-family: var(--font-display);
     font-size: var(--loading-word-size);
-    font-weight: var(--font-weight-display);
     line-height: var(--line-height-snug);
   }
 

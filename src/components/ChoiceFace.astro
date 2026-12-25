@@ -10,7 +10,7 @@ const { mark, measure, price, title, use } = details;
 <span class="choice-face" data-part="choice-face">
   <slot />
   {mark != null && (
-    <span class="choice-face-mark" data-part="choice-mark">
+    <span class="choice-face-mark title" data-part="choice-mark">
       {mark}
     </span>
   )}{' '}
@@ -40,7 +40,7 @@ const { mark, measure, price, title, use } = details;
     isolation: isolate;
     justify-items: center;
     line-height: var(--line-height-snug);
-    min-height: 2.75rem;
+    min-height: var(--touch-size);
     outline: var(--choice-outline, none);
     outline-offset: 0.1875rem;
     overflow-wrap: anywhere;
@@ -63,10 +63,7 @@ const { mark, measure, price, title, use } = details;
   }
 
   .choice-face-mark {
-    color: var(--color-heading);
-    font-family: var(--font-display);
     font-size: var(--font-size-22);
-    font-weight: var(--font-weight-display);
     transform-origin: 50% 100%;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -89,7 +86,7 @@ const { mark, measure, price, title, use } = details;
   }
 
   .choice-face-use {
-    border-top: 0.0625rem solid var(--color-border);
+    border-top: var(--line-thin);
     color: var(--color-text-muted);
     font-size: min(3.75vw, var(--font-size-13));
     font-weight: 600;

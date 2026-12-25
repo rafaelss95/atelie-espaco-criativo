@@ -18,7 +18,7 @@ const originalPrice = schoolLabelOriginalPrice(label);
 ---
 <div class="school-label-summary" data-part="school-label-summary">
   <div class="school-label-summary-layout" data-category={label.category}>
-    <h1 class="school-label-summary-title" data-part="label-title">
+    <h1 class="school-label-summary-title title" data-part="label-title">
       {label.name}
     </h1>
     <p class="school-label-summary-price">
@@ -54,7 +54,7 @@ const originalPrice = schoolLabelOriginalPrice(label);
     container-type: inline-size;
 
     @media (--screen-from-60) {
-      border-bottom: 0.0625rem solid var(--color-border);
+      border-bottom: var(--line-thin);
       padding: 0 var(--space-18) var(--space-12);
     }
 
@@ -150,10 +150,7 @@ const originalPrice = schoolLabelOriginalPrice(label);
   }
 
   .school-label-summary-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
     font-size: var(--font-size-label-name);
-    font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
     overflow-wrap: break-word;
   }

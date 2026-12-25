@@ -17,7 +17,7 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
 >
   <div class="cookie-notice-copy">
     <h2
-      class="cookie-notice-title cookie-notice-wide-only"
+      class="cookie-notice-title cookie-notice-wide-only title"
       id="cookie-notice-title"
     >
       {copy.text.cookieNoticeTitle}
@@ -50,7 +50,7 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
     z-index: var(--layer-notice);
 
     @media (--screen-from-45) {
-      border: 0.0625rem solid var(--color-border);
+      border: var(--line-thin);
       border-radius: var(--radius-card);
       bottom: 1.5rem;
       box-shadow: var(--shadow-large);
@@ -61,7 +61,7 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
 
     @media (--small-screen) {
       border-radius: var(--radius-18) var(--radius-18) 0 0;
-      border-top: 0.0625rem solid var(--color-border);
+      border-top: var(--line-thin);
       bottom: 0;
       left: 0;
       padding: var(--space-6) var(--space-12)
@@ -135,10 +135,7 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
   }
 
   .cookie-notice-title {
-    color: var(--color-heading);
-    font-family: var(--font-display);
     font-size: var(--font-size-18);
-    font-weight: var(--font-weight-display);
     line-height: var(--line-height-snug);
   }
 
