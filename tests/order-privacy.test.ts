@@ -1,13 +1,15 @@
 import { expect, test } from 'vitest';
 import { labelOrderName } from '#source/copy';
 import { withoutOrderMessage, withoutOrderMessages } from '#source/order-privacy';
+import { shop } from '#source/shop';
 import { whatsappMeHref } from '#source/whatsapp-href';
 
 const CHILD_NAME = "Helena D'Ávila (Lena)";
 const ORDER_ADDRESS = whatsappMeHref(labelOrderName(CHILD_NAME));
+const SAFE_ADDRESS = `https://wa.me/${shop.whatsapp}`;
 
 test('an order link loses its message', () => {
-  expect(withoutOrderMessage(ORDER_ADDRESS)).toBe(whatsappMeHref());
+  expect(withoutOrderMessage(ORDER_ADDRESS)).toBe(SAFE_ADDRESS);
 });
 
 test('a text without an order link stays the same', () => {
@@ -28,7 +30,7 @@ test('an event loses the message of the order wherever it is', () => {
   const safeEvent = withoutOrderMessages(event);
   expect(JSON.stringify(safeEvent)).not.toContain('Helena');
   expect(safeEvent?.properties).toMatchObject({
-    $elements_chain: `a:attr__href="${whatsappMeHref()}"nth-child="1"`,
+    $elements_chain: `a:attr__href="${SAFE_ADDRESS}"nth-child="1"`,
     location: 'header',
   });
 });

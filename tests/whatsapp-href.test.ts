@@ -3,12 +3,13 @@ import { shop } from '#source/shop';
 import {
   whatsappMeHref,
   whatsappSiteOrderHref,
+  whatsappSitePrivacyHref,
   whatsappSiteQuestionHref,
 } from '#source/whatsapp-href';
 
 test('builds WhatsApp links from the shop number', () => {
-  expect(whatsappMeHref()).toBe(`https://wa.me/${shop.whatsapp}`);
   expect(whatsappSiteOrderHref()).toContain(`https://wa.me/${shop.whatsapp}?text=`);
+  expect(messageOf(whatsappSitePrivacyHref())).toContain('privacidade dos meus dados');
   expect(messageOf(whatsappSiteQuestionHref())).toContain('tenho uma dúvida');
 });
 
