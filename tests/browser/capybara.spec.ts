@@ -55,7 +55,7 @@ test('the capybara rests beside a whole name with reduced motion', async ({ page
   await expect(name).toHaveAttribute('data-written', '');
   await expect(namesOf(page).last()).not.toHaveAttribute('data-written');
   const strokes = await name.locator('path').count();
-  expect(await name.evaluate(shownStrokes)).toBe(strokes);
+  await expect.poll(() => name.evaluate(shownStrokes)).toBe(strokes);
   await expect(labelOf(page).locator('[data-pose][style*="transform"]')).toHaveCount(0);
 });
 
