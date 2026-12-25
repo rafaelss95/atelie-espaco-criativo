@@ -1,10 +1,19 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { desktopViewport, narrowPhoneViewport } from '#tests/browser/helpers/viewports';
+import { lineCounts } from '#tests/browser/helpers/lines';
+import {
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+  smallPhoneViewport,
+  tabletViewport,
+} from '#tests/browser/helpers/viewports';
 
 const EDGE_IN_PIXELS = 1.5;
 const SUPPLIES_PER_PICTURE = 3;
 const SUPPLY_COUNT = 9;
+const USE_COUNT = 3;
+const USE_LINE_COUNT = 2;
 
 for (const viewport of [desktopViewport, narrowPhoneViewport]) {
   test(`the pile of labels keeps one scale at ${String(viewport.width)} pixels @no-tablet`, async ({
@@ -46,6 +55,27 @@ for (const viewport of [desktopViewport, narrowPhoneViewport]) {
       expect(Math.abs(height - (firstSupply?.height ?? 0))).toBeLessThan(EDGE_IN_PIXELS);
       expect(stretch).toBeLessThan(EDGE_IN_PIXELS);
     }
+  });
+}
+
+for (const viewport of [
+  narrowPhoneViewport,
+  smallPhoneViewport,
+  phoneViewport,
+  { height: 956, width: 440 },
+  tabletViewport,
+  desktopViewport,
+]) {
+  test(`the use of every size takes two lines at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const uses = page.getByRole('main').locator('[data-part="label-size-use"]');
+    await expect(uses).toHaveCount(USE_COUNT);
+    await expect
+      .poll(async () => new Set(await lineCounts(uses)))
+      .toEqual(new Set([USE_LINE_COUNT]));
   });
 }
 
