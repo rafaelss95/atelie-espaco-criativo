@@ -4,6 +4,7 @@ import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 import { boxesOf, boxOf, overlaps } from '#tests/browser/helpers/boxes';
+import { styleOf } from '#tests/browser/helpers/colors';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import {
   desktopViewport,
@@ -63,10 +64,15 @@ for (const size of [tabletViewport, desktopViewport]) {
   )} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    const { button, label } = await callBoxes(page);
-    expect(button.x).toBeCloseTo(label.x, 0);
-    expect(button.width).toBeCloseTo(label.width, 0);
-    expect(button.y).toBeCloseTo(label.y + label.height, 0);
+    const call = callOf(page);
+    const label = leaningPartOf(call);
+    const paper = call.locator('[data-part="blank-label"]');
+    const whole = await layoutOf(label);
+    const top = await layoutOf(paper);
+    const foot = await layoutOf(orderButton(call));
+    expect(top.width).toBeCloseTo(whole.width, 0);
+    expect(foot.width).toBeCloseTo(whole.width, 0);
+    expect(top.height + foot.height).toBeCloseTo(whole.height, 0);
   });
 
   test(`the label of the call stands on the right of its words at ${sizeName(
@@ -106,6 +112,15 @@ for (const size of [shortPhoneViewport, phoneViewport, largePhoneViewport]) {
   });
 }
 
+for (const size of [phoneViewport, tabletViewport, desktopViewport]) {
+  test(`the label of the call leans at ${sizeName(size)} @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const label = leaningPartOf(callOf(page));
+    expect(await styleOf(label, 'rotate')).toMatch(/^-\d+deg$/u);
+  });
+}
+
 async function callBoxes(page: Page): Promise<CallBoxes> {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const call = callOf(page);
@@ -122,8 +137,24 @@ function callOf(page: Page): Locator {
   return page.getByRole('region', { name: copy.text.finalCallToActionHeading });
 }
 
+async function layoutOf(part: Locator): Promise<Layout> {
+  const height = await styleOf(part, 'height');
+  const width = await styleOf(part, 'width');
+  return { height: pixelsOf(height), width: pixelsOf(width) };
+}
+
+function leaningPartOf(call: Locator): Locator {
+  return call.locator('[data-reveal-item]:has([data-part="blank-label"])');
+}
+
 function orderButton(call: Locator): Locator {
   return call.getByRole('link', { name: copy.text.orderLabel });
 }
 
+function pixelsOf(length: string): number {
+  return Number(length.replace('px', ''));
+}
+
 type CallBoxes = { button: Box; card: Box; heading: Box; label: Box; words: Box };
+
+type Layout = { height: number; width: number };

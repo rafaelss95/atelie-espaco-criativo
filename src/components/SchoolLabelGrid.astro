@@ -1,12 +1,16 @@
 ---
 import type { SchoolLabel } from '#source/school-labels';
 import SchoolLabelLink from '#components/SchoolLabelLink.astro';
+import type { SchoolLabelGroupWidth } from '#source/school-label-group';
 
-type Properties = { isWide: boolean; schoolLabels: ReadonlyArray<SchoolLabel> };
+type Properties = {
+  schoolLabels: ReadonlyArray<SchoolLabel>;
+  width: SchoolLabelGroupWidth;
+};
 
-const { isWide, schoolLabels } = Astro.props as Properties;
+const { schoolLabels, width } = Astro.props as Properties;
 ---
-<ul class="school-label-grid" data-wide={isWide ? '' : undefined}>
+<ul class="school-label-grid" data-width={width}>
   {schoolLabels.map((label) => (
     <li class="school-label-grid-item">
       <SchoolLabelLink label={label} />
@@ -32,7 +36,16 @@ const { isWide, schoolLabels } = Astro.props as Properties;
     min-width: 0;
   }
 
-  .school-label-grid:not([data-wide]) {
+  .school-label-grid[data-width='full'] {
+    @media (--screen-from-60) {
+      --label-columns: minmax(0, 5fr) minmax(0, 6fr);
+      --label-copy-position: center;
+      --label-picture-ratio: 1;
+      --label-rows: minmax(0, 1fr);
+    }
+  }
+
+  .school-label-grid[data-width='half'] {
     --label-columns: minmax(0, 5fr) minmax(0, 6fr);
     --label-copy-position: center;
     --label-description-display: block;
@@ -44,15 +57,6 @@ const { isWide, schoolLabels } = Astro.props as Properties;
 
     @media (--small-screen) {
       --label-picture-ratio: 8 / 9;
-    }
-  }
-
-  .school-label-grid[data-wide] {
-    @media (--screen-from-60) {
-      --label-columns: minmax(0, 5fr) minmax(0, 6fr);
-      --label-copy-position: center;
-      --label-picture-ratio: 1;
-      --label-rows: minmax(0, 1fr);
     }
   }
 </style>

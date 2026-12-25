@@ -1,8 +1,10 @@
 ---
 import LabelStudentHead from '#components/LabelStudentHead.astro';
 import LabelStudentLayer from '#components/LabelStudentLayer.astro';
+import { ChildDrawing } from '#source/child-drawing';
+import { labelStudentLayers } from '#source/label-student-layers';
 import { LabelStudentPlace } from '#source/label-student-place';
-import { SchoolChildName } from '#source/school-child-name';
+import type { SchoolChildName } from '#source/school-child-name';
 
 type LabelStudentProperties = {
   child: SchoolChildName;
@@ -10,13 +12,10 @@ type LabelStudentProperties = {
 };
 
 const { child, place } = Astro.props as LabelStudentProperties;
-const { backLayers, frontLayer } = {
-  [SchoolChildName.BOY]: { backLayers: [], frontLayer: 'head' },
-  [SchoolChildName.GIRL]: { backLayers: ['head'], frontLayer: 'face' },
-}[child];
+const { back, front } = labelStudentLayers[child];
 const drawings = {
-  [LabelStudentPlace.HOME]: [false],
-  [LabelStudentPlace.ORDER]: [true, false],
+  [LabelStudentPlace.HOME]: [ChildDrawing.FILL],
+  [LabelStudentPlace.ORDER]: [ChildDrawing.OUTLINE, ChildDrawing.FILL],
 }[place];
 ---
 <span
@@ -27,36 +26,31 @@ const drawings = {
 >
   <span class="label-student-pose" data-pose="jump">
     <span class="label-student-pose" data-pose="figure">
-      {drawings.map((isOutline) => (
-        <span
-          class="label-student-drawing"
-          data-outline={isOutline ? '' : undefined}
-        >
-          {backLayers.map((layer) => (
+      {drawings.map((drawing) => (
+        <span class="label-student-drawing" data-drawing={drawing}>
+          {back.map((layer) => (
             <LabelStudentHead
               child={child}
-              hasFace={false}
-              isOutline={isOutline}
+              drawing={drawing}
               layer={layer}
               place={place}
             />
           ))}
           <LabelStudentLayer
             child={child}
-            isOutline={isOutline}
+            drawing={drawing}
             layer="body"
             place={place}
           />
           <LabelStudentHead
             child={child}
-            hasFace={!isOutline}
-            isOutline={isOutline}
-            layer={frontLayer}
+            drawing={drawing}
+            layer={front}
             place={place}
           />
           <LabelStudentLayer
             child={child}
-            isOutline={isOutline}
+            drawing={drawing}
             layer="arm"
             place={place}
             pose="arm"
@@ -84,7 +78,7 @@ const drawings = {
     position: absolute;
   }
 
-  .label-student-drawing[data-outline] {
+  .label-student-drawing[data-drawing='outline'] {
     display: var(--child-outline-display);
   }
 

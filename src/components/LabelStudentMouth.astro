@@ -1,9 +1,13 @@
 ---
+import { LabelStudentPlace } from '#source/label-student-place';
 import { SchoolChildName } from '#source/school-child-name';
 
-type LabelStudentMouthProperties = { canTalk: boolean; child: SchoolChildName };
+type LabelStudentMouthProperties = {
+  child: SchoolChildName;
+  place: LabelStudentPlace;
+};
 
-const { canTalk, child } = Astro.props as LabelStudentMouthProperties;
+const { child, place } = Astro.props as LabelStudentMouthProperties;
 const { lips, tongue, viewBox } = {
   [SchoolChildName.BOY]: {
     lips: 'M6 15c15 3 34 0 49-10 4 22-6 39-22 41C17 47 7 35 6 15Z',
@@ -18,7 +22,7 @@ const { lips, tongue, viewBox } = {
 }[child];
 ---
 <span class="label-student-mouth" data-child={child} data-pose="smile"></span>
-{canTalk && (
+{place === LabelStudentPlace.HOME && (
   <svg
     aria-hidden="true"
     class="label-student-mouth-open"

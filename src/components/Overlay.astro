@@ -1,20 +1,21 @@
 ---
 import IconButton from '#components/IconButton.astro';
+import { OverlayVariant } from '#source/overlay';
 
 type Properties = {
   id: string;
-  isPicture?: boolean;
   note?: string;
   title: string;
   touchNote?: string;
+  variant?: OverlayVariant;
 };
 
 const {
   id,
-  isPicture = false,
   note,
   title,
   touchNote = note,
+  variant = OverlayVariant.PLAIN,
 } = Astro.props as Properties;
 const noteId = `${id}-note`;
 const titleId = `${id}-title`;
@@ -23,7 +24,7 @@ const titleId = `${id}-title`;
   aria-describedby={note == null ? undefined : noteId}
   aria-labelledby={titleId}
   class="overlay"
-  data-picture={isPicture ? '' : undefined}
+  data-variant={variant}
   id={id}
   tabindex="-1"
 >
@@ -126,7 +127,7 @@ const titleId = `${id}-title`;
     }
   }
 
-  .overlay[data-picture] {
+  .overlay[data-variant='picture'] {
     --overlay-gap: 0;
     --overlay-head-padding: var(--space-6) var(--space-6) var(--space-6)
       var(--space-20);
