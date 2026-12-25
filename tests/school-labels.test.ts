@@ -4,6 +4,7 @@ import {
   choicePrice,
   choiceText,
   firstPrice,
+  hasPricedChoice,
   schoolLabelOriginalPrice,
 } from '#source/school-label-price';
 import { activeSchoolLabels } from '#source/school-labels';
@@ -21,6 +22,16 @@ test('the school labels keep their prices', async () => {
     'kit-ideal': 'R$ 43,90',
     'kit-maternal': 'R$ 34,90',
   });
+});
+
+test('only the sticker and the sheets have a choice that changes the price', async () => {
+  const labels = await activeSchoolLabels();
+  const priced = labels.filter(({ options }) => hasPricedChoice(options));
+  expect(priced.map(({ slug }) => slug)).toEqual([
+    'adesivo-de-vinil',
+    'cartela-avulsa',
+    'cartela-avulsa-mista',
+  ]);
 });
 
 test('labels in the same category never share a color', async () => {
