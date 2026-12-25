@@ -258,6 +258,14 @@ test('two fingers enlarge the picture, one moves it, and closing them goes back 
   expect(Math.abs(width - whole.width)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
+test('no filter blurs the desk that a zoom enlarges, in the dark', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  await expect(desk.getByRole('img')).toHaveCSS('filter', 'none');
+  await expect(desk.locator('[data-part="label-desk-names"]')).toHaveCSS('filter', 'none');
+});
+
 test('the desk opens whole again', async ({ page }) => {
   await page.goto(KIT_PATH);
   const desk = await openDesk(page);

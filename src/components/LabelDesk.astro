@@ -135,7 +135,6 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
 
   .label-desk-names {
     fill: var(--desk-ink);
-    filter: var(--photo-filter);
     font-family: var(--font-display);
     font-weight: var(--font-weight-display);
     inset: 0;
@@ -166,7 +165,6 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
 
   .label-desk-picture {
     display: block;
-    filter: var(--photo-filter);
     height: auto;
     width: 100%;
   }
@@ -246,6 +244,14 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     @media (prefers-reduced-motion: no-preference) {
       transition: opacity var(--duration-500) ease;
     }
+  }
+
+  .label-desk-scene::before {
+    background: var(--desk-dimmer);
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
   }
 
   .label-desk-side {
