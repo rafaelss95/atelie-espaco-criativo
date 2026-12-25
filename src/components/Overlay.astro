@@ -1,12 +1,26 @@
 ---
 import IconButton from '#components/IconButton.astro';
 
-type Properties = { id: string; isPicture?: boolean; title: string };
+type Properties = {
+  id: string;
+  isPicture?: boolean;
+  note?: string;
+  title: string;
+  touchNote?: string;
+};
 
-const { id, isPicture = false, title } = Astro.props as Properties;
+const {
+  id,
+  isPicture = false,
+  note,
+  title,
+  touchNote = note,
+} = Astro.props as Properties;
+const noteId = `${id}-note`;
 const titleId = `${id}-title`;
 ---
 <dialog
+  aria-describedby={note == null ? undefined : noteId}
   aria-labelledby={titleId}
   class="overlay"
   data-picture={isPicture ? '' : undefined}
@@ -15,9 +29,17 @@ const titleId = `${id}-title`;
 >
   <div class="overlay-body" data-part="overlay-body">
     <div class="overlay-head">
-      <h2 class="overlay-title" id={titleId}>
-        {title}
-      </h2>
+      <div class="overlay-words">
+        <h2 class="overlay-title" id={titleId}>
+          {title}
+        </h2>
+        {note != null && (
+          <p class="overlay-note" id={noteId}>
+            <span class="overlay-note-mouse">{note}</span>
+            <span class="overlay-note-touch">{touchNote}</span>
+          </p>
+        )}
+      </div>
       <IconButton />
     </div>
     <slot />
@@ -51,9 +73,28 @@ const titleId = `${id}-title`;
   .overlay-head {
     align-items: center;
     display: flex;
-    gap: var(--space-12);
+    gap: var(--overlay-head-gap, var(--space-12));
     justify-content: space-between;
     padding: var(--overlay-head-padding, 0);
+  }
+
+  .overlay-note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-cozy);
+  }
+
+  .overlay-note-mouse {
+    @media (--touch-from-22) {
+      display: none;
+    }
+  }
+
+  .overlay-note-touch {
+    @media (--beyond-touch-from-22) {
+      display: none;
+    }
   }
 
   .overlay-title {
@@ -62,6 +103,11 @@ const titleId = `${id}-title`;
     font-size: var(--font-size-26);
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-flat);
+  }
+
+  .overlay-words {
+    display: grid;
+    gap: var(--space-4);
   }
 
   .overlay::backdrop {

@@ -18,6 +18,7 @@
   --color-text-muted: var(--color-neutral-190);
   --color-whatsapp-icon: var(--color-mint-210);
   --cutout-filter: none;
+  --desk-dimmer: transparent;
   --faq-item-background: var(--color-fixed-white);
   --faq-item-hover-background: var(--color-surface-rose);
   --faq-item-open-background: var(--color-rose-220);
@@ -168,6 +169,7 @@
   --color-text-muted: var(--color-neutral-150);
   --color-whatsapp-icon: var(--color-mint-150);
   --cutout-filter: brightness(0.9);
+  --desk-dimmer: rgb(0 0 0 / 20%);
   --faq-item-background: var(--color-surface);
   --faq-item-hover-background: var(--color-neutral-240);
   --faq-item-open-background: var(--color-neutral-300);

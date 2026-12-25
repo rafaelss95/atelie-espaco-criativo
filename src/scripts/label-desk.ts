@@ -1,5 +1,6 @@
 import type { Page } from '#scripts/state';
 import type { LabelLine, LabelText, WidthOf } from '#source/label-name-lines';
+import { startDeskZoom } from '#scripts/desk-zoom';
 import { fieldValue, findPart, findParts } from '#scripts/elements';
 import { labelDeskNote } from '#source/copy';
 import { labelNameLines } from '#source/label-name-lines';
@@ -18,13 +19,13 @@ export function startLabelDesk({ signal }: Page): void {
   const write = (): void => {
     writeOrder(desk, form);
   };
+  const zoom = startDeskZoom(desk, signal);
   const open = (): void => {
-    zoomTo(desk, '');
+    zoom?.showWhole();
     write();
     void writeWithFonts(write);
   };
   findPart('overlay-open', HTMLButtonElement, uses)?.addEventListener('click', open, { signal });
-  startZoom(desk, signal);
 }
 
 function lineElement({ baseline, left, size, text }: LabelLine): SVGTextElement {
@@ -38,25 +39,6 @@ function lineElement({ baseline, left, size, text }: LabelLine): SVGTextElement 
 
 function orderValue(form: HTMLFormElement, name: string): string {
   return fieldValue(form, `[name=${name}]`).replaceAll(REPEATED_SPACE_PATTERN, ' ');
-}
-
-function startZoom(desk: HTMLElement, signal: AbortSignal): void {
-  const sizes = findParts('label-desk-size', HTMLButtonElement, desk);
-  for (const place of [sizes, findParts('label-desk-pin', HTMLElement, desk)].flat()) {
-    const toggle = (): void => {
-      const { mark = '' } = place.dataset;
-      zoomTo(desk, desk.dataset.zoom === mark ? '' : mark);
-    };
-    place.addEventListener('click', toggle, { signal });
-  }
-  const showWhole = (): void => {
-    const chosenSize = sizes.find(({ dataset }) => dataset.mark === desk.dataset.zoom);
-    zoomTo(desk, '');
-    chosenSize?.focus({ preventScroll: true });
-  };
-  findPart('label-desk-whole', HTMLButtonElement, desk)?.addEventListener('click', showWhole, {
-    signal,
-  });
 }
 
 function widthMeter(names: Element): WidthOf {
@@ -96,21 +78,11 @@ function writeOrder(desk: HTMLElement, form: HTMLFormElement): void {
     schoolClass: isNamed || schoolClass.length > 0 ? schoolClass : sampleClass,
   });
   nameHint.hidden = isNamed;
-  note.hidden = [name, schoolClass, theme].every(({ length }) => length === 0);
+  note.hidden = !isNamed;
   note.textContent = labelDeskNote(theme);
 }
 
 async function writeWithFonts(write: () => void): Promise<void> {
   await document.fonts.ready;
   write();
-}
-
-function zoomTo(desk: HTMLElement, mark: string): void {
-  const { dataset } = desk;
-  dataset.zoom = mark;
-  for (const size of findParts('label-desk-size', HTMLButtonElement, desk)) {
-    size.ariaPressed = String(size.dataset.mark === mark);
-  }
-  const whole = findPart('label-desk-whole', HTMLButtonElement, desk);
-  whole?.toggleAttribute('hidden', mark.length === 0);
 }
