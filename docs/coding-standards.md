@@ -34,6 +34,8 @@ The desk of a kit or of a sheet shows each size on real supplies, in one drawn p
 
 `source/desk-labels.ts` holds the place of each label and of its thing in the picture, and the page writes the name and the class of the order there. A new picture of the desk needs new places. The words of the empty fields stand in for an order with no name.
 
+The label at the end of the home page has live words between two pictures, the paper and the capybara. The tip of the pencil stands on the line of the name, so a new size of the words needs a new place for the capybara.
+
 A touch on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the enlarged picture too. The button of the whole desk stands beside the sizes, never over the picture.
 
 The desk keeps one height with any order and never scrolls, with one text at a time below the picture. A low screen hides the foot of the picture, below its labels.
