@@ -88,6 +88,7 @@ export type SchoolLabel = {
 };
 
 export type SchoolLabelChoice = {
+  count?: number;
   isWashable?: boolean;
   label: string;
   mark?: string;

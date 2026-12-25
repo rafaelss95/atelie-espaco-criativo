@@ -3,7 +3,7 @@ import type { Range } from '#scripts/child-poses';
 import type { SceneManner } from '#scripts/child-scene';
 import type { Page } from '#scripts/state';
 import { playScene, whileMotionIsWelcome, whileSceneLasts } from '#scripts/child-scene';
-import { findPart } from '#scripts/elements';
+import { findPart, findParts } from '#scripts/elements';
 import { cheer, studentGestures } from '#scripts/label-student-gestures';
 
 const cheerPauses = {
@@ -22,12 +22,13 @@ const manner: SceneManner = {
 
 export function startLabelStudents(page: Page): void {
   const extra = findPart('label-extra', HTMLElement);
-  const stage = findPart('label-students', HTMLElement);
-  if (extra == null || stage == null) {
+  if (extra == null) {
     return;
   }
   whileMotionIsWelcome(page, (signal) => {
-    const children = playScene({ manner, signal, stage });
+    const children = findParts('label-students', HTMLElement, extra).flatMap((stage) =>
+      playScene({ manner, signal, stage }),
+    );
     extra.addEventListener(
       'change',
       ({ target }) => {

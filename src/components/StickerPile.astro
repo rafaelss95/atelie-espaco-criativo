@@ -1,0 +1,73 @@
+---
+import { Picture } from 'astro:assets';
+import sticker from '#assets/sticker-with-words.webp';
+
+type Props = { count: number };
+
+const { count } = Astro.props;
+---
+<span class="sticker-pile" data-count={count} data-part="sticker-pile">
+  {Array.from({ length: count }, () => (
+    <span class="sticker-pile-place">
+      <Picture
+        alt=""
+        class="sticker-pile-picture"
+        fallbackFormat="webp"
+        formats={['avif']}
+        quality={70}
+        sizes="4.75rem"
+        src={sticker}
+        widths={[76, 152, 240]}
+      />
+    </span>
+  ))}
+</span>
+<style>
+  .sticker-pile {
+    flex-wrap: wrap;
+    height: 6.5rem;
+    place-content: center;
+    width: 10rem;
+
+    @media (--large-screen) {
+      display: flex;
+    }
+
+    @media (--medium-screen) {
+      display: none;
+    }
+  }
+
+  .sticker-pile-picture {
+    border-radius: 50%;
+    box-shadow: 0 0.125rem 0.375rem rgb(71 37 49 / 26%);
+    display: block;
+    filter: var(--cutout-filter);
+    height: auto;
+    width: 100%;
+  }
+
+  .sticker-pile-place {
+    width: var(--sticker-size, 3.25rem);
+  }
+
+  .sticker-pile-place:nth-child(even) {
+    rotate: 6deg;
+  }
+
+  .sticker-pile-place:nth-child(odd) {
+    rotate: -7deg;
+  }
+
+  .sticker-pile[data-count='2'] {
+    --sticker-size: 4.75rem;
+  }
+
+  .sticker-pile[data-count='2'] .sticker-pile-place:nth-child(even) {
+    translate: -0.25rem 0.375rem;
+  }
+
+  .sticker-pile[data-count='2'] .sticker-pile-place:nth-child(odd) {
+    translate: 0.25rem -0.375rem;
+  }
+</style>

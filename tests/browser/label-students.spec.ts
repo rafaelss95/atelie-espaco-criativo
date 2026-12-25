@@ -1,5 +1,6 @@
 import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import type { Box } from '#tests/browser/helpers/boxes';
 import { copy, labelExtraPrice } from '#source/copy';
 import { boxesOf, boxOf, centerOf, overlaps } from '#tests/browser/helpers/boxes';
 import {
@@ -10,9 +11,13 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const JUMP_TIME = 1700;
+const KEYCHAIN_PATH = '/catalogo/chaveiro';
+const KIT_PATH = '/catalogo/kit-basico';
+const LOOSE_LABEL = '[data-part="label-with-student"]';
 const MOVED = /transform/v;
 const PAGE_PATH = '/catalogo/adesivo-de-vinil';
 const POLL_TIME = 50;
+const looseRibbonEdges = { boy: 0.576, girl: 0.402 } as const;
 const ribbonEdges = { boy: 0.788, girl: 0.201 } as const;
 
 test('the children look around and blink before a tap @safari @no-tablet', async ({ page }) => {
@@ -49,11 +54,18 @@ test('the children jump when the extra is picked and land in their places @safar
   }
 });
 
-for (const viewport of [desktopViewport, tabletViewport, largePhoneViewport, phoneViewport]) {
-  test(`a jump keeps the children off the words at ${String(viewport.width)} pixels @no-tablet`, async ({
+for (const { path, viewport } of [
+  { path: KIT_PATH, viewport: desktopViewport },
+  { path: KIT_PATH, viewport: tabletViewport },
+  { path: KIT_PATH, viewport: largePhoneViewport },
+  { path: KIT_PATH, viewport: phoneViewport },
+  { path: PAGE_PATH, viewport: desktopViewport },
+  { path: KEYCHAIN_PATH, viewport: desktopViewport },
+]) {
+  test(`a jump keeps the children off the words on ${path} at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
-    const extra = await startJump(page, viewport);
+    const extra = await startJump(page, viewport, path);
     const rises = await childrenOf(page).evaluateAll(highestRises, JUMP_TIME);
     const places = await boxesOf(childrenOf(page).locator('[data-pose="jump"]'));
     for (const words of [labelExtraPrice('R$ 28,00'), copy.text.labelExtraDetail]) {
@@ -85,13 +97,41 @@ for (const viewport of [desktopViewport, tabletViewport, largePhoneViewport, pho
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize(viewport);
-    await page.goto(PAGE_PATH);
+    await page.goto(KIT_PATH);
     const middle = centerOf(
       await boxOf(page.locator('[data-part="label-extra"]').getByRole('img')),
     );
     const [boy, girl] = await boxesOf(childrenOf(page));
     expect(girl == null ? Infinity : girl.x + girl.width).toBeLessThan(middle.left);
     expect(boy?.x).toBeGreaterThan(middle.left);
+  });
+}
+
+for (const path of [PAGE_PATH, KEYCHAIN_PATH]) {
+  test(`a raised hand stays off the ribbons of the loose labels on ${path} @no-tablet`, async ({
+    page,
+  }) => {
+    const extra = await startJump(page, desktopViewport, path);
+    const labels = extra.locator(LOOSE_LABEL);
+    await straightenLabels(page);
+    const [girl, boy] = await childrenOf(page).evaluateAll(farthestHands, JUMP_TIME);
+    const [girlLabel, boyLabel] = await boxesOf(labels);
+    expect(girl?.left).toBeGreaterThan(edgeAt(looseRibbonEdges.girl, girlLabel));
+    expect(boy?.right).toBeLessThan(edgeAt(looseRibbonEdges.boy, boyLabel));
+  });
+
+  test(`each child stays on its own loose label on ${path} @no-tablet`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize(desktopViewport);
+    await page.goto(path);
+    const labels = page.locator('[data-part="label-extra"]').locator(LOOSE_LABEL);
+    await straightenLabels(page);
+    const children = await boxesOf(childrenOf(page));
+    const papers = await boxesOf(labels);
+    for (const [index, label] of papers.entries()) {
+      expect(children[index]?.x).toBeGreaterThanOrEqual(label.x);
+      expect(edgeAt(1, children[index])).toBeLessThanOrEqual(label.x + label.width);
+    }
   });
 }
 
@@ -116,7 +156,13 @@ function areWavingInTheAir(children: ReadonlyArray<Element>): boolean {
 }
 
 function childrenOf(page: Page): Locator {
-  return page.locator('[data-part="label-students"] > [data-part="school-child"]');
+  return page
+    .locator('[data-part="label-students"] [data-part="school-child"]')
+    .filter({ visible: true });
+}
+
+function edgeAt(share: number, box?: Box): number {
+  return box == null ? NaN : box.x + box.width * share;
 }
 
 function farthestHands(children: ReadonlyArray<Element>, duration: number): Promise<HandReach[]> {
@@ -192,13 +238,17 @@ function partOf(child: Locator, pose: string): Locator {
     .last();
 }
 
-async function startJump(page: Page, viewport: ViewportSize): Promise<Locator> {
+async function startJump(page: Page, viewport: ViewportSize, path = KIT_PATH): Promise<Locator> {
   await page.setViewportSize(viewport);
-  await page.goto('/catalogo/kit-basico');
+  await page.goto(path);
   const extra = page.locator('[data-part="label-extra"]');
   await extra.scrollIntoViewIfNeeded();
   await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).press('Space');
   return extra;
+}
+
+async function straightenLabels(page: Page): Promise<void> {
+  await page.addStyleTag({ content: `${LOOSE_LABEL} { rotate: none !important; }` });
 }
 
 type HandReach = { left: number; right: number };

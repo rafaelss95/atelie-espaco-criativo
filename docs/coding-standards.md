@@ -102,7 +102,7 @@ The picture and the order of an item share one card on every screen, with a line
 
 The link to the desk stands right below the picture of every item, in the middle, on every screen. The titles of the choices have no link beside them. On a wide screen, where the link is the foot of the card, its row has the height of the order button beside it.
 
-On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
+On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The card has the picture, the choices, and the fields side by side, and the total below the fields is the only place with the price. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
 
 Every item has the same top. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only the link to the desk, the gift, and the notice of the sheets.
 
@@ -110,7 +110,11 @@ Where the price is at the top, it ends at the right edge, with the former price 
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
-On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen the extra looks the same in every item. Its name, its price, and its box share one line, above the labels, and its words stand in the middle of the height below that line. The labels are wider where the extra has the whole column than where it stands beside the total.
+`LabelExtraPlace` says how much of the middle column the extra takes on a wide screen. On a kit and on a sheet it stands beside the total. The sticker and the keychain have less to choose, so there the extra fills the rest of the column, with its words above two loose labels that lean. The card stays as tall as the one of a kit.
+
+On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen its name, its price, and its box share one line in every item, and the box keeps the same room above and beside it. Where the labels are a band, its words stand in the middle of the height below that line. The band is wider where the order is one column than where the extra stands beside the total.
+
+On a wide screen the card of each amount of stickers shows as many stickers. The drawing has the words of the empty fields, and a narrower screen does not bring it.
 
 On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
 

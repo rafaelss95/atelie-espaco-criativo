@@ -45,16 +45,27 @@ test('the extra beside the order button touches it and ends on its line @no-tabl
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
-  for (const slug of ['kit-basico', 'cartela-avulsa']) {
+  for (const slug of [...slugs, 'adesivo-de-vinil']) {
     await page.goto(`/catalogo/${slug}`);
     const extra = page.locator(EXTRA);
     const order = await boxOf(page.locator(ORDER));
-    for (const part of [extra, extra.getByRole('img')]) {
-      const box = await boxOf(part);
-      expect(box.x + box.width, slug).toBeCloseTo(order.x, 1);
-      expect(box.y + box.height, slug).toBeCloseTo(order.y + order.height, 1);
-    }
+    const box = await boxOf(extra);
+    expect(box.x + box.width, slug).toBeCloseTo(order.x, 1);
+    expect(box.y + box.height, slug).toBeCloseTo(order.y + order.height, 1);
     await expect(extra, slug).toHaveCSS('border-width', '0px');
+  }
+});
+
+test('the labels beside the total touch the order button and end on its line @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  for (const slug of ['kit-basico', 'cartela-avulsa']) {
+    await page.goto(`/catalogo/${slug}`);
+    const labels = await boxOf(page.locator(EXTRA).getByRole('img'));
+    const order = await boxOf(page.locator(ORDER));
+    expect(labels.x + labels.width, slug).toBeCloseTo(order.x, 1);
+    expect(labels.y + labels.height, slug).toBeCloseTo(order.y + order.height, 1);
   }
 });
 
@@ -79,7 +90,7 @@ for (const { items, viewport } of [
 }
 
 test('the extra above the order button shares its sides @no-tablet', async ({ page }) => {
-  await page.setViewportSize(desktopViewport);
+  await page.setViewportSize(laptopViewport);
   await page.goto('/catalogo/chaveiro');
   const extra = page.locator(EXTRA);
   const box = await boxOf(extra);

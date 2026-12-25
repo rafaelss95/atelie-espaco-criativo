@@ -21,6 +21,7 @@ const fieldsets = label.options.map(({ choices, kind }) => ({
     const count = label.items.find(({ mark }) => mark === choice.mark)?.count;
     return {
       details: sizeDetails(choice.mark, count) ?? {
+        count: choice.count,
         price: choicePrice(choice) ?? undefined,
         title: choice.label,
         use: choice.use,

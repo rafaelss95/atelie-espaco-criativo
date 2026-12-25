@@ -1,23 +1,32 @@
 import type { Page, ViewportSize } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelExtraPrice } from '#source/copy';
-import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
+import { boxesOf, boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import { openLabelExtra } from '#tests/browser/helpers/label-extra';
 import { desktopViewport, laptopViewport, tabletViewport } from '#tests/browser/helpers/viewports';
 
 const KEYCHAIN_PATH = '/catalogo/chaveiro';
 const KIT_PATH = '/catalogo/kit-basico';
+const LABEL_COUNT = 2;
+const LOOSE_LABEL = '[data-part="label-with-student"]';
 const MIDDLE_IN_PIXELS = 2;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const WIDER_SHARE = 1.25;
+const columnPaths = [KEYCHAIN_PATH, STICKER_PATH];
+const totalPaths = [KIT_PATH, SHEET_PATH];
+const everyPath = [columnPaths, totalPaths].flat();
 
-for (const viewport of [desktopViewport, laptopViewport, tabletViewport]) {
+for (const { paths, viewport } of [
+  { paths: totalPaths, viewport: desktopViewport },
+  { paths: everyPath, viewport: laptopViewport },
+  { paths: everyPath, viewport: tabletViewport },
+]) {
   test(`the extra looks the same in every item at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const path of [KIT_PATH, SHEET_PATH, KEYCHAIN_PATH, STICKER_PATH]) {
+    for (const path of paths) {
       const extra = await openLabelExtra(page, viewport, path);
       const card = await boxOf(extra);
       const name = await boxOf(extra.getByText(copy.text.labelExtraAdd));
@@ -41,7 +50,7 @@ for (const viewport of [desktopViewport, laptopViewport, tabletViewport]) {
     page,
   }) => {
     const { above, below, beside } = await boxRoom(page, viewport, SHEET_PATH);
-    for (const path of [KIT_PATH, KEYCHAIN_PATH, STICKER_PATH]) {
+    for (const path of paths) {
       const room = await boxRoom(page, viewport, path);
       expect(room.above, path).toBeCloseTo(above, 0);
       expect(room.below, path).toBeCloseTo(below, 0);
@@ -52,7 +61,7 @@ for (const viewport of [desktopViewport, laptopViewport, tabletViewport]) {
   test(`the words of the extra stand in the middle of its labels at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
-    for (const path of [KEYCHAIN_PATH, STICKER_PATH]) {
+    for (const path of paths) {
       const extra = await openLabelExtra(page, viewport, path);
       const detail = await boxOf(extra.getByText(copy.text.labelExtraDetail));
       const labelsBox = await boxOf(extra.getByRole('img'));
@@ -68,10 +77,56 @@ test('the labels of the extra are wider where the extra has the whole column @no
 }) => {
   const besideTotal = await openLabelExtra(page, desktopViewport, SHEET_PATH);
   const { width: narrowWidth } = await boxOf(besideTotal.getByRole('img'));
-  for (const path of [KEYCHAIN_PATH, STICKER_PATH]) {
-    const extra = await openLabelExtra(page, desktopViewport, path);
+  for (const path of columnPaths) {
+    const extra = await openLabelExtra(page, laptopViewport, path);
     const { width } = await boxOf(extra.getByRole('img'));
     expect(width, path).toBeGreaterThan(narrowWidth * WIDER_SHARE);
+  }
+});
+
+test('the box of the extra keeps its corner in every item on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  const { above, beside } = await boxRoom(page, desktopViewport, SHEET_PATH);
+  for (const path of columnPaths) {
+    const room = await boxRoom(page, desktopViewport, path);
+    expect(room.above, path).toBeCloseTo(above, 0);
+    expect(room.beside, path).toBeCloseTo(beside, 0);
+  }
+});
+
+test('the extra fills the middle of the sticker and of the keychain on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  const besideTotal = await openLabelExtra(page, desktopViewport, KIT_PATH);
+  const narrow = await boxOf(besideTotal);
+  const kit = await boxOf(page.locator('[data-part="label-card"]'));
+  for (const path of columnPaths) {
+    const extra = await openLabelExtra(page, desktopViewport, path);
+    const card = await boxOf(page.locator('[data-part="label-card"]'));
+    const box = await boxOf(extra);
+    expect(card.height, path).toBeCloseTo(kit.height, -1);
+    expect(box.height, path).toBeGreaterThan(narrow.height * WIDER_SHARE);
+    expect([box.x, box.width], path).toEqual([narrow.x, narrow.width]);
+  }
+});
+
+test('the labels of the extra lie whole and clear of its words on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of columnPaths) {
+    const extra = await openLabelExtra(page, desktopViewport, path);
+    const card = await boxOf(extra);
+    const detail = await boxOf(extra.getByText(copy.text.labelExtraDetail));
+    const loose = await boxesOf(extra.locator(LOOSE_LABEL));
+    expect(loose, path).toHaveLength(LABEL_COUNT);
+    for (const label of loose) {
+      expect(label.x, path).toBeGreaterThan(card.x);
+      expect(label.x + label.width, path).toBeLessThan(card.x + card.width);
+      expect(label.y, path).toBeGreaterThan(detail.y + detail.height);
+      expect(label.y + label.height, path).toBeLessThan(card.y + card.height);
+    }
   }
 });
 

@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { SchoolLabelCategory } from '#source/school-label-category';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { sizeName } from '#tests/browser/helpers/viewports';
@@ -10,21 +9,15 @@ const END_SPACE_IN_PIXELS = 18;
 const laptopScreen = { height: 790, width: 1440 };
 const lowScreen = { height: 719, width: 1440 };
 const narrowLaptopScreen = { height: 824, width: 1384 };
-const splitCategories = new Set([SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]);
 const tallScreen = { height: 1400, width: 1440 };
 const labels = await activeSchoolLabels();
-const splitLabels = labels.filter(({ category }) => splitCategories.has(category));
 
-for (const { screen, shownLabels } of [
-  { screen: laptopScreen, shownLabels: labels },
-  { screen: lowScreen, shownLabels: splitLabels },
-  { screen: narrowLaptopScreen, shownLabels: labels },
-]) {
+for (const screen of [laptopScreen, lowScreen, narrowLaptopScreen]) {
   test(`a laptop of ${sizeName(screen)} shows the picture and the whole order of a label @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(screen);
-    for (const { slug } of shownLabels) {
+    for (const { slug } of labels) {
       await page.goto(`/catalogo/${slug}`);
       for (const part of ['label-contents', 'label-order-link']) {
         const box = await boxOf(page.locator(`[data-part="${part}"]`));
@@ -34,11 +27,9 @@ for (const { screen, shownLabels } of [
   });
 }
 
-test('the pages of the keychain, of a kit, and of a sheet fit a laptop without scrolling @no-tablet', async ({
-  page,
-}) => {
+test('the page of every label fits a laptop without scrolling @no-tablet', async ({ page }) => {
   await page.setViewportSize(laptopScreen);
-  for (const slug of ['chaveiro', ...splitLabels.map((label) => label.slug)]) {
+  for (const { slug } of labels) {
     await page.goto(`/catalogo/${slug}`);
     await expectWhole(page);
   }

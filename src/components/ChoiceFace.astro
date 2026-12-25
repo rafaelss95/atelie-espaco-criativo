@@ -1,14 +1,20 @@
 ---
 import Price from '#components/Price.astro';
+import StickerPile from '#components/StickerPile.astro';
 import type { ChoiceDetails } from '#source/choice-details';
 
 type Props = { details: ChoiceDetails };
 
 const { details } = Astro.props;
-const { mark, measure, price, title, use } = details;
+const { count, mark, measure, price, title, use } = details;
 ---
-<span class="choice-face" data-part="choice-face">
+<span
+  class="choice-face"
+  data-drawn={count == null ? undefined : ''}
+  data-part="choice-face"
+>
   <slot />
+  {count != null && <StickerPile count={count} />}
   {mark != null && (
     <span class="choice-face-mark title" data-part="choice-mark">
       {mark}
@@ -17,7 +23,7 @@ const { mark, measure, price, title, use } = details;
   <span class="choice-face-title">{title}</span>{' '}
   {measure != null && <span class="choice-face-measure">{measure}</span>}
   {price != null && (
-    <span>
+    <span class="choice-face-price">
       <Price amount={price} />
     </span>
   )}{' '}
@@ -80,8 +86,12 @@ const { mark, measure, price, title, use } = details;
     white-space: nowrap;
   }
 
+  .choice-face-price {
+    font-size: var(--face-price-size, inherit);
+  }
+
   .choice-face-title {
-    font-size: min(3.5vw, var(--font-size-15));
+    font-size: var(--face-title-size, min(3.5vw, var(--font-size-15)));
     padding: 0 var(--face-room);
   }
 
@@ -99,6 +109,13 @@ const { mark, measure, price, title, use } = details;
 
     @media (--small-screen) {
       white-space: pre-line;
+    }
+  }
+
+  .choice-face[data-drawn] {
+    @media (--large-screen) {
+      --face-price-size: var(--font-size-20);
+      --face-title-size: var(--font-size-16);
     }
   }
 

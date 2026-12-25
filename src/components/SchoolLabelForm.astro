@@ -13,6 +13,7 @@ import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { ButtonKind, ButtonSize } from '#source/button';
 import { copy } from '#source/copy';
+import { labelExtraPlace } from '#source/label-extra-place';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { stickerCount } from '#source/school-label-count';
 import {
@@ -25,17 +26,18 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 type Props = { label: SchoolLabel };
 
 const { label } = Astro.props;
+const extraPlace = labelExtraPlace(label);
 const isKit = label.category === SchoolLabelCategory.KIT;
 const isListed = stickerCount(label) > 0;
 const isSheet = label.category === SchoolLabelCategory.SHEET;
 ---
 <form
   class="school-label-form"
+  data-extra={extraPlace}
   data-listed={isListed ? '' : undefined}
   data-original-price={label.originalPriceInReais}
   data-part="label-form"
   data-price={label.priceInReais}
-  data-split={isKit || isSheet ? '' : undefined}
 >
   {!hasPricedChoice(label.options) && (
     <input name="label-price" type="hidden" value={firstPrice(label)} />
@@ -114,7 +116,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     </div>
   </div>
   <div class="school-label-form-extra">
-    <LabelExtra />
+    <LabelExtra place={extraPlace} />
   </div>
   <div class="school-label-form-payment">
     <OrderTotal
@@ -138,6 +140,20 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     display: var(--form-display, flex);
     flex-direction: column;
     min-width: 0;
+
+    @media (--large-screen) {
+      --choice-use-breaks: pre-line;
+      --divider-display: none;
+      --extra-lines:
+        inset 0.0625rem 0.0625rem var(--color-border),
+        inset -0.0625rem -0.125rem var(--color-border);
+      --extra-pictures-width: 15.25rem;
+      --form-display: grid;
+      --form-fields-display: contents;
+      --form-name-column: 1 / -1;
+      --form-name-columns: repeat(2, minmax(0, 1fr));
+      --form-part-display: flex;
+    }
 
     @media (--screen-from-60) {
       --attached-start-radius: 0;
@@ -170,6 +186,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       gap: var(--space-10);
       grid-area: data;
       justify-content: space-between;
+      min-height: var(--form-data-height, 0);
       padding: var(--space-12) var(--card-room);
     }
   }
@@ -284,6 +301,36 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     }
   }
 
+  .school-label-form[data-extra='below-choices'] {
+    @media (--large-screen) {
+      --form-choices-start: var(--space-12);
+      --form-data-height: 21.875rem;
+      grid-template:
+        'choices data' auto
+        'extra data' minmax(0, 1fr)
+        'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
+
+  .school-label-form[data-extra='beside-total'] {
+    @media (--large-screen) {
+      grid-template:
+        'facts data' auto
+        '. data' var(--space-12)
+        'choices data' 1fr
+        'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
+
+  .school-label-form[data-extra='whole-column'] {
+    @media (--large-screen) {
+      --form-data-height: 21.875rem;
+      grid-template:
+        'extra data' minmax(0, 1fr)
+        'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
+
   .school-label-form[data-listed] {
     @media (--large-screen) {
       --form-choices-start: var(--space-8);
@@ -291,27 +338,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
     @media (--screen-60-to-80) {
       --form-fields-start: var(--space-10);
-    }
-  }
-
-  .school-label-form[data-split] {
-    @media (--large-screen) {
-      --choice-use-breaks: pre-line;
-      --divider-display: none;
-      --extra-lines:
-        inset 0.0625rem 0.0625rem var(--color-border),
-        inset -0.0625rem -0.125rem var(--color-border);
-      --extra-pictures-width: 15.25rem;
-      --form-display: grid;
-      --form-fields-display: contents;
-      --form-name-column: 1 / -1;
-      --form-name-columns: repeat(2, minmax(0, 1fr));
-      --form-part-display: flex;
-      grid-template:
-        'facts data' auto
-        '. data' var(--space-12)
-        'choices data' 1fr
-        'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
     }
   }
 </style>

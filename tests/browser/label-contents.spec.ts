@@ -55,11 +55,11 @@ for (const slug of kitSlugs) {
   });
 }
 
-test('the choices of a sheet stand beside the fields on a wide screen @no-tablet', async ({
+test('the choices of an item stand beside the fields on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
-  for (const slug of sheetSlugs) {
+  for (const slug of [...sheetSlugs, 'adesivo-de-vinil']) {
     await page.goto(`/catalogo/${slug}`);
     const name = await boxOf(page.locator('[name="person-name"]'));
     const cards = await boxesOf(page.locator('[data-part="choice-face"]'));
@@ -229,7 +229,7 @@ for (const viewport of [desktopViewport, largePhoneViewport, narrowPhoneViewport
 }
 
 for (const { slug, viewport } of [
-  { slug: 'adesivo-de-vinil', viewport: desktopViewport },
+  { slug: 'adesivo-de-vinil', viewport: laptopViewport },
   { slug: 'cartela-avulsa', viewport: phoneViewport },
 ]) {
   test(`the lines of ${slug} run from edge to edge at ${String(viewport.width)} pixels @no-tablet`, async ({

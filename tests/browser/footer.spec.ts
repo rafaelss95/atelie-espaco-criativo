@@ -144,6 +144,8 @@ test('the top button stays above the footer at the end of the page', async ({ pa
 
 for (const path of ['/', STICKER_PATH]) {
   test(`the end of ${path} stays still when the shopper keeps pushing`, async ({ page }) => {
+    const { width } = page.viewportSize() ?? shortScreen;
+    await page.setViewportSize({ height: shortScreen.height, width });
     await page.goto(path);
     expect(await roomToScroll(page)).toBeGreaterThan(EDGE_TOLERANCE_IN_PIXELS);
     await scrollToEnd(page);

@@ -308,7 +308,7 @@ for (const theme of Object.values(ThemeName)) {
 }
 
 function childrenOf(card: Locator): Locator {
-  return card.locator('[data-part="school-child"]');
+  return card.locator('[data-part="school-child"]').filter({ visible: true });
 }
 
 function extraOf(page: Page): Locator {

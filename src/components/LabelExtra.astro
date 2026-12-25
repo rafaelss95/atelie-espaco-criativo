@@ -1,14 +1,19 @@
 ---
 import CheckIcon from '#components/CheckIcon.astro';
+import LabelExtraLabels from '#components/LabelExtraLabels.astro';
 import LabelExtraPictures from '#components/LabelExtraPictures.astro';
 import { copy, labelExtraPrice } from '#source/copy';
 import { activeLabelExtra } from '#source/label-extra';
+import { LabelExtraPlace } from '#source/label-extra-place';
 import { choiceText, priceText } from '#source/school-label-price';
 
+type Props = { place: LabelExtraPlace };
+
+const { place } = Astro.props;
 const extra = await activeLabelExtra();
 ---
 {extra != null && (
-  <label class="label-extra" data-part="label-extra">
+  <label class="label-extra" data-part="label-extra" data-place={place}>
     <input
       aria-describedby="label-extra-detail"
       aria-labelledby="label-extra-name label-extra-price"
@@ -43,6 +48,9 @@ const extra = await activeLabelExtra();
         {copy.text.labelExtraDetail}
       </span>
       <LabelExtraPictures alt={extra.pictureAlt} />
+      {place !== LabelExtraPlace.BESIDE_TOTAL && (
+        <LabelExtraLabels alt={extra.pictureAlt} place={place} />
+      )}
     </span>
   </label>
 )}
@@ -74,11 +82,12 @@ const extra = await activeLabelExtra();
     position: relative;
 
     @media (--screen-from-45) {
-      gap: var(--space-12) var(--space-14);
-      grid-template:
-        'head head' auto
-        'detail pictures' minmax(0, 1fr) / minmax(0, 1fr)
-        var(--extra-pictures-width, 20rem);
+      gap: var(--extra-row-gap, var(--space-12)) var(--space-14);
+      grid-template: var(
+        --extra-grid,
+        'head head' auto 'detail pictures' minmax(0, 1fr) / minmax(0, 1fr)
+          var(--extra-pictures-width, 20rem)
+      );
       height: 100%;
       padding: var(--space-6) 0 0 var(--card-room);
     }
@@ -127,7 +136,7 @@ const extra = await activeLabelExtra();
 
     @media (--screen-from-45) {
       align-self: center;
-      font-size: var(--font-size-13);
+      font-size: var(--extra-detail-size, var(--font-size-13));
     }
 
     @media (--small-screen) {
@@ -254,6 +263,16 @@ const extra = await activeLabelExtra();
     @media (hover: hover) {
       --extra-price-color: var(--color-text-accent-strong);
       --extra-tone: 0.5;
+    }
+  }
+
+  .label-extra:not([data-place='beside-total']) {
+    @media (--large-screen) {
+      --extra-band-display: none;
+      --extra-detail-size: var(--font-size-14);
+      --extra-grid: 'head' auto 'detail' auto 'pictures' minmax(0, 1fr) /
+        minmax(0, 1fr);
+      --extra-row-gap: var(--space-6);
     }
   }
 

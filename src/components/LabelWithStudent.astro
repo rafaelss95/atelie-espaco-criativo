@@ -15,7 +15,7 @@ const papers: Record<SchoolChildName, ImageMetadata> = {
 };
 const { alt, child } = Astro.props;
 ---
-<div
+<span
   class="label-with-student"
   data-child={child}
   data-part="label-with-student"
@@ -31,13 +31,14 @@ const { alt, child } = Astro.props;
     src={papers[child]}
     widths={[270, 540, 810]}
   />
-  <div class="label-with-student-child">
+  <span class="label-with-student-child">
     <LabelStudent child={child} place={LabelStudentPlace.HOME} />
-  </div>
-</div>
+  </span>
+</span>
 <style>
   .label-with-student {
     align-self: center;
+    display: block;
     position: relative;
   }
 

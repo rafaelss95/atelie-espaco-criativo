@@ -32,7 +32,7 @@ const { alt } = Astro.props;
 <style>
   .label-extra-pictures {
     align-self: end;
-    display: block;
+    display: var(--extra-band-display, block);
     grid-area: pictures;
     position: relative;
 
