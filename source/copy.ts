@@ -4,7 +4,7 @@ import { siteUrl } from '#source/site-url';
 
 const CAPITAL_LETTER_EXTRA_ROOM = 0.5;
 const THEME_ROOM_IN_NOTE = 16;
-const capitalLetters = /\p{Lu}/gu;
+const CAPITAL_LETTERS = /\p{Lu}/gu;
 export const copy = {
   pages: {
     home: {
@@ -218,7 +218,7 @@ export function feedbackRatingAriaLabel(rating: number, maximumRating: number): 
 }
 
 export function labelDeskNote(theme: string): string {
-  const capitals = theme.match(capitalLetters) ?? [];
+  const capitals = theme.match(CAPITAL_LETTERS) ?? [];
   const room = theme.length + capitals.length * CAPITAL_LETTER_EXTRA_ROOM;
   const isShown = room > 0 && room <= THEME_ROOM_IN_NOTE;
   const chosenTheme = isShown ? `o tema "${theme}"` : 'o tema que você pedir';

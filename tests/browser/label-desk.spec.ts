@@ -85,6 +85,7 @@ for (const viewport of [
   { height: 331, width: 667 },
   { height: 304, width: 640 },
   { height: 600, width: 712 },
+  { height: 667, width: 640 },
 ]) {
   test(`the desk keeps one height without scrolling on a screen of ${sizeName(viewport)} @safari @no-tablet`, async ({
     page,

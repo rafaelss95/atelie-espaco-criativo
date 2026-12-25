@@ -98,8 +98,11 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     }
 
     @media (--upright-tablet) {
-      --desk-height: calc(
-        min(35.875rem, 100vw - 2.125rem) * 51 / 49 - 0.0625rem
+      --desk-height: calc(var(--desk-width) * 51 / 49 - 0.0625rem);
+      --desk-width: min(
+        35.875rem,
+        100vw - 2.125rem,
+        (var(--desk-limit) - 8.875rem) * 1.26
       );
       display: flex;
       flex-direction: column;
@@ -125,8 +128,10 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     }
 
     @media (--upright-tablet) {
+      align-self: center;
       flex: 0 1 var(--desk-height);
       min-height: calc(0.76 * var(--desk-height));
+      width: var(--desk-width);
     }
   }
 
