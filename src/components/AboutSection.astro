@@ -12,57 +12,89 @@ import { ownerAgeInYears } from '#source/shop';
 ---
 <Section id="nossa-historia">
   <Card variant={CardVariant.PLAIN}>
-    <div class="about-section-layout">
-      <figure class="about-section-photo">
-        <Picture
-          alt={copy.text.aboutMileneImageAlt}
-          class="about-section-picture"
-          fallbackFormat="webp"
-          formats={['avif']}
-          loading="lazy"
-          quality={60}
-          sizes="min(100vw - 5.25rem, 20rem)"
-          src={owner}
-          widths={[320, 640, 720]}
-        />
-      </figure>
-      <div class="about-section-copy" data-animate="left" data-reveal-item>
-        <SectionHeading
-          heading={copy.text.aboutUsStoryHeading}
-          icon={StoryBookIcon}
-          label={copy.text.aboutUsHeading}
-        />
-        <p>
-          {copy.text.aboutUsStoryGreeting}{' '}
-          <span data-part="owner-age">{ownerAgeInYears(new Date())}</span>{' '}
-          {copy.text.aboutUsStoryGreetingAfterAge}
-        </p>
-        <p>{copy.text.aboutUsStoryWelcome}</p>
-        <p class="about-section-signature">
-          {copy.text.aboutUsStorySignature}
-          <HeartIcon />
-        </p>
+    <div class="about-section-frame">
+      <div class="about-section-layout">
+        <figure class="about-section-photo" data-part="story-photo">
+          <Picture
+            alt={copy.text.aboutMileneImageAlt}
+            class="about-section-picture"
+            fallbackFormat="webp"
+            formats={['avif']}
+            loading="lazy"
+            quality={60}
+            sizes="(width <= 45rem) and (orientation: portrait) calc((100vw - 2.75rem) * 0.71), min(100vw - 5.25rem, 20rem)"
+            src={owner}
+            widths={[320, 640, 720]}
+          />
+        </figure>
+        <div class="about-section-copy" data-animate="left" data-reveal-item>
+          <div class="about-section-heading">
+            <SectionHeading
+              heading={copy.text.aboutUsStoryHeading}
+              icon={StoryBookIcon}
+              isBesidePicture
+              label={copy.text.aboutUsHeading}
+            />
+          </div>
+          <div class="about-section-words" data-part="story-words">
+            <p>
+              {copy.text.aboutUsStoryGreeting}{' '}
+              <span data-part="owner-age">{ownerAgeInYears(new Date())}</span>{' '}
+              {copy.text.aboutUsStoryGreetingAfterAge}
+            </p>
+            <p>{copy.text.aboutUsStoryWelcome}</p>
+            <p class="about-section-signature">
+              {copy.text.aboutUsStorySignature}
+              <HeartIcon />
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </Card>
 </Section>
 <style>
   .about-section-copy {
-    color: var(--color-text-muted);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-20);
-    justify-content: center;
-    overflow-wrap: anywhere;
+    @media (--beyond-upright-phone) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-20);
+      justify-content: center;
+    }
 
     @media (--screen-from-60) {
       padding: 0 var(--space-4);
+    }
+
+    @media (--upright-phone) {
+      display: contents;
+    }
+  }
+
+  .about-section-frame {
+    @media (--upright-phone) {
+      border-radius: calc(var(--radius-card) - 0.125rem);
+      container-type: inline-size;
+      overflow: clip;
+    }
+  }
+
+  .about-section-heading {
+    @media (--upright-phone) {
+      align-self: start;
+      grid-area: 1 / 1 / span 2;
+      padding: var(--space-20);
+      position: sticky;
+      top: 0;
     }
   }
 
   .about-section-layout {
     display: grid;
-    gap: var(--space-24);
+
+    @media (--beyond-upright-phone) {
+      gap: var(--space-24);
+    }
 
     @media (--screen-from-60) {
       grid-template-columns: minmax(0, 1fr) 20rem;
@@ -71,32 +103,59 @@ import { ownerAgeInYears } from '#source/shop';
 
     @media (--screen-up-to-60) {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (--sideways-phone-or-tablet) {
       padding: var(--space-20);
+    }
+
+    @media (--upright-phone) {
+      --story-photo-top: max(11cqw, 7.5rem - 23cqw);
+      grid-template-rows: calc(var(--story-photo-top) + 79.5cqw) auto;
     }
   }
 
   .about-section-photo {
-    aspect-ratio: 1440 / 1651;
-    border-radius: var(--radius-about-photo);
-    order: 2;
-    overflow: hidden;
-    width: min(20rem, 100%);
+    @media (--beyond-upright-phone) {
+      aspect-ratio: 1440 / 1651;
+      border-radius: var(--radius-about-photo);
+      order: 2;
+      overflow: hidden;
+      width: min(20rem, 100%);
+    }
 
     @media (--screen-from-60) {
       place-self: center end;
     }
 
-    @media (--screen-up-to-60) {
+    @media (--sideways-phone-or-tablet) {
       place-self: center;
+    }
+
+    @media (--upright-phone) {
+      align-self: start;
+      background: linear-gradient(var(--story-glow), var(--color-surface) 97%);
+      grid-area: 1 / 1 / span 2;
+      height: calc(var(--story-photo-top) + 88cqw);
+      padding: var(--story-photo-top) 1cqw 0 28cqw;
+      position: sticky;
+      top: 0;
     }
   }
 
   .about-section-picture {
     display: block;
     filter: var(--photo-filter);
-    height: 100%;
-    object-fit: contain;
     width: 100%;
+
+    @media (--beyond-upright-phone) {
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @media (--upright-phone) {
+      height: auto;
+    }
   }
 
   .about-section-signature {
@@ -106,5 +165,28 @@ import { ownerAgeInYears } from '#source/shop';
     font-family: var(--font-display);
     font-weight: var(--font-weight-display);
     gap: var(--space-4);
+  }
+
+  .about-section-words {
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+    overflow-wrap: anywhere;
+
+    @media (--upright-phone) {
+      background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      box-shadow:
+        0 -0.0625rem 0 var(--color-border),
+        0 -0.75rem 1.75rem rgb(71 37 49 / 12%);
+      grid-area: 2 / 1;
+      padding: var(--space-24) var(--space-20) var(--space-20);
+      position: relative;
+
+      @supports (backdrop-filter: blur(0.5rem)) {
+        backdrop-filter: blur(0.5rem);
+      }
+    }
   }
 </style>

@@ -1,9 +1,16 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelDeskNote } from '#source/copy';
-import { boxOf, horizontalOverflow, overlaps } from '#tests/browser/helpers/boxes';
+import {
+  boxesOf,
+  boxOf,
+  centerOf,
+  horizontalOverflow,
+  overlaps,
+} from '#tests/browser/helpers/boxes';
 import { holdPictures } from '#tests/browser/helpers/hold-pictures';
 import { fillOrder, KIT_PATH, openDesk } from '#tests/browser/helpers/label-desk';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
@@ -15,14 +22,17 @@ import {
   sizeName,
 } from '#tests/browser/helpers/viewports';
 
+const CENTER_TOLERANCE_IN_PIXELS = 3;
 const crowdedOrder = {
   name: 'Maria Eduarda Vasconcelos de Albuquerque',
   schoolClass: 'Educação Infantil Integral Tarde Turma B',
   theme: 'Superheróis e princesas da floresta encantada com coalas',
 };
 const marks = ['P', 'M', 'G'];
+const middleThings = ['marker', 'glue', 'book'];
 const shortOrder = { name: 'Ana', schoolClass: '2º B', theme: 'Sereia' };
 const widestNoteOrder = { name: 'Ana', schoolClass: '2º B', theme: 'Patrulha Canina' };
+const THING_LINES = 2;
 
 for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
   test(`every label on the desk of ${slug} takes the name and the class of the order @safari`, async ({
@@ -83,6 +93,8 @@ for (const viewport of [
   { height: 568, width: 320 },
   { height: 342, width: 750 },
   { height: 331, width: 667 },
+  { height: 335, width: 640 },
+  { height: 341, width: 667 },
   { height: 304, width: 640 },
   { height: 600, width: 712 },
   { height: 667, width: 640 },
@@ -117,6 +129,46 @@ for (const viewport of [
       const measure = await boxOf(size.locator('strong'));
       expect(measure.x + measure.width).toBeLessThan(button.x + button.width);
     }
+  });
+}
+
+for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
+  test(`each mark is in the middle of the middle thing of its size and covers no name at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(KIT_PATH);
+    await fillOrder(page, crowdedOrder);
+    const desk = await openDesk(page);
+    await settlePage(page);
+    const names = await boxesOf(desk.locator('[data-part="label-desk-name"]'));
+    for (const [index, thing] of middleThings.entries()) {
+      const pin = await boxOf(
+        desk.locator(`[data-part="label-desk-pin"][data-mark="${marks[index]}"]`),
+      );
+      const middle = await boxOf(desk.locator(`[data-thing="${thing}"]`));
+      expect(Math.abs(centerOf(pin).left - centerOf(middle).left)).toBeLessThan(
+        CENTER_TOLERANCE_IN_PIXELS,
+      );
+      expect(names.filter((name) => overlaps(name, pin))).toEqual([]);
+    }
+  });
+}
+
+for (const viewport of [
+  desktopViewport,
+  phoneViewport,
+  sidewaysPhoneViewport,
+  { height: 882, width: 344 },
+]) {
+  test(`every size tells its things in two lines at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(KIT_PATH);
+    const desk = await openDesk(page);
+    const things = desk.locator('[data-part="label-desk-things"]');
+    expect(new Set(await lineCounts(things))).toEqual(new Set([THING_LINES]));
   });
 }
 
