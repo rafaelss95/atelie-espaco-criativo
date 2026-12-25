@@ -3,8 +3,11 @@ import { expect, test } from '@playwright/test';
 import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import {
   desktopViewport,
+  laptopViewport,
+  largeDesktopViewport,
   narrowPhoneViewport,
   phoneViewport,
+  sizeName,
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
@@ -45,6 +48,22 @@ test('the questions leave room for the children on a wide screen @no-tablet', as
   const sideBox = await boxOf(side);
   expect(sideBox.x + sideBox.width).toBeLessThan(question.x);
 });
+
+for (const viewport of [largeDesktopViewport, desktopViewport, laptopViewport, tabletViewport]) {
+  test(`the question button is as wide as the two children at ${sizeName(
+    viewport,
+  )} @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const children = page.locator('[data-part="faq-child"]');
+    const first = await boxOf(children.first());
+    const last = await boxOf(children.last());
+    const question = await boxOf(page.locator('[data-part="faq-whatsapp"]'));
+    expect(question.x).toBeCloseTo(first.x, 0);
+    expect(question.x + question.width).toBeCloseTo(last.x + last.width, 0);
+  });
+}
 
 test('the bubbles appear one after the other', async ({ page }) => {
   await page.goto('/');

@@ -66,6 +66,8 @@ On a phone, a card that ends with a button that places an order has that button 
 
 The button that orders in the top of the home page, in its last card, and below the total of an item has larger letters and a larger icon than the one in the header, which is always in sight and stays small. On a low computer screen the one in the top of the home page loses height, never letters.
 
+On a wide screen the button that orders in the top of the home page is as wide as the kits in the middle, and the button that asks a question is as wide as the children above it. On a phone both go from side to side.
+
 An FAQ item reacts to hover and keyboard focus.
 
 The address of the shop in an answer is a link that searches for the same words on Google Maps. The page itself has no map.
