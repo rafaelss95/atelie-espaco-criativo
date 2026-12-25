@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { shop } from '#source/shop';
-import { whatsappSiteOrderHref, whatsappSitePrivacyHref } from '#source/whatsapp-href';
+import { whatsappSiteOrderHref, whatsappSiteQuestionHref } from '#source/whatsapp-href';
 
 const paths = [
   '/',
@@ -28,12 +28,10 @@ test('the first step of the order asks for an order on WhatsApp @no-tablet', asy
   await expect(link).toHaveAttribute('href', whatsappSiteOrderHref());
 });
 
-test('the privacy policy asks about the data of the visitor on WhatsApp @no-tablet', async ({
-  page,
-}) => {
+test('the privacy policy opens the question message on WhatsApp @no-tablet', async ({ page }) => {
   await page.goto('/privacidade');
   const link = page.locator('[data-part="privacy-policy"]').getByRole('link', { name: 'WhatsApp' });
-  await expect(link).toHaveAttribute('href', whatsappSitePrivacyHref());
+  await expect(link).toHaveAttribute('href', whatsappSiteQuestionHref());
 });
 
 async function whatsappAddresses(page: Page): Promise<string[]> {
