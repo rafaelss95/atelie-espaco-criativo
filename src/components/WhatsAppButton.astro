@@ -27,6 +27,23 @@ const {
   isCompact={isCompact}
   shouldShineOnArrival={shouldShineOnArrival}
 >
-  <WhatsAppIcon />
+  <span class="whats-app-button-icon" data-compact={isCompact ? '' : undefined}>
+    <WhatsAppIcon />
+  </span>
   {label == null ? <OrderLabel /> : <span>{label}</span>}
 </Button>
+<style>
+  .whats-app-button-icon:not([data-compact]) {
+    display: flex;
+  }
+
+  .whats-app-button-icon[data-compact] {
+    @media (--screen-from-24) {
+      display: flex;
+    }
+
+    @media (--screen-up-to-24) {
+      display: none;
+    }
+  }
+</style>

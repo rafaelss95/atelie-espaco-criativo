@@ -84,7 +84,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     justify-content: flex-end;
     position: relative;
 
-    @media (--screen-20-to-45) {
+    @media (--screen-20-to-22) {
       right: calc(
         -1 *
           min(var(--space-12), var(--main-gutter) - env(safe-area-inset-right))
@@ -138,21 +138,21 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   }
 
   .header-order-button {
-    @media (--screen-from-45) {
+    @media (--screen-from-22) {
       display: flex;
     }
 
-    @media (--small-screen) {
+    @media (--screen-up-to-22) {
       display: none;
     }
   }
 
   .header-order-icon {
-    @media (--screen-from-45) {
+    @media (--screen-from-22) {
       display: none;
     }
 
-    @media (--small-screen) {
+    @media (--screen-up-to-22) {
       display: flex;
     }
   }
