@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelExtraPrice } from '#source/copy';
 import { boxesOf, boxOf, overlaps } from '#tests/browser/helpers/boxes';
@@ -13,6 +13,7 @@ const JUMP_TIME = 1700;
 const MOVED = /transform/v;
 const PAGE_PATH = '/etiquetas/adesivo-de-vinil';
 const POLL_TIME = 50;
+const ribbonEdges = { boy: 0.788, girl: 0.201 } as const;
 
 test('the children look around and blink before a tap @safari @no-tablet', async ({ page }) => {
   await openExtra(page);
@@ -52,11 +53,7 @@ for (const viewport of [desktopViewport, tabletViewport, largePhoneViewport, pho
   test(`a jump keeps the children off the words at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
-    await page.setViewportSize(viewport);
-    await page.goto('/etiquetas/kit-basico');
-    const extra = page.locator('[data-part="label-extra"]');
-    await extra.scrollIntoViewIfNeeded();
-    await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).press('Space');
+    const extra = await startJump(page, viewport);
     const rises = await childrenOf(page).evaluateAll(highestRises, JUMP_TIME);
     const places = await boxesOf(childrenOf(page).locator('[data-pose="jump"]'));
     for (const words of [labelExtraPrice('R$ 28,00'), copy.text.labelExtraDetail]) {
@@ -67,6 +64,18 @@ for (const viewport of [desktopViewport, tabletViewport, largePhoneViewport, pho
         expect(overlaps(place, { ...text, height: text.height + rise }), words).toBe(false);
       }
     }
+  });
+}
+
+for (const viewport of [desktopViewport, largePhoneViewport, phoneViewport]) {
+  test(`a raised hand stays off the ribbons of the labels at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    const extra = await startJump(page, viewport);
+    const [boy, girl] = await childrenOf(page).evaluateAll(farthestHands, JUMP_TIME);
+    const labels = await boxOf(extra.getByRole('img'));
+    expect(girl?.left).toBeGreaterThan(labels.x + labels.width * ribbonEdges.girl);
+    expect(boy?.right).toBeLessThan(labels.x + labels.width * ribbonEdges.boy);
   });
 }
 
@@ -92,6 +101,32 @@ function areWavingInTheAir(children: ReadonlyArray<Element>): boolean {
 
 function childrenOf(page: Page): Locator {
   return page.locator('[data-part="label-students"] > [data-part="school-child"]');
+}
+
+function farthestHands(children: ReadonlyArray<Element>, duration: number): Promise<HandReach[]> {
+  const start = performance.now();
+  const reaches = children.map((child) => ({
+    arms: [...child.querySelectorAll('[data-pose="arm"]:not([data-outline])')],
+    left: Infinity,
+    right: 0,
+  }));
+  const { promise, resolve } = Promise.withResolvers<HandReach[]>();
+  const look = (time: number): void => {
+    for (const reach of reaches) {
+      for (const arm of reach.arms) {
+        const { left, right } = arm.getBoundingClientRect();
+        reach.left = Math.min(reach.left, left);
+        reach.right = Math.max(reach.right, right);
+      }
+    }
+    if (time - start < duration) {
+      requestAnimationFrame(look);
+    } else {
+      resolve(reaches.map(({ left, right }) => ({ left, right })));
+    }
+  };
+  requestAnimationFrame(look);
+  return promise;
 }
 
 function movingPoses(child: Element): string[] {
@@ -138,3 +173,14 @@ function highestRises(children: ReadonlyArray<Element>, duration: number): Promi
 function partOf(child: Locator, pose: string): Locator {
   return child.locator(`[data-pose="${pose}"]:not([data-outline], [data-outline] *)`).last();
 }
+
+async function startJump(page: Page, viewport: ViewportSize): Promise<Locator> {
+  await page.setViewportSize(viewport);
+  await page.goto('/etiquetas/kit-basico');
+  const extra = page.locator('[data-part="label-extra"]');
+  await extra.scrollIntoViewIfNeeded();
+  await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).press('Space');
+  return extra;
+}
+
+type HandReach = { left: number; right: number };
