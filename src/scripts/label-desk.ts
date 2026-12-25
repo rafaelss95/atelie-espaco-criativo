@@ -26,7 +26,7 @@ export function startLabelDesk({ signal }: Page): void {
     const open = (): void => {
       zoom?.open(opener.dataset.mark ?? '');
       write();
-      void writeWithFonts(write);
+      writeWithFonts(write).catch(reportError);
     };
     opener.addEventListener('click', open, { signal });
   }

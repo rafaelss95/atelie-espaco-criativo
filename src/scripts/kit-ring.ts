@@ -37,19 +37,16 @@ export class KitRing {
     this.isCoasting = true;
   }
 
-  public async pass(direction = 1): Promise<void> {
-    const { offset, step, track } = this;
+  public pass(direction = 1): void {
+    const { offset, step } = this;
     const place = offset / step;
     const target =
       step * (direction > 0 ? Math.floor(place + NEAR) + 1 : Math.ceil(place - NEAR) - 1);
-    if (!prefersReducedMotion()) {
-      this.glide(target);
+    if (prefersReducedMotion()) {
+      this.fade(target).catch(reportError);
       return;
     }
-    const options = { duration: 400 };
-    await track.animate({ opacity: [1, 0] }, options).finished;
-    this.place(target);
-    await track.animate({ opacity: [0, 1] }, options).finished;
+    this.glide(target);
   }
 
   public resize(): void {
@@ -99,6 +96,14 @@ export class KitRing {
 
   public get isRing(): boolean {
     return Object.hasOwn(this.track.dataset, 'ring');
+  }
+
+  private async fade(target: number): Promise<void> {
+    const { track } = this;
+    const options = { duration: 400 };
+    await track.animate({ opacity: [1, 0] }, options).finished;
+    this.place(target);
+    await track.animate({ opacity: [0, 1] }, options).finished;
   }
 
   private glide(target: number): void {

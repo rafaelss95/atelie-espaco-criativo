@@ -77,7 +77,7 @@ function startPage(signal: AbortSignal): void {
   }
   const settle = returnToPlace(page);
   document.body.dataset.pageReady = 'true';
-  void fillFeedbacks(page, settle);
+  fillFeedbacks(page, settle).catch(reportError);
 }
 
 document.addEventListener('astro:after-swap', bootPage);

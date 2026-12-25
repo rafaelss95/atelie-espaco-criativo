@@ -1,4 +1,3 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { expect, test } from 'vitest';
@@ -32,17 +31,11 @@ test('the migrations delete the party products and keep the feedbacks', async ()
   await expect(database.prepare('SELECT id FROM feedbacks').first()).resolves.not.toBeNull();
 });
 
-async function answer(message: IncomingMessage, response: ServerResponse): Promise<void> {
-  try {
-    await answerWithLocalApi(message, response);
-  } catch {
-    response.destroy();
-  }
-}
-
 async function localAnswer(path: string, options: RequestInit = {}): Promise<Response> {
   const server = createServer((message, response) => {
-    void answer(message, response);
+    answerWithLocalApi(message, response).catch(() => {
+      response.destroy();
+    });
   });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
