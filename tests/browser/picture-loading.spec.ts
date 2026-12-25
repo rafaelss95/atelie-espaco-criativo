@@ -36,9 +36,9 @@ for (const path of itemPaths) {
     const waiting = await boxOf(picture);
     allow();
     await expect(picture).not.toHaveAttribute('data-loading');
-    const { height, y } = await boxOf(picture);
-    expect(Math.abs(height - waiting.height)).toBeLessThan(EDGE_IN_PIXELS);
-    expect(y).toBe(waiting.y);
+    const arrived = await boxOf(picture);
+    expect(Math.abs(arrived.height - waiting.height)).toBeLessThan(EDGE_IN_PIXELS);
+    expect(arrived.y).toBe(waiting.y);
   });
 }
 
@@ -70,7 +70,9 @@ test('a small pencil writes on the card of a kit until its photo arrives', async
   await expect(loadingOf(card)).toBeHidden();
 });
 
-test('the copies of a kit in the carousel of a phone lose their pencil too @no-tablet', async ({ page }) => {
+test('the copies of a kit in the carousel of a phone lose their pencil too @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(phoneViewport);
   const allow = await holdPictures(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
