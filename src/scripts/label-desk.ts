@@ -19,6 +19,9 @@ export function startLabelDesk({ signal }: Page): void {
     writeOrder(desk);
   };
   const zoom = startDeskZoom(desk, signal);
+  write();
+  void writeWithFonts(write);
+  document.addEventListener('input', write, { signal });
   const openers = findParts('overlay-open', HTMLButtonElement).filter(
     ({ dataset }) => dataset.overlay === LABEL_USES_OVERLAY_ID,
   );
@@ -75,7 +78,8 @@ function writeNote(desk: HTMLElement, isNamed: boolean): void {
 }
 
 function writeOrder(desk: HTMLElement): void {
-  const names = findPart('label-desk-names', SVGSVGElement, desk);
+  const scenes = findParts('label-desk-names', SVGSVGElement);
+  const [names] = scenes;
   if (names == null) {
     return;
   }
@@ -83,10 +87,12 @@ function writeOrder(desk: HTMLElement): void {
   const name = orderValue('person-name');
   const schoolClass = orderValue('person-class');
   const isNamed = name.length > 0;
-  writeNames(names, {
-    name: isNamed ? name : sampleName,
-    schoolClass: isNamed || schoolClass.length > 0 ? schoolClass : sampleClass,
-  });
+  for (const scene of scenes) {
+    writeNames(scene, {
+      name: isNamed ? name : sampleName,
+      schoolClass: isNamed || schoolClass.length > 0 ? schoolClass : sampleClass,
+    });
+  }
   writeNote(desk, isNamed);
 }
 

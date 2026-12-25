@@ -2,6 +2,7 @@
 import Button from '#components/Button.astro';
 import Divider from '#components/Divider.astro';
 import FloatField from '#components/FloatField.astro';
+import LabelPlaces from '#components/LabelPlaces.astro';
 import LabelExtra from '#components/LabelExtra.astro';
 import OrderLabel from '#components/OrderLabel.astro';
 import OrderTotal from '#components/OrderTotal.astro';
@@ -35,7 +36,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   data-original-price={label.originalPriceInReais}
   data-part="label-form"
   data-price={label.priceInReais}
-  data-split={isKit || isSheet ? '' : undefined}
+  data-places={isKit || isSheet ? undefined : ''}
+  data-split
 >
   {!hasPricedChoice(label.options) && (
     <input name="label-price" type="hidden" value={firstPrice(label)} />
@@ -48,6 +50,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         <Divider />
       </div>
     )}
+    {!isKit && !isSheet && <LabelPlaces category={label.category} />}
     {isKit && (
       <div class="school-label-form-gift" data-part="label-gift">
         <SchoolLabelItems label={label} />
@@ -312,6 +315,23 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         '. data' var(--space-12)
         'choices data' 1fr
         'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
+
+  .school-label-form[data-places] {
+    @media (--large-screen) {
+      --form-choices-start: var(--space-12);
+      grid-template:
+        'choices data' auto
+        'places data' minmax(var(--form-places-height, 21.875rem), 1fr)
+        'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
+
+  .school-label-form[data-places]:has(.school-label-form-choices) {
+    @media (--large-screen) {
+      --form-places-height: 14.1875rem;
+      --places-start: var(--space-8);
     }
   }
 </style>

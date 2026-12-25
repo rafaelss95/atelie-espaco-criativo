@@ -17,7 +17,7 @@ type Props = { label: SchoolLabel };
 const { label } = Astro.props;
 const isKit = label.category === SchoolLabelCategory.KIT;
 const isSheet = label.category === SchoolLabelCategory.SHEET;
-const isSplit = isKit || isSheet;
+const hasPlaces = !isKit && !isSheet;
 ---
 <section
   class="school-label-detail"
@@ -28,7 +28,8 @@ const isSplit = isKit || isSheet;
   <div
     class="school-label-detail-layout"
     data-part="label-card"
-    data-split={isSplit ? '' : undefined}
+    data-places={hasPlaces ? '' : undefined}
+    data-split
     data-tone={label.tone}
   >
     <div class="school-label-detail-contents" data-part="label-contents">
@@ -139,21 +140,29 @@ const isSplit = isKit || isSheet;
     }
   }
 
-  .school-label-detail-layout:not([data-split]) {
-    @media (--screen-from-60) {
+  .school-label-detail-layout[data-places] {
+    @media (--large-screen) {
+      --uses-height: 0;
+      --uses-link-display: none;
+    }
+
+    @media (--screen-60-to-80) {
       --uses-height: 3.75rem;
     }
   }
 
   .school-label-detail-layout[data-split] {
-    --label-contents-width: minmax(0, 1fr);
-
     @media (--large-screen) {
+      --label-contents-width: minmax(0, 1fr);
       --label-order-gap: 0;
       --label-order-width: minmax(0, 2fr);
     }
 
+  }
+
+  .school-label-detail-layout:not([data-places]) {
     @media (--screen-60-to-80) {
+      --label-contents-width: minmax(0, 1fr);
       --label-order-width: minmax(0, 1fr);
     }
   }
@@ -204,6 +213,11 @@ const isSplit = isKit || isSheet;
     [data-category='kit'],
     [data-category='sheet']
   ) {
+    @media (--large-screen) {
+      border-radius: var(--radius-16) 0 0 var(--radius-16);
+      margin-bottom: var(--space-2);
+    }
+
     @media (--screen-from-60) {
       flex: 1;
       min-height: 20rem;

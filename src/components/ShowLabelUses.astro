@@ -36,7 +36,7 @@ const { category } = Astro.props;
     border: 0;
     border-radius: var(--radius-12);
     color: var(--color-accent);
-    display: inline-flex;
+    display: var(--uses-link-display, inline-flex);
     flex: none;
     font-size: var(--font-size-14);
     font-weight: 800;
