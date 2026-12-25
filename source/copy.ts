@@ -126,7 +126,7 @@ export const copy = {
     labelFactThemes: 'Fazemos em todos os temas.\nÉ só escolher o seu.',
     labelFactsHeading: 'Como são as etiquetas',
     labelFactsPill: 'Personalização',
-    labelKeychainsHeading: 'Essa mochila tem dono',
+    labelKeychainsHeading: 'Para pendurar na mochila',
     labelKeychainsPill: 'Chaveiros',
     labelKitsPill: 'Kits',
     labelSheetsHeading: 'Papel ou vinil',
