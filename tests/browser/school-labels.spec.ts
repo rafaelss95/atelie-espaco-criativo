@@ -219,7 +219,7 @@ test('only a sheet warns that its amounts are fixed', async ({ page }) => {
   await page.goto('/etiquetas/cartela-avulsa');
   const notice = page.locator('[data-part="sheet-notice"]');
   await expect(notice.filter({ visible: true })).toContainText(
-    'Não realizamos alterações no layout',
+    'O formato é fixo e igual para todos os pedidos',
   );
   await page.goto(KIT_PATH);
   await expect(page.locator('[data-part="label-form"]')).toBeVisible();

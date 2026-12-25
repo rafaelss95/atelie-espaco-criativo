@@ -157,7 +157,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     @media (--large-screen) {
       flex-direction: column;
       grid-area: choices;
-      padding: 0 var(--card-room) var(--space-14);
+      padding: var(--form-choices-start, 0) var(--card-room) var(--space-14);
     }
   }
 
@@ -285,6 +285,10 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   }
 
   .school-label-form[data-listed] {
+    @media (--large-screen) {
+      --form-choices-start: var(--space-8);
+    }
+
     @media (--screen-60-to-80) {
       --form-fields-start: var(--space-10);
     }
