@@ -30,6 +30,13 @@ const {
   isCompact={isCompact}
   shouldShineOnArrival={shouldShineOnArrival}
 >
-  <WhatsAppIcon />
+  <span class="whats-app-button-icon">
+    <WhatsAppIcon />
+  </span>
   {label == null ? <OrderLabel /> : <span>{label}</span>}
 </Button>
+<style>
+  .whats-app-button-icon {
+    display: var(--whats-app-button-icon-display, flex);
+  }
+</style>

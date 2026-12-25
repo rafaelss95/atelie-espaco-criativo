@@ -69,6 +69,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   .header {
     background: var(--color-surface);
     border-bottom: 0.0625rem solid var(--color-border);
+    container-type: inline-size;
     left: 0;
     padding: 0 var(--main-gutter);
     position: fixed;
@@ -84,19 +85,12 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     justify-content: flex-end;
     position: relative;
 
-    @media (--screen-20-to-45) {
-      right: calc(
-        -1 *
-          min(var(--space-12), var(--main-gutter) - env(safe-area-inset-right))
-      );
+    @container (width <= 19.5em) {
+      right: calc(-1 * var(--header-icon-room));
     }
 
     @media (--screen-from-45) {
       gap: var(--space-6);
-    }
-
-    @media (--screen-up-to-20) {
-      right: calc(-1 * var(--space-10));
     }
 
     @media (--small-screen) {
@@ -111,6 +105,11 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     margin-inline: auto;
     max-width: var(--page-width);
 
+    @container (width <= 19.5em) {
+      --header-order-button-display: none;
+      --header-order-icon-display: flex;
+    }
+
     @media (--large-screen) {
       gap: var(--space-14);
       min-height: 4.25rem;
@@ -119,6 +118,17 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     @media (--medium-screen) {
       gap: var(--space-4);
       min-height: 3.75rem;
+    }
+
+    @media (--screen-from-20) {
+      --header-icon-room: min(
+        var(--space-12),
+        var(--main-gutter) - env(safe-area-inset-right)
+      );
+    }
+
+    @media (--screen-up-to-20) {
+      --header-icon-room: var(--space-10);
     }
   }
 
@@ -138,23 +148,15 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   }
 
   .header-order-button {
-    @media (--screen-from-45) {
-      display: flex;
-    }
+    display: var(--header-order-button-display, flex);
 
-    @media (--small-screen) {
-      display: none;
+    @container (width <= 21.5em) {
+      --whats-app-button-icon-display: none;
     }
   }
 
   .header-order-icon {
-    @media (--screen-from-45) {
-      display: none;
-    }
-
-    @media (--small-screen) {
-      display: flex;
-    }
+    display: var(--header-order-icon-display, none);
   }
 
   .header-sun {

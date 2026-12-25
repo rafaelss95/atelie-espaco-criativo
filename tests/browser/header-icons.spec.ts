@@ -5,12 +5,12 @@ import { boxOf } from '#tests/browser/helpers/boxes';
 import { styleOf, TRANSPARENT } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
 import { ThemeName, tokenColor } from '#tests/browser/helpers/themes';
-import { phoneViewport } from '#tests/browser/helpers/viewports';
+import { narrowPhoneViewport } from '#tests/browser/helpers/viewports';
 
 const HOVER_LIFT_IN_PIXELS = 1;
 
 test('the WhatsApp icon of the header lifts @mouse', async ({ page }) => {
-  await page.setViewportSize(phoneViewport);
+  await page.setViewportSize(narrowPhoneViewport);
   await page.goto('/');
   const icon = headerWhatsApp(page);
   const before = await boxOf(icon);
@@ -41,7 +41,7 @@ for (const theme of Object.values(ThemeName)) {
     test('the WhatsApp icon of the header matches the theme switch @no-tablet', async ({
       page,
     }) => {
-      await page.setViewportSize(phoneViewport);
+      await page.setViewportSize(narrowPhoneViewport);
       await page.goto('/');
       const icon = headerWhatsApp(page);
       const box = await boxOf(icon);

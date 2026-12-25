@@ -144,7 +144,7 @@ export const copy = {
       'O navegador guarda o tema que você escolheu, claro ou escuro, a sua resposta ao aviso de cookies e o ponto da página em que você parou. Essas informações não saem do seu dispositivo.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
     privacyIntro: `Esta página explica quais dados o site do ${shop.name} usa e por quê. O site não tem cadastro, e o formulário do pedido só monta a mensagem do WhatsApp.`,
-    privacyLinkLabel: 'Política de privacidade',
+    privacyLinkLabel: 'Privacidade',
     privacyOrderText:
       'O nome, a turma, o tema e as observações da criança vão só na mensagem do WhatsApp, e é você quem envia. O site não guarda esses dados. O ateliê usa a mensagem para fazer a arte e combinar o pagamento e a entrega. Para recusar, não envie o pedido.',
     privacyOrderTitle: 'Pedido pelo WhatsApp',

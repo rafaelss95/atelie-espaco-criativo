@@ -107,9 +107,16 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .button[data-compact] {
-    --button-padding: var(--space-16);
     min-height: 2.75rem;
     white-space: nowrap;
+
+    @media (--screen-from-45) {
+      --button-padding: var(--space-16);
+    }
+
+    @media (--small-screen) {
+      --button-padding: var(--space-12);
+    }
   }
 
   .button[data-kind='outline'] {
