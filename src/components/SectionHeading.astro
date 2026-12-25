@@ -5,12 +5,22 @@ import Pill from '#components/Pill.astro';
 type SectionHeadingProperties = {
   heading: string;
   icon: IconComponent;
+  isBesidePicture?: boolean;
   label: string;
 };
 
-const { heading, icon, label } = Astro.props as SectionHeadingProperties;
+const {
+  heading,
+  icon,
+  isBesidePicture = false,
+  label,
+} = Astro.props as SectionHeadingProperties;
 ---
-<div class="section-heading" data-reveal-item>
+<div
+  class="section-heading"
+  data-beside-picture={isBesidePicture ? '' : undefined}
+  data-reveal-item
+>
   <Pill icon={icon} label={label} />
   <h2 class="section-heading-title" data-part="section-title">
     {heading}
@@ -27,9 +37,25 @@ const { heading, icon, label } = Astro.props as SectionHeadingProperties;
   .section-heading-title {
     color: var(--color-heading);
     font-family: var(--font-display);
-    font-size: var(--font-size-heading);
     font-weight: var(--font-weight-display);
-    line-height: var(--line-height-flat);
     overflow-wrap: anywhere;
+  }
+
+  .section-heading:not([data-beside-picture]) .section-heading-title {
+    font-size: var(--font-size-heading);
+    line-height: var(--line-height-flat);
+  }
+
+  .section-heading[data-beside-picture] .section-heading-title {
+    @media (--beyond-upright-phone) {
+      font-size: var(--font-size-heading);
+      line-height: var(--line-height-flat);
+    }
+
+    @media (--upright-phone) {
+      font-size: min(7.6cqw, 2.25rem);
+      line-height: var(--line-height-snug);
+      max-width: min(45cqw, 13.5rem);
+    }
   }
 </style>

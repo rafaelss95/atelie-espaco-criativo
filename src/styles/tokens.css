@@ -48,6 +48,7 @@
   --shadow-large: 0 1.75rem 3.75rem rgb(214 77 121 / 18%);
   --shadow-medium: 0 1.25rem 2.875rem rgb(71 37 49 / 12%);
   --shadow-small: 0 0.625rem 1.5rem rgb(71 37 49 / 6%);
+  --story-glow: #ffe1eb;
   --theme-color: var(--color-neutral-120);
   --theme-icon-moon-display: block;
   --theme-icon-sun-display: none;
@@ -200,6 +201,7 @@
   --shadow-large: 0 1.75rem 3.75rem var(--color-neutral-440-alpha-50);
   --shadow-medium: 0 1.25rem 2.875rem var(--color-neutral-440-alpha-42);
   --shadow-small: 0 0.625rem 1.5rem var(--color-neutral-440-alpha-32);
+  --story-glow: var(--color-neutral-240);
   --theme-color: #24161c;
   --theme-icon-moon-display: none;
   --theme-icon-sun-display: block;
