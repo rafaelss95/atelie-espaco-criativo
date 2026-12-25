@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 export async function holdPictures(page: Page): Promise<() => void> {
   const { promise: permission, resolve } = Promise.withResolvers<boolean>();
@@ -9,4 +9,12 @@ export async function holdPictures(page: Page): Promise<() => void> {
   return () => {
     resolve(true);
   };
+}
+
+export function isPictureDrawn(picture: Locator): Promise<boolean> {
+  return picture.evaluate(isDrawn);
+}
+
+function isDrawn(photo: HTMLImageElement | SVGElement): boolean {
+  return photo instanceof HTMLImageElement && photo.complete && photo.naturalWidth > 0;
 }

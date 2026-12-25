@@ -38,7 +38,7 @@ for (const viewport of [desktopViewport, narrowPhoneViewport]) {
   }) => {
     await page.setViewportSize(viewport);
     await page.goto('/');
-    const supplies = page.getByRole('main').locator('[data-part="label-size-supply"]');
+    const supplies = page.locator('[data-part="label-size-supplies"] [data-part="label-supply"]');
     await expect(supplies).toHaveCount(SUPPLY_COUNT);
     const stretches = await supplies.evaluateAll(
       (elements, suppliesPerPicture) =>

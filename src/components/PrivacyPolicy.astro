@@ -6,9 +6,9 @@ import { DateFormat, formatDate } from '#source/format-date';
 import { privacyTopics } from '#source/privacy-topics';
 import { whatsappSitePrivacyHref } from '#source/whatsapp-href';
 
-type Properties = { metrics: Metrics };
+type Props = { metrics: Metrics };
 
-const { metrics } = Astro.props as Properties;
+const { metrics } = Astro.props;
 const policyUpdateDate = new Date('2026-12-23T12:00:00-03:00');
 ---
 <section class="privacy-policy" data-part="privacy-policy">

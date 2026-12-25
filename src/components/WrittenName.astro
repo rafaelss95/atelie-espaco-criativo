@@ -2,9 +2,9 @@
 import type { WrittenName } from '#source/written-names';
 import { nameSheet } from '#source/written-names';
 
-type WrittenNameProperties = { isShown: boolean; writtenName: WrittenName };
+type Props = { isShown: boolean; writtenName: WrittenName };
 
-const { isShown, writtenName } = Astro.props as WrittenNameProperties;
+const { isShown, writtenName } = Astro.props;
 const { letters, width } = writtenName;
 ---
 <span

@@ -35,7 +35,7 @@ for (const size of [phoneViewport, desktopViewport]) {
 }
 
 function headerOrderOf(page: Page): Locator {
-  return page.getByRole('banner').locator('[data-compact]');
+  return page.getByRole('banner').locator('[data-size="compact"]');
 }
 
 async function letterSizeOf(button: Locator): Promise<number> {

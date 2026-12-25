@@ -34,7 +34,9 @@ The desk of a kit or of a sheet shows each size on real supplies, in one drawn p
 
 `source/desk-labels.ts` holds the place of each label and of its thing in the picture, and the page writes the name and the class of the order there. A new picture of the desk needs new places. The words of the empty fields stand in for an order with no name.
 
-The label at the end of the home page has live words on the paper, and the capybara writes the name of a child there, one letter at a time. `source/written-names.ts` holds the strokes of each letter in the order of a hand, and the pencil follows them, so a name with a new letter needs the strokes of that letter. On a phone the paper is as wide as the words of the card and stands between the title and the words. On a wide screen it stands on the right of both.
+The label at the end of the home page has live words on the paper, and the capybara writes the name of a child there, one letter at a time. `source/written-names.ts` holds the strokes of each letter in the order of a hand, and the pencil follows them, so a name with a new letter needs the strokes of that letter.
+
+On a phone the paper of that label is as wide as the words of the card and stands between the title and the words. On a wide screen it stands on the right of both. The label leans on every screen, and its paper has no stitches.
 
 The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the place of each joint in the pixels of the drawing. A new drawing of a part needs a new joint there and the same place in the `Capybara` component. The small parts travel inside the page, from `src/assets/capybara/small`. With reduced motion the capybara rests beside a whole name.
 
@@ -48,6 +50,8 @@ A dialog with a picture keeps its place while the picture loads. `PictureLoading
 
 The photo of an item has the same drawing on its page and on its card, where it is small and has no words. The page brings the drawing behind the photo, so it shows before the scripts arrive and a ready photo covers it. It waits a moment to appear, so a photo that is already on the phone never blinks. Off the screen it rests.
 
+Each label size of the home page has a magnifier beside its measure, and a touch anywhere on its line enlarges its supplies. The supplies show whole with no scroll, one below the other on a phone held upright and side by side on any other screen. The large picture loads only after the touch. `LabelSupplies` cuts the supplies from one picture per size, drawn for sharp screens, and a new picture keeps equal parts.
+
 An enlarged picture fills a phone held upright. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
 
 The squares behind the pages belong to the body and stay still.
@@ -60,7 +64,7 @@ Controls that expose a tooltip use `pointer-events: none` on the tooltip layer. 
 
 A button that places an order shines when it reaches the screen, on the home page and at the end of the order of an item. The bar at the foot of a phone and the other buttons shine only under the mouse. Nothing shines with reduced motion.
 
-On a phone, a card that ends with a button that places an order has that button as its foot, from edge to edge. On a wide screen the button of the last card of the home page is the foot of the label, and both look like one piece.
+On a phone, a card that ends with a button that places an order has that button as its foot, from edge to edge. On a wide screen the button of the last card of the home page is the foot of the label, and both lean as one piece.
 
 The button that orders in the top of the home page, in its last card, and below the total of an item has larger letters and a larger icon than the one in the header, which is always in sight and stays small. On a low computer screen the one in the top of the home page loses height, never letters.
 

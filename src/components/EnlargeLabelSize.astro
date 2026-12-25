@@ -1,0 +1,128 @@
+---
+import LabelSupplies from '#components/LabelSupplies.astro';
+import Overlay from '#components/Overlay.astro';
+import PictureLoading from '#components/PictureLoading.astro';
+import ZoomIcon from '#components/ZoomIcon.astro';
+import { copy, labelSizeTitle } from '#source/copy';
+import type { LabelSize } from '#source/label-sizes';
+import { OverlayVariant } from '#source/overlay';
+
+type Properties = { size: LabelSize };
+
+const { size } = Astro.props as Properties;
+const overlayId = `label-size-${size.name}`;
+const title = labelSizeTitle(size.mark, size.measure);
+---
+<span class="enlarge-label-size-place">
+  <button
+    aria-description={copy.text.enlargePictureLabel}
+    aria-haspopup="dialog"
+    aria-label={title}
+    class="enlarge-label-size"
+    data-overlay={overlayId}
+    data-part="overlay-open"
+    data-tooltip={copy.text.enlargePictureLabel}
+    type="button"
+  >
+    <span class="enlarge-label-size-mark">
+      <ZoomIcon />
+    </span>
+  </button>
+</span>
+<Overlay id={overlayId} title={title} variant={OverlayVariant.PICTURE}>
+  <div class="enlarge-label-size-frame" data-part="picture-frame">
+    <div
+      aria-label={size.things}
+      class="enlarge-label-size-supplies"
+      role="img"
+    >
+      <LabelSupplies
+        name={size.name}
+        sizes="(width <= 45rem) and (orientation: portrait) 160vw, 100vw"
+        widths={[1032, 1548, 2064, 3096]}
+      />
+    </div>
+    <PictureLoading />
+  </div>
+</Overlay>
+<style>
+  .enlarge-label-size {
+    -webkit-tap-highlight-color: transparent;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    color: var(--color-accent);
+    cursor: zoom-in;
+    display: grid;
+    height: 2.75rem;
+    padding: 0;
+    place-items: center;
+    transition: opacity var(--duration-250) ease;
+    width: 2.75rem;
+  }
+
+  .enlarge-label-size-frame {
+    container-type: size;
+    position: relative;
+
+    @media (--beyond-upright-phone) {
+      aspect-ratio: 1548 / 603;
+    }
+  }
+
+  .enlarge-label-size-mark {
+    --icon-room: 62%;
+    background: var(--enlarge-background, var(--color-surface));
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 50%;
+    box-shadow: var(--shadow-small);
+    display: grid;
+    height: var(--enlarge-size);
+    place-items: center;
+    transition: background-color var(--duration-250) ease;
+    width: var(--enlarge-size);
+  }
+
+  .enlarge-label-size-place {
+    display: grid;
+    flex: none;
+    height: var(--enlarge-size);
+    place-content: center;
+    width: var(--enlarge-size);
+  }
+
+  .enlarge-label-size-supplies {
+    display: grid;
+    height: 100%;
+    place-items: center;
+
+    @media (--beyond-upright-phone) {
+      --supply-height: calc(96cqw * 603 / 1548);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (--upright-phone) {
+      --supply-height: min(
+        (100cqh - env(safe-area-inset-bottom)) / 3 - var(--space-12),
+        100cqw * 603 / 516
+      );
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+
+  .enlarge-label-size::after {
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+
+  .enlarge-label-size:active {
+    opacity: 0.7;
+  }
+
+  .enlarge-label-size:hover {
+    @media (hover: hover) {
+      --enlarge-background: var(--color-surface-rose);
+    }
+  }
+</style>

@@ -25,13 +25,9 @@ import '#styles/icon.css';
 import '#styles/motion.css';
 import '#styles/float-field.css';
 
-type ShopDocumentProperties = {
-  canonical: string;
-  description: string;
-  title: string;
-};
+type Props = { canonical: string; description: string; title: string };
 
-const { canonical, description, title } = Astro.props as ShopDocumentProperties;
+const { canonical, description, title } = Astro.props;
 const metrics = metricsFor(process.env);
 const beacon = visitsBeacon(metrics);
 const shareImage = shareImageUrl(process.env.WORKERS_CI_BRANCH);

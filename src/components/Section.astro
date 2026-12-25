@@ -1,7 +1,7 @@
 ---
-type SectionProperties = { ariaLabel?: string; id?: string; part?: string };
+type Props = { ariaLabel?: string; id?: string; part?: string };
 
-const { ariaLabel, id, part = id } = Astro.props as SectionProperties;
+const { ariaLabel, id, part = id } = Astro.props;
 ---
 <section aria-label={ariaLabel} class="section" data-part={part} id={id}>
   <slot />

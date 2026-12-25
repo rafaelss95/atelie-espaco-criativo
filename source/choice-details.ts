@@ -17,7 +17,7 @@ export function sizeDetails(mark?: string, count?: number): ChoiceDetails | null
 export type ChoiceDetails = {
   mark?: string;
   measure?: string;
-  price?: string;
+  price?: string | undefined;
   title: string;
-  use?: string;
+  use?: string | undefined;
 };
