@@ -16,8 +16,6 @@ Options that exclude each other are one enum with a default, never a boolean for
 
 A component takes at most one boolean, for a yes or no that stands on its own, such as `shouldShineOnArrival`. The toolkit counts them, and a person tells whether one of them is really a look and belongs in an enum.
 
-The type of the props of a component is called `Props`. Astro and the toolkit read only that name, so with another one both checks pass in silence.
-
 ## Style sheets
 
 Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.
