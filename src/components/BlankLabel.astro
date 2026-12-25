@@ -6,7 +6,7 @@ import { copy } from '#source/copy';
 const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
 ---
 <div class="blank-label" data-part="blank-label">
-  <ProcessLabel sizes="24rem" />
+  <ProcessLabel sizes="(width > 45rem) 24rem, 12rem" />
   <div class="blank-label-plate">
     {fields.map((field) => (
       <span class="blank-label-field">{field}</span>
@@ -21,6 +21,14 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     aspect-ratio: 4 / 3;
     container-type: inline-size;
     position: relative;
+
+    @media (--screen-from-45) {
+      --plate-line: 0.1875rem;
+    }
+
+    @media (--small-screen) {
+      --plate-line: 0.125rem;
+    }
   }
 
   .blank-label-field {
@@ -30,7 +38,7 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
   }
 
   .blank-label-field::after {
-    border-bottom: 0.1875rem dotted var(--label-tone-ink);
+    border-bottom: var(--plate-line) dotted var(--label-tone-ink);
     content: '';
     flex: 1;
     translate: 0 -1.2cqw;
@@ -40,7 +48,14 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     left: 60%;
     position: absolute;
     top: 51%;
-    width: 14%;
+
+    @media (--screen-from-45) {
+      width: 14%;
+    }
+
+    @media (--small-screen) {
+      width: 11%;
+    }
 
     @media (prefers-reduced-motion: no-preference) {
       animation: blank-label-tap var(--duration-4500) ease-in-out infinite
@@ -51,7 +66,7 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
   .blank-label-plate {
     align-content: space-evenly;
     background: var(--color-fixed-white);
-    border: 0.1875rem solid var(--label-tone-pink);
+    border: var(--plate-line) solid var(--label-tone-pink);
     border-radius: 4cqw;
     color: var(--label-tone-ink);
     display: grid;

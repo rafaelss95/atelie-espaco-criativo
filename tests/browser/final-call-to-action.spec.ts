@@ -7,11 +7,15 @@ import { boxesOf, boxOf, centerOf, overlaps } from '#tests/browser/helpers/boxes
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import {
   desktopViewport,
+  largePhoneViewport,
   phoneViewport,
+  sidewaysPhoneViewport,
   sizeName,
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
+const CARD_BORDER_IN_PIXELS = 3;
+const LABEL_SHARE_LIMIT = 0.25;
 const shortPhoneViewport = { height: 640, width: 320 };
 
 test('the home page ends with a call to order on WhatsApp @safari', async ({ page }) => {
@@ -39,12 +43,51 @@ for (const size of [shortPhoneViewport, phoneViewport, tabletViewport, desktopVi
   });
 }
 
+for (const size of [shortPhoneViewport, phoneViewport, sidewaysPhoneViewport]) {
+  test(`the order button is the foot of the card of the call at ${sizeName(
+    size,
+  )} @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const { button, card } = await callBoxes(page);
+    const roomAfter = card.x + card.width - button.x - button.width;
+    const roomBelow = card.y + card.height - button.y - button.height;
+    for (const room of [button.x - card.x, roomAfter, roomBelow]) {
+      expect(room).toBeCloseTo(CARD_BORDER_IN_PIXELS, 0);
+    }
+  });
+}
+
+for (const size of [tabletViewport, desktopViewport]) {
+  test(`the order button of the call stays below its words at ${sizeName(
+    size,
+  )} @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const { button, heading, label } = await callBoxes(page);
+    expect(button.x).toBeCloseTo(heading.x, 0);
+    expect(button.x + button.width).toBeLessThan(label.x);
+    expect(button.y).toBeGreaterThan(heading.y + heading.height);
+  });
+}
+
 test('the label of the call stands above its words on a phone @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto('/');
   const { heading, label } = await callBoxes(page);
   expect(label.y + label.height).toBeLessThanOrEqual(heading.y);
 });
+
+for (const size of [shortPhoneViewport, phoneViewport, largePhoneViewport]) {
+  test(`the label of the call leaves most of the card to its words at ${sizeName(
+    size,
+  )} @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const { card, label } = await callBoxes(page);
+    expect(areaOf(label)).toBeLessThan(areaOf(card) * LABEL_SHARE_LIMIT);
+  });
+}
 
 test('the label of the call stands on the right of its words on a wide screen @no-tablet', async ({
   page,
@@ -65,10 +108,16 @@ test('the pencil of the call rests with reduced motion', async ({ page }) => {
   expect(await call.evaluate(motionCount)).toBe(0);
 });
 
+function areaOf({ height, width }: Box): number {
+  return height * width;
+}
+
 async function callBoxes(page: Page): Promise<CallBoxes> {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const call = callOf(page);
   return {
+    button: await boxOf(orderButton(call)),
+    card: await boxOf(call.getByRole('article')),
     heading: await boxOf(call.getByRole('heading')),
     label: await boxOf(call.locator('[data-part="process-label"]')),
   };
@@ -86,4 +135,4 @@ function orderButton(call: Locator): Locator {
   return call.getByRole('link', { name: copy.text.orderLabel });
 }
 
-type CallBoxes = { heading: Box; label: Box };
+type CallBoxes = { button: Box; card: Box; heading: Box; label: Box };

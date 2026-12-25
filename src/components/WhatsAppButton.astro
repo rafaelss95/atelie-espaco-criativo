@@ -6,6 +6,7 @@ import { ButtonKind } from '#source/button';
 
 type WhatsAppButtonProperties = {
   href: string;
+  isAttached?: boolean;
   isCompact?: boolean;
   label?: string;
   partId?: string;
@@ -14,6 +15,7 @@ type WhatsAppButtonProperties = {
 
 const {
   href,
+  isAttached = false,
   isCompact = false,
   label,
   partId,
@@ -24,6 +26,7 @@ const {
   dataKind={ButtonKind.WHATSAPP}
   dataPart={partId}
   href={href}
+  isAttached={isAttached}
   isCompact={isCompact}
   shouldShineOnArrival={shouldShineOnArrival}
 >

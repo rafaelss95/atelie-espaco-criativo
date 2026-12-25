@@ -44,6 +44,8 @@ Controls that expose a tooltip use `pointer-events: none` on the tooltip layer. 
 
 A button that places an order shines when it reaches the screen, on the home page and at the end of the order of an item. The bar at the foot of a phone and the other buttons shine only under the mouse. Nothing shines with reduced motion.
 
+On a phone, a card that ends with a button that places an order has that button as its foot, from edge to edge.
+
 An FAQ item reacts to hover and keyboard focus.
 
 On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, Instagram, and WhatsApp sit on the right in that order, centered vertically. Those controls stay visible, do not wrap, and do not overlap.
@@ -58,9 +60,9 @@ Every button that orders shows the `OrderLabel` component, so the words are the 
 
 On a wide screen the top of the home page fits the first screen, down to the promises below the order button. On a low screen the title, the gaps, and the pictures of the kits shrink, and the texts of the kits stay whole.
 
-Where the picture and the order of an item stand side by side, they share one card with a line between them. Only that card has an outline, corners, and a background, and neither side moves under the mouse. The extra and the order button cover the lines around them, so their edges meet with no line in between.
+The picture and the order of an item share one card on every screen, with a line between them. Only that card has an outline, corners, and a background, and neither part moves under the mouse. The extra and the order button cover the lines around them, so their edges meet with no line in between.
 
-On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays beside the name, because the total comes far below. When the picture stands above the order, the extra opens a card of its own with the total and the order button.
+On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays beside the name, because the total comes far below.
 
 The parts of the extra that move under a finger keep a layer of their own at rest, with `will-change`. Safari repaints the whole card when a layer is born or dies at the tap, and the card flickers.
 
