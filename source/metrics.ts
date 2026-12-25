@@ -4,7 +4,7 @@ const SAMPLE_SWITCH = 'on';
 const publishedMetrics: Metrics = {
   recorderHost: 'https://us.i.posthog.com',
   recorderKey: null,
-  visitsToken: null,
+  visitsToken: '8fa3f8d1e81e44c0a447b8bcf63b941e',
 };
 const previewMetrics: Metrics = { ...publishedMetrics, recorderKey: null, visitsToken: null };
 export const sampleMetrics = {

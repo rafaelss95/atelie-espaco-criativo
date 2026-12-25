@@ -16,7 +16,7 @@ import {
 } from '#source/metrics';
 import { shop } from '#source/shop';
 import { shopJsonLinkedData } from '#source/shop-json-linked-data';
-import { SHARE_IMAGE_URL } from '#source/site-url';
+import { shareImageUrl } from '#source/site-url';
 import '#styles/reset.css';
 import '#styles/scale.css';
 import '#styles/tokens.css';
@@ -34,6 +34,7 @@ type ShopDocumentProperties = {
 const { canonical, description, title } = Astro.props as ShopDocumentProperties;
 const metrics = metricsFor(process.env);
 const beacon = visitsBeacon(metrics);
+const shareImage = shareImageUrl(process.env.WORKERS_CI_BRANCH);
 const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
 ---
 <!doctype html>
@@ -56,11 +57,11 @@ const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
     <meta content={title} property="og:title" />
     <meta content={description} property="og:description" />
     <meta content={canonical} property="og:url" />
-    <meta content={SHARE_IMAGE_URL} property="og:image" />
+    <meta content={shareImage} property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
     <meta content={title} name="twitter:title" />
     <meta content={description} name="twitter:description" />
-    <meta content={SHARE_IMAGE_URL} name="twitter:image" />
+    <meta content={shareImage} name="twitter:image" />
     <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
     <link href="/favicon.ico" rel="icon" sizes="32x32" />
     <link href="/assets/favicon.png" rel="icon" sizes="192x192" />

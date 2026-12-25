@@ -1,0 +1,8 @@
+title = "atelie-espaco-criativo"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public key that every page already sends to the browser: the Cloudflare Web Analytics site token"
+regexes = ['''^8fa3f8d1e81e44c0a447b8bcf63b941e$''']

@@ -13,13 +13,13 @@ Every identifier lives in `publishedMetrics`, in `source/metrics.ts`. While one 
 
 <!-- /sort:identifiers -->
 
-These identifiers are public, since the browser of every visitor reads them. Never reuse the ones of another shop, because the numbers of both would mix.
+These identifiers are public, since the browser of every visitor reads them. Never reuse the ones of another shop, because the numbers of both would mix. The secret scan would still take the token for a secret, so `.gitleaks.toml` allows it by its value.
 
 Only the build of `main` uses them. A preview and a local build measure nothing. The preview of a branch still shows the notice and the whole privacy policy, so that the shop can review them, and the footer has a Cookies button that opens the notice again. The browser tests build the site with `SAMPLE_METRICS=on`, which uses made up identifiers, and answer every outside request themselves.
 
 ## Settings outside the repository
 
-- In Cloudflare, use the manual snippet. The automatic setup would count each visit twice
+- In Cloudflare, use the manual snippet. The automatic setup would count each visit twice. The token only counts the visits to the domain of `shop.website`
 - In PostHog, turn on the session replay and Discard client IP data
 
 ## Cookie notice

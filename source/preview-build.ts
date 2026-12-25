@@ -1,6 +1,6 @@
 const PUBLISHED_BRANCH = 'main';
 
-export function isPreviewBuild(branch: string | undefined): boolean {
+export function isPreviewBuild(branch: string | undefined): branch is string {
   return branch != null && branch.length > 0 && branch !== PUBLISHED_BRANCH;
 }
 

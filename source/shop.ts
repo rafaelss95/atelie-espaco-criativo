@@ -23,8 +23,9 @@ export const shop = {
   name: 'Ateliê Espaço Criativo',
   ownerBirthDate: '2001-02-04',
   productionBusinessDays: 3,
-  website: 'https://atelie.espacocriativo.workers.dev',
+  website: 'https://atelieespacocriativo.com.br',
   whatsapp: '5579999211250',
+  workerHost: 'atelie.espacocriativo.workers.dev',
 } as const;
 export const INSTAGRAM_URL = new URL(shop.instagram, 'https://instagram.com').href;
 
