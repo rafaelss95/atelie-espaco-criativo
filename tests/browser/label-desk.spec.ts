@@ -32,6 +32,7 @@ const marks = ['P', 'M', 'G'];
 const middleThings = ['marker', 'glue', 'book'];
 const shortOrder = { name: 'Ana', schoolClass: '2º B', theme: 'Sereia' };
 const widestNoteOrder = { name: 'Ana', schoolClass: '2º B', theme: 'Patrulha Canina' };
+const SMALLEST_PIN_IN_PIXELS = 25;
 const THING_LINES = 2;
 
 for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
@@ -150,6 +151,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
       expect(Math.abs(centerOf(pin).left - centerOf(middle).left)).toBeLessThan(
         CENTER_TOLERANCE_IN_PIXELS,
       );
+      expect(pin.width).toBeGreaterThanOrEqual(SMALLEST_PIN_IN_PIXELS);
       expect(names.filter((name) => overlaps(name, pin))).toEqual([]);
     }
   });

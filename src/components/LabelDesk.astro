@@ -178,21 +178,14 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
   }
 
   .label-desk-pin {
-    --label-mark-border: 0.125rem;
-    --label-mark-font-size: var(--font-size-13);
+    --label-mark-border: calc(var(--label-mark-size) * 0.07);
+    --label-mark-font-size: calc(var(--label-mark-size) * 0.55);
+    --label-mark-size: min(9cqw, 2.5rem);
     cursor: pointer;
     position: absolute;
     scale: calc(1 / var(--desk-zoom, 1));
     transform-origin: 50% 100%;
     translate: -50% -100%;
-
-    @media (--screen-from-20) {
-      --label-mark-size: 1.5rem;
-    }
-
-    @media (--screen-up-to-20) {
-      --label-mark-size: 1.25rem;
-    }
 
     @media (prefers-reduced-motion: no-preference) {
       transition: scale var(--desk-transition, var(--duration-700))
@@ -226,6 +219,7 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
   }
 
   .label-desk-scene {
+    container-type: inline-size;
     left: 0;
     position: absolute;
     scale: var(--desk-zoom, 1);
