@@ -7,8 +7,8 @@ import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
 const CENTER_TOLERANCE_IN_PIXELS = 1;
-const KIT_PATH = '/produtos/kit-basico';
-const SHEET_PATH = '/produtos/cartela-avulsa';
+const KIT_PATH = '/catalogo/kit-basico';
+const SHEET_PATH = '/catalogo/cartela-avulsa';
 const THEME_NAME = 'Capivara';
 
 test('the order fills the whole foot of a phone @safari @no-tablet', async ({ page }) => {

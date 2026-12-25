@@ -26,7 +26,7 @@ const CHILD_NAME = 'Helena';
 const CLASS_NAME = 'Jardim';
 const EDGE_IN_PIXELS = 2;
 const KIT_NAME = 'Kit Básico';
-const KIT_PATH = '/produtos/kit-basico';
+const KIT_PATH = '/catalogo/kit-basico';
 const THEME_NAME = 'Capivara';
 
 test('the top of the home page offers only the order, in the middle', async ({ page }) => {
@@ -42,7 +42,7 @@ test('the top of the home page offers only the order, in the middle', async ({ p
 });
 
 test('the order and the total of a sheet follow the chosen size and material', async ({ page }) => {
-  await page.goto('/produtos/cartela-avulsa');
+  await page.goto('/catalogo/cartela-avulsa');
   const main = page.getByRole('main');
   const total = page.locator('[data-part="order-total"]');
   await expect(total).toContainText('R$ 15,00');
@@ -149,7 +149,7 @@ test('a former price shows once in a page', async ({ page }) => {
   const cards = page.locator('[data-part="school-label-link"]');
   await expect(cards.first()).toBeVisible();
   await expect(cards.locator('[data-amount="former"]')).toHaveCount(await cards.count());
-  await page.goto('/produtos/adesivo-de-vinil');
+  await page.goto('/catalogo/adesivo-de-vinil');
   const main = page.getByRole('main');
   const formerPrices = main.locator('[data-amount="former"]').filter({ visible: true });
   await expect(formerPrices).toHaveText(['R$ 7,90']);
@@ -216,7 +216,7 @@ test('the desk closes with the keyboard and with a click outside', async ({ page
 });
 
 test('only a sheet warns that its amounts are fixed', async ({ page }) => {
-  await page.goto('/produtos/cartela-avulsa');
+  await page.goto('/catalogo/cartela-avulsa');
   const notice = page.locator('[data-part="sheet-notice"]');
   await expect(notice.filter({ visible: true })).toContainText(
     'O formato é fixo e igual para todos os pedidos',
@@ -230,14 +230,14 @@ test('a line separates the warning of a sheet from the approval of the art on a 
   page,
 }) => {
   await page.setViewportSize(phoneViewport);
-  await page.goto('/produtos/cartela-avulsa');
+  await page.goto('/catalogo/cartela-avulsa');
   const notice = page.locator('[data-part="form-notice"]');
   await expect(notice).toBeVisible();
   await expect(notice.locator('[data-part="divider"]')).toBeVisible();
 });
 
 test('the mixed sheet offers both materials in the order', async ({ page }) => {
-  await page.goto('/produtos/cartela-avulsa-mista');
+  await page.goto('/catalogo/cartela-avulsa-mista');
   await expect(page.locator('[data-part="school-label-facts"]')).toContainText(
     '18 etiquetas no total',
   );
@@ -277,7 +277,7 @@ test('every section title takes a single line, except the one beside a photo @no
 test('the name of every label takes a single line at the top @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   for (const { slug } of await activeSchoolLabels()) {
-    await page.goto(`/produtos/${slug}`);
+    await page.goto(`/catalogo/${slug}`);
     const name = page.locator('[data-part="label-title"]');
     await expect(name).toBeVisible();
     await expect.poll(() => lineCounts(name), slug).toEqual([1]);

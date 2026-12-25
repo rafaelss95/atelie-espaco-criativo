@@ -23,11 +23,11 @@ import {
 const EDGE_TOLERANCE_IN_PIXELS = 2;
 const FLOATING_GAP_IN_PIXELS = 1;
 const HALF = 0.5;
-const KIT_PATH = '/produtos/kit-basico';
+const KIT_PATH = '/catalogo/kit-basico';
 const SIDE_GAP_IN_PIXELS = 12;
 const SMALL_STEP_IN_PIXELS = 8;
 const STACKED_LIMIT_IN_PIXELS = 424;
-const STICKER_PATH = '/produtos/adesivo-de-vinil';
+const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const shortScreen = { height: 600, width: desktopViewport.width };
 const tallScreen = { height: 1400, width: desktopViewport.width };

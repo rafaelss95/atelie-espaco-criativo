@@ -6,7 +6,7 @@ import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports
 const FINAL_ORDER = '[data-part="final-whatsapp"]:visible';
 const HERO_ORDER = '[data-part="hero-whatsapp"]';
 const ITEM_ORDER = '[data-part="label-order-link"]';
-const ITEM_PATH = '/produtos/kit-basico';
+const ITEM_PATH = '/catalogo/kit-basico';
 const QUESTION = '[data-part="faq-whatsapp"]';
 const orders = [
   { order: FINAL_ORDER, path: '/' },

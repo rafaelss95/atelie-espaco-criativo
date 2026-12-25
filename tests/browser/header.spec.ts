@@ -202,7 +202,7 @@ for (const size of [phoneViewport, tabletViewport, laptopViewport, desktopViewpo
 
 test('the button of the header orders what the shopper chose @mouse', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
-  await page.goto('/produtos/kit-basico');
+  await page.goto('/catalogo/kit-basico');
   await page.getByRole('textbox', { name: copy.text.schoolLabelThemeLabel }).fill(THEME_NAME);
   await expect(headerLink(page, copy.text.whatsappWord)).toHaveAttribute(
     'href',
@@ -234,7 +234,7 @@ for (const size of [narrowPhoneViewport, phoneViewport, laptopViewport, desktopV
 }
 
 test('the logo leads home', async ({ page }) => {
-  await page.goto('/produtos/cartela-avulsa');
+  await page.goto('/catalogo/cartela-avulsa');
   await brandLogo(page).click();
   await expect(page).toHaveURL(/\/$/u);
 });

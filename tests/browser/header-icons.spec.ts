@@ -53,7 +53,7 @@ for (const theme of Object.values(ThemeName)) {
       await expect(icon).toHaveCSS('color', await tokenColor(page, '--color-whatsapp-icon'));
     });
 
-    for (const path of ['/', '/produtos/kit-basico']) {
+    for (const path of ['/', '/catalogo/kit-basico']) {
       test(`every WhatsApp button is WhatsApp green on ${path}`, async ({ page }) => {
         await page.goto(path);
         const buttons = await page.locator('[data-kind="whatsapp"]').all();

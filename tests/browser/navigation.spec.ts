@@ -29,7 +29,7 @@ const sectionLinks = [
 test('the questions link of a label page reaches the questions of the home page', async ({
   page,
 }) => {
-  await page.goto('/produtos/kit-basico');
+  await page.goto('/catalogo/kit-basico');
   const link = await reachableLink(page, faqLink.label);
   await expect(link).toHaveAttribute('href', `/#${faqLink.part}`);
   await link.click();
