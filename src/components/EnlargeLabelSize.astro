@@ -57,6 +57,7 @@ const title = labelSizeTitle(size.mark, size.measure);
     height: 2.75rem;
     padding: 0;
     place-items: center;
+    transition: opacity var(--duration-250) ease;
     width: 2.75rem;
   }
 
@@ -77,11 +78,8 @@ const title = labelSizeTitle(size.mark, size.measure);
     box-shadow: var(--shadow-small);
     display: grid;
     height: var(--enlarge-size);
-    opacity: var(--enlarge-opacity, 1);
     place-items: center;
-    transition:
-      background-color var(--duration-250) ease,
-      opacity var(--duration-250) ease;
+    transition: background-color var(--duration-250) ease;
     width: var(--enlarge-size);
   }
 
@@ -119,7 +117,7 @@ const title = labelSizeTitle(size.mark, size.measure);
   }
 
   .enlarge-label-size:active {
-    --enlarge-opacity: 0.7;
+    opacity: 0.7;
   }
 
   .enlarge-label-size:hover {
