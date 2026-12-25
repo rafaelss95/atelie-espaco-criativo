@@ -66,6 +66,7 @@ const { hasSizes, views } = Astro.props as Properties;
   }
 
   .label-desk-sizes-button {
+    -webkit-tap-highlight-color: transparent;
     background: var(--desk-size-background, var(--color-surface));
     border: 0.125rem solid
       var(
@@ -131,7 +132,7 @@ const { hasSizes, views } = Astro.props as Properties;
   }
 
   .label-desk-sizes-button:active {
-    scale: 0.98;
+    scale: var(--desk-size-press, 0.98);
   }
 
   .label-desk-sizes-button:hover {

@@ -38,6 +38,8 @@ The label at the end of the home page has live words between two pictures, the p
 
 A touch on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the enlarged picture too. The button of the whole desk stands beside the sizes, never over the picture.
 
+Two fingers count for the desk when one is on the picture or when the picture is between them, because a thumb often rests on a button. When they close, the picture ends in its place before they leave the screen, and the button of the whole desk stays chosen.
+
 The desk keeps one height with any order and never scrolls, with one text at a time below the picture. A low screen hides the foot of the picture, below its labels.
 
 A dialog with a picture keeps its place while the picture loads. `PictureLoading` writes on a label until then.

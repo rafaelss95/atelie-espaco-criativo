@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { schoolLabelPlaces } from '#source/desk-labels';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
-import { slideFingers } from '#tests/browser/helpers/fingers';
+import { holdFingers, liftFingers, slideFingers } from '#tests/browser/helpers/fingers';
 import { expectNearMarks, KIT_PATH, openDesk } from '#tests/browser/helpers/label-desk';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
@@ -12,6 +12,11 @@ import {
   sidewaysPhoneViewport,
 } from '#tests/browser/helpers/viewports';
 
+const CLOSING_COUNT = 2;
+const closingFingers = [
+  { from: { left: 0.3, top: 1.4 }, to: { left: 0.45, top: 0.7 } },
+  { from: { left: 0.8, top: 0.1 }, to: { left: 0.55, top: 0.5 } },
+];
 const EDGE_IN_PIXELS = 1;
 const PINCHED_GROWTH = 2;
 const PRESS_IN_PIXELS = 24;
@@ -118,12 +123,7 @@ test('a touch on a thing brings it near, and a second touch goes back', async ({
 test('two fingers enlarge the picture, one moves it, and closing them goes back @safari @touch', async ({
   page,
 }) => {
-  await page.goto(KIT_PATH);
-  const desk = await openDesk(page);
-  await settlePage(page);
-  const frame = desk.locator('[data-part="label-desk-frame"]');
-  const picture = desk.getByRole('img');
-  const whole = await boxOf(picture);
+  const { desk, frame, picture, whole } = await openWholeDesk(page);
   await slideFingers(frame, [
     { from: { left: 0.4, top: 0.4 }, to: { left: 0.2, top: 0.2 } },
     { from: { left: 0.6, top: 0.6 }, to: { left: 0.8, top: 0.8 } },
@@ -145,6 +145,41 @@ test('two fingers enlarge the picture, one moves it, and closing them goes back 
   await settlePage(page);
   const { width } = await boxOf(picture);
   expect(Math.abs(width - whole.width)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+});
+
+for (const mark of marks) {
+  test(`fingers that close with a thumb on a button go back from ${mark} with no jump @safari @touch`, async ({
+    page,
+  }) => {
+    const { desk, frame, picture, whole } = await openWholeDesk(page);
+    await desk.locator(`[data-part="label-desk-size"][data-mark="${mark}"]`).click();
+    await settlePage(page);
+    for (let attempt = 1; attempt <= CLOSING_COUNT; attempt += 1) {
+      await holdFingers(frame, closingFingers, wholeButton(desk));
+      await expectWholeDesk(desk);
+      const held = await boxOf(picture);
+      expect(held.y).toBeCloseTo(whole.y);
+      expect(held.width).toBeCloseTo(whole.width);
+      await liftFingers(wholeButton(desk));
+      await settlePage(page);
+      await expectWholeDesk(desk);
+    }
+  });
+}
+
+test('two fingers on the words below the picture leave it in its size @safari @touch', async ({
+  page,
+}) => {
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  const size = desk.locator('[data-part="label-desk-size"][data-mark="P"]');
+  await size.click();
+  await settlePage(page);
+  await slideFingers(desk.locator('[data-part="label-desk-sizes"]'), [
+    { from: { left: 0.1, top: 0.1 }, to: { left: 0.45, top: 0.45 } },
+    { from: { left: 0.9, top: 0.9 }, to: { left: 0.55, top: 0.55 } },
+  ]);
+  await expect(size).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('a finger that moves the picture frees it from its size @safari @touch', async ({ page }) => {
@@ -290,6 +325,15 @@ async function leftOf(part: Locator): Promise<number> {
   return box.x;
 }
 
+async function openWholeDesk(page: Page): Promise<WholeDesk> {
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  await settlePage(page);
+  const frame = desk.locator('[data-part="label-desk-frame"]');
+  const picture = desk.getByRole('img');
+  return { desk, frame, picture, whole: await boxOf(picture) };
+}
+
 function wholeButton(desk: Locator): Locator {
   return desk.getByRole('button', { name: copy.text.labelDeskWhole });
 }
@@ -298,3 +342,10 @@ async function widthOf(part: Locator): Promise<number> {
   const { width } = await boxOf(part);
   return width;
 }
+
+type WholeDesk = {
+  desk: Locator;
+  frame: Locator;
+  picture: Locator;
+  whole: Awaited<ReturnType<typeof boxOf>>;
+};
