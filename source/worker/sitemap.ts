@@ -1,5 +1,6 @@
 import type { ShopDatabase, WorkerEnvironment } from '#worker/shared';
 import { HttpStatusCode } from '#source/http-status-code';
+import { PRIVACY_PATH } from '#source/privacy-path';
 import { schoolLabelPath } from '#source/school-label-path';
 
 export const SITEMAP_PATH = '/sitemap.xml';
@@ -19,7 +20,7 @@ export async function labelSitemap(
     });
   }
   const { origin } = new URL(request.url);
-  const locations = ['/', ...(await schoolLabelPaths(database))].map(
+  const locations = ['/', ...(await schoolLabelPaths(database)), PRIVACY_PATH].map(
     (path) => `<url><loc>${new URL(path, origin).href}</loc></url>`,
   );
   const body = [

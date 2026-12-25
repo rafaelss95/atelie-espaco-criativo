@@ -1,6 +1,6 @@
 import type { Page } from '#scripts/state';
 import { findPart, partSelector } from '#scripts/elements';
-import { isReturningHome } from '#scripts/return';
+import { isReturning } from '#scripts/return';
 
 const HASH_SIGN_PATTERN = /^#/u;
 const LONG_HASH_RETRY_IN_MILLISECONDS = 150;
@@ -28,7 +28,7 @@ export function startNavigation({ signal }: Page): void {
     { signal },
   );
   updateScrollSpy();
-  if (!isReturningHome()) {
+  if (!isReturning()) {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         scrollToHash(signal);
