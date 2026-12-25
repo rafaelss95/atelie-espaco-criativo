@@ -62,6 +62,8 @@ A button that places an order shines when it reaches the screen, on the home pag
 
 On a phone, a card that ends with a button that places an order has that button as its foot, from edge to edge.
 
+The button that orders in the top of the home page, in its last card, and below the total of an item has larger letters and a larger icon than the one in the header, which is always in sight and stays small. On a low computer screen the one in the top of the home page loses height, never letters.
+
 An FAQ item reacts to hover and keyboard focus.
 
 On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, Instagram, and WhatsApp sit on the right in that order, centered vertically. Those controls stay visible, do not wrap, and do not overlap.

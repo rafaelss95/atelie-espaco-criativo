@@ -10,8 +10,8 @@
 }
 
 .icon[data-size='medium'] {
-  height: 1.25rem;
-  width: 1.25rem;
+  height: var(--medium-icon-size, 1.25rem);
+  width: var(--medium-icon-size, 1.25rem);
 }
 
 .icon[data-size='small'] {

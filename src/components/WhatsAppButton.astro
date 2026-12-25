@@ -8,6 +8,7 @@ type WhatsAppButtonProperties = {
   href: string;
   isAttached?: boolean;
   isCompact?: boolean;
+  isLarge?: boolean;
   label?: string;
   partId?: string;
   shouldShineOnArrival?: boolean;
@@ -17,6 +18,7 @@ const {
   href,
   isAttached = false,
   isCompact = false,
+  isLarge = false,
   label,
   partId,
   shouldShineOnArrival = false,
@@ -28,6 +30,7 @@ const {
   href={href}
   isAttached={isAttached}
   isCompact={isCompact}
+  isLarge={isLarge}
   shouldShineOnArrival={shouldShineOnArrival}
 >
   <span class="whats-app-button-icon">

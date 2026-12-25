@@ -7,6 +7,7 @@ type ButtonProperties = {
   href?: string;
   isAttached?: boolean;
   isCompact?: boolean;
+  isLarge?: boolean;
   shouldShineOnArrival?: boolean;
 };
 
@@ -16,6 +17,7 @@ const {
   href,
   isAttached = false,
   isCompact = false,
+  isLarge = false,
   shouldShineOnArrival = false,
 } = Astro.props as ButtonProperties;
 const isLink = href != null;
@@ -26,6 +28,7 @@ const Tag = isLink ? 'a' : 'button';
   data-attached={isAttached ? '' : undefined}
   data-compact={isCompact ? '' : undefined}
   data-kind={dataKind}
+  data-large={isLarge ? '' : undefined}
   data-part={dataPart}
   data-shine={shouldShineOnArrival ? '' : undefined}
   href={href}
@@ -42,7 +45,7 @@ const Tag = isLink ? 'a' : 'button';
   .button {
     align-items: center;
     display: inline-flex;
-    font-size: var(--font-size-14);
+    font-size: var(--button-font-size, var(--font-size-14));
     font-weight: 800;
     justify-content: center;
     line-height: var(--line-height-snug);
@@ -65,6 +68,8 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .button[data-attached] {
+    --button-font-size: var(--font-size-18);
+    --medium-icon-size: 1.5rem;
     border-radius: 0 0 var(--attached-end-radius, var(--radius-18))
       var(--attached-start-radius, var(--radius-18));
     min-height: 3.75rem;
@@ -157,6 +162,13 @@ const Tag = isLink ? 'a' : 'button';
 
   .button[data-kind='whatsapp']:not([data-attached], [data-compact]) {
     box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
-    min-height: 3.25rem;
+    min-height: var(--button-height, 3.25rem);
+  }
+
+  .button[data-large] {
+    --button-font-size: var(--font-size-18);
+    --button-height: var(--large-button-height, 3.75rem);
+    --button-padding: var(--space-32);
+    --medium-icon-size: 1.5rem;
   }
 </style>
