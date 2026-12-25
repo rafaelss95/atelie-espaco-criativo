@@ -64,6 +64,8 @@ On a phone, a card that ends with a button that places an order has that button 
 
 An FAQ item reacts to hover and keyboard focus.
 
+The address of the shop in an answer is a link that searches for the same words on Google Maps. The page itself has no map.
+
 On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, Instagram, and WhatsApp sit on the right in that order, centered vertically. Those controls stay visible, do not wrap, and do not overlap.
 
 WhatsApp is a button with words in the header. A small phone has room for the words alone, and the narrowest one for the icon alone. On a wide screen the links have the same room on both sides. No other WhatsApp button floats over the page.
