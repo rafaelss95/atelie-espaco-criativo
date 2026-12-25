@@ -3,12 +3,14 @@ import { closestPart, findPart, findParts } from '#scripts/elements';
 import { startOverlayPicture } from '#scripts/overlay-picture';
 
 export function startOverlays({ signal }: Page): void {
-  for (const opener of findParts('overlay-open', HTMLButtonElement)) {
-    const overlay = document.querySelector(`#${opener.dataset.overlay ?? ''}`);
-    if (overlay instanceof HTMLDialogElement) {
-      startOverlay(opener, overlay, signal);
-      startOverlayPicture(overlay, signal);
-    }
+  const openers = findParts('overlay-open', HTMLButtonElement);
+  for (const overlay of findParts('overlay', HTMLDialogElement)) {
+    startOverlay(
+      overlay,
+      openers.filter(({ dataset }) => dataset.overlay === overlay.id),
+      signal,
+    );
+    startOverlayPicture(overlay, signal);
   }
 }
 
@@ -24,8 +26,8 @@ function isOutside(target: EventTarget | null): boolean {
 }
 
 function startOverlay(
-  opener: HTMLButtonElement,
   overlay: HTMLDialogElement,
+  openers: ReadonlyArray<HTMLButtonElement>,
   signal: AbortSignal,
 ): void {
   const close = (): void => {
@@ -54,5 +56,7 @@ function startOverlay(
   findPart('overlay-close', HTMLButtonElement, overlay)?.addEventListener('click', close, {
     signal,
   });
-  opener.addEventListener('click', open, { signal });
+  for (const opener of openers) {
+    opener.addEventListener('click', open, { signal });
+  }
 }

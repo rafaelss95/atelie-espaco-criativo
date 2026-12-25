@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import EnlargeLabelSize from '#components/EnlargeLabelSize.astro';
 import LabelMark from '#components/LabelMark.astro';
 import LabelSupplies from '#components/LabelSupplies.astro';
+import { copy, labelSizeTitle } from '#source/copy';
 import { labelSizes } from '#source/label-sizes';
 
 const stickerSizeByName = {
@@ -13,29 +14,37 @@ const stickerSizeByName = {
 ---
 <div class="label-sizes">
   <div class="label-sizes-layout">
-    <div class="label-sizes-pile">
-      {labelSizes.map(({ mark, name, picture }) => (
-        <div
-          aria-hidden="true"
-          class="float label-sizes-sticker"
+    <div class="label-sizes-pile" data-part="label-size-pile">
+      {labelSizes.map(({ mark, measure, name, overlayId, picture }) => (
+        <button
+          aria-description={copy.text.enlargePictureLabel}
+          aria-haspopup="dialog"
+          aria-label={labelSizeTitle(mark, measure)}
+          class="label-sizes-sticker lift"
           data-mark={mark}
+          data-overlay={overlayId}
+          data-part="overlay-open"
+          data-tooltip={copy.text.enlargePictureLabel}
+          type="button"
         >
-          <Picture
-            alt=""
-            class="label-sizes-picture photo"
-            data-part="label-size-picture"
-            fallbackFormat="webp"
-            formats={['avif']}
-            loading="lazy"
-            quality={65}
-            sizes={stickerSizeByName[name]}
-            src={picture}
-            widths={[174, 276, 348, 552, 608, picture.width]}
-          />
-          <div class="label-sizes-corner">
-            <LabelMark mark={mark} />
-          </div>
-        </div>
+          <span aria-hidden="true" class="label-sizes-paper">
+            <Picture
+              alt=""
+              class="label-sizes-picture photo"
+              data-part="label-size-picture"
+              fallbackFormat="webp"
+              formats={['avif']}
+              loading="lazy"
+              quality={65}
+              sizes={stickerSizeByName[name]}
+              src={picture}
+              widths={[174, 276, 348, 552, 608, picture.width]}
+            />
+            <span class="label-sizes-corner">
+              <LabelMark mark={mark} />
+            </span>
+          </span>
+        </button>
       ))}
     </div>
     <ul class="label-sizes-list">
@@ -128,6 +137,15 @@ const stickerSizeByName = {
     white-space: nowrap;
   }
 
+  .label-sizes-paper {
+    border: 0.1875rem solid var(--color-fixed-white);
+    border-radius: var(--radius-12);
+    box-shadow: var(--shadow-small);
+    display: block;
+    height: 100%;
+    position: relative;
+  }
+
   .label-sizes-picture {
     border-radius: var(--radius-6);
   }
@@ -141,9 +159,13 @@ const stickerSizeByName = {
   }
 
   .label-sizes-sticker {
-    border: 0.1875rem solid var(--color-fixed-white);
+    --lift-distance: -0.25rem;
+    -webkit-tap-highlight-color: transparent;
+    background: none;
+    border: 0;
     border-radius: var(--radius-12);
-    box-shadow: var(--shadow-small);
+    cursor: zoom-in;
+    padding: 0;
     position: absolute;
   }
 

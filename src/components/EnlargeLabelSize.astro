@@ -10,7 +10,6 @@ import { OverlayVariant } from '#source/overlay';
 type Props = { size: LabelSize };
 
 const { size } = Astro.props;
-const overlayId = `label-size-${size.name}`;
 const title = labelSizeTitle(size.mark, size.measure);
 ---
 <span class="enlarge-label-size-place">
@@ -19,7 +18,7 @@ const title = labelSizeTitle(size.mark, size.measure);
     aria-haspopup="dialog"
     aria-label={title}
     class="enlarge-label-size"
-    data-overlay={overlayId}
+    data-overlay={size.overlayId}
     data-part="overlay-open"
     data-tooltip={copy.text.enlargePictureLabel}
     type="button"
@@ -29,7 +28,7 @@ const title = labelSizeTitle(size.mark, size.measure);
     </span>
   </button>
 </span>
-<Overlay id={overlayId} title={title} variant={OverlayVariant.PICTURE}>
+<Overlay id={size.overlayId} title={title} variant={OverlayVariant.PICTURE}>
   <div class="enlarge-label-size-frame" data-part="picture-frame">
     <div
       aria-label={size.things}

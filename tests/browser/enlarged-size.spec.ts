@@ -82,18 +82,33 @@ test('a tap on the supplies or on the words of a size enlarges it', async ({ pag
   for (const size of labelSizes) {
     const line = lineOf(page, size);
     for (const part of [smallSuppliesOf(page, size).last(), line.getByText(size.use)]) {
-      await part.scrollIntoViewIfNeeded();
-      await settlePage(page);
-      const middle = centerOf(await boxOf(part));
-      expect(await cursorAt(page, middle)).toBe('zoom-in');
-      await page.mouse.click(middle.left, middle.top);
-      const overlay = overlayOf(page, size);
-      await expect(overlay).toBeVisible();
-      await page.keyboard.press('Escape');
-      await expect(overlay).toBeHidden();
+      await expectEnlargedBy(part, size);
     }
   }
 });
+
+test('a tap on a label of the pile, or on its letter, enlarges its size', async ({ page }) => {
+  await page.goto('/');
+  for (const size of labelSizes) {
+    const label = pileLabelOf(page, size);
+    for (const part of [label, label.getByText(size.mark, { exact: true })]) {
+      await expectEnlargedBy(part, size);
+    }
+  }
+});
+
+async function expectEnlargedBy(part: Locator, size: LabelSize): Promise<void> {
+  const page = part.page();
+  await part.scrollIntoViewIfNeeded();
+  await settlePage(page);
+  const middle = centerOf(await boxOf(part));
+  expect(await cursorAt(page, middle)).toBe('zoom-in');
+  await page.mouse.click(middle.left, middle.top);
+  const overlay = overlayOf(page, size);
+  await expect(overlay).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(overlay).toBeHidden();
+}
 
 function frameOf(overlay: Locator): Locator {
   return overlay.locator('[data-part="picture-frame"]');
@@ -104,12 +119,20 @@ function lineOf(page: Page, { use }: LabelSize): Locator {
 }
 
 function openerOf(page: Page, { mark, measure }: LabelSize): Locator {
-  return page.getByRole('button', { name: labelSizeTitle(mark, measure) });
+  return page
+    .locator('[data-part="label-size"]')
+    .getByRole('button', { name: labelSizeTitle(mark, measure) });
 }
 
 function overlayOf(page: Page, { mark, measure }: LabelSize): Locator {
   const name = labelSizeTitle(mark, measure);
   return page.getByRole('dialog', { includeHidden: true, name });
+}
+
+function pileLabelOf(page: Page, { mark, measure }: LabelSize): Locator {
+  return page
+    .locator('[data-part="label-size-pile"]')
+    .getByRole('button', { name: labelSizeTitle(mark, measure) });
 }
 
 function smallSuppliesOf(page: Page, size: LabelSize): Locator {
