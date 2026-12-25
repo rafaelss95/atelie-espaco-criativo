@@ -34,7 +34,9 @@ The desk of a kit or of a sheet shows each size on real supplies, in one drawn p
 
 `source/desk-labels.ts` holds the place of each label and of its thing in the picture, and the page writes the name and the class of the order there. A new picture of the desk needs new places. The words of the empty fields stand in for an order with no name.
 
-The label at the end of the home page has live words between two pictures, the paper and the capybara. The tip of the pencil stands on the line of the name, so a new size of the words needs a new place for the capybara. A phone has a wider and lower paper of its own, as wide as the words of the card.
+The label at the end of the home page has live words on the paper, and the capybara writes the name of a child there, one letter at a time. `source/written-names.ts` holds the strokes of each letter in the order of a hand, and the pencil follows them, so a name with a new letter needs the strokes of that letter. A phone has a wider and lower paper of its own, as wide as the words of the card.
+
+The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the place of each joint in the pixels of the drawing. A new drawing of a part needs a new joint there and the same place in the `Capybara` component. The small parts travel inside the page, from `src/assets/capybara/small`. With reduced motion the capybara rests beside a whole name.
 
 A touch on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the enlarged picture too. The button of the whole desk stands beside the sizes, never over the picture.
 
@@ -78,7 +80,7 @@ The extra is the child as a drawing, with the hair and the uniform of the child.
 
 On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
 
-A scene that tells a story starts over each time the visitor comes back to it. That covers the talk of the labels, the children of the questions, and the steps of the order. It goes back to the start only when no part of it is on the screen, so nothing changes in sight.
+A scene that tells a story starts over each time the visitor comes back to it. That covers the talk of the labels, the children of the questions, the steps of the order, and the capybara that writes. It goes back to the start only when no part of it is on the screen, so nothing changes in sight.
 
 The entrance of a text or of a card happens once, and an open answer stays as it is, because nobody should wait to read again.
 

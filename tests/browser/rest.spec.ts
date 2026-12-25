@@ -5,14 +5,14 @@ import { scrollToEnd } from '#tests/browser/helpers/scroll';
 test('the endless motion rests while its part is off the screen', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const call = page.locator('[data-part="final-call-to-action"]');
-  const facts = page.locator('[data-part="label-gift"]');
+  const gift = page.locator('[data-part="label-gift"]');
   const start = page.locator('[data-part="start"]');
   await expect.poll(() => endlessCount(start)).toBeGreaterThan(0);
-  await expect.poll(() => endlessCount(call)).toBe(0);
+  await expect.poll(() => endlessCount(gift)).toBe(0);
+  await gift.scrollIntoViewIfNeeded();
+  await expect.poll(() => endlessCount(gift)).toBeGreaterThan(0);
   await scrollToEnd(page);
-  await expect.poll(() => endlessCount(call)).toBeGreaterThan(0);
-  await expect.poll(() => endlessCount(facts)).toBe(0);
+  await expect.poll(() => endlessCount(gift)).toBe(0);
   await expect.poll(() => endlessCount(start)).toBe(0);
 });
 

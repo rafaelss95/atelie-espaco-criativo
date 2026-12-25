@@ -1,0 +1,168 @@
+---
+import { Picture } from 'astro:assets';
+import body from '#assets/capybara/body.webp';
+import head from '#assets/capybara/head.webp';
+---
+<div class="capybara" data-part="capybara">
+  <span class="capybara-pose" data-pose="whole">
+    <span class="capybara-pose" data-pose="lean">
+      <span class="capybara-part" data-layer="tail" data-pose="tail" />
+      <Picture
+        alt=""
+        class="capybara-part"
+        data-layer="body"
+        fallbackFormat="webp"
+        formats={['avif']}
+        loading="lazy"
+        quality={65}
+        sizes="(width > 45rem) 5rem, min(17.3vw - 0.85rem, 4.2rem)"
+        src={body}
+        widths={[80, 120, 160, body.width]}
+      />
+      <span class="capybara-part" data-layer="forearm" data-pose="forearm" />
+      <span class="capybara-pose" data-pose="head">
+        <Picture
+          alt=""
+          class="capybara-part"
+          data-layer="head"
+          fallbackFormat="webp"
+          formats={['avif']}
+          loading="lazy"
+          quality={65}
+          sizes="(width > 45rem) 5.7rem, min(19.8vw - 0.96rem, 4.8rem)"
+          src={head}
+          widths={[92, 138, 184, head.width]}
+        />
+        <span class="capybara-part" data-layer="eye" data-pose="eye" />
+        <span
+          class="capybara-part"
+          data-layer="happy-eye"
+          data-pose="happy-eye"
+        />
+      </span>
+      <span class="capybara-part" data-layer="pencil" data-pose="pencil">
+        <span class="capybara-pencil-point" data-part="pencil-point" />
+      </span>
+      <span class="capybara-part" data-layer="arm" data-pose="arm" />
+      <span class="capybara-part" data-layer="paw" data-pose="paw" />
+    </span>
+  </span>
+</div>
+<style>
+  .capybara {
+    aspect-ratio: 398 / 473;
+    container-type: inline-size;
+    position: relative;
+  }
+
+  .capybara-part {
+    background-size: 100% 100%;
+    display: block;
+    filter: var(--photo-filter);
+    height: auto;
+    max-width: none;
+    position: absolute;
+  }
+
+  .capybara-part[data-layer='arm'] {
+    aspect-ratio: 114 / 73;
+    background-image: url('/src/assets/capybara/small/arm.webp');
+    left: 31.16%;
+    top: 43.13%;
+    transform-origin: 12.28% 36.99%;
+    width: 28.64%;
+  }
+
+  .capybara-part[data-layer='body'] {
+    left: 4.27%;
+    top: 19.45%;
+    width: 60.3%;
+  }
+
+  .capybara-part[data-layer='eye'] {
+    aspect-ratio: 60 / 68;
+    background-image: url('/src/assets/capybara/small/eye.webp');
+    left: 57.79%;
+    top: 20.51%;
+    transform-origin: 53% 56.6%;
+    width: 15.08%;
+  }
+
+  .capybara-part[data-layer='forearm'] {
+    aspect-ratio: 80 / 46;
+    background-image: url('/src/assets/capybara/small/forearm.webp');
+    left: 57.29%;
+    top: 44.19%;
+    transform: rotate(47.7deg);
+    transform-origin: 0 50%;
+    width: 20.1%;
+  }
+
+  .capybara-part[data-layer='happy-eye'] {
+    aspect-ratio: 58 / 43;
+    background-image: url('/src/assets/capybara/small/happy-eye.webp');
+    left: 58.04%;
+    top: 22.83%;
+    transform: scaleY(0);
+    width: 14.57%;
+  }
+
+  .capybara-part[data-layer='head'] {
+    left: 31.41%;
+    top: 0;
+    width: 68.59%;
+  }
+
+  .capybara-part[data-layer='paw'] {
+    aspect-ratio: 64 / 59;
+    background-image: url('/src/assets/capybara/small/paw.webp');
+    left: 58.79%;
+    top: 51.8%;
+    transform-origin: 50% 48.7%;
+    width: 16.08%;
+  }
+
+  .capybara-part[data-layer='pencil'] {
+    aspect-ratio: 56 / 475;
+    background-image: url('/src/assets/capybara/small/pencil.webp');
+    left: 80.88%;
+    top: -0.66%;
+    transform: rotate(-31.93deg);
+    transform-origin: 50% 98.42%;
+    width: 14.07%;
+  }
+
+  .capybara-part[data-layer='tail'] {
+    aspect-ratio: 56 / 60;
+    background-image: url('/src/assets/capybara/small/tail.webp');
+    left: 0;
+    top: 65.54%;
+    transform-origin: 82% 62%;
+    width: 14.07%;
+  }
+
+  .capybara-pencil-point {
+    left: 50%;
+    position: absolute;
+    top: 98.42%;
+  }
+
+  .capybara-pose {
+    inset: 0;
+    position: absolute;
+  }
+
+  .capybara-pose[data-pose='head'] {
+    transform-origin: 33.92% 29.6%;
+  }
+
+  .capybara-pose[data-pose='lean'] {
+    transform-origin: 41.46% 81.4%;
+  }
+
+  [data-pose] {
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: transform;
+    }
+  }
+</style>
