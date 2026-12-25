@@ -10,12 +10,6 @@ export function whatsappSiteOrderHref(): string {
   return whatsappMeHref('Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.');
 }
 
-export function whatsappSitePrivacyHref(): string {
-  return whatsappMeHref(
-    'Olá, Ateliê Espaço Criativo! Vim pelo site e quero falar sobre a privacidade dos meus dados.',
-  );
-}
-
 export function whatsappSiteQuestionHref(): string {
   return whatsappMeHref('Olá, Ateliê Espaço Criativo! Vim pelo site e tenho uma dúvida.');
 }
