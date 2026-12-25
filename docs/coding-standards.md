@@ -106,6 +106,8 @@ The arms and the lower face of the children travel inside the page, from `src/as
 
 The parts of the extra that move under a finger keep a layer of their own at rest, with `will-change`. Safari repaints the whole card when a layer is born or dies at the tap, and the card flickers.
 
+Each section of the home page has an icon of its own, a drawing of what the section shows. No other section repeats it.
+
 On the home page, the words that say what a label is for take two lines on every screen.
 
 On a phone held upright, the title and the photo of the story card stay still while its words slide over them. The arm and the hand of the owner show whole, inside the card and above the words. On any other screen the photo stands apart from the words.
