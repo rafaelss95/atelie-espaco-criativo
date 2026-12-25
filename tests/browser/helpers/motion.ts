@@ -3,7 +3,7 @@ import { expect } from '@playwright/test';
 
 export async function settle(locator: Locator): Promise<void> {
   await locator.evaluate(drawFrame);
-  await expect.poll(() => locator.evaluate(movingParts)).toEqual([]);
+  await expect.poll(() => locator.evaluate(movingParts)).toStrictEqual([]);
 }
 
 export async function settlePage(page: Page): Promise<void> {

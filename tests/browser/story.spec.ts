@@ -78,7 +78,7 @@ for (const { lines, size } of [
   )} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(size);
     const { title } = await openStory(page);
-    expect(await lineCounts(title)).toEqual([lines]);
+    expect(await lineCounts(title)).toStrictEqual([lines]);
   });
 }
 

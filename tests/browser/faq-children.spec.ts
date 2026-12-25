@@ -81,13 +81,13 @@ test('the bubbles appear again each time the visitor comes back to the children 
   const children = page.locator('[data-part="faq-children"]');
   const bubbles = page.locator('[data-part="faq-bubble"]');
   await children.scrollIntoViewIfNeeded();
-  await expect.poll(() => arrivalsOf(bubbles.last())).toEqual(['speak finished']);
+  await expect.poll(() => arrivalsOf(bubbles.last())).toStrictEqual(['speak finished']);
   const firstStart = await startOf(bubbles.last());
   await page.locator('[data-part="hero-stage"]').scrollIntoViewIfNeeded();
   await expect(bubbles.first()).toHaveCSS('opacity', '0');
   await expect(bubbles.last()).toHaveCSS('opacity', '0');
   await children.scrollIntoViewIfNeeded();
-  await expect.poll(() => arrivalsOf(bubbles.last())).toEqual(['speak finished']);
+  await expect.poll(() => arrivalsOf(bubbles.last())).toStrictEqual(['speak finished']);
   expect(await startOf(bubbles.last())).toBeGreaterThan(firstStart);
   await expect(bubbles.first()).toHaveCSS('opacity', '1');
 });
@@ -164,15 +164,15 @@ test('the child and its bubble arrive each time an answer opens', async ({ page 
   const { bubble, item } = await openAnswer(page);
   const child = item.locator('[data-part="faq-answer-child"]');
   const question = item.locator('summary');
-  await expect.poll(() => arrivalsOf(child)).toEqual(['faq-answer-arrive finished']);
+  await expect.poll(() => arrivalsOf(child)).toStrictEqual(['faq-answer-arrive finished']);
   const firstStart = await startOf(bubble);
   await question.click();
   await expect(item).not.toHaveAttribute('open');
   await question.click();
   await expect.poll(() => startOf(bubble)).toBeGreaterThan(firstStart);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect.poll(() => arrivalsOf(bubble)).toEqual([]);
-  await expect.poll(() => arrivalsOf(child)).toEqual([]);
+  await expect.poll(() => arrivalsOf(bubble)).toStrictEqual([]);
+  await expect.poll(() => arrivalsOf(child)).toStrictEqual([]);
 });
 
 function arrivalsOf(part: Locator): Promise<string[]> {
@@ -193,7 +193,7 @@ async function openAnswer(page: Page): Promise<OpenAnswer> {
   const item = page.locator('[data-part="faq-item"]').nth(1);
   const bubble = item.locator('[data-part="faq-answer-bubble"]');
   await item.locator('summary').click();
-  await expect.poll(() => arrivalsOf(bubble)).toEqual(['speak finished']);
+  await expect.poll(() => arrivalsOf(bubble)).toStrictEqual(['speak finished']);
   return { bubble, item };
 }
 

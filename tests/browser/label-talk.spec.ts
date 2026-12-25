@@ -107,7 +107,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
     const parts = [balloons, labels, words]
       .flat()
       .map((box, index) => ({ box, name: String(index) }));
-    expect(overlappingPairs(parts)).toEqual([]);
+    expect(overlappingPairs(parts)).toStrictEqual([]);
     for (const { box } of parts) {
       expect(box.x).toBeGreaterThanOrEqual(call.x - EDGE_IN_PIXELS);
       expect(box.x + box.width).toBeLessThanOrEqual(call.x + call.width + EDGE_IN_PIXELS);

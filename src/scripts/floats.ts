@@ -23,7 +23,7 @@ export function startFloats(page: Page): void {
     }
   };
   main?.addEventListener('scroll', syncToTop, { passive: true, signal });
-  globalThis.addEventListener('resize', place, { signal });
+  addEventListener('resize', place, { signal });
   watchContentSize(page, main, place);
   toTop?.addEventListener(
     'click',

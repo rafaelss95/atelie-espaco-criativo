@@ -95,7 +95,7 @@ test('the extra above the order button shares its sides @no-tablet', async ({ pa
   const extra = page.locator(EXTRA);
   const box = await boxOf(extra);
   const order = await boxOf(page.locator(ORDER));
-  expect([box.x, box.width]).toEqual([order.x, order.width]);
+  expect([box.x, box.width]).toStrictEqual([order.x, order.width]);
   await expect(extra).toHaveCSS('border-width', '0px');
 });
 

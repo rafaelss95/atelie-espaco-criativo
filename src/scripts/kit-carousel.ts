@@ -55,13 +55,13 @@ export function startKitCarousel({ signal }: Page): void {
 }
 
 function isHeld(carousel: HTMLElement): boolean {
-  const isPointed = globalThis.matchMedia(POINTER_QUERY).matches && carousel.matches(':hover');
+  const isPointed = matchMedia(POINTER_QUERY).matches && carousel.matches(':hover');
   return isPointed || carousel.matches(':focus-visible, :has(:focus-visible)');
 }
 
 function isOnScreen(carousel: HTMLElement): boolean {
   const { bottom, top } = carousel.getBoundingClientRect();
-  return bottom > 0 && top < globalThis.innerHeight;
+  return bottom > 0 && top < innerHeight;
 }
 
 function passOften(ring: KitRing, carousel: HTMLElement, signal: AbortSignal): void {
@@ -73,7 +73,7 @@ function passOften(ring: KitRing, carousel: HTMLElement, signal: AbortSignal): v
   for (const name of ['touchcancel', 'touchend', 'touchstart']) {
     carousel.addEventListener(name, touch, { passive: true, signal });
   }
-  const timer = globalThis.setInterval(() => {
+  const timer = setInterval(() => {
     if (!isOnScreen(carousel)) {
       nextAt = Date.now() + FIRST_REST_IN_MILLISECONDS;
       return;
@@ -89,6 +89,6 @@ function passOften(ring: KitRing, carousel: HTMLElement, signal: AbortSignal): v
     ring.pass();
   }, CHECK_IN_MILLISECONDS);
   signal.addEventListener('abort', () => {
-    globalThis.clearInterval(timer);
+    clearInterval(timer);
   });
 }

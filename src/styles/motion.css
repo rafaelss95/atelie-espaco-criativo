@@ -92,7 +92,7 @@
 
 .shine::after,
 .shine::before {
-  background: var(--color-shine);
+  background-image: var(--color-shine);
   content: '';
   height: 100%;
   left: 0;

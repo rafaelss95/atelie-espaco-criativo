@@ -39,61 +39,59 @@ const speech = {
 const tailSteps = { back: 0.75, backShare: -0.4, out: 0.45 } as const;
 
 export class SchoolChild {
-  public readonly leanInRadians: number;
-  public readonly proportion: number;
-  public readonly toward: number;
-  private gesture: GestureName | null = null;
-  private isBlinking = false;
-  private isInvited = false;
-  private readonly poses = new Map<string, Pose>();
-  private recent: ReadonlyArray<GestureName> = [];
-  private readonly root: HTMLElement;
-  private readonly signal: AbortSignal;
-  private readonly waitForScreen: () => Promise<void>;
+  readonly leanInRadians: number;
+  readonly proportion: number;
+  readonly toward: number;
+  #gesture: GestureName | null = null;
+  #isBlinking = false;
+  #isInvited = false;
+  readonly #poses = new Map<string, Pose>();
+  #recent: ReadonlyArray<GestureName> = [];
+  readonly #root: HTMLElement;
+  readonly #signal: AbortSignal;
+  readonly #waitForScreen: () => Promise<void>;
 
-  public constructor({ leanInRadians, root, signal, waitForScreen }: SchoolChildParts) {
+  constructor({ leanInRadians, root, signal, waitForScreen }: SchoolChildParts) {
     this.leanInRadians = leanInRadians;
-    this.root = root;
-    this.signal = signal;
+    this.#root = root;
+    this.#signal = signal;
     this.toward = root.dataset.child === 'girl' ? 1 : -1;
-    this.waitForScreen = waitForScreen;
+    this.#waitForScreen = waitForScreen;
     const { offsetHeight, offsetWidth } = root;
     this.proportion = offsetHeight / offsetWidth;
   }
 
-  public async blinkOften(): Promise<void> {
-    while (!this.signal.aborted) {
+  async blinkOften(): Promise<void> {
+    while (!this.#signal.aborted) {
       await this.rest(blink.pause);
-      await this.blinkOnce();
+      await this.#blinkOnce();
       if (isLucky(blink.repeatShare)) {
-        await this.blinkOnce();
+        await this.#blinkOnce();
       }
     }
   }
 
-  public chooseGesture(
-    friend: SchoolChild | undefined,
-    weights: GestureWeights,
-  ): GestureName | null {
-    const name = this.isInvited ? 'wave' : draw(weights, this.recent);
-    this.isInvited = false;
-    return name !== 'wave' && friend?.gesture === name ? null : name;
+  chooseGesture(friend: SchoolChild | undefined, weights: GestureWeights): GestureName | null {
+    const name = this.#isInvited ? 'wave' : draw(weights, this.#recent);
+    this.#isInvited = false;
+    const friendGesture = friend == null ? null : friend.#gesture;
+    return name !== 'wave' && friendGesture === name ? null : name;
   }
 
-  public greet(): void {
-    this.isInvited = true;
+  greet(): void {
+    this.#isInvited = true;
   }
 
-  public invite(): void {
-    const [latest] = this.recent;
-    this.isInvited ||= latest !== 'wave' && this.gesture !== 'wave' && isLucky(REPLY_SHARE);
+  invite(): void {
+    const [latest] = this.#recent;
+    this.#isInvited ||= latest !== 'wave' && this.#gesture !== 'wave' && isLucky(REPLY_SHARE);
   }
 
-  public async look(across: number, down: number): Promise<void> {
+  async look(across: number, down: number): Promise<void> {
     const duration = between(gaze.duration);
     const { eyes, face, glints, look } = reach;
     await Promise.all([
-      isLucky(gaze.blinkShare) ? this.blinkOnce() : null,
+      isLucky(gaze.blinkShare) ? this.#blinkOnce() : null,
       this.move(
         'eyes',
         [{ acrossInPercent: across * eyes.across, downInPercent: down * eyes.down }],
@@ -130,9 +128,9 @@ export class SchoolChild {
     ]);
   }
 
-  public async lookAround(): Promise<void> {
+  async lookAround(): Promise<void> {
     let latest: GazeName | null = null;
-    while (!this.signal.aborted) {
+    while (!this.#signal.aborted) {
       const spots = {
         away: { across: -this.toward, down: between(gazeRanges.aside) },
         down: { across: this.toward * between(gazeRanges.downward), down: 1 },
@@ -147,18 +145,18 @@ export class SchoolChild {
     }
   }
 
-  public async move(
+  async move(
     name: string,
     steps: ReadonlyArray<Step>,
     duration: number,
     { easing = SMOOTH, startEasing = easing }: MoveEasing = {},
   ): Promise<void> {
-    this.signal.throwIfAborted();
-    const start = this.poses.get(name) ?? restPose;
+    this.#signal.throwIfAborted();
+    const start = this.#poses.get(name) ?? restPose;
     const last = steps.at(-1) ?? restPose;
-    this.poses.set(name, { ...restPose, ...last });
+    this.#poses.set(name, { ...restPose, ...last });
     const { opacity, transform } = toFrame({ ...last });
-    const animations = this.partsOf(name).map((element) => {
+    const animations = this.#partsOf(name).map((element) => {
       const now = getComputedStyle(element);
       const from =
         element.getAnimations().length > 0
@@ -173,32 +171,32 @@ export class SchoolChild {
       return animation;
     });
     await Promise.allSettled(animations.map(({ finished }) => finished));
-    this.signal.throwIfAborted();
+    this.#signal.throwIfAborted();
   }
 
-  public async perform(name: GestureName, moves: GestureMoves): Promise<void> {
-    this.gesture = name;
-    this.recent = [name, ...this.recent.slice(0, 1)];
+  async perform(name: GestureName, moves: GestureMoves): Promise<void> {
+    this.#gesture = name;
+    this.#recent = [name, ...this.#recent.slice(0, 1)];
     await moves(this);
-    this.gesture = null;
+    this.#gesture = null;
   }
 
-  public place(name: string, step: Step): void {
-    this.poses.set(name, { ...restPose, ...step });
+  place(name: string, step: Step): void {
+    this.#poses.set(name, { ...restPose, ...step });
   }
 
-  public async rest(pause: Range): Promise<void> {
+  async rest(pause: Range): Promise<void> {
     const { promise, resolve } = Promise.withResolvers<null>();
-    globalThis.setTimeout(() => {
+    setTimeout(() => {
       resolve(null);
     }, between(pause));
     await promise;
-    await this.waitForScreen();
-    this.signal.throwIfAborted();
+    await this.#waitForScreen();
+    this.#signal.throwIfAborted();
   }
 
-  public settle(): void {
-    for (const element of this.root.querySelectorAll<HTMLElement>('[data-pose]')) {
+  settle(): void {
+    for (const element of this.#root.querySelectorAll<HTMLElement>('[data-pose]')) {
       for (const animation of element.getAnimations()) {
         animation.cancel();
       }
@@ -207,7 +205,7 @@ export class SchoolChild {
     }
   }
 
-  public async swingTails(turnInDegrees: number, duration: number): Promise<void> {
+  async swingTails(turnInDegrees: number, duration: number): Promise<void> {
     const steps = [
       { moment: tailSteps.out, turnInDegrees },
       { moment: tailSteps.back, turnInDegrees: turnInDegrees * tailSteps.backShare },
@@ -216,7 +214,7 @@ export class SchoolChild {
     await Promise.all(['left-tail', 'right-tail'].map((tail) => this.move(tail, steps, duration)));
   }
 
-  public async talk(): Promise<void> {
+  async talk(): Promise<void> {
     const count = Math.floor(between(speech.beats));
     const steps = Array.from({ length: count }, () => [
       { height: between(speech.height), width: between(speech.width) },
@@ -227,19 +225,19 @@ export class SchoolChild {
     });
   }
 
-  private async blinkOnce(): Promise<void> {
-    if (this.isBlinking) {
+  async #blinkOnce(): Promise<void> {
+    if (this.#isBlinking) {
       return;
     }
-    this.isBlinking = true;
+    this.#isBlinking = true;
     const { closed, duration } = blink;
     const steps = [{ ...closed, moment: 0.4 }, { ...closed, moment: 0.52 }, {}];
     await this.move('lids', steps, between(duration), { easing: 'ease-in-out' });
-    this.isBlinking = false;
+    this.#isBlinking = false;
   }
 
-  private partsOf(name: string): HTMLElement[] {
-    return [...this.root.querySelectorAll<HTMLElement>(`[data-pose="${name}"]`)];
+  #partsOf(name: string): HTMLElement[] {
+    return [...this.#root.querySelectorAll<HTMLElement>(`[data-pose="${name}"]`)];
   }
 }
 

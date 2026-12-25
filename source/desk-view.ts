@@ -86,7 +86,11 @@ function between(value: number, smallest: number, largest: number): number {
 }
 
 function middleOf(values: ReadonlyArray<number>): number {
-  return values.reduce((accumulator, value) => accumulator + value, 0) / values.length;
+  let total = 0;
+  for (const value of values) {
+    total += value;
+  }
+  return total / values.length;
 }
 
 export type Box = { bottom: number; left: number; right: number; top: number };

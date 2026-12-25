@@ -15,7 +15,7 @@ const { variant } = Astro.props;
   }
 
   .card[data-variant='feedback'] {
-    background: var(--color-surface);
+    background-color: var(--color-surface);
     border: var(--line-thin);
     box-shadow: var(--shadow-small);
     display: flex;
@@ -41,11 +41,11 @@ const { variant } = Astro.props;
     box-shadow: var(--shadow-medium);
 
     @media (--screen-from-60) {
-      background: var(--plain-card-background);
+      background-color: var(--plain-card-background);
     }
 
     @media (--screen-up-to-60) {
-      background: var(--color-surface);
+      background-color: var(--color-surface);
     }
   }
 </style>

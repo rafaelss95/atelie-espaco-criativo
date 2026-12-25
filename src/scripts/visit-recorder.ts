@@ -43,7 +43,7 @@ export function startVisitRecorder(options: RecorderOptions): void {
     start();
     return;
   }
-  globalThis.addEventListener('load', start, { once: true });
+  addEventListener('load', start, { once: true });
 }
 
 function load(options: RecorderOptions): void {
@@ -77,10 +77,10 @@ function sendWaitingEvents(recorder: PostHog): void {
 
 function whenIdle(start: () => void): void {
   if ('requestIdleCallback' in globalThis) {
-    globalThis.requestIdleCallback(start);
+    requestIdleCallback(start);
     return;
   }
-  globalThis.setTimeout(start, IDLE_FALLBACK_DELAY_IN_MILLISECONDS);
+  setTimeout(start, IDLE_FALLBACK_DELAY_IN_MILLISECONDS);
 }
 
 type ClickProperties = Readonly<Record<string, string>>;

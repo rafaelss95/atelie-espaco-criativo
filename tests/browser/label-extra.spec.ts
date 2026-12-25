@@ -87,13 +87,13 @@ test('a tap changes the colors of the extra at once, so no text fades @touch', a
   await page.goto(STICKER_PATH);
   await extraOf(page).check();
   const moving = await movingProperties(page.locator('[data-part="label-extra"]'));
-  expect(moving.filter((property) => property.includes('color'))).toEqual([]);
+  expect(moving.filter((property) => property.includes('color'))).toStrictEqual([]);
 });
 
 test('only the price of the extra eases its color under the mouse @mouse', async ({ page }) => {
   await page.goto(STICKER_PATH);
   const card = page.locator('[data-part="label-extra"]');
-  expect(await partsThatEaseColor(card)).toEqual(['label-extra-price']);
+  expect(await partsThatEaseColor(card)).toStrictEqual(['label-extra-price']);
 });
 
 test('a tap leaves no film of the browser over the extra', async ({ page }) => {
@@ -177,7 +177,7 @@ test('the extra stays still for a person who asks for less motion', async ({ pag
   await page.goto(STICKER_PATH);
   const card = page.locator('[data-part="label-extra"]');
   await extraOf(page).check();
-  expect(await card.evaluate(movesIn)).toEqual([]);
+  expect(await card.evaluate(movesIn)).toStrictEqual([]);
   await expect(childrenOf(card).first()).toHaveCSS('transform', 'none');
 });
 
@@ -217,7 +217,7 @@ for (const viewport of [tabletViewport, phoneViewport]) {
     const band = await boxOf(extra);
     const card = await boxOf(page.locator('[data-part="label-card"]'));
     const total = await boxOf(page.locator('[data-part="order-total"]'));
-    expect([band.x, band.width]).toEqual([card.x, card.width]);
+    expect([band.x, band.width]).toStrictEqual([card.x, card.width]);
     expect(total.y).toBeCloseTo(band.y + band.height, 0);
     await expect(extra).toHaveCSS('border-radius', '0px');
   });
@@ -227,7 +227,7 @@ test('the labels of the extra run from edge to edge on a phone @no-tablet', asyn
   const extra = await openLabelExtra(page, phoneViewport, KIT_PATH);
   const card = await boxOf(extra);
   const labelsBox = await boxOf(extra.getByRole('img'));
-  expect([labelsBox.x, labelsBox.width]).toEqual([card.x, card.width]);
+  expect([labelsBox.x, labelsBox.width]).toStrictEqual([card.x, card.width]);
   expect(labelsBox.y + labelsBox.height).toBeCloseTo(card.y + card.height, 0);
 });
 
@@ -291,7 +291,7 @@ for (const theme of Object.values(ThemeName)) {
     const { violations } = await new AxeBuilder({ page })
       .include('[data-part="label-extra"]')
       .analyze();
-    expect(violations).toEqual([]);
+    expect(violations).toStrictEqual([]);
     const strongPink = await tokenColor(page, '--color-surface-rose-strong');
     for (const text of [
       copy.text.labelExtraAdd,

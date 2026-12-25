@@ -47,12 +47,16 @@ export function startFaq(page: Page): void {
 function closedHeight(item: HTMLDetailsElement): number {
   const summary = item.querySelector('summary');
   const style = getComputedStyle(item);
-  return [
+  let height = summary?.offsetHeight ?? 0;
+  for (const value of [
     style.paddingTop,
     style.paddingBottom,
     style.borderTopWidth,
     style.borderBottomWidth,
-  ].reduce((accumulator, value) => accumulator + pixelLength(value), summary?.offsetHeight ?? 0);
+  ]) {
+    height += pixelLength(value);
+  }
+  return height;
 }
 
 function toggleItem(item: HTMLDetailsElement, isOpening: boolean): void {

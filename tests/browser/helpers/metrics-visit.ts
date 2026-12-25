@@ -40,8 +40,8 @@ export async function watchMetrics(
           event.preventDefault();
         }
       });
-      Navigator.prototype.sendBeacon = (address, data = null) => {
-        (async () => {
+      Navigator.prototype.sendBeacon = (address, data = null): boolean => {
+        (async (): Promise<void> => {
           const body = await new Response(data).arrayBuffer();
           await fetch(address, { body, method: 'POST', mode: 'no-cors' });
         })().catch(reportError);
@@ -86,11 +86,11 @@ function openedText(body: Buffer): string {
   if (text.startsWith(BASE_64_JSON_START)) {
     return openedText(Buffer.from(text, 'base64'));
   }
-  const opened = text.startsWith(GZIP_MARK) ? gunzipSync(body).toString() : body.toString();
+  const opened = text.startsWith(GZIP_MARK) ? String(gunzipSync(body)) : String(body);
   try {
     return JSON.stringify(JSON.parse(opened), (_name, value: unknown) =>
       typeof value === 'string' && value.startsWith(GZIP_MARK)
-        ? gunzipSync(Buffer.from(value, 'latin1')).toString()
+        ? String(gunzipSync(Buffer.from(value, 'latin1')))
         : value,
     );
   } catch {

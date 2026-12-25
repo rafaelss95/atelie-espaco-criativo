@@ -52,7 +52,7 @@ export function pixelLength(text: string): number {
 }
 
 export function prefersReducedMotion(): boolean {
-  return globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return !matchMedia('(prefers-reduced-motion: no-preference)').matches;
 }
 
 export function restartAnimation(element: Element, attribute: string): void {

@@ -39,7 +39,7 @@ for (const label of labels) {
     await page.setViewportSize(phoneViewport);
     const overlay = await openPicture(page, label);
     const { height, width } = await boxOf(overlay);
-    expect({ height, width }).toEqual(phoneViewport);
+    expect({ height, width }).toStrictEqual(phoneViewport);
     await expect(overlay).toBeInViewport({ ratio: 1 });
     const head = await boxOf(overlay.getByRole('heading', { name: label.name }));
     const picture = await boxOf(overlay.getByRole('img'));

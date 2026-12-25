@@ -20,7 +20,7 @@ test('loads feedback records from the API', async () => {
   ];
   const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ feedbacks }));
   vi.stubGlobal('fetch', fetchMock);
-  await expect(getFeedbacks()).resolves.toEqual(feedbacks);
+  await expect(getFeedbacks()).resolves.toStrictEqual(feedbacks);
   const [[address] = []] = fetchMock.mock.calls;
   expect(address).toBe('/api/feedbacks');
 });
@@ -32,7 +32,7 @@ test('shows no feedback when the API fails', async () => {
     .mockResolvedValueOnce(Response.json('unexpected'))
     .mockRejectedValueOnce(new TypeError('The network is offline.'));
   vi.stubGlobal('fetch', fetchMock);
-  await expect(getFeedbacks()).resolves.toEqual([]);
-  await expect(getFeedbacks()).resolves.toEqual([]);
-  await expect(getFeedbacks()).resolves.toEqual([]);
+  await expect(getFeedbacks()).resolves.toStrictEqual([]);
+  await expect(getFeedbacks()).resolves.toStrictEqual([]);
+  await expect(getFeedbacks()).resolves.toStrictEqual([]);
 });

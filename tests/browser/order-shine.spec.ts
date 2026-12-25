@@ -18,8 +18,8 @@ for (const { order, path } of orders) {
   test(`the shine crosses ${order} twice when it reaches the screen @safari`, async ({ page }) => {
     await page.goto(path);
     const button = await reach(page, order);
-    await expect.poll(() => shinesOf(button)).toEqual([{ layer: '::before', passCount: 2 }]);
-    await expect.poll(() => shinesOf(button), { timeout: 8000 }).toEqual([]);
+    await expect.poll(() => shinesOf(button)).toStrictEqual([{ layer: '::before', passCount: 2 }]);
+    await expect.poll(() => shinesOf(button), { timeout: 8000 }).toStrictEqual([]);
   });
 }
 
@@ -29,7 +29,7 @@ test('the shine waits until the button reaches the screen @no-tablet', async ({ 
   const button = page.locator(ITEM_ORDER);
   await expect(page.locator('[data-part="order-bar"]')).toBeInViewport({ ratio: 1 });
   await expect(button).not.toBeInViewport();
-  expect(await shinesOf(button)).toEqual([]);
+  expect(await shinesOf(button)).toStrictEqual([]);
 });
 
 test('the shine crosses the button of an item under the mouse @mouse', async ({ page }) => {
@@ -43,7 +43,7 @@ test('the shine crosses the button of an item under the mouse @mouse', async ({ 
 test('the question button stays without a shine of its own', async ({ page }) => {
   await page.goto('/');
   const button = await reach(page, QUESTION);
-  expect(await shinesOf(button)).toEqual([]);
+  expect(await shinesOf(button)).toStrictEqual([]);
 });
 
 test('the shine covers its button from edge to edge', async ({ page }) => {
@@ -51,7 +51,7 @@ test('the shine covers its button from edge to edge', async ({ page }) => {
   for (const { order, path } of orders) {
     await page.goto(path);
     const button = await reach(page, order);
-    expect(await boxOf(button.locator('[data-part="shine"]'))).toEqual(await boxOf(button));
+    expect(await boxOf(button.locator('[data-part="shine"]'))).toStrictEqual(await boxOf(button));
   }
 });
 
@@ -60,7 +60,7 @@ test('the shine rests with reduced motion @safari', async ({ page }) => {
   await page.goto(ITEM_PATH);
   const button = await reach(page, ITEM_ORDER);
   await expect(button).toHaveAttribute('data-visible', '');
-  expect(await shinesOf(button)).toEqual([]);
+  expect(await shinesOf(button)).toStrictEqual([]);
 });
 
 async function reach(page: Page, order: string): Promise<Locator> {

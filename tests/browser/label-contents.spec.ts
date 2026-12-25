@@ -196,7 +196,7 @@ for (const viewport of [phoneViewport, tabletViewport]) {
     const contents = await boxOf(card.locator('[data-part="choice-title"]'));
     const gift = await boxOf(card.locator('[data-part="item-title"]').filter({ visible: true }));
     const name = await boxOf(card.locator('[data-part="label-title"]'));
-    expect([contents.x, gift.x]).toEqual([name.x, name.x]);
+    expect([contents.x, gift.x]).toStrictEqual([name.x, name.x]);
   });
 }
 
@@ -208,7 +208,7 @@ for (const viewport of [narrowPhoneViewport, smallPhoneViewport, phoneViewport])
     for (const slug of measuredSlugs) {
       await page.goto(`/catalogo/${slug}`);
       const detail = page.locator('[data-part="label-detail"]');
-      expect(await detail.evaluate(measureLines), slug).toEqual([1]);
+      expect(await detail.evaluate(measureLines), slug).toStrictEqual([1]);
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
     }
   });
@@ -312,8 +312,8 @@ async function expectSideBySide(page: Page, slug: string): Promise<void> {
   const card = await boxOf(page.locator('[data-part="label-card"]'));
   const end = await boxOf(page.locator('[data-part="label-order"]'));
   const start = await boxOf(page.locator('[data-part="label-contents"]'));
-  expect([start.x, start.y, start.height], slug).toEqual([card.x, card.y, card.height]);
-  expect([end.y, end.height], slug).toEqual([card.y, card.height]);
+  expect([start.x, start.y, start.height], slug).toStrictEqual([card.x, card.y, card.height]);
+  expect([end.y, end.height], slug).toStrictEqual([card.y, card.height]);
   expect(end.x, slug).toBeCloseTo(start.x + start.width, 0);
   expect(end.x + end.width, slug).toBeCloseTo(card.x + card.width, 0);
 }
@@ -323,7 +323,7 @@ async function expectStacked(page: Page, slug: string): Promise<void> {
   let bottom = card.y;
   for (const name of ['school-label-summary', 'label-contents', 'label-form']) {
     const part = await boxOf(page.locator(`[data-part="${name}"]`));
-    expect([part.x, part.width], slug).toEqual([card.x, card.width]);
+    expect([part.x, part.width], slug).toStrictEqual([card.x, card.width]);
     expect(part.y, slug).toBeCloseTo(bottom, 0);
     bottom = part.y + part.height;
   }

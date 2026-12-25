@@ -11,7 +11,7 @@
 }
 
 .skip-link {
-  background: var(--color-skip-link);
+  background-color: var(--color-skip-link);
   border-radius: var(--radius-pill);
   color: var(--color-fixed-white);
   font-weight: 800;
@@ -45,7 +45,9 @@ a {
 }
 
 body {
-  background: var(--paper-grid);
+  background-color: var(--color-background);
+  background-image: var(--paper-grid);
+  background-size: 2.75rem 2.75rem;
   height: 100dvh;
   overflow: hidden;
 }

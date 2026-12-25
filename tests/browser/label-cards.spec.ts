@@ -135,7 +135,7 @@ for (const viewport of [
     for (const { name } of products) {
       const use = cards.filter({ hasText: name }).locator('[data-part="label-description"]');
       await expect(use).toContainText('Ideal para');
-      await expect.poll(() => lineCounts(use), name).toEqual([USE_LINE_COUNT]);
+      await expect.poll(() => lineCounts(use), name).toStrictEqual([USE_LINE_COUNT]);
     }
   });
 }
@@ -155,7 +155,7 @@ for (const viewport of [
     for (const card of await cards.all()) {
       const price = card.locator('[data-part="label-final-price"]');
       await expect(price).toHaveText(NEW_PRICE_PATTERN);
-      await expect.poll(() => lineCounts(price)).toEqual([1]);
+      await expect.poll(() => lineCounts(price)).toStrictEqual([1]);
       const former = await boxOf(card.locator('[data-part="label-original-price"]'));
       const { y: top } = await boxOf(price);
       expect(former.y + former.height).toBeLessThanOrEqual(top);

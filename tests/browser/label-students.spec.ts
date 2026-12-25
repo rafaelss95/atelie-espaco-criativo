@@ -141,7 +141,7 @@ test('the children stand still for a person who asks for less motion @no-tablet'
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await pickExtra(page);
   for (const child of await childrenOf(page).all()) {
-    expect(await child.evaluate(movingPoses)).toEqual([]);
+    expect(await child.evaluate(movingPoses)).toStrictEqual([]);
   }
 });
 

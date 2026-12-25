@@ -7,7 +7,7 @@ const desks = Object.values(labelDesks);
 test('every desk has a button for the whole picture and one for each kind of label in it', () => {
   for (const { labels, views } of desks) {
     const labelMarks = labels.map(({ mark }) => mark);
-    expect(new Set(views.map(({ mark }) => mark))).toEqual(new Set(['', ...labelMarks]));
+    expect(new Set(views.map(({ mark }) => mark))).toStrictEqual(new Set(['', ...labelMarks]));
   }
 });
 
@@ -23,6 +23,6 @@ test('a desk with sizes has a button for each size', () => {
   const sizedDesks = desks.filter(({ hasSizes }) => hasSizes);
   expect(sizedDesks).not.toHaveLength(0);
   for (const { views } of sizedDesks) {
-    expect(views.map(({ mark }) => mark)).toEqual(['', ...sizeMarks]);
+    expect(views.map(({ mark }) => mark)).toStrictEqual(['', ...sizeMarks]);
   }
 });

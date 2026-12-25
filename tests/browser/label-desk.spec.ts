@@ -114,7 +114,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
         CENTER_TOLERANCE_IN_PIXELS,
       );
       expect(pin.width).toBeGreaterThanOrEqual(SMALLEST_PIN_IN_PIXELS);
-      expect(names.filter((name) => overlaps(name, pin))).toEqual([]);
+      expect(names.filter((name) => overlaps(name, pin))).toStrictEqual([]);
     }
   });
 }
@@ -132,7 +132,7 @@ for (const viewport of [
     await page.goto(KIT_PATH);
     const desk = await openDesk(page);
     const things = desk.locator('[data-part="label-desk-things"]');
-    expect(new Set(await lineCounts(things))).toEqual(new Set([THING_LINES]));
+    expect(new Set(await lineCounts(things))).toStrictEqual(new Set([THING_LINES]));
   });
 }
 

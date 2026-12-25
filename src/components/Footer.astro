@@ -49,7 +49,7 @@ const hasLinks = hasPrivacyLink || isPreview;
 </footer>
 <style>
   .footer {
-    background: var(--color-surface);
+    background-color: var(--color-surface);
     border-top: var(--line-thin);
     bottom: 0;
     color: var(--color-text-muted);
@@ -99,7 +99,7 @@ const hasLinks = hasPrivacyLink || isPreview;
   }
 
   .footer-preview {
-    background: none;
+    background-color: transparent;
     border: 0;
     font-size: inherit;
     padding: 0;
@@ -116,7 +116,7 @@ const hasLinks = hasPrivacyLink || isPreview;
     }
 
     @container (width > 24em) and (width <= 42.5em) {
-      align-self: flex-end;
+      align-self: end;
     }
   }
 

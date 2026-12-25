@@ -146,7 +146,7 @@ test('every label tells its material and its use below its name on a phone @no-t
     await page.goto(`/catalogo/${slug}`);
     const words = page.locator('[data-part="label-material"]');
     await expect(words, slug).toHaveText(`${material} ${materialUse}`);
-    await expect.poll(() => lineCounts(words), slug).toEqual([MATERIAL_LINES]);
+    await expect.poll(() => lineCounts(words), slug).toStrictEqual([MATERIAL_LINES]);
     const name = await boxOf(page.locator('[data-part="label-title"]'));
     const box = await boxOf(words);
     expect(box.x, slug).toBe(name.x);
@@ -288,7 +288,7 @@ test('every section title takes a single line, except the one beside a photo @no
     const names = await titles.allInnerTexts();
     return names.filter((_name, index) => lines[index] !== 1);
   };
-  await expect.poll(longTitles).toEqual([copy.text.aboutUsStoryHeading]);
+  await expect.poll(longTitles).toStrictEqual([copy.text.aboutUsStoryHeading]);
 });
 
 test('the name of every label takes a single line at the top @no-tablet', async ({ page }) => {
@@ -297,7 +297,7 @@ test('the name of every label takes a single line at the top @no-tablet', async 
     await page.goto(`/catalogo/${slug}`);
     const name = page.locator('[data-part="label-title"]');
     await expect(name).toBeVisible();
-    await expect.poll(() => lineCounts(name), slug).toEqual([1]);
+    await expect.poll(() => lineCounts(name), slug).toStrictEqual([1]);
   }
 });
 

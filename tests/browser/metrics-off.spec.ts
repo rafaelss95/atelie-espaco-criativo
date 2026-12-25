@@ -12,5 +12,5 @@ test('without identifiers no page asks or calls another site', async ({ page }) 
     await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
     await expect(page.locator('[data-part="cookie-notice"]')).toHaveCount(0);
   }
-  expect(visit.hosts).toEqual([]);
+  expect(visit.hosts).toStrictEqual([]);
 });

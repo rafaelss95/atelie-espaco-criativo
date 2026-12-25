@@ -54,7 +54,7 @@ for (const size of [narrowPhoneViewport, smallPhoneViewport, phoneViewport, lapt
     }
     const centers = boxes.map(({ box }) => centerOf(box));
     const lefts = centers.map((center) => center.left);
-    expect(lefts).toEqual(lefts.toSorted((one, other) => one - other));
+    expect(lefts).toStrictEqual(lefts.toSorted((one, other) => one - other));
     const heights = centers.map((center) => center.top);
     expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(
       CENTER_TOLERANCE_IN_PIXELS,
@@ -174,7 +174,7 @@ for (const size of [narrowPhoneViewport, smallPhoneViewport, phoneViewport]) {
       await expectInsideScreen(control);
       boxes.push({ box: await boxOf(control), name: String(control) });
     }
-    expect(overlappingPairs(boxes)).toEqual([]);
+    expect(overlappingPairs(boxes)).toStrictEqual([]);
   });
 }
 
@@ -247,7 +247,7 @@ async function expectClearHeader(page: Page, boxes: ReadonlyArray<NamedBox>): Pr
   const header = await boxOf(page.getByRole('banner'));
   expect(header.height).toBeLessThanOrEqual(HEADER_HEIGHT_LIMIT_IN_PIXELS);
   const logo = { box: await boxOf(brandLogo(page)), name: 'logo' };
-  expect(overlappingPairs([logo, ...boxes])).toEqual([]);
+  expect(overlappingPairs([logo, ...boxes])).toStrictEqual([]);
 }
 
 function headerControls(page: Page): [Locator, ...Locator[]] {

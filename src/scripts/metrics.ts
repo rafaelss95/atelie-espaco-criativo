@@ -70,7 +70,7 @@ function savedChoice(): CookieChoice | null {
 }
 
 function watchAnswer(applySaved: () => void, signal: AbortSignal): void {
-  globalThis.addEventListener(
+  addEventListener(
     'storage',
     ({ key }) => {
       if (key == null || key === COOKIE_CHOICE_STORAGE_KEY) {
@@ -79,7 +79,7 @@ function watchAnswer(applySaved: () => void, signal: AbortSignal): void {
     },
     { signal },
   );
-  globalThis.addEventListener(
+  addEventListener(
     'pageshow',
     ({ persisted }) => {
       if (persisted) {

@@ -41,7 +41,7 @@ export function playScene(scene: Scene): ReadonlyArray<SchoolChild> {
 }
 
 export function whileMotionIsWelcome(page: Page, start: (signal: AbortSignal) => void): void {
-  const motion = globalThis.matchMedia(MOTION_QUERY);
+  const motion = matchMedia(MOTION_QUERY);
   let run = new AbortController();
   const restart = (): void => {
     run.abort();

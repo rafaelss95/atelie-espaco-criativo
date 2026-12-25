@@ -12,7 +12,7 @@ import { activeSchoolLabels } from '#source/school-labels';
 test('the school labels keep their prices', async () => {
   const labels = await activeSchoolLabels();
   const prices = labels.map((label) => [label.slug, firstPrice(label)]);
-  expect(Object.fromEntries(prices)).toEqual({
+  expect(Object.fromEntries(prices)).toStrictEqual({
     'adesivo-de-vinil': 'R$ 7,00',
     'cartela-avulsa': 'R$ 15,00',
     'cartela-avulsa-mista': 'R$ 18,00',
@@ -27,7 +27,7 @@ test('the school labels keep their prices', async () => {
 test('only the sticker and the sheets have a choice that changes the price', async () => {
   const labels = await activeSchoolLabels();
   const priced = labels.filter(({ options }) => hasPricedChoice(options));
-  expect(priced.map(({ slug }) => slug)).toEqual([
+  expect(priced.map(({ slug }) => slug)).toStrictEqual([
     'adesivo-de-vinil',
     'cartela-avulsa',
     'cartela-avulsa-mista',
@@ -43,7 +43,7 @@ test('labels in the same category never share a color', async () => {
 test('every label crosses out the price it had before', async () => {
   const labels = await activeSchoolLabels();
   const prices = labels.map((label) => [label.slug, schoolLabelOriginalPrice(label)]);
-  expect(Object.fromEntries(prices)).toEqual({
+  expect(Object.fromEntries(prices)).toStrictEqual({
     'adesivo-de-vinil': 'R$ 7,90',
     'cartela-avulsa': 'R$ 16,50',
     'cartela-avulsa-mista': 'R$ 19,90',
@@ -82,7 +82,7 @@ test('a kit lists the three sizes and a keychain lists none', async () => {
 test('a label adds up its sizes only when they come together', async () => {
   const labels = await activeSchoolLabels();
   const counts = labels.map((label) => [label.slug, stickerCount(label)]);
-  expect(Object.fromEntries(counts)).toEqual({
+  expect(Object.fromEntries(counts)).toStrictEqual({
     'adesivo-de-vinil': 0,
     'cartela-avulsa': 0,
     'cartela-avulsa-mista': 18,
@@ -97,7 +97,7 @@ test('a label adds up its sizes only when they come together', async () => {
 test('every label tells its material and what it is for', async () => {
   const labels = await activeSchoolLabels();
   const materials = labels.map((label) => [label.slug, [label.material, label.materialUse]]);
-  expect(Object.fromEntries(materials)).toEqual({
+  expect(Object.fromEntries(materials)).toStrictEqual({
     'adesivo-de-vinil': ['Vinil lavável, 4x4 cm', 'Ideal para garrafas e vasilhas'],
     'cartela-avulsa': ['Papel fotográfico ou vinil lavável', 'Escolha o material e o tamanho'],
     'cartela-avulsa-mista': [

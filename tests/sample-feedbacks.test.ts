@@ -13,8 +13,8 @@ const feedback = {
 test('the samples stay out of the published site and of a build without a branch', () => {
   for (const branch of [undefined, '', 'main']) {
     const samples = sampleFeedbacks(branch);
-    expect(samples).toEqual([]);
-    expect(withSamples([feedback], samples)).toEqual([feedback]);
+    expect(samples).toStrictEqual([]);
+    expect(withSamples([feedback], samples)).toStrictEqual([feedback]);
   }
 });
 
@@ -22,12 +22,12 @@ test('a preview keeps only the rating of each feedback', () => {
   const samples = parseSamples(JSON.stringify(sampleFeedbacks('cursor/new-look')));
   const [sample] = samples;
   expect(sample).toBeDefined();
-  expect(withSamples([feedback], samples)).toEqual([
+  expect(withSamples([feedback], samples)).toStrictEqual([
     { countryDivision: 'SE', rating: feedback.rating, ...sample },
   ]);
 });
 
 test('reads no sample from another shape', () => {
-  expect(parseSamples('{}')).toEqual([]);
-  expect(parseSamples('[1]')).toEqual([]);
+  expect(parseSamples('{}')).toStrictEqual([]);
+  expect(parseSamples('[1]')).toStrictEqual([]);
 });

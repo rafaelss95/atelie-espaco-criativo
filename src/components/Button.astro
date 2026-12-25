@@ -63,7 +63,7 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .button[data-kind='outline'] {
-    background: var(--button-background, transparent);
+    background-color: var(--button-background, transparent);
     border-color: currentcolor;
     color: var(--color-accent);
     min-height: var(--touch-size);
@@ -80,7 +80,7 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .button[data-kind='primary'] {
-    background: var(--button-background, var(--color-accent));
+    background-color: var(--button-background, var(--color-accent));
     color: var(--color-surface);
     min-height: var(--touch-size);
   }
@@ -92,7 +92,7 @@ const Tag = isLink ? 'a' : 'button';
   }
 
   .button[data-kind='whatsapp'] {
-    background: var(--button-background, var(--color-whatsapp));
+    background-color: var(--button-background, var(--color-whatsapp));
     color: var(--color-fixed-white);
   }
 

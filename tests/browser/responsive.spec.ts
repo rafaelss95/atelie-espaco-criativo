@@ -55,12 +55,12 @@ for (const { name, path } of fittingPages) {
       const state = `${name} ${sizeName(size)}`;
       expect(await horizontalOverflow(page), state).toBeLessThanOrEqual(0);
       const main = page.getByRole('main');
-      expect(await cutTexts(main), state).toEqual([]);
-      expect(await escapedPictures(main), state).toEqual([]);
-      expect(await smallTargets(main), state).toEqual([]);
+      expect(await cutTexts(main), state).toStrictEqual([]);
+      expect(await escapedPictures(main), state).toStrictEqual([]);
+      expect(await smallTargets(main), state).toStrictEqual([]);
       await expect(async () => {
         await scrollToEnd(page);
-        expect(overlappingPairs(await fixedBoxes(page)), state).toEqual([]);
+        expect(overlappingPairs(await fixedBoxes(page)), state).toStrictEqual([]);
         await expectInsideScreen(page.getByRole('contentinfo'));
       }).toPass();
     }
