@@ -98,8 +98,8 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
       grid-template-columns: auto minmax(0, 1fr);
     }
 
-    @media (--narrow-desk-note) {
-      --desk-note-lines: 3;
+    @media (--low-wide) {
+      --desk-note-lines: 2;
     }
 
     @media (--upright-tablet) {
@@ -129,7 +129,7 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
     @media (--beyond-upright-tablet) {
       aspect-ratio: 49 / 51;
       border-radius: var(--radius-18);
-      height: min(36rem, var(--desk-limit), 52vw);
+      height: min(36rem, var(--desk-limit), 52vw, (100vw - 24rem) * 1.04);
     }
 
     @media (--upright-tablet) {
@@ -159,7 +159,7 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
     color: var(--color-text-muted);
     font-weight: 700;
     line-height: var(--line-height-cozy);
-    min-height: calc(var(--desk-note-lines, 2) * 1lh);
+    min-height: calc(var(--desk-note-lines, 3) * 1lh);
     overflow-wrap: anywhere;
     text-wrap: balance;
 
@@ -172,7 +172,9 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
     }
 
     @media (--upright-tablet) {
+      justify-self: center;
       text-align: center;
+      width: calc(100% + 2rem);
     }
   }
 
