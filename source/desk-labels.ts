@@ -1,4 +1,22 @@
-export const deskLabels = [
+export const keychainPlaces = [
+  {
+    mark: 'backpack',
+    matrix: '0.5472 0.0191 -0.0191 0.5473 1098.82 860.65',
+    place: 'translate(1005 620) rotate(2.0)',
+    reach: { height: 1261, width: 1659 },
+    shape: 'square',
+    thing: 'backpack',
+  },
+  {
+    mark: 'pencil-case',
+    matrix: '0.5161 -0.0270 0.0271 0.5161 560.00 1646.36',
+    place: 'translate(774 1500) rotate(-3.0)',
+    reach: { height: 539, width: 1130 },
+    shape: 'square',
+    thing: 'pencil-case',
+  },
+] as const;
+export const schoolLabelPlaces = [
   {
     mark: 'P',
     matrix: '0.5496 0.0384 -0.0321 0.4580 496.10 200.41',
@@ -61,5 +79,31 @@ export const deskLabels = [
     place: 'translate(1311 2070) rotate(-3.0)',
     reach: { height: 1195, width: 865 },
     thing: 'book',
+  },
+] as const;
+export const stickerPlaces = [
+  {
+    mark: 'bottle',
+    matrix: '0.6794 0.0237 -0.0242 0.6954 470.51 1123.65',
+    place: 'translate(441 898) rotate(2.0)',
+    reach: { height: 1474, width: 643 },
+    shape: 'round',
+    thing: 'bottle',
+  },
+  {
+    mark: 'container',
+    matrix: '0.6832 -0.0718 0.0718 0.6832 1708.35 445.27',
+    place: 'translate(1750 444) rotate(-6.0)',
+    reach: { height: 699, width: 787 },
+    shape: 'round',
+    thing: 'pot',
+  },
+  {
+    mark: 'container',
+    matrix: '0.6880 0.0481 -0.0481 0.6880 1613.82 1531.78',
+    place: 'translate(1612 1531) rotate(4.0)',
+    reach: { height: 885, width: 1381 },
+    shape: 'round',
+    thing: 'lunchbox',
   },
 ] as const;

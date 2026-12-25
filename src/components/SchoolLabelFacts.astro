@@ -24,7 +24,7 @@ const sizes = label.items.flatMap(
 >
   {isListed && label.itemsHeading != null && (
     <ChoiceTop label={label.itemsHeading} note={schoolLabelTotal(total)}>
-      <ShowLabelUses />
+      <ShowLabelUses category={label.category} />
     </ChoiceTop>
   )}
   {isListed ? (
@@ -36,7 +36,10 @@ const sizes = label.items.flatMap(
       ))}
     </ul>
   ) : (
-    <SchoolLabelItems label={label} />
+    <>
+      <SchoolLabelItems label={label} />
+      <ShowLabelUses category={label.category} />
+    </>
   )}
 </div>
 <style>
@@ -51,7 +54,17 @@ const sizes = label.items.flatMap(
   }
 
   .school-label-facts:not([data-listed]) {
-    --items-alignment: center;
+    --items-side-room: 0;
+    --items-text-wrap: balance;
+    align-items: center;
+    display: flex;
+    gap: var(--space-12);
+    justify-content: space-between;
+    padding: 0 var(--space-16);
+
+    @media (--narrow-upright) {
+      --items-text-size: var(--font-size-14);
+    }
   }
 
   .school-label-facts[data-listed] {

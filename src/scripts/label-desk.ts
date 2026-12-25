@@ -54,7 +54,7 @@ function widthMeter(names: Element): WidthOf {
 function writeNames(names: SVGSVGElement, text: LabelText): void {
   const widthOf = widthMeter(names);
   for (const label of findParts('label-desk-name', SVGGElement, names)) {
-    const lines = labelNameLines(label.dataset.mark ?? '', text, widthOf);
+    const lines = labelNameLines(label.dataset.shape ?? '', text, widthOf);
     label.replaceChildren(...lines.map((line) => lineElement(line)));
   }
 }

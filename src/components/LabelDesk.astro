@@ -1,29 +1,32 @@
 ---
 import { Picture } from 'astro:assets';
-import deskPicture from '#assets/label-desk.webp';
 import LabelDeskSizes from '#components/LabelDeskSizes.astro';
 import LabelMark from '#components/LabelMark.astro';
 import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
 import { copy } from '#source/copy';
-import { deskLabels } from '#source/desk-labels';
+import type { LabelDesk } from '#source/label-desks';
 import { labelSizes } from '#source/label-sizes';
 
-const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`;
+type Properties = { desk: LabelDesk };
+
+const { desk } = Astro.props as Properties;
+const { hasSizes, labels, picture, pictureAlt, views } = desk;
+const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
 ---
 <div class="label-desk" data-mark="" data-part="label-desk" data-zoom="">
   <div class="label-desk-frame" data-part="label-desk-frame">
     <div class="label-desk-scene" data-part="label-desk-scene">
       <Picture
-        alt={copy.text.labelDeskPicture}
+        alt={pictureAlt}
         class="label-desk-picture"
         fallbackFormat="webp"
         formats={['avif']}
         loading="lazy"
         quality={65}
         sizes="(width > 60rem) 60rem, 200vw"
-        src={deskPicture}
-        widths={[720, 1200, deskPicture.width]}
+        src={picture}
+        widths={[720, 1200, picture.width]}
       />
       <svg
         aria-hidden="true"
@@ -34,7 +37,7 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
         data-sample-name={copy.text.childNameLabel}
         viewBox={viewBox}
       >
-        {deskLabels.map(({ mark, place, reach, thing }) => (
+        {labels.map(({ mark, place, reach, thing }) => (
           <rect
             class="label-desk-thing"
             data-mark={mark}
@@ -47,25 +50,27 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
             y={-reach.height / 2}
           />
         ))}
-        {deskLabels.map(({ mark, matrix }) => (
+        {labels.map(({ mark, matrix, shape = mark }) => (
           <g
             class="label-desk-name"
             data-mark={mark}
             data-part="label-desk-name"
+            data-shape={shape}
             transform={`matrix(${matrix})`}
           />
         ))}
       </svg>
-      {labelSizes.map(({ mark }) => (
-        <span
-          aria-hidden="true"
-          class="label-desk-pin"
-          data-mark={mark}
-          data-part="label-desk-pin"
-        >
-          <LabelMark mark={mark} />
-        </span>
-      ))}
+      {hasSizes &&
+        labelSizes.map(({ mark }) => (
+          <span
+            aria-hidden="true"
+            class="label-desk-pin"
+            data-mark={mark}
+            data-part="label-desk-pin"
+          >
+            <LabelMark mark={mark} />
+          </span>
+        ))}
     </div>
     <PictureLoading />
     <PictureNote />
@@ -80,7 +85,7 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
       data-private
       hidden
     ></p>
-    <LabelDeskSizes />
+    <LabelDeskSizes hasSizes={hasSizes} views={views} />
   </div>
 </div>
 <style>

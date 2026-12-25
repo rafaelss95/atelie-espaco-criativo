@@ -3,7 +3,12 @@ import LabelDesk from '#components/LabelDesk.astro';
 import LabeledNotebookIcon from '#components/LabeledNotebookIcon.astro';
 import Overlay from '#components/Overlay.astro';
 import { copy } from '#source/copy';
+import { labelDesks } from '#source/label-desks';
+import type { SchoolLabelCategory } from '#source/school-label-category';
 
+type Properties = { category: SchoolLabelCategory };
+
+const { category } = Astro.props as Properties;
 const overlayId = 'label-uses';
 ---
 <div class="show-label-uses" data-part="label-uses">
@@ -23,7 +28,7 @@ const overlayId = 'label-uses';
     title={copy.text.labelUsesLink}
     touchNote={copy.text.labelDeskTouchHint}
   >
-    <LabelDesk />
+    <LabelDesk desk={labelDesks[category]} />
   </Overlay>
 </div>
 <style>

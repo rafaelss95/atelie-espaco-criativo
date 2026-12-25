@@ -93,13 +93,22 @@ export const copy = {
     instagramLabel: 'Instagram',
     labelCardPaper: 'Papel, não molhar',
     labelCardVinyl: 'Vinil, pode molhar',
+    labelDeskBackpack: 'Mochila',
+    labelDeskBottle: 'Garrafa',
+    labelDeskContainers: 'Vasilhas',
+    labelDeskKeychainPicture:
+      'Mesa com mochila e estojo, cada um com um chaveiro com nome, ao lado de lápis, canetinha, régua e borracha',
     labelDeskNameHint: 'Preencha o nome no pedido para ver aqui no lugar de "Nome".',
+    labelDeskPencilCase: 'Estojo',
     labelDeskPicture:
       'Mesa com material escolar etiquetado: lápis, canetinha, tesoura, cola, régua, borracha, caderno, livro e pasta',
+    labelDeskStickerPicture:
+      'Mesa com garrafa, marmita e pote de lanche, cada um com um adesivo redondo com nome',
     labelDeskTouchHint: 'Toque ou use dois dedos para ampliar.',
     labelDeskViews: 'O que ver na mesa',
     labelDeskWhole: 'Tudo',
-    labelDeskWholeThings: 'A mesa inteira,\ncom P, M e G',
+    labelDeskWholeThings: 'A mesa\ninteira',
+    labelDeskWholeThingsInSizes: 'A mesa inteira,\ncom P, M e G',
     labelDeskZoomHint: 'Toque em um item para ampliar.',
     labelExtraAdd: 'Adicionar aluninho',
     labelExtraDetail: 'Um bonequinho com o penteado e a fardinha da criança, bem ao lado do nome.',
@@ -217,12 +226,20 @@ export function feedbackRatingAriaLabel(rating: number, maximumRating: number): 
   return `${String(rating)} de ${String(maximumRating)} estrelas`;
 }
 
+export function labelDeskKeychain(measure: string): string {
+  return `Chaveiro\nde ${measure}`;
+}
+
 export function labelDeskNote(theme: string): string {
   const capitals = theme.match(CAPITAL_LETTERS) ?? [];
   const room = theme.length + capitals.length * CAPITAL_LETTER_EXTRA_ROOM;
   const isShown = room > 0 && room <= THEME_ROOM_IN_NOTE;
   const chosenTheme = isShown ? `o tema "${theme}"` : 'o tema que você pedir';
   return `Esta arte é só um exemplo. A sua vem com ${chosenTheme}, e você aprova antes.`;
+}
+
+export function labelDeskSticker(measure: string): string {
+  return `Adesivo\nde ${measure}`;
 }
 
 export function labelExtraPrice(price: string): string {
