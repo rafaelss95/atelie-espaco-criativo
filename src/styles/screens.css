@@ -2,10 +2,11 @@
 @custom-media --beyond-upright-phone (width > 45rem), (orientation: landscape);
 @custom-media --beyond-upright-tablet (width > 60rem), (orientation: landscape);
 @custom-media --large-screen (width >= 80rem);
-@custom-media --low-narrow (height <= 20rem) and (orientation: landscape);
+@custom-media --low-narrow (height < 21.375rem) and (orientation: landscape);
 @custom-media --low-wide (height < 36rem) and (orientation: landscape), (height < 36rem) and (width > 60rem);
 @custom-media --medium-screen (width < 80rem);
 @custom-media --narrow-desk-note (width < 24.375rem) and (orientation: portrait), (width < 52rem) and (height >= 36rem) and (orientation: landscape);
+@custom-media --narrow-upright (width < 22.5rem) and (orientation: portrait);
 @custom-media --screen-20-to-45 (width > 20rem) and (width <= 45rem);
 @custom-media --screen-45-to-60 (width > 45rem) and (width <= 60rem);
 @custom-media --screen-45-to-80 (width > 45rem) and (width < 80rem);

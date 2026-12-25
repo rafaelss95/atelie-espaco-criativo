@@ -183,7 +183,8 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
     cursor: pointer;
     position: absolute;
     scale: calc(1 / var(--desk-zoom, 1));
-    translate: -50% -50%;
+    transform-origin: 50% 100%;
+    translate: -50% -100%;
 
     @media (--screen-from-20) {
       --label-mark-size: 1.5rem;
@@ -210,18 +211,18 @@ const viewBox = `0 0 ${String(deskPicture.width)} ${String(deskPicture.height)}`
   }
 
   .label-desk-pin[data-mark='G'] {
-    left: 27.88%;
-    top: 59.14%;
+    left: 48.9%;
+    top: 58.7%;
   }
 
   .label-desk-pin[data-mark='M'] {
-    left: 54.64%;
-    top: 21%;
+    left: 48.8%;
+    top: 22.3%;
   }
 
   .label-desk-pin[data-mark='P'] {
-    left: 31.13%;
-    top: 7.5%;
+    left: 18.5%;
+    top: 18.6%;
   }
 
   .label-desk-scene {

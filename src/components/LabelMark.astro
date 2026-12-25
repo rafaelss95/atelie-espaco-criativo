@@ -13,7 +13,7 @@ const { mark } = Astro.props as Properties;
     border: var(--label-mark-border, 0.1875rem) solid var(--color-fixed-white);
     border-radius: 50%;
     box-shadow: var(--shadow-small);
-    color: var(--label-tone-ink);
+    color: var(--label-mark-ink);
     display: flex;
     flex: none;
     font-family: var(--font-display);
@@ -34,14 +34,17 @@ const { mark } = Astro.props as Properties;
   }
 
   .label-mark[data-mark='G'] {
+    --label-mark-ink: var(--label-tone-yellow-ink);
     --label-tone: var(--label-tone-yellow);
   }
 
   .label-mark[data-mark='M'] {
+    --label-mark-ink: var(--label-tone-teal-ink);
     --label-tone: var(--label-tone-teal);
   }
 
   .label-mark[data-mark='P'] {
+    --label-mark-ink: var(--label-tone-pink-ink);
     --label-tone: var(--label-tone-pink);
   }
 </style>
