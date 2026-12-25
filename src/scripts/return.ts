@@ -1,24 +1,25 @@
 import type { Page } from '#scripts/state';
-import { closestPart, findPart } from '#scripts/elements';
+import { closestPart } from '#scripts/elements';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
-const PLACE_STORAGE_KEY = 'home-place';
-const RETURN_STORAGE_KEY = 'home-return';
+const PLACE_STORAGE_KEY = 'page-place';
+const RETURN_STORAGE_KEY = 'page-return';
 
-export function isReturningHome(): boolean {
-  return readStored(StorageKind.SESSION, RETURN_STORAGE_KEY) != null;
+export function isReturning(): boolean {
+  return readStored(StorageKind.SESSION, RETURN_STORAGE_KEY) === location.pathname;
 }
 
 export function returnToPlace({ signal }: Page): () => void {
   const main = document.querySelector('main');
-  const isHome = findPart('start', HTMLElement) != null;
+  const placeKey = `${PLACE_STORAGE_KEY}:${location.pathname}`;
   document.addEventListener(
     'astro:before-preparation',
-    ({ navigationType }) => {
-      if (isHome && main?.isConnected === true) {
-        writeStored(StorageKind.SESSION, PLACE_STORAGE_KEY, placeOf(main));
-      } else if (navigationType === 'traverse') {
-        writeStored(StorageKind.SESSION, RETURN_STORAGE_KEY, 'true');
+    ({ navigationType, to }) => {
+      if (main?.isConnected === true) {
+        writeStored(StorageKind.SESSION, placeKey, placeOf(main));
+      }
+      if (navigationType === 'traverse') {
+        writeStored(StorageKind.SESSION, RETURN_STORAGE_KEY, to.pathname);
       }
     },
     { signal },
@@ -26,19 +27,16 @@ export function returnToPlace({ signal }: Page): () => void {
   document.addEventListener(
     'click',
     ({ target }) => {
-      if (closestPart(target, 'back-link', HTMLAnchorElement) != null) {
-        writeStored(StorageKind.SESSION, RETURN_STORAGE_KEY, 'true');
+      const link = closestPart(target, 'back-link', HTMLAnchorElement);
+      if (link != null) {
+        writeStored(StorageKind.SESSION, RETURN_STORAGE_KEY, link.pathname);
       }
     },
     { capture: true, signal },
   );
-  const isReturning = isReturningHome();
-  const place = readStored(StorageKind.SESSION, PLACE_STORAGE_KEY);
-  if (!isHome || main == null) {
-    return () => {};
-  }
+  const place = isReturning() ? readStored(StorageKind.SESSION, placeKey) : null;
   writeStored(StorageKind.SESSION, RETURN_STORAGE_KEY, null);
-  if (!isReturning || place == null) {
+  if (main == null || place == null) {
     return () => {};
   }
   scrollToPlace(main, place);

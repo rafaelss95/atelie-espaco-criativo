@@ -10,7 +10,7 @@ import {
 import worker from '#worker';
 import { SITEMAP_PATH } from '#worker/sitemap';
 
-test('lists the home page and the labels in the sitemap', async () => {
+test('lists the home page, the labels, and the privacy policy in the sitemap', async () => {
   const database = fakeDatabase([{ slug: 'kit-basico' }]);
   const response = await worker.fetch(
     getRequest(SITEMAP_PATH),
@@ -22,6 +22,7 @@ test('lists the home page and the labels in the sitemap', async () => {
   expect(locations.map(({ groups }) => groups?.address)).toEqual([
     `${API_ORIGIN}/`,
     `${API_ORIGIN}/etiquetas/kit-basico`,
+    `${API_ORIGIN}/privacidade`,
   ]);
 });
 
@@ -31,7 +32,9 @@ test('answers the sitemap before the table of the labels exists', async () => {
     fakeEnvironment({ STORE_DATA_DATABASE: fakeDatabase([]) }),
   );
   expect(response.status).toBe(HttpStatusCode.OK);
-  await expect(response.text()).resolves.toContain(`<loc>${API_ORIGIN}/</loc></url></urlset>`);
+  await expect(response.text()).resolves.toContain(
+    `<loc>${API_ORIGIN}/</loc></url><url><loc>${API_ORIGIN}/privacidade</loc></url></urlset>`,
+  );
 });
 
 test('explains a missing database', async () => {

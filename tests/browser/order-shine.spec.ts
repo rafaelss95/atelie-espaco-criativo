@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
-const FINAL_ORDER = '[data-part="final-whatsapp"]';
+const FINAL_ORDER = '[data-part="final-whatsapp"]:visible';
 const HERO_ORDER = '[data-part="hero-whatsapp"]';
 const ITEM_ORDER = '[data-part="label-order-link"]';
 const ITEM_PATH = '/etiquetas/kit-basico';
