@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { boxOf, overlaps } from '#tests/browser/helpers/boxes';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
@@ -52,6 +53,21 @@ test('the words of the story slide over its still title and photo on a phone @no
   const drift = titleAfter.y - pictureAfter.y - (titleBefore.y - pictureBefore.y);
   expect(Math.abs(drift)).toBeLessThan(STILL_IN_PIXELS);
 });
+
+for (const { lines, size } of [
+  { lines: 3, size: narrowPhoneViewport },
+  { lines: 3, size: largePhoneViewport },
+  { lines: 1, size: sidewaysPhoneViewport },
+  { lines: 1, size: desktopViewport },
+]) {
+  test(`the title of the story has its own number of lines at ${sizeName(
+    size,
+  )} @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(size);
+    const { title } = await openStory(page);
+    expect(await lineCounts(title)).toEqual([lines]);
+  });
+}
 
 for (const size of [sidewaysPhoneViewport, tabletViewport, desktopViewport]) {
   test(`the photo of the owner stays apart from the words of the story at ${sizeName(
