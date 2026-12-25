@@ -334,4 +334,13 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       --places-start: var(--space-8);
     }
   }
+
+  :global(html[data-v='f']) .school-label-form[data-places] {
+    @media (--large-screen) {
+      grid-template:
+        'choices data' auto
+        'extra data' minmax(var(--form-places-height, 21.875rem), 1fr)
+        'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
 </style>

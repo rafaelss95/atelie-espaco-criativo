@@ -1,6 +1,8 @@
 ---
 import CheckIcon from '#components/CheckIcon.astro';
 import LabelExtraPictures from '#components/LabelExtraPictures.astro';
+import LabelWithStudent from '#components/LabelWithStudent.astro';
+import { SchoolChildName } from '#source/school-child-name';
 import { copy, labelExtraPrice } from '#source/copy';
 import { activeLabelExtra } from '#source/label-extra';
 import { choiceText, priceText } from '#source/school-label-price';
@@ -42,7 +44,11 @@ const extra = await activeLabelExtra();
       <span class="label-extra-detail" id="label-extra-detail">
         {copy.text.labelExtraDetail}
       </span>
-      <LabelExtraPictures alt={extra.pictureAlt} />
+      <span class="extra-small"><LabelExtraPictures alt={extra.pictureAlt} /></span>
+      <span class="extra-big">
+        <LabelWithStudent alt="" child={SchoolChildName.GIRL} />
+        <LabelWithStudent alt="" child={SchoolChildName.BOY} />
+      </span>
     </span>
   </label>
 )}
@@ -265,5 +271,50 @@ const extra = await activeLabelExtra();
     45% {
       transform: scale(1.2);
     }
+  }
+
+  .extra-small {
+    display: contents;
+  }
+
+  .extra-big {
+    display: none;
+  }
+
+  :global(html[data-v='f'] [data-places]) .label-extra-body {
+    grid-template: 'head' auto 'detail' auto 'pictures' 1fr / minmax(0, 1fr);
+    padding-top: var(--space-12);
+  }
+
+  :global(html[data-v='f'] [data-places]) .label-extra-detail {
+    font-size: var(--font-size-14);
+    padding-right: var(--card-room);
+  }
+
+  :global(html[data-v='f'] [data-places]) .extra-small {
+    display: none;
+  }
+
+  :global(html[data-v='f'] [data-places]) .extra-big {
+    align-content: center;
+    display: grid;
+    grid-area: pictures;
+    grid-template: 'girl .' auto '. boy' auto / 60% minmax(0, 1fr);
+    padding: 0.5rem var(--card-room) 1.25rem 0;
+  }
+
+  :global(html[data-v='f'] [data-places]) .extra-big > :global([data-child='boy']) {
+    justify-self: end;
+    margin-top: -1.25rem;
+    width: 14.5rem;
+  }
+
+  :global(html[data-v='f'] [data-places]:has(.school-label-form-choices)) .extra-big > :global([data-child='boy']) {
+    margin-top: -5.75rem;
+    width: 11.75rem;
+  }
+
+  :global(html[data-v='f'] [data-places]:has(.school-label-form-choices)) .extra-big > :global([data-child='girl']) {
+    width: 11.75rem;
   }
 </style>

@@ -5,6 +5,14 @@ import keychain2 from '#assets/proto/keychain-2.webp';
 import keychain3 from '#assets/proto/keychain-3.webp';
 import sticker2 from '#assets/proto/sticker-2.webp';
 import sticker3 from '#assets/proto/sticker-3.webp';
+import keychainBlank from '#assets/proto/keychain-blank.webp';
+import stickerBlank from '#assets/proto/sticker-blank.webp';
+import BackpackIcon from '#components/BackpackIcon.astro';
+import KeychainIcon from '#components/KeychainIcon.astro';
+import PictureNote from '#components/PictureNote.astro';
+import RulerIcon from '#components/RulerIcon.astro';
+import StickerIcon from '#components/StickerIcon.astro';
+import WaterDropIcon from '#components/WaterDropIcon.astro';
 import ChoiceTop from '#components/ChoiceTop.astro';
 import ZoomIcon from '#components/ZoomIcon.astro';
 import type { SchoolLabel } from '#source/school-labels';
@@ -98,6 +106,65 @@ const material = isKeychain ? 'Quadrado em acrílico' : 'Vinil lavável';
       </div>
     ))}
   </div>
+</div>
+<div class="label-places" data-v="d">
+  <ChoiceTop label="Veja com o nome" note="Imagem ilustrativa" />
+  <div class="size-card live-card" data-kind={category}>
+    <span class="live-art" data-kind={category}>
+      <Picture alt="" class="live-picture" fallbackFormat="webp" formats={['avif']} src={isKeychain ? keychainBlank : stickerBlank} widths={[isKeychain ? 1012 : 1254]} />
+      <svg class="live-names lettering" data-part="label-desk-names" data-private data-sample-class={copy.text.schoolClassLabel} data-sample-name={copy.text.childNameLabel} viewBox={isKeychain ? '0 0 1012 1920' : '-196 -196 392 392'}>
+        <g data-part="label-desk-name" data-shape={isKeychain ? 'square' : 'round'} transform={isKeychain ? 'matrix(2.02 0 0 2.02 513.5 1372)' : undefined} />
+      </svg>
+    </span>
+    <p class="size-text live-text">{isKeychain ? 'Preencha o nome e a turma para ver aqui no chaveiro.' : 'Preencha o nome e a turma para ver aqui no adesivo.'}</p>
+  </div>
+</div>
+<div class="label-places" data-v="e">
+  <ChoiceTop label="Ideal para" note={isKeychain ? 'mochilas e estojos' : 'garrafas e vasilhas'} />
+  <div class="scene-card" data-kind={category}>
+    <span class="label-places-scene scene-wide">
+      <Picture alt="" class="label-places-picture" fallbackFormat="webp" formats={['avif']} src={picture} widths={[1440]} />
+      <svg class="label-places-names lettering" data-part="label-desk-names" data-private data-sample-class={copy.text.schoolClassLabel} data-sample-name={copy.text.childNameLabel} viewBox={viewBox}>
+        {labels.map((place) => <g data-part="label-desk-name" data-shape={place.shape ?? place.mark} transform={`matrix(${place.matrix})`} />)}
+      </svg>
+    </span>
+    <PictureNote />
+  </div>
+</div>
+<div class="label-places" data-v="g">
+  <ChoiceTop label="Detalhes" />
+  <ul class="fact-cards">
+    {isKeychain ? (
+      <Fragment>
+        <li><KeychainIcon /><b>Acrílico</b><span>Material</span></li>
+        <li><StickerIcon /><b>Quadrado</b><span>Formato</span></li>
+        <li><RulerIcon /><b>4x4 cm</b><span>Tamanho</span></li>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <li><StickerIcon /><b>Vinil</b><span>Material</span></li>
+        <li><WaterDropIcon /><b>Lavável</b><span>Pode molhar</span></li>
+        <li><RulerIcon /><b>4x4 cm</b><span>Tamanho</span></li>
+      </Fragment>
+    )}
+  </ul>
+  {isKeychain && (
+    <div class="fact-row">
+      <p>Ideal para mochilas<br />e estojos</p>
+      {['backpack', 'pencil-case'].map((mark) => (
+        <span class="label-places-card fact-photo" data-mark={mark}>
+          <span class="label-places-frame">
+            <span class="label-places-scene">
+              <Picture alt="" class="label-places-picture" fallbackFormat="webp" formats={['avif']} src={picture} widths={[1440]} />
+              <svg class="label-places-names lettering" data-part="label-desk-names" data-private data-sample-class={copy.text.schoolClassLabel} data-sample-name={copy.text.childNameLabel} viewBox={viewBox}>
+                {labels.map((place) => <g data-part="label-desk-name" data-shape={place.shape ?? place.mark} transform={`matrix(${place.matrix})`} />)}
+              </svg>
+            </span>
+          </span>
+        </span>
+      ))}
+    </div>
+  )}
 </div>
 <style>
   .label-places {
@@ -228,7 +295,10 @@ const material = isKeychain ? 'Quadrado em acrílico' : 'Vinil lavável';
 
   :global(html[data-v='a']) .label-places[data-v='a'],
   :global(html[data-v='b']) .label-places[data-v='b'],
-  :global(html[data-v='c']) .label-places[data-v='c'] {
+  :global(html[data-v='c']) .label-places[data-v='c'],
+  :global(html[data-v='d']) .label-places[data-v='d'],
+  :global(html[data-v='e']) .label-places[data-v='e'],
+  :global(html[data-v='g']) .label-places[data-v='g'] {
     display: flex;
   }
 
@@ -382,5 +452,145 @@ const material = isKeychain ? 'Quadrado em acrílico' : 'Vinil lavável';
 
   .size-text strong {
     font-size: var(--font-size-22);
+  }
+
+  .live-card {
+    gap: 1.25rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .live-art {
+    display: block;
+    filter: var(--cutout-filter);
+    position: relative;
+  }
+
+  .live-art[data-kind='keychain'] {
+    height: 16.6rem;
+    width: 8.75rem;
+  }
+
+  .live-art[data-kind='sticker'] {
+    border: 0.25rem solid #fff;
+    border-radius: 50%;
+    height: 9.25rem;
+    overflow: hidden;
+    width: 9.25rem;
+  }
+
+  .live-picture,
+  .live-names {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+  }
+
+  .live-names {
+    fill: var(--desk-ink);
+    text-anchor: middle;
+  }
+
+  .live-text {
+    line-height: var(--line-height-cozy);
+    padding: 0;
+    text-wrap: balance;
+  }
+
+  .scene-card {
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-12);
+    container-type: size;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .scene-card::after {
+    background: var(--desk-dimmer);
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+
+  .scene-card :global(.picture-note) {
+    z-index: 1;
+  }
+
+  .scene-card[data-kind='keychain'] {
+    --focus-x: 0.385;
+    --focus-y: 0.455;
+    --scene-width: 31.5rem;
+  }
+
+  .scene-card[data-kind='sticker'] {
+    --focus-x: 0.5;
+    --focus-y: 0.57;
+    --scene-width: 23.75rem;
+  }
+
+  .fact-cards {
+    display: grid;
+    gap: var(--choice-gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fact-cards:last-child {
+    flex: 1;
+  }
+
+  .fact-cards li {
+    align-content: center;
+    border: 0.09375rem solid var(--color-border);
+    border-radius: var(--radius-12);
+    display: grid;
+    gap: var(--space-4);
+    justify-items: center;
+    min-height: 8.25rem;
+    text-align: center;
+  }
+
+  .fact-cards li > :global(svg) {
+    color: var(--color-accent);
+    height: 2rem;
+    margin-bottom: 0.25rem;
+    width: 2rem;
+  }
+
+  .fact-cards b {
+    font-size: var(--font-size-15);
+    font-weight: 800;
+  }
+
+  .fact-cards span {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 600;
+  }
+
+  .fact-row {
+    align-items: center;
+    border-top: var(--line-thin);
+    display: grid;
+    flex: 1;
+    gap: var(--space-12);
+    grid-template-columns: minmax(0, 1fr) 6rem 6rem;
+    margin: 1rem calc(-1 * var(--card-room)) calc(-1 * var(--space-14));
+    padding: 0 var(--card-room);
+  }
+
+  .fact-row p {
+    font-size: var(--font-size-16);
+    font-weight: 800;
+    line-height: var(--line-height-snug);
+  }
+
+  .fact-photo {
+    height: 6rem;
+  }
+
+  .fact-photo[data-mark='backpack'],
+  .fact-photo[data-mark='pencil-case'] {
+    --scene-width: 26rem;
   }
 </style>
