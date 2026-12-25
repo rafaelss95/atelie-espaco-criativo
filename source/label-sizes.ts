@@ -32,3 +32,7 @@ export const labelSizes = [
     use: copy.text.labelSizeLargeUse,
   },
 ] as const;
+
+export type LabelSize = (typeof labelSizes)[number];
+
+export type LabelSizeName = LabelSize['name'];

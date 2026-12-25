@@ -1,0 +1,56 @@
+---
+import { Picture } from 'astro:assets';
+import largeSupplies from '#assets/supplies/large.webp';
+import mediumSupplies from '#assets/supplies/medium.webp';
+import smallSupplies from '#assets/supplies/small.webp';
+import type { LabelSizeName } from '#source/label-sizes';
+
+type Properties = { name: LabelSizeName; sizes: string; widths: number[] };
+
+const suppliesByName = {
+  large: largeSupplies,
+  medium: mediumSupplies,
+  small: smallSupplies,
+};
+const supplyPositions = ['start', 'middle', 'end'];
+const { name, sizes, widths } = Astro.props as Properties;
+---
+{supplyPositions.map((position) => (
+  <Picture
+    alt=""
+    class="label-supplies-picture"
+    data-part="label-supply"
+    data-position={position}
+    fallbackFormat="webp"
+    formats={['avif']}
+    loading="lazy"
+    quality={60}
+    sizes={sizes}
+    src={suppliesByName[name]}
+    width={1548}
+    widths={widths}
+  />
+))}
+<style>
+  .label-supplies-picture {
+    aspect-ratio: 516 / 603;
+    display: block;
+    filter: var(--cutout-filter);
+    height: var(--supply-height);
+    object-fit: cover;
+    scale: var(--supply-scale, 1);
+    width: auto;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: scale var(--duration-450) var(--ease-spring);
+    }
+  }
+
+  .label-supplies-picture[data-position='end'] {
+    object-position: right;
+  }
+
+  .label-supplies-picture[data-position='start'] {
+    object-position: left;
+  }
+</style>
