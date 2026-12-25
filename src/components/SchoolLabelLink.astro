@@ -21,7 +21,7 @@ import {
   schoolLabelOriginalPrice,
 } from '#source/school-label-price';
 
-type Properties = { isFirst?: boolean; label: SchoolLabel };
+type Props = { isFirst?: boolean; label: SchoolLabel };
 
 const wideSizeByCategory = {
   [SchoolLabelCategory.KEYCHAIN]: '16rem',
@@ -29,7 +29,7 @@ const wideSizeByCategory = {
   [SchoolLabelCategory.SHEET]: '21rem',
   [SchoolLabelCategory.STICKER]: '16rem',
 } satisfies Record<SchoolLabelCategory, string>;
-const { isFirst = false, label } = Astro.props as Properties;
+const { isFirst = false, label } = Astro.props;
 const material = cardMaterial(label);
 const originalPrice = schoolLabelOriginalPrice(label);
 const quantity = cardQuantity(label);

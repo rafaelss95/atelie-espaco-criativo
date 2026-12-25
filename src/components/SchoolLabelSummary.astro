@@ -10,9 +10,9 @@ import {
 } from '#source/school-label-price';
 import { wholeMeasures } from '#source/whole-measures';
 
-type Properties = { label: SchoolLabel };
+type Props = { label: SchoolLabel };
 
-const { label } = Astro.props as Properties;
+const { label } = Astro.props;
 const isStartingPrice = hasPricedChoice(label.options);
 const originalPrice = schoolLabelOriginalPrice(label);
 ---

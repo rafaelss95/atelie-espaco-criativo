@@ -10,10 +10,10 @@ import { copy } from '#source/copy';
 import { OverlayVariant } from '#source/overlay';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
-type Properties = { label: SchoolLabel };
+type Props = { label: SchoolLabel };
 
 const overlayId = 'label-picture';
-const { label } = Astro.props as Properties;
+const { label } = Astro.props;
 ---
 <button
   aria-description={copy.text.enlargePictureLabel}

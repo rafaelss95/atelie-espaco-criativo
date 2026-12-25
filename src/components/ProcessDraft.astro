@@ -2,9 +2,9 @@
 import PencilDrawing from '#components/PencilDrawing.astro';
 import { copy } from '#source/copy';
 
-type ProcessDraftProperties = { isWritten?: boolean };
+type Props = { isWritten?: boolean };
 
-const { isWritten = false } = Astro.props as ProcessDraftProperties;
+const { isWritten = false } = Astro.props;
 const lines = [
   { name: 'name', text: copy.text.processDraftName, viewBox: '0 0 140 36' },
   { name: 'class', text: copy.text.processDraftClass, viewBox: '0 0 140 24' },

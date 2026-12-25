@@ -3,9 +3,9 @@ import PencilDrawing from '#components/PencilDrawing.astro';
 import { copy } from '#source/copy';
 import { PictureLoadingSize } from '#source/picture-loading';
 
-type Properties = { size?: PictureLoadingSize };
+type Props = { size?: PictureLoadingSize };
 
-const { size = PictureLoadingSize.LARGE } = Astro.props as Properties;
+const { size = PictureLoadingSize.LARGE } = Astro.props;
 const isSmall = size === PictureLoadingSize.SMALL;
 ---
 <span

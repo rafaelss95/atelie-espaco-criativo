@@ -2,9 +2,9 @@
 import Price from '#components/Price.astro';
 import type { ChoiceDetails } from '#source/choice-details';
 
-type Properties = { details: ChoiceDetails };
+type Props = { details: ChoiceDetails };
 
-const { details } = Astro.props as Properties;
+const { details } = Astro.props;
 const { mark, measure, price, title, use } = details;
 ---
 <span class="choice-face" data-part="choice-face">

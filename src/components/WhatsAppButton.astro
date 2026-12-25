@@ -5,7 +5,7 @@ import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import type { ButtonSize } from '#source/button';
 import { ButtonKind } from '#source/button';
 
-type WhatsAppButtonProperties = {
+type Props = {
   href: string;
   label?: string;
   partId?: string;
@@ -13,13 +13,7 @@ type WhatsAppButtonProperties = {
   size?: ButtonSize;
 };
 
-const {
-  href,
-  label,
-  partId,
-  shouldShineOnArrival = false,
-  size,
-} = Astro.props as WhatsAppButtonProperties;
+const { href, label, partId, shouldShineOnArrival = false, size } = Astro.props;
 ---
 <Button
   dataKind={ButtonKind.WHATSAPP}

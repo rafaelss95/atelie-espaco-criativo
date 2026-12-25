@@ -2,12 +2,9 @@
 import { LabelStudentPlace } from '#source/label-student-place';
 import { SchoolChildName } from '#source/school-child-name';
 
-type LabelStudentMouthProperties = {
-  child: SchoolChildName;
-  place: LabelStudentPlace;
-};
+type Props = { child: SchoolChildName; place: LabelStudentPlace };
 
-const { child, place } = Astro.props as LabelStudentMouthProperties;
+const { child, place } = Astro.props;
 const { lips, tongue, viewBox } = {
   [SchoolChildName.BOY]: {
     lips: 'M6 15c15 3 34 0 49-10 4 22-6 39-22 41C17 47 7 35 6 15Z',
