@@ -1,20 +1,33 @@
 ---
-import PencilDrawing from '#components/PencilDrawing.astro';
+import { Picture } from 'astro:assets';
+import capybara from '#assets/blank-label-capybara.webp';
+import label from '#assets/blank-label.webp';
 import ProcessLabel from '#components/ProcessLabel.astro';
 import { copy } from '#source/copy';
 
 const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
 ---
 <div class="blank-label" data-part="blank-label">
-  <ProcessLabel sizes="(width > 45rem) 24rem, 12rem" />
+  <ProcessLabel picture={label} sizes="(width > 45rem) 24rem, 12rem" />
   <div class="blank-label-plate">
     {fields.map((field) => (
-      <span class="blank-label-field">{field}</span>
+      <span class="blank-label-field" data-part="blank-label-field">
+        {field}
+      </span>
     ))}
   </div>
-  <div class="blank-label-pencil" data-part="blank-label-pencil">
-    <PencilDrawing />
-  </div>
+  <Picture
+    alt=""
+    class="blank-label-capybara"
+    data-part="blank-label-capybara"
+    fallbackFormat="webp"
+    formats={['avif']}
+    loading="lazy"
+    quality={65}
+    sizes="(width > 45rem) 8.3rem, 4.15rem"
+    src={capybara}
+    widths={[68, 134, 202, 266, capybara.width]}
+  />
 </div>
 <style>
   .blank-label {
@@ -31,6 +44,22 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     }
   }
 
+  .blank-label-capybara {
+    display: block;
+    filter: var(--photo-filter);
+    height: auto;
+    left: 28%;
+    position: absolute;
+    top: 6%;
+    transform-origin: 25% 81%;
+    width: 34.5%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: blank-label-tap var(--duration-4500) ease-in-out infinite
+        var(--scene-state);
+    }
+  }
+
   .blank-label-field {
     align-items: end;
     display: flex;
@@ -44,36 +73,24 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     translate: 0 -1.2cqw;
   }
 
-  .blank-label-pencil {
-    left: 60%;
-    position: absolute;
-    top: 51%;
-    width: 7%;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: blank-label-tap var(--duration-4500) ease-in-out infinite
-        var(--scene-state);
-    }
-  }
-
   .blank-label-plate {
-    align-content: space-evenly;
+    align-content: space-around;
     background: var(--color-fixed-white);
     border: var(--plate-line) solid var(--label-tone-pink);
-    border-radius: 4cqw;
+    border-radius: 4.5cqw;
     color: var(--label-tone-ink);
     display: grid;
     filter: var(--photo-filter);
     font-family: var(--font-display);
-    font-size: 6.5cqw;
+    font-size: 7cqw;
     font-weight: var(--font-weight-display);
-    height: 47%;
-    left: 30%;
+    height: 35.5%;
+    left: 18.4%;
     line-height: var(--line-height-flat);
-    padding: 0 4cqw;
+    padding: 0 3.5cqw 0 5cqw;
     position: absolute;
-    top: 35%;
-    width: 66%;
+    top: 48.8%;
+    width: 77.4%;
   }
 
   @keyframes blank-label-tap {
@@ -81,12 +98,12 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     76%,
     88%,
     100% {
-      translate: 0;
+      rotate: 0deg;
     }
 
     82%,
     94% {
-      translate: 8% -18%;
+      rotate: -3deg;
     }
   }
 </style>

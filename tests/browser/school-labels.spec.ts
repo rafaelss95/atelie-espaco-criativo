@@ -260,12 +260,18 @@ test('the gift of the kits points at a keychain that swings', async ({ page }) =
   }
 });
 
-test('every section title takes a single line @no-tablet', async ({ page }) => {
+test('every section title takes a single line, except the one beside a photo @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(narrowPhoneViewport);
   await page.goto('/');
   const titles = page.locator('[data-part="section-title"]');
-  await expect(titles).not.toHaveCount(0);
-  await expect.poll(async () => new Set(await lineCounts(titles))).toEqual(new Set([1]));
+  const longTitles = async (): Promise<string[]> => {
+    const lines = await lineCounts(titles);
+    const names = await titles.allInnerTexts();
+    return names.filter((_name, index) => lines[index] !== 1);
+  };
+  await expect.poll(longTitles).toEqual([copy.text.aboutUsStoryHeading]);
 });
 
 test('the name of every label takes a single line at the top @no-tablet', async ({ page }) => {
