@@ -12,7 +12,7 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
       <span class="blank-label-field">{field}</span>
     ))}
   </div>
-  <div class="blank-label-pencil">
+  <div class="blank-label-pencil" data-part="blank-label-pencil">
     <PencilDrawing />
   </div>
 </div>
@@ -48,14 +48,7 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     left: 60%;
     position: absolute;
     top: 51%;
-
-    @media (--screen-from-45) {
-      width: 14%;
-    }
-
-    @media (--small-screen) {
-      width: 11%;
-    }
+    width: 7%;
 
     @media (prefers-reduced-motion: no-preference) {
       animation: blank-label-tap var(--duration-4500) ease-in-out infinite
@@ -93,7 +86,7 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
 
     82%,
     94% {
-      translate: 4% -9%;
+      translate: 8% -18%;
     }
   }
 </style>
