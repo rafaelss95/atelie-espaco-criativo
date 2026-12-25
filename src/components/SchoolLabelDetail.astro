@@ -79,13 +79,19 @@ const isSplit = isKit || isSheet;
     @media (--screen-from-60) {
       display: flex;
       flex-direction: column;
-      padding: var(--space-2) 0 var(--space-2) var(--space-2);
+      padding: var(--space-2) 0 0 var(--space-2);
     }
 
     @media (--screen-up-to-60) {
       --items-side-room: var(--space-14);
       grid-area: contents;
       padding: 0 var(--space-2);
+    }
+  }
+
+  .school-label-detail-contents:has(> .school-label-detail-gift) {
+    @media (--large-screen) {
+      --uses-height: 3.75rem;
     }
   }
 
@@ -130,6 +136,12 @@ const isSplit = isKit || isSheet;
         'summary' auto
         'contents' auto
         'form' auto / minmax(0, 1fr);
+    }
+  }
+
+  .school-label-detail-layout:not([data-split]) {
+    @media (--screen-from-60) {
+      --uses-height: 3.75rem;
     }
   }
 
