@@ -13,6 +13,7 @@
   --color-overlay-backdrop: var(--color-rose-620-alpha-42);
   --color-surface: var(--color-neutral-100);
   --color-surface-rose: var(--color-rose-170);
+  --color-surface-rose-strong: var(--color-rose-250);
   --color-text: var(--color-neutral-370);
   --color-text-accent-strong: var(--color-rose-530);
   --color-text-muted: var(--color-neutral-190);
@@ -164,6 +165,7 @@
   --color-overlay-backdrop: var(--color-neutral-440-alpha-50);
   --color-surface: var(--color-neutral-380);
   --color-surface-rose: var(--color-neutral-300);
+  --color-surface-rose-strong: var(--color-neutral-240);
   --color-text: var(--color-rose-190);
   --color-text-accent-strong: var(--color-rose-250);
   --color-text-muted: var(--color-neutral-150);
