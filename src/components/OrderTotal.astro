@@ -6,15 +6,21 @@ type Properties = { amount: string; originalAmount: string | null };
 
 const { amount, originalAmount } = Astro.props as Properties;
 ---
-<p class="order-total" data-part="order-total">
+<p
+  class="order-total"
+  data-part="order-total"
+  data-reduced={originalAmount == null ? undefined : ''}
+>
   <strong class="order-total-name">{copy.text.orderTotalLabel}</strong>{' '}
   <span class="order-total-note">{copy.text.orderTotalNote}</span>{' '}
-  <span class="order-total-price">
+  {originalAmount != null && (
+    <span class="order-total-reduction" data-part="order-total-reduction">
+      <FormerPrice amount={originalAmount} part="former-total" />
+    </span>
+  )}{' '}
+  <span class="order-total-final">
     {originalAmount != null && (
-      <span class="order-total-reduction" data-part="order-total-reduction">
-        <FormerPrice amount={originalAmount} part="former-total" />{' '}
-        {copy.text.priceForOnlyWords}
-      </span>
+      <span class="order-total-words">{copy.text.priceForOnlyWords}</span>
     )}{' '}
     <output
       class="order-total-amount"
@@ -28,12 +34,14 @@ const { amount, originalAmount } = Astro.props as Properties;
 <style>
   .order-total {
     align-content: center;
-    align-items: center;
+    align-items: var(--total-alignment, center);
     border-top: 0.0625rem solid var(--color-border);
     column-gap: var(--space-12);
     display: grid;
     flex-grow: 1;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template:
+      var(--total-areas, 'name final' auto 'note final' auto)
+      / minmax(0, 1fr) auto;
 
     @media (--screen-from-60) {
       padding: var(--space-8) var(--card-room);
@@ -51,27 +59,35 @@ const { amount, originalAmount } = Astro.props as Properties;
     line-height: var(--line-height-flat);
   }
 
+  .order-total-final {
+    align-items: baseline;
+    display: flex;
+    gap: var(--space-8);
+    grid-area: final;
+    justify-self: end;
+    white-space: nowrap;
+  }
+
   .order-total-name {
     font-weight: 800;
+    grid-area: name;
     line-height: var(--line-height-snug);
   }
 
   .order-total-note {
     color: var(--color-text-muted);
     font-size: var(--font-size-13);
+    grid-area: note;
     line-height: var(--line-height-snug);
   }
 
-  .order-total-price {
-    display: grid;
-    gap: var(--space-4);
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    justify-items: end;
-    white-space: nowrap;
+  .order-total-reduction {
+    grid-area: former;
+    justify-self: end;
   }
 
-  .order-total-reduction {
+  .order-total-reduction,
+  .order-total-words {
     color: var(--color-text-muted);
     font-size: var(--font-size-14);
     font-weight: 700;
@@ -79,6 +95,13 @@ const { amount, originalAmount } = Astro.props as Properties;
 
     @media (--medium-screen) {
       display: none;
+    }
+  }
+
+  .order-total[data-reduced] {
+    @media (--large-screen) {
+      --total-alignment: baseline;
+      --total-areas: 'name former' auto 'note final' auto;
     }
   }
 </style>
