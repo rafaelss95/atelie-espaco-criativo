@@ -17,6 +17,7 @@
 @custom-media --screen-up-to-20 (width <= 20rem);
 @custom-media --screen-up-to-60 (width <= 60rem);
 @custom-media --short-upright (width <= 25rem) and (height < 41rem) and (orientation: portrait), (width > 25rem) and (width <= 28rem) and (height < 44rem) and (orientation: portrait), (width > 28rem) and (width <= 60rem) and (height < 52rem) and (orientation: portrait);
+@custom-media --sideways-phone-or-tablet (width <= 60rem) and (orientation: landscape), (width > 45rem) and (width <= 60rem);
 @custom-media --small-screen (width <= 45rem);
 @custom-media --tall-upright (width <= 25rem) and (height >= 41rem) and (orientation: portrait), (width > 25rem) and (width <= 28rem) and (height >= 44rem) and (orientation: portrait), (width > 28rem) and (width <= 60rem) and (height >= 52rem) and (orientation: portrait);
 @custom-media --tall-wide (height >= 36rem) and (orientation: landscape), (height >= 36rem) and (width > 60rem);

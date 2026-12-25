@@ -11,6 +11,16 @@ export function contrastOf(one: string, other: string): number {
   return (Math.max(...lights) + GLARE) / (Math.min(...lights) + GLARE);
 }
 
+export function partsThatEaseColor(root: Locator): Promise<string[]> {
+  return root.evaluate((element) =>
+    [element, ...element.querySelectorAll('*')].flatMap((part) => {
+      const { transitionDuration, transitionProperty } = getComputedStyle(part);
+      const easesColor = transitionDuration !== '0s' && /all|color/u.test(transitionProperty);
+      return easesColor ? [part.id] : [];
+    }),
+  );
+}
+
 export function styleOf(locator: Locator, property: string): Promise<string> {
   return locator.evaluate(
     (element, name) => getComputedStyle(element).getPropertyValue(name),

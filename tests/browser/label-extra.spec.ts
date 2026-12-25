@@ -11,7 +11,7 @@ import {
 } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxesOf, boxOf, centerOf, cursorAt, overlaps } from '#tests/browser/helpers/boxes';
-import { contrastOf, styleOf } from '#tests/browser/helpers/colors';
+import { contrastOf, partsThatEaseColor, styleOf } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
 import { orderMessage } from '#tests/browser/helpers/order-message';
 import { saveTheme, ThemeName, tokenColor } from '#tests/browser/helpers/themes';
@@ -84,11 +84,17 @@ test('the total goes back when the extra leaves', async ({ page }) => {
   await expect.poll(() => orderMessage(page)).not.toContain(EXTRA_LINE);
 });
 
-test('the colors of the extra change at once, so its price never fades away', async ({ page }) => {
+test('a tap changes the colors of the extra at once, so no text fades @touch', async ({ page }) => {
   await page.goto(STICKER_PATH);
   await extraOf(page).check();
   const moving = await movingProperties(page.locator('[data-part="label-extra"]'));
   expect(moving.filter((property) => property.includes('color'))).toEqual([]);
+});
+
+test('only the price of the extra eases its color under the mouse @mouse', async ({ page }) => {
+  await page.goto(STICKER_PATH);
+  const card = page.locator('[data-part="label-extra"]');
+  expect(await partsThatEaseColor(card)).toEqual(['label-extra-price']);
 });
 
 test('a tap leaves no film of the browser over the extra', async ({ page }) => {
