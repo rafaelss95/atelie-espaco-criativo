@@ -200,16 +200,16 @@ for (const viewport of [phoneViewport, narrowPhoneViewport]) {
 }
 
 for (const viewport of [tabletViewport, phoneViewport]) {
-  test(`the extra opens the card of the total at ${String(viewport.width)} pixels @no-tablet`, async ({
+  test(`the extra crosses the card of the item above the total at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
-    const extra = await boxOf(await openExtra(page, viewport));
-    const data = await boxOf(page.locator('[data-part="label-form-start"]'));
-    const end = await boxOf(page.locator('[data-part="label-form-end"]'));
+    const extra = await openExtra(page, viewport);
+    const band = await boxOf(extra);
+    const card = await boxOf(page.locator('[data-part="label-card"]'));
     const total = await boxOf(page.locator('[data-part="order-total"]'));
-    expect(end.y).toBeGreaterThan(data.y + data.height);
-    expect([extra.x, extra.y, extra.width]).toEqual([end.x, end.y, end.width]);
-    expect(total.y).toBeCloseTo(extra.y + extra.height, 0);
+    expect([band.x, band.width]).toEqual([card.x, card.width]);
+    expect(total.y).toBeCloseTo(band.y + band.height, 0);
+    await expect(extra).toHaveCSS('border-radius', '0px');
   });
 }
 
