@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { CookieChoice } from '#source/cookie-choice';
-import { PRIVACY_PATH } from '#source/privacy-topics';
+import { PRIVACY_PATH } from '#source/privacy-path';
 import { visitorOptions, watchMetrics } from '#tests/browser/helpers/metrics-visit';
 
 test.use(visitorOptions);
