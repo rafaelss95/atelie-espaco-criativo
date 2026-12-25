@@ -22,7 +22,9 @@ const title = labelSizeTitle(size.mark, size.measure);
   data-tooltip={copy.text.enlargePictureLabel}
   type="button"
 >
-  <ZoomIcon />
+  <span class="enlarge-label-size-mark">
+    <ZoomIcon />
+  </span>
 </button>
 <Overlay id={overlayId} isPicture title={title}>
   <div class="enlarge-label-size-frame" data-part="picture-frame">
@@ -42,24 +44,19 @@ const title = labelSizeTitle(size.mark, size.measure);
 </Overlay>
 <style>
   .enlarge-label-size {
-    --icon-room: 62%;
     -webkit-tap-highlight-color: transparent;
-    align-items: center;
-    background: var(--enlarge-background, var(--color-surface));
-    border: 0.0625rem solid var(--color-border);
+    background: none;
+    border: 0;
     border-radius: 50%;
-    box-shadow: var(--shadow-small);
     color: var(--color-accent);
     cursor: zoom-in;
-    display: flex;
+    display: grid;
     flex: none;
-    height: var(--enlarge-size, 2rem);
-    justify-content: center;
+    height: 2.75rem;
+    margin: calc((var(--enlarge-size) - 2.75rem) / 2);
     padding: 0;
-    transition:
-      background-color var(--duration-250) ease,
-      opacity var(--duration-250) ease;
-    width: var(--enlarge-size, 2rem);
+    place-items: center;
+    width: 2.75rem;
   }
 
   .enlarge-label-size-frame {
@@ -69,6 +66,22 @@ const title = labelSizeTitle(size.mark, size.measure);
     @media (--beyond-upright-phone) {
       aspect-ratio: 1548 / 603;
     }
+  }
+
+  .enlarge-label-size-mark {
+    --icon-room: 62%;
+    background: var(--enlarge-background, var(--color-surface));
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 50%;
+    box-shadow: var(--shadow-small);
+    display: grid;
+    height: var(--enlarge-size);
+    opacity: var(--enlarge-opacity, 1);
+    place-items: center;
+    transition:
+      background-color var(--duration-250) ease,
+      opacity var(--duration-250) ease;
+    width: var(--enlarge-size);
   }
 
   .enlarge-label-size-supplies {
@@ -97,7 +110,7 @@ const title = labelSizeTitle(size.mark, size.measure);
   }
 
   .enlarge-label-size:active {
-    opacity: 0.7;
+    --enlarge-opacity: 0.7;
   }
 
   .enlarge-label-size:hover {
