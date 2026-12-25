@@ -40,8 +40,8 @@ export async function watchMetrics(
           event.preventDefault();
         }
       });
-      Navigator.prototype.sendBeacon = (address, data = null) => {
-        (async () => {
+      Navigator.prototype.sendBeacon = (address, data = null): boolean => {
+        (async (): Promise<void> => {
           const body = await new Response(data).arrayBuffer();
           await fetch(address, { body, method: 'POST', mode: 'no-cors' });
         })().catch(reportError);

@@ -106,7 +106,7 @@ test('the words about a label end at the right of its name on a wide screen @no-
     await page.goto(path);
     const summary = summaryOf(page);
     const text = summary.getByText(words);
-    await expect(text).toHaveCSS('text-align', 'right');
+    await expect(text).toHaveCSS('text-align', 'end');
     const card = await boxOf(summary);
     const name = await boxOf(summary.locator('[data-part="label-title"]'));
     const box = await boxOf(text);

@@ -56,7 +56,7 @@ export default defineConfig({
       postcss: {
         plugins: [
           {
-            Once(root, { AtRule }) {
+            Once(root, { AtRule }): void {
               for (const { groups } of SCREENS.matchAll(CUSTOM_MEDIA_PATTERN)) {
                 root.prepend(new AtRule({ name: 'custom-media', params: groups?.params ?? '' }));
               }
