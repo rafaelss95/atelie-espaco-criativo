@@ -14,6 +14,9 @@ export function startCapybara(page: Page): void {
   }
   const figure = new CapybaraFigure(capybara);
   const pictures = [...capybara.querySelectorAll('img')];
+  const arrival = Promise.allSettled(pictures.map((picture) => picture.decode()));
+  capybara.toggleAttribute('data-waiting', true);
+  void arrival.then(() => capybara.toggleAttribute('data-waiting', false));
   whileMotionIsWelcome(page, (signal) => {
     const names = findParts('written-name', HTMLElement, stage).map(
       (root) => new NameLine({ capybara, root, stage }),
@@ -46,7 +49,7 @@ export function startCapybara(page: Page): void {
           }
         });
         void whileSceneLasts(visit, async () => {
-          await Promise.allSettled(pictures.map((picture) => picture.decode()));
+          await arrival;
           await new CapybaraWriter(figure, first, visit).writeOften(names);
         });
       },
