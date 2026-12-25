@@ -27,7 +27,7 @@ const Tag = isLink ? 'a' : 'button';
   aria-controls={ariaControls}
   aria-expanded={ariaExpanded}
   aria-label={ariaLabel}
-  class="header-icon-button lift"
+  class="header-icon-button lift round-button"
   data-part={dataPart}
   data-tone={tone}
   data-tooltip={tooltip}
@@ -40,23 +40,8 @@ const Tag = isLink ? 'a' : 'button';
 </Tag>
 <style>
   .header-icon-button {
-    align-items: center;
-    background: transparent;
-    border: 0;
-    border-radius: 50%;
-    flex: none;
-    height: calc(2.75 * var(--header-unit));
-    justify-content: center;
-    padding: 0;
-    position: relative;
-
-    @media (--screen-from-20) {
-      width: calc(2.75 * var(--header-unit));
-    }
-
-    @media (--screen-up-to-20) {
-      width: calc(2.5 * var(--header-unit));
-    }
+    height: var(--header-button-height);
+    width: var(--header-button-width);
   }
 
   .header-icon-button:focus-visible {
@@ -79,10 +64,6 @@ const Tag = isLink ? 'a' : 'button';
     }
   }
 
-  .header-icon-button:not([data-tone='menu']) {
-    display: inline-flex;
-  }
-
   .header-icon-button[aria-expanded='false'] {
     --menu-line-shift: 0rem;
     --menu-line-turn: 0deg;
@@ -103,11 +84,7 @@ const Tag = isLink ? 'a' : 'button';
     color: var(--color-accent);
 
     @media (--large-screen) {
-      display: none;
-    }
-
-    @media (--medium-screen) {
-      display: inline-flex;
+      --round-button-display: none;
     }
   }
 

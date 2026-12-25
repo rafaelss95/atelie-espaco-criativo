@@ -81,13 +81,13 @@ test('the bubbles appear again each time the visitor comes back to the children 
   const children = page.locator('[data-part="faq-children"]');
   const bubbles = page.locator('[data-part="faq-bubble"]');
   await children.scrollIntoViewIfNeeded();
-  await expect.poll(() => arrivalsOf(bubbles.last())).toEqual(['faq-children-speak finished']);
+  await expect.poll(() => arrivalsOf(bubbles.last())).toEqual(['speak finished']);
   const firstStart = await startOf(bubbles.last());
   await page.locator('[data-part="hero-stage"]').scrollIntoViewIfNeeded();
   await expect(bubbles.first()).toHaveCSS('opacity', '0');
   await expect(bubbles.last()).toHaveCSS('opacity', '0');
   await children.scrollIntoViewIfNeeded();
-  await expect.poll(() => arrivalsOf(bubbles.last())).toEqual(['faq-children-speak finished']);
+  await expect.poll(() => arrivalsOf(bubbles.last())).toEqual(['speak finished']);
   expect(await startOf(bubbles.last())).toBeGreaterThan(firstStart);
   await expect(bubbles.first()).toHaveCSS('opacity', '1');
 });
@@ -193,7 +193,7 @@ async function openAnswer(page: Page): Promise<OpenAnswer> {
   const item = page.locator('[data-part="faq-item"]').nth(1);
   const bubble = item.locator('[data-part="faq-answer-bubble"]');
   await item.locator('summary').click();
-  await expect.poll(() => arrivalsOf(bubble)).toEqual(['faq-answer-speak finished']);
+  await expect.poll(() => arrivalsOf(bubble)).toEqual(['speak finished']);
   return { bubble, item };
 }
 

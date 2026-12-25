@@ -3,7 +3,7 @@ type Props = { mark: string };
 
 const { mark } = Astro.props;
 ---
-<span class="label-mark" data-mark={mark}>
+<span class="label-mark lettering" data-mark={mark}>
   {mark}
 </span>
 <style>
@@ -16,9 +16,7 @@ const { mark } = Astro.props;
     color: var(--label-mark-ink);
     display: flex;
     flex: none;
-    font-family: var(--font-display);
     font-size: var(--label-mark-font-size, var(--font-size-16));
-    font-weight: var(--font-weight-display);
     height: var(--label-mark-size, 2rem);
     justify-content: center;
     line-height: var(--line-height-flat);

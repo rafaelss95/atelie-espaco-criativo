@@ -9,7 +9,7 @@
   --color-control-border: var(--color-rose-300);
   --color-control-placeholder: var(--color-neutral-180);
   --color-control-text: var(--color-neutral-370);
-  --color-heading: #16245c;
+  --color-heading: var(--color-navy-400);
   --color-overlay-backdrop: var(--color-rose-620-alpha-42);
   --color-surface: var(--color-neutral-100);
   --color-surface-rose: var(--color-rose-170);
@@ -20,15 +20,10 @@
   --color-whatsapp-icon: var(--color-mint-210);
   --cutout-filter: none;
   --desk-dimmer: transparent;
-  --faq-item-background: var(--color-fixed-white);
   --faq-item-hover-background: var(--color-surface-rose);
   --faq-item-open-background: var(--color-rose-220);
-  --faq-item-open-border: var(--color-rose-500);
-  --feedback-card-background: var(--color-fixed-white);
   --feedback-stars-color: var(--color-gold-350);
   --heart-color: var(--color-rose-500);
-  --hero-seal: #16245c;
-  --hero-seal-ink: var(--color-neutral-100);
   --label-tone-green: #7ed957;
   --label-tone-pink: #ff6fae;
   --label-tone-pink-ink: #6b0a3a;
@@ -41,10 +36,10 @@
   --photo-filter: none;
   --pill-background: var(--color-fixed-white);
   --pill-border: var(--color-border);
-  --pill-color: var(--color-accent);
   --plain-card-background: var(--color-rose-220);
   --plain-card-border: var(--color-rose-300);
   --price-strike: #f29cc0;
+  --seal-ink: var(--color-neutral-100);
   --shadow-large: 0 1.75rem 3.75rem rgb(214 77 121 / 18%);
   --shadow-medium: 0 1.25rem 2.875rem rgb(71 37 49 / 12%);
   --shadow-small: 0 0.625rem 1.5rem rgb(71 37 49 / 6%);
@@ -57,6 +52,7 @@
 }
 
 :root {
+  --boy-ratio: 185 / 402;
   --color-fixed-white: var(--color-neutral-100);
   --color-gold-200: #ffdd94;
   --color-gold-240: #efd089;
@@ -65,6 +61,7 @@
   --color-mint-200-alpha-30: rgb(27 115 72 / 30%);
   --color-mint-210: #11753a;
   --color-mint-220: #0d5f2e;
+  --color-navy-400: #16245c;
   --color-neutral-100: #fff;
   --color-neutral-100-alpha-35: rgb(255 255 255 / 35%);
   --color-neutral-120: #fffaf5;
@@ -107,9 +104,9 @@
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --field-surface: var(--color-background);
   --float-lift: 0rem;
   --footer-room: 0rem;
+  --girl-ratio: 238 / 403;
   --label-columns: minmax(0, 1fr);
   --label-copy-position: end;
   --label-description-display: none;
@@ -120,10 +117,13 @@
   --label-student-lips: #7d1f33;
   --label-student-outline: #1b1310;
   --label-student-tongue: #f4738a;
-  --label-tone-ink: #16245c;
+  --label-tone-ink: var(--color-navy-400);
   --lift-distance: -0.1875rem;
+  --line-focus: 0.1875rem solid var(--color-accent);
+  --line-thin: 0.0625rem solid var(--color-border);
   --main-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2), env(safe-area-inset-left), env(safe-area-inset-right));
   --main-lift: 0rem;
+  --opacity-pressed: 0.7;
   --page-gutter: max(1.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
   --page-width: 72rem;
   --paper-grid: linear-gradient(var(--paper-line) 0.09375rem, transparent 0.09375rem) 0 0 / 2.75rem 2.75rem, linear-gradient(90deg, var(--paper-line) 0.09375rem, transparent 0.09375rem) 0 0 / 2.75rem 2.75rem, var(--color-background);
@@ -133,12 +133,14 @@
   --scene-state: running;
   --scroll-tail-adjust: 0rem;
   --section-space: var(--space-48);
+  --shadow-paper: 0 0.25rem 0.5625rem var(--color-neutral-440-alpha-32);
   --title-letter-blue: #7cc8de;
   --title-letter-green: #089161;
   --title-letter-orange: #fb6722;
   --title-letter-pink: #fa69a2;
   --title-letter-purple: #c998cc;
   --title-letter-yellow: #fcc40a;
+  --touch-size: 2.75rem;
 
   @media (--large-screen) {
     --header-height: 4.25rem;
@@ -165,7 +167,7 @@
   --color-control-border: var(--color-neutral-200);
   --color-control-placeholder: var(--color-rose-380);
   --color-control-text: var(--color-rose-120);
-  --color-heading: #fff;
+  --color-heading: var(--color-fixed-white);
   --color-overlay-backdrop: var(--color-neutral-440-alpha-50);
   --color-surface: var(--color-neutral-380);
   --color-surface-rose: var(--color-neutral-300);
@@ -176,15 +178,10 @@
   --color-whatsapp-icon: var(--color-mint-150);
   --cutout-filter: brightness(0.9);
   --desk-dimmer: rgb(0 0 0 / 20%);
-  --faq-item-background: var(--color-surface);
   --faq-item-hover-background: var(--color-neutral-240);
   --faq-item-open-background: var(--color-neutral-300);
-  --faq-item-open-border: var(--color-rose-370);
-  --feedback-card-background: var(--color-surface);
   --feedback-stars-color: #ffab00;
   --heart-color: #ff5c9e;
-  --hero-seal: #fff;
-  --hero-seal-ink: #16245c;
   --label-tone-green: #71c34e;
   --label-tone-pink: #e8649d;
   --label-tone-pink-ink: #54082d;
@@ -197,10 +194,10 @@
   --photo-filter: brightness(0.8) saturate(0.92);
   --pill-background: var(--color-surface-rose);
   --pill-border: var(--color-border-accent-soft);
-  --pill-color: var(--color-rose-370);
   --plain-card-background: var(--color-surface);
   --plain-card-border: var(--color-surface);
   --price-strike: #a8577a;
+  --seal-ink: var(--color-navy-400);
   --shadow-large: 0 1.75rem 3.75rem var(--color-neutral-440-alpha-50);
   --shadow-medium: 0 1.25rem 2.875rem var(--color-neutral-440-alpha-42);
   --shadow-small: 0 0.625rem 1.5rem var(--color-neutral-440-alpha-32);

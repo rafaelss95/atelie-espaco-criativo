@@ -23,7 +23,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
       <button
         aria-checked="false"
         aria-label={copy.text.switchToDarkModeLabel}
-        class="header-theme lift"
+        class="header-theme lift round-button"
         data-dark-label={copy.text.switchToDarkModeLabel}
         data-light-label={copy.text.switchToLightModeLabel}
         data-part="theme-toggle"
@@ -72,7 +72,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 <style>
   .header {
     background: var(--color-surface);
-    border-bottom: 0.0625rem solid var(--color-border);
+    border-bottom: var(--line-thin);
     container-type: inline-size;
     left: 0;
     padding: 0 var(--main-gutter);
@@ -103,6 +103,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   }
 
   .header-content {
+    --header-button-height: calc(2.75 * var(--header-unit));
     --header-unit: min(1rem, 6.75cqw);
     --icon-room: calc(1.25 * var(--header-unit));
     align-items: center;
@@ -130,6 +131,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     }
 
     @media (--screen-from-20) {
+      --header-button-width: calc(2.75 * var(--header-unit));
       --header-icon-room: min(
         var(--space-12),
         var(--main-gutter) - env(safe-area-inset-right)
@@ -137,6 +139,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     }
 
     @media (--screen-up-to-20) {
+      --header-button-width: calc(2.5 * var(--header-unit));
       --header-icon-room: calc(0.625 * var(--header-unit));
     }
   }
@@ -174,24 +177,8 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
   }
 
   .header-theme {
-    align-items: center;
-    background: transparent;
-    border: 0;
-    border-radius: 50%;
-    display: inline-flex;
-    flex: none;
-    height: calc(2.75 * var(--header-unit));
-    justify-content: center;
-    padding: 0;
-    position: relative;
-
-    @media (--screen-from-20) {
-      width: calc(2.75 * var(--header-unit));
-    }
-
-    @media (--screen-up-to-20) {
-      width: calc(2.5 * var(--header-unit));
-    }
+    height: var(--header-button-height);
+    width: var(--header-button-width);
   }
 
   .header-theme-icons {

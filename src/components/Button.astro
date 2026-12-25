@@ -66,7 +66,7 @@ const Tag = isLink ? 'a' : 'button';
     background: var(--button-background, transparent);
     border-color: currentcolor;
     color: var(--color-accent);
-    min-height: 2.75rem;
+    min-height: var(--touch-size);
   }
 
   .button[data-kind='outline']:hover {
@@ -82,7 +82,7 @@ const Tag = isLink ? 'a' : 'button';
   .button[data-kind='primary'] {
     background: var(--button-background, var(--color-accent));
     color: var(--color-surface);
-    min-height: 2.75rem;
+    min-height: var(--touch-size);
   }
 
   .button[data-kind='primary']:hover {
@@ -103,7 +103,7 @@ const Tag = isLink ? 'a' : 'button';
 
   .button[data-size='compact'] {
     --button-room: 0rem;
-    min-height: 2.75rem;
+    min-height: var(--touch-size);
     text-align: center;
 
     @media (--screen-from-45) {
