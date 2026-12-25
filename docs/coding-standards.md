@@ -44,6 +44,8 @@ Controls that expose a tooltip use `pointer-events: none` on the tooltip layer. 
 
 A button that places an order shines when it reaches the screen, on the home page and at the end of the order of an item. The bar at the foot of a phone and the other buttons shine only under the mouse. Nothing shines with reduced motion.
 
+On a phone, a card that ends with a button that places an order has that button as its foot, from edge to edge.
+
 An FAQ item reacts to hover and keyboard focus.
 
 On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, Instagram, and WhatsApp sit on the right in that order, centered vertically. Those controls stay visible, do not wrap, and do not overlap.
