@@ -18,7 +18,7 @@ export const shop = {
     workdays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
   },
   createdAt: '2022-01-01',
-  email: 'milenefontes2001@icloud.com',
+  email: 'contato@atelieespacocriativo.com.br',
   instagram: 'atelieespacocriativo__',
   name: 'Ateliê Espaço Criativo',
   ownerBirthDate: '2001-02-04',

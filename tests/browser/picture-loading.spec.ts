@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
-import { holdPictures } from '#tests/browser/helpers/hold-pictures';
+import { holdPictures, isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
 import { phoneViewport } from '#tests/browser/helpers/viewports';
 
 const COPIES_WITH_THE_KIT = 3;
@@ -56,7 +56,7 @@ test('a photo covers the pencil before the scripts of the page arrive', async ({
   await page.goto('/catalogo/kit-basico', { waitUntil: 'commit' });
   const frame = page.locator('[data-part="label-picture"]');
   const photo = frame.locator('[data-part="school-label-picture"]').first();
-  await expect.poll(() => photo.evaluate(isDrawn)).toBe(true);
+  await expect.poll(() => isPictureDrawn(photo)).toBe(true);
   await expect(loadingOf(frame)).toHaveCSS('opacity', '1');
   await photo.click({ trial: true });
 });
@@ -95,10 +95,6 @@ test('the name of a card says nothing about the photo that loads', async ({ page
 
 async function holdScripts(page: Page): Promise<void> {
   await page.route(/\.js$/u, () => Promise.resolve());
-}
-
-function isDrawn(photo: HTMLImageElement | SVGElement): boolean {
-  return photo instanceof HTMLImageElement && photo.complete && photo.naturalWidth > 0;
 }
 
 function loadingOf(picture: Locator): Locator {

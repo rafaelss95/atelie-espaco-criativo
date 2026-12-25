@@ -1,17 +1,10 @@
 ---
 import { Picture } from 'astro:assets';
-import largeSupplies from '#assets/supplies/large.webp';
-import mediumSupplies from '#assets/supplies/medium.webp';
-import smallSupplies from '#assets/supplies/small.webp';
+import EnlargeLabelSize from '#components/EnlargeLabelSize.astro';
 import LabelMark from '#components/LabelMark.astro';
+import LabelSupplies from '#components/LabelSupplies.astro';
 import { labelSizes } from '#source/label-sizes';
 
-const suppliesByName = {
-  large: largeSupplies,
-  medium: mediumSupplies,
-  small: smallSupplies,
-};
-const supplyPositions = ['start', 'middle', 'end'];
 const stickerSizeByName = {
   large: 'min(46vw, 17.25rem)',
   medium: 'min(29vw, 10.875rem)',
@@ -46,31 +39,27 @@ const stickerSizeByName = {
       ))}
     </div>
     <ul class="label-sizes-list">
-      {labelSizes.map(({ mark, measure, name, use }) => (
-        <li class="label-sizes-item">
-          <p class="label-sizes-text">
-            <strong class="label-sizes-measure" data-part="label-size-measure">
-              <LabelMark mark={mark} />
-              {measure}
-            </strong>
-            <span data-part="label-size-use">{use}</span>
-          </p>
-          <div class="label-sizes-supplies">
-            {supplyPositions.map((position) => (
-              <Picture
-                alt=""
-                class="label-sizes-supply"
-                data-part="label-size-supply"
-                data-position={position}
-                fallbackFormat="webp"
-                formats={['avif']}
-                loading="lazy"
-                quality={60}
-                sizes="min(58.5vw, 20.625rem)"
-                src={suppliesByName[name]}
-                widths={[330, 690, 774]}
-              />
-            ))}
+      {labelSizes.map((size) => (
+        <li class="label-sizes-item" data-part="label-size">
+          <div class="label-sizes-text">
+            <div class="label-sizes-top">
+              <strong
+                class="label-sizes-measure"
+                data-part="label-size-measure"
+              >
+                <LabelMark mark={size.mark} />
+                {size.measure}
+              </strong>
+              <EnlargeLabelSize size={size} />
+            </div>
+            <p data-part="label-size-use">{size.use}</p>
+          </div>
+          <div class="label-sizes-supplies" data-part="label-size-supplies">
+            <LabelSupplies
+              name={size.name}
+              sizes="min(58.5vw, 20.625rem)"
+              widths={[330, 690, 774]}
+            />
           </div>
         </li>
       ))}
@@ -94,6 +83,19 @@ const stickerSizeByName = {
     gap: min(1.4cqw, 1rem);
     grid-template-columns: minmax(var(--label-use-width), 12rem) auto;
     justify-content: center;
+    position: relative;
+  }
+
+  .label-sizes-item:active {
+    @media (hover: none) and (prefers-reduced-motion: no-preference) {
+      --supply-scale: 1.06;
+    }
+  }
+
+  .label-sizes-item:hover {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      --supply-scale: 1.06;
+    }
   }
 
   .label-sizes-layout {
@@ -174,28 +176,20 @@ const stickerSizeByName = {
     gap: min(1.4cqw, 1rem);
     grid-template-columns: repeat(3, calc(0.805 * var(--supply-height)));
     justify-items: center;
-  }
-
-  .label-sizes-supply {
-    aspect-ratio: 516 / 603;
-    display: block;
-    filter: var(--cutout-filter);
-    height: var(--supply-height);
-    object-fit: cover;
-    width: auto;
-  }
-
-  .label-sizes-supply[data-position='end'] {
-    object-position: right;
-  }
-
-  .label-sizes-supply[data-position='start'] {
-    object-position: left;
+    pointer-events: none;
   }
 
   .label-sizes-text {
     display: grid;
     gap: var(--space-8);
+    grid-template-columns: minmax(0, 1fr);
     max-width: var(--label-use-width);
+  }
+
+  .label-sizes-top {
+    --enlarge-size: clamp(1.5rem, var(--label-use-width) - 6.625rem, 2rem);
+    align-items: center;
+    display: flex;
+    gap: var(--space-4);
   }
 </style>
