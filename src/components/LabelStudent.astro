@@ -1,20 +1,33 @@
 ---
 import LabelStudentHead from '#components/LabelStudentHead.astro';
 import LabelStudentLayer from '#components/LabelStudentLayer.astro';
+import { LabelStudentPlace } from '#source/label-student-place';
 import { SchoolChildName } from '#source/school-child-name';
 
-type LabelStudentProperties = { child: SchoolChildName };
+type LabelStudentProperties = {
+  child: SchoolChildName;
+  place: LabelStudentPlace;
+};
 
-const { child } = Astro.props as LabelStudentProperties;
+const { child, place } = Astro.props as LabelStudentProperties;
 const { backLayers, frontLayer } = {
   [SchoolChildName.BOY]: { backLayers: [], frontLayer: 'head' },
   [SchoolChildName.GIRL]: { backLayers: ['head'], frontLayer: 'face' },
 }[child];
+const drawings = {
+  [LabelStudentPlace.HOME]: [false],
+  [LabelStudentPlace.ORDER]: [true, false],
+}[place];
 ---
-<span class="label-student" data-child={child} data-part="school-child">
+<span
+  class="label-student"
+  data-child={child}
+  data-part="school-child"
+  data-place={place}
+>
   <span class="label-student-pose" data-pose="jump">
     <span class="label-student-pose" data-pose="figure">
-      {[true, false].map((isOutline) => (
+      {drawings.map((isOutline) => (
         <span
           class="label-student-drawing"
           data-outline={isOutline ? '' : undefined}
@@ -22,22 +35,30 @@ const { backLayers, frontLayer } = {
           {backLayers.map((layer) => (
             <LabelStudentHead
               child={child}
-              hasEyes={false}
+              hasFace={false}
               isOutline={isOutline}
               layer={layer}
+              place={place}
             />
           ))}
-          <LabelStudentLayer child={child} isOutline={isOutline} layer="body" />
+          <LabelStudentLayer
+            child={child}
+            isOutline={isOutline}
+            layer="body"
+            place={place}
+          />
           <LabelStudentHead
             child={child}
-            hasEyes={!isOutline}
+            hasFace={!isOutline}
             isOutline={isOutline}
             layer={frontLayer}
+            place={place}
           />
           <LabelStudentLayer
             child={child}
             isOutline={isOutline}
             layer="arm"
+            place={place}
             pose="arm"
           />
         </span>
@@ -47,17 +68,8 @@ const { backLayers, frontLayer } = {
 </span>
 <style>
   .label-student {
-    bottom: -2.4%;
     position: absolute;
     transform-origin: 50% 100%;
-
-    @media (--screen-from-45) {
-      width: calc(26% * var(--child-size));
-    }
-
-    @media (--small-screen) {
-      width: calc(28.4% * var(--child-size));
-    }
 
     @media (prefers-reduced-motion: no-preference) {
       transform: rotate(calc(var(--child-side) * var(--extra-child-lean, 0deg)))
@@ -90,6 +102,13 @@ const { backLayers, frontLayer } = {
     --child-side: 1;
     --child-size: 0.92;
     aspect-ratio: 961 / 1383;
+  }
+
+  .label-student[data-child='boy'][data-place='home'] {
+    left: 0.4%;
+  }
+
+  .label-student[data-child='boy'][data-place='order'] {
     left: 49.4%;
   }
 
@@ -97,6 +116,30 @@ const { backLayers, frontLayer } = {
     --child-side: -1;
     --child-size: 0.99;
     aspect-ratio: 908 / 1230;
+  }
+
+  .label-student[data-child='girl'][data-place='home'] {
+    right: 0.9%;
+  }
+
+  .label-student[data-child='girl'][data-place='order'] {
     right: 48.4%;
+  }
+
+  .label-student[data-place='home'] {
+    bottom: -0.4%;
+    width: 47.1%;
+  }
+
+  .label-student[data-place='order'] {
+    bottom: -2.4%;
+
+    @media (--screen-from-45) {
+      width: calc(26% * var(--child-size));
+    }
+
+    @media (--small-screen) {
+      width: calc(28.4% * var(--child-size));
+    }
   }
 </style>

@@ -74,6 +74,12 @@ The picture and the order of an item share one card on every screen, with a line
 
 On a wide screen the page of a kit or of a sheet shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The choices stand beside the fields and the extra stands beside the total, which is the only place with the price. On a narrower screen the order is one column and the price stays beside the name, because the total comes far below.
 
+The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
+
+On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
+
+The faces of the children on the labels have no mouth. The smile is a picture of its own in `src/assets/label-students/smiles`, and it hides while the child talks, so a new face comes with a new smile.
+
 The parts of the extra that move under a finger keep a layer of their own at rest, with `will-change`. Safari repaints the whole card when a layer is born or dies at the tap, and the card flickers.
 
 On the home page, the words that say what a label is for take two lines on every screen.

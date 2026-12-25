@@ -2,7 +2,7 @@ import type { SchoolChild } from '#scripts/child';
 import type { Range } from '#scripts/child-poses';
 import type { SceneManner } from '#scripts/child-scene';
 import type { Page } from '#scripts/state';
-import { playScene, whileMotionIsWelcome } from '#scripts/child-scene';
+import { playScene, whileMotionIsWelcome, whileSceneLasts } from '#scripts/child-scene';
 import { findPart } from '#scripts/elements';
 import { cheer, studentGestures } from '#scripts/label-student-gestures';
 
@@ -33,7 +33,7 @@ export function startLabelStudents(page: Page): void {
       ({ target }) => {
         if (target instanceof HTMLInputElement && target.checked) {
           for (const child of children) {
-            void cheerInTurn(child, signal);
+            void whileSceneLasts(signal, () => cheerInTurn(child));
           }
         }
       },
@@ -42,13 +42,7 @@ export function startLabelStudents(page: Page): void {
   });
 }
 
-async function cheerInTurn(child: SchoolChild, signal: AbortSignal): Promise<void> {
-  try {
-    await child.rest(child.toward > 0 ? cheerPauses.left : cheerPauses.right);
-    await cheer(child);
-  } catch (error) {
-    if (!signal.aborted) {
-      throw error;
-    }
-  }
+async function cheerInTurn(child: SchoolChild): Promise<void> {
+  await child.rest(child.toward > 0 ? cheerPauses.left : cheerPauses.right);
+  await cheer(child);
 }

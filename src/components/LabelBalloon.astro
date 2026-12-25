@@ -1,0 +1,83 @@
+---
+import type { SchoolChildName } from '#source/school-child-name';
+
+type LabelBalloonProperties = { child: SchoolChildName; words: string };
+
+const { child, words } = Astro.props as LabelBalloonProperties;
+---
+<p class="label-balloon" data-child={child} data-part="label-balloon">
+  {words}
+  <svg aria-hidden="true" class="label-balloon-tail" viewBox="0 0 24 19">
+    <path d="M2 1.5 10 17 22 1.5" />
+  </svg>
+</p>
+<style>
+  .label-balloon {
+    align-self: end;
+    background: var(--color-fixed-white);
+    border: 0.1875rem solid var(--balloon-color);
+    border-radius: var(--radius-18);
+    color: var(--label-tone-ink);
+    font-family: var(--font-display);
+    font-size: min(var(--font-size-17), 4.1vw);
+    font-weight: var(--font-weight-display);
+    line-height: var(--line-height-snug);
+    padding: var(--space-8) var(--space-10);
+    position: relative;
+    transform-origin: var(--balloon-tail) 115%;
+    white-space: pre;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, scale;
+    }
+  }
+
+  .label-balloon-tail {
+    bottom: -1.0625rem;
+    fill: var(--color-fixed-white);
+    height: 1.1875rem;
+    left: calc(var(--balloon-tail) - 0.75rem);
+    position: absolute;
+    stroke: var(--balloon-color);
+    stroke-linejoin: round;
+    stroke-width: 3;
+    width: 1.5rem;
+  }
+
+  .label-balloon[data-child='boy'] {
+    --balloon-color: var(--label-tone-teal);
+    --balloon-tail: 30%;
+    grid-area: boy-words;
+    justify-self: start;
+    rotate: 3deg;
+  }
+
+  .label-balloon[data-child='girl'] {
+    --balloon-color: var(--label-tone-pink);
+    --balloon-tail: 70%;
+    grid-area: girl-words;
+    justify-self: end;
+    rotate: -3deg;
+  }
+
+  .label-balloon[data-said] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: label-balloon-pop var(--duration-500) var(--ease-bounce) both;
+    }
+  }
+
+  .label-balloon[data-waiting]:not([data-said]) {
+    opacity: 0;
+  }
+
+  @keyframes label-balloon-pop {
+    0% {
+      opacity: 0;
+      scale: 0.5;
+    }
+
+    40% {
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import { SchoolChildName } from '#source/school-child-name';
+
+type LabelStudentMouthProperties = { canTalk: boolean; child: SchoolChildName };
+
+const { canTalk, child } = Astro.props as LabelStudentMouthProperties;
+const { lips, tongue, viewBox } = {
+  [SchoolChildName.BOY]: {
+    lips: 'M6 15c15 3 34 0 49-10 4 22-6 39-22 41C17 47 7 35 6 15Z',
+    tongue: 'M15 36c7-8 24-11 33-3-4 8-9 12-15 13-7 0-13-3-18-10Z',
+    viewBox: '0 0 62 50',
+  },
+  [SchoolChildName.GIRL]: {
+    lips: 'M9 13C27 17 55 14 74 5c4 27-11 51-31 52C23 58 8 39 9 13Z',
+    tongue: 'M22 45c8-11 31-14 42-3-6 9-13 14-21 15-8 0-15-4-21-12Z',
+    viewBox: '0 0 84 62',
+  },
+}[child];
+---
+<span class="label-student-mouth" data-child={child} data-pose="smile"></span>
+{canTalk && (
+  <svg
+    aria-hidden="true"
+    class="label-student-mouth-open"
+    data-child={child}
+    data-pose="shout"
+    viewBox={viewBox}
+  >
+    <path class="label-student-mouth-lips" d={lips} />
+    <path class="label-student-mouth-tongue" d={tongue} />
+    <path class="label-student-mouth-line" d={lips} />
+  </svg>
+)}
+<style>
+  .label-student-mouth {
+    background-size: 100% 100%;
+    filter: var(--cutout-filter);
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, transform;
+    }
+  }
+
+  .label-student-mouth-line {
+    fill: none;
+    stroke: var(--label-student-outline);
+    stroke-linejoin: round;
+  }
+
+  .label-student-mouth-lips {
+    fill: var(--label-student-lips);
+  }
+
+  .label-student-mouth-open {
+    filter: var(--cutout-filter);
+    opacity: 0;
+    overflow: visible;
+    position: absolute;
+    transform-origin: 50% 14%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, transform;
+    }
+  }
+
+  .label-student-mouth-open[data-child='boy'] {
+    aspect-ratio: 62 / 50;
+    left: 46.37%;
+    stroke-width: 4.6;
+    top: 40.16%;
+    width: 11.92%;
+  }
+
+  .label-student-mouth-open[data-child='girl'] {
+    aspect-ratio: 84 / 62;
+    left: 45.62%;
+    stroke-width: 7.5;
+    top: 42.4%;
+    width: 15.66%;
+  }
+
+  .label-student-mouth-tongue {
+    fill: var(--label-student-tongue);
+  }
+
+  .label-student-mouth[data-child='boy'] {
+    aspect-ratio: 62 / 36;
+    background-image: url('/src/assets/label-students/smiles/boy.webp');
+    left: 46.37%;
+    top: 40.16%;
+    width: 11.92%;
+  }
+
+  .label-student-mouth[data-child='girl'] {
+    aspect-ratio: 83 / 39;
+    background-image: url('/src/assets/label-students/smiles/girl.webp');
+    left: 45.62%;
+    top: 42.4%;
+    width: 15.66%;
+  }
+</style>

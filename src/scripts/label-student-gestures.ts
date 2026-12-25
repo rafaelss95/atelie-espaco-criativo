@@ -67,6 +67,13 @@ export async function cheer(child: SchoolChild): Promise<void> {
   cheerCounts.set(child, cheersOf(child) - 1);
 }
 
+export function turnedOutward(child: SchoolChild, steps: ReadonlyArray<Step>): Step[] {
+  return steps.map(({ turnInDegrees = 0, ...step }) => ({
+    ...step,
+    turnInDegrees: -child.toward * turnInDegrees,
+  }));
+}
+
 function cheersOf(child: SchoolChild): number {
   return cheerCounts.get(child) ?? 0;
 }
@@ -79,13 +86,6 @@ async function moveArm(
   if (cheersOf(child) === 0) {
     await child.move('arm', turnedOutward(child, steps), duration, { easing: 'ease-in-out' });
   }
-}
-
-function turnedOutward(child: SchoolChild, steps: ReadonlyArray<Step>): Step[] {
-  return steps.map(({ turnInDegrees = 0, ...step }) => ({
-    ...step,
-    turnInDegrees: -child.toward * turnInDegrees,
-  }));
 }
 
 async function waveHand(child: SchoolChild): Promise<void> {

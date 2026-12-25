@@ -10,6 +10,7 @@ import { startFloats } from '#scripts/floats';
 import { startKitCarousel } from '#scripts/kit-carousel';
 import { startLabelDesk } from '#scripts/label-desk';
 import { startLabelStudents } from '#scripts/label-students';
+import { startLabelTalk } from '#scripts/label-talk';
 import { startMetrics } from '#scripts/metrics';
 import { startNavigation } from '#scripts/navigation';
 import { startOrderBar } from '#scripts/order-bar';
@@ -64,6 +65,7 @@ function startPage(signal: AbortSignal): void {
     startKitCarousel,
     startLabelDesk,
     startLabelStudents,
+    startLabelTalk,
     startOverlays,
     startMetrics,
   ]) {
