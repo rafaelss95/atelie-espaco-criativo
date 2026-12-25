@@ -27,14 +27,14 @@ const labels = [
   { name: 'Cartela avulsa mista', slug: 'cartela-avulsa-mista' },
 ];
 const kitSlugs = ['kit-maternal', 'kit-basico', 'kit-ideal', 'kit-completo'];
-const sheetPaths = ['/etiquetas/cartela-avulsa', '/etiquetas/cartela-avulsa-mista'];
+const sheetPaths = ['/produtos/cartela-avulsa', '/produtos/cartela-avulsa-mista'];
 
 for (const { name, slug } of labels) {
   test(`the cards of ${slug} end together and its picture carries the note @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     await expect(noteOf(page)).toHaveText(copy.text.illustrativePictureLabel);
     const contents = await boxOf(page.locator('[data-part="label-contents"]'));
     const order = await boxOf(page.locator('[data-part="label-order-link"]'));
@@ -47,7 +47,7 @@ for (const { name, slug } of labels) {
       page,
     }) => {
       await page.setViewportSize(viewport);
-      await page.goto(`/etiquetas/${slug}`);
+      await page.goto(`/produtos/${slug}`);
       const allow = await holdPictures(page);
       await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
       const overlay = page.getByRole('dialog', { exact: true, name });
@@ -75,7 +75,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
   }) => {
     await page.setViewportSize(viewport);
     for (const { slug } of labels) {
-      await page.goto(`/etiquetas/${slug}`);
+      await page.goto(`/produtos/${slug}`);
       await expectNoteInCorner(noteOf(page));
     }
   });
@@ -84,7 +84,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/etiquetas/kit-basico');
+    await page.goto('/produtos/kit-basico');
     await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
     await page.getByRole('button', { description: copy.text.enlargePictureLabel }).press('Enter');
     const overlay = page.getByRole('dialog');
@@ -101,7 +101,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
 for (const slug of kitSlugs) {
   test(`the tall photo of ${slug} fills its card on a wide screen @no-tablet`, async ({ page }) => {
     await page.setViewportSize(desktopViewport);
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     const card = await boxOf(page.locator('[data-part="label-contents"]'));
     const picture = page.locator('[data-part="school-label-picture"]').first();
     await expect.poll(() => photoRatio(picture)).toBeGreaterThan(TALL_RATIO);
@@ -112,7 +112,7 @@ for (const slug of kitSlugs) {
 
   test(`a small laptop shows the whole photo of ${slug} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(laptopViewport);
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     const picture = page.locator('[data-part="school-label-picture"]').first();
     const { height, width } = await boxOf(picture);
     await expect.poll(() => photoRatio(picture)).toBeCloseTo(height / width, 1);
@@ -121,7 +121,7 @@ for (const slug of kitSlugs) {
 
 test('a pencil writes in the place of a picture that is still loading', async ({ page }) => {
   const allow = await holdPictures(page);
-  await page.goto('/etiquetas/kit-maternal', { waitUntil: 'domcontentloaded' });
+  await page.goto('/produtos/kit-maternal', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
   const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
   await expect(frame).toHaveAttribute('data-loading');
@@ -170,11 +170,11 @@ test('the notice of a sheet has no card of its own and the notes keep their size
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-maternal']) {
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     const notes = await boxOf(page.locator('[name="person-notes"]'));
     expect(notes.height).toBeLessThanOrEqual(TALLEST_NOTES_IN_PIXELS);
   }
-  await page.goto('/etiquetas/cartela-avulsa');
+  await page.goto('/produtos/cartela-avulsa');
   const notice = page.locator('[data-part="sheet-notice"]').filter({ visible: true });
   await expect(notice).toHaveCSS('border-style', 'none');
   await expect(notice).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
@@ -192,7 +192,7 @@ for (const { area, slug } of products) {
       page,
     }) => {
       await page.setViewportSize(viewport);
-      await page.goto(`/etiquetas/${slug}`);
+      await page.goto(`/produtos/${slug}`);
       await expectWholeProduct(page.locator('[data-part="label-contents"]'), area);
     });
   }

@@ -4,7 +4,7 @@ import { boxOf } from '#tests/browser/helpers/boxes';
 
 const EDGE_IN_PIXELS = 3;
 
-for (const path of ['/', '/etiquetas/kit-basico']) {
+for (const path of ['/', '/produtos/kit-basico']) {
   test(`a slow font moves nothing on ${path}`, async ({ page }) => {
     const heldFonts: Route[] = [];
     await page.route('**/*.woff2', (route) => {

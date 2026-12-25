@@ -8,7 +8,7 @@ import { HOME_BAR_IN_PIXELS, keepEdgesFree } from '#tests/browser/helpers/screen
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { phoneViewport } from '#tests/browser/helpers/viewports';
 
-const KIT_PATH = '/etiquetas/kit-basico';
+const KIT_PATH = '/produtos/kit-basico';
 const NOTCH_IN_PIXELS = 59;
 const sidewaysViewport = { height: 393, width: 852 };
 

@@ -4,7 +4,7 @@ import { copy } from '#source/copy';
 import { saveTheme, ThemeName } from '#tests/browser/helpers/themes';
 
 const KIT_CARD_NAME = 'Kit Básico';
-const KIT_PATH = '/etiquetas/kit-basico';
+const KIT_PATH = '/produtos/kit-basico';
 
 test('the pages stay free of errors through the shop @safari', async ({ page }) => {
   const problems = watchProblems(page);

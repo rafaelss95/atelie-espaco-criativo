@@ -15,7 +15,7 @@ for (const slug of ['adesivo-de-vinil', 'chaveiro', 'kit-basico']) {
       { colorScheme: 'light', filter: 'none' },
     ] as const) {
       await page.emulateMedia({ colorScheme });
-      await page.goto(`/etiquetas/${slug}`);
+      await page.goto(`/produtos/${slug}`);
       await expect(small).toHaveCSS('filter', filter);
       await zoom.click();
       await expect(enlarged).toBeVisible();

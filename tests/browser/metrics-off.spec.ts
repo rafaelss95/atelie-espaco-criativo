@@ -7,7 +7,7 @@ test.use(visitorOptions);
 
 test('without identifiers no page asks or calls another site', async ({ page }) => {
   const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
-  for (const path of ['/', '/etiquetas/kit-basico', PRIVACY_PATH]) {
+  for (const path of ['/', '/produtos/kit-basico', PRIVACY_PATH]) {
     await page.goto(path);
     await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
     await expect(page.locator('[data-part="cookie-notice"]')).toHaveCount(0);

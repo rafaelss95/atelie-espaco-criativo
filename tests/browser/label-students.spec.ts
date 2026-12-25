@@ -11,7 +11,7 @@ import {
 
 const JUMP_TIME = 1700;
 const MOVED = /transform/v;
-const PAGE_PATH = '/etiquetas/adesivo-de-vinil';
+const PAGE_PATH = '/produtos/adesivo-de-vinil';
 const POLL_TIME = 50;
 const ribbonEdges = { boy: 0.788, girl: 0.201 } as const;
 
@@ -176,7 +176,7 @@ function partOf(child: Locator, pose: string): Locator {
 
 async function startJump(page: Page, viewport: ViewportSize): Promise<Locator> {
   await page.setViewportSize(viewport);
-  await page.goto('/etiquetas/kit-basico');
+  await page.goto('/produtos/kit-basico');
   const extra = page.locator('[data-part="label-extra"]');
   await extra.scrollIntoViewIfNeeded();
   await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).press('Space');

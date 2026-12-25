@@ -145,7 +145,7 @@ test('the keyboard moves a picture wider than the phone and a ring shows it @no-
 test('a pencil writes in the middle of the frame while the picture loads @safari', async ({
   page,
 }) => {
-  await page.goto('/etiquetas/kit-basico');
+  await page.goto('/produtos/kit-basico');
   await holdPictures(page);
   await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
   const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
@@ -171,7 +171,7 @@ async function leftEdge(picture: Locator): Promise<number> {
 }
 
 async function openPicture(page: Page, { name, slug }: Label): Promise<Locator> {
-  await page.goto(`/etiquetas/${slug}`);
+  await page.goto(`/produtos/${slug}`);
   await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
   const overlay = page.getByRole('dialog', { exact: true, name });
   await expect(overlay.locator('[data-part="picture-frame"]')).not.toHaveAttribute('data-loading');

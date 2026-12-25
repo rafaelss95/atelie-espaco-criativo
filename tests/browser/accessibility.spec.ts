@@ -6,8 +6,8 @@ import { settlePage } from '#tests/browser/helpers/motion';
 import { menuButton } from '#tests/browser/helpers/navigation';
 import { ThemeName } from '#tests/browser/helpers/themes';
 
-const KIT_PATH = '/etiquetas/kit-basico';
-const pagePaths = ['/', '/etiquetas/cartela-avulsa', KIT_PATH];
+const KIT_PATH = '/produtos/kit-basico';
+const pagePaths = ['/', '/produtos/cartela-avulsa', KIT_PATH];
 
 for (const theme of Object.values(ThemeName)) {
   test.describe(`the ${theme} theme`, () => {
@@ -25,7 +25,7 @@ for (const theme of Object.values(ThemeName)) {
       await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
       await expectCleanAudit(page, 'dialog');
-      await page.goto('/etiquetas/cartela-avulsa-mista');
+      await page.goto('/produtos/cartela-avulsa-mista');
       await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
       await expectCleanAudit(page, 'picture');

@@ -6,7 +6,7 @@ import { holdPictures } from '#tests/browser/helpers/hold-pictures';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { desktopViewport } from '#tests/browser/helpers/viewports';
 
-export const KIT_PATH = '/etiquetas/kit-basico';
+export const KIT_PATH = '/produtos/kit-basico';
 export const crowdedOrder = {
   name: 'Maria Eduarda Vasconcelos de Albuquerque',
   schoolClass: 'Educação Infantil Integral Tarde Turma B',

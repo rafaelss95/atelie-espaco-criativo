@@ -14,7 +14,7 @@ import { ThemeName } from '#tests/browser/helpers/themes';
 import { isPhone, sizeName } from '#tests/browser/helpers/viewports';
 
 const EDGE_TOLERANCE_IN_PIXELS = 2;
-const KIT_PATH = '/etiquetas/kit-basico';
+const KIT_PATH = '/produtos/kit-basico';
 const TARGET_SIZE_IN_PIXELS = 44;
 const TEXT_TOLERANCE_IN_PIXELS = 1;
 const pages = [
@@ -23,9 +23,9 @@ const pages = [
 ];
 const fittingPages = [
   ...pages,
-  { name: 'keychain', path: '/etiquetas/chaveiro' },
-  { name: 'mixed-sheet', path: '/etiquetas/cartela-avulsa-mista' },
-  { name: 'sheet', path: '/etiquetas/cartela-avulsa' },
+  { name: 'keychain', path: '/produtos/chaveiro' },
+  { name: 'mixed-sheet', path: '/produtos/cartela-avulsa-mista' },
+  { name: 'sheet', path: '/produtos/cartela-avulsa' },
 ];
 const phoneSizes = [
   { height: 640, width: 320 },

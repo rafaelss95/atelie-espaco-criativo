@@ -24,7 +24,7 @@ Do not keep draft experiments in the repository.
 
 The Worker sends every page address that does not exist to the home page. The API and the files keep answering `404`.
 
-Each school label has its own address under `/etiquetas`. Its text, price, and options come from the `school_labels` table. An extra that adds to the price of any label comes from `school_label_extras`. The build reads the migrations, so a change of a label is a new migration and a new publication.
+Each school label has its own address under `/produtos`. The Worker sends its former address, under `/etiquetas`, to the new one. Its text, price, and options come from the `school_labels` table. An extra that adds to the price of any label comes from `school_label_extras`. The build reads the migrations, so a change of a label is a new migration and a new publication.
 
 Serve `public/favicon.ico`.
 

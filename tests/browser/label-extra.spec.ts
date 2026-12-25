@@ -22,17 +22,17 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const EXTRA_LINE = labelOrderExtra('Aluninho R$ 28,00');
-const KIT_PATH = '/etiquetas/kit-basico';
+const KIT_PATH = '/produtos/kit-basico';
 const MIDDLE_IN_PIXELS = 2;
 const PICTURE_COUNT = 2;
 const READABLE_CONTRAST = 4.5;
 const RIGHT_SHARE = 0.75;
-const STICKER_PATH = '/etiquetas/adesivo-de-vinil';
+const STICKER_PATH = '/produtos/adesivo-de-vinil';
 const labels = await activeSchoolLabels();
 
 test('every label offers the extra and leaves it out at first', async ({ page }) => {
   for (const { slug } of labels) {
-    await page.goto(`/etiquetas/${slug}`);
+    await page.goto(`/produtos/${slug}`);
     await expect(extraOf(page)).not.toBeChecked();
   }
 });

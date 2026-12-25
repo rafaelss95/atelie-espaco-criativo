@@ -1,7 +1,9 @@
 import type { WorkerEnvironment } from '#worker/shared';
 import { HttpStatusCode } from '#source/http-status-code';
+import { schoolLabelPath } from '#source/school-label-path';
 
 const FILE_NAME_PATTERN = /\.(?!html$)[^./]+$/u;
+const FORMER_LABEL_PATTERN = /^\/etiquetas\/(?<slug>[^/]+)$/u;
 const MISSING_STATUS: number = HttpStatusCode.NOT_FOUND;
 
 export async function assetOrHome(
@@ -12,7 +14,7 @@ export async function assetOrHome(
   if (response.status !== MISSING_STATUS) {
     return response;
   }
-  return isPageRequest(request) ? redirectToHome(request) : missingFile();
+  return isPageRequest(request) ? redirectToPage(request) : missingFile();
 }
 
 function missingFile(): Response {
@@ -22,8 +24,14 @@ function missingFile(): Response {
   });
 }
 
-function redirectToHome(request: Request): Response {
-  return Response.redirect(new URL('/', request.url).href, HttpStatusCode.TEMPORARY_REDIRECT);
+function redirectToPage({ url }: Request): Response {
+  const address = new URL(url);
+  const slug = FORMER_LABEL_PATTERN.exec(address.pathname)?.groups?.slug;
+  if (slug == null) {
+    return Response.redirect(new URL('/', url).href, HttpStatusCode.TEMPORARY_REDIRECT);
+  }
+  address.pathname = schoolLabelPath(slug);
+  return Response.redirect(address.href, HttpStatusCode.PERMANENT_REDIRECT);
 }
 
 function isPageRequest({ method, url }: Request): boolean {
