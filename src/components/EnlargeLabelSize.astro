@@ -12,20 +12,22 @@ const { size } = Astro.props as Properties;
 const overlayId = `label-size-${size.name}`;
 const title = labelSizeTitle(size.mark, size.measure);
 ---
-<button
-  aria-description={copy.text.enlargePictureLabel}
-  aria-haspopup="dialog"
-  aria-label={title}
-  class="enlarge-label-size"
-  data-overlay={overlayId}
-  data-part="overlay-open"
-  data-tooltip={copy.text.enlargePictureLabel}
-  type="button"
->
-  <span class="enlarge-label-size-mark">
-    <ZoomIcon />
-  </span>
-</button>
+<span class="enlarge-label-size-place">
+  <button
+    aria-description={copy.text.enlargePictureLabel}
+    aria-haspopup="dialog"
+    aria-label={title}
+    class="enlarge-label-size"
+    data-overlay={overlayId}
+    data-part="overlay-open"
+    data-tooltip={copy.text.enlargePictureLabel}
+    type="button"
+  >
+    <span class="enlarge-label-size-mark">
+      <ZoomIcon />
+    </span>
+  </button>
+</span>
 <Overlay id={overlayId} isPicture title={title}>
   <div class="enlarge-label-size-frame" data-part="picture-frame">
     <div
@@ -51,9 +53,7 @@ const title = labelSizeTitle(size.mark, size.measure);
     color: var(--color-accent);
     cursor: zoom-in;
     display: grid;
-    flex: none;
     height: 2.75rem;
-    margin: calc((var(--enlarge-size) - 2.75rem) / 2);
     padding: 0;
     place-items: center;
     width: 2.75rem;
@@ -81,6 +81,14 @@ const title = labelSizeTitle(size.mark, size.measure);
     transition:
       background-color var(--duration-250) ease,
       opacity var(--duration-250) ease;
+    width: var(--enlarge-size);
+  }
+
+  .enlarge-label-size-place {
+    display: grid;
+    flex: none;
+    height: var(--enlarge-size);
+    place-content: center;
     width: var(--enlarge-size);
   }
 
