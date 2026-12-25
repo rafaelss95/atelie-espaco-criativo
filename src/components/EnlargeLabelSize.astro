@@ -7,9 +7,9 @@ import { copy, labelSizeTitle } from '#source/copy';
 import type { LabelSize } from '#source/label-sizes';
 import { OverlayVariant } from '#source/overlay';
 
-type Properties = { size: LabelSize };
+type Props = { size: LabelSize };
 
-const { size } = Astro.props as Properties;
+const { size } = Astro.props;
 const overlayId = `label-size-${size.name}`;
 const title = labelSizeTitle(size.mark, size.measure);
 ---
