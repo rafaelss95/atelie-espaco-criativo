@@ -12,9 +12,11 @@ Shop-managed content such as feedback, label texts, and prices comes from the mi
 
 ## Components
 
-Options that exclude each other are one enum with a default, never a boolean for each. The size of a button is `ButtonSize`, so no button asks to be compact and large at once. A boolean stays for a yes or no that stands on its own, such as `shouldShineOnArrival`.
+Options that exclude each other are one enum with a default, never a boolean for each. The size of a button is `ButtonSize`, so no button asks to be compact and large at once.
 
-The type of the props of a component is called `Props`. Astro reads only that name, so with another one a wrong prop passes in silence.
+A component takes at most one boolean, for a yes or no that stands on its own, such as `shouldShineOnArrival`. The toolkit counts them, and a person tells whether one of them is really a look and belongs in an enum.
+
+The type of the props of a component is called `Props`. Astro and the toolkit read only that name, so with another one both checks pass in silence.
 
 ## Style sheets
 
