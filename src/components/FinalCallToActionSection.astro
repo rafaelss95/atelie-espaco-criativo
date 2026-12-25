@@ -28,31 +28,27 @@ const order = {
           label={copy.text.schoolLabelsPill}
         />
       </div>
-      <div
-        aria-hidden="true"
-        class="final-call-to-action-section-picture"
-        data-reveal-item
-      >
-        <BlankLabel />
+      <div class="final-call-to-action-section-text" data-reveal-item>
+        {copy.text.finalCallToActionText.split('\n').map((sentence) => (
+          <p>{sentence}</p>
+        ))}
       </div>
-      <div class="final-call-to-action-section-copy" data-reveal-item>
-        <div class="final-call-to-action-section-text">
-          {copy.text.finalCallToActionText.split('\n').map((sentence) => (
-            <p>{sentence}</p>
-          ))}
+      <div class="final-call-to-action-section-label" data-reveal-item>
+        <div aria-hidden="true">
+          <BlankLabel />
         </div>
-        <div class="final-call-to-action-section-order">
-          <WhatsAppButton {...order} isLarge />
+        <div class="final-call-to-action-section-label-order">
+          <WhatsAppButton {...order} isAttached />
         </div>
       </div>
     </div>
-    <div class="final-call-to-action-section-attached-order">
+    <div class="final-call-to-action-section-card-order">
       <WhatsAppButton {...order} isAttached />
     </div>
   </Card>
 </Section>
 <style>
-  .final-call-to-action-section-attached-order {
+  .final-call-to-action-section-card-order {
     @media (--screen-from-45) {
       display: none;
     }
@@ -68,20 +64,39 @@ const order = {
     }
   }
 
-  .final-call-to-action-section-copy {
-    display: grid;
-    gap: var(--space-20);
+  .final-call-to-action-section-heading {
+    grid-area: heading;
 
     @media (--screen-from-45) {
-      grid-area: words;
-      justify-items: start;
+      padding-bottom: var(--space-20);
     }
   }
 
-  .final-call-to-action-section-heading {
+  .final-call-to-action-section-label {
+    grid-area: label;
+
     @media (--screen-from-45) {
-      grid-area: heading;
-      padding-bottom: var(--space-20);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-small);
+    }
+
+    @media (--small-screen) {
+      justify-self: center;
+      max-width: 24rem;
+      rotate: -2deg;
+      width: 100%;
+    }
+  }
+
+  .final-call-to-action-section-label-order {
+    @media (--screen-from-45) {
+      --attached-end-radius: var(--radius-card);
+      --attached-start-radius: var(--radius-card);
+      display: grid;
+    }
+
+    @media (--small-screen) {
+      display: none;
     }
   }
 
@@ -90,23 +105,22 @@ const order = {
 
     @media (--screen-45-to-60) {
       column-gap: var(--space-32);
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       padding: var(--space-32);
     }
 
     @media (--screen-from-45) {
       grid-template-areas:
-        'picture .'
-        'picture heading'
-        'picture words'
-        'picture .';
+        '. label'
+        'heading label'
+        'words label'
+        '. label';
       grid-template-rows: 1fr auto auto 1fr;
     }
 
     @media (--screen-from-60) {
-      column-gap: var(--space-68);
-      grid-template-columns: 24rem auto;
-      justify-content: center;
+      column-gap: var(--space-48);
+      grid-template-columns: minmax(0, 1fr) 28rem;
       padding: var(--space-48);
     }
 
@@ -116,39 +130,15 @@ const order = {
 
     @media (--small-screen) {
       gap: var(--call-gap, var(--space-24));
+      grid-template-areas: 'heading' 'label' 'words';
       grid-template-columns: minmax(0, 1fr);
       padding: var(--space-20);
     }
   }
 
-  .final-call-to-action-section-order {
-    @media (--screen-from-45) {
-      display: grid;
-    }
-
-    @media (--small-screen) {
-      display: none;
-    }
-  }
-
-  .final-call-to-action-section-picture {
-    justify-self: center;
-    max-width: 24rem;
-    width: 100%;
-
-    @media (--screen-from-45) {
-      align-self: center;
-      grid-area: picture;
-      rotate: -3deg;
-    }
-
-    @media (--small-screen) {
-      rotate: -2deg;
-    }
-  }
-
   .final-call-to-action-section-text {
     font-size: var(--font-size-17);
+    grid-area: words;
     text-wrap: balance;
   }
 </style>

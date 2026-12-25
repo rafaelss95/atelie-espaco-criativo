@@ -1,39 +1,23 @@
 ---
-import { Image } from 'astro:assets';
-import widePaper from '#assets/blank-label-wide.webp';
+import { Picture } from 'astro:assets';
 import paper from '#assets/blank-label.webp';
 import Capybara from '#components/Capybara.astro';
-import PictureSource from '#components/PictureSource.astro';
 import WrittenName from '#components/WrittenName.astro';
 import { copy } from '#source/copy';
 import { writtenNames } from '#source/written-names';
 ---
 <div class="blank-label" data-part="blank-label">
-  <picture>
-    <PictureSource
-      media="(width <= 45rem)"
-      picture={widePaper}
-      quality={65}
-      sizes="min(100vw - 5rem, 24rem)"
-      widths={[480, 720, 960, widePaper.width]}
-    />
-    <PictureSource
-      picture={paper}
-      quality={65}
-      sizes="24rem"
-      widths={[384, 576, 768, paper.width]}
-    />
-    <Image
-      alt=""
-      class="blank-label-paper"
-      format="webp"
-      loading="lazy"
-      quality={65}
-      sizes="24rem"
-      src={paper}
-      widths={[384, 768]}
-    />
-  </picture>
+  <Picture
+    alt=""
+    class="blank-label-paper"
+    fallbackFormat="webp"
+    formats={['avif']}
+    loading="lazy"
+    quality={65}
+    sizes="(width <= 45rem) min(100vw - 5rem, 24rem), (width <= 60rem) calc(50vw - 4.625rem), 28rem"
+    src={paper}
+    widths={[480, 720, 960, paper.width]}
+  />
   <div class="blank-label-plate">
     <span class="blank-label-field">
       {copy.text.childNameLabel}
@@ -54,34 +38,17 @@ import { writtenNames } from '#source/written-names';
 </div>
 <style>
   .blank-label {
+    --plate-line: min(0.8cqw, 0.1875rem);
+    aspect-ratio: 16 / 9;
     container-type: inline-size;
     position: relative;
-
-    @media (--screen-from-45) {
-      --plate-line: 0.1875rem;
-      aspect-ratio: 4 / 3;
-    }
-
-    @media (--small-screen) {
-      --plate-line: 0.8cqw;
-      aspect-ratio: 16 / 9;
-    }
   }
 
   .blank-label-capybara {
+    left: 39%;
     position: absolute;
-
-    @media (--screen-from-45) {
-      left: 37%;
-      top: 6%;
-      width: 34.5%;
-    }
-
-    @media (--small-screen) {
-      left: 39%;
-      top: 5.5%;
-      width: 28.7%;
-    }
+    top: 5.5%;
+    width: 28.7%;
   }
 
   .blank-label-field {
@@ -99,16 +66,24 @@ import { writtenNames } from '#source/written-names';
   }
 
   .blank-label-paper {
-    border-radius: 9cqw;
-    box-shadow: 0 0.25rem 0.5625rem var(--color-neutral-440-alpha-32);
     display: block;
     filter: var(--photo-filter);
     height: 100%;
     object-fit: cover;
     width: 100%;
+
+    @media (--screen-from-45) {
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+
+    @media (--small-screen) {
+      border-radius: 9cqw;
+      box-shadow: 0 0.25rem 0.5625rem var(--color-neutral-440-alpha-32);
+    }
   }
 
   .blank-label-plate {
+    --written-name-height: 6.3cqw;
     align-content: space-around;
     background: var(--color-fixed-white);
     border: var(--plate-line) solid var(--label-tone-pink);
@@ -117,24 +92,14 @@ import { writtenNames } from '#source/written-names';
     display: grid;
     filter: var(--photo-filter);
     font-family: var(--font-display);
+    font-size: 6.6cqw;
     font-weight: var(--font-weight-display);
     height: 35.5%;
     left: 18.4%;
     line-height: var(--line-height-flat);
     padding: 0 3.5cqw 0 5cqw;
     position: absolute;
+    top: 53%;
     width: 77.4%;
-
-    @media (--screen-from-45) {
-      --written-name-height: 7.9cqw;
-      font-size: 7cqw;
-      top: 48.8%;
-    }
-
-    @media (--small-screen) {
-      --written-name-height: 6.3cqw;
-      font-size: 6.6cqw;
-      top: 53%;
-    }
   }
 </style>

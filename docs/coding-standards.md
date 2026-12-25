@@ -34,7 +34,7 @@ The desk of a kit or of a sheet shows each size on real supplies, in one drawn p
 
 `source/desk-labels.ts` holds the place of each label and of its thing in the picture, and the page writes the name and the class of the order there. A new picture of the desk needs new places. The words of the empty fields stand in for an order with no name.
 
-The label at the end of the home page has live words on the paper, and the capybara writes the name of a child there, one letter at a time. `source/written-names.ts` holds the strokes of each letter in the order of a hand, and the pencil follows them, so a name with a new letter needs the strokes of that letter. A phone has a wider and lower paper of its own, as wide as the words of the card, between the title and the words. On a wide screen the paper stands on the left of both.
+The label at the end of the home page has live words on the paper, and the capybara writes the name of a child there, one letter at a time. `source/written-names.ts` holds the strokes of each letter in the order of a hand, and the pencil follows them, so a name with a new letter needs the strokes of that letter. On a phone the paper is as wide as the words of the card and stands between the title and the words. On a wide screen it stands on the right of both.
 
 The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the place of each joint in the pixels of the drawing. A new drawing of a part needs a new joint there and the same place in the `Capybara` component. The small parts travel inside the page, from `src/assets/capybara/small`. With reduced motion the capybara rests beside a whole name.
 
@@ -60,7 +60,7 @@ Controls that expose a tooltip use `pointer-events: none` on the tooltip layer. 
 
 A button that places an order shines when it reaches the screen, on the home page and at the end of the order of an item. The bar at the foot of a phone and the other buttons shine only under the mouse. Nothing shines with reduced motion.
 
-On a phone, a card that ends with a button that places an order has that button as its foot, from edge to edge.
+On a phone, a card that ends with a button that places an order has that button as its foot, from edge to edge. On a wide screen the button of the last card of the home page is the foot of the label, and both look like one piece.
 
 The button that orders in the top of the home page, in its last card, and below the total of an item has larger letters and a larger icon than the one in the header, which is always in sight and stays small. On a low computer screen the one in the top of the home page loses height, never letters.
 
