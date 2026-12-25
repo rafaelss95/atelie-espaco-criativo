@@ -29,6 +29,11 @@ export const shop = {
 } as const;
 export const INSTAGRAM_URL = new URL(shop.instagram, 'https://instagram.com').href;
 
+export function addressText(): string {
+  const { city, condominium, neighborhood, number, state, street } = shop.address;
+  return `${condominium}, ${street}, ${number}, ${neighborhood}, ${city}, ${state}`;
+}
+
 export function businessHoursText(): string {
   const { closingTime, openingTime } = shop.businessHours;
   return `de segunda a sexta, das ${formatSpokenClock(openingTime)} às ${formatSpokenClock(closingTime)}`;
@@ -42,6 +47,5 @@ export function ownerAgeInYears(now: Date): number {
 }
 
 export function pickupSentence(): string {
-  const { city, condominium, neighborhood, number, state, street } = shop.address;
-  return `No ${condominium}, ${street}, ${number}, ${neighborhood}, ${city}, ${state}, ${businessHoursText()}. É com hora marcada, combinada pelo WhatsApp na confirmação do pedido.`;
+  return `No ${addressText()}, ${businessHoursText()}. É com hora marcada, combinada pelo WhatsApp na confirmação do pedido.`;
 }

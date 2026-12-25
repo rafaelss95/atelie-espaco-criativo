@@ -64,7 +64,11 @@ On a phone, a card that ends with a button that places an order has that button 
 
 An FAQ item reacts to hover and keyboard focus.
 
+The address of the shop in an answer is a link that searches for the same words on Google Maps. The page itself has no map.
+
 On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, Instagram, and WhatsApp sit on the right in that order, centered vertically. Those controls stay visible, do not wrap, and do not overlap.
+
+Every link to WhatsApp opens with a message already written, so the shop knows why the visitor came. The text is a required part of `whatsappMeHref`.
 
 WhatsApp is a button with words in the header. A small phone has room for the words alone, and the narrowest one for the icon alone. On a wide screen the links have the same room on both sides. No other WhatsApp button floats over the page.
 
@@ -86,7 +90,7 @@ Where the price is at the top, it ends at the right edge, with the former price 
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
-On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen the box stands alone at the right or beside the price.
+On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen the extra looks the same in every item. Its name, its price, and its box share one line, above the labels.
 
 On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
 

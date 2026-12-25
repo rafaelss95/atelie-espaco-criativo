@@ -1,0 +1,23 @@
+---
+import { shopMapHref } from '#source/map-href';
+import { addressText } from '#source/shop';
+
+type Properties = { text: string };
+
+const { text } = Astro.props as Properties;
+const address = addressText();
+const [before, after] = text.split(address);
+---
+{before}
+{after != null && (
+  <a
+    class="inline-link"
+    data-part="shop-address"
+    href={shopMapHref()}
+    rel="noopener"
+    target="_blank"
+  >
+    {address}
+  </a>
+)}
+{after}
