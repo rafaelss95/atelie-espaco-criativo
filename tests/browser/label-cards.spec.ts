@@ -16,6 +16,7 @@ import { expectWholeProduct, products } from '#tests/browser/helpers/whole-produ
 const BAND_SHARE = 0.95;
 const EDGE_IN_PIXELS = 2;
 const LINE_IN_PIXELS = 2;
+const NEW_PRICE_PATTERN = /^\s*por apenas\s+R\$\s\d+,\d{2}\s*$/u;
 const USE_LINE_COUNT = 2;
 const WIDE_SHARE = 0.85;
 const computerViewports = [
@@ -135,6 +136,29 @@ for (const viewport of [
       const use = cards.filter({ hasText: name }).locator('[data-part="label-description"]');
       await expect(use).toContainText('Ideal para');
       await expect.poll(() => lineCounts(use), name).toEqual([USE_LINE_COUNT]);
+    }
+  });
+}
+
+for (const viewport of [
+  { height: 882, width: 344 },
+  smallPhoneViewport,
+  phoneViewport,
+  { height: 956, width: 440 },
+  tabletViewport,
+  desktopViewport,
+]) {
+  test(`the words before a new price stand on its line, below the old one, at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+    page,
+  }) => {
+    const cards = await openCards(page, viewport);
+    for (const card of await cards.all()) {
+      const price = card.locator('[data-part="label-final-price"]');
+      await expect(price).toHaveText(NEW_PRICE_PATTERN);
+      await expect.poll(() => lineCounts(price)).toEqual([1]);
+      const former = await boxOf(card.locator('[data-part="label-original-price"]'));
+      const { y: top } = await boxOf(price);
+      expect(former.y + former.height).toBeLessThanOrEqual(top);
     }
   });
 }
