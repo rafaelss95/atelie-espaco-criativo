@@ -86,7 +86,7 @@ Where the price is at the top, it ends at the right edge, with the former price 
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
-On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen the box stands alone at the right or beside the price.
+On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen the extra looks the same in every item. Its name, its price, and its box share one line, above the labels.
 
 On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
 

@@ -298,16 +298,10 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     @media (--large-screen) {
       --choice-use-breaks: pre-line;
       --divider-display: none;
-      --extra-areas: 'head head' auto 'detail pictures' minmax(0, 1fr) /
-        minmax(0, 1fr) 15.25rem;
-      --extra-detail-place: center;
-      --extra-end-room: 0;
-      --extra-head-display: flex;
+      --extra-head-end: calc(var(--card-room) - 0.5rem);
       --extra-lines:
         inset 0.0625rem 0.0625rem var(--color-border),
         inset -0.0625rem -0.125rem var(--color-border);
-      --extra-name-size: var(--font-size-18);
-      --extra-start-room: var(--space-6);
       --form-display: grid;
       --form-fields-display: contents;
       --form-name-column: 1 / -1;
