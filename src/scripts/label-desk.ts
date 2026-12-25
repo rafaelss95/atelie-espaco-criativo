@@ -4,6 +4,7 @@ import { startDeskZoom } from '#scripts/desk-zoom';
 import { fieldValue, findPart, findParts } from '#scripts/elements';
 import { labelDeskNote } from '#source/copy';
 import { labelNameLines } from '#source/label-name-lines';
+import { LABEL_USES_OVERLAY_ID } from '#source/overlay';
 
 const MEASURED_SIZE_IN_PIXELS = 100;
 const REPEATED_SPACE_PATTERN = /\s+/gu;
@@ -11,21 +12,24 @@ const VECTOR_NAMESPACE = 'http://www.w3.org/2000/svg';
 
 export function startLabelDesk({ signal }: Page): void {
   const desk = findPart('label-desk', HTMLElement);
-  const form = findPart('label-form', HTMLFormElement);
-  const uses = findPart('label-uses', HTMLElement);
-  if (desk == null || form == null || uses == null) {
+  if (desk == null) {
     return;
   }
   const write = (): void => {
-    writeOrder(desk, form);
+    writeOrder(desk);
   };
   const zoom = startDeskZoom(desk, signal);
-  const open = (): void => {
-    zoom?.showWhole();
-    write();
-    void writeWithFonts(write);
-  };
-  findPart('overlay-open', HTMLButtonElement, uses)?.addEventListener('click', open, { signal });
+  const openers = findParts('overlay-open', HTMLButtonElement).filter(
+    ({ dataset }) => dataset.overlay === LABEL_USES_OVERLAY_ID,
+  );
+  for (const opener of openers) {
+    const open = (): void => {
+      zoom?.open(opener.dataset.mark ?? '');
+      write();
+      void writeWithFonts(write);
+    };
+    opener.addEventListener('click', open, { signal });
+  }
 }
 
 function lineElement({ baseline, left, size, text }: LabelLine): SVGTextElement {
@@ -37,8 +41,8 @@ function lineElement({ baseline, left, size, text }: LabelLine): SVGTextElement 
   return element;
 }
 
-function orderValue(form: HTMLFormElement, name: string): string {
-  return fieldValue(form, `[name=${name}]`).replaceAll(REPEATED_SPACE_PATTERN, ' ');
+function orderValue(name: string): string {
+  return fieldValue(document, `[name=${name}]`).replaceAll(REPEATED_SPACE_PATTERN, ' ');
 }
 
 function widthMeter(names: Element): WidthOf {
@@ -59,27 +63,31 @@ function writeNames(names: SVGSVGElement, text: LabelText): void {
   }
 }
 
-function writeOrder(desk: HTMLElement, form: HTMLFormElement): void {
-  const [name, schoolClass, theme] = [
-    orderValue(form, 'person-name'),
-    orderValue(form, 'person-class'),
-    orderValue(form, 'label-theme'),
-  ];
+function writeNote(desk: HTMLElement, isNamed: boolean): void {
   const nameHint = findPart('label-desk-name-hint', HTMLElement, desk);
-  const names = findPart('label-desk-names', SVGSVGElement, desk);
   const note = findPart('label-desk-note', HTMLElement, desk);
-  if (nameHint == null || names == null || note == null) {
+  if (nameHint == null || note == null) {
+    return;
+  }
+  nameHint.hidden = isNamed;
+  note.hidden = !isNamed;
+  note.textContent = labelDeskNote(orderValue('label-theme'));
+}
+
+function writeOrder(desk: HTMLElement): void {
+  const names = findPart('label-desk-names', SVGSVGElement, desk);
+  if (names == null) {
     return;
   }
   const { sampleClass = '', sampleName = '' } = names.dataset;
+  const name = orderValue('person-name');
+  const schoolClass = orderValue('person-class');
   const isNamed = name.length > 0;
   writeNames(names, {
     name: isNamed ? name : sampleName,
     schoolClass: isNamed || schoolClass.length > 0 ? schoolClass : sampleClass,
   });
-  nameHint.hidden = isNamed;
-  note.hidden = !isNamed;
-  note.textContent = labelDeskNote(theme);
+  writeNote(desk, isNamed);
 }
 
 async function writeWithFonts(write: () => void): Promise<void> {

@@ -35,14 +35,14 @@ export class DeskZoom {
 
   public fit(): void {
     const size = this.deskSize();
-    if (size.width === 0 || this.width === 0) {
+    if (size.width === 0) {
       return;
     }
-    this.place(
-      this.near.length > 0
-        ? this.viewOf(this.near)
-        : viewInside(resizedView(this.view, size.width / this.width), size),
-    );
+    if (this.near.length > 0) {
+      this.place(this.viewOf(this.near));
+    } else if (this.width > 0) {
+      this.place(viewInside(resizedView(this.view, size.width / this.width), size));
+    }
   }
 
   public hold(grip: Grip): Hold {
@@ -68,6 +68,11 @@ export class DeskZoom {
     this.name(isWhole ? '' : FREE_ZOOM, '');
     this.desk.toggleAttribute('data-held', true);
     this.place(view);
+  }
+
+  public open(mark: string): void {
+    this.showWhole();
+    this.toggleMark(mark);
   }
 
   public settle(): void {
@@ -146,7 +151,7 @@ export class DeskZoom {
     this.near = things;
     this.desk.toggleAttribute('data-held', false);
     this.name(zoom, mark);
-    this.place(this.viewOf(things));
+    this.fit();
   }
 
   private viewOf(things: ReadonlyArray<SVGRectElement>): DeskView {

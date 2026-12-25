@@ -39,30 +39,31 @@ export async function expectLabels(desk: Locator, count: number, text: RegExp): 
   await expect(labels).toHaveText(Array.from({ length: count }, () => text));
 }
 
+export async function expectNear(desk: Locator, mark: string): Promise<void> {
+  await expect(desk.locator('[aria-pressed="true"]')).toHaveCount(1);
+  await expect(desk.locator('[aria-pressed="true"]')).toHaveAttribute('data-mark', mark);
+  const frame = await boxOf(desk.locator('[data-part="label-desk-frame"]'));
+  const { width } = await boxOf(desk.getByRole('img'));
+  expect(width).toBeGreaterThan(frame.width * SMALLEST_GROWTH);
+  const labels = desk.locator(`[data-part="label-desk-name"][data-mark="${mark}"]`);
+  for (const label of await labels.all()) {
+    const box = await boxOf(label);
+    expect(box.x).toBeGreaterThanOrEqual(frame.x);
+    expect(box.x + box.width).toBeLessThanOrEqual(frame.x + frame.width);
+    expect(box.y).toBeGreaterThanOrEqual(frame.y);
+    expect(box.y + box.height).toBeLessThanOrEqual(frame.y + frame.height);
+  }
+}
+
 export async function expectNearMarks(
   page: Page,
   desk: Locator,
   marks: ReadonlyArray<string>,
 ): Promise<void> {
-  const frame = await boxOf(desk.locator('[data-part="label-desk-frame"]'));
-  const picture = desk.getByRole('img');
-  const whole = await boxOf(picture);
   for (const mark of marks) {
-    const button = desk.locator(`[data-part="label-desk-size"][data-mark="${mark}"]`);
-    await button.click();
+    await desk.locator(`[data-part="label-desk-size"][data-mark="${mark}"]`).click();
     await settlePage(page);
-    await expect(button).toHaveAttribute('aria-pressed', 'true');
-    await expect(desk.locator('[aria-pressed="true"]')).toHaveCount(1);
-    const { width } = await boxOf(picture);
-    expect(width).toBeGreaterThan(whole.width * SMALLEST_GROWTH);
-    const labels = desk.locator(`[data-part="label-desk-name"][data-mark="${mark}"]`);
-    for (const label of await labels.all()) {
-      const box = await boxOf(label);
-      expect(box.x).toBeGreaterThanOrEqual(frame.x);
-      expect(box.x + box.width).toBeLessThanOrEqual(frame.x + frame.width);
-      expect(box.y).toBeGreaterThanOrEqual(frame.y);
-      expect(box.y + box.height).toBeLessThanOrEqual(frame.y + frame.height);
-    }
+    await expectNear(desk, mark);
   }
 }
 
@@ -96,10 +97,14 @@ export async function expectOneHeight(page: Page, path: string): Promise<void> {
   }
 }
 
-export async function expectSteadyLoading(page: Page, path: string): Promise<void> {
+export async function expectSteadyLoading(
+  page: Page,
+  path: string,
+  open: DeskOpening = openDesk,
+): Promise<void> {
   await page.goto(path);
   const allow = await holdPictures(page);
-  const desk = await openDesk(page);
+  const desk = await open(page);
   const dialog = page.getByRole('dialog');
   const words = desk.getByText(copy.text.pictureLoading);
   await expect(words).toBeVisible();
@@ -135,5 +140,7 @@ export async function openDesk(page: Page): Promise<Locator> {
   await expect(desk).toBeVisible();
   return desk;
 }
+
+type DeskOpening = (page: Page) => Promise<Locator>;
 
 type Order = { name: string; schoolClass: string; theme?: string };

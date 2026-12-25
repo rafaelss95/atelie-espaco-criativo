@@ -4,13 +4,13 @@ import LabelDeskSizes from '#components/LabelDeskSizes.astro';
 import LabelMark from '#components/LabelMark.astro';
 import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
-import { copy } from '#source/copy';
+import { copy, labelDeskNote } from '#source/copy';
 import type { LabelDesk } from '#source/label-desks';
 import { labelSizes } from '#source/label-sizes';
 
-type Props = { desk: LabelDesk };
+type Props = { desk: LabelDesk; hasOrder: boolean };
 
-const { desk } = Astro.props;
+const { desk, hasOrder } = Astro.props;
 const { hasSizes, labels, picture, pictureAlt, views } = desk;
 const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
 ---
@@ -76,15 +76,19 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
     <PictureNote />
   </div>
   <div class="label-desk-side">
-    <p class="label-desk-note" data-part="label-desk-name-hint">
-      {copy.text.labelDeskNameHint}
-    </p>
+    {hasOrder && (
+      <p class="label-desk-note" data-part="label-desk-name-hint">
+        {copy.text.labelDeskNameHint}
+      </p>
+    )}
     <p
       class="label-desk-note"
       data-part="label-desk-note"
       data-private
-      hidden
-    ></p>
+      hidden={hasOrder}
+    >
+      {labelDeskNote('')}
+    </p>
     <LabelDeskSizes hasSizes={hasSizes} views={views} />
   </div>
 </div>

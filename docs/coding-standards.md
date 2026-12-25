@@ -58,7 +58,9 @@ A dialog with a picture keeps its place while the picture loads. `PictureLoading
 
 The photo of an item has the same drawing on its page and on its card, where it is small and has no words. The page brings the drawing behind the photo, so it shows before the scripts arrive and a ready photo covers it. It waits a moment to appear, so a photo that is already on the phone never blinks. Off the screen it rests.
 
-Each label size of the home page has a magnifier beside its measure, and a touch anywhere on its line, or on its label in the pile, enlarges its supplies. The supplies show whole with no scroll, one below the other on a phone held upright and side by side on any other screen. The large picture loads only after the touch. `LabelSupplies` cuts the supplies from one picture per size, drawn for sharp screens, and a new picture keeps equal parts.
+Each label size of the home page has a magnifier beside its measure, and a touch anywhere on its line, or on its label in the pile, opens the same desk as the page of a kit. The desk opens near the things of that size, with its button chosen, and the other sizes and the whole desk are one touch away. The home page has no order, so the labels show the words of the empty fields and no text asks for a name. The picture of the desk loads only after the touch.
+
+`LabelSupplies` cuts the supplies of each size from one picture, and a new picture keeps equal parts.
 
 An enlarged picture fills a phone held upright. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
 
