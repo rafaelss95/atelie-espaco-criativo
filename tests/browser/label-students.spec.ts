@@ -1,7 +1,7 @@
 import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelExtraPrice } from '#source/copy';
-import { boxesOf, boxOf, overlaps } from '#tests/browser/helpers/boxes';
+import { boxesOf, boxOf, centerOf, overlaps } from '#tests/browser/helpers/boxes';
 import {
   desktopViewport,
   largePhoneViewport,
@@ -76,6 +76,22 @@ for (const viewport of [desktopViewport, largePhoneViewport, phoneViewport]) {
     const labels = await boxOf(extra.getByRole('img'));
     expect(girl?.left).toBeGreaterThan(labels.x + labels.width * ribbonEdges.girl);
     expect(boy?.right).toBeLessThan(labels.x + labels.width * ribbonEdges.boy);
+  });
+}
+
+for (const viewport of [desktopViewport, tabletViewport, largePhoneViewport, phoneViewport]) {
+  test(`each child stays on its own label at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize(viewport);
+    await page.goto(PAGE_PATH);
+    const middle = centerOf(
+      await boxOf(page.locator('[data-part="label-extra"]').getByRole('img')),
+    );
+    const [boy, girl] = await boxesOf(childrenOf(page));
+    expect(girl == null ? Infinity : girl.x + girl.width).toBeLessThan(middle.left);
+    expect(boy?.x).toBeGreaterThan(middle.left);
   });
 }
 
