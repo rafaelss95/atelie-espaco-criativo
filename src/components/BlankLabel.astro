@@ -1,14 +1,39 @@
 ---
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import capybara from '#assets/blank-label-capybara.webp';
-import label from '#assets/blank-label.webp';
-import ProcessLabel from '#components/ProcessLabel.astro';
+import widePaper from '#assets/blank-label-wide.webp';
+import paper from '#assets/blank-label.webp';
+import PictureSource from '#components/PictureSource.astro';
 import { copy } from '#source/copy';
 
 const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
 ---
 <div class="blank-label" data-part="blank-label">
-  <ProcessLabel picture={label} sizes="(width > 45rem) 24rem, 12rem" />
+  <picture>
+    <PictureSource
+      media="(width <= 45rem)"
+      picture={widePaper}
+      quality={65}
+      sizes="min(100vw - 5rem, 24rem)"
+      widths={[480, 720, 960, widePaper.width]}
+    />
+    <PictureSource
+      picture={paper}
+      quality={65}
+      sizes="24rem"
+      widths={[384, 576, 768, paper.width]}
+    />
+    <Image
+      alt=""
+      class="blank-label-paper"
+      format="webp"
+      loading="lazy"
+      quality={65}
+      sizes="24rem"
+      src={paper}
+      widths={[384, 768]}
+    />
+  </picture>
   <div class="blank-label-plate">
     {fields.map((field) => (
       <span class="blank-label-field" data-part="blank-label-field">
@@ -24,23 +49,24 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     formats={['avif']}
     loading="lazy"
     quality={65}
-    sizes="(width > 45rem) 8.3rem, 4.15rem"
+    sizes="(width > 45rem) 8.3rem, min(28.7vw - 1.4rem, 6.9rem)"
     src={capybara}
-    widths={[68, 134, 202, 266, capybara.width]}
+    widths={[134, 202, 266, 332, capybara.width]}
   />
 </div>
 <style>
   .blank-label {
-    aspect-ratio: 4 / 3;
     container-type: inline-size;
     position: relative;
 
     @media (--screen-from-45) {
       --plate-line: 0.1875rem;
+      aspect-ratio: 4 / 3;
     }
 
     @media (--small-screen) {
-      --plate-line: 0.125rem;
+      --plate-line: 0.8cqw;
+      aspect-ratio: 16 / 9;
     }
   }
 
@@ -48,11 +74,20 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     display: block;
     filter: var(--photo-filter);
     height: auto;
-    left: 28%;
     position: absolute;
-    top: 6%;
     transform-origin: 25% 81%;
-    width: 34.5%;
+
+    @media (--screen-from-45) {
+      left: 28%;
+      top: 6%;
+      width: 34.5%;
+    }
+
+    @media (--small-screen) {
+      left: 33%;
+      top: 5.5%;
+      width: 28.7%;
+    }
 
     @media (prefers-reduced-motion: no-preference) {
       animation: blank-label-tap var(--duration-4500) ease-in-out infinite
@@ -73,6 +108,16 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     translate: 0 -1.2cqw;
   }
 
+  .blank-label-paper {
+    border-radius: 9cqw;
+    box-shadow: 0 0.25rem 0.5625rem var(--color-neutral-440-alpha-32);
+    display: block;
+    filter: var(--photo-filter);
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
   .blank-label-plate {
     align-content: space-around;
     background: var(--color-fixed-white);
@@ -82,15 +127,23 @@ const fields = [copy.text.childNameLabel, copy.text.schoolClassLabel];
     display: grid;
     filter: var(--photo-filter);
     font-family: var(--font-display);
-    font-size: 7cqw;
     font-weight: var(--font-weight-display);
     height: 35.5%;
     left: 18.4%;
     line-height: var(--line-height-flat);
     padding: 0 3.5cqw 0 5cqw;
     position: absolute;
-    top: 48.8%;
     width: 77.4%;
+
+    @media (--screen-from-45) {
+      font-size: 7cqw;
+      top: 48.8%;
+    }
+
+    @media (--small-screen) {
+      font-size: 6.6cqw;
+      top: 53%;
+    }
   }
 
   @keyframes blank-label-tap {

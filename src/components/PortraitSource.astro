@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { getImage } from 'astro:assets';
+import PictureSource from '#components/PictureSource.astro';
 
 type Properties = {
   media: string;
@@ -20,21 +20,10 @@ const portrait =
 type PictureModule = { default: ImageMetadata };
 ---
 {portrait != null && (
-  <source
-    height={portrait.height}
+  <PictureSource
     media={media}
+    picture={portrait}
     sizes={sizes}
-    srcset={
-      (
-        await getImage({
-          format: 'avif',
-          quality: 52,
-          src: portrait,
-          widths: [...widths],
-        })
-      ).srcSet.attribute
-    }
-    type="image/avif"
-    width={portrait.width}
+    widths={widths}
   />
 )}

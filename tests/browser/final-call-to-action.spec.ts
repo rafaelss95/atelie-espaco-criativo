@@ -14,7 +14,7 @@ import {
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
-const LABEL_SHARE_LIMIT = 0.25;
+const LABEL_SHARE_LIMIT = 0.45;
 const PENCIL_SHARE_LIMIT = 0.4;
 const shortPhoneViewport = { height: 640, width: 320 };
 
@@ -79,13 +79,14 @@ test('the label of the call stands above its words on a phone @no-tablet', async
 });
 
 for (const size of [shortPhoneViewport, phoneViewport, largePhoneViewport]) {
-  test(`the label of the call leaves most of the card to its words at ${sizeName(
-    size,
-  )} @no-tablet`, async ({ page }) => {
+  test(`the label of the call is wide and low in its card at ${sizeName(size)} @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(size);
     await page.goto('/');
-    const { card, label } = await callBoxes(page);
-    expect(areaOf(label)).toBeLessThan(areaOf(card) * LABEL_SHARE_LIMIT);
+    const { card, label, words } = await callBoxes(page);
+    expect(label.width).toBeGreaterThanOrEqual(words.width);
+    expect(label.height).toBeLessThan(card.height * LABEL_SHARE_LIMIT);
   });
 }
 
@@ -100,7 +101,7 @@ test('the label of the call stands on the left of its words on a wide screen @no
   expect(centerOf(heading).top).toBeLessThan(label.y + label.height);
 });
 
-for (const size of [phoneViewport, tabletViewport, desktopViewport]) {
+for (const size of [shortPhoneViewport, phoneViewport, tabletViewport, desktopViewport]) {
   test(`the capybara of the call writes on the line of the name at ${sizeName(
     size,
   )} @no-tablet`, async ({ page }) => {
@@ -121,10 +122,6 @@ test('the capybara of the call rests with reduced motion', async ({ page }) => {
   expect(await call.evaluate(motionCount)).toBe(0);
 });
 
-function areaOf({ height, width }: Box): number {
-  return height * width;
-}
-
 async function callBoxes(page: Page): Promise<CallBoxes> {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const call = callOf(page);
@@ -132,7 +129,8 @@ async function callBoxes(page: Page): Promise<CallBoxes> {
     button: await boxOf(orderButton(call)),
     card: await boxOf(call.getByRole('article')),
     heading: await boxOf(call.getByRole('heading')),
-    label: await boxOf(call.locator('[data-part="process-label"]')),
+    label: await boxOf(call.locator('[data-part="blank-label"]')),
+    words: await boxOf(call.getByRole('paragraph').last()),
   };
 }
 
@@ -163,4 +161,4 @@ function pencilShareOf(label: Element): number {
   return Infinity;
 }
 
-type CallBoxes = { button: Box; card: Box; heading: Box; label: Box };
+type CallBoxes = { button: Box; card: Box; heading: Box; label: Box; words: Box };
