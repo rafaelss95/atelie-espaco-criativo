@@ -1,8 +1,6 @@
 import type { Page } from '#scripts/state';
 import { findPart } from '#scripts/elements';
-import { readStored, StorageKind, writeStored } from '#scripts/storage';
-
-const WISH_STORAGE_KEY = 'student-wish';
+import { readStored, StorageKind, STUDENT_WISH_STORAGE_KEY, writeStored } from '#scripts/storage';
 
 export function startStudentWish({ signal }: Page): void {
   findPart('student-call', HTMLElement)?.addEventListener(
@@ -13,7 +11,7 @@ export function startStudentWish({ signal }: Page): void {
     { signal },
   );
   const checkbox = document.querySelector<HTMLInputElement>('[data-student-price]');
-  const wish = readStored(StorageKind.SESSION, WISH_STORAGE_KEY);
+  const wish = readStored(StorageKind.SESSION, STUDENT_WISH_STORAGE_KEY);
   if (checkbox == null || wish == null) {
     return;
   }
@@ -28,5 +26,5 @@ export function startStudentWish({ signal }: Page): void {
 }
 
 function saveWish(isWanted: boolean): void {
-  writeStored(StorageKind.SESSION, WISH_STORAGE_KEY, String(isWanted));
+  writeStored(StorageKind.SESSION, STUDENT_WISH_STORAGE_KEY, String(isWanted));
 }

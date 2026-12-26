@@ -2,12 +2,14 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelOrderStudent, labelOrderTotal } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { holdScripts } from '#tests/browser/helpers/hold-files';
 import { movedParts, watchMoves } from '#tests/browser/helpers/moves';
 import { orderMessage } from '#tests/browser/helpers/order-message';
 import { studentOf, totalOf } from '#tests/browser/helpers/student-checkbox';
 
 const FIRST_SCREEN_SHARE = 0.5;
 const KIT_NAME = 'Kit Básico';
+const KIT_PATH = '/catalogo/kit-basico';
 const KIT_TOTAL = 'R$ 32,90';
 const KIT_TOTAL_WITH_STUDENT = 'R$ 60,90';
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
@@ -115,6 +117,30 @@ test('an item opened after the card never shows its price without the extra @saf
   await expect(page.locator('html')).not.toHaveAttribute('data-bare-price');
 });
 
+test('an item that loads again has the extra before the scripts arrive @safari', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await chooseLabels(page);
+  await openWithoutScripts(page);
+  await expect(studentOf(page)).toBeChecked();
+  await expect(totalOf(page)).toHaveText(KIT_TOTAL_WITH_STUDENT);
+  await expect(page.locator('[data-part="former-total"]')).toContainText('R$ 64,50');
+  await expect(page.locator('[data-part="order-bar"]')).toContainText(KIT_TOTAL_WITH_STUDENT);
+});
+
+test('an item that loads again without the extra never shows it before the scripts arrive', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await chooseLabels(page);
+  await openKit(page);
+  await studentOf(page).uncheck();
+  await openWithoutScripts(page);
+  await expect(totalOf(page)).toHaveText(KIT_TOTAL);
+  await expect(studentOf(page)).not.toBeChecked();
+});
+
 function cardOf(page: Page): Locator {
   return page.locator('[data-part="student-call"]');
 }
@@ -136,6 +162,12 @@ async function expectKits(page: Page): Promise<void> {
 async function openKit(page: Page): Promise<void> {
   await page.getByRole('link', { name: KIT_NAME }).click();
   await expect(page.locator('[data-part="label-title"]')).toHaveText(KIT_NAME);
+}
+
+async function openWithoutScripts(page: Page): Promise<void> {
+  await holdScripts(page);
+  await page.goto(KIT_PATH, { waitUntil: 'commit' });
+  await expect(page.locator('[data-part="order-total"]')).toBeAttached();
 }
 
 function watchPrice(barePrice: string): void {

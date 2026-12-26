@@ -156,6 +156,8 @@ On the home page, the labels of the extra stand side by side on every screen, be
 
 The extra is not an item, so its card on the home page leads to the kits. The button in the card says so, and a touch anywhere on the card does the same. From then on every item opens with the extra chosen and its price in the total. The page of an item keeps the last answer of the visitor for the next items, until the tab closes. A visitor who never touches the card finds the extra out of every order.
 
+The extra that came from the card is already chosen when an item shows for the first time. `savedStudentScript` runs inside the page for that, before the other scripts arrive, so no price changes in sight.
+
 A scene that tells a story starts over each time the visitor comes back to it. That covers the talk of the labels, the children of the questions, the steps of the order, and the capybara that writes. It goes back to the start only when no part of it is on the screen, so nothing changes in sight.
 
 The entrance of a text or of a card happens once, and an open answer stays as it is, because nobody should wait to read again.
