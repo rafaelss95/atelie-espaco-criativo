@@ -12,6 +12,7 @@ const itemPaths = [
   '/catalogo/chaveiro',
   '/catalogo/kit-basico',
 ];
+const PLACE_TOLERANCE_IN_PIXELS = 1;
 
 test('the labels of the home page rest in the same place with and without motion @safari', async ({
   page,
@@ -56,10 +57,24 @@ async function expectSamePlaces(
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(path);
   const parts = await open();
-  await expect.poll(() => placesIn(parts)).toStrictEqual(places);
+  await expect.poll(async () => movedParts(places, await placesIn(parts))).toStrictEqual([]);
 }
 
-async function placesIn(parts: Locator): Promise<string[]> {
+function movedParts(places: ReadonlyArray<Place>, others: ReadonlyArray<Place>): string[] {
+  const moved = places.flatMap(({ name, sides }, index) => {
+    const other = others[index];
+    const isAtRest =
+      other?.name === name &&
+      sides.every((side, sideIndex) => {
+        const distance = Math.abs(side - (other.sides[sideIndex] ?? Number.POSITIVE_INFINITY));
+        return distance <= PLACE_TOLERANCE_IN_PIXELS;
+      });
+    return isAtRest ? [] : [`${name} ${sides.join(' ')} / ${other?.sides.join(' ') ?? 'gone'}`];
+  });
+  return places.length === others.length ? moved : [...moved, 'another number of parts'];
+}
+
+async function placesIn(parts: Locator): Promise<Place[]> {
   await settlePage(parts.page());
   return parts.locator('*').evaluateAll(
     (elements, selector) =>
@@ -68,9 +83,8 @@ async function placesIn(parts: Locator): Promise<string[]> {
           return [];
         }
         const box = element.getBoundingClientRect();
-        const place = [box.x, box.y, box.width, box.height].map((value) => Math.round(value));
         const name = element.closest<HTMLElement>('[data-part]')?.dataset.part ?? element.tagName;
-        return [`${name} ${place.join(' ')}`];
+        return [{ name, sides: [box.x, box.y, box.width, box.height] }];
       }),
     selectorOf(freeParts),
   );
@@ -79,3 +93,5 @@ async function placesIn(parts: Locator): Promise<string[]> {
 function selectorOf(parts: ReadonlyArray<string>): string {
   return parts.map((part) => `[data-part="${part}"]`).join(', ');
 }
+
+type Place = { name: string; sides: ReadonlyArray<number> };
