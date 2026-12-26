@@ -10,7 +10,8 @@ export function overlayAddressFrom(href: string): OverlayAddress | null {
 
 export function overlayHref(href: string, { route, view }: OverlayAddress): string {
   const url = new URL(pageHref(href));
-  url.searchParams.set(route, view);
+  const word = view.length === 0 ? route : `${route}=${view}`;
+  url.search = url.search.length === 0 ? word : `${url.search}&${word}`;
   return url.href;
 }
 

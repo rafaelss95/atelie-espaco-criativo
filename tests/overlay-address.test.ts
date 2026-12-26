@@ -3,11 +3,11 @@ import { OverlayRoute } from '#source/overlay';
 import { overlayAddressFrom, overlayHref, pageHref } from '#source/overlay-address';
 
 const PAGE = 'https://example.com/catalogo/kit-basico';
-const picture = { route: OverlayRoute.LABEL_PICTURE, view: 'ampliada' };
+const picture = { route: OverlayRoute.LABEL_PICTURE, view: '' };
 const uses = { route: OverlayRoute.LABEL_USES, view: 'garrafas' };
 
 test('each dialog adds a word of its own to the address of the page', () => {
-  expect(overlayHref(PAGE, picture)).toBe(`${PAGE}?foto=ampliada`);
+  expect(overlayHref(PAGE, picture)).toBe(`${PAGE}?foto`);
   expect(overlayHref(PAGE, uses)).toBe(`${PAGE}?onde-usar=garrafas`);
 });
 
@@ -20,8 +20,16 @@ test('an address holds one dialog at a time', () => {
   expect(overlayHref(overlayHref(PAGE, picture), uses)).toBe(`${PAGE}?onde-usar=garrafas`);
 });
 
+test('the word of a dialog comes after the rest of the address', () => {
+  expect(overlayHref(`${PAGE}?origem=story#etiquetas`, picture)).toBe(
+    `${PAGE}?origem=story&foto#etiquetas`,
+  );
+});
+
 test('an address gives back the route and the view of its dialog', () => {
-  expect(overlayAddressFrom(overlayHref(PAGE, uses))).toStrictEqual(uses);
+  for (const address of [picture, uses]) {
+    expect(overlayAddressFrom(overlayHref(PAGE, address))).toStrictEqual(address);
+  }
 });
 
 test('the address of a page has no dialog', () => {
@@ -37,7 +45,5 @@ test.each(['', '#etiquetas', '?origem=story%20novo', '?origem=story#etiquetas'])
 );
 
 test('the address of a page keeps everything except the dialog', () => {
-  expect(pageHref(`${PAGE}?origem=story&foto=ampliada#etiquetas`)).toBe(
-    `${PAGE}?origem=story#etiquetas`,
-  );
+  expect(pageHref(`${PAGE}?origem=story&foto#etiquetas`)).toBe(`${PAGE}?origem=story#etiquetas`);
 });
