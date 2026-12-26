@@ -40,6 +40,10 @@ The Worker sends every page address that does not exist to the home page. The AP
 
 Each school label has its own address under `/catalogo`. Its text, price, and options come from the `school_labels` table. An extra that adds to the price of any label comes from `school_label_extras`. The build reads the migrations, so a change of a label is a new migration and a new publication.
 
+The production time of each label comes from `school_label_production_times`, in business days. A label has one row for each quantity where its time changes, and the row of one unit is required. The quantity counts how many of the item an order takes, not the labels inside it. The pages offer no quantity yet, so they read only the row of one unit.
+
+The page of an item tells its own production time. The home page tells the shortest and the longest, or a single time when every item takes the same.
+
 Serve `public/favicon.ico`.
 
 Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the look, the place, and the text, so the note sits in the lower right corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.

@@ -22,7 +22,6 @@ export const shop = {
   instagram: 'atelieespacocriativo__',
   name: 'Ateliê Espaço Criativo',
   ownerBirthDate: '2001-02-04',
-  productionBusinessDays: 3,
   website: 'https://atelieespacocriativo.com.br',
   whatsapp: '5579999211250',
   workerHost: 'atelie.espacocriativo.workers.dev',

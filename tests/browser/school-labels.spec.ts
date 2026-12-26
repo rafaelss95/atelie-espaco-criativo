@@ -3,12 +3,16 @@ import { expect, test } from '@playwright/test';
 import {
   copy,
   labelOrderGreeting,
+  productionTimeAnswer,
+  productionTimeNote,
   schoolLabelClass,
   schoolLabelMaterial,
   schoolLabelPrice,
   schoolLabelQuantity,
   schoolLabelTheme,
 } from '#source/copy';
+import { productionTimeRange } from '#source/production-time';
+import { schoolLabelPath } from '#source/school-label-path';
 import { activeSchoolLabels } from '#source/school-labels';
 import { pickupSentence } from '#source/shop';
 import { boxOf } from '#tests/browser/helpers/boxes';
@@ -188,11 +192,12 @@ test('the pages offer delivery in Aracaju and not in the whole country', async (
 test('the questions tell the payment and the delivery and a label does not ask', async ({
   page,
 }) => {
+  const productionTime = productionTimeRange(await activeSchoolLabels());
   await page.goto('/');
   for (const [question, answer] of [
     [copy.text.faqPaymentQuestion, copy.text.faqPaymentAnswer],
     [copy.text.faqDeliveryQuestion, `${copy.text.faqDeliveryAnswer}\n${pickupSentence()}`],
-    [copy.text.faqProductionTimeQuestion, copy.text.faqProductionTimeDetail],
+    [copy.text.faqProductionTimeQuestion, productionTimeAnswer(productionTime)],
   ] as const) {
     const item = page.locator('[data-part="faq-item"]', { hasText: question });
     await item.locator('summary').click();
@@ -202,6 +207,16 @@ test('the questions tell the payment and the delivery and a label does not ask',
   }
   await page.goto(KIT_PATH);
   await expect(page.locator('[data-part="label-form"]').getByRole('radio')).toHaveCount(0);
+});
+
+test('every label tells its own production time', async ({ page }) => {
+  const labels = await activeSchoolLabels();
+  expect(labels).not.toHaveLength(0);
+  for (const { productionBusinessDays, slug } of labels) {
+    await page.goto(schoolLabelPath(slug));
+    const form = page.locator('[data-part="label-form"]');
+    await expect(form).toContainText(productionTimeNote(productionBusinessDays));
+  }
 });
 
 test('a label opens the desk without leaving the page @safari', async ({ page }) => {

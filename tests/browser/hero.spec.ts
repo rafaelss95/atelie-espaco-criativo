@@ -1,6 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
+import { copy, productionTimePromise } from '#source/copy';
+import { productionTimeRange } from '#source/production-time';
+import { activeSchoolLabels } from '#source/school-labels';
 import { boxOf, horizontalOverflow, screenOf } from '#tests/browser/helpers/boxes';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import {
@@ -129,11 +131,12 @@ for (const { direction, name } of swipes) {
 }
 
 test('the art, the time, and the delivery stand right below the order', async ({ page }) => {
+  const productionTime = productionTimeRange(await activeSchoolLabels());
   await page.goto('/');
   const promises = page.locator('[data-part="hero-promises"]');
   await expect(promises.getByRole('listitem')).toHaveText([
     copy.text.heroPromiseArt,
-    copy.text.heroPromiseTime,
+    productionTimePromise(productionTime),
     copy.text.heroPromiseDelivery,
   ]);
   const order = await boxOf(page.locator('[data-part="hero-whatsapp"]'));

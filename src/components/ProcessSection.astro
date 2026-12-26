@@ -8,8 +8,12 @@ import ProcessSteps from '#components/ProcessSteps.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SewingMachineIcon from '#components/SewingMachineIcon.astro';
-import { copy } from '#source/copy';
+import { copy, productionTimeDetail } from '#source/copy';
+import { productionTimeRange } from '#source/production-time';
+import { activeSchoolLabels } from '#source/school-labels';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
+
+const productionTime = productionTimeRange(await activeSchoolLabels());
 ---
 <Section ariaLabel={copy.text.howWeFulfillOrdersHeading} id="como-funciona">
   <SectionHeading
@@ -36,7 +40,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
     </ProcessStep>
     <ProcessStep position={2} title={copy.text.processStepProduction}>
       <ProcessPile slot="picture" />
-      {copy.text.processStepProductionDetail}
+      {productionTimeDetail(productionTime)}
     </ProcessStep>
     <ProcessStep position={3} title={copy.text.processStepDelivery}>
       <ProcessGift slot="picture" />

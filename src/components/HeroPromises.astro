@@ -1,10 +1,13 @@
 ---
 import CheckIcon from '#components/CheckIcon.astro';
-import { copy } from '#source/copy';
+import { copy, productionTimePromise } from '#source/copy';
+import { productionTimeRange } from '#source/production-time';
+import { activeSchoolLabels } from '#source/school-labels';
 
+const productionTime = productionTimeRange(await activeSchoolLabels());
 const promises = [
   copy.text.heroPromiseArt,
-  copy.text.heroPromiseTime,
+  productionTimePromise(productionTime),
   copy.text.heroPromiseDelivery,
 ];
 ---

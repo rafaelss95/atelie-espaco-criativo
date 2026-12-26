@@ -1,4 +1,5 @@
-import { countedText } from '@rafaelss95/toolkit/counted-text';
+import { countedText, countForm } from '@rafaelss95/toolkit/counted-text';
+import type { ProductionTimeRange } from '#source/production-time';
 import { businessHoursText, shop } from '#source/shop';
 import { siteUrl } from '#source/site-url';
 
@@ -72,8 +73,6 @@ export const copy = {
       'Aceitamos Pix e cartão. No cartão, são somadas as taxas da maquininha. O pagamento é do valor total das etiquetas, combinado pelo WhatsApp, e o pedido só fica confirmado quando você envia o comprovante.',
     faqPaymentQuestion: 'Como funciona o pagamento?',
     faqPickupHeading: 'Retirada no ateliê',
-    faqProductionTimeAnswer: `O prazo de produção é de ${shop.productionBusinessDays} dias úteis, contados a partir do dia seguinte ao pagamento.`,
-    faqProductionTimeDetail: `São ${shop.productionBusinessDays} dias úteis, contados a partir do dia seguinte ao pagamento. Depois combinamos pelo WhatsApp a entrega ou a retirada.`,
     faqProductionTimeQuestion: 'Qual é o prazo de produção?',
     faqSectionHeading: 'Antes de pedir',
     feedbacksLabel: 'Feedbacks',
@@ -85,7 +84,6 @@ export const copy = {
     footerShopName: 'Ateliê Espaço Criativo',
     heroPromiseArt: 'Você aprova a arte antes',
     heroPromiseDelivery: 'Entrega em Aracaju e regiões próximas',
-    heroPromiseTime: `Produção em ${shop.productionBusinessDays} dias úteis`,
     homeBrandAriaLabel: 'Ateliê Espaço Criativo, início',
     homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
@@ -188,7 +186,6 @@ export const copy = {
     processStepPersonalization: 'Personalização',
     processStepPersonalizationDetail: 'Criamos a arte com nome e tema, e você aprova.',
     processStepProduction: 'Produção',
-    processStepProductionDetail: `Produzimos tudo com cuidado em ${shop.productionBusinessDays} dias úteis.`,
     schoolClassLabel: 'Turma',
     schoolClassPlaceholder: 'Ex.: Jardim',
     schoolLabelMaterialLabel: 'Material',
@@ -267,6 +264,25 @@ export function labelUsesNote(theme: string): string {
   return `Esta imagem é ilustrativa. A arte do pedido segue ${chosenTheme} e só é produzida depois de sua aprovação.`;
 }
 
+export function productionTimeAnswer(range: ProductionTimeRange): string {
+  const { longest, shortest } = range;
+  const verb = countForm(longest, 'É', 'São');
+  const variation = shortest === longest ? '' : ' conforme o item,';
+  return `${verb} ${productionTimeText(range)},${variation} ${productionTimeStart(longest)} Depois combinamos pelo WhatsApp a entrega ou a retirada.`;
+}
+
+export function productionTimeDetail(range: ProductionTimeRange): string {
+  return `Produzimos tudo com cuidado em ${productionTimeText(range)}.`;
+}
+
+export function productionTimeNote(businessDays: number): string {
+  return `O prazo de produção é de ${businessDaysText(businessDays)}, ${productionTimeStart(businessDays)}`;
+}
+
+export function productionTimePromise(range: ProductionTimeRange): string {
+  return `Produção em ${productionTimeText(range)}`;
+}
+
 export function schoolLabelClass(value: string): string {
   return `Turma: ${value}`;
 }
@@ -309,6 +325,20 @@ export function schoolLabelTotal(count: number): string {
 
 export function studentPrice(price: string): string {
   return `+ ${price}`;
+}
+
+function businessDaysText(businessDays: number): string {
+  return countedText(businessDays, 'dia útil', 'dias úteis');
+}
+
+function productionTimeStart(businessDays: number): string {
+  const counted = countForm(businessDays, 'contado', 'contados');
+  return `${counted} a partir do dia seguinte ao pagamento.`;
+}
+
+function productionTimeText({ longest, shortest }: ProductionTimeRange): string {
+  const text = businessDaysText(longest);
+  return shortest === longest ? text : `${String(shortest)} a ${text}`;
 }
 
 type CopyPage = { canonical: string; description: string; title: string };
