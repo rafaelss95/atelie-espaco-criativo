@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import type { NamedBox } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import { INSTAGRAM_URL } from '#source/shop';
-import { whatsappSiteOrderHref } from '#source/whatsapp-href';
+import { whatsappSiteHref } from '#source/whatsapp-href';
 import {
   boxOf,
   centerOf,
@@ -195,7 +195,7 @@ for (const size of [phoneViewport, tabletViewport, laptopViewport, desktopViewpo
     const order = headerLink(page, copy.text.whatsappWord);
     await expect(order.getByText(copy.text.orderLabel)).toBeVisible();
     await expect(order.locator('svg')).toBeVisible();
-    await expect(order).toHaveAttribute('href', whatsappSiteOrderHref());
+    await expect(order).toHaveAttribute('href', whatsappSiteHref());
     await expect(order).toHaveCSS('background-color', await tokenColor(page, '--color-whatsapp'));
   });
 }

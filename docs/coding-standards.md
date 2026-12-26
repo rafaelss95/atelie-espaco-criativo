@@ -32,13 +32,13 @@ A value that repeats is a token in `src/styles/tokens.css`. A look that componen
 
 Name files, folders, and images in English. Keep the route files in `src/pages` in Portuguese.
 
-Do not use a retired Pages host. The WhatsApp number and every address of the shop live in `source/shop.ts`. The official address of the site is `shop.website`, and nothing else repeats it. A preview shares its own picture, from an address made of its branch and `shop.workerHost`, so its link shows the picture before the site is published.
+Do not use a retired Pages host. The WhatsApp number, the delivery area, the time zone, and every address of the shop live in `source/shop.ts`, and no text or script writes them again. The official address of the site is `shop.website`, and nothing else repeats it. A preview shares its own picture, from an address made of its branch and `shop.workerHost`, so its link shows the picture before the site is published.
 
 Do not keep draft experiments in the repository.
 
 The Worker sends every page address that does not exist to the home page. The API and the files keep answering `404`.
 
-Each school label has its own address under `/catalogo`. Its text, price, and options come from the `school_labels` table. An extra that adds to the price of any label comes from `school_label_extras`. The build reads the migrations, so a change of a label is a new migration and a new publication.
+Each school label has its own address under `/catalogo`. Its text, price, and options come from the `school_labels` table. The `material_kind` of a label says what it is made of, and stays empty where the shopper chooses the material. An extra that adds to the price of any label comes from `school_label_extras`. The build reads the migrations, so a change of a label is a new migration and a new publication.
 
 The production time of each label comes from `school_label_production_times`, in business days. A label has one row for each quantity where its time changes, and the row of one unit is required. The quantity counts how many of the item an order takes, not the labels inside it. The pages offer no quantity yet, so they read only the row of one unit.
 
@@ -106,7 +106,7 @@ The address of the shop in an answer is a link that searches for the same words 
 
 On a narrow screen the header is one row. The logo sits on the left. The menu, theme switch, Instagram, and WhatsApp sit on the right in that order, centered vertically. Those controls stay visible, do not wrap, and do not overlap.
 
-Every link to WhatsApp opens with a message already written, so the shop knows why the visitor came. The text is a required part of `whatsappMeHref`.
+Every link to WhatsApp opens with a message already written, so the shop knows why the visitor came. The text is a required part of `whatsappMeHref`. A link outside an order takes it from `whatsappSiteHref`, and `WhatsappReason` holds the reasons.
 
 WhatsApp is a button with words in the header. A small phone has room for the words alone, and the narrowest one for the icon alone. On a wide screen the links have the same room on both sides. No other WhatsApp button floats over the page.
 

@@ -1,16 +1,16 @@
 import type { SchoolLabel, SchoolLabelItem } from '#source/school-labels';
+import { labelSizes } from '#source/label-sizes';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind';
 
 const categoriesWithTotal = new Set([SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]);
-const stickerMarks = new Set(['P', 'M', 'G']);
 
 export function comesInOneSize({ options }: SchoolLabel): boolean {
   return options.some(({ kind }) => kind === SchoolLabelOptionKind.SIZE);
 }
 
-export function isStickerSize({ mark = '' }: SchoolLabelItem): boolean {
-  return stickerMarks.has(mark);
+export function isStickerSize({ mark }: SchoolLabelItem): boolean {
+  return labelSizes.some((labelSize) => labelSize.mark === mark);
 }
 
 export function sizeCounts({ items }: SchoolLabel): number[] {

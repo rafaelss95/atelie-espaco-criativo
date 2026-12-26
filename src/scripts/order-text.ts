@@ -15,7 +15,7 @@ import {
   schoolLabelTheme,
 } from '#source/copy';
 import { pageHref } from '#source/dialog-address';
-import { whatsappMeHref, whatsappSiteOrderHref } from '#source/whatsapp-href';
+import { whatsappMeHref, whatsappSiteHref } from '#source/whatsapp-href';
 
 export function startOrderLinks({ signal }: Page): void {
   const detail = findPart('label-detail', HTMLElement);
@@ -34,7 +34,7 @@ function labelOrderHref(detail: HTMLElement): string {
   const label = findPart('label-title', HTMLElement, detail)?.textContent.trim() ?? '';
   const form = findPart('label-form', HTMLFormElement, detail);
   if (label.length === 0 || form == null) {
-    return whatsappSiteOrderHref();
+    return whatsappSiteHref();
   }
   const student = fieldValue(form, '[name=label-student]:checked');
   const { name, schoolClass } = orderWords();

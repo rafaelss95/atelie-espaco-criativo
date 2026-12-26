@@ -1,10 +1,10 @@
 ---
 import type { Metrics } from '#source/metrics';
 import BackLink from '#components/BackLink.astro';
-import { copy } from '#source/copy';
+import { copy, WhatsappReason } from '#source/copy';
 import { DateFormat, formatDate } from '#source/format-date';
 import { privacyTopics } from '#source/privacy-topics';
-import { whatsappSiteQuestionHref } from '#source/whatsapp-href';
+import { whatsappSiteHref } from '#source/whatsapp-href';
 
 type Props = { metrics: Metrics };
 
@@ -29,7 +29,7 @@ const policyUpdateDate = new Date('2026-12-23T12:00:00-03:00');
       {copy.text.privacyRightsText}{' '}
       <a
         class="inline-link"
-        href={whatsappSiteQuestionHref()}
+        href={whatsappSiteHref(WhatsappReason.QUESTION)}
         rel="noopener"
         target="_blank"
       >

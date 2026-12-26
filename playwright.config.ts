@@ -1,5 +1,6 @@
 import type { PlaywrightWorkerOptions } from '@playwright/test';
 import { defineConfig } from '@playwright/test';
+import { shop } from '#source/shop';
 import { METRICS_ADDRESS, METRICS_PORT_NUMBER } from '#tests/browser/helpers/metrics-site';
 
 const chromium = {
@@ -14,7 +15,6 @@ const SCREENSHOT_DIFFERENCE_RATIO = 0.01;
 const SERVER_TIMEOUT_IN_MILLISECONDS = 15_000;
 const STEP_TIMEOUT_IN_MILLISECONDS = 20_000;
 const TEST_TIMEOUT_IN_MILLISECONDS = 90_000;
-const TIME_ZONE = 'America/Maceio';
 const phone = { hasTouch: true, isMobile: true, viewport: { height: 844, width: 390 } } as const;
 
 export default defineConfig({
@@ -58,7 +58,7 @@ export default defineConfig({
     browserName: 'chromium',
     deviceScaleFactor: 1,
     locale: LOCALE,
-    timezoneId: TIME_ZONE,
+    timezoneId: shop.timeZone,
   },
   webServer: [
     {

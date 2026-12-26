@@ -6,12 +6,12 @@ import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import TextWithAddress from '#components/TextWithAddress.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
-import { copy, productionTimeAnswer } from '#source/copy';
+import { copy, productionTimeAnswer, WhatsappReason } from '#source/copy';
 import { productionTimeRange } from '#source/production-time';
 import { SchoolChildName } from '#source/school-child-name';
 import { activeSchoolLabels } from '#source/school-labels';
 import { pickupSentence } from '#source/shop';
-import { whatsappSiteQuestionHref } from '#source/whatsapp-href';
+import { whatsappSiteHref } from '#source/whatsapp-href';
 
 const productionTime = productionTimeRange(await activeSchoolLabels());
 const questions = [
@@ -67,7 +67,7 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
       <div class="faq-section-ask">
         <FaqChildren />
         <WhatsAppButton
-          href={whatsappSiteQuestionHref()}
+          href={whatsappSiteHref(WhatsappReason.QUESTION)}
           label={copy.text.faqAskLabel}
           partId="faq-whatsapp"
         />

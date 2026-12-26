@@ -4,6 +4,7 @@ import { hasTexts, isListOf, isPayload, parsedJson } from '#source/api-payload';
 import { migratedDatabase } from '#source/local-api';
 import { productionBusinessDaysOf } from '#source/production-time';
 import { SchoolLabelCategory } from '#source/school-label-category';
+import { SchoolLabelMaterialKind } from '#source/school-label-material-kind';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind';
 import { toneAt } from '#source/school-label-tone';
 
@@ -16,6 +17,7 @@ const ACTIVE_LABELS_QUERY = `
   ORDER BY sort_order
 `;
 const categories = new Set<unknown>(Object.values(SchoolLabelCategory));
+const materialKinds = new Set<unknown>(Object.values(SchoolLabelMaterialKind));
 const optionKinds = new Set<unknown>(Object.values(SchoolLabelOptionKind));
 
 export async function activeSchoolLabels(): Promise<ReadonlyArray<SchoolLabel>> {
@@ -33,6 +35,10 @@ function isChoice(value: unknown): value is SchoolLabelChoice {
 
 function isItem(value: unknown): value is SchoolLabelItem {
   return isPayload(value) && hasTexts(value, ['title']);
+}
+
+function isMaterialKind(value: unknown): value is SchoolLabelMaterialKind {
+  return materialKinds.has(value);
 }
 
 function isOption(value: unknown): value is SchoolLabelOption {
@@ -64,6 +70,7 @@ function schoolLabelOf(row: DatabaseRow, tone: SchoolLabelTone): SchoolLabel[] {
       items,
       itemsHeading: optionalText(row.items_heading),
       material: String(row.material),
+      materialKind: isMaterialKind(row.material_kind) ? row.material_kind : null,
       materialUse: String(row.material_use),
       name: String(row.name),
       options,
@@ -84,6 +91,7 @@ export type SchoolLabel = {
   items: ReadonlyArray<SchoolLabelItem>;
   itemsHeading: string | null;
   material: string;
+  materialKind: SchoolLabelMaterialKind | null;
   materialUse: string;
   name: string;
   options: ReadonlyArray<SchoolLabelOption>;

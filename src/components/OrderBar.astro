@@ -3,7 +3,7 @@ import ArrowRightIcon from '#components/ArrowRightIcon.astro';
 import OrderButtonText from '#components/OrderButtonText.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { firstPrice } from '#source/school-label-price';
-import { whatsappSiteOrderHref } from '#source/whatsapp-href';
+import { whatsappSiteHref } from '#source/whatsapp-href';
 
 type Props = { label: SchoolLabel };
 
@@ -12,7 +12,7 @@ const { label } = Astro.props;
 <a
   class="order-bar"
   data-part="order-bar"
-  href={whatsappSiteOrderHref()}
+  href={whatsappSiteHref()}
   rel="noopener"
   target="_blank"
 >
