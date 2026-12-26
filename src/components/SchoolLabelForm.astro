@@ -147,7 +147,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       --extra-lines:
         inset 0.0625rem 0.0625rem var(--color-border),
         inset -0.0625rem -0.125rem var(--color-border);
-      --extra-pictures-width: 15.25rem;
+      --extra-pictures-width: 14.5rem;
       --form-display: grid;
       --form-fields-display: contents;
       --form-name-column: 1 / -1;
@@ -173,7 +173,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     @media (--large-screen) {
       flex-direction: column;
       grid-area: choices;
-      padding: var(--form-choices-start, 0) var(--card-room) var(--space-14);
+      padding: var(--form-choices-start, 0) var(--card-room) var(--space-10);
     }
   }
 
@@ -304,7 +304,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   .school-label-form[data-extra='below-choices'] {
     @media (--large-screen) {
       --form-choices-start: var(--space-12);
-      --form-data-height: 21.875rem;
+      --form-data-height: 22.75rem;
       grid-template:
         'choices data' auto
         'extra data' minmax(0, 1fr)
@@ -324,7 +324,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
   .school-label-form[data-extra='whole-column'] {
     @media (--large-screen) {
-      --form-data-height: 21.875rem;
+      --form-data-height: 22.75rem;
       grid-template:
         'extra data' minmax(0, 1fr)
         'extra payment' auto / minmax(0, 25fr) minmax(0, 22fr);

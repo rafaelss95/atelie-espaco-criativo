@@ -3,13 +3,19 @@ import { expect, test } from '@playwright/test';
 import { copy, labelExtraPrice } from '#source/copy';
 import { boxesOf, boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import { openLabelExtra } from '#tests/browser/helpers/label-extra';
-import { desktopViewport, laptopViewport, tabletViewport } from '#tests/browser/helpers/viewports';
+import {
+  desktopViewport,
+  laptopViewport,
+  phoneViewport,
+  tabletViewport,
+} from '#tests/browser/helpers/viewports';
 
 const KEYCHAIN_PATH = '/catalogo/chaveiro';
 const KIT_PATH = '/catalogo/kit-basico';
 const LABEL_COUNT = 2;
 const LOOSE_LABEL = '[data-part="label-with-student"]';
 const MIDDLE_IN_PIXELS = 2;
+const ROOM_IN_PIXELS = 12;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const WIDER_SHARE = 1.25;
@@ -41,20 +47,25 @@ for (const { paths, viewport } of [
         );
       }
       expect(box.y + box.height, path).toBeLessThan(labelsBox.y);
-      expect(labelsBox.x + labelsBox.width, path).toBeCloseTo(card.x + card.width, 0);
-      expect(labelsBox.y + labelsBox.height, path).toBeCloseTo(card.y + card.height, 0);
+      expect(card.x + card.width - labelsBox.x - labelsBox.width, path).toBeCloseTo(
+        ROOM_IN_PIXELS,
+        0,
+      );
+      expect(card.y + card.height - labelsBox.y - labelsBox.height, path).toBeCloseTo(
+        ROOM_IN_PIXELS,
+        0,
+      );
     }
   });
 
   test(`the box of the extra has the same room around it in every item at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
-    const { above, below, beside } = await boxRoom(page, viewport, SHEET_PATH);
     for (const path of paths) {
       const room = await boxRoom(page, viewport, path);
-      expect(room.above, path).toBeCloseTo(above, 0);
-      expect(room.below, path).toBeCloseTo(below, 0);
-      expect(room.beside, path).toBeCloseTo(beside, 0);
+      expect(room.above, path).toBeCloseTo(ROOM_IN_PIXELS, 0);
+      expect(room.below, path).toBeCloseTo(ROOM_IN_PIXELS, 0);
+      expect(room.beside, path).toBeCloseTo(ROOM_IN_PIXELS, 0);
     }
   });
 
@@ -68,6 +79,19 @@ for (const { paths, viewport } of [
       expect(Math.abs(centerOf(detail).top - centerOf(labelsBox).top), path).toBeLessThan(
         MIDDLE_IN_PIXELS,
       );
+    }
+  });
+}
+
+for (const viewport of [desktopViewport, laptopViewport, tabletViewport, phoneViewport]) {
+  test(`the extra starts in line with the name of the item at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    for (const path of everyPath) {
+      const extra = await openLabelExtra(page, viewport, path);
+      const name = await boxOf(extra.getByText(copy.text.labelExtraAdd));
+      const title = await boxOf(page.getByRole('heading', { level: 1 }));
+      expect(name.x, path).toBeCloseTo(title.x, 0);
     }
   });
 }

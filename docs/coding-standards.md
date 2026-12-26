@@ -112,7 +112,9 @@ The extra is the child as a drawing, with the hair and the uniform of the child.
 
 `LabelExtraPlace` says how much of the middle column the extra takes on a wide screen. On a kit and on a sheet it stands beside the total. The sticker and the keychain have less to choose, so there the extra fills the rest of the column, with its words above two loose labels that lean. The card stays as tall as the one of a kit.
 
-On a phone, the price of the extra stands below its box, and both end in line with the total. On a wider screen its name, its price, and its box share one line in every item, and the box keeps the same room above and beside it. Where the labels are a band, its words stand in the middle of the height below that line. The band is wider where the order is one column than where the extra stands beside the total.
+On every screen the extra starts in line with the name of the item and keeps the same room above, below, and on the right of its parts. A band of labels has round corners and never touches the edges of the card.
+
+On a phone, the price of the extra stands below its box, and both end on the same line. On a wider screen its name, its price, and its box share one line in every item. Where the labels are a band, its words stand in the middle of the height below that line. The band is wider where the order is one column than where the extra stands beside the total.
 
 On a wide screen the card of each amount of stickers shows as many stickers. They follow the name and the class while the visitor types, with the words of the empty fields until then. A narrower screen does not bring the drawing.
 

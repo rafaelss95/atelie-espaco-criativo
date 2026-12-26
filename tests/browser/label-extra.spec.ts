@@ -28,6 +28,7 @@ const MIDDLE_IN_PIXELS = 2;
 const PICTURE_COUNT = 2;
 const READABLE_CONTRAST = 4.5;
 const RIGHT_SHARE = 0.75;
+const ROOM_IN_PIXELS = 12;
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const labels = await activeSchoolLabels();
 
@@ -190,21 +191,21 @@ test('the extra says its name, its price, and what it is', async ({ page }) => {
 });
 
 for (const viewport of [phoneViewport, narrowPhoneViewport]) {
-  test(`the price of the extra stands below its box, in line with the total, at ${String(
+  test(`the price of the extra stands below its box, on the same line of its right, at ${String(
     viewport.width,
   )} pixels @safari @no-tablet`, async ({ page }) => {
     const extra = await openLabelExtra(page, viewport, KIT_PATH);
+    const card = await boxOf(extra);
     const name = await boxOf(extra.getByText(copy.text.labelExtraAdd));
     const detail = await boxOf(extra.getByText(copy.text.labelExtraDetail));
     const price = await boxOf(extra.getByText(labelExtraPrice('R$ 28,00')));
     const box = await boxOf(extra.locator('[data-part="label-extra-box"]'));
-    const total = await boxOf(totalOf(page));
     expect(price.y).toBeGreaterThanOrEqual(box.y + box.height);
     expect(Math.abs(centerOf(name).top - centerOf(box).top)).toBeLessThan(MIDDLE_IN_PIXELS);
     expect(name.x + name.width).toBeLessThan(box.x);
     expect(detail.x + detail.width).toBeLessThan(price.x);
     for (const part of [box, price]) {
-      expect(part.x + part.width).toBeCloseTo(total.x + total.width, 0);
+      expect(card.x + card.width - part.x - part.width).toBeCloseTo(ROOM_IN_PIXELS, 0);
     }
   });
 }
@@ -223,12 +224,16 @@ for (const viewport of [tabletViewport, phoneViewport]) {
   });
 }
 
-test('the labels of the extra run from edge to edge on a phone @no-tablet', async ({ page }) => {
+test('the labels of the extra start with its words and keep off the edges on a phone @no-tablet', async ({
+  page,
+}) => {
   const extra = await openLabelExtra(page, phoneViewport, KIT_PATH);
   const card = await boxOf(extra);
   const labelsBox = await boxOf(extra.getByRole('img'));
-  expect([labelsBox.x, labelsBox.width]).toStrictEqual([card.x, card.width]);
-  expect(labelsBox.y + labelsBox.height).toBeCloseTo(card.y + card.height, 0);
+  const name = await boxOf(extra.getByText(copy.text.labelExtraAdd));
+  expect(labelsBox.x).toBeCloseTo(name.x, 0);
+  expect(card.x + card.width - labelsBox.x - labelsBox.width).toBeCloseTo(ROOM_IN_PIXELS, 0);
+  expect(card.y + card.height - labelsBox.y - labelsBox.height).toBeCloseTo(ROOM_IN_PIXELS, 0);
 });
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport]) {

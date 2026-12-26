@@ -15,6 +15,7 @@ const BORDER_IN_PIXELS = 2.5;
 const EXTRA = '[data-part="label-extra"]';
 const FORM = '[data-part="label-form"]';
 const ORDER = '[data-part="label-order-link"]';
+const ROOM_IN_PIXELS = 12;
 const TOTAL = '[data-part="order-total"]';
 const USES = '[data-part="label-uses"]';
 const slugs = ['kit-basico', 'cartela-avulsa', 'chaveiro'];
@@ -56,7 +57,7 @@ test('the extra beside the order button touches it and ends on its line @no-tabl
   }
 });
 
-test('the labels beside the total touch the order button and end on its line @no-tablet', async ({
+test('the labels beside the total keep the same room from the order button and from its line @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -64,8 +65,8 @@ test('the labels beside the total touch the order button and end on its line @no
     await page.goto(`/catalogo/${slug}`);
     const labels = await boxOf(page.locator(EXTRA).getByRole('img'));
     const order = await boxOf(page.locator(ORDER));
-    expect(labels.x + labels.width, slug).toBeCloseTo(order.x, 1);
-    expect(labels.y + labels.height, slug).toBeCloseTo(order.y + order.height, 1);
+    expect(order.x - labels.x - labels.width, slug).toBeCloseTo(ROOM_IN_PIXELS, 1);
+    expect(order.y + order.height - labels.y - labels.height, slug).toBeCloseTo(ROOM_IN_PIXELS, 1);
   }
 });
 

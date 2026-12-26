@@ -42,6 +42,7 @@ const { alt } = Astro.props;
   }
 
   .label-extra-pictures-children {
+    border-radius: 0 0 var(--radius-8) var(--radius-8);
     inset: -2rem 0 0;
     isolation: isolate;
     overflow: hidden;
@@ -50,6 +51,7 @@ const { alt } = Astro.props;
 
   .label-extra-pictures-labels {
     aspect-ratio: 37 / 12;
+    border-radius: var(--radius-8);
     display: block;
     filter: var(--cutout-filter);
     height: auto;
