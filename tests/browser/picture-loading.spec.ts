@@ -1,7 +1,8 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { holdScripts } from '#tests/browser/helpers/hold-files';
 import { holdPictures, isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
 import { pageGallery, photoButton } from '#tests/browser/helpers/label-gallery';
 import { phoneViewport } from '#tests/browser/helpers/viewports';
@@ -93,10 +94,6 @@ test('the name of a card says nothing about the photo that loads', async ({ page
   await expect(loadingOf(card)).toBeVisible();
   await expect(card).not.toHaveAccessibleName(new RegExp(copy.text.pictureLoading, 'u'));
 });
-
-async function holdScripts(page: Page): Promise<void> {
-  await page.route(/\.js$/u, () => Promise.resolve());
-}
 
 function loadingOf(picture: Locator): Locator {
   return picture.locator('[data-part="picture-loading"]').first();

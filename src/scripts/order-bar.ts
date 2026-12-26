@@ -13,7 +13,8 @@ export function startOrderBar({ signal }: Page): void {
   }
   const root = document.documentElement;
   const backToTop = findPart('back-to-top', HTMLElement);
-  let isButtonInSight = true;
+  let hasLookedForButton = false;
+  let isButtonInSight = false;
   let isWriting = false;
   const keepRoom = (): void => {
     const heightInPixels = bar.dataset.in == null ? 0 : bar.offsetHeight;
@@ -28,10 +29,15 @@ export function startOrderBar({ signal }: Page): void {
     (entries) => {
       isButtonInSight = (entries.at(-1)?.intersectionRatio ?? 0) >= BUTTON_IN_SIGHT_RATIO;
       update();
+      if (!hasLookedForButton) {
+        hasLookedForButton = true;
+        finishMotion(bar);
+      }
     },
     { threshold: BUTTON_IN_SIGHT_RATIO },
   );
   const sizeObserver = new ResizeObserver(keepRoom);
+  update();
   buttonObserver.observe(button);
   sizeObserver.observe(bar, { box: 'border-box' });
   watchWriting({
@@ -46,4 +52,10 @@ export function startOrderBar({ signal }: Page): void {
     buttonObserver.unobserve(button);
     sizeObserver.unobserve(bar);
   });
+}
+
+function finishMotion(element: Element): void {
+  for (const animation of element.getAnimations()) {
+    animation.finish();
+  }
 }

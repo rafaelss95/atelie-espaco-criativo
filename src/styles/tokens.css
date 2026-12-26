@@ -142,11 +142,11 @@
   --touch-size: 2.75rem;
 
   @media (--large-screen) {
-    --header-height: 4.25rem;
+    --header-height: calc(4.25rem + 0.0625rem);
   }
 
   @media (--medium-screen) {
-    --header-height: 3.75rem;
+    --header-height: calc(3.75rem + 0.0625rem);
   }
 }
 
