@@ -18,7 +18,7 @@ Options that exclude each other are one enum with a default, never a boolean for
 
 A component takes at most one boolean, for a yes or no that stands on its own, such as `shouldShineOnArrival`. The toolkit counts them, and a person tells whether one of them is really a look and belongs in an enum.
 
-A component says what it is on the screen. When the web already has a word for it, as in `Dialog`, `Tooltip`, `Chip`, or `TextField`, the component takes that word.
+A component says what it is on the screen. When the web already has a word for it, as in `Chip`, `Dialog`, `TextField`, or `Tooltip`, the component takes that word.
 
 A visitor selects in two ways. `RadioGroup` holds the `RadioButton` of each option when one of them is always on, and `RadioLook` says whether the chosen one shows a check or a filled card. `Checkbox` turns one thing on or off. No other component draws a selection of its own.
 
@@ -66,7 +66,7 @@ The desk keeps one height with any order and never scrolls, with one text at a t
 
 A dialog with a picture keeps its place while the picture loads. `PictureLoading` writes on a label until then.
 
-Every dialog has an address. Opening it adds a word of its own to the address of the page, as in `?foto` and `?onde-usar=medias`, and closing it takes that part away. A value stands only for a choice inside the dialog, so a dialog with nothing to choose has its word alone. `DialogRoute` holds the words, and the `Dialog` component asks for one, so a new dialog names its own. What the visitor types never enters the address.
+Every dialog has an address. Opening it adds a word of its own to the address of the page, as in `?foto` and `?onde-usar=medias`, and closing it takes that part away. A value stands only for a choice inside the dialog, so the enlarged picture and the whole desk have their word alone. `DialogRoute` holds the words, and the `Dialog` component asks for one, so a new dialog names its own. What the visitor types never enters the address.
 
 The back button closes a dialog and stays on the page. Opening adds a step to the history, and every other way to close takes the step back. Another size inside the dialog changes the address without a step. A dialog that opens from a link gets its step at the first touch, because a browser skips a step that no person asked for.
 

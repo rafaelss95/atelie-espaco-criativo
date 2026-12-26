@@ -1,5 +1,4 @@
 import { expect, test } from 'vitest';
-import { WHOLE_DESK_VIEW } from '#source/dialog';
 import { labelSizes } from '#source/label-sizes';
 import { labelUses } from '#source/label-uses';
 import { SchoolLabelCategory } from '#source/school-label-category';
@@ -28,13 +27,13 @@ test('a desk with sizes has a button for each size', () => {
   }
 });
 
-test('every button of a desk has a word of its own in the address', () => {
+test('every button of a desk except the whole one has a word of its own in the address', () => {
   for (const { views } of desks) {
     const words = views.map(({ view }) => view);
-    const [whole] = words;
-    expect(whole).toBe(WHOLE_DESK_VIEW);
+    const [whole, ...parts] = words;
+    expect(whole).toBe('');
     expect(new Set(words).size).toBe(words.length);
-    for (const word of words) {
+    for (const word of parts) {
       expect(word).toMatch(/^[a-z]+$/u);
     }
   }

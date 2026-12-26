@@ -119,7 +119,7 @@ test('a page opened from a link counts once more', async ({ page }) => {
 test('a dialog with its own address is not another page', async ({ page }) => {
   const visit = await openRecordedKit(page);
   await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
-  await expect(page).toHaveURL(`${KIT_PATH}?onde-usar=tudo`);
+  await expect(page).toHaveURL(`${KIT_PATH}?onde-usar`);
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(KIT_PATH);
   await expectHomeCountedNext(page, visit);

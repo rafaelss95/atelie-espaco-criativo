@@ -13,7 +13,12 @@ test('each dialog adds a word of its own to the address of the page', () => {
 
 test('another view takes the place of the first one', () => {
   const href = dialogHref(PAGE, uses);
-  expect(dialogHref(href, { ...uses, view: 'tudo' })).toBe(`${PAGE}?onde-usar=tudo`);
+  expect(dialogHref(href, { ...uses, view: 'copos' })).toBe(`${PAGE}?onde-usar=copos`);
+});
+
+test('the word stays alone when the choice inside the dialog goes away', () => {
+  const href = dialogHref(PAGE, uses);
+  expect(dialogHref(href, { ...uses, view: '' })).toBe(`${PAGE}?onde-usar`);
 });
 
 test('an address holds one dialog at a time', () => {
