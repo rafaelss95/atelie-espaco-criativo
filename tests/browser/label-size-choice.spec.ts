@@ -115,7 +115,7 @@ test('the top of a sheet names every material of its choices', async ({ page }) 
   for (const path of [SHEET_PATH, '/catalogo/cartela-avulsa-mista']) {
     await page.goto(path);
     await expect(page.locator('[data-part="label-material"]')).toContainText(
-      'Papel fotográfico ou vinil lavável',
+      'Papel ou vinil lavável',
     );
   }
 });

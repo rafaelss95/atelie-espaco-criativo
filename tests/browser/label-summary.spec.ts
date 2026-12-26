@@ -11,13 +11,20 @@ import {
   smallPhoneViewport,
 } from '#tests/browser/helpers/viewports';
 
+const DETAIL_LINES = 2;
 const EDGE_IN_PIXELS = 2;
 const labels = await activeSchoolLabels();
 const sheetSlugs = ['cartela-avulsa', 'cartela-avulsa-mista'];
 
 test.use(withoutMotion);
 
-for (const viewport of [smallPhoneViewport, phoneViewport, largePhoneViewport, laptopViewport]) {
+for (const viewport of [
+  narrowPhoneViewport,
+  smallPhoneViewport,
+  phoneViewport,
+  largePhoneViewport,
+  laptopViewport,
+]) {
   test(`the tops of the two sheets are equally tall at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
@@ -61,5 +68,16 @@ test('a narrow phone never breaks a word of a name @no-tablet', async ({ page })
     await page.goto(`/catalogo/${slug}`);
     const [lines] = await lineCounts(page.locator('[data-part="label-title"]'));
     expect(lines, slug).toBeLessThanOrEqual(name.split(' ').length);
+  }
+});
+
+test('the material of every item and its use take a line each on a large phone @safari @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(largePhoneViewport);
+  for (const { slug } of labels) {
+    await page.goto(`/catalogo/${slug}`);
+    const [lines] = await lineCounts(page.locator('[data-part="label-material"]'));
+    expect(lines, slug).toBe(DETAIL_LINES);
   }
 });

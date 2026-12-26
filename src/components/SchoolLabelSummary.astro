@@ -148,18 +148,27 @@ const originalPrice = schoolLabelOriginalPrice(label);
 
     @media (--small-screen) {
       align-items: center;
-      gap: var(--space-4) var(--space-12);
+      gap: var(--space-4) var(--space-8);
       grid-template-columns: var(
         --summary-columns,
-        var(--summary-sheet-columns, minmax(min-content, 1fr) auto)
+        minmax(min-content, 1fr) auto
       );
-      min-height: 2.25rem;
+      min-height: var(
+        --summary-narrow-sheet-height,
+        var(--summary-sheet-height, 2.25rem)
+      );
     }
   }
 
   .school-label-summary-layout[data-category='sheet'] {
+    @container (width < 18.8rem) {
+      --summary-narrow-sheet-height: calc(
+        3 * var(--font-size-label-name) + 0.0625rem
+      );
+    }
+
     @container (width < 32rem) {
-      --summary-sheet-columns: minmax(0, max-content) minmax(7.5rem, 1fr);
+      --summary-sheet-height: calc(2 * var(--font-size-label-name));
     }
 
     @media (--screen-60-to-80) {

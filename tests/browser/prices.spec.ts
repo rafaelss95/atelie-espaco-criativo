@@ -110,11 +110,8 @@ test('the words about a label end at the right of its name on a wide screen @no-
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const { path, words } of [
-    {
-      path: SHEET_PATH,
-      words: 'Papel fotográfico ou vinil lavável Escolha o material e o tamanho',
-    },
-    { path: STICKER_PATH, words: 'Vinil lavável, 4x4 cm Ideal para copos, garrafas e vasilhas' },
+    { path: SHEET_PATH, words: 'Papel ou vinil lavável P, M ou G, você escolhe' },
+    { path: STICKER_PATH, words: 'Vinil lavável, 4x4 cm Para copos, garrafas e vasilhas' },
     {
       path: '/catalogo/kit-basico',
       words: 'Papel fotográfico gloss Ideal para itens não laváveis',
