@@ -136,16 +136,16 @@ const marks = labelDeskMarks(views);
       font-size: var(--font-size-20);
     }
 
-    @media (--screen-up-to-20) {
-      --desk-short-measure-size: var(--font-size-12);
-    }
-
     @media (--screen-up-to-60) {
       font-size: var(--desk-measure-size, var(--font-size-16));
     }
 
     @media (--short-upright) {
-      --desk-measure-size: var(--desk-short-measure-size, var(--font-size-14));
+      --desk-measure-size: clamp(
+        var(--font-size-12),
+        3.2vw,
+        var(--font-size-14)
+      );
     }
   }
 

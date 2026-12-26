@@ -133,6 +133,17 @@ for (const { names, path, places, things } of desks) {
     });
   }
 
+  test(`every button takes the same room on the desk of ${path} at 375 pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ height: 553, width: 375 });
+    await page.goto(path);
+    const desk = await openDesk(page);
+    const buttons = await boxesOf(desk.locator('[data-part="radio-button"]'));
+    const widths = buttons.map(({ width }) => Math.round(width));
+    expect(new Set(widths).size).toBe(1);
+  });
+
   test(`a touch on a thing on the desk of ${path} brings it near`, async ({ page }) => {
     await page.goto(path);
     const desk = await openDesk(page);
