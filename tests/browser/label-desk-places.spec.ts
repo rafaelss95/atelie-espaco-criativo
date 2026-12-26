@@ -23,7 +23,6 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const MEASURE = '4x4 cm';
-const THING_LINES = 2;
 const desks = [
   {
     names: [copy.text.labelDeskWhole, copy.text.labelDeskBottle, copy.text.labelDeskContainers],
@@ -90,20 +89,20 @@ for (const { names, path, places, things } of desks) {
     }
   });
 
-  for (const viewport of [
-    desktopViewport,
-    phoneViewport,
-    sidewaysPhoneViewport,
-    { height: 882, width: 344 },
+  for (const { lineCount, viewport } of [
+    { lineCount: 1, viewport: desktopViewport },
+    { lineCount: 2, viewport: phoneViewport },
+    { lineCount: 2, viewport: sidewaysPhoneViewport },
+    { lineCount: 2, viewport: { height: 882, width: 344 } },
   ]) {
-    test(`every button of the desk of ${path} has two lines under its name at ${String(viewport.width)} pixels @no-tablet`, async ({
+    test(`every button of the desk of ${path} has as many lines under its name as fit at ${String(viewport.width)} pixels @no-tablet`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport);
       await page.goto(path);
       const desk = await openDesk(page);
       const lines = await lineCounts(desk.locator('[data-part="label-desk-things"]'));
-      expect(new Set(lines)).toStrictEqual(new Set([THING_LINES]));
+      expect(new Set(lines)).toStrictEqual(new Set([lineCount]));
       await settlePage(page);
       await expectNoteInCorner(desk.locator('[data-part="picture-note"]'));
     });

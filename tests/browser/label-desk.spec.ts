@@ -119,12 +119,15 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
   });
 }
 
-for (const viewport of [
-  desktopViewport,
-  phoneViewport,
-  sidewaysPhoneViewport,
-  { height: 882, width: 344 },
-]) {
+test('every size tells its things in one line on a computer @no-tablet', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  const things = desk.locator('[data-part="label-desk-things"]');
+  expect(new Set(await lineCounts(things))).toStrictEqual(new Set([1]));
+});
+
+for (const viewport of [phoneViewport, sidewaysPhoneViewport, { height: 882, width: 344 }]) {
   test(`every size tells its things in two lines at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {

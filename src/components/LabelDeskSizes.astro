@@ -189,7 +189,8 @@ const { hasSizes, views } = Astro.props;
     color: var(--color-text);
     font-weight: 600;
     line-height: var(--line-height-snug);
-    white-space: pre-line;
+    text-wrap: balance;
+    white-space: var(--desk-things-breaks, pre-line);
 
     @media (--low-narrow), (--short-upright) {
       clip-path: inset(50%);
@@ -215,6 +216,10 @@ const { hasSizes, views } = Astro.props;
 
     @media (--screen-up-to-60) {
       font-size: var(--desk-things-size, var(--font-size-14));
+    }
+
+    @media (--tall-wide) {
+      --desk-things-breaks: normal;
     }
   }
 
