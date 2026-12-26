@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxOf } from '#tests/browser/helpers/boxes';
@@ -24,6 +25,7 @@ const startingPricesBySlug = {
   'cartela-avulsa': 'A partir de R$ 16,50 por apenas R$ 15,00',
   'cartela-avulsa-mista': 'A partir de R$ 19,90 por apenas R$ 18,00',
 };
+const viewportsWithoutTopPrice = [narrowPhoneViewport, phoneViewport, desktopViewport];
 
 for (const path of paths) {
   test(`only the final price takes the accent color on ${path}`, async ({ page }) => {
@@ -60,10 +62,10 @@ for (const theme of Object.values(ThemeName)) {
 }
 
 for (const [slug, startingPrice] of Object.entries(startingPricesBySlug)) {
-  test(`the price at the top of ${slug} stays the same with any choice on a phone @no-tablet`, async ({
+  test(`the price at the top of ${slug} stays the same with any choice on a small laptop @no-tablet`, async ({
     page,
   }) => {
-    await page.setViewportSize(phoneViewport);
+    await page.setViewportSize(laptopViewport);
     await page.goto(`/catalogo/${slug}`);
     const price = summaryOf(page).getByText(startingPrice);
     await expect(price).toBeVisible();
@@ -74,20 +76,33 @@ for (const [slug, startingPrice] of Object.entries(startingPricesBySlug)) {
   });
 }
 
-test('the top of every label is equally tall and leaves the price to the total on a wide screen @no-tablet', async ({
-  page,
-}) => {
+test('the top of every label is equally tall on a wide screen @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   const heights = new Set<number>();
   for (const { slug } of await activeSchoolLabels()) {
     await page.goto(`/catalogo/${slug}`);
-    const summary = summaryOf(page);
-    await expect(summary.locator('[data-amount]').filter({ visible: true }), slug).toHaveCount(0);
-    const { height } = await boxOf(summary);
+    const { height } = await boxOf(summaryOf(page));
     heights.add(height);
   }
   expect([...heights]).toHaveLength(1);
 });
+
+for (const viewport of viewportsWithoutTopPrice) {
+  test(`the top of every label leaves both prices to the total at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const { slug } of await activeSchoolLabels()) {
+      await page.goto(`/catalogo/${slug}`);
+      const prices = summaryOf(page).locator('[data-amount]').filter({ visible: true });
+      await expect(prices, slug).toHaveCount(0);
+      const total = page.locator('[data-part="order-total"]');
+      await expect(total.locator('[data-part="order-total-reduction"]'), slug).toBeVisible();
+      await expect(total.getByText(copy.text.priceForOnlyWords), slug).toBeVisible();
+      await expect(total.locator('[data-part="chosen-total"]'), slug).toBeVisible();
+    }
+  });
+}
 
 test('the words about a label end at the right of its name on a wide screen @no-tablet', async ({
   page,
@@ -123,10 +138,7 @@ test('the former price of every label, the words, and its total share one line o
   await page.setViewportSize(desktopViewport);
   for (const { slug } of await activeSchoolLabels()) {
     await page.goto(`/catalogo/${slug}`);
-    const total = page.locator('[data-part="order-total"]');
-    const final = await boxOf(total.locator('[data-part="chosen-total"]'));
-    const reduction = await boxOf(total.locator('[data-part="order-total-reduction"]'));
-    const words = await boxOf(total.getByText(copy.text.priceForOnlyWords));
+    const { final, reduction, words } = await totalBoxes(page);
     expect(reduction.x + reduction.width, slug).toBeLessThan(words.x);
     expect(words.x + words.width, slug).toBeLessThan(final.x);
     for (const part of [reduction, words]) {
@@ -141,10 +153,7 @@ test('the words of the delivery stand beside the name of the total, away from th
 }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(SHEET_PATH);
-  const total = page.locator('[data-part="order-total"]');
-  const name = await boxOf(total.getByText(copy.text.orderTotalLabel, { exact: true }));
-  const note = await boxOf(total.getByText(copy.text.orderTotalNote));
-  const reduction = await boxOf(total.locator('[data-part="order-total-reduction"]'));
+  const { name, note, reduction } = await totalBoxes(page);
   expect(note.x).toBeGreaterThan(name.x + name.width);
   expect(note.y).toBeLessThan(name.y + name.height);
   expect(note.x + note.width + ROOM_IN_PIXELS).toBeLessThan(reduction.x);
@@ -163,7 +172,7 @@ test('the former price of the total follows the choice and the extra @no-tablet'
   await expect(reduction).toHaveText('De R$ 49,90');
 });
 
-for (const viewport of [laptopViewport, phoneViewport]) {
+for (const viewport of [laptopViewport, tabletViewport]) {
   test(`the former price stays at the top and out of the total at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
@@ -178,7 +187,7 @@ for (const viewport of [laptopViewport, phoneViewport]) {
   });
 }
 
-for (const viewport of [narrowPhoneViewport, phoneViewport, tabletViewport, laptopViewport]) {
+for (const viewport of [tabletViewport, laptopViewport]) {
   test(`the price ends at the right of the top, below the former one, at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
@@ -198,20 +207,26 @@ for (const viewport of [narrowPhoneViewport, phoneViewport, tabletViewport, lapt
   });
 }
 
-test('the words of a reduction keep to the line of the reduced price on a narrow phone @no-tablet', async ({
-  page,
-}) => {
-  await page.setViewportSize(narrowPhoneViewport);
-  for (const { slug } of await activeSchoolLabels()) {
-    await page.goto(`/catalogo/${slug}`);
-    const summary = summaryOf(page);
-    const final = await boxOf(summary.locator('[data-amount="final"]'));
-    const reduction = await boxOf(summary.getByText(copy.text.priceForOnlyWords));
-    const above = final.y - reduction.y;
-    const below = reduction.y + reduction.height - final.y - final.height;
-    expect(Math.max(above, below), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
-  }
-});
+for (const viewport of [narrowPhoneViewport, phoneViewport]) {
+  test(`the total has the former price above the new one at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const { slug } of await activeSchoolLabels()) {
+      await page.goto(`/catalogo/${slug}`);
+      const { final, name, note, reduction, words } = await totalBoxes(page);
+      const above = final.y - words.y;
+      const below = words.y + words.height - final.y - final.height;
+      expect(Math.max(above, below), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+      const difference = final.x + final.width - reduction.x - reduction.width;
+      expect(Math.abs(difference), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+      expect(reduction.y, slug).toBeLessThan(name.y + name.height);
+      for (const part of [name, note, reduction]) {
+        expect(part.y + part.height, slug).toBeLessThanOrEqual(final.y + EDGE_IN_PIXELS);
+      }
+    }
+  });
+}
 
 test('the details of a label leave the prices to the choices', async ({ page }) => {
   await page.goto('/catalogo/cartela-avulsa-mista');
@@ -231,4 +246,16 @@ function summaryOf(page: Page): Locator {
   return page.locator('[data-part="school-label-summary"]');
 }
 
+async function totalBoxes(page: Page): Promise<TotalBoxes> {
+  const total = page.locator('[data-part="order-total"]');
+  return {
+    final: await boxOf(total.locator('[data-part="chosen-total"]')),
+    name: await boxOf(total.getByText(copy.text.orderTotalLabel, { exact: true })),
+    note: await boxOf(total.getByText(copy.text.orderTotalNote)),
+    reduction: await boxOf(total.locator('[data-part="order-total-reduction"]')),
+    words: await boxOf(total.getByText(copy.text.priceForOnlyWords)),
+  };
+}
+
 type Strike = { digits: string; layer: string; strike: string };
+type TotalBoxes = { final: Box; name: Box; note: Box; reduction: Box; words: Box };

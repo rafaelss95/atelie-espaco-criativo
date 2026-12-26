@@ -30,30 +30,37 @@ const { amount, originalAmount } = Astro.props;
 <style>
   .order-total {
     align-content: center;
-    align-items: var(--total-alignment, center);
+    align-items: var(--total-alignment, baseline);
     border-top: var(--line-thin);
     column-gap: var(--space-12);
-    display: grid;
     flex: auto;
-    grid-template: var(
-      --total-areas,
-      'name final' auto 'note final' auto / minmax(0, 1fr) auto
-    );
     min-height: var(--total-height, auto);
 
     @media (--large-screen) {
-      --total-alignment: baseline;
-      --total-areas: 'name note former final' auto / auto minmax(0, 1fr) auto
-        auto;
+      grid-template: 'name note former final' auto / auto minmax(0, 1fr) auto auto;
       padding: 0 var(--card-room);
+    }
+
+    @media (--screen-45-to-80) {
+      --total-alignment: center;
+      grid-template: 'name final' auto 'note final' auto / minmax(0, 1fr) auto;
     }
 
     @media (--screen-60-to-80) {
       padding: var(--space-8) var(--card-room);
     }
 
+    @media (--screen-from-45) {
+      display: grid;
+    }
+
     @media (--screen-up-to-60) {
       padding: var(--space-12) var(--card-room);
+    }
+
+    @media (--small-screen) {
+      display: flex;
+      flex-wrap: wrap;
     }
   }
 
@@ -67,10 +74,16 @@ const { amount, originalAmount } = Astro.props;
   .order-total-final {
     align-items: baseline;
     display: flex;
-    gap: var(--space-8);
+    gap: 0 var(--space-8);
     grid-area: final;
     justify-self: end;
     white-space: nowrap;
+
+    @media (--small-screen) {
+      flex: 1 0 100%;
+      flex-wrap: wrap;
+      justify-content: end;
+    }
   }
 
   .order-total-name {
@@ -81,6 +94,7 @@ const { amount, originalAmount } = Astro.props;
 
   .order-total-note {
     color: var(--color-text-muted);
+    flex: 1 1 4.5rem;
     font-size: var(--font-size-13);
     grid-area: note;
     justify-self: start;
@@ -90,6 +104,10 @@ const { amount, originalAmount } = Astro.props;
   .order-total-reduction {
     grid-area: former;
     justify-self: end;
+
+    @media (--small-screen) {
+      margin-inline-start: auto;
+    }
   }
 
   .order-total-reduction,
@@ -99,7 +117,7 @@ const { amount, originalAmount } = Astro.props;
     font-weight: 700;
     line-height: var(--line-height-flat);
 
-    @media (--medium-screen) {
+    @media (--screen-45-to-80) {
       display: none;
     }
   }

@@ -1,16 +1,17 @@
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { withoutMotion } from '#tests/browser/helpers/motion';
 import {
   laptopViewport,
   largePhoneViewport,
+  narrowPhoneViewport,
   phoneViewport,
   smallPhoneViewport,
 } from '#tests/browser/helpers/viewports';
 
-const LINE_IN_PIXELS = 1;
+const EDGE_IN_PIXELS = 2;
 const labels = await activeSchoolLabels();
 const sheetSlugs = ['cartela-avulsa', 'cartela-avulsa-mista'];
 
@@ -31,42 +32,33 @@ for (const viewport of [smallPhoneViewport, phoneViewport, largePhoneViewport, l
   });
 }
 
-for (const viewport of [phoneViewport, largePhoneViewport]) {
-  test(`the former price of every item stands beside its name at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+for (const viewport of [narrowPhoneViewport, phoneViewport, largePhoneViewport]) {
+  test(`the material of every item stands on the right of its name at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     for (const { slug } of labels) {
       await page.goto(`/catalogo/${slug}`);
       const summary = page.locator('[data-part="school-label-summary"]');
+      const top = await boxOf(summary);
       const name = await boxOf(summary.locator('[data-part="label-title"]'));
-      const price = await boxOf(summary.locator('[data-amount="former"]'));
-      expect(centerOf(price).top, slug).toBeGreaterThan(name.y);
-      expect(centerOf(price).top, slug).toBeLessThan(name.y + name.height);
-      expect(price.x, slug).toBeGreaterThan(name.x + name.width);
+      const material = summary.locator('[data-part="label-material"]');
+      const words = await boxOf(material);
+      await expect(material, slug).toHaveCSS('text-align', 'end');
+      expect(words.x, slug).toBeGreaterThan(name.x + name.width);
+      const roomAfter = top.x + top.width - words.x - words.width;
+      expect(Math.abs(roomAfter - (name.x - top.x)), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+      const difference = centerOf(words).top - centerOf(name).top;
+      expect(Math.abs(difference), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
     }
   });
 }
 
-for (const viewport of [phoneViewport, largePhoneViewport]) {
-  test(`the words of the price stand on the two lines of the name of a sheet at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(viewport);
-    await page.goto('/catalogo/cartela-avulsa-mista');
-    const summary = page.locator('[data-part="school-label-summary"]');
-    const distance = await summary.locator('[data-part="label-title"]').evaluate(lineDistance);
-    const former = await boxOf(summary.getByText(copy.text.startingPriceLabel));
-    const final = await boxOf(summary.getByText(copy.text.priceForOnlyWords, { exact: true }));
-    expect(distance).toBeGreaterThan(0);
-    expect(Math.abs(final.y - former.y - distance)).toBeLessThanOrEqual(LINE_IN_PIXELS);
-  });
-}
-
-function lineDistance(name: Element): number {
-  const range = document.createRange();
-  range.selectNodeContents(name);
-  const { height } = range.getBoundingClientRect();
-  const [line] = range.getClientRects();
-  return height - (line?.height ?? height);
-}
+test('a narrow phone never breaks a word of a name @no-tablet', async ({ page }) => {
+  await page.setViewportSize(narrowPhoneViewport);
+  for (const { name, slug } of labels) {
+    await page.goto(`/catalogo/${slug}`);
+    const [lines] = await lineCounts(page.locator('[data-part="label-title"]'));
+    expect(lines, slug).toBeLessThanOrEqual(name.split(' ').length);
+  }
+});

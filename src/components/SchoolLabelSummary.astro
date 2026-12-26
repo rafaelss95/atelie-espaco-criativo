@@ -64,6 +64,10 @@ const originalPrice = schoolLabelOriginalPrice(label);
       padding: var(--space-6) var(--space-18);
     }
 
+    @media (--screen-45-to-60) {
+      padding: var(--space-14) var(--space-16);
+    }
+
     @media (--screen-60-to-80) {
       padding: 0 var(--space-18) var(--space-12);
     }
@@ -72,8 +76,8 @@ const originalPrice = schoolLabelOriginalPrice(label);
       border-bottom: var(--line-thin);
     }
 
-    @media (--screen-up-to-60) {
-      padding: var(--space-14) var(--space-16);
+    @media (--small-screen) {
+      padding: var(--space-10) var(--space-16);
     }
   }
 
@@ -83,18 +87,23 @@ const originalPrice = schoolLabelOriginalPrice(label);
 
   .school-label-summary-detail {
     color: var(--color-text-muted);
-    font-size: var(--font-size-15);
     line-height: var(--line-height-snug);
+    text-align: var(--summary-detail-alignment, end);
     text-wrap: balance;
 
-    @media (--large-screen) {
-      text-align: end;
-    }
-
-    @media (--medium-screen) {
+    @media (--screen-45-to-80) {
+      --summary-detail-alignment: start;
       align-self: start;
       grid-area: var(--summary-detail-area, auto / 1 / auto / -1);
       padding-top: var(--space-4);
+    }
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-15);
+    }
+
+    @media (--small-screen) {
+      font-size: var(--font-size-14);
     }
   }
 
@@ -109,8 +118,12 @@ const originalPrice = schoolLabelOriginalPrice(label);
   }
 
   .school-label-summary-layout {
-    column-gap: var(--space-16);
     display: grid;
+
+    @container (width < 13rem) {
+      --summary-columns: minmax(0, 1fr);
+      --summary-detail-alignment: start;
+    }
 
     @container (width >= 36rem) {
       --summary-detail-area: 2 / 1;
@@ -122,23 +135,36 @@ const originalPrice = schoolLabelOriginalPrice(label);
       grid-template: minmax(2.25rem, auto) / auto minmax(0, 1fr);
     }
 
-    @media (--medium-screen) {
+    @media (--screen-45-to-80) {
       --summary-amount-size: clamp(1.5rem, 7vw, 2.125rem);
       --summary-line-height: calc(var(--summary-amount-size) * 1.1);
       align-items: baseline;
       grid-template-columns: minmax(0, 1fr) auto;
     }
+
+    @media (--screen-from-45) {
+      column-gap: var(--space-16);
+    }
+
+    @media (--small-screen) {
+      align-items: center;
+      gap: var(--space-4) var(--space-12);
+      grid-template-columns: var(
+        --summary-columns,
+        var(--summary-sheet-columns, minmax(min-content, 1fr) auto)
+      );
+      min-height: 2.25rem;
+    }
   }
 
   .school-label-summary-layout[data-category='sheet'] {
-    @container (19rem <= width < 36rem) {
-      --summary-final-row: 2;
-      --summary-title-rows: 1 / span 2;
-      --summary-title-size: min(5.6vw, var(--font-size-label-name));
+    @container (width < 32rem) {
+      --summary-sheet-columns: minmax(0, max-content) minmax(7.5rem, 1fr);
     }
 
-    @container (width < 19rem) {
-      --summary-title-columns: 1 / -1;
+    @media (--screen-60-to-80) {
+      --summary-final-row: 2;
+      --summary-title-rows: 1 / span 2;
     }
   }
 
@@ -162,14 +188,18 @@ const originalPrice = schoolLabelOriginalPrice(label);
       display: none;
     }
 
-    @media (--medium-screen) {
+    @media (--screen-45-to-80) {
       display: contents;
+    }
+
+    @media (--small-screen) {
+      display: none;
     }
   }
 
   .school-label-summary-title {
-    font-size: var(--summary-title-size, var(--font-size-label-name));
-    grid-column: var(--summary-title-columns, 1);
+    font-size: var(--font-size-label-name);
+    grid-column: 1;
     grid-row: var(--summary-title-rows, auto);
     line-height: var(--summary-line-height, var(--line-height-flat));
     overflow-wrap: break-word;

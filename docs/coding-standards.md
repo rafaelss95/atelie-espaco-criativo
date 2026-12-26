@@ -128,13 +128,13 @@ The picture and the order of an item share one card on every screen, with a line
 
 The thumbnails stand right below the photo of every item and its line, in the middle, on every screen. The arrows are in the middle of the height of the photo on a wide screen. On a narrower one they go down, where they cover no name. The titles of the choices have no link beside them. On a wide screen, where the thumbnails are the foot of the card, their row has the height of the order button beside it, and the photo ends at the line above the total.
 
-On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
+On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. On a narrower screen the order is one column and the total comes far below. The top of a tablet or a small laptop keeps the price, and a phone leaves it to the order bar, which is always in sight.
 
 On a wide screen the card below the name has the picture, the fields, and the choices side by side. The fields stand beside the picture, because the photos show the name. The extra stands right above the total, because it changes the price. The total and the order button run below the fields and the choices, and the total is the only place with the price.
 
-Every item has the same top. Its former price stands beside its name, and only a very narrow phone puts the one of a sheet on a line of its own. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only its line and the thumbnails. A narrower screen adds the gift there. The notice of the sheets stands below the fields, except on a small laptop, where it stands below the thumbnails.
+Every item has the same top. Its material stands on the right of its name, with its use on the line below. A tablet and a small laptop have the price there, so the material goes below the name. An item with a choice of material names every material there. Below the picture stand only its line and the thumbnails. A narrower screen adds the gift there. The notice of the sheets stands below the fields, except on a small laptop, where it stands below the thumbnails.
 
-Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The name of a sheet can take two lines on a phone. The former price stands on the first one and the new price on the second, so both sheets have the same height.
+Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The total of a phone has the same two lines, and its first line also has the note of the delivery, away from the new price. The name of a sheet can take two lines on a phone, and its material takes more, so both sheets have the same height.
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 

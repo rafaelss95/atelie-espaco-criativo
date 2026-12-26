@@ -46,16 +46,12 @@ test('an order without the extra has no line for it', async ({ page }) => {
   expect(await orderMessage(page)).not.toContain('Total');
 });
 
-test('the extra adds its price to the total and keeps the prices of the item @safari', async ({
-  page,
-}) => {
+test('the extra adds its price to both prices of the total @safari', async ({ page }) => {
   await page.goto(KIT_PATH);
   await expect(totalOf(page)).toHaveText('R$ 32,90');
   await studentOf(page).check();
   await expect(totalOf(page)).toHaveText('R$ 60,90');
-  const summary = page.locator('[data-part="school-label-summary"]');
-  await expect(summary).toContainText('De R$ 36,50 por apenas');
-  await expect(summary).toContainText('R$ 32,90');
+  await expect(page.locator('[data-part="order-total-reduction"]')).toHaveText('De R$ 64,50');
 });
 
 test('the order carries the extra and the total @safari', async ({ page }) => {
