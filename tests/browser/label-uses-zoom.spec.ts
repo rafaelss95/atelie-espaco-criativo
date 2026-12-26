@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { schoolLabelPlaces } from '#source/desk-labels';
-import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
+import { boxOf, centerOf, cursorAt } from '#tests/browser/helpers/boxes';
 import { holdFingers, liftFingers, slideFingers } from '#tests/browser/helpers/fingers';
 import { expectNear, expectNearMarks, KIT_PATH, openDesk } from '#tests/browser/helpers/label-uses';
 import { settlePage } from '#tests/browser/helpers/motion';
@@ -60,12 +60,17 @@ test('the chosen thing stays near when the phone turns @no-tablet', async ({ pag
   const frame = desk.locator('[data-part="label-uses-frame"]');
   for (const [index, { thing: name }] of schoolLabelPlaces.entries()) {
     await clickCenter(page, desk.locator('[data-part="label-uses-name"]').nth(index));
-    await expect(desk.locator('[data-near]')).toHaveAttribute('data-thing', name);
+    await expect(desk.locator('[data-part="label-uses-thing"][data-near]')).toHaveAttribute(
+      'data-thing',
+      name,
+    );
     for (const viewport of [sidewaysPhoneViewport, phoneViewport]) {
       await page.setViewportSize(viewport);
       await expect
         .poll(async () => {
-          const { left, top } = centerOf(await boxOf(desk.locator('[data-near]')));
+          const { left, top } = centerOf(
+            await boxOf(desk.locator('[data-part="label-uses-thing"][data-near]')),
+          );
           const shown = await boxOf(frame);
           return (
             left > shown.x &&
@@ -81,6 +86,30 @@ test('the chosen thing stays near when the phone turns @no-tablet', async ({ pag
     await settlePage(page);
   }
 });
+
+for (const { path, place } of [
+  { path: KIT_PATH, place: 'M' },
+  { path: '/catalogo/adesivo-de-vinil', place: 'cup' },
+  { path: '/catalogo/chaveiro', place: 'pencil-case' },
+]) {
+  test(`the mouse shows over a ball what it shows over its thing on ${path} @no-tablet`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const desk = await openDesk(page);
+    await settlePage(page);
+    const pin = desk.locator(`[data-part="label-uses-pin"][data-mark="${place}"]`);
+    const label = desk.locator(`[data-part="label-uses-name"][data-mark="${place}"]`).first();
+    const cursors = async (): Promise<ReadonlyArray<string>> => [
+      await cursorAt(page, centerOf(await boxOf(pin))),
+      await cursorAt(page, centerOf(await boxOf(label))),
+    ];
+    expect(await cursors()).toStrictEqual(['zoom-in', 'zoom-in']);
+    await clickCenter(page, label);
+    await settlePage(page);
+    expect(await cursors()).toStrictEqual(['zoom-out', 'zoom-out']);
+  });
+}
 
 test('a mark on the picture enlarges its size, and a second touch goes back', async ({ page }) => {
   await page.goto(KIT_PATH);
