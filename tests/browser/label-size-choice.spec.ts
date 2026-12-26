@@ -5,6 +5,7 @@ import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
+  laptopViewport,
   largePhoneViewport,
   narrowPhoneViewport,
   phoneViewport,
@@ -14,6 +15,12 @@ import {
 const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
+const betweenViewports = [
+  { height: 1024, width: 730 },
+  { height: 1180, width: 820 },
+  { height: 768, width: 970 },
+  laptopViewport,
+];
 const phoneViewports = [narrowPhoneViewport, smallPhoneViewport, phoneViewport, largePhoneViewport];
 const facesBySlug = {
   'cartela-avulsa-mista': ['P 8 etiquetas 2x5 cm', 'M 6 etiquetas 3x5 cm', 'G 4 etiquetas 6x8 cm'],
@@ -52,7 +59,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
   });
 }
 
-for (const viewport of [...phoneViewports, { height: 768, width: 1024 }]) {
+for (const viewport of [phoneViewports, betweenViewports].flat()) {
   test(`the uses of a group take the same number of lines at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {

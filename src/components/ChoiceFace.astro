@@ -57,6 +57,7 @@ const { count, mark, measure, price, title, use } = details;
 
     @media (--screen-from-60) {
       --face-room: var(--space-2);
+      --face-use-size: 1.27vw;
     }
 
     @media (--screen-up-to-60) {
@@ -98,9 +99,9 @@ const { count, mark, measure, price, title, use } = details;
   .choice-face-use {
     border-top: var(--line-thin);
     color: var(--color-text-muted);
-    font-size: min(3.75vw, var(--font-size-13));
+    font-size: min(var(--face-use-size, 3.75vw), var(--font-size-13));
     font-weight: 600;
-    padding: var(--space-6) var(--face-room) 0;
+    padding: var(--space-6) max(var(--face-room), (100% - 11rem) / 2) 0;
     width: 100%;
 
     @media (--screen-from-45) {
