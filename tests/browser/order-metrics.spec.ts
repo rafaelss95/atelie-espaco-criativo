@@ -128,7 +128,7 @@ test('a photo that the page brings by itself does not count @no-tablet', async (
   await page.setViewportSize(desktopViewport);
   const visit = await openRecorded(page, SHEET_PATH);
   await page.locator('[name="person-name"]').fill(CHILD_NAME);
-  await expectPhoto(pageGallery(page), 'mesa');
+  await expectPhoto(pageGallery(page), 'pequenas');
   await chooseOption(page, 'label-size', 'G');
   await expectPhoto(pageGallery(page), 'grandes');
   await choicesOf(pageGallery(page)).last().click();

@@ -17,16 +17,18 @@ import {
 import { crowdedOrder, fillOrder } from '#tests/browser/helpers/order-fields';
 import {
   desktopViewport,
+  laptopViewport,
   narrowPhoneViewport,
   phoneViewport,
 } from '#tests/browser/helpers/viewports';
 
 const KIT_PATH = '/catalogo/kit-basico';
 const NARROWEST_SHARE = 3;
+const SHEET_PATH = '/catalogo/cartela-avulsa';
 const THEME_WORD_COUNT = 3;
 const items = [
   { labelCount: 8, path: '/catalogo/adesivo-de-vinil' },
-  { labelCount: 18, path: '/catalogo/cartela-avulsa' },
+  { labelCount: 18, path: SHEET_PATH },
   { labelCount: 18, path: '/catalogo/cartela-avulsa-mista' },
   { labelCount: 6, path: '/catalogo/chaveiro' },
   { labelCount: 18, path: KIT_PATH },
@@ -50,27 +52,54 @@ for (const { labelCount, path } of items) {
   });
 }
 
-for (const field of ['person-name', 'person-class']) {
-  test(`writing in ${field} beside the photo of the item shows the desk with the words, only once @safari @no-tablet`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(desktopViewport);
-    await page.goto(KIT_PATH);
+for (const { path, view } of [
+  { path: '/catalogo/adesivo-de-vinil', view: 'mesa' },
+  { path: SHEET_PATH, view: 'pequenas' },
+  { path: '/catalogo/cartela-avulsa-mista', view: 'mesa' },
+  { path: '/catalogo/chaveiro', view: 'mesa' },
+  { path: KIT_PATH, view: 'mesa' },
+]) {
+  test(`writing brings a photo of ${path} with the words, only once @safari`, async ({ page }) => {
+    await page.goto(path);
     const gallery = pageGallery(page);
-    const input = page.locator(`[name="${field}"]`);
+    const input = page.locator('[name="person-name"]');
     await expectPhoto(gallery, '');
     await input.pressSequentially('A');
-    await expectPhoto(gallery, 'mesa');
+    await expectPhoto(gallery, view);
     await expect(input).toBeFocused();
-    await expect(shownSlide(gallery).locator('[data-part="label-use-name"]').first()).toContainText(
-      'A',
-    );
+    await expectWrittenPhoto(gallery, 'ATurma');
     await choicesOf(gallery).first().click();
     await expectPhoto(gallery, '');
     await input.pressSequentially('B');
     await expectPhoto(gallery, '');
   });
 }
+
+for (const viewport of [desktopViewport, laptopViewport, phoneViewport]) {
+  test(`writing the class brings a photo with the words at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(KIT_PATH);
+    const gallery = pageGallery(page);
+    await expectPhoto(gallery, '');
+    await page.locator('[name="person-class"]').pressSequentially('A');
+    await expectPhoto(gallery, 'mesa');
+    await expectWrittenPhoto(gallery, 'NomeA');
+  });
+}
+
+test('writing brings the photo of the size chosen in the order', async ({ page }) => {
+  await page.goto(SHEET_PATH);
+  const gallery = pageGallery(page);
+  await page.getByRole('radio', { name: /^G /u }).check();
+  await expectPhoto(gallery, 'grandes');
+  await choicesOf(gallery).first().click();
+  await expectPhoto(gallery, '');
+  await page.locator('[name="person-name"]').pressSequentially('A');
+  await expectPhoto(gallery, 'grandes');
+  await expectWrittenPhoto(gallery, 'ATurma');
+});
 
 test('writing leaves the photo that the visitor chose @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
@@ -87,15 +116,6 @@ test('words that no label shows leave the photo of the item @no-tablet', async (
   await page.goto(KIT_PATH);
   await page.locator('[name="label-theme"]').pressSequentially('A');
   await page.locator('[name="person-notes"]').pressSequentially('A');
-  await expectPhoto(pageGallery(page), '');
-});
-
-test('writing on a phone, where the photo is out of sight, leaves it @no-tablet', async ({
-  page,
-}) => {
-  await page.setViewportSize(phoneViewport);
-  await page.goto(KIT_PATH);
-  await page.locator('[name="person-name"]').pressSequentially('A');
   await expectPhoto(pageGallery(page), '');
 });
 
@@ -175,4 +195,9 @@ async function expectNarrowNames(gallery: Locator): Promise<void> {
   for (const { width } of await boxesOf(slide.locator('[data-part="label-use-name"]'))) {
     expect(width).toBeLessThan(photoWidth / NARROWEST_SHARE);
   }
+}
+
+async function expectWrittenPhoto(gallery: Locator, text: string): Promise<void> {
+  const label = shownSlide(gallery).locator('[data-part="label-use-name"]').first();
+  await expect(label).toHaveText(text);
 }
