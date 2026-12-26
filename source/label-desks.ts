@@ -35,6 +35,7 @@ const keychainDesk: LabelDesk = {
       mark: 'lunch-bag',
       name: copy.text.labelDeskLunchBags,
       things: copy.text.labelDeskLunchBagsPlace,
+      view: 'lancheiras',
     },
   ],
 };
@@ -75,7 +76,12 @@ const stickerDesk: LabelDesk = {
       things: copy.text.labelDeskContainersPlace,
       view: 'vasilhas',
     },
-    { mark: 'cup', name: copy.text.labelDeskCups, things: copy.text.labelDeskCupsPlace },
+    {
+      mark: 'cup',
+      name: copy.text.labelDeskCups,
+      things: copy.text.labelDeskCupsPlace,
+      view: 'copos',
+    },
   ],
 };
 export const labelDesks: Readonly<Record<SchoolLabelCategory, LabelDesk>> = {

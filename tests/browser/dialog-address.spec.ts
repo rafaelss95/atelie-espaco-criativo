@@ -6,6 +6,7 @@ import { settlePage } from '#tests/browser/helpers/motion';
 
 const CHILD_NAME = 'Laura';
 const EDGE_IN_PIXELS = 2;
+const KEYCHAIN_PATH = '/catalogo/chaveiro';
 const KIT_NAME = 'Kit Básico';
 const KIT_PATH = '/catalogo/kit-basico';
 const PLACE_TOLERANCE_IN_PIXELS = 1;
@@ -129,14 +130,18 @@ test('the address follows the size without another step in the history', async (
   await expect(page).toHaveURL(KIT_PATH);
 });
 
-for (const { mark, view } of [
-  { mark: 'bottle', view: 'garrafas' },
-  { mark: 'container', view: 'vasilhas' },
+for (const { mark, path, view } of [
+  { mark: 'backpack', path: KEYCHAIN_PATH, view: 'mochilas' },
+  { mark: 'bottle', path: STICKER_PATH, view: 'garrafas' },
+  { mark: 'container', path: STICKER_PATH, view: 'vasilhas' },
+  { mark: 'cup', path: STICKER_PATH, view: 'copos' },
+  { mark: 'lunch-bag', path: KEYCHAIN_PATH, view: 'lancheiras' },
+  { mark: 'pencil-case', path: KEYCHAIN_PATH, view: 'estojos' },
 ]) {
   test(`the address of ${view} opens the desk near them @safari`, async ({ page }) => {
-    await page.goto(`${STICKER_PATH}?onde-usar=${view}`);
+    await page.goto(`${path}?onde-usar=${view}`);
     await expect(pressedButton(page)).toHaveAttribute('data-mark', mark);
-    await expect(page).toHaveURL(`${STICKER_PATH}?onde-usar=${view}`);
+    await expect(page).toHaveURL(`${path}?onde-usar=${view}`);
   });
 }
 
