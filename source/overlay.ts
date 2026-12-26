@@ -1,4 +1,3 @@
-export const ENLARGED_PICTURE_VIEW = 'ampliada';
 export const OVERLAY_OPENING_EVENT = 'overlay:opening';
 export const WHOLE_DESK_VIEW = 'tudo';
 

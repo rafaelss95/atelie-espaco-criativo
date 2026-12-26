@@ -104,12 +104,12 @@ for (const { close, way } of closings.filter((closing) => closing !== backButton
 test('the enlarged picture has an address of its own', async ({ page }) => {
   await page.goto(KIT_PATH);
   await pictureButton(page).click();
-  await expect(page).toHaveURL(`${KIT_PATH}?foto=ampliada`);
+  await expect(page).toHaveURL(`${KIT_PATH}?foto`);
   await expect(page.getByRole('dialog', { name: KIT_NAME })).toBeVisible();
 });
 
 test('the address of the enlarged picture opens it @safari', async ({ page }) => {
-  await page.goto(`${KIT_PATH}?foto=ampliada`);
+  await page.goto(`${KIT_PATH}?foto`);
   await expect(page.getByRole('dialog', { name: KIT_NAME })).toBeVisible();
 });
 
@@ -191,7 +191,7 @@ test('the pages before and after a dialog still open with the buttons of the bro
 test('an address with a dialog that the page does not have shows the page alone', async ({
   page,
 }) => {
-  await page.goto('/?foto=ampliada');
+  await page.goto('/?foto');
   await expect(page).toHaveURL('/');
   await expect(dialogOf(page)).toBeHidden();
 });
@@ -215,7 +215,7 @@ test('the rest of the address stays while a dialog opens and closes', async ({ p
 test('the order that starts at the address of a dialog links to the page alone', async ({
   page,
 }) => {
-  await page.goto(`${KIT_PATH}?foto=ampliada`);
+  await page.goto(`${KIT_PATH}?foto`);
   const link = page.locator('a[href^="https://wa.me/"]').first();
   await expect(link).toHaveAttribute('href', /kit-basico/u);
   await expect(link).not.toHaveAttribute('href', /foto/u);
@@ -226,7 +226,7 @@ test('search engines read one address for the page and its dialogs', async ({ pa
   const canonical = page.locator('link[rel="canonical"]');
   const href = (await canonical.getAttribute('href')) ?? '';
   expect(new URL(href).pathname).toBe(KIT_PATH);
-  await page.goto(`${KIT_PATH}?foto=ampliada`);
+  await page.goto(`${KIT_PATH}?foto`);
   await expect(canonical).toHaveAttribute('href', href);
 });
 
