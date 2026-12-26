@@ -18,6 +18,10 @@ Options that exclude each other are one enum with a default, never a boolean for
 
 A component takes at most one boolean, for a yes or no that stands on its own, such as `shouldShineOnArrival`. The toolkit counts them, and a person tells whether one of them is really a look and belongs in an enum.
 
+A component says what it is on the screen. When the web already has a word for it, as in `Dialog`, `Tooltip`, `Chip`, or `TextField`, the component takes that word.
+
+A visitor selects in two ways. `RadioGroup` holds the `RadioButton` of each option when one of them is always on, and `RadioLook` says whether the chosen one shows a check or a filled card. `Checkbox` turns one thing on or off. No other component draws a selection of its own.
+
 ## Style sheets
 
 Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.

@@ -4,7 +4,7 @@ import { copy } from '#source/copy';
 import { schoolLabelPlaces } from '#source/desk-labels';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import { holdFingers, liftFingers, slideFingers } from '#tests/browser/helpers/fingers';
-import { expectNearMarks, KIT_PATH, openDesk } from '#tests/browser/helpers/label-uses';
+import { expectNear, expectNearMarks, KIT_PATH, openDesk } from '#tests/browser/helpers/label-uses';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
@@ -92,6 +92,19 @@ test('a mark on the picture enlarges its size, and a second touch goes back', as
   await settlePage(page);
   await pin.click();
   await expect(size).not.toBeChecked();
+});
+
+test('the arrow keys go from one size to the next @safari', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  await wholeButton(desk).focus();
+  for (const mark of marks) {
+    await page.keyboard.press('ArrowDown');
+    await settlePage(page);
+    await expectNear(desk, mark);
+  }
+  await page.keyboard.press('ArrowDown');
+  await expectWholeDesk(desk);
 });
 
 test('a touch on a thing brings it near, and a second touch goes back', async ({ page }) => {
