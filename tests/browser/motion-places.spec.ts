@@ -4,7 +4,7 @@ import { copy } from '#source/copy';
 import { openPhoto } from '#tests/browser/helpers/label-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 
-const drawings = ['picture-loading', 'school-child'];
+const freeParts = ['gallery-hint', 'picture-loading', 'school-child'];
 const homeParts = ['kits', 'label-size', 'label-size-pile', 'student-call'];
 const itemPaths = [
   '/catalogo/adesivo-de-vinil',
@@ -48,12 +48,15 @@ async function expectSamePlaces(
   path: string,
   open: () => Promise<Locator>,
 ): Promise<void> {
-  await page.goto(path);
-  const places = await placesIn(await open());
-  expect(places).not.toStrictEqual([]);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(path);
-  expect(await placesIn(await open())).toStrictEqual(places);
+  await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
+  const places = await placesIn(await open());
+  expect(places).not.toStrictEqual([]);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(path);
+  const parts = await open();
+  await expect.poll(() => placesIn(parts)).toStrictEqual(places);
 }
 
 async function placesIn(parts: Locator): Promise<string[]> {
@@ -69,7 +72,7 @@ async function placesIn(parts: Locator): Promise<string[]> {
         const name = element.closest<HTMLElement>('[data-part]')?.dataset.part ?? element.tagName;
         return [`${name} ${place.join(' ')}`];
       }),
-    selectorOf(drawings),
+    selectorOf(freeParts),
   );
 }
 
