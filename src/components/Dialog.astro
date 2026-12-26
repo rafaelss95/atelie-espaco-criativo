@@ -5,6 +5,7 @@ import type { DialogRoute } from '#source/dialog';
 type Props = { route: DialogRoute; title: string };
 
 const { route, title } = Astro.props;
+const hasNames = Astro.slots.has('beside-title');
 const titleId = `${route}-title`;
 ---
 <dialog
@@ -16,10 +17,12 @@ const titleId = `${route}-title`;
 >
   <div class="dialog-body" data-part="dialog-body">
     <div class="dialog-head">
-      <h2 class="dialog-title title" id={titleId}>
-        {title}
-      </h2>
-      <slot name="beside-title" />
+      <div class="dialog-names" data-shared={hasNames ? '' : undefined}>
+        <h2 class="dialog-title title" id={titleId}>
+          {title}
+        </h2>
+        <slot name="beside-title" />
+      </div>
       <CloseButton />
     </div>
     <slot />
@@ -54,14 +57,30 @@ const titleId = `${route}-title`;
 
   .dialog-head {
     align-items: center;
+    container-type: inline-size;
     display: grid;
-    gap: var(--space-12);
-    grid-template-columns: var(--dialog-head-columns, minmax(0, 1fr) auto);
+    gap: var(--dialog-head-gap, var(--space-12));
+    grid-template-columns: minmax(0, 1fr) auto;
     padding: var(--dialog-head-padding, 0);
   }
 
+  .dialog-names[data-shared] {
+    align-items: center;
+    display: grid;
+    gap: var(--dialog-names-gap, var(--space-2));
+
+    @container (width < 35.5rem) {
+      --dialog-title-font-size: var(--font-size-22);
+    }
+
+    @container (width >= 25.75rem) {
+      --dialog-names-gap: var(--space-8);
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
   .dialog-title {
-    font-size: var(--font-size-26);
+    font-size: var(--dialog-title-font-size, var(--font-size-26));
     line-height: var(--line-height-flat);
     text-wrap: balance;
   }

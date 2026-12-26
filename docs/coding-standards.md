@@ -72,7 +72,7 @@ The photos of every item follow one pattern. The text of a photo has a name and 
 
 The text of a photo starts with a ball, and the same ball stands on its things in the photo of the desk, where a touch on it brings its photo. `LabelBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The whole desk comes first. After it the things follow the alphabet, and the sizes go from the small one to the large one. The desk shows the things in that same order, from left to right and from top to bottom.
 
-The dialog keeps one height with any order and in every photo, and never scrolls. What each photo shows stands in its head, on the right of the title, as the material does at the top of the page. At its foot stand the same thumbnails of the page, and below them the note that the photo is an example.
+The dialog keeps one height with any order and in every photo, and never scrolls. What each photo shows stands in its head, on the right of the title, and below the title where the dialog is narrow. Each name keeps one line, in the same letter in every item. At its foot stand the same thumbnails of the page, and below them the note that the photo is an example.
 
 A frame keeps its place while its photo loads. `PictureLoading` writes on a label until then. The page asks first for the photo on the screen, and for most of the others only when the visitor starts to pass them.
 

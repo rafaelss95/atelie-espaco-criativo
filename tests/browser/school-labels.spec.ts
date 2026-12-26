@@ -259,15 +259,26 @@ test('only a sheet warns that its amounts are fixed', async ({ page }) => {
   await expect(notice).toHaveCount(0);
 });
 
-test('a line separates the warning of a sheet from the approval of the art on a phone @no-tablet', async ({
-  page,
-}) => {
-  await page.setViewportSize(phoneViewport);
-  await page.goto('/catalogo/cartela-avulsa');
-  const notice = page.locator('[data-part="form-notice"]');
-  await expect(notice).toBeVisible();
-  await expect(notice.locator('[data-part="divider"]')).toBeVisible();
-});
+for (const viewport of [desktopViewport, phoneViewport]) {
+  test(`the warning of a sheet reads as one text with the approval of the art at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/catalogo/cartela-avulsa');
+    const approval = page.getByText(copy.text.artApprovalNote);
+    const notice = page.locator('[data-part="form-notice"]');
+    await expect(notice).toBeVisible();
+    await expect(notice.locator('[data-part="divider"]')).toHaveCount(0);
+    const warning = notice.locator('[data-part="sheet-notice"]');
+    for (const property of ['color', 'font-size', 'line-height']) {
+      const value = await approval.evaluate(
+        (element, name) => getComputedStyle(element).getPropertyValue(name),
+        property,
+      );
+      await expect(warning).toHaveCSS(property, value);
+    }
+  });
+}
 
 test('the mixed sheet offers both materials in the order', async ({ page }) => {
   await page.goto('/catalogo/cartela-avulsa-mista');

@@ -105,7 +105,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         </p>
         {isSheet && (
           <div class="school-label-form-notice" data-part="form-notice">
-            <Divider />
             <SheetNotice />
           </div>
         )}
@@ -157,7 +156,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       --form-name-column: 1 / -1;
       --form-name-columns: repeat(2, minmax(0, 1fr));
       --form-part-display: flex;
-      --notice-line-height: var(--line-height-snug);
       --option-heading-room: var(--space-10);
       --student-lines:
         inset 0.0625rem 0.0625rem var(--color-border),
@@ -237,10 +235,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   .school-label-form-hint {
     color: var(--color-text-muted);
     font-size: var(--note-font-size, var(--font-size-14));
-
-    @media (--screen-from-60) {
-      line-height: var(--line-height-snug);
-    }
   }
 
   .school-label-form-name {
@@ -269,25 +263,18 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     @media (--large-screen) {
       --note-font-size: var(--font-size-13);
       gap: var(--space-4);
+      line-height: var(--line-height-snug);
     }
 
-    @media (--screen-60-to-80) {
-      gap: var(--space-12);
-    }
-
-    @media (--screen-up-to-60) {
-      gap: var(--space-16);
+    @media (--medium-screen) {
+      gap: var(--space-8);
+      line-height: var(--line-height-cozy);
     }
   }
 
   .school-label-form-notice {
     @media (--screen-60-to-80) {
       display: none;
-    }
-
-    @media (--screen-up-to-60) {
-      display: grid;
-      gap: var(--space-16);
     }
   }
 

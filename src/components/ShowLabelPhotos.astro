@@ -34,7 +34,9 @@ const [route, title] =
             <strong>{name}</strong>
           </p>
           {things.length > 0 && (
-            <p class="show-label-photos-things">{things}</p>
+            <p class="show-label-photos-things" data-part="gallery-things">
+              {things}
+            </p>
           )}
         </div>
       ))}
@@ -84,8 +86,7 @@ const [route, title] =
 <style>
   .show-label-photos {
     --dialog-gap: 0;
-    --dialog-head-columns: auto minmax(clamp(6rem, 100vw - 17rem, 7.25rem), 1fr)
-      auto;
+    --dialog-head-gap: var(--space-4);
     --dialog-head-padding: var(--space-6) var(--space-6) var(--space-6)
       var(--space-20);
     --dialog-padding: 0;
@@ -158,23 +159,35 @@ const [route, title] =
 
   .show-label-photos-name {
     --label-badge-border: 0;
-    --label-badge-font-size: var(--font-size-13);
+    --label-badge-font-size: var(--font-size-12);
     --label-badge-shadow: none;
-    --label-badge-size: 1.375rem;
+    --label-badge-size: 1.25rem;
     align-items: center;
     color: var(--color-heading);
     display: flex;
-    font-size: var(--font-size-16);
+    font-size: var(--photo-name-font-size, var(--font-size-13));
     font-weight: 900;
     gap: var(--space-6);
-    justify-content: end;
-    text-wrap: balance;
+
+    @container (width >= 25.75rem) {
+      justify-content: end;
+    }
   }
 
   .show-label-photos-names {
     display: grid;
     line-height: var(--line-height-snug);
-    text-align: end;
+    white-space: nowrap;
+
+    @container (width >= 25.75rem) {
+      --photo-text-display: grid;
+      text-align: end;
+    }
+
+    @container (width >= 32.25rem) {
+      --photo-name-font-size: var(--font-size-14);
+      --photo-things-font-size: var(--font-size-13);
+    }
   }
 
   .show-label-photos-note {
@@ -203,13 +216,15 @@ const [route, title] =
 
   .show-label-photos-text {
     align-content: center;
-    display: grid;
+    align-items: center;
+    column-gap: var(--space-8);
+    display: var(--photo-text-display, flex);
+    flex-wrap: wrap;
   }
 
   .show-label-photos-things {
     color: var(--color-text-muted);
-    font-size: var(--font-size-14);
+    font-size: var(--photo-things-font-size, var(--font-size-12));
     font-weight: 600;
-    text-wrap: balance;
   }
 </style>
