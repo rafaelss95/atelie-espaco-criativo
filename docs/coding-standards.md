@@ -48,7 +48,7 @@ Serve `public/favicon.ico`.
 
 Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the look, the place, and the text, so the note sits in the lower right corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.
 
-Every item shows its own photo first, and then the photos of its uses in the same place. The first use is the whole desk, and each size or thing of the desk has a photo of its own. A finger, the thumbnails below, the arrows of a mouse, and the arrow keys of the enlarged photo pass them.
+Every item shows its own photo first, and then the photos of its uses in the same place. The first use is the whole desk, and each size or thing of the desk has a photo of its own. A finger, the thumbnails below, the arrows of a mouse, and the arrow keys of the enlarged photo pass them. The photos go around, so the last one leads to the first and there is always one before and one after.
 
 `source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name and the class of the order there while the visitor types. A new picture needs new places. The words of the empty fields stand in for an order with no name.
 

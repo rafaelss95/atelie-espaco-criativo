@@ -111,7 +111,6 @@ const useSizes = isOnPage
       data-part="gallery-arrow"
       data-step={step}
       data-tooltip={title}
-      hidden={step < 0}
       type="button"
     >
       <ChevronUpIcon />
@@ -147,6 +146,10 @@ const useSizes = isOnPage
       background-color var(--duration-250) ease,
       opacity var(--duration-250) ease;
     width: var(--touch-size);
+
+    @media (hover: none) {
+      --round-button-display: none;
+    }
   }
 
   .label-gallery-arrow:active {
@@ -159,12 +162,6 @@ const useSizes = isOnPage
     }
   }
 
-  .label-gallery-arrow:not([hidden]) {
-    @media (hover: none) {
-      --round-button-display: none;
-    }
-  }
-
   .label-gallery-arrow[data-step='1'] {
     right: var(--space-10);
     rotate: 90deg;
@@ -173,10 +170,6 @@ const useSizes = isOnPage
   .label-gallery-arrow[data-step='-1'] {
     left: var(--space-10);
     rotate: -90deg;
-  }
-
-  .label-gallery-arrow[hidden] {
-    --round-button-display: none;
   }
 
   .label-gallery-button {

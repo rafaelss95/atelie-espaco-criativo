@@ -54,14 +54,19 @@ for (const { path, views } of galleryItems) {
 }
 
 for (const { path, views } of galleryItems) {
-  test(`every photo of ${path} appears under a finger that starts at the first @safari`, async ({
-    page,
-  }) => {
-    await page.goto(path);
-    await passPhotos(pageGallery(page), views);
-    await page.goto(`${path}?foto`);
-    await passPhotos(dialogGallery(page), views);
-  });
+  for (const { distance, way } of [
+    { distance: 1, way: 'forward' },
+    { distance: -1, way: 'back' },
+  ]) {
+    test(`a finger that goes ${way} sees every photo of ${path} and the first one again @safari`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      await passPhotos(pageGallery(page), views, distance);
+      await page.goto(`${path}?foto`);
+      await passPhotos(dialogGallery(page), views, distance);
+    });
+  }
 }
 
 test('a phone counts the photos in their corner @touch', async ({ page }) => {
@@ -75,24 +80,28 @@ test('a phone counts the photos in their corner @touch', async ({ page }) => {
   }
 });
 
-test('the arrows pass the photos and leave at the ends @mouse', async ({ page }) => {
+for (const { distance, name } of [
+  { distance: 1, name: copy.text.labelPhotoNext },
+  { distance: -1, name: copy.text.labelPhotoPrevious },
+]) {
+  test(`the arrow "${name}" goes around the photos @mouse`, async ({ page }) => {
+    await page.goto(KIT_PATH);
+    const gallery = pageGallery(page);
+    const arrow = gallery.getByRole('button', { name });
+    const circle = circleOf(kitViews, distance);
+    for (const view of [circle, circle].flat()) {
+      await arrow.click();
+      await expectPhoto(gallery, view);
+      await expect(arrow).toBeFocused();
+    }
+  });
+}
+
+test('an arrow pressed in a hurry passes one photo for each press @mouse', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = pageGallery(page);
-  const next = gallery.getByRole('button', { name: copy.text.labelPhotoNext });
-  const previous = gallery.getByRole('button', { name: copy.text.labelPhotoPrevious });
-  await expect(previous).toBeHidden();
-  for (const view of kitViews.slice(1)) {
-    await next.click();
-    await expectPhoto(gallery, view);
-  }
-  await expect(next).toBeHidden();
-  await expect(previous).toBeFocused();
-  for (const view of kitViews.toReversed().slice(1)) {
-    await previous.click();
-    await expectPhoto(gallery, view);
-  }
-  await expect(previous).toBeHidden();
-  await expect(next).toBeFocused();
+  await gallery.getByRole('button', { name: copy.text.labelPhotoNext }).click({ clickCount: 7 });
+  await expectPhoto(gallery, 'pequenas');
 });
 
 test('a phone passes the photos without arrows over them @touch', async ({ page }) => {
@@ -249,6 +258,10 @@ for (const viewport of [narrowPhoneViewport, phoneViewport]) {
   });
 }
 
+function circleOf(views: ReadonlyArray<string>, distance: number): ReadonlyArray<string> {
+  return distance > 0 ? [views.slice(1), views.slice(0, 1)].flat() : views.toReversed();
+}
+
 async function expectEasyToTouch(page: Page, choices: Locator): Promise<void> {
   const { width: screenWidth } = page.viewportSize() ?? phoneViewport;
   for (const box of await boxesOf(choices)) {
@@ -258,14 +271,25 @@ async function expectEasyToTouch(page: Page, choices: Locator): Promise<void> {
   }
 }
 
-async function passPhotos(gallery: Locator, views: ReadonlyArray<string>): Promise<void> {
-  for (const [index, view] of views.entries()) {
-    await gallery.locator('[data-part="gallery-track"]').evaluate(scrollToPlace, index);
+async function passPhotos(
+  gallery: Locator,
+  views: ReadonlyArray<string>,
+  distance: number,
+): Promise<void> {
+  const track = gallery.locator('[data-part="gallery-track"]');
+  for (const view of circleOf(views, distance)) {
+    await expect.poll(() => track.evaluate(hasRoomAround)).toBe(true);
+    await track.evaluate(scrollOnePhoto, distance);
     await expectPhoto(gallery, view);
-    await expect(choicesOf(gallery).nth(index)).toHaveAttribute('aria-current', 'true');
+    const choice = choicesOf(gallery).nth(views.indexOf(view));
+    await expect(choice).toHaveAttribute('aria-current', 'true');
   }
 }
 
-function scrollToPlace(track: Element, index: number): void {
-  track.scrollTo({ left: track.clientWidth * index });
+function hasRoomAround({ clientWidth, scrollLeft, scrollWidth }: Element): boolean {
+  return scrollLeft >= clientWidth && scrollWidth - scrollLeft - clientWidth >= clientWidth;
+}
+
+function scrollOnePhoto(track: Element, distance: number): void {
+  track.scrollBy({ left: track.clientWidth * distance });
 }

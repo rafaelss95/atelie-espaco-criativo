@@ -1,14 +1,22 @@
 import { findPart, findParts, prefersReducedMotion } from '#scripts/elements';
 import { labelPhotoCount } from '#source/copy';
 
+const HALF_RATIO = 0.5;
+const REST_DELAY_IN_MILLISECONDS = 120;
+const REST_TOLERANCE_IN_PIXELS = 1;
+
 export class LabelGallery {
   readonly #arrows: ReadonlyArray<HTMLButtonElement>;
   readonly #choices: ReadonlyArray<HTMLButtonElement>;
   readonly #count: HTMLElement | null;
   #current = 0;
   #destination: number | null = null;
+  #first = 0;
   readonly #frame: HTMLElement;
+  #hasPassed = false;
+  #isHeld = false;
   readonly #onShow: (view: string) => void;
+  #restTimer?: ReturnType<typeof setTimeout>;
   readonly #slides: ReadonlyArray<GallerySlide>;
   readonly #texts: ReadonlyArray<HTMLElement>;
   readonly #track: HTMLElement;
@@ -33,6 +41,7 @@ export class LabelGallery {
 
   place(): void {
     if (this.#track.clientWidth > 0) {
+      this.#center();
       this.#scroll('instant');
       this.#load();
     }
@@ -55,7 +64,14 @@ export class LabelGallery {
     const hold = (): void => {
       this.#destination = null;
     };
+    const touch = ({ touches }: TouchEvent): void => {
+      this.#isHeld = touches.length > 0;
+      this.#waitForRest();
+    };
     this.#track.addEventListener('scroll', follow, { passive: true, signal });
+    for (const name of ['touchcancel', 'touchend', 'touchstart'] as const) {
+      this.#track.addEventListener(name, touch, { passive: true, signal });
+    }
     for (const name of ['pointerdown', 'touchstart', 'wheel']) {
       this.#track.addEventListener(name, hold, { passive: true, signal });
     }
@@ -81,7 +97,30 @@ export class LabelGallery {
   }
 
   step(distance: number): void {
-    this.#show(this.#current + distance);
+    const place = this.#around(this.#current - this.#first) + distance;
+    if (this.#slides[place] == null) {
+      this.#center();
+    }
+    this.#show(this.#around(this.#current + distance));
+  }
+
+  #around(index: number): number {
+    const { length } = this.#slides;
+    return (index + length) % length;
+  }
+
+  #center(): void {
+    const photosBefore = Math.floor((this.#slides.length - 1) * HALF_RATIO);
+    const first = this.#around(this.#current - photosBefore);
+    if (first === this.#first) {
+      return;
+    }
+    const distance = this.#track.scrollLeft - this.#rest();
+    this.#first = first;
+    for (const [index, { element }] of this.#slides.entries()) {
+      element.style.order = String(this.#around(index - first));
+    }
+    this.#track.scrollTo({ behavior: 'instant', left: this.#rest() + distance });
   }
 
   #follow(): void {
@@ -89,12 +128,18 @@ export class LabelGallery {
     if (clientWidth === 0) {
       return;
     }
-    const index = Math.round(scrollLeft / clientWidth);
+    this.#waitForRest();
+    const index = this.#around(Math.round(scrollLeft / clientWidth) + this.#first);
     if (this.#destination == null || this.#destination === index) {
       this.#destination = null;
       this.#settle(index);
+      this.#hasPassed ||= !this.#isAtRest();
       this.#load();
     }
+  }
+
+  #isAtRest(): boolean {
+    return Math.abs(this.#track.scrollLeft - this.#rest()) <= REST_TOLERANCE_IN_PIXELS;
   }
 
   #load(): void {
@@ -113,9 +158,12 @@ export class LabelGallery {
     }
   }
 
+  #rest(): number {
+    return this.#slides[this.#current]?.element.offsetLeft ?? 0;
+  }
+
   #scroll(behavior: ScrollBehavior): void {
-    const left = this.#slides[this.#current]?.element.offsetLeft ?? 0;
-    this.#track.scrollTo({ behavior, left });
+    this.#track.scrollTo({ behavior, left: this.#rest() });
   }
 
   #settle(index: number): void {
@@ -163,11 +211,21 @@ export class LabelGallery {
     }
   }
 
+  #waitForRest(): void {
+    clearTimeout(this.#restTimer);
+    this.#restTimer = setTimeout(() => {
+      if (!this.#isHeld && this.#isAtRest()) {
+        this.#center();
+      }
+    }, REST_DELAY_IN_MILLISECONDS);
+  }
+
   #wanted(isLoading: boolean): ReadonlyArray<GallerySlide> {
     if (isLoading) {
       return this.#slides.slice(this.#current, this.#current + 1);
     }
-    return this.#current === 0 ? this.#slides.filter((_slide, index) => index === 1) : this.#slides;
+    const isFirstOnly = this.#current === 0 && !this.#hasPassed;
+    return isFirstOnly ? this.#slides.filter((_slide, index) => index <= 1) : this.#slides;
   }
 
   #write(): void {
@@ -181,15 +239,6 @@ export class LabelGallery {
     }
     for (const [index, text] of this.#texts.entries()) {
       text.toggleAttribute('data-current', index === this.#current);
-    }
-    const [previous, next] = this.#arrows;
-    if (previous != null && next != null) {
-      const isPassing = this.#arrows.some((arrow) => arrow === document.activeElement);
-      previous.hidden = this.#current === 0;
-      next.hidden = this.#current === length - 1;
-      if (isPassing) {
-        (next.hidden ? previous : next).focus();
-      }
     }
     if (this.#count != null) {
       this.#count.textContent = labelPhotoCount(this.#current, length);
