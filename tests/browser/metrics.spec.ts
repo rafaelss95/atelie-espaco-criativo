@@ -171,7 +171,9 @@ test('the names on the photos stay out of the recording', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expectPhoto(pageGallery(page), 'grandes');
   await expect
-    .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
+    .poll(() => recorderTextAfterTyping(page, visit), {
+      timeout: RECORDING_TIMEOUT_IN_MILLISECONDS,
+    })
     .toContain(labelPhotoCount(kitViews.length - 1, kitViews.length));
   const sent = recorderText(visit);
   expect(sent).toContain(copy.text.labelUsesLargePicture);
@@ -187,7 +189,9 @@ test('the names on the stickers stay out of the recording @no-tablet', async ({ 
   await page.locator('[name="person-name"]').fill(CHILD_NAME);
   await expect(page.locator('[data-part="sticker-pile"]').first()).toContainText('Zuleica');
   await expect
-    .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
+    .poll(() => recorderTextAfterTyping(page, visit), {
+      timeout: RECORDING_TIMEOUT_IN_MILLISECONDS,
+    })
     .toMatch(HIDDEN_NAME_PATTERN);
   expect(recorderText(visit)).not.toContain('Zuleica');
 });
@@ -204,10 +208,14 @@ test('the details of the child reach no metric', async ({ page }) => {
   await order.click();
   await expect.poll(() => recorderText(visit)).toContain('whatsapp_clicked');
   await expect
-    .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
+    .poll(() => recorderTextAfterTyping(page, visit), {
+      timeout: RECORDING_TIMEOUT_IN_MILLISECONDS,
+    })
     .toContain('$snapshot');
   await expect
-    .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
+    .poll(() => recorderTextAfterTyping(page, visit), {
+      timeout: RECORDING_TIMEOUT_IN_MILLISECONDS,
+    })
     .toContain('$autocapture');
   const sent = recorderText(visit);
   expect(recordedEvents(visit, RecordedEvent.ORDER_STARTED)).toStrictEqual([{ label: KIT_SLUG }]);
@@ -372,7 +380,9 @@ async function openKitOnPhone(
 }
 
 async function recorderTextAfterTyping(page: Page, visit: MetricsVisit): Promise<string> {
-  await page.locator('[name="person-name"]').press('a');
+  const field = page.locator('[name="person-name"]');
+  await field.click();
+  await field.press('a');
   return recorderText(visit);
 }
 
