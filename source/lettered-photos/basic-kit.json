@@ -7,14 +7,14 @@
             "anchor": "middle",
             "fill": "#ba0e4c",
             "font": "kaushan-script",
-            "left": -39,
+            "left": -40,
             "middle": -24.12,
             "rise": 0.371,
-            "room": 148,
+            "room": 166.29,
             "size": 52,
             "stroke": "#ba0e4c",
             "strokeWidth": 0.02,
-            "transform": "scale(1 1.14)"
+            "transform": "scale(0.89 1.14) skewX(9)"
           }
         ],
         [
@@ -22,27 +22,27 @@
             "anchor": "middle",
             "fill": "#ba0e4c",
             "font": "kaushan-script",
-            "left": -46,
+            "left": -45.98,
             "middle": -36.01,
             "rise": 0.371,
-            "room": 145.04,
+            "room": 162.97,
             "size": 31.2,
             "stroke": "#ba0e4c",
             "strokeWidth": 0.02,
-            "transform": "scale(1 1.14)"
+            "transform": "scale(0.89 1.14) skewX(9)"
           },
           {
             "anchor": "middle",
             "fill": "#ba0e4c",
             "font": "kaushan-script",
-            "left": -46,
+            "left": -49.74,
             "middle": -12.29,
             "rise": 0.371,
-            "room": 145.04,
+            "room": 162.97,
             "size": 31.2,
             "stroke": "#ba0e4c",
             "strokeWidth": 0.02,
-            "transform": "scale(1 1.14)"
+            "transform": "scale(0.89 1.14) skewX(9)"
           }
         ]
       ],
@@ -51,14 +51,13 @@
         {
           "anchor": "middle",
           "fill": "#ba0e4c",
-          "font": "itim",
-          "left": -47,
+          "font": "comic-relief",
+          "left": -49.47,
           "middle": 26.48,
-          "rise": 0.318,
-          "room": 118,
-          "size": 30,
-          "stroke": "#ba0e4c",
-          "strokeWidth": 0.037
+          "rise": 0.37,
+          "room": 124.21,
+          "size": 25.74,
+          "transform": "scale(0.95 1)"
         }
       ]
     },
@@ -69,14 +68,14 @@
             "anchor": "middle",
             "fill": "#ba0e4c",
             "font": "kaushan-script",
-            "left": 6,
+            "left": 13.37,
             "middle": -41.86,
             "rise": 0.371,
-            "room": 152,
+            "room": 170.79,
             "size": 49,
             "stroke": "#ba0e4c",
             "strokeWidth": 0.02,
-            "transform": "scale(1 1.14)"
+            "transform": "scale(0.89 1.14) skewX(9)"
           }
         ],
         [
@@ -84,27 +83,27 @@
             "anchor": "middle",
             "fill": "#ba0e4c",
             "font": "kaushan-script",
-            "left": 6,
+            "left": 15.15,
             "middle": -53.07,
             "rise": 0.371,
-            "room": 148.96,
+            "room": 167.37,
             "size": 29.4,
             "stroke": "#ba0e4c",
             "strokeWidth": 0.02,
-            "transform": "scale(1 1.14)"
+            "transform": "scale(0.89 1.14) skewX(9)"
           },
           {
             "anchor": "middle",
             "fill": "#ba0e4c",
             "font": "kaushan-script",
-            "left": 6,
+            "left": 11.61,
             "middle": -30.72,
             "rise": 0.371,
-            "room": 148.96,
+            "room": 167.37,
             "size": 29.4,
             "stroke": "#ba0e4c",
             "strokeWidth": 0.02,
-            "transform": "scale(1 1.14)"
+            "transform": "scale(0.89 1.14) skewX(9)"
           }
         ]
       ],
@@ -113,14 +112,13 @@
         {
           "anchor": "middle",
           "fill": "#ba0e4c",
-          "font": "itim",
+          "font": "comic-relief",
           "left": 0,
           "middle": -0.39,
-          "rise": 0.318,
-          "room": 124,
-          "size": 28,
-          "stroke": "#ba0e4c",
-          "strokeWidth": 0.037
+          "rise": 0.37,
+          "room": 130.53,
+          "size": 24.03,
+          "transform": "scale(0.95 1)"
         }
       ]
     },
@@ -131,14 +129,14 @@
             "anchor": "middle",
             "fill": "#ba0e4c",
             "font": "kaushan-script",
-            "left": 78,
+            "left": 90.22,
             "middle": -16.29,
             "rise": 0.371,
-            "room": 156,
+            "room": 175.28,
             "size": 51,
             "stroke": "#ba0e4c",
             "strokeWidth": 0.02,
-            "transform": "scale(1 1.14)"
+            "transform": "scale(0.89 1.14) skewX(9)"
           }
         ],
         [
@@ -146,27 +144,27 @@
             "anchor": "middle",
             "fill": "#ba0e4c",
             "font": "kaushan-script",
-            "left": 78,
+            "left": 92.07,
             "middle": -27.96,
             "rise": 0.371,
-            "room": 152.88,
+            "room": 171.78,
             "size": 30.6,
             "stroke": "#ba0e4c",
             "strokeWidth": 0.02,
-            "transform": "scale(1 1.14)"
+            "transform": "scale(0.89 1.14) skewX(9)"
           },
           {
             "anchor": "middle",
             "fill": "#ba0e4c",
             "font": "kaushan-script",
-            "left": 78,
+            "left": 88.38,
             "middle": -4.69,
             "rise": 0.371,
-            "room": 152.88,
+            "room": 171.78,
             "size": 30.6,
             "stroke": "#ba0e4c",
             "strokeWidth": 0.02,
-            "transform": "scale(1 1.14)"
+            "transform": "scale(0.89 1.14) skewX(9)"
           }
         ]
       ],
@@ -175,14 +173,13 @@
         {
           "anchor": "middle",
           "fill": "#ba0e4c",
-          "font": "itim",
-          "left": 75,
+          "font": "comic-relief",
+          "left": 78.95,
           "middle": 29.84,
-          "rise": 0.318,
-          "room": 130,
-          "size": 32,
-          "stroke": "#ba0e4c",
-          "strokeWidth": 0.037
+          "rise": 0.37,
+          "room": 136.84,
+          "size": 27.46,
+          "transform": "scale(0.95 1)"
         }
       ]
     }

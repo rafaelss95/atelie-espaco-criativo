@@ -6,34 +6,43 @@
           {
             "anchor": "start",
             "fill": "#be0e3a",
-            "font": "courgette",
+            "font": "cookie",
             "left": 0,
-            "middle": -14.5,
-            "rise": 0.38,
-            "room": 190,
-            "size": 38.16
+            "middle": -15.37,
+            "rise": 0.33,
+            "room": 215.91,
+            "size": 46.58,
+            "stroke": "#be0e3a",
+            "strokeWidth": 0.028,
+            "transform": "scale(0.88 1)"
           }
         ],
         [
           {
             "anchor": "start",
             "fill": "#be0e3a",
-            "font": "courgette",
+            "font": "cookie",
             "left": 0,
-            "middle": -28,
-            "rise": 0.38,
-            "room": 190,
-            "size": 28.95
+            "middle": -28.66,
+            "rise": 0.33,
+            "room": 215.91,
+            "size": 35.33,
+            "stroke": "#be0e3a",
+            "strokeWidth": 0.028,
+            "transform": "scale(0.88 1)"
           },
           {
             "anchor": "start",
             "fill": "#be0e3a",
-            "font": "courgette",
-            "left": 6,
-            "middle": -3,
-            "rise": 0.38,
-            "room": 184,
-            "size": 28.95
+            "font": "cookie",
+            "left": 6.82,
+            "middle": -3.66,
+            "rise": 0.33,
+            "room": 209.09,
+            "size": 35.33,
+            "stroke": "#be0e3a",
+            "strokeWidth": 0.028,
+            "transform": "scale(0.88 1)"
           }
         ]
       ],
@@ -47,12 +56,13 @@
         {
           "anchor": "start",
           "fill": "#be0e3a",
-          "font": "courgette",
+          "font": "comic-relief",
           "left": 0,
           "middle": -9.25,
-          "rise": 0.38,
-          "room": 105,
-          "size": 26.97
+          "rise": 0.37,
+          "room": 116.67,
+          "size": 27.7,
+          "transform": "scale(0.9 1)"
         }
       ]
     },
@@ -171,14 +181,13 @@
           {
             "anchor": "middle",
             "fill": "#fcfcff",
-            "font": "boogaloo",
-            "left": 91,
+            "font": "asap-condensed",
+            "left": 90.53,
             "middle": -10,
-            "rise": 0.363,
-            "room": 182,
-            "size": 27.55,
-            "stroke": "#fcfcff",
-            "strokeWidth": 0.018
+            "rise": 0.351,
+            "room": 181.05,
+            "size": 28.49,
+            "transform": "scale(0.95 1)"
           }
         ]
       ],
@@ -192,12 +201,13 @@
         {
           "anchor": "middle",
           "fill": "#fcfcff",
-          "font": "lilita-one",
-          "left": 59,
-          "middle": -13.47,
-          "rise": 0.35,
-          "room": 96,
-          "size": 35.58
+          "font": "asap-condensed",
+          "left": 52.68,
+          "middle": -14.78,
+          "rise": 0.351,
+          "room": 92.14,
+          "size": 39.25,
+          "transform": "scale(1.12 1)"
         }
       ]
     },
@@ -207,14 +217,13 @@
           {
             "anchor": "middle",
             "fill": "#fcfcff",
-            "font": "boogaloo",
-            "left": 43,
+            "font": "asap-condensed",
+            "left": 45.26,
             "middle": -4.5,
-            "rise": 0.363,
-            "room": 86,
-            "size": 12.4,
-            "stroke": "#fcfcff",
-            "strokeWidth": 0.04
+            "rise": 0.351,
+            "room": 90.53,
+            "size": 12.82,
+            "transform": "scale(0.95 1)"
           }
         ]
       ],
@@ -228,14 +237,34 @@
         {
           "anchor": "middle",
           "fill": "#fcfcff",
-          "font": "lilita-one",
-          "left": 25,
-          "middle": -6.16,
-          "rise": 0.35,
-          "room": 41.6,
-          "size": 14.72
+          "font": "asap-condensed",
+          "left": 22.32,
+          "middle": -6.7,
+          "rise": 0.351,
+          "room": 39.93,
+          "size": 16.24,
+          "transform": "scale(1.12 1)"
         }
       ]
+    },
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#fcfcff",
+            "font": "asap-condensed",
+            "left": 88.75,
+            "middle": -10,
+            "rise": 0.351,
+            "room": 177.5,
+            "size": 28.49,
+            "transform": "scale(0.8 1)"
+          }
+        ]
+      ],
+      "name": "square",
+      "schoolClass": []
     },
     {
       "arc": "M-33 -0.29A33 33 0 0 1 32.99 -0.86",
@@ -244,12 +273,12 @@
           {
             "anchor": "middle",
             "fill": "#fcfcff",
-            "font": "boogaloo",
+            "font": "asap-condensed",
             "left": 0,
             "middle": 0,
-            "rise": 0.363,
+            "rise": 0.351,
             "room": 102,
-            "size": 13.5
+            "size": 13.96
           }
         ]
       ],
@@ -258,12 +287,13 @@
         {
           "anchor": "middle",
           "fill": "#fcfcff",
-          "font": "lilita-one",
+          "font": "asap-condensed",
           "left": 0,
-          "middle": 34.09,
-          "rise": 0.35,
-          "room": 46,
-          "size": 14
+          "middle": 33.74,
+          "rise": 0.351,
+          "room": 41.82,
+          "size": 14.98,
+          "transform": "scale(1.1 1)"
         }
       ]
     }
@@ -325,7 +355,7 @@
         { "design": "boyClass", "matrix": "0.639 0.34 -0.34 0.639 606 901" },
         { "design": "boy", "matrix": "0.687 0.358 -0.358 0.687 540.8 936" },
         { "design": "boyClass", "matrix": "0.645 0.329 -0.329 0.645 559 980" },
-        { "design": "boy", "matrix": "0.585 0.384 -0.384 0.585 1085 568.8" },
+        { "design": "square", "matrix": "0.585 0.384 -0.384 0.585 1085 568.8" },
         { "design": "boyClass", "matrix": "0.578 0.376 -0.376 0.578 1077.5 607.5" },
         { "design": "smallBoy", "matrix": "0.657 -1.031 1.031 0.657 841.5 812.5" },
         { "design": "smallBoyClass", "matrix": "0.627 -0.984 0.984 0.627 878 795" },

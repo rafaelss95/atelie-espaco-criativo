@@ -6,40 +6,43 @@
           {
             "anchor": "middle",
             "fill": "#4a240c",
-            "font": "fredoka",
+            "font": "sour-gummy",
             "left": 0,
             "middle": -40.71,
-            "rise": 0.345,
-            "room": 330,
-            "size": 118,
+            "rise": 0.325,
+            "room": 402.44,
+            "size": 125.45,
             "stroke": "#fce4cd",
-            "strokeWidth": 0.027
+            "strokeWidth": 0.026,
+            "transform": "scale(0.82 1)"
           }
         ],
         [
           {
             "anchor": "middle",
             "fill": "#4a240c",
-            "font": "fredoka",
+            "font": "sour-gummy",
             "left": 0,
             "middle": -81.08,
-            "rise": 0.345,
-            "room": 330,
-            "size": 64,
+            "rise": 0.325,
+            "room": 402.44,
+            "size": 68.04,
             "stroke": "#fce4cd",
-            "strokeWidth": 0.05
+            "strokeWidth": 0.047,
+            "transform": "scale(0.82 1)"
           },
           {
             "anchor": "middle",
             "fill": "#4a240c",
-            "font": "fredoka",
+            "font": "sour-gummy",
             "left": 0,
             "middle": -23.08,
-            "rise": 0.345,
-            "room": 330,
-            "size": 64,
+            "rise": 0.325,
+            "room": 402.44,
+            "size": 68.04,
             "stroke": "#fce4cd",
-            "strokeWidth": 0.05
+            "strokeWidth": 0.047,
+            "transform": "scale(0.82 1)"
           }
         ]
       ],
@@ -48,14 +51,15 @@
         {
           "anchor": "middle",
           "fill": "#4a240c",
-          "font": "fredoka",
+          "font": "sour-gummy",
           "left": 0,
           "middle": 38.54,
-          "rise": 0.345,
-          "room": 300,
-          "size": 68,
+          "rise": 0.325,
+          "room": 365.85,
+          "size": 72.3,
           "stroke": "#fce4cd",
-          "strokeWidth": 0.047
+          "strokeWidth": 0.044,
+          "transform": "scale(0.82 1)"
         }
       ]
     }
