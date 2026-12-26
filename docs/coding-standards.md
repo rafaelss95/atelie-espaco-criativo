@@ -64,7 +64,7 @@ Every photo of a use has wood to spare around its things, because its frame chan
 
 A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order brings the photo of that size to the page.
 
-A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the chosen photo comes back when the mouse leaves. Only a click chooses. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
+A corner of the photo on the page tells its number, on every screen. A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the chosen photo comes back when the mouse leaves. Only a click chooses. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
 
 On a wide screen, where the fields stand beside the photo, the first letter of the name or of the class passes the photo of the item to the desk, which shows the words. It happens once, and a photo that the visitor chose stays. On a narrower screen the photo is out of sight, so it stays too.
 
