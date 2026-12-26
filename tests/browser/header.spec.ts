@@ -11,6 +11,7 @@ import {
   expectInsideScreen,
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
+import { holdScripts } from '#tests/browser/helpers/hold-files';
 import { chooseLargeBrowserFont, enlargeText } from '#tests/browser/helpers/letters';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import { tokenColor } from '#tests/browser/helpers/themes';
@@ -38,6 +39,20 @@ const navigationLabels = [
   copy.text.processNavigationLabel,
   copy.text.schoolLabelsNavigationLabel,
 ];
+
+test('the page keeps its place below the header when the scripts arrive @safari', async ({
+  page,
+}) => {
+  const allowScripts = await holdScripts(page);
+  await page.goto('/', { waitUntil: 'commit' });
+  const content = page.getByRole('main');
+  await expect(content).toBeVisible();
+  const before = await boxOf(content);
+  allowScripts();
+  await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
+  const after = await boxOf(content);
+  expect(after.y).toBe(before.y);
+});
 
 for (const size of [narrowPhoneViewport, smallPhoneViewport, phoneViewport, laptopViewport]) {
   test(`the header keeps one row of controls in order at ${sizeName(size)} @no-tablet`, async ({

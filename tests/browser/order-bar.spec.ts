@@ -3,11 +3,16 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, centerOf, screenOf } from '#tests/browser/helpers/boxes';
 import { styleOf } from '#tests/browser/helpers/colors';
+import { holdScripts } from '#tests/browser/helpers/hold-files';
+import { settle } from '#tests/browser/helpers/motion';
+import { movedParts, watchMoves } from '#tests/browser/helpers/moves';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
+const BAR_PART = 'order-bar';
 const CENTER_TOLERANCE_IN_PIXELS = 1;
 const KIT_PATH = '/catalogo/kit-basico';
+const SHEET_NAME = 'Cartela avulsa mista';
 const SHEET_PATH = '/catalogo/cartela-avulsa';
 const THEME_NAME = 'Capivara';
 
@@ -21,6 +26,46 @@ test('the order fills the whole foot of a phone @safari @no-tablet', async ({ pa
   expect(box.x).toBe(0);
   expect(box.width).toBe(screen.width);
   expect(box.y + box.height).toBe(screen.height);
+});
+
+test('the bar is in its place before the scripts arrive @safari @no-tablet', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  await watchMoves(page);
+  const allowScripts = await holdScripts(page);
+  await page.goto(KIT_PATH, { waitUntil: 'commit' });
+  const bar = barOf(page);
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  const before = await boxOf(bar);
+  allowScripts();
+  await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
+  await settle(bar);
+  expect(await boxOf(bar)).toStrictEqual(before);
+  expect(await movedParts(page)).not.toContain(BAR_PART);
+});
+
+test('the bar comes from the home page in its place @safari @no-tablet', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  await watchMoves(page);
+  await page.goto('/');
+  await page.locator('[data-part="school-label-card"]').filter({ hasText: SHEET_NAME }).click();
+  await expect(barOf(page)).toBeInViewport({ ratio: 1 });
+  await settle(barOf(page));
+  expect(await movedParts(page)).not.toContain(BAR_PART);
+});
+
+test('the bar stays away when the shopper goes back to the end of an order @safari @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(KIT_PATH);
+  await scrollToEnd(page);
+  await expect(barOf(page)).toBeHidden();
+  await page.getByRole('link', { exact: true, name: copy.text.homeLinkLabel }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-part="kit-carousel"]')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('[data-part="label-order-link"]')).toBeInViewport();
+  await expect(barOf(page)).toBeHidden();
 });
 
 test('the bar keeps its corners straight @safari @no-tablet', async ({ page }) => {
@@ -139,7 +184,7 @@ test('a wide screen has no bar @no-tablet', async ({ page }) => {
 });
 
 function barOf(page: Page): Locator {
-  return page.locator('[data-part="order-bar"]');
+  return page.locator(`[data-part="${BAR_PART}"]`);
 }
 
 async function endOf(locator: Locator): Promise<number> {
