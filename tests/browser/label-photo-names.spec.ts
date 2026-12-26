@@ -51,6 +51,7 @@ const items = [
   { labelCount: 6, path: '/catalogo/chaveiro' },
   { labelCount: 18, path: KIT_PATH },
 ];
+const order = { name: 'Ana', schoolClass: '2º B' };
 
 for (const { labelCount, path } of items) {
   test(`every label in the photos of ${path} takes the order while it is written @safari`, async ({
@@ -84,8 +85,8 @@ for (const path of itemPaths) {
     await expectLetteredPicture(gallery, { name: 'Ana', schoolClass: 'Turma' });
     await page.locator('[name="person-class"]').pressSequentially('2º B');
     await expectPhoto(gallery, '');
-    await expectLetteredPicture(gallery, { name: 'Ana', schoolClass: '2º B' });
-    await expectLetteredPicture(await openPhoto(page), { name: 'Ana', schoolClass: '2º B' });
+    await expectLetteredPicture(gallery, order);
+    await expectLetteredPicture(await openPhoto(page), order);
   });
 }
 
@@ -107,8 +108,8 @@ test('the first photo goes back to its own names when the order loses its words'
 }) => {
   await page.goto(KIT_PATH);
   const gallery = pageGallery(page);
-  await fillOrder(page, { name: 'Ana', schoolClass: '2º B' });
-  await expectLetteredPicture(gallery, { name: 'Ana', schoolClass: '2º B' });
+  await fillOrder(page, order);
+  await expectLetteredPicture(gallery, order);
   await fillOrder(page, { name: '', schoolClass: '' });
   await expect(letteredPictureOf(gallery)).not.toHaveAttribute('data-shown');
   await expect(letteredPictureOf(gallery)).toHaveCSS('opacity', '0');
@@ -156,20 +157,19 @@ test('words that no label shows leave the photo of the item as it is @no-tablet'
 });
 
 for (const viewport of [desktopViewport, phoneViewport, tabletViewport]) {
-  test(`the letters stay on the labels of the first photo at ${String(viewport.width)} pixels @no-tablet`, async ({
-    page,
-  }) => {
-    for (const path of itemPaths) {
-      await openGalleryWithoutMotion(page, path, viewport);
-      await fillOrder(page, { name: 'Ana', schoolClass: '2º B' });
-      const gallery = pageGallery(page);
-      await expectLetteredPicture(gallery, { name: 'Ana', schoolClass: '2º B' });
+  for (const path of itemPaths) {
+    test(`the letters stay on the labels of ${path} at ${String(viewport.width)} pixels @no-tablet`, async ({
+      page,
+    }) => {
+      const gallery = await openGalleryWithoutMotion(page, path, viewport);
+      await fillOrder(page, order);
+      await expectLetteredPicture(gallery, order);
       await expectLettersInPlace(gallery);
       const enlarged = await openPhoto(page);
-      await expectLetteredPicture(enlarged, { name: 'Ana', schoolClass: '2º B' });
+      await expectLetteredPicture(enlarged, order);
       await expectLettersInPlace(enlarged);
-    }
-  });
+    });
+  }
 }
 
 test('an enlarged use asks for the name until the order has it, then says that the art is an example', async ({
