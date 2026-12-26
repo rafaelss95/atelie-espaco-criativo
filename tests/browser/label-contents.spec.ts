@@ -42,7 +42,7 @@ for (const slug of kitSlugs) {
     await page.setViewportSize(desktopViewport);
     await page.goto(`/catalogo/${slug}`);
     const extra = await boxOf(page.locator('[data-part="student-checkbox"]'));
-    const facts = await boxOf(page.locator('[data-part="school-label-facts"]'));
+    const facts = await boxOf(page.locator('[data-part="included-sizes"]'));
     const gift = await boxOf(page.locator('[data-part="label-gift"]').filter({ visible: true }));
     const name = await boxOf(page.locator('[name="person-name"]'));
     const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
@@ -180,7 +180,7 @@ test('the contents of a kit open its order after the picture on a phone @no-tabl
   await page.setViewportSize(phoneViewport);
   await page.goto('/catalogo/kit-basico');
   const form = page.locator('[data-part="label-form"]');
-  const facts = await boxOf(form.locator('[data-part="school-label-facts"]'));
+  const facts = await boxOf(form.locator('[data-part="included-sizes"]'));
   const order = await boxOf(form);
   expect(facts.y - order.y).toBeLessThanOrEqual(LINE_IN_PIXELS);
   expect(facts.width).toBeCloseTo(order.width, 0);
@@ -267,7 +267,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
 for (const slug of ['cartela-avulsa-mista', 'kit-basico']) {
   test(`the page of ${slug} names its amounts like the choices`, async ({ page }) => {
     await page.goto(`/catalogo/${slug}`);
-    const facts = page.locator('[data-part="school-label-facts"]');
+    const facts = page.locator('[data-part="included-sizes"]');
     await expect(facts.getByText('Conteúdo', { exact: true })).toBeVisible();
   });
 }
@@ -286,7 +286,7 @@ for (const viewport of [
     for (const slug of itemSlugs) {
       await page.goto(`/catalogo/${slug}`);
       const picture = await boxOf(page.locator('[data-part="label-picture"]'));
-      const row = await boxOf(page.locator('[data-part="label-uses"]'));
+      const row = await boxOf(page.locator('[data-part="label-uses-button"]'));
       const link = await boxOf(page.getByRole('button', { name: copy.text.labelUsesLink }));
       expect(row.y, slug).toBeCloseTo(picture.y + picture.height, 0);
       expect(centerOf(link).left, slug).toBeCloseTo(centerOf(picture).left, 0);

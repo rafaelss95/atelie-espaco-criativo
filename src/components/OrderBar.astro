@@ -1,6 +1,6 @@
 ---
 import ArrowRightIcon from '#components/ArrowRightIcon.astro';
-import OrderLabel from '#components/OrderLabel.astro';
+import OrderButtonText from '#components/OrderButtonText.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { firstPrice } from '#source/school-label-price';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
@@ -18,7 +18,7 @@ const { label } = Astro.props;
 >
   <span class="order-bar-copy">
     <span class="order-bar-title">
-      <OrderLabel />
+      <OrderButtonText />
     </span>{' '}
     <span class="order-bar-price" data-part="chosen-total">
       {firstPrice(label)}

@@ -31,8 +31,8 @@ export class DeskZoom {
     this.#frame = frame;
     this.#nameMark = nameMark;
     this.#scene = scene;
-    this.#sizes = findParts('label-desk-size', HTMLInputElement, desk);
-    this.#things = findParts('label-desk-thing', SVGRectElement, desk);
+    this.#sizes = findParts('label-uses-option', HTMLInputElement, desk);
+    this.#things = findParts('label-uses-thing', SVGRectElement, desk);
   }
 
   fit(): void {
@@ -168,23 +168,23 @@ export function startDeskZoom(
   nameMark: (mark: string) => void,
   signal: AbortSignal,
 ): DeskZoom | null {
-  const frame = findPart('label-desk-frame', HTMLElement, desk);
-  const scene = findPart('label-desk-scene', HTMLElement, desk);
+  const frame = findPart('label-uses-frame', HTMLElement, desk);
+  const scene = findPart('label-uses-scene', HTMLElement, desk);
   const picture = scene?.querySelector('img');
   if (frame == null || picture == null || scene == null) {
     return null;
   }
   const zoom = new DeskZoom(desk, { frame, nameMark, scene });
   for (const place of [
-    findParts('label-desk-pin', HTMLElement, desk),
-    findParts('label-desk-size', HTMLElement, desk),
+    findParts('label-uses-pin', HTMLElement, desk),
+    findParts('label-uses-option', HTMLElement, desk),
   ].flat()) {
     const toggle = (): void => {
       zoom.toggleMark(place.dataset.mark ?? '');
     };
     place.addEventListener('click', toggle, { signal });
   }
-  for (const thing of findParts('label-desk-thing', SVGRectElement, desk)) {
+  for (const thing of findParts('label-uses-thing', SVGRectElement, desk)) {
     const toggle = (): void => {
       zoom.toggleThing(thing);
     };

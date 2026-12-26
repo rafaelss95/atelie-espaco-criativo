@@ -36,7 +36,7 @@ for (const viewport of computerViewports) {
   }) => {
     await page.setViewportSize(viewport);
     await page.goto('/');
-    const cards = page.getByRole('main').locator('[data-part="school-label-link"]');
+    const cards = page.getByRole('main').locator('[data-part="school-label-card"]');
     const mixed = cards.filter({ hasText: 'Cartela avulsa mista' });
     const sticker = cards.filter({ hasText: 'Adesivo vinil' });
     await expectSameRow(mixed, cards.filter({ hasText: /Cartela avulsa(?! mista)/u }));
@@ -85,7 +85,7 @@ for (const viewport of phoneViewports) {
     await page.goto('/');
     const card = page
       .getByRole('main')
-      .locator('[data-part="school-label-link"]')
+      .locator('[data-part="school-label-card"]')
       .filter({ hasText: 'Adesivo vinil' });
     const picture = await boxOf(card.locator('[data-part="school-label-picture"]'));
     const price = await boxOf(card.locator('[data-part="label-price"]'));
@@ -199,7 +199,7 @@ async function noteOf(card: Locator): Promise<CardNote> {
 async function openCards(page: Page, viewport: ViewportSize): Promise<Locator> {
   await page.setViewportSize(viewport);
   await page.goto('/');
-  const cards = page.getByRole('main').locator('[data-part="school-label-link"]');
+  const cards = page.getByRole('main').locator('[data-part="school-label-card"]');
   await expect(cards).not.toHaveCount(0);
   return cards;
 }

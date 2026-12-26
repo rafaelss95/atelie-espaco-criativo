@@ -2,21 +2,21 @@ import type { Page } from '#scripts/state';
 import { startCapybara } from '#scripts/capybara';
 import { startChildren } from '#scripts/children';
 import { startChosenTotal } from '#scripts/chosen-total';
+import { startDialogs } from '#scripts/dialogs';
 import { findPart } from '#scripts/elements';
 import { startFaq } from '#scripts/faq';
 import { startFaqChildren } from '#scripts/faq-children';
 import { hydrateFeedbacks } from '#scripts/feedbacks';
 import { startFloats } from '#scripts/floats';
 import { startKitCarousel } from '#scripts/kit-carousel';
-import { startLabelDesk } from '#scripts/label-desk';
 import { startLabelStudents } from '#scripts/label-students';
 import { startLabelTalk } from '#scripts/label-talk';
+import { startLabelUses } from '#scripts/label-uses';
 import { startMetrics } from '#scripts/metrics';
 import { startNavigation } from '#scripts/navigation';
 import { startOrderBar } from '#scripts/order-bar';
 import { startOrderLinks } from '#scripts/order-text';
 import { startOrderWords } from '#scripts/order-words';
-import { startOverlays } from '#scripts/overlays';
 import { startLabelPictures } from '#scripts/picture-loading';
 import { startProcess } from '#scripts/process';
 import { startRadioGroups } from '#scripts/radio-groups';
@@ -25,7 +25,7 @@ import { returnToPlace } from '#scripts/return';
 import { startReveal } from '#scripts/reveal';
 import { startStickerPiles } from '#scripts/sticker-pile';
 import { startTheme } from '#scripts/theme';
-import { startPageTooltip } from '#scripts/tooltips';
+import { startTooltip } from '#scripts/tooltips';
 import { ownerAgeInYears } from '#source/shop';
 
 let session: AbortController | null = null;
@@ -52,7 +52,7 @@ function startPage(signal: AbortSignal): void {
     ownerAge.textContent = String(ownerAgeInYears(new Date()));
   }
   for (const start of [
-    startPageTooltip,
+    startTooltip,
     startTheme,
     startNavigation,
     startReveal,
@@ -70,11 +70,11 @@ function startPage(signal: AbortSignal): void {
     startFaq,
     startFaqChildren,
     startKitCarousel,
-    startLabelDesk,
+    startLabelUses,
     startLabelStudents,
     startLabelTalk,
     startCapybara,
-    startOverlays,
+    startDialogs,
     startMetrics,
   ]) {
     start(page);

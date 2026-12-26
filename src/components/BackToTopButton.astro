@@ -1,0 +1,167 @@
+---
+import ChevronUpIcon from '#components/ChevronUpIcon.astro';
+import { copy } from '#source/copy';
+---
+<button
+  aria-label={copy.text.backToTopAriaLabel}
+  class="back-to-top-button"
+  data-part="back-to-top"
+  hidden
+  type="button"
+>
+  <span class="back-to-top-button-pill" data-part="back-to-top-pill">
+    <span class="back-to-top-button-track">
+      <span class="back-to-top-button-icon">
+        <ChevronUpIcon />
+      </span>
+    </span>
+    <span class="back-to-top-button-label" data-part="back-to-top-label">
+      {copy.text.backToTopLabel}
+    </span>
+  </span>
+</button>
+<style>
+  .back-to-top-button {
+    --floating-circle: inset(
+      0 0 0 calc(100% - var(--floating-size)) round var(--radius-pill)
+    );
+    --floating-gap: var(--space-8);
+    --floating-icon: 0.6875rem;
+    --floating-icon-rest: calc(100% - var(--floating-size));
+    --floating-icon-start: calc(
+      var(--floating-inset) - (var(--floating-size) - var(--floating-icon)) / 2
+    );
+    --floating-inset: var(--space-16);
+    --floating-label-rest: inset(0 0 0 calc(100% + var(--floating-gap)));
+    align-items: center;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--radius-pill);
+    bottom: calc(1.25rem + max(var(--float-lift), env(safe-area-inset-bottom)));
+    color: var(--color-text-accent-strong);
+    filter: drop-shadow(0 0 0.03125rem var(--color-border-accent-soft))
+      drop-shadow(0 0.5rem 0.75rem rgb(71 37 49 / 18%));
+    font-size: var(--font-size-14);
+    font-weight: 900;
+    height: var(--floating-size);
+    justify-content: end;
+    padding: 0;
+    position: fixed;
+    right: var(--page-gutter);
+    white-space: nowrap;
+    z-index: var(--layer-float);
+
+    @media (--screen-from-45) {
+      --floating-size: 3.25rem;
+    }
+
+    @media (--small-screen) {
+      --floating-size: var(--touch-size);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--duration-250) ease,
+        scale var(--duration-110) ease,
+        visibility var(--duration-250) ease;
+    }
+  }
+
+  .back-to-top-button-icon {
+    display: grid;
+    height: var(--floating-size);
+    place-items: center;
+    width: var(--floating-size);
+  }
+
+  .back-to-top-button-label {
+    clip-path: var(--floating-label-shape, var(--floating-label-rest));
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: clip-path var(--duration-400) var(--ease-out-soft);
+    }
+  }
+
+  .back-to-top-button-pill {
+    align-items: center;
+    background-color: var(--color-surface-rose);
+    clip-path: var(--floating-shape, var(--floating-circle));
+    display: flex;
+    flex: none;
+    height: 100%;
+    padding: 0 var(--floating-inset) 0
+      calc(var(--floating-inset) + var(--floating-icon) + var(--floating-gap));
+    position: relative;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: clip-path var(--duration-400) var(--ease-out-soft);
+    }
+  }
+
+  .back-to-top-button-track {
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: translateX(
+      var(--floating-icon-shift, var(--floating-icon-rest))
+    );
+    width: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-400) var(--ease-out-soft);
+    }
+  }
+
+  .back-to-top-button:active {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.94;
+    }
+  }
+
+  .back-to-top-button:focus-visible {
+    width: max-content;
+  }
+
+  .back-to-top-button:focus-visible:not(:hover) {
+    --floating-icon-shift: var(--floating-icon-start);
+    --floating-label-shape: inset(0);
+    --floating-shape: inset(0 0 0 0 round var(--radius-pill));
+  }
+
+  .back-to-top-button:hover {
+    @media (hover: hover) {
+      --floating-icon-shift: var(--floating-icon-start);
+      --floating-label-shape: inset(0);
+      --floating-shape: inset(0 0 0 0 round var(--radius-pill));
+    }
+  }
+
+  .back-to-top-button:not(:focus-visible) {
+    width: var(--floating-size);
+  }
+
+  .back-to-top-button:not([hidden]) {
+    display: flex;
+  }
+
+  .back-to-top-button[data-covered] {
+    @media (--small-screen) {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  .back-to-top-button[data-pressed]:not(:active) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: back-to-top-button-release var(--duration-350)
+        var(--ease-spring);
+    }
+  }
+
+  @keyframes back-to-top-button-release {
+    from {
+      scale: 0.94;
+    }
+  }
+</style>

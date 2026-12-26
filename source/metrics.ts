@@ -24,7 +24,7 @@ export function metricsFor({ SAMPLE_METRICS, WORKERS_CI_BRANCH }: MetricsEnviron
   return isPublishedBuild(WORKERS_CI_BRANCH) ? publishedMetrics : previewMetrics;
 }
 
-export function needsCookieNotice({ recorderKey }: Metrics): boolean {
+export function needsCookieBanner({ recorderKey }: Metrics): boolean {
   return recorderKey != null;
 }
 

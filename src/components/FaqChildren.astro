@@ -21,7 +21,7 @@ const children = [
   <div class="faq-children-pair">
     {children.map(({ child, text, tone }) => (
       <div class="faq-children-child" data-part="faq-child" data-tone={tone}>
-        <p class="balloon faq-children-bubble" data-part="faq-bubble">
+        <p class="bubble faq-children-bubble" data-part="faq-bubble">
           {text}
         </p>
         <div class="faq-children-body">
@@ -52,7 +52,7 @@ const children = [
   }
 
   .faq-children-bubble {
-    --balloon-color: var(--label-tone);
+    --bubble-color: var(--label-tone);
     font-size: min(var(--font-size-17), 5.8 * var(--faq-share));
     overflow-wrap: anywhere;
     padding: var(--space-8) min(var(--space-14), 4.4 * var(--faq-share));

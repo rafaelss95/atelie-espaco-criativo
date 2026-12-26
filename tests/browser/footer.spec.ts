@@ -102,8 +102,8 @@ test('the footer sets the copyright on the right of a wide screen @no-tablet', a
 
 test('the logo shows only in the header', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-part="brand-logo"]')).toHaveCount(1);
-  await expect(page.getByRole('banner').locator('[data-part="brand-logo"]')).toBeVisible();
+  await expect(page.locator('[data-part="logo"]')).toHaveCount(1);
+  await expect(page.getByRole('banner').locator('[data-part="logo"]')).toBeVisible();
 });
 
 for (const size of [phoneViewport, largePhoneViewport, largeDesktopViewport]) {
@@ -138,7 +138,7 @@ test('the top button stays above the footer at the end of the page', async ({ pa
   await page.goto('/');
   await scrollToEnd(page);
   const footer = await boxOf(page.getByRole('contentinfo'));
-  const top = await boxOf(page.locator('[data-part="to-top"]'));
+  const top = await boxOf(page.locator('[data-part="back-to-top"]'));
   expect(footer.y - top.y - top.height).toBeGreaterThanOrEqual(FLOATING_GAP_IN_PIXELS);
 });
 

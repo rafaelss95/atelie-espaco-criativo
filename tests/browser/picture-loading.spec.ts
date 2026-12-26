@@ -76,7 +76,7 @@ test('the copies of a kit in the carousel of a phone lose their pencil too @no-t
   await page.setViewportSize(phoneViewport);
   const allow = await holdPictures(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const kits = page.locator('[data-part="kit-track"] [data-part="school-label-link"]');
+  const kits = page.locator('[data-part="kit-track"] [data-part="school-label-card"]');
   const pencils = kits
     .filter({ hasText: 'Kit Maternal' })
     .locator('[data-part="picture-loading"][data-running]');
@@ -88,7 +88,7 @@ test('the copies of a kit in the carousel of a phone lose their pencil too @no-t
 test('the name of a card says nothing about the photo that loads', async ({ page }) => {
   await holdPictures(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const card = page.locator('[data-part="school-label-link"]').first();
+  const card = page.locator('[data-part="school-label-card"]').first();
   await expect(loadingOf(card)).toBeVisible();
   await expect(card).not.toHaveAccessibleName(new RegExp(copy.text.pictureLoading, 'u'));
 });

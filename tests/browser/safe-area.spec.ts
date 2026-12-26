@@ -64,15 +64,15 @@ test('the note of an enlarged picture stays above the home bar of an iPhone @no-
   await page.goto(KIT_PATH);
   await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
   await settlePage(page);
-  const overlay = page.getByRole('dialog');
-  await expectAboveHomeBar(overlay.getByText(copy.text.illustrativePictureLabel));
+  const dialog = page.getByRole('dialog');
+  await expectAboveHomeBar(dialog.getByText(copy.text.illustrativePictureLabel));
 });
 
 test('an iPhone on its side keeps the notch away from the page @no-tablet', async ({ page }) => {
   await page.setViewportSize(sidewaysViewport);
   await keepEdgesFree(page, { left: NOTCH_IN_PIXELS, right: NOTCH_IN_PIXELS });
   await page.goto(KIT_PATH);
-  await expectClearOfNotch(page.getByRole('banner').locator('[data-part="brand-logo"]'));
+  await expectClearOfNotch(page.getByRole('banner').locator('[data-part="logo"]'));
   await expectClearOfNotch(
     page.getByRole('banner').getByRole('link', { name: copy.text.whatsappWord }),
   );

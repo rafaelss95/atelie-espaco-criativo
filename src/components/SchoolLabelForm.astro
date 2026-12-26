@@ -1,12 +1,12 @@
 ---
 import Button from '#components/Button.astro';
 import Divider from '#components/Divider.astro';
-import FloatField from '#components/FloatField.astro';
+import TextField from '#components/TextField.astro';
 import StudentCheckbox from '#components/StudentCheckbox.astro';
-import OrderLabel from '#components/OrderLabel.astro';
+import OrderButtonText from '#components/OrderButtonText.astro';
 import OrderTotal from '#components/OrderTotal.astro';
-import SchoolLabelFacts from '#components/SchoolLabelFacts.astro';
-import SchoolLabelItems from '#components/SchoolLabelItems.astro';
+import IncludedSizes from '#components/IncludedSizes.astro';
+import IncludedGifts from '#components/IncludedGifts.astro';
 import SchoolLabelOptions from '#components/SchoolLabelOptions.astro';
 import SheetNotice from '#components/SheetNotice.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
@@ -42,7 +42,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   {!hasPricedChoice(label.options) && (
     <input name="label-price" type="hidden" value={firstPrice(label)} />
   )}
-  {isListed && <SchoolLabelFacts label={label} />}
+  {isListed && <IncludedSizes label={label} />}
   <div class="school-label-form-fields">
     {label.options.length > 0 && (
       <div class="school-label-form-options">
@@ -52,14 +52,14 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     )}
     {isKit && (
       <div class="school-label-form-gift" data-part="label-gift">
-        <SchoolLabelItems label={label} />
+        <IncludedGifts label={label} />
       </div>
     )}
     <div class="school-label-form-data">
       <p class="school-label-form-hint">{copy.text.schoolLabelThemeHint}</p>
       <div class="school-label-form-names">
         <div class="school-label-form-name">
-          <FloatField label={copy.text.childNameLabel}>
+          <TextField label={copy.text.childNameLabel}>
             <input
               aria-label={copy.text.childNameLabel}
               autocomplete="off"
@@ -68,9 +68,9 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
               placeholder={copy.text.childNamePlaceholder}
               type="text"
             />
-          </FloatField>
+          </TextField>
         </div>
-        <FloatField label={copy.text.schoolClassLabel}>
+        <TextField label={copy.text.schoolClassLabel}>
           <input
             aria-label={copy.text.schoolClassLabel}
             autocomplete="off"
@@ -79,8 +79,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
             placeholder={copy.text.schoolClassPlaceholder}
             type="text"
           />
-        </FloatField>
-        <FloatField label={copy.text.schoolLabelThemeLabel}>
+        </TextField>
+        <TextField label={copy.text.schoolLabelThemeLabel}>
           <input
             aria-label={copy.text.schoolLabelThemeLabel}
             autocomplete="off"
@@ -89,10 +89,10 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
             placeholder={copy.text.schoolLabelThemePlaceholder}
             type="text"
           />
-        </FloatField>
+        </TextField>
       </div>
       <div class="school-label-form-observations">
-        <FloatField label={copy.text.observationsLabel}>
+        <TextField label={copy.text.observationsLabel}>
           <textarea
             aria-label={copy.text.observationsLabel}
             maxlength="280"
@@ -100,7 +100,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
             placeholder={copy.text.observationsPlaceholder}
             rows="2"
           ></textarea>
-        </FloatField>
+        </TextField>
       </div>
       <div class="school-label-form-notes">
         <p class="school-label-form-hint">
@@ -131,7 +131,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       size={ButtonSize.FULL}
     >
       <WhatsAppIcon />
-      <OrderLabel />
+      <OrderButtonText />
     </Button>
   </div>
 </form>

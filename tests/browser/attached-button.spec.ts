@@ -17,7 +17,7 @@ const FORM = '[data-part="label-form"]';
 const ORDER = '[data-part="label-order-link"]';
 const ROOM_IN_PIXELS = 12;
 const TOTAL = '[data-part="order-total"]';
-const USES = '[data-part="label-uses"]';
+const USES = '[data-part="label-uses-button"]';
 const slugs = ['kit-basico', 'cartela-avulsa', 'chaveiro'];
 
 for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {

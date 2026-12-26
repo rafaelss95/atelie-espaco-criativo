@@ -1,0 +1,189 @@
+---
+import LabelBadge from '#components/LabelBadge.astro';
+import LabelBadges from '#components/LabelBadges.astro';
+import RadioButton from '#components/RadioButton.astro';
+import RadioGroup from '#components/RadioGroup.astro';
+import ZoomIcon from '#components/ZoomIcon.astro';
+import { copy } from '#source/copy';
+import type { LabelUsesView } from '#source/label-uses';
+import { labelUsesMarks } from '#source/label-uses';
+import { RadioLook } from '#source/radio-look';
+
+type Props = { views: ReadonlyArray<LabelUsesView> };
+
+const { views } = Astro.props;
+const marks = labelUsesMarks(views);
+---
+<div class="label-uses-options" data-part="label-uses-options">
+  <RadioGroup label={copy.text.labelUsesViews}>
+    {views.map(({ mark, name, things, view }) => (
+      <RadioButton
+        checked={mark.length === 0}
+        data-mark={mark}
+        data-part="label-uses-option"
+        data-view={view}
+        look={RadioLook.FILL}
+        name="label-uses-view"
+        value={view}
+      >
+        <span class="label-uses-options-content">
+          <span class="label-uses-options-mark">
+            {mark.length === 0 ? (
+              <LabelBadges marks={marks} />
+            ) : (
+              <LabelBadge mark={mark} />
+            )}
+          </span>{' '}
+          <strong class="label-uses-options-measure">{name}</strong>{' '}
+          <span class="label-uses-options-things" data-part="label-uses-things">
+            {things}
+          </span>
+          {mark.length > 0 && (
+            <span class="label-uses-options-icon">
+              <ZoomIcon />
+            </span>
+          )}
+        </span>
+      </RadioButton>
+    ))}
+  </RadioGroup>
+</div>
+<style>
+  .label-uses-options {
+    @media (--low-wide), (--tall-upright) {
+      --option-gap: var(--space-8);
+      --radio-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--short-upright) {
+      --option-gap: var(--space-6);
+      --radio-columns: repeat(4, minmax(min-content, 1fr));
+    }
+
+    @media (--tall-wide) {
+      --option-gap: var(--space-12);
+    }
+  }
+
+  .label-uses-options-content {
+    display: grid;
+
+    @media (--low-wide) {
+      --desk-size-padding: var(--space-4);
+    }
+
+    @media (--low-wide), (--tall-upright) {
+      --label-badge-size: 1.5rem;
+      --label-badges-size: 2rem;
+      align-content: start;
+      gap: var(--space-4) var(--space-8);
+      grid-template:
+        'mark measure' 'things things'
+        / auto minmax(0, 1fr);
+      padding: var(--desk-size-padding, var(--space-8))
+        var(--desk-size-side-padding, var(--space-10));
+    }
+
+    @media (--narrow-upright) {
+      --desk-size-side-padding: var(--space-6);
+    }
+
+    @media (--short-upright) {
+      --label-badge-size: 1.5rem;
+      --label-badges-size: 2rem;
+      gap: var(--space-4);
+      grid-template: 'mark' 'measure' / auto;
+      justify-items: center;
+      min-height: var(--touch-size);
+      padding: var(--space-6) var(--space-2);
+    }
+
+    @media (--tall-wide) {
+      --label-badges-size: 2.625rem;
+      align-content: center;
+      gap: var(--space-4) var(--space-10);
+      grid-template:
+        'mark measure icon' 'mark things icon'
+        / auto minmax(0, 1fr) auto;
+      min-height: 4.75rem;
+      padding: var(--space-10) var(--space-16);
+    }
+  }
+
+  .label-uses-options-icon {
+    --zoom-icon-upright: calc(1 - var(--radio-chosen, 0));
+    align-self: center;
+    grid-area: icon;
+
+    @media (--low-wide), (--tall-upright), (--short-upright) {
+      display: none;
+    }
+  }
+
+  .label-uses-options-mark {
+    align-self: center;
+    grid-area: mark;
+  }
+
+  .label-uses-options-measure {
+    align-self: center;
+    color: var(--color-heading);
+    font-weight: 900;
+    grid-area: measure;
+    line-height: var(--line-height-snug);
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-20);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--desk-measure-size, var(--font-size-16));
+    }
+
+    @media (--short-upright) {
+      --desk-measure-size: clamp(
+        var(--font-size-12),
+        3.2vw,
+        var(--font-size-14)
+      );
+    }
+  }
+
+  .label-uses-options-things {
+    color: var(--color-text);
+    font-weight: 600;
+    line-height: var(--line-height-snug);
+    text-wrap: balance;
+    white-space: var(--desk-things-breaks, pre-line);
+
+    @media (--low-narrow), (--short-upright) {
+      clip-path: inset(50%);
+      height: 0.0625rem;
+      left: 0;
+      overflow: hidden;
+      position: absolute;
+      top: 0;
+      width: 0.0625rem;
+    }
+
+    @media (--low-wide), (--tall-upright), (--tall-wide) {
+      grid-area: things;
+    }
+
+    @media (--narrow-upright) {
+      --desk-things-size: var(--font-size-13);
+    }
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-16);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--desk-things-size, var(--font-size-14));
+    }
+
+    @media (--tall-wide) {
+      --desk-things-breaks: normal;
+    }
+  }
+</style>

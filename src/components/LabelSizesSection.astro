@@ -1,9 +1,9 @@
 ---
 import LabelSizes from '#components/LabelSizes.astro';
-import LabelUsesOverlay from '#components/LabelUsesOverlay.astro';
 import RulerIcon from '#components/RulerIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import ShowLabelUses from '#components/ShowLabelUses.astro';
 import { copy } from '#source/copy';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { LABEL_SIZES_ID } from '#source/school-label-path';
@@ -12,8 +12,8 @@ import { LABEL_SIZES_ID } from '#source/school-label-path';
   <SectionHeading
     heading={copy.text.labelSizesHeading}
     icon={RulerIcon}
-    label={copy.text.labelSizesPill}
+    label={copy.text.labelSizesChip}
   />
   <LabelSizes />
-  <LabelUsesOverlay category={SchoolLabelCategory.KIT} />
+  <ShowLabelUses category={SchoolLabelCategory.KIT} />
 </Section>

@@ -10,7 +10,7 @@ test('without identifiers no page asks or calls another site', async ({ page }) 
   for (const path of ['/', '/catalogo/kit-basico', PRIVACY_PATH]) {
     await page.goto(path);
     await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
-    await expect(page.locator('[data-part="cookie-notice"]')).toHaveCount(0);
+    await expect(page.locator('[data-part="cookie-banner"]')).toHaveCount(0);
   }
   expect(visit.hosts).toStrictEqual([]);
 });

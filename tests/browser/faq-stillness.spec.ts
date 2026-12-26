@@ -88,11 +88,11 @@ function question(page: Page, text: string): Locator {
 function watchMoves(tapped: Element, duration: number): Promise<Move[]> {
   const footer = document.querySelector('[data-part="footer"]');
   const main = document.querySelector('main');
-  const toTop = document.querySelector('[data-part="to-top"]');
+  const backToTop = document.querySelector('[data-part="back-to-top"]');
   const readPlaces = (): number[] => [
     footer?.getBoundingClientRect().top ?? 0,
     main?.getBoundingClientRect().bottom ?? 0,
-    toTop?.getBoundingClientRect().top ?? 0,
+    backToTop?.getBoundingClientRect().top ?? 0,
   ];
   let start: number[] = [];
   let startTop = 0;

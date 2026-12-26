@@ -247,7 +247,7 @@ function countAnimations(element: Element): number {
 }
 
 function kitCarousel(page: Page): Locator {
-  return page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
+  return page.getByRole('region', { exact: true, name: copy.text.labelKitsChip });
 }
 
 function planeHeights(plane: Element, path: Flight): PlaneHeights {

@@ -3,7 +3,7 @@ import {
   copy,
   feedbackDetails,
   feedbackRatingAriaLabel,
-  labelDeskNote,
+  labelUsesNote,
   studentPrice,
   labelOrderStudent,
   labelOrderGreeting,
@@ -50,13 +50,13 @@ test('writes the extra into the pages and the order', () => {
 });
 
 test('tells that the art on the desk is an example', () => {
-  expect(labelDeskNote('')).toBe(
+  expect(labelUsesNote('')).toBe(
     'Esta imagem é ilustrativa. A arte do pedido segue o tema escolhido e só é produzida depois de sua aprovação.',
   );
-  expect(labelDeskNote('Coala')).toContain('A arte do pedido segue o tema "Coala" e');
-  expect(labelDeskNote('Patrulha Canina')).toContain('segue o tema "Patrulha Canina" e');
-  expect(labelDeskNote('PATRULHA CANINA')).toBe(labelDeskNote(''));
-  expect(labelDeskNote('Princesas da floresta')).toBe(labelDeskNote(''));
+  expect(labelUsesNote('Coala')).toContain('A arte do pedido segue o tema "Coala" e');
+  expect(labelUsesNote('Patrulha Canina')).toContain('segue o tema "Patrulha Canina" e');
+  expect(labelUsesNote('PATRULHA CANINA')).toBe(labelUsesNote(''));
+  expect(labelUsesNote('Princesas da floresta')).toBe(labelUsesNote(''));
 });
 
 test('names the details of a school label', () => {

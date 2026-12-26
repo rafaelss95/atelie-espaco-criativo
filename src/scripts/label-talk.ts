@@ -53,29 +53,29 @@ export function startLabelTalk(page: Page): void {
     return;
   }
   whileMotionIsWelcome(page, (signal) => {
-    const balloons = findParts('label-balloon', HTMLElement, stage);
-    const [cue] = balloons;
+    const bubbles = findParts('speech-bubble', HTMLElement, stage);
+    const [cue] = bubbles;
     if (cue == null) {
       return;
     }
-    for (const balloon of balloons) {
-      balloon.toggleAttribute('data-waiting', true);
+    for (const bubble of bubbles) {
+      bubble.toggleAttribute('data-waiting', true);
     }
     signal.addEventListener('abort', () => {
-      for (const balloon of balloons) {
-        balloon.toggleAttribute('data-waiting', false);
+      for (const bubble of bubbles) {
+        bubble.toggleAttribute('data-waiting', false);
       }
     });
     playEachVisit({
       cue,
       play: (visit) => {
         visit.addEventListener('abort', () => {
-          for (const balloon of balloons) {
-            balloon.toggleAttribute('data-said', false);
+          for (const bubble of bubbles) {
+            bubble.toggleAttribute('data-said', false);
           }
         });
         const children = playScene({ manner, signal: visit, stage });
-        whileSceneLasts(visit, () => talkOften(children, balloons, visit)).catch(reportError);
+        whileSceneLasts(visit, () => talkOften(children, bubbles, visit)).catch(reportError);
       },
       signal,
       stage,
@@ -126,31 +126,31 @@ async function moveLips(child: SchoolChild, duration: number): Promise<void> {
   ]);
 }
 
-function showWords(balloon: HTMLElement): void {
-  if (balloon.dataset.said == null) {
-    balloon.toggleAttribute('data-said', true);
+function showWords(bubble: HTMLElement): void {
+  if (bubble.dataset.said == null) {
+    bubble.toggleAttribute('data-said', true);
     return;
   }
   const { duration, easing, frames } = swell;
-  balloon.animate(frames, { duration, easing });
+  bubble.animate(frames, { duration, easing });
 }
 
 async function talkOften(
   children: ReadonlyArray<SchoolChild>,
-  balloons: ReadonlyArray<HTMLElement>,
+  bubbles: ReadonlyArray<HTMLElement>,
   signal: AbortSignal,
 ): Promise<void> {
   let pauseBefore: Range = manner.startPause;
   while (!signal.aborted) {
     for (const [index, { move, pause, speechTime }] of turns.entries()) {
-      const balloon = balloons[index];
+      const bubble = bubbles[index];
       const child = children[index];
       const friend = children.find((other) => other !== child);
-      if (balloon == null || child == null || friend == null) {
+      if (bubble == null || child == null || friend == null) {
         return;
       }
       await child.rest(pauseBefore);
-      showWords(balloon);
+      showWords(bubble);
       whileSceneLasts(signal, () => move(child)).catch(reportError);
       whileSceneLasts(signal, () => friend.look(friend.toward, 0)).catch(reportError);
       await moveLips(child, speechTime);

@@ -1,6 +1,6 @@
 ---
 import type { SchoolLabel } from '#source/school-labels';
-import SchoolLabelLink from '#components/SchoolLabelLink.astro';
+import SchoolLabelCard from '#components/SchoolLabelCard.astro';
 import type { SchoolLabelGroupWidth } from '#source/school-label-group';
 
 type Props = {
@@ -13,7 +13,7 @@ const { schoolLabels, width } = Astro.props;
 <ul class="school-label-grid" data-width={width}>
   {schoolLabels.map((label) => (
     <li class="school-label-grid-item">
-      <SchoolLabelLink label={label} />
+      <SchoolLabelCard label={label} />
     </li>
   ))}
 </ul>

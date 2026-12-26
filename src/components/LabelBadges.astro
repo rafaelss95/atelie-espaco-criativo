@@ -1,0 +1,46 @@
+---
+import LabelBadge from '#components/LabelBadge.astro';
+
+type Props = { marks: ReadonlyArray<string> };
+
+const { marks } = Astro.props;
+---
+<span aria-hidden="true" class="label-badges">
+  <span class="label-badges-triangle">
+    {marks.map((mark) => (
+      <span class="label-badges-item">
+        <LabelBadge mark={mark} />
+      </span>
+    ))}
+  </span>
+</span>
+<style>
+  .label-badges {
+    display: grid;
+    height: var(--label-badge-size, 2rem);
+    place-content: center;
+    width: var(--label-badge-size, 2rem);
+  }
+
+  .label-badges-item:nth-child(1) {
+    grid-area: 1 / 2 / 3 / 5;
+  }
+
+  .label-badges-item:nth-child(2) {
+    grid-area: 2 / 1 / 4 / 4;
+  }
+
+  .label-badges-item:nth-child(3) {
+    grid-area: 2 / 3 / 4 / 6;
+  }
+
+  .label-badges-triangle {
+    --label-badge-border: calc(var(--label-badges-size) * 0.047);
+    --label-badge-font-size: calc(var(--label-badges-size) * 0.3);
+    --label-badge-size: calc(var(--label-badges-size) * 0.56);
+    display: grid;
+    grid-template: 44% 12% 44% / 22% 22% 12% 22% 22%;
+    height: var(--label-badges-size);
+    width: var(--label-badges-size);
+  }
+</style>

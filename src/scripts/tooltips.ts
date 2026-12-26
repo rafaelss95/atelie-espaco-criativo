@@ -14,7 +14,7 @@ enum TooltipPosition {
   TOP = 'top',
 }
 
-class PageTooltip {
+class Tooltip {
   readonly #element: HTMLElement;
   #hideTimer?: ReturnType<typeof setTimeout>;
   #host: HTMLElement | null = null;
@@ -99,12 +99,12 @@ class PageTooltip {
   }
 }
 
-export function startPageTooltip({ signal }: Page): void {
-  const element = findPart('page-tooltip', HTMLElement);
+export function startTooltip({ signal }: Page): void {
+  const element = findPart('tooltip', HTMLElement);
   if (element == null) {
     return;
   }
-  const tooltip = new PageTooltip(element);
+  const tooltip = new Tooltip(element);
   document.addEventListener('click', tooltip.press.bind(tooltip), { signal });
   document.addEventListener('focusout', tooltip.blur.bind(tooltip), { signal });
   document.addEventListener('pointerout', tooltip.leave.bind(tooltip), { signal });

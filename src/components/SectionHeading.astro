@@ -1,6 +1,6 @@
 ---
 import type { IconComponent } from '#source/icon-component';
-import Pill from '#components/Pill.astro';
+import Chip from '#components/Chip.astro';
 import { SectionHeadingPlace } from '#source/section-heading';
 
 type Props = {
@@ -13,7 +13,7 @@ type Props = {
 const { heading, icon, label, place = SectionHeadingPlace.ALONE } = Astro.props;
 ---
 <div class="section-heading" data-place={place} data-reveal-item>
-  <Pill icon={icon} label={label} />
+  <Chip icon={icon} label={label} />
   <h2 class="section-heading-title title" data-part="section-title">
     {heading}
   </h2>

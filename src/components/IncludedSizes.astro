@@ -1,0 +1,58 @@
+---
+import OptionContent from '#components/OptionContent.astro';
+import OptionHeading from '#components/OptionHeading.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { sizeDetails } from '#source/option-details';
+import { schoolLabelTotal } from '#source/copy';
+import { stickerCount } from '#source/school-label-count';
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+const sizes = label.items.flatMap(
+  ({ count, mark }) => sizeDetails(mark, count) ?? [],
+);
+---
+<div class="included-sizes" data-part="included-sizes">
+  {label.itemsHeading != null && (
+    <OptionHeading
+      label={label.itemsHeading}
+      note={schoolLabelTotal(stickerCount(label))}
+    />
+  )}
+  <ul class="included-sizes-list" data-part="included-sizes-list">
+    {sizes.map((details) => (
+      <li>
+        <OptionContent details={details} />
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .included-sizes {
+    min-width: 0;
+
+    @media (--large-screen) {
+      grid-area: facts;
+      padding: var(--space-12) var(--space-18) var(--space-4);
+    }
+
+    @media (--medium-screen) {
+      border-bottom: var(--line-thin);
+    }
+
+    @media (--screen-60-to-80) {
+      padding: 0 var(--space-18) var(--space-12);
+    }
+
+    @media (--screen-up-to-60) {
+      padding: var(--space-14) var(--space-16) var(--space-16);
+    }
+  }
+
+  .included-sizes-list {
+    display: grid;
+    gap: var(--option-gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+</style>

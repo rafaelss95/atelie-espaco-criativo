@@ -22,7 +22,7 @@ A component takes at most one boolean, for a yes or no that stands on its own, s
 
 Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.
 
-A value that repeats is a token in `src/styles/tokens.css`. A look that components share, such as the letters of a title or a balloon, is a class in `src/styles/shared.css`, and the component keeps only what is its own. A shared keyframe lives in `src/styles/motion.css`.
+A value that repeats is a token in `src/styles/tokens.css`. A look that components share, such as the letters of a title or a bubble, is a class in `src/styles/shared.css`, and the component keeps only what is its own. A shared keyframe lives in `src/styles/motion.css`.
 
 ## Shop
 
@@ -54,7 +54,7 @@ A touch on a thing of the desk brings it near, and so do its size and two finger
 
 The desks of every item follow one pattern. A button has a name and, below it, one more text. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every desk has as many things as sizes. A low screen shows only the name.
 
-Each button starts with a ball, and the same ball stands on its things in the picture. `LabelMark` draws the letter of a size or the icon of a thing. The ball covers no label. The button of the whole desk starts with the balls of all the others, in a triangle.
+Each button starts with a ball, and the same ball stands on its things in the picture. `LabelBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The button of the whole desk starts with the balls of all the others, in a triangle.
 
 Two fingers count for the desk when one is on the picture or when the picture is between them, because a thumb often rests on a button. When they close, the picture ends in its place before they leave the screen, and the button of the whole desk stays chosen.
 
@@ -62,7 +62,7 @@ The desk keeps one height with any order and never scrolls, with one text at a t
 
 A dialog with a picture keeps its place while the picture loads. `PictureLoading` writes on a label until then.
 
-Every dialog has an address. Opening it adds a word of its own to the address of the page, as in `?foto` and `?onde-usar=medias`, and closing it takes that part away. A value stands only for a choice inside the dialog, so a dialog with nothing to choose has its word alone. `OverlayRoute` holds the words, and the `Overlay` component asks for one, so a new dialog names its own. What the visitor types never enters the address.
+Every dialog has an address. Opening it adds a word of its own to the address of the page, as in `?foto` and `?onde-usar=medias`, and closing it takes that part away. A value stands only for a choice inside the dialog, so a dialog with nothing to choose has its word alone. `DialogRoute` holds the words, and the `Dialog` component asks for one, so a new dialog names its own. What the visitor types never enters the address.
 
 The back button closes a dialog and stays on the page. Opening adds a step to the history, and every other way to close takes the step back. Another size inside the dialog changes the address without a step. A dialog that opens from a link gets its step at the first touch, because a browser skips a step that no person asked for.
 
@@ -106,7 +106,7 @@ The footer has the shop on the left, and the links above the copyright on the ri
 
 The header and the footer change with their own width, measured in `em`, so larger letters change them too. Some browsers enlarge the letters and keep the `em`, so the texts of both also wrap when they do not fit. The logo and the controls of the header use `--header-unit`, which shrinks when a large browser font leaves no room for them.
 
-Every button that orders shows the `OrderLabel` component, so the words are the same everywhere. The WhatsApp icon stands beside them, except in the bar at the foot of a phone and in the header of a small one. A screen reader also hears that the order goes to WhatsApp.
+Every button that orders shows the `OrderButtonText` component, so the words are the same everywhere. The WhatsApp icon stands beside them, except in the bar at the foot of a phone and in the header of a small one. A screen reader also hears that the order goes to WhatsApp.
 
 On a wide screen the top of the home page fits the first screen, down to the promises below the order button. On a low screen the title, the gaps, and the pictures of the kits shrink, and the texts of the kits stay whole.
 
@@ -132,7 +132,7 @@ On a wide screen the card of each amount of stickers shows as many stickers. The
 
 The name and the class of an order start with capital letters on the labels and in the message, whatever the visitor types. `source/order-words.ts` holds the rules. A capital letter that the visitor typed never becomes small, and a class that could be read in two ways stays as typed. The field itself changes only when the visitor leaves it, so the cursor never jumps.
 
-On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each balloon stands above its child and appears when that child talks. With reduced motion both balloons show from the start.
+On the home page, the labels of the extra stand side by side on every screen, because the girl asks who the boy is and he answers. Each bubble stands above its child and appears when that child talks. With reduced motion both bubbles show from the start.
 
 A scene that tells a story starts over each time the visitor comes back to it. That covers the talk of the labels, the children of the questions, the steps of the order, and the capybara that writes. It goes back to the start only when no part of it is on the screen, so nothing changes in sight.
 

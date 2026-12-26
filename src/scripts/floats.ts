@@ -9,31 +9,31 @@ const SCROLL_END_TOLERANCE_IN_PIXELS = 1;
 export function startFloats(page: Page): void {
   const { signal, state } = page;
   const main = document.querySelector('main');
-  const toTop = findPart('to-top', HTMLElement);
+  const backToTop = findPart('back-to-top', HTMLElement);
   const place = (): void => {
     placeFloats(page);
   };
-  const syncToTop = (): void => {
-    if (toTop != null) {
-      toTop.hidden = main == null || main.scrollTop <= BACK_TO_TOP_THRESHOLD_IN_PIXELS;
+  const syncBackToTop = (): void => {
+    if (backToTop != null) {
+      backToTop.hidden = main == null || main.scrollTop <= BACK_TO_TOP_THRESHOLD_IN_PIXELS;
     }
     if (!state.isFaqMoving) {
       state.isFooterHeld = false;
       place();
     }
   };
-  main?.addEventListener('scroll', syncToTop, { passive: true, signal });
+  main?.addEventListener('scroll', syncBackToTop, { passive: true, signal });
   addEventListener('resize', place, { signal });
   watchContentSize(page, main, place);
-  toTop?.addEventListener(
+  backToTop?.addEventListener(
     'click',
     () => {
-      restartAnimation(toTop, 'data-pressed');
+      restartAnimation(backToTop, 'data-pressed');
       main?.scrollTo({ top: 0 });
     },
     { signal },
   );
-  syncToTop();
+  syncBackToTop();
 }
 
 function heightOf(name: string): number {

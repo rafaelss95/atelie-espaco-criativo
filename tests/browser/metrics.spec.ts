@@ -143,15 +143,15 @@ test('the names on the desk stay out of the recording', async ({ page }) => {
   await page.locator('[name="label-theme"]').fill(CHILD_THEME);
   await expect.poll(() => recorderText(visit)).toContain('$pageview');
   await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
-  const desk = page.locator('[data-part="label-desk"]');
-  await expect(desk.locator('[data-part="label-desk-names"]')).toContainText('Zuleica');
+  const desk = page.locator('[data-part="label-uses"]');
+  await expect(desk.locator('[data-part="label-uses-names"]')).toContainText('Zuleica');
   await expect(desk).toContainText(CHILD_THEME);
-  await desk.locator('[data-part="label-desk-size"][data-mark="P"]').click();
+  await desk.locator('[data-part="label-uses-option"][data-mark="P"]').click();
   await expect
     .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
     .toMatch(ENLARGED_DESK_PATTERN);
   const sent = recorderText(visit);
-  expect(sent).toContain(copy.text.labelDeskZoomHint);
+  expect(sent).toContain(copy.text.labelUsesZoomHint);
   expect(sent).not.toContain('Zuleica');
   expect(sent).not.toContain(CHILD_THEME);
 });
@@ -321,7 +321,7 @@ async function footerLines(page: Page): Promise<FooterLines> {
 }
 
 function noticeOf(page: Page): Locator {
-  return page.getByRole('region', { name: copy.text.cookieNoticeTitle });
+  return page.getByRole('region', { name: copy.text.cookieBannerTitle });
 }
 
 async function openKitOnPhone(

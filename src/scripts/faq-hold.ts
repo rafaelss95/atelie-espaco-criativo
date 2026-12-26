@@ -94,8 +94,8 @@ function isResizing(item: HTMLElement): boolean {
 
 function lowestVisiblePlace(main: HTMLElement): number {
   const { bottom } = main.getBoundingClientRect();
-  const toTop = findPart('to-top', HTMLElement);
-  const buttonTop = toTop?.getBoundingClientRect().top ?? 0;
+  const backToTop = findPart('back-to-top', HTMLElement);
+  const buttonTop = backToTop?.getBoundingClientRect().top ?? 0;
   return (buttonTop > 0 ? Math.min(bottom, buttonTop) : bottom) - ROOM_IN_PIXELS;
 }
 

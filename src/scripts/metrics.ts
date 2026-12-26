@@ -13,7 +13,7 @@ const MIDDLE_BUTTON_NUMBER = 1;
 const OTHER_LOCATION = 'other';
 
 export function startMetrics({ signal }: Page): void {
-  const notice = findPart('cookie-notice', HTMLElement);
+  const notice = findPart('cookie-banner', HTMLElement);
   if (notice == null) {
     return;
   }

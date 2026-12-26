@@ -247,7 +247,7 @@ function chosenSize(page: Page): Locator {
 }
 
 function sizeButton(page: Page, mark: string): Locator {
-  return dialogOf(page).locator(`[data-part="label-desk-size"][data-mark="${mark}"]`);
+  return dialogOf(page).locator(`[data-part="label-uses-option"][data-mark="${mark}"]`);
 }
 
 function usesButton(page: Page): Locator {

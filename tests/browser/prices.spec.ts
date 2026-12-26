@@ -213,7 +213,7 @@ test('the words of a reduction keep to the line of the reduced price on a narrow
 
 test('the details of a label leave the prices to the choices', async ({ page }) => {
   await page.goto('/catalogo/cartela-avulsa-mista');
-  await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('R$');
+  await expect(page.locator('[data-part="included-sizes"]')).not.toContainText('R$');
 });
 
 function strikeOf(price: Element): Strike {

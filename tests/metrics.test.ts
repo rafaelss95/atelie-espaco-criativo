@@ -3,7 +3,7 @@ import { copy } from '#source/copy';
 import {
   describedMetrics,
   metricsFor,
-  needsCookieNotice,
+  needsCookieBanner,
   sampleMetrics,
   visitsBeacon,
 } from '#source/metrics';
@@ -17,7 +17,7 @@ const unmeasuredBuilds = [
 const visitsOnly = { ...sampleMetrics, recorderKey: null } as const;
 
 test.each(unmeasuredBuilds)('$name records no visit', ({ environment }) => {
-  expect(needsCookieNotice(metricsFor(environment))).toBe(false);
+  expect(needsCookieBanner(metricsFor(environment))).toBe(false);
 });
 
 test.each(unmeasuredBuilds)('$name counts no visit', ({ environment }) => {
@@ -50,11 +50,11 @@ test('the switch of the browser tests turns the count of visits on', () => {
 });
 
 test('the count of visits alone needs no notice', () => {
-  expect(needsCookieNotice(visitsOnly)).toBe(false);
+  expect(needsCookieBanner(visitsOnly)).toBe(false);
 });
 
 test('the recorder needs the notice', () => {
-  expect(needsCookieNotice({ ...visitsOnly, recorderKey: 'key' })).toBe(true);
+  expect(needsCookieBanner({ ...visitsOnly, recorderKey: 'key' })).toBe(true);
 });
 
 test('the privacy policy without metrics speaks of the order and the device', () => {

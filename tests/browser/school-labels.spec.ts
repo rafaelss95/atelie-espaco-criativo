@@ -59,7 +59,7 @@ test('the order and the total of a sheet follow the chosen size and material', a
 test('the products follow the order of the shop', async ({ page }) => {
   await page.goto('/');
   const names = page.locator(
-    '[data-part="school-label-link"]:not([aria-hidden="true"] > *) > strong',
+    '[data-part="school-label-card"]:not([aria-hidden="true"] > *) > strong',
   );
   await expect(names).toHaveText([
     'Kit Maternal',
@@ -75,7 +75,7 @@ test('the products follow the order of the shop', async ({ page }) => {
 
 test('the prices of the two loose sheets stand at the same height', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('[data-part="school-label-link"]');
+  const cards = page.locator('[data-part="school-label-card"]');
   const plain = cards.filter({ hasText: /Cartela avulsa(?! mista)/u });
   const mixed = cards.filter({ hasText: 'Cartela avulsa mista' });
   await expect(async () => {
@@ -90,7 +90,7 @@ test('the prices of the two loose sheets stand at the same height', async ({ pag
 
 test('the quantities of the two loose sheets stand at the same height', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('[data-part="school-label-link"]');
+  const cards = page.locator('[data-part="school-label-card"]');
   const plain = cards
     .filter({ hasText: /Cartela avulsa(?! mista)/u })
     .locator('[data-part="label-quantity"]');
@@ -121,9 +121,7 @@ test('a card says little and the page of the label says it all', async ({ page }
     await expect(card).not.toContainText(text);
   }
   await card.click();
-  await expect(page.locator('[data-part="school-label-facts"]')).toContainText(
-    '53 etiquetas no total',
-  );
+  await expect(page.locator('[data-part="included-sizes"]')).toContainText('53 etiquetas no total');
   const detail = page.locator('[data-part="label-detail"]');
   for (const text of details) {
     await expect(detail).toContainText(text);
@@ -135,7 +133,7 @@ test('a kit tells its material at the top alone', async ({ page }) => {
   await expect(page.locator('[data-part="label-material"]')).toHaveText(
     'Papel fotográfico gloss Ideal para itens não laváveis',
   );
-  await expect(page.locator('[data-part="school-label-facts"]')).not.toContainText('Papel');
+  await expect(page.locator('[data-part="included-sizes"]')).not.toContainText('Papel');
 });
 
 test('every label tells its material and its use below its name on a phone @no-tablet', async ({
@@ -163,7 +161,7 @@ test('a card shows its price before and after the reduction', async ({ page }) =
 
 test('a former price shows once in a page', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('[data-part="school-label-link"]');
+  const cards = page.locator('[data-part="school-label-card"]');
   await expect(cards.first()).toBeVisible();
   await expect(cards.locator('[data-amount="former"]')).toHaveCount(await cards.count());
   await page.goto('/catalogo/adesivo-de-vinil');
@@ -258,9 +256,7 @@ test('a line separates the warning of a sheet from the approval of the art on a 
 
 test('the mixed sheet offers both materials in the order', async ({ page }) => {
   await page.goto('/catalogo/cartela-avulsa-mista');
-  await expect(page.locator('[data-part="school-label-facts"]')).toContainText(
-    '18 etiquetas no total',
-  );
+  await expect(page.locator('[data-part="included-sizes"]')).toContainText('18 etiquetas no total');
   const main = page.getByRole('main');
   await main.getByRole('radio', { name: 'Vinil lavável' }).check();
   const message = await orderMessage(page);
@@ -307,10 +303,10 @@ test('the name of every label takes a single line at the top @no-tablet', async 
 test('the picture of a label opens inside the screen and Escape closes it', async ({ page }) => {
   await page.goto(KIT_PATH);
   await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
-  const overlay = page.getByRole('dialog', { name: KIT_NAME });
-  await expect(overlay.locator('[data-part="picture-frame"]')).toBeInViewport({ ratio: 1 });
+  const dialog = page.getByRole('dialog', { name: KIT_NAME });
+  await expect(dialog.locator('[data-part="picture-frame"]')).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
-  await expect(overlay).toBeHidden();
+  await expect(dialog).toBeHidden();
 });
 
 test('the name of a label comes at the top of the order card @no-tablet', async ({ page }) => {
@@ -328,7 +324,7 @@ test('the label page goes back to the kits of the home page', async ({ page }) =
   const link = await reachableLink(page, copy.text.schoolLabelsNavigationLabel);
   await link.click();
   await expect(page).toHaveURL('/#kits');
-  const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsPill });
+  const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsChip });
   await expect(kits).toBeInViewport();
   await kits.getByRole('link', { name: KIT_NAME }).click();
   const detail = page.locator('[data-part="label-detail"]');

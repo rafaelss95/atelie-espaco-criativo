@@ -50,21 +50,21 @@ for (const { name, slug } of labels) {
       await page.goto(`/catalogo/${slug}`);
       const allow = await holdPictures(page);
       await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
-      const overlay = page.getByRole('dialog', { exact: true, name });
-      const frame = overlay.locator('[data-part="picture-frame"]');
+      const dialog = page.getByRole('dialog', { exact: true, name });
+      const frame = dialog.locator('[data-part="picture-frame"]');
       await settlePage(page);
-      const { height: overlayHeight } = await boxOf(overlay);
+      const { height: dialogHeight } = await boxOf(dialog);
       const { height: frameHeight } = await boxOf(frame);
       allow();
       await expect(frame).not.toHaveAttribute('data-loading');
-      await expectHeight(overlay, overlayHeight);
+      await expectHeight(dialog, dialogHeight);
       await expectHeight(frame, frameHeight);
       await expect(frame).toBeInViewport({ ratio: 1 });
-      const { width: overlayWidth } = await boxOf(overlay.getByRole('img'));
+      const { width: dialogWidth } = await boxOf(dialog.getByRole('img'));
       const { width: pageWidth } = await boxOf(
         page.locator('[data-part="school-label-picture"]').first(),
       );
-      expect(overlayWidth).toBeGreaterThan(pageWidth);
+      expect(dialogWidth).toBeGreaterThan(pageWidth);
     });
   }
 }
@@ -87,10 +87,10 @@ for (const viewport of [desktopViewport, phoneViewport]) {
     await page.goto('/catalogo/kit-basico');
     await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
     await page.getByRole('button', { description: copy.text.enlargePictureLabel }).press('Enter');
-    const overlay = page.getByRole('dialog');
-    const close = overlay.getByRole('button', { name: copy.text.closeButton });
-    await expect(overlay).toBeFocused();
-    await expect(overlay).toHaveCSS('outline-style', 'none');
+    const dialog = page.getByRole('dialog');
+    const close = dialog.getByRole('button', { name: copy.text.closeButton });
+    await expect(dialog).toBeFocused();
+    await expect(dialog).toHaveCSS('outline-style', 'none');
     await expect(close).toHaveCSS('outline-style', 'none');
     await close.focus();
     await expect(close).toHaveCSS('outline-style', 'solid');
@@ -108,7 +108,7 @@ for (const slug of kitSlugs) {
     const picture = page.locator('[data-part="school-label-picture"]').first();
     await expect.poll(() => photoRatio(picture)).toBeGreaterThan(TALL_RATIO);
     const { height, width } = await boxOf(picture);
-    const uses = await boxOf(page.locator('[data-part="label-uses"]'));
+    const uses = await boxOf(page.locator('[data-part="label-uses-button"]'));
     expect(card.height - height - uses.height).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
     expect(card.width - width).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
   });
@@ -160,7 +160,7 @@ for (const path of sheetPaths) {
     const contents = page.locator('[data-part="label-contents"]');
     const card = await boxOf(contents);
     const notice = await boxOf(contents.locator('[data-part="sheet-notice"]'));
-    const uses = await boxOf(contents.locator('[data-part="label-uses"]'));
+    const uses = await boxOf(contents.locator('[data-part="label-uses-button"]'));
     const above = notice.y - uses.y - uses.height;
     const below = card.y + card.height - notice.y - notice.height;
     expect(above).toBeGreaterThan(MIDDLE_IN_PIXELS);

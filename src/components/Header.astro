@@ -1,8 +1,8 @@
 ---
 import SiteNavigation from '#components/SiteNavigation.astro';
-import MenuHeaderIconButton from '#components/MenuHeaderIconButton.astro';
-import BrandLockup from '#components/BrandLockup.astro';
-import HeaderIconButton from '#components/HeaderIconButton.astro';
+import MenuButton from '#components/MenuButton.astro';
+import Logo from '#components/Logo.astro';
+import IconButton from '#components/IconButton.astro';
 import InstagramIcon from '#components/InstagramIcon.astro';
 import MoonIcon from '#components/MoonIcon.astro';
 import SunIcon from '#components/SunIcon.astro';
@@ -10,16 +10,16 @@ import WhatsAppButton from '#components/WhatsAppButton.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import { ButtonSize } from '#source/button';
 import { copy } from '#source/copy';
-import { HeaderIconTone } from '#source/header-icon-tone';
+import { IconButtonTone } from '#source/icon-button-tone';
 import { INSTAGRAM_URL } from '#source/shop';
 import { whatsappSiteOrderHref } from '#source/whatsapp-href';
 ---
 <header class="header" data-part="header">
   <div class="header-content">
-    <BrandLockup />
+    <Logo />
     <SiteNavigation />
     <div class="header-actions">
-      <MenuHeaderIconButton />
+      <MenuButton />
       <button
         aria-checked="false"
         aria-label={copy.text.switchToDarkModeLabel}
@@ -41,23 +41,23 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
         </span>
       </button>
       <div class="header-links">
-        <HeaderIconButton
+        <IconButton
           ariaLabel={copy.text.instagramLabel}
           href={INSTAGRAM_URL}
-          tone={HeaderIconTone.INSTAGRAM}
+          tone={IconButtonTone.INSTAGRAM}
           tooltip={copy.text.instagramLabel}
         >
           <InstagramIcon />
-        </HeaderIconButton>
+        </IconButton>
         <div class="header-order-icon">
-          <HeaderIconButton
+          <IconButton
             ariaLabel={copy.text.whatsappWord}
             href={whatsappSiteOrderHref()}
-            tone={HeaderIconTone.WHATSAPP}
+            tone={IconButtonTone.WHATSAPP}
             tooltip={copy.text.whatsappWord}
           >
             <WhatsAppIcon />
-          </HeaderIconButton>
+          </IconButton>
         </div>
         <div class="header-order-button">
           <WhatsAppButton

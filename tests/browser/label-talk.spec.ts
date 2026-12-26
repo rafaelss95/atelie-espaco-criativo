@@ -82,8 +82,8 @@ test('the whole talk shows at once for a person who asks for less motion @no-tab
 }) => {
   await openTalk(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const balloon of await balloonsOf(page).all()) {
-    await expect(balloon).toHaveCSS('opacity', SHOWN);
+  for (const bubble of await bubblesOf(page).all()) {
+    await expect(bubble).toHaveCSS('opacity', SHOWN);
   }
   expect(
     await callOf(page).evaluate((element) => element.getAnimations({ subtree: true }).length),
@@ -98,13 +98,13 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
     await page.setViewportSize(viewport);
     await openTalk(page);
     const call = await boxOf(callOf(page));
-    const balloons = await boxesOf(balloonsOf(page));
+    const bubbles = await boxesOf(bubblesOf(page));
     const labels = await boxesOf(labelsOf(page));
     const [girlLabel, boyLabel] = labels;
     expect(boyLabel?.x).toBeGreaterThan(girlLabel?.x ?? Infinity);
     expect(Math.abs((boyLabel?.y ?? Infinity) - (girlLabel?.y ?? 0))).toBeLessThan(ROW_IN_PIXELS);
     const words = await boxOf(callOf(page).getByText(copy.text.studentIntro));
-    const parts = [balloons, labels, words]
+    const parts = [bubbles, labels, words]
       .flat()
       .map((box, index) => ({ box, name: String(index) }));
     expect(overlappingPairs(parts)).toStrictEqual([]);
@@ -113,7 +113,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
       expect(box.x + box.width).toBeLessThanOrEqual(call.x + call.width + EDGE_IN_PIXELS);
     }
     for (const eyes of await boxesOf(callOf(page).locator('[data-eye]'))) {
-      expect(balloons.some((balloon) => overlaps(balloon, eyes))).toBe(false);
+      expect(bubbles.some((bubble) => overlaps(bubble, eyes))).toBe(false);
     }
   });
 }
@@ -148,8 +148,8 @@ for (const viewport of [desktopViewport, tabletViewport]) {
   });
 }
 
-function balloonsOf(page: Page): Locator {
-  return callOf(page).locator('[data-part="label-balloon"]');
+function bubblesOf(page: Page): Locator {
+  return callOf(page).locator('[data-part="speech-bubble"]');
 }
 
 function callOf(page: Page): Locator {
@@ -167,7 +167,7 @@ async function openCard(page: Page, viewport: ViewportSize): Promise<TalkCard> {
   await expect(labelsOf(page)).toHaveCount(LABEL_COUNT);
   const boyLabel = await boxOf(labelsOf(page).last());
   const words = await callOf(page)
-    .locator('p:not([data-part="label-balloon"])')
+    .locator('p:not([data-part="speech-bubble"])')
     .evaluateAll(textBoxes);
   expect(words).toHaveLength(TEXT_COUNT);
   return {

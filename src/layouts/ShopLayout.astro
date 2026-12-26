@@ -1,18 +1,18 @@
 ---
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
-import CookieNotice from '#components/CookieNotice.astro';
+import BackToTopButton from '#components/BackToTopButton.astro';
+import CookieBanner from '#components/CookieBanner.astro';
 import Footer from '#components/Footer.astro';
 import Header from '#components/Header.astro';
-import PageTooltip from '#components/PageTooltip.astro';
-import ToTopButton from '#components/ToTopButton.astro';
+import Tooltip from '#components/Tooltip.astro';
 import { HISTORY_STEP_SCRIPT } from '#scripts/history-step';
 import { FIRST_PAINT_SCRIPT } from '#scripts/storage';
 import { copy } from '#source/copy';
 import {
   describedMetrics,
   metricsFor,
-  needsCookieNotice,
+  needsCookieBanner,
   visitsBeacon,
 } from '#source/metrics';
 import { shop } from '#source/shop';
@@ -25,7 +25,7 @@ import '#styles/main.css';
 import '#styles/shared.css';
 import '#styles/icon.css';
 import '#styles/motion.css';
-import '#styles/float-field.css';
+import '#styles/text-field.css';
 
 type Props = { canonical: string; description: string; title: string };
 
@@ -33,7 +33,7 @@ const { canonical, description, title } = Astro.props;
 const metrics = metricsFor(process.env);
 const beacon = visitsBeacon(metrics);
 const shareImage = shareImageUrl(process.env.WORKERS_CI_BRANCH);
-const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
+const hasCookieBanner = needsCookieBanner(describedMetrics(process.env));
 ---
 <!doctype html>
 <html class="before-script" lang="pt-BR" transition:persist>
@@ -80,9 +80,9 @@ const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
       <slot />
     </main>
     <Footer />
-    <ToTopButton />
-    <PageTooltip />
-    {hasCookieNotice && <CookieNotice />}
+    <BackToTopButton />
+    <Tooltip />
+    {hasCookieBanner && <CookieBanner />}
     <script src="../scripts/main.ts"></script>
     {beacon != null && (
       <script

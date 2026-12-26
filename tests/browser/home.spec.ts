@@ -37,7 +37,7 @@ test('the home page leaves out the feedback section without feedback', async ({ 
 
 test('no section of the home page repeats the icon of another', async ({ page }) => {
   await page.goto('/');
-  const icons = page.locator('[data-part="pill"] svg');
+  const icons = page.locator('[data-part="chip"] svg');
   await expect(icons).toHaveCount(SECTION_COUNT);
   const sectionIcons = await icons.all();
   const drawings = await Promise.all(sectionIcons.map((icon) => icon.innerHTML()));

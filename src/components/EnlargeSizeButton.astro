@@ -1,0 +1,80 @@
+---
+import ZoomIcon from '#components/ZoomIcon.astro';
+import { copy, labelSizeTitle } from '#source/copy';
+import { DialogRoute } from '#source/dialog';
+import type { LabelSize } from '#source/label-sizes';
+
+type Props = { size: LabelSize };
+
+const { size } = Astro.props;
+---
+<span class="enlarge-size-button-place">
+  <button
+    aria-description={labelSizeTitle(size.mark, size.measure)}
+    aria-haspopup="dialog"
+    aria-label={copy.text.labelUsesLink}
+    class="enlarge-size-button"
+    data-dialog={DialogRoute.LABEL_USES}
+    data-part="dialog-open"
+    data-tooltip={copy.text.labelUsesLink}
+    data-view={size.view}
+    type="button"
+  >
+    <span class="enlarge-size-button-mark">
+      <ZoomIcon />
+    </span>
+  </button>
+</span>
+<style>
+  .enlarge-size-button {
+    -webkit-tap-highlight-color: transparent;
+    background-color: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: var(--color-accent);
+    cursor: zoom-in;
+    display: grid;
+    height: var(--touch-size);
+    padding: 0;
+    place-items: center;
+    transition: opacity var(--duration-250) ease;
+    width: var(--touch-size);
+  }
+
+  .enlarge-size-button-mark {
+    --icon-room: 62%;
+    background-color: var(--enlarge-background, var(--color-surface));
+    border: var(--line-thin);
+    border-radius: 50%;
+    box-shadow: var(--shadow-small);
+    display: grid;
+    height: var(--enlarge-size);
+    place-items: center;
+    transition: background-color var(--duration-250) ease;
+    width: var(--enlarge-size);
+  }
+
+  .enlarge-size-button-place {
+    display: grid;
+    flex: none;
+    height: var(--enlarge-size);
+    place-content: center;
+    width: var(--enlarge-size);
+  }
+
+  .enlarge-size-button::after {
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+
+  .enlarge-size-button:active {
+    opacity: var(--opacity-pressed);
+  }
+
+  .enlarge-size-button:hover {
+    @media (hover: hover) {
+      --enlarge-background: var(--color-surface-rose);
+    }
+  }
+</style>

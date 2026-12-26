@@ -1,6 +1,6 @@
-.balloon {
+.bubble {
   background-color: var(--color-fixed-white);
-  border: 0.1875rem solid var(--balloon-color);
+  border: 0.1875rem solid var(--bubble-color);
   border-radius: var(--radius-18);
   color: var(--label-tone-ink);
   font-family: var(--font-display);

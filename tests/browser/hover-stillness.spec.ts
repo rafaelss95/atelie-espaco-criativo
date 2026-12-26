@@ -15,8 +15,8 @@ const edges = [
   [1, HALF],
 ] as const;
 const movingParts = [
-  { name: 'a kit card', selector: '[data-part="hero-stage"] [data-part="school-label-link"]' },
-  { name: 'a product card', selector: '[data-part="school-label-link"]:has-text("Chaveiro")' },
+  { name: 'a kit card', selector: '[data-part="hero-stage"] [data-part="school-label-card"]' },
+  { name: 'a product card', selector: '[data-part="school-label-card"]:has-text("Chaveiro")' },
   { name: 'the story card', selector: '#nossa-historia [data-variant="plain"]' },
   { name: 'the main button', selector: '[data-part="hero-whatsapp"]' },
   { name: 'a question', selector: '[data-part="faq-item"]' },

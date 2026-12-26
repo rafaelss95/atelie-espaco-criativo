@@ -37,12 +37,12 @@ for (const label of labels) {
     page,
   }) => {
     await page.setViewportSize(phoneViewport);
-    const overlay = await openPicture(page, label);
-    const { height, width } = await boxOf(overlay);
+    const dialog = await openPicture(page, label);
+    const { height, width } = await boxOf(dialog);
     expect({ height, width }).toStrictEqual(phoneViewport);
-    await expect(overlay).toBeInViewport({ ratio: 1 });
-    const head = await boxOf(overlay.getByRole('heading', { name: label.name }));
-    const picture = await boxOf(overlay.getByRole('img'));
+    await expect(dialog).toBeInViewport({ ratio: 1 });
+    const head = await boxOf(dialog.getByRole('heading', { name: label.name }));
+    const picture = await boxOf(dialog.getByRole('img'));
     const bottom = picture.y + picture.height;
     const right = picture.x + picture.width;
     expect(picture.x).toBeLessThanOrEqual(EDGE_IN_PIXELS);
@@ -71,8 +71,8 @@ for (const { area, name, slug } of products) {
     page,
   }) => {
     await page.setViewportSize(phoneViewport);
-    const overlay = await openPicture(page, { name, slug });
-    const product = await shownArea(overlay.getByRole('img'), area);
+    const dialog = await openPicture(page, { name, slug });
+    const product = await shownArea(dialog.getByRole('img'), area);
     const right = phoneViewport.width - product.right;
     expect(product.left).toBeGreaterThan(0);
     expect(right).toBeGreaterThan(0);
@@ -83,8 +83,8 @@ for (const { area, name, slug } of products) {
 for (const kit of kits) {
   test(`a phone held upright shows the tall photo of ${kit.slug} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(phoneViewport);
-    const overlay = await openPicture(page, kit);
-    expect(await photoRatio(overlay.getByRole('img'))).toBeGreaterThan(TALL_RATIO);
+    const dialog = await openPicture(page, kit);
+    expect(await photoRatio(dialog.getByRole('img'))).toBeGreaterThan(TALL_RATIO);
   });
 }
 
@@ -94,8 +94,8 @@ for (const viewport of [desktopViewport, phoneViewport, sidewaysPhoneViewport]) 
   }) => {
     await page.setViewportSize(viewport);
     for (const label of labels) {
-      const overlay = await openPicture(page, label);
-      await expectNoteInCorner(overlay.locator('[data-part="picture-note"]'));
+      const dialog = await openPicture(page, label);
+      await expectNoteInCorner(dialog.locator('[data-part="picture-note"]'));
     }
   });
 }
@@ -104,11 +104,11 @@ test('the title, the close button, and the note stay on the screen of a narrow p
   page,
 }) => {
   await page.setViewportSize(narrowPhoneViewport);
-  const overlay = await openPicture(page, mixedSheet);
+  const dialog = await openPicture(page, mixedSheet);
   for (const part of [
-    overlay.getByRole('heading', { name: mixedSheet.name }),
-    overlay.getByRole('button', { name: copy.text.closeButton }),
-    overlay.getByText(copy.text.illustrativePictureLabel),
+    dialog.getByRole('heading', { name: mixedSheet.name }),
+    dialog.getByRole('button', { name: copy.text.closeButton }),
+    dialog.getByText(copy.text.illustrativePictureLabel),
   ]) {
     await expect(part).toBeInViewport({ ratio: 1 });
   }
@@ -116,10 +116,10 @@ test('the title, the close button, and the note stay on the screen of a narrow p
 
 test('a picture wider than the phone shows both of its ends @mouse', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
-  const overlay = await openPicture(page, mixedSheet);
-  const picture = overlay.getByRole('img');
+  const dialog = await openPicture(page, mixedSheet);
+  const picture = dialog.getByRole('img');
   const { width } = await boxOf(picture);
-  await overlay.locator('[data-part="picture-view"]').hover();
+  await dialog.locator('[data-part="picture-view"]').hover();
   await page.mouse.wheel(-width, 0);
   await expect.poll(() => leftEdge(picture)).toBe(0);
   await page.mouse.wheel(width, 0);
@@ -130,14 +130,14 @@ test('the keyboard moves a picture wider than the phone and a ring shows it @no-
   page,
 }) => {
   await page.setViewportSize(phoneViewport);
-  const overlay = await openPicture(page, mixedSheet);
-  const picture = overlay.getByRole('img');
+  const dialog = await openPicture(page, mixedSheet);
+  const picture = dialog.getByRole('img');
   const start = await leftEdge(picture);
   await page.keyboard.press('Tab');
-  await expect(overlay.getByRole('button', { name: copy.text.closeButton })).toBeFocused();
+  await expect(dialog.getByRole('button', { name: copy.text.closeButton })).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(overlay.locator('[data-part="picture-view"]')).toBeFocused();
-  expect(await overlay.locator('[data-part="picture-frame"]').evaluate(ringStyle)).toBe('solid');
+  await expect(dialog.locator('[data-part="picture-view"]')).toBeFocused();
+  expect(await dialog.locator('[data-part="picture-frame"]').evaluate(ringStyle)).toBe('solid');
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => leftEdge(picture)).toBeLessThan(start);
 });
@@ -159,10 +159,10 @@ test('a pencil writes in the middle of the frame while the picture loads @safari
   expect(Math.abs(words.top - middle.top)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
-async function expectWholePicture(overlay: Locator): Promise<void> {
-  await expect(overlay.getByRole('img')).toBeInViewport({ ratio: 1 });
-  const { width } = await boxOf(overlay);
-  expect(width).toBeLessThan(overlay.page().viewportSize()?.width ?? 0);
+async function expectWholePicture(dialog: Locator): Promise<void> {
+  await expect(dialog.getByRole('img')).toBeInViewport({ ratio: 1 });
+  const { width } = await boxOf(dialog);
+  expect(width).toBeLessThan(dialog.page().viewportSize()?.width ?? 0);
 }
 
 async function leftEdge(picture: Locator): Promise<number> {
@@ -173,10 +173,10 @@ async function leftEdge(picture: Locator): Promise<number> {
 async function openPicture(page: Page, { name, slug }: Label): Promise<Locator> {
   await page.goto(`/catalogo/${slug}`);
   await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
-  const overlay = page.getByRole('dialog', { exact: true, name });
-  await expect(overlay.locator('[data-part="picture-frame"]')).not.toHaveAttribute('data-loading');
+  const dialog = page.getByRole('dialog', { exact: true, name });
+  await expect(dialog.locator('[data-part="picture-frame"]')).not.toHaveAttribute('data-loading');
   await settlePage(page);
-  return overlay;
+  return dialog;
 }
 
 function ringStyle(frame: Element): string {

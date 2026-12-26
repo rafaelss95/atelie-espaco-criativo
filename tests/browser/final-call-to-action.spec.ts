@@ -36,7 +36,7 @@ for (const size of [shortPhoneViewport, phoneViewport, tabletViewport, desktopVi
     const button = orderButton(call);
     await expect(call.getByRole('heading')).toBeInViewport({ ratio: 1 });
     await expect(button).toBeInViewport({ ratio: 1 });
-    const covers = page.locator('[data-part="footer"], [data-part="to-top"]');
+    const covers = page.locator('[data-part="footer"], [data-part="back-to-top"]');
     for (const cover of await boxesOf(covers)) {
       expect(overlaps(await boxOf(button), cover)).toBe(false);
     }

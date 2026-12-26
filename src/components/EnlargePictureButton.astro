@@ -1,0 +1,111 @@
+---
+import Dialog from '#components/Dialog.astro';
+import PictureLoading from '#components/PictureLoading.astro';
+import PictureNote from '#components/PictureNote.astro';
+import PortraitSource from '#components/PortraitSource.astro';
+import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
+import WholeLabelPicture from '#components/WholeLabelPicture.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy } from '#source/copy';
+import { DialogRoute, DialogVariant } from '#source/dialog';
+import { SchoolLabelCategory } from '#source/school-label-category';
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+---
+<button
+  aria-description={copy.text.enlargePictureLabel}
+  aria-haspopup="dialog"
+  aria-label={label.name}
+  class="enlarge-picture-button"
+  data-category={label.category}
+  data-dialog={DialogRoute.LABEL_PICTURE}
+  data-part="dialog-open"
+  data-tooltip={copy.text.enlargePictureLabel}
+  type="button"
+>
+  <SchoolLabelPicture
+    isFirst
+    label={label}
+    sizes="(width > 60rem) 36rem, 100vw"
+  >
+    {label.category === SchoolLabelCategory.KIT && (
+      <PortraitSource
+        media="(width >= 80rem)"
+        pictureName={label.pictureName}
+        sizes="22rem"
+        widths={[360, 540, 720]}
+      />
+    )}
+  </SchoolLabelPicture>
+</button>
+<Dialog
+  route={DialogRoute.LABEL_PICTURE}
+  title={label.name}
+  variant={DialogVariant.PICTURE}
+>
+  <div class="enlarge-picture-button-frame" data-part="picture-frame">
+    <WholeLabelPicture label={label} />
+    <PictureLoading />
+    <PictureNote />
+  </div>
+</Dialog>
+<style>
+  .enlarge-picture-button {
+    background-color: transparent;
+    border: 0;
+    cursor: zoom-in;
+    display: block;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 0;
+    transition: opacity var(--duration-200) ease;
+    width: 100%;
+  }
+
+  .enlarge-picture-button-frame {
+    --picture-note-room: env(safe-area-inset-bottom);
+    display: grid;
+    position: relative;
+  }
+
+  .enlarge-picture-button-frame:has(:focus-visible)::after {
+    content: '';
+    inset: 0;
+    outline: var(--line-focus);
+    outline-offset: -0.25rem;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .enlarge-picture-button:active {
+    opacity: 0.85;
+
+    @media (hover: none) and (prefers-reduced-motion: no-preference) {
+      --label-picture-scale: 1.08;
+    }
+  }
+
+  .enlarge-picture-button:focus-visible {
+    outline-offset: -0.25rem;
+  }
+
+  .enlarge-picture-button:hover {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      --label-picture-scale: 1.08;
+    }
+  }
+
+  .enlarge-picture-button:not([data-category='kit']) {
+    inset: 0;
+    position: absolute;
+  }
+
+  .enlarge-picture-button[data-category='kit'] {
+    @media (--large-screen) {
+      inset: 0;
+      position: absolute;
+    }
+  }
+</style>

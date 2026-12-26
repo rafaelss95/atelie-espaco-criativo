@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPathsResult } from 'astro';
-import SchoolLabelDetail from '#components/SchoolLabelDetail.astro';
+import SchoolLabelPage from '#components/SchoolLabelPage.astro';
 import ShopLayout from '#layouts/ShopLayout.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { schoolLabelPageTitle } from '#source/copy';
@@ -25,5 +25,5 @@ const { label } = Astro.props;
   description={label.description}
   title={schoolLabelPageTitle(label.name)}
 >
-  <SchoolLabelDetail label={label} />
+  <SchoolLabelPage label={label} />
 </ShopLayout>

@@ -1,9 +1,9 @@
 ---
-import LabelBalloon from '#components/LabelBalloon.astro';
 import LabelWithStudent from '#components/LabelWithStudent.astro';
 import SchoolGirlIcon from '#components/SchoolGirlIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
+import SpeechBubble from '#components/SpeechBubble.astro';
 import { copy, studentPrice } from '#source/copy';
 import { activeStudentOffer } from '#source/student-offer';
 import { SchoolChildName } from '#source/school-child-name';
@@ -16,14 +16,14 @@ const offer = await activeStudentOffer();
     <SectionHeading
       heading={copy.text.studentHeading}
       icon={SchoolGirlIcon}
-      label={copy.text.studentPill}
+      label={copy.text.studentChip}
     />
     <div class="student-section-body" data-part="student-call">
-      <LabelBalloon
+      <SpeechBubble
         child={SchoolChildName.GIRL}
         words={copy.text.studentGirlWords}
       />
-      <LabelBalloon
+      <SpeechBubble
         child={SchoolChildName.BOY}
         words={copy.text.studentBoyWords}
       />

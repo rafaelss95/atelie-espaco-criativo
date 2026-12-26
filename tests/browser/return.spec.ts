@@ -17,7 +17,7 @@ for (const way of ['link', 'browser']) {
     test(`the ${way} goes back to the label that was open on ${address}`, async ({ page }) => {
       await page.goto(address);
       await settlePage(page);
-      const card = page.locator('[data-part="school-label-link"]').filter({ hasText: SHEET_NAME });
+      const card = page.locator('[data-part="school-label-card"]').filter({ hasText: SHEET_NAME });
       await card.scrollIntoViewIfNeeded();
       await settlePage(page);
       const before = await boxOf(card);

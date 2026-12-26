@@ -1,0 +1,63 @@
+---
+import BackpackIcon from '#components/BackpackIcon.astro';
+import BottleIcon from '#components/BottleIcon.astro';
+import CupIcon from '#components/CupIcon.astro';
+import FoodContainerIcon from '#components/FoodContainerIcon.astro';
+import LunchBagIcon from '#components/LunchBagIcon.astro';
+import PencilCaseIcon from '#components/PencilCaseIcon.astro';
+
+type Props = { mark: string };
+
+const { mark } = Astro.props;
+const icons = new Map([
+  ['backpack', BackpackIcon],
+  ['bottle', BottleIcon],
+  ['container', FoodContainerIcon],
+  ['cup', CupIcon],
+  ['lunch-bag', LunchBagIcon],
+  ['pencil-case', PencilCaseIcon],
+]);
+const Icon = icons.get(mark);
+---
+<span class="label-badge lettering" data-mark={mark}>
+  {Icon == null ? mark : <Icon />}
+</span>
+<style>
+  .label-badge {
+    --icon-size: calc(var(--label-badge-size, 2rem) * 0.65);
+    align-items: center;
+    background-color: var(--label-tone);
+    border: var(--label-badge-border, 0.1875rem) solid var(--color-fixed-white);
+    border-radius: 50%;
+    box-shadow: var(--shadow-small);
+    color: var(--label-badge-ink);
+    display: flex;
+    flex: none;
+    font-size: var(--label-badge-font-size, var(--font-size-16));
+    height: var(--label-badge-size, 2rem);
+    justify-content: center;
+    line-height: var(--line-height-flat);
+    width: var(--label-badge-size, 2rem);
+  }
+
+  .label-badge[data-mark='G'],
+  .label-badge[data-mark='cup'],
+  .label-badge[data-mark='pencil-case'] {
+    --label-badge-ink: var(--label-tone-yellow-ink);
+    --label-tone: var(--label-tone-yellow);
+  }
+
+  .label-badge[data-mark='M'],
+  .label-badge[data-mark='backpack'],
+  .label-badge[data-mark='bottle'] {
+    --label-badge-ink: var(--label-tone-teal-ink);
+    --label-tone: var(--label-tone-teal);
+  }
+
+  .label-badge[data-mark='P'],
+  .label-badge[data-mark='container'],
+  .label-badge[data-mark='lunch-bag'] {
+    --label-badge-ink: var(--label-tone-pink-ink);
+    --label-tone: var(--label-tone-pink);
+  }
+</style>

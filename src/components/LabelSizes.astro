@@ -1,11 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
-import EnlargeLabelSize from '#components/EnlargeLabelSize.astro';
-import LabelMark from '#components/LabelMark.astro';
+import EnlargeSizeButton from '#components/EnlargeSizeButton.astro';
+import LabelBadge from '#components/LabelBadge.astro';
 import LabelSupplies from '#components/LabelSupplies.astro';
 import { copy, labelSizeTitle } from '#source/copy';
+import { DialogRoute } from '#source/dialog';
 import { labelSizes } from '#source/label-sizes';
-import { OverlayRoute } from '#source/overlay';
 
 const stickerSizeByName = {
   large: 'min(46vw, 17.25rem)',
@@ -22,9 +22,9 @@ const stickerSizeByName = {
           aria-haspopup="dialog"
           aria-label={copy.text.labelUsesLink}
           class="label-sizes-sticker lift"
+          data-dialog={DialogRoute.LABEL_USES}
           data-mark={mark}
-          data-overlay={OverlayRoute.LABEL_USES}
-          data-part="overlay-open"
+          data-part="dialog-open"
           data-tooltip={copy.text.labelUsesLink}
           data-view={view}
           type="button"
@@ -43,7 +43,7 @@ const stickerSizeByName = {
               widths={[174, 276, 348, 552, 608, picture.width]}
             />
             <span class="label-sizes-corner">
-              <LabelMark mark={mark} />
+              <LabelBadge mark={mark} />
             </span>
           </span>
         </button>
@@ -58,10 +58,10 @@ const stickerSizeByName = {
                 class="label-sizes-measure"
                 data-part="label-size-measure"
               >
-                <LabelMark mark={size.mark} />
+                <LabelBadge mark={size.mark} />
                 {size.measure}
               </strong>
-              <EnlargeLabelSize size={size} />
+              <EnlargeSizeButton size={size} />
             </div>
             <p data-part="label-size-use">{size.use}</p>
           </div>

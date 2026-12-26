@@ -3,7 +3,7 @@ import HeroPromises from '#components/HeroPromises.astro';
 import PlayfulTitle from '#components/PlayfulTitle.astro';
 import SchoolChild from '#components/SchoolChild.astro';
 import SchoolDoodles from '#components/SchoolDoodles.astro';
-import SchoolLabelLink from '#components/SchoolLabelLink.astro';
+import SchoolLabelCard from '#components/SchoolLabelCard.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import { ButtonSize } from '#source/button';
 import { copy } from '#source/copy';
@@ -29,7 +29,7 @@ const kits = schoolLabels.filter(
     </div>
     <div class="hero-section-field" data-part="kits" id="kits">
       <div
-        aria-label={copy.text.labelKitsPill}
+        aria-label={copy.text.labelKitsChip}
         class="hero-section-kits"
         data-part="kit-carousel"
         role="region"
@@ -38,7 +38,7 @@ const kits = schoolLabels.filter(
         <div class="hero-section-track" data-part="kit-track">
           {kits.map((kit, index) => (
             <div class="hero-section-kit" data-position={index}>
-              <SchoolLabelLink isFirst={index < eagerKitCount} label={kit} />
+              <SchoolLabelCard isFirst={index < eagerKitCount} label={kit} />
             </div>
           ))}
         </div>

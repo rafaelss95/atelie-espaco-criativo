@@ -13,7 +13,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const CARD_LISTS =
-  '[data-part="label-form"] [data-part="radio-group-buttons"], [data-part="school-label-facts-sizes"]';
+  '[data-part="label-form"] [data-part="radio-group-buttons"], [data-part="included-sizes-list"]';
 const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
@@ -104,7 +104,7 @@ test('the loose sheet asks for its material before its size', async ({ page }) =
 
 test('the loose sheet tells the amounts once', async ({ page }) => {
   await page.goto(SHEET_PATH);
-  await expect(page.locator('[data-part="school-label-facts"]')).toHaveCount(0);
+  await expect(page.locator('[data-part="included-sizes"]')).toHaveCount(0);
 });
 
 test('the top of a sheet names every material of its choices', async ({ page }) => {
@@ -163,7 +163,7 @@ test('the mixed sheet and the kits show the cards of the loose sheet with nothin
 }) => {
   for (const [slug, faces] of Object.entries(facesBySlug)) {
     await page.goto(`/catalogo/${slug}`);
-    const facts = page.locator('[data-part="school-label-facts"]');
+    const facts = page.locator('[data-part="included-sizes"]');
     await expect(facts.getByRole('listitem').locator('[data-part="option-content"]')).toContainText(
       faces,
     );

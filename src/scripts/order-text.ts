@@ -14,7 +14,7 @@ import {
   schoolLabelQuantity,
   schoolLabelTheme,
 } from '#source/copy';
-import { pageHref } from '#source/overlay-address';
+import { pageHref } from '#source/dialog-address';
 import { whatsappMeHref, whatsappSiteOrderHref } from '#source/whatsapp-href';
 
 export function startOrderLinks({ signal }: Page): void {

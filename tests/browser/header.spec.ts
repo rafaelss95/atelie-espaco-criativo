@@ -240,7 +240,7 @@ test('the logo leads home', async ({ page }) => {
 });
 
 function brandLogo(page: Page): Locator {
-  return page.getByRole('banner').locator('[data-part="brand-logo"]');
+  return page.getByRole('banner').locator('[data-part="logo"]');
 }
 
 async function expectClearHeader(page: Page, boxes: ReadonlyArray<NamedBox>): Promise<void> {

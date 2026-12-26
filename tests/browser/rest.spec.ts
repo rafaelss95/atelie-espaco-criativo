@@ -23,7 +23,7 @@ test('the pencil of a photo that loads rests while its card is off the screen', 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await holdPictures(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const card = page.locator('[data-part="school-label-link"]').last();
+  const card = page.locator('[data-part="school-label-card"]').last();
   await expect.poll(() => endlessCount(card)).toBe(0);
   await card.scrollIntoViewIfNeeded();
   await expect.poll(() => endlessCount(card)).toBeGreaterThan(0);

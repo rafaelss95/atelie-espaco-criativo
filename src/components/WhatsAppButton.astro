@@ -1,6 +1,6 @@
 ---
 import Button from '#components/Button.astro';
-import OrderLabel from '#components/OrderLabel.astro';
+import OrderButtonText from '#components/OrderButtonText.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import type { ButtonSize } from '#source/button';
 import { ButtonKind } from '#source/button';
@@ -25,7 +25,7 @@ const { href, label, partId, shouldShineOnArrival = false, size } = Astro.props;
   <span class="whats-app-button-icon">
     <WhatsAppIcon />
   </span>
-  {label == null ? <OrderLabel /> : <span>{label}</span>}
+  {label == null ? <OrderButtonText /> : <span>{label}</span>}
 </Button>
 <style>
   .whats-app-button-icon {

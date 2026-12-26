@@ -1,0 +1,233 @@
+---
+import BackLink from '#components/BackLink.astro';
+import EnlargePictureButton from '#components/EnlargePictureButton.astro';
+import IncludedGifts from '#components/IncludedGifts.astro';
+import LabelUsesButton from '#components/LabelUsesButton.astro';
+import OrderBar from '#components/OrderBar.astro';
+import PictureLoading from '#components/PictureLoading.astro';
+import PictureNote from '#components/PictureNote.astro';
+import SchoolLabelForm from '#components/SchoolLabelForm.astro';
+import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
+import SheetNotice from '#components/SheetNotice.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { SchoolLabelCategory } from '#source/school-label-category';
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+const isKit = label.category === SchoolLabelCategory.KIT;
+const isSheet = label.category === SchoolLabelCategory.SHEET;
+const isSplit = isKit || isSheet;
+---
+<section
+  class="school-label-page"
+  data-part="label-detail"
+  data-slug={label.slug}
+>
+  <BackLink />
+  <div
+    class="school-label-page-layout"
+    data-part="label-card"
+    data-split={isSplit ? '' : undefined}
+    data-tone={label.tone}
+  >
+    <div class="school-label-page-contents" data-part="label-contents">
+      <div
+        class="school-label-page-picture"
+        data-category={label.category}
+        data-part="label-picture"
+      >
+        <PictureLoading />
+        <EnlargePictureButton label={label} />
+        <PictureNote />
+      </div>
+      <LabelUsesButton category={label.category} />
+      {isKit && (
+        <div class="school-label-page-gift" data-part="label-gift">
+          <IncludedGifts label={label} />
+        </div>
+      )}
+      {isSheet && (
+        <div class="school-label-page-notice">
+          <SheetNotice />
+        </div>
+      )}
+    </div>
+    <div class="school-label-page-order" data-part="label-order">
+      <SchoolLabelSummary label={label} />
+      <SchoolLabelForm label={label} />
+    </div>
+  </div>
+  <OrderBar label={label} />
+</section>
+<style>
+  .school-label-page {
+    display: flex;
+    flex-direction: column;
+
+    @media (--screen-from-60) {
+      padding: var(--space-4) 0 var(--space-18);
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-12);
+      padding: var(--space-8) 0 0;
+    }
+  }
+
+  .school-label-page-contents {
+    @media (--screen-from-60) {
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-2) 0 0 var(--space-2);
+    }
+
+    @media (--screen-up-to-60) {
+      --items-side-room: var(--space-14);
+      grid-area: contents;
+      padding: 0 var(--space-2);
+    }
+  }
+
+  .school-label-page-contents:has(> .school-label-page-gift) {
+    @media (--large-screen) {
+      --uses-height: 3.75rem;
+    }
+  }
+
+  .school-label-page-gift {
+    border-top: var(--line-thin);
+
+    @media (--large-screen) {
+      display: none;
+    }
+
+    @media (--screen-60-to-80) {
+      --items-alignment: center;
+      --items-direction: column;
+      --items-keychain-height: clamp(7rem, 55cqh, 15rem);
+      --items-text-size: var(--font-size-18);
+      --items-text-wrap: balance;
+      align-items: center;
+      container-type: size;
+      display: grid;
+      flex: 1;
+      min-height: 13rem;
+      padding: 0 var(--space-6);
+    }
+  }
+
+  .school-label-page-layout {
+    --option-gap: var(--space-12);
+    --option-heading-room: var(--space-16);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-18);
+    box-shadow: inset 0 0 0 0.125rem var(--color-border);
+    display: grid;
+
+    @media (--large-screen) {
+      --label-contents-width: minmax(0, 1fr);
+      --label-order-gap: 0;
+      --label-order-width: minmax(0, 2fr);
+    }
+
+    @media (--screen-from-60) {
+      grid-template-columns:
+        var(--label-contents-width, minmax(0, 2fr))
+        var(--label-order-width, minmax(0, 3fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template:
+        'summary' auto
+        'contents' auto
+        'form' auto / minmax(0, 1fr);
+    }
+  }
+
+  .school-label-page-layout:not([data-split]) {
+    @media (--screen-from-60) {
+      --uses-height: 3.75rem;
+    }
+  }
+
+  .school-label-page-layout[data-split] {
+    @media (--screen-60-to-80) {
+      --label-contents-width: minmax(0, 1fr);
+      --label-order-width: minmax(0, 1fr);
+    }
+  }
+
+  .school-label-page-notice {
+    border-top: var(--line-thin);
+
+    @media (--screen-60-to-80) {
+      align-items: center;
+      flex: auto;
+    }
+
+    @media (--screen-from-60) {
+      display: grid;
+      padding: var(--space-14) var(--space-20);
+    }
+
+    @media (--screen-up-to-60) {
+      display: none;
+    }
+  }
+
+  .school-label-page-order {
+    @media (--screen-from-60) {
+      box-shadow: inset 0.0625rem 0 var(--color-border);
+      display: grid;
+      gap: var(--label-order-gap, var(--space-10));
+      grid-template-rows: auto 1fr;
+      padding: var(--space-12) 0 0;
+    }
+
+    @media (--screen-up-to-60) {
+      display: contents;
+    }
+  }
+
+  .school-label-page-picture {
+    background-color: var(--color-surface-rose);
+    overflow: hidden;
+    position: relative;
+
+    @media (--screen-from-60) {
+      border-radius: var(--radius-16) 0 0;
+    }
+  }
+
+  .school-label-page-picture:not(
+    [data-category='kit'],
+    [data-category='sheet']
+  ) {
+    @media (--screen-from-60) {
+      flex: 1;
+      min-height: 20rem;
+    }
+
+    @media (--screen-up-to-60) {
+      aspect-ratio: 1199 / 1312;
+    }
+  }
+
+  .school-label-page-picture[data-category='kit'] {
+    @media (--large-screen) {
+      flex: 1;
+    }
+  }
+
+  .school-label-page-picture[data-category='sheet'] {
+    @media (--large-screen) {
+      flex: 1;
+      min-height: 20rem;
+    }
+
+    @media (--medium-screen) {
+      aspect-ratio: 1199 / 1312;
+    }
+  }
+</style>
