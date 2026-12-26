@@ -2,25 +2,21 @@ import type { ImageMetadata } from 'astro';
 import keychainPicture from '#assets/label-desk-keychain.webp';
 import stickerPicture from '#assets/label-desk-sticker.webp';
 import schoolPicture from '#assets/label-desk.webp';
-import { copy, labelDeskKeychain, labelDeskSticker } from '#source/copy';
+import { copy } from '#source/copy';
 import { keychainPlaces, schoolLabelPlaces, stickerPlaces } from '#source/desk-labels';
 import { labelSizes } from '#source/label-sizes';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
-const MEASURE = '4x4 cm';
+const wholeDesk: LabelDeskView = { mark: '', name: copy.text.labelDeskWhole };
 const keychainDesk: LabelDesk = {
   hasSizes: false,
   labels: keychainPlaces,
   picture: keychainPicture,
   pictureAlt: copy.text.labelDeskKeychainPicture,
   views: [
-    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThings },
-    { mark: 'backpack', name: copy.text.labelDeskBackpack, things: labelDeskKeychain(MEASURE) },
-    {
-      mark: 'pencil-case',
-      name: copy.text.labelDeskPencilCase,
-      things: labelDeskKeychain(MEASURE),
-    },
+    wholeDesk,
+    { mark: 'backpack', name: copy.text.labelDeskBackpack },
+    { mark: 'pencil-case', name: copy.text.labelDeskPencilCase },
   ],
 };
 const schoolDesk: LabelDesk = {
@@ -28,10 +24,7 @@ const schoolDesk: LabelDesk = {
   labels: schoolLabelPlaces,
   picture: schoolPicture,
   pictureAlt: copy.text.labelDeskPicture,
-  views: [
-    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThingsInSizes },
-    ...labelSizes.map(({ mark, measure, things }) => ({ mark, name: measure, things })),
-  ],
+  views: [wholeDesk, ...labelSizes.map(({ mark, measure }) => ({ mark, name: measure }))],
 };
 const stickerDesk: LabelDesk = {
   hasSizes: false,
@@ -39,9 +32,9 @@ const stickerDesk: LabelDesk = {
   picture: stickerPicture,
   pictureAlt: copy.text.labelDeskStickerPicture,
   views: [
-    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThings },
-    { mark: 'bottle', name: copy.text.labelDeskBottle, things: labelDeskSticker(MEASURE) },
-    { mark: 'container', name: copy.text.labelDeskContainers, things: labelDeskSticker(MEASURE) },
+    wholeDesk,
+    { mark: 'bottle', name: copy.text.labelDeskBottle },
+    { mark: 'container', name: copy.text.labelDeskContainer },
   ],
 };
 export const labelDesks: Readonly<Record<SchoolLabelCategory, LabelDesk>> = {
@@ -70,4 +63,4 @@ export type LabelDesk = {
   views: ReadonlyArray<LabelDeskView>;
 };
 
-export type LabelDeskView = { mark: string; name: string; things: string };
+export type LabelDeskView = { mark: string; name: string };

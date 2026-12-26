@@ -10,7 +10,6 @@ export const labelSizes = [
     measure: '2x5 cm',
     name: 'small',
     picture: smallPicture,
-    things: copy.text.labelSizeSmallThings,
     use: copy.text.labelSizeSmallUse,
   },
   {
@@ -19,7 +18,6 @@ export const labelSizes = [
     measure: '3x5 cm',
     name: 'medium',
     picture: mediumPicture,
-    things: copy.text.labelSizeMediumThings,
     use: copy.text.labelSizeMediumUse,
   },
   {
@@ -28,7 +26,6 @@ export const labelSizes = [
     measure: '6x8 cm',
     name: 'large',
     picture: largePicture,
-    things: copy.text.labelSizeLargeThings,
     use: copy.text.labelSizeLargeUse,
   },
 ] as const;

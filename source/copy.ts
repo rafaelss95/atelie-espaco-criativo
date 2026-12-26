@@ -95,7 +95,7 @@ export const copy = {
     labelCardVinyl: 'Vinil, pode molhar',
     labelDeskBackpack: 'Mochila',
     labelDeskBottle: 'Garrafa',
-    labelDeskContainers: 'Vasilhas',
+    labelDeskContainer: 'Vasilha',
     labelDeskKeychainPicture:
       'Mesa com mochila e estojo, cada um com um chaveiro com nome, ao lado de lápis, canetinha, régua e borracha',
     labelDeskNameHint: 'Preencha o nome no pedido para ver aqui no lugar de "Nome".',
@@ -107,8 +107,6 @@ export const copy = {
     labelDeskTouchHint: 'Toque ou use dois dedos para ampliar.',
     labelDeskViews: 'O que ver na mesa',
     labelDeskWhole: 'Tudo',
-    labelDeskWholeThings: 'A mesa\ninteira',
-    labelDeskWholeThingsInSizes: 'A mesa inteira,\ncom P, M e G',
     labelDeskZoomHint: 'Toque em um item para ampliar.',
     labelExtraAdd: 'Adicionar aluninho',
     labelExtraBoyWords: 'Sou eu, ué!\nOlha o topete!',
@@ -132,14 +130,11 @@ export const copy = {
     labelSheetsHeading: 'Papel ou vinil',
     labelSheetsPill: 'Cartelas avulsas',
     labelSizeLargeCardUse: 'Ideal para\ncaderno,\nlivro,\npasta.',
-    labelSizeLargeThings: 'Caderno, livro,\npasta plástica',
     labelSizeLargeUse: 'Ideal para caderno, livro, pasta plástica.',
     labelSizeMediumCardUse: 'Ideal para\ncola,\nrégua,\nborracha.',
-    labelSizeMediumThings: 'Cola, régua,\nborracha',
     labelSizeMediumUse: 'Ideal para cola, régua, borracha.',
-    labelSizeSmallCardUse: 'Ideal para\nlápis,\ncanetinhas,\ntesoura.',
-    labelSizeSmallThings: 'Lápis, canetinhas,\ntesoura',
-    labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesoura.',
+    labelSizeSmallCardUse: 'Ideal para\nlápis,\ncanetinha,\ntesoura.',
+    labelSizeSmallUse: 'Ideal para lápis, canetinha, tesoura.',
     labelSizesHeading: 'Cada etiqueta no seu lugar',
     labelSizesPill: 'Tamanhos',
     labelStickersHeading: "À prova d'água",
@@ -227,20 +222,12 @@ export function feedbackRatingAriaLabel(rating: number, maximumRating: number): 
   return `${String(rating)} de ${String(maximumRating)} estrelas`;
 }
 
-export function labelDeskKeychain(measure: string): string {
-  return `Chaveiro\nde ${measure}`;
-}
-
 export function labelDeskNote(theme: string): string {
   const capitals = theme.match(CAPITAL_LETTERS) ?? [];
   const room = theme.length + capitals.length * CAPITAL_LETTER_EXTRA_ROOM;
   const isShown = room > 0 && room <= THEME_ROOM_IN_NOTE;
   const chosenTheme = isShown ? `o tema "${theme}"` : 'o tema escolhido';
   return `Esta imagem é ilustrativa. A arte do pedido segue ${chosenTheme} e só é produzida depois de sua aprovação.`;
-}
-
-export function labelDeskSticker(measure: string): string {
-  return `Adesivo\nde ${measure}`;
 }
 
 export function labelExtraPrice(price: string): string {
