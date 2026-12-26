@@ -41,7 +41,7 @@ for (const { labelCount, path } of items) {
     await fillOrder(page, { name: 'Ana Clara', schoolClass: '2º B' });
     await expectLabels(gallery, labelCount, /^Ana ?Clara2º B$/u);
     await fillOrder(page, { name: 'Ana', schoolClass: '' });
-    await expectLabels(gallery, labelCount, /^Ana$/u);
+    await expectLabels(gallery, labelCount, /^AnaTurma$/u);
     await fillOrder(page, { name: '', schoolClass: 'Jardim' });
     await expectLabels(gallery, labelCount, /^NomeJardim$/u);
     const enlarged = await openPhoto(page);
@@ -73,13 +73,36 @@ test('the enlarged photo of the item says that the art is an example, with or wi
   await expect(text.getByText(copy.text.labelUsesNameHint)).toHaveCount(0);
 });
 
+for (const { hidden, shown, viewport } of [
+  {
+    hidden: copy.text.labelPhotoNamesAbove,
+    shown: copy.text.labelPhotoNamesBeside,
+    viewport: desktopViewport,
+  },
+  {
+    hidden: copy.text.labelPhotoNamesBeside,
+    shown: copy.text.labelPhotoNamesAbove,
+    viewport: phoneViewport,
+  },
+]) {
+  test(`the form tells where the name shows at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(KIT_PATH);
+    const form = page.locator('[data-part="label-form"]');
+    await expect(form.getByText(shown)).toBeVisible();
+    await expect(form.getByText(hidden)).toBeHidden();
+  });
+}
+
 test('a name with marks of a page stays a text in the photos', async ({ page }) => {
   await page.goto(KIT_PATH);
   await fillOrder(page, { name: '<b>Ana</b>', schoolClass: '' });
   const gallery = pageGallery(page);
   await choicesOf(gallery).nth(1).click();
   const label = shownSlide(gallery).locator('[data-part="label-use-name"]').first();
-  await expect(label).toHaveText('<b>Ana</b>');
+  await expect(label).toHaveText('<b>Ana</b>Turma');
 });
 
 for (const viewport of [desktopViewport, narrowPhoneViewport, phoneViewport]) {

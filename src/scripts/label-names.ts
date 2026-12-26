@@ -7,10 +7,9 @@ const VECTOR_NAMESPACE = 'http://www.w3.org/2000/svg';
 
 export function labelText({ sampleClass = '', sampleName = '' }: DOMStringMap): LabelText {
   const { name, schoolClass } = orderWords();
-  const isNamed = name.length > 0;
   return {
-    name: isNamed ? name : sampleName,
-    schoolClass: isNamed || schoolClass.length > 0 ? schoolClass : sampleClass,
+    name: name.length > 0 ? name : sampleName,
+    schoolClass: schoolClass.length > 0 ? schoolClass : sampleClass,
   };
 }
 

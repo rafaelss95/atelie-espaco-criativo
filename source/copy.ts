@@ -112,6 +112,8 @@ export const copy = {
     labelPhotoHintMouse: 'Passe o mouse e veja de pertinho.',
     labelPhotoHintTouch: 'Toque na foto e veja de pertinho.',
     labelPhotoItem: 'Foto do item',
+    labelPhotoNamesAbove: 'O nome e a turma aparecem nas próximas fotos, acima.',
+    labelPhotoNamesBeside: 'O nome e a turma aparecem nas próximas fotos, ao lado.',
     labelPhotoNext: 'Próxima foto',
     labelPhotoPrevious: 'Foto anterior',
     labelPhotosLabel: 'Fotos',

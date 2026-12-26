@@ -69,6 +69,8 @@ test('the stickers follow the name and the class while they are typed @safari @n
   await expectNames(page, /^NomeA1$/u);
   await page.locator('[name="person-name"]').pressSequentially('rafael');
   await expectNames(page, /^RafaelA1$/u);
+  await fillOrder(page, { name: 'Rafael', schoolClass: '' });
+  await expectNames(page, /^RafaelTurma$/u);
   await fillOrder(page, { name: '', schoolClass: '' });
   await expectNames(page, /^NomeTurma$/u);
 });
