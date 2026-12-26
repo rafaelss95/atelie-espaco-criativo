@@ -4,7 +4,7 @@ import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { holdPictures } from '#tests/browser/helpers/hold-pictures';
 import { openPhoto, pageGallery, photoButton } from '#tests/browser/helpers/label-gallery';
-import { settlePage } from '#tests/browser/helpers/motion';
+import { settlePage, withoutMotion } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
@@ -31,6 +31,8 @@ const labels = [
 ];
 const kitSlugs = ['kit-maternal', 'kit-basico', 'kit-ideal', 'kit-completo'];
 const sheetPaths = ['/catalogo/cartela-avulsa', '/catalogo/cartela-avulsa-mista'];
+
+test.use(withoutMotion);
 
 for (const { name, slug } of labels) {
   test(`the cards of ${slug} end together and its picture carries the note @no-tablet`, async ({
@@ -136,6 +138,7 @@ for (const slug of kitSlugs) {
 
 test('a pencil writes in the place of a picture that is still loading', async ({ page }) => {
   const allow = await holdPictures(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/catalogo/kit-maternal', { waitUntil: 'domcontentloaded' });
   const gallery = await openPhoto(page);
   const frame = gallery.locator('[data-part="gallery-frame"]');

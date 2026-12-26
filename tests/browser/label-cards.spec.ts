@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import { boxesOf, boxOf, expectAsWideAsPage } from '#tests/browser/helpers/boxes';
 import { lineCounts } from '#tests/browser/helpers/lines';
+import { withoutMotion } from '#tests/browser/helpers/motion';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
   desktopViewport,
@@ -29,6 +30,8 @@ const phoneViewports = [
   { height: 900, width: 390 },
   { height: 900, width: 430 },
 ];
+
+test.use(withoutMotion);
 
 for (const viewport of computerViewports) {
   test(`the cards of a row share one size at ${String(viewport.width)} pixels @no-tablet`, async ({

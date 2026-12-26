@@ -1,6 +1,7 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { lineCounts } from '#tests/browser/helpers/lines';
+import { withoutMotion } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
   narrowPhoneViewport,
@@ -14,6 +15,8 @@ const SUPPLIES_PER_PICTURE = 3;
 const SUPPLY_COUNT = 9;
 const USE_COUNT = 3;
 const USE_LINE_COUNT = 2;
+
+test.use(withoutMotion);
 
 for (const viewport of [desktopViewport, narrowPhoneViewport]) {
   test(`the pile of labels keeps one scale at ${String(viewport.width)} pixels @no-tablet`, async ({

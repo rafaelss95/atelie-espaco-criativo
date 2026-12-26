@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { lineCounts } from '#tests/browser/helpers/lines';
-import { settlePage } from '#tests/browser/helpers/motion';
+import { settlePage, withoutMotion } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
   laptopViewport,
@@ -42,6 +42,8 @@ const groups = [
     uses: ['Ideal para itens não laváveis.', 'Ideal para itens laváveis.'],
   },
 ];
+
+test.use(withoutMotion);
 
 for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
   test(`each choice tells its use in its card at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
