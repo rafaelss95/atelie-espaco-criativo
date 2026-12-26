@@ -62,6 +62,7 @@ for (const { close, screen, way } of closings) {
     }) => {
       await page.goto(KIT_PATH);
       await nameField(page).fill(CHILD_NAME);
+      await choicesOf(pageGallery(page)).first().click();
       const opener = photoButton(pageGallery(page));
       await opener.scrollIntoViewIfNeeded();
       await settlePage(page);
