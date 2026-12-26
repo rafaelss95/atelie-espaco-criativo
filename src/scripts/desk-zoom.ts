@@ -20,6 +20,7 @@ export class DeskZoom {
   readonly #frame: HTMLElement;
   readonly #nameMark: (mark: string) => void;
   #near: ReadonlyArray<SVGRectElement> = [];
+  readonly #pins: ReadonlyArray<HTMLElement>;
   readonly #scene: HTMLElement;
   readonly #sizes: ReadonlyArray<HTMLInputElement>;
   readonly #things: ReadonlyArray<SVGRectElement>;
@@ -30,6 +31,7 @@ export class DeskZoom {
     this.#desk = desk;
     this.#frame = frame;
     this.#nameMark = nameMark;
+    this.#pins = findParts('label-uses-pin', HTMLElement, desk);
     this.#scene = scene;
     this.#sizes = findParts('label-uses-option', HTMLInputElement, desk);
     this.#things = findParts('label-uses-thing', SVGRectElement, desk);
@@ -135,6 +137,9 @@ export class DeskZoom {
     const isFree = zoom.length > 0 && mark.length === 0;
     for (const size of this.#sizes) {
       size.checked = !isFree && size.dataset.mark === mark;
+    }
+    for (const pin of this.#pins) {
+      pin.toggleAttribute('data-near', pin.dataset.mark === mark);
     }
     for (const thing of this.#things) {
       thing.toggleAttribute('data-near', thing.dataset.thing === zoom);

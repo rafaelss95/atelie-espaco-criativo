@@ -26,6 +26,17 @@ test('the things of a desk are in alphabetical order', () => {
   }
 });
 
+test('the things of a desk are read in the picture in the order of their buttons', () => {
+  for (const category of [SchoolLabelCategory.KEYCHAIN, SchoolLabelCategory.STICKER]) {
+    const { labels, views } = labelUses[category];
+    const [, ...marks] = views.map(({ mark }) => mark);
+    const read = labels.toSorted(
+      (one, other) => distanceFromStart(one.place) - distanceFromStart(other.place),
+    );
+    expect([...new Set(read.map(({ mark }) => mark))]).toStrictEqual(marks);
+  }
+});
+
 test('a desk with sizes has a button for each size', () => {
   const sizeMarks = labelSizes.map(({ mark }) => mark);
   for (const category of [SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]) {
@@ -45,3 +56,8 @@ test('every button of a desk except the whole one has a word of its own in the a
     }
   }
 });
+
+function distanceFromStart(place: string): number {
+  const [left = 0, top = 0] = (place.match(/\d+/gu) ?? []).map(Number);
+  return left + top;
+}
