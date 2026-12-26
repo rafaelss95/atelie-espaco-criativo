@@ -3,6 +3,8 @@
 @custom-media --large-screen (width >= 80rem);
 @custom-media --low-wide (height < 36rem) and (orientation: landscape), (height < 36rem) and (width > 60rem);
 @custom-media --medium-screen (width < 80rem);
+@custom-media --mouse-with-room (hover: hover) and (width > 60rem) and (height >= 40rem);
+@custom-media --mouse-without-room (hover: none), (width <= 60rem), (height < 40rem);
 @custom-media --screen-20-to-45 (width > 20rem) and (width <= 45rem);
 @custom-media --screen-45-to-60 (width > 45rem) and (width <= 60rem);
 @custom-media --screen-45-to-80 (width > 45rem) and (width < 80rem);

@@ -50,7 +50,7 @@ const isOnPage = place === LabelGalleryPlace.PAGE;
   .label-gallery-hint[data-place='dialog'] {
     --hint-zoom-display: inline;
 
-    @media (hover: none) {
+    @media (--mouse-without-room) {
       display: none;
     }
   }
