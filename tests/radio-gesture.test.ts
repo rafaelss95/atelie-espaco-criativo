@@ -15,9 +15,9 @@ test('only the washable material gets water', async () => {
   ]);
 });
 
-test('an amount only pops', async () => {
+test('an amount sticks its stickers', async () => {
   await expect(gesturesOf('adesivo-de-vinil')).resolves.toStrictEqual([
-    [RadioGesture.POP, RadioGesture.POP],
+    [RadioGesture.STICK, RadioGesture.STICK],
   ]);
 });
 

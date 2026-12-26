@@ -8,6 +8,7 @@ export enum RadioGesture {
   POUR = 'pour',
   SKIP = 'skip',
   SLAM = 'slam',
+  STICK = 'stick',
 }
 
 const gestureByMark = new Map([
@@ -24,7 +25,7 @@ export function radioGesture(
     case SchoolLabelOptionKind.MATERIAL:
       return isWashable ? RadioGesture.POUR : RadioGesture.GLOSS;
     case SchoolLabelOptionKind.QUANTITY:
-      return RadioGesture.POP;
+      return RadioGesture.STICK;
     case SchoolLabelOptionKind.SIZE:
       return gestureByMark.get(mark) ?? RadioGesture.POP;
   }

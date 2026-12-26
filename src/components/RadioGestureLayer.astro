@@ -1,14 +1,21 @@
 ---
 import { RadioGesture } from '#source/radio-gesture';
 
-type Props = { gesture: RadioGesture };
+type Props = { gesture: RadioGesture; stickerCount?: number | undefined };
 
 const partsByGesture: Partial<Record<RadioGesture, ReadonlyArray<string>>> = {
   [RadioGesture.GLOSS]: ['gloss'],
   [RadioGesture.POUR]: ['water', 'drop-1', 'drop-2', 'drop-3', 'drop-4'],
+  [RadioGesture.STICK]: [
+    'sticker-1',
+    'sticker-2',
+    'sticker-3',
+    'sticker-4',
+    'sticker-5',
+  ],
 };
-const { gesture } = Astro.props;
-const parts = partsByGesture[gesture];
+const { gesture, stickerCount } = Astro.props;
+const parts = partsByGesture[gesture]?.slice(0, stickerCount);
 ---
 {parts != null && (
   <span aria-hidden="true" class="radio-gesture-layer">
@@ -73,6 +80,35 @@ const parts = partsByGesture[gesture];
     width: 320%;
   }
 
+  .radio-gesture-layer-part[data-layer='sticker-1'] {
+    left: 4%;
+    top: 10%;
+  }
+
+  .radio-gesture-layer-part[data-layer='sticker-2'] {
+    --sticker-delay: var(--duration-110);
+    left: 78%;
+    top: 10%;
+  }
+
+  .radio-gesture-layer-part[data-layer='sticker-3'] {
+    --sticker-delay: var(--duration-200);
+    left: 11%;
+    top: 50%;
+  }
+
+  .radio-gesture-layer-part[data-layer='sticker-4'] {
+    --sticker-delay: var(--duration-300);
+    left: 84%;
+    top: 50%;
+  }
+
+  .radio-gesture-layer-part[data-layer='sticker-5'] {
+    --sticker-delay: var(--duration-400);
+    left: 70%;
+    top: 53%;
+  }
+
   .radio-gesture-layer-part[data-layer='water'] {
     --part-motion: var(--radio-water-motion) var(--duration-550)
       cubic-bezier(0.35, 0.1, 0.5, 1);
@@ -96,6 +132,22 @@ const parts = partsByGesture[gesture];
     opacity: 0;
     top: 0;
     width: 0.5rem;
+  }
+
+  .radio-gesture-layer-part[data-layer^='sticker'] {
+    --part-motion: var(--radio-sticker-motion) var(--duration-950)
+      var(--sticker-delay, 0s) linear;
+    background-image: url('/src/assets/small-sticker.svg');
+    border-radius: 50%;
+    box-shadow: 0 0.0625rem 0.1875rem rgb(71 37 49 / 32%);
+    filter: var(--cutout-filter);
+    height: 1.75rem;
+    opacity: 0;
+    width: 1.75rem;
+
+    @media (--large-screen) {
+      display: none;
+    }
   }
 
   @keyframes radio-gesture-layer-drip {
@@ -128,6 +180,34 @@ const parts = partsByGesture[gesture];
   @keyframes radio-gesture-layer-pour {
     to {
       transform: translate(-3.75rem, -172%);
+    }
+  }
+
+  @keyframes radio-gesture-layer-stick {
+    0% {
+      animation-timing-function: ease-in;
+      opacity: 0;
+      transform: translateY(-0.625rem) rotate(-24deg) scale(1.7);
+    }
+
+    26% {
+      opacity: 1;
+      transform: scale(0.86);
+    }
+
+    38% {
+      transform: scale(1.06);
+    }
+
+    48%,
+    78% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(1);
     }
   }
 </style>

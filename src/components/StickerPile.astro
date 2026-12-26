@@ -83,6 +83,28 @@ const lines = labelNameLines(
   .sticker-pile-place {
     position: relative;
     width: var(--sticker-size, 2.75rem);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--sticker-pile-motion) var(--duration-450)
+        var(--sticker-delay, 0s) linear;
+      will-change: transform;
+    }
+  }
+
+  .sticker-pile-place:nth-child(2) {
+    --sticker-delay: var(--duration-110);
+  }
+
+  .sticker-pile-place:nth-child(3) {
+    --sticker-delay: var(--duration-200);
+  }
+
+  .sticker-pile-place:nth-child(4) {
+    --sticker-delay: var(--duration-300);
+  }
+
+  .sticker-pile-place:nth-child(5) {
+    --sticker-delay: var(--duration-400);
   }
 
   .sticker-pile-place:nth-child(even) {
@@ -111,5 +133,29 @@ const lines = labelNameLines(
 
   .sticker-pile[data-count='2'] .sticker-pile-place:nth-child(odd) {
     translate: 0.25rem -0.375rem;
+  }
+
+  @keyframes sticker-pile-stick {
+    0% {
+      animation-timing-function: ease-out;
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    36% {
+      animation-timing-function: ease-in;
+      transform: translateY(-0.5rem) rotate(-16deg) scale(1.2);
+    }
+
+    62% {
+      transform: translateY(0) rotate(0deg) scale(0.88);
+    }
+
+    82% {
+      transform: translateY(0) rotate(0deg) scale(1.06);
+    }
+
+    100% {
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
   }
 </style>

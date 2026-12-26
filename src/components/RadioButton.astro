@@ -149,6 +149,11 @@ const { gesture, look, ...input } = Astro.props;
     --radio-motion: radio-button-thud;
   }
 
+  .radio-button[data-live][data-gesture='stick']:has(:checked) {
+    --radio-sticker-motion: radio-gesture-layer-stick;
+    --sticker-pile-motion: sticker-pile-stick;
+  }
+
   .radio-button[data-look='fill'] {
     background-color: var(--radio-background, var(--color-surface));
     border: 0.125rem solid

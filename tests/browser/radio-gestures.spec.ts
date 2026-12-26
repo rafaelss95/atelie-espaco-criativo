@@ -2,10 +2,14 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { settle } from '#tests/browser/helpers/motion';
+import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
 const CHOSEN = 'matrix(1, 0, 0, 1, 0, 0)';
+const FEWEST_STICKERS = 2;
 const MARK = '[data-part="option-mark"]';
+const MOST_STICKERS = 5;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
+const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const gestures = [
   { from: '8 etiquetas', motion: 'option-content-skip', part: MARK, to: '40 etiquetas' },
   { from: '8 etiquetas', motion: 'option-content-jump', part: MARK, to: '20 etiquetas' },
@@ -36,6 +40,33 @@ for (const { from, motion, part, to } of gestures) {
       'transform',
       CHOSEN,
     );
+  });
+}
+
+for (const { motion, part, viewport } of [
+  { motion: 'sticker-pile-stick', part: '[data-part="sticker-place"]', viewport: desktopViewport },
+  { motion: 'radio-gesture-layer-stick', part: '[data-layer^="sticker"]', viewport: phoneViewport },
+]) {
+  test(`the stickers of an amount stick one by one at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(STICKER_PATH);
+    for (const count of [MOST_STICKERS, FEWEST_STICKERS]) {
+      const stickers = cardOf(page, `${String(count)} unidades`).locator(part);
+      await expect(stickers).toHaveCount(count);
+      await expect(stickers.first()).toHaveCSS('animation-name', 'none');
+      await cardOf(page, `${String(count)} unidades`).click();
+      await expect(stickers.last()).toHaveCSS('animation-name', motion);
+      const delays = await stickers.evaluateAll((parts) =>
+        parts.map((element) => {
+          const [glue] = element.getAnimations();
+          return glue?.effect?.getTiming().delay ?? 0;
+        }),
+      );
+      expect(delays).toStrictEqual(delays.toSorted((one, other) => one - other));
+      expect(new Set(delays).size).toBe(count);
+    }
   });
 }
 

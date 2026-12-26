@@ -57,7 +57,10 @@ const groups = label.options.map(({ choices, kind }) => ({
             value={option.value}
           >
             <OptionContent details={option.details}>
-              <RadioGestureLayer gesture={option.gesture} />
+              <RadioGestureLayer
+                gesture={option.gesture}
+                stickerCount={option.details.count}
+              />
             </OptionContent>
           </RadioButton>
         ))}
