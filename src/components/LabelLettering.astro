@@ -1,0 +1,99 @@
+---
+import type { ImageMetadata } from 'astro';
+import LetteringLayout from '#components/LetteringLayout.astro';
+import type { LetteredPhoto } from '#source/lettered-photo';
+
+type Props = {
+  idPrefix: string;
+  photo: LetteredPhoto;
+  picture: ImageMetadata;
+  portrait?: ImageMetadata | undefined;
+};
+
+const { idPrefix, photo, picture, portrait } = Astro.props;
+const { designs, portrait: portraitPlace, sheets } = photo;
+const { left: portraitLeft, top: portraitTop } = portraitPlace ?? {
+  left: 0,
+  top: 0,
+};
+const left = Math.min(0, portraitLeft);
+const top = Math.min(0, portraitTop);
+const right = Math.max(picture.width, portraitLeft + (portrait?.width ?? 0));
+const bottom = Math.max(picture.height, portraitTop + (portrait?.height ?? 0));
+const height = bottom - top;
+const width = right - left;
+const wholePaper = `M${String(left)} ${String(top)}H${String(right)}V${String(bottom)}H${String(left)}Z`;
+---
+<svg
+  class="label-lettering"
+  data-part="label-lettering"
+  data-private
+  viewBox={`${String(left)} ${String(top)} ${String(width)} ${String(height)}`}
+>
+  <defs>
+    {designs.map(({ arc, layouts, name, schoolClass }) => (
+      <g data-part="lettering-design" id={`${idPrefix}-${name}`}>
+        {arc != null && <path d={arc} fill="none" id={`${idPrefix}-arc`} />}
+        {layouts.length > 0 && (
+          <g data-field="name" data-part="lettering-field">
+            {layouts.map((lines) => (
+              <LetteringLayout
+                arcId={arc == null ? undefined : `${idPrefix}-arc`}
+                lines={lines}
+              />
+            ))}
+          </g>
+        )}
+        {schoolClass.length > 0 && (
+          <g data-field="class" data-part="lettering-field">
+            <LetteringLayout lines={schoolClass} />
+          </g>
+        )}
+      </g>
+    ))}
+    {sheets.map(({ covers, paper, rings = [] }, index) => (
+      <mask
+        height={height}
+        id={`${idPrefix}-sheet-${String(index)}`}
+        maskUnits="userSpaceOnUse"
+        width={width}
+        x={left}
+        y={top}
+      >
+        <path d={paper ?? wholePaper} fill="white" />
+        {covers != null && <path d={covers} fill="black" />}
+        {rings.map(
+          ({ left: centerLeft, radius, top: centerTop, width: ringWidth }) => (
+            <circle
+              cx={centerLeft}
+              cy={centerTop}
+              fill="none"
+              r={radius}
+              stroke="black"
+              stroke-width={ringWidth}
+            />
+          ),
+        )}
+      </mask>
+    ))}
+  </defs>
+  {sheets.map(({ places }, index) => (
+    <g mask={`url(#${idPrefix}-sheet-${String(index)})`}>
+      {places.map(({ design, matrix }) => (
+        <use
+          data-part="lettering-place"
+          href={`#${idPrefix}-${design}`}
+          transform={`matrix(${matrix})`}
+        />
+      ))}
+    </g>
+  ))}
+</svg>
+<style>
+  .label-lettering {
+    display: block;
+    height: 100%;
+    text-rendering: geometricprecision;
+    width: 100%;
+  }
+</style>

@@ -2,11 +2,9 @@ import type { Page } from '#scripts/state';
 import { currentDialog, nameDialogView } from '#scripts/dialog-history';
 import { findPart, findParts } from '#scripts/elements';
 import { LabelGallery } from '#scripts/label-gallery';
-import { isWrittenOnLabels } from '#scripts/order-words';
 import { startPhotoZoom } from '#scripts/photo-zoom';
 import { DIALOG_OPENING_EVENT } from '#source/dialog';
 
-const CHOSEN_SIZE_SELECTOR = 'input[data-mark]:checked';
 const stepByKey = new Map([
   ['ArrowLeft', -1],
   ['ArrowRight', 1],
@@ -18,7 +16,6 @@ export function startLabelGalleries({ signal }: Page): void {
   const pageGallery = pageRoot == null ? null : startGallery(pageRoot, signal);
   if (pageGallery != null) {
     pageGallery.showView('');
-    startNamePhoto(pageGallery, signal);
     startSizeChoice(pageGallery, signal);
   }
   for (const root of roots) {
@@ -73,23 +70,6 @@ function startGallery(
   gallery.start(signal);
   startPhotoZoom({ frame, track }, signal);
   return gallery;
-}
-
-function startNamePhoto(gallery: LabelGallery, signal: AbortSignal): void {
-  const form = findPart('label-form', HTMLFormElement);
-  const pass = ({ target }: Event): void => {
-    if (!isWrittenOnLabels(target) || gallery.view.length > 0) {
-      return;
-    }
-    form?.removeEventListener('input', pass);
-    const mark = form?.querySelector<HTMLInputElement>(CHOSEN_SIZE_SELECTOR)?.dataset.mark;
-    if (mark == null) {
-      gallery.step(1);
-    } else {
-      gallery.showMark(mark);
-    }
-  };
-  form?.addEventListener('input', pass, { signal });
 }
 
 function startSizeChoice(gallery: LabelGallery, signal: AbortSignal): void {

@@ -1,0 +1,64 @@
+---
+import type { LetteringLine } from '#source/lettered-photo';
+
+type Props = {
+  arcId?: string | undefined;
+  lines: ReadonlyArray<LetteringLine>;
+};
+
+const { arcId, lines } = Astro.props;
+---
+<g data-part="lettering-layout">
+  {lines.map(
+    ({
+      anchor,
+      fill,
+      font,
+      isUppercase = false,
+      left,
+      middle,
+      rise,
+      room,
+      size,
+      stroke,
+      strokeWidth,
+      transform,
+    }) => (
+      <text
+        class="lettering-layout-line"
+        data-middle={middle}
+        data-part="lettering-line"
+        data-rise={rise}
+        data-room={room}
+        data-size={size}
+        data-uppercase={isUppercase ? '' : undefined}
+        fill={fill}
+        font-family={`var(--font-label-${font})`}
+        font-size={size}
+        stroke={stroke}
+        stroke-width={
+          strokeWidth == null ? undefined : `${String(strokeWidth)}em`
+        }
+        text-anchor={anchor}
+        transform={transform}
+        x={left}
+        y={arcId == null ? middle : undefined}
+      >
+        {arcId != null && (
+          <textPath
+            data-part="lettering-curve"
+            href={`#${arcId}`}
+            startOffset="50%"
+          />
+        )}
+      </text>
+    ),
+  )}
+</g>
+<style>
+  .lettering-layout-line {
+    font-weight: 400;
+    paint-order: stroke;
+    stroke-linejoin: round;
+  }
+</style>

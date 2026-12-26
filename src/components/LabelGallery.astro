@@ -1,18 +1,18 @@
 ---
 import ChevronUpIcon from '#components/ChevronUpIcon.astro';
-import EnlargedLabelPicture from '#components/EnlargedLabelPicture.astro';
+import ItemPhoto from '#components/ItemPhoto.astro';
 import LabelBadge from '#components/LabelBadge.astro';
 import LabeledNotebookIcon from '#components/LabeledNotebookIcon.astro';
 import LabelUsePhoto from '#components/LabelUsePhoto.astro';
+import LetteredPicture from '#components/LetteredPicture.astro';
 import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
-import PortraitSource from '#components/PortraitSource.astro';
-import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import type { LabelPhoto } from '#source/label-photos';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy, labelPhotoCount } from '#source/copy';
 import { DialogRoute } from '#source/dialog';
 import { LabelGalleryPlace } from '#source/label-gallery-place';
+import { PhotoNames } from '#source/photo-names';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
 type Props = {
@@ -37,9 +37,6 @@ const arrows = [
 const isKit = label?.category === SchoolLabelCategory.KIT;
 const isOnPage = place === LabelGalleryPlace.PAGE;
 const isSheet = label?.category === SchoolLabelCategory.SHEET;
-const itemSizes = isKit
-  ? '(width > 60rem) 36rem, 130vw'
-  : '(width > 60rem) 36rem, 100vw';
 const hasSizes = isKit || isSheet;
 const marks = photos.flatMap(({ mark }) => (mark.length > 0 ? [mark] : []));
 const useSizes = isOnPage
@@ -85,20 +82,17 @@ const useSizes = isOnPage
                   use={use}
                 />
               )}
-              {use == null && label != null && isOnPage && (
-                <SchoolLabelPicture isFirst label={label} sizes={itemSizes}>
-                  {isKit && (
-                    <PortraitSource
-                      media="(width >= 80rem)"
-                      pictureName={label.pictureName}
-                      sizes="22rem"
-                      widths={[360, 540, 720]}
+              {use == null && label != null && (
+                <Fragment>
+                  <ItemPhoto label={label} place={place} />
+                  <LetteredPicture label={label} place={place}>
+                    <ItemPhoto
+                      label={label}
+                      names={PhotoNames.ERASED}
+                      place={place}
                     />
-                  )}
-                </SchoolLabelPicture>
-              )}
-              {use == null && label != null && !isOnPage && (
-                <EnlargedLabelPicture label={label} />
+                  </LetteredPicture>
+                </Fragment>
               )}
             </div>
             {use != null && isOnPage && (mark.length === 0 || hasSizes) && (

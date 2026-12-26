@@ -14,18 +14,36 @@ import {
   shownSlide,
   visitPhotos,
 } from '#tests/browser/helpers/label-gallery';
+import {
+  expectLetteredPicture,
+  expectLettersInPlace,
+  letteredPictureOf,
+  loadedLabelFonts,
+} from '#tests/browser/helpers/lettered-picture';
+import { settlePage } from '#tests/browser/helpers/motion';
 import { crowdedOrder, fillOrder } from '#tests/browser/helpers/order-fields';
 import {
   desktopViewport,
   laptopViewport,
   narrowPhoneViewport,
   phoneViewport,
+  tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
 const KIT_PATH = '/catalogo/kit-basico';
 const NARROWEST_SHARE = 3;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
 const THEME_WORD_COUNT = 3;
+const itemPaths = [
+  '/catalogo/adesivo-de-vinil',
+  SHEET_PATH,
+  '/catalogo/cartela-avulsa-mista',
+  '/catalogo/chaveiro',
+  KIT_PATH,
+  '/catalogo/kit-completo',
+  '/catalogo/kit-ideal',
+  '/catalogo/kit-maternal',
+];
 const items = [
   { labelCount: 8, path: '/catalogo/adesivo-de-vinil' },
   { labelCount: 18, path: SHEET_PATH },
@@ -33,6 +51,7 @@ const items = [
   { labelCount: 6, path: '/catalogo/chaveiro' },
   { labelCount: 18, path: KIT_PATH },
 ];
+const order = { name: 'Ana', schoolClass: '2º B' };
 
 for (const { labelCount, path } of items) {
   test(`every label in the photos of ${path} takes the order while it is written @safari`, async ({
@@ -52,72 +71,106 @@ for (const { labelCount, path } of items) {
   });
 }
 
-for (const { path, view } of [
-  { path: '/catalogo/adesivo-de-vinil', view: 'mesa' },
-  { path: SHEET_PATH, view: 'pequenas' },
-  { path: '/catalogo/cartela-avulsa-mista', view: 'mesa' },
-  { path: '/catalogo/chaveiro', view: 'mesa' },
-  { path: KIT_PATH, view: 'mesa' },
-]) {
-  test(`writing brings a photo of ${path} with the words, only once @safari`, async ({ page }) => {
+for (const path of itemPaths) {
+  test(`the first photo of ${path} takes the order while it is written @safari`, async ({
+    page,
+  }) => {
     await page.goto(path);
     const gallery = pageGallery(page);
-    const input = page.locator('[name="person-name"]');
+    const name = page.locator('[name="person-name"]');
+    await expect(letteredPictureOf(gallery)).toBeHidden();
+    await name.pressSequentially('Ana');
+    await expect(name).toBeFocused();
     await expectPhoto(gallery, '');
-    await input.pressSequentially('A');
-    await expectPhoto(gallery, view);
-    await expect(input).toBeFocused();
-    await expectWrittenPhoto(gallery, 'ATurma');
-    await choicesOf(gallery).first().click();
+    await expectLetteredPicture(gallery, { name: 'Ana', schoolClass: 'Turma' });
+    await page.locator('[name="person-class"]').pressSequentially('2º B');
     await expectPhoto(gallery, '');
-    await input.pressSequentially('B');
-    await expectPhoto(gallery, '');
+    await expectLetteredPicture(gallery, order);
+    await expectLetteredPicture(await openPhoto(page), order);
   });
 }
 
 for (const viewport of [desktopViewport, laptopViewport, phoneViewport]) {
-  test(`writing the class brings a photo with the words at ${String(viewport.width)} pixels @no-tablet`, async ({
+  test(`the class alone shows in the first photo at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
+    await page.locator('[name="person-class"]').pressSequentially('A');
     const gallery = pageGallery(page);
     await expectPhoto(gallery, '');
-    await page.locator('[name="person-class"]').pressSequentially('A');
-    await expectPhoto(gallery, 'mesa');
-    await expectWrittenPhoto(gallery, 'NomeA');
+    await expectLetteredPicture(gallery, { name: 'Nome', schoolClass: 'A' });
   });
 }
 
-test('writing brings the photo of the size chosen in the order', async ({ page }) => {
+test('the first photo goes back to its own names when the order loses its words', async ({
+  page,
+}) => {
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  await fillOrder(page, order);
+  await expectLetteredPicture(gallery, order);
+  await fillOrder(page, { name: '', schoolClass: '' });
+  await expect(letteredPictureOf(gallery)).not.toHaveAttribute('data-shown');
+  await expect(letteredPictureOf(gallery)).toHaveCSS('opacity', '0');
+});
+
+test('the photo with no names and the letters of the labels wait for the writing', async ({
+  page,
+}) => {
+  const files: string[] = [];
+  await page.goto(KIT_PATH);
+  await settlePage(page);
+  page.on('request', (request) => {
+    files.push(request.resourceType());
+  });
+  await expect(letteredPictureOf(pageGallery(page))).toBeHidden();
+  expect(await loadedLabelFonts(page)).toStrictEqual([]);
+  await page.locator('[name="person-name"]').focus();
+  await expect.poll(() => files).toContain('image');
+  await expect.poll(() => files).toContain('font');
+  await expect.poll(() => loadedLabelFonts(page)).not.toStrictEqual([]);
+  await expect(letteredPictureOf(pageGallery(page))).not.toHaveAttribute('data-shown');
+});
+
+test('writing leaves the photo that the visitor chose', async ({ page }) => {
   await page.goto(SHEET_PATH);
   const gallery = pageGallery(page);
   await page.getByRole('radio', { name: /^G /u }).check();
   await expectPhoto(gallery, 'grandes');
+  await page.locator('[name="person-name"]').pressSequentially('A');
+  await expectPhoto(gallery, 'grandes');
   await choicesOf(gallery).first().click();
   await expectPhoto(gallery, '');
-  await page.locator('[name="person-name"]').pressSequentially('A');
-  await expectPhoto(gallery, 'grandes');
-  await expectWrittenPhoto(gallery, 'ATurma');
+  await expectLetteredPicture(gallery, { name: 'A', schoolClass: 'Turma' });
 });
 
-test('writing leaves the photo that the visitor chose @no-tablet', async ({ page }) => {
-  await page.setViewportSize(desktopViewport);
-  await page.goto(KIT_PATH);
-  const gallery = pageGallery(page);
-  await choicesOf(gallery).last().click();
-  await expectPhoto(gallery, 'grandes');
-  await page.locator('[name="person-name"]').pressSequentially('A');
-  await expectPhoto(gallery, 'grandes');
-});
-
-test('words that no label shows leave the photo of the item @no-tablet', async ({ page }) => {
+test('words that no label shows leave the photo of the item as it is @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(KIT_PATH);
   await page.locator('[name="label-theme"]').pressSequentially('A');
   await page.locator('[name="person-notes"]').pressSequentially('A');
   await expectPhoto(pageGallery(page), '');
+  await expect(letteredPictureOf(pageGallery(page))).toBeHidden();
 });
+
+for (const viewport of [desktopViewport, phoneViewport, tabletViewport]) {
+  for (const path of itemPaths) {
+    test(`the letters stay on the labels of ${path} at ${String(viewport.width)} pixels @no-tablet`, async ({
+      page,
+    }) => {
+      const gallery = await openGalleryWithoutMotion(page, path, viewport);
+      await fillOrder(page, order);
+      await expectLetteredPicture(gallery, order);
+      await expectLettersInPlace(gallery);
+      const enlarged = await openPhoto(page);
+      await expectLetteredPicture(enlarged, order);
+      await expectLettersInPlace(enlarged);
+    });
+  }
+}
 
 test('an enlarged use asks for the name until the order has it, then says that the art is an example', async ({
   page,
@@ -195,9 +248,4 @@ async function expectNarrowNames(gallery: Locator): Promise<void> {
   for (const { width } of await boxesOf(slide.locator('[data-part="label-use-name"]'))) {
     expect(width).toBeLessThan(photoWidth / NARROWEST_SHARE);
   }
-}
-
-async function expectWrittenPhoto(gallery: Locator, text: string): Promise<void> {
-  const label = shownSlide(gallery).locator('[data-part="label-use-name"]').first();
-  await expect(label).toHaveText(text);
 }

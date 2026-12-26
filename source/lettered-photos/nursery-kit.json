@@ -1,0 +1,389 @@
+{
+  "designs": [
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 45,
+            "middle": -1,
+            "rise": 0.38,
+            "room": 78,
+            "size": 44.8,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.067
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 45,
+            "middle": -4,
+            "rise": 0.38,
+            "room": 78,
+            "size": 39.53,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.076
+          },
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 54,
+            "middle": 21.5,
+            "rise": 0.38,
+            "room": 64,
+            "size": 17.13,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.105
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 45,
+            "middle": -3.5,
+            "rise": 0.38,
+            "room": 78,
+            "size": 22.4,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.089
+          },
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 50,
+            "middle": 17.5,
+            "rise": 0.38,
+            "room": 72,
+            "size": 22.4,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.089
+          }
+        ]
+      ],
+      "name": "dinosaur",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#101012",
+          "font": "playpen-sans",
+          "left": 66.59,
+          "middle": 38.9,
+          "rise": 0.391,
+          "room": 81.82,
+          "size": 16.88,
+          "transform": "scale(0.88 1) skewX(-6)"
+        }
+      ]
+    },
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 108,
+            "middle": -16,
+            "rise": 0.38,
+            "room": 217,
+            "size": 42.16,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.071
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 108,
+            "middle": -23.25,
+            "rise": 0.38,
+            "room": 212,
+            "size": 19.1,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.094
+          },
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 90,
+            "middle": -4.25,
+            "rise": 0.38,
+            "room": 176,
+            "size": 19.1,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.094
+          }
+        ]
+      ],
+      "name": "strip",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#101012",
+          "font": "playpen-sans",
+          "left": 164.01,
+          "middle": 14.35,
+          "rise": 0.391,
+          "room": 90.91,
+          "size": 18.29,
+          "transform": "scale(0.88 1) skewX(-6)"
+        }
+      ]
+    },
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 38,
+            "middle": 4,
+            "rise": 0.38,
+            "room": 66,
+            "size": 42.16,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.071
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 38,
+            "middle": 2.5,
+            "rise": 0.38,
+            "room": 66,
+            "size": 38.21,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.079
+          },
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 45,
+            "middle": 28.5,
+            "rise": 0.38,
+            "room": 54,
+            "size": 17.13,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.105
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 38,
+            "middle": 5,
+            "rise": 0.38,
+            "room": 66,
+            "size": 21.08,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.095
+          },
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 42,
+            "middle": 26,
+            "rise": 0.38,
+            "room": 60,
+            "size": 21.08,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.095
+          }
+        ]
+      ],
+      "name": "keychain",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#101012",
+          "font": "playpen-sans",
+          "left": 47.47,
+          "middle": 51.62,
+          "rise": 0.391,
+          "room": 72.73,
+          "size": 17.58,
+          "transform": "scale(0.88 1) skewX(-6)"
+        }
+      ]
+    },
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 34,
+            "middle": -15,
+            "rise": 0.38,
+            "room": 90,
+            "size": 50.07,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.06
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 34,
+            "middle": -23,
+            "rise": 0.38,
+            "room": 88,
+            "size": 34.26,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.076
+          },
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 34,
+            "middle": 2,
+            "rise": 0.38,
+            "room": 84,
+            "size": 18.45,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.098
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 34,
+            "middle": -22,
+            "rise": 0.38,
+            "room": 88,
+            "size": 21.08,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.095
+          },
+          {
+            "anchor": "middle",
+            "fill": "#acce18",
+            "font": "delicious-handrawn",
+            "isUppercase": true,
+            "left": 34,
+            "middle": 0,
+            "rise": 0.38,
+            "room": 84,
+            "size": 21.08,
+            "stroke": "#1c2c0a",
+            "strokeWidth": 0.095
+          }
+        ]
+      ],
+      "name": "round",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#101012",
+          "font": "playpen-sans",
+          "left": 48.08,
+          "middle": 25.02,
+          "rise": 0.391,
+          "room": 88.64,
+          "size": 20.4,
+          "transform": "rotate(-6 40 25.02) scale(0.88 1) skewX(-6)"
+        }
+      ]
+    }
+  ],
+  "portrait": { "left": 0, "top": -306 },
+  "sheets": [
+    {
+      "covers": "M447.7 275.4L464.6 276.7L509 306.2L525.8 300.7L549.1 346.3L610.3 371.7L611.6 405.5L525.8 544.9L500.5 549.9L350.6 458.3L345.5 426.6ZM522.9 327.3L568.1 269.5L600.6 295.7L549.1 348.5L530.1 347.2Z",
+      "places": [
+        { "design": "dinosaur", "matrix": "0.857 0.515 -0.515 0.857 270.32 380.13" },
+        { "design": "dinosaur", "matrix": "0.851 0.535 -0.535 0.851 117.121 68.806" },
+        { "design": "dinosaur", "matrix": "0.827 0.552 -0.552 0.827 361.915 228.372" },
+        { "design": "dinosaur", "matrix": "0.857 0.567 -0.567 0.857 16.379 222.562" },
+        { "design": "dinosaur", "matrix": "0.856 0.533 -0.533 0.856 171.196 536.908" },
+        { "design": "dinosaur", "matrix": "0.881 0.522 -0.522 0.881 71.858 701.051" },
+        { "design": "dinosaur", "matrix": "0.871 0.503 -0.503 0.871 -20.261 865.246" }
+      ]
+    },
+    {
+      "covers": "M447.7 275.4L464.6 276.7L509 306.2L525.8 300.7L549.1 346.3L610.3 371.7L611.6 405.5L525.8 544.9L500.5 549.9L350.6 458.3L345.5 426.6ZM522.9 327.3L568.1 269.5L600.6 295.7L549.1 348.5L530.1 347.2Z",
+      "paper": "M262 -310L560 -290L700 -205L740 -195L740 627L648 648L625 560L607 530L581 467L607 412L640 330L655 292L600 240L515 182L250 0Z",
+      "places": [
+        { "design": "strip", "matrix": "0.944 0.331 -0.331 0.944 544.856 122.487" },
+        { "design": "strip", "matrix": "0.948 0.35 -0.35 0.948 601.608 -43.044" },
+        { "design": "strip", "matrix": "0.94 0.336 -0.336 0.94 573.559 40.758" },
+        { "design": "strip", "matrix": "0.944 0.331 -0.331 0.944 515.888 204.972" },
+        { "design": "strip", "matrix": "0.944 0.331 -0.331 0.944 486.92 287.458" },
+        { "design": "strip", "matrix": "0.944 0.331 -0.331 0.944 457.952 369.943" },
+        { "design": "strip", "matrix": "0.944 0.331 -0.331 0.944 428.984 452.429" },
+        { "design": "strip", "matrix": "0.949 0.338 -0.338 0.949 255.569 19.188" },
+        { "design": "strip", "matrix": "0.893 0.293 -0.293 0.893 719.064 544.249" },
+        { "design": "strip", "matrix": "0.945 0.351 -0.351 0.945 692.177 624.413" },
+        { "design": "strip", "matrix": "0.94 0.324 -0.324 0.94 630.577 -117.329" },
+        { "design": "strip", "matrix": "0.957 0.346 -0.346 0.957 343.522 -221.957" },
+        { "design": "strip", "matrix": "0.952 0.328 -0.328 0.952 313.766 -141.657" },
+        { "design": "strip", "matrix": "0.959 0.325 -0.325 0.959 282.287 -61.649" }
+      ],
+      "rings": [{ "left": 599.76, "radius": 33.37, "top": 255.53, "width": 66.73 }]
+    },
+    { "places": [{ "design": "keychain", "matrix": "0.829 0.559 -0.559 0.829 502.619 405.474" }] },
+    {
+      "covers": "M447.7 275.4L464.6 276.7L509 306.2L525.8 300.7L549.1 346.3L610.3 371.7L611.6 405.5L525.8 544.9L500.5 549.9L350.6 458.3L345.5 426.6ZM522.9 327.3L568.1 269.5L600.6 295.7L549.1 348.5L530.1 347.2Z",
+      "paper": "M640 330L420 706L592 657L612 560Z",
+      "places": [{ "design": "dinosaur", "matrix": "0.384 0.898 -0.898 0.384 500.932 641.023" }]
+    },
+    {
+      "paper": "M330 732L418 707.5L592 658L650 644L738 627L738 980L292 980L245 765Z",
+      "places": [
+        { "design": "round", "matrix": "0.259 0.966 -0.966 0.259 680.014 675.79" },
+        { "design": "round", "matrix": "0.295 0.915 -0.915 0.295 431.896 733.863" }
+      ]
+    },
+    {
+      "paper": "M-5 -310L250 -310L222 -240L98 -103L-5 -160Z",
+      "places": [{ "design": "dinosaur", "matrix": "1.345 1.812 -1.812 1.345 21.684 -325.685" }]
+    },
+    {
+      "paper": "M615 -310L740 -310L740 -190L693 -212Z",
+      "places": [{ "design": "dinosaur", "matrix": "1.222 1.456 -1.456 1.222 753.6 -366" }]
+    }
+  ]
+}

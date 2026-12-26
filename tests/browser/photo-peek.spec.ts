@@ -9,6 +9,7 @@ import {
   openPhoto,
   pageGallery,
 } from '#tests/browser/helpers/label-gallery';
+import { expectLetteredPicture } from '#tests/browser/helpers/lettered-picture';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { desktopViewport } from '#tests/browser/helpers/viewports';
 
@@ -17,6 +18,7 @@ const KIT_PATH = '/catalogo/kit-basico';
 const MEDIUM_COUNT = labelPhotoCount(kitViews.indexOf('medias'), kitViews.length);
 const PAUSE_IN_MILLISECONDS = 1000;
 const SCROLL_IN_PIXELS = 100;
+const SHEET_PATH = '/catalogo/cartela-avulsa';
 const SMALL_COUNT = labelPhotoCount(kitViews.indexOf('pequenas'), kitViews.length);
 
 test.use({ viewport: desktopViewport });
@@ -91,7 +93,19 @@ test('the line of the thumbnail under the mouse has not the color of the chosen 
   expect(await lineOf(thumbnail)).not.toBe(await lineOf(choicesOf(gallery).first()));
 });
 
-test('writing passes the photo of the item with the mouse on another thumbnail @mouse', async ({
+test('a size chosen by the keyboard passes the photo with the mouse on another thumbnail @mouse', async ({
+  page,
+}) => {
+  await page.goto(SHEET_PATH);
+  const gallery = pageGallery(page);
+  await page.locator('[name="label-size"]').first().focus();
+  await choicesOf(gallery).last().hover();
+  await expectPhoto(gallery, 'grandes');
+  await page.keyboard.press('ArrowRight');
+  await expectPhoto(gallery, 'medias');
+});
+
+test('writing leaves the photo under the mouse, and the first one has the words when it leaves @mouse', async ({
   page,
 }) => {
   await page.goto(KIT_PATH);
@@ -100,7 +114,10 @@ test('writing passes the photo of the item with the mouse on another thumbnail @
   await choicesOf(gallery).last().hover();
   await expectPhoto(gallery, 'grandes');
   await page.keyboard.type('A');
-  await expectPhoto(gallery, 'mesa');
+  await expectPhoto(gallery, 'grandes');
+  await page.mouse.move(0, 0);
+  await expectPhoto(gallery, '');
+  await expectLetteredPicture(gallery, { name: 'A', schoolClass: 'Turma' });
 });
 
 test('a still mouse shows no other photo when a thumbnail scrolls under it @mouse', async ({

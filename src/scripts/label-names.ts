@@ -13,6 +13,16 @@ export function labelText({ sampleClass = '', sampleName = '' }: DOMStringMap): 
   };
 }
 
+export function widthMeter(name: Element): WidthOf {
+  const { fontFamily, fontWeight } = getComputedStyle(name);
+  const context = document.createElement('canvas').getContext('2d');
+  if (context == null) {
+    return ({ length }) => length;
+  }
+  context.font = `${fontWeight} ${String(MEASURED_SIZE_IN_PIXELS)}px ${fontFamily}`;
+  return (text) => context.measureText(text).width / MEASURED_SIZE_IN_PIXELS;
+}
+
 export function writeNames(names: ReadonlyArray<SVGGElement>, text: LabelText): void {
   const [first] = names;
   if (first == null) {
@@ -37,14 +47,4 @@ function lineElement({ baseline, left, size, text }: LabelLine): SVGTextElement 
   element.setAttribute('y', String(baseline));
   element.textContent = text;
   return element;
-}
-
-function widthMeter(name: Element): WidthOf {
-  const { fontFamily, fontWeight } = getComputedStyle(name);
-  const context = document.createElement('canvas').getContext('2d');
-  if (context == null) {
-    return ({ length }) => length;
-  }
-  context.font = `${fontWeight} ${String(MEASURED_SIZE_IN_PIXELS)}px ${fontFamily}`;
-  return (text) => context.measureText(text).width / MEASURED_SIZE_IN_PIXELS;
 }

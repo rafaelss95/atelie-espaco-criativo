@@ -24,7 +24,7 @@ A visitor selects in two ways. `RadioGroup` holds the `RadioButton` of each opti
 
 ## Style sheets
 
-Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. Their licenses are in `docs/font-licenses`.
+Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. The labels in the photos of the items have letters of their own, listed in `source/label-font.ts`, and nothing else uses them. The licenses are in `docs/font-licenses`.
 
 A value that repeats is a token in `src/styles/tokens.css`. A look that components share, such as the letters of a title or a bubble, is a class in `src/styles/shared.css`, and the component keeps only what is its own. A shared keyframe lives in `src/styles/motion.css`.
 
@@ -66,7 +66,11 @@ A touch on a photo of the page opens it larger, in a dialog that passes the same
 
 A corner of the photo on the page tells its number, on every screen. A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the chosen photo comes back when the mouse leaves. Only a click chooses. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
 
-The photo of an item has names of its own, so the first letter of the name or of the class passes it to a photo that shows the words, on every screen. An item with a choice of size brings the photo of the chosen size, and any other item brings the desk. It happens once, and a photo that the visitor chose stays.
+The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog, and an empty field shows its own word. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children and the name of a school stay as they are.
+
+A copy of each first photo has its names erased, in `src/assets/school-labels/blank`, with the upright photo of a kit in `blank-portrait`. The file of the picture in `source/lettered-photos` holds the designs of its labels, the place of each label, and the outline of each sheet with what covers it, all in the pixels of the photo. A new first photo needs its erased copy, its file, and its size in the styles of `LetteredPicture`.
+
+The erased copy and the letters load only when a visitor reaches the name or the class, and the first photo stays until both arrive. A long name takes the lines that keep it larger, and shrinks before it leaves its room.
 
 The photos of every item follow one pattern. The text of a photo has a name and what it shows. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every item has as many things as sizes.
 

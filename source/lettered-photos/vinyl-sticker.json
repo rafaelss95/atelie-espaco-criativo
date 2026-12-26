@@ -1,0 +1,68 @@
+{
+  "designs": [
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "font": "sour-gummy",
+            "left": 0,
+            "middle": -51.06,
+            "rise": 0.325,
+            "room": 453.66,
+            "size": 157.35,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.025,
+            "transform": "scale(0.82 1)"
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "font": "sour-gummy",
+            "left": 0,
+            "middle": -92.91,
+            "rise": 0.325,
+            "room": 446.34,
+            "size": 82.93,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.048,
+            "transform": "scale(0.82 1)"
+          },
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "font": "sour-gummy",
+            "left": 0,
+            "middle": -20.91,
+            "rise": 0.325,
+            "room": 453.66,
+            "size": 82.93,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.048,
+            "transform": "scale(0.82 1)"
+          }
+        ]
+      ],
+      "name": "sticker",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#4a260e",
+          "font": "sour-gummy",
+          "left": 0,
+          "middle": 51.02,
+          "rise": 0.325,
+          "room": 402.44,
+          "size": 89.31,
+          "stroke": "#fae2cd",
+          "strokeWidth": 0.045,
+          "transform": "scale(0.82 1)"
+        }
+      ]
+    }
+  ],
+  "sheets": [{ "places": [{ "design": "sticker", "matrix": "1 -0.024 0.024 1 598 607" }] }]
+}

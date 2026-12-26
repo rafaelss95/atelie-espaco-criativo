@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
+import { LabelFont, labelFontFiles, labelFontVariable } from '#source/label-font';
 import { answerWithLocalApi } from '#source/local-api';
 import { shop } from '#source/shop';
 
@@ -15,38 +16,30 @@ const SCREENS = readFileSync(new URL('src/styles/screens.css', import.meta.url),
 export default defineConfig({
   build: { format: 'file', inlineStylesheets: 'always' },
   fonts: [
-    {
+    shopFont({
       cssVariable: '--font-display',
       fallbacks: ['Arial Rounded MT Bold', 'Trebuchet MS', 'sans-serif'],
+      file: 'src/assets/fonts/dynapuff.woff2',
       name: 'DynaPuff',
-      options: {
-        variants: [
-          {
-            display: 'block',
-            src: [new URL('src/assets/fonts/dynapuff.woff2', import.meta.url)],
-            style: 'normal',
-            weight: 600,
-          },
-        ],
-      },
-      provider: fontProviders.local(),
-    },
-    {
+      weight: 600,
+    }),
+    shopFont({
       cssVariable: '--font-text',
       fallbacks: ['Trebuchet MS', 'sans-serif'],
+      file: 'src/assets/fonts/nunito.woff2',
       name: 'Nunito',
-      options: {
-        variants: [
-          {
-            display: 'block',
-            src: [new URL('src/assets/fonts/nunito.woff2', import.meta.url)],
-            style: 'normal',
-            weight: '200 1000',
-          },
-        ],
-      },
-      provider: fontProviders.local(),
-    },
+      weight: '200 1000',
+    }),
+    ...Object.values(LabelFont).map((font) =>
+      shopFont({
+        cssVariable: labelFontVariable(font),
+        fallbacks: ['sans-serif'],
+        file: labelFontFiles[font],
+        hasFallbackSizes: false,
+        name: font,
+        weight: 400,
+      }),
+    ),
   ],
   scopedStyleStrategy: 'class',
   site: shop.website,
@@ -71,3 +64,44 @@ export default defineConfig({
     server: { proxy: localAnswers },
   },
 });
+
+function shopFont({
+  cssVariable,
+  fallbacks,
+  file,
+  hasFallbackSizes = true,
+  name,
+  weight,
+}: ShopFont): ShopFontFamily {
+  const src = new URL(file, import.meta.url);
+  return {
+    cssVariable,
+    fallbacks,
+    name,
+    optimizedFallbacks: hasFallbackSizes,
+    options: { variants: [{ display: 'block', src: [src], style: 'normal', weight }] },
+    provider: fontProviders.local(),
+  };
+}
+
+type ShopFont = {
+  cssVariable: `--${string}`;
+  fallbacks: string[];
+  file: string;
+  hasFallbackSizes?: boolean;
+  name: string;
+  weight: number | string;
+};
+
+type ShopFontFamily = {
+  cssVariable: `--${string}`;
+  fallbacks: string[];
+  name: string;
+  optimizedFallbacks: boolean;
+  options: ShopFontOptions;
+  provider: ReturnType<typeof fontProviders.local>;
+};
+
+type ShopFontOptions = { variants: [ShopFontVariant] };
+
+type ShopFontVariant = { display: 'block'; src: [URL]; style: 'normal'; weight: number | string };
