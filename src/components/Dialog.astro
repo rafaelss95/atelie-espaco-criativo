@@ -19,6 +19,7 @@ const titleId = `${route}-title`;
       <h2 class="dialog-title title" id={titleId}>
         {title}
       </h2>
+      <slot name="beside-title" />
       <CloseButton />
     </div>
     <slot />
@@ -53,9 +54,9 @@ const titleId = `${route}-title`;
 
   .dialog-head {
     align-items: center;
-    display: flex;
+    display: grid;
     gap: var(--space-12);
-    justify-content: space-between;
+    grid-template-columns: var(--dialog-head-columns, minmax(0, 1fr) auto);
     padding: var(--dialog-head-padding, 0);
   }
 

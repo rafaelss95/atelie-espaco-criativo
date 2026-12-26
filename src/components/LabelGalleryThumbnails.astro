@@ -84,13 +84,6 @@ const { label, photos } = Astro.props;
     }
   }
 
-  .label-gallery-thumbnails-button:hover:not([aria-current]) {
-    @media (hover: hover) {
-      --thumbnail-color: var(--color-border-accent-soft);
-      --thumbnail-line: 0.125rem;
-    }
-  }
-
   .label-gallery-thumbnails-button[aria-current] {
     --thumbnail-color: var(--color-accent);
     --thumbnail-line: 0.15625rem;

@@ -60,7 +60,7 @@ test('writes the extra into the pages and the order', () => {
 
 test('counts the photos of an item from one and names the use of each', () => {
   expect(labelPhotoCount(0, SEVERAL)).toBe('1/5');
-  expect(labelPhotoTitle('Coalas', 'Na frente')).toBe('Coalas: Na frente');
+  expect(labelPhotoTitle('X', '1x2 cm')).toBe('X, 1x2 cm');
 });
 
 test('tells that the art on a photo of a use is an example', () => {

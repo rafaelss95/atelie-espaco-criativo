@@ -64,13 +64,15 @@ Every photo of a use has wood to spare around its things, because its frame chan
 
 A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order brings the photo of that size to the page.
 
+A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the photo stays when the mouse leaves. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
+
 On a wide screen, where the fields stand beside the photo, the first letter of the name or of the class passes the photo of the item to the desk, which shows the words. It happens once, and a photo that the visitor chose stays. On a narrower screen the photo is out of sight, so it stays too.
 
 The photos of every item follow one pattern. The text of a photo has a name and what it shows. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every item has as many things as sizes.
 
 The text of a photo starts with a ball, and the same ball stands on its things in the photo of the desk, where a touch on it brings its photo. `LabelBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The whole desk comes first. After it the things follow the alphabet, and the sizes go from the small one to the large one. The desk shows the things in that same order, from left to right and from top to bottom.
 
-The dialog keeps one height with any order and in every photo, and never scrolls, with one text at a time below the photo. The same thumbnails of the page stand at its foot.
+The dialog keeps one height with any order and in every photo, and never scrolls. What each photo shows stands in its head, on the right of the title, as the material does at the top of the page. At its foot stand the same thumbnails of the page, and below them the note that the photo is an example.
 
 A frame keeps its place while its photo loads. `PictureLoading` writes on a label until then. The page asks first for the photo on the screen, and for most of the others only when the visitor starts to pass them.
 

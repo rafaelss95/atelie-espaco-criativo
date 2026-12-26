@@ -101,7 +101,7 @@ const sizeUses = [
       picture,
       pictureAlt,
       things,
-      title: labelPhotoTitle(measure, things),
+      title: labelPhotoTitle(mark, measure),
       view,
     };
   }),

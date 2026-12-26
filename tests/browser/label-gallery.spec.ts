@@ -159,9 +159,9 @@ test('every thumbnail says the use that it shows', async ({ page }) => {
   const names = [
     'Kit Básico',
     copy.text.labelPhotoDesk,
-    labelPhotoTitle('2x5 cm', copy.text.labelSizeSmallThings),
-    labelPhotoTitle('3x5 cm', copy.text.labelSizeMediumThings),
-    labelPhotoTitle('6x8 cm', copy.text.labelSizeLargeThings),
+    labelPhotoTitle('P', '2x5 cm'),
+    labelPhotoTitle('M', '3x5 cm'),
+    labelPhotoTitle('G', '6x8 cm'),
   ];
   const choices = choicesOf(pageGallery(page));
   for (const [index, name] of names.entries()) {

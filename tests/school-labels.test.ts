@@ -124,6 +124,6 @@ test('every label tells its material and what it is for', async () => {
     'kit-basico': ['Papel fotográfico gloss', 'Ideal para itens não laváveis'],
     'kit-completo': ['Papel fotográfico gloss', 'Ideal para itens não laváveis'],
     'kit-ideal': ['Papel fotográfico gloss', 'Ideal para itens não laváveis'],
-    'kit-maternal': ['Todo em vinil lavável', 'Ideal para itens laváveis'],
+    'kit-maternal': ['Vinil lavável', 'Ideal para itens laváveis'],
   });
 });

@@ -23,8 +23,16 @@ type Props = {
 
 const { label, photos, place } = Astro.props;
 const arrows = [
-  { step: -1, title: copy.text.labelPhotoPrevious },
-  { step: 1, title: copy.text.labelPhotoNext },
+  {
+    step: -1,
+    title: copy.text.labelPhotoPrevious,
+    tooltip: copy.text.labelPhotoPreviousTooltip,
+  },
+  {
+    step: 1,
+    title: copy.text.labelPhotoNext,
+    tooltip: copy.text.labelPhotoNextTooltip,
+  },
 ];
 const isKit = label?.category === SchoolLabelCategory.KIT;
 const isOnPage = place === LabelGalleryPlace.PAGE;
@@ -108,13 +116,13 @@ const useSizes = isOnPage
       ))}
     </div>
   </div>
-  {arrows.map(({ step, title }) => (
+  {arrows.map(({ step, title, tooltip }) => (
     <button
       aria-label={title}
       class="label-gallery-arrow round-button"
       data-part="gallery-arrow"
       data-step={step}
-      data-tooltip={title}
+      data-tooltip={tooltip}
       type="button"
     >
       <ChevronUpIcon />

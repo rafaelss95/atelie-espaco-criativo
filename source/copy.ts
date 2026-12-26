@@ -35,7 +35,7 @@ export const copy = {
     aboutUsStorySignature: 'Com amor, Milene',
     aboutUsStoryWelcome:
       'Sou designer de personalizados e apaixonada por criar detalhes que encantam, emocionam e deixam a volta às aulas ainda mais especial. Sejam muito bem-vindos ao meu mundo encantado de etiquetas personalizadas!',
-    artApprovalNote: 'Você aprova a arte antes da produção.',
+    artApprovalNote: 'Fazemos em todos os temas, e você aprova a arte antes da produção.',
     backToTopAriaLabel: 'Voltar ao topo',
     backToTopLabel: 'Topo',
     childNameLabel: 'Nome',
@@ -97,7 +97,7 @@ export const copy = {
     labelCardPaper: 'Papel, não molhar',
     labelCardVinyl: 'Vinil, pode molhar',
     labelFactGift:
-      'Na compra de um kit, você ganha um chaveirinho personalizado, ideal para etiquetar a mochila ou estojo da criança.',
+      'Na compra de um kit, você ganha um chaveiro personalizado, ideal para etiquetar a mochila ou estojo da criança.',
     labelFactMaterial: 'Vinil pode molhar.\nPapel fotográfico, não.',
     labelFactOneName: 'Cada kit leva um nome\ne um tema.',
     labelFactPersonalized: 'Adesivos com nome,\nsobrenome e turma.',
@@ -111,10 +111,12 @@ export const copy = {
     labelPhotoHintClick: 'Clique para ampliar.',
     labelPhotoHintMouse: 'Passe o mouse e veja de pertinho.',
     labelPhotoHintTouch: 'Toque na foto e veja de pertinho.',
-    labelPhotoNamesAbove: 'O nome e a turma aparecem nas próximas fotos, acima.',
-    labelPhotoNamesBeside: 'O nome e a turma aparecem nas próximas fotos, ao lado.',
+    labelPhotoNamesAbove: 'O nome e a turma aparecem nas fotos acima, de forma ilustrativa.',
+    labelPhotoNamesBeside: 'O nome e a turma aparecem nas fotos ao lado, de forma ilustrativa.',
     labelPhotoNext: 'Próxima foto',
+    labelPhotoNextTooltip: 'Próxima',
     labelPhotoPrevious: 'Foto anterior',
+    labelPhotoPreviousTooltip: 'Anterior',
     labelPhotosLabel: 'Fotos',
     labelSheetsChip: 'Cartelas avulsas',
     labelSheetsHeading: 'Papel ou vinil',
@@ -209,18 +211,17 @@ export const copy = {
     processStepPersonalizationDetail: 'Criamos a arte com nome e tema, e você aprova.',
     processStepProduction: 'Produção',
     schoolClassLabel: 'Turma',
-    schoolClassPlaceholder: 'Ex.: Jardim',
+    schoolClassPlaceholder: 'Ex.: 1º ano A',
     schoolLabelMaterialLabel: 'Material',
     schoolLabelQuantityLabel: 'Quantidade',
     schoolLabelSizeLabel: 'Tamanho',
-    schoolLabelThemeHint: 'Fazemos em todos os temas. Conte o seu.',
     schoolLabelThemeLabel: 'Tema',
-    schoolLabelThemePlaceholder: 'Ex.: capivara',
+    schoolLabelThemePlaceholder: 'Ex.: Dinossauros',
     schoolLabelsChip: 'Volta às aulas',
     schoolLabelsHeading: 'Etiquetas escolares',
     schoolLabelsNavigationLabel: 'Etiquetas',
     sheetNotice:
-      'Cada cartela já vem com quantidade, tamanhos e disposição das etiquetas definidos.\nO formato é fixo e igual para todos os pedidos, com a arte feita no tema escolhido.\nPedimos que confira todos os detalhes antes de finalizar seu pedido.',
+      'A quantidade, os tamanhos e a disposição das etiquetas são fixos, e a arte segue o tema escolhido. Confira tudo antes de finalizar.',
     shopTagline: 'Etiquetas escolares personalizadas',
     skipToMainContent: 'Pular para o conteúdo principal',
     startingPriceLabel: 'A partir de',
@@ -278,8 +279,8 @@ export function labelPhotoCount(index: number, total: number): string {
   return `${String(index + 1)}/${String(total)}`;
 }
 
-export function labelPhotoTitle(name: string, things: string): string {
-  return `${name}: ${things}`;
+export function labelPhotoTitle(mark: string, measure: string): string {
+  return `${mark}, ${measure}`;
 }
 
 export function labelSizeTitle(mark: string, measure: string): string {

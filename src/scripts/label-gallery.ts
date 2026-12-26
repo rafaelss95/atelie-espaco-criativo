@@ -1,5 +1,6 @@
 import { startDrag } from '#scripts/drag';
 import { findPart, findParts, prefersReducedMotion } from '#scripts/elements';
+import { startPhotoPeek } from '#scripts/photo-peek';
 import { labelPhotoCount } from '#source/copy';
 import { WheelPush } from '#source/wheel-push';
 
@@ -26,7 +27,7 @@ export class LabelGallery {
   readonly #onShow: (view: string) => void;
   readonly #slides: ReadonlyArray<GallerySlide>;
   readonly #surface: HTMLElement;
-  readonly #texts: ReadonlyArray<HTMLElement>;
+  readonly #texts: ReadonlyArray<ReadonlyArray<HTMLElement>>;
   readonly #track: HTMLElement;
   readonly #wheel = new WheelPush();
 
@@ -41,7 +42,10 @@ export class LabelGallery {
       picture: element.querySelector('img'),
     }));
     this.#surface = surface;
-    this.#texts = findParts('gallery-text', HTMLElement, root);
+    this.#texts = [
+      findParts('gallery-name', HTMLElement, root.closest('dialog') ?? root),
+      findParts('gallery-text', HTMLElement, root),
+    ];
     this.#track = track;
   }
 
@@ -87,12 +91,16 @@ export class LabelGallery {
   }
 
   start(signal: AbortSignal): void {
+    const show = (index: number): void => {
+      this.#show(index);
+    };
     for (const [index, choice] of this.#choices.entries()) {
       const choose = (): void => {
-        this.#show(index);
+        show(index);
       };
       choice.addEventListener('click', choose, { signal });
     }
+    startPhotoPeek(this.#choices, show, signal);
     for (const arrow of this.#arrows) {
       const pass = (): void => {
         this.pass(arrow.dataset.step === '1' ? 1 : -1);
@@ -211,7 +219,7 @@ export class LabelGallery {
   }
 
   #show(index: number): void {
-    if (this.#slides[index] == null) {
+    if (this.#slides[index] == null || index === this.#current) {
       return;
     }
     const { length } = this.#slides;
@@ -267,8 +275,10 @@ export class LabelGallery {
         choice.removeAttribute('aria-current');
       }
     }
-    for (const [index, text] of this.#texts.entries()) {
-      text.toggleAttribute('data-current', index === this.#current);
+    for (const texts of this.#texts) {
+      for (const [index, text] of texts.entries()) {
+        text.toggleAttribute('data-current', index === this.#current);
+      }
     }
     if (this.#count != null) {
       this.#count.textContent = labelPhotoCount(this.#current, length);

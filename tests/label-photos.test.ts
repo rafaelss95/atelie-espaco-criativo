@@ -21,13 +21,13 @@ test('the photos of a use have no photo of an item', () => {
   }
 });
 
-test('the photo of a thing says only its name, and the photo of a size says its things too', () => {
+test('the photo of a thing says only its name, and the photo of a size its letter and measure', () => {
   for (const category of [SchoolLabelCategory.KEYCHAIN, SchoolLabelCategory.STICKER]) {
     const [, ...things] = usePhotos(category);
     expect(things.map(({ title }) => title)).toStrictEqual(things.map(({ name }) => name));
   }
   const [, small] = usePhotos(SchoolLabelCategory.KIT);
-  expect(small?.title).toBe(`2x5 cm: ${copy.text.labelSizeSmallThings}`);
+  expect(small?.title).toBe('P, 2x5 cm');
 });
 
 test('every photo of an item has a title and an address of its own', () => {

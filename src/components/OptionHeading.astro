@@ -15,20 +15,21 @@ const { label, note } = Astro.props;
   }
 
   .option-heading-label {
-    font-weight: 800;
+    color: var(--color-heading);
+    font-weight: 900;
   }
 
   .option-heading-names {
     align-items: baseline;
     display: flex;
     flex-wrap: wrap;
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-15);
     gap: 0 var(--space-8);
     line-height: var(--line-height-snug);
   }
 
   .option-heading-note {
-    color: var(--color-text-muted);
-    font-weight: 700;
+    color: var(--color-text);
+    font-weight: 800;
   }
 </style>

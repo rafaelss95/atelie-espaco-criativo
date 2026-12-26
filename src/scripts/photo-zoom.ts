@@ -1,4 +1,5 @@
 import { findParts } from '#scripts/elements';
+import { MouseTrail } from '#scripts/mouse-trail';
 
 const PHOTO_ZOOM = 2;
 const REST_TOLERANCE_IN_PIXELS = 1;
@@ -15,13 +16,13 @@ async function bringLargePhoto(picture: HTMLPictureElement, sizes: string): Prom
 }
 
 export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal): void {
-  let lastPlace = '';
+  const trail = new MouseTrail(signal);
   const leave = (): void => {
     track.style.removeProperty('--photo-zoom');
   };
   const follow = (event: PointerEvent): void => {
     const { clientX, clientY, pointerType } = event;
-    if (placeOf(event) === lastPlace) {
+    if (trail.isStill(event)) {
       return;
     }
     const slide = restingSlide(frame);
@@ -35,24 +36,15 @@ export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal)
     track.style.setProperty('--zoom-top', String((clientY - top) / height));
     sharpen(slide);
   };
-  const remember = (event: PointerEvent): void => {
-    lastPlace = placeOf(event);
-  };
   track.addEventListener('pointerleave', leave, { signal });
   track.addEventListener('pointermove', follow, { signal });
   track.addEventListener('wheel', leave, { passive: true, signal });
-  document.addEventListener('pointerdown', remember, { signal });
-  document.addEventListener('pointermove', remember, { signal });
 }
 
 function largeSizes(image: HTMLImageElement): string {
   const { clientHeight, clientWidth, naturalHeight, naturalWidth } = image;
   const drawnWidth = Math.max(clientWidth, (clientHeight * naturalWidth) / naturalHeight);
   return `${String(Math.ceil(drawnWidth * PHOTO_ZOOM))}px`;
-}
-
-function placeOf({ clientX, clientY }: PointerEvent): string {
-  return `${String(clientX)} ${String(clientY)}`;
 }
 
 function restingSlide(frame: HTMLElement): HTMLElement | null {

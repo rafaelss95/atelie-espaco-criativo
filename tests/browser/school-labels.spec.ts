@@ -120,7 +120,7 @@ test('a card says little and the page of the label says it all', async ({ page }
     '11 etiquetas 6x8 cm',
     '12 etiquetas 3x5 cm',
     '30 etiquetas 2x5 cm',
-    'Na compra deste kit, você ganha um chaveirinho de brinde.',
+    'Na compra deste kit, você ganha um chaveiro de brinde.',
   ];
   await expect(card).toContainText('53 etiquetas');
   for (const text of details) {
@@ -253,9 +253,7 @@ test('the enlarged photos close with the keyboard and with a click outside', asy
 test('only a sheet warns that its amounts are fixed', async ({ page }) => {
   await page.goto('/catalogo/cartela-avulsa');
   const notice = page.locator('[data-part="sheet-notice"]');
-  await expect(notice.filter({ visible: true })).toContainText(
-    'O formato é fixo e igual para todos os pedidos',
-  );
+  await expect(notice.filter({ visible: true })).toContainText(copy.text.sheetNotice);
   await page.goto(KIT_PATH);
   await expect(page.locator('[data-part="label-form"]')).toBeVisible();
   await expect(notice).toHaveCount(0);

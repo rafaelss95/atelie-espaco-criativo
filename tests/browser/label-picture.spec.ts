@@ -21,7 +21,7 @@ const EDGE_IN_PIXELS = 1;
 const LARGEST_GAP_IN_PIXELS = 16;
 const PHOTO_RATIO = 1.09;
 const SMALLEST_SHOWN_SHARE = 0.7;
-const TALLEST_NOTES_IN_PIXELS = 130;
+const TALLEST_NOTES_IN_PIXELS = 150;
 const labels = [
   { name: 'Kit Maternal', slug: 'kit-maternal' },
   { name: 'Adesivo vinil', slug: 'adesivo-de-vinil' },

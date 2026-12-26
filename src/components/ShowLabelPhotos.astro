@@ -22,6 +22,23 @@ const [route, title] =
 ---
 <div class="show-label-photos">
   <Dialog route={route} title={title}>
+    <div aria-live="polite" class="show-label-photos-names" slot="beside-title">
+      {photos.map(({ mark, name, things }, index) => (
+        <div
+          class="show-label-photos-text"
+          data-current={index === 0 ? '' : undefined}
+          data-part="gallery-name"
+        >
+          <p class="show-label-photos-name">
+            {mark.length > 0 && <LabelBadge mark={mark} />}
+            <strong>{name}</strong>
+          </p>
+          {things.length > 0 && (
+            <p class="show-label-photos-things">{things}</p>
+          )}
+        </div>
+      ))}
+    </div>
     <div
       class="show-label-photos-contents"
       data-part="label-gallery"
@@ -37,25 +54,20 @@ const [route, title] =
       </div>
       <div class="show-label-photos-foot">
         <LabelGalleryHint place={LabelGalleryPlace.DIALOG} />
-        <div aria-live="polite" class="show-label-photos-texts">
-          {photos.map(({ mark, name, things, use }, index) => (
+        <LabelGalleryThumbnails label={label} photos={photos} />
+        <div aria-live="polite" class="show-label-photos-notes">
+          {photos.map(({ use }, index) => (
             <div
-              class="show-label-photos-text"
+              class="show-label-photos-note"
               data-current={index === 0 ? '' : undefined}
               data-part="gallery-text"
             >
-              <p class="show-label-photos-words">
-                {mark.length > 0 && <LabelBadge mark={mark} />}
-                <strong class="show-label-photos-name">{name}</strong>
-                {things.length > 0 && <span>{things}</span>}
-              </p>
               {label != null && use != null && (
-                <p class="show-label-photos-note" data-part="gallery-name-hint">
+                <p data-part="gallery-name-hint">
                   {copy.text.labelUsesNameHint}
                 </p>
               )}
               <p
-                class="show-label-photos-note"
                 data-part="gallery-note"
                 data-private
                 hidden={label != null && use != null}
@@ -65,7 +77,6 @@ const [route, title] =
             </div>
           ))}
         </div>
-        <LabelGalleryThumbnails label={label} photos={photos} />
       </div>
     </div>
   </Dialog>
@@ -73,6 +84,8 @@ const [route, title] =
 <style>
   .show-label-photos {
     --dialog-gap: 0;
+    --dialog-head-columns: auto minmax(clamp(6rem, 100vw - 17rem, 7.25rem), 1fr)
+      auto;
     --dialog-head-padding: var(--space-6) var(--space-6) var(--space-6)
       var(--space-20);
     --dialog-padding: 0;
@@ -102,7 +115,7 @@ const [route, title] =
       --dialog-width: min(
         38rem,
         100vw - 1rem,
-        (100dvh - 15.375rem - var(--dialog-hint-room, 0rem)) * 27 / 28.1
+        (100dvh - 14.625rem - var(--dialog-hint-room, 0rem)) * 27 / 28.1
       );
     }
   }
@@ -144,14 +157,27 @@ const [route, title] =
   }
 
   .show-label-photos-name {
+    --label-badge-border: 0;
+    --label-badge-font-size: var(--font-size-13);
+    --label-badge-shadow: none;
+    --label-badge-size: 1.375rem;
+    align-items: center;
     color: var(--color-heading);
-    font-size: var(--font-size-18);
+    display: flex;
+    font-size: var(--font-size-16);
     font-weight: 900;
-    white-space: nowrap;
+    gap: var(--space-6);
+    justify-content: end;
+    text-wrap: balance;
+  }
+
+  .show-label-photos-names {
+    display: grid;
+    line-height: var(--line-height-snug);
+    text-align: end;
   }
 
   .show-label-photos-note {
-    align-content: center;
     color: var(--color-text-muted);
     font-size: var(--font-size-14);
     font-weight: 700;
@@ -161,34 +187,29 @@ const [route, title] =
     text-wrap: balance;
   }
 
+  .show-label-photos-note,
   .show-label-photos-text {
-    align-content: center;
-    display: grid;
-    gap: var(--space-4);
     grid-area: 1 / 1;
   }
 
+  .show-label-photos-note:not([data-current]),
   .show-label-photos-text:not([data-current]) {
     visibility: hidden;
   }
 
-  .show-label-photos-texts {
+  .show-label-photos-notes {
     display: grid;
   }
 
-  .show-label-photos-words {
-    --label-badge-border: 0;
-    --label-badge-font-size: var(--font-size-14);
-    --label-badge-shadow: none;
-    --label-badge-size: 1.75rem;
-    align-items: center;
-    color: var(--color-text);
-    display: flex;
-    font-size: var(--font-size-16);
+  .show-label-photos-text {
+    align-content: center;
+    display: grid;
+  }
+
+  .show-label-photos-things {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
     font-weight: 600;
-    gap: var(--space-8);
-    justify-content: center;
-    line-height: var(--line-height-snug);
-    min-height: 1.75rem;
+    text-wrap: balance;
   }
 </style>

@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
@@ -87,7 +88,7 @@ test('the keys go around the enlarged photos @safari', async ({ page }) => {
   }
 });
 
-test('the text under the photo tells its use, one at a time', async ({ page }) => {
+test('the head of the dialog tells what each photo shows, one at a time', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = await openPhoto(page);
   for (const [index, words] of [
@@ -98,11 +99,40 @@ test('the text under the photo tells its use, one at a time', async ({ page }) =
     copy.text.labelSizeLargeThings,
   ].entries()) {
     await choicesOf(gallery).nth(index).click();
-    const texts = gallery.locator('[data-part="gallery-text"]').filter({ visible: true });
-    await expect(texts).toHaveCount(1);
-    await expect(texts).toContainText(words);
+    const names = page.locator('[data-part="gallery-name"]').filter({ visible: true });
+    await expect(names).toHaveCount(1);
+    await expect(names).toContainText(words);
   }
 });
+
+for (const viewport of [
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+  sidewaysPhoneViewport,
+]) {
+  for (const { path, views } of galleryItems) {
+    test(`the photos of ${path} have their name beside the title and their note at the end at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+      page,
+    }) => {
+      await openGalleryWithoutMotion(page, path, viewport);
+      const gallery = await openPhoto(page);
+      const dialog = page.getByRole('dialog');
+      const title = await boxOf(dialog.getByRole('heading'));
+      const close = await boxOf(dialog.getByRole('button', { name: copy.text.closeButton }));
+      await visitPhotos(gallery, views, async () => {
+        const name = await boxOf(currentPart(dialog, 'gallery-name'));
+        const frame = await boxOf(gallery.locator('[data-part="gallery-frame"]'));
+        expect(name.x).toBeGreaterThanOrEqual(title.x + title.width);
+        expect(name.x + name.width).toBeLessThanOrEqual(close.x);
+        expect(name.y + name.height).toBeLessThanOrEqual(frame.y);
+        const note = await boxOf(currentPart(dialog, 'gallery-text'));
+        const thumbnails = await boxOf(gallery.locator('[data-part="gallery-thumbnails"]'));
+        expect(note.y).toBeGreaterThanOrEqual(thumbnails.y + thumbnails.height);
+      });
+    });
+  }
+}
 
 for (const viewport of [{ height: 882, width: 344 }, { height: 568, width: 320 }, phoneViewport]) {
   test(`the measure of a size stays in one line at ${String(viewport.width)} pixels @no-tablet`, async ({
@@ -110,8 +140,8 @@ for (const viewport of [{ height: 882, width: 344 }, { height: 568, width: 320 }
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
-    const gallery = await openPhoto(page);
-    const measures = gallery.locator('[data-part="gallery-text"] strong');
+    await openPhoto(page);
+    const measures = page.locator('[data-part="gallery-name"]:has([data-mark]) strong');
     expect(new Set(await lineCounts(measures))).toStrictEqual(new Set([1]));
   });
 }
@@ -156,4 +186,8 @@ for (const viewport of [desktopViewport, narrowPhoneViewport, phoneViewport]) {
     const note = gallery.locator('[data-part="picture-note"]');
     await visitPhotos(gallery, kitViews, () => expectNoteInCorner(note));
   });
+}
+
+function currentPart(dialog: Locator, name: string): Locator {
+  return dialog.locator(`[data-part="${name}"][data-current]`);
 }

@@ -46,12 +46,15 @@ for (const label of labels) {
     await expect(dialog).toBeInViewport({ ratio: 1 });
     const head = await boxOf(dialog.getByRole('heading', { name: label.name }));
     const picture = await boxOf(pictureOf(dialog));
-    const words = await boxOf(dialog.locator('[data-part="gallery-text"][data-current]'));
+    const name = await boxOf(dialog.locator('[data-part="gallery-name"][data-current]'));
+    const note = await boxOf(dialog.locator('[data-part="gallery-text"][data-current]'));
     expect(picture.x).toBeLessThanOrEqual(EDGE_IN_PIXELS);
     expect(picture.x + picture.width).toBeGreaterThanOrEqual(phoneViewport.width - EDGE_IN_PIXELS);
-    expect(picture.y - head.y - head.height).toBeLessThanOrEqual(HEAD_ROOM_IN_PIXELS);
+    const headEnd = Math.max(head.y + head.height, name.y + name.height);
+    expect(picture.y - headEnd).toBeLessThanOrEqual(HEAD_ROOM_IN_PIXELS);
     expect(picture.height).toBeGreaterThan(picture.width * TALL_RATIO);
-    expect(words.y).toBeGreaterThanOrEqual(picture.y + picture.height);
+    expect(name.y + name.height).toBeLessThanOrEqual(picture.y);
+    expect(note.y).toBeGreaterThanOrEqual(picture.y + picture.height);
   });
 
   test(`a computer shows the enlarged picture of ${label.slug} inside the screen @no-tablet`, async ({

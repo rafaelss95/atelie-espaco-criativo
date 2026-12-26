@@ -46,7 +46,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   <div class="school-label-form-fields">
     <div class="school-label-form-data">
       <p class="school-label-form-hint">
-        {copy.text.schoolLabelThemeHint}{' '}
         <span class="school-label-form-beside">
           {copy.text.labelPhotoNamesBeside}
         </span>
@@ -158,9 +157,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       --form-name-column: 1 / -1;
       --form-name-columns: repeat(2, minmax(0, 1fr));
       --form-part-display: flex;
-      --notice-gap: var(--space-4);
       --notice-line-height: var(--line-height-snug);
-      --option-heading-room: var(--space-10);
+      --option-heading-room: var(--space-8);
       --student-lines:
         inset 0.0625rem 0.0625rem var(--color-border),
         inset -0.125rem 0 var(--color-border);
@@ -238,7 +236,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
   .school-label-form-hint {
     color: var(--color-text-muted);
-    font-size: var(--font-size-14);
+    font-size: var(--note-font-size, var(--font-size-14));
 
     @media (--screen-from-60) {
       line-height: var(--line-height-snug);
@@ -269,6 +267,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     display: grid;
 
     @media (--large-screen) {
+      --note-font-size: var(--font-size-13);
       gap: var(--space-4);
     }
 
