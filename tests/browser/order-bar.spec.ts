@@ -77,6 +77,43 @@ test('the bar orders on WhatsApp what the shopper chose @no-tablet', async ({ pa
   await expect(barOf(page)).toContainText(copy.text.orderLabel);
 });
 
+test('the bar stays in sight along the form until the order button @safari @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(KIT_PATH);
+  await expect(barOf(page)).toBeInViewport({ ratio: 1 });
+  const lastField = page.getByRole('textbox', { name: copy.text.observationsLabel });
+  await lastField.scrollIntoViewIfNeeded();
+  await expect(lastField).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('[data-part="label-order-link"]')).not.toBeInViewport();
+  await expect(barOf(page)).toBeInViewport({ ratio: 1 });
+});
+
+test('the bar leaves the screen to the shopper who writes @safari @no-tablet', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(KIT_PATH);
+  await expect(barOf(page)).toBeInViewport({ ratio: 1 });
+  const theme = page.getByRole('textbox', { name: copy.text.schoolLabelThemeLabel });
+  await theme.fill(THEME_NAME);
+  await expect(barOf(page)).toBeHidden();
+  await theme.press('Tab');
+  await expect(barOf(page)).toBeHidden();
+  await page.getByRole('textbox', { name: copy.text.observationsLabel }).blur();
+  await expect(barOf(page)).toBeInViewport({ ratio: 1 });
+});
+
+test('the bar covers no choice that gets the focus @no-tablet', async ({ page }) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(SHEET_PATH);
+  const bar = barOf(page);
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  const barBox = await boxOf(bar);
+  const choice = page.getByRole('radio').first();
+  await choice.focus();
+  await expect.poll(() => endOf(choice)).toBeLessThanOrEqual(barBox.y);
+});
+
 test('the bar stays away from the order button at the end of the page @no-tablet', async ({
   page,
 }) => {
@@ -103,6 +140,11 @@ test('a wide screen has no bar @no-tablet', async ({ page }) => {
 
 function barOf(page: Page): Locator {
   return page.locator('[data-part="order-bar"]');
+}
+
+async function endOf(locator: Locator): Promise<number> {
+  const box = await boxOf(locator);
+  return box.y + box.height;
 }
 
 function labelOf(bar: Locator): Locator {

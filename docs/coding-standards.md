@@ -128,7 +128,7 @@ The picture and the order of an item share one card on every screen, with a line
 
 The thumbnails stand right below the photo of every item and its line, in the middle, on every screen. The arrows are in the middle of the height of the photo on a wide screen. On a narrower one they go down, where they cover no name. The titles of the choices have no link beside them. On a wide screen, where the thumbnails are the foot of the card, their row has the height of the order button beside it, and the photo ends at the line above the total.
 
-On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. On a narrower screen the order is one column and the total comes far below. The top of a tablet or a small laptop keeps the price, and a phone leaves it to the order bar, which is always in sight.
+On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. On a narrower screen the order is one column and the total comes far below. The top of a tablet or a small laptop keeps the price, and a phone leaves it to the order bar. The bar stays in sight down to the order button below the total, and leaves only while the shopper writes in a field, so it never covers the words above the keyboard.
 
 On a wide screen the card below the name has the picture, the fields, and the choices side by side. The fields stand beside the picture, because the photos show the name. The extra stands right above the total, because it changes the price. The total and the order button run below the fields and the choices, and the total is the only place with the price.
 
