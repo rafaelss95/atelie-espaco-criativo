@@ -55,7 +55,7 @@ class Tooltip {
       return;
     }
     const size = { height: element.offsetHeight, width: element.offsetWidth };
-    const position = tooltipPosition(box, size);
+    const position = tooltipPosition(box, size, Object.hasOwn(host.dataset, 'tooltipBelow'));
     const point = tooltipPoint(box, size, position);
     element.dataset.position = position;
     element.style.left = `${String(point.left)}px`;
@@ -142,15 +142,16 @@ function tooltipPoint(box: DOMRect, size: TooltipSize, position: TooltipPosition
   }
 }
 
-function tooltipPosition(box: DOMRect, size: TooltipSize): TooltipPosition {
+function tooltipPosition(box: DOMRect, size: TooltipSize, isBelow: boolean): TooltipPosition {
   const fitsLeft = box.left >= size.width + TOOLTIP_CLEARANCE_IN_PIXELS;
   if (fitsLeft && box.right + size.width * HALF > innerWidth) {
     return TooltipPosition.LEFT;
   }
   const neededHeight = size.height + TOOLTIP_CLEARANCE_IN_PIXELS;
-  if (box.top >= neededHeight) {
+  const fitsBelow = innerHeight - box.bottom >= neededHeight;
+  if (box.top >= neededHeight && !(isBelow && fitsBelow)) {
     return TooltipPosition.TOP;
-  } else if (innerHeight - box.bottom >= neededHeight) {
+  } else if (fitsBelow) {
     return TooltipPosition.BOTTOM;
   }
   if (fitsLeft) {

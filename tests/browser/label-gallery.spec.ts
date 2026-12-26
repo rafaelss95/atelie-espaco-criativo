@@ -115,6 +115,21 @@ for (const { distance, name } of [
   });
 }
 
+for (const viewport of [desktopViewport, largeDesktopViewport]) {
+  test(`the arrows stand in the middle of the height of the photo at ${String(viewport.width)} pixels @mouse`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(KIT_PATH);
+    for (const gallery of [pageGallery(page), await openPhoto(page)]) {
+      const frame = await boxOf(gallery.locator('[data-part="gallery-frame"]'));
+      for (const arrow of await boxesOf(gallery.locator('[data-part="gallery-arrow"]'))) {
+        expect(Math.abs(centerOf(arrow).top - centerOf(frame).top)).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+}
+
 test('an arrow pressed in a hurry passes one photo for each press @mouse', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = pageGallery(page);
@@ -147,7 +162,7 @@ test('only the photo on the screen answers to the keyboard and to a screen reade
 test('every thumbnail says the use that it shows', async ({ page }) => {
   await page.goto(KIT_PATH);
   const names = [
-    copy.text.labelPhotoItem,
+    'Kit Básico',
     copy.text.labelPhotoDesk,
     labelPhotoTitle('2x5 cm', copy.text.labelSizeSmallThings),
     labelPhotoTitle('3x5 cm', copy.text.labelSizeMediumThings),
@@ -158,6 +173,32 @@ test('every thumbnail says the use that it shows', async ({ page }) => {
     await expect(choices.nth(index)).toHaveAccessibleName(name);
   }
 });
+
+test('the name of a thumbnail stays below it and away from the line of the photo @mouse', async ({
+  page,
+}) => {
+  await page.setViewportSize(largeDesktopViewport);
+  await page.goto(KIT_PATH);
+  const first = choicesOf(pageGallery(page)).first();
+  await first.hover();
+  const tooltip = page.locator('[data-part="tooltip"]');
+  await expect(tooltip).toHaveText('Kit Básico');
+  await settlePage(page);
+  const thumbnail = await boxOf(first);
+  const { y: top } = await boxOf(tooltip);
+  expect(top).toBeGreaterThanOrEqual(thumbnail.y + thumbnail.height);
+});
+
+for (const { captions, path } of [
+  { captions: 1, path: '/catalogo/adesivo-de-vinil' },
+  { captions: 1, path: '/catalogo/chaveiro' },
+  { captions: 4, path: KIT_PATH },
+]) {
+  test(`only the desk and the sizes have a name on the photos of ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(pageGallery(page).locator('[data-part="gallery-caption"]')).toHaveCount(captions);
+  });
+}
 
 test('a size of the order brings its photo', async ({ page }) => {
   await page.goto(SHEET_PATH);

@@ -28,9 +28,11 @@ const arrows = [
 ];
 const isKit = label?.category === SchoolLabelCategory.KIT;
 const isOnPage = place === LabelGalleryPlace.PAGE;
+const isSheet = label?.category === SchoolLabelCategory.SHEET;
 const itemSizes = isKit
   ? '(width > 60rem) 36rem, 130vw'
   : '(width > 60rem) 36rem, 100vw';
+const hasSizes = isKit || isSheet;
 const marks = photos.flatMap(({ mark }) => (mark.length > 0 ? [mark] : []));
 const useSizes = isOnPage
   ? '(width >= 80rem) 28rem, (width > 60rem) 46vw, 112vw'
@@ -91,7 +93,7 @@ const useSizes = isOnPage
               <EnlargedLabelPicture label={label} />
             )}
           </div>
-          {use != null && isOnPage && (
+          {use != null && isOnPage && (mark.length === 0 || hasSizes) && (
             <span class="label-gallery-caption" data-part="gallery-caption">
               {mark.length > 0 ? (
                 <LabelBadge mark={mark} />
@@ -142,11 +144,17 @@ const useSizes = isOnPage
     color: var(--color-accent);
     height: var(--touch-size);
     position: absolute;
-    top: calc(min(80%, 100% - 3.5rem) - var(--touch-size) / 2);
+    top: calc(
+      var(--arrow-place, min(80%, 100% - 3.5rem)) - var(--touch-size) / 2
+    );
     transition:
       background-color var(--duration-250) ease,
       opacity var(--duration-250) ease;
     width: var(--touch-size);
+
+    @media (--large-screen) {
+      --arrow-place: 50%;
+    }
 
     @media (hover: none) {
       --round-button-display: none;

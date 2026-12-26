@@ -48,7 +48,7 @@ Serve `public/favicon.ico`.
 
 Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the look, the place, and the text, so the note sits in the lower right corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.
 
-Every item shows its own photo first, and then the photos of its uses in the same place. The first use is the whole desk, and each size or thing of the desk has a photo of its own. A finger, the thumbnails below, the arrows of a mouse, and the arrow keys of the enlarged photo pass them. The photos go around, so the last one leads to the first and there is always one before and one after.
+Every item shows its own photo first, and then the photos of its uses in the same place. The first use is the whole desk, and each size or thing of the desk has a photo of its own. The desk and the sizes have a name on the photo, and a thing needs none. A finger, the thumbnails below, the arrows of a mouse, and the arrow keys of the enlarged photo pass them. The photos go around, so the last one leads to the first and there is always one before and one after.
 
 `source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name and the class of the order there while the visitor types. A new picture needs new places. An empty field keeps its own word on the labels, so the class stays there after the name comes, and a line above the fields says where the words show.
 
@@ -120,11 +120,11 @@ On a wide screen the top of the home page fits the first screen, down to the pro
 
 The picture and the order of an item share one card on every screen, with a line between them. Only that card has an outline, corners, and a background, and neither part moves under the mouse. The extra and the order button cover the lines around them, so their edges meet with no line in between.
 
-The thumbnails stand right below the photo of every item, in the middle, on every screen. The titles of the choices have no link beside them. On a wide screen, where the thumbnails are the foot of the card, their row has the height of the order button beside it.
+The thumbnails stand right below the photo of every item and its line, in the middle, on every screen. The arrows are in the middle of the height of the photo on a wide screen. On a narrower one they go down, where they cover no name. The titles of the choices have no link beside them. On a wide screen, where the thumbnails are the foot of the card, their row has the height of the order button beside it.
 
 On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The card has the picture, the choices, and the fields side by side, and the total below the fields is the only place with the price. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
 
-Every item has the same top. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only the thumbnails, the gift, and the notice of the sheets.
+Every item has the same top. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only its line, the thumbnails, the gift, and the notice of the sheets.
 
 Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The name of a sheet keeps a line of its own on a narrow screen, so both sheets have the same height.
 

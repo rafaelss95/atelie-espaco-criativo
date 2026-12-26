@@ -21,7 +21,7 @@ const { label } = Astro.props;
 const isKit = label.category === SchoolLabelCategory.KIT;
 const isSheet = label.category === SchoolLabelCategory.SHEET;
 const isSplit = isKit || isSheet;
-const photos = itemPhotos(label.category);
+const photos = itemPhotos(label);
 ---
 <section
   class="school-label-page"

@@ -12,7 +12,7 @@ import { itemPhotos, usePhotos } from '#source/label-photos';
 type Props = { category: SchoolLabelCategory; label?: SchoolLabel };
 
 const { category, label } = Astro.props;
-const photos = label == null ? usePhotos(category) : itemPhotos(category);
+const photos = label == null ? usePhotos(category) : itemPhotos(label);
 const [route, title] =
   label == null
     ? [DialogRoute.LABEL_USES, copy.text.labelUsesLink]

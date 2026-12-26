@@ -11,7 +11,7 @@ import pencilCasePicture from '#assets/label-uses/pencil-case.webp';
 import schoolDeskPicture from '#assets/label-uses/school-desk.webp';
 import smallPicture from '#assets/label-uses/small.webp';
 import stickerDeskPicture from '#assets/label-uses/sticker-desk.webp';
-import { copy } from '#source/copy';
+import { copy, labelPhotoTitle } from '#source/copy';
 import { labelSizes } from '#source/label-sizes';
 import { labelUsePlaces } from '#source/label-use-places';
 import { SchoolLabelCategory } from '#source/school-label-category';
@@ -42,6 +42,7 @@ const keychainUses = [
     picture: keychainDeskPicture,
     pictureAlt: copy.text.labelUsesKeychainPicture,
     things: copy.text.labelUsesWholeThings,
+    title: copy.text.labelPhotoDesk,
     view: '',
   },
   {
@@ -52,6 +53,7 @@ const keychainUses = [
     picture: pencilCasePicture,
     pictureAlt: copy.text.labelUsesPencilCasePicture,
     things: copy.text.labelUsesPencilCasesPlace,
+    title: copy.text.labelUsesPencilCases,
     view: 'estojos',
   },
   {
@@ -62,6 +64,7 @@ const keychainUses = [
     picture: lunchBagPicture,
     pictureAlt: copy.text.labelUsesLunchBagPicture,
     things: copy.text.labelUsesLunchBagsPlace,
+    title: copy.text.labelUsesLunchBags,
     view: 'lancheiras',
   },
   {
@@ -72,6 +75,7 @@ const keychainUses = [
     picture: backpackPicture,
     pictureAlt: copy.text.labelUsesBackpackPicture,
     things: copy.text.labelUsesBackpacksPlace,
+    title: copy.text.labelUsesBackpacks,
     view: 'mochilas',
   },
 ] as const;
@@ -84,11 +88,22 @@ const sizeUses = [
     picture: schoolDeskPicture,
     pictureAlt: copy.text.labelUsesPicture,
     things: copy.text.labelUsesWholeThingsInSizes,
+    title: copy.text.labelPhotoDesk,
     view: '',
   },
   ...labelSizes.map(({ mark, measure, name, things, view }) => {
     const { labels, picture, pictureAlt } = photoBySize[name];
-    return { labels, mark, name: measure, photo: name, picture, pictureAlt, things, view };
+    return {
+      labels,
+      mark,
+      name: measure,
+      photo: name,
+      picture,
+      pictureAlt,
+      things,
+      title: labelPhotoTitle(measure, things),
+      view,
+    };
   }),
 ] as const;
 const stickerUses = [
@@ -100,6 +115,7 @@ const stickerUses = [
     picture: stickerDeskPicture,
     pictureAlt: copy.text.labelUsesStickerPicture,
     things: copy.text.labelUsesWholeThings,
+    title: copy.text.labelPhotoDesk,
     view: '',
   },
   {
@@ -110,6 +126,7 @@ const stickerUses = [
     picture: cupPicture,
     pictureAlt: copy.text.labelUsesCupPicture,
     things: copy.text.labelUsesCupsPlace,
+    title: copy.text.labelUsesCups,
     view: 'copos',
   },
   {
@@ -120,6 +137,7 @@ const stickerUses = [
     picture: bottlePicture,
     pictureAlt: copy.text.labelUsesBottlePicture,
     things: copy.text.labelUsesBottlesPlace,
+    title: copy.text.labelUsesBottles,
     view: 'garrafas',
   },
   {
@@ -130,6 +148,7 @@ const stickerUses = [
     picture: containerPicture,
     pictureAlt: copy.text.labelUsesContainerPicture,
     things: copy.text.labelUsesContainersPlace,
+    title: copy.text.labelUsesContainers,
     view: 'vasilhas',
   },
 ] as const;
@@ -152,6 +171,7 @@ export type LabelUse = {
   picture: ImageMetadata;
   pictureAlt: string;
   things: string;
+  title: string;
   view: string;
 };
 

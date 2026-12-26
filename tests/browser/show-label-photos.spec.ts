@@ -89,7 +89,7 @@ test('the text under the photo tells its use, one at a time', async ({ page }) =
   await page.goto(KIT_PATH);
   const gallery = await openPhoto(page);
   for (const [index, words] of [
-    copy.text.labelPhotoItem,
+    'Papel fotográfico gloss',
     copy.text.labelUsesWholeThingsInSizes,
     copy.text.labelSizeSmallThings,
     copy.text.labelSizeMediumThings,
