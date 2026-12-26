@@ -6,11 +6,17 @@ import { siteUrl } from '#source/site-url';
 const CAPITAL_LETTER_EXTRA_ROOM = 0.5;
 const THEME_ROOM_IN_NOTE = 16;
 const CAPITAL_LETTERS = /\p{Lu}/gu;
+
+export enum WhatsappReason {
+  ORDER = 'quero fazer um pedido',
+  QUESTION = 'tenho uma dúvida',
+}
+
 export const copy = {
   pages: {
     home: {
       canonical: siteUrl('/'),
-      description: `${shop.name} (@${shop.instagram}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em Aracaju e regiões próximas.`,
+      description: `${shop.name} (@${shop.instagram}): etiquetas escolares personalizadas com nome, sobrenome, turma e tema. Entrega em ${shop.deliveryArea}.`,
       title: `${shop.name} | Etiquetas Escolares Personalizadas`,
     },
     privacy: {
@@ -20,12 +26,11 @@ export const copy = {
     },
   },
   text: {
-    aboutMileneImageAlt: 'Milene, do Ateliê Espaço Criativo, segurando uma lembrança com flores',
+    aboutMileneImageAlt: `Milene, do ${shop.name}, segurando uma lembrança com flores`,
     aboutUsHeading: 'Nossa história',
     aboutUsNavigationLabel: 'Nossa história',
     aboutUsStoryGreeting: 'Deixe eu me apresentar. Muito prazer, eu me chamo Milene, tenho',
-    aboutUsStoryGreetingAfterAge:
-      'anos e sou natural de Aracaju/SE. Cidade que cresci e escolhi trilhar minha carreira de artesã e empreendedora. Criei o Ateliê Espaço Criativo com um propósito especial: transformar sonhos em papel e eternizar momentos únicos.',
+    aboutUsStoryGreetingAfterAge: `anos e sou natural de Aracaju/SE. Cidade que cresci e escolhi trilhar minha carreira de artesã e empreendedora. Criei o ${shop.name} com um propósito especial: transformar sonhos em papel e eternizar momentos únicos.`,
     aboutUsStoryHeading: 'Por trás das etiquetas',
     aboutUsStorySignature: 'Com amor, Milene',
     aboutUsStoryWelcome:
@@ -45,7 +50,7 @@ export const copy = {
     cookiePreviewLabel: 'Cookies',
     cookiePrivacyLinkLabel: 'Saiba mais',
     cookieRefuseLabel: 'Recusar',
-    deliveryArea: 'Entrega em Aracaju e regiões próximas',
+    deliveryArea: `Entrega em ${shop.deliveryArea}`,
     enlargePictureLabel: 'Veja de pertinho',
     faqAnyThemeAnswer:
       'Pode. Fazemos em todos os temas: basta escrever o seu no campo Tema quando fizer o pedido. Cada kit leva um nome e um tema.',
@@ -55,7 +60,7 @@ export const copy = {
     faqArtApprovalQuestion: 'Posso ver a arte antes?',
     faqAskLabel: 'Perguntar no WhatsApp',
     faqBoyBubble: 'Chama no\nWhatsApp!',
-    faqDeliveryAnswer: `Realizamos entregas em todos os bairros de Aracaju e regiões próximas, com o motoboy da nossa empresa, mediante uma pequena taxa de entrega.\nCaso a mamãe prefira solicitar a entrega por aplicativo, também é possível! Basta nos enviar o link da corrida e o código de confirmação para liberarmos o pedido.\nAs entregas são feitas ${businessHoursText()}.`,
+    faqDeliveryAnswer: `Realizamos entregas em todos os bairros de ${shop.deliveryArea}, com o motoboy da nossa empresa, mediante uma pequena taxa de entrega.\nCaso a mamãe prefira solicitar a entrega por aplicativo, também é possível! Basta nos enviar o link da corrida e o código de confirmação para liberarmos o pedido.\nAs entregas são feitas ${businessHoursText()}.`,
     faqDeliveryHeading: 'Entrega',
     faqDeliveryQuestion: 'Como funciona a entrega e a retirada?',
     faqGirlBubble: 'Ficou com\ndúvida?',
@@ -81,10 +86,10 @@ export const copy = {
     finalCallToActionHeading: 'Falta só o nome',
     finalCallToActionText:
       'Escolha as etiquetas e mande o nome, a turma e o tema da criança.\nO resto é com a gente.',
-    footerShopName: 'Ateliê Espaço Criativo',
+    footerShopName: shop.name,
     heroPromiseArt: 'Você aprova a arte antes',
-    heroPromiseDelivery: 'Entrega em Aracaju e regiões próximas',
-    homeBrandAriaLabel: 'Ateliê Espaço Criativo, início',
+    heroPromiseDelivery: `Entrega em ${shop.deliveryArea}`,
+    homeBrandAriaLabel: `${shop.name}, início`,
     homeLinkLabel: 'Início',
     howWeFulfillOrdersHeading: 'Como funciona',
     illustrativePictureLabel: 'Foto ilustrativa',
@@ -182,7 +187,7 @@ export const copy = {
     processStepChooseDetailLink: 'WhatsApp.',
     processStepChooseDetailPrefix: 'Escolha o kit e mande os dados pelo ',
     processStepDelivery: 'Entrega',
-    processStepDeliveryDetail: 'Entregamos em Aracaju e regiões próximas.',
+    processStepDeliveryDetail: `Entregamos em ${shop.deliveryArea}.`,
     processStepPersonalization: 'Personalização',
     processStepPersonalizationDetail: 'Criamos a arte com nome e tema, e você aprova.',
     processStepProduction: 'Produção',
@@ -292,7 +297,7 @@ export function schoolLabelMaterial(value: string): string {
 }
 
 export function schoolLabelPageTitle(name: string): string {
-  return `${name} | Etiquetas escolares do Ateliê Espaço Criativo`;
+  return `${name} | Etiquetas escolares do ${shop.name}`;
 }
 
 export function schoolLabelPrice(value: string): string {
@@ -325,6 +330,10 @@ export function schoolLabelTotal(count: number): string {
 
 export function studentPrice(price: string): string {
   return `+ ${price}`;
+}
+
+export function whatsappSiteMessage(reason: WhatsappReason): string {
+  return `Olá, ${shop.name}! Vim pelo site e ${reason}.`;
 }
 
 function businessDaysText(businessDays: number): string {

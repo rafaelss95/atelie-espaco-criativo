@@ -12,7 +12,7 @@ import { ButtonSize } from '#source/button';
 import { copy } from '#source/copy';
 import { IconButtonTone } from '#source/icon-button-tone';
 import { INSTAGRAM_URL } from '#source/shop';
-import { whatsappSiteOrderHref } from '#source/whatsapp-href';
+import { whatsappSiteHref } from '#source/whatsapp-href';
 ---
 <header class="header" data-part="header">
   <div class="header-content">
@@ -52,7 +52,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
         <div class="header-order-icon">
           <IconButton
             ariaLabel={copy.text.whatsappWord}
-            href={whatsappSiteOrderHref()}
+            href={whatsappSiteHref()}
             tone={IconButtonTone.WHATSAPP}
             tooltip={copy.text.whatsappWord}
           >
@@ -60,10 +60,7 @@ import { whatsappSiteOrderHref } from '#source/whatsapp-href';
           </IconButton>
         </div>
         <div class="header-order-button">
-          <WhatsAppButton
-            href={whatsappSiteOrderHref()}
-            size={ButtonSize.COMPACT}
-          />
+          <WhatsAppButton href={whatsappSiteHref()} size={ButtonSize.COMPACT} />
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { isStickerSize, stickerCount } from '#source/school-label-count';
+import { SchoolLabelMaterialKind } from '#source/school-label-material-kind';
 import {
   choicePrice,
   choiceText,
@@ -91,6 +92,21 @@ test('a label adds up its sizes only when they come together', async () => {
     'kit-completo': 112,
     'kit-ideal': 74,
     'kit-maternal': 34,
+  });
+});
+
+test('a label has a kind of material unless the shopper chooses it', async () => {
+  const labels = await activeSchoolLabels();
+  const kinds = labels.map(({ materialKind, slug }) => [slug, materialKind]);
+  expect(Object.fromEntries(kinds)).toStrictEqual({
+    'adesivo-de-vinil': SchoolLabelMaterialKind.VINYL,
+    'cartela-avulsa': null,
+    'cartela-avulsa-mista': null,
+    chaveiro: SchoolLabelMaterialKind.ACRYLIC,
+    'kit-basico': SchoolLabelMaterialKind.PAPER,
+    'kit-completo': SchoolLabelMaterialKind.PAPER,
+    'kit-ideal': SchoolLabelMaterialKind.PAPER,
+    'kit-maternal': SchoolLabelMaterialKind.VINYL,
   });
 });
 

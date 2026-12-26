@@ -21,7 +21,7 @@ import {
   hasPricedChoice,
   schoolLabelOriginalPrice,
 } from '#source/school-label-price';
-import { whatsappSiteOrderHref } from '#source/whatsapp-href';
+import { whatsappSiteHref } from '#source/whatsapp-href';
 
 type Props = { label: SchoolLabel };
 
@@ -127,7 +127,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     <Button
       dataKind={ButtonKind.WHATSAPP}
       dataPart="label-order-link"
-      href={whatsappSiteOrderHref()}
+      href={whatsappSiteHref()}
       shouldShineOnArrival
       size={ButtonSize.FULL}
     >

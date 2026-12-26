@@ -1,3 +1,4 @@
+import { WhatsappReason, whatsappSiteMessage } from '#source/copy';
 import { shop } from '#source/shop';
 
 export function whatsappMeHref(text: string): string {
@@ -6,10 +7,6 @@ export function whatsappMeHref(text: string): string {
   return url.href.replaceAll('+', '%20');
 }
 
-export function whatsappSiteOrderHref(): string {
-  return whatsappMeHref('Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.');
-}
-
-export function whatsappSiteQuestionHref(): string {
-  return whatsappMeHref('Olá, Ateliê Espaço Criativo! Vim pelo site e tenho uma dúvida.');
+export function whatsappSiteHref(reason = WhatsappReason.ORDER): string {
+  return whatsappMeHref(whatsappSiteMessage(reason));
 }

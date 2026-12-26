@@ -10,7 +10,7 @@ import { copy } from '#source/copy';
 import { SchoolChildName } from '#source/school-child-name';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { activeSchoolLabels } from '#source/school-labels';
-import { whatsappSiteOrderHref } from '#source/whatsapp-href';
+import { whatsappSiteHref } from '#source/whatsapp-href';
 
 const eagerKitCount = 2;
 const schoolLabels = await activeSchoolLabels();
@@ -54,7 +54,7 @@ const kits = schoolLabels.filter(
       </div>
       <div class="hero-section-actions" data-part="hero-actions">
         <WhatsAppButton
-          href={whatsappSiteOrderHref()}
+          href={whatsappSiteHref()}
           partId="hero-whatsapp"
           shouldShineOnArrival
           size={ButtonSize.LARGE}

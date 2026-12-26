@@ -1,5 +1,4 @@
 import { formatSpokenClock } from '#source/format-clock';
-import { formatDate } from '#source/format-date';
 
 export const shop = {
   address: {
@@ -18,10 +17,12 @@ export const shop = {
     workdays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
   },
   createdAt: '2022-01-01',
+  deliveryArea: 'Aracaju e regiões próximas',
   email: 'contato@atelieespacocriativo.com.br',
   instagram: 'atelieespacocriativo__',
   name: 'Ateliê Espaço Criativo',
   ownerBirthDate: '2001-02-04',
+  timeZone: 'America/Maceio',
   website: 'https://atelieespacocriativo.com.br',
   whatsapp: '5579999211250',
   workerHost: 'atelie.espacocriativo.workers.dev',
@@ -36,15 +37,6 @@ export function addressText(): string {
 export function businessHoursText(): string {
   const { closingTime, openingTime } = shop.businessHours;
   return `de segunda a sexta, das ${formatSpokenClock(openingTime)} às ${formatSpokenClock(closingTime)}`;
-}
-
-export function ownerAgeInYears(now: Date): number {
-  const [day = '', month = '', year = ''] = formatDate(now).split('/');
-  const [birthYear = '', birthMonth = '', birthDay = ''] = shop.ownerBirthDate.split('-');
-  const today = Date.parse(`${year}-${month}-${day}`);
-  const birthday = Date.parse(`${year}-${birthMonth}-${birthDay}`);
-  const hadBirthday = today >= birthday;
-  return Number(year) - Number(birthYear) - (hadBirthday ? 0 : 1);
 }
 
 export function pickupSentence(): string {

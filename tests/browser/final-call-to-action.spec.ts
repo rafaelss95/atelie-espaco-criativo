@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
-import { whatsappSiteOrderHref } from '#source/whatsapp-href';
+import { whatsappSiteHref } from '#source/whatsapp-href';
 import { boxesOf, boxOf, overlaps } from '#tests/browser/helpers/boxes';
 import { styleOf } from '#tests/browser/helpers/colors';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
@@ -22,7 +22,7 @@ test('the home page ends with a call to order on WhatsApp @safari', async ({ pag
   await page.goto('/');
   const ending = page.getByRole('main').locator('> section').last();
   await expect(ending.getByRole('heading')).toHaveText(copy.text.finalCallToActionHeading);
-  await expect(orderButton(ending)).toHaveAttribute('href', whatsappSiteOrderHref());
+  await expect(orderButton(ending)).toHaveAttribute('href', whatsappSiteHref());
 });
 
 for (const size of [shortPhoneViewport, phoneViewport, tabletViewport, desktopViewport]) {

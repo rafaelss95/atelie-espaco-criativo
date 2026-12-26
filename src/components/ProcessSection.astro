@@ -11,7 +11,7 @@ import SewingMachineIcon from '#components/SewingMachineIcon.astro';
 import { copy, productionTimeDetail } from '#source/copy';
 import { productionTimeRange } from '#source/production-time';
 import { activeSchoolLabels } from '#source/school-labels';
-import { whatsappSiteOrderHref } from '#source/whatsapp-href';
+import { whatsappSiteHref } from '#source/whatsapp-href';
 
 const productionTime = productionTimeRange(await activeSchoolLabels());
 ---
@@ -27,7 +27,7 @@ const productionTime = productionTimeRange(await activeSchoolLabels());
       {copy.text.processStepChooseDetailPrefix}{' '}
       <a
         class="inline-link"
-        href={whatsappSiteOrderHref()}
+        href={whatsappSiteHref()}
         rel="noopener"
         target="_blank"
       >

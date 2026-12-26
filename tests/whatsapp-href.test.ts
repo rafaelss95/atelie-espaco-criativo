@@ -1,14 +1,22 @@
 import { expect, test } from 'vitest';
+import { WhatsappReason } from '#source/copy';
 import { shop } from '#source/shop';
-import {
-  whatsappMeHref,
-  whatsappSiteOrderHref,
-  whatsappSiteQuestionHref,
-} from '#source/whatsapp-href';
+import { whatsappMeHref, whatsappSiteHref } from '#source/whatsapp-href';
 
 test('builds WhatsApp links from the shop number', () => {
-  expect(whatsappSiteOrderHref()).toContain(`https://wa.me/${shop.whatsapp}?text=`);
-  expect(messageOf(whatsappSiteQuestionHref())).toContain('tenho uma dúvida');
+  expect(whatsappSiteHref()).toContain(`https://wa.me/${shop.whatsapp}?text=`);
+});
+
+test('a WhatsApp link of the site asks for an order until it gets another reason', () => {
+  expect(messageOf(whatsappSiteHref())).toBe(
+    'Olá, Ateliê Espaço Criativo! Vim pelo site e quero fazer um pedido.',
+  );
+});
+
+test('a WhatsApp link of the site can bring a question', () => {
+  expect(messageOf(whatsappSiteHref(WhatsappReason.QUESTION))).toBe(
+    'Olá, Ateliê Espaço Criativo! Vim pelo site e tenho uma dúvida.',
+  );
 });
 
 test('keeps every sign of the message in a WhatsApp link', () => {

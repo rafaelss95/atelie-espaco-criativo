@@ -26,7 +26,7 @@ import { startReveal } from '#scripts/reveal';
 import { startStickerPiles } from '#scripts/sticker-pile';
 import { startTheme } from '#scripts/theme';
 import { startTooltip } from '#scripts/tooltips';
-import { ownerAgeInYears } from '#source/shop';
+import { ownerAgeInYears } from '#source/owner-age';
 
 let session: AbortController | null = null;
 
