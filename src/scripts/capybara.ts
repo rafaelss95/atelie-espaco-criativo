@@ -2,41 +2,37 @@ import type { Page } from '#scripts/state';
 import { CapybaraFigure } from '#scripts/capybara-figure';
 import { CapybaraWriter, startPose } from '#scripts/capybara-writer';
 import { whileMotionIsWelcome, whileSceneLasts } from '#scripts/child-scene';
-import { findPart, findParts } from '#scripts/elements';
+import { findPart } from '#scripts/elements';
 import { NameLine } from '#scripts/name-line';
 import { playEachVisit } from '#scripts/visits';
 
 export function startCapybara(page: Page): void {
   const stage = findPart('blank-label', HTMLElement);
   const capybara = findPart('capybara', HTMLElement);
-  if (stage == null || capybara == null) {
+  const root = findPart('written-name', HTMLElement);
+  if (stage == null || capybara == null || root == null) {
     return;
   }
   const arrival = arrive(capybara);
   const figure = new CapybaraFigure(capybara);
   whileMotionIsWelcome(page, (signal) => {
-    const names = findParts('written-name', HTMLElement, stage).map(
-      (root) => new NameLine({ capybara, root, stage }),
-    );
-    const [first] = names;
-    if (first == null) {
-      return;
-    }
+    const name = new NameLine({ capybara, root, stage });
     signal.addEventListener('abort', () => {
-      settle(figure, names);
+      figure.settle();
+      name.settle();
     });
-    wait(figure, names, first);
+    wait(figure, name);
     playEachVisit({
       cue: stage,
       play: (visit) => {
         visit.addEventListener('abort', () => {
           if (!signal.aborted) {
-            wait(figure, names, first);
+            wait(figure, name);
           }
         });
         whileSceneLasts(visit, async () => {
           await arrival;
-          await new CapybaraWriter(figure, first, visit).writeOften(names);
+          await new CapybaraWriter(figure, name, visit).writeOften();
         }).catch(reportError);
       },
       ratio: 0.6,
@@ -53,21 +49,7 @@ async function arrive(capybara: HTMLElement): Promise<void> {
   capybara.toggleAttribute('data-waiting', false);
 }
 
-function settle(figure: CapybaraFigure, names: ReadonlyArray<NameLine>): void {
-  figure.settle();
-  for (const [index, name] of names.entries()) {
-    name.settle();
-    if (index === 0) {
-      name.show();
-    } else {
-      name.hide();
-    }
-  }
-}
-
-function wait(figure: CapybaraFigure, names: ReadonlyArray<NameLine>, first: NameLine): void {
-  figure.draw(startPose(first));
-  for (const name of names) {
-    name.hide();
-  }
+function wait(figure: CapybaraFigure, name: NameLine): void {
+  figure.draw(startPose(name));
+  name.hide();
 }

@@ -54,7 +54,7 @@ The photo follows the finger at once and a new swipe never waits for the last on
 
 `source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name and the class of the order there while the visitor types. A new picture needs new places. An empty field keeps its own word on the labels, so the class stays there after the name comes, and a line above the fields says where the words show.
 
-The label at the end of the home page has live words on the paper, and the capybara writes the name of a child there, one letter at a time. `source/written-names.ts` holds the strokes of each letter in the order of a hand, and the pencil follows them, so a name with a new letter needs the strokes of that letter.
+The label at the end of the home page has live words on the paper, and the capybara writes the name of a child there, one letter at a time, and erases it to write it again. `source/written-name.ts` holds the strokes of each letter in the order of a hand, and the pencil follows them, so another name needs the strokes of its new letters.
 
 On a phone the paper of that label is as wide as the words of the card and stands between the title and the words. On a wide screen it stands on the right of both. The label leans on every screen, and its paper has no stitches.
 

@@ -3,7 +3,7 @@ import type { NameLine, Stroke } from '#scripts/name-line';
 import { pencilPoint } from '#scripts/capybara-figure';
 import { between } from '#scripts/child-poses';
 import { arcOf, evenly, mix, smoothly, Tweens } from '#scripts/tweens';
-import { nameSheet } from '#source/written-names';
+import { nameSheet } from '#source/written-name';
 
 const blink = { duration: 160, lid: 0.92, pause: { high: 4200, low: 1600 } } as const;
 const breath = { depth: 0.006, time: 480 } as const;
@@ -56,6 +56,7 @@ export class CapybaraWriter {
   #blinkIn: number = blink.pause.low;
   #bounce = 0;
   readonly #figure: CapybaraFigure;
+  readonly #name: NameLine;
   readonly #pose: CapybaraPose;
   readonly #signal: AbortSignal;
   #time = 0;
@@ -63,6 +64,7 @@ export class CapybaraWriter {
 
   constructor(figure: CapybaraFigure, name: NameLine, signal: AbortSignal) {
     this.#figure = figure;
+    this.#name = name;
     this.#pose = startPose(name);
     this.#signal = signal;
     this.#tweens = new Tweens(signal, (elapsed) => {
@@ -70,16 +72,15 @@ export class CapybaraWriter {
     });
   }
 
-  async writeOften(names: ReadonlyArray<NameLine>): Promise<void> {
+  async writeOften(): Promise<void> {
+    const name = this.#name;
     await this.#tweens.rest(welcome.pause);
     while (!this.#signal.aborted) {
-      for (const name of names) {
-        name.clear();
-        await this.#write(name);
-        await this.#celebrate(name);
-        await this.#erase(name);
-        name.hide();
-      }
+      name.clear();
+      await this.#write(name);
+      await this.#celebrate(name);
+      await this.#erase(name);
+      name.hide();
     }
   }
 
