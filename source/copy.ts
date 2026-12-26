@@ -131,7 +131,7 @@ export const copy = {
     labelUsesCups: 'Copos',
     labelUsesCupsPlace: 'Colado no meio',
     labelUsesKeychainPicture:
-      'Mesa com estojo, lancheira e mochila, cada um com um chaveiro com nome, ao lado de borracha, canetinha, lápis e régua',
+      'Mesa com estojo, lancheira e mochila, cada um com um chaveiro com nome, ao lado de borracha, canetinha e lápis',
     labelUsesLink: 'Veja onde usar',
     labelUsesLunchBags: 'Lancheiras',
     labelUsesLunchBagsPlace: 'Preso na alça',
