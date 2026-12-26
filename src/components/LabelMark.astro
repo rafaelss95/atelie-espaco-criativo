@@ -1,13 +1,26 @@
 ---
+import BackpackIcon from '#components/BackpackIcon.astro';
+import BottleIcon from '#components/BottleIcon.astro';
+import FoodContainerIcon from '#components/FoodContainerIcon.astro';
+import PencilCaseIcon from '#components/PencilCaseIcon.astro';
+
 type Props = { mark: string };
 
 const { mark } = Astro.props;
+const icons = new Map([
+  ['backpack', BackpackIcon],
+  ['bottle', BottleIcon],
+  ['container', FoodContainerIcon],
+  ['pencil-case', PencilCaseIcon],
+]);
+const Icon = icons.get(mark);
 ---
 <span class="label-mark lettering" data-mark={mark}>
-  {mark}
+  {Icon == null ? mark : <Icon />}
 </span>
 <style>
   .label-mark {
+    --icon-size: calc(var(--label-mark-size, 2rem) * 0.65);
     align-items: center;
     background-color: var(--label-tone);
     background-image: var(--label-mark-pattern, none);
@@ -33,17 +46,21 @@ const { mark } = Astro.props;
     --label-tone: transparent;
   }
 
-  .label-mark[data-mark='G'] {
+  .label-mark[data-mark='G'],
+  .label-mark[data-mark='pencil-case'] {
     --label-mark-ink: var(--label-tone-yellow-ink);
     --label-tone: var(--label-tone-yellow);
   }
 
-  .label-mark[data-mark='M'] {
+  .label-mark[data-mark='M'],
+  .label-mark[data-mark='backpack'],
+  .label-mark[data-mark='bottle'] {
     --label-mark-ink: var(--label-tone-teal-ink);
     --label-tone: var(--label-tone-teal);
   }
 
-  .label-mark[data-mark='P'] {
+  .label-mark[data-mark='P'],
+  .label-mark[data-mark='container'] {
     --label-mark-ink: var(--label-tone-pink-ink);
     --label-tone: var(--label-tone-pink);
   }

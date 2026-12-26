@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { labelDesks } from '#source/label-desks';
 import { labelSizes } from '#source/label-sizes';
+import { SchoolLabelCategory } from '#source/school-label-category';
 
 const desks = Object.values(labelDesks);
 
@@ -20,9 +21,8 @@ test('every desk starts with the button of the whole picture', () => {
 
 test('a desk with sizes has a button for each size', () => {
   const sizeMarks = labelSizes.map(({ mark }) => mark);
-  const sizedDesks = desks.filter(({ hasSizes }) => hasSizes);
-  expect(sizedDesks).not.toHaveLength(0);
-  for (const { views } of sizedDesks) {
+  for (const category of [SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]) {
+    const { views } = labelDesks[category];
     expect(views.map(({ mark }) => mark)).toStrictEqual(['', ...sizeMarks]);
   }
 });

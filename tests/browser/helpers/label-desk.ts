@@ -134,6 +134,14 @@ export function hiddenRoom(part: Locator): Promise<number> {
   );
 }
 
+export async function openCrowdedDesk(page: Page, path: string): Promise<Locator> {
+  await page.goto(path);
+  await fillOrder(page, crowdedOrder);
+  const desk = await openDesk(page);
+  await settlePage(page);
+  return desk;
+}
+
 export async function openDesk(page: Page): Promise<Locator> {
   await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
   const desk = page.locator('[data-part="label-desk"]');

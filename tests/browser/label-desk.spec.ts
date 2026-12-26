@@ -16,6 +16,7 @@ import {
   fillOrder,
   hiddenRoom,
   KIT_PATH,
+  openCrowdedDesk,
   openDesk,
 } from '#tests/browser/helpers/label-desk';
 import { lineCounts } from '#tests/browser/helpers/lines';
@@ -100,10 +101,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto(KIT_PATH);
-    await fillOrder(page, crowdedOrder);
-    const desk = await openDesk(page);
-    await settlePage(page);
+    const desk = await openCrowdedDesk(page, KIT_PATH);
     const names = await boxesOf(desk.locator('[data-part="label-desk-name"]'));
     for (const [index, thing] of middleThings.entries()) {
       const pin = await boxOf(

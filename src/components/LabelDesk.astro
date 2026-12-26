@@ -6,12 +6,12 @@ import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
 import { copy, labelDeskNote } from '#source/copy';
 import type { LabelDesk } from '#source/label-desks';
-import { labelSizes } from '#source/label-sizes';
 
 type Props = { desk: LabelDesk; hasOrder: boolean };
 
 const { desk, hasOrder } = Astro.props;
-const { hasSizes, labels, picture, pictureAlt, views } = desk;
+const { labels, picture, pictureAlt, views } = desk;
+const marks = views.flatMap(({ mark }) => (mark.length > 0 ? [mark] : []));
 const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
 ---
 <div class="label-desk" data-mark="" data-part="label-desk" data-zoom="">
@@ -60,17 +60,16 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
           />
         ))}
       </svg>
-      {hasSizes &&
-        labelSizes.map(({ mark }) => (
-          <span
-            aria-hidden="true"
-            class="label-desk-pin"
-            data-mark={mark}
-            data-part="label-desk-pin"
-          >
-            <LabelMark mark={mark} />
-          </span>
-        ))}
+      {marks.map((mark) => (
+        <span
+          aria-hidden="true"
+          class="label-desk-pin"
+          data-mark={mark}
+          data-part="label-desk-pin"
+        >
+          <LabelMark mark={mark} />
+        </span>
+      ))}
     </div>
     <PictureLoading />
     <PictureNote />
@@ -89,7 +88,7 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
     >
       {labelDeskNote('')}
     </p>
-    <LabelDeskSizes hasSizes={hasSizes} views={views} />
+    <LabelDeskSizes views={views} />
   </div>
 </div>
 <style>
@@ -225,6 +224,26 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
   .label-desk-pin[data-mark='P'] {
     left: 18.5%;
     top: 18.6%;
+  }
+
+  .label-desk-pin[data-mark='backpack'] {
+    left: 41.9%;
+    top: 13%;
+  }
+
+  .label-desk-pin[data-mark='bottle'] {
+    left: 18.4%;
+    top: 32%;
+  }
+
+  .label-desk-pin[data-mark='container'] {
+    left: 72.9%;
+    top: 41.1%;
+  }
+
+  .label-desk-pin[data-mark='pencil-case'] {
+    left: 40.5%;
+    top: 64.5%;
   }
 
   .label-desk-scene {

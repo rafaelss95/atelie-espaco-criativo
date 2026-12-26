@@ -5,8 +5,8 @@
 }
 
 .icon:not([data-size='medium'], [data-size='small']) {
-  height: 1.125rem;
-  width: 1.125rem;
+  height: var(--icon-size, 1.125rem);
+  width: var(--icon-size, 1.125rem);
 }
 
 .icon[data-size='medium'] {
