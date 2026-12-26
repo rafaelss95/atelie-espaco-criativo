@@ -11,6 +11,7 @@ import {
   laptopViewport,
   narrowPhoneViewport,
   phoneViewport,
+  smallPhoneViewport,
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
@@ -207,8 +208,8 @@ for (const viewport of [tabletViewport, laptopViewport]) {
   });
 }
 
-for (const viewport of [narrowPhoneViewport, phoneViewport]) {
-  test(`the total has the former price above the new one at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+for (const viewport of [narrowPhoneViewport, smallPhoneViewport, phoneViewport]) {
+  test(`the note of the delivery stands below the name of the total and above the new price at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -221,7 +222,9 @@ for (const viewport of [narrowPhoneViewport, phoneViewport]) {
       const difference = final.x + final.width - reduction.x - reduction.width;
       expect(Math.abs(difference), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
       expect(reduction.y, slug).toBeLessThan(name.y + name.height);
-      for (const part of [name, note, reduction]) {
+      expect(note.x, slug).toBe(name.x);
+      expect(note.y, slug).toBeGreaterThanOrEqual(name.y + name.height);
+      for (const part of [note, reduction]) {
         expect(part.y + part.height, slug).toBeLessThanOrEqual(final.y + EDGE_IN_PIXELS);
       }
     }
