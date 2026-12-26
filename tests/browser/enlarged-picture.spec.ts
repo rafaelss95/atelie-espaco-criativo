@@ -4,7 +4,7 @@ import { copy } from '#source/copy';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import { holdPictures } from '#tests/browser/helpers/hold-pictures';
 import { openPhoto } from '#tests/browser/helpers/label-gallery';
-import { settlePage } from '#tests/browser/helpers/motion';
+import { settlePage, withoutMotion } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
@@ -32,6 +32,8 @@ const labels = [
   mixedSheet,
   { name: 'Chaveiro', slug: 'chaveiro' },
 ];
+
+test.use(withoutMotion);
 
 for (const label of labels) {
   test(`the picture of ${label.slug} fills a phone held upright @safari @no-tablet`, async ({
@@ -120,6 +122,7 @@ test('the title, the close button, and the note stay on the screen of a narrow p
 test('a pencil writes in the middle of the frame while the picture loads @safari', async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/catalogo/kit-basico');
   await holdPictures(page);
   const gallery = await openPhoto(page);

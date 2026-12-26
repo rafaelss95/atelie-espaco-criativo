@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { boxesOf, boxOf, centerOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import { TRANSPARENT } from '#tests/browser/helpers/colors';
-import { settle } from '#tests/browser/helpers/motion';
+import { settle, withoutMotion } from '#tests/browser/helpers/motion';
 import { tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
@@ -25,6 +25,8 @@ const kitSlugs = ['kit-maternal', 'kit-basico', 'kit-ideal', 'kit-completo'];
 const measuredSlugs = ['adesivo-de-vinil', 'chaveiro', 'kit-basico', 'kit-completo'];
 const sheetSlugs = ['cartela-avulsa', 'cartela-avulsa-mista'];
 const itemSlugs = [kitSlugs, sheetSlugs, ['adesivo-de-vinil', 'chaveiro']].flat();
+
+test.use(withoutMotion);
 
 for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
   test(`the page of ${slug} draws every keychain that comes as a gift`, async ({ page }) => {

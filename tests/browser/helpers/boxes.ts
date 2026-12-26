@@ -6,9 +6,10 @@ const CENTER_RATIO = 0.5;
 const EDGE_TOLERANCE_IN_PIXELS = 1;
 const OVERLAP_TOLERANCE_IN_PIXELS = 2;
 
-export async function boxesOf(locator: Locator): Promise<Box[]> {
-  const items = await locator.filter({ visible: true }).all();
-  return Promise.all(items.map((item) => boxOf(item)));
+export function boxesOf(locator: Locator): Promise<Box[]> {
+  return locator
+    .filter({ visible: true })
+    .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect()));
 }
 
 export async function boxOf(locator: Locator): Promise<Box> {

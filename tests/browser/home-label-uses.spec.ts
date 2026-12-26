@@ -43,8 +43,7 @@ for (const viewport of [
   test(`every size opens the photo of its things at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
-    await page.setViewportSize(viewport);
-    await page.goto('/');
+    await openGalleryWithoutMotion(page, '/', viewport);
     for (const size of labelSizes) {
       await openerOf(page, size).click();
       await settlePage(page);
