@@ -74,7 +74,9 @@ const { label, photos } = Astro.props;
   }
 
   .label-gallery-thumbnails-button:active {
-    scale: 0.95;
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.95;
+    }
   }
 
   .label-gallery-thumbnails-button:hover:not([aria-current]) {

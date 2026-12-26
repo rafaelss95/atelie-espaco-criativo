@@ -5,7 +5,8 @@ import type { SchoolLabel } from '#source/school-labels';
 
 type Props = { isFirst?: boolean; label: SchoolLabel; sizes: string };
 
-const largeWidthInPixels = 1200;
+const largestWidthInPixels = 1200;
+const leastLargeWidthInPixels = 900;
 const pictures = import.meta.glob<PictureModule>(
   '/src/assets/school-labels/*.webp',
   { eager: true },
@@ -14,8 +15,8 @@ const { isFirst = false, label, sizes } = Astro.props;
 const picture =
   pictures[`/src/assets/school-labels/${label.pictureName}.webp`]?.default;
 const largeWidths =
-  picture != null && picture.width >= largeWidthInPixels
-    ? [largeWidthInPixels]
+  picture != null && picture.width >= leastLargeWidthInPixels
+    ? [Math.min(picture.width, largestWidthInPixels)]
     : [];
 
 type PictureModule = { default: ImageMetadata };
