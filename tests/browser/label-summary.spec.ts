@@ -37,14 +37,15 @@ for (const viewport of [narrowPhoneViewport, phoneViewport, largePhoneViewport])
     page,
   }) => {
     await page.setViewportSize(viewport);
-    for (const { slug } of labels) {
+    for (const { material, materialUse, slug } of labels) {
       await page.goto(`/catalogo/${slug}`);
       const summary = page.locator('[data-part="school-label-summary"]');
       const top = await boxOf(summary);
       const name = await boxOf(summary.locator('[data-part="label-title"]'));
-      const material = summary.locator('[data-part="label-material"]');
-      const words = await boxOf(material);
-      await expect(material, slug).toHaveCSS('text-align', 'end');
+      const details = summary.locator('[data-part="label-material"]');
+      const words = await boxOf(details);
+      await expect(details, slug).toHaveText(`${material} ${materialUse}`);
+      await expect(details, slug).toHaveCSS('text-align', 'end');
       expect(words.x, slug).toBeGreaterThan(name.x + name.width);
       const roomAfter = top.x + top.width - words.x - words.width;
       expect(Math.abs(roomAfter - (name.x - top.x)), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);

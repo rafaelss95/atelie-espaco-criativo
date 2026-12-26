@@ -26,6 +26,7 @@ import {
   laptopViewport,
   narrowPhoneViewport,
   phoneViewport,
+  tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Helena';
@@ -142,10 +143,10 @@ test('a kit tells its material at the top alone', async ({ page }) => {
   await expect(page.locator('[data-part="included-sizes"]')).not.toContainText('Papel');
 });
 
-test('every label tells its material and its use below its name on a phone @no-tablet', async ({
+test('every label tells its material and its use below its name on a tablet @no-tablet', async ({
   page,
 }) => {
-  await page.setViewportSize(phoneViewport);
+  await page.setViewportSize(tabletViewport);
   for (const { material, materialUse, slug } of await activeSchoolLabels()) {
     await page.goto(`/catalogo/${slug}`);
     const words = page.locator('[data-part="label-material"]');

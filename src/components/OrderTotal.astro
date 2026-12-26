@@ -37,7 +37,9 @@ const { amount, originalAmount } = Astro.props;
     min-height: var(--total-height, auto);
 
     @media (--large-screen) {
-      grid-template: 'name note former final' auto / auto minmax(0, 1fr) auto auto;
+      grid-template:
+        'name note former final' auto / auto minmax(0, 1fr)
+        auto auto;
       padding: 0 var(--card-room);
     }
 
@@ -61,6 +63,7 @@ const { amount, originalAmount } = Astro.props;
     @media (--small-screen) {
       display: flex;
       flex-wrap: wrap;
+      justify-content: end;
     }
   }
 
@@ -104,10 +107,6 @@ const { amount, originalAmount } = Astro.props;
   .order-total-reduction {
     grid-area: former;
     justify-self: end;
-
-    @media (--small-screen) {
-      margin-inline-start: auto;
-    }
   }
 
   .order-total-reduction,
