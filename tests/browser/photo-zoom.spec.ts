@@ -11,8 +11,11 @@ import {
   photoButton,
   shownSlide,
 } from '#tests/browser/helpers/label-gallery';
+import { expectLetteredPicture } from '#tests/browser/helpers/lettered-picture';
+import { fillOrder } from '#tests/browser/helpers/order-fields';
 
 const KIT_PATH = '/catalogo/kit-basico';
+const LARGE_SIZES_PATTERN = /^\d+px$/u;
 const PLACE_TOLERANCE_IN_PIXELS = 1;
 const ZOOM = 2;
 const places = [
@@ -37,6 +40,24 @@ for (const { path, views } of galleryItems) {
 test('the enlarged photo grows around the mouse too @mouse', async ({ page }) => {
   await page.goto(KIT_PATH);
   await expectZoom(page, await openPhoto(page));
+});
+
+test('the photo with the words of the order gets as sharp as the first one while it grows @mouse', async ({
+  page,
+}) => {
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  const pictures = ['school-label-picture', 'blank-label-picture'].map((part) =>
+    shownSlide(gallery).locator(`[data-part="${part}"]`),
+  );
+  for (const picture of pictures) {
+    await expect(picture).not.toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
+    await shownSlide(gallery).hover();
+    await expect(picture).toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
+    await page.mouse.move(0, 0);
+    await fillOrder(page, { name: 'Ana', schoolClass: '2º B' });
+    await expectLetteredPicture(gallery, { name: 'Ana', schoolClass: '2º B' });
+  }
 });
 
 test('a click on the photo that grew opens it enlarged @mouse', async ({ page }) => {

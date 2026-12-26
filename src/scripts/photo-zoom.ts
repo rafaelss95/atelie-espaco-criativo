@@ -61,15 +61,22 @@ function setSizes(picture: HTMLPictureElement, sizes: string): void {
 }
 
 function sharpen(slide: HTMLElement): void {
-  const picture = slide.querySelector('picture');
+  const picture = shownPicture(slide);
   const image = picture?.querySelector('img');
-  if (picture == null || image == null || Object.hasOwn(slide.dataset, 'sharp')) {
+  if (picture == null || image == null || Object.hasOwn(picture.dataset, 'sharp')) {
     return;
   }
-  slide.toggleAttribute('data-sharp', true);
+  picture.toggleAttribute('data-sharp', true);
   bringLargePhoto(picture, largeSizes(image)).catch(() => {
-    slide.toggleAttribute('data-sharp', false);
+    picture.toggleAttribute('data-sharp', false);
   });
+}
+
+function shownPicture(slide: HTMLElement): HTMLPictureElement | null {
+  return (
+    slide.querySelector<HTMLPictureElement>('[data-part="lettered-picture"][data-shown] picture') ??
+    slide.querySelector('picture')
+  );
 }
 
 type ZoomParts = { frame: HTMLElement; track: HTMLElement };
