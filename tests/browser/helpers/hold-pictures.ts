@@ -1,14 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
+import { holdFiles } from '#tests/browser/helpers/hold-files';
 
-export async function holdPictures(page: Page): Promise<() => void> {
-  const { promise: permission, resolve } = Promise.withResolvers<boolean>();
-  await page.route(/\.(?:avif|webp)$/u, async (route) => {
-    await permission;
-    await route.continue();
-  });
-  return () => {
-    resolve(true);
-  };
+export function holdPictures(page: Page): Promise<() => void> {
+  return holdFiles(page, /\.(?:avif|webp)$/u);
 }
 
 export function isPictureDrawn(picture: Locator): Promise<boolean> {

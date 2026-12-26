@@ -130,6 +130,8 @@ The thumbnails stand right below the photo of every item and its line, in the mi
 
 On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. On a narrower screen the order is one column and the total comes far below. The top of a tablet or a small laptop keeps the price, and a phone leaves it to the order bar. The bar stays in sight down to the order button below the total, and leaves only while the shopper writes in a field, so it never covers the words above the keyboard.
 
+Nothing at the foot of a phone moves while a page opens. The order bar comes with the page, already in its place, and the scripts only take it away. The notice of the cookies opens right above it.
+
 On a wide screen the card below the name has the picture, the fields, and the choices side by side. The fields stand beside the picture, because the photos show the name. The extra stands right above the total, because it changes the price. The total and the order button run below the fields and the choices, and the total is the only place with the price.
 
 When a press ends the writing in a field, the order bar of a phone comes back after that press, so it never takes a tap meant for what is below it.
