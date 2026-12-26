@@ -26,23 +26,35 @@ import {
 
 const desks = [
   {
-    names: [copy.text.labelDeskWhole, copy.text.labelDeskBottles, copy.text.labelDeskContainers],
+    names: [
+      copy.text.labelDeskWhole,
+      copy.text.labelDeskBottles,
+      copy.text.labelDeskContainers,
+      copy.text.labelDeskCups,
+    ],
     path: '/catalogo/adesivo-de-vinil',
     places: stickerPlaces,
     things: [
       copy.text.labelDeskWholeThings,
       copy.text.labelDeskBottlesPlace,
       copy.text.labelDeskContainersPlace,
+      copy.text.labelDeskCupsPlace,
     ],
   },
   {
-    names: [copy.text.labelDeskWhole, copy.text.labelDeskBackpacks, copy.text.labelDeskPencilCases],
+    names: [
+      copy.text.labelDeskWhole,
+      copy.text.labelDeskBackpacks,
+      copy.text.labelDeskPencilCases,
+      copy.text.labelDeskLunchBags,
+    ],
     path: '/catalogo/chaveiro',
     places: keychainPlaces,
     things: [
       copy.text.labelDeskWholeThings,
       copy.text.labelDeskBackpacksPlace,
       copy.text.labelDeskPencilCasesPlace,
+      copy.text.labelDeskLunchBagsPlace,
     ],
   },
 ];
@@ -96,6 +108,25 @@ for (const { names, path, places, things } of desks) {
         await expectNear(desk, mark);
         await desk.getByRole('button', { name: copy.text.labelDeskWhole }).click();
         await settlePage(page);
+      }
+    });
+  }
+
+  for (const viewport of [
+    { height: 553, width: 375 },
+    { height: 568, width: 320 },
+  ]) {
+    test(`every name stays inside its button on the desk of ${path} at ${String(viewport.width)} pixels @no-tablet`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(path);
+      const desk = await openDesk(page);
+      for (const button of await desk.locator('[data-part="label-desk-size"]').all()) {
+        const box = await boxOf(button);
+        const name = await boxOf(button.locator('strong'));
+        expect(name.x).toBeGreaterThan(box.x);
+        expect(name.x + name.width).toBeLessThan(box.x + box.width);
       }
     });
   }

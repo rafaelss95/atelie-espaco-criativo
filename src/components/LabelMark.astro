@@ -1,7 +1,9 @@
 ---
 import BackpackIcon from '#components/BackpackIcon.astro';
 import BottleIcon from '#components/BottleIcon.astro';
+import CupIcon from '#components/CupIcon.astro';
 import FoodContainerIcon from '#components/FoodContainerIcon.astro';
+import LunchBagIcon from '#components/LunchBagIcon.astro';
 import PencilCaseIcon from '#components/PencilCaseIcon.astro';
 
 type Props = { mark: string };
@@ -11,6 +13,8 @@ const icons = new Map([
   ['backpack', BackpackIcon],
   ['bottle', BottleIcon],
   ['container', FoodContainerIcon],
+  ['cup', CupIcon],
+  ['lunch-bag', LunchBagIcon],
   ['pencil-case', PencilCaseIcon],
 ]);
 const Icon = icons.get(mark);
@@ -23,7 +27,6 @@ const Icon = icons.get(mark);
     --icon-size: calc(var(--label-mark-size, 2rem) * 0.65);
     align-items: center;
     background-color: var(--label-tone);
-    background-image: var(--label-mark-pattern, none);
     border: var(--label-mark-border, 0.1875rem) solid var(--color-fixed-white);
     border-radius: 50%;
     box-shadow: var(--shadow-small);
@@ -37,16 +40,8 @@ const Icon = icons.get(mark);
     width: var(--label-mark-size, 2rem);
   }
 
-  .label-mark[data-mark=''] {
-    --label-mark-pattern: conic-gradient(
-      var(--label-tone-pink) 33.3%,
-      var(--label-tone-teal) 33.3% 66.6%,
-      var(--label-tone-yellow) 66.6%
-    );
-    --label-tone: transparent;
-  }
-
   .label-mark[data-mark='G'],
+  .label-mark[data-mark='cup'],
   .label-mark[data-mark='pencil-case'] {
     --label-mark-ink: var(--label-tone-yellow-ink);
     --label-tone: var(--label-tone-yellow);
@@ -60,7 +55,8 @@ const Icon = icons.get(mark);
   }
 
   .label-mark[data-mark='P'],
-  .label-mark[data-mark='container'] {
+  .label-mark[data-mark='container'],
+  .label-mark[data-mark='lunch-bag'] {
     --label-mark-ink: var(--label-tone-pink-ink);
     --label-tone: var(--label-tone-pink);
   }

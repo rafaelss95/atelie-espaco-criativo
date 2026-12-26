@@ -6,12 +6,13 @@ import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
 import { copy, labelDeskNote } from '#source/copy';
 import type { LabelDesk } from '#source/label-desks';
+import { labelDeskMarks } from '#source/label-desks';
 
 type Props = { desk: LabelDesk; hasOrder: boolean };
 
 const { desk, hasOrder } = Astro.props;
 const { labels, picture, pictureAlt, views } = desk;
-const marks = views.flatMap(({ mark }) => (mark.length > 0 ? [mark] : []));
+const marks = labelDeskMarks(views);
 const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
 ---
 <div class="label-desk" data-mark="" data-part="label-desk" data-zoom="">
@@ -227,23 +228,33 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
   }
 
   .label-desk-pin[data-mark='backpack'] {
-    left: 41.9%;
-    top: 13%;
+    left: 30%;
+    top: 15%;
   }
 
   .label-desk-pin[data-mark='bottle'] {
-    left: 18.4%;
-    top: 32%;
+    left: 14.6%;
+    top: 36%;
   }
 
   .label-desk-pin[data-mark='container'] {
-    left: 72.9%;
-    top: 41.1%;
+    left: 69%;
+    top: 45.5%;
+  }
+
+  .label-desk-pin[data-mark='cup'] {
+    left: 42%;
+    top: 25.5%;
+  }
+
+  .label-desk-pin[data-mark='lunch-bag'] {
+    left: 80.5%;
+    top: 46%;
   }
 
   .label-desk-pin[data-mark='pencil-case'] {
-    left: 40.5%;
-    top: 64.5%;
+    left: 30%;
+    top: 65%;
   }
 
   .label-desk-scene {

@@ -1,17 +1,19 @@
 ---
 import LabelMark from '#components/LabelMark.astro';
+import LabelMarks from '#components/LabelMarks.astro';
 import ZoomIcon from '#components/ZoomIcon.astro';
 import { copy } from '#source/copy';
 import type { LabelDeskView } from '#source/label-desks';
+import { labelDeskMarks } from '#source/label-desks';
 
 type Props = { views: ReadonlyArray<LabelDeskView> };
 
 const { views } = Astro.props;
+const marks = labelDeskMarks(views);
 ---
 <div
   aria-label={copy.text.labelDeskViews}
   class="label-desk-sizes"
-  data-count={views.length}
   data-part="label-desk-sizes"
   role="group"
 >
@@ -24,7 +26,11 @@ const { views } = Astro.props;
       type="button"
     >
       <span class="label-desk-sizes-mark">
-        <LabelMark mark={mark} />
+        {mark.length === 0 ? (
+          <LabelMarks marks={marks} />
+        ) : (
+          <LabelMark mark={mark} />
+        )}
       </span>{' '}
       <strong class="label-desk-sizes-measure">{name}</strong>{' '}
       <span class="label-desk-sizes-things" data-part="label-desk-things">
@@ -49,10 +55,7 @@ const { views } = Astro.props;
 
     @media (--short-upright) {
       gap: var(--space-6);
-      grid-template-columns: repeat(
-        var(--desk-size-columns, 4),
-        minmax(0, 1fr)
-      );
+      grid-template-columns: repeat(4, minmax(min-content, 1fr));
     }
 
     @media (--tall-wide) {
@@ -71,7 +74,6 @@ const { views } = Astro.props;
     border-radius: var(--radius-14);
     color: var(--color-accent);
     display: grid;
-    grid-column: var(--desk-size-span, auto);
     position: relative;
 
     @media (--low-wide) {
@@ -80,12 +82,12 @@ const { views } = Astro.props;
 
     @media (--low-wide), (--tall-upright) {
       --label-mark-size: 1.5rem;
+      --label-marks-size: 2rem;
       align-content: start;
       gap: var(--space-4) var(--space-8);
-      grid-template: var(
-        --desk-size-areas,
-        'mark measure' 'things things' / auto minmax(0, 1fr)
-      );
+      grid-template:
+        'mark measure' 'things things'
+        / auto minmax(0, 1fr);
       padding: var(--desk-size-padding, var(--space-8))
         var(--desk-size-side-padding, var(--space-10));
       text-align: start;
@@ -97,14 +99,16 @@ const { views } = Astro.props;
 
     @media (--short-upright) {
       --label-mark-size: 1.5rem;
+      --label-marks-size: 2rem;
       gap: var(--space-4);
-      grid-template: 'mark' 'measure' / minmax(0, 1fr);
+      grid-template: 'mark' 'measure' / auto;
       justify-items: center;
       min-height: var(--touch-size);
-      padding: var(--space-6) 0;
+      padding: var(--space-6) var(--space-2);
     }
 
     @media (--tall-wide) {
+      --label-marks-size: 2.625rem;
       align-content: center;
       gap: var(--space-4) var(--space-10);
       grid-template:
@@ -168,17 +172,20 @@ const { views } = Astro.props;
       font-size: var(--font-size-20);
     }
 
+    @media (--screen-up-to-20) {
+      --desk-short-measure-size: var(--font-size-12);
+    }
+
     @media (--screen-up-to-60) {
       font-size: var(--desk-measure-size, var(--font-size-16));
     }
 
     @media (--short-upright) {
-      --desk-measure-size: var(--font-size-14);
+      --desk-measure-size: var(--desk-short-measure-size, var(--font-size-14));
     }
   }
 
   .label-desk-sizes-things {
-    align-self: var(--desk-things-alignment, auto);
     color: var(--color-text);
     font-weight: 600;
     line-height: var(--line-height-snug);
@@ -213,18 +220,6 @@ const { views } = Astro.props;
 
     @media (--tall-wide) {
       --desk-things-breaks: normal;
-    }
-  }
-
-  .label-desk-sizes[data-count='3'] {
-    --desk-size-columns: 3;
-  }
-
-  .label-desk-sizes[data-count='3'] .label-desk-sizes-button:first-child {
-    @media (--low-wide), (--tall-upright) {
-      --desk-size-areas: 'mark measure things' / auto auto minmax(0, 1fr);
-      --desk-size-span: 1 / -1;
-      --desk-things-alignment: center;
     }
   }
 </style>

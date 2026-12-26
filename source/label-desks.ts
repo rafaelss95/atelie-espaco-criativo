@@ -23,6 +23,11 @@ const keychainDesk: LabelDesk = {
       name: copy.text.labelDeskPencilCases,
       things: copy.text.labelDeskPencilCasesPlace,
     },
+    {
+      mark: 'lunch-bag',
+      name: copy.text.labelDeskLunchBags,
+      things: copy.text.labelDeskLunchBagsPlace,
+    },
   ],
 };
 const schoolDesk: LabelDesk = {
@@ -46,6 +51,7 @@ const stickerDesk: LabelDesk = {
       name: copy.text.labelDeskContainers,
       things: copy.text.labelDeskContainersPlace,
     },
+    { mark: 'cup', name: copy.text.labelDeskCups, things: copy.text.labelDeskCupsPlace },
   ],
 };
 export const labelDesks: Readonly<Record<SchoolLabelCategory, LabelDesk>> = {
@@ -54,6 +60,10 @@ export const labelDesks: Readonly<Record<SchoolLabelCategory, LabelDesk>> = {
   [SchoolLabelCategory.SHEET]: schoolDesk,
   [SchoolLabelCategory.STICKER]: stickerDesk,
 };
+
+export function labelDeskMarks(views: ReadonlyArray<LabelDeskView>): string[] {
+  return views.flatMap(({ mark }) => (mark.length > 0 ? [mark] : []));
+}
 
 type DeskLabel = {
   mark: string;

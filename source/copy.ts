@@ -99,15 +99,19 @@ export const copy = {
     labelDeskBottlesPlace: 'Colado na frente',
     labelDeskContainers: 'Vasilhas',
     labelDeskContainersPlace: 'Colado na tampa',
+    labelDeskCups: 'Copos',
+    labelDeskCupsPlace: 'Colado na frente',
     labelDeskKeychainPicture:
-      'Mesa com mochila e estojo, cada um com um chaveiro com nome, ao lado de lápis, canetinha, régua e borracha',
+      'Mesa com mochila, estojo e lancheira, cada um com um chaveiro com nome, ao lado de lápis, canetinha, régua e borracha',
+    labelDeskLunchBags: 'Lancheiras',
+    labelDeskLunchBagsPlace: 'Preso na alça',
     labelDeskNameHint: 'Preencha o nome no pedido para ver aqui no lugar de "Nome".',
     labelDeskPencilCases: 'Estojos',
     labelDeskPencilCasesPlace: 'Preso no zíper',
     labelDeskPicture:
       'Mesa com material escolar etiquetado: lápis, canetinha, tesoura, cola, régua, borracha, caderno, livro e pasta',
     labelDeskStickerPicture:
-      'Mesa com garrafa, marmita e pote de lanche, cada um com um adesivo redondo com nome',
+      'Mesa com garrafa, copo, marmita e pote de lanche, cada um com um adesivo redondo com nome',
     labelDeskTouchHint: 'Toque ou use dois dedos para ampliar.',
     labelDeskViews: 'O que ver na mesa',
     labelDeskWhole: 'Tudo',
