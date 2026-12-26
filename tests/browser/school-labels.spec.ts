@@ -23,6 +23,7 @@ import { reachableLink } from '#tests/browser/helpers/navigation';
 import { orderMessage } from '#tests/browser/helpers/order-message';
 import {
   desktopViewport,
+  laptopViewport,
   narrowPhoneViewport,
   phoneViewport,
 } from '#tests/browser/helpers/viewports';
@@ -242,6 +243,7 @@ test('the enlarged photos close with the keyboard and with a click outside', asy
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
+  await page.setViewportSize(laptopViewport);
   await opener.click();
   await expect(dialog).toBeVisible();
   await page.mouse.click(EDGE_IN_PIXELS, EDGE_IN_PIXELS);

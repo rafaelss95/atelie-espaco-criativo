@@ -91,7 +91,9 @@ test('the sizes go from the small one to the large one', async ({ page }) => {
 
 test('the choices of the loose sheet hold nothing but their cards', async ({ page }) => {
   await page.goto(SHEET_PATH);
-  await expect(page.getByRole('group').getByRole('button')).toHaveCount(0);
+  const choices = page.locator('[data-part="label-form"]').getByRole('group');
+  await expect(choices).not.toHaveCount(0);
+  await expect(choices.getByRole('button')).toHaveCount(0);
 });
 
 test('the loose sheet asks for its material before its size', async ({ page }) => {

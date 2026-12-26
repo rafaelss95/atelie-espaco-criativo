@@ -13,6 +13,7 @@ import {
   photoButton,
 } from '#tests/browser/helpers/label-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { laptopViewport } from '#tests/browser/helpers/viewports';
 
 const CHILD_NAME = 'Laura';
 const EDGE_IN_PIXELS = 2;
@@ -24,6 +25,7 @@ const backButton = {
   close: async (page: Page): Promise<void> => {
     await page.goBack();
   },
+  screen: {},
   way: 'the back button',
 };
 const closings = [
@@ -31,82 +33,93 @@ const closings = [
     close: async (page: Page): Promise<void> => {
       await page.getByRole('button', { name: copy.text.closeButton }).click();
     },
+    screen: {},
     way: 'the close button',
   },
   {
     close: async (page: Page): Promise<void> => {
       await page.keyboard.press('Escape');
     },
+    screen: {},
     way: 'Escape',
   },
   {
     close: async (page: Page): Promise<void> => {
       await page.mouse.click(EDGE_IN_PIXELS, EDGE_IN_PIXELS);
     },
+    screen: { viewport: laptopViewport },
     way: 'a click outside',
   },
   backButton,
 ];
 
-for (const { close, way } of closings) {
-  test(`${way} closes the photo and keeps the page, the order, and its place @safari`, async ({
-    page,
-  }) => {
-    await page.goto(KIT_PATH);
-    await nameField(page).fill(CHILD_NAME);
-    const opener = photoButton(pageGallery(page));
-    await opener.scrollIntoViewIfNeeded();
-    await settlePage(page);
-    const before = await boxOf(opener);
-    await opener.click();
-    await expect(page).toHaveURL(`${KIT_PATH}?foto`);
-    await settlePage(page);
-    await close(page);
-    await expect(dialogOf(page)).toBeHidden();
-    await expect(page).toHaveURL(KIT_PATH);
-    await expect(nameField(page)).toHaveValue(CHILD_NAME);
-    const after = await boxOf(opener);
-    expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(PLACE_TOLERANCE_IN_PIXELS);
-  });
+for (const { close, screen, way } of closings) {
+  test.describe(`with ${way}`, () => {
+    test.use(screen);
 
-  test(`no step is left in the history after ${way} @safari`, async ({ page }) => {
-    await page.goto('/');
-    await page.goto(KIT_PATH);
-    for (const gallery of [pageGallery(page), pageGallery(page)]) {
-      await photoButton(gallery).click();
+    test(`${way} closes the photo and keeps the page, the order, and its place @safari`, async ({
+      page,
+    }) => {
+      await page.goto(KIT_PATH);
+      await nameField(page).fill(CHILD_NAME);
+      const opener = photoButton(pageGallery(page));
+      await opener.scrollIntoViewIfNeeded();
+      await settlePage(page);
+      const before = await boxOf(opener);
+      await opener.click();
+      await expect(page).toHaveURL(`${KIT_PATH}?foto`);
       await settlePage(page);
       await close(page);
       await expect(dialogOf(page)).toBeHidden();
       await expect(page).toHaveURL(KIT_PATH);
-    }
-    await page.goBack();
-    await expect(page).toHaveURL('/');
-  });
+      await expect(nameField(page)).toHaveValue(CHILD_NAME);
+      const after = await boxOf(opener);
+      expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(PLACE_TOLERANCE_IN_PIXELS);
+    });
 
-  test(`${way} closes a dialog that came from a link, after a touch on it @safari`, async ({
-    page,
-  }) => {
-    await page.goto(`${KIT_PATH}?foto=medias`);
-    await choicesOf(dialogGallery(page)).last().click();
-    await settlePage(page);
-    await close(page);
-    await expect(dialogOf(page)).toBeHidden();
-    await expect(page).toHaveURL(KIT_PATH);
-    await expect(page.getByRole('heading', { level: 1, name: KIT_NAME })).toBeVisible();
+    test(`no step is left in the history after ${way} @safari`, async ({ page }) => {
+      await page.goto('/');
+      await page.goto(KIT_PATH);
+      for (const gallery of [pageGallery(page), pageGallery(page)]) {
+        await photoButton(gallery).click();
+        await settlePage(page);
+        await close(page);
+        await expect(dialogOf(page)).toBeHidden();
+        await expect(page).toHaveURL(KIT_PATH);
+      }
+      await page.goBack();
+      await expect(page).toHaveURL('/');
+    });
+
+    test(`${way} closes a dialog that came from a link, after a touch on it @safari`, async ({
+      page,
+    }) => {
+      await page.goto(`${KIT_PATH}?foto=medias`);
+      await choicesOf(dialogGallery(page)).last().click();
+      await settlePage(page);
+      await close(page);
+      await expect(dialogOf(page)).toBeHidden();
+      await expect(page).toHaveURL(KIT_PATH);
+      await expect(page.getByRole('heading', { level: 1, name: KIT_NAME })).toBeVisible();
+    });
   });
 }
 
-for (const { close, way } of closings.filter((closing) => closing !== backButton)) {
-  test(`${way} closes a dialog that came from a link at once @safari`, async ({ page }) => {
-    await page.goto('/');
-    await page.goto(`${KIT_PATH}?foto=medias`);
-    await expect(dialogOf(page)).toBeVisible();
-    await settlePage(page);
-    await close(page);
-    await expect(dialogOf(page)).toBeHidden();
-    await expect(page).toHaveURL(KIT_PATH);
-    await page.goBack();
-    await expect(page).toHaveURL('/');
+for (const { close, screen, way } of closings.filter((closing) => closing !== backButton)) {
+  test.describe(`with ${way}`, () => {
+    test.use(screen);
+
+    test(`${way} closes a dialog that came from a link at once @safari`, async ({ page }) => {
+      await page.goto('/');
+      await page.goto(`${KIT_PATH}?foto=medias`);
+      await expect(dialogOf(page)).toBeVisible();
+      await settlePage(page);
+      await close(page);
+      await expect(dialogOf(page)).toBeHidden();
+      await expect(page).toHaveURL(KIT_PATH);
+      await page.goBack();
+      await expect(page).toHaveURL('/');
+    });
   });
 }
 
