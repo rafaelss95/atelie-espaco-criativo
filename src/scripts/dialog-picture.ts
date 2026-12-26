@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import { findPart } from '#scripts/elements';
 import { startPictureLoading } from '#scripts/picture-loading';
 
@@ -9,8 +10,8 @@ export function startDialogPicture(dialog: HTMLElement, signal: AbortSignal): vo
   if (frame == null || picture == null) {
     return;
   }
-  const width = Number(picture.getAttribute('width'));
-  const ratio = width / Number(picture.getAttribute('height'));
+  const width = numberFrom(picture.getAttribute('width'));
+  const ratio = width / numberFrom(picture.getAttribute('height'));
   dialog.style.setProperty('--picture-ratio', String(ratio));
   dialog.style.setProperty('--picture-width', `${String(width)}px`);
   startPictureLoading(frame, picture, signal);
@@ -29,7 +30,7 @@ function startPictureView(
   const observer = new ResizeObserver(() => {
     const hiddenWidth = view.scrollWidth - view.clientWidth;
     const [place] = getComputedStyle(picture).objectPosition.split('%');
-    view.scrollLeft = (hiddenWidth * Number(place)) / WHOLE_IN_PERCENT;
+    view.scrollLeft = (hiddenWidth * numberFrom(place)) / WHOLE_IN_PERCENT;
     view.tabIndex = hiddenWidth > 0 ? 0 : -1;
   });
   observer.observe(picture);

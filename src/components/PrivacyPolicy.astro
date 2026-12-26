@@ -1,5 +1,6 @@
 ---
 import type { Metrics } from '#source/metrics';
+import { instantFrom } from '@rafaelss95/toolkit/parsed-date';
 import BackLink from '#components/BackLink.astro';
 import { copy, WhatsappReason } from '#source/copy';
 import { DateFormat, formatDate } from '#source/format-date';
@@ -9,7 +10,7 @@ import { whatsappSiteHref } from '#source/whatsapp-href';
 type Props = { metrics: Metrics };
 
 const { metrics } = Astro.props;
-const policyUpdateDate = new Date('2026-12-23T12:00:00-03:00');
+const policyUpdateDate = instantFrom('2026-12-23T12:00:00-03:00');
 ---
 <section class="privacy-policy" data-part="privacy-policy">
   <BackLink />
