@@ -5,6 +5,7 @@ import { boxesOf, boxOf, centerOf, horizontalOverflow } from '#tests/browser/hel
 import { isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
 import {
   choicesOf,
+  dialogGallery,
   expectPhoto,
   expectWholeLabels,
   galleryItems,
@@ -52,15 +53,16 @@ for (const { path, views } of galleryItems) {
   });
 }
 
-test('the photos pass under a finger and the thumbnails follow @safari', async ({ page }) => {
-  await page.goto(KIT_PATH);
-  const gallery = pageGallery(page);
-  for (const [index, view] of kitViews.entries()) {
-    await gallery.locator('[data-part="gallery-track"]').evaluate(scrollToPlace, index);
-    await expectPhoto(gallery, view);
-    await expect(choicesOf(gallery).nth(index)).toHaveAttribute('aria-current', 'true');
-  }
-});
+for (const { path, views } of galleryItems) {
+  test(`every photo of ${path} appears under a finger that starts at the first @safari`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await passPhotos(pageGallery(page), views);
+    await page.goto(`${path}?foto`);
+    await passPhotos(dialogGallery(page), views);
+  });
+}
 
 test('a phone counts the photos in their corner @touch', async ({ page }) => {
   await page.goto(KIT_PATH);
@@ -253,6 +255,14 @@ async function expectEasyToTouch(page: Page, choices: Locator): Promise<void> {
     expect(Math.min(box.height, box.width)).toBeGreaterThanOrEqual(TARGET_SIZE_IN_PIXELS);
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(screenWidth);
+  }
+}
+
+async function passPhotos(gallery: Locator, views: ReadonlyArray<string>): Promise<void> {
+  for (const [index, view] of views.entries()) {
+    await gallery.locator('[data-part="gallery-track"]').evaluate(scrollToPlace, index);
+    await expectPhoto(gallery, view);
+    await expect(choicesOf(gallery).nth(index)).toHaveAttribute('aria-current', 'true');
   }
 }
 
