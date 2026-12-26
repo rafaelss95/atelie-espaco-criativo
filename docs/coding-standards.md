@@ -8,8 +8,6 @@ The [coding standards of the toolkit](https://github.com/rafaelss95/toolkit/blob
 
 Text shown to shoppers is Brazilian Portuguese and lives in `source/copy.ts`. Everything else is American English.
 
-A thing that takes a label is in the singular in every text, in a button and in a sentence, such as `Garrafa` and `Ideal para garrafa e vasilha`. Each label goes on one thing.
-
 Shop-managed content such as feedback, label texts, and prices comes from the migrations and the D1 API. Public route files in `src/pages` stay Portuguese.
 
 ## Components
@@ -52,7 +50,7 @@ The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the pl
 
 A touch on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the enlarged picture too. The button of the whole desk stands beside the sizes, never over the picture.
 
-The desks of every item follow one pattern. A button has only the name of what it shows, in one line on every screen, because the picture beside it tells the rest. On a kit and on a sheet the name is the measure, with the letter of the size.
+The desks of every item follow one pattern. A button has only the name of what it shows, in one line on every screen, because the picture beside it tells the rest. The name of a thing is in the singular on every button, such as `Garrafa` and `Vasilha`. The sentences of the shop keep their own words, such as `Ideal para garrafas e vasilhas`. On a kit and on a sheet the name is the measure, with the letter of the size.
 
 Two fingers count for the desk when one is on the picture or when the picture is between them, because a thumb often rests on a button. When they close, the picture ends in its place before they leave the screen, and the button of the whole desk stays chosen.
 

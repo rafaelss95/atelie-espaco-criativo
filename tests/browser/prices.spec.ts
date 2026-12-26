@@ -97,7 +97,7 @@ test('the words about a label end at the right of its name on a wide screen @no-
       path: SHEET_PATH,
       words: 'Papel fotográfico ou vinil lavável Escolha o material e o tamanho',
     },
-    { path: STICKER_PATH, words: 'Vinil lavável, 4x4 cm Ideal para garrafa e vasilha' },
+    { path: STICKER_PATH, words: 'Vinil lavável, 4x4 cm Ideal para garrafas e vasilhas' },
     {
       path: '/catalogo/kit-basico',
       words: 'Papel fotográfico gloss Ideal para itens não laváveis',
