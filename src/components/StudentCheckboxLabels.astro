@@ -1,18 +1,22 @@
 ---
 import LabelWithStudent from '#components/LabelWithStudent.astro';
-import type { LabelExtraPlace } from '#source/label-extra-place';
+import type { StudentCheckboxPlace } from '#source/student-checkbox-place';
 import { SchoolChildName } from '#source/school-child-name';
 
-type Props = { alt: string; place: LabelExtraPlace };
+type Props = { alt: string; place: StudentCheckboxPlace };
 
 const { alt, place } = Astro.props;
 ---
-<span class="label-extra-labels" data-part="label-students" data-place={place}>
+<span
+  class="student-checkbox-labels"
+  data-part="label-students"
+  data-place={place}
+>
   <LabelWithStudent alt={alt} child={SchoolChildName.GIRL} />
   <LabelWithStudent alt="" child={SchoolChildName.BOY} />
 </span>
 <style>
-  .label-extra-labels {
+  .student-checkbox-labels {
     grid-area: pictures;
 
     @media (--large-screen) {
@@ -25,7 +29,7 @@ const { alt, place } = Astro.props;
     }
   }
 
-  .label-extra-labels[data-place='below-choices'] {
+  .student-checkbox-labels[data-place='below-options'] {
     grid-template:
       [girl-start] 0.75rem [boy-start] minmax(0, 1fr)
       [girl-end] 0.75rem [boy-end]
@@ -33,7 +37,7 @@ const { alt, place } = Astro.props;
       [boy-end];
   }
 
-  .label-extra-labels[data-place='whole-column'] {
+  .student-checkbox-labels[data-place='whole-column'] {
     grid-template:
       [girl-start] minmax(0, 1fr) [girl-end boy-start] minmax(0, 1fr) [boy-end]
       / [girl-start] minmax(0, 3fr) [boy-start] minmax(0, 4fr)

@@ -1,81 +1,72 @@
 ---
 import LabelMark from '#components/LabelMark.astro';
 import LabelMarks from '#components/LabelMarks.astro';
+import RadioButton from '#components/RadioButton.astro';
+import RadioGroup from '#components/RadioGroup.astro';
 import ZoomIcon from '#components/ZoomIcon.astro';
 import { copy } from '#source/copy';
 import type { LabelDeskView } from '#source/label-desks';
 import { labelDeskMarks } from '#source/label-desks';
+import { RadioLook } from '#source/radio-look';
 
 type Props = { views: ReadonlyArray<LabelDeskView> };
 
 const { views } = Astro.props;
 const marks = labelDeskMarks(views);
 ---
-<div
-  aria-label={copy.text.labelDeskViews}
-  class="label-desk-sizes"
-  data-part="label-desk-sizes"
-  role="group"
->
-  {views.map(({ mark, name, things, view }) => (
-    <button
-      aria-pressed={mark.length === 0 ? 'true' : 'false'}
-      class="label-desk-sizes-button"
-      data-mark={mark}
-      data-part="label-desk-size"
-      data-view={view}
-      type="button"
-    >
-      <span class="label-desk-sizes-mark">
-        {mark.length === 0 ? (
-          <LabelMarks marks={marks} />
-        ) : (
-          <LabelMark mark={mark} />
-        )}
-      </span>{' '}
-      <strong class="label-desk-sizes-measure">{name}</strong>{' '}
-      <span class="label-desk-sizes-things" data-part="label-desk-things">
-        {things}
-      </span>
-      {mark.length > 0 && (
-        <span class="label-desk-sizes-icon">
-          <ZoomIcon />
+<div class="label-desk-sizes" data-part="label-desk-sizes">
+  <RadioGroup label={copy.text.labelDeskViews}>
+    {views.map(({ mark, name, things, view }) => (
+      <RadioButton
+        checked={mark.length === 0}
+        data-mark={mark}
+        data-part="label-desk-size"
+        data-view={view}
+        look={RadioLook.FILL}
+        name="label-desk-view"
+        value={view}
+      >
+        <span class="label-desk-sizes-content">
+          <span class="label-desk-sizes-mark">
+            {mark.length === 0 ? (
+              <LabelMarks marks={marks} />
+            ) : (
+              <LabelMark mark={mark} />
+            )}
+          </span>{' '}
+          <strong class="label-desk-sizes-measure">{name}</strong>{' '}
+          <span class="label-desk-sizes-things" data-part="label-desk-things">
+            {things}
+          </span>
+          {mark.length > 0 && (
+            <span class="label-desk-sizes-icon">
+              <ZoomIcon />
+            </span>
+          )}
         </span>
-      )}
-    </button>
-  ))}
+      </RadioButton>
+    ))}
+  </RadioGroup>
 </div>
 <style>
   .label-desk-sizes {
-    display: grid;
-
     @media (--low-wide), (--tall-upright) {
-      gap: var(--space-8);
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      --option-gap: var(--space-8);
+      --radio-columns: repeat(2, minmax(0, 1fr));
     }
 
     @media (--short-upright) {
-      gap: var(--space-6);
-      grid-template-columns: repeat(4, minmax(min-content, 1fr));
+      --option-gap: var(--space-6);
+      --radio-columns: repeat(4, minmax(min-content, 1fr));
     }
 
     @media (--tall-wide) {
-      gap: var(--space-12);
+      --option-gap: var(--space-12);
     }
   }
 
-  .label-desk-sizes-button {
-    -webkit-tap-highlight-color: transparent;
-    background-color: var(--desk-size-background, var(--color-surface));
-    border: 0.125rem solid
-      var(
-        --desk-size-chosen-border,
-        var(--desk-size-border, var(--color-border))
-      );
-    border-radius: var(--radius-14);
-    color: var(--color-accent);
+  .label-desk-sizes-content {
     display: grid;
-    position: relative;
 
     @media (--low-wide) {
       --desk-size-padding: var(--space-4);
@@ -91,7 +82,6 @@ const marks = labelDeskMarks(views);
         / auto minmax(0, 1fr);
       padding: var(--desk-size-padding, var(--space-8))
         var(--desk-size-side-padding, var(--space-10));
-      text-align: start;
     }
 
     @media (--narrow-upright) {
@@ -115,40 +105,13 @@ const marks = labelDeskMarks(views);
       grid-template:
         'mark measure icon' 'mark things icon'
         / auto minmax(0, 1fr) auto;
-      min-height: 5rem;
+      min-height: 4.75rem;
       padding: var(--space-10) var(--space-16);
-      text-align: start;
     }
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        background-color var(--duration-200) ease,
-        border-color var(--duration-200) ease,
-        scale var(--duration-200) ease;
-    }
-  }
-
-  .label-desk-sizes-button:active {
-    scale: var(--desk-size-press, 0.98);
-  }
-
-  .label-desk-sizes-button:hover {
-    @media (hover: hover) {
-      --desk-size-border: color-mix(
-        in srgb,
-        var(--color-border-accent-soft) 60%,
-        var(--color-border)
-      );
-    }
-  }
-
-  .label-desk-sizes-button[aria-pressed='true'] {
-    --desk-size-background: var(--color-surface-rose);
-    --desk-size-chosen-border: var(--color-accent);
-    --zoom-icon-upright: 0;
   }
 
   .label-desk-sizes-icon {
+    --zoom-icon-upright: calc(1 - var(--radio-chosen, 0));
     align-self: center;
     grid-area: icon;
 

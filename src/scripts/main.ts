@@ -1,7 +1,6 @@
 import type { Page } from '#scripts/state';
 import { startCapybara } from '#scripts/capybara';
 import { startChildren } from '#scripts/children';
-import { startChoiceCards } from '#scripts/choice-cards';
 import { startChosenTotal } from '#scripts/chosen-total';
 import { findPart } from '#scripts/elements';
 import { startFaq } from '#scripts/faq';
@@ -20,6 +19,7 @@ import { startOrderWords } from '#scripts/order-words';
 import { startOverlays } from '#scripts/overlays';
 import { startLabelPictures } from '#scripts/picture-loading';
 import { startProcess } from '#scripts/process';
+import { startRadioGroups } from '#scripts/radio-groups';
 import { startRest } from '#scripts/rest';
 import { returnToPlace } from '#scripts/return';
 import { startReveal } from '#scripts/reveal';
@@ -61,7 +61,7 @@ function startPage(signal: AbortSignal): void {
     startLabelPictures,
     startProcess,
     startOrderBar,
-    startChoiceCards,
+    startRadioGroups,
     startChosenTotal,
     startOrderLinks,
     startOrderWords,

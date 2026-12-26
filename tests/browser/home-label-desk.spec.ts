@@ -105,11 +105,11 @@ test('the desk of the home page shows everything or one size, and opens at the n
   const desk = await openMedium(page);
   for (const mark of ['', 'G']) {
     await desk.locator(`[data-part="label-desk-size"][data-mark="${mark}"]`).click();
-    await expect(desk.locator('[aria-pressed="true"]')).toHaveAttribute('data-mark', mark);
+    await expect(desk.locator(':checked')).toHaveAttribute('data-mark', mark);
   }
   await closeDesk(page);
   await openerOf(page, smallSize).click();
-  await expect(desk.locator('[aria-pressed="true"]')).toHaveAttribute('data-mark', 'P');
+  await expect(desk.locator(':checked')).toHaveAttribute('data-mark', 'P');
 });
 
 test('a tap on the supplies or on the words of a size opens the desk near it', async ({ page }) => {
@@ -157,7 +157,7 @@ async function expectOpenedBy(part: Locator, { mark }: LabelSize): Promise<void>
   await page.mouse.click(middle.left, middle.top);
   const desk = deskOf(page);
   await expect(desk).toBeVisible();
-  await expect(desk.locator('[aria-pressed="true"]')).toHaveAttribute('data-mark', mark);
+  await expect(desk.locator(':checked')).toHaveAttribute('data-mark', mark);
   await closeDesk(page);
 }
 

@@ -48,7 +48,7 @@ const turns = [
 ] as const satisfies ReadonlyArray<Turn>;
 
 export function startLabelTalk(page: Page): void {
-  const stage = findPart('label-extra-call', HTMLElement);
+  const stage = findPart('student-call', HTMLElement);
   if (stage == null) {
     return;
   }

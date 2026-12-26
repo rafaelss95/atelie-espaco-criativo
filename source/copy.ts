@@ -118,14 +118,6 @@ export const copy = {
     labelDeskWholeThings: 'A mesa inteira',
     labelDeskWholeThingsInSizes: 'A mesa inteira,\ncom P, M e G',
     labelDeskZoomHint: 'Toque em um item para ampliar.',
-    labelExtraAdd: 'Adicionar aluninho',
-    labelExtraBoyWords: 'Sou eu, ué!\nOlha o topete!',
-    labelExtraDetail: 'A própria criança em desenho, com penteado e fardinha, ao lado do nome.',
-    labelExtraEverywhere: 'em qualquer item',
-    labelExtraGirlWords: 'Essa sou eu!\nE esse aí?',
-    labelExtraHeading: 'Do seu jeitinho',
-    labelExtraIntro: 'O aluninho é a própria criança em desenho, com o penteado e a fardinha dela.',
-    labelExtraPill: 'Aluninhos',
     labelFactGift:
       'Na compra de um kit, você ganha um chaveirinho personalizado, ideal para etiquetar a mochila ou estojo da criança.',
     labelFactMaterial: 'Vinil pode molhar.\nPapel fotográfico, não.',
@@ -213,6 +205,14 @@ export const copy = {
     shopTagline: 'Etiquetas escolares personalizadas',
     skipToMainContent: 'Pular para o conteúdo principal',
     startingPriceLabel: 'A partir de',
+    studentAdd: 'Adicionar aluninho',
+    studentBoyWords: 'Sou eu, ué!\nOlha o topete!',
+    studentDetail: 'A própria criança em desenho, com penteado e fardinha, ao lado do nome.',
+    studentEverywhere: 'em qualquer item',
+    studentGirlWords: 'Essa sou eu!\nE esse aí?',
+    studentHeading: 'Do seu jeitinho',
+    studentIntro: 'O aluninho é a própria criança em desenho, com o penteado e a fardinha dela.',
+    studentPill: 'Aluninhos',
     switchToDarkModeLabel: 'Mudar para modo escuro',
     switchToLightModeLabel: 'Mudar para modo claro',
     whatsappWord: 'WhatsApp',
@@ -243,11 +243,7 @@ export function labelDeskNote(theme: string): string {
   return `Esta imagem é ilustrativa. A arte do pedido segue ${chosenTheme} e só é produzida depois de sua aprovação.`;
 }
 
-export function labelExtraPrice(price: string): string {
-  return `+ ${price}`;
-}
-
-export function labelOrderExtra(value: string): string {
+export function labelOrderStudent(value: string): string {
   return `Adicional: ${value}`;
 }
 
@@ -309,6 +305,10 @@ export function schoolLabelTotal(count: number): string {
 
 export function schoolLabelTheme(value: string): string {
   return `Tema: ${value}`;
+}
+
+export function studentPrice(price: string): string {
+  return `+ ${price}`;
 }
 
 type CopyPage = { canonical: string; description: string; title: string };

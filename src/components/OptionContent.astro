@@ -1,43 +1,43 @@
 ---
 import Price from '#components/Price.astro';
 import StickerPile from '#components/StickerPile.astro';
-import type { ChoiceDetails } from '#source/choice-details';
+import type { OptionDetails } from '#source/option-details';
 
-type Props = { details: ChoiceDetails };
+type Props = { details: OptionDetails };
 
 const { details } = Astro.props;
 const { count, mark, measure, price, title, use } = details;
 ---
 <span
-  class="choice-face"
+  class="option-content"
   data-drawn={count == null ? undefined : ''}
-  data-part="choice-face"
+  data-part="option-content"
 >
   <slot />
   {count != null && <StickerPile count={count} />}
   {mark != null && (
-    <span class="choice-face-mark title" data-part="choice-mark">
+    <span class="option-content-mark title" data-part="option-mark">
       {mark}
     </span>
   )}{' '}
-  <span class="choice-face-title">{title}</span>{' '}
-  {measure != null && <span class="choice-face-measure">{measure}</span>}
+  <span class="option-content-title">{title}</span>{' '}
+  {measure != null && <span class="option-content-measure">{measure}</span>}
   {price != null && (
-    <span class="choice-face-price">
+    <span class="option-content-price">
       <Price amount={price} />
     </span>
   )}{' '}
   {use != null && (
-    <span class="choice-face-use" data-part="choice-use">
+    <span class="option-content-use" data-part="option-use">
       {use}
     </span>
   )}
 </span>
 <style>
-  .choice-face {
+  .option-content {
     align-content: start;
     background-color: var(--color-surface);
-    border: 0.09375rem solid var(--choice-border-color, var(--color-border));
+    border: 0.09375rem solid var(--option-border-color, var(--color-border));
     border-radius: var(--radius-12);
     display: grid;
     font-weight: 800;
@@ -47,7 +47,7 @@ const { count, mark, measure, price, title, use } = details;
     justify-items: center;
     line-height: var(--line-height-snug);
     min-height: var(--touch-size);
-    outline: var(--choice-outline, none);
+    outline: var(--option-outline, none);
     outline-offset: 0.1875rem;
     overflow-wrap: anywhere;
     padding: var(--space-12) 0 var(--space-10);
@@ -56,12 +56,12 @@ const { count, mark, measure, price, title, use } = details;
     text-wrap: balance;
 
     @media (--screen-from-60) {
-      --face-room: var(--space-2);
-      --face-use-size: 1.27vw;
+      --option-room: var(--space-2);
+      --option-use-size: 1.27vw;
     }
 
     @media (--screen-up-to-60) {
-      --face-room: var(--choice-side-room, var(--space-2));
+      --option-room: var(--option-side-room, var(--space-2));
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -69,43 +69,43 @@ const { count, mark, measure, price, title, use } = details;
     }
   }
 
-  .choice-face-mark {
+  .option-content-mark {
     font-size: var(--font-size-22);
     transform-origin: 50% 100%;
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: var(--choice-mark-motion) var(--duration-550) linear;
+      animation: var(--option-mark-motion) var(--duration-550) linear;
       will-change: transform;
     }
   }
 
-  .choice-face-measure {
+  .option-content-measure {
     color: var(--color-text-muted);
     font-size: var(--font-size-13);
     font-weight: 600;
-    padding: 0 var(--face-room);
+    padding: 0 var(--option-room);
     white-space: nowrap;
   }
 
-  .choice-face-price {
-    font-size: var(--face-price-size, inherit);
+  .option-content-price {
+    font-size: var(--option-price-size, inherit);
   }
 
-  .choice-face-title {
-    font-size: var(--face-title-size, min(3.5vw, var(--font-size-15)));
-    padding: 0 var(--face-room);
+  .option-content-title {
+    font-size: var(--option-title-size, min(3.5vw, var(--font-size-15)));
+    padding: 0 var(--option-room);
   }
 
-  .choice-face-use {
+  .option-content-use {
     border-top: var(--line-thin);
     color: var(--color-text-muted);
-    font-size: min(var(--face-use-size, 3.75vw), var(--font-size-13));
+    font-size: min(var(--option-use-size, 3.75vw), var(--font-size-13));
     font-weight: 600;
-    padding: var(--space-6) max(var(--face-room), (100% - 11rem) / 2) 0;
+    padding: var(--space-6) max(var(--option-room), (100% - 11rem) / 2) 0;
     width: 100%;
 
     @media (--screen-from-45) {
-      white-space: var(--choice-use-breaks, normal);
+      white-space: var(--option-use-breaks, normal);
     }
 
     @media (--small-screen) {
@@ -113,14 +113,14 @@ const { count, mark, measure, price, title, use } = details;
     }
   }
 
-  .choice-face[data-drawn] {
+  .option-content[data-drawn] {
     @media (--large-screen) {
-      --face-price-size: var(--font-size-20);
-      --face-title-size: var(--font-size-16);
+      --option-price-size: var(--font-size-20);
+      --option-title-size: var(--font-size-16);
     }
   }
 
-  @keyframes choice-face-jump {
+  @keyframes option-content-jump {
     10% {
       animation-timing-function: ease-out;
       transform: translateY(0) scale(1.15, 0.8);
@@ -144,7 +144,7 @@ const { count, mark, measure, price, title, use } = details;
     }
   }
 
-  @keyframes choice-face-skip {
+  @keyframes option-content-skip {
     0%,
     40%,
     74% {
@@ -167,7 +167,7 @@ const { count, mark, measure, price, title, use } = details;
     }
   }
 
-  @keyframes choice-face-slam {
+  @keyframes option-content-slam {
     10% {
       animation-timing-function: ease-out;
       transform: translateY(0) scale(1.2, 0.75);

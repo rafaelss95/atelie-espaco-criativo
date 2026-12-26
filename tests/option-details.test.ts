@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { sizeDetails } from '#source/choice-details';
 import { copy } from '#source/copy';
+import { sizeDetails } from '#source/option-details';
 
 const STICKER_COUNT = 8;
 

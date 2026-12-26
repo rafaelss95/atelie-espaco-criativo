@@ -4,21 +4,21 @@ import { copy } from '#source/copy';
 import { settle } from '#tests/browser/helpers/motion';
 
 const CHOSEN = 'matrix(1, 0, 0, 1, 0, 0)';
-const MARK = '[data-part="choice-mark"]';
+const MARK = '[data-part="option-mark"]';
 const SHEET_PATH = '/catalogo/cartela-avulsa';
 const gestures = [
-  { from: '8 etiquetas', motion: 'choice-face-skip', part: MARK, to: '40 etiquetas' },
-  { from: '8 etiquetas', motion: 'choice-face-jump', part: MARK, to: '20 etiquetas' },
-  { from: '40 etiquetas', motion: 'choice-face-slam', part: MARK, to: '8 etiquetas' },
+  { from: '8 etiquetas', motion: 'option-content-skip', part: MARK, to: '40 etiquetas' },
+  { from: '8 etiquetas', motion: 'option-content-jump', part: MARK, to: '20 etiquetas' },
+  { from: '40 etiquetas', motion: 'option-content-slam', part: MARK, to: '8 etiquetas' },
   {
     from: 'Vinil lavável',
-    motion: 'choice-gesture-layer-gloss',
+    motion: 'radio-gesture-layer-gloss',
     part: '[data-layer="gloss"]',
     to: 'Papel fotográfico',
   },
   {
     from: 'Papel fotográfico',
-    motion: 'choice-gesture-layer-pour',
+    motion: 'radio-gesture-layer-pour',
     part: '[data-layer="water"]',
     to: 'Vinil lavável',
   },
@@ -32,7 +32,7 @@ for (const { from, motion, part, to } of gestures) {
     await expect(cardOf(page, to).locator(part)).toHaveCSS('animation-name', 'none');
     await cardOf(page, to).click();
     await expect(cardOf(page, to).locator(part)).toHaveCSS('animation-name', motion);
-    await expect(cardOf(page, from).locator('[data-part="choice-check"]')).not.toHaveCSS(
+    await expect(cardOf(page, from).locator('[data-part="radio-button-check"]')).not.toHaveCSS(
       'transform',
       CHOSEN,
     );
@@ -56,7 +56,7 @@ test('only the chosen card keeps a frame and a check @safari', async ({ page }) 
       const card = cardOf(page, size);
       const isChosen = size === chosen;
       await expect(card.getByRole('radio')).toBeChecked({ checked: isChosen });
-      await expect(card.locator('[data-part="choice-frame"]')).toHaveCSS(
+      await expect(card.locator('[data-part="radio-button-frame"]')).toHaveCSS(
         'opacity',
         isChosen ? '1' : '0',
       );
@@ -70,13 +70,13 @@ test('the frame changes card with no gesture for who asks for less motion', asyn
   await cardOf(page, 'Vinil lavável').click();
   await cardOf(page, '8 etiquetas').click();
   for (const card of [cardOf(page, 'Vinil lavável'), cardOf(page, '8 etiquetas')]) {
-    await expect(card.locator('[data-part="choice-frame"]')).toHaveCSS('opacity', '1');
+    await expect(card.locator('[data-part="radio-button-frame"]')).toHaveCSS('opacity', '1');
     expect(await card.evaluate(countMotions)).toBe(0);
   }
 });
 
 function cardOf(page: Page, name: string): Locator {
-  return page.locator('[data-part="choice-cards"] > [data-gesture]').filter({ hasText: name });
+  return page.locator('[data-part="radio-button"]').filter({ hasText: name });
 }
 
 function countMotions(card: Element): number {

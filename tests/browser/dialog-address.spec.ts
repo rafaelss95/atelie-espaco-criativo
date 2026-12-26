@@ -140,7 +140,7 @@ for (const { mark, path, view } of [
 ]) {
   test(`the address of ${view} opens the desk near them @safari`, async ({ page }) => {
     await page.goto(`${path}?onde-usar=${view}`);
-    await expect(pressedButton(page)).toHaveAttribute('data-mark', mark);
+    await expect(chosenSize(page)).toHaveAttribute('data-mark', mark);
     await expect(page).toHaveURL(`${path}?onde-usar=${view}`);
   });
 }
@@ -153,7 +153,7 @@ test('a size of the home page has an address that opens it again @safari', async
     .click();
   await expect(page).toHaveURL('/?onde-usar=medias');
   await page.reload();
-  await expect(pressedButton(page)).toHaveAttribute('data-mark', 'M');
+  await expect(chosenSize(page)).toHaveAttribute('data-mark', 'M');
   await page.goBack();
   await expect(dialogOf(page)).toBeHidden();
   await expect(page).toHaveURL('/');
@@ -166,7 +166,7 @@ test('the forward button opens the desk again, near the same size @safari', asyn
   await page.goBack();
   await expect(dialogOf(page)).toBeHidden();
   await page.goForward();
-  await expect(pressedButton(page)).toHaveAttribute('data-mark', 'G');
+  await expect(chosenSize(page)).toHaveAttribute('data-mark', 'G');
   await expect(page).toHaveURL(`${KIT_PATH}?onde-usar=grandes`);
 });
 
@@ -200,7 +200,7 @@ test('an address with a size that the desk does not have shows the whole desk', 
   page,
 }) => {
   await page.goto(`${STICKER_PATH}?onde-usar=pequenas`);
-  await expect(pressedButton(page)).toHaveAttribute('data-mark', '');
+  await expect(chosenSize(page)).toHaveAttribute('data-mark', '');
   await expect(page).toHaveURL(`${STICKER_PATH}?onde-usar=tudo`);
 });
 
@@ -242,8 +242,8 @@ function pictureButton(page: Page): Locator {
   return page.getByRole('button', { exact: true, name: KIT_NAME });
 }
 
-function pressedButton(page: Page): Locator {
-  return dialogOf(page).locator('[aria-pressed="true"]');
+function chosenSize(page: Page): Locator {
+  return dialogOf(page).locator(':checked');
 }
 
 function sizeButton(page: Page, mark: string): Locator {

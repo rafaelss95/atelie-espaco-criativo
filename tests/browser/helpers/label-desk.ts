@@ -40,8 +40,8 @@ export async function expectLabels(desk: Locator, count: number, text: RegExp): 
 }
 
 export async function expectNear(desk: Locator, mark: string): Promise<void> {
-  await expect(desk.locator('[aria-pressed="true"]')).toHaveCount(1);
-  await expect(desk.locator('[aria-pressed="true"]')).toHaveAttribute('data-mark', mark);
+  await expect(desk.locator(':checked')).toHaveCount(1);
+  await expect(desk.locator(':checked')).toHaveAttribute('data-mark', mark);
   const frame = await boxOf(desk.locator('[data-part="label-desk-frame"]'));
   const { width } = await boxOf(desk.getByRole('img'));
   expect(width).toBeGreaterThan(frame.width * SMALLEST_GROWTH);
@@ -89,7 +89,7 @@ export async function expectOneHeight(page: Page, path: string): Promise<void> {
   for (const label of await desk.locator('[data-part="label-desk-name"]').all()) {
     expect(overlaps(await boxOf(label), note)).toBe(false);
   }
-  for (const size of await desk.locator('[data-part="label-desk-size"]').all()) {
+  for (const size of await desk.locator('[data-part="radio-button"]').all()) {
     const button = await boxOf(size);
     const measure = await boxOf(size.locator('strong'));
     expect(measure.x).toBeGreaterThan(button.x);

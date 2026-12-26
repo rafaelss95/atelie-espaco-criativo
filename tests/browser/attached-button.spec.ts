@@ -12,7 +12,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const BORDER_IN_PIXELS = 2.5;
-const EXTRA = '[data-part="label-extra"]';
+const EXTRA = '[data-part="student-checkbox"]';
 const FORM = '[data-part="label-form"]';
 const ORDER = '[data-part="label-order-link"]';
 const ROOM_IN_PIXELS = 12;
@@ -130,7 +130,7 @@ test('a press on the order button changes its color and keeps its edges', async 
 test('the focus ring of the order button stays inside the card', async ({ page }) => {
   await page.goto('/catalogo/kit-basico');
   const order = page.locator(ORDER);
-  await page.locator('[name="label-extra"]').focus();
+  await page.locator('[name="label-student"]').focus();
   await page.keyboard.press('Tab');
   await expect(order).toBeFocused();
   await expect(order).toHaveCSS('outline-style', 'solid');

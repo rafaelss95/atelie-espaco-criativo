@@ -21,7 +21,7 @@ export class DeskZoom {
   readonly #nameMark: (mark: string) => void;
   #near: ReadonlyArray<SVGRectElement> = [];
   readonly #scene: HTMLElement;
-  readonly #sizes: ReadonlyArray<HTMLButtonElement>;
+  readonly #sizes: ReadonlyArray<HTMLInputElement>;
   readonly #things: ReadonlyArray<SVGRectElement>;
   #view = wholeView;
   #width = 0;
@@ -31,7 +31,7 @@ export class DeskZoom {
     this.#frame = frame;
     this.#nameMark = nameMark;
     this.#scene = scene;
-    this.#sizes = findParts('label-desk-size', HTMLButtonElement, desk);
+    this.#sizes = findParts('label-desk-size', HTMLInputElement, desk);
     this.#things = findParts('label-desk-thing', SVGRectElement, desk);
   }
 
@@ -134,7 +134,7 @@ export class DeskZoom {
     this.#desk.dataset.zoom = zoom;
     const isFree = zoom.length > 0 && mark.length === 0;
     for (const size of this.#sizes) {
-      size.ariaPressed = String(!isFree && size.dataset.mark === mark);
+      size.checked = !isFree && size.dataset.mark === mark;
     }
     for (const thing of this.#things) {
       thing.toggleAttribute('data-near', thing.dataset.thing === zoom);

@@ -158,7 +158,7 @@ test('the former price of the total follows the choice and the extra @no-tablet'
   await expect(reduction).toHaveText('De R$ 16,50');
   await page.getByRole('radio', { name: 'Vinil lavável' }).check();
   await expect(reduction).toHaveText('De R$ 21,90');
-  await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).check();
+  await page.getByRole('checkbox', { name: copy.text.studentAdd }).check();
   await expect(reduction).toHaveText('De R$ 49,90');
 });
 

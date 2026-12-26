@@ -24,8 +24,8 @@ test('the boy waits for the question of the girl and then answers @safari @no-ta
   page,
 }) => {
   await openTalk(page);
-  const question = page.getByText(copy.text.labelExtraGirlWords);
-  const answer = page.getByText(copy.text.labelExtraBoyWords);
+  const question = page.getByText(copy.text.studentGirlWords);
+  const answer = page.getByText(copy.text.studentBoyWords);
   await expect(question).toHaveCSS('opacity', SHOWN);
   await expect(answer).toHaveCSS('opacity', HIDDEN);
   await expect(answer).toHaveCSS('opacity', SHOWN);
@@ -37,8 +37,8 @@ test('the talk starts over each time the visitor comes back to it @safari @no-ta
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await openTalk(page);
-  const question = page.getByText(copy.text.labelExtraGirlWords);
-  const answer = page.getByText(copy.text.labelExtraBoyWords);
+  const question = page.getByText(copy.text.studentGirlWords);
+  const answer = page.getByText(copy.text.studentBoyWords);
   await expect(answer).toHaveCSS('opacity', SHOWN);
   await page.locator('[data-part="hero-stage"]').scrollIntoViewIfNeeded();
   await expect(question).toHaveCSS('opacity', HIDDEN);
@@ -52,7 +52,7 @@ test('the talk starts over each time the visitor comes back to it @safari @no-ta
 test('the talk goes on while a part of its card is on the screen @no-tablet', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await openTalk(page);
-  const answer = page.getByText(copy.text.labelExtraBoyWords);
+  const answer = page.getByText(copy.text.studentBoyWords);
   await expect(answer).toHaveCSS('opacity', SHOWN);
   const words = await boxOf(answer);
   await callOf(page).hover();
@@ -103,7 +103,7 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
     const [girlLabel, boyLabel] = labels;
     expect(boyLabel?.x).toBeGreaterThan(girlLabel?.x ?? Infinity);
     expect(Math.abs((boyLabel?.y ?? Infinity) - (girlLabel?.y ?? 0))).toBeLessThan(ROW_IN_PIXELS);
-    const words = await boxOf(callOf(page).getByText(copy.text.labelExtraIntro));
+    const words = await boxOf(callOf(page).getByText(copy.text.studentIntro));
     const parts = [balloons, labels, words]
       .flat()
       .map((box, index) => ({ box, name: String(index) }));
@@ -153,7 +153,7 @@ function balloonsOf(page: Page): Locator {
 }
 
 function callOf(page: Page): Locator {
-  return page.locator('[data-part="label-extra-call"]');
+  return page.locator('[data-part="student-call"]');
 }
 
 function labelsOf(page: Page): Locator {

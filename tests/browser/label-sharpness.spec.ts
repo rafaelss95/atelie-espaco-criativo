@@ -2,8 +2,11 @@ import { expect, test } from '@playwright/test';
 import { largePhoneViewport } from '#tests/browser/helpers/viewports';
 
 const pictures = [
-  { part: '[data-part="label-extra"] .label-extra-pictures-labels', path: '/catalogo/kit-basico' },
-  { part: '[data-part="label-extra-section"] .label-with-student-paper', path: '/' },
+  {
+    part: '[data-part="student-checkbox"] .student-checkbox-pictures-labels',
+    path: '/catalogo/kit-basico',
+  },
+  { part: '[data-part="student-section"] .label-with-student-paper', path: '/' },
 ];
 
 test.use({ deviceScaleFactor: 3, viewport: largePhoneViewport });

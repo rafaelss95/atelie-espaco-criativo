@@ -4,8 +4,8 @@ import {
   feedbackDetails,
   feedbackRatingAriaLabel,
   labelDeskNote,
-  labelExtraPrice,
-  labelOrderExtra,
+  studentPrice,
+  labelOrderStudent,
   labelOrderGreeting,
   labelOrderLink,
   labelOrderName,
@@ -44,8 +44,8 @@ test('writes the values into the order', () => {
 });
 
 test('writes the extra into the pages and the order', () => {
-  expect(labelExtraPrice('R$ 28,00')).toBe('+ R$ 28,00');
-  expect(labelOrderExtra('Aluninho')).toBe('Adicional: Aluninho');
+  expect(studentPrice('R$ 28,00')).toBe('+ R$ 28,00');
+  expect(labelOrderStudent('Aluninho')).toBe('Adicional: Aluninho');
   expect(labelOrderTotal('R$ 43,00')).toBe('Total: R$ 43,00');
 });
 

@@ -2,7 +2,7 @@ import type { Page } from '#scripts/state';
 import { fieldValue, findPart, WHATSAPP_LINK_SELECTOR } from '#scripts/elements';
 import { orderWords } from '#scripts/order-words';
 import {
-  labelOrderExtra,
+  labelOrderStudent,
   labelOrderGreeting,
   labelOrderLink,
   labelOrderName,
@@ -36,7 +36,7 @@ function labelOrderHref(detail: HTMLElement): string {
   if (label.length === 0 || form == null) {
     return whatsappSiteOrderHref();
   }
-  const extra = fieldValue(form, '[name=label-extra]:checked');
+  const student = fieldValue(form, '[name=label-student]:checked');
   const { name, schoolClass } = orderWords();
   const total = findPart('chosen-total', HTMLElement, detail)?.textContent.trim() ?? '';
   const details: [(value: string) => string, string][] = [
@@ -47,8 +47,8 @@ function labelOrderHref(detail: HTMLElement): string {
     [schoolLabelQuantity, fieldValue(form, '[name=label-size]:checked')],
     [schoolLabelQuantity, fieldValue(form, '[name=label-quantity]:checked')],
     [schoolLabelPrice, fieldValue(form, '[name=label-price]')],
-    [labelOrderExtra, extra],
-    [labelOrderTotal, extra.length === 0 ? '' : total],
+    [labelOrderStudent, student],
+    [labelOrderTotal, student.length === 0 ? '' : total],
     [labelOrderNotes, fieldValue(form, '[name=person-notes]')],
   ];
   const lines = details.flatMap(([line, value]) => (value.length === 0 ? [] : [line(value)]));

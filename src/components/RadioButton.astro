@@ -1,0 +1,186 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import CheckIcon from '#components/CheckIcon.astro';
+import type { RadioGesture } from '#source/radio-gesture';
+import { RadioLook } from '#source/radio-look';
+
+type Props = Omit<HTMLAttributes<'input'>, 'type'> & RadioAppearance;
+
+type RadioAppearance = { gesture?: RadioGesture; look: RadioLook };
+
+const { gesture, look, ...input } = Astro.props;
+---
+<label
+  class="radio-button"
+  data-gesture={gesture}
+  data-look={look}
+  data-part="radio-button"
+>
+  <input class="cover-input radio-button-input" type="radio" {...input} />
+  <slot />
+  {look === RadioLook.CHECK && (
+    <span
+      aria-hidden="true"
+      class="radio-button-frame"
+      data-part="radio-button-frame"
+    >
+      <span class="radio-button-check" data-part="radio-button-check">
+        <CheckIcon />
+      </span>
+    </span>
+  )}
+</label>
+<style>
+  .radio-button {
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--radio-motion) var(--duration-550) linear;
+      scale: var(--radio-scale, 1);
+      transition:
+        background-color var(--duration-200) ease,
+        border-color var(--duration-200) ease,
+        scale var(--duration-350) var(--ease-out-soft);
+      will-change: scale, transform;
+    }
+  }
+
+  .radio-button-check {
+    align-items: center;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-pill);
+    color: var(--color-surface);
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    right: -0.5rem;
+    stroke-dasharray: 18.5;
+    stroke-dashoffset: var(--radio-check-offset, 18.5);
+    top: -0.5rem;
+    transform: scale(var(--radio-chosen, 0));
+
+    @media (--screen-from-60) {
+      height: 1.5rem;
+      width: 1.5rem;
+    }
+
+    @media (--screen-up-to-60) {
+      height: 1.375rem;
+      width: 1.375rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: var(
+        --radio-check-transition,
+        stroke-dashoffset 0s var(--duration-150),
+        transform var(--duration-150) ease-in
+      );
+      will-change: transform;
+    }
+  }
+
+  .radio-button-frame {
+    border: 0.15625rem solid var(--color-accent);
+    border-radius: var(--radius-12);
+    inset: 0;
+    opacity: var(--radio-chosen, 0);
+    pointer-events: none;
+    position: absolute;
+    z-index: var(--layer-raised);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity var(--duration-150) ease;
+      will-change: opacity;
+    }
+  }
+
+  .radio-button-input {
+    border-radius: var(--radius-12);
+  }
+
+  .radio-button:active {
+    --radio-scale: var(--radio-press, 0.97);
+  }
+
+  .radio-button:has(:checked) {
+    --radio-background: var(--color-surface-rose);
+    --radio-check-offset: 0;
+    --radio-check-transition:
+      stroke-dashoffset var(--duration-250) var(--duration-200) ease-out,
+      transform var(--duration-350) var(--duration-60) var(--ease-bounce);
+    --radio-chosen: 1;
+    --radio-chosen-border: var(--color-accent);
+  }
+
+  .radio-button:has(:focus-visible) {
+    --option-outline: var(--line-focus);
+  }
+
+  .radio-button:hover {
+    @media (hover: hover) {
+      --option-border-color: var(--color-border-accent-soft);
+    }
+  }
+
+  .radio-button[data-live]:has(:checked):not([data-gesture='slam']) {
+    --radio-motion: radio-button-pop;
+  }
+
+  .radio-button[data-live][data-gesture='gloss']:has(:checked) {
+    --radio-gloss-motion: radio-gesture-layer-gloss;
+  }
+
+  .radio-button[data-live][data-gesture='jump']:has(:checked) {
+    --option-mark-motion: option-content-jump;
+  }
+
+  .radio-button[data-live][data-gesture='pour']:has(:checked) {
+    --radio-drop-motion: radio-gesture-layer-drip;
+    --radio-water-motion: radio-gesture-layer-pour;
+  }
+
+  .radio-button[data-live][data-gesture='skip']:has(:checked) {
+    --option-mark-motion: option-content-skip;
+  }
+
+  .radio-button[data-live][data-gesture='slam']:has(:checked) {
+    --option-mark-motion: option-content-slam;
+    --radio-motion: radio-button-thud;
+  }
+
+  .radio-button[data-look='fill'] {
+    background-color: var(--radio-background, var(--color-surface));
+    border: 0.125rem solid
+      var(
+        --radio-chosen-border,
+        var(--option-border-color, var(--color-border))
+      );
+    border-radius: var(--radius-14);
+    color: var(--color-accent);
+    display: grid;
+    outline: var(--option-outline, none);
+    outline-offset: 0.1875rem;
+  }
+
+  @keyframes radio-button-pop {
+    30% {
+      transform: scale(1.025);
+    }
+  }
+
+  @keyframes radio-button-thud {
+    0%,
+    58% {
+      transform: translateY(0);
+    }
+
+    66% {
+      transform: translateY(0.1875rem);
+    }
+
+    80% {
+      transform: translateY(-0.0625rem);
+    }
+  }
+</style>

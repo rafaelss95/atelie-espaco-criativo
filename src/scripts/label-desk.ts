@@ -17,7 +17,7 @@ export function startLabelDesk({ signal }: Page): void {
   const write = (): void => {
     writeOrder(desk);
   };
-  const views = findParts('label-desk-size', HTMLButtonElement, desk).map(({ dataset }) => dataset);
+  const views = findParts('label-desk-size', HTMLInputElement, desk).map(({ dataset }) => dataset);
   const nameMark = (mark: string): void => {
     nameOverlayView(views.find((view) => view.mark === mark)?.view ?? '');
   };

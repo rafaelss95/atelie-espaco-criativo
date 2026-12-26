@@ -21,7 +21,7 @@ test('each amount of stickers shows as many stickers in its card on a wide scree
 }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(PAGE_PATH);
-  const cards = page.locator('[data-part="choice-face"]');
+  const cards = page.locator('[data-part="option-content"]');
   await expect(cards).toHaveCount(amounts.length);
   for (const [index, { count, name }] of amounts.entries()) {
     const face = cards.nth(index);
@@ -50,8 +50,10 @@ for (const viewport of [tabletViewport, phoneViewport]) {
     });
     await page.setViewportSize(viewport);
     await page.goto(PAGE_PATH);
-    await page.locator('[data-part="choice-cards"]').scrollIntoViewIfNeeded();
-    await expect(page.locator('[data-part="label-extra"]').getByRole('img')).toBeVisible();
+    await page
+      .locator('[data-part="label-form"] [data-part="radio-group"]')
+      .scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-part="student-checkbox"]').getByRole('img')).toBeVisible();
     await expect(page.locator(PILE).filter({ visible: true })).toHaveCount(0);
     expect(drawings).toEqual([]);
   });

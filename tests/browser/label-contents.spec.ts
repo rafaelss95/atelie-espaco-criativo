@@ -41,7 +41,7 @@ for (const slug of kitSlugs) {
   }) => {
     await page.setViewportSize(desktopViewport);
     await page.goto(`/catalogo/${slug}`);
-    const extra = await boxOf(page.locator('[data-part="label-extra"]'));
+    const extra = await boxOf(page.locator('[data-part="student-checkbox"]'));
     const facts = await boxOf(page.locator('[data-part="school-label-facts"]'));
     const gift = await boxOf(page.locator('[data-part="label-gift"]').filter({ visible: true }));
     const name = await boxOf(page.locator('[name="person-name"]'));
@@ -62,7 +62,7 @@ test('the choices of an item stand beside the fields on a wide screen @no-tablet
   for (const slug of [...sheetSlugs, 'adesivo-de-vinil']) {
     await page.goto(`/catalogo/${slug}`);
     const name = await boxOf(page.locator('[name="person-name"]'));
-    const cards = await boxesOf(page.locator('[data-part="choice-face"]'));
+    const cards = await boxesOf(page.locator('[data-part="option-content"]'));
     for (const card of cards) {
       expect(card.x + card.width, slug).toBeLessThan(name.x);
     }
@@ -193,7 +193,7 @@ for (const viewport of [phoneViewport, tabletViewport]) {
     await page.setViewportSize(viewport);
     await page.goto('/catalogo/kit-completo');
     const card = page.locator('[data-part="label-card"]');
-    const contents = await boxOf(card.locator('[data-part="choice-title"]'));
+    const contents = await boxOf(card.locator('[data-part="option-heading"]'));
     const gift = await boxOf(card.locator('[data-part="item-title"]').filter({ visible: true }));
     const name = await boxOf(card.locator('[data-part="label-title"]'));
     expect([contents.x, gift.x]).toStrictEqual([name.x, name.x]);
@@ -254,11 +254,11 @@ for (const viewport of [desktopViewport, phoneViewport]) {
   }) => {
     await page.setViewportSize(viewport);
     await page.goto('/catalogo/cartela-avulsa');
-    const faces = page.locator('[data-part="choice-face"]');
+    const faces = page.locator('[data-part="option-content"]');
     await expect(faces).not.toHaveCount(0);
     for (const face of await faces.all()) {
       const card = await boxOf(face);
-      const use = await boxOf(face.locator('[data-part="choice-use"]'));
+      const use = await boxOf(face.locator('[data-part="option-use"]'));
       expect(card.width - use.width).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
     }
   });

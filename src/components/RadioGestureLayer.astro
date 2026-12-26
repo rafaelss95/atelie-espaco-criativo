@@ -1,24 +1,24 @@
 ---
-import { ChoiceGesture } from '#source/choice-gesture';
+import { RadioGesture } from '#source/radio-gesture';
 
-type Props = { gesture: ChoiceGesture };
+type Props = { gesture: RadioGesture };
 
-const partsByGesture: Partial<Record<ChoiceGesture, ReadonlyArray<string>>> = {
-  [ChoiceGesture.GLOSS]: ['gloss'],
-  [ChoiceGesture.POUR]: ['water', 'drop-1', 'drop-2', 'drop-3', 'drop-4'],
+const partsByGesture: Partial<Record<RadioGesture, ReadonlyArray<string>>> = {
+  [RadioGesture.GLOSS]: ['gloss'],
+  [RadioGesture.POUR]: ['water', 'drop-1', 'drop-2', 'drop-3', 'drop-4'],
 };
 const { gesture } = Astro.props;
 const parts = partsByGesture[gesture];
 ---
 {parts != null && (
-  <span aria-hidden="true" class="choice-gesture-layer">
+  <span aria-hidden="true" class="radio-gesture-layer">
     {parts.map((part) => (
-      <span class="choice-gesture-layer-part" data-layer={part} />
+      <span class="radio-gesture-layer-part" data-layer={part} />
     ))}
   </span>
 )}
 <style>
-  .choice-gesture-layer {
+  .radio-gesture-layer {
     border-radius: inherit;
     inset: 0;
     overflow: hidden;
@@ -27,7 +27,7 @@ const parts = partsByGesture[gesture];
     z-index: var(--layer-below);
   }
 
-  .choice-gesture-layer-part {
+  .radio-gesture-layer-part {
     position: absolute;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -36,28 +36,28 @@ const parts = partsByGesture[gesture];
     }
   }
 
-  .choice-gesture-layer-part[data-layer='drop-1'] {
+  .radio-gesture-layer-part[data-layer='drop-1'] {
     --drop-delay: var(--duration-200);
     left: 16%;
   }
 
-  .choice-gesture-layer-part[data-layer='drop-2'] {
+  .radio-gesture-layer-part[data-layer='drop-2'] {
     --drop-delay: var(--duration-300);
     left: 38%;
   }
 
-  .choice-gesture-layer-part[data-layer='drop-3'] {
+  .radio-gesture-layer-part[data-layer='drop-3'] {
     --drop-delay: var(--duration-250);
     left: 63%;
   }
 
-  .choice-gesture-layer-part[data-layer='drop-4'] {
+  .radio-gesture-layer-part[data-layer='drop-4'] {
     --drop-delay: var(--duration-350);
     left: 82%;
   }
 
-  .choice-gesture-layer-part[data-layer='gloss'] {
-    --part-motion: var(--choice-gloss-motion) var(--duration-700)
+  .radio-gesture-layer-part[data-layer='gloss'] {
+    --part-motion: var(--radio-gloss-motion) var(--duration-700)
       cubic-bezier(0.45, 0.1, 0.4, 1);
     background-image: linear-gradient(
       112deg,
@@ -73,8 +73,8 @@ const parts = partsByGesture[gesture];
     width: 320%;
   }
 
-  .choice-gesture-layer-part[data-layer='water'] {
-    --part-motion: var(--choice-water-motion) var(--duration-550)
+  .radio-gesture-layer-part[data-layer='water'] {
+    --part-motion: var(--radio-water-motion) var(--duration-550)
       cubic-bezier(0.35, 0.1, 0.5, 1);
     background-image: linear-gradient(
       color-mix(in srgb, var(--label-tone-teal) 25%, transparent),
@@ -87,8 +87,8 @@ const parts = partsByGesture[gesture];
     top: 100%;
   }
 
-  .choice-gesture-layer-part[data-layer^='drop'] {
-    --part-motion: var(--choice-drop-motion) var(--duration-400)
+  .radio-gesture-layer-part[data-layer^='drop'] {
+    --part-motion: var(--radio-drop-motion) var(--duration-400)
       var(--drop-delay) cubic-bezier(0.5, 0, 0.8, 0.6);
     background-color: var(--label-tone-teal);
     border-radius: 0 50% 50%;
@@ -98,7 +98,7 @@ const parts = partsByGesture[gesture];
     width: 0.5rem;
   }
 
-  @keyframes choice-gesture-layer-drip {
+  @keyframes radio-gesture-layer-drip {
     0% {
       opacity: 0;
       transform: translateY(0.75rem) rotate(45deg) scale(0.3);
@@ -119,13 +119,13 @@ const parts = partsByGesture[gesture];
     }
   }
 
-  @keyframes choice-gesture-layer-gloss {
+  @keyframes radio-gesture-layer-gloss {
     to {
       transform: translateX(68.75%);
     }
   }
 
-  @keyframes choice-gesture-layer-pour {
+  @keyframes radio-gesture-layer-pour {
     to {
       transform: translate(-3.75rem, -172%);
     }

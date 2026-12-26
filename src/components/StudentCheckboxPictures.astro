@@ -9,10 +9,10 @@ type Props = { alt: string };
 
 const { alt } = Astro.props;
 ---
-<span class="label-extra-pictures">
+<span class="student-checkbox-pictures">
   <Picture
     alt={alt}
-    class="label-extra-pictures-labels"
+    class="student-checkbox-pictures-labels"
     decoding="sync"
     fallbackFormat="webp"
     formats={['avif']}
@@ -21,7 +21,7 @@ const { alt } = Astro.props;
     src={labels}
     widths={[320, 640, 860, 1144, 1320]}
   />
-  <span class="label-extra-pictures-children" data-part="label-students">
+  <span class="student-checkbox-pictures-children" data-part="label-students">
     <LabelStudent child={SchoolChildName.BOY} place={LabelStudentPlace.ORDER} />
     <LabelStudent
       child={SchoolChildName.GIRL}
@@ -30,9 +30,9 @@ const { alt } = Astro.props;
   </span>
 </span>
 <style>
-  .label-extra-pictures {
+  .student-checkbox-pictures {
     align-self: end;
-    display: var(--extra-band-display, block);
+    display: var(--student-band-display, block);
     grid-area: pictures;
     position: relative;
 
@@ -41,7 +41,7 @@ const { alt } = Astro.props;
     }
   }
 
-  .label-extra-pictures-children {
+  .student-checkbox-pictures-children {
     border-radius: 0 0 var(--radius-8) var(--radius-8);
     inset: -2rem 0 0;
     isolation: isolate;
@@ -49,7 +49,7 @@ const { alt } = Astro.props;
     position: absolute;
   }
 
-  .label-extra-pictures-labels {
+  .student-checkbox-pictures-labels {
     aspect-ratio: 37 / 12;
     border-radius: var(--radius-8);
     display: block;

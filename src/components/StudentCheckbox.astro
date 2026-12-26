@@ -1,0 +1,246 @@
+---
+import Checkbox from '#components/Checkbox.astro';
+import StudentCheckboxLabels from '#components/StudentCheckboxLabels.astro';
+import StudentCheckboxPictures from '#components/StudentCheckboxPictures.astro';
+import { copy, studentPrice } from '#source/copy';
+import { activeStudentOffer } from '#source/student-offer';
+import { StudentCheckboxPlace } from '#source/student-checkbox-place';
+import { choiceText, priceText } from '#source/school-label-price';
+
+type Props = { place: StudentCheckboxPlace };
+
+const { place } = Astro.props;
+const offer = await activeStudentOffer();
+---
+{offer != null && (
+  <label
+    class="student-checkbox"
+    data-part="student-checkbox"
+    data-place={place}
+  >
+    <span class="student-checkbox-body">
+      <span class="student-checkbox-head">
+        <span class="student-checkbox-offer">
+          <strong
+            class="student-checkbox-name title"
+            id="student-checkbox-name"
+          >
+            {copy.text.studentAdd}
+          </strong>{' '}
+          <span class="student-checkbox-price" id="student-checkbox-price">
+            {studentPrice(priceText(offer.priceInReais))}
+          </span>
+        </span>
+        <span class="student-checkbox-box">
+          <Checkbox
+            aria-describedby="student-checkbox-detail"
+            aria-labelledby="student-checkbox-name student-checkbox-price"
+            data-student-price={offer.priceInReais}
+            name="label-student"
+            value={choiceText({
+              label: offer.name,
+              priceInReais: offer.priceInReais,
+            })}
+          />
+        </span>
+      </span>
+      <span class="student-checkbox-detail" id="student-checkbox-detail">
+        {copy.text.studentDetail}
+      </span>
+      <StudentCheckboxPictures alt={offer.pictureAlt} />
+      {place !== StudentCheckboxPlace.BESIDE_TOTAL && (
+        <StudentCheckboxLabels alt={offer.pictureAlt} place={place} />
+      )}
+    </span>
+  </label>
+)}
+<style>
+  .student-checkbox {
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--color-surface-rose);
+    container-type: inline-size;
+    display: block;
+    position: relative;
+
+    @media (--screen-from-60) {
+      box-shadow: var(
+        --student-lines,
+        inset 0.0625rem 0 var(--color-border),
+        inset -0.125rem 0 var(--color-border)
+      );
+    }
+
+    @media (--screen-up-to-60) {
+      box-shadow:
+        inset 0.125rem 0 var(--color-border),
+        inset -0.125rem 0 var(--color-border);
+    }
+  }
+
+  .student-checkbox-body {
+    display: grid;
+    padding: var(--space-12) var(--space-12) var(--space-12) var(--card-room);
+    position: relative;
+
+    @media (--screen-from-45) {
+      gap: var(--student-row-gap, var(--space-12)) var(--space-14);
+      grid-template: var(
+        --student-grid,
+        'head head' auto 'detail pictures' minmax(0, 1fr) / minmax(0, 1fr)
+          var(--student-pictures-width, 20rem)
+      );
+      height: 100%;
+    }
+
+    @media (--small-screen) {
+      grid-template:
+        'name . box' auto 'detail . price' auto 'pictures pictures pictures' auto
+        / minmax(0, 1fr) var(--space-12) auto;
+      row-gap: var(--space-4);
+    }
+  }
+
+  .student-checkbox-box {
+    flex: none;
+    grid-area: box;
+    place-self: center end;
+  }
+
+  .student-checkbox-detail {
+    color: var(--color-text-muted);
+    grid-area: detail;
+    line-height: var(--line-height-cozy);
+    text-wrap: balance;
+
+    @media (--screen-from-45) {
+      align-self: center;
+      font-size: var(--student-detail-size, var(--font-size-13));
+    }
+
+    @media (--small-screen) {
+      font-size: var(--font-size-14);
+    }
+  }
+
+  .student-checkbox-head {
+    @media (--screen-from-45) {
+      align-items: center;
+      display: flex;
+      gap: var(--space-10);
+      grid-area: head;
+    }
+
+    @media (--small-screen) {
+      display: contents;
+    }
+  }
+
+  .student-checkbox-name {
+    grid-area: name;
+    line-height: var(--line-height-snug);
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-18);
+    }
+
+    @media (--small-screen) {
+      align-self: center;
+      font-size: min(5.2cqw, var(--font-size-20));
+    }
+  }
+
+  .student-checkbox-offer {
+    @media (--screen-from-45) {
+      align-items: center;
+      column-gap: var(--space-10);
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    @media (--small-screen) {
+      display: contents;
+    }
+  }
+
+  .student-checkbox-price {
+    color: var(--student-price-color, var(--color-accent));
+    font-weight: 900;
+    grid-area: price;
+    white-space: nowrap;
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-16);
+      line-height: var(--line-height-snug);
+    }
+
+    @media (--small-screen) {
+      font-size: min(4.8cqw, var(--font-size-18));
+      justify-self: end;
+      line-height: var(--line-height-cozy);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition: color var(--duration-250) var(--ease-out-soft);
+    }
+  }
+
+  .student-checkbox::before {
+    background-color: var(--color-surface-rose-strong);
+    box-shadow: inherit;
+    content: '';
+    inset: 0;
+    opacity: var(--student-tone, 0);
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity var(--duration-250) var(--ease-out-soft);
+      will-change: opacity;
+    }
+  }
+
+  .student-checkbox:active {
+    --student-child-scale: 1.05, 0.93;
+  }
+
+  .student-checkbox:has(:checked) {
+    --student-price-color: var(--color-text-accent-strong);
+    --student-tone: 1;
+  }
+
+  .student-checkbox:has(:focus-visible)::after {
+    border: var(--line-focus);
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .student-checkbox:hover:not(:active) {
+    @media (hover: hover) {
+      --student-child-lean: 6deg;
+
+      @media (--screen-from-45) {
+        --student-child-scale: 1.05;
+      }
+    }
+  }
+
+  .student-checkbox:hover:not(:has(:checked)) {
+    @media (hover: hover) {
+      --student-price-color: var(--color-text-accent-strong);
+      --student-tone: 0.5;
+    }
+  }
+
+  .student-checkbox:not([data-place='beside-total']) {
+    @media (--large-screen) {
+      --student-band-display: none;
+      --student-detail-size: var(--font-size-14);
+      --student-grid: 'head' auto 'detail' auto 'pictures' minmax(0, 1fr) /
+        minmax(0, 1fr);
+      --student-row-gap: var(--space-6);
+    }
+  }
+</style>

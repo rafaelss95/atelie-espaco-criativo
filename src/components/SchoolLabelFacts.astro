@@ -1,8 +1,8 @@
 ---
-import ChoiceFace from '#components/ChoiceFace.astro';
-import ChoiceTop from '#components/ChoiceTop.astro';
+import OptionContent from '#components/OptionContent.astro';
+import OptionHeading from '#components/OptionHeading.astro';
 import type { SchoolLabel } from '#source/school-labels';
-import { sizeDetails } from '#source/choice-details';
+import { sizeDetails } from '#source/option-details';
 import { schoolLabelTotal } from '#source/copy';
 import { stickerCount } from '#source/school-label-count';
 
@@ -15,15 +15,15 @@ const sizes = label.items.flatMap(
 ---
 <div class="school-label-facts" data-part="school-label-facts">
   {label.itemsHeading != null && (
-    <ChoiceTop
+    <OptionHeading
       label={label.itemsHeading}
       note={schoolLabelTotal(stickerCount(label))}
     />
   )}
-  <ul class="school-label-facts-sizes" data-part="choice-cards">
+  <ul class="school-label-facts-sizes" data-part="school-label-facts-sizes">
     {sizes.map((details) => (
       <li>
-        <ChoiceFace details={details} />
+        <OptionContent details={details} />
       </li>
     ))}
   </ul>
@@ -52,7 +52,7 @@ const sizes = label.items.flatMap(
 
   .school-label-facts-sizes {
     display: grid;
-    gap: var(--choice-gap);
+    gap: var(--option-gap);
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 </style>

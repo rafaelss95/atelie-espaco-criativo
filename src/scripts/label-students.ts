@@ -21,15 +21,15 @@ const manner: SceneManner = {
 };
 
 export function startLabelStudents(page: Page): void {
-  const extra = findPart('label-extra', HTMLElement);
-  if (extra == null) {
+  const card = findPart('student-checkbox', HTMLElement);
+  if (card == null) {
     return;
   }
   whileMotionIsWelcome(page, (signal) => {
-    const children = findParts('label-students', HTMLElement, extra).flatMap((stage) =>
+    const children = findParts('label-students', HTMLElement, card).flatMap((stage) =>
       playScene({ manner, signal, stage }),
     );
-    extra.addEventListener(
+    card.addEventListener(
       'change',
       ({ target }) => {
         if (target instanceof HTMLInputElement && target.checked) {

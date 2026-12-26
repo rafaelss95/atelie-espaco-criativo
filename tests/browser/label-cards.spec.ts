@@ -59,7 +59,7 @@ for (const viewport of [phoneViewports, computerViewports].flat()) {
     viewport.width,
   )} pixels @no-tablet`, async ({ page }) => {
     const cards = await openCards(page, viewport);
-    const call = page.locator('[data-part="label-extra-call"]');
+    const call = page.locator('[data-part="student-call"]');
     const { y: top } = await boxOf(call);
     for (const card of await boxesOf(cards)) {
       expect(top).toBeGreaterThan(card.y + card.height);

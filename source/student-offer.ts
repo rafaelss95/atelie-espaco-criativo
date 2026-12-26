@@ -1,6 +1,6 @@
 import { migratedDatabase } from '#source/local-api';
 
-export async function activeLabelExtra(): Promise<LabelExtra | null> {
+export async function activeStudentOffer(): Promise<StudentOffer | null> {
   const row = await migratedDatabase()
     .prepare('SELECT * FROM school_label_extras WHERE is_active = 1')
     .first();
@@ -14,4 +14,4 @@ export async function activeLabelExtra(): Promise<LabelExtra | null> {
   };
 }
 
-export type LabelExtra = { name: string; pictureAlt: string; priceInReais: number };
+export type StudentOffer = { name: string; pictureAlt: string; priceInReais: number };

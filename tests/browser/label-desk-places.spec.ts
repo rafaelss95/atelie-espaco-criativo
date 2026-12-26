@@ -71,7 +71,7 @@ for (const { names, path, places, things } of desks) {
     await fillOrder(page, { name: 'Ana Clara', schoolClass: '2º B' });
     await openDesk(page);
     await expectLabels(desk, places.length, /^Ana ?Clara2º B$/u);
-    const buttons = desk.locator('[data-part="label-desk-size"]');
+    const buttons = desk.locator('[data-part="radio-button"]');
     await expect(buttons.locator('strong')).toHaveText(names);
     await expect(buttons.locator('[data-part="label-desk-things"]')).toHaveText(things);
   });
@@ -100,13 +100,15 @@ for (const { names, path, places, things } of desks) {
         const pin = desk.locator(`[data-part="label-desk-pin"][data-mark="${mark}"]`);
         const pinBox = await boxOf(pin);
         expect(labels.filter((label) => overlaps(label, pinBox))).toStrictEqual([]);
-        const size = desk.locator(`[data-part="label-desk-size"][data-mark="${mark}"]`);
+        const size = desk
+          .locator('[data-part="radio-button"]')
+          .filter({ has: page.locator(`[data-part="label-desk-size"][data-mark="${mark}"]`) });
         const drawing = await size.locator('svg').first().innerHTML();
         expect(await pin.locator('svg').innerHTML()).toBe(drawing);
         await pin.click();
         await settlePage(page);
         await expectNear(desk, mark);
-        await desk.getByRole('button', { name: copy.text.labelDeskWhole }).click();
+        await desk.getByRole('radio', { name: copy.text.labelDeskWhole }).click();
         await settlePage(page);
       }
     });
@@ -122,7 +124,7 @@ for (const { names, path, places, things } of desks) {
       await page.setViewportSize(viewport);
       await page.goto(path);
       const desk = await openDesk(page);
-      for (const button of await desk.locator('[data-part="label-desk-size"]').all()) {
+      for (const button of await desk.locator('[data-part="radio-button"]').all()) {
         const box = await boxOf(button);
         const name = await boxOf(button.locator('strong'));
         expect(name.x).toBeGreaterThan(box.x);

@@ -1,7 +1,7 @@
 import type { SchoolLabelChoice } from '#source/school-labels';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind';
 
-export enum ChoiceGesture {
+export enum RadioGesture {
   GLOSS = 'gloss',
   JUMP = 'jump',
   POP = 'pop',
@@ -11,21 +11,21 @@ export enum ChoiceGesture {
 }
 
 const gestureByMark = new Map([
-  ['G', ChoiceGesture.SLAM],
-  ['M', ChoiceGesture.JUMP],
-  ['P', ChoiceGesture.SKIP],
+  ['G', RadioGesture.SLAM],
+  ['M', RadioGesture.JUMP],
+  ['P', RadioGesture.SKIP],
 ]);
 
-export function choiceGesture(
+export function radioGesture(
   kind: SchoolLabelOptionKind,
   { isWashable = false, mark = '' }: SchoolLabelChoice,
-): ChoiceGesture {
+): RadioGesture {
   switch (kind) {
     case SchoolLabelOptionKind.MATERIAL:
-      return isWashable ? ChoiceGesture.POUR : ChoiceGesture.GLOSS;
+      return isWashable ? RadioGesture.POUR : RadioGesture.GLOSS;
     case SchoolLabelOptionKind.QUANTITY:
-      return ChoiceGesture.POP;
+      return RadioGesture.POP;
     case SchoolLabelOptionKind.SIZE:
-      return gestureByMark.get(mark) ?? ChoiceGesture.POP;
+      return gestureByMark.get(mark) ?? RadioGesture.POP;
   }
 }

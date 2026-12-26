@@ -14,11 +14,15 @@ export function startChosenTotal({ signal }: Page): void {
   update();
 }
 
-function showTotal(part: string, priceInReais: string | undefined, extraInReais: number): void {
+function showTotal(
+  part: string,
+  priceInReais: string | undefined,
+  studentPriceInReais: number,
+): void {
   if (priceInReais == null) {
     return;
   }
-  const total = priceText(Number(priceInReais) + extraInReais);
+  const total = priceText(Number(priceInReais) + studentPriceInReais);
   for (const element of findParts(part, HTMLElement)) {
     element.textContent = total;
   }
@@ -26,9 +30,9 @@ function showTotal(part: string, priceInReais: string | undefined, extraInReais:
 
 function showTotals(form: HTMLFormElement): void {
   const choice = form.querySelector<HTMLInputElement>('[data-price]:checked');
-  const extra = form.querySelector<HTMLInputElement>('[data-extra-price]:checked');
-  const extraInReais = Number(extra?.dataset.extraPrice ?? 0);
+  const student = form.querySelector<HTMLInputElement>('[data-student-price]:checked');
+  const studentPriceInReais = Number(student?.dataset.studentPrice ?? 0);
   const { originalPrice, price } = (choice ?? form).dataset;
-  showTotal('chosen-total', price, extraInReais);
-  showTotal('former-total', originalPrice, extraInReais);
+  showTotal('chosen-total', price, studentPriceInReais);
+  showTotal('former-total', originalPrice, studentPriceInReais);
 }

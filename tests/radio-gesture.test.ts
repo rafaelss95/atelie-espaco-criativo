@@ -1,28 +1,28 @@
 import { expect, test } from 'vitest';
-import { ChoiceGesture, choiceGesture } from '#source/choice-gesture';
+import { RadioGesture, radioGesture } from '#source/radio-gesture';
 import { activeSchoolLabels } from '#source/school-labels';
 
 test('each choice of the loose sheet has a gesture of its own', async () => {
   await expect(gesturesOf('cartela-avulsa')).resolves.toStrictEqual([
-    [ChoiceGesture.GLOSS, ChoiceGesture.POUR],
-    [ChoiceGesture.SKIP, ChoiceGesture.JUMP, ChoiceGesture.SLAM],
+    [RadioGesture.GLOSS, RadioGesture.POUR],
+    [RadioGesture.SKIP, RadioGesture.JUMP, RadioGesture.SLAM],
   ]);
 });
 
 test('only the washable material gets water', async () => {
   await expect(gesturesOf('cartela-avulsa-mista')).resolves.toStrictEqual([
-    [ChoiceGesture.GLOSS, ChoiceGesture.POUR],
+    [RadioGesture.GLOSS, RadioGesture.POUR],
   ]);
 });
 
 test('an amount only pops', async () => {
   await expect(gesturesOf('adesivo-de-vinil')).resolves.toStrictEqual([
-    [ChoiceGesture.POP, ChoiceGesture.POP],
+    [RadioGesture.POP, RadioGesture.POP],
   ]);
 });
 
-async function gesturesOf(slug: string): Promise<ChoiceGesture[][]> {
+async function gesturesOf(slug: string): Promise<RadioGesture[][]> {
   const labels = await activeSchoolLabels();
   const options = labels.find((label) => label.slug === slug)?.options ?? [];
-  return options.map(({ choices, kind }) => choices.map((choice) => choiceGesture(kind, choice)));
+  return options.map(({ choices, kind }) => choices.map((choice) => radioGesture(kind, choice)));
 }

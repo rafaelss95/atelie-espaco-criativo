@@ -122,7 +122,7 @@ Where the price is at the top, it ends at the right edge, with the former price 
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
-`LabelExtraPlace` says how much of the middle column the extra takes on a wide screen. On a kit and on a sheet it stands beside the total. The sticker and the keychain have less to choose, so there the extra fills the rest of the column, with its words above two loose labels that lean. The card stays as tall as the one of a kit.
+`StudentCheckboxPlace` says how much of the middle column the extra takes on a wide screen. On a kit and on a sheet it stands beside the total. The sticker and the keychain have less to choose, so there the extra fills the rest of the column, with its words above two loose labels that lean. The card stays as tall as the one of a kit.
 
 On every screen the extra starts in line with the name of the item and keeps the same room above, below, and on the right of its parts. A band of labels has round corners and never touches the edges of the card.
 

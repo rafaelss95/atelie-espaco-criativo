@@ -80,7 +80,7 @@ test('the desk reads in the order of its sizes', async ({ page }) => {
   for (const [index, name] of names.entries()) {
     await expect(sizes.nth(index)).toHaveAccessibleName(new RegExp(`^${name}`, 'u'));
   }
-  await expect(sizes.first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(sizes.first()).toBeChecked();
   const pins = desk.locator('[data-part="label-desk-pin"]');
   const [small, medium, large] = await Promise.all(
     marks.map((mark) => boxOf(pins.filter({ hasText: mark }))),

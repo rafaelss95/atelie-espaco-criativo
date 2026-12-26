@@ -63,8 +63,10 @@ const drawings = {
     transform-origin: 50% 100%;
 
     @media (prefers-reduced-motion: no-preference) {
-      transform: rotate(calc(var(--child-side) * var(--extra-child-lean, 0deg)))
-        scale(var(--extra-child-scale, 1));
+      transform: rotate(
+          calc(var(--child-side) * var(--student-child-lean, 0deg))
+        )
+        scale(var(--student-child-scale, 1));
       transition: transform var(--duration-350) var(--ease-spring);
       will-change: transform;
     }

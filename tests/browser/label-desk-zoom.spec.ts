@@ -77,7 +77,7 @@ test('the chosen thing stays near when the phone turns @no-tablet', async ({ pag
         .toBe(true);
     }
     await settlePage(page);
-    await desk.getByRole('button', { name: copy.text.labelDeskWhole }).click();
+    await desk.getByRole('radio', { name: copy.text.labelDeskWhole }).click();
     await settlePage(page);
   }
 });
@@ -88,10 +88,10 @@ test('a mark on the picture enlarges its size, and a second touch goes back', as
   const size = desk.locator('[data-part="label-desk-size"][data-mark="M"]');
   const pin = desk.locator('[data-part="label-desk-pin"][data-mark="M"]');
   await pin.click();
-  await expect(size).toHaveAttribute('aria-pressed', 'true');
+  await expect(size).toBeChecked();
   await settlePage(page);
   await pin.click();
-  await expect(size).toHaveAttribute('aria-pressed', 'false');
+  await expect(size).not.toBeChecked();
 });
 
 test('a touch on a thing brings it near, and a second touch goes back', async ({ page }) => {
@@ -99,7 +99,7 @@ test('a touch on a thing brings it near, and a second touch goes back', async ({
   const desk = await openDesk(page);
   await settlePage(page);
   const frame = await boxOf(desk.locator('[data-part="label-desk-frame"]'));
-  const pressed = desk.locator('[aria-pressed="true"]');
+  const pressed = desk.locator(':checked');
   for (const [index, { mark, thing: name }] of schoolLabelPlaces.entries()) {
     const thing = desk.locator(`[data-thing="${name}"]`);
     const label = desk.locator('[data-part="label-desk-name"]').nth(index);
@@ -129,7 +129,7 @@ test('two fingers enlarge the picture, one moves it, and closing them goes back 
     { from: { left: 0.6, top: 0.6 }, to: { left: 0.8, top: 0.8 } },
   ]);
   await settlePage(page);
-  await expect(desk.locator('[aria-pressed="true"]')).toHaveCount(0);
+  await expect(desk.locator(':checked')).toHaveCount(0);
   const near = await boxOf(picture);
   expect(near.width).toBeGreaterThan(whole.width * PINCHED_GROWTH);
   await slideFingers(frame, [{ from: { left: 0.3, top: 0.5 }, to: { left: 0.6, top: 0.5 } }]);
@@ -179,7 +179,7 @@ test('two fingers on the words below the picture leave it in its size @safari @t
     { from: { left: 0.1, top: 0.1 }, to: { left: 0.45, top: 0.45 } },
     { from: { left: 0.9, top: 0.9 }, to: { left: 0.55, top: 0.55 } },
   ]);
-  await expect(size).toHaveAttribute('aria-pressed', 'true');
+  await expect(size).toBeChecked();
 });
 
 test('a finger that moves the picture frees it from its size @safari @touch', async ({ page }) => {
@@ -188,11 +188,11 @@ test('a finger that moves the picture frees it from its size @safari @touch', as
   const size = desk.locator('[data-part="label-desk-size"][data-mark="P"]');
   await size.click();
   await settlePage(page);
-  await expect(size).toHaveAttribute('aria-pressed', 'true');
+  await expect(size).toBeChecked();
   await slideFingers(desk.locator('[data-part="label-desk-frame"]'), [
     { from: { left: 0.5, top: 0.8 }, to: { left: 0.5, top: 0.3 } },
   ]);
-  await expect(desk.locator('[aria-pressed="true"]')).toHaveCount(0);
+  await expect(desk.locator(':checked')).toHaveCount(0);
   await wholeButton(desk).press('Enter');
   await expectWholeDesk(desk);
 });
@@ -237,12 +237,9 @@ test('the mouse drags the enlarged picture to the next size and opens nothing @n
   expect(moved.y).toBeGreaterThan(near.y);
   expect(moved.width).toBeCloseTo(near.width);
   await expect(desk).toBeVisible();
-  await expect(desk.locator('[aria-pressed="true"]')).toHaveCount(0);
+  await expect(desk.locator(':checked')).toHaveCount(0);
   await pin.click();
-  await expect(desk.locator('[data-part="label-desk-size"][data-mark="P"]')).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await expect(desk.locator('[data-part="label-desk-size"][data-mark="P"]')).toBeChecked();
 });
 
 test('a wheel that turns during a drag keeps its zoom @no-tablet', async ({ page }) => {
@@ -316,8 +313,8 @@ async function clickCenter(page: Page, part: Locator): Promise<void> {
 }
 
 async function expectWholeDesk(desk: Locator): Promise<void> {
-  await expect(wholeButton(desk)).toHaveAttribute('aria-pressed', 'true');
-  await expect(desk.locator('[aria-pressed="true"]')).toHaveCount(1);
+  await expect(wholeButton(desk)).toBeChecked();
+  await expect(desk.locator(':checked')).toHaveCount(1);
 }
 
 async function leftOf(part: Locator): Promise<number> {
@@ -335,7 +332,7 @@ async function openWholeDesk(page: Page): Promise<WholeDesk> {
 }
 
 function wholeButton(desk: Locator): Locator {
-  return desk.getByRole('button', { name: copy.text.labelDeskWhole });
+  return desk.getByRole('radio', { name: copy.text.labelDeskWhole });
 }
 
 async function widthOf(part: Locator): Promise<number> {

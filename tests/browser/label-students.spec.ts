@@ -1,7 +1,7 @@
 import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
-import { copy, labelExtraPrice } from '#source/copy';
+import { copy, studentPrice } from '#source/copy';
 import { boxesOf, boxOf, centerOf, overlaps } from '#tests/browser/helpers/boxes';
 import {
   desktopViewport,
@@ -21,7 +21,7 @@ const looseRibbonEdges = { boy: 0.576, girl: 0.402 } as const;
 const ribbonEdges = { boy: 0.788, girl: 0.201 } as const;
 
 test('the children look around and blink before a tap @safari @no-tablet', async ({ page }) => {
-  await openExtra(page);
+  await openStudent(page);
   for (const child of await childrenOf(page).all()) {
     for (const pose of ['look', 'lids']) {
       await expect(partOf(child, pose)).toHaveAttribute('style', MOVED);
@@ -30,14 +30,14 @@ test('the children look around and blink before a tap @safari @no-tablet', async
 });
 
 test('each child waves a hand to greet a person @no-tablet', async ({ page }) => {
-  await openExtra(page);
+  await openStudent(page);
   for (const child of await childrenOf(page).all()) {
     await expect(partOf(child, 'arm')).toHaveAttribute('style', MOVED);
   }
 });
 
 test('each child waves a hand in the air when the extra is picked @no-tablet', async ({ page }) => {
-  await pickExtra(page);
+  await pickStudent(page);
   await expect
     .poll(() => childrenOf(page).evaluateAll(areWavingInTheAir), { intervals: [POLL_TIME] })
     .toBe(true);
@@ -46,7 +46,7 @@ test('each child waves a hand in the air when the extra is picked @no-tablet', a
 test('the children jump when the extra is picked and land in their places @safari @no-tablet', async ({
   page,
 }) => {
-  await pickExtra(page);
+  await pickStudent(page);
   for (const child of await childrenOf(page).all()) {
     const jump = partOf(child, 'jump');
     await expect(jump).toHaveAttribute('style', MOVED);
@@ -68,7 +68,7 @@ for (const { path, viewport } of [
     const extra = await startJump(page, viewport, path);
     const rises = await childrenOf(page).evaluateAll(highestRises, JUMP_TIME);
     const places = await boxesOf(childrenOf(page).locator('[data-pose="jump"]'));
-    for (const words of [labelExtraPrice('R$ 28,00'), copy.text.labelExtraDetail]) {
+    for (const words of [studentPrice('R$ 28,00'), copy.text.studentDetail]) {
       const text = await boxOf(extra.getByText(words));
       for (const [index, place] of places.entries()) {
         const rise = rises[index] ?? 0;
@@ -99,7 +99,7 @@ for (const viewport of [desktopViewport, tabletViewport, largePhoneViewport, pho
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
     const middle = centerOf(
-      await boxOf(page.locator('[data-part="label-extra"]').getByRole('img')),
+      await boxOf(page.locator('[data-part="student-checkbox"]').getByRole('img')),
     );
     const [boy, girl] = await boxesOf(childrenOf(page));
     expect(girl == null ? Infinity : girl.x + girl.width).toBeLessThan(middle.left);
@@ -124,7 +124,7 @@ for (const path of [PAGE_PATH, KEYCHAIN_PATH]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize(desktopViewport);
     await page.goto(path);
-    const labels = page.locator('[data-part="label-extra"]').locator(LOOSE_LABEL);
+    const labels = page.locator('[data-part="student-checkbox"]').locator(LOOSE_LABEL);
     await straightenLabels(page);
     const children = await boxesOf(childrenOf(page));
     const papers = await boxesOf(labels);
@@ -139,7 +139,7 @@ test('the children stand still for a person who asks for less motion @no-tablet'
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await pickExtra(page);
+  await pickStudent(page);
   for (const child of await childrenOf(page).all()) {
     expect(await child.evaluate(movingPoses)).toStrictEqual([]);
   }
@@ -198,15 +198,15 @@ function movingPoses(child: Element): string[] {
   });
 }
 
-async function openExtra(page: Page): Promise<void> {
+async function openStudent(page: Page): Promise<void> {
   await page.setViewportSize(phoneViewport);
   await page.goto(PAGE_PATH);
-  await page.locator('[data-part="label-extra"]').scrollIntoViewIfNeeded();
+  await page.locator('[data-part="student-checkbox"]').scrollIntoViewIfNeeded();
 }
 
-async function pickExtra(page: Page): Promise<void> {
-  await openExtra(page);
-  await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).check();
+async function pickStudent(page: Page): Promise<void> {
+  await openStudent(page);
+  await page.getByRole('checkbox', { name: copy.text.studentAdd }).check();
 }
 
 function highestRises(children: ReadonlyArray<Element>, duration: number): Promise<number[]> {
@@ -241,9 +241,9 @@ function partOf(child: Locator, pose: string): Locator {
 async function startJump(page: Page, viewport: ViewportSize, path = KIT_PATH): Promise<Locator> {
   await page.setViewportSize(viewport);
   await page.goto(path);
-  const extra = page.locator('[data-part="label-extra"]');
+  const extra = page.locator('[data-part="student-checkbox"]');
   await extra.scrollIntoViewIfNeeded();
-  await page.getByRole('checkbox', { name: copy.text.labelExtraAdd }).press('Space');
+  await page.getByRole('checkbox', { name: copy.text.studentAdd }).press('Space');
   return extra;
 }
 

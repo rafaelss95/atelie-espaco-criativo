@@ -1,7 +1,7 @@
 import { schoolLabelStickerCount } from '#source/copy';
 import { labelSizes } from '#source/label-sizes';
 
-export function sizeDetails(mark?: string, count?: number): ChoiceDetails | null {
+export function sizeDetails(mark?: string, count?: number): OptionDetails | null {
   const size = labelSizes.find((labelSize) => labelSize.mark === mark);
   if (size == null || count == null) {
     return null;
@@ -14,7 +14,7 @@ export function sizeDetails(mark?: string, count?: number): ChoiceDetails | null
   };
 }
 
-export type ChoiceDetails = {
+export type OptionDetails = {
   count?: number | undefined;
   mark?: string;
   measure?: string;
