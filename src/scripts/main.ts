@@ -26,6 +26,7 @@ import { startRest } from '#scripts/rest';
 import { returnToPlace } from '#scripts/return';
 import { startReveal } from '#scripts/reveal';
 import { startStickerPiles } from '#scripts/sticker-pile';
+import { startStudentWish } from '#scripts/student-wish';
 import { startTheme } from '#scripts/theme';
 import { startTooltip } from '#scripts/tooltips';
 import { shop } from '#source/shop';
@@ -57,6 +58,7 @@ function startPage(signal: AbortSignal): void {
     ownerAge.textContent = String(age);
   }
   for (const start of [
+    startStudentWish,
     startTooltip,
     startTheme,
     startNavigation,
