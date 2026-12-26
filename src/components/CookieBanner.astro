@@ -59,6 +59,10 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
       width: 22rem;
     }
 
+    @media (--screen-from-45) and (prefers-reduced-motion: no-preference) {
+      animation: cookie-banner-in var(--duration-400) var(--ease-spring);
+    }
+
     @media (--small-screen) {
       border-radius: var(--radius-18) var(--radius-18) 0 0;
       border-top: var(--line-thin);
@@ -77,7 +81,6 @@ const { recorderHost, recorderKey } = metricsFor(process.env);
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: cookie-banner-in var(--duration-400) var(--ease-spring);
       transition: translate var(--duration-450) var(--ease-spring);
     }
   }

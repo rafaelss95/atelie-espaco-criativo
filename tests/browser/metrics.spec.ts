@@ -25,6 +25,7 @@ import {
   watchMetrics,
 } from '#tests/browser/helpers/metrics-visit';
 import { settlePage } from '#tests/browser/helpers/motion';
+import { movedParts, watchMoves } from '#tests/browser/helpers/moves';
 import { HOME_BAR_IN_PIXELS, keepEdgesFree } from '#tests/browser/helpers/screen-edges';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { ThemeName } from '#tests/browser/helpers/themes';
@@ -69,6 +70,12 @@ test('the notice stands on the order bar of a phone @no-tablet', async ({ page }
   const barBox = await boxOf(bar);
   expect(await endOf(notice)).toBe(barBox.y);
   await bar.click();
+});
+
+test('the notice opens with the page on the order bar of a phone @no-tablet', async ({ page }) => {
+  await watchMoves(page);
+  await openKitOnPhone(page);
+  expect(await movedParts(page)).not.toContain('cookie-banner');
 });
 
 test('the notice follows the order bar above the home bar of an iPhone @no-tablet', async ({
