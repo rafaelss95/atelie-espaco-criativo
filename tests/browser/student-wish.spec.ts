@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelOrderStudent, labelOrderTotal } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { movedParts, watchMoves } from '#tests/browser/helpers/moves';
 import { orderMessage } from '#tests/browser/helpers/order-message';
 import { studentOf, totalOf } from '#tests/browser/helpers/student-checkbox';
 
@@ -94,13 +95,24 @@ test('the extra chosen in an item stays out of the next one without the card', a
 test('an item opens with the extra already pink and nothing fades in sight @mouse', async ({
   page,
 }) => {
-  await page.addInitScript(watchFades);
+  await watchMoves(page);
   await page.goto('/');
   await chooseLabels(page);
   await openKit(page);
   await expect(studentOf(page)).toBeChecked();
   await expect(page.locator('[data-part="checkbox-box"]')).toHaveCSS('stroke-dashoffset', '0px');
-  await expect(page.locator('html')).not.toHaveAttribute('data-faded');
+  expect(await movedParts(page)).not.toContain('student-checkbox');
+});
+
+test('an item opened after the card never shows its price without the extra @safari', async ({
+  page,
+}) => {
+  await page.addInitScript(watchPrice, KIT_TOTAL);
+  await page.goto('/');
+  await chooseLabels(page);
+  await openKit(page);
+  await expect(totalOf(page)).toHaveText(KIT_TOTAL_WITH_STUDENT);
+  await expect(page.locator('html')).not.toHaveAttribute('data-bare-price');
 });
 
 function cardOf(page: Page): Locator {
@@ -126,10 +138,13 @@ async function openKit(page: Page): Promise<void> {
   await expect(page.locator('[data-part="label-title"]')).toHaveText(KIT_NAME);
 }
 
-function watchFades(): void {
-  document.addEventListener('transitionrun', ({ target }) => {
-    if (target instanceof Element && target.closest('[data-part="student-checkbox"]') != null) {
-      document.documentElement.toggleAttribute('data-faded', true);
+function watchPrice(barePrice: string): void {
+  const look = (): void => {
+    const prices = [...document.querySelectorAll('[data-part="chosen-total"]')];
+    if (prices.some(({ textContent }) => textContent.trim() === barePrice)) {
+      document.documentElement.toggleAttribute('data-bare-price', true);
     }
-  });
+    requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
 }
