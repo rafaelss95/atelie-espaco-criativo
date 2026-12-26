@@ -1,3 +1,4 @@
+import { calendarDateFrom } from '@rafaelss95/toolkit/parsed-date';
 import type { Page } from '#scripts/state';
 import { startCapybara } from '#scripts/capybara';
 import { startChildren } from '#scripts/children';
@@ -26,7 +27,9 @@ import { startReveal } from '#scripts/reveal';
 import { startStickerPiles } from '#scripts/sticker-pile';
 import { startTheme } from '#scripts/theme';
 import { startTooltip } from '#scripts/tooltips';
-import { ownerAgeInYears } from '#source/owner-age';
+import { shop } from '#source/shop';
+import { today } from '#source/today';
+import { yearsBetween } from '#source/years-between';
 
 let session: AbortController | null = null;
 
@@ -49,7 +52,8 @@ function startPage(signal: AbortSignal): void {
   }
   const ownerAge = findPart('owner-age', HTMLElement);
   if (ownerAge != null) {
-    ownerAge.textContent = String(ownerAgeInYears(new Date()));
+    const age = yearsBetween(calendarDateFrom(shop.ownerBirthDate), today());
+    ownerAge.textContent = String(age);
   }
   for (const start of [
     startTooltip,

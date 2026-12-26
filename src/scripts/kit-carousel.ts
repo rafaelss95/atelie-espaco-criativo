@@ -1,3 +1,4 @@
+import { numberOrNull } from '@rafaelss95/toolkit/parsed-number';
 import type { Page } from '#scripts/state';
 import { startDrag } from '#scripts/drag';
 import { findPart } from '#scripts/elements';
@@ -19,7 +20,7 @@ export function startKitCarousel({ signal }: Page): void {
     return;
   }
   const place = isReturning() ? readStored(StorageKind.SESSION, PLACE_STORAGE_KEY) : null;
-  const ring = new KitRing(track, Number(place));
+  const ring = new KitRing(track, numberOrNull(place) ?? 0);
   for (const copy of ring.copies) {
     watchLabelPictures(copy, signal);
   }

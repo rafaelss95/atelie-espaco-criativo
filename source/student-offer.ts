@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import { migratedDatabase } from '#source/local-api';
 
 export async function activeStudentOffer(): Promise<StudentOffer | null> {
@@ -10,7 +11,7 @@ export async function activeStudentOffer(): Promise<StudentOffer | null> {
   return {
     name: String(row.name),
     pictureAlt: String(row.picture_alt),
-    priceInReais: Number(row.price_in_reais),
+    priceInReais: numberFrom(String(row.price_in_reais)),
   };
 }
 

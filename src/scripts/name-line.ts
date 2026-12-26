@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import type { Spot } from '#scripts/capybara-figure';
 import { drawing } from '#scripts/capybara-figure';
 import { nameSheet } from '#source/written-names';
@@ -17,12 +18,12 @@ export class NameLine {
     this.#capybara = capybara;
     this.#root = root;
     this.#stage = stage;
-    this.width = Number(root.dataset.width);
+    this.width = numberFrom(root.dataset.width);
     this.letters = [...root.querySelectorAll<SVGGElement>('[data-start]')].map((letter) =>
       [...letter.querySelectorAll('path')].map((path) => ({
         length: path.getTotalLength(),
         path,
-        start: Number(letter.dataset.start),
+        start: numberFrom(letter.dataset.start),
       })),
     );
   }

@@ -1,3 +1,4 @@
+import { numberOrNull } from '@rafaelss95/toolkit/parsed-number';
 import type { Page } from '#scripts/state';
 import { closestPart } from '#scripts/elements';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
@@ -57,11 +58,11 @@ function placeOf(main: HTMLElement): string {
 }
 
 function scrollToPlace(main: HTMLElement, place: string): void {
-  const [index, distance] = place.split(':').map(Number);
-  const section = [...main.children][index ?? 0];
-  if (section == null) {
+  const [index = null, distance = null] = place.split(':').map((part) => numberOrNull(part));
+  const section = index == null ? null : [...main.children][index];
+  if (section == null || distance == null) {
     return;
   }
   const shift = section.getBoundingClientRect().top - main.getBoundingClientRect().top;
-  main.scrollTo({ behavior: 'instant', top: main.scrollTop + shift + (distance ?? 0) });
+  main.scrollTo({ behavior: 'instant', top: main.scrollTop + shift + distance });
 }

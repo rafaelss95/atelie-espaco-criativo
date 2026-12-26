@@ -1,3 +1,4 @@
+import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import type { SchoolLabelTone } from '#source/school-label-tone';
 import type { DatabaseRow } from '#worker/shared';
 import { hasTexts, isListOf, isPayload, parsedJson } from '#source/api-payload';
@@ -77,7 +78,7 @@ function schoolLabelOf(row: DatabaseRow, tone: SchoolLabelTone): SchoolLabel[] {
       originalPriceInReais: optionalNumber(row.original_price_in_reais),
       pictureAlt: String(row.picture_alt),
       pictureName: String(row.picture_name),
-      priceInReais: Number(row.price_in_reais),
+      priceInReais: numberFrom(String(row.price_in_reais)),
       productionBusinessDays: productionBusinessDaysOf(row),
       slug: String(row.slug),
       tone,

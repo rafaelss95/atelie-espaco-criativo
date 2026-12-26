@@ -1,3 +1,5 @@
+import { numberOrNull } from '@rafaelss95/toolkit/parsed-number';
+
 export const WHATSAPP_LINK_SELECTOR = 'a[href^="https://wa.me/"]';
 
 export function cloneTemplate<T extends Element>(name: string, kind: ElementKind<T>): T | null {
@@ -48,7 +50,7 @@ export function partSelector(name: string): string {
 }
 
 export function pixelLength(text: string): number {
-  return Number(text.replace('px', ''));
+  return numberOrNull(text.replace('px', '')) ?? 0;
 }
 
 export function prefersReducedMotion(): boolean {
