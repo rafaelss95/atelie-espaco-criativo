@@ -4,7 +4,6 @@ import paper from '#assets/blank-label.webp';
 import Capybara from '#components/Capybara.astro';
 import WrittenName from '#components/WrittenName.astro';
 import { copy } from '#source/copy';
-import { writtenNames } from '#source/written-names';
 ---
 <div class="blank-label" data-part="blank-label">
   <Picture
@@ -22,9 +21,7 @@ import { writtenNames } from '#source/written-names';
     <span class="blank-label-field">
       {copy.text.childNameLabel}
       <span class="blank-label-line">
-        {writtenNames.map((writtenName, index) => (
-          <WrittenName isShown={index === 0} writtenName={writtenName} />
-        ))}
+        <WrittenName />
       </span>
     </span>
     <span class="blank-label-field">

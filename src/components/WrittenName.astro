@@ -1,17 +1,13 @@
 ---
-import type { WrittenName } from '#source/written-names';
-import { nameSheet } from '#source/written-names';
+import { nameSheet, writtenName } from '#source/written-name';
 
-type Props = { isShown: boolean; writtenName: WrittenName };
-
-const { isShown, writtenName } = Astro.props;
 const { letters, width } = writtenName;
 ---
 <span
   class="written-name"
   data-part="written-name"
   data-width={width}
-  data-written={isShown ? '' : undefined}
+  data-written=""
 >
   <svg
     class="written-name-drawing"

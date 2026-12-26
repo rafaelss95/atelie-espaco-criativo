@@ -9,9 +9,9 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const MISS_IN_PIXELS = 2;
-const NAME_COUNT = 2;
 const SAMPLE_COUNT = 12;
 const SAMPLE_TIME_IN_MILLISECONDS = 40;
+const wholeRound = { timeout: 20_000 } as const;
 
 test('the pencil of the capybara stays on the letter it writes @safari', async ({ page }) => {
   await openLabel(page);
@@ -23,25 +23,26 @@ test('the pencil of the capybara stays on the letter it writes @safari', async (
   expect(Math.max(...misses)).toBeLessThan(MISS_IN_PIXELS);
 });
 
-test('the capybara writes a name, erases it and writes the other @no-tablet', async ({ page }) => {
+test('the capybara writes a name, erases it and writes it again @no-tablet', async ({ page }) => {
   await openLabel(page);
-  const [first, second] = await namesOf(page).all();
-  await expect.poll(() => first?.evaluate(shownStrokes)).toBeGreaterThan(1);
-  await expect(second ?? page.locator('html')).toHaveAttribute('data-written', '', {
-    timeout: 20_000,
-  });
-  await expect(first ?? page.locator('html')).not.toHaveAttribute('data-written');
+  const name = nameOf(page);
+  const strokes = await name.locator('path').count();
+  await expect.poll(() => name.evaluate(shownStrokes), wholeRound).toBe(strokes);
+  await expect(name).toHaveAttribute('style', /clip-path/u, wholeRound);
+  await expect.poll(() => name.evaluate(shownStrokes), wholeRound).toBeLessThan(strokes);
+  await expect(name).not.toHaveAttribute('style', /clip-path/u);
+  await expect.poll(() => name.evaluate(shownStrokes), wholeRound).toBe(strokes);
 });
 
 test('the capybara starts over each time the visitor comes back to it @no-tablet', async ({
   page,
 }) => {
   await openLabel(page);
-  const name = namesOf(page).first();
+  const name = nameOf(page);
   await expect.poll(() => name.evaluate(shownStrokes)).toBeGreaterThan(1);
   await page.locator('[data-part="hero-stage"]').scrollIntoViewIfNeeded();
   await expect(labelOf(page)).toHaveAttribute('data-resting', '');
-  await expect(page.locator('[data-part="written-name"][data-written]')).toHaveCount(0);
+  await expect(name).not.toHaveAttribute('data-written');
   await labelOf(page).scrollIntoViewIfNeeded();
   await expect(name).toHaveAttribute('data-written', '');
   expect(await name.evaluate(shownStrokes)).toBeLessThanOrEqual(1);
@@ -49,31 +50,27 @@ test('the capybara starts over each time the visitor comes back to it @no-tablet
 
 test('the capybara rests beside a whole name with reduced motion', async ({ page }) => {
   await openLabel(page);
-  const name = namesOf(page).first();
+  const name = nameOf(page);
   await expect.poll(() => name.evaluate(shownStrokes)).toBeGreaterThan(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(name).toHaveAttribute('data-written', '');
-  await expect(namesOf(page).last()).not.toHaveAttribute('data-written');
   const strokes = await name.locator('path').count();
   await expect.poll(() => name.evaluate(shownStrokes)).toBe(strokes);
   await expect(labelOf(page).locator('[data-pose][style*="transform"]')).toHaveCount(0);
 });
 
 for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPhoneViewport]) {
-  test(`the names of the capybara fit the line and stay off the pencil at ${String(
+  test(`the name of the capybara fits the line and stays off the pencil at ${String(
     viewport.width,
   )} pixels @no-tablet`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize(viewport);
     await openLabel(page);
-    await expect(namesOf(page)).toHaveCount(NAME_COUNT);
     const label = await boxOf(labelOf(page));
     const point = await boxOf(labelOf(page).locator('[data-part="pencil-point"]'));
-    for (const name of await namesOf(page).all()) {
-      const box = await boxOf(name);
-      expect(box.x).toBeGreaterThan(label.x);
-      expect(box.x + box.width).toBeLessThan(point.x);
-    }
+    const name = await boxOf(nameOf(page));
+    expect(name.x).toBeGreaterThan(label.x);
+    expect(name.x + name.width).toBeLessThan(point.x);
     for (const box of await boxesOf(labelOf(page).locator('[data-layer]'))) {
       expect(box.x).toBeGreaterThan(label.x);
       expect(box.x + box.width).toBeLessThan(label.x + label.width);
@@ -87,7 +84,7 @@ function labelOf(page: Page): Locator {
   return page.locator('[data-part="blank-label"]');
 }
 
-function namesOf(page: Page): Locator {
+function nameOf(page: Page): Locator {
   return labelOf(page).locator('[data-part="written-name"]');
 }
 
