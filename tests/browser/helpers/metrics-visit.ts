@@ -1,20 +1,40 @@
 import type { Page, Route } from '@playwright/test';
-import { devices } from '@playwright/test';
+import { devices, expect } from '@playwright/test';
 import { gunzipSync } from 'node:zlib';
-import type { CookieChoice } from '#source/cookie-choice';
-import { COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-choice';
+import type { Payload } from '#source/api-payload';
+import { isListOf, isPayload, parsedJson } from '#source/api-payload';
+import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice } from '#source/cookie-choice';
 
 const BASE_64_JSON_START = 'eyJ';
 const FORM_START = 'data=';
 const GZIP_MARK = '\u001F\u008B';
 const LOCAL_HOST = '127.0.0.1';
 const RECORDER_FILE_PATTERN = /\/static\/(?:[\d.]+\/)?(?<name>[^/]+)$/u;
+const RECORDER_PROPERTY_PATTERN = /^(?:\$|distinct_id$|token$)/u;
 const VISITOR_USER_AGENT = devices['Desktop Chrome'].userAgent;
 const recorderSettings = {
   autocapture_opt_out: false,
   sessionRecording: { endpoint: '/s/', recorderVersion: 'v2' },
 };
 export const visitorOptions = { userAgent: VISITOR_USER_AGENT };
+
+export async function openRecorded(page: Page, path: string): Promise<MetricsVisit> {
+  const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
+  await page.goto(path);
+  await expect.poll(() => recordedEvents(visit, '$pageview').length).toBe(1);
+  return visit;
+}
+
+export function recordedEvents(
+  { recorderBodies }: MetricsVisit,
+  name: string,
+): ReadonlyArray<Payload> {
+  return recorderBodies.flatMap((body) =>
+    sentEvents(body).flatMap(({ event, properties }) =>
+      event === name ? [ownProperties(properties)] : [],
+    ),
+  );
+}
 
 export function recorderText({ recorderBodies }: MetricsVisit): string {
   return recorderBodies.map((body) => openedText(body)).join('\n');
@@ -96,6 +116,19 @@ function openedText(body: Buffer): string {
   } catch {
     return opened;
   }
+}
+
+function ownProperties(properties: unknown): Payload {
+  return Object.fromEntries(
+    Object.entries(isPayload(properties) ? properties : {}).filter(
+      ([name]) => !RECORDER_PROPERTY_PATTERN.test(name),
+    ),
+  );
+}
+
+function sentEvents(body: Buffer): ReadonlyArray<Payload> {
+  const sent = parsedJson(openedText(body));
+  return isPayload(sent) && isListOf(sent.batch, isPayload) ? sent.batch : [];
 }
 
 export type MetricsVisit = { hosts: string[]; recorderBodies: Buffer[] };

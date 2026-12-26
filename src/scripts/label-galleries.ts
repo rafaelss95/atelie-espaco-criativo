@@ -81,7 +81,7 @@ function startNamePhoto(gallery: LabelGallery, signal: AbortSignal): void {
     const isBeside = matchMedia(PHOTO_BESIDE_FIELDS_QUERY).matches;
     if (isBeside && isWrittenOnLabels(target) && gallery.view.length === 0) {
       form?.removeEventListener('input', pass);
-      gallery.pass(1);
+      gallery.step(1);
     }
   };
   form?.addEventListener('input', pass, { signal });

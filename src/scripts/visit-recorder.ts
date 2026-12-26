@@ -2,6 +2,14 @@ import type { PostHog } from 'posthog-js/dist/module.slim';
 import type { RecorderOptions } from '#scripts/recorder-client';
 
 const IDLE_FALLBACK_DELAY_IN_MILLISECONDS = 2000;
+
+export enum RecordedEvent {
+  ORDER_STARTED = 'order_started',
+  PHOTOS_PASSED = 'photos_passed',
+  PHOTO_ENLARGED = 'photo_enlarged',
+  WHATSAPP_CLICKED = 'whatsapp_clicked',
+}
+
 let client: PostHog | null = null;
 let isAllowed = false;
 let loading: Promise<void> | null = null;
@@ -13,16 +21,21 @@ export function haltVisitRecorder(): void {
   client?.opt_out_capturing();
 }
 
-export function recordWhatsAppClick(options: RecorderOptions, properties: ClickProperties): void {
+export function recordEvent(
+  options: RecorderOptions,
+  name: RecordedEvent,
+  properties: EventProperties,
+): boolean {
   if (!isAllowed) {
-    return;
+    return false;
   }
-  waitingEvents.push({ properties, timestamp: new Date() });
+  waitingEvents.push({ name, properties, timestamp: new Date() });
   if (client == null) {
     load(options);
-    return;
+  } else {
+    sendWaitingEvents(client);
   }
-  sendWaitingEvents(client);
+  return true;
 }
 
 export function startVisitRecorder(options: RecorderOptions): void {
@@ -66,8 +79,8 @@ async function loadClient(options: RecorderOptions): Promise<void> {
 }
 
 function sendWaitingEvents(recorder: PostHog): void {
-  for (const { properties, timestamp } of waitingEvents.splice(0)) {
-    recorder.capture('whatsapp_clicked', properties, {
+  for (const { name, properties, timestamp } of waitingEvents.splice(0)) {
+    recorder.capture(name, properties, {
       send_instantly: true,
       timestamp,
       transport: 'sendBeacon',
@@ -83,6 +96,6 @@ function whenIdle(start: () => void): void {
   setTimeout(start, IDLE_FALLBACK_DELAY_IN_MILLISECONDS);
 }
 
-type ClickProperties = Readonly<Record<string, string>>;
+export type EventProperties = Readonly<Record<string, boolean | number | string>>;
 
-type WaitingEvent = { properties: ClickProperties; timestamp: Date };
+type WaitingEvent = { name: RecordedEvent; properties: EventProperties; timestamp: Date };

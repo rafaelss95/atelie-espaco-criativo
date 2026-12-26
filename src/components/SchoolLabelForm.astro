@@ -34,6 +34,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 <form
   class="school-label-form"
   data-listed={isListed ? '' : undefined}
+  data-material={label.materialKind}
   data-original-price={label.originalPriceInReais}
   data-part="label-form"
   data-price={label.priceInReais}

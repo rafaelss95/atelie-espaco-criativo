@@ -3,6 +3,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import type { MetricsVisit } from '#tests/browser/helpers/metrics-visit';
+import { RecordedEvent } from '#scripts/visit-recorder';
 import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice } from '#source/cookie-choice';
 import { copy, labelPhotoCount } from '#source/copy';
 import { PRIVACY_PATH } from '#source/privacy-path';
@@ -16,7 +17,13 @@ import {
   shownSlide,
 } from '#tests/browser/helpers/label-gallery';
 import { METRICS_ADDRESS } from '#tests/browser/helpers/metrics-site';
-import { recorderText, visitorOptions, watchMetrics } from '#tests/browser/helpers/metrics-visit';
+import {
+  openRecorded,
+  recordedEvents,
+  recorderText,
+  visitorOptions,
+  watchMetrics,
+} from '#tests/browser/helpers/metrics-visit';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { HOME_BAR_IN_PIXELS, keepEdgesFree } from '#tests/browser/helpers/screen-edges';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
@@ -119,12 +126,12 @@ test('a refusal keeps the recorder off on the next pages', async ({ page }) => {
 });
 
 test('a page opened from a link counts once more', async ({ page }) => {
-  const visit = await openRecordedKit(page);
+  const visit = await openRecorded(page, KIT_PATH);
   await expectHomeCountedNext(page, visit);
 });
 
 test('a dialog with its own address is not another page', async ({ page }) => {
-  const visit = await openRecordedKit(page);
+  const visit = await openRecorded(page, KIT_PATH);
   await openPhoto(page);
   await expect(page).toHaveURL(`${KIT_PATH}?foto`);
   await page.keyboard.press('Escape');
@@ -196,7 +203,16 @@ test('the details of the child reach no metric', async ({ page }) => {
     .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
     .toContain('$autocapture');
   const sent = recorderText(visit);
-  expect(sent).toContain(`"label":"${KIT_SLUG}","location":"label-order-link"`);
+  expect(recordedEvents(visit, RecordedEvent.ORDER_STARTED)).toStrictEqual([{ label: KIT_SLUG }]);
+  expect(recordedEvents(visit, RecordedEvent.WHATSAPP_CLICKED)).toStrictEqual([
+    {
+      hasStudent: false,
+      label: KIT_SLUG,
+      location: 'label-order-link',
+      material: 'paper',
+      totalInReais: 32.9,
+    },
+  ]);
   for (const detail of ['Zuleica', CHILD_THEME, 'abacaxi']) {
     expect(sent).not.toContain(detail);
   }
@@ -232,7 +248,9 @@ test('the answer in another tab stops the recording and starts it again', async 
   await answerInNewTab(context, CookieChoice.ACCEPTED);
   await expectHeardAnswer(page, CookieChoice.ACCEPTED);
   await link.click();
-  await expect.poll(() => recorderText(visit)).toContain('whatsapp_clicked');
+  await expect
+    .poll(() => recordedEvents(visit, RecordedEvent.WHATSAPP_CLICKED))
+    .toStrictEqual([{ location: 'privacy-policy' }]);
 });
 
 test('the notice leads to the privacy policy', async ({ page }) => {
@@ -314,7 +332,7 @@ async function expectHeardAnswer(page: Page, choice: CookieChoice): Promise<void
 async function expectHomeCountedNext(page: Page, visit: MetricsVisit): Promise<void> {
   await page.locator('[data-part="back-link"]').click();
   await expect(page.locator('[data-part="start"]')).toBeVisible();
-  await expect.poll(() => recordedPageCount(visit)).toBe(OPENED_PAGE_COUNT);
+  await expect.poll(() => recordedEvents(visit, '$pageview').length).toBe(OPENED_PAGE_COUNT);
 }
 
 async function footerLines(page: Page): Promise<FooterLines> {
@@ -344,17 +362,6 @@ async function openKitOnPhone(
   await expect(bar).toBeInViewport({ ratio: 1 });
   await settlePage(page);
   return { bar, notice: noticeOf(page) };
-}
-
-async function openRecordedKit(page: Page): Promise<MetricsVisit> {
-  const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
-  await page.goto(KIT_PATH);
-  await expect.poll(() => recordedPageCount(visit)).toBe(1);
-  return visit;
-}
-
-function recordedPageCount(visit: MetricsVisit): number {
-  return countOf(recorderText(visit), '"event":"$pageview"');
 }
 
 async function recorderTextAfterTyping(page: Page, visit: MetricsVisit): Promise<string> {

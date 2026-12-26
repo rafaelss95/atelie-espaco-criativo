@@ -11,6 +11,7 @@ const HALF_RATIO = 0.5;
 const LONGEST_GLIDE_IN_MILLISECONDS = 420;
 const PERCENT = 100;
 const SHORTEST_GLIDE_IN_MILLISECONDS = 240;
+export const PHOTO_PASSED_EVENT = 'photo:passed';
 
 export class LabelGallery {
   readonly isMouseDraggable = false;
@@ -58,14 +59,14 @@ export class LabelGallery {
       : Math.abs(moved) >= HALF_RATIO;
     this.#heldOffset = null;
     this.#move(isPassing ? Math.sign(moved) : 0, speed);
+    if (isPassing) {
+      this.#tellPass();
+    }
   }
 
   pass(direction: number): void {
-    if (this.#peekedFrom == null) {
-      this.#turn(direction);
-    } else {
-      this.#choose(this.#around(this.#peekedFrom + direction));
-    }
+    this.step(direction);
+    this.#tellPass();
   }
 
   peek(index: number): void {
@@ -104,7 +105,11 @@ export class LabelGallery {
   start(signal: AbortSignal): void {
     for (const [index, choice] of this.#choices.entries()) {
       const choose = (): void => {
+        const isAnother = index !== this.#chosen;
         this.#choose(index);
+        if (isAnother) {
+          this.#tellPass();
+        }
       };
       choice.addEventListener('click', choose, { signal });
     }
@@ -118,11 +123,20 @@ export class LabelGallery {
     for (const pin of findParts('label-use-pin', HTMLElement, this.#track)) {
       const approach = (): void => {
         this.showMark(pin.dataset.mark ?? '');
+        this.#tellPass();
       };
       pin.addEventListener('click', approach, { signal });
     }
     this.#startPictures(signal);
     startDrag(this.#surface, this, signal);
+  }
+
+  step(direction: number): void {
+    if (this.#peekedFrom == null) {
+      this.#turn(direction);
+    } else {
+      this.#choose(this.#around(this.#peekedFrom + direction));
+    }
   }
 
   stop(): void {
@@ -278,6 +292,10 @@ export class LabelGallery {
     this.#offset = -distance / track.clientWidth;
     this.#place();
     glide.cancel();
+  }
+
+  #tellPass(): void {
+    this.#frame.dispatchEvent(new Event(PHOTO_PASSED_EVENT, { bubbles: true }));
   }
 
   #turn(distance: number): void {

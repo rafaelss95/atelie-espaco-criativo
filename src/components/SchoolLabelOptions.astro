@@ -6,6 +6,7 @@ import RadioGestureLayer from '#components/RadioGestureLayer.astro';
 import RadioGroup from '#components/RadioGroup.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
+import { measuredChoice } from '#source/measured-choice';
 import { sizeDetails } from '#source/option-details';
 import { radioGesture } from '#source/radio-gesture';
 import { RadioLook } from '#source/radio-look';
@@ -33,6 +34,7 @@ const groups = label.options.map(({ choices, kind }) => ({
       },
       gesture: radioGesture(kind, choice),
       mark: choice.mark,
+      measured: measuredChoice(kind, choice),
       originalPriceInReais: choice.originalPriceInReais,
       priceInReais: choice.priceInReais,
       value: choiceText(choice),
@@ -48,6 +50,7 @@ const groups = label.options.map(({ choices, kind }) => ({
         {options.map((option, index) => (
           <RadioButton
             checked={index === 0}
+            data-choice={option.measured}
             data-mark={option.mark}
             data-original-price={option.originalPriceInReais}
             data-price={option.priceInReais}

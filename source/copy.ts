@@ -182,13 +182,13 @@ export const copy = {
     privacyDeviceText:
       'O navegador guarda o tema que você escolheu, claro ou escuro, a sua resposta ao aviso de cookies e o ponto da página em que você parou. Essas informações não saem do seu dispositivo.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
-    privacyIntro: `Esta página explica quais dados o site do ${shop.name} usa e por quê. O site não tem cadastro, e o formulário do pedido só monta a mensagem do WhatsApp.`,
+    privacyIntro: `Esta página explica quais dados o site do ${shop.name} usa e por quê. O site não tem cadastro, e o formulário do pedido monta a mensagem do WhatsApp.`,
     privacyLinkLabel: 'Privacidade',
     privacyOrderText:
       'O nome, a turma, o tema e as observações da criança vão só na mensagem do WhatsApp, e é você quem envia. O site não guarda esses dados. O ateliê usa a mensagem para fazer a arte e combinar o pagamento e a entrega. Para recusar, não envie o pedido.',
     privacyOrderTitle: 'Pedido pelo WhatsApp',
     privacyRecorderText:
-      'Registra as páginas, os cliques, a rolagem e o tamanho da tela, para entendermos onde a pessoa se confunde. O que você escreve no pedido não aparece na gravação. Para recusar, clique em Recusar no aviso de cookies.',
+      'Registra as páginas, os cliques, a rolagem, o tamanho da tela e o que você escolhe no pedido, como material e quantidade, para entendermos o que as pessoas preferem e onde se confundem. O que você escreve no pedido não aparece na gravação. Para recusar, clique em Recusar no aviso de cookies.',
     privacyRecorderTitle: 'Análise e gravação de navegação',
     privacyRightsText:
       'Pela Lei Geral de Proteção de Dados, artigo 18, você pode pedir confirmação, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre o compartilhamento, revogação do consentimento e oposição. Fale com a gente pelo',
