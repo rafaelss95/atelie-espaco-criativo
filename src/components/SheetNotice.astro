@@ -20,8 +20,8 @@ const paragraphs = copy.text.sheetNotice.split('\n');
   .sheet-notice {
     display: grid;
     font-size: var(--font-size-14);
-    gap: var(--space-10);
-    line-height: var(--line-height-cozy);
+    gap: var(--notice-gap, var(--space-10));
+    line-height: var(--notice-line-height, var(--line-height-cozy));
   }
 
   .sheet-notice-heart {

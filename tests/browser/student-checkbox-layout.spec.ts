@@ -83,7 +83,20 @@ for (const { paths, viewport } of [
   });
 }
 
-for (const viewport of [desktopViewport, laptopViewport, tabletViewport, phoneViewport]) {
+test('the extra keeps the room of the name of the item on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  for (const path of everyPath) {
+    const extra = await openStudentCheckbox(page, desktopViewport, path);
+    const card = await boxOf(page.locator('[data-part="label-card"]'));
+    const column = await boxOf(extra);
+    const name = await boxOf(extra.getByText(copy.text.studentAdd));
+    const title = await boxOf(page.getByRole('heading', { level: 1 }));
+    expect(name.x - column.x, path).toBeCloseTo(title.x - card.x, 0);
+  }
+});
+
+for (const viewport of [laptopViewport, tabletViewport, phoneViewport]) {
   test(`the extra starts in line with the name of the item at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
@@ -99,8 +112,8 @@ for (const viewport of [desktopViewport, laptopViewport, tabletViewport, phoneVi
 test('the labels of the extra are wider where the extra has the whole column @no-tablet', async ({
   page,
 }) => {
-  const besideTotal = await openStudentCheckbox(page, desktopViewport, SHEET_PATH);
-  const { width: narrowWidth } = await boxOf(besideTotal.getByRole('img'));
+  const aboveTotal = await openStudentCheckbox(page, desktopViewport, SHEET_PATH);
+  const { width: narrowWidth } = await boxOf(aboveTotal.getByRole('img'));
   for (const path of columnPaths) {
     const extra = await openStudentCheckbox(page, laptopViewport, path);
     const { width } = await boxOf(extra.getByRole('img'));
@@ -119,11 +132,11 @@ test('the box of the extra keeps its corner in every item on a wide screen @no-t
   }
 });
 
-test('the extra fills the middle of the sticker and of the keychain on a wide screen @no-tablet', async ({
+test('the extra fills the column of the choices of the sticker and of the keychain on a wide screen @no-tablet', async ({
   page,
 }) => {
-  const besideTotal = await openStudentCheckbox(page, desktopViewport, KIT_PATH);
-  const narrow = await boxOf(besideTotal);
+  const aboveTotal = await openStudentCheckbox(page, desktopViewport, KIT_PATH);
+  const narrow = await boxOf(aboveTotal);
   const kit = await boxOf(page.locator('[data-part="label-card"]'));
   for (const path of columnPaths) {
     const extra = await openStudentCheckbox(page, desktopViewport, path);

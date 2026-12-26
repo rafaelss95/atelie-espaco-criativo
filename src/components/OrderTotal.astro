@@ -6,11 +6,7 @@ type Props = { amount: string; originalAmount: string | null };
 
 const { amount, originalAmount } = Astro.props;
 ---
-<p
-  class="order-total"
-  data-part="order-total"
-  data-reduced={originalAmount == null ? undefined : ''}
->
+<p class="order-total" data-part="order-total">
   <strong class="order-total-name">{copy.text.orderTotalLabel}</strong>{' '}
   <span class="order-total-note">{copy.text.orderTotalNote}</span>{' '}
   {originalAmount != null && (
@@ -44,7 +40,14 @@ const { amount, originalAmount } = Astro.props;
       'name final' auto 'note final' auto / minmax(0, 1fr) auto
     );
 
-    @media (--screen-from-60) {
+    @media (--large-screen) {
+      --total-alignment: baseline;
+      --total-areas: 'name note former final' auto / auto minmax(0, 1fr) auto
+        auto;
+      padding: var(--space-6) var(--card-room);
+    }
+
+    @media (--screen-60-to-80) {
       padding: var(--space-8) var(--card-room);
     }
 
@@ -79,6 +82,7 @@ const { amount, originalAmount } = Astro.props;
     color: var(--color-text-muted);
     font-size: var(--font-size-13);
     grid-area: note;
+    justify-self: start;
     line-height: var(--line-height-snug);
   }
 
@@ -96,14 +100,6 @@ const { amount, originalAmount } = Astro.props;
 
     @media (--medium-screen) {
       display: none;
-    }
-  }
-
-  .order-total[data-reduced] {
-    @media (--large-screen) {
-      --total-alignment: baseline;
-      --total-areas: 'name note former' auto '. final final' auto / auto
-        minmax(0, 1fr) auto;
     }
   }
 </style>

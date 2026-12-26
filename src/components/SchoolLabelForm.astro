@@ -44,17 +44,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   )}
   {isListed && <IncludedSizes label={label} />}
   <div class="school-label-form-fields">
-    {label.options.length > 0 && (
-      <div class="school-label-form-options">
-        <SchoolLabelOptions label={label} />
-        <Divider />
-      </div>
-    )}
-    {isKit && (
-      <div class="school-label-form-gift" data-part="label-gift">
-        <IncludedGifts label={label} />
-      </div>
-    )}
     <div class="school-label-form-data">
       <p class="school-label-form-hint">
         {copy.text.schoolLabelThemeHint}{' '}
@@ -123,6 +112,17 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         )}
       </div>
     </div>
+    {label.options.length > 0 && (
+      <div class="school-label-form-options">
+        <SchoolLabelOptions label={label} />
+        <Divider />
+      </div>
+    )}
+    {isKit && (
+      <div class="school-label-form-gift" data-part="label-gift">
+        <IncludedGifts label={label} />
+      </div>
+    )}
   </div>
   <div class="school-label-form-student">
     <StudentCheckbox place={studentPlace} />
@@ -148,6 +148,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   .school-label-form {
     display: var(--form-display, flex);
     flex-direction: column;
+    grid-area: var(--form-area, auto);
     min-width: 0;
 
     @media (--large-screen) {
@@ -157,11 +158,14 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       --form-name-column: 1 / -1;
       --form-name-columns: repeat(2, minmax(0, 1fr));
       --form-part-display: flex;
-      --option-use-breaks: pre-line;
+      --notice-gap: var(--space-4);
+      --notice-line-height: var(--line-height-snug);
+      --option-heading-room: var(--space-10);
       --student-lines:
         inset 0.0625rem 0.0625rem var(--color-border),
-        inset -0.0625rem -0.125rem var(--color-border);
+        inset -0.125rem 0 var(--color-border);
       --student-pictures-width: 14.5rem;
+      box-shadow: inset 0.0625rem 0 var(--color-border);
     }
 
     @media (--screen-from-60) {
@@ -172,7 +176,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     @media (--screen-up-to-60) {
       --card-room: var(--space-16);
       border-top: var(--line-thin);
-      grid-area: form;
     }
   }
 
@@ -192,13 +195,11 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     display: var(--form-part-display, contents);
 
     @media (--large-screen) {
-      box-shadow: -0.0625rem 0 var(--color-border);
       flex-direction: column;
-      gap: var(--space-10);
+      gap: var(--space-8);
       grid-area: data;
       justify-content: space-between;
-      min-height: var(--form-data-height, 0);
-      padding: var(--space-12) var(--card-room);
+      padding: var(--space-8) var(--card-room) var(--space-6);
     }
   }
 
@@ -206,24 +207,25 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     display: var(--form-fields-display, flex);
     flex: 1;
     flex-direction: column;
+    gap: var(--form-fields-gap);
     justify-content: space-between;
 
     @media (--screen-from-60) {
-      gap: var(--space-8);
+      --form-fields-gap: var(--space-8);
       padding: var(--form-fields-start, 0) var(--card-room) var(--space-12);
     }
 
     @media (--screen-up-to-60) {
-      gap: var(--space-16);
+      --form-fields-gap: var(--space-16);
       padding: var(--card-room);
     }
   }
 
   .school-label-form-gift {
     @media (--large-screen) {
-      --items-keychain-height: 6.25rem;
+      --items-keychain-height: 5.5rem;
       --items-text-wrap: balance;
-      align-self: end;
+      align-content: center;
       border-top: var(--line-thin);
       grid-area: options;
       padding: 0 var(--space-6);
@@ -266,7 +268,11 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   .school-label-form-notes {
     display: grid;
 
-    @media (--screen-from-60) {
+    @media (--large-screen) {
+      gap: var(--space-4);
+    }
+
+    @media (--screen-60-to-80) {
       gap: var(--space-12);
     }
 
@@ -276,7 +282,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   }
 
   .school-label-form-notice {
-    @media (--screen-from-60) {
+    @media (--screen-60-to-80) {
       display: none;
     }
 
@@ -289,19 +295,28 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   .school-label-form-observations {
     display: grid;
 
+    @media (--screen-60-to-80) {
+      max-height: 8rem;
+    }
+
     @media (--screen-from-60) {
       flex: 1;
-      max-height: 8rem;
     }
   }
 
   .school-label-form-options {
-    display: var(--form-part-display, contents);
+    display: grid;
 
     @media (--large-screen) {
-      flex-direction: column;
+      align-content: start;
       grid-area: options;
-      padding: var(--form-options-start, 0) var(--card-room) var(--space-10);
+      padding: var(--form-options-start) var(--card-room)
+        var(--form-options-end);
+    }
+
+    @media (--medium-screen) {
+      gap: var(--form-fields-gap);
+      order: -1;
     }
   }
 
@@ -323,42 +338,42 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   }
 
   .school-label-form[data-listed] {
-    @media (--large-screen) {
-      --form-options-start: var(--space-8);
-    }
-
     @media (--screen-60-to-80) {
       --form-fields-start: var(--space-10);
     }
   }
 
-  .school-label-form[data-student='below-options'] {
+  .school-label-form[data-student='above-total'] {
     @media (--large-screen) {
-      --form-data-height: 22.75rem;
-      --form-options-start: var(--space-12);
+      --form-options-end: var(--space-4);
+      --form-options-start: var(--space-8);
+      --option-room-above: var(--space-6);
+      --option-room-below: var(--space-4);
+      --options-gap: var(--space-12);
       grid-template:
-        'options data' auto
-        'student data' minmax(0, 1fr)
-        'student payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+        'data facts' auto
+        'data options' 1fr
+        'data student' auto
+        'payment payment' auto / minmax(0, 33fr) minmax(0, 36fr);
     }
   }
 
-  .school-label-form[data-student='beside-total'] {
+  .school-label-form[data-student='below-options'] {
     @media (--large-screen) {
+      --form-options-end: var(--space-10);
+      --form-options-start: var(--space-8);
       grid-template:
-        'facts data' auto
-        '. data' var(--space-12)
-        'options data' 1fr
-        'student payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+        'data options' auto
+        'data student' minmax(0, 1fr)
+        'payment payment' auto / minmax(0, 33fr) minmax(0, 36fr);
     }
   }
 
   .school-label-form[data-student='whole-column'] {
     @media (--large-screen) {
-      --form-data-height: 22.75rem;
       grid-template:
-        'student data' minmax(0, 1fr)
-        'student payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+        'data student' minmax(0, 1fr)
+        'payment payment' auto / minmax(0, 33fr) minmax(0, 36fr);
     }
   }
 </style>

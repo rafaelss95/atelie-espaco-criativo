@@ -48,7 +48,7 @@ const offer = await activeStudentOffer();
         {copy.text.studentDetail}
       </span>
       <StudentCheckboxPictures alt={offer.pictureAlt} />
-      {place !== StudentCheckboxPlace.BESIDE_TOTAL && (
+      {place !== StudentCheckboxPlace.ABOVE_TOTAL && (
         <StudentCheckboxLabels alt={offer.pictureAlt} place={place} />
       )}
     </span>
@@ -234,7 +234,7 @@ const offer = await activeStudentOffer();
     }
   }
 
-  .student-checkbox:not([data-place='beside-total']) {
+  .student-checkbox:not([data-place='above-total']) {
     @media (--large-screen) {
       --student-band-display: none;
       --student-detail-size: var(--font-size-14);

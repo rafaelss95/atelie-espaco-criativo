@@ -38,7 +38,7 @@ for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
 }
 
 for (const slug of kitSlugs) {
-  test(`${slug} lists its sizes, its gift, and the extra beside the fields on a wide screen @no-tablet`, async ({
+  test(`${slug} lists its fields beside the picture, and then its sizes, its gift, and the extra on a wide screen @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
@@ -49,15 +49,17 @@ for (const slug of kitSlugs) {
     const name = await boxOf(page.locator('[name="person-name"]'));
     const picture = await boxOf(page.locator('[data-part="school-label-picture"]').first());
     const total = await boxOf(page.locator('[data-part="order-total"]'));
-    expect(facts.x).toBeGreaterThanOrEqual(picture.x + picture.width);
+    expect(name.x).toBeGreaterThanOrEqual(picture.x + picture.width);
+    expect(facts.x).toBeGreaterThan(name.x + name.width);
     expect(gift.y).toBeGreaterThanOrEqual(facts.y + facts.height);
     expect(extra.y).toBeGreaterThanOrEqual(gift.y + gift.height);
-    expect(name.x).toBeGreaterThan(facts.x + facts.width);
-    expect(total.x).toBeGreaterThanOrEqual(extra.x + extra.width);
+    expect(total.y).toBeGreaterThanOrEqual(extra.y + extra.height);
+    expect(total.x).toBeLessThan(name.x);
+    expect(total.x + total.width).toBeCloseTo(extra.x + extra.width, 0);
   });
 }
 
-test('the choices of an item stand beside the fields on a wide screen @no-tablet', async ({
+test('the choices of an item stand after the fields on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -66,8 +68,29 @@ test('the choices of an item stand beside the fields on a wide screen @no-tablet
     const name = await boxOf(page.locator('[name="person-name"]'));
     const cards = await boxesOf(page.locator('[data-part="option-content"]'));
     for (const card of cards) {
-      expect(card.x + card.width, slug).toBeLessThan(name.x);
+      expect(card.x, slug).toBeGreaterThan(name.x + name.width);
     }
+  }
+});
+
+test('Tab goes through the parts of an order in the order they stand on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto('/catalogo/cartela-avulsa');
+  await page.locator('[name="person-name"]').focus();
+  const nextParts = [
+    page.locator('[name="person-class"]'),
+    page.locator('[name="label-theme"]'),
+    page.locator('[name="person-notes"]'),
+    page.getByRole('main').getByRole('radio', { checked: true }).first(),
+    page.getByRole('main').getByRole('radio', { checked: true }).last(),
+    page.locator('[name="label-student"]'),
+    page.locator('[data-part="label-order-link"]'),
+  ];
+  for (const part of nextParts) {
+    await page.keyboard.press('Tab');
+    await expect(part).toBeFocused();
   }
 });
 
@@ -75,7 +98,7 @@ for (const { expectWhole, viewport } of [
   { expectWhole: expectStacked, viewport: phoneViewport },
   { expectWhole: expectStacked, viewport: tabletViewport },
   { expectWhole: expectSideBySide, viewport: laptopViewport },
-  { expectWhole: expectSideBySide, viewport: desktopViewport },
+  { expectWhole: expectBelowName, viewport: desktopViewport },
 ]) {
   test(`the picture and the order of an item share one card at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
@@ -105,7 +128,7 @@ test('the two sides of the card of an item stay together under the mouse @mouse'
   const contents = page.locator('[data-part="label-contents"]');
   await contents.hover();
   await settle(contents);
-  const end = await boxOf(page.locator('[data-part="label-order"]'));
+  const end = await boxOf(page.locator('[data-part="label-form"]'));
   const start = await boxOf(contents);
   expect(end.y).toBeCloseTo(start.y, 0);
 });
@@ -300,6 +323,21 @@ test('the picture of an item keeps square corners above the thumbnails on a wide
     await expect(picture, slug).toHaveCSS('border-bottom-right-radius', '0px');
   }
 });
+
+async function expectBelowName(page: Page, slug: string): Promise<void> {
+  const card = await boxOf(page.locator('[data-part="label-card"]'));
+  const end = await boxOf(page.locator('[data-part="label-form"]'));
+  const start = await boxOf(page.locator('[data-part="label-contents"]'));
+  const top = await boxOf(page.locator('[data-part="school-label-summary"]'));
+  expect([top.x, top.y, top.width], slug).toStrictEqual([card.x, card.y, card.width]);
+  expect(start.x, slug).toBeCloseTo(card.x, 0);
+  expect(end.x, slug).toBeCloseTo(start.x + start.width, 0);
+  expect(end.x + end.width, slug).toBeCloseTo(card.x + card.width, 0);
+  for (const side of [start, end]) {
+    expect(side.y, slug).toBeCloseTo(top.y + top.height, 0);
+    expect(side.y + side.height, slug).toBeCloseTo(card.y + card.height, 0);
+  }
+}
 
 async function expectSideBySide(page: Page, slug: string): Promise<void> {
   const card = await boxOf(page.locator('[data-part="label-card"]'));

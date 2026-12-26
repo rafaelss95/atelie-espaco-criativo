@@ -64,6 +64,8 @@ Every photo of a use has wood to spare around its things, because its frame chan
 
 A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order brings the photo of that size to the page.
 
+On a wide screen, where the fields stand beside the photo, the first letter of the name or of the class passes the photo of the item to the desk, which shows the words. It happens once, and a photo that the visitor chose stays. On a narrower screen the photo is out of sight, so it stays too.
+
 The photos of every item follow one pattern. The text of a photo has a name and what it shows. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every item has as many things as sizes.
 
 The text of a photo starts with a ball, and the same ball stands on its things in the photo of the desk, where a touch on it brings its photo. `LabelBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The whole desk comes first. After it the things follow the alphabet, and the sizes go from the small one to the large one. The desk shows the things in that same order, from left to right and from top to bottom.
@@ -120,23 +122,25 @@ Every button that orders shows the `OrderButtonText` component, so the words are
 
 On a wide screen the top of the home page fits the first screen, down to the promises below the order button. On a low screen the title, the gaps, and the pictures of the kits shrink, and the texts of the kits stay whole.
 
-The picture and the order of an item share one card on every screen, with a line between them. Only that card has an outline, corners, and a background, and neither part moves under the mouse. The extra and the order button cover the lines around them, so their edges meet with no line in between.
+The picture and the order of an item share one card on every screen, with a line between them. Only that card has an outline, corners, and a background, and neither part moves under the mouse. The extra covers the lines around it, and the order button runs to the edges of the card, so nothing shows between them.
 
 The thumbnails stand right below the photo of every item and its line, in the middle, on every screen. The arrows are in the middle of the height of the photo on a wide screen. On a narrower one they go down, where they cover no name. The titles of the choices have no link beside them. On a wide screen, where the thumbnails are the foot of the card, their row has the height of the order button beside it.
 
-On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The card has the picture, the choices, and the fields side by side, and the total below the fields is the only place with the price. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
+On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
 
-Every item has the same top. Its former price stands beside its name, and only a very narrow phone puts the one of a sheet on a line of its own. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only its line, the thumbnails, the gift, and the notice of the sheets.
+On a wide screen the card below the name has the picture, the fields, and the choices side by side. The fields stand beside the picture, because the photos show the name. The extra stands right above the total, because it changes the price. The total and the order button run below the fields and the choices, and the total is the only place with the price.
+
+Every item has the same top. Its former price stands beside its name, and only a very narrow phone puts the one of a sheet on a line of its own. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only its line and the thumbnails. A narrower screen adds the gift there. The notice of the sheets stands below the fields, except on a small laptop, where it stands below the thumbnails.
 
 Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The name of a sheet can take two lines on a phone. The former price stands on the first one and the new price on the second, so both sheets have the same height.
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
-`StudentCheckboxPlace` says how much of the middle column the extra takes on a wide screen. On a kit and on a sheet it stands beside the total. The sticker and the keychain have less to choose, so there the extra fills the rest of the column, with its words above two loose labels that lean. The card stays as tall as the one of a kit.
+`StudentCheckboxPlace` says how much of the last column the extra takes on a wide screen. On a kit and on a sheet it is a band above the total. The sticker and the keychain have less to choose, so there the extra fills the rest of the column, with its words above two loose labels that lean. The card stays as tall as the one of a kit.
 
-On every screen the extra starts in line with the name of the item and keeps the same room above, below, and on the right of its parts. A band of labels has round corners and never touches the edges of the card.
+The extra starts as far from its edge as the name of the item from the card. It keeps the same room above, below, and on the right of its parts. A band of labels has round corners and never touches the edges of the card.
 
-On a phone, the price of the extra stands below its box, and both end on the same line. On a wider screen its name, its price, and its box share one line in every item. Where the labels are a band, its words stand in the middle of the height below that line. The band is wider where the order is one column than where the extra stands beside the total.
+On a phone, the price of the extra stands below its box, and both end on the same line. On a wider screen its name, its price, and its box share one line in every item. Where the labels are a band, its words stand in the middle of the height below that line. The band is wider where the order is one column than on a wide screen.
 
 On a wide screen the card of each amount of stickers shows as many stickers. They follow the name and the class while the visitor types, with the words of the empty fields until then. A narrower screen does not bring the drawing.
 

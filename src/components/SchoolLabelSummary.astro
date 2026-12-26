@@ -58,14 +58,21 @@ const originalPrice = schoolLabelOriginalPrice(label);
 <style>
   .school-label-summary {
     container-type: inline-size;
+    grid-area: var(--summary-area, auto);
 
-    @media (--screen-from-60) {
-      border-bottom: var(--line-thin);
+    @media (--large-screen) {
+      padding: var(--space-6) var(--space-18);
+    }
+
+    @media (--screen-60-to-80) {
       padding: 0 var(--space-18) var(--space-12);
     }
 
+    @media (--screen-from-60) {
+      border-bottom: var(--line-thin);
+    }
+
     @media (--screen-up-to-60) {
-      grid-area: summary;
       padding: var(--space-14) var(--space-16);
     }
   }

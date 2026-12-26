@@ -9,12 +9,12 @@ test('the extra takes the room that the choices of each item leave', async () =>
   );
   expect(places).toStrictEqual({
     'adesivo-de-vinil': StudentCheckboxPlace.BELOW_OPTIONS,
-    'cartela-avulsa': StudentCheckboxPlace.BESIDE_TOTAL,
-    'cartela-avulsa-mista': StudentCheckboxPlace.BESIDE_TOTAL,
+    'cartela-avulsa': StudentCheckboxPlace.ABOVE_TOTAL,
+    'cartela-avulsa-mista': StudentCheckboxPlace.ABOVE_TOTAL,
     chaveiro: StudentCheckboxPlace.WHOLE_COLUMN,
-    'kit-basico': StudentCheckboxPlace.BESIDE_TOTAL,
-    'kit-completo': StudentCheckboxPlace.BESIDE_TOTAL,
-    'kit-ideal': StudentCheckboxPlace.BESIDE_TOTAL,
-    'kit-maternal': StudentCheckboxPlace.BESIDE_TOTAL,
+    'kit-basico': StudentCheckboxPlace.ABOVE_TOTAL,
+    'kit-completo': StudentCheckboxPlace.ABOVE_TOTAL,
+    'kit-ideal': StudentCheckboxPlace.ABOVE_TOTAL,
+    'kit-maternal': StudentCheckboxPlace.ABOVE_TOTAL,
   });
 });

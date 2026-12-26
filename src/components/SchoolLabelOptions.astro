@@ -68,7 +68,7 @@ const groups = label.options.map(({ choices, kind }) => ({
 <style>
   .school-label-options {
     display: grid;
-    gap: var(--space-24);
+    gap: var(--options-gap, var(--space-24));
   }
 
   .school-label-options-group:not([data-count='3']) {

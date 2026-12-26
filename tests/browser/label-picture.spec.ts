@@ -18,7 +18,7 @@ import { expectWholeProduct, products } from '#tests/browser/helpers/whole-produ
 
 const CARD_BORDERS_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
-const MIDDLE_IN_PIXELS = 3;
+const LARGEST_GAP_IN_PIXELS = 16;
 const PHOTO_RATIO = 1.09;
 const SMALLEST_SHOWN_SHARE = 0.7;
 const TALLEST_NOTES_IN_PIXELS = 130;
@@ -171,19 +171,36 @@ for (const viewport of [desktopViewport, phoneViewport, tabletViewport]) {
 }
 
 for (const path of sheetPaths) {
-  test(`the notice sits in the middle of the room below the thumbnails on ${path} @no-tablet`, async ({
+  test(`the notice stands between the notes and the total on ${path} @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
     await page.goto(path);
-    const contents = page.locator('[data-part="label-contents"]');
-    const card = await boxOf(contents);
-    const notice = await boxOf(contents.locator('[data-part="sheet-notice"]'));
-    const thumbnails = await boxOf(contents.locator('[data-part="gallery-thumbnails"]'));
-    const above = notice.y - thumbnails.y - thumbnails.height;
-    const below = card.y + card.height - notice.y - notice.height;
-    expect(above).toBeGreaterThan(MIDDLE_IN_PIXELS);
-    expect(Math.abs(above - below)).toBeLessThanOrEqual(MIDDLE_IN_PIXELS);
+    const notice = await boxOf(
+      page.locator('[data-part="sheet-notice"]').filter({ visible: true }),
+    );
+    const notes = await boxOf(page.locator('[name="person-notes"]'));
+    const approval = await boxOf(page.getByText(copy.text.artApprovalNote));
+    const total = await boxOf(page.locator('[data-part="order-total"]'));
+    expect(notice.x).toBe(notes.x);
+    expect(notice.width).toBe(notes.width);
+    expect(approval.y).toBeGreaterThan(notes.y + notes.height);
+    expect(notice.y).toBeGreaterThan(approval.y + approval.height);
+    expect(notice.y + notice.height).toBeLessThan(total.y);
+  });
+}
+
+for (const { slug } of labels) {
+  test(`the fields of ${slug} fill their column down to the total @no-tablet`, async ({ page }) => {
+    await page.setViewportSize(desktopViewport);
+    await page.goto(`/catalogo/${slug}`);
+    const contents = await boxOf(page.locator('[data-part="label-contents"]'));
+    const texts = page.locator('[data-part="sheet-notice"]').filter({ visible: true });
+    const last = texts.or(page.getByText(copy.text.artApprovalNote)).last();
+    const end = await boxOf(last);
+    const total = await boxOf(page.locator('[data-part="order-total"]'));
+    expect(end.x).toBeGreaterThan(contents.x + contents.width);
+    expect(total.y - end.y - end.height).toBeLessThanOrEqual(LARGEST_GAP_IN_PIXELS);
   });
 }
 
@@ -191,8 +208,8 @@ test('the notice of a sheet has no card of its own and the notes keep their size
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
-  for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-maternal']) {
-    await page.goto(`/catalogo/${slug}`);
+  for (const path of sheetPaths) {
+    await page.goto(path);
     const notes = await boxOf(page.locator('[name="person-notes"]'));
     expect(notes.height).toBeLessThanOrEqual(TALLEST_NOTES_IN_PIXELS);
   }

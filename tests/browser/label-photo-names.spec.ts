@@ -5,6 +5,7 @@ import { boxesOf, boxOf } from '#tests/browser/helpers/boxes';
 import {
   choicesOf,
   expectLabels,
+  expectPhoto,
   expectWholeLabels,
   kitViews,
   openGalleryWithoutMotion,
@@ -48,6 +49,55 @@ for (const { labelCount, path } of items) {
     await expectLabels(enlarged, labelCount, /^NomeJardim$/u);
   });
 }
+
+for (const field of ['person-name', 'person-class']) {
+  test(`writing in ${field} beside the photo of the item shows the desk with the words, only once @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(desktopViewport);
+    await page.goto(KIT_PATH);
+    const gallery = pageGallery(page);
+    const input = page.locator(`[name="${field}"]`);
+    await expectPhoto(gallery, '');
+    await input.pressSequentially('A');
+    await expectPhoto(gallery, 'mesa');
+    await expect(input).toBeFocused();
+    await expect(shownSlide(gallery).locator('[data-part="label-use-name"]').first()).toContainText(
+      'A',
+    );
+    await choicesOf(gallery).first().click();
+    await expectPhoto(gallery, '');
+    await input.pressSequentially('B');
+    await expectPhoto(gallery, '');
+  });
+}
+
+test('writing leaves the photo that the visitor chose @no-tablet', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  await choicesOf(gallery).last().click();
+  await expectPhoto(gallery, 'grandes');
+  await page.locator('[name="person-name"]').pressSequentially('A');
+  await expectPhoto(gallery, 'grandes');
+});
+
+test('words that no label shows leave the photo of the item @no-tablet', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(KIT_PATH);
+  await page.locator('[name="label-theme"]').pressSequentially('A');
+  await page.locator('[name="person-notes"]').pressSequentially('A');
+  await expectPhoto(pageGallery(page), '');
+});
+
+test('writing on a phone, where the photo is out of sight, leaves it @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(KIT_PATH);
+  await page.locator('[name="person-name"]').pressSequentially('A');
+  await expectPhoto(pageGallery(page), '');
+});
 
 test('an enlarged use asks for the name until the order has it, then says that the art is an example', async ({
   page,

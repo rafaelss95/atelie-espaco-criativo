@@ -15,6 +15,7 @@ import {
 
 const EDGE_IN_PIXELS = 2;
 const READABLE_CONTRAST = 3;
+const ROOM_IN_PIXELS = 12;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const paths = ['/', STICKER_PATH, SHEET_PATH, '/catalogo/kit-basico'];
@@ -116,7 +117,7 @@ test('the words about a label end at the right of its name on a wide screen @no-
   }
 });
 
-test('the former price of every label stands above its total and the words before it on a wide screen @no-tablet', async ({
+test('the former price of every label, the words, and its total share one line on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -125,13 +126,13 @@ test('the former price of every label stands above its total and the words befor
     const total = page.locator('[data-part="order-total"]');
     const final = await boxOf(total.locator('[data-part="chosen-total"]'));
     const reduction = await boxOf(total.locator('[data-part="order-total-reduction"]'));
-    expect(reduction.y + reduction.height, slug).toBeLessThanOrEqual(final.y);
-    const difference = reduction.x + reduction.width - final.x - final.width;
-    expect(Math.abs(difference), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
     const words = await boxOf(total.getByText(copy.text.priceForOnlyWords));
+    expect(reduction.x + reduction.width, slug).toBeLessThan(words.x);
     expect(words.x + words.width, slug).toBeLessThan(final.x);
-    expect(words.y, slug).toBeGreaterThanOrEqual(final.y);
-    expect(words.y + words.height, slug).toBeLessThanOrEqual(final.y + final.height);
+    for (const part of [reduction, words]) {
+      expect(part.y, slug).toBeGreaterThanOrEqual(final.y);
+      expect(part.y + part.height, slug).toBeLessThanOrEqual(final.y + final.height);
+    }
   }
 });
 
@@ -143,10 +144,10 @@ test('the words of the delivery stand beside the name of the total, away from th
   const total = page.locator('[data-part="order-total"]');
   const name = await boxOf(total.getByText(copy.text.orderTotalLabel, { exact: true }));
   const note = await boxOf(total.getByText(copy.text.orderTotalNote));
-  const words = await boxOf(total.getByText(copy.text.priceForOnlyWords));
+  const reduction = await boxOf(total.locator('[data-part="order-total-reduction"]'));
   expect(note.x).toBeGreaterThan(name.x + name.width);
   expect(note.y).toBeLessThan(name.y + name.height);
-  expect(note.y + note.height).toBeLessThanOrEqual(words.y);
+  expect(note.x + note.width + ROOM_IN_PIXELS).toBeLessThan(reduction.x);
 });
 
 test('the former price of the total follows the choice and the extra @no-tablet', async ({

@@ -42,7 +42,7 @@ test('the order button follows the edges of its card below the total on a wide s
   }
 });
 
-test('the extra beside the order button touches it and ends on its line @no-tablet', async ({
+test('the extra touches the total below it and ends with the order button @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
@@ -50,23 +50,25 @@ test('the extra beside the order button touches it and ends on its line @no-tabl
     await page.goto(`/catalogo/${slug}`);
     const extra = page.locator(EXTRA);
     const order = await boxOf(page.locator(ORDER));
+    const total = await boxOf(page.locator(TOTAL));
     const box = await boxOf(extra);
-    expect(box.x + box.width, slug).toBeCloseTo(order.x, 1);
-    expect(box.y + box.height, slug).toBeCloseTo(order.y + order.height, 1);
+    expect(box.x + box.width, slug).toBeCloseTo(order.x + order.width, 1);
+    expect(box.y + box.height, slug).toBeCloseTo(total.y, 1);
     await expect(extra, slug).toHaveCSS('border-width', '0px');
   }
 });
 
-test('the labels beside the total keep the same room from the order button and from its line @no-tablet', async ({
+test('the labels above the total keep the same room from its line and from the edge of the card @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of ['kit-basico', 'cartela-avulsa']) {
     await page.goto(`/catalogo/${slug}`);
     const labels = await boxOf(page.locator(EXTRA).getByRole('img'));
-    const order = await boxOf(page.locator(ORDER));
-    expect(order.x - labels.x - labels.width, slug).toBeCloseTo(ROOM_IN_PIXELS, 1);
-    expect(order.y + order.height - labels.y - labels.height, slug).toBeCloseTo(ROOM_IN_PIXELS, 1);
+    const total = await boxOf(page.locator(TOTAL));
+    const roomBeside = total.x + total.width - labels.x - labels.width;
+    expect(roomBeside, slug).toBeCloseTo(ROOM_IN_PIXELS, 1);
+    expect(total.y - labels.y - labels.height, slug).toBeCloseTo(ROOM_IN_PIXELS, 1);
   }
 });
 

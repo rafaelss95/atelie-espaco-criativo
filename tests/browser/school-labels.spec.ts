@@ -326,14 +326,17 @@ test('the picture of a label opens inside the screen and Escape closes it', asyn
   await expect(dialog).toBeHidden();
 });
 
-test('the name of a label comes at the top of the order card @no-tablet', async ({ page }) => {
+test('the name of a label comes above its picture and its order @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(KIT_PATH);
   const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
   const form = await boxOf(page.locator('[data-part="label-form"]'));
-  expect(summary.x).toBeGreaterThanOrEqual(form.x);
-  expect(summary.x + summary.width).toBeLessThanOrEqual(form.x + form.width);
-  expect(summary.y).toBeLessThan(form.y);
+  const picture = await boxOf(page.locator('[data-part="label-photos"]'));
+  expect(summary.x).toBeLessThanOrEqual(picture.x);
+  expect(summary.x + summary.width).toBeCloseTo(form.x + form.width, 0);
+  for (const part of [form, picture]) {
+    expect(summary.y + summary.height).toBeLessThanOrEqual(part.y + 1);
+  }
 });
 
 test('the label page goes back to the kits of the home page', async ({ page }) => {
