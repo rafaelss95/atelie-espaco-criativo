@@ -1,0 +1,147 @@
+---
+import BackpackIcon from '#components/BackpackIcon.astro';
+import BlankLabel from '#components/BlankLabel.astro';
+import Card from '#components/Card.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import WhatsAppButton from '#components/WhatsAppButton.astro';
+import { ButtonSize } from '#source/button';
+import { CardVariant } from '#source/card';
+import { copy } from '#source/copy';
+import { whatsappSiteHref } from '#source/whatsapp-href';
+
+const order = {
+  href: whatsappSiteHref(),
+  partId: 'final-whatsapp',
+  shouldShineOnArrival: true,
+  size: ButtonSize.FULL,
+};
+---
+<Section
+  ariaLabel={copy.text.finalCallToActionHeading}
+  part="final-call-to-action"
+>
+  <Card variant={CardVariant.PLAIN}>
+    <div class="final-call-to-action-section-layout">
+      <div class="final-call-to-action-section-heading">
+        <SectionHeading
+          heading={copy.text.finalCallToActionHeading}
+          icon={BackpackIcon}
+          label={copy.text.schoolLabelsChip}
+        />
+      </div>
+      <div class="final-call-to-action-section-text" data-reveal-item>
+        {copy.text.finalCallToActionText.split('\n').map((sentence) => (
+          <p>{sentence}</p>
+        ))}
+      </div>
+      <div class="final-call-to-action-section-label" data-reveal-item>
+        <div aria-hidden="true">
+          <BlankLabel />
+        </div>
+        <div class="final-call-to-action-section-label-order">
+          <WhatsAppButton {...order} />
+        </div>
+      </div>
+    </div>
+    <div class="final-call-to-action-section-card-order">
+      <WhatsAppButton {...order} />
+    </div>
+  </Card>
+</Section>
+<style>
+  .final-call-to-action-section-card-order {
+    @media (--screen-from-45) {
+      display: none;
+    }
+
+    @media (--small-screen) {
+      --attached-end-radius: var(--radius-card);
+      --attached-start-radius: var(--radius-card);
+      display: grid;
+      left: calc(-1 * var(--card-line));
+      position: relative;
+      top: var(--card-line);
+      width: calc(100% + 2 * var(--card-line));
+    }
+  }
+
+  .final-call-to-action-section-heading {
+    grid-area: heading;
+
+    @media (--screen-from-45) {
+      padding-bottom: var(--space-20);
+    }
+  }
+
+  .final-call-to-action-section-label {
+    grid-area: label;
+
+    @media (--screen-from-45) {
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-paper);
+      rotate: -3deg;
+    }
+
+    @media (--small-screen) {
+      justify-self: center;
+      max-width: 24rem;
+      rotate: -2deg;
+      width: 100%;
+    }
+  }
+
+  .final-call-to-action-section-label-order {
+    @media (--screen-from-45) {
+      --attached-end-radius: var(--radius-card);
+      --attached-start-radius: var(--radius-card);
+      display: grid;
+    }
+
+    @media (--small-screen) {
+      display: none;
+    }
+  }
+
+  .final-call-to-action-section-layout {
+    display: grid;
+
+    @media (--screen-45-to-60) {
+      column-gap: var(--space-32);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: var(--space-32);
+    }
+
+    @media (--screen-from-45) {
+      grid-template-areas:
+        '. label'
+        'heading label'
+        'words label'
+        '. label';
+      grid-template-rows: 1fr auto auto 1fr;
+    }
+
+    @media (--screen-from-60) {
+      column-gap: var(--space-48);
+      grid-template-columns: minmax(0, 1fr) 28rem;
+      padding: var(--space-48);
+    }
+
+    @media (--short-upright) {
+      --call-gap: var(--space-12);
+    }
+
+    @media (--small-screen) {
+      gap: var(--call-gap, var(--space-24));
+      grid-template-areas: 'heading' 'label' 'words';
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-20);
+    }
+  }
+
+  .final-call-to-action-section-text {
+    font-size: var(--font-size-17);
+    grid-area: words;
+    text-wrap: balance;
+  }
+</style>

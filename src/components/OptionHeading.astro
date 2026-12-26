@@ -1,0 +1,34 @@
+---
+type Props = { label: string; note?: string };
+
+const { label, note } = Astro.props;
+---
+<div class="option-heading">
+  <p class="option-heading-names" data-part="option-heading">
+    <strong class="option-heading-label">{label}</strong>
+    {note != null && <span class="option-heading-note">{note}</span>}
+  </p>
+</div>
+<style>
+  .option-heading {
+    padding: 0 0 var(--option-heading-room);
+  }
+
+  .option-heading-label {
+    font-weight: 800;
+  }
+
+  .option-heading-names {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--font-size-13);
+    gap: 0 var(--space-8);
+    line-height: var(--line-height-snug);
+  }
+
+  .option-heading-note {
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+</style>

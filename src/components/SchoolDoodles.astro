@@ -1,0 +1,222 @@
+<div aria-hidden="true" class="school-doodles">
+  <svg
+    class="school-doodles-drawing"
+    data-drawing="spark-left"
+    viewBox="0 0 40 44"
+  >
+    <path d="M5 20 17 26M20 5 25 17M4 39 16 36" />
+  </svg>
+  <svg
+    class="school-doodles-drawing"
+    data-drawing="spark-right"
+    viewBox="0 0 40 44"
+  >
+    <path d="M35 20 23 26M20 5 15 17M36 39 24 36" />
+  </svg>
+  <svg class="school-doodles-drawing" data-drawing="flower" viewBox="0 0 50 50">
+    <path d="M25 18C20 4 36 2 32 17 45 10 50 25 35 27 46 37 32 48 26 34 21 48 6 39 17 28 2 27 6 11 18 18 16 12 22 10 25 18Z" />
+    <circle
+      cx="26"
+      cy="25"
+      fill="var(--title-letter-yellow)"
+      r="4"
+      stroke="none"
+    />
+  </svg>
+  <svg class="school-doodles-drawing" data-drawing="star" viewBox="0 0 40 40">
+    <path d="M20 4 25 15 37 16 28 24 31 36 20 30 9 36 12 24 3 16 15 15Z" />
+  </svg>
+  <svg class="school-doodles-drawing" data-drawing="plane" viewBox="0 0 150 80">
+    <path d="M62 28 138 4 104 56 92 34ZM138 4 92 34 84 58 74 33M84 58 98 45" />
+    <path
+      d="M76 62C60 76 44 72 46 60S62 50 60 62 34 76 10 58"
+      stroke="var(--title-letter-pink)"
+    />
+  </svg>
+</div>
+<style>
+  .school-doodles {
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .school-doodles-drawing {
+    fill: none;
+    overflow: visible;
+    position: absolute;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 4;
+  }
+
+  .school-doodles-drawing[data-drawing='flower'] {
+    stroke: var(--title-letter-pink);
+
+    @media (--large-screen) {
+      left: calc(0.6 * var(--child-height));
+      top: calc(0.62 * var(--child-height));
+      width: calc(0.23 * var(--child-height));
+    }
+
+    @media (--screen-45-to-80) {
+      display: none;
+    }
+
+    @media (--small-screen) {
+      left: 2.5%;
+      top: 5.25rem;
+      width: 2.375rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: school-doodles-twirl var(--duration-3400) ease-in-out infinite
+        var(--scene-state);
+    }
+  }
+
+  .school-doodles-drawing[data-drawing='plane'] {
+    left: 0;
+    opacity: 0;
+    stroke: var(--title-letter-blue);
+
+    @media (--screen-45-to-60) {
+      top: 5.75rem;
+      width: 4rem;
+    }
+
+    @media (--screen-from-60) {
+      top: calc(var(--letter-height) + 1.625 * var(--stage-unit));
+      width: calc(4 * var(--stage-unit));
+    }
+
+    @media (--small-screen) {
+      top: min(1.1875rem + 37vw, 15.65rem);
+      width: 3rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: school-doodles-fly var(--duration-9000) var(--duration-2400)
+        linear infinite both var(--scene-state);
+    }
+  }
+
+  .school-doodles-drawing[data-drawing='spark-left'] {
+    stroke: var(--title-letter-blue);
+
+    @media (--screen-45-to-60) {
+      left: 4%;
+      top: var(--space-16);
+      width: 2.625rem;
+    }
+
+    @media (--screen-from-60) {
+      left: calc(0.6 * var(--child-height));
+      top: calc(0.04 * var(--child-height));
+      width: calc(0.18 * var(--child-height));
+    }
+
+    @media (--small-screen) {
+      left: 3%;
+      top: var(--space-16);
+      width: 1.875rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: school-doodles-blink var(--duration-1300) ease-in-out infinite
+        var(--scene-state);
+    }
+  }
+
+  .school-doodles-drawing[data-drawing='spark-right'] {
+    stroke: var(--title-letter-yellow);
+
+    @media (--screen-45-to-60) {
+      right: 4%;
+      top: var(--space-16);
+      width: 2.625rem;
+    }
+
+    @media (--screen-from-60) {
+      bottom: calc(1.12 * var(--child-height));
+      right: calc(0.3 * var(--child-height));
+      width: calc(0.18 * var(--child-height));
+    }
+
+    @media (--small-screen) {
+      right: 3%;
+      top: var(--space-16);
+      width: 1.875rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: school-doodles-blink var(--duration-1300) var(--duration-400)
+        ease-in-out infinite var(--scene-state);
+    }
+  }
+
+  .school-doodles-drawing[data-drawing='star'] {
+    stroke: var(--title-letter-blue);
+
+    @media (--large-screen) {
+      bottom: calc(0.55 * var(--child-height));
+      right: calc(0.6 * var(--child-height));
+      width: calc(0.21 * var(--child-height));
+    }
+
+    @media (--screen-45-to-80) {
+      display: none;
+    }
+
+    @media (--small-screen) {
+      right: 3%;
+      top: 5.375rem;
+      width: 2rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: school-doodles-twirl var(--duration-2600) var(--duration-500)
+        ease-in-out infinite var(--scene-state);
+    }
+  }
+
+  @keyframes school-doodles-blink {
+    50% {
+      opacity: 0.35;
+      transform: scale(0.72);
+    }
+  }
+
+  @keyframes school-doodles-fly {
+    0% {
+      opacity: 1;
+      transform: translate(-6.25rem) rotate(3deg);
+    }
+
+    15% {
+      transform: translate(24vw) rotate(-3deg);
+    }
+
+    30% {
+      transform: translate(56vw) rotate(3deg);
+    }
+
+    45% {
+      opacity: 1;
+      transform: translate(108vw) rotate(-3deg);
+    }
+
+    46%,
+    100% {
+      opacity: 0;
+      transform: translate(108vw);
+    }
+  }
+
+  @keyframes school-doodles-twirl {
+    50% {
+      transform: rotate(40deg) scale(1.12);
+    }
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import ProcessLabel from '#components/ProcessLabel.astro';
+
+const viewBoxValue = '0 0 200 180';
+---
+<div class="process-gift">
+  <div class="process-gift-content">
+    <ProcessLabel />
+  </div>
+  <svg class="process-gift-drawing" data-piece="box" viewBox={viewBoxValue}>
+    <path
+      d="M24 62h152v88q0 10-10 10H34q-10 0-10-10z"
+      fill="var(--label-tone-pink)"
+    />
+    <path d="M88 62h24v98H88z" fill="var(--label-tone-teal)" />
+    <path
+      d="M144 126c-20-13-17-26-8-26 5 0 8 5 8 5s3-5 8-5c9 0 12 13-8 26z"
+      fill="var(--color-fixed-white)"
+    />
+  </svg>
+  <svg class="process-gift-drawing" data-piece="lid" viewBox={viewBoxValue}>
+    <rect
+      fill="color-mix(in srgb, var(--label-tone-pink) 60%, var(--color-fixed-white))"
+      height="28"
+      rx="6"
+      width="168"
+      x="16"
+      y="44"
+    />
+    <path d="M88 44h24v28H88z" fill="var(--label-tone-teal)" />
+  </svg>
+  <svg class="process-gift-drawing" data-piece="bow" viewBox={viewBoxValue}>
+    <path
+      d="M100 44c-14-34-50-30-44-10 4 12 28 12 44 10zM100 44c14-34 50-30 44-10-4 12-28 12-44 10z"
+      fill="var(--label-tone-teal)"
+    />
+  </svg>
+</div>
+<style>
+  .process-gift {
+    --box-delay: calc(0.657 * var(--duration-6000));
+    --drop-delay: calc(0.786 * var(--duration-6000));
+    --lid-delay: calc(0.833 * var(--duration-6000));
+    --squash-delay: calc(0.9 * var(--duration-6000));
+    --tie-delay: calc(0.911 * var(--duration-6000));
+    height: 100%;
+    left: 8%;
+    position: absolute;
+    transform-origin: 50% 90%;
+    width: 84%;
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-gift-squash var(--duration-400) var(--squash-delay)
+        var(--scene-state);
+    }
+  }
+
+  .process-gift-content {
+    aspect-ratio: 4 / 3;
+    left: 27%;
+    position: absolute;
+    top: 42%;
+    transform: translateY(5%);
+    width: 46%;
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-gift-drop var(--duration-350) var(--drop-delay) ease-in
+        var(--scene-state) backwards;
+    }
+  }
+
+  .process-gift-drawing {
+    filter: var(--child-outline);
+    height: 100%;
+    left: 0;
+    overflow: visible;
+    position: absolute;
+    stroke: var(--label-tone-ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 5;
+    top: 0;
+    width: 100%;
+  }
+
+  .process-gift-drawing[data-piece='bow'] {
+    transform-origin: 50% 24%;
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-gift-tie var(--duration-550) var(--tie-delay)
+        var(--ease-bounce) var(--scene-state) backwards;
+    }
+  }
+
+  .process-gift-drawing[data-piece='box'] {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: appear var(--duration-500) var(--box-delay) var(--ease-bounce)
+        var(--scene-state) backwards;
+    }
+  }
+
+  .process-gift-drawing[data-piece='lid'] {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-gift-close var(--duration-400) var(--lid-delay) ease-in
+        var(--scene-state) backwards;
+    }
+  }
+
+  @keyframes process-gift-close {
+    0% {
+      opacity: 0;
+      transform: translate(12%, -62%) rotate(16deg);
+    }
+
+    30% {
+      opacity: 1;
+      transform: translate(8%, -54%) rotate(12deg);
+    }
+  }
+
+  @keyframes process-gift-drop {
+    0% {
+      opacity: 0;
+      transform: translateY(-92%) rotate(-6deg);
+    }
+
+    1% {
+      opacity: 1;
+      transform: translateY(-92%) rotate(-6deg);
+    }
+  }
+
+  @keyframes process-gift-squash {
+    25% {
+      transform: scale(1.07, 0.9);
+    }
+
+    60% {
+      transform: scale(0.96, 1.06);
+    }
+  }
+
+  @keyframes process-gift-tie {
+    0% {
+      opacity: 0;
+      scale: 0.1;
+    }
+
+    20% {
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import type { Metrics } from '#source/metrics';
+import { instantFrom } from '@rafaelss95/toolkit/parsed-date';
+import BackLink from '#components/BackLink.astro';
+import { copy, WhatsappReason } from '#source/copy';
+import { DateFormat, formatDate } from '#source/format-date';
+import { privacyTopics } from '#source/privacy-topics';
+import { whatsappSiteHref } from '#source/whatsapp-href';
+
+type Props = { metrics: Metrics };
+
+const { metrics } = Astro.props;
+const policyUpdateDate = instantFrom('2026-12-23T12:00:00-03:00');
+---
+<section class="privacy-policy" data-part="privacy-policy">
+  <BackLink />
+  <div class="privacy-policy-heading">
+    <h1 class="privacy-policy-title title">{copy.text.privacyTitle}</h1>
+    <p class="privacy-policy-text">{copy.text.privacyIntro}</p>
+  </div>
+  {privacyTopics(metrics).map(({ text, title }) => (
+    <div class="privacy-policy-topic">
+      <h2 class="privacy-policy-topic-title">{title}</h2>
+      <p class="privacy-policy-text">{text}</p>
+    </div>
+  ))}
+  <div class="privacy-policy-topic">
+    <h2 class="privacy-policy-topic-title">{copy.text.privacyRightsTitle}</h2>
+    <p class="privacy-policy-text">
+      {copy.text.privacyRightsText}{' '}
+      <a
+        class="inline-link"
+        href={whatsappSiteHref(WhatsappReason.QUESTION)}
+        rel="noopener"
+        target="_blank"
+      >
+        {copy.text.processStepChooseDetailLink}
+      </a>
+    </p>
+  </div>
+  <p class="privacy-policy-updated">
+    {copy.text.privacyUpdatedLabel}{' '}
+    {formatDate(policyUpdateDate, DateFormat.LONG)}.
+  </p>
+  <BackLink />
+</section>
+<style>
+  .privacy-policy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    max-width: 39rem;
+    padding: var(--space-8) 0 var(--space-48);
+  }
+
+  .privacy-policy-heading {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .privacy-policy-text {
+    color: var(--color-text-muted);
+    line-height: var(--line-height-normal);
+  }
+
+  .privacy-policy-title {
+    font-size: var(--font-size-heading);
+    line-height: var(--line-height-snug);
+  }
+
+  .privacy-policy-topic {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .privacy-policy-topic-title {
+    color: var(--color-heading);
+    font-size: var(--font-size-18);
+    font-weight: 800;
+    line-height: var(--line-height-snug);
+  }
+
+  .privacy-policy-updated {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+  }
+</style>

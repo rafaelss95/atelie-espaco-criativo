@@ -1,0 +1,96 @@
+---
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import BackToTopButton from '#components/BackToTopButton.astro';
+import CookieBanner from '#components/CookieBanner.astro';
+import Footer from '#components/Footer.astro';
+import Header from '#components/Header.astro';
+import Tooltip from '#components/Tooltip.astro';
+import { HISTORY_STEP_SCRIPT } from '#scripts/history-step';
+import { FIRST_PAINT_SCRIPT } from '#scripts/storage';
+import { copy } from '#source/copy';
+import {
+  describedMetrics,
+  metricsFor,
+  needsCookieBanner,
+  visitsBeacon,
+} from '#source/metrics';
+import { shop } from '#source/shop';
+import { shopJsonLinkedData } from '#source/shop-json-linked-data';
+import { shareImageUrl } from '#source/site-url';
+import '#styles/reset.css';
+import '#styles/scale.css';
+import '#styles/tokens.css';
+import '#styles/main.css';
+import '#styles/shared.css';
+import '#styles/icon.css';
+import '#styles/motion.css';
+import '#styles/text-field.css';
+
+type Props = { canonical: string; description: string; title: string };
+
+const { canonical, description, title } = Astro.props;
+const metrics = metricsFor(process.env);
+const beacon = visitsBeacon(metrics);
+const shareImage = shareImageUrl(process.env.WORKERS_CI_BRANCH);
+const hasCookieBanner = needsCookieBanner(describedMetrics(process.env));
+---
+<!doctype html>
+<html class="before-script" lang="pt-BR" transition:persist>
+  <head>
+    <ClientRouter />
+    <meta charset="utf-8" />
+    <meta
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+      name="viewport"
+    />
+    <meta content="#fffaf5" name="theme-color" />
+    <meta content={description} name="description" />
+    <title>{title}</title>
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-text" preload />
+    <link href={canonical} rel="canonical" />
+    <meta content="website" property="og:type" />
+    <meta content={shop.name} property="og:site_name" />
+    <meta content={title} property="og:title" />
+    <meta content={description} property="og:description" />
+    <meta content={canonical} property="og:url" />
+    <meta content={shareImage} property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={title} name="twitter:title" />
+    <meta content={description} name="twitter:description" />
+    <meta content={shareImage} name="twitter:image" />
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/assets/favicon.png" rel="icon" sizes="192x192" />
+    <script
+      is:inline
+      set:html={JSON.stringify(shopJsonLinkedData())}
+      type="application/ld+json"
+    ></script>
+    <script is:inline set:html={FIRST_PAINT_SCRIPT}></script>
+    <script is:inline set:html={HISTORY_STEP_SCRIPT}></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">
+      {copy.text.skipToMainContent}
+    </a>
+    <Header />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <BackToTopButton />
+    <Tooltip />
+    {hasCookieBanner && <CookieBanner />}
+    <script src="../scripts/main.ts"></script>
+    {beacon != null && (
+      <script
+        data-cf-beacon={beacon}
+        is:inline
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        type="module"
+      ></script>
+    )}
+  </body>
+</html>

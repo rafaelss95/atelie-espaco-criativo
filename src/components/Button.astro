@@ -1,0 +1,169 @@
+---
+import type { ButtonKind } from '#source/button';
+import { ButtonSize } from '#source/button';
+
+type Props = {
+  dataKind: ButtonKind;
+  dataPart?: string | undefined;
+  href?: string;
+  shouldShineOnArrival?: boolean;
+  size?: ButtonSize | undefined;
+};
+
+const {
+  dataKind,
+  dataPart,
+  href,
+  shouldShineOnArrival = false,
+  size = ButtonSize.MEDIUM,
+} = Astro.props;
+const isLink = href != null;
+const Tag = isLink ? 'a' : 'button';
+---
+<Tag
+  class:list={['button', { lift: size !== ButtonSize.FULL }]}
+  data-kind={dataKind}
+  data-part={dataPart}
+  data-shine={shouldShineOnArrival ? '' : undefined}
+  data-size={size}
+  href={href}
+  rel={isLink ? 'noopener' : undefined}
+  target={isLink ? '_blank' : undefined}
+  type={isLink ? undefined : 'button'}
+>
+  <span class="button-content">
+    <slot />
+  </span>
+  <span aria-hidden="true" class="shine" data-part="shine"></span>
+</Tag>
+<style>
+  .button {
+    align-items: center;
+    display: inline-flex;
+    font-size: var(--button-font-size, var(--font-size-14));
+    font-weight: 800;
+    justify-content: center;
+    line-height: var(--line-height-snug);
+    padding: var(--button-room, var(--space-10))
+      var(--button-padding, var(--space-20));
+    position: relative;
+  }
+
+  .button-content {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--space-8);
+    justify-content: center;
+  }
+
+  .button:not([data-size='full']) {
+    --shine-inset: -0.125rem;
+    border: 0.125rem solid transparent;
+    border-radius: var(--radius-pill);
+  }
+
+  .button[data-kind='outline'] {
+    background-color: var(--button-background, transparent);
+    border-color: currentcolor;
+    color: var(--color-accent);
+    min-height: var(--touch-size);
+  }
+
+  .button[data-kind='outline']:hover {
+    @media (hover: hover) {
+      --button-background: color-mix(
+        in srgb,
+        var(--color-accent) 12%,
+        transparent
+      );
+    }
+  }
+
+  .button[data-kind='primary'] {
+    background-color: var(--button-background, var(--color-accent));
+    color: var(--color-surface);
+    min-height: var(--touch-size);
+  }
+
+  .button[data-kind='primary']:hover {
+    @media (hover: hover) {
+      --button-background: var(--color-text-accent-strong);
+    }
+  }
+
+  .button[data-kind='whatsapp'] {
+    background-color: var(--button-background, var(--color-whatsapp));
+    color: var(--color-fixed-white);
+  }
+
+  .button[data-kind='whatsapp']:not([data-size='compact'], [data-size='full']) {
+    box-shadow: 0 0.625rem 1.375rem var(--color-whatsapp-shadow);
+    min-height: var(--button-height, 3.25rem);
+  }
+
+  .button[data-size='compact'] {
+    --button-room: 0rem;
+    min-height: var(--touch-size);
+    text-align: center;
+
+    @media (--screen-from-45) {
+      --button-padding: var(--space-16);
+    }
+
+    @media (--small-screen) {
+      --button-padding: var(--space-12);
+    }
+  }
+
+  .button[data-size='full'] {
+    --button-font-size: var(--font-size-18);
+    --medium-icon-size: 1.5rem;
+    border-radius: 0 0 var(--attached-end-radius, var(--radius-18))
+      var(--attached-start-radius, var(--radius-18));
+    min-height: 3.75rem;
+
+    .button-content {
+      @media (prefers-reduced-motion: no-preference) {
+        transition: scale var(--duration-350) var(--ease-spring);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--duration-250) ease,
+        opacity var(--duration-200) ease;
+    }
+  }
+
+  .button[data-size='full']:active {
+    opacity: 0.85;
+
+    @media (hover: none) {
+      --button-background: var(--color-whatsapp-strong);
+    }
+  }
+
+  .button[data-size='full']:active .button-content {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.95;
+    }
+  }
+
+  .button[data-size='full']:focus-visible {
+    outline: 0.1875rem solid var(--color-fixed-white);
+    outline-offset: -0.4375rem;
+  }
+
+  .button[data-size='full']:hover {
+    @media (hover: hover) {
+      --button-background: var(--color-whatsapp-strong);
+    }
+  }
+
+  .button[data-size='large'] {
+    --button-font-size: var(--font-size-18);
+    --button-height: var(--large-button-height, 3.75rem);
+    --button-padding: var(--space-32);
+    --medium-icon-size: 1.5rem;
+  }
+</style>

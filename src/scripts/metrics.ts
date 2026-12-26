@@ -1,0 +1,118 @@
+import type { RecorderOptions } from '#scripts/recorder-client';
+import type { Page } from '#scripts/state';
+import { findPart, WHATSAPP_LINK_SELECTOR } from '#scripts/elements';
+import { readStored, StorageKind, writeStored } from '#scripts/storage';
+import {
+  haltVisitRecorder,
+  recordWhatsAppClick,
+  startVisitRecorder,
+} from '#scripts/visit-recorder';
+import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice, cookieChoiceFrom } from '#source/cookie-choice';
+
+const MIDDLE_BUTTON_NUMBER = 1;
+const OTHER_LOCATION = 'other';
+
+export function startMetrics({ signal }: Page): void {
+  const notice = findPart('cookie-banner', HTMLElement);
+  if (notice == null) {
+    return;
+  }
+  const recorder = recorderOptions(notice);
+  const label = findPart('label-detail', HTMLElement)?.dataset.slug ?? null;
+  const applySaved = (): void => {
+    const choice = savedChoice();
+    applyChoice(recorder, choice);
+    notice.hidden = choice != null;
+  };
+  const choose = (choice: CookieChoice): void => {
+    writeStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY, choice);
+    notice.hidden = true;
+    applyChoice(recorder, choice);
+  };
+  applySaved();
+  onPress('cookie-accept', signal, () => {
+    choose(CookieChoice.ACCEPTED);
+  });
+  onPress('cookie-refuse', signal, () => {
+    choose(CookieChoice.REFUSED);
+  });
+  onPress('cookie-preview', signal, () => {
+    notice.hidden = false;
+  });
+  watchAnswer(applySaved, signal);
+  watchClicks(recorder, label, signal);
+}
+
+function applyChoice(recorder: RecorderOptions | null, choice: CookieChoice | null): void {
+  if (choice === CookieChoice.ACCEPTED && recorder != null) {
+    startVisitRecorder(recorder);
+  } else if (choice === CookieChoice.REFUSED) {
+    haltVisitRecorder();
+  }
+}
+
+function clickLocation(link: Element): string {
+  return link.closest<HTMLElement>('[data-part]')?.dataset.part ?? OTHER_LOCATION;
+}
+
+function onPress(part: string, signal: AbortSignal, press: () => void): void {
+  findPart(part, HTMLButtonElement)?.addEventListener('click', press, { signal });
+}
+
+function recorderOptions({ dataset }: HTMLElement): RecorderOptions | null {
+  const { recorderHost, recorderKey } = dataset;
+  const hasRecorder = recorderHost != null && recorderKey != null;
+  return hasRecorder ? { host: recorderHost, key: recorderKey } : null;
+}
+
+function savedChoice(): CookieChoice | null {
+  return cookieChoiceFrom(readStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY));
+}
+
+function watchAnswer(applySaved: () => void, signal: AbortSignal): void {
+  addEventListener(
+    'storage',
+    ({ key }) => {
+      if (key == null || key === COOKIE_CHOICE_STORAGE_KEY) {
+        applySaved();
+      }
+    },
+    { signal },
+  );
+  addEventListener(
+    'pageshow',
+    ({ persisted }) => {
+      if (persisted) {
+        applySaved();
+      }
+    },
+    { signal },
+  );
+}
+
+function watchClicks(
+  recorder: RecorderOptions | null,
+  label: string | null,
+  signal: AbortSignal,
+): void {
+  const report = ({ detail, target }: MouseEvent): void => {
+    if (!(target instanceof Element) || detail > 1) {
+      return;
+    }
+    const link = target.closest(WHATSAPP_LINK_SELECTOR);
+    if (link != null && recorder != null) {
+      const location = clickLocation(link);
+      recordWhatsAppClick(recorder, label == null ? { location } : { label, location });
+    }
+  };
+  document.addEventListener('click', report, { capture: true, signal });
+  document.addEventListener(
+    'auxclick',
+    (event) => {
+      if (event.button === MIDDLE_BUTTON_NUMBER) {
+        report(event);
+      }
+    },
+    { capture: true, signal },
+  );
+}

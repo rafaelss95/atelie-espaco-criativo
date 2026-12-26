@@ -1,0 +1,158 @@
+---
+import PencilDrawing from '#components/PencilDrawing.astro';
+import { copy } from '#source/copy';
+
+type Props = { isWritten?: boolean };
+
+const { isWritten = false } = Astro.props;
+const lines = [
+  { name: 'name', text: copy.text.processDraftName, viewBox: '0 0 140 36' },
+  { name: 'class', text: copy.text.processDraftClass, viewBox: '0 0 140 24' },
+];
+---
+<div class="process-draft" data-written={isWritten ? '' : undefined}>
+  {lines.map(({ name, text, viewBox }) => (
+    <svg class="process-draft-line" data-line={name} viewBox={viewBox}>
+      <text text-anchor="middle" x="70" y="75%">
+        {text}
+      </text>
+    </svg>
+  ))}
+  {isWritten && (
+    <div class="process-draft-hand">
+      <div class="process-draft-pencil">
+        <PencilDrawing />
+      </div>
+    </div>
+  )}
+</div>
+<style>
+  .process-draft {
+    --class-delay: calc(var(--duration-150) + var(--duration-950));
+    align-content: center;
+    background-color: var(--color-background);
+    border: 0.1875rem dashed var(--label-tone-pink);
+    border-radius: var(--radius-14);
+    display: grid;
+    height: 100%;
+  }
+
+  .process-draft-hand {
+    inset: 0;
+    opacity: 0;
+    position: absolute;
+  }
+
+  .process-draft-line {
+    display: block;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .process-draft-line[data-line='class'] {
+    fill: var(--color-text-muted);
+    font-size: var(--font-size-17);
+    font-weight: 700;
+  }
+
+  .process-draft-line[data-line='name'] {
+    fill: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: var(--font-size-26);
+    font-weight: var(--font-weight-display);
+  }
+
+  .process-draft-pencil {
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 21%;
+  }
+
+  .process-draft[data-written] {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: appear var(--duration-400) var(--ease-bounce)
+        var(--scene-state) backwards;
+    }
+  }
+
+  .process-draft[data-written] .process-draft-hand {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-draft-write var(--duration-1500) var(--duration-150)
+        linear var(--scene-state) backwards;
+    }
+  }
+
+  .process-draft[data-written] .process-draft-line[data-line='class'] {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-draft-reveal var(--duration-450) var(--class-delay)
+        linear var(--scene-state) backwards;
+    }
+  }
+
+  .process-draft[data-written] .process-draft-line[data-line='name'] {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-draft-reveal var(--duration-700) var(--duration-250)
+        linear var(--scene-state) backwards;
+    }
+  }
+
+  .process-draft[data-written] .process-draft-pencil {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-draft-scribble var(--duration-110) var(--duration-150)
+        ease-in-out 14 alternate var(--scene-state);
+    }
+  }
+
+  @keyframes process-draft-reveal {
+    from {
+      clip-path: inset(-20% 100% -20% 0);
+    }
+
+    to {
+      clip-path: inset(-20% 0 -20% 0);
+    }
+  }
+
+  @keyframes process-draft-scribble {
+    from {
+      translate: 0 -12%;
+    }
+
+    to {
+      translate: 0 12%;
+    }
+  }
+
+  @keyframes process-draft-write {
+    0% {
+      opacity: 0;
+      translate: 15% 44%;
+    }
+
+    7% {
+      opacity: 1;
+      translate: 20% 44%;
+    }
+
+    54% {
+      opacity: 1;
+      translate: 80% 44%;
+    }
+
+    63% {
+      opacity: 1;
+      translate: 25% 67%;
+    }
+
+    93% {
+      opacity: 1;
+      translate: 75% 67%;
+    }
+
+    100% {
+      opacity: 0;
+      translate: 90% 60%;
+    }
+  }
+</style>

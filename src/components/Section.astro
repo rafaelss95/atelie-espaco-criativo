@@ -1,0 +1,24 @@
+---
+type Props = { ariaLabel?: string; id?: string; part?: string };
+
+const { ariaLabel, id, part = id } = Astro.props;
+---
+<section aria-label={ariaLabel} class="section" data-part={part} id={id}>
+  <slot />
+</section>
+<style>
+  .section {
+    display: flex;
+    flex-direction: column;
+    padding: var(--section-space) 0;
+    position: relative;
+
+    @media (--screen-from-45) {
+      gap: var(--space-32);
+    }
+
+    @media (--small-screen) {
+      gap: var(--space-24);
+    }
+  }
+</style>

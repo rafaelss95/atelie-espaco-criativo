@@ -1,0 +1,104 @@
+---
+import type { SchoolChildName } from '#source/school-child-name';
+import FaqChild from '#components/FaqChild.astro';
+
+type Props = { child: SchoolChildName };
+
+const { child } = Astro.props;
+---
+<div class="faq-answer" data-child={child} data-part="faq-answer">
+  <div class="faq-answer-child" data-part="faq-answer-child">
+    <FaqChild child={child} />
+  </div>
+  <div class="faq-answer-bubble" data-part="faq-answer-bubble">
+    <svg aria-hidden="true" class="faq-answer-tail" viewBox="0 0 46 26">
+      <path d="M46 7C31 8 14 6 2 1c9 11 27 20 44 22" />
+    </svg>
+    <slot />
+  </div>
+</div>
+<style>
+  .faq-answer {
+    --child-height: 6.5rem;
+    align-items: start;
+    display: grid;
+    gap: var(--space-18);
+    grid-template-columns: 4rem minmax(0, 1fr);
+    overflow: hidden;
+    padding: var(--space-4) var(--space-18) var(--space-18) var(--space-14);
+  }
+
+  .faq-answer-bubble {
+    background-color: var(--color-surface);
+    border: 0.125rem solid var(--bubble-color);
+    border-radius: var(--radius-18);
+    color: var(--color-text-muted);
+    display: grid;
+    font-size: var(--font-size-14);
+    font-weight: 600;
+    gap: var(--space-10);
+    line-height: var(--line-height-normal);
+    min-height: 4.5rem;
+    padding: var(--space-12) var(--space-14);
+    place-content: center start;
+    position: relative;
+    transform-origin: -2.75rem 2.3125rem;
+  }
+
+  .faq-answer-child {
+    justify-self: center;
+    transform-origin: 50% 100%;
+  }
+
+  .faq-answer-tail {
+    fill: var(--color-surface);
+    height: 1.625rem;
+    left: -2.875rem;
+    position: absolute;
+    stroke: var(--bubble-color);
+    stroke-linejoin: round;
+    stroke-width: 2;
+    top: 2.125rem;
+    width: 2.875rem;
+  }
+
+  .faq-answer[data-child='boy'] {
+    --bubble-color: var(--label-tone-teal);
+  }
+
+  .faq-answer[data-child='girl'] {
+    --bubble-color: var(--label-tone-pink);
+  }
+
+  .faq-answer[data-speaking] .faq-answer-bubble {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: speak var(--duration-500) var(--duration-200)
+        var(--ease-spring) both;
+    }
+  }
+
+  .faq-answer[data-speaking] .faq-answer-child {
+    @media (prefers-reduced-motion: no-preference) {
+      animation:
+        faq-answer-arrive var(--duration-500) var(--ease-spring) both,
+        faq-answer-talk var(--duration-500) var(--duration-500) ease-in-out 3;
+    }
+  }
+
+  @keyframes faq-answer-arrive {
+    from {
+      opacity: 0;
+      translate: -1.5rem 0;
+    }
+  }
+
+  @keyframes faq-answer-talk {
+    30% {
+      rotate: 4deg;
+    }
+
+    70% {
+      rotate: -3deg;
+    }
+  }
+</style>

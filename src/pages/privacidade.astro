@@ -1,0 +1,13 @@
+---
+import PrivacyPolicy from '#components/PrivacyPolicy.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
+import { copy } from '#source/copy';
+import { describedMetrics } from '#source/metrics';
+---
+<ShopLayout
+  canonical={copy.pages.privacy.canonical}
+  description={copy.pages.privacy.description}
+  title={copy.pages.privacy.title}
+>
+  <PrivacyPolicy metrics={describedMetrics(process.env)} />
+</ShopLayout>

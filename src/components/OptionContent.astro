@@ -1,0 +1,193 @@
+---
+import Price from '#components/Price.astro';
+import StickerPile from '#components/StickerPile.astro';
+import type { OptionDetails } from '#source/option-details';
+
+type Props = { details: OptionDetails };
+
+const { details } = Astro.props;
+const { count, mark, measure, price, title, use } = details;
+---
+<span
+  class="option-content"
+  data-drawn={count == null ? undefined : ''}
+  data-part="option-content"
+>
+  <slot />
+  {count != null && <StickerPile count={count} />}
+  {mark != null && (
+    <span class="option-content-mark title" data-part="option-mark">
+      {mark}
+    </span>
+  )}{' '}
+  <span class="option-content-title">{title}</span>{' '}
+  {measure != null && <span class="option-content-measure">{measure}</span>}
+  {price != null && (
+    <span class="option-content-price">
+      <Price amount={price} />
+    </span>
+  )}{' '}
+  {use != null && (
+    <span class="option-content-use" data-part="option-use">
+      {use}
+    </span>
+  )}
+</span>
+<style>
+  .option-content {
+    align-content: start;
+    background-color: var(--color-surface);
+    border: 0.09375rem solid var(--option-border-color, var(--color-border));
+    border-radius: var(--radius-12);
+    display: grid;
+    font-weight: 800;
+    gap: var(--space-4);
+    height: 100%;
+    isolation: isolate;
+    justify-items: center;
+    line-height: var(--line-height-snug);
+    min-height: var(--touch-size);
+    outline: var(--option-outline, none);
+    outline-offset: 0.1875rem;
+    overflow-wrap: anywhere;
+    padding: var(--space-12) 0 var(--space-10);
+    position: relative;
+    text-align: center;
+    text-wrap: balance;
+
+    @media (--screen-from-60) {
+      --option-room: var(--space-2);
+      --option-use-size: 1.27vw;
+    }
+
+    @media (--screen-up-to-60) {
+      --option-room: var(--option-side-room, var(--space-2));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: border-color var(--duration-200) ease;
+    }
+  }
+
+  .option-content-mark {
+    font-size: var(--font-size-22);
+    transform-origin: 50% 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--option-mark-motion) var(--duration-550) linear;
+      will-change: transform;
+    }
+  }
+
+  .option-content-measure {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 600;
+    padding: 0 var(--option-room);
+    white-space: nowrap;
+  }
+
+  .option-content-price {
+    font-size: var(--option-price-size, inherit);
+  }
+
+  .option-content-title {
+    font-size: var(--option-title-size, min(3.5vw, var(--font-size-15)));
+    padding: 0 var(--option-room);
+  }
+
+  .option-content-use {
+    border-top: var(--line-thin);
+    color: var(--color-text-muted);
+    font-size: min(var(--option-use-size, 3.75vw), var(--font-size-13));
+    font-weight: 600;
+    padding: var(--space-6) max(var(--option-room), (100% - 11rem) / 2) 0;
+    width: 100%;
+
+    @media (--screen-from-45) {
+      white-space: var(--option-use-breaks, normal);
+    }
+
+    @media (--small-screen) {
+      white-space: pre-line;
+    }
+  }
+
+  .option-content[data-drawn] {
+    @media (--large-screen) {
+      --option-price-size: var(--font-size-20);
+      --option-title-size: var(--font-size-16);
+    }
+  }
+
+  @keyframes option-content-jump {
+    10% {
+      animation-timing-function: ease-out;
+      transform: translateY(0) scale(1.15, 0.8);
+    }
+
+    36% {
+      animation-timing-function: ease-in;
+      transform: translateY(-0.4375rem) scale(0.95, 1.1);
+    }
+
+    64% {
+      transform: translateY(0) scale(1, 1);
+    }
+
+    76% {
+      transform: translateY(0) scale(1.2, 0.8);
+    }
+
+    90% {
+      transform: translateY(0) scale(0.97, 1.04);
+    }
+  }
+
+  @keyframes option-content-skip {
+    0%,
+    40%,
+    74% {
+      animation-timing-function: ease-out;
+      transform: translate(0, 0) rotate(0deg);
+    }
+
+    20% {
+      animation-timing-function: ease-in;
+      transform: translate(-0.1875rem, -0.4375rem) rotate(-14deg);
+    }
+
+    57% {
+      animation-timing-function: ease-in;
+      transform: translate(0.1875rem, -0.3125rem) rotate(12deg);
+    }
+
+    86% {
+      transform: translate(0, -0.0625rem) rotate(0deg);
+    }
+  }
+
+  @keyframes option-content-slam {
+    10% {
+      animation-timing-function: ease-out;
+      transform: translateY(0) scale(1.2, 0.75);
+    }
+
+    38% {
+      animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+      transform: translateY(-0.375rem) scale(1.2, 1.2);
+    }
+
+    58% {
+      transform: translateY(0) scale(1.2, 1.2);
+    }
+
+    66% {
+      transform: translateY(0) scale(1.5, 0.62);
+    }
+
+    82% {
+      transform: translateY(0) scale(0.92, 1.1);
+    }
+  }
+</style>

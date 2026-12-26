@@ -1,0 +1,274 @@
+---
+import HeroPromises from '#components/HeroPromises.astro';
+import PlayfulTitle from '#components/PlayfulTitle.astro';
+import SchoolChild from '#components/SchoolChild.astro';
+import SchoolDoodles from '#components/SchoolDoodles.astro';
+import SchoolLabelCard from '#components/SchoolLabelCard.astro';
+import WhatsAppButton from '#components/WhatsAppButton.astro';
+import { ButtonSize } from '#source/button';
+import { copy } from '#source/copy';
+import { SchoolChildName } from '#source/school-child-name';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { activeSchoolLabels } from '#source/school-labels';
+import { whatsappSiteHref } from '#source/whatsapp-href';
+
+const eagerKitCount = 2;
+const schoolLabels = await activeSchoolLabels();
+const kits = schoolLabels.filter(
+  ({ category }) => category === SchoolLabelCategory.KIT,
+);
+---
+<section class="hero-section" data-part="start">
+  <div class="hero-section-stage" data-part="hero-stage">
+    <SchoolDoodles />
+    <PlayfulTitle />
+    <div class="hero-section-children" data-part="hero-children">
+      <SchoolChild child={SchoolChildName.GIRL} />
+      <SchoolChild child={SchoolChildName.BOY} />
+      <h1 class="hero-section-title title">{copy.text.schoolLabelsHeading}</h1>
+    </div>
+    <div class="hero-section-field" data-part="kits" id="kits">
+      <div
+        aria-label={copy.text.labelKitsChip}
+        class="hero-section-kits"
+        data-part="kit-carousel"
+        role="region"
+        tabindex="0"
+      >
+        <div class="hero-section-track" data-part="kit-track">
+          {kits.map((kit, index) => (
+            <div class="hero-section-kit" data-position={index}>
+              <SchoolLabelCard isFirst={index < eagerKitCount} label={kit} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div aria-hidden="true" class="hero-section-dots">
+        {kits.map((_kit, index) => (
+          <span
+            class="hero-section-dot"
+            data-current={index === 0 ? '' : undefined}
+            data-part="kit-dot"
+          ></span>
+        ))}
+      </div>
+      <div class="hero-section-actions" data-part="hero-actions">
+        <WhatsAppButton
+          href={whatsappSiteHref()}
+          partId="hero-whatsapp"
+          shouldShineOnArrival
+          size={ButtonSize.LARGE}
+        />
+      </div>
+      <HeroPromises />
+    </div>
+  </div>
+</section>
+<style>
+  .hero-section {
+    max-width: none;
+  }
+
+  .hero-section-actions {
+    --large-button-height: max(3.25rem, 3.75 * var(--stage-unit));
+    display: grid;
+    padding: calc(0.5 * var(--stage-unit)) var(--space-20)
+      calc(1.125 * var(--stage-unit));
+
+    @media (--screen-from-45) {
+      grid-template-columns: calc(2 * var(--kit-width) + var(--space-18));
+      justify-content: center;
+    }
+  }
+
+  .hero-section-children {
+    @media (--screen-45-to-60) {
+      height: 12.5rem;
+    }
+
+    @media (--screen-from-60) {
+      display: grid;
+      padding: calc(2.5 * var(--stage-unit)) 0 calc(0.5 * var(--stage-unit));
+      place-content: center;
+    }
+
+    @media (--screen-up-to-60) {
+      position: relative;
+    }
+
+    @media (--small-screen) {
+      height: 5.75rem;
+    }
+  }
+
+  .hero-section-dot {
+    background-color: var(--color-accent);
+    border-radius: var(--radius-pill);
+    height: 0.6875rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--duration-300) ease,
+        width var(--duration-300) ease;
+    }
+  }
+
+  .hero-section-dot:not([data-current]) {
+    opacity: 0.35;
+    width: 0.6875rem;
+  }
+
+  .hero-section-dot[data-current] {
+    width: 1.625rem;
+  }
+
+  .hero-section-dots {
+    contain: content;
+    gap: var(--space-14);
+    justify-content: center;
+    padding: var(--space-12) 0;
+
+    @media (--screen-from-45) {
+      display: none;
+    }
+
+    @media (--small-screen) {
+      display: flex;
+    }
+  }
+
+  .hero-section-field {
+    position: relative;
+    z-index: var(--layer-raised);
+
+    @media (--screen-from-45) {
+      padding: var(--space-8) 0 0;
+    }
+
+    @media (--screen-from-60) {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
+    }
+  }
+
+  .hero-section-kit {
+    flex: none;
+
+    @media (--screen-from-45) {
+      width: var(--kit-width);
+    }
+
+    @media (--small-screen) {
+      width: calc(50% - var(--space-6));
+      will-change: transform;
+    }
+  }
+
+  .hero-section-kits {
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
+
+    @media (--screen-from-45) {
+      --label-picture-ratio: 1 / 0.86;
+    }
+
+    @media (--screen-from-60) {
+      --label-name-height: calc(3.25 * var(--stage-unit));
+      --label-rows: minmax(0, 1fr) auto;
+    }
+
+    @media (--small-screen) {
+      --label-picture-ratio: 1 / 0.78;
+    }
+  }
+
+  .hero-section-kits:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+
+  .hero-section-stage {
+    left: calc(-1 * var(--main-gutter));
+    overflow: hidden;
+    position: relative;
+
+    @media (--screen-45-to-60) {
+      --child-height: 19.375rem;
+      --kit-width: 21vw;
+    }
+
+    @media (--screen-from-45) {
+      --letter-height: min(7.5vw, 5.625 * var(--stage-unit));
+      padding: var(--stage-unit) 0 0;
+      width: calc(
+        100% + var(--main-gutter) + max(var(--main-gutter), var(--space-68))
+      );
+    }
+
+    @media (--screen-from-60) {
+      --child-height: min(0.94 * var(--child-room), 14.5rem);
+      --child-room: calc(50vw - 2 * var(--kit-width) - 1.6875rem);
+      --kit-width: min(17.5vw, 12.875rem);
+      --stage-unit: min(1rem, 2dvh);
+      display: grid;
+      grid-template-rows: auto 1fr minmax(0, max-content);
+      height: clamp(33rem, 100dvh - var(--header-height), 47rem);
+    }
+
+    @media (--screen-up-to-60) {
+      --stage-unit: 1rem;
+    }
+
+    @media (--small-screen) {
+      --child-height: 10.5rem;
+      --label-name-height: 2.5rem;
+      padding: var(--space-4) 0 0;
+      width: calc(100% + 2 * var(--main-gutter));
+    }
+  }
+
+  .hero-section-title {
+    line-height: var(--line-height-flat);
+    text-align: center;
+    z-index: var(--layer-raised);
+
+    @media (--screen-45-to-60) {
+      top: 3rem;
+    }
+
+    @media (--screen-from-45) {
+      font-size: min(6.4vw, 3.25 * var(--stage-unit));
+    }
+
+    @media (--screen-up-to-60) {
+      left: 50%;
+      position: absolute;
+      translate: -50%;
+      width: min-content;
+    }
+
+    @media (--small-screen) {
+      font-size: min(1.5625rem, 6.4vw);
+      top: 2.375rem;
+    }
+  }
+
+  .hero-section-track {
+    display: flex;
+
+    @media (--screen-from-45) {
+      gap: var(--space-18);
+      justify-content: center;
+      padding: var(--space-14) var(--space-20) var(--space-10);
+    }
+
+    @media (--screen-from-60) {
+      height: 100%;
+    }
+
+    @media (--small-screen) {
+      gap: var(--space-12);
+      padding: var(--space-6) var(--space-20) var(--space-10);
+      will-change: transform;
+    }
+  }
+</style>

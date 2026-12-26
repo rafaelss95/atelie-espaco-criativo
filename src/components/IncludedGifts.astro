@@ -1,0 +1,85 @@
+---
+import { Picture } from 'astro:assets';
+import giftKeychain from '#assets/gift-keychain.webp';
+import type { SchoolLabel } from '#source/school-labels';
+import { isStickerSize } from '#source/school-label-count';
+import { wholeMeasures } from '#source/whole-measures';
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+const items = label.items.filter((item) => !isStickerSize(item));
+---
+{items.length > 0 && (
+  <ul class="included-gifts">
+    {items.map(({ count = 1, size, title }) => (
+      <li class="included-gifts-entry">
+        <span class="included-gifts-text">
+          <strong data-part="item-title">{wholeMeasures(title)}</strong>{' '}
+          {size != null && (
+            <span class="included-gifts-note" data-part="item-size">
+              {size}
+            </span>
+          )}
+        </span>
+        <span class="included-gifts-gift" data-part="label-gifts">
+          {Array.from({ length: count }, () => (
+            <Picture
+              alt=""
+              class="included-gifts-keychain"
+              fallbackFormat="webp"
+              formats={['avif']}
+              height={160}
+              quality={65}
+              sizes="(width >= 80rem) 5.75rem, (width > 60rem) 8.25rem, 2.625rem"
+              src={giftKeychain}
+              widths={[92, 126, 184, 264]}
+            />
+          ))}
+        </span>
+      </li>
+    ))}
+  </ul>
+)}
+<style>
+  .included-gifts {
+    display: grid;
+    gap: var(--space-10);
+    padding: var(--space-12) var(--items-side-room, var(--space-12));
+  }
+
+  .included-gifts-entry {
+    align-items: center;
+    display: flex;
+    flex-direction: var(--items-direction, row);
+    gap: var(--space-12);
+    line-height: var(--line-height-snug);
+  }
+
+  .included-gifts-gift {
+    display: flex;
+    flex: none;
+    gap: var(--space-4);
+  }
+
+  .included-gifts-keychain {
+    display: block;
+    filter: var(--cutout-filter);
+    height: var(--items-keychain-height, 4.5rem);
+    width: auto;
+  }
+
+  .included-gifts-note {
+    color: var(--color-text-muted);
+    display: block;
+    font-size: var(--font-size-14);
+    white-space: nowrap;
+  }
+
+  .included-gifts-text {
+    flex: 1;
+    font-size: var(--items-text-size, var(--font-size-16));
+    text-align: var(--items-alignment, start);
+    text-wrap: var(--items-text-wrap, wrap);
+  }
+</style>

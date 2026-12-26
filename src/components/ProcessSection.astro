@@ -1,0 +1,50 @@
+---
+import ProcessDraft from '#components/ProcessDraft.astro';
+import ProcessGift from '#components/ProcessGift.astro';
+import ProcessLabel from '#components/ProcessLabel.astro';
+import ProcessPile from '#components/ProcessPile.astro';
+import ProcessStep from '#components/ProcessStep.astro';
+import ProcessSteps from '#components/ProcessSteps.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import SewingMachineIcon from '#components/SewingMachineIcon.astro';
+import { copy, productionTimeDetail } from '#source/copy';
+import { productionTimeRange } from '#source/production-time';
+import { activeSchoolLabels } from '#source/school-labels';
+import { whatsappSiteHref } from '#source/whatsapp-href';
+
+const productionTime = productionTimeRange(await activeSchoolLabels());
+---
+<Section ariaLabel={copy.text.howWeFulfillOrdersHeading} id="como-funciona">
+  <SectionHeading
+    heading={copy.text.processIntro}
+    icon={SewingMachineIcon}
+    label={copy.text.howWeFulfillOrdersHeading}
+  />
+  <ProcessSteps>
+    <ProcessStep position={0} title={copy.text.processStepChoose}>
+      <ProcessDraft isWritten slot="picture" />
+      {copy.text.processStepChooseDetailPrefix}{' '}
+      <a
+        class="inline-link"
+        href={whatsappSiteHref()}
+        rel="noopener"
+        target="_blank"
+      >
+        {copy.text.processStepChooseDetailLink}
+      </a>
+    </ProcessStep>
+    <ProcessStep position={1} title={copy.text.processStepPersonalization}>
+      <ProcessLabel slot="picture" />
+      {copy.text.processStepPersonalizationDetail}
+    </ProcessStep>
+    <ProcessStep position={2} title={copy.text.processStepProduction}>
+      <ProcessPile slot="picture" />
+      {productionTimeDetail(productionTime)}
+    </ProcessStep>
+    <ProcessStep position={3} title={copy.text.processStepDelivery}>
+      <ProcessGift slot="picture" />
+      {copy.text.processStepDeliveryDetail}
+    </ProcessStep>
+  </ProcessSteps>
+</Section>

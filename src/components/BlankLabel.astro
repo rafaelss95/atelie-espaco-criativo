@@ -1,0 +1,97 @@
+---
+import { Picture } from 'astro:assets';
+import paper from '#assets/blank-label.webp';
+import Capybara from '#components/Capybara.astro';
+import WrittenName from '#components/WrittenName.astro';
+import { copy } from '#source/copy';
+import { writtenNames } from '#source/written-names';
+---
+<div class="blank-label" data-part="blank-label">
+  <Picture
+    alt=""
+    class="blank-label-paper photo"
+    fallbackFormat="webp"
+    formats={['avif']}
+    loading="lazy"
+    quality={65}
+    sizes="(width <= 45rem) min(100vw - 5rem, 24rem), (width <= 60rem) calc(50vw - 4.625rem), 28rem"
+    src={paper}
+    widths={[480, 720, 960, paper.width]}
+  />
+  <div class="blank-label-plate lettering">
+    <span class="blank-label-field">
+      {copy.text.childNameLabel}
+      <span class="blank-label-line">
+        {writtenNames.map((writtenName, index) => (
+          <WrittenName isShown={index === 0} writtenName={writtenName} />
+        ))}
+      </span>
+    </span>
+    <span class="blank-label-field">
+      {copy.text.schoolClassLabel}
+      <span class="blank-label-line" />
+    </span>
+  </div>
+  <div class="blank-label-capybara">
+    <Capybara />
+  </div>
+</div>
+<style>
+  .blank-label {
+    --plate-line: min(0.8cqw, 0.1875rem);
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    position: relative;
+  }
+
+  .blank-label-capybara {
+    left: 39%;
+    position: absolute;
+    top: 5.5%;
+    width: 28.7%;
+  }
+
+  .blank-label-field {
+    align-items: end;
+    display: flex;
+    gap: 2cqw;
+  }
+
+  .blank-label-line {
+    align-self: stretch;
+    border-bottom: var(--plate-line) dotted var(--label-tone-ink);
+    bottom: 1.2cqw;
+    flex: 1;
+    position: relative;
+  }
+
+  .blank-label-paper {
+    @media (--screen-from-45) {
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+
+    @media (--small-screen) {
+      border-radius: 9cqw;
+      box-shadow: var(--shadow-paper);
+    }
+  }
+
+  .blank-label-plate {
+    --written-name-height: 6.3cqw;
+    align-content: space-around;
+    background-color: var(--color-fixed-white);
+    border: var(--plate-line) solid var(--label-tone-pink);
+    border-radius: 4.5cqw;
+    color: var(--label-tone-ink);
+    display: grid;
+    filter: var(--photo-filter);
+    font-size: 6.6cqw;
+    height: 35.5%;
+    left: 18.4%;
+    line-height: var(--line-height-flat);
+    padding: 0 3.5cqw 0 5cqw;
+    position: absolute;
+    top: 53%;
+    width: 77.4%;
+  }
+</style>

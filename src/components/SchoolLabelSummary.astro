@@ -1,0 +1,157 @@
+---
+import FormerPrice from '#components/FormerPrice.astro';
+import Price from '#components/Price.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy } from '#source/copy';
+import {
+  firstPrice,
+  hasPricedChoice,
+  schoolLabelOriginalPrice,
+} from '#source/school-label-price';
+import { wholeMeasures } from '#source/whole-measures';
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+const isStartingPrice = hasPricedChoice(label.options);
+const originalPrice = schoolLabelOriginalPrice(label);
+---
+<div class="school-label-summary" data-part="school-label-summary">
+  <div class="school-label-summary-layout" data-category={label.category}>
+    <h1 class="school-label-summary-title title" data-part="label-title">
+      {label.name}
+    </h1>
+    <p class="school-label-summary-price">
+      {(isStartingPrice || originalPrice != null) && (
+        <span class="school-label-summary-former">
+          {originalPrice == null ? (
+            copy.text.startingPriceLabel
+          ) : (
+            <FormerPrice
+              amount={originalPrice}
+              isStartingPrice={isStartingPrice}
+            />
+          )}
+        </span>
+      )}{' '}
+      <span class="school-label-summary-final">
+        {originalPrice != null && copy.text.priceForOnlyWords}{' '}
+        <strong class="school-label-summary-amount">
+          <Price amount={firstPrice(label)} />
+        </strong>
+      </span>
+    </p>
+    <p class="school-label-summary-detail" data-part="label-material">
+      <strong class="school-label-summary-material">
+        {wholeMeasures(label.material)}
+      </strong>{' '}
+      {label.materialUse}
+    </p>
+  </div>
+</div>
+<style>
+  .school-label-summary {
+    container-type: inline-size;
+
+    @media (--screen-from-60) {
+      border-bottom: var(--line-thin);
+      padding: 0 var(--space-18) var(--space-12);
+    }
+
+    @media (--screen-up-to-60) {
+      grid-area: summary;
+      padding: var(--space-14) var(--space-16);
+    }
+  }
+
+  .school-label-summary-amount {
+    font-size: clamp(1.5rem, 7vw, 2.125rem);
+    font-weight: 900;
+  }
+
+  .school-label-summary-detail {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-15);
+    line-height: var(--line-height-snug);
+    text-wrap: balance;
+
+    @media (--large-screen) {
+      text-align: end;
+    }
+
+    @media (--medium-screen) {
+      align-self: start;
+      grid-area: var(--summary-detail-area, auto / 1 / auto / -1);
+    }
+  }
+
+  .school-label-summary-final {
+    align-items: baseline;
+    display: flex;
+    gap: var(--space-8);
+    grid-column: var(--summary-final-column, 1 / -1);
+  }
+
+  .school-label-summary-final,
+  .school-label-summary-former {
+    justify-self: end;
+    line-height: var(--line-height-flat);
+  }
+
+  .school-label-summary-former {
+    grid-column: 2;
+    white-space: nowrap;
+  }
+
+  .school-label-summary-layout {
+    display: grid;
+    gap: var(--space-6) var(--space-16);
+
+    @container (width >= 36rem) {
+      --summary-detail-area: 2 / 1;
+      --summary-final-column: 2;
+    }
+
+    @media (--large-screen) {
+      align-items: center;
+      grid-template: minmax(2.25rem, auto) / auto minmax(0, 1fr);
+    }
+
+    @media (--medium-screen) {
+      align-items: baseline;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
+  .school-label-summary-layout[data-category='sheet']
+    .school-label-summary-title {
+    @container (width < 36rem) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .school-label-summary-material {
+    color: var(--color-text);
+    display: block;
+  }
+
+  .school-label-summary-price {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+
+    @media (--large-screen) {
+      display: none;
+    }
+
+    @media (--medium-screen) {
+      display: contents;
+    }
+  }
+
+  .school-label-summary-title {
+    font-size: var(--font-size-label-name);
+    line-height: var(--line-height-flat);
+    overflow-wrap: break-word;
+  }
+</style>

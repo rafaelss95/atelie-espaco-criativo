@@ -1,0 +1,134 @@
+---
+import LabelWithStudent from '#components/LabelWithStudent.astro';
+import SchoolGirlIcon from '#components/SchoolGirlIcon.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import SpeechBubble from '#components/SpeechBubble.astro';
+import { copy, studentPrice } from '#source/copy';
+import { activeStudentOffer } from '#source/student-offer';
+import { SchoolChildName } from '#source/school-child-name';
+import { priceText } from '#source/school-label-price';
+
+const offer = await activeStudentOffer();
+---
+{offer != null && (
+  <Section ariaLabel={copy.text.studentHeading} part="student-section">
+    <SectionHeading
+      heading={copy.text.studentHeading}
+      icon={SchoolGirlIcon}
+      label={copy.text.studentChip}
+    />
+    <div class="student-section-body" data-part="student-call">
+      <SpeechBubble
+        child={SchoolChildName.GIRL}
+        words={copy.text.studentGirlWords}
+      />
+      <SpeechBubble
+        child={SchoolChildName.BOY}
+        words={copy.text.studentBoyWords}
+      />
+      <LabelWithStudent alt={offer.pictureAlt} child={SchoolChildName.GIRL} />
+      <LabelWithStudent alt="" child={SchoolChildName.BOY} />
+      <div class="student-section-copy">
+        <p class="student-section-intro">{copy.text.studentIntro}</p>
+        <p class="student-section-price">
+          <strong class="student-section-amount">
+            {studentPrice(priceText(offer.priceInReais))}
+          </strong>{' '}
+          {copy.text.studentEverywhere}
+        </p>
+      </div>
+    </div>
+  </Section>
+)}
+<style>
+  .student-section-amount {
+    color: var(--color-text-accent-strong);
+    font-weight: 900;
+    white-space: nowrap;
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-22);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--font-size-18);
+    }
+  }
+
+  .student-section-body {
+    background-color: var(--color-surface);
+    border: 0.1875rem dashed var(--label-tone-pink);
+    border-radius: var(--radius-card);
+    display: grid;
+    row-gap: var(--space-18);
+    text-align: center;
+
+    @media (--screen-45-to-60) {
+      column-gap: var(--space-8);
+      grid-template: 'girl-words boy-words copy' auto 'girl boy copy' auto / 11.5rem 11.5rem minmax(
+          0,
+          1fr
+        );
+      padding: var(--space-20) var(--space-16);
+    }
+
+    @media (--screen-from-60) {
+      column-gap: var(--space-12);
+      grid-template: 'girl-words boy-words copy' auto 'girl boy copy' auto / 15rem 15rem minmax(
+          0,
+          1fr
+        );
+      padding: var(--space-24) var(--space-32);
+    }
+
+    @media (--small-screen) {
+      column-gap: var(--space-8);
+      grid-template:
+        'girl-words boy-words' auto 'girl boy' auto 'copy copy' auto / minmax(
+          0,
+          12rem
+        )
+        minmax(0, 12rem);
+      justify-content: center;
+      padding: var(--space-20) var(--space-16);
+    }
+  }
+
+  .student-section-copy {
+    align-content: center;
+    display: grid;
+    gap: var(--space-14);
+    grid-area: copy;
+
+    @media (--screen-45-to-60) {
+      padding-left: var(--space-16);
+    }
+
+    @media (--screen-from-45) {
+      justify-self: center;
+      max-width: 27rem;
+    }
+
+    @media (--screen-from-60) {
+      padding-left: var(--space-28);
+    }
+  }
+
+  .student-section-intro {
+    line-height: var(--line-height-normal);
+    text-wrap: balance;
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-18);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--font-size-16);
+    }
+  }
+
+  .student-section-price {
+    color: var(--color-text-muted);
+  }
+</style>

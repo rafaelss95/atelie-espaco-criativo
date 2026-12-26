@@ -1,0 +1,174 @@
+.float {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: border-color var(--duration-250) ease, translate var(--duration-550) var(--ease-out-soft);
+  }
+}
+
+.float:hover {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    translate: 0 -0.25rem;
+  }
+}
+
+.float:hover .tilt {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    rotate: -8deg;
+  }
+}
+
+.float:hover::before {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    height: 0.5rem;
+  }
+}
+
+.float:hover::before,
+.lift:hover::before {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    content: '';
+    left: -0.1875rem;
+    position: absolute;
+    right: -0.1875rem;
+    top: 100%;
+  }
+}
+
+.javascript [data-animate='left']:not([data-in]) {
+  @media (--screen-from-45) and (prefers-reduced-motion: no-preference) {
+    transform: translate3d(-2.75rem, 0.75rem, 0);
+  }
+}
+
+.javascript [data-reveal-item]:not([data-animate], [data-in]) {
+  @media (--screen-from-45) and (prefers-reduced-motion: no-preference) {
+    transform: translate3d(0, 2.125rem, 0) scale(0.975);
+  }
+}
+
+.lift {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color var(--duration-250) ease, border-color var(--duration-250) ease, box-shadow var(--duration-250) ease, color var(--duration-250) ease, opacity var(--duration-250) ease, scale var(--duration-350) var(--ease-spring), translate var(--duration-350) var(--ease-spring);
+  }
+}
+
+.lift:active {
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 0.98;
+    translate: 0 0.0625rem;
+  }
+}
+
+.lift:focus-visible:hover:not(:active) {
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    translate: 0 var(--lift-distance);
+  }
+}
+
+.lift:focus-visible:not(:active, :hover) {
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 var(--lift-distance);
+  }
+}
+
+.lift:hover::before {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    height: calc(0.25rem - var(--lift-distance));
+  }
+}
+
+.lift:hover:not(:active) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    translate: 0 var(--lift-distance);
+  }
+}
+
+.shine {
+  border-radius: inherit;
+  inset: var(--shine-inset, 0);
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+.shine::after,
+.shine::before {
+  background-image: var(--color-shine);
+  content: '';
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  transform: translateX(-150%) skewX(-20deg);
+  width: 45%;
+  z-index: var(--layer-top);
+}
+
+.tilt {
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: rotate var(--duration-550) var(--ease-out-soft);
+  }
+}
+
+:hover > .shine::after {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    animation: shimmer-sweep var(--duration-700) ease;
+  }
+}
+
+[data-resting] {
+  --scene-state: paused;
+}
+
+[data-reveal-item] {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform var(--duration-950) var(--ease-out-soft) var(--reveal-delay);
+  }
+}
+
+[data-visible] > .shine::before {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shimmer-sweep var(--duration-1200) var(--ease-standard) var(--duration-550) 2;
+  }
+}
+
+@keyframes appear {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer-sweep {
+  from {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+
+  to {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes speak {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}

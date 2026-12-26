@@ -1,0 +1,364 @@
+---
+import Button from '#components/Button.astro';
+import Divider from '#components/Divider.astro';
+import TextField from '#components/TextField.astro';
+import StudentCheckbox from '#components/StudentCheckbox.astro';
+import OrderButtonText from '#components/OrderButtonText.astro';
+import OrderTotal from '#components/OrderTotal.astro';
+import IncludedSizes from '#components/IncludedSizes.astro';
+import IncludedGifts from '#components/IncludedGifts.astro';
+import SchoolLabelOptions from '#components/SchoolLabelOptions.astro';
+import SheetNotice from '#components/SheetNotice.astro';
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { ButtonKind, ButtonSize } from '#source/button';
+import { copy, productionTimeNote } from '#source/copy';
+import { studentCheckboxPlace } from '#source/student-checkbox-place';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { stickerCount } from '#source/school-label-count';
+import {
+  firstPrice,
+  hasPricedChoice,
+  schoolLabelOriginalPrice,
+} from '#source/school-label-price';
+import { whatsappSiteHref } from '#source/whatsapp-href';
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+const studentPlace = studentCheckboxPlace(label);
+const isKit = label.category === SchoolLabelCategory.KIT;
+const isListed = stickerCount(label) > 0;
+const isSheet = label.category === SchoolLabelCategory.SHEET;
+---
+<form
+  class="school-label-form"
+  data-listed={isListed ? '' : undefined}
+  data-original-price={label.originalPriceInReais}
+  data-part="label-form"
+  data-price={label.priceInReais}
+  data-student={studentPlace}
+>
+  {!hasPricedChoice(label.options) && (
+    <input name="label-price" type="hidden" value={firstPrice(label)} />
+  )}
+  {isListed && <IncludedSizes label={label} />}
+  <div class="school-label-form-fields">
+    {label.options.length > 0 && (
+      <div class="school-label-form-options">
+        <SchoolLabelOptions label={label} />
+        <Divider />
+      </div>
+    )}
+    {isKit && (
+      <div class="school-label-form-gift" data-part="label-gift">
+        <IncludedGifts label={label} />
+      </div>
+    )}
+    <div class="school-label-form-data">
+      <p class="school-label-form-hint">
+        {copy.text.schoolLabelThemeHint}{' '}
+        <span class="school-label-form-beside">
+          {copy.text.labelPhotoNamesBeside}
+        </span>
+        <span class="school-label-form-above">
+          {copy.text.labelPhotoNamesAbove}
+        </span>
+      </p>
+      <div class="school-label-form-names">
+        <div class="school-label-form-name">
+          <TextField label={copy.text.childNameLabel}>
+            <input
+              aria-label={copy.text.childNameLabel}
+              autocomplete="off"
+              maxlength="40"
+              name="person-name"
+              placeholder={copy.text.childNamePlaceholder}
+              type="text"
+            />
+          </TextField>
+        </div>
+        <TextField label={copy.text.schoolClassLabel}>
+          <input
+            aria-label={copy.text.schoolClassLabel}
+            autocomplete="off"
+            maxlength="40"
+            name="person-class"
+            placeholder={copy.text.schoolClassPlaceholder}
+            type="text"
+          />
+        </TextField>
+        <TextField label={copy.text.schoolLabelThemeLabel}>
+          <input
+            aria-label={copy.text.schoolLabelThemeLabel}
+            autocomplete="off"
+            maxlength="60"
+            name="label-theme"
+            placeholder={copy.text.schoolLabelThemePlaceholder}
+            type="text"
+          />
+        </TextField>
+      </div>
+      <div class="school-label-form-observations">
+        <TextField label={copy.text.observationsLabel}>
+          <textarea
+            aria-label={copy.text.observationsLabel}
+            maxlength="280"
+            name="person-notes"
+            placeholder={copy.text.observationsPlaceholder}
+            rows="2"
+          ></textarea>
+        </TextField>
+      </div>
+      <div class="school-label-form-notes">
+        <p class="school-label-form-hint">
+          {copy.text.artApprovalNote}{' '}
+          {productionTimeNote(label.productionBusinessDays)}
+        </p>
+        {isSheet && (
+          <div class="school-label-form-notice" data-part="form-notice">
+            <Divider />
+            <SheetNotice />
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+  <div class="school-label-form-student">
+    <StudentCheckbox place={studentPlace} />
+  </div>
+  <div class="school-label-form-payment">
+    <OrderTotal
+      amount={firstPrice(label)}
+      originalAmount={schoolLabelOriginalPrice(label)}
+    />
+    <Button
+      dataKind={ButtonKind.WHATSAPP}
+      dataPart="label-order-link"
+      href={whatsappSiteHref()}
+      shouldShineOnArrival
+      size={ButtonSize.FULL}
+    >
+      <WhatsAppIcon />
+      <OrderButtonText />
+    </Button>
+  </div>
+</form>
+<style>
+  .school-label-form {
+    display: var(--form-display, flex);
+    flex-direction: column;
+    min-width: 0;
+
+    @media (--large-screen) {
+      --divider-display: none;
+      --form-display: grid;
+      --form-fields-display: contents;
+      --form-name-column: 1 / -1;
+      --form-name-columns: repeat(2, minmax(0, 1fr));
+      --form-part-display: flex;
+      --option-use-breaks: pre-line;
+      --student-lines:
+        inset 0.0625rem 0.0625rem var(--color-border),
+        inset -0.0625rem -0.125rem var(--color-border);
+      --student-pictures-width: 14.5rem;
+    }
+
+    @media (--screen-from-60) {
+      --attached-start-radius: 0;
+      --card-room: var(--space-18);
+    }
+
+    @media (--screen-up-to-60) {
+      --card-room: var(--space-16);
+      border-top: var(--line-thin);
+      grid-area: form;
+    }
+  }
+
+  .school-label-form-above {
+    @media (--screen-from-60) {
+      display: none;
+    }
+  }
+
+  .school-label-form-beside {
+    @media (--screen-up-to-60) {
+      display: none;
+    }
+  }
+
+  .school-label-form-data {
+    display: var(--form-part-display, contents);
+
+    @media (--large-screen) {
+      box-shadow: -0.0625rem 0 var(--color-border);
+      flex-direction: column;
+      gap: var(--space-10);
+      grid-area: data;
+      justify-content: space-between;
+      min-height: var(--form-data-height, 0);
+      padding: var(--space-12) var(--card-room);
+    }
+  }
+
+  .school-label-form-fields {
+    display: var(--form-fields-display, flex);
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @media (--screen-from-60) {
+      gap: var(--space-8);
+      padding: var(--form-fields-start, 0) var(--card-room) var(--space-12);
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-16);
+      padding: var(--card-room);
+    }
+  }
+
+  .school-label-form-gift {
+    @media (--large-screen) {
+      --items-keychain-height: 6.25rem;
+      --items-text-wrap: balance;
+      align-self: end;
+      border-top: var(--line-thin);
+      grid-area: options;
+      padding: 0 var(--space-6);
+    }
+
+    @media (--medium-screen) {
+      display: none;
+    }
+  }
+
+  .school-label-form-hint {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+
+    @media (--screen-from-60) {
+      line-height: var(--line-height-snug);
+    }
+  }
+
+  .school-label-form-name {
+    grid-column: var(--form-name-column, auto);
+  }
+
+  .school-label-form-names {
+    display: grid;
+
+    @media (--screen-from-60) {
+      gap: var(--space-12);
+      grid-template-columns: var(
+        --form-name-columns,
+        minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)
+      );
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-16);
+    }
+  }
+
+  .school-label-form-notes {
+    display: grid;
+
+    @media (--screen-from-60) {
+      gap: var(--space-12);
+    }
+
+    @media (--screen-up-to-60) {
+      gap: var(--space-16);
+    }
+  }
+
+  .school-label-form-notice {
+    @media (--screen-from-60) {
+      display: none;
+    }
+
+    @media (--screen-up-to-60) {
+      display: grid;
+      gap: var(--space-16);
+    }
+  }
+
+  .school-label-form-observations {
+    display: grid;
+
+    @media (--screen-from-60) {
+      flex: 1;
+      max-height: 8rem;
+    }
+  }
+
+  .school-label-form-options {
+    display: var(--form-part-display, contents);
+
+    @media (--large-screen) {
+      flex-direction: column;
+      grid-area: options;
+      padding: var(--form-options-start, 0) var(--card-room) var(--space-10);
+    }
+  }
+
+  .school-label-form-payment {
+    display: flex;
+    flex-direction: column;
+
+    @media (--large-screen) {
+      grid-area: payment;
+    }
+  }
+
+  .school-label-form-student {
+    display: grid;
+
+    @media (--large-screen) {
+      grid-area: student;
+    }
+  }
+
+  .school-label-form[data-listed] {
+    @media (--large-screen) {
+      --form-options-start: var(--space-8);
+    }
+
+    @media (--screen-60-to-80) {
+      --form-fields-start: var(--space-10);
+    }
+  }
+
+  .school-label-form[data-student='below-options'] {
+    @media (--large-screen) {
+      --form-data-height: 22.75rem;
+      --form-options-start: var(--space-12);
+      grid-template:
+        'options data' auto
+        'student data' minmax(0, 1fr)
+        'student payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
+
+  .school-label-form[data-student='beside-total'] {
+    @media (--large-screen) {
+      grid-template:
+        'facts data' auto
+        '. data' var(--space-12)
+        'options data' 1fr
+        'student payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
+
+  .school-label-form[data-student='whole-column'] {
+    @media (--large-screen) {
+      --form-data-height: 22.75rem;
+      grid-template:
+        'student data' minmax(0, 1fr)
+        'student payment' auto / minmax(0, 25fr) minmax(0, 22fr);
+    }
+  }
+</style>

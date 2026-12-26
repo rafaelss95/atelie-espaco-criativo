@@ -1,0 +1,82 @@
+---
+import OptionContent from '#components/OptionContent.astro';
+import OptionHeading from '#components/OptionHeading.astro';
+import RadioButton from '#components/RadioButton.astro';
+import RadioGestureLayer from '#components/RadioGestureLayer.astro';
+import RadioGroup from '#components/RadioGroup.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy } from '#source/copy';
+import { sizeDetails } from '#source/option-details';
+import { radioGesture } from '#source/radio-gesture';
+import { RadioLook } from '#source/radio-look';
+import { SchoolLabelOptionKind } from '#source/school-label-option-kind';
+import { choicePrice, choiceText } from '#source/school-label-price';
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+const legendByKind = {
+  [SchoolLabelOptionKind.MATERIAL]: copy.text.schoolLabelMaterialLabel,
+  [SchoolLabelOptionKind.QUANTITY]: copy.text.schoolLabelQuantityLabel,
+  [SchoolLabelOptionKind.SIZE]: copy.text.schoolLabelSizeLabel,
+} as const satisfies Record<SchoolLabelOptionKind, string>;
+const groups = label.options.map(({ choices, kind }) => ({
+  kind,
+  options: choices.map((choice) => {
+    const count = label.items.find(({ mark }) => mark === choice.mark)?.count;
+    return {
+      details: sizeDetails(choice.mark, count) ?? {
+        count: choice.count,
+        price: choicePrice(choice) ?? undefined,
+        title: choice.label,
+        use: choice.use,
+      },
+      gesture: radioGesture(kind, choice),
+      mark: choice.mark,
+      originalPriceInReais: choice.originalPriceInReais,
+      priceInReais: choice.priceInReais,
+      value: choiceText(choice),
+    };
+  }),
+}));
+---
+<div class="school-label-options">
+  {groups.map(({ kind, options }) => (
+    <div class="school-label-options-group" data-count={options.length}>
+      <RadioGroup label={legendByKind[kind]}>
+        <OptionHeading label={legendByKind[kind]} slot="heading" />
+        {options.map((option, index) => (
+          <RadioButton
+            checked={index === 0}
+            data-mark={option.mark}
+            data-original-price={option.originalPriceInReais}
+            data-price={option.priceInReais}
+            gesture={option.gesture}
+            look={RadioLook.CHECK}
+            name={`label-${kind}`}
+            value={option.value}
+          >
+            <OptionContent details={option.details}>
+              <RadioGestureLayer gesture={option.gesture} />
+            </OptionContent>
+          </RadioButton>
+        ))}
+      </RadioGroup>
+    </div>
+  ))}
+</div>
+<style>
+  .school-label-options {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .school-label-options-group:not([data-count='3']) {
+    --option-side-room: var(--space-8);
+    --radio-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .school-label-options-group[data-count='3'] {
+    --radio-columns: repeat(3, minmax(0, 1fr));
+  }
+</style>

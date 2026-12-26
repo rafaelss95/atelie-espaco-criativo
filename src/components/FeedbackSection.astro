@@ -1,0 +1,59 @@
+---
+import FeedbackCard from '#components/FeedbackCard.astro';
+import FeedbackIcon from '#components/FeedbackIcon.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import { copy } from '#source/copy';
+import { sampleFeedbacks } from '#source/sample-feedbacks';
+
+const samples = sampleFeedbacks(process.env.WORKERS_CI_BRANCH);
+---
+<Section id="feedbacks">
+  <SectionHeading
+    heading={copy.text.feedbacksSectionHeading}
+    icon={FeedbackIcon}
+    label={copy.text.feedbacksLabel}
+  />
+  <div
+    aria-label={copy.text.feedbacksSectionHeading}
+    class="feedback-section-carousel"
+    data-part="feedback-carousel"
+    data-samples={samples.length > 0 ? JSON.stringify(samples) : undefined}
+    role="region"
+    tabindex="0"
+  >
+    <div class="feedback-section-track" data-part="feedback-track"></div>
+  </div>
+  <template data-part="feedback-card-template">
+    <FeedbackCard />
+  </template>
+</Section>
+<style>
+  .feedback-section-carousel {
+    -webkit-user-select: none;
+    min-height: 24rem;
+    overflow: hidden;
+    padding: var(--space-8) 0 var(--space-16);
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .feedback-section-carousel:active {
+    cursor: grabbing;
+  }
+
+  .feedback-section-carousel:not(:active) {
+    cursor: grab;
+  }
+
+  .feedback-section-track {
+    display: flex;
+    gap: var(--space-16);
+    padding: 0 var(--space-16) 0 0;
+    width: max-content;
+
+    @media (--small-screen) {
+      will-change: transform;
+    }
+  }
+</style>

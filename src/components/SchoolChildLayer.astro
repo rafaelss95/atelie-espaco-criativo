@@ -1,0 +1,245 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { SchoolChildName } from '#source/school-child-name';
+import { ChildDrawing } from '#source/child-drawing';
+
+type Props = { child: SchoolChildName; drawing?: ChildDrawing; layer: string };
+
+const fileShares = { large: 0.76, medium: 0.6, small: 0.34, whole: 1 };
+const layers = import.meta.glob<LayerModule>(
+  '/src/assets/school-children/*.webp',
+  { eager: true },
+);
+const shownShares = { computer: 0.29, phone: 0.25, tablet: 0.39 };
+const { child, drawing = ChildDrawing.FILL, layer } = Astro.props;
+const picture =
+  layers[`/src/assets/school-children/${child}-${layer}.webp`]?.default;
+
+type LayerModule = { default: ImageMetadata };
+---
+{picture == null ? (
+  <span
+    class="school-child-layer"
+    data-child={child}
+    data-layer={layer}
+    data-pose={layer}
+  />
+) : (
+  <Picture
+    alt=""
+    class="school-child-layer"
+    data-child={child}
+    data-drawing={drawing}
+    data-layer={layer}
+    data-pose={layer}
+    fallbackFormat="webp"
+    formats={['avif']}
+    loading="eager"
+    quality={60}
+    sizes={`(width > 60rem) ${Math.floor(picture.width * shownShares.computer)}px, (width > 45rem) ${Math.floor(picture.width * shownShares.tablet)}px, ${Math.floor(picture.width * shownShares.phone)}px`}
+    src={picture}
+    widths={Object.values(fileShares).map((share) =>
+      Math.round(picture.width * share),
+    )}
+  />
+)}
+<style>
+  .school-child-layer {
+    display: block;
+    height: auto;
+    position: absolute;
+  }
+
+  .school-child-layer:not([data-drawing='outline']) {
+    filter: var(--cutout-filter);
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='arm'] {
+    left: 9.19%;
+    top: 53.98%;
+    transform-origin: 25.78% 32.14%;
+    width: 34.59%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='body'] {
+    left: 8.65%;
+    top: 39.05%;
+    width: 82.16%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='brows'] {
+    aspect-ratio: 224 / 22;
+    background-image: url('/src/assets/school-children/face/boy-brows.webp');
+    background-size: 100% 100%;
+    left: 19.46%;
+    top: 21.89%;
+    width: 60.54%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='head'] {
+    left: 0%;
+    top: 0%;
+    width: 100%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='left-eye'] {
+    aspect-ratio: 40 / 40;
+    background-image: url('/src/assets/school-children/face/boy-left-eye.webp');
+    background-size: 100% 100%;
+    left: 22.16%;
+    top: 27.11%;
+    width: 10.81%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='left-glint'] {
+    aspect-ratio: 18 / 18;
+    background-image: url('/src/assets/school-children/face/boy-left-glint.webp');
+    background-size: 100% 100%;
+    left: 26.49%;
+    top: 28.11%;
+    width: 4.86%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='mouth'] {
+    aspect-ratio: 64 / 58;
+    background-image: url('/src/assets/school-children/face/boy-mouth.webp');
+    background-size: 100% 100%;
+    left: 42.7%;
+    top: 30.6%;
+    width: 17.3%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='raised-arm'] {
+    left: 8.11%;
+    top: 43.03%;
+    transform-origin: 47.44% 78.77%;
+    width: 21.08%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='right-eye'] {
+    aspect-ratio: 38 / 40;
+    background-image: url('/src/assets/school-children/face/boy-right-eye.webp');
+    background-size: 100% 100%;
+    left: 66.49%;
+    top: 27.11%;
+    width: 10.27%;
+  }
+
+  .school-child-layer[data-child='boy'][data-layer='right-glint'] {
+    aspect-ratio: 18 / 18;
+    background-image: url('/src/assets/school-children/face/boy-right-glint.webp');
+    background-size: 100% 100%;
+    left: 70.81%;
+    top: 28.11%;
+    width: 4.86%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='arm'] {
+    left: 53.78%;
+    top: 51.12%;
+    transform-origin: 74.22% 56.58%;
+    width: 26.89%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='body'] {
+    left: 18.49%;
+    top: 37.72%;
+    width: 62.61%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='brows'] {
+    aspect-ratio: 216 / 24;
+    background-image: url('/src/assets/school-children/face/girl-brows.webp');
+    background-size: 100% 100%;
+    left: 27.31%;
+    top: 21.34%;
+    width: 45.38%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='head'] {
+    left: 6.3%;
+    top: 0%;
+    width: 88.24%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='left-eye'] {
+    aspect-ratio: 38 / 38;
+    background-image: url('/src/assets/school-children/face/girl-left-eye.webp');
+    background-size: 100% 100%;
+    left: 29.41%;
+    top: 26.55%;
+    width: 7.98%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='left-glint'] {
+    aspect-ratio: 16 / 18;
+    background-image: url('/src/assets/school-children/face/girl-left-glint.webp');
+    background-size: 100% 100%;
+    left: 32.77%;
+    top: 27.3%;
+    width: 3.36%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='left-tail'] {
+    left: 0%;
+    top: 5.46%;
+    width: 24.37%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='mouth'] {
+    aspect-ratio: 64 / 56;
+    background-image: url('/src/assets/school-children/face/girl-mouth.webp');
+    background-size: 100% 100%;
+    left: 44.96%;
+    top: 30.02%;
+    width: 13.45%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='raised-arm'] {
+    left: 65.13%;
+    top: 42.18%;
+    transform-origin: 52.56% 78.77%;
+    width: 16.39%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='right-eye'] {
+    aspect-ratio: 38 / 38;
+    background-image: url('/src/assets/school-children/face/girl-right-eye.webp');
+    background-size: 100% 100%;
+    left: 62.61%;
+    top: 26.55%;
+    width: 7.98%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='right-glint'] {
+    aspect-ratio: 16 / 18;
+    background-image: url('/src/assets/school-children/face/girl-right-glint.webp');
+    background-size: 100% 100%;
+    left: 65.97%;
+    top: 27.54%;
+    width: 3.36%;
+  }
+
+  .school-child-layer[data-child='girl'][data-layer='right-tail'] {
+    left: 75.63%;
+    top: 5.46%;
+    width: 24.37%;
+  }
+
+  .school-child-layer[data-drawing='outline'] {
+    filter: var(--child-outline);
+  }
+
+  .school-child-layer[data-layer='left-tail'] {
+    transform-origin: 78% 12%;
+  }
+
+  .school-child-layer[data-layer='raised-arm'] {
+    opacity: 0;
+  }
+
+  .school-child-layer[data-layer='right-tail'] {
+    transform-origin: 22% 12%;
+  }
+</style>

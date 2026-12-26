@@ -1,0 +1,41 @@
+---
+import Card from '#components/Card.astro';
+import { CardVariant } from '#source/card';
+---
+<Card variant={CardVariant.FEEDBACK}>
+  <div class="feedback-card-stars" data-part="feedback-stars" role="img"></div>
+  <p class="feedback-card-text" data-part="feedback-text"></p>
+  <div class="feedback-card-client">
+    <span data-part="feedback-name"></span>
+    <span class="feedback-card-details" data-part="feedback-details"></span>
+  </div>
+</Card>
+<style>
+  .feedback-card-client {
+    color: var(--color-accent);
+    font-size: var(--font-size-13);
+    font-weight: 800;
+  }
+
+  .feedback-card-details {
+    color: var(--color-text-muted);
+    display: block;
+    font-size: var(--font-size-12);
+  }
+
+  .feedback-card-stars {
+    color: var(--feedback-stars-color);
+    font-size: var(--font-size-17);
+    letter-spacing: var(--letter-spacing-widest);
+  }
+
+  .feedback-card-stars::before {
+    content: '★★★★★';
+  }
+
+  .feedback-card-text {
+    flex: 1;
+    font-size: var(--font-size-15);
+    font-style: italic;
+  }
+</style>

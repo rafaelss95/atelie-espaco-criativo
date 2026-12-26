@@ -1,0 +1,229 @@
+---
+import FaqAnswer from '#components/FaqAnswer.astro';
+import FaqChildren from '#components/FaqChildren.astro';
+import QuestionIcon from '#components/QuestionIcon.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import TextWithAddress from '#components/TextWithAddress.astro';
+import WhatsAppButton from '#components/WhatsAppButton.astro';
+import { copy, productionTimeAnswer, WhatsappReason } from '#source/copy';
+import { productionTimeRange } from '#source/production-time';
+import { SchoolChildName } from '#source/school-child-name';
+import { activeSchoolLabels } from '#source/school-labels';
+import { pickupSentence } from '#source/shop';
+import { whatsappSiteHref } from '#source/whatsapp-href';
+
+const productionTime = productionTimeRange(await activeSchoolLabels());
+const questions = [
+  {
+    parts: [{ heading: null, text: copy.text.faqOrderAnswer }],
+    question: copy.text.faqOrderQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqNamesPerKitAnswer }],
+    question: copy.text.faqNamesPerKitQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqAnyThemeAnswer }],
+    question: copy.text.faqAnyThemeQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqArtApprovalAnswer }],
+    question: copy.text.faqArtApprovalQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqMaterialAnswer }],
+    question: copy.text.faqMaterialQuestion,
+  },
+  {
+    parts: [{ heading: null, text: copy.text.faqPaymentAnswer }],
+    question: copy.text.faqPaymentQuestion,
+  },
+  {
+    parts: [{ heading: null, text: productionTimeAnswer(productionTime) }],
+    question: copy.text.faqProductionTimeQuestion,
+  },
+  {
+    parts: [
+      {
+        heading: copy.text.faqDeliveryHeading,
+        text: copy.text.faqDeliveryAnswer,
+      },
+      { heading: copy.text.faqPickupHeading, text: pickupSentence() },
+    ],
+    question: copy.text.faqDeliveryQuestion,
+  },
+] as const;
+const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
+---
+<Section id="duvidas-frequentes">
+  <div class="faq-section-layout" data-part="faq-layout">
+    <div class="faq-section-side" data-part="faq-side">
+      <SectionHeading
+        heading={copy.text.faqSectionHeading}
+        icon={QuestionIcon}
+        label={copy.text.faqNavigationLabel}
+      />
+      <div class="faq-section-ask">
+        <FaqChildren />
+        <WhatsAppButton
+          href={whatsappSiteHref(WhatsappReason.QUESTION)}
+          label={copy.text.faqAskLabel}
+          partId="faq-whatsapp"
+        />
+      </div>
+    </div>
+    <div class="faq-section-list">
+      {questions.map(({ parts, question }, index) => (
+        <details
+          class="faq-section-item float"
+          data-part="faq-item"
+          name="faq"
+          open={index === 0}
+        >
+          <summary class="faq-section-question">{question}</summary>
+          <FaqAnswer
+            child={speakers[index % speakers.length] ?? SchoolChildName.GIRL}
+          >
+            {parts.map(({ heading, text }) => (
+              <>
+                {heading != null && (
+                  <strong class="faq-section-part">{heading}</strong>
+                )}
+                {text.split('\n').map((paragraph) => (
+                  <p>
+                    <TextWithAddress text={paragraph} />
+                  </p>
+                ))}
+              </>
+            ))}
+          </FaqAnswer>
+        </details>
+      ))}
+    </div>
+  </div>
+</Section>
+<style>
+  .faq-section-ask {
+    --button-font-size: var(--font-size-16);
+    display: grid;
+    gap: var(--space-24);
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (--screen-45-to-60) {
+      justify-self: center;
+    }
+
+    @media (--screen-from-60) {
+      max-width: calc(100% - var(--space-24));
+    }
+  }
+
+  .faq-section-item {
+    background-color: var(--item-background, var(--color-surface));
+    border: var(--line-thin);
+    border-radius: var(--radius-card);
+    box-shadow: var(--item-shadow, var(--shadow-small));
+    position: relative;
+  }
+
+  .faq-section-item:hover:not([open]) {
+    @media (hover: hover) {
+      --item-background: var(--faq-item-hover-background);
+      --item-shadow: var(--shadow-medium);
+      border-color: var(--color-border-accent-soft);
+    }
+  }
+
+  .faq-section-item:not([open]) .faq-section-question:hover {
+    @media (hover: hover) {
+      color: var(--color-accent);
+    }
+  }
+
+  .faq-section-item[open] {
+    --item-background: var(--faq-item-open-background);
+    --item-shadow: var(--shadow-medium);
+    border-color: var(--color-accent);
+  }
+
+  .faq-section-item[open]:not([data-closing]) .faq-section-question::after {
+    transform: rotate(45deg) scale(1.15);
+  }
+
+  .faq-section-layout {
+    display: grid;
+
+    @media (--screen-from-60) {
+      gap: var(--space-48);
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    @media (--screen-up-to-60) {
+      align-content: start;
+      gap: var(--space-24);
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .faq-section-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .faq-section-part {
+    color: var(--color-text);
+    font-weight: 900;
+  }
+
+  .faq-section-question {
+    align-items: center;
+    display: flex;
+    font-size: var(--font-size-15);
+    font-weight: 900;
+    gap: var(--space-12);
+    justify-content: space-between;
+    line-height: var(--line-height-snug);
+    list-style: none;
+    padding: var(--space-16) var(--space-18);
+    transition:
+      color var(--duration-250) ease,
+      opacity var(--duration-200) ease;
+  }
+
+  .faq-section-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-section-question::after {
+    color: var(--color-accent);
+    content: '+';
+    font-size: var(--font-size-18);
+    line-height: var(--line-height-flat);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-350) var(--ease-spring);
+    }
+  }
+
+  .faq-section-question:active {
+    opacity: var(--opacity-pressed);
+  }
+
+  .faq-section-question:focus-visible {
+    border-radius: var(--radius-8);
+  }
+
+  .faq-section-side {
+    display: grid;
+    gap: var(--space-24);
+
+    @media (--screen-from-60) {
+      align-self: start;
+      justify-items: start;
+      position: sticky;
+      top: var(--space-24);
+    }
+  }
+</style>

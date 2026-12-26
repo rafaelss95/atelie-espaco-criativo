@@ -1,0 +1,39 @@
+---
+import { copy } from '#source/copy';
+---
+<p class="label-gallery-hint" data-part="gallery-hint">
+  <span class="label-gallery-hint-mouse">
+    <span class="label-gallery-hint-zoom">{copy.text.labelPhotoHintMouse}</span>{' '}
+    {copy.text.labelPhotoHintClick}
+  </span>
+  <span class="label-gallery-hint-touch">{copy.text.labelPhotoHintTouch}</span>
+</p>
+<style>
+  .label-gallery-hint {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 700;
+    line-height: var(--line-height-snug);
+    padding: var(--space-10) var(--space-8) 0;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .label-gallery-hint-mouse {
+    @media (hover: none) {
+      display: none;
+    }
+  }
+
+  .label-gallery-hint-touch {
+    @media (hover: hover) {
+      display: none;
+    }
+  }
+
+  .label-gallery-hint-zoom {
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+</style>

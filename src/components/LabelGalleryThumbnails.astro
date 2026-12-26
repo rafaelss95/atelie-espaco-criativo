@@ -1,0 +1,101 @@
+---
+import { Picture } from 'astro:assets';
+import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
+import type { LabelPhoto } from '#source/label-photos';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy } from '#source/copy';
+
+type Props = { label: SchoolLabel; photos: ReadonlyArray<LabelPhoto> };
+
+const { label, photos } = Astro.props;
+---
+<div
+  aria-label={copy.text.labelPhotosLabel}
+  class="label-gallery-thumbnails"
+  data-part="gallery-thumbnails"
+  role="group"
+>
+  {photos.map(({ title, use }, index) => (
+    <button
+      aria-current={index === 0 ? 'true' : undefined}
+      aria-label={title}
+      class="label-gallery-thumbnails-button"
+      data-part="gallery-choice"
+      data-tooltip={title}
+      data-tooltip-below
+      type="button"
+    >
+      <span aria-hidden="true" class="label-gallery-thumbnails-photo">
+        {use == null ? (
+          <SchoolLabelPicture label={label} sizes="2.5rem" />
+        ) : (
+          <Picture
+            alt=""
+            class="photo"
+            fallbackFormat="webp"
+            fit="cover"
+            formats={['avif']}
+            height={120}
+            loading="lazy"
+            quality={60}
+            src={use.picture}
+            width={120}
+          />
+        )}
+      </span>
+    </button>
+  ))}
+</div>
+<style>
+  .label-gallery-thumbnails {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    justify-content: center;
+    min-height: var(--thumbnails-height, 3.875rem);
+  }
+
+  .label-gallery-thumbnails-button {
+    -webkit-tap-highlight-color: transparent;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--radius-12);
+    box-shadow: inset 0 0 0 var(--thumbnail-line, 0.0625rem)
+      var(--thumbnail-color, var(--color-border));
+    flex: none;
+    height: 2.875rem;
+    padding: var(--space-4);
+    width: 2.875rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        box-shadow var(--duration-200) ease,
+        scale var(--duration-350) var(--ease-spring);
+    }
+  }
+
+  .label-gallery-thumbnails-button:active {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.95;
+    }
+  }
+
+  .label-gallery-thumbnails-button:hover:not([aria-current]) {
+    @media (hover: hover) {
+      --thumbnail-color: var(--color-border-accent-soft);
+      --thumbnail-line: 0.125rem;
+    }
+  }
+
+  .label-gallery-thumbnails-button[aria-current] {
+    --thumbnail-color: var(--color-accent);
+    --thumbnail-line: 0.15625rem;
+  }
+
+  .label-gallery-thumbnails-photo {
+    border-radius: var(--radius-8);
+    display: block;
+    height: 100%;
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "#assets/*": ["./src/assets/*"],
+      "#components/*": ["./src/components/*"],
+      "#layouts/*": ["./src/layouts/*"],
+      "#scripts/*": ["./src/scripts/*"],
+      "#source/*": ["./source/*"],
+      "#styles/*": ["./src/styles/*"],
+      "#tests/*": ["./tests/*"],
+      "#worker": ["./src/worker.ts"],
+      "#worker/*": ["./source/worker/*"]
+    }
+  },
+  "exclude": ["dist", "dist-metrics"],
+  "extends": ["astro/tsconfigs/strict", "@rafaelss95/toolkit/tsconfig.json"]
+}

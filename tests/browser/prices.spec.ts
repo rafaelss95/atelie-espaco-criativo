@@ -1,0 +1,232 @@
+import type { Locator, Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy';
+import { activeSchoolLabels } from '#source/school-labels';
+import { boxOf } from '#tests/browser/helpers/boxes';
+import { contrastOf, styleOf } from '#tests/browser/helpers/colors';
+import { saveTheme, ThemeName, tokenColor } from '#tests/browser/helpers/themes';
+import {
+  desktopViewport,
+  laptopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+  tabletViewport,
+} from '#tests/browser/helpers/viewports';
+
+const EDGE_IN_PIXELS = 2;
+const READABLE_CONTRAST = 3;
+const SHEET_PATH = '/catalogo/cartela-avulsa';
+const STICKER_PATH = '/catalogo/adesivo-de-vinil';
+const paths = ['/', STICKER_PATH, SHEET_PATH, '/catalogo/kit-basico'];
+const startingPricesBySlug = {
+  'adesivo-de-vinil': 'A partir de R$ 7,90 por apenas R$ 7,00',
+  'cartela-avulsa': 'A partir de R$ 16,50 por apenas R$ 15,00',
+  'cartela-avulsa-mista': 'A partir de R$ 19,90 por apenas R$ 18,00',
+};
+
+for (const path of paths) {
+  test(`only the final price takes the accent color on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const main = page.getByRole('main');
+    const accent = await tokenColor(page, '--color-accent');
+    const muted = await tokenColor(page, '--color-text-muted');
+    const finalPrices = await main.locator('[data-amount="final"]').all();
+    const formerPrices = await main.locator('[data-amount="former"]').all();
+    expect(formerPrices.length).toBeGreaterThan(0);
+    expect(finalPrices.length).toBeGreaterThanOrEqual(formerPrices.length);
+    for (const price of finalPrices) {
+      expect(await styleOf(price, 'color')).toBe(accent);
+    }
+    for (const price of formerPrices) {
+      expect(await styleOf(price, 'color')).toBe(muted);
+    }
+  });
+}
+
+for (const theme of Object.values(ThemeName)) {
+  test(`the strike of a former price runs behind its digits in the ${theme} theme`, async ({
+    page,
+  }) => {
+    await saveTheme(page, theme);
+    for (const path of ['/', SHEET_PATH]) {
+      await page.goto(path);
+      const price = page.locator('[data-amount="former"]').filter({ visible: true }).first();
+      const { digits, layer, strike } = await price.evaluate(strikeOf);
+      expect(layer, path).toBe('-1');
+      expect(contrastOf(digits, strike), path).toBeGreaterThanOrEqual(READABLE_CONTRAST);
+    }
+  });
+}
+
+for (const [slug, startingPrice] of Object.entries(startingPricesBySlug)) {
+  test(`the price at the top of ${slug} stays the same with any choice on a phone @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(phoneViewport);
+    await page.goto(`/catalogo/${slug}`);
+    const price = summaryOf(page).getByText(startingPrice);
+    await expect(price).toBeVisible();
+    for (const choice of await page.getByRole('main').getByRole('radio').all()) {
+      await choice.check();
+      await expect(price).toBeVisible();
+    }
+  });
+}
+
+test('the top of every label is equally tall and leaves the price to the total on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  const heights = new Set<number>();
+  for (const { slug } of await activeSchoolLabels()) {
+    await page.goto(`/catalogo/${slug}`);
+    const summary = summaryOf(page);
+    await expect(summary.locator('[data-amount]').filter({ visible: true }), slug).toHaveCount(0);
+    const { height } = await boxOf(summary);
+    heights.add(height);
+  }
+  expect([...heights]).toHaveLength(1);
+});
+
+test('the words about a label end at the right of its name on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  for (const { path, words } of [
+    {
+      path: SHEET_PATH,
+      words: 'Papel fotográfico ou vinil lavável Escolha o material e o tamanho',
+    },
+    { path: STICKER_PATH, words: 'Vinil lavável, 4x4 cm Ideal para copos, garrafas e vasilhas' },
+    {
+      path: '/catalogo/kit-basico',
+      words: 'Papel fotográfico gloss Ideal para itens não laváveis',
+    },
+  ]) {
+    await page.goto(path);
+    const summary = summaryOf(page);
+    const text = summary.getByText(words);
+    await expect(text).toHaveCSS('text-align', 'end');
+    const card = await boxOf(summary);
+    const name = await boxOf(summary.locator('[data-part="label-title"]'));
+    const box = await boxOf(text);
+    expect(box.x, path).toBeGreaterThan(name.x + name.width);
+    const roomAfter = card.x + card.width - box.x - box.width;
+    expect(Math.abs(roomAfter - (name.x - card.x)), path).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  }
+});
+
+test('the former price of every label stands above its total and the words before it on a wide screen @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  for (const { slug } of await activeSchoolLabels()) {
+    await page.goto(`/catalogo/${slug}`);
+    const total = page.locator('[data-part="order-total"]');
+    const final = await boxOf(total.locator('[data-part="chosen-total"]'));
+    const reduction = await boxOf(total.locator('[data-part="order-total-reduction"]'));
+    expect(reduction.y + reduction.height, slug).toBeLessThanOrEqual(final.y);
+    const difference = reduction.x + reduction.width - final.x - final.width;
+    expect(Math.abs(difference), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+    const words = await boxOf(total.getByText(copy.text.priceForOnlyWords));
+    expect(words.x + words.width, slug).toBeLessThan(final.x);
+    expect(words.y, slug).toBeGreaterThanOrEqual(final.y);
+    expect(words.y + words.height, slug).toBeLessThanOrEqual(final.y + final.height);
+  }
+});
+
+test('the words of the delivery stand beside the name of the total, away from the words of the price @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(SHEET_PATH);
+  const total = page.locator('[data-part="order-total"]');
+  const name = await boxOf(total.getByText(copy.text.orderTotalLabel, { exact: true }));
+  const note = await boxOf(total.getByText(copy.text.orderTotalNote));
+  const words = await boxOf(total.getByText(copy.text.priceForOnlyWords));
+  expect(note.x).toBeGreaterThan(name.x + name.width);
+  expect(note.y).toBeLessThan(name.y + name.height);
+  expect(note.y + note.height).toBeLessThanOrEqual(words.y);
+});
+
+test('the former price of the total follows the choice and the extra @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(SHEET_PATH);
+  const reduction = page.locator('[data-part="order-total-reduction"]');
+  await expect(reduction).toHaveText('De R$ 16,50');
+  await page.getByRole('radio', { name: 'Vinil lavável' }).check();
+  await expect(reduction).toHaveText('De R$ 21,90');
+  await page.getByRole('checkbox', { name: copy.text.studentAdd }).check();
+  await expect(reduction).toHaveText('De R$ 49,90');
+});
+
+for (const viewport of [laptopViewport, phoneViewport]) {
+  test(`the former price stays at the top and out of the total at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const { slug } of await activeSchoolLabels()) {
+      await page.goto(`/catalogo/${slug}`);
+      await expect(summaryOf(page).locator('[data-amount="former"]'), slug).toBeVisible();
+      const total = page.locator('[data-part="order-total"]');
+      await expect(total.locator('[data-part="order-total-reduction"]'), slug).toBeHidden();
+      await expect(total.getByText(copy.text.priceForOnlyWords), slug).toBeHidden();
+    }
+  });
+}
+
+for (const viewport of [narrowPhoneViewport, phoneViewport, tabletViewport, laptopViewport]) {
+  test(`the price ends at the right of the top, below the former one, at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const { slug } of await activeSchoolLabels()) {
+      await page.goto(`/catalogo/${slug}`);
+      const summary = summaryOf(page);
+      const card = await boxOf(summary);
+      const final = await boxOf(summary.locator('[data-amount="final"]'));
+      const former = await boxOf(summary.locator('[data-amount="former"]'));
+      const name = await boxOf(summary.locator('[data-part="label-title"]'));
+      const end = card.x + card.width - (name.x - card.x);
+      expect(Math.abs(final.x + final.width - end), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+      expect(Math.abs(former.x + former.width - end), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+      expect(former.y + former.height, slug).toBeLessThanOrEqual(final.y);
+    }
+  });
+}
+
+test('the words of a reduction keep to the line of the reduced price on a narrow phone @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(narrowPhoneViewport);
+  for (const { slug } of await activeSchoolLabels()) {
+    await page.goto(`/catalogo/${slug}`);
+    const summary = summaryOf(page);
+    const final = await boxOf(summary.locator('[data-amount="final"]'));
+    const reduction = await boxOf(summary.getByText(copy.text.priceForOnlyWords));
+    expect(Math.abs(reduction.y - final.y), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+    expect(reduction.height - final.height, slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+  }
+});
+
+test('the details of a label leave the prices to the choices', async ({ page }) => {
+  await page.goto('/catalogo/cartela-avulsa-mista');
+  await expect(page.locator('[data-part="included-sizes"]')).not.toContainText('R$');
+});
+
+function strikeOf(price: Element): Strike {
+  const line = getComputedStyle(price, '::after');
+  return {
+    digits: getComputedStyle(price).color,
+    layer: line.zIndex,
+    strike: line.backgroundColor,
+  };
+}
+
+function summaryOf(page: Page): Locator {
+  return page.locator('[data-part="school-label-summary"]');
+}
+
+type Strike = { digits: string; layer: string; strike: string };

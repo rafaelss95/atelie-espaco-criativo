@@ -1,0 +1,31 @@
+---
+import HeartIcon from '#components/HeartIcon.astro';
+import { copy } from '#source/copy';
+
+const paragraphs = copy.text.sheetNotice.split('\n');
+---
+<div class="sheet-notice" data-part="sheet-notice">
+  {paragraphs.map((paragraph, index) => (
+    <p>
+      {paragraph}
+      {index === paragraphs.length - 1 && (
+        <span class="sheet-notice-heart">
+          <HeartIcon />
+        </span>
+      )}
+    </p>
+  ))}
+</div>
+<style>
+  .sheet-notice {
+    display: grid;
+    font-size: var(--font-size-14);
+    gap: var(--space-10);
+    line-height: var(--line-height-cozy);
+  }
+
+  .sheet-notice-heart {
+    display: inline-block;
+    vertical-align: middle;
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import { copy } from '#source/copy';
+---
+<span class="picture-note" data-part="picture-note">
+  {copy.text.illustrativePictureLabel}
+</span>
+<style>
+  .picture-note {
+    background-color: var(--label-tone-ink);
+    border-radius: var(--radius-12);
+    bottom: var(--space-8);
+    color: var(--color-fixed-white);
+    font-size: var(--picture-note-size, var(--font-size-13));
+    font-weight: 700;
+    padding: var(--space-2) var(--space-10);
+    pointer-events: none;
+    position: absolute;
+    right: var(--space-8);
+    white-space: nowrap;
+  }
+</style>

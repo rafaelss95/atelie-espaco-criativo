@@ -1,0 +1,137 @@
+---
+import LabelStudentHead from '#components/LabelStudentHead.astro';
+import LabelStudentLayer from '#components/LabelStudentLayer.astro';
+import { ChildDrawing } from '#source/child-drawing';
+import { labelStudentLayers } from '#source/label-student-layers';
+import { LabelStudentPlace } from '#source/label-student-place';
+import type { SchoolChildName } from '#source/school-child-name';
+
+type Props = { child: SchoolChildName; place: LabelStudentPlace };
+
+const { child, place } = Astro.props;
+const { back, front } = labelStudentLayers[child];
+const drawings = {
+  [LabelStudentPlace.HOME]: [ChildDrawing.FILL],
+  [LabelStudentPlace.ORDER]: [ChildDrawing.OUTLINE, ChildDrawing.FILL],
+}[place];
+---
+<span
+  class="label-student"
+  data-child={child}
+  data-part="school-child"
+  data-place={place}
+>
+  <span class="label-student-pose" data-pose="jump">
+    <span class="label-student-pose" data-pose="figure">
+      {drawings.map((drawing) => (
+        <span class="label-student-drawing" data-drawing={drawing}>
+          {back.map((layer) => (
+            <LabelStudentHead
+              child={child}
+              drawing={drawing}
+              layer={layer}
+              place={place}
+            />
+          ))}
+          <LabelStudentLayer
+            child={child}
+            drawing={drawing}
+            layer="body"
+            place={place}
+          />
+          <LabelStudentHead
+            child={child}
+            drawing={drawing}
+            layer={front}
+            place={place}
+          />
+          <LabelStudentLayer
+            child={child}
+            drawing={drawing}
+            layer="arm"
+            place={place}
+            pose="arm"
+          />
+        </span>
+      ))}
+    </span>
+  </span>
+</span>
+<style>
+  .label-student {
+    position: absolute;
+    transform-origin: 50% 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: rotate(
+          calc(var(--child-side) * var(--student-child-lean, 0deg))
+        )
+        scale(var(--student-child-scale, 1));
+      transition: transform var(--duration-350) var(--ease-spring);
+      will-change: transform;
+    }
+  }
+
+  .label-student-drawing {
+    inset: 0;
+    position: absolute;
+  }
+
+  .label-student-drawing[data-drawing='outline'] {
+    display: var(--child-outline-display);
+  }
+
+  .label-student-pose {
+    inset: 0;
+    position: absolute;
+    transform-origin: 50% 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, transform;
+    }
+  }
+
+  .label-student[data-child='boy'] {
+    --child-side: 1;
+    --child-size: 0.93;
+    aspect-ratio: 979 / 1324;
+  }
+
+  .label-student[data-child='boy'][data-place='home'] {
+    bottom: -2%;
+    left: 0;
+    width: 51%;
+  }
+
+  .label-student[data-child='boy'][data-place='order'] {
+    bottom: -2.8%;
+    left: 50.2%;
+  }
+
+  .label-student[data-child='girl'] {
+    --child-side: -1;
+    --child-size: 0.927;
+    aspect-ratio: 908 / 1230;
+  }
+
+  .label-student[data-child='girl'][data-place='home'] {
+    bottom: -0.4%;
+    right: 0.9%;
+    width: 47.1%;
+  }
+
+  .label-student[data-child='girl'][data-place='order'] {
+    bottom: -2.4%;
+    right: 50.3%;
+  }
+
+  .label-student[data-place='order'] {
+    @media (--screen-from-45) {
+      width: calc(25.1% * var(--child-size));
+    }
+
+    @media (--small-screen) {
+      width: calc(27.4% * var(--child-size));
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import FeedbackSection from '#components/FeedbackSection.astro';
+import ProcessSection from '#components/ProcessSection.astro';
+import AboutSection from '#components/AboutSection.astro';
+import HeroSection from '#components/HeroSection.astro';
+import FaqSection from '#components/FaqSection.astro';
+import FinalCallToActionSection from '#components/FinalCallToActionSection.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
+import StudentSection from '#components/StudentSection.astro';
+import LabelFactsSection from '#components/LabelFactsSection.astro';
+import LabelSizesSection from '#components/LabelSizesSection.astro';
+import SchoolLabelGroups from '#components/SchoolLabelGroups.astro';
+import { copy } from '#source/copy';
+---
+<ShopLayout
+  canonical={copy.pages.home.canonical}
+  description={copy.pages.home.description}
+  title={copy.pages.home.title}
+>
+  <HeroSection />
+  <LabelFactsSection />
+  <LabelSizesSection />
+  <SchoolLabelGroups />
+  <StudentSection />
+  <ProcessSection />
+  <FeedbackSection />
+  <AboutSection />
+  <FaqSection />
+  <FinalCallToActionSection />
+</ShopLayout>

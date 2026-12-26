@@ -1,0 +1,94 @@
+---
+import { IconButtonTone } from '#source/icon-button-tone';
+
+type Props = {
+  'aria-controls'?: string;
+  ariaExpanded?: boolean;
+  ariaLabel: string;
+  dataPart?: string;
+  href?: string;
+  tone: IconButtonTone;
+  tooltip: string;
+};
+
+const {
+  'aria-controls': ariaControls,
+  ariaExpanded,
+  ariaLabel,
+  dataPart,
+  href,
+  tone,
+  tooltip,
+} = Astro.props;
+const isLink = href != null;
+const Tag = isLink ? 'a' : 'button';
+---
+<Tag
+  aria-controls={ariaControls}
+  aria-expanded={ariaExpanded}
+  aria-label={ariaLabel}
+  class="icon-button lift round-button"
+  data-part={dataPart}
+  data-tone={tone}
+  data-tooltip={tooltip}
+  href={href}
+  rel={isLink ? 'noopener' : undefined}
+  target={isLink ? '_blank' : undefined}
+  type={isLink ? undefined : 'button'}
+>
+  <slot />
+</Tag>
+<style>
+  .icon-button {
+    height: var(--header-button-height);
+    width: var(--header-button-width);
+  }
+
+  .icon-button:focus-visible {
+    z-index: var(--layer-raised);
+  }
+
+  .icon-button:focus-visible:hover {
+    @media (hover: none) {
+      opacity: 0.82;
+    }
+  }
+
+  .icon-button:focus-visible:not(:hover) {
+    opacity: 0.82;
+  }
+
+  .icon-button:hover {
+    @media (hover: hover) {
+      opacity: 0.82;
+    }
+  }
+
+  .icon-button[aria-expanded='false'] {
+    --menu-line-shift: 0rem;
+    --menu-line-turn: 0deg;
+    --menu-middle-line: currentcolor;
+  }
+
+  .icon-button[aria-expanded='true'] {
+    --menu-line-shift: calc(0.4375 * var(--header-unit));
+    --menu-line-turn: 45deg;
+    --menu-middle-line: transparent;
+  }
+
+  .icon-button[data-tone='instagram'] {
+    color: var(--color-accent);
+  }
+
+  .icon-button[data-tone='menu'] {
+    color: var(--color-accent);
+
+    @media (--large-screen) {
+      --round-button-display: none;
+    }
+  }
+
+  .icon-button[data-tone='whatsapp'] {
+    color: var(--color-whatsapp-icon);
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import FormerPrice from '#components/FormerPrice.astro';
+import { copy } from '#source/copy';
+
+type Props = { amount: string; originalAmount: string | null };
+
+const { amount, originalAmount } = Astro.props;
+---
+<p
+  class="order-total"
+  data-part="order-total"
+  data-reduced={originalAmount == null ? undefined : ''}
+>
+  <strong class="order-total-name">{copy.text.orderTotalLabel}</strong>{' '}
+  <span class="order-total-note">{copy.text.orderTotalNote}</span>{' '}
+  {originalAmount != null && (
+    <span class="order-total-reduction" data-part="order-total-reduction">
+      <FormerPrice amount={originalAmount} part="former-total" />
+    </span>
+  )}{' '}
+  <span class="order-total-final">
+    {originalAmount != null && (
+      <span class="order-total-words">{copy.text.priceForOnlyWords}</span>
+    )}{' '}
+    <output
+      class="order-total-amount"
+      data-amount="final"
+      data-part="chosen-total"
+    >
+      {amount}
+    </output>
+  </span>
+</p>
+<style>
+  .order-total {
+    align-content: center;
+    align-items: var(--total-alignment, center);
+    border-top: var(--line-thin);
+    column-gap: var(--space-12);
+    display: grid;
+    flex: auto;
+    grid-template: var(
+      --total-areas,
+      'name final' auto 'note final' auto / minmax(0, 1fr) auto
+    );
+
+    @media (--screen-from-60) {
+      padding: var(--space-8) var(--card-room);
+    }
+
+    @media (--screen-up-to-60) {
+      padding: var(--space-12) var(--card-room);
+    }
+  }
+
+  .order-total-amount {
+    color: var(--color-accent);
+    font-size: var(--font-size-26);
+    font-weight: 900;
+    line-height: var(--line-height-flat);
+  }
+
+  .order-total-final {
+    align-items: baseline;
+    display: flex;
+    gap: var(--space-8);
+    grid-area: final;
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  .order-total-name {
+    font-weight: 800;
+    grid-area: name;
+    line-height: var(--line-height-snug);
+  }
+
+  .order-total-note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    grid-area: note;
+    line-height: var(--line-height-snug);
+  }
+
+  .order-total-reduction {
+    grid-area: former;
+    justify-self: end;
+  }
+
+  .order-total-reduction,
+  .order-total-words {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-flat);
+
+    @media (--medium-screen) {
+      display: none;
+    }
+  }
+
+  .order-total[data-reduced] {
+    @media (--large-screen) {
+      --total-alignment: baseline;
+      --total-areas: 'name note former' auto '. final final' auto / auto
+        minmax(0, 1fr) auto;
+    }
+  }
+</style>

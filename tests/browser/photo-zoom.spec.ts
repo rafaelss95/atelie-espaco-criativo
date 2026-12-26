@@ -1,0 +1,126 @@
+import type { Locator, Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy';
+import { boxOf } from '#tests/browser/helpers/boxes';
+import {
+  choicesOf,
+  expectPhoto,
+  galleryItems,
+  openPhoto,
+  pageGallery,
+  photoButton,
+  shownSlide,
+} from '#tests/browser/helpers/label-gallery';
+
+const KIT_PATH = '/catalogo/kit-basico';
+const PLACE_TOLERANCE_IN_PIXELS = 1;
+const ZOOM = 2;
+const places = [
+  { left: 0.3, top: 0.2 },
+  { left: 0.6, top: 0.5 },
+];
+
+for (const { path, views } of galleryItems) {
+  test(`every photo of ${path} grows around the mouse and goes back when it leaves @mouse`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const gallery = pageGallery(page);
+    for (const [index, view] of views.entries()) {
+      await choicesOf(gallery).nth(index).click();
+      await expectPhoto(gallery, view);
+      await expectZoom(page, gallery);
+    }
+  });
+}
+
+test('the enlarged photo grows around the mouse too @mouse', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  await expectZoom(page, await openPhoto(page));
+});
+
+test('a click on the photo that grew opens it enlarged @mouse', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  await shownSlide(gallery).hover();
+  await expect.poll(() => zoomOf(gallery)).toBe(ZOOM);
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(page.getByRole('dialog')).toBeVisible();
+});
+
+test('the marks of the desk keep their size while the photo grows @mouse', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  await choicesOf(gallery).nth(1).click();
+  await expectPhoto(gallery, 'mesa');
+  const pin = shownSlide(gallery).locator('[data-part="label-use-pin"]').first();
+  const before = await boxOf(pin);
+  await pin.hover();
+  await expect.poll(() => zoomOf(gallery)).toBe(ZOOM);
+  await expect
+    .poll(async () => {
+      const after = await boxOf(pin);
+      return Math.abs(after.width - before.width);
+    })
+    .toBeLessThanOrEqual(PLACE_TOLERANCE_IN_PIXELS);
+});
+
+test('the photo stays still for who asks for less motion @mouse', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  await shownSlide(gallery).hover();
+  expect(await zoomOf(gallery)).toBe(1);
+});
+
+test('a finger does not make the photo of the page grow @touch', async ({ page }) => {
+  await page.goto(`${KIT_PATH}?foto`);
+  await shownSlide(page.getByRole('dialog')).tap();
+  expect(await zoomOf(page.getByRole('dialog'))).toBe(1);
+});
+
+test('a line below the photo tells what the mouse does, and no tooltip does @mouse', async ({
+  page,
+}) => {
+  await page.goto(KIT_PATH);
+  const hint = page.locator('[data-part="gallery-hint"]');
+  await expect(hint.getByText(copy.text.labelPhotoHintMouse)).toBeVisible();
+  await expect(hint.getByText(copy.text.labelPhotoHintClick)).toBeVisible();
+  await expect(hint.getByText(copy.text.labelPhotoHintTouch)).toBeHidden();
+  await expect(photoButton(pageGallery(page))).not.toHaveAttribute('data-tooltip');
+});
+
+test('a line below the photo tells what a finger does @touch', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const hint = page.locator('[data-part="gallery-hint"]');
+  await expect(hint.getByText(copy.text.labelPhotoHintTouch)).toBeVisible();
+  await expect(hint.getByText(copy.text.labelPhotoHintClick)).toBeHidden();
+});
+
+async function expectZoom(page: Page, gallery: Locator): Promise<void> {
+  const frame = await boxOf(gallery.locator('[data-part="gallery-frame"]'));
+  const photo = shownSlide(gallery).locator('[data-part="gallery-zoom"]');
+  for (const { left, top } of places) {
+    await page.mouse.move(frame.x + frame.width * left, frame.y + frame.height * top);
+    await expect.poll(() => zoomOf(gallery)).toBe(ZOOM);
+    const box = await boxOf(photo);
+    expect(Math.abs(box.x - frame.x + frame.width * left)).toBeLessThanOrEqual(
+      PLACE_TOLERANCE_IN_PIXELS,
+    );
+    expect(Math.abs(box.y - frame.y + frame.height * top)).toBeLessThanOrEqual(
+      PLACE_TOLERANCE_IN_PIXELS,
+    );
+  }
+  await page.mouse.move(0, 0);
+  await expect.poll(() => zoomOf(gallery)).toBe(1);
+}
+
+function zoomOf(gallery: Locator): Promise<number> {
+  return shownSlide(gallery)
+    .locator('[data-part="gallery-zoom"]')
+    .evaluate((photo) => {
+      const { scale } = getComputedStyle(photo);
+      return scale === 'none' ? 1 : Number(scale);
+    });
+}

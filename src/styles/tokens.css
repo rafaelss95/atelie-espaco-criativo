@@ -1,0 +1,226 @@
+:not([data-theme='dark']):root {
+  --brand-logo-outline: none;
+  --child-outline: none;
+  --child-outline-display: none;
+  --chip-background: var(--color-fixed-white);
+  --chip-border: var(--color-border);
+  --color-accent: var(--color-rose-500);
+  --color-background: var(--color-neutral-120);
+  --color-border: var(--color-rose-300);
+  --color-border-accent-soft: var(--color-rose-400);
+  --color-control-border: var(--color-rose-300);
+  --color-control-placeholder: var(--color-neutral-180);
+  --color-control-text: var(--color-neutral-370);
+  --color-dialog-backdrop: var(--color-rose-620-alpha-42);
+  --color-heading: var(--color-navy-400);
+  --color-surface: var(--color-neutral-100);
+  --color-surface-rose: var(--color-rose-170);
+  --color-surface-rose-strong: var(--color-rose-250);
+  --color-text: var(--color-neutral-370);
+  --color-text-accent-strong: var(--color-rose-530);
+  --color-text-muted: var(--color-neutral-190);
+  --color-whatsapp-icon: var(--color-mint-210);
+  --cutout-filter: none;
+  --desk-dimmer: transparent;
+  --faq-item-hover-background: var(--color-surface-rose);
+  --faq-item-open-background: var(--color-rose-220);
+  --feedback-stars-color: var(--color-gold-350);
+  --heart-color: var(--color-rose-500);
+  --label-tone-green: #7ed957;
+  --label-tone-pink: #ff6fae;
+  --label-tone-pink-ink: #6b0a3a;
+  --label-tone-soft-yellow: #fff0bc;
+  --label-tone-teal: #2fdccf;
+  --label-tone-teal-ink: #07554f;
+  --label-tone-yellow: #fdd02f;
+  --label-tone-yellow-ink: #734600;
+  --paper-line: #f7dfe6;
+  --photo-filter: none;
+  --plain-card-background: var(--color-rose-220);
+  --plain-card-border: var(--color-rose-300);
+  --price-strike: #f29cc0;
+  --seal-ink: var(--color-neutral-100);
+  --shadow-large: 0 1.75rem 3.75rem rgb(214 77 121 / 18%);
+  --shadow-medium: 0 1.25rem 2.875rem rgb(71 37 49 / 12%);
+  --shadow-small: 0 0.625rem 1.5rem rgb(71 37 49 / 6%);
+  --story-glow: #ffe1eb;
+  --theme-color: var(--color-neutral-120);
+  --theme-icon-moon-display: block;
+  --theme-icon-sun-display: none;
+  --tooltip-background: var(--color-neutral-410);
+  --tooltip-color: var(--color-neutral-130);
+}
+
+:root {
+  --boy-ratio: 185 / 402;
+  --color-fixed-white: var(--color-neutral-100);
+  --color-gold-200: #ffdd94;
+  --color-gold-240: #efd089;
+  --color-gold-350: #b45309;
+  --color-mint-150: #4fa87a;
+  --color-mint-200-alpha-30: rgb(27 115 72 / 30%);
+  --color-mint-210: #11753a;
+  --color-mint-220: #0d5f2e;
+  --color-navy-400: #16245c;
+  --color-neutral-100: #fff;
+  --color-neutral-100-alpha-35: rgb(255 255 255 / 35%);
+  --color-neutral-120: #fffaf5;
+  --color-neutral-130: #fafafa;
+  --color-neutral-150: #d8c6cd;
+  --color-neutral-180: #7d656d;
+  --color-neutral-190: #6c575e;
+  --color-neutral-200: #6a4e58;
+  --color-neutral-230: #534048;
+  --color-neutral-240: #5a3544;
+  --color-neutral-300: #3d2832;
+  --color-neutral-370: #322328;
+  --color-neutral-380: #2b2126;
+  --color-neutral-410: #18181b;
+  --color-neutral-420: #1a1216;
+  --color-neutral-440-alpha-32: rgb(0 0 0 / 32%);
+  --color-neutral-440-alpha-42: rgb(0 0 0 / 42%);
+  --color-neutral-440-alpha-50: rgb(0 0 0 / 50%);
+  --color-rose-120: #fff6f8;
+  --color-rose-170: #fdebf1;
+  --color-rose-190: #f7eef2;
+  --color-rose-220: #f6e7ee;
+  --color-rose-250: #ffd5e2;
+  --color-rose-300: #f0dce2;
+  --color-rose-370: #ffb7cc;
+  --color-rose-380: #e4cfd6;
+  --color-rose-400: #f6b6c8;
+  --color-rose-440: #e7a3b8;
+  --color-rose-500: #d0126b;
+  --color-rose-530: #ab0e57;
+  --color-rose-620-alpha-42: rgb(32 18 24 / 42%);
+  --color-shine: linear-gradient(90deg, transparent, var(--color-neutral-100-alpha-35), transparent);
+  --color-skip-link: var(--color-rose-500);
+  --color-whatsapp: var(--color-mint-210);
+  --color-whatsapp-shadow: var(--color-mint-200-alpha-30);
+  --color-whatsapp-strong: var(--color-mint-220);
+  --ease-bounce: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --float-lift: 0rem;
+  --footer-room: 0rem;
+  --girl-ratio: 238 / 403;
+  --label-columns: minmax(0, 1fr);
+  --label-copy-position: end;
+  --label-description-display: none;
+  --label-ink: #4b2c12;
+  --label-name-height: 3.25rem;
+  --label-picture-ratio: 1 / 1.05;
+  --label-picture-scale: 1;
+  --label-rows: auto minmax(0, 1fr);
+  --label-student-lips: #7d1f33;
+  --label-student-outline: #1b1310;
+  --label-student-tongue: #f4738a;
+  --label-tone-ink: var(--color-navy-400);
+  --lift-distance: -0.1875rem;
+  --line-focus: 0.1875rem solid var(--color-accent);
+  --line-thin: 0.0625rem solid var(--color-border);
+  --main-gutter: max(1.25rem, calc((100vw - 73.75rem) / 2), env(safe-area-inset-left), env(safe-area-inset-right));
+  --main-lift: 0rem;
+  --opacity-pressed: 0.7;
+  --page-gutter: max(1.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  --page-width: 72rem;
+  --paper-grid: linear-gradient(var(--paper-line) 0.09375rem, transparent 0.09375rem), linear-gradient(90deg, var(--paper-line) 0.09375rem, transparent 0.09375rem);
+  --radius-about-photo: calc(var(--radius-card) - 0.25rem);
+  --radius-card: 1.5rem;
+  --reveal-delay: 0ms;
+  --scene-state: running;
+  --scroll-tail-adjust: 0rem;
+  --section-space: var(--space-48);
+  --shadow-paper: 0 0.25rem 0.5625rem var(--color-neutral-440-alpha-32);
+  --title-letter-blue: #7cc8de;
+  --title-letter-green: #089161;
+  --title-letter-orange: #fb6722;
+  --title-letter-pink: #fa69a2;
+  --title-letter-purple: #c998cc;
+  --title-letter-yellow: #fcc40a;
+  --touch-size: 2.75rem;
+
+  @media (--large-screen) {
+    --header-height: 4.25rem;
+  }
+
+  @media (--medium-screen) {
+    --header-height: 3.75rem;
+  }
+}
+
+:where(:root) {
+  --font-display: sans-serif;
+  --font-text: sans-serif;
+}
+
+[data-theme='dark']:root {
+  --brand-logo-outline: drop-shadow(0 0 0.03125rem var(--color-fixed-white));
+  --child-outline: brightness(0.9) drop-shadow(0.09375rem 0 var(--color-fixed-white)) drop-shadow(-0.09375rem 0 var(--color-fixed-white)) drop-shadow(0 0.09375rem var(--color-fixed-white)) drop-shadow(0 -0.09375rem var(--color-fixed-white));
+  --child-outline-display: block;
+  --chip-background: var(--color-surface-rose);
+  --chip-border: var(--color-border-accent-soft);
+  --color-accent: var(--color-rose-370);
+  --color-background: var(--color-neutral-420);
+  --color-border: var(--color-neutral-230);
+  --color-border-accent-soft: var(--color-rose-440);
+  --color-control-border: var(--color-neutral-200);
+  --color-control-placeholder: var(--color-rose-380);
+  --color-control-text: var(--color-rose-120);
+  --color-dialog-backdrop: var(--color-neutral-440-alpha-50);
+  --color-heading: var(--color-fixed-white);
+  --color-surface: var(--color-neutral-380);
+  --color-surface-rose: var(--color-neutral-300);
+  --color-surface-rose-strong: var(--color-neutral-240);
+  --color-text: var(--color-rose-190);
+  --color-text-accent-strong: var(--color-rose-250);
+  --color-text-muted: var(--color-neutral-150);
+  --color-whatsapp-icon: var(--color-mint-150);
+  --cutout-filter: brightness(0.9);
+  --desk-dimmer: rgb(0 0 0 / 20%);
+  --faq-item-hover-background: var(--color-neutral-240);
+  --faq-item-open-background: var(--color-neutral-300);
+  --feedback-stars-color: #ffab00;
+  --heart-color: #ff5c9e;
+  --label-tone-green: #71c34e;
+  --label-tone-pink: #e8649d;
+  --label-tone-pink-ink: #54082d;
+  --label-tone-soft-yellow: #d0c296;
+  --label-tone-teal: #2ac6ba;
+  --label-tone-teal-ink: #054a45;
+  --label-tone-yellow: #e4bb2a;
+  --label-tone-yellow-ink: #6b4100;
+  --paper-line: #2e2027;
+  --photo-filter: brightness(0.8) saturate(0.92);
+  --plain-card-background: var(--color-surface);
+  --plain-card-border: var(--color-surface);
+  --price-strike: #a8577a;
+  --seal-ink: var(--color-navy-400);
+  --shadow-large: 0 1.75rem 3.75rem var(--color-neutral-440-alpha-50);
+  --shadow-medium: 0 1.25rem 2.875rem var(--color-neutral-440-alpha-42);
+  --shadow-small: 0 0.625rem 1.5rem var(--color-neutral-440-alpha-32);
+  --story-glow: var(--color-neutral-240);
+  --theme-color: #24161c;
+  --theme-icon-moon-display: none;
+  --theme-icon-sun-display: block;
+  --tooltip-background: var(--color-neutral-130);
+  --tooltip-color: var(--color-neutral-410);
+  color-scheme: dark;
+}
+
+[data-tone='green'] {
+  --label-tone: var(--label-tone-green);
+}
+
+[data-tone='pink'] {
+  --label-tone: var(--label-tone-pink);
+}
+
+[data-tone='teal'] {
+  --label-tone: var(--label-tone-teal);
+}
+
+[data-tone='yellow'] {
+  --label-tone: var(--label-tone-yellow);
+}

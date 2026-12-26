@@ -1,0 +1,51 @@
+---
+import type { CardVariant } from '#source/card';
+
+type Props = { variant: CardVariant };
+
+const { variant } = Astro.props;
+---
+<article class="card float" data-variant={variant}>
+  <slot />
+</article>
+<style>
+  .card {
+    border-radius: var(--radius-card);
+    position: relative;
+  }
+
+  .card[data-variant='feedback'] {
+    background-color: var(--color-surface);
+    border: var(--line-thin);
+    box-shadow: var(--shadow-small);
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-26);
+
+    @media (--screen-from-45) {
+      min-height: 21rem;
+      width: 20rem;
+    }
+
+    @media (--small-screen) {
+      min-height: 23rem;
+      width: 16.25rem;
+    }
+  }
+
+  .card[data-variant='plain'] {
+    --card-line: 0.125rem;
+    border: var(--card-line) solid var(--plain-card-border);
+    box-shadow: var(--shadow-medium);
+
+    @media (--screen-from-60) {
+      background-color: var(--plain-card-background);
+    }
+
+    @media (--screen-up-to-60) {
+      background-color: var(--color-surface);
+    }
+  }
+</style>
