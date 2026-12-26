@@ -1,21 +1,31 @@
 import type { Locator } from '@playwright/test';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 
+const ACROSS = 'x';
+const DOWN = 'y';
+const STEPS_PER_SHARE = 5;
+
 export async function dragAcross(part: Locator, shares: ReadonlyArray<number>): Promise<void> {
   const page = part.page();
   const session = await page.context().newCDPSession(page);
   const box = await boxOf(part);
   const { top } = centerOf(box);
   const [start = 0, ...ends] = shares;
-  await session.send('Emulation.setEmitTouchEventsForMouse', {
-    configuration: 'mobile',
-    enabled: true,
+  let left = box.x + box.width * start;
+  await session.send('Input.dispatchTouchEvent', {
+    touchPoints: [{ [ACROSS]: left, [DOWN]: top }],
+    type: 'touchStart',
   });
-  await page.mouse.move(box.x + box.width * start, top);
-  await page.mouse.down();
   for (const end of ends) {
-    await page.mouse.move(box.x + box.width * end, top, { steps: 5 });
+    const step = (box.x + box.width * end - left) / STEPS_PER_SHARE;
+    for (let count = 0; count < STEPS_PER_SHARE; count += 1) {
+      left += step;
+      await session.send('Input.dispatchTouchEvent', {
+        touchPoints: [{ [ACROSS]: left, [DOWN]: top }],
+        type: 'touchMove',
+      });
+    }
   }
-  await page.mouse.up();
+  await session.send('Input.dispatchTouchEvent', { touchPoints: [], type: 'touchEnd' });
   await session.detach();
 }

@@ -61,11 +61,12 @@ function startGallery(
   onShow: (view: string) => void = () => {},
 ): LabelGallery | null {
   const frame = findPart('gallery-frame', HTMLElement, root);
+  const surface = findPart('gallery-surface', HTMLElement, root);
   const track = findPart('gallery-track', HTMLElement, root);
-  if (frame == null || track == null) {
+  if (frame == null || surface == null || track == null) {
     return null;
   }
-  const gallery = new LabelGallery(root, { frame, onShow, track });
+  const gallery = new LabelGallery(root, { frame, onShow, surface, track });
   gallery.start(signal);
   startPhotoZoom({ frame, track }, signal);
   return gallery;

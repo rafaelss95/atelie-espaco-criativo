@@ -42,69 +42,71 @@ const useSizes = isOnPage
   <PictureLoading />
   <div
     aria-label={copy.text.labelPhotosLabel}
-    class="label-gallery-track"
-    data-part="gallery-track"
+    class="label-gallery-surface"
+    data-part="gallery-surface"
     role="group"
   >
-    {photos.map(({ mark, name, title, use, view }, index) => (
-      <div
-        class="label-gallery-slide"
-        data-mark={mark}
-        data-part="gallery-slide"
-        data-view={view}
-        data-waiting={index > 0 ? '' : undefined}
-        inert={index > 0}
-      >
-        {isOnPage && label != null && (
-          <button
-            aria-description={copy.text.enlargePictureLabel}
-            aria-haspopup="dialog"
-            aria-label={label.name}
-            class="label-gallery-button"
-            data-dialog={DialogRoute.LABEL_PICTURE}
-            data-part="dialog-open"
-            data-view={view}
-            type="button"
-          ></button>
-        )}
-        <div class="label-gallery-photo" data-part="gallery-photo">
-          <div class="label-gallery-zoom" data-part="gallery-zoom">
-            {use != null && (
-              <LabelUsePhoto
-                pins={mark.length > 0 ? [] : marks}
-                sizes={useSizes}
-                use={use}
-              />
-            )}
-            {use == null && label != null && isOnPage && (
-              <SchoolLabelPicture isFirst label={label} sizes={itemSizes}>
-                {isKit && (
-                  <PortraitSource
-                    media="(width >= 80rem)"
-                    pictureName={label.pictureName}
-                    sizes="22rem"
-                    widths={[360, 540, 720]}
-                  />
+    <div class="label-gallery-track" data-part="gallery-track">
+      {photos.map(({ mark, name, title, use, view }, index) => (
+        <div
+          class="label-gallery-slide"
+          data-mark={mark}
+          data-part="gallery-slide"
+          data-view={view}
+          data-waiting={index > 0 ? '' : undefined}
+          inert={index > 0}
+        >
+          {isOnPage && label != null && (
+            <button
+              aria-description={copy.text.enlargePictureLabel}
+              aria-haspopup="dialog"
+              aria-label={label.name}
+              class="label-gallery-button"
+              data-dialog={DialogRoute.LABEL_PICTURE}
+              data-part="dialog-open"
+              data-view={view}
+              type="button"
+            ></button>
+          )}
+          <div class="label-gallery-photo" data-part="gallery-photo">
+            <div class="label-gallery-zoom" data-part="gallery-zoom">
+              {use != null && (
+                <LabelUsePhoto
+                  pins={mark.length > 0 ? [] : marks}
+                  sizes={useSizes}
+                  use={use}
+                />
+              )}
+              {use == null && label != null && isOnPage && (
+                <SchoolLabelPicture isFirst label={label} sizes={itemSizes}>
+                  {isKit && (
+                    <PortraitSource
+                      media="(width >= 80rem)"
+                      pictureName={label.pictureName}
+                      sizes="22rem"
+                      widths={[360, 540, 720]}
+                    />
+                  )}
+                </SchoolLabelPicture>
+              )}
+              {use == null && label != null && !isOnPage && (
+                <EnlargedLabelPicture label={label} />
+              )}
+            </div>
+            {use != null && isOnPage && (mark.length === 0 || hasSizes) && (
+              <span class="label-gallery-caption" data-part="gallery-caption">
+                {mark.length > 0 ? (
+                  <LabelBadge mark={mark} />
+                ) : (
+                  <LabeledNotebookIcon />
                 )}
-              </SchoolLabelPicture>
-            )}
-            {use == null && label != null && !isOnPage && (
-              <EnlargedLabelPicture label={label} />
+                {mark.length > 0 ? name : title}
+              </span>
             )}
           </div>
-          {use != null && isOnPage && (mark.length === 0 || hasSizes) && (
-            <span class="label-gallery-caption" data-part="gallery-caption">
-              {mark.length > 0 ? (
-                <LabelBadge mark={mark} />
-              ) : (
-                <LabeledNotebookIcon />
-              )}
-              {mark.length > 0 ? name : title}
-            </span>
-          )}
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
   {arrows.map(({ step, title }) => (
     <button
@@ -271,17 +273,21 @@ const useSizes = isOnPage
     display: none;
   }
 
-  .label-gallery-track {
+  .label-gallery-surface {
     height: 100%;
-    position: relative;
     touch-action: pan-y pinch-zoom;
-    will-change: transform;
   }
 
-  .label-gallery-track:not([data-dragged]) .label-gallery-slide:active {
+  .label-gallery-surface:not([data-dragged]) .label-gallery-slide:active {
     @media (hover: none) and (prefers-reduced-motion: no-preference) {
       --label-picture-scale: 1.08;
     }
+  }
+
+  .label-gallery-track {
+    height: 100%;
+    position: relative;
+    will-change: transform;
   }
 
   .label-gallery-zoom {

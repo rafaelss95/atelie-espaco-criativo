@@ -121,8 +121,8 @@ for (const viewport of [desktopViewport, phoneViewport, sidewaysPhoneViewport]) 
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto(KIT_PATH);
     await expectSteadyLoading(page, async () => {
+      await page.goto(KIT_PATH, { waitUntil: 'domcontentloaded' });
       await openPhoto(page);
     });
   });

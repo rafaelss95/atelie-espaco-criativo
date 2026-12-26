@@ -25,11 +25,12 @@ export class LabelGallery {
   #offset = 0;
   readonly #onShow: (view: string) => void;
   readonly #slides: ReadonlyArray<GallerySlide>;
+  readonly #surface: HTMLElement;
   readonly #texts: ReadonlyArray<HTMLElement>;
   readonly #track: HTMLElement;
   readonly #wheel = new WheelPush();
 
-  constructor(root: HTMLElement, { frame, onShow, track }: GalleryParts) {
+  constructor(root: HTMLElement, { frame, onShow, surface, track }: GalleryParts) {
     this.#arrows = findParts('gallery-arrow', HTMLButtonElement, frame);
     this.#choices = findParts('gallery-choice', HTMLButtonElement, root);
     this.#count = findPart('gallery-count', HTMLElement, frame);
@@ -39,19 +40,19 @@ export class LabelGallery {
       element,
       picture: element.querySelector('img'),
     }));
+    this.#surface = surface;
     this.#texts = findParts('gallery-text', HTMLElement, root);
     this.#track = track;
   }
 
   coast(speed: number): void {
-    const direction = Math.sign(speed);
     const moved = this.#offset - (this.#heldOffset ?? this.#offset);
+    const isFlick = Math.abs(speed) >= FLICK_IN_PIXELS_PER_MILLISECOND;
+    const isPassing = isFlick
+      ? Math.sign(moved) === Math.sign(speed)
+      : Math.abs(moved) >= HALF_RATIO;
     this.#heldOffset = null;
-    if (Math.abs(speed) >= FLICK_IN_PIXELS_PER_MILLISECOND) {
-      this.#move(Math.sign(moved) === direction ? direction : 0, speed);
-    } else {
-      this.#move(moved === 0 ? 0 : Math.round(this.#offset));
-    }
+    this.#move(isPassing ? Math.sign(moved) : 0, speed);
   }
 
   pass(direction: number): void {
@@ -105,7 +106,7 @@ export class LabelGallery {
       pin.addEventListener('click', approach, { signal });
     }
     this.#startPictures(signal);
-    startDrag(this.#track, this, signal);
+    startDrag(this.#surface, this, signal);
   }
 
   stop(): void {
@@ -279,6 +280,11 @@ function shiftedBy(share: number): string {
   return `translateX(${String(share * PERCENT)}%)`;
 }
 
-type GalleryParts = { frame: HTMLElement; onShow: (view: string) => void; track: HTMLElement };
+type GalleryParts = {
+  frame: HTMLElement;
+  onShow: (view: string) => void;
+  surface: HTMLElement;
+  track: HTMLElement;
+};
 
 type GallerySlide = { element: HTMLElement; picture: HTMLImageElement | null };
