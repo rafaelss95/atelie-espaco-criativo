@@ -56,7 +56,15 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       </div>
     )}
     <div class="school-label-form-data">
-      <p class="school-label-form-hint">{copy.text.schoolLabelThemeHint}</p>
+      <p class="school-label-form-hint">
+        {copy.text.schoolLabelThemeHint}{' '}
+        <span class="school-label-form-beside">
+          {copy.text.labelPhotoNamesBeside}
+        </span>
+        <span class="school-label-form-above">
+          {copy.text.labelPhotoNamesAbove}
+        </span>
+      </p>
       <div class="school-label-form-names">
         <div class="school-label-form-name">
           <TextField label={copy.text.childNameLabel}>
@@ -165,6 +173,18 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       --card-room: var(--space-16);
       border-top: var(--line-thin);
       grid-area: form;
+    }
+  }
+
+  .school-label-form-above {
+    @media (--screen-from-60) {
+      display: none;
+    }
+  }
+
+  .school-label-form-beside {
+    @media (--screen-up-to-60) {
+      display: none;
     }
   }
 
