@@ -1,9 +1,11 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { labelPhotoCount } from '#source/copy';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import {
   choicesOf,
   expectPhoto,
+  kitViews,
   openPhoto,
   pageGallery,
 } from '#tests/browser/helpers/label-gallery';
@@ -12,8 +14,10 @@ import { desktopViewport } from '#tests/browser/helpers/viewports';
 
 const DIALOG_PATH = '/catalogo/kit-basico?foto';
 const KIT_PATH = '/catalogo/kit-basico';
+const MEDIUM_COUNT = labelPhotoCount(kitViews.indexOf('medias'), kitViews.length);
 const PAUSE_IN_MILLISECONDS = 1000;
 const SCROLL_IN_PIXELS = 100;
+const SMALL_COUNT = labelPhotoCount(kitViews.indexOf('pequenas'), kitViews.length);
 
 test.use({ viewport: desktopViewport });
 
@@ -26,11 +30,13 @@ test('a mouse on a thumbnail of the page shows its photo until the mouse leaves 
   await expectPhoto(gallery, 'pequenas');
   await sizeOf(gallery, 'M').hover();
   await expectPhoto(gallery, 'medias');
+  await expect(gallery.locator('[data-part="gallery-count"]')).toHaveText(MEDIUM_COUNT);
   await sizeOf(gallery, 'G').hover();
   await expectPhoto(gallery, 'grandes');
   await expect(sizeOf(gallery, 'P')).toHaveAttribute('aria-current', 'true');
   await page.getByRole('heading', { level: 1 }).hover();
   await expectPhoto(gallery, 'pequenas');
+  await expect(gallery.locator('[data-part="gallery-count"]')).toHaveText(SMALL_COUNT);
 });
 
 test('a click on the thumbnail under the mouse keeps its photo @mouse', async ({ page }) => {

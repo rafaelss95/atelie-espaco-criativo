@@ -82,7 +82,7 @@ test('the photo stays the same when the screen changes its shape @safari', async
   }
 });
 
-test('a phone counts the photos in their corner @touch', async ({ page }) => {
+test('the page counts the photos in their corner', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = pageGallery(page);
   const count = gallery.locator('[data-part="gallery-count"]');
