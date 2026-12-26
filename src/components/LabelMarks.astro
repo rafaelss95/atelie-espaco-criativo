@@ -5,7 +5,7 @@ type Props = { marks: ReadonlyArray<string> };
 
 const { marks } = Astro.props;
 ---
-<span class="label-marks">
+<span aria-hidden="true" class="label-marks">
   <span class="label-marks-triangle">
     {marks.map((mark) => (
       <span class="label-marks-item">

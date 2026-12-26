@@ -75,9 +75,11 @@ test('the desk reads in the order of its sizes', async ({ page }) => {
   await page.goto(KIT_PATH);
   const desk = await openDesk(page);
   const sizes = desk.locator('[data-part="label-desk-size"]');
-  await expect(sizes).toHaveText(
-    [copy.text.labelDeskWhole, ...marks].map((words) => new RegExp(`^\\s*${words}`, 'u')),
-  );
+  const names = [copy.text.labelDeskWhole, ...marks];
+  await expect(sizes).toHaveCount(names.length);
+  for (const [index, name] of names.entries()) {
+    await expect(sizes.nth(index)).toHaveAccessibleName(new RegExp(`^${name}`, 'u'));
+  }
   await expect(sizes.first()).toHaveAttribute('aria-pressed', 'true');
   const pins = desk.locator('[data-part="label-desk-pin"]');
   const [small, medium, large] = await Promise.all(
