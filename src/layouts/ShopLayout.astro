@@ -6,6 +6,7 @@ import Footer from '#components/Footer.astro';
 import Header from '#components/Header.astro';
 import PageTooltip from '#components/PageTooltip.astro';
 import ToTopButton from '#components/ToTopButton.astro';
+import { HISTORY_STEP_SCRIPT } from '#scripts/history-step';
 import { FIRST_PAINT_SCRIPT } from '#scripts/storage';
 import { copy } from '#source/copy';
 import {
@@ -68,6 +69,7 @@ const hasCookieNotice = needsCookieNotice(describedMetrics(process.env));
       type="application/ld+json"
     ></script>
     <script is:inline set:html={FIRST_PAINT_SCRIPT}></script>
+    <script is:inline set:html={HISTORY_STEP_SCRIPT}></script>
   </head>
   <body>
     <a class="skip-link" href="#content">

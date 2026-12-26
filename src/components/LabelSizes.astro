@@ -5,7 +5,7 @@ import LabelMark from '#components/LabelMark.astro';
 import LabelSupplies from '#components/LabelSupplies.astro';
 import { copy, labelSizeTitle } from '#source/copy';
 import { labelSizes } from '#source/label-sizes';
-import { LABEL_USES_OVERLAY_ID } from '#source/overlay';
+import { OverlayRoute } from '#source/overlay';
 
 const stickerSizeByName = {
   large: 'min(46vw, 17.25rem)',
@@ -16,16 +16,17 @@ const stickerSizeByName = {
 <div class="label-sizes">
   <div class="label-sizes-layout">
     <div class="label-sizes-pile" data-part="label-size-pile">
-      {labelSizes.map(({ mark, measure, name, picture }) => (
+      {labelSizes.map(({ mark, measure, name, picture, view }) => (
         <button
           aria-description={labelSizeTitle(mark, measure)}
           aria-haspopup="dialog"
           aria-label={copy.text.labelUsesLink}
           class="label-sizes-sticker lift"
           data-mark={mark}
-          data-overlay={LABEL_USES_OVERLAY_ID}
+          data-overlay={OverlayRoute.LABEL_USES}
           data-part="overlay-open"
           data-tooltip={copy.text.labelUsesLink}
+          data-view={view}
           type="button"
         >
           <span aria-hidden="true" class="label-sizes-paper">

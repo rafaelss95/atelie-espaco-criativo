@@ -2,7 +2,7 @@
 import LabeledNotebookIcon from '#components/LabeledNotebookIcon.astro';
 import LabelUsesOverlay from '#components/LabelUsesOverlay.astro';
 import { copy } from '#source/copy';
-import { LABEL_USES_OVERLAY_ID } from '#source/overlay';
+import { OverlayRoute, WHOLE_DESK_VIEW } from '#source/overlay';
 import type { SchoolLabelCategory } from '#source/school-label-category';
 
 type Props = { category: SchoolLabelCategory };
@@ -13,8 +13,9 @@ const { category } = Astro.props;
   <button
     aria-haspopup="dialog"
     class="show-label-uses-button"
-    data-overlay={LABEL_USES_OVERLAY_ID}
+    data-overlay={OverlayRoute.LABEL_USES}
     data-part="overlay-open"
+    data-view={WHOLE_DESK_VIEW}
     type="button"
   >
     <LabeledNotebookIcon />

@@ -18,6 +18,7 @@ const FREE_ZOOM = 'free';
 export class DeskZoom {
   readonly #desk: HTMLElement;
   readonly #frame: HTMLElement;
+  readonly #nameMark: (mark: string) => void;
   #near: ReadonlyArray<SVGRectElement> = [];
   readonly #scene: HTMLElement;
   readonly #sizes: ReadonlyArray<HTMLButtonElement>;
@@ -25,9 +26,10 @@ export class DeskZoom {
   #view = wholeView;
   #width = 0;
 
-  constructor(desk: HTMLElement, { frame, scene }: DeskParts) {
+  constructor(desk: HTMLElement, { frame, nameMark, scene }: DeskParts) {
     this.#desk = desk;
     this.#frame = frame;
+    this.#nameMark = nameMark;
     this.#scene = scene;
     this.#sizes = findParts('label-desk-size', HTMLButtonElement, desk);
     this.#things = findParts('label-desk-thing', SVGRectElement, desk);
@@ -137,6 +139,7 @@ export class DeskZoom {
     for (const thing of this.#things) {
       thing.toggleAttribute('data-near', thing.dataset.thing === zoom);
     }
+    this.#nameMark(mark);
   }
 
   #place(view: DeskView): void {
@@ -160,14 +163,18 @@ export class DeskZoom {
   }
 }
 
-export function startDeskZoom(desk: HTMLElement, signal: AbortSignal): DeskZoom | null {
+export function startDeskZoom(
+  desk: HTMLElement,
+  nameMark: (mark: string) => void,
+  signal: AbortSignal,
+): DeskZoom | null {
   const frame = findPart('label-desk-frame', HTMLElement, desk);
   const scene = findPart('label-desk-scene', HTMLElement, desk);
   const picture = scene?.querySelector('img');
   if (frame == null || picture == null || scene == null) {
     return null;
   }
-  const zoom = new DeskZoom(desk, { frame, scene });
+  const zoom = new DeskZoom(desk, { frame, nameMark, scene });
   for (const place of [
     findParts('label-desk-pin', HTMLElement, desk),
     findParts('label-desk-size', HTMLElement, desk),
@@ -198,4 +205,4 @@ export function startDeskZoom(desk: HTMLElement, signal: AbortSignal): DeskZoom 
   return zoom;
 }
 
-type DeskParts = { frame: HTMLElement; scene: HTMLElement };
+type DeskParts = { frame: HTMLElement; nameMark: (mark: string) => void; scene: HTMLElement };

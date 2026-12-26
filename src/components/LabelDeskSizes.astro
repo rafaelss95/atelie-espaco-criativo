@@ -15,12 +15,13 @@ const { hasSizes, views } = Astro.props;
   data-sizes={hasSizes ? '' : undefined}
   role="group"
 >
-  {views.map(({ mark, name, things }) => (
+  {views.map(({ mark, name, things, view }) => (
     <button
       aria-pressed={mark.length === 0 ? 'true' : 'false'}
       class="label-desk-sizes-button"
       data-mark={mark}
       data-part="label-desk-size"
+      data-view={view}
       type="button"
     >
       {hasSizes && (

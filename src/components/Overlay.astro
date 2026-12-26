@@ -1,24 +1,25 @@
 ---
 import IconButton from '#components/IconButton.astro';
+import type { OverlayRoute } from '#source/overlay';
 import { OverlayVariant } from '#source/overlay';
 
 type Props = {
-  id: string;
   note?: string;
+  route: OverlayRoute;
   title: string;
   touchNote?: string;
   variant?: OverlayVariant;
 };
 
 const {
-  id,
   note,
+  route,
   title,
   touchNote = note,
   variant = OverlayVariant.PLAIN,
 } = Astro.props;
-const noteId = `${id}-note`;
-const titleId = `${id}-title`;
+const noteId = `${route}-note`;
+const titleId = `${route}-title`;
 ---
 <dialog
   aria-describedby={note == null ? undefined : noteId}
@@ -26,7 +27,7 @@ const titleId = `${id}-title`;
   class="overlay"
   data-part="overlay"
   data-variant={variant}
-  id={id}
+  id={route}
   tabindex="-1"
 >
   <div class="overlay-body" data-part="overlay-body">

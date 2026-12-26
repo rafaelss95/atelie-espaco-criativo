@@ -3,7 +3,7 @@ import LabelDesk from '#components/LabelDesk.astro';
 import Overlay from '#components/Overlay.astro';
 import { copy } from '#source/copy';
 import { labelDesks } from '#source/label-desks';
-import { LABEL_USES_OVERLAY_ID } from '#source/overlay';
+import { OverlayRoute } from '#source/overlay';
 import type { SchoolLabelCategory } from '#source/school-label-category';
 
 type Props = { category: SchoolLabelCategory; hasOrder?: boolean };
@@ -12,8 +12,8 @@ const { category, hasOrder = false } = Astro.props;
 ---
 <div class="label-uses-overlay">
   <Overlay
-    id={LABEL_USES_OVERLAY_ID}
     note={copy.text.labelDeskZoomHint}
+    route={OverlayRoute.LABEL_USES}
     title={copy.text.labelUsesLink}
     touchNote={copy.text.labelDeskTouchHint}
   >

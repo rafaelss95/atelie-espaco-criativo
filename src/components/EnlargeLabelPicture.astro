@@ -7,12 +7,15 @@ import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
 import WholeLabelPicture from '#components/WholeLabelPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
-import { OverlayVariant } from '#source/overlay';
+import {
+  ENLARGED_PICTURE_VIEW,
+  OverlayRoute,
+  OverlayVariant,
+} from '#source/overlay';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
 type Props = { label: SchoolLabel };
 
-const overlayId = 'label-picture';
 const { label } = Astro.props;
 ---
 <button
@@ -21,9 +24,10 @@ const { label } = Astro.props;
   aria-label={label.name}
   class="enlarge-label-picture"
   data-category={label.category}
-  data-overlay={overlayId}
+  data-overlay={OverlayRoute.LABEL_PICTURE}
   data-part="overlay-open"
   data-tooltip={copy.text.enlargePictureLabel}
+  data-view={ENLARGED_PICTURE_VIEW}
   type="button"
 >
   <SchoolLabelPicture
@@ -41,7 +45,11 @@ const { label } = Astro.props;
     )}
   </SchoolLabelPicture>
 </button>
-<Overlay id={overlayId} title={label.name} variant={OverlayVariant.PICTURE}>
+<Overlay
+  route={OverlayRoute.LABEL_PICTURE}
+  title={label.name}
+  variant={OverlayVariant.PICTURE}
+>
   <div class="enlarge-label-picture-frame" data-part="picture-frame">
     <WholeLabelPicture label={label} />
     <PictureLoading />
