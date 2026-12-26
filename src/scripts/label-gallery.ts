@@ -93,6 +93,7 @@ export class LabelGallery {
     if (this.#destination == null || this.#destination === index) {
       this.#destination = null;
       this.#settle(index);
+      this.#load();
     }
   }
 

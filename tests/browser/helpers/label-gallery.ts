@@ -56,6 +56,7 @@ export async function expectPhoto(gallery: Locator, view: string): Promise<void>
       return Math.abs(slideBox.x - frameBox.x);
     })
     .toBeLessThanOrEqual(PLACE_TOLERANCE_IN_PIXELS);
+  await expect(slide.locator('[data-part="gallery-photo"]')).toBeVisible();
 }
 
 export async function expectSteadyLoading(page: Page, open: () => Promise<void>): Promise<void> {
