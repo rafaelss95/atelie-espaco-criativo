@@ -52,7 +52,9 @@ The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the pl
 
 A touch on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the enlarged picture too. The button of the whole desk stands beside the sizes, never over the picture.
 
-The desks of every item follow one pattern. A button has a name and, below it, one more text. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. The text takes one line on a computer and two on a phone, and a low screen shows only the name.
+The desks of every item follow one pattern. A button has a name and, below it, one more text. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. A low screen shows only the name.
+
+Each button starts with a ball, and the same ball stands on its things in the picture. `LabelMark` draws the letter of a size or the icon of a thing. The ball covers no label.
 
 Two fingers count for the desk when one is on the picture or when the picture is between them, because a thumb often rests on a button. When they close, the picture ends in its place before they leave the screen, and the button of the whole desk stays chosen.
 

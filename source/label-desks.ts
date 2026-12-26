@@ -9,7 +9,6 @@ import { WHOLE_DESK_VIEW } from '#source/overlay';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
 const keychainDesk: LabelDesk = {
-  hasSizes: false,
   labels: keychainPlaces,
   picture: keychainPicture,
   pictureAlt: copy.text.labelDeskKeychainPicture,
@@ -35,7 +34,6 @@ const keychainDesk: LabelDesk = {
   ],
 };
 const schoolDesk: LabelDesk = {
-  hasSizes: true,
   labels: schoolLabelPlaces,
   picture: schoolPicture,
   pictureAlt: copy.text.labelDeskPicture,
@@ -50,7 +48,6 @@ const schoolDesk: LabelDesk = {
   ],
 };
 const stickerDesk: LabelDesk = {
-  hasSizes: false,
   labels: stickerPlaces,
   picture: stickerPicture,
   pictureAlt: copy.text.labelDeskStickerPicture,
@@ -94,7 +91,6 @@ type DeskLabel = {
 type DeskReach = { height: number; width: number };
 
 export type LabelDesk = {
-  hasSizes: boolean;
   labels: ReadonlyArray<DeskLabel>;
   picture: ImageMetadata;
   pictureAlt: string;
