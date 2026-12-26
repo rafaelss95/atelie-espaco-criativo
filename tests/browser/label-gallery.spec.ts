@@ -189,6 +189,18 @@ test('the name of a thumbnail stays below it and away from the line of the photo
   expect(top).toBeGreaterThanOrEqual(thumbnail.y + thumbnail.height);
 });
 
+test('a finger on a button of the photos shows no tooltip @touch @safari', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const tooltip = page.locator('[data-part="tooltip"]');
+  await choicesOf(pageGallery(page)).nth(1).tap();
+  await expectPhoto(pageGallery(page), 'mesa');
+  await expect(tooltip).toBeEmpty();
+  const enlarged = await openPhoto(page);
+  await page.getByRole('button', { name: copy.text.closeButton }).tap();
+  await expect(enlarged).toBeHidden();
+  await expect(tooltip).toBeEmpty();
+});
+
 for (const { captions, path } of [
   { captions: 1, path: '/catalogo/adesivo-de-vinil' },
   { captions: 1, path: '/catalogo/chaveiro' },

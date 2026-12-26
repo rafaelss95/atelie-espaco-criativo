@@ -90,7 +90,7 @@ Image file names do not contain `atelie`. The share image is `back-to-school-sha
 
 Keep the theme and the page scripts working across route navigation. Avoid a theme flash.
 
-Controls that expose a tooltip use `pointer-events: none` on the tooltip layer. Keep the hover target under the pointer while the tooltip is visible.
+Controls that expose a tooltip use `pointer-events: none` on the tooltip layer. Keep the hover target under the pointer while the tooltip is visible. A tooltip answers to the mouse and never to a finger, because a touch would only make it blink.
 
 A button that places an order shines when it reaches the screen, on the home page and at the end of the order of an item. The bar at the foot of a phone and the other buttons shine only under the mouse. Nothing shines with reduced motion.
 

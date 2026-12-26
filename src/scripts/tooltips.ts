@@ -29,8 +29,8 @@ class Tooltip {
     }
   }
 
-  enter({ relatedTarget, target }: PointerEvent): void {
-    const host = tooltipHost(target);
+  enter({ pointerType, relatedTarget, target }: PointerEvent): void {
+    const host = pointerType === 'mouse' ? tooltipHost(target) : null;
     if (host != null && host !== tooltipHost(relatedTarget)) {
       this.#show(host);
     }
