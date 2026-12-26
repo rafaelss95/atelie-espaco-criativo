@@ -98,22 +98,28 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
     --label-badge-size: min(9cqw, 2.5rem);
     pointer-events: auto;
     position: absolute;
+    transform-origin: 50% 100%;
     translate: -50% -100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: calc(1 / var(--photo-zoom, 1));
+      transition: scale var(--duration-350) ease;
+    }
   }
 
   .label-use-photo-pin[data-mark='G'] {
     left: 49.1%;
-    top: 56.8%;
+    top: 55.6%;
   }
 
   .label-use-photo-pin[data-mark='M'] {
     left: 49%;
-    top: 28.4%;
+    top: 32.3%;
   }
 
   .label-use-photo-pin[data-mark='P'] {
     left: 24.2%;
-    top: 25.5%;
+    top: 30%;
   }
 
   .label-use-photo-pin[data-mark='backpack'] {
@@ -152,7 +158,7 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
       100cqw,
       100cqh * (var(--photo-ratio)),
       min(
-        100cqw / var(--things-width),
+        86cqw / var(--things-width),
         var(--photo-room) * (var(--photo-ratio)) / var(--things-height)
       )
     );
@@ -233,8 +239,8 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
   }
 
   .label-use-photo[data-photo='school-desk'] {
-    --photo-ratio: 1800 / 1964;
-    --things-height: 0.78;
+    --photo-ratio: 1800 / 2400;
+    --things-height: 0.639;
     --things-width: 0.818;
   }
 

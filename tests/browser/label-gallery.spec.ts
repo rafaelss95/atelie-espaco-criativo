@@ -24,15 +24,19 @@ import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
   desktopViewport,
   laptopViewport,
+  largeDesktopViewport,
   narrowPhoneViewport,
   phoneViewport,
+  sidewaysPhoneViewport,
   sizeName,
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
+const HALF = 0.5;
 const KIT_PATH = '/catalogo/kit-basico';
 const LAST_KIT_VIEW = 'grandes';
 const SHEET_PATH = '/catalogo/cartela-avulsa';
+const SIDE_SHARE = 0.05;
 const TARGET_SIZE_IN_PIXELS = 44;
 
 for (const { path, views } of galleryItems) {
@@ -68,6 +72,20 @@ for (const { path, views } of galleryItems) {
     });
   }
 }
+
+test('the photo stays the same when the screen changes its shape @safari', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  for (const [index, view] of kitViews.entries()) {
+    await choicesOf(gallery).nth(index).click();
+    await expectPhoto(gallery, view);
+    for (const viewport of [sidewaysPhoneViewport, desktopViewport, phoneViewport]) {
+      await page.setViewportSize(viewport);
+      await settlePage(page);
+      await expectPhoto(gallery, view);
+    }
+  }
+});
 
 test('a phone counts the photos in their corner @touch', async ({ page }) => {
   await page.goto(KIT_PATH);
@@ -232,6 +250,22 @@ for (const viewport of [...galleryViewports, laptopViewport, tabletViewport]) {
   });
 }
 
+for (const viewport of [desktopViewport, largeDesktopViewport, phoneViewport]) {
+  test(`every thing keeps away from the sides of its photo at ${String(viewport.width)} pixels @no-tablet`, async ({
+    page,
+  }) => {
+    for (const { path, views } of galleryItems) {
+      const gallery = await openGalleryWithoutMotion(page, path, viewport);
+      await visitPhotos(gallery, views, async () => {
+        const scenes = shownSlide(gallery).locator('[data-part="label-use-scene"]');
+        for (const share of await scenes.evaluateAll(sideShares, HALF)) {
+          expect(share).toBeGreaterThanOrEqual(SIDE_SHARE);
+        }
+      });
+    }
+  });
+}
+
 for (const viewport of [desktopViewport, narrowPhoneViewport, phoneViewport, tabletViewport]) {
   test(`every photo has the note in its corner and keeps the page still at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
@@ -292,4 +326,13 @@ function hasRoomAround({ clientWidth, scrollLeft, scrollWidth }: Element): boole
 
 function scrollOnePhoto(track: Element, distance: number): void {
   track.scrollBy({ left: track.clientWidth * distance });
+}
+
+function sideShares(scenes: ReadonlyArray<Element>, half: number): ReadonlyArray<number> {
+  return scenes.map((scene) => {
+    const frame = scene.closest('[data-part="gallery-frame"]')?.getBoundingClientRect();
+    const share = Number(getComputedStyle(scene).getPropertyValue('--things-width'));
+    const { width } = scene.getBoundingClientRect();
+    return frame == null ? 0 : (1 - (width * share) / frame.width) * half;
+  });
 }

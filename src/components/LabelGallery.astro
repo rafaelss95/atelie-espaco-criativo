@@ -68,28 +68,30 @@ const useSizes = isOnPage
           ></button>
         )}
         <div class="label-gallery-photo" data-part="gallery-photo">
-          {use != null && (
-            <LabelUsePhoto
-              pins={mark.length > 0 ? [] : marks}
-              sizes={useSizes}
-              use={use}
-            />
-          )}
-          {use == null && label != null && isOnPage && (
-            <SchoolLabelPicture isFirst label={label} sizes={itemSizes}>
-              {isKit && (
-                <PortraitSource
-                  media="(width >= 80rem)"
-                  pictureName={label.pictureName}
-                  sizes="22rem"
-                  widths={[360, 540, 720]}
-                />
-              )}
-            </SchoolLabelPicture>
-          )}
-          {use == null && label != null && !isOnPage && (
-            <EnlargedLabelPicture label={label} />
-          )}
+          <div class="label-gallery-zoom" data-part="gallery-zoom">
+            {use != null && (
+              <LabelUsePhoto
+                pins={mark.length > 0 ? [] : marks}
+                sizes={useSizes}
+                use={use}
+              />
+            )}
+            {use == null && label != null && isOnPage && (
+              <SchoolLabelPicture isFirst label={label} sizes={itemSizes}>
+                {isKit && (
+                  <PortraitSource
+                    media="(width >= 80rem)"
+                    pictureName={label.pictureName}
+                    sizes="22rem"
+                    widths={[360, 540, 720]}
+                  />
+                )}
+              </SchoolLabelPicture>
+            )}
+            {use == null && label != null && !isOnPage && (
+              <EnlargedLabelPicture label={label} />
+            )}
+          </div>
           {use != null && isOnPage && (
             <span class="label-gallery-caption" data-part="gallery-caption">
               {mark.length > 0 ? (
@@ -235,6 +237,7 @@ const useSizes = isOnPage
   .label-gallery-slide {
     flex: 0 0 100%;
     min-width: 0;
+    overflow: clip;
     position: relative;
     scroll-snap-align: start;
     scroll-snap-stop: always;
@@ -262,12 +265,6 @@ const useSizes = isOnPage
     position: absolute;
   }
 
-  .label-gallery-slide:hover {
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      --label-picture-scale: 1.08;
-    }
-  }
-
   .label-gallery-slide[data-loading] .label-gallery-photo {
     visibility: hidden;
   }
@@ -288,6 +285,18 @@ const useSizes = isOnPage
 
   .label-gallery-track:focus-visible {
     outline-offset: -0.25rem;
+  }
+
+  .label-gallery-zoom {
+    height: 100%;
+    position: relative;
+    transform-origin: calc(var(--zoom-left, 0.5) * 100%)
+      calc(var(--zoom-top, 0.5) * 100%);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: var(--photo-zoom, 1);
+      transition: scale var(--duration-350) ease;
+    }
   }
 
   .label-gallery[data-place='page'] {

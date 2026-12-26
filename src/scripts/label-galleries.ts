@@ -2,6 +2,7 @@ import type { Page } from '#scripts/state';
 import { currentDialog, nameDialogView } from '#scripts/dialog-history';
 import { findPart, findParts } from '#scripts/elements';
 import { LabelGallery } from '#scripts/label-gallery';
+import { startPhotoZoom } from '#scripts/photo-zoom';
 import { DIALOG_OPENING_EVENT } from '#source/dialog';
 
 const stepByKey = new Map([
@@ -65,6 +66,7 @@ function startGallery(
   }
   const gallery = new LabelGallery(root, { frame, onShow, track });
   gallery.start(signal);
+  startPhotoZoom(track, signal);
   const observer = new ResizeObserver(() => {
     gallery.place();
   });

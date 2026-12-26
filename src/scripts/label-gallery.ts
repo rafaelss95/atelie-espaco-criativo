@@ -1,8 +1,8 @@
 import { findPart, findParts, prefersReducedMotion } from '#scripts/elements';
+import { watchScrollRest } from '#scripts/scroll-rest';
 import { labelPhotoCount } from '#source/copy';
 
 const HALF_RATIO = 0.5;
-const REST_DELAY_IN_MILLISECONDS = 120;
 const REST_TOLERANCE_IN_PIXELS = 1;
 
 export class LabelGallery {
@@ -14,12 +14,11 @@ export class LabelGallery {
   #first = 0;
   readonly #frame: HTMLElement;
   #hasPassed = false;
-  #isHeld = false;
   readonly #onShow: (view: string) => void;
-  #restTimer?: ReturnType<typeof setTimeout>;
   readonly #slides: ReadonlyArray<GallerySlide>;
   readonly #texts: ReadonlyArray<HTMLElement>;
   readonly #track: HTMLElement;
+  #width = 0;
 
   constructor(root: HTMLElement, { frame, onShow, track }: GalleryParts) {
     this.#arrows = findParts('gallery-arrow', HTMLButtonElement, frame);
@@ -40,7 +39,8 @@ export class LabelGallery {
   }
 
   place(): void {
-    if (this.#track.clientWidth > 0) {
+    this.#width = this.#track.clientWidth;
+    if (this.#width > 0) {
       this.#center();
       this.#scroll('instant');
       this.#load();
@@ -64,14 +64,12 @@ export class LabelGallery {
     const hold = (): void => {
       this.#destination = null;
     };
-    const touch = ({ touches }: TouchEvent): void => {
-      this.#isHeld = touches.length > 0;
-      this.#waitForRest();
+    const rest = (): void => {
+      if (this.#track.clientWidth === this.#width && this.#isAtRest()) {
+        this.#center();
+      }
     };
     this.#track.addEventListener('scroll', follow, { passive: true, signal });
-    for (const name of ['touchcancel', 'touchend', 'touchstart'] as const) {
-      this.#track.addEventListener(name, touch, { passive: true, signal });
-    }
     for (const name of ['pointerdown', 'touchstart', 'wheel']) {
       this.#track.addEventListener(name, hold, { passive: true, signal });
     }
@@ -94,6 +92,7 @@ export class LabelGallery {
       pin.addEventListener('click', approach, { signal });
     }
     this.#startPictures(signal);
+    watchScrollRest(this.#track, rest, signal);
   }
 
   step(distance: number): void {
@@ -125,10 +124,9 @@ export class LabelGallery {
 
   #follow(): void {
     const { clientWidth, scrollLeft } = this.#track;
-    if (clientWidth === 0) {
+    if (clientWidth === 0 || clientWidth !== this.#width) {
       return;
     }
-    this.#waitForRest();
     const index = this.#around(Math.round(scrollLeft / clientWidth) + this.#first);
     if (this.#destination == null || this.#destination === index) {
       this.#destination = null;
@@ -144,7 +142,7 @@ export class LabelGallery {
 
   #load(): void {
     const slide = this.#slides[this.#current];
-    const isLoading = slide?.picture?.complete === false;
+    const isLoading = slide != null && Object.hasOwn(slide.element.dataset, 'loading');
     this.#frame.toggleAttribute('data-loading', isLoading);
     findPart('picture-loading', HTMLElement, this.#frame)?.toggleAttribute(
       'data-running',
@@ -209,15 +207,6 @@ export class LabelGallery {
       picture.addEventListener('error', arrive, { signal });
       picture.addEventListener('load', arrive, { signal });
     }
-  }
-
-  #waitForRest(): void {
-    clearTimeout(this.#restTimer);
-    this.#restTimer = setTimeout(() => {
-      if (!this.#isHeld && this.#isAtRest()) {
-        this.#center();
-      }
-    }, REST_DELAY_IN_MILLISECONDS);
   }
 
   #wanted(isLoading: boolean): ReadonlyArray<GallerySlide> {
