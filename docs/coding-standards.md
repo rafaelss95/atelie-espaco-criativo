@@ -64,7 +64,7 @@ Every photo of a use has wood to spare around its things, because its frame chan
 
 A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order brings the photo of that size to the page.
 
-A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the photo stays when the mouse leaves. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
+A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the chosen photo comes back when the mouse leaves. Only a click chooses. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
 
 On a wide screen, where the fields stand beside the photo, the first letter of the name or of the class passes the photo of the item to the desk, which shows the words. It happens once, and a photo that the visitor chose stays. On a narrower screen the photo is out of sight, so it stays too.
 
@@ -126,7 +126,7 @@ On a wide screen the top of the home page fits the first screen, down to the pro
 
 The picture and the order of an item share one card on every screen, with a line between them. Only that card has an outline, corners, and a background, and neither part moves under the mouse. The extra covers the lines around it, and the order button runs to the edges of the card, so nothing shows between them.
 
-The thumbnails stand right below the photo of every item and its line, in the middle, on every screen. The arrows are in the middle of the height of the photo on a wide screen. On a narrower one they go down, where they cover no name. The titles of the choices have no link beside them. On a wide screen, where the thumbnails are the foot of the card, their row has the height of the order button beside it.
+The thumbnails stand right below the photo of every item and its line, in the middle, on every screen. The arrows are in the middle of the height of the photo on a wide screen. On a narrower one they go down, where they cover no name. The titles of the choices have no link beside them. On a wide screen, where the thumbnails are the foot of the card, their row has the height of the order button beside it, and the photo ends at the line above the total.
 
 On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
 

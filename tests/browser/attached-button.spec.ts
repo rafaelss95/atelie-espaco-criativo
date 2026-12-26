@@ -15,6 +15,7 @@ const BORDER_IN_PIXELS = 2.5;
 const EXTRA = '[data-part="student-checkbox"]';
 const FORM = '[data-part="label-form"]';
 const ORDER = '[data-part="label-order-link"]';
+const PHOTO = '[data-part="label-contents"] [data-part="label-photos"]';
 const ROOM_IN_PIXELS = 12;
 const TOTAL = '[data-part="order-total"]';
 const THUMBNAILS = '[data-part="label-contents"] [data-part="gallery-thumbnails"]';
@@ -74,17 +75,20 @@ test('the labels above the total keep the same room from its line and from the e
 
 for (const { items, viewport } of [
   { items: ['adesivo-de-vinil', 'chaveiro'], viewport: laptopViewport },
-  { items: ['adesivo-de-vinil', 'chaveiro', 'kit-basico'], viewport: desktopViewport },
+  { items: ['adesivo-de-vinil', ...slugs], viewport: desktopViewport },
 ]) {
-  test(`the thumbnails at the foot of the card are as tall as the order button at ${String(viewport.width)} pixels @no-tablet`, async ({
+  test(`the thumbnails at the foot of the card are as tall as the order button, below one line at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     for (const slug of items) {
       await page.goto(`/catalogo/${slug}`);
       const order = await boxOf(page.locator(ORDER));
+      const photo = await boxOf(page.locator(PHOTO));
       const row = await boxOf(page.locator(THUMBNAILS));
       const thumbnail = await boxOf(page.locator(THUMBNAILS).getByRole('button').first());
+      const total = await boxOf(page.locator(TOTAL));
+      expect(photo.y + photo.height, slug).toBeCloseTo(total.y, 1);
       expect(row.y, slug).toBeCloseTo(order.y, 1);
       expect(row.height, slug).toBeCloseTo(order.height, 1);
       expect(centerOf(thumbnail).top, slug).toBeCloseTo(centerOf(order).top, 1);

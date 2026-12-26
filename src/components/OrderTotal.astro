@@ -39,12 +39,13 @@ const { amount, originalAmount } = Astro.props;
       --total-areas,
       'name final' auto 'note final' auto / minmax(0, 1fr) auto
     );
+    min-height: var(--total-height, auto);
 
     @media (--large-screen) {
       --total-alignment: baseline;
       --total-areas: 'name note former final' auto / auto minmax(0, 1fr) auto
         auto;
-      padding: var(--space-6) var(--card-room);
+      padding: 0 var(--card-room);
     }
 
     @media (--screen-60-to-80) {

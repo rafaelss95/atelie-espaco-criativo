@@ -25,6 +25,7 @@ export class LabelGallery {
   #heldOffset: number | null = null;
   #offset = 0;
   readonly #onShow: (view: string) => void;
+  #peekedFrom: number | null = null;
   readonly #slides: ReadonlyArray<GallerySlide>;
   readonly #surface: HTMLElement;
   readonly #texts: ReadonlyArray<ReadonlyArray<HTMLElement>>;
@@ -60,8 +61,16 @@ export class LabelGallery {
   }
 
   pass(direction: number): void {
-    this.#stopGlide();
-    this.#move(direction);
+    if (this.#peekedFrom == null) {
+      this.#turn(direction);
+    } else {
+      this.#choose(this.#around(this.#peekedFrom + direction));
+    }
+  }
+
+  peek(index: number): void {
+    this.#peekedFrom ??= this.#current;
+    this.#turnTo(index);
   }
 
   shift(distance: number, time: number): void {
@@ -78,29 +87,28 @@ export class LabelGallery {
   }
 
   showMark(mark: string): void {
-    this.#show(this.#slides.findIndex(({ element }) => element.dataset.mark === mark));
+    this.#choose(this.#slides.findIndex(({ element }) => element.dataset.mark === mark));
   }
 
   showView(view: string): void {
     const index = this.#slides.findIndex(({ element }) => element.dataset.view === view);
     this.#stopGlide();
+    this.#peekedFrom = null;
     this.#settle(Math.max(0, index));
+    this.#write();
     this.#offset = 0;
     this.#place();
     this.#load();
   }
 
   start(signal: AbortSignal): void {
-    const show = (index: number): void => {
-      this.#show(index);
-    };
     for (const [index, choice] of this.#choices.entries()) {
       const choose = (): void => {
-        show(index);
+        this.#choose(index);
       };
       choice.addEventListener('click', choose, { signal });
     }
-    startPhotoPeek(this.#choices, show, signal);
+    startPhotoPeek(this.#choices, this, signal);
     for (const arrow of this.#arrows) {
       const pass = (): void => {
         this.pass(arrow.dataset.step === '1' ? 1 : -1);
@@ -119,7 +127,17 @@ export class LabelGallery {
 
   stop(): void {
     this.#stopGlide();
+    if (this.#peekedFrom != null) {
+      this.#choose(this.#current);
+    }
     this.#heldOffset = this.#offset;
+  }
+
+  stopPeek(): void {
+    if (this.#peekedFrom != null) {
+      this.#turnTo(this.#peekedFrom);
+      this.#peekedFrom = null;
+    }
   }
 
   get isCoasting(): boolean {
@@ -127,12 +145,26 @@ export class LabelGallery {
   }
 
   get view(): string {
-    return this.#slides[this.#current]?.element.dataset.view ?? '';
+    return this.#slides[this.#chosen]?.element.dataset.view ?? '';
+  }
+
+  get #chosen(): number {
+    return this.#peekedFrom ?? this.#current;
   }
 
   #around(index: number): number {
     const { length } = this.#slides;
     return ((index % length) + length) % length;
+  }
+
+  #choose(index: number): void {
+    if (this.#slides[index] == null) {
+      return;
+    }
+    this.#peekedFrom = null;
+    this.#turnTo(index);
+    this.#write();
+    this.#onShow(this.view);
   }
 
   #glideFrom(offset: number, speed: number): void {
@@ -218,16 +250,6 @@ export class LabelGallery {
     this.#onShow(this.view);
   }
 
-  #show(index: number): void {
-    if (this.#slides[index] == null || index === this.#current) {
-      return;
-    }
-    const { length } = this.#slides;
-    const forward = this.#around(index - this.#current);
-    this.#hasPassed = true;
-    this.pass(forward > length * HALF_RATIO ? forward - length : forward);
-  }
-
   #startPictures(signal: AbortSignal): void {
     for (const { element, picture } of this.#slides) {
       if (picture == null) {
@@ -258,6 +280,19 @@ export class LabelGallery {
     glide.cancel();
   }
 
+  #turn(distance: number): void {
+    this.#stopGlide();
+    this.#move(distance);
+  }
+
+  #turnTo(index: number): void {
+    if (index !== this.#current) {
+      const { length } = this.#slides;
+      const forward = this.#around(index - this.#current);
+      this.#turn(forward > length * HALF_RATIO ? forward - length : forward);
+    }
+  }
+
   #wanted(isLoading: boolean): ReadonlyArray<GallerySlide> {
     if (isLoading) {
       return this.#slides.slice(this.#current, this.#current + 1);
@@ -269,7 +304,7 @@ export class LabelGallery {
   #write(): void {
     const { length } = this.#slides;
     for (const [index, choice] of this.#choices.entries()) {
-      if (index === this.#current) {
+      if (index === this.#chosen) {
         choice.setAttribute('aria-current', 'true');
       } else {
         choice.removeAttribute('aria-current');

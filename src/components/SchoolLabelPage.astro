@@ -147,6 +147,7 @@ const photos = itemPhotos(label);
       --form-area: form;
       --summary-area: summary;
       --thumbnails-height: 3.75rem;
+      --total-height: 2.4375rem;
       grid-template:
         'summary summary' auto
         'contents form' 1fr / minmax(0, 31fr) minmax(0, 69fr);
@@ -172,6 +173,7 @@ const photos = itemPhotos(label);
   .school-label-page-layout:not([data-split]) {
     @media (--screen-60-to-80) {
       --thumbnails-height: 3.75rem;
+      --total-height: 3.25rem;
     }
   }
 
