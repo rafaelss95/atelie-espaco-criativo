@@ -5,7 +5,6 @@ import schoolPicture from '#assets/label-desk.webp';
 import { copy } from '#source/copy';
 import { keychainPlaces, schoolLabelPlaces, stickerPlaces } from '#source/desk-labels';
 import { labelSizes } from '#source/label-sizes';
-import { WHOLE_DESK_VIEW } from '#source/overlay';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
 const keychainDesk: LabelDesk = {
@@ -13,12 +12,7 @@ const keychainDesk: LabelDesk = {
   picture: keychainPicture,
   pictureAlt: copy.text.labelDeskKeychainPicture,
   views: [
-    {
-      mark: '',
-      name: copy.text.labelDeskWhole,
-      things: copy.text.labelDeskWholeThings,
-      view: WHOLE_DESK_VIEW,
-    },
+    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThings, view: '' },
     {
       mark: 'backpack',
       name: copy.text.labelDeskBackpacks,
@@ -48,7 +42,7 @@ const schoolDesk: LabelDesk = {
       mark: '',
       name: copy.text.labelDeskWhole,
       things: copy.text.labelDeskWholeThingsInSizes,
-      view: WHOLE_DESK_VIEW,
+      view: '',
     },
     ...labelSizes.map(({ mark, measure, things, view }) => ({ mark, name: measure, things, view })),
   ],
@@ -58,12 +52,7 @@ const stickerDesk: LabelDesk = {
   picture: stickerPicture,
   pictureAlt: copy.text.labelDeskStickerPicture,
   views: [
-    {
-      mark: '',
-      name: copy.text.labelDeskWhole,
-      things: copy.text.labelDeskWholeThings,
-      view: WHOLE_DESK_VIEW,
-    },
+    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThings, view: '' },
     {
       mark: 'bottle',
       name: copy.text.labelDeskBottles,

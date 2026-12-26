@@ -62,7 +62,7 @@ The desk keeps one height with any order and never scrolls, with one text at a t
 
 A dialog with a picture keeps its place while the picture loads. `PictureLoading` writes on a label until then.
 
-Every dialog has an address. Opening it adds a word of its own to the address of the page, as in `?foto` and `?onde-usar=medias`, and closing it takes that part away. A value stands only for a choice inside the dialog, so a dialog with nothing to choose has its word alone. `OverlayRoute` holds the words, and the `Overlay` component asks for one, so a new dialog names its own. What the visitor types never enters the address.
+Every dialog has an address. Opening it adds a word of its own to the address of the page, as in `?foto` and `?onde-usar=medias`, and closing it takes that part away. A value stands only for a choice inside the dialog, so the enlarged picture and the whole desk have their word alone. `OverlayRoute` holds the words, and the `Overlay` component asks for one, so a new dialog names its own. What the visitor types never enters the address.
 
 The back button closes a dialog and stays on the page. Opening adds a step to the history, and every other way to close takes the step back. Another size inside the dialog changes the address without a step. A dialog that opens from a link gets its step at the first touch, because a browser skips a step that no person asked for.
 

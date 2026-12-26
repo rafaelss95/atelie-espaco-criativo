@@ -50,7 +50,7 @@ for (const { close, way } of closings) {
     await settlePage(page);
     const before = await boxOf(opener);
     await opener.click();
-    await expect(page).toHaveURL(`${KIT_PATH}?onde-usar=tudo`);
+    await expect(page).toHaveURL(`${KIT_PATH}?onde-usar`);
     await settlePage(page);
     await close(page);
     await expect(dialogOf(page)).toBeHidden();
@@ -116,14 +116,14 @@ test('the address of the enlarged picture opens it @safari', async ({ page }) =>
 test('the address follows the size without another step in the history', async ({ page }) => {
   await page.goto(KIT_PATH);
   await usesButton(page).click();
-  for (const { mark, view } of [
-    { mark: 'P', view: 'pequenas' },
-    { mark: 'G', view: 'grandes' },
-    { mark: '', view: 'tudo' },
-    { mark: 'M', view: 'medias' },
+  for (const { mark, search } of [
+    { mark: 'P', search: '?onde-usar=pequenas' },
+    { mark: 'G', search: '?onde-usar=grandes' },
+    { mark: '', search: '?onde-usar' },
+    { mark: 'M', search: '?onde-usar=medias' },
   ]) {
     await sizeButton(page, mark).click();
-    await expect(page).toHaveURL(`${KIT_PATH}?onde-usar=${view}`);
+    await expect(page).toHaveURL(`${KIT_PATH}${search}`);
   }
   await page.goBack();
   await expect(dialogOf(page)).toBeHidden();
@@ -201,13 +201,13 @@ test('an address with a size that the desk does not have shows the whole desk', 
 }) => {
   await page.goto(`${STICKER_PATH}?onde-usar=pequenas`);
   await expect(pressedButton(page)).toHaveAttribute('data-mark', '');
-  await expect(page).toHaveURL(`${STICKER_PATH}?onde-usar=tudo`);
+  await expect(page).toHaveURL(`${STICKER_PATH}?onde-usar`);
 });
 
 test('the rest of the address stays while a dialog opens and closes', async ({ page }) => {
   await page.goto(`${KIT_PATH}?origem=story#content`);
   await usesButton(page).click();
-  await expect(page).toHaveURL(`${KIT_PATH}?origem=story&onde-usar=tudo#content`);
+  await expect(page).toHaveURL(`${KIT_PATH}?origem=story&onde-usar#content`);
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(`${KIT_PATH}?origem=story#content`);
 });

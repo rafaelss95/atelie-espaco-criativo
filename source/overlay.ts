@@ -1,5 +1,4 @@
 export const OVERLAY_OPENING_EVENT = 'overlay:opening';
-export const WHOLE_DESK_VIEW = 'tudo';
 
 export enum OverlayRoute {
   LABEL_PICTURE = 'foto',

@@ -2,7 +2,7 @@
 import LabeledNotebookIcon from '#components/LabeledNotebookIcon.astro';
 import LabelUsesOverlay from '#components/LabelUsesOverlay.astro';
 import { copy } from '#source/copy';
-import { OverlayRoute, WHOLE_DESK_VIEW } from '#source/overlay';
+import { OverlayRoute } from '#source/overlay';
 import type { SchoolLabelCategory } from '#source/school-label-category';
 
 type Props = { category: SchoolLabelCategory };
@@ -15,7 +15,6 @@ const { category } = Astro.props;
     class="show-label-uses-button"
     data-overlay={OverlayRoute.LABEL_USES}
     data-part="overlay-open"
-    data-view={WHOLE_DESK_VIEW}
     type="button"
   >
     <LabeledNotebookIcon />
