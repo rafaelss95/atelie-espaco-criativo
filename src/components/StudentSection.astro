@@ -1,9 +1,11 @@
 ---
+import Button from '#components/Button.astro';
 import LabelWithStudent from '#components/LabelWithStudent.astro';
 import SchoolGirlIcon from '#components/SchoolGirlIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import SpeechBubble from '#components/SpeechBubble.astro';
+import { ButtonKind } from '#source/button';
 import { copy, studentPrice } from '#source/copy';
 import { activeStudentOffer } from '#source/student-offer';
 import { SchoolChildName } from '#source/school-child-name';
@@ -18,7 +20,11 @@ const offer = await activeStudentOffer();
       icon={SchoolGirlIcon}
       label={copy.text.studentChip}
     />
-    <div class="student-section-body" data-part="student-call">
+    <div
+      class="student-section-body"
+      data-part="student-call"
+      data-scroll="kits"
+    >
       <SpeechBubble
         child={SchoolChildName.GIRL}
         words={copy.text.studentGirlWords}
@@ -37,11 +43,25 @@ const offer = await activeStudentOffer();
           </strong>{' '}
           {copy.text.studentEverywhere}
         </p>
+        <div class="student-section-action">
+          <Button dataKind={ButtonKind.PRIMARY} href="/#kits">
+            {copy.text.studentChoose}
+          </Button>
+        </div>
       </div>
     </div>
   </Section>
 )}
 <style>
+  .student-section-action {
+    --button-font-size: var(--font-size-16);
+    display: grid;
+
+    @media (--screen-from-45) {
+      justify-content: center;
+    }
+  }
+
   .student-section-amount {
     color: var(--color-text-accent-strong);
     font-weight: 900;
@@ -60,6 +80,7 @@ const offer = await activeStudentOffer();
     background-color: var(--color-surface);
     border: 0.1875rem dashed var(--label-tone-pink);
     border-radius: var(--radius-card);
+    cursor: pointer;
     display: grid;
     row-gap: var(--space-18);
     text-align: center;
@@ -92,6 +113,18 @@ const offer = await activeStudentOffer();
         minmax(0, 12rem);
       justify-content: center;
       padding: var(--space-20) var(--space-16);
+    }
+  }
+
+  .student-section-body:active {
+    @media (hover: none) {
+      --button-background: var(--color-text-accent-strong);
+    }
+  }
+
+  .student-section-body:hover {
+    @media (hover: hover) {
+      --button-background: var(--color-text-accent-strong);
     }
   }
 

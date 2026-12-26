@@ -10,10 +10,12 @@ import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
 import SheetNotice from '#components/SheetNotice.astro';
 import ShowLabelPhotos from '#components/ShowLabelPhotos.astro';
 import type { SchoolLabel } from '#source/school-labels';
+import { savedStudentScript } from '#scripts/storage';
 import { copy } from '#source/copy';
 import { LabelGalleryPlace } from '#source/label-gallery-place';
 import { itemPhotos } from '#source/label-photos';
 import { SchoolLabelCategory } from '#source/school-label-category';
+import { totalsWithStudent } from '#source/totals-with-student';
 
 type Props = { label: SchoolLabel };
 
@@ -22,6 +24,7 @@ const isKit = label.category === SchoolLabelCategory.KIT;
 const isSheet = label.category === SchoolLabelCategory.SHEET;
 const isSplit = isKit || isSheet;
 const photos = itemPhotos(label);
+const totals = await totalsWithStudent(label);
 ---
 <section
   class="school-label-page"
@@ -69,6 +72,7 @@ const photos = itemPhotos(label);
     </div>
   </div>
   <OrderBar label={label} />
+  <script is:inline set:html={savedStudentScript(totals)}></script>
   <ShowLabelPhotos category={label.category} label={label} />
 </section>
 <style>

@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import {
@@ -13,7 +13,7 @@ import { boxesOf, boxOf, centerOf, cursorAt, overlaps } from '#tests/browser/hel
 import { contrastOf, partsThatEaseColor, styleOf } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
 import { orderMessage } from '#tests/browser/helpers/order-message';
-import { openStudentCheckbox } from '#tests/browser/helpers/student-checkbox';
+import { openStudentCheckbox, studentOf, totalOf } from '#tests/browser/helpers/student-checkbox';
 import { saveTheme, ThemeName, tokenColor } from '#tests/browser/helpers/themes';
 import {
   desktopViewport,
@@ -272,13 +272,6 @@ test('the pointer shows that the whole extra can be clicked @no-tablet', async (
   }
 });
 
-test('the home page shows the extra with nothing to click', async ({ page }) => {
-  await page.goto('/');
-  const section = page.getByRole('region', { name: copy.text.studentHeading });
-  await expect(section).toContainText('+ R$ 28,00 em qualquer item');
-  await expect(section.locator('a, button, input, [tabindex]')).toHaveCount(0);
-});
-
 for (const theme of Object.values(ThemeName)) {
   test(`the chosen extra is readable in the ${theme} theme`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -334,14 +327,6 @@ function movingProperties(part: Locator): Promise<string[]> {
 
 function strongPinkOf(card: Locator): Promise<string> {
   return card.evaluate((element) => getComputedStyle(element, '::before').opacity);
-}
-
-function studentOf(page: Page): Locator {
-  return page.getByRole('checkbox', { name: copy.text.studentAdd });
-}
-
-function totalOf(page: Page): Locator {
-  return page.locator('[data-part="order-total"] [data-part="chosen-total"]');
 }
 
 type Move = { hasLayer: boolean; property: string };

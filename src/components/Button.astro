@@ -18,6 +18,7 @@ const {
   size = ButtonSize.MEDIUM,
 } = Astro.props;
 const isLink = href != null;
+const isOutside = isLink && !href.startsWith('/');
 const Tag = isLink ? 'a' : 'button';
 ---
 <Tag
@@ -27,8 +28,8 @@ const Tag = isLink ? 'a' : 'button';
   data-shine={shouldShineOnArrival ? '' : undefined}
   data-size={size}
   href={href}
-  rel={isLink ? 'noopener' : undefined}
-  target={isLink ? '_blank' : undefined}
+  rel={isOutside ? 'noopener' : undefined}
+  target={isOutside ? '_blank' : undefined}
   type={isLink ? undefined : 'button'}
 >
   <span class="button-content">

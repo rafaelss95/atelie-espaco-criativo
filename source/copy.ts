@@ -180,7 +180,7 @@ export const copy = {
     priceForOnlyWords: 'por apenas',
     priceFromTitle: 'De',
     privacyDeviceText:
-      'O navegador guarda o tema que você escolheu, claro ou escuro, a sua resposta ao aviso de cookies e o ponto da página em que você parou. Essas informações não saem do seu dispositivo.',
+      'O navegador guarda o tema que você escolheu, claro ou escuro, a sua resposta ao aviso de cookies, se você quer o aluninho e o ponto da página em que você parou. Essas informações não saem do seu dispositivo.',
     privacyDeviceTitle: 'O que fica no seu dispositivo',
     privacyIntro: `Esta página explica quais dados o site do ${shop.name} usa e por quê. O site não tem cadastro, e o formulário do pedido monta a mensagem do WhatsApp.`,
     privacyLinkLabel: 'Privacidade',
@@ -228,6 +228,7 @@ export const copy = {
     studentAdd: 'Adicionar aluninho',
     studentBoyWords: 'Sou eu, ué!\nOlha o topete!',
     studentChip: 'Aluninhos',
+    studentChoose: 'Escolher minhas etiquetas',
     studentDetail: 'A própria criança em desenho, com penteado e fardinha, ao lado do nome.',
     studentEverywhere: 'em qualquer item',
     studentGirlWords: 'Essa sou eu!\nE esse aí?',
