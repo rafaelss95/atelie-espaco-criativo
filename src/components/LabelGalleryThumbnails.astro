@@ -5,7 +5,10 @@ import type { LabelPhoto } from '#source/label-photos';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy } from '#source/copy';
 
-type Props = { label: SchoolLabel; photos: ReadonlyArray<LabelPhoto> };
+type Props = {
+  label?: SchoolLabel | undefined;
+  photos: ReadonlyArray<LabelPhoto>;
+};
 
 const { label, photos } = Astro.props;
 ---
@@ -26,9 +29,10 @@ const { label, photos } = Astro.props;
       type="button"
     >
       <span aria-hidden="true" class="label-gallery-thumbnails-photo">
-        {use == null ? (
+        {use == null && label != null && (
           <SchoolLabelPicture label={label} sizes="2.5rem" />
-        ) : (
+        )}
+        {use != null && (
           <Picture
             alt=""
             class="photo"

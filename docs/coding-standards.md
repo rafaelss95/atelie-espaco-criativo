@@ -50,6 +50,8 @@ Every picture of an item says that it is illustrative, on its card, on its page,
 
 Every item shows its own photo first, and then the photos of its uses in the same place. The first use is the whole desk, and each size or thing of the desk has a photo of its own. The desk and the sizes have a name on the photo, and a thing needs none. A finger, the thumbnails below, the arrows of a mouse, and the arrow keys of the enlarged photo pass them. The photos go around, so the last one leads to the first and there is always one before and one after.
 
+The photo follows the finger at once and a new swipe never waits for the last one to end, so the script moves the photos and the browser scrolls none of them.
+
 `source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name and the class of the order there while the visitor types. A new picture needs new places. An empty field keeps its own word on the labels, so the class stays there after the name comes, and a line above the fields says where the words show.
 
 The label at the end of the home page has live words on the paper, and the capybara writes the name of a child there, one letter at a time. `source/written-names.ts` holds the strokes of each letter in the order of a hand, and the pencil follows them, so a name with a new letter needs the strokes of that letter.
@@ -66,7 +68,7 @@ The photos of every item follow one pattern. The text of a photo has a name and 
 
 The text of a photo starts with a ball, and the same ball stands on its things in the photo of the desk, where a touch on it brings its photo. `LabelBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The whole desk comes first. After it the things follow the alphabet, and the sizes go from the small one to the large one. The desk shows the things in that same order, from left to right and from top to bottom.
 
-The dialog keeps one height with any order and in every photo, and never scrolls, with one text at a time below the photo.
+The dialog keeps one height with any order and in every photo, and never scrolls, with one text at a time below the photo. The same thumbnails of the page stand at its foot.
 
 A frame keeps its place while its photo loads. `PictureLoading` writes on a label until then. The page asks first for the photo on the screen, and for most of the others only when the visitor starts to pass them.
 
@@ -124,7 +126,7 @@ The thumbnails stand right below the photo of every item and its line, in the mi
 
 On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The card has the picture, the choices, and the fields side by side, and the total below the fields is the only place with the price. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
 
-Every item has the same top. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only its line, the thumbnails, the gift, and the notice of the sheets.
+Every item has the same top. Its former price stands beside its name, and only a very narrow phone puts the one of a sheet on a line of its own. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only its line, the thumbnails, the gift, and the notice of the sheets.
 
 Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The name of a sheet keeps a line of its own on a narrow screen, so both sheets have the same height.
 

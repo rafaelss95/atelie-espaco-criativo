@@ -5,7 +5,7 @@ import { boxesOf, boxOf, centerOf, horizontalOverflow } from '#tests/browser/hel
 import { isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
 import {
   choicesOf,
-  dialogGallery,
+  circleOf,
   expectPhoto,
   expectWholeLabels,
   galleryItems,
@@ -35,6 +35,7 @@ import {
 const HALF = 0.5;
 const KIT_PATH = '/catalogo/kit-basico';
 const LAST_KIT_VIEW = 'grandes';
+const PUSH_IN_PIXELS = 60;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
 const SIDE_SHARE = 0.05;
 const TARGET_SIZE_IN_PIXELS = 44;
@@ -57,21 +58,15 @@ for (const { path, views } of galleryItems) {
   });
 }
 
-for (const { path, views } of galleryItems) {
-  for (const { distance, way } of [
-    { distance: 1, way: 'forward' },
-    { distance: -1, way: 'back' },
-  ]) {
-    test(`a finger that goes ${way} sees every photo of ${path} and the first one again @safari`, async ({
-      page,
-    }) => {
-      await page.goto(path);
-      await passPhotos(pageGallery(page), views, distance);
-      await page.goto(`${path}?foto`);
-      await passPhotos(dialogGallery(page), views, distance);
-    });
+test('a push to the side on a trackpad passes one photo @mouse', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  await shownSlide(gallery).hover();
+  for (const view of circleOf(kitViews, 1)) {
+    await page.mouse.wheel(PUSH_IN_PIXELS, 0);
+    await expectPhoto(gallery, view);
   }
-}
+});
 
 test('the photo stays the same when the screen changes its shape @safari', async ({ page }) => {
   await page.goto(KIT_PATH);
@@ -346,10 +341,6 @@ for (const viewport of [narrowPhoneViewport, phoneViewport]) {
   });
 }
 
-function circleOf(views: ReadonlyArray<string>, distance: number): ReadonlyArray<string> {
-  return distance > 0 ? [views.slice(1), views.slice(0, 1)].flat() : views.toReversed();
-}
-
 async function expectEasyToTouch(page: Page, choices: Locator): Promise<void> {
   const { width: screenWidth } = page.viewportSize() ?? phoneViewport;
   for (const box of await boxesOf(choices)) {
@@ -357,29 +348,6 @@ async function expectEasyToTouch(page: Page, choices: Locator): Promise<void> {
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(screenWidth);
   }
-}
-
-async function passPhotos(
-  gallery: Locator,
-  views: ReadonlyArray<string>,
-  distance: number,
-): Promise<void> {
-  const track = gallery.locator('[data-part="gallery-track"]');
-  for (const view of circleOf(views, distance)) {
-    await expect.poll(() => track.evaluate(hasRoomAround)).toBe(true);
-    await track.evaluate(scrollOnePhoto, distance);
-    await expectPhoto(gallery, view);
-    const choice = choicesOf(gallery).nth(views.indexOf(view));
-    await expect(choice).toHaveAttribute('aria-current', 'true');
-  }
-}
-
-function hasRoomAround({ clientWidth, scrollLeft, scrollWidth }: Element): boolean {
-  return scrollLeft >= clientWidth && scrollWidth - scrollLeft - clientWidth >= clientWidth;
-}
-
-function scrollOnePhoto(track: Element, distance: number): void {
-  track.scrollBy({ left: track.clientWidth * distance });
 }
 
 function sideShares(scenes: ReadonlyArray<Element>, half: number): ReadonlyArray<number> {

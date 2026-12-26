@@ -125,6 +125,23 @@ for (const viewport of [smallPhoneViewport, phoneViewport, largePhoneViewport, l
   });
 }
 
+for (const viewport of [phoneViewport, largePhoneViewport]) {
+  test(`the former price of every item stands beside its name at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    for (const slug of itemSlugs) {
+      await page.goto(`/catalogo/${slug}`);
+      const summary = page.locator('[data-part="school-label-summary"]');
+      const name = await boxOf(summary.locator('[data-part="label-title"]'));
+      const price = await boxOf(summary.locator('[data-amount="former"]'));
+      expect(centerOf(price).top, slug).toBeGreaterThan(name.y);
+      expect(centerOf(price).top, slug).toBeLessThan(name.y + name.height);
+      expect(price.x, slug).toBeGreaterThan(name.x + name.width);
+    }
+  });
+}
+
 test('the pages of the two sheets are equally tall on a wide screen @no-tablet', async ({
   page,
 }) => {
@@ -288,7 +305,8 @@ for (const viewport of [
     for (const slug of itemSlugs) {
       await page.goto(`/catalogo/${slug}`);
       const picture = await boxOf(page.locator('[data-part="label-photos"]'));
-      const thumbnails = page.locator('[data-part="gallery-thumbnails"]');
+      const contents = page.locator('[data-part="label-contents"]');
+      const thumbnails = contents.locator('[data-part="gallery-thumbnails"]');
       const line = await boxOf(page.locator('[data-part="gallery-hint"]'));
       const row = await boxOf(thumbnails);
       const first = await boxOf(thumbnails.getByRole('button').first());

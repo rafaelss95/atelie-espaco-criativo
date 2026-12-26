@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
+import { isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
 import {
   choicesOf,
   expectPhoto,
@@ -27,6 +28,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const KIT_PATH = '/catalogo/kit-basico';
+const TARGET_SIZE_IN_PIXELS = 44;
 const orders = [
   { name: '', schoolClass: '', theme: '' },
   { name: 'Ana', schoolClass: '2º B', theme: 'Sereia' },
@@ -71,7 +73,7 @@ for (const viewport of galleryViewports) {
   });
 }
 
-test('the keys go around the enlarged photos', async ({ page }) => {
+test('the keys go around the enlarged photos @safari', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = await openPhoto(page);
   await expectPhoto(gallery, '');
@@ -123,6 +125,25 @@ for (const viewport of [desktopViewport, phoneViewport, sidewaysPhoneViewport]) 
     await expectSteadyLoading(page, async () => {
       await openPhoto(page);
     });
+  });
+}
+
+for (const viewport of [{ height: 568, width: 320 }, desktopViewport, phoneViewport]) {
+  test(`the thumbnails below the enlarged photo show each photo at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await openGalleryWithoutMotion(page, KIT_PATH, viewport);
+    const gallery = await openPhoto(page);
+    const choices = choicesOf(gallery);
+    const frame = await boxOf(gallery.locator('[data-part="gallery-frame"]'));
+    await expect(choices).toHaveCount(kitViews.length);
+    for (const choice of await choices.all()) {
+      await expect.poll(() => isPictureDrawn(choice.locator('img'))).toBe(true);
+      await expect(choice).toBeInViewport({ ratio: 1 });
+      const box = await boxOf(choice);
+      expect(box.y).toBeGreaterThan(frame.y + frame.height);
+      expect(Math.min(box.height, box.width)).toBeGreaterThanOrEqual(TARGET_SIZE_IN_PIXELS);
+    }
   });
 }
 

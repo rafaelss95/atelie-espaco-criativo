@@ -90,6 +90,7 @@ const originalPrice = schoolLabelOriginalPrice(label);
     display: flex;
     gap: var(--space-8);
     grid-column: var(--summary-final-column, 1 / -1);
+    grid-row: var(--summary-final-row, auto);
   }
 
   .school-label-summary-final,
@@ -123,10 +124,15 @@ const originalPrice = schoolLabelOriginalPrice(label);
     }
   }
 
-  .school-label-summary-layout[data-category='sheet']
-    .school-label-summary-title {
-    @container (width < 36rem) {
-      grid-column: 1 / -1;
+  .school-label-summary-layout[data-category='sheet'] {
+    @container (19rem <= width < 36rem) {
+      --summary-final-row: 2;
+      --summary-title-rows: 1 / span 2;
+      --summary-title-size: min(5.6vw, var(--font-size-label-name));
+    }
+
+    @container (width < 19rem) {
+      --summary-title-columns: 1 / -1;
     }
   }
 
@@ -150,7 +156,9 @@ const originalPrice = schoolLabelOriginalPrice(label);
   }
 
   .school-label-summary-title {
-    font-size: var(--font-size-label-name);
+    font-size: var(--summary-title-size, var(--font-size-label-name));
+    grid-column: var(--summary-title-columns, 1);
+    grid-row: var(--summary-title-rows, auto);
     line-height: var(--line-height-flat);
     overflow-wrap: break-word;
   }

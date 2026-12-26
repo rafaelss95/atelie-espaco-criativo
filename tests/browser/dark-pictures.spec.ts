@@ -13,7 +13,9 @@ for (const slug of ['adesivo-de-vinil', 'chaveiro', 'kit-basico']) {
     page,
   }) => {
     const small = shownSlide(pageGallery(page)).locator('[data-part="school-label-picture"]');
-    const enlarged = dialogGallery(page).locator('[data-part="school-label-picture"]');
+    const enlarged = dialogGallery(page).locator(
+      '[data-part="gallery-frame"] [data-part="school-label-picture"]',
+    );
     for (const { colorScheme, filter } of [
       { colorScheme: 'dark', filter: DARK_FILTER },
       { colorScheme: 'light', filter: 'none' },

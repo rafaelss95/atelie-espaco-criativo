@@ -14,7 +14,7 @@ async function bringLargePhoto(picture: HTMLPictureElement, sizes: string): Prom
   setSizes(picture, sizes);
 }
 
-export function startPhotoZoom(track: HTMLElement, signal: AbortSignal): void {
+export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal): void {
   let lastPlace = '';
   const leave = (): void => {
     track.style.removeProperty('--photo-zoom');
@@ -24,12 +24,12 @@ export function startPhotoZoom(track: HTMLElement, signal: AbortSignal): void {
     if (placeOf(event) === lastPlace) {
       return;
     }
-    const slide = restingSlide(track);
+    const slide = restingSlide(frame);
     if (pointerType !== 'mouse' || slide == null || Object.hasOwn(slide.dataset, 'loading')) {
       leave();
       return;
     }
-    const { height, left, top, width } = track.getBoundingClientRect();
+    const { height, left, top, width } = frame.getBoundingClientRect();
     track.style.setProperty('--photo-zoom', String(PHOTO_ZOOM));
     track.style.setProperty('--zoom-left', String((clientX - left) / width));
     track.style.setProperty('--zoom-top', String((clientY - top) / height));
@@ -55,9 +55,9 @@ function placeOf({ clientX, clientY }: PointerEvent): string {
   return `${String(clientX)} ${String(clientY)}`;
 }
 
-function restingSlide(track: HTMLElement): HTMLElement | null {
-  const { left } = track.getBoundingClientRect();
-  const slide = findParts('gallery-slide', HTMLElement, track).find(({ inert }) => !inert);
+function restingSlide(frame: HTMLElement): HTMLElement | null {
+  const { left } = frame.getBoundingClientRect();
+  const slide = findParts('gallery-slide', HTMLElement, frame).find(({ inert }) => !inert);
   const distance = slide == null ? 0 : Math.abs(slide.getBoundingClientRect().left - left);
   return slide != null && distance <= REST_TOLERANCE_IN_PIXELS ? slide : null;
 }
@@ -79,3 +79,5 @@ function sharpen(slide: HTMLElement): void {
     slide.toggleAttribute('data-sharp', false);
   });
 }
+
+type ZoomParts = { frame: HTMLElement; track: HTMLElement };

@@ -2,6 +2,7 @@
 import Dialog from '#components/Dialog.astro';
 import LabelBadge from '#components/LabelBadge.astro';
 import LabelGallery from '#components/LabelGallery.astro';
+import LabelGalleryThumbnails from '#components/LabelGalleryThumbnails.astro';
 import type { SchoolLabelCategory } from '#source/school-label-category';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy, labelUsesNote } from '#source/copy';
@@ -62,22 +63,7 @@ const [route, title] =
             </div>
           ))}
         </div>
-        <div
-          aria-label={copy.text.labelPhotosLabel}
-          class="show-label-photos-dots"
-          role="group"
-        >
-          {photos.map((photo, index) => (
-            <button
-              aria-current={index === 0 ? 'true' : undefined}
-              aria-label={photo.title}
-              class="show-label-photos-dot"
-              data-part="gallery-choice"
-              data-tooltip={photo.title}
-              type="button"
-            ></button>
-          ))}
-        </div>
+        <LabelGalleryThumbnails label={label} photos={photos} />
       </div>
     </div>
   </Dialog>
@@ -107,7 +93,11 @@ const [route, title] =
     }
 
     @media (--tall-beyond-slim-phone) {
-      --dialog-width: min(38rem, 100vw - 1rem, (100dvh - 14.75rem) * 27 / 28.1);
+      --dialog-width: min(
+        38rem,
+        100vw - 1rem,
+        (100dvh - 15.375rem) * 27 / 28.1
+      );
     }
   }
 
@@ -124,56 +114,8 @@ const [route, title] =
     }
   }
 
-  .show-label-photos-dot {
-    -webkit-tap-highlight-color: transparent;
-    align-items: center;
-    background-color: transparent;
-    border: 0;
-    border-radius: var(--radius-12);
-    display: flex;
-    height: var(--touch-size);
-    justify-content: center;
-    padding: 0;
-    transition: opacity var(--duration-200) ease;
-    width: 2.25rem;
-  }
-
-  .show-label-photos-dot::before {
-    background-color: var(--dot-color, var(--color-border-accent-soft));
-    border-radius: var(--radius-pill);
-    content: '';
-    height: 0.625rem;
-    width: var(--dot-width, 0.625rem);
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        background-color var(--duration-250) ease,
-        width var(--duration-350) var(--ease-spring);
-    }
-  }
-
-  .show-label-photos-dot:active {
-    opacity: var(--opacity-pressed);
-  }
-
-  .show-label-photos-dot:hover:not([aria-current]) {
-    @media (hover: hover) {
-      --dot-color: var(--color-text-muted);
-    }
-  }
-
-  .show-label-photos-dot[aria-current] {
-    --dot-color: var(--color-accent);
-    --dot-width: 1.625rem;
-  }
-
-  .show-label-photos-dots {
-    align-items: center;
-    display: flex;
-    height: 2.25rem;
-  }
-
   .show-label-photos-foot {
+    --thumbnails-height: 2.875rem;
     align-content: center;
     display: grid;
     gap: var(--space-6);

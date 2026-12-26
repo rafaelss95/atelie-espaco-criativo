@@ -1,24 +1,33 @@
+import { startDrag } from '#scripts/drag';
 import { findPart, findParts, prefersReducedMotion } from '#scripts/elements';
-import { watchScrollRest } from '#scripts/scroll-rest';
 import { labelPhotoCount } from '#source/copy';
+import { WheelPush } from '#source/wheel-push';
 
+const FLICK_IN_PIXELS_PER_MILLISECOND = 0.2;
+const GLIDE_EASE = 'cubic-bezier(0.33, 1, 0.68, 1)';
+const GLIDE_EASE_PACE = 3;
 const HALF_RATIO = 0.5;
-const REST_TOLERANCE_IN_PIXELS = 1;
+const LONGEST_GLIDE_IN_MILLISECONDS = 420;
+const PERCENT = 100;
+const SHORTEST_GLIDE_IN_MILLISECONDS = 240;
 
 export class LabelGallery {
+  readonly isMouseDraggable = false;
+  readonly isRing = true;
   readonly #arrows: ReadonlyArray<HTMLButtonElement>;
   readonly #choices: ReadonlyArray<HTMLButtonElement>;
   readonly #count: HTMLElement | null;
   #current = 0;
-  #destination: number | null = null;
-  #first = 0;
   readonly #frame: HTMLElement;
+  #glide: Animation | null = null;
   #hasPassed = false;
+  #heldOffset: number | null = null;
+  #offset = 0;
   readonly #onShow: (view: string) => void;
   readonly #slides: ReadonlyArray<GallerySlide>;
   readonly #texts: ReadonlyArray<HTMLElement>;
   readonly #track: HTMLElement;
-  #width = 0;
+  readonly #wheel = new WheelPush();
 
   constructor(root: HTMLElement, { frame, onShow, track }: GalleryParts) {
     this.#arrows = findParts('gallery-arrow', HTMLButtonElement, frame);
@@ -34,17 +43,33 @@ export class LabelGallery {
     this.#track = track;
   }
 
-  get view(): string {
-    return this.#slides[this.#current]?.element.dataset.view ?? '';
+  coast(speed: number): void {
+    const direction = Math.sign(speed);
+    const moved = this.#offset - (this.#heldOffset ?? this.#offset);
+    this.#heldOffset = null;
+    if (Math.abs(speed) >= FLICK_IN_PIXELS_PER_MILLISECOND) {
+      this.#move(Math.sign(moved) === direction ? direction : 0, speed);
+    } else {
+      this.#move(moved === 0 ? 0 : Math.round(this.#offset));
+    }
   }
 
-  place(): void {
-    this.#width = this.#track.clientWidth;
-    if (this.#width > 0) {
-      this.#center();
-      this.#scroll('instant');
-      this.#load();
+  pass(direction: number): void {
+    this.#stopGlide();
+    this.#move(direction);
+  }
+
+  shift(distance: number, time: number): void {
+    if (this.#heldOffset == null) {
+      if (this.#wheel.isNew(distance, time)) {
+        this.pass(Math.sign(distance));
+      }
+      return;
     }
+    this.#hasPassed = true;
+    this.#offset += distance / this.#track.clientWidth;
+    this.#place();
+    this.#load();
   }
 
   showMark(mark: string): void {
@@ -53,26 +78,14 @@ export class LabelGallery {
 
   showView(view: string): void {
     const index = this.#slides.findIndex(({ element }) => element.dataset.view === view);
+    this.#stopGlide();
     this.#settle(Math.max(0, index));
-    this.place();
+    this.#offset = 0;
+    this.#place();
+    this.#load();
   }
 
   start(signal: AbortSignal): void {
-    const follow = (): void => {
-      this.#follow();
-    };
-    const hold = (): void => {
-      this.#destination = null;
-    };
-    const rest = (): void => {
-      if (this.#track.clientWidth === this.#width && this.#isAtRest()) {
-        this.#center();
-      }
-    };
-    this.#track.addEventListener('scroll', follow, { passive: true, signal });
-    for (const name of ['pointerdown', 'touchstart', 'wheel']) {
-      this.#track.addEventListener(name, hold, { passive: true, signal });
-    }
     for (const [index, choice] of this.#choices.entries()) {
       const choose = (): void => {
         this.#show(index);
@@ -81,7 +94,7 @@ export class LabelGallery {
     }
     for (const arrow of this.#arrows) {
       const pass = (): void => {
-        this.step(arrow.dataset.step === '1' ? 1 : -1);
+        this.pass(arrow.dataset.step === '1' ? 1 : -1);
       };
       arrow.addEventListener('click', pass, { signal });
     }
@@ -92,52 +105,44 @@ export class LabelGallery {
       pin.addEventListener('click', approach, { signal });
     }
     this.#startPictures(signal);
-    watchScrollRest(this.#track, rest, signal);
+    startDrag(this.#track, this, signal);
   }
 
-  step(distance: number): void {
-    const place = this.#around(this.#current - this.#first) + distance;
-    if (this.#slides[place] == null) {
-      this.#center();
-    }
-    this.#show(this.#around(this.#current + distance));
+  stop(): void {
+    this.#stopGlide();
+    this.#heldOffset = this.#offset;
+  }
+
+  get isCoasting(): boolean {
+    return this.#glide != null;
+  }
+
+  get view(): string {
+    return this.#slides[this.#current]?.element.dataset.view ?? '';
   }
 
   #around(index: number): number {
     const { length } = this.#slides;
-    return (index + length) % length;
+    return ((index % length) + length) % length;
   }
 
-  #center(): void {
-    const photosBefore = Math.floor((this.#slides.length - 1) * HALF_RATIO);
-    const first = this.#around(this.#current - photosBefore);
-    if (first === this.#first) {
-      return;
-    }
-    const distance = this.#track.scrollLeft - this.#rest();
-    this.#first = first;
-    for (const [index, { element }] of this.#slides.entries()) {
-      element.style.order = String(this.#around(index - first));
-    }
-    this.#track.scrollTo({ behavior: 'instant', left: this.#rest() + distance });
-  }
-
-  #follow(): void {
-    const { clientWidth, scrollLeft } = this.#track;
-    if (clientWidth === 0 || clientWidth !== this.#width) {
-      return;
-    }
-    const index = this.#around(Math.round(scrollLeft / clientWidth) + this.#first);
-    if (this.#destination == null || this.#destination === index) {
-      this.#destination = null;
-      this.#settle(index);
-      this.#hasPassed ||= !this.#isAtRest();
-      this.#load();
-    }
-  }
-
-  #isAtRest(): boolean {
-    return Math.abs(this.#track.scrollLeft - this.#rest()) <= REST_TOLERANCE_IN_PIXELS;
+  #glideFrom(offset: number, speed: number): void {
+    const track = this.#track;
+    const pace = Math.abs(speed) / track.clientWidth;
+    const duration = Math.min(
+      LONGEST_GLIDE_IN_MILLISECONDS,
+      Math.max(SHORTEST_GLIDE_IN_MILLISECONDS, (GLIDE_EASE_PACE * Math.abs(offset)) / pace),
+    );
+    const glide = track.animate(
+      { transform: [shiftedBy(-offset), shiftedBy(0)] },
+      { duration, easing: GLIDE_EASE },
+    );
+    this.#glide = glide;
+    glide.addEventListener('finish', () => {
+      if (this.#glide === glide) {
+        this.#glide = null;
+      }
+    });
   }
 
   #load(): void {
@@ -156,12 +161,33 @@ export class LabelGallery {
     }
   }
 
-  #rest(): number {
-    return this.#slides[this.#current]?.element.offsetLeft ?? 0;
+  #move(distance: number, speed = 0): void {
+    const farthest = this.#slides.length - 1;
+    const offset = Math.min(farthest, Math.max(-farthest, this.#offset - distance));
+    this.#settle(this.#around(this.#current + distance));
+    this.#offset = offset;
+    this.#place();
+    this.#offset = 0;
+    this.#track.style.removeProperty('transform');
+    if (offset !== 0 && !prefersReducedMotion()) {
+      this.#glideFrom(offset, speed);
+    }
+    this.#load();
   }
 
-  #scroll(behavior: ScrollBehavior): void {
-    this.#track.scrollTo({ behavior, left: this.#rest() });
+  #place(): void {
+    const { length } = this.#slides;
+    const offset = this.#offset;
+    const slidesBefore = Math.floor((length - 1) * HALF_RATIO);
+    const first = Math.min(
+      Math.floor(offset),
+      Math.max(-slidesBefore, Math.ceil(offset) - length + 1),
+    );
+    for (const [index, { element }] of this.#slides.entries()) {
+      const place = first + this.#around(index - this.#current - first);
+      element.style.setProperty('transform', shiftedBy(place));
+    }
+    this.#track.style.setProperty('transform', shiftedBy(-offset));
   }
 
   #settle(index: number): void {
@@ -172,6 +198,7 @@ export class LabelGallery {
     }
     const isFocused = hidden.contains(document.activeElement);
     this.#current = index;
+    this.#hasPassed = true;
     for (const [place, { element }] of this.#slides.entries()) {
       element.inert = place !== index;
     }
@@ -186,10 +213,10 @@ export class LabelGallery {
     if (this.#slides[index] == null) {
       return;
     }
-    this.#settle(index);
-    this.#destination = index;
-    this.#scroll(prefersReducedMotion() ? 'instant' : 'smooth');
-    this.#load();
+    const { length } = this.#slides;
+    const forward = this.#around(index - this.#current);
+    this.#hasPassed = true;
+    this.pass(forward > length * HALF_RATIO ? forward - length : forward);
   }
 
   #startPictures(signal: AbortSignal): void {
@@ -207,6 +234,19 @@ export class LabelGallery {
       picture.addEventListener('error', arrive, { signal });
       picture.addEventListener('load', arrive, { signal });
     }
+  }
+
+  #stopGlide(): void {
+    const glide = this.#glide;
+    if (glide == null) {
+      return;
+    }
+    const track = this.#track;
+    const { m41: distance } = new DOMMatrix(getComputedStyle(track).transform);
+    this.#glide = null;
+    this.#offset = -distance / track.clientWidth;
+    this.#place();
+    glide.cancel();
   }
 
   #wanted(isLoading: boolean): ReadonlyArray<GallerySlide> {
@@ -233,6 +273,10 @@ export class LabelGallery {
       this.#count.textContent = labelPhotoCount(this.#current, length);
     }
   }
+}
+
+function shiftedBy(share: number): string {
+  return `translateX(${String(share * PERCENT)}%)`;
 }
 
 type GalleryParts = { frame: HTMLElement; onShow: (view: string) => void; track: HTMLElement };

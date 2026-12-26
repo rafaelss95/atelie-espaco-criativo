@@ -37,6 +37,10 @@ export function choicesOf(gallery: Locator): Locator {
   return gallery.locator('[data-part="gallery-choice"]');
 }
 
+export function circleOf(views: ReadonlyArray<string>, distance: number): ReadonlyArray<string> {
+  return distance > 0 ? [views.slice(1), views.slice(0, 1)].flat() : views.toReversed();
+}
+
 export function dialogGallery(page: Page): Locator {
   return page.getByRole('dialog').locator('[data-part="label-gallery"]');
 }

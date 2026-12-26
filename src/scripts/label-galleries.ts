@@ -15,6 +15,7 @@ export function startLabelGalleries({ signal }: Page): void {
   const pageRoot = roots.find((root) => root.closest('dialog') == null);
   const pageGallery = pageRoot == null ? null : startGallery(pageRoot, signal);
   if (pageGallery != null) {
+    pageGallery.showView('');
     startSizeChoice(pageGallery, signal);
   }
   for (const root of roots) {
@@ -44,9 +45,9 @@ function startDialogGallery(
   };
   const step = (event: KeyboardEvent): void => {
     const distance = stepByKey.get(event.key);
-    if (distance != null) {
+    if (distance != null && !event.defaultPrevented) {
       event.preventDefault();
-      gallery.step(distance);
+      gallery.pass(distance);
     }
   };
   dialog.addEventListener('close', close, { signal });
@@ -66,14 +67,7 @@ function startGallery(
   }
   const gallery = new LabelGallery(root, { frame, onShow, track });
   gallery.start(signal);
-  startPhotoZoom(track, signal);
-  const observer = new ResizeObserver(() => {
-    gallery.place();
-  });
-  observer.observe(track);
-  signal.addEventListener('abort', () => {
-    observer.unobserve(track);
-  });
+  startPhotoZoom({ frame, track }, signal);
   return gallery;
 }
 

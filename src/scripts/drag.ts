@@ -45,7 +45,7 @@ export function startDrag(carousel: HTMLElement, ring: DraggedRing, signal: Abor
     }
     drag.isMoving = true;
     carousel.toggleAttribute('data-dragged', true);
-    ring.shift(latest.across - event.clientX);
+    ring.shift(latest.across - event.clientX, event.timeStamp);
     const oldest = event.timeStamp - SAMPLE_IN_MILLISECONDS;
     const recent = drag.samples.filter(({ time }) => time > oldest);
     drag.samples = [...recent, sampleOf(event)];
@@ -81,7 +81,7 @@ function listenToKeysAndWheel(carousel: HTMLElement, ring: DraggedRing, signal: 
     (event) => {
       if (ring.isRing && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
         event.preventDefault();
-        ring.shift(event.deltaX);
+        ring.shift(event.deltaX, event.timeStamp);
       }
     },
     { passive: false, signal },
@@ -110,7 +110,7 @@ type DraggedRing = {
   readonly isMouseDraggable: boolean;
   readonly isRing: boolean;
   pass: (direction: number) => void;
-  shift: (distance: number) => void;
+  shift: (distance: number, time: number) => void;
   stop: () => void;
 };
 

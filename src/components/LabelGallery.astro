@@ -45,7 +45,6 @@ const useSizes = isOnPage
     class="label-gallery-track"
     data-part="gallery-track"
     role="group"
-    tabindex={isOnPage ? undefined : 0}
   >
     {photos.map(({ mark, name, title, use, view }, index) => (
       <div
@@ -134,7 +133,7 @@ const useSizes = isOnPage
   .label-gallery {
     background-color: var(--color-surface-rose);
     inset: 0;
-    overflow: hidden;
+    overflow: clip;
     position: absolute;
   }
 
@@ -242,19 +241,11 @@ const useSizes = isOnPage
   }
 
   .label-gallery-slide {
-    flex: 0 0 100%;
-    min-width: 0;
+    inset: 0;
     overflow: clip;
-    position: relative;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    position: absolute;
     transition: opacity var(--duration-200) ease;
-  }
-
-  .label-gallery-slide:active {
-    @media (hover: none) and (prefers-reduced-motion: no-preference) {
-      --label-picture-scale: 1.08;
-    }
+    will-change: transform;
   }
 
   .label-gallery-slide:has(.label-gallery-button:active) {
@@ -281,17 +272,16 @@ const useSizes = isOnPage
   }
 
   .label-gallery-track {
-    display: flex;
     height: 100%;
-    overflow: auto hidden;
-    overscroll-behavior: contain auto;
     position: relative;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    touch-action: pan-y pinch-zoom;
+    will-change: transform;
   }
 
-  .label-gallery-track:focus-visible {
-    outline-offset: -0.25rem;
+  .label-gallery-track:not([data-dragged]) .label-gallery-slide:active {
+    @media (hover: none) and (prefers-reduced-motion: no-preference) {
+      --label-picture-scale: 1.08;
+    }
   }
 
   .label-gallery-zoom {

@@ -154,7 +154,7 @@ async function openPicture(page: Page, { name, slug }: Label): Promise<Locator> 
 }
 
 function pictureOf(dialog: Locator): Locator {
-  return dialog.locator('[data-part="school-label-picture"]');
+  return dialog.locator('[data-part="gallery-frame"] [data-part="school-label-picture"]');
 }
 
 type Label = { name: string; slug: string };
