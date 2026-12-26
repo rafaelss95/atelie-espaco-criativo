@@ -71,11 +71,6 @@ export function screenOf(page: Page): Promise<ScreenSize> {
   return page.evaluate(() => ({ height: innerHeight, width: innerWidth }));
 }
 
-export async function widthOf(part: Locator): Promise<number> {
-  const { width } = await boxOf(part);
-  return width;
-}
-
 export type Box = Extract<Awaited<ReturnType<Locator['boundingBox']>>, object>;
 
 export type NamedBox = { box: Box; name: string };

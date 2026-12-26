@@ -5,7 +5,7 @@ const directions = new Map([
   ['ArrowRight', 1],
 ]);
 
-export function ignoreClickAfterDrag(carousel: HTMLElement, signal: AbortSignal): void {
+function ignoreClickAfterDrag(carousel: HTMLElement, signal: AbortSignal): void {
   carousel.addEventListener(
     'click',
     (event) => {

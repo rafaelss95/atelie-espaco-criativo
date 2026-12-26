@@ -4,12 +4,17 @@ import { copy, labelSizeTitle, labelUsesNote } from '#source/copy';
 import { boxOf, centerOf, cursorAt } from '#tests/browser/helpers/boxes';
 import { isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
 import {
-  deskViewports,
+  choicesOf,
+  dialogGallery,
   expectLabels,
-  expectNear,
+  expectPhoto,
   expectSteadyLoading,
+  expectWholeLabels,
+  galleryViewports,
   hiddenRoom,
-} from '#tests/browser/helpers/label-uses';
+  openGalleryWithoutMotion,
+  shownSlide,
+} from '#tests/browser/helpers/label-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
@@ -20,11 +25,11 @@ import {
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
-const LABEL_COUNT = 9;
+const LABEL_COUNT = 18;
 const labelSizes = [
-  { mark: 'P', measure: '2x5 cm', use: copy.text.labelSizeSmallUse },
-  { mark: 'M', measure: '3x5 cm', use: copy.text.labelSizeMediumUse },
-  { mark: 'G', measure: '6x8 cm', use: copy.text.labelSizeLargeUse },
+  { mark: 'P', measure: '2x5 cm', use: copy.text.labelSizeSmallUse, view: 'pequenas' },
+  { mark: 'M', measure: '3x5 cm', use: copy.text.labelSizeMediumUse, view: 'medias' },
+  { mark: 'G', measure: '6x8 cm', use: copy.text.labelSizeLargeUse, view: 'grandes' },
 ] as const;
 const [smallSize, mediumSize] = labelSizes;
 
@@ -35,7 +40,7 @@ for (const viewport of [
   sidewaysPhoneViewport,
   tabletViewport,
 ]) {
-  test(`every size opens the desk near its things at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+  test(`every size opens the photo of its things at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -43,18 +48,18 @@ for (const viewport of [
     for (const size of labelSizes) {
       await openerOf(page, size).click();
       await settlePage(page);
-      await expectNear(deskOf(page), size.mark);
-      await closeDesk(page);
+      await expectPhoto(dialogGallery(page), size.view);
+      await expectWholeLabels(dialogGallery(page));
+      await closeDialog(page);
     }
   });
 }
 
-for (const viewport of deskViewports) {
-  test(`the desk of the home page keeps one height without scrolling on a screen of ${sizeName(viewport)} @safari @no-tablet`, async ({
+for (const viewport of galleryViewports) {
+  test(`the photos of the home page keep one height without scrolling on a screen of ${sizeName(viewport)} @safari @no-tablet`, async ({
     page,
   }) => {
-    await page.setViewportSize(viewport);
-    await page.goto('/');
+    await openGalleryWithoutMotion(page, '/', viewport);
     const dialog = page.getByRole('dialog');
     const heights: number[] = [];
     for (const size of labelSizes) {
@@ -63,56 +68,60 @@ for (const viewport of deskViewports) {
       const { height } = await boxOf(dialog);
       heights.push(height);
       expect(await hiddenRoom(dialog)).toBeLessThanOrEqual(0);
-      await closeDesk(page);
+      await closeDialog(page);
     }
     expect(new Set(heights).size).toBe(1);
   });
 }
 
 for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`the desk of the home page keeps its height while its picture loads at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+  test(`the dialog of the home page keeps its height while its photo loads at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await expectSteadyLoading(page, '/', openMedium);
+    await page.goto('/');
+    await expectSteadyLoading(page, async () => {
+      await openMedium(page);
+    });
   });
 }
 
-test('the picture of the desk loads only after a touch on a size', async ({ page }) => {
+test('the photos of the uses load only after a touch on a size', async ({ page }) => {
   await page.goto('/');
   await openerOf(page, mediumSize).scrollIntoViewIfNeeded();
   await settlePage(page);
-  const picture = deskOf(page).locator('img');
-  expect(await isPictureDrawn(picture)).toBe(false);
-  await openMedium(page);
-  await expect.poll(() => isPictureDrawn(picture)).toBe(true);
-});
-
-test('the desk of the home page has the words of the empty fields and asks for no name', async ({
-  page,
-}) => {
-  await page.goto('/');
-  const desk = await openMedium(page);
-  await expectLabels(desk, LABEL_COUNT, /^NomeTurma$/u);
-  await expect(desk.getByText(labelUsesNote(''))).toBeVisible();
-  await expect(desk.getByText(copy.text.labelUsesNameHint)).toHaveCount(0);
-});
-
-test('the desk of the home page shows everything or one size, and opens at the next touch', async ({
-  page,
-}) => {
-  await page.goto('/');
-  const desk = await openMedium(page);
-  for (const mark of ['', 'G']) {
-    await desk.locator(`[data-part="label-uses-option"][data-mark="${mark}"]`).click();
-    await expect(desk.locator(':checked')).toHaveAttribute('data-mark', mark);
+  const photos = await dialogOf(page).locator('[data-part="gallery-slide"] img').all();
+  expect(photos).not.toHaveLength(0);
+  for (const photo of photos) {
+    expect(await isPictureDrawn(photo)).toBe(false);
   }
-  await closeDesk(page);
-  await openerOf(page, smallSize).click();
-  await expect(desk.locator(':checked')).toHaveAttribute('data-mark', 'P');
+  const gallery = await openMedium(page);
+  await expect.poll(() => isPictureDrawn(shownSlide(gallery).locator('img'))).toBe(true);
 });
 
-test('a tap on the supplies or on the words of a size opens the desk near it', async ({ page }) => {
+test('the photos of the home page have the words of the empty fields and ask for no name', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const gallery = await openMedium(page);
+  await expectLabels(gallery, LABEL_COUNT, /^NomeTurma$/u);
+  await expect(gallery.getByText(labelUsesNote('')).filter({ visible: true })).toBeVisible();
+  await expect(gallery.getByText(copy.text.labelUsesNameHint)).toHaveCount(0);
+});
+
+test('the photos of the home page pass from the whole desk to each size', async ({ page }) => {
+  await page.goto('/');
+  const gallery = await openMedium(page);
+  for (const [index, view] of ['', ...labelSizes.map((size) => size.view)].entries()) {
+    await choicesOf(gallery).nth(index).click();
+    await expectPhoto(gallery, view);
+  }
+  await closeDialog(page);
+  await openerOf(page, smallSize).click();
+  await expectPhoto(gallery, smallSize.view);
+});
+
+test('a tap on the supplies or on the words of a size opens its photo', async ({ page }) => {
   await page.goto('/');
   for (const size of labelSizes) {
     const line = lineOf(page, size);
@@ -125,7 +134,7 @@ test('a tap on the supplies or on the words of a size opens the desk near it', a
   }
 });
 
-test('a tap on a label of the pile, or on its letter, opens the desk near its size', async ({
+test('a tap on a label of the pile, or on its letter, opens the photo of its size', async ({
   page,
 }) => {
   await page.goto('/');
@@ -139,26 +148,25 @@ test('a tap on a label of the pile, or on its letter, opens the desk near its si
   }
 });
 
-async function closeDesk(page: Page): Promise<void> {
+async function closeDialog(page: Page): Promise<void> {
   await page.keyboard.press('Escape');
-  await expect(deskOf(page)).toBeHidden();
+  await expect(dialogOf(page)).toBeHidden();
 }
 
-function deskOf(page: Page): Locator {
-  return page.locator('[data-part="label-uses"]');
+function dialogOf(page: Page): Locator {
+  return page.locator('[data-part="dialog"]');
 }
 
-async function expectOpenedBy(part: Locator, { mark }: LabelSize): Promise<void> {
+async function expectOpenedBy(part: Locator, { view }: LabelSize): Promise<void> {
   const page = part.page();
   await part.scrollIntoViewIfNeeded();
   await settlePage(page);
   const middle = centerOf(await boxOf(part));
   expect(await cursorAt(page, middle)).toBe('zoom-in');
   await page.mouse.click(middle.left, middle.top);
-  const desk = deskOf(page);
-  await expect(desk).toBeVisible();
-  await expect(desk.locator(':checked')).toHaveAttribute('data-mark', mark);
-  await closeDesk(page);
+  await expect(dialogOf(page)).toBeVisible();
+  await expectPhoto(dialogGallery(page), view);
+  await closeDialog(page);
 }
 
 function lineOf(page: Page, { use }: LabelSize): Locator {
@@ -174,9 +182,8 @@ function openerOf(page: Page, size: LabelSize): Locator {
 
 async function openMedium(page: Page): Promise<Locator> {
   await openerOf(page, mediumSize).click();
-  const desk = deskOf(page);
-  await expect(desk).toBeVisible();
-  return desk;
+  await expect(dialogOf(page)).toBeVisible();
+  return dialogGallery(page);
 }
 
 function titleOf({ mark, measure }: LabelSize): string {

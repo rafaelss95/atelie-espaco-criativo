@@ -1,48 +1,24 @@
 ---
 import CloseButton from '#components/CloseButton.astro';
 import type { DialogRoute } from '#source/dialog';
-import { DialogVariant } from '#source/dialog';
 
-type Props = {
-  note?: string;
-  route: DialogRoute;
-  title: string;
-  touchNote?: string;
-  variant?: DialogVariant;
-};
+type Props = { route: DialogRoute; title: string };
 
-const {
-  note,
-  route,
-  title,
-  touchNote = note,
-  variant = DialogVariant.PLAIN,
-} = Astro.props;
-const noteId = `${route}-note`;
+const { route, title } = Astro.props;
 const titleId = `${route}-title`;
 ---
 <dialog
-  aria-describedby={note == null ? undefined : noteId}
   aria-labelledby={titleId}
   class="dialog"
   data-part="dialog"
-  data-variant={variant}
   id={route}
   tabindex="-1"
 >
   <div class="dialog-body" data-part="dialog-body">
     <div class="dialog-head">
-      <div class="dialog-words">
-        <h2 class="dialog-title title" id={titleId}>
-          {title}
-        </h2>
-        {note != null && (
-          <p class="dialog-note" id={noteId}>
-            <span class="dialog-note-mouse">{note}</span>
-            <span class="dialog-note-touch">{touchNote}</span>
-          </p>
-        )}
-      </div>
+      <h2 class="dialog-title title" id={titleId}>
+        {title}
+      </h2>
       <CloseButton />
     </div>
     <slot />
@@ -78,43 +54,15 @@ const titleId = `${route}-title`;
   .dialog-head {
     align-items: center;
     display: flex;
-    gap: var(--dialog-head-gap, var(--space-12));
+    gap: var(--space-12);
     justify-content: space-between;
     padding: var(--dialog-head-padding, 0);
-  }
-
-  .dialog-note {
-    color: var(--color-text-muted);
-    font-size: clamp(
-      var(--font-size-12),
-      5.5vw - 0.375rem,
-      var(--font-size-14)
-    );
-    font-weight: 700;
-    line-height: var(--line-height-cozy);
-  }
-
-  .dialog-note-mouse {
-    @media (hover: none) {
-      display: none;
-    }
-  }
-
-  .dialog-note-touch {
-    @media (hover: hover) {
-      display: none;
-    }
   }
 
   .dialog-title {
     font-size: var(--font-size-26);
     line-height: var(--line-height-flat);
     text-wrap: balance;
-  }
-
-  .dialog-words {
-    display: grid;
-    gap: var(--space-4);
   }
 
   .dialog::backdrop {
@@ -129,30 +77,6 @@ const titleId = `${route}-title`;
   .dialog[data-closing]::backdrop {
     @media (prefers-reduced-motion: no-preference) {
       animation: fade-out var(--duration-200) ease both;
-    }
-  }
-
-  .dialog[data-variant='picture'] {
-    --dialog-gap: 0;
-    --dialog-head-padding: var(--space-6) var(--space-6) var(--space-6)
-      var(--space-20);
-    --dialog-padding: 0;
-
-    @media (--beyond-upright-phone) {
-      --dialog-limit: calc(100dvh - 1rem);
-      --dialog-width: min(
-        100vw - 1rem,
-        var(--picture-width, 36rem),
-        (100dvh - 4.875rem) * var(--picture-ratio, 1)
-      );
-    }
-
-    @media (--upright-phone) {
-      --dialog-border: 0;
-      --dialog-height: 100%;
-      --dialog-limit: none;
-      --dialog-radius: 0;
-      --dialog-width: 100%;
     }
   }
 

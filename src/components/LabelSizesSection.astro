@@ -3,7 +3,7 @@ import LabelSizes from '#components/LabelSizes.astro';
 import RulerIcon from '#components/RulerIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
-import ShowLabelUses from '#components/ShowLabelUses.astro';
+import ShowLabelPhotos from '#components/ShowLabelPhotos.astro';
 import { copy } from '#source/copy';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { LABEL_SIZES_ID } from '#source/school-label-path';
@@ -15,5 +15,5 @@ import { LABEL_SIZES_ID } from '#source/school-label-path';
     label={copy.text.labelSizesChip}
   />
   <LabelSizes />
-  <ShowLabelUses category={SchoolLabelCategory.KIT} />
+  <ShowLabelPhotos category={SchoolLabelCategory.KIT} />
 </Section>

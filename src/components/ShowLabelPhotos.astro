@@ -1,0 +1,243 @@
+---
+import Dialog from '#components/Dialog.astro';
+import LabelBadge from '#components/LabelBadge.astro';
+import LabelGallery from '#components/LabelGallery.astro';
+import type { SchoolLabelCategory } from '#source/school-label-category';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy, labelUsesNote } from '#source/copy';
+import { DialogRoute } from '#source/dialog';
+import { LabelGalleryPlace } from '#source/label-gallery-place';
+import { itemPhotos, usePhotos } from '#source/label-photos';
+
+type Props = { category: SchoolLabelCategory; label?: SchoolLabel };
+
+const { category, label } = Astro.props;
+const photos = label == null ? usePhotos(category) : itemPhotos(category);
+const [route, title] =
+  label == null
+    ? [DialogRoute.LABEL_USES, copy.text.labelUsesLink]
+    : [DialogRoute.LABEL_PICTURE, label.name];
+---
+<div class="show-label-photos">
+  <Dialog route={route} title={title}>
+    <div
+      class="show-label-photos-contents"
+      data-part="label-gallery"
+      data-sample-class={copy.text.schoolClassLabel}
+      data-sample-name={copy.text.childNameLabel}
+    >
+      <div class="show-label-photos-frame">
+        <LabelGallery
+          label={label}
+          photos={photos}
+          place={LabelGalleryPlace.DIALOG}
+        />
+      </div>
+      <div class="show-label-photos-foot">
+        <div aria-live="polite" class="show-label-photos-texts">
+          {photos.map(({ mark, name, things, use }, index) => (
+            <div
+              class="show-label-photos-text"
+              data-current={index === 0 ? '' : undefined}
+              data-part="gallery-text"
+            >
+              <p class="show-label-photos-words">
+                {mark.length > 0 && <LabelBadge mark={mark} />}
+                <strong class="show-label-photos-name">{name}</strong>
+                {things.length > 0 && <span>{things}</span>}
+              </p>
+              {label != null && use != null && (
+                <p class="show-label-photos-note" data-part="gallery-name-hint">
+                  {copy.text.labelUsesNameHint}
+                </p>
+              )}
+              <p
+                class="show-label-photos-note"
+                data-part="gallery-note"
+                data-private
+                hidden={label != null && use != null}
+              >
+                {labelUsesNote('')}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div
+          aria-label={copy.text.labelPhotosLabel}
+          class="show-label-photos-dots"
+          role="group"
+        >
+          {photos.map((photo, index) => (
+            <button
+              aria-current={index === 0 ? 'true' : undefined}
+              aria-label={photo.title}
+              class="show-label-photos-dot"
+              data-part="gallery-choice"
+              data-tooltip={photo.title}
+              type="button"
+            ></button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Dialog>
+</div>
+<style>
+  .show-label-photos {
+    --dialog-gap: 0;
+    --dialog-head-padding: var(--space-6) var(--space-6) var(--space-6)
+      var(--space-20);
+    --dialog-padding: 0;
+    display: contents;
+
+    @media (--beyond-slim-phone) {
+      --dialog-limit: calc(100dvh - 1rem);
+    }
+
+    @media (--low-wide) {
+      --dialog-width: min(44rem, 100vw - 1rem);
+    }
+
+    @media (--slim-phone) {
+      --dialog-border: 0;
+      --dialog-height: 100%;
+      --dialog-limit: none;
+      --dialog-radius: 0;
+      --dialog-width: 100%;
+    }
+
+    @media (--tall-beyond-slim-phone) {
+      --dialog-width: min(38rem, 100vw - 1rem, (100dvh - 14.75rem) * 27 / 28.1);
+    }
+  }
+
+  .show-label-photos-contents {
+    display: grid;
+    min-height: 0;
+
+    @media (--low-wide) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    @media (--slim-phone) {
+      grid-template-rows: minmax(0, 133vw) 1fr;
+    }
+  }
+
+  .show-label-photos-dot {
+    -webkit-tap-highlight-color: transparent;
+    align-items: center;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--radius-12);
+    display: flex;
+    height: 2.25rem;
+    justify-content: center;
+    padding: 0;
+    width: 2.25rem;
+  }
+
+  .show-label-photos-dot::before {
+    background-color: var(--dot-color, var(--color-border-accent-soft));
+    border-radius: var(--radius-pill);
+    content: '';
+    height: 0.625rem;
+    width: var(--dot-width, 0.625rem);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--duration-250) ease,
+        width var(--duration-350) var(--ease-spring);
+    }
+  }
+
+  .show-label-photos-dot:active {
+    opacity: var(--opacity-pressed);
+  }
+
+  .show-label-photos-dot:hover:not([aria-current]) {
+    @media (hover: hover) {
+      --dot-color: var(--color-text-muted);
+    }
+  }
+
+  .show-label-photos-dot[aria-current] {
+    --dot-color: var(--color-accent);
+    --dot-width: 1.625rem;
+  }
+
+  .show-label-photos-dots {
+    display: flex;
+  }
+
+  .show-label-photos-foot {
+    align-content: center;
+    display: grid;
+    gap: var(--space-6);
+    justify-items: center;
+    padding: var(--space-12) var(--space-16)
+      max(var(--space-10), env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .show-label-photos-frame {
+    position: relative;
+
+    @media (--beyond-slim-phone) {
+      aspect-ratio: 27 / 28.1;
+    }
+
+    @media (--low-wide) {
+      height: min(calc(100dvh - 4.875rem), 27rem);
+    }
+  }
+
+  .show-label-photos-name {
+    color: var(--color-heading);
+    font-size: var(--font-size-18);
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .show-label-photos-note {
+    align-content: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-cozy);
+    min-height: 3lh;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .show-label-photos-text {
+    align-content: center;
+    display: grid;
+    gap: var(--space-4);
+    grid-area: 1 / 1;
+  }
+
+  .show-label-photos-text:not([data-current]) {
+    visibility: hidden;
+  }
+
+  .show-label-photos-texts {
+    display: grid;
+  }
+
+  .show-label-photos-words {
+    --label-badge-border: 0;
+    --label-badge-font-size: var(--font-size-14);
+    --label-badge-shadow: none;
+    --label-badge-size: 1.75rem;
+    align-items: center;
+    color: var(--color-text);
+    display: flex;
+    font-size: var(--font-size-16);
+    font-weight: 600;
+    gap: var(--space-8);
+    justify-content: center;
+    line-height: var(--line-height-snug);
+    min-height: 1.75rem;
+  }
+</style>

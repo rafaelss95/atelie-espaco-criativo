@@ -7,7 +7,6 @@ import {
   placeAbovePage,
   settleDialog,
 } from '#scripts/dialog-history';
-import { startDialogPicture } from '#scripts/dialog-picture';
 import { closestPart, findPart, findParts } from '#scripts/elements';
 import { DIALOG_OPENING_EVENT } from '#source/dialog';
 
@@ -18,7 +17,6 @@ export function startDialogs({ signal }: Page): void {
   };
   for (const dialog of dialogs) {
     startDialog(dialog, signal);
-    startDialogPicture(dialog, signal);
   }
   for (const opener of findParts('dialog-open', HTMLButtonElement)) {
     const open = (): void => {

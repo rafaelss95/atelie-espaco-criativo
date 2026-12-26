@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { holdPictures } from '#tests/browser/helpers/hold-pictures';
+import { openPhoto, pageGallery, photoButton } from '#tests/browser/helpers/label-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
@@ -18,6 +19,8 @@ import { expectWholeProduct, products } from '#tests/browser/helpers/whole-produ
 const CARD_BORDERS_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const MIDDLE_IN_PIXELS = 3;
+const PHOTO_RATIO = 1.09;
+const SMALLEST_SHOWN_SHARE = 0.7;
 const TALLEST_NOTES_IN_PIXELS = 130;
 const labels = [
   { name: 'Kit Maternal', slug: 'kit-maternal' },
@@ -49,9 +52,9 @@ for (const { name, slug } of labels) {
       await page.setViewportSize(viewport);
       await page.goto(`/catalogo/${slug}`);
       const allow = await holdPictures(page);
-      await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
+      await openPhoto(page);
       const dialog = page.getByRole('dialog', { exact: true, name });
-      const frame = dialog.locator('[data-part="picture-frame"]');
+      const frame = dialog.locator('[data-part="gallery-frame"]');
       await settlePage(page);
       const { height: dialogHeight } = await boxOf(dialog);
       const { height: frameHeight } = await boxOf(frame);
@@ -60,7 +63,9 @@ for (const { name, slug } of labels) {
       await expectHeight(dialog, dialogHeight);
       await expectHeight(frame, frameHeight);
       await expect(frame).toBeInViewport({ ratio: 1 });
-      const { width: dialogWidth } = await boxOf(dialog.getByRole('img'));
+      const { width: dialogWidth } = await boxOf(
+        dialog.locator('[data-part="school-label-picture"]'),
+      );
       const { width: pageWidth } = await boxOf(
         page.locator('[data-part="school-label-picture"]').first(),
       );
@@ -86,7 +91,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
     await page.setViewportSize(viewport);
     await page.goto('/catalogo/kit-basico');
     await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
-    await page.getByRole('button', { description: copy.text.enlargePictureLabel }).press('Enter');
+    await photoButton(pageGallery(page)).press('Enter');
     const dialog = page.getByRole('dialog');
     const close = dialog.getByRole('button', { name: copy.text.closeButton });
     await expect(dialog).toBeFocused();
@@ -99,7 +104,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
 }
 
 for (const slug of kitSlugs) {
-  test(`the tall photo of ${slug} fills its card down to the link on a wide screen @no-tablet`, async ({
+  test(`the tall photo of ${slug} fills its card down to the thumbnails on a wide screen @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
@@ -108,25 +113,32 @@ for (const slug of kitSlugs) {
     const picture = page.locator('[data-part="school-label-picture"]').first();
     await expect.poll(() => photoRatio(picture)).toBeGreaterThan(TALL_RATIO);
     const { height, width } = await boxOf(picture);
-    const uses = await boxOf(page.locator('[data-part="label-uses-button"]'));
-    expect(card.height - height - uses.height).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
+    const thumbnails = await boxOf(page.locator('[data-part="gallery-thumbnails"]'));
+    expect(card.height - height - thumbnails.height).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
     expect(card.width - width).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
   });
 
-  test(`a small laptop shows the whole photo of ${slug} @no-tablet`, async ({ page }) => {
+  test(`a small laptop gives the photo of ${slug} the shape of the photos of its uses @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(laptopViewport);
     await page.goto(`/catalogo/${slug}`);
     const picture = page.locator('[data-part="school-label-picture"]').first();
     const { height, width } = await boxOf(picture);
-    await expect.poll(() => photoRatio(picture)).toBeCloseTo(height / width, 1);
+    expect(height / width).toBeCloseTo(PHOTO_RATIO, 1);
+    const shownShare = async (): Promise<number> => {
+      const ratio = (await photoRatio(picture)) / PHOTO_RATIO;
+      return Math.min(ratio, 1 / ratio);
+    };
+    await expect.poll(shownShare).toBeGreaterThan(SMALLEST_SHOWN_SHARE);
   });
 }
 
 test('a pencil writes in the place of a picture that is still loading', async ({ page }) => {
   const allow = await holdPictures(page);
   await page.goto('/catalogo/kit-maternal', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
-  const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
+  const gallery = await openPhoto(page);
+  const frame = gallery.locator('[data-part="gallery-frame"]');
   await expect(frame).toHaveAttribute('data-loading');
   await expect(frame.getByText(copy.text.pictureLoading)).toBeVisible();
   allow();
@@ -152,7 +164,7 @@ for (const viewport of [desktopViewport, phoneViewport, tabletViewport]) {
 }
 
 for (const path of sheetPaths) {
-  test(`the notice sits in the middle of the room below the link on ${path} @no-tablet`, async ({
+  test(`the notice sits in the middle of the room below the thumbnails on ${path} @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
@@ -160,8 +172,8 @@ for (const path of sheetPaths) {
     const contents = page.locator('[data-part="label-contents"]');
     const card = await boxOf(contents);
     const notice = await boxOf(contents.locator('[data-part="sheet-notice"]'));
-    const uses = await boxOf(contents.locator('[data-part="label-uses-button"]'));
-    const above = notice.y - uses.y - uses.height;
+    const thumbnails = await boxOf(contents.locator('[data-part="gallery-thumbnails"]'));
+    const above = notice.y - thumbnails.y - thumbnails.height;
     const below = card.y + card.height - notice.y - notice.height;
     expect(above).toBeGreaterThan(MIDDLE_IN_PIXELS);
     expect(Math.abs(above - below)).toBeLessThanOrEqual(MIDDLE_IN_PIXELS);

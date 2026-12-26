@@ -2,11 +2,20 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelSizeTitle } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import {
+  choicesOf,
+  dialogGallery,
+  expectPhoto,
+  galleryItems,
+  kitViews,
+  openPhoto,
+  pageGallery,
+  photoButton,
+} from '#tests/browser/helpers/label-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 
 const CHILD_NAME = 'Laura';
 const EDGE_IN_PIXELS = 2;
-const KEYCHAIN_PATH = '/catalogo/chaveiro';
 const KIT_NAME = 'Kit Básico';
 const KIT_PATH = '/catalogo/kit-basico';
 const PLACE_TOLERANCE_IN_PIXELS = 1;
@@ -40,17 +49,17 @@ const closings = [
 ];
 
 for (const { close, way } of closings) {
-  test(`${way} closes the desk and keeps the page, the order, and its place @safari`, async ({
+  test(`${way} closes the photo and keeps the page, the order, and its place @safari`, async ({
     page,
   }) => {
     await page.goto(KIT_PATH);
     await nameField(page).fill(CHILD_NAME);
-    const opener = usesButton(page);
+    const opener = photoButton(pageGallery(page));
     await opener.scrollIntoViewIfNeeded();
     await settlePage(page);
     const before = await boxOf(opener);
     await opener.click();
-    await expect(page).toHaveURL(`${KIT_PATH}?onde-usar`);
+    await expect(page).toHaveURL(`${KIT_PATH}?foto`);
     await settlePage(page);
     await close(page);
     await expect(dialogOf(page)).toBeHidden();
@@ -63,8 +72,8 @@ for (const { close, way } of closings) {
   test(`no step is left in the history after ${way} @safari`, async ({ page }) => {
     await page.goto('/');
     await page.goto(KIT_PATH);
-    for (const opener of [usesButton(page), usesButton(page)]) {
-      await opener.click();
+    for (const gallery of [pageGallery(page), pageGallery(page)]) {
+      await photoButton(gallery).click();
       await settlePage(page);
       await close(page);
       await expect(dialogOf(page)).toBeHidden();
@@ -77,8 +86,8 @@ for (const { close, way } of closings) {
   test(`${way} closes a dialog that came from a link, after a touch on it @safari`, async ({
     page,
   }) => {
-    await page.goto(`${KIT_PATH}?onde-usar=medias`);
-    await sizeButton(page, 'G').click();
+    await page.goto(`${KIT_PATH}?foto=medias`);
+    await choicesOf(dialogGallery(page)).last().click();
     await settlePage(page);
     await close(page);
     await expect(dialogOf(page)).toBeHidden();
@@ -90,7 +99,7 @@ for (const { close, way } of closings) {
 for (const { close, way } of closings.filter((closing) => closing !== backButton)) {
   test(`${way} closes a dialog that came from a link at once @safari`, async ({ page }) => {
     await page.goto('/');
-    await page.goto(`${KIT_PATH}?onde-usar=medias`);
+    await page.goto(`${KIT_PATH}?foto=medias`);
     await expect(dialogOf(page)).toBeVisible();
     await settlePage(page);
     await close(page);
@@ -103,7 +112,7 @@ for (const { close, way } of closings.filter((closing) => closing !== backButton
 
 test('the enlarged picture has an address of its own', async ({ page }) => {
   await page.goto(KIT_PATH);
-  await pictureButton(page).click();
+  await openPhoto(page);
   await expect(page).toHaveURL(`${KIT_PATH}?foto`);
   await expect(page.getByRole('dialog', { name: KIT_NAME })).toBeVisible();
 });
@@ -113,35 +122,30 @@ test('the address of the enlarged picture opens it @safari', async ({ page }) =>
   await expect(page.getByRole('dialog', { name: KIT_NAME })).toBeVisible();
 });
 
-test('the address follows the size without another step in the history', async ({ page }) => {
+test('the address follows the photo without another step in the history', async ({ page }) => {
   await page.goto(KIT_PATH);
-  await usesButton(page).click();
-  for (const { mark, search } of [
-    { mark: 'P', search: '?onde-usar=pequenas' },
-    { mark: 'G', search: '?onde-usar=grandes' },
-    { mark: '', search: '?onde-usar' },
-    { mark: 'M', search: '?onde-usar=medias' },
-  ]) {
-    await sizeButton(page, mark).click();
-    await expect(page).toHaveURL(`${KIT_PATH}${search}`);
+  const gallery = await openPhoto(page);
+  for (const [index, view] of [...kitViews.entries()].toReversed()) {
+    await choicesOf(gallery).nth(index).click();
+    await expect(page).toHaveURL(`${KIT_PATH}?foto${view.length > 0 ? `=${view}` : ''}`);
   }
   await page.goBack();
   await expect(dialogOf(page)).toBeHidden();
   await expect(page).toHaveURL(KIT_PATH);
 });
 
-for (const { mark, path, view } of [
-  { mark: 'backpack', path: KEYCHAIN_PATH, view: 'mochilas' },
-  { mark: 'bottle', path: STICKER_PATH, view: 'garrafas' },
-  { mark: 'container', path: STICKER_PATH, view: 'vasilhas' },
-  { mark: 'cup', path: STICKER_PATH, view: 'copos' },
-  { mark: 'lunch-bag', path: KEYCHAIN_PATH, view: 'lancheiras' },
-  { mark: 'pencil-case', path: KEYCHAIN_PATH, view: 'estojos' },
-]) {
-  test(`the address of ${view} opens the desk near them @safari`, async ({ page }) => {
-    await page.goto(`${path}?onde-usar=${view}`);
-    await expect(chosenSize(page)).toHaveAttribute('data-mark', mark);
-    await expect(page).toHaveURL(`${path}?onde-usar=${view}`);
+for (const { path, views } of galleryItems) {
+  test(`every photo of ${path} has an address that opens it, on the page too @safari`, async ({
+    page,
+  }) => {
+    for (const view of views.slice(1)) {
+      await page.goto(`${path}?foto=${view}`);
+      await expectPhoto(dialogGallery(page), view);
+      await expect(page).toHaveURL(`${path}?foto=${view}`);
+      await page.keyboard.press('Escape');
+      await expect(dialogOf(page)).toBeHidden();
+      await expectPhoto(pageGallery(page), view);
+    }
   });
 }
 
@@ -153,21 +157,23 @@ test('a size of the home page has an address that opens it again @safari', async
     .click();
   await expect(page).toHaveURL('/?onde-usar=medias');
   await page.reload();
-  await expect(chosenSize(page)).toHaveAttribute('data-mark', 'M');
+  await expectPhoto(dialogGallery(page), 'medias');
   await page.goBack();
   await expect(dialogOf(page)).toBeHidden();
   await expect(page).toHaveURL('/');
 });
 
-test('the forward button opens the desk again, near the same size @safari', async ({ page }) => {
+test('the forward button opens the same photo again @safari', async ({ page }) => {
   await page.goto(KIT_PATH);
-  await usesButton(page).click();
-  await sizeButton(page, 'G').click();
+  await choicesOf(await openPhoto(page))
+    .last()
+    .click();
+  await expect(page).toHaveURL(`${KIT_PATH}?foto=grandes`);
   await page.goBack();
   await expect(dialogOf(page)).toBeHidden();
   await page.goForward();
-  await expect(chosenSize(page)).toHaveAttribute('data-mark', 'G');
-  await expect(page).toHaveURL(`${KIT_PATH}?onde-usar=grandes`);
+  await expectPhoto(dialogGallery(page), 'grandes');
+  await expect(page).toHaveURL(`${KIT_PATH}?foto=grandes`);
 });
 
 test('the pages before and after a dialog still open with the buttons of the browser', async ({
@@ -176,7 +182,7 @@ test('the pages before and after a dialog still open with the buttons of the bro
   await page.goto('/');
   await page.getByRole('main').getByRole('link', { name: KIT_NAME }).click();
   await expect(page).toHaveURL(KIT_PATH);
-  await usesButton(page).click();
+  await openPhoto(page);
   await page.goBack();
   await expect(dialogOf(page)).toBeHidden();
   await page.goBack();
@@ -196,18 +202,26 @@ test('an address with a dialog that the page does not have shows the page alone'
   await expect(dialogOf(page)).toBeHidden();
 });
 
-test('an address with a size that the desk does not have shows the whole desk', async ({
+test('an address with a photo that the item does not have shows its first one', async ({
   page,
 }) => {
-  await page.goto(`${STICKER_PATH}?onde-usar=pequenas`);
-  await expect(chosenSize(page)).toHaveAttribute('data-mark', '');
-  await expect(page).toHaveURL(`${STICKER_PATH}?onde-usar`);
+  await page.goto(`${STICKER_PATH}?foto=pequenas`);
+  await expectPhoto(dialogGallery(page), '');
+  await expect(page).toHaveURL(`${STICKER_PATH}?foto`);
+});
+
+test('an address with a size that the home page does not have shows the whole desk', async ({
+  page,
+}) => {
+  await page.goto('/?onde-usar=copos');
+  await expectPhoto(dialogGallery(page), '');
+  await expect(page).toHaveURL('/?onde-usar');
 });
 
 test('the rest of the address stays while a dialog opens and closes', async ({ page }) => {
   await page.goto(`${KIT_PATH}?origem=story#content`);
-  await usesButton(page).click();
-  await expect(page).toHaveURL(`${KIT_PATH}?origem=story&onde-usar#content`);
+  await openPhoto(page);
+  await expect(page).toHaveURL(`${KIT_PATH}?origem=story&foto#content`);
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(`${KIT_PATH}?origem=story#content`);
 });
@@ -230,26 +244,10 @@ test('search engines read one address for the page and its dialogs', async ({ pa
   await expect(canonical).toHaveAttribute('href', href);
 });
 
-function chosenSize(page: Page): Locator {
-  return dialogOf(page).locator(':checked');
-}
-
 function dialogOf(page: Page): Locator {
   return page.getByRole('dialog');
 }
 
 function nameField(page: Page): Locator {
   return page.getByRole('textbox', { name: copy.text.childNameLabel });
-}
-
-function pictureButton(page: Page): Locator {
-  return page.getByRole('button', { exact: true, name: KIT_NAME });
-}
-
-function sizeButton(page: Page, mark: string): Locator {
-  return dialogOf(page).locator(`[data-part="label-uses-option"][data-mark="${mark}"]`);
-}
-
-function usesButton(page: Page): Locator {
-  return page.getByRole('button', { name: copy.text.labelUsesLink });
 }

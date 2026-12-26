@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { holdPictures, isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
+import { pageGallery, photoButton } from '#tests/browser/helpers/label-gallery';
 import { phoneViewport } from '#tests/browser/helpers/viewports';
 
 const COPIES_WITH_THE_KIT = 3;
@@ -19,7 +20,7 @@ for (const path of itemPaths) {
   }) => {
     const allow = await holdPictures(page);
     await page.goto(path, { waitUntil: 'domcontentloaded' });
-    const picture = page.locator('[data-part="label-picture"]');
+    const picture = pageGallery(page);
     await expect(loadingOf(picture)).toBeVisible();
     await expect(picture.getByRole('status').first()).toHaveText(
       new RegExp(copy.text.pictureLoading, 'u'),
@@ -31,7 +32,7 @@ for (const path of itemPaths) {
   test(`the photo of ${path} arrives without moving the page`, async ({ page }) => {
     const allow = await holdPictures(page);
     await page.goto(path, { waitUntil: 'domcontentloaded' });
-    const picture = page.locator('[data-part="label-picture"]');
+    const picture = pageGallery(page).locator('[data-part="gallery-frame"]');
     await expect(loadingOf(picture)).toBeVisible();
     const waiting = await boxOf(picture);
     allow();
@@ -46,7 +47,7 @@ test('the pencil writes before the scripts of the page arrive @safari', async ({
   await holdPictures(page);
   await holdScripts(page);
   await page.goto('/catalogo/kit-basico', { waitUntil: 'commit' });
-  const loading = loadingOf(page.locator('[data-part="label-picture"]'));
+  const loading = loadingOf(pageGallery(page));
   await expect(loading).toHaveCSS('opacity', '1');
   await expect(loading).toBeInViewport();
 });
@@ -54,11 +55,11 @@ test('the pencil writes before the scripts of the page arrive @safari', async ({
 test('a photo covers the pencil before the scripts of the page arrive', async ({ page }) => {
   await holdScripts(page);
   await page.goto('/catalogo/kit-basico', { waitUntil: 'commit' });
-  const frame = page.locator('[data-part="label-picture"]');
+  const frame = pageGallery(page);
   const photo = frame.locator('[data-part="school-label-picture"]').first();
   await expect.poll(() => isPictureDrawn(photo)).toBe(true);
   await expect(loadingOf(frame)).toHaveCSS('opacity', '1');
-  await photo.click({ trial: true });
+  await photoButton(frame).click({ trial: true });
 });
 
 test('a small pencil writes on the card of a kit until its photo arrives', async ({ page }) => {

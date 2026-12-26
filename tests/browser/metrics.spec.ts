@@ -4,9 +4,17 @@ import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import type { MetricsVisit } from '#tests/browser/helpers/metrics-visit';
 import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice } from '#source/cookie-choice';
-import { copy } from '#source/copy';
+import { copy, labelPhotoCount } from '#source/copy';
 import { PRIVACY_PATH } from '#source/privacy-path';
 import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
+import {
+  choicesOf,
+  expectPhoto,
+  kitViews,
+  openPhoto,
+  pageGallery,
+  shownSlide,
+} from '#tests/browser/helpers/label-gallery';
 import { METRICS_ADDRESS } from '#tests/browser/helpers/metrics-site';
 import { recorderText, visitorOptions, watchMetrics } from '#tests/browser/helpers/metrics-visit';
 import { settlePage } from '#tests/browser/helpers/motion';
@@ -25,7 +33,6 @@ const CHILD_NAME = 'Zuleica Teste';
 const CHILD_NOTES = 'gosta de abacaxi';
 const CHILD_THEME = 'ornitorrinco';
 const EDGE_IN_PIXELS = 1;
-const ENLARGED_DESK_PATTERN = /data-zoom[\\":]+P/u;
 const HIDDEN_NAME_PATTERN = /textContent[\\":]+\*{7}/u;
 const KIT_PATH = '/catalogo/kit-basico';
 const KIT_SLUG = 'kit-basico';
@@ -118,8 +125,8 @@ test('a page opened from a link counts once more', async ({ page }) => {
 
 test('a dialog with its own address is not another page', async ({ page }) => {
   const visit = await openRecordedKit(page);
-  await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
-  await expect(page).toHaveURL(`${KIT_PATH}?onde-usar`);
+  await openPhoto(page);
+  await expect(page).toHaveURL(`${KIT_PATH}?foto`);
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(KIT_PATH);
   await expectHomeCountedNext(page, visit);
@@ -136,22 +143,24 @@ test('nothing records the visit before the visitor accepts', async ({ page }) =>
   expect(recorderText(visit)).not.toContain('whatsapp_clicked');
 });
 
-test('the names on the desk stay out of the recording', async ({ page }) => {
+test('the names on the photos stay out of the recording', async ({ page }) => {
   const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
   await page.goto(KIT_PATH);
   await page.locator('[name="person-name"]').fill(CHILD_NAME);
   await page.locator('[name="label-theme"]').fill(CHILD_THEME);
   await expect.poll(() => recorderText(visit)).toContain('$pageview');
-  await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
-  const desk = page.locator('[data-part="label-uses"]');
-  await expect(desk.locator('[data-part="label-uses-names"]')).toContainText('Zuleica');
-  await expect(desk).toContainText(CHILD_THEME);
-  await desk.locator('[data-part="label-uses-option"][data-mark="P"]').click();
+  const gallery = await openPhoto(page);
+  await choicesOf(gallery).last().click();
+  await expectPhoto(gallery, 'grandes');
+  await expect(shownSlide(gallery)).toContainText('Zuleica');
+  await expect(gallery).toContainText(CHILD_THEME);
+  await page.keyboard.press('Escape');
+  await expectPhoto(pageGallery(page), 'grandes');
   await expect
     .poll(() => recorderText(visit), { timeout: RECORDING_TIMEOUT_IN_MILLISECONDS })
-    .toMatch(ENLARGED_DESK_PATTERN);
+    .toContain(labelPhotoCount(kitViews.length - 1, kitViews.length));
   const sent = recorderText(visit);
-  expect(sent).toContain(copy.text.labelUsesZoomHint);
+  expect(sent).toContain(copy.text.labelUsesLargePicture);
   expect(sent).not.toContain('Zuleica');
   expect(sent).not.toContain(CHILD_THEME);
 });

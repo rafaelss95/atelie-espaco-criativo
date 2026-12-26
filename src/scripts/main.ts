@@ -10,9 +10,10 @@ import { startFaqChildren } from '#scripts/faq-children';
 import { hydrateFeedbacks } from '#scripts/feedbacks';
 import { startFloats } from '#scripts/floats';
 import { startKitCarousel } from '#scripts/kit-carousel';
+import { startLabelGalleries } from '#scripts/label-galleries';
+import { startLabelPhotoNames } from '#scripts/label-photo-names';
 import { startLabelStudents } from '#scripts/label-students';
 import { startLabelTalk } from '#scripts/label-talk';
-import { startLabelUses } from '#scripts/label-uses';
 import { startMetrics } from '#scripts/metrics';
 import { startNavigation } from '#scripts/navigation';
 import { startOrderBar } from '#scripts/order-bar';
@@ -74,7 +75,8 @@ function startPage(signal: AbortSignal): void {
     startFaq,
     startFaqChildren,
     startKitCarousel,
-    startLabelUses,
+    startLabelGalleries,
+    startLabelPhotoNames,
     startLabelStudents,
     startLabelTalk,
     startCapybara,

@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy } from '#source/copy';
 import { boxesOf, boxOf, centerOf, horizontalOverflow } from '#tests/browser/helpers/boxes';
 import { TRANSPARENT } from '#tests/browser/helpers/colors';
 import { settle } from '#tests/browser/helpers/motion';
@@ -18,6 +17,7 @@ import {
 const CARD_BORDERS_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 2;
 const LINE_IN_PIXELS = 1;
+const PAIR = 2;
 const WIDEST_GIFT_GAP_IN_PIXELS = 48;
 const cardParts = ['label-contents', 'label-form', 'label-order', 'school-label-summary'];
 const giftsBySlug = { chaveiro: 0, 'kit-completo': 2, 'kit-maternal': 1 };
@@ -279,30 +279,33 @@ for (const viewport of [
   phoneViewport,
   narrowPhoneViewport,
 ]) {
-  test(`the link to the desk stands right below the picture of every item at ${String(viewport.width)} pixels @no-tablet`, async ({
+  test(`the thumbnails stand right below the picture of every item at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     for (const slug of itemSlugs) {
       await page.goto(`/catalogo/${slug}`);
-      const picture = await boxOf(page.locator('[data-part="label-picture"]'));
-      const row = await boxOf(page.locator('[data-part="label-uses-button"]'));
-      const link = await boxOf(page.getByRole('button', { name: copy.text.labelUsesLink }));
+      const picture = await boxOf(page.locator('[data-part="label-photos"]'));
+      const thumbnails = page.locator('[data-part="gallery-thumbnails"]');
+      const row = await boxOf(thumbnails);
+      const first = await boxOf(thumbnails.getByRole('button').first());
+      const last = await boxOf(thumbnails.getByRole('button').last());
+      const middle = (first.x + last.x + last.width) / PAIR;
       expect(row.y, slug).toBeCloseTo(picture.y + picture.height, 0);
-      expect(centerOf(link).left, slug).toBeCloseTo(centerOf(picture).left, 0);
-      expect(centerOf(link).top, slug).toBeCloseTo(centerOf(row).top, 0);
+      expect(middle, slug).toBeCloseTo(centerOf(picture).left, 0);
+      expect(centerOf(first).top, slug).toBeCloseTo(centerOf(row).top, 0);
       expect(await horizontalOverflow(page), slug).toBeLessThanOrEqual(0);
     }
   });
 }
 
-test('the picture of an item keeps square corners above the link to the desk on a wide screen @no-tablet', async ({
+test('the picture of an item keeps square corners above the thumbnails on a wide screen @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
   for (const slug of itemSlugs) {
     await page.goto(`/catalogo/${slug}`);
-    const picture = page.locator('[data-part="label-picture"]');
+    const picture = page.locator('[data-part="label-photos"]');
     await expect(picture, slug).toHaveCSS('border-bottom-left-radius', '0px');
     await expect(picture, slug).toHaveCSS('border-bottom-right-radius', '0px');
   }

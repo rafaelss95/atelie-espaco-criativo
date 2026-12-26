@@ -17,7 +17,7 @@ const FORM = '[data-part="label-form"]';
 const ORDER = '[data-part="label-order-link"]';
 const ROOM_IN_PIXELS = 12;
 const TOTAL = '[data-part="order-total"]';
-const USES = '[data-part="label-uses-button"]';
+const THUMBNAILS = '[data-part="gallery-thumbnails"]';
 const slugs = ['kit-basico', 'cartela-avulsa', 'chaveiro'];
 
 for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {
@@ -74,18 +74,18 @@ for (const { items, viewport } of [
   { items: ['adesivo-de-vinil', 'chaveiro'], viewport: laptopViewport },
   { items: ['adesivo-de-vinil', 'chaveiro', 'kit-basico'], viewport: desktopViewport },
 ]) {
-  test(`the link to the desk at the foot of the card is as tall as the order button at ${String(viewport.width)} pixels @no-tablet`, async ({
+  test(`the thumbnails at the foot of the card are as tall as the order button at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     for (const slug of items) {
       await page.goto(`/catalogo/${slug}`);
-      const link = await boxOf(page.getByRole('button', { name: copy.text.labelUsesLink }));
       const order = await boxOf(page.locator(ORDER));
-      const uses = await boxOf(page.locator(USES));
-      expect(uses.y, slug).toBeCloseTo(order.y, 1);
-      expect(uses.height, slug).toBeCloseTo(order.height, 1);
-      expect(centerOf(link).top, slug).toBeCloseTo(centerOf(order).top, 1);
+      const row = await boxOf(page.locator(THUMBNAILS));
+      const thumbnail = await boxOf(page.locator(THUMBNAILS).getByRole('button').first());
+      expect(row.y, slug).toBeCloseTo(order.y, 1);
+      expect(row.height, slug).toBeCloseTo(order.height, 1);
+      expect(centerOf(thumbnail).top, slug).toBeCloseTo(centerOf(order).top, 1);
     }
   });
 }

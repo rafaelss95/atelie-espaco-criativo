@@ -107,47 +107,60 @@ export const copy = {
     labelKeychainsChip: 'Chaveiros',
     labelKeychainsHeading: 'Para pendurar na mochila',
     labelKitsChip: 'Kits',
+    labelPhotoDesk: 'Onde usar',
+    labelPhotoItem: 'Foto do item',
+    labelPhotoNext: 'Próxima foto',
+    labelPhotoPrevious: 'Foto anterior',
+    labelPhotosLabel: 'Fotos',
     labelSheetsChip: 'Cartelas avulsas',
     labelSheetsHeading: 'Papel ou vinil',
     labelSizeLargeCardUse: 'Ideal para\ncadernos,\nlivros,\npastas.',
-    labelSizeLargeThings: 'Cadernos, livros,\npastas plásticas',
+    labelSizeLargeThings: 'Cadernos, livros, pastas plásticas',
     labelSizeLargeUse: 'Ideal para cadernos, livros, pastas plásticas.',
     labelSizeMediumCardUse: 'Ideal para\ncolas,\nréguas,\nborrachas.',
-    labelSizeMediumThings: 'Colas, réguas,\nborrachas',
+    labelSizeMediumThings: 'Colas, réguas, borrachas',
     labelSizeMediumUse: 'Ideal para colas, réguas, borrachas.',
     labelSizeSmallCardUse: 'Ideal para\nlápis,\ncanetinhas,\ntesouras.',
-    labelSizeSmallThings: 'Lápis, canetinhas,\ntesouras',
+    labelSizeSmallThings: 'Lápis, canetinhas, tesouras',
     labelSizeSmallUse: 'Ideal para lápis, canetinhas, tesouras.',
     labelSizesChip: 'Tamanhos',
     labelSizesHeading: 'Cada etiqueta no seu lugar',
     labelStickersChip: 'Adesivos de vinil',
     labelStickersHeading: "À prova d'água",
+    labelUsesBackpackPicture: 'Mochila com um chaveiro com nome, preso no bolso',
     labelUsesBackpacks: 'Mochilas',
     labelUsesBackpacksPlace: 'Preso no bolso',
+    labelUsesBottlePicture: 'Garrafa com um adesivo redondo com nome, colado na frente',
     labelUsesBottles: 'Garrafas',
     labelUsesBottlesPlace: 'Colado na frente',
+    labelUsesContainerPicture:
+      'Pote de lanche e marmita, cada um com um adesivo redondo com nome, colado na tampa',
     labelUsesContainers: 'Vasilhas',
     labelUsesContainersPlace: 'Colado na tampa',
+    labelUsesCupPicture: 'Copo com um adesivo redondo com nome, colado no meio',
     labelUsesCups: 'Copos',
     labelUsesCupsPlace: 'Colado no meio',
     labelUsesKeychainPicture:
       'Mesa com estojo, lancheira e mochila, cada um com um chaveiro com nome, ao lado de borracha, canetinha e lápis',
+    labelUsesLargePicture: 'Pasta, caderno e livro, cada um com uma etiqueta grande com nome',
     labelUsesLink: 'Veja onde usar',
+    labelUsesLunchBagPicture: 'Lancheira com um chaveiro com nome, preso na alça',
     labelUsesLunchBags: 'Lancheiras',
     labelUsesLunchBagsPlace: 'Preso na alça',
+    labelUsesMediumPicture: 'Régua, cola e borracha, cada uma com uma etiqueta média com nome',
     labelUsesNameHint: 'Preencha o nome no pedido para ver aqui no lugar de "Nome".',
+    labelUsesPencilCasePicture:
+      'Estojo com um chaveiro com nome, preso no zíper, ao lado de borracha, canetinha e lápis',
     labelUsesPencilCases: 'Estojos',
     labelUsesPencilCasesPlace: 'Preso no zíper',
     labelUsesPicture:
       'Mesa com material escolar etiquetado: lápis, canetinha, tesoura, cola, régua, borracha, caderno, livro e pasta',
+    labelUsesSmallPicture: 'Lápis, canetinha e tesoura, cada um com uma etiqueta pequena com nome',
     labelUsesStickerPicture:
       'Mesa com copo, garrafa, marmita e pote de lanche, cada um com um adesivo redondo com nome',
-    labelUsesTouchHint: 'Toque ou use dois dedos para ampliar.',
-    labelUsesViews: 'O que ver na mesa',
     labelUsesWhole: 'Tudo',
     labelUsesWholeThings: 'A mesa inteira',
-    labelUsesWholeThingsInSizes: 'A mesa inteira,\ncom P, M e G',
-    labelUsesZoomHint: 'Passe o mouse na foto para ampliar.',
+    labelUsesWholeThingsInSizes: 'A mesa inteira, com P, M e G',
     mainNavigationAriaLabel: 'Navegação principal',
     menuTooltip: 'Menu',
     observationsLabel: 'Observações',
@@ -255,6 +268,14 @@ export function labelOrderStudent(value: string): string {
 
 export function labelOrderTotal(value: string): string {
   return `Total: ${value}`;
+}
+
+export function labelPhotoCount(index: number, total: number): string {
+  return `${String(index + 1)}/${String(total)}`;
+}
+
+export function labelPhotoTitle(name: string, things: string): string {
+  return `${name}: ${things}`;
 }
 
 export function labelSizeTitle(mark: string, measure: string): string {

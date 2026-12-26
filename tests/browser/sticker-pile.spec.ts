@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { labelOrderName, schoolLabelClass } from '#source/copy';
 import { boxesOf, boxOf, centerOf } from '#tests/browser/helpers/boxes';
-import { crowdedOrder, fillOrder } from '#tests/browser/helpers/label-uses';
+import { crowdedOrder, fillOrder } from '#tests/browser/helpers/order-fields';
 import { orderMessage } from '#tests/browser/helpers/order-message';
 import { desktopViewport, phoneViewport, tabletViewport } from '#tests/browser/helpers/viewports';
 

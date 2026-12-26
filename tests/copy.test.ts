@@ -9,6 +9,8 @@ import {
   labelOrderNotes,
   labelOrderStudent,
   labelOrderTotal,
+  labelPhotoCount,
+  labelPhotoTitle,
   labelUsesNote,
   productionTimeAnswer,
   productionTimeDetail,
@@ -56,7 +58,12 @@ test('writes the extra into the pages and the order', () => {
   expect(labelOrderTotal('R$ 43,00')).toBe('Total: R$ 43,00');
 });
 
-test('tells that the art on the desk is an example', () => {
+test('counts the photos of an item from one and names the use of each', () => {
+  expect(labelPhotoCount(0, SEVERAL)).toBe('1/5');
+  expect(labelPhotoTitle('Coalas', 'Na frente')).toBe('Coalas: Na frente');
+});
+
+test('tells that the art on a photo of a use is an example', () => {
   expect(labelUsesNote('')).toBe(
     'Esta imagem é ilustrativa. A arte do pedido segue o tema escolhido e só é produzida depois de sua aprovação.',
   );

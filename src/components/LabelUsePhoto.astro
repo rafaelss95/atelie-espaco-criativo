@@ -1,0 +1,246 @@
+---
+import { Picture } from 'astro:assets';
+import LabelBadge from '#components/LabelBadge.astro';
+import type { LabelUse } from '#source/label-uses';
+
+type Props = { pins: ReadonlyArray<string>; sizes: string; use: LabelUse };
+
+const { pins, sizes, use } = Astro.props;
+const { labels, photo, picture, pictureAlt } = use;
+const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
+---
+<div class="label-use-photo" data-photo={photo}>
+  <div class="label-use-photo-scene" data-part="label-use-scene">
+    <Picture
+      alt={pictureAlt}
+      class="label-use-photo-picture"
+      fallbackFormat="webp"
+      formats={['avif']}
+      loading="lazy"
+      quality={60}
+      sizes={sizes}
+      src={picture}
+      widths={[480, 720, 1080, picture.width]}
+    />
+    <svg
+      aria-hidden="true"
+      class="label-use-photo-names lettering"
+      data-private
+      viewBox={viewBox}
+    >
+      {labels.map(({ matrix, shape }) => (
+        <g
+          data-part="label-use-name"
+          data-shape={shape}
+          transform={`matrix(${matrix})`}
+        />
+      ))}
+    </svg>
+    {pins.map((mark) => (
+      <span
+        aria-hidden="true"
+        class="label-use-photo-pin"
+        data-mark={mark}
+        data-part="label-use-pin"
+      >
+        <span class="label-use-photo-ball lift">
+          <LabelBadge mark={mark} />
+        </span>
+      </span>
+    ))}
+  </div>
+</div>
+<style>
+  .label-use-photo {
+    --photo-foot: 2.375rem;
+    --photo-room: calc(100cqh - var(--photo-foot) - var(--photo-head, 0rem));
+    container-type: size;
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .label-use-photo-ball {
+    cursor: pointer;
+    display: block;
+    position: relative;
+  }
+
+  .label-use-photo-ball::after {
+    content: '';
+    inset: -0.375rem;
+    position: absolute;
+  }
+
+  .label-use-photo-ball:active {
+    filter: brightness(0.9);
+  }
+
+  .label-use-photo-names {
+    fill: var(--label-ink);
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    text-anchor: middle;
+    text-rendering: geometricprecision;
+    width: 100%;
+  }
+
+  .label-use-photo-picture {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .label-use-photo-pin {
+    --label-badge-border: calc(var(--label-badge-size) * 0.07);
+    --label-badge-font-size: calc(var(--label-badge-size) * 0.55);
+    --label-badge-size: min(9cqw, 2.5rem);
+    pointer-events: auto;
+    position: absolute;
+    translate: -50% -100%;
+  }
+
+  .label-use-photo-pin[data-mark='G'] {
+    left: 49.1%;
+    top: 56.8%;
+  }
+
+  .label-use-photo-pin[data-mark='M'] {
+    left: 49%;
+    top: 28.4%;
+  }
+
+  .label-use-photo-pin[data-mark='P'] {
+    left: 24.2%;
+    top: 25.5%;
+  }
+
+  .label-use-photo-pin[data-mark='backpack'] {
+    left: 67.7%;
+    top: 42.4%;
+  }
+
+  .label-use-photo-pin[data-mark='bottle'] {
+    left: 44.4%;
+    top: 47.5%;
+  }
+
+  .label-use-photo-pin[data-mark='container'] {
+    left: 72.3%;
+    top: 44.5%;
+  }
+
+  .label-use-photo-pin[data-mark='cup'] {
+    left: 19.9%;
+    top: 46.6%;
+  }
+
+  .label-use-photo-pin[data-mark='lunch-bag'] {
+    left: 36.7%;
+    top: 55.3%;
+  }
+
+  .label-use-photo-pin[data-mark='pencil-case'] {
+    left: 33.5%;
+    top: 38.3%;
+  }
+
+  .label-use-photo-scene {
+    --scene-height: calc(var(--scene-width) / (var(--photo-ratio)));
+    --scene-width: max(
+      100cqw,
+      100cqh * (var(--photo-ratio)),
+      min(
+        100cqw / var(--things-width),
+        var(--photo-room) * (var(--photo-ratio)) / var(--things-height)
+      )
+    );
+    left: calc((100cqw - var(--scene-width)) / 2);
+    position: absolute;
+    top: clamp(
+      100cqh - var(--scene-height),
+      max(
+        var(--photo-head, 0rem) + (var(--photo-room) - var(--scene-height)) / 2,
+        var(--scene-height) * (var(--things-height) - 1) / 2
+      ),
+      0rem
+    );
+    width: var(--scene-width);
+  }
+
+  .label-use-photo-scene::before {
+    background-color: var(--desk-dimmer);
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .label-use-photo[data-photo='backpack'] {
+    --photo-ratio: 1544 / 1949;
+    --things-height: 0.66;
+    --things-width: 0.72;
+  }
+
+  .label-use-photo[data-photo='bottle'] {
+    --photo-ratio: 1800 / 1770;
+    --things-height: 0.848;
+    --things-width: 0.496;
+  }
+
+  .label-use-photo[data-photo='container'] {
+    --photo-ratio: 1800 / 2220;
+    --things-height: 0.676;
+    --things-width: 0.636;
+  }
+
+  .label-use-photo[data-photo='cup'] {
+    --photo-ratio: 1800 / 1770;
+    --things-height: 0.848;
+    --things-width: 0.521;
+  }
+
+  .label-use-photo[data-photo='keychain-desk'],
+  .label-use-photo[data-photo='sticker-desk'] {
+    --photo-ratio: 1800 / 2831;
+    --things-height: 0.541;
+    --things-width: 0.818;
+  }
+
+  .label-use-photo[data-photo='large'] {
+    --photo-ratio: 1524 / 1671;
+    --things-height: 0.76;
+    --things-width: 0.768;
+  }
+
+  .label-use-photo[data-photo='lunch-bag'] {
+    --photo-ratio: 1709 / 1851;
+    --things-height: 0.81;
+    --things-width: 0.685;
+  }
+
+  .label-use-photo[data-photo='medium'] {
+    --photo-ratio: 1728 / 1671;
+    --things-height: 0.862;
+    --things-width: 0.677;
+  }
+
+  .label-use-photo[data-photo='pencil-case'] {
+    --photo-ratio: 1490 / 1950;
+    --things-height: 0.637;
+    --things-width: 0.785;
+  }
+
+  .label-use-photo[data-photo='school-desk'] {
+    --photo-ratio: 1800 / 1964;
+    --things-height: 0.78;
+    --things-width: 0.818;
+  }
+
+  .label-use-photo[data-photo='small'] {
+    --photo-ratio: 1371 / 1672;
+    --things-height: 0.683;
+    --things-width: 0.854;
+  }
+</style>

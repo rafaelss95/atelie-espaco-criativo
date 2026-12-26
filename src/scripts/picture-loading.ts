@@ -5,7 +5,7 @@ export function startLabelPictures({ signal }: Page): void {
   watchLabelPictures(document, signal);
 }
 
-export function startPictureLoading(
+function startPictureLoading(
   frame: HTMLElement,
   picture: HTMLImageElement,
   signal: AbortSignal,

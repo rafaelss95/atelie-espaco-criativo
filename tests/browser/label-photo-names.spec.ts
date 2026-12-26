@@ -1,0 +1,105 @@
+import type { Locator } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { copy, labelUsesNote } from '#source/copy';
+import { boxesOf, boxOf } from '#tests/browser/helpers/boxes';
+import {
+  choicesOf,
+  expectLabels,
+  expectWholeLabels,
+  kitViews,
+  openGalleryWithoutMotion,
+  openPhoto,
+  pageGallery,
+  shownSlide,
+  visitPhotos,
+} from '#tests/browser/helpers/label-gallery';
+import { crowdedOrder, fillOrder } from '#tests/browser/helpers/order-fields';
+import {
+  desktopViewport,
+  narrowPhoneViewport,
+  phoneViewport,
+} from '#tests/browser/helpers/viewports';
+
+const KIT_PATH = '/catalogo/kit-basico';
+const NARROWEST_SHARE = 3;
+const THEME_WORD_COUNT = 3;
+const items = [
+  { labelCount: 8, path: '/catalogo/adesivo-de-vinil' },
+  { labelCount: 18, path: '/catalogo/cartela-avulsa' },
+  { labelCount: 18, path: '/catalogo/cartela-avulsa-mista' },
+  { labelCount: 6, path: '/catalogo/chaveiro' },
+  { labelCount: 18, path: KIT_PATH },
+];
+
+for (const { labelCount, path } of items) {
+  test(`every label in the photos of ${path} takes the order while it is written @safari`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const gallery = pageGallery(page);
+    await expectLabels(gallery, labelCount, /^NomeTurma$/u);
+    await fillOrder(page, { name: 'Ana Clara', schoolClass: '2º B' });
+    await expectLabels(gallery, labelCount, /^Ana ?Clara2º B$/u);
+    await fillOrder(page, { name: 'Ana', schoolClass: '' });
+    await expectLabels(gallery, labelCount, /^Ana$/u);
+    await fillOrder(page, { name: '', schoolClass: 'Jardim' });
+    await expectLabels(gallery, labelCount, /^NomeJardim$/u);
+    const enlarged = await openPhoto(page);
+    await expectLabels(enlarged, labelCount, /^NomeJardim$/u);
+  });
+}
+
+test('an enlarged use asks for the name until the order has it, then says that the art is an example', async ({
+  page,
+}) => {
+  await page.goto(`${KIT_PATH}?foto=medias`);
+  const text = page.getByRole('dialog').locator('[data-part="gallery-text"][data-current]');
+  await expect(text.getByText(copy.text.labelUsesNameHint)).toBeVisible();
+  await expect(text.locator('[data-part="gallery-note"]')).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(text).toBeHidden();
+  await fillOrder(page, { name: 'Ana', schoolClass: '', theme: 'Sereia' });
+  await openPhoto(page);
+  await expect(text.getByText(labelUsesNote('Sereia'))).toBeVisible();
+  await expect(text.getByText(copy.text.labelUsesNameHint)).toBeHidden();
+});
+
+test('the enlarged photo of the item says that the art is an example, with or without a name', async ({
+  page,
+}) => {
+  await page.goto(`${KIT_PATH}?foto`);
+  const text = page.getByRole('dialog').locator('[data-part="gallery-text"][data-current]');
+  await expect(text.getByText(labelUsesNote(''))).toBeVisible();
+  await expect(text.getByText(copy.text.labelUsesNameHint)).toHaveCount(0);
+});
+
+test('a name with marks of a page stays a text in the photos', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  await fillOrder(page, { name: '<b>Ana</b>', schoolClass: '' });
+  const gallery = pageGallery(page);
+  await choicesOf(gallery).nth(1).click();
+  const label = shownSlide(gallery).locator('[data-part="label-use-name"]').first();
+  await expect(label).toHaveText('<b>Ana</b>');
+});
+
+for (const viewport of [desktopViewport, narrowPhoneViewport, phoneViewport]) {
+  test(`a long order stays on its labels at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await openGalleryWithoutMotion(page, KIT_PATH, viewport);
+    await fillOrder(page, { ...crowdedOrder, theme: 'Superheróis'.repeat(THEME_WORD_COUNT) });
+    const gallery = pageGallery(page);
+    await visitPhotos(gallery, kitViews, async () => {
+      await expectWholeLabels(gallery);
+      await expectNarrowNames(gallery);
+    });
+  });
+}
+
+async function expectNarrowNames(gallery: Locator): Promise<void> {
+  const slide = shownSlide(gallery);
+  const { width: photoWidth } = await boxOf(slide.locator('[data-part="gallery-photo"]'));
+  for (const { width } of await boxesOf(slide.locator('[data-part="label-use-name"]'))) {
+    expect(width).toBeLessThan(photoWidth / NARROWEST_SHARE);
+  }
+}

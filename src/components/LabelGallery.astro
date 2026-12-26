@@ -1,0 +1,293 @@
+---
+import ChevronUpIcon from '#components/ChevronUpIcon.astro';
+import EnlargedLabelPicture from '#components/EnlargedLabelPicture.astro';
+import LabelBadge from '#components/LabelBadge.astro';
+import LabeledNotebookIcon from '#components/LabeledNotebookIcon.astro';
+import LabelUsePhoto from '#components/LabelUsePhoto.astro';
+import PictureLoading from '#components/PictureLoading.astro';
+import PictureNote from '#components/PictureNote.astro';
+import PortraitSource from '#components/PortraitSource.astro';
+import SchoolLabelPicture from '#components/SchoolLabelPicture.astro';
+import type { LabelPhoto } from '#source/label-photos';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy, labelPhotoCount } from '#source/copy';
+import { DialogRoute } from '#source/dialog';
+import { LabelGalleryPlace } from '#source/label-gallery-place';
+import { SchoolLabelCategory } from '#source/school-label-category';
+
+type Props = {
+  label?: SchoolLabel | undefined;
+  photos: ReadonlyArray<LabelPhoto>;
+  place: LabelGalleryPlace;
+};
+
+const { label, photos, place } = Astro.props;
+const arrows = [
+  { step: -1, title: copy.text.labelPhotoPrevious },
+  { step: 1, title: copy.text.labelPhotoNext },
+];
+const isKit = label?.category === SchoolLabelCategory.KIT;
+const isOnPage = place === LabelGalleryPlace.PAGE;
+const marks = photos.flatMap(({ mark }) => (mark.length > 0 ? [mark] : []));
+const useSizes = isOnPage
+  ? '(width >= 80rem) 28rem, (width > 60rem) 46vw, 112vw'
+  : '(width > 45rem) 44rem, 150vw';
+---
+<div class="label-gallery" data-part="gallery-frame" data-place={place}>
+  <PictureLoading />
+  <div
+    aria-label={copy.text.labelPhotosLabel}
+    class="label-gallery-track"
+    data-part="gallery-track"
+    role="group"
+    tabindex={isOnPage ? undefined : 0}
+  >
+    {photos.map(({ mark, name, title, use, view }, index) => (
+      <div
+        class="label-gallery-slide"
+        data-mark={mark}
+        data-part="gallery-slide"
+        data-view={view}
+        data-waiting={index > 0 ? '' : undefined}
+        inert={index > 0}
+      >
+        {isOnPage && label != null && (
+          <button
+            aria-description={copy.text.enlargePictureLabel}
+            aria-haspopup="dialog"
+            aria-label={label.name}
+            class="label-gallery-button"
+            data-dialog={DialogRoute.LABEL_PICTURE}
+            data-part="dialog-open"
+            data-tooltip={copy.text.enlargePictureLabel}
+            data-view={view}
+            type="button"
+          ></button>
+        )}
+        <div class="label-gallery-photo" data-part="gallery-photo">
+          {use != null && (
+            <LabelUsePhoto
+              pins={mark.length > 0 ? [] : marks}
+              sizes={useSizes}
+              use={use}
+            />
+          )}
+          {use == null && label != null && isOnPage && (
+            <SchoolLabelPicture
+              isFirst
+              label={label}
+              sizes="(width > 60rem) 36rem, 100vw"
+            >
+              {isKit && (
+                <PortraitSource
+                  media="(width >= 80rem)"
+                  pictureName={label.pictureName}
+                  sizes="22rem"
+                  widths={[360, 540, 720]}
+                />
+              )}
+            </SchoolLabelPicture>
+          )}
+          {use == null && label != null && !isOnPage && (
+            <EnlargedLabelPicture label={label} />
+          )}
+          {use != null && isOnPage && (
+            <span class="label-gallery-caption" data-part="gallery-caption">
+              {mark.length > 0 ? (
+                <LabelBadge mark={mark} />
+              ) : (
+                <LabeledNotebookIcon />
+              )}
+              {mark.length > 0 ? name : title}
+            </span>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+  {arrows.map(({ step, title }) => (
+    <button
+      aria-label={title}
+      class="label-gallery-arrow round-button"
+      data-part="gallery-arrow"
+      data-step={step}
+      data-tooltip={title}
+      hidden={step < 0}
+      type="button"
+    >
+      <ChevronUpIcon />
+    </button>
+  ))}
+  {isOnPage && (
+    <span
+      aria-hidden="true"
+      class="label-gallery-count"
+      data-part="gallery-count"
+    >
+      {labelPhotoCount(0, photos.length)}
+    </span>
+  )}
+  <PictureNote />
+</div>
+<style>
+  .label-gallery {
+    background-color: var(--color-surface-rose);
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .label-gallery-arrow {
+    background-color: var(--arrow-background, var(--color-surface));
+    box-shadow: var(--shadow-paper);
+    color: var(--color-accent);
+    height: var(--touch-size);
+    position: absolute;
+    top: calc(min(80%, 100% - 3.5rem) - var(--touch-size) / 2);
+    transition: background-color var(--duration-250) ease;
+    width: var(--touch-size);
+  }
+
+  .label-gallery-arrow:active {
+    opacity: var(--opacity-pressed);
+  }
+
+  .label-gallery-arrow:hover {
+    @media (hover: hover) {
+      --arrow-background: var(--color-surface-rose-strong);
+    }
+  }
+
+  .label-gallery-arrow:not([hidden]) {
+    @media (hover: none) {
+      --round-button-display: none;
+    }
+  }
+
+  .label-gallery-arrow[data-step='1'] {
+    right: var(--space-10);
+    rotate: 90deg;
+  }
+
+  .label-gallery-arrow[data-step='-1'] {
+    left: var(--space-10);
+    rotate: -90deg;
+  }
+
+  .label-gallery-arrow[hidden] {
+    --round-button-display: none;
+  }
+
+  .label-gallery-button {
+    -webkit-tap-highlight-color: transparent;
+    background-color: transparent;
+    border: 0;
+    cursor: zoom-in;
+    inset: 0;
+    padding: 0;
+    position: absolute;
+    width: 100%;
+  }
+
+  .label-gallery-caption {
+    --icon-size: 1.25rem;
+    --label-badge-border: 0.09375rem;
+    --label-badge-font-size: var(--font-size-13);
+    --label-badge-shadow: none;
+    --label-badge-size: 1.5rem;
+    align-items: center;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-12);
+    bottom: var(--space-8);
+    color: var(--color-heading);
+    display: flex;
+    font-size: var(--font-size-14);
+    font-weight: 800;
+    gap: var(--space-6);
+    left: var(--space-8);
+    line-height: var(--line-height-flat);
+    min-height: 1.875rem;
+    padding: var(--space-2) var(--space-10) var(--space-2) var(--space-4);
+    position: absolute;
+  }
+
+  .label-gallery-count {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-12);
+    color: var(--color-heading);
+    font-size: var(--font-size-13);
+    font-weight: 800;
+    padding: var(--space-2) var(--space-10);
+    pointer-events: none;
+    position: absolute;
+    right: var(--space-8);
+    top: var(--space-8);
+
+    @media (hover: hover) {
+      display: none;
+    }
+  }
+
+  .label-gallery-photo {
+    height: 100%;
+    pointer-events: none;
+    position: relative;
+  }
+
+  .label-gallery-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    position: relative;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .label-gallery-slide:active {
+    @media (hover: none) and (prefers-reduced-motion: no-preference) {
+      --label-picture-scale: 1.08;
+    }
+  }
+
+  .label-gallery-slide:has(:focus-visible)::after {
+    content: '';
+    inset: 0;
+    outline: var(--line-focus);
+    outline-offset: -0.25rem;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .label-gallery-slide:hover {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      --label-picture-scale: 1.08;
+    }
+  }
+
+  .label-gallery-slide[data-loading] .label-gallery-photo {
+    visibility: hidden;
+  }
+
+  .label-gallery-slide[data-waiting] .label-gallery-photo {
+    display: none;
+  }
+
+  .label-gallery-track {
+    display: flex;
+    height: 100%;
+    overflow: auto hidden;
+    overscroll-behavior: contain auto;
+    position: relative;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .label-gallery-track:focus-visible {
+    outline-offset: -0.25rem;
+  }
+
+  .label-gallery[data-place='page'] {
+    @media (hover: none) {
+      --photo-head: 1.875rem;
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import { holdPictures } from '#tests/browser/helpers/hold-pictures';
+import { openPhoto } from '#tests/browser/helpers/label-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
@@ -42,27 +43,29 @@ for (const label of labels) {
     expect({ height, width }).toStrictEqual(phoneViewport);
     await expect(dialog).toBeInViewport({ ratio: 1 });
     const head = await boxOf(dialog.getByRole('heading', { name: label.name }));
-    const picture = await boxOf(dialog.getByRole('img'));
-    const bottom = picture.y + picture.height;
-    const right = picture.x + picture.width;
+    const picture = await boxOf(pictureOf(dialog));
+    const words = await boxOf(dialog.locator('[data-part="gallery-text"][data-current]'));
     expect(picture.x).toBeLessThanOrEqual(EDGE_IN_PIXELS);
-    expect(right).toBeGreaterThanOrEqual(phoneViewport.width - EDGE_IN_PIXELS);
+    expect(picture.x + picture.width).toBeGreaterThanOrEqual(phoneViewport.width - EDGE_IN_PIXELS);
     expect(picture.y - head.y - head.height).toBeLessThanOrEqual(HEAD_ROOM_IN_PIXELS);
-    expect(Math.abs(bottom - phoneViewport.height)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+    expect(picture.height).toBeGreaterThan(picture.width * TALL_RATIO);
+    expect(words.y).toBeGreaterThanOrEqual(picture.y + picture.height);
   });
 
-  test(`a computer shows the whole picture of ${label.slug} @no-tablet`, async ({ page }) => {
+  test(`a computer shows the enlarged picture of ${label.slug} inside the screen @no-tablet`, async ({
+    page,
+  }) => {
     await page.setViewportSize(desktopViewport);
-    await expectWholePicture(await openPicture(page, label));
+    await expectPictureInside(await openPicture(page, label));
   });
 }
 
 for (const label of [...kits, mixedSheet]) {
-  test(`a phone on its side shows the whole picture of ${label.slug} @no-tablet`, async ({
+  test(`a phone on its side shows the enlarged picture of ${label.slug} inside the screen @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(sidewaysPhoneViewport);
-    await expectWholePicture(await openPicture(page, label));
+    await expectPictureInside(await openPicture(page, label));
   });
 }
 
@@ -72,7 +75,7 @@ for (const { area, name, slug } of products) {
   }) => {
     await page.setViewportSize(phoneViewport);
     const dialog = await openPicture(page, { name, slug });
-    const product = await shownArea(dialog.getByRole('img'), area);
+    const product = await shownArea(pictureOf(dialog), area);
     const right = phoneViewport.width - product.right;
     expect(product.left).toBeGreaterThan(0);
     expect(right).toBeGreaterThan(0);
@@ -84,7 +87,7 @@ for (const kit of kits) {
   test(`a phone held upright shows the tall photo of ${kit.slug} @no-tablet`, async ({ page }) => {
     await page.setViewportSize(phoneViewport);
     const dialog = await openPicture(page, kit);
-    expect(await photoRatio(dialog.getByRole('img'))).toBeGreaterThan(TALL_RATIO);
+    expect(await photoRatio(pictureOf(dialog))).toBeGreaterThan(TALL_RATIO);
   });
 }
 
@@ -114,41 +117,13 @@ test('the title, the close button, and the note stay on the screen of a narrow p
   }
 });
 
-test('a picture wider than the phone shows both of its ends @mouse', async ({ page }) => {
-  await page.setViewportSize(phoneViewport);
-  const dialog = await openPicture(page, mixedSheet);
-  const picture = dialog.getByRole('img');
-  const { width } = await boxOf(picture);
-  await dialog.locator('[data-part="picture-view"]').hover();
-  await page.mouse.wheel(-width, 0);
-  await expect.poll(() => leftEdge(picture)).toBe(0);
-  await page.mouse.wheel(width, 0);
-  await expect.poll(() => leftEdge(picture)).toBe(Math.round(phoneViewport.width - width));
-});
-
-test('the keyboard moves a picture wider than the phone and a ring shows it @no-tablet', async ({
-  page,
-}) => {
-  await page.setViewportSize(phoneViewport);
-  const dialog = await openPicture(page, mixedSheet);
-  const picture = dialog.getByRole('img');
-  const start = await leftEdge(picture);
-  await page.keyboard.press('Tab');
-  await expect(dialog.getByRole('button', { name: copy.text.closeButton })).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(dialog.locator('[data-part="picture-view"]')).toBeFocused();
-  expect(await dialog.locator('[data-part="picture-frame"]').evaluate(ringStyle)).toBe('solid');
-  await page.keyboard.press('ArrowRight');
-  await expect.poll(() => leftEdge(picture)).toBeLessThan(start);
-});
-
 test('a pencil writes in the middle of the frame while the picture loads @safari', async ({
   page,
 }) => {
   await page.goto('/catalogo/kit-basico');
   await holdPictures(page);
-  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
-  const frame = page.getByRole('dialog').locator('[data-part="picture-frame"]');
+  const gallery = await openPhoto(page);
+  const frame = gallery.locator('[data-part="gallery-frame"]');
   await expect(frame).toHaveAttribute('data-loading');
   await settlePage(page);
   const loading = frame.getByRole('status');
@@ -159,28 +134,23 @@ test('a pencil writes in the middle of the frame while the picture loads @safari
   expect(Math.abs(words.top - middle.top)).toBeLessThanOrEqual(EDGE_IN_PIXELS);
 });
 
-async function expectWholePicture(dialog: Locator): Promise<void> {
-  await expect(dialog.getByRole('img')).toBeInViewport({ ratio: 1 });
+async function expectPictureInside(dialog: Locator): Promise<void> {
+  await expect(pictureOf(dialog)).toBeInViewport({ ratio: 1 });
   const { width } = await boxOf(dialog);
   expect(width).toBeLessThan(dialog.page().viewportSize()?.width ?? 0);
 }
 
-async function leftEdge(picture: Locator): Promise<number> {
-  const box = await boxOf(picture);
-  return Math.round(box.x);
-}
-
 async function openPicture(page: Page, { name, slug }: Label): Promise<Locator> {
   await page.goto(`/catalogo/${slug}`);
-  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
+  await openPhoto(page);
   const dialog = page.getByRole('dialog', { exact: true, name });
-  await expect(dialog.locator('[data-part="picture-frame"]')).not.toHaveAttribute('data-loading');
+  await expect(dialog.locator('[data-part="gallery-frame"]')).not.toHaveAttribute('data-loading');
   await settlePage(page);
   return dialog;
 }
 
-function ringStyle(frame: Element): string {
-  return getComputedStyle(frame, '::after').outlineStyle;
+function pictureOf(dialog: Locator): Locator {
+  return dialog.locator('[data-part="school-label-picture"]');
 }
 
 type Label = { name: string; slug: string };

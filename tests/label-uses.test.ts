@@ -3,61 +3,53 @@ import { labelSizes } from '#source/label-sizes';
 import { labelUses } from '#source/label-uses';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
-const desks = Object.values(labelUses);
+const LETTERS_PATTERN = /^[a-z]+$/u;
+const categories = Object.values(SchoolLabelCategory);
 
-test('every desk has a button for the whole picture and one for each kind of label in it', () => {
-  for (const { labels, views } of desks) {
-    const labelMarks = labels.map(({ mark }) => mark);
-    expect(new Set(views.map(({ mark }) => mark))).toStrictEqual(new Set(['', ...labelMarks]));
+test('the uses of every category start with its whole desk', () => {
+  for (const category of categories) {
+    const [desk, ...uses] = labelUses(category);
+    expect(desk).toMatchObject({ mark: '', view: '' });
+    expect(uses.every(({ mark }) => mark.length > 0)).toBe(true);
   }
 });
 
-test('every desk starts with the button of the whole picture', () => {
-  for (const { views } of desks) {
-    const [first] = views;
-    expect(first?.mark).toBe('');
+test('the desk of a category has every label of its other photos', () => {
+  for (const category of categories) {
+    const [desk, ...uses] = labelUses(category);
+    const labels = uses.flatMap((use) => use.labels);
+    expect(desk?.labels).toHaveLength(labels.length);
   }
 });
 
-test('the things of a desk are in alphabetical order', () => {
+test('the things of a keychain and of a sticker are in alphabetical order', () => {
   for (const category of [SchoolLabelCategory.KEYCHAIN, SchoolLabelCategory.STICKER]) {
-    const [, ...things] = labelUses[category].views.map(({ name }) => name);
+    const [, ...things] = labelUses(category).map(({ name }) => name);
     expect(things).toStrictEqual(things.toSorted((one, other) => one.localeCompare(other)));
   }
 });
 
-test('the things of a desk are read in the picture in the order of their buttons', () => {
-  for (const category of [SchoolLabelCategory.KEYCHAIN, SchoolLabelCategory.STICKER]) {
-    const { labels, views } = labelUses[category];
-    const [, ...marks] = views.map(({ mark }) => mark);
-    const read = labels.toSorted(
-      (one, other) => distanceFromStart(one.place) - distanceFromStart(other.place),
-    );
-    expect([...new Set(read.map(({ mark }) => mark))]).toStrictEqual(marks);
-  }
-});
-
-test('a desk with sizes has a button for each size', () => {
+test('a kit and a sheet have a photo for each size, from the small to the large', () => {
   const sizeMarks = labelSizes.map(({ mark }) => mark);
   for (const category of [SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]) {
-    const { views } = labelUses[category];
-    expect(views.map(({ mark }) => mark)).toStrictEqual(['', ...sizeMarks]);
+    const [, ...marks] = labelUses(category).map(({ mark }) => mark);
+    expect(marks).toStrictEqual(sizeMarks);
   }
 });
 
-test('every button of a desk except the whole one has a word of its own in the address', () => {
-  for (const { views } of desks) {
-    const words = views.map(({ view }) => view);
-    const [whole, ...parts] = words;
-    expect(whole).toBe('');
+test('every photo of a use has a word of its own in the address', () => {
+  for (const category of categories) {
+    const [, ...words] = labelUses(category).map(({ view }) => view);
     expect(new Set(words).size).toBe(words.length);
-    for (const word of parts) {
-      expect(word).toMatch(/^[a-z]+$/u);
+    for (const word of words) {
+      expect(word).toMatch(LETTERS_PATTERN);
     }
   }
 });
 
-function distanceFromStart(place: string): number {
-  const [left = 0, top = 0] = (place.match(/\d+/gu) ?? []).map(Number);
-  return left + top;
-}
+test('every photo of a use tells what it shows', () => {
+  for (const category of categories) {
+    const descriptions = labelUses(category).map(({ pictureAlt }) => pictureAlt);
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+  }
+});

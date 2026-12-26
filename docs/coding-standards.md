@@ -48,9 +48,9 @@ Serve `public/favicon.ico`.
 
 Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the look, the place, and the text, so the note sits in the lower right corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.
 
-The desk of a kit or of a sheet shows each size on real supplies, in one drawn picture with no name on its labels. The supplies follow the order of the sizes and of their words, from the small ones at the top to the large ones at the bottom.
+Every item shows its own photo first, and then the photos of its uses in the same place. The first use is the whole desk, and each size or thing of the desk has a photo of its own. A finger, the thumbnails below, the arrows of a mouse, and the arrow keys of the enlarged photo pass them.
 
-`source/desk-labels.ts` holds the place of each label and of its thing in the picture, and the page writes the name and the class of the order there. A new picture of the desk needs new places. The words of the empty fields stand in for an order with no name.
+`source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name and the class of the order there while the visitor types. A new picture needs new places. The words of the empty fields stand in for an order with no name.
 
 The label at the end of the home page has live words on the paper, and the capybara writes the name of a child there, one letter at a time. `source/written-names.ts` holds the strokes of each letter in the order of a hand, and the pencil follows them, so a name with a new letter needs the strokes of that letter.
 
@@ -58,33 +58,31 @@ On a phone the paper of that label is as wide as the words of the card and stand
 
 The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the place of each joint in the pixels of the drawing. A new drawing of a part needs a new joint there and the same place in the `Capybara` component. The small parts travel inside the page, from `src/assets/capybara/small`. With reduced motion the capybara rests beside a whole name.
 
-The whole desk grows under a mouse that moves over it, with no click, and shows what is under the mouse. It goes back when the mouse leaves. A chosen thing or size holds the picture still until it is let go.
+Every photo of a use has wood to spare around its things, because its frame changes shape with the screen. The styles of `LabelUsePhoto` hold how much of the picture the things take, and the frame cuts only the wood. A new picture brings its own shares.
 
-A touch or a click on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the picture that a choice enlarged. The button of the whole desk stands beside the sizes, never over the picture. The mouse shows the same magnifier over a thing and over its ball, with a minus sign once the thing is near.
+A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. A size chosen in the order brings the photo of that size to the page.
 
-The desks of every item follow one pattern. A button has a name and, below it, one more text. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every desk has as many things as sizes. A low screen shows only the name.
+The photos of every item follow one pattern. The text of a photo has a name and what it shows. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every item has as many things as sizes.
 
-Each button starts with a ball, and the same ball stands on its things in the picture. `LabelBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The button of the whole desk starts with the balls of all the others, in a triangle. After it the things follow the alphabet, and the sizes go from the small one to the large one. The picture shows the things in that same order, from left to right and from top to bottom.
+The text of a photo starts with a ball, and the same ball stands on its things in the photo of the desk, where a touch on it brings its photo. `LabelBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The whole desk comes first. After it the things follow the alphabet, and the sizes go from the small one to the large one. The desk shows the things in that same order, from left to right and from top to bottom.
 
-Two fingers count for the desk when one is on the picture or when the picture is between them, because a thumb often rests on a button. When they close, the picture ends in its place before they leave the screen, and the button of the whole desk stays chosen.
+The dialog keeps one height with any order and in every photo, and never scrolls, with one text at a time below the photo.
 
-The desk keeps one height with any order and never scrolls, with one text at a time below the picture. A low screen hides the foot of the picture, below its labels.
+A frame keeps its place while its photo loads. `PictureLoading` writes on a label until then. The page asks first for the photo on the screen, and for most of the others only when the visitor starts to pass them.
 
-A dialog with a picture keeps its place while the picture loads. `PictureLoading` writes on a label until then.
+Every dialog has an address. Opening it adds a word of its own to the address of the page, as in `?foto` and `?foto=medias`, and closing it takes that part away. A value stands only for a choice inside the dialog, so the first photo has the word alone. `DialogRoute` holds the words, and the `Dialog` component asks for one, so a new dialog names its own. What the visitor types never enters the address.
 
-Every dialog has an address. Opening it adds a word of its own to the address of the page, as in `?foto` and `?onde-usar=medias`, and closing it takes that part away. A value stands only for a choice inside the dialog, so the enlarged picture and the whole desk have their word alone. `DialogRoute` holds the words, and the `Dialog` component asks for one, so a new dialog names its own. What the visitor types never enters the address.
-
-The back button closes a dialog and stays on the page. Opening adds a step to the history, and every other way to close takes the step back. Another size inside the dialog changes the address without a step. A dialog that opens from a link gets its step at the first touch, because a browser skips a step that no person asked for.
+The back button closes a dialog and stays on the page. Opening adds a step to the history, and every other way to close takes the step back. Another photo inside the dialog changes the address without a step. A dialog that opens from a link gets its step at the first touch, because a browser skips a step that no person asked for.
 
 `HISTORY_STEP_SCRIPT` runs before the router of Astro and asks the page first about each step. Without it the router loads the page again when a dialog closes, and the order loses what the visitor typed.
 
 The photo of an item has the same drawing on its page and on its card, where it is small and has no words. The page brings the drawing behind the photo, so it shows before the scripts arrive and a ready photo covers it. It waits a moment to appear, so a photo that is already on the phone never blinks. Off the screen it rests.
 
-Each label size of the home page has a magnifier beside its measure, and a touch anywhere on its line, or on its label in the pile, opens the same desk as the page of a kit. The desk opens near the things of that size, with its button chosen, and the other sizes and the whole desk are one touch away. The home page has no order, so the labels show the words of the empty fields and no text asks for a name. The picture of the desk loads only after the touch.
+Each label size of the home page has a magnifier beside its measure, and a touch anywhere on its line, or on its label in the pile, opens the photo of that size in the same dialog as the page of a kit. The whole desk and the other sizes are one step away. The home page has no order, so the labels show the words of the empty fields and no text asks for a name. The photos load only after the touch.
 
 `LabelSupplies` cuts the supplies of each size from one picture, and a new picture keeps equal parts.
 
-An enlarged picture fills a phone held upright. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
+The dialog of the photos fills a phone held upright, with the photo from side to side and its text below. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
 
 The squares behind the pages belong to the body and stay still.
 
@@ -122,11 +120,11 @@ On a wide screen the top of the home page fits the first screen, down to the pro
 
 The picture and the order of an item share one card on every screen, with a line between them. Only that card has an outline, corners, and a background, and neither part moves under the mouse. The extra and the order button cover the lines around them, so their edges meet with no line in between.
 
-The link to the desk stands right below the picture of every item, in the middle, on every screen. The titles of the choices have no link beside them. On a wide screen, where the link is the foot of the card, its row has the height of the order button beside it.
+The thumbnails stand right below the photo of every item, in the middle, on every screen. The titles of the choices have no link beside them. On a wide screen, where the thumbnails are the foot of the card, their row has the height of the order button beside it.
 
 On a wide screen the page of every item shows its picture and its whole order without scrolling, also on a laptop with the Dock in view. The card has the picture, the choices, and the fields side by side, and the total below the fields is the only place with the price. On a narrower screen the order is one column and the price stays at the top, because the total comes far below.
 
-Every item has the same top. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only the link to the desk, the gift, and the notice of the sheets.
+Every item has the same top. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only the thumbnails, the gift, and the notice of the sheets.
 
 Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The name of a sheet keeps a line of its own on a narrow screen, so both sheets have the same height.
 

@@ -16,6 +16,7 @@ import { schoolLabelPath } from '#source/school-label-path';
 import { activeSchoolLabels } from '#source/school-labels';
 import { pickupSentence } from '#source/shop';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { openPhoto, pageGallery, photoButton } from '#tests/browser/helpers/label-gallery';
 import { lineCounts } from '#tests/browser/helpers/lines';
 import { settle } from '#tests/browser/helpers/motion';
 import { reachableLink } from '#tests/browser/helpers/navigation';
@@ -219,25 +220,24 @@ test('every label tells its own production time', async ({ page }) => {
   }
 });
 
-test('a label opens the desk without leaving the page @safari', async ({ page }) => {
+test('a label opens its photos without leaving the page @safari', async ({ page }) => {
   await page.goto(KIT_PATH);
-  const main = page.getByRole('main');
-  const opener = main.getByRole('button', { name: copy.text.labelUsesLink });
-  const dialog = page.getByRole('dialog', { name: copy.text.labelUsesLink });
+  const opener = photoButton(pageGallery(page));
+  const dialog = page.getByRole('dialog', { name: KIT_NAME });
   await expect(dialog).toBeHidden();
   await opener.click();
   await expect(dialog).toContainText('6x8 cm');
-  await expect(page).toHaveURL(`${KIT_PATH}?onde-usar`);
+  await expect(page).toHaveURL(`${KIT_PATH}?foto`);
   await dialog.getByRole('button', { name: copy.text.closeButton }).click();
   await expect(dialog).toBeHidden();
   await expect(page).toHaveURL(KIT_PATH);
   await expect(opener).toBeFocused();
 });
 
-test('the desk closes with the keyboard and with a click outside', async ({ page }) => {
+test('the enlarged photos close with the keyboard and with a click outside', async ({ page }) => {
   await page.goto(KIT_PATH);
-  const opener = page.getByRole('button', { name: copy.text.labelUsesLink });
-  const dialog = page.getByRole('dialog', { name: copy.text.labelUsesLink });
+  const opener = photoButton(pageGallery(page));
+  const dialog = page.getByRole('dialog', { name: KIT_NAME });
   await opener.click();
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
@@ -317,9 +317,9 @@ test('the name of every label takes a single line at the top @no-tablet', async 
 
 test('the picture of a label opens inside the screen and Escape closes it', async ({ page }) => {
   await page.goto(KIT_PATH);
-  await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
+  await openPhoto(page);
   const dialog = page.getByRole('dialog', { name: KIT_NAME });
-  await expect(dialog.locator('[data-part="picture-frame"]')).toBeInViewport({ ratio: 1 });
+  await expect(dialog.locator('[data-part="gallery-frame"]')).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 });

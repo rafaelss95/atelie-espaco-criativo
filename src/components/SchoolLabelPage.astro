@@ -1,15 +1,17 @@
 ---
 import BackLink from '#components/BackLink.astro';
-import EnlargePictureButton from '#components/EnlargePictureButton.astro';
 import IncludedGifts from '#components/IncludedGifts.astro';
-import LabelUsesButton from '#components/LabelUsesButton.astro';
+import LabelGallery from '#components/LabelGallery.astro';
+import LabelGalleryThumbnails from '#components/LabelGalleryThumbnails.astro';
 import OrderBar from '#components/OrderBar.astro';
-import PictureLoading from '#components/PictureLoading.astro';
-import PictureNote from '#components/PictureNote.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
 import SchoolLabelSummary from '#components/SchoolLabelSummary.astro';
 import SheetNotice from '#components/SheetNotice.astro';
+import ShowLabelPhotos from '#components/ShowLabelPhotos.astro';
 import type { SchoolLabel } from '#source/school-labels';
+import { copy } from '#source/copy';
+import { LabelGalleryPlace } from '#source/label-gallery-place';
+import { itemPhotos } from '#source/label-photos';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
 type Props = { label: SchoolLabel };
@@ -18,6 +20,7 @@ const { label } = Astro.props;
 const isKit = label.category === SchoolLabelCategory.KIT;
 const isSheet = label.category === SchoolLabelCategory.SHEET;
 const isSplit = isKit || isSheet;
+const photos = itemPhotos(label.category);
 ---
 <section
   class="school-label-page"
@@ -33,15 +36,20 @@ const isSplit = isKit || isSheet;
   >
     <div class="school-label-page-contents" data-part="label-contents">
       <div
-        class="school-label-page-picture"
-        data-category={label.category}
-        data-part="label-picture"
+        class="school-label-page-gallery"
+        data-part="label-gallery"
+        data-sample-class={copy.text.schoolClassLabel}
+        data-sample-name={copy.text.childNameLabel}
       >
-        <PictureLoading />
-        <EnlargePictureButton label={label} />
-        <PictureNote />
+        <div class="school-label-page-photos" data-part="label-photos">
+          <LabelGallery
+            label={label}
+            photos={photos}
+            place={LabelGalleryPlace.PAGE}
+          />
+        </div>
+        <LabelGalleryThumbnails label={label} photos={photos} />
       </div>
-      <LabelUsesButton category={label.category} />
       {isKit && (
         <div class="school-label-page-gift" data-part="label-gift">
           <IncludedGifts label={label} />
@@ -59,6 +67,7 @@ const isSplit = isKit || isSheet;
     </div>
   </div>
   <OrderBar label={label} />
+  <ShowLabelPhotos category={label.category} label={label} />
 </section>
 <style>
   .school-label-page {
@@ -91,8 +100,12 @@ const isSplit = isKit || isSheet;
 
   .school-label-page-contents:has(> .school-label-page-gift) {
     @media (--large-screen) {
-      --uses-height: 3.75rem;
+      --thumbnails-height: 3.75rem;
     }
+  }
+
+  .school-label-page-gallery {
+    display: contents;
   }
 
   .school-label-page-gift {
@@ -147,7 +160,14 @@ const isSplit = isKit || isSheet;
 
   .school-label-page-layout:not([data-split]) {
     @media (--screen-from-60) {
-      --uses-height: 3.75rem;
+      --thumbnails-height: 3.75rem;
+    }
+  }
+
+  .school-label-page-layout:not([data-split]) .school-label-page-photos {
+    @media (--screen-60-to-80) {
+      flex: 1;
+      min-height: 20rem;
     }
   }
 
@@ -190,37 +210,10 @@ const isSplit = isKit || isSheet;
     }
   }
 
-  .school-label-page-picture {
-    background-color: var(--color-surface-rose);
+  .school-label-page-photos {
     overflow: hidden;
     position: relative;
 
-    @media (--screen-from-60) {
-      border-radius: var(--radius-16) 0 0;
-    }
-  }
-
-  .school-label-page-picture:not(
-    [data-category='kit'],
-    [data-category='sheet']
-  ) {
-    @media (--screen-from-60) {
-      flex: 1;
-      min-height: 20rem;
-    }
-
-    @media (--screen-up-to-60) {
-      aspect-ratio: 1199 / 1312;
-    }
-  }
-
-  .school-label-page-picture[data-category='kit'] {
-    @media (--large-screen) {
-      flex: 1;
-    }
-  }
-
-  .school-label-page-picture[data-category='sheet'] {
     @media (--large-screen) {
       flex: 1;
       min-height: 20rem;
@@ -228,6 +221,10 @@ const isSplit = isKit || isSheet;
 
     @media (--medium-screen) {
       aspect-ratio: 1199 / 1312;
+    }
+
+    @media (--screen-from-60) {
+      border-radius: var(--radius-16) 0 0;
     }
   }
 </style>

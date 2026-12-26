@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
+import { choicesOf, openPhoto, pageGallery } from '#tests/browser/helpers/label-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { menuButton } from '#tests/browser/helpers/navigation';
 import { ThemeName } from '#tests/browser/helpers/themes';
@@ -22,13 +23,15 @@ for (const theme of Object.values(ThemeName)) {
 
     test('axe reports no violations on the open states', async ({ page }) => {
       await page.goto(KIT_PATH);
-      await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
-      await expect(page.getByRole('dialog')).toBeVisible();
-      await expectCleanAudit(page, 'dialog');
+      const desk = choicesOf(pageGallery(page)).nth(1);
+      await desk.click();
+      await expect(desk).toHaveAttribute('aria-current', 'true');
+      await expectCleanAudit(page, 'desk');
+      await openPhoto(page);
+      await expectCleanAudit(page, 'enlarged desk');
       await page.goto('/catalogo/cartela-avulsa-mista');
-      await page.getByRole('button', { description: copy.text.enlargePictureLabel }).click();
-      await expect(page.getByRole('dialog')).toBeVisible();
-      await expectCleanAudit(page, 'picture');
+      await openPhoto(page);
+      await expectCleanAudit(page, 'enlarged picture');
       await page.goto('/');
       if (await menuButton(page).isVisible()) {
         await menuButton(page).click();
