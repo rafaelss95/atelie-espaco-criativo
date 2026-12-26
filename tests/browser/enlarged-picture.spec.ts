@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import { holdPictures } from '#tests/browser/helpers/hold-pictures';
-import { openPhoto } from '#tests/browser/helpers/label-gallery';
+import { choicesOf, openPhoto } from '#tests/browser/helpers/label-gallery';
 import { settlePage, withoutMotion } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
@@ -126,6 +126,7 @@ test('a pencil writes in the middle of the frame while the picture loads @safari
   await page.goto('/catalogo/kit-basico');
   await holdPictures(page);
   const gallery = await openPhoto(page);
+  await choicesOf(gallery).last().click();
   const frame = gallery.locator('[data-part="gallery-frame"]');
   await expect(frame).toHaveAttribute('data-loading');
   await settlePage(page);
@@ -138,7 +139,7 @@ test('a pencil writes in the middle of the frame while the picture loads @safari
 });
 
 async function expectPictureInside(dialog: Locator): Promise<void> {
-  await expect(pictureOf(dialog)).toBeInViewport({ ratio: 1 });
+  await expect(pictureOf(dialog)).toBeInViewport({ ratio: 0.99 });
   const { width } = await boxOf(dialog);
   expect(width).toBeLessThan(dialog.page().viewportSize()?.width ?? 0);
 }

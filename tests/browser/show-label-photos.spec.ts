@@ -71,18 +71,18 @@ for (const viewport of galleryViewports) {
   });
 }
 
-test('the keys pass the enlarged photos and stop at the ends', async ({ page }) => {
+test('the keys go around the enlarged photos', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = await openPhoto(page);
   await expectPhoto(gallery, '');
-  await page.keyboard.press('ArrowLeft');
-  await expectPhoto(gallery, '');
-  for (const view of [...kitViews.slice(1), 'grandes']) {
+  for (const view of [kitViews.slice(1), kitViews.slice(0, 1)].flat()) {
     await page.keyboard.press('ArrowRight');
     await expectPhoto(gallery, view);
   }
-  await page.keyboard.press('ArrowLeft');
-  await expectPhoto(gallery, 'medias');
+  for (const view of kitViews.toReversed()) {
+    await page.keyboard.press('ArrowLeft');
+    await expectPhoto(gallery, view);
+  }
 });
 
 test('the text under the photo tells its use, one at a time', async ({ page }) => {
