@@ -273,11 +273,15 @@ test('the photos of the uses wait for the first one, and most of them for a touc
 }) => {
   await page.goto(KIT_PATH);
   const gallery = pageGallery(page);
-  const [item, desk, ...uses] = await gallery.locator('[data-part="gallery-slide"] img').all();
+  const photos = gallery.locator('[data-part="gallery-slide"] img');
+  const blank = gallery.locator('[data-part="blank-label-picture"]');
+  const [item, desk, ...uses] = await photos
+    .and(gallery.locator(':not([data-part="blank-label-picture"])'))
+    .all();
   for (const photo of [item, desk]) {
     await expect.poll(() => (photo == null ? false : isPictureDrawn(photo))).toBe(true);
   }
-  for (const photo of uses) {
+  for (const photo of [blank, ...uses]) {
     expect(await isPictureDrawn(photo)).toBe(false);
   }
   await choicesOf(gallery).nth(1).click();

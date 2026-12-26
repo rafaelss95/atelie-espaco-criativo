@@ -1,0 +1,318 @@
+{
+  "designs": [
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 86,
+            "middle": 3.15,
+            "rise": 0.367,
+            "room": 176,
+            "size": 42.51,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.024
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 86,
+            "middle": -12.5,
+            "rise": 0.367,
+            "room": 176,
+            "size": 35.42,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.028
+          },
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 92,
+            "middle": 24.5,
+            "rise": 0.367,
+            "room": 160,
+            "size": 34.06,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.029
+          }
+        ]
+      ],
+      "name": "large",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#cd1058",
+          "font": "chewy",
+          "isUppercase": true,
+          "left": 122,
+          "middle": 72.25,
+          "rise": 0.367,
+          "room": 112,
+          "size": 21.12,
+          "stroke": "#cd1058",
+          "strokeWidth": 0.028
+        }
+      ]
+    },
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 66,
+            "middle": 5.9,
+            "rise": 0.367,
+            "room": 132,
+            "size": 26.16,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.038
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 66,
+            "middle": -5,
+            "rise": 0.367,
+            "room": 132,
+            "size": 21.8,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.046
+          },
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 66,
+            "middle": 20,
+            "rise": 0.367,
+            "room": 112,
+            "size": 21.8,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.046
+          }
+        ]
+      ],
+      "name": "medium",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#cd1058",
+          "font": "chewy",
+          "isUppercase": true,
+          "left": 66,
+          "middle": 61.75,
+          "rise": 0.367,
+          "room": 108,
+          "size": 17.03,
+          "stroke": "#cd1058",
+          "strokeWidth": 0.035
+        }
+      ]
+    },
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 79,
+            "middle": 0.25,
+            "rise": 0.367,
+            "room": 158,
+            "size": 15.67,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.038
+          }
+        ]
+      ],
+      "name": "small",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#cd1058",
+          "font": "chewy",
+          "isUppercase": true,
+          "left": 74,
+          "middle": 20.5,
+          "rise": 0.367,
+          "room": 90,
+          "size": 13.62,
+          "stroke": "#cd1058",
+          "strokeWidth": 0.037
+        }
+      ]
+    },
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 63,
+            "middle": 9.3,
+            "rise": 0.367,
+            "room": 130,
+            "size": 27.79,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.036
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 63,
+            "middle": -1,
+            "rise": 0.367,
+            "room": 130,
+            "size": 23.16,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.043
+          },
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "font": "chewy",
+            "isUppercase": true,
+            "left": 61,
+            "middle": 23.25,
+            "rise": 0.367,
+            "room": 112,
+            "size": 22.48,
+            "stroke": "#e20e5e",
+            "strokeWidth": 0.044
+          }
+        ]
+      ],
+      "name": "keychain",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#cd1058",
+          "font": "chewy",
+          "isUppercase": true,
+          "left": 65,
+          "middle": 55.25,
+          "rise": 0.367,
+          "room": 92,
+          "size": 17.03,
+          "stroke": "#cd1058",
+          "strokeWidth": 0.035
+        }
+      ]
+    }
+  ],
+  "portrait": { "left": -290, "top": -400 },
+  "sheets": [
+    {
+      "covers": "M228 211.1L249.2 213.3L359 276.6L364 295.6L295.6 416L274.5 423.1L158.4 354.7L152.9 333.6ZM356.8 325.2L371.6 312.5L502.5 279.6L516 291.4L552.4 426.5L544.8 441.3L416 475.1L399.1 466.6ZM291.4 180.7L324.3 186.7L316.7 247L301.9 253.4L279.6 242.8ZM530 339.9L587 301.5L599.7 306.2L604.7 327.3L544.8 361.5L532.9 356.8Z",
+      "paper": "M-290 -60L27 -221L200 55L420 -60L796 -250L796 702.7L711 681.2L620 659.2L540 640.8L460 623.3L-290 462.6Z",
+      "places": [
+        { "design": "large", "matrix": "0.545 0.839 -0.839 0.545 650.338 90.794" },
+        { "design": "large", "matrix": "0.553 0.815 -0.815 0.553 448.007 199.487" },
+        { "design": "large", "matrix": "0.58 0.831 -0.831 0.58 626.389 486.567" },
+        { "design": "large", "matrix": "0.574 0.862 -0.862 0.574 423.5 616.054" },
+        { "design": "medium", "matrix": "0.848 -0.53 0.53 0.848 147.804 451.858" },
+        { "design": "medium", "matrix": "0.84 -0.533 0.533 0.84 71.985 334.792" },
+        { "design": "medium", "matrix": "0.856 -0.536 0.536 0.856 -2.347 223.75" },
+        { "design": "medium", "matrix": "0.888 -0.477 0.477 0.888 -79.608 97.677" },
+        { "design": "medium", "matrix": "0.849 -0.539 0.539 0.849 -149.624 -9.149" },
+        { "design": "medium", "matrix": "0.818 -0.547 0.547 0.818 -286.95 233.558" },
+        { "design": "medium", "matrix": "0.85 -0.513 0.513 0.85 -209.183 346.633" },
+        { "design": "medium", "matrix": "0.821 -0.55 0.55 0.821 -135.067 461.926" },
+        { "design": "medium", "matrix": "0.874 -0.546 0.546 0.874 -62.9 575.86" },
+        { "design": "medium", "matrix": "0.839 -0.545 0.545 0.839 -357 115" }
+      ],
+      "rings": [
+        { "left": 316.72, "radius": 46.03, "top": 168.92, "width": 10.98 },
+        { "left": 612.33, "radius": 46.03, "top": 307.43, "width": 10.98 }
+      ]
+    },
+    {
+      "paper": "M141 -402L122 -72L183 22L240 120L420 10L696 -206L796 -300L796 -402Z",
+      "places": [
+        { "design": "large", "matrix": "0.751 -0.625 0.625 0.751 169.089 1.825" },
+        { "design": "large", "matrix": "0.755 -0.645 0.645 0.755 401.363 -200.773" },
+        { "design": "large", "matrix": "0.831 -0.543 0.543 0.831 3.065 -188.188" },
+        { "design": "large", "matrix": "0.793 -0.717 0.717 0.793 230.812 -368.885" }
+      ]
+    },
+    {
+      "paper": "M-292 -402L139 -402L121 -76L27 -221L-292 -19Z",
+      "places": [
+        { "design": "large", "matrix": "0.929 0.034 -0.034 0.929 -129.191 -355.783" },
+        { "design": "large", "matrix": "1.004 0.029 -0.029 1.004 -193.945 -157.341" },
+        { "design": "large", "matrix": "0.925 0.034 -0.034 0.925 -450 -376" },
+        { "design": "large", "matrix": "1 0.03 -0.03 1 -456 -172" }
+      ]
+    },
+    {
+      "paper": "M796 700L692 700L612 1105L612 1050L796 1050Z",
+      "places": [{ "design": "large", "matrix": "0.799 -0.602 0.602 0.799 556 1079" }]
+    },
+    {
+      "paper": "M-290 464.6L460 625.3L540 642.8L620 661.2L690 694L622 1050L-290 1050Z",
+      "places": [
+        { "design": "small", "matrix": "0.978 0.181 -0.181 0.978 -231.009 530.742" },
+        { "design": "small", "matrix": "0.967 0.196 -0.196 0.967 -244.297 588.706" },
+        { "design": "small", "matrix": "0.985 0.211 -0.211 0.985 -258.661 648.297" },
+        { "design": "small", "matrix": "0.992 0.2 -0.2 0.992 -273.66 709.577" },
+        { "design": "small", "matrix": "0.993 0.21 -0.21 0.993 -287.835 770.922" },
+        { "design": "small", "matrix": "1.011 0.208 -0.208 1.011 -304.752 832.819" },
+        { "design": "small", "matrix": "1.021 0.198 -0.198 1.021 -321.53 896.492" },
+        { "design": "small", "matrix": "1.028 0.195 -0.195 1.028 -336.73 958.77" },
+        { "design": "small", "matrix": "1.043 0.202 -0.202 1.043 -353.936 1022.839" },
+        { "design": "small", "matrix": "0.988 0.204 -0.204 0.988 -17.124 571.054" },
+        { "design": "small", "matrix": "0.987 0.205 -0.205 0.987 -30.172 630.873" },
+        { "design": "small", "matrix": "0.988 0.21 -0.21 0.988 -44.23 690.533" },
+        { "design": "small", "matrix": "0.995 0.212 -0.212 0.995 -58.317 751.566" },
+        { "design": "small", "matrix": "1.002 0.204 -0.204 1.002 -71.986 812.304" },
+        { "design": "small", "matrix": "1 0.201 -0.201 1 -85.409 874.227" },
+        { "design": "small", "matrix": "1.006 0.201 -0.201 1.006 -99.615 936.042" },
+        { "design": "small", "matrix": "1.006 0.211 -0.211 1.006 -113.852 998.299" },
+        { "design": "small", "matrix": "0.964 0.219 -0.219 0.964 -129.441 1062.887" },
+        { "design": "small", "matrix": "0.977 0.215 -0.215 0.977 200.59 614.44" },
+        { "design": "small", "matrix": "0.984 0.216 -0.216 0.984 187.109 674.277" },
+        { "design": "small", "matrix": "0.985 0.216 -0.216 0.985 174.434 735.045" },
+        { "design": "small", "matrix": "0.986 0.214 -0.214 0.986 161.122 796.12" },
+        { "design": "small", "matrix": "0.987 0.215 -0.215 0.987 147.637 856.861" },
+        { "design": "small", "matrix": "0.983 0.217 -0.217 0.983 134.482 917.592" },
+        { "design": "small", "matrix": "0.993 0.22 -0.22 0.993 120.606 978.676" },
+        { "design": "small", "matrix": "0.962 0.221 -0.221 0.962 105.801 1040.931" },
+        { "design": "small", "matrix": "0.973 0.224 -0.224 0.973 415.623 659.195" },
+        { "design": "small", "matrix": "0.986 0.223 -0.223 0.986 403.562 719.713" },
+        { "design": "small", "matrix": "0.982 0.217 -0.217 0.982 390.25 779.735" },
+        { "design": "small", "matrix": "0.985 0.215 -0.215 0.985 377.027 839.831" },
+        { "design": "small", "matrix": "0.991 0.219 -0.219 0.991 363.644 901.291" },
+        { "design": "small", "matrix": "0.993 0.209 -0.209 0.993 351.377 962.217" },
+        { "design": "small", "matrix": "0.99 0.218 -0.218 0.99 338.262 1023.851" },
+        { "design": "small", "matrix": "-0.205 0.965 -0.965 -0.205 602.069 830.565" },
+        { "design": "small", "matrix": "-0.182 0.947 -0.947 -0.182 559.704 1042.327" }
+      ]
+    },
+    { "places": [{ "design": "keychain", "matrix": "0.259 0.966 -0.966 0.259 477.2 304.05" }] }
+  ]
+}

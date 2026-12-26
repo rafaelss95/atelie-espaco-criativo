@@ -1,0 +1,194 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Font } from 'astro:assets';
+import LabelLettering from '#components/LabelLettering.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { labelFontVariable } from '#source/label-font';
+import { LabelGalleryPlace } from '#source/label-gallery-place';
+import { letteredPhoto, letteringFonts } from '#source/lettered-photo';
+import { photoFolders, PhotoNames } from '#source/photo-names';
+
+type Props = { label: SchoolLabel; place: LabelGalleryPlace };
+
+const { label, place } = Astro.props;
+const { pictureName } = label;
+const pictures = import.meta.glob<PictureModule>(
+  '/src/assets/school-labels/**/*.webp',
+  { eager: true },
+);
+const folders = photoFolders[PhotoNames.ERASED];
+const photo = letteredPhoto(pictureName);
+const picture = pictures[`${folders.page}/${pictureName}.webp`]?.default;
+const portrait = pictures[`${folders.portrait}/${pictureName}.webp`]?.default;
+
+type PictureModule = { default: ImageMetadata };
+---
+{photo != null && picture != null && (
+  <Fragment>
+    {place === LabelGalleryPlace.PAGE &&
+      letteringFonts(photo).map((font) => (
+        <Font cssVariable={labelFontVariable(font)} />
+      ))}
+    <div
+      aria-hidden="true"
+      class="lettered-picture"
+      data-part="lettered-picture"
+      data-picture={pictureName}
+      data-place={place}
+      hidden
+    >
+      <slot />
+      <div class="lettered-picture-frame">
+        <div class="lettered-picture-lettering">
+          <LabelLettering
+            idPrefix={`${place}-${pictureName}`}
+            photo={photo}
+            picture={picture}
+            portrait={portrait}
+          />
+        </div>
+      </div>
+    </div>
+  </Fragment>
+)}
+<style>
+  .lettered-picture {
+    inset: 0;
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity var(--duration-200) ease;
+    }
+  }
+
+  .lettered-picture-frame {
+    container-type: size;
+    filter: var(--photo-filter);
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .lettered-picture-lettering {
+    --drawn-height: calc(var(--crop-height, var(--page-height)) * var(--unit));
+    --drawn-left: calc(var(--crop-left, var(--page-left, 0)) * var(--unit));
+    --drawn-top: calc(var(--crop-top, var(--page-top, 0)) * var(--unit));
+    --drawn-width: calc(var(--crop-width, var(--page-width)) * var(--unit));
+    --unit: max(
+      100cqw / var(--crop-width, var(--page-width)),
+      100cqh / var(--crop-height, var(--page-height))
+    );
+    height: calc(var(--area-height, var(--page-height)) * var(--unit));
+    left: calc(
+      (100cqw - var(--drawn-width)) * var(--shift-left, 0.5) - var(--drawn-left)
+    );
+    position: absolute;
+    top: calc(
+      (100cqh - var(--drawn-height)) * var(--shift-top, 0.5) - var(--drawn-top)
+    );
+    width: calc(var(--area-width, var(--page-width)) * var(--unit));
+  }
+
+  .lettered-picture:not([data-shown]) {
+    opacity: 0;
+  }
+
+  .lettered-picture[data-picture='basic-kit'] {
+    --area-height: 1600;
+    --page-height: 918;
+    --page-top: 430;
+    --page-width: 918;
+    --portrait-height: 1600;
+    --portrait-top: 0;
+    --portrait-width: 918;
+  }
+
+  .lettered-picture[data-picture='complete-kit'] {
+    --area-height: 1448;
+    --area-width: 1086;
+    --page-height: 700;
+    --page-left: 290;
+    --page-top: 400;
+    --page-width: 760;
+    --portrait-height: 1448;
+    --portrait-left: 0;
+    --portrait-top: 0;
+    --portrait-width: 1086;
+  }
+
+  .lettered-picture[data-picture='ideal-kit'] {
+    --area-height: 1186;
+    --page-height: 888;
+    --page-top: 294;
+    --page-width: 1086;
+    --portrait-height: 1186;
+    --portrait-left: 372;
+    --portrait-top: 0;
+    --portrait-width: 714;
+  }
+
+  .lettered-picture[data-picture='keychain'] {
+    --page-height: 1402;
+    --page-width: 1122;
+  }
+
+  .lettered-picture[data-picture='keychain'][data-place='page'] {
+    --shift-top: 0.25;
+  }
+
+  .lettered-picture[data-picture='loose-sheet'] {
+    --page-height: 1312;
+    --page-width: 1199;
+  }
+
+  .lettered-picture[data-picture='mixed-sheet'] {
+    --page-height: 1358;
+    --page-width: 1810;
+    --shift-left: 0.38;
+  }
+
+  .lettered-picture[data-picture='nursery-kit'] {
+    --area-height: 1286;
+    --page-height: 760;
+    --page-top: 306;
+    --page-width: 738;
+    --portrait-height: 1286;
+    --portrait-top: 0;
+    --portrait-width: 738;
+  }
+
+  .lettered-picture[data-picture='vinyl-sticker'] {
+    --page-height: 1402;
+    --page-width: 1122;
+  }
+
+  .lettered-picture[data-picture='vinyl-sticker'][data-place='dialog'] {
+    --shift-left: 0.8;
+  }
+
+  .lettered-picture[data-place='dialog'] {
+    @media (--slim-phone) {
+      --crop-height: var(--portrait-height, var(--page-height));
+      --crop-left: var(--portrait-left, 0);
+      --crop-top: var(--portrait-top, 0);
+      --crop-width: var(--portrait-width, var(--page-width));
+    }
+  }
+
+  .lettered-picture[data-place='page'] {
+    @media (--large-screen) {
+      --crop-height: var(--portrait-height, var(--page-height));
+      --crop-left: var(--portrait-left, 0);
+      --crop-top: var(--portrait-top, 0);
+      --crop-width: var(--portrait-width, var(--page-width));
+    }
+  }
+
+  .lettered-picture[data-place='page'] .lettered-picture-frame {
+    transform: scale(var(--label-picture-scale));
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-450) var(--ease-spring);
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+{
+  "designs": [
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "font": "fredoka",
+            "left": 0,
+            "middle": -51.06,
+            "rise": 0.345,
+            "room": 372,
+            "size": 148,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.027
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "font": "fredoka",
+            "left": 0,
+            "middle": -92.91,
+            "rise": 0.345,
+            "room": 366,
+            "size": 78,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.051
+          },
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "font": "fredoka",
+            "left": 0,
+            "middle": -20.91,
+            "rise": 0.345,
+            "room": 372,
+            "size": 78,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.051
+          }
+        ]
+      ],
+      "name": "sticker",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#4a260e",
+          "font": "fredoka",
+          "left": 0,
+          "middle": 51.02,
+          "rise": 0.345,
+          "room": 330,
+          "size": 84,
+          "stroke": "#fae2cd",
+          "strokeWidth": 0.048
+        }
+      ]
+    }
+  ],
+  "sheets": [{ "places": [{ "design": "sticker", "matrix": "1 -0.024 0.024 1 598 607" }] }]
+}

@@ -117,6 +117,22 @@ export function labelNameLines(
   return [...nameLines, lineAt(schoolClass, classLineSize, left, classTop + nameSize * classDrop)];
 }
 
+export function splitName(words: ReadonlyArray<string>, lineCount: number): ReadonlyArray<string> {
+  if (lineCount === 1 || words.length < lineCount) {
+    return [words.join(' ')];
+  }
+  const splits = words
+    .slice(0, words.length - lineCount + 1)
+    .map((_word, index) =>
+      [
+        words.slice(0, index + 1).join(' '),
+        splitName(words.slice(index + 1), lineCount - 1),
+      ].flat(),
+    );
+  const [best = words] = splits.toSorted((one, other) => longestLine(one) - longestLine(other));
+  return best;
+}
+
 function lineAt(text: string, size: number, left: number, middle: number): LabelLine {
   return { baseline: middle + size * BASELINE_RATIO, left, size, text };
 }
@@ -148,22 +164,6 @@ function sizeInRoom(
 ): number {
   const width = Math.max(...texts.map((text) => widthOf(text)));
   return Math.min(size, room / width);
-}
-
-function splitName(words: ReadonlyArray<string>, lineCount: number): ReadonlyArray<string> {
-  if (lineCount === 1 || words.length < lineCount) {
-    return [words.join(' ')];
-  }
-  const splits = words
-    .slice(0, words.length - lineCount + 1)
-    .map((_word, index) =>
-      [
-        words.slice(0, index + 1).join(' '),
-        splitName(words.slice(index + 1), lineCount - 1),
-      ].flat(),
-    );
-  const [best = words] = splits.toSorted((one, other) => longestLine(one) - longestLine(other));
-  return best;
 }
 
 function worthOf({ size, texts }: NameLayout): number {

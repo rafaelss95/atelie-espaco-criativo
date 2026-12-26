@@ -1,0 +1,245 @@
+{
+  "designs": [
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#ba0e4c",
+            "font": "kaushan-script",
+            "left": -39,
+            "middle": -24.12,
+            "rise": 0.371,
+            "room": 148,
+            "size": 52,
+            "stroke": "#ba0e4c",
+            "strokeWidth": 0.02,
+            "transform": "scale(1 1.14)"
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#ba0e4c",
+            "font": "kaushan-script",
+            "left": -46,
+            "middle": -36.01,
+            "rise": 0.371,
+            "room": 145.04,
+            "size": 31.2,
+            "stroke": "#ba0e4c",
+            "strokeWidth": 0.02,
+            "transform": "scale(1 1.14)"
+          },
+          {
+            "anchor": "middle",
+            "fill": "#ba0e4c",
+            "font": "kaushan-script",
+            "left": -46,
+            "middle": -12.29,
+            "rise": 0.371,
+            "room": 145.04,
+            "size": 31.2,
+            "stroke": "#ba0e4c",
+            "strokeWidth": 0.02,
+            "transform": "scale(1 1.14)"
+          }
+        ]
+      ],
+      "name": "rainbow",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#ba0e4c",
+          "font": "itim",
+          "left": -47,
+          "middle": 26.48,
+          "rise": 0.318,
+          "room": 118,
+          "size": 30,
+          "stroke": "#ba0e4c",
+          "strokeWidth": 0.037
+        }
+      ]
+    },
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#ba0e4c",
+            "font": "kaushan-script",
+            "left": 6,
+            "middle": -41.86,
+            "rise": 0.371,
+            "room": 152,
+            "size": 49,
+            "stroke": "#ba0e4c",
+            "strokeWidth": 0.02,
+            "transform": "scale(1 1.14)"
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#ba0e4c",
+            "font": "kaushan-script",
+            "left": 6,
+            "middle": -53.07,
+            "rise": 0.371,
+            "room": 148.96,
+            "size": 29.4,
+            "stroke": "#ba0e4c",
+            "strokeWidth": 0.02,
+            "transform": "scale(1 1.14)"
+          },
+          {
+            "anchor": "middle",
+            "fill": "#ba0e4c",
+            "font": "kaushan-script",
+            "left": 6,
+            "middle": -30.72,
+            "rise": 0.371,
+            "room": 148.96,
+            "size": 29.4,
+            "stroke": "#ba0e4c",
+            "strokeWidth": 0.02,
+            "transform": "scale(1 1.14)"
+          }
+        ]
+      ],
+      "name": "cloud",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#ba0e4c",
+          "font": "itim",
+          "left": 0,
+          "middle": -0.39,
+          "rise": 0.318,
+          "room": 124,
+          "size": 28,
+          "stroke": "#ba0e4c",
+          "strokeWidth": 0.037
+        }
+      ]
+    },
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#ba0e4c",
+            "font": "kaushan-script",
+            "left": 78,
+            "middle": -16.29,
+            "rise": 0.371,
+            "room": 156,
+            "size": 51,
+            "stroke": "#ba0e4c",
+            "strokeWidth": 0.02,
+            "transform": "scale(1 1.14)"
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#ba0e4c",
+            "font": "kaushan-script",
+            "left": 78,
+            "middle": -27.96,
+            "rise": 0.371,
+            "room": 152.88,
+            "size": 30.6,
+            "stroke": "#ba0e4c",
+            "strokeWidth": 0.02,
+            "transform": "scale(1 1.14)"
+          },
+          {
+            "anchor": "middle",
+            "fill": "#ba0e4c",
+            "font": "kaushan-script",
+            "left": 78,
+            "middle": -4.69,
+            "rise": 0.371,
+            "room": 152.88,
+            "size": 30.6,
+            "stroke": "#ba0e4c",
+            "strokeWidth": 0.02,
+            "transform": "scale(1 1.14)"
+          }
+        ]
+      ],
+      "name": "balloon",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#ba0e4c",
+          "font": "itim",
+          "left": 75,
+          "middle": 29.84,
+          "rise": 0.318,
+          "room": 130,
+          "size": 32,
+          "stroke": "#ba0e4c",
+          "strokeWidth": 0.037
+        }
+      ]
+    }
+  ],
+  "portrait": { "left": 0, "top": -430 },
+  "sheets": [
+    {
+      "covers": "M372 207L520 232L556 252L545 425L525 442L345 420L326 395L345 235Z",
+      "paper": "M0 205L125 75L918 588L918 1170L0 1170Z",
+      "places": [
+        { "design": "rainbow", "matrix": "0.821 0.54 -0.54 0.821 227.85 357.279" },
+        { "design": "rainbow", "matrix": "0.834 0.552 -0.552 0.834 109.901 519.8" },
+        { "design": "rainbow", "matrix": "0.837 0.556 -0.556 0.837 -12.5 688" },
+        { "design": "rainbow", "matrix": "0.853 0.55 -0.55 0.853 503.863 543.79" },
+        { "design": "rainbow", "matrix": "0.872 0.567 -0.567 0.872 390.508 714.536" },
+        { "design": "rainbow", "matrix": "0.893 0.581 -0.581 0.893 270.822 893.072" },
+        { "design": "rainbow", "matrix": "0.899 0.559 -0.559 0.899 790.697 739.825" },
+        { "design": "rainbow", "matrix": "0.907 0.561 -0.561 0.907 679.75 915.087" },
+        { "design": "rainbow", "matrix": "0.92 0.605 -0.605 0.92 147.076 1078.784" },
+        { "design": "rainbow", "matrix": "0.945 0.599 -0.599 0.945 565.01 1104.098" },
+        { "design": "rainbow", "matrix": "0.958 0.587 -0.587 0.958 980 1129" }
+      ]
+    },
+    {
+      "covers": "M452 143L489 152L473 231L433 222ZM372 207L520 232L556 252L545 425L525 442L345 420L326 395L345 235Z",
+      "paper": "M411 -95L918 -422L918 586L376 236L376 195Z",
+      "places": [
+        { "design": "cloud", "matrix": "0.649 0.76 -0.76 0.649 774.8 385.1" },
+        { "design": "cloud", "matrix": "0.645 0.744 -0.744 0.645 846.244 331.206" },
+        { "design": "cloud", "matrix": "0.653 0.769 -0.769 0.653 701.416 440.641" },
+        { "design": "cloud", "matrix": "0.647 0.737 -0.737 0.647 917.9 276.5" },
+        { "design": "cloud", "matrix": "0.603 0.713 -0.713 0.603 569.406 127.194" },
+        { "design": "cloud", "matrix": "0.595 0.729 -0.729 0.595 497.029 178.877" },
+        { "design": "cloud", "matrix": "0.606 0.705 -0.705 0.606 639.546 76.328" },
+        { "design": "cloud", "matrix": "0.597 0.702 -0.702 0.597 425.293 231.06" },
+        { "design": "cloud", "matrix": "0.612 0.7 -0.7 0.612 711.137 24.508" },
+        { "design": "cloud", "matrix": "0.614 0.693 -0.693 0.614 782.6 -28.7" },
+        { "design": "cloud", "matrix": "0.594 0.672 -0.672 0.594 847.134 -72.682" },
+        { "design": "cloud", "matrix": "0.592 0.658 -0.658 0.592 912 -122" },
+        { "design": "cloud", "matrix": "0.582 0.646 -0.646 0.582 977 -171" }
+      ],
+      "rings": [{ "left": 491.5, "radius": 56.5, "top": 128, "width": 11.5 }]
+    },
+    {
+      "paper": "M0 -430L375 -430L327 5L300 240L0 150Z",
+      "places": [
+        { "design": "balloon", "matrix": "0.993 0.115 -0.115 0.993 160 -65" },
+        { "design": "balloon", "matrix": "0.954 0.107 -0.107 0.954 204.927 -350.352" }
+      ]
+    },
+    {
+      "paper": "M453 -430L918 -430L918 -424L411 -97Z",
+      "places": [
+        { "design": "balloon", "matrix": "0.899 0.438 -0.438 0.899 440.333 -192.46" },
+        { "design": "rainbow", "matrix": "0.891 0.454 -0.454 0.891 617 -440" },
+        { "design": "rainbow", "matrix": "0.891 0.454 -0.454 0.891 874 -302" }
+      ]
+    }
+  ]
+}
