@@ -4,31 +4,32 @@ const WRITTEN_FIELD_SELECTOR = 'input[type="text"], textarea';
 export function watchWriting({ form, onChange, signal }: Writing): void {
   let isPressed = false;
   let isWaiting = false;
+  const tell = (isWriting: boolean): void => {
+    isWaiting = isPressed && !isWriting;
+    if (!isWaiting) {
+      onChange(isWriting);
+    }
+  };
   const press = (): void => {
     isPressed = true;
   };
   const release = (): void => {
     isPressed = false;
     if (isWaiting) {
-      isWaiting = false;
-      onChange(isWrittenField(document.activeElement));
+      tell(false);
     }
   };
   form.addEventListener(
     'focusin',
     ({ target }) => {
-      onChange(isWrittenField(target));
+      tell(isWrittenField(target));
     },
     { signal },
   );
   form.addEventListener(
     'focusout',
     ({ relatedTarget }) => {
-      if (isPressed) {
-        isWaiting = true;
-      } else {
-        onChange(isWrittenField(relatedTarget));
-      }
+      tell(isWrittenField(relatedTarget));
     },
     { signal },
   );
@@ -40,7 +41,7 @@ export function watchWriting({ form, onChange, signal }: Writing): void {
     'resize',
     ({ currentTarget }) => {
       const isOpen = currentTarget instanceof VisualViewport && isKeyboardOpen(currentTarget);
-      onChange(isOpen && isWrittenField(document.activeElement));
+      tell(isOpen && isWrittenField(document.activeElement));
     },
     { signal },
   );
