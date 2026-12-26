@@ -1,0 +1,50 @@
+---
+import IconButton from '#components/IconButton.astro';
+import { copy } from '#source/copy';
+import { IconButtonTone } from '#source/icon-button-tone';
+---
+<IconButton
+  aria-controls="site-navigation"
+  ariaExpanded={false}
+  ariaLabel={copy.text.openMenuAriaLabel}
+  dataPart="menu-toggle"
+  tone={IconButtonTone.MENU}
+  tooltip={copy.text.menuTooltip}
+>
+  <span aria-hidden="true" class="menu-button-lines"></span>
+</IconButton>
+<style>
+  .menu-button-lines {
+    display: block;
+    height: calc(1.03125 * var(--header-unit));
+    position: relative;
+    width: calc(1.25 * var(--header-unit));
+  }
+
+  .menu-button-lines::after {
+    bottom: 0;
+    transform: translateY(calc(-1 * var(--menu-line-shift)))
+      rotate(calc(-1 * var(--menu-line-turn)));
+  }
+
+  .menu-button-lines::after,
+  .menu-button-lines::before {
+    background-color: currentcolor;
+    border-radius: var(--radius-2);
+    content: '';
+    height: calc(0.15625 * var(--header-unit));
+    left: 0;
+    position: absolute;
+    width: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-300) var(--ease-spring);
+    }
+  }
+
+  .menu-button-lines::before {
+    box-shadow: 0 calc(0.4375 * var(--header-unit)) var(--menu-middle-line);
+    top: 0;
+    transform: translateY(var(--menu-line-shift)) rotate(var(--menu-line-turn));
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import { Picture } from 'astro:assets';
+import label from '#assets/label-size-large.webp';
+
+type Props = { sizes?: string };
+
+const { sizes = 'min(46vw, 17.25rem)' } = Astro.props;
+---
+<Picture
+  alt=""
+  class="photo process-label"
+  data-part="process-label"
+  fallbackFormat="webp"
+  formats={['avif']}
+  loading="lazy"
+  quality={65}
+  sizes={sizes}
+  src={label}
+  widths={[174, 276, 348, 552, label.width]}
+/>
+<style>
+  .process-label {
+    border-radius: 9% / 12%;
+    box-shadow: var(--shadow-paper);
+  }
+</style>

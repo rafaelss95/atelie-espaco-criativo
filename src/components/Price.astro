@@ -1,0 +1,40 @@
+---
+import { PriceKind } from '#source/price';
+
+type Props = { amount: string; kind?: PriceKind; part?: string | undefined };
+
+const { amount, kind = PriceKind.FINAL, part } = Astro.props;
+---
+<span class="price" data-amount={kind} data-part={part}>
+  {amount}
+</span>
+<style>
+  .price {
+    display: inline-block;
+    justify-self: start;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .price[data-amount='final'] {
+    color: var(--color-accent);
+  }
+
+  .price[data-amount='former'] {
+    color: var(--color-text-muted);
+    isolation: isolate;
+    line-height: var(--line-height-flat);
+  }
+
+  .price[data-amount='former']::after {
+    background-color: var(--price-strike);
+    border-radius: var(--radius-pill);
+    content: '';
+    height: 0.125rem;
+    inset-inline: -0.125rem;
+    position: absolute;
+    top: 46%;
+    transform: rotate(-9deg);
+    z-index: var(--layer-below);
+  }
+</style>

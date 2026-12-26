@@ -1,0 +1,74 @@
+---
+import type { SchoolChildName } from '#source/school-child-name';
+
+type Props = { child: SchoolChildName; words: string };
+
+const { child, words } = Astro.props;
+---
+<p class="bubble speech-bubble" data-child={child} data-part="speech-bubble">
+  {words}
+  <svg aria-hidden="true" class="speech-bubble-tail" viewBox="0 0 24 19">
+    <path d="M2 1.5 10 17 22 1.5" />
+  </svg>
+</p>
+<style>
+  .speech-bubble {
+    align-self: end;
+    font-size: min(var(--font-size-17), 4vw);
+    padding: var(--space-8) min(var(--space-10), 2.5vw);
+    transform-origin: var(--bubble-tail) 115%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, scale;
+    }
+  }
+
+  .speech-bubble-tail {
+    bottom: -1.0625rem;
+    fill: var(--color-fixed-white);
+    height: 1.1875rem;
+    left: calc(var(--bubble-tail) - 0.75rem);
+    position: absolute;
+    stroke: var(--bubble-color);
+    stroke-linejoin: round;
+    stroke-width: 3;
+    width: 1.5rem;
+  }
+
+  .speech-bubble[data-child='boy'] {
+    --bubble-color: var(--label-tone-teal);
+    --bubble-tail: 30%;
+    grid-area: boy-words;
+    justify-self: start;
+    rotate: 3deg;
+  }
+
+  .speech-bubble[data-child='girl'] {
+    --bubble-color: var(--label-tone-pink);
+    --bubble-tail: 70%;
+    grid-area: girl-words;
+    justify-self: end;
+    rotate: -3deg;
+  }
+
+  .speech-bubble[data-said] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: speech-bubble-pop var(--duration-500) var(--ease-bounce) both;
+    }
+  }
+
+  .speech-bubble[data-waiting]:not([data-said]) {
+    opacity: 0;
+  }
+
+  @keyframes speech-bubble-pop {
+    0% {
+      opacity: 0;
+      scale: 0.5;
+    }
+
+    40% {
+      opacity: 1;
+    }
+  }
+</style>

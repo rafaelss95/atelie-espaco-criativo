@@ -1,0 +1,230 @@
+---
+import Dialog from '#components/Dialog.astro';
+import LabelBadge from '#components/LabelBadge.astro';
+import LabelGallery from '#components/LabelGallery.astro';
+import LabelGalleryHint from '#components/LabelGalleryHint.astro';
+import LabelGalleryThumbnails from '#components/LabelGalleryThumbnails.astro';
+import type { SchoolLabelCategory } from '#source/school-label-category';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy, labelUsesNote } from '#source/copy';
+import { DialogRoute } from '#source/dialog';
+import { LabelGalleryPlace } from '#source/label-gallery-place';
+import { itemPhotos, usePhotos } from '#source/label-photos';
+
+type Props = { category: SchoolLabelCategory; label?: SchoolLabel };
+
+const { category, label } = Astro.props;
+const photos = label == null ? usePhotos(category) : itemPhotos(label);
+const [route, title] =
+  label == null
+    ? [DialogRoute.LABEL_USES, copy.text.labelUsesLink]
+    : [DialogRoute.LABEL_PICTURE, label.name];
+---
+<div class="show-label-photos">
+  <Dialog route={route} title={title}>
+    <div aria-live="polite" class="show-label-photos-names" slot="beside-title">
+      {photos.map(({ mark, name, things }, index) => (
+        <div
+          class="show-label-photos-text"
+          data-current={index === 0 ? '' : undefined}
+          data-part="gallery-name"
+        >
+          <p class="show-label-photos-name">
+            {mark.length > 0 && <LabelBadge mark={mark} />}
+            <strong>{name}</strong>
+          </p>
+          {things.length > 0 && (
+            <p class="show-label-photos-things" data-part="gallery-things">
+              {things}
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+    <div
+      class="show-label-photos-contents"
+      data-part="label-gallery"
+      data-sample-class={copy.text.schoolClassLabel}
+      data-sample-name={copy.text.childNameLabel}
+    >
+      <div class="show-label-photos-frame">
+        <LabelGallery
+          label={label}
+          photos={photos}
+          place={LabelGalleryPlace.DIALOG}
+        />
+      </div>
+      <div class="show-label-photos-foot">
+        <LabelGalleryHint place={LabelGalleryPlace.DIALOG} />
+        <LabelGalleryThumbnails label={label} photos={photos} />
+        <div aria-live="polite" class="show-label-photos-notes">
+          {photos.map(({ use }, index) => (
+            <div
+              class="show-label-photos-note"
+              data-current={index === 0 ? '' : undefined}
+              data-part="gallery-text"
+            >
+              {label != null && use != null && (
+                <p data-part="gallery-name-hint">
+                  {copy.text.labelUsesNameHint}
+                </p>
+              )}
+              <p
+                data-part="gallery-note"
+                data-private
+                hidden={label != null && use != null}
+              >
+                {labelUsesNote('')}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Dialog>
+</div>
+<style>
+  .show-label-photos {
+    --dialog-gap: 0;
+    --dialog-head-gap: var(--space-4);
+    --dialog-head-padding: var(--space-6) var(--space-6) var(--space-6)
+      var(--space-20);
+    --dialog-padding: 0;
+    display: contents;
+
+    @media (--beyond-slim-phone) {
+      --dialog-limit: calc(100dvh - 1rem);
+    }
+
+    @media (--low-wide) {
+      --dialog-width: min(44rem, 100vw - 1rem);
+    }
+
+    @media (--mouse-with-room) {
+      --dialog-hint-room: 1.375rem;
+    }
+
+    @media (--slim-phone) {
+      --dialog-border: 0;
+      --dialog-height: 100%;
+      --dialog-limit: none;
+      --dialog-radius: 0;
+      --dialog-width: 100%;
+    }
+
+    @media (--tall-beyond-slim-phone) {
+      --dialog-width: min(
+        38rem,
+        100vw - 1rem,
+        (100dvh - 14.625rem - var(--dialog-hint-room, 0rem)) * 27 / 28.1
+      );
+    }
+  }
+
+  .show-label-photos-contents {
+    display: grid;
+    min-height: 0;
+
+    @media (--low-wide) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    @media (--slim-phone) {
+      grid-template-rows: minmax(0, 133vw) 1fr;
+    }
+  }
+
+  .show-label-photos-foot {
+    --thumbnails-height: 2.875rem;
+    align-content: center;
+    display: grid;
+    gap: var(--space-6);
+    justify-items: center;
+    padding: var(--space-12) var(--space-16)
+      max(var(--space-10), env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .show-label-photos-frame {
+    position: relative;
+
+    @media (--beyond-slim-phone) {
+      aspect-ratio: 27 / 28.1;
+    }
+
+    @media (--low-wide) {
+      height: min(calc(100dvh - 4.875rem), 27rem);
+    }
+  }
+
+  .show-label-photos-name {
+    --label-badge-border: 0;
+    --label-badge-font-size: var(--font-size-12);
+    --label-badge-shadow: none;
+    --label-badge-size: 1.25rem;
+    align-items: center;
+    color: var(--color-heading);
+    display: flex;
+    font-size: var(--photo-name-font-size, var(--font-size-13));
+    font-weight: 900;
+    gap: var(--space-6);
+
+    @container (width >= 25.75rem) {
+      justify-content: end;
+    }
+  }
+
+  .show-label-photos-names {
+    display: grid;
+    line-height: var(--line-height-snug);
+    white-space: nowrap;
+
+    @container (width >= 25.75rem) {
+      --photo-text-display: grid;
+      text-align: end;
+    }
+
+    @container (width >= 32.25rem) {
+      --photo-name-font-size: var(--font-size-14);
+      --photo-things-font-size: var(--font-size-13);
+    }
+  }
+
+  .show-label-photos-note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-cozy);
+    min-height: 3lh;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .show-label-photos-note,
+  .show-label-photos-text {
+    grid-area: 1 / 1;
+  }
+
+  .show-label-photos-note:not([data-current]),
+  .show-label-photos-text:not([data-current]) {
+    visibility: hidden;
+  }
+
+  .show-label-photos-notes {
+    display: grid;
+  }
+
+  .show-label-photos-text {
+    align-content: center;
+    align-items: center;
+    column-gap: var(--space-8);
+    display: var(--photo-text-display, flex);
+    flex-wrap: wrap;
+  }
+
+  .show-label-photos-things {
+    color: var(--color-text-muted);
+    font-size: var(--photo-things-font-size, var(--font-size-12));
+    font-weight: 600;
+  }
+</style>

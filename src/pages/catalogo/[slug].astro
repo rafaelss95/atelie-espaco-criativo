@@ -1,0 +1,29 @@
+---
+import type { GetStaticPathsResult } from 'astro';
+import SchoolLabelPage from '#components/SchoolLabelPage.astro';
+import ShopLayout from '#layouts/ShopLayout.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { schoolLabelPageTitle } from '#source/copy';
+import { schoolLabelPath } from '#source/school-label-path';
+import { activeSchoolLabels } from '#source/school-labels';
+import { siteUrl } from '#source/site-url';
+
+export async function getStaticPaths(): Promise<GetStaticPathsResult> {
+  const labels = await activeSchoolLabels();
+  return labels.map((label) => ({
+    params: { slug: label.slug },
+    props: { label },
+  }));
+}
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+---
+<ShopLayout
+  canonical={siteUrl(schoolLabelPath(label.slug))}
+  description={label.description}
+  title={schoolLabelPageTitle(label.name)}
+>
+  <SchoolLabelPage label={label} />
+</ShopLayout>

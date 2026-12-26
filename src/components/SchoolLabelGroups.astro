@@ -1,0 +1,79 @@
+---
+import KeychainIcon from '#components/KeychainIcon.astro';
+import LabelSheetIcon from '#components/LabelSheetIcon.astro';
+import SchoolLabelGrid from '#components/SchoolLabelGrid.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import StickerIcon from '#components/StickerIcon.astro';
+import { copy } from '#source/copy';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { SchoolLabelGroupWidth } from '#source/school-label-group';
+import { activeSchoolLabels } from '#source/school-labels';
+
+const schoolLabels = await activeSchoolLabels();
+const groups = [
+  {
+    category: SchoolLabelCategory.STICKER,
+    heading: copy.text.labelStickersHeading,
+    icon: StickerIcon,
+    label: copy.text.labelStickersChip,
+    width: SchoolLabelGroupWidth.HALF,
+  },
+  {
+    category: SchoolLabelCategory.KEYCHAIN,
+    heading: copy.text.labelKeychainsHeading,
+    icon: KeychainIcon,
+    label: copy.text.labelKeychainsChip,
+    width: SchoolLabelGroupWidth.HALF,
+  },
+  {
+    category: SchoolLabelCategory.SHEET,
+    heading: copy.text.labelSheetsHeading,
+    icon: LabelSheetIcon,
+    label: copy.text.labelSheetsChip,
+    width: SchoolLabelGroupWidth.FULL,
+  },
+];
+---
+<div class="school-label-groups">
+  {groups.map(({ category, heading, icon, label, width }) => (
+    <div class="school-label-groups-item" data-width={width}>
+      <Section ariaLabel={heading}>
+        <SectionHeading heading={heading} icon={icon} label={label} />
+        <SchoolLabelGrid
+          schoolLabels={schoolLabels.filter(
+            (entry) => entry.category === category,
+          )}
+          width={width}
+        />
+      </Section>
+    </div>
+  ))}
+</div>
+<style>
+  .school-label-groups {
+    display: grid;
+    margin-inline: auto;
+    max-width: var(--page-width);
+
+    @media (--screen-from-60) {
+      column-gap: var(--space-24);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (--screen-up-to-60) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .school-label-groups-item {
+    --section-space: var(--space-28);
+    display: grid;
+  }
+
+  .school-label-groups-item[data-width='full'] {
+    @media (--screen-from-60) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

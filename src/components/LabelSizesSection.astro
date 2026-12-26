@@ -1,0 +1,19 @@
+---
+import LabelSizes from '#components/LabelSizes.astro';
+import RulerIcon from '#components/RulerIcon.astro';
+import Section from '#components/Section.astro';
+import SectionHeading from '#components/SectionHeading.astro';
+import ShowLabelPhotos from '#components/ShowLabelPhotos.astro';
+import { copy } from '#source/copy';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { LABEL_SIZES_ID } from '#source/school-label-path';
+---
+<Section ariaLabel={copy.text.labelSizesHeading} id={LABEL_SIZES_ID}>
+  <SectionHeading
+    heading={copy.text.labelSizesHeading}
+    icon={RulerIcon}
+    label={copy.text.labelSizesChip}
+  />
+  <LabelSizes />
+  <ShowLabelPhotos category={SchoolLabelCategory.KIT} />
+</Section>

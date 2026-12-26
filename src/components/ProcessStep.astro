@@ -1,0 +1,157 @@
+---
+import { toneAt } from '#source/school-label-tone';
+
+type Props = { position: number; title: string };
+
+const { position, title } = Astro.props;
+---
+<li class="process-step" data-tone={toneAt(position)}>
+  <div
+    aria-hidden="true"
+    class="process-step-picture"
+    data-part="process-picture"
+  >
+    <slot name="picture" />
+  </div>
+  <span
+    aria-hidden="true"
+    class="lettering process-step-number"
+    data-part="process-number"
+  >
+    {position + 1}
+  </span>
+  <div class="process-step-copy" data-part="process-copy">
+    <h3 class="process-step-title title">{title}</h3>
+    <p>
+      <slot />
+    </p>
+  </div>
+</li>
+<style>
+  .process-step {
+    align-items: center;
+    column-gap: var(--process-gap);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--process-number) minmax(0, 1fr);
+    min-height: calc(0.75 * var(--process-picture) + var(--space-28));
+  }
+
+  .process-step-copy {
+    color: var(--color-text-muted);
+    display: grid;
+    gap: var(--space-4);
+    grid-area: copy;
+    line-height: var(--line-height-cozy);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-17);
+    }
+
+    @media (--small-screen) {
+      font-size: var(--font-size-14);
+    }
+  }
+
+  .process-step-number {
+    align-items: center;
+    aspect-ratio: 1;
+    background-color: var(--label-tone);
+    border-radius: 50%;
+    color: var(--label-tone-ink);
+    display: flex;
+    grid-area: number;
+    justify-content: center;
+    position: relative;
+    z-index: var(--layer-raised);
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-26);
+    }
+
+    @media (--small-screen) {
+      font-size: var(--font-size-22);
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-step-pop var(--duration-500) var(--step-delay)
+        var(--ease-bounce) var(--scene-state);
+    }
+  }
+
+  .process-step-picture {
+    aspect-ratio: 4 / 3;
+    grid-area: picture;
+    position: relative;
+    width: var(--process-picture);
+    z-index: var(--layer-above);
+  }
+
+  .process-step-title {
+    line-height: var(--line-height-snug);
+
+    @media (--screen-20-to-45) {
+      font-size: var(--font-size-16);
+    }
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-22);
+    }
+
+    @media (--screen-up-to-20) {
+      font-size: var(--font-size-13);
+    }
+  }
+
+  .process-step:is([data-tone='teal'], [data-tone='yellow'])
+    .process-step-picture {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: fade-in var(--duration-60) var(--step-delay) var(--scene-state)
+        backwards;
+    }
+  }
+
+  .process-step:nth-child(even) {
+    grid-template-areas: 'copy number picture';
+  }
+
+  .process-step:nth-child(even) .process-step-copy {
+    justify-self: end;
+    text-align: end;
+  }
+
+  .process-step:nth-child(even) .process-step-picture {
+    justify-self: start;
+  }
+
+  .process-step:nth-child(odd) {
+    grid-template-areas: 'picture number copy';
+  }
+
+  .process-step:nth-child(odd) .process-step-picture {
+    justify-self: end;
+  }
+
+  .process-step[data-tone='green'] {
+    --step-delay: calc(0.786 * var(--duration-6000));
+  }
+
+  .process-step[data-tone='pink'] {
+    --step-delay: 0s;
+  }
+
+  .process-step[data-tone='teal'] {
+    --step-delay: calc(0.371 * var(--duration-6000));
+  }
+
+  .process-step[data-tone='yellow'] {
+    --step-delay: calc(0.571 * var(--duration-6000));
+  }
+
+  @keyframes process-step-pop {
+    40% {
+      scale: 1.2;
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import type { WrittenName } from '#source/written-names';
+import { nameSheet } from '#source/written-names';
+
+type Props = { isShown: boolean; writtenName: WrittenName };
+
+const { isShown, writtenName } = Astro.props;
+const { letters, width } = writtenName;
+---
+<span
+  class="written-name"
+  data-part="written-name"
+  data-width={width}
+  data-written={isShown ? '' : undefined}
+>
+  <svg
+    class="written-name-drawing"
+    fill="none"
+    viewBox={`0 ${nameSheet.top} ${width} ${nameSheet.height}`}
+  >
+    {letters.map(({ start, strokes }) => (
+      <g data-start={start} transform={`translate(${start})`}>
+        {strokes.map((stroke) => (
+          <path d={stroke} />
+        ))}
+      </g>
+    ))}
+  </svg>
+</span>
+<style>
+  .written-name {
+    bottom: calc(-0.02 * var(--written-name-height));
+    height: var(--written-name-height);
+    left: 1.5cqw;
+    position: absolute;
+  }
+
+  .written-name-drawing {
+    display: block;
+    height: 100%;
+    stroke: var(--label-tone-ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 13;
+  }
+
+  .written-name:not([data-written]) {
+    visibility: hidden;
+  }
+</style>

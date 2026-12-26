@@ -1,0 +1,42 @@
+---
+import { copy } from '#source/copy';
+---
+<button
+  aria-label={copy.text.closeButton}
+  class="close-button lift round-button"
+  data-part="dialog-close"
+  data-tooltip={copy.text.closeButton}
+  type="button"
+>
+  <span aria-hidden="true">{copy.text.closeMark}</span>
+</button>
+<style>
+  .close-button {
+    color: var(--close-button-color, var(--color-text));
+    font-size: var(--font-size-22);
+    font-weight: 900;
+    height: var(--touch-size);
+    line-height: var(--line-height-flat);
+    width: var(--touch-size);
+  }
+
+  .close-button:active:hover {
+    @media (hover: none) {
+      --close-button-color: var(--color-accent);
+    }
+  }
+
+  .close-button:active:not(:hover) {
+    --close-button-color: var(--color-accent);
+  }
+
+  .close-button:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+
+  .close-button:hover {
+    @media (hover: hover) {
+      --close-button-color: var(--color-accent);
+    }
+  }
+</style>

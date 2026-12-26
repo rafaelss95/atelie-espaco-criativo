@@ -1,0 +1,65 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import CheckIcon from '#components/CheckIcon.astro';
+
+type Props = Omit<HTMLAttributes<'input'>, 'type'>;
+---
+<input class="checkbox cover-input" type="checkbox" {...Astro.props} />
+<span aria-hidden="true" class="checkbox-box" data-part="checkbox-box">
+  <CheckIcon />
+</span>
+<style>
+  .checkbox-box {
+    align-items: center;
+    background-color: var(--checkbox-background, var(--color-surface));
+    border: 0.125rem solid var(--color-accent);
+    border-radius: var(--radius-8);
+    color: var(--color-surface);
+    display: flex;
+    flex: none;
+    height: 1.625rem;
+    justify-content: center;
+    stroke-dasharray: 18;
+    stroke-dashoffset: var(--checkbox-check-offset, 18);
+    width: 1.625rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--checkbox-motion) var(--duration-350) ease-out;
+      transform: scale(var(--checkbox-scale, 1));
+      transition:
+        stroke-dashoffset var(--duration-250) var(--ease-out-soft),
+        transform var(--duration-250) var(--ease-spring);
+      will-change: transform;
+    }
+  }
+
+  .checkbox:active + .checkbox-box {
+    --checkbox-scale: 0.85;
+  }
+
+  .checkbox:active:not(:checked) + .checkbox-box {
+    --checkbox-background: var(--color-surface-rose);
+  }
+
+  .checkbox:checked + .checkbox-box {
+    --checkbox-background: var(--color-accent);
+    --checkbox-check-offset: 0;
+    --checkbox-motion: checkbox-pop;
+  }
+
+  .checkbox:hover:not(:active) + .checkbox-box {
+    @media (hover: hover) {
+      --checkbox-scale: 1.08;
+    }
+  }
+
+  @keyframes checkbox-pop {
+    0% {
+      transform: scale(0.85);
+    }
+
+    45% {
+      transform: scale(1.2);
+    }
+  }
+</style>

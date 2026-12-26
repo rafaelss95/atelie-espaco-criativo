@@ -1,0 +1,34 @@
+---
+import Button from '#components/Button.astro';
+import OrderButtonText from '#components/OrderButtonText.astro';
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import type { ButtonSize } from '#source/button';
+import { ButtonKind } from '#source/button';
+
+type Props = {
+  href: string;
+  label?: string;
+  partId?: string;
+  shouldShineOnArrival?: boolean;
+  size?: ButtonSize;
+};
+
+const { href, label, partId, shouldShineOnArrival = false, size } = Astro.props;
+---
+<Button
+  dataKind={ButtonKind.WHATSAPP}
+  dataPart={partId}
+  href={href}
+  shouldShineOnArrival={shouldShineOnArrival}
+  size={size}
+>
+  <span class="whats-app-button-icon">
+    <WhatsAppIcon />
+  </span>
+  {label == null ? <OrderButtonText /> : <span>{label}</span>}
+</Button>
+<style>
+  .whats-app-button-icon {
+    display: var(--whats-app-button-icon-display, flex);
+  }
+</style>

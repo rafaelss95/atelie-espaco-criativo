@@ -1,0 +1,56 @@
+---
+import SchoolChildLayer from '#components/SchoolChildLayer.astro';
+import { ChildDrawing } from '#source/child-drawing';
+import { SchoolChildName } from '#source/school-child-name';
+
+type Props = { child: SchoolChildName; drawing: ChildDrawing };
+
+const { child, drawing } = Astro.props;
+const backLayers = {
+  [SchoolChildName.BOY]: ['head'],
+  [SchoolChildName.GIRL]: ['left-tail', 'right-tail', 'head'],
+}[child];
+---
+<div class="school-child-head" data-pose="tilt">
+  <div class="school-child-head" data-pose="look">
+    {backLayers.map((layer) => (
+      <SchoolChildLayer child={child} drawing={drawing} layer={layer} />
+    ))}
+    {drawing === ChildDrawing.FILL && (
+      <div class="school-child-head-face" data-pose="face">
+        <div class="school-child-head-face" data-pose="brows">
+          <SchoolChildLayer child={child} layer="brows" />
+        </div>
+        <SchoolChildLayer child={child} layer="mouth" />
+        <div class="school-child-head-face" data-pose="eyes">
+          <div class="school-child-head-lids" data-pose="lids">
+            <SchoolChildLayer child={child} layer="left-eye" />
+            <SchoolChildLayer child={child} layer="right-eye" />
+            <div class="school-child-head-face" data-pose="glints">
+              <SchoolChildLayer child={child} layer="left-glint" />
+              <SchoolChildLayer child={child} layer="right-glint" />
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</div>
+<style>
+  .school-child-head {
+    inset: 0;
+    position: absolute;
+    transform-origin: 50% 42%;
+  }
+
+  .school-child-head-face {
+    inset: 0;
+    position: absolute;
+  }
+
+  .school-child-head-lids {
+    inset: 0;
+    position: absolute;
+    transform-origin: 50% 29.2%;
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+import ArrowRightIcon from '#components/ArrowRightIcon.astro';
+import OrderButtonText from '#components/OrderButtonText.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { firstPrice } from '#source/school-label-price';
+import { whatsappSiteHref } from '#source/whatsapp-href';
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+---
+<a
+  class="order-bar"
+  data-part="order-bar"
+  href={whatsappSiteHref()}
+  rel="noopener"
+  target="_blank"
+>
+  <span class="order-bar-copy">
+    <span class="order-bar-title">
+      <OrderButtonText />
+    </span>{' '}
+    <span class="order-bar-price" data-part="chosen-total">
+      {firstPrice(label)}
+    </span>
+  </span>
+  <span class="order-bar-arrow">
+    <ArrowRightIcon />
+  </span>
+  <span aria-hidden="true" class="shine" data-part="shine"></span>
+</a>
+<style>
+  .order-bar {
+    align-items: center;
+    background-color: var(--order-bar-background, var(--color-whatsapp));
+    bottom: 0;
+    box-shadow: 0 -0.5rem 1.5rem -0.75rem rgb(71 37 49 / 25%);
+    color: var(--color-fixed-white);
+    gap: var(--space-12);
+    grid-template-columns: 1fr auto 1fr;
+    left: 0;
+    min-height: 4rem;
+    padding: var(--space-10) var(--space-20)
+      calc(var(--space-10) + env(safe-area-inset-bottom));
+    position: fixed;
+    width: 100%;
+    z-index: var(--layer-footer);
+
+    @media (--screen-from-45) {
+      display: none;
+    }
+
+    @media (--small-screen) {
+      display: grid;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--duration-250) ease,
+        translate var(--duration-450) var(--ease-spring),
+        visibility var(--duration-450) ease;
+    }
+  }
+
+  .order-bar-arrow {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .order-bar-copy {
+    display: grid;
+    gap: var(--space-2);
+    grid-column: 2;
+    justify-items: center;
+  }
+
+  .order-bar-price {
+    color: var(--color-gold-200);
+    font-size: var(--font-size-20);
+    font-weight: 800;
+    line-height: var(--line-height-flat);
+  }
+
+  .order-bar-title {
+    font-size: var(--font-size-17);
+    font-weight: 700;
+    line-height: var(--line-height-snug);
+  }
+
+  .order-bar:active {
+    @media (hover: none) {
+      --order-bar-background: var(--color-whatsapp-strong);
+    }
+  }
+
+  .order-bar:focus-visible {
+    outline-color: var(--color-fixed-white);
+    outline-offset: -0.4375rem;
+  }
+
+  .order-bar:hover {
+    @media (hover: hover) {
+      --order-bar-background: var(--color-whatsapp-strong);
+    }
+  }
+
+  .order-bar:not([data-in]) {
+    translate: 0 100%;
+    visibility: hidden;
+  }
+</style>

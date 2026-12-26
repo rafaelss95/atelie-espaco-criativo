@@ -1,0 +1,142 @@
+---
+import FormerPrice from '#components/FormerPrice.astro';
+import { copy } from '#source/copy';
+
+type Props = { amount: string; originalAmount: string | null };
+
+const { amount, originalAmount } = Astro.props;
+---
+<p class="order-total" data-part="order-total">
+  <strong class="order-total-name">{copy.text.orderTotalLabel}</strong>{' '}
+  <span class="order-total-note">{copy.text.orderTotalNote}</span>{' '}
+  <span class="order-total-prices">
+    {originalAmount != null && (
+      <span class="order-total-reduction" data-part="order-total-reduction">
+        <FormerPrice amount={originalAmount} part="former-total" />
+      </span>
+    )}{' '}
+    <span class="order-total-final">
+      {originalAmount != null && (
+        <span class="order-total-words">{copy.text.priceForOnlyWords}</span>
+      )}{' '}
+      <output
+        class="order-total-amount"
+        data-amount="final"
+        data-part="chosen-total"
+      >
+        {amount}
+      </output>
+    </span>
+  </span>
+</p>
+<style>
+  .order-total {
+    align-content: center;
+    border-top: var(--line-thin);
+    column-gap: var(--space-12);
+    flex: auto;
+    min-height: var(--total-height, auto);
+
+    @media (--large-screen) {
+      align-items: baseline;
+      grid-template: 'name note prices' auto / auto minmax(0, 1fr) auto;
+      padding: 0 var(--card-room);
+    }
+
+    @media (--screen-45-to-80) {
+      align-items: center;
+      grid-template:
+        'name prices' auto
+        'note prices' auto / minmax(0, 1fr) auto;
+    }
+
+    @media (--screen-60-to-80) {
+      padding: var(--space-8) var(--card-room);
+    }
+
+    @media (--screen-from-45) {
+      display: grid;
+    }
+
+    @media (--screen-up-to-60) {
+      padding: var(--space-12) var(--card-room);
+    }
+
+    @media (--small-screen) {
+      align-items: baseline;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: end;
+    }
+  }
+
+  .order-total-amount {
+    color: var(--color-accent);
+    font-size: var(--font-size-26);
+    font-weight: 900;
+    line-height: var(--line-height-flat);
+  }
+
+  .order-total-final {
+    align-items: baseline;
+    display: flex;
+    gap: 0 var(--space-8);
+    white-space: nowrap;
+
+    @media (--small-screen) {
+      flex: 1 0 100%;
+      flex-wrap: wrap;
+      justify-content: end;
+      order: 2;
+    }
+  }
+
+  .order-total-name {
+    flex: 1 0 auto;
+    font-weight: 800;
+    grid-area: name;
+    line-height: var(--line-height-snug);
+  }
+
+  .order-total-note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    grid-area: note;
+    justify-self: start;
+
+    @media (--screen-from-45) {
+      line-height: var(--line-height-snug);
+    }
+
+    @media (--small-screen) {
+      flex: 1 0 100%;
+      line-height: var(--line-height-flat);
+      order: 1;
+    }
+  }
+
+  .order-total-prices {
+    @media (--screen-from-45) {
+      align-items: baseline;
+      column-gap: var(--space-12);
+      display: flex;
+      grid-area: prices;
+    }
+
+    @media (--small-screen) {
+      display: contents;
+    }
+  }
+
+  .order-total-reduction,
+  .order-total-words {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-flat);
+
+    @media (--screen-45-to-80) {
+      display: none;
+    }
+  }
+</style>

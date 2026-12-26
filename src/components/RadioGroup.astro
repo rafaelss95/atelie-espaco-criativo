@@ -1,0 +1,25 @@
+---
+type Props = { label: string };
+
+const { label } = Astro.props;
+---
+<fieldset aria-label={label} class="radio-group" data-part="radio-group">
+  <slot name="heading" />
+  <div class="radio-group-buttons" data-part="radio-group-buttons">
+    <slot />
+  </div>
+</fieldset>
+<style>
+  .radio-group {
+    border: 0;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .radio-group-buttons {
+    display: grid;
+    gap: var(--option-gap);
+    grid-template-columns: var(--radio-columns, minmax(0, 1fr));
+    position: relative;
+  }
+</style>

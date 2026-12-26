@@ -31,5 +31,9 @@ jobs:
       contents: read
       pull-requests: write
     uses: rafaelss95/toolkit/.github/workflows/project-checks.yml@main
+    with:
+      has-site: true
+      playwright-projects: '["desktop", "iphone", "phone", "tablet"]'
+      playwright-shards: '["1/3", "2/3", "3/3"]'
     secrets:
       git-crypt-key: ${{ secrets.GIT_CRYPT_KEY }}

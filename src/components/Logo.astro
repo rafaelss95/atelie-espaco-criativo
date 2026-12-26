@@ -1,0 +1,56 @@
+---
+import { Picture } from 'astro:assets';
+import brandLogo from '#assets/brand-logo.webp';
+import { copy } from '#source/copy';
+---
+<a
+  aria-label={copy.text.homeBrandAriaLabel}
+  class="logo"
+  data-scroll="start"
+  href="/"
+>
+  <Picture
+    alt=""
+    class="logo-picture"
+    data-part="logo"
+    fallbackFormat="webp"
+    formats={['avif']}
+    loading="eager"
+    quality={60}
+    sizes="6rem"
+    src={brandLogo}
+    widths={[120, 240, 320]}
+  />
+</a>
+<style>
+  .logo {
+    border-radius: var(--radius-18);
+    display: block;
+    flex: none;
+    transition: opacity var(--duration-200) ease;
+  }
+
+  .logo-picture {
+    display: block;
+    filter: var(--brand-logo-outline);
+    width: auto;
+
+    @media (--large-screen) {
+      height: 3.5rem;
+    }
+
+    @media (--medium-screen) {
+      height: calc(3 * var(--header-unit));
+    }
+  }
+
+  .logo:active {
+    opacity: var(--opacity-pressed);
+  }
+
+  .logo:hover:not(:active) {
+    @media (hover: hover) {
+      opacity: 0.85;
+    }
+  }
+</style>

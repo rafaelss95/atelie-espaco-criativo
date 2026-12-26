@@ -1,0 +1,73 @@
+import { defineConfig, fontProviders } from 'astro/config';
+import { readFileSync } from 'node:fs';
+import postcssCustomMedia from 'postcss-custom-media';
+import { answerWithLocalApi } from '#source/local-api';
+import { shop } from '#source/shop';
+
+const CUSTOM_MEDIA_PATTERN = /@custom-media (?<params>[^;]+);/gu;
+const LOCAL_ADDRESS = 'http://localhost';
+const localAnswers = {
+  '/api': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
+  '/sitemap.xml': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
+};
+const SCREENS = readFileSync(new URL('src/styles/screens.css', import.meta.url), 'utf8');
+
+export default defineConfig({
+  build: { format: 'file', inlineStylesheets: 'always' },
+  fonts: [
+    {
+      cssVariable: '--font-display',
+      fallbacks: ['Arial Rounded MT Bold', 'Trebuchet MS', 'sans-serif'],
+      name: 'DynaPuff',
+      options: {
+        variants: [
+          {
+            display: 'block',
+            src: [new URL('src/assets/fonts/dynapuff.woff2', import.meta.url)],
+            style: 'normal',
+            weight: 600,
+          },
+        ],
+      },
+      provider: fontProviders.local(),
+    },
+    {
+      cssVariable: '--font-text',
+      fallbacks: ['Trebuchet MS', 'sans-serif'],
+      name: 'Nunito',
+      options: {
+        variants: [
+          {
+            display: 'block',
+            src: [new URL('src/assets/fonts/nunito.woff2', import.meta.url)],
+            style: 'normal',
+            weight: '200 1000',
+          },
+        ],
+      },
+      provider: fontProviders.local(),
+    },
+  ],
+  scopedStyleStrategy: 'class',
+  site: shop.website,
+  trailingSlash: 'never',
+  vite: {
+    css: {
+      postcss: {
+        plugins: [
+          {
+            Once(root, { AtRule }): void {
+              for (const { groups } of SCREENS.matchAll(CUSTOM_MEDIA_PATTERN)) {
+                root.prepend(new AtRule({ name: 'custom-media', params: groups?.params ?? '' }));
+              }
+            },
+            postcssPlugin: 'shared-screens',
+          },
+          postcssCustomMedia(),
+        ],
+      },
+    },
+    preview: { proxy: localAnswers },
+    server: { proxy: localAnswers },
+  },
+});

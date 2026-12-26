@@ -1,0 +1,207 @@
+---
+import FaqChild from '#components/FaqChild.astro';
+import { copy } from '#source/copy';
+import { SchoolChildName } from '#source/school-child-name';
+import { SchoolLabelTone } from '#source/school-label-tone';
+
+const children = [
+  {
+    child: SchoolChildName.GIRL,
+    text: copy.text.faqGirlBubble,
+    tone: SchoolLabelTone.PINK,
+  },
+  {
+    child: SchoolChildName.BOY,
+    text: copy.text.faqBoyBubble,
+    tone: SchoolLabelTone.TEAL,
+  },
+];
+---
+<div class="faq-children" data-part="faq-children" data-reveal-item>
+  <div class="faq-children-pair">
+    {children.map(({ child, text, tone }) => (
+      <div class="faq-children-child" data-part="faq-child" data-tone={tone}>
+        <p class="bubble faq-children-bubble" data-part="faq-bubble">
+          {text}
+        </p>
+        <div class="faq-children-body">
+          <div class="faq-children-picture" data-part="faq-child-picture">
+            <FaqChild child={child} />
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .faq-children {
+    width: 100%;
+
+    @media (--screen-from-60) {
+      --faq-share: 0.32vw;
+    }
+
+    @media (--screen-up-to-60) {
+      --faq-share: 0.9vw;
+    }
+  }
+
+  .faq-children-body {
+    rotate: var(--child-tilt);
+    transform-origin: 50% 100%;
+  }
+
+  .faq-children-bubble {
+    --bubble-color: var(--label-tone);
+    font-size: min(var(--font-size-17), 5.8 * var(--faq-share));
+    overflow-wrap: anywhere;
+    padding: var(--space-8) min(var(--space-14), 4.4 * var(--faq-share));
+    rotate: var(--bubble-tilt);
+    text-align: center;
+    transform-origin: 50% 120%;
+  }
+
+  .faq-children-bubble::after {
+    background-image: linear-gradient(
+      135deg,
+      transparent 50%,
+      var(--color-fixed-white) 50%
+    );
+    border: solid var(--label-tone);
+    border-width: 0 0.1875rem 0.1875rem 0;
+    bottom: -0.625rem;
+    content: '';
+    height: 1rem;
+    left: calc(50% - 0.5rem);
+    position: absolute;
+    rotate: 45deg;
+    width: 1rem;
+  }
+
+  .faq-children-child {
+    align-content: end;
+    display: grid;
+    gap: var(--space-20);
+    justify-items: center;
+  }
+
+  .faq-children-child[data-tone='pink'] {
+    --bubble-delay: var(--duration-300);
+    --bubble-tilt: -4deg;
+    --child-tilt: 6deg;
+    --look-delay: 0s;
+    --sway-delay: 0s;
+
+    @media (--screen-from-60) {
+      --child-height: min(13.5rem, 70 * var(--faq-share));
+    }
+
+    @media (--screen-up-to-60) {
+      --child-height: min(12.5rem, 70 * var(--faq-share));
+    }
+  }
+
+  .faq-children-child[data-tone='teal'] {
+    --bubble-delay: var(--duration-950);
+    --bubble-tilt: 4deg;
+    --child-tilt: -5deg;
+    --look-delay: var(--duration-110);
+    --sway-delay: calc(-1 * var(--duration-2100));
+    padding: 0 0 var(--space-26);
+
+    @media (--screen-from-60) {
+      --child-height: min(12.5rem, 65 * var(--faq-share));
+    }
+
+    @media (--screen-up-to-60) {
+      --child-height: min(11.75rem, 65 * var(--faq-share));
+    }
+  }
+
+  .faq-children-pair {
+    display: grid;
+    gap: min(var(--space-20), 6 * var(--faq-share));
+    grid-template-columns: repeat(2, minmax(0, max-content));
+
+    @media (--screen-up-to-60) {
+      justify-content: center;
+    }
+  }
+
+  .faq-children-picture {
+    transform-origin: 50% 100%;
+  }
+
+  .faq-children:not([data-playing]) .faq-children-bubble {
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+      opacity: 0;
+    }
+  }
+
+  .faq-children[data-in] .faq-children-body {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-children-sway var(--duration-2100) var(--sway-delay)
+        ease-in-out infinite alternate var(--scene-state);
+    }
+  }
+
+  .faq-children[data-looking] .faq-children-picture {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-children-look var(--duration-1500) var(--look-delay)
+        ease-out;
+    }
+  }
+
+  .faq-children[data-playing] .faq-children-bubble {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: speak var(--duration-500) var(--bubble-delay)
+        var(--ease-spring) both;
+    }
+  }
+
+  .faq-children[data-playing]:not([data-looking]) .faq-children-picture {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: faq-children-hop var(--duration-700) var(--bubble-delay)
+        ease-out;
+    }
+  }
+
+  @keyframes faq-children-hop {
+    20% {
+      transform: scale(1.05, 0.94);
+    }
+
+    50% {
+      transform: translateY(-7%) scale(0.98, 1.03);
+    }
+
+    80% {
+      transform: scale(1.03, 0.97);
+    }
+  }
+
+  @keyframes faq-children-look {
+    10% {
+      transform: scale(1.05, 0.94);
+    }
+
+    25% {
+      transform: translateY(-7%) rotate(5deg);
+    }
+
+    40%,
+    75% {
+      transform: rotate(8deg);
+    }
+  }
+
+  @keyframes faq-children-sway {
+    from {
+      transform: rotate(-2deg);
+    }
+
+    to {
+      transform: rotate(2.5deg);
+    }
+  }
+</style>

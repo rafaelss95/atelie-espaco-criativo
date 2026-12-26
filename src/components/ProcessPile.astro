@@ -1,0 +1,49 @@
+---
+import ProcessLabel from '#components/ProcessLabel.astro';
+
+const sides = ['left', 'middle', 'right'];
+---
+<div class="process-pile">
+  {sides.map((side) => (
+    <div class="process-pile-label" data-side={side}>
+      <ProcessLabel />
+    </div>
+  ))}
+</div>
+<style>
+  .process-pile {
+    --spread-delay: calc(0.571 * var(--duration-6000));
+  }
+
+  .process-pile-label {
+    height: 80%;
+    left: 10%;
+    position: absolute;
+    top: 10%;
+    transform: var(--pile-place);
+    width: 80%;
+
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      animation: process-pile-spread var(--duration-550) var(--spread-delay)
+        var(--ease-bounce) var(--scene-state) backwards;
+    }
+  }
+
+  .process-pile-label[data-side='left'] {
+    --pile-place: translateX(-13%) rotate(-10deg);
+  }
+
+  .process-pile-label[data-side='middle'] {
+    --pile-place: rotate(0deg);
+  }
+
+  .process-pile-label[data-side='right'] {
+    --pile-place: translateX(13%) rotate(10deg);
+  }
+
+  @keyframes process-pile-spread {
+    from {
+      transform: scale(1.25);
+    }
+  }
+</style>

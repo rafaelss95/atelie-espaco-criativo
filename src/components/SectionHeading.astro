@@ -1,0 +1,50 @@
+---
+import type { IconComponent } from '#source/icon-component';
+import Chip from '#components/Chip.astro';
+import { SectionHeadingPlace } from '#source/section-heading';
+
+type Props = {
+  heading: string;
+  icon: IconComponent;
+  label: string;
+  place?: SectionHeadingPlace;
+};
+
+const { heading, icon, label, place = SectionHeadingPlace.ALONE } = Astro.props;
+---
+<div class="section-heading" data-place={place} data-reveal-item>
+  <Chip icon={icon} label={label} />
+  <h2 class="section-heading-title title" data-part="section-title">
+    {heading}
+  </h2>
+</div>
+<style>
+  .section-heading {
+    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .section-heading-title {
+    overflow-wrap: anywhere;
+  }
+
+  .section-heading[data-place='alone'] .section-heading-title {
+    font-size: var(--font-size-heading);
+    line-height: var(--line-height-flat);
+  }
+
+  .section-heading[data-place='beside-picture'] .section-heading-title {
+    @media (--beyond-upright-phone) {
+      font-size: var(--font-size-heading);
+      line-height: var(--line-height-flat);
+    }
+
+    @media (--upright-phone) {
+      font-size: min(7.6cqw, 2.25rem);
+      line-height: var(--line-height-snug);
+      max-width: min(45cqw, 13.5rem);
+    }
+  }
+</style>

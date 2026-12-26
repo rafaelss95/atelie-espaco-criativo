@@ -1,0 +1,215 @@
+---
+import { Picture } from 'astro:assets';
+import EnlargeSizeButton from '#components/EnlargeSizeButton.astro';
+import LabelBadge from '#components/LabelBadge.astro';
+import LabelSupplies from '#components/LabelSupplies.astro';
+import { copy, labelSizeTitle } from '#source/copy';
+import { DialogRoute } from '#source/dialog';
+import { labelSizes } from '#source/label-sizes';
+
+const stickerSizeByName = {
+  large: 'min(46vw, 17.25rem)',
+  medium: 'min(29vw, 10.875rem)',
+  small: 'min(29vw, 10.875rem)',
+};
+---
+<div class="label-sizes">
+  <div class="label-sizes-layout">
+    <div class="label-sizes-pile" data-part="label-size-pile">
+      {labelSizes.map(({ mark, measure, name, picture, view }) => (
+        <button
+          aria-description={labelSizeTitle(mark, measure)}
+          aria-haspopup="dialog"
+          aria-label={copy.text.labelUsesLink}
+          class="label-sizes-sticker lift"
+          data-dialog={DialogRoute.LABEL_USES}
+          data-mark={mark}
+          data-part="dialog-open"
+          data-tooltip={copy.text.labelUsesLink}
+          data-view={view}
+          type="button"
+        >
+          <span aria-hidden="true" class="label-sizes-paper">
+            <Picture
+              alt=""
+              class="label-sizes-picture photo"
+              data-part="label-size-picture"
+              fallbackFormat="webp"
+              formats={['avif']}
+              loading="lazy"
+              quality={65}
+              sizes={stickerSizeByName[name]}
+              src={picture}
+              widths={[174, 276, 348, 552, 608, picture.width]}
+            />
+            <span class="label-sizes-corner">
+              <LabelBadge mark={mark} />
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
+    <ul class="label-sizes-list">
+      {labelSizes.map((size) => (
+        <li class="label-sizes-item" data-part="label-size">
+          <div class="label-sizes-text">
+            <div class="label-sizes-top">
+              <strong
+                class="label-sizes-measure"
+                data-part="label-size-measure"
+              >
+                <LabelBadge mark={size.mark} />
+                {size.measure}
+              </strong>
+              <EnlargeSizeButton size={size} />
+            </div>
+            <p data-part="label-size-use">{size.use}</p>
+          </div>
+          <div class="label-sizes-supplies" data-part="label-size-supplies">
+            <LabelSupplies name={size.name} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+<style>
+  .label-sizes {
+    container-type: inline-size;
+  }
+
+  .label-sizes-corner {
+    position: absolute;
+    right: -0.7rem;
+    top: -1.1rem;
+  }
+
+  .label-sizes-item {
+    align-items: center;
+    display: grid;
+    gap: min(1.4cqw, var(--space-16));
+    grid-template-columns: minmax(var(--label-use-width), 12rem) auto;
+    justify-content: center;
+    position: relative;
+  }
+
+  .label-sizes-item:active {
+    @media (hover: none) and (prefers-reduced-motion: no-preference) {
+      --supply-scale: 1.06;
+    }
+  }
+
+  .label-sizes-item:hover {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      --supply-scale: 1.06;
+    }
+  }
+
+  .label-sizes-layout {
+    align-items: center;
+    display: grid;
+    gap: var(--space-20) var(--space-48);
+
+    @container (width >= 62rem) {
+      grid-template-columns: auto 1fr;
+    }
+  }
+
+  .label-sizes-list {
+    --label-use-size: clamp(0.875rem, 4vw, 1rem);
+    --label-use-width: calc(10.6 * var(--label-use-size));
+    --supply-height: min((95.5cqw - var(--label-use-width)) / 2.42, 8rem);
+    display: grid;
+    font-size: var(--label-use-size);
+    gap: var(--space-20);
+    line-height: var(--line-height-snug);
+  }
+
+  .label-sizes-measure {
+    align-items: center;
+    color: var(--color-heading);
+    display: flex;
+    font-size: var(--font-size-18);
+    font-weight: 900;
+    gap: var(--space-8);
+    white-space: nowrap;
+  }
+
+  .label-sizes-paper {
+    border: 0.1875rem solid var(--color-fixed-white);
+    border-radius: var(--radius-12);
+    box-shadow: var(--shadow-small);
+    display: block;
+    height: 100%;
+    position: relative;
+  }
+
+  .label-sizes-picture {
+    border-radius: var(--radius-6);
+  }
+
+  .label-sizes-pile {
+    --label-centimeter: min(100cqw / 15.6, 2.15rem);
+    height: calc(7 * var(--label-centimeter));
+    margin-inline: auto;
+    position: relative;
+    width: calc(14.6 * var(--label-centimeter));
+  }
+
+  .label-sizes-sticker {
+    --lift-distance: -0.25rem;
+    -webkit-tap-highlight-color: transparent;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--radius-12);
+    cursor: zoom-in;
+    padding: 0;
+    position: absolute;
+  }
+
+  .label-sizes-sticker[data-mark='G'] {
+    height: calc(6 * var(--label-centimeter) + 0.375rem);
+    left: calc(6.2 * var(--label-centimeter));
+    rotate: 3deg;
+    top: calc(0.5 * var(--label-centimeter));
+    width: calc(8 * var(--label-centimeter) + 0.375rem);
+  }
+
+  .label-sizes-sticker[data-mark='M'] {
+    height: calc(3 * var(--label-centimeter) + 0.375rem);
+    left: calc(0.1 * var(--label-centimeter));
+    rotate: -4deg;
+    top: calc(3.35 * var(--label-centimeter));
+    width: calc(5 * var(--label-centimeter) + 0.375rem);
+  }
+
+  .label-sizes-sticker[data-mark='P'] {
+    height: calc(2 * var(--label-centimeter) + 0.375rem);
+    left: calc(0.3 * var(--label-centimeter));
+    rotate: 2deg;
+    top: calc(0.6 * var(--label-centimeter));
+    width: calc(5 * var(--label-centimeter) + 0.375rem);
+  }
+
+  .label-sizes-supplies {
+    display: grid;
+    gap: min(1.4cqw, var(--space-16));
+    grid-template-columns: repeat(3, calc(0.805 * var(--supply-height)));
+    justify-items: center;
+    pointer-events: none;
+  }
+
+  .label-sizes-text {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: minmax(0, 1fr);
+    max-width: var(--label-use-width);
+  }
+
+  .label-sizes-top {
+    --enlarge-size: clamp(1.5rem, var(--label-use-width) - 6.625rem, 2rem);
+    align-items: center;
+    display: flex;
+    gap: var(--space-4);
+  }
+</style>

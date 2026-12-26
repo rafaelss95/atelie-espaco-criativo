@@ -1,0 +1,200 @@
+---
+import SiteNavigation from '#components/SiteNavigation.astro';
+import MenuButton from '#components/MenuButton.astro';
+import Logo from '#components/Logo.astro';
+import IconButton from '#components/IconButton.astro';
+import InstagramIcon from '#components/InstagramIcon.astro';
+import MoonIcon from '#components/MoonIcon.astro';
+import SunIcon from '#components/SunIcon.astro';
+import WhatsAppButton from '#components/WhatsAppButton.astro';
+import WhatsAppIcon from '#components/WhatsAppIcon.astro';
+import { ButtonSize } from '#source/button';
+import { copy } from '#source/copy';
+import { IconButtonTone } from '#source/icon-button-tone';
+import { INSTAGRAM_URL } from '#source/shop';
+import { whatsappSiteHref } from '#source/whatsapp-href';
+---
+<header class="header" data-part="header">
+  <div class="header-content">
+    <Logo />
+    <SiteNavigation />
+    <div class="header-actions">
+      <MenuButton />
+      <button
+        aria-checked="false"
+        aria-label={copy.text.switchToDarkModeLabel}
+        class="header-theme lift round-button"
+        data-dark-label={copy.text.switchToDarkModeLabel}
+        data-light-label={copy.text.switchToLightModeLabel}
+        data-part="theme-toggle"
+        data-tooltip={copy.text.switchToDarkModeLabel}
+        role="switch"
+        type="button"
+      >
+        <span aria-hidden="true" class="header-theme-icons">
+          <span class="header-moon">
+            <MoonIcon />
+          </span>
+          <span class="header-sun">
+            <SunIcon />
+          </span>
+        </span>
+      </button>
+      <div class="header-links">
+        <IconButton
+          ariaLabel={copy.text.instagramLabel}
+          href={INSTAGRAM_URL}
+          tone={IconButtonTone.INSTAGRAM}
+          tooltip={copy.text.instagramLabel}
+        >
+          <InstagramIcon />
+        </IconButton>
+        <div class="header-order-icon">
+          <IconButton
+            ariaLabel={copy.text.whatsappWord}
+            href={whatsappSiteHref()}
+            tone={IconButtonTone.WHATSAPP}
+            tooltip={copy.text.whatsappWord}
+          >
+            <WhatsAppIcon />
+          </IconButton>
+        </div>
+        <div class="header-order-button">
+          <WhatsAppButton href={whatsappSiteHref()} size={ButtonSize.COMPACT} />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<style>
+  .header {
+    background-color: var(--color-surface);
+    border-bottom: var(--line-thin);
+    container-type: inline-size;
+    left: 0;
+    padding: 0 var(--main-gutter);
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: var(--layer-header);
+  }
+
+  .header-actions {
+    align-items: center;
+    display: flex;
+    justify-content: end;
+    position: relative;
+
+    @container (width <= 19.75em) {
+      right: calc(-1 * var(--header-icon-room));
+    }
+
+    @media (--screen-from-45) {
+      flex: none;
+      gap: var(--space-6);
+    }
+
+    @media (--small-screen) {
+      gap: var(--space-2);
+    }
+  }
+
+  .header-content {
+    --header-button-height: calc(2.75 * var(--header-unit));
+    --header-unit: min(1rem, 6.75cqw);
+    --icon-room: calc(1.25 * var(--header-unit));
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-inline: auto;
+    max-width: var(--page-width);
+
+    @container (width <= 19.75em) {
+      --header-order-button-display: none;
+      --header-order-icon-display: flex;
+    }
+
+    @media (--large-screen) {
+      gap: var(--space-14);
+      min-height: 4.25rem;
+    }
+
+    @media (--medium-screen) {
+      min-height: 3.75rem;
+    }
+
+    @media (--screen-45-to-80) {
+      gap: var(--space-4);
+    }
+
+    @media (--screen-from-20) {
+      --header-button-width: calc(2.75 * var(--header-unit));
+      --header-icon-room: min(
+        var(--space-12),
+        var(--main-gutter) - env(safe-area-inset-right)
+      );
+    }
+
+    @media (--screen-up-to-20) {
+      --header-button-width: calc(2.5 * var(--header-unit));
+      --header-icon-room: calc(0.625 * var(--header-unit));
+    }
+  }
+
+  .header-links {
+    align-items: center;
+    display: flex;
+
+    @media (--screen-from-45) {
+      flex: none;
+      gap: var(--space-12);
+    }
+  }
+
+  .header-moon {
+    color: var(--color-heading);
+    display: var(--theme-icon-moon-display);
+  }
+
+  .header-order-button {
+    display: var(--header-order-button-display, flex);
+
+    @container (width <= 21.5em) {
+      --whats-app-button-icon-display: none;
+    }
+  }
+
+  .header-order-icon {
+    display: var(--header-order-icon-display, none);
+  }
+
+  .header-sun {
+    color: var(--color-gold-240);
+    display: var(--theme-icon-sun-display);
+  }
+
+  .header-theme {
+    height: var(--header-button-height);
+    width: var(--header-button-width);
+  }
+
+  .header-theme-icons {
+    display: flex;
+    overflow: hidden;
+    padding: var(--space-4);
+  }
+
+  .header-theme[data-switching] :is(.header-moon, .header-sun) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: header-theme-icon-in var(--duration-250) var(--ease-out-soft)
+        both;
+    }
+  }
+
+  @keyframes header-theme-icon-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.875rem) rotate(-40deg);
+    }
+  }
+</style>

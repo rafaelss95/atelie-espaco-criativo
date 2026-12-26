@@ -1,0 +1,9 @@
+---
+type Props = { label: string };
+
+const { label } = Astro.props;
+---
+<label class="text-field">
+  <slot />
+  <span>{label}</span>
+</label>

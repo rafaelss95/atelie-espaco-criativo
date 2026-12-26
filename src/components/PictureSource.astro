@@ -1,0 +1,28 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+type Props = {
+  media?: string;
+  picture: ImageMetadata;
+  quality?: number;
+  sizes: string;
+  widths: ReadonlyArray<number>;
+};
+
+const { media, picture, quality = 52, sizes, widths } = Astro.props;
+const { srcSet } = await getImage({
+  format: 'avif',
+  quality,
+  src: picture,
+  widths: [...widths],
+});
+---
+<source
+  height={picture.height}
+  media={media}
+  sizes={sizes}
+  srcset={srcSet.attribute}
+  type="image/avif"
+  width={picture.width}
+/>

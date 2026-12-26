@@ -1,0 +1,58 @@
+---
+import CheckIcon from '#components/CheckIcon.astro';
+import { copy, productionTimePromise } from '#source/copy';
+import { productionTimeRange } from '#source/production-time';
+import { activeSchoolLabels } from '#source/school-labels';
+
+const productionTime = productionTimeRange(await activeSchoolLabels());
+const promises = [
+  copy.text.heroPromiseArt,
+  productionTimePromise(productionTime),
+  copy.text.heroPromiseDelivery,
+];
+---
+<ul class="hero-promises" data-part="hero-promises">
+  {promises.map((promise) => (
+    <li class="hero-promises-item">
+      <span class="hero-promises-icon">
+        <CheckIcon />
+      </span>
+      {promise}
+    </li>
+  ))}
+</ul>
+<style>
+  .hero-promises {
+    display: flex;
+    font-weight: 700;
+    justify-content: center;
+
+    @media (--screen-from-45) {
+      flex-wrap: wrap;
+      gap: var(--space-10) var(--space-28);
+      padding: 0 var(--space-20) calc(1.625 * var(--stage-unit));
+    }
+
+    @media (--small-screen) {
+      flex-direction: column;
+      font-size: var(--font-size-15);
+      gap: var(--space-8);
+      margin-inline: auto;
+      padding: 0 var(--space-20) var(--space-20);
+      width: fit-content;
+    }
+  }
+
+  .hero-promises-icon {
+    color: var(--color-accent);
+    display: grid;
+    flex: none;
+  }
+
+  .hero-promises-item {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    line-height: var(--line-height-snug);
+  }
+</style>

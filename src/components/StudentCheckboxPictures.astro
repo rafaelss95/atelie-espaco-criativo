@@ -1,0 +1,61 @@
+---
+import { Picture } from 'astro:assets';
+import labels from '#assets/school-labels/student-labels.webp';
+import LabelStudent from '#components/LabelStudent.astro';
+import { LabelStudentPlace } from '#source/label-student-place';
+import { SchoolChildName } from '#source/school-child-name';
+
+type Props = { alt: string };
+
+const { alt } = Astro.props;
+---
+<span class="student-checkbox-pictures">
+  <Picture
+    alt={alt}
+    class="student-checkbox-pictures-labels"
+    decoding="sync"
+    fallbackFormat="webp"
+    formats={['avif']}
+    quality={60}
+    sizes="(width > 45rem) 20rem, 100vw"
+    src={labels}
+    widths={[320, 640, 860, 1144, 1320]}
+  />
+  <span class="student-checkbox-pictures-children" data-part="label-students">
+    <LabelStudent child={SchoolChildName.BOY} place={LabelStudentPlace.ORDER} />
+    <LabelStudent
+      child={SchoolChildName.GIRL}
+      place={LabelStudentPlace.ORDER}
+    />
+  </span>
+</span>
+<style>
+  .student-checkbox-pictures {
+    align-self: end;
+    display: var(--student-band-display, block);
+    grid-area: pictures;
+    position: relative;
+
+    @media (--small-screen) {
+      padding-top: max(5.7cqw, var(--space-20));
+    }
+  }
+
+  .student-checkbox-pictures-children {
+    border-radius: 0 0 var(--radius-8) var(--radius-8);
+    inset: -2rem 0 0;
+    isolation: isolate;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .student-checkbox-pictures-labels {
+    aspect-ratio: 37 / 12;
+    border-radius: var(--radius-8);
+    display: block;
+    filter: var(--cutout-filter);
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+</style>
