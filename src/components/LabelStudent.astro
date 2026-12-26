@@ -93,16 +93,19 @@ const drawings = {
 
   .label-student[data-child='boy'] {
     --child-side: 1;
-    --child-size: 0.872;
-    aspect-ratio: 961 / 1383;
+    --child-size: 0.93;
+    aspect-ratio: 979 / 1324;
   }
 
   .label-student[data-child='boy'][data-place='home'] {
-    left: 0.4%;
+    bottom: -2%;
+    left: 0;
+    width: 51%;
   }
 
   .label-student[data-child='boy'][data-place='order'] {
-    left: 50.9%;
+    bottom: -2.8%;
+    left: 50.2%;
   }
 
   .label-student[data-child='girl'] {
@@ -112,21 +115,17 @@ const drawings = {
   }
 
   .label-student[data-child='girl'][data-place='home'] {
-    right: 0.9%;
-  }
-
-  .label-student[data-child='girl'][data-place='order'] {
-    right: 50.3%;
-  }
-
-  .label-student[data-place='home'] {
     bottom: -0.4%;
+    right: 0.9%;
     width: 47.1%;
   }
 
-  .label-student[data-place='order'] {
+  .label-student[data-child='girl'][data-place='order'] {
     bottom: -2.4%;
+    right: 50.3%;
+  }
 
+  .label-student[data-place='order'] {
     @media (--screen-from-45) {
       width: calc(25.1% * var(--child-size));
     }
