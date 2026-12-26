@@ -291,23 +291,23 @@ test('the photos of the uses wait for the first one, and most of them for a touc
 });
 
 for (const viewport of [...galleryViewports, laptopViewport, tabletViewport]) {
-  test(`every label of the photos on the page is whole and free on a screen of ${sizeName(viewport)} @safari @no-tablet`, async ({
-    page,
-  }) => {
-    for (const { path, views } of galleryItems) {
+  for (const { path, views } of galleryItems) {
+    test(`every label of the photos of ${path} is whole and free on a screen of ${sizeName(viewport)} @safari @no-tablet`, async ({
+      page,
+    }) => {
       const gallery = await openGalleryWithoutMotion(page, path, viewport);
       await fillOrder(page, crowdedOrder);
       await visitPhotos(gallery, views, () => expectWholeLabels(gallery));
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-    }
-  });
+    });
+  }
 }
 
 for (const viewport of [desktopViewport, largeDesktopViewport, phoneViewport]) {
-  test(`every thing keeps away from the sides of its photo at ${String(viewport.width)} pixels @no-tablet`, async ({
-    page,
-  }) => {
-    for (const { path, views } of galleryItems) {
+  for (const { path, views } of galleryItems) {
+    test(`every thing keeps away from the sides of the photos of ${path} at ${String(viewport.width)} pixels @no-tablet`, async ({
+      page,
+    }) => {
       const gallery = await openGalleryWithoutMotion(page, path, viewport);
       await visitPhotos(gallery, views, async () => {
         const scenes = shownSlide(gallery).locator('[data-part="label-use-scene"]');
@@ -315,8 +315,8 @@ for (const viewport of [desktopViewport, largeDesktopViewport, phoneViewport]) {
           expect(share).toBeGreaterThanOrEqual(SIDE_SHARE);
         }
       });
-    }
-  });
+    });
+  }
 }
 
 for (const viewport of [desktopViewport, narrowPhoneViewport, phoneViewport, tabletViewport]) {
