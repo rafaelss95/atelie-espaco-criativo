@@ -106,7 +106,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
 }
 
 for (const slug of kitSlugs) {
-  test(`the tall photo of ${slug} fills its card down to the thumbnails on a wide screen @no-tablet`, async ({
+  test(`the tall photo of ${slug} fills its card down to its line and the thumbnails on a wide screen @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(desktopViewport);
@@ -116,7 +116,10 @@ for (const slug of kitSlugs) {
     await expect.poll(() => photoRatio(picture)).toBeGreaterThan(TALL_RATIO);
     const { height, width } = await boxOf(picture);
     const thumbnails = await boxOf(page.locator('[data-part="gallery-thumbnails"]'));
-    expect(card.height - height - thumbnails.height).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
+    const line = await boxOf(page.locator('[data-part="gallery-hint"]'));
+    expect(card.height - height - line.height - thumbnails.height).toBeLessThanOrEqual(
+      CARD_BORDERS_IN_PIXELS,
+    );
     expect(card.width - width).toBeLessThanOrEqual(CARD_BORDERS_IN_PIXELS);
   });
 

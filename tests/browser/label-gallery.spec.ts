@@ -177,6 +177,7 @@ for (const { path, views } of galleryItems) {
   test(`a touch on a mark of the desk of ${path} brings its photo without opening it @safari`, async ({
     page,
   }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(path);
     const gallery = pageGallery(page);
     const uses = views.filter((view) => view.length > 0 && view !== 'mesa');
