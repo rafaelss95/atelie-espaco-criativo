@@ -6,31 +6,46 @@ import {
   crowdedOrder,
   deskViewports,
   expectLabels,
-  expectNamesAlone,
   expectNearMarks,
   expectOneHeight,
   expectSteadyLoading,
   fillOrder,
   openDesk,
 } from '#tests/browser/helpers/label-desk';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
-import { desktopViewport, phoneViewport, sizeName } from '#tests/browser/helpers/viewports';
+import {
+  desktopViewport,
+  phoneViewport,
+  sidewaysPhoneViewport,
+  sizeName,
+} from '#tests/browser/helpers/viewports';
 
 const desks = [
   {
-    names: [copy.text.labelDeskWhole, copy.text.labelDeskBottle, copy.text.labelDeskContainer],
+    names: [copy.text.labelDeskWhole, copy.text.labelDeskBottles, copy.text.labelDeskContainers],
     path: '/catalogo/adesivo-de-vinil',
     places: stickerPlaces,
+    things: [
+      copy.text.labelDeskWholeThings,
+      copy.text.labelDeskBottlesPlace,
+      copy.text.labelDeskContainersPlace,
+    ],
   },
   {
-    names: [copy.text.labelDeskWhole, copy.text.labelDeskBackpack, copy.text.labelDeskPencilCase],
+    names: [copy.text.labelDeskWhole, copy.text.labelDeskBackpacks, copy.text.labelDeskPencilCases],
     path: '/catalogo/chaveiro',
     places: keychainPlaces,
+    things: [
+      copy.text.labelDeskWholeThings,
+      copy.text.labelDeskBackpacksPlace,
+      copy.text.labelDeskPencilCasesPlace,
+    ],
   },
 ];
 
-for (const { names, path, places } of desks) {
+for (const { names, path, places, things } of desks) {
   test(`every label on the desk of ${path} takes the order, and the desk has no sizes @safari`, async ({
     page,
   }) => {
@@ -43,7 +58,9 @@ for (const { names, path, places } of desks) {
     await openDesk(page);
     await expectLabels(desk, places.length, /^Ana ?Clara2º B$/u);
     await expect(desk.locator('[data-part="label-desk-pin"]')).toHaveCount(0);
-    await expectNamesAlone(desk, names);
+    const buttons = desk.locator('[data-part="label-desk-size"]');
+    await expect(buttons.locator('strong')).toHaveText(names);
+    await expect(buttons.locator('[data-part="label-desk-things"]')).toHaveText(things);
   });
 
   for (const viewport of [desktopViewport, phoneViewport]) {
@@ -75,14 +92,20 @@ for (const { names, path, places } of desks) {
     }
   });
 
-  for (const viewport of deskViewports) {
-    test(`every button of the desk of ${path} has only its name, in one line, on a screen of ${sizeName(viewport)} @no-tablet`, async ({
+  for (const { lineCount, viewport } of [
+    { lineCount: 1, viewport: desktopViewport },
+    { lineCount: 2, viewport: phoneViewport },
+    { lineCount: 2, viewport: sidewaysPhoneViewport },
+    { lineCount: 2, viewport: { height: 882, width: 344 } },
+  ]) {
+    test(`every button of the desk of ${path} has as many lines under its name as fit at ${String(viewport.width)} pixels @no-tablet`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport);
       await page.goto(path);
       const desk = await openDesk(page);
-      await expectNamesAlone(desk, names);
+      const lines = await lineCounts(desk.locator('[data-part="label-desk-things"]'));
+      expect(new Set(lines)).toStrictEqual(new Set([lineCount]));
       await settlePage(page);
       await expectNoteInCorner(desk.locator('[data-part="picture-note"]'));
     });

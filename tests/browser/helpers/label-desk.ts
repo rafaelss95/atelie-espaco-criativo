@@ -1,9 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { copy, labelDeskNote } from '#source/copy';
-import { boxesOf, boxOf, overlaps } from '#tests/browser/helpers/boxes';
+import { boxOf, overlaps } from '#tests/browser/helpers/boxes';
 import { holdPictures } from '#tests/browser/helpers/hold-pictures';
-import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { desktopViewport } from '#tests/browser/helpers/viewports';
 
@@ -66,16 +65,6 @@ export async function expectNearMarks(
     await settlePage(page);
     await expectNear(desk, mark);
   }
-}
-
-export async function expectNamesAlone(desk: Locator, names: ReadonlyArray<string>): Promise<void> {
-  const buttons = desk.locator('[data-part="label-desk-size"]');
-  await expect(buttons).toHaveText([...names]);
-  const lines = await lineCounts(buttons.locator('strong'));
-  expect(new Set(lines)).toStrictEqual(new Set([1]));
-  const boxes = await boxesOf(buttons);
-  const heights = new Set(boxes.map(({ height }) => Math.round(height)));
-  expect(heights.size).toBe(1);
 }
 
 export async function expectOneHeight(page: Page, path: string): Promise<void> {

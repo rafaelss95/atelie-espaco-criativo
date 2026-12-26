@@ -15,7 +15,7 @@ const { hasSizes, views } = Astro.props;
   data-sizes={hasSizes ? '' : undefined}
   role="group"
 >
-  {views.map(({ mark, name }) => (
+  {views.map(({ mark, name, things }) => (
     <button
       aria-pressed={mark.length === 0 ? 'true' : 'false'}
       class="label-desk-sizes-button"
@@ -23,8 +23,15 @@ const { hasSizes, views } = Astro.props;
       data-part="label-desk-size"
       type="button"
     >
-      {hasSizes && <LabelMark mark={mark} />}{' '}
-      <strong class="label-desk-sizes-name">{name}</strong>
+      {hasSizes && (
+        <span class="label-desk-sizes-mark">
+          <LabelMark mark={mark} />
+        </span>
+      )}{' '}
+      <strong class="label-desk-sizes-measure">{name}</strong>{' '}
+      <span class="label-desk-sizes-things" data-part="label-desk-things">
+        {things}
+      </span>
       {mark.length > 0 && (
         <span class="label-desk-sizes-icon">
           <ZoomIcon />
@@ -37,8 +44,16 @@ const { hasSizes, views } = Astro.props;
   .label-desk-sizes {
     display: grid;
 
-    @media (--low-wide), (--upright-tablet) {
+    @media (--low-wide), (--tall-upright) {
       gap: var(--space-8);
+      grid-template-columns: repeat(
+        var(--desk-size-columns, 2),
+        minmax(0, 1fr)
+      );
+    }
+
+    @media (--short-upright) {
+      gap: var(--space-6);
       grid-template-columns: repeat(
         var(--desk-size-columns, 4),
         minmax(0, 1fr)
@@ -52,7 +67,6 @@ const { hasSizes, views } = Astro.props;
 
   .label-desk-sizes-button {
     -webkit-tap-highlight-color: transparent;
-    align-items: center;
     background-color: var(--desk-size-background, var(--color-surface));
     border: 0.125rem solid
       var(
@@ -61,21 +75,52 @@ const { hasSizes, views } = Astro.props;
       );
     border-radius: var(--radius-14);
     color: var(--color-accent);
-    display: flex;
+    display: grid;
+    position: relative;
 
-    @media (--low-wide), (--upright-tablet) {
+    @media (--low-wide) {
+      --desk-size-padding: var(--space-4);
+    }
+
+    @media (--low-wide), (--tall-upright) {
       --label-mark-size: 1.5rem;
-      flex-direction: column;
+      align-content: start;
+      gap: var(--space-4) var(--space-8);
+      grid-template: var(
+        --desk-size-areas,
+        'mark measure' 'things things' / auto minmax(0, 1fr)
+      );
+      padding: var(--desk-size-padding, var(--space-8))
+        var(
+          --desk-size-side-padding,
+          var(--desk-size-side-room, var(--space-10))
+        );
+      text-align: var(--desk-size-alignment, start);
+    }
+
+    @media (--narrow-upright) {
+      --desk-size-side-padding: var(--space-6);
+    }
+
+    @media (--short-upright) {
+      --label-mark-size: 1.5rem;
       gap: var(--space-4);
-      justify-content: center;
-      min-height: 3rem;
+      grid-template: var(--desk-size-areas, 'mark' 'measure' / minmax(0, 1fr));
+      justify-items: center;
+      min-height: var(--touch-size);
       padding: var(--space-6) 0;
     }
 
     @media (--tall-wide) {
-      gap: var(--space-10);
-      min-height: 3.75rem;
+      align-content: center;
+      gap: var(--space-4) var(--space-10);
+      grid-template: var(
+        --desk-size-areas,
+        'mark measure icon' 'mark things icon' / auto minmax(0, 1fr) auto
+      );
+      min-height: 5rem;
       padding: var(--space-10) var(--space-16);
+      text-align: start;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -107,35 +152,92 @@ const { hasSizes, views } = Astro.props;
   }
 
   .label-desk-sizes-icon {
-    @media (--low-wide), (--upright-tablet) {
+    align-self: center;
+    grid-area: icon;
+
+    @media (--low-wide), (--tall-upright), (--short-upright) {
       display: none;
     }
   }
 
-  .label-desk-sizes-name {
+  .label-desk-sizes-mark {
+    align-self: center;
+    grid-area: mark;
+  }
+
+  .label-desk-sizes-measure {
+    align-self: center;
     color: var(--color-heading);
     font-weight: 900;
+    grid-area: measure;
     line-height: var(--line-height-snug);
-
-    @media (--narrow-upright) {
-      --desk-name-size: var(--font-size-14);
-    }
 
     @media (--screen-from-60) {
       font-size: var(--font-size-20);
     }
 
     @media (--screen-up-to-60) {
-      font-size: var(--desk-name-size, var(--font-size-16));
+      font-size: var(--desk-measure-size, var(--font-size-16));
+    }
+
+    @media (--short-upright) {
+      --desk-measure-size: var(--font-size-14);
+    }
+  }
+
+  .label-desk-sizes-things {
+    color: var(--color-text);
+    font-weight: 600;
+    line-height: var(--line-height-snug);
+    text-wrap: balance;
+    white-space: var(--desk-things-breaks, pre-line);
+
+    @media (--low-narrow), (--short-upright) {
+      clip-path: inset(50%);
+      height: 0.0625rem;
+      left: 0;
+      overflow: hidden;
+      position: absolute;
+      top: 0;
+      width: 0.0625rem;
+    }
+
+    @media (--low-wide), (--tall-upright), (--tall-wide) {
+      grid-area: things;
+    }
+
+    @media (--narrow-upright) {
+      --desk-things-size: var(--font-size-13);
+    }
+
+    @media (--screen-from-60) {
+      font-size: var(--font-size-16);
+    }
+
+    @media (--screen-up-to-60) {
+      font-size: var(--desk-things-size, var(--font-size-14));
     }
 
     @media (--tall-wide) {
-      flex: 1;
-      text-align: start;
+      --desk-things-breaks: normal;
     }
   }
 
   .label-desk-sizes:not([data-sizes]) {
+    --desk-size-alignment: center;
     --desk-size-columns: 3;
+    --desk-size-side-room: var(--space-2);
+
+    @media (--low-wide), (--tall-upright) {
+      --desk-size-areas: 'measure' 'things' / minmax(0, 1fr);
+    }
+
+    @media (--short-upright) {
+      --desk-size-areas: 'measure' / minmax(0, 1fr);
+    }
+
+    @media (--tall-wide) {
+      --desk-size-areas: 'measure icon' 'things icon' / minmax(0, 1fr) auto;
+    }
   }
 </style>

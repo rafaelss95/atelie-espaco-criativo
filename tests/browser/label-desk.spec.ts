@@ -11,7 +11,6 @@ import {
   crowdedOrder,
   deskViewports,
   expectLabels,
-  expectNamesAlone,
   expectOneHeight,
   expectSteadyLoading,
   fillOrder,
@@ -19,6 +18,7 @@ import {
   KIT_PATH,
   openDesk,
 } from '#tests/browser/helpers/label-desk';
+import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
@@ -35,6 +35,7 @@ const LABEL_COUNT = 9;
 const marks = ['P', 'M', 'G'];
 const middleThings = ['marker', 'glue', 'book'];
 const SMALLEST_PIN_IN_PIXELS = 25;
+const THING_LINES = 2;
 
 for (const slug of ['cartela-avulsa', 'cartela-avulsa-mista', 'kit-basico']) {
   test(`every label on the desk of ${slug} takes the name and the class of the order @safari`, async ({
@@ -118,16 +119,38 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
   });
 }
 
-for (const viewport of deskViewports) {
-  test(`every button of the desk has only its size, in one line, on a screen of ${sizeName(viewport)} @no-tablet`, async ({
+test('every size tells its things in one line on a computer @no-tablet', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  const things = desk.locator('[data-part="label-desk-things"]');
+  expect(new Set(await lineCounts(things))).toStrictEqual(new Set([1]));
+});
+
+for (const viewport of [phoneViewport, sidewaysPhoneViewport, { height: 882, width: 344 }]) {
+  test(`every size tells its things in two lines at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
     const desk = await openDesk(page);
-    await expectNamesAlone(desk, [copy.text.labelDeskWhole, 'P 2x5 cm', 'M 3x5 cm', 'G 6x8 cm']);
+    const things = desk.locator('[data-part="label-desk-things"]');
+    expect(new Set(await lineCounts(things))).toStrictEqual(new Set([THING_LINES]));
   });
 }
+
+test('each size says its things on a low screen too @no-tablet', async ({ page }) => {
+  await page.setViewportSize({ height: 553, width: 375 });
+  await page.goto(KIT_PATH);
+  const desk = await openDesk(page);
+  for (const things of [
+    copy.text.labelSizeSmallThings,
+    copy.text.labelSizeMediumThings,
+    copy.text.labelSizeLargeThings,
+  ]) {
+    await expect(desk.getByRole('button', { name: things })).toBeVisible();
+  }
+});
 
 for (const viewport of [desktopViewport, phoneViewport, sidewaysPhoneViewport]) {
   test(`the desk says that its picture loads and keeps its height at ${String(viewport.width)} pixels @safari @no-tablet`, async ({

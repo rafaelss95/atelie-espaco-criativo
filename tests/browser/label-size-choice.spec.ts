@@ -52,7 +52,7 @@ for (const viewport of [desktopViewport, phoneViewport, narrowPhoneViewport]) {
   });
 }
 
-for (const viewport of phoneViewports) {
+for (const viewport of [...phoneViewports, { height: 768, width: 1024 }]) {
   test(`the uses of a group take the same number of lines at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
