@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 import { copy, labelDeskNote } from '#source/copy';
-import { labelSizes } from '#source/label-sizes';
 import {
   boxesOf,
   boxOf,
@@ -126,10 +125,7 @@ for (const viewport of deskViewports) {
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
     const desk = await openDesk(page);
-    await expectNamesAlone(desk, [
-      copy.text.labelDeskWhole,
-      ...labelSizes.map(({ mark, measure }) => `${mark} ${measure}`),
-    ]);
+    await expectNamesAlone(desk, [copy.text.labelDeskWhole, 'P 2x5 cm', 'M 3x5 cm', 'G 6x8 cm']);
   });
 }
 
