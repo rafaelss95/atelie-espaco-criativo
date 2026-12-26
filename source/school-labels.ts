@@ -2,17 +2,24 @@ import type { SchoolLabelTone } from '#source/school-label-tone';
 import type { DatabaseRow } from '#worker/shared';
 import { hasTexts, isListOf, isPayload, parsedJson } from '#source/api-payload';
 import { migratedDatabase } from '#source/local-api';
+import { productionBusinessDaysOf } from '#source/production-time';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind';
 import { toneAt } from '#source/school-label-tone';
 
+const ACTIVE_LABELS_QUERY = `
+  SELECT school_labels.*, times.business_days AS production_business_days
+  FROM school_labels
+  LEFT JOIN school_label_production_times AS times
+    ON times.slug = school_labels.slug AND times.minimum_quantity = 1
+  WHERE is_active = 1
+  ORDER BY sort_order
+`;
 const categories = new Set<unknown>(Object.values(SchoolLabelCategory));
 const optionKinds = new Set<unknown>(Object.values(SchoolLabelOptionKind));
 
 export async function activeSchoolLabels(): Promise<ReadonlyArray<SchoolLabel>> {
-  const { results } = await migratedDatabase()
-    .prepare('SELECT * FROM school_labels WHERE is_active = 1 ORDER BY sort_order')
-    .all();
+  const { results } = await migratedDatabase().prepare(ACTIVE_LABELS_QUERY).all();
   return results.flatMap((row, position) => schoolLabelOf(row, toneAt(position)));
 }
 
@@ -64,6 +71,7 @@ function schoolLabelOf(row: DatabaseRow, tone: SchoolLabelTone): SchoolLabel[] {
       pictureAlt: String(row.picture_alt),
       pictureName: String(row.picture_name),
       priceInReais: Number(row.price_in_reais),
+      productionBusinessDays: productionBusinessDaysOf(row),
       slug: String(row.slug),
       tone,
     },
@@ -83,6 +91,7 @@ export type SchoolLabel = {
   pictureAlt: string;
   pictureName: string;
   priceInReais: number;
+  productionBusinessDays: number;
   slug: string;
   tone: SchoolLabelTone;
 };

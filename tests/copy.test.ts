@@ -10,6 +10,10 @@ import {
   labelOrderStudent,
   labelOrderTotal,
   labelUsesNote,
+  productionTimeAnswer,
+  productionTimeDetail,
+  productionTimeNote,
+  productionTimePromise,
   schoolLabelClass,
   schoolLabelMaterial,
   schoolLabelPageTitle,
@@ -23,6 +27,9 @@ import {
 } from '#source/copy';
 import { shop } from '#source/shop';
 
+const differentTimes = { longest: 5, shortest: 3 };
+const equalTimes = { longest: 3, shortest: 3 };
+const oneDay = { longest: 1, shortest: 1 };
 const PAIR = 2;
 const RATING = 4;
 const SEVERAL = 5;
@@ -57,6 +64,33 @@ test('tells that the art on the desk is an example', () => {
   expect(labelUsesNote('Patrulha Canina')).toContain('segue o tema "Patrulha Canina" e');
   expect(labelUsesNote('PATRULHA CANINA')).toBe(labelUsesNote(''));
   expect(labelUsesNote('Princesas da floresta')).toBe(labelUsesNote(''));
+});
+
+test('tells one production time when every label takes the same', () => {
+  expect(productionTimeAnswer(equalTimes)).toBe(
+    'São 3 dias úteis, contados a partir do dia seguinte ao pagamento. Depois combinamos pelo WhatsApp a entrega ou a retirada.',
+  );
+  expect(productionTimeDetail(equalTimes)).toBe('Produzimos tudo com cuidado em 3 dias úteis.');
+  expect(productionTimePromise(equalTimes)).toBe('Produção em 3 dias úteis');
+});
+
+test('tells the shortest and the longest production time when the labels differ', () => {
+  expect(productionTimeAnswer(differentTimes)).toBe(
+    'São 3 a 5 dias úteis, conforme o item, contados a partir do dia seguinte ao pagamento. Depois combinamos pelo WhatsApp a entrega ou a retirada.',
+  );
+  expect(productionTimeDetail(differentTimes)).toBe(
+    'Produzimos tudo com cuidado em 3 a 5 dias úteis.',
+  );
+  expect(productionTimePromise(differentTimes)).toBe('Produção em 3 a 5 dias úteis');
+});
+
+test('tells a production time of one day in the singular', () => {
+  expect(productionTimeAnswer(oneDay)).toContain('É 1 dia útil, contado a partir do dia seguinte');
+  expect(productionTimeDetail(oneDay)).toBe('Produzimos tudo com cuidado em 1 dia útil.');
+  expect(productionTimeNote(1)).toBe(
+    'O prazo de produção é de 1 dia útil, contado a partir do dia seguinte ao pagamento.',
+  );
+  expect(productionTimePromise(oneDay)).toBe('Produção em 1 dia útil');
 });
 
 test('names the details of a school label', () => {

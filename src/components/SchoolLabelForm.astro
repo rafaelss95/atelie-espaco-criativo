@@ -12,7 +12,7 @@ import SheetNotice from '#components/SheetNotice.astro';
 import WhatsAppIcon from '#components/WhatsAppIcon.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { ButtonKind, ButtonSize } from '#source/button';
-import { copy } from '#source/copy';
+import { copy, productionTimeNote } from '#source/copy';
 import { studentCheckboxPlace } from '#source/student-checkbox-place';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { stickerCount } from '#source/school-label-count';
@@ -104,7 +104,8 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       </div>
       <div class="school-label-form-notes">
         <p class="school-label-form-hint">
-          {copy.text.artApprovalNote} {copy.text.faqProductionTimeAnswer}
+          {copy.text.artApprovalNote}{' '}
+          {productionTimeNote(label.productionBusinessDays)}
         </p>
         {isSheet && (
           <div class="school-label-form-notice" data-part="form-notice">

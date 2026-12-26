@@ -6,11 +6,14 @@ import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import TextWithAddress from '#components/TextWithAddress.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
-import { copy } from '#source/copy';
+import { copy, productionTimeAnswer } from '#source/copy';
+import { productionTimeRange } from '#source/production-time';
 import { SchoolChildName } from '#source/school-child-name';
+import { activeSchoolLabels } from '#source/school-labels';
 import { pickupSentence } from '#source/shop';
 import { whatsappSiteQuestionHref } from '#source/whatsapp-href';
 
+const productionTime = productionTimeRange(await activeSchoolLabels());
 const questions = [
   {
     parts: [{ heading: null, text: copy.text.faqOrderAnswer }],
@@ -37,7 +40,7 @@ const questions = [
     question: copy.text.faqPaymentQuestion,
   },
   {
-    parts: [{ heading: null, text: copy.text.faqProductionTimeDetail }],
+    parts: [{ heading: null, text: productionTimeAnswer(productionTime) }],
     question: copy.text.faqProductionTimeQuestion,
   },
   {
