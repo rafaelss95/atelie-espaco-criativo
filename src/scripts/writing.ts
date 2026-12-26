@@ -34,7 +34,7 @@ export function watchWriting({ form, onChange, signal }: Writing): void {
     { signal },
   );
   document.addEventListener('mousedown', press, { capture: true, signal });
-  for (const end of ['dragend', 'mouseup']) {
+  for (const end of ['contextmenu', 'dragend', 'mouseup']) {
     document.addEventListener(end, release, { capture: true, signal });
   }
   window.visualViewport?.addEventListener(
