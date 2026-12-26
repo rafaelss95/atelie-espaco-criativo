@@ -103,6 +103,24 @@ test('the bar leaves the screen to the shopper who writes @safari @no-tablet', a
   await expect(barOf(page)).toBeInViewport({ ratio: 1 });
 });
 
+test('the bar waits for the end of the press that ends the writing @safari @no-tablet', async ({
+  page,
+}) => {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(KIT_PATH);
+  const theme = page.getByRole('textbox', { name: copy.text.schoolLabelThemeLabel });
+  await theme.fill(THEME_NAME);
+  const words = page.getByText(copy.text.labelPhotoNamesAbove);
+  await words.scrollIntoViewIfNeeded();
+  const { left, top } = centerOf(await boxOf(words));
+  await page.mouse.move(left, top);
+  await page.mouse.down();
+  await expect(theme).not.toBeFocused();
+  await expect(barOf(page)).toBeHidden();
+  await page.mouse.up();
+  await expect(barOf(page)).toBeInViewport({ ratio: 1 });
+});
+
 test('the bar covers no choice that gets the focus @no-tablet', async ({ page }) => {
   await page.setViewportSize(phoneViewport);
   await page.goto(SHEET_PATH);

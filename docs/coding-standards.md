@@ -132,6 +132,8 @@ On a wide screen the page of every item shows its picture and its whole order wi
 
 On a wide screen the card below the name has the picture, the fields, and the choices side by side. The fields stand beside the picture, because the photos show the name. The extra stands right above the total, because it changes the price. The total and the order button run below the fields and the choices, and the total is the only place with the price.
 
+When a press ends the writing in a field, the order bar of a phone comes back after that press, so it never takes a tap meant for what is below it.
+
 Every item has the same top. Its material stands on the right of its name, with its use on the line below. A tablet and a small laptop have the price there, so the material goes below the name. An item with a choice of material names every material there. Below the picture stand only its line and the thumbnails. A narrower screen adds the gift there. The notice of the sheets stands below the fields, except on a small laptop, where it stands below the thumbnails.
 
 Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The total of a phone has the same two prices, and the note of the delivery stands below the name of the total, on a line above the new price, so nobody reads the two together.
