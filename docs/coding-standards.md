@@ -62,7 +62,7 @@ The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the pl
 
 Every photo of a use has wood to spare around its things, because its frame changes shape with the screen. The styles of `LabelUsePhoto` hold how much of the picture the things take, and the frame cuts only the wood. A new picture brings its own shares.
 
-A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below the photo says so, with other words for a finger, and the photo has no tooltip. A size chosen in the order brings the photo of that size to the page.
+A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order brings the photo of that size to the page.
 
 The photos of every item follow one pattern. The text of a photo has a name and what it shows. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every item has as many things as sizes.
 
@@ -128,7 +128,7 @@ On a wide screen the page of every item shows its picture and its whole order wi
 
 Every item has the same top. Its former price stands beside its name, and only a very narrow phone puts the one of a sheet on a line of its own. Its material stands below its name, with its use on the line below. An item with a choice of material names every material there. Below the picture stand only its line, the thumbnails, the gift, and the notice of the sheets.
 
-Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The name of a sheet keeps a line of its own on a narrow screen, so both sheets have the same height.
+Where the price is at the top, it ends at the right edge, with the former price above the words before the new one. The name of a sheet can take two lines on a phone. The former price stands on the first one and the new price on the second, so both sheets have the same height.
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 

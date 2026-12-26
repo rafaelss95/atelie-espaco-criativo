@@ -2,6 +2,7 @@
 import Dialog from '#components/Dialog.astro';
 import LabelBadge from '#components/LabelBadge.astro';
 import LabelGallery from '#components/LabelGallery.astro';
+import LabelGalleryHint from '#components/LabelGalleryHint.astro';
 import LabelGalleryThumbnails from '#components/LabelGalleryThumbnails.astro';
 import type { SchoolLabelCategory } from '#source/school-label-category';
 import type { SchoolLabel } from '#source/school-labels';
@@ -35,6 +36,7 @@ const [route, title] =
         />
       </div>
       <div class="show-label-photos-foot">
+        <LabelGalleryHint place={LabelGalleryPlace.DIALOG} />
         <div aria-live="polite" class="show-label-photos-texts">
           {photos.map(({ mark, name, things, use }, index) => (
             <div
@@ -96,8 +98,12 @@ const [route, title] =
       --dialog-width: min(
         38rem,
         100vw - 1rem,
-        (100dvh - 15.375rem) * 27 / 28.1
+        (100dvh - 15.375rem - var(--dialog-hint-room, 0rem)) * 27 / 28.1
       );
+    }
+
+    @media (hover: hover) {
+      --dialog-hint-room: 1.375rem;
     }
   }
 

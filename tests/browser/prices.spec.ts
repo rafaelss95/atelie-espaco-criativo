@@ -206,8 +206,9 @@ test('the words of a reduction keep to the line of the reduced price on a narrow
     const summary = summaryOf(page);
     const final = await boxOf(summary.locator('[data-amount="final"]'));
     const reduction = await boxOf(summary.getByText(copy.text.priceForOnlyWords));
-    expect(Math.abs(reduction.y - final.y), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
-    expect(reduction.height - final.height, slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
+    const above = final.y - reduction.y;
+    const below = reduction.y + reduction.height - final.y - final.height;
+    expect(Math.max(above, below), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
   }
 });
 

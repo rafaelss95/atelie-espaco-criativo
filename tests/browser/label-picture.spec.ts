@@ -117,7 +117,7 @@ for (const slug of kitSlugs) {
     await expect.poll(() => photoRatio(picture)).toBeGreaterThan(TALL_RATIO);
     const { height, width } = await boxOf(picture);
     const thumbnails = await boxOf(contents.locator('[data-part="gallery-thumbnails"]'));
-    const line = await boxOf(page.locator('[data-part="gallery-hint"]'));
+    const line = await boxOf(contents.locator('[data-part="gallery-hint"]'));
     expect(card.height - height - line.height - thumbnails.height).toBeLessThanOrEqual(
       CARD_BORDERS_IN_PIXELS,
     );

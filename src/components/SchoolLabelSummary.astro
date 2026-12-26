@@ -23,19 +23,25 @@ const originalPrice = schoolLabelOriginalPrice(label);
     </h1>
     <p class="school-label-summary-price">
       {(isStartingPrice || originalPrice != null) && (
-        <span class="school-label-summary-former">
-          {originalPrice == null ? (
-            copy.text.startingPriceLabel
-          ) : (
-            <FormerPrice
-              amount={originalPrice}
-              isStartingPrice={isStartingPrice}
-            />
-          )}
+        <span class="school-label-summary-former school-label-summary-line">
+          <span class="school-label-summary-words">
+            {originalPrice == null ? (
+              copy.text.startingPriceLabel
+            ) : (
+              <FormerPrice
+                amount={originalPrice}
+                isStartingPrice={isStartingPrice}
+              />
+            )}
+          </span>
         </span>
       )}{' '}
-      <span class="school-label-summary-final">
-        {originalPrice != null && copy.text.priceForOnlyWords}{' '}
+      <span class="school-label-summary-final school-label-summary-line">
+        {originalPrice != null && (
+          <span class="school-label-summary-words">
+            {copy.text.priceForOnlyWords}
+          </span>
+        )}{' '}
         <strong class="school-label-summary-amount">
           <Price amount={firstPrice(label)} />
         </strong>
@@ -65,7 +71,6 @@ const originalPrice = schoolLabelOriginalPrice(label);
   }
 
   .school-label-summary-amount {
-    font-size: clamp(1.5rem, 7vw, 2.125rem);
     font-weight: 900;
   }
 
@@ -82,31 +87,23 @@ const originalPrice = schoolLabelOriginalPrice(label);
     @media (--medium-screen) {
       align-self: start;
       grid-area: var(--summary-detail-area, auto / 1 / auto / -1);
+      padding-top: var(--space-4);
     }
   }
 
   .school-label-summary-final {
-    align-items: baseline;
-    display: flex;
-    gap: var(--space-8);
     grid-column: var(--summary-final-column, 1 / -1);
     grid-row: var(--summary-final-row, auto);
-  }
-
-  .school-label-summary-final,
-  .school-label-summary-former {
-    justify-self: end;
-    line-height: var(--line-height-flat);
+    padding-bottom: var(--space-2);
   }
 
   .school-label-summary-former {
     grid-column: 2;
-    white-space: nowrap;
   }
 
   .school-label-summary-layout {
+    column-gap: var(--space-16);
     display: grid;
-    gap: var(--space-6) var(--space-16);
 
     @container (width >= 36rem) {
       --summary-detail-area: 2 / 1;
@@ -119,6 +116,8 @@ const originalPrice = schoolLabelOriginalPrice(label);
     }
 
     @media (--medium-screen) {
+      --summary-amount-size: clamp(1.5rem, 7vw, 2.125rem);
+      --summary-line-height: calc(var(--summary-amount-size) * 1.1);
       align-items: baseline;
       grid-template-columns: minmax(0, 1fr) auto;
     }
@@ -136,6 +135,13 @@ const originalPrice = schoolLabelOriginalPrice(label);
     }
   }
 
+  .school-label-summary-line {
+    font-size: var(--summary-amount-size);
+    justify-self: end;
+    line-height: var(--summary-line-height);
+    white-space: nowrap;
+  }
+
   .school-label-summary-material {
     color: var(--color-text);
     display: block;
@@ -143,7 +149,6 @@ const originalPrice = schoolLabelOriginalPrice(label);
 
   .school-label-summary-price {
     color: var(--color-text-muted);
-    font-size: var(--font-size-14);
     font-weight: 700;
 
     @media (--large-screen) {
@@ -159,7 +164,12 @@ const originalPrice = schoolLabelOriginalPrice(label);
     font-size: var(--summary-title-size, var(--font-size-label-name));
     grid-column: var(--summary-title-columns, 1);
     grid-row: var(--summary-title-rows, auto);
-    line-height: var(--line-height-flat);
+    line-height: var(--summary-line-height, var(--line-height-flat));
     overflow-wrap: break-word;
+  }
+
+  .school-label-summary-words {
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-flat);
   }
 </style>
