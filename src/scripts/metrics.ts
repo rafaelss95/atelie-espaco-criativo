@@ -7,7 +7,7 @@ import {
   recordWhatsAppClick,
   startVisitRecorder,
 } from '#scripts/visit-recorder';
-import { CookieChoice, cookieChoiceFrom, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-choice';
+import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice, cookieChoiceFrom } from '#source/cookie-choice';
 
 const MIDDLE_BUTTON_NUMBER = 1;
 const OTHER_LOCATION = 'other';
@@ -55,14 +55,14 @@ function clickLocation(link: Element): string {
   return link.closest<HTMLElement>('[data-part]')?.dataset.part ?? OTHER_LOCATION;
 }
 
+function onPress(part: string, signal: AbortSignal, press: () => void): void {
+  findPart(part, HTMLButtonElement)?.addEventListener('click', press, { signal });
+}
+
 function recorderOptions({ dataset }: HTMLElement): RecorderOptions | null {
   const { recorderHost, recorderKey } = dataset;
   const hasRecorder = recorderHost != null && recorderKey != null;
   return hasRecorder ? { host: recorderHost, key: recorderKey } : null;
-}
-
-function onPress(part: string, signal: AbortSignal, press: () => void): void {
-  findPart(part, HTMLButtonElement)?.addEventListener('click', press, { signal });
 }
 
 function savedChoice(): CookieChoice | null {

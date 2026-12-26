@@ -84,6 +84,15 @@ function afterNextFrame(run: () => void): void {
   });
 }
 
+function hiddenHeight(question: HTMLElement, main: HTMLElement, top: number): number {
+  const height = question.closest('details')?.offsetHeight ?? 0;
+  return Math.max(0, top + height - lowestVisiblePlace(main));
+}
+
+function highestPlace(main: HTMLElement): number {
+  return main.getBoundingClientRect().top + ROOM_IN_PIXELS;
+}
+
 function isResizing(item: HTMLElement): boolean {
   return item
     .getAnimations()
@@ -97,15 +106,6 @@ function lowestVisiblePlace(main: HTMLElement): number {
   const backToTop = findPart('back-to-top', HTMLElement);
   const buttonTop = backToTop?.getBoundingClientRect().top ?? 0;
   return (buttonTop > 0 ? Math.min(bottom, buttonTop) : bottom) - ROOM_IN_PIXELS;
-}
-
-function hiddenHeight(question: HTMLElement, main: HTMLElement, top: number): number {
-  const height = question.closest('details')?.offsetHeight ?? 0;
-  return Math.max(0, top + height - lowestVisiblePlace(main));
-}
-
-function highestPlace(main: HTMLElement): number {
-  return main.getBoundingClientRect().top + ROOM_IN_PIXELS;
 }
 
 function restingTop(question: HTMLElement, main: HTMLElement, top: number): number {

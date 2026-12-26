@@ -18,6 +18,12 @@ export function closestPart<T extends Element>(
   return found instanceof kind ? found : null;
 }
 
+export function fieldValue(root: ParentNode, selector: string): string {
+  const field = root.querySelector(selector);
+  const isField = field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement;
+  return isField ? field.value.trim() : '';
+}
+
 export function findPart<T extends Element>(
   name: string,
   kind: ElementKind<T>,
@@ -35,12 +41,6 @@ export function findParts<T extends Element>(
   return [...root.querySelectorAll(partSelector(name))].flatMap((element) =>
     element instanceof kind ? [element] : [],
   );
-}
-
-export function fieldValue(root: ParentNode, selector: string): string {
-  const field = root.querySelector(selector);
-  const isField = field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement;
-  return isField ? field.value.trim() : '';
 }
 
 export function partSelector(name: string): string {

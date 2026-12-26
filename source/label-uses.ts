@@ -14,12 +14,6 @@ const keychainDesk: LabelUses = {
   views: [
     { mark: '', name: copy.text.labelUsesWhole, things: copy.text.labelUsesWholeThings, view: '' },
     {
-      mark: 'backpack',
-      name: copy.text.labelUsesBackpacks,
-      things: copy.text.labelUsesBackpacksPlace,
-      view: 'mochilas',
-    },
-    {
       mark: 'pencil-case',
       name: copy.text.labelUsesPencilCases,
       things: copy.text.labelUsesPencilCasesPlace,
@@ -30,6 +24,12 @@ const keychainDesk: LabelUses = {
       name: copy.text.labelUsesLunchBags,
       things: copy.text.labelUsesLunchBagsPlace,
       view: 'lancheiras',
+    },
+    {
+      mark: 'backpack',
+      name: copy.text.labelUsesBackpacks,
+      things: copy.text.labelUsesBackpacksPlace,
+      view: 'mochilas',
     },
   ],
 };
@@ -54,6 +54,12 @@ const stickerDesk: LabelUses = {
   views: [
     { mark: '', name: copy.text.labelUsesWhole, things: copy.text.labelUsesWholeThings, view: '' },
     {
+      mark: 'cup',
+      name: copy.text.labelUsesCups,
+      things: copy.text.labelUsesCupsPlace,
+      view: 'copos',
+    },
+    {
       mark: 'bottle',
       name: copy.text.labelUsesBottles,
       things: copy.text.labelUsesBottlesPlace,
@@ -64,12 +70,6 @@ const stickerDesk: LabelUses = {
       name: copy.text.labelUsesContainers,
       things: copy.text.labelUsesContainersPlace,
       view: 'vasilhas',
-    },
-    {
-      mark: 'cup',
-      name: copy.text.labelUsesCups,
-      things: copy.text.labelUsesCupsPlace,
-      view: 'copos',
     },
   ],
 };

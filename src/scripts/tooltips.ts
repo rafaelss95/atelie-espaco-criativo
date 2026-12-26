@@ -112,6 +112,14 @@ export function startTooltip({ signal }: Page): void {
   addEventListener('scroll', tooltip.place.bind(tooltip), { capture: true, passive: true, signal });
 }
 
+function centeredLeft(box: DOMRect, size: TooltipSize): number {
+  const half = size.width * HALF;
+  return Math.min(
+    Math.max(box.left + box.width * HALF, half + TOOLTIP_CLEARANCE_IN_PIXELS),
+    innerWidth - half - TOOLTIP_CLEARANCE_IN_PIXELS,
+  );
+}
+
 function layerOf(host: HTMLElement): HTMLElement {
   return host.closest('dialog') ?? document.body;
 }
@@ -132,14 +140,6 @@ function tooltipPoint(box: DOMRect, size: TooltipSize, position: TooltipPosition
     case TooltipPosition.TOP:
       return { left: centeredLeft(box, size), top: box.top - TOOLTIP_GAP_IN_PIXELS };
   }
-}
-
-function centeredLeft(box: DOMRect, size: TooltipSize): number {
-  const half = size.width * HALF;
-  return Math.min(
-    Math.max(box.left + box.width * HALF, half + TOOLTIP_CLEARANCE_IN_PIXELS),
-    innerWidth - half - TOOLTIP_CLEARANCE_IN_PIXELS,
-  );
 }
 
 function tooltipPosition(box: DOMRect, size: TooltipSize): TooltipPosition {

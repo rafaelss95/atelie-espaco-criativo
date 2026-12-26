@@ -3,10 +3,10 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import {
   boxOf,
-  screenOf,
-  cursorAt,
   centerOf,
+  cursorAt,
   expectInsideScreen,
+  screenOf,
 } from '#tests/browser/helpers/boxes';
 import { settle } from '#tests/browser/helpers/motion';
 import { isPhone } from '#tests/browser/helpers/viewports';
@@ -113,13 +113,13 @@ function isReachable(label: Locator): Promise<boolean> {
   }, HALF);
 }
 
-function topButton(page: Page): Locator {
-  return page.locator('[data-part="back-to-top"]');
-}
-
 async function showTopButton(page: Page): Promise<void> {
   await page
     .getByRole('heading', { name: copy.text.feedbacksSectionHeading })
     .scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: copy.text.backToTopAriaLabel })).toBeVisible();
+}
+
+function topButton(page: Page): Locator {
+  return page.locator('[data-part="back-to-top"]');
 }

@@ -29,10 +29,6 @@ test('the pencil of a photo that loads rests while its card is off the screen', 
   await expect.poll(() => endlessCount(card)).toBeGreaterThan(0);
 });
 
-function endlessCount(part: Locator): Promise<number> {
-  return part.evaluate(countEndless);
-}
-
 function countEndless(element: Element): number {
   return element
     .getAnimations({ subtree: true })
@@ -41,4 +37,8 @@ function countEndless(element: Element): number {
         playState === 'running' &&
         effect?.getComputedTiming().iterations === Number.POSITIVE_INFINITY,
     ).length;
+}
+
+function endlessCount(part: Locator): Promise<number> {
+  return part.evaluate(countEndless);
 }

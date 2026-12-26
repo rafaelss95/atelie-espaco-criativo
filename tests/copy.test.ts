@@ -3,14 +3,13 @@ import {
   copy,
   feedbackDetails,
   feedbackRatingAriaLabel,
-  labelUsesNote,
-  studentPrice,
-  labelOrderStudent,
   labelOrderGreeting,
   labelOrderLink,
   labelOrderName,
   labelOrderNotes,
+  labelOrderStudent,
   labelOrderTotal,
+  labelUsesNote,
   schoolLabelClass,
   schoolLabelMaterial,
   schoolLabelPageTitle,
@@ -20,6 +19,7 @@ import {
   schoolLabelStickerCount,
   schoolLabelTheme,
   schoolLabelTotal,
+  studentPrice,
 } from '#source/copy';
 import { shop } from '#source/shop';
 

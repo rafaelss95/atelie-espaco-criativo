@@ -2,11 +2,11 @@ import type { Page } from '#scripts/state';
 import { fieldValue, findPart, WHATSAPP_LINK_SELECTOR } from '#scripts/elements';
 import { orderWords } from '#scripts/order-words';
 import {
-  labelOrderStudent,
   labelOrderGreeting,
   labelOrderLink,
   labelOrderName,
   labelOrderNotes,
+  labelOrderStudent,
   labelOrderTotal,
   schoolLabelClass,
   schoolLabelMaterial,

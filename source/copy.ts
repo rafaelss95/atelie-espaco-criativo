@@ -126,9 +126,9 @@ export const copy = {
     labelUsesContainers: 'Vasilhas',
     labelUsesContainersPlace: 'Colado na tampa',
     labelUsesCups: 'Copos',
-    labelUsesCupsPlace: 'Colado na frente',
+    labelUsesCupsPlace: 'Colado no meio',
     labelUsesKeychainPicture:
-      'Mesa com mochila, estojo e lancheira, cada um com um chaveiro com nome, ao lado de lápis, canetinha, régua e borracha',
+      'Mesa com estojo, lancheira e mochila, cada um com um chaveiro com nome, ao lado de borracha, canetinha, lápis e régua',
     labelUsesLink: 'Veja onde usar',
     labelUsesLunchBags: 'Lancheiras',
     labelUsesLunchBagsPlace: 'Preso na alça',
@@ -138,7 +138,7 @@ export const copy = {
     labelUsesPicture:
       'Mesa com material escolar etiquetado: lápis, canetinha, tesoura, cola, régua, borracha, caderno, livro e pasta',
     labelUsesStickerPicture:
-      'Mesa com garrafa, copo, marmita e pote de lanche, cada um com um adesivo redondo com nome',
+      'Mesa com copo, garrafa, marmita e pote de lanche, cada um com um adesivo redondo com nome',
     labelUsesTouchHint: 'Toque ou use dois dedos para ampliar.',
     labelUsesViews: 'O que ver na mesa',
     labelUsesWhole: 'Tudo',
@@ -219,10 +219,6 @@ export const copy = {
   },
 } as const satisfies CopySource;
 
-export function labelOrderName(value: string): string {
-  return `Nome: ${value}`;
-}
-
 export function currencyAmount(amount: string): string {
   return `R$ ${amount}`;
 }
@@ -235,36 +231,40 @@ export function feedbackRatingAriaLabel(rating: number, maximumRating: number): 
   return `${String(rating)} de ${String(maximumRating)} estrelas`;
 }
 
-export function labelUsesNote(theme: string): string {
-  const capitals = theme.match(CAPITAL_LETTERS) ?? [];
-  const room = theme.length + capitals.length * CAPITAL_LETTER_EXTRA_ROOM;
-  const isShown = room > 0 && room <= THEME_ROOM_IN_NOTE;
-  const chosenTheme = isShown ? `o tema "${theme}"` : 'o tema escolhido';
-  return `Esta imagem é ilustrativa. A arte do pedido segue ${chosenTheme} e só é produzida depois de sua aprovação.`;
-}
-
-export function labelOrderStudent(value: string): string {
-  return `Adicional: ${value}`;
+export function labelOrderGreeting(product: string): string {
+  return `Olá! Tenho interesse em ${product} e gostaria de fazer um pedido.`;
 }
 
 export function labelOrderLink(url: string): string {
   return `Página do produto: ${url}`;
 }
 
+export function labelOrderName(value: string): string {
+  return `Nome: ${value}`;
+}
+
 export function labelOrderNotes(value: string): string {
   return `Observações: ${value}`;
+}
+
+export function labelOrderStudent(value: string): string {
+  return `Adicional: ${value}`;
 }
 
 export function labelOrderTotal(value: string): string {
   return `Total: ${value}`;
 }
 
-export function labelOrderGreeting(product: string): string {
-  return `Olá! Tenho interesse em ${product} e gostaria de fazer um pedido.`;
-}
-
 export function labelSizeTitle(mark: string, measure: string): string {
   return `Etiqueta ${mark}, ${measure}`;
+}
+
+export function labelUsesNote(theme: string): string {
+  const capitals = theme.match(CAPITAL_LETTERS) ?? [];
+  const room = theme.length + capitals.length * CAPITAL_LETTER_EXTRA_ROOM;
+  const isShown = room > 0 && room <= THEME_ROOM_IN_NOTE;
+  const chosenTheme = isShown ? `o tema "${theme}"` : 'o tema escolhido';
+  return `Esta imagem é ilustrativa. A arte do pedido segue ${chosenTheme} e só é produzida depois de sua aprovação.`;
 }
 
 export function schoolLabelClass(value: string): string {
@@ -299,12 +299,12 @@ export function schoolLabelStickerRange(fewest: number, most: number): string {
   return `De ${String(fewest)} a ${schoolLabelStickerCount(most)}`;
 }
 
-export function schoolLabelTotal(count: number): string {
-  return `${schoolLabelStickerCount(count)} no total`;
-}
-
 export function schoolLabelTheme(value: string): string {
   return `Tema: ${value}`;
+}
+
+export function schoolLabelTotal(count: number): string {
+  return `${schoolLabelStickerCount(count)} no total`;
 }
 
 export function studentPrice(price: string): string {

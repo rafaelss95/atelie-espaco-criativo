@@ -3,7 +3,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import type { MetricsVisit } from '#tests/browser/helpers/metrics-visit';
-import { CookieChoice, COOKIE_CHOICE_STORAGE_KEY } from '#source/cookie-choice';
+import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice } from '#source/cookie-choice';
 import { copy } from '#source/copy';
 import { PRIVACY_PATH } from '#source/privacy-path';
 import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';

@@ -15,6 +15,15 @@ export async function assetOrHome(
   return isPageRequest(request) ? redirectToHome(request) : missingFile();
 }
 
+function isPageRequest({ method, url }: Request): boolean {
+  const { pathname } = new URL(url);
+  return (
+    ['GET', 'HEAD'].includes(method) &&
+    !pathname.startsWith('/api/') &&
+    !FILE_NAME_PATTERN.test(pathname)
+  );
+}
+
 function missingFile(): Response {
   return new Response(null, {
     headers: { 'Cache-Control': 'no-store' },
@@ -24,13 +33,4 @@ function missingFile(): Response {
 
 function redirectToHome(request: Request): Response {
   return Response.redirect(new URL('/', request.url).href, HttpStatusCode.TEMPORARY_REDIRECT);
-}
-
-function isPageRequest({ method, url }: Request): boolean {
-  const { pathname } = new URL(url);
-  return (
-    ['GET', 'HEAD'].includes(method) &&
-    !pathname.startsWith('/api/') &&
-    !FILE_NAME_PATTERN.test(pathname)
-  );
 }

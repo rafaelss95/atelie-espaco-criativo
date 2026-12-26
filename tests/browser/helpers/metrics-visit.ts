@@ -16,6 +16,10 @@ const recorderSettings = {
 };
 export const visitorOptions = { userAgent: VISITOR_USER_AGENT };
 
+export function recorderText({ recorderBodies }: MetricsVisit): string {
+  return recorderBodies.map((body) => openedText(body)).join('\n');
+}
+
 export async function watchMetrics(
   page: Page,
   choice: CookieChoice | null = null,
@@ -51,10 +55,6 @@ export async function watchMetrics(
     [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
   );
   return visit;
-}
-
-export function recorderText({ recorderBodies }: MetricsVisit): string {
-  return recorderBodies.map((body) => openedText(body)).join('\n');
 }
 
 async function answerOutside(route: Route, visit: MetricsVisit): Promise<void> {

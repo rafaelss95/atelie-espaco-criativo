@@ -36,13 +36,13 @@ export function migratedDatabase(): ShopDatabase {
   };
 }
 
+function localEnvironment(): WorkerEnvironment {
+  return { ASSETS: { fetch: missing }, STORE_DATA_DATABASE: migratedDatabase() };
+}
+
 function localOrigin(message: IncomingMessage): string {
   const host = message.headers.host ?? 'localhost';
   return `http://${host}`;
-}
-
-function localEnvironment(): WorkerEnvironment {
-  return { ASSETS: { fetch: missing }, STORE_DATA_DATABASE: migratedDatabase() };
 }
 
 function missing(): Promise<Response> {

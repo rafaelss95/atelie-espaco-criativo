@@ -25,15 +25,6 @@ export function writeStored(kind: StorageKind, key: string, value: string | null
   }
 }
 
-function storageOf(kind: StorageKind): Storage {
-  switch (kind) {
-    case StorageKind.LOCAL:
-      return localStorage;
-    case StorageKind.SESSION:
-      return sessionStorage;
-  }
-}
-
 function paintSavedTheme(): void {
   const { classList, dataset } = document.documentElement;
   classList.replace('before-script', 'javascript');
@@ -43,5 +34,14 @@ function paintSavedTheme(): void {
     dataset.theme = ['dark', 'light'].find((theme) => theme === saved) ?? dataset.theme;
   } catch {
     dataset.theme = 'light';
+  }
+}
+
+function storageOf(kind: StorageKind): Storage {
+  switch (kind) {
+    case StorageKind.LOCAL:
+      return localStorage;
+    case StorageKind.SESSION:
+      return sessionStorage;
   }
 }

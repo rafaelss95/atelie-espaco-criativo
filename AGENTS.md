@@ -4,7 +4,7 @@ Read and follow [docs/coding-standards.md](docs/coding-standards.md) before chan
 
 ## Rules
 
-The [toolkit](https://github.com/rafaelss95/toolkit) holds every rule: lint, styles, format, the source checks, the page checks, and the workflows. The configuration files of this repository only extend it. What belongs to this shop alone stays here.
+The [toolkit](https://github.com/rafaelss95/toolkit) holds every rule: format, lint, the page checks, the source checks, styles, and the workflows. The configuration files of this repository only extend it. What belongs to this shop alone stays here.
 
 - `tests` holds the tests of the behavior of the shop
 - `toolkit.config.json` describes the pages

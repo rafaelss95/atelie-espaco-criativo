@@ -230,6 +230,10 @@ test('search engines read one address for the page and its dialogs', async ({ pa
   await expect(canonical).toHaveAttribute('href', href);
 });
 
+function chosenSize(page: Page): Locator {
+  return dialogOf(page).locator(':checked');
+}
+
 function dialogOf(page: Page): Locator {
   return page.getByRole('dialog');
 }
@@ -240,10 +244,6 @@ function nameField(page: Page): Locator {
 
 function pictureButton(page: Page): Locator {
   return page.getByRole('button', { exact: true, name: KIT_NAME });
-}
-
-function chosenSize(page: Page): Locator {
-  return dialogOf(page).locator(':checked');
 }
 
 function sizeButton(page: Page, mark: string): Locator {

@@ -4,8 +4,8 @@ import {
   copy,
   labelOrderGreeting,
   schoolLabelClass,
-  schoolLabelPrice,
   schoolLabelMaterial,
+  schoolLabelPrice,
   schoolLabelQuantity,
   schoolLabelTheme,
 } from '#source/copy';

@@ -32,7 +32,7 @@ The recorder waits for the visitor to accept. It stops when the visitor refuses.
 
 ## Parts of PostHog
 
-`src/scripts/recorder-client.ts` loads the small build of PostHog and only the parts that the shop uses, which are the page views, the clicks, the heatmaps, and the session replay. Another feature, such as feature flags, error tracking, or the toolbar, does nothing until its extension enters that file.
+`src/scripts/recorder-client.ts` loads the small build of PostHog and only the parts that the shop uses, which are the clicks, the heatmaps, the page views, and the session replay. Another feature, such as error tracking, feature flags, or the toolbar, does nothing until its extension enters that file.
 
 The recorder holds a recording until the visitor does something after it starts. A test that waits for a recording acts on the page while it waits.
 
@@ -48,7 +48,7 @@ A dialog has its own address, and it is not another page. PostHog counts a page 
 
 ## Details of the child
 
-The name, the class, the theme, and the notes of an order never reach a metric. The WhatsApp links carry them in their address, so the site keeps them out.
+The class, the name, the notes, and the theme of an order never reach a metric. The WhatsApp links carry them in their address, so the site keeps them out.
 
 - The recorder masks every field and cuts the message out of the links
 - A part of the page that repeats what was typed carries `data-private`, and the recorder masks its text

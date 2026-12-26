@@ -28,33 +28,33 @@ const desks = [
   {
     names: [
       copy.text.labelUsesWhole,
+      copy.text.labelUsesCups,
       copy.text.labelUsesBottles,
       copy.text.labelUsesContainers,
-      copy.text.labelUsesCups,
     ],
     path: '/catalogo/adesivo-de-vinil',
     places: stickerPlaces,
     things: [
       copy.text.labelUsesWholeThings,
+      copy.text.labelUsesCupsPlace,
       copy.text.labelUsesBottlesPlace,
       copy.text.labelUsesContainersPlace,
-      copy.text.labelUsesCupsPlace,
     ],
   },
   {
     names: [
       copy.text.labelUsesWhole,
-      copy.text.labelUsesBackpacks,
       copy.text.labelUsesPencilCases,
       copy.text.labelUsesLunchBags,
+      copy.text.labelUsesBackpacks,
     ],
     path: '/catalogo/chaveiro',
     places: keychainPlaces,
     things: [
       copy.text.labelUsesWholeThings,
-      copy.text.labelUsesBackpacksPlace,
       copy.text.labelUsesPencilCasesPlace,
       copy.text.labelUsesLunchBagsPlace,
+      copy.text.labelUsesBackpacksPlace,
     ],
   },
 ];

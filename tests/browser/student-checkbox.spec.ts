@@ -3,10 +3,10 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import {
   copy,
-  studentPrice,
   labelOrderStudent,
   labelOrderTotal,
   schoolLabelPrice,
+  studentPrice,
 } from '#source/copy';
 import { activeSchoolLabels } from '#source/school-labels';
 import { boxesOf, boxOf, centerOf, cursorAt, overlaps } from '#tests/browser/helpers/boxes';
@@ -308,10 +308,6 @@ function childrenOf(card: Locator): Locator {
   return card.locator('[data-part="school-child"]').filter({ visible: true });
 }
 
-function studentOf(page: Page): Locator {
-  return page.getByRole('checkbox', { name: copy.text.studentAdd });
-}
-
 function hasRing(card: Locator): Promise<boolean> {
   return card.evaluate((element) => getComputedStyle(element, '::after').content !== 'none');
 }
@@ -342,6 +338,10 @@ function movingProperties(part: Locator): Promise<string[]> {
 
 function strongPinkOf(card: Locator): Promise<string> {
   return card.evaluate((element) => getComputedStyle(element, '::before').opacity);
+}
+
+function studentOf(page: Page): Locator {
+  return page.getByRole('checkbox', { name: copy.text.studentAdd });
 }
 
 function totalOf(page: Page): Locator {

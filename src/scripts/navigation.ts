@@ -50,6 +50,25 @@ export function startNavigation({ signal }: Page): void {
   addEventListener('resize', updateScrollSpy, { passive: true, signal });
 }
 
+function currentSection(): HTMLElement | null {
+  const headerHeight = findPart('header', HTMLElement)?.offsetHeight ?? 0;
+  const marker = headerHeight + SCROLL_ANCHOR_GAP_IN_PIXELS + SCROLL_SPY_SLACK_IN_PIXELS;
+  const sections = spyLinks().flatMap((link) => {
+    const section = document.querySelector<HTMLElement>(partSelector(link.dataset.scroll ?? ''));
+    return section == null ? [] : [section];
+  });
+  const reached = isNearEnd()
+    ? sections.at(-1)
+    : sections.findLast((section) => section.getBoundingClientRect().top <= marker);
+  return reached ?? null;
+}
+
+function isNearEnd(): boolean {
+  const main = document.querySelector('main');
+  const footerHeight = findPart('footer', HTMLElement)?.offsetHeight ?? 0;
+  return main != null && main.scrollTop + main.clientHeight >= main.scrollHeight - footerHeight;
+}
+
 function scrollMainToPart(name: string): boolean {
   const target = document.querySelector(partSelector(name));
   const main = document.querySelector('main');
@@ -116,25 +135,6 @@ function shouldCloseMenu(target: EventTarget | null): boolean {
 function spyLinks(): HTMLAnchorElement[] {
   const navigation = findPart('site-navigation', HTMLElement);
   return [...(navigation?.querySelectorAll<HTMLAnchorElement>('a[data-scroll]') ?? [])];
-}
-
-function currentSection(): HTMLElement | null {
-  const headerHeight = findPart('header', HTMLElement)?.offsetHeight ?? 0;
-  const marker = headerHeight + SCROLL_ANCHOR_GAP_IN_PIXELS + SCROLL_SPY_SLACK_IN_PIXELS;
-  const sections = spyLinks().flatMap((link) => {
-    const section = document.querySelector<HTMLElement>(partSelector(link.dataset.scroll ?? ''));
-    return section == null ? [] : [section];
-  });
-  const reached = isNearEnd()
-    ? sections.at(-1)
-    : sections.findLast((section) => section.getBoundingClientRect().top <= marker);
-  return reached ?? null;
-}
-
-function isNearEnd(): boolean {
-  const main = document.querySelector('main');
-  const footerHeight = findPart('footer', HTMLElement)?.offsetHeight ?? 0;
-  return main != null && main.scrollTop + main.clientHeight >= main.scrollHeight - footerHeight;
 }
 
 function updateScrollSpy(): void {

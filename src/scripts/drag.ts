@@ -5,6 +5,20 @@ const directions = new Map([
   ['ArrowRight', 1],
 ]);
 
+export function ignoreClickAfterDrag(carousel: HTMLElement, signal: AbortSignal): void {
+  carousel.addEventListener(
+    'click',
+    (event) => {
+      if (Object.hasOwn(carousel.dataset, 'dragged') && event.detail > 0) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      carousel.toggleAttribute('data-dragged', false);
+    },
+    { capture: true, signal },
+  );
+}
+
 export function startDrag(carousel: HTMLElement, ring: DraggedRing, signal: AbortSignal): void {
   let drag: Drag | null = null;
   const begin = (event: PointerEvent): void => {
@@ -48,20 +62,6 @@ export function startDrag(carousel: HTMLElement, ring: DraggedRing, signal: Abor
   carousel.addEventListener('pointercancel', release, { signal });
   ignoreClickAfterDrag(carousel, signal);
   listenToKeysAndWheel(carousel, ring, signal);
-}
-
-export function ignoreClickAfterDrag(carousel: HTMLElement, signal: AbortSignal): void {
-  carousel.addEventListener(
-    'click',
-    (event) => {
-      if (Object.hasOwn(carousel.dataset, 'dragged') && event.detail > 0) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-      carousel.toggleAttribute('data-dragged', false);
-    },
-    { capture: true, signal },
-  );
 }
 
 function listenToKeysAndWheel(carousel: HTMLElement, ring: DraggedRing, signal: AbortSignal): void {

@@ -19,6 +19,13 @@ test('every desk starts with the button of the whole picture', () => {
   }
 });
 
+test('the things of a desk are in alphabetical order', () => {
+  for (const category of [SchoolLabelCategory.KEYCHAIN, SchoolLabelCategory.STICKER]) {
+    const [, ...things] = labelUses[category].views.map(({ name }) => name);
+    expect(things).toStrictEqual(things.toSorted((one, other) => one.localeCompare(other)));
+  }
+});
+
 test('a desk with sizes has a button for each size', () => {
   const sizeMarks = labelSizes.map(({ mark }) => mark);
   for (const category of [SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]) {

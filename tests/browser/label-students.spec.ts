@@ -191,24 +191,6 @@ function farthestHands(children: ReadonlyArray<Element>, duration: number): Prom
   return promise;
 }
 
-function movingPoses(child: Element): string[] {
-  return child.getAnimations({ subtree: true }).flatMap(({ effect }) => {
-    const target = effect instanceof KeyframeEffect ? effect.target : null;
-    return target instanceof HTMLElement ? [target.dataset.pose ?? ''] : [];
-  });
-}
-
-async function openStudent(page: Page): Promise<void> {
-  await page.setViewportSize(phoneViewport);
-  await page.goto(PAGE_PATH);
-  await page.locator('[data-part="student-checkbox"]').scrollIntoViewIfNeeded();
-}
-
-async function pickStudent(page: Page): Promise<void> {
-  await openStudent(page);
-  await page.getByRole('checkbox', { name: copy.text.studentAdd }).check();
-}
-
 function highestRises(children: ReadonlyArray<Element>, duration: number): Promise<number[]> {
   const start = performance.now();
   const jumps = children.flatMap((child) =>
@@ -232,10 +214,28 @@ function highestRises(children: ReadonlyArray<Element>, duration: number): Promi
   return promise;
 }
 
+function movingPoses(child: Element): string[] {
+  return child.getAnimations({ subtree: true }).flatMap(({ effect }) => {
+    const target = effect instanceof KeyframeEffect ? effect.target : null;
+    return target instanceof HTMLElement ? [target.dataset.pose ?? ''] : [];
+  });
+}
+
+async function openStudent(page: Page): Promise<void> {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(PAGE_PATH);
+  await page.locator('[data-part="student-checkbox"]').scrollIntoViewIfNeeded();
+}
+
 function partOf(child: Locator, pose: string): Locator {
   return child
     .locator(`[data-pose="${pose}"]:not([data-drawing="outline"], [data-drawing="outline"] *)`)
     .last();
+}
+
+async function pickStudent(page: Page): Promise<void> {
+  await openStudent(page);
+  await page.getByRole('checkbox', { name: copy.text.studentAdd }).check();
 }
 
 async function startJump(page: Page, viewport: ViewportSize, path = KIT_PATH): Promise<Locator> {

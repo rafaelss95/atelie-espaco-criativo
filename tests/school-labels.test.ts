@@ -98,13 +98,13 @@ test('every label tells its material and what it is for', async () => {
   const labels = await activeSchoolLabels();
   const materials = labels.map((label) => [label.slug, [label.material, label.materialUse]]);
   expect(Object.fromEntries(materials)).toStrictEqual({
-    'adesivo-de-vinil': ['Vinil lavável, 4x4 cm', 'Ideal para garrafas, vasilhas e copos'],
+    'adesivo-de-vinil': ['Vinil lavável, 4x4 cm', 'Ideal para copos, garrafas e vasilhas'],
     'cartela-avulsa': ['Papel fotográfico ou vinil lavável', 'Escolha o material e o tamanho'],
     'cartela-avulsa-mista': [
       'Papel fotográfico ou vinil lavável',
       'P, M e G juntos na mesma cartela',
     ],
-    chaveiro: ['Quadrado em acrílico, 4x4 cm', 'Ideal para mochilas, estojos e lancheiras'],
+    chaveiro: ['Quadrado em acrílico, 4x4 cm', 'Ideal para estojos, lancheiras e mochilas'],
     'kit-basico': ['Papel fotográfico gloss', 'Ideal para itens não laváveis'],
     'kit-completo': ['Papel fotográfico gloss', 'Ideal para itens não laváveis'],
     'kit-ideal': ['Papel fotográfico gloss', 'Ideal para itens não laváveis'],

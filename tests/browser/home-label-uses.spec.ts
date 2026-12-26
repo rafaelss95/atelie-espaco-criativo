@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
-import { copy, labelUsesNote, labelSizeTitle } from '#source/copy';
+import { copy, labelSizeTitle, labelUsesNote } from '#source/copy';
 import { boxOf, centerOf, cursorAt } from '#tests/browser/helpers/boxes';
 import { isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
 import {
@@ -165,18 +165,18 @@ function lineOf(page: Page, { use }: LabelSize): Locator {
   return page.locator('[data-part="label-size"]').filter({ hasText: use });
 }
 
-async function openMedium(page: Page): Promise<Locator> {
-  await openerOf(page, mediumSize).click();
-  const desk = deskOf(page);
-  await expect(desk).toBeVisible();
-  return desk;
-}
-
 function openerOf(page: Page, size: LabelSize): Locator {
   return lineOf(page, size).getByRole('button', {
     description: titleOf(size),
     name: copy.text.labelUsesLink,
   });
+}
+
+async function openMedium(page: Page): Promise<Locator> {
+  await openerOf(page, mediumSize).click();
+  const desk = deskOf(page);
+  await expect(desk).toBeVisible();
+  return desk;
 }
 
 function titleOf({ mark, measure }: LabelSize): string {

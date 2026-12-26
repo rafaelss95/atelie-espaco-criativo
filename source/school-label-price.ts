@@ -21,10 +21,10 @@ export function hasPricedChoice(options: SchoolLabel['options']): boolean {
   return options.some(({ choices }) => choices.some((choice) => choice.priceInReais != null));
 }
 
-export function schoolLabelOriginalPrice({ originalPriceInReais }: SchoolLabel): string | null {
-  return originalPriceInReais == null ? null : priceText(originalPriceInReais);
-}
-
 export function priceText(value: number): string {
   return currencyAmount(formatReaisDigits(value));
+}
+
+export function schoolLabelOriginalPrice({ originalPriceInReais }: SchoolLabel): string | null {
+  return originalPriceInReais == null ? null : priceText(originalPriceInReais);
 }
