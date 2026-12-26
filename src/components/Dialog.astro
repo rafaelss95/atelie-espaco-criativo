@@ -85,19 +85,23 @@ const titleId = `${route}-title`;
 
   .dialog-note {
     color: var(--color-text-muted);
-    font-size: var(--font-size-14);
+    font-size: clamp(
+      var(--font-size-12),
+      5.5vw - 0.375rem,
+      var(--font-size-14)
+    );
     font-weight: 700;
     line-height: var(--line-height-cozy);
   }
 
   .dialog-note-mouse {
-    @media (--touch-from-22) {
+    @media (hover: none) {
       display: none;
     }
   }
 
   .dialog-note-touch {
-    @media (--beyond-touch-from-22) {
+    @media (hover: hover) {
       display: none;
     }
   }

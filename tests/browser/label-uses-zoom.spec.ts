@@ -2,9 +2,15 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { schoolLabelPlaces } from '#source/desk-labels';
-import { boxOf, centerOf, cursorAt } from '#tests/browser/helpers/boxes';
+import { boxOf, centerOf, cursorAt, widthOf } from '#tests/browser/helpers/boxes';
 import { holdFingers, liftFingers, slideFingers } from '#tests/browser/helpers/fingers';
-import { expectNear, expectNearMarks, KIT_PATH, openDesk } from '#tests/browser/helpers/label-uses';
+import {
+  expectNear,
+  expectNearMarks,
+  KIT_PATH,
+  openDesk,
+  wholeButton,
+} from '#tests/browser/helpers/label-uses';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
@@ -159,6 +165,8 @@ test('a touch on a thing brings it near, and a second touch goes back', async ({
     await clickCenter(page, label);
     await settlePage(page);
     await expectWholeDesk(desk);
+    await page.mouse.move(0, 0);
+    await settlePage(page);
   }
 });
 
@@ -371,15 +379,6 @@ async function openWholeDesk(page: Page): Promise<WholeDesk> {
   const frame = desk.locator('[data-part="label-uses-frame"]');
   const picture = desk.getByRole('img');
   return { desk, frame, picture, whole: await boxOf(picture) };
-}
-
-function wholeButton(desk: Locator): Locator {
-  return desk.getByRole('radio', { name: copy.text.labelUsesWhole });
-}
-
-async function widthOf(part: Locator): Promise<number> {
-  const { width } = await boxOf(part);
-  return width;
 }
 
 type WholeDesk = {

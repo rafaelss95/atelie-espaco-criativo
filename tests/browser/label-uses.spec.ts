@@ -71,6 +71,19 @@ test('the title of the desk says how to enlarge', async ({ page }, information) 
   expect(hint.y + hint.height).toBeLessThan(frame.y);
 });
 
+for (const viewport of [narrowPhoneViewport, { height: 882, width: 344 }, phoneViewport]) {
+  test(`the title of the desk says how to enlarge in one line at ${String(viewport.width)} pixels @touch`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(KIT_PATH);
+    await openDesk(page);
+    const dialog = page.getByRole('dialog', { name: copy.text.labelUsesLink });
+    const hint = dialog.getByText(copy.text.labelUsesTouchHint).filter({ visible: true });
+    expect(await lineCounts(hint)).toStrictEqual([1]);
+  });
+}
+
 test('the desk reads in the order of its sizes', async ({ page }) => {
   await page.goto(KIT_PATH);
   const desk = await openDesk(page);

@@ -1,4 +1,3 @@
-@custom-media --beyond-touch-from-22 (hover: hover), (width < 22.5rem);
 @custom-media --beyond-upright-phone (width > 45rem), (orientation: landscape);
 @custom-media --beyond-upright-tablet (width > 60rem), (orientation: landscape);
 @custom-media --large-screen (width >= 80rem);
@@ -20,6 +19,5 @@
 @custom-media --small-screen (width <= 45rem);
 @custom-media --tall-upright (width <= 25rem) and (height >= 41rem) and (orientation: portrait), (width > 25rem) and (width <= 28rem) and (height >= 44rem) and (orientation: portrait), (width > 28rem) and (width <= 60rem) and (height >= 52rem) and (orientation: portrait);
 @custom-media --tall-wide (height >= 36rem) and (orientation: landscape), (height >= 36rem) and (width > 60rem);
-@custom-media --touch-from-22 (hover: none) and (width >= 22.5rem);
 @custom-media --upright-phone (width <= 45rem) and (orientation: portrait);
 @custom-media --upright-tablet (width <= 60rem) and (orientation: portrait);

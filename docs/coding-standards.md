@@ -58,7 +58,9 @@ On a phone the paper of that label is as wide as the words of the card and stand
 
 The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the place of each joint in the pixels of the drawing. A new drawing of a part needs a new joint there and the same place in the `Capybara` component. The small parts travel inside the page, from `src/assets/capybara/small`. With reduced motion the capybara rests beside a whole name.
 
-A touch on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the enlarged picture too. The button of the whole desk stands beside the sizes, never over the picture. The mouse shows the same magnifier over a thing and over its ball, with a minus sign once the thing is near.
+The whole desk grows under a mouse that moves over it, with no click, and shows what is under the mouse. It goes back when the mouse leaves. A chosen thing or size holds the picture still until it is let go.
+
+A touch or a click on a thing of the desk brings it near, and so do its size and two fingers on a phone. A mouse and two fingers on a trackpad move the picture that a choice enlarged. The button of the whole desk stands beside the sizes, never over the picture. The mouse shows the same magnifier over a thing and over its ball, with a minus sign once the thing is near.
 
 The desks of every item follow one pattern. A button has a name and, below it, one more text. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every desk has as many things as sizes. A low screen shows only the name.
 

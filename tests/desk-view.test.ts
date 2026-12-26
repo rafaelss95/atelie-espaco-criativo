@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import {
   gripOf,
+  hoveredView,
   isAlmostWhole,
   meetsDesk,
   pinchedView,
@@ -36,6 +37,16 @@ test('a thing in the middle stays in the middle', () => {
 test('things as wide as the picture still grow', () => {
   const { zoom } = viewAround([{ bottom: 400, left: 0, right: 400, top: 200 }], size);
   expect(zoom).toBeGreaterThan(1);
+});
+
+test('the mouse goes from one end of the enlarged picture to the other', () => {
+  const start = hoveredView({ left: 0, top: 0 }, size);
+  expect(start.zoom).toBeGreaterThan(1);
+  expect(start.left).toBeCloseTo(0);
+  expect(start.top).toBeCloseTo(0);
+  const end = hoveredView({ left: 1, top: 1 }, size);
+  expect(end.left + size.width * end.zoom).toBeCloseTo(size.width);
+  expect(end.top + size.height * end.zoom).toBeCloseTo(size.shownHeight);
 });
 
 test('two fingers enlarge what is between them', () => {

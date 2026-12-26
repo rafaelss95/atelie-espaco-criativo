@@ -142,7 +142,7 @@ export const copy = {
     labelUsesWhole: 'Tudo',
     labelUsesWholeThings: 'A mesa inteira',
     labelUsesWholeThingsInSizes: 'A mesa inteira,\ncom P, M e G',
-    labelUsesZoomHint: 'Toque em um item para ampliar.',
+    labelUsesZoomHint: 'Passe o mouse na foto para ampliar.',
     mainNavigationAriaLabel: 'Navegação principal',
     menuTooltip: 'Menu',
     observationsLabel: 'Observações',

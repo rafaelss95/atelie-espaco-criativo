@@ -156,6 +156,8 @@ for (const { names, path, places, things } of desks) {
         await settlePage(page);
         await expect(desk).toHaveAttribute('data-zoom', zoom);
       }
+      await page.mouse.move(0, 0);
+      await settlePage(page);
     }
   });
 

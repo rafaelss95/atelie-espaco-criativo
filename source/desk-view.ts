@@ -1,4 +1,5 @@
 const HALF = 0.5;
+const HOVER_ZOOM = 2;
 const LARGEST_THING_ZOOM = 3;
 const LARGEST_ZOOM = 4;
 const ROOM_AROUND = 1.15;
@@ -15,6 +16,17 @@ export function gripOf(points: ReadonlyArray<Point>): Grip {
       ? 0
       : Math.hypot(first.left - second.left, first.top - second.top);
   return { distance, left: middleOf(lefts), top: middleOf(tops) };
+}
+
+export function hoveredView(
+  { left, top }: Point,
+  { height, shownHeight, width }: DeskSize,
+): DeskView {
+  return {
+    left: left * (width - width * HOVER_ZOOM),
+    top: top * (shownHeight - height * HOVER_ZOOM),
+    zoom: HOVER_ZOOM,
+  };
 }
 
 export function isAlmostWhole({ zoom }: DeskView): boolean {

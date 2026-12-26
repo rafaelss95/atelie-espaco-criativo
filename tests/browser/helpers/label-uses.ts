@@ -149,6 +149,10 @@ export async function openDesk(page: Page): Promise<Locator> {
   return desk;
 }
 
+export function wholeButton(desk: Locator): Locator {
+  return desk.getByRole('radio', { name: copy.text.labelUsesWhole });
+}
+
 type DeskOpening = (page: Page) => Promise<Locator>;
 
 type Order = { name: string; schoolClass: string; theme?: string };

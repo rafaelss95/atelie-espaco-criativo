@@ -30,7 +30,8 @@ const { category, hasOrder = false } = Astro.props;
 
     @media (--upright-tablet) {
       --dialog-head-gap: 0;
-      --dialog-head-padding: 0 var(--space-8) 0 var(--space-20);
+      --dialog-head-padding: 0 min(var(--space-8), 100vw - 19.75rem) 0
+        var(--space-20);
       --dialog-padding: var(--space-20) 0;
     }
   }

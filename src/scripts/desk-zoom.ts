@@ -1,10 +1,12 @@
-import type { Box, DeskSize, DeskView, Grip, Hold } from '#source/desk-view';
+import type { Box, DeskSize, DeskView, Grip, Hold, Point } from '#source/desk-view';
 import { DeskDrag } from '#scripts/desk-drag';
+import { startDeskHover } from '#scripts/desk-hover';
 import { startDeskMouse, startDeskWheel } from '#scripts/desk-mouse';
 import { startDeskTouch } from '#scripts/desk-touch';
 import { findPart, findParts } from '#scripts/elements';
 import { startPictureLoading } from '#scripts/picture-loading';
 import {
+  hoveredView,
   isAlmostWhole,
   pinchedView,
   resizedView,
@@ -60,8 +62,20 @@ export class DeskZoom {
     return { grip, view };
   }
 
+  hover(share: Point): void {
+    if (this.isWhole()) {
+      this.#desk.toggleAttribute('data-hovered', true);
+      this.#write(hoveredView(share, this.#deskSize()));
+    }
+  }
+
   isWhole(): boolean {
     return this.#view.zoom === 1;
+  }
+
+  leave(): void {
+    this.#desk.toggleAttribute('data-hovered', false);
+    this.#write(this.#view);
   }
 
   move(hold: Hold, grip: Grip): void {
@@ -150,9 +164,8 @@ export class DeskZoom {
   #place(view: DeskView): void {
     this.#view = view;
     this.#width = this.#scene.offsetWidth;
-    const { style } = this.#desk;
-    style.setProperty('--desk-place', `${String(view.left)}px ${String(view.top)}px`);
-    style.setProperty('--desk-zoom', String(view.zoom));
+    this.#desk.toggleAttribute('data-hovered', false);
+    this.#write(view);
   }
 
   #show(zoom: string, mark: string, things: ReadonlyArray<SVGRectElement>): void {
@@ -165,6 +178,12 @@ export class DeskZoom {
   #viewOf(things: ReadonlyArray<SVGRectElement>): DeskView {
     const boxes = things.map((thing) => this.#boxOf(thing));
     return viewAround(boxes, this.#deskSize());
+  }
+
+  #write({ left, top, zoom }: DeskView): void {
+    const { style } = this.#desk;
+    style.setProperty('--desk-place', `${String(left)}px ${String(top)}px`);
+    style.setProperty('--desk-zoom', String(zoom));
   }
 }
 
@@ -203,6 +222,7 @@ export function startDeskZoom(
     observer.unobserve(frame);
   });
   startPictureLoading(frame, picture, signal);
+  startDeskHover(frame, zoom, signal);
   const drag = new DeskDrag(zoom);
   startDeskMouse(frame, drag, signal);
   startDeskTouch({ frame, stage: desk.closest('dialog') ?? desk }, drag, signal);
