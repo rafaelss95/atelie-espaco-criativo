@@ -1,7 +1,7 @@
 import { numberFrom } from '@rafaelss95/toolkit/parsed-number';
 import type { Spot } from '#scripts/capybara-figure';
 import { drawing } from '#scripts/capybara-figure';
-import { nameSheet } from '#source/written-names';
+import { nameSheet } from '#source/written-name';
 
 const dash = { gap: 20 } as const;
 const edge = { past: 0.1 } as const;
@@ -29,7 +29,7 @@ export class NameLine {
   }
 
   clear(): void {
-    this.show();
+    this.#show();
     this.#root.style.removeProperty('clip-path');
     for (const { path } of this.letters.flat()) {
       path.style.setProperty('visibility', 'hidden');
@@ -54,14 +54,11 @@ export class NameLine {
   }
 
   settle(): void {
+    this.#show();
     this.#root.style.removeProperty('clip-path');
     for (const { path } of this.letters.flat()) {
       path.removeAttribute('style');
     }
-  }
-
-  show(): void {
-    this.#root.toggleAttribute('data-written', true);
   }
 
   spotAt(across: number, down: number): Spot {
@@ -85,6 +82,10 @@ export class NameLine {
       corner: { across: (across - start.across) * scale, down: (down - start.down) * scale },
       unit: (this.#root.offsetWidth * scale) / this.width,
     };
+  }
+
+  #show(): void {
+    this.#root.toggleAttribute('data-written', true);
   }
 }
 
