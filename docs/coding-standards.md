@@ -62,6 +62,12 @@ The desk keeps one height with any order and never scrolls, with one text at a t
 
 A dialog with a picture keeps its place while the picture loads. `PictureLoading` writes on a label until then.
 
+Every dialog has an address. Opening it adds a word of its own to the address of the page, as in `?foto=ampliada` and `?onde-usar=medias`, and closing it takes that part away. `OverlayRoute` holds the words, and the `Overlay` component asks for one, so a new dialog names its own. What the visitor types never enters the address.
+
+The back button closes a dialog and stays on the page. Opening adds a step to the history, and every other way to close takes the step back. Another size inside the dialog changes the address without a step. A dialog that opens from a link gets its step at the first touch, because a browser skips a step that no person asked for.
+
+`HISTORY_STEP_SCRIPT` runs before the router of Astro and asks the page first about each step. Without it the router loads the page again when a dialog closes, and the order loses what the visitor typed.
+
 The photo of an item has the same drawing on its page and on its card, where it is small and has no words. The page brings the drawing behind the photo, so it shows before the scripts arrive and a ready photo covers it. It waits a moment to appear, so a photo that is already on the phone never blinks. Off the screen it rests.
 
 Each label size of the home page has a magnifier beside its measure, and a touch anywhere on its line, or on its label in the pile, opens the same desk as the page of a kit. The desk opens near the things of that size, with its button chosen, and the other sizes and the whole desk are one touch away. The home page has no order, so the labels show the words of the empty fields and no text asks for a name. The picture of the desk loads only after the touch.

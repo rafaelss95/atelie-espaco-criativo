@@ -12,6 +12,7 @@ export const labelSizes = [
     picture: smallPicture,
     things: copy.text.labelSizeSmallThings,
     use: copy.text.labelSizeSmallUse,
+    view: 'pequenas',
   },
   {
     cardUse: copy.text.labelSizeMediumCardUse,
@@ -21,6 +22,7 @@ export const labelSizes = [
     picture: mediumPicture,
     things: copy.text.labelSizeMediumThings,
     use: copy.text.labelSizeMediumUse,
+    view: 'medias',
   },
   {
     cardUse: copy.text.labelSizeLargeCardUse,
@@ -30,6 +32,7 @@ export const labelSizes = [
     picture: largePicture,
     things: copy.text.labelSizeLargeThings,
     use: copy.text.labelSizeLargeUse,
+    view: 'grandes',
   },
 ] as const;
 

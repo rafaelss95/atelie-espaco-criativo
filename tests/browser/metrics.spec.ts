@@ -112,12 +112,17 @@ test('a refusal keeps the recorder off on the next pages', async ({ page }) => {
 });
 
 test('a page opened from a link counts once more', async ({ page }) => {
-  const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
-  await page.goto(KIT_PATH);
-  await expect.poll(() => recordedPageCount(visit)).toBe(1);
-  await page.locator('[data-part="back-link"]').click();
-  await expect(page.locator('[data-part="start"]')).toBeVisible();
-  await expect.poll(() => recordedPageCount(visit)).toBe(OPENED_PAGE_COUNT);
+  const visit = await openRecordedKit(page);
+  await expectHomeCountedNext(page, visit);
+});
+
+test('a dialog with its own address is not another page', async ({ page }) => {
+  const visit = await openRecordedKit(page);
+  await page.getByRole('button', { name: copy.text.labelUsesLink }).click();
+  await expect(page).toHaveURL(`${KIT_PATH}?onde-usar=tudo`);
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(KIT_PATH);
+  await expectHomeCountedNext(page, visit);
 });
 
 test('nothing records the visit before the visitor accepts', async ({ page }) => {
@@ -297,6 +302,12 @@ async function expectHeardAnswer(page: Page, choice: CookieChoice): Promise<void
   await expect(page.locator('html')).toHaveAttribute('data-heard-answer', choice);
 }
 
+async function expectHomeCountedNext(page: Page, visit: MetricsVisit): Promise<void> {
+  await page.locator('[data-part="back-link"]').click();
+  await expect(page.locator('[data-part="start"]')).toBeVisible();
+  await expect.poll(() => recordedPageCount(visit)).toBe(OPENED_PAGE_COUNT);
+}
+
 async function footerLines(page: Page): Promise<FooterLines> {
   await watchMetrics(page, CookieChoice.REFUSED);
   await page.goto('/');
@@ -324,6 +335,13 @@ async function openKitOnPhone(
   await expect(bar).toBeInViewport({ ratio: 1 });
   await settlePage(page);
   return { bar, notice: noticeOf(page) };
+}
+
+async function openRecordedKit(page: Page): Promise<MetricsVisit> {
+  const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
+  await page.goto(KIT_PATH);
+  await expect.poll(() => recordedPageCount(visit)).toBe(1);
+  return visit;
 }
 
 function recordedPageCount(visit: MetricsVisit): number {

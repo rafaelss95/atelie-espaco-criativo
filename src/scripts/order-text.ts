@@ -14,6 +14,7 @@ import {
   schoolLabelQuantity,
   schoolLabelTheme,
 } from '#source/copy';
+import { pageHref } from '#source/overlay-address';
 import { whatsappMeHref, whatsappSiteOrderHref } from '#source/whatsapp-href';
 
 export function startOrderLinks({ signal }: Page): void {
@@ -52,7 +53,7 @@ function labelOrderHref(detail: HTMLElement): string {
   ];
   const lines = details.flatMap(([line, value]) => (value.length === 0 ? [] : [line(value)]));
   return whatsappMeHref(
-    [labelOrderGreeting(label), ...lines, '', labelOrderLink(location.href)].join('\n'),
+    [labelOrderGreeting(label), ...lines, '', labelOrderLink(pageHref(location.href))].join('\n'),
   );
 }
 

@@ -17,12 +17,13 @@ const marks = labelDeskMarks(views);
   data-part="label-desk-sizes"
   role="group"
 >
-  {views.map(({ mark, name, things }) => (
+  {views.map(({ mark, name, things, view }) => (
     <button
       aria-pressed={mark.length === 0 ? 'true' : 'false'}
       class="label-desk-sizes-button"
       data-mark={mark}
       data-part="label-desk-size"
+      data-view={view}
       type="button"
     >
       <span class="label-desk-sizes-mark">

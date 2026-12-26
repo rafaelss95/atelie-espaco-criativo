@@ -2,7 +2,7 @@
 import ZoomIcon from '#components/ZoomIcon.astro';
 import { copy, labelSizeTitle } from '#source/copy';
 import type { LabelSize } from '#source/label-sizes';
-import { LABEL_USES_OVERLAY_ID } from '#source/overlay';
+import { OverlayRoute } from '#source/overlay';
 
 type Props = { size: LabelSize };
 
@@ -14,10 +14,10 @@ const { size } = Astro.props;
     aria-haspopup="dialog"
     aria-label={copy.text.labelUsesLink}
     class="enlarge-label-size"
-    data-mark={size.mark}
-    data-overlay={LABEL_USES_OVERLAY_ID}
+    data-overlay={OverlayRoute.LABEL_USES}
     data-part="overlay-open"
     data-tooltip={copy.text.labelUsesLink}
+    data-view={size.view}
     type="button"
   >
     <span class="enlarge-label-size-mark">

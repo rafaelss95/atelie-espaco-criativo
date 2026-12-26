@@ -5,6 +5,7 @@ import schoolPicture from '#assets/label-desk.webp';
 import { copy } from '#source/copy';
 import { keychainPlaces, schoolLabelPlaces, stickerPlaces } from '#source/desk-labels';
 import { labelSizes } from '#source/label-sizes';
+import { WHOLE_DESK_VIEW } from '#source/overlay';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
 const keychainDesk: LabelDesk = {
@@ -12,16 +13,23 @@ const keychainDesk: LabelDesk = {
   picture: keychainPicture,
   pictureAlt: copy.text.labelDeskKeychainPicture,
   views: [
-    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThings },
+    {
+      mark: '',
+      name: copy.text.labelDeskWhole,
+      things: copy.text.labelDeskWholeThings,
+      view: WHOLE_DESK_VIEW,
+    },
     {
       mark: 'backpack',
       name: copy.text.labelDeskBackpacks,
       things: copy.text.labelDeskBackpacksPlace,
+      view: 'mochilas',
     },
     {
       mark: 'pencil-case',
       name: copy.text.labelDeskPencilCases,
       things: copy.text.labelDeskPencilCasesPlace,
+      view: 'estojos',
     },
     {
       mark: 'lunch-bag',
@@ -35,8 +43,13 @@ const schoolDesk: LabelDesk = {
   picture: schoolPicture,
   pictureAlt: copy.text.labelDeskPicture,
   views: [
-    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThingsInSizes },
-    ...labelSizes.map(({ mark, measure, things }) => ({ mark, name: measure, things })),
+    {
+      mark: '',
+      name: copy.text.labelDeskWhole,
+      things: copy.text.labelDeskWholeThingsInSizes,
+      view: WHOLE_DESK_VIEW,
+    },
+    ...labelSizes.map(({ mark, measure, things, view }) => ({ mark, name: measure, things, view })),
   ],
 };
 const stickerDesk: LabelDesk = {
@@ -44,12 +57,23 @@ const stickerDesk: LabelDesk = {
   picture: stickerPicture,
   pictureAlt: copy.text.labelDeskStickerPicture,
   views: [
-    { mark: '', name: copy.text.labelDeskWhole, things: copy.text.labelDeskWholeThings },
-    { mark: 'bottle', name: copy.text.labelDeskBottles, things: copy.text.labelDeskBottlesPlace },
+    {
+      mark: '',
+      name: copy.text.labelDeskWhole,
+      things: copy.text.labelDeskWholeThings,
+      view: WHOLE_DESK_VIEW,
+    },
+    {
+      mark: 'bottle',
+      name: copy.text.labelDeskBottles,
+      things: copy.text.labelDeskBottlesPlace,
+      view: 'garrafas',
+    },
     {
       mark: 'container',
       name: copy.text.labelDeskContainers,
       things: copy.text.labelDeskContainersPlace,
+      view: 'vasilhas',
     },
     { mark: 'cup', name: copy.text.labelDeskCups, things: copy.text.labelDeskCupsPlace },
   ],
@@ -83,4 +107,4 @@ export type LabelDesk = {
   views: ReadonlyArray<LabelDeskView>;
 };
 
-export type LabelDeskView = { mark: string; name: string; things: string };
+export type LabelDeskView = { mark: string; name: string; things: string; view: string };

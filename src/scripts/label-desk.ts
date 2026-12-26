@@ -3,8 +3,9 @@ import { startDeskZoom } from '#scripts/desk-zoom';
 import { fieldValue, findPart, findParts } from '#scripts/elements';
 import { labelText, writeNames, writeWithFonts } from '#scripts/label-names';
 import { orderWords } from '#scripts/order-words';
+import { currentOverlay, nameOverlayView } from '#scripts/overlay-history';
 import { labelDeskNote } from '#source/copy';
-import { LABEL_USES_OVERLAY_ID } from '#source/overlay';
+import { OVERLAY_OPENING_EVENT } from '#source/overlay';
 
 const REPEATED_SPACE_PATTERN = /\s+/gu;
 
@@ -16,18 +17,18 @@ export function startLabelDesk({ signal }: Page): void {
   const write = (): void => {
     writeOrder(desk);
   };
-  const zoom = startDeskZoom(desk, signal);
-  const openers = findParts('overlay-open', HTMLButtonElement).filter(
-    ({ dataset }) => dataset.overlay === LABEL_USES_OVERLAY_ID,
-  );
-  for (const opener of openers) {
-    const open = (): void => {
-      zoom?.open(opener.dataset.mark ?? '');
-      write();
-      writeWithFonts(write).catch(reportError);
-    };
-    opener.addEventListener('click', open, { signal });
-  }
+  const views = findParts('label-desk-size', HTMLButtonElement, desk).map(({ dataset }) => dataset);
+  const nameMark = (mark: string): void => {
+    nameOverlayView(views.find((view) => view.mark === mark)?.view ?? '');
+  };
+  const zoom = startDeskZoom(desk, nameMark, signal);
+  const open = (): void => {
+    const address = currentOverlay();
+    zoom?.open(views.find(({ view }) => view === address?.view)?.mark ?? '');
+    write();
+    writeWithFonts(write).catch(reportError);
+  };
+  desk.closest('dialog')?.addEventListener(OVERLAY_OPENING_EVENT, open, { signal });
 }
 
 function writeNote(desk: HTMLElement, isNamed: boolean): void {

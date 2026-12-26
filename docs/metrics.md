@@ -44,6 +44,8 @@ The recorder holds a recording until the visitor does something after it starts.
 
 The clicks carry the part of the page they came from, which is the `data-part` around the link, and the label of the page. A click means that WhatsApp was called, not that an order was made. PostHog also counts the pages and the clicks by itself.
 
+A dialog has its own address, and it is not another page. PostHog counts a page only when the path changes. Web Analytics watches the history too and keeps nothing after the question mark, so an opened dialog may count as one more view of the same page there.
+
 ## Details of the child
 
 The name, the class, the theme, and the notes of an order never reach a metric. The WhatsApp links carry them in their address, so the site keeps them out.
