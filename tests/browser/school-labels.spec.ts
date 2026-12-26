@@ -214,9 +214,10 @@ test('a label opens the desk without leaving the page @safari', async ({ page })
   await expect(dialog).toBeHidden();
   await opener.click();
   await expect(dialog).toContainText('6x8 cm');
-  await expect(page).toHaveURL(KIT_PATH);
+  await expect(page).toHaveURL(`${KIT_PATH}?onde-usar=tudo`);
   await dialog.getByRole('button', { name: copy.text.closeButton }).click();
   await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(KIT_PATH);
   await expect(opener).toBeFocused();
 });
 
