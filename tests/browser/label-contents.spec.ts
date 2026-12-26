@@ -281,7 +281,7 @@ for (const viewport of [
   phoneViewport,
   narrowPhoneViewport,
 ]) {
-  test(`the thumbnails stand right below the picture of every item at ${String(viewport.width)} pixels @no-tablet`, async ({
+  test(`the thumbnails stand right below the picture and its line on every item at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -289,11 +289,13 @@ for (const viewport of [
       await page.goto(`/catalogo/${slug}`);
       const picture = await boxOf(page.locator('[data-part="label-photos"]'));
       const thumbnails = page.locator('[data-part="gallery-thumbnails"]');
+      const line = await boxOf(page.locator('[data-part="gallery-hint"]'));
       const row = await boxOf(thumbnails);
       const first = await boxOf(thumbnails.getByRole('button').first());
       const last = await boxOf(thumbnails.getByRole('button').last());
       const middle = (first.x + last.x + last.width) / PAIR;
-      expect(row.y, slug).toBeCloseTo(picture.y + picture.height, 0);
+      expect(line.y, slug).toBeCloseTo(picture.y + picture.height, 0);
+      expect(row.y, slug).toBeCloseTo(line.y + line.height, 0);
       expect(middle, slug).toBeCloseTo(centerOf(picture).left, 0);
       expect(centerOf(first).top, slug).toBeCloseTo(centerOf(row).top, 0);
       expect(await horizontalOverflow(page), slug).toBeLessThanOrEqual(0);
