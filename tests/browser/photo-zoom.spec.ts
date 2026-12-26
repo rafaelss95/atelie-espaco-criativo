@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
 import {
   choicesOf,
   expectPhoto,
@@ -18,6 +19,7 @@ const KIT_PATH = '/catalogo/kit-basico';
 const LARGE_SIZES_PATTERN = /^\d+px$/u;
 const PLACE_TOLERANCE_IN_PIXELS = 1;
 const ZOOM = 2;
+const order = { name: 'Ana', schoolClass: '2º B' };
 const places = [
   { left: 0.3, top: 0.2 },
   { left: 0.6, top: 0.5 },
@@ -42,29 +44,27 @@ test('the enlarged photo grows around the mouse too @mouse', async ({ page }) =>
   await expectZoom(page, await openPhoto(page));
 });
 
-test('the photo with the words of the order gets as sharp as the first one while it grows @mouse', async ({
-  page,
-}) => {
+test('the photo with the words of the order gets sharp when it grows @mouse', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = pageGallery(page);
-  const pictures = ['school-label-picture', 'blank-label-picture'].map((part) =>
-    shownSlide(gallery).locator(`[data-part="${part}"]`),
-  );
-  for (const picture of pictures) {
-    await expect(picture).not.toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
-    await shownSlide(gallery).hover();
-    await expect(picture).toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
-    await page.mouse.move(0, 0);
-    await fillOrder(page, { name: 'Ana', schoolClass: '2º B' });
-    await expectLetteredPicture(gallery, { name: 'Ana', schoolClass: '2º B' });
-  }
+  await fillOrder(page, order);
+  await expectLetteredPicture(gallery, order);
+  await expect(blankPhotoOf(gallery)).not.toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
+  await shownSlide(gallery).hover();
+  await expect(blankPhotoOf(gallery)).toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
+});
+
+test('words written under a still mouse come on a sharp photo @mouse', async ({ page }) => {
+  const gallery = await openGrownPhoto(page);
+  expect(await isPictureDrawn(blankPhotoOf(gallery))).toBe(false);
+  await page.locator('[name="person-name"]').focus();
+  await page.keyboard.type('Ana');
+  await expectLetteredPicture(gallery, { name: 'Ana', schoolClass: 'Turma' });
+  await expect(blankPhotoOf(gallery)).toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
 });
 
 test('a click on the photo that grew opens it enlarged @mouse', async ({ page }) => {
-  await page.goto(KIT_PATH);
-  const gallery = pageGallery(page);
-  await shownSlide(gallery).hover();
-  await expect.poll(() => zoomOf(gallery)).toBe(ZOOM);
+  await openGrownPhoto(page);
   await page.mouse.down();
   await page.mouse.up();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -135,6 +135,10 @@ test('a line below the photo tells what a finger does @touch', async ({ page }) 
   await expect(hint.getByText(copy.text.labelPhotoHintClick)).toBeHidden();
 });
 
+function blankPhotoOf(gallery: Locator): Locator {
+  return shownSlide(gallery).locator('[data-part="blank-label-picture"]');
+}
+
 async function expectZoom(page: Page, gallery: Locator): Promise<void> {
   const frame = await boxOf(gallery.locator('[data-part="gallery-frame"]'));
   const photo = shownSlide(gallery).locator('[data-part="gallery-zoom"]');
@@ -151,6 +155,14 @@ async function expectZoom(page: Page, gallery: Locator): Promise<void> {
   }
   await page.mouse.move(0, 0);
   await expect.poll(() => zoomOf(gallery)).toBe(1);
+}
+
+async function openGrownPhoto(page: Page): Promise<Locator> {
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  await shownSlide(gallery).hover();
+  await expect.poll(() => zoomOf(gallery)).toBe(ZOOM);
+  return gallery;
 }
 
 function zoomOf(gallery: Locator): Promise<number> {

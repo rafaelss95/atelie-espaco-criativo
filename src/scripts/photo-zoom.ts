@@ -5,12 +5,14 @@ const PHOTO_ZOOM = 2;
 const REST_TOLERANCE_IN_PIXELS = 1;
 
 async function bringLargePhoto(picture: HTMLPictureElement, sizes: string): Promise<void> {
-  const copy = document.importNode(picture, true);
-  const image = copy.querySelector('img');
-  setSizes(copy, sizes);
-  if (image != null) {
-    image.loading = 'eager';
-    await image.decode();
+  if (isDrawn(picture)) {
+    const copy = document.importNode(picture, true);
+    const image = copy.querySelector('img');
+    setSizes(copy, sizes);
+    if (image != null) {
+      image.loading = 'eager';
+      await image.decode();
+    }
   }
   setSizes(picture, sizes);
 }
@@ -41,6 +43,11 @@ export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal)
   track.addEventListener('wheel', leave, { passive: true, signal });
 }
 
+function isDrawn(picture: HTMLPictureElement): boolean {
+  const image = picture.querySelector('img');
+  return image != null && image.naturalWidth > 0;
+}
+
 function largeSizes(image: HTMLImageElement): string {
   const { clientHeight, clientWidth, naturalHeight, naturalWidth } = image;
   const drawnWidth = Math.max(clientWidth, (clientHeight * naturalWidth) / naturalHeight);
@@ -61,22 +68,16 @@ function setSizes(picture: HTMLPictureElement, sizes: string): void {
 }
 
 function sharpen(slide: HTMLElement): void {
-  const picture = shownPicture(slide);
-  const image = picture?.querySelector('img');
-  if (picture == null || image == null || Object.hasOwn(picture.dataset, 'sharp')) {
+  const pictures = [...slide.querySelectorAll('picture')];
+  const image = pictures.find((picture) => isDrawn(picture))?.querySelector('img');
+  if (image == null || Object.hasOwn(slide.dataset, 'sharp')) {
     return;
   }
-  picture.toggleAttribute('data-sharp', true);
-  bringLargePhoto(picture, largeSizes(image)).catch(() => {
-    picture.toggleAttribute('data-sharp', false);
+  const sizes = largeSizes(image);
+  slide.toggleAttribute('data-sharp', true);
+  Promise.all(pictures.map((picture) => bringLargePhoto(picture, sizes))).catch(() => {
+    slide.toggleAttribute('data-sharp', false);
   });
-}
-
-function shownPicture(slide: HTMLElement): HTMLPictureElement | null {
-  return (
-    slide.querySelector<HTMLPictureElement>('[data-part="lettered-picture"][data-shown] picture') ??
-    slide.querySelector('picture')
-  );
 }
 
 type ZoomParts = { frame: HTMLElement; track: HTMLElement };
