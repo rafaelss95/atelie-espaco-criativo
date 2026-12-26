@@ -6,7 +6,7 @@ import { isWrittenOnLabels } from '#scripts/order-words';
 import { startPhotoZoom } from '#scripts/photo-zoom';
 import { DIALOG_OPENING_EVENT } from '#source/dialog';
 
-const PHOTO_BESIDE_FIELDS_QUERY = '(width >= 80rem)';
+const CHOSEN_SIZE_SELECTOR = 'input[data-mark]:checked';
 const stepByKey = new Map([
   ['ArrowLeft', -1],
   ['ArrowRight', 1],
@@ -78,10 +78,15 @@ function startGallery(
 function startNamePhoto(gallery: LabelGallery, signal: AbortSignal): void {
   const form = findPart('label-form', HTMLFormElement);
   const pass = ({ target }: Event): void => {
-    const isBeside = matchMedia(PHOTO_BESIDE_FIELDS_QUERY).matches;
-    if (isBeside && isWrittenOnLabels(target) && gallery.view.length === 0) {
-      form?.removeEventListener('input', pass);
+    if (!isWrittenOnLabels(target) || gallery.view.length > 0) {
+      return;
+    }
+    form?.removeEventListener('input', pass);
+    const mark = form?.querySelector<HTMLInputElement>(CHOSEN_SIZE_SELECTOR)?.dataset.mark;
+    if (mark == null) {
       gallery.step(1);
+    } else {
+      gallery.showMark(mark);
     }
   };
   form?.addEventListener('input', pass, { signal });

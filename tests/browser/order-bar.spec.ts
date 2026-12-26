@@ -7,7 +7,11 @@ import { holdScripts } from '#tests/browser/helpers/hold-files';
 import { settle } from '#tests/browser/helpers/motion';
 import { movedParts, watchMoves } from '#tests/browser/helpers/moves';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
-import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
+import {
+  desktopViewport,
+  largePhoneViewport,
+  phoneViewport,
+} from '#tests/browser/helpers/viewports';
 
 const BAR_PART = 'order-bar';
 const CENTER_TOLERANCE_IN_PIXELS = 1;
@@ -114,7 +118,7 @@ test('the bar orders on WhatsApp what the shopper chose @no-tablet', async ({ pa
   await page.setViewportSize(phoneViewport);
   await page.goto(SHEET_PATH);
   await page.getByRole('radio', { name: 'Vinil lavável' }).check();
-  await page.getByRole('textbox', { name: copy.text.schoolLabelThemeLabel }).fill(THEME_NAME);
+  await themeOf(page).fill(THEME_NAME);
   const order = page.locator('[data-part="label-order-link"]');
   await expect(order).toHaveAttribute('href', new RegExp(THEME_NAME, 'u'));
   const href = await order.getAttribute('href');
@@ -139,12 +143,37 @@ test('the bar leaves the screen to the shopper who writes @safari @no-tablet', a
   await page.setViewportSize(phoneViewport);
   await page.goto(KIT_PATH);
   await expect(barOf(page)).toBeInViewport({ ratio: 1 });
-  const theme = page.getByRole('textbox', { name: copy.text.schoolLabelThemeLabel });
+  const theme = themeOf(page);
   await theme.fill(THEME_NAME);
   await expect(barOf(page)).toBeHidden();
   await theme.press('Tab');
   await expect(barOf(page)).toBeHidden();
   await page.getByRole('textbox', { name: copy.text.observationsLabel }).blur();
+  await expect(barOf(page)).toBeInViewport({ ratio: 1 });
+});
+
+for (const place of ['[data-part="option-heading"]', '[name="label-material"]']) {
+  test(`the bar waits for the end of a press on ${place} that ends the writing @safari @no-tablet`, async ({
+    page,
+  }) => {
+    await pointAfterWriting(page, place);
+    await page.mouse.down();
+    await expect(themeOf(page)).not.toBeFocused();
+    await expect(barOf(page)).toBeHidden();
+    await page.setViewportSize(largePhoneViewport);
+    await expect(barOf(page)).toHaveCSS('width', `${String(largePhoneViewport.width)}px`);
+    await expect(barOf(page)).toBeHidden();
+    await page.mouse.up();
+    await expect(barOf(page)).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test('the bar comes back when a press that ends the writing opens a menu @no-tablet', async ({
+  page,
+}) => {
+  await pointAfterWriting(page, '[data-part="option-heading"]');
+  await page.mouse.down({ button: 'right' });
+  await expect(themeOf(page)).not.toBeFocused();
   await expect(barOf(page)).toBeInViewport({ ratio: 1 });
 });
 
@@ -194,4 +223,19 @@ async function endOf(locator: Locator): Promise<number> {
 
 function labelOf(bar: Locator): Locator {
   return bar.getByText(copy.text.orderLabel);
+}
+
+async function pointAfterWriting(page: Page, place: string): Promise<void> {
+  await page.setViewportSize(phoneViewport);
+  await page.goto(SHEET_PATH);
+  await themeOf(page).fill(THEME_NAME);
+  await expect(barOf(page)).toBeHidden();
+  const pressed = page.locator(place).last();
+  await pressed.scrollIntoViewIfNeeded();
+  const { left, top } = centerOf(await boxOf(pressed));
+  await page.mouse.move(left, top);
+}
+
+function themeOf(page: Page): Locator {
+  return page.getByRole('textbox', { name: copy.text.schoolLabelThemeLabel });
 }

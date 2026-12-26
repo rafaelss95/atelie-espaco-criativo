@@ -66,7 +66,7 @@ A touch on a photo of the page opens it larger, in a dialog that passes the same
 
 A corner of the photo on the page tells its number, on every screen. A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the chosen photo comes back when the mouse leaves. Only a click chooses. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
 
-On a wide screen, where the fields stand beside the photo, the first letter of the name or of the class passes the photo of the item to the desk, which shows the words. It happens once, and a photo that the visitor chose stays. On a narrower screen the photo is out of sight, so it stays too.
+The photo of an item has names of its own, so the first letter of the name or of the class passes it to a photo that shows the words, on every screen. An item with a choice of size brings the photo of the chosen size, and any other item brings the desk. It happens once, and a photo that the visitor chose stays.
 
 The photos of every item follow one pattern. The text of a photo has a name and what it shows. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every item has as many things as sizes.
 
@@ -133,6 +133,8 @@ On a wide screen the page of every item shows its picture and its whole order wi
 Nothing at the foot of a phone moves while a page opens. The order bar comes with the page, already in its place, and the scripts only take it away. The notice of the cookies opens right above it.
 
 On a wide screen the card below the name has the picture, the fields, and the choices side by side. The fields stand beside the picture, because the photos show the name. The extra stands right above the total, because it changes the price. The total and the order button run below the fields and the choices, and the total is the only place with the price.
+
+When a press ends the writing in a field, the order bar of a phone comes back after that press, so it never takes a tap meant for what is below it.
 
 Every item has the same top. Its material stands on the right of its name, with its use on the line below. A tablet and a small laptop have the price there, so the material goes below the name. An item with a choice of material names every material there. Below the picture stand only its line and the thumbnails. A narrower screen adds the gift there. The notice of the sheets stands below the fields, except on a small laptop, where it stands below the thumbnails.
 
