@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import {
   choicesOf,
@@ -7,6 +8,7 @@ import {
   galleryItems,
   openPhoto,
   pageGallery,
+  photoButton,
   shownSlide,
 } from '#tests/browser/helpers/label-gallery';
 
@@ -76,6 +78,24 @@ test('a finger does not make the photo of the page grow @touch', async ({ page }
   await page.goto(`${KIT_PATH}?foto`);
   await shownSlide(page.getByRole('dialog')).tap();
   expect(await zoomOf(page.getByRole('dialog'))).toBe(1);
+});
+
+test('a line below the photo tells what the mouse does, and no tooltip does @mouse', async ({
+  page,
+}) => {
+  await page.goto(KIT_PATH);
+  const hint = page.locator('[data-part="gallery-hint"]');
+  await expect(hint.getByText(copy.text.labelPhotoHintMouse)).toBeVisible();
+  await expect(hint.getByText(copy.text.labelPhotoHintClick)).toBeVisible();
+  await expect(hint.getByText(copy.text.labelPhotoHintTouch)).toBeHidden();
+  await expect(photoButton(pageGallery(page))).not.toHaveAttribute('data-tooltip');
+});
+
+test('a line below the photo tells what a finger does @touch', async ({ page }) => {
+  await page.goto(KIT_PATH);
+  const hint = page.locator('[data-part="gallery-hint"]');
+  await expect(hint.getByText(copy.text.labelPhotoHintTouch)).toBeVisible();
+  await expect(hint.getByText(copy.text.labelPhotoHintClick)).toBeHidden();
 });
 
 async function expectZoom(page: Page, gallery: Locator): Promise<void> {

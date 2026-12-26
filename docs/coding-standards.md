@@ -60,7 +60,7 @@ The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the pl
 
 Every photo of a use has wood to spare around its things, because its frame changes shape with the screen. The styles of `LabelUsePhoto` hold how much of the picture the things take, and the frame cuts only the wood. A new picture brings its own shares.
 
-A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A size chosen in the order brings the photo of that size to the page.
+A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below the photo says so, with other words for a finger, and the photo has no tooltip. A size chosen in the order brings the photo of that size to the page.
 
 The photos of every item follow one pattern. The text of a photo has a name and what it shows. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every item has as many things as sizes.
 

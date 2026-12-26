@@ -2,6 +2,7 @@
 import BackLink from '#components/BackLink.astro';
 import IncludedGifts from '#components/IncludedGifts.astro';
 import LabelGallery from '#components/LabelGallery.astro';
+import LabelGalleryHint from '#components/LabelGalleryHint.astro';
 import LabelGalleryThumbnails from '#components/LabelGalleryThumbnails.astro';
 import OrderBar from '#components/OrderBar.astro';
 import SchoolLabelForm from '#components/SchoolLabelForm.astro';
@@ -48,6 +49,7 @@ const photos = itemPhotos(label.category);
             place={LabelGalleryPlace.PAGE}
           />
         </div>
+        <LabelGalleryHint />
         <LabelGalleryThumbnails label={label} photos={photos} />
       </div>
       {isKit && (

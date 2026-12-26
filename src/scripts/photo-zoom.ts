@@ -18,7 +18,11 @@ export function startPhotoZoom(track: HTMLElement, signal: AbortSignal): void {
   const leave = (): void => {
     track.style.removeProperty('--photo-zoom');
   };
-  const follow = ({ clientX, clientY, pointerType }: PointerEvent): void => {
+  const follow = (event: PointerEvent): void => {
+    const { clientX, clientY, movementX, movementY, pointerType } = event;
+    if (movementX === 0 && movementY === 0) {
+      return;
+    }
     const slide = restingSlide(track);
     if (pointerType !== 'mouse' || slide == null || Object.hasOwn(slide.dataset, 'loading')) {
       leave();
