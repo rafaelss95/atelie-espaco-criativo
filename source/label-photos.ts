@@ -9,6 +9,7 @@ export function itemPhotos({
   category,
   material,
   name,
+  pictureName,
 }: PhotographedItem): ReadonlyArray<LabelPhoto> {
   const itemPhoto = {
     mark: '',
@@ -18,12 +19,15 @@ export function itemPhotos({
     use: null,
     view: '',
   };
-  const [desk, ...uses] = usePhotos(category);
+  const [desk, ...uses] = usePhotos(category, pictureName);
   return desk == null ? [itemPhoto] : [itemPhoto, { ...desk, view: DESK_VIEW }, ...uses];
 }
 
-export function usePhotos(category: SchoolLabelCategory): ReadonlyArray<LabelPhoto> {
-  return labelUses(category).map((use) => {
+export function usePhotos(
+  category: SchoolLabelCategory,
+  pictureName?: string,
+): ReadonlyArray<LabelPhoto> {
+  return labelUses(category, pictureName).map((use) => {
     const { mark, name, things, title, view } = use;
     return { mark, name, things, title, use, view };
   });
@@ -38,4 +42,9 @@ export type LabelPhoto = {
   view: string;
 };
 
-type PhotographedItem = { category: SchoolLabelCategory; material: string; name: string };
+type PhotographedItem = {
+  category: SchoolLabelCategory;
+  material: string;
+  name: string;
+  pictureName: string;
+};

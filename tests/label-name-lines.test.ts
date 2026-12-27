@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { areaByShape } from '#source/label-name-areas';
 import { labelNameLines } from '#source/label-name-lines';
 
 const HALF = 0.5;
@@ -8,8 +9,15 @@ const LARGEST_NAME_LINE_COUNT = 3;
 const SMALL_NAME_LINE_COUNT = 2;
 const PENCIL_EDGE = 70;
 const ROUND_LABEL_EDGE = 188;
+const LONG_CLASS = 'Jardim de Infância II';
 const LONG_NAME = 'Maria Eduarda Vasconcelos de Albuquerque';
 const marks = ['G', 'M', 'P'];
+const artShapes = [...areaByShape.keys()].filter((shape) => shape.includes('-'));
+const edgesByMark = new Map([
+  ['G', { foot: 287, side: 387 }],
+  ['M', { foot: 137, side: 237 }],
+  ['P', { foot: 62, side: 237 }],
+]);
 
 test('a short name takes one line above its class', () => {
   for (const shape of [...marks, 'round', 'square']) {
@@ -69,6 +77,36 @@ test('a name with no class goes down to the middle of the label', () => {
     });
     expect(alone).toBeGreaterThan(Number(together));
   }
+});
+
+test('the words stay on the label of every item, one line below the other', () => {
+  for (const [mark, { foot, side }] of edgesByMark) {
+    for (const shape of artShapes.filter((artShape) => artShape.endsWith(mark))) {
+      for (const name of ['Ana', 'Maria Clara', LONG_NAME]) {
+        const lines = labelNameLines(shape, { name, schoolClass: LONG_CLASS }, widthOf);
+        const edges = lines.flatMap(({ baseline, size }) => [
+          baseline - size * CAPITAL_RATIO,
+          baseline,
+        ]);
+        expect(edges).toStrictEqual(edges.toSorted((one, other) => one - other));
+        expect(Math.max(...edges.map((edge) => Math.abs(edge)))).toBeLessThan(foot);
+        const reaches = lines.map(
+          ({ left, size, text }) => Math.abs(left) + widthOf(text) * size * HALF,
+        );
+        expect(Math.max(...reaches)).toBeLessThan(side);
+      }
+    }
+  }
+});
+
+test('the words take the capitals and the colors of the label of their item', () => {
+  const text = { name: 'Ana Clara', schoolClass: 'Jardim' };
+  const lines = labelNameLines('complete-kit-P', text, widthOf);
+  expect(lines.map((line) => line.text)).toStrictEqual(['ANA CLARA', 'JARDIM']);
+  expect(lines.every(({ ink }) => ink != null)).toBe(true);
+  const plainLines = labelNameLines('P', text, widthOf);
+  expect(plainLines.map((line) => line.text)).toStrictEqual(['Ana Clara', 'Jardim']);
+  expect(plainLines.every(({ ink }) => ink == null)).toBe(true);
 });
 
 test('an unknown shape has no lines', () => {

@@ -1,3 +1,4 @@
+import type { LabelInk } from '#source/label-name-areas';
 import type { LabelLine, LabelText, WidthOf } from '#source/label-name-lines';
 import { hasOrderWords, orderWords } from '#scripts/order-words';
 import { labelNameLines } from '#source/label-name-lines';
@@ -57,11 +58,24 @@ export async function writeWithFont(name: Element | null, write: () => void): Pr
   }
 }
 
-function lineElement({ baseline, left, size, text }: LabelLine): SVGTextElement {
+function lineElement({ baseline, ink, left, size, text }: LabelLine): SVGTextElement {
   const element = document.createElementNS(VECTOR_NAMESPACE, 'text');
   element.setAttribute('font-size', String(size));
   element.setAttribute('x', String(left));
   element.setAttribute('y', String(baseline));
+  paintLine(element, ink);
   element.textContent = text;
   return element;
+}
+
+function paintLine(element: SVGTextElement, ink?: LabelInk): void {
+  if (ink == null) {
+    return;
+  }
+  const { fill, stroke, strokeWidth } = ink;
+  element.setAttribute('fill', fill);
+  if (stroke != null && strokeWidth != null) {
+    element.setAttribute('stroke', stroke);
+    element.setAttribute('stroke-width', `${String(strokeWidth)}em`);
+  }
 }
