@@ -70,7 +70,7 @@ A corner of the photo on the page tells its number, on every screen. A mouse tha
 
 The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog, and an empty field shows its own word. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are, and so do the schools, which are invented.
 
-The gift of a kit and the labels of the children take the words in the same way, through `OrderPicture`.
+The gift of a kit takes the words in the same way, through `OrderPicture`. The labels of the children keep their own names, on every page.
 
 A copy of each of these photos has its names erased, in `src/assets/school-labels/blank`, with the upright photo of a kit in `blank-portrait`. The file of the picture in `source/lettered-photos` holds the size of the drawing, the designs of its labels, the place of each label, and the outline of each sheet with what covers it. The photo may have more pixels than the drawing. A new photo needs its erased copy, its file, and its size in the styles of `LetteredPicture`.
 

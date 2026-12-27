@@ -3,13 +3,13 @@ import { letteredPhoto } from '#source/lettered-photo';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { activeSchoolLabels } from '#source/school-labels';
 
+const GIFT_NAME = 'gift-keychain';
 const NUMBER_PATTERN = /^(?:-?\d+(?:\.\d+)? ){5}-?\d+(?:\.\d+)?$/u;
-const extraNames = ['boy-label-paper', 'gift-keychain', 'girl-label-paper', 'student-labels'];
 const labels = await activeSchoolLabels();
-const pictureNames = [labels.map(({ pictureName }) => pictureName), extraNames].flat();
+const pictureNames = [...labels.map(({ pictureName }) => pictureName), GIFT_NAME];
 const photos = pictureNames.flatMap((pictureName) => letteredPhoto(pictureName) ?? []);
 
-test('the photo of every item and of every extra has the measures of its labels', () => {
+test('the photo of every item and of the gift has the measures of its labels', () => {
   expect(photos).toHaveLength(pictureNames.length);
 });
 

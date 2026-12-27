@@ -7,7 +7,6 @@ import { photoFolders, PhotoNames } from '#source/photo-names';
 type Props = {
   alt: string;
   idPrefix: string;
-  isLettered?: boolean;
   pictureName: string;
   quality: number;
   sizes: string;
@@ -15,16 +14,7 @@ type Props = {
   widths: number[];
 };
 
-const {
-  alt,
-  idPrefix,
-  isLettered = true,
-  pictureName,
-  quality,
-  sizes,
-  src,
-  widths,
-} = Astro.props;
+const { alt, idPrefix, pictureName, quality, sizes, src, widths } = Astro.props;
 const pictures = import.meta.glob<PictureModule>(
   '/src/assets/school-labels/blank/*.webp',
   { eager: true },
@@ -46,7 +36,7 @@ type PictureModule = { default: ImageMetadata };
     src={src}
     widths={widths}
   />
-  {isLettered && erased != null && (
+  {erased != null && (
     <LetteredPicture idPrefix={idPrefix} pictureName={pictureName}>
       <Picture
         alt=""
