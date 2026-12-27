@@ -12,45 +12,38 @@ import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports
 const GIFT = '[data-part="gift-keychain"]';
 const KIT_PATH = '/catalogo/kit-completo';
 const LABEL_FONT = 'Chewy';
-const LOOSE_LABEL = '[data-part="label-with-student"]';
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
-const STUDENT_LABELS = '.student-checkbox-pictures-labels';
+const STUDENT_CHECKBOX = '[data-part="student-checkbox"]';
 const order = { name: 'Ana', schoolClass: '2º B' };
 const wordParts = ['label-use-name', 'lettering-line', 'sticker-name'];
 
 test.use(withoutMotion);
 
 for (const viewport of [desktopViewport, phoneViewport]) {
-  test(`the gifts and the student labels of a kit take the order at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
+  test(`the gifts of a kit take the order at ${String(viewport.width)} pixels @safari @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
     await fillOrder(page, order);
-    for (const part of [GIFT, STUDENT_LABELS]) {
-      for (const picture of await shownParts(page, part)) {
-        await expectLetteredPicture(picture, order);
-        await expectLettersInPlace(picture);
-      }
+    for (const gift of await shownParts(page, GIFT)) {
+      await expectLetteredPicture(gift, order);
+      await expectLettersInPlace(gift);
     }
   });
 }
 
-test('each loose student label takes the order and goes back to its own name @no-tablet', async ({
-  page,
-}) => {
-  await page.setViewportSize(desktopViewport);
-  await page.goto(STICKER_PATH);
-  await fillOrder(page, { name: 'Ana', schoolClass: '' });
-  const labels = await shownParts(page, LOOSE_LABEL);
-  for (const label of labels) {
-    await expectLetteredPicture(label, { name: 'Ana', schoolClass: 'Turma' });
-  }
-  await fillOrder(page, { name: '', schoolClass: '' });
-  for (const label of labels) {
-    await expect(letteredPictureOf(label)).not.toHaveAttribute('data-shown');
-  }
-});
+for (const path of [KIT_PATH, STICKER_PATH]) {
+  test(`the labels of the children of ${path} keep their own names @no-tablet`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await fillOrder(page, order);
+    const labels = page.locator(STUDENT_CHECKBOX);
+    await expect(labels.getByRole('img')).toBeVisible();
+    await expect(letteredPictureOf(labels)).toHaveCount(0);
+  });
+}
 
 for (const path of [KIT_PATH, STICKER_PATH]) {
   test(`every label of ${path} has the same letters @no-tablet`, async ({ page }) => {

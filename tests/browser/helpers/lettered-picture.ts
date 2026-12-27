@@ -38,7 +38,6 @@ const cropsByPicture = new Map<string, ReadonlyArray<Crop>>([
       { height: 1286, left: 0, top: -306, width: 738 },
     ],
   ],
-  ['student-labels', [{ height: 742, left: 0, top: 0, width: 2288 }]],
   ['vinyl-sticker', [{ height: 1402, left: 0, top: 0, width: 1122 }]],
 ]);
 const emptyCrop = { height: 1, left: 0, top: 0, width: 1 };
