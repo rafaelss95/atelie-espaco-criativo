@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import photoMark from '#assets/photo-mark.webp';
+---
+<span aria-hidden="true" class="photo-mark" data-part="photo-mark">
+  <Picture
+    alt=""
+    class="photo-mark-words"
+    fallbackFormat="webp"
+    formats={['avif']}
+    loading="lazy"
+    quality={60}
+    sizes="(width > 45rem) 28rem, 62vw"
+    src={photoMark}
+    widths={[480, 840, photoMark.width]}
+  />
+</span>
+<style>
+  .photo-mark {
+    filter: var(--mark-filter, var(--photo-filter));
+    left: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    position: absolute;
+    rotate: -10deg;
+    top: var(--mark-top, 50%);
+    translate: -50% -50%;
+    width: min(62cqw, 78cqh);
+  }
+
+  .photo-mark-words {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+</style>

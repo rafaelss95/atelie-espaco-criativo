@@ -1,0 +1,136 @@
+---
+import type { LabelGalleryPlace } from '#source/label-gallery-place';
+
+type Props = { pictureName: string; place?: LabelGalleryPlace | undefined };
+
+const { pictureName, place } = Astro.props;
+---
+<span class="photo-plane" data-picture={pictureName} data-place={place}>
+  <slot />
+</span>
+<style>
+  .photo-plane {
+    --drawn-height: calc(var(--crop-height, var(--page-height)) * var(--unit));
+    --drawn-left: calc(var(--crop-left, var(--page-left, 0)) * var(--unit));
+    --drawn-top: calc(var(--crop-top, var(--page-top, 0)) * var(--unit));
+    --drawn-width: calc(var(--crop-width, var(--page-width)) * var(--unit));
+    --mark-filter: none;
+    --mark-top: calc(
+      (100cqh - var(--drawn-height)) * var(--shift-top, 0.5) +
+        var(--drawn-height) * var(--mark-share, 0.5)
+    );
+    --unit: max(
+      100cqw / var(--crop-width, var(--page-width)),
+      100cqh / var(--crop-height, var(--page-height))
+    );
+    container-type: size;
+    filter: var(--lettering-filter, var(--photo-filter));
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .photo-plane[data-picture='basic-kit'] {
+    --area-height: 1600;
+    --page-height: 918;
+    --page-top: 430;
+    --page-width: 918;
+    --portrait-height: 1600;
+    --portrait-top: 0;
+    --portrait-width: 918;
+  }
+
+  .photo-plane[data-picture='complete-kit'] {
+    --area-height: 1448;
+    --area-width: 1086;
+    --page-height: 700;
+    --page-left: 290;
+    --page-top: 400;
+    --page-width: 760;
+    --portrait-height: 1448;
+    --portrait-left: 0;
+    --portrait-top: 0;
+    --portrait-width: 1086;
+  }
+
+  .photo-plane[data-picture='gift-keychain'] {
+    --page-height: 640;
+    --page-width: 364;
+  }
+
+  .photo-plane[data-picture='ideal-kit'] {
+    --area-height: 1186;
+    --page-height: 888;
+    --page-top: 294;
+    --page-width: 1086;
+    --portrait-height: 1186;
+    --portrait-left: 372;
+    --portrait-top: 0;
+    --portrait-width: 714;
+  }
+
+  .photo-plane[data-picture='keychain'] {
+    --mark-share: 0.435;
+    --page-height: 1402;
+    --page-width: 1122;
+  }
+
+  .photo-plane[data-picture='keychain'][data-place='page'] {
+    --shift-top: 0.25;
+  }
+
+  .photo-plane[data-picture='loose-sheet'] {
+    --page-height: 1312;
+    --page-width: 1199;
+  }
+
+  .photo-plane[data-picture='mixed-sheet'] {
+    --page-height: 1358;
+    --page-width: 1810;
+    --shift-left: 0.38;
+  }
+
+  .photo-plane[data-picture='nursery-kit'] {
+    --area-height: 1286;
+    --page-height: 760;
+    --page-top: 306;
+    --page-width: 738;
+    --portrait-height: 1286;
+    --portrait-top: 0;
+    --portrait-width: 738;
+  }
+
+  .photo-plane[data-picture='vinyl-sticker'] {
+    --mark-share: 0.315;
+    --page-height: 1402;
+    --page-width: 1122;
+  }
+
+  .photo-plane[data-picture='vinyl-sticker'][data-place='dialog'] {
+    --shift-left: 0.8;
+  }
+
+  .photo-plane[data-place='dialog'] {
+    @media (--slim-phone) {
+      --crop-height: var(--portrait-height, var(--page-height));
+      --crop-left: var(--portrait-left, 0);
+      --crop-top: var(--portrait-top, 0);
+      --crop-width: var(--portrait-width, var(--page-width));
+    }
+  }
+
+  .photo-plane[data-place='page'] {
+    transform: scale(var(--label-picture-scale));
+
+    @media (--large-screen) {
+      --crop-height: var(--portrait-height, var(--page-height));
+      --crop-left: var(--portrait-left, 0);
+      --crop-top: var(--portrait-top, 0);
+      --crop-width: var(--portrait-width, var(--page-width));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-450) var(--ease-spring);
+    }
+  }
+</style>

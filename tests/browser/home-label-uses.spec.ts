@@ -95,7 +95,7 @@ test('the photos of the uses load only after a touch on a size', async ({ page }
     expect(await isPictureDrawn(photo)).toBe(false);
   }
   const gallery = await openMedium(page);
-  await expect.poll(() => isPictureDrawn(shownSlide(gallery).locator('img'))).toBe(true);
+  await expect.poll(() => isPictureDrawn(shownSlide(gallery).getByRole('img'))).toBe(true);
 });
 
 test('the photos of the home page have the words of the empty fields and ask for no name', async ({
