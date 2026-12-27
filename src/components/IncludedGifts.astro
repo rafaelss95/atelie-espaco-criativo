@@ -22,9 +22,9 @@ const items = label.items.filter((item) => !isStickerSize(item));
             </span>
           )}
         </span>
-        <span class="included-gifts-gift" data-part="label-gifts">
+        <span class="included-gifts-gift" data-part="included-keychains">
           {Array.from({ length: count }, (_gift, index) => (
-            <span class="included-gifts-keychain" data-part="gift-keychain">
+            <span class="included-gifts-keychain" data-part="included-keychain">
               <OrderPicture
                 alt=""
                 idPrefix={`${idPrefix}-${String(index)}`}

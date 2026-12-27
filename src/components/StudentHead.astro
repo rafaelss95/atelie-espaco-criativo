@@ -1,0 +1,106 @@
+---
+import type { SchoolChildName } from '#source/school-child-name';
+import StudentLayer from '#components/StudentLayer.astro';
+import StudentMouth from '#components/StudentMouth.astro';
+import { ChildDrawing } from '#source/child-drawing';
+import { studentLayers } from '#source/student-layers';
+import type { StudentPlace } from '#source/student-place';
+
+type Props = {
+  child: SchoolChildName;
+  drawing: ChildDrawing;
+  layer: string;
+  place: StudentPlace;
+};
+
+const { child, drawing, layer, place } = Astro.props;
+const hasFace =
+  drawing === ChildDrawing.FILL && layer === studentLayers[child].front;
+---
+<span class="student-head" data-pose="tilt">
+  <span class="student-head" data-pose="look">
+    <StudentLayer child={child} drawing={drawing} layer={layer} place={place} />
+    {hasFace && (
+      <>
+        <StudentMouth child={child} place={place} />
+        <span class="student-head" data-pose="eyes">
+          <span class="student-head-lids" data-child={child} data-pose="lids">
+            {['left', 'right'].map((side) => (
+              <span
+                class="student-head-eye"
+                data-child={child}
+                data-eye={side}
+              />
+            ))}
+          </span>
+        </span>
+      </>
+    )}
+  </span>
+</span>
+<style>
+  .student-head {
+    inset: 0;
+    position: absolute;
+    transform-origin: 50%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, transform;
+    }
+  }
+
+  .student-head-eye {
+    background-position: 0 0;
+    background-size: 100% 100%;
+    filter: var(--cutout-filter);
+    position: absolute;
+  }
+
+  .student-head-eye[data-child='boy'] {
+    aspect-ratio: 30 / 30;
+    background-image: url('/src/assets/students/eyes/boy.webp');
+    top: 34.9%;
+    width: 5.28%;
+  }
+
+  .student-head-eye[data-child='boy'][data-eye='left'] {
+    left: 31.99%;
+  }
+
+  .student-head-eye[data-child='boy'][data-eye='right'] {
+    left: 60.99%;
+  }
+
+  .student-head-eye[data-child='girl'][data-eye='left'] {
+    aspect-ratio: 86 / 57;
+    background-image: url('/src/assets/students/eyes/girl-left.webp');
+    left: 26.87%;
+    top: 32.68%;
+    width: 16.19%;
+  }
+
+  .student-head-eye[data-child='girl'][data-eye='right'] {
+    aspect-ratio: 81 / 64;
+    background-image: url('/src/assets/students/eyes/girl-right.webp');
+    left: 61.01%;
+    top: 29.43%;
+    width: 15.2%;
+  }
+
+  .student-head-lids {
+    inset: 0;
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      will-change: opacity, transform;
+    }
+  }
+
+  .student-head-lids[data-child='boy'] {
+    transform-origin: 50% 36.9%;
+  }
+
+  .student-head-lids[data-child='girl'] {
+    transform-origin: 50% 35.3%;
+  }
+</style>

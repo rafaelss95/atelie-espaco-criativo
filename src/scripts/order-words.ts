@@ -22,7 +22,7 @@ export function orderWords(): LabelText {
 }
 
 export function startOrderWords({ signal }: Page): void {
-  findPart('label-form', HTMLFormElement)?.addEventListener('change', tidyField, { signal });
+  findPart('item-form', HTMLFormElement)?.addEventListener('change', tidyField, { signal });
 }
 
 function tidyField({ target }: Event): void {

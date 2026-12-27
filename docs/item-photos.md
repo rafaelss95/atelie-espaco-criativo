@@ -8,13 +8,13 @@ Every item shows its own photo first, and then the photos of its uses in the sam
 
 The photos of every item follow one pattern. The text of a photo has a name and what it shows. On a kit and on a sheet the name is the measure, and the text tells the things that take it. On the sticker and on the keychain the name is the thing, and the text tells where the item stays on it. Every item has as many things as sizes.
 
-The text of a photo starts with a ball, and the same ball stands on its things in the photo of the desk, where a touch on it brings its photo. `LabelBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The whole desk comes first. After it the things follow the alphabet, and the sizes go from the small one to the large one. The desk shows the things in that same order, from left to right and from top to bottom.
+The text of a photo starts with a ball, and the same ball stands on its things in the photo of the desk, where a touch on it brings its photo. `PhotoBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The whole desk comes first. After it the things follow the alphabet, and the sizes go from the small one to the large one. The desk shows the things in that same order, from left to right and from top to bottom.
 
 Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the look, the place, and the text, so the note sits in the lower right corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.
 
-Every photo of an item carries the name of the shop across its middle, on the page and enlarged, so a picture of the screen takes the shop along. `PhotoMark` draws it with the letters of the logo, white, see-through, and leaning, so nobody takes it for a part of the label. It grows with the photo under a mouse. The sticker and the keychain have a single label, so there the mark crosses the label above the name of the child. The cards, the thumbnails, the gift, and the extra go without it.
+Every photo of an item carries the name of the shop across its middle, on the page and enlarged, so a picture of the screen takes the shop along. `Watermark` draws it with the letters of the logo, white, see-through, and leaning, so nobody takes it for a part of the label. It grows with the photo under a mouse. The sticker and the keychain have a single label, so there the mark crosses the label above the name of the child. The cards, the thumbnails, the gift, and the extra go without it.
 
-Every photo of a use has wood to spare around its things, because its frame changes shape with the screen. The styles of `LabelUsePhoto` hold how much of the picture the things take, and the frame cuts only the wood. A new picture brings its own shares.
+Every photo of a use has wood to spare around its things, because its frame changes shape with the screen. The styles of `ItemUsePhoto` hold how much of the picture the things take, and the frame cuts only the wood. A new picture brings its own shares.
 
 ## Enlarged photo
 

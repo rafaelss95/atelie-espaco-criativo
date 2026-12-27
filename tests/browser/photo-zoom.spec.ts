@@ -11,7 +11,7 @@ import {
   pageGallery,
   photoButton,
   shownSlide,
-} from '#tests/browser/helpers/label-gallery';
+} from '#tests/browser/helpers/item-gallery';
 import { expectLetteredPicture } from '#tests/browser/helpers/lettered-picture';
 import { fillOrder } from '#tests/browser/helpers/order-fields';
 
@@ -75,7 +75,7 @@ test('the marks of the desk keep their size while the photo grows @mouse', async
   const gallery = pageGallery(page);
   await choicesOf(gallery).nth(1).click();
   await expectPhoto(gallery, 'mesa');
-  const pin = shownSlide(gallery).locator('[data-part="label-use-pin"]').first();
+  const pin = shownSlide(gallery).locator('[data-part="item-use-pin"]').first();
   const before = await boxOf(pin);
   await pin.hover();
   await expect.poll(() => zoomOf(gallery)).toBe(ZOOM);
@@ -105,7 +105,7 @@ test('a line below the photo tells what the mouse does, and no tooltip does @mou
   page,
 }) => {
   await page.goto(KIT_PATH);
-  const hint = page.locator('[data-part="label-contents"] [data-part="gallery-hint"]');
+  const hint = page.locator('[data-part="item-page-contents"] [data-part="gallery-hint"]');
   await expect(hint.getByText(copy.text.labelPhotoHintMouse)).toBeVisible();
   await expect(hint.getByText(copy.text.labelPhotoHintClick)).toBeVisible();
   await expect(hint.getByText(copy.text.labelPhotoHintTouch)).toBeHidden();
@@ -130,7 +130,7 @@ test('the enlarged photo tells nothing about a mouse to a finger @touch', async 
 
 test('a line below the photo tells what a finger does @touch', async ({ page }) => {
   await page.goto(KIT_PATH);
-  const hint = page.locator('[data-part="label-contents"] [data-part="gallery-hint"]');
+  const hint = page.locator('[data-part="item-page-contents"] [data-part="gallery-hint"]');
   await expect(hint.getByText(copy.text.labelPhotoHintTouch)).toBeVisible();
   await expect(hint.getByText(copy.text.labelPhotoHintClick)).toBeHidden();
 });

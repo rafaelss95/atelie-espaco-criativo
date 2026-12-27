@@ -1,0 +1,62 @@
+---
+import { copy } from '#source/copy';
+import { ItemGalleryPlace } from '#source/item-gallery-place';
+
+type Props = { place: ItemGalleryPlace };
+
+const { place } = Astro.props;
+const isOnPage = place === ItemGalleryPlace.PAGE;
+---
+<p class="item-gallery-hint" data-part="gallery-hint" data-place={place}>
+  <span class="item-gallery-hint-mouse">
+    <span class="item-gallery-hint-zoom">{copy.text.labelPhotoHintMouse}</span>{' '}
+    {isOnPage && copy.text.labelPhotoHintClick}
+  </span>
+  {isOnPage && (
+    <span class="item-gallery-hint-touch">{copy.text.labelPhotoHintTouch}</span>
+  )}
+</p>
+<style>
+  .item-gallery-hint {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 700;
+    line-height: var(--line-height-snug);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .item-gallery-hint-mouse {
+    @media (hover: none) {
+      display: none;
+    }
+  }
+
+  .item-gallery-hint-touch {
+    @media (hover: hover) {
+      display: none;
+    }
+  }
+
+  .item-gallery-hint-zoom {
+    @media (prefers-reduced-motion: reduce) {
+      display: var(--hint-zoom-display, none);
+      visibility: hidden;
+    }
+  }
+
+  .item-gallery-hint[data-place='dialog'] {
+    --hint-zoom-display: inline;
+
+    @media (--mouse-without-room) {
+      display: none;
+    }
+  }
+
+  .item-gallery-hint[data-place='page'] {
+    align-content: center;
+    display: grid;
+    min-height: var(--total-height, auto);
+    padding: var(--space-10) var(--space-8) 0;
+  }
+</style>

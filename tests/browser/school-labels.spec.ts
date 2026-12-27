@@ -16,7 +16,7 @@ import { schoolLabelPath } from '#source/school-label-path';
 import { activeSchoolLabels } from '#source/school-labels';
 import { pickupSentence } from '#source/shop';
 import { boxOf } from '#tests/browser/helpers/boxes';
-import { openPhoto, pageGallery, photoButton } from '#tests/browser/helpers/label-gallery';
+import { openPhoto, pageGallery, photoButton } from '#tests/browser/helpers/item-gallery';
 import { lineCounts } from '#tests/browser/helpers/lines';
 import { settle } from '#tests/browser/helpers/motion';
 import { reachableLink } from '#tests/browser/helpers/navigation';
@@ -65,9 +65,7 @@ test('the order and the total of a sheet follow the chosen size and material', a
 
 test('the products follow the order of the shop', async ({ page }) => {
   await page.goto('/');
-  const names = page.locator(
-    '[data-part="school-label-card"]:not([aria-hidden="true"] > *) > strong',
-  );
+  const names = page.locator('[data-part="item-card"]:not([aria-hidden="true"] > *) > strong');
   await expect(names).toHaveText([
     'Kit Maternal',
     'Kit Básico',
@@ -82,11 +80,11 @@ test('the products follow the order of the shop', async ({ page }) => {
 
 test('the prices of the two loose sheets stand at the same height', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('[data-part="school-label-card"]');
+  const cards = page.locator('[data-part="item-card"]');
   const plain = cards.filter({ hasText: /Cartela avulsa(?! mista)/u });
   const mixed = cards.filter({ hasText: 'Cartela avulsa mista' });
   await expect(async () => {
-    for (const part of ['label-original-price', 'label-price']) {
+    for (const part of ['item-card-original-price', 'item-card-price']) {
       const selector = `[data-part="${part}"]`;
       const plainBox = await boxOf(plain.locator(selector));
       const mixedBox = await boxOf(mixed.locator(selector));
@@ -97,13 +95,13 @@ test('the prices of the two loose sheets stand at the same height', async ({ pag
 
 test('the quantities of the two loose sheets stand at the same height', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('[data-part="school-label-card"]');
+  const cards = page.locator('[data-part="item-card"]');
   const plain = cards
     .filter({ hasText: /Cartela avulsa(?! mista)/u })
-    .locator('[data-part="label-quantity"]');
+    .locator('[data-part="item-card-quantity"]');
   const mixed = cards
     .filter({ hasText: 'Cartela avulsa mista' })
-    .locator('[data-part="label-quantity"]');
+    .locator('[data-part="item-card-quantity"]');
   await expect(plain).toHaveText('De 8 a 40 etiquetas');
   await expect(mixed).toHaveText('18 etiquetas');
   await expect(async () => {
@@ -129,7 +127,7 @@ test('a card says little and the page of the label says it all', async ({ page }
   }
   await card.click();
   await expect(page.locator('[data-part="included-sizes"]')).toContainText('53 etiquetas no total');
-  const detail = page.locator('[data-part="label-detail"]');
+  const detail = page.locator('[data-part="item-page"]');
   for (const text of details) {
     await expect(detail).toContainText(text);
   }
@@ -137,7 +135,7 @@ test('a card says little and the page of the label says it all', async ({ page }
 
 test('a kit tells its material at the top alone', async ({ page }) => {
   await page.goto(KIT_PATH);
-  await expect(page.locator('[data-part="label-material"]')).toHaveText(
+  await expect(page.locator('[data-part="item-summary-material"]')).toHaveText(
     'Papel fotográfico gloss Ideal para itens não laváveis',
   );
   await expect(page.locator('[data-part="included-sizes"]')).not.toContainText('Papel');
@@ -149,10 +147,10 @@ test('every label tells its material and its use below its name on a tablet @no-
   await page.setViewportSize(tabletViewport);
   for (const { material, materialUse, slug } of await activeSchoolLabels()) {
     await page.goto(`/catalogo/${slug}`);
-    const words = page.locator('[data-part="label-material"]');
+    const words = page.locator('[data-part="item-summary-material"]');
     await expect(words, slug).toHaveText(`${material} ${materialUse}`);
     await expect.poll(() => lineCounts(words), slug).toStrictEqual([MATERIAL_LINES]);
-    const name = await boxOf(page.locator('[data-part="label-title"]'));
+    const name = await boxOf(page.locator('[data-part="item-summary-title"]'));
     const box = await boxOf(words);
     expect(box.x, slug).toBe(name.x);
     expect(box.y, slug).toBeGreaterThanOrEqual(name.y + name.height);
@@ -168,7 +166,7 @@ test('a card shows its price before and after the reduction', async ({ page }) =
 
 test('a former price shows once in a page', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('[data-part="school-label-card"]');
+  const cards = page.locator('[data-part="item-card"]');
   await expect(cards.first()).toBeVisible();
   await expect(cards.locator('[data-amount="former"]')).toHaveCount(await cards.count());
   await page.goto('/catalogo/adesivo-de-vinil');
@@ -209,7 +207,7 @@ test('the questions tell the payment and the delivery and a label does not ask',
     await settle(item);
   }
   await page.goto(KIT_PATH);
-  await expect(page.locator('[data-part="label-form"]').getByRole('radio')).toHaveCount(0);
+  await expect(page.locator('[data-part="item-form"]').getByRole('radio')).toHaveCount(0);
 });
 
 test('every label tells its own production time', async ({ page }) => {
@@ -217,7 +215,7 @@ test('every label tells its own production time', async ({ page }) => {
   expect(labels).not.toHaveLength(0);
   for (const { productionBusinessDays, slug } of labels) {
     await page.goto(schoolLabelPath(slug));
-    const form = page.locator('[data-part="label-form"]');
+    const form = page.locator('[data-part="item-form"]');
     await expect(form).toContainText(productionTimeNote(productionBusinessDays));
   }
 });
@@ -256,7 +254,7 @@ test('only a sheet warns that its amounts are fixed', async ({ page }) => {
   const notice = page.locator('[data-part="sheet-notice"]');
   await expect(notice.filter({ visible: true })).toContainText(copy.text.sheetNotice);
   await page.goto(KIT_PATH);
-  await expect(page.locator('[data-part="label-form"]')).toBeVisible();
+  await expect(page.locator('[data-part="item-form"]')).toBeVisible();
   await expect(notice).toHaveCount(0);
 });
 
@@ -293,10 +291,10 @@ test('the mixed sheet offers both materials in the order', async ({ page }) => {
 test('the gift of the kits points at a keychain that swings', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const gift = page.locator('[data-part="label-gift"]');
+  const gift = page.locator('[data-part="gift-keychain"]');
   await expect(gift).toHaveText(copy.text.labelFactGift);
   await gift.scrollIntoViewIfNeeded();
-  for (const part of ['gift-arrow', 'gift-keychain']) {
+  for (const part of ['gift-arrow', 'gift-keychain-picture']) {
     const moving = gift.locator(`[data-part="${part}"]`);
     await expect(moving).toHaveCSS('animation-play-state', 'running');
     await expect(moving).not.toHaveCSS('animation-name', 'none');
@@ -321,7 +319,7 @@ test('the name of every label takes a single line at the top @no-tablet', async 
   await page.setViewportSize(desktopViewport);
   for (const { slug } of await activeSchoolLabels()) {
     await page.goto(`/catalogo/${slug}`);
-    const name = page.locator('[data-part="label-title"]');
+    const name = page.locator('[data-part="item-summary-title"]');
     await expect(name).toBeVisible();
     await expect.poll(() => lineCounts(name), slug).toStrictEqual([1]);
   }
@@ -339,9 +337,9 @@ test('the picture of a label opens inside the screen and Escape closes it', asyn
 test('the name of a label comes above its picture and its order @no-tablet', async ({ page }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(KIT_PATH);
-  const summary = await boxOf(page.locator('[data-part="school-label-summary"]'));
-  const form = await boxOf(page.locator('[data-part="label-form"]'));
-  const picture = await boxOf(page.locator('[data-part="label-photos"]'));
+  const summary = await boxOf(page.locator('[data-part="item-summary"]'));
+  const form = await boxOf(page.locator('[data-part="item-form"]'));
+  const picture = await boxOf(page.locator('[data-part="item-page-photos"]'));
   expect(summary.x).toBeLessThanOrEqual(picture.x);
   expect(summary.x + summary.width).toBeCloseTo(form.x + form.width, 0);
   for (const part of [form, picture]) {
@@ -357,7 +355,7 @@ test('the label page goes back to the kits of the home page', async ({ page }) =
   const kits = page.getByRole('region', { exact: true, name: copy.text.labelKitsChip });
   await expect(kits).toBeInViewport();
   await kits.getByRole('link', { name: KIT_NAME }).click();
-  const detail = page.locator('[data-part="label-detail"]');
+  const detail = page.locator('[data-part="item-page"]');
   await detail.getByRole('link', { exact: true, name: copy.text.homeLinkLabel }).click();
   await expect(page).toHaveURL('/');
   await expect(kits).toBeInViewport();

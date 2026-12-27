@@ -161,7 +161,7 @@ async function expectKits(page: Page): Promise<void> {
 
 async function openKit(page: Page): Promise<void> {
   await page.getByRole('link', { name: KIT_NAME }).click();
-  await expect(page.locator('[data-part="label-title"]')).toHaveText(KIT_NAME);
+  await expect(page.locator('[data-part="item-summary-title"]')).toHaveText(KIT_NAME);
 }
 
 async function openWithoutScripts(page: Page): Promise<void> {

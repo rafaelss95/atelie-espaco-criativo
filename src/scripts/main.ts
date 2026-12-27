@@ -9,10 +9,9 @@ import { startFaq } from '#scripts/faq';
 import { startFaqChildren } from '#scripts/faq-children';
 import { hydrateFeedbacks } from '#scripts/feedbacks';
 import { startFloats } from '#scripts/floats';
+import { startItemGalleries } from '#scripts/item-galleries';
 import { startKitCarousel } from '#scripts/kit-carousel';
-import { startLabelGalleries } from '#scripts/label-galleries';
 import { startLabelPhotoNames } from '#scripts/label-photo-names';
-import { startLabelStudents } from '#scripts/label-students';
 import { startLabelTalk } from '#scripts/label-talk';
 import { startLetteredPictures } from '#scripts/lettered-pictures';
 import { startMetrics } from '#scripts/metrics';
@@ -20,7 +19,7 @@ import { startNavigation } from '#scripts/navigation';
 import { startOrderBar } from '#scripts/order-bar';
 import { startOrderLinks } from '#scripts/order-text';
 import { startOrderWords } from '#scripts/order-words';
-import { startLabelPictures } from '#scripts/picture-loading';
+import { startItemPictures } from '#scripts/picture-loading';
 import { startProcess } from '#scripts/process';
 import { startRadioGroups } from '#scripts/radio-groups';
 import { startRest } from '#scripts/rest';
@@ -28,6 +27,7 @@ import { returnToPlace } from '#scripts/return';
 import { startReveal } from '#scripts/reveal';
 import { startStickerPiles } from '#scripts/sticker-pile';
 import { startStudentWish } from '#scripts/student-wish';
+import { startStudents } from '#scripts/students';
 import { startTheme } from '#scripts/theme';
 import { startTooltip } from '#scripts/tooltips';
 import { shop } from '#source/shop';
@@ -66,7 +66,7 @@ function startPage(signal: AbortSignal): void {
     startReveal,
     startRest,
     startChildren,
-    startLabelPictures,
+    startItemPictures,
     startProcess,
     startOrderBar,
     startRadioGroups,
@@ -78,9 +78,9 @@ function startPage(signal: AbortSignal): void {
     startFaq,
     startFaqChildren,
     startKitCarousel,
-    startLabelGalleries,
+    startItemGalleries,
     startLabelPhotoNames,
-    startLabelStudents,
+    startStudents,
     startLabelTalk,
     startLetteredPictures,
     startCapybara,

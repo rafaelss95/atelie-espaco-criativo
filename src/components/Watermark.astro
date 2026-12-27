@@ -1,0 +1,17 @@
+<span aria-hidden="true" class="watermark" data-part="watermark"></span>
+<style>
+  .watermark {
+    aspect-ratio: 9;
+    background-image: url('/src/assets/watermark.webp');
+    background-size: 100% 100%;
+    filter: var(--mark-filter, var(--photo-filter));
+    left: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    position: absolute;
+    rotate: -10deg;
+    top: var(--mark-top, 50%);
+    translate: -50% -50%;
+    width: min(62cqw, 78cqh);
+  }
+</style>

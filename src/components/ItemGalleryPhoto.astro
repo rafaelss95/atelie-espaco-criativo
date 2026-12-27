@@ -1,0 +1,41 @@
+---
+import EnlargedItemPicture from '#components/EnlargedItemPicture.astro';
+import PortraitSource from '#components/PortraitSource.astro';
+import ItemPicture from '#components/ItemPicture.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { ItemGalleryPlace } from '#source/item-gallery-place';
+import { PhotoNames } from '#source/photo-names';
+import { SchoolLabelCategory } from '#source/school-label-category';
+
+type Props = {
+  label: SchoolLabel;
+  names?: PhotoNames;
+  place: ItemGalleryPlace;
+};
+
+const { label, names = PhotoNames.PRINTED, place } = Astro.props;
+const isKit = label.category === SchoolLabelCategory.KIT;
+const sizes = isKit
+  ? '(width > 60rem) 36rem, 130vw'
+  : '(width > 60rem) 36rem, 100vw';
+---
+{place === ItemGalleryPlace.DIALOG ? (
+  <EnlargedItemPicture label={label} names={names} />
+) : (
+  <ItemPicture
+    isFirst={names === PhotoNames.PRINTED}
+    label={label}
+    names={names}
+    sizes={sizes}
+  >
+    {isKit && (
+      <PortraitSource
+        media="(width >= 80rem)"
+        names={names}
+        pictureName={label.pictureName}
+        sizes="22rem"
+        widths={[360, 540, 720]}
+      />
+    )}
+  </ItemPicture>
+)}

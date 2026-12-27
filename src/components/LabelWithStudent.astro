@@ -3,8 +3,8 @@ import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import boyPaper from '#assets/school-labels/boy-label-paper.webp';
 import girlPaper from '#assets/school-labels/girl-label-paper.webp';
-import LabelStudent from '#components/LabelStudent.astro';
-import { LabelStudentPlace } from '#source/label-student-place';
+import Student from '#components/Student.astro';
+import { StudentPlace } from '#source/student-place';
 import { SchoolChildName } from '#source/school-child-name';
 
 type Props = { alt: string; child: SchoolChildName };
@@ -32,7 +32,7 @@ const { alt, child } = Astro.props;
     widths={[270, 540, 810]}
   />
   <span class="label-with-student-child">
-    <LabelStudent child={child} place={LabelStudentPlace.HOME} />
+    <Student child={child} place={StudentPlace.HOME} />
   </span>
 </span>
 <style>

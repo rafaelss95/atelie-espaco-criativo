@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 import { holdPictures } from '#tests/browser/helpers/hold-pictures';
-import { choicesOf, openPhoto } from '#tests/browser/helpers/label-gallery';
+import { choicesOf, openPhoto } from '#tests/browser/helpers/item-gallery';
 import { settlePage, withoutMotion } from '#tests/browser/helpers/motion';
 import { photoRatio, TALL_RATIO } from '#tests/browser/helpers/photo-ratio';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
@@ -157,7 +157,7 @@ async function openPicture(page: Page, { name, slug }: Label): Promise<Locator> 
 }
 
 function pictureOf(dialog: Locator): Locator {
-  return dialog.locator('[data-part="gallery-frame"] [data-part="school-label-picture"]');
+  return dialog.locator('[data-part="gallery-frame"] [data-part="item-picture"]');
 }
 
 type Label = { name: string; slug: string };

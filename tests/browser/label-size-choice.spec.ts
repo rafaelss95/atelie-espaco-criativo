@@ -13,7 +13,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const CARD_LISTS =
-  '[data-part="label-form"] [data-part="radio-group-buttons"], [data-part="included-sizes-list"]';
+  '[data-part="item-form"] [data-part="radio-group-buttons"], [data-part="included-sizes-list"]';
 const CLEAR_SPACE_IN_PIXELS = 4;
 const EDGE_IN_PIXELS = 1;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
@@ -93,14 +93,14 @@ test('the sizes go from the small one to the large one', async ({ page }) => {
 
 test('the choices of the loose sheet hold nothing but their cards', async ({ page }) => {
   await page.goto(SHEET_PATH);
-  const choices = page.locator('[data-part="label-form"]').getByRole('group');
+  const choices = page.locator('[data-part="item-form"]').getByRole('group');
   await expect(choices).not.toHaveCount(0);
   await expect(choices.getByRole('button')).toHaveCount(0);
 });
 
 test('the loose sheet asks for its material before its size', async ({ page }) => {
   await page.goto(SHEET_PATH);
-  await expect(page.locator('[data-part="label-form"] [data-part="option-heading"]')).toHaveText([
+  await expect(page.locator('[data-part="item-form"] [data-part="option-heading"]')).toHaveText([
     copy.text.schoolLabelMaterialLabel,
     copy.text.schoolLabelSizeLabel,
   ]);
@@ -114,7 +114,7 @@ test('the loose sheet tells the amounts once', async ({ page }) => {
 test('the top of a sheet names every material of its choices', async ({ page }) => {
   for (const path of [SHEET_PATH, '/catalogo/cartela-avulsa-mista']) {
     await page.goto(path);
-    await expect(page.locator('[data-part="label-material"]')).toContainText(
+    await expect(page.locator('[data-part="item-summary-material"]')).toContainText(
       'Papel ou vinil lavável',
     );
   }

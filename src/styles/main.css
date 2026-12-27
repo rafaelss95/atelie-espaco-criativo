@@ -103,7 +103,7 @@ main > section {
   max-width: var(--page-width);
 }
 
-main:has([data-part='label-detail']) {
+main:has([data-part='item-page']) {
   --main-tail: var(--scroll-tail-adjust);
 }
 

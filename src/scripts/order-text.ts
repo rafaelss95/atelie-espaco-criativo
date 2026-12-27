@@ -18,7 +18,7 @@ import { pageHref } from '#source/dialog-address';
 import { whatsappMeHref, whatsappSiteHref } from '#source/whatsapp-href';
 
 export function startOrderLinks({ signal }: Page): void {
-  const detail = findPart('label-detail', HTMLElement);
+  const detail = findPart('item-page', HTMLElement);
   if (detail == null) {
     return;
   }
@@ -31,8 +31,8 @@ export function startOrderLinks({ signal }: Page): void {
 }
 
 function labelOrderHref(detail: HTMLElement): string {
-  const label = findPart('label-title', HTMLElement, detail)?.textContent.trim() ?? '';
-  const form = findPart('label-form', HTMLFormElement, detail);
+  const label = findPart('item-summary-title', HTMLElement, detail)?.textContent.trim() ?? '';
+  const form = findPart('item-form', HTMLFormElement, detail);
   if (label.length === 0 || form == null) {
     return whatsappSiteHref();
   }

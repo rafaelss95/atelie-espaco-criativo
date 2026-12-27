@@ -1,14 +1,14 @@
 ---
 import LabelLettering from '#components/LabelLettering.astro';
 import PhotoPlane from '#components/PhotoPlane.astro';
-import type { LabelGalleryPlace } from '#source/label-gallery-place';
+import type { ItemGalleryPlace } from '#source/item-gallery-place';
 import { copy } from '#source/copy';
 import { letteredPhoto } from '#source/lettered-photo';
 
 type Props = {
   idPrefix: string;
   pictureName: string;
-  place?: LabelGalleryPlace;
+  place?: ItemGalleryPlace;
 };
 
 const { idPrefix, pictureName, place } = Astro.props;

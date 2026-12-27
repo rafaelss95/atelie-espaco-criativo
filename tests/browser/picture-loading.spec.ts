@@ -4,7 +4,7 @@ import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
 import { holdScripts } from '#tests/browser/helpers/hold-files';
 import { holdPictures, isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
-import { pageGallery, photoButton } from '#tests/browser/helpers/label-gallery';
+import { pageGallery, photoButton } from '#tests/browser/helpers/item-gallery';
 import { phoneViewport } from '#tests/browser/helpers/viewports';
 
 const COPIES_WITH_THE_KIT = 3;
@@ -57,7 +57,7 @@ test('a photo covers the pencil before the scripts of the page arrive', async ({
   await holdScripts(page);
   await page.goto('/catalogo/kit-basico', { waitUntil: 'commit' });
   const frame = pageGallery(page);
-  const photo = frame.locator('[data-part="school-label-picture"]').first();
+  const photo = frame.locator('[data-part="item-picture"]').first();
   await expect.poll(() => isPictureDrawn(photo)).toBe(true);
   await expect(loadingOf(frame)).toHaveCSS('opacity', '1');
   await photoButton(frame).click({ trial: true });
@@ -78,7 +78,7 @@ test('the copies of a kit in the carousel of a phone lose their pencil too @no-t
   await page.setViewportSize(phoneViewport);
   const allow = await holdPictures(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const kits = page.locator('[data-part="kit-track"] [data-part="school-label-card"]');
+  const kits = page.locator('[data-part="kit-track"] [data-part="item-card"]');
   const pencils = kits
     .filter({ hasText: 'Kit Maternal' })
     .locator('[data-part="picture-loading"][data-running]');
@@ -90,7 +90,7 @@ test('the copies of a kit in the carousel of a phone lose their pencil too @no-t
 test('the name of a card says nothing about the photo that loads', async ({ page }) => {
   await holdPictures(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const card = page.locator('[data-part="school-label-card"]').first();
+  const card = page.locator('[data-part="item-card"]').first();
   await expect(loadingOf(card)).toBeVisible();
   await expect(card).not.toHaveAccessibleName(new RegExp(copy.text.pictureLoading, 'u'));
 });

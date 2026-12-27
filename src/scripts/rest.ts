@@ -1,7 +1,7 @@
 import type { Page } from '#scripts/state';
 import { findParts } from '#scripts/elements';
 
-const sceneNames = ['label-gift', 'picture-loading'];
+const sceneNames = ['gift-keychain', 'picture-loading'];
 
 export function startRest({ signal }: Page): void {
   const observer = new IntersectionObserver((entries) => {

@@ -8,7 +8,7 @@ import {
   horizontalOverflow,
   overlappingPairs,
 } from '#tests/browser/helpers/boxes';
-import { openPhoto } from '#tests/browser/helpers/label-gallery';
+import { openPhoto } from '#tests/browser/helpers/item-gallery';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import { scrollToEnd } from '#tests/browser/helpers/scroll';
 import { ThemeName } from '#tests/browser/helpers/themes';

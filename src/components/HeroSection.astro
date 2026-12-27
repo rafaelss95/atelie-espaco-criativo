@@ -1,9 +1,9 @@
 ---
 import HeroPromises from '#components/HeroPromises.astro';
-import PlayfulTitle from '#components/PlayfulTitle.astro';
+import BackToSchoolTitle from '#components/BackToSchoolTitle.astro';
 import SchoolChild from '#components/SchoolChild.astro';
 import SchoolDoodles from '#components/SchoolDoodles.astro';
-import SchoolLabelCard from '#components/SchoolLabelCard.astro';
+import ItemCard from '#components/ItemCard.astro';
 import WhatsAppButton from '#components/WhatsAppButton.astro';
 import { ButtonSize } from '#source/button';
 import { copy } from '#source/copy';
@@ -21,7 +21,7 @@ const kits = schoolLabels.filter(
 <section class="hero-section" data-part="start">
   <div class="hero-section-stage" data-part="hero-stage">
     <SchoolDoodles />
-    <PlayfulTitle />
+    <BackToSchoolTitle />
     <div class="hero-section-children" data-part="hero-children">
       <SchoolChild child={SchoolChildName.GIRL} />
       <SchoolChild child={SchoolChildName.BOY} />
@@ -38,7 +38,7 @@ const kits = schoolLabels.filter(
         <div class="hero-section-track" data-part="kit-track">
           {kits.map((kit, index) => (
             <div class="hero-section-kit" data-position={index}>
-              <SchoolLabelCard isFirst={index < eagerKitCount} label={kit} />
+              <ItemCard isFirst={index < eagerKitCount} label={kit} />
             </div>
           ))}
         </div>
@@ -169,16 +169,16 @@ const kits = schoolLabels.filter(
     touch-action: pan-y pinch-zoom;
 
     @media (--screen-from-45) {
-      --label-picture-ratio: 1 / 0.86;
+      --item-card-picture-ratio: 1 / 0.86;
     }
 
     @media (--screen-from-60) {
-      --label-name-height: calc(3.25 * var(--stage-unit));
-      --label-rows: minmax(0, 1fr) auto;
+      --item-card-name-height: calc(3.25 * var(--stage-unit));
+      --item-card-rows: minmax(0, 1fr) auto;
     }
 
     @media (--small-screen) {
-      --label-picture-ratio: 1 / 0.78;
+      --item-card-picture-ratio: 1 / 0.78;
     }
   }
 
@@ -220,7 +220,7 @@ const kits = schoolLabels.filter(
 
     @media (--small-screen) {
       --child-height: 10.5rem;
-      --label-name-height: 2.5rem;
+      --item-card-name-height: 2.5rem;
       padding: var(--space-4) 0 0;
       width: calc(100% + 2 * var(--main-gutter));
     }

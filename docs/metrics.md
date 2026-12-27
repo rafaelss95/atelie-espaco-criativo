@@ -47,7 +47,7 @@ The recorder holds a recording until the visitor does something after it starts.
 
 Every event of an item carries its `label`. PostHog also counts the pages and the clicks by itself.
 
-A click carries `location`, the part of the page it came from, which is the `data-part` around the link. A click means that WhatsApp was called, not that an order was made. On the page of an item every WhatsApp link carries the order, so the click tells what was chosen.
+A click carries `location`, the part of the page it came from, which is the `data-part` around the link. A new name for that part splits its clicks in PostHog in two, so `label-order-link` keeps its name. A click means that WhatsApp was called, not that an order was made. On the page of an item every WhatsApp link carries the order, so the click tells what was chosen.
 
 | Property       | What it tells                                                                   |
 | -------------- | ------------------------------------------------------------------------------- |

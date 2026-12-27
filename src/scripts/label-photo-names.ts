@@ -7,15 +7,15 @@ import { labelUsesNote } from '#source/copy';
 const REPEATED_SPACE_PATTERN = /\s+/gu;
 
 export function startLabelPhotoNames({ signal }: Page): void {
-  const galleries = findParts('label-gallery', HTMLElement);
+  const galleries = findParts('item-gallery', HTMLElement);
   const write = (): void => {
     for (const gallery of galleries) {
-      writeNames(findParts('label-use-name', SVGGElement, gallery), labelText(gallery.dataset));
+      writeNames(findParts('item-use-name', SVGGElement, gallery), labelText(gallery.dataset));
       writeNotes(gallery);
     }
   };
-  findPart('label-form', HTMLFormElement)?.addEventListener('input', write, { signal });
-  writeWithFont(findPart('label-use-name', SVGGElement), write).catch(reportError);
+  findPart('item-form', HTMLFormElement)?.addEventListener('input', write, { signal });
+  writeWithFont(findPart('item-use-name', SVGGElement), write).catch(reportError);
 }
 
 function writeNotes(gallery: HTMLElement): void {

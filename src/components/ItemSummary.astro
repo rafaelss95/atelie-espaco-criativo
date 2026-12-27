@@ -1,0 +1,219 @@
+---
+import FormerPrice from '#components/FormerPrice.astro';
+import Price from '#components/Price.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy } from '#source/copy';
+import {
+  firstPrice,
+  hasPricedChoice,
+  schoolLabelOriginalPrice,
+} from '#source/school-label-price';
+import { wholeMeasures } from '#source/whole-measures';
+
+type Props = { label: SchoolLabel };
+
+const { label } = Astro.props;
+const isStartingPrice = hasPricedChoice(label.options);
+const originalPrice = schoolLabelOriginalPrice(label);
+---
+<div class="item-summary" data-part="item-summary">
+  <div class="item-summary-layout" data-category={label.category}>
+    <h1 class="item-summary-title title" data-part="item-summary-title">
+      {label.name}
+    </h1>
+    <p class="item-summary-price">
+      {(isStartingPrice || originalPrice != null) && (
+        <span class="item-summary-former item-summary-line">
+          <span class="item-summary-words">
+            {originalPrice == null ? (
+              copy.text.startingPriceLabel
+            ) : (
+              <FormerPrice
+                amount={originalPrice}
+                isStartingPrice={isStartingPrice}
+              />
+            )}
+          </span>
+        </span>
+      )}{' '}
+      <span class="item-summary-final item-summary-line">
+        {originalPrice != null && (
+          <span class="item-summary-words">{copy.text.priceForOnlyWords}</span>
+        )}{' '}
+        <strong class="item-summary-amount">
+          <Price amount={firstPrice(label)} />
+        </strong>
+      </span>
+    </p>
+    <p class="item-summary-detail" data-part="item-summary-material">
+      <strong class="item-summary-material">
+        {wholeMeasures(label.material)}
+      </strong>{' '}
+      {label.materialUse}
+    </p>
+  </div>
+</div>
+<style>
+  .item-summary {
+    container-type: inline-size;
+    grid-area: var(--summary-area, auto);
+
+    @media (--large-screen) {
+      padding: var(--space-6) var(--space-18);
+    }
+
+    @media (--screen-45-to-60) {
+      padding: var(--space-14) var(--space-16);
+    }
+
+    @media (--screen-60-to-80) {
+      padding: 0 var(--space-18) var(--space-12);
+    }
+
+    @media (--screen-from-60) {
+      border-bottom: var(--line-thin);
+    }
+
+    @media (--small-screen) {
+      padding: var(--space-10) var(--space-16);
+    }
+  }
+
+  .item-summary-amount {
+    font-weight: 900;
+  }
+
+  .item-summary-detail {
+    color: var(--color-text-muted);
+    line-height: var(--line-height-snug);
+    text-align: var(--summary-detail-alignment, end);
+    text-wrap: balance;
+
+    @media (--screen-45-to-80) {
+      --summary-detail-alignment: start;
+      align-self: start;
+      grid-area: var(--summary-detail-area, auto / 1 / auto / -1);
+      padding-top: var(--space-4);
+    }
+
+    @media (--screen-from-45) {
+      font-size: var(--font-size-15);
+    }
+
+    @media (--small-screen) {
+      font-size: var(--font-size-14);
+    }
+  }
+
+  .item-summary-final {
+    grid-column: var(--summary-final-column, 1 / -1);
+    grid-row: var(--summary-final-row, auto);
+    padding-bottom: var(--space-2);
+  }
+
+  .item-summary-former {
+    grid-column: 2;
+  }
+
+  .item-summary-layout {
+    display: grid;
+
+    @container (width < 13rem) {
+      --summary-columns: minmax(0, 1fr);
+      --summary-detail-alignment: start;
+    }
+
+    @container (width >= 36rem) {
+      --summary-detail-area: 2 / 1;
+      --summary-final-column: 2;
+    }
+
+    @media (--large-screen) {
+      align-items: center;
+      grid-template: minmax(2.25rem, auto) / auto minmax(0, 1fr);
+    }
+
+    @media (--screen-45-to-80) {
+      --summary-amount-size: clamp(1.5rem, 7vw, 2.125rem);
+      --summary-line-height: calc(var(--summary-amount-size) * 1.1);
+      align-items: baseline;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    @media (--screen-from-45) {
+      column-gap: var(--space-16);
+    }
+
+    @media (--small-screen) {
+      align-items: center;
+      gap: var(--space-4) var(--space-8);
+      grid-template-columns: var(
+        --summary-columns,
+        minmax(min-content, 1fr) auto
+      );
+      min-height: var(
+        --summary-narrow-sheet-height,
+        var(--summary-sheet-height, 2.25rem)
+      );
+    }
+  }
+
+  .item-summary-layout[data-category='sheet'] {
+    @container (width < 18.8rem) {
+      --summary-narrow-sheet-height: calc(
+        3 * var(--font-size-label-name) + 0.0625rem
+      );
+    }
+
+    @container (width < 32rem) {
+      --summary-sheet-height: calc(2 * var(--font-size-label-name));
+    }
+
+    @media (--screen-60-to-80) {
+      --summary-final-row: 2;
+      --summary-title-rows: 1 / span 2;
+    }
+  }
+
+  .item-summary-line {
+    font-size: var(--summary-amount-size);
+    justify-self: end;
+    line-height: var(--summary-line-height);
+    white-space: nowrap;
+  }
+
+  .item-summary-material {
+    color: var(--color-text);
+    display: block;
+  }
+
+  .item-summary-price {
+    color: var(--color-text-muted);
+    font-weight: 700;
+
+    @media (--large-screen) {
+      display: none;
+    }
+
+    @media (--screen-45-to-80) {
+      display: contents;
+    }
+
+    @media (--small-screen) {
+      display: none;
+    }
+  }
+
+  .item-summary-title {
+    font-size: var(--font-size-label-name);
+    grid-column: 1;
+    grid-row: var(--summary-title-rows, auto);
+    line-height: var(--summary-line-height, var(--line-height-flat));
+    overflow-wrap: break-word;
+  }
+
+  .item-summary-words {
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-flat);
+  }
+</style>

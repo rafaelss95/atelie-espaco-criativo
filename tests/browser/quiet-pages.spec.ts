@@ -35,7 +35,7 @@ test('the chosen theme survives a visit without a reload', async ({ page }) => {
 async function visitKit(page: Page): Promise<void> {
   await page.getByRole('main').getByRole('link', { name: KIT_CARD_NAME }).click();
   await expect(page).toHaveURL(new RegExp(`${KIT_PATH}$`, 'u'));
-  await expect(page.locator('[data-part="label-form"]')).toBeVisible();
+  await expect(page.locator('[data-part="item-form"]')).toBeVisible();
 }
 
 function watchProblems(page: Page): string[] {

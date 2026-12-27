@@ -14,7 +14,7 @@ import {
   hiddenRoom,
   openGalleryWithoutMotion,
   shownSlide,
-} from '#tests/browser/helpers/label-gallery';
+} from '#tests/browser/helpers/item-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 import {
   desktopViewport,
@@ -125,7 +125,7 @@ test('a tap on the supplies or on the words of a size opens its photo', async ({
   for (const size of labelSizes) {
     const line = lineOf(page, size);
     for (const part of [
-      line.locator('[data-part="label-supply"]').last(),
+      line.locator('[data-part="school-supply"]').last(),
       line.getByText(size.use),
     ]) {
       await expectOpenedBy(part, size);

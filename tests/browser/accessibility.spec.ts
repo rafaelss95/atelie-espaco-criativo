@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { choicesOf, openPhoto, pageGallery } from '#tests/browser/helpers/label-gallery';
+import { choicesOf, openPhoto, pageGallery } from '#tests/browser/helpers/item-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { menuButton } from '#tests/browser/helpers/navigation';
 import { ThemeName } from '#tests/browser/helpers/themes';

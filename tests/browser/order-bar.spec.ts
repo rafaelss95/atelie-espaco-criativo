@@ -51,7 +51,7 @@ test('the bar comes from the home page in its place @safari @no-tablet', async (
   await page.setViewportSize(phoneViewport);
   await watchMoves(page);
   await page.goto('/');
-  await page.locator('[data-part="school-label-card"]').filter({ hasText: SHEET_NAME }).click();
+  await page.locator('[data-part="item-card"]').filter({ hasText: SHEET_NAME }).click();
   await expect(barOf(page)).toBeInViewport({ ratio: 1 });
   await settle(barOf(page));
   expect(await movedParts(page)).not.toContain(BAR_PART);

@@ -51,7 +51,7 @@ for (const viewport of [tabletViewport, phoneViewport]) {
     await page.setViewportSize(viewport);
     await page.goto(PAGE_PATH);
     await page
-      .locator('[data-part="label-form"] [data-part="radio-group"]')
+      .locator('[data-part="item-form"] [data-part="radio-group"]')
       .scrollIntoViewIfNeeded();
     await expect(page.locator('[data-part="student-checkbox"]').getByRole('img')).toBeVisible();
     await expect(page.locator(PILE).filter({ visible: true })).toHaveCount(0);
