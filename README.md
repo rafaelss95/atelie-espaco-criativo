@@ -24,17 +24,17 @@ CI runs the same checks on each pull request, checks that its title is a Convent
 
 ## Docs
 
-Read the coding standards before any change, and the doc of the part you change.
+Read the coding standards before any change, and the doc of the part you change. `pnpm run format` writes this list from the title and the first sentence of each doc.
 
-<!-- sort:docs -->
+<!-- docs -->
 
-- [Coding standards](docs/coding-standards.md) hold the rules of the code, the files, and the verification
-- [Extra](docs/extra.md) covers the child that a visitor adds to an item, on every page that shows it
-- [Home page](docs/home-page.md) covers each section of the home page
-- [Interface](docs/interface.md) covers what the pages share, such as the header, the order buttons, the motion, and the address of a dialog
-- [Metrics](docs/metrics.md) says what the site measures and what it never sends
-- [Page of an item](docs/item-page.md) covers the layout, the prices, the fields, and the order bar
-- [Photos of an item](docs/item-photos.md) covers the photos, their larger view, and the words of the order on them
-- [Shop data](docs/shop-data-api.md) covers the database, the API, and the migrations
+- [Coding standards](docs/coding-standards.md): These rules apply to every change in this repository
+- [Extra](docs/extra.md): These rules cover the child that a visitor adds to any item, on every page that shows it
+- [Home page](docs/home-page.md): These rules cover the sections of the home page
+- [Interface](docs/interface.md): These rules cover what the pages of the shop share, such as the header, the order buttons, the motion, and the address of a dialog
+- [Metrics](docs/metrics.md): The shop measures the visits and records how people use the site, the same way as the Natal Colorido shop
+- [Page of an item](docs/item-page.md): These rules cover the page of every item, with its layout, its prices, its fields, and its order bar
+- [Photos of an item](docs/item-photos.md): These rules cover the photos of every item, on its page, enlarged, and on its card, and the words of the order on them
+- [Shop data](docs/shop-data-api.md): Cloudflare D1 stores the customer feedback and the school labels
 
-<!-- /sort:docs -->
+<!-- /docs -->

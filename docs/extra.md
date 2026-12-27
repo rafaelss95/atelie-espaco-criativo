@@ -1,6 +1,6 @@
 # Extra
 
-These rules cover the child that a visitor adds to any item. [Shop data](shop-data-api.md) says where its price comes from.
+These rules cover the child that a visitor adds to any item, on every page that shows it. [Shop data](shop-data-api.md) says where its price comes from.
 
 The extra is the child as a drawing, with the hair and the uniform of the child. No text calls it a doll.
 
