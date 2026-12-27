@@ -60,20 +60,20 @@ class LetteredPicture {
     if (this.#element.hasAttribute('hidden')) {
       this.#element.removeAttribute('hidden');
       this.#loadPicture();
-      this.#loadFonts().catch(reportError);
+      this.#loadFont().catch(reportError);
     }
-    const gallery = this.#element.closest<HTMLElement>('[data-part="label-gallery"]');
-    const { name, schoolClass } = labelText(gallery?.dataset ?? {});
+    const { name, schoolClass } = labelText(this.#element.dataset);
     for (const { isName, layouts } of this.#fields) {
       writeLayouts(layouts, isName ? name : schoolClass);
     }
     this.#show();
   }
 
-  async #loadFonts(): Promise<void> {
-    const lines = findParts('lettering-line', SVGTextElement, this.#element);
-    const fonts = new Set(lines.map((line) => fontOf(line)));
-    await Promise.all([...fonts].map((font) => document.fonts.load(font)));
+  async #loadFont(): Promise<void> {
+    const line = findPart('lettering-line', SVGTextElement, this.#element);
+    if (line != null) {
+      await document.fonts.load(fontOf(line));
+    }
     const fields = findParts('lettering-field', SVGGElement, this.#element);
     this.#fields = fields.map((field) => letteringField(field));
     this.write();
@@ -112,11 +112,10 @@ function letteringField(field: SVGGElement): LetteringField {
 }
 
 function letteringSpot(line: SVGTextElement): LetteringSpot {
-  const { middle, rise, room, size } = line.dataset;
+  const { middle, room, size } = line.dataset;
   const widthOf = widthMeter(line);
   return {
     middle: numberFrom(middle),
-    rise: numberFrom(rise),
     room: numberFrom(room),
     size: numberFrom(size),
     widthOf: (text) => widthOf(printedText(line, text)),

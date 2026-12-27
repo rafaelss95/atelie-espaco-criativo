@@ -1,13 +1,13 @@
 ---
-import { Picture } from 'astro:assets';
 import giftKeychain from '#assets/gift-keychain.webp';
+import OrderPicture from '#components/OrderPicture.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { isStickerSize } from '#source/school-label-count';
 import { wholeMeasures } from '#source/whole-measures';
 
-type Props = { label: SchoolLabel };
+type Props = { idPrefix: string; label: SchoolLabel };
 
-const { label } = Astro.props;
+const { idPrefix, label } = Astro.props;
 const items = label.items.filter((item) => !isStickerSize(item));
 ---
 {items.length > 0 && (
@@ -23,18 +23,18 @@ const items = label.items.filter((item) => !isStickerSize(item));
           )}
         </span>
         <span class="included-gifts-gift" data-part="label-gifts">
-          {Array.from({ length: count }, () => (
-            <Picture
-              alt=""
-              class="included-gifts-keychain"
-              fallbackFormat="webp"
-              formats={['avif']}
-              height={160}
-              quality={65}
-              sizes="(width >= 80rem) 5.75rem, (width > 60rem) 8.25rem, 2.625rem"
-              src={giftKeychain}
-              widths={[92, 126, 184, 264]}
-            />
+          {Array.from({ length: count }, (_gift, index) => (
+            <span class="included-gifts-keychain" data-part="gift-keychain">
+              <OrderPicture
+                alt=""
+                idPrefix={`${idPrefix}-${String(index)}`}
+                pictureName="gift-keychain"
+                quality={65}
+                sizes="(width >= 80rem) 5.75rem, (width > 60rem) 8.25rem, 2.625rem"
+                src={giftKeychain}
+                widths={[92, 126, 184, 264]}
+              />
+            </span>
           ))}
         </span>
       </li>
@@ -63,10 +63,9 @@ const items = label.items.filter((item) => !isStickerSize(item));
   }
 
   .included-gifts-keychain {
+    aspect-ratio: 91 / 160;
     display: block;
-    filter: var(--cutout-filter);
     height: var(--items-keychain-height, 4.5rem);
-    width: auto;
   }
 
   .included-gifts-note {

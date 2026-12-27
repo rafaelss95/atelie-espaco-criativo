@@ -18,7 +18,6 @@ import {
   expectLetteredPicture,
   expectLettersInPlace,
   letteredPictureOf,
-  loadedLabelFonts,
 } from '#tests/browser/helpers/lettered-picture';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { crowdedOrder, fillOrder } from '#tests/browser/helpers/order-fields';
@@ -115,9 +114,7 @@ test('the first photo goes back to its own names when the order loses its words'
   await expect(letteredPictureOf(gallery)).toHaveCSS('opacity', '0');
 });
 
-test('the photo with no names and the letters of the labels wait for the writing', async ({
-  page,
-}) => {
+test('the photo with no names waits for the writing', async ({ page }) => {
   const files: string[] = [];
   await page.goto(KIT_PATH);
   await settlePage(page);
@@ -125,11 +122,8 @@ test('the photo with no names and the letters of the labels wait for the writing
     files.push(request.resourceType());
   });
   await expect(letteredPictureOf(pageGallery(page))).toBeHidden();
-  expect(await loadedLabelFonts(page)).toStrictEqual([]);
   await page.locator('[name="person-name"]').focus();
   await expect.poll(() => files).toContain('image');
-  await expect.poll(() => files).toContain('font');
-  await expect.poll(() => loadedLabelFonts(page)).not.toStrictEqual([]);
   await expect(letteredPictureOf(pageGallery(page))).not.toHaveAttribute('data-shown');
 });
 

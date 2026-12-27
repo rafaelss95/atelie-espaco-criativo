@@ -33,7 +33,7 @@ for (const [slug, giftCount] of Object.entries(giftsBySlug)) {
     await page.goto(`/catalogo/${slug}`);
     await expect(page.locator('[data-part="label-contents"]')).toBeVisible();
     const gifts = page.locator('[data-part="label-gifts"]').filter({ visible: true });
-    await expect(gifts.locator('img')).toHaveCount(giftCount);
+    await expect(gifts.locator('img').filter({ visible: true })).toHaveCount(giftCount);
   });
 }
 

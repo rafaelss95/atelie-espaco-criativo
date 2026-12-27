@@ -85,7 +85,11 @@ const useSizes = isOnPage
               {use == null && label != null && (
                 <Fragment>
                   <ItemPhoto label={label} place={place} />
-                  <LetteredPicture label={label} place={place}>
+                  <LetteredPicture
+                    idPrefix={`${place}-${label.pictureName}`}
+                    pictureName={label.pictureName}
+                    place={place}
+                  >
                     <ItemPhoto
                       label={label}
                       names={PhotoNames.ERASED}

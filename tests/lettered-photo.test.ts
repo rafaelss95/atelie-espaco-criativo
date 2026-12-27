@@ -1,16 +1,16 @@
-import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { LabelFont, labelFontFiles } from '#source/label-font';
-import { letteredPhoto, letteringFonts } from '#source/lettered-photo';
+import { letteredPhoto } from '#source/lettered-photo';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { activeSchoolLabels } from '#source/school-labels';
 
 const NUMBER_PATTERN = /^(?:-?\d+(?:\.\d+)? ){5}-?\d+(?:\.\d+)?$/u;
+const extraNames = ['boy-label-paper', 'gift-keychain', 'girl-label-paper', 'student-labels'];
 const labels = await activeSchoolLabels();
-const photos = labels.flatMap(({ pictureName }) => letteredPhoto(pictureName) ?? []);
+const pictureNames = [labels.map(({ pictureName }) => pictureName), extraNames].flat();
+const photos = pictureNames.flatMap((pictureName) => letteredPhoto(pictureName) ?? []);
 
-test('the photo of every item has the measures of its labels', () => {
-  expect(photos).toHaveLength(labels.length);
+test('the photo of every item and of every extra has the measures of its labels', () => {
+  expect(photos).toHaveLength(pictureNames.length);
 });
 
 test('every photo has a place for the name and a place for the class', () => {
@@ -40,12 +40,6 @@ test('only the kits have an upright photo', () => {
   const upright = labels.filter(({ pictureName }) => letteredPhoto(pictureName)?.portrait != null);
   const kits = labels.filter(({ category }) => category === SchoolLabelCategory.KIT);
   expect(upright).toStrictEqual(kits);
-});
-
-test('every font of the labels has its file and letters a photo', () => {
-  const fonts = new Set(photos.flatMap((photo) => letteringFonts(photo)));
-  expect([...fonts].toSorted()).toStrictEqual(Object.values(LabelFont).toSorted());
-  expect(Object.values(labelFontFiles).filter((file) => !existsSync(file))).toStrictEqual([]);
 });
 
 test('a picture with no measures has no letters', () => {

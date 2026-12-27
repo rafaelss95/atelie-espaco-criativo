@@ -6,40 +6,60 @@
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 107.5,
-            "middle": 3.15,
-            "rise": 0.343,
-            "room": 220,
-            "size": 45.55,
-            "transform": "scale(0.8 1)"
+            "left": 86,
+            "middle": 11.3,
+            "room": 176,
+            "size": 44.14
           }
         ],
         [
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 107.5,
-            "middle": -12.5,
-            "rise": 0.343,
-            "room": 220,
-            "size": 37.96,
-            "transform": "scale(0.8 1)"
+            "left": 86,
+            "middle": -5.5,
+            "room": 176,
+            "size": 36.78
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 115,
-            "middle": 24.5,
-            "rise": 0.343,
-            "room": 200,
-            "size": 36.5,
-            "transform": "scale(0.8 1)"
+            "left": 95,
+            "middle": 33.5,
+            "room": 150,
+            "size": 36.78
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "isUppercase": true,
+            "left": 86,
+            "middle": -10.5,
+            "room": 176,
+            "size": 25.89
+          },
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "isUppercase": true,
+            "left": 95,
+            "middle": 15.5,
+            "room": 150,
+            "size": 25.89
+          },
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "isUppercase": true,
+            "left": 95,
+            "middle": 41.5,
+            "room": 150,
+            "size": 25.89
           }
         ]
       ],
@@ -48,14 +68,11 @@
         {
           "anchor": "middle",
           "fill": "#cd1058",
-          "font": "coiny",
           "isUppercase": true,
-          "left": 152.5,
-          "middle": 72.25,
-          "rise": 0.343,
-          "room": 140,
-          "size": 22.63,
-          "transform": "scale(0.8 1)"
+          "left": 120,
+          "middle": 83.25,
+          "room": 118,
+          "size": 23.84
         }
       ]
     },
@@ -65,40 +82,60 @@
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 82.5,
-            "middle": 5.9,
-            "rise": 0.343,
-            "room": 165,
-            "size": 28.03,
-            "transform": "scale(0.8 1)"
+            "left": 68,
+            "middle": 11.95,
+            "room": 134,
+            "size": 29.43
           }
         ],
         [
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 82.5,
-            "middle": -5,
-            "rise": 0.343,
-            "room": 165,
-            "size": 23.36,
-            "transform": "scale(0.8 1)"
+            "left": 68,
+            "middle": 0,
+            "room": 134,
+            "size": 24.52
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 82.5,
-            "middle": 20,
-            "rise": 0.343,
-            "room": 140,
-            "size": 23.36,
-            "transform": "scale(0.8 1)"
+            "left": 70,
+            "middle": 27.5,
+            "room": 112,
+            "size": 24.52
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "isUppercase": true,
+            "left": 68,
+            "middle": -4.25,
+            "room": 134,
+            "size": 19.75
+          },
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "isUppercase": true,
+            "left": 70,
+            "middle": 15.25,
+            "room": 112,
+            "size": 19.75
+          },
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "isUppercase": true,
+            "left": 70,
+            "middle": 34.75,
+            "room": 112,
+            "size": 19.75
           }
         ]
       ],
@@ -107,14 +144,11 @@
         {
           "anchor": "middle",
           "fill": "#cd1058",
-          "font": "coiny",
           "isUppercase": true,
-          "left": 82.5,
-          "middle": 61.75,
-          "rise": 0.343,
-          "room": 135,
-          "size": 18.25,
-          "transform": "scale(0.8 1)"
+          "left": 68,
+          "middle": 65.25,
+          "room": 112,
+          "size": 18.39
         }
       ]
     },
@@ -124,14 +158,11 @@
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 98.75,
-            "middle": 0.25,
-            "rise": 0.343,
-            "room": 197.5,
-            "size": 16.79,
-            "transform": "scale(0.8 1)"
+            "left": 79,
+            "middle": 1.75,
+            "room": 158,
+            "size": 15.67
           }
         ]
       ],
@@ -140,14 +171,11 @@
         {
           "anchor": "middle",
           "fill": "#cd1058",
-          "font": "coiny",
           "isUppercase": true,
-          "left": 92.5,
-          "middle": 20.5,
-          "rise": 0.343,
-          "room": 112.5,
-          "size": 14.6,
-          "transform": "scale(0.8 1)"
+          "left": 79,
+          "middle": 23,
+          "room": 100,
+          "size": 13.62
         }
       ]
     },
@@ -157,40 +185,60 @@
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 78.75,
-            "middle": 9.3,
-            "rise": 0.343,
-            "room": 162.5,
-            "size": 29.78,
-            "transform": "scale(0.8 1)"
+            "left": 65,
+            "middle": 17.2,
+            "room": 126,
+            "size": 29.43
           }
         ],
         [
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 78.75,
-            "middle": -1,
-            "rise": 0.343,
-            "room": 162.5,
-            "size": 24.82,
-            "transform": "scale(0.8 1)"
+            "left": 65,
+            "middle": 5,
+            "room": 126,
+            "size": 24.52
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
-            "font": "coiny",
             "isUppercase": true,
-            "left": 76.25,
-            "middle": 23.25,
-            "rise": 0.343,
-            "room": 140,
-            "size": 24.09,
-            "transform": "scale(0.8 1)"
+            "left": 65,
+            "middle": 33,
+            "room": 120,
+            "size": 24.52
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "isUppercase": true,
+            "left": 65,
+            "middle": -1.5,
+            "room": 126,
+            "size": 20.44
+          },
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "isUppercase": true,
+            "left": 65,
+            "middle": 19.5,
+            "room": 124,
+            "size": 20.44
+          },
+          {
+            "anchor": "middle",
+            "fill": "#e20e5e",
+            "isUppercase": true,
+            "left": 65,
+            "middle": 40.5,
+            "room": 124,
+            "size": 20.44
           }
         ]
       ],
@@ -199,19 +247,17 @@
         {
           "anchor": "middle",
           "fill": "#cd1058",
-          "font": "coiny",
           "isUppercase": true,
-          "left": 81.25,
-          "middle": 55.25,
-          "rise": 0.343,
-          "room": 115,
-          "size": 18.25,
-          "transform": "scale(0.8 1)"
+          "left": 65,
+          "middle": 68.25,
+          "room": 104,
+          "size": 18.39
         }
       ]
     }
   ],
-  "portrait": { "left": -290, "top": -400 },
+  "page": { "height": 700, "width": 760 },
+  "portrait": { "height": 1448, "left": -290, "top": -400, "width": 1086 },
   "sheets": [
     {
       "covers": "M228 211.1L249.2 213.3L359 276.6L364 295.6L295.6 416L274.5 423.1L158.4 354.7L152.9 333.6ZM356.8 325.2L371.6 312.5L502.5 279.6L516 291.4L552.4 426.5L544.8 441.3L416 475.1L399.1 466.6ZM291.4 180.7L324.3 186.7L316.7 247L301.9 253.4L279.6 242.8ZM530 339.9L587 301.5L599.7 306.2L604.7 327.3L544.8 361.5L532.9 356.8Z",

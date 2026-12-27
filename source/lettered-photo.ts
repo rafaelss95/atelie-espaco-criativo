@@ -1,5 +1,3 @@
-import { LabelFont } from '#source/label-font';
-
 const photos = import.meta.glob<LetteredPhoto>('./lettered-photos/*.json', {
   eager: true,
   import: 'default',
@@ -7,12 +5,6 @@ const photos = import.meta.glob<LetteredPhoto>('./lettered-photos/*.json', {
 
 export function letteredPhoto(pictureName: string): LetteredPhoto | null {
   return photos[`./lettered-photos/${pictureName}.json`] ?? null;
-}
-
-export function letteringFonts({ designs }: LetteredPhoto): ReadonlyArray<LabelFont> {
-  const lines = designs.flatMap(({ layouts, schoolClass }) => [layouts.flat(), schoolClass].flat());
-  const names = new Set(lines.map(({ font }) => font));
-  return Object.values(LabelFont).filter((font) => names.has(font));
 }
 
 type LabelDesign = {
@@ -35,18 +27,17 @@ type LabelSheet = {
 
 export type LetteredPhoto = {
   designs: ReadonlyArray<LabelDesign>;
-  portrait?: PhotoCorner;
+  page: PhotoSize;
+  portrait?: PhotoPlace;
   sheets: ReadonlyArray<LabelSheet>;
 };
 
 export type LetteringLine = {
   anchor: string;
   fill: string;
-  font: string;
   isUppercase?: boolean;
   left: number;
   middle: number;
-  rise: number;
   room: number;
   size: number;
   stroke?: string;
@@ -54,4 +45,6 @@ export type LetteringLine = {
   transform?: string;
 };
 
-type PhotoCorner = { left: number; top: number };
+type PhotoPlace = { height: number; left: number; top: number; width: number };
+
+type PhotoSize = { height: number; width: number };

@@ -3,10 +3,10 @@ import { largePhoneViewport } from '#tests/browser/helpers/viewports';
 
 const pictures = [
   {
-    part: '[data-part="student-checkbox"] .student-checkbox-pictures-labels',
+    part: '[data-part="student-checkbox"] .student-checkbox-pictures-labels > span > picture > img',
     path: '/catalogo/kit-basico',
   },
-  { part: '[data-part="student-section"] .label-with-student-paper', path: '/' },
+  { part: '[data-part="student-section"] .label-with-student-paper img', path: '/' },
 ];
 
 test.use({ deviceScaleFactor: 3, viewport: largePhoneViewport });

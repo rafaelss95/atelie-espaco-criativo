@@ -1,7 +1,6 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import postcssCustomMedia from 'postcss-custom-media';
-import { LabelFont, labelFontFiles, labelFontVariable } from '#source/label-font';
 import { answerWithLocalApi } from '#source/local-api';
 import { shop } from '#source/shop';
 
@@ -24,22 +23,20 @@ export default defineConfig({
       weight: 600,
     }),
     shopFont({
+      cssVariable: '--font-label',
+      fallbacks: ['sans-serif'],
+      file: 'src/assets/fonts/chewy.woff2',
+      hasFallbackSizes: false,
+      name: 'Chewy',
+      weight: 400,
+    }),
+    shopFont({
       cssVariable: '--font-text',
       fallbacks: ['Trebuchet MS', 'sans-serif'],
       file: 'src/assets/fonts/nunito.woff2',
       name: 'Nunito',
       weight: '200 1000',
     }),
-    ...Object.values(LabelFont).map((font) =>
-      shopFont({
-        cssVariable: labelFontVariable(font),
-        fallbacks: ['sans-serif'],
-        file: labelFontFiles[font],
-        hasFallbackSizes: false,
-        name: font,
-        weight: 400,
-      }),
-    ),
   ],
   scopedStyleStrategy: 'class',
   site: shop.website,
