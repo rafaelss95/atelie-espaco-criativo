@@ -2,13 +2,12 @@ import { numberOrNull } from '@rafaelss95/toolkit/parsed-number';
 import type { Page } from '#scripts/state';
 import type { LetteringSpot, WrittenLine } from '#source/lettering-lines';
 import { findPart, findParts } from '#scripts/elements';
-import { labelText, widthMeter } from '#scripts/label-names';
+import { fontOf, labelText, widthMeter } from '#scripts/label-names';
 import { isWrittenOnLabels, orderWords } from '#scripts/order-words';
 import { LabelGalleryPlace } from '#source/label-gallery-place';
 import { letteringLines } from '#source/lettering-lines';
 
 const LANGUAGE = 'pt-BR';
-const FONT_SIZE_IN_PIXELS = 100;
 const emptyLine = { baseline: 0, size: 0, text: '' };
 
 export function startLetteredPictures({ signal }: Page): void {
@@ -60,20 +59,20 @@ class LetteredPicture {
     if (this.#element.hasAttribute('hidden')) {
       this.#element.removeAttribute('hidden');
       this.#loadPicture();
-      this.#loadFonts().catch(reportError);
+      this.#loadFont().catch(reportError);
     }
-    const gallery = this.#element.closest<HTMLElement>('[data-part="label-gallery"]');
-    const { name, schoolClass } = labelText(gallery?.dataset ?? {});
+    const { name, schoolClass } = labelText(this.#element.dataset);
     for (const { isName, layouts } of this.#fields) {
       writeLayouts(layouts, isName ? name : schoolClass);
     }
     this.#show();
   }
 
-  async #loadFonts(): Promise<void> {
-    const lines = findParts('lettering-line', SVGTextElement, this.#element);
-    const fonts = new Set(lines.map((line) => fontOf(line)));
-    await Promise.all([...fonts].map((font) => document.fonts.load(font)));
+  async #loadFont(): Promise<void> {
+    const line = findPart('lettering-line', SVGTextElement, this.#element);
+    if (line != null) {
+      await document.fonts.load(fontOf(line));
+    }
     const fields = findParts('lettering-field', SVGGElement, this.#element);
     this.#fields = fields.map((field) => letteringField(field));
     this.write();
@@ -92,11 +91,6 @@ class LetteredPicture {
   }
 }
 
-function fontOf(line: Element): string {
-  const { fontFamily, fontWeight } = getComputedStyle(line);
-  return `${fontWeight} ${String(FONT_SIZE_IN_PIXELS)}px ${fontFamily}`;
-}
-
 function hasOrderWords(): boolean {
   return Object.values(orderWords()).some((words) => words.length > 0);
 }
@@ -112,11 +106,10 @@ function letteringField(field: SVGGElement): LetteringField {
 }
 
 function letteringSpot(line: SVGTextElement): LetteringSpot {
-  const { middle, rise, room, size } = line.dataset;
+  const { middle, room, size } = line.dataset;
   const widthOf = widthMeter(line);
   return {
     middle: numberFrom(middle),
-    rise: numberFrom(rise),
     room: numberFrom(room),
     size: numberFrom(size),
     widthOf: (text) => widthOf(printedText(line, text)),

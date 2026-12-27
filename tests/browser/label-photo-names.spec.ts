@@ -1,7 +1,8 @@
-import type { Locator } from '@playwright/test';
+import type { APIRequestContext, Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy, labelUsesNote } from '#source/copy';
 import { boxesOf, boxOf } from '#tests/browser/helpers/boxes';
+import { holdFiles } from '#tests/browser/helpers/hold-files';
 import {
   choicesOf,
   expectLabels,
@@ -18,7 +19,6 @@ import {
   expectLetteredPicture,
   expectLettersInPlace,
   letteredPictureOf,
-  loadedLabelFonts,
 } from '#tests/browser/helpers/lettered-picture';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { crowdedOrder, fillOrder } from '#tests/browser/helpers/order-fields';
@@ -31,6 +31,7 @@ import {
 } from '#tests/browser/helpers/viewports';
 
 const KIT_PATH = '/catalogo/kit-basico';
+const LABEL_FONT_PATTERN = /font-family:Chewy[^}]*?(?<file>[\da-f]+)\.woff2/u;
 const NARROWEST_SHARE = 3;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
 const THEME_WORD_COUNT = 3;
@@ -52,6 +53,23 @@ const items = [
   { labelCount: 18, path: KIT_PATH },
 ];
 const order = { name: 'Ana', schoolClass: '2º B' };
+
+test('a label font that comes late leaves no name in the size of another font @safari', async ({
+  page,
+  request,
+}) => {
+  const release = await holdFiles(page, await labelFontOf(request));
+  await page.goto(KIT_PATH, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
+  await fillOrder(page, crowdedOrder);
+  const early = await sizesOf(page);
+  release();
+  await expect.poll(() => sizesOf(page)).not.toStrictEqual(early);
+  const late = await sizesOf(page);
+  await fillOrder(page, { ...crowdedOrder, name: '' });
+  await fillOrder(page, crowdedOrder);
+  expect(late).toStrictEqual(await sizesOf(page));
+});
 
 for (const { labelCount, path } of items) {
   test(`every label in the photos of ${path} takes the order while it is written @safari`, async ({
@@ -115,9 +133,7 @@ test('the first photo goes back to its own names when the order loses its words'
   await expect(letteredPictureOf(gallery)).toHaveCSS('opacity', '0');
 });
 
-test('the photo with no names and the letters of the labels wait for the writing', async ({
-  page,
-}) => {
+test('the photo with no names waits for the writing', async ({ page }) => {
   const files: string[] = [];
   await page.goto(KIT_PATH);
   await settlePage(page);
@@ -125,11 +141,8 @@ test('the photo with no names and the letters of the labels wait for the writing
     files.push(request.resourceType());
   });
   await expect(letteredPictureOf(pageGallery(page))).toBeHidden();
-  expect(await loadedLabelFonts(page)).toStrictEqual([]);
   await page.locator('[name="person-name"]').focus();
   await expect.poll(() => files).toContain('image');
-  await expect.poll(() => files).toContain('font');
-  await expect.poll(() => loadedLabelFonts(page)).not.toStrictEqual([]);
   await expect(letteredPictureOf(pageGallery(page))).not.toHaveAttribute('data-shown');
 });
 
@@ -248,4 +261,16 @@ async function expectNarrowNames(gallery: Locator): Promise<void> {
   for (const { width } of await boxesOf(slide.locator('[data-part="label-use-name"]'))) {
     expect(width).toBeLessThan(photoWidth / NARROWEST_SHARE);
   }
+}
+
+async function labelFontOf(request: APIRequestContext): Promise<RegExp> {
+  const response = await request.get(KIT_PATH);
+  const file = LABEL_FONT_PATTERN.exec(await response.text())?.groups?.file ?? '';
+  expect(file).not.toBe('');
+  return new RegExp(file, 'u');
+}
+
+async function sizesOf(page: Page): Promise<ReadonlyArray<string | null>> {
+  const lines = await page.locator('[data-part="label-use-name"] text').all();
+  return Promise.all(lines.map((line) => line.getAttribute('font-size')));
 }

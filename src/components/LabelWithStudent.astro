@@ -1,36 +1,38 @@
 ---
-import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import boyPaper from '#assets/school-labels/boy-label-paper.webp';
 import girlPaper from '#assets/school-labels/girl-label-paper.webp';
 import LabelStudent from '#components/LabelStudent.astro';
+import OrderPicture from '#components/OrderPicture.astro';
 import { LabelStudentPlace } from '#source/label-student-place';
 import { SchoolChildName } from '#source/school-child-name';
 
-type Props = { alt: string; child: SchoolChildName };
+type Props = { alt: string; child: SchoolChildName; isInOrder?: boolean };
 
 const papers: Record<SchoolChildName, ImageMetadata> = {
   [SchoolChildName.BOY]: boyPaper,
   [SchoolChildName.GIRL]: girlPaper,
 };
-const { alt, child } = Astro.props;
+const { alt, child, isInOrder = false } = Astro.props;
+const pictureName = `${child}-label-paper`;
 ---
 <span
   class="label-with-student"
   data-child={child}
   data-part="label-with-student"
 >
-  <Picture
-    alt={alt}
-    class="label-with-student-paper"
-    decoding="sync"
-    fallbackFormat="webp"
-    formats={['avif']}
-    quality={60}
-    sizes="(width > 60rem) 15rem, min(12rem, 45vw)"
-    src={papers[child]}
-    widths={[270, 540, 810]}
-  />
+  <span class="label-with-student-paper">
+    <OrderPicture
+      alt={alt}
+      idPrefix={pictureName}
+      isLettered={isInOrder}
+      pictureName={pictureName}
+      quality={60}
+      sizes="(width > 60rem) 15rem, min(12rem, 45vw)"
+      src={papers[child]}
+      widths={[270, 540, 810]}
+    />
+  </span>
   <span class="label-with-student-child">
     <LabelStudent child={child} place={LabelStudentPlace.HOME} />
   </span>
@@ -54,9 +56,6 @@ const { alt, child } = Astro.props;
     border-radius: 4.5% / 6.5%;
     box-shadow: 0 0.1875rem 0.375rem rgb(71 37 49 / 26%);
     display: block;
-    filter: var(--cutout-filter);
-    height: auto;
-    width: 100%;
   }
 
   .label-with-student[data-child='boy'] {

@@ -20,6 +20,11 @@
   z-index: var(--layer-raised);
 }
 
+.label-words {
+  font-family: var(--font-label);
+  font-weight: 400;
+}
+
 .lettering {
   font-family: var(--font-display);
   font-weight: var(--font-weight-display);

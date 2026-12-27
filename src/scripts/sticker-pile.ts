@@ -1,6 +1,6 @@
 import type { Page } from '#scripts/state';
 import { findPart, findParts } from '#scripts/elements';
-import { labelText, writeNames, writeWithFonts } from '#scripts/label-names';
+import { labelText, writeNames, writeWithFont } from '#scripts/label-names';
 
 export function startStickerPiles({ signal }: Page): void {
   const form = findPart('label-form', HTMLFormElement);
@@ -14,5 +14,5 @@ export function startStickerPiles({ signal }: Page): void {
     }
   };
   form.addEventListener('input', write, { signal });
-  writeWithFonts(write).catch(reportError);
+  writeWithFont(findPart('sticker-name', SVGGElement, form), write).catch(reportError);
 }

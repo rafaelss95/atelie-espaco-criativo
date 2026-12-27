@@ -152,6 +152,7 @@
 
 :where(:root) {
   --font-display: sans-serif;
+  --font-label: sans-serif;
   --font-text: sans-serif;
 }
 

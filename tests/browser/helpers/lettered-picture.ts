@@ -1,7 +1,6 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 import { expect } from '@playwright/test';
 import type { LabelText } from '#source/label-name-lines';
-import { LabelFont } from '#source/label-font';
 import { boxOf } from '#tests/browser/helpers/boxes';
 
 const EDGE_IN_PIXELS = 1.5;
@@ -28,6 +27,7 @@ const cropsByPicture = new Map<string, ReadonlyArray<Crop>>([
       { height: 1186, left: 372, top: -294, width: 714 },
     ],
   ],
+  ['gift-keychain', [{ height: 640, left: 0, top: 0, width: 364 }]],
   ['keychain', [{ height: 1402, left: 0, top: 0, width: 1122 }]],
   ['loose-sheet', [{ height: 1312, left: 0, top: 0, width: 1199 }]],
   ['mixed-sheet', [{ height: 1358, left: 0, top: 0, width: 1810 }]],
@@ -38,6 +38,7 @@ const cropsByPicture = new Map<string, ReadonlyArray<Crop>>([
       { height: 1286, left: 0, top: -306, width: 738 },
     ],
   ],
+  ['student-labels', [{ height: 742, left: 0, top: 0, width: 2288 }]],
   ['vinyl-sticker', [{ height: 1402, left: 0, top: 0, width: 1122 }]],
 ]);
 const emptyCrop = { height: 1, left: 0, top: 0, width: 1 };
@@ -84,15 +85,6 @@ export async function expectLettersInPlace(gallery: Locator): Promise<void> {
 
 export function letteredPictureOf(gallery: Locator): Locator {
   return gallery.locator('[data-part="lettered-picture"]');
-}
-
-export async function loadedLabelFonts(page: Page): Promise<ReadonlyArray<string>> {
-  const families = await page.evaluate(() =>
-    [...document.fonts].map(({ family, status }) => (status === 'loaded' ? family : '')),
-  );
-  return Object.values(LabelFont).filter((font) =>
-    families.some((family) => family.includes(font)),
-  );
 }
 
 function readDrawing(photo: HTMLElement | SVGElement): Drawing {

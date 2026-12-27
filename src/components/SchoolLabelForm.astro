@@ -119,7 +119,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     )}
     {isKit && (
       <div class="school-label-form-gift" data-part="label-gift">
-        <IncludedGifts label={label} />
+        <IncludedGifts idPrefix="order-gift" label={label} />
       </div>
     )}
   </div>

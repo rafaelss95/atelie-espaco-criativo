@@ -13,11 +13,9 @@ const { arcId, lines } = Astro.props;
     ({
       anchor,
       fill,
-      font,
       isUppercase = false,
       left,
       middle,
-      rise,
       room,
       size,
       stroke,
@@ -25,15 +23,13 @@ const { arcId, lines } = Astro.props;
       transform,
     }) => (
       <text
-        class="lettering-layout-line"
+        class="label-words lettering-layout-line"
         data-middle={middle}
         data-part="lettering-line"
-        data-rise={rise}
         data-room={room}
         data-size={size}
         data-uppercase={isUppercase ? '' : undefined}
         fill={fill}
-        font-family={`var(--font-label-${font})`}
         font-size={size}
         stroke={stroke}
         stroke-width={
@@ -57,7 +53,6 @@ const { arcId, lines } = Astro.props;
 </g>
 <style>
   .lettering-layout-line {
-    font-weight: 400;
     paint-order: stroke;
     stroke-linejoin: round;
   }

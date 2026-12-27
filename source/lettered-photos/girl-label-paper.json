@@ -1,0 +1,87 @@
+{
+  "designs": [
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#ffffff",
+            "left": 384,
+            "middle": 292,
+            "room": 566,
+            "size": 267.03,
+            "stroke": "#640d25",
+            "strokeWidth": 0.142
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#ffffff",
+            "left": 384,
+            "middle": 180,
+            "room": 566,
+            "size": 228.88,
+            "stroke": "#640d25",
+            "strokeWidth": 0.166
+          },
+          {
+            "anchor": "middle",
+            "fill": "#ffffff",
+            "left": 384,
+            "middle": 404,
+            "room": 566,
+            "size": 228.88,
+            "stroke": "#640d25",
+            "strokeWidth": 0.166
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#ffffff",
+            "left": 384,
+            "middle": 123,
+            "room": 566,
+            "size": 155.31,
+            "stroke": "#640d25",
+            "strokeWidth": 0.245
+          },
+          {
+            "anchor": "middle",
+            "fill": "#ffffff",
+            "left": 384,
+            "middle": 279,
+            "room": 566,
+            "size": 155.31,
+            "stroke": "#640d25",
+            "strokeWidth": 0.245
+          },
+          {
+            "anchor": "middle",
+            "fill": "#ffffff",
+            "left": 384,
+            "middle": 435,
+            "room": 566,
+            "size": 155.31,
+            "stroke": "#640d25",
+            "strokeWidth": 0.245
+          }
+        ]
+      ],
+      "name": "girl",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#ffffff",
+          "left": 422,
+          "middle": 648,
+          "room": 460,
+          "size": 108.99
+        }
+      ]
+    }
+  ],
+  "page": { "height": 1112, "width": 1668 },
+  "sheets": [{ "places": [{ "design": "girl", "matrix": "1 0 0 1 0 0" }] }]
+}

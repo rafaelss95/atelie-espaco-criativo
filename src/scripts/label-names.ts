@@ -5,6 +5,11 @@ import { labelNameLines } from '#source/label-name-lines';
 const MEASURED_SIZE_IN_PIXELS = 100;
 const VECTOR_NAMESPACE = 'http://www.w3.org/2000/svg';
 
+export function fontOf(name: Element): string {
+  const { fontFamily, fontWeight } = getComputedStyle(name);
+  return `${fontWeight} ${String(MEASURED_SIZE_IN_PIXELS)}px ${fontFamily}`;
+}
+
 export function labelText({ sampleClass = '', sampleName = '' }: DOMStringMap): LabelText {
   const { name, schoolClass } = orderWords();
   return {
@@ -14,12 +19,11 @@ export function labelText({ sampleClass = '', sampleName = '' }: DOMStringMap): 
 }
 
 export function widthMeter(name: Element): WidthOf {
-  const { fontFamily, fontWeight } = getComputedStyle(name);
   const context = document.createElement('canvas').getContext('2d');
   if (context == null) {
     return ({ length }) => length;
   }
-  context.font = `${fontWeight} ${String(MEASURED_SIZE_IN_PIXELS)}px ${fontFamily}`;
+  context.font = fontOf(name);
   return (text) => context.measureText(text).width / MEASURED_SIZE_IN_PIXELS;
 }
 
@@ -35,9 +39,14 @@ export function writeNames(names: ReadonlyArray<SVGGElement>, text: LabelText): 
   }
 }
 
-export async function writeWithFonts(write: () => void): Promise<void> {
-  await document.fonts.ready;
-  write();
+export async function writeWithFont(name: Element | null, write: () => void): Promise<void> {
+  try {
+    if (name != null) {
+      await document.fonts.load(fontOf(name));
+    }
+  } finally {
+    write();
+  }
 }
 
 function lineElement({ baseline, left, size, text }: LabelLine): SVGTextElement {

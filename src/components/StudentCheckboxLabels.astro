@@ -12,8 +12,8 @@ const { alt, place } = Astro.props;
   data-part="label-students"
   data-place={place}
 >
-  <LabelWithStudent alt={alt} child={SchoolChildName.GIRL} />
-  <LabelWithStudent alt="" child={SchoolChildName.BOY} />
+  <LabelWithStudent alt={alt} child={SchoolChildName.GIRL} isInOrder />
+  <LabelWithStudent alt="" child={SchoolChildName.BOY} isInOrder />
 </span>
 <style>
   .student-checkbox-labels {

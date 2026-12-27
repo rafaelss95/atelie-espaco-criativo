@@ -1,4 +1,4 @@
-import { splitName } from '#source/label-name-lines';
+import { BASELINE_RATIO, splitName } from '#source/label-name-lines';
 
 const EXTRA_LINE_COST = 0.15;
 
@@ -15,6 +15,14 @@ export function letteringLines(
   return written.map((lines) => (lines === best ? lines : []));
 }
 
+function averageOf(numbers: ReadonlyArray<number>): number {
+  let total = 0;
+  for (const number of numbers) {
+    total += number;
+  }
+  return total / Math.max(1, numbers.length);
+}
+
 function sizeAt(
   index: number,
   spots: ReadonlyArray<LetteringSpot>,
@@ -27,29 +35,32 @@ function sizeAt(
 }
 
 function worthOf(lines: ReadonlyArray<WrittenLine>): number {
-  let total = 0;
-  for (const { size } of lines) {
-    total += size;
-  }
-  return total / Math.max(1, lines.length) / (1 + lines.length * EXTRA_LINE_COST);
+  const size = averageOf(lines.map((line) => line.size));
+  return size / (1 + lines.length * EXTRA_LINE_COST);
 }
 
 function writtenLines(
   texts: ReadonlyArray<string>,
   spots: ReadonlyArray<LetteringSpot>,
 ): ReadonlyArray<WrittenLine> {
-  const sizes = spots.map(({ room, size, widthOf }, index) =>
+  const limits = spots.map(({ room, size, widthOf }, index) =>
     Math.min(size, room / widthOf(texts[index] ?? '')),
   );
-  return spots.map(({ middle, rise }, index) => {
-    const size = sizeAt(index, spots, sizes);
-    return { baseline: middle + size * rise, size, text: texts[index] ?? '' };
+  const lines = spots.map(({ middle, size }, index) => {
+    const lineSize = sizeAt(index, spots, limits);
+    return { middle, share: lineSize / size, size: lineSize, text: texts[index] ?? '' };
   });
+  const center = averageOf(lines.map(({ middle }) => middle));
+  const closeness = Math.max(...lines.map(({ share }) => share));
+  return lines.map(({ middle, size, text }) => ({
+    baseline: center + (middle - center) * closeness + size * BASELINE_RATIO,
+    size,
+    text,
+  }));
 }
 
 export type LetteringSpot = {
   middle: number;
-  rise: number;
   room: number;
   size: number;
   widthOf: (text: string) => number;

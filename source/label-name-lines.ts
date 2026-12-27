@@ -1,4 +1,4 @@
-const BASELINE_RATIO = 0.365;
+export const BASELINE_RATIO = 0.367;
 const EXTRA_LINE_COST = 0.15;
 const HALF = 0.5;
 const LARGEST_CLASS_RATIO = 0.95;

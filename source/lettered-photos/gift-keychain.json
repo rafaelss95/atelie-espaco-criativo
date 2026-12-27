@@ -1,0 +1,89 @@
+{
+  "designs": [
+    {
+      "layouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "left": 0,
+            "middle": -28.98,
+            "room": 232,
+            "size": 78.96,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.038
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "left": 0,
+            "middle": -47.18,
+            "room": 232,
+            "size": 41.36,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.073
+          },
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "left": 0,
+            "middle": -5.18,
+            "room": 232,
+            "size": 41.36,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.073
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "left": 0,
+            "middle": -57.38,
+            "room": 220,
+            "size": 31.02,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.097
+          },
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "left": 0,
+            "middle": -25.38,
+            "room": 236,
+            "size": 31.02,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.097
+          },
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "left": 0,
+            "middle": 6.62,
+            "room": 236,
+            "size": 31.02,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.097
+          }
+        ]
+      ],
+      "name": "keychain",
+      "schoolClass": [
+        {
+          "anchor": "middle",
+          "fill": "#4a260e",
+          "left": 0,
+          "middle": 31.44,
+          "room": 196,
+          "size": 45.12,
+          "stroke": "#fae2cd",
+          "strokeWidth": 0.066
+        }
+      ]
+    }
+  ],
+  "page": { "height": 640, "width": 364 },
+  "sheets": [{ "places": [{ "design": "keychain", "matrix": "0.995 0.105 -0.105 0.995 188 440" }] }]
+}
