@@ -28,7 +28,7 @@ A visitor selects in two ways. `RadioGroup` holds the `RadioButton` of each opti
 
 Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. The licenses are in `docs/font-licenses`.
 
-The name and the class on a label use Chewy, in every item, in every photo, and in the draft of the home page, through the class `label-words`. The schools use it too, drawn in the photos. Nothing else uses it.
+The name and the class on a label use Chewy, in every item, in every photo, and in the draft of the home page, through the class `label-words`. The schools use it too. Nothing else uses it.
 
 A value that repeats is a token in `src/styles/tokens.css`. A look that components share, such as the letters of a title or a bubble, is a class in `src/styles/shared.css`, and the component keeps only what is its own. A shared keyframe lives in `src/styles/motion.css`.
 

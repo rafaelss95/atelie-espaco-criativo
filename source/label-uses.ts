@@ -175,10 +175,7 @@ function useWithArt(use: LabelUse, pictureName: string): LabelUse {
   if (picture == null) {
     return use;
   }
-  const labels = use.labels.map(({ matrix, shape }) => ({
-    matrix,
-    shape: `${pictureName}-${shape}`,
-  }));
+  const labels = use.labels.map((label) => ({ ...label, shape: `${pictureName}-${label.shape}` }));
   return { ...use, labels, picture };
 }
 
@@ -194,4 +191,4 @@ export type LabelUse = {
   view: string;
 };
 
-type UseLabel = { matrix: string; shape: string };
+type UseLabel = { matrix: string; shade?: string; shape: string };

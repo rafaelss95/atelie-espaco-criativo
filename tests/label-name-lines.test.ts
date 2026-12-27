@@ -101,12 +101,21 @@ test('the words stay on the label of every item, one line below the other', () =
 
 test('the words take the capitals and the colors of the label of their item', () => {
   const text = { name: 'Ana Clara', schoolClass: 'Jardim' };
-  const lines = labelNameLines('complete-kit-P', text, widthOf);
-  expect(lines.map((line) => line.text)).toStrictEqual(['ANA CLARA', 'JARDIM']);
-  expect(lines.every(({ ink }) => ink != null)).toBe(true);
+  const lines = labelNameLines('nursery-kit-P', text, widthOf);
+  expect(lines.map((line) => line.text)).toStrictEqual(['ANA CLARA', 'Jardim']);
   const plainLines = labelNameLines('P', text, widthOf);
   expect(plainLines.map((line) => line.text)).toStrictEqual(['Ana Clara', 'Jardim']);
-  expect(plainLines.every(({ ink }) => ink == null)).toBe(true);
+  expect(lines.map(({ ink }) => ink)).not.toStrictEqual(plainLines.map(({ ink }) => ink));
+  expect([lines, plainLines].flat().every(({ ink }) => ink != null)).toBe(true);
+});
+
+test('the school closes its label, with the look of the class', () => {
+  const areas = [...areaByShape].filter(([, { school }]) => school != null);
+  expect(areas).not.toStrictEqual([]);
+  for (const [shape, { classInk, school }] of areas) {
+    const lines = labelNameLines(shape, { name: 'Ana', schoolClass: 'Jardim' }, widthOf);
+    expect(lines.at(-1)).toMatchObject({ ink: classInk, text: school?.text });
+  }
 });
 
 test('an unknown shape has no lines', () => {

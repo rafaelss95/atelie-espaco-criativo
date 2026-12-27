@@ -23,7 +23,7 @@ const { arcId, lines } = Astro.props;
       transform,
     }) => (
       <text
-        class="label-words lettering-layout-line"
+        class="label-words"
         data-middle={middle}
         data-part="lettering-line"
         data-room={room}
@@ -51,9 +51,3 @@ const { arcId, lines } = Astro.props;
     ),
   )}
 </g>
-<style>
-  .lettering-layout-line {
-    paint-order: stroke;
-    stroke-linejoin: round;
-  }
-</style>

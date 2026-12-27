@@ -2,19 +2,20 @@ import { findParts } from '#scripts/elements';
 import { MouseTrail } from '#scripts/mouse-trail';
 
 const PHOTO_ZOOM = 2;
+const PINCH_ZOOM = 1.25;
 const REST_TOLERANCE_IN_PIXELS = 1;
 
 async function bringLargePhoto(picture: HTMLPictureElement, sizes: string): Promise<void> {
   if (isDrawn(picture)) {
     const copy = document.importNode(picture, true);
     const image = copy.querySelector('img');
-    setSizes(copy, sizes);
+    enlarge(copy, sizes);
     if (image != null) {
       image.loading = 'eager';
       await image.decode();
     }
   }
-  setSizes(picture, sizes);
+  enlarge(picture, sizes);
 }
 
 export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal): void {
@@ -41,6 +42,18 @@ export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal)
   track.addEventListener('pointerleave', leave, { signal });
   track.addEventListener('pointermove', follow, { signal });
   track.addEventListener('wheel', leave, { passive: true, signal });
+  startPinch(frame, signal);
+}
+
+function enlarge(picture: HTMLPictureElement, sizes: string): void {
+  const { large } = picture.dataset;
+  const source = picture.querySelector('source');
+  if (large == null || source == null) {
+    setSizes(picture, sizes);
+    return;
+  }
+  source.removeAttribute('type');
+  source.srcset = large;
 }
 
 function isDrawn(picture: HTMLPictureElement): boolean {
@@ -78,6 +91,17 @@ function sharpen(slide: HTMLElement): void {
   Promise.all(pictures.map((picture) => bringLargePhoto(picture, sizes))).catch(() => {
     slide.toggleAttribute('data-sharp', false);
   });
+}
+
+function startPinch(frame: HTMLElement, signal: AbortSignal): void {
+  const follow = (): void => {
+    const slide = restingSlide(frame);
+    const isGrown = visualViewport != null && visualViewport.scale >= PINCH_ZOOM;
+    if (isGrown && slide != null && frame.checkVisibility()) {
+      sharpen(slide);
+    }
+  };
+  visualViewport?.addEventListener('resize', follow, { signal });
 }
 
 type ZoomParts = { frame: HTMLElement; track: HTMLElement };

@@ -1,4 +1,4 @@
-import type { Locator } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 
 const ACROSS = 'x';
@@ -27,5 +27,11 @@ export async function dragAcross(part: Locator, shares: ReadonlyArray<number>): 
     }
   }
   await session.send('Input.dispatchTouchEvent', { touchPoints: [], type: 'touchEnd' });
+  await session.detach();
+}
+
+export async function pinch(page: Page, pageScaleFactor: number): Promise<void> {
+  const session = await page.context().newCDPSession(page);
+  await session.send('Emulation.setPageScaleFactor', { pageScaleFactor });
   await session.detach();
 }

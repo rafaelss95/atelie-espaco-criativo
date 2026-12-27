@@ -22,6 +22,8 @@ Every photo of a use has wood to spare around its things, because its frame chan
 
 A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order leaves the photo of the page as it is.
 
+A photo that grows, under a mouse or between two fingers, brings its largest file. Until then the page asks for a smaller one.
+
 The dialog keeps one height with any order and in every photo, and never scrolls. What each photo shows stands in its head, on the right of the title, and below the title where the dialog is narrow. Each name keeps one line, in the same letter in every item. At its foot stand the same thumbnails of the page, and below them the note that the photo is an example.
 
 The dialog of the photos fills a phone held upright, with the photo from side to side and its text below. A photo with a taller original keeps it in `src/assets/school-labels/portrait`, under the name it has on the page.
@@ -38,9 +40,11 @@ A corner of the photo on the page tells its number, on every screen. A mouse tha
 
 While the order has no words, every photo and every drawn sticker of an item shows the name and the class of its first photo. They are the `example` of `source/lettered-photos`. As soon as one field has text, the empty one shows its own word, `Nome` or `Turma`, so an example never mixes with an order.
 
-`source/label-name-areas.json` holds the room of the name and of the class on each label, with the colors and the capitals of its art. A new art needs its photos and its areas together. On a pencil only the middle of a small label shows, so all its words stay there.
+`source/label-name-areas.json` holds the room of the name, of the class, and of the school on each label, with the colors and the capitals of its art. The photo gives its light to the art, so these colors carry that light too, a little softer than in the art. A new art needs its photos and its areas together. On a pencil only the middle of a small label shows, so all its words stay there.
 
-The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are, and so do the schools, which are invented.
+The school is a line of the label, with the font, the color, and the edge of the class, and no photo of a use brings it drawn. Around a pencil and a bottle the light fades, and `source/label-shades.ts` fades the words with it. In the dark the shade of the photo lies over the words as well, so they never shine more than the art.
+
+The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are. The schools keep their words, which are invented, and are written again with the rest.
 
 The gift of a kit takes the words in the same way, through `OrderPicture`. The labels of the children keep their own names, on every page.
 

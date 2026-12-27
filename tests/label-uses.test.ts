@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { areaByShape } from '#source/label-name-areas';
+import { labelShades } from '#source/label-shades';
 import { labelSizes } from '#source/label-sizes';
 import { labelUses } from '#source/label-uses';
 import { SchoolLabelCategory } from '#source/school-label-category';
@@ -9,6 +10,7 @@ const LETTERS_PATTERN = /^[a-z]+$/u;
 const categories = Object.values(SchoolLabelCategory);
 const schoolLabels = await activeSchoolLabels();
 const sizeCategories = new Set([SchoolLabelCategory.KIT, SchoolLabelCategory.SHEET]);
+const sizeItems = schoolLabels.filter(({ category }) => sizeCategories.has(category));
 
 test('the uses of every category start with its whole desk', () => {
   for (const category of categories) {
@@ -42,17 +44,36 @@ test('a kit and a sheet have a photo for each size, from the small to the large'
 });
 
 test('the things of a kit and of a sheet wear the labels of that item', () => {
-  const items = schoolLabels.filter(({ category }) => sizeCategories.has(category));
   const shared = labelUses(SchoolLabelCategory.KIT);
-  const own = items.flatMap(({ category, pictureName }) => labelUses(category, pictureName));
+  const own = sizeItems.flatMap(({ category, pictureName }) => labelUses(category, pictureName));
   const uses = [shared, own].flat();
   expect(new Set(uses.map(({ picture }) => picture)).size).toBe(uses.length);
   const shapes = own.flatMap((use) => use.labels.map(({ shape }) => shape));
-  const artShapes = items.flatMap(({ pictureName }) =>
+  const artShapes = sizeItems.flatMap(({ pictureName }) =>
     labelSizes.map(({ mark }) => `${pictureName}-${mark}`),
   );
   expect(new Set(shapes)).toStrictEqual(new Set(artShapes));
   expect(artShapes.filter((shape) => !areaByShape.has(shape))).toStrictEqual([]);
+});
+
+test('the photos of an item have the size of the ones of its category, where the words were placed', () => {
+  const [shared, ...own] = ['', ...sizeItems.map(({ pictureName }) => pictureName)].map(
+    (pictureName) =>
+      labelUses(SchoolLabelCategory.KIT, pictureName).map(({ picture: { height, width } }) => ({
+        height,
+        width,
+      })),
+  );
+  for (const sizes of own) {
+    expect(sizes).toStrictEqual(shared);
+  }
+});
+
+test('the label of every curved thing names a shade that exists, and no shade is left over', () => {
+  const uses = categories.flatMap((category) => labelUses(category));
+  const labels = uses.flatMap((use) => use.labels);
+  const shades = labels.flatMap(({ shade = [] }) => shade);
+  expect(new Set(shades)).toStrictEqual(new Set(labelShades.keys()));
 });
 
 test('an item with no photos of its own takes the ones of its category', () => {
