@@ -314,6 +314,7 @@
       ]
     }
   ],
+  "example": { "name": "Ravi Barbosa", "schoolClass": "Maternal" },
   "page": { "height": 760, "width": 738 },
   "portrait": { "height": 1286, "left": 0, "top": -306, "width": 738 },
   "sheets": [

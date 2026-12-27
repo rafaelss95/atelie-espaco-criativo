@@ -32,9 +32,11 @@ A corner of the photo on the page tells its number, on every screen. A mouse tha
 
 ## Words of the order
 
-`source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name and the class of the order there while the visitor types. A new picture needs new places. An empty field keeps its own word on the labels, so the class stays there after the name comes, and a line above the fields says where the words show.
+`source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name and the class of the order there while the visitor types. A new picture needs new places. A line above the fields says where the words show.
 
-The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog, and an empty field shows its own word. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are, and so do the schools, which are invented.
+While the order has no words, every photo and every drawn sticker of an item shows the name and the class of its first photo. They are the `example` of `source/lettered-photos`. As soon as one field has text, the empty one shows its own word, `Nome` or `Turma`, so an example never mixes with an order.
+
+The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are, and so do the schools, which are invented.
 
 The gift of a kit takes the words in the same way, through `OrderPicture`. The labels of the children keep their own names, on every page.
 

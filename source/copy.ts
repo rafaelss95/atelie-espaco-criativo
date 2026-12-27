@@ -52,6 +52,8 @@ export const copy = {
     cookieRefuseLabel: 'Recusar',
     deliveryArea: `Entrega em ${shop.deliveryArea}`,
     enlargePictureLabel: 'Veja de pertinho',
+    exampleChildName: 'Helena',
+    exampleSchoolClass: '3ª série A',
     faqAnyThemeAnswer:
       'Pode. Fazemos em todos os temas: basta escrever o seu no campo Tema quando fizer o pedido. Cada kit leva um nome e um tema.',
     faqAnyThemeQuestion: 'Posso escolher qualquer tema?',
@@ -154,7 +156,7 @@ export const copy = {
     labelUsesLunchBags: 'Lancheiras',
     labelUsesLunchBagsPlace: 'Preso na alça',
     labelUsesMediumPicture: 'Régua, cola e borracha, cada uma com uma etiqueta média com nome',
-    labelUsesNameHint: 'Preencha o nome no pedido para ver aqui no lugar de "Nome".',
+    labelUsesNameHint: 'Preencha o nome no pedido para ver aqui no lugar do exemplo.',
     labelUsesPencilCasePicture:
       'Estojo com um chaveiro com nome, preso no zíper, ao lado de borracha, canetinha e lápis',
     labelUsesPencilCases: 'Estojos',
@@ -198,8 +200,6 @@ export const copy = {
     privacyVisitsText:
       'Mostra quantas pessoas visitam a loja e quais páginas abrem. Os números vêm somados, sem identificar ninguém e sem cookie. Para recusar, não é preciso fazer nada.',
     privacyVisitsTitle: 'Medição de visitas',
-    processDraftClass: '3ª série A',
-    processDraftName: 'Helena',
     processIntro: 'Da ideia até a entrega',
     processNavigationLabel: 'Como funciona',
     processStepChoose: 'Escolha',

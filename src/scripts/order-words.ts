@@ -10,6 +10,10 @@ const tidyByField = new Map([
   [NAME_FIELD, childName],
 ]);
 
+export function hasOrderWords(): boolean {
+  return Object.values(orderWords()).some((words) => words.length > 0);
+}
+
 export function isWrittenOnLabels(field: EventTarget | null): boolean {
   return field instanceof HTMLInputElement && tidyByField.has(field.name);
 }

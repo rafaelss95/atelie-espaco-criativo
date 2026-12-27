@@ -244,6 +244,7 @@
       ]
     }
   ],
+  "example": { "name": "Maria Flor", "schoolClass": "Jardim 1" },
   "page": { "height": 918, "width": 918 },
   "portrait": { "height": 1600, "left": 0, "top": -430, "width": 918 },
   "sheets": [

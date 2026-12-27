@@ -1,21 +1,17 @@
 ---
 import { Picture } from 'astro:assets';
 import sticker from '#assets/blank-sticker.webp';
-import { copy } from '#source/copy';
 import { labelNameLines } from '#source/label-name-lines';
+import { labelExample, labelWords } from '#source/label-words';
 
-type Props = { count: number };
+type Props = { count: number; pictureName?: string | undefined };
 
-const { count } = Astro.props;
+const { count, pictureName } = Astro.props;
 const letterRatio = 0.72;
 const shape = 'round';
-const sample = {
-  name: copy.text.childNameLabel,
-  schoolClass: copy.text.schoolClassLabel,
-};
 const lines = labelNameLines(
   shape,
-  sample,
+  labelExample(pictureName),
   ({ length }) => length * letterRatio,
 );
 ---
@@ -24,8 +20,7 @@ const lines = labelNameLines(
   data-count={count}
   data-part="sticker-pile"
   data-private
-  data-sample-class={sample.schoolClass}
-  data-sample-name={sample.name}
+  {...labelWords(pictureName)}
 >
   {Array.from({ length: count }, () => (
     <span class="sticker-pile-place" data-part="sticker-place">

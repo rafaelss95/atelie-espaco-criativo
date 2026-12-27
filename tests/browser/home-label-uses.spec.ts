@@ -98,12 +98,12 @@ test('the photos of the uses load only after a touch on a size', async ({ page }
   await expect.poll(() => isPictureDrawn(shownSlide(gallery).locator('img'))).toBe(true);
 });
 
-test('the photos of the home page have the words of the empty fields and ask for no name', async ({
+test('the photos of the home page have the words of the labels of the page and ask for no name', async ({
   page,
 }) => {
   await page.goto('/');
   const gallery = await openMedium(page);
-  await expectLabels(gallery, LABEL_COUNT, /^NomeTurma$/u);
+  await expectLabels(gallery, LABEL_COUNT, /^Helena3ª série A$/u);
   await expect(gallery.getByText(labelUsesNote('')).filter({ visible: true })).toBeVisible();
   await expect(gallery.getByText(copy.text.labelUsesNameHint)).toHaveCount(0);
 });

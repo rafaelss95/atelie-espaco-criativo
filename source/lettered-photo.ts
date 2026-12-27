@@ -1,3 +1,5 @@
+import type { LabelText } from '#source/label-name-lines';
+
 const photos = import.meta.glob<LetteredPhoto>('./lettered-photos/*.json', {
   eager: true,
   import: 'default',
@@ -27,6 +29,7 @@ type LabelSheet = {
 
 export type LetteredPhoto = {
   designs: ReadonlyArray<LabelDesign>;
+  example: LabelText;
   page: PhotoSize;
   portrait?: PhotoPlace;
   sheets: ReadonlyArray<LabelSheet>;

@@ -1,5 +1,5 @@
 import type { LabelLine, LabelText, WidthOf } from '#source/label-name-lines';
-import { orderWords } from '#scripts/order-words';
+import { hasOrderWords, orderWords } from '#scripts/order-words';
 import { labelNameLines } from '#source/label-name-lines';
 
 const MEASURED_SIZE_IN_PIXELS = 100;
@@ -10,11 +10,19 @@ export function fontOf(name: Element): string {
   return `${fontWeight} ${String(MEASURED_SIZE_IN_PIXELS)}px ${fontFamily}`;
 }
 
-export function labelText({ sampleClass = '', sampleName = '' }: DOMStringMap): LabelText {
+export function labelText({
+  emptyClass = '',
+  emptyName = '',
+  exampleClass = '',
+  exampleName = '',
+}: DOMStringMap): LabelText {
+  if (!hasOrderWords()) {
+    return { name: exampleName, schoolClass: exampleClass };
+  }
   const { name, schoolClass } = orderWords();
   return {
-    name: name.length > 0 ? name : sampleName,
-    schoolClass: schoolClass.length > 0 ? schoolClass : sampleClass,
+    name: name.length > 0 ? name : emptyName,
+    schoolClass: schoolClass.length > 0 ? schoolClass : emptyClass,
   };
 }
 

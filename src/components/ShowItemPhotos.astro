@@ -10,6 +10,7 @@ import { copy, labelUsesNote } from '#source/copy';
 import { DialogRoute } from '#source/dialog';
 import { ItemGalleryPlace } from '#source/item-gallery-place';
 import { itemPhotos, usePhotos } from '#source/label-photos';
+import { labelWords } from '#source/label-words';
 
 type Props = { category: SchoolLabelCategory; label?: SchoolLabel };
 
@@ -44,8 +45,7 @@ const [route, title] =
     <div
       class="show-item-photos-contents"
       data-part="item-gallery"
-      data-sample-class={copy.text.schoolClassLabel}
-      data-sample-name={copy.text.childNameLabel}
+      {...labelWords(label?.pictureName)}
     >
       <div class="show-item-photos-frame">
         <ItemGallery

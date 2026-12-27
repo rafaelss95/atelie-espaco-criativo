@@ -6,8 +6,12 @@ type Props = { isWritten?: boolean };
 
 const { isWritten = false } = Astro.props;
 const lines = [
-  { name: 'name', text: copy.text.processDraftName, viewBox: '0 0 105 27' },
-  { name: 'class', text: copy.text.processDraftClass, viewBox: '0 0 122.5 21' },
+  { name: 'name', text: copy.text.exampleChildName, viewBox: '0 0 105 27' },
+  {
+    name: 'class',
+    text: copy.text.exampleSchoolClass,
+    viewBox: '0 0 122.5 21',
+  },
 ];
 ---
 <div class="process-draft" data-written={isWritten ? '' : undefined}>
