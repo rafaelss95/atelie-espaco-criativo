@@ -3,10 +3,10 @@ import { largePhoneViewport } from '#tests/browser/helpers/viewports';
 
 const pictures = [
   {
-    part: '[data-part="student-checkbox"] .student-checkbox-pictures-labels > span > picture > img',
+    part: '[data-part="student-checkbox"] .student-checkbox-pictures-labels',
     path: '/catalogo/kit-basico',
   },
-  { part: '[data-part="student-section"] .label-with-student-paper img', path: '/' },
+  { part: '[data-part="student-section"] .label-with-student-paper', path: '/' },
 ];
 
 test.use({ deviceScaleFactor: 3, viewport: largePhoneViewport });
@@ -17,6 +17,7 @@ for (const { part, path } of pictures) {
   }) => {
     await page.goto(path);
     const labels = page.locator(part);
+    await expect(labels).not.toHaveCount(0);
     for (const label of await labels.all()) {
       await label.scrollIntoViewIfNeeded();
       await expect.poll(() => label.evaluate(pointsShort)).toBeLessThanOrEqual(0);
