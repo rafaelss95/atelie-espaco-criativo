@@ -4,8 +4,8 @@ const HALF = 0.5;
 const LARGEST_CLASS_RATIO = 0.95;
 const LINE_STEP_RATIO = 1.02;
 const SMALLEST_CLASS_RATIO = 0.6;
-const brokenName = { classDrop: 0.24, classShare: 0.72, freeShare: 0.5, lift: 0.16 };
-const wholeName = { classDrop: 0, classShare: 0.62, freeShare: 0.35, lift: 0 };
+const brokenName = { classShare: 0.72, freeShare: 0.5, lift: 0.16 };
+const wholeName = { classShare: 0.62, freeShare: 0.35, lift: 0 };
 const areaByShape = new Map<string, NameArea>([
   [
     'G',
@@ -15,6 +15,7 @@ const areaByShape = new Map<string, NameArea>([
         { lineCount: 2, size: 130 },
         { lineCount: 3, size: 88 },
       ],
+      brokenClassTop: 184,
       classSize: 95,
       classTop: 142,
       left: 112,
@@ -31,6 +32,7 @@ const areaByShape = new Map<string, NameArea>([
         { lineCount: 2, size: 72 },
         { lineCount: 3, size: 49 },
       ],
+      brokenClassTop: 81.5,
       classSize: 54,
       classTop: 58,
       left: 71,
@@ -46,6 +48,7 @@ const areaByShape = new Map<string, NameArea>([
         { lineCount: 1, size: 82 },
         { lineCount: 2, size: 46 },
       ],
+      brokenClassTop: 48,
       classSize: 42,
       classTop: 42,
       left: 50,
@@ -62,6 +65,7 @@ const areaByShape = new Map<string, NameArea>([
         { lineCount: 2, size: 76 },
         { lineCount: 3, size: 50 },
       ],
+      brokenClassTop: 36.4,
       classSize: 54,
       classTop: 22,
       left: 0,
@@ -78,6 +82,7 @@ const areaByShape = new Map<string, NameArea>([
         { lineCount: 2, size: 82 },
         { lineCount: 3, size: 58 },
       ],
+      brokenClassTop: 42.4,
       classSize: 54,
       classTop: 28,
       left: 0,
@@ -97,9 +102,10 @@ export function labelNameLines(
   if (area == null) {
     return [];
   }
-  const { classSize, classTop, left, nameSize, nameTop, room } = area;
+  const { brokenClassTop, classSize, classTop, left, nameSize, nameTop, room } = area;
   const { size, texts } = nameLayout(name, area, widthOf);
-  const { classDrop, classShare, freeShare, lift } = texts.length > 1 ? brokenName : wholeName;
+  const isBroken = texts.length > 1;
+  const { classShare, freeShare, lift } = isBroken ? brokenName : wholeName;
   const freeRoom = schoolClass.length === 0 ? (classTop - nameTop) * freeShare : 0;
   const middle = nameTop - nameSize * lift + freeRoom;
   const nameLines = texts.map((text, index) => {
@@ -114,7 +120,8 @@ export function labelNameLines(
     sizeInRoom([schoolClass], classSize, room, widthOf),
     Math.max(size * classShare, readableSize),
   );
-  return [...nameLines, lineAt(schoolClass, classLineSize, left, classTop + nameSize * classDrop)];
+  const classMiddle = isBroken ? brokenClassTop : classTop;
+  return [...nameLines, lineAt(schoolClass, classLineSize, left, classMiddle)];
 }
 
 export function splitName(words: ReadonlyArray<string>, lineCount: number): ReadonlyArray<string> {
@@ -176,6 +183,7 @@ export type LabelText = { name: string; schoolClass: string };
 
 type NameArea = {
   breaks: ReadonlyArray<NameBreak>;
+  brokenClassTop: number;
   classSize: number;
   classTop: number;
   left: number;

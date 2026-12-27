@@ -6,6 +6,7 @@ const CAPITAL_RATIO = 0.73;
 const LARGE_ROOM = 470;
 const LARGEST_NAME_LINE_COUNT = 3;
 const SMALL_NAME_LINE_COUNT = 2;
+const PENCIL_EDGE = 70;
 const ROUND_LABEL_EDGE = 188;
 const LONG_NAME = 'Maria Eduarda Vasconcelos de Albuquerque';
 const marks = ['G', 'M', 'P'];
@@ -50,6 +51,14 @@ test('a long name and its class stay inside a round label', () => {
       expect(Math.hypot(halfWidth, edge)).toBeLessThan(ROUND_LABEL_EDGE);
     }
   }
+});
+
+test('the class under a name of two lines stays on the label of a pencil', () => {
+  const lines = labelNameLines('P', { name: LONG_NAME, schoolClass: '1º Estágio - A' }, widthOf);
+  expect(lines).toHaveLength(SMALL_NAME_LINE_COUNT + 1);
+  const [, lastNameLine, classLine] = lines.map(({ baseline }) => baseline);
+  expect(classLine).toBeLessThan(PENCIL_EDGE);
+  expect(classLine).toBeGreaterThan(Number(lastNameLine));
 });
 
 test('a name with no class goes down to the middle of the label', () => {
