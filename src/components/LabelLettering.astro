@@ -1,6 +1,7 @@
 ---
 import LetteringLayout from '#components/LetteringLayout.astro';
 import type { LetteredPhoto } from '#source/lettered-photo';
+import { baselineOf } from '#source/label-name-lines';
 
 type Props = { idPrefix: string; photo: LetteredPhoto };
 
@@ -22,7 +23,7 @@ const wholePaper = `M${String(left)} ${String(top)}H${String(right)}V${String(bo
   viewBox={`${String(left)} ${String(top)} ${String(width)} ${String(height)}`}
 >
   <defs>
-    {designs.map(({ arc, layouts, name, schoolClass }) => (
+    {designs.map(({ arc, layouts, name, school = [], schoolClass }) => (
       <g data-part="lettering-design" id={`${idPrefix}-${name}`}>
         {arc != null && <path d={arc} fill="none" id={`${idPrefix}-arc`} />}
         {layouts.length > 0 && (
@@ -39,6 +40,34 @@ const wholePaper = `M${String(left)} ${String(top)}H${String(right)}V${String(bo
           <g data-field="class" data-part="lettering-field">
             <LetteringLayout lines={schoolClass} />
           </g>
+        )}
+        {school.map(
+          ({
+            anchor,
+            fill,
+            left: lineLeft,
+            middle,
+            size,
+            stroke,
+            strokeWidth,
+            text,
+          }) => (
+            <text
+              class="label-words"
+              data-part="lettering-school"
+              fill={fill}
+              font-size={size}
+              stroke={stroke}
+              stroke-width={
+                strokeWidth == null ? undefined : `${String(strokeWidth)}em`
+              }
+              text-anchor={anchor}
+              x={lineLeft}
+              y={baselineOf(middle, size)}
+            >
+              {text}
+            </text>
+          ),
         )}
       </g>
     ))}
@@ -84,6 +113,8 @@ const wholePaper = `M${String(left)} ${String(top)}H${String(right)}V${String(bo
   .label-lettering {
     display: block;
     height: 100%;
+    paint-order: stroke;
+    stroke-linejoin: round;
     text-rendering: geometricprecision;
     width: 100%;
   }

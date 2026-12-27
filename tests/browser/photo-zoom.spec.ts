@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf } from '#tests/browser/helpers/boxes';
+import { dragAcross, pinch } from '#tests/browser/helpers/finger';
 import { isPictureDrawn } from '#tests/browser/helpers/hold-pictures';
 import {
   choicesOf,
@@ -15,9 +16,13 @@ import {
 import { expectLetteredPicture } from '#tests/browser/helpers/lettered-picture';
 import { fillOrder } from '#tests/browser/helpers/order-fields';
 
+const DRAG_END_SHARE = 0.02;
+const DRAG_START_SHARE = 0.95;
 const KIT_PATH = '/catalogo/kit-basico';
 const LARGE_SIZES_PATTERN = /^\d+px$/u;
+const LARGE_WIDTH_IN_PIXELS = 3000;
 const PLACE_TOLERANCE_IN_PIXELS = 1;
+const SMALL_PLACE = 2;
 const ZOOM = 2;
 const order = { name: 'Ana', schoolClass: '2º B' };
 const places = [
@@ -101,6 +106,43 @@ test('a finger does not make the photo of the page grow @touch', async ({ page }
   expect(await zoomOf(page.getByRole('dialog'))).toBe(1);
 });
 
+test('the photo gets sharp when two fingers make the page grow @touch', async ({ page }) => {
+  await page.goto(`${KIT_PATH}?foto=medias`);
+  const photo = shownSlide(page.getByRole('dialog')).locator('[data-part="item-use-print"] img');
+  await expect.poll(() => isPictureDrawn(photo)).toBe(true);
+  expect(await fileWidthOf(photo)).toBeLessThan(LARGE_WIDTH_IN_PIXELS);
+  await pinch(page, ZOOM);
+  await expect.poll(() => fileWidthOf(photo)).toBeGreaterThan(LARGE_WIDTH_IN_PIXELS);
+});
+
+test('the next photo is sharp too while the page stays grown @touch', async ({ page }) => {
+  await page.goto(`${KIT_PATH}?foto=pequenas`);
+  const dialog = page.getByRole('dialog');
+  await expectPhoto(dialog, 'pequenas');
+  await pinch(page, ZOOM);
+  await page.keyboard.press('ArrowRight');
+  await expectPhoto(dialog, 'medias');
+  const photo = shownSlide(dialog).locator('[data-part="item-use-print"] img');
+  await expect.poll(() => fileWidthOf(photo)).toBeGreaterThan(LARGE_WIDTH_IN_PIXELS);
+});
+
+test('a photo dragged all the way is sharp too while the page stays grown @touch', async ({
+  page,
+}) => {
+  await page.goto(KIT_PATH);
+  const gallery = pageGallery(page);
+  await choicesOf(gallery).nth(SMALL_PLACE).click();
+  await expectPhoto(gallery, 'pequenas');
+  await pinch(page, ZOOM);
+  await dragAcross(gallery.locator('[data-part="gallery-frame"]'), [
+    DRAG_START_SHARE,
+    DRAG_END_SHARE,
+  ]);
+  await expectPhoto(gallery, 'medias');
+  const photo = shownSlide(gallery).locator('[data-part="item-use-print"] img');
+  await expect.poll(() => fileWidthOf(photo)).toBeGreaterThan(LARGE_WIDTH_IN_PIXELS);
+});
+
 test('a line below the photo tells what the mouse does, and no tooltip does @mouse', async ({
   page,
 }) => {
@@ -155,6 +197,10 @@ async function expectZoom(page: Page, gallery: Locator): Promise<void> {
   }
   await page.mouse.move(0, 0);
   await expect.poll(() => zoomOf(gallery)).toBe(1);
+}
+
+function fileWidthOf(photo: Locator): Promise<number> {
+  return photo.evaluate((image) => (image instanceof HTMLImageElement ? image.naturalWidth : 0));
 }
 
 async function openGrownPhoto(page: Page): Promise<Locator> {

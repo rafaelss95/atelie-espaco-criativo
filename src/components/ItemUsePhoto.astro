@@ -6,37 +6,43 @@ import type { LabelUse } from '#source/label-uses';
 
 type Props = { pins: ReadonlyArray<string>; sizes: string; use: LabelUse };
 
+const largestWidthInPixels = 1800;
 const { pins, sizes, use } = Astro.props;
 const { labels, photo, picture, pictureAlt } = use;
 const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
 ---
 <div class="item-use-photo" data-photo={photo}>
   <div class="item-use-photo-scene" data-part="item-use-scene">
-    <Picture
-      alt={pictureAlt}
-      class="item-use-photo-picture"
-      fallbackFormat="webp"
-      formats={['avif']}
-      loading="lazy"
-      quality={60}
-      sizes={sizes}
-      src={picture}
-      widths={[480, 720, 1080, picture.width]}
-    />
-    <svg
-      aria-hidden="true"
-      class="item-use-photo-names label-words"
-      data-private
-      viewBox={viewBox}
-    >
-      {labels.map(({ matrix, shape }) => (
-        <g
-          data-part="item-use-name"
-          data-shape={shape}
-          transform={`matrix(${matrix})`}
-        />
-      ))}
-    </svg>
+    <div class="item-use-photo-print" data-part="item-use-print">
+      <Picture
+        alt={pictureAlt}
+        class="item-use-photo-picture"
+        fallbackFormat="webp"
+        formats={['avif']}
+        loading="lazy"
+        pictureAttributes={{ 'data-large': picture.src }}
+        quality={60}
+        sizes={sizes}
+        src={picture}
+        width={Math.min(picture.width, largestWidthInPixels)}
+        widths={[480, 720, 1080, largestWidthInPixels]}
+      />
+      <svg
+        aria-hidden="true"
+        class="item-use-photo-names label-words"
+        data-private
+        viewBox={viewBox}
+      >
+        {labels.map(({ matrix, shade, shape }) => (
+          <g
+            data-part="item-use-name"
+            data-shade={shade}
+            data-shape={shape}
+            transform={`matrix(${matrix})`}
+          />
+        ))}
+      </svg>
+    </div>
     <Watermark />
     {pins.map((mark) => (
       <span
@@ -156,6 +162,18 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
     top: 38.3%;
   }
 
+  .item-use-photo-print {
+    position: relative;
+  }
+
+  .item-use-photo-print::after {
+    background-color: var(--desk-dimmer);
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
   .item-use-photo-scene {
     --scene-height: calc(var(--scene-width) / (var(--photo-ratio)));
     --scene-width: max(
@@ -177,14 +195,6 @@ const viewBox = `0 0 ${String(picture.width)} ${String(picture.height)}`;
       0rem
     );
     width: var(--scene-width);
-  }
-
-  .item-use-photo-scene::before {
-    background-color: var(--desk-dimmer);
-    content: '';
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
   }
 
   .item-use-photo[data-photo='backpack'] {

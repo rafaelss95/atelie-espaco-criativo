@@ -70,6 +70,18 @@
         ]
       ],
       "name": "large",
+      "school": [
+        {
+          "anchor": "middle",
+          "fill": "#1b84d0",
+          "left": 52,
+          "middle": 28.75,
+          "size": 19.75,
+          "stroke": "#fafbfe",
+          "strokeWidth": 0.304,
+          "text": "Escola mamãe coruja"
+        }
+      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -153,6 +165,18 @@
         ]
       ],
       "name": "medium",
+      "school": [
+        {
+          "anchor": "middle",
+          "fill": "#1b84d0",
+          "left": 18,
+          "middle": 10,
+          "size": 13.62,
+          "stroke": "#fafbfe",
+          "strokeWidth": 0.22,
+          "text": "Escola mamãe coruja"
+        }
+      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -236,6 +260,18 @@
         ]
       ],
       "name": "small",
+      "school": [
+        {
+          "anchor": "middle",
+          "fill": "#1b84d0",
+          "left": 14,
+          "middle": 19.7,
+          "size": 11.72,
+          "stroke": "#fafbfe",
+          "strokeWidth": 0.256,
+          "text": "Escola mamãe coruja"
+        }
+      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -319,6 +355,18 @@
         ]
       ],
       "name": "slim",
+      "school": [
+        {
+          "anchor": "middle",
+          "fill": "#1b84d0",
+          "left": 13,
+          "middle": 16.3,
+          "size": 11.44,
+          "stroke": "#fafbfe",
+          "strokeWidth": 0.262,
+          "text": "Escola mamãe coruja"
+        }
+      ],
       "schoolClass": [
         {
           "anchor": "middle",

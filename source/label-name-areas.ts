@@ -19,6 +19,9 @@ export type NameArea = {
   nameSize: number;
   nameTop: number;
   room: number;
+  school?: SchoolLine;
 };
 
 type NameBreak = { lineCount: number; size: number };
+
+type SchoolLine = { middle: number; size: number; text: string };

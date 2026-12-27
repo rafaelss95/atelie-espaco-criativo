@@ -1,4 +1,4 @@
-import { BASELINE_RATIO, splitName } from '#source/label-name-lines';
+import { baselineOf, splitName } from '#source/label-name-lines';
 
 const EXTRA_LINE_COST = 0.15;
 
@@ -53,7 +53,7 @@ function writtenLines(
   const center = averageOf(lines.map(({ middle }) => middle));
   const closeness = Math.max(...lines.map(({ share }) => share));
   return lines.map(({ middle, size, text }) => ({
-    baseline: center + (middle - center) * closeness + size * BASELINE_RATIO,
+    baseline: baselineOf(center + (middle - center) * closeness, size),
     size,
     text,
   }));

@@ -1,10 +1,12 @@
-import type { LabelInk } from '#source/label-name-areas';
 import type { LabelLine, LabelText, WidthOf } from '#source/label-name-lines';
+import type { LabelShade } from '#source/label-shades';
+import { labelPaint } from '#scripts/label-paint';
 import { hasOrderWords, orderWords } from '#scripts/order-words';
+import { vectorElement } from '#scripts/vector-element';
 import { labelNameLines } from '#source/label-name-lines';
+import { labelShades } from '#source/label-shades';
 
 const MEASURED_SIZE_IN_PIXELS = 100;
-const VECTOR_NAMESPACE = 'http://www.w3.org/2000/svg';
 
 export function fontOf(name: Element): string {
   const { fontFamily, fontWeight } = getComputedStyle(name);
@@ -43,8 +45,10 @@ export function writeNames(names: ReadonlyArray<SVGGElement>, text: LabelText): 
   }
   const widthOf = widthMeter(first);
   for (const name of names) {
-    const lines = labelNameLines(name.dataset.shape ?? '', text, widthOf);
-    name.replaceChildren(...lines.map((line) => lineElement(line)));
+    const { shade = '', shape = '' } = name.dataset;
+    const lines = labelNameLines(shape, text, widthOf);
+    const lineShade = labelShades.get(shade);
+    name.replaceChildren(...lines.flatMap((line) => lineElements(line, lineShade)));
   }
 }
 
@@ -58,24 +62,27 @@ export async function writeWithFont(name: Element | null, write: () => void): Pr
   }
 }
 
-function lineElement({ baseline, ink, left, size, text }: LabelLine): SVGTextElement {
-  const element = document.createElementNS(VECTOR_NAMESPACE, 'text');
-  element.setAttribute('font-size', String(size));
-  element.setAttribute('x', String(left));
-  element.setAttribute('y', String(baseline));
-  paintLine(element, ink);
-  element.textContent = text;
-  return element;
-}
-
-function paintLine(element: SVGTextElement, ink?: LabelInk): void {
+function lineElements(
+  { baseline, ink, left, size, text }: LabelLine,
+  shade?: LabelShade,
+): ReadonlyArray<SVGElement> {
+  const line = vectorElement('text', [
+    ['font-size', size],
+    ['x', left],
+    ['y', baseline],
+  ]);
+  line.textContent = text;
   if (ink == null) {
-    return;
+    return [line];
   }
   const { fill, stroke, strokeWidth } = ink;
-  element.setAttribute('fill', fill);
-  if (stroke != null && strokeWidth != null) {
-    element.setAttribute('stroke', stroke);
-    element.setAttribute('stroke-width', `${String(strokeWidth)}em`);
+  const fillPaint = labelPaint(fill, shade);
+  line.setAttribute('fill', fillPaint.color);
+  if (stroke == null || strokeWidth == null) {
+    return [fillPaint.gradients, line].flat();
   }
+  const strokePaint = labelPaint(stroke, shade);
+  line.setAttribute('stroke', strokePaint.color);
+  line.setAttribute('stroke-width', `${String(strokeWidth)}em`);
+  return [fillPaint.gradients, strokePaint.gradients, line].flat();
 }

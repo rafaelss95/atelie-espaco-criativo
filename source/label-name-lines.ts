@@ -11,6 +11,10 @@ const SMALLEST_CLASS_RATIO = 0.6;
 const brokenName = { classShare: 0.72, freeShare: 0.5, lift: 0.16 };
 const wholeName = { classShare: 0.62, freeShare: 0.35, lift: 0 };
 
+export function baselineOf(middle: number, size: number): number {
+  return middle + size * BASELINE_RATIO;
+}
+
 export function labelNameLines(
   shape: string,
   text: LabelText,
@@ -22,11 +26,10 @@ export function labelNameLines(
   }
   const name = printedText(text.name, area.isNameUppercase);
   const schoolClass = printedText(text.schoolClass, area.isClassUppercase);
-  const { brokenClassTop, classInk, classSize, classTop, left, nameInk, nameSize, nameTop, room } =
-    area;
+  const { classTop, left, nameInk, nameSize, nameTop } = area;
   const { size, texts } = nameLayout(name, area, widthOf);
   const isBroken = texts.length > 1;
-  const { classShare, freeShare, lift } = isBroken ? brokenName : wholeName;
+  const { freeShare, lift } = isBroken ? brokenName : wholeName;
   const freeRoom = schoolClass.length === 0 ? (classTop - nameTop) * freeShare : 0;
   const middle = nameTop - nameSize * lift + freeRoom;
   const nameLines = texts.map((line, index) => {
@@ -34,23 +37,11 @@ export function labelNameLines(
     const lineMiddle = middle + step * size * LINE_STEP_RATIO;
     return { baseline: baselineOf(lineMiddle, size), ink: nameInk, left, size, text: line };
   });
-  if (schoolClass.length === 0) {
-    return nameLines;
-  }
-  const readableSize = Math.min(size * LARGEST_CLASS_RATIO, classSize * SMALLEST_CLASS_RATIO);
-  const classLineSize = Math.min(
-    sizeInRoom([schoolClass], classSize, room, widthOf),
-    Math.max(size * classShare, readableSize),
-  );
-  const classMiddle = isBroken ? brokenClassTop : classTop;
-  const classLine = {
-    baseline: baselineOf(classMiddle, classLineSize),
-    ink: classInk,
-    left,
-    size: classLineSize,
-    text: schoolClass,
-  };
-  return [...nameLines, classLine];
+  return [
+    nameLines,
+    classLines(schoolClass, area, { isBroken, size }, widthOf),
+    schoolLines(area),
+  ].flat();
 }
 
 export function splitName(words: ReadonlyArray<string>, lineCount: number): ReadonlyArray<string> {
@@ -69,8 +60,23 @@ export function splitName(words: ReadonlyArray<string>, lineCount: number): Read
   return best;
 }
 
-function baselineOf(middle: number, size: number): number {
-  return middle + size * BASELINE_RATIO;
+function classLines(
+  text: string,
+  { brokenClassTop, classInk, classSize, classTop, left, room }: NameArea,
+  { isBroken, size: nameSize }: WrittenName,
+  widthOf: WidthOf,
+): ReadonlyArray<LabelLine> {
+  if (text.length === 0) {
+    return [];
+  }
+  const { classShare } = isBroken ? brokenName : wholeName;
+  const readableSize = Math.min(nameSize * LARGEST_CLASS_RATIO, classSize * SMALLEST_CLASS_RATIO);
+  const size = Math.min(
+    sizeInRoom([text], classSize, room, widthOf),
+    Math.max(nameSize * classShare, readableSize),
+  );
+  const middle = isBroken ? brokenClassTop : classTop;
+  return [{ baseline: baselineOf(middle, size), ink: classInk, left, size, text }];
 }
 
 function longestLine(lines: ReadonlyArray<string>): number {
@@ -94,6 +100,14 @@ function nameLayout(
 
 function printedText(text: string, isUppercase = false): string {
   return isUppercase ? text.toLocaleUpperCase(LANGUAGE) : text;
+}
+
+function schoolLines({ classInk, left, school }: NameArea): ReadonlyArray<LabelLine> {
+  if (school == null) {
+    return [];
+  }
+  const { middle, size, text } = school;
+  return [{ baseline: baselineOf(middle, size), ink: classInk, left, size, text }];
 }
 
 function sizeInRoom(
@@ -123,3 +137,5 @@ export type LabelText = { name: string; schoolClass: string };
 type NameLayout = { size: number; texts: ReadonlyArray<string> };
 
 export type WidthOf = (text: string) => number;
+
+type WrittenName = { isBroken: boolean; size: number };

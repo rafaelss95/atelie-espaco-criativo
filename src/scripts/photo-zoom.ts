@@ -1,20 +1,22 @@
 import { findParts } from '#scripts/elements';
 import { MouseTrail } from '#scripts/mouse-trail';
 
+const HALF_RATIO = 0.5;
 const PHOTO_ZOOM = 2;
+const PINCH_ZOOM = 1.25;
 const REST_TOLERANCE_IN_PIXELS = 1;
 
 async function bringLargePhoto(picture: HTMLPictureElement, sizes: string): Promise<void> {
   if (isDrawn(picture)) {
     const copy = document.importNode(picture, true);
     const image = copy.querySelector('img');
-    setSizes(copy, sizes);
+    enlarge(copy, sizes);
     if (image != null) {
       image.loading = 'eager';
       await image.decode();
     }
   }
-  setSizes(picture, sizes);
+  enlarge(picture, sizes);
 }
 
 export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal): void {
@@ -41,6 +43,18 @@ export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal)
   track.addEventListener('pointerleave', leave, { signal });
   track.addEventListener('pointermove', follow, { signal });
   track.addEventListener('wheel', leave, { passive: true, signal });
+  startPinch({ frame, track }, signal);
+}
+
+function enlarge(picture: HTMLPictureElement, sizes: string): void {
+  const { large } = picture.dataset;
+  const source = picture.querySelector('source');
+  if (large == null || source == null) {
+    setSizes(picture, sizes);
+    return;
+  }
+  source.removeAttribute('type');
+  source.srcset = large;
 }
 
 function isDrawn(picture: HTMLPictureElement): boolean {
@@ -78,6 +92,36 @@ function sharpen(slide: HTMLElement): void {
   Promise.all(pictures.map((picture) => bringLargePhoto(picture, sizes))).catch(() => {
     slide.toggleAttribute('data-sharp', false);
   });
+}
+
+function slideInView(frame: HTMLElement): HTMLElement | undefined {
+  const { left, width } = frame.getBoundingClientRect();
+  return findParts('gallery-slide', HTMLElement, frame).find((slide) => {
+    const distance = Math.abs(slide.getBoundingClientRect().left - left);
+    return distance < width * HALF_RATIO;
+  });
+}
+
+function startPinch({ frame, track }: ZoomParts, signal: AbortSignal): void {
+  const follow = (): void => {
+    const slide = slideInView(frame);
+    const isGrown = visualViewport != null && visualViewport.scale >= PINCH_ZOOM;
+    if (isGrown && slide != null && frame.checkVisibility()) {
+      sharpen(slide);
+    }
+  };
+  const arrivals = new IntersectionObserver(follow, { root: frame, threshold: 0.9 });
+  const slides = findParts('gallery-slide', HTMLElement, track);
+  for (const slide of slides) {
+    arrivals.observe(slide);
+  }
+  signal.addEventListener('abort', () => {
+    for (const slide of slides) {
+      arrivals.unobserve(slide);
+    }
+  });
+  track.addEventListener('load', follow, { capture: true, signal });
+  visualViewport?.addEventListener('resize', follow, { signal });
 }
 
 type ZoomParts = { frame: HTMLElement; track: HTMLElement };

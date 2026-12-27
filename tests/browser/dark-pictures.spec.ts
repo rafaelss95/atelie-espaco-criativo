@@ -29,3 +29,20 @@ for (const slug of ['adesivo-de-vinil', 'chaveiro', 'kit-basico']) {
     }
   });
 }
+
+test('the shade of a photo in the dark covers the words of its labels too', async ({ page }) => {
+  for (const { colorScheme, shade } of [
+    { colorScheme: 'dark', shade: 'rgba(0, 0, 0, 0.2)' },
+    { colorScheme: 'light', shade: 'rgba(0, 0, 0, 0)' },
+  ] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/catalogo/cartela-avulsa-mista?foto=medias');
+    const print = shownSlide(dialogGallery(page)).locator('[data-part="item-use-print"]');
+    await expect(print.locator('[data-part="item-use-name"]').first()).toBeVisible();
+    const cover = await print.evaluate((element) => {
+      const { backgroundColor, position } = getComputedStyle(element, '::after');
+      return { backgroundColor, position };
+    });
+    expect(cover).toStrictEqual({ backgroundColor: shade, position: 'absolute' });
+  }
+});
