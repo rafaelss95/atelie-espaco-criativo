@@ -1,6 +1,6 @@
 # Agents
 
-Read and follow [docs/coding-standards.md](docs/coding-standards.md) before changing this repository, including its verification workflow.
+Read and follow [docs/coding-standards.md](docs/coding-standards.md) before changing this repository, including its verification workflow. Then read the doc of the part you change, from the [list in the README](README.md#docs). It holds rules that no tool checks.
 
 ## Rules
 
