@@ -112,6 +112,17 @@ test('the photo gets sharp when two fingers make the page grow @touch', async ({
   await expect.poll(() => fileWidthOf(photo)).toBeGreaterThan(LARGE_WIDTH_IN_PIXELS);
 });
 
+test('the next photo is sharp too while the page stays grown @touch', async ({ page }) => {
+  await page.goto(`${KIT_PATH}?foto=pequenas`);
+  const dialog = page.getByRole('dialog');
+  await expectPhoto(dialog, 'pequenas');
+  await pinch(page, ZOOM);
+  await page.keyboard.press('ArrowRight');
+  await expectPhoto(dialog, 'medias');
+  const photo = shownSlide(dialog).locator('[data-part="item-use-print"] img');
+  await expect.poll(() => fileWidthOf(photo)).toBeGreaterThan(LARGE_WIDTH_IN_PIXELS);
+});
+
 test('a line below the photo tells what the mouse does, and no tooltip does @mouse', async ({
   page,
 }) => {

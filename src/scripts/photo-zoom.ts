@@ -42,7 +42,7 @@ export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal)
   track.addEventListener('pointerleave', leave, { signal });
   track.addEventListener('pointermove', follow, { signal });
   track.addEventListener('wheel', leave, { passive: true, signal });
-  startPinch(frame, signal);
+  startPinch({ frame, track }, signal);
 }
 
 function enlarge(picture: HTMLPictureElement, sizes: string): void {
@@ -69,7 +69,7 @@ function largeSizes(image: HTMLImageElement): string {
 
 function restingSlide(frame: HTMLElement): HTMLElement | null {
   const { left } = frame.getBoundingClientRect();
-  const slide = findParts('gallery-slide', HTMLElement, frame).find(({ inert }) => !inert);
+  const slide = shownSlide(frame);
   const distance = slide == null ? 0 : Math.abs(slide.getBoundingClientRect().left - left);
   return slide != null && distance <= REST_TOLERANCE_IN_PIXELS ? slide : null;
 }
@@ -93,14 +93,29 @@ function sharpen(slide: HTMLElement): void {
   });
 }
 
-function startPinch(frame: HTMLElement, signal: AbortSignal): void {
+function shownSlide(frame: HTMLElement): HTMLElement | undefined {
+  return findParts('gallery-slide', HTMLElement, frame).find(({ inert }) => !inert);
+}
+
+function startPinch({ frame, track }: ZoomParts, signal: AbortSignal): void {
   const follow = (): void => {
-    const slide = restingSlide(frame);
+    const slide = shownSlide(frame);
     const isGrown = visualViewport != null && visualViewport.scale >= PINCH_ZOOM;
     if (isGrown && slide != null && frame.checkVisibility()) {
       sharpen(slide);
     }
   };
+  const arrivals = new IntersectionObserver(follow, { root: frame, threshold: 0.9 });
+  const slides = findParts('gallery-slide', HTMLElement, track);
+  for (const slide of slides) {
+    arrivals.observe(slide);
+  }
+  signal.addEventListener('abort', () => {
+    for (const slide of slides) {
+      arrivals.unobserve(slide);
+    }
+  });
+  track.addEventListener('load', follow, { capture: true, signal });
   visualViewport?.addEventListener('resize', follow, { signal });
 }
 

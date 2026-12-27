@@ -22,7 +22,7 @@ Every photo of a use has wood to spare around its things, because its frame chan
 
 A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order leaves the photo of the page as it is.
 
-A photo that grows, under a mouse or between two fingers, brings its largest file. Until then the page asks for a smaller one.
+A photo that grows, under a mouse or between two fingers, brings its largest file. Until then the page asks for a smaller one. A photo that comes while two fingers keep the page grown does the same.
 
 The dialog keeps one height with any order and in every photo, and never scrolls. What each photo shows stands in its head, on the right of the title, and below the title where the dialog is narrow. Each name keeps one line, in the same letter in every item. At its foot stand the same thumbnails of the page, and below them the note that the photo is an example.
 
