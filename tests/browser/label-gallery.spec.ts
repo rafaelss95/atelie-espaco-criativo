@@ -275,7 +275,7 @@ test('the photos of the uses wait for the first one, and most of them for a touc
   const photos = gallery.locator('[data-part="gallery-slide"] img');
   const blank = gallery.locator('[data-part="blank-label-picture"]');
   const [item, desk, ...uses] = await photos
-    .and(gallery.locator(':not([data-part="blank-label-picture"], [data-part="photo-mark"] *)'))
+    .and(gallery.locator(':not([data-part="blank-label-picture"])'))
     .all();
   for (const photo of [item, desk]) {
     await expect.poll(() => (photo == null ? false : isPictureDrawn(photo))).toBe(true);
