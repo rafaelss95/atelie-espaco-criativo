@@ -16,7 +16,7 @@ const orders = [
 
 for (const { order, path } of orders) {
   test(`the shine crosses ${order} twice when it reaches the screen @safari`, async ({ page }) => {
-    await page.goto(path);
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
     const button = await reach(page, order);
     await expect.poll(() => shinesOf(button)).toStrictEqual([{ layer: '::before', passCount: 2 }]);
     await expect.poll(() => shinesOf(button), { timeout: 8000 }).toStrictEqual([]);
