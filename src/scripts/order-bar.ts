@@ -7,7 +7,7 @@ const BUTTON_IN_SIGHT_RATIO = 0.9;
 export function startOrderBar({ signal }: Page): void {
   const bar = findPart('order-bar', HTMLElement);
   const button = findPart('label-order-link', HTMLElement);
-  const form = findPart('label-form', HTMLFormElement);
+  const form = findPart('item-form', HTMLFormElement);
   if (bar == null || button == null || form == null) {
     return;
   }

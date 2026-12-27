@@ -2,7 +2,7 @@ import type { RecorderOptions } from '#scripts/recorder-client';
 import type { Page } from '#scripts/state';
 import type { EventProperties } from '#scripts/visit-recorder';
 import { findPart, WHATSAPP_LINK_SELECTOR } from '#scripts/elements';
-import { PHOTO_PASSED_EVENT } from '#scripts/label-gallery';
+import { PHOTO_PASSED_EVENT } from '#scripts/item-gallery';
 import { orderChoices } from '#scripts/order-choices';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
 import {
@@ -128,7 +128,7 @@ function watchFirst({ action, place, record, signal }: FirstAction): void {
 }
 
 function watchVisit(recorder: RecorderOptions, signal: AbortSignal): void {
-  const item = findPart('label-detail', HTMLElement);
+  const item = findPart('item-page', HTMLElement);
   const label = item?.dataset.slug;
   const record: EventRecorder = (name, properties = {}) =>
     recordEvent(recorder, name, label == null ? properties : { label, ...properties });
@@ -144,7 +144,7 @@ function watchVisit(recorder: RecorderOptions, signal: AbortSignal): void {
   });
   watchFirst({
     action: 'input',
-    place: findPart('label-form', HTMLFormElement, item),
+    place: findPart('item-form', HTMLFormElement, item),
     record: () => record(RecordedEvent.ORDER_STARTED),
     signal,
   });

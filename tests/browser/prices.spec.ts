@@ -122,7 +122,7 @@ test('the words about a label end at the right of its name on a wide screen @no-
     const text = summary.getByText(words);
     await expect(text).toHaveCSS('text-align', 'end');
     const card = await boxOf(summary);
-    const name = await boxOf(summary.locator('[data-part="label-title"]'));
+    const name = await boxOf(summary.locator('[data-part="item-summary-title"]'));
     const box = await boxOf(text);
     expect(box.x, path).toBeGreaterThan(name.x + name.width);
     const roomAfter = card.x + card.width - box.x - box.width;
@@ -196,7 +196,7 @@ for (const viewport of [tabletViewport, laptopViewport]) {
       const card = await boxOf(summary);
       const final = await boxOf(summary.locator('[data-amount="final"]'));
       const former = await boxOf(summary.locator('[data-amount="former"]'));
-      const name = await boxOf(summary.locator('[data-part="label-title"]'));
+      const name = await boxOf(summary.locator('[data-part="item-summary-title"]'));
       const end = card.x + card.width - (name.x - card.x);
       expect(Math.abs(final.x + final.width - end), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
       expect(Math.abs(former.x + former.width - end), slug).toBeLessThanOrEqual(EDGE_IN_PIXELS);
@@ -243,7 +243,7 @@ function strikeOf(price: Element): Strike {
 }
 
 function summaryOf(page: Page): Locator {
-  return page.locator('[data-part="school-label-summary"]');
+  return page.locator('[data-part="item-summary"]');
 }
 
 async function totalBoxes(page: Page): Promise<TotalBoxes> {

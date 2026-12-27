@@ -212,7 +212,7 @@ for (const viewport of [tabletViewport, phoneViewport]) {
   }) => {
     const extra = await openStudentCheckbox(page, viewport, KIT_PATH);
     const band = await boxOf(extra);
-    const card = await boxOf(page.locator('[data-part="label-card"]'));
+    const card = await boxOf(page.locator('[data-part="item-page-card"]'));
     const total = await boxOf(page.locator('[data-part="order-total"]'));
     expect([band.x, band.width]).toStrictEqual([card.x, card.width]);
     expect(total.y).toBeCloseTo(band.y + band.height, 0);

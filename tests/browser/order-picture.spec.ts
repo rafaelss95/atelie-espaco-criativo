@@ -9,13 +9,13 @@ import { withoutMotion } from '#tests/browser/helpers/motion';
 import { fillOrder } from '#tests/browser/helpers/order-fields';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
-const GIFT = '[data-part="gift-keychain"]';
+const GIFT = '[data-part="included-keychain"]';
 const KIT_PATH = '/catalogo/kit-completo';
 const LABEL_FONT = 'Chewy';
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const STUDENT_CHECKBOX = '[data-part="student-checkbox"]';
 const order = { name: 'Ana', schoolClass: '2º B' };
-const wordParts = ['label-use-name', 'lettering-line', 'sticker-name'];
+const wordParts = ['item-use-name', 'lettering-line', 'sticker-name'];
 
 test.use(withoutMotion);
 

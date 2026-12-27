@@ -10,7 +10,7 @@ import {
   expectPhoto,
   openPhoto,
   pageGallery,
-} from '#tests/browser/helpers/label-gallery';
+} from '#tests/browser/helpers/item-gallery';
 import { METRICS_ADDRESS } from '#tests/browser/helpers/metrics-site';
 import {
   openRecorded,

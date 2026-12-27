@@ -18,7 +18,9 @@ Options that exclude each other are one enum with a default, never a boolean for
 
 A component takes at most one boolean, for a yes or no that stands on its own, such as `shouldShineOnArrival`. The toolkit counts them, and a person tells whether one of them is really a look and belongs in an enum.
 
-A component says what it is on the screen. When the web already has a word for it, as in `Chip`, `Dialog`, `TextField`, or `Tooltip`, the component takes that word.
+A component says what it is on the screen. When the web already has a word for it, as in `Chip`, `Dialog`, `TextField`, `Tooltip`, or `Watermark`, the component takes that word.
+
+A component that serves every item of the shop says `Item`, such as `ItemCard` or `ItemGallery`, because the shop will sell more than labels. Only a component that draws a label or explains one says `Label`. The data keeps `SchoolLabel`, after the table that holds it.
 
 A visitor selects in two ways. `RadioGroup` holds the `RadioButton` of each option when one of them is always on, and `RadioLook` says whether the chosen one shows a check or a filled card. `Checkbox` turns one thing on or off. No other component draws a selection of its own.
 

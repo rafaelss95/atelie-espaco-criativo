@@ -13,12 +13,12 @@ import {
 
 const BORDER_IN_PIXELS = 2.5;
 const EXTRA = '[data-part="student-checkbox"]';
-const FORM = '[data-part="label-form"]';
+const FORM = '[data-part="item-form"]';
 const ORDER = '[data-part="label-order-link"]';
-const PHOTO = '[data-part="label-contents"] [data-part="label-photos"]';
+const PHOTO = '[data-part="item-page-contents"] [data-part="item-page-photos"]';
 const ROOM_IN_PIXELS = 12;
 const TOTAL = '[data-part="order-total"]';
-const THUMBNAILS = '[data-part="label-contents"] [data-part="gallery-thumbnails"]';
+const THUMBNAILS = '[data-part="item-page-contents"] [data-part="gallery-thumbnails"]';
 const slugs = ['kit-basico', 'cartela-avulsa', 'chaveiro'];
 
 for (const viewport of [tabletViewport, phoneViewport, narrowPhoneViewport]) {

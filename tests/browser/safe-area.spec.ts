@@ -2,7 +2,7 @@ import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
 import { boxOf, screenOf } from '#tests/browser/helpers/boxes';
-import { choicesOf, openPhoto } from '#tests/browser/helpers/label-gallery';
+import { choicesOf, openPhoto } from '#tests/browser/helpers/item-gallery';
 import { settle, settlePage } from '#tests/browser/helpers/motion';
 import { mainNavigation, menuButton } from '#tests/browser/helpers/navigation';
 import { HOME_BAR_IN_PIXELS, keepEdgesFree } from '#tests/browser/helpers/screen-edges';
@@ -76,7 +76,7 @@ test('an iPhone on its side keeps the notch away from the page @no-tablet', asyn
   await expectClearOfNotch(
     page.getByRole('banner').getByRole('link', { name: copy.text.whatsappWord }),
   );
-  await expectClearOfNotch(page.locator('[data-part="label-contents"]'));
+  await expectClearOfNotch(page.locator('[data-part="item-page-contents"]'));
   await menuButton(page).click();
   await settle(mainNavigation(page));
   await expectClearOfNotch(mainNavigation(page));

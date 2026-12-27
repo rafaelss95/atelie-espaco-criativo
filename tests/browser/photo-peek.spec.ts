@@ -8,7 +8,7 @@ import {
   kitViews,
   openPhoto,
   pageGallery,
-} from '#tests/browser/helpers/label-gallery';
+} from '#tests/browser/helpers/item-gallery';
 import { expectLetteredPicture } from '#tests/browser/helpers/lettered-picture';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { desktopViewport } from '#tests/browser/helpers/viewports';

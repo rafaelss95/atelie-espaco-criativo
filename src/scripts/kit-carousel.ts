@@ -3,7 +3,7 @@ import type { Page } from '#scripts/state';
 import { startDrag } from '#scripts/drag';
 import { findPart } from '#scripts/elements';
 import { KitRing } from '#scripts/kit-ring';
-import { watchLabelPictures } from '#scripts/picture-loading';
+import { watchItemPictures } from '#scripts/picture-loading';
 import { isReturning } from '#scripts/return';
 import { readStored, StorageKind, writeStored } from '#scripts/storage';
 
@@ -22,7 +22,7 @@ export function startKitCarousel({ signal }: Page): void {
   const place = isReturning() ? readStored(StorageKind.SESSION, PLACE_STORAGE_KEY) : null;
   const ring = new KitRing(track, numberOrNull(place) ?? 0);
   for (const copy of ring.copies) {
-    watchLabelPictures(copy, signal);
+    watchItemPictures(copy, signal);
   }
   if (place != null) {
     ring.resize();

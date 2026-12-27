@@ -14,7 +14,7 @@ import {
   pageGallery,
   shownSlide,
   visitPhotos,
-} from '#tests/browser/helpers/label-gallery';
+} from '#tests/browser/helpers/item-gallery';
 import {
   expectLetteredPicture,
   expectLettersInPlace,
@@ -226,7 +226,7 @@ for (const { hidden, shown, viewport } of [
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
-    const form = page.locator('[data-part="label-form"]');
+    const form = page.locator('[data-part="item-form"]');
     await expect(form.getByText(shown)).toBeVisible();
     await expect(form.getByText(hidden)).toBeHidden();
   });
@@ -237,7 +237,7 @@ test('a name with marks of a page stays a text in the photos', async ({ page }) 
   await fillOrder(page, { name: '<b>Ana</b>', schoolClass: '' });
   const gallery = pageGallery(page);
   await choicesOf(gallery).nth(1).click();
-  const label = shownSlide(gallery).locator('[data-part="label-use-name"]').first();
+  const label = shownSlide(gallery).locator('[data-part="item-use-name"]').first();
   await expect(label).toHaveText('<b>Ana</b>Turma');
 });
 
@@ -258,7 +258,7 @@ for (const viewport of [desktopViewport, narrowPhoneViewport, phoneViewport]) {
 async function expectNarrowNames(gallery: Locator): Promise<void> {
   const slide = shownSlide(gallery);
   const { width: photoWidth } = await boxOf(slide.locator('[data-part="gallery-photo"]'));
-  for (const { width } of await boxesOf(slide.locator('[data-part="label-use-name"]'))) {
+  for (const { width } of await boxesOf(slide.locator('[data-part="item-use-name"]'))) {
     expect(width).toBeLessThan(photoWidth / NARROWEST_SHARE);
   }
 }
@@ -271,6 +271,6 @@ async function labelFontOf(request: APIRequestContext): Promise<RegExp> {
 }
 
 async function sizesOf(page: Page): Promise<ReadonlyArray<string | null>> {
-  const lines = await page.locator('[data-part="label-use-name"] text').all();
+  const lines = await page.locator('[data-part="item-use-name"] text').all();
   return Promise.all(lines.map((line) => line.getAttribute('font-size')));
 }

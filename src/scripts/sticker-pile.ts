@@ -3,7 +3,7 @@ import { findPart, findParts } from '#scripts/elements';
 import { labelText, writeNames, writeWithFont } from '#scripts/label-names';
 
 export function startStickerPiles({ signal }: Page): void {
-  const form = findPart('label-form', HTMLFormElement);
+  const form = findPart('item-form', HTMLFormElement);
   if (form == null) {
     return;
   }

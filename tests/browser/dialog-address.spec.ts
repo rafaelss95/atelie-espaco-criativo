@@ -11,7 +11,7 @@ import {
   openPhoto,
   pageGallery,
   photoButton,
-} from '#tests/browser/helpers/label-gallery';
+} from '#tests/browser/helpers/item-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 import { laptopViewport } from '#tests/browser/helpers/viewports';
 

@@ -1,6 +1,6 @@
 ---
 import ProcessDraft from '#components/ProcessDraft.astro';
-import ProcessGift from '#components/ProcessGift.astro';
+import ProcessGiftBox from '#components/ProcessGiftBox.astro';
 import ProcessLabel from '#components/ProcessLabel.astro';
 import ProcessPile from '#components/ProcessPile.astro';
 import ProcessStep from '#components/ProcessStep.astro';
@@ -43,7 +43,7 @@ const productionTime = productionTimeRange(await activeSchoolLabels());
       {productionTimeDetail(productionTime)}
     </ProcessStep>
     <ProcessStep position={3} title={copy.text.processStepDelivery}>
-      <ProcessGift slot="picture" />
+      <ProcessGiftBox slot="picture" />
       {copy.text.processStepDeliveryDetail}
     </ProcessStep>
   </ProcessSteps>

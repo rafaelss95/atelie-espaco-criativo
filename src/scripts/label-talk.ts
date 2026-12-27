@@ -5,7 +5,7 @@ import type { Page } from '#scripts/state';
 import { between } from '#scripts/child-poses';
 import { playScene, whileMotionIsWelcome, whileSceneLasts } from '#scripts/child-scene';
 import { findPart, findParts } from '#scripts/elements';
-import { studentGestures, turnedOutward } from '#scripts/label-student-gestures';
+import { studentGestures, turnedOutward } from '#scripts/student-gestures';
 import { playEachVisit } from '#scripts/visits';
 
 const ask = {

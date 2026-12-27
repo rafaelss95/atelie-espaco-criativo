@@ -89,7 +89,7 @@ for (const viewport of shortPhones) {
     await page.setViewportSize(viewport);
     await page.goto('/');
     const kit = kitCarousel(page).getByRole('link', { name: 'Kit Maternal' });
-    await expect(kit.locator('[data-part="label-price"]')).toBeInViewport({ ratio: 1 });
+    await expect(kit.locator('[data-part="item-card-price"]')).toBeInViewport({ ratio: 1 });
   });
 }
 
@@ -109,7 +109,7 @@ test('the kits keep their whole texts on a low computer screen @mouse', async ({
   await page.goto('/');
   for (const kit of await kitCarousel(page).getByRole('link').all()) {
     const card = await boxOf(kit);
-    const price = await boxOf(kit.locator('[data-part="label-price"]'));
+    const price = await boxOf(kit.locator('[data-part="item-card-price"]'));
     expect(price.y + price.height).toBeLessThan(card.y + card.height);
   }
 });

@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { copy } from '#source/copy';
-import { openPhoto } from '#tests/browser/helpers/label-gallery';
+import { openPhoto } from '#tests/browser/helpers/item-gallery';
 import { settlePage } from '#tests/browser/helpers/motion';
 
 const freeParts = ['gallery-hint', 'picture-loading', 'school-child'];

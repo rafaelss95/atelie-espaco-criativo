@@ -1,7 +1,7 @@
 ---
-import type { LabelGalleryPlace } from '#source/label-gallery-place';
+import type { ItemGalleryPlace } from '#source/item-gallery-place';
 
-type Props = { pictureName: string; place?: LabelGalleryPlace | undefined };
+type Props = { pictureName: string; place?: ItemGalleryPlace | undefined };
 
 const { pictureName, place } = Astro.props;
 ---
@@ -120,7 +120,7 @@ const { pictureName, place } = Astro.props;
   }
 
   .photo-plane[data-place='page'] {
-    transform: scale(var(--label-picture-scale));
+    transform: scale(var(--item-picture-scale));
 
     @media (--large-screen) {
       --crop-height: var(--portrait-height, var(--page-height));

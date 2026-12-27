@@ -1,8 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
 import labels from '#assets/school-labels/student-labels.webp';
-import LabelStudent from '#components/LabelStudent.astro';
-import { LabelStudentPlace } from '#source/label-student-place';
+import Student from '#components/Student.astro';
+import { StudentPlace } from '#source/student-place';
 import { SchoolChildName } from '#source/school-child-name';
 
 type Props = { alt: string };
@@ -21,12 +21,9 @@ const { alt } = Astro.props;
     src={labels}
     widths={[320, 640, 860, 1144, 1320]}
   />
-  <span class="student-checkbox-pictures-children" data-part="label-students">
-    <LabelStudent child={SchoolChildName.BOY} place={LabelStudentPlace.ORDER} />
-    <LabelStudent
-      child={SchoolChildName.GIRL}
-      place={LabelStudentPlace.ORDER}
-    />
+  <span class="student-checkbox-pictures-children" data-part="students">
+    <Student child={SchoolChildName.BOY} place={StudentPlace.ORDER} />
+    <Student child={SchoolChildName.GIRL} place={StudentPlace.ORDER} />
   </span>
 </span>
 <style>

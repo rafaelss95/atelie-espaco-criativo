@@ -7,11 +7,7 @@ type Props = { alt: string; place: StudentCheckboxPlace };
 
 const { alt, place } = Astro.props;
 ---
-<span
-  class="student-checkbox-labels"
-  data-part="label-students"
-  data-place={place}
->
+<span class="student-checkbox-labels" data-part="students" data-place={place}>
   <LabelWithStudent alt={alt} child={SchoolChildName.GIRL} />
   <LabelWithStudent alt="" child={SchoolChildName.BOY} />
 </span>

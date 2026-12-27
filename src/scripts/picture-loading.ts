@@ -1,8 +1,8 @@
 import type { Page } from '#scripts/state';
 import { findPart, findParts } from '#scripts/elements';
 
-export function startLabelPictures({ signal }: Page): void {
-  watchLabelPictures(document, signal);
+export function startItemPictures({ signal }: Page): void {
+  watchItemPictures(document, signal);
 }
 
 function startPictureLoading(
@@ -23,8 +23,8 @@ function startPictureLoading(
   picture.addEventListener('load', settle, { signal });
 }
 
-export function watchLabelPictures(root: ParentNode, signal: AbortSignal): void {
-  for (const frame of findParts('label-picture', HTMLElement, root)) {
+export function watchItemPictures(root: ParentNode, signal: AbortSignal): void {
+  for (const frame of findParts('item-card-picture', HTMLElement, root)) {
     const picture = frame.querySelector('img');
     if (picture != null) {
       startPictureLoading(frame, picture, signal);

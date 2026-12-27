@@ -1,0 +1,179 @@
+---
+import FormerPrice from '#components/FormerPrice.astro';
+import PictureLoading from '#components/PictureLoading.astro';
+import PictureNote from '#components/PictureNote.astro';
+import Price from '#components/Price.astro';
+import ItemPicture from '#components/ItemPicture.astro';
+import type { SchoolLabel } from '#source/school-labels';
+import { copy } from '#source/copy';
+import { joinedUses } from '#source/joined-uses';
+import { PictureLoadingSize } from '#source/picture-loading';
+import { cardDescription, cardMaterial, cardQuantity } from '#source/item-card';
+import { SchoolLabelCategory } from '#source/school-label-category';
+import { schoolLabelPath } from '#source/school-label-path';
+import {
+  firstPrice,
+  hasPricedChoice,
+  schoolLabelOriginalPrice,
+} from '#source/school-label-price';
+
+type Props = { isFirst?: boolean; label: SchoolLabel };
+
+const wideSizeByCategory = {
+  [SchoolLabelCategory.KEYCHAIN]: '16rem',
+  [SchoolLabelCategory.KIT]: '13.125rem',
+  [SchoolLabelCategory.SHEET]: '21rem',
+  [SchoolLabelCategory.STICKER]: '16rem',
+} satisfies Record<SchoolLabelCategory, string>;
+const { isFirst = false, label } = Astro.props;
+const material = cardMaterial(label);
+const originalPrice = schoolLabelOriginalPrice(label);
+const quantity = cardQuantity(label);
+const isKit = label.category === SchoolLabelCategory.KIT;
+const tabletSize = isKit ? '21vw' : '24rem';
+const wideSize = wideSizeByCategory[label.category];
+---
+<a
+  class="item-card lift"
+  data-part="item-card"
+  data-tone={label.tone}
+  href={schoolLabelPath(label.slug)}
+>
+  <strong class="item-card-name lettering">{label.name}</strong>
+  <span class="item-card-body">
+    <span class="item-card-picture" data-part="item-card-picture">
+      <PictureLoading size={PictureLoadingSize.SMALL} />
+      <ItemPicture
+        isFirst={isFirst}
+        label={label}
+        sizes={`(width > 60rem) ${wideSize}, (width > 45rem) ${tabletSize}, 38vw`}
+      />
+      <PictureNote />
+    </span>
+    <span class="item-card-copy" data-part="item-card-copy">
+      <span class="item-card-description" data-part="item-card-description">
+        {joinedUses(cardDescription(label))}
+      </span>
+      {quantity != null && (
+        <strong class="item-card-quantity" data-part="item-card-quantity">
+          {quantity}
+        </strong>
+      )}
+      {material != null && <span class="item-card-material">{material}</span>}
+      {originalPrice != null && (
+        <span class="item-card-original">
+          <FormerPrice
+            amount={originalPrice}
+            isStartingPrice={hasPricedChoice(label.options)}
+            part="item-card-original-price"
+          />
+        </span>
+      )}{' '}
+      <span class="item-card-final" data-part="item-card-final-price">
+        {originalPrice != null && copy.text.priceForOnlyWords}{' '}
+        <strong class="item-card-price" data-part="item-card-price">
+          <Price amount={firstPrice(label)} />
+        </strong>
+      </span>
+    </span>
+  </span>
+</a>
+<style>
+  .item-card {
+    --lift-distance: -0.5rem;
+    background-color: var(--label-tone);
+    border: 0.1875rem solid var(--label-tone);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small);
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    height: 100%;
+    position: relative;
+    text-align: center;
+  }
+
+  .item-card-body {
+    border-radius: 0 0 calc(var(--radius-card) - 0.1875rem)
+      calc(var(--radius-card) - 0.1875rem);
+    column-gap: var(--space-2);
+    display: grid;
+    grid-template: var(--item-card-rows) / var(--item-card-columns);
+    overflow: hidden;
+  }
+
+  .item-card-copy {
+    align-content: var(--item-card-copy-position);
+    background-color: var(--color-surface);
+    container-type: inline-size;
+    display: grid;
+    font-size: var(--font-size-14);
+    gap: var(--space-2);
+    justify-items: center;
+    line-height: var(--line-height-cozy);
+    padding: var(--space-10) var(--space-4) var(--space-14);
+  }
+
+  .item-card-description {
+    color: var(--color-text-muted);
+    display: var(--item-card-description-display);
+    font-size: clamp(var(--font-size-12), 10cqw, var(--font-size-15));
+    max-width: 10rem;
+    padding: 0 0 var(--space-8);
+  }
+
+  .item-card-final,
+  .item-card-original {
+    font-size: clamp(var(--font-size-12), 8.8cqw, var(--font-size-14));
+  }
+
+  .item-card-material {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-13);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .item-card-name {
+    align-items: center;
+    color: var(--label-tone-ink);
+    display: flex;
+    font-size: clamp(var(--font-size-12), 3.55vw, var(--font-size-18));
+    justify-content: center;
+    line-height: var(--line-height-flat);
+    min-height: var(--item-card-name-height);
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .item-card-picture {
+    --picture-note-size: var(--font-size-11);
+    align-items: center;
+    aspect-ratio: var(--item-card-picture-ratio);
+    background-color: var(--color-surface-rose);
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .item-card-price {
+    font-size: clamp(var(--font-size-16), 12cqw, var(--font-size-18));
+    font-weight: 900;
+  }
+
+  .item-card-quantity {
+    font-weight: 800;
+  }
+
+  .item-card:active {
+    @media (hover: none) and (prefers-reduced-motion: no-preference) {
+      --item-picture-scale: 1.08;
+    }
+  }
+
+  .item-card:hover {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      --item-picture-scale: 1.08;
+    }
+  }
+</style>

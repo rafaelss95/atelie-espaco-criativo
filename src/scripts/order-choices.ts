@@ -4,7 +4,7 @@ import { findPart } from '#scripts/elements';
 import { SchoolLabelOptionKind } from '#source/school-label-option-kind';
 
 export function orderChoices(): EventProperties {
-  const form = findPart('label-form', HTMLFormElement);
+  const form = findPart('item-form', HTMLFormElement);
   if (form == null) {
     return {};
   }

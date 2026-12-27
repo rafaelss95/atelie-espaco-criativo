@@ -209,7 +209,7 @@ test('the footer leaves when a page that fits only without it goes back to its t
   page,
 }) => {
   await openWithoutRoomForFooter(page);
-  const detail = page.locator('[data-part="label-detail"]');
+  const detail = page.locator('[data-part="item-page"]');
   const { y: top } = await boxOf(detail);
   await scrollToEnd(page);
   await page.getByRole('main').press('Home');
@@ -254,7 +254,7 @@ async function openFooter(page: Page): Promise<FooterBoxes> {
 async function openWithoutRoomForFooter(page: Page): Promise<void> {
   await page.setViewportSize(tallScreen);
   await page.goto(KIT_PATH);
-  const detail = await boxOf(page.locator('[data-part="label-detail"]'));
+  const detail = await boxOf(page.locator('[data-part="item-page"]'));
   const footer = await boxOf(page.getByRole('contentinfo'));
   const height = Math.round(detail.y + detail.height + footer.height * HALF);
   await page.setViewportSize({ height, width: tallScreen.width });

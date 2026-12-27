@@ -4,14 +4,14 @@ import type { LetteringSpot, WrittenLine } from '#source/lettering-lines';
 import { findPart, findParts } from '#scripts/elements';
 import { fontOf, labelText, widthMeter } from '#scripts/label-names';
 import { isWrittenOnLabels, orderWords } from '#scripts/order-words';
-import { LabelGalleryPlace } from '#source/label-gallery-place';
+import { ItemGalleryPlace } from '#source/item-gallery-place';
 import { letteringLines } from '#source/lettering-lines';
 
 const LANGUAGE = 'pt-BR';
 const emptyLine = { baseline: 0, size: 0, text: '' };
 
 export function startLetteredPictures({ signal }: Page): void {
-  const form = findPart('label-form', HTMLFormElement);
+  const form = findPart('item-form', HTMLFormElement);
   const pictures = findParts('lettered-picture', HTMLElement).map(
     (element) => new LetteredPicture(element),
   );
@@ -79,7 +79,7 @@ class LetteredPicture {
   }
 
   #loadPicture(): void {
-    if (this.#picture != null && this.#element.dataset.place === LabelGalleryPlace.PAGE) {
+    if (this.#picture != null && this.#element.dataset.place === ItemGalleryPlace.PAGE) {
       this.#picture.loading = 'eager';
     }
   }

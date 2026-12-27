@@ -1,0 +1,62 @@
+---
+import type { SchoolLabel } from '#source/school-labels';
+import ItemCard from '#components/ItemCard.astro';
+import type { ItemGroupWidth } from '#source/item-group';
+
+type Props = {
+  schoolLabels: ReadonlyArray<SchoolLabel>;
+  width: ItemGroupWidth;
+};
+
+const { schoolLabels, width } = Astro.props;
+---
+<ul class="item-grid" data-width={width}>
+  {schoolLabels.map((label) => (
+    <li class="item-grid-entry">
+      <ItemCard label={label} />
+    </li>
+  ))}
+</ul>
+<style>
+  .item-grid {
+    display: flex;
+    flex: 1;
+
+    @media (--screen-from-45) {
+      gap: var(--space-24);
+    }
+
+    @media (--small-screen) {
+      gap: var(--space-12);
+    }
+  }
+
+  .item-grid-entry {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-grid[data-width='full'] {
+    @media (--screen-from-60) {
+      --item-card-columns: minmax(0, 5fr) minmax(0, 6fr);
+      --item-card-copy-position: center;
+      --item-card-picture-ratio: 1;
+      --item-card-rows: minmax(0, 1fr);
+    }
+  }
+
+  .item-grid[data-width='half'] {
+    --item-card-columns: minmax(0, 5fr) minmax(0, 6fr);
+    --item-card-copy-position: center;
+    --item-card-description-display: block;
+    --item-card-rows: minmax(0, 1fr);
+
+    @media (--screen-from-45) {
+      --item-card-picture-ratio: 1;
+    }
+
+    @media (--small-screen) {
+      --item-card-picture-ratio: 8 / 9;
+    }
+  }
+</style>

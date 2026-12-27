@@ -88,7 +88,7 @@ test('the extra keeps the room of the name of the item on a wide screen @no-tabl
 }) => {
   for (const path of everyPath) {
     const extra = await openStudentCheckbox(page, desktopViewport, path);
-    const card = await boxOf(page.locator('[data-part="label-card"]'));
+    const card = await boxOf(page.locator('[data-part="item-page-card"]'));
     const column = await boxOf(extra);
     const name = await boxOf(extra.getByText(copy.text.studentAdd));
     const title = await boxOf(page.getByRole('heading', { level: 1 }));
@@ -137,10 +137,10 @@ test('the extra fills the column of the choices of the sticker and of the keycha
 }) => {
   const aboveTotal = await openStudentCheckbox(page, desktopViewport, KIT_PATH);
   const narrow = await boxOf(aboveTotal);
-  const kit = await boxOf(page.locator('[data-part="label-card"]'));
+  const kit = await boxOf(page.locator('[data-part="item-page-card"]'));
   for (const path of columnPaths) {
     const extra = await openStudentCheckbox(page, desktopViewport, path);
-    const card = await boxOf(page.locator('[data-part="label-card"]'));
+    const card = await boxOf(page.locator('[data-part="item-page-card"]'));
     const box = await boxOf(extra);
     expect(card.height, path).toBeCloseTo(kit.height, -1);
     expect(box.height, path).toBeGreaterThan(narrow.height * WIDER_SHARE);

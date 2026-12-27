@@ -9,7 +9,7 @@ export function chosenTotalInReais(form: HTMLFormElement): number {
 }
 
 export function startChosenTotal({ signal }: Page): void {
-  const form = findPart('label-form', HTMLFormElement);
+  const form = findPart('item-form', HTMLFormElement);
   if (form == null) {
     return;
   }

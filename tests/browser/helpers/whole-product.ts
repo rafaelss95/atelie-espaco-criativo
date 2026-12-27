@@ -16,7 +16,7 @@ export const products = [
 ];
 
 export async function expectWholeProduct(place: Locator, area: ProductArea): Promise<void> {
-  const picture = place.locator('[data-part="school-label-picture"]').first();
+  const picture = place.locator('[data-part="item-picture"]').first();
   await expect(picture).toHaveCSS('object-fit', 'cover');
   const frame = await boxOf(picture);
   const note = await boxOf(place.locator('[data-part="picture-note"]').filter({ visible: true }));
