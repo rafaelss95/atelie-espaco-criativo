@@ -1,6 +1,7 @@
 import { findParts } from '#scripts/elements';
 import { MouseTrail } from '#scripts/mouse-trail';
 
+const HALF_RATIO = 0.5;
 const PHOTO_ZOOM = 2;
 const PINCH_ZOOM = 1.25;
 const REST_TOLERANCE_IN_PIXELS = 1;
@@ -69,7 +70,7 @@ function largeSizes(image: HTMLImageElement): string {
 
 function restingSlide(frame: HTMLElement): HTMLElement | null {
   const { left } = frame.getBoundingClientRect();
-  const slide = shownSlide(frame);
+  const slide = findParts('gallery-slide', HTMLElement, frame).find(({ inert }) => !inert);
   const distance = slide == null ? 0 : Math.abs(slide.getBoundingClientRect().left - left);
   return slide != null && distance <= REST_TOLERANCE_IN_PIXELS ? slide : null;
 }
@@ -93,13 +94,17 @@ function sharpen(slide: HTMLElement): void {
   });
 }
 
-function shownSlide(frame: HTMLElement): HTMLElement | undefined {
-  return findParts('gallery-slide', HTMLElement, frame).find(({ inert }) => !inert);
+function slideInView(frame: HTMLElement): HTMLElement | undefined {
+  const { left, width } = frame.getBoundingClientRect();
+  return findParts('gallery-slide', HTMLElement, frame).find((slide) => {
+    const distance = Math.abs(slide.getBoundingClientRect().left - left);
+    return distance < width * HALF_RATIO;
+  });
 }
 
 function startPinch({ frame, track }: ZoomParts, signal: AbortSignal): void {
   const follow = (): void => {
-    const slide = shownSlide(frame);
+    const slide = slideInView(frame);
     const isGrown = visualViewport != null && visualViewport.scale >= PINCH_ZOOM;
     if (isGrown && slide != null && frame.checkVisibility()) {
       sharpen(slide);
