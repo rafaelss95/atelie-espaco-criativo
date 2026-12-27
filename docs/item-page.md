@@ -1,6 +1,6 @@
 # Page of an item
 
-These rules cover the page of every item, from its name to the order. The rules of its photos are in [Photos of an item](item-photos.md), and the ones of the child that adds to the price are in [Extra](extra.md).
+These rules cover the page of every item, with its layout, its prices, its fields, and its order bar. The rules of its photos are in [Photos of an item](item-photos.md), and the ones of the child that adds to the price are in [Extra](extra.md).
 
 ## Layout
 

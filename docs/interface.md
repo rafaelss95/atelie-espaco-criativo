@@ -1,6 +1,6 @@
 # Interface
 
-These rules cover what the pages of the shop share.
+These rules cover what the pages of the shop share, such as the header, the order buttons, the motion, and the address of a dialog.
 
 ## Screen
 

@@ -1,6 +1,6 @@
 # Photos of an item
 
-These rules cover the photos of every item, on its page, enlarged, and on its card. [Page of an item](item-page.md) says where the photos stand in the page.
+These rules cover the photos of every item, on its page, enlarged, and on its card, and the words of the order on them. [Page of an item](item-page.md) says where the photos stand in the page.
 
 ## What each photo shows
 
