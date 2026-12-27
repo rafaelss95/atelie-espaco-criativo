@@ -3,9 +3,9 @@ import Price from '#components/Price.astro';
 import StickerPile from '#components/StickerPile.astro';
 import type { OptionDetails } from '#source/option-details';
 
-type Props = { details: OptionDetails };
+type Props = { details: OptionDetails; pictureName?: string };
 
-const { details } = Astro.props;
+const { details, pictureName } = Astro.props;
 const { count, mark, measure, price, title, use } = details;
 const [useStart, ...useThings] = use?.split('\n') ?? [];
 ---
@@ -15,7 +15,7 @@ const [useStart, ...useThings] = use?.split('\n') ?? [];
   data-part="option-content"
 >
   <slot />
-  {count != null && <StickerPile count={count} />}
+  {count != null && <StickerPile count={count} pictureName={pictureName} />}
   {mark != null && (
     <span class="option-content-mark title" data-part="option-mark">
       {mark}

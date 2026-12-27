@@ -64,7 +64,7 @@ test('the stickers follow the name and the class while they are typed @safari @n
 }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(PAGE_PATH);
-  await expectNames(page, /^NomeTurma$/u);
+  await expectNames(page, /^Helena3ª série A$/u);
   await page.locator('[name="person-class"]').pressSequentially('a1');
   await expectNames(page, /^NomeA1$/u);
   await page.locator('[name="person-name"]').pressSequentially('rafael');
@@ -72,7 +72,7 @@ test('the stickers follow the name and the class while they are typed @safari @n
   await fillOrder(page, { name: 'Rafael', schoolClass: '' });
   await expectNames(page, /^RafaelTurma$/u);
   await fillOrder(page, { name: '', schoolClass: '' });
-  await expectNames(page, /^NomeTurma$/u);
+  await expectNames(page, /^Helena3ª série A$/u);
 });
 
 test('a long order stays inside the stickers @safari @no-tablet', async ({ page }) => {

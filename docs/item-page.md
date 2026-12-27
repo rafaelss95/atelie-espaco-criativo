@@ -28,7 +28,7 @@ On a wide screen the words of the delivery stand beside the name of the total. O
 
 The name and the class of an order start with capital letters on the labels and in the message, whatever the visitor types. `source/order-words.ts` holds the rules. A capital letter that the visitor typed never becomes small, and a class that could be read in two ways stays as typed. The field itself changes only when the visitor leaves it, so the cursor never jumps.
 
-On a wide screen the card of each amount of stickers shows as many stickers. They follow the name and the class while the visitor types, with the words of the empty fields until then. A narrower screen does not bring the drawing.
+On a wide screen the card of each amount of stickers shows as many stickers. They follow the name and the class while the visitor types, with the example words of the item until then. A narrower screen does not bring the drawing.
 
 ## Order bar
 

@@ -2,7 +2,7 @@
 import LabelLettering from '#components/LabelLettering.astro';
 import PhotoPlane from '#components/PhotoPlane.astro';
 import type { ItemGalleryPlace } from '#source/item-gallery-place';
-import { copy } from '#source/copy';
+import { labelWords } from '#source/label-words';
 import { letteredPhoto } from '#source/lettered-photo';
 
 type Props = {
@@ -21,8 +21,7 @@ const photo = letteredPhoto(pictureName);
     data-part="lettered-picture"
     data-picture={pictureName}
     data-place={place}
-    data-sample-class={copy.text.schoolClassLabel}
-    data-sample-name={copy.text.childNameLabel}
+    {...labelWords(pictureName)}
     hidden
   >
     <slot />

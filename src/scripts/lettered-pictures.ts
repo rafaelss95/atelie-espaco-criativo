@@ -3,7 +3,7 @@ import type { Page } from '#scripts/state';
 import type { LetteringSpot, WrittenLine } from '#source/lettering-lines';
 import { findPart, findParts } from '#scripts/elements';
 import { fontOf, labelText, widthMeter } from '#scripts/label-names';
-import { isWrittenOnLabels, orderWords } from '#scripts/order-words';
+import { hasOrderWords, isWrittenOnLabels } from '#scripts/order-words';
 import { ItemGalleryPlace } from '#source/item-gallery-place';
 import { letteringLines } from '#source/lettering-lines';
 
@@ -89,10 +89,6 @@ class LetteredPicture {
     const isWritten = this.#fields.length > 0 && hasOrderWords();
     this.#element.toggleAttribute('data-shown', isLoaded && isWritten);
   }
-}
-
-function hasOrderWords(): boolean {
-  return Object.values(orderWords()).some((words) => words.length > 0);
 }
 
 function letteringField(field: SVGGElement): LetteringField {

@@ -84,6 +84,7 @@
       ]
     }
   ],
+  "example": { "name": "Helena", "schoolClass": "3ª série A" },
   "page": { "height": 1402, "width": 1122 },
   "sheets": [{ "places": [{ "design": "sticker", "matrix": "1 -0.024 0.024 1 598 607" }] }]
 }

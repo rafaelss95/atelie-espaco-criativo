@@ -57,7 +57,10 @@ const groups = label.options.map(({ choices, kind }) => ({
             name={`label-${kind}`}
             value={option.value}
           >
-            <OptionContent details={option.details}>
+            <OptionContent
+              details={option.details}
+              pictureName={label.pictureName}
+            >
               <RadioGestureLayer
                 gesture={option.gesture}
                 stickerCount={option.details.count}

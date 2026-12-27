@@ -327,6 +327,7 @@
       "schoolClass": []
     }
   ],
+  "example": { "name": "Enzo Santiago", "schoolClass": "2º período" },
   "page": { "height": 888, "width": 1086 },
   "portrait": { "height": 1186, "left": 372, "top": -294, "width": 714 },
   "sheets": [

@@ -18,7 +18,7 @@ On a card, the words before the new price stand on its line, below the former pr
 
 ## Sizes
 
-Each label size of the home page has a magnifier beside its measure, and a touch anywhere on its line, or on its label in the pile, opens the photo of that size in the same dialog as the page of a kit. The whole desk and the other sizes are one step away. The home page has no order, so the labels show the words of the empty fields and no text asks for a name. The photos load only after the touch.
+Each label size of the home page has a magnifier beside its measure, and a touch anywhere on its line, or on its label in the pile, opens the photo of that size in the same dialog as the page of a kit. The whole desk and the other sizes are one step away. The home page has no order, so the labels show the example words of the page and no text asks for a name. The photos load only after the touch.
 
 `SchoolSupplies` cuts the supplies of each size from one picture, and a new picture keeps equal parts.
 

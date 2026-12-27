@@ -256,6 +256,7 @@
       ]
     }
   ],
+  "example": { "name": "Maria Clara Lima Felix", "schoolClass": "1º Estágio - A" },
   "page": { "height": 700, "width": 760 },
   "portrait": { "height": 1448, "left": -290, "top": -400, "width": 1086 },
   "sheets": [

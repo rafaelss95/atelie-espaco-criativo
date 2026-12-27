@@ -20,6 +20,13 @@ test('every photo has a place for the name and a place for the class', () => {
   }
 });
 
+test('every photo has the example words of its labels', () => {
+  for (const { example } of photos) {
+    expect(example.name).not.toBe('');
+    expect(example.schoolClass).not.toBe('');
+  }
+});
+
 test('every design letters a label, and every label has its design', () => {
   for (const { designs, sheets } of photos) {
     const used = sheets.flatMap(({ places }) => places.map(({ design }) => design));

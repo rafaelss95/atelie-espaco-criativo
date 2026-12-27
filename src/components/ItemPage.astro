@@ -11,9 +11,9 @@ import SheetNotice from '#components/SheetNotice.astro';
 import ShowItemPhotos from '#components/ShowItemPhotos.astro';
 import type { SchoolLabel } from '#source/school-labels';
 import { savedStudentScript } from '#scripts/storage';
-import { copy } from '#source/copy';
 import { ItemGalleryPlace } from '#source/item-gallery-place';
 import { itemPhotos } from '#source/label-photos';
+import { labelWords } from '#source/label-words';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { totalsWithStudent } from '#source/totals-with-student';
 
@@ -38,8 +38,7 @@ const totals = await totalsWithStudent(label);
       <div
         class="item-page-gallery"
         data-part="item-gallery"
-        data-sample-class={copy.text.schoolClassLabel}
-        data-sample-name={copy.text.childNameLabel}
+        {...labelWords(label.pictureName)}
       >
         <div class="item-page-photos" data-part="item-page-photos">
           <ItemGallery

@@ -35,23 +35,25 @@ const LABEL_FONT_PATTERN = /font-family:Chewy[^}]*?(?<file>[\da-f]+)\.woff2/u;
 const NARROWEST_SHARE = 3;
 const SHEET_PATH = '/catalogo/cartela-avulsa';
 const THEME_WORD_COUNT = 3;
-const itemPaths = [
-  '/catalogo/adesivo-de-vinil',
-  SHEET_PATH,
-  '/catalogo/cartela-avulsa-mista',
-  '/catalogo/chaveiro',
-  KIT_PATH,
-  '/catalogo/kit-completo',
-  '/catalogo/kit-ideal',
-  '/catalogo/kit-maternal',
-];
 const items = [
-  { labelCount: 8, path: '/catalogo/adesivo-de-vinil' },
-  { labelCount: 18, path: SHEET_PATH },
-  { labelCount: 18, path: '/catalogo/cartela-avulsa-mista' },
-  { labelCount: 6, path: '/catalogo/chaveiro' },
-  { labelCount: 18, path: KIT_PATH },
+  { example: /^Helena3ª série A$/u, labelCount: 8, path: '/catalogo/adesivo-de-vinil' },
+  { example: /^Matheus ?Oliveira3ª "B"$/u, labelCount: 18, path: SHEET_PATH },
+  {
+    example: /^Antônio ?Bernardo ?LimaJardim 2 A$/u,
+    labelCount: 18,
+    path: '/catalogo/cartela-avulsa-mista',
+  },
+  { example: /^Helena3ª série A$/u, labelCount: 6, path: '/catalogo/chaveiro' },
+  { example: /^Maria ?FlorJardim 1$/u, labelCount: 18, path: KIT_PATH },
+  {
+    example: /^Maria ?Clara ?Lima ?Felix1º Estágio - A$/u,
+    labelCount: 18,
+    path: '/catalogo/kit-completo',
+  },
+  { example: /^Enzo ?Santiago2º período$/u, labelCount: 18, path: '/catalogo/kit-ideal' },
+  { example: /^Ravi ?BarbosaMaternal$/u, labelCount: 18, path: '/catalogo/kit-maternal' },
 ];
+const itemPaths = items.map(({ path }) => path);
 const order = { name: 'Ana', schoolClass: '2º B' };
 
 test('a label font that comes late leaves no name in the size of another font @safari', async ({
@@ -71,13 +73,25 @@ test('a label font that comes late leaves no name in the size of another font @s
   expect(late).toStrictEqual(await sizesOf(page));
 });
 
-for (const { labelCount, path } of items) {
+for (const { example, labelCount, path } of items) {
+  test(`every photo of ${path} shows the words of the first one while the order has none @safari`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const gallery = pageGallery(page);
+    await expectLabels(gallery, labelCount, example);
+    await fillOrder(page, order);
+    await expectLabels(gallery, labelCount, /^Ana2º B$/u);
+    await fillOrder(page, { name: '', schoolClass: '' });
+    await expectLabels(gallery, labelCount, example);
+    await expectLabels(await openPhoto(page), labelCount, example);
+  });
+
   test(`every label in the photos of ${path} takes the order while it is written @safari`, async ({
     page,
   }) => {
     await page.goto(path);
     const gallery = pageGallery(page);
-    await expectLabels(gallery, labelCount, /^NomeTurma$/u);
     await fillOrder(page, { name: 'Ana Clara', schoolClass: '2º B' });
     await expectLabels(gallery, labelCount, /^Ana ?Clara2º B$/u);
     await fillOrder(page, { name: 'Ana', schoolClass: '' });
