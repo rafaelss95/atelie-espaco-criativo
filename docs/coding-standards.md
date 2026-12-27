@@ -26,7 +26,7 @@ A visitor selects in two ways. `RadioGroup` holds the `RadioButton` of each opti
 
 Titles use DynaPuff and texts use Nunito. The files in `src/assets/fonts` hold only the Latin letters, the digits, and the punctuation of the shop, so a page loads faster. A text that needs another character needs a new cut of the font. The licenses are in `docs/font-licenses`.
 
-The name and the class on a label use Chewy, in every item and in every photo, through the class `label-words`. Nothing else uses it.
+The name and the class on a label use Chewy, in every item, in every photo, and in the draft of the home page, through the class `label-words`. The schools use it too, drawn in the photos. Nothing else uses it.
 
 A value that repeats is a token in `src/styles/tokens.css`. A look that components share, such as the letters of a title or a bubble, is a class in `src/styles/shared.css`, and the component keeps only what is its own. A shared keyframe lives in `src/styles/motion.css`.
 
@@ -64,11 +64,11 @@ The capybara is made of parts, and `src/scripts/capybara-figure.ts` holds the pl
 
 Every photo of a use has wood to spare around its things, because its frame changes shape with the screen. The styles of `LabelUsePhoto` hold how much of the picture the things take, and the frame cuts only the wood. A new picture brings its own shares.
 
-A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order brings the photo of that size to the page.
+A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order leaves the photo of the page as it is.
 
 A corner of the photo on the page tells its number, on every screen. A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the chosen photo comes back when the mouse leaves. Only a click chooses. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
 
-The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog, and an empty field shows its own word. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are, and no label names a school.
+The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog, and an empty field shows its own word. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are, and so do the schools, which are invented.
 
 The gift of a kit and the labels of the children take the words in the same way, through `OrderPicture`.
 

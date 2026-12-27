@@ -14,10 +14,7 @@ export function startLabelGalleries({ signal }: Page): void {
   const roots = findParts('label-gallery', HTMLElement);
   const pageRoot = roots.find((root) => root.closest('dialog') == null);
   const pageGallery = pageRoot == null ? null : startGallery(pageRoot, signal);
-  if (pageGallery != null) {
-    pageGallery.showView('');
-    startSizeChoice(pageGallery, signal);
-  }
+  pageGallery?.showView('');
   for (const root of roots) {
     const dialog = root.closest('dialog');
     if (dialog != null) {
@@ -70,14 +67,4 @@ function startGallery(
   gallery.start(signal);
   startPhotoZoom({ frame, track }, signal);
   return gallery;
-}
-
-function startSizeChoice(gallery: LabelGallery, signal: AbortSignal): void {
-  const show = ({ target }: Event): void => {
-    const mark = target instanceof HTMLInputElement ? target.dataset.mark : null;
-    if (mark != null) {
-      gallery.showMark(mark);
-    }
-  };
-  findPart('label-form', HTMLFormElement)?.addEventListener('change', show, { signal });
 }

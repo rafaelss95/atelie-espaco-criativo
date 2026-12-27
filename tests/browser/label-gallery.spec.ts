@@ -207,17 +207,16 @@ for (const { captions, path } of [
   });
 }
 
-test('a size of the order brings its photo', async ({ page }) => {
+test('a size of the order leaves the photo as it is', async ({ page }) => {
   await page.goto(SHEET_PATH);
   const gallery = pageGallery(page);
-  for (const { mark, view } of [
-    { mark: 'G', view: 'grandes' },
-    { mark: 'P', view: 'pequenas' },
-    { mark: 'M', view: 'medias' },
-  ]) {
-    const size = page.locator(`input[data-mark="${mark}"]`);
-    await page.locator('[data-part="radio-button"]').filter({ has: size }).click();
-    await expectPhoto(gallery, view);
+  const sizes = page
+    .locator('[data-part="radio-button"]')
+    .filter({ has: page.locator('[name="label-size"]') });
+  for (const size of [sizes.last(), sizes.first()]) {
+    await size.click();
+    await expect(size.locator('input')).toBeChecked();
+    await expectPhoto(gallery, '');
   }
 });
 

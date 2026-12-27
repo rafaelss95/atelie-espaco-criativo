@@ -149,7 +149,7 @@ test('the photo with no names waits for the writing', async ({ page }) => {
 test('writing leaves the photo that the visitor chose', async ({ page }) => {
   await page.goto(SHEET_PATH);
   const gallery = pageGallery(page);
-  await page.getByRole('radio', { name: /^G /u }).check();
+  await choicesOf(gallery).last().click();
   await expectPhoto(gallery, 'grandes');
   await page.locator('[name="person-name"]').pressSequentially('A');
   await expectPhoto(gallery, 'grandes');
