@@ -33,7 +33,6 @@ const groups = label.options.map(({ choices, kind }) => ({
         use: choice.use,
       },
       gesture: radioGesture(kind, choice),
-      mark: choice.mark,
       measured: measuredChoice(kind, choice),
       originalPriceInReais: choice.originalPriceInReais,
       priceInReais: choice.priceInReais,
@@ -51,7 +50,6 @@ const groups = label.options.map(({ choices, kind }) => ({
           <RadioButton
             checked={index === 0}
             data-choice={option.measured}
-            data-mark={option.mark}
             data-original-price={option.originalPriceInReais}
             data-price={option.priceInReais}
             gesture={option.gesture}

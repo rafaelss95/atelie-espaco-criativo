@@ -93,16 +93,16 @@ test('the line of the thumbnail under the mouse has not the color of the chosen 
   expect(await lineOf(thumbnail)).not.toBe(await lineOf(choicesOf(gallery).first()));
 });
 
-test('a size chosen by the keyboard passes the photo with the mouse on another thumbnail @mouse', async ({
-  page,
-}) => {
+test('a size chosen by the keyboard leaves the photo under the mouse @mouse', async ({ page }) => {
   await page.goto(SHEET_PATH);
   const gallery = pageGallery(page);
-  await page.locator('[name="label-size"]').first().focus();
+  const sizes = page.locator('[name="label-size"]');
+  await sizes.first().focus();
   await choicesOf(gallery).last().hover();
   await expectPhoto(gallery, 'grandes');
   await page.keyboard.press('ArrowRight');
-  await expectPhoto(gallery, 'medias');
+  await expect(sizes.nth(1)).toBeChecked();
+  await expectPhoto(gallery, 'grandes');
 });
 
 test('writing leaves the photo under the mouse, and the first one has the words when it leaves @mouse', async ({

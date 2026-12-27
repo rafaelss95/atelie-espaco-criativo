@@ -124,14 +124,15 @@ test('a finger passes the photos @touch', async ({ page }) => {
     .toStrictEqual([{ label: KIT_SLUG }]);
 });
 
-test('a photo that the page brings by itself does not count @no-tablet', async ({ page }) => {
+test('neither a choice of the order nor the thumbnail of the photo in view counts @no-tablet', async ({
+  page,
+}) => {
   await page.setViewportSize(desktopViewport);
   const visit = await openRecorded(page, SHEET_PATH);
   await page.locator('[name="person-name"]').fill(CHILD_NAME);
-  await expectPhoto(pageGallery(page), '');
   await chooseOption(page, 'label-size', 'G');
-  await expectPhoto(pageGallery(page), 'grandes');
-  await choicesOf(pageGallery(page)).last().click();
+  await expectPhoto(pageGallery(page), '');
+  await choicesOf(pageGallery(page)).first().click();
   await callWhatsApp(page, visit);
   expect(recordedEvents(visit, RecordedEvent.PHOTOS_PASSED)).toStrictEqual([]);
   expect(recordedEvents(visit, RecordedEvent.PHOTO_ENLARGED)).toStrictEqual([]);

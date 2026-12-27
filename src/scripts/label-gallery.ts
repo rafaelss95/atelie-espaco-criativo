@@ -87,10 +87,6 @@ export class LabelGallery {
     this.#load();
   }
 
-  showMark(mark: string): void {
-    this.#choose(this.#slides.findIndex(({ element }) => element.dataset.mark === mark));
-  }
-
   showView(view: string): void {
     const index = this.#slides.findIndex(({ element }) => element.dataset.view === view);
     this.#stopGlide();
@@ -122,7 +118,8 @@ export class LabelGallery {
     }
     for (const pin of findParts('label-use-pin', HTMLElement, this.#track)) {
       const approach = (): void => {
-        this.showMark(pin.dataset.mark ?? '');
+        const { mark } = pin.dataset;
+        this.#choose(this.#slides.findIndex(({ element }) => element.dataset.mark === mark));
         this.#tellPass();
       };
       pin.addEventListener('click', approach, { signal });

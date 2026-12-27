@@ -8,9 +8,9 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 86,
-            "middle": 11.3,
+            "middle": 4.9,
             "room": 176,
-            "size": 44.14
+            "size": 42.51
           }
         ],
         [
@@ -19,18 +19,18 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 86,
-            "middle": -5.5,
+            "middle": -10,
             "room": 176,
-            "size": 36.78
+            "size": 35.42
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 95,
-            "middle": 33.5,
+            "middle": 25.5,
             "room": 150,
-            "size": 36.78
+            "size": 34.06
           }
         ],
         [
@@ -39,27 +39,27 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 86,
-            "middle": -10.5,
+            "middle": -15,
             "room": 176,
-            "size": 25.89
+            "size": 24.52
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 95,
-            "middle": 15.5,
+            "middle": 9,
             "room": 150,
-            "size": 25.89
+            "size": 24.52
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 95,
-            "middle": 41.5,
+            "middle": 33,
             "room": 150,
-            "size": 25.89
+            "size": 24.52
           }
         ]
       ],
@@ -69,10 +69,10 @@
           "anchor": "middle",
           "fill": "#cd1058",
           "isUppercase": true,
-          "left": 120,
-          "middle": 83.25,
+          "left": 124,
+          "middle": 66.25,
           "room": 118,
-          "size": 23.84
+          "size": 21.12
         }
       ]
     },
@@ -84,9 +84,9 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 68,
-            "middle": 11.95,
+            "middle": 6,
             "room": 134,
-            "size": 29.43
+            "size": 28.61
           }
         ],
         [
@@ -95,18 +95,18 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 68,
-            "middle": 0,
+            "middle": -4.75,
             "room": 134,
-            "size": 24.52
+            "size": 23.84
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 70,
-            "middle": 27.5,
+            "middle": 20.5,
             "room": 112,
-            "size": 24.52
+            "size": 23.16
           }
         ],
         [
@@ -115,27 +115,27 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 68,
-            "middle": -4.25,
+            "middle": -8.5,
             "room": 134,
-            "size": 19.75
+            "size": 17.71
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 70,
-            "middle": 15.25,
+            "middle": 9,
             "room": 112,
-            "size": 19.75
+            "size": 17.71
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 70,
-            "middle": 34.75,
+            "middle": 26.5,
             "room": 112,
-            "size": 19.75
+            "size": 17.71
           }
         ]
       ],
@@ -145,10 +145,10 @@
           "anchor": "middle",
           "fill": "#cd1058",
           "isUppercase": true,
-          "left": 68,
-          "middle": 65.25,
+          "left": 70,
+          "middle": 52.75,
           "room": 112,
-          "size": 18.39
+          "size": 17.03
         }
       ]
     },
@@ -160,9 +160,9 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 79,
-            "middle": 1.75,
+            "middle": -1,
             "room": 158,
-            "size": 15.67
+            "size": 14.99
           }
         ]
       ],
@@ -173,9 +173,9 @@
           "fill": "#cd1058",
           "isUppercase": true,
           "left": 79,
-          "middle": 23,
+          "middle": 15.6,
           "room": 100,
-          "size": 13.62
+          "size": 11.99
         }
       ]
     },
@@ -187,9 +187,9 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 65,
-            "middle": 17.2,
+            "middle": 9.5,
             "room": 126,
-            "size": 29.43
+            "size": 28.61
           }
         ],
         [
@@ -198,18 +198,18 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 65,
-            "middle": 5,
+            "middle": -1.75,
             "room": 126,
-            "size": 24.52
+            "size": 23.84
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 65,
-            "middle": 33,
+            "middle": 24.5,
             "room": 120,
-            "size": 24.52
+            "size": 23.16
           }
         ],
         [
@@ -218,27 +218,27 @@
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 65,
-            "middle": -1.5,
+            "middle": -5.75,
             "room": 126,
-            "size": 20.44
+            "size": 18.39
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 65,
-            "middle": 19.5,
+            "middle": 12.75,
             "room": 124,
-            "size": 20.44
+            "size": 18.39
           },
           {
             "anchor": "middle",
             "fill": "#e20e5e",
             "isUppercase": true,
             "left": 65,
-            "middle": 40.5,
+            "middle": 31.25,
             "room": 124,
-            "size": 20.44
+            "size": 18.39
           }
         ]
       ],
@@ -249,9 +249,9 @@
           "fill": "#cd1058",
           "isUppercase": true,
           "left": 65,
-          "middle": 68.25,
+          "middle": 54.75,
           "room": 104,
-          "size": 18.39
+          "size": 17.03
         }
       ]
     }
