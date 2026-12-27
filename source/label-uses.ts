@@ -16,6 +16,10 @@ import { labelSizes } from '#source/label-sizes';
 import { labelUsePlaces } from '#source/label-use-places';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
+const artPictures = import.meta.glob<ImageMetadata>('/src/assets/label-uses/*/*.webp', {
+  eager: true,
+  import: 'default',
+});
 const photoBySize = {
   large: {
     labels: labelUsePlaces.large,
@@ -159,8 +163,23 @@ const usesByCategory: Readonly<Record<SchoolLabelCategory, ReadonlyArray<LabelUs
   [SchoolLabelCategory.STICKER]: stickerUses,
 };
 
-export function labelUses(category: SchoolLabelCategory): ReadonlyArray<LabelUse> {
-  return usesByCategory[category];
+export function labelUses(
+  category: SchoolLabelCategory,
+  pictureName = '',
+): ReadonlyArray<LabelUse> {
+  return usesByCategory[category].map((use) => useWithArt(use, pictureName));
+}
+
+function useWithArt(use: LabelUse, pictureName: string): LabelUse {
+  const picture = artPictures[`/src/assets/label-uses/${pictureName}/${use.photo}.webp`];
+  if (picture == null) {
+    return use;
+  }
+  const labels = use.labels.map(({ matrix, shape }) => ({
+    matrix,
+    shape: `${pictureName}-${shape}`,
+  }));
+  return { ...use, labels, picture };
 }
 
 export type LabelUse = {

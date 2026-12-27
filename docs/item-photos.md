@@ -14,6 +14,8 @@ Every picture of an item says that it is illustrative, on its card, on its page,
 
 Every photo of an item carries the name of the shop across its middle, on the page and enlarged, so a picture of the screen takes the shop along. `Watermark` draws it with the letters of the logo, white, see-through, and leaning, so nobody takes it for a part of the label. It grows with the photo under a mouse. The sticker and the keychain have a single label, so there the mark crosses the label above the name of the child. The cards, the thumbnails, the gift, and the extra go without it.
 
+On a kit and on a sheet the things wear the labels of that same item, with the art of its first photo. The things that took another art looked like another product. The sheet with several arts uses the one of its front page. The photos of each item stand in `src/assets/label-uses`, in a folder with the name of its picture. The sticker, the keychain, and the home page show the capybara, which is their own art.
+
 Every photo of a use has wood to spare around its things, because its frame changes shape with the screen. The styles of `ItemUsePhoto` hold how much of the picture the things take, and the frame cuts only the wood. A new picture brings its own shares.
 
 ## Enlarged photo
@@ -35,6 +37,8 @@ A corner of the photo on the page tells its number, on every screen. A mouse tha
 `source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name and the class of the order there while the visitor types. A new picture needs new places. A line above the fields says where the words show.
 
 While the order has no words, every photo and every drawn sticker of an item shows the name and the class of its first photo. They are the `example` of `source/lettered-photos`. As soon as one field has text, the empty one shows its own word, `Nome` or `Turma`, so an example never mixes with an order.
+
+`source/label-name-areas.json` holds the room of the name and of the class on each label, with the colors and the capitals of its art. A new art needs its photos and its areas together. On a pencil only the middle of a small label shows, so all its words stay there.
 
 The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are, and so do the schools, which are invented.
 

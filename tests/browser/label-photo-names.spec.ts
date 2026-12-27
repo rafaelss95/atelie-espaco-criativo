@@ -46,12 +46,12 @@ const items = [
   { example: /^Helena3ª série A$/u, labelCount: 6, path: '/catalogo/chaveiro' },
   { example: /^Maria ?FlorJardim 1$/u, labelCount: 18, path: KIT_PATH },
   {
-    example: /^Maria ?Clara ?Lima ?Felix1º Estágio - A$/u,
+    example: /^MARIA ?CLARA ?LIMA ?FELIX1º ESTÁGIO - A$/u,
     labelCount: 18,
     path: '/catalogo/kit-completo',
   },
-  { example: /^Enzo ?Santiago2º período$/u, labelCount: 18, path: '/catalogo/kit-ideal' },
-  { example: /^Ravi ?BarbosaMaternal$/u, labelCount: 18, path: '/catalogo/kit-maternal' },
+  { example: /^Enzo ?Santiago2º PERÍODO$/u, labelCount: 18, path: '/catalogo/kit-ideal' },
+  { example: /^RAVI ?BARBOSAMaternal$/u, labelCount: 18, path: '/catalogo/kit-maternal' },
 ];
 const itemPaths = items.map(({ path }) => path);
 const order = { name: 'Ana', schoolClass: '2º B' };
@@ -81,7 +81,7 @@ for (const { example, labelCount, path } of items) {
     const gallery = pageGallery(page);
     await expectLabels(gallery, labelCount, example);
     await fillOrder(page, order);
-    await expectLabels(gallery, labelCount, /^Ana2º B$/u);
+    await expectLabels(gallery, labelCount, /^Ana2º B$/iu);
     await fillOrder(page, { name: '', schoolClass: '' });
     await expectLabels(gallery, labelCount, example);
     await expectLabels(await openPhoto(page), labelCount, example);
@@ -93,13 +93,13 @@ for (const { example, labelCount, path } of items) {
     await page.goto(path);
     const gallery = pageGallery(page);
     await fillOrder(page, { name: 'Ana Clara', schoolClass: '2º B' });
-    await expectLabels(gallery, labelCount, /^Ana ?Clara2º B$/u);
+    await expectLabels(gallery, labelCount, /^Ana ?Clara2º B$/iu);
     await fillOrder(page, { name: 'Ana', schoolClass: '' });
-    await expectLabels(gallery, labelCount, /^AnaTurma$/u);
+    await expectLabels(gallery, labelCount, /^AnaTurma$/iu);
     await fillOrder(page, { name: '', schoolClass: 'Jardim' });
-    await expectLabels(gallery, labelCount, /^NomeJardim$/u);
+    await expectLabels(gallery, labelCount, /^NomeJardim$/iu);
     const enlarged = await openPhoto(page);
-    await expectLabels(enlarged, labelCount, /^NomeJardim$/u);
+    await expectLabels(enlarged, labelCount, /^NomeJardim$/iu);
   });
 }
 

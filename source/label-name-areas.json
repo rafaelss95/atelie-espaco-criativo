@@ -1,0 +1,365 @@
+{
+  "G": {
+    "breaks": [
+      { "lineCount": 1, "size": 175 },
+      { "lineCount": 2, "size": 130 },
+      { "lineCount": 3, "size": 88 }
+    ],
+    "brokenClassTop": 184,
+    "classSize": 95,
+    "classTop": 142,
+    "left": 112,
+    "nameSize": 175,
+    "nameTop": 12,
+    "room": 470
+  },
+  "M": {
+    "breaks": [
+      { "lineCount": 1, "size": 98 },
+      { "lineCount": 2, "size": 72 },
+      { "lineCount": 3, "size": 49 }
+    ],
+    "brokenClassTop": 81.5,
+    "classSize": 54,
+    "classTop": 58,
+    "left": 71,
+    "nameSize": 98,
+    "nameTop": -16,
+    "room": 288
+  },
+  "P": {
+    "breaks": [
+      { "lineCount": 1, "size": 82 },
+      { "lineCount": 2, "size": 46 }
+    ],
+    "brokenClassTop": 48,
+    "classSize": 42,
+    "classTop": 42,
+    "left": 50,
+    "nameSize": 82,
+    "nameTop": -17,
+    "room": 320
+  },
+  "basic-kit-G": {
+    "breaks": [
+      { "lineCount": 1, "size": 130 },
+      { "lineCount": 2, "size": 100 },
+      { "lineCount": 3, "size": 72 }
+    ],
+    "brokenClassTop": 130,
+    "classInk": { "fill": "#ba0e4c" },
+    "classSize": 78,
+    "classTop": 96,
+    "left": -225,
+    "nameInk": { "fill": "#ba0e4c" },
+    "nameSize": 130,
+    "nameTop": -26,
+    "room": 280
+  },
+  "basic-kit-M": {
+    "breaks": [
+      { "lineCount": 1, "size": 86 },
+      { "lineCount": 2, "size": 62 },
+      { "lineCount": 3, "size": 44 }
+    ],
+    "brokenClassTop": 80,
+    "classInk": { "fill": "#ba0e4c" },
+    "classSize": 50,
+    "classTop": 58,
+    "left": -122,
+    "nameInk": { "fill": "#ba0e4c" },
+    "nameSize": 86,
+    "nameTop": -22,
+    "room": 205
+  },
+  "basic-kit-P": {
+    "breaks": [
+      { "lineCount": 1, "size": 72 },
+      { "lineCount": 2, "size": 40 }
+    ],
+    "brokenClassTop": 44,
+    "classInk": { "fill": "#ba0e4c" },
+    "classSize": 44,
+    "classTop": 36,
+    "left": 96,
+    "nameInk": { "fill": "#ba0e4c" },
+    "nameSize": 72,
+    "nameTop": -15,
+    "room": 280
+  },
+  "complete-kit-G": {
+    "breaks": [
+      { "lineCount": 1, "size": 116 },
+      { "lineCount": 2, "size": 88 },
+      { "lineCount": 3, "size": 60 }
+    ],
+    "brokenClassTop": -38,
+    "classInk": { "fill": "#cd1058" },
+    "classSize": 52,
+    "classTop": -42,
+    "isClassUppercase": true,
+    "isNameUppercase": true,
+    "left": 152,
+    "nameInk": { "fill": "#e20e5e" },
+    "nameSize": 116,
+    "nameTop": -165,
+    "room": 410
+  },
+  "complete-kit-M": {
+    "breaks": [
+      { "lineCount": 1, "size": 66 },
+      { "lineCount": 2, "size": 48 },
+      { "lineCount": 3, "size": 36 }
+    ],
+    "brokenClassTop": 40,
+    "classInk": { "fill": "#cd1058" },
+    "classSize": 40,
+    "classTop": 24,
+    "isClassUppercase": true,
+    "isNameUppercase": true,
+    "left": 112,
+    "nameInk": { "fill": "#e20e5e" },
+    "nameSize": 66,
+    "nameTop": -66,
+    "room": 228
+  },
+  "complete-kit-P": {
+    "breaks": [
+      { "lineCount": 1, "size": 48 },
+      { "lineCount": 2, "size": 28 }
+    ],
+    "brokenClassTop": 10,
+    "classInk": { "fill": "#cd1058" },
+    "classSize": 40,
+    "classTop": 4,
+    "isClassUppercase": true,
+    "isNameUppercase": true,
+    "left": 75,
+    "nameInk": { "fill": "#e20e5e" },
+    "nameSize": 48,
+    "nameTop": -29.5,
+    "room": 300
+  },
+  "ideal-kit-G": {
+    "breaks": [
+      { "lineCount": 1, "size": 130 },
+      { "lineCount": 2, "size": 96 },
+      { "lineCount": 3, "size": 68 }
+    ],
+    "brokenClassTop": 136,
+    "classInk": { "fill": "#de180e", "stroke": "#ffffff", "strokeWidth": 0.13 },
+    "classSize": 66,
+    "classTop": 110,
+    "isClassUppercase": true,
+    "left": -34,
+    "nameInk": { "fill": "#061e6e", "stroke": "#ffffff", "strokeWidth": 0.08 },
+    "nameSize": 130,
+    "nameTop": -58,
+    "room": 240
+  },
+  "ideal-kit-M": {
+    "breaks": [
+      { "lineCount": 1, "size": 84 },
+      { "lineCount": 2, "size": 58 },
+      { "lineCount": 3, "size": 42 }
+    ],
+    "brokenClassTop": 80,
+    "classInk": { "fill": "#de180e", "stroke": "#ffffff", "strokeWidth": 0.13 },
+    "classSize": 40,
+    "classTop": 70,
+    "isClassUppercase": true,
+    "left": -18,
+    "nameInk": { "fill": "#061e6e", "stroke": "#ffffff", "strokeWidth": 0.08 },
+    "nameSize": 84,
+    "nameTop": -42,
+    "room": 148
+  },
+  "ideal-kit-P": {
+    "breaks": [
+      { "lineCount": 1, "size": 74 },
+      { "lineCount": 2, "size": 40 }
+    ],
+    "brokenClassTop": 46,
+    "classInk": { "fill": "#de180e", "stroke": "#ffffff", "strokeWidth": 0.13 },
+    "classSize": 40,
+    "classTop": 38,
+    "isClassUppercase": true,
+    "left": -8,
+    "nameInk": { "fill": "#061e6e", "stroke": "#ffffff", "strokeWidth": 0.08 },
+    "nameSize": 74,
+    "nameTop": -15,
+    "room": 235
+  },
+  "loose-sheet-G": {
+    "breaks": [
+      { "lineCount": 1, "size": 120 },
+      { "lineCount": 2, "size": 96 },
+      { "lineCount": 3, "size": 68 }
+    ],
+    "brokenClassTop": 140,
+    "classInk": { "fill": "#fcfcff" },
+    "classSize": 92,
+    "classTop": 100,
+    "left": 200,
+    "nameInk": { "fill": "#fcfcff" },
+    "nameSize": 120,
+    "nameTop": -56,
+    "room": 295
+  },
+  "loose-sheet-M": {
+    "breaks": [
+      { "lineCount": 1, "size": 80 },
+      { "lineCount": 2, "size": 60 },
+      { "lineCount": 3, "size": 42 }
+    ],
+    "brokenClassTop": 82,
+    "classInk": { "fill": "#fcfcff" },
+    "classSize": 58,
+    "classTop": 62,
+    "left": 112,
+    "nameInk": { "fill": "#fcfcff" },
+    "nameSize": 80,
+    "nameTop": -34,
+    "room": 205
+  },
+  "loose-sheet-P": {
+    "breaks": [
+      { "lineCount": 1, "size": 70 },
+      { "lineCount": 2, "size": 40 }
+    ],
+    "brokenClassTop": 44,
+    "classInk": { "fill": "#fcfcff" },
+    "classSize": 48,
+    "classTop": 36,
+    "left": 88,
+    "nameInk": { "fill": "#fcfcff" },
+    "nameSize": 70,
+    "nameTop": -15,
+    "room": 268
+  },
+  "mixed-sheet-G": {
+    "breaks": [
+      { "lineCount": 1, "size": 120 },
+      { "lineCount": 2, "size": 92 },
+      { "lineCount": 3, "size": 64 }
+    ],
+    "brokenClassTop": -14,
+    "classInk": { "fill": "#1b84d0", "stroke": "#fafbfe", "strokeWidth": 0.12 },
+    "classSize": 66,
+    "classTop": -30,
+    "left": 130,
+    "nameInk": { "fill": "#1b84d0", "stroke": "#fafbfe", "strokeWidth": 0.12 },
+    "nameSize": 120,
+    "nameTop": -158,
+    "room": 440
+  },
+  "mixed-sheet-M": {
+    "breaks": [
+      { "lineCount": 1, "size": 76 },
+      { "lineCount": 2, "size": 50 },
+      { "lineCount": 3, "size": 32 }
+    ],
+    "brokenClassTop": -10,
+    "classInk": { "fill": "#1b84d0", "stroke": "#fafbfe", "strokeWidth": 0.12 },
+    "classSize": 40,
+    "classTop": -18,
+    "left": 72,
+    "nameInk": { "fill": "#1b84d0", "stroke": "#fafbfe", "strokeWidth": 0.12 },
+    "nameSize": 76,
+    "nameTop": -76,
+    "room": 290
+  },
+  "mixed-sheet-P": {
+    "breaks": [
+      { "lineCount": 1, "size": 50 },
+      { "lineCount": 2, "size": 28 }
+    ],
+    "brokenClassTop": 8,
+    "classInk": { "fill": "#1b84d0", "stroke": "#fafbfe", "strokeWidth": 0.12 },
+    "classSize": 38,
+    "classTop": 2,
+    "left": 50,
+    "nameInk": { "fill": "#1b84d0", "stroke": "#fafbfe", "strokeWidth": 0.12 },
+    "nameSize": 50,
+    "nameTop": -29,
+    "room": 330
+  },
+  "nursery-kit-G": {
+    "breaks": [
+      { "lineCount": 1, "size": 130 },
+      { "lineCount": 2, "size": 94 },
+      { "lineCount": 3, "size": 66 }
+    ],
+    "brokenClassTop": 112,
+    "classInk": { "fill": "#101012" },
+    "classSize": 68,
+    "classTop": 86,
+    "isNameUppercase": true,
+    "left": 208,
+    "nameInk": { "fill": "#acce18", "stroke": "#1c2c0a", "strokeWidth": 0.076 },
+    "nameSize": 130,
+    "nameTop": -52,
+    "room": 234
+  },
+  "nursery-kit-M": {
+    "breaks": [
+      { "lineCount": 1, "size": 72 },
+      { "lineCount": 2, "size": 50 },
+      { "lineCount": 3, "size": 36 }
+    ],
+    "brokenClassTop": 42,
+    "classInk": { "fill": "#101012" },
+    "classSize": 36,
+    "classTop": 38,
+    "isNameUppercase": true,
+    "left": 136,
+    "nameInk": { "fill": "#acce18", "stroke": "#1c2c0a", "strokeWidth": 0.076 },
+    "nameSize": 72,
+    "nameTop": -26,
+    "room": 150
+  },
+  "nursery-kit-P": {
+    "breaks": [
+      { "lineCount": 1, "size": 78 },
+      { "lineCount": 2, "size": 40 }
+    ],
+    "brokenClassTop": 48,
+    "classInk": { "fill": "#101012" },
+    "classSize": 40,
+    "classTop": 44,
+    "isNameUppercase": true,
+    "left": -24,
+    "nameInk": { "fill": "#acce18", "stroke": "#1c2c0a", "strokeWidth": 0.076 },
+    "nameSize": 78,
+    "nameTop": -14,
+    "room": 310
+  },
+  "round": {
+    "breaks": [
+      { "lineCount": 1, "size": 110 },
+      { "lineCount": 2, "size": 76 },
+      { "lineCount": 3, "size": 50 }
+    ],
+    "brokenClassTop": 36.4,
+    "classSize": 54,
+    "classTop": 22,
+    "left": 0,
+    "nameSize": 60,
+    "nameTop": -56,
+    "room": 300
+  },
+  "square": {
+    "breaks": [
+      { "lineCount": 1, "size": 110 },
+      { "lineCount": 2, "size": 82 },
+      { "lineCount": 3, "size": 58 }
+    ],
+    "brokenClassTop": 42.4,
+    "classSize": 54,
+    "classTop": 28,
+    "left": 0,
+    "nameSize": 60,
+    "nameTop": -56,
+    "room": 350
+  }
+}

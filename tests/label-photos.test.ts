@@ -4,7 +4,7 @@ import { itemPhotos, usePhotos } from '#source/label-photos';
 import { SchoolLabelCategory } from '#source/school-label-category';
 
 const categories = Object.values(SchoolLabelCategory);
-const coala = { material: 'Papel', name: 'Coala' };
+const coala = { material: 'Papel', name: 'Coala', pictureName: 'coala' };
 
 test('the photos of an item start with its own, and the uses come next', () => {
   for (const category of categories) {
