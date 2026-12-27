@@ -12,6 +12,8 @@ The text of a photo starts with a ball, and the same ball stands on its things i
 
 Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the look, the place, and the text, so the note sits in the lower right corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.
 
+Every photo of an item carries the name of the shop across its middle, on the page and enlarged, so a picture of the screen takes the shop along. `PhotoMark` draws it with the letters of the logo, white, see-through, and leaning, so nobody takes it for a part of the label. It grows with the photo under a mouse. The sticker and the keychain have a single label, so there the mark crosses the label above the name of the child. The cards, the thumbnails, the gift, and the extra go without it.
+
 Every photo of a use has wood to spare around its things, because its frame changes shape with the screen. The styles of `LabelUsePhoto` hold how much of the picture the things take, and the frame cuts only the wood. A new picture brings its own shares.
 
 ## Enlarged photo
@@ -36,7 +38,7 @@ The first photo of an item has names of its own. As soon as the order has a name
 
 The gift of a kit takes the words in the same way, through `OrderPicture`. The labels of the children keep their own names, on every page.
 
-A copy of each of these photos has its names erased, in `src/assets/school-labels/blank`, with the upright photo of a kit in `blank-portrait`. The file of the picture in `source/lettered-photos` holds the size of the drawing, the designs of its labels, the place of each label, and the outline of each sheet with what covers it. The photo may have more pixels than the drawing. A new photo needs its erased copy, its file, and its size in the styles of `LetteredPicture`.
+A copy of each of these photos has its names erased, in `src/assets/school-labels/blank`, with the upright photo of a kit in `blank-portrait`. The file of the picture in `source/lettered-photos` holds the size of the drawing, the designs of its labels, the place of each label, and the outline of each sheet with what covers it. The photo may have more pixels than the drawing. A new photo needs its erased copy, its file, and its size in the styles of `PhotoPlane`.
 
 The erased copy loads only when a visitor reaches the name or the class, and the first photo stays until it arrives. A long name takes the lines that keep it larger, and shrinks before it leaves its room.
 
