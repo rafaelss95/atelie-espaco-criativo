@@ -1,6 +1,6 @@
 import type { Page } from '#scripts/state';
 import { fieldValue, findPart, findParts } from '#scripts/elements';
-import { labelText, writeNames, writeWithFonts } from '#scripts/label-names';
+import { labelText, writeNames, writeWithFont } from '#scripts/label-names';
 import { orderWords } from '#scripts/order-words';
 import { labelUsesNote } from '#source/copy';
 
@@ -15,7 +15,7 @@ export function startLabelPhotoNames({ signal }: Page): void {
     }
   };
   findPart('label-form', HTMLFormElement)?.addEventListener('input', write, { signal });
-  writeWithFonts(write).catch(reportError);
+  writeWithFont(findPart('label-use-name', SVGGElement), write).catch(reportError);
 }
 
 function writeNotes(gallery: HTMLElement): void {

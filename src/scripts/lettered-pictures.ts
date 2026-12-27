@@ -2,13 +2,12 @@ import { numberOrNull } from '@rafaelss95/toolkit/parsed-number';
 import type { Page } from '#scripts/state';
 import type { LetteringSpot, WrittenLine } from '#source/lettering-lines';
 import { findPart, findParts } from '#scripts/elements';
-import { labelText, widthMeter } from '#scripts/label-names';
+import { fontOf, labelText, widthMeter } from '#scripts/label-names';
 import { isWrittenOnLabels, orderWords } from '#scripts/order-words';
 import { LabelGalleryPlace } from '#source/label-gallery-place';
 import { letteringLines } from '#source/lettering-lines';
 
 const LANGUAGE = 'pt-BR';
-const FONT_SIZE_IN_PIXELS = 100;
 const emptyLine = { baseline: 0, size: 0, text: '' };
 
 export function startLetteredPictures({ signal }: Page): void {
@@ -90,11 +89,6 @@ class LetteredPicture {
     const isWritten = this.#fields.length > 0 && hasOrderWords();
     this.#element.toggleAttribute('data-shown', isLoaded && isWritten);
   }
-}
-
-function fontOf(line: Element): string {
-  const { fontFamily, fontWeight } = getComputedStyle(line);
-  return `${fontWeight} ${String(FONT_SIZE_IN_PIXELS)}px ${fontFamily}`;
 }
 
 function hasOrderWords(): boolean {
