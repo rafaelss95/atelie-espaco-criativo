@@ -318,6 +318,10 @@ const useSizes = isOnPage
     will-change: transform;
   }
 
+  :global([data-enlarge='note-bottom']) .item-gallery-caption {
+    bottom: calc(var(--space-8) + 1.5625rem + var(--space-6));
+  }
+
   :global([data-enlarge='bottom-left']) .item-gallery-caption {
     left: calc(var(--space-8) + 2.25rem + var(--space-6));
   }

@@ -84,6 +84,16 @@ const { ariaLabel, dataPart, opens, tooltip } = Astro.props;
     left: var(--photo-button-room);
   }
 
+  :global([data-enlarge^='note']) .photo-button {
+    bottom: var(--photo-button-room);
+    left: auto;
+    right: var(--photo-button-room);
+  }
+
+  :global([data-enlarge^='note']) .photo-button[data-use] {
+    left: auto;
+  }
+
   :global([data-enlarge='bottom-right']) .photo-button[data-use='enlarge'] {
     bottom: calc(var(--photo-button-room) + 1.5625rem + var(--space-8));
     right: var(--photo-button-room);

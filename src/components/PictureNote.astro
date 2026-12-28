@@ -18,4 +18,16 @@ import { copy } from '#source/copy';
     right: var(--space-8);
     white-space: nowrap;
   }
+
+  :global([data-enlarge='note-bottom']) .picture-note {
+    left: var(--space-8);
+    right: auto;
+  }
+
+  :global([data-enlarge='note-top']) .picture-note {
+    bottom: auto;
+    left: var(--space-8);
+    right: auto;
+    top: var(--space-8);
+  }
 </style>
