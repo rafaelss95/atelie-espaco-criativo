@@ -19,9 +19,11 @@ import { copy } from '#source/copy';
 </a>
 <style>
   .logo {
+    align-items: center;
     border-radius: var(--radius-18);
-    display: block;
+    display: flex;
     flex: 0 1 auto;
+    min-height: var(--touch-size);
     min-width: 0;
     transition: opacity var(--duration-200) ease;
   }
@@ -34,11 +36,11 @@ import { copy } from '#source/copy';
     width: auto;
 
     @media (--large-screen) {
-      height: 3.5rem;
+      height: 3rem;
     }
 
     @media (--medium-screen) {
-      height: calc(3 * var(--header-unit));
+      height: calc(2.625 * var(--header-unit));
     }
   }
 
