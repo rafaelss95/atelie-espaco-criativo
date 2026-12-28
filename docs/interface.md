@@ -14,6 +14,8 @@ On a narrow screen the header is one row. The logo sits on the left. The menu, t
 
 WhatsApp is a button with words in the header. A small phone has room for the words alone, and the narrowest one for the icon alone. On a wide screen the links have the same room on both sides. No other WhatsApp button floats over the page.
 
+The header shows the logo without the line below the name of the shop, because nobody reads it at that size. The picture of a shared link has room for the whole logo. The icon of the tab and of the phone is the balloon of the logo, filled, because its thin outline fades when it is that small.
+
 The footer has the shop on the left, and the links above the copyright on the right. Where both sides do not fit, the texts sit one below the other. The link to the privacy policy shows a short name, and a screen reader hears the whole one.
 
 The header and the footer change with their own width, measured in `em`, so larger letters change them too. Some browsers enlarge the letters and keep the `em`, so the texts of both also wrap when they do not fit. The logo and the controls of the header use `--header-unit`, which shrinks when a large browser font leaves no room for them.
