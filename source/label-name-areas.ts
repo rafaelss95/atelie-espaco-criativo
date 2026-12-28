@@ -19,9 +19,9 @@ export type NameArea = {
   nameSize: number;
   nameTop: number;
   room: number;
-  school?: SchoolLine;
+  school?: SchoolArea;
 };
 
-type NameBreak = { lineCount: number; size: number };
+export type NameBreak = { lineCount: number; size: number };
 
-type SchoolLine = { middle: number; size: number; text: string };
+type SchoolArea = { breaks: ReadonlyArray<NameBreak>; middle: number; room?: number };

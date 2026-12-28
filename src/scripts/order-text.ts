@@ -12,6 +12,7 @@ import {
   schoolLabelMaterial,
   schoolLabelPrice,
   schoolLabelQuantity,
+  schoolLabelSchool,
   schoolLabelTheme,
 } from '#source/copy';
 import { pageHref } from '#source/dialog-address';
@@ -37,10 +38,11 @@ function labelOrderHref(detail: HTMLElement): string {
     return whatsappSiteHref();
   }
   const student = fieldValue(form, '[name=label-student]:checked');
-  const { name, schoolClass } = orderWords();
+  const { name, school, schoolClass } = orderWords();
   const total = findPart('chosen-total', HTMLElement, detail)?.textContent.trim() ?? '';
   const details: [(value: string) => string, string][] = [
     [labelOrderName, name],
+    [schoolLabelSchool, school],
     [schoolLabelClass, schoolClass],
     [schoolLabelTheme, fieldValue(form, '[name=label-theme]')],
     [schoolLabelMaterial, fieldValue(form, '[name=label-material]:checked')],

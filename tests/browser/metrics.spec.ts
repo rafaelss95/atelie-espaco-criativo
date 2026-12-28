@@ -39,6 +39,7 @@ import {
 
 const CHILD_NAME = 'Zuleica Teste';
 const CHILD_NOTES = 'gosta de abacaxi';
+const CHILD_SCHOOL = 'Colégio Jabuticabeira';
 const CHILD_THEME = 'ornitorrinco';
 const EDGE_IN_PIXELS = 1;
 const HIDDEN_NAME_PATTERN = /textContent[\\":]+\*{7}/u;
@@ -203,8 +204,9 @@ test('the details of the child reach no metric', async ({ page }) => {
   await page.locator('[name="person-name"]').pressSequentially(CHILD_NAME);
   await page.locator('[name="label-theme"]').fill(CHILD_THEME);
   await page.locator('[name="person-notes"]').fill(CHILD_NOTES);
+  await page.locator('[name="person-school"]').fill(CHILD_SCHOOL);
   const order = page.locator('[data-part="label-order-link"]');
-  await expect(order).toHaveAttribute('href', /Zuleica/u);
+  await expect(order).toHaveAttribute('href', /Zuleica.*Jabuticabeira/u);
   await order.click();
   await expect.poll(() => recorderText(visit)).toContain('whatsapp_clicked');
   await expect
@@ -228,7 +230,7 @@ test('the details of the child reach no metric', async ({ page }) => {
       totalInReais: 32.9,
     },
   ]);
-  for (const detail of ['Zuleica', CHILD_THEME, 'abacaxi']) {
+  for (const detail of ['Zuleica', CHILD_THEME, 'Jabuticabeira', 'abacaxi']) {
     expect(sent).not.toContain(detail);
   }
 });

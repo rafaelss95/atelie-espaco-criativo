@@ -117,7 +117,7 @@ test('writing leaves the photo under the mouse, and the first one has the words 
   await expectPhoto(gallery, 'grandes');
   await page.mouse.move(0, 0);
   await expectPhoto(gallery, '');
-  await expectLetteredPicture(gallery, { name: 'A', schoolClass: 'Turma' });
+  await expectLetteredPicture(gallery, { name: 'A', school: 'Escola', schoolClass: 'Turma' });
 });
 
 test('a still mouse shows no other photo when a thumbnail scrolls under it @mouse', async ({

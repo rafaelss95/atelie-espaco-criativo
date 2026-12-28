@@ -1,32 +1,38 @@
 import { expect, test } from 'vitest';
-import { childName, schoolClassName } from '#source/order-words';
+import { properName, schoolClassName } from '#source/order-words';
 
 test('each word of a name starts with a capital letter', () => {
-  expect(childName('rafael')).toBe('Rafael');
-  expect(childName('élida ângela')).toBe('Élida Ângela');
-  expect(childName("ana-clara d'ávila")).toBe("Ana-Clara D'Ávila");
-  expect(childName('joana d\u2019arc')).toBe('Joana D\u2019Arc');
+  expect(properName('rafael')).toBe('Rafael');
+  expect(properName('élida ângela')).toBe('Élida Ângela');
+  expect(properName("ana-clara d'ávila")).toBe("Ana-Clara D'Ávila");
+  expect(properName('joana d\u2019arc')).toBe('Joana D\u2019Arc');
+});
+
+test('a school takes the capital letters of a name', () => {
+  expect(properName('colégio nossa senhora de lourdes')).toBe('Colégio Nossa Senhora de Lourdes');
+  expect(properName('escola 2 de julho')).toBe('Escola 2 de Julho');
+  expect(properName('EMEF Santa Rita')).toBe('EMEF Santa Rita');
 });
 
 test('the short words inside a name stay small', () => {
-  expect(childName('maria da silva e souza dos santos')).toBe('Maria da Silva e Souza dos Santos');
-  expect(childName('joão e')).toBe('João E');
-  expect(childName('de lima')).toBe('De Lima');
+  expect(properName('maria da silva e souza dos santos')).toBe('Maria da Silva e Souza dos Santos');
+  expect(properName('joão e')).toBe('João E');
+  expect(properName('de lima')).toBe('De Lima');
 });
 
 test('a capital letter of the order never becomes small', () => {
-  expect(childName('RAFAEL Da Silva')).toBe('RAFAEL Da Silva');
-  expect(childName('McGregor')).toBe('McGregor');
+  expect(properName('RAFAEL Da Silva')).toBe('RAFAEL Da Silva');
+  expect(properName('McGregor')).toBe('McGregor');
   expect(schoolClassName('TURMA B')).toBe('TURMA B');
 });
 
 test('the spaces around and between the words shrink', () => {
-  expect(childName('  ana   clara ')).toBe('Ana Clara');
+  expect(properName('  ana   clara ')).toBe('Ana Clara');
   expect(schoolClassName('  jardim   b ')).toBe('Jardim B');
 });
 
 test('an empty order has no words', () => {
-  expect(childName(' ')).toBe('');
+  expect(properName(' ')).toBe('');
   expect(schoolClassName('')).toBe('');
 });
 

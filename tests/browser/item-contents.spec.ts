@@ -80,6 +80,7 @@ test('Tab goes through the parts of an order in the order they stand on a wide s
   await page.goto('/catalogo/cartela-avulsa');
   await page.locator('[name="person-name"]').focus();
   const nextParts = [
+    page.locator('[name="person-school"]'),
     page.locator('[name="person-class"]'),
     page.locator('[name="label-theme"]'),
     page.locator('[name="person-notes"]'),

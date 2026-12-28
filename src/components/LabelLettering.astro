@@ -1,7 +1,6 @@
 ---
 import LetteringLayout from '#components/LetteringLayout.astro';
 import type { LetteredPhoto } from '#source/lettered-photo';
-import { baselineOf } from '#source/label-name-lines';
 
 type Props = { idPrefix: string; photo: LetteredPhoto };
 
@@ -23,7 +22,7 @@ const wholePaper = `M${String(left)} ${String(top)}H${String(right)}V${String(bo
   viewBox={`${String(left)} ${String(top)} ${String(width)} ${String(height)}`}
 >
   <defs>
-    {designs.map(({ arc, layouts, name, school = [], schoolClass }) => (
+    {designs.map(({ arc, layouts, name, schoolClass, schoolLayouts = [] }) => (
       <g data-part="lettering-design" id={`${idPrefix}-${name}`}>
         {arc != null && <path d={arc} fill="none" id={`${idPrefix}-arc`} />}
         {layouts.length > 0 && (
@@ -37,37 +36,16 @@ const wholePaper = `M${String(left)} ${String(top)}H${String(right)}V${String(bo
           </g>
         )}
         {schoolClass.length > 0 && (
-          <g data-field="class" data-part="lettering-field">
+          <g data-field="schoolClass" data-part="lettering-field">
             <LetteringLayout lines={schoolClass} />
           </g>
         )}
-        {school.map(
-          ({
-            anchor,
-            fill,
-            left: lineLeft,
-            middle,
-            size,
-            stroke,
-            strokeWidth,
-            text,
-          }) => (
-            <text
-              class="label-words"
-              data-part="lettering-school"
-              fill={fill}
-              font-size={size}
-              stroke={stroke}
-              stroke-width={
-                strokeWidth == null ? undefined : `${String(strokeWidth)}em`
-              }
-              text-anchor={anchor}
-              x={lineLeft}
-              y={baselineOf(middle, size)}
-            >
-              {text}
-            </text>
-          ),
+        {schoolLayouts.length > 0 && (
+          <g data-field="school" data-part="lettering-field">
+            {schoolLayouts.map((lines) => (
+              <LetteringLayout lines={lines} />
+            ))}
+          </g>
         )}
       </g>
     ))}

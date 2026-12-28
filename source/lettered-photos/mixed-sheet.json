@@ -70,18 +70,6 @@
         ]
       ],
       "name": "large",
-      "school": [
-        {
-          "anchor": "middle",
-          "fill": "#1b84d0",
-          "left": 52,
-          "middle": 28.75,
-          "size": 19.75,
-          "stroke": "#fafbfe",
-          "strokeWidth": 0.304,
-          "text": "Escola mamãe coruja"
-        }
-      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -93,6 +81,42 @@
           "stroke": "#fafbfe",
           "strokeWidth": 0.232
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#1b84d0",
+            "left": 52,
+            "middle": 28.75,
+            "room": 190,
+            "size": 19.75,
+            "stroke": "#fafbfe",
+            "strokeWidth": 0.232
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#1b84d0",
+            "left": 52,
+            "middle": 20.85,
+            "room": 190,
+            "size": 14.22,
+            "stroke": "#fafbfe",
+            "strokeWidth": 0.232
+          },
+          {
+            "anchor": "middle",
+            "fill": "#1b84d0",
+            "left": 52,
+            "middle": 36.65,
+            "room": 190,
+            "size": 14.22,
+            "stroke": "#fafbfe",
+            "strokeWidth": 0.232
+          }
+        ]
       ]
     },
     {
@@ -165,18 +189,6 @@
         ]
       ],
       "name": "medium",
-      "school": [
-        {
-          "anchor": "middle",
-          "fill": "#1b84d0",
-          "left": 18,
-          "middle": 10,
-          "size": 13.62,
-          "stroke": "#fafbfe",
-          "strokeWidth": 0.22,
-          "text": "Escola mamãe coruja"
-        }
-      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -188,6 +200,42 @@
           "stroke": "#fafbfe",
           "strokeWidth": 0.176
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#1b84d0",
+            "left": 18,
+            "middle": 10,
+            "room": 124,
+            "size": 13.62,
+            "stroke": "#fafbfe",
+            "strokeWidth": 0.176
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#1b84d0",
+            "left": 18,
+            "middle": 4.55,
+            "room": 124,
+            "size": 9.81,
+            "stroke": "#fafbfe",
+            "strokeWidth": 0.176
+          },
+          {
+            "anchor": "middle",
+            "fill": "#1b84d0",
+            "left": 18,
+            "middle": 15.45,
+            "room": 124,
+            "size": 9.81,
+            "stroke": "#fafbfe",
+            "strokeWidth": 0.176
+          }
+        ]
       ]
     },
     {
@@ -260,18 +308,6 @@
         ]
       ],
       "name": "small",
-      "school": [
-        {
-          "anchor": "middle",
-          "fill": "#1b84d0",
-          "left": 14,
-          "middle": 19.7,
-          "size": 11.72,
-          "stroke": "#fafbfe",
-          "strokeWidth": 0.256,
-          "text": "Escola mamãe coruja"
-        }
-      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -283,6 +319,20 @@
           "stroke": "#fafbfe",
           "strokeWidth": 0.22
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#1b84d0",
+            "left": 14,
+            "middle": 19.7,
+            "room": 110,
+            "size": 11.72,
+            "stroke": "#fafbfe",
+            "strokeWidth": 0.22
+          }
+        ]
       ]
     },
     {
@@ -355,18 +405,6 @@
         ]
       ],
       "name": "slim",
-      "school": [
-        {
-          "anchor": "middle",
-          "fill": "#1b84d0",
-          "left": 13,
-          "middle": 16.3,
-          "size": 11.44,
-          "stroke": "#fafbfe",
-          "strokeWidth": 0.262,
-          "text": "Escola mamãe coruja"
-        }
-      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -378,10 +416,28 @@
           "stroke": "#fafbfe",
           "strokeWidth": 0.237
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#1b84d0",
+            "left": 13,
+            "middle": 16.3,
+            "room": 108,
+            "size": 11.44,
+            "stroke": "#fafbfe",
+            "strokeWidth": 0.237
+          }
+        ]
       ]
     }
   ],
-  "example": { "name": "Antônio Bernardo Lima", "schoolClass": "Jardim 2 A" },
+  "example": {
+    "name": "Antônio Bernardo Lima",
+    "school": "Escola mamãe coruja",
+    "schoolClass": "Jardim 2 A"
+  },
   "page": { "height": 1358, "width": 1810 },
   "sheets": [
     {

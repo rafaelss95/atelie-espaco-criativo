@@ -7,9 +7,9 @@
             "anchor": "middle",
             "fill": "#4a260e",
             "left": 0,
-            "middle": -28.98,
+            "middle": -38,
             "room": 232,
-            "size": 78.96,
+            "size": 62,
             "stroke": "#fae2cd",
             "strokeWidth": 0.038
           }
@@ -19,9 +19,9 @@
             "anchor": "middle",
             "fill": "#4a260e",
             "left": 0,
-            "middle": -47.18,
+            "middle": -57.64,
             "room": 232,
-            "size": 41.36,
+            "size": 34.74,
             "stroke": "#fae2cd",
             "strokeWidth": 0.073
           },
@@ -29,9 +29,9 @@
             "anchor": "middle",
             "fill": "#4a260e",
             "left": 0,
-            "middle": -5.18,
+            "middle": -22.36,
             "room": 232,
-            "size": 41.36,
+            "size": 34.74,
             "stroke": "#fae2cd",
             "strokeWidth": 0.073
           }
@@ -41,9 +41,9 @@
             "anchor": "middle",
             "fill": "#4a260e",
             "left": 0,
-            "middle": -57.38,
+            "middle": -66.96,
             "room": 220,
-            "size": 31.02,
+            "size": 24.2,
             "stroke": "#fae2cd",
             "strokeWidth": 0.097
           },
@@ -51,9 +51,9 @@
             "anchor": "middle",
             "fill": "#4a260e",
             "left": 0,
-            "middle": -25.38,
+            "middle": -42,
             "room": 236,
-            "size": 31.02,
+            "size": 24.2,
             "stroke": "#fae2cd",
             "strokeWidth": 0.097
           },
@@ -61,9 +61,9 @@
             "anchor": "middle",
             "fill": "#4a260e",
             "left": 0,
-            "middle": 6.62,
+            "middle": -17.04,
             "room": 236,
-            "size": 31.02,
+            "size": 24.2,
             "stroke": "#fae2cd",
             "strokeWidth": 0.097
           }
@@ -75,16 +75,52 @@
           "anchor": "middle",
           "fill": "#4a260e",
           "left": 0,
-          "middle": 31.44,
+          "middle": 5.5,
           "room": 196,
-          "size": 45.12,
+          "size": 34,
           "stroke": "#fae2cd",
           "strokeWidth": 0.066
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "left": 4,
+            "middle": 41,
+            "room": 222,
+            "size": 27,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.066
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "left": 4,
+            "middle": 30.2,
+            "room": 222,
+            "size": 19.44,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.066
+          },
+          {
+            "anchor": "middle",
+            "fill": "#4a260e",
+            "left": 4,
+            "middle": 51.8,
+            "room": 222,
+            "size": 19.44,
+            "stroke": "#fae2cd",
+            "strokeWidth": 0.066
+          }
+        ]
       ]
     }
   ],
-  "example": { "name": "Helena", "schoolClass": "3ª série A" },
+  "example": { "name": "Helena", "school": "Escola Machado de Assis", "schoolClass": "3ª série A" },
   "page": { "height": 640, "width": 364 },
   "sheets": [{ "places": [{ "design": "keychain", "matrix": "0.995 0.105 -0.105 0.995 188 440" }] }]
 }

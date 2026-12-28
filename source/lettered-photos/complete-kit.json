@@ -64,16 +64,6 @@
         ]
       ],
       "name": "large",
-      "school": [
-        {
-          "anchor": "middle",
-          "fill": "#cd1058",
-          "left": 127,
-          "middle": 96.85,
-          "size": 14.03,
-          "text": "COLÉGIO GUIA - MAMÃE"
-        }
-      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -84,6 +74,39 @@
           "room": 118,
           "size": 21.12
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 127,
+            "middle": 96.85,
+            "room": 140,
+            "size": 14.03
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 127,
+            "middle": 91.24,
+            "room": 140,
+            "size": 10.1
+          },
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 127,
+            "middle": 102.46,
+            "room": 140,
+            "size": 10.1
+          }
+        ]
       ]
     },
     {
@@ -150,16 +173,6 @@
         ]
       ],
       "name": "medium",
-      "school": [
-        {
-          "anchor": "middle",
-          "fill": "#cd1058",
-          "left": 68,
-          "middle": 78.85,
-          "size": 12.67,
-          "text": "COLÉGIO GUIA - MAMÃE"
-        }
-      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -170,6 +183,39 @@
           "room": 112,
           "size": 17.03
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 68,
+            "middle": 78.85,
+            "room": 126,
+            "size": 12.67
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 68,
+            "middle": 73.78,
+            "room": 126,
+            "size": 9.12
+          },
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 68,
+            "middle": 83.92,
+            "room": 126,
+            "size": 9.12
+          }
+        ]
       ]
     },
     {
@@ -187,16 +233,6 @@
         ]
       ],
       "name": "small",
-      "school": [
-        {
-          "anchor": "middle",
-          "fill": "#cd1058",
-          "left": 79,
-          "middle": 31.35,
-          "size": 11.31,
-          "text": "COLÉGIO GUIA - MAMÃE"
-        }
-      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -207,6 +243,19 @@
           "room": 100,
           "size": 11.99
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 79,
+            "middle": 31.35,
+            "room": 120,
+            "size": 11.31
+          }
+        ]
       ]
     },
     {
@@ -273,16 +322,6 @@
         ]
       ],
       "name": "keychain",
-      "school": [
-        {
-          "anchor": "middle",
-          "fill": "#cd1058",
-          "left": 65,
-          "middle": 81.5,
-          "size": 12.26,
-          "text": "COLÉGIO GUIA - MAMÃE"
-        }
-      ],
       "schoolClass": [
         {
           "anchor": "middle",
@@ -293,10 +332,47 @@
           "room": 104,
           "size": 17.03
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 65,
+            "middle": 81.5,
+            "room": 122,
+            "size": 12.26
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 65,
+            "middle": 76.6,
+            "room": 122,
+            "size": 8.83
+          },
+          {
+            "anchor": "middle",
+            "fill": "#cd1058",
+            "isUppercase": true,
+            "left": 65,
+            "middle": 86.4,
+            "room": 122,
+            "size": 8.83
+          }
+        ]
       ]
     }
   ],
-  "example": { "name": "Maria Clara Lima Felix", "schoolClass": "1º Estágio - A" },
+  "example": {
+    "name": "Maria Clara Lima Felix",
+    "school": "Colégio Guia - Mamãe",
+    "schoolClass": "1º Estágio - A"
+  },
   "page": { "height": 700, "width": 760 },
   "portrait": { "height": 1448, "left": -290, "top": -400, "width": 1086 },
   "sheets": [

@@ -51,7 +51,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
         <span class="item-form-above">{copy.text.labelPhotoNamesAbove}</span>
       </p>
       <div class="item-form-names">
-        <div class="item-form-name">
+        <div class="item-form-long">
           <TextField label={copy.text.childNameLabel}>
             <input
               aria-label={copy.text.childNameLabel}
@@ -63,6 +63,16 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
             />
           </TextField>
         </div>
+        <TextField label={copy.text.schoolNameLabel}>
+          <input
+            aria-label={copy.text.schoolNameLabel}
+            autocomplete="off"
+            maxlength="80"
+            name="person-school"
+            placeholder={copy.text.schoolNamePlaceholder}
+            type="text"
+          />
+        </TextField>
         <TextField label={copy.text.schoolClassLabel}>
           <input
             aria-label={copy.text.schoolClassLabel}
@@ -73,16 +83,18 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
             type="text"
           />
         </TextField>
-        <TextField label={copy.text.schoolLabelThemeLabel}>
-          <input
-            aria-label={copy.text.schoolLabelThemeLabel}
-            autocomplete="off"
-            maxlength="60"
-            name="label-theme"
-            placeholder={copy.text.schoolLabelThemePlaceholder}
-            type="text"
-          />
-        </TextField>
+        <div class="item-form-long">
+          <TextField label={copy.text.schoolLabelThemeLabel}>
+            <input
+              aria-label={copy.text.schoolLabelThemeLabel}
+              autocomplete="off"
+              maxlength="60"
+              name="label-theme"
+              placeholder={copy.text.schoolLabelThemePlaceholder}
+              type="text"
+            />
+          </TextField>
+        </div>
       </div>
       <div class="item-form-observations">
         <TextField label={copy.text.observationsLabel}>
@@ -150,8 +162,6 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
       --divider-display: none;
       --form-display: grid;
       --form-fields-display: contents;
-      --form-name-column: 1 / -1;
-      --form-name-columns: repeat(2, minmax(0, 1fr));
       --form-part-display: flex;
       --option-heading-room: var(--space-10);
       --student-lines:
@@ -189,10 +199,10 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
 
     @media (--large-screen) {
       flex-direction: column;
-      gap: var(--space-8);
+      gap: var(--form-fields-gap);
       grid-area: data;
       justify-content: space-between;
-      padding: var(--space-8) var(--card-room) var(--space-6);
+      padding: var(--space-8) var(--card-room) var(--space-4);
     }
   }
 
@@ -204,7 +214,7 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
     justify-content: space-between;
 
     @media (--screen-from-60) {
-      --form-fields-gap: var(--space-8);
+      --form-fields-gap: var(--space-14);
       padding: var(--form-fields-start, 0) var(--card-room) var(--space-12);
     }
 
@@ -232,25 +242,24 @@ const isSheet = label.category === SchoolLabelCategory.SHEET;
   .item-form-hint {
     color: var(--color-text-muted);
     font-size: var(--note-font-size, var(--font-size-14));
+
+    @media (--screen-from-60) {
+      line-height: var(--line-height-snug);
+    }
   }
 
-  .item-form-name {
-    grid-column: var(--form-name-column, auto);
+  .item-form-long {
+    @media (--screen-from-60) {
+      grid-column: 1 / -1;
+    }
   }
 
   .item-form-names {
     display: grid;
+    gap: var(--form-fields-gap) var(--space-12);
 
     @media (--screen-from-60) {
-      gap: var(--space-12);
-      grid-template-columns: var(
-        --form-name-columns,
-        minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)
-      );
-    }
-
-    @media (--screen-up-to-60) {
-      gap: var(--space-16);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
