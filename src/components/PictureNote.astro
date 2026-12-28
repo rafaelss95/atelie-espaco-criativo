@@ -19,11 +19,13 @@ import { copy } from '#source/copy';
     white-space: nowrap;
   }
 
-  :global([data-enlarge='note-bottom']) .picture-note {
+  :global([data-enlarge='note-bottom']) .picture-note,
+  :global([data-enlarge='note-mixed'] .item-card) .picture-note {
     left: var(--space-8);
     right: auto;
   }
 
+  :global([data-enlarge='note-mixed'] .item-gallery) .picture-note,
   :global([data-enlarge='note-top']) .picture-note {
     bottom: auto;
     left: var(--space-8);
