@@ -55,7 +55,7 @@ for (const viewport of [...galleryViewports, laptopViewport, tabletViewport]) {
 }
 
 function enlargeButton(gallery: Locator): Locator {
-  return gallery.getByRole('button', { name: copy.text.enlargePhoto });
+  return gallery.getByRole('button', { description: copy.text.enlargePhoto });
 }
 
 async function namedBoxesOf(gallery: Locator, name: string): Promise<NamedBox[]> {

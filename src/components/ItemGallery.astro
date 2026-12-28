@@ -144,16 +144,23 @@ const useSizes = isOnPage
     </span>
   )}
   <PictureNote />
-  {isOnPage ? (
+  {isOnPage && label != null && (
     <PhotoButton
+      ariaDescription={copy.text.enlargePhoto}
       ariaHaspopup="dialog"
+      ariaLabel={label.name}
       dataPart="gallery-enlarge"
-      title={copy.text.enlargePhoto}
+      tooltip={copy.text.enlargePhoto}
     >
       <ExpandIcon />
     </PhotoButton>
-  ) : (
-    <PhotoButton dataPart="gallery-restore" title={copy.text.restorePhoto}>
+  )}
+  {!isOnPage && (
+    <PhotoButton
+      ariaLabel={copy.text.restorePhoto}
+      dataPart="gallery-restore"
+      tooltip={copy.text.restorePhoto}
+    >
       <RestoreIcon />
     </PhotoButton>
   )}
@@ -346,8 +353,6 @@ const useSizes = isOnPage
   }
 
   .item-gallery[data-place='page'] {
-    @media (hover: none) {
-      --photo-head: 1.875rem;
-    }
+    --photo-head: 1.875rem;
   }
 </style>
