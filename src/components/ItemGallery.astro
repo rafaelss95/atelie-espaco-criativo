@@ -1,4 +1,7 @@
 ---
+import ExpandIcon from '#components/ExpandIcon.astro';
+import PhotoButton from '#components/PhotoButton.astro';
+import RestoreIcon from '#components/RestoreIcon.astro';
 import ChevronUpIcon from '#components/ChevronUpIcon.astro';
 import ItemGalleryPhoto from '#components/ItemGalleryPhoto.astro';
 import PhotoBadge from '#components/PhotoBadge.astro';
@@ -141,6 +144,24 @@ const useSizes = isOnPage
     </span>
   )}
   <PictureNote />
+  {isOnPage ? (
+    <PhotoButton
+      ariaLabel={copy.text.enlargePhoto}
+      dataPart="dialog-open"
+      opens={DialogRoute.LABEL_PICTURE}
+      tooltip={copy.text.enlargePhoto}
+    >
+      <ExpandIcon />
+    </PhotoButton>
+  ) : (
+    <PhotoButton
+      ariaLabel={copy.text.restorePhoto}
+      dataPart="gallery-restore"
+      tooltip={copy.text.restorePhoto}
+    >
+      <RestoreIcon />
+    </PhotoButton>
+  )}
 </div>
 <style>
   .item-gallery {
@@ -295,6 +316,35 @@ const useSizes = isOnPage
     height: 100%;
     position: relative;
     will-change: transform;
+  }
+
+  :global([data-enlarge='bottom-left']) .item-gallery-caption {
+    left: calc(var(--space-8) + 2.25rem + var(--space-6));
+  }
+
+  :global([data-pinch]) .item-gallery[data-place='dialog'] {
+    .item-gallery-surface {
+      touch-action: none;
+    }
+
+    .item-gallery-slide:not([inert]) .item-gallery-photo {
+      transform: translate(var(--pinch-left, 0), var(--pinch-top, 0))
+        scale(var(--pinch-scale, 1));
+    }
+  }
+
+  .item-gallery[data-settling] .item-gallery-photo {
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--duration-350) ease;
+    }
+  }
+
+  :global([data-enlarge])
+    .item-gallery:has(.item-gallery-button:hover)
+    > :global(.photo-button) {
+    @media (hover: hover) {
+      --photo-button-background: var(--color-surface-rose);
+    }
   }
 
   .item-gallery-zoom {

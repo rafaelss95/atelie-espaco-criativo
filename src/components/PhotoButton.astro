@@ -1,0 +1,96 @@
+---
+import type { DialogRoute } from '#source/dialog';
+
+type Props = {
+  ariaLabel: string;
+  dataPart: string;
+  opens?: DialogRoute;
+  tooltip: string;
+};
+
+const { ariaLabel, dataPart, opens, tooltip } = Astro.props;
+---
+<button
+  aria-haspopup={opens == null ? undefined : 'dialog'}
+  aria-label={ariaLabel}
+  class="photo-button round-button"
+  data-dialog={opens}
+  data-part={dataPart}
+  data-tooltip={tooltip}
+  data-tooltip-below=""
+  data-use={opens == null ? 'restore' : 'enlarge'}
+  type="button"
+>
+  <span class="photo-button-mark"><slot /></span>
+</button>
+<style>
+  .photo-button {
+    --photo-button-room: calc(var(--space-8) - 0.25rem);
+    -webkit-tap-highlight-color: transparent;
+    color: var(--color-accent);
+    height: var(--touch-size);
+    position: absolute;
+    transition:
+      opacity var(--duration-250) ease,
+      visibility var(--duration-250) ease;
+    width: var(--touch-size);
+  }
+
+  .photo-button-mark {
+    --icon-size: 1.125rem;
+    align-items: center;
+    background-color: var(--photo-button-background, var(--color-surface));
+    border-radius: 50%;
+    box-shadow: var(--shadow-paper);
+    display: flex;
+    height: 2.25rem;
+    justify-content: center;
+    transition: background-color var(--duration-250) ease;
+    width: 2.25rem;
+  }
+
+  .photo-button:active {
+    opacity: var(--opacity-pressed);
+  }
+
+  .photo-button:hover {
+    @media (hover: hover) {
+      --photo-button-background: var(--color-surface-rose-strong);
+    }
+  }
+
+  .photo-button[data-use='enlarge'] {
+    --round-button-display: none;
+  }
+
+  .photo-button[data-use='restore'] {
+    bottom: var(--photo-button-room);
+    left: var(--photo-button-room);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  :global([data-grown]) > .photo-button[data-use='restore'] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  :global([data-enlarge]) .photo-button[data-use='enlarge'] {
+    --round-button-display: inline-flex;
+  }
+
+  :global([data-enlarge='bottom-left']) .photo-button[data-use='enlarge'] {
+    bottom: var(--photo-button-room);
+    left: var(--photo-button-room);
+  }
+
+  :global([data-enlarge='bottom-right']) .photo-button[data-use='enlarge'] {
+    bottom: calc(var(--photo-button-room) + 1.5625rem + var(--space-8));
+    right: var(--photo-button-room);
+  }
+
+  :global([data-enlarge='top-left']) .photo-button[data-use='enlarge'] {
+    left: var(--photo-button-room);
+    top: var(--photo-button-room);
+  }
+</style>

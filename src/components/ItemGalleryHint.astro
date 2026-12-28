@@ -26,6 +26,22 @@ const isOnPage = place === ItemGalleryPlace.PAGE;
     text-wrap: balance;
   }
 
+  :global([data-enlarge]) .item-gallery-hint[data-place='page'] {
+    display: var(--hint-room-display, none);
+
+    @media (--large-screen) {
+      --hint-room-display: block;
+      visibility: hidden;
+    }
+  }
+
+  :global([data-enlarge]) .item-gallery-hint[data-place='page'] + :global(*) {
+    @media (--large-screen) {
+      margin-top: calc(var(--total-height) / -2);
+      margin-bottom: calc(var(--total-height) / 2);
+    }
+  }
+
   .item-gallery-hint-mouse {
     @media (hover: none) {
       display: none;

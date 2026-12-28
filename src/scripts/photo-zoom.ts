@@ -38,7 +38,7 @@ export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal)
     track.style.setProperty('--photo-zoom', String(PHOTO_ZOOM));
     track.style.setProperty('--zoom-left', String((clientX - left) / width));
     track.style.setProperty('--zoom-top', String((clientY - top) / height));
-    sharpen(slide);
+    sharpenPhoto(slide);
   };
   track.addEventListener('pointerleave', leave, { signal });
   track.addEventListener('pointermove', follow, { signal });
@@ -81,7 +81,7 @@ function setSizes(picture: HTMLPictureElement, sizes: string): void {
   }
 }
 
-function sharpen(slide: HTMLElement): void {
+export function sharpenPhoto(slide: HTMLElement): void {
   const pictures = [...slide.querySelectorAll('picture')];
   const image = pictures.find((picture) => isDrawn(picture))?.querySelector('img');
   if (image == null || Object.hasOwn(slide.dataset, 'sharp')) {
@@ -107,7 +107,7 @@ function startPinch({ frame, track }: ZoomParts, signal: AbortSignal): void {
     const slide = slideInView(frame);
     const isGrown = visualViewport != null && visualViewport.scale >= PINCH_ZOOM;
     if (isGrown && slide != null && frame.checkVisibility()) {
-      sharpen(slide);
+      sharpenPhoto(slide);
     }
   };
   const arrivals = new IntersectionObserver(follow, { root: frame, threshold: 0.9 });

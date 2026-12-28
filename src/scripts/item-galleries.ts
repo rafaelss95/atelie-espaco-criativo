@@ -2,6 +2,7 @@ import type { Page } from '#scripts/state';
 import { currentDialog, nameDialogView } from '#scripts/dialog-history';
 import { findPart, findParts } from '#scripts/elements';
 import { ItemGallery } from '#scripts/item-gallery';
+import { PhotoPinch } from '#scripts/photo-pinch';
 import { startPhotoZoom } from '#scripts/photo-zoom';
 import { DIALOG_OPENING_EVENT } from '#source/dialog';
 
@@ -13,7 +14,15 @@ const stepByKey = new Map([
 export function startItemGalleries({ signal }: Page): void {
   const roots = findParts('item-gallery', HTMLElement);
   const pageRoot = roots.find((root) => root.closest('dialog') == null);
-  const pageGallery = pageRoot == null ? null : startGallery(pageRoot, signal);
+  const enlarge = document.querySelector<HTMLElement>('.photo-button[data-use=enlarge]');
+  const pageGallery =
+    pageRoot == null
+      ? null
+      : startGallery(pageRoot, signal, (view) => {
+          if (enlarge != null) {
+            enlarge.dataset.view = view;
+          }
+        });
   pageGallery?.showView('');
   for (const root of roots) {
     const dialog = root.closest('dialog');
@@ -66,5 +75,8 @@ function startGallery(
   const gallery = new ItemGallery(root, { frame, onShow, surface, track });
   gallery.start(signal);
   startPhotoZoom({ frame, track }, signal);
+  if (root.closest('dialog') != null && Object.hasOwn(document.documentElement.dataset, 'pinch')) {
+    new PhotoPinch(frame).start(signal);
+  }
   return gallery;
 }

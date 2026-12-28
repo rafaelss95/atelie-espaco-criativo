@@ -57,7 +57,9 @@ export const copy = {
     cookiePrivacyLinkLabel: 'Saiba mais',
     cookieRefuseLabel: 'Recusar',
     deliveryArea: `Entrega em ${shop.deliveryArea}`,
+    enlargePhoto: 'Ampliar foto',
     enlargePictureLabel: 'Veja de pertinho',
+    restorePhoto: 'Restaurar zoom',
     exampleChildName: 'Helena',
     exampleSchoolClass: '3ª série A',
     faqAnyThemeAnswer:

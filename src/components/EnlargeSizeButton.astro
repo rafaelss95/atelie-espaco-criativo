@@ -1,4 +1,5 @@
 ---
+import ExpandIcon from '#components/ExpandIcon.astro';
 import ZoomIcon from '#components/ZoomIcon.astro';
 import { copy, labelSizeTitle } from '#source/copy';
 import { DialogRoute } from '#source/dialog';
@@ -21,7 +22,8 @@ const { size } = Astro.props;
     type="button"
   >
     <span class="enlarge-size-button-mark">
-      <ZoomIcon />
+      <span class="enlarge-size-button-today"><ZoomIcon /></span>
+      <span class="enlarge-size-button-next"><ExpandIcon /></span>
     </span>
   </button>
 </span>
@@ -52,6 +54,16 @@ const { size } = Astro.props;
     place-items: center;
     transition: background-color var(--duration-250) ease;
     width: var(--enlarge-size);
+  }
+
+  .enlarge-size-button-next,
+  .enlarge-size-button-today {
+    display: contents;
+  }
+
+  :global(:root:not([data-enlarge])) .enlarge-size-button-next,
+  :global([data-enlarge]) .enlarge-size-button-today {
+    display: none;
   }
 
   .enlarge-size-button-place {
