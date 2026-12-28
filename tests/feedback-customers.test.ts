@@ -11,12 +11,14 @@ const unknown = {
   text: 'Excellent experience.',
 };
 
-test('a feedback shows its customer and keeps its rating', () => {
+test('a feedback shows its customer and keeps its place and its rating', () => {
   const text = 'Muitíssimo obrigada! Estava tudo lindo e impecável.';
-  expect(withCustomers([{ ...unknown, rating: 4, text }])).toStrictEqual([
+  expect(
+    withCustomers([{ ...unknown, city: 'Aracaju', countryDivision: 'SE', rating: 4, text }]),
+  ).toStrictEqual([
     {
-      city: 'Brasília',
-      countryDivision: 'DF',
+      city: 'Aracaju',
+      countryDivision: 'SE',
       name: 'Lúcia Pacheco',
       productName: 'Cartela avulsa',
       rating: 4,
