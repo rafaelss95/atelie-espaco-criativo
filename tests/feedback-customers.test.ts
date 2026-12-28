@@ -18,7 +18,7 @@ test('a feedback shows its customer and keeps its rating', () => {
       city: 'Brasília',
       countryDivision: 'DF',
       name: 'Lúcia Pacheco',
-      productName: 'Chá revelação',
+      productName: 'Cartela avulsa',
       rating: 4,
       text,
     },
@@ -30,6 +30,13 @@ test('a feedback without a known customer stays as it came, after the others', (
   const [first, last] = withCustomers([unknown, known]);
   expect(first?.name).toBe('Lúcia Pacheco');
   expect(last).toStrictEqual(unknown);
+});
+
+test('a feedback leaves out the words about a party', () => {
+  const text = 'As fotos dos personalizados na festa! Parabéns pelo seu trabalho! Tudo lindo 🫶😍';
+  const [feedback] = withCustomers([{ ...unknown, text }]);
+  expect(feedback?.name).toBe('Caio');
+  expect(feedback?.text).toBe('Parabéns pelo seu trabalho! Tudo lindo 🫶😍');
 });
 
 test('every feedback of the migrations has a customer', async () => {
