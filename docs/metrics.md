@@ -68,7 +68,7 @@ A dialog has its own address, and it is not another page. PostHog counts a page 
 
 ## Details of the child
 
-The class, the name, the notes, and the theme of an order never reach a metric. The WhatsApp links carry them in their address, so the site keeps them out.
+The class, the name, the notes, the school, and the theme of an order never reach a metric. The WhatsApp links carry them in their address, so the site keeps them out.
 
 - The choices of an order come from `measuredChoice`, which knows only the options of the shop, and never from a field with text
 - The recorder masks every field and cuts the message out of the links

@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { labelOrderName, schoolLabelClass } from '#source/copy';
 import { boxesOf, boxOf, centerOf } from '#tests/browser/helpers/boxes';
-import { crowdedOrder, fillOrder } from '#tests/browser/helpers/order-fields';
+import { crowdedOrder, emptyOrder, fillOrder } from '#tests/browser/helpers/order-fields';
 import { orderMessage } from '#tests/browser/helpers/order-message';
 import { desktopViewport, phoneViewport, tabletViewport } from '#tests/browser/helpers/viewports';
 
@@ -12,6 +12,7 @@ const amounts = [
   { count: 2, name: '2 unidades' },
   { count: 5, name: '5 unidades' },
 ] as const;
+const EXAMPLE_PATTERN = /^Helena3ª série AEscola ?Machado ?de ?Assis$/u;
 const HALF = 0.5;
 const NAMES = '[data-part="sticker-name"]';
 const STICKER_COUNT = 7;
@@ -59,20 +60,22 @@ for (const viewport of [tabletViewport, phoneViewport]) {
   });
 }
 
-test('the stickers follow the name and the class while they are typed @safari @no-tablet', async ({
+test('the stickers follow the name, the school, and the class while they are typed @safari @no-tablet', async ({
   page,
 }) => {
   await page.setViewportSize(desktopViewport);
   await page.goto(PAGE_PATH);
-  await expectNames(page, /^Helena3ª série A$/u);
+  await expectNames(page, EXAMPLE_PATTERN);
   await page.locator('[name="person-class"]').pressSequentially('a1');
-  await expectNames(page, /^NomeA1$/u);
+  await expectNames(page, /^NomeA1Escola$/u);
   await page.locator('[name="person-name"]').pressSequentially('rafael');
-  await expectNames(page, /^RafaelA1$/u);
-  await fillOrder(page, { name: 'Rafael', schoolClass: '' });
-  await expectNames(page, /^RafaelTurma$/u);
-  await fillOrder(page, { name: '', schoolClass: '' });
-  await expectNames(page, /^Helena3ª série A$/u);
+  await expectNames(page, /^RafaelA1Escola$/u);
+  await page.locator('[name="person-school"]').pressSequentially('girassol');
+  await expectNames(page, /^RafaelA1Girassol$/u);
+  await fillOrder(page, { ...emptyOrder, name: 'Rafael' });
+  await expectNames(page, /^RafaelTurmaEscola$/u);
+  await fillOrder(page, emptyOrder);
+  await expectNames(page, EXAMPLE_PATTERN);
 });
 
 test('a long order stays inside the stickers @safari @no-tablet', async ({ page }) => {

@@ -14,7 +14,7 @@ import {
   shownSlide,
 } from '#tests/browser/helpers/item-gallery';
 import { expectLetteredPicture } from '#tests/browser/helpers/lettered-picture';
-import { fillOrder } from '#tests/browser/helpers/order-fields';
+import { fillOrder, shortOrder } from '#tests/browser/helpers/order-fields';
 
 const DRAG_END_SHARE = 0.02;
 const DRAG_START_SHARE = 0.95;
@@ -24,7 +24,6 @@ const LARGE_WIDTH_IN_PIXELS = 3000;
 const PLACE_TOLERANCE_IN_PIXELS = 1;
 const SMALL_PLACE = 2;
 const ZOOM = 2;
-const order = { name: 'Ana', schoolClass: '2º B' };
 const places = [
   { left: 0.3, top: 0.2 },
   { left: 0.6, top: 0.5 },
@@ -52,8 +51,8 @@ test('the enlarged photo grows around the mouse too @mouse', async ({ page }) =>
 test('the photo with the words of the order gets sharp when it grows @mouse', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = pageGallery(page);
-  await fillOrder(page, order);
-  await expectLetteredPicture(gallery, order);
+  await fillOrder(page, shortOrder);
+  await expectLetteredPicture(gallery, shortOrder);
   await expect(blankPhotoOf(gallery)).not.toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
   await shownSlide(gallery).hover();
   await expect(blankPhotoOf(gallery)).toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
@@ -64,7 +63,7 @@ test('words written under a still mouse come on a sharp photo @mouse', async ({ 
   expect(await isPictureDrawn(blankPhotoOf(gallery))).toBe(false);
   await page.locator('[name="person-name"]').focus();
   await page.keyboard.type('Ana');
-  await expectLetteredPicture(gallery, { name: 'Ana', schoolClass: 'Turma' });
+  await expectLetteredPicture(gallery, { name: 'Ana', school: 'Escola', schoolClass: 'Turma' });
   await expect(blankPhotoOf(gallery)).toHaveAttribute('sizes', LARGE_SIZES_PATTERN);
 });
 

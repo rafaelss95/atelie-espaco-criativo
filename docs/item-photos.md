@@ -36,21 +36,21 @@ A corner of the photo on the page tells its number, on every screen. A mouse tha
 
 ## Words of the order
 
-`source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name and the class of the order there while the visitor types. A new picture needs new places. A line above the fields says where the words show.
+`source/label-uses.ts` lists the photos of each category, and `source/label-use-places.ts` holds the place of each label in them. The page writes the name, the class, and the school of the order there while the visitor types. A new picture needs new places. A line above the fields says where the words show.
 
-While the order has no words, every photo and every drawn sticker of an item shows the name and the class of its first photo. They are the `example` of `source/lettered-photos`. As soon as one field has text, the empty one shows its own word, `Nome` or `Turma`, so an example never mixes with an order.
+While the order has no words, every photo and every drawn sticker of an item shows the name, the class, and the school of its first photo. The schools of the examples are invented. They are the `example` of `source/lettered-photos`. As soon as one field has text, an empty one shows its own word, such as `Nome`, so an example never mixes with an order.
 
 `source/label-name-areas.json` holds the room of the name, of the class, and of the school on each label, with the colors and the capitals of its art. The photo gives its light to the art, so these colors carry that light too, a little softer than in the art. A new art needs its photos and its areas together. On a pencil only the middle of a small label shows, so all its words stay there.
 
-The school is a line of the label, with the font, the color, and the edge of the class, and no photo of a use brings it drawn. Around a pencil and a bottle the light fades, and `source/label-shades.ts` fades the words with it. In the dark the shade of the photo lies over the words as well, so they never shine more than the art.
+The school closes the label, below the class, with the font, the color, and the edge of the class. A long school takes two lines where that keeps it larger. The labels of the home page have no place for it. Around a pencil and a bottle the light fades, and `source/label-shades.ts` fades the words with it. In the dark the shade of the photo lies over the words as well, so they never shine more than the art.
 
-The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are. The schools keep their words, which are invented, and are written again with the rest.
+The first photo of an item has names of its own. As soon as the order has a name, a class, or a school, every label in that photo shows the words, on the page and in the dialog. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are. Each label shows the lines that its art has room for, so the round label of a sheet has no school, and a few labels have the name alone.
 
 The gift of a kit takes the words in the same way, through `OrderPicture`. The labels of the children keep their own names, on every page.
 
 A copy of each of these photos has its names erased, in `src/assets/school-labels/blank`, with the upright photo of a kit in `blank-portrait`. The file of the picture in `source/lettered-photos` holds the size of the drawing, the designs of its labels, the place of each label, and the outline of each sheet with what covers it. The photo may have more pixels than the drawing. A new photo needs its erased copy, its file, and its size in the styles of `PhotoPlane`.
 
-The erased copy loads only when a visitor reaches the name or the class, and the first photo stays until it arrives. A long name takes the lines that keep it larger, and shrinks before it leaves its room.
+The erased copy loads only when a visitor reaches the name, the school, or the class, and the first photo stays until it arrives. A long name takes the lines that keep it larger, and shrinks before it leaves its room.
 
 ## Loading
 

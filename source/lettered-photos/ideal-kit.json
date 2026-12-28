@@ -7,9 +7,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 6,
-            "middle": -5.23,
+            "middle": -10,
             "room": 104,
-            "size": 49.68,
+            "size": 41,
             "stroke": "#ffffff",
             "strokeWidth": 0.068
           }
@@ -19,9 +19,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 0,
-            "middle": -15.88,
+            "middle": -20.58,
             "room": 108,
-            "size": 46,
+            "size": 33.12,
             "stroke": "#ffffff",
             "strokeWidth": 0.074
           },
@@ -29,9 +29,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 45,
-            "middle": 13.52,
+            "middle": 0.58,
             "room": 75,
-            "size": 34,
+            "size": 24.48,
             "stroke": "#ffffff",
             "strokeWidth": 0.1
           }
@@ -41,9 +41,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 2,
-            "middle": -20.71,
+            "middle": -25.84,
             "room": 110,
-            "size": 21,
+            "size": 15.12,
             "stroke": "#ffffff",
             "strokeWidth": 0.162
           },
@@ -51,9 +51,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 2,
-            "middle": 1.29,
+            "middle": -10,
             "room": 110,
-            "size": 21,
+            "size": 15.12,
             "stroke": "#ffffff",
             "strokeWidth": 0.162
           },
@@ -61,9 +61,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 2,
-            "middle": 23.29,
+            "middle": 5.84,
             "room": 104,
-            "size": 21,
+            "size": 15.12,
             "stroke": "#ffffff",
             "strokeWidth": 0.162
           }
@@ -75,14 +75,52 @@
           "anchor": "middle",
           "fill": "#de180e",
           "isUppercase": true,
-          "left": 67,
-          "middle": 45.5,
-          "room": 66,
-          "size": 21.8,
+          "left": 58,
+          "middle": 20,
+          "room": 84,
+          "size": 18.5,
           "stroke": "#ffffff",
-          "strokeWidth": 0.138,
-          "transform": "rotate(-1.7 67 45.5)"
+          "strokeWidth": 0.138
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#de180e",
+            "isUppercase": true,
+            "left": 42,
+            "middle": 41.5,
+            "room": 112,
+            "size": 15.5,
+            "stroke": "#ffffff",
+            "strokeWidth": 0.138
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#de180e",
+            "isUppercase": true,
+            "left": 42,
+            "middle": 35.3,
+            "room": 112,
+            "size": 11.16,
+            "stroke": "#ffffff",
+            "strokeWidth": 0.138
+          },
+          {
+            "anchor": "middle",
+            "fill": "#de180e",
+            "isUppercase": true,
+            "left": 42,
+            "middle": 47.7,
+            "room": 112,
+            "size": 11.16,
+            "stroke": "#ffffff",
+            "strokeWidth": 0.138
+          }
+        ]
       ]
     },
     {
@@ -92,9 +130,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 8,
-            "middle": 15.77,
+            "middle": 10,
             "room": 102,
-            "size": 49.68,
+            "size": 44,
             "stroke": "#ffffff",
             "strokeWidth": 0.068
           }
@@ -104,9 +142,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 2,
-            "middle": 5.12,
+            "middle": 0.23,
             "room": 108,
-            "size": 46,
+            "size": 34.5,
             "stroke": "#ffffff",
             "strokeWidth": 0.074
           },
@@ -114,9 +152,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 47,
-            "middle": 36.52,
+            "middle": 23.78,
             "room": 72,
-            "size": 34,
+            "size": 25.5,
             "stroke": "#ffffff",
             "strokeWidth": 0.1
           }
@@ -126,9 +164,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 4,
-            "middle": 4.29,
+            "middle": -6.16,
             "room": 106,
-            "size": 21,
+            "size": 16.38,
             "stroke": "#ffffff",
             "strokeWidth": 0.162
           },
@@ -136,9 +174,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 4,
-            "middle": 26.29,
+            "middle": 11,
             "room": 106,
-            "size": 21,
+            "size": 16.38,
             "stroke": "#ffffff",
             "strokeWidth": 0.162
           },
@@ -146,9 +184,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": 4,
-            "middle": 48.29,
+            "middle": 28.16,
             "room": 106,
-            "size": 21,
+            "size": 16.38,
             "stroke": "#ffffff",
             "strokeWidth": 0.162
           }
@@ -160,14 +198,52 @@
           "anchor": "middle",
           "fill": "#de180e",
           "isUppercase": true,
-          "left": 70,
-          "middle": 73.75,
-          "room": 66,
-          "size": 22.48,
+          "left": 60,
+          "middle": 42,
+          "room": 84,
+          "size": 19,
           "stroke": "#ffffff",
-          "strokeWidth": 0.133,
-          "transform": "rotate(-2 70 73.75)"
+          "strokeWidth": 0.133
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#de180e",
+            "isUppercase": true,
+            "left": 43,
+            "middle": 61,
+            "room": 104,
+            "size": 15,
+            "stroke": "#ffffff",
+            "strokeWidth": 0.133
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#de180e",
+            "isUppercase": true,
+            "left": 43,
+            "middle": 55,
+            "room": 104,
+            "size": 10.8,
+            "stroke": "#ffffff",
+            "strokeWidth": 0.133
+          },
+          {
+            "anchor": "middle",
+            "fill": "#de180e",
+            "isUppercase": true,
+            "left": 43,
+            "middle": 67,
+            "room": 104,
+            "size": 10.8,
+            "stroke": "#ffffff",
+            "strokeWidth": 0.133
+          }
+        ]
       ]
     },
     {
@@ -177,9 +253,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": -14,
-            "middle": 26.77,
+            "middle": 20,
             "room": 76,
-            "size": 49.68,
+            "size": 42,
             "stroke": "#ffffff",
             "strokeWidth": 0.068
           }
@@ -189,9 +265,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": -2,
-            "middle": 10.12,
+            "middle": 7.9,
             "room": 62,
-            "size": 46,
+            "size": 34.04,
             "stroke": "#ffffff",
             "strokeWidth": 0.074
           },
@@ -199,9 +275,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": -20,
-            "middle": 45.52,
+            "middle": 34.1,
             "room": 80,
-            "size": 34,
+            "size": 25.16,
             "stroke": "#ffffff",
             "strokeWidth": 0.1
           }
@@ -211,9 +287,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": -14,
-            "middle": 12.66,
+            "middle": 5.46,
             "room": 76,
-            "size": 20,
+            "size": 14.8,
             "stroke": "#ffffff",
             "strokeWidth": 0.17
           },
@@ -221,9 +297,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": -14,
-            "middle": 33.66,
+            "middle": 21,
             "room": 76,
-            "size": 20,
+            "size": 14.8,
             "stroke": "#ffffff",
             "strokeWidth": 0.17
           },
@@ -231,9 +307,9 @@
             "anchor": "start",
             "fill": "#061e6e",
             "left": -14,
-            "middle": 54.66,
+            "middle": 36.54,
             "room": 76,
-            "size": 20,
+            "size": 14.8,
             "stroke": "#ffffff",
             "strokeWidth": 0.17
           }
@@ -245,13 +321,52 @@
           "anchor": "middle",
           "fill": "#de180e",
           "isUppercase": true,
-          "left": 38,
-          "middle": 87,
-          "room": 88,
-          "size": 23.16,
+          "left": 27,
+          "middle": 55,
+          "room": 70,
+          "size": 19,
           "stroke": "#ffffff",
           "strokeWidth": 0.13
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#de180e",
+            "isUppercase": true,
+            "left": 34,
+            "middle": 77,
+            "room": 92,
+            "size": 15.5,
+            "stroke": "#ffffff",
+            "strokeWidth": 0.13
+          }
+        ],
+        [
+          {
+            "anchor": "middle",
+            "fill": "#de180e",
+            "isUppercase": true,
+            "left": 34,
+            "middle": 70.8,
+            "room": 92,
+            "size": 11.16,
+            "stroke": "#ffffff",
+            "strokeWidth": 0.13
+          },
+          {
+            "anchor": "middle",
+            "fill": "#de180e",
+            "isUppercase": true,
+            "left": 34,
+            "middle": 83.2,
+            "room": 92,
+            "size": 11.16,
+            "stroke": "#ffffff",
+            "strokeWidth": 0.13
+          }
+        ]
       ]
     },
     {
@@ -327,7 +442,11 @@
       "schoolClass": []
     }
   ],
-  "example": { "name": "Enzo Santiago", "schoolClass": "2º período" },
+  "example": {
+    "name": "Enzo Santiago",
+    "school": "Colégio Santa Teresa",
+    "schoolClass": "2º período"
+  },
   "page": { "height": 888, "width": 1086 },
   "portrait": { "height": 1186, "left": 372, "top": -294, "width": 714 },
   "sheets": [

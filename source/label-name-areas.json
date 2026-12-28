@@ -52,15 +52,22 @@
       { "lineCount": 2, "size": 100 },
       { "lineCount": 3, "size": 72 }
     ],
-    "brokenClassTop": 130,
+    "brokenClassTop": 100,
     "classInk": { "fill": "#bc3355" },
     "classSize": 78,
-    "classTop": 96,
+    "classTop": 70,
     "left": -225,
     "nameInk": { "fill": "#bc3355" },
     "nameSize": 130,
-    "nameTop": -26,
-    "room": 280
+    "nameTop": -50,
+    "room": 280,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 50 },
+        { "lineCount": 2, "size": 42 }
+      ],
+      "middle": 180
+    }
   },
   "basic-kit-M": {
     "breaks": [
@@ -68,30 +75,44 @@
       { "lineCount": 2, "size": 62 },
       { "lineCount": 3, "size": 44 }
     ],
-    "brokenClassTop": 80,
+    "brokenClassTop": 46,
     "classInk": { "fill": "#bc3355" },
     "classSize": 50,
-    "classTop": 58,
+    "classTop": 34,
     "left": -122,
     "nameInk": { "fill": "#bc3355" },
     "nameSize": 86,
-    "nameTop": -22,
-    "room": 205
+    "nameTop": -38,
+    "room": 205,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 31 },
+        { "lineCount": 2, "size": 26 }
+      ],
+      "middle": 102
+    }
   },
   "basic-kit-P": {
     "breaks": [
-      { "lineCount": 1, "size": 72 },
-      { "lineCount": 2, "size": 40 }
+      { "lineCount": 1, "size": 56 },
+      { "lineCount": 2, "size": 31 }
     ],
-    "brokenClassTop": 44,
+    "brokenClassTop": 6,
     "classInk": { "fill": "#bc3355" },
-    "classSize": 44,
-    "classTop": 36,
+    "classSize": 30,
+    "classTop": 14,
     "left": 96,
     "nameInk": { "fill": "#bc3355" },
-    "nameSize": 72,
-    "nameTop": -15,
-    "room": 280
+    "nameSize": 56,
+    "nameTop": -25,
+    "room": 280,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 28 },
+        { "lineCount": 2, "size": 18 }
+      ],
+      "middle": 43.5
+    }
   },
   "complete-kit-G": {
     "breaks": [
@@ -110,7 +131,14 @@
     "nameSize": 116,
     "nameTop": -165,
     "room": 410,
-    "school": { "middle": 66, "size": 32, "text": "COLÉGIO GUIA - MAMÃE" }
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 32 },
+        { "lineCount": 2, "size": 30 }
+      ],
+      "middle": 66,
+      "room": 300
+    }
   },
   "complete-kit-M": {
     "breaks": [
@@ -129,7 +157,13 @@
     "nameSize": 66,
     "nameTop": -66,
     "room": 228,
-    "school": { "middle": 104, "size": 24, "text": "COLÉGIO GUIA - MAMÃE" }
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 24 },
+        { "lineCount": 2, "size": 21 }
+      ],
+      "middle": 104
+    }
   },
   "complete-kit-P": {
     "breaks": [
@@ -147,7 +181,13 @@
     "nameSize": 48,
     "nameTop": -29.5,
     "room": 300,
-    "school": { "middle": 47, "size": 25, "text": "COLÉGIO GUIA - MAMÃE" }
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 25 },
+        { "lineCount": 2, "size": 17 }
+      ],
+      "middle": 47
+    }
   },
   "ideal-kit-G": {
     "breaks": [
@@ -155,16 +195,23 @@
       { "lineCount": 2, "size": 96 },
       { "lineCount": 3, "size": 68 }
     ],
-    "brokenClassTop": 136,
+    "brokenClassTop": 88,
     "classInk": { "fill": "#de3732", "stroke": "#fefaf4", "strokeWidth": 0.13 },
     "classSize": 66,
-    "classTop": 110,
+    "classTop": 62,
     "isClassUppercase": true,
     "left": -34,
     "nameInk": { "fill": "#323971", "stroke": "#fefaf4", "strokeWidth": 0.08 },
     "nameSize": 130,
-    "nameTop": -58,
-    "room": 240
+    "nameTop": -90,
+    "room": 240,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 44 },
+        { "lineCount": 2, "size": 38 }
+      ],
+      "middle": 160
+    }
   },
   "ideal-kit-M": {
     "breaks": [
@@ -172,32 +219,46 @@
       { "lineCount": 2, "size": 58 },
       { "lineCount": 3, "size": 42 }
     ],
-    "brokenClassTop": 80,
+    "brokenClassTop": 42,
     "classInk": { "fill": "#de3732", "stroke": "#fefaf4", "strokeWidth": 0.13 },
     "classSize": 40,
-    "classTop": 70,
+    "classTop": 34,
     "isClassUppercase": true,
     "left": -18,
     "nameInk": { "fill": "#323971", "stroke": "#fefaf4", "strokeWidth": 0.08 },
     "nameSize": 84,
-    "nameTop": -42,
-    "room": 148
+    "nameTop": -56,
+    "room": 148,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 26 },
+        { "lineCount": 2, "size": 23 }
+      ],
+      "middle": 90
+    }
   },
   "ideal-kit-P": {
     "breaks": [
-      { "lineCount": 1, "size": 74 },
-      { "lineCount": 2, "size": 40 }
+      { "lineCount": 1, "size": 56 },
+      { "lineCount": 2, "size": 31 }
     ],
-    "brokenClassTop": 46,
+    "brokenClassTop": 6,
     "classInk": { "fill": "#de3732", "stroke": "#fefaf4", "strokeWidth": 0.13 },
-    "classSize": 40,
-    "classTop": 38,
+    "classSize": 28,
+    "classTop": 14,
     "isClassUppercase": true,
     "left": -8,
     "nameInk": { "fill": "#323971", "stroke": "#fefaf4", "strokeWidth": 0.08 },
-    "nameSize": 74,
-    "nameTop": -15,
-    "room": 235
+    "nameSize": 56,
+    "nameTop": -25,
+    "room": 235,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 26 },
+        { "lineCount": 2, "size": 17 }
+      ],
+      "middle": 43.5
+    }
   },
   "loose-sheet-G": {
     "breaks": [
@@ -205,15 +266,22 @@
       { "lineCount": 2, "size": 96 },
       { "lineCount": 3, "size": 68 }
     ],
-    "brokenClassTop": 140,
+    "brokenClassTop": 96,
     "classInk": { "fill": "#fbf7f4" },
     "classSize": 92,
-    "classTop": 100,
+    "classTop": 60,
     "left": 200,
     "nameInk": { "fill": "#fbf7f4" },
     "nameSize": 120,
-    "nameTop": -56,
-    "room": 295
+    "nameTop": -90,
+    "room": 295,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 54 },
+        { "lineCount": 2, "size": 46 }
+      ],
+      "middle": 176
+    }
   },
   "loose-sheet-M": {
     "breaks": [
@@ -221,30 +289,44 @@
       { "lineCount": 2, "size": 60 },
       { "lineCount": 3, "size": 42 }
     ],
-    "brokenClassTop": 82,
+    "brokenClassTop": 40,
     "classInk": { "fill": "#fbf7f4" },
     "classSize": 58,
-    "classTop": 62,
+    "classTop": 30,
     "left": 112,
     "nameInk": { "fill": "#fbf7f4" },
     "nameSize": 80,
-    "nameTop": -34,
-    "room": 205
+    "nameTop": -50,
+    "room": 205,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 32 },
+        { "lineCount": 2, "size": 25 }
+      ],
+      "middle": 93
+    }
   },
   "loose-sheet-P": {
     "breaks": [
-      { "lineCount": 1, "size": 70 },
-      { "lineCount": 2, "size": 40 }
+      { "lineCount": 1, "size": 56 },
+      { "lineCount": 2, "size": 31 }
     ],
-    "brokenClassTop": 44,
+    "brokenClassTop": 6,
     "classInk": { "fill": "#fbf7f4" },
-    "classSize": 48,
-    "classTop": 36,
+    "classSize": 30,
+    "classTop": 14,
     "left": 88,
     "nameInk": { "fill": "#fbf7f4" },
-    "nameSize": 70,
-    "nameTop": -15,
-    "room": 268
+    "nameSize": 56,
+    "nameTop": -25,
+    "room": 268,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 29 },
+        { "lineCount": 2, "size": 18 }
+      ],
+      "middle": 43.5
+    }
   },
   "mixed-sheet-G": {
     "breaks": [
@@ -261,7 +343,13 @@
     "nameSize": 120,
     "nameTop": -158,
     "room": 440,
-    "school": { "middle": 60, "size": 46.8, "text": "Escola mamãe coruja" }
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 46.8 },
+        { "lineCount": 2, "size": 40 }
+      ],
+      "middle": 60
+    }
   },
   "mixed-sheet-M": {
     "breaks": [
@@ -278,7 +366,13 @@
     "nameSize": 76,
     "nameTop": -76,
     "room": 290,
-    "school": { "middle": 33, "size": 30, "text": "Escola mamãe coruja" }
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 30 },
+        { "lineCount": 2, "size": 25 }
+      ],
+      "middle": 33
+    }
   },
   "mixed-sheet-P": {
     "breaks": [
@@ -294,7 +388,14 @@
     "nameSize": 50,
     "nameTop": -29,
     "room": 330,
-    "school": { "middle": 43, "size": 26, "text": "Escola mamãe coruja" }
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 26 },
+        { "lineCount": 2, "size": 18 }
+      ],
+      "middle": 43,
+      "room": 270
+    }
   },
   "nursery-kit-G": {
     "breaks": [
@@ -302,76 +403,112 @@
       { "lineCount": 2, "size": 94 },
       { "lineCount": 3, "size": 66 }
     ],
-    "brokenClassTop": 112,
+    "brokenClassTop": 52,
     "classInk": { "fill": "#353434" },
     "classSize": 68,
-    "classTop": 86,
+    "classTop": 36,
     "isNameUppercase": true,
     "left": 208,
     "nameInk": { "fill": "#afcc36", "stroke": "#3a4131", "strokeWidth": 0.076 },
     "nameSize": 130,
-    "nameTop": -52,
-    "room": 234
+    "nameTop": -74,
+    "room": 234,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 42 },
+        { "lineCount": 2, "size": 36 }
+      ],
+      "middle": 122
+    }
   },
   "nursery-kit-M": {
     "breaks": [
-      { "lineCount": 1, "size": 72 },
-      { "lineCount": 2, "size": 50 },
-      { "lineCount": 3, "size": 36 }
+      { "lineCount": 1, "size": 66 },
+      { "lineCount": 2, "size": 44 },
+      { "lineCount": 3, "size": 32 }
     ],
-    "brokenClassTop": 42,
+    "brokenClassTop": 17,
     "classInk": { "fill": "#353434" },
-    "classSize": 36,
-    "classTop": 38,
+    "classSize": 32,
+    "classTop": 18,
     "isNameUppercase": true,
     "left": 136,
     "nameInk": { "fill": "#afcc36", "stroke": "#3a4131", "strokeWidth": 0.076 },
-    "nameSize": 72,
-    "nameTop": -26,
-    "room": 150
+    "nameSize": 66,
+    "nameTop": -30,
+    "room": 150,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 24 },
+        { "lineCount": 2, "size": 20 }
+      ],
+      "middle": 50,
+      "room": 128
+    }
   },
   "nursery-kit-P": {
     "breaks": [
-      { "lineCount": 1, "size": 78 },
-      { "lineCount": 2, "size": 40 }
+      { "lineCount": 1, "size": 56 },
+      { "lineCount": 2, "size": 31 }
     ],
-    "brokenClassTop": 48,
+    "brokenClassTop": 6,
     "classInk": { "fill": "#353434" },
-    "classSize": 40,
-    "classTop": 44,
+    "classSize": 29,
+    "classTop": 14,
     "isNameUppercase": true,
     "left": -24,
     "nameInk": { "fill": "#afcc36", "stroke": "#3a4131", "strokeWidth": 0.076 },
-    "nameSize": 78,
-    "nameTop": -14,
-    "room": 310
+    "nameSize": 56,
+    "nameTop": -25,
+    "room": 310,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 27 },
+        { "lineCount": 2, "size": 18 }
+      ],
+      "middle": 43.5
+    }
   },
   "round": {
     "breaks": [
-      { "lineCount": 1, "size": 110 },
-      { "lineCount": 2, "size": 76 },
-      { "lineCount": 3, "size": 50 }
+      { "lineCount": 1, "size": 104 },
+      { "lineCount": 2, "size": 61 },
+      { "lineCount": 3, "size": 39 }
     ],
-    "brokenClassTop": 36.4,
-    "classSize": 54,
-    "classTop": 22,
+    "brokenClassTop": -4,
+    "classSize": 50,
+    "classTop": -4,
     "left": 0,
     "nameSize": 60,
-    "nameTop": -56,
-    "room": 300
+    "nameTop": -70,
+    "room": 300,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 30 },
+        { "lineCount": 2, "size": 21 }
+      ],
+      "middle": 39
+    }
   },
   "square": {
     "breaks": [
-      { "lineCount": 1, "size": 110 },
-      { "lineCount": 2, "size": 82 },
-      { "lineCount": 3, "size": 58 }
+      { "lineCount": 1, "size": 104 },
+      { "lineCount": 2, "size": 70 },
+      { "lineCount": 3, "size": 47 }
     ],
-    "brokenClassTop": 42.4,
-    "classSize": 54,
-    "classTop": 28,
+    "brokenClassTop": 2,
+    "classSize": 52,
+    "classTop": -4,
     "left": 0,
     "nameSize": 60,
-    "nameTop": -56,
-    "room": 350
+    "nameTop": -80,
+    "room": 350,
+    "school": {
+      "breaks": [
+        { "lineCount": 1, "size": 38 },
+        { "lineCount": 2, "size": 28 }
+      ],
+      "middle": 49
+    }
   }
 }

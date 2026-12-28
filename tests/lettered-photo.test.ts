@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import type { LabelDesign } from '#source/lettered-photo';
 import { letteredPhoto } from '#source/lettered-photo';
 import { SchoolLabelCategory } from '#source/school-label-category';
 import { activeSchoolLabels } from '#source/school-labels';
@@ -13,16 +14,24 @@ test('the photo of every item and of the gift has the measures of its labels', (
   expect(photos).toHaveLength(pictureNames.length);
 });
 
-test('every photo has a place for the name and a place for the class', () => {
+test('every photo has a place for the name, one for the school, and one for the class', () => {
   for (const { designs } of photos) {
     expect(designs.flatMap(({ layouts }) => layouts)).not.toStrictEqual([]);
     expect(designs.flatMap(({ schoolClass }) => schoolClass)).not.toStrictEqual([]);
+    expect(designs.flatMap(({ schoolLayouts = [] }) => schoolLayouts)).not.toStrictEqual([]);
   }
+});
+
+test('every label with the class has the school, except the round one of a sheet', () => {
+  const designs = photos.flatMap((photo) => photo.designs);
+  const withoutSchool = designs.filter((design) => isWithoutSchool(design));
+  expect(withoutSchool.map(({ name }) => name)).toStrictEqual(['round']);
 });
 
 test('every photo has the example words of its labels', () => {
   for (const { example } of photos) {
     expect(example.name).not.toBe('');
+    expect(example.school).not.toBe('');
     expect(example.schoolClass).not.toBe('');
   }
 });
@@ -52,3 +61,7 @@ test('only the kits have an upright photo', () => {
 test('a picture with no measures has no letters', () => {
   expect(letteredPhoto('coala')).toBeNull();
 });
+
+function isWithoutSchool({ schoolClass, schoolLayouts = [] }: LabelDesign): boolean {
+  return schoolClass.length > 0 && schoolLayouts.length === 0;
+}

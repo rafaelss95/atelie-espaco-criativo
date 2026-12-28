@@ -42,13 +42,10 @@ const cropsByPicture = new Map<string, ReadonlyArray<Crop>>([
 ]);
 const emptyCrop = { height: 1, left: 0, top: 0, width: 1 };
 
-export async function expectLetteredPicture(
-  gallery: Locator,
-  { name, schoolClass }: LabelText,
-): Promise<void> {
+export async function expectLetteredPicture(gallery: Locator, words: LabelText): Promise<void> {
   const picture = letteredPictureOf(gallery);
   await expect(picture).toHaveAttribute('data-shown');
-  for (const [field, text] of Object.entries({ class: schoolClass, name })) {
+  for (const [field, text] of Object.entries(words)) {
     const labels = picture.locator(`[data-part="lettering-field"][data-field="${field}"]`);
     const count = await labels.count();
     expect(count).toBeGreaterThan(0);
