@@ -12,25 +12,10 @@ import { copy } from '#source/copy';
     color: var(--color-fixed-white);
     font-size: var(--picture-note-size, var(--font-size-13));
     font-weight: 700;
+    left: var(--space-8);
     padding: var(--space-2) var(--space-10);
     pointer-events: none;
     position: absolute;
-    right: var(--space-8);
     white-space: nowrap;
-  }
-
-  :global([data-enlarge='note-bottom']) .picture-note,
-  :global([data-enlarge='note-same']) .picture-note,
-  :global([data-enlarge='note-mixed'] .item-card) .picture-note {
-    left: var(--space-8);
-    right: auto;
-  }
-
-  :global([data-enlarge='note-mixed'] .item-gallery) .picture-note,
-  :global([data-enlarge='note-top']) .picture-note {
-    bottom: auto;
-    left: var(--space-8);
-    right: auto;
-    top: var(--space-8);
   }
 </style>

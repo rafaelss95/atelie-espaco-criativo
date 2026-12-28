@@ -59,7 +59,6 @@ export const copy = {
     deliveryArea: `Entrega em ${shop.deliveryArea}`,
     enlargePhoto: 'Ampliar foto',
     enlargePictureLabel: 'Veja de pertinho',
-    restorePhoto: 'Restaurar zoom',
     exampleChildName: 'Helena',
     exampleSchoolClass: '3ª série A',
     faqAnyThemeAnswer:
@@ -118,9 +117,7 @@ export const copy = {
     labelKeychainsHeading: 'Para pendurar na mochila',
     labelKitsChip: 'Kits',
     labelPhotoDesk: 'Onde usar',
-    labelPhotoHintClick: 'Clique para ampliar.',
     labelPhotoHintMouse: 'Passe o mouse e veja de pertinho.',
-    labelPhotoHintTouch: 'Toque na foto e veja de pertinho.',
     labelPhotoNamesAbove:
       'O nome, a escola e a turma aparecem nas fotos acima, de forma ilustrativa.',
     labelPhotoNamesBeside:
@@ -220,6 +217,7 @@ export const copy = {
     processStepPersonalization: 'Personalização',
     processStepPersonalizationDetail: 'Criamos a arte com nome e tema, e você aprova.',
     processStepProduction: 'Produção',
+    restorePhoto: 'Restaurar zoom',
     schoolClassLabel: 'Turma',
     schoolClassPlaceholder: 'Ex.: 1º ano A',
     schoolLabelMaterialLabel: 'Material',

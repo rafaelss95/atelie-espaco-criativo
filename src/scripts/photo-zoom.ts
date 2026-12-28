@@ -1,5 +1,6 @@
 import { findParts } from '#scripts/elements';
 import { MouseTrail } from '#scripts/mouse-trail';
+import { shownSlide } from '#scripts/shown-slide';
 
 const HALF_RATIO = 0.5;
 const PHOTO_ZOOM = 2;
@@ -17,6 +18,19 @@ async function bringLargePhoto(picture: HTMLPictureElement, sizes: string): Prom
     }
   }
   enlarge(picture, sizes);
+}
+
+export function sharpenPhoto(slide: HTMLElement): void {
+  const pictures = [...slide.querySelectorAll('picture')];
+  const image = pictures.find((picture) => isDrawn(picture))?.querySelector('img');
+  if (image == null || Object.hasOwn(slide.dataset, 'sharp')) {
+    return;
+  }
+  const sizes = largeSizes(image);
+  slide.toggleAttribute('data-sharp', true);
+  Promise.all(pictures.map((picture) => bringLargePhoto(picture, sizes))).catch(() => {
+    slide.toggleAttribute('data-sharp', false);
+  });
 }
 
 export function startPhotoZoom({ frame, track }: ZoomParts, signal: AbortSignal): void {
@@ -70,7 +84,7 @@ function largeSizes(image: HTMLImageElement): string {
 
 function restingSlide(frame: HTMLElement): HTMLElement | null {
   const { left } = frame.getBoundingClientRect();
-  const slide = findParts('gallery-slide', HTMLElement, frame).find(({ inert }) => !inert);
+  const slide = shownSlide(frame);
   const distance = slide == null ? 0 : Math.abs(slide.getBoundingClientRect().left - left);
   return slide != null && distance <= REST_TOLERANCE_IN_PIXELS ? slide : null;
 }
@@ -79,19 +93,6 @@ function setSizes(picture: HTMLPictureElement, sizes: string): void {
   for (const part of picture.querySelectorAll('img, source')) {
     part.setAttribute('sizes', sizes);
   }
-}
-
-export function sharpenPhoto(slide: HTMLElement): void {
-  const pictures = [...slide.querySelectorAll('picture')];
-  const image = pictures.find((picture) => isDrawn(picture))?.querySelector('img');
-  if (image == null || Object.hasOwn(slide.dataset, 'sharp')) {
-    return;
-  }
-  const sizes = largeSizes(image);
-  slide.toggleAttribute('data-sharp', true);
-  Promise.all(pictures.map((picture) => bringLargePhoto(picture, sizes))).catch(() => {
-    slide.toggleAttribute('data-sharp', false);
-  });
 }
 
 function slideInView(frame: HTMLElement): HTMLElement | undefined {

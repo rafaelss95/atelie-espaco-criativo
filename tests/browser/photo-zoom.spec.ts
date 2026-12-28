@@ -10,7 +10,6 @@ import {
   galleryItems,
   openPhoto,
   pageGallery,
-  photoButton,
   shownSlide,
 } from '#tests/browser/helpers/item-gallery';
 import { expectLetteredPicture } from '#tests/browser/helpers/lettered-picture';
@@ -142,17 +141,6 @@ test('a photo dragged all the way is sharp too while the page stays grown @touch
   await expect.poll(() => fileWidthOf(photo)).toBeGreaterThan(LARGE_WIDTH_IN_PIXELS);
 });
 
-test('a line below the photo tells what the mouse does, and no tooltip does @mouse', async ({
-  page,
-}) => {
-  await page.goto(KIT_PATH);
-  const hint = page.locator('[data-part="item-page-contents"] [data-part="gallery-hint"]');
-  await expect(hint.getByText(copy.text.labelPhotoHintMouse)).toBeVisible();
-  await expect(hint.getByText(copy.text.labelPhotoHintClick)).toBeVisible();
-  await expect(hint.getByText(copy.text.labelPhotoHintTouch)).toBeHidden();
-  await expect(photoButton(pageGallery(page))).not.toHaveAttribute('data-tooltip');
-});
-
 test('a line in the enlarged photo tells what the mouse does @mouse', async ({ page }) => {
   for (const path of [`${KIT_PATH}?foto`, '/?onde-usar=medias']) {
     await page.goto(path);
@@ -167,13 +155,6 @@ test('the enlarged photo tells nothing about a mouse to a finger @touch', async 
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText(copy.text.labelPhotoHintMouse)).toBeHidden();
-});
-
-test('a line below the photo tells what a finger does @touch', async ({ page }) => {
-  await page.goto(KIT_PATH);
-  const hint = page.locator('[data-part="item-page-contents"] [data-part="gallery-hint"]');
-  await expect(hint.getByText(copy.text.labelPhotoHintTouch)).toBeVisible();
-  await expect(hint.getByText(copy.text.labelPhotoHintClick)).toBeHidden();
 });
 
 function blankPhotoOf(gallery: Locator): Locator {

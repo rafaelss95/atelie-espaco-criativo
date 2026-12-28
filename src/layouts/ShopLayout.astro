@@ -36,13 +36,7 @@ const shareImage = shareImageUrl(process.env.WORKERS_CI_BRANCH);
 const hasCookieBanner = needsCookieBanner(describedMetrics(process.env));
 ---
 <!doctype html>
-<html
-  class="before-script"
-  data-enlarge="note-same"
-  data-pinch
-  lang="pt-BR"
-  transition:persist
->
+<html class="before-script" lang="pt-BR" transition:persist>
   <head>
     <ClientRouter />
     <meta charset="utf-8" />

@@ -77,7 +77,7 @@ for (const { items, viewport } of [
   { items: ['adesivo-de-vinil', 'chaveiro'], viewport: laptopViewport },
   { items: ['adesivo-de-vinil', ...slugs], viewport: desktopViewport },
 ]) {
-  test(`the thumbnails at the foot of the card are as tall as the order button, below one line at ${String(viewport.width)} pixels @no-tablet`, async ({
+  test(`the thumbnails at the foot of the card are as tall as the total and the order button at ${String(viewport.width)} pixels @no-tablet`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -89,9 +89,9 @@ for (const { items, viewport } of [
       const thumbnail = await boxOf(page.locator(THUMBNAILS).getByRole('button').first());
       const total = await boxOf(page.locator(TOTAL));
       expect(photo.y + photo.height, slug).toBeCloseTo(total.y, 1);
-      expect(row.y, slug).toBeCloseTo(order.y, 1);
-      expect(row.height, slug).toBeCloseTo(order.height, 1);
-      expect(centerOf(thumbnail).top, slug).toBeCloseTo(centerOf(order).top, 1);
+      expect(row.y, slug).toBeCloseTo(total.y, 1);
+      expect(row.y + row.height, slug).toBeCloseTo(order.y + order.height, 1);
+      expect(centerOf(thumbnail).top, slug).toBeCloseTo(centerOf(row).top, 1);
     }
   });
 }
