@@ -16,7 +16,7 @@ export const shop = {
     openingTime: { hour: 9, minute: 0 },
     workdays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
   },
-  createdAt: '2022-01-01',
+  createdAt: '2022-03-22',
   deliveryArea: 'Aracaju e regiões próximas',
   email: 'contato@atelieespacocriativo.com.br',
   instagram: 'atelieespacocriativo__',
