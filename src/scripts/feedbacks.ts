@@ -3,6 +3,7 @@ import type { FeedbackRecord } from '#source/feedback-repository';
 import { cloneTemplate, findPart } from '#scripts/elements';
 import { startMarquee } from '#scripts/marquee';
 import { feedbackDetails, feedbackPlace, feedbackRatingAriaLabel } from '#source/copy';
+import { withCustomers } from '#source/feedback-customers';
 import { getFeedbacks, MAXIMUM_RATING } from '#source/feedback-repository';
 
 export async function hydrateFeedbacks(page: Page): Promise<void> {
@@ -11,7 +12,7 @@ export async function hydrateFeedbacks(page: Page): Promise<void> {
   if (carousel == null || track == null) {
     return;
   }
-  const cards = cardsOf(await getFeedbacks());
+  const cards = cardsOf(withCustomers(await getFeedbacks()));
   if (cards.length === 0) {
     carousel.closest('section')?.remove();
     return;
