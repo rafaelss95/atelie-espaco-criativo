@@ -32,6 +32,8 @@ The button that orders in the top of the home page, in its last card, and below 
 
 Every link to WhatsApp opens with a message already written, so the shop knows why the visitor came. The text is a required part of `whatsappMeHref`. A link outside an order takes it from `whatsappSiteHref`, and `WhatsappReason` holds the reasons.
 
+The Instagram profile shows `/orcamento`, a short address that opens WhatsApp with a request for a quote. The Worker answers it with a temporary redirect, so the message can change and the link of the profile stays the same.
+
 ## Prices
 
 The strike of a former price runs behind its digits, in a color that keeps them readable in both themes.

@@ -1,5 +1,9 @@
-import { WhatsappReason, whatsappSiteMessage } from '#source/copy';
+import { whatsappMessage, WhatsappOrigin, WhatsappReason } from '#source/copy';
 import { shop } from '#source/shop';
+
+export function whatsappInstagramHref(): string {
+  return whatsappMeHref(whatsappMessage(WhatsappReason.QUOTE, WhatsappOrigin.INSTAGRAM));
+}
 
 export function whatsappMeHref(text: string): string {
   const url = new URL(shop.whatsapp, 'https://wa.me');
@@ -8,5 +12,5 @@ export function whatsappMeHref(text: string): string {
 }
 
 export function whatsappSiteHref(reason = WhatsappReason.ORDER): string {
-  return whatsappMeHref(whatsappSiteMessage(reason));
+  return whatsappMeHref(whatsappMessage(reason));
 }
