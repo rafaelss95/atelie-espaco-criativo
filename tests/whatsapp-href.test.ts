@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { WhatsappReason } from '#source/copy';
 import { shop } from '#source/shop';
-import { whatsappMeHref, whatsappSiteHref } from '#source/whatsapp-href';
+import { whatsappInstagramHref, whatsappMeHref, whatsappSiteHref } from '#source/whatsapp-href';
 
 test('builds WhatsApp links from the shop number', () => {
   expect(whatsappSiteHref()).toContain(`https://wa.me/${shop.whatsapp}?text=`);
@@ -16,6 +16,12 @@ test('a WhatsApp link of the site asks for an order until it gets another reason
 test('a WhatsApp link of the site can bring a question', () => {
   expect(messageOf(whatsappSiteHref(WhatsappReason.QUESTION))).toBe(
     'Olá, Ateliê Espaço Criativo! Vim pelo site e tenho uma dúvida.',
+  );
+});
+
+test('the WhatsApp link of the Instagram profile asks for a quote', () => {
+  expect(messageOf(whatsappInstagramHref())).toBe(
+    'Olá, Ateliê Espaço Criativo! Vim pelo Instagram e quero fazer um orçamento.',
   );
 });
 
