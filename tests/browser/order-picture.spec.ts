@@ -6,7 +6,7 @@ import {
   letteredPictureOf,
 } from '#tests/browser/helpers/lettered-picture';
 import { withoutMotion } from '#tests/browser/helpers/motion';
-import { fillOrder } from '#tests/browser/helpers/order-fields';
+import { fillOrder, shortOrder } from '#tests/browser/helpers/order-fields';
 import { desktopViewport, phoneViewport } from '#tests/browser/helpers/viewports';
 
 const GIFT = '[data-part="included-keychain"]';
@@ -14,7 +14,6 @@ const KIT_PATH = '/catalogo/kit-completo';
 const LABEL_FONT = 'Chewy';
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
 const STUDENT_CHECKBOX = '[data-part="student-checkbox"]';
-const order = { name: 'Ana', schoolClass: '2º B' };
 const wordParts = ['item-use-name', 'lettering-line', 'sticker-name'];
 
 test.use(withoutMotion);
@@ -25,9 +24,9 @@ for (const viewport of [desktopViewport, phoneViewport]) {
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(KIT_PATH);
-    await fillOrder(page, order);
+    await fillOrder(page, shortOrder);
     for (const gift of await shownParts(page, GIFT)) {
-      await expectLetteredPicture(gift, order);
+      await expectLetteredPicture(gift, shortOrder);
       await expectLettersInPlace(gift);
     }
   });
@@ -38,7 +37,7 @@ for (const path of [KIT_PATH, STICKER_PATH]) {
     page,
   }) => {
     await page.goto(path);
-    await fillOrder(page, order);
+    await fillOrder(page, shortOrder);
     const labels = page.locator(STUDENT_CHECKBOX);
     await expect(labels.getByRole('img')).toBeVisible();
     await expect(letteredPictureOf(labels)).toHaveCount(0);
@@ -48,7 +47,7 @@ for (const path of [KIT_PATH, STICKER_PATH]) {
 for (const path of [KIT_PATH, STICKER_PATH]) {
   test(`every label of ${path} has the same letters @no-tablet`, async ({ page }) => {
     await page.goto(path);
-    await fillOrder(page, order);
+    await fillOrder(page, shortOrder);
     const words = page.locator(wordParts.map((part) => `[data-part="${part}"]`).join(', '));
     const families = await words.evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).fontFamily),

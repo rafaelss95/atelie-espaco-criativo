@@ -7,9 +7,9 @@
             "anchor": "start",
             "fill": "#be0e3a",
             "left": 0,
-            "middle": -15.37,
+            "middle": -21,
             "room": 190,
-            "size": 41.88,
+            "size": 38,
             "stroke": "#be0e3a",
             "strokeWidth": 0.028
           }
@@ -19,9 +19,9 @@
             "anchor": "start",
             "fill": "#be0e3a",
             "left": 0,
-            "middle": -28.66,
+            "middle": -33,
             "room": 190,
-            "size": 31.77,
+            "size": 27.96,
             "stroke": "#be0e3a",
             "strokeWidth": 0.028
           },
@@ -29,9 +29,9 @@
             "anchor": "start",
             "fill": "#be0e3a",
             "left": 6,
-            "middle": -3.66,
+            "middle": -11,
             "room": 184,
-            "size": 31.77,
+            "size": 27.96,
             "stroke": "#be0e3a",
             "strokeWidth": 0.028
           }
@@ -44,14 +44,10 @@
       "layouts": [],
       "name": "princessClass",
       "schoolClass": [
-        {
-          "anchor": "start",
-          "fill": "#be0e3a",
-          "left": 0,
-          "middle": -9.25,
-          "room": 105,
-          "size": 27.93
-        }
+        { "anchor": "start", "fill": "#be0e3a", "left": 0, "middle": -15, "room": 105, "size": 23 }
+      ],
+      "schoolLayouts": [
+        [{ "anchor": "start", "fill": "#be0e3a", "left": 0, "middle": 7, "room": 118, "size": 16 }]
       ]
     },
     {
@@ -62,9 +58,9 @@
             "fill": "#fcfcff",
             "isUppercase": true,
             "left": 0,
-            "middle": -9.5,
+            "middle": -24,
             "room": 128,
-            "size": 25.89,
+            "size": 25,
             "stroke": "#0a1e5f",
             "strokeWidth": 0.07
           }
@@ -75,9 +71,9 @@
             "fill": "#fcfcff",
             "isUppercase": true,
             "left": 0,
-            "middle": -9.5,
+            "middle": -32.92,
             "room": 128,
-            "size": 25.89,
+            "size": 22.27,
             "stroke": "#0a1e5f",
             "strokeWidth": 0.07
           },
@@ -86,9 +82,9 @@
             "fill": "#fcfcff",
             "isUppercase": true,
             "left": 12,
-            "middle": 11.25,
+            "middle": -15.08,
             "room": 118,
-            "size": 12.94
+            "size": 11.13
           }
         ]
       ],
@@ -103,6 +99,19 @@
           "room": 84,
           "size": 17.03
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "start",
+            "fill": "#fcfcff",
+            "isUppercase": true,
+            "left": 4,
+            "middle": 4,
+            "room": 112,
+            "size": 14.5
+          }
+        ]
       ]
     },
     {
@@ -152,9 +161,9 @@
             "anchor": "middle",
             "fill": "#fcfcff",
             "left": 86,
-            "middle": -10,
+            "middle": -18,
             "room": 172,
-            "size": 27.25
+            "size": 26
           }
         ],
         [
@@ -162,17 +171,17 @@
             "anchor": "middle",
             "fill": "#fcfcff",
             "left": 86,
-            "middle": -15.2,
+            "middle": -25.28,
             "room": 172,
-            "size": 18.53
+            "size": 16.68
           },
           {
             "anchor": "middle",
             "fill": "#fcfcff",
             "left": 86,
-            "middle": 3.2,
+            "middle": -8.72,
             "room": 172,
-            "size": 18.53
+            "size": 16.68
           }
         ]
       ],
@@ -187,10 +196,22 @@
           "anchor": "middle",
           "fill": "#fcfcff",
           "left": 59,
-          "middle": -13.02,
+          "middle": -24,
           "room": 103.2,
-          "size": 30.03
+          "size": 22
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#fcfcff",
+            "left": 60,
+            "middle": -2,
+            "room": 112,
+            "size": 16
+          }
+        ]
       ]
     },
     {
@@ -200,9 +221,9 @@
             "anchor": "middle",
             "fill": "#fcfcff",
             "left": 43,
-            "middle": -4.5,
+            "middle": -6.5,
             "room": 86,
-            "size": 12.26
+            "size": 11.5
           }
         ],
         [
@@ -210,17 +231,17 @@
             "anchor": "middle",
             "fill": "#fcfcff",
             "left": 43,
-            "middle": -6.84,
+            "middle": -9.28,
             "room": 86,
-            "size": 8.34
+            "size": 7.09
           },
           {
             "anchor": "middle",
             "fill": "#fcfcff",
             "left": 43,
-            "middle": 0.18,
+            "middle": -3.32,
             "room": 86,
-            "size": 8.34
+            "size": 7.09
           }
         ]
       ],
@@ -235,10 +256,22 @@
           "anchor": "middle",
           "fill": "#fcfcff",
           "left": 25,
-          "middle": -5.16,
+          "middle": -11,
           "room": 44.72,
-          "size": 12.43
+          "size": 9
         }
+      ],
+      "schoolLayouts": [
+        [
+          {
+            "anchor": "middle",
+            "fill": "#fcfcff",
+            "left": 30,
+            "middle": -2.6,
+            "room": 60,
+            "size": 6.6
+          }
+        ]
       ]
     },
     {
@@ -302,7 +335,11 @@
       ]
     }
   ],
-  "example": { "name": "Matheus Oliveira", "schoolClass": "3ª \"B\"" },
+  "example": {
+    "name": "Matheus Oliveira",
+    "school": "Colégio Santa Teresa",
+    "schoolClass": "3ª \"B\""
+  },
   "page": { "height": 1312, "width": 1199 },
   "sheets": [
     {

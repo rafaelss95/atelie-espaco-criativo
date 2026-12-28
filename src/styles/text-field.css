@@ -10,7 +10,7 @@
   border-radius: var(--radius-14);
   color: var(--color-control-text);
   font-size: var(--font-size-16);
-  padding: var(--space-16) var(--space-14) var(--space-10);
+  padding: var(--field-room-above, var(--space-16)) var(--space-14) var(--space-10);
   transition: border-color var(--duration-150) ease;
   width: 100%;
 }
@@ -49,7 +49,13 @@
 }
 
 .text-field input {
-  min-height: 3.25rem;
+  @media (--screen-from-60) {
+    min-height: 3rem;
+  }
+
+  @media (--screen-up-to-60) {
+    min-height: 3.25rem;
+  }
 }
 
 .text-field span {
@@ -84,4 +90,8 @@
 
 .text-field:not(:has(textarea)) {
   --float-label-top: 50%;
+
+  @media (--screen-from-60) {
+    --field-room-above: var(--space-14);
+  }
 }

@@ -13,20 +13,8 @@ export function fontOf(name: Element): string {
   return `${fontWeight} ${String(MEASURED_SIZE_IN_PIXELS)}px ${fontFamily}`;
 }
 
-export function labelText({
-  emptyClass = '',
-  emptyName = '',
-  exampleClass = '',
-  exampleName = '',
-}: DOMStringMap): LabelText {
-  if (!hasOrderWords()) {
-    return { name: exampleName, schoolClass: exampleClass };
-  }
-  const { name, schoolClass } = orderWords();
-  return {
-    name: name.length > 0 ? name : emptyName,
-    schoolClass: schoolClass.length > 0 ? schoolClass : emptyClass,
-  };
+export function labelText(dataset: DOMStringMap): LabelText {
+  return hasOrderWords() ? orderText(dataset) : exampleText(dataset);
 }
 
 export function widthMeter(name: Element): WidthOf {
@@ -62,6 +50,14 @@ export async function writeWithFont(name: Element | null, write: () => void): Pr
   }
 }
 
+function exampleText({
+  exampleClass = '',
+  exampleName = '',
+  exampleSchool = '',
+}: DOMStringMap): LabelText {
+  return { name: exampleName, school: exampleSchool, schoolClass: exampleClass };
+}
+
 function lineElements(
   { baseline, ink, left, size, text }: LabelLine,
   shade?: LabelShade,
@@ -85,4 +81,13 @@ function lineElements(
   line.setAttribute('stroke', strokePaint.color);
   line.setAttribute('stroke-width', `${String(strokeWidth)}em`);
   return [fillPaint.gradients, strokePaint.gradients, line].flat();
+}
+
+function orderText({ emptyClass = '', emptyName = '', emptySchool = '' }: DOMStringMap): LabelText {
+  const { name, school, schoolClass } = orderWords();
+  return {
+    name: name.length > 0 ? name : emptyName,
+    school: school.length > 0 ? school : emptySchool,
+    schoolClass: schoolClass.length > 0 ? schoolClass : emptyClass,
+  };
 }

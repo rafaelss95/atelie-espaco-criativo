@@ -61,9 +61,9 @@ class LetteredPicture {
       this.#loadPicture();
       this.#loadFont().catch(reportError);
     }
-    const { name, schoolClass } = labelText(this.#element.dataset);
-    for (const { isName, layouts } of this.#fields) {
-      writeLayouts(layouts, isName ? name : schoolClass);
+    const words = new Map(Object.entries(labelText(this.#element.dataset)));
+    for (const { layouts, word } of this.#fields) {
+      writeLayouts(layouts, words.get(word) ?? '');
     }
     this.#show();
   }
@@ -98,7 +98,7 @@ function letteringField(field: SVGGElement): LetteringField {
       spot: letteringSpot(element),
     })),
   );
-  return { isName: field.dataset.field === 'name', layouts };
+  return { layouts, word: field.dataset.field ?? '' };
 }
 
 function letteringSpot(line: SVGTextElement): LetteringSpot {
@@ -141,6 +141,6 @@ function writeLine(element: SVGTextElement, { baseline, size, text }: WrittenLin
   (curve ?? element).textContent = printedText(element, text);
 }
 
-type LetteringField = { isName: boolean; layouts: ReadonlyArray<ReadonlyArray<LetteringLabel>> };
+type LetteringField = { layouts: ReadonlyArray<ReadonlyArray<LetteringLabel>>; word: string };
 
 type LetteringLabel = { element: SVGTextElement; spot: LetteringSpot };

@@ -19,7 +19,12 @@ import {
 } from '#tests/browser/helpers/item-gallery';
 import { lineCounts } from '#tests/browser/helpers/lines';
 import { settlePage } from '#tests/browser/helpers/motion';
-import { crowdedOrder, fillOrder } from '#tests/browser/helpers/order-fields';
+import {
+  crowdedOrder,
+  emptyOrder,
+  fillOrder,
+  shortOrder,
+} from '#tests/browser/helpers/order-fields';
 import { expectNoteInCorner } from '#tests/browser/helpers/picture-note';
 import {
   desktopViewport,
@@ -34,9 +39,9 @@ const MOST_TITLE_LINES = 2;
 const TARGET_SIZE_IN_PIXELS = 44;
 const labels = await activeSchoolLabels();
 const orders = [
-  { name: '', schoolClass: '', theme: '' },
-  { name: 'Ana', schoolClass: '2º B', theme: 'Sereia' },
-  { name: 'Ana', schoolClass: '2º B', theme: 'Patrulha Canina' },
+  { ...emptyOrder, theme: '' },
+  { ...shortOrder, theme: 'Sereia' },
+  { ...shortOrder, theme: 'Patrulha Canina' },
   crowdedOrder,
 ];
 

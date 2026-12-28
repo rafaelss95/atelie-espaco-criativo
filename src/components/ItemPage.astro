@@ -153,9 +153,7 @@ const totals = await totalsWithStudent(label);
     }
 
     @media (--screen-60-to-80) {
-      grid-template-columns:
-        var(--item-contents-width, minmax(0, 2fr))
-        var(--item-order-width, minmax(0, 3fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @media (--screen-up-to-60) {
@@ -180,13 +178,6 @@ const totals = await totalsWithStudent(label);
     @media (--screen-60-to-80) {
       flex: 1;
       min-height: 20rem;
-    }
-  }
-
-  .item-page-layout[data-split] {
-    @media (--screen-60-to-80) {
-      --item-contents-width: minmax(0, 1fr);
-      --item-order-width: minmax(0, 1fr);
     }
   }
 

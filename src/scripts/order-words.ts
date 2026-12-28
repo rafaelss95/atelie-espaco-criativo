@@ -6,7 +6,6 @@ import { properName, schoolClassName } from '#source/order-words';
 const CLASS_FIELD = 'person-class';
 const NAME_FIELD = 'person-name';
 const SCHOOL_FIELD = 'person-school';
-const labelFields = new Set([CLASS_FIELD, NAME_FIELD]);
 const tidyByField = new Map([
   [CLASS_FIELD, schoolClassName],
   [NAME_FIELD, properName],
@@ -18,16 +17,13 @@ export function hasOrderWords(): boolean {
 }
 
 export function isWrittenOnLabels(field: EventTarget | null): boolean {
-  return field instanceof HTMLInputElement && labelFields.has(field.name);
-}
-
-export function orderSchool(): string {
-  return properName(fieldValue(document, `[name=${SCHOOL_FIELD}]`));
+  return field instanceof HTMLInputElement && tidyByField.has(field.name);
 }
 
 export function orderWords(): LabelText {
   return {
     name: properName(fieldValue(document, `[name=${NAME_FIELD}]`)),
+    school: properName(fieldValue(document, `[name=${SCHOOL_FIELD}]`)),
     schoolClass: schoolClassName(fieldValue(document, `[name=${CLASS_FIELD}]`)),
   };
 }

@@ -9,11 +9,10 @@ import {
   shownSlide,
   visitPhotos,
 } from '#tests/browser/helpers/item-gallery';
-import { fillOrder } from '#tests/browser/helpers/order-fields';
+import { fillOrder, shortOrder } from '#tests/browser/helpers/order-fields';
 import { desktopViewport, phoneViewport, sizeName } from '#tests/browser/helpers/viewports';
 
 const ADDRESS_PATTERN = /^url\("(?<address>.+)"\)$/u;
-const order = { name: 'Ana', schoolClass: '2º B' };
 const singleLabelPaths = ['/catalogo/adesivo-de-vinil', '/catalogo/chaveiro'];
 
 for (const viewport of [desktopViewport, phoneViewport]) {
@@ -33,7 +32,7 @@ for (const viewport of [desktopViewport, phoneViewport]) {
       page,
     }) => {
       const gallery = await openGalleryWithoutMotion(page, path, viewport);
-      await fillOrder(page, order);
+      await fillOrder(page, shortOrder);
       await expectMarkAboveName(gallery);
       await expectMarkAboveName(await openPhoto(page));
     });

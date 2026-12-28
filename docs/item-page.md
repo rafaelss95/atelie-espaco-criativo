@@ -26,11 +26,11 @@ On a wide screen the words of the delivery stand beside the name of the total. O
 
 ## Fields and choices
 
-The fields ask for the name, the school, the class, and the theme, in this order, and every one of them can stay empty. An empty field adds no line to the message.
+The fields ask for the name, the school, the class, and the theme, in this order, and every one of them can stay empty. An empty field adds no line to the message. From a small laptop up, the school and the class share a line. The gap between two lines of fields leaves room for the title of a field, which stands on its border while the field has text.
 
-The name and the class of an order start with capital letters on the labels and in the message, whatever the visitor types. The school does the same in the message, which is the only place that takes it. `source/order-words.ts` holds the rules. A capital letter that the visitor typed never becomes small, and a class that could be read in two ways stays as typed. The field itself changes only when the visitor leaves it, so the cursor never jumps.
+The name, the school, and the class of an order start with capital letters on the labels and in the message, whatever the visitor types. `source/order-words.ts` holds the rules. A capital letter that the visitor typed never becomes small, and a class that could be read in two ways stays as typed. The field itself changes only when the visitor leaves it, so the cursor never jumps.
 
-On a wide screen the card of each amount of stickers shows as many stickers. They follow the name and the class while the visitor types, with the example words of the item until then. A narrower screen does not bring the drawing.
+On a wide screen the card of each amount of stickers shows as many stickers. They follow the name, the class, and the school while the visitor types, with the example words of the item until then. A narrower screen does not bring the drawing.
 
 ## Order bar
 

@@ -113,8 +113,10 @@ export const copy = {
     labelPhotoHintClick: 'Clique para ampliar.',
     labelPhotoHintMouse: 'Passe o mouse e veja de pertinho.',
     labelPhotoHintTouch: 'Toque na foto e veja de pertinho.',
-    labelPhotoNamesAbove: 'O nome e a turma aparecem nas fotos acima, de forma ilustrativa.',
-    labelPhotoNamesBeside: 'O nome e a turma aparecem nas fotos ao lado, de forma ilustrativa.',
+    labelPhotoNamesAbove:
+      'O nome, a escola e a turma aparecem nas fotos acima, de forma ilustrativa.',
+    labelPhotoNamesBeside:
+      'O nome, a escola e a turma aparecem nas fotos ao lado, de forma ilustrativa.',
     labelPhotoNext: 'Próxima foto',
     labelPhotoNextTooltip: 'Próxima',
     labelPhotoPrevious: 'Foto anterior',
@@ -221,7 +223,7 @@ export const copy = {
     schoolLabelsHeading: 'Etiquetas escolares',
     schoolLabelsNavigationLabel: 'Etiquetas',
     schoolNameLabel: 'Escola',
-    schoolNamePlaceholder: 'Ex.: Colégio Santa Teresa',
+    schoolNamePlaceholder: 'Ex.: Girassol',
     sheetNotice:
       'A quantidade, os tamanhos e a disposição das etiquetas são fixos, e a arte segue o tema escolhido. Confira tudo antes de finalizar.',
     shopTagline: 'Etiquetas escolares personalizadas',
