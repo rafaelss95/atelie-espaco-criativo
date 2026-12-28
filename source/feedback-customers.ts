@@ -1,8 +1,6 @@
 import type { FeedbackRecord } from '#source/feedback-repository';
-import { hasTexts, isPayload } from '#source/api-payload';
-import { isPreviewBuild } from '#source/preview-build';
 
-const feedbacks = [
+const customers = [
   {
     city: 'Porto Alegre',
     countryDivision: 'RS',
@@ -73,41 +71,21 @@ const feedbacks = [
     productName: 'Sacolinhas',
     text: 'Maravilhosa 😍👏🏻❤️ Linda, perfeita! 😻 Belíssimo trabalho 👏🏻😍❤️',
   },
-] as const satisfies ReadonlyArray<PreviewFeedback>;
+] as const satisfies ReadonlyArray<FeedbackCustomer>;
 
-export function parsePreviewFeedbacks(text: string): ReadonlyArray<PreviewFeedback> {
-  const values: unknown = JSON.parse(text);
-  return Array.isArray(values) ? values.filter((value) => isPreviewFeedback(value)) : [];
-}
-
-export function previewFeedbacks(branch: string | undefined): ReadonlyArray<PreviewFeedback> {
-  return isPreviewBuild(branch) ? feedbacks : [];
-}
-
-export function withPreviewFeedbacks(
+export function withCustomers(
   records: ReadonlyArray<FeedbackRecord>,
-  replacements: ReadonlyArray<PreviewFeedback>,
 ): ReadonlyArray<FeedbackRecord> {
-  if (replacements.length === 0) {
-    return records;
-  }
-  return records.slice(0, replacements.length).map((record, position) => {
-    const { city, countryDivision, name, productName, text } = replacements[position] ?? record;
-    const { rating } = record;
-    return { city, countryDivision, name, productName, rating, text };
+  const known = customers.flatMap(({ city, countryDivision, name, productName, text }) => {
+    const record = records.find((candidate) => candidate.text === text);
+    return record == null
+      ? []
+      : [{ city, countryDivision, name, productName, rating: record.rating, text }];
   });
-}
-
-function isPreviewFeedback(value: unknown): value is PreviewFeedback {
-  return (
-    isPayload(value) && hasTexts(value, ['city', 'countryDivision', 'name', 'productName', 'text'])
+  const others = records.filter(({ text }) =>
+    customers.every((customer) => customer.text !== text),
   );
+  return [known, others].flat();
 }
 
-type PreviewFeedback = {
-  city: string;
-  countryDivision: string;
-  name: string;
-  productName: string;
-  text: string;
-};
+type FeedbackCustomer = Omit<FeedbackRecord, 'rating'>;
