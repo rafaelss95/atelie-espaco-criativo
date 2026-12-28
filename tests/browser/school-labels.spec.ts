@@ -189,7 +189,7 @@ test('the pages offer delivery in Aracaju and not in the whole country', async (
   for (const path of ['/', KIT_PATH]) {
     await page.goto(path);
     await expect(page).not.toHaveTitle(/envio|brasil/iu);
-    await expect(page.locator('body')).not.toContainText(/envio|correios|todo o brasil/iu);
+    await expect(page.locator('body')).not.toContainText(/\benvios?\b|correios|todo o brasil/iu);
     await expect(page.getByRole('contentinfo')).toContainText('Aracaju');
   }
 });

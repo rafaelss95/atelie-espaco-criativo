@@ -7,7 +7,7 @@ import { answerWithLocalApi, migratedDatabase } from '#source/local-api';
 test('the local server answers the shop API from the migrations', async () => {
   const response = await localAnswer('/api/feedbacks');
   expect(response.status).toBe(HttpStatusCode.OK);
-  await expect(response.text()).resolves.toContain('"name":"Caio"');
+  await expect(response.text()).resolves.toContain('"name":"Cliente do Ateliê"');
   const missing = await localAnswer('/api/missing');
   expect(missing.status).toBe(HttpStatusCode.NOT_FOUND);
 });

@@ -7,9 +7,15 @@ const CAPITAL_LETTER_EXTRA_ROOM = 0.5;
 const THEME_ROOM_IN_NOTE = 16;
 const CAPITAL_LETTERS = /\p{Lu}/gu;
 
+export enum WhatsappOrigin {
+  INSTAGRAM = 'Instagram',
+  SITE = 'site',
+}
+
 export enum WhatsappReason {
   ORDER = 'quero fazer um pedido',
   QUESTION = 'tenho uma dúvida',
+  QUOTE = 'quero fazer um orçamento',
 }
 
 export const copy = {
@@ -248,8 +254,12 @@ export function currencyAmount(amount: string): string {
   return `R$ ${amount}`;
 }
 
-export function feedbackDetails(product: string, place: string): string {
-  return `${product} • ${place}`;
+export function feedbackDetails(product: string | null, place: string | null): string {
+  return [product, place].filter((detail) => detail != null).join(' • ');
+}
+
+export function feedbackPlace(city: string | null, countryDivision: string | null): string | null {
+  return city == null || countryDivision == null ? null : `${city}/${countryDivision}`;
 }
 
 export function feedbackRatingAriaLabel(rating: number, maximumRating: number): string {
@@ -367,8 +377,8 @@ export function studentPrice(price: string): string {
   return `+ ${price}`;
 }
 
-export function whatsappSiteMessage(reason: WhatsappReason): string {
-  return `Olá, ${shop.name}! Vim pelo site e ${reason}.`;
+export function whatsappMessage(reason: WhatsappReason, origin = WhatsappOrigin.SITE): string {
+  return `Olá, ${shop.name}! Vim pelo ${origin} e ${reason}.`;
 }
 
 function businessDaysText(businessDays: number): string {

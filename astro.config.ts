@@ -8,6 +8,7 @@ const CUSTOM_MEDIA_PATTERN = /@custom-media (?<params>[^;]+);/gu;
 const LOCAL_ADDRESS = 'http://localhost';
 const localAnswers = {
   '/api': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
+  '/orcamento': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
   '/sitemap.xml': { bypass: answerWithLocalApi, target: LOCAL_ADDRESS },
 };
 const SCREENS = readFileSync(new URL('src/styles/screens.css', import.meta.url), 'utf8');

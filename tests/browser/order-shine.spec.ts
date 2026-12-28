@@ -16,9 +16,10 @@ const orders = [
 
 for (const { order, path } of orders) {
   test(`the shine crosses ${order} twice when it reaches the screen @safari`, async ({ page }) => {
-    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await page.addInitScript(watchShines);
+    await page.goto(path);
     const button = await reach(page, order);
-    await expect.poll(() => shinesOf(button)).toStrictEqual([{ layer: '::before', passCount: 2 }]);
+    await expect(button).toHaveAttribute('data-watched-shine', '::before 2');
     await expect.poll(() => shinesOf(button), { timeout: 8000 }).toStrictEqual([]);
   });
 }
@@ -79,6 +80,17 @@ function shinesOf(button: Locator): Promise<Shine[]> {
         : [{ layer, passCount: effect?.getTiming().iterations ?? 0 }];
     }),
   );
+}
+
+function watchShines(): void {
+  document.addEventListener('animationstart', ({ pseudoElement, target }) => {
+    const shine = target instanceof Element ? target.closest('[data-part="shine"]') : null;
+    const button = shine?.parentElement;
+    if (shine != null && button != null) {
+      const passCount = getComputedStyle(shine, pseudoElement).animationIterationCount;
+      button.dataset.watchedShine = `${pseudoElement} ${passCount}`;
+    }
+  });
 }
 
 type Shine = { layer: string; passCount: number };
