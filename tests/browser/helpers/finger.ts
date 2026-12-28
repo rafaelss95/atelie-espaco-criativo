@@ -4,6 +4,7 @@ import { boxOf, centerOf } from '#tests/browser/helpers/boxes';
 const ACROSS = 'x';
 const DOWN = 'y';
 const HALF = 0.5;
+const SLIP_IN_PIXELS = 10;
 const STEPS_PER_SHARE = 5;
 
 enum TouchType {
@@ -44,7 +45,8 @@ export async function spreadFingers(part: Locator, shares: ReadonlyArray<number>
   const { left, top } = centerOf(box);
   const [start = 0, ...ends] = shares;
   let reach = box.width * start * HALF;
-  await touch(session, TouchType.START, [{ left: left - reach, top }]);
+  await touch(session, TouchType.START, [{ left: left - reach - SLIP_IN_PIXELS, top }]);
+  await touch(session, TouchType.MOVE, [{ left: left - reach, top }]);
   await touch(session, TouchType.START, fingersAround({ left, top }, reach));
   for (const end of ends) {
     const step = (box.width * end * HALF - reach) / STEPS_PER_SHARE;

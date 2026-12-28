@@ -16,16 +16,18 @@ export class PhotoPinch {
   #place = wholePlace;
   readonly #restoreButton: HTMLButtonElement | null;
   #slide: HTMLElement | null = null;
+  readonly #surface: HTMLElement | null;
 
   constructor(frame: HTMLElement, letGo: () => void) {
     this.#frame = frame;
     this.#letGo = letGo;
     this.#restoreButton = findPart('gallery-restore', HTMLButtonElement, frame);
+    this.#surface = findPart('gallery-surface', HTMLElement, frame);
   }
 
   start(signal: AbortSignal): void {
     const dialog = this.#frame.closest('dialog');
-    const surface = findPart('gallery-surface', HTMLElement, this.#frame);
+    const surface = this.#surface;
     const measurePage = (): void => {
       const scale = visualViewport?.scale ?? 1;
       this.#frame.toggleAttribute('data-page-grown', scale >= GROWN_SCALE);
@@ -63,6 +65,7 @@ export class PhotoPinch {
     this.#fingers.set(event.pointerId, pointOf(event));
     if (this.#isHeld) {
       event.stopPropagation();
+      this.#surface?.toggleAttribute('data-dragged', true);
       const to = gripOf([...this.#fingers.values()]);
       this.#photo?.toggleAttribute('data-settling', false);
       this.#show(pinchedPlace(this.#place, { from, to }, this.#frame.getBoundingClientRect()));
@@ -78,8 +81,8 @@ export class PhotoPinch {
     if (this.#fingers.size > 1 && !this.#isPinching) {
       this.#isPinching = true;
       this.#letGo();
-      this.#slide = shownSlide(this.#frame);
     }
+    this.#takeSlide();
     if (this.#isHeld) {
       event.stopPropagation();
     }
@@ -89,6 +92,9 @@ export class PhotoPinch {
     this.#fingers.delete(pointerId);
     if (this.#fingers.size > 0) {
       return;
+    }
+    if (this.#isHeld) {
+      this.#surface?.toggleAttribute('data-dragged', false);
     }
     this.#isPinching = false;
     if (this.#place.scale < GROWN_SCALE) {
@@ -111,6 +117,14 @@ export class PhotoPinch {
     photo?.style.setProperty('--pinch-top', `${String(place.top * PERCENT)}%`);
     if (isGrown && this.#slide != null) {
       sharpenPhoto(this.#slide);
+    }
+  }
+
+  #takeSlide(): void {
+    const slide = shownSlide(this.#frame);
+    if (slide !== this.#slide) {
+      this.#restore();
+      this.#slide = slide;
     }
   }
 }

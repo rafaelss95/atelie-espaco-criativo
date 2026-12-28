@@ -84,6 +84,25 @@ test('another photo comes whole while the last one was grown @touch', async ({ p
   await expect.poll(() => scaleOf(gallery)).toBe(1);
 });
 
+test('a photo that a mouse brings for a moment passes under a finger @touch', async ({ page }) => {
+  const gallery = await openGrownPhoto(page);
+  await choicesOf(gallery).last().hover();
+  await expectPhoto(gallery, 'grandes');
+  await dragAcross(frameOf(gallery), passShares);
+  await expectPhoto(gallery, '');
+  await expect(restoreButton(gallery)).toBeHidden();
+});
+
+test('a mark of the desk answers to the first touch after two fingers @touch', async ({ page }) => {
+  await page.goto(`${KIT_PATH}?foto=mesa`);
+  const gallery = dialogGallery(page);
+  await expectPhoto(gallery, 'mesa');
+  await spreadFingers(frameOf(gallery), [NEAR_SHARE, HALF_SHARE]);
+  await expect(restoreButton(gallery)).toBeVisible();
+  await shownSlide(gallery).locator('[data-part="item-use-pin"]').first().tap();
+  await expectPhoto(gallery, 'pequenas');
+});
+
 test('a photo closed while it was grown opens whole again @touch', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = await openPhoto(page);
