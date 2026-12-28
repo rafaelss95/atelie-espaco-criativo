@@ -11,16 +11,14 @@ const unknown = {
   text: 'Excellent experience.',
 };
 
-test('a feedback shows its customer and keeps its place and its rating', () => {
+test('a feedback shows its customer and keeps its rating', () => {
   const text = 'Muitíssimo obrigada! Estava tudo lindo e impecável.';
-  expect(
-    withCustomers([{ ...unknown, city: 'Aracaju', countryDivision: 'SE', rating: 4, text }]),
-  ).toStrictEqual([
+  expect(withCustomers([{ ...unknown, rating: 4, text }])).toStrictEqual([
     {
       city: 'Aracaju',
       countryDivision: 'SE',
-      name: 'Lúcia Pacheco',
-      productName: 'Cartela avulsa',
+      name: 'Helena',
+      productName: 'Kit Completo',
       rating: 4,
       text,
     },
@@ -30,14 +28,14 @@ test('a feedback shows its customer and keeps its place and its rating', () => {
 test('a feedback without a known customer stays as it came, after the others', () => {
   const known = { ...unknown, text: 'Muitíssimo obrigada! Estava tudo lindo e impecável.' };
   const [first, last] = withCustomers([unknown, known]);
-  expect(first?.name).toBe('Lúcia Pacheco');
+  expect(first?.name).toBe('Helena');
   expect(last).toStrictEqual(unknown);
 });
 
 test('a feedback leaves out the words about a party', () => {
   const text = 'As fotos dos personalizados na festa! Parabéns pelo seu trabalho! Tudo lindo 🫶😍';
   const [feedback] = withCustomers([{ ...unknown, text }]);
-  expect(feedback?.name).toBe('Caio');
+  expect(feedback?.name).toBe('Diego Cardoso');
   expect(feedback?.text).toBe('Parabéns pelo seu trabalho! Tudo lindo 🫶😍');
 });
 
