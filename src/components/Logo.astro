@@ -21,12 +21,16 @@ import { copy } from '#source/copy';
   .logo {
     border-radius: var(--radius-18);
     display: block;
-    flex: none;
+    flex: 0 1 auto;
+    min-width: 0;
     transition: opacity var(--duration-200) ease;
   }
 
   .logo-picture {
     display: block;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left;
     width: auto;
 
     @media (--large-screen) {
