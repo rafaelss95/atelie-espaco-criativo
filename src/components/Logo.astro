@@ -1,6 +1,6 @@
 ---
-import { Picture } from 'astro:assets';
-import brandLogo from '#assets/brand-logo.webp';
+import { Image } from 'astro:assets';
+import brandLogo from '#assets/brand-logo.svg';
 import { copy } from '#source/copy';
 ---
 <a
@@ -9,17 +9,12 @@ import { copy } from '#source/copy';
   data-scroll="start"
   href="/"
 >
-  <Picture
+  <Image
     alt=""
     class="logo-picture"
     data-part="logo"
-    fallbackFormat="webp"
-    formats={['avif']}
     loading="eager"
-    quality={60}
-    sizes="6rem"
     src={brandLogo}
-    widths={[120, 240, 320]}
   />
 </a>
 <style>
@@ -32,7 +27,6 @@ import { copy } from '#source/copy';
 
   .logo-picture {
     display: block;
-    filter: var(--brand-logo-outline);
     width: auto;
 
     @media (--large-screen) {
