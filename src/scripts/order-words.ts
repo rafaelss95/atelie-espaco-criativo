@@ -1,13 +1,16 @@
 import type { Page } from '#scripts/state';
 import type { LabelText } from '#source/label-name-lines';
 import { fieldValue, findPart } from '#scripts/elements';
-import { childName, schoolClassName } from '#source/order-words';
+import { properName, schoolClassName } from '#source/order-words';
 
 const CLASS_FIELD = 'person-class';
 const NAME_FIELD = 'person-name';
+const SCHOOL_FIELD = 'person-school';
+const labelFields = new Set([CLASS_FIELD, NAME_FIELD]);
 const tidyByField = new Map([
   [CLASS_FIELD, schoolClassName],
-  [NAME_FIELD, childName],
+  [NAME_FIELD, properName],
+  [SCHOOL_FIELD, properName],
 ]);
 
 export function hasOrderWords(): boolean {
@@ -15,12 +18,16 @@ export function hasOrderWords(): boolean {
 }
 
 export function isWrittenOnLabels(field: EventTarget | null): boolean {
-  return field instanceof HTMLInputElement && tidyByField.has(field.name);
+  return field instanceof HTMLInputElement && labelFields.has(field.name);
+}
+
+export function orderSchool(): string {
+  return properName(fieldValue(document, `[name=${SCHOOL_FIELD}]`));
 }
 
 export function orderWords(): LabelText {
   return {
-    name: childName(fieldValue(document, `[name=${NAME_FIELD}]`)),
+    name: properName(fieldValue(document, `[name=${NAME_FIELD}]`)),
     schoolClass: schoolClassName(fieldValue(document, `[name=${CLASS_FIELD}]`)),
   };
 }

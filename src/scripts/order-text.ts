@@ -1,6 +1,6 @@
 import type { Page } from '#scripts/state';
 import { fieldValue, findPart, WHATSAPP_LINK_SELECTOR } from '#scripts/elements';
-import { orderWords } from '#scripts/order-words';
+import { orderSchool, orderWords } from '#scripts/order-words';
 import {
   labelOrderGreeting,
   labelOrderLink,
@@ -12,6 +12,7 @@ import {
   schoolLabelMaterial,
   schoolLabelPrice,
   schoolLabelQuantity,
+  schoolLabelSchool,
   schoolLabelTheme,
 } from '#source/copy';
 import { pageHref } from '#source/dialog-address';
@@ -41,6 +42,7 @@ function labelOrderHref(detail: HTMLElement): string {
   const total = findPart('chosen-total', HTMLElement, detail)?.textContent.trim() ?? '';
   const details: [(value: string) => string, string][] = [
     [labelOrderName, name],
+    [schoolLabelSchool, orderSchool()],
     [schoolLabelClass, schoolClass],
     [schoolLabelTheme, fieldValue(form, '[name=label-theme]')],
     [schoolLabelMaterial, fieldValue(form, '[name=label-material]:checked')],

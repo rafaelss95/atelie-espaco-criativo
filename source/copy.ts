@@ -74,7 +74,7 @@ export const copy = {
     faqNamesPerKitQuestion: 'Posso pôr dois nomes no mesmo kit?',
     faqNavigationLabel: 'Dúvidas',
     faqOrderAnswer:
-      'Escolha o kit ou a cartela avulsa, preencha o nome, a turma e o tema da criança e toque em Fazer pedido. O WhatsApp abre com a mensagem pronta, com os dados e o preço.',
+      'Escolha o kit ou a cartela avulsa, preencha o nome, a escola, a turma e o tema da criança e toque em Fazer pedido. O WhatsApp abre com a mensagem pronta, com os dados e o preço.',
     faqOrderQuestion: 'Como faço o pedido?',
     faqPaymentAnswer:
       'Aceitamos Pix e cartão. No cartão, são somadas as taxas da maquininha. O pagamento é do valor total das etiquetas, combinado pelo WhatsApp, e o pedido só fica confirmado quando você envia o comprovante.',
@@ -187,7 +187,7 @@ export const copy = {
     privacyIntro: `Esta página explica quais dados o site do ${shop.name} usa e por quê. O site não tem cadastro, e o formulário do pedido monta a mensagem do WhatsApp.`,
     privacyLinkLabel: 'Privacidade',
     privacyOrderText:
-      'O nome, a turma, o tema e as observações da criança vão só na mensagem do WhatsApp, e é você quem envia. O site não guarda esses dados. O ateliê usa a mensagem para fazer a arte e combinar o pagamento e a entrega. Para recusar, não envie o pedido.',
+      'O nome, a escola, a turma, o tema e as observações da criança vão só na mensagem do WhatsApp, e é você quem envia. O site não guarda esses dados. O ateliê usa a mensagem para fazer a arte e combinar o pagamento e a entrega. Para recusar, não envie o pedido.',
     privacyOrderTitle: 'Pedido pelo WhatsApp',
     privacyRecorderText:
       'Registra as páginas, os cliques, a rolagem, o tamanho da tela e o que você escolhe no pedido, como material e quantidade, para entendermos o que as pessoas preferem e onde se confundem. O que você escreve no pedido não aparece na gravação. Para recusar, clique em Recusar no aviso de cookies.',
@@ -220,6 +220,8 @@ export const copy = {
     schoolLabelsChip: 'Volta às aulas',
     schoolLabelsHeading: 'Etiquetas escolares',
     schoolLabelsNavigationLabel: 'Etiquetas',
+    schoolNameLabel: 'Escola',
+    schoolNamePlaceholder: 'Ex.: Colégio Santa Teresa',
     sheetNotice:
       'A quantidade, os tamanhos e a disposição das etiquetas são fixos, e a arte segue o tema escolhido. Confira tudo antes de finalizar.',
     shopTagline: 'Etiquetas escolares personalizadas',
@@ -333,6 +335,10 @@ export function schoolLabelPrice(value: string): string {
 
 export function schoolLabelQuantity(value: string): string {
   return `Quantidade: ${value}`;
+}
+
+export function schoolLabelSchool(value: string): string {
+  return `Escola: ${value}`;
 }
 
 export function schoolLabelSizedUnits(units: string, mark: string): string {

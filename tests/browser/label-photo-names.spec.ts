@@ -250,6 +250,17 @@ for (const { hidden, shown, viewport } of [
   });
 }
 
+test('the school of the order stays out of every photo', async ({ page }) => {
+  await page.goto('/catalogo/cartela-avulsa-mista');
+  const names = page.locator('[data-part="item-use-name"]');
+  const words = await names.allTextContents();
+  await page.locator('[name="person-school"]').fill('Colégio Sol');
+  await page.locator('[name="person-class"]').focus();
+  await expect(letteredPictureOf(pageGallery(page))).not.toHaveAttribute('data-shown');
+  expect(await names.allTextContents()).toStrictEqual(words);
+  await expect(pageGallery(page)).not.toContainText('Colégio Sol');
+});
+
 test('a name with marks of a page stays a text in the photos', async ({ page }) => {
   await page.goto(KIT_PATH);
   await fillOrder(page, { name: '<b>Ana</b>', schoolClass: '' });

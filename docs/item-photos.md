@@ -44,7 +44,7 @@ While the order has no words, every photo and every drawn sticker of an item sho
 
 The school is a line of the label, with the font, the color, and the edge of the class, and no photo of a use brings it drawn. Around a pencil and a bottle the light fades, and `source/label-shades.ts` fades the words with it. In the dark the shade of the photo lies over the words as well, so they never shine more than the art.
 
-The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are. The schools keep their words, which are invented, and are written again with the rest.
+The first photo of an item has names of its own. As soon as the order has a name or a class, every label in that photo shows the words, on the page and in the dialog. An order with no words brings the names of the photo back. Writing never passes the photo that the visitor sees. The faces of the children stay as they are. The schools keep their words, which are invented, and are written again with the rest. The school of the order stays out of every photo, because most arts have no line for one.
 
 The gift of a kit takes the words in the same way, through `OrderPicture`. The labels of the children keep their own names, on every page.
 

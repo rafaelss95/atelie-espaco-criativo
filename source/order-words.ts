@@ -7,7 +7,7 @@ const SPACE_PATTERN = /\s+/u;
 const UNCLEAR_PATTERN = /^(?:\d+a|e)$/u;
 const nameLinks = new Set(['da', 'das', 'de', 'do', 'dos', 'e']);
 
-export function childName(typed: string): string {
+export function properName(typed: string): string {
   const words = wordsOf(typed);
   return words
     .map((word, index) => {

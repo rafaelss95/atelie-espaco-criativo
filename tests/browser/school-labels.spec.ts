@@ -3,12 +3,14 @@ import { expect, test } from '@playwright/test';
 import {
   copy,
   labelOrderGreeting,
+  labelOrderName,
   productionTimeAnswer,
   productionTimeNote,
   schoolLabelClass,
   schoolLabelMaterial,
   schoolLabelPrice,
   schoolLabelQuantity,
+  schoolLabelSchool,
   schoolLabelTheme,
 } from '#source/copy';
 import { productionTimeRange } from '#source/production-time';
@@ -35,6 +37,8 @@ const EDGE_IN_PIXELS = 2;
 const KIT_NAME = 'Kit Básico';
 const KIT_PATH = '/catalogo/kit-basico';
 const MATERIAL_LINES = 2;
+const PAGE_LINES = 2;
+const SCHOOL_NAME = 'Colégio Nossa Senhora de Lourdes';
 const THEME_NAME = 'Capivara';
 
 test('the top of the home page offers only the order, in the middle', async ({ page }) => {
@@ -365,20 +369,20 @@ test('the quote carries the details of the form', async ({ page }) => {
   await page.goto(KIT_PATH);
   await fillLabel(page);
   const message = await orderMessage(page);
-  for (const line of [
+  expect(message.split('\n').slice(0, -PAGE_LINES)).toStrictEqual([
     labelOrderGreeting(KIT_NAME),
+    labelOrderName(CHILD_NAME),
+    schoolLabelSchool(SCHOOL_NAME),
     schoolLabelClass(CLASS_NAME),
-    schoolLabelPrice('R$ 32,90'),
     schoolLabelTheme(THEME_NAME),
-  ]) {
-    expect(message).toContain(line);
-  }
-  expect(message).toContain(CHILD_NAME);
+    schoolLabelPrice('R$ 32,90'),
+  ]);
 });
 
 async function fillLabel(page: Page): Promise<void> {
   const main = page.getByRole('main');
   await main.getByLabel(copy.text.childNameLabel, { exact: true }).fill(CHILD_NAME);
+  await main.getByLabel(copy.text.schoolNameLabel, { exact: true }).fill(SCHOOL_NAME);
   await main.getByLabel(copy.text.schoolClassLabel, { exact: true }).fill(CLASS_NAME);
   await main.getByLabel(copy.text.schoolLabelThemeLabel, { exact: true }).fill(THEME_NAME);
 }
