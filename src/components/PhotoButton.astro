@@ -1,0 +1,77 @@
+---
+type Props = {
+  ariaDescription?: string;
+  ariaHaspopup?: 'dialog';
+  ariaLabel: string;
+  dataPart: string;
+  tooltip: string;
+};
+
+const { ariaDescription, ariaHaspopup, ariaLabel, dataPart, tooltip } =
+  Astro.props;
+---
+<button
+  aria-description={ariaDescription}
+  aria-haspopup={ariaHaspopup}
+  aria-label={ariaLabel}
+  class="photo-button round-button"
+  data-part={dataPart}
+  data-tooltip={tooltip}
+  type="button"
+>
+  <span class="photo-button-mark">
+    <slot />
+  </span>
+</button>
+<style>
+  .photo-button {
+    -webkit-tap-highlight-color: transparent;
+    bottom: var(--space-4);
+    color: var(--color-accent);
+    height: var(--touch-size);
+    position: absolute;
+    right: var(--space-4);
+    width: var(--touch-size);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--duration-250) ease,
+        visibility var(--duration-250) ease;
+    }
+  }
+
+  .photo-button-mark {
+    --icon-size: 1.125rem;
+    align-items: center;
+    background-color: var(--photo-button-background, var(--color-surface));
+    border-radius: 50%;
+    box-shadow: var(--shadow-paper);
+    display: flex;
+    height: 2.25rem;
+    justify-content: center;
+    opacity: var(--photo-button-mark-opacity, 1);
+    transition:
+      background-color var(--duration-250) ease,
+      opacity var(--duration-250) ease;
+    width: 2.25rem;
+  }
+
+  .photo-button:active {
+    opacity: var(--opacity-pressed);
+  }
+
+  .photo-button:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+
+  .photo-button:hover {
+    @media (hover: hover) {
+      --photo-button-background: var(--color-surface-rose-strong);
+    }
+  }
+
+  .photo-button[data-part='gallery-restore']:not([data-shown]) {
+    --photo-button-mark-opacity: 0;
+    visibility: hidden;
+  }
+</style>

@@ -2,7 +2,6 @@
 import BackLink from '#components/BackLink.astro';
 import IncludedGifts from '#components/IncludedGifts.astro';
 import ItemGallery from '#components/ItemGallery.astro';
-import ItemGalleryHint from '#components/ItemGalleryHint.astro';
 import ItemGalleryThumbnails from '#components/ItemGalleryThumbnails.astro';
 import OrderBar from '#components/OrderBar.astro';
 import ItemForm from '#components/ItemForm.astro';
@@ -47,7 +46,6 @@ const totals = await totalsWithStudent(label);
             place={ItemGalleryPlace.PAGE}
           />
         </div>
-        <ItemGalleryHint place={ItemGalleryPlace.PAGE} />
         <ItemGalleryThumbnails label={label} photos={photos} />
       </div>
       {isKit && (

@@ -1,14 +1,17 @@
 ---
 import ChevronUpIcon from '#components/ChevronUpIcon.astro';
+import ExpandIcon from '#components/ExpandIcon.astro';
 import ItemGalleryPhoto from '#components/ItemGalleryPhoto.astro';
 import PhotoBadge from '#components/PhotoBadge.astro';
 import LabeledNotebookIcon from '#components/LabeledNotebookIcon.astro';
 import ItemUsePhoto from '#components/ItemUsePhoto.astro';
 import LetteredPicture from '#components/LetteredPicture.astro';
 import Watermark from '#components/Watermark.astro';
+import PhotoButton from '#components/PhotoButton.astro';
 import PhotoPlane from '#components/PhotoPlane.astro';
 import PictureLoading from '#components/PictureLoading.astro';
 import PictureNote from '#components/PictureNote.astro';
+import RestoreIcon from '#components/RestoreIcon.astro';
 import type { LabelPhoto } from '#source/label-photos';
 import type { SchoolLabel } from '#source/school-labels';
 import { copy, labelPhotoCount } from '#source/copy';
@@ -141,6 +144,26 @@ const useSizes = isOnPage
     </span>
   )}
   <PictureNote />
+  {isOnPage && label != null && (
+    <PhotoButton
+      ariaDescription={copy.text.enlargePhoto}
+      ariaHaspopup="dialog"
+      ariaLabel={label.name}
+      dataPart="gallery-enlarge"
+      tooltip={copy.text.enlargePhoto}
+    >
+      <ExpandIcon />
+    </PhotoButton>
+  )}
+  {!isOnPage && (
+    <PhotoButton
+      ariaLabel={copy.text.restorePhoto}
+      dataPart="gallery-restore"
+      tooltip={copy.text.restorePhoto}
+    >
+      <RestoreIcon />
+    </PhotoButton>
+  )}
 </div>
 <style>
   .item-gallery {
@@ -157,7 +180,7 @@ const useSizes = isOnPage
     height: var(--touch-size);
     position: absolute;
     top: calc(
-      var(--arrow-place, min(80%, 100% - 3.5rem)) - var(--touch-size) / 2
+      var(--arrow-place, min(80%, 100% - 4.5rem)) - var(--touch-size) / 2
     );
     transition:
       background-color var(--duration-250) ease,
@@ -217,7 +240,6 @@ const useSizes = isOnPage
     align-items: center;
     background-color: var(--color-surface);
     border-radius: var(--radius-12);
-    bottom: var(--space-8);
     color: var(--color-heading);
     display: flex;
     font-size: var(--font-size-14);
@@ -228,6 +250,7 @@ const useSizes = isOnPage
     min-height: 1.875rem;
     padding: var(--space-2) var(--space-10) var(--space-2) var(--space-4);
     position: absolute;
+    top: var(--space-8);
   }
 
   .item-gallery-count {
@@ -247,6 +270,16 @@ const useSizes = isOnPage
     height: 100%;
     pointer-events: none;
     position: relative;
+    scale: var(--pinch-scale, 1);
+    translate: var(--pinch-left, 0) var(--pinch-top, 0);
+  }
+
+  .item-gallery-photo[data-settling] {
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        scale var(--duration-350) ease,
+        translate var(--duration-350) ease;
+    }
   }
 
   .item-gallery-slide {
@@ -282,7 +315,7 @@ const useSizes = isOnPage
 
   .item-gallery-surface {
     height: 100%;
-    touch-action: pan-y pinch-zoom;
+    touch-action: var(--photo-touch, pan-y pinch-zoom);
   }
 
   .item-gallery-surface:not([data-dragged]) .item-gallery-slide:active {
@@ -309,9 +342,17 @@ const useSizes = isOnPage
     }
   }
 
-  .item-gallery[data-place='page'] {
-    @media (hover: none) {
-      --photo-head: 1.875rem;
+  .item-gallery:has(.item-gallery-button:hover) {
+    @media (hover: hover) {
+      --photo-button-background: var(--color-surface-rose);
     }
+  }
+
+  .item-gallery[data-place='dialog']:not([data-page-grown]) {
+    --photo-touch: none;
+  }
+
+  .item-gallery[data-place='page'] {
+    --photo-head: 1.875rem;
   }
 </style>

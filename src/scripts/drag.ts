@@ -1,9 +1,9 @@
-const DRAG_START_IN_PIXELS = 6;
 const SAMPLE_IN_MILLISECONDS = 90;
 const directions = new Map([
   ['ArrowLeft', -1],
   ['ArrowRight', 1],
 ]);
+export const DRAG_START_IN_PIXELS = 6;
 
 function ignoreClickAfterDrag(carousel: HTMLElement, signal: AbortSignal): void {
   carousel.addEventListener(

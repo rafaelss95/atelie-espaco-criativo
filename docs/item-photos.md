@@ -10,7 +10,7 @@ The photos of every item follow one pattern. The text of a photo has a name and 
 
 The text of a photo starts with a ball, and the same ball stands on its things in the photo of the desk, where a touch on it brings its photo. `PhotoBadge` draws the letter of a size or the icon of a thing. The ball covers no label. The whole desk comes first. After it the things follow the alphabet, and the sizes go from the small one to the large one. The desk shows the things in that same order, from left to right and from top to bottom.
 
-Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the look, the place, and the text, so the note sits in the lower right corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.
+Every picture of an item says that it is illustrative, on its card, on its page, and enlarged. The `PictureNote` component holds the look, the place, and the text, so the note sits in the lower left corner of every picture. The sticker and the keychain stay whole in every crop of their photos, above the note.
 
 Every photo of an item carries the name of the shop across its middle, on the page and enlarged, so a picture of the screen takes the shop along. `Watermark` draws it with the letters of the logo, white, see-through, and leaning, so nobody takes it for a part of the label. It grows with the photo under a mouse. The sticker and the keychain have a single label, so there the mark crosses the label above the name of the child. The cards, the thumbnails, the gift, and the extra go without it.
 
@@ -20,9 +20,11 @@ Every photo of a use has wood to spare around its things, because its frame chan
 
 ## Enlarged photo
 
-A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below each photo says so, with other words for a finger on the page, and the photo has no tooltip. A size chosen in the order leaves the photo of the page as it is.
+A touch on a photo of the page opens it larger, in a dialog that passes the same photos. Closing the dialog leaves the page on the last photo seen. A round button in the lower right corner of the photo of the page says so, and opens it as well. Under a mouse the photo grows and follows it, on the page and in the dialog, and a click on the page still opens the dialog. A line right below the enlarged photo tells the mouse about it. A size chosen in the order leaves the photo of the page as it is.
 
 A photo that grows, under a mouse or between two fingers, brings its largest file. Until then the page asks for a smaller one. A photo that comes while two fingers keep the page grown does the same.
+
+In the dialog two fingers make only the photo grow, around the point between them, and one finger moves it up to its edges. A round button comes in the lower right corner while the photo is grown, and it brings the whole photo back. Another photo and a new visit start whole too. The browser gives a page no way to undo its own zoom, so `PhotoPinch` holds this one inside the photo. A page that was grown before the dialog keeps the fingers for the browser, or the visitor could not shrink it again.
 
 The dialog keeps one height with any order and in every photo, and never scrolls. What each photo shows stands in its head, on the right of the title, and below the title where the dialog is narrow. Each name keeps one line, in the same letter in every item. At its foot stand the same thumbnails of the page, and below them the note that the photo is an example.
 
@@ -32,7 +34,9 @@ The dialog of the photos fills a phone held upright, with the photo from side to
 
 The photo follows the finger at once and a new swipe never waits for the last one to end, so the script moves the photos and the browser scrolls none of them.
 
-A corner of the photo on the page tells its number, on every screen. A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the chosen photo comes back when the mouse leaves. Only a click chooses. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
+Each corner of the photo on the page holds one thing, on every screen. The number of the photo stands in the upper right corner, and the name of the desk or of the size in the upper left one.
+
+A mouse that rests on a thumbnail brings its photo, on the page and in the dialog, and the chosen photo comes back when the mouse leaves. Only a click chooses. A thumbnail that scrolls under a still mouse brings nothing. The tooltip of a thumbnail has only the size and its measure, or the name of the thing. Everything in a photo wears a label, or belongs with the thing that wears one.
 
 ## Words of the order
 

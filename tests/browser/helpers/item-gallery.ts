@@ -84,6 +84,7 @@ export async function expectWholeLabels(gallery: Locator): Promise<void> {
     [
       gallery.locator('[data-part="gallery-arrow"]'),
       gallery.locator('[data-part="gallery-count"]'),
+      gallery.locator('[data-part="gallery-enlarge"]'),
       gallery.locator('[data-part="picture-note"]'),
       slide.locator('[data-part="gallery-caption"]'),
       slide.locator('[data-part="item-use-pin"]'),

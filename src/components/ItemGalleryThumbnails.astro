@@ -56,7 +56,9 @@ const { label, photos } = Astro.props;
     display: flex;
     gap: var(--space-8);
     justify-content: center;
-    min-height: var(--thumbnails-height, 3.875rem);
+    min-height: calc(
+      var(--thumbnails-height, 3.875rem) + var(--total-height, 0rem)
+    );
   }
 
   .item-gallery-thumbnails-button {
