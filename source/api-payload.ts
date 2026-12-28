@@ -1,3 +1,7 @@
+export function hasOptionalTexts(payload: Payload, names: ReadonlyArray<string>): boolean {
+  return names.every((name) => payload[name] == null || typeof payload[name] === 'string');
+}
+
 export function hasTexts(payload: Payload, names: ReadonlyArray<string>): boolean {
   return names.every((name) => typeof payload[name] === 'string');
 }

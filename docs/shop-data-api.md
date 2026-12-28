@@ -6,7 +6,9 @@ Cloudflare D1 stores the customer feedback and the school labels.
 
 `GET /api/feedbacks` returns the active feedback cards in display order. The home page asks for them after it loads. The endpoint is read-only.
 
-A preview keeps only the rating of each card, takes the rest from the samples of `source/sample-feedbacks.ts`, and places them in the state of the shop. The build of `main` leaves the samples out. Delete that file when the feedback of the labels is in a migration.
+The texts are what customers wrote, with only the spelling corrected. The city, the product, and the quantity stay empty while the shop does not know them, and the card leaves out what is empty. A customer without a confirmed name is `Cliente do Ateliê`.
+
+The repository is public, so an account, a phone number, or a picture of a customer never enters it.
 
 ## School labels
 
@@ -33,5 +35,7 @@ npx wrangler d1 migrations apply atelie-espaco-criativo --remote
 ```
 
 Apply `0006_delete_party_products.sql` only after the site without the party catalog is live, because the earlier site still reads those products. Export the database first and keep the copy out of the repository.
+
+Apply `0009_replace_feedbacks.sql` only after the site that accepts a feedback without a city is live, because the earlier site hides the whole section when one is empty.
 
 Manage these records with later D1 migrations.

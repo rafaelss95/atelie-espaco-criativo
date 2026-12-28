@@ -2,9 +2,8 @@ import type { Page } from '#scripts/state';
 import type { FeedbackRecord } from '#source/feedback-repository';
 import { cloneTemplate, findPart } from '#scripts/elements';
 import { startMarquee } from '#scripts/marquee';
-import { feedbackDetails, feedbackRatingAriaLabel } from '#source/copy';
+import { feedbackDetails, feedbackPlace, feedbackRatingAriaLabel } from '#source/copy';
 import { getFeedbacks, MAXIMUM_RATING } from '#source/feedback-repository';
-import { parseSamples, withSamples } from '#source/sample-feedbacks';
 
 export async function hydrateFeedbacks(page: Page): Promise<void> {
   const carousel = findPart('feedback-carousel', HTMLElement);
@@ -12,8 +11,7 @@ export async function hydrateFeedbacks(page: Page): Promise<void> {
   if (carousel == null || track == null) {
     return;
   }
-  const samples = parseSamples(carousel.dataset.samples ?? '[]');
-  const cards = cardsOf(withSamples(await getFeedbacks(), samples));
+  const cards = cardsOf(await getFeedbacks());
   if (cards.length === 0) {
     carousel.closest('section')?.remove();
     return;
@@ -36,7 +34,10 @@ function cardsOf(feedbacks: ReadonlyArray<FeedbackRecord>): HTMLElement[] {
       ['feedback-name', feedback.name],
       [
         'feedback-details',
-        feedbackDetails(feedback.productName, `${feedback.city}/${feedback.countryDivision}`),
+        feedbackDetails(
+          feedback.productName,
+          feedbackPlace(feedback.city, feedback.countryDivision),
+        ),
       ],
     ];
     for (const [name, text] of texts) {

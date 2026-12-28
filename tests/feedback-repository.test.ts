@@ -17,6 +17,14 @@ test('loads feedback records from the API', async () => {
       rating: 5,
       text: 'Excellent experience.',
     },
+    {
+      city: null,
+      countryDivision: null,
+      name: 'Customer',
+      productName: null,
+      rating: 5,
+      text: 'Excellent experience.',
+    },
   ];
   const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ feedbacks }));
   vi.stubGlobal('fetch', fetchMock);

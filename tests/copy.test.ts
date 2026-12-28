@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import {
   copy,
   feedbackDetails,
+  feedbackPlace,
   feedbackRatingAriaLabel,
   labelOrderGreeting,
   labelOrderLink,
@@ -42,7 +43,16 @@ test('the home page has the address of the shop', () => {
 
 test('writes the values into the feedbacks', () => {
   expect(feedbackDetails('Kit Ideal', 'Aracaju/SE')).toBe('Kit Ideal • Aracaju/SE');
+  expect(feedbackPlace('Aracaju', 'SE')).toBe('Aracaju/SE');
   expect(feedbackRatingAriaLabel(RATING, SEVERAL)).toBe('4 de 5 estrelas');
+});
+
+test('leaves out of a feedback what the shop does not know', () => {
+  expect(feedbackDetails('Kit Ideal', null)).toBe('Kit Ideal');
+  expect(feedbackDetails(null, 'Aracaju/SE')).toBe('Aracaju/SE');
+  expect(feedbackDetails(null, null)).toBe('');
+  expect(feedbackPlace('Aracaju', null)).toBeNull();
+  expect(feedbackPlace(null, 'SE')).toBeNull();
 });
 
 test('writes the values into the order', () => {
