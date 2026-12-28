@@ -39,6 +39,7 @@ class LetteredPicture {
   readonly #element: HTMLElement;
   #fields: ReadonlyArray<LetteringField> = [];
   readonly #picture: HTMLImageElement | null;
+  readonly #written = new Map<LetteringField, string>();
 
   constructor(element: HTMLElement) {
     this.#element = element;
@@ -62,8 +63,12 @@ class LetteredPicture {
       this.#loadFont().catch(reportError);
     }
     const words = new Map(Object.entries(labelText(this.#element.dataset)));
-    for (const { layouts, word } of this.#fields) {
-      writeLayouts(layouts, words.get(word) ?? '');
+    for (const field of this.#fields) {
+      const text = words.get(field.word) ?? '';
+      if (this.#written.get(field) !== text) {
+        writeLayouts(field.layouts, text);
+        this.#written.set(field, text);
+      }
     }
     this.#show();
   }

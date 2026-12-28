@@ -1,21 +1,30 @@
 import type { Page } from '#scripts/state';
 import { fieldValue, findPart, findParts } from '#scripts/elements';
-import { labelText, writeNames, writeWithFont } from '#scripts/label-names';
+import { LabelNames, writeWithFont } from '#scripts/label-names';
 import { orderWords } from '#scripts/order-words';
 import { labelUsesNote } from '#source/copy';
 
 const REPEATED_SPACE_PATTERN = /\s+/gu;
 
 export function startLabelPhotoNames({ signal }: Page): void {
-  const galleries = findParts('item-gallery', HTMLElement);
+  const galleries = findParts('item-gallery', HTMLElement).map((gallery) => ({
+    gallery,
+    names: new LabelNames('item-use-name', gallery),
+  }));
   const write = (): void => {
-    for (const gallery of galleries) {
-      writeNames(findParts('item-use-name', SVGGElement, gallery), labelText(gallery.dataset));
+    for (const { gallery, names } of galleries) {
+      names.write();
       writeNotes(gallery);
     }
   };
+  const writeAgain = (): void => {
+    for (const { names } of galleries) {
+      names.forget();
+    }
+    write();
+  };
   findPart('item-form', HTMLFormElement)?.addEventListener('input', write, { signal });
-  writeWithFont(findPart('item-use-name', SVGGElement), write).catch(reportError);
+  writeWithFont(findPart('item-use-name', SVGGElement), writeAgain).catch(reportError);
 }
 
 function writeNotes(gallery: HTMLElement): void {
