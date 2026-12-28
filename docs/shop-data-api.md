@@ -8,6 +8,8 @@ Cloudflare D1 stores the customer feedback and the school labels.
 
 The texts are what customers wrote, with only the spelling corrected. The city, the product, and the quantity stay empty while the shop does not know them, and the card leaves out what is empty. A customer without a confirmed name is `Cliente do Ateliê`.
 
+A preview puts sample names, places, and products from `source/sample-feedbacks.ts` on the cards, so the shop can judge the look. The build of `main` leaves them out.
+
 The repository is public, so an account, a phone number, or a picture of a customer never enters it.
 
 ## School labels

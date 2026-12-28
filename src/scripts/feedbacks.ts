@@ -4,6 +4,7 @@ import { cloneTemplate, findPart } from '#scripts/elements';
 import { startMarquee } from '#scripts/marquee';
 import { feedbackDetails, feedbackPlace, feedbackRatingAriaLabel } from '#source/copy';
 import { getFeedbacks, MAXIMUM_RATING } from '#source/feedback-repository';
+import { parseSamples, withSamples } from '#source/sample-feedbacks';
 
 export async function hydrateFeedbacks(page: Page): Promise<void> {
   const carousel = findPart('feedback-carousel', HTMLElement);
@@ -11,7 +12,8 @@ export async function hydrateFeedbacks(page: Page): Promise<void> {
   if (carousel == null || track == null) {
     return;
   }
-  const cards = cardsOf(await getFeedbacks());
+  const samples = parseSamples(carousel.dataset.samples ?? '[]');
+  const cards = cardsOf(withSamples(await getFeedbacks(), samples));
   if (cards.length === 0) {
     carousel.closest('section')?.remove();
     return;
