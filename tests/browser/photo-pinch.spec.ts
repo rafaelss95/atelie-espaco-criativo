@@ -103,6 +103,13 @@ test('a mark of the desk answers to the first touch after two fingers @touch', a
   await expectPhoto(gallery, 'pequenas');
 });
 
+test('a finger that moves the photo that grew opens no mark under it @touch', async ({ page }) => {
+  const gallery = await openGrownPhoto(page);
+  const surface = gallery.locator('[data-part="gallery-surface"]');
+  await dragAcross(frameOf(gallery), [HALF_SHARE, NEAR_SHARE]);
+  await expect(surface).toHaveAttribute('data-dragged');
+});
+
 test('a photo closed while it was grown opens whole again @touch', async ({ page }) => {
   await page.goto(KIT_PATH);
   const gallery = await openPhoto(page);

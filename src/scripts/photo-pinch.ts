@@ -1,4 +1,5 @@
 import type { FingerPoint, PinchPlace } from '#source/pinch-place';
+import { DRAG_START_IN_PIXELS } from '#scripts/drag';
 import { findPart } from '#scripts/elements';
 import { PHOTO_PASSED_EVENT } from '#scripts/item-gallery';
 import { sharpenPhoto } from '#scripts/photo-zoom';
@@ -16,6 +17,7 @@ export class PhotoPinch {
   #place = wholePlace;
   readonly #restoreButton: HTMLButtonElement | null;
   #slide: HTMLElement | null = null;
+  #start: FingerPoint = { left: 0, top: 0 };
   readonly #surface: HTMLElement | null;
 
   constructor(frame: HTMLElement, letGo: () => void) {
@@ -65,14 +67,24 @@ export class PhotoPinch {
     this.#fingers.set(event.pointerId, pointOf(event));
     if (this.#isHeld) {
       event.stopPropagation();
-      this.#surface?.toggleAttribute('data-dragged', true);
+      if (this.#isPinching || this.#hasLeft(pointOf(event))) {
+        this.#surface?.toggleAttribute('data-dragged', true);
+      }
       const to = gripOf([...this.#fingers.values()]);
       this.#photo?.toggleAttribute('data-settling', false);
       this.#show(pinchedPlace(this.#place, { from, to }, this.#frame.getBoundingClientRect()));
     }
   }
 
+  #hasLeft({ left, top }: FingerPoint): boolean {
+    return Math.hypot(left - this.#start.left, top - this.#start.top) >= DRAG_START_IN_PIXELS;
+  }
+
   #press(event: PointerEvent): void {
+    if (event.isPrimary) {
+      this.#start = pointOf(event);
+      this.#surface?.toggleAttribute('data-dragged', false);
+    }
     const isPageGrown = Object.hasOwn(this.#frame.dataset, 'pageGrown');
     if (event.pointerType !== 'touch' || isPageGrown) {
       return;
@@ -92,9 +104,6 @@ export class PhotoPinch {
     this.#fingers.delete(pointerId);
     if (this.#fingers.size > 0) {
       return;
-    }
-    if (this.#isHeld) {
-      this.#surface?.toggleAttribute('data-dragged', false);
     }
     this.#isPinching = false;
     if (this.#place.scale < GROWN_SCALE) {
