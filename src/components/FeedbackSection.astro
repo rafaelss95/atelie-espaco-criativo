@@ -4,9 +4,6 @@ import FeedbackIcon from '#components/FeedbackIcon.astro';
 import Section from '#components/Section.astro';
 import SectionHeading from '#components/SectionHeading.astro';
 import { copy } from '#source/copy';
-import { sampleFeedbacks } from '#source/sample-feedbacks';
-
-const samples = sampleFeedbacks(process.env.WORKERS_CI_BRANCH);
 ---
 <Section id="feedbacks">
   <SectionHeading
@@ -18,7 +15,6 @@ const samples = sampleFeedbacks(process.env.WORKERS_CI_BRANCH);
     aria-label={copy.text.feedbacksSectionHeading}
     class="feedback-section-carousel"
     data-part="feedback-carousel"
-    data-samples={samples.length > 0 ? JSON.stringify(samples) : undefined}
     role="region"
     tabindex="0"
   >

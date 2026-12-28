@@ -1,4 +1,4 @@
-import { hasTexts, isListOf, isPayload } from '#source/api-payload';
+import { hasOptionalTexts, hasTexts, isListOf, isPayload } from '#source/api-payload';
 
 export const MAXIMUM_RATING = 5;
 
@@ -16,16 +16,17 @@ export async function getFeedbacks(): Promise<ReadonlyArray<FeedbackRecord>> {
 function isFeedbackRecord(value: unknown): value is FeedbackRecord {
   return (
     isPayload(value) &&
-    hasTexts(value, ['city', 'countryDivision', 'name', 'productName', 'text']) &&
+    hasTexts(value, ['name', 'text']) &&
+    hasOptionalTexts(value, ['city', 'countryDivision', 'productName']) &&
     Number.isFinite(value.rating)
   );
 }
 
 export type FeedbackRecord = {
-  city: string;
-  countryDivision: string;
+  city: string | null;
+  countryDivision: string | null;
   name: string;
-  productName: string;
+  productName: string | null;
   rating: number;
   text: string;
 };

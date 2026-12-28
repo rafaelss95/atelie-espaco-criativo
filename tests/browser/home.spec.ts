@@ -35,6 +35,23 @@ test('the home page leaves out the feedback section without feedback', async ({ 
   );
 });
 
+test('a feedback leaves out the product and the place that the shop does not know', async ({
+  page,
+}) => {
+  const shared = { rating: 5, text: 'Amei!' };
+  const knownPlace = { city: 'Aracaju', countryDivision: 'SE' };
+  const unknownPlace = { city: null, countryDivision: null };
+  const feedbacks = [
+    { ...shared, ...knownPlace, name: 'Ana', productName: 'Tubete' },
+    { ...shared, ...unknownPlace, name: 'Bia', productName: null },
+  ];
+  await page.route('**/api/feedbacks', (route) => route.fulfill({ json: { feedbacks } }));
+  await page.goto('/');
+  const details = page.locator('[data-variant="feedback"] [data-part="feedback-details"]');
+  await expect(details.first()).toHaveText('Tubete • Aracaju/SE');
+  await expect(details.nth(1)).toBeEmpty();
+});
+
 test('no section of the home page repeats the icon of another', async ({ page }) => {
   await page.goto('/');
   const icons = page.locator('[data-part="chip"] svg');

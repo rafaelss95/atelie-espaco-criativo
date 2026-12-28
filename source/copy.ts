@@ -250,8 +250,12 @@ export function currencyAmount(amount: string): string {
   return `R$ ${amount}`;
 }
 
-export function feedbackDetails(product: string, place: string): string {
-  return `${product} • ${place}`;
+export function feedbackDetails(product: string | null, place: string | null): string {
+  return [product, place].filter((detail) => detail != null).join(' • ');
+}
+
+export function feedbackPlace(city: string | null, countryDivision: string | null): string | null {
+  return city == null || countryDivision == null ? null : `${city}/${countryDivision}`;
 }
 
 export function feedbackRatingAriaLabel(rating: number, maximumRating: number): string {
