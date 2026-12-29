@@ -7,6 +7,14 @@ const LINE_BREAK_PATTERN = /\s*\n\s*/gu;
 export const FIRST_PAINT_SCRIPT = `(${inOneLine(paintSavedTheme)})();`;
 export const STUDENT_WISH_STORAGE_KEY = 'student-wish';
 
+export function eraseStored(kind: StorageKind, key: string): void {
+  try {
+    storageOf(kind).removeItem(key);
+  } catch {
+    writeStored(kind, key, '');
+  }
+}
+
 export function readStored(kind: StorageKind, key: string): string | null {
   try {
     return storageOf(kind).getItem(key);

@@ -4,7 +4,7 @@ The shop measures the visits and records how people use the site, the same way a
 
 ## Identifiers
 
-Every identifier lives in `publishedMetrics`, in `source/metrics.ts`. While one of them is `null`, its metric is off. The page loads nothing for it, and the texts about it stay out of the privacy policy.
+Every project identifier lives in `publishedMetrics`, in `source/metrics.ts`. While one of them is `null`, its metric is off. The page loads nothing for it, and the texts about it stay out of the privacy policy.
 
 <!-- sort:identifiers -->
 
@@ -17,7 +17,7 @@ These identifiers are public, since the browser of every visitor reads them. The
 
 The token belongs to this shop alone. The key is the one of the Natal Colorido shop, since both share a project of PostHog. Every event carries the address of its site in `$host`, and every recording starts with the address of its page, so filter by the host of `shop.website` to see this shop alone. A change of the settings of that project reaches both shops.
 
-Only the build of `main` uses them. A preview and a local build measure nothing. The preview of a branch still shows the notice and the whole privacy policy, so that the shop can review them, and the footer has a Cookies button that opens the notice again. The browser tests build the site with `SAMPLE_METRICS=on`, which uses made up identifiers, and answer every outside request themselves.
+Only the build of `main` uses them. A preview and a local build measure nothing. A branch preview shows the notice and the whole privacy policy for review without loading the recorder. Wherever the notice appears, the Cookies button in the footer opens it again. The browser tests build the site with `SAMPLE_METRICS=on`, which uses made up identifiers, and answer every outside request themselves.
 
 ## Settings outside the repository
 
@@ -26,9 +26,13 @@ Only the build of `main` uses them. A preview and a local build measure nothing.
 
 ## Cookie notice
 
-The notice shows only when the recorder is on. Its answer stays in the browser. The look and the behavior follow the Natal Colorido shop, and the texts leave the ads out. On a wide screen the notice stays on the right and may cover part of the order button until the visitor answers. The start of the button stays free. On a phone the notice stands on the order bar, and goes back to the foot of the screen when the bar leaves.
+Outside branch previews, the notice shows only when the recorder is configured. Its answer stays in the browser. The look and the behavior follow the Natal Colorido shop, and the texts leave the ads out. On a wide screen the notice stays on the right and may cover part of the order button until the visitor answers. The start of the button stays free. On a phone the notice stands on the order bar, and goes back to the foot of the screen when the bar leaves.
 
-The recorder waits for the visitor to accept. It stops when the visitor refuses. Web Analytics sets no cookie, so it does not depend on the answer.
+The recorder waits for the visitor to accept. After acceptance, the shop shares a random UUID between tabs through local storage under `atelie-recorder-id`. It supplies that anonymous `distinct_id` to PostHog before the first page view and keeps the SDK persistence in memory. If the browser cannot save the answer or the ID, an explicit acceptance still allows recording in memory. Without a saved answer, a reload asks again.
+
+Refusing or clearing the answer removes the ID even before the recorder loads, drops queued events and stops capture. A new acceptance starts with a fresh ID. Each acceptance owns its pending load so an earlier callback cannot start capture after a change of mind.
+
+Web Analytics sets no cookie, so it does not depend on the answer.
 
 ## Parts of PostHog
 

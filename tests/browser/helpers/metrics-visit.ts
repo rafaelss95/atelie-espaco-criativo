@@ -36,6 +36,15 @@ export function recordedEvents(
   );
 }
 
+export function recordedIds({ recorderBodies }: MetricsVisit, name: string): string[] {
+  return recorderBodies.flatMap((body) =>
+    sentEvents(body).flatMap(({ distinct_id, event, properties }) => {
+      const id = isPayload(properties) ? (properties.distinct_id ?? distinct_id) : distinct_id;
+      return event === name && typeof id === 'string' ? [id] : [];
+    }),
+  );
+}
+
 export function recorderText({ recorderBodies }: MetricsVisit): string {
   return recorderBodies.map((body) => openedText(body)).join('\n');
 }
@@ -49,13 +58,20 @@ export async function watchMetrics(
     ({ hostname }) => hostname !== LOCAL_HOST,
     (route) => answerOutside(route, visit),
   );
+  await prepareVisitor(page, choice);
+  return visit;
+}
+
+export async function prepareVisitor(page: Page, choice: CookieChoice | null): Promise<void> {
   await page.addInitScript(
     ([key, value]) => {
       if (value != null && localStorage.getItem(key) == null) {
         localStorage.setItem(key, value);
       }
-      addEventListener('storage', ({ newValue }) => {
-        document.documentElement.dataset.heardAnswer = newValue ?? '';
+      addEventListener('storage', ({ key: changed, newValue }) => {
+        if (changed === key) {
+          document.documentElement.dataset.heardAnswer = newValue ?? '';
+        }
       });
       Object.defineProperty(Navigator.prototype, 'userAgentData', { get: () => null });
       Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
@@ -74,7 +90,6 @@ export async function watchMetrics(
     },
     [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
   );
-  return visit;
 }
 
 async function answerOutside(route: Route, visit: MetricsVisit): Promise<void> {
@@ -128,7 +143,13 @@ function ownProperties(properties: unknown): Payload {
 
 function sentEvents(body: Buffer): ReadonlyArray<Payload> {
   const sent = parsedJson(openedText(body));
-  return isPayload(sent) && isListOf(sent.batch, isPayload) ? sent.batch : [];
+  if (isListOf(sent, isPayload)) {
+    return sent;
+  }
+  if (!isPayload(sent)) {
+    return [];
+  }
+  return isListOf(sent.batch, isPayload) ? sent.batch : [sent];
 }
 
 export type MetricsVisit = { hosts: string[]; recorderBodies: Buffer[] };

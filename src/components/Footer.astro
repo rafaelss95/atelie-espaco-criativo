@@ -1,12 +1,9 @@
 ---
 import { copy } from '#source/copy';
 import { describedMetrics, needsCookieBanner } from '#source/metrics';
-import { isPreviewBuild } from '#source/preview-build';
 import { PRIVACY_PATH } from '#source/privacy-path';
 
-const hasPrivacyLink = needsCookieBanner(describedMetrics(process.env));
-const isPreview = isPreviewBuild(process.env.WORKERS_CI_BRANCH);
-const hasLinks = hasPrivacyLink || isPreview;
+const hasLinks = needsCookieBanner(describedMetrics(process.env));
 ---
 <footer class="footer" data-part="footer">
   <div class="footer-content">
@@ -21,24 +18,20 @@ const hasLinks = hasPrivacyLink || isPreview;
     <div class="footer-side footer-texts">
       {hasLinks && (
         <div class="footer-links">
-          {isPreview && (
-            <button
-              class="footer-preview inline-link"
-              data-part="cookie-preview"
-              type="button"
-            >
-              {copy.text.cookiePreviewLabel}
-            </button>
-          )}
-          {hasPrivacyLink && (
-            <a
-              aria-label={copy.text.privacyTitle}
-              class="inline-link"
-              href={PRIVACY_PATH}
-            >
-              {copy.text.privacyLinkLabel}
-            </a>
-          )}
+          <button
+            class="footer-settings inline-link"
+            data-part="cookie-settings"
+            type="button"
+          >
+            {copy.text.cookieSettingsLabel}
+          </button>
+          <a
+            aria-label={copy.text.privacyTitle}
+            class="inline-link"
+            href={PRIVACY_PATH}
+          >
+            {copy.text.privacyLinkLabel}
+          </a>
         </div>
       )}
       <p data-part="footer-legal">
@@ -98,7 +91,7 @@ const hasLinks = hasPrivacyLink || isPreview;
     gap: var(--space-4) var(--space-12);
   }
 
-  .footer-preview {
+  .footer-settings {
     background-color: transparent;
     border: 0;
     font-size: inherit;

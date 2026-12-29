@@ -3,11 +3,16 @@ import { AnalyticsExtensions, SessionReplayExtensions } from 'posthog-js/dist/ex
 import { posthog } from 'posthog-js/dist/module.slim';
 import { withoutOrderMessage, withoutOrderMessages } from '#source/order-privacy';
 
-export function openRecorderClient({ host, key }: RecorderOptions): PostHog {
+export function openRecorderClient(
+  { host, key }: RecorderOptions,
+  distinctID: string | null,
+  canCapture: () => boolean,
+): PostHog {
   posthog.init(key, {
     __extensionClasses: { ...AnalyticsExtensions, ...SessionReplayExtensions },
     api_host: host,
-    before_send: withoutOrderMessages,
+    before_send: (event) => (canCapture() ? withoutOrderMessages(event) : null),
+    bootstrap: distinctID == null ? {} : { distinctID, isIdentifiedID: false },
     defaults: '2026-08-30',
     disable_surveys: true,
     persistence: 'memory',
