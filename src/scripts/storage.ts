@@ -7,6 +7,12 @@ const LINE_BREAK_PATTERN = /\s*\n\s*/gu;
 export const FIRST_PAINT_SCRIPT = `(${inOneLine(paintSavedTheme)})();`;
 export const STUDENT_WISH_STORAGE_KEY = 'student-wish';
 
+export function eraseStored(kind: StorageKind, key: string): void {
+  if (!writeStored(kind, key, null)) {
+    writeStored(kind, key, '');
+  }
+}
+
 export function readStored(kind: StorageKind, key: string): string | null {
   try {
     return storageOf(kind).getItem(key);
@@ -19,15 +25,16 @@ export function savedStudentScript(totals: Totals): string {
   return `(${inOneLine(showSavedStudent)})('${STUDENT_WISH_STORAGE_KEY}', ${JSON.stringify(totals)});`;
 }
 
-export function writeStored(kind: StorageKind, key: string, value: string | null): void {
+export function writeStored(kind: StorageKind, key: string, value: string | null): boolean {
   try {
     if (value == null) {
       storageOf(kind).removeItem(key);
-      return;
+    } else {
+      storageOf(kind).setItem(key, value);
     }
-    storageOf(kind).setItem(key, value);
+    return true;
   } catch {
-    // The browser blocks storage in private windows, and the page works without it.
+    return false;
   }
 }
 

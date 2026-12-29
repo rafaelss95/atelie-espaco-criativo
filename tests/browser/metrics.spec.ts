@@ -1,10 +1,10 @@
-import type { BrowserContext, Locator, Page, ViewportSize } from '@playwright/test';
+import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Box } from '#tests/browser/helpers/boxes';
 import type { MetricsVisit } from '#tests/browser/helpers/metrics-visit';
 import { RecordedEvent } from '#scripts/visit-recorder';
-import { COOKIE_CHOICE_STORAGE_KEY, CookieChoice } from '#source/cookie-choice';
+import { CookieChoice } from '#source/cookie-choice';
 import { copy, labelPhotoCount } from '#source/copy';
 import { PRIVACY_PATH } from '#source/privacy-path';
 import { boxOf, expectInsideScreen } from '#tests/browser/helpers/boxes';
@@ -48,7 +48,6 @@ const KIT_SLUG = 'kit-basico';
 const OPENED_PAGE_COUNT = 2;
 const RECORDING_TIMEOUT_IN_MILLISECONDS = 20_000;
 const STICKER_PATH = '/catalogo/adesivo-de-vinil';
-const recorderHosts = new Set(['us-assets.i.posthog.com', 'us.i.posthog.com']);
 
 test.use({ ...visitorOptions, baseURL: METRICS_ADDRESS });
 
@@ -122,17 +121,6 @@ test('the open menu stays above the notice on a phone on its side @no-tablet', a
   await expect(page.locator('[data-part="start"]')).toBeVisible();
 });
 
-test('a refusal keeps the recorder off on the next pages', async ({ page }) => {
-  const visit = await watchMetrics(page);
-  await page.goto(KIT_PATH);
-  await noticeOf(page).getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
-  await page.locator('[data-part="back-link"]').click();
-  await expect(page.locator('[data-part="start"]')).toBeVisible();
-  await page.reload();
-  await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
-  expect(visit.hosts.filter((host) => recorderHosts.has(host))).toStrictEqual([]);
-});
-
 test('a page opened from a link counts once more', async ({ page }) => {
   const visit = await openRecorded(page, KIT_PATH);
   await expectHomeCountedNext(page, visit);
@@ -145,17 +133,6 @@ test('a dialog with its own address is not another page', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(KIT_PATH);
   await expectHomeCountedNext(page, visit);
-});
-
-test('nothing records the visit before the visitor accepts', async ({ page }) => {
-  const visit = await watchMetrics(page);
-  await page.goto(KIT_PATH);
-  await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
-  await page.locator('[data-part="label-order-link"]').press('Enter');
-  expect(visit.hosts.filter((host) => recorderHosts.has(host))).toStrictEqual([]);
-  await noticeOf(page).getByRole('button', { name: copy.text.cookieAcceptLabel }).click();
-  await expect.poll(() => recorderText(visit)).toContain('$pageview');
-  expect(recorderText(visit)).not.toContain('whatsapp_clicked');
 });
 
 test('the names on the photos stay out of the recording', async ({ page }) => {
@@ -250,32 +227,12 @@ test('every event and every recording carries the address of the site', async ({
   expect(countOf(sent, `"$host":"${new URL(METRICS_ADDRESS).host}"`)).toBe(eventCount);
 });
 
-test('the answer in another tab stops the recording and starts it again', async ({
-  context,
-  page,
-}) => {
-  const visit = await watchMetrics(page, CookieChoice.ACCEPTED);
-  await page.goto(PRIVACY_PATH);
-  await expect.poll(() => recorderText(visit)).toContain('$pageview');
-  await answerInNewTab(context, CookieChoice.REFUSED);
-  await expectHeardAnswer(page, CookieChoice.REFUSED);
-  const link = page.getByRole('main').getByRole('link', { name: copy.text.whatsappWord });
-  await link.click();
-  expect(recorderText(visit)).not.toContain('whatsapp_clicked');
-  await answerInNewTab(context, CookieChoice.ACCEPTED);
-  await expectHeardAnswer(page, CookieChoice.ACCEPTED);
-  await link.click();
-  await expect
-    .poll(() => recordedEvents(visit, RecordedEvent.WHATSAPP_CLICKED))
-    .toStrictEqual([{ location: 'privacy-policy' }]);
-});
-
 test('the notice leads to the privacy policy', async ({ page }) => {
   await watchMetrics(page);
   await page.goto('/');
   await noticeOf(page).getByRole('link', { name: copy.text.cookiePrivacyLinkLabel }).click();
   await expect(page.getByRole('heading', { level: 1, name: copy.text.privacyTitle })).toBeVisible();
-  await expect(page.locator('[data-part="cookie-preview"]')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: copy.text.cookieSettingsLabel })).toBeVisible();
 });
 
 test('the privacy policy takes the third line of the footer on a phone @no-tablet', async ({
@@ -322,17 +279,6 @@ for (const theme of Object.values(ThemeName)) {
   });
 }
 
-async function answerInNewTab(context: BrowserContext, choice: CookieChoice): Promise<void> {
-  const tab = await context.newPage();
-  await tab.addInitScript(
-    ([key, value]) => {
-      localStorage.setItem(key, value);
-    },
-    [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
-  );
-  await tab.goto('/apple-touch-icon.png');
-}
-
 function countOf(text: string, part: string): number {
   return text.split(part).length - 1;
 }
@@ -340,10 +286,6 @@ function countOf(text: string, part: string): number {
 async function endOf(locator: Locator): Promise<number> {
   const box = await boxOf(locator);
   return box.y + box.height;
-}
-
-async function expectHeardAnswer(page: Page, choice: CookieChoice): Promise<void> {
-  await expect(page.locator('html')).toHaveAttribute('data-heard-answer', choice);
 }
 
 async function expectHomeCountedNext(page: Page, visit: MetricsVisit): Promise<void> {

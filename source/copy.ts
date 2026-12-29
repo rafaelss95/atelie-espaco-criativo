@@ -51,11 +51,11 @@ export const copy = {
     closeMenuAriaLabel: 'Fechar menu',
     cookieAcceptLabel: 'Aceitar',
     cookieBannerReassurance: 'Se recusar, o site funciona igual.',
-    cookieBannerText: 'Tudo bem medirmos como você usa o site?',
+    cookieBannerText: 'Podemos guardar um identificador neste navegador e gravar sua navegação?',
     cookieBannerTitle: 'Aviso de cookies',
-    cookiePreviewLabel: 'Cookies',
     cookiePrivacyLinkLabel: 'Saiba mais',
     cookieRefuseLabel: 'Recusar',
+    cookieSettingsLabel: 'Cookies',
     deliveryArea: `Entrega em ${shop.deliveryArea}`,
     enlargePhoto: 'Ampliar foto',
     enlargePictureLabel: 'Veja de pertinho',
@@ -197,7 +197,7 @@ export const copy = {
       'O nome, a escola, a turma, o tema e as observações da criança vão só na mensagem do WhatsApp, e é você quem envia. O site não guarda esses dados. O ateliê usa a mensagem para fazer a arte e combinar o pagamento e a entrega. Para recusar, não envie o pedido.',
     privacyOrderTitle: 'Pedido pelo WhatsApp',
     privacyRecorderText:
-      'Registra as páginas, os cliques, a rolagem, o tamanho da tela e o que você escolhe no pedido, como material e quantidade, para entendermos o que as pessoas preferem e onde se confundem. O que você escreve no pedido não aparece na gravação. Para recusar, clique em Recusar no aviso de cookies.',
+      'Registra as páginas, os cliques, a rolagem, o tamanho da tela e o que você escolhe no pedido, como material e quantidade, para entendermos o que as pessoas preferem e onde se confundem. O que você escreve no pedido não aparece na gravação. Só depois do seu aceite, o site guarda um identificador no armazenamento local do navegador e o envia ao PostHog para reconhecer suas próximas visitas. Para parar a gravação e apagar esse identificador do navegador, clique em Cookies no rodapé e depois em Recusar.',
     privacyRecorderTitle: 'Análise e gravação de navegação',
     privacyRightsText:
       'Pela Lei Geral de Proteção de Dados, artigo 18, você pode pedir confirmação, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre o compartilhamento, revogação do consentimento e oposição. Fale com a gente pelo',

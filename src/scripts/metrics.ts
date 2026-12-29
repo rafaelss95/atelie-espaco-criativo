@@ -4,9 +4,10 @@ import type { EventProperties } from '#scripts/visit-recorder';
 import { findPart, WHATSAPP_LINK_SELECTOR } from '#scripts/elements';
 import { PHOTO_PASSED_EVENT } from '#scripts/item-gallery';
 import { orderChoices } from '#scripts/order-choices';
-import { readStored, StorageKind, writeStored } from '#scripts/storage';
+import { eraseStored, readStored, StorageKind, writeStored } from '#scripts/storage';
 import {
   haltVisitRecorder,
+  RECORDER_ID_STORAGE_KEY,
   RecordedEvent,
   recordEvent,
   startVisitRecorder,
@@ -17,43 +18,61 @@ import { DIALOG_OPENING_EVENT, DialogRoute } from '#source/dialog';
 const MIDDLE_BUTTON_NUMBER = 1;
 const OTHER_LOCATION = 'other';
 
+let memoryChoice: CookieChoice | null = null;
+
 export function startMetrics({ signal }: Page): void {
   const notice = findPart('cookie-banner', HTMLElement);
   if (notice == null) {
     return;
   }
   const recorder = recorderOptions(notice);
-  const applySaved = (): void => {
-    const choice = savedChoice();
+  const apply = (): void => {
+    const choice = memoryChoice ?? savedChoice();
     applyChoice(recorder, choice);
     notice.hidden = choice != null;
   };
   const choose = (choice: CookieChoice): void => {
-    writeStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY, choice);
-    notice.hidden = true;
-    applyChoice(recorder, choice);
+    const wasWritten = writeStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY, choice);
+    memoryChoice = wasWritten && savedChoice() === choice ? null : choice;
+    apply();
   };
-  applySaved();
+  apply();
   onPress('cookie-accept', signal, () => {
     choose(CookieChoice.ACCEPTED);
   });
   onPress('cookie-refuse', signal, () => {
     choose(CookieChoice.REFUSED);
+    if (memoryChoice != null) {
+      eraseStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY);
+    }
   });
-  onPress('cookie-preview', signal, () => {
+  onPress('cookie-settings', signal, () => {
     notice.hidden = false;
   });
-  watchAnswer(applySaved, signal);
+  watchAnswer(() => {
+    memoryChoice = null;
+    apply();
+  }, signal);
   if (recorder != null) {
     watchVisit(recorder, signal);
   }
 }
 
 function applyChoice(recorder: RecorderOptions | null, choice: CookieChoice | null): void {
-  if (choice === CookieChoice.ACCEPTED && recorder != null) {
-    startVisitRecorder(recorder);
-  } else if (choice === CookieChoice.REFUSED) {
-    haltVisitRecorder();
+  if (recorder == null) {
+    return;
+  }
+  switch (choice) {
+    case CookieChoice.ACCEPTED:
+      startVisitRecorder(
+        recorder,
+        memoryChoice == null ? (): boolean => savedChoice() === CookieChoice.ACCEPTED : null,
+      );
+      break;
+    case CookieChoice.REFUSED:
+    case null:
+      haltVisitRecorder();
+      break;
   }
 }
 
@@ -79,7 +98,7 @@ function watchAnswer(applySaved: () => void, signal: AbortSignal): void {
   addEventListener(
     'storage',
     ({ key }) => {
-      if (key == null || key === COOKIE_CHOICE_STORAGE_KEY) {
+      if (key == null || key === COOKIE_CHOICE_STORAGE_KEY || key === RECORDER_ID_STORAGE_KEY) {
         applySaved();
       }
     },
