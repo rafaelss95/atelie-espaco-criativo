@@ -59,15 +59,22 @@ for (const key of [COOKIE_CHOICE_STORAGE_KEY, RECORDER_ID_STORAGE_KEY]) {
         (this === localStorage ? write : writeSession)(name, value);
       };
     }, key);
-    await page.goto('/');
+    await page.goto(KIT_PATH);
     await noticeOf(page).getByRole('button', { name: copy.text.cookieAcceptLabel }).click();
     await expect.poll(() => recordedIds(visit, '$pageview')).toHaveLength(1);
     expect(await storedId(page)).toBeNull();
-    await page.reload();
     if (key === COOKIE_CHOICE_STORAGE_KEY) {
+      const [id] = recordedIds(visit, '$pageview');
+      await page.locator('[data-part="back-link"]').click();
+      await expect(page.locator('[data-part="start"]')).toBeVisible();
+      await expect(noticeOf(page)).toBeHidden();
+      await expect.poll(() => recordedIds(visit, '$pageview')).toStrictEqual([id, id]);
+      expect(await storedId(page)).toBeNull();
+      await page.reload();
       await expect(noticeOf(page)).toBeVisible();
-      expect(recordedIds(visit, '$pageview')).toHaveLength(1);
+      expect(recordedIds(visit, '$pageview')).toStrictEqual([id, id]);
     } else {
+      await page.reload();
       await expect.poll(() => recordedIds(visit, '$pageview')).toHaveLength(OPENED_PAGE_COUNT);
       expect(new Set(recordedIds(visit, '$pageview')).size).toBe(OPENED_PAGE_COUNT);
     }
@@ -116,16 +123,18 @@ test('revoking before idle removes the previous ID without starting the client',
   const previous = await storedId(page);
   expect(previous).toBeTruthy();
   await page.addInitScript(() => {
-    globalThis.requestIdleCallback = (start): number => {
-      const release = ({ key }: KeyboardEvent): void => {
-        if (key === 'Escape') {
-          removeEventListener('keydown', release);
-          start({ didTimeout: false, timeRemaining: () => 0 });
-        }
-      };
-      addEventListener('keydown', release);
-      return 1;
-    };
+    Object.defineProperty(globalThis, 'requestIdleCallback', {
+      value(start: IdleRequestCallback): number {
+        const release = ({ key }: KeyboardEvent): void => {
+          if (key === 'Escape') {
+            removeEventListener('keydown', release);
+            start({ didTimeout: false, timeRemaining: () => 0 });
+          }
+        };
+        addEventListener('keydown', release);
+        return 1;
+      },
+    });
   });
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
@@ -191,6 +200,26 @@ test('the answer in another tab stops the recording and starts it again', async 
     .poll(() => recordedEvents(visit, RecordedEvent.WHATSAPP_CLICKED))
     .toStrictEqual([{ location: 'privacy-policy' }]);
   expect(recordedIds(visit, RecordedEvent.WHATSAPP_CLICKED)).toStrictEqual([current]);
+});
+
+test('the first click after accepting again uses the new ID without a reload', async ({ page }) => {
+  const visit = await openRecorded(page, PRIVACY_PATH);
+  const previous = await storedId(page);
+  expect(previous).toBeTruthy();
+  await scrollToEnd(page);
+  const settings = page.getByRole('button', { name: copy.text.cookieSettingsLabel });
+  await settings.click();
+  await noticeOf(page).getByRole('button', { name: copy.text.cookieRefuseLabel }).click();
+  expect(await storedId(page)).toBeNull();
+  await settings.click();
+  await noticeOf(page).getByRole('button', { name: copy.text.cookieAcceptLabel }).click();
+  const current = await storedId(page);
+  expect(current).toBeTruthy();
+  expect(current).not.toBe(previous);
+  await page.getByRole('main').getByRole('link', { name: copy.text.whatsappWord }).click();
+  await expect
+    .poll(() => recordedIds(visit, RecordedEvent.WHATSAPP_CLICKED))
+    .toStrictEqual([current]);
 });
 
 test('two active tabs share a fresh ID after revocation and acceptance', async ({

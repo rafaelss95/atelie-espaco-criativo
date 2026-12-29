@@ -58,10 +58,7 @@ export function startVisitRecorder(
     return;
   }
   waitingEvents.length = 0;
-  if (saved && stored == null && typeof crypto.randomUUID === 'function') {
-    writeStored(StorageKind.LOCAL, RECORDER_ID_STORAGE_KEY, crypto.randomUUID());
-  }
-  const accepted: Consent = { isSaved, loading: null, stored: saved ? visitorId() : null };
+  const accepted = createConsent(isSaved, stored);
   consent = accepted;
   if (client != null) {
     resume(client, accepted);
@@ -75,6 +72,13 @@ function canCapture(): boolean {
     return false;
   }
   return consent.isSaved == null || (consent.isSaved() && consent.stored === visitorId());
+}
+
+function createConsent(isSaved: Consent['isSaved'], stored: string | null): Consent {
+  if (isSaved != null && stored == null && typeof crypto.randomUUID === 'function') {
+    writeStored(StorageKind.LOCAL, RECORDER_ID_STORAGE_KEY, crypto.randomUUID());
+  }
+  return { isSaved, loading: null, stored: isSaved == null ? null : visitorId() };
 }
 
 function load(options: RecorderOptions, accepted: Consent): void {

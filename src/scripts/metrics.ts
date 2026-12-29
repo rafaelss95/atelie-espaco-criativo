@@ -18,35 +18,28 @@ import { DIALOG_OPENING_EVENT, DialogRoute } from '#source/dialog';
 const MIDDLE_BUTTON_NUMBER = 1;
 const OTHER_LOCATION = 'other';
 
+let memoryChoice: CookieChoice | null = null;
+
 export function startMetrics({ signal }: Page): void {
   const notice = findPart('cookie-banner', HTMLElement);
   if (notice == null) {
     return;
   }
   const recorder = recorderOptions(notice);
-  const applySaved = (): void => {
-    const choice = savedChoice();
+  const apply = (): void => {
+    const choice = memoryChoice ?? savedChoice();
     applyChoice(recorder, choice);
     notice.hidden = choice != null;
   };
   const choose = (choice: CookieChoice): void => {
-    writeStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY, choice);
-    notice.hidden = true;
-    if (savedChoice() !== choice) {
-      switch (choice) {
-        case CookieChoice.REFUSED:
-          eraseStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY);
-          break;
-        case CookieChoice.ACCEPTED:
-          if (recorder != null) {
-            startVisitRecorder(recorder, null);
-          }
-          return;
-      }
+    const wasWritten = writeStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY, choice);
+    memoryChoice = wasWritten && savedChoice() === choice ? null : choice;
+    if (memoryChoice === CookieChoice.REFUSED) {
+      eraseStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY);
     }
-    applyChoice(recorder, choice);
+    apply();
   };
-  applySaved();
+  apply();
   onPress('cookie-accept', signal, () => {
     choose(CookieChoice.ACCEPTED);
   });
@@ -56,7 +49,10 @@ export function startMetrics({ signal }: Page): void {
   onPress('cookie-settings', signal, () => {
     notice.hidden = false;
   });
-  watchAnswer(applySaved, signal);
+  watchAnswer(() => {
+    memoryChoice = null;
+    apply();
+  }, signal);
   if (recorder != null) {
     watchVisit(recorder, signal);
   }
@@ -68,7 +64,10 @@ function applyChoice(recorder: RecorderOptions | null, choice: CookieChoice | nu
   }
   switch (choice) {
     case CookieChoice.ACCEPTED:
-      startVisitRecorder(recorder, () => savedChoice() === CookieChoice.ACCEPTED);
+      startVisitRecorder(
+        recorder,
+        memoryChoice == null ? (): boolean => savedChoice() === CookieChoice.ACCEPTED : null,
+      );
       break;
     case CookieChoice.REFUSED:
     case null:
