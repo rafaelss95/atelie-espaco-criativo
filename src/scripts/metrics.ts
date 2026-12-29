@@ -34,9 +34,6 @@ export function startMetrics({ signal }: Page): void {
   const choose = (choice: CookieChoice): void => {
     const wasWritten = writeStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY, choice);
     memoryChoice = wasWritten && savedChoice() === choice ? null : choice;
-    if (memoryChoice === CookieChoice.REFUSED) {
-      eraseStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY);
-    }
     apply();
   };
   apply();
@@ -45,6 +42,9 @@ export function startMetrics({ signal }: Page): void {
   });
   onPress('cookie-refuse', signal, () => {
     choose(CookieChoice.REFUSED);
+    if (memoryChoice != null) {
+      eraseStored(StorageKind.LOCAL, COOKIE_CHOICE_STORAGE_KEY);
+    }
   });
   onPress('cookie-settings', signal, () => {
     notice.hidden = false;
