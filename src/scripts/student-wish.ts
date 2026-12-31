@@ -10,16 +10,19 @@ export function startStudentWish({ signal }: Page): void {
     },
     { signal },
   );
-  const checkbox = document.querySelector<HTMLInputElement>('[data-student-price]');
-  const wish = readStored(StorageKind.SESSION, STUDENT_WISH_STORAGE_KEY);
-  if (checkbox == null || wish == null) {
-    return;
-  }
-  checkbox.checked = wish === String(true);
-  checkbox.addEventListener(
+  document.addEventListener(
+    'astro:before-swap',
+    ({ newDocument }) => {
+      showWish(newDocument);
+    },
+    { signal },
+  );
+  showWish(document)?.addEventListener(
     'change',
-    () => {
-      saveWish(checkbox.checked);
+    ({ currentTarget }) => {
+      if (currentTarget instanceof HTMLInputElement) {
+        saveWish(currentTarget.checked);
+      }
     },
     { signal },
   );
@@ -27,4 +30,14 @@ export function startStudentWish({ signal }: Page): void {
 
 function saveWish(isWanted: boolean): void {
   writeStored(StorageKind.SESSION, STUDENT_WISH_STORAGE_KEY, String(isWanted));
+}
+
+function showWish(root: Document): HTMLInputElement | null {
+  const checkbox = root.querySelector<HTMLInputElement>('[data-student-price]');
+  const wish = readStored(StorageKind.SESSION, STUDENT_WISH_STORAGE_KEY);
+  if (checkbox == null || wish == null) {
+    return null;
+  }
+  checkbox.checked = wish === String(true);
+  return checkbox;
 }
