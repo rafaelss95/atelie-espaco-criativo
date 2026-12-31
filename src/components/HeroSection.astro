@@ -18,7 +18,7 @@ const kits = schoolLabels.filter(
   ({ category }) => category === SchoolLabelCategory.KIT,
 );
 ---
-<section class="hero-section" data-part="start">
+<section data-part="start">
   <div class="hero-section-stage" data-part="hero-stage">
     <SchoolDoodles />
     <BackToSchoolTitle />
@@ -65,10 +65,6 @@ const kits = schoolLabels.filter(
   </div>
 </section>
 <style>
-  .hero-section {
-    max-width: none;
-  }
-
   .hero-section-actions {
     --large-button-height: max(3.25rem, 3.75 * var(--stage-unit));
     display: grid;

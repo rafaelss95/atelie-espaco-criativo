@@ -125,7 +125,7 @@ for (const { direction, name } of swipes) {
     await kits.hover();
     for (let swipe = 0; swipe < QUICK_SWIPE_COUNT; swipe += 1) {
       await page.mouse.wheel(direction * QUICK_SWIPE_IN_PIXELS, 0);
-      expect(await kits.evaluate(spareRoom)).toBeGreaterThanOrEqual(0);
+      expect(await kits.or(kits.locator('a')).evaluateAll(spareRoom)).toBeGreaterThanOrEqual(0);
     }
   });
 }
@@ -268,9 +268,9 @@ function planeHeights(plane: Element, path: Flight): PlaneHeights {
   };
 }
 
-function spareRoom(carousel: Element): number {
-  const { left, right } = carousel.getBoundingClientRect();
-  const boxes = [...carousel.querySelectorAll('a')].map((kit) => kit.getBoundingClientRect());
+function spareRoom([carousel, ...kits]: ReadonlyArray<Element>): number {
+  const { left, right } = carousel?.getBoundingClientRect() ?? new DOMRect(Number.NaN);
+  const boxes = kits.map((kit) => kit.getBoundingClientRect());
   return Math.min(
     left - Math.min(...boxes.map((box) => box.left)),
     Math.max(...boxes.map((box) => box.right)) - right,

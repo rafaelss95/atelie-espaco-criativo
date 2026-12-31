@@ -68,7 +68,7 @@ test('the label lands on the picture of each step', async ({ page }) => {
   await page.goto('/');
   const steps = stepsOf(page);
   await steps.scrollIntoViewIfNeeded();
-  const drifts = await steps.evaluate(watchDrifts, {
+  const drifts = await landingPlaces(steps).evaluateAll(watchDrifts, {
     duration: 6000,
     positions: Object.values(landingSteps),
   });
@@ -88,6 +88,12 @@ test('the steps show complete and still with reduced motion', async ({ page }) =
   }
 });
 
+function landingPlaces(steps: Locator): Locator {
+  return steps.locator(
+    '[data-part="process-traveler"] [data-part="process-label"], [data-part="process-picture"]',
+  );
+}
+
 function pendingAnimations(steps: Locator): Promise<number> {
   return steps.evaluate(
     (element) =>
@@ -100,12 +106,15 @@ function stepsOf(page: Page): Locator {
   return page.locator('[data-part="process-steps"]');
 }
 
-function watchDrifts(steps: Element, watch: Watch): Promise<number[]> {
+function watchDrifts(
+  parts: ReadonlyArray<HTMLElement | SVGElement>,
+  watch: Watch,
+): Promise<number[]> {
   const { duration, positions } = watch;
   const { promise, resolve } = Promise.withResolvers<number[]>();
   const startTime = performance.now();
-  const label = steps.querySelector('[data-part="process-traveler"] [data-part="process-label"]');
-  const pictures = steps.querySelectorAll('[data-part="process-picture"]');
+  const label = parts.find((part) => part.dataset.part === 'process-label');
+  const pictures = parts.filter((part) => part !== label);
   const drifts = positions.map(() => Infinity);
   const measure = (): void => {
     const landed = label?.getBoundingClientRect() ?? new DOMRect();

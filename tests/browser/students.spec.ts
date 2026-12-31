@@ -39,7 +39,7 @@ test('each child waves a hand to greet a person @no-tablet', async ({ page }) =>
 test('each child waves a hand in the air when the extra is picked @no-tablet', async ({ page }) => {
   await pickStudent(page);
   await expect
-    .poll(() => childrenOf(page).evaluateAll(areWavingInTheAir), { intervals: [POLL_TIME] })
+    .poll(() => childrenAndPoses(page).evaluateAll(areWavingInTheAir), { intervals: [POLL_TIME] })
     .toBe(true);
 });
 
@@ -66,7 +66,7 @@ for (const { path, viewport } of [
     page,
   }) => {
     const extra = await startJump(page, viewport, path);
-    const rises = await childrenOf(page).evaluateAll(highestRises, JUMP_TIME);
+    const rises = await childrenAndPoses(page).evaluateAll(highestRises, JUMP_TIME);
     const places = await boxesOf(childrenOf(page).locator('[data-pose="jump"]'));
     for (const words of [studentPrice('R$ 28,00'), copy.text.studentDetail]) {
       const text = await boxOf(extra.getByText(words));
@@ -84,7 +84,7 @@ for (const viewport of [desktopViewport, largePhoneViewport, phoneViewport]) {
     page,
   }) => {
     const extra = await startJump(page, viewport);
-    const [boy, girl] = await childrenOf(page).evaluateAll(farthestHands, JUMP_TIME);
+    const [boy, girl] = await childrenAndPoses(page).evaluateAll(farthestHands, JUMP_TIME);
     const labels = await boxOf(extra.getByRole('img'));
     expect(girl?.left).toBeGreaterThan(labels.x + labels.width * ribbonEdges.girl);
     expect(boy?.right).toBeLessThan(labels.x + labels.width * ribbonEdges.boy);
@@ -114,7 +114,7 @@ for (const path of [PAGE_PATH, KEYCHAIN_PATH]) {
     const extra = await startJump(page, desktopViewport, path);
     const labels = extra.locator(LOOSE_LABEL);
     await straightenLabels(page);
-    const [girl, boy] = await childrenOf(page).evaluateAll(farthestHands, JUMP_TIME);
+    const [girl, boy] = await childrenAndPoses(page).evaluateAll(farthestHands, JUMP_TIME);
     const [girlLabel, boyLabel] = await boxesOf(labels);
     expect(girl?.left).toBeGreaterThan(edgeAt(looseRibbonEdges.girl, girlLabel));
     expect(boy?.right).toBeLessThan(edgeAt(looseRibbonEdges.boy, boyLabel));
@@ -145,14 +145,22 @@ test('the children stand still for a person who asks for less motion @no-tablet'
   }
 });
 
-function areWavingInTheAir(children: ReadonlyArray<Element>): boolean {
-  return children.every((child) =>
-    ['arm', 'jump'].every((pose) =>
-      [...child.querySelectorAll(`[data-pose="${pose}"]`)].some(
-        (part) => part.getAnimations().length > 0,
+function areWavingInTheAir(parts: ReadonlyArray<HTMLElement | SVGElement>): boolean {
+  const children = parts.filter((part) => part.dataset.part === 'school-child');
+  const moving = parts.filter((part) => part.getAnimations().length > 0);
+  return (
+    children.length > 0 &&
+    children.every((child) =>
+      ['arm', 'jump'].every((pose) =>
+        moving.some((part) => part.dataset.pose === pose && child.contains(part)),
       ),
-    ),
+    )
   );
+}
+
+function childrenAndPoses(page: Page): Locator {
+  const children = childrenOf(page);
+  return children.or(children.locator('[data-pose="arm"], [data-pose="jump"]'));
 }
 
 function childrenOf(page: Page): Locator {
@@ -165,10 +173,17 @@ function edgeAt(share: number, box?: Box): number {
   return box == null ? Number.NaN : box.x + box.width * share;
 }
 
-function farthestHands(children: ReadonlyArray<Element>, duration: number): Promise<HandReach[]> {
+function farthestHands(
+  parts: ReadonlyArray<HTMLElement | SVGElement>,
+  duration: number,
+): Promise<HandReach[]> {
   const start = performance.now();
+  const children = parts.filter((part) => part.dataset.part === 'school-child');
+  const arms = parts.filter(
+    (part) => part.dataset.pose === 'arm' && part.dataset.drawing === 'fill',
+  );
   const reaches = children.map((child) => ({
-    arms: [...child.querySelectorAll('[data-pose="arm"][data-drawing="fill"]')],
+    arms: arms.filter((arm) => child.contains(arm)),
     left: Infinity,
     right: 0,
   }));
@@ -191,13 +206,13 @@ function farthestHands(children: ReadonlyArray<Element>, duration: number): Prom
   return promise;
 }
 
-function highestRises(children: ReadonlyArray<Element>, duration: number): Promise<number[]> {
+function highestRises(
+  parts: ReadonlyArray<HTMLElement | SVGElement>,
+  duration: number,
+): Promise<number[]> {
   const start = performance.now();
-  const jumps = children.flatMap((child) =>
-    Array.from(child.querySelectorAll('[data-pose="jump"]'), (part) => ({
-      highest: part.getBoundingClientRect().top,
-      part,
-    })),
+  const jumps = parts.flatMap((part) =>
+    part.dataset.pose === 'jump' ? [{ highest: part.getBoundingClientRect().top, part }] : [],
   );
   const { promise, resolve } = Promise.withResolvers<number[]>();
   const look = (time: number): void => {

@@ -32,6 +32,8 @@ The name and the class on a label use Chewy, in every item, in every photo, and 
 
 A value that repeats is a token in `src/styles/tokens.css`. A look that components share, such as the letters of a title or a bubble, is a class in `src/styles/shared.css`, and the component keeps only what is its own. A shared keyframe lives in `src/styles/motion.css`.
 
+No selector names an element, so the shared looks of some elements are classes of `src/styles/shared.css` as well. A link that is not underlined takes `link`, a list without marks takes `list`, and every `picture` takes `picture`, which keeps its sources out of the layout.
+
 Controls that expose a tooltip use `pointer-events: none` on the tooltip layer. Keep the hover target under the pointer while the tooltip is visible. A tooltip answers to the mouse and never to a finger, because a touch would only make it blink.
 
 ## Page scripts

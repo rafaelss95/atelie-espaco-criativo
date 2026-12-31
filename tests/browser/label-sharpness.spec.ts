@@ -3,10 +3,10 @@ import { largePhoneViewport } from '#tests/browser/helpers/viewports';
 
 const pictures = [
   {
-    part: '[data-part="student-checkbox"] .student-checkbox-pictures-labels',
+    part: '[data-part="student-checkbox"] [data-part="label-paper"]',
     path: '/catalogo/kit-basico',
   },
-  { part: '[data-part="student-section"] .label-with-student-paper', path: '/' },
+  { part: '[data-part="student-section"] [data-part="label-paper"]', path: '/' },
 ];
 
 test.use({ deviceScaleFactor: 3, viewport: largePhoneViewport });
@@ -30,10 +30,10 @@ function pointsShort(label: Element): number {
     return Infinity;
   }
   const { pathname } = new URL(label.currentSrc);
-  const choices = [...(label.parentElement?.querySelectorAll('source, img') ?? [])].flatMap(
-    (choice) => (choice.getAttribute('srcset') ?? '').split(','),
+  const choices = [...(label.parentElement?.children ?? [])].flatMap((choice) =>
+    (choice.getAttribute('srcset') ?? '').split(','),
   );
   const choice = choices.find((text) => text.includes(pathname)) ?? '';
   const width = Number(choice.trim().split(' ').at(-1)?.replace('w', ''));
-  return label.offsetWidth * devicePixelRatio - width;
+  return label.clientWidth * devicePixelRatio - width;
 }

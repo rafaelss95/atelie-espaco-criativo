@@ -47,7 +47,7 @@ test('the top button goes back to the start of the page', async ({ page }, infor
     await expect(top.getByText(copy.text.backToTopLabel, { exact: true })).toBeVisible();
     await settle(top);
     const label = top.getByText(copy.text.backToTopLabel, { exact: true });
-    expect(await isReachable(label)).toBe(true);
+    expect(await isReachable(top, label)).toBe(true);
     await expectInsideScreen(label);
     await top.click();
   }
@@ -105,11 +105,11 @@ test('a quick tap on the top button shows its press @touch', async ({ page }) =>
   await expect(top).toHaveCSS('animation-name', RELEASE_ANIMATION);
 });
 
-function isReachable(label: Locator): Promise<boolean> {
-  return label.evaluate((element, half) => {
-    const { height, left, top, width } = element.getBoundingClientRect();
-    const reached = document.elementFromPoint(left + width * half, top + height * half);
-    return reached?.closest('[data-part="back-to-top"]') != null;
+function isReachable(top: Locator, label: Locator): Promise<boolean> {
+  return top.or(label).evaluateAll(([button, words], half) => {
+    const { height, left, top: start, width } = words?.getBoundingClientRect() ?? new DOMRect();
+    const reached = document.elementFromPoint(left + width * half, start + height * half);
+    return button?.contains(reached) === true;
   }, HALF);
 }
 

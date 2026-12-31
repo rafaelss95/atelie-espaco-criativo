@@ -76,18 +76,19 @@ function movedParts(places: ReadonlyArray<Place>, others: ReadonlyArray<Place>):
 
 async function placesIn(parts: Locator): Promise<Place[]> {
   await settlePage(parts.page());
-  return parts.locator('*').evaluateAll(
-    (elements, selector) =>
-      elements.flatMap((element) => {
-        if (element.closest(selector) != null) {
-          return [];
-        }
-        const box = element.getBoundingClientRect();
-        const name = element.closest<HTMLElement>('[data-part]')?.dataset.part ?? element.tagName;
-        return [{ name, sides: [box.x, box.y, box.width, box.height] }];
-      }),
-    selectorOf(freeParts),
-  );
+  return parts.locator('*').evaluateAll((elements, freeNames) => {
+    const freeElements = elements.filter((element) =>
+      freeNames.includes(element.dataset.part ?? ''),
+    );
+    return elements.flatMap((element) => {
+      if (freeElements.some((part) => part.contains(element))) {
+        return [];
+      }
+      const box = element.getBoundingClientRect();
+      const name = element.dataset.part ?? element.tagName;
+      return [{ name, sides: [box.x, box.y, box.width, box.height] }];
+    });
+  }, freeParts);
 }
 
 function selectorOf(parts: ReadonlyArray<string>): string {

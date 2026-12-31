@@ -76,7 +76,10 @@ export async function prepareVisitor(page: Page, choice: CookieChoice | null): P
       Object.defineProperty(Navigator.prototype, 'userAgentData', { get: () => null });
       Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
       addEventListener('click', (event) => {
-        if (event.target instanceof Element && event.target.closest('a[target]') != null) {
+        const isOutsideLink = event
+          .composedPath()
+          .some((part) => part instanceof HTMLAnchorElement && part.hasAttribute('target'));
+        if (isOutsideLink) {
           event.preventDefault();
         }
       });

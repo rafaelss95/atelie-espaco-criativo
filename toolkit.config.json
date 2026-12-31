@@ -19,5 +19,6 @@
       "name": "privacy",
       "path": "/privacidade"
     }
-  ]
+  ],
+  "reexportPaths": ["src/worker.ts"]
 }

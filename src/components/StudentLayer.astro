@@ -44,6 +44,7 @@ const picture = layers[`/src/assets/students/${child}-${layer}.webp`];
     decoding="sync"
     fallbackFormat="webp"
     formats={['avif']}
+    pictureAttributes={{ class: 'picture' }}
     quality={60}
     sizes={`(width > 45rem) ${Math.ceil(picture.width * shownShares.computer)}px, ${Math.ceil(picture.width * shownShares.phone)}vw`}
     src={picture}

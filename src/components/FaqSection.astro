@@ -179,6 +179,7 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
 
   .faq-section-question {
     align-items: center;
+    cursor: pointer;
     display: flex;
     font-size: var(--font-size-15);
     font-weight: 900;
@@ -186,6 +187,7 @@ const speakers = [SchoolChildName.GIRL, SchoolChildName.BOY] as const;
     justify-content: space-between;
     line-height: var(--line-height-snug);
     list-style: none;
+    min-height: var(--touch-size);
     padding: var(--space-16) var(--space-18);
     transition:
       color var(--duration-250) ease,

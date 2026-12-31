@@ -1,5 +1,6 @@
 import type { Locator, Page, ViewportSize } from '@playwright/test';
 import { expect } from '@playwright/test';
+import type { Box } from '#tests/browser/helpers/boxes';
 import { copy } from '#source/copy';
 import { boxesOf, boxOf, overlaps } from '#tests/browser/helpers/boxes';
 import { holdPictures } from '#tests/browser/helpers/hold-pictures';
@@ -91,7 +92,7 @@ export async function expectWholeLabels(gallery: Locator): Promise<void> {
     ].map((parts) => boxesOf(parts)),
   );
   const scenes = slide.locator('[data-part="item-use-scene"]');
-  const measures = { half: 0.5, tolerance: PLACE_TOLERANCE_IN_PIXELS };
+  const measures = { frame, half: 0.5, tolerance: PLACE_TOLERANCE_IN_PIXELS };
   expect(await scenes.evaluateAll(cutThings, measures)).toStrictEqual([]);
   for (const box of await boxesOf(slide.locator('[data-part="item-use-name"]'))) {
     expect(box.x).toBeGreaterThanOrEqual(frame.x);
@@ -153,10 +154,9 @@ export async function visitPhotos(
   }
 }
 
-function cutThings(scenes: ReadonlyArray<Element>, { half, tolerance }: Measures): string[] {
+function cutThings(scenes: ReadonlyArray<Element>, { frame, half, tolerance }: Measures): string[] {
   return scenes.flatMap((scene) => {
     const box = scene.getBoundingClientRect();
-    const frame = scene.closest('[data-part="gallery-frame"]')?.getBoundingClientRect() ?? box;
     const style = getComputedStyle(scene);
     const height = box.height * Number(style.getPropertyValue('--things-height'));
     const width = box.width * Number(style.getPropertyValue('--things-width'));
@@ -164,11 +164,11 @@ function cutThings(scenes: ReadonlyArray<Element>, { half, tolerance }: Measures
     const top = box.y + (box.height - height) * half;
     const isWhole =
       left > frame.x - tolerance &&
-      left + width < frame.right + tolerance &&
+      left + width < frame.x + frame.width + tolerance &&
       top > frame.y - tolerance &&
-      top + height < frame.bottom + tolerance;
+      top + height < frame.y + frame.height + tolerance;
     return isWhole ? [] : [`${String(width)}x${String(height)}`];
   });
 }
 
-type Measures = { half: number; tolerance: number };
+type Measures = { frame: Box; half: number; tolerance: number };

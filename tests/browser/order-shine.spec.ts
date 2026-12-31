@@ -83,10 +83,13 @@ function shinesOf(button: Locator): Promise<Shine[]> {
 }
 
 function watchShines(): void {
-  document.addEventListener('animationstart', ({ pseudoElement, target }) => {
-    const shine = target instanceof Element ? target.closest('[data-part="shine"]') : null;
-    const button = shine?.parentElement;
-    if (shine != null && button != null) {
+  document.addEventListener('animationstart', (event) => {
+    const { pseudoElement } = event;
+    const shine = event
+      .composedPath()
+      .find((part) => part instanceof HTMLElement && part.dataset.part === 'shine');
+    const button = shine instanceof HTMLElement ? shine.parentElement : null;
+    if (shine instanceof HTMLElement && button != null) {
       const passCount = getComputedStyle(shine, pseudoElement).animationIterationCount;
       button.dataset.watchedShine = `${pseudoElement} ${passCount}`;
     }

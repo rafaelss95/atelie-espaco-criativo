@@ -22,7 +22,7 @@ const isOutside = isLink && !href.startsWith('/');
 const Tag = isLink ? 'a' : 'button';
 ---
 <Tag
-  class:list={['button', { lift: size !== ButtonSize.FULL }]}
+  class:list={['button', { lift: size !== ButtonSize.FULL, link: isLink }]}
   data-kind={dataKind}
   data-part={dataPart}
   data-shine={shouldShineOnArrival ? '' : undefined}

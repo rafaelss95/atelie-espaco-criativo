@@ -24,6 +24,7 @@ const { name } = Astro.props;
     fallbackFormat="webp"
     formats={['avif']}
     loading="lazy"
+    pictureAttributes={{ class: 'picture' }}
     quality={60}
     sizes="min(58.5vw, 20.625rem)"
     src={suppliesByName[name]}

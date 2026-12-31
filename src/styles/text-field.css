@@ -9,6 +9,7 @@
   border: 0.09375rem solid var(--color-control-border);
   border-radius: var(--radius-14);
   color: var(--color-control-text);
+  font-family: var(--font-text);
   font-size: var(--font-size-16);
   padding: var(--field-room-above, var(--space-16)) var(--space-14) var(--space-10);
   transition: border-color var(--duration-150) ease;
@@ -25,8 +26,8 @@
   opacity: 1;
 }
 
-.text-field [placeholder]:focus:placeholder-shown + span,
-.text-field [placeholder]:not(:placeholder-shown) + span {
+.text-field [placeholder]:focus:placeholder-shown + .text-field-label,
+.text-field [placeholder]:not(:placeholder-shown) + .text-field-label {
   background-color: var(--color-background);
   color: var(--color-text-accent-strong);
   font-size: var(--font-size-11);
@@ -40,7 +41,7 @@
   opacity: 0;
 }
 
-.text-field [placeholder]:not(:focus):placeholder-shown + span {
+.text-field [placeholder]:not(:focus):placeholder-shown + .text-field-label {
   color: var(--color-text-muted);
   font-size: var(--font-size-14);
   left: 0.75rem;
@@ -48,30 +49,7 @@
   top: var(--float-label-top);
 }
 
-.text-field input {
-  @media (--screen-from-60) {
-    min-height: 3rem;
-  }
-
-  @media (--screen-up-to-60) {
-    min-height: 3.25rem;
-  }
-}
-
-.text-field span {
-  font-weight: 800;
-  line-height: var(--line-height-flat);
-  pointer-events: none;
-  position: absolute;
-  transform: translateY(-50%);
-  z-index: var(--layer-raised);
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition: color var(--duration-150) ease, font-size var(--duration-200) ease, left var(--duration-200) ease, top var(--duration-200) ease;
-  }
-}
-
-.text-field textarea {
+.text-field-area {
   display: block;
   height: 100%;
 
@@ -84,11 +62,34 @@
   }
 }
 
-.text-field:has(textarea) {
+.text-field-input {
+  @media (--screen-from-60) {
+    min-height: 3rem;
+  }
+
+  @media (--screen-up-to-60) {
+    min-height: 3.25rem;
+  }
+}
+
+.text-field-label {
+  font-weight: 800;
+  line-height: var(--line-height-flat);
+  pointer-events: none;
+  position: absolute;
+  transform: translateY(-50%);
+  z-index: var(--layer-raised);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color var(--duration-150) ease, font-size var(--duration-200) ease, left var(--duration-200) ease, top var(--duration-200) ease;
+  }
+}
+
+.text-field:has(.text-field-area) {
   --float-label-top: 1.625rem;
 }
 
-.text-field:not(:has(textarea)) {
+.text-field:not(:has(.text-field-area)) {
   --float-label-top: 50%;
 
   @media (--screen-from-60) {

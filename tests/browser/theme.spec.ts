@@ -11,7 +11,7 @@ for (const path of ['/', '/catalogo/kit-basico']) {
     await themeSwitch.hover();
     await settlePage(page);
     const [looks] = await Promise.all([
-      page.locator('body').evaluate(watchLooks, WATCH_IN_MILLISECONDS),
+      page.locator('body *').evaluateAll(watchLooks, WATCH_IN_MILLISECONDS),
       themeSwitch.click(),
     ]);
     expect(looks.some(({ count }) => count === LOOKS_OF_A_CHANGE)).toBe(true);
@@ -19,9 +19,9 @@ for (const path of ['/', '/catalogo/kit-basico']) {
   });
 }
 
-function watchLooks(body: Element, duration: number): Promise<Look[]> {
+function watchLooks(parts: ReadonlyArray<Element>, duration: number): Promise<Look[]> {
   const { promise, resolve } = Promise.withResolvers<Look[]>();
-  const looks = new Map([...body.querySelectorAll('*')].map((part) => [part, new Set<string>()]));
+  const looks = new Map(parts.map((part) => [part, new Set<string>()]));
   let startTime = 0;
   const readLooks = (): void => {
     for (const [part, seen] of looks) {

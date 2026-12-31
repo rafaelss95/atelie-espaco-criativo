@@ -19,7 +19,7 @@ const picture = pictures[`${folder}/${label.pictureName}.webp`]?.default;
 type PictureModule = { default: ImageMetadata };
 ---
 {picture != null && (
-  <picture>
+  <picture class="picture">
     <PortraitSource
       media="(width <= 45rem) and (aspect-ratio <= 4 / 5)"
       names={names}

@@ -141,19 +141,19 @@ function escapedPictures(area: Locator): Promise<string[]> {
   return area
     .getByRole('img')
     .filter({ visible: true })
-    .evaluateAll(
-      (elements, tolerance) =>
-        elements.flatMap((element) => {
-          const box = element.getBoundingClientRect();
-          const picture = element.closest('picture') ?? element;
-          const frame = (picture.parentElement ?? element).getBoundingClientRect();
-          const isInside =
-            element.closest('[data-part="feedback-carousel"]') != null ||
-            box.width <= frame.width + tolerance;
-          return isInside ? [] : [element.getAttribute('alt') ?? element.tagName];
-        }),
-      EDGE_TOLERANCE_IN_PIXELS,
-    );
+    .or(area.locator('[data-part="feedback-carousel"]'))
+    .evaluateAll((elements, tolerance) => {
+      const carousel = elements.find((element) => element.dataset.part === 'feedback-carousel');
+      return elements.flatMap((element) => {
+        const box = element.getBoundingClientRect();
+        const picture =
+          element.parentElement instanceof HTMLPictureElement ? element.parentElement : element;
+        const frame = (picture.parentElement ?? element).getBoundingClientRect();
+        const isInside =
+          carousel?.contains(element) === true || box.width <= frame.width + tolerance;
+        return isInside ? [] : [element.getAttribute('alt') ?? element.tagName];
+      });
+    }, EDGE_TOLERANCE_IN_PIXELS);
 }
 
 async function fixedBoxes(page: Page): Promise<NamedBox[]> {

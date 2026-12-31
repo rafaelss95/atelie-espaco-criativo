@@ -37,6 +37,7 @@ const stickerSizeByName = {
               fallbackFormat="webp"
               formats={['avif']}
               loading="lazy"
+              pictureAttributes={{ class: 'picture' }}
               quality={65}
               sizes={stickerSizeByName[name]}
               src={picture}
@@ -49,7 +50,7 @@ const stickerSizeByName = {
         </button>
       ))}
     </div>
-    <ul class="label-sizes-list">
+    <ul class="label-sizes-list list">
       {labelSizes.map((size) => (
         <li class="label-sizes-item" data-part="label-size">
           <div class="label-sizes-text">
