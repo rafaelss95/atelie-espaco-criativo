@@ -18,7 +18,10 @@ test('the labels of the home page rest in the same place with and without motion
   page,
 }) => {
   const parts = page.locator(selectorOf(homeParts));
-  await expectSamePlaces(page, '/', () => Promise.resolve(parts));
+  await expectSamePlaces(page, '/', async () => {
+    await holdCarousel(page);
+    return parts;
+  });
 });
 
 test('the photo of a size rests in the same place with and without motion @safari', async ({
@@ -58,6 +61,12 @@ async function expectSamePlaces(
   await page.goto(path);
   const parts = await open();
   await expect.poll(async () => movedParts(places, await placesIn(parts))).toStrictEqual([]);
+}
+
+async function holdCarousel(page: Page): Promise<void> {
+  const carousel = page.locator('[data-part="kit-carousel"]');
+  await carousel.getByRole('link').first().focus();
+  await carousel.focus();
 }
 
 function movedParts(places: ReadonlyArray<Place>, others: ReadonlyArray<Place>): string[] {
