@@ -32,6 +32,5 @@ test('the production time of the shop goes from the shortest to the longest', ()
   expect(productionTimeRange(labels)).toStrictEqual({ longest: 7, shortest: 2 });
 });
 
-test('a shop without labels has no production time', () => {
-  expect(() => productionTimeRange([])).toThrow(MissingProductionTimeError);
-});
+test('a shop without labels has no production time', () =>
+  expect(() => productionTimeRange([])).toThrow(MissingProductionTimeError));

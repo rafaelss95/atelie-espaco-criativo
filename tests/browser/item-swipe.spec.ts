@@ -67,12 +67,12 @@ async function hurryPhotos(
   views: ReadonlyArray<string>,
   distance: number,
 ): Promise<void> {
-  const circle = circleOf(views, distance);
-  for (const view of [circle, circle].flat()) {
+  const circleViews = circleOf(views, distance);
+  for (const view of [circleViews, circleViews].flat()) {
     await swipe(gallery, distance);
     await expect(shownSlide(gallery)).toHaveAttribute('data-view', view);
   }
-  await expectPhoto(gallery, circle.at(-1) ?? '');
+  await expectPhoto(gallery, circleViews.at(-1) ?? '');
 }
 
 async function passPhotos(

@@ -11,9 +11,9 @@ export function letteredPhoto(pictureName: string): LetteredPhoto | null {
 
 export type LabelDesign = {
   arc?: string;
+  classLines: ReadonlyArray<LetteringLine>;
   layouts: ReadonlyArray<ReadonlyArray<LetteringLine>>;
   name: string;
-  schoolClass: ReadonlyArray<LetteringLine>;
   schoolLayouts?: ReadonlyArray<ReadonlyArray<LetteringLine>>;
 };
 

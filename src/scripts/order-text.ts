@@ -23,9 +23,7 @@ export function startOrderLinks({ signal }: Page): void {
   if (detail == null) {
     return;
   }
-  const update = (): void => {
-    refreshOrderLinks(detail);
-  };
+  const update = (): void => refreshOrderLinks(detail);
   detail.addEventListener('input', update, { signal });
   detail.addEventListener('change', update, { signal });
   update();

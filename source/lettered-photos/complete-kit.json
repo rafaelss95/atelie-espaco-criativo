@@ -1,6 +1,17 @@
 {
   "designs": [
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#cd1058",
+          "isUppercase": true,
+          "left": 124,
+          "middle": 66.25,
+          "room": 118,
+          "size": 21.12
+        }
+      ],
       "layouts": [
         [
           {
@@ -64,17 +75,6 @@
         ]
       ],
       "name": "large",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#cd1058",
-          "isUppercase": true,
-          "left": 124,
-          "middle": 66.25,
-          "room": 118,
-          "size": 21.12
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -110,6 +110,17 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#cd1058",
+          "isUppercase": true,
+          "left": 70,
+          "middle": 52.75,
+          "room": 112,
+          "size": 17.03
+        }
+      ],
       "layouts": [
         [
           {
@@ -173,17 +184,6 @@
         ]
       ],
       "name": "medium",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#cd1058",
-          "isUppercase": true,
-          "left": 70,
-          "middle": 52.75,
-          "room": 112,
-          "size": 17.03
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -219,6 +219,17 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#cd1058",
+          "isUppercase": true,
+          "left": 79,
+          "middle": 15.6,
+          "room": 100,
+          "size": 11.99
+        }
+      ],
       "layouts": [
         [
           {
@@ -233,17 +244,6 @@
         ]
       ],
       "name": "small",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#cd1058",
-          "isUppercase": true,
-          "left": 79,
-          "middle": 15.6,
-          "room": 100,
-          "size": 11.99
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -259,6 +259,17 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#cd1058",
+          "isUppercase": true,
+          "left": 65,
+          "middle": 54.75,
+          "room": 104,
+          "size": 17.03
+        }
+      ],
       "layouts": [
         [
           {
@@ -322,17 +333,6 @@
         ]
       ],
       "name": "keychain",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#cd1058",
-          "isUppercase": true,
-          "left": 65,
-          "middle": 54.75,
-          "room": 104,
-          "size": 17.03
-        }
-      ],
       "schoolLayouts": [
         [
           {

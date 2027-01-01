@@ -67,9 +67,7 @@ export class CapybaraWriter {
     this.#name = name;
     this.#pose = startPose(name);
     this.#signal = signal;
-    this.#tweens = new Tweens(signal, (elapsed) => {
-      this.#live(elapsed);
-    });
+    this.#tweens = new Tweens(signal, (elapsed) => this.#live(elapsed));
   }
 
   async writeOften(): Promise<void> {

@@ -11,18 +11,17 @@ const oneLine = [large];
 const twoLines = [large, small];
 const evenLines = [large, { ...large, middle: 90 }];
 
-test('a short name keeps the size of the drawing, in one line', () => {
+test('a short name keeps the size of the drawing, in one line', () =>
   expect(letteringLines('Ana', [oneLine, twoLines])).toStrictEqual([
     [{ baseline: large.middle + large.size * BASELINE_RATIO, size: large.size, text: 'Ana' }],
     [],
-  ]);
-});
+  ]));
 
 test('a long name breaks between words when two lines keep it larger', () => {
-  const [one, two] = letteringLines('Maria Eduarda Vasconcelos', [oneLine, evenLines]);
-  expect(one).toStrictEqual([]);
-  expect(two).toHaveLength(evenLines.length);
-  expect(two?.map(({ text }) => text).join(' ')).toBe('Maria Eduarda Vasconcelos');
+  const [first, second] = letteringLines('Maria Eduarda Vasconcelos', [oneLine, evenLines]);
+  expect(first).toStrictEqual([]);
+  expect(second).toHaveLength(evenLines.length);
+  expect(second?.map(({ text }) => text).join(' ')).toBe('Maria Eduarda Vasconcelos');
 });
 
 test('no line leaves its room', () => {
@@ -58,13 +57,11 @@ test('a small line never outgrows the line above it', () => {
   expect(second?.size).toBe(first?.size);
 });
 
-test('a label with no place for the words gets none', () => {
-  expect(letteringLines('Ana', [])).toStrictEqual([]);
-});
+test('a label with no place for the words gets none', () =>
+  expect(letteringLines('Ana', [])).toStrictEqual([]));
 
-test('one word writes nothing on a label drawn only for two lines', () => {
-  expect(letteringLines('Ana', [twoLines])).toStrictEqual([[]]);
-});
+test('one word writes nothing on a label drawn only for two lines', () =>
+  expect(letteringLines('Ana', [twoLines])).toStrictEqual([[]]));
 
 function widthOf({ length }: string): number {
   return length * HALF;

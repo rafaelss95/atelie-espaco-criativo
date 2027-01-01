@@ -98,13 +98,11 @@ class Marquee {
 export function startMarquee({ signal }: Page, parts: MarqueeParts): void {
   const { frame, track } = parts;
   const marquee = new Marquee(parts);
-  const visibility = new IntersectionObserver((entries) => {
-    marquee.show(entries.at(-1)?.isIntersecting ?? false);
-  });
+  const visibility = new IntersectionObserver((entries) =>
+    marquee.show(entries.at(-1)?.isIntersecting ?? false),
+  );
   visibility.observe(frame);
-  const size = new ResizeObserver(() => {
-    marquee.resize();
-  });
+  const size = new ResizeObserver(() => marquee.resize());
   size.observe(track);
   signal.addEventListener('abort', () => {
     visibility.unobserve(frame);

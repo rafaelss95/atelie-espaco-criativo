@@ -19,20 +19,10 @@ export function watchWriting({ form, onChange, signal }: Writing): void {
       tell(false);
     }
   };
-  form.addEventListener(
-    'focusin',
-    ({ target }) => {
-      tell(isWrittenField(target));
-    },
-    { signal },
-  );
-  form.addEventListener(
-    'focusout',
-    ({ relatedTarget }) => {
-      tell(isWrittenField(relatedTarget));
-    },
-    { signal },
-  );
+  form.addEventListener('focusin', ({ target }) => tell(isWrittenField(target)), { signal });
+  form.addEventListener('focusout', ({ relatedTarget }) => tell(isWrittenField(relatedTarget)), {
+    signal,
+  });
   document.addEventListener('mousedown', press, { capture: true, signal });
   for (const end of ['contextmenu', 'dragend', 'mouseup']) {
     document.addEventListener(end, release, { capture: true, signal });

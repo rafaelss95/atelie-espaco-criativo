@@ -21,15 +21,13 @@ test('the word stays alone when the choice inside the dialog goes away', () => {
   expect(dialogHref(href, { ...uses, view: '' })).toBe(`${PAGE}?onde-usar`);
 });
 
-test('an address holds one dialog at a time', () => {
-  expect(dialogHref(dialogHref(PAGE, picture), uses)).toBe(`${PAGE}?onde-usar=garrafas`);
-});
+test('an address holds one dialog at a time', () =>
+  expect(dialogHref(dialogHref(PAGE, picture), uses)).toBe(`${PAGE}?onde-usar=garrafas`));
 
-test('the word of a dialog comes after the rest of the address', () => {
+test('the word of a dialog comes after the rest of the address', () =>
   expect(dialogHref(`${PAGE}?origem=story#etiquetas`, picture)).toBe(
     `${PAGE}?origem=story&foto#etiquetas`,
-  );
-});
+  ));
 
 test('an address gives back the route and the view of its dialog', () => {
   for (const address of [picture, uses]) {
@@ -37,9 +35,8 @@ test('an address gives back the route and the view of its dialog', () => {
   }
 });
 
-test('the address of a page has no dialog', () => {
-  expect(dialogAddressFrom(`${PAGE}?origem=story`)).toBeNull();
-});
+test('the address of a page has no dialog', () =>
+  expect(dialogAddressFrom(`${PAGE}?origem=story`)).toBeNull());
 
 test.each(['', '#etiquetas', '?origem=story%20novo', '?origem=story#etiquetas'])(
   'the page below a dialog is the same page with "%s"',
@@ -49,6 +46,5 @@ test.each(['', '#etiquetas', '?origem=story%20novo', '?origem=story#etiquetas'])
   },
 );
 
-test('the address of a page keeps everything except the dialog', () => {
-  expect(pageHref(`${PAGE}?origem=story&foto#etiquetas`)).toBe(`${PAGE}?origem=story#etiquetas`);
-});
+test('the address of a page keeps everything except the dialog', () =>
+  expect(pageHref(`${PAGE}?origem=story&foto#etiquetas`)).toBe(`${PAGE}?origem=story#etiquetas`));

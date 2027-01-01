@@ -6,9 +6,7 @@ export async function holdFiles(page: Page, files: RegExp): Promise<() => void> 
     await permission;
     await route.continue();
   });
-  return () => {
-    resolve(true);
-  };
+  return () => resolve(true);
 }
 
 export function holdScripts(page: Page): Promise<() => void> {

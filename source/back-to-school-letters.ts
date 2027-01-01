@@ -1,4 +1,4 @@
-export const backToSchoolWords = [
+export const titleWords = [
   {
     height: 786,
     paths: [
