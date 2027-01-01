@@ -16,21 +16,19 @@ const unmeasuredBuilds = [
 ] as const;
 const visitsOnly = { ...sampleMetrics, recorderKey: null } as const;
 
-test.each(unmeasuredBuilds)('$name records no visit', ({ environment }) => {
-  expect(needsCookieBanner(metricsFor(environment))).toBe(false);
-});
+test.each(unmeasuredBuilds)('$name records no visit', ({ environment }) =>
+  expect(needsCookieBanner(metricsFor(environment))).toBe(false),
+);
 
-test.each(unmeasuredBuilds)('$name counts no visit', ({ environment }) => {
-  expect(visitsBeacon(metricsFor(environment))).toBeNull();
-});
+test.each(unmeasuredBuilds)('$name counts no visit', ({ environment }) =>
+  expect(visitsBeacon(metricsFor(environment))).toBeNull(),
+);
 
-test('a preview shows the texts of every metric', () => {
-  expect(describedMetrics({ WORKERS_CI_BRANCH: 'cursor/new-look' })).toStrictEqual(sampleMetrics);
-});
+test('a preview shows the texts of every metric', () =>
+  expect(describedMetrics({ WORKERS_CI_BRANCH: 'cursor/new-look' })).toStrictEqual(sampleMetrics));
 
-test('a local build shows only the texts of the metrics in use', () => {
-  expect(describedMetrics({})).toStrictEqual(metricsFor({}));
-});
+test('a local build shows only the texts of the metrics in use', () =>
+  expect(describedMetrics({})).toStrictEqual(metricsFor({})));
 
 test('the published site shows only the texts of the metrics in use', () => {
   const environment = { WORKERS_CI_BRANCH: 'main' };
@@ -49,13 +47,11 @@ test('the switch of the browser tests turns the count of visits on', () => {
   expect(beacon).toBe(`{"token":"${sampleMetrics.visitsToken}"}`);
 });
 
-test('the count of visits alone needs no notice', () => {
-  expect(needsCookieBanner(visitsOnly)).toBe(false);
-});
+test('the count of visits alone needs no notice', () =>
+  expect(needsCookieBanner(visitsOnly)).toBe(false));
 
-test('the recorder needs the notice', () => {
-  expect(needsCookieBanner({ ...visitsOnly, recorderKey: 'key' })).toBe(true);
-});
+test('the recorder needs the notice', () =>
+  expect(needsCookieBanner({ ...visitsOnly, recorderKey: 'key' })).toBe(true));
 
 test('the privacy policy without metrics speaks of the order and the device', () => {
   const titles = privacyTopics(metricsFor({})).map(({ title }) => title);

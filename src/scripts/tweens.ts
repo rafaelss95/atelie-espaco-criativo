@@ -26,15 +26,7 @@ export class Tweens {
 
   async play(duration: number, change: Change, ease: Ease = smoothly): Promise<void> {
     const { promise, resolve } = Promise.withResolvers<null>();
-    this.#running.add({
-      change,
-      duration,
-      ease,
-      finish: () => {
-        resolve(null);
-      },
-      time: 0,
-    });
+    this.#running.add({ change, duration, ease, finish: () => resolve(null), time: 0 });
     await promise;
     this.#signal.throwIfAborted();
   }

@@ -8,12 +8,10 @@ export enum ThemeName {
 }
 
 export async function saveTheme(page: Page, theme: ThemeName): Promise<void> {
-  await page.addInitScript(
-    ({ key, value }) => {
-      localStorage.setItem(key, value);
-    },
-    { key: THEME_STORAGE_KEY, value: theme },
-  );
+  await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), {
+    key: THEME_STORAGE_KEY,
+    value: theme,
+  });
 }
 
 export function tokenColor(page: Page, token: string): Promise<string> {

@@ -37,9 +37,7 @@ export function startMetrics({ signal }: Page): void {
     apply();
   };
   apply();
-  onPress('cookie-accept', signal, () => {
-    choose(CookieChoice.ACCEPTED);
-  });
+  onPress('cookie-accept', signal, () => choose(CookieChoice.ACCEPTED));
   onPress('cookie-refuse', signal, () => {
     choose(CookieChoice.REFUSED);
     if (memoryChoice != null) {

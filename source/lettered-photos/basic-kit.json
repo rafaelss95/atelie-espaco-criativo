@@ -1,6 +1,9 @@
 {
   "designs": [
     {
+      "classLines": [
+        { "anchor": "middle", "fill": "#ba0e4c", "left": -47, "middle": 4, "room": 118, "size": 24 }
+      ],
       "layouts": [
         [
           {
@@ -70,9 +73,6 @@
         ]
       ],
       "name": "rainbow",
-      "schoolClass": [
-        { "anchor": "middle", "fill": "#ba0e4c", "left": -47, "middle": 4, "room": 118, "size": 24 }
-      ],
       "schoolLayouts": [
         [
           {
@@ -105,6 +105,9 @@
       ]
     },
     {
+      "classLines": [
+        { "anchor": "middle", "fill": "#ba0e4c", "left": 2, "middle": -20, "room": 124, "size": 19 }
+      ],
       "layouts": [
         [
           {
@@ -174,9 +177,6 @@
         ]
       ],
       "name": "cloud",
-      "schoolClass": [
-        { "anchor": "middle", "fill": "#ba0e4c", "left": 2, "middle": -20, "room": 124, "size": 19 }
-      ],
       "schoolLayouts": [
         [
           {
@@ -209,6 +209,16 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#ba0e4c",
+          "left": 74,
+          "middle": 9.5,
+          "room": 130,
+          "size": 22
+        }
+      ],
       "layouts": [
         [
           {
@@ -278,16 +288,6 @@
         ]
       ],
       "name": "balloon",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#ba0e4c",
-          "left": 74,
-          "middle": 9.5,
-          "room": 130,
-          "size": 22
-        }
-      ],
       "schoolLayouts": [
         [
           {

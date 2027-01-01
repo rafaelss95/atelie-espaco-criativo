@@ -34,9 +34,7 @@ function startDialogGallery(
   if (gallery == null) {
     return;
   }
-  const close = (): void => {
-    pageGallery?.showView(gallery.view);
-  };
+  const close = (): void => pageGallery?.showView(gallery.view);
   const open = (): void => {
     gallery.showView(currentDialog()?.view ?? '');
     nameDialogView(gallery.view);
@@ -88,9 +86,7 @@ function startPageGallery(root: HTMLElement, signal: AbortSignal): ItemGallery |
 
 function startPinch(root: HTMLElement, gallery: ItemGallery, signal: AbortSignal): void {
   const frame = findPart('gallery-frame', HTMLElement, root);
-  const letGo = (): void => {
-    gallery.coast(0);
-  };
+  const letGo = (): void => gallery.coast(0);
   if (frame != null) {
     new PhotoPinch(frame, letGo).start(signal);
   }

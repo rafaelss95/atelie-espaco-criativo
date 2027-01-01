@@ -88,9 +88,7 @@ test('the footer stacks its texts when a wide phone enlarges the letters @no-tab
   await page.setViewportSize(largePhoneViewport);
   await openFooter(page);
   await enlargeText(page);
-  await expect(async () => {
-    expectStacked(await footerBoxes(page));
-  }).toPass();
+  await expect(async () => expectStacked(await footerBoxes(page))).toPass();
 });
 
 test('the footer sets the copyright on the right of a wide screen @no-tablet', async ({ page }) => {

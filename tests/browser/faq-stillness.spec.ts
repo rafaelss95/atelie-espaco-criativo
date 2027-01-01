@@ -101,13 +101,15 @@ function watchMoves(
     main.getBoundingClientRect().bottom,
     backToTop.getBoundingClientRect().top,
   ];
-  let start: number[] = [];
+  let startPlaces: number[] = [];
   let startTop = 0;
   const moves: Move[] = [];
   const { promise, resolve } = Promise.withResolvers<Move[]>();
   let startTime = 0;
   const measure = (): void => {
-    const distances = readPlaces().map((place, index) => Math.abs(place - (start[index] ?? 0)));
+    const distances = readPlaces().map((place, index) =>
+      Math.abs(place - (startPlaces[index] ?? 0)),
+    );
     const down = tapped.getBoundingClientRect().top - startTop;
     moves.push({ around: Math.max(...distances), down });
     if (performance.now() - startTime < duration) {
@@ -119,7 +121,7 @@ function watchMoves(
   document.addEventListener(
     'click',
     () => {
-      start = readPlaces();
+      startPlaces = readPlaces();
       startTop = tapped.getBoundingClientRect().top;
     },
     { capture: true, once: true },

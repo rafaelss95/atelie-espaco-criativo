@@ -3,13 +3,9 @@ import { findPart } from '#scripts/elements';
 import { readStored, StorageKind, STUDENT_WISH_STORAGE_KEY, writeStored } from '#scripts/storage';
 
 export function startStudentWish({ signal }: Page): void {
-  findPart('student-call', HTMLElement)?.addEventListener(
-    'click',
-    () => {
-      saveWish(true);
-    },
-    { signal },
-  );
+  findPart('student-call', HTMLElement)?.addEventListener('click', () => saveWish(true), {
+    signal,
+  });
   document.addEventListener(
     'astro:before-swap',
     ({ newDocument }) => {

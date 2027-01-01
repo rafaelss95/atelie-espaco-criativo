@@ -259,9 +259,7 @@ test('clearing the answer in another tab removes the ID and asks again', async (
   await openRecorded(page, '/');
   expect(await storedId(page)).toBeTruthy();
   const tab = await context.newPage();
-  await tab.addInitScript((key) => {
-    localStorage.removeItem(key);
-  }, COOKIE_CHOICE_STORAGE_KEY);
+  await tab.addInitScript((key) => localStorage.removeItem(key), COOKIE_CHOICE_STORAGE_KEY);
   await tab.goto('/apple-touch-icon.png');
   await expect(noticeOf(page)).toBeVisible();
   expect(await storedId(page)).toBeNull();
@@ -269,12 +267,10 @@ test('clearing the answer in another tab removes the ID and asks again', async (
 
 async function answerInNewTab(context: BrowserContext, choice: CookieChoice): Promise<void> {
   const tab = await context.newPage();
-  await tab.addInitScript(
-    ([key, value]) => {
-      localStorage.setItem(key, value);
-    },
-    [COOKIE_CHOICE_STORAGE_KEY, choice] as const,
-  );
+  await tab.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+    COOKIE_CHOICE_STORAGE_KEY,
+    choice,
+  ] as const);
   await tab.goto('/apple-touch-icon.png');
 }
 

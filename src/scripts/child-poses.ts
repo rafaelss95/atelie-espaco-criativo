@@ -25,9 +25,9 @@ export function between({ high, low }: Range): number {
 
 export function draw<T extends string>(
   weights: Readonly<Record<T, number>>,
-  recent: ReadonlyArray<T>,
+  recentNames: ReadonlyArray<T>,
 ): T | null {
-  const [latest, previous] = recent;
+  const [latest, previous] = recentNames;
   const options = namesOf(weights).flatMap((name) => {
     const weight = weights[name] * (name === previous ? RECENT_SHARE : 1);
     return name === latest ? [] : [{ name, weight }];

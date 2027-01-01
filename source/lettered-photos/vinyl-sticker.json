@@ -1,6 +1,18 @@
 {
   "designs": [
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#4a260e",
+          "left": 0,
+          "middle": 5,
+          "room": 330,
+          "size": 62,
+          "stroke": "#fae2cd",
+          "strokeWidth": 0.051
+        }
+      ],
       "layouts": [
         [
           {
@@ -70,18 +82,6 @@
         ]
       ],
       "name": "sticker",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#4a260e",
-          "left": 0,
-          "middle": 5,
-          "room": 330,
-          "size": 62,
-          "stroke": "#fae2cd",
-          "strokeWidth": 0.051
-        }
-      ],
       "schoolLayouts": [
         [
           {

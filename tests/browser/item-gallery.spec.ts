@@ -100,8 +100,8 @@ for (const { distance, name } of [
     await page.goto(KIT_PATH);
     const gallery = pageGallery(page);
     const arrow = gallery.getByRole('button', { name });
-    const circle = circleOf(kitViews, distance);
-    for (const view of [circle, circle].flat()) {
+    const circleViews = circleOf(kitViews, distance);
+    for (const view of [circleViews, circleViews].flat()) {
       await arrow.click();
       await expectPhoto(gallery, view);
       await expect(arrow).toBeFocused();

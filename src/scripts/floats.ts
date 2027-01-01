@@ -10,9 +10,7 @@ export function startFloats(page: Page): void {
   const { signal, state } = page;
   const main = document.querySelector('main');
   const backToTop = findPart('back-to-top', HTMLElement);
-  const place = (): void => {
-    placeFloats(page);
-  };
+  const place = (): void => placeFloats(page);
   const syncBackToTop = (): void => {
     if (backToTop != null) {
       backToTop.hidden = main == null || main.scrollTop <= BACK_TO_TOP_THRESHOLD_IN_PIXELS;
@@ -71,8 +69,6 @@ function watchContentSize({ signal }: Page, main: HTMLElement | null, place: () 
   const sections = [findParts('footer', HTMLElement), [...(main?.children ?? [])]];
   for (const section of sections.flat()) {
     contentObserver.observe(section);
-    signal.addEventListener('abort', () => {
-      contentObserver.unobserve(section);
-    });
+    signal.addEventListener('abort', () => contentObserver.unobserve(section));
   }
 }

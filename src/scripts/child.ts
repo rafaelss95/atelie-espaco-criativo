@@ -187,9 +187,7 @@ export class SchoolChild {
 
   async rest(pause: Range): Promise<void> {
     const { promise, resolve } = Promise.withResolvers<null>();
-    setTimeout(() => {
-      resolve(null);
-    }, between(pause));
+    setTimeout(() => resolve(null), between(pause));
     await promise;
     await this.#waitForScreen();
     this.#signal.throwIfAborted();

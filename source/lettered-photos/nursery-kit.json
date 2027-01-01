@@ -1,6 +1,16 @@
 {
   "designs": [
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#101012",
+          "left": 57,
+          "middle": 21,
+          "room": 78,
+          "size": 14.5
+        }
+      ],
       "layouts": [
         [
           {
@@ -76,16 +86,6 @@
         ]
       ],
       "name": "dinosaur",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#101012",
-          "left": 57,
-          "middle": 21,
-          "room": 78,
-          "size": 14.5
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -100,6 +100,16 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#101012",
+          "left": 100,
+          "middle": -1,
+          "room": 120,
+          "size": 13.5
+        }
+      ],
       "layouts": [
         [
           {
@@ -140,16 +150,6 @@
         ]
       ],
       "name": "strip",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#101012",
-          "left": 100,
-          "middle": -1,
-          "room": 120,
-          "size": 13.5
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -164,6 +164,9 @@
       ]
     },
     {
+      "classLines": [
+        { "anchor": "middle", "fill": "#101012", "left": 38, "middle": 27, "room": 64, "size": 15 }
+      ],
       "layouts": [
         [
           {
@@ -239,9 +242,6 @@
         ]
       ],
       "name": "keychain",
-      "schoolClass": [
-        { "anchor": "middle", "fill": "#101012", "left": 38, "middle": 27, "room": 64, "size": 15 }
-      ],
       "schoolLayouts": [
         [
           {
@@ -267,6 +267,9 @@
       ]
     },
     {
+      "classLines": [
+        { "anchor": "middle", "fill": "#101012", "left": 38, "middle": 10, "room": 72, "size": 17 }
+      ],
       "layouts": [
         [
           {
@@ -342,9 +345,6 @@
         ]
       ],
       "name": "round",
-      "schoolClass": [
-        { "anchor": "middle", "fill": "#101012", "left": 38, "middle": 10, "room": 72, "size": 17 }
-      ],
       "schoolLayouts": [
         [
           {

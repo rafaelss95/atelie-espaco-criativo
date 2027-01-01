@@ -34,9 +34,7 @@ export function startKitCarousel({ signal }: Page): void {
     },
     { signal },
   );
-  const observer = new ResizeObserver(() => {
-    ring.resize();
-  });
+  const observer = new ResizeObserver(() => ring.resize());
   observer.observe(carousel);
   signal.addEventListener('abort', () => {
     observer.unobserve(carousel);
@@ -89,7 +87,5 @@ function passOften(ring: KitRing, carousel: HTMLElement, signal: AbortSignal): v
     nextAt = Date.now() + REST_IN_MILLISECONDS;
     ring.pass();
   }, CHECK_IN_MILLISECONDS);
-  signal.addEventListener('abort', () => {
-    clearInterval(timer);
-  });
+  signal.addEventListener('abort', () => clearInterval(timer));
 }

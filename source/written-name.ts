@@ -10,9 +10,9 @@ const letters = {
 export const nameSheet = { baseline: 100, height: 116, letterGap: 14, top: -8 } as const;
 export const writtenName = write('bigL', 'smallA', 'smallI', 'smallL', 'smallA');
 
-function write(...name: ReadonlyArray<keyof typeof letters>): WrittenName {
+function write(...names: ReadonlyArray<keyof typeof letters>): WrittenName {
   let width = 0;
-  const written = name.map((letter) => {
+  const written = names.map((letter) => {
     const start = width;
     width += letters[letter].width + nameSheet.letterGap;
     return { start, strokes: letters[letter].strokes };

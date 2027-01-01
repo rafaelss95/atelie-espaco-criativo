@@ -4,19 +4,15 @@ import { shareImageUrl, siteUrl } from '#source/site-url';
 
 const SHARE_IMAGE_PATH = '/assets/back-to-school-share.jpg';
 
-test('builds every address of the site from the official one', () => {
-  expect(siteUrl('/catalogo/kit-basico')).toBe(`${shop.website}/catalogo/kit-basico`);
-});
+test('builds every address of the site from the official one', () =>
+  expect(siteUrl('/catalogo/kit-basico')).toBe(`${shop.website}/catalogo/kit-basico`));
 
 test.each([undefined, 'main'])(
   'shares the picture of the official site on the branch %s',
-  (branch) => {
-    expect(shareImageUrl(branch)).toBe(`${shop.website}${SHARE_IMAGE_PATH}`);
-  },
+  (branch) => expect(shareImageUrl(branch)).toBe(`${shop.website}${SHARE_IMAGE_PATH}`),
 );
 
-test('shares the picture of the preview itself', () => {
+test('shares the picture of the preview itself', () =>
   expect(shareImageUrl('cursor/new-Look')).toBe(
     `https://cursor-new-look-${shop.workerHost}${SHARE_IMAGE_PATH}`,
-  );
-});
+  ));

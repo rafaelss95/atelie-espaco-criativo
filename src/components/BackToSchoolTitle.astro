@@ -1,12 +1,12 @@
 ---
-import { backToSchoolWords } from '#source/back-to-school-letters';
+import { titleWords } from '#source/back-to-school-letters';
 import { copy } from '#source/copy';
 
 const text = copy.text.schoolLabelsChip;
 const [, link] = text.split(' ');
 ---
 <div aria-label={text} class="back-to-school-title" role="img">
-  {backToSchoolWords.map(({ height, paths, width }, wordIndex) => (
+  {titleWords.map(({ height, paths, width }, wordIndex) => (
     <svg
       aria-hidden="true"
       class="back-to-school-title-word"
