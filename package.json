@@ -6,7 +6,7 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.0",
-    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#865451deedf2fe50e3d842584a881e9182688bd8",
+    "@rafaelss95/toolkit": "github:rafaelss95/toolkit#a9589125417c3711041cd7d33883f9a0d3117b2e",
     "@types/node": "22.20.7",
     "@vitest/coverage-v8": "5.1.2",
     "astro": "7.4.14",
