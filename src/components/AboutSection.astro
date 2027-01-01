@@ -25,6 +25,7 @@ import { yearsBetween } from '#source/years-between';
             fallbackFormat="webp"
             formats={['avif']}
             loading="lazy"
+            pictureAttributes={{ class: 'picture' }}
             quality={60}
             sizes="(width <= 45rem) and (orientation: portrait) calc((100vw - 2.75rem) * 0.71), min(100vw - 5.25rem, 20rem)"
             src={owner}

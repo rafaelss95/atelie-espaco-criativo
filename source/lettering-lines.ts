@@ -11,8 +11,10 @@ export function letteringLines(
     const texts = splitName(words, spots.length);
     return texts.length === spots.length ? writtenLines(texts, spots) : [];
   });
-  const [best] = written.toSorted((one, other) => worthOf(other) - worthOf(one));
-  return written.map((lines) => (lines === best ? lines : []));
+  const [best] = written
+    .map((lines) => ({ lines, worth: worthOf(lines) }))
+    .toSorted((one, other) => other.worth - one.worth);
+  return written.map((lines) => (lines === best?.lines ? lines : []));
 }
 
 function averageOf(numbers: ReadonlyArray<number>): number {

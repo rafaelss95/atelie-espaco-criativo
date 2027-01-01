@@ -1,6 +1,19 @@
 {
   "designs": [
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#de180e",
+          "isUppercase": true,
+          "left": 58,
+          "middle": 20,
+          "room": 84,
+          "size": 18.5,
+          "stroke": "#ffffff",
+          "strokeWidth": 0.138
+        }
+      ],
       "layouts": [
         [
           {
@@ -70,19 +83,6 @@
         ]
       ],
       "name": "wide",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#de180e",
-          "isUppercase": true,
-          "left": 58,
-          "middle": 20,
-          "room": 84,
-          "size": 18.5,
-          "stroke": "#ffffff",
-          "strokeWidth": 0.138
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -124,6 +124,19 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#de180e",
+          "isUppercase": true,
+          "left": 60,
+          "middle": 42,
+          "room": 84,
+          "size": 19,
+          "stroke": "#ffffff",
+          "strokeWidth": 0.133
+        }
+      ],
       "layouts": [
         [
           {
@@ -193,19 +206,6 @@
         ]
       ],
       "name": "tall",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#de180e",
-          "isUppercase": true,
-          "left": 60,
-          "middle": 42,
-          "room": 84,
-          "size": 19,
-          "stroke": "#ffffff",
-          "strokeWidth": 0.133
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -247,6 +247,19 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#de180e",
+          "isUppercase": true,
+          "left": 27,
+          "middle": 55,
+          "room": 70,
+          "size": 19,
+          "stroke": "#ffffff",
+          "strokeWidth": 0.13
+        }
+      ],
       "layouts": [
         [
           {
@@ -316,19 +329,6 @@
         ]
       ],
       "name": "tilted",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#de180e",
-          "isUppercase": true,
-          "left": 27,
-          "middle": 55,
-          "room": 70,
-          "size": 19,
-          "stroke": "#ffffff",
-          "strokeWidth": 0.13
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -370,6 +370,7 @@
       ]
     },
     {
+      "classLines": [],
       "layouts": [
         [
           {
@@ -438,8 +439,7 @@
           }
         ]
       ],
-      "name": "large",
-      "schoolClass": []
+      "name": "large"
     }
   ],
   "example": {

@@ -1,6 +1,18 @@
 {
   "designs": [
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#1b84d0",
+          "left": 50,
+          "middle": -7.5,
+          "room": 190,
+          "size": 25.89,
+          "stroke": "#fafbfe",
+          "strokeWidth": 0.232
+        }
+      ],
       "layouts": [
         [
           {
@@ -70,18 +82,6 @@
         ]
       ],
       "name": "large",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#1b84d0",
-          "left": 50,
-          "middle": -7.5,
-          "room": 190,
-          "size": 25.89,
-          "stroke": "#fafbfe",
-          "strokeWidth": 0.232
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -120,6 +120,18 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#1b84d0",
+          "left": 24,
+          "middle": -10.25,
+          "room": 136,
+          "size": 17.03,
+          "stroke": "#fafbfe",
+          "strokeWidth": 0.176
+        }
+      ],
       "layouts": [
         [
           {
@@ -189,18 +201,6 @@
         ]
       ],
       "name": "medium",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#1b84d0",
-          "left": 24,
-          "middle": -10.25,
-          "room": 136,
-          "size": 17.03,
-          "stroke": "#fafbfe",
-          "strokeWidth": 0.176
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -239,6 +239,18 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#1b84d0",
+          "left": 18,
+          "middle": 3,
+          "room": 104,
+          "size": 13.62,
+          "stroke": "#fafbfe",
+          "strokeWidth": 0.22
+        }
+      ],
       "layouts": [
         [
           {
@@ -308,18 +320,6 @@
         ]
       ],
       "name": "small",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#1b84d0",
-          "left": 18,
-          "middle": 3,
-          "room": 104,
-          "size": 13.62,
-          "stroke": "#fafbfe",
-          "strokeWidth": 0.22
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -336,6 +336,18 @@
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#1b84d0",
+          "left": 18,
+          "middle": 0.85,
+          "room": 96,
+          "size": 12.67,
+          "stroke": "#fafbfe",
+          "strokeWidth": 0.237
+        }
+      ],
       "layouts": [
         [
           {
@@ -405,18 +417,6 @@
         ]
       ],
       "name": "slim",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#1b84d0",
-          "left": 18,
-          "middle": 0.85,
-          "room": 96,
-          "size": 12.67,
-          "stroke": "#fafbfe",
-          "strokeWidth": 0.237
-        }
-      ],
       "schoolLayouts": [
         [
           {

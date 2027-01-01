@@ -10,14 +10,13 @@ const labels = await activeSchoolLabels();
 const pictureNames = [...labels.map(({ pictureName }) => pictureName), GIFT_NAME];
 const photos = pictureNames.flatMap((pictureName) => letteredPhoto(pictureName) ?? []);
 
-test('the photo of every item and of the gift has the measures of its labels', () => {
-  expect(photos).toHaveLength(pictureNames.length);
-});
+test('the photo of every item and of the gift has the measures of its labels', () =>
+  expect(photos).toHaveLength(pictureNames.length));
 
 test('every photo has a place for the name, one for the school, and one for the class', () => {
   for (const { designs } of photos) {
     expect(designs.flatMap(({ layouts }) => layouts)).not.toStrictEqual([]);
-    expect(designs.flatMap(({ schoolClass }) => schoolClass)).not.toStrictEqual([]);
+    expect(designs.flatMap(({ classLines }) => classLines)).not.toStrictEqual([]);
     expect(designs.flatMap(({ schoolLayouts = [] }) => schoolLayouts)).not.toStrictEqual([]);
   }
 });
@@ -53,15 +52,15 @@ test('every label has a whole matrix', () => {
 });
 
 test('only the kits have an upright photo', () => {
-  const upright = labels.filter(({ pictureName }) => letteredPhoto(pictureName)?.portrait != null);
+  const uprightLabels = labels.filter(
+    ({ pictureName }) => letteredPhoto(pictureName)?.portrait != null,
+  );
   const kits = labels.filter(({ category }) => category === SchoolLabelCategory.KIT);
-  expect(upright).toStrictEqual(kits);
+  expect(uprightLabels).toStrictEqual(kits);
 });
 
-test('a picture with no measures has no letters', () => {
-  expect(letteredPhoto('coala')).toBeNull();
-});
+test('a picture with no measures has no letters', () => expect(letteredPhoto('coala')).toBeNull());
 
-function isWithoutSchool({ schoolClass, schoolLayouts = [] }: LabelDesign): boolean {
-  return schoolClass.length > 0 && schoolLayouts.length === 0;
+function isWithoutSchool({ classLines, schoolLayouts = [] }: LabelDesign): boolean {
+  return classLines.length > 0 && schoolLayouts.length === 0;
 }

@@ -111,9 +111,7 @@ export class ItemGallery {
     }
     startPhotoPeek(this.#choices, this, signal);
     for (const arrow of this.#arrows) {
-      const pass = (): void => {
-        this.pass(arrow.dataset.step === '1' ? 1 : -1);
-      };
+      const pass = (): void => this.pass(arrow.dataset.step === '1' ? 1 : -1);
       arrow.addEventListener('click', pass, { signal });
     }
     for (const pin of findParts('item-use-pin', HTMLElement, this.#track)) {

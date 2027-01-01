@@ -10,8 +10,11 @@ const { ariaLabel, id, part = id } = Astro.props;
   .section {
     display: flex;
     flex-direction: column;
+    margin-inline: auto;
+    max-width: var(--page-width);
     padding: var(--section-space) 0;
     position: relative;
+    width: 100%;
 
     @media (--screen-from-45) {
       gap: var(--space-32);

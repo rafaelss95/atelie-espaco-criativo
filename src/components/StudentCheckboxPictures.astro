@@ -13,9 +13,11 @@ const { alt } = Astro.props;
   <Picture
     alt={alt}
     class="student-checkbox-pictures-labels"
+    data-part="label-paper"
     decoding="sync"
     fallbackFormat="webp"
     formats={['avif']}
+    pictureAttributes={{ class: 'picture' }}
     quality={60}
     sizes="(width > 45rem) 20rem, 100vw"
     src={labels}

@@ -32,7 +32,6 @@ import {
   tabletViewport,
 } from '#tests/browser/helpers/viewports';
 
-const HALF = 0.5;
 const KIT_PATH = '/catalogo/kit-basico';
 const LAST_KIT_VIEW = 'grandes';
 const PUSH_IN_PIXELS = 60;
@@ -101,8 +100,8 @@ for (const { distance, name } of [
     await page.goto(KIT_PATH);
     const gallery = pageGallery(page);
     const arrow = gallery.getByRole('button', { name });
-    const circle = circleOf(kitViews, distance);
-    for (const view of [circle, circle].flat()) {
+    const circleViews = circleOf(kitViews, distance);
+    for (const view of [circleViews, circleViews].flat()) {
       await arrow.click();
       await expectPhoto(gallery, view);
       await expect(arrow).toBeFocused();
@@ -309,8 +308,12 @@ for (const viewport of [desktopViewport, largeDesktopViewport, phoneViewport]) {
     }) => {
       const gallery = await openGalleryWithoutMotion(page, path, viewport);
       await visitPhotos(gallery, views, async () => {
+        const { width } = await boxOf(gallery.locator('[data-part="gallery-frame"]'));
         const scenes = shownSlide(gallery).locator('[data-part="item-use-scene"]');
-        for (const share of await scenes.evaluateAll(sideShares, HALF)) {
+        for (const share of await scenes.evaluateAll(sideShares, {
+          frameWidth: width,
+          half: 0.5,
+        })) {
           expect(share).toBeGreaterThanOrEqual(SIDE_SHARE);
         }
       });
@@ -353,11 +356,15 @@ async function expectEasyToTouch(page: Page, choices: Locator): Promise<void> {
   }
 }
 
-function sideShares(scenes: ReadonlyArray<Element>, half: number): ReadonlyArray<number> {
+function sideShares(
+  scenes: ReadonlyArray<Element>,
+  measures: ShareMeasures,
+): ReadonlyArray<number> {
   return scenes.map((scene) => {
-    const frame = scene.closest('[data-part="gallery-frame"]')?.getBoundingClientRect();
     const share = Number(getComputedStyle(scene).getPropertyValue('--things-width'));
     const { width } = scene.getBoundingClientRect();
-    return frame == null ? 0 : (1 - (width * share) / frame.width) * half;
+    return (1 - (width * share) / measures.frameWidth) * measures.half;
   });
 }
+
+type ShareMeasures = { frameWidth: number; half: number };

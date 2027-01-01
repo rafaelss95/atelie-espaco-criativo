@@ -36,6 +36,7 @@ type LayerModule = { default: ImageMetadata };
     fallbackFormat="webp"
     formats={['avif']}
     loading="eager"
+    pictureAttributes={{ class: 'picture' }}
     quality={60}
     sizes={`(width > 60rem) ${Math.floor(picture.width * shownShares.computer)}px, (width > 45rem) ${Math.floor(picture.width * shownShares.tablet)}px, ${Math.floor(picture.width * shownShares.phone)}px`}
     src={picture}

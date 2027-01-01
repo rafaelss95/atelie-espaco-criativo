@@ -38,9 +38,8 @@ const PAIR = 2;
 const RATING = 4;
 const SEVERAL = 5;
 
-test('the home page has the address of the shop', () => {
-  expect(copy.pages.home.canonical).toBe(`${shop.website}/`);
-});
+test('the home page has the address of the shop', () =>
+  expect(copy.pages.home.canonical).toBe(`${shop.website}/`));
 
 test('writes the values into the feedbacks', () => {
   expect(feedbackDetails('Kit Ideal', 'Aracaju/SE')).toBe('Kit Ideal • Aracaju/SE');

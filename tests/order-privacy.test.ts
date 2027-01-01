@@ -8,13 +8,11 @@ const CHILD_NAME = "Helena D'Ávila (Lena)";
 const ORDER_ADDRESS = whatsappMeHref(labelOrderName(CHILD_NAME));
 const SAFE_ADDRESS = `https://wa.me/${shop.whatsapp}`;
 
-test('an order link loses its message', () => {
-  expect(withoutOrderMessage(ORDER_ADDRESS)).toBe(SAFE_ADDRESS);
-});
+test('an order link loses its message', () =>
+  expect(withoutOrderMessage(ORDER_ADDRESS)).toBe(SAFE_ADDRESS));
 
-test('a text without an order link stays the same', () => {
-  expect(withoutOrderMessage('school-label')).toBe('school-label');
-});
+test('a text without an order link stays the same', () =>
+  expect(withoutOrderMessage('school-label')).toBe('school-label'));
 
 test('an event loses the message of the order wherever it is', () => {
   const event = {
@@ -40,6 +38,4 @@ test('a recording passes as it is', () => {
   expect(withoutOrderMessages(recording)).toBe(recording);
 });
 
-test('a dropped event stays dropped', () => {
-  expect(withoutOrderMessages(null)).toBeNull();
-});
+test('a dropped event stays dropped', () => expect(withoutOrderMessages(null)).toBeNull());

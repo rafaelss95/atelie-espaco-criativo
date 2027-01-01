@@ -17,7 +17,7 @@ test('the pencil of the capybara stays on the letter it writes @safari', async (
   await openLabel(page);
   const misses: number[] = [];
   await expect(async () => {
-    misses.push(...(await labelOf(page).evaluate(pencilMisses)));
+    misses.push(...(await pencilAndStrokes(page).evaluateAll(pencilMisses)));
     expect(misses.length).toBeGreaterThan(SAMPLE_COUNT);
   }).toPass({ intervals: [SAMPLE_TIME_IN_MILLISECONDS] });
   expect(Math.max(...misses)).toBeLessThan(MISS_IN_PIXELS);
@@ -26,12 +26,14 @@ test('the pencil of the capybara stays on the letter it writes @safari', async (
 test('the capybara writes a name, erases it and writes it again @no-tablet', async ({ page }) => {
   await openLabel(page);
   const name = nameOf(page);
-  const strokes = await name.locator('path').count();
-  await expect.poll(() => name.evaluate(shownStrokes), wholeRound).toBe(strokes);
+  const strokes = await strokesOf(name).count();
+  await expect.poll(() => strokesOf(name).evaluateAll(countShown), wholeRound).toBe(strokes);
   await expect(name).toHaveAttribute('style', /clip-path/u, wholeRound);
-  await expect.poll(() => name.evaluate(shownStrokes), wholeRound).toBeLessThan(strokes);
+  await expect
+    .poll(() => strokesOf(name).evaluateAll(countShown), wholeRound)
+    .toBeLessThan(strokes);
   await expect(name).not.toHaveAttribute('style', /clip-path/u);
-  await expect.poll(() => name.evaluate(shownStrokes), wholeRound).toBe(strokes);
+  await expect.poll(() => strokesOf(name).evaluateAll(countShown), wholeRound).toBe(strokes);
 });
 
 test('the capybara starts over each time the visitor comes back to it @no-tablet', async ({
@@ -39,23 +41,23 @@ test('the capybara starts over each time the visitor comes back to it @no-tablet
 }) => {
   await openLabel(page);
   const name = nameOf(page);
-  await expect.poll(() => name.evaluate(shownStrokes)).toBeGreaterThan(1);
+  await expect.poll(() => strokesOf(name).evaluateAll(countShown)).toBeGreaterThan(1);
   await page.locator('[data-part="hero-stage"]').scrollIntoViewIfNeeded();
   await expect(labelOf(page)).toHaveAttribute('data-resting', '');
   await expect(name).not.toHaveAttribute('data-written');
   await labelOf(page).scrollIntoViewIfNeeded();
   await expect(name).toHaveAttribute('data-written', '');
-  expect(await name.evaluate(shownStrokes)).toBeLessThanOrEqual(1);
+  expect(await strokesOf(name).evaluateAll(countShown)).toBeLessThanOrEqual(1);
 });
 
 test('the capybara rests beside a whole name with reduced motion', async ({ page }) => {
   await openLabel(page);
   const name = nameOf(page);
-  await expect.poll(() => name.evaluate(shownStrokes)).toBeGreaterThan(0);
+  await expect.poll(() => strokesOf(name).evaluateAll(countShown)).toBeGreaterThan(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(name).toHaveAttribute('data-written', '');
-  const strokes = await name.locator('path').count();
-  await expect.poll(() => name.evaluate(shownStrokes)).toBe(strokes);
+  const strokes = await strokesOf(name).count();
+  await expect.poll(() => strokesOf(name).evaluateAll(countShown)).toBe(strokes);
   await expect(labelOf(page).locator('[data-pose][style*="transform"]')).toHaveCount(0);
 });
 
@@ -80,6 +82,10 @@ for (const viewport of [desktopViewport, tabletViewport, phoneViewport, narrowPh
   });
 }
 
+function countShown(strokes: ReadonlyArray<Element>): number {
+  return strokes.filter((stroke) => getComputedStyle(stroke).visibility === 'visible').length;
+}
+
 function labelOf(page: Page): Locator {
   return page.locator('[data-part="blank-label"]');
 }
@@ -93,12 +99,19 @@ async function openLabel(page: Page): Promise<void> {
   await labelOf(page).scrollIntoViewIfNeeded();
 }
 
-function pencilMisses(label: Element): number[] {
-  const point = label.querySelector('[data-part="pencil-point"]')?.getBoundingClientRect();
-  return [...label.querySelectorAll<SVGPathElement>('[data-written] path')].flatMap((path) => {
+function pencilAndStrokes(page: Page): Locator {
+  return labelOf(page).locator('[data-part="pencil-point"], [data-written] path');
+}
+
+function pencilMisses(parts: ReadonlyArray<HTMLElement | SVGElement>): number[] {
+  const point = parts.find((part) => part.dataset.part === 'pencil-point')?.getBoundingClientRect();
+  return parts.flatMap((path) => {
+    if (point == null || !(path instanceof SVGPathElement)) {
+      return [];
+    }
     const left = Number(path.style.strokeDashoffset.replace('px', ''));
     const matrix = path.getScreenCTM();
-    if (point == null || matrix == null || path.style.visibility === 'hidden' || !(left > 0)) {
+    if (matrix == null || path.style.visibility === 'hidden' || !(left > 0)) {
       return [];
     }
     const end = path.getPointAtLength(path.getTotalLength() - left).matrixTransform(matrix);
@@ -106,8 +119,6 @@ function pencilMisses(label: Element): number[] {
   });
 }
 
-function shownStrokes(name: Element): number {
-  return [...name.querySelectorAll('path')].filter(
-    (path) => getComputedStyle(path).visibility === 'visible',
-  ).length;
+function strokesOf(name: Locator): Locator {
+  return name.locator('path');
 }

@@ -35,14 +35,14 @@ test('a short name takes one line above its class', () => {
 });
 
 test('a long name breaks between words and keeps their order', () => {
-  const [large, medium, small] = marks.map((mark) =>
+  const [largeLines, mediumLines, smallLines] = marks.map((mark) =>
     linesOf(mark, LONG_NAME, '').map(({ text }) => text),
   );
-  expect(large).toHaveLength(LARGEST_NAME_LINE_COUNT);
-  expect(medium).toStrictEqual(large);
-  expect(small).toHaveLength(SMALL_NAME_LINE_COUNT);
-  expect(large?.join(' ')).toBe(LONG_NAME);
-  expect(small?.join(' ')).toBe(LONG_NAME);
+  expect(largeLines).toHaveLength(LARGEST_NAME_LINE_COUNT);
+  expect(mediumLines).toStrictEqual(largeLines);
+  expect(smallLines).toHaveLength(SMALL_NAME_LINE_COUNT);
+  expect(largeLines?.join(' ')).toBe(LONG_NAME);
+  expect(smallLines?.join(' ')).toBe(LONG_NAME);
 });
 
 test('no line leaves the room of its label', () => {
@@ -144,9 +144,7 @@ test('a label with no place for the school keeps the name and the class', () => 
   ]);
 });
 
-test('an unknown shape has no lines', () => {
-  expect(linesOf('X', 'Ana', '')).toStrictEqual([]);
-});
+test('an unknown shape has no lines', () => expect(linesOf('X', 'Ana', '')).toStrictEqual([]));
 
 function linesOf(shape: string, name: string, schoolClass: string): ReadonlyArray<LabelLine> {
   return labelNameLines(shape, { name, school: '', schoolClass }, widthOf);

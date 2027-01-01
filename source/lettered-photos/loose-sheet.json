@@ -1,6 +1,7 @@
 {
   "designs": [
     {
+      "classLines": [],
       "layouts": [
         [
           {
@@ -37,20 +38,30 @@
           }
         ]
       ],
-      "name": "princess",
-      "schoolClass": []
+      "name": "princess"
     },
     {
-      "layouts": [],
-      "name": "princessClass",
-      "schoolClass": [
+      "classLines": [
         { "anchor": "start", "fill": "#be0e3a", "left": 0, "middle": -15, "room": 105, "size": 23 }
       ],
+      "layouts": [],
+      "name": "princessClass",
       "schoolLayouts": [
         [{ "anchor": "start", "fill": "#be0e3a", "left": 0, "middle": 7, "room": 118, "size": 16 }]
       ]
     },
     {
+      "classLines": [
+        {
+          "anchor": "start",
+          "fill": "#161c3c",
+          "isUppercase": true,
+          "left": 33,
+          "middle": 33.75,
+          "room": 84,
+          "size": 17.03
+        }
+      ],
       "layouts": [
         [
           {
@@ -89,17 +100,6 @@
         ]
       ],
       "name": "hero",
-      "schoolClass": [
-        {
-          "anchor": "start",
-          "fill": "#161c3c",
-          "isUppercase": true,
-          "left": 33,
-          "middle": 33.75,
-          "room": 84,
-          "size": 17.03
-        }
-      ],
       "schoolLayouts": [
         [
           {
@@ -115,6 +115,7 @@
       ]
     },
     {
+      "classLines": [],
       "layouts": [
         [
           {
@@ -151,10 +152,10 @@
           }
         ]
       ],
-      "name": "car",
-      "schoolClass": []
+      "name": "car"
     },
     {
+      "classLines": [],
       "layouts": [
         [
           {
@@ -185,13 +186,10 @@
           }
         ]
       ],
-      "name": "boy",
-      "schoolClass": []
+      "name": "boy"
     },
     {
-      "layouts": [],
-      "name": "boyClass",
-      "schoolClass": [
+      "classLines": [
         {
           "anchor": "middle",
           "fill": "#fcfcff",
@@ -201,6 +199,8 @@
           "size": 22
         }
       ],
+      "layouts": [],
+      "name": "boyClass",
       "schoolLayouts": [
         [
           {
@@ -215,6 +215,7 @@
       ]
     },
     {
+      "classLines": [],
       "layouts": [
         [
           {
@@ -245,13 +246,10 @@
           }
         ]
       ],
-      "name": "smallBoy",
-      "schoolClass": []
+      "name": "smallBoy"
     },
     {
-      "layouts": [],
-      "name": "smallBoyClass",
-      "schoolClass": [
+      "classLines": [
         {
           "anchor": "middle",
           "fill": "#fcfcff",
@@ -261,6 +259,8 @@
           "size": 9
         }
       ],
+      "layouts": [],
+      "name": "smallBoyClass",
       "schoolLayouts": [
         [
           {
@@ -275,6 +275,7 @@
       ]
     },
     {
+      "classLines": [],
       "layouts": [
         [
           {
@@ -305,11 +306,20 @@
           }
         ]
       ],
-      "name": "square",
-      "schoolClass": []
+      "name": "square"
     },
     {
       "arc": "M-33 -0.29A33 33 0 0 1 32.99 -0.86",
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#fcfcff",
+          "left": 0,
+          "middle": 33.74,
+          "room": 46,
+          "size": 14.33
+        }
+      ],
       "layouts": [
         [
           {
@@ -322,17 +332,7 @@
           }
         ]
       ],
-      "name": "round",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#fcfcff",
-          "left": 0,
-          "middle": 33.74,
-          "room": 46,
-          "size": 14.33
-        }
-      ]
+      "name": "round"
     }
   ],
   "example": {

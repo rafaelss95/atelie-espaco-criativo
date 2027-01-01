@@ -12,8 +12,8 @@ export function contrastOf(one: string, other: string): number {
 }
 
 export function partsThatEaseColor(root: Locator): Promise<string[]> {
-  return root.evaluate((element) =>
-    [element, ...element.querySelectorAll('*')].flatMap((part) => {
+  return root.or(root.locator('*')).evaluateAll((parts) =>
+    parts.flatMap((part) => {
       const { transitionDuration, transitionProperty } = getComputedStyle(part);
       const easesColor = transitionDuration !== '0s' && /all|color/u.test(transitionProperty);
       return easesColor ? [part.id] : [];

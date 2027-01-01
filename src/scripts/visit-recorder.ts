@@ -114,11 +114,7 @@ function resume(recorder: PostHog, accepted: Consent): void {
 }
 
 function scheduleLoad(options: RecorderOptions, accepted: Consent): void {
-  const start = (): void => {
-    whenIdle(() => {
-      load(options, accepted);
-    });
-  };
+  const start = (): void => whenIdle(() => load(options, accepted));
   if (document.readyState === 'complete') {
     start();
     return;

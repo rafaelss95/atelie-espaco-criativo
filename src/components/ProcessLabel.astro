@@ -13,6 +13,7 @@ const { sizes = 'min(46vw, 17.25rem)' } = Astro.props;
   fallbackFormat="webp"
   formats={['avif']}
   loading="lazy"
+  pictureAttributes={{ class: 'picture' }}
   quality={65}
   sizes={sizes}
   src={label}

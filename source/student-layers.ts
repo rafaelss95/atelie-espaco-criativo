@@ -1,8 +1,8 @@
 import { SchoolChildName } from '#source/school-child-name';
 
 export const studentLayers = {
-  [SchoolChildName.BOY]: { back: [], front: 'head' },
-  [SchoolChildName.GIRL]: { back: ['head'], front: 'face' },
+  [SchoolChildName.BOY]: { backLayers: [], front: 'head' },
+  [SchoolChildName.GIRL]: { backLayers: ['head'], front: 'face' },
 } satisfies Record<SchoolChildName, StudentLayers>;
 
-type StudentLayers = { back: ReadonlyArray<string>; front: string };
+type StudentLayers = { backLayers: ReadonlyArray<string>; front: string };

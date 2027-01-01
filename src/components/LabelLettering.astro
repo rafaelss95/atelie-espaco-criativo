@@ -22,7 +22,7 @@ const wholePaper = `M${String(left)} ${String(top)}H${String(right)}V${String(bo
   viewBox={`${String(left)} ${String(top)} ${String(width)} ${String(height)}`}
 >
   <defs>
-    {designs.map(({ arc, layouts, name, schoolClass, schoolLayouts = [] }) => (
+    {designs.map(({ arc, classLines, layouts, name, schoolLayouts = [] }) => (
       <g data-part="lettering-design" id={`${idPrefix}-${name}`}>
         {arc != null && <path d={arc} fill="none" id={`${idPrefix}-arc`} />}
         {layouts.length > 0 && (
@@ -35,9 +35,9 @@ const wholePaper = `M${String(left)} ${String(top)}H${String(right)}V${String(bo
             ))}
           </g>
         )}
-        {schoolClass.length > 0 && (
+        {classLines.length > 0 && (
           <g data-field="schoolClass" data-part="lettering-field">
-            <LetteringLayout lines={schoolClass} />
+            <LetteringLayout lines={classLines} />
           </g>
         )}
         {schoolLayouts.length > 0 && (

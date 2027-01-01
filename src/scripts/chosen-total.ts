@@ -13,9 +13,7 @@ export function startChosenTotal({ signal }: Page): void {
   if (form == null) {
     return;
   }
-  const update = (): void => {
-    showTotals(form);
-  };
+  const update = (): void => showTotals(form);
   form.addEventListener('change', update, { signal });
   update();
 }

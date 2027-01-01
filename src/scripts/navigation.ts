@@ -10,13 +10,9 @@ const SCROLL_SPY_SLACK_IN_PIXELS = 4;
 
 export function startNavigation({ signal }: Page): void {
   const menuToggle = findPart('menu-toggle', HTMLButtonElement);
-  menuToggle?.addEventListener(
-    'click',
-    () => {
-      setMenu(menuToggle.ariaExpanded !== 'true');
-    },
-    { signal },
-  );
+  menuToggle?.addEventListener('click', () => setMenu(menuToggle.ariaExpanded !== 'true'), {
+    signal,
+  });
   document.addEventListener(
     'click',
     (event) => {
@@ -30,9 +26,7 @@ export function startNavigation({ signal }: Page): void {
   updateScrollSpy();
   if (!isReturning()) {
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        scrollToHash(signal);
-      });
+      requestAnimationFrame(() => scrollToHash(signal));
     });
   }
   addEventListener(

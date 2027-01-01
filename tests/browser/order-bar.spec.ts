@@ -68,6 +68,7 @@ test('the bar stays away when the shopper goes back to the end of an order @safa
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-part="kit-carousel"]')).toBeVisible();
   await page.goBack();
+  await expect(page).toHaveURL(KIT_PATH);
   await expect(page.locator('[data-part="label-order-link"]')).toBeInViewport();
   await expect(barOf(page)).toBeHidden();
 });

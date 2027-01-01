@@ -14,16 +14,12 @@ export function startPhotoPeek(
   const trail = new MouseTrail(signal);
   let timer: ReturnType<typeof setTimeout> | null = null;
   let restingChoice: EventTarget | null = null;
-  const forget = (): void => {
-    clearTimeout(timer ?? undefined);
-  };
+  const forget = (): void => clearTimeout(timer ?? undefined);
   const leave = (): void => {
     if (restingChoice != null) {
       forget();
       restingChoice = null;
-      timer = setTimeout(() => {
-        gallery.stopPeek();
-      }, RETURN_IN_MILLISECONDS);
+      timer = setTimeout(() => gallery.stopPeek(), RETURN_IN_MILLISECONDS);
     }
   };
   const rest = (event: PointerEvent): void => {
@@ -31,9 +27,7 @@ export function startPhotoPeek(
     if (restingChoice !== currentTarget && pointerType === 'mouse' && !trail.isStill(event)) {
       forget();
       restingChoice = currentTarget;
-      timer = setTimeout(() => {
-        gallery.peek(places.get(currentTarget) ?? 0);
-      }, PAUSE_IN_MILLISECONDS);
+      timer = setTimeout(() => gallery.peek(places.get(currentTarget) ?? 0), PAUSE_IN_MILLISECONDS);
     }
   };
   for (const choice of choices) {

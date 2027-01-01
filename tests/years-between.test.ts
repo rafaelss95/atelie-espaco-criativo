@@ -22,9 +22,9 @@ test.each([
   ['2025-10-09', '2026-10-08', 0],
   ['2025-10-09', '2026-10-09', 1],
   ['2026-05-01', '2026-05-01', 0],
-])('from %s to %s there are %d whole years', (start, end, yearCount) => {
-  expect(yearsBetween(calendarDateFrom(start), calendarDateFrom(end))).toBe(yearCount);
-});
+])('from %s to %s there are %d whole years', (start, end, yearCount) =>
+  expect(yearsBetween(calendarDateFrom(start), calendarDateFrom(end))).toBe(yearCount),
+);
 
 test('a start after the end is refused', () => {
   const [start, end] = [calendarDateFrom('2026-05-02'), calendarDateFrom('2026-05-01')];

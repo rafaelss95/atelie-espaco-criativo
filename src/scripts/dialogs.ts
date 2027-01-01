@@ -12,9 +12,7 @@ import { DIALOG_OPENING_EVENT } from '#source/dialog';
 
 export function startDialogs({ signal }: Page): void {
   const dialogs = findParts('dialog', HTMLDialogElement);
-  const show = (): void => {
-    showCurrent(dialogs);
-  };
+  const show = (): void => showCurrent(dialogs);
   for (const dialog of dialogs) {
     startDialog(dialog, signal);
   }

@@ -84,13 +84,13 @@ test('a label font that comes late leaves no name in the size of another font @s
   await page.goto(KIT_PATH, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('body')).toHaveAttribute('data-page-ready', 'true');
   await fillOrder(page, crowdedOrder);
-  const early = await sizesOf(page);
+  const earlySizes = await sizesOf(page);
   release();
-  await expect.poll(() => sizesOf(page)).not.toStrictEqual(early);
-  const late = await sizesOf(page);
+  await expect.poll(() => sizesOf(page)).not.toStrictEqual(earlySizes);
+  const lateSizes = await sizesOf(page);
   await fillOrder(page, { ...crowdedOrder, name: '' });
   await fillOrder(page, crowdedOrder);
-  expect(late).toStrictEqual(await sizesOf(page));
+  expect(lateSizes).toStrictEqual(await sizesOf(page));
 });
 
 for (const { example, labelCount, path } of items) {

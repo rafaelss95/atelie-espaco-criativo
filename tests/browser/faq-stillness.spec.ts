@@ -74,7 +74,11 @@ async function movesOf(page: Page, tapped: Locator): Promise<Move[]> {
   await tapped.hover();
   await settlePage(page);
   const [moves] = await Promise.all([
-    tapped.evaluate(watchMoves, WATCH_IN_MILLISECONDS),
+    page
+      .getByRole('main')
+      .or(tapped)
+      .or(page.locator('[data-part="footer"], [data-part="back-to-top"]'))
+      .evaluateAll(watchMoves, WATCH_IN_MILLISECONDS),
     tapped.click(),
   ]);
   expect(moves.length).toBeGreaterThan(0);
@@ -85,22 +89,27 @@ function question(page: Page, text: string): Locator {
   return page.locator('[data-part="faq-item"]').filter({ hasText: text }).locator('summary');
 }
 
-function watchMoves(tapped: Element, duration: number): Promise<Move[]> {
-  const footer = document.querySelector('[data-part="footer"]');
-  const main = document.querySelector('main');
-  const backToTop = document.querySelector('[data-part="back-to-top"]');
+function watchMoves(
+  [main, tapped, footer, backToTop]: ReadonlyArray<Element>,
+  duration: number,
+): Promise<Move[]> {
+  if (main == null || tapped == null || footer == null || backToTop == null) {
+    throw new TypeError('The page misses a part to watch.');
+  }
   const readPlaces = (): number[] => [
-    footer?.getBoundingClientRect().top ?? 0,
-    main?.getBoundingClientRect().bottom ?? 0,
-    backToTop?.getBoundingClientRect().top ?? 0,
+    footer.getBoundingClientRect().top,
+    main.getBoundingClientRect().bottom,
+    backToTop.getBoundingClientRect().top,
   ];
-  let start: number[] = [];
+  let startPlaces: number[] = [];
   let startTop = 0;
   const moves: Move[] = [];
   const { promise, resolve } = Promise.withResolvers<Move[]>();
   let startTime = 0;
   const measure = (): void => {
-    const distances = readPlaces().map((place, index) => Math.abs(place - (start[index] ?? 0)));
+    const distances = readPlaces().map((place, index) =>
+      Math.abs(place - (startPlaces[index] ?? 0)),
+    );
     const down = tapped.getBoundingClientRect().top - startTop;
     moves.push({ around: Math.max(...distances), down });
     if (performance.now() - startTime < duration) {
@@ -112,7 +121,7 @@ function watchMoves(tapped: Element, duration: number): Promise<Move[]> {
   document.addEventListener(
     'click',
     () => {
-      start = readPlaces();
+      startPlaces = readPlaces();
       startTop = tapped.getBoundingClientRect().top;
     },
     { capture: true, once: true },

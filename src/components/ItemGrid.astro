@@ -10,7 +10,7 @@ type Props = {
 
 const { schoolLabels, width } = Astro.props;
 ---
-<ul class="item-grid" data-width={width}>
+<ul class="item-grid list" data-width={width}>
   {schoolLabels.map((label) => (
     <li class="item-grid-entry">
       <ItemCard label={label} />

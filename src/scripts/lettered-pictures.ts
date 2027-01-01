@@ -47,13 +47,7 @@ class LetteredPicture {
   }
 
   start(signal: AbortSignal): void {
-    this.#picture?.addEventListener(
-      'load',
-      () => {
-        this.#show();
-      },
-      { signal },
-    );
+    this.#picture?.addEventListener('load', () => this.#show(), { signal });
   }
 
   write(): void {

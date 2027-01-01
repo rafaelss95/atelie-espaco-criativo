@@ -9,7 +9,7 @@ import type { SchoolChildName } from '#source/school-child-name';
 type Props = { child: SchoolChildName; place: StudentPlace };
 
 const { child, place } = Astro.props;
-const { back, front } = studentLayers[child];
+const { backLayers, front } = studentLayers[child];
 const drawings = {
   [StudentPlace.HOME]: [ChildDrawing.FILL],
   [StudentPlace.ORDER]: [ChildDrawing.OUTLINE, ChildDrawing.FILL],
@@ -25,7 +25,7 @@ const drawings = {
     <span class="student-pose" data-pose="figure">
       {drawings.map((drawing) => (
         <span class="student-drawing" data-drawing={drawing}>
-          {back.map((layer) => (
+          {backLayers.map((layer) => (
             <StudentHead
               child={child}
               drawing={drawing}

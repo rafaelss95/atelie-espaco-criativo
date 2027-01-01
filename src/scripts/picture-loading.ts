@@ -15,9 +15,7 @@ function startPictureLoading(
     frame.toggleAttribute('data-loading', isLoading);
     loading?.toggleAttribute('data-running', isLoading);
   };
-  const settle = (): void => {
-    show(false);
-  };
+  const settle = (): void => show(false);
   show(!picture.complete);
   picture.addEventListener('error', settle, { signal });
   picture.addEventListener('load', settle, { signal });

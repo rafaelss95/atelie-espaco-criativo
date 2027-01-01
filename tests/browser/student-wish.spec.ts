@@ -172,9 +172,16 @@ async function openWithoutScripts(page: Page): Promise<void> {
 
 function watchPrice(barePrice: string): void {
   const look = (): void => {
-    const prices = [...document.querySelectorAll('[data-part="chosen-total"]')];
-    if (prices.some(({ textContent }) => textContent.trim() === barePrice)) {
-      document.documentElement.toggleAttribute('data-bare-price', true);
+    const parts = document.createTreeWalker(document, NodeFilter.SHOW_ELEMENT);
+    while (parts.nextNode() != null) {
+      const part = parts.currentNode;
+      if (
+        part instanceof HTMLElement &&
+        part.dataset.part === 'chosen-total' &&
+        part.textContent.trim() === barePrice
+      ) {
+        document.documentElement.toggleAttribute('data-bare-price', true);
+      }
     }
     requestAnimationFrame(look);
   };

@@ -42,16 +42,15 @@ export function splitName(words: ReadonlyArray<string>, lineCount: number): Read
   if (lineCount === 1 || words.length < lineCount) {
     return [words.join(' ')];
   }
-  const splits = words
-    .slice(0, words.length - lineCount + 1)
-    .map((_word, index) =>
-      [
-        words.slice(0, index + 1).join(' '),
-        splitName(words.slice(index + 1), lineCount - 1),
-      ].flat(),
-    );
-  const [best = words] = splits.toSorted((one, other) => longestLine(one) - longestLine(other));
-  return best;
+  const splitNames = words.slice(0, words.length - lineCount + 1).map((_word, index) => {
+    const lines = [
+      words.slice(0, index + 1).join(' '),
+      splitName(words.slice(index + 1), lineCount - 1),
+    ].flat();
+    return { lines, longest: longestLine(lines) };
+  });
+  const [best] = splitNames.toSorted((one, other) => one.longest - other.longest);
+  return best?.lines ?? words;
 }
 
 function brokenLayout(

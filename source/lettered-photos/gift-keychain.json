@@ -1,6 +1,18 @@
 {
   "designs": [
     {
+      "classLines": [
+        {
+          "anchor": "middle",
+          "fill": "#4a260e",
+          "left": 0,
+          "middle": 5.5,
+          "room": 196,
+          "size": 34,
+          "stroke": "#fae2cd",
+          "strokeWidth": 0.066
+        }
+      ],
       "layouts": [
         [
           {
@@ -70,18 +82,6 @@
         ]
       ],
       "name": "keychain",
-      "schoolClass": [
-        {
-          "anchor": "middle",
-          "fill": "#4a260e",
-          "left": 0,
-          "middle": 5.5,
-          "room": 196,
-          "size": 34,
-          "stroke": "#fae2cd",
-          "strokeWidth": 0.066
-        }
-      ],
       "schoolLayouts": [
         [
           {

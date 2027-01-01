@@ -47,8 +47,8 @@ export function startDrag(carousel: HTMLElement, ring: DraggedRing, signal: Abor
     carousel.toggleAttribute('data-dragged', true);
     ring.shift(latest.across - event.clientX, event.timeStamp);
     const oldest = event.timeStamp - SAMPLE_IN_MILLISECONDS;
-    const recent = drag.samples.filter(({ time }) => time > oldest);
-    drag.samples = [...recent, sampleOf(event)];
+    const recentSamples = drag.samples.filter(({ time }) => time > oldest);
+    drag.samples = [...recentSamples, sampleOf(event)];
   };
   const release = (event: PointerEvent): void => {
     if (drag != null) {
@@ -93,9 +93,9 @@ function sampleOf({ clientX, timeStamp }: PointerEvent): Sample {
 }
 
 function speedOf(samples: ReadonlyArray<Sample>, now: number): number {
-  const recent = samples.filter(({ time }) => time > now - SAMPLE_IN_MILLISECONDS);
-  const [first] = recent;
-  const last = recent.at(-1);
+  const recentSamples = samples.filter(({ time }) => time > now - SAMPLE_IN_MILLISECONDS);
+  const [first] = recentSamples;
+  const last = recentSamples.at(-1);
   if (first == null || last == null || last.time === first.time) {
     return 0;
   }
