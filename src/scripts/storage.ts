@@ -38,7 +38,7 @@ export function writeStored(kind: StorageKind, key: string, value: string | null
   }
 }
 
-function inOneLine(script: (...values: never[]) => void): string {
+function inOneLine(script: (...values: ReadonlyArray<never>) => void): string {
   return String(script).replaceAll(LINE_BREAK_PATTERN, ' ');
 }
 

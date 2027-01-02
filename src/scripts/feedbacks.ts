@@ -20,7 +20,7 @@ export async function hydrateFeedbacks(page: Page): Promise<void> {
   startMarquee(page, { cards, frame: carousel, track });
 }
 
-function cardsOf(feedbacks: ReadonlyArray<FeedbackRecord>): HTMLElement[] {
+function cardsOf(feedbacks: ReadonlyArray<FeedbackRecord>): ReadonlyArray<HTMLElement> {
   return feedbacks.flatMap((feedback) => {
     const card = cloneTemplate('feedback-card-template', HTMLElement);
     if (card == null) {
@@ -30,7 +30,7 @@ function cardsOf(feedbacks: ReadonlyArray<FeedbackRecord>): HTMLElement[] {
       'aria-label',
       feedbackRatingAriaLabel(feedback.rating, MAXIMUM_RATING),
     );
-    const texts: [string, string][] = [
+    const texts = [
       ['feedback-text', feedback.text],
       ['feedback-name', feedback.name],
       [
@@ -40,7 +40,7 @@ function cardsOf(feedbacks: ReadonlyArray<FeedbackRecord>): HTMLElement[] {
           feedbackPlace(feedback.city, feedback.countryDivision),
         ),
       ],
-    ];
+    ] as const;
     for (const [name, text] of texts) {
       const element = findPart(name, HTMLElement, card);
       if (element != null) {

@@ -54,7 +54,7 @@ export function horizontalOverflow(page: Page): Promise<number> {
   return page.getByRole('main').evaluate((element) => element.scrollWidth - element.clientWidth);
 }
 
-export function overlappingPairs(boxes: ReadonlyArray<NamedBox>): string[] {
+export function overlappingPairs(boxes: ReadonlyArray<NamedBox>): ReadonlyArray<string> {
   return boxes.flatMap((one, index) =>
     boxes
       .slice(index + 1)

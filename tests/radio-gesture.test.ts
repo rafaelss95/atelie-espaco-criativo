@@ -21,7 +21,7 @@ test('an amount sticks its stickers', async () => {
   ]);
 });
 
-async function gesturesOf(slug: string): Promise<RadioGesture[][]> {
+async function gesturesOf(slug: string): Promise<ReadonlyArray<RadioGesture[]>> {
   const labels = await activeSchoolLabels();
   const options = labels.find((label) => label.slug === slug)?.options ?? [];
   return options.map(({ choices, kind }) => choices.map((choice) => radioGesture(kind, choice)));

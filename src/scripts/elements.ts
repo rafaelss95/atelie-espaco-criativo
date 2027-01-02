@@ -39,7 +39,7 @@ export function findParts<T extends Element>(
   name: string,
   kind: ElementKind<T>,
   root: ParentNode = document,
-): T[] {
+): ReadonlyArray<T> {
   return [...root.querySelectorAll(partSelector(name))].flatMap((element) =>
     element instanceof kind ? [element] : [],
   );

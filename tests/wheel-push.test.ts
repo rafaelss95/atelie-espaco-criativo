@@ -30,7 +30,7 @@ test('a push that comes while another one slows down counts too', () =>
 test('a push too weak to be meant does not count', () =>
   expect(startsOf(slowingDistances.map(() => WEAK_IN_PIXELS))).toStrictEqual([]));
 
-function startsOf(distances: ReadonlyArray<number>): number[] {
+function startsOf(distances: ReadonlyArray<number>): ReadonlyArray<number> {
   const push = new WheelPush();
   return distances.flatMap((distance, index) =>
     push.isNew(distance, index * FRAME_IN_MILLISECONDS) ? [index] : [],

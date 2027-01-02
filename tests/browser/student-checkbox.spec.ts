@@ -315,7 +315,7 @@ function movesIn(card: Element): Move[] {
   });
 }
 
-function movingProperties(part: Locator): Promise<string[]> {
+function movingProperties(part: Locator): Promise<ReadonlyArray<string>> {
   return part.evaluate((element) =>
     element
       .getAnimations({ subtree: true })

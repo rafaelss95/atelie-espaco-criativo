@@ -133,4 +133,4 @@ function watchDrifts(
   return promise;
 }
 
-type Watch = { duration: number; positions: number[] };
+type Watch = { duration: number; positions: ReadonlyArray<number> };

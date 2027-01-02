@@ -82,7 +82,7 @@ for (const viewport of [
   });
 }
 
-function sidesOf(stickers: Locator): Promise<number[]> {
+function sidesOf(stickers: Locator): Promise<ReadonlyArray<number>> {
   return stickers.evaluateAll((elements) =>
     elements.flatMap((element) => {
       const { height, width } = getComputedStyle(element);

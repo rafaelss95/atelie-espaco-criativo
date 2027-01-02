@@ -234,7 +234,7 @@ export class SchoolChild {
     this.#isBlinking = false;
   }
 
-  #partsOf(name: string): HTMLElement[] {
+  #partsOf(name: string): ReadonlyArray<HTMLElement> {
     return [...this.#root.querySelectorAll<HTMLElement>(`[data-pose="${name}"]`)];
   }
 }

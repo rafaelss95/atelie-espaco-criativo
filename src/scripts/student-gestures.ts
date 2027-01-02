@@ -67,7 +67,7 @@ export async function cheer(child: SchoolChild): Promise<void> {
   cheerCounts.set(child, cheersOf(child) - 1);
 }
 
-export function turnedOutward(child: SchoolChild, steps: ReadonlyArray<Step>): Step[] {
+export function turnedOutward(child: SchoolChild, steps: ReadonlyArray<Step>): ReadonlyArray<Step> {
   return steps.map(({ turnInDegrees = 0, ...step }) => ({
     ...step,
     turnInDegrees: -child.toward * turnInDegrees,

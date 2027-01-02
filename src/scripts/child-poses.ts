@@ -67,7 +67,7 @@ export function toFrame({ easing, moment, ...pose }: Step): Keyframe {
   };
 }
 
-function namesOf<T extends string>(weights: Readonly<Record<T, number>>): T[] {
+function namesOf<T extends string>(weights: Readonly<Record<T, number>>): ReadonlyArray<T> {
   const names: T[] = [];
   for (const name in weights) {
     if (!Object.hasOwn(weights, name)) {

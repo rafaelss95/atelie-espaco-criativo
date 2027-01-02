@@ -83,7 +83,7 @@ function movedParts(places: ReadonlyArray<Place>, others: ReadonlyArray<Place>):
   return places.length === others.length ? moved : [...moved, 'another number of parts'];
 }
 
-async function placesIn(parts: Locator): Promise<Place[]> {
+async function placesIn(parts: Locator): Promise<ReadonlyArray<Place>> {
   await settlePage(parts.page());
   return parts.locator('*').evaluateAll((elements, freeNames) => {
     const freeElements = elements.filter((element) =>

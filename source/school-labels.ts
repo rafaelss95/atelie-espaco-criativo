@@ -54,7 +54,7 @@ function optionalText(value: unknown): string | null {
   return typeof value === 'string' ? value : null;
 }
 
-function schoolLabelOf(row: DatabaseRow, tone: SchoolLabelTone): SchoolLabel[] {
+function schoolLabelOf(row: DatabaseRow, tone: SchoolLabelTone): ReadonlyArray<SchoolLabel> {
   const items = parsedJson(row.items_json);
   const options = parsedJson(row.options_json);
   const { category } = row;
