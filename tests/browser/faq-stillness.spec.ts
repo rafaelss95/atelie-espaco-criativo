@@ -70,7 +70,7 @@ async function expectWholeAnswer(page: Page, text: string): Promise<void> {
   expect(card.y + card.height).toBeLessThanOrEqual(footer.y);
 }
 
-async function movesOf(page: Page, tapped: Locator): Promise<Move[]> {
+async function movesOf(page: Page, tapped: Locator): Promise<ReadonlyArray<Move>> {
   await tapped.hover();
   await settlePage(page);
   const [moves] = await Promise.all([
@@ -96,12 +96,12 @@ function watchMoves(
   if (main == null || tapped == null || footer == null || backToTop == null) {
     throw new TypeError('The page misses a part to watch.');
   }
-  const readPlaces = (): number[] => [
+  const readPlaces = (): ReadonlyArray<number> => [
     footer.getBoundingClientRect().top,
     main.getBoundingClientRect().bottom,
     backToTop.getBoundingClientRect().top,
   ];
-  let startPlaces: number[] = [];
+  let startPlaces: ReadonlyArray<number> = [];
   let startTop = 0;
   const moves: Move[] = [];
   const { promise, resolve } = Promise.withResolvers<Move[]>();

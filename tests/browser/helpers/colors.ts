@@ -11,7 +11,7 @@ export function contrastOf(one: string, other: string): number {
   return (Math.max(...lights) + GLARE) / (Math.min(...lights) + GLARE);
 }
 
-export function partsThatEaseColor(root: Locator): Promise<string[]> {
+export function partsThatEaseColor(root: Locator): Promise<ReadonlyArray<string>> {
   return root.or(root.locator('*')).evaluateAll((parts) =>
     parts.flatMap((part) => {
       const { transitionDuration, transitionProperty } = getComputedStyle(part);

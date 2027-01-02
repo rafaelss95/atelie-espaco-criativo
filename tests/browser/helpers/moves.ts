@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 
 const MOVED_PARTS_STORAGE_KEY = 'moved-parts';
 
-export async function movedParts(page: Page): Promise<string[]> {
+export async function movedParts(page: Page): Promise<ReadonlyArray<string>> {
   const parts = await page.evaluate((key) => sessionStorage.getItem(key), MOVED_PARTS_STORAGE_KEY);
   return parts?.split(' ') ?? [];
 }

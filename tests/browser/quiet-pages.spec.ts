@@ -38,7 +38,7 @@ async function visitKit(page: Page): Promise<void> {
   await expect(page.locator('[data-part="item-form"]')).toBeVisible();
 }
 
-function watchProblems(page: Page): string[] {
+function watchProblems(page: Page): ReadonlyArray<string> {
   const problems: string[] = [];
   page.on('pageerror', (error) => {
     problems.push(error.message);

@@ -126,7 +126,7 @@ function shouldCloseMenu(target: EventTarget | null): boolean {
   );
 }
 
-function spyLinks(): HTMLAnchorElement[] {
+function spyLinks(): ReadonlyArray<HTMLAnchorElement> {
   const navigation = findPart('site-navigation', HTMLElement);
   return [...(navigation?.querySelectorAll<HTMLAnchorElement>('a[data-scroll]') ?? [])];
 }

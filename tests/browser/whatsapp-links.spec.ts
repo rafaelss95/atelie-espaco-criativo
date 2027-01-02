@@ -35,7 +35,7 @@ test('the privacy policy opens the question message on WhatsApp @no-tablet', asy
   await expect(link).toHaveAttribute('href', whatsappSiteHref(WhatsappReason.QUESTION));
 });
 
-async function whatsappAddresses(page: Page): Promise<string[]> {
+async function whatsappAddresses(page: Page): Promise<ReadonlyArray<string>> {
   const links = await page.locator(`a[href*="${shop.whatsapp}"]`).all();
   const addresses = await Promise.all(links.map((link) => link.getAttribute('href')));
   return addresses.map((address) => address ?? '');

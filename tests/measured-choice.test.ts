@@ -13,7 +13,7 @@ test('the metrics name every choice of the shop without its price', async () => 
   ]);
 });
 
-function measuredChoices({ options, slug }: SchoolLabel): unknown[] {
+function measuredChoices({ options, slug }: SchoolLabel): ReadonlyArray<unknown> {
   return options.map(({ choices, kind }) => [
     slug,
     kind,

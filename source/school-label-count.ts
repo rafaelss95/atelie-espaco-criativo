@@ -13,7 +13,7 @@ export function isStickerSize({ mark }: SchoolLabelItem): boolean {
   return labelSizes.some((labelSize) => labelSize.mark === mark);
 }
 
-export function sizeCounts({ items }: SchoolLabel): number[] {
+export function sizeCounts({ items }: SchoolLabel): ReadonlyArray<number> {
   return items.flatMap((item) => (isStickerSize(item) ? (item.count ?? []) : []));
 }
 

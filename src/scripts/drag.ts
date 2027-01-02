@@ -106,9 +106,9 @@ type Drag = { isMoving: boolean; samples: ReadonlyArray<Sample>; start: PointerE
 
 type DraggedRing = {
   coast: (speed: number) => void;
-  readonly isCoasting: boolean;
-  readonly isMouseDraggable: boolean;
-  readonly isRing: boolean;
+  isCoasting: boolean;
+  isMouseDraggable: boolean;
+  isRing: boolean;
   pass: (direction: number) => void;
   shift: (distance: number, time: number) => void;
   stop: () => void;

@@ -36,7 +36,7 @@ function hasShopFont(page: Page): Promise<boolean> {
   });
 }
 
-async function placesOf(parts: ReadonlyArray<Locator>): Promise<number[]> {
+async function placesOf(parts: ReadonlyArray<Locator>): Promise<ReadonlyArray<number>> {
   const boxes = await Promise.all(parts.map((part) => boxOf(part)));
   return boxes.flatMap((box) => [box.height, box.y]);
 }

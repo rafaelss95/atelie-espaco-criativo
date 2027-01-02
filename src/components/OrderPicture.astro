@@ -11,7 +11,7 @@ type Props = {
   quality: number;
   sizes: string;
   src: ImageMetadata;
-  widths: number[];
+  widths: ReadonlyArray<number>;
 };
 
 const { alt, idPrefix, pictureName, quality, sizes, src, widths } = Astro.props;
@@ -35,7 +35,7 @@ type PictureModule = { default: ImageMetadata };
     quality={quality}
     sizes={sizes}
     src={src}
-    widths={widths}
+    widths={[...widths]}
   />
   {erased != null && (
     <LetteredPicture idPrefix={idPrefix} pictureName={pictureName}>
@@ -50,7 +50,7 @@ type PictureModule = { default: ImageMetadata };
         quality={quality}
         sizes={sizes}
         src={erased}
-        widths={widths}
+        widths={[...widths]}
       />
     </LetteredPicture>
   )}

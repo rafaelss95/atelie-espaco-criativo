@@ -38,7 +38,7 @@ function labelOrderHref(detail: HTMLElement): string {
   const student = fieldValue(form, '[name=label-student]:checked');
   const { name, school, schoolClass } = orderWords();
   const total = findPart('chosen-total', HTMLElement, detail)?.textContent.trim() ?? '';
-  const details: [(value: string) => string, string][] = [
+  const details = [
     [labelOrderName, name],
     [schoolLabelSchool, school],
     [schoolLabelClass, schoolClass],
@@ -50,7 +50,7 @@ function labelOrderHref(detail: HTMLElement): string {
     [labelOrderStudent, student],
     [labelOrderTotal, student.length === 0 ? '' : total],
     [labelOrderNotes, fieldValue(form, '[name=person-notes]')],
-  ];
+  ] as const;
   const lines = details.flatMap(([line, value]) => (value.length === 0 ? [] : [line(value)]));
   return whatsappMeHref(
     [labelOrderGreeting(label), ...lines, '', labelOrderLink(pageHref(location.href))].join('\n'),

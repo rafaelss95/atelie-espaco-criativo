@@ -121,7 +121,7 @@ for (const theme of Object.values(ThemeName)) {
   });
 }
 
-function cutTexts(area: Locator): Promise<string[]> {
+function cutTexts(area: Locator): Promise<ReadonlyArray<string>> {
   return area
     .locator('a, button, h1, h2, h3, label, li, p, summary')
     .filter({ visible: true })
@@ -137,7 +137,7 @@ function cutTexts(area: Locator): Promise<string[]> {
     );
 }
 
-function escapedPictures(area: Locator): Promise<string[]> {
+function escapedPictures(area: Locator): Promise<ReadonlyArray<string>> {
   return area
     .getByRole('img')
     .filter({ visible: true })
@@ -156,7 +156,7 @@ function escapedPictures(area: Locator): Promise<string[]> {
     }, EDGE_TOLERANCE_IN_PIXELS);
 }
 
-async function fixedBoxes(page: Page): Promise<NamedBox[]> {
+async function fixedBoxes(page: Page): Promise<ReadonlyArray<NamedBox>> {
   const fixed = page.locator(
     '[data-part="footer"], [data-part="header"], [data-part="back-to-top"]',
   );
@@ -167,7 +167,7 @@ async function fixedBoxes(page: Page): Promise<NamedBox[]> {
   return boxes;
 }
 
-function smallTargets(area: Locator): Promise<string[]> {
+function smallTargets(area: Locator): Promise<ReadonlyArray<string>> {
   return area
     .locator('button, input:not([type="radio"]), select, summary, textarea, [data-kind]')
     .filter({ visible: true })

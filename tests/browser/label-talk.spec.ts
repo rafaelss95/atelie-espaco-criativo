@@ -191,4 +191,4 @@ function textBoxes(texts: ReadonlyArray<Element>): Box[] {
   });
 }
 
-type TalkCard = { call: Box; girlLabel: Box; lastEdge: number; words: Box[] };
+type TalkCard = { call: Box; girlLabel: Box; lastEdge: number; words: ReadonlyArray<Box> };

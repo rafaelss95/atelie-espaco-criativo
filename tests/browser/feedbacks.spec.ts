@@ -117,7 +117,7 @@ async function openFeedbacks(page: Page): Promise<Locator> {
   return carousel;
 }
 
-function stepsOf(carousel: Locator): Promise<number[]> {
+function stepsOf(carousel: Locator): Promise<ReadonlyArray<number>> {
   return trackOf(carousel).evaluate(
     async (track, { frames, steps }) => {
       const places: number[] = [];
