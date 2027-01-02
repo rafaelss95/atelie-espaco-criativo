@@ -21,24 +21,24 @@ const legendByKind = {
   [SchoolLabelOptionKind.QUANTITY]: copy.text.schoolLabelQuantityLabel,
   [SchoolLabelOptionKind.SIZE]: copy.text.schoolLabelSizeLabel,
 } as const satisfies Record<SchoolLabelOptionKind, string>;
+const countByMark = new Map(
+  label.items.map(({ count, mark }) => [mark, count]),
+);
 const groups = label.options.map(({ choices, kind }) => ({
   kind,
-  options: choices.map((choice) => {
-    const count = label.items.find(({ mark }) => mark === choice.mark)?.count;
-    return {
-      details: sizeDetails(choice.mark, count) ?? {
-        count: choice.count,
-        price: choicePrice(choice) ?? undefined,
-        title: choice.label,
-        use: choice.use,
-      },
-      gesture: radioGesture(kind, choice),
-      measured: measuredChoice(kind, choice),
-      originalPriceInReais: choice.originalPriceInReais,
-      priceInReais: choice.priceInReais,
-      value: choiceText(choice),
-    };
-  }),
+  options: choices.map((choice) => ({
+    details: sizeDetails(choice.mark, countByMark.get(choice.mark)) ?? {
+      count: choice.count,
+      price: choicePrice(choice) ?? undefined,
+      title: choice.label,
+      use: choice.use,
+    },
+    gesture: radioGesture(kind, choice),
+    measured: measuredChoice(kind, choice),
+    originalPriceInReais: choice.originalPriceInReais,
+    priceInReais: choice.priceInReais,
+    value: choiceText(choice),
+  })),
 }));
 ---
 <div class="item-options">
